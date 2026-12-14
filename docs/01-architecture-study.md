@@ -1,9 +1,10 @@
 # Fusion goggle architecture and component selection study
 
-Revision B, 2026-12-14. Status: configuration chosen, nothing built or measured yet.
+Revision C, 2026-12-14. Status: configuration chosen, nothing built or measured yet.
 
-**Decision (Aaron, 2026-12-14): monocular, new Teledyne FLIR Boson+ 640, budget raised to about $9-10k.**
-Revision A recommended an imported core to stay inside $3-6k; that analysis is kept below as the fallback.
+**Decision (Aaron, 2026-12-14): build the most capable system. The final unit is binocular with a new Teledyne
+FLIR Boson+ 640. A monocular prototype with cheaper hardware comes first where it teaches something.** The
+original $3-6k parts target no longer applies. Revision A's imported-core analysis is kept as the fallback.
 
 How to read the numbers: **[V]** means checked against a vendor or distributor page on 2026-12-13/14 (links in
 section 12). **[E]** means an engineering estimate or a figure from memory of a datasheet that must be confirmed
@@ -12,23 +13,26 @@ against the current datasheet before it is designed in. Anything unmarked is ari
 ## 1. Summary
 
 The build is feasible. Every original target is met except cost, which Aaron has chosen to raise in exchange
-for the Boson+ core:
+for the Boson+ core and a binocular unit:
 
 | Target | Verdict | What to change |
 |---|---|---|
-| 640x480-class LWIR at 30/60 Hz | Feasible | Chosen: new Boson+ 640 with the 50 degree lens, $5,580 [V]. Fallbacks: an imported 640x512 12 um core (about $1.3k [V] before duty) or a used Boson 640 ($1.0-2.6k on eBay [V]). |
+| 640x480-class LWIR at 30/60 Hz | Feasible | Chosen: one new Boson+ 640 with the 50 degree (9.2 mm) lens, $5,580 [V], feeding both eyes. Fallbacks: an imported 640x512 12 um core (about $1.3k [V] before duty) or a used Boson 640 ($1.0-2.6k on eBay [V]). |
 | Best starlight CMOS | Feasible, with honest limits | Sony IMX585 mono is the best sensor an individual can buy off the shelf. It works to roughly quarter-moon without help. It is not a Gen 3 tube; under overcast starlight it needs the IR illuminator or the thermal channel. |
 | Micro-OLED with eyepiece | Feasible | Sony ECX335S 0.71" 1920x1080, $238-399 [V]. The eyepiece is the largest optical risk. |
 | Under 20 ms glass to glass | Feasible: under 5 ms low light, about 7-8 ms thermal | Requires an FPGA streaming pipeline with no frame buffer in the low-light path, and the Boson+ slaved to display sync. A Jetson/RK3588/Pi-class SoC cannot do it. |
-| Helmet weight | Feasible monocular (about 340-480 g head unit) | Binocular is about 600-780 g. Battery goes on the back of the helmet as a counterweight. |
-| 4+ h battery | Easy | About 4-5 W system. Two 18650 cells give about 5 h, two 21700 give about 8 h. |
-| $3-6k parts | Not met by choice: about $8.6-9.7k | The Boson+ alone is $5,580. The same design with an imported core is $4.5-5.6k. |
+| Helmet weight | Feasible: about 570-700 g binocular head unit | The monocular prototype is about 340-480 g. Battery goes on the back of the helmet as a counterweight. |
+| 4+ h battery | Easy | About 5.2-6.0 W binocular. Two 21700 cells give about 6 h; four give 12 h. |
+| $3-6k parts | Not met by choice: about $10.5-13k for the whole programme | The Boson+ alone is $5,580. The monocular prototype stage costs about $3.1-4.8k of that and nearly all of it carries into the final unit. |
 | US-individual legal | Yes | All parts can be bought and owned. The 60 Hz thermal core (any brand) and the finished goggle cannot leave the US without a BIS licence. |
 
-Chosen configuration (v1): monocular; Boson+ 640 with the 8.7 mm (50 degree) lens; IMX585 mono cropped to
-2880x2160 and binned to 1440x1080; ECX335S showing a 1440x1080 window at 1:1; Efinix Titanium Ti180 FPGA with
-LPDDR4; small MCU for control; IMU (kept for symbology and as an option for thermal reprojection); remote
-2-cell battery pack.
+Final configuration: binocular low light, single thermal fused into both eyes (the ENVG-B arrangement). One
+Boson+ 640 with the 9.2 mm (50 degree) lens on the centreline; per eye an IMX585 mono cropped to 2880x2160 and
+binned to 1440x1080, an ECX335S showing a 1440x1080 window at 1:1, and an eyepiece; one Efinix Titanium Ti180
+FPGA with LPDDR4 for both channels; small MCU for control; IMU; remote battery pack.
+
+Prototype configuration: one eye of the above, with a used Boson 320 ($340-380 [V]) standing in for the Boson+
+on the same connector. Section 9 says what each stage is for.
 
 Still open: whether to request a quote for the SiOnyx core (section 4).
 
@@ -36,7 +40,7 @@ Still open: whether to request a quote for the SiOnyx core (section 4).
 
 ```
                     +-------------------- head unit ---------------------+
- LWIR lens 8.7mm -> | Boson+ 640x512 ------CMOS parallel 16b-----+       |
+ LWIR lens 9.2mm -> | Boson+ 640x512 ------CMOS parallel 16b-----+       |
                     |        ^ ext sync                          v       |
  NIR/vis lens  ---> | IMX585 mono --MIPI CSI-2 4 lane--> [ FPGA Ti180 ] --LVDS--> ECX335S --> eyepiece --> eye
  12 mm f/1.4        |                                    | LPDDR4 (TNR, thermal FB)   |
@@ -46,6 +50,9 @@ Still open: whether to request a quote for the SiOnyx core (section 4).
                                                    | 2S Li-ion, 6.0-8.4 V, cable
                                             [ rear battery pack: 2x 21700, protection, gauge, USB-C charge ]
 ```
+
+The final unit has two copies of the low-light sensor, display and eyepiece, one per eye, on the same FPGA. The
+thermal core is shared.
 
 Principles:
 
@@ -70,8 +77,8 @@ the panel (11.85 x 8.99 mm) gives 40 x 31 degrees and a clean set of ratios:
 | Angular resolution | 36 px/deg, 1.7 arcmin/px, about 20/33 |
 | IMX585 crop | 2880x2160 of 3840x2160 (8.35 x 6.26 mm, diagonal 10.4 mm), 2x2 binned to 1440x1080, effective pixel 5.8 um |
 | Low-light lens for 40 deg H | 4.18 / tan 20 = 11.5 mm. A 12 mm lens gives 38.4 deg. A 2/3" lens (11 mm circle) covers the crop. |
-| Thermal lens | Boson+ 8.7 mm (catalogue 50 deg) on 640x512 12 um gives 47.6 deg H paraxial. The 40 deg window uses the centre 528 px, leaving 56 px each side for registration and parallax shifts. |
-| Thermal upscale | 528 to 1440 px, 2.73x |
+| Thermal lens | Boson+ 9.2 mm compact (catalogue 50 deg [V]) on 640x512 12 um gives 45.3 deg H paraxial. The 40 deg window uses the centre 558 px, leaving 41 px each side for registration and parallax shifts. |
+| Thermal upscale | 558 to 1440 px, 2.58x |
 
 The low-light channel maps 1:1 from binned sensor pixel to display pixel, so it needs no scaler. Set the
 eyepiece focal length to the lens focal length times (display pixel 8.23 um / binned pixel 5.8 um): a 12 mm lens
@@ -91,20 +98,22 @@ wants a 17.0 mm eyepiece for exactly 1.00x.
 
 ### 3.2 Recommendation
 
-Chosen: Boson+ 640, professional grade, 8.7 mm 50 degree lens, 60 Hz. The part number should be
-22640A050-6PAAX by FLIR's numbering [E]; the price checked was $5,580 for the 14 mm variant (22640A032-6PAAX)
-at OEMCameras [V], and FLIR prices the short lenses alike, but confirm on the quote. GroupGets and OEMCameras
+Chosen: Boson+ 640, 9.2 mm compact 50 degree lens, 60 Hz. FLIR lists that lens in standard, shutterless and
+radiometric variants [V]; take the exact part number from the distributor. The price checked was $5,580 for the
+professional-grade 14 mm variant (22640A032-6PAAX) at OEMCameras [V]; confirm the 50 degree price on the quote,
+and ask what the industrial grade ($6,696 [V] for the 14 mm) buys in NETD, since "most capable" may justify it. GroupGets and OEMCameras
 both sell to individuals with a US shipping address; expect an end-use statement.
 
 Order points to settle:
 
-- Lens: 50 degree (8.7 mm). The 32 degree lens is narrower than the display and cannot be used.
+- Lens: 50 degree (9.2 mm). The 32 degree lens is narrower than the display and cannot be used.
 - Interface: the standard core gives 16-bit parallel CMOS at 1.8 V on the 80-pin Hirose connector [E]. That is
   what the FPGA wants. Do not buy a USB-only or MIPI-carrier bundle unless the bare connector stays accessible.
 - Take raw 16-bit (pre-AGC) output and do AGC in the FPGA, so thermal contrast is tuned for fusion.
 - Confirm external sync slave mode on the Boson+ in the current datasheet [E]; the 7-8 ms figure depends on it.
-- The core is $5,580 of irreplaceable hardware. Develop the adapter board and gateware against a Boson+ pinout
-  with a signal generator or a cheap stand-in first, and fit the real core once rails and levels are proven.
+- The core is $5,580 of irreplaceable hardware. FLIR states the Boson+ shares its mechanical, electrical and
+  video interface with every Boson [V], so the adapter board and gateware are developed on a used Boson 320
+  ($340-380, 60 Hz, eBay [V]) and the Boson+ is bought and fitted only once rails, levels and sync are proven.
 
 Keep the thermal interface on its own small adapter board (section 11) regardless, so the main board is not tied
 to one core.
@@ -270,25 +279,42 @@ gauge, calibration in flash, USB for firmware and FPGA bitstream update.
 
 ### 8.1 Layout
 
-Stack the thermal lens directly above (or beside) the low-light lens with the smallest baseline the lens barrels
-allow, about 28-32 mm, optical axes parallel. Put the low-light lens on the same axis as the eye and display so
-the view through the goggle is not shifted relative to the unaided eye.
+Each low-light lens sits on the axis of its eye and display, so the view through the goggle is not shifted
+relative to the unaided eye. Lens axes are parallel and one interpupillary distance apart (58-72 mm adjustable).
+
+The thermal lens goes on the centreline between the two low-light lenses, raised only as far as the barrels
+force it. At 64 mm IPD the gap between two 33 mm lens barrels is about 31 mm, which may just take the Boson+
+lens [E, check barrel diameter]; at 58 mm it will not, so plan for the thermal axis 20-30 mm above the
+low-light axes. Baseline from thermal to each eye's lens is then about 38-44 mm.
+
+In the monocular prototype the thermal lens sits directly above or beside the single low-light lens, 28-32 mm
+away.
 
 ### 8.2 Parallax
 
 Angular misregistration is baseline over distance, zero at the calibration distance.
 
-| Object distance | Error with 30 mm baseline, calibrated at infinity | Calibrated at 10 m |
-|---|---|---|
-| 1 m | 1.72 deg (62 display px) | 1.55 deg |
-| 3 m | 0.57 deg (21 px) | 0.40 deg |
-| 10 m | 0.17 deg (6 px) | 0 |
-| 50 m and beyond | under 0.04 deg (1 px) | 0.14-0.17 deg |
+| Object distance | 30 mm baseline (prototype), calibrated at infinity | 44 mm baseline (binocular), calibrated at infinity | 44 mm, calibrated at 10 m |
+|---|---|---|---|
+| 1 m | 1.72 deg (62 display px) | 2.52 deg (91 px) | 2.27 deg |
+| 3 m | 0.57 deg (21 px) | 0.84 deg (30 px) | 0.59 deg |
+| 10 m | 0.17 deg (6 px) | 0.25 deg (9 px) | 0 |
+| 50 m and beyond | under 0.04 deg (1 px) | 0.05 deg (2 px) | 0.20-0.25 deg |
 
-For scale, one thermal pixel is 0.073 deg, 2.6 display pixels. Calibrating at 10 m keeps the error within about
-two thermal pixels from 5 m to infinity. Inside 3 m it is visible and cannot be fixed without depth; offer a
-"near" preset on a button that re-shifts the overlay for about 2 m, and prefer outline mode, which tolerates
-offset better than a blend. ENVG-B has the same limitation and the same kind of adjustment.
+For scale, one thermal pixel is 0.072 deg, 2.6 display pixels. Calibrating at 10 m keeps the binocular error
+within about three and a half thermal pixels from 5 m to infinity. Inside 3 m it is visible. Offer a "near"
+preset on a button that re-shifts the overlay for about 2 m, and prefer outline mode, which tolerates offset
+better than a blend. ENVG-B has the same limitation and the same kind of adjustment.
+
+Binocular changes the character of the horizontal part of this error. The thermal core is offset left of one
+eye and right of the other by the same amount, so a horizontal registration error is equal and opposite in the
+two eyes: the brain reads it as the overlay floating at the calibration distance rather than as a sideways
+smear. Only the vertical part (from raising the thermal lens) shows as a true offset. This is a reason to keep
+the thermal lens as low as possible.
+
+Later option: the two low-light channels are a stereo pair, so a coarse disparity map could shift the thermal
+overlay per region and remove parallax at any distance. It is a large gateware project and is not planned for
+the first binocular unit.
 
 ### 8.3 Calibration
 
@@ -296,58 +322,98 @@ Per-unit calibration with a target visible in both bands (a metal plate with a h
 solve lens distortion for each channel and a homography from thermal to low light, store in MCU flash, load into
 the FPGA warp as a coarse mesh. Provide four-way boresight trim in the UI for field correction.
 
-## 9. Monocular or binocular
+## 9. Final binocular unit and the monocular prototype
 
-| | Monocular (chosen for v1) | Binocular low light, single thermal |
-|---|---|---|
-| Added parts | | Second IMX585, lens, ECX335S, eyepiece |
-| Parts cost | $8.6-9.7k with Boson+ ($4.5-5.6k with an imported core) | add $0.8-1.3k |
-| Head unit mass | 340-480 g | 600-780 g |
-| Power | 4-5 W | 5.5-6.5 W |
-| Depth perception | None through the device; the other eye stays dark adapted and unaided | Stereo |
-| Mechanical | One housing, PVS-14 style | Bridge, interpupillary adjustment, two-channel alignment |
+### 9.1 What carries over and what does not
 
-The electronics recommended here (Ti180) carry a second channel without redesign, so v1 monocular does not close
-the door.
+| Item | Monocular prototype | Final binocular | Carries over? |
+|---|---|---|---|
+| Thermal core | Used Boson 320, 60 Hz, $340-380 [V] | New Boson+ 640, 9.2 mm lens | Same connector, interface and command protocol. The prototype core becomes the bench spare. |
+| Low-light sensor | IMX585 mono module, 1 | Same, 2 (custom carrier later) | Yes |
+| Low-light lens | 12 mm f/1.4 | Decided by prototype night tests: f/1.4 or f/0.95 | Yes, or resold |
+| Display | ECX335S, 1 plus a spare | ECX335S, 2 plus a spare | Yes |
+| Eyepiece | Off-the-shelf 18 mm astronomy eyepiece | Custom, 2 | No. The prototype sets the requirements. |
+| FPGA | Ti180 J484 development kit | Custom main board, same device | Gateware carries over entirely |
+| Housing | Printed, bench or hand-held, then helmet | Bridge with IPD adjustment | Sensor and display mounting details |
+
+Why not a cheaper low-light sensor or display for the prototype: they are already inexpensive, and their
+bring-up is where the learning is.
+
+Why a Boson 320 and not a Lepton or an imported core: only another Boson exercises the same 80-pin connector,
+1.8 V parallel video, UART protocol and sync that the Boson+ uses. Its limits as a stand-in: with the common
+13.8 or 18 mm lens it sees only the middle 16 or 12 degrees of the field, so full-field registration waits for
+the Boson+; and its pipeline delay is the original Boson's 25 ms, so the 7-8 ms thermal figure is only proven
+once the Boson+ is fitted. A used Boson 640 with a 50 degree lens ($1.2-2.1k [V]) would cover the full field
+but is not worth the money given the Boson+ is already committed.
+
+### 9.2 What the monocular prototype decides
+
+1. Genlock of display to sensor, and the measured low-light latency.
+2. ECX335S bring-up: link format, power sequencing, night brightness range, any internal delay.
+3. Real night performance of the IMX585: whether f/1.4 is enough, whether temporal noise reduction is needed
+   from the start, whether to pursue the SiOnyx core.
+4. Eyepiece requirements from actual use: eye relief, exit pupil, acceptable distortion, dioptre range.
+5. Boson interface, external sync, 16-bit AGC and the fusion modes.
+6. Registration and calibration procedure, and how objectionable parallax is in practice.
+7. Measured power and heat, which size the battery and the housing's heat path.
+
+### 9.3 What only the binocular unit raises
+
+- **Alignment between eyes.** Typical binocular tolerances are a few arcminutes vertically, about 1 degree of
+  image rotation and 1-2% magnification match [E]. Mechanical alignment to that level is hard in a printed
+  housing; here it is done electronically. Each eye gets a small shift, rotate and scale in the FPGA, calibrated
+  once. That needs about 20-40 lines of buffer per eye, 0.3-0.6 ms of added latency.
+- **Simultaneous exposure.** Both sensors run from one sync source (IMX585 slave mode [E]) so the two eyes never
+  see different instants.
+- **Matched displays.** Per-panel brightness and gamma trim, stored in calibration.
+- **Interpupillary adjustment** 58-72 mm without disturbing sensor-to-display alignment: each eye is a rigid pod
+  (lens, sensor, display, eyepiece) sliding on the bridge; the thermal core stays fixed on the bridge, and the
+  thermal-to-eye registration shift is recomputed from the IPD setting.
+- **FPGA resources.** Two CSI-2 receivers, two LVDS transmitters, two noise-reduction frame stores and one
+  thermal path fit the Ti180 [E, confirm with a trial place and route during the prototype].
 
 ## 10. Power, mass and mechanical
 
-### 10.1 Power budget (monocular)
+### 10.1 Power budget
 
-| Load | Typical | Notes |
+| Load | Monocular prototype | Final binocular | Notes |
+|---|---|---|---|
+| Thermal core | 0.5-1.0 W | 1.0 W | [V] |
+| IMX585 | 0.5 W | 1.0 W | [E] |
+| FPGA and LPDDR4 | 1.5-2.0 W | 1.8-2.3 W | [E], estimate with the Efinity power tool once the design exists |
+| OLED at night brightness | 0.3 W | 0.6 W | [E] |
+| MCU, IMU, clocks | 0.15 W | 0.15 W | |
+| Converter losses at 85-88% | 0.5-0.6 W | 0.7-0.8 W | |
+| Total | 3.5-4.6 W | 5.2-6.0 W | |
+| IR illuminator, when on | +1 to 3 W | +1 to 3 W | |
+
+Battery: 2S Li-ion in a rear pack. Two 21700 cells (about 36 Wh, 140 g) run the binocular unit for about 6 h,
+or about 4 h with the illuminator on continuously. A 2S2P pack of four (72 Wh, 280 g) doubles that and is a
+better counterweight for a 600-700 g head unit.
+
+### 10.2 Mass budget (head unit)
+
+| Item | Monocular prototype | Final binocular |
 |---|---|---|
-| Thermal core (Boson+ 640) | 1.0 W | [V] |
-| IMX585 | 0.5 W | [E] |
-| FPGA and LPDDR4 | 1.5-2.0 W | [E], estimate with Efinity power tool once the design exists |
-| OLED at night brightness | 0.3 W | [E] |
-| MCU, IMU, clocks | 0.15 W | |
-| Converter losses at 85-88% | 0.5-0.6 W | |
-| Total | 4.0-4.6 W | |
-| IR illuminator, when on | +1 to 3 W | |
+| Thermal core with lens | 30-45 g (Boson 320) | about 70 g [E; GroupGets lists 71 g for a Boson 640 with the older 8.7 mm lens] |
+| IMX585 board | 8-12 g | 16-24 g |
+| Low-light lens 12 mm f/1.4 | 60-110 g | 120-220 g |
+| Display and eyepiece | 100-200 g (astronomy eyepiece) | 60-90 g (custom) |
+| Boards | 35-45 g plus the development kit off-head | 50-60 g |
+| Housing | 100-140 g | 160-220 g with bridge |
+| Mount shoe, fasteners, cabling, buttons | 40-50 g | 50-60 g |
+| Total | bench rig; about 340-480 g if packaged | about 570-700 g |
 
-Battery: 2S Li-ion in a rear pack. Two 18650 (about 25 Wh, 96 g) give about 5.5 h; two 21700 (about 36 Wh,
-140 g) give about 8 h, or 4.5 h with the illuminator on continuously. The 4 h target has margin.
-
-### 10.2 Mass budget (monocular head unit)
-
-| Item | Mass |
-|---|---|
-| Boson+ with 8.7 mm lens | 71 g [V, GroupGets figure for the Boson with this lens] |
-| IMX585 board | 8-12 g |
-| Low-light lens 12 mm f/1.4 | 60-110 g |
-| Display and eyepiece (custom) | 30-45 g |
-| Main, display and adapter boards | 35-45 g |
-| Housing, printed PA12 or machined 6061 | 100-140 g |
-| Mount shoe, fasteners, cabling, buttons | 40-50 g |
-| Total | about 340-480 g |
-
-For reference a PVS-14 is about 350 g and an ENVG-B about 1.1 kg with battery. The low-light lens is the single
-largest item; an M12 lens (15-30 g) is possible with the smaller IMX662 if mass ever dominates.
+For reference a PVS-14 is about 350 g, a PVS-31 about 450 g, and an ENVG-B about 1.1 kg with battery. The
+low-light lenses are the largest item. Moving to f/0.95 lenses would add roughly 300 g for the pair [E], which
+is why the prototype night tests decide the lens.
 
 ### 10.3 Mechanical constraints for Onshape
 
 - Eye relief 20-25 mm from last eyepiece surface, exit pupil 8 mm or more, dioptre travel about 1.8 mm.
-- Eyepiece axis, display centre and low-light lens axis collinear. Thermal axis parallel, 28-32 mm away.
+- Per eye: eyepiece axis, display centre and low-light lens axis collinear, built as one rigid pod.
+- Two pods on a bridge with 58-72 mm interpupillary adjustment. Thermal core fixed on the bridge centreline,
+  axis parallel, as low as the lens barrels allow.
 - Low-light lens: C or CS mount, focus accessible from outside (or fixed at hyperfocal, about 5 m at f/1.4).
 - Thermal lens protrudes through the housing; seal on its barrel, no window.
 - Centre of mass as close to the helmet as possible; target under 80 mm forward of the mount.
@@ -361,9 +427,9 @@ largest item; an M12 lens (15-30 g) is possible with the smaller IMX662 if mass 
 | Board | Contents | Stack and notes |
 |---|---|---|
 | A. Main | Ti180, LPDDR4, config flash, MCU, IMU, point-of-load regulators, connectors | 8 layer, 0.65-0.8 mm BGA, controlled impedance. About 45x45 mm. |
-| B. Low-light sensor | Purchased module at first; later a custom IMX585 carrier with LDOs and oscillator | 6 layer, 100 ohm pairs, micro-coax or FFC to A |
-| C. Thermal adapter | Mating connector for the chosen core, 1.8 V level and series termination, clean 3.3 V, sync and UART | 4 layer. The only board that changes if the core changes. |
-| D. Display | OLED FPC connector, 10 V boost and sequencing, LVDS input | 4 layer rigid-flex or rigid plus FFC |
+| B. Low-light sensor (x2) | Purchased module at first; later a custom IMX585 carrier with LDOs and oscillator | 6 layer, 100 ohm pairs, micro-coax or FFC to A |
+| C. Thermal adapter | Boson 80-pin mating connector, 1.8 V level and series termination, clean 3.3 V, sync and UART | 4 layer. The only board that changes if the core changes. Proven on the Boson 320 before the Boson+ is fitted. |
+| D. Display (x2) | OLED FPC connector, 10 V boost and sequencing, LVDS input | 4 layer rigid-flex or rigid plus FFC |
 | E. Battery pack | 2S protection, fuel gauge, USB-C charge, output connector | 4 layer |
 | F. UI | Buttons or encoder, illuminator LED driver | 2 layer or flex |
 
@@ -389,46 +455,63 @@ This is engineering guidance, not legal advice.
 
 Also check state law on night-vision and thermal devices for hunting if that is an intended use.
 
-## 13. Parts cost estimate (monocular v1, Boson+ 640)
+## 13. Parts cost estimate
 
-| Item | Low | High | Basis |
-|---|---|---|---|
-| Boson+ 640, 50 degree lens, professional grade | 5,580 | 5,580 | [V] for the 14 mm variant; confirm on quote. Excludes sales tax. |
-| IMX585 mono MIPI module | 100 | 280 | [V] range |
-| Low-light lens 12 mm f/1.4, C mount | 120 | 350 | [E] |
-| ECX335S panel | 240 | 400 | [V] |
-| Eyepiece, bench then custom | 150 | 400 | [E] |
-| Ti180 J484 development kit | 825 | 825 | [V] |
-| Custom boards A-F, prototype quantity, assembled | 600 | 1,000 | [E] |
-| MCU, IMU, illuminator, connectors, cables | 120 | 200 | [E] |
-| Battery pack, cells, charger | 60 | 100 | [E] |
-| Housing prototypes, 2-3 iterations | 200 | 400 | [E] |
-| Helmet mount interface | 80 | 400 | [E], clone to genuine |
-| Latency rig, calibration target, sundries | 100 | 200 | [E] |
-| Contingency, 15% of everything except the core | 390 | 685 | |
-| **Total** | **about 8,600** | **about 10,800** | |
+| Item | Low | High | Stage | Basis |
+|---|---|---|---|---|
+| Used Boson 320, 60 Hz, with lens | 340 | 400 | Prototype | [V] |
+| IMX585 mono MIPI module, 1 | 100 | 280 | Prototype | [V] range |
+| Low-light lens 12 mm f/1.4, 1 | 120 | 350 | Prototype | [E] |
+| ECX335S panel, 2 (one spare) | 480 | 800 | Prototype | [V] |
+| Vendor HDMI driver board, bench eyepiece | 100 | 250 | Prototype | [E] |
+| Ti180 J484 development kit | 825 | 825 | Prototype | [V] |
+| Adapter and display boards, first spin | 300 | 500 | Prototype | [E] |
+| MCU, IMU, illuminator, connectors, cables | 120 | 200 | Prototype | [E] |
+| Battery pack, cells, charger | 60 | 120 | Prototype | [E] |
+| Printed housing, latency rig, calibration target | 250 | 450 | Prototype | [E] |
+| **Prototype subtotal** | **2,695** | **4,175** | | |
+| Boson+ 640, 50 degree lens | 5,580 | 6,700 | Final | [V] professional to industrial grade, 14 mm variant pricing; excludes sales tax |
+| Second IMX585 module | 100 | 280 | Final | [V] range |
+| Second lens (or a pair of faster lenses) | 120 | 800 | Final | [E] |
+| Third ECX335S | 240 | 400 | Final | [V] |
+| Custom eyepieces, 2 | 300 | 800 | Final | [E] |
+| Custom boards A-F, prototype quantity, assembled | 700 | 1,200 | Final | [E] |
+| Binocular housing, 2-3 iterations | 300 | 600 | Final | [E] |
+| Helmet mount interface | 80 | 400 | Final | [E], clone to genuine |
+| **Final-stage subtotal** | **7,420** | **11,180** | | |
+| Contingency, 15% of everything except the Boson+ | 680 | 1,300 | | |
+| **Programme total** | **about 10,800** | **about 16,700** | | |
 
-The high column stacks every worst case and overshoots; a realistic outcome is $8.6-9.7k. With an imported core
-($1,300-1,900 landed) the same design is $4.5-5.6k, and with a used Boson 640 ($1,000-2,600) about the same.
-Binocular adds $800-1,300.
+The high column stacks every worst case, including the industrial-grade core and fast lenses. A realistic
+outcome with the professional-grade core is $10.5-13k, of which about $3.1-4.8k (with contingency) is spent
+before the Boson+ has to be ordered.
 
 ## 14. Risks, in order
 
-1. Boson+: a single $5,580 part with no spare. Stock is thin (GroupGets showed two left and a sold-out flag
-   [V]). Damage during bring-up is the costliest failure in the project; see the handling notes in 3.2.
-2. Eyepiece: no off-the-shelf part meets focal length, eye relief and mass together.
+1. Boson+: a single $5,580 part with no spare. Damage during bring-up is the costliest failure in the project,
+   which is why the Boson 320 goes first (3.2). Stock is thin at GroupGets (two left and a sold-out flag [V]).
+2. Eyepiece: no off-the-shelf part meets focal length, eye relief and mass together, and the final unit needs a
+   matched pair.
 3. Ti180 availability: 75 week factory lead time. Buy the development kit and two or three loose devices early.
 4. Low-light performance below starlight will disappoint anyone expecting tube performance.
-5. ECX335S documentation: Sony datasheets circulate informally; power sequencing errors kill panels. Buy two.
+5. Binocular alignment and IPD mechanics. Electronic per-eye trim covers small errors; the housing still has to
+   hold alignment over temperature and knocks.
+6. ECX335S documentation: Sony datasheets circulate informally; power sequencing errors kill panels. Buy three.
 
-## 15. Proposed phases
+## 15. Phases
 
-1. **Bench (4-6 weeks).** Dev kit, IMX585 module, ECX335S on a vendor HDMI board and then direct
-   LVDS, latency rig, Boson+ on a proven adapter board last. Exit: fused image on the panel, measured latency for both paths, measured low-light
-   signal to noise at known illuminance.
-2. **Custom electronics.** Boards A, C, D first; B and E after. Exit: bench-equivalent image from own boards.
-3. **Optics and housing.** Eyepiece design, Onshape housing, calibration procedure. Exit: wearable unit.
-4. **Refinement.** Temporal noise reduction, gyro reprojection if it proves worth having, binocular if wanted.
+1. **Monocular bench prototype.** Development kit, one IMX585 module, ECX335S on a vendor HDMI board and then
+   direct LVDS, Boson 320 on the first adapter board, bench eyepiece, latency rig. Exit: fused image on the
+   panel; low-light latency measured; night signal to noise measured at known illuminance; the seven decisions
+   in 9.2 made.
+2. **Order the long-lead and expensive parts.** Boson+ 640, second sensor and lens, loose Ti180 devices. The
+   Ti180 devices can be ordered at the start if stock looks thin.
+3. **Custom electronics.** Main board sized for two channels, adapter, display boards. Bring up monocular on
+   own boards, fit the Boson+, measure thermal latency with sync, then populate the second eye.
+4. **Optics and housing.** Custom eyepiece pair, binocular bridge in Onshape, calibration and alignment
+   procedure. Exit: wearable binocular unit.
+5. **Refinement.** Temporal noise reduction, gyro reprojection if it proves worth having, stereo-driven parallax
+   correction if wanted.
 
 ## 16. Sources checked 2026-12-13/14
 
@@ -436,7 +519,8 @@ Binocular adds $800-1,300.
 - OEMCameras Boson+ 640 (price, power, ECCN): https://www.oemcameras.com/products/22640a032-htm
 - Teledyne FLIR, Boson/Boson+ video interfaces and latency: https://www.oem.flir.com/learn/thermal-integration-made-easy/video-interfaces-with-boson--boson/
 - Boson datasheet rev 340 (latency, power, CMOS pins): https://groupgets-files.s3.amazonaws.com/boson/documents/Boson%20datasheet,%20102-2013-40,%20Rev%20340.pdf
-- eBay Boson 640 listings: https://www.ebay.com/shop/boson-640?_nkw=boson+640
+- eBay Boson 640 and Boson 320 listings: https://www.ebay.com/shop/boson-640?_nkw=boson+640
+- Teledyne FLIR Boson+ (shared interface, lens list): https://www.oem.flir.com/bosonplus
 - InfiRay Micro IIIS listing: https://thermalscope.en.made-in-china.com/product/cnBUkuVvagYR/China-Micro-Iiis-384-640-Thermal-Camera-Core-Mipi-Interface-Compact-and-Light-Design.html
 - Mini 640 family listing: https://purpleriverai.en.made-in-china.com/product/vYrpbmEUYKWZ/China-Mini-640-Micro-Thermal-Imaging-Camera-Module-640-512.html
 - IMX585 summary: https://commonlands.com/pages/image-sensors/imx585
