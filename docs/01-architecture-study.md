@@ -1,0 +1,431 @@
+# Fusion goggle architecture and component selection study
+
+Revision A, 2026-12-14. Status: proposal for review. Nothing here has been built or measured yet.
+
+How to read the numbers: **[V]** means checked against a vendor or distributor page on 2026-12-13/14 (links in
+section 12). **[E]** means an engineering estimate or a figure from memory of a datasheet that must be confirmed
+against the current datasheet before it is designed in. Anything unmarked is arithmetic from the marked inputs.
+
+## 1. Summary
+
+The build is feasible inside the budget, with two of the original targets changed:
+
+| Target | Verdict | What to change |
+|---|---|---|
+| 640x480-class LWIR at 30/60 Hz | Feasible, but not with a new Boson | A new Boson/Boson+ 640 is $5,580 [V], the whole budget. Use an imported 640x512 12 um core (about $1.3k [V] before duty) or a used Boson 640 ($1.0-2.6k on eBay [V]). |
+| Best starlight CMOS | Feasible, with honest limits | Sony IMX585 mono is the best sensor an individual can buy off the shelf. It works to roughly quarter-moon without help. It is not a Gen 3 tube; under overcast starlight it needs the IR illuminator or the thermal channel. |
+| Micro-OLED with eyepiece | Feasible | Sony ECX335S 0.71" 1920x1080, $238-399 [V]. The eyepiece is the largest optical risk. |
+| Under 20 ms glass to glass | Feasible for low light (under 5 ms). For thermal only with a Boson+ | Requires an FPGA streaming pipeline with no frame buffer in the low-light path. A Jetson/RK3588/Pi-class SoC cannot do it. Cheap thermal cores will land at 30-50 ms; gyro-driven reprojection of the thermal layer hides most of that. |
+| Helmet weight | Feasible monocular (about 350-450 g head unit) | Binocular is about 600-750 g. Battery goes on the back of the helmet as a counterweight. |
+| 4+ h battery | Easy | About 4-5 W system. Two 18650 cells give about 5 h, two 21700 give about 8 h. |
+| $3-6k parts | Feasible monocular ($4.5-5.6k) | Binocular lands at $5.3-6.9k. A new Boson+ pushes any variant over $8k. |
+| US-individual legal | Yes | All parts can be bought and owned. The 60 Hz thermal core (any brand) and the finished goggle cannot leave the US without a BIS licence. |
+
+Recommended configuration (v1): monocular; imported 640x512 60 Hz core with a 9 mm lens; IMX585 mono cropped to
+2880x2160 and binned to 1440x1080; ECX335S showing a 1440x1080 window at 1:1; Efinix Titanium Ti180 FPGA with
+LPDDR4; small MCU for control; IMU for thermal reprojection; remote 2-cell battery pack.
+
+Three choices are Aaron's to make because they move the goal or the budget: thermal core source (section 3),
+monocular or binocular (section 9), and whether to request a quote for the SiOnyx core (section 4).
+
+## 2. System architecture
+
+```
+                    +-------------------- head unit ---------------------+
+ LWIR lens 9 mm --> | thermal core 640x512 --CMOS 8/16b or MIPI--+       |
+                    |        ^ ext sync                          v       |
+ NIR/vis lens  ---> | IMX585 mono --MIPI CSI-2 4 lane--> [ FPGA Ti180 ] --LVDS--> ECX335S --> eyepiece --> eye
+ 12 mm f/1.4        |                                    | LPDDR4 (TNR, thermal FB)   |
+                    |   IMU (gyro) --SPI--> [ MCU ] <--UART/I2C/SPI--> FPGA           |
+                    |   buttons/encoder ----^   ^---- core UART, sensor I2C, OLED SPI |
+                    +------------------------------^---------------------------------+
+                                                   | 2S Li-ion, 6.0-8.4 V, cable
+                                            [ rear battery pack: 2x 21700, protection, gauge, USB-C charge ]
+```
+
+Principles:
+
+1. **The low-light channel is the primary image and is never frame-buffered on its way to the eye.** The sensor
+   is the timing master for the display. Pixels go sensor, line buffers, panel.
+2. **Thermal is a registered overlay.** It is asynchronous, lower resolution and slower, so it lives in a frame
+   buffer and is warped into the low-light frame each display frame.
+3. **Unity magnification, about 40 degrees horizontal.** Same as ENVG-B. Anything other than 1.00x makes walking
+   unpleasant.
+4. **Control is separate from video.** A microcontroller owns UI, core configuration, calibration storage,
+   battery and firmware update. The FPGA owns every pixel.
+
+### 2.1 Why 1440x1080, not 1920x1080
+
+A 16:9 window at 40 degrees wide is only 23 degrees tall, which is a letterbox. Using the centre 1440x1080 of
+the panel (11.85 x 8.99 mm) gives 40 x 31 degrees and a clean set of ratios:
+
+| Item | Value |
+|---|---|
+| Display window | 1440x1080 of ECX335S, 11.85 x 8.99 mm, diagonal 14.9 mm |
+| Eyepiece focal length for 40 deg H | 5.93 / tan 20 = 16.3 mm (use 16-18 mm; 18 mm gives 36.4 deg) |
+| Angular resolution | 36 px/deg, 1.7 arcmin/px, about 20/33 |
+| IMX585 crop | 2880x2160 of 3840x2160 (8.35 x 6.26 mm, diagonal 10.4 mm), 2x2 binned to 1440x1080, effective pixel 5.8 um |
+| Low-light lens for 40 deg H | 4.18 / tan 20 = 11.5 mm. A 12 mm lens gives 38.4 deg. A 2/3" lens (11 mm circle) covers the crop. |
+| Thermal lens | 9 mm on 640x512 12 um gives 46.2 deg H. The 40 deg window uses the centre 546 px, leaving 47 px each side for registration and parallax shifts. |
+| Thermal upscale | 546 to 1440 px, 2.64x |
+
+The low-light channel maps 1:1 from binned sensor pixel to display pixel, so it needs no scaler. Set the
+eyepiece focal length to the lens focal length times (display pixel 8.23 um / binned pixel 5.8 um): a 12 mm lens
+wants a 17.0 mm eyepiece for exactly 1.00x.
+
+## 3. Thermal channel
+
+### 3.1 Candidates
+
+| Core | Array | Rate | NETD | Interface | Mass, power | Price | Latency | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Teledyne FLIR Boson+ 640 (22640Axxx) | 640x512, 12 um | 60 Hz, 30 selectable | 20-30 mK class [V, pages disagree] | CMOS parallel 1.8 V, USB2; MIPI on some SKUs | 7.5 g lensless, about 1.0 W [V] | $5,580 pro grade with lens [V] (OEMCameras, GroupGets) | about 6 ms CMOS/MIPI [V, FLIR] | Best image and only core with documented low latency. External sync input [E]. US made. |
+| FLIR Boson 640 (20640Axxx), used | 640x512, 12 um | 60 Hz | under 50-60 mK | CMOS parallel, USB2 | 7.5 g lensless, 0.5-1.55 W [V] | $970-2,600 used or open box on eBay [V] | 24-25 ms [V, datasheet] | Many are pulled from automotive ADK housings (GMSL). Confirm the bare core and its connector are intact. No warranty. |
+| InfiRay Micro III / Micro IIIS 640 | 640x512, 12 um | 50 Hz | 40-50 mK [V] | MIPI on the "S", plus DVP/BT.656/USB variants | 20 g, under 0.7 W, 26x26x22 mm [V] | $1,300 at quantity 1 [V, Made-in-China listing; confirm it is the 640 price] | Not published | SDK and protocol documents are downloadable. 50 Hz against a 60 Hz display is awkward (see 6.3). |
+| iRay/InfiRay "Mini2 640" class | 640x512, 12 um | 30/60 Hz [V] | under 40-50 mK [E] | USB, MIPI, CVBS, GMSL [V] | under 8.6 g bare, 21x21 mm [V] | $399-2,920 across the family [V]; expect about $900-1,500 for 640 with lens [E] | Not published | Boson form factor. Lenses 4-60 mm including 9 and 13 mm [V]. Best fit on paper. |
+| Seek Mosaic, FLIR Lepton 3.5 | 320x240, 160x120 | under 9 or 27 Hz | | | | $200-500 [E] | | Too coarse and too slow for a goggle. Useful only as a bench stand-in. |
+
+### 3.2 Recommendation
+
+Buy one imported 640x512 60 Hz core with MIPI or parallel output and a 9 mm lens for development, and measure
+its latency on the bench before committing the board to it. Keep the thermal interface on its own small adapter
+board (section 10) so a Boson or Boson+ can replace it without respinning the main board. A used Boson 640 is
+the fallback: better documented, US origin, but 25 ms of pipeline delay.
+
+Things to pin down with the seller before paying: 640 (not 384) at the quoted price; true 60 Hz; which digital
+interface is populated and whether raw 14/16-bit is available on it; shutter or shutterless; connector part
+number; whether external frame sync exists.
+
+### 3.3 Things that do not move
+
+- A microbolometer has a thermal time constant of about 8-12 ms [E]. Fast head turns smear the thermal image
+  whatever the electronics do.
+- Shuttered cores freeze for about 0.3-0.5 s every few minutes for flat-field correction. Prefer shutterless or
+  trigger the correction manually.
+- LWIR does not pass through glass or polycarbonate. The thermal lens is its own front window (germanium or
+  chalcogenide with a hard carbon coat).
+
+## 4. Low-light channel
+
+### 4.1 Candidates
+
+| Sensor | Format | Pixel | Rate | Interface | Price | Notes |
+|---|---|---|---|---|---|---|
+| Sony IMX585-AAMJ1 (mono), STARVIS 2 | 1/1.2", 3840x2160 | 2.9 um (5.8 um binned) [V] | up to 90 fps [V] | MIPI CSI-2 4 lane | Module about $70-280 [V, RMB 500-2000]; InnoMaker CAM-IMX585-Mono on Amazon US, Soho Enterprise SE-SB8M-IMX585, Leopard LI-IMX585 | Recommended. Mono version has no Bayer filter and no IR-cut, which is worth about 2-3x in signal at night [E]. Bare sensor is stocked by Framos and LCSC for a later custom carrier. |
+| SiOnyx XRB-1350 core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | Quote only [V] | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made. Built-in FPGA pipeline of unknown latency. Sales are aimed at OEMs; an individual may or may not get a quote. |
+| Sony IMX662 / IMX462 | 1/2.8", 1920x1080 | 2.9 um | 60-90 fps | MIPI 2/4 lane | $20-80 [V] | Same pixel as the IMX585 with a quarter of the area. A cheap bench stand-in, and it works with small light M12 lenses. |
+| Sony IMX678 | 1/1.8", 4K | 2.0 um | 60 fps | MIPI | $35-125 [V] | Smaller pixel, worse at night than IMX585. |
+| Gpixel GSENSE400BSI/2020BSI (sCMOS) | 1.2-2", 4 MP | 6.5-11 um | 24-48 fps | LVDS | $1.5-4k [E] | Best silicon available, but slow, power hungry and expensive. Rejected. |
+| Image intensifier tube, EBAPS | | | | | | Out of scope: Aaron asked for digital. Gen 3 tubes are legal to own but are a different project. |
+
+### 4.2 What to expect at night
+
+With a 12 mm f/1.4 lens, 5.8 um binned pixels and a 16.7 ms exposure, the IMX585 mono collects on the order of
+a few tens of electrons per pixel per frame at 10 mlux scene illumination (quarter moon) and a few electrons at
+1 mlux (clear starlight) [E, to be measured]. Read noise is about 1 e- per native pixel at high gain, about 2 e-
+per binned pixel [E]. So:
+
+- Full to quarter moon, or any urban sky glow: clean image at 60 Hz.
+- Clear starlight: usable but grainy. Motion-adaptive temporal noise reduction in the FPGA buys about 2-3x.
+- Overcast starlight, under canopy, indoors unlit: not usable passively. Use the illuminator, or lean on thermal.
+
+An f/0.95-1.0 lens roughly doubles the light over f/1.4 at about three times the mass. Start with f/1.4.
+
+### 4.3 Illumination
+
+Use LEDs, not lasers. One or two 850 nm emitters (Osram SFH 4715AS class, about 1 W optical each) behind a
+35-40 degree lens, PWM dimmed and strobed in sync with the sensor exposure window. 940 nm is less visible but
+the IMX585 has roughly half the response there [E]. Keep to IEC 62471 exempt/RG1 exposure limits; a diffused LED
+at this power does at arm's length, a collimated one may not. IR lasers above Class 1 are restricted for
+consumer sale by FDA rules and add eye-safety risk for no benefit at these ranges.
+
+## 5. Display and eyepiece
+
+### 5.1 Display
+
+| Panel | Size, format | Luminance | Interface | Price | Notes |
+|---|---|---|---|---|---|
+| Sony ECX335S (ECX335SN-6) | 0.71", 1920x1080 RGB, 60 Hz | 3000 cd/m2 peak [V] | LVDS, 4 data pairs + clock [V] | $238 Tindie, $399 DisplayModule [V] | Recommended. 1.3 g. Rails 1.8 V, 3.3 V and 10 V [V]. HDMI driver boards exist for bring-up. |
+| Sony ECX339A | 0.5", 1600x1200, up to 120 Hz | 1000 cd/m2 class [E] | LVDS | $150-300 [E] | 4:3 native and 120 Hz capable. A good alternative if stock exists; it needs a 12 mm eyepiece, which makes eye relief harder. |
+| Sony ECX337 / ECX336 | 0.39" 1024x768, 0.23" 640x400 | | | $60-150 [E] | Too small a field stop for 40 degrees with glasses-friendly eye relief. |
+| BOE/SeeYA 1.03" 2560x2560 | 1.03" | | MIPI DSI | $300-500 [E] | Needs DSC or dual-link, larger and heavier optics. Not for v1. |
+
+At 1080p60 the LVDS link runs 148.5 MHz pixel clock, 1.04 Gbit/s per pair, which is inside the FPGA's LVDS
+rating but not by much. Confirm the panel's link format (single or dual) and power sequencing against the Sony
+datasheet before schematic.
+
+For night use the panel will run at a few cd/m2, not 3000. Red or green/white-phosphor false colour, brightness
+and thermal overlay colour are all just LUTs in the FPGA.
+
+### 5.2 Eyepiece
+
+Requirements: focal length 16-18 mm (17.0 mm ideal with a 12 mm objective), field stop at least 15 mm, eye
+relief at least 20 mm for eye protection, exit pupil at least 8 mm, distortion matched to or corrected against
+the objective, dioptre adjustment -4 to +2 (0.29 mm of display travel per dioptre at 17 mm).
+
+There is no cheap off-the-shelf part that meets all of that at low mass. The plan:
+
+1. Bench: a commercial 18 mm long-eye-relief astronomy eyepiece ($60-150, 100-200 g). Heavy but proves the image.
+2. Product: a 3 or 4 element custom design from catalogue lenses (Edmund, Thorlabs) or injection-moulded PMMA
+   singlets, target under 40 g. This is its own design task with a ray-trace.
+
+The prism eyepieces sold with the Tindie display (OPE07-8X, OPE07-10X) are sized for the full 16:9 panel; their
+field and eye relief are undocumented. Worth $30 to evaluate.
+
+## 6. Latency
+
+### 6.1 Definition
+
+Glass to glass here means: time from the end of a pixel's exposure to that pixel's light leaving the display.
+Exposure time itself (up to 16.7 ms at night) is motion blur, not delay, and no architecture removes it.
+
+### 6.2 Low-light path (target under 5 ms)
+
+| Stage | Delay |
+|---|---|
+| Sensor line readout and MIPI packetisation | under 0.1 ms |
+| CSI-2 receive, black level, defect and fixed-pattern correction, gain, tone LUT | 3-5 lines |
+| Spatial filter and blend with thermal | 3-5 lines |
+| Clock-domain FIFO to display timing | 2-8 lines |
+| LVDS and panel source driver | 1-2 lines [E] |
+| Total at 15.4 us per line | about 10-20 lines, 0.15-0.3 ms |
+
+This works because the display is slaved to the sensor: the FPGA derives the panel pixel clock from the sensor
+frame timing with a PLL and keeps a fixed phase, so the rolling shutter and the rolling panel scan stay a
+constant few lines apart. There is no frame buffer in this path, so there is no frame of delay. Temporal noise
+reduction reads the previous filtered frame from LPDDR4 in parallel and adds no latency. Budget 5 ms to allow
+for anything the panel does internally that Sony does not document.
+
+### 6.3 Thermal path
+
+| Stage | Boson+ | Boson (used) | Imported core |
+|---|---|---|---|
+| Core pipeline delay | about 6 ms [V] | 24-25 ms [V] | unknown, expect 20-40 ms [E] |
+| Wait in frame buffer for next display frame | 0-16.7 ms free-running; about 1 ms if the core is slaved to display sync | same | same if it has sync, otherwise 0-16.7 ms (0-20 ms and periodic judder for a 50 Hz core) |
+| Upscale, warp, blend | under 1 ms | under 1 ms | under 1 ms |
+| Total | 7-8 ms synced | 26-27 ms synced | 25-60 ms |
+
+So "under 20 ms" holds for everything only with a Boson+. With the affordable cores the thermal layer will trail
+the low-light image by 1.5-3.5 degrees during a 60 deg/s head turn.
+
+Mitigation: put a gyro (TDK ICM-42688-P, about $4) next to the sensors and shift and rotate the thermal layer
+each display frame by the head rotation accumulated since that thermal frame was captured. The warp engine
+already exists for registration, so this costs one 3x3 matrix update per frame from the MCU. It removes the
+rotational part of the lag, which is nearly all of it for a head-mounted device. What remains is the
+microbolometer's own smear.
+
+### 6.4 Why not an SoC
+
+A Jetson Orin Nano, RK3588 or Pi CM5 pipeline is CSI receive to ISP to a full frame in memory, GPU composition,
+then a display controller that scans out on its own vsync. That is two to four frame times, 35-70 ms, and about
+25-30 ms even when carefully tuned. It also draws 5-10 W. It fails the latency target and doubles the battery.
+An SoC is still useful later as a side channel for recording and streaming, fed from a second MIPI output of the
+FPGA, without being in the path to the eye.
+
+### 6.5 Measuring it
+
+Bench rig: an LED and a hot resistor in front of the lenses, a photodiode on the eyepiece, a scope on both.
+Build this first; it is the acceptance test for the imported core.
+
+## 7. Processing platform
+
+| Option | MIPI RX | Frame memory | Tools | Power | Price | Verdict |
+|---|---|---|---|---|---|---|
+| Efinix Titanium Ti180 (J484) | Hard D-PHY, 4 lane, 2.5 Gbit/s; 4 RX and 4 TX blocks [E] | Hard LPDDR4 controller [E] | Efinity, free | 1.5-2 W [E] | Dev kit TI180J484C-DK $825, 10 in stock at Digi-Key, 75 week factory lead time [V]. Device about $70-100 [E] | Recommended. Enough logic (176k LE) for two low-light channels, so binocular needs no change of device. Buy the kit now; lead time is the risk. |
+| Lattice CrossLink-NX LIFCL-40 | 2 hard D-PHY, 2.5 Gbit/s | 2.5 Mbit on chip only [E]; external RAM is soft-controller work | Radiant, free | 0.3-0.6 W [E] | $25-40 device, about $150-300 eval [E] | Lowest power and 0.8 mm BGA. Fine for a fusion-only v1 without temporal noise reduction; too tight for binocular. Good fallback. |
+| AMD Kria K26 / Zynq UltraScale+ | Soft D-PHY on HP banks | DDR4 on module | Vivado, free for this device | 4-6 W | $580, zero stock, 26 week lead [V] | Works, but oversized, hot, and unavailable. |
+| Gowin GW5AT-138 | Hard D-PHY | DDR3 | Gowin EDA | 1-2 W [E] | $150 board [E] | Cheap; weaker tools and documentation. |
+| SoC only | | | | 5-10 W | $250-500 | Rejected (6.4). |
+
+FPGA functions: CSI-2 receive; fixed-pattern, defect and gain correction; temporal noise reduction; thermal
+capture (parallel CMOS or CSI-2), frame buffer, AGC or CLAHE on 14/16-bit data, bicubic upscale and projective
+warp; fusion modes (alpha blend, thermal threshold highlight, edge outline, thermal only, low light only);
+symbology overlay (battery, mode, reticle for boresight); LVDS transmit; display genlock.
+
+MCU: STM32G4/H5 or RP2350. Core UART protocol, sensor I2C, OLED SPI initialisation, IMU, buttons, battery
+gauge, calibration in flash, USB for firmware and FPGA bitstream update.
+
+## 8. Optics and registration
+
+### 8.1 Layout
+
+Stack the thermal lens directly above (or beside) the low-light lens with the smallest baseline the lens barrels
+allow, about 28-32 mm, optical axes parallel. Put the low-light lens on the same axis as the eye and display so
+the view through the goggle is not shifted relative to the unaided eye.
+
+### 8.2 Parallax
+
+Angular misregistration is baseline over distance, zero at the calibration distance.
+
+| Object distance | Error with 30 mm baseline, calibrated at infinity | Calibrated at 10 m |
+|---|---|---|
+| 1 m | 1.72 deg (62 display px) | 1.55 deg |
+| 3 m | 0.57 deg (21 px) | 0.40 deg |
+| 10 m | 0.17 deg (6 px) | 0 |
+| 50 m and beyond | under 0.04 deg (1 px) | 0.14-0.17 deg |
+
+For scale, one thermal pixel is 0.073 deg, 2.6 display pixels. Calibrating at 10 m keeps the error within about
+two thermal pixels from 5 m to infinity. Inside 3 m it is visible and cannot be fixed without depth; offer a
+"near" preset on a button that re-shifts the overlay for about 2 m, and prefer outline mode, which tolerates
+offset better than a blend. ENVG-B has the same limitation and the same kind of adjustment.
+
+### 8.3 Calibration
+
+Per-unit calibration with a target visible in both bands (a metal plate with a hole grid over a warm backing):
+solve lens distortion for each channel and a homography from thermal to low light, store in MCU flash, load into
+the FPGA warp as a coarse mesh. Provide four-way boresight trim in the UI for field correction.
+
+## 9. Monocular or binocular
+
+| | Monocular (recommended for v1) | Binocular low light, single thermal |
+|---|---|---|
+| Added parts | | Second IMX585, lens, ECX335S, eyepiece |
+| Parts cost | $4.5-5.6k | $5.3-6.9k |
+| Head unit mass | 350-450 g | 600-750 g |
+| Power | 4-5 W | 5.5-6.5 W |
+| Depth perception | None through the device; the other eye stays dark adapted and unaided | Stereo |
+| Mechanical | One housing, PVS-14 style | Bridge, interpupillary adjustment, two-channel alignment |
+
+The electronics recommended here (Ti180) carry a second channel without redesign, so v1 monocular does not close
+the door.
+
+## 10. Power, mass and mechanical
+
+### 10.1 Power budget (monocular)
+
+| Load | Typical | Notes |
+|---|---|---|
+| Thermal core | 0.7-1.0 W | [V] |
+| IMX585 | 0.5 W | [E] |
+| FPGA and LPDDR4 | 1.5-2.0 W | [E], estimate with Efinity power tool once the design exists |
+| OLED at night brightness | 0.3 W | [E] |
+| MCU, IMU, clocks | 0.15 W | |
+| Converter losses at 85-88% | 0.5-0.6 W | |
+| Total | 3.7-4.6 W | |
+| IR illuminator, when on | +1 to 3 W | |
+
+Battery: 2S Li-ion in a rear pack. Two 18650 (about 25 Wh, 96 g) give about 5.5 h; two 21700 (about 36 Wh,
+140 g) give about 8 h, or 4.5 h with the illuminator on continuously. The 4 h target has margin.
+
+### 10.2 Mass budget (monocular head unit)
+
+| Item | Mass |
+|---|---|
+| Thermal core with 9 mm lens | 30-45 g |
+| IMX585 board | 8-12 g |
+| Low-light lens 12 mm f/1.4 | 60-110 g |
+| Display and eyepiece (custom) | 30-45 g |
+| Main, display and adapter boards | 35-45 g |
+| Housing, printed PA12 or machined 6061 | 100-140 g |
+| Mount shoe, fasteners, cabling, buttons | 40-50 g |
+| Total | about 300-450 g |
+
+For reference a PVS-14 is about 350 g and an ENVG-B about 1.1 kg with battery. The low-light lens is the single
+largest item; an M12 lens (15-30 g) is possible with the smaller IMX662 if mass ever dominates.
+
+### 10.3 Mechanical constraints for Onshape
+
+- Eye relief 20-25 mm from last eyepiece surface, exit pupil 8 mm or more, dioptre travel about 1.8 mm.
+- Eyepiece axis, display centre and low-light lens axis collinear. Thermal axis parallel, 28-32 mm away.
+- Low-light lens: C or CS mount, focus accessible from outside (or fixed at hyperfocal, about 5 m at f/1.4).
+- Thermal lens protrudes through the housing; seal on its barrel, no window.
+- Centre of mass as close to the helmet as possible; target under 80 mm forward of the mount.
+- Interface: dovetail shoe for Wilcox G24-pattern mounts, or the PVS-14 J-arm screw interface.
+- FPGA on a thermal pad to the housing wall. 2 W in a sealed plastic shell needs an aluminium spreader.
+- Sensor boards located on dowel pins, not screws alone, so registration survives knocks.
+- Sealed to splash level (O-rings on lens barrels, gasketed lid), purge port optional.
+
+## 11. Board partition (for layout later)
+
+| Board | Contents | Stack and notes |
+|---|---|---|
+| A. Main | Ti180, LPDDR4, config flash, MCU, IMU, point-of-load regulators, connectors | 8 layer, 0.65-0.8 mm BGA, controlled impedance. About 45x45 mm. |
+| B. Low-light sensor | Purchased module at first; later a custom IMX585 carrier with LDOs and oscillator | 6 layer, 100 ohm pairs, micro-coax or FFC to A |
+| C. Thermal adapter | Mating connector for the chosen core, 1.8 V level and series termination, clean 3.3 V, sync and UART | 4 layer. The only board that changes if the core changes. |
+| D. Display | OLED FPC connector, 10 V boost and sequencing, LVDS input | 4 layer rigid-flex or rigid plus FFC |
+| E. Battery pack | 2S protection, fuel gauge, USB-C charge, output connector | 4 layer |
+| F. UI | Buttons or encoder, illuminator LED driver | 2 layer or flex |
+
+Tooling from the attached repositories: start each board from `kicad-project-template`; bring vendor symbols and
+footprints in with `kicad-part-importer`; check every buck and boost hot loop with `kicad-loop-inductance`
+(the 10 V OLED boost and the FPGA core rail matter most); release with `kicad-fab-package`; build prototypes
+from `kicad-assembly-kit` drawings and pick lists. `kicad-fab-package` currently targets MacroFab, so a
+JLCPCB/PCBWay output profile is an open item.
+
+## 12. Export control and legality
+
+This is engineering guidance, not legal advice.
+
+| Item | Classification | What it means for a US individual |
+|---|---|---|
+| Boson / Boson+ 640 at 30/60 Hz | ECCN 6A003.b.4.b per GroupGets [V]; OEMCameras lists 6A003.b.4.a for the Boson+ [V] | Legal to buy and own. Sellers ship 60 Hz to US addresses by default. Needs a BIS licence to export, including carrying it abroad. |
+| Same cores at under 9 Hz | ECCN 6A993.a [V] | Exportable to most countries, useless for a goggle. |
+| Imported 640x512 60 Hz cores | Subject to the EAR once in the US; same 6A003.b.4.b logic applies to re-export [E] | Legal to import and own. Expect Section 301 duty and no de minimis exemption on shipments from China. Check the seller is not a party you are barred from dealing with (BIS Entity List, OFAC SDN) at time of purchase. |
+| IMX585, micro-OLED, FPGA, lenses | EAR99 or low-control 3A991/6A993 classes [E] | No practical restriction. |
+| SiOnyx core | Not stated by vendor [V] | Ask for the ECCN with the quote. |
+| The finished goggle | Would be controlled at least as tightly as its thermal core | Fine to build and use in the US. Do not export it, take it on international travel, or sell it without getting a classification first. |
+| IR illuminator | LED: no restriction. Laser: FDA class limits | Use LEDs. |
+
+Also check state law on night-vision and thermal devices for hunting if that is an intended use.
+
+## 13. Parts cost estimate (monocular v1, imported core)
+
+| Item | Low | High | Basis |
+|---|---|---|---|
+| Thermal core 640x512 60 Hz with 9 mm lens, landed with duty | 1,300 | 1,900 | [V] list price plus [E] duty and shipping |
+| IMX585 mono MIPI module | 100 | 280 | [V] range |
+| Low-light lens 12 mm f/1.4, C mount | 120 | 350 | [E] |
+| ECX335S panel | 240 | 400 | [V] |
+| Eyepiece, bench then custom | 150 | 400 | [E] |
+| Ti180 J484 development kit | 825 | 825 | [V] |
+| Custom boards A-F, prototype quantity, assembled | 600 | 1,000 | [E] |
+| MCU, IMU, illuminator, connectors, cables | 120 | 200 | [E] |
+| Battery pack, cells, charger | 60 | 100 | [E] |
+| Housing prototypes, 2-3 iterations | 200 | 400 | [E] |
+| Helmet mount interface | 80 | 400 | [E], clone to genuine |
+| Latency rig, calibration target, sundries | 100 | 200 | [E] |
+| Contingency 15% | 585 | 970 | |
+| **Total** | **about 4,500** | **about 7,400** | |
+
+The high column stacks every worst case and overshoots; a realistic outcome is $4.5-5.6k. Using a used Boson 640
+instead changes the first line to $1,000-2,600. A new Boson+ changes it to $5,580 and the total to $8.5k or
+more. Binocular adds $800-1,300.
+
+## 14. Risks, in order
+
+1. Imported core: undocumented latency, interface and sync; uncertain landed price. Mitigated by buying one and
+   measuring before layout, and by the adapter board.
+2. Eyepiece: no off-the-shelf part meets focal length, eye relief and mass together.
+3. Ti180 availability: 75 week factory lead time. Buy the development kit and two or three loose devices early.
+4. Low-light performance below starlight will disappoint anyone expecting tube performance.
+5. ECX335S documentation: Sony datasheets circulate informally; power sequencing errors kill panels. Buy two.
+
+## 15. Proposed phases
+
+1. **Bench (4-6 weeks).** Dev kit, IMX585 module, thermal core, ECX335S on a vendor HDMI board and then direct
+   LVDS, latency rig. Exit: fused image on the panel, measured latency for both paths, measured low-light
+   signal to noise at known illuminance.
+2. **Custom electronics.** Boards A, C, D first; B and E after. Exit: bench-equivalent image from own boards.
+3. **Optics and housing.** Eyepiece design, Onshape housing, calibration procedure. Exit: wearable unit.
+4. **Refinement.** Temporal noise reduction, gyro reprojection, binocular if wanted.
+
+## 16. Sources checked 2026-12-13/14
+
+- GroupGets Boson 640 (price, lenses, ECCN): https://groupgets.com/products/flir-boson-640-instocknow
+- OEMCameras Boson+ 640 (price, power, ECCN): https://www.oemcameras.com/products/22640a032-htm
+- Teledyne FLIR, Boson/Boson+ video interfaces and latency: https://www.oem.flir.com/learn/thermal-integration-made-easy/video-interfaces-with-boson--boson/
+- Boson datasheet rev 340 (latency, power, CMOS pins): https://groupgets-files.s3.amazonaws.com/boson/documents/Boson%20datasheet,%20102-2013-40,%20Rev%20340.pdf
+- eBay Boson 640 listings: https://www.ebay.com/shop/boson-640?_nkw=boson+640
+- InfiRay Micro IIIS listing: https://thermalscope.en.made-in-china.com/product/cnBUkuVvagYR/China-Micro-Iiis-384-640-Thermal-Camera-Core-Mipi-Interface-Compact-and-Light-Design.html
+- Mini 640 family listing: https://purpleriverai.en.made-in-china.com/product/vYrpbmEUYKWZ/China-Mini-640-Micro-Thermal-Imaging-Camera-Module-640-512.html
+- IMX585 summary: https://commonlands.com/pages/image-sensors/imx585
+- Sony IMX module price notes: https://knightli.com/en/2026/05/01/sony-imx-camera-module-guide/
+- SiOnyx camera core specification: https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Production_Camera_Core_-_Monochrome_Color_Spec_Sheet_R2_-_2024.02.07.pdf
+- SiOnyx sensors and cores: https://www.sionyx.com/pages/sensors
+- ECX335S on Tindie: https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/
+- ECX335SN-6 on DisplayModule: https://www.displaymodule.com/products/0-7-inch-micro-oled-high-brightness-display-1920x1080-3000nits-with-lvds
+- Efinix TI180J484C-DK at Digi-Key: https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929
+- AMD Kria K26 at Digi-Key: https://www.digikey.com/en/products/detail/amd-xilinx/SM-K26-XCL2GI/13985243
+
+Pages that could not be opened and so are not verified: the AliExpress Mini2 640 listing, InnoMaker and Amazon
+IMX585 pages, the Soho Enterprise brochure. Their prices above are ranges from secondary sources.
