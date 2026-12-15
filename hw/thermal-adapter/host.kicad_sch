@@ -2765,16 +2765,16 @@
 		)
 	)
 	(junction
-		(at 78.74 203.2)
+		(at 78.74 187.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "14eb0718-ada2-5ac5-8d15-dc0703ddc8e8")
+		(uuid "e787e616-e3fb-59ce-bf07-b818f225c59a")
 	)
 	(junction
-		(at 78.74 205.74)
+		(at 78.74 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5836b651-beb3-55bc-bde8-3ba04c6ac082")
+		(uuid "73d4456c-bde0-5781-8a09-1fbc715569bf")
 	)
 	(junction
 		(at 93.98 55.88)
@@ -2909,40 +2909,40 @@
 		(uuid "3bb98bbf-98b7-587c-a8b8-296ad3de49b1")
 	)
 	(no_connect
-		(at 109.22 200.66)
-		(uuid "4147efda-3c43-5734-9eeb-ee95c41ad032")
+		(at 109.22 187.96)
+		(uuid "80825d6b-c3ad-5d27-a8b7-04bbdeee50e7")
 	)
 	(no_connect
-		(at 129.54 200.66)
-		(uuid "0d795317-c816-5da7-ac8b-8cb102adc83a")
+		(at 129.54 187.96)
+		(uuid "6ec571cd-b133-5e4a-8560-7962d9fbf78c")
 	)
 	(no_connect
-		(at 139.7 200.66)
-		(uuid "151061e6-d359-51b2-93e0-51b4edc3af2f")
+		(at 139.7 187.96)
+		(uuid "57d6e9bf-ae7d-52ff-b7ce-724e6c9963f5")
 	)
 	(no_connect
-		(at 109.22 203.2)
-		(uuid "aff83bb5-fcf4-5678-a228-7726e20b951c")
+		(at 109.22 190.5)
+		(uuid "96764652-8365-582f-af1f-3639927d6fdf")
 	)
 	(no_connect
-		(at 129.54 203.2)
-		(uuid "b096460d-a5e3-5ed0-8d2c-630f98951374")
+		(at 129.54 190.5)
+		(uuid "88a424a3-f9b2-56d6-a388-0e7280b06cbf")
 	)
 	(no_connect
-		(at 139.7 203.2)
-		(uuid "c2dc6109-aac7-55b4-af12-2ebb3abb70bc")
+		(at 139.7 190.5)
+		(uuid "50bf76ac-0a85-57e3-8e4f-04df16b56568")
 	)
 	(no_connect
-		(at 109.22 205.74)
-		(uuid "b5b272fb-1c76-5670-9488-d35d6dbc1710")
+		(at 109.22 193.04)
+		(uuid "32bdf722-52d5-5f9d-9c6b-e4ea552ae85e")
 	)
 	(no_connect
-		(at 129.54 205.74)
-		(uuid "971a6221-42b9-5dba-a5ec-e36f3a1d5db1")
+		(at 129.54 193.04)
+		(uuid "9cd74f9a-f062-55b1-9ca3-96ad4cd12d53")
 	)
 	(no_connect
-		(at 139.7 205.74)
-		(uuid "3c160063-aee8-5d41-ae05-6c570ce03f2a")
+		(at 139.7 193.04)
+		(uuid "52304a26-0eb6-55d4-a5bc-c788ff4047c8")
 	)
 	(rectangle
 		(start 20.32 38.1)
@@ -3023,7 +3023,7 @@
 	)
 	(text "U8: three spare channels,\ninputs held low by R25."
 		(exclude_from_sim no)
-		(at 25.4 208.28 0)
+		(at 25.4 177.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3170,6 +3170,16 @@
 			(justify left top)
 		)
 		(uuid "a062bf46-ba7a-5a5c-8035-f9dc6076d266")
+	)
+	(wire
+		(pts
+			(xy 68.58 187.96) (xy 71.12 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc32d527-dd70-540d-9a31-325ff1ab217e")
 	)
 	(wire
 		(pts
@@ -3333,36 +3343,6 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 187.96) (xy 83.82 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd7aeb35-d490-53bd-b3fe-eecbf1a630cd")
-	)
-	(wire
-		(pts
-			(xy 76.2 190.5) (xy 83.82 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "971e304b-4c89-50e7-afed-be17b96e4320")
-	)
-	(wire
-		(pts
-			(xy 76.2 193.04) (xy 83.82 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1bce3365-44c3-5e65-b2ff-6ccffe04a3f3")
-	)
-	(wire
-		(pts
 			(xy 76.2 195.58) (xy 83.82 195.58)
 		)
 		(stroke
@@ -3380,6 +3360,36 @@
 			(type default)
 		)
 		(uuid "637fc46e-5223-5e82-a173-8936c9e328fe")
+	)
+	(wire
+		(pts
+			(xy 76.2 200.66) (xy 83.82 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a86c5f5-bae7-5dc9-9d5f-e35bb4aee95f")
+	)
+	(wire
+		(pts
+			(xy 76.2 203.2) (xy 83.82 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "abaac207-355d-589b-932a-8f9cfbc933e4")
+	)
+	(wire
+		(pts
+			(xy 76.2 205.74) (xy 83.82 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3cfd1ac-4087-5fc4-8260-eb5a340ea283")
 	)
 	(wire
 		(pts
@@ -3473,63 +3483,53 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 200.66) (xy 78.74 203.2)
+			(xy 78.74 187.96) (xy 78.74 190.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e460e85f-7737-5b42-901d-7d889d9ed09c")
+		(uuid "a8d5740c-2c3e-5730-b26e-69348fbc843c")
 	)
 	(wire
 		(pts
-			(xy 78.74 200.66) (xy 83.82 200.66)
+			(xy 78.74 187.96) (xy 83.82 187.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4ac57b83-dbe0-51b5-b115-84d0d48bda1b")
+		(uuid "964cbd5d-ba82-5e3a-87e2-bd2a579b2ae5")
 	)
 	(wire
 		(pts
-			(xy 78.74 203.2) (xy 78.74 205.74)
+			(xy 78.74 190.5) (xy 78.74 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3a4c85af-5833-54a5-8def-d34cd71e5831")
+		(uuid "9d8022fe-5ef6-5f20-a371-0e5543935494")
 	)
 	(wire
 		(pts
-			(xy 78.74 203.2) (xy 83.82 203.2)
+			(xy 78.74 190.5) (xy 83.82 190.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b772b99b-1264-59dd-85a0-39881cae47b7")
+		(uuid "2bad89e0-b9a1-58b9-9452-1e45163bf126")
 	)
 	(wire
 		(pts
-			(xy 78.74 205.74) (xy 78.74 207.01)
+			(xy 78.74 193.04) (xy 83.82 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f28d401e-c269-5157-b8dd-75240417b6de")
-	)
-	(wire
-		(pts
-			(xy 78.74 205.74) (xy 83.82 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "29a33176-d8fc-544e-97cf-6613f39de4ce")
+		(uuid "839d2ff9-4e17-5e87-af45-736c2e7c7d22")
 	)
 	(wire
 		(pts
@@ -3963,36 +3963,6 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 187.96) (xy 129.54 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76e83534-f9bd-542c-ba32-843ae6594a89")
-	)
-	(wire
-		(pts
-			(xy 109.22 190.5) (xy 129.54 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aebe2d1b-5e09-5480-9199-f1c4c49d8980")
-	)
-	(wire
-		(pts
-			(xy 109.22 193.04) (xy 129.54 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ce311d0-d05a-5b8f-9ac0-831550a318d0")
-	)
-	(wire
-		(pts
 			(xy 109.22 195.58) (xy 129.54 195.58)
 		)
 		(stroke
@@ -4010,6 +3980,36 @@
 			(type default)
 		)
 		(uuid "09af2fc3-ffd3-5452-ba19-4813155f5d28")
+	)
+	(wire
+		(pts
+			(xy 109.22 200.66) (xy 129.54 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d4d49e0-0bce-5d06-86a2-f33ce622d6a1")
+	)
+	(wire
+		(pts
+			(xy 109.22 203.2) (xy 129.54 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d76a936d-33d5-5e02-9976-ecbd9a4d2032")
+	)
+	(wire
+		(pts
+			(xy 109.22 205.74) (xy 129.54 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72112d79-961a-5879-8541-ac0f6b97d225")
 	)
 	(wire
 		(pts
@@ -4263,36 +4263,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 187.96) (xy 144.78 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90d3935c-44c8-53d3-8e69-201f80ff6767")
-	)
-	(wire
-		(pts
-			(xy 139.7 190.5) (xy 144.78 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "41adcf13-c640-546f-935a-46ea2176f868")
-	)
-	(wire
-		(pts
-			(xy 139.7 193.04) (xy 144.78 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b9a54dc-73e2-51e7-8dae-62b211ece659")
-	)
-	(wire
-		(pts
 			(xy 139.7 195.58) (xy 144.78 195.58)
 		)
 		(stroke
@@ -4310,6 +4280,36 @@
 			(type default)
 		)
 		(uuid "76fbcd05-d5a0-5ef7-9f68-02abf5cbbb1f")
+	)
+	(wire
+		(pts
+			(xy 139.7 200.66) (xy 144.78 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "398ff47b-773b-5208-a995-89ba7f4698a9")
+	)
+	(wire
+		(pts
+			(xy 139.7 203.2) (xy 144.78 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c58d4a2-5cff-5927-803e-c0f53ead6ea7")
+	)
+	(wire
+		(pts
+			(xy 139.7 205.74) (xy 144.78 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8199a605-0260-5a09-a066-d02601ec2083")
 	)
 	(wire
 		(pts
@@ -5061,7 +5061,7 @@
 		)
 		(uuid "1b644277-1f1c-5e4c-af46-11551863d146")
 	)
-	(global_label "CMOS_VALID"
+	(global_label "CMOS_D15"
 		(shape input)
 		(at 76.2 71.12 180)
 		(effects
@@ -5070,7 +5070,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1a4b6a54-4fb0-567e-8c6c-d9f50a2cc309")
+		(uuid "19324662-2b0c-5d48-8ed1-8f59cf42e595")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 71.12 180)
 			(hide yes)
@@ -5084,7 +5084,7 @@
 			)
 		)
 	)
-	(global_label "HOST_VALID"
+	(global_label "HOST_D15"
 		(shape output)
 		(at 144.78 71.12 0)
 		(effects
@@ -5093,7 +5093,7 @@
 			)
 			(justify left)
 		)
-		(uuid "23bd4a9f-dcb8-584f-9efb-1541e3564848")
+		(uuid "734d6e86-3d5c-544b-a646-62b5bdc3e760")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 71.12 0)
 			(hide yes)
@@ -5107,7 +5107,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D0"
+	(global_label "CMOS_D9"
 		(shape input)
 		(at 76.2 73.66 180)
 		(effects
@@ -5116,7 +5116,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2e7e8129-57be-572c-940f-05475dc4e0c1")
+		(uuid "09a66b9b-8cb2-51d6-b385-c75c55be40fd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 73.66 180)
 			(hide yes)
@@ -5130,7 +5130,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D0"
+	(global_label "HOST_D9"
 		(shape output)
 		(at 144.78 73.66 0)
 		(effects
@@ -5139,7 +5139,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a61e1962-0fde-5a80-a5e2-5e044fe43c0a")
+		(uuid "8447fa46-030e-5f3e-a403-4fe6222497c1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 73.66 0)
 			(hide yes)
@@ -5153,7 +5153,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_HSYNC"
+	(global_label "CMOS_D11"
 		(shape input)
 		(at 76.2 76.2 180)
 		(effects
@@ -5162,7 +5162,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bb567eef-7010-52d1-a125-80d3a65d172d")
+		(uuid "3bc17bca-b619-5435-afc9-41fc610d99cd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 76.2 180)
 			(hide yes)
@@ -5176,7 +5176,7 @@
 			)
 		)
 	)
-	(global_label "HOST_HSYNC"
+	(global_label "HOST_D11"
 		(shape output)
 		(at 144.78 76.2 0)
 		(effects
@@ -5185,7 +5185,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9767a9c2-3890-5659-bc9e-36ac1d618b58")
+		(uuid "a5f55feb-d531-5b14-8336-2bdb1f8863d6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 76.2 0)
 			(hide yes)
@@ -5199,7 +5199,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D1"
+	(global_label "CMOS_D3"
 		(shape input)
 		(at 76.2 78.74 180)
 		(effects
@@ -5208,7 +5208,7 @@
 			)
 			(justify right)
 		)
-		(uuid "09a213cb-43ae-52ca-822e-ddfd12b2e0bd")
+		(uuid "91563c47-5e9b-5dc2-8bd0-44b9927507b8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 78.74 180)
 			(hide yes)
@@ -5222,7 +5222,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D1"
+	(global_label "HOST_D3"
 		(shape output)
 		(at 144.78 78.74 0)
 		(effects
@@ -5231,7 +5231,7 @@
 			)
 			(justify left)
 		)
-		(uuid "631ddb13-008d-50b7-a333-42a172d0f03f")
+		(uuid "873f9ade-89f2-5b86-87a8-38d95bbe6111")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 78.74 0)
 			(hide yes)
@@ -5245,7 +5245,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D3"
+	(global_label "CMOS_D1"
 		(shape input)
 		(at 76.2 81.28 180)
 		(effects
@@ -5254,7 +5254,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f0e770c1-1391-577e-aa1a-19c9a752be27")
+		(uuid "05a4c9ef-970b-56f2-91ae-7d41a9715fe8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 81.28 180)
 			(hide yes)
@@ -5268,7 +5268,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D3"
+	(global_label "HOST_D1"
 		(shape output)
 		(at 144.78 81.28 0)
 		(effects
@@ -5277,7 +5277,7 @@
 			)
 			(justify left)
 		)
-		(uuid "abaaa582-e227-5cf1-876e-f7017bd51af8")
+		(uuid "a6341454-a8f2-5771-ac29-45904c46aeb8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 81.28 0)
 			(hide yes)
@@ -5291,7 +5291,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D11"
+	(global_label "CMOS_HSYNC"
 		(shape input)
 		(at 76.2 83.82 180)
 		(effects
@@ -5300,7 +5300,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6120d8d8-ca18-5e50-b773-00d94fdb3b9f")
+		(uuid "d6250347-aa4f-53f8-bec4-f79cf0b6e444")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 83.82 180)
 			(hide yes)
@@ -5314,7 +5314,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D11"
+	(global_label "HOST_HSYNC"
 		(shape output)
 		(at 144.78 83.82 0)
 		(effects
@@ -5323,7 +5323,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e3e99c3b-a547-5e53-ac31-52e7f211a068")
+		(uuid "88385832-ec5a-5566-b84c-6b9e8f845a6d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 83.82 0)
 			(hide yes)
@@ -5337,7 +5337,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D9"
+	(global_label "CMOS_D0"
 		(shape input)
 		(at 76.2 86.36 180)
 		(effects
@@ -5346,7 +5346,7 @@
 			)
 			(justify right)
 		)
-		(uuid "669f6ed5-ff4c-59a3-a5c5-235f458640d8")
+		(uuid "ecbcd7cb-b610-507d-b53d-6a27b732f323")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 86.36 180)
 			(hide yes)
@@ -5360,7 +5360,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D9"
+	(global_label "HOST_D0"
 		(shape output)
 		(at 144.78 86.36 0)
 		(effects
@@ -5369,7 +5369,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6082f942-0c72-5c63-87f3-9d517395ac68")
+		(uuid "77532e76-8865-5c61-b440-b83a0e07541b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 86.36 0)
 			(hide yes)
@@ -5383,7 +5383,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D15"
+	(global_label "CMOS_VALID"
 		(shape input)
 		(at 76.2 88.9 180)
 		(effects
@@ -5392,7 +5392,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0fbf1f0c-77d4-5f95-877e-bcbdeffc84d8")
+		(uuid "55d64586-0e9f-5f77-8089-7122d98b4164")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 88.9 180)
 			(hide yes)
@@ -5406,7 +5406,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D15"
+	(global_label "HOST_VALID"
 		(shape output)
 		(at 144.78 88.9 0)
 		(effects
@@ -5415,7 +5415,7 @@
 			)
 			(justify left)
 		)
-		(uuid "563e207c-8dc8-503c-bea4-dd79f5c8836d")
+		(uuid "fd7bae0b-95de-5e84-894c-5aa74bcdbc05")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 88.9 0)
 			(hide yes)
@@ -5429,7 +5429,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D6"
+	(global_label "CMOS_D13"
 		(shape input)
 		(at 76.2 129.54 180)
 		(effects
@@ -5438,7 +5438,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9bfc4738-cf16-5e5b-a5ce-9522571b61a0")
+		(uuid "838be89d-c3aa-53d2-b378-f01a13c50b10")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 129.54 180)
 			(hide yes)
@@ -5452,7 +5452,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D6"
+	(global_label "HOST_D13"
 		(shape output)
 		(at 144.78 129.54 0)
 		(effects
@@ -5461,7 +5461,7 @@
 			)
 			(justify left)
 		)
-		(uuid "29c916d1-97cc-5866-aa86-aa80527bc15e")
+		(uuid "799726e5-eb96-5089-b736-e07cd9d44453")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 129.54 0)
 			(hide yes)
@@ -5475,7 +5475,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_PCLK"
+	(global_label "BOSON_UART_SOUT"
 		(shape input)
 		(at 76.2 132.08 180)
 		(effects
@@ -5484,7 +5484,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e18a7d87-5e36-5dc5-8b03-b714a6fbe2bf")
+		(uuid "b953019a-d34f-5be7-895e-ba9d4f70aceb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 132.08 180)
 			(hide yes)
@@ -5498,7 +5498,7 @@
 			)
 		)
 	)
-	(global_label "HOST_PCLK"
+	(global_label "HOST_UART_TX"
 		(shape output)
 		(at 144.78 132.08 0)
 		(effects
@@ -5507,7 +5507,7 @@
 			)
 			(justify left)
 		)
-		(uuid "27c96708-4ef9-5ac3-8fb6-106c7fdd17cd")
+		(uuid "23852ef7-0cd9-597b-8597-9eabf4b89211")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 132.08 0)
 			(hide yes)
@@ -5521,7 +5521,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_VSYNC"
+	(global_label "CMOS_D10"
 		(shape input)
 		(at 76.2 134.62 180)
 		(effects
@@ -5530,7 +5530,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5a0cfff7-4ee2-50f1-b27e-9b28e075aa69")
+		(uuid "a0a25739-a589-5292-86b6-66b849ac4f91")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 134.62 180)
 			(hide yes)
@@ -5544,7 +5544,7 @@
 			)
 		)
 	)
-	(global_label "HOST_VSYNC"
+	(global_label "HOST_D10"
 		(shape output)
 		(at 144.78 134.62 0)
 		(effects
@@ -5553,7 +5553,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c89849ef-8768-584c-9083-06840f776ce1")
+		(uuid "9349732b-7255-59ec-b183-3b2e0ea2004b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 134.62 0)
 			(hide yes)
@@ -5567,7 +5567,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D2"
+	(global_label "CMOS_D12"
 		(shape input)
 		(at 76.2 137.16 180)
 		(effects
@@ -5576,7 +5576,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7478fd8a-4202-59ec-995c-f0926804df7f")
+		(uuid "d7d1a12f-2cbf-5389-bb9b-d9796910cef6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 137.16 180)
 			(hide yes)
@@ -5590,7 +5590,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D2"
+	(global_label "HOST_D12"
 		(shape output)
 		(at 144.78 137.16 0)
 		(effects
@@ -5599,7 +5599,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5ede8e11-94e9-5988-8e13-7121bc138a90")
+		(uuid "4b907c8a-38bc-5588-bc33-fcb083f8eac8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 137.16 0)
 			(hide yes)
@@ -5613,7 +5613,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D12"
+	(global_label "CMOS_D2"
 		(shape input)
 		(at 76.2 139.7 180)
 		(effects
@@ -5622,7 +5622,7 @@
 			)
 			(justify right)
 		)
-		(uuid "65df9bee-486f-55f8-8c0a-7b48f10b9cfa")
+		(uuid "5c6a0c84-cf6e-59c6-9275-0b470ed2f1fb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 139.7 180)
 			(hide yes)
@@ -5636,7 +5636,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D12"
+	(global_label "HOST_D2"
 		(shape output)
 		(at 144.78 139.7 0)
 		(effects
@@ -5645,7 +5645,7 @@
 			)
 			(justify left)
 		)
-		(uuid "0448df15-6d54-59c0-a2cc-2322472b687d")
+		(uuid "474aa106-9cb9-5dda-8f81-e7a196608c23")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 139.7 0)
 			(hide yes)
@@ -5659,7 +5659,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D10"
+	(global_label "CMOS_VSYNC"
 		(shape input)
 		(at 76.2 142.24 180)
 		(effects
@@ -5668,7 +5668,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4a05298c-9c20-5e39-823f-0ebf1ddb515b")
+		(uuid "c93f1683-bbaf-50c1-a0c7-1e051bc7395a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 142.24 180)
 			(hide yes)
@@ -5682,7 +5682,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D10"
+	(global_label "HOST_VSYNC"
 		(shape output)
 		(at 144.78 142.24 0)
 		(effects
@@ -5691,7 +5691,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2c2e0538-a6cb-5edd-a94f-c3d33d247e8c")
+		(uuid "d905ad78-3b68-5b66-b2c4-19f5cb70b747")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 142.24 0)
 			(hide yes)
@@ -5705,7 +5705,7 @@
 			)
 		)
 	)
-	(global_label "BOSON_UART_SOUT"
+	(global_label "CMOS_PCLK"
 		(shape input)
 		(at 76.2 144.78 180)
 		(effects
@@ -5714,7 +5714,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a8d96c5c-f05f-5b9a-af6c-a78dec0aa1ca")
+		(uuid "d9f12c2d-b619-56af-93cc-020f1cc62796")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 144.78 180)
 			(hide yes)
@@ -5728,7 +5728,7 @@
 			)
 		)
 	)
-	(global_label "HOST_UART_TX"
+	(global_label "HOST_PCLK"
 		(shape output)
 		(at 144.78 144.78 0)
 		(effects
@@ -5737,7 +5737,7 @@
 			)
 			(justify left)
 		)
-		(uuid "76806666-6b8b-59ad-b087-e1c1bf64dd50")
+		(uuid "82ac0f57-b8fd-521b-80ed-600a83cfb7fa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 144.78 0)
 			(hide yes)
@@ -5751,7 +5751,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D13"
+	(global_label "CMOS_D6"
 		(shape input)
 		(at 76.2 147.32 180)
 		(effects
@@ -5760,7 +5760,7 @@
 			)
 			(justify right)
 		)
-		(uuid "54a94a4d-3bda-5b08-87b8-1cda19c80e5b")
+		(uuid "c0c4baf8-c969-5ccc-8d9b-89120587fa5f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 147.32 180)
 			(hide yes)
@@ -5774,7 +5774,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D13"
+	(global_label "HOST_D6"
 		(shape output)
 		(at 144.78 147.32 0)
 		(effects
@@ -5783,7 +5783,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a325ce71-881d-5939-95fc-1c9c910b0ccf")
+		(uuid "09ba22cf-d55d-588a-ac21-dd9349b202d8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 147.32 0)
 			(hide yes)
@@ -5797,145 +5797,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D7"
-		(shape input)
-		(at 76.2 187.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7a3268f4-b7ae-590e-a997-877a81ee5d8b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 187.96 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "HOST_D7"
-		(shape output)
-		(at 144.78 187.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "44c57a28-275b-5162-8249-2b712c569447")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "CMOS_D4"
-		(shape input)
-		(at 76.2 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8c151c07-b681-5db1-a529-d768f5f42c7c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 190.5 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "HOST_D4"
-		(shape output)
-		(at 144.78 190.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1597fceb-4608-58d7-bf45-ae2af0a7af07")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "CMOS_D5"
-		(shape input)
-		(at 76.2 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4a7b9b53-6c1e-520e-b167-a2e3a8699708")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 193.04 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "HOST_D5"
-		(shape output)
-		(at 144.78 193.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4b6d82d4-dab1-55f2-8bc6-f0f44d9af560")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "CMOS_D8"
+	(global_label "CMOS_D14"
 		(shape input)
 		(at 76.2 195.58 180)
 		(effects
@@ -5944,7 +5806,7 @@
 			)
 			(justify right)
 		)
-		(uuid "62a20d2c-9e7a-58ea-94b3-f9aab4ed5e90")
+		(uuid "dc96ec88-61e7-5a78-bc56-af279cc54a16")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 195.58 180)
 			(hide yes)
@@ -5958,7 +5820,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D8"
+	(global_label "HOST_D14"
 		(shape output)
 		(at 144.78 195.58 0)
 		(effects
@@ -5967,7 +5829,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d9e606a8-64ac-591b-9af3-f443f0bd304b")
+		(uuid "89efa7f3-b1cd-5a55-bcff-01dcab4064a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 195.58 0)
 			(hide yes)
@@ -5981,7 +5843,7 @@
 			)
 		)
 	)
-	(global_label "CMOS_D14"
+	(global_label "CMOS_D8"
 		(shape input)
 		(at 76.2 198.12 180)
 		(effects
@@ -5990,7 +5852,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6995bdd2-74df-5dee-8646-5e000877b389")
+		(uuid "48fc620d-f892-5d66-b1c3-b7d403982547")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 76.2 198.12 180)
 			(hide yes)
@@ -6004,7 +5866,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D14"
+	(global_label "HOST_D8"
 		(shape output)
 		(at 144.78 198.12 0)
 		(effects
@@ -6013,9 +5875,147 @@
 			)
 			(justify left)
 		)
-		(uuid "9de9d484-b359-5fb8-b041-0f4610647e0c")
+		(uuid "79a905f6-920e-5be5-8421-c4f4457b8ce0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "CMOS_D5"
+		(shape input)
+		(at 76.2 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "74dbb322-2d28-5790-984d-d08da8d46e82")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 200.66 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "HOST_D5"
+		(shape output)
+		(at 144.78 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ee1a98d2-e1c0-5368-9913-3e96967e7317")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "CMOS_D4"
+		(shape input)
+		(at 76.2 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "54640774-5374-580f-a969-0ced8d96ae6a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 203.2 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "HOST_D4"
+		(shape output)
+		(at 144.78 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5cbd2622-4548-5625-8c12-ec69c7186961")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "CMOS_D7"
+		(shape input)
+		(at 76.2 205.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "13508e1b-5d98-5f0b-aa57-1d25bdb55145")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 205.74 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "HOST_D7"
+		(shape output)
+		(at 144.78 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8050ee2e-8363-534c-a498-f46fd72b0fc0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9722,7 +9722,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 78.74 210.82 0)
+		(at 74.93 187.96 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9732,29 +9732,29 @@
 		(dnp no)
 		(uuid "ed7ba3d0-5573-51c3-8e0a-b45152f11c20")
 		(property "Reference" "R25"
-			(at 81.026 209.55 0)
+			(at 74.93 183.744 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify top)
 			)
 		)
 		(property "Value" "10k"
-			(at 81.026 212.09 0)
+			(at 74.93 186.044 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify top)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 78.74 210.82 0)
+			(at 74.93 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9765,7 +9765,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 210.82 0)
+			(at 74.93 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9776,7 +9776,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 78.74 210.82 0)
+			(at 74.93 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9787,7 +9787,7 @@
 			)
 		)
 		(property "MPN" "ERJ-2RKF1002X"
-			(at 78.74 210.82 0)
+			(at 74.93 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9798,7 +9798,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 78.74 210.82 0)
+			(at 74.93 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9825,7 +9825,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 78.74 214.63 0)
+		(at 68.58 187.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9835,7 +9835,7 @@
 		(dnp no)
 		(uuid "5fc733a3-8c4d-5543-a448-233d550c6dc1")
 		(property "Reference" "#PWR5013"
-			(at 78.74 214.63 0)
+			(at 68.58 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9846,7 +9846,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 78.74 217.77 0)
+			(at 68.58 191.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9858,7 +9858,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 78.74 214.63 0)
+			(at 68.58 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9869,7 +9869,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 214.63 0)
+			(at 68.58 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9880,7 +9880,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 78.74 214.63 0)
+			(at 68.58 187.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

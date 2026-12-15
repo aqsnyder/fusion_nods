@@ -17,13 +17,16 @@ BOSON = dict({'CMOS_D%d' % i: n for i, n in enumerate(CMOS_DATA_PINS)},
              USB_D_P=11, USB_D_N=9, USB_VBUS=15)
 
 # ---------------------------------------------------------------- buffers: core outputs, A (core) to B (host)
-# Channel order follows the board: each list is A1..A8 of one buffer, left to right as the nets leave J1.
-# None: a spare channel (input tied to ground, output open).
-BUFFERS = {
+# Channel order follows the board. The buffers sit on the top side with their A pins toward J1, so A8 is the
+# leftmost channel and A1 the rightmost (seen from the top, J2 at the bottom edge): each list below is written
+# left to right, as the nets leave J1, and reversed into A1..A8. None: a spare channel (input held low, output
+# open).
+_LEFT_TO_RIGHT = {
     'U6': ['CMOS_VALID', 'CMOS_D0', 'CMOS_HSYNC', 'CMOS_D1', 'CMOS_D3', 'CMOS_D11', 'CMOS_D9', 'CMOS_D15'],
     'U7': ['CMOS_D6', 'CMOS_PCLK', 'CMOS_VSYNC', 'CMOS_D2', 'CMOS_D12', 'CMOS_D10', 'UART_SOUT', 'CMOS_D13'],
     'U8': ['CMOS_D7', 'CMOS_D4', 'CMOS_D5', 'CMOS_D8', 'CMOS_D14', None, None, None],
 }
+BUFFERS = {ref: chans[::-1] for ref, chans in _LEFT_TO_RIGHT.items()}          # A1..A8
 # the net after the buffer's 33 ohm series resistor, on the host connector
 HOST_NAME = dict({'CMOS_D%d' % i: 'HOST_D%d' % i for i in range(16)},
                  CMOS_PCLK='HOST_PCLK', CMOS_VSYNC='HOST_VSYNC', CMOS_HSYNC='HOST_HSYNC', CMOS_VALID='HOST_VALID',

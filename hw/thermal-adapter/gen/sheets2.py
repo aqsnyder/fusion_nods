@@ -231,9 +231,11 @@ def host_sheet(page):
             x = spare[0][0] - 2
             for s in spare:
                 g.w(s, (x, s[1]))
-            g.w((x, spare[0][1]), (x, spare[-1][1] + 0.5))
-            g.gnd(g.vert('R25', x, spare[-1][1] + 0.5))
-    g.note('U8: three spare channels,\ninputs held low by R25.', 10, 82)
+            g.w((x, spare[0][1]), (x, spare[-1][1]))
+            g.horiz('R25', x - 3, spare[0][1], fields='above')
+            g.w((x - 3, spare[0][1]), (x - 4, spare[0][1]))
+            g.gnd((x - 4, spare[0][1]))
+    g.note('U8: three spare channels,\ninputs held low by R25.', 10, 70)
 
     # ---- host connector
     g.block(72, TOP, 136, 66, 'HOST CONNECTOR',
