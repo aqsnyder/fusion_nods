@@ -18,8 +18,24 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 | Lens | 12 mm f/1.4, 2/3" format or larger | 38.4 degrees horizontal on the crop. f/0.95 is the alternative (Q-12) |
 | Illuminator | One or two 850 nm LEDs (Osram SFH 4715AS class) behind a 35-40 degree lens | PWM dimmed, strobed in the exposure window |
 
-A quote for the SiOnyx XRB-1350 core is being requested (Q-5). It would replace the IMX585 only if it is sold
-to an individual and its internal pipeline delay is acceptable.
+## SiOnyx XRB-1350S option
+
+SiOnyx answered the quote request on 2026-12-15 (Q-5): XRB-1350S $1,500 direct (aerospace-grade XRB-1350
+$2,000), development kit free with the first S, EAR99, 90 us readout to line out, raw 10-bit MIPI and external
+sync available, interface documents under NDA only. The full comparison is in section 4.4 of the study.
+
+| | IMX585 mono | XRB-1350S |
+|---|---|---|
+| Lens for 40 deg | 12 mm f/1.4, 2/3" | 16 mm f/1.4, 1" |
+| Signal per sensor pixel, same f-number | 1 | about 2.7x from geometry, times an unmeasured NIR factor |
+| SNR at 1 mlux, equal resolution | 1 | *about 2.2-2.8x* |
+| Resolution on the display | 36 px/deg | 30.6 px/deg |
+| Display fit | 1:1 | 1.226x scaler into the same 1440x1080 window |
+| Power | *0.5 W* | 1.1 W |
+| Price each | $100-280 | $1,500 |
+
+Proposed (D-21): read the NDA and the interface document, then buy one core and test both sensors side by side
+at night (Q-25 to Q-27). The final unit's sensor is chosen from that test.
 
 ## What to expect at night
 
@@ -56,3 +72,4 @@ length, a collimated one may not. 940 nm is less visible but the sensor has roug
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).
 - [ ] Temporal noise reduction evaluated (Q-13).
 - [ ] Illuminator strobe aligned to the exposure window.
+- [ ] If the XRB-1350S is bought: side-by-side night test against the IMX585 (Q-27), then D-21 settled.

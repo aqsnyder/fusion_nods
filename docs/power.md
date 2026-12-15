@@ -24,6 +24,9 @@ on the prototype (Q-18).
 | **Total** | **3.5-4.6 W** | **5.2-6.0 W** |
 | IR illuminator, when on | +1 to 3 W | +1 to 3 W |
 
+If the SiOnyx XRB-1350S replaces the IMX585 (D-21), add about 0.6 W per eye: 1.1 W per core against about 0.5 W.
+The binocular total becomes *6.4-7.2 W*, about 5.0-5.6 h on two 21700 cells.
+
 | Measured | Prototype | Binocular | Date |
 |---|---|---|---|
 | Total at the battery connector | not yet | not yet | |

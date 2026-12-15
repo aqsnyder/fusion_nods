@@ -16,7 +16,9 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-2 | Professional or industrial grade Boson+? What does industrial buy in NETD? | $5,580 against about $6,700 | Same enquiry |
 | Q-3 | Does the bare Boson+ give 16-bit parallel CMOS on the 80-pin connector, and is a shutterless variant available with this lens? | THM-2, THM-6 | Same enquiry |
 | Q-4 | Does the Boson+ accept external sync as a slave, and on which pin? | The 7-8 ms thermal figure (6.3). Board C routes the pin either way | Same enquiry, and the current datasheet |
-| Q-5 | Will SiOnyx quote an XRB-1350 core to an individual, at what price, with what ECCN and pipeline delay? | Whether there is a better low-light sensor than the IMX585 (4.1) | Quote request being sent |
+| ~~Q-5~~ | ~~Will SiOnyx quote an XRB-1350 core to an individual, at what price, with what ECCN and pipeline delay?~~ | ~~Whether there is a better low-light sensor than the IMX585 (4.1)~~ | **Answered 2026-12-15:** sold direct, XRB-1350S $1,500, XRB-1350 $2,000, kit free with the first S; EAR99; 90 us readout to line out; raw 10-bit and external sync available; ICD under NDA. See 4.4 and D-21 |
+| Q-25 | Are the SiOnyx NDA's terms acceptable for a public repository: can code derived from the ICD (MCU driver, CSI-2 packet handling) be published, and may night-test comparisons be published? Term and residuals? | Whether the XQE can live in this repository or needs a private one (4.4) | Aaron to request and read the NDA |
+| Q-26 | From the SiOnyx ICD: external sync semantics (exposure and readout phase fixed to within a line?); latency in raw bypass; readout windowing and line time control; CSI-2 data type, embedded lines and clock mode; flex connector pinout and mating part; power sequencing | Gateware front end, board B adapter, the zero-skew scaler option (4.4) | After Q-25 |
 
 ## To settle from datasheets before a schematic
 
@@ -40,6 +42,7 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-16 | How objectionable is parallax inside 3 m, and is outline mode enough? | Use the prototype |
 | Q-17 | Is gyro reprojection worth having with the Boson+? | Measure thermal lag with sync first |
 | Q-18 | Real power and heat | Measure on the prototype; sizes the battery and the heat spreader |
+| Q-27 | XQE-1350 against IMX585 mono at night: SNR at equal angular resolution, quarter moon and clear moonless sky, both at 60 Hz with f/1.4 glass | Side-by-side raw frames of a grey-step target, sky brightness logged (4.4, D-21). Only if the XRB-1350S is bought |
 
 ## Mechanical and optical
 

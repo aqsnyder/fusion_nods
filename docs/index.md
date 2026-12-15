@@ -51,7 +51,7 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 
 ## Where to go next
 
-- [Architecture study](01-architecture-study.md): candidates, trade-offs and reasoning (revision C)
+- [Architecture study](01-architecture-study.md): candidates, trade-offs and reasoning (revision D)
 - [Requirements](requirements.md): numbered, testable
 - Subsystems: [Thermal](thermal.md), [Low light](low-light.md), [Display and optics](display-optics.md),
   [Processing and latency](processing.md), [Electronics and boards](boards.md), [Power](power.md),

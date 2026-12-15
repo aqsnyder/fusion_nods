@@ -14,10 +14,12 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 
 ## Phase 0: front end
 
-- [x] Architecture and component study, revision C.
+- [x] Architecture and component study, revision C; revision D adds the SiOnyx comparison (4.4).
 - [x] Repository laid out: requirements, decisions, open questions, subsystem pages.
 - [ ] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). **Done when** the answers are in [Thermal](thermal.md) and section 3.2 of the study.
-- [ ] SiOnyx quote requested (Q-5). **Done when** a quote or a refusal is logged in [Decisions](decisions.md).
+- [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
+- [ ] SiOnyx NDA read and, if acceptable, the interface document read (Q-25, Q-26). **Done when** Aaron has
+  decided whether to buy one XRB-1350S for the prototype (D-21).
 - [ ] kicad-fab-package can produce a release for the fab chosen for board C (Q-10).
 - [ ] Datasheets for the ECX335S, IMX585, Boson and Ti180 read against Q-6, Q-7, Q-8 and Q-11.
 
