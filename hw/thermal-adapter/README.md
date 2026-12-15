@@ -108,10 +108,10 @@ that is a timing constraint to write, not a problem.
 
 ## Open before an order
 
-- **J1 orientation and the core's mounting holes (Q-25).** The Boson's rear M1.6 hole positions are in FLIR's
+- **J1 orientation and the core's mounting holes (Q-28).** The Boson's rear M1.6 hole positions are in FLIR's
   Mechanical IDD, which needs a login. Revision 0.1 has no holes for the core; it is held by the connector
   alone. The silkscreen corner marks show the body from datasheet figure 5, ±1 mm.
-- **The FMC-to-QSE card (Q-26).** H1 and H2 are M3 slots on J2's axis, 29 mm apart ±1 mm, scaled from a photograph in
+- **The FMC-to-QSE card (Q-29).** H1 and H2 are M3 slots on J2's axis, 29 mm apart ±1 mm, scaled from a photograph in
   Efinix's user guide. Measure the card. Which way the board lies on the card (over it or off its edge) follows
   from where pin 1 of QSE1 is, which the documents do not show.
 - **Copper under J1.** The ground pins join a spine with ten small vias between the two pad rows, under solder

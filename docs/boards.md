@@ -24,7 +24,7 @@ Six boards, from section 11 of the [study](01-architecture-study.md). Each is a 
 | Link | Signals | Medium |
 |---|---|---|
 | B to A (x2) | MIPI CSI-2, 4 lanes plus clock; I2C; sync; sensor rails or raw supply | Micro-coax or FFC |
-| C to A | 16-bit parallel video with clock and valids at 1.8 V; UART; sync; supply | Prototype: board-to-board, Samtec QTE-020 on board C onto QSE1 of the kit's FMC-to-QSE card (D-21). Final unit: chosen with board A |
+| C to A | 16-bit parallel video with clock and valids at 1.8 V; UART; sync; supply | Prototype: board-to-board, Samtec QTE-020 on board C onto QSE1 of the kit's FMC-to-QSE card (D-22). Final unit: chosen with board A |
 | A to D (x2) | LVDS, 4 pairs plus clock; SPI; enables for sequencing; supply | FFC or flex tail |
 | E to A | 2S Li-ion, 6.0-8.4 V; gauge bus | Cable from the rear of the helmet |
 | F to A | Buttons or encoder; illuminator drive | Flex or wires |

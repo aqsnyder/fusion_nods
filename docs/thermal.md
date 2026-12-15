@@ -50,14 +50,14 @@ board's own [README](https://github.com/aqsnyder/fusion_nods/blob/main/hw/therma
 | | |
 |---|---|
 | Size | 51.5 x 46.0 mm, 4 layers: signals, ground, supply planes, signals |
-| Host | Plugs onto QSE1 of Efinix's FMC-to-QSE card on the development kit (D-21) |
-| Core I/O | Every signal buffered at 1.8 V with 33 ohm in series (D-22). Video and UART out through three SN74AVC8T245; UART in, sync and reset through single gates |
+| Host | Plugs onto QSE1 of Efinix's FMC-to-QSE card on the development kit (D-22) |
+| Core I/O | Every signal buffered at 1.8 V with 33 ohm in series (D-23). Video and UART out through three SN74AVC8T245; UART in, sync and reset through single gates |
 | Sync | `EXT_SYNC` through a direction-controlled buffer: the core drives the host, or the host drives the core (Q-4) |
 | Supply | 5 V from USB-C or the host, eFuse, 3.3 V buck, load switch (0.5 ms rise), ferrite bead. 1.8 V for the buffers from the switched rail |
 | USB | The core's USB 2.0 on the USB-C connector, so FLIR's software works on the bench without the FPGA |
 
-Open before an order: the connector's pad numbering against a real core and the core's mounting holes (Q-25),
-and the adapter card's standoff spacing and orientation (Q-26). See [Electronics and boards](boards.md).
+Open before an order: the connector's pad numbering against a real core and the core's mounting holes (Q-28),
+and the adapter card's standoff spacing and orientation (Q-29). See [Electronics and boards](boards.md).
 
 ## What the stand-in cannot show
 
@@ -68,7 +68,7 @@ Both wait for the Boson+.
 
 ## Bring-up checklist (Boson 320 first)
 
-- [ ] Mating connector's 3V3 and GND pads checked with a meter against the core's connector (Q-25).
+- [ ] Mating connector's 3V3 and GND pads checked with a meter against the core's connector (Q-28).
 - [ ] Rails measured with no core fitted.
 - [ ] Logic levels and sync pulse checked on a scope at the connector.
 - [ ] Core answers on UART.
