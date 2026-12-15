@@ -1,0 +1,22 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Gateware build output (Efinity)
+gateware/**/outflow/
+gateware/**/work_*/
+gateware/**/*.bit
+gateware/**/*.hex
+
+# Firmware build output
+firmware/**/build/
+
+# Scratch output
+/out/

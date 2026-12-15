@@ -1,0 +1,85 @@
+# CLAUDE.md: handoff for working sessions
+
+This repository is a **head-mounted thermal + digital low-light fusion goggle**, built from commercial parts for
+Aaron's personal use. The final unit is binocular (one FLIR Boson+ 640 fused into both eyes; per eye a Sony
+IMX585 mono and a Sony ECX335S micro-OLED; one Efinix Ti180 FPGA). A monocular bench prototype on the Ti180
+development kit, with a used Boson 320 as the thermal stand-in, comes first. Right now the repository holds
+**documents only**. Read this file, then the docs below, before changing anything.
+
+## Who and why
+
+- Owner: Aaron (GitHub `aqsnyder`). Experienced hardware engineer: KiCad, board bring-up, contract fabs.
+  Engineering depth is welcome; don't explain basics.
+- Goal: the most capable system (D-1). Cost is secondary to performance, but the $5,580 thermal core has no
+  spare, so nothing touches it until it is proven on cheaper hardware.
+- The repository is **public**.
+
+## Export control
+
+A 30/60 Hz thermal core and the finished goggle are controlled under the EAR (ECCN 6A003.b.4). Keep the notice
+on the README and `docs/export-control.md` intact. Do not commit vendor documents that came with an export or
+non-disclosure restriction; link to the vendor instead.
+
+## Read first
+
+| File | What it gives you |
+|---|---|
+| `docs/01-architecture-study.md` | The study (revision C): candidates, trade-offs, budgets, sources. Other documents cite its section numbers, so don't renumber sections. |
+| `docs/requirements.md` | Numbered requirements (SYS-, LAT-, THM-, LL-, DSP-, REG-, PWR-, MEC-, EXP-). Cite IDs in commits, schematics and tests. |
+| `docs/decisions.md` | D-1 onward. Confirmed means Aaron said so. Don't silently contradict one; add a superseding entry. |
+| `docs/open-questions.md` | Q-1 onward. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
+| `docs/roadmap.md` | Phased tasks with done-when lines. **Start here for what to do next.** |
+| `docs/thermal.md`, `low-light.md`, `display-optics.md`, `processing.md`, `power.md`, `mechanical.md` | One working page per subsystem: chosen parts, interfaces, bring-up checklists. |
+| `docs/boards.md`, `hw/README.md` | The six boards, their folder names, and how `hw/` is set up. |
+| `bom/` | What things cost and, later, what was paid. |
+
+## Conventions
+
+- **Estimates are marked.** In the study, `[V]` is a figure checked on a vendor page and `[E]` an engineering
+  estimate. On the other pages, estimates sit under a `{: .guess }` callout or in *italics*. When a measurement
+  or a quote replaces one, change the number, give the source and date, and close the open question.
+- **The study is the record of reasoning; the subsystem pages are the working state.** New findings go on the
+  subsystem page and, when they change a conclusion, into a new study revision.
+- **Decisions and questions keep their IDs.** Strike or supersede, never renumber.
+- Docs are Jekyll + just-the-docs, meant for GitHub Pages from `/docs` on `main`. Every page needs front matter
+  with `title` and `nav_order`. Link between pages with relative `.md` links, and to files outside `docs/` with
+  full GitHub URLs. Diagrams are Mermaid code blocks or SVG files in `docs/assets/img/`.
+- After editing `bom/parts.csv`, run `python3 bom/bom_cost.py` and paste the table into `docs/cost.md`.
+- Never put Aaron's personal email address or vendor correspondence in the repository.
+- Work on a branch and open a pull request against `main`.
+
+## Layout
+
+| Path | What goes there |
+|---|---|
+| `docs/` | Documentation site |
+| `bom/` | Programme parts and cost |
+| `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
+| `gateware/` | Efinity project and RTL for the Ti180 |
+| `firmware/` | Microcontroller firmware |
+| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files |
+
+## ECAD tools (KiCad sessions)
+
+Use Aaron's own KiCad 10 tools for every board. Each repository's README is the manual; don't reinvent what
+they do.
+
+| Tool | Use it for |
+|---|---|
+| [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) | `init-repo` once, then `new-board hw/<board>` per board. Gives the title block, front pages, fab profiles and checks, net classes and the `hardware` CI workflow. Don't edit the files it copies into `hw/`. |
+| [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) | Every non-stock part, with a 3D model, into `hw/lib`. |
+| [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance) | Every switching converter's hot loop, in `hw/<board>/<board>.loops.toml`. The 10 V OLED boost and the FPGA core rail matter most. |
+| [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings, pick list and order sheet for hand-built prototypes. |
+| [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). |
+
+Mechanics are in Onshape (link in `mechanical/README.md`). Board outlines and connector positions come from
+there through `mechanical/ecad/`, and each board's STEP goes back for a fit check.
+
+## Things to check with Aaron before doing
+
+- Anything that costs money: ordering boards or parts.
+- Anything sent to a vendor or distributor.
+- Choosing between options an open question lists, when the choice is hard to reverse (connector families,
+  stack-ups, the MCU).
+- Changing a Confirmed decision.
+- Connecting anything new to a Boson+ or an ECX335S.

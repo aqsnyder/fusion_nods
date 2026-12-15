@@ -1,0 +1,53 @@
+---
+title: Open questions
+nav_order: 12
+---
+
+# Open questions
+
+Each one names what answers it. When one is answered, record it in [Decisions](decisions.md), update the
+affected page, and strike the row here. Section numbers refer to the [study](01-architecture-study.md).
+
+## Waiting on a vendor
+
+| ID | Question | Why it matters | State |
+|---|---|---|---|
+| Q-1 | Boson+ 640 with the 50 degree lens: exact part numbers and prices per grade | Order, cost (13) | Asked GroupGets 2026-12-14, no reply yet |
+| Q-2 | Professional or industrial grade Boson+? What does industrial buy in NETD? | $5,580 against about $6,700 | Same enquiry |
+| Q-3 | Does the bare Boson+ give 16-bit parallel CMOS on the 80-pin connector, and is a shutterless variant available with this lens? | THM-2, THM-6 | Same enquiry |
+| Q-4 | Does the Boson+ accept external sync as a slave, and on which pin? | The 7-8 ms thermal figure (6.3). Board C routes the pin either way | Same enquiry, and the current datasheet |
+| Q-5 | Will SiOnyx quote an XRB-1350 core to an individual, at what price, with what ECCN and pipeline delay? | Whether there is a better low-light sensor than the IMX585 (4.1) | Quote request being sent |
+
+## To settle from datasheets before a schematic
+
+| ID | Question | How to answer |
+|---|---|---|
+| Q-6 | ECX335S link format (single or dual LVDS), rails and power sequencing | Sony datasheet; then confirm on the vendor HDMI driver board with a scope |
+| Q-7 | IMX585 slave (external sync) mode for simultaneous exposure of two sensors | Sony datasheet and the module vendor |
+| Q-8 | Ti180 J484: number of hard MIPI RX blocks, LPDDR4 controller limits, LVDS rate at 148.5 MHz | Efinix datasheet and a pin-planning pass in Efinity |
+| Q-9 | Microcontroller: STM32G4/H5 or RP2350 | Pick during main-board schematic; the dev-kit stage can use either |
+| Q-10 | Which fab and stack-up for each board | Fab output thread for kicad-fab-package; impedance needs of boards A, B, D |
+| Q-11 | Boson 80-pin mating connector part number, height, and series termination values | Boson datasheet and integration guide; board C |
+
+## To settle on the bench (stage 1)
+
+| ID | Question | How to answer |
+|---|---|---|
+| Q-12 | Is f/1.4 enough, or is an f/0.95 lens worth three times the mass? | Night signal-to-noise measured at known illuminance |
+| Q-13 | Is temporal noise reduction needed from the first build? | Same test |
+| Q-14 | Does the ECX335S add delay of its own? | Latency rig |
+| Q-15 | Does the full binocular design fit the Ti180? | Trial place and route with two channels |
+| Q-16 | How objectionable is parallax inside 3 m, and is outline mode enough? | Use the prototype |
+| Q-17 | Is gyro reprojection worth having with the Boson+? | Measure thermal lag with sync first |
+| Q-18 | Real power and heat | Measure on the prototype; sizes the battery and the heat spreader |
+
+## Mechanical and optical
+
+| ID | Question | How to answer |
+|---|---|---|
+| Q-19 | Does the Boson+ lens barrel fit between two low-light lenses at 64 mm IPD, or does the thermal axis go 20-30 mm above? | Barrel diameter from the FLIR drawing; layout in Onshape |
+| Q-20 | Helmet interface: Wilcox G24-pattern dovetail or PVS-14 J-arm | Aaron's helmet and mount |
+| Q-21 | Eyepiece: catalogue-lens design or moulded singlets, and who ray-traces it | Requirements from prototype use (9.2 item 4) |
+| Q-22 | Low-light lens mount: C or CS, external focus or fixed at hyperfocal | Lens choice after Q-12 |
+| Q-23 | Battery: two cells (36 Wh, 140 g) or four (72 Wh, 280 g) | Head-unit mass once known; counterweight |
+| Q-24 | Are the OPE07 prism eyepieces sold with the Tindie panel any use? | Buy one, about $30 |

@@ -1,0 +1,55 @@
+---
+title: Power and battery
+nav_order: 9
+---
+
+# Power and battery
+
+Reasoning is in section 10.1 of the [study](01-architecture-study.md). Requirements: PWR-1 to PWR-4.
+
+## Budget
+
+{: .guess }
+Estimates. The FPGA figure comes from the Efinity power tool once a design exists, and everything is measured
+on the prototype (Q-18).
+
+| Load | Monocular prototype | Final binocular |
+|---|---|---|
+| Thermal core | 0.5-1.0 W | 1.0 W |
+| IMX585 | 0.5 W | 1.0 W |
+| FPGA and LPDDR4 | 1.5-2.0 W | 1.8-2.3 W |
+| OLED at night brightness | 0.3 W | 0.6 W |
+| MCU, IMU, clocks | 0.15 W | 0.15 W |
+| Converter losses at 85-88% | 0.5-0.6 W | 0.7-0.8 W |
+| **Total** | **3.5-4.6 W** | **5.2-6.0 W** |
+| IR illuminator, when on | +1 to 3 W | +1 to 3 W |
+
+| Measured | Prototype | Binocular | Date |
+|---|---|---|---|
+| Total at the battery connector | not yet | not yet | |
+
+## Battery
+
+2S Li-ion in a pack at the rear of the helmet, where it counterweights the head unit.
+
+| Pack | Energy | Mass | Runtime, binocular | With illuminator on |
+|---|---|---|---|---|
+| 2 x 21700 (2S1P) | about 36 Wh | 140 g | about 6 h | about 4 h |
+| 4 x 21700 (2S2P) | 72 Wh | 280 g | about 12 h | about 8 h |
+
+Two or four cells is open (Q-23). Board E carries protection, a fuel gauge, USB-C charging and the output
+connector.
+
+## Rails
+
+| Rail | Loads | Notes |
+|---|---|---|
+| 6.0-8.4 V input | Everything | From board E by cable |
+| FPGA core and I/O rails, LPDDR4 rails | Ti180, memory | On board A. The core rail's hot loop is one of the two that matter most |
+| 3.3 V clean | Thermal core | On board C |
+| 1.8 V | Thermal core logic levels | On board C |
+| 1.8 V, 3.3 V, 10 V | ECX335S | On board D, sequenced in hardware (PWR-3). The 10 V boost is the other hot loop that matters most |
+| Sensor rails per the Sony datasheet | IMX585 | On the module, later on board B from LDOs |
+
+The rail list is filled in with voltages, currents and converter part numbers as each board's schematic is
+drawn.

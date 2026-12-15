@@ -1,3 +1,8 @@
+---
+title: Architecture study
+nav_order: 2
+---
+
 # Fusion goggle architecture and component selection study
 
 Revision C, 2026-12-14. Status: configuration chosen, nothing built or measured yet.
