@@ -50,7 +50,19 @@ spent before the Boson+ has to be ordered.
 | Lenses: f/1.4 or a pair of f/0.95 | Up to about $700 | Q-12 |
 | Custom eyepieces | $300-800 | Q-21 |
 | Helmet mount: clone or genuine | $80-400 | Q-20 |
+| SiOnyx XRB-1350S (D-21) | +$1.9-2.2k to test one in the prototype; +$2.4-3.5k if the final unit switches to two | Q-25 to Q-27 |
 | Sales tax and shipping | Not included | |
+
+## Options not in the total
+
+| Option | Price | Basis | Notes |
+|---|---|---|---|
+| SiOnyx XRB-1350S core | $1,500 each | Quoted by SiOnyx 2026-12-15 | Sold direct, EAR99. -20 to +55 C |
+| SiOnyx XRB-1350 core (aerospace grade) | $2,000 each | Quoted by SiOnyx 2026-12-15 | -40 to +65 C. Not proposed |
+| SiOnyx XRB-PDK development kit | $1,500; free with the first XRB-1350S | Quoted by SiOnyx 2026-12-15 | USB-C to a PC at 60 fps; MIPI breakout |
+| 16 mm f/1.4 1" C-mount lens (Kowa LM16HC class) | EUR 419 list | [V] Basler shop | One per XRB core |
+
+These go into `bom/parts.csv` only if Aaron decides to buy (D-21), so the totals above stay the IMX585 plan.
 
 ## Spent so far
 

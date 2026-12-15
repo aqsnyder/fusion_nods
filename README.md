@@ -4,7 +4,7 @@ A home-built, head-mounted goggle that overlays long-wave thermal imagery on dig
 from parts an individual in the US can buy. The final unit is binocular: one thermal core fused into both eyes
 (the same arrangement as the ENVG-B), with under 10 ms from glass to glass on both channels.
 
-**Status (2026-12-15):** front-end study finished (revision C) and the configuration is chosen. Nothing is
+**Status (2026-12-15):** front-end study finished (revision D) and the configuration is chosen. Nothing is
 built, ordered or measured yet. The first board, the thermal adapter (board C), is about to start in KiCad.
 
 > **Export control.** A 30/60 Hz thermal core, and any goggle built around one, is controlled under the US
@@ -60,7 +60,7 @@ flowchart LR
 | Doc | |
 |---|---|
 | [Overview](docs/index.md) | The project on one page |
-| [Architecture study](docs/01-architecture-study.md) | Revision C. Candidates, trade-offs and the reasoning behind every choice |
+| [Architecture study](docs/01-architecture-study.md) | Revision D. Candidates, trade-offs and the reasoning behind every choice |
 | [Requirements](docs/requirements.md) | Numbered and testable |
 | [Thermal channel](docs/thermal.md) | Boson+ 640, its interface, and the Boson 320 stand-in |
 | [Low-light channel](docs/low-light.md) | IMX585, lens, IR illuminator |
