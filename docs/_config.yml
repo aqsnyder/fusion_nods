@@ -1,0 +1,26 @@
+title: Fusion NODs
+description: A home-built binocular goggle that fuses long-wave thermal with digital low-light imagery.
+remote_theme: just-the-docs/just-the-docs@v0.10.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+mermaid:
+  version: "10.9.1"
+aux_links:
+  "Repo on GitHub": "https://github.com/aqsnyder/fusion_nods"
+callouts:
+  guess:
+    title: Estimate
+    color: yellow
+  decision:
+    title: Decision
+    color: blue
+  question:
+    title: Open question
+    color: purple
+  important:
+    title: Important
+    color: red
