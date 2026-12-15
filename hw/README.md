@@ -1,8 +1,8 @@
 # Hardware (KiCad 10)
 
 One KiCad project per board, laid out by
-[kicad-project-template](https://github.com/aqsnyder/kicad-project-template). Nothing is set up here yet: the
-first board session runs `init-repo` and `new-board`, which create everything below.
+[kicad-project-template](https://github.com/aqsnyder/kicad-project-template). `init-repo` (library prefix `fn_`)
+and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only need `new-board`.
 
 ## Boards
 
@@ -10,7 +10,7 @@ first board session runs `init-repo` and `new-board`, which create everything be
 |---|---|---|---|
 | A. Main (Ti180, LPDDR4, MCU, IMU, regulators) | `hw/main-board/` | 1 | Not started |
 | B. Low-light sensor carrier (IMX585) | `hw/sensor-board/` | 2 | Not started; purchased module first |
-| C. Thermal adapter (Boson 80-pin) | `hw/thermal-adapter/` | 1 | First board |
+| C. Thermal adapter (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
 | D. Display (ECX335S, 10 V boost, sequencing) | `hw/display-board/` | 2 | Not started |
 | E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Not started |
 | F. UI (buttons or encoder, illuminator driver) | `hw/ui-board/` | 1 | Not started |
@@ -18,7 +18,7 @@ first board session runs `init-repo` and `new-board`, which create everything be
 Contents, stack-ups and what joins the boards: [docs/boards.md](../docs/boards.md). The folder name becomes the
 KiCad project name and the prefix of every fab output, so keep to the names above.
 
-## Layout after setup
+## Layout
 
 ```text
 kicad-fab.toml                     kicad-fab-package settings (repository root)
@@ -35,7 +35,7 @@ hw/
     mfg/v<revision>/               released fab package for that revision
 ```
 
-## Setting up (first board session)
+## How it was set up, and adding a board
 
 ```bash
 git clone https://github.com/aqsnyder/kicad-project-template ~/src/kicad-project-template
@@ -45,8 +45,8 @@ python3 ~/src/kicad-project-template/scripts/kicad_template.py new-board hw/ther
     --title "Thermal adapter" --project "Fusion NODs" --company "Aaron Snyder" --revision 0.1
 ```
 
-`fn_` is a suggested library prefix (`fn_connectors`, `fn_power_management`, ...). Change it before
-`init-repo` if another is wanted; it is awkward to change afterwards. The template's README is the manual for
+For another board, run only the `new-board` line with its folder and title. The library prefix is `fn_`
+(`fn_connectors`, `fn_power_management`, ...); it is awkward to change once parts use it. The template's README is the manual for
 everything in this folder.
 
 ## Rules

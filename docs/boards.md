@@ -14,7 +14,7 @@ Six boards, from section 11 of the [study](01-architecture-study.md). Each is a 
 |---|---|---|---|---|---|
 | A. Main | `hw/main-board/` | 1 | Ti180, LPDDR4, configuration flash, MCU, IMU, point-of-load regulators, connectors | 8 layer, 0.65-0.8 mm BGA, controlled impedance, about 45 x 45 mm | Phase 3. The development kit stands in |
 | B. Low-light sensor | `hw/sensor-board/` | 2 | Custom IMX585 carrier with LDOs and oscillator | 6 layer, 100 ohm pairs, micro-coax or FFC to A | Later. A purchased module stands in |
-| C. Thermal adapter | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART | 4 layer. The only board that changes if the core changes | **First board, starting** |
+| C. Thermal adapter | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART | 4 layer, 51.5 x 46 mm. The only board that changes if the core changes | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | D. Display | `hw/display-board/` | 2 | OLED FPC connector, 10 V boost and sequencing, LVDS input | 4 layer rigid-flex, or rigid with FFC | Phase 1 or 3 |
 | E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 4 layer | Phase 3 |
 | F. UI | `hw/ui-board/` | 1 | Buttons or encoder, illuminator LED driver | 2 layer or flex | Phase 3 |
@@ -24,7 +24,7 @@ Six boards, from section 11 of the [study](01-architecture-study.md). Each is a 
 | Link | Signals | Medium |
 |---|---|---|
 | B to A (x2) | MIPI CSI-2, 4 lanes plus clock; I2C; sync; sensor rails or raw supply | Micro-coax or FFC |
-| C to A | 16-bit parallel video with clock and valids at 1.8 V; UART; sync; supply | Board-to-board or FFC, to be chosen with board C |
+| C to A | 16-bit parallel video with clock and valids at 1.8 V; UART; sync; supply | Prototype: board-to-board, Samtec QTE-020 on board C onto QSE1 of the kit's FMC-to-QSE card (D-21). Final unit: chosen with board A |
 | A to D (x2) | LVDS, 4 pairs plus clock; SPI; enables for sequencing; supply | FFC or flex tail |
 | E to A | 2S Li-ion, 6.0-8.4 V; gauge bus | Cable from the rear of the helmet |
 | F to A | Buttons or encoder; illuminator drive | Flex or wires |

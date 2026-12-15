@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """layout: build the thermal adapter's board from the schematic, with KiCad's Python (pcbnew).
 
-usage (from the repository root, inside the KiCad 10 container or any machine with pcbnew):
+usage (from the repository root, inside the KiCad 10 container or any machine with pcbnew; see gen/README.md):
     python3 hw/thermal-adapter/gen/layout.py build  WORK     # footprints, outline, planes, fixed copper; WORK/board.dsn
-    java -jar freerouting.jar -de WORK/board.dsn -do WORK/board.ses -mp 30     (signals only; see gen/README.md)
-    python3 hw/thermal-adapter/gen/layout.py finish WORK     # read WORK/board.ses, stitch ground, fill, save
+    java -jar freerouting-1.9.0.jar -de WORK/board.dsn -do WORK/board.ses -mp 40 -da
+    python3 hw/thermal-adapter/gen/layout.py finish WORK     # read WORK/board.ses, add plane vias, fill, save
 
-What is fixed by this script: the board outline, every placement (PLACE), the four layers and their planes, the
-buck converter's hot loop, the ground spine under J1, the power vias, the silkscreen. What the autorouter does:
-the signal tracks between those. Change a table here and run all three steps again; do not move parts in the
-board editor, the next run would put them back.
+What this script fixes: the board outline, every placement (PLACE), the four layers and their planes, the supply
+path from USB-C to the core, the buck converter's hot loop, the ground spine and the fan-out vias at J1, the
+ground of J2, the keep-out areas, the silkscreen. What the autorouter does: the signal tracks between those.
+finish() then gives every ground and supply pad that is still on its own a via to its plane. Change a table
+here and run all three steps again; do not move parts in the board editor, the next run would put them back.
 
 Frame: millimetres, x to the right and y down as in KiCad, origin at the centre of J1 (the Boson connector).
 ORIGIN is where that point lies on the KiCad page.

@@ -132,7 +132,7 @@
 		)
 		(uuid "f407a9e5-4016-51cc-a4dc-3430346224ff")
 	)
-	(text "CMOS_*, HOST_*, BOSON_*, Net-(RN*, Net-(U9-B), /Buffers and host/*, /Boson core/* (V ..."
+	(text "CMOS_*, HOST_*, BOSON_*, Net-(RN*, Net-(U9-B), /Buffers and host/*, /Boson core/*, US ..."
 		(exclude_from_sim no)
 		(at 304.06 238.53 0)
 		(effects

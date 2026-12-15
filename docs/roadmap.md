@@ -36,9 +36,9 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ### 1B: board C, thermal adapter
 
-- [ ] `hw/` set up from kicad-project-template; `hw/thermal-adapter/` created.
-- [ ] Schematic: 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART, connector to the dev kit. **Done when** ERC is clean and Q-11 is closed.
-- [ ] Layout, DRC, fab check, loop-inductance check on any converter. **Done when** the `hardware` workflow passes.
+- [x] `hw/` set up from kicad-project-template; `hw/thermal-adapter/` created.
+- [x] Schematic: 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART, connector to the dev kit. **Done when** ERC is clean and Q-11 is closed. Revision 0.1, 2026-12-15.
+- [ ] Layout, DRC, fab check, loop-inductance check on any converter. **Done when** the `hardware` workflow passes. Revision 0.1 is routed and passes each check when run by hand; Q-25 and Q-26 are open before an order.
 - [ ] Fab package released on an `hw-v*` tag and boards ordered (Aaron places the order).
 - [ ] Bring-up on the Boson 320. **Done when** rails, levels and sync are measured and raw video reaches the FPGA (THM-4).
 

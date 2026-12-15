@@ -15,7 +15,7 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-1 | Boson+ 640 with the 50 degree lens: exact part numbers and prices per grade | Order, cost (13) | Asked GroupGets 2026-12-14, no reply yet |
 | Q-2 | Professional or industrial grade Boson+? What does industrial buy in NETD? | $5,580 against about $6,700 | Same enquiry |
 | Q-3 | Does the bare Boson+ give 16-bit parallel CMOS on the 80-pin connector, and is a shutterless variant available with this lens? | THM-2, THM-6 | Same enquiry |
-| Q-4 | Does the Boson+ accept external sync as a slave, and on which pin? | The 7-8 ms thermal figure (6.3). Board C routes the pin either way | Same enquiry, and the current datasheet |
+| Q-4 | Does the Boson+ accept external sync as a slave, and on which pin? | The 7-8 ms thermal figure (6.3). Board C routes the pin either way | Same enquiry. The pin is known: `EXT_SYNC`, pin 72, in the Boson datasheet (102-2013-40 rev 340, read 2026-12-15). Board C drives it from the host or reads it, chosen by `HOST_SYNC_DIR`. Whether the Boson+ runs as a slave is still with the distributor |
 | Q-5 | Will SiOnyx quote an XRB-1350 core to an individual, at what price, with what ECCN and pipeline delay? | Whether there is a better low-light sensor than the IMX585 (4.1) | Quote request being sent |
 
 ## To settle from datasheets before a schematic
@@ -26,8 +26,8 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-7 | IMX585 slave (external sync) mode for simultaneous exposure of two sensors | Sony datasheet and the module vendor |
 | Q-8 | Ti180 J484: number of hard MIPI RX blocks, LPDDR4 controller limits, LVDS rate at 148.5 MHz | Efinix datasheet and a pin-planning pass in Efinity |
 | Q-9 | Microcontroller: STM32G4/H5 or RP2350 | Pick during main-board schematic; the dev-kit stage can use either |
-| Q-10 | Which fab and stack-up for each board | Fab output thread for kicad-fab-package; impedance needs of boards A, B, D |
-| Q-11 | Boson 80-pin mating connector part number, height, and series termination values | Boson datasheet and integration guide; board C |
+| Q-10 | Which fab and stack-up for each board | Fab output thread for kicad-fab-package; impedance needs of boards A, B, D. Board C is drawn to the `pcbway-standard` profile with a nominal 1.6 mm four-layer stack and no impedance control; it also passes `jlcpcb-multilayer`. The fab is Aaron's choice at order time |
+| ~~Q-11~~ | ~~Boson 80-pin mating connector part number, height, and series termination values~~ | **Answered 2026-12-15** from the Boson datasheet (102-2013-40 rev 340): the mate is Hirose DF40HC(4.0)-80DS-0.4V(51), 4.0 mm stack height. FLIR gives no termination value; board C buffers every signal and puts 33 ohm in series at the buffer outputs (D-22). The connector's pad numbering on the board still has to be checked against a real core: Q-25 |
 
 ## To settle on the bench (stage 1)
 
@@ -51,3 +51,5 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-22 | Low-light lens mount: C or CS, external focus or fixed at hyperfocal | Lens choice after Q-12 |
 | Q-23 | Battery: two cells (36 Wh, 140 g) or four (72 Wh, 280 g) | Head-unit mass once known; counterweight |
 | Q-24 | Are the OPE07 prism eyepieces sold with the Tindie panel any use? | Buy one, about $30 |
+| Q-25 | Board C against a real Boson: is the mating connector's pad numbering the right way round, and where are the core's rear M1.6 mounting holes? | The pad numbering follows FLIR's rear-view figure, not a part in hand; a mirrored connector puts 3.3 V on the wrong pins. Check 3V3 and GND pads with a meter against the Boson 320 before plugging. Hole positions from FLIR's mechanical interface drawing (needs a FLIR login) or measured on the core; revision 0.1 has no core mounting holes |
+| Q-26 | FMC-to-QSE card: standoff hole spacing at QSE1, and which way board C lies on the card | Measure the card in the kit. Revision 0.1 has M3 slots at 29 mm, scaled from a photo; Efinix's documents do not show where pin 1 of QSE1 is on the card |
