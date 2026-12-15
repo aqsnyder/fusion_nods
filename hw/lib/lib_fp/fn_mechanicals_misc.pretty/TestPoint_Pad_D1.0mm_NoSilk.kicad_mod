@@ -1,0 +1,74 @@
+(footprint "TestPoint_Pad_D1.0mm_NoSilk"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
+	(tags "test point SMD pad")
+	(property "Reference" "REF**"
+		(at 0 -1.4 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "2ef36cf1-d160-571b-b0d8-aa110498c595")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TestPoint_Pad_D1.0mm_NoSilk"
+		(at 0 1.4 0)
+		(layer "F.Fab")
+		(uuid "c93b63df-a8ac-5d18-9ab1-d060e3d07fb7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "19fd4608-93e1-540a-a019-290b62220246")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d3714403-ecdd-583e-b434-b4039b5acb1d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask")
+		(uuid "ba78007d-5656-5226-8c75-ba0c80720d80")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.75 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d7e7c28a-faf7-5fbc-b5da-846be5359cf2")
+	)
+	(embedded_fonts no)
+)
