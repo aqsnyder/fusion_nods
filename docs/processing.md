@@ -71,6 +71,14 @@ If the Boson+ cannot be slaved (Q-4) it free-runs at 6-23 ms, 14 ms on average.
 An LED and a hot resistor in front of the lenses, a photodiode on the eyepiece, a scope on both. This rig is
 built early in stage 1 and is the acceptance test for any thermal core.
 
+## Low-light front end, two sensors
+
+The front end is written with the sensor as a parameter so the prototype can run either the IMX585 or the SiOnyx
+XRB-1350S (D-21, study 4.4): CSI-2 lane rate, crop, scale (1:1 for the IMX585, 1.226x polyphase for the XQE
+with a 16 mm lens), defect correction (static map or dynamic), and sync direction (sensor as master, or the FPGA
+timing generator driving both sensors and the Boson). The XQE adds 2-3 lines for the scaler, and up to about
+2 ms of FIFO at the top of the frame if it cannot window its readout to the used rows (Q-26).
+
 ## Gateware function list
 
 CSI-2 receive; fixed-pattern, defect and gain correction; temporal noise reduction; thermal capture, frame

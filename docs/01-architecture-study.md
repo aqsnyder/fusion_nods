@@ -5,14 +5,16 @@ nav_order: 2
 
 # Fusion goggle architecture and component selection study
 
-Revision C, 2026-12-14. Status: configuration chosen, nothing built or measured yet.
+Revision D, 2026-12-15. Status: configuration chosen, nothing built or measured yet. Revision D adds SiOnyx's
+answers to the quote request and a head-to-head comparison of the XRB-1350S core with the IMX585 (4.4); it
+does not change the chosen configuration.
 
 **Decision (Aaron, 2026-12-14): build the most capable system. The final unit is binocular with a new Teledyne
 FLIR Boson+ 640. A monocular prototype with cheaper hardware comes first where it teaches something.** The
 original $3-6k parts target no longer applies. Revision A's imported-core analysis is kept as the fallback.
 
 How to read the numbers: **[V]** means checked against a vendor or distributor page on 2026-12-13/14 (links in
-section 12). **[E]** means an engineering estimate or a figure from memory of a datasheet that must be confirmed
+section 16). **[Q]** means stated by the vendor in reply to a quote request, with the date. **[E]** means an engineering estimate or a figure from memory of a datasheet that must be confirmed
 against the current datasheet before it is designed in. Anything unmarked is arithmetic from the marked inputs.
 
 ## 1. Summary
@@ -39,7 +41,9 @@ FPGA with LPDDR4 for both channels; small MCU for control; IMU; remote battery p
 Prototype configuration: one eye of the above, with a used Boson 320 ($340-380 [V]) standing in for the Boson+
 on the same connector. Section 9 says what each stage is for.
 
-Still open: whether to request a quote for the SiOnyx core (section 4).
+Still open: whether to pursue the SiOnyx XRB-1350S core. SiOnyx quoted it on 2026-12-15 ($1,500, EAR99, raw
+10-bit MIPI, external sync, documents under NDA). Section 4.4 compares it with the IMX585 and proposes testing
+both in the prototype (D-21).
 
 ## 2. System architecture
 
@@ -145,7 +149,7 @@ number; whether external frame sync exists.
 | Sensor | Format | Pixel | Rate | Interface | Price | Notes |
 |---|---|---|---|---|---|---|
 | Sony IMX585-AAMJ1 (mono), STARVIS 2 | 1/1.2", 3840x2160 | 2.9 um (5.8 um binned) [V] | up to 90 fps [V] | MIPI CSI-2 4 lane | Module about $70-280 [V, RMB 500-2000]; InnoMaker CAM-IMX585-Mono on Amazon US, Soho Enterprise SE-SB8M-IMX585, Leopard LI-IMX585 | Recommended. Mono version has no Bayer filter and no IR-cut, which is worth about 2-3x in signal at night [E]. Bare sensor is stocked by Framos and LCSC for a later custom carrier. |
-| SiOnyx XRB-1350 core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | Quote only [V] | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made. Built-in FPGA pipeline of unknown latency. Sales are aimed at OEMs; an individual may or may not get a quote. |
+| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | $1,500 direct to an individual; aerospace-grade XRB-1350 $2,000; development kit free with the first XRB-1350S [Q 2026-12-15] | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. |
 | Sony IMX662 / IMX462 | 1/2.8", 1920x1080 | 2.9 um | 60-90 fps | MIPI 2/4 lane | $20-80 [V] | Same pixel as the IMX585 with a quarter of the area. A cheap bench stand-in, and it works with small light M12 lenses. |
 | Sony IMX678 | 1/1.8", 4K | 2.0 um | 60 fps | MIPI | $35-125 [V] | Smaller pixel, worse at night than IMX585. |
 | Gpixel GSENSE400BSI/2020BSI (sCMOS) | 1.2-2", 4 MP | 6.5-11 um | 24-48 fps | LVDS | $1.5-4k [E] | Best silicon available, but slow, power hungry and expensive. Rejected. |
@@ -171,6 +175,231 @@ Use LEDs, not lasers. One or two 850 nm emitters (Osram SFH 4715AS class, about 
 the IMX585 has roughly half the response there [E]. Keep to IEC 62471 exempt/RG1 exposure limits; a diffused LED
 at this power does at arm's length, a collimated one may not. IR lasers above Class 1 are restricted for
 consumer sale by FDA rules and add eye-safety risk for no benefit at these ranges.
+
+### 4.4 SiOnyx XRB-1350S against the IMX585 (added in revision D)
+
+SiOnyx answered the quote request on 2026-12-15. Figures from that reply are marked **[Q]**. Nothing below
+comes from the interface control document, which SiOnyx releases only under a non-disclosure agreement (NDA),
+and nothing from it may be added to this public repository (see [export control](export-control.md) rule 3).
+
+**What SiOnyx said [Q]**
+
+| Question | Answer |
+|---|---|
+| Price | XRB-1350S $1,500; XRB-1350 $2,000. Sold direct to an individual, no dealer |
+| Variants | XRB-1350S: -20 to +55 C. XRB-1350 (aerospace grade): -40 to +65 C. Otherwise the same core |
+| Development kit | XRB-PDK $1,500 each; the first one is free with an XRB-1350S purchase |
+| ECCN | EAR99 |
+| Latency | 90 us electronic latency, readout to image line sent out. At 90 fps, photon to photon = integration time + 90 us = 11.19 ms |
+| Raw output | Yes: the on-board pipeline can be bypassed for uncompressed 10-bit MIPI |
+| External frame sync | Yes |
+| ICD, MIPI timing, command set | Yes, but only under NDA |
+
+Public data used alongside it: core spec sheet [V] (1280x1024, 9.5 um, 1" 5:4, rolling shutter, 30-120 fps,
+MIPI CSI-2 4 lane at 400 MHz, UART and I2C control, 3.3/1.8/1.2 V, 1.1 W typical, under 7 g, 23.75 mm square,
+Hirose 48-pin 0.4 mm flex, C-mount lens, hot and dark pixels under 0.39%); XQE-1350 sensor sheet [V] (active
+area 12.3 x 9.9 mm, read noise 1.2 e- rms or less, 72 dB native and 80-90 dB HDR, 10 or 12-bit ADC, 310 mW
+sensor alone); development kit sheet [V] (USB-C to a PC at up to 60 fps with SiOnyx's utest software, optional
+MIPI output on a standard connector, UART and I2C headers, 5 V input).
+
+**Head to head, per eye**
+
+| | IMX585 mono (current plan, D-7) | XRB-1350S |
+|---|---|---|
+| Pixels used | 2880x2160 crop, 2x2 binned to 1440x1080 | 1280x1024 (1174x881 used with a 16 mm lens, see display fit) |
+| Pixel | 5.8 um binned (2.9 um native) | 9.5 um |
+| Format of the used area | 8.35 x 6.26 mm, 10.4 mm diagonal | up to 12.2 x 9.7 mm, 15.6 mm diagonal (1") |
+| Objective for about 40 deg H | 12 mm, 2/3" | 16 mm, 1" (Kowa LM16HC class, list EUR 419 [V]) |
+| Entrance pupil at f/1.4 | 8.6 mm | 11.4 mm |
+| Read noise | about 0.8 e- native at high gain [V, QHY], about 1.5-2 e- per binned pixel [E] | 1.2 e- or less [V] |
+| NIR response | Good for a Sony part, falling past 850 nm [E] | SiOnyx claims 2x at 850 nm, more than 3x at 940 nm and about 10x at 1064 nm against "incumbent" CMOS [V, 2013 claims against older sensors] |
+| Dynamic range | Clear HDR in a single frame [V, Framos] | 72 dB native, 80-90 dB in HDR modes [V] |
+| Angular resolution on the display | 36 px/deg, 1.67 arcmin | 30.6 px/deg, 1.96 arcmin |
+| Latency, end of exposure to line out | under 0.1 ms [E] | 90 us [Q] |
+| External sync | Slave mode exists [E, Q-7] | Yes [Q], details under NDA |
+| Power | about 0.5 W module [E] | 1.1 W typical [V] |
+| Mass, sensor board | 8-12 g module | under 7 g [V] |
+| Price | $100-280 module [V] | $1,500 [Q] |
+| Documentation | Sony datasheet circulates informally; register maps in open drivers | NDA only |
+| ECCN | EAR99 or low class [E] | EAR99 [Q] |
+
+#### Low-light performance
+
+What sets the signal per display pixel at a fixed field of view is the entrance pupil area and the quantum
+efficiency, not the pixel size. The display fixes the solid angle of a display pixel, so photons per display
+pixel scale as D squared times QE. Pixel size and format only decide what focal length, and so what f-number,
+gives that pupil.
+
+1. **Geometry.** At f/1.4 the 16 mm lens on the XQE has a 11.4 mm pupil against 8.6 mm for the 12 mm lens on the
+   IMX585: 1.78x the light per unit solid angle. Per sensor pixel the gain is (9.5 / 5.8)^2 = 2.7x, because each
+   XQE pixel also covers 1.5x the solid angle of a binned IMX585 pixel. The IMX585 can close the geometric gap
+   with a 12 mm f/0.95 lens (12.6 mm pupil, 1.22x more than the XQE at f/1.4), at roughly three times the lens
+   mass. An f/0.95 lens that covers the 10.4 mm crop at 12 mm is a rare, heavy part; a 16 mm f/1.4 1" lens is a
+   catalogue item.
+2. **Spectrum.** Under a moonless sky most of the photon flux is OH airglow at 700-1100 nm and beyond, rising
+   toward the infrared [E]. That is where black silicon gains and where the IMX585 falls off. SiOnyx's published
+   ratios are against 2013-era sensors, and STARVIS 2 has much better NIR response than those, so the real ratio
+   against the IMX585 mono is unknown. A guess for the airglow-weighted photoelectron ratio is 1.3-2x [E]. It is
+   the largest uncertainty in this comparison and only a night test settles it.
+3. **Read noise.** 1.2 e- per 9.5 um pixel against about 1.5-2 e- per binned IMX585 pixel [E]. It matters only
+   at the bottom of the range, where it does matter.
+
+Put together for clear starlight (1 mlux), 60 Hz, 16.7 ms exposure, both at f/1.4 [E throughout]: the IMX585
+collects about 3 e- per binned pixel (section 4.2), SNR about 3 / sqrt(3 + 2^2) = 1.1. The XQE collects
+3 x 2.7 x (1.3 to 2) = 10-16 e- per pixel, SNR about 3.0-3.9. About 1.2x of that ratio is bought with the
+XQE's coarser pixels; at equal angular resolution (IMX585 signal summed over 1.5 binned pixels, SNR about 1.4)
+the ratio is about 2.2-2.8x. Either way it is the difference between noise with shapes in it and a usable
+grainy image, before temporal noise reduction, which helps both equally. At quarter
+moon (10 mlux) both are shot-noise limited and the XQE's advantage shrinks to the square root of its signal
+ratio, about 1.9-2.3x in SNR. Against an IMX585 behind an f/0.95 lens, the XQE at f/1.4 is ahead only by the
+spectral factor and the read noise: roughly even to 1.6x [E].
+
+SiOnyx rates the core at 0.5 mlux at 90 fps with f/1.2 [V]; there is no equivalent figure for the IMX585.
+
+The XQE also favours a 940 nm illuminator (D-17 chose 850 nm partly because the IMX585 has about half its
+response at 940 nm). 940 nm LEDs show almost no visible glow, which matters on a head-mounted device.
+
+Where the IMX585 is better: resolution (36 against 30.6 px/deg; in twilight and moonlight the IMX585 image is
+sharper), single-frame dynamic range around street lights and headlights, a second source of supply, and an
+open register map.
+
+#### Objective size, mass and layout
+
+| | IMX585, 12 mm f/1.4 | IMX585, 12 mm f/0.95 | XQE, 16 mm f/1.4 |
+|---|---|---|---|
+| Entrance pupil | 8.6 mm | 12.6 mm | 11.4 mm |
+| Light per display pixel, relative, before QE | 1.0 | 2.2 | 1.8 |
+| Lens mass, each | 60-110 g [E] | 200-300 g [E] | 80-150 g [E] |
+| Barrel diameter | about 30-34 mm [E] | 45-55 mm [E] | 33-42 mm [E] |
+| Pod length change | | +10-20 mm | +5-8 mm (longer focal length, 17.5 mm C-mount flange) |
+
+For a matched pair the XQE adds about 40-80 g of lens over the f/1.4 IMX585 plan and saves about 200-300 g
+against the f/0.95 plan, which is the IMX585's only route to comparable light. Wider barrels make the thermal
+lens even less likely to fit between the eyes at 64 mm IPD (8.1, Q-19): plan the thermal axis above the
+low-light axes either way.
+
+#### Display fit (1440x1080 ECX335S path)
+
+The XQE's 1280x1024 5:4 frame does not map 1:1 to the 1440x1080 window (DSP-1, D-8). Two ways to fit it:
+
+- **A. 1:1 on a smaller window.** Show 1280x1024 sensor pixels on 1280x1024 panel pixels (10.5 x 8.4 mm). For
+  1.00x the eyepiece is f_obj x 8.23 / 9.5 = 13.9 mm with a 16 mm lens, giving 41.6 x 33.8 deg. No scaler and no
+  added delay, but a 13.9 mm eyepiece with 20 mm eye relief is a harder design than the 17 mm one, and the
+  eyepiece would be committed to this sensor.
+- **B. Fractional scaler into the same 1440x1080 window and 17 mm eyepiece.** The scale is
+  (f_eye / f_obj) x (p_sensor / p_display) = (17 / 16) x (9.5 / 8.23) = 1.226, so the window shows the centre
+  1174x881 sensor pixels at 38.4 x 29.3 deg and 1.00x. The scaler is a 4-tap polyphase filter on a few line
+  buffers (about 13 kbit per line at 1280 x 10 bit), adding about 2-3 lines of delay. Any objective focal
+  length can be trimmed to exactly 1.00x this way, which also takes up the tolerance on a catalogue lens.
+
+**Proposed: B for the prototype.** It keeps the display window and eyepiece the same for both sensors, which is
+what makes testing both cheap. Revisit A when the custom eyepiece is designed (Q-21) if the XQE is chosen.
+
+One timing consequence of B: the panel scans 1080 active lines while the sensor delivers 881. If the core reads
+its full 1024 rows each frame, the used window is read in about 14 ms against the panel's 16 ms active scan,
+so lines at the top of the frame wait up to about 2 ms in a FIFO (about 140 lines, 1.8 Mbit of block RAM). If
+the core can window its readout to the used rows and set its line time, the mismatch goes to zero. Whether it
+can is in the ICD (Q-26).
+
+#### Latency
+
+Under the definition in 6.1 (end of a pixel's exposure to its light leaving the display) the two sensors are
+the same: 90 us [Q] against under 0.1 ms for the IMX585, then the same 0.15-0.3 ms FPGA and panel path, plus 2-3
+lines for the scaler in option B. Both stay under 0.5 ms, far inside LAT-1.
+
+SiOnyx's 11.19 ms "photon to photon" figure is integration time (1/90 s) plus the 90 us. On that definition
+both sensors at 60 Hz with a full-frame exposure are about 16.8 ms, and both are below 20 ms; the mean age of
+the photons in a displayed line is half the exposure plus the pipeline, about 8.5 ms for either sensor.
+Exposure is the same cost for both, so it does not separate them. The XQE's extra sensitivity can instead be
+spent on a shorter exposure at the same noise, which cuts motion blur.
+
+Points for the ICD: whether 90 us holds in raw bypass (it should be shorter, if the on-board FPGA is out of
+the path), and whether the exposure and readout phase are fixed relative to the external sync to within a line.
+
+#### Power
+
+1.1 W [V] against about 0.5 W [E] for the IMX585 module: +0.6 W per eye. The core carries its own FPGA, which
+draws power even with its pipeline bypassed. The binocular total moves from 5.2-6.0 W to about 6.4-7.2 W, and
+runtime on two 21700 cells (36 Wh) from about 6 h to about 5.0-5.6 h, still inside PWR-1. With the illuminator
+on, about 4 h; the four-cell pack (Q-23) becomes the safer choice. The extra heat is in the eye pods, next to the
+sensors, so give each core a path to the housing; dark current doubles every 6-8 C [E].
+
+#### Cost
+
+| | IMX585 | XRB-1350S | XRB-1350 (aerospace) |
+|---|---|---|---|
+| Prototype, one core | $100-280 | $1,500, development kit free [Q] | $2,000, plus $1,500 for a kit [Q] |
+| Final, two cores | $200-560 | $3,000 | $4,000 |
+| Lens, each | $120-350 [E] | about $300-500 [V, E] | same |
+| Custom sensor carrier (board B) | 6 layer IMX585 carrier to design and build | Not needed: the core is the sensor board; board B becomes a flex adapter with sync | |
+| Programme delta against the IMX585 plan, two cores and lenses | | about +$2.4-3.5k | about +$3.4-4.6k, plus $1,500 if a kit is wanted |
+
+**Grade: XRB-1350S.** -20 to +55 C covers a personal head-mounted device in winter and summer; the sealed
+housing will run 10-15 C above ambient [E], which is the limit to watch in a hot summer. The aerospace grade
+buys -40 C and +65 C, which this project does not need, and loses the free development kit.
+
+#### Ti180 MIPI input and gateware
+
+The FPGA, the board partition and the binocular resource picture do not change. The XQE uses the same 4-lane
+CSI-2 receiver as the IMX585.
+
+| Item | IMX585 | XQE | Change |
+|---|---|---|---|
+| D-PHY lane rate | up to about 1.5 Gbit/s per lane, mode dependent [E] | 800 Mbit/s per lane (400 MHz DDR clock) [V] | Reconfigure the Efinix MIPI RX for the rate; well inside 2.5 Gbit/s |
+| Payload at 60 Hz, RAW10 | about 0.93 Gbit/s | 0.79 Gbit/s (1.18 at 90 fps, 1.57 at 120 fps) | None |
+| Data type, embedded lines, clock mode | Sony documented | Under NDA (Q-26) | Packet filter in the RX wrapper |
+| Geometry | Crop and 2x2 bin in the sensor, 1:1 | Crop and 1.226x scaler (option B) | New scaler block, parameterised by sensor |
+| Defects | Static map | Under 0.39% hot and dark pixels, up to about 5,100 [V] | Dynamic defect correction (3x3 outlier replacement) instead of a static map |
+| Timing master (D-12) | The sensor; the display is genlocked to it | The FPGA timing generator; both cores and the Boson take its sync | Same latency if the core's phase is fixed to its sync input. Simpler for LL-5 |
+| Control | Sony registers over I2C from the MCU | SiOnyx command set over UART or I2C, under NDA | MCU firmware driver only |
+| Temporal noise reduction | 1440x1080 frame store | 1280x1024 frame store | Smaller |
+
+Write the front end with the sensor as a parameter (crop, scale, defect mode, sync direction) from the start, so
+the prototype can run either sensor from one bitstream build each.
+
+On the development kit the core needs a carrier from its Hirose 48-pin flex to the kit's camera input, or the
+XRB-PDK's MIPI output if its connector matches; check against the ICD before designing an adapter.
+
+#### The NDA
+
+- The ICD, MIPI timing and command set come only under NDA, before purchase [Q]. Reading it costs nothing and
+  answers Q-26 before any money is spent, so it is the first step if Aaron wants to pursue this.
+- The repository is public. The ICD cannot be added to it. The harder question is whether code derived from
+  it can be: an MCU driver that implements the command set, or gateware that decodes SiOnyx-specific packets.
+  If the NDA treats those as confidential, the XQE driver and front-end parameters go in a private repository
+  or submodule and the public repository keeps only the generic interface. Read the NDA for that, for any clause
+  restricting publication of performance comparisons (the night test results here), for its term, and for
+  residuals.
+- Aaron would sign as an individual. This study does not recommend signing or not signing; that is his call.
+
+#### Recommendation
+
+**Proposed (D-21): test both in the prototype, and choose the final unit's sensor from a side-by-side night
+test.** Do not switch the binocular plan yet and do not drop the SiOnyx core.
+
+Reasons:
+
+1. On paper the XQE is the better night sensor by about 2.2-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4 glass (above),
+   and D-1 asks for the most capable system. The size of that margin rests on the spectral factor, which is a
+   guess against a modern sensor, and on read noise at 60 Hz, which SiOnyx states only as a maximum.
+2. The price of finding out is modest: one $1,500 core with a free development kit, a $300-500 lens, and an
+   adapter, about $1.9-2.2k in all [E], most of which carries into the final unit if the XQE wins. The development kit streams to a PC over USB at 60 fps, so the night test needs no gateware.
+3. The rest of the system is unaffected either way: same FPGA, same display window and eyepiece (option B), same
+   latency, a modest power increase, EAR99.
+4. The real costs of switching are $2.4-3.5k for the pair, lower resolution, the NDA's effect on a public
+   repository, and a single source.
+
+Sequence, each step Aaron's to approve:
+
+1. Ask SiOnyx for the NDA and read it (Q-25).
+2. If acceptable, read the ICD for Q-26. Stop here if raw bypass or external sync turn out to be unusable.
+3. Buy one XRB-1350S (with the free XRB-PDK) and a 16 mm f/1.4 1" lens.
+4. Night test (Q-27): same site and night, IMX585 at 12 mm f/1.4 (and f/0.95 if one can be borrowed) against the
+   XQE at 16 mm f/1.4, both at 60 Hz and 16.7 ms, raw frames of a grey-step target, under quarter moon and clear
+   moonless sky, with sky brightness logged.
+5. **Switch the final unit to two XRB-1350S if** the XQE gives at least 1.5x the SNR of the IMX585 at f/1.4,
+   compared at equal angular resolution, under the moonless sky, and the NDA allows the gateware and firmware to be maintained
+   sensibly. Otherwise keep the IMX585 and keep the XQE as a bench sensor.
 
 ## 5. Display and eyepiece
 
@@ -356,7 +585,7 @@ but is not worth the money given the Boson+ is already committed.
 1. Genlock of display to sensor, and the measured low-light latency.
 2. ECX335S bring-up: link format, power sequencing, night brightness range, any internal delay.
 3. Real night performance of the IMX585: whether f/1.4 is enough, whether temporal noise reduction is needed
-   from the start, whether to pursue the SiOnyx core.
+   from the start, and, if the SiOnyx core is bought, which of the two sensors the final unit uses (4.4, D-21).
 4. Eyepiece requirements from actual use: eye relief, exit pupil, acceptable distortion, dioptre range.
 5. Boson interface, external sync, 16-bit AGC and the fusion modes.
 6. Registration and calibration procedure, and how objectionable parallax is in practice.
@@ -454,7 +683,7 @@ This is engineering guidance, not legal advice.
 | Same cores at under 9 Hz | ECCN 6A993.a [V] | Exportable to most countries, useless for a goggle. |
 | Imported 640x512 60 Hz cores | Subject to the EAR once in the US; same 6A003.b.4.b logic applies to re-export [E] | Legal to import and own. Expect Section 301 duty and no de minimis exemption on shipments from China. Check the seller is not a party you are barred from dealing with (BIS Entity List, OFAC SDN) at time of purchase. |
 | IMX585, micro-OLED, FPGA, lenses | EAR99 or low-control 3A991/6A993 classes [E] | No practical restriction. |
-| SiOnyx core | Not stated by vendor [V] | Ask for the ECCN with the quote. |
+| SiOnyx XRB-1350 / XRB-1350S core | EAR99 [Q, SiOnyx 2026-12-15] | No practical restriction. Its interface documents come under an NDA and stay out of this repository. |
 | The finished goggle | Would be controlled at least as tightly as its thermal core | Fine to build and use in the US. Do not export it, take it on international travel, or sell it without getting a classification first. |
 | IR illuminator | LED: no restriction. Laser: FDA class limits | Use LEDs. |
 
@@ -491,6 +720,10 @@ The high column stacks every worst case, including the industrial-grade core and
 outcome with the professional-grade core is $10.5-13k, of which about $3.1-4.8k (with contingency) is spent
 before the Boson+ has to be ordered.
 
+Not in the table: the SiOnyx option (4.4). Testing one XRB-1350S in the prototype adds about $1.9-2.2k (core
+$1,500 [Q] with the development kit free, a 16 mm f/1.4 1" lens, an adapter). Switching the final unit to two
+cores adds about $2.4-3.5k against the IMX585 plan.
+
 ## 14. Risks, in order
 
 1. Boson+: a single $5,580 part with no spare. Damage during bring-up is the costliest failure in the project,
@@ -518,7 +751,7 @@ before the Boson+ has to be ordered.
 5. **Refinement.** Temporal noise reduction, gyro reprojection if it proves worth having, stereo-driven parallax
    correction if wanted.
 
-## 16. Sources checked 2026-12-13/14
+## 16. Sources checked 2026-12-13/14, and 2026-12-15 for revision D
 
 - GroupGets Boson 640 (price, lenses, ECCN): https://groupgets.com/products/flir-boson-640-instocknow
 - OEMCameras Boson+ 640 (price, power, ECCN): https://www.oemcameras.com/products/22640a032-htm
@@ -532,6 +765,13 @@ before the Boson+ has to be ordered.
 - Sony IMX module price notes: https://knightli.com/en/2026/05/01/sony-imx-camera-module-guide/
 - SiOnyx camera core specification: https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Production_Camera_Core_-_Monochrome_Color_Spec_Sheet_R2_-_2024.02.07.pdf
 - SiOnyx sensors and cores: https://www.sionyx.com/pages/sensors
+- SiOnyx XQE-1350 sensor specification (read noise, active area, dynamic range): https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Monochrome_XQE-1350___Color_XQE-1351_Spec_Sheet_R3_-_9.5.23.pdf
+- SiOnyx XRB product development kit specification: https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Monochrome_or_Color_Product_Development_Kit_Spec_Sheet_R3_-_5.24.23.pdf
+- SiOnyx black-silicon NIR claims (relative to 2013-era CMOS): https://www.laserfocusworld.com/software-accessories/software/article/16561004/next-generation-detectors-nir-imagers-benefit-from-black-silicon-advances
+- SiOnyx sales, reply to Aaron's quote request, 2026-12-15: prices, grades, development kit, ECCN, latency, raw output, sync, NDA. The figures marked [Q]; the correspondence itself is not kept here.
+- IMX585 read noise, full well, QE (QHY585): https://www.qhyccd.com/qhy585-imx585/
+- IMX585-AAMJ1 flyer (readout modes, Clear HDR): https://www.framos.com/wp-content/uploads/IMX585-AAMJ1_Flyer.pdf
+- Kowa LM16HC 16 mm f/1.4 1" (price): https://www.baslerweb.com/en/shop/kowa-lens-lm16hc-f1-4-f16mm-1/
 - ECX335S on Tindie: https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/
 - ECX335SN-6 on DisplayModule: https://www.displaymodule.com/products/0-7-inch-micro-oled-high-brightness-display-1920x1080-3000nits-with-lvds
 - Efinix TI180J484C-DK at Digi-Key: https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929
