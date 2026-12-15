@@ -1,0 +1,123 @@
+# Thermal adapter (board C)
+
+Carries the mate of a Teledyne FLIR Boson or Boson+ (80-pin Hirose DF40) and plugs onto QSE1 of Efinix's
+FMC-to-QSE adapter card on the Ti180 J484 development kit. It gives the core a clean, switched 3.3 V, buffers
+every core signal at 1.8 V with 33 Ω in series, and routes external sync so that it works in either direction.
+
+**Revision 0.1 is a draft for review. Nothing has been ordered.** It is meant to be proven on a used Boson 320
+before a Boson+ is connected (D-5, THM-4).
+
+| | |
+|---|---|
+| Size | 51.5 × 46.0 mm, 4 layers, 1.6 mm, 1 oz |
+| Layers | L1 parts and signals, L2 solid ground, L3 supply planes in ground, L4 signals, J2 and the core's decoupling |
+| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere). Also passes `jlcpcb-multilayer` |
+| Parts | 104, all with `MPN` and `Manufacturer`; 0402 passives, one 0.4 mm pitch connector (J1), one 1.5 mm DFN (U1) |
+| Checks (2026-12-15) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass; buck hot loop 1.2 nH |
+
+The schematic PDF's cover, architecture and mechanical pages come from `frontpages.json`. The sheets, the board
+and the library parts are generated: see [`gen/README.md`](gen/README.md) before changing anything by hand.
+
+## What is on it
+
+- **Supply.** 5 V from USB-C (J3) or from the host connector, chosen by JP1. A TPS25200 eFuse (U4) limits the
+  input to about 1.7 A and clamps it. A TPS62826A buck (U1) makes 3.32 V. A TPS22918 load switch (U2) turns the
+  core's rail on in about 0.5 ms (FLIR asks for 1 ms or less), then a ferrite bead and 32 µF, and four more
+  capacitors under J1. A TLV75518 (U3) makes 1.8 V for the buffers from the switched rail, so the I/O is never
+  powered while the core is off.
+- **Core enable.** JP2 at `ON` turns the core on when the buck reports power good. At `HOST` the FPGA does it
+  through `HOST_PWR_EN`.
+- **Video and UART out.** `cmos_data[15:0]`, `pclk`, `vsync`, `hsync`, `valid` and `uart_sout` go through three
+  SN74AVC8T245 (U6 to U8, A side at the core, B side at the host, both at 1.8 V) and 33 Ω arrays. Nothing the
+  host does reaches a core pin directly, and a core pin never sees more than 1.8 V.
+- **UART in and reset.** `uart_sin` through an SN74LVC1T45 (U10). Reset through an open-drain 74LVC1G07 (U11)
+  with no pull-up on the core pin, which FLIR requires to float during boot.
+- **External sync, either way.** An SN74LVC1T45 (U9) between the core's `EXT_SYNC` and the host.
+  `HOST_SYNC_DIR` high (its default, pulled up) drives the host from the core, which is how a Boson that is the
+  sync master works. Low drives the core from the host, for a core slaved to the display (Q-4).
+- **USB.** The core's USB 2.0 goes to J3 through a USBLC6-2, so FLIR's own software can talk to the core on
+  the bench with no FPGA.
+
+## Jumpers and test points
+
+| | |
+|---|---|
+| JP1 | 5 V source: shunt at `USB` or at `HOST` |
+| JP2 | Core enable: `ON` or `HOST` |
+| JP3, JP4 | Core current. JP4 is a closed solder bridge; cut it and put a meter across the JP3 pins |
+| JP5 | Closed solder bridge; cut it to turn the green LED (core rail on) off |
+
+Test points are bare 1 mm pads with the net name beside them: `+3V3`, `+3V3_BOSON`, `+1V8`, `+3V3_HOST`,
+`CORE_EN`, `FAULT`, `RESET_N`, `OE_N`, `PCLK`, `VSYNC`, `HSYNC`, `VALID`, `D0`, `EXT_SYNC`, `UART_TX`,
+`UART_RX` and three `GND`. Everything in the bottom row is a 1.8 V signal.
+
+## Host connector J2 (pin map for the gateware)
+
+Samtec QTE-020-01-F-D-A on the bottom, onto J1 "QSE1" of the FMC-to-QSE card. Set the card's bank jumpers and
+VADJ to 1.8 V. The table is `HOST` and `FPGA` in [`gen/design.py`](gen/design.py); the Ti180 names are from
+Efinix's card and kit schematics and pinout table, read 2026-12-15.
+
+| J2 pin | Net | Core signal (J1 pin) | FMC pin | Ti180 pin name | Ball | Bank |
+|---|---|---|---|---|---|---|
+| 1 | `+3V3_HOST` (test point only) | | | | | |
+| 2 | `HOST_PWR_EN` | | H10 | GPIOR_P_23_CLK12_P | A15 | 3B |
+| 3 | `+5V_HOST` (to JP1) | | | | | |
+| 4 | `HOST_RESET_N` | RESET (24) | H11 | GPIOR_N_23_CLK12_N | A16 | 3B |
+| 7 | `HOST_D14` | d14 (21) | G15 | GPIOR_P_19 | C14 | 3B |
+| 8 | `HOST_UART_RX` | uart_sin (33) | G12 | GPIOR_P_21_CLK14_P | E13 | 3B |
+| 9 | `HOST_D5` | d5 (28) | G16 | GPIOR_N_19 | D14 | 3B |
+| 10 | `HOST_D8` | d8 (25) | G13 | GPIOR_N_21_CLK14_N | E14 | 3B |
+| 13 | `HOST_D7` | d7 (31) | C18 | GPIOR_P_18 | B13 | 3B |
+| 14 | `HOST_D4` | d4 (27) | G2 | GPIOT_P_20_CLK23_P | C22 | 2B |
+| 15 | `HOST_UART_TX` | uart_sout (43) | C19 | GPIOR_N_18 | C13 | 3B |
+| 16 | `HOST_D13` | d13 (41) | G3 | GPIOT_N_20_CLK23_N | C21 | 2B |
+| 19 | `HOST_D12` | d12 (47) | C14 | GPIOR_P_20_CLK15_P | C15 | 3B |
+| 20 | `HOST_D10` | d10 (45) | C10 | GPIOR_P_22_CLK13_P | G11 | 3B |
+| 21 | `HOST_VSYNC` | vsync (53) | C15 | GPIOR_N_20_CLK15_N | B15 | 3B |
+| 22 | `HOST_D2` | d2 (51) | C11 | GPIOR_N_22_CLK13_N | G12 | 3B |
+| 25 | `HOST_D6` | d6 (32) | G18 | GPIOR_P_17 | E11 | 3B |
+| 26 | `HOST_PCLK` | pclk (55) | H7 | GPIOR_P_24_CLK11_P | D16 | 3B |
+| 27 | `HOST_D9` | d9 (46) | G19 | GPIOR_N_17 | E12 | 3B |
+| 28 | `HOST_D15` | d15 (38) | H8 | GPIOR_N_24_CLK11_N | C16 | 3B |
+| 31 | `HOST_D3` | d3 (56) | G6 | GPIOR_P_16_PLLIN1 | A14 | 3B |
+| 32 | `HOST_D11` | d11 (48) | H16 | GPIOT_P_12_EXTFB | G22 | 2B |
+| 33 | `HOST_HSYNC` | hsync (73) | G7 | GPIOR_N_16 | A13 | 3B |
+| 34 | `HOST_D1` | d1 (62) | H17 | GPIOT_N_12 | H22 | 2B |
+| 37 | `HOST_VALID` | valid (78) | H4 | GPIOT_P_13_CLK16_P | H19 | 2B |
+| 38 | `HOST_D0` | d0 (77) | H19 | GPIOB_P_15_CLK2_P | C3 | 4B |
+| 39 | `HOST_EXT_SYNC` | EXT_SYNC (72) | H5 | GPIOT_N_13_CLK16_N | J19 | 2B |
+| 40 | `HOST_SYNC_DIR` | | H20 | GPIOB_N_15_CLK2_N | B3 | 4B |
+
+Ground: 5, 6, 11, 12, 17, 18, 23, 24, 29, 30, 35, 36 and the centre blades. The card pulls pins 32, 34, 37, 38,
+39 and 40 to VADJ through 10 kΩ. The pixel clock is on a clock-capable pin of bank 3B. Six video signals
+(d0, d1, d4, d11, d13, valid) land in banks 2B and 4B because QSE1 has only twenty bank 3B pins; at 27 MHz
+that is a timing constraint to write, not a problem.
+
+## Bring-up, in this order
+
+1. **Before anything is fitted to J1**, compare the board with the core in hand: the silkscreen `1`, `2` and
+   `79` at J1, 3.3 V on pads 2, 4, 6 and 8 (the corner marked `2`), ground on pad 1. The footprint's numbering
+   follows figure 5 of FLIR's datasheet, not a measured part. A connector turned by 180° puts 3.3 V on signal
+   pins.
+2. No core, JP2 open, 5 V on USB-C: `+3V3` reads 3.3 V, `FAULT` is high, `+3V3_BOSON` and `+1V8` read 0 V.
+3. JP2 at `ON`: `+3V3_BOSON` 3.14 to 3.46 V and `+1V8` 1.8 V. With a 3.3 Ω load on `+3V3_BOSON`, measure the
+   rise time (1 ms or less) and the ripple (60 mVpp or less) there.
+4. On the kit: bank jumpers and VADJ at 1.8 V, then check that no J2 signal pin sits above 1.8 V.
+5. Fit the Boson 320. Measure the core's current across JP3. Talk to it over USB with FLIR's software, then
+   over the UART from the FPGA, then look at `PCLK`, `VSYNC` and `VALID` on the test points.
+
+## Open before an order
+
+- **J1 orientation and the core's mounting holes (Q-28).** The Boson's rear M1.6 hole positions are in FLIR's
+  Mechanical IDD, which needs a login. Revision 0.1 has no holes for the core; it is held by the connector
+  alone. The silkscreen corner marks show the body from datasheet figure 5, ±1 mm.
+- **The FMC-to-QSE card (Q-29).** H1 and H2 are M3 slots on J2's axis, 29 mm apart ±1 mm, scaled from a photograph in
+  Efinix's user guide. Measure the card. Which way the board lies on the card (over it or off its edge) follows
+  from where pin 1 of QSE1 is, which the documents do not show.
+- **Copper under J1.** The ground pins join a spine with ten small vias between the two pad rows, under solder
+  mask. Check Hirose's land drawing for a keep-out there.
+- **Stack-up.** The board file holds a nominal 0.2 mm prepreg stack. Take the fab's real one at order (Q-10).
+  No track here is impedance controlled.
+- **3D models.** J1 and J2 are stand-in blocks of the right size; J3 and the rest are KiCad's.
+- **Routing.** Supply copper, planes and the fan-out at J1 are drawn by the script. The signal tracks are an
+  autorouter's, clean under DRC but not length matched and not tidied by hand.

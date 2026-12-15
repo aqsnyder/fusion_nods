@@ -29,20 +29,35 @@ That leaves 41 columns each side for registration and parallax shifts.
 | Control | UART, FLIR command protocol | MCU |
 | Sync | External frame sync in, so the core is slaved to the display | From the FPGA. Usable or not per Q-4; routed either way |
 | Power | Clean 3.3 V | Board C regulator |
-| Connector | 80-pin Hirose on the core | Mating part number and height: Q-11 |
+| Connector | 80-pin Hirose DF40 on the core | Mate: DF40HC(4.0)-80DS-0.4V(51), 4.0 mm stack (Q-11, answered) |
 
 Teledyne FLIR states that the Boson+ shares its mechanical, electrical and video interface with every Boson.
 That is why board C can be designed and proven with the Boson 320.
 
+The connector, pin numbers, supply limits (3.14 to 3.46 V, 60 mV peak to peak of ripple, rise in 1 ms or
+less) and the 1.98 V absolute maximum on the I/O pins were checked on 2026-12-15 against the public Boson
+datasheet, 102-2013-40 revision 340. That datasheet is for the Boson, not the Boson+.
+
 {: .guess }
-The 16-bit CMOS output, the 80-pin connector details and the sync input are from memory of the datasheet and are
-being confirmed with the distributor (Q-3, Q-4) and against the current datasheet (Q-11).
+That the bare Boson+ gives 16-bit CMOS on the same pins, and that it accepts external sync as a slave, is still
+with the distributor (Q-3, Q-4).
 
 ## Board C
 
-Four layers. Holds the mating connector, 1.8 V level handling and series termination, the 3.3 V supply, sync and
-UART, and the connector to the main board (the development kit in the prototype). The KiCad project will be
-`hw/thermal-adapter/`. See [Electronics and boards](boards.md).
+Revision 0.1 is drawn and laid out in `hw/thermal-adapter/` and is in review. Nothing has been ordered. The
+board's own [README](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) has the host pin map, jumpers, test points and bring-up order.
+
+| | |
+|---|---|
+| Size | 51.5 x 46.0 mm, 4 layers: signals, ground, supply planes, signals |
+| Host | Plugs onto QSE1 of Efinix's FMC-to-QSE card on the development kit (D-22) |
+| Core I/O | Every signal buffered at 1.8 V with 33 ohm in series (D-23). Video and UART out through three SN74AVC8T245; UART in, sync and reset through single gates |
+| Sync | `EXT_SYNC` through a direction-controlled buffer: the core drives the host, or the host drives the core (Q-4) |
+| Supply | 5 V from USB-C or the host, eFuse, 3.3 V buck, load switch (0.5 ms rise), ferrite bead. 1.8 V for the buffers from the switched rail |
+| USB | The core's USB 2.0 on the USB-C connector, so FLIR's software works on the bench without the FPGA |
+
+Open before an order: the connector's pad numbering against a real core and the core's mounting holes (Q-28),
+and the adapter card's standoff spacing and orientation (Q-29). See [Electronics and boards](boards.md).
 
 ## What the stand-in cannot show
 
@@ -53,6 +68,7 @@ Both wait for the Boson+.
 
 ## Bring-up checklist (Boson 320 first)
 
+- [ ] Mating connector's 3V3 and GND pads checked with a meter against the core's connector (Q-28).
 - [ ] Rails measured with no core fitted.
 - [ ] Logic levels and sync pulse checked on a scope at the connector.
 - [ ] Core answers on UART.
