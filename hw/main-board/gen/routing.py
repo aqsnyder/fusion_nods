@@ -173,6 +173,9 @@ def connector_end(bd, sp, name, ref, pins):
     raise SystemExit('no way out of %s for %s' % (ref, name))
 
 
+NO_VIA = ((31.2, 7.4, 31.95, 9.6),)                           # U12's pad: two slow lines pass between J7's rows here
+
+
 def build(work):
     bd = load()
     net_pair, pr = {}, pairs()
@@ -230,7 +233,7 @@ def build(work):
                     dx, dy = i * 0.05, j * 0.05
                     vx, vy = round(tx + dx, 3), round(ty + dy, 3)
                     out = math.hypot(max(abs(vx - x) - rx, 0), max(abs(vy - y) - ry, 0))
-                    if out > reach + 1e-6:
+                    if out > reach + 1e-6 or any(u0 < vx < u1 and v0 < vy < v1 for u0, v0, u1, v1 in NO_VIA):
                         continue
                     c = math.hypot(dx, dy) + 2 * out
                     if (best is None or c < best[0]) and sp.via_ok(net, vx, vy):
@@ -356,14 +359,18 @@ def build(work):
         for vn, x, y in vias:
             if vn == net:
                 lines.append('term %s 0 %d %.3f %.3f %.3f %.3f' % (net, ALL, grid(x), grid(y), grid(x), grid(y)))
-        for g, q in enumerate([q for q in bare if q[0] == net], 1):
-            for ref, num, mask, box, rnd, hole in where[net]:
-                if (ref, num) == q[1:]:
-                    lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % (net, g, mask, box[0] + 0.05, box[1] + 0.05, box[2] - 0.05, box[3] - 0.05))
+        once = {}                                                # contacts that share a pad count once
+        for ref, num, mask, box, rnd, hole in where[net]:
+            if (net, ref, num) in bare:
+                once.setdefault((mask, tuple(round(v, 2) for v in box)), (mask, box))
+        for g, (mask, box) in enumerate(once.values(), 1):
+            lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % (net, g, mask, box[0] + 0.05, box[1] + 0.05, box[2] - 0.05, box[3] - 0.05))
     known = {q.split()[1] for q in lines}
     head = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers %d 1.3 1 1 1 1 1.3' % len(SIG), 'zone %g %g %g %g' % ZONE]
     for net, mask, clr, x0, y0, x1, y1, r, hole in sp.out:
         n = net if net in known else '-'
+        if net == 'DDR_CK' and abs(x0 - CK_X) < 0.45 and CK_Y[1] - 0.2 < y0 < CK_Y[0] + 0.2:
+            n = '-'                                               # the clock joins its line at an end, not from the side
         # a pad that no router net owns still lets nothing through
         if r or x0 == x1 and y0 == y1:
             lines.append('circ %s %d %g %.4f %.4f %.4f' % (n, mask, clr, x0, y0, r))
@@ -373,7 +380,7 @@ def build(work):
     with open(os.path.join(work, 'route.in'), 'w') as f:
         f.write('\n'.join(head + lines) + '\n')
     with open(os.path.join(work, 'fixed.json'), 'w') as f:
-        json.dump({'vias': vias, 'tracks': tracks, 'ends': ends}, f)
+        json.dump({'vias': vias, 'tracks': tracks, 'ends': ends, 'pads': pads}, f)
     print('%d pairs, %d nets for the router' % (sum(q.startswith('pair') for q in lines), sum(q.startswith('net') for q in lines)))
 
 
@@ -511,6 +518,9 @@ def power(work):
     for ref, (x, y, _, _) in Y.PLACE.items():
         if ref[0] == 'H':
             lines.append('circ - 3 0.3 %g %g 1.1' % (x, y))
+    for ref, num, net, mask, box, rnd, hole in json.load(open(os.path.join(work, 'fixed.json')))['pads']:
+        if hole and ref[0] != 'H':
+            lines.append('rect %s 3 0.2 %.4f %.4f %.4f %.4f' % ((net if net in nets else '-',) + tuple(box)))
     poly = Y.outline_poly()
     for a, b in zip(poly, poly[1:] + poly[:1]):
         n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2))
@@ -521,9 +531,30 @@ def power(work):
     print('%d supplies for the middle layers' % len(nets))
 
 
+def eased(work, vias, tracks):
+    """The tracks, moved off the grid where it left them a little too near."""
+    from relax import relax
+    group = {n: k for k, pn in pairs().items() for n in pn}
+    blocks = [(n, ALL, (x, y, x, y), max(Y.VIA / 2 + CLR, Y.DRILL / 2 + 0.2)) for n, x, y in vias]
+    for ref, num, net, mask, box, rnd, hole in json.load(open(os.path.join(work, 'fixed.json')))['pads']:
+        x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        if ref[0] == 'H' and ref[1:].isdigit():
+            continue
+        if rnd:
+            blocks.append((net, mask, (x, y, x, y), (box[2] - box[0]) / 2 + (0.2 if hole else CLR)))
+        else:
+            blocks.append((net, mask, tuple(box), 0.2 if hole else CLR))
+    tracks, near, turns = relax(tracks, blocks, group)
+    print('%d places still too near after %d turns' % (len(near), turns))
+    for q in near[:40]:
+        print('  ', *q)
+    return tracks
+
+
 def finish(work):
     bd = load()
     vias, tracks, left = answer(work)
+    tracks = eased(work, vias, tracks)
     for n, x, y in vias:
         bd.via(n, x, y, Y.VIA, Y.DRILL)
     for n, k, pts, w in tracks:

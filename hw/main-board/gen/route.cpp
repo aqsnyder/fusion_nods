@@ -218,105 +218,88 @@ bool routeTree(int id) {
     return good;
 }
 
+// a pair's search knows where it comes from as well: node = (layer * cells + cell) * 8 + direction, in the net's own window
+struct Node { float best; int from; uint32_t seen, shut; };
+thread_local vector<Node> pn;
+thread_local uint32_t pairNo = 0;
+
 bool routePair(int id) {
     Net &n = nets[id];
-    ready();
+    const int w = n.i1 - n.i0 + 1, h = n.j1 - n.j0 + 1, S = w * h;
+    if (pn.size() < (size_t)S * L * 8) pn.resize((size_t)S * L * 8, Node{0, -1, 0, 0});
+    auto wide = [&](int s) { return (s / w + n.j0) * W + s % w + n.i0; };         // window cell -> board cell
+    auto small = [&](int c) { return (c / W - n.j0) * w + c % W - n.i0; };
     float bestCost = 1e18;
-    vector<int> bestPath;
-    vector<int> bestVia;
+    vector<int> bestPath, bestVia;
+    const int k5 = lround(PV / G);
     for (int s = 0; s < 2; s++) {
         Box b{W, H, 0, 0};
-        vector<int> goal;
+        vector<const Port *> goal;
         for (auto &p : n.ports) if (p.end == 1 && p.left != s) {
             b.i0 = min(b.i0, p.cell % W); b.i1 = max(b.i1, p.cell % W); b.j0 = min(b.j0, p.cell / W); b.j1 = max(b.j1, p.cell / W);
-            for (int l = 0; l < L; l++) if (p.mask >> l & 1) goal.push_back(l * C + p.cell);
+            goal.push_back(&p);
         }
         if (goal.empty()) continue;
         priority_queue<QE, vector<QE>, greater<QE>> q;
-        seenNo++;
-        for (auto &p : n.ports) {
-            if (p.end == 0 && p.left == s) for (int l = 0; l < L; l++) if (p.mask >> l & 1) start(l * C + p.cell, 0, q, b);
-        }
+        pairNo++;
+        auto reach = [&](int u, float d, int f, int c) {
+            Node &m = pn[u];
+            if (m.shut == pairNo || (m.seen == pairNo && m.best <= d)) return;
+            m.seen = pairNo; m.best = d; m.from = f; q.push({d + guess(c, b), u});
+        };
+        for (auto &p : n.ports) if (p.end == 0 && p.left == s)       // it leaves a port to the open side
+            for (int l = 0; l < L; l++) if (p.mask >> l & 1) for (int k = 0; k < 8; k += 2)
+                if (DX[k] * (p.cell % W - p.mid % W) + DY[k] * (p.cell / W - p.mid / W) > 0) reach((l * S + small(p.cell)) * 8 + k, 0, -1, p.cell);
         int end = -1;
         while (!q.empty()) {
-            auto [f, u] = q.top(); q.pop();
-            float d = best[u];
-            int l = u / C, c = u % C;
-            if (f > d + guess(c, b) + 1e-3) continue;
+            int u = q.top().second; q.pop();
+            Node &me = pn[u];
+            if (me.shut == pairNo) continue;
+            me.shut = pairNo;
+            float d = me.best;
             if (d >= bestCost) break;
-            int forced = 0;                                         // straight on after a pair of vias
-            for (int w = u, r = 0; r < PSTEP; r++) {
-                int f2 = from[w];
-                if (f2 < 0) break;
-                if (f2 / C != w / C) { forced = f2 % C - from[f2] % C; break; }
-                w = f2;
+            const int dir = u % 8, l = u / 8 / S, c = wide(u / 8 % S), i = c % W, j = c / W;
+            int run = 0; bool fresh = false;                          // cells straight behind it, and whether a pair of vias is among them
+            for (int a = u; run < PSTEP; run++) {
+                int f = pn[a].from;
+                if (f < 0) break;
+                if (f / 8 / S != a / 8 / S) { fresh = true; break; }
+                if (f % 8 != dir) { run++; break; }
+                a = f;
             }
-            if (find(goal.begin(), goal.end(), u) != goal.end()) { end = u; break; }
-            int i = c % W, j = c / W, pu = from[u], m = 2 * L + l;
-            for (int k = 0; k < 8; k++) {
-                int a = i + DX[k], e = j + DY[k];
+            if (!fresh) for (auto *p : goal)
+                if (p->cell == c && p->mask >> l & 1 && DX[dir] * (i - p->mid % W) + DY[dir] * (j - p->mid / W) < 0) end = u;
+            if (end >= 0) break;
+            bool been[8] = {};                                       // the ways it went lately: turning back needs room for both lines
+            for (int f = u, r = 0; f >= 0 && r < 12; r++) { been[f % 8] = true; f = pn[f].from; }
+            const int m = 2 * L + l;
+            for (int t = -1; t <= 1; t++) {                            // no turn sharper than 45 degrees
+                if (fresh && t) continue;
+                int k = (dir + t + 8) % 8, a = i + DX[k], e = j + DY[k];
+                if (been[(k + 3) % 8] || been[(k + 4) % 8] || been[(k + 5) % 8]) continue;
                 if (a < n.i0 || e < n.j0 || a > n.i1 || e > n.j1) continue;
                 int v = e * W + a;
                 if (owner[m][v] != 0 && owner[m][v] != id + 1) continue;
-                if (pu < 0) {                                       // and to leave to the open side
-                    bool ahead = false;
-                    for (auto &p : n.ports) if (p.end == 0 && p.cell == c) ahead |= DX[k] * (i - p.mid % W) + DY[k] * (j - p.mid / W) >= 0;
-                    if (!ahead) continue;
-                }
-                if (forced && v - c != forced) continue;
-                bool wrong = false;                                 // into a port only from its open side, and not straight from a via
-                for (auto &p : n.ports) if (p.end == 1 && p.cell == v) wrong |= forced || DX[k] * (a - p.mid % W) + DY[k] * (e - p.mid / W) > 0;
-                if (wrong) continue;
-                if (pu >= 0 && pu / C == l) {                       // no turn sharper than 90 degrees
-                    int di = c % W - pu % C % W, dj = c / W - pu % C / W;
-                    if (max(abs(di), abs(dj)) == 1 && di * DX[k] + dj * DY[k] < 0) continue;
-                }
                 float len = k % 2 ? 1.4142f : 1.0f;
-                float bend = pu >= 0 && pu / C == l && (c - pu % C) != (v - c) ? 1.0f : 0;
-                start(l * C + v, d + len * (cost_[l] * (1 + hist[l][v] + 0.12f * min<int>(occ[3 * L + 1 + l][v], 3)) + price * occ[m][v]) + bend, q, b, u);
+                reach((l * S + small(v)) * 8 + k, d + len * (cost_[l] * (1 + hist[l][v] + 0.12f * min<int>(occ[3 * L + 1 + l][v], 3)) + price * occ[m][v]) + (t ? 1.0f : 0), u, v);
             }
-            if (!n.vias) continue;
             // two vias across the direction of travel, after a straight run
-            int w = u, stepc = 0; bool ok = true;
-            for (auto &p : n.ports) if (p.cell == c) ok = false;
-            for (int r = 0; r < PSTEP; r++) {
-                int f2 = from[w];
-                if (f2 < 0 || f2 / C != l) { ok = false; break; }
-                int st = w % C - f2 % C;
-                if (r == 0) stepc = st; else if (st != stepc) { ok = false; break; }
-                w = f2;
-            }
-            if (!ok || !(abs(stepc) == 1 || abs(stepc) == W)) continue;
-            int across = abs(stepc) == 1 ? W : 1, k5 = lround(PV / G);
-            int v1 = c + k5 * across, v2 = c - k5 * across;
+            if (!n.vias || run < PSTEP || fresh || dir % 2) continue;
+            int across = DX[dir] ? W : 1, v1 = c + k5 * across, v2 = c - k5 * across;
             if (v1 < 0 || v2 < 0 || v1 >= C || v2 >= C) continue;
             if ((owner[3 * L][v1] && owner[3 * L][v1] != id + 1) || (owner[3 * L][v2] && owner[3 * L][v2] != id + 1)) continue;
             float vc = 60 * (1 + hist[L][v1] + hist[L][v2]) + 12 * price * (occ[3 * L][v1] + occ[3 * L][v2]);
-            for (int t = 0; t < L; t++) if (t != l) {
-                float run = 0; int v = c; bool free = true;
-                int mm = 2 * L + t;
-                for (int r = 0; r < PSTEP && free; r++) {
-                    v += stepc;
-                    if (v < 0 || v >= C || (owner[mm][v] && owner[mm][v] != id + 1)) free = false;
-                    else run += cost_[t] * (1 + hist[t][v]) + price * occ[mm][v];
-                }
-                if (!free) continue;
-                // the run is laid as a chain so that the path can be walked back
-                float dd = d + vc;
-                int prev = u, node = t * C + c;
-                if (seen[node] == seenNo && best[node] <= dd) continue;
-                start(node, dd, q, b, prev);
-            }
+            for (int t = 0; t < L; t++) if (t != l) reach((t * S + u / 8 % S) * 8 + dir, d + vc, u, c);
         }
-        if (end >= 0 && best[end] < bestCost) {
-            bestCost = best[end];
+        if (end >= 0 && pn[end].best < bestCost) {
+            bestCost = pn[end].best;
             bestPath.clear(); bestVia.clear();
-            for (int u = end; u >= 0; u = from[u]) {
-                bestPath.push_back(u);
-                int f2 = from[u];
-                if (f2 >= 0 && f2 / C != u / C) {
-                    int g = from[f2], st = f2 % C - g % C, across = abs(st) == 1 ? W : 1, k5 = lround(PV / G);
-                    bestVia.push_back(u % C + k5 * across); bestVia.push_back(u % C - k5 * across);
+            for (int u = end; u >= 0; u = pn[u].from) {
+                int c = wide(u / 8 % S), f = pn[u].from;
+                bestPath.push_back(u / 8 / S * C + c);
+                if (f >= 0 && f / 8 / S != u / 8 / S) {
+                    int across = DX[u % 8] ? W : 1;
+                    bestVia.push_back(c + k5 * across); bestVia.push_back(c - k5 * across);
                 }
             }
         }
