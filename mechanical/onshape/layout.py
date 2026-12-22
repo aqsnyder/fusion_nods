@@ -42,7 +42,7 @@ VARIABLES = [
     ("boson_rear", "#rear + 3.7", "Rear face of the Boson+: 1.2 mm cover, flex, 1.5 mm DF40 stack [V]"),
     ("chin_front", "80.5", "Front of the main board's bay [C]"),
     ("main_z", "15.3", "Underside of board A: 3.1 mm above it for the FPGA and its pad [C]"),
-    ("chin_z", "12.2", "Outside of the bottom cover: 1.9 mm below board A for parts [C]"),
+    ("chin_z", "10.4", "Outside of the bottom cover: 3.7 mm below board A for the USB socket, parts and the pod cables [C]"),
     ("shoe_centre", "56", "Centre of the mount shoe ahead of the eyes [C]"),
     ("shoe_pitch", "25.4", "Mount shoe screw spacing: 1 inch one way per the seller, assumed square. Measure the shoe [E, Q-32]"),
 ]
