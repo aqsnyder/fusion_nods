@@ -3,7 +3,7 @@
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
     "version": "v0.3",
-    "version_id": "",
+    "version_id": "bd875c779555f699204c288d",
     "tab": "Camera module"
   },
   "units": "mm",
@@ -22,23 +22,23 @@
   },
   "holes": [
     {
-      "x": -10.2,
-      "y": -10.2,
+      "x": -9.9,
+      "y": -9.9,
       "drill": 1.7
     },
     {
-      "x": -10.2,
-      "y": 10.2,
+      "x": -9.9,
+      "y": 9.9,
       "drill": 1.7
     },
     {
-      "x": 10.2,
-      "y": -10.2,
+      "x": 9.9,
+      "y": -9.9,
       "drill": 1.7
     },
     {
-      "x": 10.2,
-      "y": 10.2,
+      "x": 9.9,
+      "y": 9.9,
       "drill": 1.7
     }
   ],
@@ -62,15 +62,15 @@
   },
   "placed_in_the_model": [
     {
-      "part": "Camera flex connector",
+      "part": "Camera flex connector FH26-39S",
       "side": "bottom",
       "at": [
         0.0,
-        -7.4
+        -8.2
       ],
       "size": [
-        17.0,
-        3.6
+        13.2,
+        3.3
       ],
       "height": 1.0
     },

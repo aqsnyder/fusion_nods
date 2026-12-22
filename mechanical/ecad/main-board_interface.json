@@ -3,7 +3,7 @@
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
     "version": "v0.3",
-    "version_id": "",
+    "version_id": "bd875c779555f699204c288d",
     "tab": "Sensor head"
   },
   "units": "mm",
@@ -22,8 +22,8 @@
   },
   "holes": [
     {
-      "x": -24.5,
-      "y": 5.6,
+      "x": -27.0,
+      "y": 7.8,
       "drill": 2.2
     },
     {
@@ -69,8 +69,12 @@
     ],
     "bottom": [
       {
-        "where": "everywhere",
-        "max_mm": 1.6
+        "where": "everywhere, so that the pod cables and the light wires can cross under the parts",
+        "max_mm": 2.0
+      },
+      {
+        "where": "the USB-C socket at the front edge; it stands 1 mm proud of the board",
+        "max_mm": 3.4
       },
       {
         "where": "4.4 mm circles at the four inner holes: bosses of the bottom cover",
@@ -94,7 +98,7 @@
         2.5,
         2.0
       ],
-      "height": 1.0
+      "height": 1.2
     },
     {
       "part": "1.8 V rail inductor",
@@ -107,7 +111,7 @@
         2.5,
         2.0
       ],
-      "height": 1.0
+      "height": 1.2
     },
     {
       "part": "3.3 V rail inductor",
@@ -120,40 +124,40 @@
         2.5,
         2.0
       ],
-      "height": 1.0
+      "height": 1.2
     },
     {
-      "part": "Camera flex connector",
+      "part": "Camera flex connector FH26-39S",
       "side": "bottom",
       "at": [
         -31.0,
-        -8.8
+        -8.9
       ],
       "size": [
-        18.0,
-        3.6
+        13.2,
+        3.3
       ],
-      "height": 1.1
+      "height": 1.0
     },
     {
-      "part": "Camera flex connector",
+      "part": "Camera flex connector FH26-39S",
       "side": "bottom",
       "at": [
         31.0,
-        -8.8
+        -8.9
       ],
       "size": [
-        18.0,
-        3.6
+        13.2,
+        3.3
       ],
-      "height": 1.1
+      "height": 1.0
     },
     {
       "part": "Core rail converter",
       "side": "bottom",
       "at": [
-        28.5,
-        1.4
+        34.0,
+        -0.6
       ],
       "size": [
         3.0,
@@ -165,77 +169,90 @@
       "part": "Core rail inductor",
       "side": "bottom",
       "at": [
-        24.0,
-        1.4
+        29.0,
+        -0.6
       ],
       "size": [
         4.0,
         4.0
       ],
-      "height": 1.5
+      "height": 2.0
     },
     {
-      "part": "Pod cable connector",
+      "part": "Pod cable connector with its plug",
       "side": "bottom",
       "at": [
         -14.6,
-        -4.0
+        2.1
       ],
       "size": [
         19.0,
-        3.6
+        6.2
       ],
-      "height": 1.0
+      "height": 1.1
     },
     {
-      "part": "Pod cable connector",
+      "part": "Pod cable connector with its plug",
       "side": "bottom",
       "at": [
         14.6,
-        -4.0
+        2.1
       ],
       "size": [
         19.0,
-        3.6
+        6.2
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Thermal flex connector FH26-39S",
+      "side": "bottom",
+      "at": [
+        0.0,
+        -8.9
+      ],
+      "size": [
+        13.2,
+        3.3
       ],
       "height": 1.0
     },
     {
-      "part": "Thermal flex connector",
+      "part": "USB-C socket USB4105",
       "side": "bottom",
       "at": [
-        0.0,
-        -8.8
+        27.4,
+        9.33
       ],
       "size": [
-        14.0,
-        3.6
+        8.94,
+        7.35
       ],
-      "height": 1.1
+      "height": 3.3
     },
     {
       "part": "Battery cable connector",
       "side": "top",
       "at": [
-        32.0,
-        1.4
+        34.0,
+        -0.6
       ],
       "size": [
-        13.0,
-        6.0
+        9.0,
+        4.5
       ],
-      "height": 2.0
+      "height": 1.6
     },
     {
-      "part": "Board F connector",
+      "part": "Board F connector FH12-20S",
       "side": "top",
       "at": [
-        -37.8,
+        -35.6,
         -4.1
       ],
       "size": [
-        7.4,
-        15.1
+        5.6,
+        13.1
       ],
       "height": 2.0
     },
@@ -243,8 +260,8 @@
       "part": "Configuration flash",
       "side": "top",
       "at": [
-        -11.0,
-        8.8
+        14.0,
+        -4.1
       ],
       "size": [
         6.0,
@@ -256,8 +273,8 @@
       "part": "LPDDR4 memory",
       "side": "top",
       "at": [
-        -10.7,
-        -1.6
+        -15.2,
+        0.05
       ],
       "size": [
         10.0,
@@ -269,7 +286,7 @@
       "part": "Microcontroller",
       "side": "top",
       "at": [
-        -28.5,
+        -26.5,
         -2.6
       ],
       "size": [
@@ -282,8 +299,8 @@
       "part": "Motion sensor",
       "side": "top",
       "at": [
-        -31.0,
-        4.9
+        -34.0,
+        5.9
       ],
       "size": [
         3.0,
@@ -295,7 +312,7 @@
       "part": "Ti180 FPGA, J484",
       "side": "top",
       "at": [
-        7.7,
+        0.0,
         -2.0
       ],
       "size": [
@@ -306,8 +323,9 @@
     }
   ],
   "notes": [
-    "The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",
-    "The two front notches leave room for the flood lights' boards, the step at the rear right for the battery cable's grommet.",
-    "The flexes come up from the rear edge into connectors on the bottom side."
+    "The four holes at x = +-19.4 take the bottom cover's M2 x 10 screws, which clamp the board. The other two hold it while the cover is off.",
+    "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the battery cable's grommet.",
+    "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
+    "The two pod cables also leave to the rear, through the housing's rear wall at x = +-10.4."
   ]
 }

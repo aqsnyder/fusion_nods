@@ -3,7 +3,7 @@
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
     "version": "v0.3",
-    "version_id": "",
+    "version_id": "bd875c779555f699204c288d",
     "tab": "Display pod"
   },
   "units": "mm",
@@ -62,37 +62,37 @@
   },
   "placed_in_the_model": [
     {
-      "part": "Pod cable connector",
+      "part": "Pod cable connector with its plug",
       "side": "top",
       "at": [
         0.0,
-        -4.6
+        -8.4
       ],
       "size": [
         19.0,
-        3.4
+        6.2
       ],
-      "height": 1.0
+      "height": 1.1
     },
     {
-      "part": "Screen connector, 81 way 0.2 mm",
+      "part": "Screen connector FF0881SA1, 81 way 0.2 mm",
       "side": "top",
       "at": [
         0.0,
-        2.0
+        2.4
       ],
       "size": [
-        21.0,
-        4.0
+        18.3,
+        3.3
       ],
-      "height": 1.1
+      "height": 1.0
     },
     {
       "part": "Screen supply converter",
       "side": "top",
       "at": [
-        -4.0,
-        -9.5
+        13.0,
+        6.2
       ],
       "size": [
         3.0,
@@ -104,31 +104,31 @@
       "part": "Supply inductor",
       "side": "top",
       "at": [
-        0.5,
-        -9.6
+        -13.0,
+        6.2
       ],
       "size": [
         2.5,
         2.0
       ],
-      "height": 1.0
+      "height": 1.2
     },
     {
       "part": "Supply inductor",
       "side": "top",
       "at": [
-        4.5,
-        -9.6
+        13.0,
+        -8.4
       ],
       "size": [
         2.5,
         2.0
       ],
-      "height": 1.0
+      "height": 1.2
     }
   ],
   "notes": [
     "The screen's tail comes over the upper notch and folds down into its connector.",
-    "The pod cable enters through the side notch nearest the nose, so one design serves both eyes."
+    "The pod cable enters through the side notch nearest the nose, so one design serves both eyes. Its connector's mouth points up."
   ]
 }

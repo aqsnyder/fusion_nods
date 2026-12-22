@@ -5,6 +5,7 @@
     python3 mechanical/onshape/model.py assemble        # one subassembly per unit, then the goggle with its mates
     python3 mechanical/onshape/model.py pose 58         # slide the pods to an eye spacing; 64 is the resting value
     python3 mechanical/onshape/model.py clash           # solid overlaps inside each unit and across the slide's travel
+    python3 mechanical/onshape/model.py walls 0.6       # places in the made parts with a wall thinner than this, mm
     python3 mechanical/onshape/model.py mass            # parts, materials and masses, from Onshape
 
 The stack-up is the variable table in layout.py. Onshape credentials are added by the session's proxy.
@@ -24,6 +25,7 @@ STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "ca
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
+SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-117", "FN-119", "FN-120", "FN-133"}     # silicone, pads, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
@@ -48,8 +50,7 @@ def source():
     shop = {}
     if SHOP.exists():
         for r in csv.DictReader(SHOP.open()):
-            price = f"${r['price_usd']} ({r['checked']})" if r["price_usd"] else ""
-            shop[r["part"]] = [r["maker"], r["makers_number"], r["buy"], price]
+            shop[r["part"]] = [r["from"], " ".join(x for x in (r["ask_for"], r["price"], r["link"]) if x)]
     fs = (HERE / "goggle.fs").read_text()
     fs = fs.replace("const LENS = [];", "const LENS = [" + ", ".join("[" + ", ".join(f"{x:.9g}" for x in r) + "]" for r in rows) + "];")
     return fs.replace("const SHOP = {};", "const SHOP = {" + ", ".join(f"{q(k)} : [{', '.join(q(x) for x in v)}]" for k, v in shop.items()) + "};")
@@ -273,5 +274,50 @@ def clash(limit=0.02):
     sys.exit(1 if found else 0)
 
 
+def walls(limit=0.6):
+    """Shoot rays into every made part from all over its faces and list the walls thinner than limit mm.
+
+    Only a wall counts, metal between two faces that look away from each other: the crest of a countersink does not.
+    Threads are drawn at the tap drill, so a wall beside a tapped hole is 0.2 mm thinner than reported.
+    """
+    import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
+    limit = float(limit)
+    call = layout.session()
+    els = elements(call)
+    made = {n for n in (f"FN-{i}" for i in range(101, 140)) if n not in SOFT}
+    rng = np.random.default_rng(1)
+
+    def studio(key):
+        number = {p["name"]: p.get("partNumber") for p in call("GET", f"/parts{BASE}/e/{els[STUDIOS[key][0]]}")}
+        return [(number[n], n, s) for n, s in solids(call, els, key) if number[n] in made]
+
+    with ThreadPoolExecutor(len(STUDIOS)) as pool:
+        parts = [p for found in pool.map(studio, STUDIOS) for p in found]
+    for number, name, solid in sorted(parts, key=lambda p: p[0]):
+        mesh = solid.to_mesh()
+        v = np.asarray(mesh.vert_properties)[:, :3].astype(float)
+        t = v[np.asarray(mesh.tri_verts)]
+        a, b = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+        n = np.cross(a, b)
+        area = np.linalg.norm(n, axis=1) / 2
+        n /= np.maximum(2 * area, 1e-12)[:, None]
+        pick = rng.choice(len(t), 30000, p=area / area.sum())
+        r = rng.random((len(pick), 2))
+        r[r.sum(1) > 1] = 1 - r[r.sum(1) > 1]
+        at = t[pick, 0] + r[:, :1] * a[pick] + r[:, 1:] * b[pick]
+        thin = {}
+        for p, d in zip(at, n[pick]):
+            hits = solid.ray_cast(tuple(p - 1e-3 * d), tuple(p - limit * d))
+            if hits and np.dot(hits[0].normal, d) < -0.93:
+                w = float(np.linalg.norm(np.asarray(hits[0].position) - p))
+                place = tuple(np.round(p / 3).astype(int))
+                if w < thin.get(place, (9,))[0]:
+                    thin[place] = (w, p)
+        print(f"{number} {name}: " + (f"{len(thin)} places under {limit} mm" if thin else "ok"))
+        for w, p in sorted(thin.values(), key=lambda q: q[0])[:5]:
+            print(f"    {w:.2f} mm at x {p[0]:.1f}, {-p[1]:.1f} ahead of the eyes, z {p[2]:.1f}")
+
+
 if __name__ == "__main__":
-    {"push": push, "assemble": assemble, "pose": pose, "clash": clash, "mass": mass}[sys.argv[1]](*sys.argv[2:])
+    {"push": push, "assemble": assemble, "pose": pose, "clash": clash, "walls": walls, "mass": mass}[sys.argv[1]](*sys.argv[2:])

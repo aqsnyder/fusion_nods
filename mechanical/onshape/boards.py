@@ -27,10 +27,12 @@ TEXT = {
     "main-board": dict(
         axes="seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 66.6 mm ahead of the eyes",
         top=[["FPGA, under a 0.7 mm pad that takes its heat into the housing", 2.4], ["elsewhere", 2.6], ["4.4 mm circles at the two holes on their own and the four inner ones: housing posts", 0]],
-        bottom=[["everywhere", 1.6], ["4.4 mm circles at the four inner holes: bosses of the bottom cover", 0], ["4 mm circles at the other two: screw heads", 0]],
-        notes=["The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",
-               "The two front notches leave room for the flood lights' boards, the step at the rear right for the battery cable's grommet.",
-               "The flexes come up from the rear edge into connectors on the bottom side."]),
+        bottom=[["everywhere, so that the pod cables and the light wires can cross under the parts", 2.0], ["the USB-C socket at the front edge; it stands 1 mm proud of the board", 3.4],
+                ["4.4 mm circles at the four inner holes: bosses of the bottom cover", 0], ["4 mm circles at the other two: screw heads", 0]],
+        notes=["The four holes at x = +-19.4 take the bottom cover's M2 x 10 screws, which clamp the board. The other two hold it while the cover is off.",
+               "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the battery cable's grommet.",
+               "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
+               "The two pod cables also leave to the rear, through the housing's rear wall at x = +-10.4."]),
     "sensor-board": dict(
         axes=FRONT + "; origin on the optical axis",
         top=[["the image sensor only; the camera cell sits on the rest", 0]],
@@ -42,7 +44,7 @@ TEXT = {
         top=[["everywhere", 1.7], ["2.8 mm circles at the holes: bosses of the pod cover", 0]],
         bottom=[["none: the screen's folded tail runs 0.4 mm behind the board, posts of the display carrier press at the holes", 0]],
         notes=["The screen's tail comes over the upper notch and folds down into its connector.",
-               "The pod cable enters through the side notch nearest the nose, so one design serves both eyes."]),
+               "The pod cable enters through the side notch nearest the nose, so one design serves both eyes. Its connector's mouth points up."]),
     "battery-board": dict(
         axes=FRONT + " with the pack held the same way; origin at the board's centre",
         top=[["everywhere, away from the helmet", 5.0]], bottom=[["everywhere", 4.0]],
@@ -51,8 +53,9 @@ TEXT = {
         axes="seen from the wearer's left; +x = to the rear, +y = up; origin at the board's centre",
         top=[["switches", 1.5], ["elsewhere, away from the button caps", 2.0], ["4.4 mm circles at the holes: posts of the button cover", 0]],
         bottom=[["everywhere, towards the housing", 2.1], ["3.5 mm circles at the holes: housing posts", 0]],
-        notes=["The flat cable to board A and the light wires leave the lower edge and drop through a slot in the housing, 1.5 mm wide, from x = +0.6 to x = -12.8 mm.",
-               "The flat cable is centred at x = -4.9 mm, the same distance ahead as its connector on board A."]),
+        notes=["The flat cable to board A and the light wires leave the lower edge and drop through a slot in the housing, 1.5 mm wide, from x = +5.3 to x = -12.8 mm. The wires use its rear end, down to x = +0.7.",
+               "The flat cable is centred at x = -4.9 mm, the same distance ahead as its connector on board A.",
+               "A 2.4 mm soft thermal pad fills the gap to the housing from x = -9.0 to +9.0 and y = -2.15 to +11.25 mm: keep the parts that get warm there, and the parts under it low."]),
 }
 
 
