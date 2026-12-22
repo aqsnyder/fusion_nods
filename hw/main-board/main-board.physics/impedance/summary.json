@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T17:04:36Z",
+ "generated": "2026-12-22T22:39:12Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442",
+  "sha256": "95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "52e28894193954ed1f6ea54604bdebf45b773b1b",
-   "dirty": false
+   "commit": "50c9d546f5b72863b637eddef29878f06f42a624",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
   "sha256": "4d01d38feb216537942eaaa0258d10915ad9d5c93161d069c71b58b430150899"
  },
- "command": "kicad-physics all main-board.kicad_pcb",
+ "command": "kicad-physics all hw/main-board/main-board.kicad_pcb",
  "check": "impedance",
  "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
  "status": "ok",
@@ -39,7 +39,7 @@
      "n": 1,
      "layer": "In7.Cu",
      "width_mm": 0.08,
-     "length_mm": 33.86,
+     "length_mm": 33.82,
      "planes": [
       {
        "layer": "In6.Cu",
@@ -65,7 +65,7 @@
      "n": 2,
      "layer": "In7.Cu",
      "width_mm": 0.08,
-     "length_mm": 3.37,
+     "length_mm": 3.33,
      "planes": [
       {
        "layer": "In5.Cu",
@@ -91,7 +91,7 @@
      "n": 3,
      "layer": "In7.Cu",
      "width_mm": 0.08,
-     "length_mm": 0.95,
+     "length_mm": 1.02,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -522,7 +522,7 @@
    ],
    "at_holes_mm": 0.86,
    "ohm": 95.4,
-   "delay_ps": 271.8,
+   "delay_ps": 271.7,
    "low_ohm": 94.02,
    "high_ohm": 119.51,
    "net_mm": {
@@ -927,7 +927,7 @@
      "n": 1,
      "layer": "In4.Cu",
      "width_mm": 0.08,
-     "length_mm": 31.73,
+     "length_mm": 31.03,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -953,7 +953,7 @@
      "n": 2,
      "layer": "In4.Cu",
      "width_mm": 0.08,
-     "length_mm": 4.0,
+     "length_mm": 4.58,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -979,7 +979,7 @@
      "n": 3,
      "layer": "In4.Cu",
      "width_mm": 0.08,
-     "length_mm": 3.58,
+     "length_mm": 3.7,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -1267,7 +1267,7 @@
      "n": 1,
      "layer": "In7.Cu",
      "width_mm": 0.08,
-     "length_mm": 28.5,
+     "length_mm": 27.15,
      "planes": [
       {
        "layer": "In6.Cu",
@@ -1293,7 +1293,7 @@
      "n": 2,
      "layer": "In7.Cu",
      "width_mm": 0.08,
-     "length_mm": 4.48,
+     "length_mm": 5.83,
      "planes": [
       {
        "layer": "In5.Cu",
@@ -1435,7 +1435,7 @@
      "planes": [
       {
        "layer": "In6.Cu",
-       "net": "+1V8",
+       "net": "+3V3",
        "side": "above",
        "mm": 0.14
       },
@@ -1461,7 +1461,7 @@
      "planes": [
       {
        "layer": "In6.Cu",
-       "net": "+1V8",
+       "net": "+3V3",
        "side": "above",
        "mm": 0.14
       },
@@ -3354,7 +3354,7 @@
      "planes": [
       {
        "layer": "In6.Cu",
-       "net": "+1V1",
+       "net": "+0V95",
        "side": "above",
        "mm": 0.14
       },
@@ -3791,32 +3791,6 @@
      "length_mm": 0.08,
      "planes": [
       {
-       "layer": "In6.Cu",
-       "net": "+1V1",
-       "side": "above",
-       "mm": 0.14
-      },
-      {
-       "layer": "In8.Cu",
-       "net": "GND",
-       "side": "below",
-       "mm": 0.13
-      }
-     ],
-     "gap_mm": 0.15,
-     "ohm": 106.63,
-     "er_eff": 3.9,
-     "ps_mm": 6.587,
-     "off_pct": 6.6,
-     "on_target": true
-    },
-    {
-     "n": 12,
-     "layer": "In7.Cu",
-     "width_mm": 0.08,
-     "length_mm": 0.08,
-     "planes": [
-      {
        "layer": "In3.Cu",
        "net": "GND",
        "side": "above",
@@ -3835,6 +3809,32 @@
      "ps_mm": 6.587,
      "off_pct": 13.8,
      "on_target": false
+    },
+    {
+     "n": 12,
+     "layer": "In7.Cu",
+     "width_mm": 0.08,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In6.Cu",
+       "net": "+1V1",
+       "side": "above",
+       "mm": 0.14
+      },
+      {
+       "layer": "In8.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.13
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 106.63,
+     "er_eff": 3.9,
+     "ps_mm": 6.587,
+     "off_pct": 6.6,
+     "on_target": true
     },
     {
      "n": 13,
@@ -4420,7 +4420,7 @@
      "n": 1,
      "layer": "B.Cu",
      "width_mm": 0.08,
-     "length_mm": 3.52,
+     "length_mm": 3.48,
      "planes": [
       {
        "layer": "In10.Cu",
@@ -4547,6 +4547,29 @@
      "ps_mm": 5.313,
      "off_pct": -3.5,
      "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "B.Cu",
+     "width_mm": 0.08,
+     "length_mm": 0.04,
+     "planes": [
+      {
+       "layer": "In10.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.075
+      }
+     ],
+     "gap_mm": 0.09,
+     "pour_mm": [
+      0.125
+     ],
+     "ohm": 95.1,
+     "er_eff": 2.538,
+     "ps_mm": 5.314,
+     "off_pct": -4.9,
+     "on_target": true
     }
    ],
    "vias": 4,
@@ -4610,7 +4633,7 @@
      "n": 2,
      "layer": "In4.Cu",
      "width_mm": 0.09,
-     "length_mm": 7.21,
+     "length_mm": 7.2,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -4864,7 +4887,7 @@
    ],
    "at_holes_mm": 2.84,
    "ohm": 63.71,
-   "delay_ps": 217.2,
+   "delay_ps": 217.1,
    "low_ohm": 53.28,
    "high_ohm": 66.76,
    "off_mm": 0,
@@ -4873,8 +4896,8 @@
   }
  ],
  "impedance_since": {
-  "record": "2026-12-22T14:44:45Z",
-  "board_changed": false,
+  "record": "2026-12-22T17:04:36Z",
+  "board_changed": true,
   "impedance": [
    {
     "name": "Camera L, clock",

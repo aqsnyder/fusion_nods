@@ -5,7 +5,7 @@ the cells, measures their charge, charges them from USB-C and feeds the head uni
 limiter. The head unit can run while the pack charges.
 
 **Revision 0.1 is a draft for review. Nothing has been ordered.** The circuit choices are proposals D-35 to D-37
-in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 to Q-44.
+in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 to Q-43.
 
 ![Both sides of the board, drawn by KiCad](../../docs/assets/img/boards/battery-board.png)
 
@@ -54,7 +54,8 @@ timer, so four cells need the higher current.*
 
 ## Cable to the head unit (J2)
 
-JST GH, `SM06B-GHS-TB`; the plug is `GHR-06V-S`.
+JST GH, `SM06B-GHS-TB`; the plug is `GHR-06V-S`. The cable's other end is the plug on the goggle, whose contacts are in
+[Battery to A](../../docs/boards.md#battery-to-a).
 
 | Pin | Signal |
 |---|---|

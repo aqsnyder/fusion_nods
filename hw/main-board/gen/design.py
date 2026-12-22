@@ -16,7 +16,7 @@ FP_R, FP_C = 'Resistor_SMD:R_0402_1005Metric', 'Capacitor_SMD:C_0402_1005Metric'
 FP_C6, FP_C8 = 'Capacitor_SMD:C_0603_1608Metric', 'Capacitor_SMD:C_0805_2012Metric'
 FP_R2 = 'Resistor_SMD:R_0201_0603Metric'
 FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
-R_MPN = {'33R': 'ERJ-2RKF33R0X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
+R_MPN = {'33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
          '10k': 'ERJ-2RKF1002X', '11k': 'ERJ-2RKF1102X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
          '40k2': 'ERJ-2RKF4022X', '42k2': 'ERJ-2RKF4222X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
          '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '249k': 'ERJ-2RKF2493X',
@@ -204,10 +204,15 @@ def parts():
     # ---- input: battery, USB-C, power multiplexer
     add('J1', 'Connector_Generic_MountingPin:Conn_01x06_MountingPin', 'BATTERY',
         'fn_connectors:Molex_Pico-EZmate_78171-0006', '78171-0006', 'Molex',
-        {1: 'VBAT', 2: 'VBAT', 3: 'GND', 4: 'GND', 5: 'GAUGE_SCL', 6: 'GAUGE_SDA', 'MP': 'GND'})
+        {1: 'VBAT', 2: 'VBAT', 3: 'GND', 4: 'GND', 5: 'BAT_SCL', 6: 'BAT_SDA', 'MP': 'GND'})
     add('D1', 'Device:D_Zener', 'SMF9.0A', 'Diode_SMD:D_SMF', 'SMF9.0A', 'Littelfuse', {1: 'VBAT', 2: 'GND'},
         Description='TVS, unidirectional, 9 V standoff, 15.4 V clamp, SOD-123FL. Pad 1 is the cathode',
         Datasheet='https://www.littelfuse.com/products/tvs-diodes/surface-mount/smf.aspx')
+    # the battery cable unplugs at the goggle (D-57), so its two data contacts can be touched. The pull-ups are on the MCU's side
+    add('U23', 'Power_Protection:TPD2E2U06DRL', 'TPD2E2U06', 'Package_TO_SOT_SMD:SOT-553', 'TPD2E2U06DRLR', TI,
+        {1: None, 2: None, 3: 'BAT_SCL', 4: 'GND', 5: 'BAT_SDA'})
+    r('R127', '100R', 'BAT_SCL', 'GAUGE_SCL')
+    r('R128', '100R', 'BAT_SDA', 'GAUGE_SDA')
     u = {k: None for k in ('A8', 'B8')}
     u.update({k: 'GND' for k in ('A1', 'A12', 'B1', 'B12', 'SH')})
     u.update({k: 'VBUS' for k in ('A4', 'A9', 'B4', 'B9')})

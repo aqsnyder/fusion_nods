@@ -11,10 +11,10 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | 0V85: U8 VIN-GND, input cap C40 (10u 0805) | 1.1 | 3 | 7 | 2.1 | ok |
 | 1V8: U9 VIN-GND, input cap C50 (10u 0805) | 0.4 | 3 | 4 | 1.0 | ok |
 | 1V1: U10 VIN-GND, input cap C60 (10u 0805) | 0.4 | 3 | 4 | 1.8 | ok |
-| 5V3: U11 VIN-GND, input cap C70 (10u 0805) | 2.0 | 3 | 18 | 2.1 | ok |
+| 5V3: U11 VIN-GND, input cap C70 (10u 0805) | 2.0 | 3 | 18 | 2.0 | ok |
 | 3V8: U12 VIN-GND, input cap C80 (10u 0805) | 0.5 | 3 | 4 | 1.3 | ok |
 
-No loop has moved since the record of 2026-12-22 14:49 UTC (same board file).
+No loop has moved since the record of 2026-12-22 17:04 UTC (the board file has changed since).
 
 ## 3V3: U6 VIN-GND, input cap C20 (10u 0805)
 
@@ -86,7 +86,7 @@ No loop has moved since the record of 2026-12-22 14:49 UTC (same board file).
 | Nets | `GND`, `VIN_SYS` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 1.5 mm around the loop's pads (6.4 x 6.0 mm) |
-| Model | 2519 filaments, kept as `inputs/loop4_1V8__U9_VIN_GND__input_cap_C50__10u_0805.inp` |
+| Model | 2528 filaments, kept as `inputs/loop4_1V8__U9_VIN_GND__input_cap_C50__10u_0805.inp` |
 | Area the current encloses | 1.0 mm² (standing between the layers: out on one and back on another) |
 
 - 3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
@@ -123,8 +123,8 @@ No loop has moved since the record of 2026-12-22 14:49 UTC (same board file).
 | Nets | `GND`, `VIN_SYS` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 1.5 mm around the loop's pads (6.9 x 5.6 mm) |
-| Model | 2265 filaments, kept as `inputs/loop6_5V3__U11_VIN_GND__input_cap_C70__10u_0805.inp` |
-| Area the current encloses | 2.1 mm² (1.1 flat on the board, 1.7 standing between the layers) |
+| Model | 2258 filaments, kept as `inputs/loop6_5V3__U11_VIN_GND__input_cap_C70__10u_0805.inp` |
+| Area the current encloses | 2.0 mm² (1.1 flat on the board, 1.6 standing between the layers) |
 
 - 5 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
@@ -153,11 +153,11 @@ No loop has moved since the record of 2026-12-22 14:49 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442` |
-| Board commit | `52e28894193954ed1f6ea54604bdebf45b773b1b` |
+| Board checksum (SHA-256) | `95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409` |
+| Board commit | `50c9d546f5b72863b637eddef29878f06f42a624`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `main-board.physics.toml` (SHA-256 `4d01d38feb216537…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
-| Command | `kicad-physics all main-board.kicad_pcb` |
-| Run at | 2026-12-22 17:04:36 UTC |
+| Command | `kicad-physics all hw/main-board/main-board.kicad_pcb` |
+| Run at | 2026-12-22 22:39:12 UTC |

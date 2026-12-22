@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 242 layer changes need a return path (the nearest is 0.9 mm away at the median, 3.1 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-22 17:03 UTC (same board file).
+The same places are listed as in the record of 2026-12-22 17:04 UTC (the board file has changed since).
 
 | # | Net | Layer | It | No plane for (mm) | Way round (mm) | At (mm) |
 |---|---|---|---|---|---|---|
@@ -69,30 +69,31 @@ The same places are listed as in the record of 2026-12-22 17:03 UTC (same board 
 | In1.Cu | `GND` | 1 | 1,689 |
 | In3.Cu | `GND` | 1 | 1,689 |
 | In5.Cu | `+1V1` | 1 | 128 |
-| In5.Cu | `+1V8` | 2 | 271 |
-| In5.Cu | `+3V3` | 1 | 133 |
-| In5.Cu | `+3V8` | 1 | 173 |
-| In5.Cu | `+5V3` | 1 | 205 |
-| In6.Cu | `+0V95` | 2 | 138 |
+| In5.Cu | `+1V8` | 2 | 276 |
+| In5.Cu | `+3V3` | 1 | 124 |
+| In5.Cu | `+3V8` | 1 | 176 |
+| In5.Cu | `+5V3` | 1 | 210 |
+| In5.Cu | `VIN_SYS` | 1 | 56 |
+| In6.Cu | `+0V95` | 2 | 136 |
 | In6.Cu | `+1V1` | 1 | 100 |
-| In6.Cu | `+1V8` | 1 | 65 |
-| In6.Cu | `+3V3` | 2 | 263 |
-| In6.Cu | `VBAT` | 1 | 388 |
-| In6.Cu | `VBUS` | 1 | 121 |
+| In6.Cu | `+1V8` | 1 | 58 |
+| In6.Cu | `+3V3` | 2 | 310 |
+| In6.Cu | `VBAT` | 1 | 385 |
+| In6.Cu | `VBUS` | 1 | 108 |
 | In6.Cu | `VIN_SYS` | 1 | 65 |
 | In8.Cu | `GND` | 1 | 1,689 |
 | In10.Cu | `GND` | 1 | 1,689 |
-| B.Cu | `GND` | 2 | 893 |
+| B.Cu | `GND` | 2 | 892 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442` |
-| Board commit | `52e28894193954ed1f6ea54604bdebf45b773b1b` |
+| Board checksum (SHA-256) | `95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409` |
+| Board commit | `50c9d546f5b72863b637eddef29878f06f42a624`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `main-board.physics.toml` (SHA-256 `4d01d38feb216537…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all main-board.kicad_pcb` |
-| Run at | 2026-12-22 17:04:36 UTC |
+| Command | `kicad-physics all hw/main-board/main-board.kicad_pcb` |
+| Run at | 2026-12-22 22:39:12 UTC |

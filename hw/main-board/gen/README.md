@@ -34,7 +34,7 @@ python3 $G/layout.py place                            # only after parts or plac
 python3 $G/layout.py build $W
 $W/route 120 900 $W/state < $W/route.in > $W/route.out              # up to 15 minutes on four cores; again with the same state file to go on
 python3 $G/layout.py power $W
-$W/route 40 < $W/power.in > $W/power.out
+$W/route 120 900 $W/pp1 < $W/power.in > $W/power.out                # with a state file of its own
 python3 $G/layout.py finish $W                        # also evens out spacings (relax.py), drops vias nothing needs, marks vias filled
 python3 hw/tools/frontpages.py hw/main-board          # the cover's board views
 ```

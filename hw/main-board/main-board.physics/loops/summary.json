@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T17:04:36Z",
+ "generated": "2026-12-22T22:39:12Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442",
+  "sha256": "95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "52e28894193954ed1f6ea54604bdebf45b773b1b",
-   "dirty": false
+   "commit": "50c9d546f5b72863b637eddef29878f06f42a624",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
   "sha256": "4d01d38feb216537942eaaa0258d10915ad9d5c93161d069c71b58b430150899"
  },
- "command": "kicad-physics all main-board.kicad_pcb",
+ "command": "kicad-physics all hw/main-board/main-board.kicad_pcb",
  "check": "loops",
  "solver": "FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
  "status": "ok",
@@ -118,7 +118,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2519,
+   "filaments": 2528,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -175,7 +175,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2265,
+   "filaments": 2258,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -188,9 +188,9 @@
    ],
    "L_nH": 2.03,
    "R_mOhm": 17.6,
-   "area_mm2": 2.06,
-   "area_flat_mm2": 1.15,
-   "area_standing_mm2": 1.71,
+   "area_mm2": 1.98,
+   "area_flat_mm2": 1.11,
+   "area_standing_mm2": 1.64,
    "over": [],
    "status": "ok",
    "plot": "loop6_5V3__U11_VIN_GND__input_cap_C70__10u_0805.png",
@@ -227,8 +227,8 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-22T14:49:08Z",
-  "board_changed": false,
+  "record": "2026-12-22T17:04:36Z",
+  "board_changed": true,
   "loops": [
    {
     "name": "3V3: U6 VIN-GND, input cap C20 (10u 0805)",

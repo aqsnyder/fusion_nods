@@ -718,7 +718,7 @@
 		)
 		(uuid "f407a9e5-5767-5229-ab78-c2ef44f48f67")
 	)
-	(text_box "12 layers, 1.6 mm, ENIG. Vias 0.2 mm drilled, 0.35 mm pads, filled and plated over (IPC-4761 type VII): many are\nin BGA pads.\nControlled impedance: 100 ohm pairs (MIPI), 80 ohm pairs (memory strobes and clock), 90 ohm (USB). See the\nREADME.\nParts on both sides; two BGAs, so X-ray the first article.\nDo not order without Aaron's go-ahead."
+	(text_box "12 layers, 1.6 mm, ENIG. Vias 0.15 mm drilled, 0.33 mm pads, filled and plated over (IPC-4761 type VII): many\nare in BGA pads.\nControlled impedance: 100 ohm pairs (MIPI), 80 ohm pairs (memory strobes and clock), 90 ohm (USB). See the\nREADME.\nParts on both sides; two BGAs, so X-ray the first article.\nDo not order without Aaron's go-ahead."
 		(exclude_from_sim no)
 		(at 156.94 33.94 0)
 		(size 123 13.32)
@@ -738,7 +738,7 @@
 		)
 		(uuid "f407a9e5-957f-51e1-be18-48f8ca114677")
 	)
-	(text_box "Outline, holes and connector positions from mechanical/ecad/main-board_interface.json."
+	(text_box "From mechanical/ecad/main-board_*"
 		(exclude_from_sim no)
 		(at 20.32 197.485 0)
 		(size 76.2 10.16)
@@ -3572,7 +3572,7 @@
 				)
 				(uuid "f407a9e5-813b-5ded-98fb-734cc28be4c3")
 			)
-			(table_cell "Battery cable: 1, 2 VBAT; 3, 4 GND; 5 SCL; 6 SDA"
+			(table_cell "Battery socket, 6 wires"
 				(exclude_from_sim no)
 				(at 31.75 183.515 0)
 				(size 26.67 3.175)
@@ -3657,7 +3657,7 @@
 				)
 				(uuid "f407a9e5-4788-587f-8f60-448cbc3d2141")
 			)
-			(table_cell "USB-C: service, bench supply"
+			(table_cell "USB-C, service port"
 				(exclude_from_sim no)
 				(at 31.75 186.69 0)
 				(size 26.67 3.175)
