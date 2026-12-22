@@ -105,8 +105,8 @@ def cross(text):
 class Tools:
     """Functions for the chapters. Each takes its content from the repository."""
 
-    def __init__(self):
-        self.figures = 0
+    def __init__(self, printing=True):
+        self.figures, self.printing = 0, printing
         (OUT / "img").mkdir(parents=True, exist_ok=True)
 
     def image(self, name, inches=9.7, crop=None):
@@ -268,7 +268,7 @@ class Tools:
         names, out = {p["part"]: p["name"] for p in repo.goggle_parts()}, []
         for pdf in sorted((ROOT / "mechanical/parts").glob("*.pdf")):
             to = OUT / "img" / f"{pdf.stem}.svg"
-            if not to.exists() or to.stat().st_mtime < pdf.stat().st_mtime:
+            if self.printing and (not to.exists() or to.stat().st_mtime < pdf.stat().st_mtime):
                 subprocess.run(["pdftocairo", "-svg", str(repo.path(str(pdf.relative_to(ROOT)))), str(to)], check=True)
             repo.path(str(pdf.relative_to(ROOT)))
             self.figures += 1
@@ -314,8 +314,8 @@ class Tools:
 
 # ---- putting it together -----------------------------------------------------------------------------------------------------
 
-def build_html(pages=None):
-    tools = Tools()
+def build_html(pages=None, printing=True):
+    tools = Tools(printing)
     env = jinja2.Environment(undefined=jinja2.StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.globals.update({n: getattr(tools, n) for n in dir(tools) if not n.startswith("_") and callable(getattr(tools, n))})
     v = repo.version()
@@ -465,7 +465,7 @@ def inventory():
     """Everything in the repository that the document must show or say why not."""
     names = []
     for pattern in ("README.md", "docs/*.md", "hw/*/README.md", "docs/assets/img/**/*.png", "docs/assets/img/**/*.svg", "docs/assets/video/*.mp4", "hw/*/*.physics/*/summary.json",
-                    "hw/*/*.spice/*/summary.json", "mechanical/README.md", "mechanical/ONSHAPE.md", "mechanical/optics/README.md", "mechanical/optics/results/*.json",
+                    "hw/*/*.spice/*/summary.json", "mechanical/*.md", "mechanical/*/README.md", "mechanical/optics/results/*.json",
                     "mechanical/parts/*.pdf", "bom/*.csv", "order/*.csv", "gateware/README.md", "firmware/README.md", "hw/lib/CHECKED.md"):
         names += [str(p.relative_to(ROOT)) for p in ROOT.glob(pattern)]
     return sorted(set(names))
@@ -475,7 +475,7 @@ def check():
     """All reasons why the document and the repository don't agree."""
     wrong = []
     repo.used.clear()
-    build_html()
+    build_html(printing=False)              # needs nothing but Python and git
     for c in chapters():
         for s in c.reads:
             repo.source_text(s)
