@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T14:44:45Z",
+ "generated": "2026-12-22T17:04:36Z",
  "board": {
   "file": "main-board.kicad_pcb",
   "sha256": "5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f890e70dae56a5fa62fb75a2d942fca158ed95ab",
+   "commit": "52e28894193954ed1f6ea54604bdebf45b773b1b",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "b23369f4591b53257f5bcf608f09dc147d0cba81a6fa5d7ad3133f19844bf8db"
+  "sha256": "4d01d38feb216537942eaaa0258d10915ad9d5c93161d069c71b58b430150899"
  },
- "command": "kicad-physics impedance main-board.kicad_pcb",
+ "command": "kicad-physics all main-board.kicad_pcb",
  "check": "impedance",
  "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
  "status": "ok",
@@ -4873,7 +4873,7 @@
   }
  ],
  "impedance_since": {
-  "record": "2026-12-22T14:40:22Z",
+  "record": "2026-12-22T14:44:45Z",
   "board_changed": false,
   "impedance": [
    {
@@ -4950,21 +4950,23 @@
    },
    {
     "name": "Memory clock (Efinix asks for 80 ohm, Q-58)",
-    "change": "new"
+    "change": "same",
+    "was_ohm": 95.4,
+    "was_status": "ok"
    },
    {
     "name": "Memory strobe 0 A (Efinix asks for 80 ohm, Q-58)",
-    "change": "new"
+    "change": "same",
+    "was_ohm": 94.02,
+    "was_status": "ok"
    },
    {
     "name": "Memory data (Efinix asks for 40 ohm, Q-58)",
-    "change": "new"
+    "change": "same",
+    "was_ohm": 63.71,
+    "was_status": "ok"
    }
   ],
-  "removed": [
-   "Memory clock",
-   "Memory data",
-   "Memory strobe 0 A"
-  ]
+  "removed": []
  }
 }

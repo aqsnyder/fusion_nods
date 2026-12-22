@@ -208,6 +208,14 @@ to = ["J5:27", "J5:28"]
 current_A = 0.55
 max_drop_mV = 40
 
+# Every fast line of the board: cameras, screens, memory, thermal picture, USB, clocks, the FPGA's boot flash and its serial
+# ports. Supplies are left out: they run on the two layers in the middle, next to each other, and their loops are above.
+# The FPGA's interrupt line crosses the edge of a via's clearance, 0.1 mm wide, and changes a few times per picture.
+[returns]
+nets = ["CSI_*", "DSI_*", "DDR_*", "CMOS_*", "USB_*", "CLK25_*", "CAM_?_INCK", "CFG_*", "FPGA_*", "IMU_*"]
+accept = ["FPGA_IRQ"]
+max_listed = 0
+
 # Watts from docs/power.md, the converters at 85 to 88 %. First with nothing done about the heat, and no limit: it shows
 # that the board must not run at full load on the bench without a fan.
 [[heat]]

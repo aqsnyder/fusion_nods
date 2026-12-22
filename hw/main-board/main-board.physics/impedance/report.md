@@ -24,14 +24,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
-Since the record of 2026-12-22 14:40 UTC (same board file):
-
-- Memory clock (Efinix asks for 80 ohm, Q-58): new, not in that record
-- Memory strobe 0 A (Efinix asks for 80 ohm, Q-58): new, not in that record
-- Memory data (Efinix asks for 40 ohm, Q-58): new, not in that record
-- Memory clock: in that record, not in the sidecar file now
-- Memory data: in that record, not in the sidecar file now
-- Memory strobe 0 A: in that record, not in the sidecar file now
+No line has moved since the record of 2026-12-22 14:44 UTC (same board file).
 
 ## Camera L, clock
 
@@ -385,10 +378,10 @@ Since the record of 2026-12-22 14:40 UTC (same board file):
 |---|---|
 | Board file | `main-board.kicad_pcb` |
 | Board checksum (SHA-256) | `5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442` |
-| Board commit | `f890e70dae56a5fa62fb75a2d942fca158ed95ab` |
+| Board commit | `52e28894193954ed1f6ea54604bdebf45b773b1b` |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `main-board.physics.toml` (SHA-256 `b23369f4591b5325…`) |
+| Sidecar file | `main-board.physics.toml` (SHA-256 `4d01d38feb216537…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics impedance main-board.kicad_pcb` |
-| Run at | 2026-12-22 14:44:45 UTC |
+| Command | `kicad-physics all main-board.kicad_pcb` |
+| Run at | 2026-12-22 17:04:36 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

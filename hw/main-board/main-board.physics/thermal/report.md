@@ -12,6 +12,8 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C | 57 | 1.07 | 85.0 | 28.0 | U6 on F.Cu | ok |
 | The same with both infrared lights at full power, walls at 68 C | 68 | 1.07 | 96.0 | 28.0 | U6 on F.Cu | ok |
 
+No heat case has moved since the record of 2026-12-22 14:44 UTC (same board file).
+
 ## On the bench at full load, still air at 25 C, no fan
 
 ![On the bench at full load, still air at 25 C, no fan: the temperature of the copper, layer by layer](heat1_On_the_bench_at_full_load__still_air_at_25_C__no.png)
@@ -243,10 +245,10 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |---|---|
 | Board file | `main-board.kicad_pcb` |
 | Board checksum (SHA-256) | `5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442` |
-| Board commit | `f890e70dae56a5fa62fb75a2d942fca158ed95ab` |
+| Board commit | `52e28894193954ed1f6ea54604bdebf45b773b1b` |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `main-board.physics.toml` (SHA-256 `b23369f4591b5325…`) |
+| Sidecar file | `main-board.physics.toml` (SHA-256 `4d01d38feb216537…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics thermal main-board.kicad_pcb` |
-| Run at | 2026-12-22 14:44:45 UTC |
+| Command | `kicad-physics all main-board.kicad_pcb` |
+| Run at | 2026-12-22 17:04:36 UTC |
