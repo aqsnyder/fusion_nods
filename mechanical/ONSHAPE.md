@@ -28,7 +28,9 @@ Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought 
 ## Trying a change
 
 - **Eye spacing:** drag a pod in *Goggle*, or run `model.py pose 58`.
-- **A size:** edit the value in *Layout variables*, and the parts follow.
+- **A size:** edit the value in *Layout variables*, and the parts follow. Thirteen changes of 1 to 2 mm were tried on v0.6 and twelve
+  rebuilt cleanly; moving the cameras (`cam_x`) can break the housing, which then shows as an empty *Sensor head*. `layout.py set`
+  on its own puts every value back.
 - **To keep it:** put the change into the table in `onshape/layout.py` or the part in `onshape/goggle.fs`, then run the steps
   below. A push writes the repository's version over the variables and features of the same name. It touches no other tab.
 
