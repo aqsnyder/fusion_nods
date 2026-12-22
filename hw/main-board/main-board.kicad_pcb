@@ -10776,7 +10776,7 @@
 			(uuid "73a7b1a4-0441-5365-a2e9-3ea557b32309")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm.step"
+		(model "${KIPRJMOD}/../lib/3d_models/Texas_RSW0010A_standin.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17882,7 +17882,7 @@
 			(uuid "f7f256a8-a9e6-5576-b6bc-7a265bef2477")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm.step"
+		(model "${KIPRJMOD}/../lib/3d_models/QFN-48_7x7mm_standin.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -57058,7 +57058,7 @@
 			(uuid "7f4bca2e-1878-5542-9873-fc01888bc4a7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm.step"
+		(model "${KIPRJMOD}/../lib/3d_models/ECS-2520MV_standin.step"
 			(offset
 				(xyz 0 0 0)
 			)

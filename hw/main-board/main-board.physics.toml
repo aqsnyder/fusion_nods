@@ -205,19 +205,27 @@ to = ["J5:27", "J5:28"]
 current_A = 0.55
 max_drop_mV = 40
 
-# Watts from docs/power.md, the converters at 85 to 88 %. Still air with radiation is about 9 W/(m2 K) (estimate).
+# Watts from docs/power.md, the converters at 85 to 88 %. First with nothing done about the heat, and no limit: it shows
+# that the board must not run at full load on the bench without a fan.
 [[heat]]
-name = "On the bench, no housing, air at 25 C"
+name = "On the bench at full load, still air at 25 C, no fan"
 watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 25
 h_W_m2K = 9
+
+[[heat]]
+name = "On the bench at full load, small fan, air at 25 C"
+watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+ambient_C = 25
+h_W_m2K = 25
 max_C = 105
 
 # In the goggle the FPGA's top lies on a 0.7 mm pad against the housing. Its case takes three quarters of its heat that
-# way (guess); the rest goes through the balls into the board. ambient_C is the air inside.
+# way (guess); the rest goes through the balls into the board. The board's faces look at the housing's walls across 2 to 3 mm
+# of air: 0.027 W/(m K) over 2.6 mm is 10 W/(m2 K), and radiation adds about 5. ambient_C is the wall.
 [[heat]]
-name = "In the goggle, pad on the FPGA, inside air at 45 C"
+name = "In the goggle, pad on the FPGA, walls at 45 C"
 watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 45
-h_W_m2K = 9
+h_W_m2K = 15
 max_C = 105

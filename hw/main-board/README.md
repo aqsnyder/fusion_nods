@@ -86,6 +86,8 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
 - **Check the pod cable's wires**: +5.3 V has two contacts of 0.3 A, which needs AWG 38 or thicker (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
+- **Heat**: at full load on the bench the board needs a small fan. In the goggle U7 comes within 3 K of the 105 °C limit, in a simulation
+  that is good to about 30 % (Q-60).
 - **The memory bus has not been simulated**, only its lengths checked (Q-58).
 - Check the Pico-EZmate footprint and the way round of every cable on the makers' drawings, as for board F.
 
@@ -132,8 +134,7 @@ footprints were drawn by script instead, and are to be replaced by, or compared 
 | J4, J5 | I-PEX's [drawing 20682, sheet 5](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_RECEPTACLE_20682.pdf), every pad | None found |
 | J1 | KiCad's 5-way Pico-EZmate, one pitch wider | None found |
 
-Pads were compared by hand with the makers' drawings for U1 (0.35 mm, solder mask not on the pad, as in Efinix's packaging guide), U2, J1,
-J4 and J5.
+What each footprint was compared with is in [`CHECKED.md`](../lib/CHECKED.md). J1's is still to be compared with Molex's drawing.
 
 U1, U2, U4, U20, X1, the converters, U13, J1, J4 and J5 have plain boxes of the right size as 3D models, because their makers' models may not
 be passed on or don't exist.

@@ -108,8 +108,11 @@ def load():
         bd.fps[ref] = fp
         L.place(fp, *(at or Y.PLACE[ref]))
         if ref in BODIES:
-            for m in fp.Models():
-                m.m_Filename = '${KIPRJMOD}/../lib/3d_models/' + BODIES[ref]
+            m = pcbnew.FP_3DMODEL()                               # a loop over Models() gives copies
+            m.m_Offset, m.m_Rotation, m.m_Scale = (getattr(fp.Models()[0], q) for q in ('m_Offset', 'm_Rotation', 'm_Scale'))
+            m.m_Filename = '${KIPRJMOD}/../lib/3d_models/' + BODIES[ref]
+            fp.Models().clear()
+            fp.Models().push_back(m)
     Y.outline(bd)
     return bd
 
