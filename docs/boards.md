@@ -12,14 +12,14 @@ Six boards, from section 11 of the [study](01-architecture-study.md). Each is a 
 
 | Board | Folder | Qty | Contents | Stack and notes | State |
 |---|---|---|---|---|---|
-| A. Main | `hw/main-board/` | 1 | Ti180, LPDDR4, configuration flash, MCU, IMU, point-of-load regulators, connectors | 8 layer, 0.65-0.8 mm BGA, controlled impedance, 64 x 42 mm in layout v0.1 | Phase 3. The development kit stands in |
+| A. Main | `hw/main-board/` | 1 | Ti180, LPDDR4, configuration flash, MCU, IMU, point-of-load regulators, connectors | 8 layer, 0.65-0.8 mm BGA, controlled impedance, 64 x 42 mm with two ears to 80 mm wide | Phase 3. The development kit stands in |
 | B. Low-light sensor | `hw/sensor-board/` | 2 | Custom IMX585 carrier with LDOs and oscillator | 6 layer, 100 ohm pairs, 27 x 27 mm, stacks on D at 4.0 mm (D-25) | Later. A purchased module stands in |
-| C. Thermal adapter | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART | 4 layer, 51.5 x 46 mm for the bench. The head unit needs a smaller final form, 21 x 34 mm behind the core. The only board that changes if the core changes | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
+| C. Thermal adapter | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART | 4 layer, 51.5 x 46 mm for the bench. The head unit needs a smaller final form, 21 x 20 mm behind the upper half of the core. The only board that changes if the core changes | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | D. Display | `hw/display-board/` | 2 | OLED FPC connector, 10 V boost and sequencing, LVDS input | 4 layer rigid-flex, or rigid with FFC, 27 x 27 mm | Phase 1 or 3 |
-| E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 4 layer, 68 x 16 mm | Phase 3 |
-| F. UI | `hw/ui-board/` | 1 | Buttons or encoder, illuminator LED driver | 2 layer or flex, 50 x 10 mm | Phase 3 |
+| E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 4 layer, 56 x 15 mm | Phase 3 |
+| F. UI | `hw/ui-board/` | 1 | Buttons or encoder, illuminator LED driver | 2 layer, 52 x 8 mm | Phase 3 |
 
-The sizes are envelopes from the [v0.1 layout](mechanical.md). Outline, height limits and connector positions per
+The sizes are those of the boards in the [mechanical model](mechanical.md). Outline, screw and dowel holes, height limits and connector positions per
 board are in [`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad), ready for a
 first placement in KiCad.
 
@@ -29,7 +29,7 @@ first placement in KiCad.
 |---|---|---|
 | B to D (x2) | MIPI CSI-2, 4 lanes plus clock; I2C; sync; sensor rails or raw supply | Board stack, 60-way Hirose DF40 at 4.0 mm (D-25) |
 | C to A | 16-bit parallel video with clock and valids at 1.8 V; UART; sync; supply | Prototype: board-to-board, Samtec QTE-020 on board C onto QSE1 of the kit's FMC-to-QSE card (D-22). Final unit: chosen with board A |
-| A to D (x2) | LVDS, dual port: 8 data and 2 clock pairs; SPI; enables for sequencing; supply; and board B's signals passed through | One flex tail per eye, about 60 ways, that takes the 7 mm the pod moves (Q-31) |
+| A to D (x2) | LVDS, dual port: 8 data and 2 clock pairs; SPI; enables for sequencing; supply; and board B's signals passed through | One cable per eye, about 60 ways, that takes the 7 mm the pod moves. A flat flex across the slide does not (Q-31) |
 | E to A | 2S Li-ion, 6.0-8.4 V; gauge bus | Cable from the rear of the helmet |
 | F to A | Buttons or encoder; illuminator drive | Flex or wires |
 

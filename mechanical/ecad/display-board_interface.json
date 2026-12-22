@@ -3,8 +3,8 @@
   "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.1 layout",
-    "version_id": "e51699586bfd95eba478f5dd",
+    "version": "v0.2.1 parts",
+    "version_id": "0529d858ca836542afe7ceb6",
     "tab": "Head unit layout"
   },
   "units": "mm",
@@ -18,22 +18,34 @@
     {
       "x": -11.5,
       "y": -11.5,
-      "drill": 1.8
+      "drill": 1.7
     },
     {
       "x": -11.5,
       "y": 11.5,
-      "drill": 1.8
+      "drill": 1.7
     },
     {
       "x": 11.5,
       "y": -11.5,
-      "drill": 1.8
+      "drill": 1.7
     },
     {
       "x": 11.5,
       "y": 11.5,
-      "drill": 1.8
+      "drill": 1.7
+    }
+  ],
+  "dowel_holes": [
+    {
+      "x": -11.9,
+      "y": 0,
+      "drill": 1.9
+    },
+    {
+      "x": 11.9,
+      "y": 0,
+      "drill": 1.9
     }
   ],
   "height_limits": {
@@ -43,14 +55,22 @@
         "max_mm": 1.8
       },
       {
-        "where": "y above +7.5 mm, flex connector",
+        "where": "y above +7.4 mm, flex connector",
         "max_mm": 1.4
+      },
+      {
+        "where": "3 mm circles at the screws, for the spacers",
+        "max_mm": 0.0
       }
     ],
     "bottom": [
       {
         "where": "whole board, towards the eye",
         "max_mm": 1.4
+      },
+      {
+        "where": "3 mm circles at the screws, for the 1.5 mm spacers",
+        "max_mm": 0.0
       }
     ]
   },
@@ -58,13 +78,19 @@
     {
       "to": "To board B",
       "side": "top",
-      "at": "free",
+      "at": [
+        0,
+        -3.0
+      ],
       "note": "Hirose DF40HC(4.0)-60DS-0.4V(51); 4.0 mm stack"
     },
     {
       "to": "Panel ECX335SN",
       "side": "bottom",
-      "at": "free",
+      "at": [
+        0,
+        -8.2
+      ],
       "note": "81 ways, 0.2 mm pitch; the panel's tail leaves its top edge, folds down behind it and reaches about 18 mm"
     },
     {
@@ -72,12 +98,13 @@
       "side": "top",
       "at": [
         0,
-        10.5
+        9.1
       ],
-      "note": "about 60 ways, 14 mm wide, leaves upwards"
+      "note": "about 60 ways, 14 mm wide, leaves upwards through the pod's roof (Q-31)"
     }
   ],
   "notes": [
-    "Panel active area centred on the board centre; the panel body is centred 0.65 mm higher."
+    "Panel active area centred on the board centre; the panel body is centred 0.65 mm higher.",
+    "The dowels pass through with clearance. The display carrier and board B are located by them, this board is not."
   ]
 }

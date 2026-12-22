@@ -4,13 +4,13 @@
 <text x="40.0" y="40.0" text-anchor="start" font-size="22" font-weight="600">Side section through one eye</text>
 <rect x="112.0" y="310.4" width="86.4" height="259.2" fill="#eceff2" stroke="#444" stroke-width="1"/>
 <rect x="320.8" y="306.8" width="64.8" height="266.4" fill="#eceff2" stroke="#444" stroke-width="1"/>
-<rect x="385.6" y="321.2" width="221.8" height="237.6" fill="#eceff2" stroke="#444" stroke-width="1"/>
-<rect x="356.8" y="170.0" width="432.0" height="108.0" fill="#eceff2" stroke="#444" stroke-width="1"/>
+<rect x="385.6" y="324.8" width="221.8" height="230.4" fill="#eceff2" stroke="#444" stroke-width="1"/>
+<rect x="356.8" y="184.4" width="432.0" height="97.2" fill="#eceff2" stroke="#444" stroke-width="1"/>
 <rect x="434.4" y="378.8" width="7.2" height="129.6" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
-<rect x="607.4" y="321.2" width="25.2" height="237.6" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
-<rect x="513.6" y="278.0" width="118.8" height="43.2" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
-<rect x="385.6" y="199.9" width="273.6" height="10.8" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
-<rect x="385.6" y="83.6" width="172.8" height="86.4" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
+<rect x="607.4" y="324.8" width="25.2" height="230.4" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
+<rect x="513.6" y="281.6" width="118.8" height="43.2" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
+<rect x="385.6" y="207.1" width="273.6" height="10.8" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
+<rect x="385.6" y="98.0" width="172.8" height="86.4" fill="#b4b9c0" stroke="#444" stroke-width="1"/>
 <rect x="198.4" y="324.8" width="180.0" height="230.4" fill="#c9d3e3" stroke="#444" stroke-width="1"/>
 <rect x="423.8" y="379.1" width="10.6" height="112.5" fill="#4a90d9" stroke="#444" stroke-width="1"/>
 <rect x="452.4" y="342.8" width="5.8" height="194.4" fill="#2f8f55" stroke="#444" stroke-width="1"/>
@@ -19,14 +19,14 @@
 <rect x="486.9" y="342.8" width="8.6" height="194.4" fill="#2f8f55" stroke="#444" stroke-width="1"/>
 <rect x="495.6" y="379.5" width="10.8" height="121.0" fill="#c9d3e3" stroke="#444" stroke-width="1"/>
 <rect x="632.6" y="317.6" width="266.4" height="244.8" fill="#c9d3e3" stroke="#444" stroke-width="1"/>
-<rect x="459.6" y="267.2" width="8.6" height="115.2" fill="#bfe0c4" stroke="#444" stroke-width="1"/>
+<rect x="459.6" y="270.8" width="8.6" height="115.2" fill="#bfe0c4" stroke="#444" stroke-width="1"/>
 <rect x="668.6" y="368.0" width="208.8" height="144.0" fill="none" stroke="#d2601a" stroke-width="2" stroke-dasharray="7 5"/>
 <rect x="589.4" y="364.4" width="79.2" height="151.2" fill="none" stroke="#d2601a" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="374.8" y="245.6" width="288.0" height="16.6" fill="#bfe0c4" stroke="#444" stroke-width="1"/>
-<rect x="374.8" y="234.1" width="302.4" height="11.5" fill="#2f8f55" stroke="#444" stroke-width="1"/>
-<rect x="457.6" y="216.1" width="129.6" height="18.0" fill="#bfe0c4" stroke="#444" stroke-width="1"/>
-<rect x="688.0" y="195.2" width="72.0" height="7.2" fill="#2f8f55" stroke="#444" stroke-width="1"/>
-<rect x="788.8" y="180.8" width="86.4" height="86.4" fill="#c9d3e3" stroke="#444" stroke-width="1"/>
+<rect x="389.2" y="252.8" width="288.0" height="16.6" fill="#bfe0c4" stroke="#444" stroke-width="1"/>
+<rect x="389.2" y="241.3" width="302.4" height="11.5" fill="#2f8f55" stroke="#444" stroke-width="1"/>
+<rect x="475.6" y="223.3" width="129.6" height="18.0" fill="#bfe0c4" stroke="#444" stroke-width="1"/>
+<rect x="701.0" y="214.6" width="56.2" height="5.8" fill="#2f8f55" stroke="#444" stroke-width="1"/>
+<rect x="788.8" y="189.8" width="86.4" height="86.4" fill="#c9d3e3" stroke="#444" stroke-width="1"/>
 <line x1="25.0" y1="440.0" x2="929.0" y2="440.0" stroke="#333" stroke-width="1.2" stroke-dasharray="14 4 3 4"/>
 <path d="M26 416 Q54 440 26 464" fill="none" stroke="#333" stroke-width="2"/>
 <text x="34.0" y="488.0" text-anchor="middle" font-size="16" >eye</text>
@@ -35,10 +35,10 @@
 <text x="767.2" y="475.2" text-anchor="middle" font-size="17" fill="#a04410">Boson+, on the</text>
 <text x="767.2" y="496.8" text-anchor="middle" font-size="17" fill="#a04410">centreline (dashed)</text>
 <text x="155.2" y="416.2" text-anchor="middle" font-size="17" >eyecup</text>
-<text x="472.0" y="134.0" text-anchor="middle" font-size="17" >mount shoe</text>
-<text x="832.0" y="159.2" text-anchor="middle" font-size="17" >IR illuminator</text>
-<text x="738.4" y="243.4" text-anchor="middle" font-size="16" >board A</text>
-<text x="443.2" y="308.2" text-anchor="middle" font-size="15" >flex</text>
+<text x="472.0" y="148.4" text-anchor="middle" font-size="17" >mount shoe</text>
+<text x="832.0" y="173.6" text-anchor="middle" font-size="17" >IR illuminator</text>
+<text x="738.4" y="250.6" text-anchor="middle" font-size="16" >board A</text>
+<text x="443.2" y="311.8" text-anchor="middle" font-size="15" >flex</text>
 <line x1="428.8" y1="490.4" x2="371.2" y2="597.0" stroke="#333" stroke-width="1.2" />
 <text x="371.2" y="616.8" text-anchor="middle" font-size="16" >display panel</text>
 <line x1="455.3" y1="535.0" x2="436.0" y2="625.8" stroke="#333" stroke-width="1.2" />
@@ -90,23 +90,23 @@
 <rect x="1022.4" y="342.8" width="194.4" height="194.4" fill="#2f8f55" fill-opacity="1" stroke="#444"/>
 <rect x="1508.4" y="379.5" width="144.0" height="121.0" fill="#c9d3e3" fill-opacity="1" stroke="#444"/>
 <rect x="1047.6" y="379.5" width="144.0" height="121.0" fill="#c9d3e3" fill-opacity="1" stroke="#444"/>
-<rect x="1281.6" y="310.4" width="136.8" height="201.6" fill="#bfe0c4" fill-opacity="1" stroke="#444"/>
-<rect x="1260.0" y="83.6" width="180.0" height="86.4" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1274.4" y="270.8" width="151.2" height="244.8" fill="#2f8f55" fill-opacity="1" stroke="#444"/>
-<rect x="1285.2" y="216.1" width="129.6" height="18.0" fill="#bfe0c4" fill-opacity="1" stroke="#444"/>
+<rect x="1281.6" y="299.6" width="136.8" height="129.6" fill="#bfe0c4" fill-opacity="1" stroke="#444"/>
+<rect x="1260.0" y="98.0" width="180.0" height="86.4" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
+<rect x="1275.1" y="292.4" width="149.8" height="144.7" fill="#2f8f55" fill-opacity="1" stroke="#444"/>
 <rect x="1274.4" y="443.6" width="151.2" height="72.0" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1461.6" y="321.2" width="237.6" height="237.6" fill="#eceff2" fill-opacity="1" stroke="#444"/>
-<rect x="1000.8" y="321.2" width="237.6" height="237.6" fill="#eceff2" fill-opacity="1" stroke="#444"/>
-<rect x="1494.0" y="278.0" width="172.8" height="43.2" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1033.2" y="278.0" width="172.8" height="43.2" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1461.6" y="321.2" width="237.6" height="237.6" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1000.8" y="321.2" width="237.6" height="237.6" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1206.0" y="199.9" width="288.0" height="10.8" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
-<rect x="1126.8" y="245.6" width="446.4" height="16.6" fill="#bfe0c4" fill-opacity="1" stroke="#444"/>
-<rect x="1119.6" y="234.1" width="460.8" height="11.5" fill="#2f8f55" fill-opacity="1" stroke="#444"/>
-<rect x="1069.2" y="170.0" width="561.6" height="108.0" fill="#eceff2" fill-opacity="0.55" stroke="#444"/>
+<rect x="1285.2" y="223.3" width="129.6" height="18.0" fill="#bfe0c4" fill-opacity="1" stroke="#444"/>
+<rect x="1465.2" y="324.8" width="230.4" height="230.4" fill="#eceff2" fill-opacity="1" stroke="#444"/>
+<rect x="1004.4" y="324.8" width="230.4" height="230.4" fill="#eceff2" fill-opacity="1" stroke="#444"/>
+<rect x="1494.0" y="281.6" width="172.8" height="43.2" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
+<rect x="1033.2" y="281.6" width="172.8" height="43.2" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
+<rect x="1465.2" y="324.8" width="230.4" height="230.4" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
+<rect x="1004.4" y="324.8" width="230.4" height="230.4" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
+<rect x="1206.0" y="207.1" width="288.0" height="10.8" fill="#b4b9c0" fill-opacity="1" stroke="#444"/>
+<rect x="1126.8" y="252.8" width="446.4" height="16.6" fill="#bfe0c4" fill-opacity="1" stroke="#444"/>
+<rect x="1119.6" y="241.3" width="460.8" height="11.5" fill="#2f8f55" fill-opacity="1" stroke="#444"/>
+<rect x="1026.0" y="184.4" width="648.0" height="97.2" fill="#eceff2" fill-opacity="0.55" stroke="#444"/>
 <rect x="1267.2" y="357.2" width="165.6" height="165.6" fill="#eceff2" fill-opacity="1" stroke="#444"/>
-<circle cx="1350.0" cy="224.0" r="43.2" fill="#c9d3e3" stroke="#444"/>
+<circle cx="1350.0" cy="233.0" r="43.2" fill="#c9d3e3" stroke="#444"/>
 <circle cx="1350.0" cy="440.0" r="72.0" fill="#f0a070" stroke="#444"/>
 <circle cx="1580.4" cy="440.0" r="122.4" fill="#c9d3e3" stroke="#444"/>
 <circle cx="1119.6" cy="440.0" r="122.4" fill="#c9d3e3" stroke="#444"/>
@@ -114,8 +114,8 @@
 <text x="1580.4" y="445.0" text-anchor="middle" font-size="17" >34 mm lens</text>
 <text x="1350.0" y="438.0" text-anchor="middle" font-size="16" >Boson+</text>
 <text x="1350.0" y="458.0" text-anchor="middle" font-size="15" >23 mm wide</text>
-<text x="1148.4" y="203.8" text-anchor="middle" font-size="16" >bridge</text>
-<text x="1350.0" y="134.0" text-anchor="middle" font-size="17" >mount shoe</text>
+<text x="1148.4" y="218.2" text-anchor="middle" font-size="16" >bridge</text>
+<text x="1350.0" y="148.4" text-anchor="middle" font-size="17" >mount shoe</text>
 <line x1="1119.6" y1="569.6" x2="1119.6" y2="606.4" stroke="#333" stroke-width="1.2" />
 <line x1="1580.4" y1="569.6" x2="1580.4" y2="606.4" stroke="#333" stroke-width="1.2" />
 <line x1="1119.6" y1="598.4" x2="1580.4" y2="598.4" stroke="#333" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>

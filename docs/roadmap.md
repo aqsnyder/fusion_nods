@@ -28,11 +28,14 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 Aaron, 2026-12-22: take the boards and the mechanics further before any parts are bought.
 
 - [x] Space layout of the head unit and battery pack in Onshape, with masses, clearances and board outlines. Layout v0.1, 2026-12-22 ([Mechanical](mechanical.md)).
-- [ ] Helmet mount chosen and the brim measured (Q-20). **Done when** the shoe and the bridge's rear face in the layout are real dimensions.
+- [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
+- [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the bridge's rear face in the model are real dimensions.
 - [ ] First eyepiece ray trace (Q-21). **Done when** the eyepiece's length, diameter and mass in the layout come from a prescription.
 - [ ] Board D schematic and placement in its 27 x 27 mm outline. **Done when** ERC is clean, the placement fits the height limits and Q-31 has a way count.
 - [ ] Board A pin plan and package choice (Q-30, Q-8), then a trial placement in 64 x 42 mm.
-- [ ] Eye pod modelled as real parts: lens thread, dowels, focus ring, board posts. **Done when** each board's STEP passes the clash check in it.
+- [x] Eye pod, bridge, thermal core housing and battery pack modelled as real parts, in an assembly that moves. Model v0.2, 2026-12-22 ([Mechanical](mechanical.md)).
+- [ ] Each board's STEP put into the model in place of its block. **Done when** the clash check passes with all of them.
+- [ ] Pod cable chosen (Q-31), then the pod and bridge openings sealed (MEC-5).
 
 ## Phase 1: monocular bench prototype
 

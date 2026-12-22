@@ -12,13 +12,13 @@ in Onshape and both version ids (Onshape version, board git commit) are recorded
 
 | Board | Files | Outline | From |
 |---|---|---|---|
-| A, main | `main-board_*` | 64 x 42 mm | v0.1 layout |
-| B, low-light sensor | `sensor-board_*` | 27 x 27 mm | v0.1 layout |
-| C, final form | `thermal-board_*` | 21 x 34 mm | v0.1 layout |
-| D, display | `display-board_*` | 27 x 27 mm | v0.1 layout |
-| E, battery | `battery-board_*` | 68 x 16 mm | v0.1 layout |
-| F, buttons | `ui-board_*` | 50 x 10 mm | v0.1 layout |
+| A, main | `main-board_*` | 64 x 42 mm, 80 mm wide at two ears | v0.2.1 parts |
+| B, low-light sensor | `sensor-board_*` | 27 x 27 mm | v0.2.1 parts |
+| C, final form | `thermal-board_*` | 21 x 20 mm | v0.2.1 parts |
+| D, display | `display-board_*` | 27 x 27 mm | v0.2.1 parts |
+| E, battery | `battery-board_*` | 56 x 15 mm | v0.2.1 parts |
+| F, buttons | `ui-board_*` | 52 x 8 mm | v0.2.1 parts |
 
-These are envelopes for a first placement, not fabrication outlines: corner radii, dowel holes and cut-outs come
-with the housing design. They are written by `mechanical/onshape/boards.py`; don't edit them by hand. The bench
+These are for a first placement, not fabrication outlines: corner radii are missing, and holes and heights follow the
+model until the housings are frozen. They are written by `mechanical/onshape/boards.py`; don't edit them by hand. The bench
 version of board C in `hw/thermal-adapter/` (51.5 x 46 mm) keeps its own outline and is not covered here.

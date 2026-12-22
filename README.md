@@ -53,7 +53,7 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Board C starting |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | Notes, exports and the board interface files from the Onshape model | First space layout, v0.1 |
+| [`mechanical/`](mechanical/) | Notes, exports and the board interface files from the Onshape model | Head unit and battery pack modelled as real parts, v0.2 |
 
 ## Documentation
 

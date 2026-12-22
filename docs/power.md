@@ -46,7 +46,7 @@ the lowest brightness it lists. The earlier 0.3 W was an estimate. A dark pictur
 Two or four cells is open (Q-23). Board E carries protection, a fuel gauge, USB-C charging and the output
 connector.
 
-In the [v0.1 layout](mechanical.md) the two-cell pack is 76 x 66 x 27 mm and *192 g* with case and board E, without its
+In the [mechanical model](mechanical.md) the two-cell pack is 76 x 67 x 27 mm and *179 g* with case and board E, without its
 cable. The cells lie across the helmet, one above the other, with board E below them.
 
 ## Rails

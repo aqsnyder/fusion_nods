@@ -57,7 +57,7 @@ non-disclosure restriction; link to the vendor instead.
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
 | `gateware/` | Efinity project and RTL for the Ti180 |
 | `firmware/` | Microcontroller firmware |
-| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The space layout is generated: read `mechanical/ONSHAPE.md` before changing it |
+| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it |
 
 ## ECAD tools (KiCad sessions)
 

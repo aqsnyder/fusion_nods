@@ -52,7 +52,7 @@ Requirement summary: field stop at least 15 mm, eye relief at least 20 mm, exit 
 range -4 to +2 (0.29 mm of display travel per dioptre at 17 mm), distortion matched to or corrected against the
 objective.
 
-The [v0.1 layout](mechanical.md) reserves 32 mm from the last eyepiece surface to the display and a 32 mm cell
+The [mechanical model](mechanical.md) reserves 32 mm from the last eyepiece surface to the display and a 32 mm cell
 diameter: an 8 mm pupil at 22 mm eye relief needs a clear aperture of about 27 mm. Both are estimates until the ray
 trace.
 

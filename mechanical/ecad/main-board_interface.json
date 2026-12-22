@@ -3,8 +3,8 @@
   "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.1 layout",
-    "version_id": "e51699586bfd95eba478f5dd",
+    "version": "v0.2.1 parts",
+    "version_id": "0529d858ca836542afe7ceb6",
     "tab": "Head unit layout"
   },
   "units": "mm",
@@ -12,45 +12,59 @@
   "outline": {
     "width": 64.0,
     "height": 42.0,
-    "thickness": 1.6
+    "thickness": 1.6,
+    "ears": {
+      "total_width": 80,
+      "y_from": -10,
+      "y_to": -2
+    }
   },
   "mounting_holes": [
     {
-      "x": -29.0,
-      "y": -18.0,
+      "x": -29,
+      "y": -18,
       "drill": 2.2
     },
     {
-      "x": -29.0,
-      "y": 18.0,
+      "x": -29,
+      "y": 18,
       "drill": 2.2
     },
     {
-      "x": 29.0,
-      "y": -18.0,
+      "x": 29,
+      "y": -18,
       "drill": 2.2
     },
     {
-      "x": 29.0,
-      "y": 18.0,
+      "x": 29,
+      "y": 18,
       "drill": 2.2
     }
   ],
+  "dowel_holes": [],
   "height_limits": {
     "top": [
       {
-        "where": "under the heat spreader, 40 x 38 mm",
-        "max_mm": 3.25
+        "where": "under the lid's heat block, 20 x 20 mm at the centre: the FPGA, 2.5 mm, and a 0.5 mm pad",
+        "max_mm": 2.5
+      },
+      {
+        "where": "within 3.5 mm of the four shoe-screw bosses, (+-12.7, -18.2) and (+-12.7, 7.2)",
+        "max_mm": 3.4
       },
       {
         "where": "elsewhere",
-        "max_mm": 5.4
+        "max_mm": 5.6
       }
     ],
     "bottom": [
       {
-        "where": "whole board",
-        "max_mm": 2.3
+        "where": "over the thermal core's screw heads, 5 mm circles at (+-7, -5.2) and (+-7, 9.5)",
+        "max_mm": 1.0
+      },
+      {
+        "where": "elsewhere",
+        "max_mm": 2.2
       }
     ]
   },
@@ -59,17 +73,17 @@
       "to": "Eye pod flex, left",
       "side": "bottom",
       "at": [
-        25.0,
-        -8.6
+        32.0,
+        -6.4
       ],
-      "note": "about 60 ways; leave slack for the 7 mm the pod moves (29 to 36 mm from the centreline)"
+      "note": "about 60 ways; the pod moves 29 to 36 mm from the centreline (Q-31)"
     },
     {
       "to": "Eye pod flex, right",
       "side": "bottom",
       "at": [
-        -25.0,
-        -8.6
+        -32.0,
+        -6.4
       ],
       "note": "as left"
     },
@@ -78,7 +92,7 @@
       "side": "bottom",
       "at": [
         0,
-        4.3
+        8.3
       ],
       "note": "16-bit video, clock, sync, UART, supply"
     },
@@ -86,22 +100,24 @@
       "to": "Battery cable",
       "side": "top",
       "at": [
-        -26,
-        -17.0
+        22.5,
+        -16.5
       ],
-      "note": "rear edge"
+      "note": "rear edge; the cable enters at x = 36"
     },
     {
       "to": "Board F",
       "side": "top",
       "at": [
         0,
-        18.0
+        18.8
       ],
       "note": "front edge"
     }
   ],
   "notes": [
-    "FPGA centred on x = 0; its heat goes up through a pad and spreader to the bridge lid under the mount shoe."
+    "Two ears, 8 x 8 mm each side, make the board 80 mm wide from y = -10 to -2 so that the pod flex connectors fit above the pods.",
+    "FPGA centred on the board; its heat goes up through a pad into the lid, under the mount shoe.",
+    "M2 screws into posts in the bridge body: keep 2.5 mm around each hole clear on both sides."
   ]
 }

@@ -3,43 +3,34 @@
   "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.1 layout",
-    "version_id": "e51699586bfd95eba478f5dd",
+    "version": "v0.2.1 parts",
+    "version_id": "0529d858ca836542afe7ceb6",
     "tab": "Battery pack layout"
   },
   "units": "mm",
   "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
   "outline": {
-    "width": 68.0,
-    "height": 16.0,
+    "width": 56.0,
+    "height": 15.2,
     "thickness": 1.2
   },
   "mounting_holes": [
     {
-      "x": -31.0,
-      "y": -5.0,
+      "x": -25,
+      "y": 0,
       "drill": 2.2
     },
     {
-      "x": -31.0,
-      "y": 5.0,
-      "drill": 2.2
-    },
-    {
-      "x": 31.0,
-      "y": -5.0,
-      "drill": 2.2
-    },
-    {
-      "x": 31.0,
-      "y": 5.0,
+      "x": 25,
+      "y": 0,
       "drill": 2.2
     }
   ],
+  "dowel_holes": [],
   "height_limits": {
     "top": [
       {
-        "where": "whole board",
+        "where": "whole board, away from the helmet",
         "max_mm": 5.0
       }
     ],
@@ -52,11 +43,25 @@
   },
   "connectors": [
     {
-      "to": "USB-C and output cable",
+      "to": "USB-C",
       "side": "top",
-      "at": "free",
-      "note": "through the lower wall of the pack"
+      "at": [
+        0,
+        -5.5
+      ],
+      "note": "overhangs the lower edge by 1.6 mm, through the tray wall"
+    },
+    {
+      "to": "Output cable",
+      "side": "top",
+      "at": [
+        20,
+        -5
+      ],
+      "note": "through the lower wall of the pack at x = 20"
     }
   ],
-  "notes": []
+  "notes": [
+    "M2 screws into two posts in the tray."
+  ]
 }

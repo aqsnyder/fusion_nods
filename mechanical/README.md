@@ -1,8 +1,8 @@
 # Mechanical
 
 **Source of truth: the Onshape model**
-([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/1422b3c69d62edbcfb09f954)).
-It holds a first space layout (v0.1, 2026-12-22); how it is organised and the version log are in
+([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805)).
+It holds the head unit and battery pack as real parts (v0.2, 2026-12-22) and the space layout they grew from; how it is organised and the version log are in
 [ONSHAPE.md](ONSHAPE.md). This folder holds what is exported from it, with the Onshape version id each export
 came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
 
@@ -13,7 +13,7 @@ came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechani
 ```text
 mechanical/
   ONSHAPE.md      how the model is organised: part studios, assemblies, variables, version log
-  onshape/        the script and FeatureScript that build the space layout, the drawing and the board files
+  onshape/        the scripts and FeatureScript that build the parts, the assembly, the layout, the drawings and the board files
   ecad/           board outlines (DXF) and interface files (JSON) for KiCad, one set per board
   stl/            printable parts, exported from a named Onshape version
   optics/         eyepiece and lens prescriptions, ray-trace files
@@ -27,9 +27,9 @@ mechanical/
 | Bench mount | Prototype | One pod (lens, sensor, display, eyepiece on one axis) with the Boson beside it |
 | Latency rig | Prototype | LED and hot resistor in front, photodiode on the eyepiece |
 | Calibration target | Prototype | Metal plate with a hole grid over a warm backing |
-| Eye pod | Final | Rigid carrier for lens, sensor board, display board, eyepiece, dioptre adjustment |
-| Bridge | Final | Two pods with 58-72 mm interpupillary adjustment, thermal core on the centreline, main board, helmet shoe |
-| Battery pack | Final | Cells, board E, rear helmet mount |
+| Eye pod (modelled, v0.2) | Final | Rigid carrier for lens, sensor board, display board, eyepiece, dioptre adjustment |
+| Bridge (modelled, v0.2) | Final | Two pods with 58-72 mm interpupillary adjustment, thermal core on the centreline, main board, helmet shoe |
+| Battery pack (modelled, v0.2) | Final | Cells, board E, rear helmet mount |
 
 ## Rules
 

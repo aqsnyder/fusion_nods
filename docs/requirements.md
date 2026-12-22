@@ -99,7 +99,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | MEC-1 | Should | | Head-unit mass under *700 g*. |
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm that does not disturb sensor-to-display alignment. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
-| MEC-4 | Must | | Mounts to a standard helmet interface (dovetail or J-arm, [Q-20](open-questions.md)). |
+| MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |
 | MEC-5 | Should | | Sealed to splash level. |
 | MEC-6 | Must | | Sensor boards located on dowel pins. |
 | MEC-7 | Must | | A heat path from the FPGA to the housing wall for *2 W*. |

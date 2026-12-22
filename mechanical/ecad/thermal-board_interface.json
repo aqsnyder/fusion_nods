@@ -3,18 +3,19 @@
   "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.1 layout",
-    "version_id": "e51699586bfd95eba478f5dd",
+    "version": "v0.2.1 parts",
+    "version_id": "0529d858ca836542afe7ceb6",
     "tab": "Head unit layout"
   },
   "units": "mm",
   "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
   "outline": {
-    "width": 21.0,
-    "height": 34.0,
+    "width": 20.8,
+    "height": 20.1,
     "thickness": 1.0
   },
   "mounting_holes": [],
+  "dowel_holes": [],
   "height_limits": {
     "top": [
       {
@@ -24,7 +25,11 @@
     ],
     "bottom": [
       {
-        "where": "whole board",
+        "where": "2 x 6 mm at (+-9.3, 5.5): ribs of the rear cover press here",
+        "max_mm": 0.0
+      },
+      {
+        "where": "elsewhere",
         "max_mm": 2.0
       }
     ]
@@ -35,22 +40,23 @@
       "side": "top",
       "at": [
         0,
-        -6.5
+        -5.8
       ],
-      "note": "Hirose DF40HC(4.0)-80DS-0.4V(51); offset from the core's axis per the FLIR drawing"
+      "note": "Hirose DF40HC(4.0)-80DS-0.4V(51); offset from the core's axis per the FLIR drawing (Q-28)"
     },
     {
       "to": "Flex to board A",
       "side": "bottom",
       "at": [
         0,
-        13
+        5.8
       ],
       "note": "leaves upwards into the bridge"
     }
   ],
   "notes": [
     "Replaces the 51.5 x 46 mm prototype adapter in hw/thermal-adapter, which is for the bench only.",
-    "Origin is 6.5 mm above the thermal axis. The lower half of the core's rear face stays clear for its heat plate."
+    "Origin is 10.5 mm above the thermal axis. The board stops at the axis, because the lower half of the core's rear face is its heat path.",
+    "No screws: held by the core's connector and two ribs on the rear cover."
   ]
 }

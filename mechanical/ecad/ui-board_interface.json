@@ -3,43 +3,34 @@
   "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.1 layout",
-    "version_id": "e51699586bfd95eba478f5dd",
+    "version": "v0.2.1 parts",
+    "version_id": "0529d858ca836542afe7ceb6",
     "tab": "Head unit layout"
   },
   "units": "mm",
   "axes": "board centre; +x = wearer's left, +y = forward, seen from above",
   "outline": {
-    "width": 50.0,
-    "height": 10.0,
-    "thickness": 1.0
+    "width": 52.0,
+    "height": 7.8,
+    "thickness": 0.8
   },
   "mounting_holes": [
     {
-      "x": -23.0,
-      "y": -3.0,
-      "drill": 1.8
+      "x": -23.4,
+      "y": 0,
+      "drill": 2.2
     },
     {
-      "x": -23.0,
-      "y": 3.0,
-      "drill": 1.8
-    },
-    {
-      "x": 23.0,
-      "y": -3.0,
-      "drill": 1.8
-    },
-    {
-      "x": 23.0,
-      "y": 3.0,
-      "drill": 1.8
+      "x": 23.4,
+      "y": 0,
+      "drill": 2.2
     }
   ],
+  "dowel_holes": [],
   "height_limits": {
     "top": [
       {
-        "where": "buttons, through the lid",
+        "where": "switches, under the button caps",
         "max_mm": 1.5
       }
     ],
@@ -51,6 +42,15 @@
     ]
   },
   "connectors": [
+    {
+      "to": "Switches",
+      "side": "top",
+      "at": [
+        0,
+        0.3
+      ],
+      "note": "three, 16 mm apart"
+    },
     {
       "to": "Board A",
       "side": "bottom",
@@ -64,5 +64,7 @@
       "note": "two wires"
     }
   ],
-  "notes": []
+  "notes": [
+    "Hangs from two bosses under the bridge lid."
+  ]
 }
