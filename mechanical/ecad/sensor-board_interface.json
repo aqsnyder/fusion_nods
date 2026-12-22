@@ -2,8 +2,8 @@
   "board": "B",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.3",
-    "version_id": "bd875c779555f699204c288d",
+    "version": "v0.4",
+    "version_id": "9334f5e61f4231c88b9e2d03",
     "tab": "Camera module"
   },
   "units": "mm",
@@ -73,19 +73,6 @@
         3.3
       ],
       "height": 1.0
-    },
-    {
-      "part": "Oscillator",
-      "side": "bottom",
-      "at": [
-        7.0,
-        -1.0
-      ],
-      "size": [
-        2.5,
-        2.0
-      ],
-      "height": 0.8
     },
     {
       "part": "Sensor regulator",

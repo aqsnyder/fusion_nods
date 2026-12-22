@@ -12,32 +12,29 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 
 | Item | Value |
 |---|---|
-| Display | Sony ECX335S (ECX335SN-6), 0.71", 1920x1080, 60 Hz, 3000 cd/m2 peak, 1.3 g |
-| Window used | Centre 1440x1080, 11.85 x 8.99 mm, 14.9 mm diagonal |
-| Field of view | 40 x 31 degrees |
-| Angular resolution | 36 px/degree, 1.7 arcmin per pixel, about 20/33 |
-| Eyepiece focal length | 17.0 mm for exactly 1.00x with a 12 mm objective (16-18 mm acceptable) |
-| Display link | LVDS, dual port (odd and even pixels): 8 data and 2 clock pairs, 148.5 MHz pixel clock, 520 Mbit/s per pair |
-| Display rails | 1.8 V and 10 V, sequenced (datasheet section 7; the earlier 3.3 V is not a panel rail) |
+| Camera | IMX585 behind a 6 mm f/1.0 lens, on the brow ([Low light](low-light.md)) |
+| Screen | SeeYA 1.03" micro-OLED, 2560 x 2560, 7.2 um pixels, 18.4 mm square, 60 to 90 Hz, 1800 cd/m2, 2 g (D-31) |
+| Part of the screen used | About 2460 x 1720 pixels for the picture. The rest, above and below, is free for symbols |
+| Lens | Custom pancake lens `pancake-20`, 15.4 mm focal length, 20 mm eye relief, 15 g, three plastic elements |
+| Field of view | 72 x 49 degrees of low light, 50 x 40 degrees of thermal in the middle |
+| Angular resolution | 37 pixels per degree at the centre, 1.6 arcminutes per pixel, about 20/32. The camera gives 44, or 22 when binned at night |
+| Magnification | 1.00x, made by the FPGA: it stretches the camera picture so that each degree of the scene is a degree at the eye |
+| Focus | -4 to +2 dioptres, by turning the lens cell in its M36 x 0.75 thread: 0.23 mm per dioptre |
+| Link | MIPI DSI, two ports of four lanes. 2560 x 1760 pixels at 60 Hz and 24 bits is 6.5 Gbit/s |
+| Supplies | 1.8 V, 5.8 to 6.0 V and -4 to -5.5 V. 1.6 W at 1800 cd/m2, much less at night |
 
-Magnification is set by the ratio of eyepiece to objective focal length times the ratio of binned sensor pixel
-(5.8 um) to display pixel (8.23 um).
+Screen figures are from three sellers' pages, read 2026-12-22: [DisplayModule](https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi),
+[Panox](https://www.panoxdisplay.com/micro-display/1inch-microoled2560x2560.html) and
+[OLED-Info](https://marketplace.oled-info.com/view/196/SEY103-25602560). The screen can also stretch a 1280 x 1280 or 1920 x 1920
+picture to its full size by itself, which would need only one port.
 
-{: .guess }
-The link format is from the ECX335SN-6 datasheet (section 8.3, read 2026-12-22); the rate per pair is worked out
-from it. The two clocks must arrive within 500 ps of each other, so route both ports as one matched group. The
-power sequence is in section 9 of the same datasheet (Q-6). At night the panel runs at a few cd/m2. False colour, brightness and overlay colour are lookup
-tables in the FPGA.
+At night the screen runs at a few cd/m2. False colour, brightness and overlay colour are lookup tables in the FPGA.
 
 ## Board D
 
-One per eye. Four layers, rigid-flex or rigid with an FFC. Holds the OLED FPC connector, the 10 V boost and the
-sequencing, and the LVDS input. The 10 V boost is one of the two converters whose hot loop matters most. The
-KiCad project will be `hw/display-board/`.
-
-The panel is 21.44 x 15.62 x 1.48 mm. Its 81-way, 0.2 mm pitch tail leaves the top edge, folds down behind the
-panel and reaches about 18 mm, so the connector is on the eye side of board D. The active area sits 0.65 mm below the
-panel's centre: centre the active area, not the panel, on the optical axis.
+One per eye, 33.4 x 27.8 mm, behind the screen. It holds the screen's connector, its two supplies and their sequencing, and the pod
+cable's connector ([pin list](boards.md#a-to-d-one-cable-per-eye)). The screen is bonded to a machined carrier, and its tail folds
+down behind the carrier onto board D. The KiCad project will be `hw/display-board/`; where its files live is open (Q-36).
 
 ## Eyepiece: ray-trace results (2026-12-22)
 
@@ -46,6 +43,8 @@ prescriptions and full numbers are in
 [mechanical/optics](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/optics).
 
 ![Cross-sections of three eyepieces at one scale, with rays from the eye to the screen](assets/img/optics-layout.png)
+
+**Chosen: the custom pancake** (D-29). The bought pancake module is the way to start, because the custom lens is expensive (below).
 
 A **pancake lens** folds the light: it crosses the lens, bounces off a half mirror, bounces off a polariser film and crosses
 again. The mirror does most of the bending, which adds no colour error, and the path fits in a third to two thirds of the depth.
@@ -81,51 +80,61 @@ What it shows:
   within about 18 degrees of the centre.
 
 {: .guess }
-Not in the ray trace: ghost images of bright lamps, which every pancake lens has to some degree; the flatness of the polariser
-film, which must be about 0.3 arcminutes; and what a custom pancake costs. No quote has been asked for.
+Not in the ray trace: ghost images of bright lamps, which every pancake lens has to some degree, and the flatness of the polariser
+film, which must be about 0.3 arcminutes.
 
-## Which layout (Q-33)
+### What the custom lens costs
+
+No quote has been asked for. [One lens house's rule of thumb](https://www.eckop.com/how-much-does-a-custom-lens-cost/) is $2,000 for a
+single prototype element and $2,000 for a coating run. Three elements, two of each, a half mirror, an anti-reflection coating and
+the polariser film come to *$10,000 to $18,000 for a first pair*, more than the thermal core. A second pair costs far less.
+
+So the goggle should start with bought modules: the same 1.03" screen with a 90 degree pancake lens on it, at
+[$569](https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/) to
+[$595](https://www.tindie.com/products/oled-modules/103micro-oled-pancake-lenses-ar-optical-module/) each. They need the eye at 12 mm
+instead of 20, which leaves no room for glasses, and they are sharp over a smaller middle. Look through one before paying for
+the custom pair (Q-21). The pods in the model are drawn for the custom lens; a pod for the bought module needs its drawing.
+
+## Which layout
+
+Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind it, with the wide goggle as modelled since.
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
-The camera lens sets how much is seen, the eyepiece how much can be shown. The Kowa lenses fill an 11 mm circle on the sensor, which
-cuts the corners of the wide pictures.
-
-| | Tubes today | Tubes, whole sensor | Wide pancake goggle |
+| | First tubes | Same tubes, whole sensor | Wide goggle, model v0.3 |
 |---|---|---|---|
-| Low-light picture | 38 x 30 degrees | 49 x 29 degrees | 69 x 43 degrees |
-| Picture area against today | 1 | 1.2 | 2.4 |
-| Camera lens | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 8 mm f/1.4, up to 90 g |
-| Light per square degree of view | 1 | 1 | 0.44, so 1.5 times the noise |
-| Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 24 (48 unbinned, in better light) |
-| Furthest point ahead of the eyes | 119 mm | 119 mm | *about 75 mm, cameras on the brow* |
-| Head unit | 535 g modelled | *about 550 g* | *about 500 g* |
-| Pull on the neck (mass times distance) | 1 | *1* | *about half* |
-| Parallax | none | none | *cameras about 40 mm above the eyes* |
-| Screen drive | LVDS, 1920x1080 | LVDS, 1920x1080 | MIPI DSI, 1920 pixels wide, scaled 1.33x inside the panel |
-| Screen power, each | 0.4 W at 120 cd/m2 | 0.4 W at 120 cd/m2 | *0.5-1 W when dim*; 1.6 W at 1800 cd/m2 |
-
-Figures in italics are estimates until the wide goggle is modelled. Both Kowa lenses have the same C-mount, so the wide goggle can
-also carry the 12 mm lens and show a quieter 49 degree picture inside its 72 degree view.
+| Low-light picture | 38 x 30 degrees | 49 x 29 degrees | 72 x 49 degrees |
+| Camera lens, each | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 6 mm f/1.0, *13 g* |
+| Noise at starlight | 1 | 1 | *1.3* |
+| Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 22 (44 unbinned, in better light) |
+| Furthest point ahead of the eyes | 119 mm | 119 mm | 84 mm |
+| Head unit, all modelled parts | 535 g | *about 550 g* | 365 g |
+| Balance point ahead of the eyes | 71 mm | *71 mm* | 51 mm |
+| Pull on the neck (mass times distance) | 1 | *1* | 0.5 |
+| Camera above the eye | 0 | 0 | 34 mm |
+| Screen drive | LVDS, 1920x1080 | LVDS, 1920x1080 | MIPI DSI, two ports |
+| Eyepieces | 30 g of glass each | 30 g of glass each | Custom pancake, *$10,000 to $18,000 for a first pair*, or bought modules |
 
 ## Layout and parallax
 
-Each low-light lens sits on the axis of its eye and display. The thermal lens is on the centreline between them, at
-eye height (D-24). The baseline from the thermal lens to each eye's lens is half the eye spacing, 29-36 mm, and
-purely horizontal. With the SiOnyx core's larger lenses it is about 41 mm, with 26 mm of that vertical. In the prototype
-it is 28-32 mm. The table below is for the older 44 mm figure, so it is the worst case.
+The two cameras sit on the brow, 62 mm apart, 34 mm above the eyes and about 75 mm ahead of them. The thermal lens is between them,
+1.5 mm lower. None of them moves when the pods slide.
 
-| Object distance | 44 mm baseline, calibrated at 10 m |
-|---|---|
-| 1 m | 2.27 degrees |
-| 3 m | 0.59 degrees |
-| 10 m | 0 |
-| 50 m and beyond | 0.20-0.25 degrees |
+| Object distance | Thermal against low light, set at 10 m | Low light against the bare eye, set for far away |
+|---|---|---|
+| 0.5 m | 3.4 degrees | 3.9 degrees |
+| 1 m | 1.6 degrees | 1.9 degrees |
+| 3 m | 0.41 degrees | 0.65 degrees |
+| 10 m | 0 | 0.19 degrees |
+| 50 m and beyond | 0.14-0.18 degrees | under 0.04 degrees |
 
-One thermal pixel is 0.072 degrees, or 2.6 display pixels. Inside 3 m the offset is visible, so there is a
-"near" preset (REG-3), and outline mode tolerates offset better than a blend. The horizontal part of the error
-is equal and opposite in the two eyes, which the brain reads as depth and not as smear. Only the vertical part
-shows as a true offset. The full table is in section 8.2 of the study.
+- **Thermal against low light** is a sideways shift, equal and opposite in the two eyes, which the brain reads as depth and not as
+  smear. One thermal pixel is 0.08 degrees, so inside 3 m it shows. There is a "near" preset (REG-3), and outline mode tolerates
+  it better than a blend.
+- **Low light against the bare eye** is the price of the brow cameras: the picture shows the world from 34 mm above your eyes. It is
+  the same in both eyes, so there is no double vision, but near things appear lower than your hand expects. The FPGA can set it
+  right for one distance, for example 1 m for handwork (Q-16).
+- **Depth** looks nearly natural, because 62 mm is a normal eye spacing.
 
 ## Calibration
 
@@ -141,7 +150,8 @@ run on the prototype.
 
 ## Bring-up checklist
 
-- [ ] ECX335S lit from the vendor HDMI board; rails and sequence captured on a scope.
-- [ ] ECX335S driven directly over LVDS from the dev kit with a test pattern.
+- [ ] Bought screen module lit from its seller's driver board; ghosts, sharpness and view judged by eye (Q-21).
+- [ ] Screen supplies and their sequence on board D captured on a scope with no screen fitted.
+- [ ] Screen driven over MIPI DSI from the development kit with a test pattern (Q-35).
 - [ ] Night brightness range and any internal panel delay measured (Q-14).
 - [ ] Magnification checked against the unaided eye.

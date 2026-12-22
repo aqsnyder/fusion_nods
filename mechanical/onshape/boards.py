@@ -27,7 +27,8 @@ TEXT = {
     "main-board": dict(
         axes="seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 66.6 mm ahead of the eyes",
         top=[["FPGA, under a 0.7 mm pad that takes its heat into the housing", 2.4], ["elsewhere", 2.6], ["4.4 mm circles at the two holes on their own and the four inner ones: housing posts", 0]],
-        bottom=[["everywhere, so that the pod cables and the light wires can cross under the parts", 2.0], ["the USB-C socket at the front edge; it stands 1 mm proud of the board", 3.4],
+        bottom=[["everywhere, so that the light wires can cross under the parts", 2.0], ["the strip y = -6.5 to -1.5, where the pod cables cross to their connectors", 1.0],
+                ["the USB-C socket at the front edge; it stands 1 mm proud of the board", 3.4],
                 ["4.4 mm circles at the four inner holes: bosses of the bottom cover", 0], ["4 mm circles at the other two: screw heads", 0]],
         notes=["The four holes at x = +-19.4 take the bottom cover's M2 x 10 screws, which clamp the board. The other two hold it while the cover is off.",
                "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the battery cable's grommet.",
