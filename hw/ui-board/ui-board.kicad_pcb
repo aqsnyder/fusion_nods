@@ -560,7 +560,7 @@
 		(path "/bbb81bb2-5489-5251-b07b-8ae7523f7755/4375623e-5564-5d40-9a7a-cb52b9c000b9")
 		(sheetname "/Interface and buttons/")
 		(sheetfile "interface.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -1166,7 +1166,7 @@
 		(path "/ec90c03f-94d8-598b-95dd-7a10b8cb591f/79e0a042-1a24-5c64-8456-eca5f5a9c39b")
 		(sheetname "/Illuminator drivers/")
 		(sheetfile "illuminator.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -2275,7 +2275,7 @@
 		(path "/bbb81bb2-5489-5251-b07b-8ae7523f7755/9ac52f62-1c8d-57fc-a739-c5ecfe0abb67")
 		(sheetname "/Interface and buttons/")
 		(sheetfile "interface.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4356,7 +4356,7 @@
 		(path "/bbb81bb2-5489-5251-b07b-8ae7523f7755/0315ea48-5c16-5a41-b584-715b3fdaac52")
 		(sheetname "/Interface and buttons/")
 		(sheetfile "interface.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -5379,7 +5379,7 @@
 		(path "/ec90c03f-94d8-598b-95dd-7a10b8cb591f/bd31aa49-8977-5852-91a5-93ed1ad9db95")
 		(sheetname "/Illuminator drivers/")
 		(sheetfile "illuminator.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)

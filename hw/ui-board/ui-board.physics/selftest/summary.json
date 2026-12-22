@@ -4,14 +4,14 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:23:09Z",
+ "generated": "2026-12-22T12:25:28Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "0e323e27aca43fa335a41328ba2832898a36042e04e8b60c9bca21cdf99f34bb",
+  "sha256": "d581bd86c12eaac3a581885369d0c75e51fc0adf352f105d54e0bb9edc2adcec",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f0097ef72d0bf9fededeb28ae0d909566aafaa40",
-   "dirty": false
+   "commit": "9a0690cfde66225affda9e30f1cbcc50db9089ad",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -29,7 +29,7 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-22T12:20:28Z",
+   "record": "2026-12-22T12:23:09Z",
    "board_changed": true,
    "newly_split": [],
    "no_longer_split": []
