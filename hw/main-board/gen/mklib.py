@@ -243,6 +243,13 @@ def mux_footprint():
     M.box_step('Texas_RUX0012A_standin.step', 2.0, 2.5, 0.9)
 
 
+# bodies KiCad has no model for: file, size, largest height above the board, from the makers' drawings. The last three belong to KiCad's own
+# footprints, so layout.py hangs them on the parts
+STANDINS = {'fn_mcus_soc': ('Efinix_J484_standin.step', 18.0, 18.0, 1.4), 'fn_memory_storage': ('LPDDR4_BGA-200_standin.step', 10.0, 14.5, 1.1),
+            'U4': ('QFN-48_7x7mm_standin.step', 7.0, 7.0, 0.6), 'U20': ('Texas_RSW0010A_standin.step', 1.4, 1.8, 0.55),
+            'X1': ('ECS-2520MV_standin.step', 2.5, 2.0, 0.9)}
+
+
 def bga(lib, name, half, pad, copper):
     """KiCad's own BGA footprint with a courtyard 0.3 mm wide (two of them stand 0.7 mm apart here) and pads
     about as wide as the filled vias that sit in most of them; the solder mask opening stays the ball's."""
@@ -257,6 +264,8 @@ def bga(lib, name, half, pad, copper):
     x, y = half
     box = ('\t(fp_rect\n\t\t(start %g %g)\n\t\t(end %g %g)\n\t\t(stroke\n\t\t\t(width 0.05)\n\t\t\t(type solid)\n\t\t)\n'
            '\t\t(fill no)\n\t\t(layer "F.CrtYd")\n\t\t(uuid "%s")\n\t)\n' % (-x, -y, x, y, M.uid('crtyd:' + name)))
+    t, n = re.subn(r'\(model "[^"]*"', '(model "%s%s"' % (M.MODEL.replace('\\', ''), STANDINS[lib][0]), t)
+    assert n == 1
     k = t.index('\t(pad ')
     t = t[:k] + box + t[k:]
     with open(os.path.join(M.LIB, 'lib_fp', lib + '.pretty', new + '.kicad_mod'), 'w', encoding='utf-8', newline='\n') as f:
@@ -278,6 +287,8 @@ def main():
     bga('fn_mcus_soc', 'LFBGA-484_18x18mm_Layout22x22_P0.8mm', (9.3, 9.3), 0.32, 0.35)
     bga('fn_memory_storage', 'BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm', (5.2, 7.37), 0.27, 0.3)
     post_hole()
+    for body in STANDINS.values():
+        M.box_step(*body)
     symbols()
     tpsm_footprint()
     mux_footprint()

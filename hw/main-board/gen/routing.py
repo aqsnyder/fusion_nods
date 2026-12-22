@@ -88,6 +88,10 @@ def frame(bb):
     return (mm(bb.GetLeft()) - L.ORIGIN[0], mm(bb.GetTop()) - L.ORIGIN[1], mm(bb.GetRight()) - L.ORIGIN[0], mm(bb.GetBottom()) - L.ORIGIN[1])
 
 
+# stand-in bodies for KiCad's own footprints that have none (sizes in mklib.py)
+BODIES = {'U4': 'QFN-48_7x7mm_standin.step', 'U20': 'Texas_RSW0010A_standin.step', 'X1': 'ECS-2520MV_standin.step'}
+
+
 def load():
     """A fresh board with every part where placed.json has it."""
     comps, libs = L.read_netlist(), L.lib_table()
@@ -105,6 +109,9 @@ def load():
         bd.b.Add(fp)
         bd.fps[ref] = fp
         L.place(fp, *(at or Y.PLACE[ref]))
+        if ref in BODIES:
+            for m in fp.Models():
+                m.m_Filename = '${KIPRJMOD}/../lib/3d_models/' + BODIES[ref]
     Y.outline(bd)
     return bd
 
@@ -294,7 +301,7 @@ def build(work):
                 mx, my = grid((vp[0] + vn[0]) / 2), vp[1]
                 sp.add(name, ALL, CLR, mx, my + way * 0.4, mx, my + way * 0.4, 0.125)
                 for s in (-1, 1):
-                    lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, ALL, mx, grid(my + 0.4 * s), mx, my, s * (vp[0] - mx) > 0))
+                    lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, ALL if s == way else ALL & ~BOT, mx, grid(my + 0.4 * s), mx, my, s * (vp[0] - mx) > 0))
                 ends.setdefault(name, []).append((vp, vn))
             e += 1
         if e != 2:
@@ -385,16 +392,6 @@ def build(work):
 
 
 # ---------------------------------------------------------------- after the router
-def snap(x, y):
-    """Between two rows of DRAM balls, 0.65 mm apart, the grid has no line in the middle: move the track there."""
-    if ZONE[0] < x < ZONE[2] and ZONE[1] < y < ZONE[3]:
-        row = (P.DRAM[1] + 6.825 - y) / 0.65
-        mid = P.DRAM[1] + 6.825 - 0.65 * (math.floor(row) + 0.5)
-        if abs(y - mid) < 0.027:
-            y = mid
-    return round(x, 4), round(y, 4)
-
-
 def shifted(pts, d):
     """The line `d` to the left of a line of points, with its corners mitred; it has the same number of points."""
     out = []
@@ -431,7 +428,7 @@ def pair_copper(name, nets, path, ends):
     tracks, vias = [], []
     for i, run in enumerate(runs):
         layer = run[0][2]
-        pts = [snap(x, y) for x, y, _ in run]
+        pts = [(x, y) for x, y, _ in run]
         first, last = i == 0, i == len(runs) - 1
         for k, s in ((0, side), (1, -side)):
             q = list(pts)
@@ -480,11 +477,11 @@ def answer(work):
         if f[0] == 'open':
             left.append(f[1])
         elif f[0] == 'track':
-            pts = [snap(float(f[3]), float(f[4])), snap(float(f[5]), float(f[6]))]
+            pts = [(float(f[3]), float(f[4])), (float(f[5]), float(f[6]))]
             wide = f[1] in WIDES or f[1] in PLANES
             tracks.append((f[1], int(f[2]), pts, WIDE if wide else TRACK))
         elif f[0] == 'via':
-            x, y = snap(float(f[2]), float(f[3]))
+            x, y = float(f[2]), float(f[3])
             if not any(n == f[1] and math.hypot(x - a, y - b) < 0.05 for n, a, b in old):
                 vias.append((f[1], x, y))
         elif f[0] == 'pair':
@@ -507,7 +504,7 @@ POWER_LAYERS = 2
 def power(work):
     """The router's second task: join the vias of each supply on the two middle layers, before the planes are cut."""
     vias, _, _ = answer(work)
-    lines = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers 2 1 1', 'zone %g %g %g %g' % ZONE]
+    lines = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers 2 1 1']
     nets = sorted({n for n, x, y in vias if n in PLANES and n != 'GND'})
     for n in nets:
         lines.append('net %s 1 0' % n)
@@ -532,11 +529,17 @@ def power(work):
 
 
 def eased(work, vias, tracks):
-    """The tracks, moved off the grid where it left them a little too near."""
+    """Vias and tracks, moved off the grid where it left them a little too near."""
     from relax import relax
-    group = {n: k for k, pn in pairs().items() for n in pn}
-    blocks = [(n, ALL, (x, y, x, y), max(Y.VIA / 2 + CLR, Y.DRILL / 2 + 0.2)) for n, x, y in vias]
-    for ref, num, net, mask, box, rnd, hole in json.load(open(os.path.join(work, 'fixed.json')))['pads']:
+    keep = max(Y.VIA / 2 + CLR, Y.DRILL / 2 + 0.2)
+    pads = json.load(open(os.path.join(work, 'fixed.json')))
+    own = {(f[1], round(float(f[2]), 3), round(float(f[3]), 3)) for f in map(str.split, open(os.path.join(work, 'route.out'))) if f[0] == 'via'}
+    own -= {(n, round(x, 3), round(y, 3)) for n, x, y in pads['vias']}
+    own = {(n, x, y) for n, x, y in own if not any(q[2] == n and q[4][0] - 0.05 < x < q[4][2] + 0.05 and q[4][1] - 0.05 < y < q[4][3] + 0.05 for q in pads['pads'])}
+    loose = [(n, x, y, keep) for n, x, y in vias if (n, round(x, 3), round(y, 3)) in own]
+    held = [(n, x, y) for n, x, y in vias if (n, round(x, 3), round(y, 3)) not in own]
+    blocks = [(n, ALL, (x, y, x, y), keep) for n, x, y in held]
+    for ref, num, net, mask, box, rnd, hole in pads['pads']:
         x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         if ref[0] == 'H' and ref[1:].isdigit():
             continue
@@ -544,17 +547,17 @@ def eased(work, vias, tracks):
             blocks.append((net, mask, (x, y, x, y), (box[2] - box[0]) / 2 + (0.2 if hole else CLR)))
         else:
             blocks.append((net, mask, tuple(box), 0.2 if hole else CLR))
-    tracks, near, turns = relax(tracks, blocks, group)
+    tracks, loose, near, turns = relax(tracks, blocks, loose)
     print('%d places still too near after %d turns' % (len(near), turns))
     for q in near[:40]:
         print('  ', *q)
-    return tracks
+    return held + [tuple(v[:3]) for v in loose], tracks
 
 
 def finish(work):
     bd = load()
     vias, tracks, left = answer(work)
-    tracks = eased(work, vias, tracks)
+    vias, tracks = eased(work, vias, tracks)
     for n, x, y in vias:
         bd.via(n, x, y, Y.VIA, Y.DRILL)
     for n, k, pts, w in tracks:

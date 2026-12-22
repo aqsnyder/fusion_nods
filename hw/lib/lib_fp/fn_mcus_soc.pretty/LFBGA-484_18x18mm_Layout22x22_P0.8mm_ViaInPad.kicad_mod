@@ -3542,7 +3542,7 @@
 		(solder_mask_margin -0.015)
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_BGA.3dshapes/LFBGA-484_18x18mm_Layout22x22_P0.8mm.step"
+	(model "${KIPRJMOD}/../lib/3d_models/Efinix_J484_standin.step"
 		(offset
 			(xyz 0 0 0)
 		)

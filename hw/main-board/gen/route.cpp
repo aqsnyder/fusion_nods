@@ -3,7 +3,7 @@
 // Single nets may change layer anywhere a via fits. A differential pair is routed as one fat line, so its two
 // tracks stay side by side; it may change layer with two vias placed across its direction.
 //
-//   g++ -O3 -march=native -fopenmp -o route route.cpp && ./route [ROUNDS [SECONDS [STATE]]] < WORK/route.in > WORK/route.out
+//   g++ -O3 -march=native -fopenmp -o route route.cpp && ./route [ROUNDS [SECONDS [STATE [SEED]]]] < WORK/route.in > WORK/route.out
 //
 // STATE is a file the router keeps its routes in. The next run starts from them, with every net whose ends are the
 // same and whose way is still free, so that a small change of the board takes a short run.
@@ -232,6 +232,12 @@ bool routePair(int id) {
     float bestCost = 1e18;
     vector<int> bestPath, bestVia;
     const int k5 = lround(PV / G);
+    vector<int> own;                                                 // its vias at the ends, and the middle between them: no way through
+    for (auto &p : n.ports) if (hypot(p.cell % W - p.mid % W, p.cell / W - p.mid / W) * G > 0.3) {
+        int x = p.cell / W == p.mid / W ? W : 1, k = p.end ? k5 : lround(0.4 / G);
+        own.insert(own.end(), {p.mid, p.mid + k * x, p.mid - k * x});
+    }
+    auto home = [&](int v) { for (int o : own) if (hypot(v % W - o % W, v / W - o / W) * G < 0.4 - EPS) return true; return false; };
     for (int s = 0; s < 2; s++) {
         Box b{W, H, 0, 0};
         vector<const Port *> goal;
@@ -279,7 +285,7 @@ bool routePair(int id) {
                 if (been[(k + 3) % 8] || been[(k + 4) % 8] || been[(k + 5) % 8]) continue;
                 if (a < n.i0 || e < n.j0 || a > n.i1 || e > n.j1) continue;
                 int v = e * W + a;
-                if (owner[m][v] != 0 && owner[m][v] != id + 1) continue;
+                if ((owner[m][v] != 0 && owner[m][v] != id + 1) || home(v)) continue;
                 float len = k % 2 ? 1.4142f : 1.0f;
                 reach((l * S + small(v)) * 8 + k, d + len * (cost_[l] * (1 + hist[l][v] + 0.12f * min<int>(occ[3 * L + 1 + l][v], 3)) + price * occ[m][v]) + (t ? 1.0f : 0), u, v);
             }
@@ -288,6 +294,15 @@ bool routePair(int id) {
             int across = DX[dir] ? W : 1, v1 = c + k5 * across, v2 = c - k5 * across;
             if (v1 < 0 || v2 < 0 || v1 >= C || v2 >= C) continue;
             if ((owner[3 * L][v1] && owner[3 * L][v1] != id + 1) || (owner[3 * L][v2] && owner[3 * L][v2] != id + 1)) continue;
+            bool crowd = false;                                      // too near to its own vias, before or at the ends
+            auto beside = [&](int o) { for (int v : {v1, v2}) crowd |= hypot(v % W - o % W, v / W - o / W) * G < 0.43 - EPS; };
+            for (int g = u, r = 0; pn[g].from >= 0 && r < 24; r++) {
+                int f = pn[g].from;
+                if (f / 8 / S != g / 8 / S) { int o = wide(g / 8 % S), x = DX[g % 8] ? W : 1; beside(o + k5 * x); beside(o - k5 * x); }
+                g = f;
+            }
+            for (auto &p : n.ports) { int x = p.cell / W == p.mid / W ? W : 1, k = p.end ? k5 : lround(0.4 / G); beside(p.mid + k * x); beside(p.mid - k * x); }
+            if (crowd) continue;
             float vc = 60 * (1 + hist[L][v1] + hist[L][v2]) + 12 * price * (occ[3 * L][v1] + occ[3 * L][v2]);
             for (int t = 0; t < L; t++) if (t != l) reach((t * S + u / 8 % S) * 8 + dir, d + vc, u, c);
         }
@@ -409,7 +424,7 @@ int main(int argc, char **argv) {
         fprintf(stderr, "%d nets kept from the last run\n", kept);
         if (kept > N / 2) price = 60;                             // disturb them as little as possible
     }
-    mt19937 rng(1);
+    mt19937 rng(argc > 4 ? atoi(argv[4]) : 1);
     int bad = 1, r = 0, opens = 0;
     vector<string> stuck;
     int fewest = 1 << 30, least = 1 << 30, since = 0;
@@ -476,7 +491,7 @@ int main(int argc, char **argv) {
                     if (abs(u % C % W - a.first) < near && abs(u % C / W - a.second) < near) hit = true;
                 if (hit) { todo[id] = 1; extra++; }
             }
-            price = 6;
+            price = bad < 6 && L > 2 ? 40 : 6;                                  // gently when almost done
             fprintf(stderr, "%d neighbours move\n", extra);
         }
         double t = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
