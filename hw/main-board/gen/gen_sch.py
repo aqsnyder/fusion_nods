@@ -145,6 +145,10 @@ def input_sheet(page):
     g.column(['R8', 'R9', 'C7'], 73, 65, 5)
     g.column(['R10', 'R11'], 20, 75, 5)
     g.flag_row(48, 78)
+    g.block(8, 86, 80, 102, 'BATTERY DATA LINES', 'The cable unplugs at the goggle, so these two contacts can be touched. U23 clamps a discharge, R127 and R128 hold back the rest')
+    g.chip('U23', 27, 95)
+    g.row('R127', 56, 93, 4)
+    g.row('R128', 56, 97, 4)
     g.callout('CAUTION: TWO SUPPLIES\nThe battery and USB-C may both be present. U13 blocks reverse current both ways. Its limit is '
               '2.5 A, above the 2.24 A limit of board E, so the pack trips first.', 104, 60, 54, 'caution')
     return g
@@ -344,7 +348,7 @@ OVERVIEW = [
     '- Requirements and decisions: docs/processing.md, docs/power.md, docs/boards.md, hw/main-board/README.md.',
 ]
 ORDERING = [
-    '12 layers, 1.6 mm, ENIG. Vias 0.2 mm drilled, 0.35 mm pads, filled and plated over (IPC-4761 type VII): many are in BGA pads.',
+    '12 layers, 1.6 mm, ENIG. Vias 0.15 mm drilled, 0.33 mm pads, filled and plated over (IPC-4761 type VII): many are in BGA pads.',
     'Controlled impedance: 100 ohm pairs (MIPI), 80 ohm pairs (memory strobes and clock), 90 ohm (USB). See the README.',
     'Parts on both sides; two BGAs, so X-ray the first article.',
     "Do not order without Aaron's go-ahead.",
@@ -372,10 +376,10 @@ def front_pages(pages):
         'written_by': 'hw/main-board/gen/gen_sch.py', 'comment': COMMENT, 'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']], 'overview': OVERVIEW,
         'sheets': {p.name: what for p, (_, what) in zip(pages, SHEETS)}, 'ordering': ORDERING, 'diagram': DIAGRAM,
-        'labels': {'J1': ['BATTERY', 'Battery cable: 1, 2 VBAT; 3, 4 GND; 5 SCL; 6 SDA'], 'J2': ['USB-C', 'USB-C: service, bench supply'],
+        'labels': {'J1': ['BATTERY', 'Battery socket, 6 wires'], 'J2': ['USB-C', 'USB-C, service port'],
                    'J3': ['BOARD F', 'Buttons and light drivers'], 'J4': ['SCREEN L', 'Left screen'], 'J5': ['SCREEN R', 'Right screen'],
                    'J6': ['CAM L', 'Left camera'], 'J7': ['CAM R', 'Right camera'], 'J8': ['CORE', 'Thermal core']},
-        'positions': 'Outline, holes and connector positions from mechanical/ecad/main-board_interface.json.',
+        'positions': 'From mechanical/ecad/main-board_*',
         'revisions': REVISIONS, 'revisions_note': 'Oldest first. The rows are REVISIONS in hw/main-board/gen/gen_sch.py.',
     }
     with io.open(os.path.join(shared.BOARD, 'frontpages.json'), 'w', encoding='utf-8', newline='\n') as f:

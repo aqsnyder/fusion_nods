@@ -14,8 +14,8 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Checks (2026-12-22) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, nearly all of it at vias and pads; one gap is crossed, by a slow interrupt line. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
-| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 232 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1803 vias are listed as filled and capped. Not committed |
+| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1804 vias are listed as filled and capped. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -46,6 +46,9 @@ USB-C (J2) ----+                               +-- U7  +0V95  FPGA core         
                                                +-- U12 +3V8   cameras                    lets the FPGA configure
 ```
 
+The battery plug can be pulled and its two data contacts touched (D-57), so U23 leads static discharge on them to ground and R127 and R128,
+100 ohm each, keep the rest away from U4. D1 takes overshoot on the battery line when the plug goes in.
+
 All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 mm with the inductor inside. Each step waits for the one
 before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
 
@@ -59,7 +62,7 @@ FPGA has finished configuring, so that nothing drives the core's 1.8 V pins whil
 
 | Ref | To | Part | Pin list |
 |---|---|---|---|
-| J1 | Battery pack (board E) | Molex 78171-0006 | 1, 2 battery; 3, 4 ground; 5 `SCL`, 6 `SDA`, pulled up here |
+| J1 | Battery pack (board E), by the six short wires of the plug's socket on the housing (D-58) | Molex 78171-0006 | 1, 2 battery; 3, 4 ground; 5 `SCL`, 6 `SDA`, through U23, R127 and R128 to the pull-ups and the microcontroller |
 | J2 | USB-C | GCT USB4105-GF-A | |
 | J3 | Board F | Hirose FH12-20S-0.5SH | Pin n here is pin 21 - n in board F's list |
 | J4, J5 | Screens, left and right | I-PEX 20682-030E-02 | [A to D](../../docs/boards.md#a-to-d-one-cable-per-eye) |
@@ -119,7 +122,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | U3 | W25Q128JWPIQ | Winbond | DigiKey, Mouser, LCSC |
 | U4, U5, U21 | STM32G474CEU6, LSM6DSV16XTR, USBLC6-2SC6 | STMicroelectronics | st.com, DigiKey, Mouser |
 | U6-U12 | TPSM82903SISR | Texas Instruments | ti.com, DigiKey, Mouser |
-| U13-U20, U22 | TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, SN74LV1T08DCKR, TS3USB30ERSWR, LMK1C1102PWR | Texas Instruments | ti.com, DigiKey, Mouser |
+| U13-U20, U22, U23 | TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, SN74LV1T08DCKR, TS3USB30ERSWR, LMK1C1102PWR, TPD2E2U06DRLR | Texas Instruments | ti.com, DigiKey, Mouser |
 | J1 | 78171-0006 | Molex | DigiKey, Mouser |
 | J2 | USB4105-GF-A | GCT | DigiKey, Mouser |
 | J3, J6-J8 | FH12-20S-0.5SH(55), FH26W-39S-0.3SHW(60) | Hirose | DigiKey, Mouser |

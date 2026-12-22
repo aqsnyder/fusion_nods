@@ -25,7 +25,7 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
-REV, DATE, MODEL = "0.1", "2026-12-22", "v0.9"
+REV, DATE, MODEL = "0.1", "2026-12-22", "v0.10"
 MATERIAL = "Aluminium 6061-T6"
 FINISH = "Fine bead blast, black anodise type II (MIL-A-8625, class 2)"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -227,17 +227,17 @@ def fn_107(p):
 
 
 def fn_111(p):
-    rear = p.view("rear", (112, 58), 2, "Seen from behind")
-    front = p.view("front", (330, 58), 2, "Seen from the front")
-    below = p.view("bottom", (112, 165), 2, "From below")
-    top = p.view("top", (330, 165), 2, "From above")
-    cam = p.view("left", (62, 270), 2, "Section A-A, left camera", cut=(31, 0, 0))
-    core = p.view("left", (170, 270), 2, "Section B-B, thermal core", cut=(0, 0, 0))
-    left = p.view("left", (278, 270), 2, "Wearer's left")
-    p.view("right", (386, 270), 2, "Wearer's right")
-    p.view("iso", (76, 361), 1.18)
-    p.view("iso rear", (210, 361), 1.18)
-    p.view("iso below", (342, 361), 1.1)
+    rear = p.view("rear", (134, 66), 2, "Seen from behind")
+    front = p.view("front", (402, 66), 2, "Seen from the front")
+    below = p.view("bottom", (134, 186), 2, "From below")
+    top = p.view("top", (402, 186), 2, "From above")
+    cam = p.view("left", (66, 306), 2, "Section A-A, left camera", cut=(31, 0, 0))
+    core = p.view("left", (194, 306), 2, "Section B-B, thermal core", cut=(0, 0, 0))
+    left = p.view("left", (322, 306), 2, "Wearer's left")
+    right = p.view("right", (450, 306), 2, "Wearer's right")
+    p.view("iso", (112, 460), 1.7)
+    p.view("iso rear", (314, 460), 1.7)
+    p.view("iso below", (514, 460), 1.6)
     front.overall()
     left.overall(height=False)
     rear.cutting(cam, H(31, 20, 9.5), H(31, 20, 49.5), "A")
@@ -261,8 +261,10 @@ def fn_111(p):
     p.size("Its arm to the wearer's left, for the memory: face above those posts' faces", "1.80 \u00b10.05", (below, H(14.3, 28.5, 18.7), (14, 30)))
     p.size("Posts for board F, above the side face", "2.40 \u00b10.05", (top, H(46.9, 6.4, 43.4), (5, 11)))
     p.size("Seats for the two flood light windows, bonded; \u23005.6 through behind", "\u23006.45 +0.05 / 0 x 1.0 \u00b10.05", (front, H(37, 40.5, 14.2), (6, 16)), (front, H(-37, 40.5, 14.2), (-6, 16)))
+    p.size("Seat of the battery socket's plate FN-127, flat 0.03, and the bore behind it, open to the bay", "\u230013.60 \u00b10.1", (right, H(-57.7, 21.2 + 6.8 * 0.7071, 20.1 + 6.8 * 0.7071), (6, -15)))
     p.hole("a", 1.25, "y", M16 + ", drill 1.25 x {L} deep, thread {T}", "rear cover", rear)
     p.hole("b", 1.25, "z", M16 + ", drill 1.25 x {L} deep, thread {T}", "bottom cover", below)
+    p.hole("k", 1.25, "x", M16 + ", drill 1.25 x {L} deep, thread {T}", "battery socket plate FN-127", right, deep=5.0)
     p.hole("c", 1.25, "x", M16 + ", drill 1.25 x {L} deep, bottoming tap", "board F and button cover", left)
     p.hole("d", 1.6, "z", M20 + ", drill 1.6 x {L} deep, bottoming tap", "bottom cover, through board A", below, deep=3.8)
     p.hole("e", 1.6, "z", M20 + ", drill 1.6 x {L} deep, bottoming tap", "board A alone", below, deep=3.9)
@@ -271,9 +273,9 @@ def fn_111(p):
     p.hole("j", 2.05, "z", M25 + ", drill 2.05 x {L} deep, bottoming tap", "pod carrier FN-125, screws FN-339", below, deep=6.0)
     p.hole("h", 6.5, "y", "\u23006.50 +0.05 / 0 x {L} deep, \u23002.0 on to the pocket", "spot light barrel, bonded", front, with_=[2.0])
     p.hole("i", 2.2, "z", "\u23002.2 x {L} deep, into the pocket", "spot light's wires", below)
-    for bore in ((2.0, "z"), (6.45, "y"), (5.6, "y"), (21.44, "y"), (20.4, "y"), (22.6, "y"), (21.1, "y")):      # nos. 5, 17, 2, 10 and 11
+    for bore in ((2.0, "z"), (13.6, "x"), (6.45, "y"), (5.6, "y"), (21.44, "y"), (20.4, "y"), (22.6, "y"), (21.1, "y")):      # nos. 5, 17, 2, 10 and 11
         p.take(*bore)
-    return p.done(438, 14, 144, notes=["Before cutting: check nos. 8 to 11 against Teledyne FLIR's drawing of the core.",
+    return p.done(600, 14, 230, notes=["Before cutting: check nos. 8 to 11 against Teledyne FLIR's drawing of the core.",
                                        "Mask the dowel holes when anodising, or ream them after.",
                                        "Keep the six post faces for board A bare: they ground it. Chromate them.",
                                        "Cut A and the camera bores in one setup, from the rear if the tool reaches.", *BLACK])
@@ -427,16 +429,35 @@ def fn_126(p):
     return p.done(232, 14, notes=["The front end's underside slopes up at 24.5\u00b0 and stays out of the cameras' picture: no step below it."])
 
 
+def fn_127(p):
+    """It carries the battery socket. Another connector, or a correction to this one, changes this plate and not the housing."""
+    f, z = 21.2, 20.1                                           # the socket's axis
+    out = p.view("right", (80, 78), 5, "Seen from outside", lift=12)
+    side = p.view("front", (180, 78), 5, "Section A-A", cut=H(0, f, 0))
+    p.view("iso rear", (80, 208), 4)
+    out.cutting(side, H(-59.7, f, z - 11), H(-59.7, f, z + 11), "A")
+    out.overall(20)
+    side.size(H(-59.7, f, z + 8.5), H(-57.7, f, z + 8.5), 6)
+    c, s = math.cos(math.radians(70)), math.sin(math.radians(70))
+    p.size("Hole for the socket, Fischer UltiMate UR02 size 07. The flat keeps it from turning", "\u23009.10 +0.10 / 0, 8.00 +0.10 / 0 over the flat", (out, H(-59.7, f + 4.55 * c, z + 4.55 * s), (-15, -20)))
+    p.size("The flat lies away from the way the cable leaves: 70\u00b0 above straight ahead", "70\u00b0 \u00b11\u00b0", (out, H(-59.7, f - 3.45 * c, z - 3.45 * s), (18, 20)))
+    p.size("Plate: the maker allows 3.5 at most", "2.00 \u00b10.05", (side, H(-58.7, f, z - 6.5), (16, 6)))
+    p.size("Inner face, where the socket's O-ring and the housing seal; outer face under the ring nut", "flat 0.03, Ra 1.6", (side, H(-57.7, f, z + 5.4), (16, 4)))
+    p.hole("a", 1.8, "x", "\u23001.8 through, countersunk 90\u00b0 to \u23003.5", "M1.6 screws FN-327", out)
+    p.take(9.1, "x")                                            # no. 1
+    return p.done(232, 14, notes=["Check no. 1 against the maker's drawing of the socket that is bought (Q-72)."])
+
+
 PARTS = {  # number: (name, studio, how to draw it, sheet size, scale)
     "FN-101": ("Pod body", "pod", fn_101, "A3", "2 : 1"), "FN-102": ("Pod cover", "pod", fn_102, "A3", "2 : 1, section 4 : 1"), "FN-103": ("Lens cell", "pod", fn_103, "A3", "2 : 1, section 3 : 1"),
     "FN-106": ("Display carrier", "pod", fn_106, "A3", "2 : 1, side 4 : 1"), "FN-107": ("Field lens retaining ring", "pod", fn_107, "A3", "2 : 1, section 3 : 1"),
-    "FN-111": ("Sensor housing", "head", fn_111, "A2", "2 : 1"), "FN-112": ("Rear cover", "head", fn_112, "A3", "2 : 1, section 3 : 1"), "FN-113": ("Bottom cover", "head", fn_113, "A3", "2 : 1"),
+    "FN-111": ("Sensor housing", "head", fn_111, "A1", "2 : 1"), "FN-112": ("Rear cover", "head", fn_112, "A3", "2 : 1, section 3 : 1"), "FN-113": ("Bottom cover", "head", fn_113, "A3", "2 : 1"),
     "FN-116": ("Spot light barrel", "head", fn_116, "A3", "5 : 1"), "FN-118": ("Button cover", "head", fn_118, "A3", "2 : 1, section 3 : 1"),
-    "FN-125": ("Pod carrier", "head", fn_125, "A3", "2 : 1"), "FN-126": ("Mount bridge", "head", fn_126, "A3", "2 : 1"),
+    "FN-125": ("Pod carrier", "head", fn_125, "A3", "2 : 1"), "FN-126": ("Mount bridge", "head", fn_126, "A3", "2 : 1"), "FN-127": ("Battery socket plate", "head", fn_127, "A3", "5 : 1"),
     "FN-121": ("Camera cell", "camera", fn_121, "A3", "3 : 1"), "FN-122": ("Focus ring", "camera", fn_122, "A3", "4 : 1"),
 }
 # made from the STEP file alone: cast in silicone (pod, head, pack) or printed in nylon (FN-131, FN-132)
-PLAIN = {"FN-105": "pod", "FN-108": "head", "FN-109": "head", "FN-114": "head", "FN-117": "head", "FN-120": "head", "FN-124": "head",
+PLAIN = {"FN-105": "pod", "FN-108": "head", "FN-109": "head", "FN-114": "head", "FN-120": "head", "FN-124": "head",
          "FN-131": "pack", "FN-132": "pack", "FN-134": "pack", "FN-135": "pack"}
 
 
@@ -467,8 +488,8 @@ def fetch(numbers):
 
 def draw(n):
     name, _, how, size, scale = PARTS[n]
-    svg = how(Part(n, name, OUT / f"{n}.step", size, scale))
-    w, h = (594, 420) if size == "A2" else (420, 297)
+    part = Part(n, name, OUT / f"{n}.step", size, scale)
+    svg, w, h = how(part), part.sheet.w, part.sheet.h
     with tempfile.TemporaryDirectory() as tmp:
         page = pathlib.Path(tmp) / "sheet.html"
         page.write_text(f"<!doctype html><meta charset=utf-8><title>{n} {name}</title><style>@page{{size:{w}mm {h}mm;margin:0}}body{{margin:0}}svg{{display:block}}</style>{svg}", encoding="utf-8")

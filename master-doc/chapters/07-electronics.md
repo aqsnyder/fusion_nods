@@ -72,7 +72,7 @@ They fit because the board has 12 layers, with six for signals, each beside a gr
 
 The FPGA and the memory can be damaged if their supplies come in the wrong order. So each step waits for the one before in hardware, and the firmware only gives the start.
 
-Battery and USB-C can both feed the board; a small switch takes the one that is there. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off.
+Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off.
 
 {{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place, at the converter U6, stays at 85 °C; 105 °C is allowed.", inches=4.7) }}
 
@@ -179,11 +179,11 @@ Both flexes are made to be bent once. Before they are ordered, paper copies will
 
 One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9 V and minus 4.5 V.
 
-**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. The simulation covers five cases, from a dark to an all-white picture and with a fast and a slow sequencer.
+**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. The simulation covers five cases, from a dark to an all-white picture. **A sixth is open:** pulling the battery's plug while the goggle runs ends the supplies within a millisecond, in the wrong order. A small circuit against it works in a first simulation and goes on this board before one is ordered (Q-75).
 
-The picture comes in through a cable of 30 coax wires, each about as thin as a hair, on two fast ports. The cable bends when the pod slides.
+The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides.
 
-{{ plot("display-board", "Full brightness, all white", "Supplies on and off in their order, all-white picture.", inches=4.0, height=1.5) }}
+{{ plot("display-board", "Full brightness, all white", "Supplies on and off in their order, all-white picture.", inches=4.0, height=1.2) }}
 {{ results("display-board", ["thermal", "spice"]) }}
 
 </div>

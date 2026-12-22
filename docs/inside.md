@@ -5,7 +5,7 @@ nav_order: 10.5
 
 # Inside the goggle
 
-Exploded views, cut-open views and films of model v0.9 with the real circuit boards in it, and of the goggle on a helmet.
+Exploded views, cut-open views and films of model v0.10 with the real circuit boards in it, and of the goggle on a helmet.
 
 [Open the 3D viewer](viewer/index.html){: .btn .btn-primary }
 
@@ -18,7 +18,7 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 ## Films
 
-**Building the goggle**, all 34 steps in order, with every screw:
+**Building the goggle**, all 36 steps in order, with every screw:
 
 <video controls preload="none" width="100%" poster="assets/video/build.jpg" src="assets/video/build.mp4"></video>
 
@@ -34,7 +34,7 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 <video controls preload="none" width="100%" poster="assets/video/signals.jpg" src="assets/video/signals.mp4"></video>
 
-**On the helmet:** onto its mount, flipped up, cut through the eye, and the way of the battery's power:
+**On the helmet:** onto its mount, the battery cable plugged in, flipped up, cut through the eye, and the way of the battery's power:
 
 <video controls preload="none" width="100%" poster="assets/video/worn.jpg" src="assets/video/worn.mp4"></video>
 
@@ -71,6 +71,10 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 **Battery pack,** on the back of the helmet.
 
 ![Battery pack](assets/img/exploded/pack.png)
+
+**Battery plug,** on the wearer's right: the plug with its elbow, the socket on its end plate, and the six wires to the main board.
+
+![The battery plug and its socket](assets/img/exploded/plug.png)
 
 ## The electronics
 

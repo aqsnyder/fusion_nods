@@ -50,7 +50,7 @@ flowchart LR
 | B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
 | Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26W-39S-0.3SHW(60) on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
 | A to F | Hirose FH12-20S-0.5SH on both boards | Stock flat cable, 20 way, 0.5 mm pitch, 50 mm, contacts on the same side ([Würth 687620050002](https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287)). Pin n on A is pin 21 - n on F: a conductor stays at the same distance ahead of the eyes, and the two connectors face opposite ways round | Slow signals and battery power. Pin list in board F's notes (D-40). About 30 mm of it is slack, folded above A's connector, so that it can be plugged |
-| E to A | Molex Pico-EZmate 78171-0006 on A | Six-core cable to the JST GH plug of board E at the rear of the helmet (D-37) | A side-entry JST GH is 4.25 mm high and does not fit on A |
+| E to A | JST GH on E, Fischer UltiMate with four contacts at the goggle, Molex Pico-EZmate 78171-0006 on A | Six-core cable from the JST GH plug at the rear of the helmet (D-37) to the plug on the goggle's right side, where the two power pairs share two of the four contacts (D-57, D-58). From the socket six short wires go on to A | The goggle comes off the helmet clean. A side-entry JST GH is 4.25 mm high and does not fit on A. The two data lines can be touched at the open socket, so A guards them with U23, R127 and R128 |
 | F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
 
 All of these are proposed (D-33). Logic between A and the cameras, the thermal core and the screens is 1.8 V. Buttons, light
@@ -120,11 +120,15 @@ most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 
 ### Battery to A
 
-| Pins on A | Signal |
-|---|---|
-| 1, 2 | Battery, 5.3 to 8.4 V, limited to 2.24 A by board E |
-| 3, 4 | Ground |
-| 5, 6 | Gauge `SCL`, `SDA`, pulled up on A |
+| Contact of the plug | Pins on A and on E | Signal |
+|---|---|---|
+| 1 | 1, 2 | Battery, 5.3 to 8.4 V, limited to 2.24 A by board E |
+| 2 | 3, 4 | Ground |
+| 3 | 5 | Gauge `SCL`, pulled up on A |
+| 4 | 6 | Gauge `SDA`, pulled up on A |
+
+The plug is a Fischer UltiMate with 5.5 A per contact, on the goggle's right side (D-58). Its female half is on the cable, so nothing that carries voltage stands
+out when it is open. Compare the numbers beside the contacts with the maker's drawing before the first cable is soldered (Q-72).
 
 ## The bench prototype
 

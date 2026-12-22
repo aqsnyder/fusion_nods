@@ -16,7 +16,7 @@ Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0
 |---|---|---|---|---|---|
 | Order | lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | same | ✓ |
 | Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | same | ✓ |
-| Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | +0.7 % | ✓ |
+| Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | same | ✓ |
 | Order | highest at `+0V95` | 964 mV | at most 0.97 | same | ✓ |
 | Order | highest at `+1V1` | 1.13 V | at most 1.15 | same | ✓ |
 | Order | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | same | ✓ |
@@ -30,7 +30,7 @@ Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0
 | Order | highest at `+1V1` from 0.0405 s | 714 mV | at most 0.9 | same | ✓ |
 | Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | same | ✓ |
 
-1 result moved since the record of 2026-12-22 13:51 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-22 14:04 UTC (the schematic changed since).
 
 ## Order
 
@@ -225,14 +225,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `bcf26527dda12f8c…` |
-| Schematic commit | `a60cb89734ef` |
+| Schematic checksum (SHA-256, all sheets) | `765745d488532410…` |
+| Schematic commit | `50c9d546f5b7`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `933738fd989fdc2a…` |
 | Simulator | ngspice 42 |
-| Netlist from | an XML netlist given with --netlist |
+| Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 14:04 UTC |
-| Command | `kicad-spice run main-board.kicad_sch --netlist /tmp/mb.xml` |
+| Run at | 2026-12-22 22:43 UTC |
+| Command | `kicad-spice run hw/main-board/main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

@@ -34,7 +34,7 @@
     "Test pads and mounting": "test pads, holes, fiducials"
   },
   "ordering": [
-    "12 layers, 1.6 mm, ENIG. Vias 0.2 mm drilled, 0.35 mm pads, filled and plated over (IPC-4761 type VII): many are in BGA pads.",
+    "12 layers, 1.6 mm, ENIG. Vias 0.15 mm drilled, 0.33 mm pads, filled and plated over (IPC-4761 type VII): many are in BGA pads.",
     "Controlled impedance: 100 ohm pairs (MIPI), 80 ohm pairs (memory strobes and clock), 90 ohm (USB). See the README.",
     "Parts on both sides; two BGAs, so X-ray the first article.",
     "Do not order without Aaron's go-ahead."
@@ -82,11 +82,11 @@
   "labels": {
     "J1": [
       "BATTERY",
-      "Battery cable: 1, 2 VBAT; 3, 4 GND; 5 SCL; 6 SDA"
+      "Battery socket, 6 wires"
     ],
     "J2": [
       "USB-C",
-      "USB-C: service, bench supply"
+      "USB-C, service port"
     ],
     "J3": [
       "BOARD F",
@@ -113,7 +113,7 @@
       "Thermal core"
     ]
   },
-  "positions": "Outline, holes and connector positions from mechanical/ecad/main-board_interface.json.",
+  "positions": "From mechanical/ecad/main-board_*",
   "revisions": [
     [
       "0.1",

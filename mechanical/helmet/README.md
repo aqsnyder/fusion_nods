@@ -31,7 +31,7 @@ No maker publishes a drawing of the helmet, the mount or the shoe. Aaron, 2026-1
 | Mount, outer size and travel | Wilcox G24 [data sheet](https://www.agmglobalvision.com/image/catalog/product-pdf-doc/1707847995_Wilcox-TDS271-G24-MOUNT.pdf): 101 x 66 x 61 mm, 33 mm fore and aft, 23 mm up and down, 15° of tilt. [Operator manual](https://wilcoxind.com/backend/wp-content/uploads/2021/01/Wilcox-G24-Operator-Manual.pdf): it flips up 130° | Maker's figures |
 | Mount, everything else | Measured on a seller's [photographs](https://www.atomicdefense.com/collections/new-products/products/wilcox-g24) from above and from the side: hinge, arm, receiver, front plate, how far the plate leans back | *1 mm on the mount, 2 to 3 mm for where it stands on the helmet* |
 | Shoe, Wilcox 51700G01 | Measured on a seller's [photographs](https://www.hcctac.com/products/bnvd-dovetail-shoe); the seller gives 25.4 mm between two holes and 14 g. Drawn in `../onshape/goggle.fs` | *0.5 mm.* Measure a bought one before the bridge is cut (Q-32) |
-| Battery cable | Our own way: from the goggle's right side over the helmet, under three clips, to the bottom of the pack, bent no tighter than 20 mm, four times its thickness | *The bend is an estimate* |
+| Battery cable | Our own way: from the plug's elbow on the goggle's right side (D-57) over the helmet, under three clips, to the bottom of the pack, bent no tighter than 20 mm, four times its thickness | *The bend is an estimate* |
 
 The sellers' photographs are not in this repository.
 

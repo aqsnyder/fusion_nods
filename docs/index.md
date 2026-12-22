@@ -50,7 +50,7 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 | Field of view | 72 x 49 degrees low light, 50 x 40 degrees thermal | From the ray trace and the chosen lenses |
 | Low light | IMX585 mono, clean to about quarter moon, grainy in clear starlight | Estimate, to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 7-8 ms thermal | Estimate, to be measured |
-| Head-unit mass | 415-440 g | Estimate, from [the modelled parts](mechanical.md) |
+| Head-unit mass | 430-455 g | Estimate, from [the modelled parts](mechanical.md) |
 | Battery life 4 h or more | 4.3-5.7 h on two 21700 cells, infrared light off | Estimate |
 | Parts cost | $13-16k programme with ready-made pancake lenses; a custom pair adds *$10-18k* | [Estimate](cost.md), from checked prices and a rule of thumb |
 

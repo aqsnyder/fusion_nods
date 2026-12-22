@@ -58,8 +58,12 @@ export const APART = {
     [['head/Board A, main'], [0, 0, -46]],
     [['head/Screw M2 x 5, pan head'], [0, 0, -62]],
     [['head/Flat cable*'], [14, 0, -36]],
-    [['head/Battery cable, *'], [-34, 0, -34]],
-    [['head/Cable strain relief*'], [-20, 0, -34]],
+    [['head/Battery wires*'], [-14, 0, -24]],
+    [['head/Battery socket, *'], [-20, 0, 0]],
+    [['head/Battery socket plate'], [-34, 0, 0]],
+    [['head/Ring nut*'], [-44, 0, 0]],
+    [['head/Screw M1.6 x 6, countersunk, socket plate'], [-54, 0, 0]],
+    [['head/Battery plug*', 'head/Battery cable, *'], [-74, 0, 0]],
     [['head/Pod cable, *'], [0, 0, -70]],
     [['head/Pod cable grommet, housing end'], [0, -30, -58]],
     [['head/Bottom cover'], [0, 0, -92]],
@@ -107,7 +111,7 @@ export function apartAll(stage, share = 1) {
 }
 
 /** Every board and what runs between them. */
-export const ELECTRONICS = ['*/Board *', '*/*flex*', '*/DF40C*', '*/Core connector*', '*/Pod cable, *', '*/Battery cable*', '*/Flat cable*', '*/Light wires*', '*/*light board*', '*/Infrared LED*', '*/Image sensor*', '*/Screen*'];
+export const ELECTRONICS = ['*/Board *', '*/*flex*', '*/DF40C*', '*/Core connector*', '*/Pod cable, *', '*/Battery cable*', '*/Battery plug*', '*/Battery socket, *', '*/Ring nut*', '*/Battery wires*', '*/Flat cable*', '*/Light wires*', '*/*light board*', '*/Infrared LED*', '*/Image sensor*', '*/Screen*'];
 /** The same of the goggle alone. */
 export const wired = (stage) => { const own = new Set(goggle(stage)); return stage.pick(ELECTRONICS).filter((p) => own.has(p)); };
 export const HULL = ['head/Sensor housing', 'head/Rear cover', 'head/Bottom cover', 'head/Button cover', 'pod/Pod body', 'pod/Pod cover'];

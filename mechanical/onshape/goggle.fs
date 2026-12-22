@@ -35,6 +35,7 @@ const C_FLEX = [0.80, 0.52, 0.12, 1];
 const C_SIL = [0.18, 0.18, 0.19, 1];
 const C_STEEL = [0.80, 0.81, 0.83, 1];
 const C_CELL = [0.10, 0.42, 0.62, 1];
+const C_DARK = [0.27, 0.28, 0.30, 1];               // the battery socket and its plug: dark, matt aluminium
 
 // ---------------------------------------------------------------- helpers: plain numbers in millimetres
 function P(x, f, z) returns Vector { return vector(x, -f, z) * mm; }
@@ -165,8 +166,8 @@ const M16 = { "sink" : 1.75, "head" : 1.5, "thread" : 0.8, "root" : 0.6, "hole" 
 const M20 = { "sink" : 2.2, "head" : 1.9, "thread" : 1.0, "root" : 0.78, "hole" : 1.1 };
 const M25 = { "sink" : 2.7, "head" : 2.3, "thread" : 1.25, "root" : 1.0, "hole" : 1.35 };
 
-// a place on a screw's axis, d along it: axis "f" is at (x, z = a), axis "z" at (x, f = a)
-function onAxis(axis is string, x, a, d) returns Vector { return axis == "f" ? P(x, d, a) : P(x, a, d); }
+// a place on a screw's axis, d along it: axis "f" is at (x, z = a), axis "z" at (x, f = a), axis "x" at (f = x, z = a)
+function onAxis(axis is string, x, a, d) returns Vector { return axis == "f" ? P(x, d, a) : (axis == "z" ? P(x, a, d) : P(d, x, a)); }
 
 // countersunk hole in a face at d = at, going the way of sign, up to d = to
 function sink(context is Context, id is Id, axis is string, x, a, at, sign, to, m is map)
@@ -761,7 +762,12 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         const conv = [-22.6, 65.8, 69.8, 0.75];     // an arm of that boss over the converters U7 and U9, 1.6 mm high at most
         const mem = [19.6, 63.4, 74.5, 1.3];        // another over the memory U2, 1.1 mm high at most; behind it the spot light's wires come down
         const lone = [-35.4, 71.5];                 // and a small boss of its own over the converter U11
-        const gland = [61.2, 17.0];                 // battery cable
+        const port = [61.2, 20.1];                  // battery socket, on the wearer's right: its axis
+        const px = -57.7;                           // seat of the plate that carries it; the socket's rear end is then beside board A's bay
+        const pp = 2.0;                             // the plate's thickness
+        const pw = 8.5;                             // half of its size
+        const ps = 6.4;                             // its four screws, from the axis
+        const pa = 70;                              // the plug's cable leaves this many degrees above straight ahead: the loose end is shortest so (../helmet)
         const s0 = 43.4;                            // button cover, rear and front end
         const s1 = 71.8;
         const y0 = X + 2.4;                         // board F, inner face
@@ -776,6 +782,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         var p = id + "body";
         rbox(context, p + "a" + "up", -X, X, fb, fw, zb, zt, 1.2, "f");
         rbox(context, p + "a" + "chin", -XC, XC, fr, fc, zg, zb + 2.1, 4, "z");
+        rbox(context, p + "a" + "port", px, 0.1 - X, port[0] - pw, port[0] + pw, port[1] - pw, port[1] + pw, 2.2, "x");
         block(context, p + "a" + "ear", X - 1.5, 50.4, fb, fr + 1, zb, zb + 2.1);                 // closes the button cover from below, behind the chin
         block(context, p + "a" + "heel", X - 1, XC, fr, fr + 4.2, zb, zb + 2.1);                  // squares the chin's corner under the button cover
         cylF(context, p + "a" + "nose", 0, tz, fw - 0.1, fw + 6, 12.5);
@@ -811,8 +818,6 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         cylZ(context, p + "c" + "spotd", 16.4, 61.5, zb - 1, zb + 12, 1.1);                       // and down to board A
         rbox(context, p + "c" + "side", X + 0.4, X + 1.9, 52.3, 70.4, zb - 1, zb + 3, 0.74, "z");  // light wires and flat cable of board F
         rbox(context, p + "c" + "sidew", X + 0.4, X + 1.9, 52.3, 56.9, zb - 3, zb + 3, 0.74, "z");
-        cylX(context, p + "c" + "gland", gland[0], gland[1], -XC - 1, -XC + 2, 3.0);              // battery cable, open to the bottom cover
-        block(context, p + "c" + "glandb", -XC - 1, -XC + 2, gland[0] - 3.0, gland[0] + 3.0, zg - 1, gland[1]);
         for (var i = 0; i < 4; i += 1)
         {
             cylZ(context, p + "c" + ("sh" ~ i), FOOT[i][0], FOOT[i][1], zt - 5, zt + 1, 1.025);       // mount bridge, M2.5
@@ -866,6 +871,9 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             cylF(context, p + "d" + ("fa" ~ s), s * flood[0], flood[1], fc - 4, fc + 1, 2.8);
             cylF(context, p + "d" + ("fw" ~ s), s * flood[0], flood[1], fc - 1.0, fc + 1, 3.225);      // for a stock 6.35 x 1 mm window
         }
+        cylX(context, p + "d" + "port", port[0], port[1], px - 1, 2.8 - XC, 6.8);                  // round the battery socket, open to board A's bay
+        for (var i = 0; i < 4; i += 1)
+            cylX(context, p + "d" + ("pp" ~ i), port[0] + ps * CORNERS[i][0], port[1] + ps * CORNERS[i][1], px - 1, px + 5, 0.625);      // M1.6
         rbox(context, p + "d" + "usb", usb[0] - 4.65, usb[0] + 4.65, fc - 2, fc + 1, zg - 3, usb[1] + 1.75, 1.0, "f");        // USB socket, open to the bottom cover
         rbox(context, p + "d" + "usbp", usb[0] - 6.3, usb[0] + 6.3, fc - 1.0, fc + 1, zg - 3, usb[1] + 3.5, 1.5, "f");        // and room for the plug's body
         cut(context, p + "dk", B(p + "a"), B(p + "d"));
@@ -903,6 +911,25 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         rbox(context, p + "c" + "usb", usb[0] - 6.3, usb[0] + 6.3, fc - 1.0, fc + 3, zc - 1, zg + 1, 0.5, "z");
         finish(context, p);
         label(context, B(p), "FN-113", "Bottom cover", C_AL2, "Aluminium 6061-T6", AL);
+
+        // ---- FN-127 plate with the battery socket: another connector needs only another plate
+        p = id + "port";
+        const out = px - pp;                        // its outer face
+        const flat = function(d)                    // what the socket's flat takes away: it turns the plug the way the cable leaves
+            {
+                const c = cos(pa * degree);
+                const s = sin(pa * degree);
+                return mapArray([[-d, -8], [-d, 8], [-d - 8, 8], [-d - 8, -8]], function(q) { return [port[0] + q[0] * c - q[1] * s, port[1] + q[0] * s + q[1] * c]; });
+            };
+        rbox(context, p + "a" + "p", out, px, port[0] - pw, port[0] + pw, port[1] - pw, port[1] + pw, 2.2, "x");
+        for (var i = 0; i < 4; i += 1)
+            sink(context, p + "c" + ("h" ~ i), "x", port[0] + ps * CORNERS[i][0], port[1] + ps * CORNERS[i][1], out, 1, px + 1, M16);
+        cylX(context, p + "d" + "hole", port[0], port[1], out - 1, px + 1, 4.55);
+        prism(context, p + "e" + "flat", "x", flat(3.45), out - 2, px + 2);
+        cut(context, p + "dk", B(p + "d"), B(p + "e"));
+        finish(context, p);
+        cut(context, p + "hk", B(p + "a"), B(p + "d"));
+        label(context, B(p), "FN-127", "Battery socket plate", C_AL2, "Aluminium 6061-T6", AL);
 
         // ---- FN-118 button cover, on the wearer's left
         p = id + "side";
@@ -1040,7 +1067,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         const af0 = fr + 4.0;
         const af1 = fc - 1.9;
         rbox(context, p + "a" + "mid", -41.7, 41.7, af0, af1, mz, mz + 1.6, 1.5, "z");
-        rbox(context, p + "a" + "wide", -46.2, 46.2, gland[0] + 3.7, af1 - 4.5, mz, mz + 1.6, 1.5, "z");
+        rbox(context, p + "a" + "wide", -46.2, 46.2, port[0] + 3.7, af1 - 4.5, mz, mz + 1.6, 1.5, "z");
         rbox(context, p + "a" + "left", 30, 46.2, af0 + 2.4, af1 - 4.5, mz, mz + 1.6, 1.5, "z");
         rbox(context, p + "c" + "post", 39.5, 50, af0 - 4, af0 + 2.4, mz - 1, mz + 3, 1, "z");
         for (var s in [1, -1])
@@ -1180,17 +1207,66 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             finish(context, p);
             shop(context, B(p), "FN-335", "Screw M1.6 x 6, pan head", C_STEEL, 0.11);
         }
-        p = id + "batt";
-        cable(context, p, [[-XC + 3.6, gland[0], gland[1]], [-XC - 14, gland[0], gland[1]]], 2.4);             // the rest: ../helmet
-        label(context, B(p), "FN-314", "Battery cable, first part", C_SIL, "Cable", 1.8);
-        p = id + "boot";                            // a grommet with a groove for the wall; the bottom cover holds it in
-        cylX(context, p + "a" + "out", gland[0], gland[1], -XC - 2.4, -XC - 0.02, 4.0);
-        cylX(context, p + "a" + "neck", gland[0], gland[1], -XC - 0.1, -XC + 1.6, 2.95);
-        block(context, p + "a" + "neckb", -XC - 0.1, -XC + 1.6, gland[0] - 2.95, gland[0] + 2.95, zg + 0.02, gland[1]);
-        rbox(context, p + "a" + "in", -XC + 1.55, -XC + 2.8, gland[0] - 3.3, gland[0] + 3.3, zg + 0.02, zb - 0.05, 1.5, "x");
-        cylX(context, p + "c" + "b", gland[0], gland[1], -XC - 4, -XC + 4, 2.42);
+        for (var i = 0; i < 4; i += 1)
+        {
+            p = id + ("pscr" ~ i);
+            screwSunk(context, p, "x", port[0] + ps * CORNERS[i][0], port[1] + ps * CORNERS[i][1], out, 1, 6, M16);
+            shop(context, B(p), "FN-327", "Screw M1.6 x 6, countersunk, socket plate", C_STEEL, 0.1);
+        }
+
+        // ---- FN-343 battery socket, Fischer UltiMate UR02 size 07: from behind through its plate, the ring nut outside. Its lengths before
+        // and behind the plate are read from the maker's table, which names them without a figure (Q-72); its mass is worked out from them
+        p = id + "socket";
+        const sf = px - 6.5;                        // where the plug's shell stops
+        cylX(context, p + "a" + "front", port[0], port[1], sf, px + 0.1, 4.45);
+        cylX(context, p + "a" + "flange", port[0], port[1], px, px + 1.5, 6.5);
+        cylX(context, p + "a" + "rear", port[0], port[1], px + 1.4, px + 7.4, 4.75);
+        for (var i = 0; i < 4; i += 1)
+            cylX(context, p + "a" + ("cup" ~ i), port[0] + 1.2 * CORNERS[i][0], port[1] + 1.2 * CORNERS[i][1], px + 7.3, px + 10.7, 0.6);
+        cylX(context, p + "c" + "mouth", port[0], port[1], sf - 1, sf + 5, 3.0);
+        prism(context, p + "c" + "flat", "x", flat(3.4), sf - 1, px);
         finish(context, p);
-        label(context, B(p), "FN-117", "Cable strain relief, head unit", C_SIL, "Silicone 50A", SIL);
+        shop(context, B(p), "FN-343", "Battery socket, 4 contacts", C_DARK, 2.0);
+        p = id + "nut";
+        cylX(context, p + "a" + "n", port[0], port[1], out - 3.5, out, 7.0);
+        cylX(context, p + "c" + "h", port[0], port[1], out - 4, out + 1, 4.55);
+        block(context, p + "c" + "slot", out - 4, out - 2.3, port[0] - 8, port[0] + 8, port[1] - 1, port[1] + 1);
+        finish(context, p);
+        shop(context, B(p), "FN-343", "Ring nut of the battery socket", C_DARK, 0.9);
+
+        // ---- FN-212 six wires from it to board A, folded once beside the board: long enough to plug them in with the board outside
+        p = id + "bwires";
+        cable(context, p, [[px + 10.75, port[0], port[1]], [-45.6, port[0], port[1] - 1.2], [-44.3, 62.6, 13.1], [-44.3, 58.0, 13.1], [-44.3, 58.0, 18.2], [-43.0, 62.1, 18.95], [-41.6, 62.1, 18.95]], 1.0);
+        // over the two capacitors before the plug's mouth, in two layers of three
+        const over = t + 1.55;
+        block(context, p + "b" + "run", -41.7, -33, 61.1, 63.1, over, over + 1.3);
+        prism(context, p + "b" + "fan", "z", [[-37.1, 61.2], [-37.1, 63.4], [-30.7, 63.4], [-30.7, 62.7], [-32.9, 61.2]], over, over + 0.65);
+        block(context, p + "b" + "down", -37.1, -30.7, 62.7, 63.4, t + 0.55, over + 0.1);
+        join(context, p + "bj", qUnion([B(p + "a"), B(p + "b")]));
+        label(context, B(p), "FN-212", "Battery wires, socket to board A", C_SIL, "Cable", 1.8);
+
+        // ---- FN-314 the plug on the battery cable: Fischer UltiMate UP01 size 07 with a moulded elbow, in the maker's sizes [V: drawing 600545]
+        const elbow = sf - 21;                      // the cable's axis
+        const along = function(d, x) { return P(x, port[0] + d * cos(pa * degree), port[1] + d * sin(pa * degree)); };
+        p = id + "bplug";
+        cylX(context, p + "a" + "shell", port[0], port[1], sf + 5, sf - 1, 2.95);
+        cylX(context, p + "a" + "sleeve", port[0], port[1], sf - 12.25, sf - 0.1, 5.6);
+        for (var i = 0; i < 6; i += 1)              // its grip
+            cylX(context, p + "a" + ("g" ~ i), port[0], port[1], sf - [3.6, 5.2, 6.8, 8.4, 10.0, 12.25][i], sf - [0.1, 4.4, 6.0, 7.6, 9.2, 10.8][i], 6.0);
+        finish(context, p);
+        shop(context, B(p), "FN-314", "Battery plug", C_DARK, 2.8);
+        p = id + "bmould";
+        cylX(context, p + "a" + "body", port[0], port[1], sf - 26.2, sf - 12.3, 6.0);
+        fCone(context, p + "a" + "leg", { "bottomCenter" : along(0, elbow), "topCenter" : along(20, elbow), "bottomRadius" : 5.2 * mm, "topRadius" : 3.8 * mm });
+        opFillet(context, p + "r", { "entities" : qClosestTo(qCreatedBy(p + "a" + "body", EntityType.EDGE), P(sf - 26.2, port[0], port[1])), "radius" : 1.5 * mm });
+        fCylinder(context, p + "c" + "core", { "bottomCenter" : along(4, elbow), "topCenter" : along(21, elbow), "radius" : 2.41 * mm });
+        finish(context, p);
+        label(context, B(p), "FN-314", "Battery plug, moulded elbow", C_SIL, "TPU", 1.2);
+        for (var q in ["bplug", "bmould"])          // they come on the cable
+            setProperty(context, { "entities" : B(id + q), "propertyType" : PropertyType.EXCLUDE_FROM_BOM, "value" : true });
+        p = id + "batt";
+        fCylinder(context, p + "a" + "c", { "bottomCenter" : along(4, elbow), "topCenter" : along(22, elbow), "radius" : 2.4 * mm });       // the rest: ../helmet
+        label(context, B(p), "FN-314", "Battery cable, first part", C_SIL, "Cable", 1.8);
 
         // ---- the housing's ends of the pod cables' ways out
         for (var s in [1, -1])

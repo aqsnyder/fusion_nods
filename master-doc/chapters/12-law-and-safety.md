@@ -26,6 +26,7 @@ own_numbers = []
 
 - **Infrared light:** LEDs only, no lasers. The flood is in the exempt group of IEC 62471. The spot is in risk group 1 and exempt beyond 0.27 m. Don't look into it from less than an arm's length.
 - **Battery:** each cell is protected against too much and too little voltage, and the cable to the head is limited to 2.24 A. While the pack is built, the cells can deliver over 100 A into a slip.
+- **Battery plug:** switch the goggle off before pulling it. The screens lose their supplies in the wrong order otherwise, until their boards carry a small circuit against it (Q-75).
 - **Walking:** the picture is at life size and comes from 34 mm above the eyes. It still hides the ground at your feet. Try it on level ground first.
 - **Hunting:** state laws on night vision and thermal devices differ. Check them first.
 

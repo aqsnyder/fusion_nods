@@ -44,7 +44,7 @@ One row takes 7.4 µs. The low-light picture is never more than about 65 rows be
 
 ## Weight
 
-The head unit is 400 g as modelled and 415-440 g with wiring and coatings, against a limit of 700 g. It balances 66 mm ahead of the eyes, 3 mm ahead of the mount's hinge. That pulls about 30% less on the neck than an AN/PVS-31A. The battery pack, 181 g, hangs on the other side of the head and pulls the helmet back into balance.
+The head unit is 414 g as modelled, with the battery's plug in it, and 430-455 g with wiring and coatings, against a limit of 700 g. It balances 67 mm ahead of the eyes, 4 mm ahead of the mount's hinge. That pulls about 27% less on the neck than an AN/PVS-31A. The battery pack, 181 g, hangs on the other side of the head and pulls the helmet back into balance.
 
 </div>
 </div>

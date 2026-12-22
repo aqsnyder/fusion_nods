@@ -26,7 +26,7 @@ Where a circuit board sits is decided by what it serves. The sensors sit right b
 
 ## Boards and cables pulled apart
 
-Five kinds of cable join the boards. Two are flexible circuits of our own, one from each camera and one from the thermal core. The others are stock parts: a fine coax cable to each screen, a flat cable to the buttons, and wires to the lights and the battery.
+Five kinds of cable join the boards. Two are flexible circuits of our own, one from each camera and one from the thermal core. The others are stock parts: a fine coax cable to each screen, a flat cable to the buttons, and wires to the lights and to the battery's socket.
 
 {{ fig("docs/assets/img/exploded/connections.png", "What plugs into what. The dashed lines run from each connector to its place on the cable.", height=5.75) }}
 
@@ -58,9 +58,17 @@ The screen is bonded to an aluminium carrier. Board D sits right behind it, on s
 
 ## The battery pack
 
-Two 21700 cells and board E in a printed nylon case, 76 x 67 x 27 mm. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger. One cable with six wires goes to the front of the helmet.
+Two 21700 cells and board E in a printed nylon case, 76 x 67 x 27 mm. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger. One cable goes over the helmet to the goggle, where it unplugs.
 
 {{ fig("docs/assets/img/exploded/pack.png", "The battery pack that rides on the back of the helmet.", height=5.0) }}
+
+<div class="new"></div>
+
+## The battery plug
+
+The cable from the battery ends in a plug on the goggle's right side, as on the AN/PVS-31A, a goggle that US special operations forces wear. So the goggle comes off the helmet clean, and the battery stays where it is. The plug is a small one of the same series, sealed whether it is in or out, with a key of its own: neither goggle's battery fits the other. The socket sits on an end plate of its own. Another connector would change only that plate.
+
+{{ fig("docs/assets/img/exploded/plug.png", "The plug with its elbow, the socket on its end plate, and the six short wires to the main board.", height=5.2) }}
 
 <div class="new"></div>
 
@@ -88,7 +96,7 @@ Click a picture to play the film. They are on the project's public website, so n
 
 <div class="films">
 
-{{ fig("docs/assets/video/worn.jpg", "**On the helmet**: worn, flipped up, and cut through the eye.", 4.6, link="assets/video/worn.mp4") }}
+{{ fig("docs/assets/video/worn.jpg", "**On the helmet**: worn, plugged in, flipped up, and cut through the eye.", 4.6, link="assets/video/worn.mp4") }}
 {{ fig("docs/assets/video/build.jpg", "**Building the goggle**, all steps in order, with every screw.", 4.6, link="assets/video/build.mp4") }}
 {{ fig("docs/assets/video/apart.jpg", "**Taken apart and put back**, all parts at once.", 4.6, link="assets/video/apart.mp4") }}
 {{ fig("docs/assets/video/cut.jpg", "**Cut open**: through one eye, the thermal core and the electronics bay.", 4.6, link="assets/video/cut.mp4") }}

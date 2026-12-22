@@ -53,28 +53,28 @@ class View:
 
 # view, title, and what to name in it: text, point (x to the wearer's left, ahead of the eyes, up), where the text goes in the picture in pixels
 CLOSED = [
-    (View("Goggle", 35, 25, (6, 64, 20), (900, 800), 0.178), "", []),
-    (View("Goggle", 150, 25, (-2, 64, 18), (900, 800), 0.178), "", []),
-    (View("Goggle", 35, -30, (4, 64, 16), (900, 800), 0.178), "", []),
-    (View("Battery pack assembly", 35, 25, (0, 13, -1), (900, 800), 0.178), "", []),
+    (View("Goggle", 35, 25, (-5, 64, 20), (900, 800), 0.2), "", []),
+    (View("Goggle", 150, 25, (-2, 64, 18), (900, 800), 0.2), "", []),
+    (View("Goggle", 35, -30, (-5, 64, 16), (900, 800), 0.2), "", []),
+    (View("Battery pack assembly", 35, 25, (0, 13, -1), (900, 800), 0.2), "", []),
 ]
 OPEN = [
     (View("Goggle", 150, 24, (-4, 64, 21), (900, 840), 0.178), "From behind, rear and side covers off", [
         ("F: buttons and light drivers", (47.9, 88, 44.5), (190, 105)),
         ("B: camera sensor, two", (31, 62.9, 44), (420, 66)),
         ("C: flex to the thermal core", (-3, 61.9, 40), (640, 105)),
-        ("B", (-31, 62.9, 44), (815, 160)),
+        ("B", (-31, 62.9, 44), (700, 160)),
     ]),
-    (View("Goggle", 8, -42, (0, 64, 21), (900, 840), 0.178), "From below, bottom and pod covers off", [
-        ("A: main board", (-37, 89, 15.3), (105, 165)),
-        ("D: screen board, two", (33, 45.9, -11), (640, 805)),
-        ("D", (-31, 45.9, -11), (60, 700)),
+    (View("Goggle", 8, -42, (-13, 64, 21), (900, 840), 0.178), "From below, bottom and pod covers off", [
+        ("A: main board", (-37, 89, 15.3), (175, 165)),
+        ("D: screen board, two", (33, 45.9, -11), (690, 805)),
+        ("D", (-31, 45.9, -11), (130, 700)),
     ]),
     (View("Battery pack assembly", 18, 18, (0, 13, 0), (900, 700), 0.140), "Battery pack, lid off", [
         ("E: battery board", (-3, 6, -22), (150, 660)),
         ("Two 21700 cells", (0, 25, 20), (640, 60)),
     ]),
-    (View("Sensor head assembly", 0, -90, (0, 88, 15), (900, 700), 0.125), "Main board, straight from below", [
+    (View("Sensor head assembly", 0, -90, (-5, 88, 15), (900, 700), 0.14), "Main board, straight from below", [
         ("USB-C", (-27, 97, 13), (250, 130)),
         ("cables to the screens", (13, 82, 13), (650, 655)),
         ("flexes from the cameras and the core", (-31, 76, 13), (250, 655)),

@@ -2,7 +2,7 @@
 
 Written by `kicad-assembly` from the board, the schematic and `assembly.json`. Do not edit it: change those and run the tool again. The drawings are `main-board_top.svg` and `main-board_bottom.svg`. `main-board_assembly.html` shows them beside this list.
 
-- The board takes 232 parts.
+- The board takes 235 parts.
 - Bottom side first (connectors, flash, small parts), then the top side with the two BGAs, so that the BGAs see the last reflow.
 - The vias in the pads are filled and plated over. Refuse boards with open ones: they would drain the solder from the balls.
 - The microcontroller, the flash and the FPGA are blank. See the bring-up order in the README before any power is applied.
@@ -35,38 +35,40 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 18 | ERJ-2RKF7872X | 78k7 | 0402 | Top | R72 | 1 |  |
 | 19 | ERJ-2RKF33R0X | 33R | 0402 | Top, Bottom | R118, R119 | 2 |  |
 | 20 | ERJ-2RKF2201X | 2k2 | 0402 | Top, Bottom | R121-R126 | 6 |  |
-| 21 | BAT54XV2T1G | BAT54XV2 | D_SOD-523 | Top | D2 | 1 |  |
-| 22 | GRM188R71E105KA12D | 1u 25V | 0603 | Top, Bottom | C3, C4 | 2 |  |
-| 23 | GRM188R60J226MEA0D | 22u 6V3 | 0603 | Top, Bottom | C110-C113, C124, C125, C135, C136, C147, C148, C153, C158, C169, C170, C175 | 15 |  |
-| 24 | BLM18KG121TN1D | 120R 3A | 0603 | Top | FB1 | 1 |  |
-| 25 | GRM21BR61E106KA73L | 10u 25V | 0805 | Top, Bottom | C5, C6, C20, C30, C40, C50, C60, C70, C80 | 9 |  |
-| 26 | GRM21BR61A226ME44L | 22u | 0805 | Top, Bottom | C10, C21, C22, C31, C32, C41, C42, C51, C52, C61, C62, C71, C72, C81, C82 | 15 |  |
-| 27 | TPS22919DCKR | TPS22919 | SOT-363_SC-70-6 | Top, Bottom | U14-U16, U18 | 4 |  |
-| 28 | TS3USB30ERSWR | TS3USB30E | Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm | Top | U20 | 1 |  |
-| 29 | TPS22918DBVR | TPS22918 | SOT-23-6 | Top | U17 | 1 |  |
-| 30 | USBLC6-2SC6 | USBLC6-2SC6 | SOT-23-6 | Top | U21 | 1 |  |
-| 31 | TPS2121RUXR | TPS2121 | Texas_RUX0012A_VQFN-HR-12_2x2.5mm | Top | U13 | 1 |  |
-| 32 | LSM6DSV16XTR | LSM6DSV16X | LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y | Top | U5 | 1 |  |
-| 33 | TPSM82903SISR | TPSM82903 | Texas_SIS0011A_uSiP-11_3x2.8mm | Top | U6-U12 | 7 | Pin 1 at the black pad. U7 to U10 stand the other way round from U6, U11 and U12. |
-| 34 | LMK1C1102PWR | LMK1C1102 | TSSOP-8_4.4x3mm_P0.65mm | Top | U22 | 1 |  |
-| 35 | 78171-0006 | BATTERY | Molex_Pico-EZmate_78171-0006 | Top | J1 | 1 |  |
-| 36 | STM32G474CEU6 | STM32G474CEU6 | QFN48 | Top | U4 | 1 |  |
-| 37 | FH12-20S-0.5SH(55) | BUTTONS, LIGHT | Hirose_FH12-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal | Top | J3 | 1 |  |
-| 38 | IS43LQ32256B-053BLI | IS43LQ32256B | BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad | Top | U2 | 1 | Turned half round: ball A1 at the rear, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
-| 39 | TI180J484C4 | TI180J484C4 | LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad | Top | U1 | 1 | Ball A1 at the front edge, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
-| 40 | GRM1555C1H471JA01D | 470p | 0402 | Bottom | C8 | 1 |  |
-| 41 | ERJ-2RKF3903X | 390k | 0402 | Bottom | R4 | 1 |  |
-| 42 | ERJ-2RKF4422X | 44k2 | 0402 | Bottom | R6 | 1 |  |
-| 43 | ERJ-2RKF6192X | 61k9 | 0402 | Bottom | R81 | 1 |  |
-| 44 | ERJ-2RKF2400X | 240R | 0402 | Bottom | R105, R106 | 2 |  |
-| 45 | GRM188R61A106KE69D | 10u | 0603 | Bottom | C15, C16 | 2 |  |
-| 46 | GRM188R61A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
-| 47 | SN74LV1T08DCKR | SN74LV1T08 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |
-| 48 | ECS-2520MV-250-BN-TR | 25 MHz | Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm | Bottom | X1 | 1 |  |
-| 49 | SMF9.0A | SMF9.0A | D_SMF | Bottom | D1 | 1 |  |
-| 50 | W25Q128JWPIQ | W25Q128JW | WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm | Bottom | U3 | 1 | 1.8 V flash. A 3.3 V part of the same shape will not work. |
-| 51 | FH26W-39S-0.3SHW(60) | CAMERA L / CAMERA R / THERMAL CORE | Hirose_FH26-39S-0.3SHW_2Rows-39Pins-1MP_P0.60mm_Horizontal | Bottom | J6-J8 | 3 | Mouth to the rear. No heat on the lever. |
-| 52 | USB4105-GF-A | USB-C | USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal | Bottom | J2 | 1 | Four shell legs go through the board: solder them by hand if they are not filled after reflow. |
-| 53 | 20682-030E-02 | SCREEN L / SCREEN R | IPEX_CABLINE-CA-II_20682-030E-02 | Bottom | J4, J5 | 2 | Stencil 0.12 mm, as I-PEX asks. Mouth to the rear. |
+| 21 | ERJ-2RKF1000X | 100R | 0402 | Top | R127, R128 | 2 |  |
+| 22 | BAT54XV2T1G | BAT54XV2 | D_SOD-523 | Top | D2 | 1 |  |
+| 23 | GRM188R71E105KA12D | 1u 25V | 0603 | Top, Bottom | C3, C4 | 2 |  |
+| 24 | GRM188R60J226MEA0D | 22u 6V3 | 0603 | Top, Bottom | C110-C113, C124, C125, C135, C136, C147, C148, C153, C158, C169, C170, C175 | 15 |  |
+| 25 | BLM18KG121TN1D | 120R 3A | 0603 | Top | FB1 | 1 |  |
+| 26 | GRM21BR61E106KA73L | 10u 25V | 0805 | Top, Bottom | C5, C6, C20, C30, C40, C50, C60, C70, C80 | 9 |  |
+| 27 | GRM21BR61A226ME44L | 22u | 0805 | Top, Bottom | C10, C21, C22, C31, C32, C41, C42, C51, C52, C61, C62, C71, C72, C81, C82 | 15 |  |
+| 28 | TPS22919DCKR | TPS22919 | SOT-363_SC-70-6 | Top, Bottom | U14-U16, U18 | 4 |  |
+| 29 | TS3USB30ERSWR | TS3USB30E | Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm | Top | U20 | 1 |  |
+| 30 | TPS22918DBVR | TPS22918 | SOT-23-6 | Top | U17 | 1 |  |
+| 31 | USBLC6-2SC6 | USBLC6-2SC6 | SOT-23-6 | Top | U21 | 1 |  |
+| 32 | TPS2121RUXR | TPS2121 | Texas_RUX0012A_VQFN-HR-12_2x2.5mm | Top | U13 | 1 |  |
+| 33 | LSM6DSV16XTR | LSM6DSV16X | LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y | Top | U5 | 1 |  |
+| 34 | TPSM82903SISR | TPSM82903 | Texas_SIS0011A_uSiP-11_3x2.8mm | Top | U6-U12 | 7 | Pin 1 at the black pad. U7 to U10 stand the other way round from U6, U11 and U12. |
+| 35 | LMK1C1102PWR | LMK1C1102 | TSSOP-8_4.4x3mm_P0.65mm | Top | U22 | 1 |  |
+| 36 | 78171-0006 | BATTERY | Molex_Pico-EZmate_78171-0006 | Top | J1 | 1 |  |
+| 37 | STM32G474CEU6 | STM32G474CEU6 | QFN48 | Top | U4 | 1 |  |
+| 38 | FH12-20S-0.5SH(55) | BUTTONS, LIGHT | Hirose_FH12-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal | Top | J3 | 1 |  |
+| 39 | IS43LQ32256B-053BLI | IS43LQ32256B | BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad | Top | U2 | 1 | Turned half round: ball A1 at the rear, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
+| 40 | TI180J484C4 | TI180J484C4 | LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad | Top | U1 | 1 | Ball A1 at the front edge, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
+| 41 | GRM1555C1H471JA01D | 470p | 0402 | Bottom | C8 | 1 |  |
+| 42 | ERJ-2RKF3903X | 390k | 0402 | Bottom | R4 | 1 |  |
+| 43 | ERJ-2RKF4422X | 44k2 | 0402 | Bottom | R6 | 1 |  |
+| 44 | ERJ-2RKF6192X | 61k9 | 0402 | Bottom | R81 | 1 |  |
+| 45 | ERJ-2RKF2400X | 240R | 0402 | Bottom | R105, R106 | 2 |  |
+| 46 | GRM188R61A106KE69D | 10u | 0603 | Bottom | C15, C16 | 2 |  |
+| 47 | GRM188R61A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
+| 48 | TPD2E2U06DRLR | TPD2E2U06 | SOT-553 | Bottom | U23 | 1 |  |
+| 49 | SN74LV1T08DCKR | SN74LV1T08 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |
+| 50 | ECS-2520MV-250-BN-TR | 25 MHz | Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm | Bottom | X1 | 1 |  |
+| 51 | SMF9.0A | SMF9.0A | D_SMF | Bottom | D1 | 1 |  |
+| 52 | W25Q128JWPIQ | W25Q128JW | WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm | Bottom | U3 | 1 | 1.8 V flash. A 3.3 V part of the same shape will not work. |
+| 53 | FH26W-39S-0.3SHW(60) | CAMERA L / CAMERA R / THERMAL CORE | Hirose_FH26-39S-0.3SHW_2Rows-39Pins-1MP_P0.60mm_Horizontal | Bottom | J6-J8 | 3 | Mouth to the rear. No heat on the lever. |
+| 54 | USB4105-GF-A | USB-C | USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal | Bottom | J2 | 1 | Four shell legs go through the board: solder them by hand if they are not filled after reflow. |
+| 55 | 20682-030E-02 | SCREEN L / SCREEN R | IPEX_CABLINE-CA-II_20682-030E-02 | Bottom | J4, J5 | 2 | Stencil 0.12 mm, as I-PEX asks. Mouth to the rear. |
 
 No part goes on: 20 test points, 6 mounting holes, 6 fiducials.

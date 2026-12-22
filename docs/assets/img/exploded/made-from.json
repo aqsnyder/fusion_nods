@@ -2,67 +2,71 @@
  "made": {
   "cover": {
    "title": "The goggle taken apart, without names",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "goggle": {
    "title": "The whole goggle apart",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "camera": {
    "title": "Camera module, one behind each brow window",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "head": {
    "title": "Sensor head, every part",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "pod": {
    "title": "Display pod, one for each eye",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "electronics": {
    "title": "The electronics in place",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "cables": {
    "title": "The same from below, housing taken away: what plugs in where",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "connections": {
    "title": "Boards and cables pulled apart",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "cut-eye": {
    "title": "Cut through the left camera and the left eye",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "cut-core": {
    "title": "Cut through the middle: thermal core, its flex and the main board",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "cut-bay": {
    "title": "Cut across the main board: every hot chip presses on the housing through a soft pad",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "pack": {
    "title": "Battery pack, on the back of the helmet",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "worn": {
    "title": "The goggle as it is worn",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "worn-up": {
    "title": "Flipped up, out of the wearer's sight",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "cut-worn": {
    "title": "Cut through the left eye: where it sits, and the room to the helmet",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
   },
   "wearing": {
    "title": "The goggle on its wearer, without names",
-   "from": "906aa2f8d990a32b"
+   "from": "1f95e288d5ba6454"
+  },
+  "plug": {
+   "title": "The battery plug, and its socket on a plate of its own",
+   "from": "1f95e288d5ba6454"
   }
  },
  "about": "What these were drawn from (mechanical/views/draw.mjs)"

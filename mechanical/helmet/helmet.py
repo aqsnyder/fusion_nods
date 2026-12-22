@@ -408,7 +408,7 @@ def battery_cable(shell, stand):
     lines, long = slack([(turn(start, d), turn(start + up, d) - turn(start, d)) for d in angles], front, [0, -1, 0])
     inside = [b.volume() / (np.pi * CABLE ** 2) for b in (first, last)]
     total = inside[0] + long + length(fixed) + inside[1]
-    print(f"battery cable: {total:.0f} mm from gland to gland, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [back, *lines])):.0f} mm at the tightest")
+    print(f"battery cable: {total:.0f} mm from the plug to the pack, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [back, *lines])):.0f} mm at the tightest")
     return {"fixed": tube(stand.to_head(fixed), CABLE), "loose": tube(stand.to_head(lines[0]), CABLE),
             "about": {"cable": {"pack": round(inside[1], 1), "over": round(length(fixed), 1), "loose": long, "goggle": round(inside[0], 1)}, "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
         [(np.degrees(round_[i]), height[i]) for i in (6, 50, 92)]

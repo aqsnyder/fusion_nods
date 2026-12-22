@@ -263,13 +263,13 @@ class View:
 
 
 class Sheet:
-    SIZES = {"A3": (420, 297), "A2": (594, 420)}
+    SIZES = {"A3": (420, 297), "A2": (594, 420), "A1": (841, 594)}
     STYLE = """path{fill:none;stroke-linejoin:round;stroke-linecap:round}.vis{stroke:#000;stroke-width:.32}.thin{stroke:#555;stroke-width:.12}.hid{stroke:#555;stroke-width:.15;stroke-dasharray:1.6 .9}
 .hatch{stroke:#444;stroke-width:.1}.lead{stroke:#000;stroke-width:.16}.cut{stroke:#000;stroke-width:.3;stroke-dasharray:7 1.4 1.4 1.4}.ball{fill:#fff;stroke:#000;stroke-width:.25}
 .halo{paint-order:stroke;stroke:#fff;stroke-width:.9;stroke-linejoin:round}.grid{stroke:#000;stroke-width:.18}.frame{stroke:#000;stroke-width:.5}text{fill:#000}"""
 
     def __init__(self, size="A3"):
-        self.w, self.h = self.SIZES[size]
+        self.size, (self.w, self.h) = size, self.SIZES[size]
         self.body, self.over = [], []
 
     def add(self, s):
@@ -326,7 +326,7 @@ class Sheet:
         cell(88, 39, "Projection", "third angle", 2.4)
         cx, cy = x + 124, y + 43
         self.add(f'<g stroke="#000" stroke-width=".25" fill="none"><circle cx="{cx}" cy="{cy}" r="2.2"/><circle cx="{cx}" cy="{cy}" r="1.1"/><path d="M{cx - 11} {cy - 1.1}l6 -1.1v4.4l-6 -1.1z"/></g>')
-        cell(132, 39, "Sheet", f"1 of 1, {'A2' if self.w > 500 else 'A3'}", 2.4)
+        cell(132, 39, "Sheet", f"1 of 1, {self.size}", 2.4)
 
     def svg(self):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}mm" height="{self.h}mm" viewBox="0 0 {self.w} {self.h}" font-family="Liberation Sans, Arial, sans-serif">'
