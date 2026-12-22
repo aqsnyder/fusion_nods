@@ -14,18 +14,19 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "ecad"
+REAR = layout.evaluate()["rear"]                    # the sensor housing's boards move with it
 FRONT = "seen from the front of the goggle; +x = the wearer's left, +y = up"
 # board: letter, studio, part, number, origin in the model (x, f, z), direction of +x, of +y and of the top side
 BOARDS = {
-    "main-board": ("A", "head", "Board A, main", "FN-204", (0, 66.6, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1)),
+    "main-board": ("A", "head", "Board A, main", "FN-204", (0, REAR + 26.6, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1)),
     "sensor-board": ("B", "camera", "Board B, low-light sensor", "FN-201", (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
     "display-board": ("D", "pod", "Board D, display", "FN-202", (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
     "battery-board": ("E", "pack", "Board E, battery", "FN-208", (0, 0, -24.2), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
-    "ui-board": ("F", "head", "Board F, buttons and light drivers", "FN-206", (0, 57.6, 34.35), (0, -1, 0), (0, 0, 1), (1, 0, 0)),
+    "ui-board": ("F", "head", "Board F, buttons and light drivers", "FN-206", (0, REAR + 17.6, 34.35), (0, -1, 0), (0, 0, 1), (1, 0, 0)),
 }
 TEXT = {
     "main-board": dict(
-        axes="seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 66.6 mm ahead of the eyes",
+        axes=f"seen from above; +x = the wearer's right, +y = forward; origin on the centreline, {REAR + 26.6:.1f} mm ahead of the eyes",
         top=[["18 x 18 mm round x = 0.4, y = 2.2: the FPGA (1.4 at most), under a 0.7 mm pad and a boss of the housing", 1.4],
              ["x = 9.3 to 22.6, y = -0.8 to 3.2, and 4.2 x 3.1 mm round x = 35.4, y = 4.4: converters under 0.75 mm pads", 1.6],
              ["x = -19.6 to -8.9, y = -3.2 to 7.9: the memory, under a 0.7 mm pad", 1.1], ["elsewhere", 2.6], ["4.4 mm circles at the two holes on their own and the four inner ones: housing posts", 0]],

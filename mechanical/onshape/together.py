@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Can the goggle be put together? Takes it apart step by step and reports every part that is in the way.
 
-    python3 mechanical/onshape/together.py             # head unit, pods, camera modules and battery pack
+    python3 mechanical/onshape/together.py             # camera modules, pods, pods on their carrier, head unit and battery pack
     python3 mechanical/onshape/together.py pod pack    # some of them
 
 The order of building is in docs/viewer/build-order.json, which the exploded views and the animations show too. For each step the
@@ -21,6 +21,7 @@ import model
 
 THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*")]
 WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
+CARRIER = ("Pod carrier", "Dowel pin", "Eye-spacing pin")            # with the two pods on it, one unit under the housing
 STEPS = json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/viewer/build-order.json").read_text(encoding="utf-8"))["units"]
 SOFT = sorted({p.partition(":")[0] for steps in STEPS.values() for s in steps for p in s.get("soft", [])})
 
@@ -35,7 +36,7 @@ def middle(solid):
 
 
 def pick(parts, patterns):
-    """Parts by name; ":left", ":right", ":low" and ":high" choose between twins, "left pod" and the like take a whole unit."""
+    """Parts by name; ":left", ":right", ":low" and ":high" choose between twins, "left pod", "carrier" and the like take a whole unit."""
     got = []
     for p in patterns:
         name, _, where = p.partition(":")
@@ -105,6 +106,8 @@ def main(*units):
         ring = lambda n: n.startswith("Focus ring")
         parts["head"] += [("ring" if ring(n) else f"{side} camera", n, m.translate((s * v["cam_x"], 0, v["cam_z"]))) for _, n, m in parts["camera"] if not n.startswith("Set screw")]
         parts["head"] += [(f"{side} pod", n, m.translate((s * v["ipd"] / 2, 0, 0))) for _, n, m in parts["pod"]]
+    parts["head"] = [("carrier" if n.startswith(CARRIER) else u, n, m) for u, n, m in parts["head"]]
+    parts["carrier"] = [p for p in parts["head"] if p[0] in ("carrier", "left pod", "right pod")]
     bad = 0
     for unit in units or STEPS:
         there, seen = [], set()

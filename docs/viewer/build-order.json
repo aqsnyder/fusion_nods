@@ -14,12 +14,18 @@
       {"do": "Lens cell with its lenses, screwed in from the eye's side", "say": "Three lens elements in one cell. Its fine thread focuses the picture for the wearer's eye.", "parts": ["Lens cell", "Lens *", "Field lens*"], "soft": ["Eyecup"], "out": [[0, -30, 0]]},
       {"do": "Drag screw on its pellet", "say": "A nylon pellet under a set screw gives the slide its friction.", "parts": [], "soft": ["Drag pellet*"], "screws": [["Set screw M2.5*", "back", 0.75]]}
     ],
+    "carrier": [
+      {"do": "Pod carrier", "say": "One bracket holds both pods behind the housing, where the helmet's brim leaves room.", "parts": ["Pod carrier", "Dowel pin*"]},
+      {"do": "Left pod, from below, at 64 mm", "say": "Its lug goes between the carrier's own.", "parts": ["left pod"], "out": [[0, 0, -40]]},
+      {"do": "Right pod, from below, at 64 mm", "say": "The same part again.", "parts": ["right pod"], "out": [[0, 0, -40]]},
+      {"do": "Left eye-spacing pins, from the side", "say": "Two ground pins carry each pod. It slides on them from 58 to 72 mm eye spacing.", "parts": ["Eye-spacing pin*:left"], "out": [[45, 0, 0]]},
+      {"do": "Right eye-spacing pins, from the side", "say": "Two more for the other pod.", "parts": ["Eye-spacing pin*:right"], "out": [[-45, 0, 0]]}
+    ],
     "head": [
       {"do": "Sensor housing", "say": "Milled from one block of aluminium. Everything else bolts to it.", "parts": ["Sensor housing"]},
       {"do": "Flood light windows, bonded from the front", "say": "Two sapphire windows.", "parts": ["Flood light window*"], "out": [[0, 10, 0]]},
       {"do": "Flood light boards, from below", "say": "Infrared LEDs on aluminium boards, bonded to the housing.", "parts": ["Flood light board*", "Infrared LED*:low"], "out": [[0, -3, 0], [0, 0, -25]]},
       {"do": "Spot light, from the front", "say": "The third LED behind a lens, for reading signs far away.", "parts": ["Spot *", "Infrared LED*:high"], "out": [[0, 20, 0]]},
-      {"do": "Mount shoe", "say": "The dovetail for a Wilcox G24 helmet mount, on four screws.", "parts": ["Dovetail*"], "out": [[0, 0, 20]], "screws": [["Shoe screw*", "up", 1.75]]},
       {"do": "Thermal core, from behind", "say": "The FLIR Boson+ 640. Its lens seals on an O-ring; its flex plugs on behind it.", "parts": ["Thermal core*", "Thermal lens*", "Core connector*"], "soft": ["O-ring 20*", "DF40C-80DS receptacle", "Board C, thermal flex"], "out": [[0, -60, 0]]},
       {"do": "Left camera module, from behind", "say": "Four countersunk screws from the front. The flex goes down to the main board.", "parts": ["left camera"], "soft": ["Camera flex:left"], "out": [[0, -60, 0]], "screws": [["Screw M2 x 5, countersunk:left", "ahead", 1.75]]},
       {"do": "Right camera module, from behind", "say": "The same part again.", "parts": ["right camera"], "soft": ["Camera flex:right"], "out": [[0, -60, 0]], "screws": [["Screw M2 x 5, countersunk:right", "ahead", 1.75]]},
@@ -28,14 +34,14 @@
       {"do": "Board F, from the side, on the flat cable", "say": "Three buttons and the drivers of the infrared lights.", "parts": ["Board F, *", "Board A connector*", "Light connector*", "Light driver", "Driver inductor", "Tactile switch"], "soft": ["Thermal pad, 2.4*", "Light wires*"], "out": [[20, 0, 0]]},
       {"do": "Button cover", "say": "Silicone caps seal the three buttons.", "parts": ["Button cover"], "soft": ["Button cap"], "out": [[20, 0, 0]], "screws": [["Screw M1.6 x 6, pan head", "left", 1.5]]},
       {"do": "Rear cover", "say": "Closes the camera bays and presses the thermal core forward through two pads.", "parts": ["Rear cover"], "soft": ["Thermal pad, 0.5*"], "out": [[0, -30, 0]], "screws": [["Screw M1.6 x 4, countersunk", "back", 1.5]]},
-      {"do": "Left pod, from below, at 64 mm", "say": "Its lug goes between the housing's own.", "parts": ["left pod"], "out": [[0, 0, -40]]},
-      {"do": "Right pod, from below, at 64 mm", "say": "The same part again.", "parts": ["right pod"], "out": [[0, 0, -40]]},
-      {"do": "Left eye-spacing pins, from the side", "say": "Two ground pins carry each pod. It slides on them from 58 to 72 mm eye spacing.", "parts": ["Eye-spacing pin*:left"], "out": [[45, 0, 0]]},
-      {"do": "Right eye-spacing pins, from the side", "say": "Two more for the other pod.", "parts": ["Eye-spacing pin*:right"], "out": [[-45, 0, 0]]},
-      {"do": "Bottom cover, after plugging flexes and pod cables", "say": "Last come the plugs: three flexes and the two cables to the screens. Then the cover closes the bay.", "parts": ["Bottom cover"], "soft": ["Pod cable, *", "Pod cable grommet*", "Pod plug", "USB plug, head unit"], "out": [[0, 0, -20]], "screws": [["Screw M1.6 x 6, countersunk", "down", 1.5], ["Screw M2 x 8, pan head", "down", 1.75]]},
+      {"do": "Pods on their carrier, from below", "say": "Four screws hold the carrier under the housing. Both pods come off with it, and the two dowel pins put it back in the same place.", "parts": ["carrier", "left pod", "right pod"], "soft": ["Pod cable, *", "Pod cable grommet*", "Pod plug"], "out": [[0, 0, -40]], "screws": [["Screw M2.5 x 8, countersunk", "down", 1.75]]},
+      {"do": "Bottom cover, after plugging flexes and pod cables", "say": "Last come the plugs: three flexes and the two cables to the screens. Then the cover closes the bay.", "parts": ["Bottom cover"], "soft": ["USB plug, head unit"], "out": [[0, 0, -20]], "screws": [["Screw M1.6 x 6, countersunk", "down", 1.5], ["Screw M2 x 8, pan head", "down", 1.75]]},
+      {"do": "Mount bridge, from above", "say": "It carries the shoe forward and up, to where a helmet mount can reach it. Another helmet or mount needs only another bridge.", "parts": ["Mount bridge"], "out": [[0, 0, 20]], "screws": [["Screw M2.5 x 6, pan head", "up", 1.75]]},
+      {"do": "Mount shoe", "say": "The dovetail that slides into a Wilcox G24, on four screws.", "parts": ["Dovetail*"], "out": [[0, 0, 20]], "screws": [["Shoe screw*", "up", 1.75]]},
       {"do": "Later: bottom cover off, pods in place", "later": true, "parts": ["Bottom cover"], "out": [[0, 0, -20]]},
       {"do": "Later: rear cover off, pods in place", "later": true, "parts": ["Rear cover"], "out": [[0, -2.1, 0], [0, 0, 6.6], [0, -40, 0]]},
-      {"do": "Later: button cover off", "later": true, "parts": ["Button cover"], "out": [[20, 0, 0]]}
+      {"do": "Later: button cover off", "later": true, "parts": ["Button cover"], "out": [[20, 0, 0]]},
+      {"do": "Later: both pods off with their carrier", "later": true, "parts": ["carrier", "left pod", "right pod"], "out": [[0, 0, -40]], "screws": [["Screw M2.5 x 8, countersunk", "down", 1.75]]}
     ],
     "pack": [
       {"do": "Tray", "say": "Printed nylon, open to the front.", "parts": ["Battery tray"]},

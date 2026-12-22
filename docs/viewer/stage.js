@@ -76,17 +76,22 @@ const FULL = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(posit
 const AO_FRAGMENT = `
 uniform sampler2D tG; uniform vec2 uSize; uniform float uPixel; uniform float uRadius; varying vec2 vUv;
 void main() {
-  vec4 g = texture2D(tG, vUv);
+  vec2 here = floor(vUv * uSize - 0.25) + 0.5;                      // whole pixels throughout, or rounding leaves bands on large smooth faces
+  vec4 g = texture2D(tG, here / uSize);
   if (g.w < 0.5) { gl_FragColor = vec4(1.0); return; }
-  float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+  // 16 directions in a square of 4 x 4 pixels; the last pass takes the middle of such a square, so no pattern is left on large smooth faces
+  ivec2 q = ivec2(gl_FragCoord.xy) & 3;
+  int k4 = (q.x ^ q.y) & 1, k2 = ((q.x >> 1) ^ (q.y >> 1)) & 1;
+  float turn = float(k4 * 8 + (q.y & 1) * 4 + k2 * 2 + (q.y >> 1)) / 16.0 * 6.2831853;
   float reach = clamp(uRadius / uPixel, 3.0, 90.0), sum = 0.0;
   for (int i = 0; i < 16; i++) {
     float k = (float(i) + 0.5) / 16.0, a = turn + float(i) * 2.399963;
-    vec4 s = texture2D(tG, vUv + vec2(cos(a), sin(a)) * reach * sqrt(k) / uSize);
-    if (s.w < 0.5) continue;
-    float up = g.z - s.z, side = reach * sqrt(k) * uPixel;
-    // the plane the point lies in would already rise by this much
-    up -= dot(g.xy, vec2(cos(a), sin(a))) * -side / max(0.25, sqrt(max(0.0, 1.0 - dot(g.xy, g.xy))));
+    vec2 d = floor(vec2(cos(a), sin(a)) * reach * sqrt(k) + 0.5);
+    vec4 s = texture2D(tG, (here + d) / uSize);
+    if (s.w < 0.5 || d == vec2(0.0)) continue;
+    float side = length(d) * uPixel;
+    // nearer than this point by so much, less what the plane it lies in rises by itself
+    float up = g.z - s.z + dot(g.xy, d) * uPixel / max(0.15, sqrt(max(0.0, 1.0 - dot(g.xy, g.xy))));
     sum += clamp(up / side * 1.12 - 0.12, 0.0, 1.0) * smoothstep(3.0 * uRadius, uRadius, up);
   }
   gl_FragColor = vec4(1.0 - sum / 16.0);
@@ -116,9 +121,10 @@ void main() {
   vec3 c = texture2D(tColour, vUv).rgb;
   vec4 g = texture2D(tG, vUv);
   if (uAo > 0.0 && g.w > 0.5) {
-    float ao = 0.0, w = 0.0;
-    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { ao += texture2D(tAo, vUv + vec2(float(i), float(j)) * 1.5 * uStep / uSize).r; w += 1.0; }
-    c *= mix(1.0, pow(ao / w, 1.6), uAo);
+    float ao = 0.0;
+    vec2 one = 1.0 / vec2(textureSize(tAo, 0));
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) ao += texture2D(tAo, vUv + (vec2(float(i), float(j)) - 1.5) * one).r;
+    c *= mix(1.0, pow(ao / 16.0, 1.6), uAo);
   }
   vec3 l = line(tG, g);
   vec4 m = mark(l.y);

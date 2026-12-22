@@ -24,7 +24,7 @@ KICAD = " from KiCad"                               # tabs that fit.py makes
 TOP = "Goggle"
 STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
-PACK_AT = (0, 210, 40)                              # the pack, turned round: x, behind the eyes, above them in mm. About the back of a helmet
+PACK_AT = (0, 213, 40)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
 SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-117", "FN-119", "FN-120", "FN-124", "FN-133", "FN-134", "FN-135"}     # silicone, pads, optics: no wall check
@@ -66,7 +66,7 @@ def push(*only):
     if cur.get("contents") != src:
         call("POST", fs, {"contents": src, "serializationVersion": cur["serializationVersion"], "sourceMicroversion": cur["sourceMicroversion"]})
     specs = {s["featureType"]: s["namespace"] for s in call("GET", fs + "/featurespecs").get("featureSpecs", [])}
-    if len(specs) != len(STUDIOS) + 1:              # and the one for boards from KiCad
+    if len(specs) != len(STUDIOS) + 2:              # and those for boards from KiCad and for the helmet
         sys.exit("the feature studio does not compile")
     layout.set_variables(call)
     bad = 0

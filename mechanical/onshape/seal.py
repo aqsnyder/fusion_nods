@@ -18,8 +18,9 @@ import layout
 import model
 
 CELL = 0.2
+REAR = layout.evaluate()["rear"]
 # where the electronics are, in the unit's own frame: x, f (ahead of the eyes; from the helmet for the pack), z, each from and to
-INSIDE = {"head": ((-40, 40), (60, 78), (12, 14)), "pod": ((-14, 14), (43, 48), (-14, 12)), "pack": ((-15, 15), (11, 17), (-24, -14))}
+INSIDE = {"head": ((-40, 40), (REAR + 20, REAR + 38), (12, 14)), "pod": ((-14, 14), (43, 48), (-14, 12)), "pack": ((-15, 15), (11, 17), (-24, -14))}
 
 
 def parts(key):
