@@ -9,7 +9,7 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | 8.4 V boost: U1 SYS-GND, output cap C6 (100n 0402) | 1.1 | 3 | 6 | 1.1 | ok |
 | 8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 1206) | 1.3 | 5 | 7 | 2.4 | ok |
 
-No loop has moved since the record of 2026-12-22 12:20 UTC (the board file has changed since).
+No loop has moved since the record of 2026-12-22 12:24 UTC (the board file has changed since).
 
 ## 8.4 V boost: U1 SYS-GND, output cap C6 (100n 0402)
 
@@ -54,11 +54,11 @@ No loop has moved since the record of 2026-12-22 12:20 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `battery-board.kicad_pcb` |
-| Board checksum (SHA-256) | `093dee40df1d169bb7629c8b6ac7c8ca037e3c1ca09c658bb5b496f159f2927d` |
-| Board commit | `2ee504b844142a4cb8fca091a4965010c0eb8206` |
+| Board checksum (SHA-256) | `1c5755d396be811aa4c4e9f60f75496cde7f1338732e93c05d10325dc8049b98` |
+| Board commit | `19f83550df6ad57292b6fa42f70ee22988f8d5a3`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `battery-board.physics.toml` (SHA-256 `64e9bd8bdf25c41a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics all battery-board.kicad_pcb` |
-| Run at | 2026-12-22 12:24:16 UTC |
+| Run at | 2026-12-22 12:41:47 UTC |

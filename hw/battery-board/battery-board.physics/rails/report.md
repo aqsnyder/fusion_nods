@@ -19,7 +19,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 |---|---|---|---|---|---|---|---|
 | Pack current: R24 | R24, 3 mΩ | 2.24 | 6.72 | 0.005 | +0.1 | 3.002 | ok |
 
-No rail has moved since the record of 2026-12-22 12:20 UTC (the board file has changed since).
+No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has changed since).
 
 ## CELL +: wire to fuse
 
@@ -278,11 +278,11 @@ The amplifier sees the drop of R24 plus the drop in whatever power copper lies b
 |  |  |
 |---|---|
 | Board file | `battery-board.kicad_pcb` |
-| Board checksum (SHA-256) | `093dee40df1d169bb7629c8b6ac7c8ca037e3c1ca09c658bb5b496f159f2927d` |
-| Board commit | `2ee504b844142a4cb8fca091a4965010c0eb8206` |
+| Board checksum (SHA-256) | `1c5755d396be811aa4c4e9f60f75496cde7f1338732e93c05d10325dc8049b98` |
+| Board commit | `19f83550df6ad57292b6fa42f70ee22988f8d5a3`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `battery-board.physics.toml` (SHA-256 `64e9bd8bdf25c41a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics all battery-board.kicad_pcb` |
-| Run at | 2026-12-22 12:24:16 UTC |
+| Run at | 2026-12-22 12:41:47 UTC |
