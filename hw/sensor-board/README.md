@@ -115,6 +115,7 @@ the solder mask there. The real temperature is still to be measured (Q-52). A ho
 - [ ] Land pattern and pin 1 against Sony's package drawing (Q-50).
 - [ ] The fab's six-layer stack-up, and the two pair widths from it (Q-53).
 - [ ] Prices and stock. None were checked, and nothing was ordered. Where to buy the bare sensor is open (Q-54).
-- [ ] TI's own CAD files for U2, U3 and U4, through `kicad-part-importer`: their footprints were made from KiCad's library and our scripts.
+- [ ] U3 and U4 against TI's own CAD file. U2 was compared on 2026-12-22 and matches in pads and pins. TI's files may not be
+  published, so the footprints here stay our own drawings; the results of all boards go into `hw/lib/CHECKED.md`.
 - [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights.
 - [ ] Finish and colours in `fab-rules.toml` (ENIG, matte black mask) are proposals.
