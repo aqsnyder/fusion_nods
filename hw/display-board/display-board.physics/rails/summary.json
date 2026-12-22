@@ -1,0 +1,632 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:35:30Z",
+ "board": {
+  "file": "display-board.kicad_pcb",
+  "sha256": "97b46fd65bb67ad403a9b2a1f2eab5c2baa110c70f9be655336a89d06b35d651",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "1a6923816ddebfd0a1234f4301530e0784a1bc9d",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "display-board.physics.toml",
+  "sha256": "ae4a002b1c99b960095675e26b6ddb68f79894c7ef32f95f20120c283f05c44c"
+ },
+ "command": "kicad-physics all display-board.kicad_pcb",
+ "check": "rails",
+ "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
+ "status": "ok",
+ "rails": [
+  {
+   "name": "+5V: J1 to the three converters",
+   "max_drop_mV": 20.0,
+   "net": "+5V",
+   "current_A": 0.56,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J1:3",
+    "J1:4"
+   ],
+   "drop_mV": 1.993,
+   "loss_mW": 0.92,
+   "nodes": 4750,
+   "loads": [
+    {
+     "pads": "L2:1",
+     "A": 0.29,
+     "drop_mV": 1.535
+    },
+    {
+     "pads": "U7:1",
+     "A": 0.18,
+     "drop_mV": 1.993
+    },
+    {
+     "pads": "U2:3",
+     "A": 0.09,
+     "drop_mV": 1.318
+    }
+   ],
+   "peak_A_mm2": 37.3,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 145.25,
+    "y": 110.25
+   },
+   "via_max_A": 0.251,
+   "via_at": {
+    "x": 145.095,
+    "y": 112.265
+   },
+   "vias_carrying": 15,
+   "vias": [
+    {
+     "x": 145.095,
+     "y": 112.265,
+     "hole_mm": 0.2,
+     "A": 0.251
+    },
+    {
+     "x": 146.9,
+     "y": 111.75,
+     "hole_mm": 0.2,
+     "A": 0.17
+    },
+    {
+     "x": 147.6,
+     "y": 111.75,
+     "hole_mm": 0.2,
+     "A": 0.14
+    },
+    {
+     "x": 153.756,
+     "y": 107.767,
+     "hole_mm": 0.2,
+     "A": 0.085
+    },
+    {
+     "x": 152.93,
+     "y": 92.165,
+     "hole_mm": 0.2,
+     "A": 0.083
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J1:3",
+      "A": 0.4293
+     },
+     {
+      "pad": "J1:4",
+      "A": 0.1307
+     }
+    ],
+    "to": [
+     {
+      "pad": "L2:1",
+      "A": 0.29
+     },
+     {
+      "pad": "U7:1",
+      "A": 0.18
+     },
+     {
+      "pad": "U2:3",
+      "A": 0.09
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 2.034,
+    "moved_pct": 2.0
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail1_5V__J1_to_the_three_converters.png"
+  },
+  {
+   "name": "VPOS: U3 to the 5.9 V regulator",
+   "max_drop_mV": 50.0,
+   "net": "VPOS",
+   "current_A": 0.18,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "U3:5"
+   ],
+   "drop_mV": 12.457,
+   "loss_mW": 2.24,
+   "nodes": 518,
+   "R_mOhm": 69.2067,
+   "loads": [
+    {
+     "pads": "U4:6",
+     "A": 0.18,
+     "drop_mV": 12.457
+    }
+   ],
+   "peak_A_mm2": 18.7,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 150.75,
+    "y": 107.75
+   },
+   "via_max_A": 0.18,
+   "via_at": {
+    "x": 133.8,
+    "y": 91.6
+   },
+   "vias_carrying": 6,
+   "vias": [
+    {
+     "x": 133.8,
+     "y": 91.6,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
+    {
+     "x": 150.25,
+     "y": 104.45,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
+    {
+     "x": 150.55,
+     "y": 108.4,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
+    {
+     "x": 152.85,
+     "y": 108.65,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
+    {
+     "x": 149.05,
+     "y": 95.45,
+     "hole_mm": 0.2,
+     "A": 0.18
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U3:5",
+      "A": 0.18
+     }
+    ],
+    "to": [
+     {
+      "pad": "U4:6",
+      "A": 0.18
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 12.714,
+    "moved_pct": 2.1
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail2_VPOS__U3_to_the_5_9_V_regulator.png"
+  },
+  {
+   "name": "AVDD: U4 to the screen connector",
+   "max_drop_mV": 30.0,
+   "net": "AVDD",
+   "current_A": 0.18,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "U4:1"
+   ],
+   "drop_mV": 10.145,
+   "loss_mW": 1.47,
+   "nodes": 595,
+   "loads": [
+    {
+     "pads": "J2:6",
+     "A": 0.036,
+     "drop_mV": 10.13
+    },
+    {
+     "pads": "J2:7",
+     "A": 0.036,
+     "drop_mV": 9.785
+    },
+    {
+     "pads": "J2:8",
+     "A": 0.036,
+     "drop_mV": 10.145
+    },
+    {
+     "pads": "J2:71",
+     "A": 0.036,
+     "drop_mV": 5.543
+    },
+    {
+     "pads": "J2:72",
+     "A": 0.036,
+     "drop_mV": 5.353
+    }
+   ],
+   "peak_A_mm2": 32.7,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 124.75,
+    "y": 93.25
+   },
+   "via_max_A": 0.18,
+   "via_at": {
+    "x": 124.8,
+    "y": 95.65
+   },
+   "vias_carrying": 8,
+   "vias": [
+    {
+     "x": 124.8,
+     "y": 95.65,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
+    {
+     "x": 127.15,
+     "y": 96.0,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
+    {
+     "x": 143.6,
+     "y": 92.95,
+     "hole_mm": 0.2,
+     "A": 0.108
+    },
+    {
+     "x": 146.75,
+     "y": 96.85,
+     "hole_mm": 0.2,
+     "A": 0.108
+    },
+    {
+     "x": 133.25,
+     "y": 94.15,
+     "hole_mm": 0.2,
+     "A": 0.108
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U4:1",
+      "A": 0.18
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:6",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:7",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:8",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:71",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:72",
+      "A": 0.036
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 10.406,
+    "moved_pct": 2.6
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail3_AVDD__U4_to_the_screen_connector.png"
+  },
+  {
+   "name": "AVEE: U7 to the screen connector",
+   "max_drop_mV": 40.0,
+   "net": "AVEE",
+   "current_A": 0.18,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "U7:4"
+   ],
+   "drop_mV": 4.934,
+   "loss_mW": 0.53,
+   "nodes": 564,
+   "loads": [
+    {
+     "pads": "J2:2",
+     "A": 0.036,
+     "drop_mV": 2.057
+    },
+    {
+     "pads": "J2:3",
+     "A": 0.036,
+     "drop_mV": 1.041
+    },
+    {
+     "pads": "J2:4",
+     "A": 0.036,
+     "drop_mV": 2.077
+    },
+    {
+     "pads": "J2:79",
+     "A": 0.036,
+     "drop_mV": 4.699
+    },
+    {
+     "pads": "J2:80",
+     "A": 0.036,
+     "drop_mV": 4.934
+    }
+   ],
+   "peak_A_mm2": 17.7,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 150.75,
+    "y": 96.25
+   },
+   "via_max_A": 0.072,
+   "via_at": {
+    "x": 145.35,
+    "y": 93.25
+   },
+   "vias_carrying": 4,
+   "vias": [
+    {
+     "x": 145.35,
+     "y": 93.25,
+     "hole_mm": 0.2,
+     "A": 0.072
+    },
+    {
+     "x": 147.95,
+     "y": 93.55,
+     "hole_mm": 0.2,
+     "A": 0.072
+    },
+    {
+     "x": 152.3,
+     "y": 99.65,
+     "hole_mm": 0.2,
+     "A": 0.072
+    },
+    {
+     "x": 151.2,
+     "y": 100.75,
+     "hole_mm": 0.2,
+     "A": 0.072
+    },
+    {
+     "x": 155.5,
+     "y": 95.55,
+     "hole_mm": 0.2,
+     "A": 0.0
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U7:4",
+      "A": 0.18
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:2",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:3",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:4",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:79",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:80",
+      "A": 0.036
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 4.924,
+    "moved_pct": -0.2
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail4_AVEE__U7_to_the_screen_connector.png"
+  },
+  {
+   "name": "+1V8: L1 to the screen connector",
+   "max_drop_mV": 30.0,
+   "net": "+1V8",
+   "current_A": 0.2,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "L1:2"
+   ],
+   "drop_mV": 25.672,
+   "loss_mW": 4.76,
+   "nodes": 1291,
+   "loads": [
+    {
+     "pads": "J2:26",
+     "A": 0.05,
+     "drop_mV": 25.672
+    },
+    {
+     "pads": "J2:27",
+     "A": 0.05,
+     "drop_mV": 25.419
+    },
+    {
+     "pads": "J2:64",
+     "A": 0.05,
+     "drop_mV": 21.894
+    },
+    {
+     "pads": "J2:65",
+     "A": 0.05,
+     "drop_mV": 22.145
+    }
+   ],
+   "peak_A_mm2": 38.3,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 125.75,
+    "y": 107.25
+   },
+   "via_max_A": 0.2,
+   "via_at": {
+    "x": 152.0,
+    "y": 114.05
+   },
+   "vias_carrying": 15,
+   "vias": [
+    {
+     "x": 152.0,
+     "y": 114.05,
+     "hole_mm": 0.2,
+     "A": 0.2
+    },
+    {
+     "x": 143.6,
+     "y": 114.25,
+     "hole_mm": 0.2,
+     "A": 0.2
+    },
+    {
+     "x": 134.15,
+     "y": 113.3,
+     "hole_mm": 0.2,
+     "A": 0.2
+    },
+    {
+     "x": 137.95,
+     "y": 113.3,
+     "hole_mm": 0.2,
+     "A": 0.2
+    },
+    {
+     "x": 128.85,
+     "y": 113.55,
+     "hole_mm": 0.2,
+     "A": 0.2
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "L1:2",
+      "A": 0.2
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:26",
+      "A": 0.05
+     },
+     {
+      "pad": "J2:27",
+      "A": 0.05
+     },
+     {
+      "pad": "J2:64",
+      "A": 0.05
+     },
+     {
+      "pad": "J2:65",
+      "A": 0.05
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 25.934,
+    "moved_pct": 1.0
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail5_1V8__L1_to_the_screen_connector.png"
+  }
+ ],
+ "rails_since": {
+  "record": "2026-12-22T12:32:44Z",
+  "board_changed": true,
+  "rails": [
+   {
+    "name": "+5V: J1 to the three converters",
+    "change": "same",
+    "was_drop_mV": 1.993,
+    "was_status": "ok"
+   },
+   {
+    "name": "VPOS: U3 to the 5.9 V regulator",
+    "change": "same",
+    "was_drop_mV": 12.457,
+    "was_status": "ok"
+   },
+   {
+    "name": "AVDD: U4 to the screen connector",
+    "change": "same",
+    "was_drop_mV": 10.145,
+    "was_status": "ok"
+   },
+   {
+    "name": "AVEE: U7 to the screen connector",
+    "change": "same",
+    "was_drop_mV": 4.934,
+    "was_status": "ok"
+   },
+   {
+    "name": "+1V8: L1 to the screen connector",
+    "change": "same",
+    "was_drop_mV": 25.672,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
+}

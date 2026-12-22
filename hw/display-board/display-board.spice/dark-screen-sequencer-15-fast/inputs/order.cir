@@ -1,0 +1,135 @@
+* Dark screen, sequencer 15 % fast: 50 parts from display-board.kicad_sch
+
+.param td=25.5
+.param r18=180
+.param rpos=1180
+.param rneg=900
+.param vldo=0.8
+
+* parts
+CC1 n_5V 0 2.2e-05
+CC2 n_5V 0 1e-07
+CC3 n_Net_C3_Pad1 0 1e-06
+CC4 n_1V8 0 1e-07
+CC5 n_1V8 0 1e-07
+CC10 n_5V 0 1e-05
+CC11 n_1V8 0 1e-05
+CC12 n_1V8 0 1e-05
+CC13 n_VPOS 0 1e-06
+CC14 n_AVDD 0 1e-05
+CC20 n_5V 0 1e-05
+CC21 n_VPOS 0 1e-05
+CC22 n_5V 0 1e-05
+CC23 n_Supplies_CFLY_P n_Supplies_CFLY_N 1e-06
+CC24 n_Supplies_CPOUT 0 1e-05
+CC25 n_AVEE 0 1e-05
+CC40 n_1V8 0 2.2e-06
+CC41 n_1V8 0 2.2e-06
+CC42 n_AVDD 0 1e-06
+CC43 n_AVDD 0 1e-06
+CC44 n_AVEE 0 1e-06
+CC45 n_AVEE 0 1e-06
+XJ2 n_1V8 n_AVDD n_AVEE SCREENLOAD
+LL1 n_Supplies_SW_1V8 n_1V8 1e-06
+LL2 n_5V n_Supplies_SW_POS 4.7e-06
+RR1 n_POD_EN 0 47000
+RR2 n_5V n_EN_VDDI 100000
+RR3 n_5V n_EN_AVDD 100000
+RR4 n_5V n_EN_AVEE 100000
+RR5 n_EN_AVEE n_Net_C3_Pad1 100000
+RR6 n_POD_RESET 0 100000
+RR7 n_SCR_RESET 0 100000
+RR8 n_1V8 n_SCR_SCL 4700
+RR9 n_1V8 n_SCR_SDA 4700
+RR10 n_1V8 n_Net_U2_FB 200000
+RR11 n_Net_U2_FB 0 100000
+RR20 n_AVDD n_Net_U4_FB 68100
+RR21 n_Net_U4_FB 0 10700
+RR22 n_VPOS n_Supplies_FB_POS 73200
+RR23 n_Supplies_FB_POS 0 10000
+RR24 n_AVEE n_Supplies_FB_NEG 324000
+RR25 n_Supplies_FB_NEG 0 121000
+RR26 n_AVEE 0 2200
+XU1 n_5V 0 n_POD_EN n_EN_AVEE n_EN_AVDD n_EN_VDDI SEQ3880
+XU2 0 n_Supplies_SW_1V8 n_5V n_EN_VDDI n_Net_U2_FB BUCKAVG
+XU3 n_Supplies_SW_POS 0 n_Supplies_FB_POS n_EN_AVDD n_VPOS n_5V BOOSTAVG
+XU4 n_AVDD n_Net_U4_FB 0 n_EN_AVDD n_VPOS LDOPOS
+XU5 n_POD_EN 0 n_POD_RESET n_SCR_RESET n_1V8 n_Cable_and_sequencing_RAILS_UP AND3
+XU6 n_Net_C3_Pad1 0 n_Cable_and_sequencing_RAILS_UP n_1V8 SCHMITT
+XU7 n_5V 0 n_Supplies_CPOUT n_AVEE n_Supplies_FB_NEG n_EN_AVEE n_Supplies_CFLY_N n_Supplies_CFLY_P INVREG
+
+* sources
+V_n_5V n_5V 0 DC 5.5
+V_n_POD_EN n_POD_EN 0 PULSE(0 1.8 10m 10u 10u 240m 2)
+V_n_POD_RESET n_POD_RESET 0 DC 1.8
+
+* models
+.subckt SCREENLOAD v18 avdd avee
+R1 v18 0 {r18}
+R2 avdd 0 {rpos}
+R3 avee 0 {rneg}
+.ends
+.subckt SEQ3880 vcc gnd en f3 f2 f1
+* tu and td count milliseconds since the enable went high or low
+Bu 0 tu I = V(en,gnd) > 1.25 ? 1m : -V(tu)*10
+Cu tu 0 1u ic=0
+Bd 0 td I = V(en,gnd) > 1.25 ? -V(td)*10 : 1m
+Cd td 0 1u ic=1000
+Ru tu 0 1e9
+Rd td 0 1e9
+B1 f1 gnd I = V(f1,gnd) * (((V(en,gnd) > 1.25 && V(tu) > {td}) || (V(en,gnd) <= 1.25 && V(td) < 3*{td})) ? 1e-9 : 1e-2)
+B2 f2 gnd I = V(f2,gnd) * (((V(en,gnd) > 1.25 && V(tu) > 2*{td}) || (V(en,gnd) <= 1.25 && V(td) < 2*{td})) ? 1e-9 : 1e-2)
+B3 f3 gnd I = V(f3,gnd) * (((V(en,gnd) > 1.25 && V(tu) > 3*{td}) || (V(en,gnd) <= 1.25 && V(td) < {td})) ? 1e-9 : 1e-2)
+Rv vcc gnd 200k
+.ends
+.subckt BUCKAVG gnd sw vin en fb
+Bs 0 ss I = V(en,gnd) > 1.0 ? (V(ss) < 0.6 ? 0.6m : 0) : -V(ss)*1
+Cs ss 0 1u ic=0
+Rs ss 0 1e9
+Vs s sw 0
+Bo gnd s I = (V(en,gnd) > 1.0 && V(vin,gnd) > 2.2) ? max(0, min(1, 40*(min(V(ss),0.6)-V(fb,gnd)))) : 0
+Bi vin gnd I = max(0, i(Vs)) * V(sw,gnd) / 0.88 / max(V(vin,gnd), 1)
+.ends
+.subckt BOOSTAVG sw gnd fb en vout vin
+Bs 0 ss I = V(en,gnd) > 1.2 ? (V(ss) < 0.795 ? 0.4m : 0) : -V(ss)*1
+Cs ss 0 1u ic=0
+Rs ss 0 1e9
+Rsw sw gnd 1e6
+Vs s vout 0
+Bo gnd s I = V(en,gnd) > 1.2 ? max(0, min(0.5, 20*(min(V(ss),0.795)-V(fb,gnd)))) : 0
+Bi vin gnd I = max(0, i(Vs)) * V(vout,gnd) / 0.86 / max(V(vin,gnd), 1)
+.ends
+.subckt LDOPOS out fb gnd en in
+Bo in out I = V(en,gnd) > 1.0 ? max(0, min(min(1, V(in,out)/1.0), 40*({vldo}-V(fb,gnd)))) : 0
+Rq in gnd 100k
+.ends
+.subckt AND3 a gnd b y vcc c
+B1 y1 0 V = (V(a,gnd) > V(vcc,gnd)/2 && V(b,gnd) > V(vcc,gnd)/2 && V(c,gnd) > V(vcc,gnd)/2 && V(vcc,gnd) > 0.8) ? V(vcc,gnd) : 0
+R1 y1 y 50
+C1 y gnd 10p
+.ends
+.subckt SCHMITT a gnd y vcc
+S1 vcc y a gnd SM
+R1 y gnd 10k
+.model SM SW(vt=0.8 vh=0.2 ron=50 roff=1e9)
+.ends
+.subckt INVREG vin gnd cpout vout fb en cn cp
+Rn cn gnd 1e6
+Rl cpout gnd 1e6
+Rp cp gnd 1e6
+Vs cpout s 0
+Bp s gnd I = V(en,gnd) > 1.2 ? max(0, min(0.5, (V(vin,gnd)+V(cpout,gnd))/1.7)) : 0
+Bo vout cpout I = V(en,gnd) > 1.2 ? max(0, min(min(0.5, V(vout,cpout)/0.8), 40*(1.22+V(fb,gnd)))) : 0
+Bi vin gnd I = max(0, i(Vs))
+.ends
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 0.0001 0.45
+wrdata order.tran v(n_1V8) v(n_AVDD) v(n_AVEE) v(n_SCR_RESET) v(n_VPOS)
+quit
+.endc
+.end

@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""mklib: write the parts board D needs that KiCad lacks into hw/lib.
+
+    python3 hw/display-board/gen/mklib.py            (needs KiCad 10's stock libraries)
+
+  fn_connectors  Screen_1.03in_81pin: the screen's symbol, by contact of J2. Its footprint is KiCad's own JAE FF0881SA1.
+  fn_connectors  IPEX_CABLINE-CA-II_20682-030E-02: the pod cable connector, from I-PEX's drawing 20682,
+                 revision 20. Boards A and D use the same one.
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import design as X  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'thermal-adapter', 'gen'))
+import mklib as M  # noqa: E402  (board C's library writer)
+
+LEFT = [('VDDI', 'power_in'), ('AVDD', 'power_in'), ('AVEE', 'power_in'), None,
+        ('ELVDD', 'passive'), ('VCOM', 'passive'), ('VDD', 'passive'), ('MVDD', 'passive'), ('OVDD', 'passive'),
+        ('OTP_VDD2', 'passive'), ('VGMP', 'passive'), ('VGSP', 'passive'), ('VREF1', 'passive'), ('VREF2', 'passive'),
+        ('VREF3', 'passive'), None, ('~{RESET}', 'input'), ('SCL', 'input'), ('SDA', 'bidirectional'), ('IM0', 'input'),
+        ('GPIO', 'output'), ('OCP_OUT', 'output'), ('MIPI_TEST', 'passive')]
+RIGHT = []
+for _i, _n in enumerate(X.LANES):
+    if _i and _i % 10 == 0:
+        RIGHT.append(None)
+    RIGHT.append((_n, 'input'))
+STRAPS = ['OTP_PWR', 'EN_EXT_VDD', 'EN_AOI', 'IF_SEL']
+GROUNDS = ['VSS', 'AVSS', 'OVSS', 'MVSS']
+
+
+def screen():
+    top = 11 * 2.54
+    u = [M.rect(-15.24, top + 2.54, 15.24, -top - 2.54)]
+    for i, p in enumerate(LEFT):
+        if p:
+            u += M.stack(p[1], -17.78, top - i * 2.54, 0, p[0], X.SCREEN[p[0]])
+    for i, p in enumerate(RIGHT):
+        if p:
+            u += M.stack(p[1], 17.78, top - i * 2.54, 180, p[0], X.SCREEN[p[0]])
+    for i, g in enumerate(GROUNDS + STRAPS):
+        u += M.stack('passive', -8.89 + 2.54 * i, -top - 5.08, 90, g, X.SCREEN[g])
+    return M.symbol('Screen_1.03in_81pin', 'J', 'Connector_FFC-FPC:JAE_FF0881SA1_2Rows-81Pins_P0.40mm_Horizontal',
+                    'https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi',
+                    '1.03 inch 2560 x 2560 micro-OLED, 81 way 0.2 mm tail, by its connector JAE FF0881SA1 (bottom contact, '
+                    '1.0 mm high, 0.3 A per contact)', 'micro-OLED display MIPI DSI', {1: u}, (-15.24, top + 3.81), (0, top + 3.81))
+
+
+def pod_connector():
+    """I-PEX's recommended pattern (drawing 20682 rev 20, sheet 5), turned so that the cable leaves upward (-y) and the
+    contacts' tails point down: y here is 2.65 less the drawing's distance from the contact pads' far edge. Pin 1 is on the
+    right. Contacts centred on y = 2.35."""
+    name = 'IPEX_CABLINE-CA-II_20682-030E-02'
+    f = M.Fp('fn_connectors', name,
+             'I-PEX CABLINE-CA II 20682-030E-02 receptacle, 30 contacts at 0.4 mm, 0.95 mm high with the plug. Land pattern from '
+             "I-PEX drawing 20682 rev 20 sheet 5; stencil 0.12 mm. The courtyard is the maker's area for no other part. 3D model: a "
+             'box round the connector with its plug, a stand-in', 'I-PEX CABLINE-CA II micro-coax 0.4mm')
+    f.header(-4.2, 5.3, 'https://www.i-pex.com/product/cabline-ca-ii')
+    pad = lambda n, x, y0, y1, w: f.pad(n, x, round(2.65 - (y0 + y1) / 2, 4), w, round(y1 - y0, 4), rr=0.1)   # noqa: E731
+    for i in range(30):
+        pad(i + 1, 5.8 - 0.4 * i, 0, 0.60, 0.20)
+    for x in (-6.0, -4.4, -2.8, -0.8, 0.8, 2.8, 4.4, 6.0):       # the shell, outside the tails
+        pad('MP', x, -0.83, -0.25, 0.45)
+    for x in (-4.8, -2.4, 0, 2.4, 4.8):                          # the shell, inside
+        pad('MP', x, 0.85, 1.40, 0.55)
+    for sx in (-1, 1):
+        pad('MP', sx * 6.70, 0, 0.70, 0.55)
+        pad('MP', sx * 8.445, 0.35, 1.65, 0.71)
+        pad('MP', sx * 8.445, 2.40, 4.25, 0.71)
+    x, y0, y1 = 9.48, -2.52, 3.68                                # with the plug and its lock bar
+    f.rect(-x, y0, x, y1, 'F.Fab')
+    f.line(6.2, y1, 5.8, y1 - 0.5, 'F.Fab')
+    f.line(5.8, y1 - 0.5, 5.4, y1, 'F.Fab')
+    f.rect(-9.8, -3.13, 9.8, 4.37, 'F.CrtYd')
+    for sx in (-1, 1):
+        f.line(sx * 9.5, y0, sx * 9.5, y1, 'F.SilkS')
+        f.line(sx * 9.5, y1, sx * 7.4, y1, 'F.SilkS')
+    f.circle(6.75, 3.7, 0.1, 'F.SilkS', w=0.2)                   # pin 1
+    f.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.8, thickness=0.12)
+    f.model(name + '_standin.step')
+    f.out[-1] = f.out[-1].replace('(xyz 0 0 0)', '(xyz 0 -0.58 0)', 1)          # the plug lies off the origin
+    f.save()
+    M.box_step(name + '_standin.step', 19.0, 6.2, 0.95)
+
+
+if __name__ == '__main__':
+    pod_connector()
+    M.box_step('JAE_FF0881SA1_standin.step', 3.3, 18.3, 1.0)      # KiCad has the footprints of these two without a model
+    M.box_step('SOT-523_standin.step', 0.8, 1.6, 0.85)
+    M.write_symbols('fn_connectors', [screen()])

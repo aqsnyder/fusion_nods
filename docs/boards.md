@@ -20,7 +20,7 @@ model component by component, [checked against every part around it](mechanical.
 | B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md). A bought module stands in on the bench |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
-| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out.** Its files are not in this repository while Q-36 is open |
+| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) |
 | E. Battery pack | `hw/battery-board/` | 1 | 2S protection with balancing, fuel gauge, USB-C charge, current-limited output | 56.0 x 15.2 mm, 1.2 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md) |
 | F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two 0.9 A constant-current LED drivers (flood and spot) | 25.6 x 23.1 mm, 1.0 mm, 4 layers | **Revision 0.1 drawn and routed, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 x 25.1 mm | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md) |
@@ -62,15 +62,19 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 
 | Pins on A | Signal | Notes |
 |---|---|---|
-| 1-3 | `VPOD`, 5 V | 4.75 to 5.25 V, 0.6 A at most. 0.3 A per contact |
+| 1 | `POD_EN` | 1.8 V, from A: high starts the screen's supplies on D in their order, low stops them (D-50). A keeps `VPOD` on for 0.5 s after it goes low |
+| 2, 3 | DSI port 1, D3 | P on the lower number of every pair |
 | 4 | Ground | |
-| 5, 6 | `SCL`, `SDA` | 1.8 V, pulled up on A. One bus per eye |
-| 7 | Screen reset | 1.8 V, from A |
-| 8 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
+| 5-8 | DSI port 1: D0, clock | |
 | 9 | Ground | |
-| 10-19 | DSI port 2: D3, D2, clock, D1, D0 | P on the lower number of each pair |
-| 20 | Ground | |
-| 21-30 | DSI port 1: D3, D2, clock, D1, D0 | P on the lower number of each pair |
+| 10-13 | DSI port 1: D1, D2 | |
+| 14-21 | DSI port 2: D3, D0, clock, D1 | |
+| 22 | Ground | |
+| 23, 24 | DSI port 2, D2 | |
+| 25 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
+| 26 | Screen reset | 1.8 V, from A |
+| 27, 28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, 0.3 A per contact, so the cable needs AWG 38 or thicker. The screen board works from 4.75 V |
+| 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
 the layouts, because [the FPGA's MIPI blocks can swap both](https://www.efinixinc.com/docs-html/intfti/topics/titanium-mipidphy-id-tx.html).

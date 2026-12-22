@@ -1,0 +1,3 @@
+# Written by the tools and rebuilt at any time: the same content is committed as report.md, summary.json and csv files.
+display-board.physics/**/report.html
+display-board.spice/**/report.html

@@ -35,7 +35,8 @@ At night the screen runs at a few cd/m2. False colour, brightness and overlay co
 One per eye, 33.4 x 27.8 mm, behind the screen. It holds the screen's connector, its two supplies and their sequencing, and the pod
 cable's connector ([pin list](boards.md#a-to-d-one-cable-per-eye)). The screen is bonded to a machined carrier, and its tail folds
 down behind the carrier onto board D. Revision 0.1 is drawn and laid out, and it [fits the model](mechanical.md#mcad-and-ecad-stay-in-step).
-Its KiCad files are not in this repository while Q-36 is open.
+What it does, its settings and its first power-up are in the [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md). The screen's pin list is in its schematic
+(D-55); the seller's datasheet itself is not copied here.
 
 ## Eyepiece: ray-trace results (2026-12-22)
 

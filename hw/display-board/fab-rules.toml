@@ -1,0 +1,22 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export, from the commit being exported.
+# No quantity is set: nothing is to be ordered yet.
+
+[spec]
+layers = 4
+thickness = "0.8 mm"
+min_track_space = "0.15 / 0.15 mm"
+finish = "ENIG"
+solder_mask = "Green, both sides"
+silkscreen = "White"
+min_hole = "0.2 mm finished"
+
+[bom]
+no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01ADRLR", "TLV61046ADBVR", "TLV76701DRVR", "LM27761DSGR", "ERA-2AEB6812X", "ERA-2AEB1072X"]
+
+[bom.notes]
+"ERA-2AEB6812X" = "0.1 %. Sets +5.9 V, which has 0.1 V of room either way."
+"ERA-2AEB1072X" = "0.1 %. Sets +5.9 V, which has 0.1 V of room either way."
+"LM3880MF-1AB/NOPB" = "The -1AB version sets the order and the 30 ms steps."
+
+[bom.dnp_why]
+TP = "Test point: bare pad"
