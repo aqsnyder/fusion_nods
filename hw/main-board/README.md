@@ -3,15 +3,20 @@
 The goggle's computer: takes two cameras and the thermal core, drives the two screens, and makes every supply in the head
 unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 
-**Revision 0.1 is a draft. Nothing has been ordered.** @STATE@
+**Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
 
 | | |
 |---|---|
 | Size | 92.4 x 24.0 mm with chamfered ends, 1.6 mm, 12 layers, from `mechanical/ecad/main-board_*` (Onshape v0.4). Parts up to 2.4 mm on top, 2.0 mm below, 1.0 mm in the strip where the screen cables cross |
 | Layers | S1 G2 S3 G4 S5 **P6 P7** S8 G9 S10 G11 S12: six for signals, each beside a ground plane, two for supplies |
-| Lines | 0.09 mm singles, about 53 ohm. 0.08 mm pairs with a 0.09 mm gap, about 97 ohm. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
+| Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
-@CHECKS@
+| Checks (2026-12-22) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
+| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
+| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 232 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1803 vias are listed as filled and capped. Not committed |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
@@ -86,9 +91,11 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
 - **Check the pod cable's wires**: +5.3 V has two contacts of 0.3 A, which needs AWG 38 or thicker (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
-- **Heat**: at full load on the bench the board needs a small fan. In the goggle the FPGA, U7 and U9 need soft pads to the housing:
-  0.7 mm on U1, 0.5 mm on U7 and U9. Without the last two U7 would reach *114 °C* (Q-60).
-- **The memory bus has not been simulated**, only its lengths checked (Q-58).
+- **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). Without them U7 would reach *114 °C* (Q-60). Nothing under those
+  faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
+- **The memory bus is off Efinix's guide in its line widths**: *56 to 67 ohm* where Efinix asks for 40, *95 ohm* pairs where it asks for
+  80. Its lengths are inside the limits. Simulate it before an order (Q-58).
 - Compare U2's footprint with the package drawing in ISSI's data sheet of the B version, and check the way round of every cable.
 
 ## Bring-up order

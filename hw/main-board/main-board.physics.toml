@@ -113,20 +113,23 @@ name = "Screen R port 2, pair 1"
 pair = ["DSI_R2_1_P", "DSI_R2_1_N"]
 ohm = 100
 
+# Efinix asks for 40 ohm singles and 80 ohm pairs on the memory bus, in lines of 5 mil. There was no room for them: these three
+# say only what the board has. Whether that is good enough is Q-58.
 [[line]]
-name = "Memory clock"
+name = "Memory clock (Efinix asks for 80 ohm, Q-58)"
 pair = ["DDR_CK_P", "DDR_CK_N"]
 ohm = 100
 
 [[line]]
-name = "Memory strobe 0 A"
+name = "Memory strobe 0 A (Efinix asks for 80 ohm, Q-58)"
 pair = ["DDR_DQS0_A_P", "DDR_DQS0_A_N"]
 ohm = 100
 
 [[line]]
-name = "Memory data"
+name = "Memory data (Efinix asks for 40 ohm, Q-58)"
 nets = ["DDR_DQ0_A", "DDR_DQ8_B", "DDR_CA0"]
-ohm = 53                    # what 0.09 mm, the thinnest line, comes to on this stack-up; 50 would be ideal (Q-58)
+ohm = 56                    # what 0.09 mm comes to on this stack-up, up to 67 where the supply layer below has a gap
+tolerance_pct = 20
 
 [[rail]]
 name = "0.95 V core to the FPGA"
@@ -223,20 +226,27 @@ max_C = 105
 # In the goggle the FPGA's top lies on a 0.7 mm pad against the housing. Its case takes three quarters of its heat that
 # way (guess); the rest goes through the balls into the board. The board's faces look at the housing's walls across 2 to 3 mm
 # of air: 0.027 W/(m K) over 2.6 mm is 10 W/(m2 K), and radiation adds about 5. ambient_C is the wall, 57 C in air of 30 C
-# with the lights off (docs/mechanical.md). This case leaves out the pads on U7 and U9, which the tool can't describe: it
-# is why they are needed (Q-60), so it has no limit.
+# with the lights off (docs/mechanical.md). This case leaves out the other pads: it shows why they are needed (Q-60), so it
+# has no limit.
 [[heat]]
 name = "In the goggle, pad on the FPGA only, walls at 57 C"
 watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 57
 h_W_m2K = 15
 
-# The same with 0.5 mm of soft pad (3 W/(m K)) on U7 and U9: 20 K/W for the pad and 25 K/W (guess) inside each module. By
-# hand from the case above and one with half the watts in U7, the two then pass 0.73 W to the housing, more than their own
-# 0.48 W. Here they only give nothing to the board, which is on the warm side.
+# The same with the pads the housing has for U2, U7, U9 and U11 too. The tool can't describe a pad. A pad and the part under it
+# come to about 40 K/W for a converter, so the pads take more than what these four give off: they only give nothing to the
+# board here, which is on the warm side.
 [[heat]]
-name = "In the goggle, pads on the FPGA, U7 and U9, walls at 57 C"
-watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U8" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+name = "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C"
+watts = { "U1" = 0.4, "U4" = 0.15, "U6" = 0.12, "U8" = 0.08, "U10" = 0.12, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 57
+h_W_m2K = 15
+max_C = 105
+
+[[heat]]
+name = "The same with both infrared lights at full power, walls at 68 C"
+watts = { "U1" = 0.4, "U4" = 0.15, "U6" = 0.12, "U8" = 0.08, "U10" = 0.12, "U12" = 0.10, "U13" = 0.10 }
+ambient_C = 68
 h_W_m2K = 15
 max_C = 105
