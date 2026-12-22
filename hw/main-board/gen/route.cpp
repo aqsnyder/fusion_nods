@@ -470,7 +470,7 @@ int main(int argc, char **argv) {
                 if (occ[m][c] > 1) { hits++; hist[u / C][c] += 0.8f; }
             }
             for (int c : n.via) if (occ[3 * L][c] > 1) { hits++; hist[L][c] += 0.6f; }
-            if (n.open) { opens++; todo[id] = ++n.fails < 4; stuck.push_back(n.name + "!"); window(n, 100); }
+            if (n.open) { fprintf(stderr, "no way for %s\n", n.name.c_str()); opens++; todo[id] = ++n.fails < 4; stuck.push_back(n.name + "!"); window(n, 100); }
             if (hits) { todo[id] = 1; bad++; if (bad < 30) stuck.push_back(n.name); }
         }
         if (bad + opens < 40) keep();

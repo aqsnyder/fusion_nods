@@ -47,12 +47,13 @@ for _i, _n in enumerate(_names):
 # ---------------------------------------------------------------- places: ref -> x, y, rotation, side
 PLACE = {
     'U1': P.FPGA + (270, 'F'), 'U2': P.DRAM + (180, 'F'),
-    'U3': (19.6, 4.65, 180, 'B'), 'U4': (-26.5, 2.6, 0, 'F'), 'U5': (-34.0, -6.3, 0, 'F'),
+    'U3': (13.4, 5.75, 180, 'B'), 'U4': (-26.5, 2.6, 0, 'F'), 'U5': (-34.0, -6.3, 0, 'F'),
     'J1': (34.0, 0.6, 0, 'F'), 'J2': (27.4, -9.33, 0, 'B'), 'J3': (-35.6, 3.8, 270, 'F'),
     'J4': P.POD_L + (0, 'B'), 'J5': P.POD_R + (0, 'B'),
     'J6': P.CAM_L + (90, 'B'), 'J7': P.CAM_R + (90, 'B'), 'J8': P.CORE + (90, 'B'),
     'H1': (-27.0, -7.8, 0, 'F'), 'H2': (-19.4, 9.6, 0, 'F'), 'H3': (-19.4, -9.6, 0, 'F'), 'H4': (19.4, 9.6, 0, 'F'),
     'H5': (19.4, -9.6, 0, 'F'), 'H6': (42.8, -1.4, 0, 'F'),
+    'C93': (-32.7, 3.6, 0, 'B'), 'C110': (8.7, 8.2, 90, 'B'), 'C112': (15.65, -6.4, 0, 'B'), 'C147': (18.85, -6.4, 0, 'B'), 'R32': (10.4, 3.3, 90, 'F'),
     'U13': (27.4, -1.2, 90, 'F'), 'U17': (12.6, 9.6, 0, 'F'), 'U22': (-11.6, 9.7, 0, 'F'),
 }
 # the converters: centre, turned half round or not
@@ -97,14 +98,14 @@ def order(left):
     for ref, owner, net in left:
         out.append((ref, {'1': (owner, net)}, 'FB'))
     out += [('U14', {'6': (5.0, 9.0)}, 'F'), ('U19', {'4': 'U17.3'}, 'FB'), ('C8', {}, 'FB'), ('C13', {'1': 'U19.5'}, 'FB'), ('C9', {}, 'FB'),
-            ('FB1', {}, 'F'), ('C10', {'1': (5.0, 9.0)}, 'FB'), ('U16', {'6': P.pod_pin(P.POD_R, 2)}, 'BF'), ('U15', {'6': P.pod_pin(P.POD_L, 2)}, 'BF'),
-            ('C12', {'1': P.pod_pin(P.POD_R, 2)}, 'B'), ('C11', {'1': P.pod_pin(P.POD_L, 2)}, 'B'), ('C15', {'1': 'J6.10'}, 'B'), ('C16', {'1': 'J7.10'}, 'B'),
+            ('FB1', {}, 'F'), ('C10', {'1': (5.0, 9.0)}, 'FB'), ('U16', {'6': P.pod_pin(P.POD_R, 27)}, 'BF'), ('U15', {'6': P.pod_pin(P.POD_L, 27)}, 'BF'),
+            ('C12', {'1': P.pod_pin(P.POD_R, 27)}, 'B'), ('C11', {'1': P.pod_pin(P.POD_L, 27)}, 'B'), ('C15', {'1': 'J6.10'}, 'B'), ('C16', {'1': 'J7.10'}, 'B'),
             ('U18', {'1': 'J2.A4'}, 'BF'), ('C14', {'1': 'J8.11'}, 'FB'), ('C1', {'1': 'U20.9'}, 'FB')]
     out += [(r, {}, 'FB') for r in ('R105', 'R106', 'R107', 'R108', 'R100', 'R101', 'R102', 'R103', 'R104', 'R118', 'R119', 'R4', 'R5',
                                     'R6', 'C2', 'C96', 'R120', 'D2', 'R1', 'R2', 'R8', 'R9', 'C7', 'R10', 'R11', 'R121', 'R122', 'R109',
                                     'R110', 'R111', 'R112', 'R113', 'R114', 'R115', 'R116', 'R117', 'R3', 'R7', 'R12', 'R13', 'R14', 'R15',
                                     'R16', 'R17', 'R18')]
-    for r, side, k in (('R123', 'L', 5), ('R124', 'L', 6), ('R125', 'R', 5), ('R126', 'R', 6)):
+    for r, side, k in (('R123', 'L', 30), ('R124', 'L', 29), ('R125', 'R', 30), ('R126', 'R', 29)):
         out.append((r, {'2': P.pod_pin(P.POD_L if side == 'L' else P.POD_R, k)}, 'FB'))
     for i, (x, y, s) in enumerate(((-44.5, 5.5, 'F'), (40.0, 10.5, 'F'), (31.0, -10.8, 'F'), (-44.5, 5.5, 'B'), (40.0, 10.5, 'B'), (-31.0, -10.8, 'B')), 1):
         out.append(('FID%d' % i, {'1': (x, y)}, s))
@@ -184,6 +185,18 @@ class Snug:
         if not out:                                    # a fiducial: its bare pad
             out = [(p.GetNumber(), [want['1']], 1.0) for p in list(fp.Pads())[:1]]
         return out
+
+    def stay(self, ref, at):
+        """Leave a part where it was, if that still works."""
+        if not at:
+            return False
+        fp = self.bd.fps[ref]
+        L.place(fp, *at)
+        bb = self.court(fp)
+        if any(hits(bb, o, GAP - 0.02) for o in self.boxes[at[3]]) or not self.inside(bb):
+            return False
+        self.add(fp)
+        return True
 
     def put(self, ref, want, sides, RING=14):
         fp = self.bd.fps[ref]
@@ -415,7 +428,7 @@ def fresh_board():
 
 
 
-def place_all():
+def place_all(keep=None):
     comps = L.read_netlist()
     libs = L.lib_table()
     fresh_board()
@@ -436,12 +449,12 @@ def place_all():
             L.place(bd.fps[ref], x, y, r, side)
     left = decouple(bd, comps)
     snug = Snug(bd)
-    late = {r for r, _, _ in left}
+    late = {r for r, _, _ in left} - set(PLACE)
     for ref, fp in bd.fps.items():
         if ref in PLACE or (ref in DECOUPLED and ref not in late):
             snug.add(fp)
     for ref, at in (('J4', P.POD_L), ('J5', P.POD_R)):           # the space kept for the pod plugs
-        snug.boxes['B'].append((at[0] - 9.75, at[1] - 3.4, at[0] + 9.75, at[1] + 3.4))
+        snug.boxes['B'].append((at[0] - 9.8, at[1] - 4.37, at[0] + 9.8, at[1] + 3.13))
     for at in (P.CAM_L, P.CAM_R, P.CORE):                      # the flex bends behind its connector
         snug.boxes['B'].append((at[0] - 6.5, at[1] + 2.0, at[0] + 6.5, 12.0))
     # the fast pairs leave their connectors to the front and need room to change layer
@@ -451,16 +464,19 @@ def place_all():
         if at != P.CORE:
             snug.boxes['F'].append((P.fh26_pin(at, hi)[0] - 0.3, at[1] - 3.3, P.fh26_pin(at, lo)[0] + 0.3, at[1] - 1.8))
     for at in (P.POD_L, P.POD_R):
-        snug.boxes['B'].append((P.pod_pin(at, 10)[0] - 0.3, at[1] - 2.7 - 1.9, P.pod_pin(at, 30)[0] + 0.3, at[1] - 2.7))
-        snug.boxes['F'].append((P.pod_pin(at, 10)[0] - 0.3, at[1] - 4.3, P.pod_pin(at, 30)[0] + 0.3, at[1] - 2.8))
-    for key, far in (('U3.9', 'F'), ('U4.49', 'B')):            # no way through a big ground pad for the vias of a part behind it
+        for s, near in (('B', 3.5), ('F', 4.2)):
+            snug.boxes[s].append((P.pod_pin(at, 24)[0] - 0.3, at[1] - 5.3, P.pod_pin(at, 2)[0] + 0.3, at[1] - near))
+    for key, far in (('U4.49', 'B'),):                              # no way through a big ground pad for the vias of a part behind it
         b = bd.pad_box(key)
         snug.boxes[far].append((b[0] + 0.2, b[1] + 0.2, b[2] - 0.2, b[3] - 0.2))
     # under the two BGAs only the parts that sit on a ball pair
     snug.boxes['B'] += [(-8.25, -10.85, 9.05, 6.45), (-18.95, -7.1, -9.65, 7.05)]
-    todo = order(left)
+    todo = [t for t in order(left) if t[0] not in PLACE]
     missing = set(bd.fps) - set(PLACE) - DECOUPLED - {t[0] for t in todo}
     assert not missing, 'nothing places ' + ' '.join(sorted(missing))
+    if keep:                                                    # after a small change: only what no longer fits looks again
+        todo = [t for t in todo if not snug.stay(t[0], keep.get(t[0]))]
+        print('looking for a place again:', ' '.join(t[0] for t in todo))
     for ref, want, sides in todo:
         snug.put(ref, want, sides)
     where = {}
@@ -482,7 +498,7 @@ def main():
     if len(sys.argv) < 2 or sys.argv[1] not in ('place', 'build', 'power', 'finish'):
         raise SystemExit(__doc__)
     if sys.argv[1] == 'place':
-        bd, comps = place_all()
+        bd, comps = place_all(json.load(open(PLACED)) if sys.argv[2:] == ['keep'] else None)
         pcbnew.SaveBoard(L.PCB, bd.b)
     else:
         import routing

@@ -56,7 +56,7 @@ FPGA has finished configuring, so that nothing drives the core's 1.8 V pins whil
 | J6, J7 | Cameras, left and right | Hirose FH26W-39S-0.3SHW(60) | [B to A](../../docs/boards.md#b-to-a-one-flex-per-camera) |
 | J8 | Thermal core | Hirose FH26W-39S-0.3SHW(60) | [Thermal core to A](../../docs/boards.md#thermal-core-to-a) |
 
-`POD_x_EN` (pin 9 to each screen) starts and stops the screen's supplies on board D: keep `VPOD` on for 0.5 s after it goes low. Keep
+`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D: keep `VPOD` on for 0.5 s after it goes low. Keep
 the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on.
 
 ### Microcontroller pins
@@ -76,7 +76,11 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
 
 ## Before it is ordered
 
-- **J4 and J5 stand on a guessed land pattern** and the board says PROVISIONAL beside them. I-PEX's drawing is needed (Q-55).
+- **The converters can't be bought today.** DigiKey had no TPSM82903SISR on 2026-12-22: 842 expected on 6 May 2027, 26 weeks lead time.
+  TI lists [TPSM82902](https://www.ti.com/product/TPSM82902) (2 A) and [TPSM82901](https://www.ti.com/product/TPSM82901) (1 A) as
+  pin-for-pin the same. The board needs 3 A parts only at U7 (core, *2.5 A*); at the others the 2 A part would do
+  if it is in stock. Aaron decides before anything changes.
+- **Check the pod cable's wires**: +5.3 V has two contacts of 0.3 A, which needs AWG 38 or thicker (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **The memory bus has not been simulated**, only its lengths checked (Q-58).
@@ -110,5 +114,20 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | X1 | ECS-2520MV-250-BN-TR | ECS | DigiKey, Mouser |
 | Passives | ERJ-2RKF, GRM and BLM series | Panasonic, Murata | DigiKey, Mouser, LCSC |
 
-Every symbol carries its `MPN` and `Manufacturer`. The 3D models of U1, U2, the converters, U13 and J1 are plain boxes of the right size where
-KiCad has none.
+Every symbol carries its `MPN` and `Manufacturer`.
+
+### Parts that did not come from the part importer
+
+`kicad-part-importer` needs a vendor's CAD zip, and the sites that have them can't be reached from where this board was drawn. These
+footprints were drawn by script instead, and are to be replaced by, or compared with, the vendor's when a zip is at hand.
+
+| Refs | Footprint from | Vendor zip |
+|---|---|---|
+| U6-U12, U13, U14-U16 and U18, U17, U22, U5 | TI's and ST's data sheets, or KiCad's own library | Exists: TPSM82903SISR, TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, LMK1C1102PWR, LSM6DSV16XTR |
+| U1 | KiCad's own 484-ball footprint (18 x 18 mm, 0.8 mm), pads changed for vias; ball names from Efinix's pin table | None found |
+| U2 | KiCad's 200-ball footprint (10 x 14.5 mm, 0.8 x 0.65 mm), pads changed for vias; ball names from the JEDEC 200-ball map | None found |
+| J4, J5 | I-PEX's [drawing 20682, sheet 5](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_RECEPTACLE_20682.pdf), every pad | None found |
+| J1 | KiCad's 5-way Pico-EZmate, one pitch wider | None found |
+
+U1, U2, U4, U20, X1, the converters, U13, J1, J4 and J5 have plain boxes of the right size as 3D models, because their makers' models may not
+be passed on or don't exist.

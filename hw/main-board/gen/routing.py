@@ -70,7 +70,7 @@ class Space:
             d = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) - r
             if n != net and d < clr + VR - 1e-6:
                 return False
-            if hole and d + r < 0.075 + hole + 0.25 - 1e-6:         # drill to drill
+            if hole and x0 == x1 and d + r < 0.075 + hole + 0.25 - 1e-6:    # drill to drill; a slot's pad is wide enough
                 return False
         return True
 
@@ -103,8 +103,6 @@ def load():
             continue
         lib, name = c['footprint'].split(':')
         at = where.get(ref)
-        if 'PROVISIONAL' in name:
-            bd.text('PROVISIONAL ' + ref, Y.PLACE[ref][0], Y.PLACE[ref][1] + 0.6, pcbnew.B_SilkS)
         fp = L.make_footprint(bd, c, libs)
         bd.b.Add(fp)
         bd.fps[ref] = fp
@@ -135,6 +133,37 @@ def grid(v):
     return round(round(v / GRID) * GRID, 4)
 
 
+POD_SHELL = (-6.0, -4.4, -2.8, -0.8, 0.8, 2.8, 4.4, 6.0)     # the shell's pads in front of J4's and J5's contacts
+
+
+def pod_end(sp, name, ref, a, b, s):
+    """The same for a screen connector: the pair closes up in front of its contacts, passes between two of the shell's pads
+    and changes layer beyond them."""
+    at = Y.PLACE[ref]
+    ax, bx = (a[0] + a[2]) / 2, (b[0] + b[2]) / 2
+    x0, top = (ax + bx) / 2, min(a[1], b[1])
+    lo = max(at[0] + q for q in POD_SHELL if at[0] + q < x0) + 0.225 + CLR + PAIR_OFF + PAIR_W / 2 + 0.005
+    hi = min(at[0] + q for q in POD_SHELL if at[0] + q > x0) - 0.225 - CLR - PAIR_OFF - PAIR_W / 2 - 0.005
+    lane, front = min(max(x0, lo), hi), at[1] - 3.52
+    for _, x, out in sorted((1.5 * abs(i) + j, x0 + i * 0.05, 0.2 + j * 0.05) for i in range(-30, 31) for j in range(50)):
+        x, y = grid(x), grid(front - out)
+        turn = y + 0.25 + abs(x - lane)                         # 45 degrees from there
+        if turn > front:
+            continue
+        pts, ends = {}, []
+        for i, (px, q) in enumerate(((ax, s), (bx, -s))):
+            v = (round(x + q * VIA_PAIR, 4), y)
+            near = lane + q * PAIR_OFF
+            pts[i] = [(px, top + 0.3), (px, top + 0.05), (near, top + 0.05 - abs(px - near))]
+            pts[i] += shifted([(lane, front), (lane, turn), (x, y + 0.25), (x, y)], -q * PAIR_OFF)[1:3] + [v]
+            ends.append(v)
+        if not all(sp.via_ok(name, *v) for v in ends):
+            continue
+        if all(sp.seg_ok(name, BOT, p, q, PAIR_W) for i in (0, 1) for p, q in zip(pts[i], pts[i][1:])):
+            return pts, ends, -1
+    raise SystemExit('no way out of %s for %s' % (ref, name))
+
+
 def connector_end(bd, sp, name, ref, pins):
     """The way out of a flat cable or coax connector on the bottom, for the pair whose P pad is pins[0] and N pad pins[1]: two
     vias in front of it, as near as the other copper lets them be. Returns the tracks and the vias."""
@@ -147,9 +176,9 @@ def connector_end(bd, sp, name, ref, pins):
             ax -= 0.02 * s
         else:
             bx += 0.02 * s
+    if ref in ('J4', 'J5'):
+        return pod_end(sp, name, ref, a, b, s)
     spots = [(1.5 * abs(i) + j, x0 + i * 0.05, 0.45 + j * 0.05, -1) for i in range(-28, 29) for j in range(60)]
-    if ref in ('J4', 'J5'):                                      # or to the rear, under the connector's body
-        spots += [(c + 6, x, out, 1) for c, x, out, _ in spots if out < 2.2]
     for _, x, out, way in sorted(spots):
         top = min(a[1], b[1]) if way < 0 else max(a[3], b[3])
         x, y, edge = grid(x), grid(top + way * out), top + way * 0.12

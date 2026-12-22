@@ -105,13 +105,13 @@ BOARD_F = ('GND', 'GND', 'VBAT', 'VBAT', None, 'LED_TEMP', 'FLOOD_STROBE', 'SPOT
 
 
 def pod(side):
-    n = {1: 'VPOD_' + side, 2: 'VPOD_' + side, 3: 'VPOD_' + side, 4: 'GND', 20: 'GND', 'MP': 'GND'}
-    for k, s in ((5, 'SCL'), (6, 'SDA'), (7, 'RST_N'), (8, 'TE'), (9, 'EN')):
+    n = {27: 'VPOD_' + side, 28: 'VPOD_' + side, 4: 'GND', 9: 'GND', 22: 'GND', 'MP': 'GND'}
+    for k, s in ((1, 'EN'), (25, 'TE'), (26, 'RST_N'), (29, 'SDA'), (30, 'SCL')):
         n[k] = 'POD_%s_%s' % (side, s)
-    for port, first in ((2, 10), (1, 21)):
-        for i, lane in enumerate('12345'):                       # which lane each pair carries is set in the gateware
-            for j, q in enumerate('NP'):
-                n[first + 2 * i + j] = 'DSI_%s%d_%s_%s' % (side, port, lane, q)
+    for port, firsts in ((1, (2, 5, 7, 10, 12)), (2, (14, 16, 18, 20, 23))):
+        for lane, first in zip('12345', firsts):                 # which lane each pair carries is set in the gateware
+            for j, q in enumerate('PN'):
+                n[first + j] = 'DSI_%s%d_%s_%s' % (side, port, lane, q)
     return n
 
 
@@ -334,7 +334,7 @@ def parts():
     n = 123
     for ref, side, nets in (('J4', 'L', pod('L')), ('J5', 'R', pod('R'))):
         add(ref, 'Connector_Generic_MountingPin:Conn_01x30_MountingPin', 'SCREEN ' + side,
-            'fn_connectors:IPEX_CABLINE-CA-II_20682-030E-02_PROVISIONAL', '20682-030E-02', 'I-PEX', nets)
+            'fn_connectors:IPEX_CABLINE-CA-II_20682-030E-02', '20682-030E-02', 'I-PEX', nets)
         for s in ('SCL', 'SDA'):
             r('R%d' % n, '2k2', '+1V8', 'POD_%s_%s' % (side, s))
             n += 1

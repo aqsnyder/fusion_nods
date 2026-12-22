@@ -38,8 +38,7 @@ python3 $G/layout.py finish $W
 python3 hw/tools/frontpages.py hw/main-board          # the cover's board views
 ```
 
-## When I-PEX's drawing arrives
+## After a small change
 
-J4 and J5 stand on `fn_connectors:IPEX_CABLINE-CA-II_20682-030E-02_PROVISIONAL`, a guess shared with board D. Correct that footprint
-in `hw/lib`, drop `_PROVISIONAL` from its name there and in `design.py`, correct `pod_pin()` in `place.py` if the contacts lie
-elsewhere, and run `place` and what follows it.
+`layout.py place keep` leaves every part where `placed.json` has it and looks for a new place only for those that no longer fit. The
+router keeps every net whose ends did not move when it gets the old state file.

@@ -1,5 +1,55 @@
-# Checks of the main board for kicad-physics: impedance of the fast lines, and what the supplies lose in the copper.
-# Currents are guesses until the gateware has been through Efinity (Q-57); the 0.95 V core is taken at 2.5 A.
+# Checks of the main board for kicad-physics: the converters' input loops, the impedance of the fast lines, what the
+# supplies lose in the copper, and heat. Currents and watts are guesses until the gateware has been through Efinity (Q-57);
+# the 0.95 V core is taken at 2.5 A.
+#
+# All seven converters are TPSM82903 modules: the inductor and a small input capacitor are inside, so the loop outside is
+# the 10 uF input capacitor through the VIN and GND pads. The 3 nH limit is a guess for 0805 parts over a ground plane
+# 0.075 mm below. Measure the ripple on +0V95 and +0V85 first.
+
+freq = 10e6
+mesh = 0.25
+
+[[loop]]
+name = "3V3: U6 VIN-GND, input cap C20 (10u 0805)"
+port = "U6:1-11"
+path = ["C20:1-2"]
+max_nH = 3
+
+[[loop]]
+name = "0V95: U7 VIN-GND, input cap C30 (10u 0805)"
+port = "U7:1-11"
+path = ["C30:1-2"]
+max_nH = 3
+
+[[loop]]
+name = "0V85: U8 VIN-GND, input cap C40 (10u 0805)"
+port = "U8:1-11"
+path = ["C40:1-2"]
+max_nH = 3
+
+[[loop]]
+name = "1V8: U9 VIN-GND, input cap C50 (10u 0805)"
+port = "U9:1-11"
+path = ["C50:1-2"]
+max_nH = 3
+
+[[loop]]
+name = "1V1: U10 VIN-GND, input cap C60 (10u 0805)"
+port = "U10:1-11"
+path = ["C60:1-2"]
+max_nH = 3
+
+[[loop]]
+name = "5V3: U11 VIN-GND, input cap C70 (10u 0805)"
+port = "U11:1-11"
+path = ["C70:1-2"]
+max_nH = 3
+
+[[loop]]
+name = "3V8: U12 VIN-GND, input cap C80 (10u 0805)"
+port = "U12:1-11"
+path = ["C80:1-2"]
+max_nH = 3
 
 [[line]]
 name = "Camera L, clock"
@@ -124,3 +174,34 @@ from = ["U17:5", "U17:6"]
 to = ["FB1:1"]
 current_A = 0.5
 max_drop_mV = 20
+
+[[rail]]
+name = "5.3 V to the left screen"
+from = ["U15:5", "U15:6"]
+to = ["J4:27", "J4:28"]
+current_A = 0.55
+max_drop_mV = 40
+
+[[rail]]
+name = "5.3 V to the right screen"
+from = ["U16:5", "U16:6"]
+to = ["J5:27", "J5:28"]
+current_A = 0.55
+max_drop_mV = 40
+
+# Watts from docs/power.md, the converters at 85 to 88 %. Still air with radiation is about 9 W/(m2 K) (estimate).
+[[heat]]
+name = "On the bench, no housing, air at 25 C"
+watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+ambient_C = 25
+h_W_m2K = 9
+max_C = 105
+
+# In the goggle the FPGA's top lies on a 0.7 mm pad against the housing. Its case takes three quarters of its heat that
+# way (guess); the rest goes through the balls into the board. ambient_C is the air inside.
+[[heat]]
+name = "In the goggle, pad on the FPGA, inside air at 45 C"
+watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+ambient_C = 45
+h_W_m2K = 9
+max_C = 105

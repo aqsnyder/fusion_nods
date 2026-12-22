@@ -26,7 +26,7 @@ DRAM = {r['name']: r['ball'] for r in csv.DictReader(open(os.path.join(HERE, 'lp
         if r['name'] not in ('VSS', 'VDD1', 'VDD2', 'VDDQ', 'NC', 'DNU')}
 
 CAM = {23: 'INCK', 21: 'XVS', 20: 'XHS', 18: 'XCLR', 17: 'SCL', 16: 'SDA', 15: 'EN'}
-POD = {5: 'SCL', 6: 'SDA', 7: 'RST_N', 8: 'TE', 9: 'EN'}
+POD = {1: 'EN', 25: 'TE', 26: 'RST_N', 29: 'SDA', 30: 'SCL'}
 STROBE = {'FLOOD_STROBE': (-33, -4), 'SPOT_STROBE': (-33, -4)}
 
 
@@ -99,7 +99,7 @@ def main():
         a, b = BALL['MIPI%d_%sDP%d' % (block, d, lane)], BALL['MIPI%d_%sDN%d' % (block, d, lane)]
         (xa, ya), (xb, yb) = P.fpga_ball(a), P.fpga_ball(b)
         return (xa + xb) / 2, (ya + yb) / 2
-    order = '54321'                                           # the FPGA can put any lane, or the clock, on any pair
+    order = '12345'                                           # the FPGA can put any lane, or the clock, on any pair
     for net, block, key in (('DSI_R1', 0, 1), ('DSI_R2', 1, 1), ('DSI_L1', 2, 1), ('DSI_L2', 3, 1)):
         # contacts from the wearer's right to the left; pairs from the front (right pod) or from the rear (left pod)
         ls = sorted(range(5), key=lambda l: (key * pair(block, 'TX', l)[1], pair(block, 'TX', l)[0]))

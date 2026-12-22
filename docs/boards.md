@@ -62,15 +62,19 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 
 | Pins on A | Signal | Notes |
 |---|---|---|
-| 1-3 | `VPOD`, 5.3 V | 5.15 to 5.45 V on battery, 0.55 A at most. 0.3 A per contact. About 4.8 V when only USB-C feeds board A |
+| 1 | `POD_EN` | 1.8 V, from A: high starts the screen's supplies on D, low stops them. A keeps `VPOD` on for 0.5 s after it goes low |
+| 2, 3 | DSI port 1, pair 1 | P on the lower number of each pair |
 | 4 | Ground | |
-| 5, 6 | `SCL`, `SDA` | 1.8 V, pulled up on A. One bus per eye |
-| 7 | Screen reset | 1.8 V, from A |
-| 8 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
-| 9 | `POD_EN` | 1.8 V, from A: high starts the screen's supplies on D, low stops them. A keeps `VPOD` on for 0.5 s after it goes low |
-| 10-19 | DSI port 2, pairs 1 to 5 | N on the lower number of each pair |
-| 20 | Ground | |
-| 21-30 | DSI port 1, pairs 1 to 5 | N on the lower number of each pair |
+| 5-8 | DSI port 1, pairs 2 and 3 | |
+| 9 | Ground | |
+| 10-13 | DSI port 1, pairs 4 and 5 | |
+| 14-21 | DSI port 2, pairs 1 to 4 | |
+| 22 | Ground | |
+| 23, 24 | DSI port 2, pair 5 | |
+| 25 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
+| 26 | Screen reset | 1.8 V, from A |
+| 27, 28 | `VPOD`, 5.3 V | 5.15 to 5.45 V on battery, 0.55 A at most, about 4.8 V when only USB-C feeds board A. Two contacts of 0.3 A: these two wires must be AWG 38 or thicker, so check the stock cable's |
+| 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
 the layouts, because [the FPGA's MIPI blocks can swap both](https://www.efinixinc.com/docs-html/intfti/topics/titanium-mipidphy-id-tx.html).
