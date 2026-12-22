@@ -1,0 +1,23 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export --fab. Nothing has been ordered.
+
+[spec]
+quantity = 5
+thickness = "1.2 mm"
+finish = "ENIG"
+solder_mask = "Green, both sides"
+silkscreen = "White"
+min_track_space = "0.15 / 0.15 mm (6 / 6 mil)"
+
+[bom]
+no_substitution = ["BQ25886RGER", "BQ28Z610DRZR-R1", "TPS259571DSGR", "CSD17577Q3A", "103AT-2", "0451005.MRL"]
+approval_required = ["CSS1206FT3L00"]
+
+[bom.notes]
+"CSS1206FT3L00" = "27 weeks lead time on 2026-12-22 (Q-42)."
+"103AT-2" = "On leads: fitted by us after assembly."
+
+[bom.dnp_why]
+TP = "Test point: bare pad"
+
+[notes]
+remarks = "Please build to the Gerbers as sent."

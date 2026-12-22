@@ -16,6 +16,7 @@ side, which faces away from the helmet. The interface file's y points up, so its
 """
 import math
 import os
+import re
 import sys
 
 import pcbnew
@@ -370,6 +371,12 @@ def build(work):
     outer_pours(bd)
     L.name_uuids(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    for fp in board.GetFootprints():
+        # kicad-fab-package wants a placement row, marked "not placed", for the bare pads that carry no part
+        if re.match(r'(JP|TP|W)\d', fp.GetReference()):
+            fp.SetExcludedFromPosFiles(False)
+        if fp.GetReference().startswith('W'):        # KiCad names a model for its wire pads and ships none
+            fp.Models().clear()
     pcbnew.SaveBoard(L.PCB, board)
     print('%d footprints placed; board saved; DSN %s' % (len(bd.fps), 'written' if ok else 'FAILED'))
 

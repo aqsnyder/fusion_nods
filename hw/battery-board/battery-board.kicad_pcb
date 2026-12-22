@@ -4747,7 +4747,7 @@
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
 		(zone_connect 1)
-		(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+		(attr exclude_from_bom allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -0.15 -0.75)
@@ -9238,7 +9238,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/ac1ff561-b8b2-552d-acec-b42114c73470")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -9320,7 +9320,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/a0d4745d-3f64-574b-809f-201a44c9168a")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -9582,7 +9582,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/e3e991ed-d15f-583c-acce-5e47e7a045b7")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -12100,7 +12100,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/cf02e283-6b12-5a4c-8b65-b63403e9fb5e")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -12722,7 +12722,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/583fdc7f-7ea2-504a-a92a-b4d57cc23b90")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -12995,7 +12995,7 @@
 		(path "/73c44a95-c97c-5fe5-85e4-31a41b197ca8/3ce31bde-94bd-5631-811f-711bda3793a1")
 		(sheetname "/Cells and protection/")
 		(sheetfile "cells.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -1.8 1.58)
@@ -13042,17 +13042,6 @@
 			(uuid "fa1711e8-bd26-5418-b83e-38b251adbe0c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -13845,7 +13834,7 @@
 		(path "/73c44a95-c97c-5fe5-85e4-31a41b197ca8/b1079e9f-c958-50ca-b3ae-e72e6a23423e")
 		(sheetname "/Cells and protection/")
 		(sheetfile "cells.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -1.8 1.58)
@@ -13892,17 +13881,6 @@
 			(uuid "2d7d8bb7-ab80-5ba3-bd9b-32f3e5c74168")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -14515,7 +14493,7 @@
 		(path "/73c44a95-c97c-5fe5-85e4-31a41b197ca8/991c1745-41d7-5b2b-85a8-d1b3d25d583b")
 		(sheetname "/Cells and protection/")
 		(sheetfile "cells.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -1.8 1.58)
@@ -14562,17 +14540,6 @@
 			(uuid "ca9cb732-8332-5669-a944-993b54d08753")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "fn_sensors:Thermistor_Leads_P2.0mm"
 		(layer "B.Cu")
@@ -15372,7 +15339,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/b93824c0-d65c-5c3a-9b84-76bb24fb821b")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -15454,7 +15421,7 @@
 		(path "/609fa17f-c7e5-5f20-b5ef-7195269a6f87/7e780be6-cb5d-572c-a485-4c7b070d142c")
 		(sheetname "/Charger and output/")
 		(sheetfile "charger.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
