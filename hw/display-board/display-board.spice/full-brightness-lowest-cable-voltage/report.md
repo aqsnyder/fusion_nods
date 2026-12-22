@@ -12,20 +12,20 @@ No figure of the schematic sheets: pypdfium2 is not installed (pip install kicad
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Order | highest at `+1V8` from start s to 0.039 s | 0 V | at most 0.1 | – | ✓ |
-| Order | lowest at `+1V8` from 0.068 s to 0.339 s | 1.79 V | at least 1.74 | – | ✓ |
-| Order | highest at `AVDD` from start s to 0.069 s | 0 V | at most 0.1 | – | ✓ |
-| Order | lowest at `AVDD` from 0.098 s to 0.309 s | 5.86 V | at least 5.8 | – | ✓ |
-| Order | highest at `AVDD` | 5.86 V | at most 6.0 | – | ✓ |
-| Order | lowest at `AVEE` from start s to 0.099 s | 0 V | at least -0.1 | – | ✓ |
-| Order | highest at `AVEE` from 0.11 s to 0.279 s | -4.31 V | at most -4.0 | – | ✓ |
-| Order | lowest at `AVEE` | -4.34 V | at least -5.5 | – | ✓ |
-| Order | lowest at `AVEE` from 0.309 s | -5.51e-43 V | at least -0.5 | – | ✓ |
-| Order | highest at `SCR_RESET` from start s to 0.105 s | 0 V | at most 0.2 | – | ✓ |
-| Order | lowest at `SCR_RESET` from 0.19 s to 0.2499 s | 1.78 V | at least 1.6 | – | ✓ |
-| Order | highest at `SCR_RESET` from 0.251 s | 6.74 µV | at most 0.2 | – | ✓ |
+| Order | highest at `+1V8` from start s to 0.039 s | 0 V | at most 0.1 | same | ✓ |
+| Order | lowest at `+1V8` from 0.068 s to 0.339 s | 1.79 V | at least 1.74 | same | ✓ |
+| Order | highest at `AVDD` from start s to 0.069 s | 0 V | at most 0.1 | same | ✓ |
+| Order | lowest at `AVDD` from 0.098 s to 0.309 s | 5.86 V | at least 5.8 | same | ✓ |
+| Order | highest at `AVDD` | 5.86 V | at most 6.0 | same | ✓ |
+| Order | lowest at `AVEE` from start s to 0.099 s | 0 V | at least -0.1 | same | ✓ |
+| Order | highest at `AVEE` from 0.11 s to 0.279 s | -4.31 V | at most -4.0 | same | ✓ |
+| Order | lowest at `AVEE` | -4.34 V | at least -5.5 | same | ✓ |
+| Order | lowest at `AVEE` from 0.309 s | -5.51e-43 V | at least -0.5 | same | ✓ |
+| Order | highest at `SCR_RESET` from start s to 0.105 s | 0 V | at most 0.2 | same | ✓ |
+| Order | lowest at `SCR_RESET` from 0.19 s to 0.2499 s | 1.78 V | at least 1.6 | same | ✓ |
+| Order | highest at `SCR_RESET` from 0.251 s | 6.74 µV | at most 0.2 | same | ✓ |
 
-This is the first record of this circuit.
+Nothing has moved since the record of 2026-12-22 14:22 UTC (the schematic changed since).
 
 ## Order
 
@@ -118,14 +118,14 @@ A transient run from 0 to 450 ms.
 |  |  |
 |---|---|
 | Schematic | `display-board.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `fe7d2c241c801c05…` |
-| Schematic commit | `9a0690cfde66`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `853d2910485f219f…` |
+| Schematic commit | `f8e07bdc6eec`, plus uncommitted changes |
 | Sidecar | `display-board.spice.toml` |
 | Models checksum | `254f7d8b096fb6bd…` |
 | Simulator | ngspice 42 |
 | Netlist from | an XML netlist given with --netlist |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 12:29 UTC |
+| Run at | 2026-12-22 14:27 UTC |
 | Command | `kicad-spice run display-board.kicad_sch --netlist /tmp/work/net.xml` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

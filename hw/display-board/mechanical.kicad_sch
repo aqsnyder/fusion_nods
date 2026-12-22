@@ -151,8 +151,8 @@
 		(uuid "f407a9e5-77f8-5edb-b35d-eda71a33aaed")
 	)
 	(rectangle
-		(start 63.2 73.48)
-		(end 120.98 87.25)
+		(start 63.2 72.49)
+		(end 120.98 86.26)
 		(stroke
 			(width 0.15)
 			(type solid)

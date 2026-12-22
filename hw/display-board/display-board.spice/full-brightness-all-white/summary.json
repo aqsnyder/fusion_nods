@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-22T12:29:43Z",
+ "generated": "2026-12-22T14:27:17Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "fe7d2c241c801c058c48db933379cecfd2e29d503aaf052280ac606e0d062146",
+  "sha256": "853d2910485f219f17814e2eb35e9cf7541b9fa9fd126b09587a8e857b990a39",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -19,7 +19,7 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "9a0690cfde66225affda9e30f1cbcc50db9089ad",
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
    "dirty": true
   }
  },
@@ -184,7 +184,7 @@
      "value": 0.0,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -195,7 +195,7 @@
      "value": 1.78510989,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -205,7 +205,7 @@
      "value": 0.0,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -216,7 +216,7 @@
      "value": 5.85888745,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -225,7 +225,7 @@
      "value": 5.86119172,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -235,7 +235,7 @@
      "value": 0.0,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -246,7 +246,7 @@
      "value": -4.47014129,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -255,7 +255,7 @@
      "value": -4.47127162,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -265,7 +265,7 @@
      "value": -5.7116251e-43,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -275,7 +275,7 @@
      "value": 0.0,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -286,7 +286,7 @@
      "value": 1.7842182,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -296,10 +296,16 @@
      "value": 6.74136596e-06,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ]
   }
  ],
- "since": null
+ "since": {
+  "record": "2026-12-22T14:22:58Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
 }
