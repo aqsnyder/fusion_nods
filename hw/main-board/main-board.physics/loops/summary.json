@@ -1,0 +1,280 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T14:49:08Z",
+ "board": {
+  "file": "main-board.kicad_pcb",
+  "sha256": "5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "6f5e1305303237a1a3f68c0e1e736631be461a0e",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "main-board.physics.toml",
+  "sha256": "b23369f4591b53257f5bcf608f09dc147d0cba81a6fa5d7ad3133f19844bf8db"
+ },
+ "command": "kicad-physics loops main-board.kicad_pcb",
+ "check": "loops",
+ "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "status": "ok",
+ "loops": [
+  {
+   "name": "3V3: U6 VIN-GND, input cap C20 (10u 0805)",
+   "port": "U6:1-11",
+   "path": [
+    "C20:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2329,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 0.49,
+   "R_mOhm": 3.9,
+   "area_mm2": 1.52,
+   "area_flat_mm2": 1.48,
+   "area_standing_mm2": 0.32,
+   "over": [],
+   "status": "ok",
+   "plot": "loop1_3V3__U6_VIN_GND__input_cap_C20__10u_0805.png",
+   "model": "inputs/loop1_3V3__U6_VIN_GND__input_cap_C20__10u_0805.inp"
+  },
+  {
+   "name": "0V95: U7 VIN-GND, input cap C30 (10u 0805)",
+   "port": "U7:1-11",
+   "path": [
+    "C30:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2442,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "4 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 0.98,
+   "R_mOhm": 6.5,
+   "area_mm2": 3.32,
+   "area_flat_mm2": 2.79,
+   "area_standing_mm2": 1.8,
+   "over": [],
+   "status": "ok",
+   "plot": "loop2_0V95__U7_VIN_GND__input_cap_C30__10u_0805.png",
+   "model": "inputs/loop2_0V95__U7_VIN_GND__input_cap_C30__10u_0805.inp"
+  },
+  {
+   "name": "0V85: U8 VIN-GND, input cap C40 (10u 0805)",
+   "port": "U8:1-11",
+   "path": [
+    "C40:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2214,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "4 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "15 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 1.14,
+   "R_mOhm": 7.4,
+   "area_mm2": 2.06,
+   "area_flat_mm2": 2.01,
+   "area_standing_mm2": 0.46,
+   "over": [],
+   "status": "ok",
+   "plot": "loop3_0V85__U8_VIN_GND__input_cap_C40__10u_0805.png",
+   "model": "inputs/loop3_0V85__U8_VIN_GND__input_cap_C40__10u_0805.inp"
+  },
+  {
+   "name": "1V8: U9 VIN-GND, input cap C50 (10u 0805)",
+   "port": "U9:1-11",
+   "path": [
+    "C50:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2519,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "10 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 0.42,
+   "R_mOhm": 4.3,
+   "area_mm2": 1.01,
+   "area_flat_mm2": 0.09,
+   "area_standing_mm2": 1.01,
+   "over": [],
+   "status": "ok",
+   "plot": "loop4_1V8__U9_VIN_GND__input_cap_C50__10u_0805.png",
+   "model": "inputs/loop4_1V8__U9_VIN_GND__input_cap_C50__10u_0805.inp"
+  },
+  {
+   "name": "1V1: U10 VIN-GND, input cap C60 (10u 0805)",
+   "port": "U10:1-11",
+   "path": [
+    "C60:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2305,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "2 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 0.4,
+   "R_mOhm": 3.9,
+   "area_mm2": 1.77,
+   "area_flat_mm2": 1.69,
+   "area_standing_mm2": 0.53,
+   "over": [],
+   "status": "ok",
+   "plot": "loop5_1V1__U10_VIN_GND__input_cap_C60__10u_0805.png",
+   "model": "inputs/loop5_1V1__U10_VIN_GND__input_cap_C60__10u_0805.inp"
+  },
+  {
+   "name": "5V3: U11 VIN-GND, input cap C70 (10u 0805)",
+   "port": "U11:1-11",
+   "path": [
+    "C70:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2265,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "5 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 2.03,
+   "R_mOhm": 17.6,
+   "area_mm2": 2.06,
+   "area_flat_mm2": 1.15,
+   "area_standing_mm2": 1.71,
+   "over": [],
+   "status": "ok",
+   "plot": "loop6_5V3__U11_VIN_GND__input_cap_C70__10u_0805.png",
+   "model": "inputs/loop6_5V3__U11_VIN_GND__input_cap_C70__10u_0805.inp"
+  },
+  {
+   "name": "3V8: U12 VIN-GND, input cap C80 (10u 0805)",
+   "port": "U12:1-11",
+   "path": [
+    "C80:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 2378,
+   "nets": [
+    "GND",
+    "VIN_SYS"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "5 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "6 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 0.45,
+   "R_mOhm": 4.2,
+   "area_mm2": 1.28,
+   "area_flat_mm2": 1.17,
+   "area_standing_mm2": 0.5,
+   "over": [],
+   "status": "ok",
+   "plot": "loop7_3V8__U12_VIN_GND__input_cap_C80__10u_0805.png",
+   "model": "inputs/loop7_3V8__U12_VIN_GND__input_cap_C80__10u_0805.inp"
+  }
+ ],
+ "loops_since": {
+  "record": "2026-12-22T14:40:22Z",
+  "board_changed": false,
+  "loops": [
+   {
+    "name": "3V3: U6 VIN-GND, input cap C20 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 0.49,
+    "was_status": "ok"
+   },
+   {
+    "name": "0V95: U7 VIN-GND, input cap C30 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 0.98,
+    "was_status": "ok"
+   },
+   {
+    "name": "0V85: U8 VIN-GND, input cap C40 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 1.14,
+    "was_status": "ok"
+   },
+   {
+    "name": "1V8: U9 VIN-GND, input cap C50 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 0.42,
+    "was_status": "ok"
+   },
+   {
+    "name": "1V1: U10 VIN-GND, input cap C60 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 0.4,
+    "was_status": "ok"
+   },
+   {
+    "name": "5V3: U11 VIN-GND, input cap C70 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 2.03,
+    "was_status": "ok"
+   },
+   {
+    "name": "3V8: U12 VIN-GND, input cap C80 (10u 0805)",
+    "change": "same",
+    "was_L_nH": 0.45,
+    "was_status": "ok"
+   }
+  ],
+  "removed": [],
+  "couplings": [],
+  "couplings_removed": []
+ }
+}

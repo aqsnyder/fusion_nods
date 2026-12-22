@@ -92,7 +92,7 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
-  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). Without them U7 would reach *114 °C* (Q-60). Nothing under those
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *85 °C* with the housing at 57 °C; without them U7 would reach *114 °C* (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths**: *56 to 67 ohm* where Efinix asks for 40, *95 ohm* pairs where it asks for
   80. Its lengths are inside the limits. Simulate it before an order (Q-58).

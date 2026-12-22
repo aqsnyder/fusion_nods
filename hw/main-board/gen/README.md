@@ -15,6 +15,7 @@ scripts and run them again; a change made in KiCad's editors is overwritten by t
 | `layout.py` | Finds a place for every small part (`place`, result in `placed.json`), and runs the steps below |
 | `routing.py` | The router's input, and the copper made from its answer |
 | `route.cpp` | The router: negotiated congestion on a 0.05 mm grid, pairs as one fat line |
+| `relax.py` | Moves the routed lines apart where they are a few hundredths of a millimetre too close |
 | `planes.py` | Ground planes, supply planes, copper round the converters |
 | `shared.py` | Loads the drawing and layout helpers of `hw/thermal-adapter/gen` and points them at this board |
 
@@ -34,7 +35,7 @@ python3 $G/layout.py build $W
 $W/route 120 900 $W/state < $W/route.in > $W/route.out              # up to 15 minutes on four cores; again with the same state file to go on
 python3 $G/layout.py power $W
 $W/route 40 < $W/power.in > $W/power.out
-python3 $G/layout.py finish $W
+python3 $G/layout.py finish $W                        # also evens out spacings (relax.py), drops vias nothing needs, marks vias filled
 python3 hw/tools/frontpages.py hw/main-board          # the cover's board views
 ```
 
