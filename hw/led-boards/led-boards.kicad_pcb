@@ -1,0 +1,2957 @@
+(kicad_pcb
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(general
+		(thickness 1)
+		(legacy_teardrops no)
+	)
+	(paper "A4")
+	(title_block
+		(title "${BOARD_NAME}")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
+	)
+	(layers
+		(0 "F.Cu" signal)
+		(2 "B.Cu" signal)
+		(9 "F.Adhes" user "F.Adhesive")
+		(11 "B.Adhes" user "B.Adhesive")
+		(13 "F.Paste" user)
+		(15 "B.Paste" user)
+		(5 "F.SilkS" user "F.Silkscreen")
+		(7 "B.SilkS" user "B.Silkscreen")
+		(1 "F.Mask" user)
+		(3 "B.Mask" user)
+		(17 "Dwgs.User" user "User.Drawings")
+		(19 "Cmts.User" user "User.Comments")
+		(21 "Eco1.User" user "User.Eco1")
+		(23 "Eco2.User" user "User.Eco2")
+		(25 "Edge.Cuts" user)
+		(27 "Margin" user)
+		(31 "F.CrtYd" user "F.Courtyard")
+		(29 "B.CrtYd" user "B.Courtyard")
+		(35 "F.Fab" user)
+		(33 "B.Fab" user)
+	)
+	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "core")
+				(thickness 1.51)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(thickness 0.01)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+			)
+			(copper_finish "None")
+			(dielectric_constraints no)
+		)
+		(pad_to_mask_clearance 0)
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting
+			(front yes)
+			(back yes)
+		)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(capping no)
+		(filling no)
+		(pcbplotparams
+			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(disableapertmacros no)
+			(usegerberextensions no)
+			(usegerberattributes no)
+			(usegerberadvancedattributes no)
+			(creategerberjobfile yes)
+			(dashed_line_dash_ratio 12)
+			(dashed_line_gap_ratio 3)
+			(svgprecision 4)
+			(plotframeref no)
+			(mode 1)
+			(useauxorigin no)
+			(pdf_front_fp_property_popups yes)
+			(pdf_back_fp_property_popups yes)
+			(pdf_metadata yes)
+			(pdf_single_document no)
+			(dxfpolygonmode yes)
+			(dxfimperialunits yes)
+			(dxfusepcbnewfont yes)
+			(psnegative no)
+			(psa4output no)
+			(plot_black_and_white yes)
+			(sketchpadsonfab no)
+			(plotpadnumbers no)
+			(hidednponfab no)
+			(sketchdnponfab yes)
+			(crossoutdnponfab yes)
+			(subtractmaskfromsilk no)
+			(outputformat 1)
+			(mirror no)
+			(drillshape 1)
+			(scaleselection 1)
+			(outputdirectory "")
+		)
+	)
+	(property "BOARD_NAME" "LED boards")
+	(property "COMPANY" "Aaron Snyder")
+	(property "DESIGNER" "Aaron Snyder")
+	(property "FAB" "JLCPCB aluminium core")
+	(property "PROJECT_NAME" "Fusion NODs")
+	(property "RELEASE_DATE" "2026-12-22")
+	(property "REVIEWER" "")
+	(property "REVISION" "0.1")
+	(property "VARIANT" "")
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "020f457a-fe24-56ee-9e46-0f2b0afa439a")
+		(at 153.7 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J6"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d30c6021-602b-52a1-89e9-67ff33709de2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Board F, J2 pin 2"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55122036-0b1c-5ab4-b7d5-581d55edacf5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ef9111e-6bc4-5a70-9192-2e20971b4566")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb16f20a-3e72-52ed-9f60-df5eb5fda4d0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/1ae17f9e-1890-53b4-9da2-7ef1a09ec699")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "19ed805b-0b80-5a9d-b30a-b1f89b4bf0f1")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "3beaf7a0-832c-5be7-85e6-e6dd4811bd5c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "77f13578-b743-52b6-b7f6-819890ba485e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/FR_K")
+			(uuid "3c2a8e74-aeaa-5bf8-804f-7cf2952274a2")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "0409bac5-7800-5a6d-8129-c86b12739df9")
+		(at 148.3 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J5"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1f02d821-2b43-54eb-bd5b-b2ce36b365a6")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Flood left, pad -"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ff4f7c21-6d62-583e-86bf-4fe4aad685b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "33cb04f8-e00e-5647-9470-70dfa6a0c0e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd521134-27dc-5d48-a9a4-a940d496802f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/6cbe200e-ae8c-5a4d-977e-aeaa8e06d01f")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f91c1f61-23a6-505f-8a76-c4d86773584c")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "fc29ed04-a83c-5d20-b1a4-ea8e86019ee8")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "2802297b-dedc-5ba4-af69-ad4366fac325")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/FR_A")
+			(uuid "b9bacb97-4e06-5a73-8297-cdbebb2f7d12")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "0f51e625-7fc2-5831-8195-a9d8633644a2")
+		(at 159.280542 103.881896 40)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J9"
+			(at 0 -2 40)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "79012d66-d9a4-5692-9065-a55e78dfb827")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Board F, J2 pin 6"
+			(at 0 2.54 40)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8aecdbc3-6744-5333-a1db-5fadf18c1470")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 40)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5434649-3083-5e78-9b51-c1c82f0a6a24")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 40)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14957c76-4acc-531f-ae71-d804955d9f86")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/3b977c8c-493d-512e-8f53-1c9cf79476a9")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_poly
+			(pts
+				(xy -0.75 -1.25) (xy 0.75 -1.25) (xy 0.75 1.25) (xy -0.75 1.25)
+			)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f74373f7-bbd3-5965-9e8b-b622630f75e4")
+		)
+		(fp_poly
+			(pts
+				(xy -0.65 -1.15) (xy 0.65 -1.15) (xy 0.65 1.15) (xy -0.65 1.15)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "e8f1ec74-14be-5442-a8c4-c31cc484e55c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 40)
+			(layer "F.Fab")
+			(uuid "dcb8c5c8-14b0-5974-8b03-57a026c8303d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 40)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/SP_A")
+			(uuid "c27ff67f-3834-5b22-b89b-35a2d2f7e5ca")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "fn_optoelectronics_displays:OSLON_Black_3.75x3.75mm_PROVISIONAL"
+		(layer "F.Cu")
+		(uuid "3cc8e9f0-bfe0-5f9b-90a7-fbe347354d97")
+		(at 140 100)
+		(descr "ams OSRAM OSLON Black, for example SFH 4715B: 3.75 mm square, 2.29 mm high, pad 1 cathode, 2 anode, 3 heat sink. PROVISIONAL LAND PATTERN: check it against the datasheet before an order. 3D model: a box, a stand-in")
+		(tags "LED infrared OSLON Black SFH 4715B")
+		(property "Reference" "D1"
+			(at 0 -2.9 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9ac251d0-6f3d-54f4-be77-14d8ccdda3c5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SFH 4715B"
+			(at 0 2.9 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d0b968a-fbb1-5f11-880d-bcd24bbd96d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aafb6768-8ea0-5565-87cd-b1e991b27b01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Infrared LED, 858 nm, 80 degree beam, 1.55 V at 1 A"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b79bfdaa-5c27-5a0d-be89-3fed99f823dc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SFH 4715B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "428f751f-4e5b-5cdb-affd-8085542b8b78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ams OSRAM"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fd44c528-d4bc-52b9-a8da-6e39156751b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/a438a25e-81b2-5e2b-a7a1-8e3fcaf76d08")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.975 -1.975)
+			(end 1.975 -1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "da203962-6b7a-58a1-a2e3-4c1aaae33352")
+		)
+		(fp_line
+			(start -1.975 1.975)
+			(end -1.975 -1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "c2645297-36dd-5240-968c-36dd227910a2")
+		)
+		(fp_line
+			(start 1.975 -1.975)
+			(end 1.975 1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "4b9dcc36-0b00-5a14-8c8a-9f11476fe36c")
+		)
+		(fp_line
+			(start 1.975 1.975)
+			(end -1.975 1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "820d6967-f705-5d2b-8ab9-ba9dc861e407")
+		)
+		(fp_line
+			(start -1.875 -1.875)
+			(end 1.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "58179df2-f950-58c3-9926-49da7f4cdd55")
+		)
+		(fp_line
+			(start -1.875 -0.875)
+			(end -0.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "1da67dbd-3149-5919-b1c9-cbc8fdcde62f")
+		)
+		(fp_line
+			(start -1.875 1.875)
+			(end -1.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c794d648-ed6a-53c3-97c8-eb5fb05092fb")
+		)
+		(fp_line
+			(start 1.875 -1.875)
+			(end 1.875 1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9f9d9482-1a96-5b0a-b8de-4e5e3314851b")
+		)
+		(fp_line
+			(start 1.875 1.875)
+			(end -1.875 1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "513628bc-480d-56f4-b7a8-53ed02e25a59")
+		)
+		(pad "1" smd roundrect
+			(at 1.45 0)
+			(size 0.6 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "/Lights/FL_K")
+			(uuid "39ee80f9-77fa-5129-8e7e-5e24e2ecc4ab")
+		)
+		(pad "2" smd roundrect
+			(at -1.45 0)
+			(size 0.6 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "/Lights/FL_A")
+			(uuid "c6f46cc2-e63d-5b15-bf02-8001aa6d0a0a")
+		)
+		(pad "3" smd roundrect
+			(at 0 0)
+			(size 1.5 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "unconnected-(D1-PAD-Pad3)")
+			(uuid "2070ec88-6295-5d2f-9da7-64d991349f99")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3d_models/OSLON_Black_standin.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "40ff16f1-9bf2-54b4-957c-ee4178de22e5")
+		(at 150.1 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J7"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "51ef2049-abf7-54ca-8168-7f699af88e13")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "not used"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "836a8956-8ddf-5c6c-a25d-0e9747f25d5c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6917d110-e11d-59d3-aad0-7690a379f72c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d659f8c-0916-553f-97b9-5cbc03734257")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/b42871c0-4ab0-5649-aa16-8240c732ae78")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "997e66dc-3a7b-594e-ab8e-0f12931bfe95")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c89ff886-7d47-5801-96c8-d45827d93579")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "deaf81e5-daca-5d60-bf1f-8cf984712ca8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TR_1")
+			(uuid "78f8a1bb-9fc0-50a1-82f6-a6d4daf3f0ed")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "53263db5-edbe-53e1-9bad-5436f078f2cf")
+		(at 151.9 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J8"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9dc6f43e-7729-5976-8d8b-79583bfb771e")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "not used"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ba32576-a7f8-5fc9-a321-71d5a2ee0288")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52d0b1d1-8739-5efb-a541-0cee39b48e39")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d9975ef8-8f1e-5cf0-857d-d34d1bdd3be6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/0fba5b43-5fc5-556c-9664-b05fe1cbb855")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "42b9de37-35d0-573f-8475-76f053d6c3b0")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d1515dd4-e9ca-588e-b36d-cbb41646a83c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "6c1abd64-cb77-5bf7-84dc-44208e2b3962")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TR_2")
+			(uuid "666eb102-f24f-5b71-b751-665f652357f7")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "8fdc4e32-589f-5548-ac2c-1d929af7c97a")
+		(at 137.3 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J1"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7362a74c-2439-55aa-95be-43301eb6fde9")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Board F, J2 pin 1"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9f9b3d8-23e9-59c8-96fd-cfa9621723f7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f993d9b-807b-5ae2-976f-383c9d959491")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da121d1b-abd0-5000-a8da-b2ca4e2d5cc9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/892c0097-f6ea-59f9-9a2e-d0476226c877")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "5801e368-3f34-5b8b-bc5c-cff2d94e17a7")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "afae4b9b-218d-5c2a-9484-f607cdff00ca")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "7efdb3b5-d9a5-52f5-bc85-1f70552a5e60")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/FL_A")
+			(uuid "878fa4a7-8a13-53f3-86bf-d9c19d7de657")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "96e1e070-8c3c-56a3-8181-113774b71fe6")
+		(at 164.719457 103.881896 -40)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J10"
+			(at 0 -2 320)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "366ae363-6f6e-507e-9c7f-0304b2ac289d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Board F, J2 pin 5"
+			(at 0 2.54 320)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d46930f8-00ab-559a-836f-e0224996bd20")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 320)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b78964d4-55f7-51e3-a431-75769cd7ca1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 320)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bfcce4ad-5b5d-5193-8c11-bf3233d05882")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/a9075575-1cd7-512b-8b64-a5ebbed35a21")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_poly
+			(pts
+				(xy -0.75 -1.25) (xy 0.75 -1.25) (xy 0.75 1.25) (xy -0.75 1.25)
+			)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "7ff37435-9c9c-5c16-8ac9-a4ef74835e25")
+		)
+		(fp_poly
+			(pts
+				(xy -0.65 -1.15) (xy 0.65 -1.15) (xy 0.65 1.15) (xy -0.65 1.15)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "063ab693-f7e6-5d55-8dd2-d879d3e029c4")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 320)
+			(layer "F.Fab")
+			(uuid "e6d51d50-9623-5cb8-896f-ea9ce38a074a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 320)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/SP_K")
+			(uuid "5aa09770-855e-5316-9606-8a7b6f731d40")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "a3898c74-1458-50a7-9c44-1106ca3daa7d")
+		(at 139.1 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J3"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "682dab46-dbfb-5d00-8554-236dbc32e7ed")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Board F, J2 pin 4"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "730c9702-e7a5-5424-a931-b04031f533d6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4eaf4d99-b981-5829-ab2e-2dac67571ff8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "29bd7e51-62a9-5d22-8d17-d90bd1771c83")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/5a472ffa-36e7-52a1-99e8-87ccdc3f97ae")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "d814a769-4687-518b-9f1b-d49c67c45a78")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "01524ce5-c7af-5ac4-bd51-15aa09082212")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "2ddf46a4-6d21-5987-ab0a-ed256bd08b92")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TL_1")
+			(uuid "a1915a25-91ef-5bd7-ac8a-cdf70f823a34")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "b2557155-4faf-5c17-999b-876608ebfdf4")
+		(at 142.7 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J2"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4122f0ec-66cc-568d-af7a-c03b3eb9831d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Flood right, pad +"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e83a2f7b-85ff-5af7-a009-625834a40bab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac753080-e644-5d46-ae99-04330b6faf19")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "977626ce-5281-532f-97c8-dcb97362c411")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/eef32ecb-8b78-5f07-a7fb-1f8db00316b6")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c40817f8-9fcd-573f-ad02-efe9521f7bea")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "1544e112-7fa0-5305-9a2f-f1bc7fd2aa52")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "1e8a2a13-06ee-5e74-89ae-eb20548974eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/FL_K")
+			(uuid "6585c78f-26c8-596f-8ae0-5011aecba097")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "fn_optoelectronics_displays:OSLON_Black_3.75x3.75mm_PROVISIONAL"
+		(layer "F.Cu")
+		(uuid "bb0c2c9c-e0a0-5873-ba1f-f0d3b7695aee")
+		(at 162 101.6)
+		(descr "ams OSRAM OSLON Black, for example SFH 4715B: 3.75 mm square, 2.29 mm high, pad 1 cathode, 2 anode, 3 heat sink. PROVISIONAL LAND PATTERN: check it against the datasheet before an order. 3D model: a box, a stand-in")
+		(tags "LED infrared OSLON Black SFH 4715B")
+		(property "Reference" "D3"
+			(at 0 -2.9 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4afe5ae7-81dd-5662-ab18-c9edd4927196")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SFH 4715B"
+			(at 0 2.9 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7ca786c5-588f-56c9-b910-e0b86bc0a7a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2a9f68b0-081a-5631-bdfa-a547d79ce7bf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Infrared LED, 858 nm, 80 degree beam, 1.55 V at 1 A"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e870e480-1c7c-5142-80e6-34eb5fc2f870")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SFH 4715B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4b544ae-3137-5317-ba9a-c4dd4c99b950")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ams OSRAM"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80a7afc3-9345-5d8e-b6ea-17f4c6265bd4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/43171ca1-7a76-55a0-87ed-8fa6fd15de43")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.975 -1.975)
+			(end 1.975 -1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "8ba54304-55bf-5325-be37-f0b26f59e3c8")
+		)
+		(fp_line
+			(start -1.975 1.975)
+			(end -1.975 -1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "0521e047-872f-59f0-81b3-3ea0df60940f")
+		)
+		(fp_line
+			(start 1.975 -1.975)
+			(end 1.975 1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "ab6be1ad-9314-5eb9-be72-da5af11d5a81")
+		)
+		(fp_line
+			(start 1.975 1.975)
+			(end -1.975 1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5cee6275-4d6d-582b-b486-f39c68e7ef2e")
+		)
+		(fp_line
+			(start -1.875 -1.875)
+			(end 1.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c7971894-415d-51ab-8c4a-7dc43063ab59")
+		)
+		(fp_line
+			(start -1.875 -0.875)
+			(end -0.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5d1c2702-9f5a-5b04-a067-0f668aa9e092")
+		)
+		(fp_line
+			(start -1.875 1.875)
+			(end -1.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0619515f-7bbb-5ee9-8260-5776c616981f")
+		)
+		(fp_line
+			(start 1.875 -1.875)
+			(end 1.875 1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "944dfbae-51d7-5095-8eaa-2b9b85f8dca5")
+		)
+		(fp_line
+			(start 1.875 1.875)
+			(end -1.875 1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "12ad5a36-8f8a-5ab8-8567-a465cb6b75b6")
+		)
+		(pad "1" smd roundrect
+			(at 1.45 0)
+			(size 0.6 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "/Lights/SP_K")
+			(uuid "765a1f21-6933-5dc8-bade-3c7c379c2211")
+		)
+		(pad "2" smd roundrect
+			(at -1.45 0)
+			(size 0.6 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "/Lights/SP_A")
+			(uuid "e690048b-ea1c-5f42-97eb-38051c56e545")
+		)
+		(pad "3" smd roundrect
+			(at 0 0)
+			(size 1.5 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "unconnected-(D3-PAD-Pad3)")
+			(uuid "ec320320-d600-5e6c-b720-2320016d144a")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3d_models/OSLON_Black_standin.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0402_1005Metric"
+		(layer "F.Cu")
+		(uuid "c70bfc6e-34c9-522a-981c-8c554c71fbfd")
+		(at 140 102.5)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
+		(property "Reference" "RT1"
+			(at 0 -1.17 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f3b88d13-b03a-50cc-b076-a423ac22d89a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10k B3380"
+			(at 0 1.17 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a62fee6-e0f1-55c4-93ae-0ad8432a2c3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40a48c69-b10b-53f7-a227-90411732c9b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Temperature dependent resistor, negative temperature coefficient"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d0e9f2f3-e77d-5fdd-ab7a-e69cbabffea7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f7da2757-696b-5be6-b935-5bcb865fd6c8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NCP15XH103F03RC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6956b158-9390-5b46-ad2b-7385ecc8bd12")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ebf2982-cb86-5eef-a9c7-54056463f91c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/75a3cafc-2b23-597b-a9f6-92efd35c95cb")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "fc83df12-1429-5ddb-b8b8-57ce2c3fb45a")
+		)
+		(fp_line
+			(start -0.153641 0.38)
+			(end 0.153641 0.38)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b5186a65-b1ba-5919-bcca-355fc24fad60")
+		)
+		(fp_rect
+			(start -0.93 -0.47)
+			(end 0.93 0.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "864e0928-4aba-5999-8d8a-457df389e680")
+		)
+		(fp_rect
+			(start -0.525 -0.27)
+			(end 0.525 0.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "7b2988fc-bff8-52c7-bb66-805b6450f3a7")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "01694ef9-0f3d-5687-9b1e-c920016521f1")
+			(effects
+				(font
+					(size 0.26 0.26)
+					(thickness 0.04)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.51 0)
+			(size 0.54 0.64)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TL_1")
+			(uuid "42588ca4-f399-5431-a210-a4d5672afc5a")
+		)
+		(pad "2" smd roundrect
+			(at 0.51 0)
+			(size 0.54 0.64)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TL_2")
+			(uuid "7bb9d46a-30b8-51f2-a926-a4e2dfadcb75")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "fn_optoelectronics_displays:OSLON_Black_3.75x3.75mm_PROVISIONAL"
+		(layer "F.Cu")
+		(uuid "e3102e31-d10f-570b-92f4-40cb36914d54")
+		(at 151 100)
+		(descr "ams OSRAM OSLON Black, for example SFH 4715B: 3.75 mm square, 2.29 mm high, pad 1 cathode, 2 anode, 3 heat sink. PROVISIONAL LAND PATTERN: check it against the datasheet before an order. 3D model: a box, a stand-in")
+		(tags "LED infrared OSLON Black SFH 4715B")
+		(property "Reference" "D2"
+			(at 0 -2.9 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ab01a9cd-a501-5ef9-badc-badbcb74d689")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SFH 4715B"
+			(at 0 2.9 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ed30dac5-5338-54e2-b7a5-42d5f99b54dd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37131eab-a1f8-5543-a2d9-26cbb9e7acd5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Infrared LED, 858 nm, 80 degree beam, 1.55 V at 1 A"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b79eeb3-0246-5e91-b0d2-95ccdd13ab01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SFH 4715B"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "940b172a-9eef-5454-8524-804dfa6f8bd1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ams OSRAM"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8449cc6-c317-5c0e-9fec-542eab2aae30")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/f17e185a-c0cc-5c59-8e59-199b90dc755e")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.975 -1.975)
+			(end 1.975 -1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "b24af56a-065d-5355-9a2a-3530c55b25a0")
+		)
+		(fp_line
+			(start -1.975 1.975)
+			(end -1.975 -1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "48102979-1362-51a5-b333-64fdbcfb3ff3")
+		)
+		(fp_line
+			(start 1.975 -1.975)
+			(end 1.975 1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "9e6aa9f5-1e4a-5ad4-aa09-dc52bf05797e")
+		)
+		(fp_line
+			(start 1.975 1.975)
+			(end -1.975 1.975)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "4e937e94-eec2-5406-96dc-31141eb80640")
+		)
+		(fp_line
+			(start -1.875 -1.875)
+			(end 1.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "255d914d-f3e8-55d3-aa61-82143b2f6c85")
+		)
+		(fp_line
+			(start -1.875 -0.875)
+			(end -0.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "78742680-af7e-516b-8e79-abdb8f6c0dad")
+		)
+		(fp_line
+			(start -1.875 1.875)
+			(end -1.875 -1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8ba10fb3-3b51-5543-a0ad-2d9b102b1a09")
+		)
+		(fp_line
+			(start 1.875 -1.875)
+			(end 1.875 1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "62785b89-a743-59d1-959a-43328b9e871d")
+		)
+		(fp_line
+			(start 1.875 1.875)
+			(end -1.875 1.875)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8ec814d5-8475-5910-ab00-21e5b71fa71e")
+		)
+		(pad "1" smd roundrect
+			(at 1.45 0)
+			(size 0.6 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "/Lights/FR_K")
+			(uuid "c3cba730-4bd0-5777-94d9-3b22f4d57fc3")
+		)
+		(pad "2" smd roundrect
+			(at -1.45 0)
+			(size 0.6 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "/Lights/FR_A")
+			(uuid "ab7ddbe4-7119-5309-91b9-c5ea560d51a2")
+		)
+		(pad "3" smd roundrect
+			(at 0 0)
+			(size 1.5 3.2)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.1)
+			(net "unconnected-(D2-PAD-Pad3)")
+			(uuid "15a63ac9-9204-55bf-b196-cc4f411d5f7d")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3d_models/OSLON_Black_standin.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0402_1005Metric"
+		(layer "F.Cu")
+		(uuid "ea8caf6b-bb22-5d1d-90f4-968661f9e66a")
+		(at 151 102.5)
+		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor")
+		(property "Reference" "RT2"
+			(at 0 -1.17 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d92c1c3b-1e27-584f-bb78-47ec98a43edd")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "10k B3380"
+			(at 0 1.17 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4041454a-fac5-5430-827a-0f86d4059066")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b54f67b-70a5-5b1e-bd7f-0a51df33f9fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Temperature dependent resistor, negative temperature coefficient"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfdd5a58-3285-5a3e-8eb5-4cd1fe3ca144")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2bea9e7a-8c03-5b7e-bc26-c6ae5c2a55d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "NCP15XH103F03RC"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1402591-17af-5ad2-9976-85fef93dd63c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd5ad891-d60a-5ef2-8680-b2cb389274a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/4e8ca41f-d394-50d1-b63a-4698da4ae3fd")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr smd exclude_from_bom dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.153641 -0.38)
+			(end 0.153641 -0.38)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "bea069b5-ad99-5d01-b96f-44369fdd15d6")
+		)
+		(fp_line
+			(start -0.153641 0.38)
+			(end 0.153641 0.38)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "33ab2e20-87be-5086-852a-37a37a328fbb")
+		)
+		(fp_rect
+			(start -0.93 -0.47)
+			(end 0.93 0.47)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "5e8f9008-2426-54a3-8d79-1bc406d8d4c1")
+		)
+		(fp_rect
+			(start -0.525 -0.27)
+			(end 0.525 0.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "4f550e77-ed54-5c31-a0e3-b90ede2fee2d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f68d1fe7-8bd7-50f1-b79b-12142a8b7e27")
+			(effects
+				(font
+					(size 0.26 0.26)
+					(thickness 0.04)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.51 0)
+			(size 0.54 0.64)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TR_1")
+			(uuid "aa4eeae4-25ab-528b-9d00-f8277d1bade7")
+		)
+		(pad "2" smd roundrect
+			(at 0.51 0)
+			(size 0.54 0.64)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TR_2")
+			(uuid "b6a2e564-488c-58a7-90e5-fe1e80f63859")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+		(layer "F.Cu")
+		(uuid "f04b6804-4fe7-5ccd-bc7e-d38246b5c958")
+		(at 140.9 104.25)
+		(descr "Wire Pad, Square, SMD Pad,  1mm x 2mm")
+		(tags "MeasurementPoint Square SMDPad 1mmx2mm ")
+		(property "Reference" "J4"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "56556a7c-329e-57a2-ad7e-35f03c6837e0")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Board F, J2 pin 3"
+			(at 0 2.54 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6418192-ccf0-5ed3-a720-a27846ac314d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b11d7804-b1e7-55a9-a716-2980f20bac8e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "59b284b7-2a21-58ac-92af-9064b7069b94")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/f97e6393-bc22-5a59-8453-07e789f20259/1de25ec5-82b9-5bda-bc01-a15d612fcaec")
+		(sheetname "/Lights/")
+		(sheetfile "lights.kicad_sch")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -0.75 -1.25)
+			(end 0.75 1.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "e5a19ab5-29ef-5c2f-a95f-5ef37883d856")
+		)
+		(fp_rect
+			(start -0.65 -1.15)
+			(end 0.65 1.15)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2b051dfa-7cb6-5932-b62f-ff24ed65360c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "26b7a39c-7577-5c58-98b1-b50f3d1225f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0)
+			(size 1 2)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "/Lights/TL_2")
+			(uuid "9fc52f0f-6a18-5e08-bfb6-4cd1258744a0")
+		)
+		(embedded_fonts no)
+	)
+	(gr_arc
+		(start 136.3 98.15)
+		(mid 136.446446 97.796446)
+		(end 136.8 97.65)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b1fb5139-35f3-5255-b7f9-07501ef8f723")
+	)
+	(gr_line
+		(start 136.3 105.05)
+		(end 136.3 98.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "d502b020-10af-5ba4-8d9f-c760a8f92872")
+	)
+	(gr_line
+		(start 136.8 97.65)
+		(end 143.2 97.65)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "73e12e1b-4167-5cdf-8940-7bb5878518d6")
+	)
+	(gr_arc
+		(start 136.8 105.55)
+		(mid 136.446446 105.403553)
+		(end 136.3 105.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "fc35a203-64a9-5160-8865-2c749005c60a")
+	)
+	(gr_arc
+		(start 143.2 97.65)
+		(mid 143.553553 97.796446)
+		(end 143.7 98.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a0c9eae3-7b6a-59e3-9169-ac2fd98ca7b1")
+	)
+	(gr_line
+		(start 143.2 105.55)
+		(end 136.8 105.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "8623db52-a046-5a97-a7be-dd835fcd53a3")
+	)
+	(gr_line
+		(start 143.7 98.15)
+		(end 143.7 105.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7fdc14e8-1ae4-58f5-95c8-dbc3ba374bbc")
+	)
+	(gr_arc
+		(start 143.7 105.05)
+		(mid 143.553553 105.403553)
+		(end 143.2 105.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "fef5e534-56bc-5af1-8e95-2dea1216f5ad")
+	)
+	(gr_arc
+		(start 147.3 98.15)
+		(mid 147.446446 97.796446)
+		(end 147.8 97.65)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "e9ea3194-743a-598f-afe2-c399088dcc0b")
+	)
+	(gr_line
+		(start 147.3 105.05)
+		(end 147.3 98.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b9bbe12d-2a88-5c3b-81a8-dbc6a69b416d")
+	)
+	(gr_line
+		(start 147.8 97.65)
+		(end 154.2 97.65)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "ec6ee011-9d61-54e0-8bac-d99494c5d751")
+	)
+	(gr_arc
+		(start 147.8 105.55)
+		(mid 147.446446 105.403553)
+		(end 147.3 105.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "d1eabf5d-79eb-5603-a50c-f2d8bb24eda0")
+	)
+	(gr_arc
+		(start 154.2 97.65)
+		(mid 154.553553 97.796446)
+		(end 154.7 98.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "d46e45d1-250d-54d5-8562-a5f7a32f265c")
+	)
+	(gr_line
+		(start 154.2 105.55)
+		(end 147.8 105.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "49376d40-36c1-5781-a0ba-9e24aa01db3b")
+	)
+	(gr_line
+		(start 154.7 98.15)
+		(end 154.7 105.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "fd2b64db-b0cc-5924-863c-6e60ba922e56")
+	)
+	(gr_arc
+		(start 154.7 105.05)
+		(mid 154.553553 105.403553)
+		(end 154.2 105.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "88e495a3-5b90-54ca-aa7d-65cde5f3c7c8")
+	)
+	(gr_arc
+		(start 161 105)
+		(mid 162 104)
+		(end 163 105)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "f3ebdc9a-925f-517f-bf99-32a49775bcf7")
+	)
+	(gr_line
+		(start 161 105.987482)
+		(end 161 105)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "972405f0-ed96-5e54-8bed-b43ba0a02336")
+	)
+	(gr_arc
+		(start 161 105.987482)
+		(mid 162 97.1)
+		(end 163 105.987482)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "b39b0b1b-2261-57fb-92b3-f4c85a7d76e3")
+	)
+	(gr_line
+		(start 163 105.987482)
+		(end 163 105)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "72b96815-353c-5cf0-a894-a8b74eec9bbc")
+	)
+	(gr_text "+"
+		(at 137.3 102.45 0)
+		(layer "F.SilkS")
+		(uuid "ad640f15-c8fa-5892-a51f-d18682cbc972")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "T"
+		(at 140 105.05 0)
+		(layer "F.SilkS")
+		(uuid "7714bb8a-ea8a-5528-83cf-df53d82e9db5")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 142.7 102.45 0)
+		(layer "F.SilkS")
+		(uuid "2e61677b-8d46-5443-b9ab-b42f43787816")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 148.3 102.45 0)
+		(layer "F.SilkS")
+		(uuid "ed76dba5-4257-5cbc-bdeb-db28ea1d4fa6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "T"
+		(at 151 105.05 0)
+		(layer "F.SilkS")
+		(uuid "6d5c6986-346d-5611-a0c1-d005e49ba32f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 153.7 102.45 0)
+		(layer "F.SilkS")
+		(uuid "1d154cf5-86d1-5b86-83e2-478329e61c62")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 158.75 101.4 0)
+		(layer "F.SilkS")
+		(uuid "64fe99cd-20da-5548-b440-1a269020dc49")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 165.25 101.4 0)
+		(layer "F.SilkS")
+		(uuid "52224caa-5a6d-5040-b6a7-85a66e7e2712")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "FLOOD LEFT"
+		(at 140 96 0)
+		(layer "Dwgs.User")
+		(uuid "6dbe81a3-eb59-5373-bb1e-0f29646dd4d1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "FLOOD RIGHT"
+		(at 151 96 0)
+		(layer "Dwgs.User")
+		(uuid "727442bb-c461-5d31-8419-56a6ed853407")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "${BOARD_NAME}, REV ${REVISION}, fusion_nods"
+		(at 151 109 0)
+		(layer "Dwgs.User")
+		(uuid "bdb737d1-1b6c-5194-8651-8ce65636611b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "1.0 mm ALUMINIUM CORE, 35 um COPPER ON ONE SIDE, BLACK MASK, LEAD-FREE HASL"
+		(at 151 110.5 0)
+		(layer "Dwgs.User")
+		(uuid "3351c612-d905-5ba4-a713-ea8263df5931")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "LED LAND PATTERN IS PROVISIONAL: CHECK IT BEFORE ORDERING (Q-70)"
+		(at 151 112 0)
+		(layer "Dwgs.User")
+		(uuid "eee0cb39-ac9f-5469-84ab-deebfa97092f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SPOT"
+		(at 162 96 0)
+		(layer "Dwgs.User")
+		(uuid "8def2220-16e4-5668-8fa7-b8d135f2deb7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(segment
+		(start 139.1 102.92)
+		(end 139.1 104.25)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_1")
+		(uuid "027f2433-b00e-5b42-80b0-5105caa8c2b4")
+	)
+	(segment
+		(start 139.49 102.5)
+		(end 139.1 102.92)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_1")
+		(uuid "3ef2696d-26d0-59a9-b9dd-803f5db8e8eb")
+	)
+	(segment
+		(start 140.9 102.92)
+		(end 140.9 104.25)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_2")
+		(uuid "0549318a-4a2a-5413-80b4-84dc1489facf")
+	)
+	(segment
+		(start 140.51 102.5)
+		(end 140.9 102.92)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_2")
+		(uuid "2d24986b-2d16-5678-99c6-fce40ae52dbc")
+	)
+	(segment
+		(start 150.1 102.92)
+		(end 150.1 104.25)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TR_1")
+		(uuid "333401de-8e7b-518e-a342-9fbfba8b1a9d")
+	)
+	(segment
+		(start 150.49 102.5)
+		(end 150.1 102.92)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TR_1")
+		(uuid "bdd1471a-1072-5a67-9500-435c4d6032d0")
+	)
+	(segment
+		(start 151.51 102.5)
+		(end 151.9 102.92)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TR_2")
+		(uuid "5ba0775e-e0c9-547b-b0e6-4dabb561e95b")
+	)
+	(segment
+		(start 151.9 102.92)
+		(end 151.9 104.25)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TR_2")
+		(uuid "b3054690-fd84-5b1b-8250-d49b4650a63d")
+	)
+	(zone
+		(net "unconnected-(D2-PAD-Pad3)")
+		(layer "F.Cu")
+		(uuid "06862d75-16a2-5029-98fc-d936d2fd0276")
+		(name "D2 heat")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 150.25 98) (xy 151.75 98) (xy 151.75 101.75) (xy 150.25 101.75)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 151.643101 98.005022) (xy 151.655431 98.008642) (xy 151.71421 98.046414) (xy 151.743237 98.109969)
+				(xy 151.7445 98.12762) (xy 151.7445 98.507268) (xy 151.744697 98.517304) (xy 151.744903 98.522537)
+				(xy 151.744999 98.527409) (xy 151.744999 101.472586) (xy 151.744904 101.477439) (xy 151.744698 101.482689)
+				(xy 151.7445 101.492747) (xy 151.7445 101.624118) (xy 151.724815 101.691157) (xy 151.70162 101.717902)
+				(xy 151.701346 101.718139) (xy 151.646597 101.745518) (xy 151.639039 101.747163) (xy 151.612668 101.75)
+				(xy 150.39183 101.75) (xy 150.35689 101.744976) (xy 150.34456 101.741355) (xy 150.285784 101.703578)
+				(xy 150.256761 101.640021) (xy 150.2555 101.622379) (xy 150.2555 101.492722) (xy 150.25548 101.491737)
+				(xy 150.255303 101.482684) (xy 150.255096 101.47742) (xy 150.255 101.472547) (xy 150.255 98.52742)
+				(xy 150.255096 98.522549) (xy 150.255303 98.517282) (xy 150.2555 98.507252) (xy 150.2555 98.125881)
+				(xy 150.275185 98.058842) (xy 150.298206 98.032246) (xy 150.298486 98.032004) (xy 150.35342 98.004477)
+				(xy 150.360979 98.002833) (xy 150.387332 98) (xy 151.60817 98)
+			)
+		)
+	)
+	(zone
+		(net "/Lights/FL_A")
+		(layer "F.Cu")
+		(uuid "1d719345-da9c-5a38-bbc1-a1c39259b5ab")
+		(name "D1 anode")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 136.65 98) (xy 139 98) (xy 139 101.95) (xy 138.1 102.5) (xy 138.1 105.2) (xy 136.65 105.2)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 138.8931 98.005022) (xy 138.906115 98.008843) (xy 138.964895 98.046615) (xy 138.993922 98.110169)
+				(xy 138.994869 98.136664) (xy 138.9945 98.14182) (xy 138.9945 101.612674) (xy 138.99596 101.639938)
+				(xy 138.995963 101.63997) (xy 138.998788 101.666272) (xy 138.998887 101.666999) (xy 138.99892 101.667494)
+				(xy 138.998972 101.667976) (xy 138.998952 101.667978) (xy 139 101.683579) (xy 139 101.862626) (xy 138.994976 101.897563)
+				(xy 138.989441 101.916412) (xy 138.957143 101.970148) (xy 138.950696 101.97645) (xy 138.928678 101.993584)
+				(xy 138.1 102.499999) (xy 138.1 105.05817) (xy 138.094975 105.093114) (xy 138.09057 105.108112)
+				(xy 138.052827 105.166855) (xy 138.051458 105.168042) (xy 137.996597 105.195518) (xy 137.989039 105.197163)
+				(xy 137.962668 105.2) (xy 136.79183 105.2) (xy 136.756889 105.194975) (xy 136.74189 105.19057) (xy 136.683144 105.152827)
+				(xy 136.681957 105.151458) (xy 136.654477 105.096583) (xy 136.652832 105.089021) (xy 136.65 105.062668)
+				(xy 136.65 98.141829) (xy 136.655023 98.106893) (xy 136.659427 98.091895) (xy 136.697172 98.033144)
+				(xy 136.698541 98.031957) (xy 136.75342 98.004477) (xy 136.760979 98.002833) (xy 136.787332 98)
+				(xy 138.85817 98)
+			)
+		)
+	)
+	(zone
+		(net "/Lights/SP_K")
+		(layer "F.Cu")
+		(uuid "2ee9f707-dc1d-5b0b-b987-192dd3cc8738")
+		(name "D3 cathode")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 163.35 105.524283) (xy 163.761205 105.357746) (xy 164.152282 105.148264) (xy 164.518763 104.898231)
+				(xy 164.856458 104.610505) (xy 165.161509 104.288374) (xy 165.430429 103.93552) (xy 165.660145 103.555974)
+				(xy 165.848031 103.154075) (xy 165.991942 102.734415) (xy 166.09023 102.301791) (xy 166.141775 101.861147)
+				(xy 166.145986 101.417518) (xy 166.102815 100.975974) (xy 166.012756 100.541562) (xy 165.876837 100.119247)
+				(xy 165.696613 99.713854) (xy 165.474143 99.330016) (xy 165.211969 98.97212) (xy 164.913088 98.644257)
+				(xy 164.580915 98.350173) (xy 164.219247 98.093229) (xy 163.832216 97.876361) (xy 163.424246 97.702049)
+				(xy 163 97.572283) (xy 163 103.4) (xy 163.35 103.7)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 163.171555 97.624757) (xy 163.414738 97.69914) (xy 163.421032 97.701251) (xy 163.427227 97.703515)
+				(xy 163.433383 97.705952) (xy 163.804012 97.86431) (xy 163.823081 97.872458) (xy 163.829084 97.875215)
+				(xy 163.835026 97.878139) (xy 163.840893 97.881223) (xy 164.210571 98.088368) (xy 164.216246 98.09175)
+				(xy 164.221839 98.095288) (xy 164.227353 98.098987) (xy 164.474224 98.274375) (xy 164.572811 98.344416)
+				(xy 164.578104 98.348393) (xy 164.58329 98.352512) (xy 164.588349 98.356754) (xy 164.905633 98.637657)
+				(xy 164.910479 98.642184) (xy 164.915202 98.646839) (xy 164.919797 98.651617) (xy 165.205263 98.964764)
+				(xy 165.209597 98.969782) (xy 165.213781 98.974896) (xy 165.217841 98.980137) (xy 165.468263 99.321989)
+				(xy 165.472044 99.327452) (xy 165.475661 99.332989) (xy 165.479131 99.338624) (xy 165.691628 99.705255)
+				(xy 165.694791 99.711064) (xy 165.697786 99.716932) (xy 165.700648 99.72293) (xy 165.8728 100.110167)
+				(xy 165.875333 100.116303) (xy 165.877693 100.122483) (xy 165.879889 100.128731) (xy 166.0097 100.53207)
+				(xy 166.011561 100.538429) (xy 166.013257 100.544858) (xy 166.014777 100.551316) (xy 166.100793 100.966225)
+				(xy 166.101964 100.972742) (xy 166.102958 100.979274) (xy 166.103781 100.985863) (xy 166.145018 101.407631)
+				(xy 166.145486 101.414254) (xy 166.145776 101.420854) (xy 166.14589 101.427474) (xy 166.141869 101.85119)
+				(xy 166.141629 101.857823) (xy 166.141212 101.864431) (xy 166.140618 101.871028) (xy 166.091386 102.291893)
+				(xy 166.090442 102.298442) (xy 166.089322 102.304974) (xy 166.088025 102.311489) (xy 165.994145 102.724713)
+				(xy 165.992502 102.731144) (xy 165.990692 102.737512) (xy 165.988711 102.743833) (xy 165.851259 103.144658)
+				(xy 165.84894 103.150874) (xy 165.846458 103.157019) (xy 165.843813 103.163094) (xy 165.664359 103.546956)
+				(xy 165.661394 103.552881) (xy 165.658275 103.558718) (xy 165.654992 103.564485) (xy 165.435585 103.926997)
+				(xy 165.432011 103.932561) (xy 165.428273 103.938053) (xy 165.424387 103.943446) (xy 165.167543 104.280455)
+				(xy 165.163385 104.285619) (xy 165.159101 104.290657) (xy 165.154672 104.295592) (xy 164.863296 104.603282)
+				(xy 164.858622 104.607961) (xy 164.85383 104.612509) (xy 164.848887 104.616954) (xy 164.526327 104.891783)
+				(xy 164.521166 104.895947) (xy 164.515911 104.89996) (xy 164.510538 104.903841) (xy 164.425626 104.961772)
+				(xy 164.272324 105.066364) (xy 164.272323 105.066365) (xy 164.160502 105.142654) (xy 164.154928 105.146243)
+				(xy 164.149265 105.149678) (xy 164.143506 105.152963) (xy 163.769982 105.353043) (xy 163.76406 105.356015)
+				(xy 163.758063 105.358826) (xy 163.75292 105.360956) (xy 163.751982 105.36148) (xy 163.53707 105.448518)
+				(xy 163.502809 105.456976) (xy 163.491211 105.45813) (xy 163.488999 105.45835) (xy 163.449953 105.450989)
+				(xy 163.446459 105.451205) (xy 163.444096 105.449885) (xy 163.42034 105.445406) (xy 163.397611 105.423909)
+				(xy 163.385466 105.417122) (xy 163.380405 105.407634) (xy 163.369579 105.397395) (xy 163.366854 105.392718)
+				(xy 163.361118 105.371478) (xy 163.352582 105.355475) (xy 163.353557 105.343478) (xy 163.35 105.330302)
+				(xy 163.35 103.7) (xy 163.056839 103.448719) (xy 163.033582 103.422168) (xy 163.020045 103.40135)
+				(xy 163.000002 103.334417) (xy 163 103.333753) (xy 163 103.323565) (xy 163.001263 103.30591) (xy 163.002898 103.294543)
+				(xy 163.002899 103.294537) (xy 163.0055 103.25817) (xy 163.0055 97.744166) (xy 163.025185 97.677127)
+				(xy 163.077989 97.631372) (xy 163.111849 97.621428) (xy 163.117638 97.620596)
+			)
+		)
+	)
+	(zone
+		(net "/Lights/FR_K")
+		(layer "F.Cu")
+		(uuid "43472ad8-aa48-56fb-9f2b-5e124d9b7b74")
+		(name "D2 cathode")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 154.35 98) (xy 152 98) (xy 152 101.95) (xy 152.9 102.5) (xy 152.9 105.2) (xy 154.35 105.2)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 154.293039 98.019685) (xy 154.338794 98.072489) (xy 154.35 98.124) (xy 154.35 105.076) (xy 154.330315 105.143039)
+				(xy 154.277511 105.188794) (xy 154.226 105.2) (xy 153.024 105.2) (xy 152.956961 105.180315) (xy 152.911206 105.127511)
+				(xy 152.9 105.076) (xy 152.9 102.5) (xy 152.05934 101.986263) (xy 152.012401 101.934509) (xy 152 101.880456)
+				(xy 152 101.492742) (xy 152.000383 101.483008) (xy 152.000498 101.481528) (xy 152.0005 101.481519)
+				(xy 152.000499 98.518482) (xy 152.000499 98.518481) (xy 152.000499 98.518477) (xy 152.000382 98.51699)
+				(xy 152 98.507267) (xy 152 98.124) (xy 152.019685 98.056961) (xy 152.072489 98.011206) (xy 152.124 98)
+				(xy 154.226 98)
+			)
+		)
+	)
+	(zone
+		(net "/Lights/FR_A")
+		(layer "F.Cu")
+		(uuid "9414fdab-1270-508f-a09e-329eafa2eac0")
+		(name "D2 anode")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 147.65 98) (xy 150 98) (xy 150 101.95) (xy 149.1 102.5) (xy 149.1 105.2) (xy 147.65 105.2)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 149.943039 98.019685) (xy 149.988794 98.072489) (xy 150 98.124) (xy 150 98.507252) (xy 149.999618 98.516975)
+				(xy 149.9995 98.518475) (xy 149.9995 101.481518) (xy 149.999617 101.482991) (xy 150 101.492727)
+				(xy 150 101.880456) (xy 149.980315 101.947495) (xy 149.94066 101.986263) (xy 149.1 102.5) (xy 149.1 105.076)
+				(xy 149.080315 105.143039) (xy 149.027511 105.188794) (xy 148.976 105.2) (xy 147.774 105.2) (xy 147.706961 105.180315)
+				(xy 147.661206 105.127511) (xy 147.65 105.076) (xy 147.65 98.124) (xy 147.669685 98.056961) (xy 147.722489 98.011206)
+				(xy 147.774 98) (xy 149.876 98)
+			)
+		)
+	)
+	(zone
+		(net "unconnected-(D3-PAD-Pad3)")
+		(layer "F.Cu")
+		(uuid "a00747b8-a63b-5169-805c-54c87f2695d3")
+		(name "D3 heat")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 162.75 97.518333) (xy 162.501533 97.480417) (xy 162.251227 97.457611) (xy 162 97.45) (xy 161.748772 97.457611)
+				(xy 161.498466 97.480417) (xy 161.25 97.518333) (xy 161.25 103.4) (xy 162.75 103.4)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 162.005611 97.450169) (xy 162.245602 97.457439) (xy 162.249349 97.45761) (xy 162.25088 97.457703)
+				(xy 162.253091 97.457837) (xy 162.256794 97.458118) (xy 162.489604 97.479329) (xy 162.495923 97.479905)
+				(xy 162.499631 97.480299) (xy 162.503403 97.480758) (xy 162.507026 97.481255) (xy 162.627085 97.499576)
+				(xy 162.660856 97.50981) (xy 162.675025 97.516429) (xy 162.727421 97.562625) (xy 162.730884 97.568117)
+				(xy 162.75 97.634263) (xy 162.75 103.25817) (xy 162.744975 103.293114) (xy 162.74057 103.308112)
+				(xy 162.702827 103.366855) (xy 162.701458 103.368042) (xy 162.646597 103.395518) (xy 162.639039 103.397163)
+				(xy 162.612668 103.4) (xy 161.39183 103.4) (xy 161.35689 103.394976) (xy 161.34456 103.391355) (xy 161.285784 103.353578)
+				(xy 161.256761 103.290021) (xy 161.2555 103.272379) (xy 161.2555 103.092722) (xy 161.25548 103.091737)
+				(xy 161.255303 103.082684) (xy 161.255096 103.07742) (xy 161.255 103.072547) (xy 161.255 100.12742)
+				(xy 161.255096 100.122549) (xy 161.255303 100.117282) (xy 161.2555 100.107252) (xy 161.2555 97.739882)
+				(xy 161.254743 97.720226) (xy 161.253275 97.701201) (xy 161.253272 97.701192) (xy 161.252336 97.695654)
+				(xy 161.252966 97.695547) (xy 161.25 97.672699) (xy 161.25 97.642675) (xy 161.255023 97.607739)
+				(xy 161.259427 97.592741) (xy 161.29719 97.533974) (xy 161.298384 97.532938) (xy 161.302098 97.52972)
+				(xy 161.364601 97.500844) (xy 161.492935 97.48126) (xy 161.496604 97.480757) (xy 161.500371 97.480299)
+				(xy 161.504063 97.479907) (xy 161.743207 97.458118) (xy 161.74686 97.45784) (xy 161.750682 97.457607)
+				(xy 161.754322 97.457441) (xy 161.994388 97.450169) (xy 161.998142 97.450113) (xy 162.001858 97.450113)
+			)
+		)
+	)
+	(zone
+		(net "/Lights/SP_A")
+		(layer "F.Cu")
+		(uuid "a261ea30-b1ba-5adc-b017-e3ef88c681a9")
+		(name "D3 anode")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 160.65 105.524283) (xy 160.238794 105.357746) (xy 159.847717 105.148264) (xy 159.481236 104.898231)
+				(xy 159.143541 104.610505) (xy 158.83849 104.288374) (xy 158.56957 103.93552) (xy 158.339854 103.555974)
+				(xy 158.151968 103.154075) (xy 158.008057 102.734415) (xy 157.909769 102.301791) (xy 157.858224 101.861147)
+				(xy 157.854013 101.417518) (xy 157.897184 100.975974) (xy 157.987243 100.541562) (xy 158.123162 100.119247)
+				(xy 158.303386 99.713854) (xy 158.525856 99.330016) (xy 158.78803 98.97212) (xy 159.086911 98.644257)
+				(xy 159.419084 98.350173) (xy 159.780752 98.093229) (xy 160.167783 97.876361) (xy 160.575753 97.702049)
+				(xy 161 97.572283) (xy 161 103.4) (xy 160.65 103.7)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 160.968795 97.657632) (xy 160.998532 97.720857) (xy 161 97.739882) (xy 161 100.107252) (xy 160.999618 100.116975)
+				(xy 160.9995 100.118475) (xy 160.9995 103.081518) (xy 160.999617 103.082991) (xy 161 103.092727)
+				(xy 161 103.342968) (xy 160.980315 103.410007) (xy 160.956698 103.437116) (xy 160.65 103.7) (xy 160.65 105.34028)
+				(xy 160.630315 105.407319) (xy 160.577511 105.453074) (xy 160.508353 105.463018) (xy 160.479453 105.455212)
+				(xy 160.244943 105.360236) (xy 160.23294 105.35461) (xy 159.853567 105.151397) (xy 159.842239 105.144526)
+				(xy 159.486711 104.901966) (xy 159.476189 104.893931) (xy 159.148592 104.614809) (xy 159.138981 104.60569)
+				(xy 158.843044 104.293183) (xy 158.834469 104.283098) (xy 158.573593 103.940799) (xy 158.566134 103.929843)
+				(xy 158.34329 103.561651) (xy 158.337042 103.549959) (xy 158.154779 103.160088) (xy 158.149815 103.147797)
+				(xy 158.127592 103.082991) (xy 158.010209 102.740692) (xy 158.006587 102.727945) (xy 157.911238 102.308256)
+				(xy 157.908997 102.295192) (xy 157.858992 101.86772) (xy 157.858161 101.854525) (xy 157.854076 101.424161)
+				(xy 157.854658 101.41092) (xy 157.896539 100.982561) (xy 157.898529 100.969482) (xy 157.985897 100.548052)
+				(xy 157.989277 100.535241) (xy 158.121129 100.125562) (xy 158.125849 100.113201) (xy 158.300701 99.719892)
+				(xy 158.306704 99.708127) (xy 158.522535 99.335744) (xy 158.529765 99.324679) (xy 158.784118 98.977459)
+				(xy 158.792494 98.967222) (xy 159.082444 98.649156) (xy 159.091872 98.639864) (xy 159.414128 98.35456)
+				(xy 159.424471 98.346345) (xy 159.775355 98.097063) (xy 159.786534 98.089988) (xy 160.161997 97.879602)
+				(xy 160.173879 97.873755) (xy 160.569665 97.704649) (xy 160.582089 97.70011) (xy 160.839731 97.621304)
+				(xy 160.909596 97.62052)
+			)
+		)
+	)
+	(zone
+		(net "unconnected-(D1-PAD-Pad3)")
+		(layer "F.Cu")
+		(uuid "a3e6d101-a462-5009-a7ef-550c1e5a0b87")
+		(name "D1 heat")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 139.25 98) (xy 140.75 98) (xy 140.75 101.75) (xy 139.25 101.75)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 140.643101 98.005022) (xy 140.655431 98.008642) (xy 140.71421 98.046414) (xy 140.743237 98.109969)
+				(xy 140.7445 98.12762) (xy 140.7445 98.507268) (xy 140.744697 98.517304) (xy 140.744903 98.522537)
+				(xy 140.744999 98.527409) (xy 140.744999 101.472586) (xy 140.744904 101.477439) (xy 140.744698 101.482689)
+				(xy 140.7445 101.492747) (xy 140.7445 101.624118) (xy 140.724815 101.691157) (xy 140.70162 101.717902)
+				(xy 140.701346 101.718139) (xy 140.646597 101.745518) (xy 140.639039 101.747163) (xy 140.612668 101.75)
+				(xy 139.39183 101.75) (xy 139.356889 101.744975) (xy 139.34189 101.74057) (xy 139.283144 101.702827)
+				(xy 139.281957 101.701458) (xy 139.254477 101.646583) (xy 139.252832 101.639021) (xy 139.25 101.612668)
+				(xy 139.25 98.141829) (xy 139.255023 98.106893) (xy 139.259427 98.091895) (xy 139.297172 98.033144)
+				(xy 139.298541 98.031957) (xy 139.35342 98.004477) (xy 139.360979 98.002833) (xy 139.387332 98)
+				(xy 140.60817 98)
+			)
+		)
+	)
+	(zone
+		(net "/Lights/FL_K")
+		(layer "F.Cu")
+		(uuid "b77b2e2f-955c-57cf-ae5b-53b063a55eb2")
+		(name "D1 cathode")
+		(hatch edge 0.5)
+		(connect_pads yes
+			(clearance 0.25)
+		)
+		(min_thickness 0.25)
+		(fill yes
+			(thermal_gap 0.25)
+			(thermal_bridge_width 0.3)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 143.35 98) (xy 141 98) (xy 141 101.95) (xy 141.9 102.5) (xy 141.9 105.2) (xy 143.35 105.2)
+			)
+		)
+		(filled_polygon
+			(layer "F.Cu")
+			(pts
+				(xy 143.293039 98.019685) (xy 143.338794 98.072489) (xy 143.35 98.124) (xy 143.35 105.076) (xy 143.330315 105.143039)
+				(xy 143.277511 105.188794) (xy 143.226 105.2) (xy 142.024 105.2) (xy 141.956961 105.180315) (xy 141.911206 105.127511)
+				(xy 141.9 105.076) (xy 141.9 102.5) (xy 141.05934 101.986263) (xy 141.012401 101.934509) (xy 141 101.880456)
+				(xy 141 101.492742) (xy 141.000383 101.483008) (xy 141.000498 101.481528) (xy 141.0005 101.481519)
+				(xy 141.000499 98.518482) (xy 141.000499 98.518481) (xy 141.000499 98.518477) (xy 141.000382 98.51699)
+				(xy 141 98.507267) (xy 141 98.124) (xy 141.019685 98.056961) (xy 141.072489 98.011206) (xy 141.124 98)
+				(xy 143.226 98)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
