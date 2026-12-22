@@ -512,14 +512,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(at 0 0 0)
+			(layer "F.Fab")
 			(uuid "2e7a5037-6f29-5df9-92f1-7dac10b380aa")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -561,7 +560,7 @@
 		(path "/bbb81bb2-5489-5251-b07b-8ae7523f7755/4375623e-5564-5d40-9a7a-cb52b9c000b9")
 		(sheetname "/Interface and buttons/")
 		(sheetfile "interface.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -1119,14 +1118,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(at 0 0 0)
+			(layer "F.Fab")
 			(uuid "5ae9d687-d7ce-5818-9236-6f9b92c089c6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -1168,7 +1166,7 @@
 		(path "/ec90c03f-94d8-598b-95dd-7a10b8cb591f/79e0a042-1a24-5c64-8456-eca5f5a9c39b")
 		(sheetname "/Illuminator drivers/")
 		(sheetfile "illuminator.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -2229,14 +2227,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(at 0 0 0)
+			(layer "F.Fab")
 			(uuid "ee08c5b0-cba3-5a0b-923c-4dd41ec72732")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -2278,7 +2275,7 @@
 		(path "/bbb81bb2-5489-5251-b07b-8ae7523f7755/9ac52f62-1c8d-57fc-a739-c5ecfe0abb67")
 		(sheetname "/Interface and buttons/")
 		(sheetfile "interface.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4311,14 +4308,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(at 0 0 0)
+			(layer "F.Fab")
 			(uuid "f8bb6ed8-b3a0-54b4-8630-cf57087a0e08")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -4360,7 +4356,7 @@
 		(path "/bbb81bb2-5489-5251-b07b-8ae7523f7755/0315ea48-5c16-5a41-b584-715b3fdaac52")
 		(sheetname "/Interface and buttons/")
 		(sheetfile "interface.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -5335,14 +5331,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(at 0 0 0)
+			(layer "F.Fab")
 			(uuid "003f8545-6404-5f01-96f4-2a0b15ae6edf")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -5384,7 +5379,7 @@
 		(path "/ec90c03f-94d8-598b-95dd-7a10b8cb591f/bd31aa49-8977-5852-91a5-93ed1ad9db95")
 		(sheetname "/Illuminator drivers/")
 		(sheetfile "illuminator.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)

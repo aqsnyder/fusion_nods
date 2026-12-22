@@ -1,0 +1,17 @@
+{
+  "sides": ["Outer", "Inner"],
+  "remarks": [
+    "Nothing has been ordered. This is for revision 0.1.",
+    "The outer side has the buttons, the inner side the drivers and both connectors. Reflow the inner side first and the buttons last.",
+    "The soft heat pad to the housing (part FN-115) lies over U1, U2, L1 and L2 on the inner side. Leave no solder balls or wires there."
+  ],
+  "notes": {
+    "J2": "The footprint is KiCad's 5-way made one pitch wider. Check it against Molex's drawing before you order boards.",
+    "J1": "The flat cable goes in from the lower edge.",
+    "R25, R35": "Sense resistors, 0.11 Ω. They set the LED current: never fit a lower value.",
+    "F1": "3 A fuse in the battery line.",
+    "SW1, SW2, SW3": "Do not wash the board after these are fitted, unless Alps's data sheet allows it."
+  },
+  "no_part": {"FID": "fiducial"},
+  "order_note": "Fit J1 and J2 last on the inner side, and the buttons last on the outer side."
+}

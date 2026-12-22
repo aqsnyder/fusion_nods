@@ -2383,10 +2383,10 @@
 		)
 		(uuid "b5f4a0ce-0c4b-52c4-bcc2-54ff11903a1c")
 	)
-	(text_box "LEVEL AND STROBE\nLEVEL is a 3.3 V PWM of 50 kHz or more. 12 k and 10 k scale it to 0 to 1.5 V\nand 100 nF smooths it. The driver reads 0.65 V to 1.2 V at DIM as 5 % to 100\n% current: duty 43 % to 80 %. Above 80 % is full current, below 43 % is off.\nThe switch puts DIM on that voltage while the strobe is high and on ground\notherwise, so the level does not droop between strobes. Strobe and arm take\n1.8 V or 3.3 V logic."
+	(text_box "LEVEL AND STROBE\nLEVEL is a 3.3 V PWM of 50 kHz or more. 12 k over 10 k and 100 k (at DIM)\nscale it to 0 to 1.42 V, and 100 nF smooths it. The driver reads 0.65 V to 1.2\nV at DIM as 5 % to 100 % current: duty 46 % to 84.5 %. Above that is full\ncurrent, below 46 % is off.\nThe switch puts DIM on that voltage while the strobe is high and on ground\notherwise, so the level does not droop between strobes. Strobe and arm take\n1.8 V or 3.3 V logic."
 		(exclude_from_sim no)
 		(at 322.58 71.12 0)
-		(size 81.28 17)
+		(size 81.28 19.06)
 		(margins 1 1 1 1)
 		(stroke
 			(width 0.6)
