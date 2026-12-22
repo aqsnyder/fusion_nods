@@ -26,8 +26,10 @@ BOARDS = {
 TEXT = {
     "main-board": dict(
         axes="seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 66.6 mm ahead of the eyes",
-        top=[["FPGA, under a 0.7 mm pad that takes its heat into the housing", 2.4], ["elsewhere", 2.6], ["4.4 mm circles at the two holes on their own and the four inner ones: housing posts", 0]],
-        bottom=[["everywhere, so that the light wires can cross under the parts", 2.0], ["the strip y = -6.5 to -1.5, where the pod cables cross to their connectors", 1.0],
+        top=[["18 x 18 mm round x = 0.4, y = 2.2: the FPGA (1.4 at most), under a 0.7 mm pad and a boss of the housing", 1.4],
+             ["x = 9.3 to 22.6, y = -0.8 to 3.2, and 4.2 x 3.1 mm round x = 35.4, y = 4.4: converters under 0.75 mm pads", 1.6],
+             ["x = -19.6 to -8.9, y = -3.2 to 7.9: the memory, under a 0.7 mm pad", 1.1], ["elsewhere", 2.6], ["4.4 mm circles at the two holes on their own and the four inner ones: housing posts", 0]],
+        bottom=[["everywhere, so that the light wires can cross under the parts", 2.0], ["the strip y = -5.5 to -1, where the pod cables cross to their connectors, and two lanes at x = +-10.4, 3 mm wide, from there to the rear edge", 1.2],
                 ["the USB-C socket at the front edge; it stands 1 mm proud of the board", 3.4],
                 ["4.4 mm circles at the four inner holes: bosses of the bottom cover", 0], ["4 mm circles at the other two: screw heads", 0]],
         notes=["The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",

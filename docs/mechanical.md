@@ -19,14 +19,13 @@ DSP-5. Sections 8.1 and 10 of the [study](01-architecture-study.md) reason about
 - **The main board lies in a bay under the cameras,** and gives its heat to the housing.
 - **The battery pack sits at the rear of the helmet,** cabled to the head unit.
 
-## The model, v0.7, 2026-12-22
+## The model, v0.8, 2026-12-22
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-220 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
-their pins and stop at 58 and 72 mm. The camera, screen, battery and button boards in it are the real ones: the KiCad layouts with
-every component on them. The main board is still a simplified block. How it is built and changed:
-[`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 65
+226 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. How it is
+built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 65
 part numbers, or who can make it:
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
@@ -52,10 +51,10 @@ part numbers, or who can make it:
 | Size at 64 mm eye spacing | 109 mm wide, 78 mm high, front of the thermal lens 84 mm ahead of the eyes |
 | Battery pack, two cells, without cable | *181 g*, 76 x 67 x 27 mm plus the strap loops; 88 mm wide at the ears |
 
-| Check on v0.7 | Result |
+| Check on v0.8 | Result |
 |---|---|
 | Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
-| KiCad boards B, D, E and F against every part around them | 250 components, none touches a part it shouldn't. The closest are 0.28 mm away, on board D 0.10 mm from the pod cable, which bends |
+| All five KiCad boards against every part around them | 482 components, none touches a part it shouldn't. The closest are 0.18 mm from the metal, and 0.10 mm from a pod cable, which bends |
 | Thinnest walls | 0.40-0.50 mm in five small places: beside the USB socket, under the wire groove of the spot light, and around the screw heads of the button, bottom and pod covers. The rest is 0.55 mm or more |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together, step by step, with a straight screwdriver for every screw | Every part gets in, and all three covers come off again with the pods in place |
@@ -85,7 +84,7 @@ Two things to do first: print a set and try it on the helmet, and measure the bo
 
 ![The goggle with its covers off, from behind and from below, the battery pack without its lid, and the main board from below](assets/img/goggle-open.png)
 
-Boards B, D, E and F in this picture are the KiCad layouts with all their components, board A still a simplified block.
+The boards in this picture are the KiCad layouts with all their components.
 
 [`together.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/together.py) takes the model apart in the
 reverse of this order and reports every part and every screwdriver that is in the way. Working through the order showed four
@@ -97,9 +96,11 @@ needed more force than nylon can take.
 
 **Each pod.**
 
-1. The carrier goes in from the front with the screen bonded to it and a thermal pad on each of its three ribs.
-2. Plug the screen's tail and the pod cable into board D, then put the board on its posts and the cover on. The cover's screws
-   hold both.
+1. The carrier goes in from the front with the screen bonded to it and a thermal pad on each of its three ribs. The screen stands
+   on its head: its tail leaves at the top. The electronics turn the picture back.
+2. Plug the pod cable into board D. Lead the tail down behind the carrier, up again behind the board and over the board's upper
+   edge, and plug it in from above; it has to lie with its contacts towards the board. Then put the board on its posts and the
+   cover on. The cover's screws hold both.
 3. Turn the lens cell in from the eye's side. The set screw on its nylon pellet comes last.
 
 **The head unit.**
@@ -108,8 +109,9 @@ needed more force than nylon can take.
 2. Grease the O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first
    through its slot. Then pull the lens gently forward: nothing may stay pressing it towards the core.
 3. Slide the camera modules in from behind, flexes plugged in. Their screws come from the front.
-4. Hold board A below its bay and plug the battery cable and the flat cable into its upper side. The flat cable folds twice above
-   its connector; the spare length is what lets the board hang outside while it is plugged. Fix the board with its two screws.
+4. Lay the five heat pads on board A: FPGA, memory and three converters. Hold it below its bay and plug the battery cable and the
+   flat cable into its upper side. The flat cable folds twice above its connector; the spare length is what lets the board hang
+   outside while it is plugged. Fix the board with its two screws.
 5. Plug the flat cable and the light wires into board F, put it on its posts, and close the button cover.
 6. Close the rear cover with its pads.
 7. Hold each pod under the housing and push its two pins in from the side.
@@ -148,6 +150,11 @@ sensor is simulated at *55 °C*. Its dark noise at that temperature is still to 
 simulated *54 °C* above its surroundings, with a soft pad on its bare back *19 °C*. Three pads behind its converters now carry
 *about 0.7 W/K* to the display carrier, more than the pad in that simulation.
 
+**The main board.** With the housing at 57 °C, the warmest it gets in air of 30 °C with the lights off, the converter for the
+FPGA's core was simulated at *114 °C* when only the FPGA lay on a pad. The housing now reaches down to five parts: the FPGA, the
+memory and three converters. With the pads on two of the converters alone that converter comes to *77 °C*. The figures with all five are in
+`hw/main-board/README.md`.
+
 ## What is still a guess
 
 {: .guess }
@@ -177,17 +184,17 @@ stays a candidate for the bench comparison (D-21, Q-27).
 | Registration | Cameras and core in one part (REG-1 calibrates what is left). A pod must not tilt its picture by more than 3 arcminutes as it slides (MEC-2), so its two pins are ground and run in reamed holes |
 | Balance | Centre of mass under 80 mm forward of the mount |
 | Mount | Dovetail shoe for the Wilcox G24 (D-27) |
-| Heat | FPGA on a 0.7 mm pad to the housing's ceiling, light drivers on a 2.4 mm pad to its side, thermal core on the rear cover, each screen's supplies on three 0.8 mm pads to the display carrier (MEC-7) |
+| Heat | FPGA and memory on 0.7 mm pads to bosses under the housing's ceiling, three converters beside them on 0.75 mm pads, light drivers on a 2.4 mm pad to its side, thermal core on the rear cover, each screen's supplies on three 0.8 mm pads to the display carrier (MEC-7) |
 | Sealing | Splash level (MEC-5): O-rings on the three lenses, silicone seals on every cable and USB socket, liquid gasket in the joints |
 
 ## Mass budget (head unit)
 
 {: .guess }
-Model v0.7: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
+Model v0.8: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
 
 | Item | Mass |
 |---|---|
-| Sensor housing | 91 g |
+| Sensor housing | 92 g |
 | Rear, bottom and button covers, spot light barrel | 22 g |
 | Thermal core with lens | 36 g ([Boson+ datasheet rev 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)) |
 | Two camera modules: cell 12 g, lens 13 g, focus ring, board, sensor and screws 6 g each | 62 g |
@@ -211,6 +218,7 @@ connector of board F resting on a housing post; both are fixed.
 
 | Board | Components checked | Closest to a part it must not touch |
 |---|---|---|
+| A, main | 232 | 0.15 mm, U16 to a pod cable, which bends; 0.18 mm, USB-C socket to the housing |
 | B, camera sensor | 67 | More than 0.5 mm |
 | D, screen | 71 | 0.10 mm, capacitors to the pod cable, which bends |
 | E, battery | 61 | 0.30 mm, USB-C socket to the tray |

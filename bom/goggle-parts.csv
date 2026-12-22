@@ -12,7 +12,7 @@ FN-111,Sensor housing,"Xometry, PCBWay or Protolabs (CNC)","Five-axis or several
 FN-112,Rear cover,"Xometry, PCBWay or Protolabs (CNC)","6061-T6, black anodise type II, to drawing FN-112.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-113,Bottom cover,"Xometry, PCBWay or Protolabs (CNC)","6061-T6, black anodise type II, to drawing FN-113.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-114,Button cap,Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
-FN-115,Thermal pad,DigiKey (t-Global),"Cut from sheets. Thermal core: TG-A6200-100-100-0.5. FPGA and screen boards: TG-A6200-25-25-1.0, two sheets, squeezed to 0.7 and 0.8 mm. Board F: TG-A3500-100-100-2.5.","CAD 12.16 for the first, 1,999 in stock",https://www.digikey.ca/en/products/detail/t-global-technology/TG-A6200-100-100-0-5/10464935,2026-12-22
+FN-115,Thermal pad,DigiKey (t-Global),"Cut from sheets. Thermal core: TG-A6200-100-100-0.5. FPGA, memory, three converters and screen boards: TG-A6200-25-25-1.0, two sheets, squeezed to 0.7 to 0.8 mm. Board F: TG-A3500-100-100-2.5.","CAD 12.16 for the first, 1,999 in stock",https://www.digikey.ca/en/products/detail/t-global-technology/TG-A6200-100-100-0-5/10464935,2026-12-22
 FN-116,Spot light barrel,"Xometry, PCBWay or Protolabs (CNC)","Turned. 6061-T6, black anodise type II, to drawing FN-116.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-117,"Cable strain relief, head unit",Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-118,Button cover,"Xometry, PCBWay or Protolabs (CNC)","6061-T6, black anodise type II, to drawing FN-118.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
@@ -28,9 +28,9 @@ FN-133,Battery gasket,Zoro,"Closed-cell silicone foam 1.6 mm (1/16 in), medium, 
 FN-134,"Cable strain relief, battery pack",Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-135,"USB plug, battery pack",Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-201,"Board B, low-light sensor",JLCPCB or PCBWay,"Six-layer, 1.2 mm. Two. hw/sensor-board.",Price on quote,https://jlcpcb.com/,2026-12-22
-FN-202,"Board D, display",JLCPCB or PCBWay,In layout. Where its files are kept is Q-36.,,https://jlcpcb.com/,2026-12-22
+FN-202,"Board D, display",JLCPCB or PCBWay,"Four-layer, 0.8 mm. Two. hw/display-board.",Price on quote,https://jlcpcb.com/,2026-12-22
 FN-203,"Pod cable, 30 way micro-coax",DigiKey (I-PEX CABLINE-CA II),"82287-100B-02-D, 100 mm, both ends fitted. Two. 780 in stock.",CAD 56.85 each,https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535,2026-12-22
-FN-204,"Board A, main",JLCPCB or PCBWay,In layout. hw/main-board.,,https://jlcpcb.com/,2026-12-22
+FN-204,"Board A, main",JLCPCB or PCBWay,"Twelve-layer, 1.6 mm, filled vias in the pads. hw/main-board.",Price on quote,https://jlcpcb.com/,2026-12-22
 FN-205,"Board C, thermal flex",PCBWay (impedance control on request),"Two-layer polyimide with stiffeners, 41.0 mm long, assembled. Hirose DF40C-80DS-0.4V(51) receptacle. Files: hw/thermal-flex.",Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22
 FN-206,"Board F, buttons and light drivers",JLCPCB or PCBWay,"Four-layer, 1.0 mm. hw/ui-board.",Price on quote,https://jlcpcb.com/,2026-12-22
 FN-207,Camera flex,PCBWay (impedance control on request),"Two-layer polyimide, 12.0 x 25.1 mm, 39 way 0.3 mm pitch, 0.2 mm at the contacts. Two. Files: hw/camera-flex.",Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22

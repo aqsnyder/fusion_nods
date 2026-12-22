@@ -25,7 +25,7 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
-REV, DATE, MODEL = "0.1", "2026-12-22", "v0.7"
+REV, DATE, MODEL = "0.1", "2026-12-22", "v0.8"
 MATERIAL = "Aluminium 6061-T6"
 FINISH = "Fine bead blast, black anodise type II (MIL-A-8625, class 2)"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -201,6 +201,7 @@ def fn_106(p):
     p.size("Ends of the four posts above A", "5.12 \u00b10.03", (side, P(15.2, 45, 10.6), (-13, 6)))
     p.size("Posts' ends in one plane, parallel to A", "0.03")
     p.size("Three ribs for thermal pads FN-115, below the posts' ends", "0.80 \u00b10.05", (front, P(12.6, 44.2, -8), (24, 6)))
+    p.size("Recess for the screen's tail, floor above A; edges broken 0.2", "0.55 \u00b10.05", (front, P(3, 40.43, 10.6), (-16, 17)))
     p.hole("a", 1.7, "y", "\u23001.7 through", "M1.6 screws FN-321", front)
     return p.done(232, 14, notes=["Mask the whole screen side when anodising, and clean it: the screen's heat goes through the bond."])
 
@@ -247,8 +248,10 @@ def fn_111(p):
     p.size("Its depth from the rear face; floor parallel to A 0.05", "13.50 \u00b10.05", (core, P(0, 54.7, 22.5), (-6, 26)))
     p.size("Bore for the thermal lens, coaxial with the pocket \u23000.05; it opens to \u230021.1 behind", "\u230020.40 +0.05 / 0", (core, P(0, 77.5, 42.7), (37, -14)))
     p.size("Groove in that \u230021.1 for O-ring FN-315, 1.90 \u00b10.05 ahead of the pocket's floor, Ra 1.6", "\u230022.60 +0.05 / 0 x 2.0 +0.1 / 0", (core, P(0, 57.6, 21.2), (-18, 21)))
-    p.size("Ceiling over board A, where the FPGA's pad sits", "flat 0.05", (below, P(-7, 68, 20), (-12, 36)))
-    p.size("Faces of the six posts for board A, below that ceiling", "3.10 \u00b10.05, one plane 0.05", (below, P(18.0, 57, 16.9), (-13, 11)))
+    p.size("Faces of the six posts for board A, below the ceiling", "3.10 \u00b10.05, one plane 0.05", (below, P(18.0, 57, 16.9), (-13, 11)))
+    p.size("Boss for the FPGA's thermal pad, 18 x 18: its face above those posts' faces", "2.10 \u00b10.05, flat 0.05", (below, P(-7, 68, 19), (-12, 36)))
+    p.size("Its arm to the wearer's right and the small boss beyond it, for three converters: faces above those posts' faces", "2.35 \u00b10.05", (below, P(-18, 67.8, 19.3), (-16, 24)), (below, P(-35.4, 71, 19.3), (-10, 14)))
+    p.size("Its arm to the wearer's left, for the memory: face above those posts' faces", "1.80 \u00b10.05", (below, P(14.3, 68.5, 18.7), (14, 30)))
     p.size("Posts for board F, above the side face", "2.40 \u00b10.05", (top, P(46.9, 46.4, 43.4), (5, 11)))
     p.size("Seats for the two flood light windows, bonded; \u23005.6 through behind", "\u23006.45 +0.05 / 0 x 1.0 \u00b10.05", (front, P(37, 80.5, 14.2), (6, 16)), (front, P(-37, 80.5, 14.2), (-6, 16)))
     p.hole("a", 1.25, "y", M16 + ", drill 1.25 x {L} deep, thread {T}", "rear cover", rear)

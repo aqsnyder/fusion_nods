@@ -138,15 +138,15 @@ def unit(call, els, name):
     now = definition(call, tab)["rootAssembly"]["instances"]
     real = {eid for n, eid in els.items() if n.endswith(KICAD)}
     # boards that fit.py has put in: the simplified ones stay out
-    done = {p["partNumber"] for eid in real & {i["elementId"] for i in now} for p in call("GET", f"/parts{BASE}/e/{eid}?includeCompositeParts=true") if p["bodyType"] == "composite"}
+    done = {p["partNumber"] for eid in real & {i.get("elementId") for i in now} for p in call("GET", f"/parts{BASE}/e/{eid}?includeCompositeParts=true") if p["bodyType"] == "composite"}
     want = {p["partId"] for p in call("GET", f"/parts{BASE}/e/{els[name]}") if p.get("partNumber") not in done}
     have = set()
     for i in now:
-        if i["elementId"] in real:
+        if i.get("elementId") in real:
             continue
-        if i["elementId"] == els[name] and i["partId"] in want - have:
+        if i.get("elementId") == els[name] and i["partId"] in want - have:
             have.add(i["partId"])
-        else:                                       # a part that no longer exists
+        else:                                       # a part that no longer exists, or whose tab is gone
             call("DELETE", f"/assemblies{BASE}/e/{tab}/instance/nodeid/" + urllib.parse.quote(i["id"], safe=""))
     new = {"documentId": layout.DOC, "elementId": els[name], "isAssembly": False, "includePartTypes": ["PARTS"]}
     if not have:
