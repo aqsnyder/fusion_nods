@@ -58,6 +58,7 @@ cable. The cells lie across the helmet, one above the other, with board E below 
 | 3.3 V clean | Thermal core | On board C |
 | 1.8 V | Thermal core logic levels | On board C |
 | 1.8 V, 10 V | ECX335S | On board D, sequenced in hardware (PWR-3). The 10 V boost is the other hot loop that matters most |
+| LED current, 0.9 A per channel | Flood and spot IR LEDs | On board F, two bucks from the battery behind a 3 A fuse |
 | Sensor rails per the Sony datasheet | IMX585 | On the module, later on board B from LDOs |
 
 The rail list is filled in with voltages, currents and converter part numbers as each board's schematic is
