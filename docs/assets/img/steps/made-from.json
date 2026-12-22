@@ -2,127 +2,139 @@
  "made": {
   "camera-01": {
    "title": "Camera cell",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "camera-03": {
    "title": "Lens, screwed in from the front",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pod-04": {
    "title": "Pod cover, after plugging tail and cable",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pod-05": {
    "title": "Lens cell with its lenses, screwed in from the eye's side",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pack-03": {
    "title": "Cells, welded together",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "head-01": {
    "title": "Sensor housing",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "head-06": {
-   "title": "Thermal core, from behind",
-   "from": "1db81e3be7caa82f"
+   "title": "Left camera module, from behind",
+   "from": "537acf3a1abe389a"
   },
   "head-10": {
-   "title": "Board A, from below, with the battery cable and the flat cable plugged in",
-   "from": "1db81e3be7caa82f"
-  },
-  "head-18": {
-   "title": "Bottom cover, after plugging flexes and pod cables",
-   "from": "1db81e3be7caa82f"
+   "title": "Board F, from the side, on the flat cable",
+   "from": "537acf3a1abe389a"
   },
   "camera-02": {
    "title": "Board B with the sensor, from behind",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pod-01": {
    "title": "Pod body",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pod-02": {
    "title": "Carrier with the screen, from the front",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pod-03": {
    "title": "Board D, after folding the screen's tail",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pod-06": {
    "title": "Drag screw on its pellet",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pack-01": {
    "title": "Tray",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pack-02": {
    "title": "Board E, its USB socket into the wall last",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "pack-04": {
    "title": "Lid",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "head-02": {
    "title": "Flood light windows, bonded from the front",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "head-03": {
    "title": "Flood light boards, from below",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "head-04": {
    "title": "Spot light, from the front",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   },
   "head-05": {
-   "title": "Mount shoe",
-   "from": "1db81e3be7caa82f"
+   "title": "Thermal core, from behind",
+   "from": "537acf3a1abe389a"
   },
   "head-07": {
-   "title": "Left camera module, from behind",
-   "from": "1db81e3be7caa82f"
+   "title": "Right camera module, from behind",
+   "from": "537acf3a1abe389a"
   },
   "head-08": {
-   "title": "Right camera module, from behind",
-   "from": "1db81e3be7caa82f"
+   "title": "Focus rings, from the front",
+   "from": "537acf3a1abe389a"
   },
   "head-09": {
-   "title": "Focus rings, from the front",
-   "from": "1db81e3be7caa82f"
+   "title": "Board A, from below, with the battery cable and the flat cable plugged in",
+   "from": "537acf3a1abe389a"
   },
   "head-11": {
-   "title": "Board F, from the side, on the flat cable",
-   "from": "1db81e3be7caa82f"
+   "title": "Button cover",
+   "from": "537acf3a1abe389a"
   },
   "head-12": {
-   "title": "Button cover",
-   "from": "1db81e3be7caa82f"
+   "title": "Rear cover",
+   "from": "537acf3a1abe389a"
   },
   "head-13": {
-   "title": "Rear cover",
-   "from": "1db81e3be7caa82f"
+   "title": "Pods on their carrier, from below",
+   "from": "537acf3a1abe389a"
   },
   "head-14": {
-   "title": "Left pod, from below, at 64 mm",
-   "from": "1db81e3be7caa82f"
+   "title": "Bottom cover, after plugging flexes and pod cables",
+   "from": "537acf3a1abe389a"
   },
   "head-15": {
-   "title": "Right pod, from below, at 64 mm",
-   "from": "1db81e3be7caa82f"
+   "title": "Mount bridge, from above",
+   "from": "537acf3a1abe389a"
   },
   "head-16": {
-   "title": "Left eye-spacing pins, from the side",
-   "from": "1db81e3be7caa82f"
+   "title": "Mount shoe",
+   "from": "537acf3a1abe389a"
   },
-  "head-17": {
+  "carrier-01": {
+   "title": "Pod carrier",
+   "from": "537acf3a1abe389a"
+  },
+  "carrier-02": {
+   "title": "Left pod, from below, at 64 mm",
+   "from": "537acf3a1abe389a"
+  },
+  "carrier-03": {
+   "title": "Right pod, from below, at 64 mm",
+   "from": "537acf3a1abe389a"
+  },
+  "carrier-04": {
+   "title": "Left eye-spacing pins, from the side",
+   "from": "537acf3a1abe389a"
+  },
+  "carrier-05": {
    "title": "Right eye-spacing pins, from the side",
-   "from": "1db81e3be7caa82f"
+   "from": "537acf3a1abe389a"
   }
  },
  "about": "What these were drawn from (mechanical/views/draw.mjs)"

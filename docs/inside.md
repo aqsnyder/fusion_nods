@@ -5,18 +5,20 @@ nav_order: 10.5
 
 # Inside the goggle
 
-Exploded views, cut-open views and films of model v0.8 with the real circuit boards in it.
+Exploded views, cut-open views and films of model v0.9 with the real circuit boards in it, and of the goggle on a helmet.
 
 [Open the 3D viewer](viewer/index.html){: .btn .btn-primary }
 
-In the viewer the goggle can be turned, taken apart, cut open and built step by step, and a click on a part names it. It loads
-12 MB once. Everything on this page is drawn from the same file, which comes out of the Onshape model and the KiCad boards
+In the viewer the goggle can be turned, taken apart, cut open, built step by step and flipped up on its helmet, and a click on a
+part names it. It loads 14 MB once. Everything on this page is drawn from the same file, which comes out of the Onshape model and the KiCad boards
 ([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#one-3d-file-of-everything)). Part numbers lead to
-[`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv).
+[`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv). Where the head, the helmet and the
+mount come from: [`mechanical/helmet/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/helmet). The head is the NIOSH medium
+headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Films
 
-**Building the goggle**, all 31 steps in order, with every screw:
+**Building the goggle**, all 34 steps in order, with every screw:
 
 <video controls preload="none" width="100%" poster="assets/video/build.jpg" src="assets/video/build.mp4"></video>
 
@@ -31,6 +33,24 @@ In the viewer the goggle can be turned, taken apart, cut open and built step by 
 **The electronics at work:** the way of the pictures, the power, the heat and the light:
 
 <video controls preload="none" width="100%" poster="assets/video/signals.jpg" src="assets/video/signals.mp4"></video>
+
+**On the helmet:** onto its mount, flipped up, cut through the eye, and the way of the battery's power:
+
+<video controls preload="none" width="100%" poster="assets/video/worn.jpg" src="assets/video/worn.mp4"></video>
+
+## On the helmet
+
+**As it is worn,** on an Ops-Core FAST SF, size L, with a Wilcox G24.
+
+![The goggle as it is worn](assets/img/exploded/worn.png)
+
+**Flipped up.** The mount's hinge turns 130 degrees and the battery cable bends along.
+
+![Flipped up](assets/img/exploded/worn-up.png)
+
+**Cut through the left eye:** where the eye sits, and the room to the brim.
+
+![Cut through the left eye, with the helmet](assets/img/exploded/cut-worn.png)
 
 ## Taken apart
 

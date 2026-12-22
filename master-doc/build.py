@@ -119,9 +119,9 @@ class Tools:
                 return f"img/{stem}{kind}"
         if src.suffix == ".svg":
             text = src.read_text(encoding="utf-8")
-            if crop:                                    # a part of the drawing, in shares of its size
-                x, y, w, h = map(float, re.search(r'viewBox="([^"]+)"', text)[1].split())
-                box = (x + crop[0] * w, y + crop[1] * h, (crop[2] - crop[0]) * w, (crop[3] - crop[1]) * h)
+            if crop:                                    # a part of the drawing: the name of its <view>, or shares of its size
+                x, y, w, h = map(float, re.search(rf'<view id="{crop}" viewBox="([^"]+)"' if isinstance(crop, str) else r'viewBox="([^"]+)"', text)[1].split())
+                box = (x, y, w, h) if isinstance(crop, str) else (x + crop[0] * w, y + crop[1] * h, (crop[2] - crop[0]) * w, (crop[3] - crop[1]) * h)
                 text = re.sub(r'(<svg\b[^>]*?) width="[^"]*"', r"\1", text, count=1)
                 text = re.sub(r'(<svg\b[^>]*?) height="[^"]*"', r"\1", text, count=1)
                 text = re.sub(r'viewBox="[^"]+"', f'viewBox="{" ".join(f"{b:g}" for b in box)}" width="{box[2]:g}" height="{box[3]:g}"', text, count=1)

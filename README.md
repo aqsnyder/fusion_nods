@@ -4,15 +4,19 @@ A home-built, head-mounted goggle that overlays long-wave thermal imagery on dig
 from parts an individual in the US can buy. The final unit is binocular: one thermal core fused into both eyes
 (the same arrangement as the ENVG-B), with under 10 ms from glass to glass on both channels.
 
-![The goggle from the front, from behind and from below, and the battery pack](docs/assets/img/goggle-render.png)
+<p align="center">
+<img src="docs/assets/img/exploded/wearing.png" width="42%" alt="The goggle on a helmet, in front of the wearer's eyes">
+<img src="docs/assets/img/goggle-render.png" width="55%" alt="The goggle from the front, from behind and from below, and the battery pack">
+<br><sub>The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
+</p>
 
-**Status (2026-12-22):** the layout is chosen and modelled as real parts in Onshape, the eyepieces are ray traced, and all nine
-boards are drawn and routed in KiCad and fitted to the model. Nothing is built, ordered or measured yet.
+**Status (2026-12-22):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
+and all nine boards are drawn and routed in KiCad and fitted to the model. Nothing is built, ordered or measured yet.
 
 **The whole project in one PDF:** [fusion-nods.pdf](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf),
 for anyone, no account needed. It is rebuilt from this repository after every change ([how](master-doc/README.md)).
 **In the browser:** [the documentation](https://aqsnyder.github.io/fusion_nods/) and
-[the goggle in 3D](https://aqsnyder.github.io/fusion_nods/viewer/index.html), to turn, take apart and cut open.
+[the goggle in 3D](https://aqsnyder.github.io/fusion_nods/viewer/index.html), to turn, take apart, cut open and flip up on its helmet.
 
 [![The goggle taken apart](docs/assets/img/exploded/goggle.png)](https://aqsnyder.github.io/fusion_nods/inside.html)
 
@@ -33,7 +37,7 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 4.3-5.7 h on two 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
 | Field of view | 72 x 49 degrees at 1.00x, thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
 | Latency (design) | Under 5 ms low light, 7-8 ms thermal | Low light the same; thermal 26-27 ms (older core) |
-| Head-unit mass | About 385-410 g | Bench rig |
+| Head-unit mass | About 415-440 g | Bench rig |
 | Parts cost | About $13-16k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.4-4.8k of that |
 
 Every number above is a design estimate from the study until the [roadmap](docs/roadmap.md) replaces it with a
@@ -63,7 +67,7 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1. Nothing built |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.8, with drawings for the metal ones |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.9, on their helmet, with drawings for the metal ones |
 | [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
 ## Documentation

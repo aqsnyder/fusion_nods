@@ -19,7 +19,7 @@ button:hover { border-color: #aeb6c0; } button:focus-visible, input:focus-visibl
 button[aria-selected="true"], button[aria-current="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 button.strong { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; } button:disabled { opacity: 0.45; cursor: default; }
 section { display: flex; flex-direction: column; gap: 0.9rem; }
-.slide { display: grid; grid-template-columns: 1fr auto; row-gap: 0.2rem; } .slide input { grid-column: 1 / -1; } .slide output { color: var(--soft); font-variant-numeric: tabular-nums; }
+.slide { display: grid; grid-template-columns: 1fr auto; row-gap: 0.2rem; } .slide input { grid-column: 1 / -1; } .slide output { color: var(--soft); font-variant-numeric: tabular-nums; } .slide:has(:disabled) { opacity: 0.45; }
 input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; } input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); margin: 0 0.4rem 0 0; }
 fieldset { border: 0; padding: 0; margin: 0; } legend { padding: 0; margin-bottom: 0.3rem; } fieldset label { display: block; } .choice { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 0.3rem; }
 .buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.35rem; }

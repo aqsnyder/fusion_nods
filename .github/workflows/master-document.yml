@@ -42,6 +42,13 @@ jobs:
           python3 mechanical/onshape/export.py --check || echo "::warning::docs/viewer/goggle.glb is older than the model or the boards (mechanical/ONSHAPE.md)"
           node mechanical/views/draw.mjs --check || echo "::warning::Views or films are older than the 3D file (mechanical/ONSHAPE.md)"
           python3 hw/tools/boardphotos.py --check || echo "::warning::A board's picture is older than the board (hw/README.md)"
+      # A warning, too: helmet and mount are known to 2 or 3 mm only.
+      - name: Does the goggle still fit on the helmet?
+        if: always()
+        run: |
+          set -o pipefail
+          pip install --quiet numpy==2.5.5 manifold3d==4.0.0
+          python3 mechanical/helmet/helmet.py --check | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::The goggle doesn't fit on the helmet any more, or helmet.glb is older than the goggle (mechanical/helmet/README.md)"
 
   build:
     name: PDF

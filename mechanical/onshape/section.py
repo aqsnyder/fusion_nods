@@ -13,6 +13,7 @@ OUT = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img/section.svg
 S = 8                                                           # pixels per mm
 VIEW = {"eye": (-31, 60), "core": (-3, 68)}                     # above the eye from, to
 AHEAD = (-8, 126)
+FROM = {"eye": -9.25, "core": 36}                               # where each half begins when it is shown alone: its <view> in the drawing
 STEEL, METAL, PLATE, GLASS, FLEX, RUBBER = "#7d828a", "#c3c9d2", "#dde1e7", "#a9cbe0", "#e0a030", "#4b4d52"
 COLOURS = [("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
            ("flex", FLEX), ("tail", FLEX), ("Lens cell", PLATE), ("Field lens retaining", METAL), ("front element", GLASS), ("cover glass", GLASS), ("Low-light lens", "#8b8f98"),
@@ -81,7 +82,9 @@ def main():
         for f in range(0, f1, 10):
             a, b = px(f, z0)
             svg.append(f'<line x1="{a}" y1="{b}" x2="{a}" y2="{b + 6}" stroke="#666"/><text x="{a}" y="{b + 21}" text-anchor="middle" font-size="13" fill="#666">{f}{" mm" if f == 0 else ""}</text>')
+        left, high = px(FROM[key], 0)[0], top + 38
         top += (z1 - z0) * S + gap + 10
+        svg.append(f'<view id="{key}" viewBox="{left:g} {high} {w + 20 - left:g} {top - 6 - high}"/>')
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w + 20} {top}" font-family="sans-serif" font-size="16">', f'<rect width="{w + 20}" height="{top}" fill="#fff"/>'] + svg
     svg.append("</svg>")
     OUT.write_text("\n".join(svg) + "\n")

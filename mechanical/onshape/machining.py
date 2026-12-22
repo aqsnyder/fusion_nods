@@ -248,7 +248,7 @@ def fn_111(p):
     p.size("Bores for the cameras, square to A within 0.03", "2 x \u230021.44 +0.03 / 0", (cam, H(31, 31, 44.7), (31, -10.5)))
     p.size("The two bores apart, and level with each other", "62.00 \u00b10.03, 0.03", (front, H(31, 32, 44.7), (-4, -14)), (front, H(-31, 32, 44.7), (4, -14)))
     p.size("Underside that the pod carrier FN-125 is screwed to, datum B: flat; square to A 0.03", "0.02", (below, H(0, 8.6, 20), (0, 10)))
-    p.size("Dowel holes for the pod carrier, reamed", "2 x \u23002.00 +0.010 / 0 x {:.1f}".format(p.depth(2.0, "z")), (below, H(17.3, 8.5, 20), (24, 5)), (below, H(-17.3, 8.5, 20), (-24, 5)))
+    p.size("Dowel holes for the pod carrier, loose on its two pins: it has to come off and go back", "2 x \u23002.00 +0.07 / +0.05 x {:.1f}".format(p.depth(2.0, "z")), (below, H(17.3, 8.5, 20), (24, 5)), (below, H(-17.3, 8.5, 20), (-24, 5)))
     p.size("The two dowel holes apart; the line through them parallel to A", "34.60 \u00b10.02, 0.02")
     p.size("Camera bores above B; A in front of the dowel holes", "14.00 \u00b10.05, 21.50 \u00b10.05")
     p.size("Pocket for the thermal core, square", "21.20 +0.05 / 0", (rear, H(3, 14.7, 43.1), (-9, -14)))

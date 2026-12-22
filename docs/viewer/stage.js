@@ -254,10 +254,12 @@ export class Stage {
     this.aoMap = new THREE.WebGLRenderTarget(Math.ceil(w / 2), Math.ceil(h / 2), { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   }
 
-  async load(source) {
+  /** Bring a file's parts onto the stage; what the file says about itself is kept under the name given. */
+  async load(source, name = 'about') {
     const loader = new GLTFLoader();
     const gltf = typeof source === 'string' ? await loader.loadAsync(source) : await loader.parseAsync(source, '');
-    this.about = gltf.scene.userData;
+    this[name] = gltf.scene.userData;
+    const first = this.parts.length;
     gltf.scene.updateMatrixWorld(true);
     const mm = new THREE.Matrix4().makeScale(1000, 1000, 1000);
     const meshes = (node) => {
@@ -285,7 +287,7 @@ export class Stage {
         if (small.length) this.addMesh(part, this.oneColour(small), null, 0.25);
       }
     }
-    for (const p of this.parts) {
+    for (const p of this.parts.slice(first)) {
       p.box = new THREE.Box3();
       for (const m of p.meshes) { m.geometry.computeBoundingBox(); p.box.union(m.geometry.boundingBox); }
       p.centre = p.box.getCenter(new THREE.Vector3());
@@ -370,6 +372,7 @@ export class Stage {
     }
     this.cut(null);
     this.thread(null);
+    this.settle?.();                                 // what else has to go back: worn.js
   }
 
   /**
@@ -387,7 +390,7 @@ export class Stage {
       let k = 0;
       for (const p of hits) {
         const c = p.centre;
-        if (!{ undefined: true, left: c.x > 0, right: c.x < 0, low: c.y < 25, high: c.y > 35, front: c.z > 60, back: c.z < 60 }[where]) continue;
+        if (!{ undefined: true, left: c.x > 0, right: c.x < 0, low: c.y < 25, high: c.y > 35, front: c.z > 80, back: c.z < 80 }[where]) continue;
         k++;
         found.add(p);
         for (const s of p.subs ?? []) found.add(s);

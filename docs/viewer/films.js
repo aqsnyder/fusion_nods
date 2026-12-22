@@ -2,7 +2,8 @@
 // belong there. The viewer page plays them live, mechanical/views/draw.mjs writes them as MP4 files.
 import { Color } from 'three';
 import { P } from './stage.js';
-import { apartAll, ELECTRONICS, HULL } from './moves.js';
+import { apartAll, goggle, HULL, wired } from './moves.js';
+import { flip, helmet, power, swept } from './worn.js';
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -16,10 +17,12 @@ const SIDES = { left: [1, 0, 0], right: [-1, 0, 0], ahead: [0, 1, 0], back: [0, 
 const WATCH = { left: [58, 20], right: [-42, 20], ahead: [38, 20], back: [142, 24], up: [36, 34], down: [40, -24] };
 const main = ([x, f, z]) => { const a = [Math.abs(x), Math.abs(f), Math.abs(z)], k = a.indexOf(Math.max(...a)); return [['left', 'right'], ['ahead', 'back'], ['up', 'down']][k][[x, f, z][k] > 0 ? 0 : 1]; };
 
+const CARRIER = /^(Pod carrier|Dowel pin|Eye-spacing pin)/;             // of the sensor head's parts, those that hold the pods
 const CHAPTERS = [
   ['camera', 'Camera module', (p) => p.unit === 'camera' && p.side === 'left'],
   ['pod', 'Display pod', (p) => p.unit === 'pod' && p.side === 'left'],
   ['pack', 'Battery pack', (p) => p.unit === 'pack'],
+  ['carrier', 'Pods on their carrier', (p) => p.unit === 'pod' || CARRIER.test(p.name)],
   ['head', 'Sensor head', (p) => ['head', 'camera', 'pod'].includes(p.unit)],
 ];
 
@@ -27,7 +30,8 @@ const CHAPTERS = [
 export function named(stage, unit, name) {
   const [, side, whole] = name.match(/^(left|right) (camera|pod)$/) ?? [];
   if (whole) return stage.parts.filter((p) => p.unit === whole && p.side === side && !/^(Focus ring|Set screw M2 x 2)/.test(p.name));
-  for (const u of unit === 'head' ? ['head', 'camera', 'pod'] : [unit]) {
+  if (name === 'carrier') return stage.parts.filter((p) => CARRIER.test(p.name));
+  for (const u of { head: ['head', 'camera', 'pod'], carrier: ['head', 'pod'] }[unit] ?? [unit]) {
     try { return stage.pick(`${u}/${name}`); } catch { /* the next unit */ }
   }
   return [];
@@ -72,6 +76,13 @@ function fly(stage, s, k) {
   stage.move(s.solid, where);
 }
 
+/** The parts of a step on their way, its screws beyond them. */
+function outside(stage, s, k) {
+  fly(stage, s, k);
+  for (const q of s.screws) { const way = P(...q.way); stage.move(q.parts, way.multiplyScalar(14 + Math.max(0, s.solid[0]?.offset.dot(way) ?? 0))); }
+  stage.fade([...s.solid, ...s.screws.flatMap((q) => q.parts)], 1);
+}
+
 /** The steps with the view each is seen from; room is the part of the picture that the parts may fill. */
 export function prepareBuild(stage, order, room = [0.08, 0.05, 0.92, 0.7]) {
   const steps = buildSteps(stage, order);
@@ -79,8 +90,7 @@ export function prepareBuild(stage, order, room = [0.08, 0.05, 0.92, 0.7]) {
     stage.reset(); stage.fade(stage.parts, 0);
     const [az, el] = s.side ? WATCH[s.unit === 'pack' && ['ahead', 'back'].includes(s.side) ? 'back' : s.side] : s.unit === 'pack' ? [215, 24] : [38, 20];
     const comes = [...s.solid, ...s.screws.flatMap((q) => q.parts)];
-    fly(stage, s, 0.35); stage.fade(comes, 1); stage.fade(s.built, 1);
-    for (const q of s.screws) stage.move(q.parts, P(...q.way).multiplyScalar(14));
+    outside(stage, s, 0.35); stage.fade(s.built, 1);
     const whole = stage.frame(stage.parts, az, el, room);
     stage.fade(s.built, 0);
     const close = comes.length ? stage.frame(comes, az, el, room) : whole;
@@ -94,12 +104,10 @@ export function prepareBuild(stage, order, room = [0.08, 0.05, 0.92, 0.7]) {
 
 /** One step as a still picture: the new parts on their way in, outlined, with thin lines to their places. */
 export function showStep(stage, s) {
-  const screws = s.screws.flatMap((q) => q.parts), fresh = [...s.solid, ...screws];
   stage.reset(); stage.fade(stage.parts, 0); stage.fade(s.built, 1);
-  fly(stage, s, 0.4); stage.fade(fresh, 1);
-  for (const q of s.screws) stage.move(q.parts, P(...q.way).multiplyScalar(14));
+  outside(stage, s, 0.4);
   if (s.number > 1) stage.outline(s.solid, '#e8590c');
-  stage.thread([...s.solid.filter((p) => !p.of).slice(0, 4), ...screws], { colour: '#d9480f' });
+  stage.thread([...s.solid.filter((p) => !p.of).slice(0, 4), ...s.screws.flatMap((q) => q.parts)], { colour: '#d9480f' });
   stage.view = s.view;
 }
 
@@ -131,7 +139,8 @@ const BUILD = {
 
 /**
  * A film of scenes. Each scene: seconds, title, text, look(stage) = where it is seen from, over = seconds until the view has changed to that,
- * and show(stage, k, u): k runs from 0 to 1 over the scene, u in seconds.
+ * and show(stage, k, u): k runs from 0 to 1 over the scene, u in seconds. turn(u, seconds) are degrees to go round; with whole = [parts, room]
+ * the view steps back as far as these parts need on the way.
  */
 const scenes = (id, title, poster, list) => ({
   id, title, poster,
@@ -146,13 +155,13 @@ const scenes = (id, title, poster, list) => ({
     const i = Math.max(0, plan.findLastIndex((s) => t >= s.at)), s = plan[i], u = t - s.at, before = plan[i - 1];
     stage.reset();
     s.show(stage, clamp(u / s.long), u);
-    stage.view = before ? between(before.view, s.view, ease(u / (s.over ?? 1.6))) : s.view;
-    if (s.turn) stage.view = { ...stage.view, az: stage.view.az + s.turn(u, s.long) };
+    const turned = (q, v, when) => (q.turn ? { ...v, az: v.az + q.turn(when, q.long) } : v);
+    const v = turned(s, before ? between(turned(before, before.view, before.long), s.view, ease(u / (s.over ?? 1.6))) : s.view, u);
+    stage.view = s.whole ? stage.frame(s.whole[0], v.az, v.el, s.whole[1]) : v;
     return { chapter: title, title: s.title, text: s.text ?? '' };
   },
 });
 
-const goggle = (s) => s.parts.filter((p) => p.unit !== 'pack');
 const alone = (s, parts) => { s.fade(s.parts, 0); s.fade(parts, 1); return parts; };
 const ROOM = [0.08, 0.05, 0.92, 0.7];
 const look = (parts, az, el, room = ROOM, fov = 12) => (s) => { alone(s, parts(s)); return s.frame(parts(s), az, el, room, fov); };
@@ -160,11 +169,11 @@ const look = (parts, az, el, room = ROOM, fov = 12) => (s) => { alone(s, parts(s
 const APART = scenes('apart', 'Taking the goggle apart', 0.33, (stage) => {
   const all = goggle(stage), parts = all.filter((p) => !p.of).length;
   const open = (s, share) => { alone(s, all); apartAll(s, share); };
-  const wide = (az, el) => (s) => { open(s, 1); return s.frame(all, az, el, [0.04, 0.03, 0.96, 0.74]); };
+  const room = [0.04, 0.03, 0.96, 0.74], wide = (az, el) => (s) => { open(s, 1); return s.frame(all, az, el, room); };
   return [
     { title: 'The goggle as it is worn', text: 'Two low-light cameras on the brow, the thermal core between them, one display pod for each eye.', seconds: 4, look: look(goggle, 20, 14), show: (s) => alone(s, all), turn: (u) => u * 4 },
     { title: 'Every part along the way it goes in', text: `${parts} parts. Each moves out the way it is fitted, so the picture is the order of assembly read from outside to inside.`, seconds: 7, over: 3.6, look: wide(36, 22), show: (s, k, u) => open(s, ease((u - 0.5) / 4.6)) },
-    { title: 'Housing, cameras, thermal core, boards, pods', text: 'The green parts are the real board layouts, with every component in its place.', seconds: 13, look: wide(36, 22), show: (s) => open(s, 1), turn: (u, long) => 360 * ease(u / long) },
+    { title: 'Housing, cameras, thermal core, boards, pods', text: 'The green parts are the real board layouts, with every component in its place.', seconds: 13, look: wide(36, 22), show: (s) => open(s, 1), turn: (u, long) => 360 * ease(u / long), whole: [all, room] },
     { title: 'And back together', text: 'Checked in the model: no part and no screwdriver is in the way of another.', seconds: 7, over: 5.4, look: look(goggle, 36, 18), show: (s, k, u) => open(s, 1 - ease((u - 0.3) / 4.4)) },
   ];
 });
@@ -177,14 +186,14 @@ const CUT = scenes('cut', 'The goggle cut open', 0.2, (stage) => {
     { title: 'From the side into the left eye', text: 'Above: the low-light lens, the image sensor on board B, and its flex down to the main board. Below: screen, three lenses, eyecup.', seconds: 9, look: look(() => all, 74, 8), show: slice(X, 76, eye) },
     { title: 'The middle: the thermal core', text: 'The FLIR Boson+ behind its germanium lens. A flex folds from its plug down to the main board. The FPGA lies right below it.', seconds: 9, look: look(() => all, 82, 6), show: slice(X, eye, mid) },
     { title: 'Whole again', text: '', seconds: 3, look: look(() => all, 30, 14), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2); s.cut(X, mix(mid, 76, e), e < 1 ? solid : []); } },
-    { title: 'From the front into the electronics bay', text: 'FPGA, memory and three converters press on the housing through soft pads: the whole goggle is their heat sink.', seconds: 9, look: look(() => all, 14, 8), show: slice(F, 100, bay) },
-    { title: 'And closed', text: 'O-rings round the three lenses and silicone round every cable keep the rain out.', seconds: 5, look: look(() => all, 30, 16), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2.6); s.cut(F, mix(bay, 100, e), e < 1 ? solid : []); } },
+    { title: 'From the front into the electronics bay', text: 'FPGA, memory and three converters press on the housing through soft pads: the whole goggle is their heat sink.', seconds: 9, look: look(() => all, 14, 8), show: slice(F, 126, bay) },
+    { title: 'And closed', text: 'O-rings round the three lenses and silicone round every cable keep the rain out.', seconds: 5, look: look(() => all, 30, 16), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2.6); s.cut(F, mix(bay, 126, e), e < 1 ? solid : []); } },
   ];
 });
 
 const SIGNALS = scenes('signals', 'The electronics at work', 0.17, (stage) => {
   const pick = (...n) => stage.pick(n), A = (...refs) => pick(...refs.map((r) => `head/Board A, main/${r}`));
-  const boards = [...pick(...ELECTRONICS), ...pick('head/Thermal core*', 'head/Thermal lens*')].filter((p) => p.unit !== 'pack'), hull = pick(...HULL), all = goggle(stage);
+  const boards = [...wired(stage), ...pick('head/Thermal core*', 'head/Thermal lens*')], hull = pick(...HULL), all = goggle(stage);
   const sensors = pick('camera/Image sensor*'), core = pick('head/Thermal core*'), lit = pick('pod/Screen, lit area'), leds = pick('head/Infrared LED*'), pads = pick('head/Thermal pad, 0.7*'), hot = A('U1', 'U2', 'U7', 'U9', 'U11'), [u1] = A('U1');
   const others = all.filter((p) => !boards.includes(p) && !hull.includes(p));
   const LIT = '#ffb224', HOT = '#ff5a36', COLD = '#4dabf7', INFRARED = '#e64980', PICTURE = '#d8f5a2';
@@ -201,13 +210,13 @@ const SIGNALS = scenes('signals', 'The electronics at work', 0.17, (stage) => {
     { title: 'Low light: from the sensors to the FPGA', text: 'Each image sensor sends its rows through a flex into the main board. The FPGA works row by row and never waits for a whole picture.', seconds: 9, look: look(() => brow, 22, 32),
       show: (s, k, u) => { glass(s); light(sensors, LIT, u); run('head/Camera flex', (c) => near(sensors, c), u - 0.8, '#d9480f'); light([u1], LIT, u - 2.4); } },
     { title: 'Thermal: from the core to the FPGA', text: 'Board C is a flex: 16 bits for every pixel. The FPGA keeps the thermal picture in memory, sharpens it, and bends it onto the low-light one.', seconds: 9, look: look(() => brow, 158, 24),
-      show: (s, k, u) => { glass(s); light(core, HOT, u * 0.5); run('head/Board C, thermal flex', () => P(0, 40, 200), u - 0.8, '#c92a2a'); light([u1], HOT, u - 2.4); light(A('U2'), HOT, u - 3.2); } },
+      show: (s, k, u) => { glass(s); light(core, HOT, u * 0.5); run('head/Board C, thermal flex', () => P(0, 60, 200), u - 0.8, '#c92a2a'); light([u1], HOT, u - 2.4); light(A('U2'), HOT, u - 3.2); } },
     { title: 'Out to the two screens', text: 'One cable of 30 hair-thin coaxes for each eye. Board D makes the screen\'s supplies and starts them in the right order.', seconds: 8, look: look(() => inside, 36, -22),
       show: (s, k, u) => { glass(s, 0.05); light([u1], LIT, u); run('head/Pod cable, *', () => u1, u - 0.6); light(pick('pod/Board D*/J1'), LIT, u - 2.2); } },
     { title: 'One fused picture for each eye', text: 'The screens are an inch across. Three lenses spread them to 72 degrees.', seconds: 7, look: look(() => inside, 160, 6),
       show: (s, k, u) => { glass(s, 0.05); s.fade(pick('pod/Lens cell'), 1); s.fade(pick('pod/Lens 1*', 'pod/Lens 2*', 'pod/Lens 3*'), 0.35); run('head/Pod cable, *', () => u1, u + 7.4); const e = ease((u - 1.4) / 1.2); s.glow(lit, new Color('#0b0d10').lerp(new Color(PICTURE), e), 1); } },
     { title: 'Power: seven converters, started in order', text: 'The battery comes in at one corner. First the FPGA core and the memory interface, then 1.8 V, then the memory, last the screens and cameras.', seconds: 11, look: above,
-      show: (s, k, u) => { glass(s); run('head/Battery cable*', () => P(-60, 0, 120), u - 0.3, COLD); light(A('J1', 'U13'), COLD, u - 1.2);
+      show: (s, k, u) => { glass(s); run('head/Battery cable*', () => P(-200, 81, 17), u - 0.3, COLD); light(A('J1', 'U13'), COLD, u - 1.2);
         [['U6'], ['U7', 'U8'], ['U9', 'U14'], ['U10'], ['U11', 'U12']].forEach((q, i) => light(A(...q), COLD, (u - 2.2 - i * 1.1) * 2)); } },
     { title: 'Heat: out through the housing', text: 'FPGA, memory and three converters touch the aluminium through soft pads. In the simulation the hottest part of the board stays at 85 °C.', seconds: 9, look: look(() => boards.filter(main), 24, 24),
       show: (s, k, u) => { const box = pick('head/Sensor housing'); s.fade(s.parts, 0); s.fade(pick('head/Board A, main'), 1); s.fade(pads, 1); s.fade(box, 0.1, true);
@@ -219,7 +228,25 @@ const SIGNALS = scenes('signals', 'The electronics at work', 0.17, (stage) => {
   ];
 });
 
-export const FILMS = [BUILD, APART, CUT, SIGNALS];
+const WORN = scenes('worn', 'On the helmet', 0.62, (stage) => {
+  const own = goggle(stage), all = [...own, ...stage.parts.filter((p) => p.unit === 'pack'), ...helmet(stage)], cables = [...helmet(stage, ['cable']), ...stage.pick('head/Battery cable, *')];
+  const X = P(1, 0, 0), eye = 31.6, solid = all.filter((p) => !/^Eye-spacing pin/.test(p.name)), head = stage.pick('wearer/*');
+  const off = (s, share) => { alone(s, all); s.fade(cables, 1 - clamp(share * 3)); s.move(own, P(0, 74 * share, 0)); };
+  return [
+    { title: 'The goggle as it is worn', text: 'On an Ops-Core FAST SF helmet, size L, with a Wilcox G24 mount. The head is the medium test head of the NIOSH.', seconds: 8, look: look(() => all, -66, 10), show: (s) => alone(s, all), turn: (u, long) => 48 * ease(u / long) },
+    { title: 'It slides onto the mount from the front', text: 'The shoe on the goggle\'s bridge goes into the mount\'s receiver and locks there. Two buttons let it go.', seconds: 9, look: (s) => { off(s, 1); return s.frame([...own, ...helmet(s, ['arm', 'mount'])], -34, 24, ROOM); },
+      show: (s, k, u) => off(s, ease((u - 0.8) / 1.8) - ease((u - 4.2) / 2.2)) },
+    { title: 'One hand flips it up', text: 'The mount\'s hinge turns 130 degrees. The battery cable bends along, never tighter than 20 mm.', seconds: 10, look: (s) => { alone(s, all); return s.frame([...all, ...swept(s)], -72, 8, ROOM); },
+      show: (s, k, u) => { alone(s, all); flip(s, s.worn.flip * (ease((u - 1.4) / 2.6) - ease((u - 5.8) / 2.6))); } },
+    { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light cameras look out 34 mm above it. The helmet\'s brim stays 12 mm clear of the goggle.', seconds: 11, over: 2.4,
+      look: (s) => { alone(s, all); return s.frame([...own, ...helmet(s, ['arm']), ...s.pick('wearer/Eye:left')], 82, 4, [0.12, 0.08, 0.88, 0.7]); }, show: (s, k, u) => { alone(s, all); s.cut(X, mix(140, eye, ease((u - 1.6) / 3.6)), solid); } },
+    { title: 'Power from the back of the head', text: 'The battery pack weighs 181 g, the goggle 400 g. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
+      show: (s, k, u) => { alone(s, all); const e = ease(u / 1.6); s.cut(X, mix(eye, 140, e), e < 1 ? solid : []); s.fade(head, 1); power(s, (u - 1.8) * 1.1, { colour: '#4dabf7', strength: clamp(u - 1.8) }); } },
+    { title: 'So far this is a design', text: 'Next, a printed housing goes on a real helmet. Metal is cut only when that fits.', seconds: 7, over: 3, look: look(() => all, -28, 10), show: (s) => alone(s, all), turn: (u, long) => 10 * ease(u / long) },
+  ];
+});
+
+export const FILMS = [BUILD, APART, CUT, SIGNALS, WORN];
 
 /** The words of a film, written into an element of the page: {chapter, title, text}, a white veil over the picture, and how far the film has run. */
 export function caption(element, words, share) {

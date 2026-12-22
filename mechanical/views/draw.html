@@ -8,6 +8,7 @@
 import { Stage } from '/viewer/stage.js';
 import { annotate } from '/viewer/labels.js';
 import { STILLS, labelsOf } from '/viewer/views.js';
+import { wear } from '/viewer/worn.js';
 import { FILMS, CAPTION_STYLE, caption, prepareBuild, showStep } from '/viewer/films.js';
 const canvas = document.getElementById('canvas'), svg = document.getElementById('labels'), words = document.getElementById('words');
 document.head.append(Object.assign(document.createElement('style'), { textContent: CAPTION_STYLE }));
@@ -47,12 +48,12 @@ window.film = async (id, w, h) => {
 };
 window.moment = (id, t) => {
   const f = FILMS.find((q) => q.id === id), plan = ready[id], said = f.at(stage, t, plan);
-  const state = JSON.stringify([stage.view, stage.shared.uPlane.value, stage.parts.map((p) => [p.show, p.ghost, p.offset, p.turn?.elements, p.uniforms.uGlow.value, p.uniforms.uPulse.value, p.uniforms.uCut.value])], (k, v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v));
+  const state = JSON.stringify([stage.view, stage.shared.uPlane.value, stage.parts.map((p) => [p.show, p.ghost, p.offset, p.turn?.elements, p.unit === 'cable' && stage.bent, p.uniforms.uGlow.value, p.uniforms.uPulse.value, p.uniforms.uCut.value])], (k, v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v));
   caption(words, said, t / plan.seconds);
   const drawn = state !== last;
   if (drawn) { stage.render(); last = state; }
   return { drawn, words: JSON.stringify(said) };
 };
 window.poster = (id) => { const t = ready[id].seconds * (FILMS.find((q) => q.id === id).poster ?? 0.5); last = ''; moment(id, t); return t; };
-try { await stage.load('/viewer/goggle.glb'); window.ready = 'ok'; } catch (e) { window.ready = `can't load the goggle: ${e.stack}`; }
+try { await stage.load('/viewer/goggle.glb'); await wear(stage, '/viewer/helmet.glb'); window.ready = 'ok'; } catch (e) { window.ready = `can't load the goggle: ${e.stack}`; }
 </script>

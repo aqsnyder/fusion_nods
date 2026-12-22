@@ -4,12 +4,14 @@
 // A pattern names parts as stage.js does: unit/name:where. Part numbers, counts and types come from the model itself, so a label can't
 // disagree with it.
 import { P } from './stage.js';
-import { apart, apartAll, ELECTRONICS, HULL } from './moves.js';
+import { apart, apartAll, goggle, HULL, wired } from './moves.js';
+import { flip, helmet } from './worn.js';
 
 const units = (stage, ...names) => stage.parts.filter((p) => names.some((n) => { const [unit, side] = n.split(':'); return p.unit === unit && (!side || p.side === side); }));
 /** Show these parts alone. */
 export function only(stage, parts) { stage.fade(stage.parts, 0); stage.fade(parts, 1); return parts; }
-const goggle = (stage) => stage.parts.filter((p) => p.unit !== 'pack');
+/** All of it: goggle, battery pack, helmet and the head that wears them. */
+const worn = (stage) => [...goggle(stage), ...units(stage, 'pack'), ...helmet(stage)];
 const fasteners = /^(Screw|Set screw|Shoe screw|Eye-spacing pin|Drag pellet)/;
 
 /**
@@ -24,12 +26,12 @@ export const STILLS = [
   },
   {
     id: 'goggle', title: 'The whole goggle apart', size: [2700, 1560],
-    set(s) { const p = goggle(s); only(s, p); apartAll(s); s.frame(p, 36, 22, [0.13, 0.02, 0.87, 0.98]); },
+    set(s) { const p = goggle(s); only(s, p); apartAll(s); s.frame(p, 36, 22, [0.13, 0.04, 0.87, 0.95]); },
     labels: [
       ['head/Dovetail*', 'Mount shoe', 'fits the Wilcox G24'], ['head/Sensor housing', 'Sensor housing', 'one piece of aluminium'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['camera/Camera cell', 'Camera module', 'low light, with board B'],
       ['head/Board C, thermal flex', 'Board C, thermal flex'], ['head/Camera flex', 'Camera flex'], ['head/Rear cover', 'Rear cover'], ['head/Board F, *', 'Board F', 'buttons, light drivers'], ['head/Button cover', 'Button cover'],
       ['head/Spot light board*', 'Spot light board', '858 nm LED'], ['head/Flood light board*', 'Flood light board', '858 nm LED'], ['head/Battery cable*', 'Battery cable'], ['head/Board A, main', 'Board A, main board'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax'],
-      ['head/Bottom cover', 'Bottom cover'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Display carrier', 'Display carrier'], ['pod/Screen, 1.03*', 'Screen', '2560 x 2560'], ['pod/Pod body', 'Pod body'],
+      ['head/Bottom cover', 'Bottom cover'], ['head/Mount bridge', 'Mount bridge'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Display carrier', 'Display carrier'], ['pod/Screen, 1.03*', 'Screen', '2560 x 2560'], ['pod/Pod body', 'Pod body'],
       ['pod/Lens cell', 'Lens cell'], ['pod/Lens 1*', 'Pancake lens', 'three lenses'], ['pod/Eyecup', 'Eyecup'],
     ],
   },
@@ -53,10 +55,10 @@ export const STILLS = [
     ],
   },
   {
-    id: 'head', title: 'Sensor head, every part', size: [2600, 1700], text: 28,
+    id: 'head', title: 'Sensor head, every part', size: [2600, 1880], text: 26,
     set(s) { const p = only(s, units(s, 'head', 'camera')); apart(s, 'head'); s.thread(p.filter((q) => fasteners.test(q.name) && q.unit === 'head')); s.frame(p, 36, 24, [0.12, 0.03, 0.88, 0.97]); },
     labels: [
-      ['head/Shoe screw*', 'Shoe screw'], ['head/Dovetail*', 'Mount shoe', 'Wilcox dovetail'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['head/Sensor housing', 'Sensor housing'], ['camera/Focus ring', 'Focus ring'],
+      ['head/Shoe screw*', 'Shoe screw'], ['head/Dovetail*', 'Mount shoe', 'Wilcox dovetail'], ['head/Mount bridge', 'Mount bridge'], ['head/Screw M2.5 x 6*', 'Screw M2.5 x 6'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Dowel pin*', 'Dowel pin 2 x 6'], ['head/Screw M2.5 x 8*', 'Screw M2.5 x 8'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['head/Sensor housing', 'Sensor housing'], ['camera/Focus ring', 'Focus ring'],
       ['head/Screw M2 x 5, countersunk', 'Screw M2 x 5'], ['head/Spot lens*', 'Spot lens'], ['head/Spot light barrel', 'Spot light barrel'], ['head/Spot light board*', 'Spot light board', '858 nm LED'],
       ['head/Flood light window*', 'Flood light window', 'sapphire'], ['head/Flood light board*', 'Flood light board', '858 nm LED'], ['head/Battery cable*', 'Battery cable'], ['head/Cable strain*', 'Strain relief'],
       ['head/Thermal pad, 0.7*', 'Thermal pads', 'for FPGA, memory, converters'], ['head/Board A, main', 'Board A, main board'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax'],
@@ -84,11 +86,11 @@ export const STILLS = [
   },
   {
     id: 'cables', title: 'The same from below, housing taken away: what plugs in where', size: [2600, 1700],
-    set(s) { const p = only(s, [...wired(s), ...s.pick('head/Thermal core*', 'head/Thermal lens*')]); s.frame(p, 40, -25, [0.16, 0.03, 0.84, 0.97]); },
+    set(s) { const p = only(s, [...wired(s), ...s.pick('head/Thermal core*', 'head/Thermal lens*')]); s.frame(p, 40, -25, [0.16, 0.03, 0.8, 0.97]); },
     labels: [
       ['head/Board A, main/J2', 'A: J2, USB-C', undefined, 'left'], ['head/Board A, main/J5', 'A: J5, right screen', 'to J1 on board D', 'left'], ['head/Board A, main/J7', 'A: J7, right camera', 'to J1 on board B', 'left'], ['head/Board A, main/J8', 'A: J8, thermal core', 'to the core\'s 80 pin plug', 'left'],
-      ['head/Board A, main/J4', 'A: J4, left screen', 'to J1 on board D', 'right'], ['head/Board A, main/J6', 'A: J6, left camera', 'to J1 on board B', 'right'], ['head/Flat cable*', 'Flat cable', 'from J3 on A to J1 on F', 'right'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax, 100 mm', 'right'],
-      ['pod/Screen tail', 'Screen tail', 'folded over the board\'s edge', 'right'], ['pod/Board D*/J2', 'D: J2, screen', undefined, 'right'], ['pod/Board D*/J1', 'D: J1, pod cable', undefined, 'right'], ['head/Battery cable*', 'Battery cable', 'to J1 on A, top side', 'left'], ['head/Board F, *', 'Board F', '', 'right'],
+      ['head/Board A, main/J4', 'A: J4, left screen', 'to J1 on board D', 'right'], ['head/Board A, main/J6', 'A: J6, left camera', 'to J1 on board B', 'right'], ['head/Flat cable*', 'Flat cable', 'from J3 on A to J1 on F', 'right'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax', 'right'],
+      ['pod/Screen tail', 'Screen tail', 'folded over', 'right'], ['pod/Board D*/J2', 'D: J2, screen', undefined, 'right'], ['pod/Board D*/J1', 'D: J1, pod cable', undefined, 'right'], ['head/Battery cable*', 'Battery cable', 'to J1 on A, top side', 'left'], ['head/Board F, *', 'Board F', '', 'right'],
       ['pod/Board D*', 'Board D', '', 'left'], ['head/Light wires*', 'Light wires', 'J2 on F to the three lights', 'right'],
     ],
   },
@@ -112,7 +114,7 @@ export const STILLS = [
         mates(s, 'camera/Board B*/J1:right', 'head/Camera flex:right'), mates(s, 'head/Board A, main/J8', 'head/Board C, thermal flex'), mates(s, 'head/Core connector*', 'head/Board C, thermal flex'),
         mates(s, 'head/Board A, main/J4', 'head/Pod cable, *:left'), mates(s, 'head/Board A, main/J5', 'head/Pod cable, *:right'), mates(s, 'pod/Board D*/J1:left', 'head/Pod cable, *:left'), mates(s, 'pod/Board D*/J1:right', 'head/Pod cable, *:right'),
         mates(s, 'head/Board A, main/J3', 'head/Flat cable*'), mates(s, 'head/Board F, */J1', 'head/Flat cable*'), mates(s, 'head/Board A, main/J1', 'head/Battery cable*')], { colour: '#c2410c', width: 2.4 });
-      s.frame(p, 32, 26, [0.14, 0.03, 0.86, 0.97]);
+      s.frame(p, 32, 26, [0.15, 0.03, 0.78, 0.97]);
     },
     labels: [
       ['head/Battery cable*', 'Battery cable', 'into J1 on A'], ['camera/Board B*', 'Board B'], ['head/Camera flex', 'Camera flex', 'J1 on B to J6 and J7 on A'], ['head/Board C, thermal flex', 'Board C, thermal flex', 'core to J8 on A'], ['head/Thermal core*', 'Thermal core'],
@@ -121,7 +123,7 @@ export const STILLS = [
     ],
   },
   {
-    id: 'cut-eye', title: 'Cut through the left camera and the left eye', size: [2400, 1700],
+    id: 'cut-eye', title: 'Cut through the left camera and the left eye', size: [2400, 1440],
     set(s) {
       const p = only(s, units(s, 'head', 'camera', 'pod:left'));
       s.cut(P(1, 0, 0), 31.6, p.filter((q) => !/^Eye-spacing pin/.test(q.name)));
@@ -134,16 +136,16 @@ export const STILLS = [
     ],
   },
   {
-    id: 'cut-core', title: 'Cut through the middle: thermal core, its flex and the main board', size: [2400, 1500],
+    id: 'cut-core', title: 'Cut through the middle: thermal core, its flex and the main board', size: [2600, 1460],
     set(s) {
       const p = only(s, units(s, 'head'));
-      s.fade(s.pick('head/Battery cable*', 'head/Cable strain*'), 0);
+      s.fade(s.pick('head/Battery cable*', 'head/Cable strain*', 'head/Pod cable*', 'head/Pod plug'), 0);
       s.cut(P(1, 0, 0), 0.4, p);
-      s.frame(p.filter((q) => !/Battery cable|Eye-spacing|Pod/.test(q.name)), 90, 0, [0.2, 0.06, 0.8, 0.94], 4);
+      s.frame(p.filter((q) => !/Eye-spacing/.test(q.name)), 90, 0, [0.18, 0.05, 0.82, 0.95], 4);
     },
     labels: [
       ['head/Dovetail*', 'Mount shoe', '', 'left'], ['head/Thermal lens*', 'Germanium lens', '', 'left'], ['head/O-ring 20*', 'O-ring 20 x 1.5', '', 'left'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['head/Core connector*', 'Core\'s plug', '80 pins', 'right'], ['head/DF40C*', 'Receptacle', 'Hirose DF40C', 'right'],
-      ['head/Board C, thermal flex', 'Board C, thermal flex', '', 'right'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Sensor housing', 'Sensor housing', 'its ceiling cools the chips'], ['head/Thermal pad, 0.7 mm', 'Thermal pad', '', 'left'], ['head/Board A, main/U1', 'FPGA', undefined, 'left'], ['head/Board A, main', 'Board A', '', 'left'],
+      ['head/Board C, thermal flex', 'Board C, thermal flex', '', 'right'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Mount bridge', 'Mount bridge', '', 'left'], ['head/Pod carrier', 'Pod carrier', 'holds both pods', 'right'], ['head/Sensor housing', 'Sensor housing', 'cools the chips', 'left'], ['head/Thermal pad, 0.7 mm', 'Thermal pad', '', 'left'], ['head/Board A, main/U1', 'FPGA', undefined, 'left'], ['head/Board A, main', 'Board A', '', 'left'],
       ['head/Board A, main/J8', 'A: J8', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'],
     ],
   },
@@ -151,9 +153,9 @@ export const STILLS = [
     id: 'cut-bay', title: 'Cut across the main board: every hot chip presses on the housing through a soft pad', size: [2600, 1500],
     set(s) {
       const p = only(s, units(s, 'head', 'camera')), [u1] = s.pick('head/Board A, main/U1');
-      s.fade(s.pick('head/Battery cable*', 'head/Cable strain*', 'head/Pod cable*', 'head/Pod plug'), 0);
+      s.fade(s.pick('head/Battery cable*', 'head/Cable strain*', 'head/Pod cable*', 'head/Pod plug', 'head/Dovetail*', 'head/Shoe screw*'), 0);
       s.cut(P(0, 1, 0), u1.centre.z, p);
-      s.frame(s.pick('head/Sensor housing', 'head/Bottom cover', 'head/Button cover'), 0, 0, [0.03, 0.2, 0.97, 0.8], 4);
+      s.frame(s.pick('head/Sensor housing', 'head/Bottom cover', 'head/Button cover', 'head/Mount bridge'), 0, 0, [0.03, 0.17, 0.97, 0.83], 4);
     },
     layout: 'rows',
     labels: [
@@ -162,17 +164,51 @@ export const STILLS = [
     ],
   },
   {
+    id: 'wearing', title: 'The goggle on its wearer, without names', size: [1700, 1900],
+    set(s) { const p = only(s, worn(s)); s.frame(p, -24, 5, [0.03, 0.02, 0.93, 0.98]); },
+    labels: [],
+  },
+  {
+    id: 'worn', title: 'The goggle as it is worn', size: [2500, 1700],
+    set(s) { const p = only(s, worn(s)); s.frame(p, -40, 12, [0.15, 0.02, 0.8, 0.98]); },
+    labels: [
+      ['helmet/Helmet shell', 'Helmet', 'Ops-Core FAST SF, size L', 'left'], ['helmet/Front plate', 'Front plate', 'the shroud', 'right'], ['mount/Mount plate', 'Helmet mount', 'Wilcox L4 G24', 'right'], ['arm/Mount receiver', 'Its receiver', 'takes the goggle\'s shoe', 'right'],
+      ['head/Mount bridge', 'Mount bridge', '', 'right'], ['head/Thermal lens*', 'Thermal camera', 'Boson+ 640', 'right'], ['camera/Low-light lens*:right', 'Low-light camera', '', 'right'], ['head/Sensor housing', 'Sensor housing', '', 'right'],
+      ['cable/Battery cable*', 'Battery cable', 'loose at the hinge', 'right'], ['helmet/Battery cable*', 'Battery cable', 'over the helmet', 'left'], ['helmet/Cable clip', 'Cable clip', '', 'left'], ['pack/Battery lid', 'Battery pack', 'on hook and loop', 'left'],
+      ['pod/Pod body:right', 'Display pod', 'one for each eye', 'right'],
+    ],
+  },
+  {
+    id: 'worn-up', title: 'Flipped up, out of the wearer\'s sight', size: [2500, 1400],
+    set(s) { const p = only(s, worn(s)); flip(s, s.worn.flip); s.frame(p, -58, 8, [0.17, 0.02, 0.8, 0.98]); },
+    labels: [
+      ['mount/Mount plate', 'Helmet mount', 'its hinge turns 130 degrees', 'right'], ['arm/Mount arm', 'Mount arm', '', 'right'], ['cable/Battery cable*', 'Battery cable', 'bends along', 'right'], ['pod/Eyecup:right', 'Eyecup', '', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'right'],
+      ['head/Sensor housing', 'Sensor housing', '', 'right'], ['helmet/Helmet shell', 'Helmet', 'Ops-Core FAST SF, size L', 'left'], ['pack/Battery lid', 'Battery pack', '', 'left'], ['helmet/Accessory rail*:right', 'Rail', '', 'left'], ['helmet/Battery cable*', 'Battery cable', 'under three clips', 'left'],
+    ],
+  },
+  {
+    id: 'cut-worn', title: 'Cut through the left eye: where it sits, and the room to the helmet', size: [2600, 1700],
+    set(s) {
+      const p = only(s, worn(s)), x = 31.6;
+      s.cut(P(1, 0, 0), x, p.filter((q) => !/^Eye-spacing pin/.test(q.name)));
+      s.frame([...helmet(s, ['arm']), ...goggle(s), ...s.pick('wearer/Eye')], 90, 0, [0.2, 0.09, 0.84, 0.93], 4);
+      s.thread([[P(x + 0.1, 0, 0), P(x + 0.1, 38, 0)], [P(x + 0.1, 97, 34), P(x + 0.1, 150, 34)], [P(x + 0.1, 48, 37), P(x + 0.1, 60, 37)]], { colour: '#c2410c', width: 3.2 });
+    },
+    labels: [
+      ['wearer/Eye:left', 'Eye', '20 mm from the first lens', 'right'], ['pod/Eyecup:left', 'Eyecup', '', 'right'], ['pod/Lens 1*:left', 'Pancake lens', '', 'left'], ['pod/Screen, 1.03*:left', 'Screen', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '34 mm above the eye', 'left'], ['camera/Image sensor*:left', 'Image sensor', '', 'left'],
+      ['helmet/Edge trim', 'Brim', '12 mm clear of the housing', 'right'], ['helmet/Helmet shell', 'Helmet shell', '', 'right'], ['helmet/Pad, front', 'Pad', '', 'right'], ['wearer/Head', 'Head', 'medium test head of the NIOSH', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'left'],
+      ['mount/Mount plate', 'Helmet mount', 'Wilcox L4 G24', 'left'], ['arm/Mount receiver', 'Receiver', '', 'left'], ['head/Mount bridge', 'Mount bridge', '', 'left'], ['head/Dovetail*', 'Mount shoe', '', 'left'],
+    ],
+  },
+  {
     id: 'pack', title: 'Battery pack, on the back of the helmet', size: [2400, 1300],
-    set(s) { const p = only(s, units(s, 'pack')); apart(s, 'pack'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 215, 24, [0.16, 0.04, 0.84, 0.96]); },
+    set(s) { const p = only(s, units(s, 'pack')); apart(s, 'pack'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 215, 24, [0.16, 0.05, 0.84, 0.94]); },
     labels: [
       ['pack/Screw M2 x 12*', 'Screw M2 x 12'], ['pack/Battery lid', 'Lid'], ['pack/Battery gasket', 'Gasket'], ['pack/Cell *', 'Cell 21700', 'Molicel P50B'], ['pack/Nickel tab', 'Nickel tab'], ['pack/Board E*', 'Board E', 'charger, protection, gauge'],
       ['pack/Battery cable*', 'Battery cable'], ['pack/Cable strain*', 'Strain relief'], ['pack/USB plug*', 'USB plug'], ['pack/Screw M2 x 5*', 'Screw M2 x 5'], ['pack/Battery tray', 'Tray'],
     ],
   },
 ];
-
-/** The electronics of the goggle itself, without the battery pack. */
-const wired = (s) => s.pick(ELECTRONICS).filter((p) => p.unit !== 'pack');
 
 /** The way from a connector to the place on a pulled-out cable that plugs into it. */
 const mates = (s, connector, cable) => { const [c] = s.pick(connector), [w] = s.pick(cable); return [c.centre.clone().add(c.offset), c.centre.clone().add(w.offset)]; };

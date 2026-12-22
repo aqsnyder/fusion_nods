@@ -222,6 +222,13 @@ def head_mesh(corners, floor=-112.0, triangles=14000):
     return np.asarray(cut.vert_properties, float)[:, :3], np.asarray(cut.tri_verts, int)
 
 
+def eye(pupil, r=11.6):
+    """An eyeball, its pupil at that place."""
+    down, round_ = np.radians(np.linspace(1, 179, 40)), np.radians(np.arange(0, 360, 8.0))
+    ball = np.stack([np.stack([np.sin(a) * np.sin(round_), np.full(len(round_), np.cos(a)), np.sin(a) * np.cos(round_)], 1) for a in down])
+    return outward(*closed(np.array(pupil) + [0, 0, 3 - r] + r * ball))
+
+
 def patch(shell, half, low, high, inner, outer, middle=0.0, columns=40, rows=16):
     """A plate that follows the shell. half(v): half its width in degrees, v from 0 at its lower to 1 at its upper edge."""
     v = np.linspace(0, 1, rows)[:, None]
@@ -403,7 +410,7 @@ def battery_cable(shell, stand):
     total = inside[0] + long + length(fixed) + inside[1]
     print(f"battery cable: {total:.0f} mm from gland to gland, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [back, *lines])):.0f} mm at the tightest")
     return {"fixed": tube(stand.to_head(fixed), CABLE), "loose": tube(stand.to_head(lines[0]), CABLE),
-            "about": {"cable": round(total), "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
+            "about": {"cable": {"pack": round(inside[1], 1), "over": round(length(fixed), 1), "loose": long, "goggle": round(inside[0], 1)}, "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
         [(np.degrees(round_[i]), height[i]) for i in (6, 50, 92)]
 
 
@@ -420,6 +427,8 @@ def parts(stl):
     print(f"skull fitted to {skull.error:.2f} mm; brim {brim - PUPIL[0]:.0f} mm above the eyes, nape {nape - PUPIL[0]:.0f} mm")
     round_ = np.radians(np.arange(0, 360, 2.0))
     out = [("wearer", "Head", "head", *head_mesh(corners))]
+    for side in (1, -1):                                    # seen only where the head is cut open: they show where the goggle expects the eyes
+        out.append(("wearer", "Eye", "eye", *eye([side * 32, *PUPIL])))
     helmet = lambda name, look, p, t: out.append(("helmet", name, look, p, t))
     helmet("Helmet shell", "shell", *outward(*closed(np.concatenate([shell.sheet(SHELL), shell.sheet(0.0)[::-1]]))))
     lip = [(8, SHELL + 1.3), (4, SHELL + 1.3), (0, SHELL + 1.3), (-1.0, SHELL + 0.6), (-1.4, SHELL / 2), (-1.0, -0.6), (0, -1.3), (4, -1.3), (8, -1.3)]
@@ -451,11 +460,15 @@ def parts(stl):
     return out, stand, {"reach": {f"{BRIM + r:.0f}": [round(float(q), 1) for q in (s.height, s.slide)] for r in (0, 6, 12) for s in [Stand(shell, r)]}, **cable["about"]}
 
 
-LOOK = {"head": ((0.84, 0.80, 0.76, 1), 0.0, 0.75), "shell": ((0.60, 0.56, 0.46, 1), 0.0, 0.7), "rubber": ((0.16, 0.16, 0.15, 1), 0.0, 0.8), "rail": ((0.50, 0.47, 0.38, 1), 0.0, 0.6),
+LOOK = {"head": ((0.84, 0.80, 0.76, 1), 0.0, 0.75), "eye": ((0.93, 0.93, 0.95, 1), 0.0, 0.3), "shell": ((0.60, 0.56, 0.46, 1), 0.0, 0.7), "rubber": ((0.16, 0.16, 0.15, 1), 0.0, 0.8), "rail": ((0.50, 0.47, 0.38, 1), 0.0, 0.6),
         "liner": ((0.22, 0.24, 0.22, 1), 0.0, 0.9), "shroud": ((0.30, 0.30, 0.29, 1), 0.4, 0.5), "mount": ((0.20, 0.21, 0.23, 1), 0.5, 0.45)}
 
 
 UNITS = {"wearer": "Wearer", "helmet": "Helmet, Ops-Core FAST SF", "mount": "Mount on the helmet, Wilcox G24", "arm": "Mount arm, Wilcox G24", "cable": "Battery cable"}
+# what the 3D viewer says about a part that is clicked: by its name, else by its unit
+FROM = {"wearer": "NIOSH medium headform by tprestero, NIH 3D 3DPX-015142, CC BY 4.0. Scaled, smoothed and simplified", "Eye": "A ball where the goggle expects the eye",
+        "helmet": "Drawn after the maker's data sheet and photographs", "mount": "Drawn after the maker's data sheet and photographs", "arm": "Drawn after the maker's data sheet and photographs",
+        "Cable clip": "To choose: hook and loop, for example", "Battery cable, over the helmet": "To choose", "cable": "To choose"}
 
 
 def write(stl):
@@ -468,7 +481,8 @@ def write(stl):
             nodes[unit] = glb.node(UNITS[unit], extras={"unit": unit, "name": UNITS[unit]})
         # from the head's axes to the goggle's: the origin between the pupils, x left, y back, z up
         q, n, k = normals(np.c_[p[:, 0], PUPIL[1] - p[:, 2], p[:, 1] - PUPIL[0]], t)
-        glb.node(name, nodes[unit], glb.mesh(name, [(q, n, k, glb.material(*LOOK[look]), None)]), {"name": name})
+        about = {"name": name, "from": FROM.get(name, FROM[unit]), **({"number": "FN-314"} if name.startswith("Battery cable") else {})}
+        glb.node(name, nodes[unit], glb.mesh(name, [(q, n, k, glb.material(*LOOK[look]), None)]), about)
         print(f"  {name}: {len(k)} triangles")
     glb.save(OUT)
     print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size / 1e6:.2f} MB")
@@ -617,7 +631,11 @@ def check():
         worn_line = mount.flipped(line - hinge, -degrees) + hinge                      # as the goggle sees it
         worst = min(worst, (*min(least(wire(line), helmet + holder + head), least(wire(worn_line), outside + arm)), degrees))
     say("cable to everything else", worst, 1, f" at {worst[3]:.0f} degrees")
-    over = next(b for u, n, b in worn if n == "Battery cable, over the helmet")
+    first, last = (next(b for _, n, b in read_glb(GOGGLE, pack=True)[1] if n == f"Battery cable, {q} part") for q in ("first", "last"))
+    slackened, over = (next(b for _, n, b in worn if n == f"Battery cable, {q}") for q in ("loose at the hinge", "over the helmet"))
+    apart = max(slackened.min_gap(first, 60), slackened.min_gap(over, 60), over.min_gap(last, 60))
+    bad += apart > 0.1
+    print(f"  {'ok ' if apart <= 0.1 else 'NO '} its pieces meet each other, the goggle's end and the pack's: {apart:.2f} mm apart")
     say("cable over the helmet to rails, trim and pack", least([("Cable", over)], [q for q in helmet if q[0].startswith(("Accessory", "Edge"))]
                                                                + [(n, b) for u, n, b in read_glb(GOGGLE, pack=True)[1] if n in ("Battery tray", "Battery lid")]), 0.5)
     pack = [(n, b) for u, n, b in read_glb(GOGGLE, pack=True)[1] if n == "Battery tray"]
