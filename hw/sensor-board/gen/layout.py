@@ -533,6 +533,7 @@ def build(work):
     fresh_board()
     board = pcbnew.LoadBoard(L.PCB)
     assert board.GetCopperLayerCount() == 6
+    board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(sum(s[2] for s in L.STACKUP)))   # not the template's 1.6 mm
     bd = L.Board(board)
     for ref, c in sorted(comps.items()):
         if c['board'] and c['footprint']:
@@ -547,6 +548,13 @@ def build(work):
     for ref, c in comps.items():
         if ref.startswith('TP'):
             L.place(bd.fps[ref], *TESTPOINTS[c['value']], 0, 'B')
+            bd.fps[ref].SetExcludedFromPosFiles(False)     # kicad-fab-package lists them as not populated
+            r = bd.fps[ref].Reference()                    # the assembly drawing's name for it: the footprint has none
+            r.SetLayer(pcbnew.B_Fab)
+            r.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
+            r.SetTextThickness(pcbnew.FromMM(0.08))
+            r.SetPosition(bd.fps[ref].GetPosition())
+            r.SetVisible(True)
     x, y = bd.pad_at('J1.1')
     assert abs(x - 5.7) < 0.01 and y > 9.5, 'J1 is turned wrong: pin 1 at %.2f, %.2f' % (x, y)
     for key in SOLID:

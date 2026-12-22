@@ -29,5 +29,14 @@ kicad-physics all hw/sensor-board/sensor-board.kicad_pcb          # supplies, pa
 kicad-spice run hw/sensor-board/sensor-board.kicad_sch            # supply order; see kicad-spice's README
 ```
 
-`kicad-physics` writes a folder of study records beside the board, about 10 MB. Don't commit it. The buck's loop is in
+After any change to the board, run these as well and commit what they write with it:
+
+```bash
+kicad-assembly hw/sensor-board                                    # assembly/
+kicad-order-sheet hw/sensor-board/order                           # order/, without order-sheet.xlsx
+kicad-macrofab-bom HEAD --project-dir hw/sensor-board --out ../fab/sensor-board/bom       # a trial: after the commit
+kicad-fab-export   HEAD --project-dir hw/sensor-board --out ../fab/sensor-board --fab auto
+```
+
+Commit the study records without their `report.html`, which holds the same again and is large. The buck's loop is in
 `sensor-board.physics.toml`, so there is no `sensor-board.loops.toml`. The regulator models in `spice-models/` are our own simple ones, not TI's.

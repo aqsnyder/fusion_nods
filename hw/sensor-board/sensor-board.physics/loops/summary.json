@@ -1,0 +1,101 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:18:50Z",
+ "board": {
+  "file": "sensor-board.kicad_pcb",
+  "sha256": "421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "cc32dbafa0b428e00563953c11fb94841e010f4e",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "sensor-board.physics.toml",
+  "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
+ },
+ "command": "kicad-physics all hw/sensor-board/sensor-board.kicad_pcb",
+ "check": "loops",
+ "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "status": "ok",
+ "loops": [
+  {
+   "name": "1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)",
+   "port": "U2:6-4",
+   "path": [
+    "C65:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 1702,
+   "nets": [
+    "+3V8",
+    "GND"
+   ],
+   "margin_mm": 4.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "18 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
+   ],
+   "margin_check": {
+    "margin_mm": 7.5,
+    "L_nH": 0.99,
+    "moved_pct": -1.9,
+    "area_mm2": 1.63,
+    "area_moved_pct": 6.7
+   },
+   "L_nH": 1.01,
+   "R_mOhm": 5.2,
+   "area_mm2": 1.53,
+   "area_flat_mm2": 0.53,
+   "area_standing_mm2": 1.43,
+   "over": [],
+   "status": "ok",
+   "plot": "loop1_1V1_buck__U2_VIN_GND__input_cap_C65__100n_0402.png",
+   "model": "inputs/loop1_1V1_buck__U2_VIN_GND__input_cap_C65__100n_0402.inp"
+  },
+  {
+   "name": "1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603)",
+   "port": "U2:6-4",
+   "path": [
+    "C64:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": null,
+   "filaments": 2078,
+   "nets": [
+    "+3V8",
+    "GND"
+   ],
+   "margin_mm": 4.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "13 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
+   ],
+   "margin_check": {
+    "margin_mm": 7.5,
+    "L_nH": 1.04,
+    "moved_pct": -1.0,
+    "area_mm2": 5.71,
+    "area_moved_pct": 18.9
+   },
+   "L_nH": 1.05,
+   "R_mOhm": 5.7,
+   "area_mm2": 4.8,
+   "area_flat_mm2": 4.42,
+   "area_standing_mm2": 1.88,
+   "over": [],
+   "status": "ok",
+   "plot": "loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.png",
+   "model": "inputs/loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.inp"
+  }
+ ]
+}

@@ -9473,7 +9473,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "fn_passives:R_0402_1005Metric_NoPaste"
 			(at 157.48 161.29 0)
 			(hide yes)
 			(show_name no)

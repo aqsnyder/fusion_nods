@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(general
-		(thickness 1.6)
+		(thickness 1.2)
 		(legacy_teardrops no)
 	)
 	(paper "A4")
@@ -2235,14 +2235,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "3a2b320d-6933-55ff-8921-0f5d205b6fcc")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -2288,7 +2287,7 @@
 		(path "/ae49e693-68f9-58df-a24f-63862d45af23/b139942d-3601-5ff3-ad1d-588046da2ed6")
 		(sheetname "/Regulators/")
 		(sheetfile "power.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -2677,14 +2676,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "e3176640-4528-5116-9a2a-365166c02924")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -2730,7 +2728,7 @@
 		(path "/ae49e693-68f9-58df-a24f-63862d45af23/6f6d1823-f62d-5035-b166-ffec8d20e88c")
 		(sheetname "/Regulators/")
 		(sheetfile "power.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -6298,11 +6296,11 @@
 			)
 		)
 	)
-	(footprint "Resistor_SMD:R_0402_1005Metric"
+	(footprint "fn_passives:R_0402_1005Metric_NoPaste"
 		(layer "B.Cu")
 		(uuid "34f48ec9-6a6a-57da-a0ae-f36ed467d461")
 		(at 136.15 104.5)
-		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(descr "KiCad's footprint without solder paste, for a place that stays empty (DNP). Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
 			(at 0 1.17 180)
@@ -6452,7 +6450,7 @@
 		(pad "1" smd roundrect
 			(at -0.51 0)
 			(size 0.54 0.64)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.25)
 			(net "/Image sensor and flex/XMASTER")
 			(uuid "5b726fb5-9631-5625-9d6e-7db3368c113e")
@@ -6460,7 +6458,7 @@
 		(pad "2" smd roundrect
 			(at 0.51 0)
 			(size 0.54 0.64)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "9046dc0e-9622-5036-ae74-10a87a20bcb3")
@@ -7746,14 +7744,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "ebb99b84-3cf7-5811-97de-6e36d13c1189")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -7799,7 +7796,7 @@
 		(path "/ae49e693-68f9-58df-a24f-63862d45af23/b4070d69-d77c-5f6d-99dd-7f131f1d831f")
 		(sheetname "/Regulators/")
 		(sheetfile "power.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -13536,14 +13533,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "bc9c0af7-b74e-5b6b-8d08-360d76a5c03d")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -13589,7 +13585,7 @@
 		(path "/ae49e693-68f9-58df-a24f-63862d45af23/0df26abb-e819-54ef-925e-080fb8e39c1f")
 		(sheetname "/Regulators/")
 		(sheetfile "power.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -14158,14 +14154,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "dc83b2fe-4261-54ae-99e6-91819b4a9d86")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -14211,7 +14206,7 @@
 		(path "/b4c9f96a-b26f-56b4-a133-cf03ecd424a5/61699c1c-c3e2-5ae1-ae0d-f2df506301a8")
 		(sheetname "/Image sensor and flex/")
 		(sheetfile "sensor.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
