@@ -23,7 +23,7 @@ disagree with this table, the table and the pages it links to hold.
 | 8.1, 9.3, 10.3 | One rigid pod per eye with lens, sensor, screen and eyepiece in line | Cameras and thermal core fixed in one housing, 34 mm above the eyes. The pods hold only screen and lens ([Mechanical](mechanical.md)) |
 | 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The brow cameras add a shift against the bare eye, 1.9 degrees at 1 m |
 | 10.1 | 5.4-6.2 W, about 6 h | *5.7-7.5 W, 4.3-5.7 h* ([Power](power.md)) |
-| 10.2 | 580-610 g head unit | *415-440 g*, balanced 66 mm ahead of the eyes |
+| 10.2 | 580-610 g head unit | *430-455 g*, balanced 67 mm ahead of the eyes |
 | 11 | Six boards | The same six, with sizes from the model. In the goggle, board C is a flex ([Electronics and boards](boards.md)) |
 | 13 | $10.5-13k | *$13-16k* with ready-made lenses ([Cost](cost.md)) |
 

@@ -140,8 +140,8 @@ def latency():
 def mass():
     """What the head unit weighs, part by part, from docs/mechanical.md."""
     rows = [(clean(r[0]).split(":")[0], span(r[1])) for r in repo.table("docs/mechanical.md", "Mass budget (head unit)")[1] if "Total" not in r[0]]
-    short = {"Rear, bottom and button covers, spot light barrel": "Covers", "Thermal core with lens": "Thermal core", "Boards A, C, F, flexes, cables, lights, pads, buttons, seals": "Boards, cables, seals", "Mount shoe with its screws": "Mount shoe"}
-    rows = sorted(((short.get(n, n), v) for n, v in rows), key=lambda r: -r[1][0])
+    short = {"Rear, bottom and button covers": "Covers, socket plate", "Battery socket": "Battery socket and plug", "Thermal core with lens": "Thermal core", "Boards A, C, F, flexes, cables, lights, pads, buttons, seals": "Boards, cables, seals", "Mount shoe with its screws": "Mount shoe"}
+    rows = sorted(((next((s for k, s in short.items() if n.startswith(k)), n), v) for n, v in rows), key=lambda r: -r[1][0])
     return bars([(n, v, "#475569", None) for n, v in rows], "g", "Mass of the head unit by part", step=26)
 
 

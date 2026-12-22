@@ -43,7 +43,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 ## On the mechanical side
 
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
-- **Boards against metal:** 482 components, each checked against every part around it. The closest is 0.18 mm from the metal.
+- **Boards against metal:** 485 components, each checked against every part around it. The closest is 0.18 mm from the metal.
 - **Walls:** 0.40 to 0.50 mm in five small places, 0.55 mm or more everywhere else.
 - **Water:** no way in wider than 0.6 mm into the housing, a pod or the battery pack.
 - **Assembly:** every part gets in, and a straight screwdriver reaches every screw.

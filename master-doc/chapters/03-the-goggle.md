@@ -25,7 +25,7 @@ reads = ["docs/mechanical.md", "docs/display-optics.md#Which layout", "docs/requ
 
 **A bridge on top** carries the shoe that slides into the helmet mount, forward to where the mount can reach it.
 
-This layout replaced a first one with two long tubes. It shows more than twice the picture area and pulls about 30% less on the neck, because nothing has to line up in front of the eye any more.
+This layout replaced a first one with two long tubes. It shows more than twice the picture area and pulls about 27% less on the neck, because nothing has to line up in front of the eye any more.
 
 </div>
 <div>
@@ -83,7 +83,7 @@ A printed goggle on a real helmet will settle it before any metal is cut. The sh
 
 What tires the neck is not only the weight but how far forward it hangs. For comparison: the AN/PVS-31A, a night vision goggle that US special operations forces use, weighs less than 450 g, with its middle about 84 mm ahead of the eyes.
 
-This goggle's 400 g at 66 mm pull about 30% less. With wiring and coatings it is still a quarter less.
+This goggle's 414 g at 67 mm pull about 27% less. With wiring and coatings it is still a fifth less.
 
 The battery pack hangs 213 mm behind the eyes and pulls the other way.
 
@@ -92,9 +92,9 @@ The battery pack hangs 213 mm behind the eyes and pulls the other way.
 
 ## Sizes and weights
 
-{{ page_table("docs/mechanical.md", "The model, v0.9, 2026-12-22", nth=1, head=["", ""], cls="facts") }}
+{{ page_table("docs/mechanical.md", "The model", nth=1, head=["", ""], cls="facts") }}
 
-{{ draw("mass", "The head unit part by part, as modelled. Wiring, coatings and small parts bring it to 415-440 g.") }}
+{{ draw("mass", "The head unit part by part, as modelled. Wiring, coatings and small parts bring it to 430-455 g.") }}
 
 </div>
 </div>
@@ -103,14 +103,14 @@ The battery pack hangs 213 mm behind the eyes and pulls the other way.
 
 ## How each unit is made
 
-{{ page_table("docs/mechanical.md", "The model, v0.9, 2026-12-22", nth=0) }}
+{{ page_table("docs/mechanical.md", "The model", nth=0) }}
 
 <div class="split">
 <div>
 
 ## What was checked on the model
 
-{{ page_table("docs/mechanical.md", "The model, v0.9, 2026-12-22", nth=2, head=["Check", "Result"]) }}
+{{ page_table("docs/mechanical.md", "The model", nth=2, head=["Check", "Result"]) }}
 
 </div>
 <div>
