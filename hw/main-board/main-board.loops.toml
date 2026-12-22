@@ -36,7 +36,7 @@ path = ["C60:1-2"]
 max_nH = 3
 
 [[loop]]
-name = "5V0: U11 VIN-GND, input cap C70 (10u 0805)"
+name = "5V3: U11 VIN-GND, input cap C70 (10u 0805)"
 port = "U11:1-11"
 path = ["C70:1-2"]
 max_nH = 3

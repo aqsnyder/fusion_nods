@@ -2018,7 +2018,7 @@
 			)
 		)
 	)
-	(global_label "+5V0"
+	(global_label "+5V3"
 		(shape bidirectional)
 		(at 160.02 60.96 180)
 		(effects
@@ -2027,7 +2027,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6bb56e73-e1ad-5970-88fa-2a9f78e326f2")
+		(uuid "84a1d674-e652-5020-857a-b2af32d1e0c2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 160.02 60.96 180)
 			(hide yes)
@@ -2133,7 +2133,7 @@
 			)
 		)
 	)
-	(global_label "+5V0"
+	(global_label "+5V3"
 		(shape bidirectional)
 		(at 274.32 60.96 180)
 		(effects
@@ -2142,7 +2142,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0883a4f1-59a3-5cd9-90da-b22515902f06")
+		(uuid "f34d4590-f857-5ec3-9a85-f9476ec2d294")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 274.32 60.96 180)
 			(hide yes)
@@ -3095,7 +3095,7 @@
 				)
 			)
 		)
-		(property "Description" "5.5 V, 1.5 A load switch: 5 V of the left screen"
+		(property "Description" "5.5 V, 1.5 A load switch: 5.3 V of the left screen"
 			(at 175.26 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3471,7 +3471,7 @@
 				)
 			)
 		)
-		(property "Description" "5.5 V, 1.5 A load switch: 5 V of the right screen"
+		(property "Description" "5.5 V, 1.5 A load switch: 5.3 V of the right screen"
 			(at 289.56 63.5 0)
 			(hide yes)
 			(show_name no)

@@ -99,8 +99,8 @@ def main():
         a, b = BALL['MIPI%d_%sDP%d' % (block, d, lane)], BALL['MIPI%d_%sDN%d' % (block, d, lane)]
         (xa, ya), (xb, yb) = P.fpga_ball(a), P.fpga_ball(b)
         return (xa + xb) / 2, (ya + yb) / 2
-    order = ('D3', 'D2', 'CK', 'D1', 'D0')
-    for net, block, key in (('DSI_R2', 0, 1), ('DSI_R1', 1, 1), ('DSI_L2', 2, 1), ('DSI_L1', 3, 1)):
+    order = '54321'                                           # the FPGA can put any lane, or the clock, on any pair
+    for net, block, key in (('DSI_R1', 0, 1), ('DSI_R2', 1, 1), ('DSI_L1', 2, 1), ('DSI_L2', 3, 1)):
         # contacts from the wearer's right to the left; pairs from the front (right pod) or from the rear (left pod)
         ls = sorted(range(5), key=lambda l: (key * pair(block, 'TX', l)[1], pair(block, 'TX', l)[0]))
         for f, l in zip(order, ls):

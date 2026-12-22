@@ -756,7 +756,7 @@
 			)
 		)
 	)
-	(global_label "+5V0"
+	(global_label "+5V3"
 		(shape bidirectional)
 		(at 198.12 78.74 180)
 		(effects
@@ -765,7 +765,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9c5c9318-2bac-5db8-9beb-60271ff90ce8")
+		(uuid "a6e51d7d-03d9-5b68-a109-51e7898d83e5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 78.74 180)
 			(hide yes)
@@ -1630,7 +1630,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "+5V0"
+		(property "Value" "+5V3"
 			(at 203.962 76.708 0)
 			(hide yes)
 			(show_name no)

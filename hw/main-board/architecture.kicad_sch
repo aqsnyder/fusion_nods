@@ -230,7 +230,7 @@
 	)
 	(text "ADC inputs, references and sense lines (Analog)"
 		(exclude_from_sim no)
-		(at 304.06 234.95 0)
+		(at 304.06 229.938 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -241,7 +241,7 @@
 	)
 	(text "clocks, crystals and oscillators (Clock)"
 		(exclude_from_sim no)
-		(at 304.06 231.37 0)
+		(at 304.06 227.074 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -252,7 +252,7 @@
 	)
 	(text "serial ports (UART)"
 		(exclude_from_sim no)
-		(at 304.06 224.21 0)
+		(at 304.06 221.346 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -263,7 +263,7 @@
 	)
 	(text "50 ohm lines (RF_50R)"
 		(exclude_from_sim no)
-		(at 304.06 213.47 0)
+		(at 304.06 212.754 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -299,7 +299,7 @@
 	)
 	(text "I2C, SPI and GPIO (Bus)"
 		(exclude_from_sim no)
-		(at 304.06 227.79 0)
+		(at 304.06 224.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -387,9 +387,20 @@
 		)
 		(uuid "f407a9e5-7cc2-5ecf-99c4-8c8df164c866")
 	)
+	(text "DDR_* (DDR)"
+		(exclude_from_sim no)
+		(at 304.06 235.666 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-7cd2-5283-829f-a75c32386aeb")
+	)
 	(text "USB data (USB)"
 		(exclude_from_sim no)
-		(at 304.06 238.53 0)
+		(at 304.06 232.802 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -488,6 +499,17 @@
 		)
 		(uuid "f407a9e5-b74b-50d6-ac39-b8748ce28c1a")
 	)
+	(text "DSI_*, CSI_* (MIPI)"
+		(exclude_from_sim no)
+		(at 304.06 238.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-c1ff-56fa-86ae-3802ecdccf8b")
+	)
 	(text "MIPI and screens"
 		(exclude_from_sim no)
 		(at 198.12 226.63 0)
@@ -501,7 +523,7 @@
 	)
 	(text "ground (GND)"
 		(exclude_from_sim no)
-		(at 304.06 217.05 0)
+		(at 304.06 215.618 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -512,7 +534,7 @@
 	)
 	(text "SWD, JTAG and reset (Debug)"
 		(exclude_from_sim no)
-		(at 304.06 220.63 0)
+		(at 304.06 218.482 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -589,7 +611,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 224.21) (xy 301.56 224.21)
+			(xy 291.56 221.346) (xy 301.56 221.346)
 		)
 		(stroke
 			(width 0.4)
@@ -600,7 +622,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 234.95) (xy 301.56 234.95)
+			(xy 291.56 229.938) (xy 301.56 229.938)
 		)
 		(stroke
 			(width 0.4)
@@ -611,7 +633,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 227.79) (xy 301.56 227.79)
+			(xy 291.56 224.21) (xy 301.56 224.21)
 		)
 		(stroke
 			(width 0.4)
@@ -633,7 +655,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 231.37) (xy 301.56 231.37)
+			(xy 291.56 227.074) (xy 301.56 227.074)
 		)
 		(stroke
 			(width 0.4)
@@ -644,7 +666,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 213.47) (xy 301.56 213.47)
+			(xy 291.56 212.754) (xy 301.56 212.754)
 		)
 		(stroke
 			(width 0.4)
@@ -652,6 +674,28 @@
 			(color 194 0 194 1)
 		)
 		(uuid "f407a9e5-565a-5192-8fa7-84a196dcd17d")
+	)
+	(polyline
+		(pts
+			(xy 291.56 238.53) (xy 301.56 238.53)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 150 120 1)
+		)
+		(uuid "f407a9e5-6f9a-543a-bdab-b28bd86f78be")
+	)
+	(polyline
+		(pts
+			(xy 291.56 235.666) (xy 301.56 235.666)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 100 194 1)
+		)
+		(uuid "f407a9e5-7576-51cf-9048-6b673fe1f603")
 	)
 	(polyline
 		(pts
@@ -666,7 +710,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 217.05) (xy 301.56 217.05)
+			(xy 291.56 215.618) (xy 301.56 215.618)
 		)
 		(stroke
 			(width 0.4)
@@ -677,7 +721,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 220.63) (xy 301.56 220.63)
+			(xy 291.56 218.482) (xy 301.56 218.482)
 		)
 		(stroke
 			(width 0.4)
@@ -699,7 +743,7 @@
 	)
 	(polyline
 		(pts
-			(xy 291.56 238.53) (xy 301.56 238.53)
+			(xy 291.56 232.802) (xy 301.56 232.802)
 		)
 		(stroke
 			(width 0.4)

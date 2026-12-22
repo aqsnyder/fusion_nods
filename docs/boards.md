@@ -15,7 +15,7 @@ limits and connector places come from the [mechanical model](mechanical.md), v0.
 
 | Board | Folder | Qty | Contents | Size and build | State |
 |---|---|---|---|---|---|
-| A. Main | `hw/main-board/` | 1 | Ti180 in the J484 package (D-32), LPDDR4, configuration flash, MCU, IMU, regulators, the thermal core's clean 3.3 V, USB-C | 92.4 x 24.0 mm, 1.6 mm, 8 layers or more, 0.8 mm BGA, controlled impedance | Not started. The development kit stands in |
+| A. Main | `hw/main-board/` | 1 | Ti180 in the J484 package (D-32), LPDDR4, configuration flash, microcontroller, motion sensor, seven converters, the thermal core's clean 3.3 V, USB-C | 92.4 x 24.0 mm, 1.6 mm, 12 layers, filled vias in the BGA pads (D-48) | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md) |
 | B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | Not started. A bought module stands in |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
@@ -61,15 +61,15 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 
 | Pins on A | Signal | Notes |
 |---|---|---|
-| 1-3 | `VPOD`, 5 V | 4.75 to 5.25 V, 0.6 A at most. 0.3 A per contact |
+| 1-3 | `VPOD`, 5.3 V | 5.15 to 5.45 V on battery, 0.55 A at most. 0.3 A per contact. About 4.8 V when only USB-C feeds board A |
 | 4 | Ground | |
 | 5, 6 | `SCL`, `SDA` | 1.8 V, pulled up on A. One bus per eye |
 | 7 | Screen reset | 1.8 V, from A |
 | 8 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
-| 9 | Ground | |
-| 10-19 | DSI port 2: D3, D2, clock, D1, D0 | P on the lower number of each pair |
+| 9 | `POD_EN` | 1.8 V, from A: high starts the screen's supplies on D, low stops them. A keeps `VPOD` on for 0.5 s after it goes low |
+| 10-19 | DSI port 2, pairs 1 to 5 | N on the lower number of each pair |
 | 20 | Ground | |
-| 21-30 | DSI port 1: D3, D2, clock, D1, D0 | P on the lower number of each pair |
+| 21-30 | DSI port 1, pairs 1 to 5 | N on the lower number of each pair |
 
 The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
 the layouts, because [the FPGA's MIPI blocks can swap both](https://www.efinixinc.com/docs-html/intfti/topics/titanium-mipidphy-id-tx.html).

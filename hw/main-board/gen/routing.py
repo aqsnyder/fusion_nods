@@ -23,7 +23,7 @@ TRACK, WIDE, PAIR_W, PAIR_OFF = 0.09, 0.2, 0.08, 0.085
 VIA_PAIR = 0.25
 VR = 0.185                                                  # via radius that keeps tracks 0.2 mm from the hole
 # nets that live on the two supply planes; each of their pads gets a via
-PLANES = ('GND', '+0V95', '+0V85', '+1V1', '+1V8', '+3V3', '+3V3_FPGA', '+3V3_CORE', '+3V8', '+5V0', 'VIN_SYS', 'VBAT', 'VBUS',
+PLANES = ('GND', '+0V95', '+0V85', '+1V1', '+1V8', '+3V3', '+3V3_FPGA', '+3V3_CORE', '+3V8', '+5V3', 'VIN_SYS', 'VBAT', 'VBUS',
           'VPOD_L', 'VPOD_R', '+1V8_MIPI')
 WIDES = ('+0V95_A', '+0V85_PLL', '3V3_CORE_SW', 'CORE_VBUS')
 ESCAPE = {'U%d.%d' % (u, p) for u in range(6, 13) for p in (3, 4, 5, 6, 7)} | {'U4.9'}
@@ -99,12 +99,9 @@ def load():
             continue
         lib, name = c['footprint'].split(':')
         at = where.get(ref)
-        real = c['footprint']
-        if 'IPEX' in name and not os.path.exists(os.path.join(libs[lib], name + '.kicad_mod')):
-            c['footprint'], libs['standin'] = 'standin:CABLINE-CA-II_30_standin', os.path.join(Y.HERE, 'standin.pretty')
+        if 'PROVISIONAL' in name:
             bd.text('PROVISIONAL ' + ref, Y.PLACE[ref][0], Y.PLACE[ref][1] + 0.6, pcbnew.B_SilkS)
         fp = L.make_footprint(bd, c, libs)
-        fp.SetFPIDAsString(real)
         bd.b.Add(fp)
         bd.fps[ref] = fp
         L.place(fp, *(at or Y.PLACE[ref]))
@@ -131,23 +128,49 @@ def grid(v):
     return round(round(v / GRID) * GRID, 4)
 
 
-def connector_port(bd, name, ref, want):
-    """The way out of a flat cable or coax connector on the bottom, for the pair whose P pad is want[0] and N pad
-    want[1]. Returns the stubs {net: points} and the port (x, y, mid x, mid y)."""
-    a, b = bd.pad_box(want[0]), bd.pad_box(want[1])
+def connector_end(bd, sp, name, ref, pins):
+    """The way out of a flat cable or coax connector on the bottom, for the pair whose P pad is pins[0] and N pad pins[1]: two
+    vias in front of it, as near as the other copper lets them be. Returns the tracks and the vias."""
+    a, b = bd.pad_box('%s.%s' % (ref, pins[0])), bd.pad_box('%s.%s' % (ref, pins[1]))
     ax, bx = (a[0] + a[2]) / 2, (b[0] + b[2]) / 2
-    top = min(a[1], b[1])
-    edge = top - 0.15
-    x, y = grid((ax + bx) / 2), grid(top - 0.45)
-    s = PAIR_OFF if ax > bx else -PAIR_OFF
+    x0 = (ax + bx) / 2
+    s = 1 if ax > bx else -1
     if ref in ('J6', 'J7', 'J8'):                                # a little nearer to its partner, away from the ground pin's via
-        d = 0.02 if ax > bx else -0.02
         if a[1] > b[1]:
-            ax -= d
+            ax -= 0.02 * s
         else:
-            bx += d
-    pts = {0: [(ax, (a[1] + a[3]) / 2), (ax, edge), (x + s, y)], 1: [(bx, (b[1] + b[3]) / 2), (bx, edge), (x - s, y)]}
-    return pts, (x, y, x, y + 0.3)
+            bx += 0.02 * s
+    spots = [(1.5 * abs(i) + j, x0 + i * 0.05, 0.45 + j * 0.05, -1) for i in range(-28, 29) for j in range(60)]
+    if ref in ('J4', 'J5'):                                      # or to the rear, under the connector's body
+        spots += [(c + 6, x, out, 1) for c, x, out, _ in spots if out < 2.2]
+    for _, x, out, way in sorted(spots):
+        top = min(a[1], b[1]) if way < 0 else max(a[3], b[3])
+        x, y, edge = grid(x), grid(top + way * out), top + way * 0.12
+        pts, ends = {}, []
+        for i, (box, px, q) in enumerate(((a, ax, s), (b, bx, -s))):
+            v = (round(x + q * VIA_PAIR, 4), y)
+            pts[i] = [(px, (box[1] + box[3]) / 2), (px, edge)]
+            if abs(x - x0) > 0.03 or out > 0.6:
+                turn = y - way * (0.25 + abs(x - x0))              # 45 degrees from there
+                if (turn - edge) * way < 0.2:
+                    break
+                pts[i] += shifted([(x0, edge + way * 0.2), (x0, turn), (x, y - way * 0.25), (x, y)], way * q * PAIR_OFF)[:3]
+            pts[i].append(v)
+            ends.append(v)
+        if len(ends) < 2 or not all(sp.via_ok(name, *v) for v in ends):
+            continue
+        if not all(sp.seg_ok(name, BOT, p, q, PAIR_W) for i in (0, 1) for p, q in zip(pts[i], pts[i][1:])):
+            continue
+        if any(n != name and m == ALL and math.hypot(max(u0 - x, 0, x - u1), max(v0 - y - way * 0.4, 0, y + way * 0.4 - v1)) - q < 0.215 for n, m, _, u0, v0, u1, v1, q, _ in sp.near(x, y + way * 0.4)):
+            continue
+        return pts, ends, way
+    x, y = grid(x0), grid(min(a[1], b[1]) - 1.05)
+    for dx in (-VIA_PAIR, VIA_PAIR):
+        for q in sp.near(x + dx, y):
+            d = math.hypot(max(q[3] - x - dx, 0, x + dx - q[5]), max(q[4] - y, 0, y - q[6])) - q[7]
+            if q[0] != name and d < 0.4:
+                print('  near', round(x + dx, 2), y, q, round(d, 3))
+    raise SystemExit('no way out of %s for %s' % (ref, name))
 
 
 def build(work):
@@ -221,13 +244,17 @@ def build(work):
                 return True
         return False
 
+    escaped = {}
     for ref, num, net, mask, box, rnd, hole in pads:            # pins that the supply vias would wall in
         if '%s.%s' % (ref, num) in ESCAPE:
+            before = len(vias)
             assert beside(net, mask, box, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (0, 0.4, 0.8)), (ref, num)
+            escaped[ref, num] = vias[before][1:]
 
     # ---- the ends of the pairs
     lines, ends = [], {}
-    for name, (np, nn) in pr.items():
+    outside = {'D0': 0, 'D3': 1, 'D2': 2, 'D1': 3, 'CK': 4}       # the camera pairs in the middle have the hardest way out
+    for name, (np, nn) in sorted(pr.items(), key=lambda q: (outside.get(q[0][6:], 0) if q[0][0] == 'C' else 0, q[0])):
         lines.append('pair %s' % name)
         by = {}
         for i, net in enumerate((np, nn)):
@@ -257,12 +284,15 @@ def build(work):
                     lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, 1 << CK_LAYER, CK_X, grid(y + 0.45 * s), CK_X, grid(y + 0.35 * s), s > 0))
                 ends.setdefault(name, []).append('stub')
             else:
-                pts, (x, y, mx, my) = connector_port(bd, name, ref, ['%s.%s' % (ref, got[i][0][1]) for i in (0, 1)])
+                pts, (vp, vn), way = connector_end(bd, sp, name, ref, [got[i][0][1] for i in (0, 1)])
                 for i, net in enumerate((np, nn)):
+                    via(net, *(vp, vn)[i])
                     line(net, len(SIG) - 1, pts[i], PAIR_W)
-                sp.add(name, BOT, CLR, x - 0.125, y - 0.9, x + 0.125, y)      # room to run on
-                lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, BOT, x, y, mx, my, pts[0][-1][0] < x))
-                ends.setdefault(name, []).append('stub')
+                mx, my = grid((vp[0] + vn[0]) / 2), vp[1]
+                sp.add(name, ALL, CLR, mx, my + way * 0.4, mx, my + way * 0.4, 0.125)
+                for s in (-1, 1):
+                    lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, ALL, mx, grid(my + 0.4 * s), mx, my, s * (vp[0] - mx) > 0))
+                ends.setdefault(name, []).append((vp, vn))
             e += 1
         if e != 2:
             print('pair %s has %d ends' % (name, e))
@@ -318,6 +348,9 @@ def build(work):
                 b = (box[0] + min(0.06, (box[2] - box[0]) / 2 - 0.03), box[1] + min(0.06, (box[3] - box[1]) / 2 - 0.03),
                      box[2] - min(0.06, (box[2] - box[0]) / 2 - 0.03), box[3] - min(0.06, (box[3] - box[1]) / 2 - 0.03))
             lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % ((net, g, mask) + tuple(b)))
+            if (ref, num) in escaped:
+                x, y = (grid(v) for v in escaped[ref, num])
+                lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % (net, g, ALL, x, y, x, y))
     for net in sorted({q[0] for q in bare}):                     # supply pads without a via: to the nearest one
         lines.append('net %s 1 1' % net)
         for vn, x, y in vias:
@@ -336,6 +369,7 @@ def build(work):
             lines.append('circ %s %d %g %.4f %.4f %.4f' % (n, mask, clr, x0, y0, r))
         else:
             lines.append('rect %s %d %g %.4f %.4f %.4f %.4f' % (n, mask, clr, x0, y0, x1, y1))
+    lines += ['hole %s %.4f %.4f' % v for v in vias]
     with open(os.path.join(work, 'route.in'), 'w') as f:
         f.write('\n'.join(head + lines) + '\n')
     with open(os.path.join(work, 'fixed.json'), 'w') as f:
@@ -433,7 +467,7 @@ def answer(work):
     fixed = json.load(open(os.path.join(work, 'fixed.json')))
     vias = [tuple(v) for v in fixed['vias']]
     tracks = [(n, k, [tuple(p) for p in pts], w) for n, k, pts, w in fixed['tracks']]
-    left, pr = [], pairs()
+    left, pr, old = [], pairs(), list(vias)
     for ln in open(os.path.join(work, 'route.out')):
         f = ln.split()
         if f[0] == 'open':
@@ -443,7 +477,9 @@ def answer(work):
             wide = f[1] in WIDES or f[1] in PLANES
             tracks.append((f[1], int(f[2]), pts, WIDE if wide else TRACK))
         elif f[0] == 'via':
-            vias.append((f[1],) + snap(float(f[2]), float(f[3])))
+            x, y = snap(float(f[2]), float(f[3]))
+            if not any(n == f[1] and math.hypot(x - a, y - b) < 0.05 for n, a, b in old):
+                vias.append((f[1], x, y))
         elif f[0] == 'pair':
             v = [float(q) for q in f[2:]]
             path = [(v[i], v[i + 1], int(v[i + 2])) for i in range(0, len(v), 3)]
@@ -499,3 +535,31 @@ def finish(work):
     pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
     pcbnew.SaveBoard(L.PCB, bd.b)
     print('%d vias, %d lines of track; the router left open: %s' % (len(vias), len(tracks), ' '.join(left) or 'nothing'))
+    report(tracks)
+
+
+def report(tracks):
+    """Lengths of the fast nets, against the limits in docs: skew inside a pair, inside a byte, and across an MIPI link."""
+    length = {}
+    for n, k, pts, w in tracks:
+        length[n] = length.get(n, 0) + sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+    for p, n in pairs().values():
+        if p.startswith('CSI_') and p in length:                 # the rear contact's track passes under the connector; on the flex its
+            length[p] -= 1.4 + 1.475                             # line is shorter by as much
+    ps = 6.6                                                     # per millimetre at a dielectric constant of 3.9
+    rows = []
+    worst = max((abs(length[p] - length[n]), k) for k, (p, n) in pairs().items() if p in length and n in length)
+    rows.append('largest difference inside a pair: %.2f mm, %.1f ps (%s)' % (worst[0], worst[0] * ps, worst[1]))
+    for ch in 'AB':
+        for b in (0, 1):
+            dqs = length.get('DDR_DQS%d_%s_P' % (b, ch), 0)
+            d = [length.get('DDR_DQ%d_%s' % (i, ch), dqs) - dqs for i in range(8 * b, 8 * b + 8)]
+            rows.append('byte %d of channel %s: strobe %.1f mm, data %+.0f to %+.0f ps against it' % (b, ch, dqs, min(d) * ps, max(d) * ps))
+    ck = length.get('DDR_CK_P', 0)
+    ca = [length['DDR_CA%d' % i] - ck for i in range(6) if 'DDR_CA%d' % i in length]
+    rows.append('clock %.1f mm; address lines %+.0f to %+.0f ps, whole tree' % (ck, min(ca) * ps, max(ca) * ps))
+    for link in ('CSI_L', 'CSI_R', 'DSI_L1', 'DSI_L2', 'DSI_R1', 'DSI_R2'):
+        v = [length[k + '_P'] for k in pairs() if k.startswith(link + '_') and k + '_P' in length]
+        if v:
+            rows.append('%s: lanes %.1f to %.1f mm, %.0f ps apart' % (link, min(v), max(v), (max(v) - min(v)) * ps))
+    print('\n'.join(rows))

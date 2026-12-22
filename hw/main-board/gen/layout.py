@@ -47,9 +47,9 @@ for _i, _n in enumerate(_names):
 # ---------------------------------------------------------------- places: ref -> x, y, rotation, side
 PLACE = {
     'U1': P.FPGA + (270, 'F'), 'U2': P.DRAM + (180, 'F'),
-    'U3': (19.6, 3.95, 180, 'B'), 'U4': (-26.5, 2.6, 0, 'F'), 'U5': (-34.0, -6.3, 0, 'F'),
+    'U3': (19.6, 4.5, 180, 'B'), 'U4': (-26.5, 2.6, 0, 'F'), 'U5': (-34.0, -6.3, 0, 'F'),
     'J1': (34.0, 0.6, 0, 'F'), 'J2': (27.4, -9.33, 0, 'B'), 'J3': (-35.6, 3.8, 270, 'F'),
-    'J4': P.POD_L + (180, 'B'), 'J5': P.POD_R + (180, 'B'),
+    'J4': P.POD_L + (0, 'B'), 'J5': P.POD_R + (0, 'B'),
     'J6': P.CAM_L + (90, 'B'), 'J7': P.CAM_R + (90, 'B'), 'J8': P.CORE + (90, 'B'),
     'H1': (-27.0, -7.8, 0, 'F'), 'H2': (-19.4, 9.6, 0, 'F'), 'H3': (-19.4, -9.6, 0, 'F'), 'H4': (19.4, 9.6, 0, 'F'),
     'H5': (19.4, -9.6, 0, 'F'), 'H6': (42.8, -1.4, 0, 'F'),
@@ -57,7 +57,7 @@ PLACE = {
 }
 # the converters: centre, turned half round or not
 CELLS = {'U7': (13.0, -1.2, 0), 'U8': (12.4, -8.3, 0), 'U9': (20.6, -1.2, 0), 'U10': (26.2, -8.6, 0),
-         'U11': (35.4, -4.9, 0), 'U12': (27.9, 7.7, 0), 'U6': (36.0, 7.7, 0)}
+         'U11': (35.4, -4.9, 0), 'U12': (31.8, 7.7, 0), 'U6': (37.0, 7.7, 0)}
 for _r, (_x, _y, _a) in CELLS.items():
     PLACE[_r] = (_x, _y, _a, 'F')
 
@@ -113,7 +113,7 @@ def order(left):
     return out
 
 
-PLANE_NETS = ('GND', '+1V8', '+3V3', '+1V1', '+0V95', '+0V85', '+3V3_FPGA', 'VIN_SYS', '+5V0', '+3V8', 'VBAT', 'VBUS')
+PLANE_NETS = ('GND', '+1V8', '+3V3', '+1V1', '+0V95', '+0V85', '+3V3_FPGA', 'VIN_SYS', '+5V3', '+3V8', 'VBAT', 'VBUS')
 GAP = 0.12
 
 
@@ -441,15 +441,18 @@ def place_all():
         if ref in PLACE or (ref in DECOUPLED and ref not in late):
             snug.add(fp)
     for ref, at in (('J4', P.POD_L), ('J5', P.POD_R)):           # the space kept for the pod plugs
-        snug.boxes['B'].append((at[0] - 9.5, at[1] - 3.1, at[0] + 9.5, at[1] + 3.1))
+        snug.boxes['B'].append((at[0] - 9.75, at[1] - 3.4, at[0] + 9.75, at[1] + 3.4))
     for at in (P.CAM_L, P.CAM_R, P.CORE):                      # the flex bends behind its connector
         snug.boxes['B'].append((at[0] - 6.5, at[1] + 2.0, at[0] + 6.5, 12.0))
     # the fast pairs leave their connectors to the front and need room to change layer
     for at, lo, hi in ((P.CAM_L, 24, 39), (P.CAM_R, 24, 39), (P.CORE, 7, 38)):
         d = 2.2 if at != P.CORE else 0.9
         snug.boxes['B'].append((P.fh26_pin(at, hi)[0] - 0.3, at[1] - 1.8 - d, P.fh26_pin(at, lo)[0] + 0.3, at[1] - 1.8))
+        if at != P.CORE:
+            snug.boxes['F'].append((P.fh26_pin(at, hi)[0] - 0.3, at[1] - 3.3, P.fh26_pin(at, lo)[0] + 0.3, at[1] - 1.8))
     for at in (P.POD_L, P.POD_R):
-        snug.boxes['B'].append((P.pod_pin(at, 30)[0] - 0.3, at[1] - 1.9 - 2.0, P.pod_pin(at, 10)[0] + 0.3, at[1] - 1.9))
+        snug.boxes['B'].append((P.pod_pin(at, 10)[0] - 0.3, at[1] - 2.7 - 1.9, P.pod_pin(at, 30)[0] + 0.3, at[1] - 2.7))
+        snug.boxes['F'].append((P.pod_pin(at, 10)[0] - 0.3, at[1] - 4.3, P.pod_pin(at, 30)[0] + 0.3, at[1] - 2.8))
     for key, far in (('U3.9', 'F'), ('U4.49', 'B')):            # no way through a big ground pad for the vias of a part behind it
         b = bd.pad_box(key)
         snug.boxes[far].append((b[0] + 0.2, b[1] + 0.2, b[2] - 0.2, b[3] - 0.2))

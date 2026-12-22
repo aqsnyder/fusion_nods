@@ -10,7 +10,7 @@ the [study](01-architecture-study.md). Requirements: LAT-1 to LAT-5, SYS-3, SYS-
 
 ## Who does what
 
-| | FPGA: Efinix Titanium Ti180 J484 with LPDDR4 | MCU: STM32G4/H5 or RP2350 (Q-9) |
+| | FPGA: Efinix Titanium Ti180 J484 with LPDDR4 | MCU: STM32G474 (D-45) |
 |---|---|---|
 | Owns | Every pixel | Everything else |
 | Inputs | 2 x MIPI CSI-2 (low light), 1 x 16-bit parallel (thermal) | Buttons, IMU over SPI, battery gauge |

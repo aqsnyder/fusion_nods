@@ -919,7 +919,7 @@
 		)
 		(uuid "afa84fa4-8342-590e-8431-27fd866add24")
 	)
-	(text "+5V0  Screens"
+	(text "+5V3  Screens"
 		(exclude_from_sim no)
 		(at 118.84 141.3 0)
 		(effects
@@ -930,7 +930,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0afeff14-bfe7-5d9c-b13d-7ebbef963452")
+		(uuid "6aaaf4fe-3189-52fc-861b-1ccadd5b8910")
 	)
 	(text "+3V8  Cameras"
 		(exclude_from_sim no)
@@ -945,7 +945,7 @@
 		)
 		(uuid "c447cf1c-284a-5183-b6a9-c2fbaae1cc7d")
 	)
-	(text_box "START ORDER (Ti180 DATA SHEET)\n1. VIN_SYS brings up +3V3. The MCU reads the battery, then raises PWR_EN.\n2. +0V95 and +0V85. Both good raises PG_CORE.\n3. +1V8 and +3V3_FPGA. PG_1V8 starts +1V1.\n4. SYS_PG releases CRESET_N through D2 and starts +5V0 and +3V8.\nEach soft start is about 1 ms."
+	(text_box "START ORDER (Ti180 DATA SHEET)\n1. VIN_SYS brings up +3V3. The MCU reads the battery, then raises PWR_EN.\n2. +0V95 and +0V85. Both good raises PG_CORE.\n3. +1V8 and +3V3_FPGA. PG_1V8 starts +1V1.\n4. SYS_PG releases CRESET_N through D2 and starts +5V3 and +3V8.\nEach soft start is about 1 ms."
 		(exclude_from_sim no)
 		(at 309.88 139.7 0)
 		(size 93.98 14.94)
@@ -1568,6 +1568,16 @@
 	)
 	(wire
 		(pts
+			(xy 157.48 208.28) (xy 160.02 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73e4e17b-62cc-5861-be7d-5104099bb8a9")
+	)
+	(wire
+		(pts
 			(xy 162.56 71.12) (xy 162.56 73.66)
 		)
 		(stroke
@@ -1655,6 +1665,16 @@
 			(type default)
 		)
 		(uuid "88a12d55-3f51-5626-9bb6-45b64af6fe82")
+	)
+	(wire
+		(pts
+			(xy 167.64 208.28) (xy 170.18 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5025569-cc67-5b8b-8803-5a3e86fd2e4f")
 	)
 	(wire
 		(pts
@@ -4011,7 +4031,7 @@
 			)
 		)
 	)
-	(global_label "CFG_5V0"
+	(global_label "CFG_5V3"
 		(shape bidirectional)
 		(at 147.32 165.1 180)
 		(effects
@@ -4020,7 +4040,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6de1763e-37c5-54d0-9411-6977213547af")
+		(uuid "648eb4aa-06a5-56ec-b8f7-5e456eebc2f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 165.1 180)
 			(hide yes)
@@ -4034,7 +4054,7 @@
 			)
 		)
 	)
-	(global_label "SS_5V0"
+	(global_label "SS_5V3"
 		(shape bidirectional)
 		(at 147.32 167.64 180)
 		(effects
@@ -4043,7 +4063,7 @@
 			)
 			(justify right)
 		)
-		(uuid "22f6c4f6-0e14-58a1-9879-184373f249c6")
+		(uuid "180544dd-3890-55ef-9391-d1a8e0ef4d99")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 167.64 180)
 			(hide yes)
@@ -4057,7 +4077,7 @@
 			)
 		)
 	)
-	(global_label "+5V0"
+	(global_label "+5V3"
 		(shape bidirectional)
 		(at 177.8 157.48 0)
 		(effects
@@ -4066,7 +4086,7 @@
 			)
 			(justify left)
 		)
-		(uuid "be7406ce-b7c2-5d0b-86de-8b25ec98fc84")
+		(uuid "2763b637-43b7-5627-8285-7b80277d6bcc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 157.48 0)
 			(hide yes)
@@ -4080,7 +4100,7 @@
 			)
 		)
 	)
-	(global_label "FB_5V0"
+	(global_label "FB_5V3"
 		(shape bidirectional)
 		(at 177.8 162.56 0)
 		(effects
@@ -4089,7 +4109,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5ff78bb8-7eeb-55c4-8f1a-ad0bc3b18f0e")
+		(uuid "edb9bc88-6db7-5d74-bbfb-10237212234f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 177.8 162.56 0)
 			(hide yes)
@@ -4103,7 +4123,7 @@
 			)
 		)
 	)
-	(global_label "CFG_5V0"
+	(global_label "CFG_5V3"
 		(shape bidirectional)
 		(at 157.48 187.96 180)
 		(effects
@@ -4112,7 +4132,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7002ecf4-9e19-50ad-b3d8-bcd8a51e5996")
+		(uuid "c14c5828-5484-556d-9b3c-302981774e5e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 157.48 187.96 180)
 			(hide yes)
@@ -4126,7 +4146,7 @@
 			)
 		)
 	)
-	(global_label "FB_5V0"
+	(global_label "FB_5V3"
 		(shape bidirectional)
 		(at 157.48 198.12 180)
 		(effects
@@ -4135,7 +4155,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ab6f17eb-162e-5a67-97e0-958ef9cb2eba")
+		(uuid "53952e0d-0071-5a03-a21e-2b954af2e379")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 157.48 198.12 180)
 			(hide yes)
@@ -4146,6 +4166,52 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "+5V3"
+		(shape bidirectional)
+		(at 157.48 208.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cc760921-1835-5a58-94d6-e4beb5bf1c48")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 157.48 208.28 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "FB_5V3"
+		(shape bidirectional)
+		(at 170.18 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bd530481-2636-5f75-b250-fbb205334716")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -4172,7 +4238,7 @@
 			)
 		)
 	)
-	(global_label "+5V0"
+	(global_label "+5V3"
 		(shape bidirectional)
 		(at 166.37 220.98 180)
 		(effects
@@ -4181,7 +4247,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5bbddc2d-ff40-5650-bd23-775163a90a58")
+		(uuid "00f39806-af4d-5bf2-b327-164c9a4d0163")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 166.37 220.98 180)
 			(hide yes)
@@ -4195,7 +4261,7 @@
 			)
 		)
 	)
-	(global_label "SS_5V0"
+	(global_label "SS_5V3"
 		(shape bidirectional)
 		(at 191.77 193.04 180)
 		(effects
@@ -4204,7 +4270,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8432bd7a-d9e2-5d50-b169-7e8f4b08dd3e")
+		(uuid "3140a688-8b5a-5714-86f0-f3fc3670d58c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 191.77 193.04 180)
 			(hide yes)
@@ -11413,7 +11479,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "26k1"
+		(property "Value" "11k"
 			(at 163.83 189.876 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11457,7 +11523,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2612X"
+		(property "MPN" "ERJ-2RKF1102X"
 			(at 163.83 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -11595,7 +11661,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "76k8"
+		(property "Value" "10k"
 			(at 163.83 200.036 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11639,7 +11705,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF7682X"
+		(property "MPN" "ERJ-2RKF1002X"
 			(at 163.83 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -11750,6 +11816,109 @@
 			(project "main-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/6d5f9f01-555f-588e-98da-8cb2cb7bbaaa"
 					(reference "#PWR4038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 163.83 208.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "30efd7c8-63ce-53ac-985c-721a597e3430")
+		(property "Reference" "R72"
+			(at 163.83 206.364 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Value" "78k7"
+			(at 163.83 210.196 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 163.83 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 163.83 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 163.83 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-2RKF7872X"
+			(at 163.83 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 163.83 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8463a880-3229-53d6-b0e1-512d1021c00e")
+		)
+		(pin "2"
+			(uuid "d1229e15-36c5-512d-be9a-f8dcaeb1f428")
+		)
+		(instances
+			(project "main-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/6d5f9f01-555f-588e-98da-8cb2cb7bbaaa"
+					(reference "R72")
 					(unit 1)
 				)
 			)

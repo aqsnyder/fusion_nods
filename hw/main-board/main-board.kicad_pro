@@ -343,6 +343,16 @@
       {
         "bus_width": 12,
         "line_style": 0,
+        "name": "DDR",
+        "pcb_color": "rgb(0, 100, 194)",
+        "priority": 9,
+        "schematic_color": "rgb(0, 100, 194)",
+        "tuning_profile": "",
+        "wire_width": 10
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
         "name": "Debug",
         "pcb_color": "rgb(132, 132, 0)",
         "priority": 3,
@@ -367,6 +377,16 @@
         "tuning_profile": "",
         "via_diameter": 0.33,
         "via_drill": 0.15,
+        "wire_width": 10
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "MIPI",
+        "pcb_color": "rgb(0, 150, 120)",
+        "priority": 10,
+        "schematic_color": "rgb(0, 150, 120)",
+        "tuning_profile": "",
         "wire_width": 10
       },
       {
@@ -415,26 +435,6 @@
         "pcb_color": "rgb(0, 194, 194)",
         "priority": 8,
         "schematic_color": "rgb(0, 194, 194)",
-        "tuning_profile": "",
-        "wire_width": 10
-      },
-      {
-        "bus_width": 12,
-        "line_style": 0,
-        "name": "DDR",
-        "pcb_color": "rgb(0, 100, 194)",
-        "priority": 9,
-        "schematic_color": "rgb(0, 100, 194)",
-        "tuning_profile": "",
-        "wire_width": 10
-      },
-      {
-        "bus_width": 12,
-        "line_style": 0,
-        "name": "MIPI",
-        "pcb_color": "rgb(0, 150, 120)",
-        "priority": 10,
-        "schematic_color": "rgb(0, 150, 120)",
         "tuning_profile": "",
         "wire_width": 10
       }

@@ -19,7 +19,7 @@ FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
 R_MPN = {'33R': 'ERJ-2RKF33R0X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
          '10k': 'ERJ-2RKF1002X', '11k': 'ERJ-2RKF1102X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
          '40k2': 'ERJ-2RKF4022X', '41k2': 'ERJ-2RKF4122X', '44k2': 'ERJ-2RKF4422X', '59k': 'ERJ-2RKF5902X',
-         '61k9': 'ERJ-2RKF6192X', '76k8': 'ERJ-2RKF7682X', '100k': 'ERJ-2RKF1003X', '249k': 'ERJ-2RKF2493X',
+         '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '249k': 'ERJ-2RKF2493X',
          '390k': 'ERJ-2RKF3903X'}
 C_PART = {'470p': (FP_C, 'GRM1555C1H471JA01D'), '4n7': (FP_C, 'GRM155R71H472KA01D'),
           '10n': (FP_C, 'GRM155R71E103KA01D'), '100n': (FP_C, 'GRM155R71C104KA88D'),
@@ -109,8 +109,8 @@ def pod(side):
     for k, s in ((5, 'SCL'), (6, 'SDA'), (7, 'RST_N'), (8, 'TE'), (9, 'EN')):
         n[k] = 'POD_%s_%s' % (side, s)
     for port, first in ((2, 10), (1, 21)):
-        for i, lane in enumerate(('D3', 'D2', 'CK', 'D1', 'D0')):
-            for j, q in enumerate('PN'):
+        for i, lane in enumerate('12345'):                       # which lane each pair carries is set in the gateware
+            for j, q in enumerate('NP'):
                 n[first + 2 * i + j] = 'DSI_%s%d_%s_%s' % (side, port, lane, q)
     return n
 
@@ -156,7 +156,7 @@ RAILS = (
     ('U8', '+0V85', 'PWR_EN', 'PG_CORE', '100k', '41k2'),
     ('U9', '+1V8', 'PG_CORE', 'PG_1V8', '21k', None),
     ('U10', '+1V1', 'PG_1V8', 'SYS_PG', '11k', None),
-    ('U11', '+5V0', 'SYS_PG', None, '76k8', None),
+    ('U11', '+5V3', 'SYS_PG', None, '10k', '78k7'),
     ('U12', '+3V8', 'SYS_PG', None, '61k9', None),
 )
 
@@ -264,8 +264,8 @@ def parts():
         add(ref, 'fn_power_management:TPS22919DCK', 'TPS22919', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'TPS22919DCKR', TI,
             {1: vin, 2: 'GND', 3: on, 4: None, 5: out, 6: out}, Description=what)
     switch('U14', '+3V3', 'PG_CORE', '+3V3_FPGA', '5.5 V, 1.5 A load switch: the 3.3 V of the FPGA, after its core supplies')
-    switch('U15', '+5V0', 'POD_L_PWR', 'VPOD_L', '5.5 V, 1.5 A load switch: 5 V of the left screen')
-    switch('U16', '+5V0', 'POD_R_PWR', 'VPOD_R', '5.5 V, 1.5 A load switch: 5 V of the right screen')
+    switch('U15', '+5V3', 'POD_L_PWR', 'VPOD_L', '5.5 V, 1.5 A load switch: 5.3 V of the left screen')
+    switch('U16', '+5V3', 'POD_R_PWR', 'VPOD_R', '5.5 V, 1.5 A load switch: 5.3 V of the right screen')
     switch('U18', 'VBUS', 'USB_SEL', 'CORE_VBUS', '5.5 V, 1.5 A load switch: USB supply sense of the thermal core')
     add('U17', 'fn_power_management:TPS22918DBV', 'TPS22918', 'Package_TO_SOT_SMD:SOT-23-6', 'TPS22918DBVR', TI,
         {1: '+3V3', 2: 'GND', 3: 'CORE_ON', 4: 'CORE_CT', 5: '3V3_CORE_SW', 6: '3V3_CORE_SW'},
@@ -334,7 +334,7 @@ def parts():
     n = 123
     for ref, side, nets in (('J4', 'L', pod('L')), ('J5', 'R', pod('R'))):
         add(ref, 'Connector_Generic_MountingPin:Conn_01x30_MountingPin', 'SCREEN ' + side,
-            'fn_connectors:IPEX_CABLINE-CA-II_20682-030E-02', '20682-030E-02', 'I-PEX', nets)
+            'fn_connectors:IPEX_CABLINE-CA-II_20682-030E-02_PROVISIONAL', '20682-030E-02', 'I-PEX', nets)
         for s in ('SCL', 'SDA'):
             r('R%d' % n, '2k2', '+1V8', 'POD_%s_%s' % (side, s))
             n += 1
@@ -360,7 +360,7 @@ def parts():
     return p
 
 
-TESTPADS = ('GND', 'VIN_SYS', '+3V3', '+0V95', '+0V85', '+1V8', '+1V1', '+5V0', '+3V8', '+3V3_CORE', 'MCU_SWDIO', 'MCU_SWCLK',
+TESTPADS = ('GND', 'VIN_SYS', '+3V3', '+0V95', '+0V85', '+1V8', '+1V1', '+5V3', '+3V8', '+3V3_CORE', 'MCU_SWDIO', 'MCU_SWCLK',
             'MCU_NRST', 'MCU_BOOT0', 'JTAG_TCK', 'JTAG_TMS', 'JTAG_TDI', 'JTAG_TDO', 'CDONE', 'CFG_NSTATUS')
 
 

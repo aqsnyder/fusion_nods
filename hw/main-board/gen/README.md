@@ -1,0 +1,45 @@
+# How this board is generated
+
+The library parts, schematic sheets and layout of the main board are written by the scripts in this folder. Edit the
+scripts and run them again; a change made in KiCad's editors is overwritten by the next run.
+
+| File | What it holds |
+|---|---|
+| `design.py` | **Every part and the net on each of its pins.** The place to change a connection. `python3 design.py` lists nets with a single pin |
+| `ti180_j484.csv`, `lpddr4_200ball.csv` | The balls of the two BGAs: Efinix's pin table, and the 200-ball LPDDR4 pattern |
+| `assign.py` -> `assign.json` | Which FPGA ball each swappable signal takes: data bits inside a byte, camera and screen lanes, slow lines. Chosen so that the least crosses. Needs numpy and scipy |
+| `assign_core.py` | The thermal core's pins on J8 |
+| `mklib.py` | The parts KiCad has not got, into `hw/lib`. |
+| `gen_sch.py` | The schematic sheets, and `frontpages.json` |
+| `place.py` | Where the big parts and connectors sit, and where each ball and contact is |
+| `layout.py` | Finds a place for every small part (`place`, result in `placed.json`), and runs the steps below |
+| `routing.py` | The router's input, and the copper made from its answer |
+| `route.cpp` | The router: negotiated congestion on a 0.05 mm grid, pairs as one fat line |
+| `planes.py` | Ground planes, supply planes, copper round the converters |
+| `shared.py` | Loads the drawing and layout helpers of `hw/thermal-adapter/gen` and points them at this board |
+
+## Running them
+
+KiCad 10 with its Python module is needed (the `kicad/kicad:10.0-full` container works), and a C++ compiler. From the
+repository root:
+
+```bash
+G=hw/main-board/gen; W=/tmp/work; mkdir -p $W
+python3 $G/mklib.py                                   # only after a part changed
+python3 $G/gen_sch.py && python3 hw/tools/frontpages.py hw/main-board
+g++ -O3 -march=native -fopenmp -o $W/route $G/route.cpp
+
+python3 $G/layout.py place                            # only after parts or places changed, about a minute
+python3 $G/layout.py build $W
+$W/route 120 900 $W/state < $W/route.in > $W/route.out              # up to 15 minutes on four cores; again with the same state file to go on
+python3 $G/layout.py power $W
+$W/route 40 < $W/power.in > $W/power.out
+python3 $G/layout.py finish $W
+python3 hw/tools/frontpages.py hw/main-board          # the cover's board views
+```
+
+## When I-PEX's drawing arrives
+
+J4 and J5 stand on `fn_connectors:IPEX_CABLINE-CA-II_20682-030E-02_PROVISIONAL`, a guess shared with board D. Correct that footprint
+in `hw/lib`, drop `_PROVISIONAL` from its name there and in `design.py`, correct `pod_pin()` in `place.py` if the contacts lie
+elsewhere, and run `place` and what follows it.

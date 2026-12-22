@@ -1,0 +1,126 @@
+# Checks of the main board for kicad-physics: impedance of the fast lines, and what the supplies lose in the copper.
+# Currents are guesses until the gateware has been through Efinity (Q-57); the 0.95 V core is taken at 2.5 A.
+
+[[line]]
+name = "Camera L, clock"
+pair = ["CSI_L_CK_P", "CSI_L_CK_N"]
+ohm = 100
+
+[[line]]
+name = "Camera L, D0"
+pair = ["CSI_L_D0_P", "CSI_L_D0_N"]
+ohm = 100
+
+[[line]]
+name = "Screen L port 1, pair 3"
+pair = ["DSI_L1_3_P", "DSI_L1_3_N"]
+ohm = 100
+
+[[line]]
+name = "Screen L port 1, pair 1"
+pair = ["DSI_L1_1_P", "DSI_L1_1_N"]
+ohm = 100
+
+[[line]]
+name = "Screen L port 2, pair 3"
+pair = ["DSI_L2_3_P", "DSI_L2_3_N"]
+ohm = 100
+
+[[line]]
+name = "Screen L port 2, pair 1"
+pair = ["DSI_L2_1_P", "DSI_L2_1_N"]
+ohm = 100
+
+[[line]]
+name = "Camera R, clock"
+pair = ["CSI_R_CK_P", "CSI_R_CK_N"]
+ohm = 100
+
+[[line]]
+name = "Camera R, D0"
+pair = ["CSI_R_D0_P", "CSI_R_D0_N"]
+ohm = 100
+
+[[line]]
+name = "Screen R port 1, pair 3"
+pair = ["DSI_R1_3_P", "DSI_R1_3_N"]
+ohm = 100
+
+[[line]]
+name = "Screen R port 1, pair 1"
+pair = ["DSI_R1_1_P", "DSI_R1_1_N"]
+ohm = 100
+
+[[line]]
+name = "Screen R port 2, pair 3"
+pair = ["DSI_R2_3_P", "DSI_R2_3_N"]
+ohm = 100
+
+[[line]]
+name = "Screen R port 2, pair 1"
+pair = ["DSI_R2_1_P", "DSI_R2_1_N"]
+ohm = 100
+
+[[line]]
+name = "Memory clock"
+pair = ["DDR_CK_P", "DDR_CK_N"]
+ohm = 100
+
+[[line]]
+name = "Memory strobe 0 A"
+pair = ["DDR_DQS0_A_P", "DDR_DQS0_A_N"]
+ohm = 100
+
+[[line]]
+name = "Memory data"
+nets = ["DDR_DQ0_A", "DDR_DQ8_B", "DDR_CA0"]
+ohm = 50
+
+[[rail]]
+name = "0.95 V core to the FPGA"
+from = ["U7:9", "U7:10"]
+to = ["U1:H11", "U1:H13", "U1:J8", "U1:J10", "U1:J12", "U1:J14", "U1:K9", "U1:K11", "U1:K13", "U1:K15", "U1:L8", "U1:L10", "U1:L12", "U1:L14", "U1:M9", "U1:M11", "U1:M13", "U1:M15", "U1:R8", "U1:R15", "U1:R16", "U1:T8", "U1:T16", "U1:U7", "U1:U8", "U1:U16"]
+current_A = 2.5
+max_drop_mV = 20
+
+[[rail]]
+name = "0.85 V to the FPGA"
+from = ["U8:9", "U8:10"]
+to = ["U1:N9", "U1:N10", "U1:N12", "U1:N14", "U1:P9", "U1:P10", "U1:P11", "U1:P12", "U1:P13", "U1:P14", "U1:R10", "U1:R11", "U1:R13", "U1:T10", "U1:T13"]
+current_A = 0.5
+max_drop_mV = 15
+
+[[rail]]
+name = "1.1 V to the memory"
+from = ["U10:9", "U10:10"]
+to = ["U2:A4", "U2:A9", "U2:B3", "U2:B5", "U2:B8", "U2:B10", "U2:D1", "U2:D5", "U2:D8", "U2:D12", "U2:F3", "U2:F5", "U2:F8", "U2:F10", "U2:H1", "U2:H5", "U2:H8", "U2:H12", "U2:K1", "U2:K3", "U2:K10", "U2:K12", "U2:N1", "U2:N3", "U2:N10", "U2:N12", "U2:R1", "U2:R5", "U2:R8", "U2:R12", "U2:U3", "U2:U5", "U2:U8", "U2:U10", "U2:W1", "U2:W5", "U2:W8", "U2:W12", "U2:AA3", "U2:AA5", "U2:AA8", "U2:AA10", "U2:AB4", "U2:AB9"]
+current_A = 0.8
+max_drop_mV = 20
+
+[[rail]]
+name = "1.8 V to the FPGA"
+from = ["U9:9", "U9:10"]
+to = ["U1:B4", "U1:D1", "U1:D7", "U1:D9", "U1:D11", "U1:D13", "U1:D15", "U1:D17", "U1:D19", "U1:D21", "U1:F4", "U1:H1", "U1:H9", "U1:H14", "U1:H21", "U1:N8", "U1:N15"]
+current_A = 0.5
+max_drop_mV = 30
+
+[[rail]]
+name = "Battery to the multiplexer"
+from = ["J1:1", "J1:2"]
+to = ["U13:7"]
+current_A = 2.2
+max_drop_mV = 40
+
+[[rail]]
+name = "Input to the core converter"
+from = ["U13:1", "U13:8"]
+to = ["U7:1", "U7:2"]
+current_A = 0.5
+max_drop_mV = 40
+
+[[rail]]
+name = "3.3 V to the thermal core"
+from = ["U17:5", "U17:6"]
+to = ["FB1:1"]
+current_A = 0.5
+max_drop_mV = 20

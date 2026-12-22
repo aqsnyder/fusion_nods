@@ -168,7 +168,7 @@ def converters_sheet(page):
     x, y = 8 + 38 * 3, TOP + 40
     g.callout('START ORDER (Ti180 DATA SHEET)\n1. VIN_SYS brings up +3V3. The MCU reads the battery, then raises PWR_EN.\n'
               '2. +0V95 and +0V85. Both good raises PG_CORE.\n3. +1V8 and +3V3_FPGA. PG_1V8 starts +1V1.\n4. SYS_PG releases '
-              'CRESET_N through D2 and starts +5V0 and +3V8.\nEach soft start is about 1 ms.', x, y, 37, 'bringup')
+              'CRESET_N through D2 and starts +5V3 and +3V8.\nEach soft start is about 1 ms.', x, y, 37, 'bringup')
     return g
 
 
