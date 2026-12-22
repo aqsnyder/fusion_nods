@@ -12,6 +12,8 @@ own_numbers = []
 
 **Dioptre.** The unit of a lens's strength. The focus range of -4 to +2 replaces most glasses.
 
+**Dowel pin.** A ground steel pin that brings two parts together in the same place every time.
+
 **ECCN, EAR.** The US export control list and rules. EAR99 means that a part is on no special list.
 
 **Eye relief.** The distance from the last lens to the eye at which the whole picture is seen.

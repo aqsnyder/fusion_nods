@@ -244,12 +244,13 @@ def check(*names):
 
 
 def bring_in(call, name, path):
-    """Upload a STEP file as a part studio of its own; returns the tab's id."""
+    """Upload a STEP or OBJ file, in millimetres, as a part studio of its own; returns the tab's id."""
     import requests
-    form = {"formatName": "", "encodedFilename": f"{name}.step", "translate": "true", "flattenAssemblies": "true", "storeInDocument": "true", "yAxisIsUp": "false",
+    title = name + path.suffix
+    form = {"formatName": "", "encodedFilename": title, "unit": "millimeter", "translate": "true", "flattenAssemblies": "true", "storeInDocument": "true", "yAxisIsUp": "false",
             "importAppearances": "true", "allowFaultyParts": "true", "splitAssembliesIntoMultipleDocuments": "false"}
     with path.open("rb") as f:
-        r = requests.post(f"{layout.API}/translations{model.BASE}", data=form, files={"file": (f"{name}.step", f, "application/octet-stream")}, timeout=300,
+        r = requests.post(f"{layout.API}/translations{model.BASE}", data=form, files={"file": (title, f, "application/octet-stream")}, timeout=300,
                           headers={"Accept": "application/json;charset=UTF-8; qs=0.09", "Authorization": "Basic x"})
     if r.status_code >= 300:
         sys.exit(f"{name}: {r.status_code} {r.text[:600]}")

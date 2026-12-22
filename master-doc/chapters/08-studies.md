@@ -47,6 +47,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Walls:** 0.40 to 0.50 mm in five small places, 0.55 mm or more everywhere else.
 - **Water:** no way in wider than 0.6 mm into the housing, a pod or the battery pack.
 - **Assembly:** every part gets in, and a straight screwdriver reaches every screw.
+- **On the helmet:** 12 mm free to the brim, and all three cameras see past the mount.
 
 </div>
 <div class="keep">
@@ -64,25 +65,27 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Four examples of what the studies and checks changed.
+Five examples of what the studies and checks changed.
 
 <div class="split">
 <div>
 
 **The core converter would have run at 114 °C.** The first housing touched only the FPGA. The heat study showed the converter beside it far too hot. The housing now reaches down to five chips, and the hottest place is at 85 °C.
 
-{{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.33]) }}
+{{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 
 **The battery lid could not be unhooked** with the cells in place, the thermal lens's O-ring sat where the lens is too thin to touch it, and one flat cable had no slack to be plugged in. A check for overlaps can't see any of this. Taking the model apart step by step did.
+
+**An early lens design was too good to be true.** Two of its elements overlapped by 1.9 mm half way to the rim. Every gap is now measured at four distances from the middle.
 
 </div>
 <div>
 
+**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward, and the pods stayed at the eyes.
+
 **The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 
 {{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off: the current settles at 0.90 A and does not overshoot.", inches=4.7, height=1.8) }}
-
-**An early lens design was too good to be true.** Two of its elements overlapped by 1.9 mm half way to the rim. The search now measures every gap at four distances from the middle.
 
 </div>
 </div>

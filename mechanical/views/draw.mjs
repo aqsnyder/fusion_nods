@@ -22,9 +22,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../..');
 const VIEWER = path.join(REPO, 'docs/viewer');
 const KINDS = {
-  still: { out: path.join(REPO, 'docs/assets/img/exploded'), ending: 'png', sources: ['goggle.glb', 'stage.js', 'labels.js', 'moves.js', 'views.js'] },
+  still: { out: path.join(REPO, 'docs/assets/img/exploded'), ending: 'png', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'labels.js', 'moves.js', 'worn.js', 'views.js'] },
   step: { out: path.join(REPO, 'docs/assets/img/steps'), ending: 'jpg', sources: ['goggle.glb', 'stage.js', 'films.js', 'build-order.json'] },
-  film: { out: path.join(REPO, 'docs/assets/video'), ending: 'mp4', sources: ['goggle.glb', 'stage.js', 'moves.js', 'films.js', 'build-order.json'] },
+  film: { out: path.join(REPO, 'docs/assets/video'), ending: 'mp4', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'moves.js', 'worn.js', 'films.js', 'build-order.json'] },
 };
 const hash = (kind) => {
   const h = crypto.createHash('sha256');

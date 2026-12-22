@@ -12,20 +12,23 @@ DSP-5. Sections 8.1 and 10 of the [study](01-architecture-study.md) reason about
 
 ## Architecture
 
-- **One machined housing on the brow** holds both low-light cameras, 62 mm apart, with the thermal core between them
-  (D-29, D-41). The three can't move against each other, so one calibration holds at every eye spacing.
-- **Two display pods hang under it,** one per eye, each with a screen and its pancake lens. They slide on two 3 mm pins
-  from 58 to 72 mm eye spacing. The same pod serves both sides.
+- **One machined housing ahead of the helmet's brim** holds both low-light cameras, 62 mm apart, with the thermal core between
+  them (D-29, D-41). The three can't move against each other, so one calibration holds at every eye spacing.
+- **Two display pods hang behind and under it,** one per eye, each with a screen and its pancake lens. They slide on two 3 mm pins
+  from 58 to 72 mm eye spacing. The pins sit in a carrier of their own, which is screwed under the housing (D-56). The same pod
+  serves both sides.
 - **The main board lies in a bay under the cameras,** and gives its heat to the housing.
+- **The helmet mount holds it from above,** by a bought dovetail shoe on a small bridge.
 - **The battery pack sits at the rear of the helmet,** cabled to the head unit.
 
-## The model, v0.8, 2026-12-22
+## The model, v0.9, 2026-12-22
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-226 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
-their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. How it is
-built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 65
+238 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. A second
+assembly, *Goggle on the helmet*, hangs the goggle on its mount and lets it flip up. How it is
+built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 70
 part numbers, or who can make it:
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
@@ -34,24 +37,26 @@ part numbers, or who can make it:
 
 | Unit | How it is made |
 |---|---|
-| Sensor housing | One piece of 6061. Two camera bays, the thermal core's square bay and lens bore, the lugs for the eye-spacing pins, the seat of the mount shoe and the main board's bay, so everything that must stay aligned is cut in one part |
+| Sensor housing | One piece of 6061. Two camera bays, the thermal core's square bay and lens bore and the main board's bay, so everything that must stay aligned is cut in one part |
+| Pod carrier | A bar behind the housing with four lugs for the eye-spacing pins. Two dowel pins set it square to the cameras and four M2.5 screws from below hold it |
+| Mount bridge | A plate on top of the housing that carries the mount shoe forward, its middle 37 mm ahead of the housing's rear face, over the lenses |
 | Camera module, two alike | Board B screwed to the rear of a machined cell, the M16 lens threaded into its front. Focused and squared on the bench as one unit, then slid into the housing from behind and held by M2 screws from the front (MEC-6) |
 | Thermal core | Slides in from behind. An O-ring in the housing seals round its lens, next to the core. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
 | Display pod, two alike | Machined body and cover. The screen is bonded to a carrier. The three lenses sit in a cell that turns in an M36 x 0.75 thread to focus. A set screw on a nylon pellet gives the slide its drag |
 | Covers | Rear, bottom and button cover, 1.2 mm aluminium. M1.6 screws all round; four M2 screws through the bottom cover clamp the main board |
 | Battery pack | MJF nylon tray and lid, four screws in ears outside a foam gasket, USB-C at the bottom, loops for the helmet's webbing |
-| Helmet mount | Wilcox G24 on an Ops-Core helmet (D-27), through a bought dovetail shoe on top of the housing |
+| Helmet mount | Wilcox G24 on an Ops-Core FAST SF, size L (D-27), through a bought dovetail shoe on the bridge |
 
 | Result | |
 |---|---|
-| Head-unit mass, every modelled part | *370 g* |
-| With wiring, adhesive, coatings and small components | *385-410 g* |
-| Balance point | *51 mm ahead of the eyes and 22 mm above them, 5 mm behind the middle of the mount shoe* (MEC-3) |
-| Pull on the neck against the two-tube model, v0.2 | *About half: 370 g at 51 mm, was 535 g at 71 mm* |
-| Size at 64 mm eye spacing | 109 mm wide, 78 mm high, front of the thermal lens 84 mm ahead of the eyes |
+| Head-unit mass, every modelled part | *400 g* |
+| With wiring, adhesive, coatings and small components | *415-440 g* |
+| Balance point | *66 mm ahead of the eyes and 23 mm above them, 3 mm ahead of the mount's hinge* (MEC-3) |
+| Pull on the neck | *400 g at 66 mm: about 30% less than an AN/PVS-31A, and as much less than the two-tube model, v0.2, with 535 g at 71 mm* |
+| Size at 64 mm eye spacing | 109 mm wide, 84 mm high with the shoe, front of the thermal lens 104 mm and of the shoe 123 mm ahead of the eyes |
 | Battery pack, two cells, without cable | *181 g*, 76 x 67 x 27 mm plus the strap loops; 88 mm wide at the ears |
 
-| Check on v0.8 | Result |
+| Check on v0.9 | Result |
 |---|---|
 | Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
 | All five KiCad boards against every part around them | 482 components, none touches a part it shouldn't. The closest are 0.18 mm from the metal, and 0.10 mm from a pod cable, which bends |
@@ -63,10 +68,50 @@ part numbers, or who can make it:
 The joints between the machined parts are closed with liquid gasket, and the pins are bonded in. Nothing has been put
 under water yet.
 
+## On the helmet
+
+![The goggle on a head with an Ops-Core FAST SF and a Wilcox G24, every part named](assets/img/exploded/worn.png)
+
+The gear is what U.S. special operations forces wear: an Ops-Core FAST SF, size L, with a Wilcox L4 G24. The head is the medium
+test head of the NIOSH, scaled to 57.8 cm. Neither maker publishes a drawing, so the helmet is laid over the head with the maker's
+shell thickness, area and pads, and the mount is measured on photographs. Every number with its source:
+[`mechanical/helmet/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/helmet). A photograph of an AN/PVS-31A being worn
+puts the brim within 2 mm of this model's.
+
+**The helmet moved the goggle.** Up to v0.8 the housing began 40 mm ahead of the eyes and the shoe stood at 56 mm. With the brim
+where the manuals ask for it, half an inch above the eyebrow, brim and housing ran into each other. The mount was the bigger fault: a G24
+reaches no closer than about 92 mm ahead of the eyes. In v0.9 the housing begins at 60 mm and the shoe stands at 97 mm. The pods stay
+where they were, on a carrier of their own, and the mount bridge reaches forward over the lenses. No board changed.
+
+![Cut through the left eye: eye, lenses, brim, mount](assets/img/exploded/cut-worn.png)
+
+{: .guess }
+Checked in 3D by [`helmet.py --check`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/helmet/helmet.py) on one head
+of medium size. Helmet and mount are known to 2 or 3 mm.
+
+| Room | Result |
+|---|---|
+| Goggle to the brim | *12 mm* |
+| Goggle to the face, but for the soft eyecups | *2.4 mm at 64 mm eye spacing*, beside the nose. At 58 mm a lens cell just touches this head, whose own eyes are about 62 mm apart |
+| Low-light cameras past the mount | Free over the whole 72 x 49° by *3 mm*. Past goggle and helmet the edge of the picture just clears the shoe's screws |
+| Thermal camera | Free by *3 mm* |
+| Brim 13, 19 or 25 mm above the eyebrow | The mount reaches the goggle at all three. At 25 mm it is fully back and the lenses stand 0.3 mm further from the eye |
+| Flipping up, 130° | The nearest it comes to face, helmet or mount is *5 mm* at the start and *21 mm* at the top |
+
+![Flipped up, seen from the wearer's right](assets/img/exploded/worn-up.png)
+
+**The battery cable** leaves the goggle on the wearer's right, runs over the helmet under three clips and ends at the bottom of the
+pack: *0.52 m* from gland to gland, *130 mm* of it loose beside the mount's hinge. When the goggle flips up the loose end bends along,
+never tighter than *20 mm*. The clips can be hook and loop, as sold for the battery cables of other goggles.
+
+**The balance.** An AN/PVS-31A weighs [less than 450 g](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf),
+and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 400 g
+at 66 mm pull *about 30% less*, and still a quarter less with wiring and coatings. The battery pack hangs 213 mm behind the eyes and pulls the other way, as the PVS-31A's does.
+
 ## Making the parts
 
 [`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts) holds what a shop needs: a STEP file
-for each of the 23 parts to make, and a drawing for each of the 12 metal ones with threads, fits, tolerances, finish and the
+for each of the 25 parts to make, and a drawing for each of the 14 metal ones with threads, fits, tolerances, finish and the
 faces to keep bare. Every hole in the STEP files is named on its drawing. The cast silicone and printed nylon parts need no drawing.
 
 The fits that decide whether the goggle works:
@@ -77,8 +122,10 @@ The fits that decide whether the goggle works:
 | Camera modules in the housing | Seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart | What is left is taken out by calibration (REG-1) |
 | Lens thread to the sensor's seat | Square within 0.02 mm over 23.4 mm | A tilted sensor is sharp on one side only (MEC-6) |
 | Lens bores to the focus thread | Coaxial within 0.05 mm | So that the picture does not wander while focusing |
+| Pod carrier on the housing | Two 2 mm dowel pins, pressed into the carrier, loose by 0.04 to 0.07 mm in the housing; flat faces, screwed together | It comes off and goes back without force, and turns by no more than *7 arcminutes*. That moves both eyes' pictures alike, by 4 pixels at most |
 
-Two things to do first: print a set and try it on the helmet, and measure the bought parts in the table below.
+Two things to do first: print a set and try it on the helmet, and measure the bought parts in the table below. The mount shoe comes
+first of these: the bridge's four threads follow its holes.
 
 ## Putting it together
 
@@ -106,20 +153,23 @@ needed more force than nylon can take.
 
 **The head unit.**
 
-1. Bond the light windows in from the front. Fit the light boards from below, the spot light from the front, the shoe on top.
-2. Grease the O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first
+1. Hang both pods on the carrier: each from below, then its two pins from the side.
+2. Bond the light windows into the housing from the front. Fit the light boards from below and the spot light from the front.
+3. Grease the O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first
    through its slot. Then pull the lens gently forward: nothing may stay pressing it towards the core.
-3. Slide the camera modules in from behind, flexes plugged in. Their screws come from the front.
-4. Lay the five heat pads on board A: FPGA, memory and three converters. Hold it below its bay and plug the battery cable and the
+4. Slide the camera modules in from behind, flexes plugged in. Their screws come from the front.
+5. Lay the five heat pads on board A: FPGA, memory and three converters. Hold it below its bay and plug the battery cable and the
    flat cable into its upper side. The flat cable folds twice above its connector; the spare length is what lets the board hang
    outside while it is plugged. Fix the board with its two screws.
-5. Plug the flat cable and the light wires into board F, put it on its posts, and close the button cover.
-6. Close the rear cover with its pads.
-7. Hold each pod under the housing and push its two pins in from the side.
-8. Plug the three flexes and the two pod cables into board A from below, then close the bottom cover.
-9. Turn each camera lens to infinity and clamp its focus ring where it touches the housing. The ring is then the stop.
+6. Plug the flat cable and the light wires into board F, put it on its posts, and close the button cover.
+7. Close the rear cover with its pads.
+8. Bring the carrier with both pods up from below. Its two dowels find the housing, its four screws hold it.
+9. Plug the three flexes and the two pod cables into board A from below, then close the bottom cover.
+10. Screw the mount bridge on top of the housing, and the shoe onto the bridge.
+11. Turn each camera lens to infinity and clamp its focus ring where it touches the housing. The ring is then the stop.
 
-To get at the core later, the rear cover comes off with the pods in place: 2 mm back, 7 mm up, then out.
+To get at the core later, the rear cover comes off with the pods in place: 2 mm back, 7 mm up, then out. Or both pods come off
+first with their carrier, by four screws; the dowels put it back in the same place.
 
 **The battery pack.** Slide board E down until its USB socket is in the wall, then its two screws. The cells go in welded together,
 the foam gasket goes on the tray's rim, and the lid's four screws squeeze it from 1.6 to 1.0 mm.
@@ -128,7 +178,8 @@ the foam gasket goes on the tray's rim, and the lid's four screws squeeze it fro
 
 {: .guess }
 Worked out, not measured: natural convection and radiation from the model's black outside, 178 cm2 for the housing and 68 cm2 for
-each pod. The faces towards the forehead and the mount could make it 15% more.
+each pod. The faces towards the helmet and the mount could make it 15% more. The carrier and the bridge, new in v0.9, cool a little
+too and are not counted.
 
 | | Heat inside | Above the air, standing still | Above the air, 1 m/s of wind |
 |---|---|---|---|
@@ -163,14 +214,14 @@ Largest effect first.
 
 | Guess | Value used | What replaces it |
 |---|---|---|
-| Clearance to the helmet brim and forehead | Housing starts 40 mm ahead of the eye and 20 mm above it. *A first 3D model of a head and an Ops-Core FAST SF, size L, says on 2026-12-22 that this is about 10 mm too far back when the brim sits 13 mm above the eyebrow, as the manuals ask. The next version of the model moves the housing forward* | A measurement on the helmet (Q-32) |
+| Mount shoe | Screw holes *25.4 mm apart across and 19.5 mm front to back*, read off a seller's photographs to 0.5 mm. The four threads of the bridge follow them | The shoe in hand, before the bridge is cut (Q-32) |
+| Clearance to helmet, mount and face | *12 mm to the brim, 2.4 mm to the nose*, from a modelled helmet on one medium head | A printed goggle on the real helmet (Q-32) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series | The lens in hand (Q-34) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Temperature of the housing | 20 to 27 °C above still air with the lights off | Resistors and a thermocouple in the machined housing |
 | Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
-| Mount shoe | Screw holes on a 25.4 mm square, about 8 mm high, 14 g | The shoe in hand (Q-32). `shoe_pitch` moves the holes |
 | Mass of the boards' small parts | A few percent of the total | A scale |
-| Battery pack position on the helmet | 210 mm behind the eyes, 40 mm above them | The helmet |
+| Battery pack position on the helmet | 213 mm behind the eyes, its bottom level with them | The helmet |
 
 The SiOnyx core does not fit this head unit: the 16 mm f/1.4 lens found for its 1" sensor weighs about 150 g per eye. It
 stays a candidate for the bench comparison (D-21, Q-27).
@@ -184,27 +235,30 @@ stays a candidate for the bench comparison (D-21, Q-27).
 | Thermal lens | Through the front wall, sealed round the lens next to the core, as the datasheet asks for small lenses; no window, because glass blocks long-wave infrared |
 | Registration | Cameras and core in one part (REG-1 calibrates what is left). A pod must not tilt its picture by more than 3 arcminutes as it slides (MEC-2), so its two pins are ground and run in reamed holes |
 | Balance | Centre of mass under 80 mm forward of the mount |
-| Mount | Dovetail shoe for the Wilcox G24 (D-27) |
+| Mount | Dovetail shoe for the Wilcox G24 (D-27), its dovetail *91 to 124 mm ahead of the eyes and 53 mm above them*: what the mount reaches |
+| Helmet | *Nothing solid behind 60 mm ahead of the eyes and above 27 mm*: there is the brim |
 | Heat | FPGA and memory on 0.7 mm pads to bosses under the housing's ceiling, three converters beside them on 0.75 mm pads, light drivers on a 2.4 mm pad to its side, thermal core on the rear cover, each screen's supplies on three 0.8 mm pads to the display carrier (MEC-7) |
 | Sealing | Splash level (MEC-5): O-rings on the three lenses, silicone seals on every cable and USB socket, liquid gasket in the joints |
 
 ## Mass budget (head unit)
 
 {: .guess }
-Model v0.8: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
+Model v0.9: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
 
 | Item | Mass |
 |---|---|
-| Sensor housing | 92 g |
-| Rear, bottom and button covers, spot light barrel | 22 g |
+| Sensor housing | 88 g |
+| Pod carrier | 20 g |
+| Mount bridge | 13 g |
+| Rear, bottom and button covers, spot light barrel | 23 g |
 | Thermal core with lens | 36 g ([Boson+ datasheet rev 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)) |
 | Two camera modules: cell 12 g, lens 13 g, focus ring, board, sensor and screws 6 g each | 62 g |
-| Two pods: body, cover, carrier and cell 31 g, lens 15 g, eyecup 4 g, screen, board, pads and screws 5 g each | 111 g |
+| Two pods: body, cover, carrier and cell 31 g, lens 15 g, eyecup 4 g, screen, board, pads and screws 5 g each | 110 g |
 | Eye-spacing pins | 8 g |
-| Boards A, C, F, flexes, cables, lights, pads, buttons, seals | 20 g |
-| Housing screws | 4 g |
+| Boards A, C, F, flexes, cables, lights, pads, buttons, seals | 19 g |
+| Housing screws | 6 g |
 | Mount shoe with its screws | 16 g |
-| **Total** | **370 g as modelled; 385-410 g with wiring, coatings and small parts** |
+| **Total** | **400 g as modelled; 415-440 g with wiring, coatings and small parts** |
 
 ## MCAD and ECAD stay in step
 

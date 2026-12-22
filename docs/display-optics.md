@@ -110,18 +110,21 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 | Camera lens, each | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 6 mm f/1.0, *13 g* |
 | Noise at starlight | 1 | 1 | *1.3* |
 | Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 22 (44 unbinned, in better light) |
-| Furthest point ahead of the eyes | 119 mm | 119 mm | 84 mm |
-| Head unit, all modelled parts | 535 g | *about 550 g* | 370 g |
-| Balance point ahead of the eyes | 71 mm | *71 mm* | 51 mm |
-| Pull on the neck (mass times distance) | 1 | *1* | 0.5 |
+| Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 123 mm |
+| Head unit, all modelled parts | 535 g | *about 550 g* | 400 g |
+| Balance point ahead of the eyes | 71 mm | *71 mm* | 66 mm |
+| Pull on the neck (mass times distance) | 1 | *1* | 0.7 |
 | Camera above the eye | 0 | 0 | 34 mm |
 | Screen drive | LVDS, 1920x1080 | LVDS, 1920x1080 | MIPI DSI, two ports |
 | Eyepieces | 30 g of glass each | 30 g of glass each | Custom pancake, *$10,000 to $18,000 for a first pair*, or bought modules |
 
+The tubes were never tried on a helmet. The wide goggle was, in 3D, and moved 20 mm forward for it (D-56); before that its pull was half
+that of the tubes.
+
 ## Layout and parallax
 
-The two cameras sit on the brow, 62 mm apart, 34 mm above the eyes and about 75 mm ahead of them. The thermal lens is between them,
-1.5 mm lower. None of them moves when the pods slide.
+The two cameras sit on the brow, 62 mm apart, 34 mm above the eyes and about 95 mm ahead of them. The thermal lens is between them,
+1.5 mm lower. None of them moves when the pods slide. Distances below count from the cameras.
 
 | Object distance | Thermal against low light, set at 10 m | Low light against the bare eye, set for far away |
 |---|---|---|

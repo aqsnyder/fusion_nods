@@ -27,7 +27,13 @@ warped into the middle of both pictures as an overlay. An Efinix Ti180 FPGA carr
 without a frame buffer in the low-light path, which is what keeps the delay under 5 ms. A small microcontroller
 handles the controls, calibration and battery. The battery rides on the back of the helmet as a counterweight.
 
-![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
+<p>
+<img src="assets/img/exploded/wearing.png" width="42%" alt="The goggle on a helmet, in front of the wearer's eyes">
+<img src="assets/img/goggle-render.png" width="55%" alt="The goggle from the front, from behind and from below, and the battery pack">
+</p>
+
+The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+{: .fs-2 }
 
 ## Two stages
 
@@ -44,7 +50,7 @@ handles the controls, calibration and battery. The battery rides on the back of 
 | Field of view | 72 x 49 degrees low light, 50 x 40 degrees thermal | From the ray trace and the chosen lenses |
 | Low light | IMX585 mono, clean to about quarter moon, grainy in clear starlight | Estimate, to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 7-8 ms thermal | Estimate, to be measured |
-| Head-unit mass | 385-410 g | Estimate, from [the modelled parts](mechanical.md) |
+| Head-unit mass | 415-440 g | Estimate, from [the modelled parts](mechanical.md) |
 | Battery life 4 h or more | 4.3-5.7 h on two 21700 cells, infrared light off | Estimate |
 | Parts cost | $13-16k programme with ready-made pancake lenses; a custom pair adds *$10-18k* | [Estimate](cost.md), from checked prices and a rule of thumb |
 

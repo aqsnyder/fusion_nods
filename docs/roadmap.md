@@ -28,13 +28,14 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
 - [x] Eyepieces ray traced and the layout chosen: the wide goggle (D-29), 2026-12-22 ([Display and optics](display-optics.md)).
-- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.8, 2026-12-22 ([Mechanical](mechanical.md)).
-- [ ] Housing moved about 10 mm further forward, clear of the brim of a FAST SF helmet, and checked with a head, helmet and mount in the model (Q-32).
-- [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the housing's rear face in the model are real dimensions.
+- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.9, 2026-12-22 ([Mechanical](mechanical.md)).
+- [x] Head, FAST SF helmet and G24 mount in the model, and the goggle moved clear of the brim to where the mount reaches it, 2026-12-22 ([on the helmet](mechanical.md#on-the-helmet), D-56).
+- [ ] Mount shoe measured (Q-32). **Done when** its holes and height in the model are real dimensions.
+- [ ] Plug in the battery cable at the goggle's end, or not (Q-44).
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22. ERC and DRC are clean, every KiCad tool has been run on each, and each board's README says what is open before an order.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
-- [x] Drawings with threads, fits and tolerances for the 12 metal parts, and STEP files for all 23 parts to make, 2026-12-22 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
+- [x] Drawings with threads, fits and tolerances for the 14 metal parts, and STEP files for all 25 parts to make, 2026-12-22 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
 - [ ] A printed set of the housing parts tried on the helmet, before any metal is cut (Q-32).
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
 

@@ -5,6 +5,7 @@
 "docs/assets/img/goggle-open.png" = "Drawn by Onshape with the covers off. The exploded views of chapter 4 show the same and more."
 "mechanical/README.md" = "How the folder is organised. Its assemblies are in chapters 3 and 4."
 "mechanical/ONSHAPE.md" = "Commands and traps for whoever changes the CAD model."
+"mechanical/helmet/README.md" = "Where every number of the helmet and the mount comes from. What it found is in chapter 3."
 "mechanical/ecad/README.md" = "How board outlines pass from the CAD model to KiCad and back. The sizes are with each board in chapter 7."
 "mechanical/optics/results/*.json" = "The numbers behind the pictures and the table of chapter 5."
 "order/upload.csv" = "The parts of appendix E once more, in the form a distributor's website reads."

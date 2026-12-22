@@ -10,7 +10,7 @@ own_numbers = ["1920"]
 
 ## The sensor head
 
-One block of aluminium carries everything. The thermal core and the two camera modules slide in from behind. The main board comes up from below with its cables already in its upper side, and lies with its chips against the housing's ceiling. Board F stands on the wearer's left, behind the button cover.
+One block of aluminium carries everything. The thermal core and the two camera modules slide in from behind. The main board comes up from below with its cables already in its upper side, and lies with its chips against the housing's ceiling. Board F stands on the wearer's left, behind the button cover. The carrier below holds the two pods, the bridge on top the shoe for the helmet mount.
 
 {{ fig("docs/assets/img/exploded/head.png", "The sensor head, every part, with its part number.", height=5.75) }}
 
@@ -82,12 +82,13 @@ Two 21700 cells and board E in a printed nylon case, 76 x 67 x 27 mm. The board 
 
 <div class="new"></div>
 
-## Four films
+## Five films
 
-Click a picture to play the film. They are on the project's public website, so no account is needed. On the same site the goggle can be [turned, taken apart and cut open](viewer/index.html) in the browser.
+Click a picture to play the film. They are on the project's public website, so no account is needed. On the same site the goggle can be [turned, taken apart, cut open and put on a helmet](viewer/index.html) in the browser.
 
 <div class="films">
 
+{{ fig("docs/assets/video/worn.jpg", "**On the helmet**: worn, flipped up, and cut through the eye.", 4.6, link="assets/video/worn.mp4") }}
 {{ fig("docs/assets/video/build.jpg", "**Building the goggle**, all steps in order, with every screw.", 4.6, link="assets/video/build.mp4") }}
 {{ fig("docs/assets/video/apart.jpg", "**Taken apart and put back**, all parts at once.", 4.6, link="assets/video/apart.mp4") }}
 {{ fig("docs/assets/video/cut.jpg", "**Cut open**: through one eye, the thermal core and the electronics bay.", 4.6, link="assets/video/cut.mp4") }}
