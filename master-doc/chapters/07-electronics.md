@@ -1,0 +1,292 @@
++++
+title = "The electronics"
+lead = "Nine circuit board designs, all drawn for this goggle in KiCad and fitted to the CAD model. Each has been through the same set of studies on its real copper."
+reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "gateware/README.md", "firmware/README.md"]
+own_numbers = []
++++
+<div class="split w84">
+<div>
+
+{{ fig("docs/assets/img/boards/all.png", "Every board of the goggle and the bench adapter, drawn by KiCad at one scale. All are revision 0.1; none has been ordered.", 6.3, height=5.2) }}
+
+</div>
+<div>
+
+## The set
+
+One main board does the thinking. Around it sit small boards at the places they serve, joined by flexes and thin cables. Splitting it up has a second use: if the thermal core or the sensor changes, only its own small board changes.
+
+{% for folder, letter, name, n in repo.BOARDS %}
+{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the two cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit."}[folder] }}
+
+{% endfor %}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## How they are joined
+
+{{ page_table("docs/boards.md", "What joins them in the goggle") }}
+
+Every logic signal between the main board and the cameras, the core and the screens is 1.8 V. The complete pin lists are on the project's [electronics page](boards.md).
+
+<div class="new"></div>
+
+## A. Main board
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/main-board.png", "Main board, 92.4 x 24.0 mm, both sides. The two large chips are the memory and the FPGA.", 5.6) }}
+
+</div>
+<div>
+
+The goggle's computer. It takes in two cameras and the thermal core, drives both screens, and makes every supply of the head unit from the battery.
+
+- **FPGA**, an Efinix Ti180: every pixel goes through it.
+- **Memory**, 8 Gbit of LPDDR4, for thermal frames and noise reduction.
+- **Microcontroller**, an STM32G474: buttons, settings, battery, updates over USB-C.
+- **Seven converters** of one type with the inductor inside.
+
+They fit because the board has 12 layers, with six for signals, each beside a ground plane. Its long, notched shape follows the housing.
+
+{{ facts("main-board", ["Size", "Layers", "Lines", "Fab profile"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## The main board's supplies
+
+<div class="split">
+<div>
+
+{{ plot("main-board", "Typical delays", "Simulated start and stop. The supplies come up in the order the FPGA and the memory ask for: first the FPGA's core, then 1.8 V, then the memory's 1.1 V, last screens and cameras.", inches=4.7, height=5.4) }}
+
+</div>
+<div>
+
+The FPGA and the memory can be damaged if their supplies come in the wrong order. So each step waits for the one before in hardware, and the firmware only gives the start.
+
+Battery and USB-C can both feed the board; a small switch takes the one that is there. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off.
+
+{{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place, at the converter U6, stays at 85 °C; 105 °C is allowed.", inches=4.7) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## The main board's studies
+
+<div class="two">
+
+{{ results("main-board") }}
+
+</div>
+
+<div class="new"></div>
+
+<div class="split">
+<div>
+
+{{ plot("main-board", "0.95 V core to the FPGA", "The FPGA's core supply: where the 2.5 A flow and how much voltage is lost on the way, 12 mV of 32 mV allowed.", inches=4.7) }}
+{{ plot("main-board", "0V95: U7 VIN-GND, input cap C30 (10u 0805)", "The hot loop of the converter for the FPGA's core. The smaller this loop, the less it disturbs everything else: 1.0 nH, 3 nH allowed.", inches=4.7, crop=[0, 0, 1, 0.37]) }}
+
+</div>
+<div>
+
+{{ plot("main-board", "Camera L, clock", "The clock of the left camera, from connector to FPGA, and a cut through the pair of lines at the scale of a hair. 95 ohm, 100 ohm wanted.", inches=4.7) }}
+{{ plot("main-board", "Fast signals over an unbroken plane", "Return paths: every fast track, checked for the ground plane it needs beside it. 242 changes of layer were checked as well.", inches=4.7) }}
+
+### Open before it can be ordered
+
+The converters are out of stock until May 2027. The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## B. Camera sensor board
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/sensor-board.png", "Camera sensor board, 23.4 x 23.4 mm. Front with the sensor, back with everything else.", 5.6, height=2.05) }}
+{{ results("sensor-board", ["loops", "rails", "thermal", "impedance", "returns"]) }}
+
+</div>
+<div>
+
+One behind each low-light lens. The front carries only the image sensor. Its back has three quiet supplies and the plug for the camera flex.
+
+The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is switched off. Resistors, capacitors and two diodes do it, so no firmware can get it wrong.
+
+Both sensors take their timing from the FPGA, so both eyes see the same instant.
+
+The board gives off 1.0 W, most of it in the sensor, and needs the camera cell as its heat sink. Clamped to a cell at 45 °C the sensor is simulated at 55 °C. It should never run bare on the bench for long.
+
+{{ plot("sensor-board", "1.8 V enable, typical thresholds", "The three supplies switched on and off, simulated.", inches=4.0, height=1.65) }}
+{{ results("sensor-board", ["spice"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## C. Thermal flex and camera flex
+
+<div class="split">
+<div>
+
+{{ fig("docs/assets/img/boards/thermal-flex.png", "Thermal flex, 41.0 mm long. The wide end plugs into the core, the tail into the main board.", 4.7, height=1.85) }}
+
+The thermal core's plug is on its back, the main board lies below it. A flexible circuit of two copper layers folds down between them in three bends of 1.2 mm radius. It carries 16 bits per pixel side by side, the clock, the control lines, the core's USB and its supply. Two resistor dividers on it hold two of the core's inputs at the level the maker asks for.
+
+{{ results("thermal-flex") }}
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/boards/camera-flex.png", "Camera flex, 12.0 x 25.1 mm, one per camera.", 4.7, height=1.85) }}
+
+The camera flex has no parts, only 39 straight conductors over a ground plane. Five pairs of them carry the picture, each with a ground on both sides. The contacts are numbered so that no pair crosses another between the sensor and the FPGA.
+
+Both flexes are made to be bent once. Before they are ordered, paper copies will be folded into a printed housing (Q-71).
+
+{{ results("camera-flex") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## D. Screen board
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/display-board.png", "Screen board, 33.4 x 27.8 mm. All parts are on the front; the back is bare, so that soft pads can cool it.", 5.6, height=1.5) }}
+{{ results("display-board", ["loops", "rails", "impedance", "returns"]) }}
+
+</div>
+<div>
+
+One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9 V and minus 4.5 V.
+
+**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. The simulation covers five cases, from a dark to an all-white picture and with a fast and a slow sequencer.
+
+The picture comes in through a cable of 30 coax wires, each about as thin as a hair, on two fast ports. The cable bends when the pod slides.
+
+{{ plot("display-board", "Full brightness, all white", "Supplies on and off in their order, all-white picture.", inches=4.0, height=1.5) }}
+{{ results("display-board", ["thermal", "spice"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## E. Battery board
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/battery-board.png", "Battery board, 56.0 x 15.2 mm, with USB-C and the plug of the cable to the front.", 5.6, height=2.9) }}
+{{ results("battery-board", ["loops", "rails"]) }}
+
+</div>
+<div>
+
+It sits under two 21700 cells in the pack and does four jobs.
+
+- **Protects** each cell from too much and too little voltage and from a short circuit, with a 5 A fuse behind that.
+- **Balances and measures**, so that the goggle can show the charge left.
+- **Charges** from any 5 V USB-C source, about 6 h for a full charge. The goggle can run meanwhile.
+- **Limits the cable** to 2.24 A, so a crushed cable on the helmet does no harm.
+
+A new board gives no output until its protection chip has been set up once with the maker's tool.
+
+{{ plot("battery-board", "Charging at 1.0 A from USB, inside of the case at 35 C", "Heat while charging, in the closed case at 35 °C: 91 °C at the charger.", inches=4.0) }}
+{{ results("battery-board", ["thermal", "spice"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## F. Buttons, light drivers and light boards
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/ui-board.png", "Button and light driver board, 25.6 x 23.1 mm. Outer side with the buttons, inner side with the drivers.", 5.6, height=2.9) }}
+{{ results("ui-board") }}
+
+</div>
+<div>
+
+Three buttons and two drivers for the infrared LEDs. Each driver holds the current at 0.90 A by a resistor, so no fault in the FPGA or firmware can raise it. A light is on only while the microcontroller **and** the FPGA both ask for it.
+
+{{ fig("docs/assets/img/boards/led-boards.png", "The infrared light boards: two floods and the round spot, on aluminium.", 4.0, height=2.2) }}
+{{ results("led-boards") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## The bench adapter
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/thermal-adapter.png", "Thermal adapter, 51.5 x 46.0 mm. The first board that will be built.", 5.6, height=2.2) }}
+{{ results("thermal-adapter", ["loops", "rails", "thermal", "impedance"]) }}
+
+</div>
+<div>
+
+It joins a thermal core to the FPGA maker's development kit, long before the main board exists. Because that kit is an unproven host for an expensive core, every signal is buffered at 1.8 V and the supply is switched, filtered and limited.
+
+The input stands a wrong 12 V supply: the fuse chip lets the board's 5 V rise to 5.4 V, which its parts stand, and then switches off.
+
+In the goggle the thermal flex takes its place.
+
+### Checked against the makers' drawings
+
+No part's footprint was taken on trust. Our own drawings of the unusual parts were compared with the makers' drawings and files, pad by pad. This found three mistakes that no rule check sees, all corrected: LED pads 0.4 mm off, copper under a connector's contacts, and a screen connector that faced the wrong way.
+
+{{ results("thermal-adapter", ["returns", "spice"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## What still has to be written
+
+<div class="split w57">
+<div>
+
+### Inside the FPGA
+
+Not started. It is a chain of small blocks, one after the other, and each is proven in a simulation before it meets hardware.
+
+{{ gateware_blocks() }}
+
+</div>
+<div>
+
+### Inside the microcontroller
+
+Not started. Everything that is not a pixel: it sets up the chips, reads the buttons and the battery, and updates the goggle over USB.
+
+{{ page_table("firmware/README.md", "What it does", cls="tight") }}
+
+</div>
+</div>

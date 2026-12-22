@@ -1,0 +1,23 @@
+<section class="cover">
+<img src="{{ image(cover_picture, 11) }}" style="{{ cover_style }}" alt="">
+<div class="title"><h1>Fusion NODs</h1><p class="sub">A home-built goggle that lays heat over starlight in one picture. The whole project in one document.</p></div>
+<div class="about">
+<p><b>{{ date }}, version {{ version.commit }}</b>Aaron Snyder. Written with help from Claude Code. Every table, picture and study result is taken from the project's repository.</p>
+<p><b>The newest copy</b><a href="{{ newest }}">{{ newest | replace("https://", "") }}</a></p>
+<p><b>Export control</b>Legal to build and use in the US. The thermal core and any goggle built around it must not be taken, shipped or sold abroad without a licence (<a href="#c-12">chapter 12</a>).</p>
+</div>
+</section>
+<section class="contents">
+<h1>Contents</h1>
+<div class="how">
+<p><b>Five minutes:</b> chapter 1, then leaf through the pictures of chapter 4.</p>
+<p><b>Half an hour:</b> chapters 1 to 6. They need no knowledge of electronics.</p>
+<p><b>To build, check or quote a part:</b> chapters 7 to 10 and the appendices.</p>
+</div>
+<ol>
+{% for ident, c, subs in contents %}
+<li><a href="#{{ ident }}"><span>{{ "Appendix " if c.appendix else "" }}{{ c.label }}. {{ c.title }}</span><span class="n">{{ page(ident) }}</span></a>
+<div>{% for slug, words in subs %}<a href="#{{ slug }}"><span>{{ words }}</span><span class="n">{{ page(slug) }}</span></a>{% endfor %}</div></li>
+{% endfor %}
+</ol>
+</section>
