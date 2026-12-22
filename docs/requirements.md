@@ -91,7 +91,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | PWR-1 | Must | | At least 4 h of runtime without the illuminator; design figure *4.3 to 5.7 h* on two 21700 cells at *5.7-7.5 W*. |
 | PWR-2 | Must | | 2S Li-ion pack (6.0-8.4 V) at the rear of the helmet, with protection, fuel gauge and USB-C charging. |
 | PWR-3 | Must | yes | Rail sequencing for the screens and the Boson follows their datasheets and is enforced in hardware, not only firmware. |
-| PWR-4 | Must | | Every switching converter's hot loop is checked with kicad-loop-inductance. |
+| PWR-4 | Must | | Every switching converter's hot loop is checked with kicad-physics (called kicad-loop-inductance until 2026-12). |
 
 ## Mechanical
 

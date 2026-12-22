@@ -39,6 +39,14 @@ jobs:
       # kicad-project-template. This fails when one of them was edited here: change it in the template, then run
       # its kicad_template.py update-repo on this repository.
       - run: python3 hw/tools/check_copies.py
+      # Every board goes through every tool, and its records must be about the board as it is now. A warning, not a
+      # failure: a board in the middle of a change may be pushed before its studies are run again.
+      - name: Records of the KiCad tools
+        run: |
+          set -o pipefail
+          pip install --no-deps -r hw/requirements-spice.txt
+          python3 hw/toolcheck.py --markdown | tee -a "$GITHUB_STEP_SUMMARY" || \
+            echo "::warning::A board has missing, failing or stale tool records (table in the run summary)"
 
   boards:
     name: ERC, DRC and fab package

@@ -1,0 +1,7 @@
+# kicad-spice, in a file of its own: it asks for kicad-physics without naming a commit, and pip refuses that beside
+# the pinned one. So install it after the tools, without its dependencies (the tools bring them):
+#   pip install -r hw/requirements-tools.txt
+#   pip install --no-deps -r hw/requirements-spice.txt
+# It also needs ngspice (apt install ngspice).
+kicad-spice @ git+https://github.com/aqsnyder/kicad-spice@ba59f1aef679c807eaef1bef42a42f7f2dbaa518
+pypdfium2==5.16.0
