@@ -274,7 +274,24 @@ def post_hole():
         f.write(t)
 
 
+def pod_standin():
+    """A place holder for the pod cable connector while I-PEX's drawing of its land pattern is not to hand: the contacts at
+    their pitch, and pads for the shield, all of it a guess. It is not in the library: layout.py takes it from here until
+    fn_connectors has the real one, and writes PROVISIONAL on the board."""
+    out = ['(footprint "CABLINE-CA-II_30_standin"', '\t(version 20260206)', '\t(generator "pcbnew")', '\t(layer "F.Cu")', '\t(attr smd)',
+           '\t(property "Reference" "REF**" (at 0 -4 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+           '\t(property "Value" "standin" (at 0 4 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+           '\t(fp_rect (start -9.5 -3.1) (end 9.5 3.1) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))']
+    pads = [(str(i + 1), -5.8 + 0.4 * i, -1.5, 0.2, 0.8) for i in range(30)]
+    pads += [('MP', x, y, 1.0, 1.2) for x in (-7.2, 7.2) for y in (-1.5, 1.2)]
+    for num, x, y, w, h in pads:
+        out.append('\t(pad "%s" smd rect (at %.3f %.3f) (size %g %g) (layers "F.Cu" "F.Mask" "F.Paste"))' % (num, x, y, w, h))
+    with open(os.path.join(HERE, 'standin.pretty', 'CABLINE-CA-II_30_standin.kicad_mod'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n)\n')
+
+
 def main():
+    pod_standin()
     bga('fn_mcus_soc', 'LFBGA-484_18x18mm_Layout22x22_P0.8mm', (9.3, 9.3), 0.32, 0.35)
     bga('fn_memory_storage', 'BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm', (5.2, 7.37), 0.27, 0.3)
     post_hole()

@@ -293,10 +293,10 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "clearance": 0.09,
+        "diff_pair_gap": 0.09,
+        "diff_pair_via_gap": 0.17,
+        "diff_pair_width": 0.08,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -304,10 +304,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.09,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.33,
+        "via_drill": 0.15,
         "wire_width": 6
       },
       {
@@ -352,10 +352,10 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "clearance": 0.09,
+        "diff_pair_gap": 0.09,
+        "diff_pair_via_gap": 0.17,
+        "diff_pair_width": 0.08,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -363,18 +363,18 @@
         "pcb_color": "rgb(0, 132, 0)",
         "priority": 2,
         "schematic_color": "rgb(0, 132, 0)",
-        "track_width": 0.4,
+        "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.33,
+        "via_drill": 0.15,
         "wire_width": 10
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.25,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "clearance": 0.09,
+        "diff_pair_gap": 0.09,
+        "diff_pair_via_gap": 0.17,
+        "diff_pair_width": 0.08,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
@@ -382,10 +382,10 @@
         "pcb_color": "rgb(194, 0, 0)",
         "priority": 0,
         "schematic_color": "rgb(194, 0, 0)",
-        "track_width": 0.4,
+        "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.33,
+        "via_drill": 0.15,
         "wire_width": 10
       },
       {
@@ -415,6 +415,26 @@
         "pcb_color": "rgb(0, 194, 194)",
         "priority": 8,
         "schematic_color": "rgb(0, 194, 194)",
+        "tuning_profile": "",
+        "wire_width": 10
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "DDR",
+        "pcb_color": "rgb(0, 100, 194)",
+        "priority": 9,
+        "schematic_color": "rgb(0, 100, 194)",
+        "tuning_profile": "",
+        "wire_width": 10
+      },
+      {
+        "bus_width": 12,
+        "line_style": 0,
+        "name": "MIPI",
+        "pcb_color": "rgb(0, 150, 120)",
+        "priority": 10,
+        "schematic_color": "rgb(0, 150, 120)",
         "tuning_profile": "",
         "wire_width": 10
       }
@@ -532,6 +552,30 @@
       {
         "netclass": "USB",
         "pattern": "*USB*"
+      },
+      {
+        "netclass": "DDR",
+        "pattern": "DDR_*"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "DSI_*"
+      },
+      {
+        "netclass": "MIPI",
+        "pattern": "CSI_*"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VPOD*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VIN_SYS"
       }
     ]
   },

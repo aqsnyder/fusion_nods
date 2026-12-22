@@ -36,3 +36,21 @@
 # ==== Board rules ====
 # This board's own rules go below. hw/fab.py keeps them when you switch fabs. When a rule here and a
 # fab rule above match the same objects, the rule here wins (KiCad: later rules take precedence).
+
+# The FPGA's and the DRAM's balls leave room for nothing wider, so the whole board is drawn at the fab's limits.
+(rule "main-board: spacing"
+	(constraint clearance (min 0.09mm))
+	(condition "A.Type != 'Zone' && B.Type != 'Zone'"))
+
+(rule "main-board: pours"
+	(constraint clearance (min 0.1mm))
+	(condition "A.Type == 'Zone' || B.Type == 'Zone'"))
+
+# The stock USB4105 footprint puts its locating pegs 0.194 mm from the ground pads (GCT's own land pattern).
+(rule "main-board: USB-C locating pegs"
+	(constraint hole_clearance (min 0.15mm))
+	(condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')"))
+
+# Ground pins in a fine-pitch row can only take one spoke from the pour.
+(rule "main-board: one spoke is enough"
+	(constraint min_resolved_spokes 1))

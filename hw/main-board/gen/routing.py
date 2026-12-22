@@ -1,0 +1,501 @@
+"""routing: the copper of the main board. `build` places the parts, puts a via at every pad of a supply net, draws the
+fixed stubs and writes the router's input; `finish` reads the router's answer, draws the tracks, and pours the planes.
+Called by layout.py."""
+import json
+import math
+import os
+import sys
+
+import pcbnew
+
+import design
+import place as P
+
+Y = sys.modules['__main__']                                 # layout.py, which runs this ('import layout' finds board C's)
+
+L, MM, mm, F, B = Y.L, Y.MM, Y.mm, Y.F, Y.B
+SIG = Y.SIG
+ALL = (1 << len(SIG)) - 1
+TOP, BOT = 1, 1 << (len(SIG) - 1)
+GRID = 0.05
+CLR = 0.09
+TRACK, WIDE, PAIR_W, PAIR_OFF = 0.09, 0.2, 0.08, 0.085
+VIA_PAIR = 0.25
+VR = 0.185                                                  # via radius that keeps tracks 0.2 mm from the hole
+# nets that live on the two supply planes; each of their pads gets a via
+PLANES = ('GND', '+0V95', '+0V85', '+1V1', '+1V8', '+3V3', '+3V3_FPGA', '+3V3_CORE', '+3V8', '+5V0', 'VIN_SYS', 'VBAT', 'VBUS',
+          'VPOD_L', 'VPOD_R', '+1V8_MIPI')
+WIDES = ('+0V95_A', '+0V85_PLL', '3V3_CORE_SW', 'CORE_VBUS')
+ESCAPE = {'U%d.%d' % (u, p) for u in range(6, 13) for p in (3, 4, 5, 6, 7)} | {'U4.9'}
+CK_X, CK_Y = -15.9, (1.6, -1.65)                            # the clock runs between columns 8 and 9 of the DRAM
+CK_LAYER = 2
+ZONE = (-18.95, -7.0, -9.65, 7.0)
+
+
+def pairs():
+    """name -> (P net, N net) of every pair that is routed as one."""
+    nets = {n for q in design.parts().values() for n in q.nets.values() if n}
+    out = {}
+    for n in sorted(nets):
+        if n.endswith('_P') and n[:-2] + '_N' in nets and n.startswith(('DSI_', 'CSI_', 'DDR_')):
+            out[n[:-2]] = (n, n[:-2] + '_N')
+    return out
+
+
+class Space:
+    """Fixed copper, for finding room for a via: boxes and circles in a coarse grid of buckets."""
+
+    def __init__(self):
+        self.b = {}
+        self.out = []
+
+    def add(self, net, mask, clr, x0, y0, x1, y1, r=0.0, hole=0.0):
+        s = (net, mask, clr, x0, y0, x1, y1, r, hole)
+        self.out.append(s)
+        for i in range(int((x0 - r + 100) // 1), int((x1 + r + 100) // 1) + 1):
+            for j in range(int((y0 - r + 100) // 1), int((y1 + r + 100) // 1) + 1):
+                self.b.setdefault((i, j), []).append(s)
+
+    def near(self, x, y):
+        seen = set()
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1):
+                for s in self.b.get((int((x + 100) // 1) + i, int((y + 100) // 1) + j), ()):
+                    if id(s) not in seen:
+                        seen.add(id(s))
+                        yield s
+
+    def via_ok(self, net, x, y):
+        for n, mask, clr, x0, y0, x1, y1, r, hole in self.near(x, y):
+            d = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) - r
+            if n != net and d < clr + VR - 1e-6:
+                return False
+            if hole and d + r < 0.075 + hole + 0.25 - 1e-6:         # drill to drill
+                return False
+        return True
+
+    def seg_ok(self, net, mask, a, b, w):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.05))
+        for k in range(n + 1):
+            x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+            for nn, m, clr, x0, y0, x1, y1, r, hole in self.near(x, y):
+                if nn != net and m & mask and math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) - r < clr + w / 2 - 1e-6:
+                    return False
+        return True
+
+
+def frame(bb):
+    return (mm(bb.GetLeft()) - L.ORIGIN[0], mm(bb.GetTop()) - L.ORIGIN[1], mm(bb.GetRight()) - L.ORIGIN[0], mm(bb.GetBottom()) - L.ORIGIN[1])
+
+
+def load():
+    """A fresh board with every part where placed.json has it."""
+    comps, libs = L.read_netlist(), L.lib_table()
+    where = json.load(open(Y.PLACED))
+    Y.fresh_board()
+    bd = L.Board(pcbnew.LoadBoard(L.PCB))
+    for ref, c in sorted(comps.items()):
+        if not c['board'] or not c['footprint']:
+            continue
+        lib, name = c['footprint'].split(':')
+        at = where.get(ref)
+        real = c['footprint']
+        if 'IPEX' in name and not os.path.exists(os.path.join(libs[lib], name + '.kicad_mod')):
+            c['footprint'], libs['standin'] = 'standin:CABLINE-CA-II_30_standin', os.path.join(Y.HERE, 'standin.pretty')
+            bd.text('PROVISIONAL ' + ref, Y.PLACE[ref][0], Y.PLACE[ref][1] + 0.6, pcbnew.B_SilkS)
+        fp = L.make_footprint(bd, c, libs)
+        fp.SetFPIDAsString(real)
+        bd.b.Add(fp)
+        bd.fps[ref] = fp
+        L.place(fp, *(at or Y.PLACE[ref]))
+    Y.outline(bd)
+    return bd
+
+
+def pad_list(bd):
+    """(ref, number, net, mask, box, round, hole) of every pad."""
+    out = []
+    for ref, fp in bd.fps.items():
+        side = TOP if fp.GetLayer() == F else BOT
+        for p in fp.Pads():
+            box = frame(p.GetBoundingBox())
+            hole = mm(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2 if p.HasHole() else 0
+            mask = ALL if p.HasHole() else side
+            if not hole and not p.IsOnLayer(F) and not p.IsOnLayer(B):
+                continue                                          # paste only
+            out.append((ref, p.GetNumber(), p.GetNetname(), mask, box, p.GetShape() == pcbnew.PAD_SHAPE_CIRCLE, hole))
+    return out
+
+
+def grid(v):
+    return round(round(v / GRID) * GRID, 4)
+
+
+def connector_port(bd, name, ref, want):
+    """The way out of a flat cable or coax connector on the bottom, for the pair whose P pad is want[0] and N pad
+    want[1]. Returns the stubs {net: points} and the port (x, y, mid x, mid y)."""
+    a, b = bd.pad_box(want[0]), bd.pad_box(want[1])
+    ax, bx = (a[0] + a[2]) / 2, (b[0] + b[2]) / 2
+    top = min(a[1], b[1])
+    edge = top - 0.15
+    x, y = grid((ax + bx) / 2), grid(top - 0.45)
+    s = PAIR_OFF if ax > bx else -PAIR_OFF
+    if ref in ('J6', 'J7', 'J8'):                                # a little nearer to its partner, away from the ground pin's via
+        d = 0.02 if ax > bx else -0.02
+        if a[1] > b[1]:
+            ax -= d
+        else:
+            bx += d
+    pts = {0: [(ax, (a[1] + a[3]) / 2), (ax, edge), (x + s, y)], 1: [(bx, (b[1] + b[3]) / 2), (bx, edge), (x - s, y)]}
+    return pts, (x, y, x, y + 0.3)
+
+
+def build(work):
+    bd = load()
+    net_pair, pr = {}, pairs()
+    for k, (p, n) in pr.items():
+        net_pair[p] = net_pair[n] = k
+    pads = pad_list(bd)
+    sp = Space()
+    vias, tracks = [], []
+    for ref, num, net, mask, box, rnd, hole in pads:
+        own = net_pair.get(net, net) or '-'
+        if ref[0] == 'H' and ref[1:].isdigit():
+            x, y = Y.PLACE[ref][:2]
+            sp.add('-', ALL, 0.25, x, y, x, y, 1.1, 1.1)
+            sp.add('-', TOP | BOT, 0.0, x, y, x, y, 2.2)
+        elif rnd:
+            r = (box[2] - box[0]) / 2
+            cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            sp.add(own, mask, 0.25 if hole and not net else CLR, cx, cy, cx, cy, r, hole)
+        else:
+            sp.add(own, mask, 0.2 if hole else CLR, *box, 0.0, hole)
+    poly = Y.outline_poly()
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2))
+        if abs(a[0] - b[0]) < 1e-6 or abs(a[1] - b[1]) < 1e-6:
+            sp.add('-', ALL, 0.25, min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]))
+        else:
+            for k in range(n + 1):
+                x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+                sp.add('-', ALL, 0.25, x, y, x, y, 0.0)
+    where = {}
+    for ref, num, net, mask, box, rnd, hole in pads:
+        if net:
+            where.setdefault(net, []).append((ref, num, mask, box, rnd, hole))
+
+    def via(net, x, y):
+        vias.append((net, x, y))
+        sp.add(net_pair.get(net, net), ALL, CLR, x, y, x, y, VR, 0.075)
+
+    def line(net, k, pts, w):
+        tracks.append((net, k, pts, w))
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.05))
+            for i in range(n + 1):
+                x, y = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
+                sp.add(net_pair.get(net, net), 1 << k, CLR, x, y, x, y, w / 2)
+
+    def beside(net, mask, box, tx, ty, reaches):
+        """A via near tx, ty: in the pad, or next to it on a short track."""
+        x, y, w, h = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, box[2] - box[0], box[3] - box[1]
+        rx, ry = max(w / 2 - 0.1, 0), max(h / 2 - 0.1, 0)
+        for reach in reaches:
+            best = None
+            for i in range(-24, 25):
+                for j in range(-24, 25):
+                    dx, dy = i * 0.05, j * 0.05
+                    vx, vy = round(tx + dx, 3), round(ty + dy, 3)
+                    out = math.hypot(max(abs(vx - x) - rx, 0), max(abs(vy - y) - ry, 0))
+                    if out > reach + 1e-6:
+                        continue
+                    c = math.hypot(dx, dy) + 2 * out
+                    if (best is None or c < best[0]) and sp.via_ok(net, vx, vy):
+                        foot = (min(max(vx, x - rx), x + rx), min(max(vy, y - ry), y + ry))
+                        if sp.seg_ok(net, mask, foot, (vx, vy), 0.15):
+                            best = (c, vx, vy, foot)
+            if best:
+                via(net, best[1], best[2])
+                if math.hypot(best[3][0] - best[1], best[3][1] - best[2]) > 0.01:
+                    line(net, 0 if mask == TOP else len(SIG) - 1, [best[3], (best[1], best[2])], 0.15)
+                return True
+        return False
+
+    for ref, num, net, mask, box, rnd, hole in pads:            # pins that the supply vias would wall in
+        if '%s.%s' % (ref, num) in ESCAPE:
+            assert beside(net, mask, box, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (0, 0.4, 0.8)), (ref, num)
+
+    # ---- the ends of the pairs
+    lines, ends = [], {}
+    for name, (np, nn) in pr.items():
+        lines.append('pair %s' % name)
+        by = {}
+        for i, net in enumerate((np, nn)):
+            for q in where.get(net, ()):
+                by.setdefault(q[0], {}).setdefault(i, []).append(q)
+        e = 0
+        for ref, got in sorted(by.items(), key=lambda kv: kv[0] != 'U1'):
+            if ref in ('U1', 'U2') and name != 'DDR_CK' or ref == 'U1':
+                (x0, y0), (x1, y1) = [((q[0][3][0] + q[0][3][2]) / 2, (q[0][3][1] + q[0][3][3]) / 2) for q in (got[0], got[1])]
+                via(np, x0, y0)
+                via(nn, x1, y1)
+                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                for s in (-1, 1):
+                    dx, dy = (0, s) if abs(y0 - y1) < 0.01 else (s, 0)
+                    px, py = x0 - mx, y0 - my
+                    # the middle of a 0.65 mm pair of rows may lie between two grid points: layout.finish() uses the true one
+                    lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, ALL, grid(mx + 0.4 * dx), grid(my + 0.4 * dy), grid(mx), grid(my), dx * py - dy * px < 0))
+                ends.setdefault(name, []).append(((x0, y0), (x1, y1)))
+            elif ref == 'U2':                                    # the clock: past both channels' balls
+                for net, sx in ((np, 1), (nn, -1)):
+                    x = CK_X + sx * PAIR_OFF
+                    line(net, CK_LAYER, [(x, CK_Y[1] - 0.45), (x, CK_Y[0] + 0.45)], PAIR_W)
+                    for y in CK_Y:
+                        via(net, CK_X + 0.4 * sx, y)
+                        line(net, CK_LAYER, [(CK_X + 0.4 * sx, y), (x, y)], PAIR_W)
+                for y, s in ((CK_Y[0], 1), (CK_Y[1], -1)):
+                    lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, 1 << CK_LAYER, CK_X, grid(y + 0.45 * s), CK_X, grid(y + 0.35 * s), s > 0))
+                ends.setdefault(name, []).append('stub')
+            else:
+                pts, (x, y, mx, my) = connector_port(bd, name, ref, ['%s.%s' % (ref, got[i][0][1]) for i in (0, 1)])
+                for i, net in enumerate((np, nn)):
+                    line(net, len(SIG) - 1, pts[i], PAIR_W)
+                sp.add(name, BOT, CLR, x - 0.125, y - 0.9, x + 0.125, y)      # room to run on
+                lines.append('port %s %d %d %.3f %.3f %.3f %.3f %d' % (name, e, BOT, x, y, mx, my, pts[0][-1][0] < x))
+                ends.setdefault(name, []).append('stub')
+            e += 1
+        if e != 2:
+            print('pair %s has %d ends' % (name, e))
+            lines = [q for q in lines if q.split()[1] != name]
+            ends.pop(name, None)
+
+    # ---- a via for every pad of a supply
+    bare = []
+    supply = [(net,) + q for net in PLANES for q in where.get(net, ()) if not q[5]]
+    size = lambda q: (q[4][2] - q[4][0]) * (q[4][3] - q[4][1])
+    supply.sort(key=lambda q: (not q[5], -(size(q) > 0.8), q[1][0] == 'C', size(q)))          # balls first, then big pads and pins
+    for net, ref, num, mask, box, rnd, hole in supply:
+        if True:
+            x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            if rnd:
+                if sp.via_ok(net, x, y):
+                    via(net, x, y)
+                else:
+                    bare.append((net, ref, num))
+                continue
+            w, h = box[2] - box[0], box[3] - box[1]
+            if w * h < 0.3 and any(vn == net and box[0] - 0.1 < vx < box[2] + 0.1 and box[1] - 0.1 < vy < box[3] + 0.1 for vn, vx, vy in vias):
+                continue                                          # a capacitor on the back of a ball
+            step = 1.2 if min(w, h) > 3 else 0.6
+            nx, ny = (max(1, int((v - 0.3) / step) + 1) if min(w, h) > 0.4 and w * h > 0.8 else 1 for v in (w, h))
+            want = [(x + (i - (nx - 1) / 2) * step, y + (j - (ny - 1) / 2) * step) for i in range(nx) for j in range(ny)]
+            done = 0
+            for tx, ty in want:
+                if beside(net, mask, box, tx, ty, (0, 0.4) if not done else (0,)):
+                    done += 1
+            if not done:                                          # a short track to a via that is there already
+                k = 0 if mask == TOP else len(SIG) - 1
+                for d, vx, vy in sorted((math.hypot(vx - x, vy - y), vx, vy) for vn, vx, vy in vias if vn == net):
+                    foot = (min(max(vx, box[0] + 0.1), box[2] - 0.1), min(max(vy, box[1] + 0.1), box[3] - 0.1))
+                    if d < 1.6 and sp.seg_ok(net, mask, foot, (vx, vy), 0.15):
+                        line(net, k, [foot, (vx, vy)], 0.15)
+                        done = 1
+                        break
+            if not done:
+                bare.append((net, ref, num))
+    print('%d vias on supply pads; no room at: %s' % (len(vias), ' '.join('%s.%s(%s)' % (r, n, q) for q, r, n in bare)))
+
+    # ---- everything else is a tree
+    for net, got in sorted(where.items()):
+        if net in PLANES or net in net_pair or len(got) < 2:
+            continue
+        lines.append('net %s %d 1' % (net, net in WIDES))
+        for g, (ref, num, mask, box, rnd, hole) in enumerate(got):
+            x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+            if rnd or (box[2] - box[0] < 0.3 and box[3] - box[1] < 0.3):
+                b = (grid(x), grid(y)) * 2
+            else:
+                b = (box[0] + min(0.06, (box[2] - box[0]) / 2 - 0.03), box[1] + min(0.06, (box[3] - box[1]) / 2 - 0.03),
+                     box[2] - min(0.06, (box[2] - box[0]) / 2 - 0.03), box[3] - min(0.06, (box[3] - box[1]) / 2 - 0.03))
+            lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % ((net, g, mask) + tuple(b)))
+    for net in sorted({q[0] for q in bare}):                     # supply pads without a via: to the nearest one
+        lines.append('net %s 1 1' % net)
+        for vn, x, y in vias:
+            if vn == net:
+                lines.append('term %s 0 %d %.3f %.3f %.3f %.3f' % (net, ALL, grid(x), grid(y), grid(x), grid(y)))
+        for g, q in enumerate([q for q in bare if q[0] == net], 1):
+            for ref, num, mask, box, rnd, hole in where[net]:
+                if (ref, num) == q[1:]:
+                    lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % (net, g, mask, box[0] + 0.05, box[1] + 0.05, box[2] - 0.05, box[3] - 0.05))
+    known = {q.split()[1] for q in lines}
+    head = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers %d 1.3 1 1 1 1 1.3' % len(SIG), 'zone %g %g %g %g' % ZONE]
+    for net, mask, clr, x0, y0, x1, y1, r, hole in sp.out:
+        n = net if net in known else '-'
+        # a pad that no router net owns still lets nothing through
+        if r or x0 == x1 and y0 == y1:
+            lines.append('circ %s %d %g %.4f %.4f %.4f' % (n, mask, clr, x0, y0, r))
+        else:
+            lines.append('rect %s %d %g %.4f %.4f %.4f %.4f' % (n, mask, clr, x0, y0, x1, y1))
+    with open(os.path.join(work, 'route.in'), 'w') as f:
+        f.write('\n'.join(head + lines) + '\n')
+    with open(os.path.join(work, 'fixed.json'), 'w') as f:
+        json.dump({'vias': vias, 'tracks': tracks, 'ends': ends}, f)
+    print('%d pairs, %d nets for the router' % (sum(q.startswith('pair') for q in lines), sum(q.startswith('net') for q in lines)))
+
+
+# ---------------------------------------------------------------- after the router
+def snap(x, y):
+    """Between two rows of DRAM balls, 0.65 mm apart, the grid has no line in the middle: move the track there."""
+    if ZONE[0] < x < ZONE[2] and ZONE[1] < y < ZONE[3]:
+        row = (P.DRAM[1] + 6.825 - y) / 0.65
+        mid = P.DRAM[1] + 6.825 - 0.65 * (math.floor(row) + 0.5)
+        if abs(y - mid) < 0.027:
+            y = mid
+    return round(x, 4), round(y, 4)
+
+
+def shifted(pts, d):
+    """The line `d` to the left of a line of points, with its corners mitred; it has the same number of points."""
+    out = []
+    for i, p in enumerate(pts):
+        n = []
+        for a, b in ((i - 1, i), (i, i + 1)):
+            if 0 <= a and b < len(pts):
+                dx, dy = pts[b][0] - pts[a][0], pts[b][1] - pts[a][1]
+                q = math.hypot(dx, dy)
+                if q > 1e-6:
+                    n.append((dy / q, -dx / q))
+        if len(n) == 2:
+            k = 1 + n[0][0] * n[1][0] + n[0][1] * n[1][1]
+            k = max(k, 0.3)
+            m = ((n[0][0] + n[1][0]) / k, (n[0][1] + n[1][1]) / k)
+        else:
+            m = n[0]
+        out.append((p[0] + d * m[0], p[1] + d * m[1]))
+    return out
+
+
+def pair_copper(name, nets, path, ends):
+    """Two tracks and their vias from the middle line the router gave: [(x, y, layer)]. The first end is the FPGA."""
+    runs = [[path[0]]]
+    for a, b in zip(path, path[1:]):
+        if b[2] != a[2]:
+            runs.append([b])
+        else:
+            runs[-1].append(b)
+    p0, n0 = ends[0]
+    mid = ((p0[0] + n0[0]) / 2, (p0[1] + n0[1]) / 2)
+    dx, dy = path[0][0] - mid[0], path[0][1] - mid[1]
+    side = 1 if dx * (p0[1] - mid[1]) - dy * (p0[0] - mid[0]) < 0 else -1          # +1: P runs on the left
+    tracks, vias = [], []
+    for i, run in enumerate(runs):
+        layer = run[0][2]
+        pts = [snap(x, y) for x, y, _ in run]
+        first, last = i == 0, i == len(runs) - 1
+        for k, s in ((0, side), (1, -side)):
+            q = list(pts)
+            if first:
+                q.insert(0, mid)
+            else:                                                 # from the vias: in line with them, then together
+                a, b = q[0], q[1]
+                n = math.hypot(b[0] - a[0], b[1] - a[1])
+                t = min(0.3, n / 2)
+                q.insert(1, (a[0] + (b[0] - a[0]) / n * t, a[1] + (b[1] - a[1]) / n * t))
+            if last and ends[1] == 'stub':
+                ax, ay = q[-1]                                    # connectors lie to the rear, the clock's balls inward
+                q.append((ax, ay + (0.3 if name != 'DDR_CK' or ay < 0 else -0.3)))
+            elif last:
+                q.append(((ends[1][0][0] + ends[1][1][0]) / 2, (ends[1][0][1] + ends[1][1][1]) / 2))
+            else:
+                a, b = q[-2], q[-1]
+                n = math.hypot(b[0] - a[0], b[1] - a[1])
+                t = min(0.3, n / 2)
+                q.insert(-1, (b[0] - (b[0] - a[0]) / n * t, b[1] - (b[1] - a[1]) / n * t))
+            o = shifted(q, s * PAIR_OFF)
+            wide = shifted(q, s * VIA_PAIR)
+            if first:
+                o[0] = tuple(ends[0][k])
+            else:
+                o[0] = wide[0]
+            if last and ends[1] == 'stub':
+                o.pop()
+            elif last:
+                o[-1] = tuple(ends[1][k])
+            else:
+                o[-1] = wide[-1]
+                vias.append((nets[k], round(o[-1][0], 4), round(o[-1][1], 4)))
+            tracks.append((nets[k], layer, [(round(x, 4), round(y, 4)) for x, y in o]))
+    return tracks, vias
+
+
+def answer(work):
+    """All copper so far: the fixed part of `build` and the router's answer. (vias, tracks, open nets)"""
+    fixed = json.load(open(os.path.join(work, 'fixed.json')))
+    vias = [tuple(v) for v in fixed['vias']]
+    tracks = [(n, k, [tuple(p) for p in pts], w) for n, k, pts, w in fixed['tracks']]
+    left, pr = [], pairs()
+    for ln in open(os.path.join(work, 'route.out')):
+        f = ln.split()
+        if f[0] == 'open':
+            left.append(f[1])
+        elif f[0] == 'track':
+            pts = [snap(float(f[3]), float(f[4])), snap(float(f[5]), float(f[6]))]
+            wide = f[1] in WIDES or f[1] in PLANES
+            tracks.append((f[1], int(f[2]), pts, WIDE if wide else TRACK))
+        elif f[0] == 'via':
+            vias.append((f[1],) + snap(float(f[2]), float(f[3])))
+        elif f[0] == 'pair':
+            v = [float(q) for q in f[2:]]
+            path = [(v[i], v[i + 1], int(v[i + 2])) for i in range(0, len(v), 3)]
+            t, w = pair_copper(f[1], pr[f[1]], path, fixed['ends'][f[1]])
+            tracks += [q + (PAIR_W,) for q in t]
+            vias += w
+    seen, once = set(), []
+    for n, x, y in vias:
+        if (n, round(x, 2), round(y, 2)) not in seen:
+            seen.add((n, round(x, 2), round(y, 2)))
+            once.append((n, x, y))
+    return once, tracks, left
+
+
+POWER_LAYERS = 2
+
+
+def power(work):
+    """The router's second task: join the vias of each supply on the two middle layers, before the planes are cut."""
+    vias, _, _ = answer(work)
+    lines = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers 2 1 1', 'zone %g %g %g %g' % ZONE]
+    nets = sorted({n for n, x, y in vias if n in PLANES and n != 'GND'})
+    for n in nets:
+        lines.append('net %s 1 0' % n)
+        for g, (_, x, y) in enumerate(q for q in vias if q[0] == n):
+            lines.append('term %s %d 3 %.3f %.3f %.3f %.3f' % (n, g, grid(x), grid(y), grid(x), grid(y)))
+    for n, x, y in vias:
+        lines.append('circ %s 3 %g %.4f %.4f %.4f' % (n if n in nets else '-', CLR, x, y, 0.185))
+    for ref, (x, y, _, _) in Y.PLACE.items():
+        if ref[0] == 'H':
+            lines.append('circ - 3 0.3 %g %g 1.1' % (x, y))
+    poly = Y.outline_poly()
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2))
+        for k in range(n + 1):
+            lines.append('circ - 3 0.4 %.3f %.3f 0' % (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
+    with open(os.path.join(work, 'power.in'), 'w') as f:
+        f.write('\n'.join(lines) + '\n')
+    print('%d supplies for the middle layers' % len(nets))
+
+
+def finish(work):
+    bd = load()
+    vias, tracks, left = answer(work)
+    for n, x, y in vias:
+        bd.via(n, x, y, Y.VIA, Y.DRILL)
+    for n, k, pts, w in tracks:
+        bd.track(n, [p for i, p in enumerate(pts) if not i or p != pts[i - 1]], w, SIG[k])
+    if os.path.exists(os.path.join(work, 'power.out')):
+        import planes
+        planes.pour(bd, work, vias, tracks)
+    L.name_uuids(bd.b)
+    pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
+    pcbnew.SaveBoard(L.PCB, bd.b)
+    print('%d vias, %d lines of track; the router left open: %s' % (len(vias), len(tracks), ' '.join(left) or 'nothing'))

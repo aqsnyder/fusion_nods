@@ -47,9 +47,9 @@ for _i, _n in enumerate(_names):
 # ---------------------------------------------------------------- places: ref -> x, y, rotation, side
 PLACE = {
     'U1': P.FPGA + (270, 'F'), 'U2': P.DRAM + (180, 'F'),
-    'U3': (13.2, -8.6, 180, 'B'), 'U4': (-26.5, 2.6, 0, 'F'), 'U5': (-34.0, -6.3, 0, 'F'),
+    'U3': (19.6, 3.95, 180, 'B'), 'U4': (-26.5, 2.6, 0, 'F'), 'U5': (-34.0, -6.3, 0, 'F'),
     'J1': (34.0, 0.6, 0, 'F'), 'J2': (27.4, -9.33, 0, 'B'), 'J3': (-35.6, 3.8, 270, 'F'),
-    'J4': P.POD_L + (0, 'B'), 'J5': P.POD_R + (0, 'B'),
+    'J4': P.POD_L + (180, 'B'), 'J5': P.POD_R + (180, 'B'),
     'J6': P.CAM_L + (90, 'B'), 'J7': P.CAM_R + (90, 'B'), 'J8': P.CORE + (90, 'B'),
     'H1': (-27.0, -7.8, 0, 'F'), 'H2': (-19.4, 9.6, 0, 'F'), 'H3': (-19.4, -9.6, 0, 'F'), 'H4': (19.4, 9.6, 0, 'F'),
     'H5': (19.4, -9.6, 0, 'F'), 'H6': (42.8, -1.4, 0, 'F'),
@@ -66,7 +66,7 @@ def cells():
     """The order in which the converters' parts look for a place, and where each wants to be: the input capacitor over
     the VIN and GND pads, the output capacitors beside VOUT, the setting parts at their pins."""
     out = []
-    for k, rail in enumerate(design.RAILS):
+    for k, rail in sorted(enumerate(design.RAILS), key=lambda q: q[1][0] != 'U8'):     # U8 has the least room
         n = 20 + 10 * k
         low = rail[1] in ('+0V95', '+0V85', '+1V8', '+1V1')
         u = rail[0]
@@ -444,6 +444,15 @@ def place_all():
         snug.boxes['B'].append((at[0] - 9.5, at[1] - 3.1, at[0] + 9.5, at[1] + 3.1))
     for at in (P.CAM_L, P.CAM_R, P.CORE):                      # the flex bends behind its connector
         snug.boxes['B'].append((at[0] - 6.5, at[1] + 2.0, at[0] + 6.5, 12.0))
+    # the fast pairs leave their connectors to the front and need room to change layer
+    for at, lo, hi in ((P.CAM_L, 24, 39), (P.CAM_R, 24, 39), (P.CORE, 7, 38)):
+        d = 2.2 if at != P.CORE else 0.9
+        snug.boxes['B'].append((P.fh26_pin(at, hi)[0] - 0.3, at[1] - 1.8 - d, P.fh26_pin(at, lo)[0] + 0.3, at[1] - 1.8))
+    for at in (P.POD_L, P.POD_R):
+        snug.boxes['B'].append((P.pod_pin(at, 30)[0] - 0.3, at[1] - 1.9 - 2.0, P.pod_pin(at, 10)[0] + 0.3, at[1] - 1.9))
+    for key, far in (('U3.9', 'F'), ('U4.49', 'B')):            # no way through a big ground pad for the vias of a part behind it
+        b = bd.pad_box(key)
+        snug.boxes[far].append((b[0] + 0.2, b[1] + 0.2, b[2] - 0.2, b[3] - 0.2))
     # under the two BGAs only the parts that sit on a ball pair
     snug.boxes['B'] += [(-8.25, -10.85, 9.05, 6.45), (-18.95, -7.1, -9.65, 7.05)]
     todo = order(left)
@@ -467,7 +476,7 @@ PLACED = os.path.join(HERE, 'placed.json')
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ('place', 'build', 'finish'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('place', 'build', 'power', 'finish'):
         raise SystemExit(__doc__)
     if sys.argv[1] == 'place':
         bd, comps = place_all()
