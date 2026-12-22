@@ -1,0 +1,25 @@
+{
+ "made": {
+  "apart": {
+   "title": "Taking the goggle apart",
+   "seconds": 38,
+   "from": "26b518c25a627dbf"
+  },
+  "cut": {
+   "title": "The goggle cut open",
+   "seconds": 38,
+   "from": "26b518c25a627dbf"
+  },
+  "build": {
+   "title": "Building the goggle, step by step",
+   "seconds": 151,
+   "from": "26b518c25a627dbf"
+  },
+  "signals": {
+   "title": "The electronics at work",
+   "seconds": 84,
+   "from": "26b518c25a627dbf"
+  }
+ },
+ "about": "What these were drawn from (mechanical/views/draw.mjs)"
+}
