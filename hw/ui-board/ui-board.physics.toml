@@ -56,6 +56,8 @@ mesh = 0.25
 # In still air alone the board has nowhere to put 1.1 W: the first case is there to show it, without a limit. The
 # housing wall is 2.4 mm behind the inner side. A 3 W/m.K soft pad across that gap is 1250 W/m2K; the case takes half
 # of it, for the air left round the parts, against a wall at 45 C. The four screws are not modelled and help further.
+# The model's pad (FN-115) covers only 18 x 13.4 mm, over the drivers and inductors. This tool has one figure per face,
+# so that area was solved once with a patched copy (2026-12-22): 730 W/m2K under the pad and 8 elsewhere gives 70 C.
 [[heat]]
 name = "Both channels without a pause, still air at 40 C, no pad"
 watts = { "U1" = 0.36, "U2" = 0.19, "L1" = 0.17, "L2" = 0.17, "R25" = 0.10, "R35" = 0.10 }

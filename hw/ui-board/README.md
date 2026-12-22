@@ -47,7 +47,7 @@ Supply and ground are symmetrical, so a cable fitted the wrong way round does no
 |---|---|---|---|---|---|---|
 | Net | Flood anode | Flood cathode | GND | `LED_TEMP` | Spot cathode | Spot anode |
 
-Pin 6 is nearest the front edge. The wires leave downwards. KiCad's library stops at 5 ways, so the 6-way footprint
+Pin 6 is nearest the front edge. The cable's plug is Molex 78172-0006. The wires leave downwards. KiCad's library stops at 5 ways, so the 6-way footprint
 is its 5-way made one pitch wider: check it against Molex's drawing before an order.
 
 ## Before it is used
@@ -58,8 +58,10 @@ is its 5-way made one pitch wider: check it against Molex's drawing before an or
   steady over the whole frame, or the picture shows bands.
 - **Never plug an LED in live.** With no LED the output sits at the battery voltage.
 - **Heat.** With both channels on without a pause the board gives off *about 1.1 W*, most of it in U1. In still air
-  that is far too hot (*over 150 K rise*). With a 2.4 mm soft pad between the inner side and the housing wall the
-  hottest copper is *about 71 °C* against a 45 °C housing. **Fit the pad, or keep the light well below full time.**
+  that is far too hot (*over 150 K rise*). The housing model has a
+  2.4 mm soft pad (3.5 W/m.K, part FN-115) over the drivers and inductors, 18 x 13.4 mm. With it the hottest copper
+  is *about 70 °C* against a 45 °C housing, and *about 77 °C* if the pad works half as well as assumed.
+  **Fit the pad, or keep the light well below full time.**
 - **Eye safety.** The current limit is not an exposure limit. The IEC 62471 check needs the final LED and lens.
 
 ## Possible sources
