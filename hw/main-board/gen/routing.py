@@ -107,6 +107,8 @@ def load():
         bd.b.Add(fp)
         bd.fps[ref] = fp
         L.place(fp, *(at or Y.PLACE[ref]))
+        if ref.startswith('TP'):
+            fp.SetExcludedFromPosFiles(False)                     # the fab's position file wants every pad in the schematic
         if ref in BODIES:
             m = pcbnew.FP_3DMODEL()                               # a loop over Models() gives copies
             m.m_Offset, m.m_Rotation, m.m_Scale = (getattr(fp.Models()[0], q) for q in ('m_Offset', 'm_Rotation', 'm_Scale'))

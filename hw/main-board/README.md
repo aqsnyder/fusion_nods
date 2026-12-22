@@ -86,8 +86,8 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
 - **Check the pod cable's wires**: +5.3 V has two contacts of 0.3 A, which needs AWG 38 or thicker (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
-- **Heat**: at full load on the bench the board needs a small fan. In the goggle U7 comes within 3 K of the 105 °C limit, in a simulation
-  that is good to about 30 % (Q-60).
+- **Heat**: at full load on the bench the board needs a small fan. In the goggle the FPGA, U7 and U9 need soft pads to the housing:
+  0.7 mm on U1, 0.5 mm on U7 and U9. Without the last two U7 would reach *114 °C* (Q-60).
 - **The memory bus has not been simulated**, only its lengths checked (Q-58).
 - Compare U2's footprint with the package drawing in ISSI's data sheet of the B version, and check the way round of every cable.
 

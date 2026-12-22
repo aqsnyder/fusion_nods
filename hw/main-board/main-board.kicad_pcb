@@ -31144,7 +31144,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/fc9d0120-0449-50f2-aa03-1decb3b4dc5b")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -31226,7 +31226,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/6706b8d1-1fa8-55ae-b198-0ae010d707d2")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -33426,7 +33426,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/bae050e0-d986-5698-8347-73139a33c754")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -37242,7 +37242,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/d802823f-6749-5687-ae1f-68a81a11e732")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -37324,7 +37324,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/9298857b-6ccc-5717-90eb-062759c34277")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -37406,7 +37406,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/bb535997-9105-5c91-bb88-982ab782b645")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -37488,7 +37488,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/16e8b5be-b58e-5a04-8f61-cb758c5e78af")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -38272,7 +38272,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/4bc03443-1988-5c51-b2c8-cb05d8565a58")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -40242,7 +40242,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/cf92f698-d6dc-5458-9c32-c16e053abbd8")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -42318,7 +42318,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/7350d67d-84dc-58c1-9c55-dd87d1c7da29")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -43559,7 +43559,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/1b0f6dd5-ebf5-5176-8bf5-589f8d637f6d")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -43989,7 +43989,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/d127f90a-bc93-53c2-a3af-abe506cbb397")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -47553,7 +47553,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/18fc7cf8-b87d-5550-b532-d231b5d9fc9c")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -47809,7 +47809,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/4290e22a-9cd5-5e44-b5ba-2b30c91f40fb")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -49499,7 +49499,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/45638901-a1db-5b1c-a04a-5af9e9be12aa")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -50289,7 +50289,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/c44009d8-7a73-5d1c-b05f-5314ee0e59dc")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -51290,7 +51290,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/9140a6fb-3473-5a33-875d-4ad3d1dfc4a3")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -52490,7 +52490,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/86181f4d-7263-51d2-946d-e255c08bf916")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -54448,7 +54448,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/117d01c9-30ab-5887-8ff8-fa1dd2fe5c4f")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -57844,7 +57844,7 @@
 		(path "/ab3e0984-c928-5e2f-9c97-51b1d4a6a340/c178d442-6b51-5088-b594-8d2c77fbe827")
 		(sheetname "/Test pads and mounting/")
 		(sheetfile "testpads.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)

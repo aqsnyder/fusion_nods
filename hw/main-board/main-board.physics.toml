@@ -222,10 +222,21 @@ max_C = 105
 
 # In the goggle the FPGA's top lies on a 0.7 mm pad against the housing. Its case takes three quarters of its heat that
 # way (guess); the rest goes through the balls into the board. The board's faces look at the housing's walls across 2 to 3 mm
-# of air: 0.027 W/(m K) over 2.6 mm is 10 W/(m2 K), and radiation adds about 5. ambient_C is the wall.
+# of air: 0.027 W/(m K) over 2.6 mm is 10 W/(m2 K), and radiation adds about 5. ambient_C is the wall, 57 C in air of 30 C
+# with the lights off (docs/mechanical.md). This case leaves out the pads on U7 and U9, which the tool can't describe: it
+# is why they are needed (Q-60), so it has no limit.
 [[heat]]
-name = "In the goggle, pad on the FPGA, walls at 45 C"
+name = "In the goggle, pad on the FPGA only, walls at 57 C"
 watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
-ambient_C = 45
+ambient_C = 57
+h_W_m2K = 15
+
+# The same with 0.5 mm of soft pad (3 W/(m K)) on U7 and U9: 20 K/W for the pad and 25 K/W (guess) inside each module. By
+# hand from the case above and one with half the watts in U7, the two then pass 0.73 W to the housing, more than their own
+# 0.48 W. Here they only give nothing to the board, which is on the warm side.
+[[heat]]
+name = "In the goggle, pads on the FPGA, U7 and U9, walls at 57 C"
+watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U8" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+ambient_C = 57
 h_W_m2K = 15
 max_C = 105
