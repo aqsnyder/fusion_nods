@@ -1,0 +1,107 @@
+{
+  "board": "A",
+  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.1 layout",
+    "version_id": "e51699586bfd95eba478f5dd",
+    "tab": "Head unit layout"
+  },
+  "units": "mm",
+  "axes": "board centre; +x = wearer's left, +y = forward, seen from above",
+  "outline": {
+    "width": 64.0,
+    "height": 42.0,
+    "thickness": 1.6
+  },
+  "mounting_holes": [
+    {
+      "x": -29.0,
+      "y": -18.0,
+      "drill": 2.2
+    },
+    {
+      "x": -29.0,
+      "y": 18.0,
+      "drill": 2.2
+    },
+    {
+      "x": 29.0,
+      "y": -18.0,
+      "drill": 2.2
+    },
+    {
+      "x": 29.0,
+      "y": 18.0,
+      "drill": 2.2
+    }
+  ],
+  "height_limits": {
+    "top": [
+      {
+        "where": "under the heat spreader, 40 x 38 mm",
+        "max_mm": 3.25
+      },
+      {
+        "where": "elsewhere",
+        "max_mm": 5.4
+      }
+    ],
+    "bottom": [
+      {
+        "where": "whole board",
+        "max_mm": 2.3
+      }
+    ]
+  },
+  "connectors": [
+    {
+      "to": "Eye pod flex, left",
+      "side": "bottom",
+      "at": [
+        25.0,
+        -8.6
+      ],
+      "note": "about 60 ways; leave slack for the 7 mm the pod moves (29 to 36 mm from the centreline)"
+    },
+    {
+      "to": "Eye pod flex, right",
+      "side": "bottom",
+      "at": [
+        -25.0,
+        -8.6
+      ],
+      "note": "as left"
+    },
+    {
+      "to": "Thermal board flex",
+      "side": "bottom",
+      "at": [
+        0,
+        4.3
+      ],
+      "note": "16-bit video, clock, sync, UART, supply"
+    },
+    {
+      "to": "Battery cable",
+      "side": "top",
+      "at": [
+        -26,
+        -17.0
+      ],
+      "note": "rear edge"
+    },
+    {
+      "to": "Board F",
+      "side": "top",
+      "at": [
+        0,
+        18.0
+      ],
+      "note": "front edge"
+    }
+  ],
+  "notes": [
+    "FPGA centred on x = 0; its heat goes up through a pad and spreader to the bridge lid under the mount shoe."
+  ]
+}

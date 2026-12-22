@@ -18,14 +18,17 @@ on the prototype (Q-18).
 | Thermal core | 0.5-1.0 W | 1.0 W |
 | IMX585 | 0.5 W | 1.0 W |
 | FPGA and LPDDR4 | 1.5-2.0 W | 1.8-2.3 W |
-| OLED at night brightness | 0.3 W | 0.6 W |
+| OLED at night brightness | 0.4 W | 0.8 W |
 | MCU, IMU, clocks | 0.15 W | 0.15 W |
 | Converter losses at 85-88% | 0.5-0.6 W | 0.7-0.8 W |
-| **Total** | **3.5-4.6 W** | **5.2-6.0 W** |
+| **Total** | **3.6-4.7 W** | **5.4-6.2 W** |
 | IR illuminator, when on | +1 to 3 W | +1 to 3 W |
 
 If the SiOnyx XRB-1350S replaces the IMX585 (D-21), add about 0.6 W per eye: 1.1 W per core against about 0.5 W.
-The binocular total becomes *6.4-7.2 W*, about 5.0-5.6 h on two 21700 cells.
+The binocular total becomes *6.6-7.4 W*, about 4.9-5.5 h on two 21700 cells.
+
+The panel figure is from the ECX335SN-6 datasheet, read 2026-12-22: 400 mW with an all-white picture at 120 cd/m2,
+the lowest brightness it lists. The earlier 0.3 W was an estimate. A dark picture takes less.
 
 | Measured | Prototype | Binocular | Date |
 |---|---|---|---|
@@ -43,6 +46,9 @@ The binocular total becomes *6.4-7.2 W*, about 5.0-5.6 h on two 21700 cells.
 Two or four cells is open (Q-23). Board E carries protection, a fuel gauge, USB-C charging and the output
 connector.
 
+In the [v0.1 layout](mechanical.md) the two-cell pack is 76 x 66 x 27 mm and *192 g* with case and board E, without its
+cable. The cells lie across the helmet, one above the other, with board E below them.
+
 ## Rails
 
 | Rail | Loads | Notes |
@@ -51,7 +57,7 @@ connector.
 | FPGA core and I/O rails, LPDDR4 rails | Ti180, memory | On board A. The core rail's hot loop is one of the two that matter most |
 | 3.3 V clean | Thermal core | On board C |
 | 1.8 V | Thermal core logic levels | On board C |
-| 1.8 V, 3.3 V, 10 V | ECX335S | On board D, sequenced in hardware (PWR-3). The 10 V boost is the other hot loop that matters most |
+| 1.8 V, 10 V | ECX335S | On board D, sequenced in hardware (PWR-3). The 10 V boost is the other hot loop that matters most |
 | Sensor rails per the Sony datasheet | IMX585 | On the module, later on board B from LDOs |
 
 The rail list is filled in with voltages, currents and converter part numbers as each board's schematic is

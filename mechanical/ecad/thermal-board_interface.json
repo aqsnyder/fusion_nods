@@ -1,0 +1,56 @@
+{
+  "board": "C, final form",
+  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.1 layout",
+    "version_id": "e51699586bfd95eba478f5dd",
+    "tab": "Head unit layout"
+  },
+  "units": "mm",
+  "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
+  "outline": {
+    "width": 21.0,
+    "height": 34.0,
+    "thickness": 1.0
+  },
+  "mounting_holes": [],
+  "height_limits": {
+    "top": [
+      {
+        "where": "towards the Boson+",
+        "max_mm": 1.8
+      }
+    ],
+    "bottom": [
+      {
+        "where": "whole board",
+        "max_mm": 2.0
+      }
+    ]
+  },
+  "connectors": [
+    {
+      "to": "Boson+",
+      "side": "top",
+      "at": [
+        0,
+        -6.5
+      ],
+      "note": "Hirose DF40HC(4.0)-80DS-0.4V(51); offset from the core's axis per the FLIR drawing"
+    },
+    {
+      "to": "Flex to board A",
+      "side": "bottom",
+      "at": [
+        0,
+        13
+      ],
+      "note": "leaves upwards into the bridge"
+    }
+  ],
+  "notes": [
+    "Replaces the 51.5 x 46 mm prototype adapter in hw/thermal-adapter, which is for the bench only.",
+    "Origin is 6.5 mm above the thermal axis. The lower half of the core's rear face stays clear for its heat plate."
+  ]
+}

@@ -87,7 +87,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| PWR-1 | Must | | At least 4 h of runtime without the illuminator; design figure *about 6 h* on two 21700 cells at *5.2-6.0 W*. |
+| PWR-1 | Must | | At least 4 h of runtime without the illuminator; design figure *about 6 h* on two 21700 cells at *5.4-6.2 W*. |
 | PWR-2 | Must | | 2S Li-ion pack (6.0-8.4 V) at the rear of the helmet, with protection, fuel gauge and USB-C charging. |
 | PWR-3 | Must | yes | Rail sequencing for the ECX335S and the Boson follows their datasheets and is enforced in hardware, not only firmware. |
 | PWR-4 | Must | | Every switching converter's hot loop is checked with kicad-loop-inductance. |

@@ -15,7 +15,7 @@ sections 3 and 6.3 of the [study](01-architecture-study.md). Requirements: THM-1
 | Core | Teledyne FLIR Boson+ 640, 640x512, 12 um, 60 Hz | Used FLIR Boson 320, 60 Hz |
 | Lens | 9.2 mm compact, catalogue 50 degrees (45.3 degrees horizontal paraxial) | Whatever the used core carries, commonly 13.8 or 18 mm (16 or 12 degrees of the field) |
 | Price | $5,580 checked for the professional-grade 14 mm variant; the 50 degree price is on the open quote (Q-1) | $340-380 on eBay |
-| Mass, power | 7.5 g without lens, about 70 g with; about 1.0 W | 30-45 g with lens; 0.5-1.0 W |
+| Mass, power | 7.5 g without lens, 36 g with (datasheet rev 114); 21 x 21 x 40 mm; about 1.0 W | 30-45 g with lens; 0.5-1.0 W |
 | Pipeline delay | About 6 ms | 24-25 ms |
 
 The 40 degree display window uses the centre 558 of the Boson+'s 640 columns, upscaled 2.58x to 1440 pixels.

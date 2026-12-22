@@ -2,14 +2,18 @@
 
 **Source of truth: the Onshape model**
 ([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/1422b3c69d62edbcfb09f954)).
-The document is empty so far. This folder holds what is exported from it, with the Onshape version id each
-export came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
+It holds a first space layout (v0.1, 2026-12-22); how it is organised and the version log are in
+[ONSHAPE.md](ONSHAPE.md). This folder holds what is exported from it, with the Onshape version id each export
+came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
 
-## Planned layout
+## Folders
+
+`stl/`, `optics/` and `rig/` are planned; the rest exist.
 
 ```text
 mechanical/
   ONSHAPE.md      how the model is organised: part studios, assemblies, variables, version log
+  onshape/        the script and FeatureScript that build the space layout, the drawing and the board files
   ecad/           board outlines (DXF) and interface files (JSON) for KiCad, one set per board
   stl/            printable parts, exported from a named Onshape version
   optics/         eyepiece and lens prescriptions, ray-trace files

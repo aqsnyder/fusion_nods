@@ -41,7 +41,7 @@ battery rides on the back of the helmet as a counterweight.
 | Thermal 640x512 at 60 Hz | Boson+ 640, 50 degree lens | Chosen, not ordered |
 | Low light | IMX585 mono, clean to about quarter moon, grainy in clear starlight | Estimate, to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 7-8 ms thermal | Estimate, to be measured |
-| Head-unit mass | 570-700 g | Estimate |
+| Head-unit mass | 580-610 g | Estimate, [layout v0.1](mechanical.md) |
 | Battery life 4 h or more | About 6 h on two 21700 cells | Estimate |
 | Parts cost | $10.5-13k programme | Estimate from checked prices |
 

@@ -1,0 +1,83 @@
+{
+  "board": "D",
+  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.1 layout",
+    "version_id": "e51699586bfd95eba478f5dd",
+    "tab": "Head unit layout"
+  },
+  "units": "mm",
+  "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
+  "outline": {
+    "width": 27.0,
+    "height": 27.0,
+    "thickness": 0.8
+  },
+  "mounting_holes": [
+    {
+      "x": -11.5,
+      "y": -11.5,
+      "drill": 1.8
+    },
+    {
+      "x": -11.5,
+      "y": 11.5,
+      "drill": 1.8
+    },
+    {
+      "x": 11.5,
+      "y": -11.5,
+      "drill": 1.8
+    },
+    {
+      "x": 11.5,
+      "y": 11.5,
+      "drill": 1.8
+    }
+  ],
+  "height_limits": {
+    "top": [
+      {
+        "where": "y below +6.5 mm, under the sensor board",
+        "max_mm": 1.8
+      },
+      {
+        "where": "y above +7.5 mm, flex connector",
+        "max_mm": 1.4
+      }
+    ],
+    "bottom": [
+      {
+        "where": "whole board, towards the eye",
+        "max_mm": 1.4
+      }
+    ]
+  },
+  "connectors": [
+    {
+      "to": "To board B",
+      "side": "top",
+      "at": "free",
+      "note": "Hirose DF40HC(4.0)-60DS-0.4V(51); 4.0 mm stack"
+    },
+    {
+      "to": "Panel ECX335SN",
+      "side": "bottom",
+      "at": "free",
+      "note": "81 ways, 0.2 mm pitch; the panel's tail leaves its top edge, folds down behind it and reaches about 18 mm"
+    },
+    {
+      "to": "Flex to board A",
+      "side": "top",
+      "at": [
+        0,
+        10.5
+      ],
+      "note": "about 60 ways, 14 mm wide, leaves upwards"
+    }
+  ],
+  "notes": [
+    "Panel active area centred on the board centre; the panel body is centred 0.65 mm higher."
+  ]
+}

@@ -8,7 +8,8 @@ nav_order: 2
 Revision D, 2026-12-15. Status: configuration chosen, nothing built or measured yet. Revision D adds SiOnyx's
 answers to the quote request and a head-to-head comparison of the XRB-1350S core with the IMX585 (4.4); it
 does not change the chosen configuration. Corrected 2026-12-22: lens masses in 4.4 replaced with catalogue figures,
-and the starlight SNR range widened.
+the starlight SNR range widened, and the Boson+ mass, the display's link and power, and the head-unit mass
+replaced from datasheets and the first layout (5.1, 10.1, 10.2).
 
 **Decision (Aaron, 2026-12-14): build the most capable system. The final unit is binocular with a new Teledyne
 FLIR Boson+ 640. A monocular prototype with cheaper hardware comes first where it teaches something.** The
@@ -30,8 +31,8 @@ for the Boson+ core and a binocular unit:
 | Best starlight CMOS | Feasible, with honest limits | Sony IMX585 mono is the best sensor an individual can buy off the shelf. It works to roughly quarter-moon without help. It is not a Gen 3 tube; under overcast starlight it needs the IR illuminator or the thermal channel. |
 | Micro-OLED with eyepiece | Feasible | Sony ECX335S 0.71" 1920x1080, $238-399 [V]. The eyepiece is the largest optical risk. |
 | Under 20 ms glass to glass | Feasible: under 5 ms low light, about 7-8 ms thermal | Requires an FPGA streaming pipeline with no frame buffer in the low-light path, and the Boson+ slaved to display sync. A Jetson/RK3588/Pi-class SoC cannot do it. |
-| Helmet weight | Feasible: about 570-700 g binocular head unit | The monocular prototype is about 340-480 g. Battery goes on the back of the helmet as a counterweight. |
-| 4+ h battery | Easy | About 5.2-6.0 W binocular. Two 21700 cells give about 6 h; four give 12 h. |
+| Helmet weight | Feasible: about 580-610 g binocular head unit | The monocular prototype is about 340-480 g. Battery goes on the back of the helmet as a counterweight. |
+| 4+ h battery | Easy | About 5.4-6.2 W binocular. Two 21700 cells give about 6 h; four give 12 h. |
 | $3-6k parts | Not met by choice: about $10.5-13k for the whole programme | The Boson+ alone is $5,580. The monocular prototype stage costs about $3.1-4.8k of that and nearly all of it carries into the final unit. |
 | US-individual legal | Yes | All parts can be bought and owned. The 60 Hz thermal core (any brand) and the finished goggle cannot leave the US without a BIS licence. |
 
@@ -280,8 +281,8 @@ open register map.
 
 For a matched pair the XQE adds about 130-150 g of lens over the f/1.4 IMX585 plan (290 g against 150 g) and
 saves about 110-310 g against the f/0.95 plan, which is the IMX585's only route to comparable light. The first
-issue of this section said 40-80 g, from estimates. With the catalogue figures the head unit goes from about
-570-700 g to about 700-840 g, over the 700 g target in MEC-1, unless a lighter 16 mm 1" lens is found. The
+issue of this section said 40-80 g, from estimates. In the first layout the head unit goes from about
+580-610 g to about 730-770 g, over the 700 g target in MEC-1, unless a lighter 16 mm 1" lens is found. The
 43 mm barrels leave 21 mm between the lenses at 64 mm IPD and 15 mm at 58 mm, so the thermal lens cannot sit
 between them (8.1, Q-19): with the XQE the thermal axis goes above the low-light axes.
 
@@ -326,8 +327,8 @@ the path), and whether the exposure and readout phase are fixed relative to the 
 #### Power
 
 1.1 W [V] against about 0.5 W [E] for the IMX585 module: +0.6 W per eye. The core carries its own FPGA, which
-draws power even with its pipeline bypassed. The binocular total moves from 5.2-6.0 W to about 6.4-7.2 W, and
-runtime on two 21700 cells (36 Wh) from about 6 h to about 5.0-5.6 h, still inside PWR-1. With the illuminator
+draws power even with its pipeline bypassed. The binocular total moves from 5.4-6.2 W to about 6.6-7.4 W, and
+runtime on two 21700 cells (36 Wh) from about 6 h to about 4.9-5.5 h, still inside PWR-1. With the illuminator
 on, about 4 h; the four-cell pack (Q-23) becomes the safer choice. The extra heat is in the eye pods, next to the
 sensors, so give each core a path to the housing; dark current doubles every 6-8 C [E].
 
@@ -414,14 +415,14 @@ Sequence, each step Aaron's to approve:
 
 | Panel | Size, format | Luminance | Interface | Price | Notes |
 |---|---|---|---|---|---|
-| Sony ECX335S (ECX335SN-6) | 0.71", 1920x1080 RGB, 60 Hz | 3000 cd/m2 peak [V] | LVDS, 4 data pairs + clock [V] | $238 Tindie, $399 DisplayModule [V] | Recommended. 1.3 g. Rails 1.8 V, 3.3 V and 10 V [V]. HDMI driver boards exist for bring-up. |
+| Sony ECX335S (ECX335SN-6) | 0.71", 1920x1080 RGB, 60 Hz | 3000 cd/m2 peak [V] | LVDS, dual port, 8 data + 2 clock pairs [V, datasheet 8.3] | $238 Tindie, $399 DisplayModule [V] | Recommended. 1.3 g. Rails 1.8 V and 10 V [V]. HDMI driver boards exist for bring-up. |
 | Sony ECX339A | 0.5", 1600x1200, up to 120 Hz | 1000 cd/m2 class [E] | LVDS | $150-300 [E] | 4:3 native and 120 Hz capable. A good alternative if stock exists; it needs a 12 mm eyepiece, which makes eye relief harder. |
 | Sony ECX337 / ECX336 | 0.39" 1024x768, 0.23" 640x400 | | | $60-150 [E] | Too small a field stop for 40 degrees with glasses-friendly eye relief. |
 | BOE/SeeYA 1.03" 2560x2560 | 1.03" | | MIPI DSI | $300-500 [E] | Needs DSC or dual-link, larger and heavier optics. Not for v1. |
 
-At 1080p60 the LVDS link runs 148.5 MHz pixel clock, 1.04 Gbit/s per pair, which is inside the FPGA's LVDS
-rating but not by much. Confirm the panel's link format (single or dual) and power sequencing against the Sony
-datasheet before schematic.
+At 1080p60 the pixel clock is 148.5 MHz. The link is dual port, so each pair carries 520 Mbit/s, well inside the
+FPGA's LVDS rating, at the cost of twice the pairs: 10 per eye. The two clocks must arrive within 500 ps of each
+other [V]. The power sequence is in section 9 of the datasheet.
 
 For night use the panel will run at a few cd/m2, not 3000. Red or green/white-phosphor false colour, brightness
 and thermal overlay colour are all just LUTs in the FPGA.
@@ -528,6 +529,11 @@ force it. At 64 mm IPD the gap between two 33 mm lens barrels is about 31 mm, wh
 lens [E, check barrel diameter]; at 58 mm it will not, so plan for the thermal axis 20-30 mm above the
 low-light axes. Baseline from thermal to each eye's lens is then about 38-44 mm.
 
+*Superseded 2026-12-22 by layout v0.1 ([Mechanical](mechanical.md), D-24):* the Boson+ lens is 20 mm across and the
+core 21 mm [V], so a 23 mm housing fits between two 34 mm barrels at every setting, with 0.5 mm to spare each side at
+58 mm. The baseline is half the eye spacing, 29-36 mm, and horizontal. The raised position is only needed with the
+SiOnyx core's 43 mm lenses.
+
 In the monocular prototype the thermal lens sits directly above or beside the single low-light lens, 28-32 mm
 away.
 
@@ -622,28 +628,28 @@ but is not worth the money given the Boson+ is already committed.
 | Thermal core | 0.5-1.0 W | 1.0 W | [V] |
 | IMX585 | 0.5 W | 1.0 W | [E] |
 | FPGA and LPDDR4 | 1.5-2.0 W | 1.8-2.3 W | [E], estimate with the Efinity power tool once the design exists |
-| OLED at night brightness | 0.3 W | 0.6 W | [E] |
+| OLED at night brightness | 0.4 W | 0.8 W | [V, all white at 120 cd/m2] |
 | MCU, IMU, clocks | 0.15 W | 0.15 W | |
 | Converter losses at 85-88% | 0.5-0.6 W | 0.7-0.8 W | |
-| Total | 3.5-4.6 W | 5.2-6.0 W | |
+| Total | 3.6-4.7 W | 5.4-6.2 W | |
 | IR illuminator, when on | +1 to 3 W | +1 to 3 W | |
 
 Battery: 2S Li-ion in a rear pack. Two 21700 cells (about 36 Wh, 140 g) run the binocular unit for about 6 h,
 or about 4 h with the illuminator on continuously. A 2S2P pack of four (72 Wh, 280 g) doubles that and is a
-better counterweight for a 600-700 g head unit.
+better counterweight for a head unit of about 600 g.
 
 ### 10.2 Mass budget (head unit)
 
 | Item | Monocular prototype | Final binocular |
 |---|---|---|
-| Thermal core with lens | 30-45 g (Boson 320) | about 70 g [E; GroupGets lists 71 g for a Boson 640 with the older 8.7 mm lens] |
+| Thermal core with lens | 30-45 g (Boson 320) | 36 g [V, Boson+ datasheet rev 114, 9.2 mm lens] |
 | IMX585 board | 8-12 g | 16-24 g |
-| Low-light lens 12 mm f/1.4 | 60-110 g | 120-220 g |
+| Low-light lens 12 mm f/1.4 | 60-110 g | 150 g [V, Kowa LM12JCM, 75 g each] |
 | Display and eyepiece | 100-200 g (astronomy eyepiece) | 60-90 g (custom) |
 | Boards | 35-45 g plus the development kit off-head | 50-60 g |
 | Housing | 100-140 g | 160-220 g with bridge |
 | Mount shoe, fasteners, cabling, buttons | 40-50 g | 50-60 g |
-| Total | bench rig; about 340-480 g if packaged | about 570-700 g |
+| Total | bench rig; about 340-480 g if packaged | about 580-610 g: 528 g as drawn in layout v0.1 (2026-12-22) plus 10-15% [E] |
 
 For reference a PVS-14 is about 350 g, a PVS-31 about 450 g, and an ENVG-B about 1.1 kg with battery. The
 low-light lenses are the largest item. Moving to f/0.95 lenses would add roughly 300 g for the pair [E], which

@@ -23,6 +23,17 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 - [ ] kicad-fab-package can produce a release for the fab chosen for board C (Q-10).
 - [ ] Datasheets for the ECX335S, IMX585, Boson and Ti180 read against Q-6, Q-7, Q-8 and Q-11.
 
+### 0B: layout before buying (D-26)
+
+Aaron, 2026-12-22: take the boards and the mechanics further before any parts are bought.
+
+- [x] Space layout of the head unit and battery pack in Onshape, with masses, clearances and board outlines. Layout v0.1, 2026-12-22 ([Mechanical](mechanical.md)).
+- [ ] Helmet mount chosen and the brim measured (Q-20). **Done when** the shoe and the bridge's rear face in the layout are real dimensions.
+- [ ] First eyepiece ray trace (Q-21). **Done when** the eyepiece's length, diameter and mass in the layout come from a prescription.
+- [ ] Board D schematic and placement in its 27 x 27 mm outline. **Done when** ERC is clean, the placement fits the height limits and Q-31 has a way count.
+- [ ] Board A pin plan and package choice (Q-30, Q-8), then a trial placement in 64 x 42 mm.
+- [ ] Eye pod modelled as real parts: lens thread, dowels, focus ring, board posts. **Done when** each board's STEP passes the clash check in it.
+
 ## Phase 1: monocular bench prototype
 
 Exit: a fused image on the panel, low-light latency measured, night signal to noise measured at known

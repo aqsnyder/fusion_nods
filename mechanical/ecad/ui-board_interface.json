@@ -1,0 +1,68 @@
+{
+  "board": "F",
+  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.1 layout",
+    "version_id": "e51699586bfd95eba478f5dd",
+    "tab": "Head unit layout"
+  },
+  "units": "mm",
+  "axes": "board centre; +x = wearer's left, +y = forward, seen from above",
+  "outline": {
+    "width": 50.0,
+    "height": 10.0,
+    "thickness": 1.0
+  },
+  "mounting_holes": [
+    {
+      "x": -23.0,
+      "y": -3.0,
+      "drill": 1.8
+    },
+    {
+      "x": -23.0,
+      "y": 3.0,
+      "drill": 1.8
+    },
+    {
+      "x": 23.0,
+      "y": -3.0,
+      "drill": 1.8
+    },
+    {
+      "x": 23.0,
+      "y": 3.0,
+      "drill": 1.8
+    }
+  ],
+  "height_limits": {
+    "top": [
+      {
+        "where": "buttons, through the lid",
+        "max_mm": 1.5
+      }
+    ],
+    "bottom": [
+      {
+        "where": "whole board",
+        "max_mm": 4.0
+      }
+    ]
+  },
+  "connectors": [
+    {
+      "to": "Board A",
+      "side": "bottom",
+      "at": "free",
+      "note": "flex"
+    },
+    {
+      "to": "Illuminator",
+      "side": "bottom",
+      "at": "free",
+      "note": "two wires"
+    }
+  ],
+  "notes": []
+}

@@ -21,10 +21,10 @@ built, ordered or measured yet. The first board, the thermal adapter (board C), 
 | Display | 2 x Sony ECX335S 0.71" micro-OLED, 1440x1080 window shown 1:1 | 1 x ECX335S (plus a spare) |
 | Eyepiece | Custom, about 17 mm focal length, 2 | Off-the-shelf 18 mm astronomy eyepiece |
 | Processing | 1 x Efinix Titanium Ti180 FPGA with LPDDR4 on a custom main board, plus a small MCU and IMU | Ti180 J484 development kit |
-| Power | Rear 2S Li-ion pack, about 5.2-6.0 W, about 6 h on two 21700 cells | Bench supply or the same pack, 3.5-4.6 W |
+| Power | Rear 2S Li-ion pack, about 5.4-6.2 W, about 6 h on two 21700 cells | Bench supply or the same pack, 3.6-4.7 W |
 | Field of view | 40 x 31 degrees at 1.00x | Same |
 | Latency (design) | Under 5 ms low light, 7-8 ms thermal | Low light the same; thermal 26-27 ms (older core) |
-| Head-unit mass | About 570-700 g | Bench rig |
+| Head-unit mass | About 580-610 g | Bench rig |
 | Parts cost | About $10.5-13k for the whole programme | About $3.1-4.8k of that |
 
 Every number above is a design estimate from the study until the [roadmap](docs/roadmap.md) replaces it with a
@@ -53,7 +53,7 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Board C starting |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | Notes, exports and the board interface files from the Onshape model | Not started |
+| [`mechanical/`](mechanical/) | Notes, exports and the board interface files from the Onshape model | First space layout, v0.1 |
 
 ## Documentation
 

@@ -17,15 +17,16 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 | Field of view | 40 x 31 degrees |
 | Angular resolution | 36 px/degree, 1.7 arcmin per pixel, about 20/33 |
 | Eyepiece focal length | 17.0 mm for exactly 1.00x with a 12 mm objective (16-18 mm acceptable) |
-| Display link | LVDS, 4 data pairs plus clock, 148.5 MHz pixel clock, 1.04 Gbit/s per pair |
-| Display rails | 1.8 V, 3.3 V and 10 V, sequenced |
+| Display link | LVDS, dual port (odd and even pixels): 8 data and 2 clock pairs, 148.5 MHz pixel clock, 520 Mbit/s per pair |
+| Display rails | 1.8 V and 10 V, sequenced (datasheet section 7; the earlier 3.3 V is not a panel rail) |
 
 Magnification is set by the ratio of eyepiece to objective focal length times the ratio of binned sensor pixel
 (5.8 um) to display pixel (8.23 um).
 
 {: .guess }
-Link format (single or dual) and the power sequence must be confirmed against the Sony datasheet before a
-schematic (Q-6). At night the panel runs at a few cd/m2. False colour, brightness and overlay colour are lookup
+The link format is from the ECX335SN-6 datasheet (section 8.3, read 2026-12-22); the rate per pair is worked out
+from it. The two clocks must arrive within 500 ps of each other, so route both ports as one matched group. The
+power sequence is in section 9 of the same datasheet (Q-6). At night the panel runs at a few cd/m2. False colour, brightness and overlay colour are lookup
 tables in the FPGA.
 
 ## Board D
@@ -33,6 +34,10 @@ tables in the FPGA.
 One per eye. Four layers, rigid-flex or rigid with an FFC. Holds the OLED FPC connector, the 10 V boost and the
 sequencing, and the LVDS input. The 10 V boost is one of the two converters whose hot loop matters most. The
 KiCad project will be `hw/display-board/`.
+
+The panel is 21.44 x 15.62 x 1.48 mm. Its 81-way, 0.2 mm pitch tail leaves the top edge, folds down behind the
+panel and reaches about 18 mm, so the connector is on the eye side of board D. The active area sits 0.65 mm below the
+panel's centre: centre the active area, not the panel, on the optical axis.
 
 ## Eyepiece
 
@@ -47,11 +52,16 @@ Requirement summary: field stop at least 15 mm, eye relief at least 20 mm, exit 
 range -4 to +2 (0.29 mm of display travel per dioptre at 17 mm), distortion matched to or corrected against the
 objective.
 
+The [v0.1 layout](mechanical.md) reserves 32 mm from the last eyepiece surface to the display and a 32 mm cell
+diameter: an 8 mm pupil at 22 mm eye relief needs a clear aperture of about 27 mm. Both are estimates until the ray
+trace.
+
 ## Layout and parallax
 
-Each low-light lens sits on the axis of its eye and display. The thermal lens is on the centreline, as low as
-the lens barrels allow (Q-19). The baseline from the thermal lens to each eye's lens is about 38-44 mm in the
-binocular unit and 28-32 mm in the prototype.
+Each low-light lens sits on the axis of its eye and display. The thermal lens is on the centreline between them, at
+eye height (D-24). The baseline from the thermal lens to each eye's lens is half the eye spacing, 29-36 mm, and
+purely horizontal. With the SiOnyx core's larger lenses it is about 41 mm, with 26 mm of that vertical. In the prototype
+it is 28-32 mm. The table below is for the older 44 mm figure, so it is the worst case.
 
 | Object distance | 44 mm baseline, calibrated at 10 m |
 |---|---|
