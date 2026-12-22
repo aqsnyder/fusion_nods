@@ -20,6 +20,8 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
+![Both sides of the board, drawn by KiCad. The top side is above. Green blocks are stand-in bodies](../../docs/assets/img/main-board.png)
+
 ## Circuit
 
 | Block | Parts | Notes |
