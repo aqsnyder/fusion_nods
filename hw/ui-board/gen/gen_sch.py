@@ -419,9 +419,9 @@ def illuminator_sheet(page):
               'The flood has two in series: 3.7 V at most, well under the 6.0 V of an empty pack. '
               'A shorted LED or resistor trips the driver\'s own limit and it retries every 60 ms.', 127, TOP, 32, 'info')
     g.callout('LEVEL AND STROBE\n'
-              'LEVEL is a 3.3 V PWM of 50 kHz or more. 12 k and 10 k scale it to 0 to 1.5 V and 100 nF smooths it. '
-              'The driver reads 0.65 V to 1.2 V at DIM as 5 % to 100 % current: duty 43 % to 80 %. Above 80 % is full '
-              'current, below 43 % is off.\n'
+              'LEVEL is a 3.3 V PWM of 50 kHz or more. 12 k over 10 k and 100 k (at DIM) scale it to 0 to 1.42 V, and 100 nF smooths it. '
+              'The driver reads 0.65 V to 1.2 V at DIM as 5 % to 100 % current: duty 46 % to 84.5 %. Above that is full '
+              'current, below 46 % is off.\n'
               'The switch puts DIM on that voltage while the strobe is high and on ground otherwise, so the level does '
               'not droop between strobes. Strobe and arm take 1.8 V or 3.3 V logic.', 127, TOP + 13, 32, 'info')
     g.callout('CAUTION: DO NOT PLUG AN LED IN LIVE\n'

@@ -564,6 +564,14 @@ def build(work):
         board.Add(fp)
         bd.fps[ref] = fp
         fp.Reference().SetVisible(False)                 # no room: the assembly drawing (F.Fab) shows them
+        if ref.startswith('TP'):                         # this footprint has no reference on F.Fab, so move its own there
+            fp.SetExcludedFromPosFiles(False)            # as its symbol says; kicad-fab-package lists it as not placed
+            t = fp.Reference()
+            t.SetLayer(pcbnew.F_Fab)
+            t.SetPosition(fp.GetPosition())
+            t.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
+            t.SetTextThickness(pcbnew.FromMM(0.08))
+            t.SetVisible(True)
     missing = [r for r in bd.fps if r not in PLACE and not r.startswith('TP')]
     assert not missing, 'no place for %s' % ' '.join(missing)
     for ref, (x, y, rot, side) in PLACE.items():

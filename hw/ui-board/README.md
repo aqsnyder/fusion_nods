@@ -11,7 +11,11 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | Layers | Outer side: buttons, their filters, fuse, bulk capacitors. L2 battery plane with a few signals, L3 solid ground. Inner side: drivers, logic, J1, J2 |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
 | Checks (2026-12-22) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| Physics (`ui-board.physics.toml`) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
+| kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
+| kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
+| kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the PCBWay package from the commit with no failed check. Two warnings stay: the ODB++ file also counts the holes and fiducials, and no interactive BOM page is made |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: only J2 is not in KiCad's own library, and no vendor file for its 6-way version was found |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
@@ -24,7 +28,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
   most, so both channels stay regulated down to an empty pack.
 - **Arm and strobe.** An LED is on only while `ILLUM_ARM` (microcontroller) and its strobe (FPGA) are both high.
   Both are pulled low. They accept 1.8 V or 3.3 V logic.
-- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 43 % to 80 % is 5 % to 100 % current.
+- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current.
 - **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower.
 - **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads 3.3 V: treat it as a fault.
 
@@ -48,7 +52,19 @@ Supply and ground are symmetrical, so a cable fitted the wrong way round does no
 | Net | Flood anode | Flood cathode | GND | `LED_TEMP` | Spot cathode | Spot anode |
 
 Pin 6 is nearest the front edge. The cable's plug is Molex 78172-0006. The wires leave downwards. KiCad's library stops at 5 ways, so the 6-way footprint
-is its 5-way made one pitch wider: check it against Molex's drawing before an order.
+is its 5-way made one pitch wider. **Its pads have not been checked against Molex's drawing, which could not be reached:
+do that before an order (Q-48).**
+
+## Simulation
+
+`ui-board.spice.toml` names the circuits. [TI has no SPICE model of the TPS92200](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/952238/tps92200-spice-or-tina-ti-model), so
+`spice-models/` holds stand-ins made from the data sheets. They answer whether the parts round the driver suit it, not
+how stable TI's own control loop is.
+
+- The LED current holds at 0.90 A from an empty pack (6.0 V, highest LED voltage) to a full one, and does not overshoot.
+- Light is steady *about 0.6 ms* after a cold start and gone *about 0.05 ms* after the strobe ends.
+- Level: 100 k at DIM loads the divider, so full current needs 84.5 % duty. At the 80 % first noted here it is 89 %.
+- The level settles in 2.5 ms and keeps between strobes. Without arm, the strobe does nothing.
 
 ## Before it is used
 
