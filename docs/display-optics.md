@@ -34,7 +34,8 @@ At night the screen runs at a few cd/m2. False colour, brightness and overlay co
 
 One per eye, 33.4 x 27.8 mm, behind the screen. It holds the screen's connector, its two supplies and their sequencing, and the pod
 cable's connector ([pin list](boards.md#a-to-d-one-cable-per-eye)). The screen is bonded to a machined carrier, and its tail folds
-down behind the carrier onto board D. The KiCad project will be `hw/display-board/`; where its files live is open (Q-36).
+down behind the carrier onto board D. Revision 0.1 is drawn and laid out, and it [fits the model](mechanical.md#mcad-and-ecad-stay-in-step).
+Its KiCad files are not in this repository while Q-36 is open.
 
 ## Eyepiece: ray-trace results (2026-12-22)
 
@@ -108,7 +109,7 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 | Noise at starlight | 1 | 1 | *1.3* |
 | Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 22 (44 unbinned, in better light) |
 | Furthest point ahead of the eyes | 119 mm | 119 mm | 84 mm |
-| Head unit, all modelled parts | 535 g | *about 550 g* | 367 g |
+| Head unit, all modelled parts | 535 g | *about 550 g* | 370 g |
 | Balance point ahead of the eyes | 71 mm | *71 mm* | 51 mm |
 | Pull on the neck (mass times distance) | 1 | *1* | 0.5 |
 | Camera above the eye | 0 | 0 | 34 mm |

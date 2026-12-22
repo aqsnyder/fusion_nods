@@ -2,8 +2,8 @@
   "board": "D",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.6",
-    "version_id": "67d1eb350bb72be007d4cf8e",
+    "version": "v0.7",
+    "version_id": "649bcf8b3e8a2a1650a6598f",
     "tab": "Display pod"
   },
   "units": "mm",
@@ -75,7 +75,7 @@
       "height": 1.1
     },
     {
-      "part": "Screen connector FF0881SA1, 81 way 0.2 mm",
+      "part": "Screen connector",
       "side": "top",
       "at": [
         0.0,

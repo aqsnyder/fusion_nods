@@ -46,8 +46,24 @@ If the SiOnyx XRB-1350S replaces the IMX585 (D-21), add about 0.6 W per eye: 1.1
 
 The hours use nine tenths of the cells' energy.
 
-Two or four cells is open (Q-23). Board E carries protection, a fuel gauge, USB-C charging and the output
-connector.
+Two or four cells is open (Q-23).
+
+### Board E
+
+Revision 0.1 is drawn and laid out ([board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md)). Nothing is ordered.
+
+| Function | Part | Setting |
+|---|---|---|
+| Protection, balancing, fuel gauge | TI BQ28Z610-R1, two CSD17577Q3A, 5 A fuse (D-36) | 4.25 V and 2.6 V per cell, 4 A discharge |
+| Charging from 5 V USB-C | TI BQ25886 (D-35) | 1.0 A to 8.4 V, or 8.2 V by a solder bridge |
+| Output to the head unit | TI TPS259571 (D-37) | 2.24 A limit, off below 5.3 V |
+
+The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 4 h* on nine tenths of two cells' energy.
+
+{: .guess }
+Charging takes about 6 h for two cells. The charger warms up in the closed case: simulated at 91 °C with 35 °C air
+around it, and it slows itself down when the head unit runs at the same time. Contact with the case would allow
+1.5 A (Q-40).
 
 In the [mechanical model](mechanical.md) the two-cell pack is 76 x 67 x 27 mm and *179 g* with case and board E, without its
 cable. The cells lie across the helmet, one above the other, with board E below them.
@@ -59,11 +75,12 @@ cable. The cells lie across the helmet, one above the other, with board E below 
 | Battery, 5.3-8.4 V | Everything | From board E by cable, limited to 2.24 A. Board A passes it on to board F |
 | 0.95 V, 0.85 V, 1.8 V, 1.1 V, 3.3 V | Ti180, LPDDR4, flash, microcontroller | On board A, one TPSM82903 module each, 3 A at most, started in order by hardware (D-46, [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#supplies)). The core's current is not known yet (Q-57) |
 | 5.3 V, 0.55 A at most per eye | Board D | On board A (`VPOD`) |
-| 3.8 V, *0.3 A* per eye | Board B's regulators | On board A (`VCAM`) |
+| 3.8 V, *0.3 A* per eye | Board B's regulators | On board A (`VCAM`). Stays on for 0.2 s after the camera's enable goes low |
 | 3.3 V clean, *0.5 A* at start | Thermal core | On board A in the goggle (`3V3_CORE`), on board C on the bench |
 | 1.8 V | Every link's logic; the bank that reaches the thermal core | On board A |
 | 1.8 V, 5.8-6.0 V, -4 to -5.5 V | Screen | On board D, sequenced in hardware (PWR-3). The other hot loop that matters most |
-| Sensor rails per the Sony datasheet | IMX585 | On the module, in the goggle on board B from three LDOs |
+| Sensor rails per the Sony datasheet | IMX585 | On the module, in the goggle on board B: 1.1 V from a buck, 1.8 V and 3.3 V from LDOs, ordered in hardware (D-43) |
+| LED current, 0.9 A per channel | Flood and spot IR LEDs | On board F, two bucks from the battery behind a 3 A fuse |
 
 The rail list is filled in with voltages, currents and converter part numbers as each board's schematic is
 drawn.

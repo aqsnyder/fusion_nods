@@ -316,10 +316,15 @@ function cable(context is Context, id is Id, pts is array, r)
 const POD = [18.3, -16.7, 14.3];                    // half width, bottom and top of the box around the screen
 const PODSCR = [[15.2, 11.1], [-15.2, 11.1], [15.2, -13.4], [-15.2, -13.4]];
 
-// carrier and board D share this outline, less their own notches; the carrier also has posts, up to f = post
+// carrier and board D share this outline, less their own notches; the carrier also has posts, up to f = post, and ribs
+// [x0, x1, z0, z1] that stop 0.8 mm short of them, for thermal pads
+const PODRIB = [[11.0, 16.7, -13.4, -5.3], [11.0, 16.7, 3.3, 11.1], [-16.7, -11.0, 3.3, 11.1]];
 function podPlate(context is Context, id is Id, f0, f1, post)
 {
     rbox(context, id + "a" + "p", -16.7, 16.7, f0, f1, -15.1, 12.7, 1.6, "f");
+    if (post > f1)
+        for (var i = 0; i < size(PODRIB); i += 1)
+            block(context, id + "a" + ("r" ~ i), PODRIB[i][0], PODRIB[i][1], f1 - 0.1, post - 0.8, PODRIB[i][2], PODRIB[i][3]);
     if (post > f1)
         for (var i = 0; i < 4; i += 1)
             cylF(context, id + "a" + ("s" ~ i), PODSCR[i][0], PODSCR[i][1], f1 - 0.1, post, 1.4);
@@ -434,7 +439,7 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         if (definition.draw == PodDraw.MADE)
             return;
 
-        // ---- FN-302 screen and its tail. Outline from the seller's page; the tail is 64 mm long, folded behind the carrier
+        // ---- FN-302 screen and its tail. Outline from the seller's page; the tail is folded behind the carrier
         p = id + "panel";
         block(context, p + "a" + "p", -10.545, 10.545, pf, seat, -12.1, 10.5);
         shop(context, B(p), "FN-302", "Screen, 1.03 inch micro-OLED 2560 x 2560", C_CHIP, 2);
@@ -454,13 +459,22 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         finish(context, p);
         label(context, B(p), "FN-202", "Board D, display", C_PCB, "FR4", FR4);
         p = id + "dparts";
-        const dp = [["Screen connector FF0881SA1, 81 way 0.2 mm", 0, 2.4, 18.3, 3.3, 1.0, 1], ["Pod cable connector with its plug", 0, -8.4, 19, 6.2, 1.1, 1], ["Screen supply converter", 13.9, 6.6, 2, 2, 0.8, 0],
+        const dp = [["Screen connector", 0, 2.4, 18.3, 3.3, 1.0, 1], ["Pod cable connector with its plug", 0, -8.4, 19, 6.2, 1.1, 1], ["Screen supply converter", 13.9, 6.6, 2, 2, 0.8, 0],
                 ["Supply inductor", 12.4, -6.2, 2.5, 2.0, 1.2, 0]];
         for (var i = 0; i < size(dp); i += 1)
         {
             const c = dp[i];
             block(context, p + "a" + ("u" ~ i), c[1] - c[3] / 2, c[1] + c[3] / 2, df, df + c[5], c[2] - c[4] / 2, c[2] + c[4] / 2);
             label(context, B(p + "a" + ("u" ~ i)), "FN-202", c[0], c[6] == 1 ? C_CONN : C_CHIP, "Mixed", 2.0);
+        }
+
+        // three pads take the heat of board D's converters to the carrier's ribs, and from there it goes to the pod
+        const pads = [[11.2, 16.5, -11.7, -5.5], [11.2, 16.5, 3.5, 9.1], [-16.5, -11.2, 3.5, 9.1]];
+        for (var i = 0; i < size(pads); i += 1)
+        {
+            p = id + ("dpad" ~ i);
+            block(context, p + "a" + "p", pads[i][0], pads[i][1], dr - 0.8, dr, pads[i][2], pads[i][3]);
+            label(context, B(p), "FN-115", "Thermal pad, 0.8 mm", [0.75, 0.55, 0.75, 1], "Gap filler", 2.6);
         }
 
         // ---- hardware: one set of screws holds carrier, board and cover together, against the posts
