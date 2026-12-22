@@ -72,7 +72,7 @@ connector on the back ([boards](boards.md)). It is screwed to the camera cell, w
 to the sensor on the bench, once, and the two stay together as one camera module. Revision 0.1 is drawn and routed in
 [`hw/sensor-board/`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md); nothing has been ordered.
 
-![Board B, front and back](assets/img/sensor-board.png)
+![Board B, front and back](assets/img/boards/sensor-board.png)
 
 - The IMX585's pin list is public, so Sony's non-disclosure agreement is not needed for the board (D-42).
 - One small buck and two LDOs make its three supplies, and parts on the board, not firmware, keep Sony's order (D-43).

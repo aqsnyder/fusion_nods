@@ -1,0 +1,243 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T17:04:36Z",
+ "board": {
+  "file": "main-board.kicad_pcb",
+  "sha256": "5e59f4adb909bacd5f553f7f834881f5f60fe2b85c0e667404a3529d245d8442",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "52e28894193954ed1f6ea54604bdebf45b773b1b",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "main-board.physics.toml",
+  "sha256": "4d01d38feb216537942eaaa0258d10915ad9d5c93161d069c71b58b430150899"
+ },
+ "command": "kicad-physics all main-board.kicad_pcb",
+ "check": "returns",
+ "status": "ok",
+ "returns": {
+  "status": "ok",
+  "track_mm": 4394.3,
+  "off_mm": 203.7,
+  "layers": [
+   {
+    "layer": "F.Cu",
+    "planes": [
+     "In1.Cu"
+    ],
+    "track_mm": 502.5,
+    "off_mm": 32.3
+   },
+   {
+    "layer": "In2.Cu",
+    "planes": [
+     "In1.Cu",
+     "In3.Cu"
+    ],
+    "track_mm": 759.5,
+    "off_mm": 33.7
+   },
+   {
+    "layer": "In4.Cu",
+    "planes": [
+     "In3.Cu",
+     "In5.Cu"
+    ],
+    "track_mm": 886.4,
+    "off_mm": 39.1
+   },
+   {
+    "layer": "In7.Cu",
+    "planes": [
+     "In6.Cu",
+     "In8.Cu"
+    ],
+    "track_mm": 913.5,
+    "off_mm": 32.9
+   },
+   {
+    "layer": "In9.Cu",
+    "planes": [
+     "In8.Cu",
+     "In10.Cu"
+    ],
+    "track_mm": 695.1,
+    "off_mm": 26.0
+   },
+   {
+    "layer": "B.Cu",
+    "planes": [
+     "In10.Cu"
+    ],
+    "track_mm": 637.3,
+    "off_mm": 39.7
+   }
+  ],
+  "planes": [
+   {
+    "layer": "F.Cu",
+    "net": "GND",
+    "pieces": 5,
+    "mm2": 745.3
+   },
+   {
+    "layer": "In1.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 1688.7
+   },
+   {
+    "layer": "In3.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 1688.7
+   },
+   {
+    "layer": "In5.Cu",
+    "net": "+1V1",
+    "pieces": 1,
+    "mm2": 128.5
+   },
+   {
+    "layer": "In5.Cu",
+    "net": "+1V8",
+    "pieces": 2,
+    "mm2": 271.0
+   },
+   {
+    "layer": "In5.Cu",
+    "net": "+3V3",
+    "pieces": 1,
+    "mm2": 133.0
+   },
+   {
+    "layer": "In5.Cu",
+    "net": "+3V8",
+    "pieces": 1,
+    "mm2": 172.7
+   },
+   {
+    "layer": "In5.Cu",
+    "net": "+5V3",
+    "pieces": 1,
+    "mm2": 205.3
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "+0V95",
+    "pieces": 2,
+    "mm2": 138.3
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "+1V1",
+    "pieces": 1,
+    "mm2": 100.1
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "+1V8",
+    "pieces": 1,
+    "mm2": 64.7
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "+3V3",
+    "pieces": 2,
+    "mm2": 263.2
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "VBAT",
+    "pieces": 1,
+    "mm2": 388.4
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "VBUS",
+    "pieces": 1,
+    "mm2": 120.6
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "VIN_SYS",
+    "pieces": 1,
+    "mm2": 65.3
+   },
+   {
+    "layer": "In8.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 1688.7
+   },
+   {
+    "layer": "In10.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 1688.7
+   },
+   {
+    "layer": "B.Cu",
+    "net": "GND",
+    "pieces": 2,
+    "mm2": 893.4
+   }
+  ],
+  "findings": [
+   {
+    "kind": "gap",
+    "net": "FPGA_IRQ",
+    "layer": "In2.Cu",
+    "x": 150.226,
+    "y": 99.226,
+    "run_mm": 0.06,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 2.9,
+    "n": 1,
+    "accepted": true
+   }
+  ],
+  "listed": 0,
+  "accepted": 1,
+  "counts": {
+   "split": 0,
+   "gap": 1,
+   "off": 0,
+   "via": 0
+  },
+  "layer_changes": {
+   "judged": 242,
+   "median_mm": 0.9,
+   "worst_mm": 3.1
+  },
+  "max_listed": 0,
+  "settings": {
+   "plane_mm2": 50.0,
+   "min_way_mm": 2.0,
+   "min_run_mm": 2.0,
+   "via_reach_mm": 5.0
+  },
+  "notes": [],
+  "plots": [
+   "returns_F_Cu.png",
+   "returns_In2_Cu.png",
+   "returns_In4_Cu.png",
+   "returns_In7_Cu.png",
+   "returns_In9_Cu.png",
+   "returns_B_Cu.png"
+  ]
+ },
+ "returns_since": {
+  "record": "2026-12-22T17:03:44Z",
+  "board_changed": false,
+  "new": [],
+  "gone": [],
+  "was_listed": 0
+ }
+}

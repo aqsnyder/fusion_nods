@@ -24,6 +24,7 @@ KICAD = " from KiCad"                               # tabs that fit.py makes
 TOP = "Goggle"
 STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
+PACK_AT = (0, 210, 40)                              # the pack, turned round: x, behind the eyes, above them in mm. About the back of a helmet
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
 SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-117", "FN-119", "FN-120", "FN-124", "FN-133", "FN-134", "FN-135"}     # silicone, pads, optics: no wall check
@@ -198,9 +199,9 @@ def pose(ipd=64, call=None):
     path = f"/assemblies{BASE}/e/{top}"
     half = float(ipd) / 2000
     pack = next(i["id"] for i in definition(call, top)["rootAssembly"]["instances"] if i["name"].startswith(STUDIOS["pack"][0]))
-    # the pack's place is nominal: 210 mm behind the eyes and 40 mm above them, about the back of a helmet
+    x, y, z = (c / 1000 for c in PACK_AT)
     call("POST", path + "/occurrencetransforms", {"isRelative": False, "occurrences": [{"path": [pack]}],
-                                                  "transform": [-1, 0, 0, 0, 0, -1, 0, 0.210, 0, 0, 1, 0.040, 0, 0, 0, 1]})
+                                                  "transform": [-1, 0, 0, x, 0, -1, 0, y, 0, 0, 1, z, 0, 0, 0, 1]})
     want = {"Left pod on pins": half, "Right pod on pins": -half}
     values = [{**m, "translationZ": want[m["mateName"]]} for m in call("GET", path + "/matevalues")["mateValues"] if m["mateName"] in want]
     call("POST", path + "/matevalues", {"mateValues": values})

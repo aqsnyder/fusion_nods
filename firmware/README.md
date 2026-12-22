@@ -1,7 +1,7 @@
 # Firmware
 
-Microcontroller firmware: everything that is not a pixel. Not started. The MCU is not chosen yet (STM32G4/H5 or
-RP2350, Q-9). Design notes: [docs/processing.md](../docs/processing.md).
+Microcontroller firmware: everything that is not a pixel. Not started. The microcontroller is an
+STM32G474 on board A (D-45). Design notes: [docs/processing.md](../docs/processing.md).
 
 ## What it does
 

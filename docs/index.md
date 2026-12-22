@@ -58,12 +58,14 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 - [Requirements](requirements.md): numbered, testable
 - Subsystems: [Thermal](thermal.md), [Low light](low-light.md), [Display and optics](display-optics.md),
   [Processing and latency](processing.md), [Electronics and boards](boards.md), [Power](power.md),
-  [Mechanical](mechanical.md)
+  [Mechanical](mechanical.md) with [exploded views and films](inside.md)
+- [The goggle in 3D](viewer/index.html), to turn, take apart and cut open
+- [The whole project in one PDF](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf), rebuilt after every change
 - [Cost](cost.md) and [Export control](export-control.md)
 - [Open questions](open-questions.md), [Decisions](decisions.md), [Roadmap](roadmap.md)
 
 ## Status
 
-Layout chosen on 2026-12-22 (D-29) and modelled as real parts. The boards are being drawn to fit the model. Nothing is
-built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
+Layout chosen on 2026-12-22 (D-29) and modelled as real parts. All nine boards are drawn, routed and fitted to the model. Nothing
+is built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
 repository is the handoff for a working session.

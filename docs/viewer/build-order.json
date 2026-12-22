@@ -1,0 +1,47 @@
+{
+  "about": "The order of building, one list per unit. together.py takes the goggle apart along it and checks that no part and no screwdriver is in the way; the viewer, the exploded views and the animations show the same steps. parts: what goes in together. soft: cables, seals and pads that go with them; they bend, so together.py leaves them out. out: the way out again as [x to the wearer's left, ahead of the eyes, up] in mm, one move after the other. screws: name, the side the screwdriver comes from, radius of its shaft in mm. A name may hold *; :left, :right, :low and :high choose between twins.",
+  "units": {
+    "camera": [
+      {"do": "Camera cell", "say": "The cell holds sensor and lens in one line. A thin film keeps it from shorting board B, an O-ring seals it in the housing.", "parts": ["Camera cell"], "soft": ["O-ring 18 x 1", "Insulating thermal film*"]},
+      {"do": "Board B with the sensor, from behind", "say": "Four M1.6 screws. The image sensor looks through the cell's window.", "parts": ["Board B*", "Image sensor*", "Sensor regulator", "Camera flex connector*"], "out": [[0, -20, 0]], "screws": [["Screw M1.6 x 4, pan head", "back", 1.5]]},
+      {"do": "Lens, screwed in from the front", "say": "6 mm f/1.0 on an M16 thread: turning it sets the focus.", "parts": ["Low-light lens*"], "out": [[0, 30, 0]]}
+    ],
+    "pod": [
+      {"do": "Pod body", "say": "One for each eye, the same part left and right.", "parts": ["Pod body"]},
+      {"do": "Carrier with the screen, from the front", "say": "The 1.03 inch screen is bonded to an aluminium carrier that takes its heat.", "parts": ["Display carrier", "Screen, *"], "soft": ["Screen tail"], "out": [[0, 20, 0]]},
+      {"do": "Board D, after folding the screen's tail", "say": "The tail folds over the board's upper edge into its connector. Three soft pads take the board's heat to the carrier.", "parts": ["Board D*", "Screen connector*", "Pod cable connector*", "Screen supply*", "Supply inductor"], "soft": ["Thermal pad*"], "out": [[0, 20, 0]]},
+      {"do": "Pod cover, after plugging tail and cable", "say": "Four long screws hold cover, board and carrier together.", "parts": ["Pod cover"], "out": [[0, 20, 0]], "screws": [["Screw M1.6 x 12*", "ahead", 1.5]]},
+      {"do": "Lens cell with its lenses, screwed in from the eye's side", "say": "Three lens elements in one cell. Its fine thread focuses the picture for the wearer's eye.", "parts": ["Lens cell", "Lens *", "Field lens*"], "soft": ["Eyecup"], "out": [[0, -30, 0]]},
+      {"do": "Drag screw on its pellet", "say": "A nylon pellet under a set screw gives the slide its friction.", "parts": [], "soft": ["Drag pellet*"], "screws": [["Set screw M2.5*", "back", 0.75]]}
+    ],
+    "head": [
+      {"do": "Sensor housing", "say": "Milled from one block of aluminium. Everything else bolts to it.", "parts": ["Sensor housing"]},
+      {"do": "Flood light windows, bonded from the front", "say": "Two sapphire windows.", "parts": ["Flood light window*"], "out": [[0, 10, 0]]},
+      {"do": "Flood light boards, from below", "say": "Infrared LEDs on aluminium boards, bonded to the housing.", "parts": ["Flood light board*", "Infrared LED*:low"], "out": [[0, -3, 0], [0, 0, -25]]},
+      {"do": "Spot light, from the front", "say": "The third LED behind a lens, for reading signs far away.", "parts": ["Spot *", "Infrared LED*:high"], "out": [[0, 20, 0]]},
+      {"do": "Mount shoe", "say": "The dovetail for a Wilcox G24 helmet mount, on four screws.", "parts": ["Dovetail*"], "out": [[0, 0, 20]], "screws": [["Shoe screw*", "up", 1.75]]},
+      {"do": "Thermal core, from behind", "say": "The FLIR Boson+ 640. Its lens seals on an O-ring; its flex plugs on behind it.", "parts": ["Thermal core*", "Thermal lens*", "Core connector*"], "soft": ["O-ring 20*", "DF40C-80DS receptacle", "Board C, thermal flex"], "out": [[0, -60, 0]]},
+      {"do": "Left camera module, from behind", "say": "Four countersunk screws from the front. The flex goes down to the main board.", "parts": ["left camera"], "soft": ["Camera flex:left"], "out": [[0, -60, 0]], "screws": [["Screw M2 x 5, countersunk:left", "ahead", 1.75]]},
+      {"do": "Right camera module, from behind", "say": "The same part again.", "parts": ["right camera"], "soft": ["Camera flex:right"], "out": [[0, -60, 0]], "screws": [["Screw M2 x 5, countersunk:right", "ahead", 1.75]]},
+      {"do": "Focus rings, from the front", "say": "Each ring clamps on a lens with one set screw.", "parts": ["Focus ring"], "out": [[0, 15, 0]]},
+      {"do": "Board A, from below, with the battery cable and the flat cable plugged in", "say": "FPGA, memory and three converters press on soft pads: the housing is their heat sink.", "parts": ["Board A, main", "Battery cable connector", "Board F connector*", "Camera flex connector*:low", "Thermal flex connector*", "Configuration flash", "Converter", "LPDDR4*", "Microcontroller", "Motion sensor", "Ti180*", "USB-C socket*", "Pod cable connector*:low"], "soft": ["Thermal pad, 0.7*", "Battery cable, *", "Cable strain relief*", "Flat cable*"], "out": [[0, 0, -25]], "screws": [["Screw M2 x 5, pan head", "down", 1.75]]},
+      {"do": "Board F, from the side, on the flat cable", "say": "Three buttons and the drivers of the infrared lights.", "parts": ["Board F, *", "Board A connector*", "Light connector*", "Light driver", "Driver inductor", "Tactile switch"], "soft": ["Thermal pad, 2.4*", "Light wires*"], "out": [[20, 0, 0]]},
+      {"do": "Button cover", "say": "Silicone caps seal the three buttons.", "parts": ["Button cover"], "soft": ["Button cap"], "out": [[20, 0, 0]], "screws": [["Screw M1.6 x 6, pan head", "left", 1.5]]},
+      {"do": "Rear cover", "say": "Closes the camera bays and presses the thermal core forward through two pads.", "parts": ["Rear cover"], "soft": ["Thermal pad, 0.5*"], "out": [[0, -30, 0]], "screws": [["Screw M1.6 x 4, countersunk", "back", 1.5]]},
+      {"do": "Left pod, from below, at 64 mm", "say": "Its lug goes between the housing's own.", "parts": ["left pod"], "out": [[0, 0, -40]]},
+      {"do": "Right pod, from below, at 64 mm", "say": "The same part again.", "parts": ["right pod"], "out": [[0, 0, -40]]},
+      {"do": "Left eye-spacing pins, from the side", "say": "Two ground pins carry each pod. It slides on them from 58 to 72 mm eye spacing.", "parts": ["Eye-spacing pin*:left"], "out": [[45, 0, 0]]},
+      {"do": "Right eye-spacing pins, from the side", "say": "Two more for the other pod.", "parts": ["Eye-spacing pin*:right"], "out": [[-45, 0, 0]]},
+      {"do": "Bottom cover, after plugging flexes and pod cables", "say": "Last come the plugs: three flexes and the two cables to the screens. Then the cover closes the bay.", "parts": ["Bottom cover"], "soft": ["Pod cable, *", "Pod cable grommet*", "Pod plug", "USB plug, head unit"], "out": [[0, 0, -20]], "screws": [["Screw M1.6 x 6, countersunk", "down", 1.5], ["Screw M2 x 8, pan head", "down", 1.75]]},
+      {"do": "Later: bottom cover off, pods in place", "later": true, "parts": ["Bottom cover"], "out": [[0, 0, -20]]},
+      {"do": "Later: rear cover off, pods in place", "later": true, "parts": ["Rear cover"], "out": [[0, -2.1, 0], [0, 0, 6.6], [0, -40, 0]]},
+      {"do": "Later: button cover off", "later": true, "parts": ["Button cover"], "out": [[20, 0, 0]]}
+    ],
+    "pack": [
+      {"do": "Tray", "say": "Printed nylon, open to the front.", "parts": ["Battery tray"]},
+      {"do": "Board E, its USB socket into the wall last", "say": "Charger, protection and fuel gauge. The cable to the goggle leaves beside it.", "parts": ["Board E*", "Charger*", "Protection*", "USB-C connector"], "soft": ["Battery cable, *", "Cable strain relief*"], "out": [[0, 0, 1.1], [0, 25, 0]], "screws": [["Screw M2 x 5, pan head", "ahead", 1.75]]},
+      {"do": "Cells, welded together", "say": "Two 21700 cells in series, 36 Wh.", "parts": ["Cell *", "Nickel tab"], "out": [[0, 30, 0]]},
+      {"do": "Lid", "say": "A foam gasket seals it, four screws hold it.", "parts": ["Battery lid"], "soft": ["Battery gasket", "USB plug*"], "out": [[0, 20, 0]], "screws": [["Screw M2 x 12, pan head", "ahead", 1.75]]}
+    ]
+  }
+}

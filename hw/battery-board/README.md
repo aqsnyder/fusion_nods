@@ -7,6 +7,8 @@ limiter. The head unit can run while the pack charges.
 **Revision 0.1 is a draft for review. Nothing has been ordered.** The circuit choices are proposals D-35 to D-37
 in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 to Q-44.
 
+![Both sides of the board, drawn by KiCad](../../docs/assets/img/boards/battery-board.png)
+
 | | |
 |---|---|
 | Size | 56.0 × 15.2 mm, 4 layers, 1.2 mm, 1 oz; two holes at x = ±25 mm, from `mechanical/ecad/battery-board_*` |

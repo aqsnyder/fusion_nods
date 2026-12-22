@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion NODs: the goggle in 3D</title>
+<meta name="description" content="The CAD model of the goggle with its real circuit boards: turn it, take it apart, cut it open, build it step by step.">
+<link rel="stylesheet" href="viewer.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
+</head>
+<body>
+<main id="picture">
+  <canvas id="canvas" tabindex="0" aria-label="The goggle in 3D. Drag to turn it, scroll to come closer."></canvas>
+  <svg id="labels" aria-hidden="true"></svg>
+  <div id="words"></div>
+  <div id="tip" hidden></div>
+  <div id="loading"><p>Loading the goggle</p><div class="bar"><i></i></div></div>
+</main>
+<aside id="panel">
+  <header>
+    <h1>Fusion goggle</h1>
+    <p>The CAD model with its real circuit boards. Drag to turn, scroll to come closer, hold Shift to move, click a part to see what it is.</p>
+  </header>
+  <nav role="tablist" aria-label="What to do"></nav>
+  <section data-tab="Explore">
+    <label class="slide">Take apart <output id="apart-out">0 %</output><input id="apart" type="range" min="0" max="100" value="0"></label>
+    <label class="slide">Housing <output id="hull-out">solid</output><input id="hull" type="range" min="0" max="100" value="100"></label>
+    <fieldset id="units"><legend>Show</legend></fieldset>
+    <fieldset id="cut"><legend>Cut open</legend>
+      <div class="choice"><label><input type="radio" name="axis" value="" checked>whole</label><label><input type="radio" name="axis" value="x">from the side</label><label><input type="radio" name="axis" value="f">from the front</label><label><input type="radio" name="axis" value="z">from above</label></div>
+      <input id="cut-at" type="range" min="0" max="100" value="50" aria-label="Where the cut is" disabled>
+    </fieldset>
+    <div class="buttons" id="from"></div>
+  </section>
+  <section data-tab="Exploded views" hidden>
+    <p class="narrow">Tap a part to see its name. On a wider screen every part has its label.</p>
+    <div class="list" id="stills"></div>
+  </section>
+  <section data-tab="Build it" hidden>
+    <p>The order of assembly, checked in the model: no part and no screwdriver is in the way of another.</p>
+    <div class="buttons stay"><button id="step-back">Back</button><button id="step-on" class="strong">Next step</button></div>
+    <ol class="list" id="steps"></ol>
+  </section>
+  <section data-tab="Films" hidden>
+    <div class="list" id="films"></div>
+    <div class="buttons"><button id="play" class="strong" disabled>Play</button></div>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Place in the film" disabled>
+  </section>
+  <article id="about" hidden></article>
+  <footer><a href="../index.html">Documentation</a> <span id="made"></span></footer>
+</aside>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

@@ -6,6 +6,8 @@ adapter's buffers: board A has the supply, and the FPGA bank it reaches is fixed
 
 **Revision 0.1 is a draft for review. Nothing has been ordered.**
 
+![Both sides of the flex, lying flat, drawn by KiCad](../../docs/assets/img/boards/thermal-flex.png)
+
 | | |
 |---|---|
 | Size | 19.6 x 41.0 mm flat. 19.6 mm wide at the core, 12.0 mm from there to the tail |

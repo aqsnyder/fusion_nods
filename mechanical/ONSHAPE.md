@@ -57,6 +57,33 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 `fit.py` KiCad 10, `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium, and `photo.py` `Pillow` and the Liberation fonts. All but
 `layout.py` on its own needs Onshape access: a cloud session with Onshape connected adds the credentials.
 
+## One 3D file of everything
+
+`docs/viewer/goggle.glb` holds the whole goggle: every part of the model by name and number, and the KiCad boards with every
+component. The 3D viewer, the exploded views and the films are drawn from it, so they need neither Onshape nor KiCad.
+
+```bash
+python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
+python3 mechanical/onshape/export.py --check   # is it about the parts and boards as they are now? Needs neither
+cd mechanical/views && npm ci                  # once
+node draw.mjs                                  # exploded and cut views, docs/assets/img/exploded/, half a minute
+node draw.mjs --steps                          # one picture for each step of building, docs/assets/img/steps/
+node draw.mjs --films                          # the four films, docs/assets/video/, about 5 minutes each on four cores
+node draw.mjs --check                          # which pictures and films are older than what they are drawn from
+```
+
+| File in `docs/viewer/` | What it decides |
+|---|---|
+| `moves.js` | How far each group of parts moves when a unit is taken apart, and which parts are electronics |
+| `views.js` | The exploded views: what is shown, from where, and the names beside it |
+| `build-order.json` | The order of assembly with its texts. `together.py` checks it against the model, the films and pictures show it |
+| `films.js` | The films |
+| `stage.js`, `labels.js` | How everything is drawn |
+| `index.html`, `viewer.js`, `viewer.css` | The viewer page |
+
+After a change to the model or a board: run `export.py`, `draw.mjs` and `draw.mjs --steps`, and look at the result. The films only when
+the change can be seen in them.
+
 ## Version log
 
 | Version | Id | Date | What changed |

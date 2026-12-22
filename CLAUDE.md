@@ -4,7 +4,7 @@ This repository is a **head-mounted thermal + digital low-light fusion goggle**,
 Aaron's personal use. The final unit is binocular (one FLIR Boson+ 640 fused into both eyes; two Sony IMX585 mono
 cameras on the brow; per eye a 1.03" micro-OLED behind a pancake lens; one Efinix Ti180 FPGA). A monocular bench
 prototype on the Ti180 development kit, with a used Boson 320 as the thermal stand-in, comes first. Right now the
-repository holds **documents, the scripts behind the Onshape model and the first KiCad boards**. Nothing has been built.
+repository holds **documents, the scripts behind the Onshape model and the KiCad boards, all as revision 0.1**. Nothing has been built.
 Read this file, then the docs below, before changing anything.
 
 ## Who and why
@@ -49,11 +49,27 @@ non-disclosure restriction; link to the vendor instead.
 - Never put Aaron's personal email address or vendor correspondence in the repository.
 - Work on a branch and open a pull request against `main`.
 
+## The master document
+
+[`master-doc/`](master-doc/README.md) makes one PDF about the whole project, for people without GitHub. Aaron, 2026-12-22: "make it in
+such a way that it always stays in sync with the repo". Its tables, pictures and study results come from the repository by themselves;
+its text does not. So after **any** change here, before the pull request:
+
+```bash
+python3 master-doc/build.py --check       # names what is missing and which chapters are behind; the workflow fails on the same
+python3 master-doc/build.py --changed     # what changed in their sources
+```
+
+Correct those chapters, then `--read` them. A new subsystem, board, study or film needs its place in a chapter. After a change to the
+model or a board, the 3D file, the exploded views and the board's picture come first: `mechanical/ONSHAPE.md`, "One 3D file of
+everything", and `python3 hw/tools/boardphotos.py <board>`.
+
 ## Layout
 
 | Path | What goes there |
 |---|---|
-| `docs/` | Documentation site |
+| `docs/` | Documentation site, <https://aqsnyder.github.io/fusion_nods/>, with the 3D viewer in `docs/viewer/` |
+| `master-doc/` | The master document: its text, and the scripts that build and check it |
 | `bom/` | Programme parts and cost |
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
 | `order/` | Parts and bare boards for one goggle, from every board's schematic |

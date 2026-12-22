@@ -1,0 +1,53 @@
+{
+ "made": {
+  "cover": {
+   "title": "The goggle taken apart, without names",
+   "from": "4e806812aaa28899"
+  },
+  "goggle": {
+   "title": "The whole goggle apart",
+   "from": "4e806812aaa28899"
+  },
+  "camera": {
+   "title": "Camera module, one behind each brow window",
+   "from": "4e806812aaa28899"
+  },
+  "head": {
+   "title": "Sensor head, every part",
+   "from": "4e806812aaa28899"
+  },
+  "pod": {
+   "title": "Display pod, one for each eye",
+   "from": "4e806812aaa28899"
+  },
+  "electronics": {
+   "title": "The electronics in place",
+   "from": "4e806812aaa28899"
+  },
+  "cables": {
+   "title": "The same from below, housing taken away: what plugs in where",
+   "from": "4e806812aaa28899"
+  },
+  "connections": {
+   "title": "Boards and cables pulled apart",
+   "from": "4e806812aaa28899"
+  },
+  "cut-eye": {
+   "title": "Cut through the left camera and the left eye",
+   "from": "4e806812aaa28899"
+  },
+  "cut-core": {
+   "title": "Cut through the middle: thermal core, its flex and the main board",
+   "from": "4e806812aaa28899"
+  },
+  "cut-bay": {
+   "title": "Cut across the main board: every hot chip presses on the housing through a soft pad",
+   "from": "4e806812aaa28899"
+  },
+  "pack": {
+   "title": "Battery pack, on the back of the helmet",
+   "from": "4e806812aaa28899"
+  }
+ },
+ "about": "What these were drawn from (mechanical/views/draw.mjs)"
+}

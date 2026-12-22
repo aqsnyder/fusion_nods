@@ -1,0 +1,98 @@
++++
+title = "Lenses and light"
+lead = "Three optical parts decide how good the picture is: the lens in front of the eye, the lens of the low-light camera, and the goggle's own infrared light. The first and the last were traced ray by ray."
+reads = ["docs/display-optics.md", "docs/low-light.md", "mechanical/optics/README.md", "docs/requirements.md#Display and eyepiece", "docs/cost.md"]
+own_numbers = ["400"]
++++
+<div class="split w57">
+<div>
+
+## The lens in front of the eye
+
+A screen an inch across has to fill 72 degrees of view from 20 mm away. A plain magnifier that does this is thick and heavy. A **pancake lens** folds the light: it crosses the lens, bounces off a half mirror, bounces off a polariser film, and crosses again. The mirror does most of the bending and adds no colour error, and the path fits into about two thirds of the depth.
+
+Four lenses were designed and traced in two independent programs, which agree to 0.0004 µm. The goggle uses the custom one, `pancake-20`.
+
+- It is sharp to the pixel out to about 22 degrees either side and still usable at 36.
+- It leaves 20 mm of room, enough for eye protection.
+- It can be made: out of 400 paper builds with ordinary machining, nine in ten stay at or under 1.0 pixel of blur at 20 degrees.
+
+**It is expensive to start with.** By one lens house's rule of thumb a first pair costs $10,000 to $18,000. So the goggle starts with ready-made screens that have a pancake lens on them, at $569 to $595 each. They show 90 degrees but want the eye at 12 mm, which leaves no room for glasses.
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/optics-layout.png", "Three eyepieces at one scale, with rays from the eye to the screen. Right: the one chosen.", 5.6) }}
+{{ page_table("docs/display-optics.md", "Eyepiece: ray-trace results (2026-12-22)", cls="tight") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## How sharp it is
+
+<div class="split">
+<div>
+
+{{ fig("docs/assets/img/optics-spots.png", "Where the rays from one point of the scene land. The grey square is one screen pixel; the number is the blur in pixels.", 4.7) }}
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/optics-sharpness.png", "Blur against view angle. Left with the eye straight ahead, right with the eye turned to look at the point.", 4.7) }}
+
+The right-hand curves show a limit of every design here: when the eye turns more than about 18 degrees, its pupil leaves the sharp zone. Beyond that the wearer turns the head, as with any night vision goggle.
+
+Two things are not in the ray trace: ghost images of bright lamps, which every pancake lens has to some degree, and the flatness of its polariser film, which must be about 0.3 arcminutes.
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## How much of the world it shows
+
+{{ fig("docs/assets/img/optics-coverage.png", "The picture of the first layout with two tubes, of the same tubes with the whole sensor, and of the wide goggle that was chosen. Dashed: the 40 degree circle of a normal night vision tube.", height=2.75) }}
+
+<div class="two">
+
+The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is about 1.3 times as noisy by starlight.
+
+This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34).
+
+The thermal picture covers the middle 50 x 40 degrees. Outside that box the picture is low light only.
+
+The screen shows 37 pixels per degree at the centre, about 20/32 vision. The camera delivers 44, or 22 at night when it adds pixels together.
+
+</div>
+
+<div class="new"></div>
+
+## Its own light
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/optics-illuminator.png", "Left: the light of one LED behind a lens, the first plan, over the camera's picture. Middle: two bare LEDs, as chosen. Right: signal to noise against distance, with no other light.", 5.6) }}
+{{ page_table("docs/low-light.md", "Illuminator", cls="tight") }}
+
+</div>
+<div>
+
+In a cellar or under thick cloud there is nothing left to amplify. For that the goggle carries three infrared LEDs at 858 nm: two as a flood that fills the picture, one behind a small lens as a spot.
+
+At full power the flood shows a grey target clearly to 44 m and the spot to 123 m. At a tenth of the power the flood still reaches 14 m.
+
+**The light can be seen.** At 858 nm an LED glows dull red from close by, and any other night vision device sees it from far away.
+
+### Safe for the eyes
+
+LEDs only, never lasers. Against the limits of the lamp safety standard IEC 62471, measured at 0.2 m:
+
+{{ page_table("docs/low-light.md", "Eye safety", cols=[0, 1, 2, 4], cls="tight") }}
+
+This is a calculation, not a measurement. Don't look into the spot from less than an arm's length.
+
+</div>
+</div>

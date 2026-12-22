@@ -1,0 +1,84 @@
+# The master document (master-doc/): one PDF about the whole project.
+#   every pull request: does the document cover the repository and agree with it? The PDF is an artifact of the run.
+#   every change on main: also the PDF at its fixed public address,
+#     https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf
+name: master document
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: master-document-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Agrees with the repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0       # the document lists the latest changes
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r master-doc/requirements.txt
+      # Fails when a page, picture or study is missing from the document, when the source of a chapter has changed since the
+      # chapter was last read, or when a number in the text stands in none of its sources. master-doc/README.md says what to do.
+      - run: |
+          set -o pipefail
+          python3 master-doc/build.py --check | tee -a "$GITHUB_STEP_SUMMARY"
+      # Warnings only: a picture may lag behind a model that is being worked on.
+      - name: Are the 3D file, the pictures and the films up to date?
+        if: always()
+        run: |
+          python3 mechanical/onshape/export.py --check || echo "::warning::docs/viewer/goggle.glb is older than the model or the boards (mechanical/ONSHAPE.md)"
+          node mechanical/views/draw.mjs --check || echo "::warning::Views or films are older than the 3D file (mechanical/ONSHAPE.md)"
+          python3 hw/tools/boardphotos.py --check || echo "::warning::A board's picture is older than the board (hw/README.md)"
+
+  build:
+    name: PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r master-doc/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils
+      # A chapter that is behind the repository says so on its first page.
+      - run: python3 master-doc/build.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fusion-nods
+          path: master-doc/out/fusion-nods.pdf
+
+  publish:
+    name: Newest copy
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: fusion-nods
+      - run: |
+          gh release view master-document >/dev/null 2>&1 || gh release create master-document --latest=false --title "Master document" \
+            --notes "One PDF about the whole project, replaced after every change on main. Its first page names the version it was built from."
+          gh release upload master-document fusion-nods.pdf --clobber

@@ -82,9 +82,10 @@ Two things to do first: print a set and try it on the helmet, and measure the bo
 
 ## Putting it together
 
-![The goggle with its covers off, from behind and from below, the battery pack without its lid, and the main board from below](assets/img/goggle-open.png)
+![The sensor head taken apart, every part named](assets/img/exploded/head.png)
 
-The boards in this picture are the KiCad layouts with all their components.
+Every part is pulled out the way it is put in. The other units, the cables and a film of all steps are on
+[Inside the goggle](inside.md). The boards in these pictures are the KiCad layouts with all their components.
 
 [`together.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/together.py) takes the model apart in the
 reverse of this order and reports every part and every screwdriver that is in the way. Working through the order showed four
@@ -162,7 +163,7 @@ Largest effect first.
 
 | Guess | Value used | What replaces it |
 |---|---|---|
-| Clearance to the helmet brim and forehead | Housing starts 40 mm ahead of the eye and 20 mm above it | A measurement on the helmet (Q-32) |
+| Clearance to the helmet brim and forehead | Housing starts 40 mm ahead of the eye and 20 mm above it. *A first 3D model of a head and an Ops-Core FAST SF, size L, says on 2026-12-22 that this is about 10 mm too far back when the brim sits 13 mm above the eyebrow, as the manuals ask. The next version of the model moves the housing forward* | A measurement on the helmet (Q-32) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series | The lens in hand (Q-34) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Temperature of the housing | 20 to 27 °C above still air with the lights off | Resistors and a thermocouple in the machined housing |

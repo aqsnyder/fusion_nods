@@ -53,15 +53,17 @@ def layouts(names):
 
 
 def export(kind, pcb, out, *more):
-    """Board and components as a 3D file; returns the components KiCad found no 3D model for."""
-    r = subprocess.run([*KICAD, "pcb", "export", kind, "--force", "--subst-models", "--no-dnp", *more, "-o", str(out), str(pcb)], capture_output=True, text=True)
+    """Board and components as a 3D file; returns the components KiCad found no 3D model for. out needs a folder of its own: KiCad
+    writes a file of a fixed name into the folder it runs in, so two exports side by side spoil each other."""
+    r = subprocess.run([*KICAD, "pcb", "export", kind, "--force", "--subst-models", "--no-dnp", *more, "-o", str(out), str(pcb)], capture_output=True, text=True, cwd=out.parent)
     if r.returncode and not out.exists():
         sys.exit(f"{pcb.name}: {r.stdout}{r.stderr}")
     return re.findall(r"Could not add 3D model for (\S+?)\.", r.stdout + r.stderr)
 
 
-def read_glb(path):
-    """{reference, or "board": (points in mm, triangles)} in KiCad's frame: x right, y down the board, z out of the top side."""
+def pieces(path):
+    """Every piece of a KiCad 3D file: (reference, or "board"; points in mm; normals; triangles; colour, metal and roughness), in
+    KiCad's frame: x right, y down the board, z out of the top side."""
     import numpy as np
     raw = path.read_bytes()
     size = struct.unpack("<I", raw[12:16])[0]
@@ -83,7 +85,7 @@ def read_glb(path):
         m[:3, 3] = n.get("translation", (0, 0, 0))
         return m
 
-    found = {}
+    found = []
 
     def walk(i, m, ref):
         n = doc["nodes"][i]
@@ -91,15 +93,25 @@ def read_glb(path):
         if ref is None and name:
             ref = "board" if name.startswith("=>") else name
         for p in doc["meshes"][n["mesh"]]["primitives"] if "mesh" in n else []:
-            v = values(p["attributes"]["POSITION"], 3).astype(float)
-            v = (v @ m[:3, :3].T + m[:3, 3]) * 1000
-            found.setdefault(ref or "board", []).append((v[:, [0, 2, 1]], values(p["indices"], 1).reshape(-1, 3).astype(np.int64)))
+            v = (values(p["attributes"]["POSITION"], 3).astype(float) @ m[:3, :3].T + m[:3, 3]) * 1000
+            u = values(p["attributes"]["NORMAL"], 3).astype(float) @ m[:3, :3].T if "NORMAL" in p["attributes"] else np.zeros_like(v)
+            look = doc["materials"][p["material"]].get("pbrMetallicRoughness", {}) if "material" in p else {}
+            found.append((ref or "board", v[:, [0, 2, 1]], u[:, [0, 2, 1]], values(p["indices"], 1).reshape(-1, 3).astype(np.int64),
+                          (look.get("baseColorFactor", [0.6, 0.6, 0.6, 1]), look.get("metallicFactor", 1), look.get("roughnessFactor", 1))))
         for c in n.get("children", []):
             walk(c, m, ref)
 
     for i in doc["scenes"][doc.get("scene", 0)]["nodes"]:
         walk(i, np.eye(4), None)
-    out = {}
+    return found
+
+
+def read_glb(path):
+    """{reference, or "board": (points in mm, triangles)} in KiCad's frame."""
+    import numpy as np
+    found, out = {}, {}
+    for ref, points, _, tris, _ in pieces(path):
+        found.setdefault(ref, []).append((points, tris))
     for ref, parts in found.items():
         start = np.cumsum([0] + [len(v) for v, _ in parts])
         out[ref] = np.vstack([v for v, _ in parts]), np.vstack([t + s for (_, t), s in zip(parts, start)])
@@ -173,14 +185,17 @@ def around(name, got):
     return [("", got[key])]
 
 
-def load(names):
-    """What both commands need: the session, the tabs, the boards' meshes, the goggle's solids and where each board goes."""
+def load(names, folder=None):
+    """What the commands need: the session, the tabs, the boards' meshes, the goggle's solids and where each board goes.
+    KiCad's 3D files stay in folder as <board>/<board>.glb, if one is given."""
     from concurrent.futures import ThreadPoolExecutor
     call = layout.session()
     files = layouts(names)
     els = model.elements(call)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(8) as pool:
-        glb = {b: pathlib.Path(tmp) / f"{b}.glb" for b in files}
+        glb = {b: pathlib.Path(folder or tmp) / b / f"{b}.glb" for b in files}
+        for p in glb.values():
+            p.parent.mkdir()
         jobs = {k: pool.submit(model.solids, call, els, k) for k in {k for b in files for k in SIDES[boards.BOARDS[b][1]]}}
         missing = {b: pool.submit(export, "glb", f, glb[b]) for b, f in files.items()}
         got, missing = {k: j.result() for k, j in jobs.items()}, {b: j.result() for b, j in missing.items()}

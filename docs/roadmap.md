@@ -20,7 +20,7 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 - [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
 - [ ] SiOnyx NDA read and, if acceptable, the interface document read (Q-25, Q-26). **Done when** Aaron has
   decided whether to buy one XRB-1350S for the prototype (D-21).
-- [ ] kicad-fab-package can produce a release for the fab chosen for board C (Q-10).
+- [x] kicad-fab-package can produce a release for the fab of each board, tried on all nine, 2026-12-22. Which fab gets the order is Q-10.
 
 ### 0B: layout before buying (D-26)
 
@@ -29,8 +29,9 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
 - [x] Eyepieces ray traced and the layout chosen: the wide goggle (D-29), 2026-12-22 ([Display and optics](display-optics.md)).
 - [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.8, 2026-12-22 ([Mechanical](mechanical.md)).
+- [ ] Housing moved about 10 mm further forward, clear of the brim of a FAST SF helmet, and checked with a head, helmet and mount in the model (Q-32).
 - [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the housing's rear face in the model are real dimensions.
-- [ ] Boards A, B, D, E and F drawn and laid out in their outlines from the model. **Done when** ERC and DRC are clean and each board's README says what is open before an order.
+- [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22. ERC and DRC are clean, every KiCad tool has been run on each, and each board's README says what is open before an order.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
 - [x] Drawings with threads, fits and tolerances for the 12 metal parts, and STEP files for all 23 parts to make, 2026-12-22 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
@@ -90,10 +91,10 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ## Phase 3: custom electronics
 
-- [ ] Board A, main: Ti180, LPDDR4, MCU, IMU, regulators, sized for two channels.
+- [ ] Board A, main. Revision 0.1 is drawn and laid out; what is left before an order is Q-56 to Q-60.
 - [ ] Board B, sensor (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-50 to Q-54.
 - [ ] Board D, display (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-66 to Q-68.
-- [ ] Boards E (battery) and F (UI). Board E revision 0.1 drawn and laid out 2026-12-22, in review; it fits the case of model v0.5.1.
+- [ ] Boards E (battery) and F (UI). Revision 0.1 of both is drawn and laid out; what is left before an order is Q-40 to Q-49.
 - [ ] Monocular bring-up on own boards, then fit the Boson+ and measure thermal latency with sync (LAT-2).
 - [ ] Populate the second eye; per-eye alignment trim (DSP-6).
 

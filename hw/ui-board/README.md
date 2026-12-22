@@ -5,6 +5,8 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 
 **Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
 
+![Outer side with the buttons, inner side with the drivers, drawn by KiCad](../../docs/assets/img/boards/ui-board.png)
+
 | | |
 |---|---|
 | Size | 25.6 x 23.1 mm, 4 layers, 1.0 mm, from `mechanical/ecad/ui-board_*` (Onshape v0.3) |

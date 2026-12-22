@@ -5,6 +5,8 @@ screen's supplies from 5 V.
 
 **Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
 
+![Front with all parts, bare back, drawn by KiCad](../../docs/assets/img/boards/display-board.png)
+
 | | |
 |---|---|
 | Size | 33.4 x 27.8 mm with three notches, 4 layers, 0.8 mm, from `mechanical/ecad/display-board_*` (Onshape v0.4) |
