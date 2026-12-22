@@ -8,8 +8,9 @@ nav_order: 8
 Six boards, A to F, from section 11 of the [study](01-architecture-study.md), and three small parts that join or
 light things: two kinds of flex and the LED boards. Each is a KiCad 10 project under
 [`hw/`](https://github.com/aqsnyder/fusion_nods/tree/main/hw), started from kicad-project-template. Sizes, holes, height
-limits and connector places come from the [mechanical model](mechanical.md), v0.3, through
-[`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad).
+limits and connector places come from the [mechanical model](mechanical.md) through
+[`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad). A finished board goes back into the
+model component by component, [checked against every part around it](mechanical.md#mcad-and-ecad-stay-in-step).
 
 ## The boards
 

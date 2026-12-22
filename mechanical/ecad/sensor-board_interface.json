@@ -2,8 +2,8 @@
   "board": "B",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.4",
-    "version_id": "9334f5e61f4231c88b9e2d03",
+    "version": "v0.5.1",
+    "version_id": "9e66711bbd093d878e10b9a5",
     "tab": "Camera module"
   },
   "units": "mm",
@@ -66,7 +66,7 @@
       "side": "bottom",
       "at": [
         0.0,
-        -8.2
+        -8.7
       ],
       "size": [
         13.2,

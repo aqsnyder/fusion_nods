@@ -19,13 +19,14 @@ DSP-5. Sections 8.1 and 10 of the [study](01-architecture-study.md) reason about
 - **The main board lies in a bay under the cameras,** and gives its heat to the housing.
 - **The battery pack sits at the rear of the helmet,** cabled to the head unit.
 
-## The model, v0.4, 2026-12-22
+## The model, v0.5.1, 2026-12-22
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
 212 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
-their pins and stop at 58 and 72 mm. How it is built and changed:
-[`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 61
+their pins and stop at 58 and 72 mm. The camera, battery and button boards in it are the real ones: the KiCad layouts with every
+component on them. How it is built and changed:
+[`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 65
 part numbers, or who can make it:
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
@@ -38,31 +39,58 @@ part numbers, or who can make it:
 | Camera module, two alike | Board B screwed to the rear of a machined cell, the M16 lens threaded into its front. Focused and squared on the bench as one unit, then slid into the housing from behind and held by M2 screws from the front (MEC-6) |
 | Thermal core | Slides in from behind. An O-ring seals its lens barrel. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
 | Display pod, two alike | Machined body and cover. The screen is bonded to a carrier. The three lenses sit in a cell that turns in an M36 x 0.75 thread to focus. A set screw on a nylon pellet gives the slide its drag |
-| Covers | Rear, bottom and button cover, 1.2 mm aluminium, countersunk M1.6 and M2 screws |
+| Covers | Rear, bottom and button cover, 1.2 mm aluminium. M1.6 screws all round; four M2 screws through the bottom cover clamp the main board |
 | Battery pack | MJF nylon tray and lid, two hooks and two screws, gasket, USB-C at the bottom, loops for the helmet's webbing |
 | Helmet mount | Wilcox G24 on an Ops-Core helmet (D-27), through a bought dovetail shoe on top of the housing |
 
 | Result | |
 |---|---|
-| Head-unit mass, every modelled part | *365 g* |
-| With wiring, adhesive, coatings and small components | *385-405 g* |
+| Head-unit mass, every modelled part | *367 g* |
+| With wiring, adhesive, coatings and small components | *385-410 g* |
 | Balance point | *51 mm ahead of the eyes and 22 mm above them, 5 mm behind the middle of the mount shoe* (MEC-3) |
-| Pull on the neck against the two-tube model, v0.2 | *About half: 365 g at 51 mm, was 535 g at 71 mm* |
+| Pull on the neck against the two-tube model, v0.2 | *About half: 367 g at 51 mm, was 535 g at 71 mm* |
 | Size at 64 mm eye spacing | 109 mm wide, 78 mm high, front of the thermal lens 84 mm ahead of the eyes |
 | Battery pack, two cells, without cable | *179 g*, 76 x 67 x 27 mm plus the strap loops |
 
-| Check on v0.4 | Result |
+| Check on v0.5.1 | Result |
 |---|---|
 | Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
-| Thinnest walls | 0.40-0.50 mm in three small places: beside the USB socket, over the button cover's screw heads, around the pod cover's screw heads. The rest is 0.55 mm or more |
+| KiCad boards B, E and F against every part around them | 179 components, none touches a part it shouldn't; the closest are 0.28 mm away |
+| Thinnest walls | 0.40-0.50 mm in five small places: beside the USB socket, under the wire groove of the spot light, and around the screw heads of the button, bottom and pod covers. The rest is 0.55 mm or more |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Focus travel of the lens cell | 1.3 mm to the screen's glass; -4 dioptres needs 0.92 mm |
 
 The joints between the machined parts are closed with liquid gasket, and the pins are bonded in. Nothing has been put
 under water yet.
 
+## Making the parts
+
+[`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts) holds what a shop needs: a STEP file
+for each of the 23 parts to make, and a drawing for each of the 12 metal ones with threads, fits, tolerances, finish and the
+faces to keep bare. Every hole in the STEP files is named on its drawing. The cast silicone and printed nylon parts need no drawing.
+
+The fits that decide whether the goggle works:
+
+| What | Fit | Why |
+|---|---|---|
+| Pod on its front pin | 3.010 +0.008/0 mm holes, reamed, on ground 3 mm pins; the two holes parallel within 0.02 mm | A pod must not tilt its picture by more than 3 arcminutes (MEC-2) |
+| Camera modules in the housing | Seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart | What is left is taken out by calibration (REG-1) |
+| Lens thread to the sensor's seat | Square within 0.02 mm over 23.4 mm | A tilted sensor is sharp on one side only (MEC-6) |
+| Lens bores to the focus thread | Coaxial within 0.05 mm | So that the picture does not wander while focusing |
+
+Two things to do first: print a set and try it on the helmet, and measure the bought parts in the table below.
+
+## Heat of the cameras
+
+Board B gives off about 1 W, most of it in the sensor. The camera cell bears on the whole front face of the board round the
+sensor, 189 mm2, through a thin polyimide film that keeps the board's live tracks off the metal (FN-123). *About 1 K* is lost
+along the cell and *1 to 3 K* at the flange where it meets the housing, with thermal grease there. With the cell at 45 °C the
+sensor is simulated at *55 °C*. Its dark noise at that temperature is still to be measured (Q-52).
+
+## What is still a guess
+
 {: .guess }
-What is still a guess, largest effect first.
+Largest effect first.
 
 | Guess | Value used | What replaces it |
 |---|---|---|
@@ -92,7 +120,7 @@ stays a candidate for the bench comparison (D-21, Q-27).
 ## Mass budget (head unit)
 
 {: .guess }
-Model v0.4: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
+Model v0.5.1: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
 
 | Item | Mass |
 |---|---|
@@ -105,11 +133,21 @@ Model v0.4: volume times density for made parts, catalogue masses for bought one
 | Boards A, C, F, flexes, cables, lights, pads, buttons, seals | 20 g |
 | Housing screws | 4 g |
 | Mount shoe with its screws | 16 g |
-| **Total** | **365 g as modelled; 385-405 g with wiring, coatings and small parts** |
+| **Total** | **367 g as modelled; 385-410 g with wiring, coatings and small parts** |
 
 ## MCAD and ECAD stay in step
 
 Onshape fixes each board's outline, mounting holes, connector positions and height limits.
 [`boards.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/boards.py) reads them out of the model
-into `mechanical/ecad/`, with the Onshape version they came from, and the KiCad board starts from those files. Each board's
-STEP goes back into the Onshape assembly for an interference check.
+into `mechanical/ecad/`, with the Onshape version they came from, and the KiCad board starts from those files.
+
+[`fit.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/fit.py) brings the finished board back. It checks
+each component's 3D model against every part of the goggle around it, then puts the board with all its components into the
+Onshape assembly. Its first run on the real boards found the corners of board B 0.9 mm too square for the camera bay and a
+connector of board F resting on a housing post; both are fixed.
+
+| Board | Components checked | Closest to a part it must not touch |
+|---|---|---|
+| B, camera sensor | 67 | More than 0.5 mm |
+| E, battery | 61 | 0.30 mm, USB-C socket to the tray |
+| F, buttons and light drivers | 51 | 0.28 mm, light connector to the housing |

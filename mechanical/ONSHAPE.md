@@ -10,8 +10,9 @@
 | **Goggle** | The assembly: sensor head at the eyes, two camera modules fixed in it, two display pods on slider mates (29 to 36 mm each side), battery pack |
 | BOM : Goggle | Its parts list, with where to buy each part or who can make it |
 | Display pod assembly, Camera module assembly, Sensor head assembly, Battery pack assembly | One subassembly per unit, its parts grouped |
-| Display pod, Camera module, Sensor head, Battery pack | Part studios with the real parts, one custom feature in each |
-| Goggle parts (features) | Feature studio with those four features, from `onshape/goggle.fs` |
+| Display pod, Camera module, Sensor head, Battery pack | Part studios with the real parts, one custom feature in each. Their boards are simplified: outline, holes and large parts |
+| Board B from KiCad, and one tab for each other finished board | The KiCad board with every component, as one part. The assemblies use these instead of the simplified boards |
+| Goggle parts (features) | Feature studio with the features of those tabs, from `onshape/goggle.fs` |
 | Layout variables | Variable studio with the stack-up that drives every part: eye relief, screen, pins, camera and thermal axes, walls, shoe |
 | Part Studio 1, Assembly 1, BOM : Assembly 1 | Aaron's, untouched |
 
@@ -40,12 +41,16 @@ python3 model.py walls 0.55                    # walls of made parts thinner tha
 python3 seal.py head 0.6                       # ways in for water wider than this, mm; also pod, pack
 python3 model.py assemble                      # subassemblies, mates, eye spacing back to 64 mm
 python3 model.py mass                          # parts and masses
-python3 layout.py version "v0.5" "what changed"
-python3 boards.py v0.5                         # outlines and part positions for KiCad, in mechanical/ecad/
+python3 layout.py version "v0.6" "what changed"
+python3 boards.py v0.6                         # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
+python3 fit.py check                           # the KiCad boards against the goggle, component by component
+python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
+python3 machining.py                           # STEP files and drawings of the parts to make, in mechanical/parts/
 ```
 
-`clash`, `walls`, `seal.py` and `section.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`.
+`clash`, `walls`, `seal.py`, `section.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
+`fit.py` KiCad 10, and `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium.
 `docs/assets/img/goggle-render.png` is made from Onshape's own shaded views; retake it when the shape changes. All but
 `layout.py` on its own needs Onshape access: a cloud session with Onshape connected adds the credentials.
 
@@ -58,3 +63,5 @@ python3 section.py                             # docs/assets/img/section.svg
 | v0.2.1 parts | `0529d858ca836542afe7ceb6` | 2026-12-22 | Board A gains two ears for the pod flex connectors. 535 g head unit, no overlaps |
 | v0.3 wide goggle | `bd875c779555f699204c288d` | 2026-12-22 | New layout (D-29): cameras on the brow, pancake lenses. Real connectors and screws, walls checked, vendors in the parts list. 365 g |
 | v0.4 wide goggle | `9334f5e61f4231c88b9e2d03` | 2026-12-22 | Board A's large parts moved as its layout needs them, pod cables drawn to their plugs, button cover closed from below, battery pack with cable seal and USB plug, housings checked for ways in for water. 365 g |
+| v0.5 wide goggle | `e687bdc1d6d304b68f461d97` | 2026-12-22 | KiCad boards B, E and F placed with all their components. Film between the camera cell and board B, flexes as laid out, bottom cover on M2 x 8 pan head screws, parts ready for the drawings in `parts/`. 367 g |
+| v0.5.1 wide goggle | `9e66711bbd093d878e10b9a5` | 2026-12-22 | Pod cables drawn up to board D, large parts of board D where its layout has them, one part number per shape for the grommets, strain reliefs and USB plugs. No metal part changed |

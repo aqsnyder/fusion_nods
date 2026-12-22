@@ -2,8 +2,8 @@
   "board": "D",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.4",
-    "version_id": "9334f5e61f4231c88b9e2d03",
+    "version": "v0.5.1",
+    "version_id": "9e66711bbd093d878e10b9a5",
     "tab": "Display pod"
   },
   "units": "mm",
@@ -91,12 +91,12 @@
       "part": "Screen supply converter",
       "side": "top",
       "at": [
-        13.0,
-        6.2
+        13.9,
+        6.6
       ],
       "size": [
-        3.0,
-        3.0
+        2.0,
+        2.0
       ],
       "height": 0.8
     },
@@ -104,21 +104,8 @@
       "part": "Supply inductor",
       "side": "top",
       "at": [
-        -13.0,
-        6.2
-      ],
-      "size": [
-        2.5,
-        2.0
-      ],
-      "height": 1.2
-    },
-    {
-      "part": "Supply inductor",
-      "side": "top",
-      "at": [
-        13.0,
-        -8.4
+        12.4,
+        -6.2
       ],
       "size": [
         2.5,

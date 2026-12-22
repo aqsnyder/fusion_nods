@@ -26,7 +26,7 @@ boards are being drawn in KiCad to fit the model. Nothing is built, ordered or m
 | Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 4.3-5.7 h on two 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
 | Field of view | 72 x 49 degrees at 1.00x, thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
 | Latency (design) | Under 5 ms low light, 7-8 ms thermal | Low light the same; thermal 26-27 ms (older core) |
-| Head-unit mass | About 385-405 g | Bench rig |
+| Head-unit mass | About 385-410 g | Bench rig |
 | Parts cost | About $13-16k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.4-4.8k of that |
 
 Every number above is a design estimate from the study until the [roadmap](docs/roadmap.md) replaces it with a
@@ -55,7 +55,7 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Bench adapter C, E and F drawn and routed; A, B and D in work |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.4 |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.5, with drawings for the metal ones |
 
 ## Documentation
 
