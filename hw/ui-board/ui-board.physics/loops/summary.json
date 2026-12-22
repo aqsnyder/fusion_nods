@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:41:11Z",
+ "board": {
+  "file": "ui-board.kicad_pcb",
+  "sha256": "8a3d803cdc8f4cc5174f75b39571f29d9ad7a87ee71c31920c4ef8e16264b60d",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "ff63625330ccba458827a88e3e502c78d1be39b5",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "ui-board.physics.toml",
+  "sha256": "9b6f2da4be491c9a6fe285ac6048b72349817302a03cfa0ae4450370f8d4b838"
+ },
+ "command": "kicad-physics all hw/ui-board/ui-board.kicad_pcb",
+ "check": "loops",
+ "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "status": "ok",
+ "loops": [
+  {
+   "name": "Flood: U1 VIN-GND, input cap C24 (100n 0402)",
+   "port": "U1:4-3",
+   "path": [
+    "C24:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 575,
+   "nets": [
+    "+BATT",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.4,
+   "notes": [
+    "6 neck(s) in the pours are narrower than the 0.4 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "margin_check": {
+    "margin_mm": 4.5,
+    "L_nH": 0.56,
+    "moved_pct": -2.9,
+    "area_mm2": 2.23,
+    "area_moved_pct": -20.4
+   },
+   "L_nH": 0.58,
+   "R_mOhm": 2.7,
+   "area_mm2": 2.8,
+   "area_flat_mm2": 2.8,
+   "area_standing_mm2": 0.09,
+   "over": [],
+   "status": "ok",
+   "plot": "loop1_Flood__U1_VIN_GND__input_cap_C24__100n_0402.png",
+   "model": "inputs/loop1_Flood__U1_VIN_GND__input_cap_C24__100n_0402.inp"
+  },
+  {
+   "name": "Spot: U2 VIN-GND, input cap C34 (100n 0402)",
+   "port": "U2:4-3",
+   "path": [
+    "C34:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 606,
+   "nets": [
+    "+BATT",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.4,
+   "notes": [
+    "2 neck(s) in the pours are narrower than the 0.4 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "margin_check": {
+    "margin_mm": 4.5,
+    "L_nH": 0.61,
+    "moved_pct": -1.0,
+    "area_mm2": 2.26,
+    "area_moved_pct": -9.9
+   },
+   "L_nH": 0.61,
+   "R_mOhm": 3.1,
+   "area_mm2": 2.51,
+   "area_flat_mm2": 2.51,
+   "area_standing_mm2": 0.11,
+   "over": [],
+   "status": "ok",
+   "plot": "loop2_Spot__U2_VIN_GND__input_cap_C34__100n_0402.png",
+   "model": "inputs/loop2_Spot__U2_VIN_GND__input_cap_C34__100n_0402.inp"
+  }
+ ],
+ "loops_since": {
+  "record": "2026-12-22T12:25:28Z",
+  "board_changed": true,
+  "loops": [
+   {
+    "name": "Flood: U1 VIN-GND, input cap C24 (100n 0402)",
+    "change": "same",
+    "was_L_nH": 0.58,
+    "was_status": "ok"
+   },
+   {
+    "name": "Spot: U2 VIN-GND, input cap C34 (100n 0402)",
+    "change": "same",
+    "was_L_nH": 0.61,
+    "was_status": "ok"
+   }
+  ],
+  "removed": [],
+  "couplings": [],
+  "couplings_removed": []
+ }
+}

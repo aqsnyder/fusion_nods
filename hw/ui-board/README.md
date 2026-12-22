@@ -1,0 +1,101 @@
+# Buttons and IR driver (board F)
+
+Three buttons and two constant-current drivers for 850 nm LEDs, a wide flood and a narrow spot (LL-6). It stands on
+the wearer's left side of the housing and connects to board A by one flat cable.
+
+**Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
+
+| | |
+|---|---|
+| Size | 25.6 x 23.1 mm, 4 layers, 1.0 mm, from `mechanical/ecad/ui-board_*` (Onshape v0.3) |
+| Layers | Outer side: buttons, their filters, fuse, bulk capacitors. L2 battery plane with a few signals, L3 solid ground. Inner side: drivers, logic, J1, J2 |
+| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
+| Checks (2026-12-22) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
+| kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
+| kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the PCBWay package from the commit with no failed check. Two warnings stay: the ODB++ file also counts the holes and fiducials, and no interactive BOM page is made |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: only J2 is not in KiCad's own library, and no vendor file for its 6-way version was found |
+
+Everything here is generated: see [`gen/README.md`](gen/README.md).
+
+## Circuit
+
+- **Supply.** 2S battery (6.0-8.4 V) through a 3 A fuse. 3.3 V from board A for the logic.
+- **Drivers.** One TPS92200D1 buck per channel. It holds 99 mV across a 0.11 ohm resistor, so 0.90 A, and 0.94 A
+  at most, whatever the FPGA or firmware does.
+- **Lights.** ams OSRAM SFH 4715B, 1.55 V typical and 1.85 V at most at 1 A. The flood is two in series, 3.7 V at
+  most, so both channels stay regulated down to an empty pack.
+- **Arm and strobe.** An LED is on only while `ILLUM_ARM` (microcontroller) and its strobe (FPGA) are both high.
+  Both are pulled low. They accept 1.8 V or 3.3 V logic.
+- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current.
+- **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower.
+- **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads 3.3 V: treat it as a fault.
+
+## Cable to board A (J1, Hirose FH12-20S-0.5SH, 20 way, 0.5 mm)
+
+| Pin | Net | Pin | Net |
+|---|---|---|---|
+| 1, 2, 19, 20 | GND | 10 | `ILLUM_ARM` |
+| 3, 4, 17, 18 | `VBAT_IN` | 11 | `SPOT_LEVEL` |
+| 5, 16 | not connected | 12 | `FLOOD_LEVEL` |
+| 6 | `+3V3` | 13 | `SPOT_STROBE` |
+| 7, 8, 9 | `BTN1`, `BTN2`, `BTN3` | 14 | `FLOOD_STROBE` |
+| | | 15 | `LED_TEMP` |
+
+Supply and ground are symmetrical, so a cable fitted the wrong way round does not short the battery.
+
+## Light cable (J2, Molex Pico-EZmate, 6 way, 1.2 mm)
+
+| Pin | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Net | Flood anode | Flood cathode | GND | `LED_TEMP` | Spot cathode | Spot anode |
+
+Pin 6 is nearest the front edge. The cable's plug is Molex 78172-0006. The wires leave downwards. KiCad's library stops at 5 ways, so the 6-way footprint
+is its 5-way made one pitch wider. **Its pads have not been checked against Molex's drawing, which could not be reached:
+do that before an order (Q-48).**
+
+## Simulation
+
+`ui-board.spice.toml` names the circuits. [TI has no SPICE model of the TPS92200](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/952238/tps92200-spice-or-tina-ti-model), so
+`spice-models/` holds stand-ins made from the data sheets. They answer whether the parts round the driver suit it, not
+how stable TI's own control loop is.
+
+- The LED current holds at 0.90 A from an empty pack (6.0 V, highest LED voltage) to a full one, and does not overshoot.
+- Light is steady *about 0.6 ms* after a cold start and gone *about 0.05 ms* after the strobe ends.
+- Level: 100 k at DIM loads the divider, so full current needs 84.5 % duty. At the 80 % first noted here it is 89 %.
+- The level settles in 2.5 ms and keeps between strobes. Without arm, the strobe does nothing.
+
+## Before it is used
+
+- **Strobe timing.** TI recommends 100 Hz to 2 kHz for this driver's PWM dimming. A 60 Hz strobe is below that;
+  the driver starts in about 0.5 ms and shuts down fully after 36 ms off. Measure the turn-on delay (Q-46).
+- **Rolling shutter.** A strobe saves power only in the time all rows expose together. Otherwise the light must be
+  steady over the whole frame, or the picture shows bands.
+- **Never plug an LED in live.** With no LED the output sits at the battery voltage.
+- **Heat.** With both channels on without a pause the board gives off *about 1.1 W*, most of it in U1. In still air
+  that is far too hot (*over 150 K rise*). The housing model has a
+  2.4 mm soft pad (3.5 W/m.K, part FN-115) over the drivers and inductors, 18 x 13.4 mm. With it the hottest copper
+  is *about 70 °C* against a 45 °C housing, and *about 77 °C* if the pad works half as well as assumed.
+  **Fit the pad, or keep the light well below full time.**
+- **Eye safety.** The current limit is not an exposure limit. The IEC 62471 check needs the final LED and lens.
+
+## Possible sources
+
+Distributors that normally carry these makers. Stock and price were not checked, and nothing was ordered.
+
+| Refs | Part | Maker | Look at |
+|---|---|---|---|
+| U1, U2 | TPS92200D1DDCR | Texas Instruments | ti.com, DigiKey, Mouser |
+| U3, U4 | SN74LV1T08DCKR | Texas Instruments | ti.com, DigiKey, Mouser, LCSC |
+| U5, U6 | SN74LVC1G3157DCKR | Texas Instruments | ti.com, DigiKey, Mouser, LCSC |
+| L1, L2 | DFE252012F-4R7M=P2 | Murata | DigiKey, Mouser |
+| J1 | FH12-20S-0.5SH(55) | Hirose | DigiKey, Mouser, LCSC |
+| J2 | 78171-5006 (0781715006) | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
+| SW1-SW3 | SKQGAFE010 | Alps Alpine | Mouser, RS, LCSC |
+| F1 | 0467003.NR | Littelfuse | DigiKey, Mouser |
+| R25, R35 | ERJ-3BSFR11V | Panasonic | DigiKey, Mouser |
+| Other resistors | ERJ-2RKF series | Panasonic | DigiKey, Mouser |
+| Capacitors | GRM155, GRM188, GRM21 series | Murata | DigiKey, Mouser, LCSC |
+
+Every symbol carries its `MPN` and `Manufacturer`. The Molex 3D model is a plain stand-in box.

@@ -1,0 +1,78 @@
+* Flood driver: two LEDs: 8 parts from ui-board.kicad_sch
+
+.param vf_more=0
+
+* parts
+CC23 n_BATT 0 1e-05
+CC24 n_BATT 0 1e-07
+CC25 n_Net_U1_BOOT n_Illuminator_drivers_FLOOD_SW 1e-07
+CC26 n_Illuminator_drivers_FLOOD_LED_A 0 1e-05
+XJ2 n_Illuminator_drivers_FLOOD_LED_A n_Illuminator_drivers_FLOOD_LED_K 0 n_LED_TEMP n_Illuminator_drivers_SPOT_LED_K n_Illuminator_drivers_SPOT_LED_A LIGHTS
+LL1 n_Illuminator_drivers_FLOOD_SW L1_dcr 4.7e-06
+RL1_dcr L1_dcr n_Illuminator_drivers_FLOOD_LED_A 0.19
+RR25 n_Illuminator_drivers_FLOOD_LED_K 0 0.11
+XU1 n_Illuminator_drivers_FLOOD_LED_K n_Illuminator_drivers_FLOOD_DIM 0 n_BATT n_Illuminator_drivers_FLOOD_SW n_Net_U1_BOOT TPS92200D1
+
+* sources
+V_n_BATT n_BATT 0 DC 7.4
+V_n_Illuminator_drivers_FLOOD_DIM n_Illuminator_drivers_FLOOD_DIM 0 PULSE(0 1.25 20u 100n 100n 1.5m 10m)
+
+* models
+.subckt LIGHTS fa fk gnd ntc sk sa
+.model IRED D(IS={2.55e-13*exp(-vf_more/0.05)} N=1.934 RS=0.1)
+D1 fa f1 IRED
+D2 f1 fk IRED
+D3 sa sk IRED
+R1 fa gnd 10meg
+R2 sa gnd 10meg
+R3 sk gnd 10meg
+Rt ntc gnd 10k
+.ends LIGHTS
+* TPS92200D1 buck LED driver, a stand-in written for board F from TI's data sheet SLVSER4B. Not TI's model.
+* From the data sheet: 99 mV reference, analog dimming 5 to 99 mV over 0.65 to 1.2 V on DIM, 0.5 ms soft start,
+* 1 MHz, 75 ns minimum on time, 150 and 90 mohm switches, 3.3 A high-side limit, start at 3.7 V.
+* Guesses: slope compensation (0.6 A/us), the integrator's speed (3e5 A/s for 1 V of error), and that the integrator
+* holds its value while DIM is low. Not modelled: the 36 ms shut-down, retry after a fault, over-temperature.
+.subckt TPS92200D1 fb dim gnd vin sw boot
+Rboot boot gnd 10meg
+Rfb fb gnd 10meg
+Rdim dim gnd 10meg
+* on or off, with 1 us of delay
+Ben e0 0 V = (v(dim,gnd) > 0.5 && v(vin,gnd) > 3.7) ? 1 : 0
+Ren e0 en 1k
+Cen en 0 1n
+* soft start: 0 to 1 in 0.5 ms of being on, then it stays
+Bss 0 ss I = (v(en) > 0.5 && v(ss) < 1) ? 2e-6 : 0
+Css ss 0 1n IC=0
+Rss ss 0 1e12
+Bref ref 0 V = v(ss) * min(0.099, max(0.005, 0.005 + (v(dim,gnd) - 0.65) * 0.094/0.55))
+* integrator: v(comp) is the peak current it asks for, 1 V for 1 A, 0 to 3.3 A
+Bea 0 comp I = v(en) > 0.5 ? ((v(comp) < 3.3 || v(ref) < v(fb,gnd)) && (v(comp) > 0 || v(ref) > v(fb,gnd)) ? 3e-4*(v(ref) - v(fb,gnd)) : 0) : 0
+Ccomp comp 0 1n IC=0
+Rcomp comp 0 1e12
+* clock, slope and latch
+Vclk clk 0 PULSE(0 1 0 5n 5n 70n 1u)
+Vslope slope 0 PULSE(0 0.6 0 990n 5n 5n 1u)
+Bq q0 0 V = v(clk) > 0.5 ? 1 : ((i(Vhs) + v(slope) > v(comp)) ? 0 : (v(q) > 0.5 ? 1 : 0))
+Rq q0 q 1k
+Cq q 0 3p IC=0
+* power stage
+Vhs vin h 0
+Bhs h sw I = v(h,sw) * (v(en) > 0.5 && v(q) > 0.5 ? 6.67 : 1e-7)
+Bls sw gnd I = v(sw,gnd) * (v(en) > 0.5 && v(q) < 0.5 ? 11.1 : 1e-7)
+.model BODY D(IS=1e-9 N=1 RS=0.05)
+Dls gnd sw BODY
+Dhs sw h BODY
+Csw sw gnd 100p
+.ends TPS92200D1
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 2e-08 0.002 0 2e-08
+wrdata start-and-stop-7-4-v-typical-leds.tran v(n_Illuminator_drivers_FLOOD_LED_K) v(n_Illuminator_drivers_FLOOD_LED_A)
+quit
+.endc
+.end

@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T12:42:49Z",
+ "schematic": {
+  "file": "ui-board.kicad_sch",
+  "sha256": "5eca5e1ec87133f2d76ebba43fd94c29fb60223652aa69be8c2cf1c93338c290",
+  "files": [
+   "ui-board.kicad_sch",
+   "interface.kicad_sch",
+   "illuminator.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "1c45ea75496a5e29f6292f9394726b01b8c61170",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "ui-board.spice.toml",
+  "sha256": "c4c5caefd1693c7413cbd5616f10705cc39c016fbe51b13f09c6045e829af395"
+ },
+ "models_sha256": "a2aeb15d5c39155307baffc27ab82e7e201ace840eb34547d6781afc464f437e",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run hw/ui-board/ui-board.kicad_sch",
+ "circuit": "Flood: level, arm and strobe to DIM",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C21",
+  "C22",
+  "R1",
+  "R21",
+  "R22",
+  "R23",
+  "R24",
+  "U3",
+  "U5"
+ ],
+ "models": {
+  "U3": "SN74LV1T08DCKR",
+  "U5": "SN74LVC1G3157DCKR"
+ },
+ "placeholders": {
+  "U3": "a perfect gate that switches at 1.0 V with 5 ns delay and 25 ohm of output resistance",
+  "U5": "two perfect switches of 10 ohm that change over at half the supply, without charge injection"
+ },
+ "left_out": {},
+ "boundary": [
+  "/Illuminator drivers/FLOOD_DIM"
+ ],
+ "nodes": {
+  "+3V3": "n_3V3",
+  "/Illuminator drivers/FLOOD_REF": "n_Illuminator_drivers_FLOOD_REF",
+  "ILLUM_ARM": "n_ILLUM_ARM",
+  "FLOOD_STROBE": "n_FLOOD_STROBE",
+  "FLOOD_LEVEL": "n_FLOOD_LEVEL",
+  "/Illuminator drivers/FLOOD_DIM": "n_Illuminator_drivers_FLOOD_DIM",
+  "/Illuminator drivers/FLOOD_ON": "n_Illuminator_drivers_FLOOD_ON"
+ },
+ "analyses": [
+  {
+   "name": "Full current: 84.5 % PWM at 50 kHz",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.2",
+     "measure": "mean",
+     "from": 0.005,
+     "to": 0.006,
+     "min": 1.17,
+     "max": 1.23,
+     "value": 1.2032463763139198,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U1.2",
+     "measure": "pp",
+     "from": 0.005,
+     "to": 0.006,
+     "max": 0.02,
+     "value": 0.00716528999999988,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U1.2",
+     "measure": "min",
+     "from": 0.0025,
+     "to": 0.006,
+     "min": 1.15,
+     "value": 1.18992527,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "Lowest current: 46 % PWM at 50 kHz",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.2",
+     "measure": "mean",
+     "from": 0.005,
+     "to": 0.006,
+     "min": 0.62,
+     "max": 0.67,
+     "value": 0.6549850424074897,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U1.2",
+     "measure": "min",
+     "from": 0.004,
+     "to": 0.006,
+     "min": 0.6,
+     "value": 0.647873467,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "Strobe at 1.8 V, level already settled",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.2",
+     "measure": "max",
+     "from": 0.001,
+     "to": 0.00499,
+     "max": 0.3,
+     "value": 1.27232769e-08,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U1.2",
+     "measure": "min",
+     "from": 0.00501,
+     "to": 0.00599,
+     "min": 1.15,
+     "value": 1.20950492,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U1.2",
+     "measure": "max",
+     "from": 0.00601,
+     "to": 0.008,
+     "max": 0.3,
+     "value": 1.27107784e-08,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "Strobe without arm",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.2",
+     "measure": "max",
+     "max": 0.3,
+     "value": 1.27242249e-08,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-22T12:24:09Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

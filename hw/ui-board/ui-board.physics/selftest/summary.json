@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:41:11Z",
+ "board": {
+  "file": "ui-board.kicad_pcb",
+  "sha256": "8a3d803cdc8f4cc5174f75b39571f29d9ad7a87ee71c31920c4ef8e16264b60d",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "ff63625330ccba458827a88e3e502c78d1be39b5",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "ui-board.physics.toml",
+  "sha256": "9b6f2da4be491c9a6fe285ac6048b72349817302a03cfa0ae4450370f8d4b838"
+ },
+ "command": "kicad-physics all hw/ui-board/ui-board.kicad_pcb",
+ "check": "selftest",
+ "status": "ok",
+ "selftest": {
+  "nets_checked": 30,
+  "split": [],
+  "copper_without_pads": 0,
+  "drc_report": false,
+  "notes": [],
+  "status": "ok",
+  "since": {
+   "record": "2026-12-22T12:25:28Z",
+   "board_changed": true,
+   "newly_split": [],
+   "no_longer_split": []
+  },
+  "plot": "copper.png"
+ }
+}

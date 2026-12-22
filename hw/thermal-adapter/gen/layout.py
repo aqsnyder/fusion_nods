@@ -1005,7 +1005,7 @@ def drop_stubs(board):
             bb = p.GetBoundingBox()
             pads.append(((F, B) if p.HasHole() else (fp.GetLayer(),),
                          (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))))
-    names = {'F.Cu': F, 'B.Cu': B}
+    names = {'F.Cu': F, 'B.Cu': B, 'In1.Cu': IN1, 'In2.Cu': IN2}
     text = open(PCB, encoding='utf-8').read()
     seg = re.compile(r'\t\(segment\n\t\t\(start ([-\d.]+) ([-\d.]+)\)\n\t\t\(end ([-\d.]+) ([-\d.]+)\)\n'
                      r'(?:\t\t.*\n)*?\t\t\(layer "([^"]+)"\)\n(?:\t\t.*\n)*?\t\)\n')
