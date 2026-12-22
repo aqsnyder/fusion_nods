@@ -1,0 +1,105 @@
+{
+ "name": "eyepiece-40",
+ "note": "Straight eyepiece for today's 38 x 30 degree picture: two glass lenses (lanthanum and dense flint) and two plastic aspheres",
+ "efl": 17.0,
+ "eye_relief": 22.0,
+ "pupil": 8.0,
+ "display": [
+  11.846,
+  8.986
+ ],
+ "picture_radius": 7.434,
+ "edge_deg": 23.62,
+ "pixel": 0.00823,
+ "fold": null,
+ "surfaces": [
+  {
+   "radius": 42.9918,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 6.6636,
+   "material": "ohara:S-LAL18",
+   "semi": 15.14
+  },
+  {
+   "radius": -51.6185,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.1318,
+   "material": null,
+   "semi": 15.25
+  },
+  {
+   "radius": 14.9083,
+   "conic": -1.0,
+   "a4": 2.57494e-05,
+   "a6": -3.12782e-07,
+   "a8": 3.15526e-09,
+   "a10": -8.93998e-12,
+   "thickness": 8.8217,
+   "material": "COP",
+   "semi": 14.18
+  },
+  {
+   "radius": 29.5332,
+   "conic": -1.0,
+   "a4": -0.000304182,
+   "a6": 2.74404e-06,
+   "a8": -1.22312e-08,
+   "a10": 2.09783e-11,
+   "thickness": 0.1377,
+   "material": null,
+   "semi": 13.36
+  },
+  {
+   "radius": 43.8167,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 6.5265,
+   "material": "ohara:S-NPH1",
+   "semi": 12.31
+  },
+  {
+   "radius": 15.7157,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.1376,
+   "material": null,
+   "semi": 8.69
+  },
+  {
+   "radius": 7.3555,
+   "conic": -1.0,
+   "a4": -0.0006361,
+   "a6": -6.02412e-07,
+   "a8": 2.79626e-08,
+   "a10": 2.07072e-10,
+   "thickness": 1.7973,
+   "material": "COP",
+   "semi": 8.63
+  },
+  {
+   "radius": 10.5643,
+   "conic": -1.0,
+   "a4": 0.000212246,
+   "a6": -1.35727e-06,
+   "a8": -2.40917e-08,
+   "a10": -1.29983e-10,
+   "thickness": 3.9888,
+   "material": null,
+   "semi": 7.71
+  }
+ ]
+}

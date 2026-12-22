@@ -1,0 +1,71 @@
+{
+ "design": "pancake-12",
+ "builds": 400,
+ "limits": {
+  "fine": {
+   "centre": 0.02,
+   "tilt": 0.05,
+   "wedge": 0.02,
+   "thick": 0.02,
+   "radius": 0.001,
+   "index": 0.0005
+  },
+  "standard": {
+   "centre": 0.05,
+   "tilt": 0.1,
+   "wedge": 0.05,
+   "thick": 0.05,
+   "radius": 0.0025,
+   "index": 0.001
+  }
+ },
+ "results": {
+  "perfect": {
+   "centre": {
+    "median": 0.18,
+    "nine_in_ten": 0.18
+   },
+   "ten": {
+    "median": 0.45,
+    "nine_in_ten": 0.45
+   },
+   "twenty": {
+    "median": 0.79,
+    "nine_in_ten": 0.79
+   }
+  },
+  "fine": {
+   "centre": {
+    "median": 0.17,
+    "nine_in_ten": 0.23
+   },
+   "ten": {
+    "median": 0.47,
+    "nine_in_ten": 0.52
+   },
+   "twenty": {
+    "median": 0.84,
+    "nine_in_ten": 0.93
+   }
+  },
+  "standard": {
+   "centre": {
+    "median": 0.19,
+    "nine_in_ten": 0.27
+   },
+   "ten": {
+    "median": 0.53,
+    "nine_in_ten": 0.67
+   },
+   "twenty": {
+    "median": 0.95,
+    "nine_in_ten": 1.27
+   }
+  }
+ },
+ "angles_deg": [
+  0,
+  10.0,
+  20.0
+ ]
+}

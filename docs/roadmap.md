@@ -30,7 +30,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Space layout of the head unit and battery pack in Onshape, with masses, clearances and board outlines. Layout v0.1, 2026-12-22 ([Mechanical](mechanical.md)).
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
 - [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the bridge's rear face in the model are real dimensions.
-- [ ] First eyepiece ray trace (Q-21). **Done when** the eyepiece's length, diameter and mass in the layout come from a prescription.
+- [ ] First eyepiece ray trace (Q-21). [Traced 2026-12-22](display-optics.md#eyepiece-ray-trace-results-2026-12-22); it goes into the layout once Q-33 is chosen. **Done when** the eyepiece's length, diameter and mass in the layout come from a prescription.
 - [ ] Board D schematic and placement in its 27 x 27 mm outline. **Done when** ERC is clean, the placement fits the height limits and Q-31 has a way count.
 - [ ] Board A pin plan and package choice (Q-30, Q-8), then a trial placement in 64 x 42 mm.
 - [x] Eye pod, bridge, thermal core housing and battery pack modelled as real parts, in an assembly that moves. Model v0.2, 2026-12-22 ([Mechanical](mechanical.md)).

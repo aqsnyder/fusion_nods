@@ -1,89 +1,147 @@
 {
   "board": "B",
-  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.2.1 parts",
-    "version_id": "0529d858ca836542afe7ceb6",
-    "tab": "Head unit layout"
+    "version": "v0.3",
+    "version_id": "",
+    "tab": "Camera module"
   },
   "units": "mm",
-  "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
+  "axes": "seen from the front of the goggle; +x = the wearer's left, +y = up; origin on the optical axis",
   "outline": {
-    "width": 27.0,
-    "height": 27.0,
-    "thickness": 1.2
+    "x": [
+      -11.7,
+      11.7
+    ],
+    "y": [
+      -11.7,
+      11.7
+    ],
+    "thickness": 1.2,
+    "file": "sensor-board_outline.dxf"
   },
-  "mounting_holes": [
+  "holes": [
     {
-      "x": -11.5,
-      "y": -11.5,
+      "x": -10.2,
+      "y": -10.2,
       "drill": 1.7
     },
     {
-      "x": -11.5,
-      "y": 11.5,
+      "x": -10.2,
+      "y": 10.2,
       "drill": 1.7
     },
     {
-      "x": 11.5,
-      "y": -11.5,
+      "x": 10.2,
+      "y": -10.2,
       "drill": 1.7
     },
     {
-      "x": 11.5,
-      "y": 11.5,
+      "x": 10.2,
+      "y": 10.2,
       "drill": 1.7
-    }
-  ],
-  "dowel_holes": [
-    {
-      "x": -11.9,
-      "y": 0,
-      "drill": 1.5
-    },
-    {
-      "x": 11.9,
-      "y": 0,
-      "drill": 1.5
     }
   ],
   "height_limits": {
     "top": [
       {
-        "where": "image plane height above the board, estimate",
-        "max_mm": 1.5
-      },
-      {
-        "where": "4.2 mm squares at the corners and 2.8 x 4 mm at each dowel: pod posts sit here",
-        "max_mm": 0.0
+        "where": "the image sensor only; the camera cell sits on the rest",
+        "max_mm": 0
       }
     ],
     "bottom": [
       {
-        "where": "3 mm circles at the screws, for the 4.0 mm spacers",
-        "max_mm": 0.0
+        "where": "4 mm circles at the holes: screw heads",
+        "max_mm": 0
       },
       {
-        "where": "elsewhere",
-        "max_mm": 1.8
+        "where": "elsewhere, up to the rear cover less the flex",
+        "max_mm": 1.4
       }
     ]
   },
-  "connectors": [
+  "placed_in_the_model": [
     {
-      "to": "To board D",
+      "part": "Camera flex connector",
       "side": "bottom",
       "at": [
-        0,
-        -3.0
+        0.0,
+        -7.4
       ],
-      "note": "Hirose DF40C-60DP-0.4V(51); 4.0 mm stack; position to match FRAMOS FSM-IMX585"
+      "size": [
+        17.0,
+        3.6
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "Oscillator",
+      "side": "bottom",
+      "at": [
+        7.0,
+        -1.0
+      ],
+      "size": [
+        2.5,
+        2.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Sensor regulator",
+      "side": "bottom",
+      "at": [
+        -6.0,
+        4.0
+      ],
+      "size": [
+        2.0,
+        2.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Sensor regulator",
+      "side": "bottom",
+      "at": [
+        0.0,
+        4.0
+      ],
+      "size": [
+        2.0,
+        2.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Sensor regulator",
+      "side": "bottom",
+      "at": [
+        6.0,
+        4.0
+      ],
+      "size": [
+        2.0,
+        2.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Image sensor IMX585-AAMJ1",
+      "side": "top",
+      "at": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        20.0,
+        16.8
+      ],
+      "height": 1.4
     }
   ],
   "notes": [
-    "Sensor optical centre on the board centre, within 0.1 mm. Top side faces the lens.",
-    "Mount rotated 180 degrees (or use the reversed readout) so the image is read top first, as the panel is written.",
-    "Dowel holes locate the board (MEC-6): 1.50 to 1.55 mm finished, not plated. Dowels are ISO 2338 1.5 x 14."
+    "Image centre on the board's origin within 0.1 mm. The camera cell is focused and squared to this board on the bench, then the two stay together.",
+    "One design for both cameras."
   ]
 }

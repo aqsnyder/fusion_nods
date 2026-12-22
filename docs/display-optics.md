@@ -39,22 +39,74 @@ The panel is 21.44 x 15.62 x 1.48 mm. Its 81-way, 0.2 mm pitch tail leaves the t
 panel and reaches about 18 mm, so the connector is on the eye side of board D. The active area sits 0.65 mm below the
 panel's centre: centre the active area, not the panel, on the optical axis.
 
-## Eyepiece
+## Eyepiece: ray-trace results (2026-12-22)
 
-Nothing off the shelf meets the whole requirement at low mass, so there are two steps.
+Four lenses were designed, traced in Optiland, and traced again in RayOptics; the two agree to 0.0004 um. The scripts,
+prescriptions and full numbers are in
+[mechanical/optics](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/optics).
 
-| Step | Part | Purpose |
-|---|---|---|
-| Bench | Commercial 18 mm long-eye-relief astronomy eyepiece, $60-150, 100-200 g | Proves the image and sets the real requirements |
-| Final | Three or four element custom design from catalogue lenses or moulded PMMA singlets, target under 40 g | Its own design task with a ray trace (Q-21) |
+![Cross-sections of three eyepieces at one scale, with rays from the eye to the screen](assets/img/optics-layout.png)
 
-Requirement summary: field stop at least 15 mm, eye relief at least 20 mm, exit pupil at least 8 mm, dioptre
-range -4 to +2 (0.29 mm of display travel per dioptre at 17 mm), distortion matched to or corrected against the
-objective.
+A **pancake lens** folds the light: it crosses the lens, bounces off a half mirror, bounces off a polariser film and crosses
+again. The mirror does most of the bending, which adds no colour error, and the path fits in a third to two thirds of the depth.
 
-The [mechanical model](mechanical.md) reserves 32 mm from the last eyepiece surface to the display and a 32 mm cell
-diameter: an 8 mm pupil at 22 mm eye relief needs a clear aperture of about 27 mm. Both are estimates until the ray
-trace.
+| | Tube eyepiece | Pancake like those on sale | Custom pancake |
+|---|---|---|---|
+| Screen | ECX335S, 15.8 mm wide | 1.03", 18.4 mm square | 1.03", 18.4 mm square |
+| View the lens can show | 50 degrees | 90 degrees | 72 degrees |
+| Eye relief | 22 mm | 12 mm | 20 mm |
+| Lens to screen | 29 mm | 10 mm | 19 mm |
+| Lens mass per eye | 30 g | 6 g | 15 g |
+| Blur at the centre, 10 and 20 degrees out | 1.5, 1.6, 2.3 pixels | 0.6, 0.7, 1.0 pixels | 0.2, 0.8, 0.8 pixels |
+| Pixels per degree at the centre | 37 | 31 | 37 |
+| Half the light still arrives with the eye straight ahead out to | 59 degrees | 93 degrees | 76 degrees |
+
+The middle column is a stand-in: my own design to the sellers' published figures, because they do not publish the prescription.
+
+![Where the rays from one point land, for each lens and view angle](assets/img/optics-spots.png)
+
+![Blur against view angle, with the eye still and with the eye turned](assets/img/optics-sharpness.png)
+
+What it shows:
+
+- **The tube eyepiece is limited by colour.** At 20 degrees the green light alone spreads over more than four pixels. More glass
+  would fix part of it, at more than 30 g per eye.
+- **The custom pancake is sharp to the pixel out to about 22 degrees either side**, and is still usable at 36. It is the best of
+  the four.
+- **Looking around works to about 18 degrees.** When the eye turns further, its pupil leaves the sharp zone in every design here,
+  so beyond that you turn your head, as with any night vision goggle.
+- **The custom pancake can be made.** Out of 400 paper builds with ordinary machining (0.05 mm off centre, 0.1 degree tilt), nine
+  in ten stay at or under 1.0 pixel at 20 degrees.
+- **The bought module can sit further away.** At 20 mm instead of 12 mm the stand-in still shows about 75 degrees, but is only sharp
+  within about 18 degrees of the centre.
+
+{: .guess }
+Not in the ray trace: ghost images of bright lamps, which every pancake lens has to some degree; the flatness of the polariser
+film, which must be about 0.3 arcminutes; and what a custom pancake costs. No quote has been asked for.
+
+## Which layout (Q-33)
+
+![What each layout shows, in degrees](assets/img/optics-coverage.png)
+
+The camera lens sets how much is seen, the eyepiece how much can be shown. The Kowa lenses fill an 11 mm circle on the sensor, which
+cuts the corners of the wide pictures.
+
+| | Tubes today | Tubes, whole sensor | Wide pancake goggle |
+|---|---|---|---|
+| Low-light picture | 38 x 30 degrees | 49 x 29 degrees | 69 x 43 degrees |
+| Picture area against today | 1 | 1.2 | 2.4 |
+| Camera lens | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 8 mm f/1.4, up to 90 g |
+| Light per square degree of view | 1 | 1 | 0.44, so 1.5 times the noise |
+| Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 24 (48 unbinned, in better light) |
+| Furthest point ahead of the eyes | 119 mm | 119 mm | *about 75 mm, cameras on the brow* |
+| Head unit | 535 g modelled | *about 550 g* | *about 500 g* |
+| Pull on the neck (mass times distance) | 1 | *1* | *about half* |
+| Parallax | none | none | *cameras about 40 mm above the eyes* |
+| Screen drive | LVDS, 1920x1080 | LVDS, 1920x1080 | MIPI DSI, 1920 pixels wide, scaled 1.33x inside the panel |
+| Screen power, each | 0.4 W at 120 cd/m2 | 0.4 W at 120 cd/m2 | *0.5-1 W when dim*; 1.6 W at 1800 cd/m2 |
+
+Figures in italics are estimates until the wide goggle is modelled. Both Kowa lenses have the same C-mount, so the wide goggle can
+also carry the 12 mm lens and show a quieter 49 degree picture inside its 72 degree view.
 
 ## Layout and parallax
 

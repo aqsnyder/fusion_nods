@@ -1,0 +1,64 @@
+{
+ "name": "pancake-12",
+ "note": "Stand-in for the pancake modules on sale. My own design to their published figures (90 degrees, 12 mm eye relief, 20x or 12.5 mm focal length, 25 percent distortion), not the maker's prescription",
+ "efl": 12.5,
+ "eye_relief": 12.0,
+ "pupil": 8.0,
+ "display": [
+  18.432,
+  18.432
+ ],
+ "picture_radius": 9.337,
+ "edge_deg": 45.0,
+ "pixel": 0.0072,
+ "fold": [
+  1,
+  3
+ ],
+ "surfaces": [
+  {
+   "radius": -247.0169,
+   "conic": -1.0,
+   "a4": -8.97223e-05,
+   "a6": 3.83013e-07,
+   "a8": 1.09246e-09,
+   "a10": -6.97967e-12,
+   "thickness": 1.7908,
+   "material": "PMMA",
+   "semi": 14.35
+  },
+  {
+   "radius": -31.2482,
+   "conic": -1.0,
+   "a4": -1.67212e-05,
+   "a6": 2.69941e-07,
+   "a8": -3.68803e-10,
+   "a10": -5.81144e-13,
+   "thickness": 0.1406,
+   "material": null,
+   "semi": 15.27
+  },
+  {
+   "radius": -27.7051,
+   "conic": -1.0,
+   "a4": 5.18628e-05,
+   "a6": -4.66328e-08,
+   "a8": -8.6763e-10,
+   "a10": 2.72215e-12,
+   "thickness": 6.7201,
+   "material": "COP",
+   "semi": 15.39
+  },
+  {
+   "radius": -24.3416,
+   "conic": -1.0,
+   "a4": -7.84728e-06,
+   "a6": -5.18273e-09,
+   "a8": 7.79982e-11,
+   "a10": 2.32878e-15,
+   "thickness": 1.5137,
+   "material": null,
+   "semi": 17.25
+  }
+ ]
+}

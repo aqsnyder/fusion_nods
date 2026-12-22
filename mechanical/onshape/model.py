@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The goggle's real CAD model: builds the part studios from goggle.fs and checks them.
 
-    python3 mechanical/onshape/model.py push            # variables, feature studio, the four part studios
+    python3 mechanical/onshape/model.py push            # variables, feature studio, the four part studios; "push pod" for one
     python3 mechanical/onshape/model.py assemble        # one subassembly per unit, then the goggle with its mates
     python3 mechanical/onshape/model.py pose 58         # slide the pods to an eye spacing; 64 is the resting value
     python3 mechanical/onshape/model.py clash           # solid overlaps inside each unit and across the slide's travel
@@ -9,6 +9,7 @@
 
 The stack-up is the variable table in layout.py. Onshape credentials are added by the session's proxy.
 """
+import csv
 import json
 import pathlib
 import sys
@@ -19,7 +20,10 @@ import layout
 HERE = pathlib.Path(__file__).resolve().parent
 FS_TAB = "Goggle parts (features)"
 TOP = "Goggle"
-STUDIOS = {"pod": ("Eye pod", "eyePod"), "bridge": ("Bridge", "bridge"), "thermal": ("Thermal core", "thermalCore"), "pack": ("Battery pack", "batteryPack")}
+STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
+COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
+LENS = HERE.parent / "optics/designs/pancake-20.json"
+SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
@@ -33,17 +37,35 @@ def ensure(call, kind, name, els):
     return els[name]
 
 
+def source():
+    """goggle.fs with the lens prescription and the shopping list filled in."""
+    d = json.loads(LENS.read_text())
+    at, rows = layout.evaluate()["eye_relief"], []
+    for s in d["surfaces"]:
+        rows.append([at, 1 / s["radius"] if s["radius"] else 0.0, s["a4"], s["a6"], s["a8"], s["a10"], s["semi"]])
+        at += s["thickness"]
+    q = lambda t: json.dumps(t.strip(), ensure_ascii=False)
+    shop = {}
+    if SHOP.exists():
+        for r in csv.DictReader(SHOP.open()):
+            price = f"${r['price_usd']} ({r['checked']})" if r["price_usd"] else ""
+            shop[r["part"]] = [r["maker"], r["makers_number"], r["buy"], price]
+    fs = (HERE / "goggle.fs").read_text()
+    fs = fs.replace("const LENS = [];", "const LENS = [" + ", ".join("[" + ", ".join(f"{x:.9g}" for x in r) + "]" for r in rows) + "];")
+    return fs.replace("const SHOP = {};", "const SHOP = {" + ", ".join(f"{q(k)} : [{', '.join(q(x) for x in v)}]" for k, v in shop.items()) + "};")
+
+
 def push(*only):
     call = layout.session()
     els = elements(call)
     fs = f"/featurestudios{BASE}/e/" + ensure(call, "featurestudios", FS_TAB, els)
-    cur, src = call("GET", fs), (HERE / "goggle.fs").read_text()
+    cur, src = call("GET", fs), source()
     if cur.get("contents") != src:
         call("POST", fs, {"contents": src, "serializationVersion": cur["serializationVersion"], "sourceMicroversion": cur["sourceMicroversion"]})
     specs = {s["featureType"]: s["namespace"] for s in call("GET", fs + "/featurespecs").get("featureSpecs", [])}
     if len(specs) != len(STUDIOS):
         sys.exit("the feature studio does not compile")
-    layout.set_variables(call, layout.tabs(call))
+    layout.set_variables(call)
     bad = 0
     for key, (name, ftype) in STUDIOS.items():
         if only and key not in only:
@@ -137,7 +159,7 @@ def assemble():
     units = {key: unit(call, els, name) for key, (name, _) in STUDIOS.items()}
     top = ensure(call, "assemblies", TOP, els)
     have = [i["name"].rsplit(" <", 1)[0] for i in definition(call, top)["rootAssembly"]["instances"]]
-    for key, count in (("bridge", 1), ("thermal", 1), ("pod", 2), ("pack", 1)):
+    for key, count in COUNT.items():
         for _ in range(count - have.count(f"{STUDIOS[key][0]} assembly")):
             call("POST", f"/assemblies{BASE}/e/{top}/instances", {"documentId": layout.DOC, "elementId": units[key][0], "isAssembly": True})
     ids = {}
@@ -152,10 +174,11 @@ def assemble():
     bad = sum(u[2] for u in units.values())
     bad += add(call, top, origin("Eyes"))
     eyes = next(f["featureId"] for f in call("GET", f"/assemblies{BASE}/e/{top}/features")["features"] if f["name"] == "Eyes")
-    bad += add(call, top, mate("Bridge at the eyes", "FASTENED", at("bridge", "eyes"), ([], eyes)))
-    bad += add(call, top, mate("Thermal core on bridge", "FASTENED", at("thermal", "seat"), at("bridge", "seat")))
-    bad += add(call, top, mate("Left pod on rods", "SLIDER", at("pod", "slide"), at("bridge", "slide"), (lo, hi)))
-    bad += add(call, top, mate("Right pod on rods", "SLIDER", at("pod", "slide", 1), at("bridge", "slide"), (-hi, -lo)))
+    bad += add(call, top, mate("Sensor head at the eyes", "FASTENED", at("head", "eyes"), ([], eyes)))
+    bad += add(call, top, mate("Left camera", "FASTENED", at("camera", "seat"), at("head", "camL")))
+    bad += add(call, top, mate("Right camera", "FASTENED", at("camera", "seat", 1), at("head", "camR")))
+    bad += add(call, top, mate("Left pod on pins", "SLIDER", at("pod", "slide"), at("head", "slide"), (lo, hi)))
+    bad += add(call, top, mate("Right pod on pins", "SLIDER", at("pod", "slide", 1), at("head", "slide"), (-hi, -lo)))
     pose(call=call)
     sys.exit(1 if bad else 0)
 
@@ -170,7 +193,7 @@ def pose(ipd=64, call=None):
     # the pack's place is nominal: 210 mm behind the eyes and 40 mm above them, about the back of a helmet
     call("POST", path + "/occurrencetransforms", {"isRelative": False, "occurrences": [{"path": [pack]}],
                                                   "transform": [-1, 0, 0, 0, 0, -1, 0, 0.210, 0, 0, 1, 0.040, 0, 0, 0, 1]})
-    want = {"Left pod on rods": half, "Right pod on rods": -half}
+    want = {"Left pod on pins": half, "Right pod on pins": -half}
     values = [{**m, "translationZ": want[m["mateName"]]} for m in call("GET", path + "/matevalues")["mateValues"] if m["mateName"] in want]
     call("POST", path + "/matevalues", {"mateValues": values})
     got = {m["mateName"]: m["translationZ"] * 1000 for m in call("GET", path + "/matevalues")["mateValues"] if m["mateName"] in want}
@@ -194,7 +217,7 @@ def mass():
         print(f"\n{name}: {len(parts)} parts, {total[key]:.0f} g")
         for (n, t), (q, g) in sorted(rows.items()):
             print(f"  {n:7} {q:2} x {t:45} {g:6.1f} g")
-    print(f"\nHead unit: 2 pods + bridge + thermal core = {2 * total['pod'] + total['bridge'] + total['thermal']:.0f} g; pack {total['pack']:.0f} g")
+    print(f"\nHead unit: 2 pods + 2 cameras + sensor head = {2 * total['pod'] + 2 * total['camera'] + total['head']:.0f} g; pack {total['pack']:.0f} g")
 
 
 def solids(call, els, key):
@@ -237,10 +260,14 @@ def clash(limit=0.02):
 
     for key, parts in unit_solids.items():
         report(STUDIOS[key][0], itertools.combinations(parts, 2))
-    fixed = unit_solids["bridge"] + unit_solids["thermal"]
-    report("Bridge to thermal core", itertools.product(unit_solids["bridge"], unit_solids["thermal"]))
+    v = layout.evaluate()
+    move = lambda key, x, z=0: [(n, s.translate((x, 0, z))) for n, s in unit_solids[key]]
+    cameras = [move("camera", s * v["cam_x"], v["cam_z"]) for s in (1, -1)]
+    report("Cameras", itertools.product(cameras[0] + cameras[1], unit_solids["head"]))
     for ipd in (58, 64, 72):
-        left, right = ([(n, s.translate((x, 0, 0))) for n, s in unit_solids["pod"]] for x in (ipd / 2, -ipd / 2))
+        left, right = move("pod", ipd / 2), move("pod", -ipd / 2)
+        # the pod cables are flexible; they and the plugs are drawn for 64 mm
+        fixed = cameras[0] + cameras[1] + [p for p in unit_solids["head"] if ipd == 64 or not p[0].startswith(("Pod cable", "Pod plug"))]
         report(f"Pods at {ipd} mm", itertools.chain(itertools.product(left + right, fixed), itertools.product(left, right)))
     print(f"{found} overlaps")
     sys.exit(1 if found else 0)

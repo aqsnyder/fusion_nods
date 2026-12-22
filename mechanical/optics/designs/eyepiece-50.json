@@ -1,0 +1,105 @@
+{
+ "name": "eyepiece-50",
+ "note": "Straight eyepiece for the whole width of the ECX335S, 50 degrees: two glass lenses (lanthanum and dense flint) and two plastic aspheres",
+ "efl": 17.0,
+ "eye_relief": 22.0,
+ "pupil": 8.0,
+ "display": [
+  15.802,
+  8.888
+ ],
+ "picture_radius": 7.95,
+ "edge_deg": 25.063,
+ "pixel": 0.00823,
+ "fold": null,
+ "surfaces": [
+  {
+   "radius": 67.4359,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 6.224,
+   "material": "ohara:S-LAL18",
+   "semi": 15.02
+  },
+  {
+   "radius": -41.0841,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.1267,
+   "material": null,
+   "semi": 15.28
+  },
+  {
+   "radius": 14.849,
+   "conic": -1.0,
+   "a4": 2.43385e-05,
+   "a6": -2.36023e-07,
+   "a8": 2.17703e-09,
+   "a10": -5.80395e-12,
+   "thickness": 9.7207,
+   "material": "COP",
+   "semi": 14.95
+  },
+  {
+   "radius": 24.3138,
+   "conic": -1.0,
+   "a4": -0.000301439,
+   "a6": 2.31796e-06,
+   "a8": -9.2501e-09,
+   "a10": 1.42532e-11,
+   "thickness": 0.1443,
+   "material": null,
+   "semi": 14.17
+  },
+  {
+   "radius": 37.3057,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 6.6732,
+   "material": "ohara:S-NPH1",
+   "semi": 12.86
+  },
+  {
+   "radius": 16.2018,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.1412,
+   "material": null,
+   "semi": 9.12
+  },
+  {
+   "radius": 8.0139,
+   "conic": -1.0,
+   "a4": -0.000486325,
+   "a6": -7.8181e-07,
+   "a8": 1.98157e-08,
+   "a10": 1.32304e-10,
+   "thickness": 1.7952,
+   "material": "COP",
+   "semi": 9.05
+  },
+  {
+   "radius": 14.3966,
+   "conic": -1.0,
+   "a4": 0.000377354,
+   "a6": -5.0594e-07,
+   "a8": -3.12333e-08,
+   "a10": -2.14084e-10,
+   "thickness": 3.99,
+   "material": null,
+   "semi": 8.11
+  }
+ ]
+}
