@@ -7,6 +7,7 @@ import math
 
 LIMIT = 0.045
 VIA_LIMIT = 0.025
+VIA_HOLE = 0.185                                                     # with a pad's own 0.09 mm: hole's radius and 0.2 mm to its copper
 ROUNDS = 200
 SLACK = 0.0001
 
@@ -106,6 +107,14 @@ def ease(tracks, blocks, loose):
         for b in cells.get((int((x + 100) // 1), int((y + 100) // 1)), ()):
             if blocks[b][1] >> k & 1:
                 walls |= {(n, b) for n in here if blocks[b][0] != segs[n][0]}
+
+    for m, i in moving.items():                                       # and the vias that may move: from the hole to other pads
+        segs.append((loose[i][0], 0, i, i, VIA_HOLE))
+        whose.append((-1, -1))
+        x, y = pos[i]
+        for b in cells.get((int((x + 100) // 1), int((y + 100) // 1)), ()):
+            if b not in moving and blocks[b][0] != loose[i][0] and not (blocks[b][1] < 0 or blocks[b][3] == loose[i][3]):
+                walls.add((len(segs) - 1, b))
 
     def pair(n, m):
         _, _, a, b, ha = segs[n]

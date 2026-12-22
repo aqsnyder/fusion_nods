@@ -369,6 +369,9 @@ def build(work):
         once = {}                                                # contacts that share a pad count once
         for ref, num, mask, box, rnd, hole in where[net]:
             if (net, ref, num) in bare:
+                if rnd:                                          # its square, not the box round it
+                    q = 0.146 * (box[2] - box[0])
+                    box = (box[0] + q, box[1] + q, box[2] - q, box[3] - q)
                 once.setdefault((mask, tuple(round(v, 2) for v in box)), (mask, box))
         for g, (mask, box) in enumerate(once.values(), 1):
             lines.append('term %s %d %d %.4f %.4f %.4f %.4f' % (net, g, mask, box[0] + 0.05, box[1] + 0.05, box[2] - 0.05, box[3] - 0.05))
@@ -490,6 +493,11 @@ def answer(work):
             t, w = pair_copper(f[1], pr[f[1]], path, fixed['ends'][f[1]])
             tracks += [q + (PAIR_W,) for q in t]
             vias += w
+    end = [t for t in tracks if t[0] == 'DDR_CK_P' and t[3] == PAIR_W and t[1] == CK_LAYER and any(abs(x - CK_X) > 0.2 for x, _ in t[2])]
+    top = min((y for t in end for x, y in t[2] if abs(x - CK_X) < 0.12), default=0)
+    for i, (n, k, pts, w) in enumerate(tracks):                  # the clock's line stops at the last ball
+        if n.startswith('DDR_CK_') and len(pts) == 2 and abs(pts[0][0] - pts[1][0]) < 1e-6 and abs(pts[0][1] - pts[1][1]) > 3:
+            tracks[i] = (n, k, [(x, min(y, CK_Y[0]) if top < CK_Y[1] - 0.3 else max(y, CK_Y[1])) for x, y in pts], w)
     seen, once = set(), []
     for n, x, y in vias:
         if (n, round(x, 2), round(y, 2)) not in seen:
@@ -503,7 +511,10 @@ POWER_LAYERS = 2
 
 def power(work):
     """The router's second task: join the vias of each supply on the two middle layers, before the planes are cut."""
-    vias, _, _ = answer(work)
+    vias, tracks, left = answer(work)
+    vias, tracks = needed(work, *eased(work, vias, tracks))
+    with open(os.path.join(work, 'final.json'), 'w') as f:
+        json.dump([vias, tracks, left], f)
     lines = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers 2 1 1']
     nets = sorted({n for n, x, y in vias if n in PLANES and n != 'GND'})
     for n in nets:
@@ -554,10 +565,99 @@ def eased(work, vias, tracks):
     return held + [tuple(v[:3]) for v in loose], tracks
 
 
+def needed(work, vias, tracks):
+    """Without the vias that lead nowhere: those of a pin or a connector whose track stayed on the pad's own side."""
+    ends = {}
+    for n, k, pts, w in tracks:
+        for x, y in pts:
+            ends.setdefault((n, round(x, 1), round(y, 1)), []).append((x, y, 1 << k))
+    pads = {}
+    for ref, num, net, mask, box, rnd, hole in json.load(open(os.path.join(work, 'fixed.json')))['pads']:
+        pads.setdefault(net, []).append((mask, box))
+    keep = []
+    for n, x, y in vias:
+        on = 0
+        for i in (-0.1, 0, 0.1):
+            for j in (-0.1, 0, 0.1):
+                for a, b, bit in ends.get((n, round(round(x, 1) + i, 1), round(round(y, 1) + j, 1)), ()):
+                    if math.hypot(a - x, b - y) < 0.1:
+                        on |= bit
+        for mask, b in pads.get(n, ()):
+            if b[0] < x < b[2] and b[1] < y < b[3]:
+                on |= mask
+        if n in PLANES or on & (on - 1):
+            keep.append((n, x, y))
+    print('%d vias not needed' % (len(vias) - len(keep)))
+    return keep, tracks
+
+
+def names(bd):
+    """Puts each reference on the silkscreen where it is clear of pads, lines and other names; one without room goes."""
+    taken = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}
+    texts = []
+    for fp in bd.b.GetFootprints():
+        for p in fp.Pads():
+            for l, cu in ((pcbnew.F_SilkS, F), (pcbnew.B_SilkS, B)):
+                if p.IsOnLayer(cu) or p.HasHole():
+                    taken[l].append(frame(p.GetBoundingBox()))
+        for g in fp.GraphicalItems():
+            if g.GetLayer() in taken:
+                b = frame(g.GetBoundingBox())
+                if min(b[2] - b[0], b[3] - b[1]) > 2 and g.GetClass() == 'PCB_SHAPE' and not g.IsSolidFill():
+                    taken[g.GetLayer()] += [(b[0], b[1], b[2], b[1]), (b[0], b[3], b[2], b[3]), (b[0], b[1], b[0], b[3]), (b[2], b[1], b[2], b[3])]
+                else:
+                    taken[g.GetLayer()].append(b)
+        t = fp.Reference()
+        if t.IsVisible() and t.GetLayer() in taken:
+            texts.append((fp, t))
+    for g in bd.b.GetDrawings():
+        if g.GetLayer() in taken:
+            taken[g.GetLayer()].append(frame(g.GetBoundingBox()))
+    texts.sort(key=lambda q: (q[1].GetText()[0] not in 'JU', len(q[1].GetText()), q[1].GetText()))
+    poly = Y.outline_poly()
+    gone = []
+
+    def inside(x, y):
+        c = False
+        for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+            if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                c = not c
+        return c
+
+    for fp, t in texts:
+        best = None
+        x0, y0, x1, y1 = frame(fp.GetCourtyard(fp.GetLayer()).BBox())
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        for turn in (0, 90):
+            t.SetTextAngle(pcbnew.EDA_ANGLE(turn, pcbnew.DEGREES_T))
+            b = frame(t.GetBoundingBox())
+            px, py = mm(t.GetPosition().x) - L.ORIGIN[0], mm(t.GetPosition().y) - L.ORIGIN[1]
+            hw, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
+            ox, oy = (b[0] + b[2]) / 2 - px, (b[1] + b[3]) / 2 - py
+            for i in range(int((x1 - x0) / 0.2) + 15):
+                for j in range(int((y1 - y0) / 0.2) + 15):
+                    x, y = x0 - 1.4 + i * 0.2, y0 - 1.4 + j * 0.2
+                    cost = max(abs(x - cx) - (x1 - x0) / 2, 0) + max(abs(y - cy) - (y1 - y0) / 2, 0) + 0.1 * math.hypot(x - cx, y - cy) + turn / 400
+                    if best and cost >= best[0]:
+                        continue
+                    if any(q[0] < x + hw + 0.12 and q[2] > x - hw - 0.12 and q[1] < y + hh + 0.12 and q[3] > y - hh - 0.12 for q in taken[t.GetLayer()]):
+                        continue
+                    if not all(inside(x + sx * (hw + 0.3), y + sy * (hh + 0.3)) for sx in (-1, 1) for sy in (-1, 1)):
+                        continue
+                    best = (cost, turn, x - ox, y - oy, (x - hw, y - hh, x + hw, y + hh))
+        if best:
+            t.SetTextAngle(pcbnew.EDA_ANGLE(best[1], pcbnew.DEGREES_T))
+            t.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(best[2] + L.ORIGIN[0]), pcbnew.FromMM(best[3] + L.ORIGIN[1])))
+            taken[t.GetLayer()].append(best[4])
+        else:
+            t.SetVisible(False)
+            gone.append(t.GetText())
+    print('no room on the silkscreen for the names of: ' + (' '.join(gone) or 'none'))
+
+
 def finish(work):
     bd = load()
-    vias, tracks, left = answer(work)
-    vias, tracks = eased(work, vias, tracks)
+    vias, tracks, left = json.load(open(os.path.join(work, 'final.json')))
     for n, x, y in vias:
         bd.via(n, x, y, Y.VIA, Y.DRILL)
     for n, k, pts, w in tracks:
@@ -565,6 +665,7 @@ def finish(work):
     if os.path.exists(os.path.join(work, 'power.out')):
         import planes
         planes.pour(bd, work, vias, tracks)
+    names(bd)
     L.name_uuids(bd.b)
     pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
     pcbnew.SaveBoard(L.PCB, bd.b)
