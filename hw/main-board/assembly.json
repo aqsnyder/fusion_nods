@@ -13,5 +13,79 @@
     "The vias in the pads are filled and plated over. Refuse boards with open ones: they would drain the solder from the balls.",
     "The microcontroller, the flash and the FPGA are blank. See the bring-up order in the README before any power is applied."
   ],
-  "no_part": {"FID": "fiducial"}
+  "no_part": {
+    "FID": "fiducial"
+  },
+  "drawings": [
+    {
+      "file": "fpga_banks_2_to_4",
+      "title": "FPGA banks 2 to 4",
+      "sheets": [
+        "FPGA banks 2 to 4"
+      ]
+    },
+    {
+      "file": "lpddr4",
+      "title": "LPDDR4",
+      "sheets": [
+        "LPDDR4"
+      ]
+    },
+    {
+      "file": "mipi_and_screens",
+      "title": "MIPI and screens",
+      "sheets": [
+        "MIPI and screens"
+      ]
+    },
+    {
+      "file": "fpga_configuration",
+      "title": "FPGA configuration",
+      "sheets": [
+        "FPGA configuration"
+      ]
+    },
+    {
+      "file": "converters",
+      "title": "Converters",
+      "sheets": [
+        "Converters"
+      ]
+    },
+    {
+      "file": "microcontroller",
+      "title": "Microcontroller",
+      "sheets": [
+        "Microcontroller"
+      ]
+    },
+    {
+      "file": "switched_rails",
+      "title": "Switched rails",
+      "sheets": [
+        "Switched rails"
+      ]
+    },
+    {
+      "file": "power_input_and_usb",
+      "title": "Power input and USB",
+      "sheets": [
+        "Power input and USB"
+      ]
+    },
+    {
+      "file": "fpga_and_memory_supplies",
+      "title": "FPGA and memory supplies",
+      "sheets": [
+        "FPGA and memory supplies"
+      ]
+    },
+    {
+      "file": "cameras_and_thermal_core",
+      "title": "Cameras and thermal core",
+      "sheets": [
+        "Cameras and thermal core"
+      ]
+    }
+  ]
 }

@@ -178,6 +178,20 @@ current_A = 0.5
 max_drop_mV = 20
 
 [[rail]]
+name = "Battery to board F, both lights on"
+from = ["J1:1", "J1:2"]
+to = ["J3:3", "J3:4", "J3:17", "J3:18"]
+current_A = 0.8
+max_drop_mV = 150
+
+[[rail]]
+name = "5.3 V to the switch of the left screen"
+from = ["U11:9", "U11:10"]
+to = ["U15:1"]
+current_A = 0.55
+max_drop_mV = 80            # 5.32 V set; the screen board works from 4.75 V
+
+[[rail]]
 name = "5.3 V to the left screen"
 from = ["U15:5", "U15:6"]
 to = ["J4:27", "J4:28"]

@@ -14,23 +14,23 @@ Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Order | lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | – | ✓ |
-| Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | – | ✓ |
-| Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 847 mV | at least 0.82 | – | ✓ |
-| Order | highest at `+0V95` | 964 mV | at most 0.97 | – | ✓ |
-| Order | highest at `+1V1` | 1.13 V | at most 1.15 | – | ✓ |
-| Order | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | – | ✓ |
-| Order | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | – | ✓ |
-| Order | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | – | ✓ |
-| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.8 V | at least 1.74 | – | ✓ |
-| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.13 V | at least 1.06 | – | ✓ |
-| Order | lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | – | ✓ |
-| Order | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | – | ✓ |
-| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.16 V | at least 1.0 | – | ✓ |
-| Order | highest at `+1V1` from 0.0405 s | 714 mV | at most 0.9 | – | ✓ |
-| Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | – | ✓ |
+| Order | lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | same | ✓ |
+| Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | same | ✓ |
+| Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | +0.7 % | ✓ |
+| Order | highest at `+0V95` | 964 mV | at most 0.97 | same | ✓ |
+| Order | highest at `+1V1` | 1.13 V | at most 1.15 | same | ✓ |
+| Order | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | same | ✓ |
+| Order | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | same | ✓ |
+| Order | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | same | ✓ |
+| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.8 V | at least 1.74 | same | ✓ |
+| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.13 V | at least 1.06 | same | ✓ |
+| Order | lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | same | ✓ |
+| Order | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | same | ✓ |
+| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.16 V | at least 1.0 | same | ✓ |
+| Order | highest at `+1V1` from 0.0405 s | 714 mV | at most 0.9 | same | ✓ |
+| Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | same | ✓ |
 
-This is the first record of this circuit.
+1 result moved since the record of 2026-12-22 13:51 UTC (the schematic changed since).
 
 ## Order
 
@@ -44,7 +44,7 @@ A transient run from 0 to 60 ms.
 |---|---|---|---|
 | lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | ✓ |
 | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | ✓ |
-| lowest at `+0V85` from 0.01079 s to 0.04 s | 847 mV | at least 0.82 | ✓ |
+| lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | ✓ |
 | highest at `+0V95` | 964 mV | at most 0.97 | ✓ |
 | highest at `+1V1` | 1.13 V | at most 1.15 | ✓ |
 | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | ✓ |
@@ -200,7 +200,7 @@ A transient run from 0 to 60 ms.
 | R32 | 60k4 | ERJ-2RKF6042X | built in | simulated |
 | R40 | 11k | ERJ-2RKF1102X | built in | simulated |
 | R41 | 100k | ERJ-2RKF1003X | built in | simulated |
-| R42 | 41k2 | ERJ-2RKF4122X | built in | simulated |
+| R42 | 42k2 | ERJ-2RKF4222X | built in | simulated |
 | R50 | 26k1 | ERJ-2RKF2612X | built in | simulated |
 | R51 | 21k | ERJ-2RKF2102X | built in | simulated |
 | R60 | 11k | ERJ-2RKF1102X | built in | simulated |
@@ -225,14 +225,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `5976853d43dd3aca…` |
-| Schematic commit | `d2a32bc401fd`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `bcf26527dda12f8c…` |
+| Schematic commit | `a60cb89734ef` |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `933738fd989fdc2a…` |
 | Simulator | ngspice 42 |
 | Netlist from | an XML netlist given with --netlist |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 13:51 UTC |
+| Run at | 2026-12-22 14:04 UTC |
 | Command | `kicad-spice run main-board.kicad_sch --netlist /tmp/mb.xml` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

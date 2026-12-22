@@ -89,6 +89,10 @@ def cells():
     return out
 
 
+# the 0.85 V bulk capacitor stays on the converter's side of the FPGA, so that the rail need not cross the battery's
+NORTH = {'C125': (-3.0, -8.0)}
+
+
 def order(left):
     """ref, {pad: where it wants to be}, sides. A pad that is not named goes to the nearest pad of its net, unless
     that net is a plane."""
@@ -99,9 +103,9 @@ def order(left):
             ('C17', {'1': 'U3.8'}, 'B'), ('D1', {'1': 'J1.1'}, 'B'),
             ('C90', {'1': 'U4.23'}, 'FB'), ('C91', {'1': 'U4.35'}, 'FB'), ('C92', {'1': 'U4.48'}, 'FB'), ('C94', {'1': 'U4.21'}, 'FB'),
             ('C95', {'1': 'U4.20'}, 'FB'), ('C93', {'1': 'U4.1'}, 'FB'), ('C97', {'1': 'U5.8'}, 'FB'), ('C98', {'1': 'U5.5'}, 'FB'),
-            ('FB2', {'2': (4.0, 5.0)}, 'FB'), ('FB3', {'2': (-2.0, 8.0)}, 'F'), ('FB4', {'2': (-2.0, 8.0)}, 'F')]
+            ('FB2', {'2': (4.0, 5.0)}, 'FB'), ('FB3', {'2': (-6.0, -8.5)}, 'FB'), ('FB4', {'2': (-2.0, 8.0)}, 'F')]
     for ref, owner, net in left:
-        out.append((ref, {'1': (owner, net)}, 'FB'))
+        out.append((ref, {'1': NORTH.get(ref, (owner, net))}, 'FB'))
     out += [('U14', {'6': (5.0, 9.0)}, 'F'), ('U19', {'4': 'U17.3'}, 'FB'), ('C8', {}, 'FB'), ('C13', {'1': 'U19.5'}, 'FB'), ('C9', {}, 'FB'),
             ('FB1', {}, 'F'), ('C10', {'1': (5.0, 9.0)}, 'FB'), ('U16', {'6': P.pod_pin(P.POD_R, 27)}, 'BF'), ('U15', {'6': P.pod_pin(P.POD_L, 27)}, 'BF'),
             ('C12', {'1': P.pod_pin(P.POD_R, 27)}, 'B'), ('C11', {'1': P.pod_pin(P.POD_L, 27)}, 'B'), ('C15', {'1': 'J6.10'}, 'B'), ('C16', {'1': 'J7.10'}, 'B'),
