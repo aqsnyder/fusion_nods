@@ -440,6 +440,12 @@ def build(work):
         board.Add(fp)
         bd.fps[ref] = fp
         fp.Reference().SetVisible(False)
+        if ref.startswith('TP'):                         # this footprint has no reference on F.Fab, so move its own there
+            t = fp.Reference()
+            t.SetLayer(pcbnew.F_Fab)
+            t.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
+            t.SetTextThickness(pcbnew.FromMM(0.08))
+            t.SetVisible(True)
     missing = [r for r in bd.fps if r not in PLACE and not r.startswith('TP')]
     assert not missing, 'no place for %s' % ' '.join(missing)
     place_all(bd, comps)

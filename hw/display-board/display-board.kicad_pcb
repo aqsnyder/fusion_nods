@@ -836,13 +836,12 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
 			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "ee7e9d66-3f84-5c04-8031-356ca4b37048")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -5105,13 +5104,12 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
 			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "e2414ddf-dadf-5c26-a461-00d680fdf944")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -7313,13 +7311,12 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
 			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "f267563e-cd26-5e2a-9ab8-1923377080c8")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -10140,13 +10137,12 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
 			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "6f471d76-988f-5dcf-a95c-27dffa735b29")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -15479,13 +15475,12 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
 			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "19a43bba-1a55-5481-873e-2f723fa8a8e6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -16400,13 +16395,12 @@
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
 			(at 0 -1.4 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(layer "F.Fab")
 			(uuid "81688988-24fe-59c2-a1f1-0964ed9e812a")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)

@@ -8,6 +8,8 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 40 layer changes need a return path (the nearest is 2.1 mm away at the median, 3.6 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
+The same places are listed as in the record of 2026-12-22 12:29 UTC (the board file has changed since).
+
 ## F.Cu
 
 ![F.Cu: the planes next to it, its tracks, and the stretches with no plane under them](returns_F_Cu.png)
@@ -41,10 +43,10 @@ A signal's return current runs in the plane next to its track, right under it. W
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `6e1506d96d96c6ddf5034453e31812521cc5eb6149703706fe9ee2e9527e519e` |
-| Board commit | `9a0690cfde66225affda9e30f1cbcc50db9089ad`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `765449681cf5aa55dc0186578a3eb7678ceba6cc450bcc7c435d50db3aa2e513` |
+| Board commit | `9e976ac7b03392e252c912c7efa2e99ed9f319b5`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `ae4a002b1c99b960…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-22 12:29:46 UTC |
+| Run at | 2026-12-22 12:32:44 UTC |

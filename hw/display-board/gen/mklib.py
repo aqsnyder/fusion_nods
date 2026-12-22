@@ -4,8 +4,8 @@
     python3 hw/display-board/gen/mklib.py            (needs KiCad 10's stock libraries)
 
   fn_connectors  Screen_1.03in_81pin: the screen's symbol, by contact of J2. Its footprint is KiCad's own JAE FF0881SA1.
-  fn_connectors  IPEX_CABLINE-CA-II_20682-030E-02: the pod cable connector, from I-PEX's drawing,
-                 to be replaced from I-PEX's drawing before any order (Q-65). Boards A and D use the same one.
+  fn_connectors  IPEX_CABLINE-CA-II_20682-030E-02: the pod cable connector, from I-PEX's drawing 20682,
+                 revision 20. Boards A and D use the same one.
 """
 import os
 import sys

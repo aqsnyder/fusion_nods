@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:29:46Z",
+ "generated": "2026-12-22T12:32:44Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "6e1506d96d96c6ddf5034453e31812521cc5eb6149703706fe9ee2e9527e519e",
+  "sha256": "765449681cf5aa55dc0186578a3eb7678ceba6cc450bcc7c435d50db3aa2e513",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9a0690cfde66225affda9e30f1cbcc50db9089ad",
+   "commit": "9e976ac7b03392e252c912c7efa2e99ed9f319b5",
    "dirty": true
   }
  },
@@ -169,5 +169,38 @@
    "plot": "loop4_Inverter__U7_CPOUT_GND__C24__10u_0603.png",
    "model": "inputs/loop4_Inverter__U7_CPOUT_GND__C24__10u_0603.inp"
   }
- ]
+ ],
+ "loops_since": {
+  "record": "2026-12-22T12:29:46Z",
+  "board_changed": true,
+  "loops": [
+   {
+    "name": "Boost: U3 VOUT-GND, output cap C21 (10u 0603)",
+    "change": "same",
+    "was_L_nH": 1.08,
+    "was_status": "ok"
+   },
+   {
+    "name": "Buck: U2 VIN-GND, input cap C10 (10u 0603)",
+    "change": "same",
+    "was_L_nH": 0.48,
+    "was_status": "ok"
+   },
+   {
+    "name": "Inverter: U7 VIN-GND, input cap C22 (10u 0603)",
+    "change": "same",
+    "was_L_nH": 0.98,
+    "was_status": "ok"
+   },
+   {
+    "name": "Inverter: U7 CPOUT-GND, C24 (10u 0603)",
+    "change": "same",
+    "was_L_nH": 0.74,
+    "was_status": "ok"
+   }
+  ],
+  "removed": [],
+  "couplings": [],
+  "couplings_removed": []
+ }
 }
