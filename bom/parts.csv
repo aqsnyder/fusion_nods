@@ -1,19 +1,18 @@
 id,stage,item,qty,low_usd,high_usd,basis,eccn,source,checked,paid_usd,notes
 P-THM,prototype,"Used FLIR Boson 320, 60 Hz, with lens",1,340,400,V,,https://www.ebay.com/shop/boson-640?_nkw=boson+640,2026-12-14,,Bare core with the 80-pin connector intact; becomes the bench spare. 60 Hz core: treat as export controlled and record the ECCN the seller states
 P-LL,prototype,Sony IMX585 mono MIPI module,1,100,280,V,,https://commonlands.com/pages/image-sensors/imx585,2026-12-14,,"Price is a range from secondary sources (InnoMaker, Soho Enterprise, Leopard)"
-P-LENS,prototype,Low-light lens 12 mm f/1.4,1,120,350,E,,,,,2/3 in format or larger
-P-OLED,prototype,Sony ECX335S panel,2,480,800,V,,https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/,2026-12-14,,One is a spare; $238 Tindie to $399 DisplayModule each
-P-BENCH,prototype,Vendor HDMI driver board and bench eyepiece,1,100,250,E,,,,,18 mm long-eye-relief astronomy eyepiece
+P-LENS,prototype,"Low-light lens 6 mm f/1.0, M16 x 0.5",1,25,300,E,,https://www.ebay.com/itm/235034746328,2026-12-22,,"About $25 on eBay. The high end is an 8 mm f/1.4 C-mount lens, if Q-34 rules the first one out. Replaces the 12 mm f/1.4 (D-30)"
+P-OLED,prototype,"1.03"" micro-OLED 2560 x 2560 with a pancake lens on it",1,569,595,V,,https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/,2026-12-22,,"One eye, ready made: 90 degree lens, 12 mm eye relief. Replaces two ECX335S panels (D-31)"
+P-BENCH,prototype,The same screen with its HDMI driver board,1,342,475,V,,https://www.tindie.com/products/oled-module/2k-micro-oled-103-inch-2560x2560-1800nits-for-ar,2026-12-22,,"Shows a picture before the FPGA drives a screen, and is the spare. $342 to $475 from two sellers. Replaces the ECX335S driver board and the astronomy eyepiece"
 P-FPGA,prototype,Efinix TI180J484C-DK development kit,1,825,825,V,,https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929,2026-12-14,,75 week factory lead time; 10 in stock when checked
 P-PCB,prototype,"Adapter and display boards, first spin",1,300,500,E,,,,,Boards C and D
 P-MISC,prototype,"MCU, IMU, illuminator, connectors, cables",1,120,200,E,,,,,
 P-BATT,prototype,"Battery pack, cells, charger",1,60,120,E,,,,,
 P-MECH,prototype,"Printed housing, latency rig, calibration target",1,250,450,E,,,,,
 F-THM,final,"Teledyne FLIR Boson+ 640, 50 degree lens",1,5580,6700,V,6A003.b.4,https://www.oemcameras.com/products/22640a032-htm,2026-12-14,,Professional to industrial grade at 14 mm variant pricing; 50 degree price on the open quote; excludes sales tax
-F-LL,final,Second IMX585 module,1,100,280,V,,https://commonlands.com/pages/image-sensors/imx585,2026-12-14,,
-F-LENS,final,Second lens or a pair of faster lenses,1,120,800,E,,,,,Depends on the f/1.4 against f/0.95 decision
-F-OLED,final,Third ECX335S,1,240,400,V,,https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/,2026-12-14,,
-F-EYE,final,Custom eyepieces,2,300,800,E,,,,,
-F-PCB,final,"Custom boards A-F, prototype quantity, assembled",1,700,1200,E,,,,,
-F-MECH,final,"Binocular housing, 2-3 iterations",1,300,600,E,,,,,
-F-MOUNT,final,Helmet mount interface,1,80,400,E,,,,,Clone to genuine
+F-LL,final,Second IMX585 module,1,100,280,V,,https://commonlands.com/pages/image-sensors/imx585,2026-12-14,,Or two loose IMX585-AAMJ1 once board B replaces the modules
+F-LENS,final,Second low-light lens,1,25,300,E,,https://www.ebay.com/itm/235034746328,2026-12-22,,The same type as the first (Q-34)
+F-OLED,final,Second screen with a pancake lens on it,1,569,595,V,,https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/,2026-12-22,,"The lens comes with it, so there is no eyepiece row any more. The custom lens pair is an option outside the total, see docs/cost.md"
+F-PCB,final,"Custom boards A-F, flexes and light boards, prototype quantity, assembled",1,900,1800,E,,,,,
+F-MECH,final,"Machined aluminium parts, one set, after a printed set to check the fit",1,1300,3000,E,,,,,"No quote asked. Housing 300-700, two pods 540-1160, two camera cells and rings 220-420, covers 140-410, printed set and nylon battery case 100-300"
+F-MOUNT,final,Wilcox G24 mount and dovetail shoe,1,546,608,V,,https://shop.gentexcorp.com/wilcox-g24-nvg-breakaway-helmet-mount/,2026-12-22,,"Mount $489 at Gentex to $551 at TNVC, shoe about $57 at HCC Tactical (D-27)"

@@ -75,7 +75,7 @@ def main():
             (x1, y1), (x2, y2) = px(*at), px(*to)
             if abs(x1 - x2) + abs(y1 - y2) > 30:
                 side = 0 if abs(x2 - x1) < len(text) * 4.6 else (1 if x1 > x2 else -1)
-                xe, ye = (x2 + side * (len(text) * 4.2 + 3), y2 - 5) if side else (x2, y2 + (-16 if y2 > y1 else 5))
+                xe, ye = (x2 + side * (len(text) * (5.4 if text.isupper() else 4.2) + 3), y2 - 5) if side else (x2, y2 + (-16 if y2 > y1 else 5))
                 svg.append(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{xe:.0f}" y2="{ye:.0f}" stroke="#222" stroke-width="0.9"/><circle cx="{x1:.0f}" cy="{y1:.0f}" r="2.4" fill="#222"/>')
             svg.append(f'<text x="{x2:.0f}" y="{y2:.0f}" text-anchor="middle">{text}</text>')
         for f in range(0, f1, 10):
