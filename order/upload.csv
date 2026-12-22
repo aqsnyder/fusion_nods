@@ -1,0 +1,145 @@
+Manufacturer Part Number,Quantity,Customer Reference
+GRM155R71C104KA88D,85,"A main: C1, C7, C13, C17-C19, C90-C92..."
+GRM155R71E103KA01D,10,A main: C2; E battery: C12
+GRM188R71E105KA12D,15,"A main: C3, C4; E battery: C1, C11, C13..."
+GRM21BR61E106KA73L,20,"A main: C5, C6, C20, C30, C40, C50, C60..."
+GRM1555C1H471JA01D,10,A main: C8
+GRM155R61A105KE15D,75,"A main: C9, C11, C12, C14, C94, C95..."
+GRM21BR61A226ME44L,30,"A main: C10, C21, C22, C31, C32, C41, C42..."
+GRM188R61A106KE69D,25,"A main: C15, C16; B camera sensor: C64..."
+GRM155R71H472KA01D,15,"A main: C23, C33, C43, C53, C63, C73, C83"
+GRM188R61A475KE15D,10,A main: C93; E battery: C5
+GRM033R60J105MEA2D,61,"A main: C100-C109, C114-C123, C126-C134..."
+GRM188R60J226MEA0D,25,"A main: C110-C113, C124, C125, C135, C136..."
+SMF9.0A,2,A main: D1
+BAT54XV2T1G,8,"A main: D2; B camera sensor: D1, D2"
+BLM18KG121TN1D,10,A main: FB1; B camera sensor: FB1...
+BLM15PG100SN1D,10,A main: FB2-FB4
+78171-0006,2,A main: J1
+USB4105-GF-A,4,A main: J2; E battery: J1; Bench adapter: J3
+FH12-20S-0.5SH(55),3,A main: J3; F buttons and light drivers: J1
+20682-030E-02,5,A main: J4; A main: J5; D screen: J1
+FH26W-39S-0.3SHW(60),7,A main: J6; A main: J7; A main: J8...
+ERJ-2RKF5101X,15,"A main: R1, R2; E battery: R1, R2, R17, R18..."
+ERJ-2RKF1003X,60,"A main: R3, R5, R7, R8, R10-R14, R16-R18, R31..."
+ERJ-2RKF3903X,10,A main: R4
+ERJ-2RKF4422X,10,A main: R6
+ERJ-2RKF4022X,10,A main: R9
+ERJ-2RKF1002X,55,"A main: R15, R71, R100-R104, R107-R117..."
+ERJ-2RKF2612X,10,"A main: R20, R50, R80"
+ERJ-2RKF2493X,10,A main: R21
+ERJ-2RKF1102X,10,"A main: R30, R40, R60, R70"
+ERJ-2RKF6042X,10,A main: R32
+ERJ-2RKF4222X,10,A main: R42
+ERJ-2RKF2102X,10,A main: R51
+ERJ-2RKF8662X,10,A main: R62
+ERJ-2RKF7872X,10,A main: R72
+ERJ-2RKF6192X,10,A main: R81
+ERJ-2RKF2400X,10,"A main: R105, R106"
+ERJ-2RKF33R0X,15,"A main: R118, R119; B camera sensor: R3, R4..."
+ERJ-2RKF2201X,20,"A main: R121-R126; B camera sensor: R5, R6..."
+TI180J484C4,1,A main: U1
+IS43LQ32256B-053BLI,1,A main: U2
+W25Q128JWPIQ,2,A main: U3
+STM32G474CEU6,2,A main: U4
+LSM6DSV16XTR,2,A main: U5
+TPSM82903SISR,8,A main: U6-U12
+TPS2121RUXR,2,A main: U13
+TPS22919DCKR,5,"A main: U14-U16, U18"
+TPS22918DBVR,3,A main: U17; Bench adapter: U2
+SN74LV1T08DCKR,4,"A main: U19; F buttons and light drivers: U3, U4"
+TS3USB30ERSWR,2,A main: U20
+USBLC6-2SC6,3,A main: U21; Bench adapter: U5
+LMK1C1102PWR,2,A main: U22
+ECS-2520MV-250-BN-TR,2,A main: X1
+GRM155R60J475ME47D,15,"B camera sensor: C4; D screen: C49, C50"
+GRM155R60J106ME15D,35,"B camera sensor: C10, C15, C18, C20, C22, C30..."
+GRM155R71H103KA88D,45,"B camera sensor: C11-C14, C16, C17, C19..."
+GRM155R61A474KE15D,10,B camera sensor: C61
+GRM155R71A224KE01D,10,B camera sensor: C62
+GRM1555C1H121JA01D,10,B camera sensor: C66; Bench adapter: C6
+DFE201610E-R47M=P2,6,B camera sensor: L1; Bench adapter: L1
+ERJ-2RKF8202X,10,B camera sensor: R11
+ERJ-2RKF4702X,10,B camera sensor: R12; D screen: R1
+ERJ-2RKF8252X,10,B camera sensor: R14
+IMX585-AAMJ1,2,B camera sensor: U1
+TPS62824ADMQR,4,B camera sensor: U2
+TPS7A2018PDQNR,4,B camera sensor: U3
+TPS7A2033PDQNR,4,B camera sensor: U4
+DF40C-80DS-0.4V(51),2,C thermal flex: J1
+ERJ-2RKF1202X,10,"C thermal flex: R2, R4..."
+GRM188R61C106KAALD,15,"D screen: C14, C21, C24, C25"
+GRM155R61A225KE95D,15,"D screen: C40, C41, C46-C48"
+"RB521CS30L,315",3,D screen: D3
+D8V0L1B2LP-7B,3,D screen: D4
+FF0881SA1,3,D screen: J2
+DFE201610E-1R0M=P2,4,D screen: L1
+DFE252012F-4R7M=P2,6,D screen: L2; F buttons and light drivers: L1...
+DMG1012T-7,5,"D screen: Q1, Q2"
+ERJ-2RKF4701X,10,"D screen: R8, R9"
+ERJ-2RKF2003X,10,D screen: R10
+ERA-2AEB6812X,10,D screen: R20
+ERA-2AEB1072X,10,D screen: R21
+ERJ-2RKF7322X,10,D screen: R22
+ERJ-2RKF3243X,10,D screen: R24
+ERJ-2RKF1213X,10,D screen: R25
+LM3880MF-1AB/NOPB,3,D screen: U1
+TPS62A01ADRLR,3,D screen: U2
+TLV61046ADBVR,3,D screen: U3
+TLV76701DRVR,3,D screen: U4
+SN74LVC1G11DCKR,3,D screen: U5
+SN74LVC1G17DCKR,3,D screen: U6
+LM27761DSGR,3,D screen: U7
+GRM155R71E473KA88D,10,E battery: C4
+GRM31CR61E226KE15L,10,E battery: C7-C10
+GRM188R61E225KA12D,10,E battery: C22
+SMF10A,3,"E battery: D1, D2"
+150060RS75000,2,E battery: D3
+0451005.MRL,2,E battery: F1
+SM06B-GHS-TB,2,E battery: J2
+XAL4020-102MEC,3,E battery: L1
+CSD17577Q3A,3,"E battery: Q1, Q2"
+ERJ-2RKF3831X,10,E battery: R3
+ERJ-2RKF4420X,10,E battery: R4
+ERJ-2RKF5231X,10,E battery: R5
+ERJ-2RKF3012X,10,E battery: R6
+ERJ-2RKF3833X,10,E battery: R8
+ERJ-2RKF9090X,10,E battery: R10
+ERJ-2RKF1000X,15,"E battery: R11-R14, R21-R23..."
+ERJ-2GEJ106X,10,"E battery: R15, R16"
+ERJ-2RKF10R0X,10,E battery: R19
+ERJ-2GEJ5R1X,10,E battery: R20
+CSS1206FT3L00,3,E battery: R24
+103AT-2,4,"E battery: TH1, TH2"
+BQ25886RGER,2,E battery: U1
+BQ28Z610DRZR-R1,2,E battery: U2
+TPS259571DSGR,2,E battery: U3
+TPD2E2U06DRLR,3,"E battery: U4, U5"
+GRM21BR61E226ME44L,10,"F buttons and light drivers: C1, C2"
+GRM188R61E106MA73D,10,"F buttons and light drivers: C23, C26, C33, C36"
+GRM155R71H104KE14D,10,"F buttons and light drivers: C24, C25, C34, C35"
+0467003.NR,2,F buttons and light drivers: F1
+0781715006,2,F buttons and light drivers: J2
+ERJ-2RKF1001X,10,"F buttons and light drivers: R4, R6, R8..."
+ERJ-3BSFR11V,10,"F buttons and light drivers: R25, R35"
+SKQGAFE010,4,F buttons and light drivers: SW1...
+TPS92200D1DDCR,3,"F buttons and light drivers: U1, U2"
+SN74LVC1G3157DCKR,3,"F buttons and light drivers: U5, U6"
+SFH 4715B,4,Light boards: D1-D3
+NCP15XH103F03RC,2,Light boards: RT1; Light boards: RT2 (DNP)
+GRM1555C1H221JA01D,10,Bench adapter: C10
+150060GS75000,2,Bench adapter: D1
+DF40HC(4.0)-80DS-0.4V(51),2,Bench adapter: J1
+QTE-020-01-F-D-A,2,Bench adapter: J2
+61300311121,3,Bench adapter: JP1; Bench adapter: JP2
+61300211121,2,Bench adapter: JP3
+ERJ-2RKF5602X,10,Bench adapter: R5
+ERJ-2RKF4533X,10,Bench adapter: R7
+ERJ-2GE0R00X,10,Bench adapter: R24
+EXB-28V330JX,7,Bench adapter: RN1-RN6
+TPS62826ADMQR,2,Bench adapter: U1
+TLV75518PDBVR,2,Bench adapter: U3
+TPS25200DRVR,2,Bench adapter: U4
+SN74AVC8T245PWR,4,Bench adapter: U6-U8
+SN74LVC1T45DBVR,3,"Bench adapter: U9, U10"
+SN74LVC1G07DBVR,2,Bench adapter: U11

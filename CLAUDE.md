@@ -56,6 +56,7 @@ non-disclosure restriction; link to the vendor instead.
 | `docs/` | Documentation site |
 | `bom/` | Programme parts and cost |
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
+| `order/` | Parts and bare boards for one goggle, from every board's schematic |
 | `gateware/` | Efinity project and RTL for the Ti180 |
 | `firmware/` | Microcontroller firmware |
 | `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it |
@@ -71,7 +72,7 @@ they do.
 | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) | Every non-stock part, with a 3D model, into `hw/lib`; `--check-3d` and `--verify-3d` after every change to the library. The makers' files may not be committed here: compare them with our footprints by `hw/vendorcheck.py` and note the result in `hw/lib/CHECKED.md`. |
 | [kicad-physics](https://github.com/aqsnyder/kicad-physics) (was kicad-loop-inductance) | Hot loops, rail drops, heat, return paths and impedance, from `hw/<board>/<board>.physics.toml`. Run `all` on the finished board and commit `<board>.physics/` with it. The screen's two supplies and the FPGA core rail matter most. |
 | [kicad-spice](https://github.com/aqsnyder/kicad-spice) | Supplies, switches, sequencing and analogue circuits, from `hw/<board>/<board>.spice.toml`. Commit `<board>.spice/`, but not the makers' model files. |
-| [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings and pick list of every board (`assembly.json`, `assembly/`, both committed), and one order sheet for the whole goggle. |
+| [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings and pick list of every board (`assembly.json`, `assembly/`, both committed), and one order sheet for the whole goggle in [`order/`](order/): run it again after a change to a schematic. |
 | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). Before that, a trial run of `kicad-macrofab-bom` and `kicad-fab-export` on the commit must pass every check. |
 
 **Every board goes through all of them** (Aaron, 2026-12-22). `python3 hw/toolcheck.py` says what is missing, failing

@@ -73,6 +73,7 @@ python3 hw/vendorcheck.py ~/Downloads/<part>.zip                               #
 kicad-spice run   $B.kicad_sch                                                 # writes $B.spice/
 kicad-physics all $B.kicad_pcb                                                 # writes $B.physics/
 kicad-assembly    hw/<board>                                                   # writes hw/<board>/assembly/
+kicad-order-sheet                                                              # writes order/: parts for the whole goggle
 git commit ...                                                                 # the next two read the commit
 kicad-macrofab-bom HEAD --project-dir hw/<board> --out ../fab/<board>/bom
 kicad-fab-export   HEAD --project-dir hw/<board> --out ../fab/<board>          # a trial: every check passes, not committed

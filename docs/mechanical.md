@@ -152,8 +152,8 @@ simulated *54 °C* above its surroundings, with a soft pad on its bare back *19 
 
 **The main board.** With the housing at 57 °C, the warmest it gets in air of 30 °C with the lights off, the converter for the
 FPGA's core was simulated at *114 °C* when only the FPGA lay on a pad. The housing now reaches down to five parts: the FPGA, the
-memory and three converters. With the pads on two of the converters alone that converter comes to *77 °C*. The figures with all five are in
-`hw/main-board/README.md`.
+memory and three converters. The hottest place left on the board is another converter at *85 °C*, or *96 °C* with both lights at
+full power. 105 °C is allowed (Q-60).
 
 ## What is still a guess
 

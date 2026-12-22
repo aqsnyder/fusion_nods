@@ -33,7 +33,7 @@ After any change to the board, run these as well and commit what they write with
 
 ```bash
 kicad-assembly hw/sensor-board                                    # assembly/
-kicad-order-sheet hw/sensor-board/order                           # order/, without order-sheet.xlsx
+kicad-order-sheet                                                 # order/ of the whole goggle: three of this board, one without the sensor
 kicad-macrofab-bom HEAD --project-dir hw/sensor-board --out ../fab/sensor-board/bom       # a trial: after the commit
 kicad-fab-export   HEAD --project-dir hw/sensor-board --out ../fab/sensor-board --fab auto
 ```
