@@ -210,23 +210,31 @@ def pose(ipd=64, call=None):
 
 
 def mass():
-    call = layout.session()
+    """Every part's mass, and how far ahead of the eyes the head unit's centre of mass lies: that is what pulls at the neck (MEC-3)."""
+    call, v = layout.session(), layout.evaluate()
     els = elements(call)
     total = {}
     for key, (name, _) in STUDIOS.items():
         eid = els[name]
         m = call("GET", f"/partstudios{BASE}/e/{eid}/massproperties?massAsGroup=false")["bodies"]
         parts = {p["partId"]: p for p in call("GET", f"/parts{BASE}/e/{eid}")}
-        rows = {}
+        rows, sums = {}, [0, 0, 0]                                                         # grams, and grams times mm ahead and up
         for pid, p in parts.items():
             k = (p.get("partNumber") or "", p["name"])
-            g = m[pid]["mass"][0] * 1000
+            g, (_, y, z) = m[pid]["mass"][0] * 1000, (1000 * c for c in m[pid]["centroid"][:3])
             rows[k] = (rows.get(k, (0, 0))[0] + 1, rows.get(k, (0, 0))[1] + g)
-        total[key] = sum(g for _, g in rows.values())
-        print(f"\n{name}: {len(parts)} parts, {total[key]:.0f} g")
+            sums = [sums[0] + g, sums[1] - g * y, sums[2] + g * (z + (v["cam_z"] if key == "camera" else 0))]        # drawn about its lens
+        total[key] = sums
+        print(f"\n{name}: {len(parts)} parts, {sums[0]:.0f} g")
         for (n, t), (q, g) in sorted(rows.items()):
             print(f"  {n:7} {q:2} x {t:45} {g:6.1f} g")
-    print(f"\nHead unit: 2 pods + 2 cameras + sensor head = {2 * total['pod'] + 2 * total['camera'] + total['head']:.0f} g; pack {total['pack']:.0f} g")
+    print()
+    for key in ("pod", "camera", "head"):
+        g, f, z = total[key]
+        print(f"{key:7} {g:6.1f} g, centre of mass {f / g:5.1f} mm ahead of the eyes, {z / g:5.1f} above them")
+    g, f, z = (2 * total["pod"][i] + 2 * total["camera"][i] + total["head"][i] for i in range(3))
+    print(f"Head unit: 2 pods + 2 cameras + sensor head = {g:.0f} g, centre of mass {f / g:.1f} mm ahead of the eyes and {z / g:.1f} above them; "
+          f"pack {total['pack'][0]:.0f} g")
 
 
 def solids(call, els, key):

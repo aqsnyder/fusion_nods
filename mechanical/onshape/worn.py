@@ -5,6 +5,7 @@
     python3 mechanical/onshape/worn.py flip 130 # turn the goggle up by so many degrees; 0 is worn
 
 Two tabs of meshes, and the assembly "Goggle on the helmet". Its mate "Flip up" is the mount's hinge: drag the goggle, or give it an angle.
+The loose end of the battery cable is left out, as nothing in an assembly could make it follow; docs/viewer shows it.
 """
 import json
 import math
@@ -22,7 +23,7 @@ import model
 
 sys.path.insert(0, str(model.HERE.parent / "helmet"))
 TOP = "Goggle on the helmet"
-TABS = {"Helmet, head and mount (meshes)": ("wearer", "helmet", "mount", "cable"), "Mount arm (meshes)": ("arm",)}
+TABS = {"Helmet, head and mount (meshes)": ("wearer", "helmet", "mount"), "Mount arm (meshes)": ("arm",)}
 APPEARANCE = "57f3fb8efa3416c06701d60c"             # Onshape's number for this property, the same in every document
 
 
@@ -35,12 +36,12 @@ def colours(path):
 
 
 def obj(parts):
-    """Parts as one OBJ file, each under its name, in Onshape's axes."""
+    """Parts as one OBJ file, each under its name, in Onshape's axes. Onshape takes the numbers for metres."""
     out, first = [], 1
     for name, body in parts:
         m = body.to_mesh()
-        p, t = np.asarray(m.vert_properties, float)[:, :3] * [1, -1, 1], np.asarray(m.tri_verts, int)[:, ::-1] + first
-        out += [f"o {name}"] + ["v %.4f %.4f %.4f" % tuple(q) for q in p] + ["f %d %d %d" % tuple(q) for q in t]
+        p, t = np.asarray(m.vert_properties, float)[:, :3] * [0.001, -0.001, 0.001], np.asarray(m.tri_verts, int)[:, ::-1] + first
+        out += [f"o {name}"] + ["v %.7f %.7f %.7f" % tuple(q) for q in p] + ["f %d %d %d" % tuple(q) for q in t]
         first += len(p)
     return "\n".join(out) + "\n"
 
@@ -74,7 +75,8 @@ def main():
             path.write_text(obj([(n, b) for u, n, b in parts if u in units]))
             els[tab] = fit.bring_in(call, tab, path)
         r = call("POST", f"/partstudios{model.BASE}/e/{els[tab]}/features", {"btType": "BTFeatureDefinitionCall-1406", "feature": {
-            "btType": "BTMFeature-134", "featureType": "mountHinge", "name": "Hinge", "namespace": namespace, "parameters": [mm("ahead", about["hinge"][1]), mm("above", about["hinge"][2])]}})
+            "btType": "BTMFeature-134", "featureType": "mountHinge", "name": "Hinge", "namespace": namespace, "parameters": [
+                mm("ahead", about["hinge"][1]), mm("above", about["hinge"][2]), mm("packBehind", model.PACK_AT[1]), mm("packAbove", model.PACK_AT[2])]}})
         found = call("GET", f"/parts{model.BASE}/e/{els[tab]}")
         print(f"{r['featureState']['featureStatus']:8} {tab}: {len(found)} parts")
         for p in found:
@@ -93,20 +95,21 @@ def main():
                 connector[tab, m["featureId"].split(".")[-1]] = [ids[p["partId"]]], m["featureId"]
     goggle = next(i["id"] for i in instances if i["elementId"] == els[model.TOP])
     inside = {i["name"].rsplit(" <", 1)[0]: i for i in model.definition(call, els[model.TOP])["rootAssembly"]["instances"]}
-    unit = lambda name: (inside[f"{name} assembly"]["id"], model.definition(call, els[f"{name} assembly"]))
-    head, inner = unit("Sensor head")
-    eyes = next(([goggle, head, i["id"]], m["featureId"]) for p in inner["parts"] for m in p.get("mateConnectors") or [] if m["featureId"].endswith("eyes")
-                for i in inner["rootAssembly"]["instances"] if i["partId"] == p["partId"] and i["elementId"] == p["elementId"])
-    pack, cells = unit("Battery pack")
+
+    def at(name, end):
+        """The mate connector of a unit of the goggle: the way to its part, and its number."""
+        own, d = inside[f"{name} assembly"]["id"], model.definition(call, els[f"{name} assembly"])
+        return next(([goggle, own, i["id"]], m["featureId"]) for p in d["parts"] for m in p.get("mateConnectors") or [] if m["featureId"].endswith(end)
+                    for i in d["rootAssembly"]["instances"] if i["partId"] == p["partId"] and i["elementId"] == p["elementId"])
+
     still, moving = TABS
-    grouped = model.group("On the helmet, with the battery pack", everything[still])
-    grouped["parameters"][0]["queries"].append({"btType": "BTMIndividualOccurrenceQuery-626", "path": [goggle, pack, cells["rootAssembly"]["instances"][0]["id"]]})
     bad = model.add(call, top, model.origin("Eyes"))
     own = next(f["featureId"] for f in call("GET", f"/assemblies{model.BASE}/e/{top}/features")["features"] if f["name"] == "Eyes")
-    bad += model.add(call, top, grouped)
+    bad += model.add(call, top, model.group("Helmet, head and mount", everything[still]))
     bad += model.add(call, top, model.group("Mount arm", everything[moving]))
     bad += model.add(call, top, model.mate("Helmet at the eyes", "FASTENED", connector[still, "eyes"], ([], own)))
-    bad += model.add(call, top, model.mate("Goggle on the mount", "FASTENED", eyes, connector[moving, "eyes"]))
+    bad += model.add(call, top, model.mate("Goggle on the mount", "FASTENED", at("Sensor head", "eyes"), connector[moving, "eyes"]))
+    bad += model.add(call, top, model.mate("Battery pack on the helmet", "FASTENED", at("Battery pack", "helmet"), connector[still, "pack"]))
     hinge = model.mate("Flip up", "REVOLUTE", connector[moving, "hinge"], connector[still, "hinge"])
     hinge["parameters"].append({"btType": "BTMParameterBoolean-144", "parameterId": "limitsEnabled", "value": True})
     hinge["parameters"] += [{"btType": "BTMParameterNullableQuantity-807", "parameterId": p, "expression": f"{v} deg", "isNull": False, "value": math.radians(v), "units": "radian"}

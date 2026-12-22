@@ -23,7 +23,7 @@ import model
 IMG = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img"
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 COVERS = {"Sensor head assembly": ("Rear cover", "Bottom cover", "Button cover"), "Display pod assembly": ("Pod cover",), "Battery pack assembly": ("Battery lid", "Battery gasket")}
-HOLDS = ("Screw M2 x 5, pan head", "Screw M1.6 x 4, pan head")        # these hold boards, all other screws hold covers
+HOLDS = ("Screw M2 x 5, pan head", "Screw M1.6 x 4, pan head", "Screw M2.5")        # these hold boards and brackets, all other screws hold covers
 
 
 class View:
@@ -53,31 +53,31 @@ class View:
 
 # view, title, and what to name in it: text, point (x to the wearer's left, ahead of the eyes, up), where the text goes in the picture in pixels
 CLOSED = [
-    (View("Goggle", 35, 25, (6, 47, 14), (900, 620), 0.172), "", []),
-    (View("Goggle", 150, 25, (-2, 47, 11), (900, 620), 0.172), "", []),
-    (View("Goggle", 35, -30, (4, 47, 11), (900, 690), 0.172), "", []),
-    (View("Battery pack assembly", 35, 25, (0, 13, -1), (900, 690), 0.172), "", []),
+    (View("Goggle", 35, 25, (6, 64, 20), (900, 800), 0.178), "", []),
+    (View("Goggle", 150, 25, (-2, 64, 18), (900, 800), 0.178), "", []),
+    (View("Goggle", 35, -30, (4, 64, 16), (900, 800), 0.178), "", []),
+    (View("Battery pack assembly", 35, 25, (0, 13, -1), (900, 800), 0.178), "", []),
 ]
 OPEN = [
-    (View("Goggle", 150, 24, (-4, 47, 14), (900, 780), 0.165), "From behind, rear and side covers off", [
-        ("F: buttons and light drivers", (47.9, 68, 44.5), (190, 105)),
-        ("B: camera sensor, two", (31, 42.9, 44), (420, 66)),
-        ("C: flex to the thermal core", (-3, 41.9, 40), (640, 105)),
-        ("B", (-31, 42.9, 44), (815, 160)),
+    (View("Goggle", 150, 24, (-4, 64, 21), (900, 840), 0.178), "From behind, rear and side covers off", [
+        ("F: buttons and light drivers", (47.9, 88, 44.5), (190, 105)),
+        ("B: camera sensor, two", (31, 62.9, 44), (420, 66)),
+        ("C: flex to the thermal core", (-3, 61.9, 40), (640, 105)),
+        ("B", (-31, 62.9, 44), (815, 160)),
     ]),
-    (View("Goggle", 8, -42, (0, 47, 14), (900, 780), 0.165), "From below, bottom and pod covers off", [
-        ("A: main board", (-37, 69, 15.3), (105, 140)),
-        ("D: screen board, two", (33, 45.9, -11), (640, 740)),
-        ("D", (-31, 45.9, -11), (60, 640)),
+    (View("Goggle", 8, -42, (0, 64, 21), (900, 840), 0.178), "From below, bottom and pod covers off", [
+        ("A: main board", (-37, 89, 15.3), (105, 165)),
+        ("D: screen board, two", (33, 45.9, -11), (640, 805)),
+        ("D", (-31, 45.9, -11), (60, 700)),
     ]),
     (View("Battery pack assembly", 18, 18, (0, 13, 0), (900, 700), 0.140), "Battery pack, lid off", [
         ("E: battery board", (-3, 6, -22), (150, 660)),
         ("Two 21700 cells", (0, 25, 20), (640, 60)),
     ]),
-    (View("Sensor head assembly", 0, -90, (0, 63, 15), (900, 700), 0.125), "Main board, straight from below", [
-        ("USB-C", (-27, 77, 13), (300, 95)),
-        ("cables to the screens", (13, 62, 13), (650, 655)),
-        ("flexes from the cameras and the core", (-31, 56, 13), (250, 655)),
+    (View("Sensor head assembly", 0, -90, (0, 88, 15), (900, 700), 0.125), "Main board, straight from below", [
+        ("USB-C", (-27, 97, 13), (250, 130)),
+        ("cables to the screens", (13, 82, 13), (650, 655)),
+        ("flexes from the cameras and the core", (-31, 76, 13), (250, 655)),
     ]),
 ]
 
@@ -100,7 +100,7 @@ def sheet(shots, name, columns=2, gap=10):
         x = 0
         for picture, view, title, labels in r:
             page.paste(picture, (x, y))
-            draw.text((x + 24, y + 14), title, "#111", big)
+            draw.text((x + 24, y + 14), title, "#111", big, stroke_width=4, stroke_fill="white")
             for text, point, place in labels:
                 px, py = view.on(*point)
                 a, b = (x + px, y + py), (x + place[0], y + place[1])

@@ -11,23 +11,23 @@ import model
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img/section.svg"
 S = 8                                                           # pixels per mm
-VIEW = {"eye": (-31, 60), "core": (-8, 60)}                     # above the eye from, to
-AHEAD = (-8, 92)
+VIEW = {"eye": (-31, 60), "core": (-3, 68)}                     # above the eye from, to
+AHEAD = (-8, 126)
 STEEL, METAL, PLATE, GLASS, FLEX, RUBBER = "#7d828a", "#c3c9d2", "#dde1e7", "#a9cbe0", "#e0a030", "#4b4d52"
-COLOURS = [("shoe", "#5b5e66"), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
+COLOURS = [("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
            ("flex", FLEX), ("tail", FLEX), ("Lens cell", PLATE), ("Field lens retaining", METAL), ("front element", GLASS), ("cover glass", GLASS), ("Low-light lens", "#8b8f98"),
            ("Lens", GLASS), ("Screen", "#4a78c0"), ("Image sensor", "#4a78c0"), ("FPGA", "#4a78c0"), ("Thermal core", "#e08a52"), ("Thermal pad", "#d58bd0"),
            ("Eyecup", RUBBER), ("O-ring", RUBBER), ("crew", STEEL), ("pin", STEEL), ("pellet", RUBBER),
            ("housing", METAL), ("body", METAL), ("cell", PLATE), ("cover", PLATE), ("carrier", PLATE), ("ring", PLATE)]
 # text, the point it names, where the text goes: (ahead of the eye, up)
 NOTES = {
-    "eye": [("eyecup", (14, -21.9), (6, -27)), ("pancake lens", (23, -14), (20, -27)), ("lens cell, turns to focus", (33, -17.0), (37, -30)), ("screen", (39, -7), (55, -8)),
-            ("board D", (45.4, -13), (57, -14)), ("pod cover", (48.4, -15), (58, -20)), ("eye-spacing pins", (34.5, 22.8), (18, 30)), ("rear cover", (40.6, 45), (26, 50)),
-            ("board B", (44.1, 44.8), (39, 56)), ("IMX585", (45.4, 40), (51, 53)), ("camera cell", (60, 44.7), (64, 53)), ("6 mm f/1.0 lens", (70, 38), (80, 56)), ("focus ring", (76, 24), (86.3, 22.6)),
-            ("board A", (77.5, 16.1), (86, 7)), ("bottom cover", (70, 10.9), (72, 3)), ("camera flex", (42.9, 23), (24, 40)), ("flat cable", (66.5, 19.5), (86, 13.2))],
-    "core": [("dovetail shoe", (45, 52), (30, 57)), ("core connector", (43, 37.2), (24, 38)), ("board C, a flex", (42.0, 30), (24, 31)), ("rear cover", (40.6, 23), (26, 23)),
-             ("Boson+ 640", (60, 36), (60, 33)), ("O-ring", (57.6, 43.4), (34, 47.5)), ("FPGA", (60, 18.1), (40, 12)), ("pad to the housing", (72, 19.6), (83, 5)), ("board A", (77.5, 16.1), (88, 13)),
-             ("bottom cover", (66, 10.9), (62, 3)), ("housing", (70, 45), (82, 52))],
+    "eye": [("eyecup", (14, -19.8), (6, -27)), ("pancake lens", (23, -14), (20, -27)), ("lens cell, turns to focus", (33, -17.0), (37, -30)), ("screen", (39, -7), (55, -8)),
+            ("board D", (45.4, -13), (57, -14)), ("pod cover", (48.4, -15), (58, -20)), ("eye-spacing pins", (34.5, 22.8), (18, 30)), ("pod carrier", (55, 17.6), (62, 4)), ("rear cover", (60.6, 45), (46, 50)),
+            ("board B", (64.1, 44.8), (59, 56)), ("IMX585", (65.4, 40), (71, 53)), ("camera cell", (80, 44.7), (84, 53)), ("6 mm f/1.0 lens", (90, 38), (100, 56)), ("focus ring", (96, 24), (110, 24)),
+            ("board A", (97.5, 16.1), (110, 9)), ("bottom cover", (90, 10.9), (92, 3)), ("camera flex", (62.9, 23), (44, 38)), ("flat cable", (86.5, 19.5), (110, 16.5))],
+    "core": [("dovetail shoe", (90, 57), (72, 63)), ("mount bridge", (118.5, 51.6), (117, 43)), ("core connector", (63, 37.2), (44, 38)), ("board C, a flex", (62.0, 30), (44, 31)), ("rear cover", (60.6, 24), (46, 24)),
+             ("pod carrier", (55, 18), (46, 13)), ("Boson+ 640", (80, 36), (80, 33)), ("O-ring", (77.6, 43.4), (52, 48)), ("FPGA", (81, 17.7), (60, 9)), ("pad to the housing", (94, 18.75), (108, 6)), ("board A", (97.5, 16.1), (110, 14)),
+             ("bottom cover", (86, 10.9), (84, 2)), ("housing", (96, 44), (112, 38))],
 }
 
 

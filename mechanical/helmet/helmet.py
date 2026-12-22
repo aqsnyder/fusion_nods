@@ -32,7 +32,7 @@ STANDOFF = 19.0              # head to shell: a 3/4 inch pad [V, the same manual
 SHELL = 5.58                 # thickness of the FAST SF's shell [V]
 AREA = 955.0                 # cm2 that a size L shell covers [V]: decides how far down it reaches at the back
 FLARE = 2.5                  # the brim turns out by this much [E, from the maker's photo]
-CABLE = 2.4                  # radius of the battery cable, as in goggle.fs
+CABLE, BEND = 2.4, 20.0      # radius of the battery cable, as in goggle.fs, and the tightest that it may be bent: four times its thickness [E]
 SHROUD = 24.0, 5.7           # the front plate: its lower edge above the brim, and its thickness where it is thinnest [E, from photos of a G24 on a FAST]
 
 
@@ -241,13 +241,57 @@ def length(points):
     return float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum())
 
 
-def hanging(a, way_a, b, way_b, long, n=40):
-    """The same between two ends for a cable of that length: the slack goes into the bends. docs/viewer/worn.js does it the same way."""
-    low, high = 0.0, 4.0 * long
-    for _ in range(30):
-        hold = (low + high) / 2
-        low, high = (hold, high) if length(bezier(a, np.multiply(way_a, hold), b, np.multiply(way_b, hold), n)) < long else (low, hold)
-    return bezier(a, np.multiply(way_a, hold), b, np.multiply(way_b, hold), n)
+def tightest(points):
+    """The smallest radius that a cable along these points is bent to."""
+    a, b, c = points[:-2], points[1:-1], points[2:]
+    sides = np.linalg.norm(b - a, axis=1) * np.linalg.norm(c - b, axis=1) * np.linalg.norm(c - a, axis=1)
+    return float((sides / np.maximum(2 * np.linalg.norm(np.cross(b - a, c - a), axis=1), 1e-9)).min())
+
+
+def springy(points, way_a, way_b, long, rounds=200):
+    """The shape that a springy cable of that length takes between two clamps, from a first guess at it: the one with the least bending.
+
+    Each round makes the bending least while every one of the equal steps keeps its length, as far as straight lines can say that. None if the
+    cable is too short for it."""
+    n, h, p = len(points) - 1, long / (len(points) - 1), points.copy()
+    p[1], p[-2] = p[0] + h * np.asarray(way_a), p[-1] - h * np.asarray(way_b)
+    second = np.diff(np.eye(n + 1), 2, axis=0)
+    stiff, free, step = second.T @ second, np.arange(2, n - 1), np.arange(1, n - 1)
+    row = np.arange(len(step))
+    for _ in range(rounds):
+        d = p[step + 1] - p[step]
+        keep = np.zeros((len(step), n + 1, 3))
+        keep[row, step + 1], keep[row, step] = d, -d
+        keep = keep[:, free].reshape(len(step), -1)
+        big = np.block([[np.kron(stiff[np.ix_(free, free)], np.eye(3)), keep.T], [keep, -1e-9 * np.eye(len(step))]])
+        move = np.linalg.solve(big, -np.r_[(stiff @ p)[free].ravel(), ((d * d).sum(1) - h * h) / 2])[:3 * len(free)].reshape(-1, 3)
+        most = np.abs(move).max()
+        p[free] += 0.6 * move * min(1, 3 / most)
+        if most < 0.01:
+            return p
+    return None
+
+
+def evenly(points, n):
+    """The same line with n equal steps."""
+    way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
+    return np.stack([np.interp(np.linspace(0, way[-1], n + 1), way, points[:, k]) for k in range(3)], 1)
+
+
+def slack(ends, b, way_b):
+    """A cable from each of the ends [(place, way)] to the clamp at b, just long enough that it is never bent tighter than BEND: one line for each end."""
+    for long in np.arange(5 * np.ceil(max(np.linalg.norm(a - b) for a, _ in ends) / 5) + 5, 400, 5):
+        lines, p = [], None
+        for a, way_a in ends:
+            p = evenly(bezier(a, way_a * 0.45 * long, b, np.multiply(way_b, 0.45 * long), 200), 40) if p is None else p.copy()
+            p[0], p[-1] = a, b
+            p = springy(p, way_a, way_b, long)
+            if p is None or tightest(p) < BEND:
+                break
+            lines.append(p)
+        else:
+            return lines, float(long)
+    sys.exit("no length of cable is gentle enough")
 
 
 def tube(points, r, sides=12):
@@ -315,7 +359,8 @@ class Stand:
         body = stand(deep([(-24, -7), (24, -7), (24, 26), (21.5, 52), (-21.5, 52), (-24, 26)], 40))
         ears = [[(-13, 50), (13, 50), (6, 68), (-6, 68)], [(20, 6), (41, 21), (41, 31), (20, 40)], [(-20, 40), (-41, 31), (-41, 21), (-20, 6)]]
         flange = m.Manifold.batch_boolean([stand(deep(e, 60)) for e in ears], m.OpType.Add) ^ around(3.2)
-        return self.to_head(solid(body + flange - around(0.1))[0]), solid(body + flange - around(0.1))[1]
+        p, t = solid(body + flange - around(0.1))
+        return outward(self.to_head(p), t)
 
 
 def cable_end(body, high):
@@ -342,25 +387,24 @@ def battery_cable(shell, stand):
     _, goggle = read_glb(GOGGLE, pack=True)
     first, last = (next(b for _, n, b in goggle if n == f"Battery cable, {q} part") for q in ("first", "last"))
     (start, up), (end, down) = cable_end(first, True), cable_end(last, False)
-    round_ = np.radians(np.linspace(-30, -156, 95))
-    height = shell.brim + 40 - 68 * smooth((degrees_from_front(round_) - 128) / 32)
+    round_ = np.radians(np.linspace(-30, -150, 95))
+    u = np.clip((degrees_from_front(round_) - 132) / 18, 0, 1)                         # behind the rail it turns down, at the end by 60 degrees
+    height = shell.brim + 39 - 51 * (3 - 2 * u) * u * u + 70 * (1 - u) * u * u
     way = stand.to_goggle(shell.by_height(round_, height, SHELL + CABLE + 0.2))
-    along = way[-1] - way[-2]
-    back = bezier(way[-1], along / np.linalg.norm(along) * 38, end, -down * 30)
+    unit = lambda q: q / np.linalg.norm(q)
+    (back,), _ = slack([(way[-1], unit(way[-1] - way[-2]))], end, -down)
     # it comes to the first clip from straight ahead, so that the loop stays beside the mount
-    front, inwards = way[0] + [0, 12, 0], (way[5] - way[4]) / np.linalg.norm(way[5] - way[4])
-    fixed = np.concatenate([bezier(front, [0, -8, 0], way[4], inwards * 6, 12), way[5:], back[1:]])
-    turned = [mount.flipped((start - stand.hinge)[None], d)[0] + stand.hinge for d in range(0, int(mount.FLIP) + 1, 10)]
-    long = 5 * np.ceil(1.2 * max(np.linalg.norm(q - front) for q in turned) / 5)
-    lone = hanging(start, up, front, [0, -1, 0], long)
-    tight = lambda points: (stand.to_head(points), CABLE)
+    front = way[0] + [0, 12, 0]
+    fixed = np.concatenate([bezier(front, [0, -8, 0], way[4], unit(way[5] - way[4]) * 6, 12), way[5:], back[1:]])
+    turn = lambda q, d: mount.flipped((q - stand.hinge)[None], d)[0] + stand.hinge
+    angles = list(range(0, int(mount.FLIP) + 1, 10))
+    lines, long = slack([(turn(start, d), turn(start + up, d) - turn(start, d)) for d in angles], front, [0, -1, 0])
     inside = [b.volume() / (np.pi * CABLE ** 2) for b in (first, last)]
     total = inside[0] + long + length(fixed) + inside[1]
-    print(f"battery cable: {total:.0f} mm from gland to gland, {long:.0f} mm of it loose at the hinge")
-    vector = lambda q: [round(float(c), 3) for c in q]
-    return {"fixed": tube(*tight(fixed)), "loose": tube(*tight(lone)),
-            "about": {"cable": round(total), "loose": {"from": vector(start), "way": vector(up), "to": vector(front), "arrives": [0, -1, 0], "length": float(long), "radius": CABLE}}}, \
-        [(np.degrees(round_[i]), height[i]) for i in (6, 47, 85)]
+    print(f"battery cable: {total:.0f} mm from gland to gland, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [back, *lines])):.0f} mm at the tightest")
+    return {"fixed": tube(stand.to_head(fixed), CABLE), "loose": tube(stand.to_head(lines[0]), CABLE),
+            "about": {"cable": round(total), "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
+        [(np.degrees(round_[i]), height[i]) for i in (6, 50, 92)]
 
 
 def parts(stl):
@@ -566,16 +610,16 @@ def check():
     say("goggle to helmet, mount and head on the way", worst, 2, f" at {worst[3]:.0f} degrees")
     say("goggle to helmet, mount and head there", least(outside, [(n, turned(b, about["flip"])) for n, b in helmet + holder + head]), 3)
     print("the battery cable's loose end, all the way up")
-    c, worst = about["loose"], (60.0, "", "", 0)
-    round_about = lambda q, d: mount.flipped((np.asarray(q) - hinge)[None], d)[0] + hinge
-    for degrees in np.arange(0, about["flip"] + 1, 10):
-        away = round_about(np.add(c["from"], c["way"]), degrees) - round_about(c["from"], degrees)
-        points = hanging(round_about(c["from"], degrees), away, c["to"], c["arrives"], c["length"])
-        wire = lambda pts: [("Cable", m.Manifold(m.Mesh(*(lambda p, t: (p.astype(np.float32), t.astype(np.uint32)))(*tube(pts, c["radius"])))))]
-        back = np.array([round_about(q, -degrees) for q in points])                    # as the goggle sees it
-        got = min(least(wire(points[5:-5]), helmet + holder + head), least(wire(back[5:-5]), outside + arm))
-        worst = min(worst, (*got, degrees))
+    loose, worst = about["loose"], (60.0, "", "", 0)
+    wire = lambda q: [("Cable", m.Manifold(m.Mesh(*(lambda p, t: (p.astype(np.float32), t.astype(np.uint32)))(*tube(q[4:-4], loose["radius"])))))]
+    for degrees, line in zip(loose["angles"], loose["lines"]):
+        line = np.reshape(line, (-1, 3))
+        worn_line = mount.flipped(line - hinge, -degrees) + hinge                      # as the goggle sees it
+        worst = min(worst, (*min(least(wire(line), helmet + holder + head), least(wire(worn_line), outside + arm)), degrees))
     say("cable to everything else", worst, 1, f" at {worst[3]:.0f} degrees")
+    over = next(b for u, n, b in worn if n == "Battery cable, over the helmet")
+    say("cable over the helmet to rails, trim and pack", least([("Cable", over)], [q for q in helmet if q[0].startswith(("Accessory", "Edge"))]
+                                                               + [(n, b) for u, n, b in read_glb(GOGGLE, pack=True)[1] if n in ("Battery tray", "Battery lid")]), 0.5)
     pack = [(n, b) for u, n, b in read_glb(GOGGLE, pack=True)[1] if n == "Battery tray"]
     say("battery pack to the shell, for hook and loop", least(pack, helmet), 1)
     print("can the mount hold it there?")

@@ -1181,7 +1181,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             shop(context, B(p), "FN-335", "Screw M1.6 x 6, pan head", C_STEEL, 0.11);
         }
         p = id + "batt";
-        cable(context, p, [[-XC + 3.6, gland[0], gland[1]], [-XC - 5, gland[0], gland[1]], [-XC - 5, 52, 34], [-XC - 5, 46, 52]], 2.4);
+        cable(context, p, [[-XC + 3.6, gland[0], gland[1]], [-XC - 14, gland[0], gland[1]]], 2.4);             // the rest: ../helmet
         label(context, B(p), "FN-314", "Battery cable, first part", C_SIL, "Cable", 1.8);
         p = id + "boot";                            // a grommet with a groove for the wall; the bottom cover holds it in
         cylX(context, p + "a" + "out", gland[0], gland[1], -XC - 2.4, -XC - 0.02, 4.0);
@@ -1463,6 +1463,7 @@ export const batteryPack = defineFeature(function(context is Context, id is Id, 
             finish(context, p);
             shop(context, B(p), "FN-331", "Screw M2 x 12, pan head", C_STEEL, 0.3);
         }
+        opMateConnector(context, id + "helmet", { "owner" : B(id + "tray"), "coordSystem" : coordSystem(P(0, 0, 0), vector(1, 0, 0), vector(0, 0, 1)) });
     }, { draw : PodDraw.ALL });
 
 // ================================================================ a board from KiCad: everything in the studio becomes one closed part
@@ -1502,9 +1503,14 @@ export const mountHinge = defineFeature(function(context is Context, id is Id, d
         isLength(definition.ahead, LENGTH_BOUNDS);
         annotation { "Name" : "Above the eyes" }
         isLength(definition.above, LENGTH_BOUNDS);
+        annotation { "Name" : "Battery pack behind the eyes" }
+        isLength(definition.packBehind, LENGTH_BOUNDS);
+        annotation { "Name" : "Battery pack above the eyes" }
+        isLength(definition.packAbove, LENGTH_BOUNDS);
     }
     {
         const one = qNthElement(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), 0);
         opMateConnector(context, id + "eyes", { "owner" : one, "coordSystem" : coordSystem(P(0, 0, 0), vector(1, 0, 0), vector(0, 0, 1)) });
         opMateConnector(context, id + "hinge", { "owner" : one, "coordSystem" : coordSystem(vector(0 * mm, -definition.ahead, definition.above), vector(0, -1, 0), vector(-1, 0, 0)) });
+        opMateConnector(context, id + "pack", { "owner" : one, "coordSystem" : coordSystem(vector(0 * mm, definition.packBehind, definition.packAbove), vector(-1, 0, 0), vector(0, 0, 1)) });
     });

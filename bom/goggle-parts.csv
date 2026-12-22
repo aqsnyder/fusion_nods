@@ -3,7 +3,7 @@ FN-101,Pod body,"Xometry, PCBWay or Protolabs (CNC)","6061-T6, black anodise typ
 FN-102,Pod cover,"Xometry, PCBWay or Protolabs (CNC)","6061-T6, black anodise type II, to drawing FN-102.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-103,Lens cell,"Xometry, PCBWay or Protolabs (CNC)","Turned, then milled grip. 6061-T6, black anodise type II, to drawing FN-103. M36 x 0.75-6g thread.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-104,"Pancake lens, three elements",GS Plastic Optics or Edmund Optics (diamond turning); Avantier for a complete lens,"Three elements to mechanical/optics/designs/pancake-20.json, half mirror on the cemented face, reflective polariser (3M) and quarter-wave films (Asahi Kasei WGF). GS quotes 4 to 6 weeks for diamond-turned plastic.",Price on quote,https://www.optica.org/about/newsroom/corporate_member_news/2021/gs_plastic_optics_reduces_diamond_turning_lead_time,2026-12-22
-FN-105,Eyecup,Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
+FN-105,Eyecup,Xometry or Protolabs (cast silicone),"Black silicone, shore 50A, tapered: 35 mm across at the eye, 45 mm at the pod. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-106,Display carrier,"Xometry, PCBWay or Protolabs (CNC)","6061-T6, black anodise type II, to drawing FN-106; mask the face the screen is bonded to.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-107,Field lens retaining ring,"Xometry, PCBWay or Protolabs (CNC)","Turned. 6061-T6, black anodise type II, to drawing FN-107.",Price on quote,https://www.xometry.com/capabilities/cnc-machining-service/cnc-aluminum/,2026-12-22
 FN-108,Pod plug,Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
@@ -39,15 +39,15 @@ FN-207,Camera flex,PCBWay (impedance control on request),"Two-layer polyimide, 1
 FN-208,"Board E, battery",JLCPCB or PCBWay,"Four-layer, 1.2 mm. hw/battery-board.",Price on quote,https://jlcpcb.com/,2026-12-22
 FN-209,LED boards,JLCPCB (aluminium core),"1.0 mm aluminium core, 1 oz copper; two 7.4 x 7.9 mm, one 9 mm round. Files: hw/led-boards.",from $4 for 5,https://jlcpcb.com/pcb-fabrication/metal-core-pcb,2026-12-22
 FN-210,"Flat cable to board F, 20 way",DigiKey,"Würth 687620050002: 20 way, 0.5 mm pitch, 50 mm long, contacts on the same side (type 1). Folds twice above board A.",£2.40,https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287,2026-12-22
-FN-211,Light wires,Any wire seller,"Six wires, 28 AWG, 0.8 mm outside, on Pico-EZmate 78172-0006 at board F.",,,
+FN-211,Light wires,Any wire seller,"Six wires, 28 AWG, 0.6 to 0.7 mm outside, on Pico-EZmate 78172-0006 at board F.",,,
 FN-301,Image sensor IMX585-AAMJ1,"FRAMOS, or JLCPCB parts C42442561",Sony mono sensor. Two.,Price on quote,https://www.framos.com/en/products/sony-starvis-2-imx585aamj1-c-27458,2026-12-22
 FN-302,"Screen, 1.03 inch micro-OLED 2560 x 2560",DisplayModule,Panel with MIPI DSI. Two. Tindie sells it with a lens at $569 to $595.,$399 each,https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi,2026-12-22
 FN-303,"Low-light lens, 6 mm f/1.0, M16 x 0.5","Tesoo (maker), or eBay for a sample",TS-1830G-A00 or the same class. Two. Try one sample first: sharpness from 500 to 950 nm decides.,about $25 each,https://www.ebay.com/itm/235034746328,2026-12-22
 FN-304,"Thermal core Boson+ 640, 9.2 mm, 50 degree",OEMCameras or GroupGets,"Export controlled, 6A003.b.4. GroupGets was sold out on 2026-12-21.","$5,580",https://www.oemcameras.com/products/22640a032-htm,2026-12-14
 FN-311,"Spot lens, 10 mm",DigiKey or LEDSupply (Carclo 10412),"Narrow spot, 10 mm. 25,200 in stock.",$2.32,https://www.digikey.com/en/products/detail/carclo-technical-plastics/10412/2641658,2026-12-22
-FN-312,Dovetail mount shoe,HCC Tactical (Wilcox shoe),"51700G01. The mount itself is a Wilcox G24, from Gentex.",about $57,https://www.hcctac.com/products/bnvd-dovetail-shoe,2026-12-22
+FN-312,Dovetail mount shoe,HCC Tactical (Wilcox shoe),"51700G01. Measure its holes before FN-126 is cut: 25.4 mm across and 19.5 mm front to back are read off the seller's photos (Q-32). The mount itself is a Wilcox G24, from Gentex.",about $57,https://www.hcctac.com/products/bnvd-dovetail-shoe,2026-12-22
 FN-313,"Eye-spacing pin, 3 x 36 mm",McMaster-Carr,"91585A430, 18-8 stainless dowel pin, m6. Four.",,https://www.mcmaster.com/products/dowel-pins/diameter~3-0000-mm/diameter~3-000-mm/diameter~3-mm,2026-12-22
-FN-314,"Battery cable, six cores",To choose (Q-44),"Two power pairs and SMBus, 4.8 mm outside, Pico-EZmate at the goggle.",,,
+FN-314,"Battery cable, six cores",To choose (Q-44),"0.6 m, 28 AWG, 4.8 mm outside at most. Two power pairs and SMBus. Pico-EZmate 78172-0006 at the goggle (wires 0.6 to 0.7 mm outside), JST GHR-06V-S at the pack (0.76 to 1.0 mm).",,,
 FN-315,"O-ring 20 x 1.5, thermal lens",Tameson,"S23HV-X20, FKM 80A.",$6.80 for 20,https://tameson.com/products/s23hv-x20-fkm-o-ring-20-x-1p5mm-od-23mm-80-shore-a-20-pieces,2026-12-22
 FN-316,Cell 21700 INR21700-P50B,18650 Battery Store,Molicel P50B. Two.,$9.99 each,https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery,2026-12-22
 FN-317,Nickel tab,18650 Battery Store,"Pure nickel strip, 0.2 x 8 mm.",from $6.79,https://www.18650batterystore.com/en-au/collections/nickel-strip,2026-12-22
@@ -57,7 +57,7 @@ FN-321,"Screw M1.6 x 12, countersunk",Zoro,"1-mpf-1.6-12, stainless, Phillips, D
 FN-324,"Screw M2 x 5, pan head",Zoro,"zscrw-210, stainless, Phillips, 100 pack.",,https://www.zoro.com/usa-industrials-m2-040-x-5-mm-phillips-pan-machine-screw-passivated-18-8-stainless-steel-100-pk-zscrw-210/i/G801010526,2026-12-22
 FN-326,Set screw M2.5 x 3,Zoro,"M2.5C03SSSACUPA2-10, stainless. Two packs at least.",$6.85 for 10,https://www.zoro.com/boltsandnutscom-m25-045-plain-18-8-stainless-steel-3-mm-length-10-pk-m25c03sssacupa2-10/i/G214475431/,2026-12-22
 FN-327,"Screw M1.6 x 6, countersunk",McMaster-Carr or Zoro,"92703A444, stainless, Torx, 50 pack; Zoro 1-mpf-1.6-6 in Phillips.",,https://mcmaster.com/products/socket-head-cap-screws/thread-size~m1-6,2026-12-22
-FN-329,Shoe screw,Comes with FN-312,No. 4-40.,,,
+FN-329,Shoe screw,Comes with FN-312,"No. 4-40 x 3/16 in, low head.",,,
 FN-331,"Screw M2 x 12, pan head",Zoro,"zscrw-214, stainless, Phillips, 100 pack.",,https://www.zoro.com/usa-industrials-m2-040-x-12-mm-phillips-pan-machine-screw-passivated-18-8-stainless-steel-100-pk-zscrw-214/i/G801010496/,2026-12-22
 FN-332,"Screw M1.6 x 4, pan head",McMaster-Carr or Zoro,"90910A901, stainless, Torx, 100 pack; Zoro 1-mpp-1.6-4 in Phillips.",,https://mcmaster.com/products/socket-head-cap-screws/thread-size~m1-6,2026-12-22
 FN-333,"Screw M2 x 8, pan head",Zoro,"zscrw-212, stainless, Phillips, 100 pack. Head 4.0 x 1.7 mm.",$9.99 for 100,https://www.zoro.com/usa-industrials-m2-040-x-8-mm-phillips-pan-machine-screw-passivated-18-8-stainless-steel-100-pk-zscrw-212/i/G001010531/,2026-12-22
