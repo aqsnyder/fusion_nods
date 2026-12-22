@@ -8,9 +8,9 @@ drawn: 61 connections are open, so DRC fails on purpose until the outline is set
 
 | | |
 |---|---|
-| Size | 52 x 7.8 mm, 4 layers, 0.8 mm, from `mechanical/ecad/ui-board_*` (may change with the choice of eyepieces) |
+| Size | 52 x 7.8 mm, 4 layers, 0.8 mm, from `mechanical/ecad/ui-board_*` (no longer valid since the wide goggle layout was chosen on 2026-12-22; a deeper outline is coming) |
 | Fab profile | `pcbway-standard` |
-| Checks (2026-12-22) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC on the placement: 0 errors except the open connections, schematic parity clean |
+| Checks (2026-12-22) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC on the placement fails: 61 open connections and 5 ground pads with too few thermal spokes, both left for the routing. Schematic parity clean |
 | Not run yet | Hot loop, copper drop and board temperature: they need the routed board |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
