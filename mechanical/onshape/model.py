@@ -27,7 +27,7 @@ COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
 PACK_AT = (0, 213, 40)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
-SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-117", "FN-119", "FN-120", "FN-124", "FN-133", "FN-134", "FN-135"}     # silicone, pads, optics: no wall check
+SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-119", "FN-120", "FN-124", "FN-133", "FN-134", "FN-135"}     # silicone, pads, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
