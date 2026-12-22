@@ -121,10 +121,25 @@ To get at the core later, the rear cover comes off with the pods in place: 2 mm 
 **The battery pack.** Slide board E down until its USB socket is in the wall, then its two screws. The cells go in welded together,
 the foam gasket goes on the tray's rim, and the lid's four screws squeeze it from 1.6 to 1.0 mm.
 
-## Heat of the cameras
+## How warm it gets
 
-Board B gives off about 1 W, most of it in the sensor. The camera cell bears on the whole front face of the board round the
-sensor, 189 mm2, through a thin polyimide film that keeps the board's live tracks off the metal (FN-123). *About 1 K* is lost
+{: .guess }
+Worked out, not measured: natural convection and radiation from the model's black outside, 178 cm2 for the housing and 68 cm2 for
+each pod. The faces towards the forehead and the mount could make it 15% more.
+
+| | Heat inside | Above the air, standing still | Above the air, 1 m/s of wind |
+|---|---|---|---|
+| Housing, lights off | 4.4-6.2 W | *20-27 °C* | *11-16 °C* |
+| Housing, flood and spot at full power | 7.4-9.2 W | *31-38 °C* | *19-23 °C* |
+| Each pod, screen at night brightness | 0.6-1.2 W | *8-15 °C* | *4-8 °C* |
+
+On a still night at 20 °C the housing sits near 45 °C, which every part inside can take: the core's rear face may reach 80 °C. With
+both lights at full power it comes close to 60 °C, too hot to keep a hand on, so the firmware should dim the lights by the
+thermistor beside the left flood light. Before the boards go in, 6 W of resistors in the machined housing and a thermocouple
+replace this table.
+
+**The cameras.** Board B gives off about 1 W, most of it in the sensor. The camera cell bears on the whole front face of the board
+round the sensor, 189 mm2, through a thin polyimide film that keeps the board's live tracks off the metal (FN-123). *About 1 K* is lost
 along the cell and *1 to 3 K* at the flange where it meets the housing, with thermal grease there. With the cell at 45 °C the
 sensor is simulated at *55 °C*. Its dark noise at that temperature is still to be measured (Q-52).
 
@@ -138,6 +153,7 @@ Largest effect first.
 | Clearance to the helmet brim and forehead | Housing starts 40 mm ahead of the eye and 20 mm above it | A measurement on the helmet (Q-32) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series | The lens in hand (Q-34) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
+| Temperature of the housing | 20 to 27 °C above still air with the lights off | Resistors and a thermocouple in the machined housing |
 | Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
 | Mount shoe | Screw holes on a 25.4 mm square, about 8 mm high, 14 g | The shoe in hand (Q-32). `shoe_pitch` moves the holes |
 | Mass of the boards' small parts | A few percent of the total | A scale |
