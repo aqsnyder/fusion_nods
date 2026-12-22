@@ -1,0 +1,202 @@
+# Supply order of the camera sensor board, for kicad-spice. Sony asks for 1.1 V, 1.8 V, 3.3 V on the way up and the
+# reverse on the way down, each within 200 ms. CAM_EN goes high at 1 ms and low at 301 ms; the 3.8 V input stays.
+# The regulators are our own behavioural models (spice-models/models.toml). No load but the capacitors: the sensor's
+# current only makes the fall faster. Capacitors at their full value: the real ones hold less under voltage.
+# EN thresholds: TPS62824A 0.4 to 1.0 V, TPS7A20 0.3 to 0.9 V.
+
+libraries = ["spice-models"]
+
+# Limits, the same in every case: 1.1 V stands before 1.8 V starts, 1.8 V stands before 3.3 V starts ("mid" is a moment
+# between the two, set per case), and on the way down 3.3 V is under 10 % while 1.1 V still stands, all within 200 ms.
+
+[[circuit]]
+name = "1.8 V enable, typical thresholds"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 1.8 1m 10u 10u 300m 1)" }
+params = { vb = "0.8", vl2 = "0.6", vl3 = "0.6" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.025, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.025, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "3.3 V enable, typical thresholds"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 3.3 1m 10u 10u 300m 1)" }
+params = { vb = "0.8", vl2 = "0.6", vl3 = "0.6" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.015, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.015, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "1.8 V enable, all thresholds low"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 1.8 1m 10u 10u 300m 1)" }
+params = { vb = "0.4", vl2 = "0.3", vl3 = "0.3" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.014, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.014, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "1.8 V enable, all thresholds high"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 1.8 1m 10u 10u 300m 1)" }
+params = { vb = "1.0", vl2 = "0.9", vl3 = "0.9" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.037, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.037, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "3.3 V enable, all thresholds low"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 3.3 1m 10u 10u 300m 1)" }
+params = { vb = "0.4", vl2 = "0.3", vl3 = "0.3" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.01, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.01, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "3.3 V enable, all thresholds high"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 3.3 1m 10u 10u 300m 1)" }
+params = { vb = "1.0", vl2 = "0.9", vl3 = "0.9" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.02, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.02, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "1.8 V enable, U3 high and U4 low"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 1.8 1m 10u 10u 300m 1)" }
+params = { vb = "0.8", vl2 = "0.75", vl3 = "0.45" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.022, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.022, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]
+
+[[circuit]]
+name = "3.3 V enable, U3 high and U4 low"
+sheets = ["/Regulators/", "/Sensor supplies/"]
+exclude = ["U1", "TP*"]
+sources = { "+3V8" = 3.8, "CAM_EN" = "PULSE(0 3.3 1m 10u 10u 300m 1)" }
+params = { vb = "0.8", vl2 = "0.75", vl3 = "0.45" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.6
+  probes = ["+1V1", "+1V8", "+3.3VA"]
+  checks = [
+    { probe = "+1V1", measure = "min", from = 0.0035, to = 0.340, min = 1.04 },
+    { probe = "+1V8", measure = "max", to = 0.0035, max = 0.18 },
+    { probe = "+1V8", measure = "min", from = 0.013, to = 0.310, min = 1.70 },   # mid
+    { probe = "+3.3VA", measure = "max", to = 0.013, max = 0.33 },              # mid
+    { probe = "+3.3VA", measure = "min", from = 0.060, to = 0.301, min = 3.2 },
+    { probe = "+3.3VA", measure = "max", from = 0.322, max = 0.33 },
+    { probe = "+1V8", measure = "max", from = 0.345, max = 0.18 },
+    { probe = "+1V1", measure = "max", from = 0.501, max = 0.11 },
+  ]

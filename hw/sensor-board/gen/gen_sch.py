@@ -96,7 +96,7 @@ def signal_sheet(page):
     # ---- straps
     g.block(58, 52, 124, 68, 'STRAPS, PULL-UPS AND SYNC', 'R1 fitted: sync slave, board A drives XVS and XHS. R2 instead of R1: sync master')
     g.res('R1', '10k')
-    g.res('R2', '10k', dnp=True)
+    g.add('R2', 'Device:R', '10k', 'fn_passives:R_0402_1005Metric_NoPaste', G.R_MPN['10k'], G.PANA, dnp=True)
     g.rail('+1V8', (62, 58))
     e = g.vert('R1', 62, 58)
     g.w(e, (62, 62))

@@ -1,0 +1,13 @@
+{
+  "remarks": [
+    "Solder the bottom side first and test it without U1: see Bring-up in the board's README.",
+    "U1 goes on last, by reflow with a profile for its glass. It cannot be soldered by hand."
+  ],
+  "notes": {
+    "U1": "One reflow only, cover glass 245 °C at most. Leave the tape on the glass.",
+    "R2": "Sync master strap. Fit it instead of R1, never with it.",
+    "R1": "Sync slave strap.",
+    "J1": "The flex enters from the board's edge, contacts toward the board."
+  },
+  "no_part": {"FID": "fiducial"}
+}

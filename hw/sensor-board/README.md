@@ -14,8 +14,16 @@ MEC-6).
 | Checks (2026-12-22) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
+| Fab package (`kicad-fab-package` 0.2.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
+| Library (`kicad-part-importer --verify-3d`) | Every footprint's 3D model loads in KiCad |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
+
+| Folder | What it holds |
+|---|---|
+| `assembly/` | From `kicad-assembly`: a drawing of each side, the pick list, and a page that marks a row's parts on the drawing |
+| `order/` | From `kicad-order-sheet`: what three boards need (one without the sensor), with spares. No prices or stock were looked up |
+| `sensor-board.physics/`, `sensor-board.spice/` | The study records behind the figures below |
 
 ## Circuit
 
@@ -107,4 +115,7 @@ the solder mask there. The real temperature is still to be measured (Q-52). A ho
 - [ ] Land pattern and pin 1 against Sony's package drawing (Q-50).
 - [ ] The fab's six-layer stack-up, and the two pair widths from it (Q-53).
 - [ ] Prices and stock. None were checked, and nothing was ordered. Where to buy the bare sensor is open (Q-54).
+- [ ] U3 and U4 against TI's own CAD file. U2 was compared on 2026-12-22 and matches in pads and pins. TI's files may not be
+  published, so the footprints here stay our own drawings; the results of all boards go into `hw/lib/CHECKED.md`.
 - [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights.
+- [ ] Finish and colours in `fab-rules.toml` (ENIG, matte black mask) are proposals.
