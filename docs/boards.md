@@ -5,37 +5,120 @@ nav_order: 8
 
 # Electronics and boards
 
-Six boards, from section 11 of the [study](01-architecture-study.md). Each is a KiCad 10 project under
-[`hw/`](https://github.com/aqsnyder/fusion_nods/tree/main/hw), started from kicad-project-template.
+Six boards, A to F, from section 11 of the [study](01-architecture-study.md), and three small parts that join or
+light things: two kinds of flex and the LED boards. Each is a KiCad 10 project under
+[`hw/`](https://github.com/aqsnyder/fusion_nods/tree/main/hw), started from kicad-project-template. Sizes, holes, height
+limits and connector places come from the [mechanical model](mechanical.md), v0.3, through
+[`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad).
 
 ## The boards
 
-| Board | Folder | Qty | Contents | Stack and notes | State |
+| Board | Folder | Qty | Contents | Size and build | State |
 |---|---|---|---|---|---|
-| A. Main | `hw/main-board/` | 1 | Ti180, LPDDR4, configuration flash, MCU, IMU, point-of-load regulators, connectors | 8 layer, 0.65-0.8 mm BGA, controlled impedance, 64 x 42 mm with two ears to 80 mm wide | Phase 3. The development kit stands in |
-| B. Low-light sensor | `hw/sensor-board/` | 2 | Custom IMX585 carrier with LDOs and oscillator | 6 layer, 100 ohm pairs, 27 x 27 mm, stacks on D at 4.0 mm (D-25) | Later. A purchased module stands in |
-| C. Thermal adapter | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V levels and series termination, clean 3.3 V, sync, UART | 4 layer, 51.5 x 46 mm for the bench. The head unit needs a smaller final form, 21 x 20 mm behind the upper half of the core. The only board that changes if the core changes | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
-| D. Display | `hw/display-board/` | 2 | OLED FPC connector, 10 V boost and sequencing, LVDS input | 4 layer rigid-flex, or rigid with FFC, 27 x 27 mm | Phase 1 or 3 |
-| E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 4 layer, 56 x 15 mm | Phase 3 |
-| F. UI | `hw/ui-board/` | 1 | Buttons or encoder, illuminator LED driver | 2 layer, 52 x 8 mm | Phase 3 |
+| A. Main | `hw/main-board/` | 1 | Ti180 in the J484 package (D-32), LPDDR4, configuration flash, MCU, IMU, regulators, the thermal core's clean 3.3 V, USB-C | 92.4 x 24.0 mm, 1.6 mm, 8 layers or more, 0.8 mm BGA, controlled impedance | Not started. The development kit stands in |
+| B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | Not started. A bought module stands in |
+| C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
+| C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 19.6 mm wide at the core, 12.0 mm at the tail | Not started |
+| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | Not started |
+| E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 56.0 x 15.2 mm, 1.2 mm, 4 layers | In its own pull request |
+| F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two LED drivers | 25.6 x 23.1 mm, 1.0 mm, 4 layers | In its own pull request |
+| Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 mm wide | Not started |
+| LED boards | `hw/led-boards/` | 2 + 1 | One infrared LED each | 1.0 mm aluminium core; 7.4 x 7.9 mm (flood) and 9 mm round (spot) | Not started |
 
-The sizes are those of the boards in the [mechanical model](mechanical.md). Outline, screw and dowel holes, height limits and connector positions per
-board are in [`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad), ready for a
-first placement in KiCad.
+The bench adapter and the thermal flex are the two forms of board C. The adapter protects the core from an unproven host, so it
+buffers every signal. In the goggle there is no room for that and less need: board A has one fixed 1.8 V bank for the core.
+They are the only boards that change if the thermal core changes (THM-3).
 
-## What joins them
+## What joins them in the goggle
 
-| Link | Signals | Medium |
+```mermaid
+flowchart LR
+  E["E: battery pack"] -- "6 wires" --> A
+  B1["B: camera x2"] -- "39-way flex" --> A["A: main board"]
+  T["Boson+ core"] -- "C: 39-way flex" --> A
+  A -- "30-way micro-coax" --> D["D: display x2"]
+  A -- "20-way flat flex" --> F["F: buttons, light drivers"]
+  F -- "6 wires" --> L["LED boards x3"]
+```
+
+| Link | Connector | What it is | Why |
+|---|---|---|---|
+| A to D, one per eye | I-PEX CABLINE-CA II, 30 way, receptacle 20682-030E-02 on both boards | Stock 100 mm micro-coax cable [82287-100B-02-D](https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535), wired in reverse: pin n on A is pin 31 - n on D | Takes the 7 mm slide of each pod in any direction, which a flat flex can't. The run is about 60 mm, so there is slack for the slide |
+| B to A, two | [Hirose FH26-39S-0.3SHW](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
+| Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26-39S-0.3SHW on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
+| A to F | Hirose FH12-20S-0.5SH on both boards | One-layer flat flex, 0.5 mm pitch | Slow signals and battery power. Pin list in board F's notes (D-40) |
+| E to A | Molex Pico-EZmate 78171-0006 on A | Six-core cable to the JST GH plug of board E at the rear of the helmet (D-37) | A side-entry JST GH is 4.25 mm high and does not fit on A |
+| F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
+
+All of these are proposed (D-33). Logic between A and the cameras, the thermal core and the screens is 1.8 V. Buttons, light
+levels and the battery gauge are 3.3 V and go to the microcontroller; the two light strobes come from the FPGA and may be 1.8 V.
+
+### A to D, one cable per eye
+
+Numbers are the pins on board A. On board D count from the other end: 31 minus the number.
+
+| Pins on A | Signal | Notes |
 |---|---|---|
-| B to D (x2) | MIPI CSI-2, 4 lanes plus clock; I2C; sync; sensor rails or raw supply | Board stack, 60-way Hirose DF40 at 4.0 mm (D-25) |
-| C to A | 16-bit parallel video with clock and valids at 1.8 V; UART; sync; supply | Prototype: board-to-board, Samtec QTE-020 on board C onto QSE1 of the kit's FMC-to-QSE card (D-22). Final unit: chosen with board A |
-| A to D (x2) | LVDS, dual port: 8 data and 2 clock pairs; SPI; enables for sequencing; supply; and board B's signals passed through | One cable per eye, about 60 ways, that takes the 7 mm the pod moves. A flat flex across the slide does not (Q-31) |
-| E to A | 2S Li-ion, 6.0-8.4 V; gauge bus | Cable from the rear of the helmet |
-| F to A | Buttons or encoder; illuminator drive | Flex or wires |
+| 1-3 | `VPOD`, 5 V | 4.75 to 5.25 V, 0.6 A at most. 0.3 A per contact |
+| 4 | Ground | |
+| 5, 6 | `SCL`, `SDA` | 1.8 V, pulled up on A. One bus per eye |
+| 7 | Screen reset | 1.8 V, from A |
+| 8 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
+| 9 | Ground | |
+| 10-19 | DSI port 2: D3, D2, clock, D1, D0 | P on the lower number of each pair |
+| 20 | Ground | |
+| 21-30 | DSI port 1: D3, D2, clock, D1, D0 | P on the lower number of each pair |
 
-{: .guess }
-The connector types and exact signal lists are settled board by board. In the prototype the far end of the B, C
-and D links is the development kit, so the kit's expansion connectors set the first pinouts.
+The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
+the layouts, because [the FPGA's MIPI blocks can swap both](https://www.efinixinc.com/docs-html/intfti/topics/titanium-mipidphy-id-tx.html).
+Change this table when they do. At 2560 x 1760 pixels, 60 Hz and 24 bits the picture is
+6.5 Gbit/s, or 0.8 Gbit/s per lane plus blanking.
+
+### B to A, one flex per camera
+
+Numbers are the pins on board A. On board B count from the other end: 40 minus the number.
+
+| Pins on A | Signal | Notes |
+|---|---|---|
+| 2/3, 5/6, 8/9, 11/12, 14/15 | CSI-2 D3, D1, clock, D0, D2 | 100 ohm pairs, P on the lower number, a ground between all pairs. 3840 x 2160 at 60 Hz and 12 bits is 1.5 Gbit/s per lane plus blanking |
+| 17 | `INCK` | The sensor's clock. It comes from board A, so both sensors run from the same one |
+| 19, 20 | `XVS`, `XHS` | Frame and line sync, both directions possible (LL-5) |
+| 22 | `XCLR` | Sensor reset |
+| 23, 24 | `SCL`, `SDA` | One bus per camera |
+| 25 | `EN` | Turns on the regulators on B |
+| 28-31 | `VCAM`, 3.8 V | 0.2 A per contact, 0.14 A when all carry |
+| 1, 4, 7, 10, 13, 16, 18, 21, 26, 27, 32-39 | Ground | |
+
+### Thermal core to A
+
+| Pins on A | Signal (core pin) |
+|---|---|
+| 2-6 | `VALID` (78), `D0` (77), `HSYNC` (73), `EXT_SYNC` (72), `D1` (62) |
+| 8 | `PCLK` (55), a ground on each side |
+| 10-18 | `D3` (56), `VSYNC` (53), `D2` (51), `D12` (47), `D11` (48), `D10` (45), `D9` (46), `UART_SOUT` (43), `D13` (41) |
+| 20-28 | `D15` (38), `UART_SIN` (33), `D7` (31), `D6` (32), `D4` (27), `D5` (28), `D8` (25), `RESET` (24), `D14` (21) |
+| 29 | `USB_VBUS` (15) |
+| 31, 32 | `USB_D_P` (11), `USB_D_N` (9), 90 ohm |
+| 34-38 | `3V3_CORE` (2, 4, 6, 8), five contacts, 0.7 A |
+| 1, 7, 9, 19, 30, 33, 39 | Ground |
+
+The order follows the core's own connector from the wearer's left to the wearer's right, so no conductor crosses another.
+Board A makes `3V3_CORE` (3.14 to 3.46 V, 60 mV of ripple, up in 1 ms or less) and must not drive `UART_SIN`, `RESET` or
+`EXT_SYNC` while it is off. `RESET` is pulled low by an open drain and never pulled up. The core's pins stand 1.98 V at
+most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
+
+### Battery to A
+
+| Pins on A | Signal |
+|---|---|
+| 1, 2 | Battery, 5.3 to 8.4 V, limited to 2.24 A by board E |
+| 3, 4 | Ground |
+| 5, 6 | Gauge `SCL`, `SDA`, pulled up on A |
+
+## The bench prototype
+
+The development kit stands in for board A. Board C's bench adapter plugs onto the kit's FMC-to-QSE card (D-22) and a bought IMX585
+module onto its camera connector. How the kit reaches the screen's two DSI ports is open (Q-35).
 
 ## Tool flow
 
@@ -43,7 +126,7 @@ and D links is the development kit, so the kit's expansion connectors set the fi
 |---|---|
 | Repository and board skeleton, title block, front pages, fab rules, CI | [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) |
 | Vendor symbols, footprints and 3D models into `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) |
-| Hot-loop inductance of every buck and boost | [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance). The 10 V OLED boost and the FPGA core rail matter most |
+| Hot-loop inductance of every buck and boost | [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance). The FPGA core rail and the screen's supplies matter most |
 | Assembly drawings, pick list, order sheet for hand builds | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) |
 | Fab package at a git tag | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) |
 
@@ -55,4 +138,4 @@ Aaron has used before.
 - A release is a git tag `hw-v*` and the package built from it, kept under `hw/<board>/mfg/v<revision>/`.
 - Every part has a 3D model, because each board's STEP goes back into Onshape for the fit check.
 - Outline, mounting holes and connector positions come from the Onshape model through `mechanical/ecad/`.
-- Parts that touch the Boson+ or an ECX335S get their rails and sequence measured with the load absent first.
+- Parts that touch the Boson+ or a screen get their rails and sequence measured with the load absent first.
