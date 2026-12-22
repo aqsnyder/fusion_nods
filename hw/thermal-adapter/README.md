@@ -7,6 +7,8 @@ every core signal at 1.8 V with 33 Ω in series, and routes external sync so tha
 **Revision 0.1 is a draft for review. Nothing has been ordered.** It is meant to be proven on a used Boson 320
 before a Boson+ is connected (D-5, THM-4).
 
+![Both sides of the board, drawn by KiCad](../../docs/assets/img/boards/thermal-adapter.png)
+
 | | |
 |---|---|
 | Size | 51.5 × 46.0 mm, 4 layers, 1.6 mm, 1 oz |

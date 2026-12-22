@@ -6,6 +6,8 @@ MEC-6).
 
 **Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
 
+![Front with the image sensor, back with everything else, drawn by KiCad](../../docs/assets/img/boards/sensor-board.png)
+
 | | |
 |---|---|
 | Size | 23.4 x 23.4 mm, 6 layers, 1.2 mm, four M1.6 holes, from `mechanical/ecad/sensor-board_*` (Onshape v0.4) |

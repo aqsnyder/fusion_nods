@@ -5,6 +5,8 @@ spot board behind a 10 mm lens (LL-6, D-34). Board F drives them. One KiCad file
 
 **Revision 0.1 is a draft for review. Nothing has been ordered.**
 
+![The two flood boards and the round spot board, both sides, drawn by KiCad](../../docs/assets/img/boards/led-boards.png)
+
 | | |
 |---|---|
 | Size | Flood 7.4 x 7.9 mm, two needed. Spot 9.0 mm round with a 2.0 mm notch for its wires, one needed |

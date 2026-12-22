@@ -34,7 +34,9 @@ hw/
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
-  tools/                           front-page and title-block scripts
+  tools/                           front-page and title-block scripts from the template, and two of our own:
+    boardphotos.py                 a picture of every board, for the documentation
+    standins.py                    our own 3D models of parts whose maker's model may not be passed on
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
     CHECKED.md                     what each of our own footprints was checked against
   <board>/                         one KiCad project per board
@@ -78,7 +80,10 @@ git commit ...                                                                 #
 kicad-macrofab-bom HEAD --project-dir hw/<board> --out ../fab/<board>/bom
 kicad-fab-export   HEAD --project-dir hw/<board> --out ../fab/<board>          # a trial: every check passes, not committed
 python3 hw/toolcheck.py                                                        # what is missing or older than its board
+python3 hw/tools/boardphotos.py <board>                                        # its picture in docs/assets/img/boards/
 ```
+
+Then the board goes into the 3D file of the whole goggle and into the master document: [CLAUDE.md](../CLAUDE.md#the-master-document).
 
 Records are committed together with the board that they were made from, without `report.html`. A maker's simulation
 model is not ours to pass on: keep it out of the repository, and the decks that contain it too. The board's README

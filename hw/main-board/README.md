@@ -12,7 +12,7 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
 | Checks (2026-12-22) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, nearly all of it at vias and pads; one gap is crossed, by a slow interrupt line. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 232 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1803 vias are listed as filled and capped. Not committed |
@@ -20,7 +20,7 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
-![Both sides of the board, drawn by KiCad. The top side is above. Green blocks are stand-in bodies](../../docs/assets/img/main-board.png)
+![Both sides of the board, drawn by KiCad. The top side is above](../../docs/assets/img/boards/main-board.png)
 
 ## Circuit
 

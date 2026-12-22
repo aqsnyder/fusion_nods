@@ -5,6 +5,8 @@ ground plane, no parts.
 
 **Revision 0.1 is a draft for review. Nothing has been ordered.**
 
+![Both sides of the flex, lying flat, drawn by KiCad](../../docs/assets/img/boards/camera-flex.png)
+
 | | |
 |---|---|
 | Size | 12.0 x 25.1 mm flat |
