@@ -714,7 +714,9 @@ def finish(work):
     bd = load()
     vias, tracks, left = json.load(open(os.path.join(work, 'final.json')))
     for n, x, y in vias:
-        bd.via(n, x, y, Y.VIA, Y.DRILL)
+        v = bd.via(n, x, y, Y.VIA, Y.DRILL)
+        v.SetFillingMode(pcbnew.FILLING_MODE_FILLED)                 # they stand in pads: the drill files must say so
+        v.SetCappingMode(pcbnew.CAPPING_MODE_CAPPED)
     for n, k, pts, w in tracks:
         bd.track(n, [p for i, p in enumerate(pts) if not i or p != pts[i - 1]], w, SIG[k])
     if os.path.exists(os.path.join(work, 'power.out')):
