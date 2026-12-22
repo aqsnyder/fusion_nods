@@ -1,110 +1,134 @@
 {
   "board": "D",
-  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.2.1 parts",
-    "version_id": "0529d858ca836542afe7ceb6",
-    "tab": "Head unit layout"
+    "version": "v0.3",
+    "version_id": "",
+    "tab": "Display pod"
   },
   "units": "mm",
-  "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
+  "axes": "seen from the front of the goggle; +x = the wearer's left, +y = up; origin on the lens axis",
   "outline": {
-    "width": 27.0,
-    "height": 27.0,
-    "thickness": 0.8
+    "x": [
+      -16.7,
+      16.7
+    ],
+    "y": [
+      -15.1,
+      12.7
+    ],
+    "thickness": 0.8,
+    "file": "display-board_outline.dxf"
   },
-  "mounting_holes": [
+  "holes": [
     {
-      "x": -11.5,
-      "y": -11.5,
+      "x": -15.2,
+      "y": -13.4,
       "drill": 1.7
     },
     {
-      "x": -11.5,
-      "y": 11.5,
+      "x": -15.2,
+      "y": 11.1,
       "drill": 1.7
     },
     {
-      "x": 11.5,
-      "y": -11.5,
+      "x": 15.2,
+      "y": -13.4,
       "drill": 1.7
     },
     {
-      "x": 11.5,
-      "y": 11.5,
+      "x": 15.2,
+      "y": 11.1,
       "drill": 1.7
-    }
-  ],
-  "dowel_holes": [
-    {
-      "x": -11.9,
-      "y": 0,
-      "drill": 1.9
-    },
-    {
-      "x": 11.9,
-      "y": 0,
-      "drill": 1.9
     }
   ],
   "height_limits": {
     "top": [
       {
-        "where": "y below +6.5 mm, under the sensor board",
-        "max_mm": 1.8
+        "where": "everywhere",
+        "max_mm": 1.7
       },
       {
-        "where": "y above +7.4 mm, flex connector",
-        "max_mm": 1.4
-      },
-      {
-        "where": "3 mm circles at the screws, for the spacers",
-        "max_mm": 0.0
+        "where": "2.8 mm circles at the holes: bosses of the pod cover",
+        "max_mm": 0
       }
     ],
     "bottom": [
       {
-        "where": "whole board, towards the eye",
-        "max_mm": 1.4
-      },
-      {
-        "where": "3 mm circles at the screws, for the 1.5 mm spacers",
-        "max_mm": 0.0
+        "where": "none: the screen's folded tail runs 0.4 mm behind the board, posts of the display carrier press at the holes",
+        "max_mm": 0
       }
     ]
   },
-  "connectors": [
+  "placed_in_the_model": [
     {
-      "to": "To board B",
+      "part": "Pod cable connector",
       "side": "top",
       "at": [
-        0,
-        -3.0
+        0.0,
+        -4.6
       ],
-      "note": "Hirose DF40HC(4.0)-60DS-0.4V(51); 4.0 mm stack"
+      "size": [
+        19.0,
+        3.4
+      ],
+      "height": 1.0
     },
     {
-      "to": "Panel ECX335SN",
-      "side": "bottom",
-      "at": [
-        0,
-        -8.2
-      ],
-      "note": "81 ways, 0.2 mm pitch; the panel's tail leaves its top edge, folds down behind it and reaches about 18 mm"
-    },
-    {
-      "to": "Flex to board A",
+      "part": "Screen connector, 81 way 0.2 mm",
       "side": "top",
       "at": [
-        0,
-        9.1
+        0.0,
+        2.0
       ],
-      "note": "about 60 ways, 14 mm wide, leaves upwards through the pod's roof (Q-31)"
+      "size": [
+        21.0,
+        4.0
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Screen supply converter",
+      "side": "top",
+      "at": [
+        -4.0,
+        -9.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Supply inductor",
+      "side": "top",
+      "at": [
+        0.5,
+        -9.6
+      ],
+      "size": [
+        2.5,
+        2.0
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "Supply inductor",
+      "side": "top",
+      "at": [
+        4.5,
+        -9.6
+      ],
+      "size": [
+        2.5,
+        2.0
+      ],
+      "height": 1.0
     }
   ],
   "notes": [
-    "Panel active area centred on the board centre; the panel body is centred 0.65 mm higher.",
-    "The dowels pass through with clearance. The display carrier and board B are located by them, this board is not."
+    "The screen's tail comes over the upper notch and folds down into its connector.",
+    "The pod cable enters through the side notch nearest the nose, so one design serves both eyes."
   ]
 }
