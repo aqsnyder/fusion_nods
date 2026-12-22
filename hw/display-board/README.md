@@ -14,7 +14,7 @@ screen's supplies from 5 V.
 | kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.5 to 1.1 nH, supply drops 2 to 26 mV. Heat: see below |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all five cases, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 71 parts, all on the front |
-| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check. They need `--non-part-refs '^(FID|H|TP)\d+$'` (test points are bare pads) and `--library-dir ../lib` (the stand-in models). Two warnings stay: the ODB++ file also counts holes, fiducials and test points, and no interactive BOM page is made |
+| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check. Two warnings stay: the ODB++ file also counts holes, fiducials and test points, and no interactive BOM page is made |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: I-PEX offers a 3D model of J1 but no KiCad footprint, so its pads are drawn from the maker's drawing |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).

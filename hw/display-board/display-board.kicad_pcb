@@ -835,7 +835,7 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
-			(at 0 -1.4 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "ee7e9d66-3f84-5c04-8031-356ca4b37048")
 			(effects
@@ -883,7 +883,7 @@
 		(path "/47239eda-9a73-5007-82f3-922409a42144/81209ad0-bd06-5a0e-89cf-5f70101186c0")
 		(sheetname "/Screen/")
 		(sheetfile "screen.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -5103,7 +5103,7 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 -1.4 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "e2414ddf-dadf-5c26-a461-00d680fdf944")
 			(effects
@@ -5151,7 +5151,7 @@
 		(path "/f9771e1b-ddfc-5900-9dce-20be9f2f63e2/ab0fff48-0ea9-5bd7-a410-7d1ab2df260b")
 		(sheetname "/Supplies/")
 		(sheetfile "supplies.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -7310,7 +7310,7 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 -1.4 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "f267563e-cd26-5e2a-9ab8-1923377080c8")
 			(effects
@@ -7358,7 +7358,7 @@
 		(path "/47239eda-9a73-5007-82f3-922409a42144/77d9c301-e064-5bc8-aac4-15fc52459821")
 		(sheetname "/Screen/")
 		(sheetfile "screen.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -10136,7 +10136,7 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 -1.4 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "6f471d76-988f-5dcf-a95c-27dffa735b29")
 			(effects
@@ -10184,7 +10184,7 @@
 		(path "/fdf32d4d-d5bd-5211-a32e-bfda9d19193b/dd25f266-4bc8-5e6e-8de5-bbbdeb53ddd6")
 		(sheetname "/Cable and sequencing/")
 		(sheetfile "control.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -15474,7 +15474,7 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 -1.4 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "19a43bba-1a55-5481-873e-2f723fa8a8e6")
 			(effects
@@ -15522,7 +15522,7 @@
 		(path "/f9771e1b-ddfc-5900-9dce-20be9f2f63e2/105b7ff3-7484-52d1-ad65-69fee524d5fe")
 		(sheetname "/Supplies/")
 		(sheetfile "supplies.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -16394,7 +16394,7 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 -1.4 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "81688988-24fe-59c2-a1f1-0964ed9e812a")
 			(effects
@@ -16442,7 +16442,7 @@
 		(path "/f9771e1b-ddfc-5900-9dce-20be9f2f63e2/0f4b3129-0207-55a5-a9e1-d5c8433e907f")
 		(sheetname "/Supplies/")
 		(sheetfile "supplies.kicad_sch")
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)

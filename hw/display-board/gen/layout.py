@@ -441,8 +441,10 @@ def build(work):
         bd.fps[ref] = fp
         fp.Reference().SetVisible(False)
         if ref.startswith('TP'):                         # this footprint has no reference on F.Fab, so move its own there
+            fp.SetExcludedFromPosFiles(False)            # as its symbol says; kicad-fab-package lists it as not placed
             t = fp.Reference()
             t.SetLayer(pcbnew.F_Fab)
+            t.SetPosition(fp.GetPosition())
             t.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
             t.SetTextThickness(pcbnew.FromMM(0.08))
             t.SetVisible(True)
