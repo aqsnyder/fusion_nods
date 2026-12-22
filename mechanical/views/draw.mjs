@@ -1,0 +1,156 @@
+// Draws the exploded views and the animations of the goggle from docs/viewer/goggle.glb.
+//
+//   npm ci                             once
+//   node draw.mjs                      every picture, into docs/assets/img/exploded/
+//   node draw.mjs pod cut-eye          only these
+//   node draw.mjs --steps              one small picture for every step of building, into docs/assets/img/steps/
+//   node draw.mjs --films              every animation, into docs/assets/video/ (a few minutes each: several browsers draw side by side)
+//   node draw.mjs --films build cut    only these
+//   node draw.mjs --check              says what is older than the model, its layout or its labels (no browser needed)
+//
+// What a picture shows, from where, and its labels: docs/viewer/views.js. How far the parts move: moves.js. The animations: films.js.
+// The steps: build-order.json. Needs Playwright's Chromium, and ffmpeg for the animations.
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../..');
+const VIEWER = path.join(REPO, 'docs/viewer');
+const KINDS = {
+  still: { out: path.join(REPO, 'docs/assets/img/exploded'), ending: 'png', sources: ['goggle.glb', 'stage.js', 'labels.js', 'moves.js', 'views.js'] },
+  step: { out: path.join(REPO, 'docs/assets/img/steps'), ending: 'jpg', sources: ['goggle.glb', 'stage.js', 'films.js', 'build-order.json'] },
+  film: { out: path.join(REPO, 'docs/assets/video'), ending: 'mp4', sources: ['goggle.glb', 'stage.js', 'moves.js', 'films.js', 'build-order.json'] },
+};
+const hash = (kind) => {
+  const h = crypto.createHash('sha256');
+  for (const f of KINDS[kind].sources) h.update(fs.readFileSync(path.join(VIEWER, f)));
+  return h.digest('hex').slice(0, 16);
+};
+const record = (kind) => path.join(KINDS[kind].out, 'made-from.json');
+const recorded = (kind) => (fs.existsSync(record(kind)) ? JSON.parse(fs.readFileSync(record(kind), 'utf8')) : { made: {} });
+const keep = (kind, id, about) => {
+  const all = recorded(kind);
+  all.about = `What these were drawn from (mechanical/views/draw.mjs)`;
+  all.made[id] = { ...about, from: hash(kind) };
+  fs.writeFileSync(record(kind), JSON.stringify(all, null, 1) + '\n');
+};
+
+const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : 'still';
+if (process.argv.includes('--check')) {
+  let bad = 0;
+  for (const k of Object.keys(KINDS)) {
+    const { made } = recorded(k), old = Object.keys(made).filter((id) => made[id].from !== hash(k) || !fs.existsSync(path.join(KINDS[k].out, `${id}.${KINDS[k].ending}`)));
+    console.log(old.length || !Object.keys(made).length ? `${k}s to draw again: ${old.join(', ') || 'all'}` : `${Object.keys(made).length} ${k}s are up to date`);
+    bad += old.length || !Object.keys(made).length ? 1 : 0;
+  }
+  process.exit(bad ? 1 : 0);
+}
+
+const require = createRequire(path.join(HERE, 'x.js'));
+const { chromium } = await import('playwright').catch(() => require('playwright')).then((m) => m.default ?? m);
+const sharp = require('sharp');
+const three = path.dirname(path.dirname(require.resolve('three')));
+const roots = { '/viewer/': VIEWER, '/three/': three, '/': HERE };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
+const server = http.createServer((q, r) => {
+  const url = decodeURIComponent(q.url.split('?')[0]), key = Object.keys(roots).find((k) => url.startsWith(k)), file = path.join(roots[key], url.slice(key.length));
+  if (!file.startsWith(roots[key]) || !fs.existsSync(file)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': types[path.extname(file)] ?? 'application/octet-stream' });
+  fs.createReadStream(file).pipe(r);
+}).listen(0, '127.0.0.1');
+const browsers = [];
+async function open() {
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  browsers.push(browser);
+  const page = await browser.newPage();
+  page.on('pageerror', (e) => console.error('page:', e.message));
+  await page.goto(`http://127.0.0.1:${server.address().port}/draw.html`);
+  await page.waitForFunction('window.ready', null, { timeout: 90000 });
+  const ready = await page.evaluate('window.ready');
+  if (ready !== 'ok') throw new Error(ready);
+  return page;
+}
+const page = await open();
+const { out, ending } = KINDS[kind];
+fs.mkdirSync(out, { recursive: true });
+const STEP = [840, 480];
+if (kind === 'step') await page.setViewportSize({ width: STEP[0], height: STEP[1] });
+const all = await page.evaluate(kind === 'film' ? 'window.films' : kind === 'step' ? `prepareSteps(${STEP})` : 'window.stills');
+const list = all.filter((q) => !names.length || names.includes(q.id));
+let bad = 0;
+for (const id of names) if (!list.some((q) => q.id === id)) { console.error(`no ${kind} is called ${id}`); bad++; }
+
+async function still({ id, title, size: [width, height] }) {
+  const file = path.join(out, `${id}.${ending}`);
+  await page.setViewportSize({ width, height });
+  const lost = await page.evaluate((k) => window.still(k), id);
+  await sharp(await page.screenshot()).png({ palette: true, quality: 92, effort: 8 }).toFile(file);
+  if (lost.length) bad++;
+  console.log(`  ${id}.png: ${width} x ${height}, ${Math.round(fs.statSync(file).size / 1024)} kB${lost.length ? `, NOT SEEN: ${lost.join('; ')}` : ''}`);
+  keep(kind, id, { title });
+}
+
+async function step({ id, title }) {
+  const file = path.join(out, `${id}.${ending}`);
+  await page.evaluate((i) => window.step(i), all.findIndex((q) => q.id === id));
+  await sharp(await page.screenshot()).jpeg({ quality: 84 }).toFile(file);
+  console.log(`  ${id}.jpg: ${title}, ${Math.round(fs.statSync(file).size / 1024)} kB`);
+  keep(kind, id, { title });
+}
+
+// A browser draws on one core. So several of them draw a film side by side, two seconds each at a time, and ffmpeg gets the pictures in order.
+const crew = kind === 'film' && list.length ? [page, ...await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) - 1 }, open))] : [];
+
+async function film({ id, title }) {
+  const [width, height, rate] = [1920, 1080, 24], piece = 2 * rate, file = path.join(out, `${id}.${ending}`), began = Date.now();
+  const since = () => Math.round((Date.now() - began) / 1000);
+  let seconds;
+  for (const p of crew) {
+    await p.setViewportSize({ width, height });
+    seconds = await p.evaluate(([k, w, h]) => window.film(k, w, h), [id, width, height]);
+  }
+  const count = Math.round(seconds * rate);
+  const pack = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(rate), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const over = new Promise((yes, no) => { pack.on('close', (c) => (c ? no(new Error(`ffmpeg ended with ${c}`)) : yes())); });
+  const waiting = new Map();
+  let taken = 0, written = 0, writing = Promise.resolve();
+  async function write() {
+    for (; waiting.has(written); written += piece) {
+      for (const shot of waiting.get(written)) if (!pack.stdin.write(shot)) await new Promise((r) => pack.stdin.once('drain', r));
+      waiting.delete(written);
+      if (written % (rate * 10) === 0) console.log(`  ${id}: ${written / rate} of ${Math.round(seconds)} s after ${since()} s`);
+    }
+  }
+  await Promise.all(crew.map(async (p) => {
+    while (taken < count) {
+      const first = taken, shots = [];
+      taken += piece;
+      let shot = null, said = '';
+      for (let i = first; i < Math.min(first + piece, count); i++) {
+        const { drawn, words } = await p.evaluate(([k, t]) => window.moment(k, t), [id, i / rate]);
+        // the bar at the bottom moves on all the time: four times a second is enough while nothing else does
+        if (!shot || drawn || words !== said || i % 6 === 0) shot = await p.screenshot({ type: 'jpeg', quality: 96 });
+        said = words;
+        shots.push(shot);
+      }
+      waiting.set(first, shots);
+      await (writing = writing.then(write));
+    }
+  }));
+  pack.stdin.end();
+  await over;
+  // the picture shown before it plays
+  const poster = await page.evaluate((k) => window.poster(k), id);
+  await sharp(await page.screenshot()).resize(1280).jpeg({ quality: 84 }).toFile(path.join(out, `${id}.jpg`));
+  console.log(`  ${id}.mp4: ${Math.round(seconds)} s, ${(fs.statSync(file).size / 1e6).toFixed(1)} MB, poster at ${poster.toFixed(1)} s, drawn in ${since()} s`);
+  keep(kind, id, { title, seconds: Math.round(seconds) });
+}
+
+for (const q of list) await { film, step, still }[kind](q);
+await Promise.all(browsers.map((b) => b.close())); server.close();
+process.exit(bad ? 1 : 0);

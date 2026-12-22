@@ -17,6 +17,7 @@ mechanical/
   ecad/           board outlines (DXF) and interface files (JSON) for KiCad, one set per board
   parts/          STEP files of the parts to make, with drawings for the metal ones
   optics/         eyepiece designs, the ray-trace scripts, the illuminator's beam, and the results
+  views/          draws the exploded views, the pictures of the building steps and the films from docs/viewer/goggle.glb
   rig/            bench fixtures: latency rig, calibration target, prototype mount
 ```
 

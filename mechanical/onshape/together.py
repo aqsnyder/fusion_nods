@@ -4,75 +4,25 @@
     python3 mechanical/onshape/together.py             # head unit, pods, camera modules and battery pack
     python3 mechanical/onshape/together.py pod pack    # some of them
 
-ORDER is the order of building. For each step the parts that go in together are moved back out along the given way, past the
-parts that are already there at that point, and nothing may touch. A straight screwdriver must reach every screw. Cables,
-flexes, seals and pads bend, so they are left out, and so are threads that turn into each other.
+The order of building is in docs/viewer/build-order.json, which the exploded views and the animations show too. For each step the
+parts that go in together are moved back out along the given way, past the parts that are already there at that point, and
+nothing may touch. A straight screwdriver must reach every screw. Cables, flexes, seals and pads bend, so they are left out, and
+so are threads that turn into each other.
 Needs Onshape access, manifold3d and numpy.
 """
 import fnmatch
+import json
+import pathlib
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import layout
 import model
 
-SOFT = ["Pod cable, micro-coax", "Pod cable grommet*", "Pod plug", "Camera flex", "Board C, thermal flex", "DF40C-80DS receptacle", "Flat cable*", "Light wires*",
-        "Battery cable, *", "Battery gasket", "Cable strain relief*", "USB plug*", "O-ring*", "Eyecup", "Thermal pad*", "Button cap", "Screen tail", "Insulating*", "Drag pellet*"]
 THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*")]
-BACK, AHEAD, UP, DOWN, LEFT, RIGHT = (0, -1, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1), (1, 0, 0), (-1, 0, 0)      # x to the wearer's left, ahead of the eyes, up
-M16, M20 = 1.5, 1.75            # radius of a screwdriver's shaft for M1.6 and M2 screws
-
-
-def go(way, mm):
-    return tuple(c * mm for c in way)
-
-
-# what goes in, the way out again as a list of moves, and the screws of this step with the side their driver comes from
-ORDER = {
-    "camera": [
-        ("Camera cell", ["Camera cell"], [], []),
-        ("Board B with the sensor, from behind", ["Board B*", "Image sensor*", "Sensor regulator", "Camera flex connector*"], [go(BACK, 20)], [("Screw M1.6 x 4, pan head", BACK, M16)]),
-        ("Lens, screwed in from the front", ["Low-light lens*"], [go(AHEAD, 30)], []),
-    ],
-    "pod": [
-        ("Pod body", ["Pod body"], [], []),
-        ("Carrier with the screen, from the front", ["Display carrier", "Screen, *"], [go(AHEAD, 20)], []),
-        ("Board D, after folding the screen's tail", ["Board D*", "Screen connector*", "Pod cable connector*", "Screen supply*", "Supply inductor"], [go(AHEAD, 20)], []),
-        ("Pod cover, after plugging tail and cable", ["Pod cover"], [go(AHEAD, 20)], [("Screw M1.6 x 12*", AHEAD, M16)]),
-        ("Lens cell with its lenses, screwed in from the eye's side", ["Lens cell", "Lens *", "Field lens*"], [go(BACK, 30)], []),
-        ("Drag screw on its pellet", [], [], [("Set screw M2.5*", BACK, 0.75)]),
-    ],
-    "head": [
-        ("Sensor housing", ["Sensor housing"], [], []),
-        ("Flood light windows, bonded from the front", ["Flood light window*"], [go(AHEAD, 10)], []),
-        ("Flood light boards, from below", ["Flood light board*", "Infrared LED*:low"], [go(BACK, 3), go(DOWN, 25)], []),
-        ("Spot light, from the front", ["Spot *", "Infrared LED*:high"], [go(AHEAD, 20)], []),
-        ("Mount shoe", ["Dovetail*"], [go(UP, 20)], [("Shoe screw*", UP, M20)]),
-        ("Thermal core, from behind", ["Thermal core*", "Thermal lens*", "Core connector*"], [go(BACK, 60)], []),
-        ("Left camera module, from behind", ["left camera"], [go(BACK, 60)], [("Screw M2 x 5, countersunk:left", AHEAD, M20)]),
-        ("Right camera module, from behind", ["right camera"], [go(BACK, 60)], [("Screw M2 x 5, countersunk:right", AHEAD, M20)]),
-        ("Focus rings, from the front", ["Focus ring"], [go(AHEAD, 15)], []),
-        ("Board A, from below, with the battery cable and the flat cable plugged in", ["Board A, main", "Battery cable connector", "Board F connector*", "Camera flex connector*:low", "Thermal flex connector*", "Configuration flash",
-                                  "Converter", "LPDDR4*", "Microcontroller", "Motion sensor", "Ti180*", "USB-C socket*", "Pod cable connector*:low"], [go(DOWN, 25)], [("Screw M2 x 5, pan head", DOWN, M20)]),
-        ("Board F, from the side, on the flat cable", ["Board F, *", "Board A connector*", "Light connector*", "Light driver", "Driver inductor", "Tactile switch"], [go(LEFT, 20)], []),
-        ("Button cover", ["Button cover"], [go(LEFT, 20)], [("Screw M1.6 x 6, pan head", LEFT, M16)]),
-        ("Rear cover", ["Rear cover"], [go(BACK, 30)], [("Screw M1.6 x 4, countersunk", BACK, M16)]),
-        ("Left pod, from below, at 64 mm", ["left pod"], [go(DOWN, 40)], []),
-        ("Right pod, from below, at 64 mm", ["right pod"], [go(DOWN, 40)], []),
-        ("Left eye-spacing pins, from the side", ["Eye-spacing pin*:left"], [go(LEFT, 45)], []),
-        ("Right eye-spacing pins, from the side", ["Eye-spacing pin*:right"], [go(RIGHT, 45)], []),
-        ("Bottom cover, after plugging flexes and pod cables", ["Bottom cover"], [go(DOWN, 20)], [("Screw M1.6 x 6, countersunk", DOWN, M16), ("Screw M2 x 8, pan head", DOWN, M20)]),
-        ("Later: bottom cover off, pods in place", ["Bottom cover"], [go(DOWN, 20)], []),
-        ("Later: rear cover off, pods in place", ["Rear cover"], [go(BACK, 2.1), go(UP, 6.6), go(BACK, 40)], []),
-        ("Later: button cover off", ["Button cover"], [go(LEFT, 20)], []),
-    ],
-    "pack": [
-        ("Tray", ["Battery tray"], [], []),
-        ("Board E, its USB socket into the wall last", ["Board E*", "Charger*", "Protection*", "USB-C connector"], [go(UP, 1.1), go(AHEAD, 25)], [("Screw M2 x 5, pan head", AHEAD, M20)]),
-        ("Cells, welded together", ["Cell *", "Nickel tab"], [go(AHEAD, 30)], []),
-        ("Lid", ["Battery lid"], [go(AHEAD, 20)], [("Screw M2 x 12, pan head", AHEAD, M20)]),
-    ],
-}
+WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
+STEPS = json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/viewer/build-order.json").read_text(encoding="utf-8"))["units"]
+SOFT = sorted({p.partition(":")[0] for steps in STEPS.values() for s in steps for p in s.get("soft", [])})
 
 
 def shift(solid, move):
@@ -156,21 +106,22 @@ def main(*units):
         parts["head"] += [("ring" if ring(n) else f"{side} camera", n, m.translate((s * v["cam_x"], 0, v["cam_z"]))) for _, n, m in parts["camera"] if not n.startswith("Set screw")]
         parts["head"] += [(f"{side} pod", n, m.translate((s * v["ipd"] / 2, 0, 0))) for _, n, m in parts["pod"]]
     bad = 0
-    for unit in units or ORDER:
+    for unit in units or STEPS:
         there, seen = [], set()
         print(unit)
-        for title, names, moves, screws in ORDER[unit]:
+        for step in STEPS[unit]:
+            title, names, moves = step["do"], step["parts"], step.get("out", [])
             moving = pick(parts[unit], names)
             if names and not moving:
                 sys.exit(f"{title}: no such part")
-            later = title.startswith("Later")
+            later = step.get("later", False)
             still = [p for p in there if p not in moving and not (later and p[1].startswith(("Screw", "Shoe")))]
             found = [f"{a} / {b}: {vol:.2f} mm3, {way:.1f} mm from its place" for (a, b), (vol, way) in hits(moving, still, moves, 0.05).items()]
             there += [p for p in moving if p not in there]
             seen |= {id(p) for p in moving}
-            for name, way, radius in screws:
+            for name, way, radius in step.get("screws", []):
                 for s in pick([p for p in parts[unit] if p[0] == unit], [name]):
-                    bar = driver(s[2], way, radius)
+                    bar = driver(s[2], WAYS[way], radius)
                     for _, n, m in there:
                         if near(bar.bounding_box(), m.bounding_box()) and (vol := (bar ^ m).volume()) > 0.05:
                             found.append(f"screwdriver for {s[1]} at {[round(c, 1) for c in middle(s[2])]} / {n}: {vol:.2f} mm3")

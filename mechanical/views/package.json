@@ -1,0 +1,11 @@
+{
+  "name": "goggle-views",
+  "private": true,
+  "description": "Draws the exploded views and animations of the goggle and packs the viewer into one file",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6",
+    "three": "0.188.0"
+  }
+}

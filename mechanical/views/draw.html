@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Drawing board for draw.mjs</title>
+<style>body { margin: 0; background: #fff; } canvas, svg { position: absolute; left: 0; top: 0; }</style>
+<canvas id="canvas"></canvas><svg id="labels"></svg><div id="words"></div>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+<script type="module">
+import { Stage } from '/viewer/stage.js';
+import { annotate } from '/viewer/labels.js';
+import { STILLS, labelsOf } from '/viewer/views.js';
+import { FILMS, CAPTION_STYLE, caption, prepareBuild, showStep } from '/viewer/films.js';
+const canvas = document.getElementById('canvas'), svg = document.getElementById('labels'), words = document.getElementById('words');
+document.head.append(Object.assign(document.createElement('style'), { textContent: CAPTION_STYLE }));
+const stage = window.stage = new Stage(canvas, { over: 1.5 });
+window.size = (w, h) => {
+  for (const e of [canvas, svg]) { e.style.width = `${w}px`; e.style.height = `${h}px`; }
+  words.style.fontSize = `${h / 60}px`;
+  svg.setAttribute('width', w); svg.setAttribute('height', h);
+  stage.resize(w, h);
+};
+window.stills = STILLS.map(({ id, title, size }) => ({ id, title, size }));
+window.still = (id) => {
+  const v = STILLS.find((q) => q.id === id);
+  words.replaceChildren(); stage.over = 1.5;
+  size(...v.size);
+  stage.reset(); v.set(stage); stage.render();
+  return annotate(stage, svg, labelsOf(stage, v), { size: v.text ?? 30, layout: v.layout }).map((q) => q.title);
+};
+// one picture for every step of building
+window.steps = [];
+window.prepareSteps = async (w, h) => {
+  const order = await (await fetch('/viewer/build-order.json')).json();
+  words.replaceChildren(); svg.replaceChildren(); stage.over = 1.5; size(w, h);
+  steps = prepareBuild(stage, order, [0.05, 0.05, 0.95, 0.95]);
+  return steps.map((s) => ({ id: `${s.unit}-${String(s.number).padStart(2, '0')}`, title: s.do }));
+};
+window.step = (i) => { showStep(stage, steps[i]); stage.render(); return []; };
+// films: prepare one, then draw it at any time. A frame that shows the same as the one before isn't drawn again
+const ready = {};
+let last = '';
+window.films = FILMS.map(({ id, title }) => ({ id, title }));
+window.film = async (id, w, h) => {
+  const order = await (await fetch('/viewer/build-order.json')).json(), f = FILMS.find((q) => q.id === id);
+  stage.over = 1; svg.replaceChildren(); size(w, h); last = '';
+  ready[id] = f.prepare(stage, order);
+  return ready[id].seconds;
+};
+window.moment = (id, t) => {
+  const f = FILMS.find((q) => q.id === id), plan = ready[id], said = f.at(stage, t, plan);
+  const state = JSON.stringify([stage.view, stage.shared.uPlane.value, stage.parts.map((p) => [p.show, p.ghost, p.offset, p.turn?.elements, p.uniforms.uGlow.value, p.uniforms.uPulse.value, p.uniforms.uCut.value])], (k, v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v));
+  caption(words, said, t / plan.seconds);
+  const drawn = state !== last;
+  if (drawn) { stage.render(); last = state; }
+  return { drawn, words: JSON.stringify(said) };
+};
+window.poster = (id) => { const t = ready[id].seconds * (FILMS.find((q) => q.id === id).poster ?? 0.5); last = ''; moment(id, t); return t; };
+try { await stage.load('/viewer/goggle.glb'); window.ready = 'ok'; } catch (e) { window.ready = `can't load the goggle: ${e.stack}`; }
+</script>

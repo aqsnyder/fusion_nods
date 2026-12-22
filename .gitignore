@@ -21,6 +21,9 @@ firmware/**/build/
 # Scratch output
 /out/
 
+# Drawing tools (mechanical/views)
+node_modules
+
 # KiCad (from kicad-project-template)
 *-backups/
 *.kicad_prl
@@ -41,3 +44,6 @@ _autosave-*
 # kicad-order-sheet's workbook holds the same rows as the CSV files beside it, which are committed
 order-sheet.xlsx
 ~$*.xlsx
+
+# The master document is built, not committed (master-doc)
+master-doc/out/
