@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:35:30Z",
+ "generated": "2026-12-22T14:27:16Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "97b46fd65bb67ad403a9b2a1f2eab5c2baa110c70f9be655336a89d06b35d651",
+  "sha256": "641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "1a6923816ddebfd0a1234f4301530e0784a1bc9d",
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "display-board.physics.toml",
-  "sha256": "ae4a002b1c99b960095675e26b6ddb68f79894c7ef32f95f20120c283f05c44c"
+  "sha256": "2f13b40ddc82df7366bce341be337ced554ab81de009881588418f08f8147f22"
  },
  "command": "kicad-physics all display-board.kicad_pcb",
  "check": "rails",
@@ -35,24 +35,24 @@
     "J1:3",
     "J1:4"
    ],
-   "drop_mV": 1.993,
-   "loss_mW": 0.92,
-   "nodes": 4750,
+   "drop_mV": 2.23,
+   "loss_mW": 1.0,
+   "nodes": 4125,
    "loads": [
     {
      "pads": "L2:1",
      "A": 0.29,
-     "drop_mV": 1.535
+     "drop_mV": 1.629
     },
     {
      "pads": "U7:1",
      "A": 0.18,
-     "drop_mV": 1.993
+     "drop_mV": 2.23
     },
     {
      "pads": "U2:3",
      "A": 0.09,
-     "drop_mV": 1.318
+     "drop_mV": 1.381
     }
    ],
    "peak_A_mm2": 37.3,
@@ -61,30 +61,30 @@
     "x": 145.25,
     "y": 110.25
    },
-   "via_max_A": 0.251,
+   "via_max_A": 0.226,
    "via_at": {
     "x": 145.095,
     "y": 112.265
    },
-   "vias_carrying": 15,
+   "vias_carrying": 14,
    "vias": [
     {
      "x": 145.095,
      "y": 112.265,
      "hole_mm": 0.2,
-     "A": 0.251
+     "A": 0.226
     },
     {
      "x": 146.9,
      "y": 111.75,
      "hole_mm": 0.2,
-     "A": 0.17
+     "A": 0.177
     },
     {
      "x": 147.6,
      "y": 111.75,
      "hole_mm": 0.2,
-     "A": 0.14
+     "A": 0.157
     },
     {
      "x": 153.756,
@@ -127,8 +127,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 2.034,
-    "moved_pct": 2.0
+    "drop_mV": 2.264,
+    "moved_pct": 1.5
    },
    "notes": [],
    "over": [],
@@ -146,39 +146,33 @@
    "sources": [
     "U3:5"
    ],
-   "drop_mV": 12.457,
-   "loss_mW": 2.24,
-   "nodes": 518,
-   "R_mOhm": 69.2067,
+   "drop_mV": 11.711,
+   "loss_mW": 2.11,
+   "nodes": 459,
+   "R_mOhm": 65.0635,
    "loads": [
     {
      "pads": "U4:6",
      "A": 0.18,
-     "drop_mV": 12.457
+     "drop_mV": 11.711
     }
    ],
-   "peak_A_mm2": 18.7,
+   "peak_A_mm2": 21.7,
    "peak_at": {
     "layer": "F.Cu",
-    "x": 150.75,
+    "x": 150.25,
     "y": 107.75
    },
    "via_max_A": 0.18,
    "via_at": {
-    "x": 133.8,
-    "y": 91.6
+    "x": 144.75,
+    "y": 92.9
    },
-   "vias_carrying": 6,
+   "vias_carrying": 4,
    "vias": [
     {
-     "x": 133.8,
-     "y": 91.6,
-     "hole_mm": 0.2,
-     "A": 0.18
-    },
-    {
-     "x": 150.25,
-     "y": 104.45,
+     "x": 144.75,
+     "y": 92.9,
      "hole_mm": 0.2,
      "A": 0.18
     },
@@ -195,8 +189,8 @@
      "A": 0.18
     },
     {
-     "x": 149.05,
-     "y": 95.45,
+     "x": 149.95,
+     "y": 103.35,
      "hole_mm": 0.2,
      "A": 0.18
     }
@@ -217,8 +211,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 12.714,
-    "moved_pct": 2.1
+    "drop_mV": 11.693,
+    "moved_pct": -0.2
    },
    "notes": [],
    "over": [],
@@ -236,34 +230,34 @@
    "sources": [
     "U4:1"
    ],
-   "drop_mV": 10.145,
-   "loss_mW": 1.47,
-   "nodes": 595,
+   "drop_mV": 11.526,
+   "loss_mW": 1.78,
+   "nodes": 515,
    "loads": [
     {
-     "pads": "J2:6",
+     "pads": "J2:76",
      "A": 0.036,
-     "drop_mV": 10.13
+     "drop_mV": 11.358
     },
     {
-     "pads": "J2:7",
+     "pads": "J2:75",
      "A": 0.036,
-     "drop_mV": 9.785
+     "drop_mV": 11.526
     },
     {
-     "pads": "J2:8",
+     "pads": "J2:74",
      "A": 0.036,
-     "drop_mV": 10.145
+     "drop_mV": 11.347
     },
     {
-     "pads": "J2:71",
+     "pads": "J2:11",
      "A": 0.036,
-     "drop_mV": 5.543
+     "drop_mV": 7.75
     },
     {
-     "pads": "J2:72",
+     "pads": "J2:10",
      "A": 0.036,
-     "drop_mV": 5.353
+     "drop_mV": 7.566
     }
    ],
    "peak_A_mm2": 32.7,
@@ -274,11 +268,17 @@
    },
    "via_max_A": 0.18,
    "via_at": {
-    "x": 124.8,
-    "y": 95.65
+    "x": 129.4,
+    "y": 98.75
    },
-   "vias_carrying": 8,
+   "vias_carrying": 6,
    "vias": [
+    {
+     "x": 129.4,
+     "y": 98.75,
+     "hole_mm": 0.2,
+     "A": 0.18
+    },
     {
      "x": 124.8,
      "y": 95.65,
@@ -286,28 +286,22 @@
      "A": 0.18
     },
     {
-     "x": 127.15,
-     "y": 96.0,
+     "x": 126.2,
+     "y": 95.65,
      "hole_mm": 0.2,
      "A": 0.18
     },
     {
-     "x": 143.6,
-     "y": 92.95,
+     "x": 128.0,
+     "y": 97.8,
      "hole_mm": 0.2,
-     "A": 0.108
+     "A": 0.18
     },
     {
-     "x": 146.75,
-     "y": 96.85,
+     "x": 133.8,
+     "y": 95.15,
      "hole_mm": 0.2,
-     "A": 0.108
-    },
-    {
-     "x": 133.25,
-     "y": 94.15,
-     "hole_mm": 0.2,
-     "A": 0.108
+     "A": 0.18
     }
    ],
    "shares": {
@@ -319,31 +313,31 @@
     ],
     "to": [
      {
-      "pad": "J2:6",
+      "pad": "J2:76",
       "A": 0.036
      },
      {
-      "pad": "J2:7",
+      "pad": "J2:75",
       "A": 0.036
      },
      {
-      "pad": "J2:8",
+      "pad": "J2:74",
       "A": 0.036
      },
      {
-      "pad": "J2:71",
+      "pad": "J2:11",
       "A": 0.036
      },
      {
-      "pad": "J2:72",
+      "pad": "J2:10",
       "A": 0.036
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 10.406,
-    "moved_pct": 2.6
+    "drop_mV": 11.597,
+    "moved_pct": 0.6
    },
    "notes": [],
    "over": [],
@@ -361,72 +355,72 @@
    "sources": [
     "U7:4"
    ],
-   "drop_mV": 4.934,
-   "loss_mW": 0.53,
+   "drop_mV": 5.788,
+   "loss_mW": 0.65,
    "nodes": 564,
    "loads": [
     {
-     "pads": "J2:2",
+     "pads": "J2:80",
      "A": 0.036,
-     "drop_mV": 2.057
-    },
-    {
-     "pads": "J2:3",
-     "A": 0.036,
-     "drop_mV": 1.041
-    },
-    {
-     "pads": "J2:4",
-     "A": 0.036,
-     "drop_mV": 2.077
+     "drop_mV": 2.14
     },
     {
      "pads": "J2:79",
      "A": 0.036,
-     "drop_mV": 4.699
+     "drop_mV": 2.396
     },
     {
-     "pads": "J2:80",
+     "pads": "J2:78",
      "A": 0.036,
-     "drop_mV": 4.934
+     "drop_mV": 2.216
+    },
+    {
+     "pads": "J2:3",
+     "A": 0.036,
+     "drop_mV": 5.788
+    },
+    {
+     "pads": "J2:2",
+     "A": 0.036,
+     "drop_mV": 5.418
     }
    ],
-   "peak_A_mm2": 17.7,
+   "peak_A_mm2": 29.7,
    "peak_at": {
     "layer": "F.Cu",
     "x": 150.75,
     "y": 96.25
    },
-   "via_max_A": 0.072,
+   "via_max_A": 0.0,
    "via_at": {
-    "x": 145.35,
-    "y": 93.25
+    "x": 130.4,
+    "y": 96.9
    },
-   "vias_carrying": 4,
+   "vias_carrying": 0,
    "vias": [
     {
-     "x": 145.35,
-     "y": 93.25,
+     "x": 130.4,
+     "y": 96.9,
      "hole_mm": 0.2,
-     "A": 0.072
+     "A": 0.0
     },
     {
-     "x": 147.95,
-     "y": 93.55,
+     "x": 129.4,
+     "y": 99.95,
      "hole_mm": 0.2,
-     "A": 0.072
+     "A": 0.0
     },
     {
-     "x": 152.3,
-     "y": 99.65,
+     "x": 154.1,
+     "y": 96.1,
      "hole_mm": 0.2,
-     "A": 0.072
+     "A": 0.0
     },
     {
-     "x": 151.2,
-     "y": 100.75,
+     "x": 151.1,
+     "y": 100.7,
      "hole_mm": 0.2,
-     "A": 0.072
+     "A": 0.0
     },
     {
      "x": 155.5,
@@ -444,15 +438,7 @@
     ],
     "to": [
      {
-      "pad": "J2:2",
-      "A": 0.036
-     },
-     {
-      "pad": "J2:3",
-      "A": 0.036
-     },
-     {
-      "pad": "J2:4",
+      "pad": "J2:80",
       "A": 0.036
      },
      {
@@ -460,15 +446,23 @@
       "A": 0.036
      },
      {
-      "pad": "J2:80",
+      "pad": "J2:78",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:3",
+      "A": 0.036
+     },
+     {
+      "pad": "J2:2",
       "A": 0.036
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 4.924,
-    "moved_pct": -0.2
+    "drop_mV": 5.77,
+    "moved_pct": -0.3
    },
    "notes": [],
    "over": [],
@@ -486,73 +480,73 @@
    "sources": [
     "L1:2"
    ],
-   "drop_mV": 25.672,
-   "loss_mW": 4.76,
-   "nodes": 1291,
+   "drop_mV": 10.367,
+   "loss_mW": 2.01,
+   "nodes": 1402,
    "loads": [
     {
-     "pads": "J2:26",
+     "pads": "J2:56",
      "A": 0.05,
-     "drop_mV": 25.672
+     "drop_mV": 9.72
     },
     {
-     "pads": "J2:27",
+     "pads": "J2:55",
      "A": 0.05,
-     "drop_mV": 25.419
+     "drop_mV": 9.975
     },
     {
-     "pads": "J2:64",
+     "pads": "J2:18",
      "A": 0.05,
-     "drop_mV": 21.894
+     "drop_mV": 10.053
     },
     {
-     "pads": "J2:65",
+     "pads": "J2:17",
      "A": 0.05,
-     "drop_mV": 22.145
+     "drop_mV": 10.367
     }
    ],
-   "peak_A_mm2": 38.3,
+   "peak_A_mm2": 23.7,
    "peak_at": {
-    "layer": "B.Cu",
-    "x": 125.75,
-    "y": 107.25
+    "layer": "In2.Cu",
+    "x": 143.25,
+    "y": 94.25
    },
-   "via_max_A": 0.2,
+   "via_max_A": 0.135,
    "via_at": {
-    "x": 152.0,
-    "y": 114.05
+    "x": 142.1,
+    "y": 94.9
    },
-   "vias_carrying": 15,
+   "vias_carrying": 18,
    "vias": [
     {
-     "x": 152.0,
-     "y": 114.05,
+     "x": 142.1,
+     "y": 94.9,
      "hole_mm": 0.2,
-     "A": 0.2
+     "A": 0.135
     },
     {
-     "x": 143.6,
-     "y": 114.25,
+     "x": 149.1,
+     "y": 95.4,
      "hole_mm": 0.2,
-     "A": 0.2
+     "A": 0.135
     },
     {
-     "x": 134.15,
-     "y": 113.3,
+     "x": 146.75,
+     "y": 102.65,
      "hole_mm": 0.2,
-     "A": 0.2
+     "A": 0.135
     },
     {
-     "x": 137.95,
-     "y": 113.3,
+     "x": 148.3,
+     "y": 94.8,
      "hole_mm": 0.2,
-     "A": 0.2
+     "A": 0.135
     },
     {
-     "x": 128.85,
-     "y": 113.55,
+     "x": 147.25,
+     "y": 103.35,
      "hole_mm": 0.2,
-     "A": 0.2
+     "A": 0.135
     }
    ],
    "shares": {
@@ -564,27 +558,27 @@
     ],
     "to": [
      {
-      "pad": "J2:26",
+      "pad": "J2:56",
       "A": 0.05
      },
      {
-      "pad": "J2:27",
+      "pad": "J2:55",
       "A": 0.05
      },
      {
-      "pad": "J2:64",
+      "pad": "J2:18",
       "A": 0.05
      },
      {
-      "pad": "J2:65",
+      "pad": "J2:17",
       "A": 0.05
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 25.934,
-    "moved_pct": 1.0
+    "drop_mV": 10.376,
+    "moved_pct": 0.1
    },
    "notes": [],
    "over": [],
@@ -593,37 +587,37 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-22T12:32:44Z",
+  "record": "2026-12-22T14:24:41Z",
   "board_changed": true,
   "rails": [
    {
     "name": "+5V: J1 to the three converters",
     "change": "same",
-    "was_drop_mV": 1.993,
+    "was_drop_mV": 2.23,
     "was_status": "ok"
    },
    {
     "name": "VPOS: U3 to the 5.9 V regulator",
     "change": "same",
-    "was_drop_mV": 12.457,
+    "was_drop_mV": 11.711,
     "was_status": "ok"
    },
    {
     "name": "AVDD: U4 to the screen connector",
     "change": "same",
-    "was_drop_mV": 10.145,
+    "was_drop_mV": 11.526,
     "was_status": "ok"
    },
    {
     "name": "AVEE: U7 to the screen connector",
     "change": "same",
-    "was_drop_mV": 4.934,
+    "was_drop_mV": 5.788,
     "was_status": "ok"
    },
    {
     "name": "+1V8: L1 to the screen connector",
     "change": "same",
-    "was_drop_mV": 25.672,
+    "was_drop_mV": 10.299,
     "was_status": "ok"
    }
   ],
