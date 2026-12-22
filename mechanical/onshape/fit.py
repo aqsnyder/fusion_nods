@@ -35,12 +35,12 @@ KEPT = {"sensor-board": ["U1"], "main-board": [], "display-board": [], "battery-
 # contacts that are meant to be: component, part of the goggle, why
 MEANT = {
     "sensor-board": [("J1", "Camera flex", "the flex sits in its connector")],
-    "main-board": [("J*", "Camera flex", "the flex sits in its connector"), ("J*", "Board C, thermal flex", "the flex sits in its connector"), ("J*", "Side flex*", "the flex sits in its connector"),
+    "main-board": [("J*", "Camera flex", "the flex sits in its connector"), ("J*", "Board C, thermal flex", "the flex sits in its connector"), ("J*", "Flat cable*", "the flex sits in its connector"),
                    ("J*", "Pod cable*", "the cable's plug"), ("J*", "Light wires*", "the wires' plug"), ("J*", "Battery cable*", "the cable's plug"), ("J*", "USB plug*", "the plug fills the socket"),
                    ("*", "Thermal pad*", "a soft pad closes around the parts")],
     "display-board": [("J*", "Pod cable*", "the cable's plug"), ("J*", "Screen*tail*", "the tail sits in its connector")],
     "battery-board": [("J1", "USB plug*", "the plug fills the socket")],
-    "ui-board": [("SW*", "Button cap", "the cap rests on its switch"), ("J1", "Side flex*", "the flex sits in its connector"), ("J2", "Light wires*", "the wires sit in their plug"), ("*", "Thermal pad*", "a soft pad closes around the parts")],
+    "ui-board": [("SW*", "Button cap", "the cap rests on its switch"), ("J1", "Flat cable*", "the flex sits in its connector"), ("J2", "Light wires*", "the wires sit in their plug"), ("*", "Thermal pad*", "a soft pad closes around the parts")],
 }
 
 

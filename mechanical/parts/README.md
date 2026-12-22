@@ -2,11 +2,12 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.5 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.7 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
 **Revision 0.1, 2026-12-22. Nothing has been ordered.** Before the metal parts are ordered, print a set, try it on the helmet, and
 measure the mount shoe and the bought lenses: Q-28, Q-32 and Q-34 in [open questions](../../docs/open-questions.md) can still move
-holes and faces.
+holes and faces. Compare the housing's square pocket, lens bore and O-ring groove with Teledyne FLIR's mechanical drawing of the
+core (Q-28).
 
 ## Metal, 6061-T6, black anodised
 
@@ -50,9 +51,9 @@ General tolerance ±0.3 mm. Dye black and seal.
 
 | Part | Per goggle | Model | After printing |
 |---|---|---|---|
-| FN-131 Battery tray | 1 | [STEP](FN-131.step) | Tap M2 x 0.4 in the four 1.6 mm holes |
+| FN-131 Battery tray | 1 | [STEP](FN-131.step) | Tap M2 x 0.4 in the six 1.6 mm holes: four in the ears for the lid, two for board E |
 | FN-132 Battery lid | 1 | [STEP](FN-132.step) | |
 
 Not here: the pancake lens (FN-104) is in [`optics/designs/pancake-20.json`](../optics/designs/pancake-20.json); the
-battery gasket (FN-133) follows the edge of the battery tray and is cut from 0.5 mm sheet; the thermal pads and the film (FN-115,
-FN-123) are cut by hand. Who can make each part: [`bom/goggle-parts.csv`](../../bom/goggle-parts.csv).
+battery gasket (FN-133) follows the edge of the battery tray and is cut 2.6 mm wide from 1.6 mm silicone foam; the thermal pads and
+the film (FN-115, FN-123) are cut by hand. Who can make each part: [`bom/goggle-parts.csv`](../../bom/goggle-parts.csv).

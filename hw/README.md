@@ -13,7 +13,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | C. Thermal adapter for the bench (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
 | C. Thermal flex for the goggle | `hw/thermal-flex/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-flex/README.md) |
 | D. Display (1.03" screen, its supplies, sequencing) | `hw/display-board/` | 2 | Not started. Where its files live is Q-36 |
-| E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | In its own pull request |
+| E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](battery-board/README.md) |
 | F. UI (buttons, illuminator driver) | `hw/ui-board/` | 1 | Revision 0.1 drawn and routed, in review. [Notes](ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](camera-flex/README.md) |
 | LED boards, aluminium core | `hw/led-boards/` | 3 | Revision 0.1 drawn and laid out, in review; the LED's pads are an estimate (Q-70). [Notes](led-boards/README.md) |
