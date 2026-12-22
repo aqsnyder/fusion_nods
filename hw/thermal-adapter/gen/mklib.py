@@ -252,8 +252,12 @@ class Fp:
 
 def box_step(filename, w, h, z):
     """A w x h x z mm box as a STEP file in hw/lib/3d_models: centred on the origin, underside at z = 0.
-    kicad-cli makes it, from a board of that outline and thickness."""
+    kicad-cli makes it, from a board of that outline and thickness. A model that is already there stays: hw/tools/standins.py
+    has drawn a better one."""
     out = os.path.join(LIB, '3d_models', filename)
+    if os.path.exists(out):
+        print('3d model  %s (kept, see hw/tools/standins.py)' % filename)
+        return
     pcb = ('(kicad_pcb (version 20241229) (generator "mklib") (generator_version "10.0")\n (general (thickness %(z)g))\n'
            ' (paper "A4")\n (layers (0 "F.Cu" signal) (2 "B.Cu" signal) (25 "Edge.Cuts" user))\n'
            ' (setup (stackup (layer "F.Cu" (type "copper") (thickness 0.001)) (layer "dielectric 1" (type "core") '
