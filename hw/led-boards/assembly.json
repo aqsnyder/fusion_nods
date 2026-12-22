@@ -1,0 +1,14 @@
+{
+  "remarks": [
+    "Nothing has been ordered. This is for revision 0.1.",
+    "Three boards in one file: flood left, flood right and spot, one of each per goggle.",
+    "Infrared LEDs give no visible sign that they are on. Never look into one: use a camera."
+  ],
+  "notes": {
+    "D1, D2, D3": "Infrared, 858 nm. The two marks on top of the package point to the wires; the cathode is then at the - pad.",
+    "RT1": "Thermistor, on the left flood board only.",
+    "RT2": "Stays empty: the right flood board is the same as the left one."
+  },
+  "no_part": {"J": "wire pad"},
+  "order_note": "Solder the wires after the boards have been bonded to the housing."
+}

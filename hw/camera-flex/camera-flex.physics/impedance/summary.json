@@ -1,0 +1,737 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:25:57Z",
+ "board": {
+  "file": "camera-flex.kicad_pcb",
+  "sha256": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "camera-flex.physics.toml",
+  "sha256": "4e5337bda7766c89a49d603b10714b87359527c1e34709130417ac053691e65a"
+ },
+ "command": "kicad-physics all camera-flex.kicad_pcb",
+ "check": "impedance",
+ "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
+ "status": "ok",
+ "impedance": [
+  {
+   "name": "MIPI clock",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "CLK_P",
+    "CLK_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 20.0,
+   "length_mm": 20.15,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 14.93,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 90.61,
+     "er_eff": 2.82,
+     "ps_mm": 5.601,
+     "off_pct": -9.4,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 2.66,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 83.89,
+     "er_eff": 2.807,
+     "ps_mm": 5.589,
+     "off_pct": -16.1,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.97,
+     "planes": [],
+     "gap_mm": 0.2,
+     "ohm": null,
+     "why": "no plane on either side of the track",
+     "off_pct": null,
+     "on_target": false
+    },
+    {
+     "n": 4,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.85,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 88.45,
+     "er_eff": 2.806,
+     "ps_mm": 5.588,
+     "off_pct": -11.6,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.37,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 85.13,
+     "er_eff": 2.804,
+     "ps_mm": 5.586,
+     "off_pct": -14.9,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.36,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 86.17,
+     "er_eff": 2.803,
+     "ps_mm": 5.585,
+     "off_pct": -13.8,
+     "on_target": true
+    }
+   ],
+   "vias": 0,
+   "notes": [],
+   "ohm": 90.61,
+   "delay_ps": 107.3,
+   "low_ohm": 83.89,
+   "high_ohm": 90.61,
+   "no_plane_mm": 0.97,
+   "net_mm": {
+    "CLK_P": 20.15,
+    "CLK_N": 20.15
+   },
+   "skew_mm": 0.0,
+   "skew_ps": 0.0,
+   "off_mm": 0.97,
+   "allowed_mm": 2.01,
+   "plot": "line1_MIPI_clock.png"
+  },
+  {
+   "name": "MIPI data 0",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "D0_P",
+    "D0_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 20.0,
+   "length_mm": 20.15,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 14.93,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 90.61,
+     "er_eff": 2.82,
+     "ps_mm": 5.601,
+     "off_pct": -9.4,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 2.66,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 83.89,
+     "er_eff": 2.807,
+     "ps_mm": 5.589,
+     "off_pct": -16.1,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.97,
+     "planes": [],
+     "gap_mm": 0.2,
+     "ohm": null,
+     "why": "no plane on either side of the track",
+     "off_pct": null,
+     "on_target": false
+    },
+    {
+     "n": 4,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.85,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 88.45,
+     "er_eff": 2.806,
+     "ps_mm": 5.588,
+     "off_pct": -11.6,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.37,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 85.13,
+     "er_eff": 2.804,
+     "ps_mm": 5.586,
+     "off_pct": -14.9,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.36,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 86.17,
+     "er_eff": 2.803,
+     "ps_mm": 5.585,
+     "off_pct": -13.8,
+     "on_target": true
+    }
+   ],
+   "vias": 0,
+   "notes": [],
+   "ohm": 90.61,
+   "delay_ps": 107.3,
+   "low_ohm": 83.89,
+   "high_ohm": 90.61,
+   "no_plane_mm": 0.97,
+   "net_mm": {
+    "D0_P": 20.15,
+    "D0_N": 20.15
+   },
+   "skew_mm": 0.0,
+   "skew_ps": 0.0,
+   "off_mm": 0.97,
+   "allowed_mm": 2.01,
+   "plot": "line2_MIPI_data_0.png"
+  },
+  {
+   "name": "MIPI data 1",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "D1_P",
+    "D1_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 20.0,
+   "length_mm": 20.15,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 14.93,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 90.61,
+     "er_eff": 2.82,
+     "ps_mm": 5.601,
+     "off_pct": -9.4,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 2.66,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 83.89,
+     "er_eff": 2.807,
+     "ps_mm": 5.589,
+     "off_pct": -16.1,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.97,
+     "planes": [],
+     "gap_mm": 0.2,
+     "ohm": null,
+     "why": "no plane on either side of the track",
+     "off_pct": null,
+     "on_target": false
+    },
+    {
+     "n": 4,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.85,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 88.45,
+     "er_eff": 2.806,
+     "ps_mm": 5.588,
+     "off_pct": -11.6,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.37,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 85.13,
+     "er_eff": 2.804,
+     "ps_mm": 5.586,
+     "off_pct": -14.9,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.36,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 86.17,
+     "er_eff": 2.803,
+     "ps_mm": 5.585,
+     "off_pct": -13.8,
+     "on_target": true
+    }
+   ],
+   "vias": 0,
+   "notes": [],
+   "ohm": 90.61,
+   "delay_ps": 107.3,
+   "low_ohm": 83.89,
+   "high_ohm": 90.61,
+   "no_plane_mm": 0.97,
+   "net_mm": {
+    "D1_P": 20.15,
+    "D1_N": 20.15
+   },
+   "skew_mm": 0.0,
+   "skew_ps": 0.0,
+   "off_mm": 0.97,
+   "allowed_mm": 2.01,
+   "plot": "line3_MIPI_data_1.png"
+  },
+  {
+   "name": "MIPI data 2",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "D2_P",
+    "D2_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 20.0,
+   "length_mm": 20.15,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 14.93,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 90.61,
+     "er_eff": 2.82,
+     "ps_mm": 5.601,
+     "off_pct": -9.4,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 2.66,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 83.89,
+     "er_eff": 2.807,
+     "ps_mm": 5.589,
+     "off_pct": -16.1,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.97,
+     "planes": [],
+     "gap_mm": 0.2,
+     "ohm": null,
+     "why": "no plane on either side of the track",
+     "off_pct": null,
+     "on_target": false
+    },
+    {
+     "n": 4,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.85,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 88.45,
+     "er_eff": 2.806,
+     "ps_mm": 5.588,
+     "off_pct": -11.6,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.37,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 85.13,
+     "er_eff": 2.804,
+     "ps_mm": 5.586,
+     "off_pct": -14.9,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.36,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 86.17,
+     "er_eff": 2.803,
+     "ps_mm": 5.585,
+     "off_pct": -13.8,
+     "on_target": true
+    }
+   ],
+   "vias": 0,
+   "notes": [],
+   "ohm": 90.61,
+   "delay_ps": 107.3,
+   "low_ohm": 83.89,
+   "high_ohm": 90.61,
+   "no_plane_mm": 0.97,
+   "net_mm": {
+    "D2_P": 20.15,
+    "D2_N": 20.15
+   },
+   "skew_mm": 0.0,
+   "skew_ps": 0.0,
+   "off_mm": 0.97,
+   "allowed_mm": 2.01,
+   "plot": "line4_MIPI_data_2.png"
+  },
+  {
+   "name": "MIPI data 3",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "D3_P",
+    "D3_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 20.0,
+   "length_mm": 20.15,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 14.93,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 90.61,
+     "er_eff": 2.82,
+     "ps_mm": 5.601,
+     "off_pct": -9.4,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 2.66,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 83.89,
+     "er_eff": 2.807,
+     "ps_mm": 5.589,
+     "off_pct": -16.1,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.97,
+     "planes": [],
+     "gap_mm": 0.2,
+     "ohm": null,
+     "why": "no plane on either side of the track",
+     "off_pct": null,
+     "on_target": false
+    },
+    {
+     "n": 4,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.85,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 88.45,
+     "er_eff": 2.806,
+     "ps_mm": 5.588,
+     "off_pct": -11.6,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.37,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 85.13,
+     "er_eff": 2.804,
+     "ps_mm": 5.586,
+     "off_pct": -14.9,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.36,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.05
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 86.17,
+     "er_eff": 2.803,
+     "ps_mm": 5.585,
+     "off_pct": -13.8,
+     "on_target": true
+    }
+   ],
+   "vias": 0,
+   "notes": [],
+   "ohm": 90.61,
+   "delay_ps": 107.3,
+   "low_ohm": 83.89,
+   "high_ohm": 90.61,
+   "no_plane_mm": 0.97,
+   "net_mm": {
+    "D3_P": 20.15,
+    "D3_N": 20.15
+   },
+   "skew_mm": 0.0,
+   "skew_ps": 0.0,
+   "off_mm": 0.97,
+   "allowed_mm": 2.01,
+   "plot": "line5_MIPI_data_3.png"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:42:40Z",
+ "board": {
+  "file": "led-boards.kicad_pcb",
+  "sha256": "af82760c54534c669aa6015f2595b2ac35df1d9a599ca92a153e00368ec19743",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "led-boards.physics.toml",
+  "sha256": "eee665d3d48deaf084519c16d81f4821193cc1ee5a487423bab046b91865cfe2"
+ },
+ "command": "kicad-physics all led-boards.kicad_pcb",
+ "check": "selftest",
+ "status": "ok",
+ "selftest": {
+  "nets_checked": 10,
+  "split": [],
+  "copper_without_pads": 0,
+  "drc_report": false,
+  "notes": [],
+  "status": "ok",
+  "since": {
+   "record": "2026-12-22T13:26:21Z",
+   "board_changed": true,
+   "newly_split": [],
+   "no_longer_split": []
+  },
+  "plot": "copper.png"
+ }
+}

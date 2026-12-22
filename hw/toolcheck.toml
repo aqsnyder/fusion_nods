@@ -3,5 +3,5 @@
 [camera-flex]
 spice = "it carries no parts, only copper from one connector to the other"
 
-[thermal-flex]
-spice = "it carries the core's connector and its bypass capacitors, no circuit that could be simulated"
+[led-boards]
+spice = "its LEDs and thermistor are in the driver simulation of hw/ui-board (the light cable's model)"

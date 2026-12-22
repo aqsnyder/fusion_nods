@@ -11,8 +11,13 @@ ground plane, no parts.
 | Build | 2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG: 0.14 mm |
 | Stiffeners, on the back | Polyimide behind both rows of contacts, for 0.20 mm +-0.03 in all |
 | Fab profile | `pcbway-flex` (0.1 mm track and gap, 0.4/0.2 mm vias) |
-| Impedance | *90 ohm* for the five pairs, calculated for 0.10 mm lines at 0.30 mm pitch. MIPI D-PHY allows 80 to 125 |
+| Impedance | *91 ohm* for the five pairs, calculated for 0.10 mm lines at 0.30 mm pitch. MIPI D-PHY allows 80 to 125 |
 | Checks (2026-12-22) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
+| kicad-physics, [records](camera-flex.physics) | 8 mV lost in the camera's supply at 0.3 A and 1 mV in its return. 61 °C at most in air of 60 °C. The five pairs are 91 Ω over 19 of 20 mm |
+| kicad-spice | Not needed: it carries no parts, only copper from one connector to the other |
+| kicad-assembly, [drawing](assembly) | One drawing with the contacts and where they go. No part is fitted |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass. The contacts follow Hirose's drawing ([list](../lib/CHECKED.md)) |
 
 Contacts are on the same face at both ends, for Hirose FH26W-39S-0.3SHW(60) on both boards. **Contact n at board B is contact 40 - n at
 board A.** The signals are listed in [`docs/boards.md`](../../docs/boards.md#b-to-a-one-flex-per-camera). Every pair has a ground

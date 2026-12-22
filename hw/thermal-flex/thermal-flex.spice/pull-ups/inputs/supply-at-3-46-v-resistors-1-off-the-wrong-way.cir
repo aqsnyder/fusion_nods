@@ -1,0 +1,27 @@
+* Pull-ups: 7 parts from thermal-flex.kicad_sch
+
+
+* parts
+CC1 n_3V3_CORE 0 1e-05
+CC2 n_3V3_CORE 0 1e-05
+CC3 n_3V3_CORE 0 1e-07
+RR1 n_3V3_CORE n_Flex_CORE_GPIO2 9900
+RR2 n_Flex_CORE_GPIO2 0 12120
+RR3 n_3V3_CORE n_CORE_UART_SIN 9900
+RR4 n_CORE_UART_SIN 0 12120
+
+* sources
+V_n_3V3_CORE n_3V3_CORE 0 DC 3.46
+
+* models
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+op
+wrdata supply-at-3-46-v-resistors-1-off-the-wrong-way.op v(n_Flex_CORE_GPIO2) v(n_CORE_UART_SIN)
+quit
+.endc
+.end

@@ -1,0 +1,13 @@
+{
+  "sides": ["Contacts", "Stiffener"],
+  "remarks": [
+    "Nothing has been ordered. This is for revision 0.1. A goggle takes two, the same part left and right.",
+    "No part is fitted: J1 and J2 are contacts in the copper.",
+    "Bend it over a 2.4 mm pin before it goes into the goggle. It is made to be bent once."
+  ],
+  "notes": {
+    "J1": "Goes into Hirose FH26W-39S on the sensor board.",
+    "J2": "Goes into Hirose FH26W-39S on the main board. Contact n at J1 is contact 40 - n here."
+  },
+  "no_part": {"J": "contacts in the copper"}
+}

@@ -1,0 +1,83 @@
+# Models for thermal-adapter.spice.toml. TI's model files are not in the repository, because their terms do not say they
+# may be passed on. Fetch them once, into the folder ti/ (.gitignore keeps them out):
+#   https://www.ti.com/lit/zip/SLVMDG8  ->  ti/TPS62826A_TRANS.lib   (final 1.00, 2020)
+#   https://www.ti.com/lit/zip/SLVMBI6  ->  ti/TPS22918_TRANS.LIB    (rev. A, 2016)
+#   https://www.ti.com/lit/zip/SLVMA73  ->  ti/tps25200_trans.lib    (rev. A, 2014)
+#   https://www.ti.com/lit/zip/SBVM840  ->  ti/TLV75518P_TRANS.lib   (2018)
+# One change: TI writes "exclusive or" as ^, which ngspice reads as a power. In that folder:
+#   sed -i -E 's/\) (>) (\{?[A-Za-z0-9.]+\}?) +\^ +/) \1 \2 != /' tps25200_trans.lib TPS62826A_TRANS.lib
+
+[models."TPS62826ADMQR"]
+kind = "subckt"
+file = "ti/TPS62826A_TRANS.lib"
+name = "TPS62826A_TRANS"
+pins = [1, 2, 3, 4, 5, 6]                  # EN PG FB GND SW VIN
+
+[models."TPS22918DBVR"]
+kind = "subckt"
+file = "ti/TPS22918_TRANS.LIB"
+name = "TPS22918_TRANS"
+pins = [1, 3, 4, 6, 5, 2]                  # VIN ON CT VOUT QOD GND
+
+[models."TPS25200DRVR"]
+kind = "subckt"
+file = "ti/tps25200_trans.lib"
+name = "TPS25200_TRANS"
+pins = [7, 4, 6, 3, 2, 1, 5]               # PWPD EN IN FAULT_B ILIM OUT GND
+
+[models."TLV75518PDBVR"]
+kind = "subckt"
+file = "ti/TLV75518P_TRANS.lib"
+name = "TLV75518P_TRANS"
+pins = [3, 2, 1, 5, 4]                     # EN GND VIN VOUT NC
+
+# 1 uH and up would be a coil; this is a bead: 120 ohm at 100 MHz, 30 mohm of wire. Its inductance is read off
+# Murata's curve near 5 MHz, so it is right to about a third.
+[models."BLM18KG121TN1D"]
+kind = "subckt"
+name = "BEAD"
+pins = [1, 2]
+placeholder = "the bead as 0.3 uH beside 120 ohm, with 30 mohm in series. The inductance is estimated from its curve"
+spice = '''
+.subckt BEAD a b
+R1 a c 30m
+L1 c b 0.3u
+R2 c b 120
+.ends
+'''
+
+# The Boson on J1: `iload` all the time, `istep` on top from `tstep` on for `tlen`. FLIR publishes no model.
+[models."DF40HC(4.0)-80DS-0.4V(51)"]
+kind = "subckt"
+name = "BOSON"
+pins = [2, 1]                              # +3V3_BOSON GND
+placeholder = "the thermal core: a constant current above 2 V, and a step on top of it. FLIR gives no input capacitance"
+spice = '''
+.subckt BOSON v g
+Vt t 0 PULSE({iload} {iload+istep} {tstep} 5u 5u {tlen} 1)
+Bl v g I = V(t) * (0.5 + 0.5*tanh((V(v,g)-2)*10))
+.ends
+'''
+
+# Solder bridges and shunts. JP1 on USB, JP2 on ON.
+[models."61300311121"]
+kind = "short"
+pins = [1, 2]
+
+[models."cut to measure"]
+kind = "short"
+
+[models."cut: LED off"]
+kind = "short"
+
+[models."150060GS75000"]
+kind = "subckt"
+name = "LEDG"
+pins = [2, 1]                              # A K
+placeholder = "a green LED, about 3.0 V at 5 mA"
+spice = '''
+.subckt LEDG a k
+.model G D(IS=1e-24 N=2.3 RS=8)
+D1 a k G
+.ends
+'''

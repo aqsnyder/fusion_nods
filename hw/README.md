@@ -16,7 +16,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](battery-board/README.md) |
 | F. UI (buttons, illuminator driver) | `hw/ui-board/` | 1 | Revision 0.1 drawn and routed, in review. [Notes](ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](camera-flex/README.md) |
-| LED boards, aluminium core | `hw/led-boards/` | 3 | Revision 0.1 drawn and laid out, in review; the LED's pads are an estimate (Q-70). [Notes](led-boards/README.md) |
+| LED boards, aluminium core | `hw/led-boards/` | 3 | Revision 0.1 drawn and laid out, in review. [Notes](led-boards/README.md) |
 
 Contents, stack-ups and what joins the boards: [docs/boards.md](../docs/boards.md). The folder name becomes the
 KiCad project name and the prefix of every fab output, so keep to the names above.
@@ -87,6 +87,14 @@ has a table with the result of each tool. What a passing package needs, learnt o
 - A place that stays empty has no solder paste (`fn_passives:R_0402_1005Metric_NoPaste`).
 - Wire pads, test points and jumpers that are in the schematic must not be excluded from the position files.
 - Finish, solder mask and silkscreen colours are set in Board Setup or in `fab-rules.toml`.
+- Our own footprint has its origin in the middle of its pads. The package compares positions on such parts only.
+
+Two more things that the tools do not say by themselves:
+
+- Some connectors want no other copper under their contacts. KiCad's footprints leave that out: read the maker's drawing
+  ([`lib/CHECKED.md`](lib/CHECKED.md)).
+- TI's PSpice models run in kicad-spice after one change: `^` between two conditions means "exclusive or" there and a power
+  in ngspice. Write `!=` ([example](thermal-adapter/spice-models/models.toml)).
 
 **KiCad in a container** (a cloud session, CI): the image `kicad/kicad:10.0-full` has KiCad and its 3D models. For
 the tools, `KICAD_CLI` and `KICAD10_PYTHON` name two small scripts that run `kicad-cli` and `python3` in it with the

@@ -31,7 +31,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.7, 2026-12-22 ([Mechanical](mechanical.md)).
 - [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the housing's rear face in the model are real dimensions.
 - [ ] Boards A, B, D, E and F drawn and laid out in their outlines from the model. **Done when** ERC and DRC are clean and each board's README says what is open before an order.
-- [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-70 and Q-71.
+- [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [ ] Each KiCad board put into the model in place of its blocks. **Done when** the fit check passes with all of them. B, D, E and F are in, 2026-12-22; A follows its layout.
 - [x] Drawings with threads, fits and tolerances for the 12 metal parts, and STEP files for all 23 parts to make, 2026-12-22 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
 - [ ] A printed set of the housing parts tried on the helmet, before any metal is cut (Q-32).

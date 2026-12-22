@@ -1,0 +1,15 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export, from the commit being exported.
+# No quantity is set: nothing is to be ordered yet. A goggle takes two.
+
+[spec]
+layers = 2
+thickness = "0.14 mm flexible, 0.20 mm +-0.03 at both rows of contacts (layers Stiffener.Back and Bends)"
+min_track_space = "0.10 / 0.10 mm"
+finish = "ENIG"
+solder_mask = "Yellow polyimide coverlay, both sides"
+silkscreen = "White, front only"
+min_hole = "0.2 mm finished"
+impedance = "90 to 100 ohm differential on F.Cu over B.Cu, five pairs (0.10 mm tracks, 0.30 mm pitch). The fab may adjust the width."
+
+[bom.dnp_why]
+J = "Copper only: the contacts of the flex"

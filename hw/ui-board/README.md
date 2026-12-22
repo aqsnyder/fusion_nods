@@ -28,7 +28,8 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
   most, so both channels stay regulated down to an empty pack.
 - **Arm and strobe.** An LED is on only while `ILLUM_ARM` (microcontroller) and its strobe (FPGA) are both high.
   Both are pulled low. They accept 1.8 V or 3.3 V logic.
-- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current.
+- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current. Stay above 10 %: the
+  LED's datasheet allows a dimming range of 10 at most. For less light, shorten the strobe.
 - **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower.
 - **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads 3.3 V: treat it as a fault.
 
@@ -52,8 +53,8 @@ Supply and ground are symmetrical, so a cable fitted the wrong way round does no
 | Net | Flood anode | Flood cathode | GND | `LED_TEMP` | Spot cathode | Spot anode |
 
 Pin 6 is nearest the front edge. The cable's plug is Molex 78172-0006. The wires leave downwards. KiCad's library stops at 5 ways, so the 6-way footprint
-is its 5-way made one pitch wider. **Its pads have not been checked against Molex's drawing, which could not be reached:
-do that before an order (Q-48).**
+is its 5-way made one pitch wider. It was compared with the part's file from SnapMagic on 2026-12-22: all six contacts and
+both anchor pads lie at the same places (Q-48, see [`hw/lib/CHECKED.md`](../lib/CHECKED.md)).
 
 ## Simulation
 

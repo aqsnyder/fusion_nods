@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T13:26:34Z",
+ "schematic": {
+  "file": "thermal-flex.kicad_sch",
+  "sha256": "89f0602a83d5db9b75f34e44f765d3b35d8d741d55207b6e8e9f0f1f22841ec6",
+  "files": [
+   "thermal-flex.kicad_sch",
+   "flex.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "thermal-flex.spice.toml",
+  "sha256": "41d9c157e3fc516ec465d78f1e27bd01f674aae9002c43dee1dfce3dddbc6f68"
+ },
+ "models_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run thermal-flex.kicad_sch",
+ "circuit": "Pull-ups",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C1",
+  "C2",
+  "C3",
+  "R1",
+  "R2",
+  "R3",
+  "R4"
+ ],
+ "models": {},
+ "placeholders": {},
+ "left_out": {},
+ "boundary": [
+  "/Flex/CORE_GPIO2",
+  "CORE_UART_SIN"
+ ],
+ "nodes": {
+  "+3V3_CORE": "n_3V3_CORE",
+  "/Flex/CORE_GPIO2": "n_Flex_CORE_GPIO2",
+  "CORE_UART_SIN": "n_CORE_UART_SIN"
+ },
+ "analyses": [
+  {
+   "name": "Nominal",
+   "type": "op",
+   "checks": [
+    {
+     "probe": "R1.2",
+     "measure": "v",
+     "min": 1.76,
+     "max": 1.86,
+     "value": 1.81090909,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "R3.2",
+     "measure": "v",
+     "min": 1.76,
+     "max": 1.86,
+     "value": 1.81090909,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ],
+   "voltages": {
+    "R1.2": 1.81090909,
+    "R3.2": 1.81090909
+   }
+  },
+  {
+   "name": "Supply at 3.46 V, resistors 1 % off the wrong way",
+   "type": "op",
+   "checks": [
+    {
+     "probe": "R1.2",
+     "measure": "v",
+     "max": 1.98,
+     "value": 1.90441417,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "R3.2",
+     "measure": "v",
+     "max": 1.98,
+     "value": 1.90441417,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ],
+   "voltages": {
+    "R1.2": 1.90441417,
+    "R3.2": 1.90441417
+   }
+  },
+  {
+   "name": "Supply at 3.14 V, resistors 1 % off the other way",
+   "type": "op",
+   "checks": [
+    {
+     "probe": "R1.2",
+     "measure": "v",
+     "min": 1.62,
+     "value": 1.69714286,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "R3.2",
+     "measure": "v",
+     "min": 1.62,
+     "value": 1.69714286,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ],
+   "voltages": {
+    "R1.2": 1.69714286,
+    "R3.2": 1.69714286
+   }
+  }
+ ],
+ "since": null
+}

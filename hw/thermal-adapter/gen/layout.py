@@ -2,15 +2,19 @@
 """layout: build the thermal adapter's board from the schematic, with KiCad's Python (pcbnew).
 
 usage (from the repository root, inside the KiCad 10 container or any machine with pcbnew; see gen/README.md):
-    python3 hw/thermal-adapter/gen/layout.py build  WORK     # footprints, outline, planes, fixed copper; WORK/board.dsn
+    python3 hw/thermal-adapter/gen/layout.py draw            # the whole board, with the signal tracks in routes.txt
+
+and, after parts have moved so far that routes.txt no longer fits, once with the autorouter:
+    python3 hw/thermal-adapter/gen/layout.py build  WORK     # everything but the signals; WORK/board.dsn
     java -jar freerouting-1.9.0.jar -de WORK/board.dsn -do WORK/board.ses -mp 40 -da
-    python3 hw/thermal-adapter/gen/layout.py finish WORK     # read WORK/board.ses, add plane vias, fill, save
+    python3 hw/thermal-adapter/gen/layout.py finish WORK     # read WORK/board.ses, add plane vias, write routes.txt, draw
 
 What this script fixes: the board outline, every placement (PLACE), the four layers and their planes, the supply
-path from USB-C to the core, the buck converter's hot loop, the ground spine and the fan-out vias at J1, the
-ground of J2, the keep-out areas, the silkscreen. What the autorouter does: the signal tracks between those.
-finish() then gives every ground and supply pad that is still on its own a via to its plane. Change a table
-here and run all three steps again; do not move parts in the board editor, the next run would put them back.
+path from USB-C to the core, the core's USB pair, the buck converter's hot loop, the ground spine and the fan-out
+vias at J1, the ground of J2, the keep-out areas, the silkscreen. The signal tracks between those are the
+autorouter's: finish() gives every ground and supply pad that is still on its own a via to its plane and keeps the
+lot in routes.txt, which may be edited by hand. Do not move parts or tracks in the board editor, the next run would
+put them back.
 
 Frame: millimetres, x to the right and y down as in KiCad, origin at the centre of J1 (the Boson connector).
 ORIGIN is where that point lies on the KiCad page.
@@ -31,6 +35,7 @@ NAME = 'thermal-adapter'
 PCB = os.path.join(BOARD_DIR, NAME + '.kicad_pcb')
 SCH = os.path.join(BOARD_DIR, NAME + '.kicad_sch')
 STOCK_FP = os.path.join(os.environ.get('KICAD_SHARE', '/usr/share/kicad'), 'footprints')
+ROUTES = os.path.join(HERE, 'routes.txt')
 UUID_NS = uuid.UUID('7a1e3a2c-52a4-4b0b-9a38-1f0e5d2b7c41')
 MM = pcbnew.FromMM
 ORIGIN = (140.0, 100.0)
@@ -105,7 +110,7 @@ REFS = {
 }
 # test points: schematic value (the name printed beside the pad) -> (x, y, where the name goes)
 TESTPOINTS = {
-    'FAULT': (20.4, -5.8, 'above'), '+3V3': (30.6, -4.8, 'left'), 'CORE_EN': (20.0, 23.5, 'right'),
+    'FAULT': (22.2, -5.9, 'above'), '+3V3': (30.6, -4.8, 'left'), 'CORE_EN': (20.0, 23.5, 'right'),
     '+3V3_BOSON': (20.0, 21.6, 'right'), '+1V8': (14.7, 4.2, 'left'),
     'RESET_N': (20.0, 19.7, 'right'), 'OE_N': (5.4, 16.6, 'below'),
     'EXT_SYNC': (-7.7, 27.1, 'up'), 'VALID': (-5.5, 27.1, 'up'), 'D0': (-3.3, 27.1, 'up'),
@@ -142,7 +147,7 @@ POURS = [
 PAD_VIAS = [
     # supplies
     ('C3.1', -1.07, 0.0), ('C3.1', -0.1, 1.2), ('C5.1', 0.3, -1.25), ('C5.1', -0.35, -1.25),
-    ('C7.1', 0.0, -1.25), ('C8.1', 0.0, -1.25), ('C9.1', 0.0, 1.07),
+    ('C7.1', 0.0, -1.25), ('C8.1', 0.0, -1.25), ('C9.1', 0.0, 1.07), ('R6.1', -0.16, -0.75),
     ('C11.1', 1.2, -0.45), ('C11.1', 1.2, 0.45), ('C12.1', 1.25, 0.2),
     ('U3.5', -1.01, 1.05),
     ('C24.1', 0.0, -1.07), ('C25.1', 0.0, 1.07), ('C26.1', 0.0, -1.07), ('C27.1', 0.0, 1.07),
@@ -157,7 +162,7 @@ PAD_VIAS = [
     ('C28.2', 0.0, 1.07), ('C29.2', 0.0, -1.07), ('R8.2', 0.0, 1.05),
     ('U6.12', -1.03, 0.0), ('U6.13', -1.03, 0.0),
     ('C7.2', 1.05, 1.3), ('C8.2', 0.25, 1.4),
-    ('R7.1', 0.85, 0.1), ('R5.2', 1.05, 0.0), ('R1.2', -1.04, 0.0), ('R2.2', -1.04, 0.0),
+    ('R7.1', 0.85, 0.1), ('R5.2', 0.0, 1.05), ('R1.2', -1.04, 0.0), ('R2.2', -1.04, 0.0),
     ('R20.2', 0.0, 1.05), ('R22.2', 1.05, 0.0),
 ]
 # short tracks drawn by hand: (net, width, [pads or points])
@@ -192,6 +197,10 @@ TRACKS = [
     ('+1V8', 0.3, ['U7.24', 'C27.1']), ('GND', 0.3, ['C27.2', (6.0, 13.95)]),
     ('+1V8', 0.3, ['U8.1', 'C28.1']), ('+1V8', 0.3, ['U8.24', 'C29.1']),
 ]
+# The core's USB 2.0 as a pair, from U5 to J1: its centre line. 0.28 mm tracks 0.2 mm apart over the ground on L2 come
+# to 90 ohm on this stack-up (kicad-physics). U5 has the two lines in the other order than J1, so D- dives under D+ once.
+USB_W, USB_GAP = 0.28, 0.2
+USB_PAIR = [(18.0, -9.5), (18.0, -8.75), (19.95, -6.8), (19.95, -0.2), (18.52, 1.23), (10.3, 1.23), (9.04, 2.49), (6.9, 2.49)]
 VIDEO = ('CMOS_', 'HOST_', 'BOSON_', 'Net-(RN', 'Net-(U9-B)', '/Buffers and host/', '/Boson core/')
 
 
@@ -268,7 +277,7 @@ class Board:
                 pcbnew.ToMM(bb.GetRight()) - ORIGIN[0], pcbnew.ToMM(bb.GetBottom()) - ORIGIN[1])
 
     # ---- copper
-    def track(self, net, pts, width, layer=F):
+    def track(self, net, pts, width, layer=F, lock=True):
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             t = pcbnew.PCB_TRACK(self.b)
             t.SetStart(V(x0, y0))
@@ -276,10 +285,10 @@ class Board:
             t.SetWidth(MM(width))
             t.SetLayer(layer)
             t.SetNet(self.net(net))
-            t.SetLocked(True)                            # the autorouter leaves locked copper alone
+            t.SetLocked(lock)                            # the autorouter leaves locked copper alone
             self.b.Add(t)
 
-    def via(self, net, x, y, d=0.6, drill=0.3):
+    def via(self, net, x, y, d=0.6, drill=0.3, lock=True):
         v = pcbnew.PCB_VIA(self.b)
         v.SetPosition(V(x, y))
         v.SetWidth(pcbnew.F_Cu, MM(d)) if _via_width_per_layer() else v.SetWidth(MM(d))
@@ -287,7 +296,7 @@ class Board:
         v.SetNet(self.net(net))
         v.SetViaType(pcbnew.VIATYPE_THROUGH)
         v.SetLayerPair(F, B)
-        v.SetLocked(True)
+        v.SetLocked(lock)
         self.b.Add(v)
         return v
 
@@ -498,6 +507,7 @@ def testpoints(bd, comps):
         fp = bd.fps[ref]
         x, y, where = gnd.pop(0) if c['value'] == 'GND' else TESTPOINTS[c['value']]
         place(fp, x, y, 0, 'F')
+        fab_name(fp)
         bd.tp[c['value']] = (x, y)
         name = c['value']
         if where == 'above':
@@ -633,6 +643,35 @@ def vbus_links(bd):
     bd.via('GND', 21.3, gy, 0.5, 0.2)
 
 
+def beside(pts, d):
+    """The line that runs d to the right of pts, seen along it, with mitred corners."""
+    right = []                                           # one unit vector per leg, square to it
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        leg = math.hypot(bx - ax, by - ay)
+        right.append((-(by - ay) / leg, (bx - ax) / leg))
+    out = []
+    for (x, y), (ux, uy), (vx, vy) in zip(pts, right[:1] + right, right + right[-1:]):
+        k = d / (1 + ux * vx + uy * vy)
+        out.append((x + k * (ux + vx), y + k * (uy + vy)))
+    return out
+
+
+def usb_pair(bd):
+    """The core's USB data lines, side by side all the way from the protection to J1."""
+    half = (USB_W + USB_GAP) / 2
+    p, n = beside(USB_PAIR, -half), beside(USB_PAIR, half)
+    bd.track('USB_D_P', [bd.pad_at('U5.4'), (18.9, -11.95), (p[0][0], -11.95 + 18.9 - p[0][0])] + p + [(6.38, p[-1][1])], USB_W)
+    bd.track('USB_D_P', [(6.38, p[-1][1]), (5.8, p[-1][1] - 0.58), bd.pad_at('J1.11')], 0.15)
+    dive, rise = (19.05, -10.05), (17.3, -10.05)
+    bd.track('USB_D_N', [bd.pad_at('U5.6'), dive], USB_W)
+    bd.via('USB_D_N', *dive, 0.5, 0.2)
+    bd.track('USB_D_N', [dive, rise], USB_W, B)
+    bd.via('USB_D_N', *rise, 0.5, 0.2)
+    bd.track('USB_D_N', [rise, (n[0][0], rise[1] + n[0][0] - rise[0])] + n + [(6.46, n[-1][1])], USB_W)
+    bd.track('USB_D_N', [(6.46, n[-1][1]), (6.2, n[-1][1] - 0.26), bd.pad_at('J1.9')], 0.15)
+    bd.via('GND', 16.6, -10.6)                            # for the return current, which changes planes there
+
+
 def buck(bd):
     """U1's switch node and its supply and ground pins: the hot loop, drawn by hand."""
     vin, sw, gnd = bd.pad_at('U1.6'), bd.pad_at('U1.5'), bd.pad_at('U1.4')
@@ -679,10 +718,44 @@ def hand_tracks(bd):
 
 def inner_planes(bd):
     whole = rect(XL, YT, XR, YB)
-    bd.zone('GND', IN1, whole, 0, 'GND plane')
-    bd.zone('GND', IN2, whole, 0, 'GND fill, In2')
+    # 0.2 mm from every via, not KiCad's 0.5: a row of vias then no longer cuts a slot into the plane
+    bd.zone('GND', IN1, whole, 0, 'GND plane', 0.2)
+    bd.zone('GND', IN2, whole, 0, 'GND fill, In2', 0.2)
     for net, pts in PLANES.items():
-        bd.zone(net, IN2, pts, 1, '%s plane' % net)
+        bd.zone(net, IN2, pts, 1, '%s plane' % net, 0.2)
+
+
+def check_contacts(board, ref):
+    """Stop if copper of another net lies under a contact of the DF40 `ref`. The footprint's two rule areas say how far
+    inward the contacts reach; each strip is as wide as its pad."""
+    fp, found = board.FindFootprintByReference(ref), []
+    layer = B if fp.IsFlipped() else F
+    copper = []
+    for t in board.GetTracks():
+        if t.IsOnLayer(layer):
+            shape = pcbnew.SHAPE_POLY_SET()
+            t.TransformShapeToPolygon(shape, layer, 0, 1000, pcbnew.ERROR_INSIDE)
+            copper.append((t.GetNetname(), 'via' if t.GetClass() == 'PCB_VIA' else 'track', shape))
+    copper += [(z.GetNetname(), 'pour', z.GetFilledPolysList(layer)) for z in board.Zones()
+               if z.IsOnLayer(layer) and not z.GetIsRuleArea()]
+    for area in fp.Zones():
+        row = area.GetBoundingBox()
+        for pad in fp.Pads():
+            box = pad.GetBoundingBox()
+            if not (row.GetTop() - 1000 <= box.GetBottom() and box.GetTop() <= row.GetBottom() + 1000):
+                continue                                    # a pad of the other row
+            strip = pcbnew.SHAPE_POLY_SET()
+            strip.NewOutline()
+            for x, y in rect(box.GetLeft(), row.GetTop(), box.GetRight(), row.GetBottom()):
+                strip.Append(x, y)
+            for net, what, shape in copper:
+                if net != pad.GetNetname():
+                    common = pcbnew.SHAPE_POLY_SET(strip)
+                    common.BooleanIntersection(shape)
+                    if common.Area() > 1e6:                 # nm2: a touch does not count
+                        found.append('%s of %s under contact %s' % (what, net, pad.GetNumber()))
+    if found:
+        raise SystemExit('%s: %d times copper under a foreign contact: %s' % (ref, len(found), '; '.join(found[:12])))
 
 
 def outer_pours(bd):
@@ -773,7 +846,24 @@ def name_uuids(board):
         put(z, 'zone', z.GetZoneName(), z.GetLayerName(), z.GetNetname())
 
 
-def build(work):
+def in_position_file(fp):
+    """Every part of the schematic belongs in the position file, fitted or not: kicad-fab-package lists the ones that are
+    not placed. KiCad's own test points and solder jumpers are marked to stay out of it."""
+    fp.SetExcludedFromPosFiles(False)
+
+
+def fab_name(fp):
+    """The reference on the fab layer, over the pad: for the assembly drawing, where the board itself prints a net name."""
+    t = fp.Reference()
+    t.SetLayer(pcbnew.F_Fab)
+    t.SetPosition(fp.GetPosition())
+    t.SetTextSize(pcbnew.VECTOR2I(MM(0.5), MM(0.5)))
+    t.SetTextThickness(MM(0.08))
+    t.SetVisible(True)
+
+
+def fixed():
+    """The board with everything but the signal tracks and the pours on the outer layers."""
     comps = read_netlist()
     libs = lib_table()
     fresh_board()
@@ -784,6 +874,8 @@ def build(work):
         if not c['board'] or not c['footprint']:
             continue
         fp = make_footprint(bd, c, libs)
+        if not re.match(r'(H|FID)\d', ref):
+            in_position_file(fp)
         board.Add(fp)
         bd.fps[ref] = fp
     missing = [r for r in bd.fps if r not in PLACE and not r.startswith('TP')]
@@ -801,25 +893,116 @@ def build(work):
     j1_ground_spine(bd)
     j1_supply(bd)
     j1_fanout(bd)
+    usb_pair(bd)
     buck(bd)
     pad_vias(bd)
     hand_tracks(bd)
     vbus_links(bd)
-    rn_stubs(bd)
     j2_ground(bd)
     keepouts(bd)
     silkscreen(bd)
-    # the autorouter gets the inner planes only: it then drops a via at every ground and supply pad that the
-    # hand-drawn copper has not reached, instead of counting on an outer pour that its own tracks cut up
     inner_planes(bd)
-    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    return bd
+
+
+def save(bd):
+    name_uuids(bd.b)
+    pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
+    check_contacts(bd.b, 'J1')
+    pcbnew.SaveBoard(PCB, bd.b)
+
+
+def build(work):
+    """For the autorouter. It gets the inner planes only: it then drops a via at every ground and supply pad that the
+    hand-drawn copper has not reached, instead of counting on an outer pour that its own tracks cut up."""
+    bd = fixed()
+    rn_stubs(bd)
+    pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
     os.makedirs(work, exist_ok=True)
-    ok = pcbnew.ExportSpecctraDSN(board, os.path.join(work, 'board.dsn'))
+    ok = pcbnew.ExportSpecctraDSN(bd.b, os.path.join(work, 'board.dsn'))
     outer_pours(bd)
-    name_uuids(board)
-    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
-    pcbnew.SaveBoard(PCB, board)
+    save(bd)
     print('%d footprints placed; board saved; DSN %s' % (len(bd.fps), 'written' if ok else 'FAILED'))
+
+
+def draw():
+    """The whole board, with the signal tracks from routes.txt."""
+    bd = fixed()
+    n = read_routes(bd)
+    outer_pours(bd)
+    save(bd)
+    print('%d footprints, %d lines of routes.txt, zones filled, board saved: %d tracks and vias'
+          % (len(bd.fps), n, len(list(bd.b.GetTracks()))))
+
+
+# ---------------------------------------------------------------- routes.txt: the signal tracks as text
+# One line per run of track: net, layer (F or B), width, then x y of each point. One line per via: net, "via",
+# diameter/hole, x y. Tabs between the fields, millimetres in this file's frame.
+def read_routes(bd):
+    n = 0
+    for ln in open(ROUTES, encoding='utf-8'):
+        if ln.startswith('#') or not ln.strip():
+            continue
+        net, what, size, at = ln.rstrip('\n').split('\t')
+        v = [float(t) for t in at.split()]
+        assert bd.b.FindNet(net) is not None, 'routes.txt: the board has no net %s' % net
+        if what == 'via':
+            d, hole = size.split('/')
+            bd.via(net, v[0], v[1], float(d), float(hole), lock=False)
+        else:
+            bd.track(net, list(zip(v[::2], v[1::2])), float(size), {'F': F, 'B': B}[what], lock=False)
+        n += 1
+    return n
+
+
+def _runs(segs):
+    """Segments joined end to end into runs of points."""
+    left = sorted({tuple(sorted(s)) for s in segs if s[0] != s[1]})
+    ends = {}
+    for s in left:
+        for p in s:
+            ends[p] = ends.get(p, 0) + 1
+    out = []
+    while left:
+        s = next((s for s in left if ends[s[0]] != 2 or ends[s[1]] != 2), left[0])
+        left.remove(s)
+        run = list(s) if ends[s[0]] != 2 else [s[1], s[0]]
+        while ends[run[-1]] == 2:
+            nxt = next((s for s in left if run[-1] in s), None)
+            if nxt is None:
+                break
+            left.remove(nxt)
+            run.append(nxt[1] if nxt[0] == run[-1] else nxt[0])
+        out.append(run)
+    return out
+
+
+def write_routes(board):
+    """Every track and via that fixed() does not draw."""
+    def xy(p):
+        return (round(pcbnew.ToMM(p.x) - ORIGIN[0], 4) + 0.0, round(pcbnew.ToMM(p.y) - ORIGIN[1], 4) + 0.0)
+
+    def where(t):
+        return (t.GetNetname(), t.GetLayer(), t.GetWidth(F) if t.GetClass() == 'PCB_VIA' else t.GetWidth()) + tuple(
+            sorted((xy(t.GetStart()), xy(t.GetEnd()))))
+
+    drawn = {where(t) for t in fixed().b.GetTracks()}
+    segs, lines = {}, []
+    for t in board.GetTracks():
+        if where(t) in drawn:
+            continue
+        if t.GetClass() == 'PCB_VIA':
+            lines.append('%s\tvia\t%g/%g\t%g %g' % ((t.GetNetname(), pcbnew.ToMM(t.GetWidth(F)), pcbnew.ToMM(t.GetDrill()))
+                                                   + xy(t.GetPosition())))
+        else:
+            key = (t.GetNetname(), 'F' if t.GetLayer() == F else 'B', '%g' % pcbnew.ToMM(t.GetWidth()))
+            segs.setdefault(key, []).append((xy(t.GetStart()), xy(t.GetEnd())))
+    for key, ss in segs.items():
+        lines += ['\t'.join(key) + '\t' + '  '.join('%g %g' % p for p in run) for run in _runs(ss)]
+    with open(ROUTES, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# The signal tracks and the vias to the planes: read by layout.py draw, written by layout.py finish.\n'
+                '# net, layer (F, B) and width or "via" and diameter/hole, then x y of each point, mm from the centre of J1.\n')
+        f.write('\n'.join(sorted(lines)) + '\n')
 
 
 # ---------------------------------------------------------------- finish: vias to the planes
@@ -1072,11 +1255,17 @@ def finish(work):
     board = pcbnew.LoadBoard(PCB)                        # fill again without them
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(PCB, board)
-    print('routes read, %d vias to the planes added, %d stubs removed, zones filled, board saved: %d tracks and vias'
-          % (n, stubs, len(list(board.GetTracks()))))
+    print('routes read, %d vias to the planes added, %d stubs removed' % (n, stubs))
+    os.replace(PCB, PCB + '-routed')                     # fixed() starts the board file anew
+    write_routes(pcbnew.LoadBoard(PCB + '-routed'))
+    os.remove(PCB + '-routed')
+    draw()
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or sys.argv[1] not in ('build', 'finish'):
+    if sys.argv[1:] == ['draw']:
+        draw()
+    elif len(sys.argv) == 3 and sys.argv[1] in ('build', 'finish'):
+        {'build': build, 'finish': finish}[sys.argv[1]](sys.argv[2])
+    else:
         raise SystemExit(__doc__)
-    {'build': build, 'finish': finish}[sys.argv[1]](sys.argv[2])

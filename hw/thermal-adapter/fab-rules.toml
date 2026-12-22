@@ -1,0 +1,26 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export, from the commit being exported.
+# No quantity is set: nothing is to be ordered yet.
+
+[spec]
+layers = 4
+thickness = "1.6 mm"
+min_track_space = "0.15 / 0.15 mm"
+finish = "ENIG"
+solder_mask = "Green, both sides"
+silkscreen = "White"
+min_hole = "0.2 mm finished"
+impedance = "90 ohm differential on F.Cu over In1.Cu, one pair (USB_D_P, USB_D_N: 0.28 mm tracks, 0.2 mm apart). The fab may adjust the width."
+
+[bom]
+no_substitution = ["TPS62826ADMQR", "TPS22918DBVR", "TPS25200DRVR", "TLV75518PDBVR", "SN74AVC8T245PWR",
+                   "DF40HC(4.0)-80DS-0.4V(51)", "QTE-020-01-F-D-A", "BLM18KG121TN1D", "GRM1555C1H221JA01D"]
+
+[bom.notes]
+"GRM1555C1H221JA01D" = "C10 sets the rise of the thermal core's supply: 1 ms at most. Never fit a higher value."
+"61300311121" = "Fitted by hand after reflow."
+"61300211121" = "Fitted by hand after reflow."
+
+[bom.dnp_why]
+TP = "Test point: bare pad"
+JP4 = "Closed solder bridge in the copper. Cut it to measure the core's current across JP3"
+JP5 = "Closed solder bridge in the copper. Cut it to turn the green LED off"

@@ -1,0 +1,21 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export, from the commit being exported.
+# No quantity is set: nothing is to be ordered yet.
+
+[spec]
+layers = 2
+thickness = "0.14 mm flexible, 0.20 mm +-0.03 at the contacts, 0.3 mm FR4 stiffener behind J1 (layers Stiffener.Back and Bends)"
+min_track_space = "0.10 / 0.10 mm"
+finish = "ENIG"
+solder_mask = "Yellow polyimide coverlay, both sides"
+silkscreen = "White, front only"
+min_hole = "0.2 mm finished"
+impedance = "90 ohm differential on F.Cu over B.Cu, one pair (USB_D_P, USB_D_N: 0.10 mm tracks, 0.30 mm pitch). The fab may adjust the width."
+
+[bom]
+no_substitution = ["DF40C-80DS-0.4V(51)"]
+
+[bom.notes]
+"DF40C-80DS-0.4V(51)" = "0.4 mm pitch on a flex: fitted by the assembler, with the stiffener held flat."
+
+[bom.dnp_why]
+J2 = "Copper only: the contacts of the tail"

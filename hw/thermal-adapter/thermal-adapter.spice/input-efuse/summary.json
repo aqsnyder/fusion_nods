@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T13:56:16Z",
+ "schematic": {
+  "file": "thermal-adapter.kicad_sch",
+  "sha256": "16fca1c372a010a3d1b25ae1dc3d131f0da01b9c5d46a1341464ad8103328d55",
+  "files": [
+   "thermal-adapter.kicad_sch",
+   "host.kicad_sch",
+   "boson.kicad_sch",
+   "power.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "thermal-adapter.spice.toml",
+  "sha256": "e82dfcec9125dbbe8e7f055856d7c00499308e2650350a4500f34c03cfe6a0d2"
+ },
+ "models_sha256": "df2a3a3119647d02aa1654cea3588dd6ea9a3a3ec3b2c0adb19c44ab190bef03",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run thermal-adapter.kicad_sch",
+ "circuit": "Input eFuse",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "JP1",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "U4"
+ ],
+ "models": {
+  "JP1": "61300311121",
+  "U4": "TPS25200DRVR"
+ },
+ "placeholders": {},
+ "left_out": {},
+ "boundary": [
+  "+5V",
+  "+5V_HOST"
+ ],
+ "nodes": {
+  "VBUS": "n_VBUS",
+  "/Power/VIN_5V": "n_Power_VIN_5V",
+  "+5V": "n_5V",
+  "Net-(U4-EN)": "n_Net_U4_EN",
+  "Net-(U4-ILIM)": "n_Net_U4_ILIM",
+  "Net-(U4-~{FAULT})": "n_Net_U4_FAULT"
+ },
+ "analyses": [
+  {
+   "name": "USB plugged in",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+5V",
+     "measure": "final",
+     "min": 4.9,
+     "max": 5.1,
+     "value": 5.00000011,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+5V",
+     "measure": "max",
+     "max": 5.2,
+     "value": 5.00000011,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "12 V by mistake",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+5V",
+     "measure": "max",
+     "max": 5.8,
+     "value": 5.39999992,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U4.4",
+     "measure": "max",
+     "max": 7.0,
+     "value": 6.50611865,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+5V",
+     "measure": "final",
+     "max": 3.5,
+     "value": 2.77314042,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-22T13:26:48Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

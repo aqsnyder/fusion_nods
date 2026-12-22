@@ -10,7 +10,7 @@ What is asked of a board, in the order of the columns:
   spice       kicad-spice run, the same for the schematic
   assembly    kicad-assembly, its drawings committed and equal to what a run would write
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
-  parts       every footprint from hw/lib on the board is listed in hw/lib/CHECKED.md with what it was checked against
+  parts       every footprint from hw/lib on the board is in hw/lib/CHECKED.md with what it was checked against, none open
 
 A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Exit code 1 when anything
 is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then requirements-spice.txt (see
@@ -23,11 +23,13 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
 HW = Path(__file__).resolve().parent
 COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
+MODEL_MISSING = re.compile(r"models\.toml: file \S+ not found")
 
 
 def run(*command):
@@ -44,6 +46,8 @@ def records(tool, source, settings):
     code, text = run(tool, "status", source)
     if code is None:
         return "?", text
+    if MODEL_MISSING.search(text):
+        return without_models(tool, source)
     rows = [[cell.strip() for cell in line.strip("| ").split("|")] for line in text.splitlines()
             if line.startswith("|") and not line.startswith("|---")][1:]
     if code == 0:
@@ -53,6 +57,26 @@ def records(tool, source, settings):
     if any("STALE" in row[-1] for row in rows):
         return "stale", text
     return "failing", text
+
+
+def without_models(tool, source):
+    """The makers' simulation models are not ours to pass on, so they are not in the repository. With empty models in
+    their place, in a copy of the board, the tool still says whether a record passed and whether the schematic and the settings
+    are the recorded ones."""
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder) / source.parent.name
+        shutil.copytree(source.parent, copy, ignore=shutil.ignore_patterns("*.kicad_pcb", "*.physics", "assembly", "gen", "*.png"))
+        for library in copy.rglob("models.toml"):
+            for entry in tomllib.loads(library.read_text(encoding="utf-8")).get("models", {}).values():
+                file = library.parent / entry.get("file", "models.toml")
+                if not file.exists():
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.write_text(f".subckt {entry.get('name', 'MODEL')}\n.ends\n", encoding="utf-8")
+        code, text = run(tool, "status", copy / source.name)
+    rows = [line for line in text.splitlines() if line.startswith("|") and not line.startswith("|---")][1:]
+    if rows and all(re.search(r"\| ok \| (STALE: a model has changed|current)", row) for row in rows):
+        return f"ok ({len(rows)})", ""
+    return ("stale" if "STALE" in text else "failing"), text
 
 
 def physics(board, name):
@@ -84,13 +108,15 @@ def fab_rules(board, name):
 
 
 def parts(board, name):
-    """Our own footprints on this board that hw/lib/CHECKED.md does not name."""
+    """Our own footprints on this board that hw/lib/CHECKED.md does not name, or whose result there starts with "open"."""
     used = set(re.findall(r'\(footprint "(fn_[^"]+)"', (board / f"{name}.kicad_pcb").read_text(encoding="utf-8")))
     record = HW / "lib" / "CHECKED.md"
-    listed = set(re.findall(r"^\| `([^`]+)` \|", record.read_text(encoding="utf-8"), re.M)) if record.exists() else set()
-    open_ones = sorted(f for f in used if f.split(":")[1] not in listed)
+    text = record.read_text(encoding="utf-8") if record.exists() else ""
+    result = dict(re.findall(r"^\| `([^`]+)` \|.*\| ([^|]*) \|$", text, re.M))
+    open_ones = {f: result.get(f.split(":")[1], "not in hw/lib/CHECKED.md") for f in sorted(used)}
+    open_ones = {f: why for f, why in open_ones.items() if why.startswith(("open", "not in"))}
     if open_ones:
-        return f"{len(open_ones)} of {len(used)} open", "not in hw/lib/CHECKED.md: " + ", ".join(open_ones)
+        return f"{len(open_ones)} of {len(used)} open", "\n".join(f"{f}: {why}" for f, why in open_ones.items())
     return f"ok ({len(used)})", ""
 
 

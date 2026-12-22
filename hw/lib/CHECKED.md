@@ -1,34 +1,43 @@
 # What our own footprints were checked against
 
-The footprints in this library are our own drawings. SnapMagic's licence allows its files inside a board design but
-not as separate files on another website, and DigiKey's agreement allows its downloads for internal use only. So
-this public repository keeps the comparison, not the files. The files themselves come from the part's page on DigiKey, tab
-"EDA/CAD Models", format "KiCad (V6 and later)".
+Every footprint in `lib_fp/` is our own drawing or a changed copy of KiCad's. SnapMagic's licence allows its files inside a
+board design but not as separate files on another website, and DigiKey's agreement allows its downloads for internal use
+only. So this public repository keeps the comparison, not the files:
 
-```bash
-python3 hw/vendorcheck.py ~/Downloads/TPS2121RUXR.zip       # every board that carries the part
-```
+- **File:** from the part's page on DigiKey, tab "EDA/CAD Models", format "KiCad (V6 and later)".
+  `python3 hw/vendorcheck.py <zip>` finds the part on our boards and compares every pad's place and size and every pin's
+  name. Larger differences than 0.05 mm in place or 0.10 mm in size are looked at.
+- **Drawing:** the sizes were read from the maker's own drawing. It counts more than a file where the two differ.
 
-`hw/toolcheck.py` reads the table: a footprint that a board uses and that is not in it counts as open.
+`python3 hw/toolcheck.py` reads the table: a footprint that is on a board and not in it, or whose result starts with
+"open", is reported. Add a row with every new part.
 
-| Footprint | Part | Checked against | Result |
+| Footprint | Part, board | Checked against | Result |
 |---|---|---|---|
-| `Texas_SIS0011A_uSiP-11_3x2.8mm` | TPSM82903SISR | SnapMagic, 2026-12-22 | The same pads. All 11 pin names agree |
-| `Texas_RUX0012A_VQFN-HR-12_2x2.5mm` | TPS2121RUXR | SnapMagic, 2026-12-22 | The same pads. All 12 pin names agree |
-| `Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm_P0.5mm` | TPS62824ADMQR, TPS62826ADMQR | Ultra Librarian, 2026-12-22 | Same positions. On pads 4 to 6 TI's copper is 0.05 mm larger all round, under the solder mask; what the solder sees is the same. All 6 pin names agree |
-| `Flex_Tail_FH26-39_P0.3mm` | our own flex tail | Hirose FH26W drawing, flex dimensions | 39 contacts, 0.3 mm pitch |
-| `MountingHole_1.7mm_M1.6_Pad` | M1.6 screw | no part, a hole and a ring | |
-| `MountingHole_2.2mm_M2_Post4.4mm` | M2 screw on a 4.4 mm post | no part, a hole and a ring | |
-| `MountingSlot_M3_3.2x5.2mm` | M3 screw | no part, a slot | |
-| `TestPoint_Pad_D1.0mm_NoSilk` | test pad | no part, one pad | |
-| `Thermistor_Leads_P2.0mm` | two wire leads | no part, two holes | |
+| `Flex_Tail_FH26-39_P0.3mm` | end of a flex for Hirose FH26W-39S-0.3SHW(60): thermal-flex J2, camera-flex J1 and J2 | Hirose's drawing EDC3-323714-05, sheet 2 | drawn from it, 2026-12-22 |
+| `Hirose_DF40C-80DS-0.4V_Boson` | DF40C-80DS-0.4V(51): thermal-flex J1 | Hirose's drawing EDC3-311352-00; SnapMagic's file | the land is the drawing's. The file's pads run 0.44 mm further inward, over the strip that Hirose wants free of other copper; ours do not. Pad numbers are FLIR's (figure 5 of the Boson data sheet), not Hirose's, 2026-12-22 |
+| `Hirose_DF40HC(4.0)-80DS-0.4V_Boson` | DF40HC(4.0)-80DS-0.4V(51): thermal-adapter J1 | Hirose's drawing of the part | the land is the drawing's. Pad numbers as above, 2026-12-22 |
+| `IPEX_CABLINE-CA-II_20682-030E-02` | 20682-030E-02: display-board J1 | I-PEX's drawing 20682, revision 20, sheet 5, and I-PEX's 3D model | drawn from it, contacts and shell pads match the 3D model (Q-65), 2026-12-22 |
+| `Littelfuse_NANO2_451_453` | 0451005.MRL: battery-board F1 | pad layout in Littelfuse's 451/453 data sheet, page 4 | the same: 6.86 mm outside, 2.95 mm inside, 3.15 mm high, 2026-12-22 |
+| `Molex_Pico-EZmate_78171-0006` | 78171-5006: ui-board J2 | SnapMagic's file for 0781715006 | the same places, sizes within 0.06 mm, both anchor pads too (Q-48), 2026-12-22 |
+| `MountingHole_1.7mm_M1.6_Pad` | hole for an M1.6 screw: sensor-, display- and ui-board | ISO 273, fine fit for M1.6: 1.7 mm | no part to compare |
+| `MountingHole_2.2mm_M2_Post4.4mm` | hole for an M2 screw on a 4.4 mm post: main-board | ISO 273, fine fit for M2: 2.2 mm | no part to compare |
+| `MountingSlot_M3_3.2x5.2mm` | slot for an M3 screw: thermal-adapter | ISO 273, fine fit for M3: 3.2 mm | no part to compare |
+| `OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm` | SFH 4715B: led-boards D1 to D3 | ams OSRAM's data sheet, version 1.3, pages 11 and 12 (drawing E062.3010.91-06) | drawn from it: copper, solder mask, paste and which pad is the cathode (Q-70), 2026-12-22 |
+| `R_0402_1005Metric_NoPaste` | place that stays empty: sensor-board R2, led-boards RT2 | KiCad's `R_0402_1005Metric` | KiCad's, without solder paste |
+| `Samtec_QTE-020-01-x-D-A` | QTE-020-01-F-D-A: thermal-adapter J2 | Samtec's footprint print, revision E; SnapMagic's file | the same places and sizes, both locating holes too, 2026-12-22 |
+| `Sony_LGA-122_20x16.8mm_P1.5mm` | IMX585-AAMJ1: sensor-board U1 | StarlightEye's board, which is built and sold | open: Sony publishes no package drawing. Get it with the sensor and compare before an order (Q-50) |
+| `TestPoint_Pad_D1.0mm_NoSilk` | test pad on every board | KiCad's `TestPoint_Pad_D1.0mm` | KiCad's, without the ring on the silkscreen |
+| `Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm_P0.5mm` | TPS62824A: sensor-board U2; TPS62826A: thermal-adapter U1 | TI's drawing 4222645/E; Ultra Librarian's file for the TPS62824ADMQR | the same places and names. On pads 4 to 6 the file's copper is 0.05 mm larger all round, under the solder mask; what the solder sees is the same, 2026-12-22 |
+| `Texas_DQN0004A_X2SON-4_1x1mm` | TPS7A2018 and TPS7A2033: sensor-board U3, U4 | the file for the TPS7A2018PDQNR | the same places and names, sizes within 0.10 mm, 2026-12-22 |
+| `Texas_DRZ0012A_VSON-12-1EP_4x2.5mm_P0.4mm` | BQ28Z610-R1: battery-board U2 | TI's drawing 4218895/B (in SLUSE07B); Ultra Librarian's file | the same places and names. Copper and paste are TI's own example: pads 0.60 mm long (file: 0.71 mm) and a heat pad with four bars that the file leaves out, 2026-12-22 |
+| `Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm` | TPS259571: battery-board U3 | the file for the TPS259571DSGR | the same places (0.04 mm) and names, sizes within 0.10 mm, 2026-12-22 |
+| `Texas_RUX0012A_VQFN-HR-12_2x2.5mm` | TPS2121: main-board | SnapMagic's file for the TPS2121RUXR | the same pads and names, 2026-12-22 |
+| `Texas_SIS0011A_uSiP-11_3x2.8mm` | TPSM82903: main-board | SnapMagic's file for the TPSM82903SISR | the same pads and names, 2026-12-22 |
+| `Thermistor_Leads_P2.0mm` | 103AT-2 on its own leads: battery-board TH1, TH2 | – | two plated 0.7 mm holes, soldered by hand; no part to compare |
 
-Open, each with the reason:
-
-- `Texas_DRZ0012A_VSON-12-1EP_4x2.5mm_P0.4mm` (BQ28Z610, board E): Ultra Librarian's lead pads are 0.1 mm longer, and its
-  heat pad is 1.96 mm long where ours is 2.90 mm. To be compared with TI's drawing.
-- `Texas_DQN0004A_X2SON-4_1x1mm` (TPS7A20), `Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm` (TPS259571),
-  `Littelfuse_NANO2_451_453`, `Molex_Pico-EZmate_78171-0006`, `Hirose_DF40HC(4.0)-80DS-0.4V_Boson`,
-  `Hirose_DF40C-80DS-0.4V_Boson`, `Samtec_QTE-020-01-x-D-A`: the files exist and are not downloaded yet.
-- `OSLON_Black_3.75x3.75mm_PROVISIONAL` (SFH 4715B): the pads are an estimate (Q-70). SnapMagic has the SFH 4715AS.
-- `Sony_LGA-122_20x16.8mm_P1.5mm` (IMX585): no published file. To be compared with Sony's package drawing (Q-50).
+**Copper under a connector's contacts.** Hirose's drawings of both DF40 connectors hatch a strip inside each pad where the
+spring contact sweeps: "no pattern area other than the same circuit", from 1.19 mm to 0.75 mm off the middle line for the
+DF40C and to 0.46 mm for the DF40HC(4.0). KiCad's footprints do not carry it. Ours do, as rule areas that keep a ground
+fill out, and `check_contacts` in `hw/thermal-adapter/gen/layout.py` stops the script when a track or via of another net
+lies there. It found five vias and the ground fill on the adapter.

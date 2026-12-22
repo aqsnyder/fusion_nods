@@ -892,7 +892,7 @@
 				)
 				(uuid "f407a9e5-d7f8-5ba8-b255-44bbe4214bac")
 			)
-			(table_cell "0.00"
+			(table_cell "1.45"
 				(exclude_from_sim no)
 				(at 218.44 99.06 0)
 				(size 12.7 3.175)

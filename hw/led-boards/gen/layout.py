@@ -10,6 +10,7 @@ file: flood left, flood right, spot. Each board is drawn round its own origin, t
 import json
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'thermal-flex', 'gen'))
@@ -24,6 +25,7 @@ FLOOD = (7.4, 7.9, 2.35)
 SPOT_R, NOTCH_W, NOTCH_Y = 4.5, 2.0, 2.4
 AT = {'left': (0, 0), 'right': (11, 0), 'spot': (22, 1.6)}
 CORE = 1.0
+GAP = (0.55, 0.8)               # the anode's copper ends and the cathode's begins, to the right of the LED's middle
 
 
 def fresh_board():
@@ -32,6 +34,10 @@ def fresh_board():
     for head in ('gr_rect', 'gr_text'):
         lines = L.drop_block(lines, head)
     text = '\n'.join(lines)
+    # the stack-up: KiCad knows no insulation on a metal plate, so the plate is the only layer between the two coppers, and
+    # led-boards.physics.toml gives the insulation. Both coppers and both masks count in the 1.0 mm
+    fr4 = re.search(r'\(thickness 1\.51\)(\s*)\(material "FR4"\)', text)
+    text = text[:fr4.start()] + '(thickness %.2f)%s(material "Aluminium")' % (CORE - 0.09, fr4.group(1)) + text[fr4.end():]
     with open(L.PCB, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
     board = pcbnew.LoadBoard(L.PCB)
@@ -54,6 +60,7 @@ def put(bd, comps, libs, ref, x, y, rot=0):
     bd.b.Add(fp)
     bd.fps[ref] = fp
     L.place(fp, x, y, rot, 'F')
+    L.in_position_file(fp)
     fp.Reference().SetVisible(False)
     fp.Value().SetVisible(False)
 
@@ -71,9 +78,10 @@ def flood(bd, comps, libs, ox, oy, led, rt, j):
         put(bd, comps, libs, ref, ox + dx, oy + 4.25)
     e = 0.35                                                        # copper to the edge
     a, k, t1, t2 = (bd.pad(r + '.1').GetNetname() for r in j)
-    copper(bd, bd.pad(led + '.3').GetNetname(), [(ox - .75, y0 + e), (ox + .75, y0 + e), (ox + .75, oy + 1.75), (ox - .75, oy + 1.75)], led + ' heat')
-    copper(bd, a, [(x0 + e, y0 + e), (ox - 1.0, y0 + e), (ox - 1.0, oy + 1.95), (ox - 1.9, oy + 2.5), (ox - 1.9, y1 - e), (x0 + e, y1 - e)], led + ' anode')
-    copper(bd, k, [(x1 - e, y0 + e), (ox + 1.0, y0 + e), (ox + 1.0, oy + 1.95), (ox + 1.9, oy + 2.5), (ox + 1.9, y1 - e), (x1 - e, y1 - e)], led + ' cathode')
+    copper(bd, a, [(x0 + e, y0 + e), (ox + GAP[0], y0 + e), (ox + GAP[0], oy + 1.95), (ox - 1.0, oy + 1.95), (ox - 1.9, oy + 2.5),
+                   (ox - 1.9, y1 - e), (x0 + e, y1 - e)], led + ' anode')
+    copper(bd, k, [(x1 - e, y0 + e), (ox + GAP[1], y0 + e), (ox + GAP[1], oy + 1.95), (ox + 1.0, oy + 1.95), (ox + 1.9, oy + 2.5),
+                   (ox + 1.9, y1 - e), (x1 - e, y1 - e)], led + ' cathode')
     for net, s, pad in ((t1, -1, j[2]), (t2, 1, j[3])):
         end = next(p.GetPosition() for p in bd.fps[rt].Pads() if p.GetNetname() == net)
         end = (pcbnew.ToMM(end.x) - L.ORIGIN[0], pcbnew.ToMM(end.y) - L.ORIGIN[1])
@@ -97,11 +105,9 @@ def spot(bd, comps, libs, ox, oy, led, j):
         return [(ox + rc * math.sin(math.radians(a0 + (a1 - a0) * i / n)), oy + rc * math.cos(math.radians(a0 + (a1 - a0) * i / n)))
                 for i in range(n + 1)]
     b = math.degrees(math.asin((nw + 0.35) / rc))
-    t = math.degrees(math.asin(1.0 / rc))
-    copper(bd, a, rim(-b, -(180 - t)) + [(ox - 1.0, oy + 1.8), (ox - nw - 0.35, oy + 2.1)], led + ' anode')
-    copper(bd, k, rim(b, 180 - t) + [(ox + 1.0, oy + 1.8), (ox + nw + 0.35, oy + 2.1)], led + ' cathode')
-    t = math.degrees(math.asin(0.75 / rc))
-    copper(bd, bd.pad(led + '.3').GetNetname(), rim(180 - t, 180 + t, 6) + [(ox - 0.75, oy + 1.8), (ox + 0.75, oy + 1.8)], led + ' heat')
+    ta, tk = (math.degrees(math.asin(x / rc)) for x in GAP)         # the anode's copper reaches past the top
+    copper(bd, a, rim(-b, -(180 + ta)) + [(ox + GAP[0], oy + 1.8), (ox - 1.0, oy + 1.8), (ox - nw - 0.35, oy + 2.1)], led + ' anode')
+    copper(bd, k, rim(b, 180 - tk) + [(ox + GAP[1], oy + 1.8), (ox + 1.0, oy + 1.8), (ox + nw + 0.35, oy + 2.1)], led + ' cathode')
     y = math.sqrt(r * r - nw * nw)
     s = pcbnew.PCB_SHAPE(bd.b)
     s.SetShape(pcbnew.SHAPE_T_ARC)
@@ -134,7 +140,7 @@ def main():
     for text, (x, y) in (('FLOOD LEFT', AT['left']), ('FLOOD RIGHT', AT['right']), ('SPOT', AT['spot'])):
         bd.text(text, x, -4.0, D, size=0.8, thick=0.12)
     for i, t in enumerate(('${BOARD_NAME}, REV ${REVISION}, fusion_nods', '1.0 mm ALUMINIUM CORE, 35 um COPPER ON ONE SIDE, BLACK MASK, LEAD-FREE HASL',
-                           'LED LAND PATTERN IS PROVISIONAL: CHECK IT BEFORE ORDERING (Q-70)')):
+                           'LED: CATHODE ON THE RIGHT, THE TWO PACKAGE MARKS TOWARDS THE WIRES')):
         bd.text(t, 11, 9.0 + 1.5 * i, D, size=0.8, thick=0.12)
     L.name_uuids(bd.b)
     pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
