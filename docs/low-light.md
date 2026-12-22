@@ -20,8 +20,8 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 
 ## SiOnyx XRB-1350S option
 
-SiOnyx answered the quote request on 2026-12-15 (Q-5): XRB-1350S $1,500 direct (aerospace-grade XRB-1350
-$2,000), development kit free with the first S, EAR99, 90 us readout to line out, raw 10-bit MIPI and external
+SiOnyx answered the quote request on 2026-12-15 (Q-5): sold direct to an individual (the
+XRB-1350S, or the aerospace-grade XRB-1350), EAR99, 90 us readout to line out, raw 10-bit MIPI and external
 sync available, interface documents under NDA only. The full comparison is in section 4.4 of the study.
 
 | | IMX585 mono | XRB-1350S |
@@ -33,7 +33,7 @@ sync available, interface documents under NDA only. The full comparison is in se
 | Display fit | 1:1 | 1.226x scaler into the same 1440x1080 window |
 | Lens mass, each | 75 g (Kowa LM12JCM) | 140-150 g (Kowa LM16HC) |
 | Power | *0.5 W* | 1.1 W |
-| Price each | $100-280 | $1,500 |
+| Price each | $100-280 | Quoted, not published here |
 
 Proposed (D-21): read the NDA and the interface document, then buy one core and test both sensors side by side
 at night (Q-25 to Q-27). The final unit's sensor is chosen from that test.

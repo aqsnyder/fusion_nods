@@ -44,7 +44,7 @@ FPGA with LPDDR4 for both channels; small MCU for control; IMU; remote battery p
 Prototype configuration: one eye of the above, with a used Boson 320 ($340-380 [V]) standing in for the Boson+
 on the same connector. Section 9 says what each stage is for.
 
-Still open: whether to pursue the SiOnyx XRB-1350S core. SiOnyx quoted it on 2026-12-15 ($1,500, EAR99, raw
+Still open: whether to pursue the SiOnyx XRB-1350S core. SiOnyx quoted it on 2026-12-15 (EAR99, raw
 10-bit MIPI, external sync, documents under NDA). Section 4.4 compares it with the IMX585 and proposes testing
 both in the prototype (D-21).
 
@@ -153,7 +153,7 @@ number; whether external frame sync exists.
 | Sensor | Format | Pixel | Rate | Interface | Price | Notes |
 |---|---|---|---|---|---|---|
 | Sony IMX585-AAMJ1 (mono), STARVIS 2 | 1/1.2", 3840x2160 | 2.9 um (5.8 um binned) [V] | up to 90 fps [V] | MIPI CSI-2 4 lane | Module about $70-280 [V, RMB 500-2000]; InnoMaker CAM-IMX585-Mono on Amazon US, Soho Enterprise SE-SB8M-IMX585, Leopard LI-IMX585 | Recommended. Mono version has no Bayer filter and no IR-cut, which is worth about 2-3x in signal at night [E]. Bare sensor is stocked by Framos and LCSC for a later custom carrier. |
-| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | $1,500 direct to an individual; aerospace-grade XRB-1350 $2,000; development kit free with the first XRB-1350S [Q 2026-12-15] | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. |
+| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | Quoted 2026-12-15, sold direct to an individual; figure not published here | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. |
 | Sony IMX662 / IMX462 | 1/2.8", 1920x1080 | 2.9 um | 60-90 fps | MIPI 2/4 lane | $20-80 [V] | Same pixel as the IMX585 with a quarter of the area. A cheap bench stand-in, and it works with small light M12 lenses. |
 | Sony IMX678 | 1/1.8", 4K | 2.0 um | 60 fps | MIPI | $35-125 [V] | Smaller pixel, worse at night than IMX585. |
 | Gpixel GSENSE400BSI/2020BSI (sCMOS) | 1.2-2", 4 MP | 6.5-11 um | 24-48 fps | LVDS | $1.5-4k [E] | Best silicon available, but slow, power hungry and expensive. Rejected. |
@@ -190,9 +190,9 @@ and nothing from it may be added to this public repository (see [export control]
 
 | Question | Answer |
 |---|---|
-| Price | XRB-1350S $1,500; XRB-1350 $2,000. Sold direct to an individual, no dealer |
+| Price | Quoted for both variants and the kit. Sold direct to an individual, no dealer. The figures are kept out of this public repository |
 | Variants | XRB-1350S: -20 to +55 C. XRB-1350 (aerospace grade): -40 to +65 C. Otherwise the same core |
-| Development kit | XRB-PDK $1,500 each; the first one is free with an XRB-1350S purchase |
+| Development kit | XRB-PDK, available to an individual |
 | ECCN | EAR99 |
 | Latency | 90 us electronic latency, readout to image line sent out. At 90 fps, photon to photon = integration time + 90 us = 11.19 ms |
 | Raw output | Yes: the on-board pipeline can be bypassed for uncompressed 10-bit MIPI |
@@ -223,7 +223,7 @@ MIPI output on a standard connector, UART and I2C headers, 5 V input).
 | External sync | Slave mode exists [V, public Linux driver, Q-7] | Yes [Q], details under NDA |
 | Power | about 0.5 W module [E] | 1.1 W typical [V] |
 | Mass, sensor board | 8-12 g module | under 7 g [V] |
-| Price | $100-280 module [V] | $1,500 [Q] |
+| Price | $100-280 module [V] | Quoted, not published here |
 | Documentation | Sony datasheet circulates informally; register maps in open drivers | NDA only |
 | ECCN | EAR99 or low class [E] | EAR99 [Q] |
 
@@ -336,15 +336,14 @@ sensors, so give each core a path to the housing; dark current doubles every 6-8
 
 | | IMX585 | XRB-1350S | XRB-1350 (aerospace) |
 |---|---|---|---|
-| Prototype, one core | $100-280 | $1,500, development kit free [Q] | $2,000, plus $1,500 for a kit [Q] |
-| Final, two cores | $200-560 | $3,000 | $4,000 |
+| Prototype, one core | $100-280 | Quoted, not published here | Quoted, not published here |
+| Final, two cores | $200-560 | Twice the quote | Twice the quote |
 | Lens, each | $120-350 [E] | about $300-500 [V, E] | same |
 | Custom sensor carrier (board B) | 6 layer IMX585 carrier to design and build | Not needed: the core is the sensor board; board B becomes a flex adapter with sync | |
-| Programme delta against the IMX585 plan, two cores and lenses | | about +$2.4-3.5k | about +$3.4-4.6k, plus $1,500 if a kit is wanted |
 
 **Grade: XRB-1350S.** -20 to +55 C covers a personal head-mounted device in winter and summer; the sealed
 housing will run 10-15 C above ambient [E], which is the limit to watch in a hot summer. The aerospace grade
-buys -40 C and +65 C, which this project does not need, and loses the free development kit.
+buys -40 C and +65 C, which this project does not need.
 
 #### Ti180 MIPI input and gateware
 
@@ -387,21 +386,22 @@ test.** Do not switch the binocular plan yet and do not drop the SiOnyx core.
 
 Reasons:
 
-1. On paper the XQE is the better night sensor by about 1.9-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4 glass (above),
+1. On paper the XQE is the better night sensor by about 1.9-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4
+   glass (above),
    and D-1 asks for the most capable system. The size of that margin rests on the spectral factor, which is a
    guess against a modern sensor, and on read noise at 60 Hz, which SiOnyx states only as a maximum.
-2. The price of finding out is modest: one $1,500 core with a free development kit, a $300-500 lens, and an
-   adapter, about $1.9-2.2k in all [E], most of which carries into the final unit if the XQE wins. The development kit streams to a PC over USB at 60 fps, so the night test needs no gateware.
+2. The price of finding out is modest next to the thermal core: one core and its development kit, a $300-500 lens
+   and an adapter, most of which carries into the final unit if the XQE wins. The development kit streams to a PC over USB at 60 fps, so the night test needs no gateware.
 3. The rest of the system is unaffected either way: same FPGA, same display window and eyepiece (option B), same
    latency, a modest power increase, EAR99.
-4. The real costs of switching are $2.4-3.5k for the pair, lower resolution, the NDA's effect on a public
+4. The real costs of switching are the price of the pair, lower resolution, the NDA's effect on a public
    repository, and a single source.
 
 Sequence, each step Aaron's to approve:
 
 1. Ask SiOnyx for the NDA and read it (Q-25).
 2. If acceptable, read the ICD for Q-26. Stop here if raw bypass or external sync turn out to be unusable.
-3. Buy one XRB-1350S (with the free XRB-PDK) and a 16 mm f/1.4 1" lens.
+3. Buy one XRB-1350S with its XRB-PDK and a 16 mm f/1.4 1" lens.
 4. Night test (Q-27): same site and night, IMX585 at 12 mm f/1.4 (and f/0.95 if one can be borrowed) against the
    XQE at 16 mm f/1.4, both at 60 Hz and 16.7 ms, raw frames of a grey-step target, under quarter moon and clear
    moonless sky, with sky brightness logged.
@@ -733,9 +733,9 @@ The high column stacks every worst case, including the industrial-grade core and
 outcome with the professional-grade core is $10.5-13k, of which about $3.1-4.8k (with contingency) is spent
 before the Boson+ has to be ordered.
 
-Not in the table: the SiOnyx option (4.4). Testing one XRB-1350S in the prototype adds about $1.9-2.2k (core
-$1,500 [Q] with the development kit free, a 16 mm f/1.4 1" lens, an adapter). Switching the final unit to two
-cores adds about $2.4-3.5k against the IMX585 plan.
+Not in the table: the SiOnyx option (4.4). Testing one XRB-1350S in the prototype adds the core,
+a 16 mm f/1.4 1" lens and an adapter; switching the final unit to two cores adds the pair and their lenses. The
+quoted prices are kept out of this public repository.
 
 ## 14. Risks, in order
 
