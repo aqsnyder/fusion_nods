@@ -192,11 +192,11 @@ export const STILLS = [
       const p = only(s, worn(s)), x = 31.6;
       s.cut(P(1, 0, 0), x, p.filter((q) => !/^Eye-spacing pin/.test(q.name)));
       s.frame([...helmet(s, ['arm']), ...goggle(s), ...s.pick('wearer/Eye')], 90, 0, [0.2, 0.09, 0.84, 0.93], 4);
-      s.thread([[P(x + 0.1, 0, 0), P(x + 0.1, 38, 0)], [P(x + 0.1, 97, 34), P(x + 0.1, 150, 34)], [P(x + 0.1, 48, 37), P(x + 0.1, 60, 37)]], { colour: '#c2410c', width: 3.2 });
+      s.thread([[P(x + 0.1, 0, 0), P(x + 0.1, 38, 0)], [P(x + 0.1, 97, 34), P(x + 0.1, 150, 34)]], { colour: '#c2410c', width: 3.2 });
     },
     labels: [
       ['wearer/Eye:left', 'Eye', '20 mm from the first lens', 'right'], ['pod/Eyecup:left', 'Eyecup', '', 'right'], ['pod/Lens 1*:left', 'Pancake lens', '', 'left'], ['pod/Screen, 1.03*:left', 'Screen', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '34 mm above the eye', 'left'], ['camera/Image sensor*:left', 'Image sensor', '', 'left'],
-      ['helmet/Edge trim', 'Brim', '12 mm clear of the housing', 'right'], ['helmet/Helmet shell', 'Helmet shell', '', 'right'], ['helmet/Pad, front', 'Pad', '', 'right'], ['wearer/Head', 'Head', 'medium test head of the NIOSH', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'left'],
+      ['helmet/Edge trim', 'Brim', '12 mm clear of the housing', 'right'], ['helmet/Helmet shell', 'Helmet shell', '', 'right'], ['helmet/Pad, front', 'Pad', '', 'right'], ['wearer/Head', 'Head', 'NIOSH medium', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'left'],
       ['mount/Mount plate', 'Helmet mount', 'Wilcox L4 G24', 'left'], ['arm/Mount receiver', 'Receiver', '', 'left'], ['head/Mount bridge', 'Mount bridge', '', 'left'], ['head/Dovetail*', 'Mount shoe', '', 'left'],
     ],
   },
