@@ -1,0 +1,96 @@
+# Physics checks of the camera sensor board, for kicad-physics.
+# U2 (TPS62824A, 2.2 MHz, forced PWM, 3.8 V to 1.1 V, 0.28 A) is the only switching converter.
+
+freq = 10e6
+mesh = 0.5
+margin = 1.5                                       # the tool widens it where the result still moves
+
+[[loop]]
+name = "1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)"
+port = "U2:6-4"
+path = ["C65:2-1"]
+max_nH = 3
+
+[[loop]]
+name = "1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603)"
+port = "U2:6-4"
+path = ["C64:2-1"]
+
+# Currents: Sony's highest figures for 8 lanes, 12 bit, 60 frames/s: 3.3 V 176 mA, 1.8 V 6 mA, 1.1 V 276 mA.
+# At the 3.8 V input: 0.276 A x 1.1 V / 85 % / 3.8 V = 0.094 A for the buck, and 0.182 A for the two LDOs.
+
+[[rail]]
+name = "+3V8: flex to the buck and both LDOs"
+from = ["J1:28", "J1:29", "J1:30", "J1:31"]
+loads = { "U2:6" = 0.094, "FB1:1" = 0.176, "U3:4" = 0.006 }
+max_drop_mV = 20
+
+[[rail]]
+name = "+1V1: buck to the sensor's far corner"
+from = ["L1:2"]
+loads = { "U1:N6" = 0.06, "U1:L5" = 0.04, "U1:L6" = 0.04, "U1:L7" = 0.04, "U1:J1" = 0.03, "U1:J11" = 0.02, "U1:H11" = 0.02, "U1:C11" = 0.01, "U1:A4" = 0.01, "U1:A8" = 0.006 }
+max_drop_mV = 15
+
+[[rail]]
+name = "+3.3VA: LDO to the sensor"
+from = ["U4:1"]
+loads = { "U1:D4" = 0.03, "U1:E8" = 0.02, "U1:J4" = 0.02, "U1:J8" = 0.02, "U1:D8" = 0.02, "U1:K8" = 0.02, "U1:D7" = 0.02, "U1:D6" = 0.02, "U1:B6" = 0.006 }
+max_drop_mV = 20
+
+# 100 ohm pairs. 90 ohm would do for MIPI's receivers too (80 to 125 ohm), so the tolerance is wide.
+[[line]]
+name = "Camera clock"
+pair = ["CSI_CLK_P", "CSI_CLK_N"]
+ohm = 100
+tolerance_pct = 15
+allow_mm = 6
+
+[[line]]
+name = "Camera lane 0"
+pair = ["CSI_D0_P", "CSI_D0_N"]
+ohm = 100
+tolerance_pct = 15
+allow_mm = 6
+
+[[line]]
+name = "Camera lane 1"
+pair = ["CSI_D1_P", "CSI_D1_N"]
+ohm = 100
+tolerance_pct = 15
+allow_mm = 6
+
+[[line]]
+name = "Camera lane 2"
+pair = ["CSI_D2_P", "CSI_D2_N"]
+ohm = 100
+tolerance_pct = 15
+allow_mm = 6
+
+[[line]]
+name = "Camera lane 3"
+pair = ["CSI_D3_P", "CSI_D3_N"]
+ohm = 100
+tolerance_pct = 15
+allow_mm = 6
+
+[thermal]
+mesh = 0.4
+
+# Sensor 0.90 W at Sony's highest currents (3.3 V x 176 mA + 1.8 V x 6 mA + 1.1 V x 276 mA), 0.71 W typical.
+# U4 loses 0.5 V x 176 mA = 0.09 W, U2 and L1 0.05 W together (85 %, an estimate).
+[[heat]]
+name = "Highest currents, air at 40 C on both sides, no contact with the camera cell"
+watts = { "U1" = 0.90, "U4" = 0.09, "U2" = 0.04, "L1" = 0.01 }
+ambient_C = 40
+h_W_m2K = 8
+
+# The cell is aluminium and clamps the front face round the sensor. 300 W/m2K over the whole face stands for a bare
+# metal joint on the outer third of it (an estimate). The cell is taken at 45 C.
+[[heat]]
+name = "Highest currents, board clamped to the camera cell at 45 C"
+watts = { "U1" = 0.90, "U4" = 0.09, "U2" = 0.04, "L1" = 0.01 }
+ambient_C = 45
+h_top_W_m2K = 300
+h_bottom_W_m2K = 8
+max_C = 85
+part_max_C = { "U1" = 60 }                          # where Sony stops guaranteeing the picture

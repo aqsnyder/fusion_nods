@@ -62,14 +62,23 @@ This is not a Gen 3 tube and will not perform like one below starlight.
 
 ## Two sensors (final unit)
 
-Both sensors run from one sync source so both eyes see the same instant (LL-5, Q-7). One of them is the timing
-master for both displays and for the thermal core.
+Both sensors run from one sync source so both eyes see the same instant (LL-5, Q-7). In the goggle that source is the FPGA: it drives
+`XVS` and `XHS` of both sensors, and times the displays and the thermal core from the same counter (D-44).
 
 ## Board B
 
-A purchased module at first. In the goggle, board B is 23.4 mm square with the sensor on the front and three regulators and a flex
+A purchased module at first, on the bench. In the goggle, board B is 23.4 mm square with the sensor on the front and three regulators and a flex
 connector on the back ([boards](boards.md)). It is screwed to the camera cell, which holds the lens. The lens is focused and squared
-to the sensor on the bench, once, and the two stay together as one camera module. The KiCad project will be `hw/sensor-board/`.
+to the sensor on the bench, once, and the two stay together as one camera module. Revision 0.1 is drawn and routed in
+[`hw/sensor-board/`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md); nothing has been ordered.
+
+![Board B, front and back](assets/img/sensor-board.png)
+
+- The IMX585's pin list is public, so Sony's non-disclosure agreement is not needed for the board (D-42).
+- One small buck and two LDOs make its three supplies, and parts on the board, not firmware, keep Sony's order (D-43).
+- Both sensors are sync slaves of the FPGA (D-44).
+- It gives off *1.0 W* at full rate and needs the camera cell as its heat sink: *55 °C* at the sensor when clamped to a cell at 45 °C,
+  far too hot without it (Q-52).
 
 ## Illuminator
 
