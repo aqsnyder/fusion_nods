@@ -1,0 +1,473 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f407a9e5-58e2-5be2-a15d-415c9fd0e5e7")
+	(paper "A3")
+	(title_block
+		(title "Architecture")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
+		(comment 1 "Drawn by hw/tools/frontpages.py")
+		(comment 2 "from frontpages.json")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 73.66 209.55)
+		(end 121.92 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-0ccb-54d8-bd0b-551c52516266")
+	)
+	(rectangle
+		(start 20.32 245.11)
+		(end 215.9 264.16)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-716b-5c93-a324-a722166cff7e")
+	)
+	(rectangle
+		(start 127 209.55)
+		(end 175.26 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-9578-50db-8e1f-5f451e774e75")
+	)
+	(rectangle
+		(start 289.56 199.39)
+		(end 399.68 240.03)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-e793-5405-8464-24b7bc3ff5d5")
+	)
+	(rectangle
+		(start 20.32 209.55)
+		(end 68.58 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-f7f9-5920-9883-b4330e8cd4f8")
+	)
+	(rectangle
+		(start 20.32 35.56)
+		(end 399.68 194.31)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-ffbb-51fa-9c6d-f150b413bfc1")
+	)
+	(text "50 ohm lines (RF_50R)"
+		(exclude_from_sim no)
+		(at 304.06 213.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-008c-5e66-a8b3-cdf168a9d0a2")
+	)
+	(text "serial ports (UART)"
+		(exclude_from_sim no)
+		(at 304.06 224.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-0374-5133-9042-4c3544d4a457")
+	)
+	(text "Not drawn yet. Describe it in architecture/sensor-board_architecture.py beside the project (hw/tools/archdiagram.py draws it) and name that file in frontpages.json:\n\"architecture\": \"architecture/sensor-board_architecture.py\". The drawing then takes this page at 1:1: its legend and region titles stand for the two blocks below, and the overview moves to the Revision History page."
+		(exclude_from_sim no)
+		(at 210 114.935 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify top)
+		)
+		(uuid "f407a9e5-0992-5777-b59b-cd379d237962")
+	)
+	(text "NET COLOURS"
+		(exclude_from_sim no)
+		(at 291.56 200.99 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-1752-504a-9844-5cd5477904f8")
+	)
+	(text "USB data (USB, CSI)"
+		(exclude_from_sim no)
+		(at 304.06 238.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-192e-5397-923a-a406a4f85c69")
+	)
+	(text "The sheets, in page order."
+		(exclude_from_sim no)
+		(at 20.32 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-287d-5da1-9202-b386b779b30f")
+	)
+	(text "ARCHITECTURE DIAGRAM: NOT DRAWN YET"
+		(exclude_from_sim no)
+		(at 210 111.935 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify bottom)
+		)
+		(uuid "f407a9e5-29fe-51d4-b6a3-52f66cbaf7bb")
+	)
+	(text "Page 5\n1.1 V buck, 1.8 V and 3.3 V LDOs and the\nsupply order"
+		(exclude_from_sim no)
+		(at 151.13 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-4831-50e0-af98-76d512aa7fb7")
+	)
+	(text "ADC inputs, references and sense lines (Analog)"
+		(exclude_from_sim no)
+		(at 304.06 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-4fa0-5ae2-a275-873ca7532d25")
+	)
+	(text "I2C, SPI and GPIO (Bus)"
+		(exclude_from_sim no)
+		(at 304.06 227.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-573c-591e-b4d5-d9bdd56b7d40")
+	)
+	(text "supply rails (Power)"
+		(exclude_from_sim no)
+		(at 304.06 209.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-5edc-510f-8984-57934e896d2d")
+	)
+	(text "OVERVIEW"
+		(exclude_from_sim no)
+		(at 22.32 246.71 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-77e6-5e4f-9cd6-4eedb41f9b92")
+	)
+	(text "A wire takes the colour of its net class."
+		(exclude_from_sim no)
+		(at 291.56 204.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-964a-520e-a315-7c9e5c985d8c")
+	)
+	(text "Page 3\nsensor signals, sync and address straps,\nthe flex to board A"
+		(exclude_from_sim no)
+		(at 44.45 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-a6b1-5a8e-b967-6ce1a94b6577")
+	)
+	(text "SWD, JTAG and reset (Debug)"
+		(exclude_from_sim no)
+		(at 304.06 220.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-a87e-52ad-961a-ab88111e0d3c")
+	)
+	(text "ground (GND)"
+		(exclude_from_sim no)
+		(at 304.06 217.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-b190-5ad2-b232-88cd1ed98c73")
+	)
+	(text "Page 4\nsupply pins of the sensor and their\ndecoupling"
+		(exclude_from_sim no)
+		(at 97.79 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-d63b-5370-a6ca-ae27b37ff2ad")
+	)
+	(text "Regulators"
+		(exclude_from_sim no)
+		(at 127 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-db8a-5d18-b062-9c7a7b0ee935")
+	)
+	(text "Sensor supplies"
+		(exclude_from_sim no)
+		(at 73.66 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-f3b0-52bb-9d82-f8323270f0fa")
+	)
+	(text "Image sensor and flex"
+		(exclude_from_sim no)
+		(at 20.32 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-f6c1-5287-8d01-16224915a2d9")
+	)
+	(text "clocks, crystals and oscillators (Clock)"
+		(exclude_from_sim no)
+		(at 304.06 231.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-ff22-59d8-8272-26a19256f3c5")
+	)
+	(text_box "Board B of the fusion goggle, one behind each low-light lens. It carries the Sony IMX585 monochrome image sensor on the front and everything else on the back.\n- Four MIPI CSI-2 lanes and a clock to board A, 100 ohm, through one 39 way flex.\n- 3.8 V in. A buck makes 1.1 V, two LDOs make 1.8 V and a quiet 3.3 V, switched in the order the sensor asks for.\n- The clock, frame sync and line sync come from board A, so both cameras expose at the same instant.\n- Requirements and open questions: LL-1, LL-5, docs/low-light.md, docs/boards.md, hw/sensor-board/README.md."
+		(exclude_from_sim no)
+		(at 22.32 251.11 0)
+		(size 191.58 12.05)
+		(margins 1 1 1 1)
+		(stroke
+			(width -0.0001)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-3064-5914-9e2a-491cb813051c")
+	)
+	(text_box "[${#}] ${TITLE}"
+		(exclude_from_sim no)
+		(at 144.595 20.32 0)
+		(size 130.81 12.7)
+		(margins 5.9999 5.9999 5.9999 5.9999)
+		(stroke
+			(width -0.0001)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 6 6)
+				(thickness 1.2)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+		)
+		(uuid "f407a9e5-8c80-5786-92d7-d2569b5ed964")
+	)
+	(polyline
+		(pts
+			(xy 291.56 224.21) (xy 301.56 224.21)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(uuid "f407a9e5-036c-5d2e-be53-5c7abbce49ca")
+	)
+	(polyline
+		(pts
+			(xy 291.56 227.79) (xy 301.56 227.79)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 0 132 1)
+		)
+		(uuid "f407a9e5-1750-5163-adb4-016eef5e3d27")
+	)
+	(polyline
+		(pts
+			(xy 291.56 220.63) (xy 301.56 220.63)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 0 1)
+		)
+		(uuid "f407a9e5-24fc-5306-a880-2c75df2bd8f7")
+	)
+	(polyline
+		(pts
+			(xy 291.56 217.05) (xy 301.56 217.05)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 132 0 1)
+		)
+		(uuid "f407a9e5-2965-5e82-85e4-6e0b7a2b6930")
+	)
+	(polyline
+		(pts
+			(xy 291.56 238.53) (xy 301.56 238.53)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 194 194 1)
+		)
+		(uuid "f407a9e5-5eb2-5c1f-80d6-3f93e0ef4591")
+	)
+	(polyline
+		(pts
+			(xy 291.56 213.47) (xy 301.56 213.47)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 194 1)
+		)
+		(uuid "f407a9e5-64ea-5fa2-9a53-eab4ae35a82a")
+	)
+	(polyline
+		(pts
+			(xy 291.56 231.37) (xy 301.56 231.37)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(uuid "f407a9e5-8665-5665-abd4-ad64bfcd6360")
+	)
+	(polyline
+		(pts
+			(xy 291.56 234.95) (xy 301.56 234.95)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 204 102 0 1)
+		)
+		(uuid "f407a9e5-9a5d-53ad-aeaa-cd1cc9749e5d")
+	)
+	(polyline
+		(pts
+			(xy 291.56 209.89) (xy 301.56 209.89)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 0 1)
+		)
+		(uuid "f407a9e5-a19d-5564-b752-0ffee2471f67")
+	)
+)

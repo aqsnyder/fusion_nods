@@ -90,7 +90,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ## Phase 3: custom electronics
 
 - [ ] Board A, main: Ti180, LPDDR4, MCU, IMU, regulators, sized for two channels.
-- [ ] Board D, display (two), and board B, custom sensor carrier, if the purchased module is replaced.
+- [ ] Board B, sensor (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-50 to Q-54.
+- [ ] Board D, display (two).
 - [ ] Boards E (battery) and F (UI).
 - [ ] Monocular bring-up on own boards, then fit the Boson+ and measure thermal latency with sync (LAT-2).
 - [ ] Populate the second eye; per-eye alignment trim (DSP-6).

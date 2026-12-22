@@ -16,7 +16,7 @@ limits and connector places come from the [mechanical model](mechanical.md), v0.
 | Board | Folder | Qty | Contents | Size and build | State |
 |---|---|---|---|---|---|
 | A. Main | `hw/main-board/` | 1 | Ti180 in the J484 package (D-32), LPDDR4, configuration flash, MCU, IMU, regulators, the thermal core's clean 3.3 V, USB-C | 92.4 x 24.0 mm, 1.6 mm, 8 layers or more, 0.8 mm BGA, controlled impedance | Not started. The development kit stands in |
-| B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | Not started. A bought module stands in |
+| B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md). A bought module stands in on the bench |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 19.6 mm wide at the core, 12.0 mm at the tail | Not started |
 | D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | Not started |
@@ -44,7 +44,7 @@ flowchart LR
 | Link | Connector | What it is | Why |
 |---|---|---|---|
 | A to D, one per eye | I-PEX CABLINE-CA II, 30 way, receptacle 20682-030E-02 on both boards | Stock 100 mm micro-coax cable [82287-100B-02-D](https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535), wired in reverse: pin n on A is pin 31 - n on D | Takes the 7 mm slide of each pod in any direction, which a flat flex can't. The run is about 60 mm, so there is slack for the slide |
-| B to A, two | [Hirose FH26-39S-0.3SHW](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
+| B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
 | Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26-39S-0.3SHW on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
 | A to F | Hirose FH12-20S-0.5SH on both boards | One-layer flat flex, 0.5 mm pitch | Slow signals and battery power. Pin list in board F's notes (D-40) |
 | E to A | Molex Pico-EZmate 78171-0006 on A | Six-core cable to the JST GH plug of board E at the rear of the helmet (D-37) | A side-entry JST GH is 4.25 mm high and does not fit on A |
@@ -76,18 +76,20 @@ Change this table when they do. At 2560 x 1760 pixels, 60 Hz and 24 bits the pic
 
 ### B to A, one flex per camera
 
-Numbers are the pins on board A. On board B count from the other end: 40 minus the number.
+Pin n on board B is pin 40 - n on board A (D-44).
 
-| Pins on A | Signal | Notes |
-|---|---|---|
-| 2/3, 5/6, 8/9, 11/12, 14/15 | CSI-2 D3, D1, clock, D0, D2 | 100 ohm pairs, P on the lower number, a ground between all pairs. 3840 x 2160 at 60 Hz and 12 bits is 1.5 Gbit/s per lane plus blanking |
-| 17 | `INCK` | The sensor's clock. It comes from board A, so both sensors run from the same one |
-| 19, 20 | `XVS`, `XHS` | Frame and line sync, both directions possible (LL-5) |
-| 22 | `XCLR` | Sensor reset |
-| 23, 24 | `SCL`, `SDA` | One bus per camera |
-| 25 | `EN` | Turns on the regulators on B |
-| 28-31 | `VCAM`, 3.8 V | 0.2 A per contact, 0.14 A when all carry |
-| 1, 4, 7, 10, 13, 16, 18, 21, 26, 27, 32-39 | Ground | |
+| Pins on B | Pins on A | Signal | Notes |
+|---|---|---|---|
+| 2/3, 5/6, 8/9, 11/12, 14/15 | 38/37, 35/34, 32/31, 29/28, 26/25 | CSI-2 D0, D2, clock, D1, D3 | 100 ohm pairs, P on the odd pin at both ends, a ground between all pairs. 3840 x 2160 at 60 Hz and 12 bits is 1.5 Gbit/s per lane plus blanking |
+| 17 | 23 | `INCK` | The sensor's clock. It comes from board A, so both sensors run from the same one |
+| 19, 20 | 21, 20 | `XVS`, `XHS` | Frame and line sync, driven by A (LL-5) |
+| 22 | 18 | `XCLR` | Sensor reset |
+| 23, 24 | 17, 16 | `SCL`, `SDA` | One bus per camera, 1.8 V, pulled up on B |
+| 25 | 15 | `EN` | Turns on the regulators on B, in order. Keep `VCAM` on for 0.2 s after it goes low |
+| 28-31 | 12-9 | `VCAM`, 3.8 V, 0.3 A at most | 0.2 A per contact, 0.14 A when all carry. The net is `+3V8` on B |
+| 1, 4, 7, 10, 13, 16, 18, 21, 26, 27, 32-39 | 39, 36, 33, 30, 27, 24, 22, 19, 14, 13, 8-1 | Ground | |
+
+A holds `INCK`, `XVS`, `XHS` and `XCLR` low until B is on: no input of the sensor may stand above its own 1.8 V supply.
 
 ### Thermal core to A
 

@@ -63,3 +63,13 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-34 | Is the 6 mm f/1.0 board lens sharp enough, and do visible light and the 858 nm illuminator focus in the same place? | The maker gives no curve for either. Buy one ([about $25](https://www.ebay.com/itm/235034746328)), put it on a bought IMX585 module, photograph a test chart in daylight and by the illuminator. If it fails, an 8 mm f/1.4 C-mount lens gives 69 x 43 degrees, but a C-mount lens is much longer and the housing changes |
 | Q-35 | How the development kit drives a 1.03" screen: which of its connectors carry two hard MIPI transmitters, and what adapter leads from there to the 30-way pod cable? | Efinix's kit schematic, when board D is drawn |
 | Q-36 | Where do board D's KiCad files live? The screen's datasheet, which its seller offers for download, says it may not be copied without the maker's permission, and the schematic would show its pin list | Aaron, asked 2026-12-22. Until then nothing from that datasheet goes into this repository |
+
+## Camera sensor board (board B)
+
+| ID | Question | How to answer |
+|---|---|---|
+| Q-50 | Does board B's land pattern for the IMX585 match Sony's own package drawing? | It is StarlightEye's, which is built and works. Compare it with the drawing, and lay a sensor on a bare board, before a sensor is soldered: it takes one reflow only |
+| Q-51 | Do the three sensor supplies rise and fall in Sony's order on a real board, and slower than 25 mV/us? | Scope on TP2, TP3 and TP4 of a board without a sensor. The simulation uses our own simple regulator models |
+| Q-52 | How does the camera cell touch board B: a hard anodised face, or a thin insulating thermal film? And how warm is the sensor then? | The board gives off *1.0 W* and has live tracks under the mask on its front. Choose with the cell's drawing; measure with a thermocouple, and measure dark noise at that temperature. *55 °C* is simulated with the cell at 45 °C |
+| Q-53 | The fab's six-layer, 1.2 mm stack-up, and the widths of the camera pairs from it | Ask when the fab is chosen (Q-10). With the nominal stack the pairs come out at *115 ohm* on the front and *89 ohm* inside |
+| Q-54 | Where can two or three bare IMX585-AAMJ1 be bought, at what price and with what proof that they are new? | Not looked into yet, because nothing is to be bought (D-26). A bought module's sensor can't be moved over: one reflow only |

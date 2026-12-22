@@ -1,0 +1,111 @@
+# Camera sensor board (board B)
+
+A Sony IMX585 mono sensor on the front, its three supplies and a 39-way flex connector on the back. There are two in each goggle, one
+per eye, both alike. Each is screwed to the rear of its camera cell, and the lens is focused to it once on the bench (LL-1, LL-5,
+MEC-6).
+
+**Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
+
+| | |
+|---|---|
+| Size | 23.4 x 23.4 mm, 6 layers, 1.2 mm, four M1.6 holes, from `mechanical/ecad/sensor-board_*` (Onshape v0.4) |
+| Layers | Front: the sensor, lanes D0 and D2. L2 ground. L3 3.3 V and 1.8 V. L4 1.1 V, 3.8 V, and the clock, D1 and D3. L5 ground. Back: everything else |
+| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
+| Checks (2026-12-22) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
+| Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
+
+Everything here is generated: see [`gen/README.md`](gen/README.md).
+
+## Circuit
+
+- **Sensor.** IMX585-AAMJ1, four CSI-2 lanes, I2C address 0x1A. The pin list comes from
+  [StarlightEye](https://github.com/will127534/StarlightEye), an open-hardware IMX585 camera by Will Whang (MIT licence). It agrees pin for
+  pin with Sony's table in the data sheet that
+  [Khadas publishes](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf). The land pattern
+  is StarlightEye's as well; it is not yet checked against Sony's package drawing (Q-50).
+- **Supplies.** 3.8 V comes from board A.
+
+  | Rail | Regulator | Sensor's highest current |
+  |---|---|---|
+  | 1.1 V | TPS62824A buck, 2.2 MHz, always PWM. An LDO would burn 0.75 W here | 276 mA |
+  | 1.8 V | TPS7A2018 LDO | 6 mA |
+  | 3.3 V, analogue | TPS7A2033 LDO, 7 uV rms, behind a ferrite bead | 176 mA |
+
+- **Supply order.** Sony asks for 1.1, 1.8, then 3.3 V, and the reverse to switch off, each within 200 ms. Resistors, capacitors
+  and two diodes on `CAM_EN` do it, so no firmware can get it wrong (D-43).
+- **Sync.** Both sensors are slaves: the FPGA on board A drives `XVS` and `XHS` (D-44). Fit R2 instead of R1 to make a sensor the
+  master on the bench. Never fit both.
+- **Clock.** `INCK` comes over the flex, so both sensors run from the same one.
+
+## Camera flex (J1, Hirose FH26W-39S-0.3SHW(60), 39 way, 0.3 mm)
+
+Pin n here is pin 40 - n on board A. Of every pair, P is the odd pin, on both boards.
+
+| Pin | Net | Pin | Net |
+|---|---|---|---|
+| 2, 3 | `CSI_D0` N, P | 19, 20 | `CAM_XVS`, `CAM_XHS` |
+| 5, 6 | `CSI_D2` P, N | 22 | `CAM_XCLR` |
+| 8, 9 | `CSI_CLK` N, P | 23, 24 | `CAM_SCL`, `CAM_SDA`, 2.2 k pull-ups to 1.8 V here |
+| 11, 12 | `CSI_D1` P, N | 25 | `CAM_EN`, 1.8 V or 3.3 V |
+| 14, 15 | `CSI_D3` N, P | 28 to 31 | `+3V8`, 0.3 A at most |
+| 17 | `CAM_INCK` | all others | GND |
+
+The flex enters at the lower edge, on the actuator side, contacts toward the board. J1's centre is 8.7 mm below the board's centre, 0.5 mm
+lower than in model v0.4, because the vias of the camera pairs need the room above it.
+
+## What board A must do
+
+1. Hold `INCK`, `XVS`, `XHS`, `XCLR`, `SCL` and `SDA` low or floating while the board is off. No input may stand more than
+   0.3 V above the sensor's own 1.8 V.
+2. Raise `CAM_EN`, wait 100 ms, release `XCLR`. The clock may start 1 us later, I2C 20 us after that.
+3. Leave standby, wait 24 ms, then send `XVS` and `XHS`.
+4. To switch off, take `CAM_EN` low and **keep 3.8 V on for another 0.2 s**. If 3.8 V goes first, the rails fall together.
+
+*Simulated* order, over the spread of the parts: on, 1.1 V stands at 1.4 ms, 1.8 V at 4 to 22 ms, 3.3 V at 14 to 51 ms. Off, 3.3 V is under
+10 % after 18 ms, 1.8 V falls at 11 to 38 ms and 1.1 V at 48 to 171 ms. In the slowest corner, with no load at all, the last of
+the 3.3 V overlaps the start of the 1.8 V fall. The regulator models are our own simple ones, so measure it (Q-51).
+
+## Camera pairs
+
+| Pair | Layer | *Impedance* | Length on this board |
+|---|---|---|---|
+| D0, D2 | Front | *115 ohm* | 3.9 and 3.5 mm |
+| Clock, D1, D3 | L4 | *89 ohm* | 9.5, 12.0 and 14.5 mm |
+
+These use a nominal stack-up. The two layers need the fab's own stack-up before an order (Q-53). The lanes are not length matched: 11 mm between
+the shortest and the longest is *about 75 ps, a ninth of a bit* at 1.5 Gbit/s. Board A can take it out on its side.
+
+## Heat
+
+The board gives off *1.0 W* at Sony's highest currents, and **it needs the camera cell as its heat sink**. *Simulated:*
+
+| Case | Sensor | Hottest copper |
+|---|---|---|
+| Hanging in 40 °C still air | *164 °C* | *168 °C* |
+| Front clamped to a cell at 45 °C | *55 °C* | *61 °C* |
+
+So never run it bare on the bench at full rate for long. The cell must bear on the board's bare front face, not only at the
+screws. There are live tracks under the solder mask there, so the cell needs a hard anodised face or a thin insulating thermal film
+(Q-52). A hot sensor is also a noisy one: dark current roughly doubles every *6 to 8 °C*.
+
+## Assembly
+
+- **The sensor takes one reflow only,** and its cover glass 245 °C at most. Solder the back first, the sensor last.
+- Keep the protective tape on the glass until the board is on its cell, and work clean.
+- Hand soldering the sensor is not possible: 122 lands under the package.
+
+## Bring-up
+
+1. Build one board **without the sensor** first. Check for shorts at TP1 to TP4 against TP5 (ground).
+2. Feed 3.8 V, limited to 50 mA. Raise `CAM_EN`. Expect 1.095 V at TP2, 1.8 V at TP3, 3.3 V at TP4.
+3. Record all three rails on and off with a scope, and compare with the order above. No edge may be steeper than 25 mV/us.
+4. Only then build one with the sensor. Read a register over I2C at 0x1A before starting the lanes.
+
+## Before an order
+
+- [ ] Land pattern and pin 1 against Sony's package drawing (Q-50).
+- [ ] The fab's six-layer stack-up, and the two pair widths from it (Q-53).
+- [ ] The cell's contact face, and its insulation (Q-52).
+- [ ] Prices and stock. None were checked, and nothing was ordered. Where to buy the bare sensor is open (Q-54).
+- [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights.
