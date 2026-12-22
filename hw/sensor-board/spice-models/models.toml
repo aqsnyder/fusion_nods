@@ -1,0 +1,66 @@
+# Behavioural models of the camera sensor board's regulators, for kicad-spice. Written by hand from the data sheets
+# for one question only: in which order and how fast the three rails rise and fall. They have no control loop, no
+# ripple and no current limit. Parameters: vb, vl2, vl3 are the EN thresholds of U2, U3 and U4.
+
+[models."TPS62824ADMQR"]
+kind = "subckt"
+name = "BUCK1V1"
+pins = [1, 2, 3, 4, 5, 6]                  # EN PG FB GND SW VIN
+placeholder = "averaged buck: soft start 1.5 ms, discharge 75 mA (the data sheet's lowest), PG low until 1.05 V"
+spice = '''
+.subckt BUCK1V1 en pg fb gnd sw vin
+Css ss gnd 1u
+Bss gnd ss I = (V(en,gnd) > {vb}) ? ((V(ss,gnd) < 1) ? 0.667m : 0) : -1m*V(ss,gnd)*10
+Bsw sw gnd I = (V(en,gnd) > {vb}) ? (V(sw,gnd) - 1.095*min(V(ss,gnd),1))*20 : 0.075*tanh(V(sw,gnd)*20)
+Bpg pg gnd I = ((V(en,gnd) > {vb}) && (V(ss,gnd) > 0.96)) ? 0 : V(pg,gnd)/50
+Rfb fb gnd 100meg
+Rvin vin gnd 1meg
+Ren en gnd 100meg
+.ends
+'''
+
+[models."TPS7A2018PDQNR"]
+kind = "subckt"
+name = "LDO1V8"
+pins = [4, 3, 1, 2]                        # IN EN OUT GND
+placeholder = "LDO: 0.75 ms start-up, 150 ohm discharge, 500k pull-down on EN while it is low"
+spice = '''
+.subckt LDO1V8 in en out gnd
+Css ss gnd 1u
+Bss gnd ss I = (V(en,gnd) > {vl2}) ? ((V(ss,gnd) < 1) ? 1.333m : 0) : -10m*V(ss,gnd)
+Bout out gnd I = (V(en,gnd) > {vl2}) ? (V(out,gnd) - 1.8*min(V(ss,gnd),1))*20 : V(out,gnd)/150
+Ben en gnd I = (V(en,gnd) > {vl2}) ? 0 : V(en,gnd)/500k
+Rin in gnd 1meg
+.ends
+'''
+
+[models."TPS7A2033PDQNR"]
+kind = "subckt"
+name = "LDO3V3"
+pins = [4, 3, 1, 2]
+placeholder = "LDO: 0.75 ms start-up, 150 ohm discharge, 500k pull-down on EN while it is low"
+spice = '''
+.subckt LDO3V3 in en out gnd
+Css ss gnd 1u
+Bss gnd ss I = (V(en,gnd) > {vl3}) ? ((V(ss,gnd) < 1) ? 1.333m : 0) : -10m*V(ss,gnd)
+Bout out gnd I = (V(en,gnd) > {vl3}) ? (V(out,gnd) - 3.3*min(V(ss,gnd),1))*20 : V(out,gnd)/150
+Ben en gnd I = (V(en,gnd) > {vl3}) ? 0 : V(en,gnd)/500k
+Rin in gnd 1meg
+.ends
+'''
+
+[models."BAT54XV2T1G"]
+kind = "subckt"
+name = "BAT54"
+pins = [2, 1]                              # A K
+placeholder = "Schottky diode fitted to 0.24 V at 0.1 mA and 0.32 V at 1 mA"
+spice = '''
+.subckt BAT54 a k
+D1 a k DS
+.model DS D(IS=1.2e-7 N=1.05 RS=2 CJO=10p)
+.ends
+'''
+
+[models."BLM18KG121TN1D"]
+kind = "res"
+ohm = 0.03
