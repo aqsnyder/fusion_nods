@@ -27,11 +27,11 @@ FN-201,"Board B, low-light sensor",JLCPCB or PCBWay,Not designed yet. hw/sensor-
 FN-202,"Board D, display",JLCPCB or PCBWay,Not designed yet. hw/display-board.,,https://jlcpcb.com/,2026-12-22
 FN-203,"Pod cable, 30 way micro-coax",DigiKey (I-PEX CABLINE-CA II),"82287-100B-02-D, 100 mm, both ends fitted. Two. 780 in stock.",CAD 56.85 each,https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535,2026-12-22
 FN-204,"Board A, main",JLCPCB or PCBWay,Not designed yet. hw/main-board.,,https://jlcpcb.com/,2026-12-22
-FN-205,"Board C, thermal flex",PCBWay (impedance control on request),Two-layer polyimide with stiffeners. Hirose DF40C-80DS-0.4V(51) receptacle.,Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22
+FN-205,"Board C, thermal flex",PCBWay (impedance control on request),"Two-layer polyimide with stiffeners, 41.0 mm long, assembled. Hirose DF40C-80DS-0.4V(51) receptacle. Files: hw/thermal-flex.",Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22
 FN-206,"Board F, buttons and light drivers",JLCPCB or PCBWay,"Four-layer, 1.0 mm. hw/ui-board.",Price on quote,https://jlcpcb.com/,2026-12-22
-FN-207,Camera flex,PCBWay (impedance control on request),"Two-layer polyimide, 39 way 0.3 mm pitch, 0.2 mm at the contacts. Two.",Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22
+FN-207,Camera flex,PCBWay (impedance control on request),"Two-layer polyimide, 12.0 x 25.1 mm, 39 way 0.3 mm pitch, 0.2 mm at the contacts. Two. Files: hw/camera-flex.",Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22
 FN-208,"Board E, battery",JLCPCB or PCBWay,"Four-layer, 1.2 mm. hw/battery-board.",Price on quote,https://jlcpcb.com/,2026-12-22
-FN-209,LED boards,JLCPCB (aluminium core),"1.0 mm aluminium core, 1 oz copper; two 7.4 x 7.9 mm, one 9 mm round.",from $4 for 5,https://jlcpcb.com/pcb-fabrication/metal-core-pcb,2026-12-22
+FN-209,LED boards,JLCPCB (aluminium core),"1.0 mm aluminium core, 1 oz copper; two 7.4 x 7.9 mm, one 9 mm round. Files: hw/led-boards.",from $4 for 5,https://jlcpcb.com/pcb-fabrication/metal-core-pcb,2026-12-22
 FN-210,"Side flex, 20 way",JLCPCB (flex),"One-layer polyimide, 0.5 mm pitch, 0.3 mm at the contacts. Slow signals, no impedance control needed.",Price on quote,https://jlcpcb.com/capabilities/flex-pcb-capabilities,2026-12-22
 FN-211,Light wires,Any wire seller,"Six wires, 28 AWG, 0.8 mm outside, on Pico-EZmate 78172-0006 at board F.",,,
 FN-301,Image sensor IMX585-AAMJ1,"FRAMOS, or JLCPCB parts C42442561",Sony mono sensor. Two.,Price on quote,https://www.framos.com/en/products/sony-starvis-2-imx585aamj1-c-27458,2026-12-22

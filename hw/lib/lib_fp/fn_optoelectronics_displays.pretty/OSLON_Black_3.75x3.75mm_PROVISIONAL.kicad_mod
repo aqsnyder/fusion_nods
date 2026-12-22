@@ -1,0 +1,178 @@
+(footprint "OSLON_Black_3.75x3.75mm_PROVISIONAL"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "ams OSRAM OSLON Black, for example SFH 4715B: 3.75 mm square, 2.29 mm high, pad 1 cathode, 2 anode, 3 heat sink. PROVISIONAL LAND PATTERN: check it against the datasheet before an order. 3D model: a box, a stand-in")
+	(tags "LED infrared OSLON Black SFH 4715B")
+	(property "Reference" "REF**"
+		(at 0 -2.9 0)
+		(layer "F.SilkS")
+		(uuid "deea407d-42a5-5242-bc75-12cf54400b0e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "OSLON_Black_3.75x3.75mm_PROVISIONAL"
+		(at 0 2.9 0)
+		(layer "F.Fab")
+		(uuid "87db4f9b-e00b-5a57-8ff5-fcd756e3d467")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://look.ams-osram.com/asset/f713c97d-5305-4991-9b77-d3424ad3044a/SFH-4715B.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b17fb831-f304-58b0-bf8b-7557504faf45")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fee075e5-c550-58ba-acca-c9b5774622f5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "2" smd roundrect
+		(at -1.45 0)
+		(size 0.6 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "882c68ba-e686-54d7-a5c6-d23ddcd4bd3e")
+	)
+	(pad "3" smd roundrect
+		(at 0 0)
+		(size 1.5 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "49203793-95b8-5163-9049-0c69385b3fc3")
+	)
+	(pad "1" smd roundrect
+		(at 1.45 0)
+		(size 0.6 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "e9a65870-955f-5e10-abf4-35ec39b1742f")
+	)
+	(fp_line
+		(start -1.875 -1.875)
+		(end 1.875 -1.875)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "82cce461-1a9a-53ce-ac8a-280efb405c34")
+	)
+	(fp_line
+		(start 1.875 -1.875)
+		(end 1.875 1.875)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d430e7d0-1cfb-55b0-911d-9df5851f0685")
+	)
+	(fp_line
+		(start 1.875 1.875)
+		(end -1.875 1.875)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "070af297-92e9-5e5a-abe9-16a60d95b436")
+	)
+	(fp_line
+		(start -1.875 1.875)
+		(end -1.875 -1.875)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3caa64a7-24bf-56a9-bd61-59a1eb31c364")
+	)
+	(fp_line
+		(start -1.875 -0.875)
+		(end -0.875 -1.875)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0fe1d243-e348-5d6b-99e8-416666358778")
+	)
+	(fp_line
+		(start -1.975 -1.975)
+		(end 1.975 -1.975)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e8a8ceed-cb29-5915-9011-5c4ed6c4ed57")
+	)
+	(fp_line
+		(start 1.975 -1.975)
+		(end 1.975 1.975)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1fa2f3d0-1e68-5922-8df2-99a94284d0b5")
+	)
+	(fp_line
+		(start 1.975 1.975)
+		(end -1.975 1.975)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "49be265a-2140-540f-b8a6-54791cfe6e99")
+	)
+	(fp_line
+		(start -1.975 1.975)
+		(end -1.975 -1.975)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "db6f8d18-b23b-5f40-801a-dcf82fe0f111")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3d_models/OSLON_Black_standin.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

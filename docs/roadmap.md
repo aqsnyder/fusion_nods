@@ -14,28 +14,27 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 
 ## Phase 0: front end
 
-- [x] Architecture and component study, revision C; revision D adds the SiOnyx comparison (4.4).
+- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout.
 - [x] Repository laid out: requirements, decisions, open questions, subsystem pages.
 - [ ] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). **Done when** the answers are in [Thermal](thermal.md) and section 3.2 of the study.
 - [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
 - [ ] SiOnyx NDA read and, if acceptable, the interface document read (Q-25, Q-26). **Done when** Aaron has
   decided whether to buy one XRB-1350S for the prototype (D-21).
 - [ ] kicad-fab-package can produce a release for the fab chosen for board C (Q-10).
-- [ ] Datasheets for the ECX335S, IMX585, Boson and Ti180 read against Q-6, Q-7, Q-8 and Q-11.
 
 ### 0B: layout before buying (D-26)
 
 Aaron, 2026-12-22: take the boards and the mechanics further before any parts are bought.
 
-- [x] Space layout of the head unit and battery pack in Onshape, with masses, clearances and board outlines. Layout v0.1, 2026-12-22 ([Mechanical](mechanical.md)).
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
-- [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the bridge's rear face in the model are real dimensions.
-- [ ] First eyepiece ray trace (Q-21). [Traced 2026-12-22](display-optics.md#eyepiece-ray-trace-results-2026-12-22); it goes into the layout once Q-33 is chosen. **Done when** the eyepiece's length, diameter and mass in the layout come from a prescription.
-- [ ] Board D schematic and placement in its 27 x 27 mm outline. **Done when** ERC is clean, the placement fits the height limits and Q-31 has a way count.
-- [ ] Board A pin plan and package choice (Q-30, Q-8), then a trial placement in 64 x 42 mm.
-- [x] Eye pod, bridge, thermal core housing and battery pack modelled as real parts, in an assembly that moves. Model v0.2, 2026-12-22 ([Mechanical](mechanical.md)).
-- [ ] Each board's STEP put into the model in place of its block. **Done when** the clash check passes with all of them.
-- [ ] Pod cable chosen (Q-31), then the pod and bridge openings sealed (MEC-5).
+- [x] Eyepieces ray traced and the layout chosen: the wide goggle (D-29), 2026-12-22 ([Display and optics](display-optics.md)).
+- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps and seals checked and a source for each part. Model v0.4, 2026-12-22 ([Mechanical](mechanical.md)).
+- [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the housing's rear face in the model are real dimensions.
+- [ ] Boards A, B, D, E and F drawn and laid out in their outlines from the model. **Done when** ERC and DRC are clean and each board's README says what is open before an order.
+- [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-70 and Q-71.
+- [ ] Each board's STEP put into the model in place of its blocks. **Done when** the clash check passes with all of them.
+- [ ] Drawings with threads, fits and tolerances for every machined part. **Done when** a shop can quote from them without a question.
+- [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
 
 ## Phase 1: monocular bench prototype
 
@@ -46,8 +45,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 - [ ] Ti180 J484 development kit (75 week factory lead time; stock is the risk).
 - [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
-- [ ] IMX585 mono MIPI module and a 12 mm f/1.4 lens.
-- [ ] ECX335S panels (three, because sequencing errors kill them), a vendor HDMI driver board, an 18 mm long-eye-relief eyepiece.
+- [ ] IMX585 mono MIPI module and a 6 mm f/1.0 M16 lens (Q-34).
+- [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - **Done when** each has a row in [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) with the price paid.
 
 ### 1B: board C, thermal adapter
@@ -62,20 +61,22 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 - [ ] `gateware/` Efinity project for the kit, with simulation running in CI.
 - [ ] IMX585 CSI-2 receive, crop, 2x2 bin, black level. **Done when** frames are captured and checked.
-- [ ] ECX335S LVDS transmit, first from a test pattern, then genlocked to the sensor (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
+- [ ] Screen over MIPI DSI (Q-35), first from a test pattern, then genlocked to the sensor (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
+- [ ] Lens map: scale and correct the camera picture for the eyepiece, per colour, from at most 33 camera rows.
 - [ ] Boson parallel capture, frame buffer in LPDDR4, AGC on 16-bit data, upscale and warp.
 - [ ] Fusion modes (SYS-3) and symbology.
 - [ ] Trial place and route of the two-eye design (Q-15).
 
 ### 1D: firmware
 
-- [ ] `firmware/` project on the chosen MCU (Q-9): Boson UART protocol, sensor I2C, OLED SPI initialisation and rail sequencing.
+- [ ] `firmware/` project on the chosen MCU (Q-9): Boson UART protocol, sensor I2C, screen start-up commands and supply sequencing.
 - [ ] Buttons, mode switching, boresight trim (REG-2), calibration storage.
 
 ### 1E: bench rig, optics and measurement
 
-- [ ] Latency rig: LED and hot resistor in front of the lenses, photodiode on the eyepiece, scope on both (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
-- [ ] Printed bench mount holding lens, sensor, display and eyepiece on one axis, with the Boson beside it.
+- [ ] Latency rig: LED and hot resistor in front of the lenses, photodiode at the screen's lens, scope on both (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
+- [ ] Printed bench mount: one camera with the Boson 31 mm beside it, and the screen module behind and below them as in the goggle.
+- [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
 - [ ] Calibration target visible in both bands, and the calibration procedure (REG-1).
 - [ ] Night tests at known illuminance (Q-12, Q-13).
 - [ ] Power and temperature measurements (Q-18).
@@ -83,7 +84,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ## Phase 2: order the long-lead and expensive parts
 
 - [ ] Boson+ 640 with the 50 degree lens, once board C is proven on the Boson 320.
-- [ ] Second IMX585 module and lens (f/1.4 or f/0.95 per Q-12).
+- [ ] Second IMX585 module and lens (Q-12, Q-34), second screen.
 - [ ] Loose Ti180 J484 devices (order earlier if stock looks thin).
 
 ## Phase 3: custom electronics
@@ -96,8 +97,9 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ## Phase 4: optics and housing
 
-- [ ] Custom eyepiece pair (Q-21).
-- [ ] Binocular bridge with interpupillary adjustment in Onshape (MEC-2), helmet interface (Q-20).
+- [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
+- [ ] A printed set of the housing parts to check the fit on the helmet, then the machined set.
+- [ ] Splash test of the closed housings (MEC-5).
 - [ ] Calibration and alignment procedure for the binocular unit.
 - **Exit:** a wearable binocular unit.
 
@@ -109,13 +111,14 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ## Risks, in order
 
-From section 14 of the study.
+From section 14 of the study, brought up to the wide layout.
 
 | # | Risk | What is done about it |
 |---|---|---|
 | 1 | The Boson+ is a single $5,580 part with no spare, and distributor stock is thin | Board C and the gateware are proven on a Boson 320 first (THM-4) |
-| 2 | No off-the-shelf eyepiece meets focal length, eye relief and mass together | Bench eyepiece first; custom design is its own task (Q-21) |
-| 3 | Ti180 factory lead time is 75 weeks | Buy the kit now and loose devices early |
-| 4 | Low-light performance below starlight will not match a tube | Illuminator and thermal cover it; expectations set in [Low light](low-light.md) |
-| 5 | Binocular alignment and IPD mechanics | Electronic per-eye trim (DSP-6); rigid per-eye pods |
-| 6 | ECX335S documentation is informal and sequencing errors kill panels | Buy three; sequence in hardware (PWR-3) |
+| 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
+| 3 | The 6 mm f/1.0 board lens may be soft wide open, or focus infrared elsewhere | One sample on a bought module before anything depends on it (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
+| 4 | Ti180 factory lead time is 75 weeks | Buy the kit now and loose devices early |
+| 5 | Low-light performance below starlight will not match a tube | Illuminator and thermal cover it; expectations set in [Low light](low-light.md) |
+| 6 | The screen's documentation is confidential and informal, and sequencing errors kill screens | Buy a spare; sequence in hardware (PWR-3) |
+| 7 | Alignment between the eyes | Electronic per-eye trim (DSP-6); each pod slides on two ground pins |
