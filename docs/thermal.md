@@ -27,7 +27,7 @@ That leaves 41 columns each side for registration and parallax shifts.
 |---|---|---|
 | Video | 16-bit parallel CMOS, 1.8 V, raw pre-AGC | FPGA, through board C |
 | Control | UART, FLIR command protocol | MCU |
-| Sync | External frame sync in, so the core is slaved to the display | From the FPGA. Usable or not per Q-4; routed either way |
+| Sync | External frame sync in, so the core is slaved to the display | From the FPGA. Listed in the Boson+ datasheet (Q-4); routed either way |
 | Power | Clean 3.3 V | Board C regulator |
 | Connector | 80-pin Hirose DF40 on the core | Mate: DF40HC(4.0)-80DS-0.4V(51), 4.0 mm stack (Q-11, answered) |
 
@@ -38,9 +38,9 @@ The connector, pin numbers, supply limits (3.14 to 3.46 V, 60 mV peak to peak of
 less) and the 1.98 V absolute maximum on the I/O pins were checked on 2026-12-15 against the public Boson
 datasheet, 102-2013-40 revision 340. That datasheet is for the Boson, not the Boson+.
 
-{: .guess }
-That the bare Boson+ gives 16-bit CMOS on the same pins, and that it accepts external sync as a slave, is still
-with the distributor (Q-3, Q-4).
+The [Boson+ datasheet, revision 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)
+(read 2026-12-22) lists the same 16-bit CMOS bus, `EXT_SYNC` on the same pin 72 and a slave mode (Q-3, Q-4). The
+pulse timing limits and the delay in slave mode are still open.
 
 ## Board C
 

@@ -7,15 +7,17 @@ nav_order: 2
 
 Revision D, 2026-12-15. Status: configuration chosen, nothing built or measured yet. Revision D adds SiOnyx's
 answers to the quote request and a head-to-head comparison of the XRB-1350S core with the IMX585 (4.4); it
-does not change the chosen configuration.
+does not change the chosen configuration. Corrected 2026-12-22: lens masses in 4.4 replaced with catalogue figures,
+and the starlight SNR range widened.
 
 **Decision (Aaron, 2026-12-14): build the most capable system. The final unit is binocular with a new Teledyne
 FLIR Boson+ 640. A monocular prototype with cheaper hardware comes first where it teaches something.** The
 original $3-6k parts target no longer applies. Revision A's imported-core analysis is kept as the fallback.
 
 How to read the numbers: **[V]** means checked against a vendor or distributor page on 2026-12-13/14 (links in
-section 16). **[Q]** means stated by the vendor in reply to a quote request, with the date. **[E]** means an engineering estimate or a figure from memory of a datasheet that must be confirmed
-against the current datasheet before it is designed in. Anything unmarked is arithmetic from the marked inputs.
+section 16). **[Q]** means stated by the vendor in reply to a quote request, with the date. **[E]** means an
+engineering estimate or a figure from memory of a datasheet that must be confirmed against the current datasheet
+before it is designed in. Anything unmarked is arithmetic from the marked inputs.
 
 ## 1. Summary
 
@@ -119,7 +121,8 @@ Order points to settle:
 - Interface: the standard core gives 16-bit parallel CMOS at 1.8 V on the 80-pin Hirose connector [E]. That is
   what the FPGA wants. Do not buy a USB-only or MIPI-carrier bundle unless the bare connector stays accessible.
 - Take raw 16-bit (pre-AGC) output and do AGC in the FPGA, so thermal contrast is tuned for fusion.
-- Confirm external sync slave mode on the Boson+ in the current datasheet [E]; the 7-8 ms figure depends on it.
+- External sync slave mode is listed for the Boson+ in datasheet rev 114 ("frame timing slaved to an external
+  pulse train") [V, 2026-12-22]. The 7-8 ms figure depends on it; the delay in slave mode still has to be measured.
 - The core is $5,580 of irreplaceable hardware. FLIR states the Boson+ shares its mechanical, electrical and
   video interface with every Boson [V], so the adapter board and gateware are developed on a used Boson 320
   ($340-380, 60 Hz, eBay [V]) and the Boson+ is bought and fitted only once rails, levels and sync are proven.
@@ -216,7 +219,7 @@ MIPI output on a standard connector, UART and I2C headers, 5 V input).
 | Dynamic range | Clear HDR in a single frame [V, Framos] | 72 dB native, 80-90 dB in HDR modes [V] |
 | Angular resolution on the display | 36 px/deg, 1.67 arcmin | 30.6 px/deg, 1.96 arcmin |
 | Latency, end of exposure to line out | under 0.1 ms [E] | 90 us [Q] |
-| External sync | Slave mode exists [E, Q-7] | Yes [Q], details under NDA |
+| External sync | Slave mode exists [V, public Linux driver, Q-7] | Yes [Q], details under NDA |
 | Power | about 0.5 W module [E] | 1.1 W typical [V] |
 | Mass, sensor board | 8-12 g module | under 7 g [V] |
 | Price | $100-280 module [V] | $1,500 [Q] |
@@ -248,13 +251,15 @@ Put together for clear starlight (1 mlux), 60 Hz, 16.7 ms exposure, both at f/1.
 collects about 3 e- per binned pixel (section 4.2), SNR about 3 / sqrt(3 + 2^2) = 1.1. The XQE collects
 3 x 2.7 x (1.3 to 2) = 10-16 e- per pixel, SNR about 3.0-3.9. About 1.2x of that ratio is bought with the
 XQE's coarser pixels; at equal angular resolution (IMX585 signal summed over 1.5 binned pixels, SNR about 1.4)
-the ratio is about 2.2-2.8x. Either way it is the difference between noise with shapes in it and a usable
+the ratio is about 2.2-2.8x. That uses the pessimistic 2 e- for the IMX585; at 1.5 e- it is about 1.9-2.4x, so
+the honest range is 1.9-2.8x. Either way it is the difference between noise with shapes in it and a usable
 grainy image, before temporal noise reduction, which helps both equally. At quarter
 moon (10 mlux) both are shot-noise limited and the XQE's advantage shrinks to the square root of its signal
 ratio, about 1.9-2.3x in SNR. Against an IMX585 behind an f/0.95 lens, the XQE at f/1.4 is ahead only by the
 spectral factor and the read noise: roughly even to 1.6x [E].
 
-SiOnyx rates the core at 0.5 mlux at 90 fps with f/1.2 [V]; there is no equivalent figure for the IMX585.
+SiOnyx rates the sensor at 0.5 mlux at 90 fps with f/1.2, and the development kit at 0.5 mlux at 30 fps with
+f/1.28 [V]; the two sheets do not agree, and neither says what image quality that means. There is no equivalent figure for the IMX585.
 
 The XQE also favours a 940 nm illuminator (D-17 chose 850 nm partly because the IMX585 has about half its
 response at 940 nm). 940 nm LEDs show almost no visible glow, which matters on a head-mounted device.
@@ -269,14 +274,16 @@ open register map.
 |---|---|---|---|
 | Entrance pupil | 8.6 mm | 12.6 mm | 11.4 mm |
 | Light per display pixel, relative, before QE | 1.0 | 2.2 | 1.8 |
-| Lens mass, each | 60-110 g [E] | 200-300 g [E] | 80-150 g [E] |
-| Barrel diameter | about 30-34 mm [E] | 45-55 mm [E] | 33-42 mm [E] |
+| Lens mass, each | 75 g [V, Kowa LM12JCM] | 200-300 g [E] | 140-150 g [V, Kowa LM16HC] |
+| Barrel diameter | 34 mm [V] | 45-55 mm [E] | 43 mm without the locking screws [V] |
 | Pod length change | | +10-20 mm | +5-8 mm (longer focal length, 17.5 mm C-mount flange) |
 
-For a matched pair the XQE adds about 40-80 g of lens over the f/1.4 IMX585 plan and saves about 200-300 g
-against the f/0.95 plan, which is the IMX585's only route to comparable light. Wider barrels make the thermal
-lens even less likely to fit between the eyes at 64 mm IPD (8.1, Q-19): plan the thermal axis above the
-low-light axes either way.
+For a matched pair the XQE adds about 130-150 g of lens over the f/1.4 IMX585 plan (290 g against 150 g) and
+saves about 110-310 g against the f/0.95 plan, which is the IMX585's only route to comparable light. The first
+issue of this section said 40-80 g, from estimates. With the catalogue figures the head unit goes from about
+570-700 g to about 700-840 g, over the 700 g target in MEC-1, unless a lighter 16 mm 1" lens is found. The
+43 mm barrels leave 21 mm between the lenses at 64 mm IPD and 15 mm at 58 mm, so the thermal lens cannot sit
+between them (8.1, Q-19): with the XQE the thermal axis goes above the low-light axes.
 
 #### Display fit (1440x1080 ECX335S path)
 
@@ -379,7 +386,7 @@ test.** Do not switch the binocular plan yet and do not drop the SiOnyx core.
 
 Reasons:
 
-1. On paper the XQE is the better night sensor by about 2.2-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4 glass (above),
+1. On paper the XQE is the better night sensor by about 1.9-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4 glass (above),
    and D-1 asks for the most capable system. The size of that margin rests on the spectral factor, which is a
    guess against a modern sensor, and on read noise at 60 Hz, which SiOnyx states only as a maximum.
 2. The price of finding out is modest: one $1,500 core with a free development kit, a $300-500 lens, and an
@@ -771,6 +778,9 @@ cores adds about $2.4-3.5k against the IMX585 plan.
 - SiOnyx sales, reply to Aaron's quote request, 2026-12-15: prices, grades, development kit, ECCN, latency, raw output, sync, NDA. The figures marked [Q]; the correspondence itself is not kept here.
 - IMX585 read noise, full well, QE (QHY585): https://www.qhyccd.com/qhy585-imx585/
 - IMX585-AAMJ1 flyer (readout modes, Clear HDR): https://www.framos.com/wp-content/uploads/IMX585-AAMJ1_Flyer.pdf
+- Checked 2026-12-22: Kowa LM16HC mass and size, https://www.baumer.com/us/en/product-overview/industrial-cameras-image-processing/image-processing-accessories/lenses/obj-kowa-lm16hc-16mm-f1-4/p/24265 and https://avsupply.com/ITM/1078/lm16hc.html/ ; Kowa LM12JCM mass and size, https://pyramidimaging.com/specs/Kowa/LM12JCM.pdf
+- Checked 2026-12-22: Teledyne FLIR Boson+ datasheet rev 114: https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf
+- Checked 2026-12-22: public Linux driver for the IMX585, mono variant and sync modes: https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com
 - Kowa LM16HC 16 mm f/1.4 1" (price): https://www.baslerweb.com/en/shop/kowa-lens-lm16hc-f1-4-f16mm-1/
 - ECX335S on Tindie: https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/
 - ECX335SN-6 on DisplayModule: https://www.displaymodule.com/products/0-7-inch-micro-oled-high-brightness-display-1920x1080-3000nits-with-lvds
