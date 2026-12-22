@@ -98,7 +98,6 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths**: *56 to 67 ohm* where Efinix asks for 40, *95 ohm* pairs where it asks for
   80. Its lengths are inside the limits. Simulate it before an order (Q-58).
-- Compare U2's footprint with the package drawing in ISSI's data sheet of the B version, and check the way round of every cable.
 
 ## Bring-up order
 
@@ -139,11 +138,12 @@ footprints were drawn by script instead, and are to be replaced by, or compared 
 |---|---|---|
 | U6-U12, U13, U14-U16 and U18, U17, U22, U5 | TI's and ST's data sheets, or KiCad's own library | Exists: TPSM82903SISR, TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, LMK1C1102PWR, LSM6DSV16XTR |
 | U1 | KiCad's own 484-ball footprint (18 x 18 mm, 0.8 mm), pads changed for vias; ball names from Efinix's pin table | None found |
-| U2 | KiCad's 200-ball footprint (10 x 14.5 mm, 0.8 x 0.65 mm), pads changed for vias; ball names from the JEDEC 200-ball map | None found |
+| U2 | KiCad's 200-ball footprint (10 x 14.5 mm, 0.8 x 0.65 mm), pads changed for vias; ball names from the JEDEC 200-ball map. Both agree with ISSI's data sheet | None found |
 | J4, J5 | I-PEX's [drawing 20682, sheet 5](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_RECEPTACLE_20682.pdf), every pad | None found |
 | J1 | KiCad's 5-way Pico-EZmate, one pitch wider | None found |
 
-What each footprint was compared with is in [`CHECKED.md`](../lib/CHECKED.md). One is open: the memory's (U2).
+What each footprint was compared with is in [`CHECKED.md`](../lib/CHECKED.md). None is open. Pin 1, entry side and contact
+side of every cable connector were compared with the makers' drawings too, and every net lands on the right pin at the other board.
 
 U1, U2, U4, U20, X1, the converters, U13, J1, J4 and J5 have plain boxes of the right size as 3D models, because their makers' models may not
 be passed on or don't exist.

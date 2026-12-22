@@ -14,7 +14,7 @@ only. So this public repository keeps the comparison, not the files:
 
 | Footprint | Part, board | Checked against | Result |
 |---|---|---|---|
-| `BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad` | IS43LQ32256B-053BLI: main-board U2 | KiCad's `BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm`, drawn from ISSI's data sheet of the A version; ball names from the JEDEC map | open: compare with the package drawing in ISSI's data sheet of the B version (issi.com, 43-46LQ32256B-BL) before an order |
+| `BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad` | IS43LQ32256B-053BLI: main-board U2 | ISSI's [data sheet, revision 0D](https://www.lcsc.com/datasheet/C19673758.pdf): package outline (page 293) and ball map (page 2) | the same places, pitch, body and height; mask opening 0.27 mm for 0.35 mm balls; all 200 ball names as in the map, 2026-12-22 |
 | `Flex_Tail_FH26-39_P0.3mm` | end of a flex for Hirose FH26W-39S-0.3SHW(60): thermal-flex J2, camera-flex J1 and J2 | Hirose's drawing EDC3-323714-05, sheet 2 | drawn from it, 2026-12-22 |
 | `Hirose_DF40C-80DS-0.4V_Boson` | DF40C-80DS-0.4V(51): thermal-flex J1 | Hirose's drawing EDC3-311352-00; SnapMagic's file | the land is the drawing's. The file's pads run 0.44 mm further inward, over the strip that Hirose wants free of other copper; ours do not. Pad numbers are FLIR's (figure 5 of the Boson data sheet), not Hirose's, 2026-12-22 |
 | `Hirose_DF40HC(4.0)-80DS-0.4V_Boson` | DF40HC(4.0)-80DS-0.4V(51): thermal-adapter J1 | Hirose's drawing of the part | the land is the drawing's. Pad numbers as above, 2026-12-22 |
