@@ -5,7 +5,7 @@ Edit the scripts, not the KiCad files: the next run overwrites them. The method 
 
 | Script | Writes |
 |---|---|
-| `mklib.py` | The two Molex Pico-EZmate footprints and stand-in models in `hw/lib` |
+| `mklib.py` | The 6-way Molex Pico-EZmate footprint with a stand-in model, and the M1.6 hole with pads, in `hw/lib` |
 | `gen_sch.py` | Both sheets, the root sheet's symbols and `frontpages.json` |
 | `layout.py build WORK` | `ui-board.kicad_pcb`: outline, placement, supply copper, ground vias; and `WORK/route.in` |
 | `route.cpp` | A small maze router for the logic nets: reads `route.in`, writes `route.out` |
@@ -15,9 +15,13 @@ Edit the scripts, not the KiCad files: the next run overwrites them. The method 
 python3 hw/ui-board/gen/gen_sch.py
 python3 hw/tools/frontpages.py hw/ui-board
 python3 hw/ui-board/gen/layout.py build /tmp/work
+g++ -O2 -o /tmp/work/route hw/ui-board/gen/route.cpp
+/tmp/work/route < /tmp/work/route.in > /tmp/work/route.out        # under a minute; ends with "0 open, 0 clashes"
+python3 hw/ui-board/gen/layout.py finish /tmp/work
+python3 hw/tools/frontpages.py hw/ui-board                        # the cover's board views
+kicad-physics all hw/ui-board/ui-board.kicad_pcb                  # from the kicad-loop-inductance repository
 ```
 
-**State on 2026-12-22: the committed board stops after `build`.** In the 52 x 7.8 mm outline neither Freerouting
-1.9.0 (30 connections left open after 10 passes) nor `route.cpp` (5 of 20 nets blocked, the rest still in conflict) closes the routing. The tight
-places are the way out of J1, between the battery copper and the keep-outs under SW2, and the band beside the
-converters. More depth, or J1 moved from under SW2, would open it. Routing resumes once the outline is final.
+The supply and LED copper is drawn by `layout.py`; the router only does the 19 logic nets. If a change leaves it with
+clashes, try other settings first, for example `route 2.5 1.15 25`. It may use L2, the battery plane, at three times
+the price, and never L3, the ground plane.

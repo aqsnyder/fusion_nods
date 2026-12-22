@@ -13,7 +13,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | C. Thermal adapter (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
 | D. Display (ECX335S, 10 V boost, sequencing) | `hw/display-board/` | 2 | Not started |
 | E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Not started |
-| F. UI (buttons, illuminator driver) | `hw/ui-board/` | 1 | Schematic drawn, trial placement, not routed. [Notes](ui-board/README.md) |
+| F. UI (buttons, illuminator driver) | `hw/ui-board/` | 1 | Revision 0.1 drawn and routed, in review. [Notes](ui-board/README.md) |
 
 Contents, stack-ups and what joins the boards: [docs/boards.md](../docs/boards.md). The folder name becomes the
 KiCad project name and the prefix of every fab output, so keep to the names above.

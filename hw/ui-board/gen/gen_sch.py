@@ -201,15 +201,15 @@ def interface_sheet(page):
     g.res('R2', '10k')
     g.cap('C4', '100n')
     for i in (1, 2, 3):
-        g.add('SW%d' % i, 'Switch:SW_Push', ('LEFT', 'CENTRE', 'RIGHT')[i - 1], 'Button_Switch_SMD:SW_SPST_SKQG_WithStem',
+        g.add('SW%d' % i, 'Switch:SW_Push', ('FRONT', 'REAR', 'LOWER')[i - 1], 'Button_Switch_SMD:SW_SPST_SKQG_WithStem',
               'SKQGAFE010', 'Alps Alpine',
               fields={'Description': 'Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 0.98 N, 500 000 cycles',
                       'Datasheet': 'https://tech.alpsalpine.com/e/products/detail/SKQGAFE010/'})
         g.res('R%d' % (2 * i + 1), '10k')
         g.res('R%d' % (2 * i + 2), '1k')
         g.cap('C%d' % (i + 4), '100n')
-    for i in (1, 2):
-        g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M2', 'MountingHole:MountingHole_2.2mm_M2_Pad_TopBottom', in_bom=False)
+    for i in (1, 2, 3, 4):
+        g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad', in_bom=False)
     for i in (1, 2, 3):
         g.add('FID%d' % i, 'Mechanical:Fiducial', 'Fiducial', 'Fiducial:Fiducial_0.75mm_Mask1.5mm', in_bom=False)
 
@@ -246,7 +246,7 @@ def interface_sheet(page):
     g.shunt('C3', 40, y6)
     g.flag((36, y6))
     g.testpoint('3V3', (33, y6))
-    g.note('Four contacts each for supply and ground: 2 A at 0.5 A\nper contact, against 1.3 A with both LEDs on.\n'
+    g.note('Four contacts each for supply and ground: 2 A at 0.5 A\nper contact, against 1.1 A with both LEDs on.\n'
            '+3V3 is board A\'s always-on logic rail (10 mA).', 26, 46.5)
 
     # ---- supply
@@ -294,21 +294,25 @@ def interface_sheet(page):
         g.w(e, (x + 17, N))
         g.gl('BTN%d' % i, (x + 17, N), 'right', 'output')
         g.shunt('C%d' % (i + 4), x + 14, N)
-    g.note('SW1 is the wearer\'s left, SW3 the right, seen from above with the front of the goggle up.', 58, 71)
+    g.note('Seen from the wearer\'s left: SW1 is the front button, SW2 the rear one, SW3 the one below them.', 58, 71)
 
     # ---- mechanical
     g.block(8, 78, 80, 98, 'MOUNTING AND FIDUCIALS',
-            'M2 screws into the bridge lid. The pads tie ground to the metal and carry the drivers\' heat into it')
-    for i in (1, 2):
-        h = g.put('H%d' % i, 6 + 10 * i, 88, fields='above')
+            'M1.6 screws into the housing. The pads tie ground to the metal and carry the drivers\' heat into it')
+    for i in (1, 2, 3, 4):
+        h = g.put('H%d' % i, 4 + 8 * i, 88, fields='above')
         g.gnd(g.pin(h, '1'))
     for i in (1, 2, 3):
-        g.put('FID%d' % i, 36 + 10 * i, 88, fields='above')
+        g.put('FID%d' % i, 40 + 10 * i, 88, fields='above')
     return g
 
 
 # ================================================================ sheet 2: the two LED drivers
-def channel(g, y0, pre, title, n, jref):
+# the LED plug: each cathode, at 0.1 V, sits beside the low-voltage pins
+J2 = ('FLOOD_LED_A', 'FLOOD_LED_K', 'GND', 'LED_TEMP', 'SPOT_LED_K', 'SPOT_LED_A')
+
+
+def channel(g, y0, pre, title, n):
     """One illuminator channel. n: 0 for flood, 1 for spot. Nets are named after `pre`."""
     r = lambda k: 'R%d' % (k + 20 + 10 * n)                                          # noqa: E731
     c = lambda k: 'C%d' % (k + 20 + 10 * n)                                          # noqa: E731
@@ -336,16 +340,6 @@ def channel(g, y0, pre, title, n, jref):
     g.cap(c(4), '100n 50V')
     g.cap(c(5), '100n 50V')
     g.cap(c(6), '10u 25V')
-    if n == 0:
-        g.add(jref, 'Connector_Generic_MountingPin:Conn_01x04_MountingPin', 'FLOOD LED + NTC',
-              'fn_connectors:Molex_Pico-EZmate_78171-0004', '0781710004', 'Molex',
-              fields={'Description': 'Pico-EZmate 1.2 mm, 4 circuits, 1.5 A per contact, 1.55 mm mated height. '
-                                     'Mates housing 78172'})
-    else:
-        g.add(jref, 'Connector_Generic_MountingPin:Conn_01x02_MountingPin', 'SPOT LED',
-              'fn_connectors:Molex_Pico-EZmate_78171-0002', '0781710002', 'Molex',
-              fields={'Description': 'Pico-EZmate 1.2 mm, 2 circuits, 1.5 A per contact, 1.55 mm mated height. '
-                                     'Mates housing 78172'})
     lo, up = pre.lower(), pre
     # ---- gate: ARM and STROBE
     Y = y0 + 12
@@ -405,46 +399,53 @@ def channel(g, y0, pre, title, n, jref):
     g.w(e, (e[0], swn[1]))
     e = g.horiz('L%d' % (1 + n), 86, swn[1], fields='above')
     ROW = swn[1]
-    jy = ROW + (1 if n == 0 else 0)
-    j = g.put(jref, 118, jy, fields='above')
-    p1, p2 = g.pin(j, '1'), g.pin(j, '2')
-    g.w(e, p1)
-    g.lab(up + '_LED_A', (96, ROW))
+    g.w(e, (108, ROW))
+    g.lab(up + '_LED_A', (108, ROW))
     g.shunt(c(6), 91, ROW)
     K = y0 + 26
-    g.w(fb, (78.5, fb[1]), (78.5, K), (104, K), (104, p2[1]), p2)
-    g.lab(up + '_LED_K', (84, K))
+    g.w(fb, (78.5, fb[1]), (78.5, K), (108, K))
+    g.lab(up + '_LED_K', (108, K))
     g.shunt(r(5), 96, K)
-    g.gnd(g.pin(j, 'MP'))
-    if n == 0:
-        t, gn = g.pin(j, '3'), g.pin(j, '4')
-        g.w((114, t[1]), t)
-        g.gl('LED_TEMP', (114, t[1]), 'left', 'input')
-        g.w(gn, (gn[0], gn[1] + 1))
-        g.gnd((gn[0], gn[1] + 1))
 
 
 def illuminator_sheet(page):
     g = Page('Illuminator drivers', 'illuminator.kicad_sch', page, (
         'Two 850 nm LED channels, constant current,', 'strobed from the sensor exposure.'))
-    channel(g, TOP, 'FLOOD', 'FLOOD CHANNEL', 0, 'J2')
-    channel(g, TOP + 38, 'SPOT', 'SPOT CHANNEL', 1, 'J3')
+    channel(g, TOP, 'FLOOD', 'FLOOD CHANNEL', 0)
+    channel(g, TOP + 38, 'SPOT', 'SPOT CHANNEL', 1)
     g.callout('CURRENT LIMIT IN HARDWARE\n'
               'The driver holds 99 mV (102 mV at most) across the sense resistor, so 0.11 ohm gives 0.90 A and never '
-              'more than 0.94 A, whatever the FPGA or the firmware does. The LED is rated 1.0 A continuous. '
-              'One LED, or two in series: a pair of 2.9 V LEDs keeps 0.90 A down to about 6.2 V at the battery and dims '
-              'below that (estimate). 0.22 ohm gives 0.45 A. '
+              'more than 0.94 A, whatever the FPGA or the firmware does. The LED (SFH 4715B) is rated 1.0 A. '
+              'The flood has two in series: 3.7 V at most, well under the 6.0 V of an empty pack. '
               'A shorted LED or resistor trips the driver\'s own limit and it retries every 60 ms.', 127, TOP, 32, 'info')
     g.callout('LEVEL AND STROBE\n'
               'LEVEL is a 3.3 V PWM of 50 kHz or more. 12 k and 10 k scale it to 0 to 1.5 V and 100 nF smooths it. '
               'The driver reads 0.65 V to 1.2 V at DIM as 5 % to 100 % current: duty 43 % to 80 %. Above 80 % is full '
               'current, below 43 % is off.\n'
               'The switch puts DIM on that voltage while the strobe is high and on ground otherwise, so the level does '
-              'not droop between strobes. Strobe and arm take 1.8 V or 3.3 V logic.', 127, TOP + 26, 32, 'info')
+              'not droop between strobes. Strobe and arm take 1.8 V or 3.3 V logic.', 127, TOP + 13, 32, 'info')
     g.callout('CAUTION: DO NOT PLUG AN LED IN LIVE\n'
               'With no LED connected and the channel on, the output sits at the battery voltage. Plugging an LED into '
               'that dumps the output capacitor through it. Connect the LEDs first, then the battery.',
-              127, TOP + 59, 32, 'caution')
+              127, TOP + 28, 32, 'caution')
+    g.block(127, TOP + 40, 159, TOP + 66, 'LED CABLE', 'One plug for both lights and the thermistor')
+    g.add('J2', 'Connector_Generic_MountingPin:Conn_01x06_MountingPin', 'LEDS',
+          'fn_connectors:Molex_Pico-EZmate_78171-0006', '0781715006', 'Molex',
+          fields={'Description': 'Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.55 mm mated height. '
+                                 'Mates housing 78172'})
+    j = g.put('J2', 150, TOP + 52, fields='above')
+    for k, net in enumerate(J2):
+        p = g.pin(j, str(k + 1))
+        if net == 'GND':
+            g.w((p[0] - 3, p[1]), p)
+            g.sh.power('GND', pt((p[0] - 3, p[1])), 'left')
+        elif net == 'LED_TEMP':
+            g.w((p[0] - 3, p[1]), p)
+            g.gl(net, (p[0] - 3, p[1]), 'left', 'input')
+        else:
+            g.w((p[0] - 11, p[1]), p)
+            g.lab(net, (p[0] - 11, p[1]))
+    g.gnd(g.pin(j, 'MP'))
     return g
 
 
@@ -476,23 +477,23 @@ def add_root_sheets(pages):
         f.write(F.sheet_text(tree))
 
 
-COMMENT = 'Rev 0.1 draft: drawn and placed by script, signals not routed, not ordered. LED choice and outline may still change.'
+COMMENT = 'Rev 0.1 draft: drawn, placed and routed by script, not ordered.'
 OVERVIEW = [
-    'Board F of the fusion goggle. It hangs under the front of the bridge lid and carries the three buttons and the '
+    'Board F of the fusion goggle. It stands on the left side of the housing and carries the three buttons and the '
     'drivers of the infrared illuminator.',
-    '- Buttons: three tactile switches under the lid\'s silicone caps, active low, filtered.',
+    '- Buttons: three tactile switches under silicone caps, active low, filtered.',
     '- Illuminator: two independent 850 nm channels (flood and spot), 0.90 A constant current each, limited in '
     'hardware, strobed by the FPGA and armed by the microcontroller. Brightness by a filtered PWM per channel.',
     '- One 20 way flat cable to board A: 2S battery, 3.3 V, strobes, levels, arm, buttons, LED temperature.',
     '- Requirements and open questions: LL-6 and MEC, docs/low-light.md, docs/boards.md, hw/ui-board/README.md.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 0.8 mm, 1 oz, ENIG.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.0 mm, 1 oz, ENIG.',
     'Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}',
     'Parts on both sides. Smallest passive 0402, finest pitch 0.5 mm (J1).',
     'Do not order without Aaron\'s go-ahead.',
 ]
-REVISIONS = [['0.1', 'First draft: schematic and trial placement generated by hw/ui-board/gen.', '2026-12-22',
+REVISIONS = [['0.1', 'First draft: schematic and layout generated by hw/ui-board/gen.', '2026-12-22',
               '${FAB}; draft, not ordered']]
 
 
@@ -507,10 +508,9 @@ def front_pages():
         'sheets': {'Interface and buttons': 'flat cable to board A, fuse, buttons, LED temperature',
                    'Illuminator drivers': 'two constant-current LED channels with arm, strobe and level'},
         'ordering': ORDERING,
-        'labels': {'J1': ['BOARD A', '20 way 0.5 mm flat cable to board A (bottom side, leaves to the rear)'],
-                   'J2': ['FLOOD', 'Flood LED and thermistor, Pico-EZmate 4 way (bottom side)'],
-                   'J3': ['SPOT', 'Spot LED, Pico-EZmate 2 way (bottom side)']},
-        'positions': 'Outline, holes and switch places are mechanical/ecad/ui-board_* (Onshape v0.2.1 parts).',
+        'labels': {'J1': ['BOARD A', '20 way 0.5 mm flat cable to board A (bottom side, leaves downward)'],
+                   'J2': ['LEDS', 'Flood and spot LEDs and thermistor, Pico-EZmate 6 way (bottom side)']},
+        'positions': 'Outline, holes and switch places are mechanical/ecad/ui-board_* (Onshape v0.3).',
         'revisions': REVISIONS,
         'revisions_note': 'Oldest first. The rows are REVISIONS in hw/ui-board/gen/gen_sch.py.',
     }

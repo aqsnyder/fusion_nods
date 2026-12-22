@@ -305,7 +305,7 @@
 		)
 		(uuid "f407a9e5-fb55-536b-95b7-987a989a3072")
 	)
-	(text_box "Board F of the fusion goggle. It hangs under the front of the bridge lid and carries the three buttons and the drivers of the infrared illuminator.\n- Buttons: three tactile switches under the lid's silicone caps, active low, filtered.\n- Illuminator: two independent 850 nm channels (flood and spot), 0.90 A constant current each, limited in hardware, strobed by the FPGA and armed by the microcontroller.\n  Brightness by a filtered PWM per channel.\n- One 20 way flat cable to board A: 2S battery, 3.3 V, strobes, levels, arm, buttons, LED temperature.\n- Requirements and open questions: LL-6 and MEC, docs/low-light.md, docs/boards.md, hw/ui-board/README.md."
+	(text_box "Board F of the fusion goggle. It stands on the left side of the housing and carries the three buttons and the drivers of the infrared illuminator.\n- Buttons: three tactile switches under silicone caps, active low, filtered.\n- Illuminator: two independent 850 nm channels (flood and spot), 0.90 A constant current each, limited in hardware, strobed by the FPGA and armed by the microcontroller.\n  Brightness by a filtered PWM per channel.\n- One 20 way flat cable to board A: 2S battery, 3.3 V, strobes, levels, arm, buttons, LED temperature.\n- Requirements and open questions: LL-6 and MEC, docs/low-light.md, docs/boards.md, hw/ui-board/README.md."
 		(exclude_from_sim no)
 		(at 22.32 251.11 0)
 		(size 191.58 13.32)

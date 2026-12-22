@@ -1,12 +1,13 @@
 // route: the autorouter for board F's logic nets. A grid maze router with rip-up: every net is routed as if it
 // were alone but pays for copper it would touch, the price rises each round, and it stops when nothing touches.
-// Written for this board because Freerouting left a third of the nets open in an outline this narrow.
+// Written for this board, whose first outline was too narrow for Freerouting.
 //
-//   g++ -O2 -o route route.cpp && ./route < WORK/route.in > WORK/route.out
+//   g++ -O2 -o route route.cpp && ./route [GRUDGE GROWTH CEILING] < WORK/route.in > WORK/route.out
 //
 // Input, from `layout.py build` (millimetres):
-//   area X0 Y0 X1 Y1 GRID              the board less nothing; the edge clearance arrives as obstacles
-//   layers N                           signal layers, 0 is the top; a via goes through all of them
+//   area X0 Y0 X1 Y1 GRID              the board; its edges arrive as obstacles
+//   layers N COST...                   signal layers and what a millimetre costs on each, 0 is the top; a via goes
+//                                      through all of them
 //   net NAME WIDTH VIA CLASS_CLEARANCE
 //   term NET GROUP LAYERMASK x0 y0 x1 y1     copper of the net; terms of one group are already joined
 //   block NET LAYERMASK CLEARANCE x0 y0 x1 y1   copper or keep-out; NET is the net it belongs to, or -
@@ -15,6 +16,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <iostream>
 #include <map>
 #include <queue>
@@ -32,6 +34,7 @@ int W, H, L = 1;
 vector<Net> nets;
 map<string, int> ids;
 vector<Box> blocks;
+vector<double> layerCost;
 
 double px(int c) { return X0 + (c % W) * G; }
 double py(int c) { return Y0 + (c / W) * G; }
@@ -53,7 +56,10 @@ template <class F> void around(double x0, double y0, double x1, double y1, doubl
         for (int i = i0; i <= i1; i++) f(j * W + i);
 }
 
-int main() {
+int main(int argc, char **argv) {
+    // how hard a clash is punished: each time it happens, growth per round, ceiling. Try others if a net stays stuck.
+    const double grudge = argc > 1 ? atof(argv[1]) : 3.0, growth = argc > 2 ? atof(argv[2]) : 1.3;
+    const double ceiling = argc > 3 ? atof(argv[3]) : 20.0;
     string line;
     while (getline(cin, line)) {
         istringstream s(line);
@@ -63,7 +69,10 @@ int main() {
             s >> X0 >> Y0 >> X1 >> Y1 >> G;
             W = lround((X1 - X0) / G) + 1;
             H = lround((Y1 - Y0) / G) + 1;
-        } else if (k == "layers") s >> L;
+        } else if (k == "layers") {
+            s >> L;
+            for (double c; s >> c;) layerCost.push_back(c);
+        }
         else if (k == "net") {
             Net t;
             s >> t.name >> t.width >> t.via >> t.clr;
@@ -133,7 +142,7 @@ int main() {
     vector<char> open(N, 0);
     double price = 0.5;
     int round = 0, clashes = 1;
-    for (; round < 150 && clashes; round++, price = min(price * 1.3, 60.0)) {
+    for (; round < 60 && clashes; round++, price = min(price * growth, ceiling)) {
         for (int n = 0; n < N; n++) {
             Net &t = nets[n];
             if (round) stamp(n, -1);
@@ -175,7 +184,7 @@ int main() {
                         float len = m % 2 ? 1.414f : 1.0f;
                         int pu = from[u];                               // a small charge for every bend
                         float bend = pu >= 0 && pu / C == l && (c - pu % C) != (e - c) ? 0.6f : 0;
-                        float w = d + len * (1 + histT[l][e] + price * occT[l][e]) + bend;
+                        float w = d + len * (layerCost[l] + histT[l][e] + price * occT[l][e]) + bend;
                         if (w < best[l * C + e]) { best[l * C + e] = w; from[l * C + e] = u; q.push({w, l * C + e}); }
                     }
                     if (!(fixedMap[n][c] & 128))
@@ -202,9 +211,9 @@ int main() {
             stamp(n, -1);
             for (auto &p : routes[n])
                 for (auto &s : p)
-                    if (occT[s.layer][s.cell]) { clashes++; histT[s.layer][s.cell] += 0.4; }
+                    if (occT[s.layer][s.cell]) { clashes++; histT[s.layer][s.cell] += grudge; }
             for (int c : vias[n])
-                if (occV[c]) { clashes++; histV[c] += 0.4; }
+                if (occV[c]) { clashes++; histV[c] += grudge; }
             stamp(n, 1);
         }
         if (round % 10 == 9 || !clashes) fprintf(stderr, "round %d: %d clashes\n", round + 1, clashes);

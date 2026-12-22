@@ -11,9 +11,8 @@ Drawn here: the outline, every placement, the planes, the battery path, both con
 router (route.cpp) draws the logic. Change a table here and run all three steps again; do not move parts in the board
 editor, the next run would put them back.
 
-Frame: millimetres, seen from above through the board, front of the goggle up. x to the right (the wearer's
-right), y down (to the rear), origin at the board's centre. mechanical/ecad/ui-board_interface.json has y the
-other way. The two converters are each other turned by half a turn about the origin.
+Frame: millimetres, seen from the wearer's left, which is the button side (F.Cu). x to the right (the rear of the
+goggle), y down, origin at the board's centre. mechanical/ecad/ui-board_interface.json has y the other way.
 """
 import math
 import os
@@ -37,49 +36,44 @@ ORIGIN = (140.0, 100.0)
 F, B, IN1, IN2 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu
 
 # ---------------------------------------------------------------- the board (mechanical/ecad/ui-board_*)
-XL, XR, YT, YB = -26.0, 26.0, -3.9, 3.9
-RADIUS = 1.5                                       # goggle.fs, FN-206
-SWX, SWY = 16.0, -0.3
-GX = 7.95                                          # centre of the logic group between two switches
+XL, XR, YT, YB = -12.8, 12.8, -11.55, 11.55
+RADIUS = 1.2
+FLOOD, SPOT = (-7.0, -7.5), (-15.6, -7.5)          # where each converter's own frame sits
 
 # ref: (x, y, rotation, side). Rotation is KiCad's (counter-clockwise on screen). On the bottom, 180 is the footprint
 # seen through the board with its own top edge still up.
 PLACE = {
-    'SW1': (-SWX, SWY, 0, 'F'), 'SW2': (0, SWY, 0, 'F'), 'SW3': (SWX, SWY, 0, 'F'),
-    'H1': (-23.4, 0, 0, 'F'), 'H2': (23.4, 0, 0, 'F'),
-    'J1': (0, -0.9, 180, 'B'),
-    # filters behind the switches
-    'R3': (-18.6, 3.1, 0, 'F'), 'R4': (-16.6, 3.1, 0, 'F'), 'C5': (-14.6, 3.1, 0, 'F'), 'C3': (-6.5, 3.1, 180, 'F'),
-    'R5': (-2.7, 3.1, 0, 'F'), 'R6': (-0.8, 3.1, 0, 'F'), 'C6': (1.1, 3.1, 0, 'F'),
-    'R7': (13.4, 3.1, 0, 'F'), 'R8': (15.4, 3.1, 0, 'F'), 'C7': (17.4, 3.1, 0, 'F'),
-    # battery input
-    'F1': (5.9, 2.85, 0, 'F'), 'C1': (9.35, 2.65, 0, 'F'), 'C2': (-9.8, 2.65, 0, 'F'),
-    'R1': (-4.6, 3.1, 0, 'F'),
-    'R2': (19.6, 3.1, 0, 'F'), 'C4': (21.2, -3.3, 0, 'F'),
-    'FID1': (-24.75, -2.85, 0, 'B'), 'FID2': (24.75, -2.85, 0, 'B'), 'FID3': (-24.75, 2.85, 0, 'B'),
+    'SW1': (-5.1, -3.15, 0, 'F'), 'SW2': (6.9, -3.15, 0, 'F'), 'SW3': (0.9, 5.95, 0, 'F'),
+    'H1': (-11.2, -9.05, 0, 'F'), 'H2': (11.2, -9.05, 0, 'F'), 'H3': (-11.2, 1.35, 0, 'F'), 'H4': (11.2, 9.15, 0, 'F'),
+    'J1': (-4.9, 6.9, 180, 'B'), 'J2': (7.8, 4.9, 180, 'B'),
+    # on top, outside the 10 mm circles of the button caps
+    'C5': (-11.2, 4.6, 180, 'F'), 'R4': (-9.2, 4.6, 180, 'F'), 'R3': (-7.2, 4.6, 180, 'F'),
+    'R5': (7.4, 2.9, 0, 'F'), 'R6': (9.4, 2.9, 0, 'F'), 'C6': (11.4, 2.9, 0, 'F'),
+    'R7': (7.4, 4.5, 0, 'F'), 'R8': (9.4, 4.5, 0, 'F'), 'C7': (11.4, 4.5, 0, 'F'),
+    'R2': (7.4, 6.1, 0, 'F'), 'C4': (9.4, 6.1, 0, 'F'),
+    'C3': (-11.2, 6.2, 0, 'F'), 'R1': (-11.4, 7.8, 0, 'F'),
+    'F1': (-6.3, 6.6, 0, 'F'), 'C1': (-8.3, 8.4, 0, 'F'), 'C2': (-8.3, 10.4, 0, 'F'),
+    'FID1': (-11.8, -4.5, 0, 'B'), 'FID2': (12.0, -5.6, 0, 'B'), 'FID3': (4.5, 10.3, 0, 'B'),
 }
-for _n, _g in ((0, GX), (1, -GX - 0.05)):                 # the logic of each channel, on top
+for _n, _g in ((0, 4.2), (1, -4.3)):               # the logic of each channel
     _r, _c = 20 + 10 * _n, 20 + 10 * _n
     PLACE.update({
-        'R%d' % (_r + 2): (_g - 2.1, -3.2, 0, 'F'), 'R%d' % (_r + 3): (_g, -3.2, 0, 'F'), 'C%d' % (_c + 2): (_g + 2.1, -3.2, 0, 'F'),
-        'U%d' % (3 + _n): (_g - 1.85, -1.0, 0, 'F'), 'U%d' % (5 + _n): (_g + 1.8, -1.0, 0, 'F'),
-        'C%d' % (_c + 1): (_g - 2.45, 0.85, 0, 'F'), 'R%d' % (_r + 1): (_g - 0.55, 0.85, 0, 'F'), 'R%d' % (_r + 4): (_g + 1.32, 0.85, 0, 'F'),
+        'R%d' % (_r + 2): (_g - 2.1, -3.1, 0, 'B'), 'R%d' % (_r + 3): (_g, -3.1, 0, 'B'), 'C%d' % (_c + 2): (_g + 2.1, -3.1, 0, 'B'),
+        'U%d' % (3 + _n): (_g - 1.85, -0.8, 0, 'B'), 'U%d' % (5 + _n): (_g + 1.8, -0.8, 0, 'B'),
+        'C%d' % (_c + 1): (_g - 2.45, 1.1, 0, 'B'), 'R%d' % (_r + 1): (_g - 0.55, 1.1, 0, 'B'), 'R%d' % (_r + 4): (_g + 1.32, 1.1, 0, 'B'),
     })
-for _n, _s in ((0, 1), (1, -1)):                   # the converters, on the bottom
-    _t = 0 if _s == 1 else 180
+for _n, (_dx, _dy) in ((0, FLOOD), (1, SPOT)):     # the converters
     _r, _c = 20 + 10 * _n, 20 + 10 * _n
     for _ref, _x, _y, _a in (('U%d' % (1 + _n), 10.25, 0.35, 180), ('C%d' % (_c + 4), 10.35, -1.85, 0),
                              ('C%d' % (_c + 3), 10.25, -3.06, 0), ('L%d' % (1 + _n), 13.75, -0.3, 90),
                              ('C%d' % (_c + 6), 13.95, -3.06, 0), ('C%d' % (_c + 5), 13.35, 2.2, 0),
-                             ('R%d' % (_r + 5), 9.95, 3.05, 0), ('J%d' % (2 + _n), 18.15, 0, 90)):
-        PLACE[_ref] = (_s * _x, _s * _y, (_a + _t + 180) % 360, 'B')
-FACE = {'C24': ('1', 'e'), 'C23': ('1', 'e'), 'C34': ('1', 'w'), 'C33': ('1', 'w'),       # supply pad toward VIN
-        'L1': ('1', 's'), 'L2': ('1', 'n'), 'C26': ('1', 'e'), 'C36': ('1', 'w'),
-        'C25': ('1', 'w'), 'C35': ('1', 'e'), 'R25': ('1', 'e'), 'R35': ('1', 'w'),
-        'C1': ('1', 'w'), 'C2': ('1', 'w'), 'F1': ('1', 'w')}
-REFS = {}
-TESTPOINTS = {'3V3': (24.85, 2.9), 'VBAT': (24.85, -2.9), 'GND': (-24.85, 2.9), 'Flood DIM': (10.99, 0.85),
-              'Spot DIM': (-5.0, 0.85)}
+                             ('R%d' % (_r + 5), 9.95, 3.05, 0)):
+        PLACE[_ref] = (_x + _dx, _y + _dy, (_a + 180) % 360, 'B')
+FACE = {'C24': ('1', 'e'), 'C23': ('1', 'e'), 'C34': ('1', 'e'), 'C33': ('1', 'e'),       # supply pad toward VIN
+        'L1': ('1', 's'), 'L2': ('1', 's'), 'C26': ('1', 'e'), 'C36': ('1', 'e'),
+        'C25': ('1', 'w'), 'C35': ('1', 'w'), 'R25': ('1', 'e'), 'R35': ('1', 'e'),
+        'C1': ('1', 'e'), 'C2': ('1', 'e'), 'F1': ('1', 'e')}
+TESTPOINTS = {'Spot DIM': (-10.5, -5.9), '3V3': (-5.9, -9.6), 'VBAT': (-2.4, -9.6), 'GND': (2.8, -9.6), 'Flood DIM': (6.4, -9.6)}
 
 def X(v):
     return ORIGIN[0] + v
@@ -317,9 +311,9 @@ def place(fp, x, y, rot, side):
 
 # ---------------------------------------------------------------- build
 TEMPLATE = os.path.join(HERE, 'board-template.kicad_pcb')     # the board as kicad-project-template's new-board made it
-# nominal 4 layer, 0.8 mm, 1 oz. Confirm the fab's own stack at order.
+# nominal 4 layer, 1.0 mm, 1 oz. Confirm the fab's own stack at order.
 STACKUP = [('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.12), ('In1.Cu', 'copper', 0.035),
-           ('dielectric 2', 'core', 0.4), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.12),
+           ('dielectric 2', 'core', 0.62), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.12),
            ('B.Cu', 'copper', 0.035)]
 
 
@@ -345,7 +339,7 @@ def fresh_board():
     while i < len(lines):
         ln = lines[i]
         if ln.strip() == '(0 "F.Cu" signal)':
-            out += [ln, '\t\t(4 "In1.Cu" signal)', '\t\t(6 "In2.Cu" power)']
+            out += [ln, '\t\t(4 "In1.Cu" mixed)', '\t\t(6 "In2.Cu" power)']
         elif ln.strip() == '(layer "F.Cu"':                       # replace copper and dielectric down to B.Cu
             while lines[i].strip() != '(layer "B.Mask"':
                 i += 1
@@ -376,77 +370,103 @@ def outline(bd):
     bd.arc(XL + r, YT + r, r, 180, L, w)
 
 
-def zone_box(bd, net, layer, x0, y0, x1, y1, s=1, name=''):
-    """A solid pour between two corners, mirrored through the origin for s = -1."""
-    bd.zone(net, layer, rect(min(s * x0, s * x1), min(s * y0, s * y1), max(s * x0, s * x1), max(s * y0, s * y1)), 2, name)
-
-
 def battery(bd):
-    """VBAT_IN from both ends of J1 under the connector to F1 on top, and +BATT from F1 down to its plane."""
-    for a, b, x in ((3, 4, 3.4), (18, 17, -3.4)):
-        for n in (a, b):
-            px, py = bd.pad_at('J1.%d' % n)
-            bd.track('VBAT_IN', [(px, py), (px, py + 1.0), (x, py + 1.25)], 0.3, B)
-        bd.track('VBAT_IN', [(x, py + 1.35), (x, 2.75)], 0.6, B)
-    bd.track('VBAT_IN', [(-3.4, 2.75), (3.4, 2.75)], 0.8, B)
+    """VBAT_IN from both ends of J1, under the connector, up to F1 on top; +BATT from F1 down to its plane."""
+    Y0 = 7.6
+    for a, b in ((3, 4), (18, 17)):
+        pts = [bd.pad_at('J1.%d' % n) for n in (a, b)]
+        x = (pts[0][0] + pts[1][0]) / 2
+        for px, py in pts:
+            bd.track('VBAT_IN', [(px, py), (px, py + 1.0), (x, py + 1.3)], 0.3, B)
+        bd.track('VBAT_IN', [(x, pts[0][1] + 1.3), (x, Y0)], 0.7, B)
+        bd.track('VBAT_IN', [(x, Y0), (-4.7, Y0)], 0.8, B)
+    for a, b, side in ((1, 2, 1), (20, 19, -1)):         # J1's ground pins
+        (ax, ay), (bx, _) = bd.pad_at('J1.%d' % a), bd.pad_at('J1.%d' % b)
+        bd.track('GND', [(bx, ay), (bx, ay + 1.0), (ax, ay + 1.0), (ax, ay)], 0.3, B)
+        bd.track('GND', [(ax, ay + 1.0), (ax + 0.3 * side, ay + 1.3)], 0.3, B)
+        bd.via('GND', ax + 0.3 * side, ay + 1.3, 0.5, 0.2)
     f1 = bd.pad_at('F1.1')
-    for y in (2.65, 3.35):
-        bd.via('VBAT_IN', 3.9, y)
-        bd.track('VBAT_IN', [(3.9, y), (4.6, 2.85), (f1[0], 2.85)], 0.5)
-    bd.track('VBAT_IN', [(3.4, 2.75), (3.9, 2.65)], 0.6, B)
-    bd.track('VBAT_IN', [(3.4, 2.75), (3.9, 3.35)], 0.4, B)
-    bd.zone('+BATT', F, rect(6.3, 1.9, 8.9, 3.6), 2, '+BATT after the fuse')
-    for y in (2.1, 2.7, 3.3):
-        bd.via('+BATT', 7.5, y, 0.5, 0.2)
-    bd.zone('+BATT', F, rect(-11.8, 1.6, -10.3, 3.6), 2, '+BATT at C2')
-    # +BATT along the board on In1, between the vias of both converters
-    bd.track('+BATT', [(7.5, 2.7), (7.5, 2.1), (7.05, 1.65), (-6.4, 1.65), (-7.5, 2.75), (-11.55, 2.75), (-11.55, 1.4)], 0.8, IN1)
-    bd.track('+BATT', [(-11.55, 2.75), (-11.55, 3.35)], 0.5, IN1)
-    bd.track('+BATT', [(7.5, 2.1), (8.2, 1.4), (11.55, 1.4), (11.55, -3.2)], 0.8, IN1)
-    for x in (-4.3, 4.3):                                # J1's ground pins
-        bd.track('GND', [(x - 0.05 * x / abs(x), -2.75), (x, -1.5)], 0.3, B)
-        bd.track('GND', [(x + 0.45 * x / abs(x), -2.75), (x + 0.45 * x / abs(x), -1.9), (x, -1.5)], 0.3, B)
-        for y in (-1.5, -0.8):
-            bd.via('GND', x, y, 0.5, 0.2)
-        bd.track('GND', [(x, -1.5), (x, -0.8)], 0.4, B)
+    for y in (6.3, 7.0):
+        bd.via('VBAT_IN', -4.7, y)
+        bd.track('VBAT_IN', [(-4.7, y), (f1[0], 6.6)], 0.5)
+    bd.track('VBAT_IN', [(-4.7, Y0), (-4.7, 6.3)], 0.8, B)
+    bd.zone('+BATT', F, rect(-7.8, 6.0, -5.9, 11.1), 2, '+BATT after the fuse')
+    for y in (8.6, 9.3, 10.0, 10.7):
+        bd.via('+BATT', -6.3, y, 0.5, 0.2)
 
 
-def converter(bd, s, u, cin, cinhf, cboot, cout, rs, l, j, pre):
-    """One converter's copper. s = 1: the flood channel, right. s = -1: the spot channel, the same turned round."""
-    at = lambda k: tuple(s * v for v in bd.pad_at(k))                               # noqa: E731
-    tr = lambda net, pts, w: bd.track(net, [(s * x, s * y) for x, y in pts], w, B)   # noqa: E731
-    via = lambda net, x, y, d=0.6, h=0.3: bd.via(net, s * x, s * y, d, h)            # noqa: E731
-    p = '/Illuminator drivers/' + pre
+def converter(bd, d, u, cin, cinhf, cboot, cout, rs, l, pre):
+    """One converter's copper, in its own frame, moved by d. Returns where its LED current comes out and goes in."""
+    dx, dy = d
+    out = lambda pts: [(x + dx, y + dy) for x, y in pts]                             # noqa: E731
+    at = lambda k: (bd.pad_at(k)[0] - dx, bd.pad_at(k)[1] - dy)                      # noqa: E731
+    tr = lambda net, pts, w: bd.track(net, out(pts), w, B)                           # noqa: E731
+    via = lambda net, x, y, dia=0.6, h=0.3: bd.via(net, x + dx, y + dy, dia, h)      # noqa: E731
+    box = lambda net, x0, y0, x1, y1, name: bd.zone(net, B, out(rect(x0, y0, x1, y1)), 2, name)  # noqa: E731
     net = lambda k: bd.pad(k).GetNetname()                                           # noqa: E731
     vin, sw, boot = at(u + '.4'), at(u + '.5'), at(u + '.6')
     gnd, fb = at(u + '.3'), at(u + '.1')
     # hot loop: input capacitors across VIN and GND, both beside the driver
-    zone_box(bd, '+BATT', B, 10.62, -3.65, 11.85, vin[1] + 0.3, s, pre + ' supply in')
-    zone_box(bd, 'GND', B, 7.6, -3.65, 10.08, gnd[1] + 0.3, s, pre + ' input ground')
+    box('+BATT', 10.62, -3.65, 11.85, vin[1] + 0.3, pre + ' supply in')
+    box('GND', 7.6, -3.65, 10.08, gnd[1] + 0.3, pre + ' input ground')
     for y in (-3.35, -2.7, -2.05, -1.4):
         via('+BATT', 11.55, y, 0.5, 0.2)
-    for y in (-1.9, -1.3, -0.7):
+    for y in (-3.3, -2.5, -1.9, -1.3, -0.7):
         via('GND', 7.95, y, 0.5, 0.2)
     # switch node to the inductor and the bootstrap capacitor
     l1, cb1, cb2 = at(l + '.1'), at(cboot + '.1'), at(cboot + '.2')
     tr(net(u + '.5'), [sw, (l1[0], sw[1] + 0.2), l1], 0.8)
     tr(net(u + '.5'), [cb2, (cb2[0], l1[1])], 0.4)
     tr(net(u + '.6'), [boot, (boot[0] + 0.55, boot[1] + 0.35), cb1], 0.25)
-    # output: inductor to output capacitor to the LED's anode
-    l2, co1, co2 = at(l + '.2'), at(cout + '.1'), at(cout + '.2')
-    a, k = at(j + '.1'), at(j + '.2')
-    tr(net(j + '.1'), [l2, (co1[0], l2[1] - 0.6), co1], 0.8)
-    tr(net(j + '.1'), [co1, (15.6, co1[1] + 0.4), (15.6, a[1]), a], 0.6)
-    # cathode back to the sense resistor, along the edge; FB leaves from the resistor's own pad
+    # output: inductor to output capacitor; FB from the sense resistor's own pad
+    l2, co1 = at(l + '.2'), at(cout + '.1')
+    tr(net(l + '.2'), [l2, (co1[0], l2[1] - 0.6), co1], 0.8)
     r1, r2 = at(rs + '.1'), at(rs + '.2')
-    tr(net(j + '.2'), [k, (15.35, k[1]), (15.35, 2.85), (15.1, 3.1), (r1[0], 3.1)], 0.5)
-    tr(net(j + '.2'), [r1, (10.3, 2.4), (10.3, 1.6), (10.0, fb[1]), fb], 0.2)
+    tr(net(rs + '.1'), [r1, (10.3, 2.4), (10.3, 1.6), (10.0, fb[1]), fb], 0.2)
     via('GND', 9.5, 2.3, 0.5, 0.2)
     tr('GND', [r2, (9.5, 2.3)], 0.4)
+    return bd.pad_at(cout + '.1'), bd.pad_at(rs + '.1')
+
+
+def led_paths(bd, flood, spot):
+    """LED current between the converters and J2: the flood on the bottom, the spot across on top."""
+    n = lambda k: '/Illuminator drivers/' + k                                        # noqa: E731
+    fa, fk, sk, sa = (bd.pad_at('J2.%d' % i) for i in (1, 2, 5, 6))
+    (ax, ay), (kx, ky) = flood
+    bd.track(n('FLOOD_LED_A'), [(ax, ay), (8.7, ay), (9.1, ay + 0.4), (9.1, -7.2), (fa[0], -5.4), fa], 0.6, B)
+    bd.track(n('FLOOD_LED_K'), [(kx, ky), (9.0, ky), (fk[0], ky + 0.7), fk], 0.6, B)
+    (ax, ay), (kx, ky) = spot
+    bd.track(n('SPOT_LED_A'), [(ax, ay), (-0.5, ay), (-0.05, ay + 0.4), (-0.05, -6.4)], 0.6, B)
+    bd.track(n('SPOT_LED_K'), [(kx, ky), (1.2, ky), (0.75, ky + 0.65)], 0.6, B)
+    for x, y in ((-0.05, -7.1), (-0.05, -6.4), (sa[0] - 0.7, 2.0), (sa[0], 2.0)):
+        bd.via(n('SPOT_LED_A'), x, y)
+    for x, y in ((1.2, ky), (0.75, ky + 0.65), (sk[0], 2.0), (sk[0] + 0.7, 2.0)):
+        bd.via(n('SPOT_LED_K'), x, y)
+    bd.track(n('SPOT_LED_A'), [(-0.05, -7.1), (-0.05, 1.6), (0.3, 2.0), (sa[0], 2.0)], 0.6, F)
+    bd.track(n('SPOT_LED_K'), [(0.75, ky + 0.65), (1.2, ky + 1.1)], 0.6, F)
+    bd.track(n('SPOT_LED_K'), [(1.2, ky), (1.2, ky + 1.1), (1.2, 0.7), (1.6, 1.1), (sk[0] - 0.4, 1.1), (sk[0], 1.5), (sk[0], 2.0),
+                               (sk[0] + 0.7, 2.0)], 0.6, F)
+    bd.track(n('SPOT_LED_A'), [(sa[0] - 0.7, 2.0), (sa[0], 2.0), sa], 0.6, B)
+    bd.track(n('SPOT_LED_K'), [(sk[0] + 0.7, 2.0), (sk[0], 2.0), sk], 0.6, B)
+
+
+def logic_grounds(bd):
+    """Ground for the pads between the logic parts, where plane_vias() would find no room."""
+    x, y = 5.87, -1.1                                    # under U5, between its rows of pins
+    bd.via('GND', x, y, 0.5, 0.2)
+    for sw, r in (('U5', 'R23'), ('U6', 'R33')):
+        p2, p3, pr = bd.pad_at(sw + '.2'), bd.pad_at(sw + '.3'), bd.pad_at(r + '.2')
+        bd.track('GND', [pr, (pr[0], -2.2), (p3[0], -1.8), p3, p2], 0.2, B)
+        if sw == 'U5':
+            bd.track('GND', [p3, (x, y), p2], 0.2, B)
+    px, py = bd.pad_at('C32.2')
+    bd.track('GND', [(px, py), (-0.82, py)], 0.25, B)
+    bd.via('GND', -0.82, py, 0.5, 0.2)
 
 
 def inner_planes(bd):
     whole = rect(XL, YT, XR, YB)
+    bd.zone('+BATT', IN1, whole, 0, '+BATT plane')
     bd.zone('GND', IN2, whole, 0, 'GND plane')
 
 
@@ -454,7 +474,6 @@ def outer_pours(bd):
     whole = rect(XL, YT, XR, YB)
     bd.zone('GND', F, whole, 0, 'GND fill, top', solid=False)
     bd.zone('GND', B, whole, 0, 'GND fill, bottom', solid=False)
-    bd.zone('GND', IN1, whole, 0, 'GND fill, inner')
 
 
 def fiducial_keepouts(bd):
@@ -487,9 +506,9 @@ def testpoints(bd, comps):
 
 def silkscreen(bd):
     T, U = pcbnew.F_SilkS, pcbnew.B_SilkS
-    bd.text('F ${REVISION}', -23.5, -3.2, T)
-    bd.text('FLOOD', 23.2, 3.2, U)
-    bd.text('SPOT', -18.1, 3.2, U)
+    bd.text('BOARD F  REV ${REVISION}', 0.4, 10.6, T)
+    bd.text('LEDS', 7.4, 8.4, U)
+    bd.text('BOARD A', -4.9, 2.9, U)
 
 
 def name_uuids(board):
@@ -549,25 +568,31 @@ def build(work):
     assert not missing, 'no place for %s' % ' '.join(missing)
     for ref, (x, y, rot, side) in PLACE.items():
         place(bd.fps[ref], x, y, rot, side)
-    for ref in ('H1', 'H2'):                             # solid copper: the screws carry the drivers' heat away
+    for ref in ('H1', 'H2', 'H3', 'H4'):                             # solid copper: the screws carry the drivers' heat away
         for p in bd.fps[ref].Pads():
             p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    for key in ('C21.2', 'R33.2', 'U4.3'):                     # too hemmed in for two thermal spokes
+        bd.pad(key).SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     testpoints(bd, comps)
     outline(bd)
     battery(bd)
-    converter(bd, 1, 'U1', 'C23', 'C24', 'C25', 'C26', 'R25', 'L1', 'J2', 'Flood')
-    converter(bd, -1, 'U2', 'C33', 'C34', 'C35', 'C36', 'R35', 'L2', 'J3', 'Spot')
+    flood = converter(bd, FLOOD, 'U1', 'C23', 'C24', 'C25', 'C26', 'R25', 'L1', 'Flood')
+    spot = converter(bd, SPOT, 'U2', 'C33', 'C34', 'C35', 'C36', 'R35', 'L2', 'Spot')
+    led_paths(bd, flood, spot)
+    logic_grounds(bd)
     fiducial_keepouts(bd)
     silkscreen(bd)
     os.makedirs(work, exist_ok=True)
-    n = plane_vias(board, {'GND': None})
+    tp = next(f for f in bd.fps.values() if f.GetValue() == 'VBAT').GetReference()
+    bd.track('+BATT', [(-4.05, -9.55), bd.pad_at(tp + '.1')], 0.4, F)
+    n = plane_vias(board, {'GND': None, '+BATT': None})
     write_route_input(bd, work)
     inner_planes(bd)
     outer_pours(bd)
     name_uuids(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(PCB, board)
-    print('%d footprints placed, %d ground vias added, board saved, route.in written' % (len(bd.fps), n))
+    print('%d footprints placed, %d vias to the planes added, board saved, route.in written' % (len(bd.fps), n))
 
 
 # ---------------------------------------------------------------- finish: vias to the planes
@@ -597,13 +622,14 @@ class Copper:
 
     def __init__(self, board):
         mm = pcbnew.ToMM
-        self.tracks, self.vias, self.pads, self.keepouts = [], [], [], []
+        self.tracks, self.vias, self.pads, self.keepouts, self.keepout_layers = [], [], [], [], []
         areas = [board.GetArea(i) for i in range(board.GetAreaCount())]
         for z in areas + [z for fp in board.GetFootprints() for z in fp.Zones()]:
             if z.GetIsRuleArea() and z.GetDoNotAllowVias():
                 bb = z.GetBoundingBox()
                 self.keepouts.append((mm(bb.GetLeft()) - ORIGIN[0], mm(bb.GetTop()) - ORIGIN[1],
                                       mm(bb.GetRight()) - ORIGIN[0], mm(bb.GetBottom()) - ORIGIN[1]))
+                self.keepout_layers.append([L for L in (F, B) if z.IsOnLayer(L)])
         for t in board.GetTracks():
             if t.GetClass() == 'PCB_VIA':
                 p = t.GetPosition()
@@ -617,7 +643,7 @@ class Copper:
                 bb = p.GetBoundingBox()
                 box = (mm(bb.GetLeft()) - ORIGIN[0], mm(bb.GetTop()) - ORIGIN[1],
                        mm(bb.GetRight()) - ORIGIN[0], mm(bb.GetBottom()) - ORIGIN[1])
-                layers = (F, IN1, B) if p.HasHole() else (fp.GetLayer(),)
+                layers = (F, IN1, B) if p.HasHole() else tuple(L for L in (F, B) if p.IsOnLayer(L))
                 self.pads.append((layers, box, p.GetNetname(), (p.GetPosition().x, p.GetPosition().y, layers)))
 
     def free(self, x, y, r, layers, net, own=None, clr=0.2):
@@ -693,7 +719,7 @@ def plane_vias(board, nets):
                 c, bb = p.GetPosition(), p.GetBoundingBox()
                 px, py = mm(c.x) - ORIGIN[0], mm(c.y) - ORIGIN[1]
                 hx, hy = mm(bb.GetWidth()) / 2, mm(bb.GetHeight()) / 2
-                layers = (F, IN1, B) if p.HasHole() else (fp.GetLayer(),)
+                layers = (F, IN1, B) if p.HasHole() else tuple(L for L in (F, B) if p.IsOnLayer(L))
                 pads.append((layers, (px - hx, py - hy, px + hx, py + hy)))
                 info.append((p, px, py, hx, hy, fp.GetLayer(), p.HasHole(), (c.x, c.y, layers)))
         for group in _groups(cu, net, pads):
@@ -713,7 +739,7 @@ def plane_vias(board, nets):
                     d = edge + 0.36
                     while d < edge + 2.4:
                         vx, vy = px + ux * d, py + uy * d
-                        ok = cu.free(vx, vy, 0.25, (F, B, IN1), net, own=key)
+                        ok = cu.free(vx, vy, 0.25, (F, IN1, B), net, own=key)
                         if ok and plane:
                             ok = all(_inside(vx + ex, vy + ey, plane)
                                      for ex, ey in ((0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)))
@@ -752,13 +778,13 @@ def plane_vias(board, nets):
 
 BLIND = ('GND', '+BATT', 'VBAT_IN')                    # drawn above, or on a plane
 MASK = {F: 1, IN1: 2, B: 4}
-LAYERS = (F, IN1, B)
+LAYERS = (F, IN1, B)              # In1 is the +BATT plane: the router pays three times the price there
 
 
 def write_route_input(bd, work):
     """What route.cpp needs: the logic nets' pads to join and everything they must keep clear of."""
     board, cu, mm = bd.b, Copper(bd.b), pcbnew.ToMM
-    out = ['area %g %g %g %g 0.05' % (XL, YT, XR, YB), 'layers 3']
+    out = ['area %g %g %g %g 0.05' % (XL, YT, XR, YB), 'layers 3 1 3 1']
     rows = []
     by_net = {}
     for layers, box, net, _ in cu.pads:
@@ -772,11 +798,7 @@ def write_route_input(bd, work):
             m = 0.07                                       # end well inside the pad's rounded corners
             rows.append('term %s %d %d %.4f %.4f %.4f %.4f'
                         % (net, g, sum(MASK[L] for L in layers), b[0] + m, b[1] + m, b[2] - m, b[3] - m))
-    out.append('net +BATT 0.2 0.5 0.2')                    # only the test point
-    tp = next(r for r, f in bd.fps.items() if r.startswith('TP') and f.GetValue() == 'VBAT')
-    x, y = bd.pad_at(tp + '.1')
-    rows += ['term +BATT 0 7 11.5 -3.4 11.6 -3.3', 'term +BATT 1 1 %.4f %.4f %.4f %.4f' % (x - .2, y - .2, x + .2, y + .2)]
-    logic = {ln.split()[1] for ln in out if ln.startswith('net ')} - {'+BATT'}
+    logic = {ln.split()[1] for ln in out if ln.startswith('net ')}
     clr = lambda net: 0.15 if net in logic or not net else 0.2                       # noqa: E731
     name = lambda net: net or '-'                                                    # noqa: E731
     for layers, box, net, _ in cu.pads:
@@ -785,8 +807,11 @@ def write_route_input(bd, work):
         rows.append('seg %s %d %g %.4f %.4f %.4f %.4f %.4f' % (name(net), MASK[L], clr(net), ax, ay, bx, by, hw))
     for vx, vy, vr, net in cu.vias:
         rows.append('seg %s 7 %g %.4f %.4f %.4f %.4f %.4f' % (name(net), clr(net), vx, vy, vx, vy, vr))
-    for box in cu.keepouts:
-        rows.append('block - 7 -1 %.4f %.4f %.4f %.4f' % box)
+    for box, layers in zip(cu.keepouts, cu.keepout_layers):
+        rows.append('block - %d -1 %.4f %.4f %.4f %.4f' % ((sum(MASK[L] for L in layers),) + box))
+    for ref in ('H1', 'H2', 'H3', 'H4'):                   # no logic under the posts: 4.4 mm on top, 3.5 mm below
+        x, y = PLACE[ref][:2]
+        rows += ['seg GND %d -1 %g %g %g %g %g' % (MASK[L], x, y, x, y, h) for L, h in ((F, 2.2), (B, 1.75))]
     for i in range(board.GetAreaCount()):                  # the supply pours; the ground fills give way
         z = board.GetArea(i)
         if z.GetIsRuleArea() or z.GetLayer() not in MASK or z.GetAssignedPriority() == 0:
@@ -814,11 +839,12 @@ def finish(work):
             bd.via(k[1], float(k[2]), float(k[3]), float(k[4]), 0.2, locked=False)
         else:
             left.append(k[1])
+    n = plane_vias(board, {'GND': None, '+BATT': None})
     name_uuids(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(PCB, board)
-    print('routes read, zones filled, board saved: %d tracks and vias%s'
-          % (len(list(board.GetTracks())), '; OPEN: ' + ' '.join(left) if left else ''))
+    print('routes read, %d vias to the planes added, zones filled, board saved: %d tracks and vias%s'
+          % (n, len(list(board.GetTracks())), '; OPEN: ' + ' '.join(left) if left else ''))
 
 
 if __name__ == '__main__':
