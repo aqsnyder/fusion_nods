@@ -1,0 +1,20 @@
+{
+  "sides": [
+    "Parts",
+    "Stiffener"
+  ],
+  "remarks": [
+    "Nothing has been ordered. This is for revision 0.1.",
+    "All parts are on one side, over the FR4 stiffener. The tail is bare copper.",
+    "Bend it over a 2.4 mm pin before it goes into the goggle. It is made to be bent once."
+  ],
+  "notes": {
+    "J1": "Check pin 1 against a real core before you fit it: 3.3 V belongs on pads 2, 4, 6 and 8.",
+    "J2": "The contacts of the tail, no part. They go into Hirose FH26W-39S on the main board.",
+    "R1, R2, R3, R4": "Two dividers that hold UART_SIN and pin 58 at 1.80 V. Never change one alone: no core pin may see more than 1.98 V."
+  },
+  "no_part": {
+    "FID": "fiducial"
+  },
+  "order_note": "Hold the flex flat on its stiffener in a carrier for the reflow."
+}

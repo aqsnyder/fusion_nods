@@ -12,9 +12,14 @@ adapter's buffers: board A has the supply, and the FPGA bank it reaches is fixed
 | Build | 2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG: 0.14 mm |
 | Stiffeners, on the back | FR4 0.3 mm behind J1 and the small parts. Polyimide behind the contacts, for 0.20 mm +-0.03 in all |
 | Fab profile | `pcbway-flex` (0.1 mm track and gap, 0.4/0.2 mm vias) |
-| Impedance | *46 ohm* single, *90 ohm* for the USB pair, calculated for 0.10 mm lines at 0.30 mm pitch |
+| Impedance | *47 ohm* single, *91 ohm* for the USB pair, calculated for 0.10 mm lines at 0.30 mm pitch |
 | Parts | J1, three capacitors, four resistors, all with `MPN` and `Manufacturer`. J2 is copper only |
 | Checks (2026-12-22) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
+| kicad-physics, [records](thermal-flex.physics) | 23 mV lost in the core's supply at 0.7 A (limit 30) and 7 mV in its return. 64 °C at most in air of 60 °C. USB pair 91 Ω, except 4.7 mm where it fans out |
+| kicad-spice, [records](thermal-flex.spice) | The two pull-up dividers give 1.81 V, and 1.70 to 1.90 V over supply and resistor tolerance (1.98 V allowed) |
+| kicad-assembly, [drawings](assembly) | One drawing and the pick list: 8 parts, 5 part numbers |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1's land and the tail follow Hirose's drawings ([list](../lib/CHECKED.md)) |
 
 ## The tail (J2, for Hirose FH26W-39S-0.3SHW(60) on board A)
 

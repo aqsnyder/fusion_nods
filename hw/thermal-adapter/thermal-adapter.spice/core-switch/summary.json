@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T13:56:23Z",
+ "schematic": {
+  "file": "thermal-adapter.kicad_sch",
+  "sha256": "16fca1c372a010a3d1b25ae1dc3d131f0da01b9c5d46a1341464ad8103328d55",
+  "files": [
+   "thermal-adapter.kicad_sch",
+   "host.kicad_sch",
+   "boson.kicad_sch",
+   "power.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "thermal-adapter.spice.toml",
+  "sha256": "e82dfcec9125dbbe8e7f055856d7c00499308e2650350a4500f34c03cfe6a0d2"
+ },
+ "models_sha256": "e33266b804cc9aa42acf5f1ae636f1794f315e357eea30ea81b017656750e03b",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run thermal-adapter.kicad_sch",
+ "circuit": "Core switch",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C24",
+  "C25",
+  "C26",
+  "C27",
+  "C28",
+  "C29",
+  "C30",
+  "D1",
+  "FB1",
+  "J1",
+  "JP4",
+  "JP5",
+  "R12",
+  "R13",
+  "R24",
+  "U2",
+  "U3"
+ ],
+ "models": {
+  "D1": "150060GS75000",
+  "FB1": "BLM18KG121TN1D",
+  "J1": "DF40HC(4.0)-80DS-0.4V(51)",
+  "JP4": "cut to measure",
+  "JP5": "cut: LED off",
+  "U2": "TPS22918DBVR",
+  "U3": "TLV75518PDBVR"
+ },
+ "placeholders": {
+  "D1": "a green LED, about 3.0 V at 5 mA",
+  "FB1": "the bead as 0.3 uH beside 120 ohm, with 30 mohm in series. The inductance is estimated from its curve",
+  "J1": "the thermal core: a constant current above 2 V, and a step on top of it. FLIR gives no input capacitance"
+ },
+ "left_out": {},
+ "boundary": [
+  "+1V8",
+  "+3V3_CORE",
+  "/Boson core/BOSON_GPIO2",
+  "BOSON_EXT_SYNC",
+  "BOSON_RESET_N",
+  "BOSON_UART_SIN",
+  "BOSON_UART_SOUT",
+  "CMOS_D0",
+  "CMOS_D1",
+  "CMOS_D10",
+  "CMOS_D11",
+  "CMOS_D12",
+  "CMOS_D13",
+  "CMOS_D14",
+  "CMOS_D15",
+  "CMOS_D2",
+  "CMOS_D3",
+  "CMOS_D4",
+  "CMOS_D5",
+  "CMOS_D6",
+  "CMOS_D7",
+  "CMOS_D8",
+  "CMOS_D9",
+  "CMOS_HSYNC",
+  "CMOS_PCLK",
+  "CMOS_VALID",
+  "CMOS_VSYNC",
+  "Net-(J1A-USB_VBUS)",
+  "Net-(JP3-B)",
+  "USB_D_N",
+  "USB_D_P"
+ ],
+ "nodes": {
+  "+3V3": "n_3V3",
+  "Net-(U2-CT)": "n_Net_U2_CT",
+  "+3V3_BOSON": "n_3V3_BOSON",
+  "+3V3_CORE": "n_3V3_CORE",
+  "+1V8": "n_1V8",
+  "Net-(D1-A)": "n_Net_D1_A",
+  "Net-(D1-K)": "n_Net_D1_K",
+  "Net-(JP3-B)": "n_Net_JP3_B",
+  "Net-(U2-QOD)": "n_Net_U2_QOD",
+  "CORE_EN": "n_CORE_EN",
+  "unconnected-(U3-NC-Pad4)": "n_unconnected_U3_NC_Pad4"
+ },
+ "analyses": [
+  {
+   "name": "On, a load step, off",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+3V3_BOSON",
+     "measure": "max",
+     "to": 0.00115,
+     "max": 0.33,
+     "value": 0.0749074127,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+3V3_BOSON",
+     "measure": "min",
+     "from": 0.0021,
+     "to": 0.0099,
+     "min": 3.14,
+     "value": 3.24628245,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+3V3_BOSON",
+     "measure": "max",
+     "max": 3.46,
+     "value": 3.30989111,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+1V8",
+     "measure": "min",
+     "from": 0.0021,
+     "to": 0.0099,
+     "min": 1.71,
+     "value": 1.83282614,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+1V8",
+     "measure": "max",
+     "max": 1.98,
+     "value": 1.90698368,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+3V3_BOSON",
+     "measure": "final",
+     "max": 0.3,
+     "value": 4.60657209e-06,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+1V8",
+     "measure": "final",
+     "max": 0.3,
+     "value": 1.36915991e-09,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-22T13:26:58Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

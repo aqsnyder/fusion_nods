@@ -11,6 +11,7 @@ KiCad).
 | `gen_sch.py` | The three sheets, the root sheet's symbols and `frontpages.json` |
 | `layout.py build WORK` | `display-board.kicad_pcb`: outline, placement, DSI pairs, converter copper; and `WORK/route.in` |
 | `route.cpp` | A maze router for the supplies and the logic: reads `route.in`, writes `route.out` |
+| `add_track.py` | The router's input for one more track of a net it has already joined |
 | `routes.txt` | The routes of this revision |
 | `layout.py finish WORK` | Adds the routes and fills the zones |
 
@@ -25,11 +26,19 @@ python3 hw/tools/frontpages.py hw/display-board                   # the cover's 
 kicad-physics all hw/display-board/display-board.kicad_pcb
 ```
 
-`routes.txt` is the router's result, as it came. As long as no part or hand-drawn track moves, it fits. After such a move, route again:
+`routes.txt` is the router's result and one more track of `+1V8`. The router joins a net once, as a tree, and so fed J2 the long way
+round, with 33 mV lost. The second way, from R30 to contact 56, brings that to 10 mV. As long as no part or hand-drawn track moves, it fits. After such a move, route again:
 
 ```bash
 g++ -O3 -march=native -o /tmp/work/route hw/display-board/gen/route.cpp
-/tmp/work/route 12 1.5 25 < /tmp/work/route.in > /tmp/work/route.out     # 1 to 10 minutes, must end with "0 open, 0 clashes"
+/tmp/work/route 10 1.4 20 < /tmp/work/route.in > /tmp/work/route.out     # 2 minutes, must end with "0 open, 0 clashes"
+```
+
+For the second way of `+1V8`, then join its start to the via beside R30 by hand, because the router puts its own too close to it:
+
+```bash
+python3 hw/display-board/gen/add_track.py /tmp/work +1V8 0.2 3.0,-3.675 7.0,3.04 > /tmp/work/extra.in
+/tmp/work/route < /tmp/work/extra.in >> /tmp/work/route.out
 ```
 
 The router's result depends on its three settings (grudge, growth, ceiling). After a change that leaves clashes, try
@@ -37,7 +46,8 @@ others, several at once.
 
 The DSI pairs are drawn by `dsi()` in `layout.py`. J2 carries the two halves of a pair in its two rows of contacts, so
 one half drops through a via between the rows, the other through a via in front of them, and the pair then runs on the
-back to J1. The tail is folded, so contact k of J2 touches finger 82 - k.
+back to J1. Contact k of J2 touches finger k of the tail: [JAE's sheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/567/FF08_Series.pdf)
+numbers the tail from the right, seen on its contacts with the tip down, and so does the screen's maker.
 
 At J1 the shell stands on pads on both sides of the contacts, which leaves room for only one half of each pair on a side.
 So one half comes up through a via inside the connector, and the other passes under the contacts and comes up outside.

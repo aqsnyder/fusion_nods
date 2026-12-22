@@ -312,6 +312,21 @@ def qte_footprint():
     box_step('Samtec_QTE-020-01-x-D-A_standin.step', 20.0, 5.97, 4.27)
 
 
+def contact_areas(name, inner):
+    """Two rule areas without copper pours for a DF40 footprint. Hirose's drawings hatch a strip inside each pad, as wide as
+    the pad, from 1.19 mm to `inner` off the middle line: the contact lies on the board there, and only copper of its own
+    circuit may be under it. Tracks and vias of the pad itself are allowed; layout.py's check_contacts() looks at the rest."""
+    u = Fp('fn_connectors', name + ' contact areas', '', '')
+    return ''.join(
+        '\t(zone\n\t\t(layers "F.Cu")\n\t\t(uuid "%s")\n\t\t(name "contacts of the DF40")\n\t\t(hatch edge 0.5)\n'
+        '\t\t(connect_pads\n\t\t\t(clearance 0)\n\t\t)\n\t\t(min_thickness 0.25)\n'
+        '\t\t(keepout\n\t\t\t(tracks allowed)\n\t\t\t(vias allowed)\n\t\t\t(pads allowed)\n\t\t\t(copperpour not_allowed)\n'
+        '\t\t\t(footprints allowed)\n\t\t)\n\t\t(placement\n\t\t\t(enabled no)\n\t\t\t(sheetname "")\n\t\t)\n'
+        '\t\t(fill\n\t\t\t(thermal_gap 0.5)\n\t\t\t(thermal_bridge_width 0.5)\n\t\t)\n'
+        '\t\t(polygon\n\t\t\t(pts\n\t\t\t\t(xy -7.95 %s) (xy 7.95 %s) (xy 7.95 %s) (xy -7.95 %s)\n\t\t\t)\n\t\t)\n\t)\n'
+        % (u._u(), fnum(a), fnum(a), fnum(b), fnum(b)) for a, b in ((-1.19, -inner), (inner, 1.19)))
+
+
 def boson_footprint():
     """KiCad's DF40HC(4.0)-80DS land with the pads numbered as the Boson numbers them.
 
@@ -343,7 +358,7 @@ def boson_footprint():
     extra.text('Boson body, 21 x 21 (approx.)', 0, 13.8, 'Cmts.User', size=0.8, thickness=0.12)
     extra.text('TOP OF IMAGE', 0, -5.0, 'Cmts.User', size=0.8, thickness=0.12)
     i = t.rindex('\t(embedded_fonts') if '\t(embedded_fonts' in t else t.rindex('\t(model')
-    t = t[:i] + '\n'.join(extra.out) + '\n' + t[i:]
+    t = t[:i] + '\n'.join(extra.out) + '\n' + contact_areas(name, 0.46) + t[i:]     # drawing EDC3-318045-01: 0.92 mm
     path = os.path.join(LIB, 'lib_fp', 'fn_connectors.pretty', name + '.kicad_mod')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(t)

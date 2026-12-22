@@ -1,0 +1,79 @@
+# Physics checks of the infrared light boards, for kicad-physics. Three boards in one file, each with one LED.
+# 0.94 A is the most that board F's drivers let through.
+
+[rails]
+temp_C = 80
+
+[[rail]]
+name = "Flood left: wire to anode"
+from = ["J1:1"]
+to = ["D1:2"]
+current_A = 0.94
+max_drop_mV = 5
+
+[[rail]]
+name = "Flood left: cathode to wire"
+from = ["D1:1"]
+to = ["J2:1"]
+current_A = 0.94
+max_drop_mV = 5
+
+[[rail]]
+name = "Flood right: wire to anode"
+from = ["J5:1"]
+to = ["D2:2"]
+current_A = 0.94
+max_drop_mV = 5
+
+[[rail]]
+name = "Flood right: cathode to wire"
+from = ["D2:1"]
+to = ["J6:1"]
+current_A = 0.94
+max_drop_mV = 5
+
+[[rail]]
+name = "Spot: wire to anode"
+from = ["J9:1"]
+to = ["D3:2"]
+current_A = 0.94
+max_drop_mV = 5
+
+[[rail]]
+name = "Spot: cathode to wire"
+from = ["D3:1"]
+to = ["J10:1"]
+current_A = 0.94
+max_drop_mV = 5
+
+[thermal]
+mesh = 0.2
+
+# JLCPCB's aluminium board: 1 W/m.K insulation, 0.1 mm thick (*their usual build*), on 0.9 mm of aluminium
+[thermal.metal_core]
+layer = "dielectric 1"
+W_mK = 140
+insulation_um = 100
+insulation_W_mK = 1.0
+
+# An LED takes 0.94 A x 1.55 V = 1.46 W. The datasheet gives 68 % efficiency, so 0.47 W stays as heat; 0.5 W allows for a hot
+# chip. It leaves through the middle pad. The back is bonded to the housing with 0.1 mm of 1 W/m.K epoxy: 10 000 W/m2K; half
+# of it for voids. The housing at 45 C.
+[[heat]]
+name = "All three on without a pause, housing at 45 C"
+watts = { "D1:3" = 0.5, "D2:3" = 0.5, "D3:3" = 0.5 }
+rails = true
+ambient_C = 45
+h_top_W_m2K = 5
+h_bottom_W_m2K = 5000
+max_C = 60
+
+# The same with the light lost as well: a cap on the window, or an LED that has failed
+[[heat]]
+name = "All the power as heat, housing at 45 C"
+watts = { "D1:3" = 1.46, "D2:3" = 1.46, "D3:3" = 1.46 }
+rails = true
+ambient_C = 45
+h_top_W_m2K = 5
+h_bottom_W_m2K = 5000
+max_C = 85

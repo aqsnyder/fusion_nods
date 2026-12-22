@@ -13,7 +13,12 @@ before a Boson+ is connected (D-5, THM-4).
 | Layers | L1 parts and signals, L2 solid ground, L3 supply planes in ground, L4 signals, J2 and the core's decoupling |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere). Also passes `jlcpcb-multilayer` |
 | Parts | 104, all with `MPN` and `Manufacturer`; 0402 passives, one 0.4 mm pitch connector (J1), one 1.5 mm DFN (U1) |
-| Checks (2026-12-15) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass; buck hot loop 1.2 nH |
+| Checks (2026-12-22) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
+| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). At most 6.2 mV lost in any supply track with the core at 0.7 A. 0.40 W, 79 °C at U1 in air of 30 °C. USB pair 90 Ω |
+| kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
+| kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 33 part numbers |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check. One warning stays: the ODB++ file also counts the two mounting slots |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1, J2 and U1 are our own drawings, compared with the makers' drawings and files ([list](../lib/CHECKED.md)) |
 
 The schematic PDF's cover, architecture and mechanical pages come from `frontpages.json`. The sheets, the board
 and the library parts are generated: see [`gen/README.md`](gen/README.md) before changing anything by hand.
@@ -37,6 +42,18 @@ and the library parts are generated: see [`gen/README.md`](gen/README.md) before
   sync master works. Low drives the core from the host, for a core slaved to the display (Q-4).
 - **USB.** The core's USB 2.0 goes to J3 through a USBLC6-2, so FLIR's own software can talk to the core on
   the bench with no FPGA.
+
+## Simulation
+
+[`thermal-adapter.spice.toml`](thermal-adapter.spice.toml) names three circuits. They run on TI's own models, which are
+not ours to pass on: [`spice-models/models.toml`](spice-models/models.toml) says where to get them.
+
+- **Input eFuse (U4).** 5 V passes. With 12 V on the 5 V input by mistake, `+5V` rises to 5.4 V (U1 stands 6 V) and then
+  U4 switches off.
+- **Core switch (U2).** The core's supply is up in 0.43 ms (FLIR asks for 1 ms or less) and dips to 3.25 V when the core
+  steps from 0.3 A to 0.7 A. `+1V8` peaks at 1.91 V (1.98 V allowed). Both are at 0 V after switching off.
+- **Buck (U1).** *0.7 to 1.1 mV* peak to peak of ripple at the core (60 mV allowed). Capacitors at their value under
+  voltage are estimates.
 
 ## Jumpers and test points
 
@@ -114,10 +131,9 @@ that is a timing constraint to write, not a problem.
 - **The FMC-to-QSE card (Q-29).** H1 and H2 are M3 slots on J2's axis, 29 mm apart ±1 mm, scaled from a photograph in
   Efinix's user guide. Measure the card. Which way the board lies on the card (over it or off its edge) follows
   from where pin 1 of QSE1 is, which the documents do not show.
-- **Copper under J1.** The ground pins join a spine with ten small vias between the two pad rows, under solder
-  mask. Check Hirose's land drawing for a keep-out there.
-- **Stack-up.** The board file holds a nominal 0.2 mm prepreg stack. Take the fab's real one at order (Q-10).
-  No track here is impedance controlled.
+- **Stack-up.** The board file holds a nominal 0.2 mm prepreg stack, and the USB pair is drawn for 90 Ω on it. Take the
+  fab's real one at order (Q-10).
 - **3D models.** J1 and J2 are stand-in blocks of the right size; J3 and the rest are KiCad's.
-- **Routing.** Supply copper, planes and the fan-out at J1 are drawn by the script. The signal tracks are an
-  autorouter's, clean under DRC but not length matched and not tidied by hand.
+- **Signal tracks.** An autorouter's list, corrected by hand and not length matched. 38 places where a track crosses from
+  ground to a supply plane, or changes layer away from a capacitor, are accepted: 1.8 V signals of 27 MHz or less, with
+  33 Ω in series.

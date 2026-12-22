@@ -11,7 +11,7 @@ screen's supplies from 5 V.
 | Layers | Front: all parts. L2 ground. L3 ground under the DSI pairs, +5 V to the right of them. Back: DSI pairs and signals, no parts |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias), 100 ohm pairs on the back over L3 |
 | Checks (2026-12-22) | ERC and DRC: no errors, every net connected, layout matches schematic. One DRC warning: J2 leaves out the silkscreen next to its contacts. `fab.py verify` and `check` pass |
-| kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.5 to 1.1 nH, supply drops 2 to 26 mV. Heat: see below |
+| kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.5 to 1.1 nH, supply drops 2 to 12 mV. Heat: see below |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all five cases, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 71 parts, all on the front |
 | kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check. Two warnings stay: the ODB++ file also counts holes, fiducials and test points, and no interactive BOM page is made |
@@ -32,6 +32,14 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
   can give only what comes in, less *about 0.45 V* at full load.
 - **I2C** passes through Q1 and Q2 only while the screen has its 1.8 V, so board A may keep its pull-ups on.
 - **DSI.** Two ports of four lanes and a clock, straight through, no crossings.
+
+## The screen's tail (J2, JAE FF0881SA1, 81 way, 0.2 mm)
+
+J2 opens to the board's top edge. The tail comes over the notch there with its contacts toward the board, and contact n touches finger
+n. For that the screen stands upside down in the pod, with its tail leaving at the top, so **the screen must be set to turn the picture
+by 180 degrees** (both of its scan directions reversed).
+
+In front of J2 the tail lies 0.3 mm above the board, 17.7 mm wide. Nothing may stand there, from J2 to the top edge.
 
 ## Cable to board A (J1, I-PEX CABLINE-CA II 20682-030E-02, 30 way, 0.4 mm)
 
@@ -120,4 +128,4 @@ behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.
 | Q-66 | Is -4.5 V enough for full brightness? The sellers allow -4 to -5.5 V. An older data sheet suggests this value | Measure brightness against AVEE on the first screen |
 | Q-67 | Which pad carries the frame signal? The general purpose pin is wired to `POD_TE` as the likely one. Nothing depends on it | Initialisation code from the seller, or a scope |
 | Q-68 | The pairs' impedance is an estimate for 0.12 mm between back and L3 | The fab's own stack, at order |
-| Q-69 | J2 is KiCad's footprint of the JAE FF0881SA1. Its contact side and lever side were worked out from KiCad's drawing and the screen's | JAE's drawing |
+| ~~Q-69~~ | ~~J2's opening and its numbering~~ | **Answered 2026-12-22** from JAE's sheet MB-0202-2: both were the wrong way round in the first layout and are corrected. A real tail is still to be tried in a real connector before boards are ordered |

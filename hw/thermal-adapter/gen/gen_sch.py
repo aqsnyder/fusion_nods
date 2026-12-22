@@ -343,7 +343,7 @@ def power_sheet(page):
     g.shunt('C8', 146, sw[1])
     g.flag((150, sw[1]))
     g.testpoint('+3V3', (151.5, sw[1]))
-    g.note('C4 and C5 at the VIN and GND pins, C4 nearest: the hot loop (thermal-adapter.loops.toml).\n'
+    g.note('C4 and C5 at the VIN and GND pins, C4 nearest: the hot loop (thermal-adapter.physics.toml).\n'
            'PG is open drain: it holds CORE_EN low until the rail is in regulation.', 108, 43.5)
 
     # ---- core enable and switch

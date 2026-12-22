@@ -734,6 +734,66 @@
 			)
 		)
 	)
+	(zone
+		(layers "F.Cu")
+		(uuid "f8273c53-c9cc-51c8-8265-90e2be330f43")
+		(name "contacts of the DF40")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -7.95 -1.19) (xy 7.95 -1.19) (xy 7.95 -0.46) (xy -7.95 -0.46)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu")
+		(uuid "3c45b53f-d1e6-59df-98ba-239c2f70c2ba")
+		(name "contacts of the DF40")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -7.95 0.46) (xy 7.95 0.46) (xy 7.95 1.19) (xy -7.95 1.19)
+			)
+		)
+	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../lib/3d_models/Hirose_DF40HC_4.0_80DS_standin.step"
 		(offset

@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:54:48Z",
+ "board": {
+  "file": "thermal-flex.kicad_pcb",
+  "sha256": "4d0d80600799e8ff3aa5e931552c985846530b64d46d3f96a72093be2e8365f6",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "thermal-flex.physics.toml",
+  "sha256": "96727b7c49a721c05c9184165c6f4c4ccd7b5ba08b2c377177ec8aabc120403c"
+ },
+ "command": "kicad-physics all thermal-flex.kicad_pcb",
+ "check": "rails",
+ "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
+ "status": "ok",
+ "rails": [
+  {
+   "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
+   "max_drop_mV": 30.0,
+   "net": "+3V3_CORE",
+   "current_A": 0.7,
+   "temp_C": 60.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J2:2",
+    "J2:3",
+    "J2:4",
+    "J2:5",
+    "J2:6"
+   ],
+   "drop_mV": 23.23,
+   "loss_mW": 16.15,
+   "nodes": 1067,
+   "loads": [
+    {
+     "pads": "J1:2",
+     "A": 0.175,
+     "drop_mV": 23.23
+    },
+    {
+     "pads": "J1:4",
+     "A": 0.175,
+     "drop_mV": 23.163
+    },
+    {
+     "pads": "J1:6",
+     "A": 0.175,
+     "drop_mV": 22.993
+    },
+    {
+     "pads": "J1:8",
+     "A": 0.175,
+     "drop_mV": 22.926
+    }
+   ],
+   "peak_A_mm2": 57.8,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 133.75,
+    "y": 101.75
+   },
+   "via_max_A": 0.0,
+   "via_at": {
+    "x": 132.8,
+    "y": 102.4
+   },
+   "vias_carrying": 0,
+   "vias": [
+    {
+     "x": 132.8,
+     "y": 102.4,
+     "hole_mm": 0.2,
+     "A": 0.0
+    },
+    {
+     "x": 140.8,
+     "y": 96.9,
+     "hole_mm": 0.2,
+     "A": 0.0
+    },
+    {
+     "x": 136.4,
+     "y": 96.9,
+     "hole_mm": 0.2,
+     "A": 0.0
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J2:2",
+      "A": 0.0746
+     },
+     {
+      "pad": "J2:3",
+      "A": 0.0062
+     },
+     {
+      "pad": "J2:4",
+      "A": 0.3446
+     },
+     {
+      "pad": "J2:5",
+      "A": 0.1632
+     },
+     {
+      "pad": "J2:6",
+      "A": 0.1113
+     }
+    ],
+    "to": [
+     {
+      "pad": "J1:2",
+      "A": 0.175
+     },
+     {
+      "pad": "J1:4",
+      "A": 0.175
+     },
+     {
+      "pad": "J1:6",
+      "A": 0.175
+     },
+     {
+      "pad": "J1:8",
+      "A": 0.175
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 23.048,
+    "moved_pct": -0.8
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail1_3V3_CORE__the_tail_s_five_contacts_to_the_core_s.png"
+  },
+  {
+   "name": "GND: the core's return to the tail",
+   "max_drop_mV": 10.0,
+   "net": "GND",
+   "current_A": 0.7,
+   "temp_C": 60.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J1:1",
+    "J1:10",
+    "J1:13",
+    "J1:19",
+    "J1:20",
+    "J1:29",
+    "J1:3",
+    "J1:30",
+    "J1:39",
+    "J1:40",
+    "J1:49",
+    "J1:5",
+    "J1:50",
+    "J1:59",
+    "J1:60",
+    "J1:69",
+    "J1:7",
+    "J1:70",
+    "J1:79"
+   ],
+   "drop_mV": 6.905,
+   "loss_mW": 4.83,
+   "nodes": 10467,
+   "R_mOhm": 9.8646,
+   "loads": [
+    {
+     "pads": "J2:1, J2:7, J2:10, J2:21, J2:31, J2:33, J2:39",
+     "A": 0.7,
+     "drop_mV": 6.905
+    }
+   ],
+   "peak_A_mm2": 69.2,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 143.25,
+    "y": 129.25
+   },
+   "via_max_A": 0.146,
+   "via_at": {
+    "x": 137.0,
+    "y": 129.6
+   },
+   "vias_carrying": 26,
+   "vias": [
+    {
+     "x": 137.0,
+     "y": 129.6,
+     "hole_mm": 0.2,
+     "A": 0.146
+    },
+    {
+     "x": 140.3,
+     "y": 128.9,
+     "hole_mm": 0.2,
+     "A": 0.13
+    },
+    {
+     "x": 143.3,
+     "y": 128.9,
+     "hole_mm": 0.2,
+     "A": 0.114
+    },
+    {
+     "x": 143.9,
+     "y": 129.6,
+     "hole_mm": 0.2,
+     "A": 0.094
+    },
+    {
+     "x": 136.1,
+     "y": 128.9,
+     "hole_mm": 0.2,
+     "A": 0.087
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J1:1",
+      "A": 0.0724
+     },
+     {
+      "pad": "J1:3",
+      "A": 0.0358
+     },
+     {
+      "pad": "J1:5",
+      "A": 0.0426
+     },
+     {
+      "pad": "J1:7",
+      "A": 0.0277
+     },
+     {
+      "pad": "J1:10",
+      "A": 0.017
+     },
+     {
+      "pad": "J1:13",
+      "A": 0.0288
+     },
+     {
+      "pad": "J1:19",
+      "A": 0.0262
+     },
+     {
+      "pad": "J1:20",
+      "A": 0.0101
+     },
+     {
+      "pad": "J1:29",
+      "A": 0.0184
+     },
+     {
+      "pad": "J1:30",
+      "A": 0.0043
+     },
+     {
+      "pad": "J1:39",
+      "A": 0.0168
+     },
+     {
+      "pad": "J1:40",
+      "A": 0.0724
+     },
+     {
+      "pad": "J1:49",
+      "A": 0.0161
+     },
+     {
+      "pad": "J1:50",
+      "A": 0.0034
+     },
+     {
+      "pad": "J1:59",
+      "A": 0.0377
+     },
+     {
+      "pad": "J1:60",
+      "A": 0.085
+     },
+     {
+      "pad": "J1:69",
+      "A": 0.0506
+     },
+     {
+      "pad": "J1:70",
+      "A": 0.0557
+     },
+     {
+      "pad": "J1:79",
+      "A": 0.0792
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:1",
+      "A": 0.0396
+     },
+     {
+      "pad": "J2:7",
+      "A": 0.0967
+     },
+     {
+      "pad": "J2:10",
+      "A": 0.1559
+     },
+     {
+      "pad": "J2:21",
+      "A": 0.1402
+     },
+     {
+      "pad": "J2:31",
+      "A": 0.1245
+     },
+     {
+      "pad": "J2:33",
+      "A": 0.1039
+     },
+     {
+      "pad": "J2:39",
+      "A": 0.0392
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 6.853,
+    "moved_pct": -0.8
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail2_GND__the_core_s_return_to_the_tail.png"
+  }
+ ],
+ "rails_since": {
+  "record": "2026-12-22T13:28:53Z",
+  "board_changed": true,
+  "rails": [
+   {
+    "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
+    "change": "same",
+    "was_drop_mV": 23.23,
+    "was_status": "ok"
+   },
+   {
+    "name": "GND: the core's return to the tail",
+    "change": "same",
+    "was_drop_mV": 6.905,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
+}

@@ -16,6 +16,7 @@ HW = os.path.normpath(os.path.join(HERE, '..', '..'))
 OTHER = os.path.join(HW, 'thermal-adapter', 'gen')
 sys.path[:0] = [os.path.join(HW, 'tools'), OTHER]
 NS = uuid.UUID('b2f1f0d4-6f0e-4f43-9f0b-2f7f3f4a6c55')
+TAIL_ORIGIN = 1.45                              # the tail footprint's origin is the middle of its contacts, this far from the tip
 
 
 def _load(name):

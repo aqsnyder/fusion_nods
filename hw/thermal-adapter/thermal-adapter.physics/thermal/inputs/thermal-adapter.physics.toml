@@ -1,0 +1,132 @@
+# Physics checks of the thermal adapter, for kicad-physics.
+# U1 (TPS62826A, 2.2 MHz buck, 5 V to 3.3 V) is the only converter on the board. Its hot loop is the input capacitor
+# through the IC's VIN and GND pins. The limit is a guess for 0603 parts on a 4-layer board with the ground plane
+# 0.2 mm below; tighten it once ripple has been measured at the core (FLIR allows 60 mV peak to peak).
+
+freq = 10e6
+mesh = 0.5
+margin = 1.5                                       # the tool widens it where the result still moves
+
+[[loop]]
+name = "3V3 buck: U1 VIN-GND, input cap C4 (10u 0603)"
+port = "U1:6-4"
+path = ["C4:2-1"]
+max_nH = 3
+
+[[loop]]
+name = "3V3 buck: U1 VIN-GND, bulk input cap C5 (22u 0805)"
+port = "U1:6-4"
+path = ["C5:2-1"]
+
+[rails]
+temp_C = 60                                        # copper near the buck with the core at 0.7 A (heat case below)
+
+# Currents. The core takes about 0.3 A at 3.3 V; 0.7 A is the figure every board of the goggle is built for, its shutter
+# included. The 1.8 V rail: *30 mA* for the buffers at 27 MHz into the host's inputs. Together 0.75 A at 3.3 V, which is
+# 0.55 A at 5 V with the buck at 90 %.
+
+[[rail]]
+name = "VBUS: USB-C to the source jumper"
+from = ["J3:A4", "J3:A9", "J3:B4", "J3:B9"]
+to = ["JP1:1"]
+current_A = 0.55
+max_drop_mV = 15
+
+[[rail]]
+name = "5 V in: source jumper to the eFuse"
+from = ["JP1:2"]
+to = ["U4:6"]
+current_A = 0.55
+max_drop_mV = 15
+
+[[rail]]
+name = "+5V: eFuse to the buck"
+from = ["U4:1"]
+to = ["U1:6"]
+current_A = 0.55
+max_drop_mV = 10
+mesh = 0.125
+
+[[rail]]
+name = "+3V3: inductor to the core switch"
+from = ["L1:2"]
+to = ["U2:1"]
+current_A = 0.75
+max_drop_mV = 10
+
+[[rail]]
+name = "+3V3_CORE: core switch to the current jumper and the 1.8 V regulator"
+from = ["U2:6"]
+loads = { "JP4:1" = 0.7, "U3:1" = 0.03 }
+max_drop_mV = 10
+
+[[rail]]
+name = "Current jumper to the ferrite bead"
+from = ["JP4:2"]
+to = ["FB1:1"]
+current_A = 0.7
+max_drop_mV = 10
+
+[[rail]]
+name = "+3V3_BOSON: ferrite bead to the core's four supply pins"
+from = ["FB1:2"]
+loads = { "J1:2" = 0.175, "J1:4" = 0.175, "J1:6" = 0.175, "J1:8" = 0.175 }
+max_drop_mV = 15
+
+[[rail]]
+name = "GND: the core's return to the buck"
+from = ["J1:1", "J1:3", "J1:5", "J1:7"]
+to = ["U1:4"]
+current_A = 0.7
+max_drop_mV = 10
+mesh = 0.125
+
+[[rail]]
+name = "+1V8: regulator to the buffers"
+from = ["U3:5"]
+loads = { "U6:1" = 0.008, "U7:1" = 0.008, "U8:1" = 0.008, "U9:1" = 0.002, "U10:1" = 0.002, "U11:5" = 0.002 }
+max_drop_mV = 5
+
+# The core's USB 2.0. The pair between the protection and the core is 90 ohm; the lengths off the target are the
+# fan-outs at U5 and J1. At the connector D+ and D- each sit on two contacts, so the copper there is a breakout, not a
+# pair: 5 mm of about 125 ohm, too short to matter at 480 Mbit/s.
+[[line]]
+name = "USB: connector to the protection"
+pair = ["/Power/USBC_D_P", "/Power/USBC_D_N"]
+ohm = 90
+allow_mm = 5.0
+
+[[line]]
+name = "USB: protection to the core"
+pair = ["USB_D_P", "USB_D_N"]
+ohm = 90
+allow_mm = 4.0
+
+# 27 MHz through 33 ohm at the driver: listed for its impedance, without a target
+[[line]]
+name = "Pixel clock, core side"
+nets = ["CMOS_PCLK"]
+
+[[line]]
+name = "Pixel clock, host side"
+nets = ["HOST_PCLK"]
+
+# The bottom layer runs over L3, which is ground with islands of +1V8 and +3V3_BOSON in it. The nets below cross from one
+# piece to the next where the gap is 0.2 to 0.3 mm wide, or change layer 5 to 6 mm from the nearest capacitor. They were
+# looked at one by one: slow lines, supplies, and data lines of the 27 MHz bus behind 33 ohm. The two pixel clocks and the
+# USB pairs are left out on purpose, so a later layout that breaks one of their planes fails.
+[returns]
+accept = ["CMOS_D*", "HOST_D*", "HOST_HSYNC", "HOST_VSYNC", "HOST_VALID", "HOST_EXT_SYNC", "HOST_UART_?X", "BOSON_UART_SIN",
+          "BOSON_RESET_N", "CORE_EN", "VBUS", "+5V_HOST", "+3V3_CORE"]
+max_listed = 0
+
+[thermal]
+mesh = 0.5
+
+[[heat]]
+name = "Core at 0.7 A, on the bench at 30 C"
+watts = { "U1" = 0.25, "L1" = 0.03, "U4" = 0.02, "U2" = 0.03, "U3" = 0.05 }
+rails = true
+ambient_C = 30
+h_W_m2K = 10
+max_C = 95

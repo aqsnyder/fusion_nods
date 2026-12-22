@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:25:57Z",
+ "board": {
+  "file": "camera-flex.kicad_pcb",
+  "sha256": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "camera-flex.physics.toml",
+  "sha256": "4e5337bda7766c89a49d603b10714b87359527c1e34709130417ac053691e65a"
+ },
+ "command": "kicad-physics all camera-flex.kicad_pcb",
+ "check": "returns",
+ "status": "ok",
+ "returns": {
+  "status": "ok",
+  "track_mm": 424.6,
+  "off_mm": 16.8,
+  "layers": [
+   {
+    "layer": "F.Cu",
+    "planes": [
+     "B.Cu"
+    ],
+    "track_mm": 424.6,
+    "off_mm": 16.8
+   }
+  ],
+  "planes": [
+   {
+    "layer": "B.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 221.6
+   }
+  ],
+  "findings": [],
+  "listed": 0,
+  "accepted": 0,
+  "counts": {
+   "split": 0,
+   "gap": 0,
+   "off": 0,
+   "via": 0
+  },
+  "layer_changes": {
+   "judged": 0
+  },
+  "max_listed": 0,
+  "settings": {
+   "plane_mm2": 50.0,
+   "min_way_mm": 2.0,
+   "min_run_mm": 2.0,
+   "via_reach_mm": 5.0
+  },
+  "notes": [],
+  "plots": [
+   "returns_F_Cu.png"
+  ]
+ }
+}

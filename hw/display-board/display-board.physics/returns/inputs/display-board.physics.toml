@@ -48,19 +48,19 @@ max_drop_mV = 50
 [[rail]]
 name = "AVDD: U4 to the screen connector"
 from = ["U4:1"]
-loads = { "J2:6" = 0.036, "J2:7" = 0.036, "J2:8" = 0.036, "J2:71" = 0.036, "J2:72" = 0.036 }
+loads = { "J2:76" = 0.036, "J2:75" = 0.036, "J2:74" = 0.036, "J2:11" = 0.036, "J2:10" = 0.036 }
 max_drop_mV = 30
 
 [[rail]]
 name = "AVEE: U7 to the screen connector"
 from = ["U7:4"]
-loads = { "J2:2" = 0.036, "J2:3" = 0.036, "J2:4" = 0.036, "J2:79" = 0.036, "J2:80" = 0.036 }
+loads = { "J2:80" = 0.036, "J2:79" = 0.036, "J2:78" = 0.036, "J2:3" = 0.036, "J2:2" = 0.036 }
 max_drop_mV = 40
 
 [[rail]]
 name = "+1V8: L1 to the screen connector"
 from = ["L1:2"]
-loads = { "J2:26" = 0.05, "J2:27" = 0.05, "J2:64" = 0.05, "J2:65" = 0.05 }
+loads = { "J2:56" = 0.05, "J2:55" = 0.05, "J2:18" = 0.05, "J2:17" = 0.05 }
 max_drop_mV = 30
 
 [thermal]

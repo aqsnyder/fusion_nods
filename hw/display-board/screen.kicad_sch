@@ -855,7 +855,7 @@
 							)
 						)
 					)
-					(number "26"
+					(number "17"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -874,7 +874,7 @@
 							)
 						)
 					)
-					(number "27"
+					(number "18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -893,7 +893,7 @@
 							)
 						)
 					)
-					(number "64"
+					(number "55"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -912,7 +912,7 @@
 							)
 						)
 					)
-					(number "65"
+					(number "56"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -930,7 +930,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -949,7 +949,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -968,7 +968,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "74"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -987,7 +987,7 @@
 							)
 						)
 					)
-					(number "71"
+					(number "75"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1006,7 +1006,7 @@
 							)
 						)
 					)
-					(number "72"
+					(number "76"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1062,7 +1062,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "78"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1118,7 +1118,7 @@
 							)
 						)
 					)
-					(number "5"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1137,7 +1137,7 @@
 							)
 						)
 					)
-					(number "78"
+					(number "77"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1192,7 +1192,7 @@
 							)
 						)
 					)
-					(number "30"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1211,7 +1211,7 @@
 							)
 						)
 					)
-					(number "31"
+					(number "51"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1230,7 +1230,7 @@
 							)
 						)
 					)
-					(number "75"
+					(number "52"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1248,7 +1248,7 @@
 							)
 						)
 					)
-					(number "32"
+					(number "50"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1266,7 +1266,7 @@
 							)
 						)
 					)
-					(number "67"
+					(number "15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1284,7 +1284,7 @@
 							)
 						)
 					)
-					(number "73"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1302,7 +1302,7 @@
 							)
 						)
 					)
-					(number "25"
+					(number "57"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1320,7 +1320,7 @@
 							)
 						)
 					)
-					(number "24"
+					(number "58"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1338,7 +1338,7 @@
 							)
 						)
 					)
-					(number "14"
+					(number "68"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1356,7 +1356,7 @@
 							)
 						)
 					)
-					(number "12"
+					(number "70"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1374,7 +1374,7 @@
 							)
 						)
 					)
-					(number "13"
+					(number "69"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1392,7 +1392,7 @@
 							)
 						)
 					)
-					(number "15"
+					(number "67"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1410,7 +1410,7 @@
 							)
 						)
 					)
-					(number "20"
+					(number "62"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1428,7 +1428,7 @@
 							)
 						)
 					)
-					(number "19"
+					(number "63"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1446,7 +1446,7 @@
 							)
 						)
 					)
-					(number "16"
+					(number "66"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1464,7 +1464,7 @@
 							)
 						)
 					)
-					(number "22"
+					(number "60"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1482,7 +1482,7 @@
 							)
 						)
 					)
-					(number "21"
+					(number "61"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1500,7 +1500,7 @@
 							)
 						)
 					)
-					(number "66"
+					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1518,7 +1518,7 @@
 							)
 						)
 					)
-					(number "62"
+					(number "20"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1536,7 +1536,7 @@
 							)
 						)
 					)
-					(number "61"
+					(number "21"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1554,7 +1554,7 @@
 							)
 						)
 					)
-					(number "59"
+					(number "23"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1572,7 +1572,7 @@
 							)
 						)
 					)
-					(number "58"
+					(number "24"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1590,7 +1590,7 @@
 							)
 						)
 					)
-					(number "56"
+					(number "26"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1608,7 +1608,7 @@
 							)
 						)
 					)
-					(number "55"
+					(number "27"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1626,7 +1626,7 @@
 							)
 						)
 					)
-					(number "53"
+					(number "29"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1644,7 +1644,7 @@
 							)
 						)
 					)
-					(number "52"
+					(number "30"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1662,7 +1662,7 @@
 							)
 						)
 					)
-					(number "50"
+					(number "32"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1680,7 +1680,7 @@
 							)
 						)
 					)
-					(number "49"
+					(number "33"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1698,7 +1698,7 @@
 							)
 						)
 					)
-					(number "47"
+					(number "35"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1716,7 +1716,7 @@
 							)
 						)
 					)
-					(number "46"
+					(number "36"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1734,7 +1734,7 @@
 							)
 						)
 					)
-					(number "44"
+					(number "38"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1752,7 +1752,7 @@
 							)
 						)
 					)
-					(number "43"
+					(number "39"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1788,7 +1788,7 @@
 							)
 						)
 					)
-					(number "40"
+					(number "42"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1806,7 +1806,7 @@
 							)
 						)
 					)
-					(number "38"
+					(number "44"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1824,7 +1824,7 @@
 							)
 						)
 					)
-					(number "37"
+					(number "45"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1842,7 +1842,7 @@
 							)
 						)
 					)
-					(number "35"
+					(number "47"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1860,7 +1860,7 @@
 							)
 						)
 					)
-					(number "34"
+					(number "48"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1878,26 +1878,7 @@
 							)
 						)
 					)
-					(number "28"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -8.89 -33.02 90)
-					(length 2.54)
-					(hide yes)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "29"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1916,7 +1897,7 @@
 							)
 						)
 					)
-					(number "76"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1935,7 +1916,26 @@
 							)
 						)
 					)
-					(number "77"
+					(number "53"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -8.89 -33.02 90)
+					(length 2.54)
+					(hide yes)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "54"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1953,7 +1953,7 @@
 							)
 						)
 					)
-					(number "9"
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1972,7 +1972,7 @@
 							)
 						)
 					)
-					(number "10"
+					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1991,7 +1991,7 @@
 							)
 						)
 					)
-					(number "11"
+					(number "71"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2010,7 +2010,7 @@
 							)
 						)
 					)
-					(number "69"
+					(number "72"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2029,7 +2029,7 @@
 							)
 						)
 					)
-					(number "70"
+					(number "73"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2047,7 +2047,7 @@
 							)
 						)
 					)
-					(number "68"
+					(number "14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2065,26 +2065,7 @@
 							)
 						)
 					)
-					(number "33"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -1.27 -33.02 90)
-					(length 2.54)
-					(hide yes)
-					(name "MVSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "36"
+					(number "19"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2103,7 +2084,7 @@
 							)
 						)
 					)
-					(number "39"
+					(number "22"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2122,7 +2103,7 @@
 							)
 						)
 					)
-					(number "42"
+					(number "25"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2141,7 +2122,7 @@
 							)
 						)
 					)
-					(number "45"
+					(number "28"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2160,7 +2141,7 @@
 							)
 						)
 					)
-					(number "48"
+					(number "31"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2179,7 +2160,7 @@
 							)
 						)
 					)
-					(number "51"
+					(number "34"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2198,7 +2179,7 @@
 							)
 						)
 					)
-					(number "54"
+					(number "37"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2217,7 +2198,7 @@
 							)
 						)
 					)
-					(number "57"
+					(number "40"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2236,7 +2217,7 @@
 							)
 						)
 					)
-					(number "60"
+					(number "43"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2255,7 +2236,26 @@
 							)
 						)
 					)
-					(number "63"
+					(number "46"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -1.27 -33.02 90)
+					(length 2.54)
+					(hide yes)
+					(name "MVSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "49"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2273,7 +2273,7 @@
 							)
 						)
 					)
-					(number "74"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2291,7 +2291,7 @@
 							)
 						)
 					)
-					(number "23"
+					(number "59"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2309,7 +2309,7 @@
 							)
 						)
 					)
-					(number "18"
+					(number "64"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2327,7 +2327,7 @@
 							)
 						)
 					)
-					(number "17"
+					(number "65"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2806,7 +2806,7 @@
 		)
 		(uuid "f7f06ed2-c16e-5c19-a04f-f998fd9cc4a2")
 	)
-	(text "Contact n of J2 touches finger 82 - n of the tail, whose contacts face the board after the fold"
+	(text "Contact n of J2 touches finger n of the tail, whose contacts face the board"
 		(exclude_from_sim no)
 		(at 22.32 43.1 0)
 		(effects
@@ -2816,7 +2816,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "dca626d7-2f40-5cf8-9529-04632503f99f")
+		(uuid "68b7cd56-e993-55c5-a8f8-6ceea15c3ee9")
 	)
 	(text "OTP_PWR, EN_EXT_VDD, EN_AOI and IF_SEL are strapped to ground: internal VDD, D-PHY."
 		(exclude_from_sim no)
@@ -5011,188 +5011,17 @@
 				)
 			)
 		)
-		(pin "26"
-			(uuid "f037d909-6c21-5ab2-90d0-a311f1bfe706")
+		(pin "17"
+			(uuid "4b610ace-6a68-5840-89c8-8e309b41707c")
 		)
-		(pin "27"
-			(uuid "921190ad-6d6e-50dc-9852-14fe3127c800")
-		)
-		(pin "64"
-			(uuid "ba4d5618-292c-5a58-9f89-55abf30fa944")
-		)
-		(pin "65"
-			(uuid "e14a5914-4a96-57fb-a96a-92e94d78beb6")
-		)
-		(pin "6"
-			(uuid "69b6415d-2e12-5db7-abe6-c8b3463f845f")
-		)
-		(pin "7"
-			(uuid "bbf8133c-e89d-51e1-bdd7-f373782cc729")
-		)
-		(pin "8"
-			(uuid "32a2f5c8-0fa7-5db2-b717-c8d7c143fb5f")
-		)
-		(pin "71"
-			(uuid "8c125402-1a7b-5716-96fe-54291105adf5")
-		)
-		(pin "72"
-			(uuid "29cf8d60-0636-5fc5-bf7d-b47e9ec94cb8")
-		)
-		(pin "2"
-			(uuid "c3ddee35-527f-5ac9-a09b-9c7e1097233c")
-		)
-		(pin "3"
-			(uuid "4efb3ac2-8928-51e6-a83a-48e507d88e35")
-		)
-		(pin "4"
-			(uuid "7f909c1f-cd6e-5eb0-b37e-b17d57b7f850")
-		)
-		(pin "79"
-			(uuid "e6e5ea51-e0d2-5caa-a13a-345d163920c0")
-		)
-		(pin "80"
-			(uuid "58dfbdfd-9325-52bb-ad2c-8301a73fc5da")
-		)
-		(pin "5"
-			(uuid "0637a897-cb53-5345-bb8c-98a9440cafa1")
-		)
-		(pin "78"
-			(uuid "a6c6b093-17b2-53c1-8baf-9b06294ea6f0")
-		)
-		(pin "1"
-			(uuid "096b0320-43e6-5c0b-b755-b671771fc39d")
-		)
-		(pin "81"
-			(uuid "fdce0f80-5009-5718-9b1b-9e5be526ef72")
-		)
-		(pin "30"
-			(uuid "0f80a8c0-8414-5654-a6b2-5441511a697c")
-		)
-		(pin "31"
-			(uuid "c2b540f1-c73e-508e-8bca-7bfc2b3303fd")
-		)
-		(pin "75"
-			(uuid "14c8851b-2ce4-5f27-aff8-25079ded6dfe")
-		)
-		(pin "32"
-			(uuid "0c666cd4-cf75-5446-afaf-d61e1d273409")
-		)
-		(pin "67"
-			(uuid "a28cf75d-7e46-5745-b281-5d97cb5862b9")
-		)
-		(pin "73"
-			(uuid "031b1a73-77e1-5634-8bf8-a55d90961e12")
-		)
-		(pin "25"
-			(uuid "f0e14e76-34cd-5757-9883-9582379e7174")
-		)
-		(pin "24"
-			(uuid "48b4a924-71b6-5391-8db3-13feb1ac7b29")
-		)
-		(pin "14"
-			(uuid "387e366f-77d6-5333-96bf-145992811f1e")
-		)
-		(pin "12"
-			(uuid "25b86a64-e729-561c-a070-cec297719bd2")
-		)
-		(pin "13"
-			(uuid "799b6c18-d50f-5a46-985b-337d3ece6377")
-		)
-		(pin "15"
-			(uuid "352dbee4-d864-56b4-8bb0-2c3c8cd81ff1")
-		)
-		(pin "20"
-			(uuid "c325f135-c875-58c6-99ed-17fb77a325c6")
-		)
-		(pin "19"
-			(uuid "ec618f72-fae3-546c-8882-932e738f0bb3")
-		)
-		(pin "16"
-			(uuid "fc53c170-b924-5a2f-8b9c-40520cd5a990")
-		)
-		(pin "22"
-			(uuid "ac233080-7a00-51e9-9895-d1191e8f68a9")
-		)
-		(pin "21"
-			(uuid "539a506e-110d-5dd6-81b0-2d21391a7f76")
-		)
-		(pin "66"
-			(uuid "ba0dca27-e900-58e1-8352-f4362b896f01")
-		)
-		(pin "62"
-			(uuid "5a63ffdc-dbbc-588c-900d-65cd07f4a429")
-		)
-		(pin "61"
-			(uuid "70976e17-58cf-5e38-8889-e565a11229cf")
-		)
-		(pin "59"
-			(uuid "1b07f388-ccd6-5c34-8d06-38208d729414")
-		)
-		(pin "58"
-			(uuid "97741899-75be-5380-95bd-a991c580c146")
-		)
-		(pin "56"
-			(uuid "00b8d40c-090a-5408-8597-167fcbdf44a2")
+		(pin "18"
+			(uuid "3a9d6676-3f6b-51c0-8001-2b854eab8c32")
 		)
 		(pin "55"
 			(uuid "ce499d65-a23d-58b6-8521-e035f497e357")
 		)
-		(pin "53"
-			(uuid "f114250a-c022-5eb5-a12e-74e0db975abc")
-		)
-		(pin "52"
-			(uuid "8e05b421-55c8-5ea7-a0f3-a7589232c524")
-		)
-		(pin "50"
-			(uuid "9e4f3fc6-4321-591e-8190-ef45f759154c")
-		)
-		(pin "49"
-			(uuid "ea216934-7cc6-5b71-be58-ebcb7af135b3")
-		)
-		(pin "47"
-			(uuid "e3d6eb9a-8430-5c57-b17f-19581566d222")
-		)
-		(pin "46"
-			(uuid "88d9655d-fd99-5080-b861-c91c9fafd2c5")
-		)
-		(pin "44"
-			(uuid "62ceaadb-aaac-5a63-93d1-ba8bf100efd6")
-		)
-		(pin "43"
-			(uuid "f0a5ff8c-1bf6-53d5-9bd3-b580d97fc43b")
-		)
-		(pin "41"
-			(uuid "cedbf903-13cd-53cc-a6fc-b591f6671f79")
-		)
-		(pin "40"
-			(uuid "83ee012a-1988-5841-9cf8-724fa195b56e")
-		)
-		(pin "38"
-			(uuid "33d4be2f-29be-581b-bf92-70b82b0b456c")
-		)
-		(pin "37"
-			(uuid "8ddd0cd2-01b2-5480-8895-233584b76fcd")
-		)
-		(pin "35"
-			(uuid "cefeb47c-ab64-577f-91e9-c824c8698372")
-		)
-		(pin "34"
-			(uuid "46f42d53-b5ba-5127-b0a0-80436ea3243b")
-		)
-		(pin "28"
-			(uuid "6901698b-a22b-5368-91da-eb7a12a52de1")
-		)
-		(pin "29"
-			(uuid "9b58756c-5200-5bf6-bc80-2a0c98283066")
-		)
-		(pin "76"
-			(uuid "38b34a13-3d85-5939-af4f-aa044453cc13")
-		)
-		(pin "77"
-			(uuid "cc52392e-e1d9-52ed-a183-971d527f6b9c")
-		)
-		(pin "9"
-			(uuid "8eb26cc0-351e-5680-b3cd-77276a6c7eda")
+		(pin "56"
+			(uuid "00b8d40c-090a-5408-8597-167fcbdf44a2")
 		)
 		(pin "10"
 			(uuid "fa9bd18c-ea08-5502-8d42-bbc39654ffb5")
@@ -5200,59 +5029,230 @@
 		(pin "11"
 			(uuid "16f7e2e5-a92d-54ec-b195-23c866ae7b2c")
 		)
-		(pin "69"
-			(uuid "2eb3c9fd-dc41-59d1-a58e-2bbac41100a5")
+		(pin "74"
+			(uuid "2bf233c5-7065-5167-a15c-10f3489ed04a")
 		)
-		(pin "70"
-			(uuid "d2f33f7b-b625-5127-adff-5759fe92057e")
+		(pin "75"
+			(uuid "14c8851b-2ce4-5f27-aff8-25079ded6dfe")
 		)
-		(pin "68"
-			(uuid "f82608c5-0b53-5014-98bf-bf08c9c719cf")
+		(pin "76"
+			(uuid "38b34a13-3d85-5939-af4f-aa044453cc13")
 		)
-		(pin "33"
-			(uuid "48b90de2-1acd-5608-beab-e9698a9a33bc")
+		(pin "2"
+			(uuid "c3ddee35-527f-5ac9-a09b-9c7e1097233c")
 		)
-		(pin "36"
-			(uuid "64de91ce-ed6c-5f7e-b6b1-f51ac95eb0b4")
+		(pin "3"
+			(uuid "4efb3ac2-8928-51e6-a83a-48e507d88e35")
 		)
-		(pin "39"
-			(uuid "6e0afd65-4c93-587c-9f0b-909ce26697d6")
+		(pin "78"
+			(uuid "a6c6b093-17b2-53c1-8baf-9b06294ea6f0")
 		)
-		(pin "42"
-			(uuid "fb83567b-ac17-5529-9c45-b281433f8b8c")
+		(pin "79"
+			(uuid "e6e5ea51-e0d2-5caa-a13a-345d163920c0")
 		)
-		(pin "45"
-			(uuid "b09a0438-6c9a-5bfa-98ac-a34aedeccd85")
+		(pin "80"
+			(uuid "58dfbdfd-9325-52bb-ad2c-8301a73fc5da")
 		)
-		(pin "48"
-			(uuid "b4e1462b-cfea-5a44-860b-7812557075ca")
+		(pin "4"
+			(uuid "7f909c1f-cd6e-5eb0-b37e-b17d57b7f850")
+		)
+		(pin "77"
+			(uuid "cc52392e-e1d9-52ed-a183-971d527f6b9c")
+		)
+		(pin "1"
+			(uuid "096b0320-43e6-5c0b-b755-b671771fc39d")
+		)
+		(pin "81"
+			(uuid "fdce0f80-5009-5718-9b1b-9e5be526ef72")
+		)
+		(pin "7"
+			(uuid "bbf8133c-e89d-51e1-bdd7-f373782cc729")
 		)
 		(pin "51"
 			(uuid "021a4526-6044-53e8-8211-b7d7d799f9ed")
 		)
-		(pin "54"
-			(uuid "7dad2477-57d5-56c6-8277-f1756acb5a26")
+		(pin "52"
+			(uuid "8e05b421-55c8-5ea7-a0f3-a7589232c524")
+		)
+		(pin "50"
+			(uuid "9e4f3fc6-4321-591e-8190-ef45f759154c")
+		)
+		(pin "15"
+			(uuid "352dbee4-d864-56b4-8bb0-2c3c8cd81ff1")
+		)
+		(pin "9"
+			(uuid "8eb26cc0-351e-5680-b3cd-77276a6c7eda")
 		)
 		(pin "57"
 			(uuid "7b17744b-9d0b-57ef-a69a-37d0070235f0")
 		)
-		(pin "60"
-			(uuid "ec506a8e-dad1-5910-a64c-176a6835e279")
+		(pin "58"
+			(uuid "97741899-75be-5380-95bd-a991c580c146")
+		)
+		(pin "68"
+			(uuid "f82608c5-0b53-5014-98bf-bf08c9c719cf")
+		)
+		(pin "70"
+			(uuid "d2f33f7b-b625-5127-adff-5759fe92057e")
+		)
+		(pin "69"
+			(uuid "2eb3c9fd-dc41-59d1-a58e-2bbac41100a5")
+		)
+		(pin "67"
+			(uuid "a28cf75d-7e46-5745-b281-5d97cb5862b9")
+		)
+		(pin "62"
+			(uuid "5a63ffdc-dbbc-588c-900d-65cd07f4a429")
 		)
 		(pin "63"
 			(uuid "ba6c111d-ca1d-54c2-b9b1-535e1475d9e4")
 		)
-		(pin "74"
-			(uuid "2bf233c5-7065-5167-a15c-10f3489ed04a")
+		(pin "66"
+			(uuid "ba0dca27-e900-58e1-8352-f4362b896f01")
+		)
+		(pin "60"
+			(uuid "ec506a8e-dad1-5910-a64c-176a6835e279")
+		)
+		(pin "61"
+			(uuid "70976e17-58cf-5e38-8889-e565a11229cf")
+		)
+		(pin "16"
+			(uuid "fc53c170-b924-5a2f-8b9c-40520cd5a990")
+		)
+		(pin "20"
+			(uuid "c325f135-c875-58c6-99ed-17fb77a325c6")
+		)
+		(pin "21"
+			(uuid "539a506e-110d-5dd6-81b0-2d21391a7f76")
 		)
 		(pin "23"
 			(uuid "71a436c0-0f79-5d27-928e-a35a3aa4bdd8")
 		)
-		(pin "18"
-			(uuid "3a9d6676-3f6b-51c0-8001-2b854eab8c32")
+		(pin "24"
+			(uuid "48b4a924-71b6-5391-8db3-13feb1ac7b29")
 		)
-		(pin "17"
-			(uuid "4b610ace-6a68-5840-89c8-8e309b41707c")
+		(pin "26"
+			(uuid "f037d909-6c21-5ab2-90d0-a311f1bfe706")
+		)
+		(pin "27"
+			(uuid "921190ad-6d6e-50dc-9852-14fe3127c800")
+		)
+		(pin "29"
+			(uuid "9b58756c-5200-5bf6-bc80-2a0c98283066")
+		)
+		(pin "30"
+			(uuid "0f80a8c0-8414-5654-a6b2-5441511a697c")
+		)
+		(pin "32"
+			(uuid "0c666cd4-cf75-5446-afaf-d61e1d273409")
+		)
+		(pin "33"
+			(uuid "48b90de2-1acd-5608-beab-e9698a9a33bc")
+		)
+		(pin "35"
+			(uuid "cefeb47c-ab64-577f-91e9-c824c8698372")
+		)
+		(pin "36"
+			(uuid "64de91ce-ed6c-5f7e-b6b1-f51ac95eb0b4")
+		)
+		(pin "38"
+			(uuid "33d4be2f-29be-581b-bf92-70b82b0b456c")
+		)
+		(pin "39"
+			(uuid "6e0afd65-4c93-587c-9f0b-909ce26697d6")
+		)
+		(pin "41"
+			(uuid "cedbf903-13cd-53cc-a6fc-b591f6671f79")
+		)
+		(pin "42"
+			(uuid "fb83567b-ac17-5529-9c45-b281433f8b8c")
+		)
+		(pin "44"
+			(uuid "62ceaadb-aaac-5a63-93d1-ba8bf100efd6")
+		)
+		(pin "45"
+			(uuid "b09a0438-6c9a-5bfa-98ac-a34aedeccd85")
+		)
+		(pin "47"
+			(uuid "e3d6eb9a-8430-5c57-b17f-19581566d222")
+		)
+		(pin "48"
+			(uuid "b4e1462b-cfea-5a44-860b-7812557075ca")
+		)
+		(pin "5"
+			(uuid "0637a897-cb53-5345-bb8c-98a9440cafa1")
+		)
+		(pin "6"
+			(uuid "69b6415d-2e12-5db7-abe6-c8b3463f845f")
+		)
+		(pin "53"
+			(uuid "f114250a-c022-5eb5-a12e-74e0db975abc")
+		)
+		(pin "54"
+			(uuid "7dad2477-57d5-56c6-8277-f1756acb5a26")
+		)
+		(pin "12"
+			(uuid "25b86a64-e729-561c-a070-cec297719bd2")
+		)
+		(pin "13"
+			(uuid "799b6c18-d50f-5a46-985b-337d3ece6377")
+		)
+		(pin "71"
+			(uuid "8c125402-1a7b-5716-96fe-54291105adf5")
+		)
+		(pin "72"
+			(uuid "29cf8d60-0636-5fc5-bf7d-b47e9ec94cb8")
+		)
+		(pin "73"
+			(uuid "031b1a73-77e1-5634-8bf8-a55d90961e12")
+		)
+		(pin "14"
+			(uuid "387e366f-77d6-5333-96bf-145992811f1e")
+		)
+		(pin "19"
+			(uuid "ec618f72-fae3-546c-8882-932e738f0bb3")
+		)
+		(pin "22"
+			(uuid "ac233080-7a00-51e9-9895-d1191e8f68a9")
+		)
+		(pin "25"
+			(uuid "f0e14e76-34cd-5757-9883-9582379e7174")
+		)
+		(pin "28"
+			(uuid "6901698b-a22b-5368-91da-eb7a12a52de1")
+		)
+		(pin "31"
+			(uuid "c2b540f1-c73e-508e-8bca-7bfc2b3303fd")
+		)
+		(pin "34"
+			(uuid "46f42d53-b5ba-5127-b0a0-80436ea3243b")
+		)
+		(pin "37"
+			(uuid "8ddd0cd2-01b2-5480-8895-233584b76fcd")
+		)
+		(pin "40"
+			(uuid "83ee012a-1988-5841-9cf8-724fa195b56e")
+		)
+		(pin "43"
+			(uuid "f0a5ff8c-1bf6-53d5-9bd3-b580d97fc43b")
+		)
+		(pin "46"
+			(uuid "88d9655d-fd99-5080-b861-c91c9fafd2c5")
+		)
+		(pin "49"
+			(uuid "ea216934-7cc6-5b71-be58-ebcb7af135b3")
+		)
+		(pin "8"
+			(uuid "32a2f5c8-0fa7-5db2-b717-c8d7c143fb5f")
+		)
+		(pin "59"
+			(uuid "1b07f388-ccd6-5c34-8d06-38208d729414")
+		)
+		(pin "64"
+			(uuid "ba4d5618-292c-5a58-9f89-55abf30fa944")
+		)
+		(pin "65"
+			(uuid "e14a5914-4a96-57fb-a96a-92e94d78beb6")
 		)
 		(instances
 			(project "display-board"

@@ -1,0 +1,39 @@
+# Circuit check of the thermal flex, for kicad-spice. Its only circuit: two dividers from the core's 3.3 V that take the place
+# of FLIR's pull-ups to 1.8 V, on UART_SIN (J1 pin 33) and on pin 58. No core pin may see more than 1.98 V.
+
+[[circuit]]
+name = "Pull-ups"
+refs = ["R1", "R2", "R3", "R4", "C1", "C2", "C3"]
+sources = { "+3V3_CORE" = 3.32 }
+
+  [[circuit.analysis]]
+  name = "Nominal"
+  type = "op"
+  probes = ["R1.2", "R3.2"]
+  checks = [
+    { probe = "R1.2", measure = "v", min = 1.76, max = 1.86 },
+    { probe = "R3.2", measure = "v", min = 1.76, max = 1.86 },
+  ]
+
+  [[circuit.analysis]]
+  name = "Supply at 3.46 V, resistors 1 % off the wrong way"
+  type = "op"
+  sources = { "+3V3_CORE" = 3.46 }
+  values = { R1 = "9.9k", R2 = "12.12k", R3 = "9.9k", R4 = "12.12k" }
+  probes = ["R1.2", "R3.2"]
+  checks = [
+    { probe = "R1.2", measure = "v", max = 1.98 },
+    { probe = "R3.2", measure = "v", max = 1.98 },
+  ]
+
+  # A core input takes 1.17 V as high (0.65 of 1.8 V). FLIR allows 4.7 to 10 k; behind the divider it is 5.5 k
+  [[circuit.analysis]]
+  name = "Supply at 3.14 V, resistors 1 % off the other way"
+  type = "op"
+  sources = { "+3V3_CORE" = 3.14 }
+  values = { R1 = "10.1k", R2 = "11.88k", R3 = "10.1k", R4 = "11.88k" }
+  probes = ["R1.2", "R3.2"]
+  checks = [
+    { probe = "R1.2", measure = "v", min = 1.62 },
+    { probe = "R3.2", measure = "v", min = 1.62 },
+  ]

@@ -4,9 +4,9 @@
 SCREEN is the pin list of the screen. Aaron decided on 2026-12-22 that it may be public (D-55); the seller's datasheet itself
 is not copied here.
 """
-# what each finger of the screen's 81-way tail is. The tail comes over the board's top edge and folds down, its contacts
-# toward the board, so finger 1 lies at the screen's left (seen from the front) where J2 has contact 81: contact k of J2
-# touches finger 82 - k. Odd stays odd, so the two rows of contacts fit.
+# what each finger of the screen's 81-way tail is. The tail comes over the board's top edge with its contacts toward the
+# board, and contact k of J2 touches finger k: JAE and the screen's maker both number from the right, seen on the contacts
+# with the tip down. J2 opens to the top, so its contact 1 is at the left and the odd contacts are the lower row.
 FINGER = {
     'VCOM': [1, 81], 'AVEE': [2, 3, 78, 79, 80], 'ELVDD': [4, 77], 'VDD': [7, 51, 52], 'OTP_VDD2': [9],
     'AVDD': [10, 11, 74, 75, 76], 'OVDD': [15], 'VDDI': [17, 18, 55, 56], 'MVDD': [50], 'VGMP': [57], 'VGSP': [58],
@@ -20,7 +20,7 @@ FINGER = {
     'B_D3_P': [35], 'B_D3_N': [36], 'B_D0_P': [38], 'B_D0_N': [39], 'B_CLK_P': [41], 'B_CLK_N': [42],
     'B_D1_P': [44], 'B_D1_N': [45], 'B_D2_P': [47], 'B_D2_N': [48],
 }
-SCREEN = {net: sorted(82 - f for f in fs) for net, fs in FINGER.items()}          # by contact of J2
+SCREEN = FINGER                                                 # by contact of J2
 LANES = ['%s_%s_%s' % (p, l, s) for p in 'AB' for l in ('D3', 'D0', 'CLK', 'D1', 'D2') for s in 'PN']
 
 # The pod cable, wire by wire, from the left of J1 on this board. The shell's ground pads stand close to the contacts, so a

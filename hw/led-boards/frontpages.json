@@ -26,7 +26,6 @@
   "ordering": [
     "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). Aluminium core, 1.0 mm, 1 oz, black mask.",
     "Three outlines in one file: order as a panel with tabs. One set needs the flood outline twice and the spot outline once.",
-    "Check the LED's land pattern against the datasheet first (Q-70).",
     "Do not order without Aaron's go-ahead."
   ],
   "labels": {
