@@ -18,16 +18,18 @@ limits and connector places come from the [mechanical model](mechanical.md), v0.
 | A. Main | `hw/main-board/` | 1 | Ti180 in the J484 package (D-32), LPDDR4, configuration flash, MCU, IMU, regulators, the thermal core's clean 3.3 V, USB-C | 92.4 x 24.0 mm, 1.6 mm, 8 layers or more, 0.8 mm BGA, controlled impedance | Not started. The development kit stands in |
 | B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md). A bought module stands in on the bench |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
-| C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 19.6 mm wide at the core, 12.0 mm at the tail | Not started |
+| C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
 | D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | Not started |
 | E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 56.0 x 15.2 mm, 1.2 mm, 4 layers | In its own pull request |
 | F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two LED drivers | 25.6 x 23.1 mm, 1.0 mm, 4 layers | In its own pull request |
-| Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 mm wide | Not started |
-| LED boards | `hw/led-boards/` | 2 + 1 | One infrared LED each | 1.0 mm aluminium core; 7.4 x 7.9 mm (flood) and 9 mm round (spot) | Not started |
+| Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 x 25.1 mm | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md) |
+| LED boards | `hw/led-boards/` | 2 + 1 | One infrared LED each | 1.0 mm aluminium core; 7.4 x 7.9 mm (flood) and 9 mm round (spot) | **Revision 0.1 drawn and laid out, in review**, but the LED's pads are an estimate (Q-70). [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/led-boards/README.md) |
 
 The bench adapter and the thermal flex are the two forms of board C. The adapter protects the core from an unproven host, so it
 buffers every signal. In the goggle there is no room for that and less need: board A has one fixed 1.8 V bank for the core.
 They are the only boards that change if the thermal core changes (THM-3).
+
+![The thermal flex, the camera flex and the infrared light boards at one scale](assets/img/flexes-and-lights.png)
 
 ## What joins them in the goggle
 
@@ -45,7 +47,7 @@ flowchart LR
 |---|---|---|---|
 | A to D, one per eye | I-PEX CABLINE-CA II, 30 way, receptacle 20682-030E-02 on both boards | Stock 100 mm micro-coax cable [82287-100B-02-D](https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535), wired in reverse: pin n on A is pin 31 - n on D | Takes the 7 mm slide of each pod in any direction, which a flat flex can't. The run is about 60 mm, so there is slack for the slide |
 | B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
-| Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26-39S-0.3SHW on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
+| Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26W-39S-0.3SHW(60) on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
 | A to F | Hirose FH12-20S-0.5SH on both boards | One-layer flat flex, 0.5 mm pitch | Slow signals and battery power. Pin list in board F's notes (D-40) |
 | E to A | Molex Pico-EZmate 78171-0006 on A | Six-core cable to the JST GH plug of board E at the rear of the helmet (D-37) | A side-entry JST GH is 4.25 mm high and does not fit on A |
 | F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
@@ -93,20 +95,22 @@ A holds `INCK`, `XVS`, `XHS` and `XCLR` low until B is on: no input of the senso
 
 ### Thermal core to A
 
+Pin 1 is at the wearer's right.
+
 | Pins on A | Signal (core pin) |
 |---|---|
-| 2-6 | `VALID` (78), `D0` (77), `HSYNC` (73), `EXT_SYNC` (72), `D1` (62) |
-| 8 | `PCLK` (55), a ground on each side |
-| 10-18 | `D3` (56), `VSYNC` (53), `D2` (51), `D12` (47), `D11` (48), `D10` (45), `D9` (46), `UART_SOUT` (43), `D13` (41) |
-| 20-28 | `D15` (38), `UART_SIN` (33), `D7` (31), `D6` (32), `D4` (27), `D5` (28), `D8` (25), `RESET` (24), `D14` (21) |
-| 29 | `USB_VBUS` (15) |
-| 31, 32 | `USB_D_P` (11), `USB_D_N` (9), 90 ohm |
-| 34-38 | `3V3_CORE` (2, 4, 6, 8), five contacts, 0.7 A |
-| 1, 7, 9, 19, 30, 33, 39 | Ground |
+| 2-6 | `3V3_CORE` (2, 4, 6, 8), five contacts, 0.7 A |
+| 8, 9 | `USB_D_N` (9), `USB_D_P` (11), 90 ohm |
+| 11 | `USB_VBUS` (15) |
+| 12-20 | `D14` (21), `RESET` (24), `D8` (25), `D5` (28), `D4` (27), `D6` (32), `D7` (31), `UART_SIN` (33), `D15` (38) |
+| 22-30 | `D13` (41), `UART_SOUT` (43), `D9` (46), `D10` (45), `D11` (48), `D12` (47), `D2` (51), `VSYNC` (53), `D3` (56) |
+| 32 | `PCLK` (55), a ground on each side |
+| 34-38 | `D1` (62), `EXT_SYNC` (72), `HSYNC` (73), `D0` (77), `VALID` (78) |
+| 1, 7, 10, 21, 31, 33, 39 | Ground |
 
-The order follows the core's own connector from the wearer's left to the wearer's right, so no conductor crosses another.
-Board A makes `3V3_CORE` (3.14 to 3.46 V, 60 mV of ripple, up in 1 ms or less) and must not drive `UART_SIN`, `RESET` or
-`EXT_SYNC` while it is off. `RESET` is pulled low by an open drain and never pulled up. The core's pins stand 1.98 V at
+The order follows the core's own connector, so no conductor crosses another. Board A makes `3V3_CORE` (3.14 to 3.46 V, 60 mV of
+ripple, up in 1 ms or less) and must not drive `UART_SIN`, `RESET` or `EXT_SYNC` while it is off. `RESET` is pulled low by an open
+drain and never pulled up. The pull-up FLIR asks for on `UART_SIN` is on the flex; A fits none. The core's pins stand 1.98 V at
 most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 
 ### Battery to A

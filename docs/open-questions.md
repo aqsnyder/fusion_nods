@@ -63,6 +63,8 @@ affected page, and strike the row here. Section numbers refer to the [study](01-
 | Q-34 | Is the 6 mm f/1.0 board lens sharp enough, and do visible light and the 858 nm illuminator focus in the same place? | The maker gives no curve for either. Buy one ([about $25](https://www.ebay.com/itm/235034746328)), put it on a bought IMX585 module, photograph a test chart in daylight and by the illuminator. If it fails, an 8 mm f/1.4 C-mount lens gives 69 x 43 degrees, but a C-mount lens is much longer and the housing changes |
 | Q-35 | How the development kit drives a 1.03" screen: which of its connectors carry two hard MIPI transmitters, and what adapter leads from there to the 30-way pod cable? | Efinix's kit schematic, when board D is drawn |
 | Q-36 | Where do board D's KiCad files live? The screen's datasheet, which its seller offers for download, says it may not be copied without the maker's permission, and the schematic would show its pin list | Aaron, asked 2026-12-22. Until then nothing from that datasheet goes into this repository |
+| Q-70 | Does the footprint of the infrared LED match ams OSRAM's own solder pad drawing? | The pads on the light boards are an estimate. The drawing is a picture inside the [datasheet](https://look.ams-osram.com/asset/f713c97d-5305-4991-9b77-d3424ad3044a/SFH-4715B.pdf): read it and put its numbers in `hw/led-boards/gen/mklib.py` before the boards are ordered |
+| Q-71 | Do the folded flexes fit: length, bends, and room to close the connectors on board A? | Cut both outlines from 0.15 mm polyimide or paper, fold them into the printed housing with dummy boards, before the flexes are ordered |
 
 ## Camera sensor board (board B)
 

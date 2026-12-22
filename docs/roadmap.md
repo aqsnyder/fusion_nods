@@ -31,7 +31,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps and seals checked and a source for each part. Model v0.4, 2026-12-22 ([Mechanical](mechanical.md)).
 - [ ] Shoe and helmet brim measured (Q-32). **Done when** the shoe and the housing's rear face in the model are real dimensions.
 - [ ] Boards A, B, D, E and F drawn and laid out in their outlines from the model. **Done when** ERC and DRC are clean and each board's README says what is open before an order.
-- [ ] Thermal flex, camera flex and light boards drawn.
+- [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-70 and Q-71.
 - [ ] Each board's STEP put into the model in place of its blocks. **Done when** the clash check passes with all of them.
 - [ ] Drawings with threads, fits and tolerances for every machined part. **Done when** a shop can quote from them without a question.
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.

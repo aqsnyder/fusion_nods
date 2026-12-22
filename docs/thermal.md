@@ -49,12 +49,12 @@ Board C has two forms, because the bench and the goggle ask for different things
 | | Bench adapter, `hw/thermal-adapter/` | Goggle flex, `hw/thermal-flex/` |
 |---|---|---|
 | Joins the core to | QSE1 of Efinix's FMC-to-QSE card on the development kit (D-22) | Board A, through a 39-way 0.3 mm connector ([pin list](boards.md#thermal-core-to-a)) |
-| Size | 51.5 x 46.0 mm, 4 layers: signals, ground, supply planes, signals | 19.6 mm wide at the core, 12.0 mm at the tail, about 37 mm long |
-| Core I/O | Every signal buffered at 1.8 V with 33 ohm in series (D-23). Video and UART out through three SN74AVC8T245; UART in, sync and reset through single gates | Straight through. Board A's bank for the core is fixed at 1.8 V |
+| Size | 51.5 x 46.0 mm, 4 layers: signals, ground, supply planes, signals | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail, folded three times (D-54) |
+| Core I/O | Every signal buffered at 1.8 V with 33 ohm in series (D-23). Video and UART out through three SN74AVC8T245; UART in, sync and reset through single gates | Straight through. Board A's bank for the core is fixed at 1.8 V. The pull-ups FLIR asks for, on UART in and pin 58, are on the flex |
 | Sync | `EXT_SYNC` through a direction-controlled buffer: the core drives the host, or the host drives the core (Q-4) | Straight through |
 | Supply | 5 V from USB-C or the host, eFuse, 3.3 V buck, load switch (0.5 ms rise), ferrite bead. 1.8 V for the buffers from the switched rail | 3.3 V from board A, decoupled at the core |
 | USB | The core's USB 2.0 on the USB-C connector, so FLIR's software works on the bench without the FPGA | To board A |
-| State | Revision 0.1 drawn and laid out, in review. [Notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) | Not started |
+| State | Revision 0.1 drawn and laid out, in review. [Notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) | Revision 0.1 drawn and laid out, in review. [Notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
 
 Nothing has been ordered. Open before an order of the bench adapter: the connector's pad numbering against a real core and the
 core's mounting holes (Q-28), and the adapter card's standoff spacing and orientation (Q-29).
