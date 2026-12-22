@@ -1,0 +1,296 @@
+(footprint "Texas_SIS0011A_uSiP-11_3x2.8mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TI SIS0011A power module with built-in inductor, 3.0 x 2.8 x 1.6 mm, 11 pads, from the TPSM82903 data sheet")
+	(tags "uSiP TPSM82901 TPSM82902 TPSM82903")
+	(property "Reference" "REF**"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "59ed7684-b77a-57c2-bd40-c08418527b1d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Texas_SIS0011A_uSiP-11_3x2.8mm"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "b82f168d-81ba-533e-9dca-9bd41bd67279")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpsm82903.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "df500125-8c7a-59b7-b41e-c8cba6f4fd5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe1bacc4-5fb7-5ac0-83e6-60e4c4eb42d3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd roundrect
+		(at -1.075 -1.1625)
+		(size 0.55 0.575)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "db28fabb-78d1-5913-8ea6-f40bbe7186a0")
+	)
+	(pad "10" smd roundrect
+		(at 1.075 -1.1625)
+		(size 0.55 0.575)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "280594a5-9cfa-55f5-808d-7b9b9e1549a1")
+	)
+	(pad "2" smd roundrect
+		(at -1.075 -0.5)
+		(size 0.55 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "eae44673-81dc-548b-b342-186aefea88aa")
+	)
+	(pad "9" smd roundrect
+		(at 1.075 -0.5)
+		(size 0.55 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "f46c5a34-b2c8-51b3-9e39-eb45c4fae359")
+	)
+	(pad "3" smd roundrect
+		(at -1.075 0)
+		(size 0.55 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "d9cebdd1-7ad2-53c8-9174-fc5d695a2dc6")
+	)
+	(pad "8" smd roundrect
+		(at 1.075 0)
+		(size 0.55 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "45895899-a09a-5c3c-999a-8bd4f3c714c8")
+	)
+	(pad "4" smd roundrect
+		(at -1.075 0.5)
+		(size 0.55 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "70438490-4fa3-57dd-840c-ec394bc44915")
+	)
+	(pad "7" smd roundrect
+		(at 1.075 0.5)
+		(size 0.55 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "fa1581c8-94c0-5ba8-bcde-0b8a155784e6")
+	)
+	(pad "5" smd roundrect
+		(at -1.075 1.1625)
+		(size 0.55 0.575)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "f5b8e944-c7b5-5545-bb66-dfdf74f73d1b")
+	)
+	(pad "6" smd roundrect
+		(at 1.075 1.1625)
+		(size 0.55 0.575)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "666b058a-12aa-5127-93ae-2d125b5b3716")
+	)
+	(pad "11" smd roundrect
+		(at 0 0)
+		(size 0.9 2.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "eaade4d4-f9fb-5fd3-a30a-868e5c28819b")
+	)
+	(fp_line
+		(start -1.4 -1.5)
+		(end 1.4 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "443f975d-ec2f-5598-bccc-8239b7b06260")
+	)
+	(fp_line
+		(start 1.4 -1.5)
+		(end 1.4 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "73d5bf7b-1f93-5965-8e53-23f0b7c100b4")
+	)
+	(fp_line
+		(start 1.4 1.5)
+		(end -1.4 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5f0e4b63-0c2d-5295-9dc4-10452819f22d")
+	)
+	(fp_line
+		(start -1.4 1.5)
+		(end -1.4 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "21df9caa-f070-5958-bef2-9cc41c1366d8")
+	)
+	(fp_line
+		(start -1.4 -0.8)
+		(end -0.7 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c7457a26-c342-58a9-97bd-24387b65852b")
+	)
+	(fp_line
+		(start -1.4 -1.68)
+		(end -0.65 -1.68)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f06d3928-33eb-5e5b-891b-d323ef671f72")
+	)
+	(fp_line
+		(start 0.65 -1.68)
+		(end 1.4 -1.68)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4ae62b1b-6a2c-5672-aaca-242e7b5a691e")
+	)
+	(fp_line
+		(start -1.4 1.68)
+		(end -0.65 1.68)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "306e2fe9-eed9-562b-b8f6-d3fd351364bb")
+	)
+	(fp_line
+		(start 0.65 1.68)
+		(end 1.4 1.68)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "868afd12-ecf0-59d3-87c2-e95a72a7a972")
+	)
+	(fp_circle
+		(center -1.65 -1.45)
+		(end -1.55 -1.45)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "47ccc7a6-dac8-54e1-b252-39fe64f83a6a")
+	)
+	(fp_line
+		(start -1.6 -1.75)
+		(end 1.6 -1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f9004821-fe62-5535-8515-d9ee9f66aa24")
+	)
+	(fp_line
+		(start 1.6 -1.75)
+		(end 1.6 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9b9d9696-cee8-59e4-9886-c02fc5d729eb")
+	)
+	(fp_line
+		(start 1.6 1.75)
+		(end -1.6 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "44182733-010b-5bc5-ad9d-c4e29cef718e")
+	)
+	(fp_line
+		(start -1.6 1.75)
+		(end -1.6 -1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "58ed3e97-4189-55aa-b747-aaf71c25cc24")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "ef6f7360-abaf-51ac-93ab-ff534e0ed474")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3d_models/Texas_SIS0011A_standin.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
