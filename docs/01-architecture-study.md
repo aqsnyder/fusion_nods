@@ -5,17 +5,42 @@ nav_order: 2
 
 # Fusion goggle architecture and component selection study
 
-Revision D, 2026-12-15. Status: configuration chosen, nothing built or measured yet. Revision D adds SiOnyx's
-answers to the quote request and a head-to-head comparison of the XRB-1350S core with the IMX585 (4.4); it
-does not change the chosen configuration.
+Revision E, 2026-12-22. Status: configuration chosen, nothing built or measured yet.
+
+**Revision E changes the goggle's layout.** After the eyepieces were ray traced, Aaron chose one wide unit: 1.03" screens
+behind pancake lenses close to the eyes, with both cameras and the thermal core on the brow
+([D-29](decisions.md)). The sections below still reason about the two-tube layout and are kept as the record. Where they
+disagree with this table, the table and the pages it links to hold.
+
+| Section | It says | Now |
+|---|---|---|
+| 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 49 degrees, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
+| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.3 times the noise* in starlight ([Low light](low-light.md)) |
+| 4.4 | Either low-light sensor fits the final unit | The SiOnyx core is for the bench comparison only: its lens is too large for the brow |
+| 5.1 | Sony ECX335S over LVDS. The 1.03" screen "not for v1" | SeeYA 1.03" over MIPI DSI, two ports of four lanes each (D-31) |
+| 5.2, 14 | 16-18 mm eyepiece, custom from catalogue lenses, $300-800 a pair | Pancake lens, 15 g. *$10,000-18,000* for a first custom pair, or ready-made ones on their screens at $569-595 each ([Cost](cost.md)) |
+| 6.2 | Only a few rows of delay in the FPGA | *45-65 rows, 0.3-0.5 ms*, because of the lens map ([Processing](processing.md)). Still far under 5 ms |
+| 8.1, 9.3, 10.3 | One rigid pod per eye with lens, sensor, screen and eyepiece in line | Cameras and thermal core fixed in one housing, 34 mm above the eyes. The pods hold only screen and lens ([Mechanical](mechanical.md)) |
+| 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The brow cameras add a shift against the bare eye, 1.9 degrees at 1 m |
+| 10.1 | 5.4-6.2 W, about 6 h | *5.7-7.5 W, 4.3-5.7 h* ([Power](power.md)) |
+| 10.2 | 580-610 g head unit | *385-410 g*, balanced 51 mm ahead of the eyes |
+| 11 | Six boards | The same six, with sizes from the model. In the goggle, board C is a flex ([Electronics and boards](boards.md)) |
+| 13 | $10.5-13k | *$13-16k* with ready-made lenses ([Cost](cost.md)) |
+
+Revision D, 2026-12-15, added SiOnyx's answers to the quote request and a head-to-head comparison of the
+XRB-1350S core with the IMX585 (4.4); it did not change the chosen configuration. Corrected 2026-12-22: lens
+masses in 4.4 replaced with catalogue figures, the starlight SNR range widened, and the Boson+ mass, the
+display's link and power, and the head-unit mass replaced from datasheets and the first layout (5.1, 10.1,
+10.2).
 
 **Decision (Aaron, 2026-12-14): build the most capable system. The final unit is binocular with a new Teledyne
 FLIR Boson+ 640. A monocular prototype with cheaper hardware comes first where it teaches something.** The
 original $3-6k parts target no longer applies. Revision A's imported-core analysis is kept as the fallback.
 
 How to read the numbers: **[V]** means checked against a vendor or distributor page on 2026-12-13/14 (links in
-section 16). **[Q]** means stated by the vendor in reply to a quote request, with the date. **[E]** means an engineering estimate or a figure from memory of a datasheet that must be confirmed
-against the current datasheet before it is designed in. Anything unmarked is arithmetic from the marked inputs.
+section 16). **[Q]** means stated by the vendor in reply to a quote request, with the date. **[E]** means an
+engineering estimate or a figure from memory of a datasheet that must be confirmed against the current datasheet
+before it is designed in. Anything unmarked is arithmetic from the marked inputs.
 
 ## 1. Summary
 
@@ -28,8 +53,8 @@ for the Boson+ core and a binocular unit:
 | Best starlight CMOS | Feasible, with honest limits | Sony IMX585 mono is the best sensor an individual can buy off the shelf. It works to roughly quarter-moon without help. It is not a Gen 3 tube; under overcast starlight it needs the IR illuminator or the thermal channel. |
 | Micro-OLED with eyepiece | Feasible | Sony ECX335S 0.71" 1920x1080, $238-399 [V]. The eyepiece is the largest optical risk. |
 | Under 20 ms glass to glass | Feasible: under 5 ms low light, about 7-8 ms thermal | Requires an FPGA streaming pipeline with no frame buffer in the low-light path, and the Boson+ slaved to display sync. A Jetson/RK3588/Pi-class SoC cannot do it. |
-| Helmet weight | Feasible: about 570-700 g binocular head unit | The monocular prototype is about 340-480 g. Battery goes on the back of the helmet as a counterweight. |
-| 4+ h battery | Easy | About 5.2-6.0 W binocular. Two 21700 cells give about 6 h; four give 12 h. |
+| Helmet weight | Feasible: about 580-610 g binocular head unit | The monocular prototype is about 340-480 g. Battery goes on the back of the helmet as a counterweight. |
+| 4+ h battery | Easy | About 5.4-6.2 W binocular. Two 21700 cells give about 6 h; four give 12 h. |
 | $3-6k parts | Not met by choice: about $10.5-13k for the whole programme | The Boson+ alone is $5,580. The monocular prototype stage costs about $3.1-4.8k of that and nearly all of it carries into the final unit. |
 | US-individual legal | Yes | All parts can be bought and owned. The 60 Hz thermal core (any brand) and the finished goggle cannot leave the US without a BIS licence. |
 
@@ -41,7 +66,7 @@ FPGA with LPDDR4 for both channels; small MCU for control; IMU; remote battery p
 Prototype configuration: one eye of the above, with a used Boson 320 ($340-380 [V]) standing in for the Boson+
 on the same connector. Section 9 says what each stage is for.
 
-Still open: whether to pursue the SiOnyx XRB-1350S core. SiOnyx quoted it on 2026-12-15 ($1,500, EAR99, raw
+Still open: whether to pursue the SiOnyx XRB-1350S core. SiOnyx quoted it on 2026-12-15 (EAR99, raw
 10-bit MIPI, external sync, documents under NDA). Section 4.4 compares it with the IMX585 and proposes testing
 both in the prototype (D-21).
 
@@ -119,7 +144,8 @@ Order points to settle:
 - Interface: the standard core gives 16-bit parallel CMOS at 1.8 V on the 80-pin Hirose connector [E]. That is
   what the FPGA wants. Do not buy a USB-only or MIPI-carrier bundle unless the bare connector stays accessible.
 - Take raw 16-bit (pre-AGC) output and do AGC in the FPGA, so thermal contrast is tuned for fusion.
-- Confirm external sync slave mode on the Boson+ in the current datasheet [E]; the 7-8 ms figure depends on it.
+- External sync slave mode is listed for the Boson+ in datasheet rev 114 ("frame timing slaved to an external
+  pulse train") [V, 2026-12-22]. The 7-8 ms figure depends on it; the delay in slave mode still has to be measured.
 - The core is $5,580 of irreplaceable hardware. FLIR states the Boson+ shares its mechanical, electrical and
   video interface with every Boson [V], so the adapter board and gateware are developed on a used Boson 320
   ($340-380, 60 Hz, eBay [V]) and the Boson+ is bought and fitted only once rails, levels and sync are proven.
@@ -149,7 +175,7 @@ number; whether external frame sync exists.
 | Sensor | Format | Pixel | Rate | Interface | Price | Notes |
 |---|---|---|---|---|---|---|
 | Sony IMX585-AAMJ1 (mono), STARVIS 2 | 1/1.2", 3840x2160 | 2.9 um (5.8 um binned) [V] | up to 90 fps [V] | MIPI CSI-2 4 lane | Module about $70-280 [V, RMB 500-2000]; InnoMaker CAM-IMX585-Mono on Amazon US, Soho Enterprise SE-SB8M-IMX585, Leopard LI-IMX585 | Recommended. Mono version has no Bayer filter and no IR-cut, which is worth about 2-3x in signal at night [E]. Bare sensor is stocked by Framos and LCSC for a later custom carrier. |
-| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | $1,500 direct to an individual; aerospace-grade XRB-1350 $2,000; development kit free with the first XRB-1350S [Q 2026-12-15] | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. |
+| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | Quoted 2026-12-15, sold direct to an individual; figure not published here | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. |
 | Sony IMX662 / IMX462 | 1/2.8", 1920x1080 | 2.9 um | 60-90 fps | MIPI 2/4 lane | $20-80 [V] | Same pixel as the IMX585 with a quarter of the area. A cheap bench stand-in, and it works with small light M12 lenses. |
 | Sony IMX678 | 1/1.8", 4K | 2.0 um | 60 fps | MIPI | $35-125 [V] | Smaller pixel, worse at night than IMX585. |
 | Gpixel GSENSE400BSI/2020BSI (sCMOS) | 1.2-2", 4 MP | 6.5-11 um | 24-48 fps | LVDS | $1.5-4k [E] | Best silicon available, but slow, power hungry and expensive. Rejected. |
@@ -186,9 +212,9 @@ and nothing from it may be added to this public repository (see [export control]
 
 | Question | Answer |
 |---|---|
-| Price | XRB-1350S $1,500; XRB-1350 $2,000. Sold direct to an individual, no dealer |
+| Price | Quoted for both variants and the kit. Sold direct to an individual, no dealer. The figures are kept out of this public repository |
 | Variants | XRB-1350S: -20 to +55 C. XRB-1350 (aerospace grade): -40 to +65 C. Otherwise the same core |
-| Development kit | XRB-PDK $1,500 each; the first one is free with an XRB-1350S purchase |
+| Development kit | XRB-PDK, available to an individual |
 | ECCN | EAR99 |
 | Latency | 90 us electronic latency, readout to image line sent out. At 90 fps, photon to photon = integration time + 90 us = 11.19 ms |
 | Raw output | Yes: the on-board pipeline can be bypassed for uncompressed 10-bit MIPI |
@@ -216,10 +242,10 @@ MIPI output on a standard connector, UART and I2C headers, 5 V input).
 | Dynamic range | Clear HDR in a single frame [V, Framos] | 72 dB native, 80-90 dB in HDR modes [V] |
 | Angular resolution on the display | 36 px/deg, 1.67 arcmin | 30.6 px/deg, 1.96 arcmin |
 | Latency, end of exposure to line out | under 0.1 ms [E] | 90 us [Q] |
-| External sync | Slave mode exists [E, Q-7] | Yes [Q], details under NDA |
+| External sync | Slave mode exists [V, public Linux driver, Q-7] | Yes [Q], details under NDA |
 | Power | about 0.5 W module [E] | 1.1 W typical [V] |
 | Mass, sensor board | 8-12 g module | under 7 g [V] |
-| Price | $100-280 module [V] | $1,500 [Q] |
+| Price | $100-280 module [V] | Quoted, not published here |
 | Documentation | Sony datasheet circulates informally; register maps in open drivers | NDA only |
 | ECCN | EAR99 or low class [E] | EAR99 [Q] |
 
@@ -248,13 +274,15 @@ Put together for clear starlight (1 mlux), 60 Hz, 16.7 ms exposure, both at f/1.
 collects about 3 e- per binned pixel (section 4.2), SNR about 3 / sqrt(3 + 2^2) = 1.1. The XQE collects
 3 x 2.7 x (1.3 to 2) = 10-16 e- per pixel, SNR about 3.0-3.9. About 1.2x of that ratio is bought with the
 XQE's coarser pixels; at equal angular resolution (IMX585 signal summed over 1.5 binned pixels, SNR about 1.4)
-the ratio is about 2.2-2.8x. Either way it is the difference between noise with shapes in it and a usable
+the ratio is about 2.2-2.8x. That uses the pessimistic 2 e- for the IMX585; at 1.5 e- it is about 1.9-2.4x, so
+the honest range is 1.9-2.8x. Either way it is the difference between noise with shapes in it and a usable
 grainy image, before temporal noise reduction, which helps both equally. At quarter
 moon (10 mlux) both are shot-noise limited and the XQE's advantage shrinks to the square root of its signal
 ratio, about 1.9-2.3x in SNR. Against an IMX585 behind an f/0.95 lens, the XQE at f/1.4 is ahead only by the
 spectral factor and the read noise: roughly even to 1.6x [E].
 
-SiOnyx rates the core at 0.5 mlux at 90 fps with f/1.2 [V]; there is no equivalent figure for the IMX585.
+SiOnyx rates the sensor at 0.5 mlux at 90 fps with f/1.2, and the development kit at 0.5 mlux at 30 fps with
+f/1.28 [V]; the two sheets do not agree, and neither says what image quality that means. There is no equivalent figure for the IMX585.
 
 The XQE also favours a 940 nm illuminator (D-17 chose 850 nm partly because the IMX585 has about half its
 response at 940 nm). 940 nm LEDs show almost no visible glow, which matters on a head-mounted device.
@@ -269,14 +297,16 @@ open register map.
 |---|---|---|---|
 | Entrance pupil | 8.6 mm | 12.6 mm | 11.4 mm |
 | Light per display pixel, relative, before QE | 1.0 | 2.2 | 1.8 |
-| Lens mass, each | 60-110 g [E] | 200-300 g [E] | 80-150 g [E] |
-| Barrel diameter | about 30-34 mm [E] | 45-55 mm [E] | 33-42 mm [E] |
+| Lens mass, each | 75 g [V, Kowa LM12JCM] | 200-300 g [E] | 140-150 g [V, Kowa LM16HC] |
+| Barrel diameter | 34 mm [V] | 45-55 mm [E] | 43 mm without the locking screws [V] |
 | Pod length change | | +10-20 mm | +5-8 mm (longer focal length, 17.5 mm C-mount flange) |
 
-For a matched pair the XQE adds about 40-80 g of lens over the f/1.4 IMX585 plan and saves about 200-300 g
-against the f/0.95 plan, which is the IMX585's only route to comparable light. Wider barrels make the thermal
-lens even less likely to fit between the eyes at 64 mm IPD (8.1, Q-19): plan the thermal axis above the
-low-light axes either way.
+For a matched pair the XQE adds about 130-150 g of lens over the f/1.4 IMX585 plan (290 g against 150 g) and
+saves about 110-310 g against the f/0.95 plan, which is the IMX585's only route to comparable light. The first
+issue of this section said 40-80 g, from estimates. In the first layout the head unit goes from about
+580-610 g to about 730-770 g, over the 700 g target in MEC-1, unless a lighter 16 mm 1" lens is found. The
+43 mm barrels leave 21 mm between the lenses at 64 mm IPD and 15 mm at 58 mm, so the thermal lens cannot sit
+between them (8.1, Q-19): with the XQE the thermal axis goes above the low-light axes.
 
 #### Display fit (1440x1080 ECX335S path)
 
@@ -319,8 +349,8 @@ the path), and whether the exposure and readout phase are fixed relative to the 
 #### Power
 
 1.1 W [V] against about 0.5 W [E] for the IMX585 module: +0.6 W per eye. The core carries its own FPGA, which
-draws power even with its pipeline bypassed. The binocular total moves from 5.2-6.0 W to about 6.4-7.2 W, and
-runtime on two 21700 cells (36 Wh) from about 6 h to about 5.0-5.6 h, still inside PWR-1. With the illuminator
+draws power even with its pipeline bypassed. The binocular total moves from 5.4-6.2 W to about 6.6-7.4 W, and
+runtime on two 21700 cells (36 Wh) from about 6 h to about 4.9-5.5 h, still inside PWR-1. With the illuminator
 on, about 4 h; the four-cell pack (Q-23) becomes the safer choice. The extra heat is in the eye pods, next to the
 sensors, so give each core a path to the housing; dark current doubles every 6-8 C [E].
 
@@ -328,15 +358,14 @@ sensors, so give each core a path to the housing; dark current doubles every 6-8
 
 | | IMX585 | XRB-1350S | XRB-1350 (aerospace) |
 |---|---|---|---|
-| Prototype, one core | $100-280 | $1,500, development kit free [Q] | $2,000, plus $1,500 for a kit [Q] |
-| Final, two cores | $200-560 | $3,000 | $4,000 |
+| Prototype, one core | $100-280 | Quoted, not published here | Quoted, not published here |
+| Final, two cores | $200-560 | Twice the quote | Twice the quote |
 | Lens, each | $120-350 [E] | about $300-500 [V, E] | same |
 | Custom sensor carrier (board B) | 6 layer IMX585 carrier to design and build | Not needed: the core is the sensor board; board B becomes a flex adapter with sync | |
-| Programme delta against the IMX585 plan, two cores and lenses | | about +$2.4-3.5k | about +$3.4-4.6k, plus $1,500 if a kit is wanted |
 
 **Grade: XRB-1350S.** -20 to +55 C covers a personal head-mounted device in winter and summer; the sealed
 housing will run 10-15 C above ambient [E], which is the limit to watch in a hot summer. The aerospace grade
-buys -40 C and +65 C, which this project does not need, and loses the free development kit.
+buys -40 C and +65 C, which this project does not need.
 
 #### Ti180 MIPI input and gateware
 
@@ -379,21 +408,22 @@ test.** Do not switch the binocular plan yet and do not drop the SiOnyx core.
 
 Reasons:
 
-1. On paper the XQE is the better night sensor by about 2.2-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4 glass (above),
+1. On paper the XQE is the better night sensor by about 1.9-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4
+   glass (above),
    and D-1 asks for the most capable system. The size of that margin rests on the spectral factor, which is a
    guess against a modern sensor, and on read noise at 60 Hz, which SiOnyx states only as a maximum.
-2. The price of finding out is modest: one $1,500 core with a free development kit, a $300-500 lens, and an
-   adapter, about $1.9-2.2k in all [E], most of which carries into the final unit if the XQE wins. The development kit streams to a PC over USB at 60 fps, so the night test needs no gateware.
+2. The price of finding out is modest next to the thermal core: one core and its development kit, a $300-500 lens
+   and an adapter, most of which carries into the final unit if the XQE wins. The development kit streams to a PC over USB at 60 fps, so the night test needs no gateware.
 3. The rest of the system is unaffected either way: same FPGA, same display window and eyepiece (option B), same
    latency, a modest power increase, EAR99.
-4. The real costs of switching are $2.4-3.5k for the pair, lower resolution, the NDA's effect on a public
+4. The real costs of switching are the price of the pair, lower resolution, the NDA's effect on a public
    repository, and a single source.
 
 Sequence, each step Aaron's to approve:
 
 1. Ask SiOnyx for the NDA and read it (Q-25).
 2. If acceptable, read the ICD for Q-26. Stop here if raw bypass or external sync turn out to be unusable.
-3. Buy one XRB-1350S (with the free XRB-PDK) and a 16 mm f/1.4 1" lens.
+3. Buy one XRB-1350S with its XRB-PDK and a 16 mm f/1.4 1" lens.
 4. Night test (Q-27): same site and night, IMX585 at 12 mm f/1.4 (and f/0.95 if one can be borrowed) against the
    XQE at 16 mm f/1.4, both at 60 Hz and 16.7 ms, raw frames of a grey-step target, under quarter moon and clear
    moonless sky, with sky brightness logged.
@@ -407,14 +437,14 @@ Sequence, each step Aaron's to approve:
 
 | Panel | Size, format | Luminance | Interface | Price | Notes |
 |---|---|---|---|---|---|
-| Sony ECX335S (ECX335SN-6) | 0.71", 1920x1080 RGB, 60 Hz | 3000 cd/m2 peak [V] | LVDS, 4 data pairs + clock [V] | $238 Tindie, $399 DisplayModule [V] | Recommended. 1.3 g. Rails 1.8 V, 3.3 V and 10 V [V]. HDMI driver boards exist for bring-up. |
+| Sony ECX335S (ECX335SN-6) | 0.71", 1920x1080 RGB, 60 Hz | 3000 cd/m2 peak [V] | LVDS, dual port, 8 data + 2 clock pairs [V, datasheet 8.3] | $238 Tindie, $399 DisplayModule [V] | Recommended. 1.3 g. Rails 1.8 V and 10 V [V]. HDMI driver boards exist for bring-up. |
 | Sony ECX339A | 0.5", 1600x1200, up to 120 Hz | 1000 cd/m2 class [E] | LVDS | $150-300 [E] | 4:3 native and 120 Hz capable. A good alternative if stock exists; it needs a 12 mm eyepiece, which makes eye relief harder. |
 | Sony ECX337 / ECX336 | 0.39" 1024x768, 0.23" 640x400 | | | $60-150 [E] | Too small a field stop for 40 degrees with glasses-friendly eye relief. |
 | BOE/SeeYA 1.03" 2560x2560 | 1.03" | | MIPI DSI | $300-500 [E] | Needs DSC or dual-link, larger and heavier optics. Not for v1. |
 
-At 1080p60 the LVDS link runs 148.5 MHz pixel clock, 1.04 Gbit/s per pair, which is inside the FPGA's LVDS
-rating but not by much. Confirm the panel's link format (single or dual) and power sequencing against the Sony
-datasheet before schematic.
+At 1080p60 the pixel clock is 148.5 MHz. The link is dual port, so each pair carries 520 Mbit/s, well inside the
+FPGA's LVDS rating, at the cost of twice the pairs: 10 per eye. The two clocks must arrive within 500 ps of each
+other [V]. The power sequence is in section 9 of the datasheet.
 
 For night use the panel will run at a few cd/m2, not 3000. Red or green/white-phosphor false colour, brightness
 and thermal overlay colour are all just LUTs in the FPGA.
@@ -521,6 +551,11 @@ force it. At 64 mm IPD the gap between two 33 mm lens barrels is about 31 mm, wh
 lens [E, check barrel diameter]; at 58 mm it will not, so plan for the thermal axis 20-30 mm above the
 low-light axes. Baseline from thermal to each eye's lens is then about 38-44 mm.
 
+*Superseded 2026-12-22 by layout v0.1 ([Mechanical](mechanical.md), D-24):* the Boson+ lens is 20 mm across and the
+core 21 mm [V], so a 23 mm housing fits between two 34 mm barrels at every setting, with 0.5 mm to spare each side at
+58 mm. The baseline is half the eye spacing, 29-36 mm, and horizontal. The raised position is only needed with the
+SiOnyx core's 43 mm lenses.
+
 In the monocular prototype the thermal lens sits directly above or beside the single low-light lens, 28-32 mm
 away.
 
@@ -615,28 +650,28 @@ but is not worth the money given the Boson+ is already committed.
 | Thermal core | 0.5-1.0 W | 1.0 W | [V] |
 | IMX585 | 0.5 W | 1.0 W | [E] |
 | FPGA and LPDDR4 | 1.5-2.0 W | 1.8-2.3 W | [E], estimate with the Efinity power tool once the design exists |
-| OLED at night brightness | 0.3 W | 0.6 W | [E] |
+| OLED at night brightness | 0.4 W | 0.8 W | [V, all white at 120 cd/m2] |
 | MCU, IMU, clocks | 0.15 W | 0.15 W | |
 | Converter losses at 85-88% | 0.5-0.6 W | 0.7-0.8 W | |
-| Total | 3.5-4.6 W | 5.2-6.0 W | |
+| Total | 3.6-4.7 W | 5.4-6.2 W | |
 | IR illuminator, when on | +1 to 3 W | +1 to 3 W | |
 
 Battery: 2S Li-ion in a rear pack. Two 21700 cells (about 36 Wh, 140 g) run the binocular unit for about 6 h,
 or about 4 h with the illuminator on continuously. A 2S2P pack of four (72 Wh, 280 g) doubles that and is a
-better counterweight for a 600-700 g head unit.
+better counterweight for a head unit of about 600 g.
 
 ### 10.2 Mass budget (head unit)
 
 | Item | Monocular prototype | Final binocular |
 |---|---|---|
-| Thermal core with lens | 30-45 g (Boson 320) | about 70 g [E; GroupGets lists 71 g for a Boson 640 with the older 8.7 mm lens] |
+| Thermal core with lens | 30-45 g (Boson 320) | 36 g [V, Boson+ datasheet rev 114, 9.2 mm lens] |
 | IMX585 board | 8-12 g | 16-24 g |
-| Low-light lens 12 mm f/1.4 | 60-110 g | 120-220 g |
+| Low-light lens 12 mm f/1.4 | 60-110 g | 150 g [V, Kowa LM12JCM, 75 g each] |
 | Display and eyepiece | 100-200 g (astronomy eyepiece) | 60-90 g (custom) |
 | Boards | 35-45 g plus the development kit off-head | 50-60 g |
 | Housing | 100-140 g | 160-220 g with bridge |
 | Mount shoe, fasteners, cabling, buttons | 40-50 g | 50-60 g |
-| Total | bench rig; about 340-480 g if packaged | about 570-700 g |
+| Total | bench rig; about 340-480 g if packaged | about 580-610 g: 528 g as drawn in layout v0.1 (2026-12-22) plus 10-15% [E] |
 
 For reference a PVS-14 is about 350 g, a PVS-31 about 450 g, and an ENVG-B about 1.1 kg with battery. The
 low-light lenses are the largest item. Moving to f/0.95 lenses would add roughly 300 g for the pair [E], which
@@ -720,9 +755,9 @@ The high column stacks every worst case, including the industrial-grade core and
 outcome with the professional-grade core is $10.5-13k, of which about $3.1-4.8k (with contingency) is spent
 before the Boson+ has to be ordered.
 
-Not in the table: the SiOnyx option (4.4). Testing one XRB-1350S in the prototype adds about $1.9-2.2k (core
-$1,500 [Q] with the development kit free, a 16 mm f/1.4 1" lens, an adapter). Switching the final unit to two
-cores adds about $2.4-3.5k against the IMX585 plan.
+Not in the table: the SiOnyx option (4.4). Testing one XRB-1350S in the prototype adds the core,
+a 16 mm f/1.4 1" lens and an adapter; switching the final unit to two cores adds the pair and their lenses. The
+quoted prices are kept out of this public repository.
 
 ## 14. Risks, in order
 
@@ -771,6 +806,9 @@ cores adds about $2.4-3.5k against the IMX585 plan.
 - SiOnyx sales, reply to Aaron's quote request, 2026-12-15: prices, grades, development kit, ECCN, latency, raw output, sync, NDA. The figures marked [Q]; the correspondence itself is not kept here.
 - IMX585 read noise, full well, QE (QHY585): https://www.qhyccd.com/qhy585-imx585/
 - IMX585-AAMJ1 flyer (readout modes, Clear HDR): https://www.framos.com/wp-content/uploads/IMX585-AAMJ1_Flyer.pdf
+- Checked 2026-12-22: Kowa LM16HC mass and size, https://www.baumer.com/us/en/product-overview/industrial-cameras-image-processing/image-processing-accessories/lenses/obj-kowa-lm16hc-16mm-f1-4/p/24265 and https://avsupply.com/ITM/1078/lm16hc.html/ ; Kowa LM12JCM mass and size, https://pyramidimaging.com/specs/Kowa/LM12JCM.pdf
+- Checked 2026-12-22: Teledyne FLIR Boson+ datasheet rev 114: https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf
+- Checked 2026-12-22: public Linux driver for the IMX585, mono variant and sync modes: https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com
 - Kowa LM16HC 16 mm f/1.4 1" (price): https://www.baslerweb.com/en/shop/kowa-lens-lm16hc-f1-4-f16mm-1/
 - ECX335S on Tindie: https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/
 - ECX335SN-6 on DisplayModule: https://www.displaymodule.com/products/0-7-inch-micro-oled-high-brightness-display-1920x1080-3000nits-with-lvds

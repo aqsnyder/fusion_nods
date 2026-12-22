@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""The goggle's stack-up: one table of variables that goggle.fs builds every part from.
+
+    python3 mechanical/onshape/layout.py                       # print the table with its values
+    python3 mechanical/onshape/layout.py push                  # write it to the "Layout variables" tab
+    python3 mechanical/onshape/layout.py set "ipd=58 mm"       # try another value in Onshape; plain "set" puts them back
+    python3 mechanical/onshape/layout.py version "name" "why"  # save an Onshape version
+
+Frame: origin midway between the pupils, +X the wearer's left, +Z up, forward = distance ahead of the eyes
+(-Y in Onshape, so the Front view shows the front of the goggle). Millimetres and grams.
+Onshape credentials are added by the session's proxy.
+"""
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+DOC, WS = "6920d4ee4a4d1613863cb3b9", "4c32ca1ff58fd607b6e56618"
+VARS_TAB = "Layout variables"
+API = "https://cad.onshape.com/api/v10"
+
+# name, expression in mm, description. [V] vendor drawing or datasheet, [T] ray trace, [E] estimate, [C] our choice
+VARIABLES = [
+    ("ipd", "64", "Distance between the eyes; the pods slide from 58 to 72 mm (MEC-2)"),
+    ("eye_relief", "20", "Eye to the flat face of the pancake lens [T]"),
+    ("disp_plane", "#eye_relief + 19.05", "Emitting plane of the screen: 18.82 mm of lens and air, and 0.23 mm for the screen's 0.7 mm cover glass [T]"),
+    ("d_rear", "#disp_plane + 5.95", "Eye-side face of board D: panel, 1 mm carrier, 4.1 mm for the folded screen tail [C]"),
+    ("pod_front", "#d_rear + 4", "Outside of the pod cover [C]"),
+    ("pin1_f", "34.5", "Rear eye-spacing pin, ahead of the eye [C]"),
+    ("pin1_z", "22.8", "Rear eye-spacing pin, above the eye axis [C]"),
+    ("pin2_f", "44", "Front eye-spacing pin, ahead of the eye [C]"),
+    ("pin2_z", "17.6", "Front eye-spacing pin, above the eye axis [C]"),
+    ("rear", "40", "Outside of the rear cover; clears a helmet brim [C, measure on the helmet, Q-32]"),
+    ("base_z", "20", "Underside of the sensor housing above the pods, and the ceiling over board A [C]"),
+    ("top_z", "47.4", "Top of the sensor housing, seat of the mount shoe [C]"),
+    ("cam_x", "31", "Camera axis from the centreline [C]"),
+    ("cam_z", "34", "Camera axis above the eye axis [C]"),
+    ("th_z", "32.5", "Thermal axis above the eye axis [C]"),
+    ("b_rear", "#rear + 3.5", "Eye-side face of board B: 1.2 mm cover, 2.3 mm for parts and flex [C]"),
+    ("lens_front", "#b_rear + 1.2 + 1.5 + 30", "Front of the low-light lenses: board, image plane height [E], 30 mm from image to front rim [E, from the maker's 5.1 mm lens]"),
+    ("front", "72", "Outside of the housing's front wall [C]"),
+    ("boson_rear", "#rear + 3.7", "Rear face of the Boson+: 1.2 mm cover, flex, 1.5 mm DF40 stack [V]"),
+    ("chin_front", "80.5", "Front of the main board's bay [C]"),
+    ("main_z", "15.3", "Underside of board A: 3.1 mm above it for the FPGA and its pad [C]"),
+    ("chin_z", "10.4", "Outside of the bottom cover: 3.7 mm below board A for the USB socket, parts and the pod cables [C]"),
+    ("shoe_centre", "56", "Centre of the mount shoe ahead of the eyes [C]"),
+    ("shoe_pitch", "25.4", "Mount shoe screw spacing: 1 inch one way per the seller, assumed square. Measure the shoe [E, Q-32]"),
+]
+
+
+def evaluate(overrides=None):
+    """The table as plain numbers, from the same expressions Onshape gets."""
+    v = {}
+    for n, e, _ in VARIABLES:
+        v[n] = float(overrides[n]) if overrides and n in overrides else eval(re.sub(r"#(\w+)", r"v['\1']", e), {}, {"v": v})
+        v[n] = float(v[n])
+    return v
+
+
+def onshape(e):
+    """8.2 -> 8.2 mm, #a + 8.2 -> #a + 8.2 mm"""
+    return re.sub(r"(?<![#\w.])(\d+(?:\.\d+)?)", r"\1 mm", e)
+
+
+# ---------------------------------------------------------------- Onshape
+def session():
+    import requests
+    s = requests.Session()
+    s.headers.update({"Accept": "application/json;charset=UTF-8; qs=0.09", "Content-Type": "application/json", "Authorization": "Basic x"})
+
+    def call(method, path, body=None):
+        r = s.request(method, API + path, json=body, timeout=120)
+        if r.status_code >= 300:
+            sys.exit(f"{method} {path}: {r.status_code} {r.text[:900]}")
+        return r.json() if r.text else {}
+    return call
+
+
+def tab(call, name):
+    return next(e["id"] for e in call("GET", f"/documents/d/{DOC}/w/{WS}/elements") if e["name"] == name)
+
+
+def set_variables(call, *overrides):
+    """Write the variable table; overrides look like "ipd=58 mm"."""
+    over = dict(o.split("=", 1) for o in overrides)
+    if set(over) - {n for n, *_ in VARIABLES}:
+        sys.exit(f"unknown variable in {over}")
+    table = f"/variables/d/{DOC}/w/{WS}/e/{tab(call, VARS_TAB)}/variables"
+    body = [{"name": n, "type": "LENGTH", "expression": over.get(n, onshape(e)), "description": d} for n, e, d in VARIABLES]
+    known = {x["name"] for group in call("GET", table) for x in group["variables"]}
+    if known != {x["name"] for x in body}:       # an expression may only name variables that already exist
+        call("POST", table, [{**x, "expression": "1 mm"} for x in body])
+    call("POST", table, body)
+
+
+def show():
+    v = evaluate()
+    for n, e, d in VARIABLES:
+        print(f"{n:12} {v[n]:7.2f}  {d}")
+
+
+def version(name, why=""):
+    v = session()("POST", f"/documents/d/{DOC}/versions", {"documentId": DOC, "workspaceId": WS, "name": name, "description": why})
+    print("version", v["id"])
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "show"
+    {"show": show, "push": lambda: set_variables(session()), "set": lambda *o: set_variables(session(), *o), "version": version}[cmd](*sys.argv[2:])

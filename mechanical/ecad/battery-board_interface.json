@@ -1,0 +1,106 @@
+{
+  "board": "E",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.7",
+    "version_id": "649bcf8b3e8a2a1650a6598f",
+    "tab": "Battery pack"
+  },
+  "units": "mm",
+  "axes": "seen from the front of the goggle; +x = the wearer's left, +y = up with the pack held the same way; origin at the board's centre",
+  "outline": {
+    "x": [
+      -28.0,
+      28.0
+    ],
+    "y": [
+      -7.6,
+      7.6
+    ],
+    "thickness": 1.2,
+    "file": "battery-board_outline.dxf"
+  },
+  "holes": [
+    {
+      "x": -25.0,
+      "y": 0.0,
+      "drill": 2.2
+    },
+    {
+      "x": 25.0,
+      "y": 0.0,
+      "drill": 2.2
+    }
+  ],
+  "height_limits": {
+    "top": [
+      {
+        "where": "everywhere, away from the helmet",
+        "max_mm": 5.0
+      }
+    ],
+    "bottom": [
+      {
+        "where": "everywhere",
+        "max_mm": 4.0
+      }
+    ]
+  },
+  "placed_in_the_model": [
+    {
+      "part": "Charger",
+      "side": "top",
+      "at": [
+        -12.0,
+        0.2
+      ],
+      "size": [
+        4.0,
+        4.0
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "Charger inductor",
+      "side": "top",
+      "at": [
+        -18.0,
+        0.2
+      ],
+      "size": [
+        5.0,
+        5.0
+      ],
+      "height": 3.0
+    },
+    {
+      "part": "Protection and gauge",
+      "side": "top",
+      "at": [
+        10.0,
+        0.7
+      ],
+      "size": [
+        4.0,
+        3.0
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "USB-C connector",
+      "side": "top",
+      "at": [
+        0.0,
+        -5.33
+      ],
+      "size": [
+        8.94,
+        7.35
+      ],
+      "height": 3.35
+    }
+  ],
+  "notes": [
+    "M2 screws into two posts in the tray."
+  ]
+}

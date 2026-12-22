@@ -9,7 +9,8 @@ nav_order: 3
 Numbered so schematics, gateware, tests and decisions can cite them. **Must** = needed for the final binocular
 unit, **Should** = wanted if it does not cost another must, **Could** = later. The **P** column marks what the
 monocular prototype also has to meet. Numbers in *italics* are estimates from the
-[study](01-architecture-study.md) that a measurement has to confirm.
+[study](01-architecture-study.md) or the model that a measurement has to confirm. Changed on 2026-12-22 for the wide goggle
+([D-29](decisions.md)): SYS-2, LL-1, LL-2, DSP-1, DSP-3, PWR-1, PWR-3, MEC-2 and MEC-6.
 
 1. TOC
 {:toc}
@@ -19,7 +20,7 @@ monocular prototype also has to meet. Numbers in *italics* are estimates from th
 | ID | Pri | P | Requirement |
 |---|---|---|---|
 | SYS-1 | Must | | Binocular low light with one thermal core fused into both eyes. |
-| SYS-2 | Must | yes | Unity magnification (1.00x, within *1-2%*) over a field of 40 degrees horizontal by 31 degrees vertical. |
+| SYS-2 | Must | yes | Unity magnification (1.00x, within *1-2%*) over the whole picture: *72 x 49 degrees* of low light with *50 x 40 degrees* of thermal in the middle. |
 | SYS-3 | Must | yes | Fusion modes: alpha blend, thermal threshold highlight, edge outline, thermal only, low light only. |
 | SYS-4 | Must | yes | The low-light image keeps running if the thermal core is absent, booting or doing a flat-field correction. |
 | SYS-5 | Must | yes | Every part can be bought and owned by a US individual. Any item with an export classification is flagged in [Export control](export-control.md). |
@@ -55,8 +56,8 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| LL-1 | Must | yes | Sony IMX585 mono, 2880x2160 crop, 2x2 binned to 1440x1080, 60 Hz, MIPI CSI-2 4 lane. |
-| LL-2 | Must | yes | Lens of about 12 mm, f/1.4 or faster, covering the 10.4 mm crop diagonal. |
+| LL-1 | Must | yes | Sony IMX585 mono, whole sensor (3840x2160) at 60 Hz over MIPI CSI-2, 4 lanes; 2x2 binned at night. |
+| LL-2 | Must | yes | Lens of about 6 mm, f/1.0, image circle at least 9.2 mm, sharp from 500 to 900 nm at one focus setting (Q-34). |
 | LL-3 | Must | yes | Clean 60 Hz image at *10 mlux* scene illumination (quarter moon). |
 | LL-4 | Should | yes | Usable image in clear starlight (*1 mlux*) with temporal noise reduction. |
 | LL-5 | Must | | Both sensors exposed at the same instant from one sync source. |
@@ -66,9 +67,9 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| DSP-1 | Must | yes | Sony ECX335S showing a 1440x1080 window, sensor pixel to display pixel 1:1. |
+| DSP-1 | Must | yes | 1.03" 2560x2560 micro-OLED at 60 Hz over two MIPI DSI ports, with the camera picture mapped to it by a table that corrects the lens. |
 | DSP-2 | Must | yes | Brightness adjustable down to a few cd/m2 for dark-adapted use. |
-| DSP-3 | Must | | Eyepiece focal length 16-18 mm (17.0 mm ideal with a 12 mm objective), field stop at least 15 mm. |
+| DSP-3 | Must | | Eyepiece shows at least 72 degrees of the 18.4 mm screen, with a blur of at most 1 pixel out to 20 degrees. |
 | DSP-4 | Must | | Eye relief at least 20 mm, exit pupil at least 8 mm. |
 | DSP-5 | Must | | Dioptre adjustment -4 to +2. |
 | DSP-6 | Must | | Per-eye electronic alignment trim (shift, rotate, scale) and per-panel brightness and gamma trim, stored in calibration. |
@@ -87,9 +88,9 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| PWR-1 | Must | | At least 4 h of runtime without the illuminator; design figure *about 6 h* on two 21700 cells at *5.2-6.0 W*. |
+| PWR-1 | Must | | At least 4 h of runtime without the illuminator; design figure *4.3 to 5.7 h* on two 21700 cells at *5.7-7.5 W*. |
 | PWR-2 | Must | | 2S Li-ion pack (6.0-8.4 V) at the rear of the helmet, with protection, fuel gauge and USB-C charging. |
-| PWR-3 | Must | yes | Rail sequencing for the ECX335S and the Boson follows their datasheets and is enforced in hardware, not only firmware. |
+| PWR-3 | Must | yes | Rail sequencing for the screens and the Boson follows their datasheets and is enforced in hardware, not only firmware. |
 | PWR-4 | Must | | Every switching converter's hot loop is checked with kicad-loop-inductance. |
 
 ## Mechanical
@@ -97,11 +98,11 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | ID | Pri | P | Requirement |
 |---|---|---|---|
 | MEC-1 | Should | | Head-unit mass under *700 g*. |
-| MEC-2 | Must | | Interpupillary adjustment 58-72 mm that does not disturb sensor-to-display alignment. |
+| MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
-| MEC-4 | Must | | Mounts to a standard helmet interface (dovetail or J-arm, [Q-20](open-questions.md)). |
+| MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |
 | MEC-5 | Should | | Sealed to splash level. |
-| MEC-6 | Must | | Sensor boards located on dowel pins. |
+| MEC-6 | Must | | Each camera's lens and sensor are focused and squared on the bench and then locked as one module. |
 | MEC-7 | Must | | A heat path from the FPGA to the housing wall for *2 W*. |
 
 ## Compliance

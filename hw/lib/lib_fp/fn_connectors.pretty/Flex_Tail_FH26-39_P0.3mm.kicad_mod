@@ -1,0 +1,910 @@
+(footprint "Flex_Tail_FH26-39_P0.3mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "End of a flex for the Hirose FH26W-39S-0.3SHW(60) connector: 39 contacts at 0.3 mm in two staggered rows, copper as in Hirose's drawing EDC3-323714-05, sheet 2. Tip at y = 0, seen on the contact face, contact 1 at the right when the tip points up. The flex is 12.0 mm wide +-0.05, 0.20 mm thick +-0.03 over the stiffener, corner radius 0.2. Coverlay opens to 2.5 mm from the tip, stiffener on the other face to 3.0 mm at least. Copper only, no part and no paste")
+	(tags "flex tail FPC Hirose FH26 0.3mm 39")
+	(property "Reference" "REF**"
+		(at 0 4.4 0)
+		(layer "F.SilkS")
+		(uuid "582288f2-b122-5133-a2dc-be1bdba871fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Flex_Tail_FH26-39_P0.3mm"
+		(at 0 5.6 0)
+		(layer "F.Fab")
+		(uuid "4e45bd60-a7b5-580e-8b05-30b9d58de130")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.hirose.com/en/product/p/CL0580-2412-8-60"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a6039e44-e3ed-5de6-9352-36c766a8bcbd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "14fcace7-288c-56b2-b361-82988293a063")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+	(pad "1" smd custom
+		(at 5.7 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "6d0e5dd8-b4a0-5720-a7db-f6411cd12545")
+	)
+	(pad "2" smd custom
+		(at 5.4 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "03aa0a7b-c043-530a-8531-1b440a46a8a6")
+	)
+	(pad "3" smd custom
+		(at 5.1 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "7ed62152-57cf-5877-945a-73daed1af6d6")
+	)
+	(pad "4" smd custom
+		(at 4.8 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "37d3dc22-48b8-5fbe-b020-151854de40dc")
+	)
+	(pad "5" smd custom
+		(at 4.5 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "7eb33c44-eca0-5dbf-ae98-abe11d4bcd30")
+	)
+	(pad "6" smd custom
+		(at 4.2 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "d8890e3c-d20b-5c1d-ba68-1b5244dd8002")
+	)
+	(pad "7" smd custom
+		(at 3.9 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "3067e583-1d7a-5730-8714-625827571d23")
+	)
+	(pad "8" smd custom
+		(at 3.6 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "ca24e482-2fbc-54ec-9bd1-d9706a62e5d5")
+	)
+	(pad "9" smd custom
+		(at 3.3 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "7221f575-ba9e-579c-a208-7c8288dd22e8")
+	)
+	(pad "10" smd custom
+		(at 3 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "452ba91f-e1ef-570b-9c04-c02afd8df188")
+	)
+	(pad "11" smd custom
+		(at 2.7 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "a554b955-e422-50b3-b819-09e7b708f59c")
+	)
+	(pad "12" smd custom
+		(at 2.4 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "fdd48d8f-4c8d-55c7-8b69-790fc4bf0100")
+	)
+	(pad "13" smd custom
+		(at 2.1 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "f44a9efe-1df6-5b79-9a72-907f83c20f81")
+	)
+	(pad "14" smd custom
+		(at 1.8 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "cf478fce-b08f-588d-a186-ba4f80daa11c")
+	)
+	(pad "15" smd custom
+		(at 1.5 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "041d8db4-5469-5893-a974-5e64772ae29d")
+	)
+	(pad "16" smd custom
+		(at 1.2 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "6662c643-31aa-57b9-962f-32a7aead69ca")
+	)
+	(pad "17" smd custom
+		(at 0.9 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "58a36956-26ae-5e33-bde0-811f26767a2e")
+	)
+	(pad "18" smd custom
+		(at 0.6 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "6979db2a-5d56-5e89-ba74-ebab0937ea99")
+	)
+	(pad "19" smd custom
+		(at 0.3 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "3eeff931-f4db-57c6-9b06-25105a525d6e")
+	)
+	(pad "20" smd custom
+		(at 0 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "9550cd39-df53-5d3c-a2bd-2a17e98dd05b")
+	)
+	(pad "21" smd custom
+		(at -0.3 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "d88b7076-868b-5175-8766-4b257268f6c0")
+	)
+	(pad "22" smd custom
+		(at -0.6 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "715eb8d1-2ea3-5ec5-856e-601c2a14ee1f")
+	)
+	(pad "23" smd custom
+		(at -0.9 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "4c249987-4a15-597f-815a-36e87a8efd6c")
+	)
+	(pad "24" smd custom
+		(at -1.2 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "7d998802-9ca2-5110-9c78-424be148424d")
+	)
+	(pad "25" smd custom
+		(at -1.5 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "58476955-a78a-5068-b415-98790a42af32")
+	)
+	(pad "26" smd custom
+		(at -1.8 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "eed0e1fe-f65a-5ba7-883f-1cefea76fca8")
+	)
+	(pad "27" smd custom
+		(at -2.1 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "b5f4af56-8302-5340-af5c-fbeae0211510")
+	)
+	(pad "28" smd custom
+		(at -2.4 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "c1695b92-3074-522e-ba94-60f4682fad07")
+	)
+	(pad "29" smd custom
+		(at -2.7 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "7f865f4a-b401-57cf-965b-432e8cac5e2d")
+	)
+	(pad "30" smd custom
+		(at -3 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "5ee3e036-174e-5292-8a4c-8deee5b21c51")
+	)
+	(pad "31" smd custom
+		(at -3.3 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "1cbf382d-c665-50c1-b8dc-06bd851b4908")
+	)
+	(pad "32" smd custom
+		(at -3.6 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "2af8265a-b6fe-5c53-929f-e70a7de71399")
+	)
+	(pad "33" smd custom
+		(at -3.9 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "b369e7ee-37e7-540d-946b-50e9cdaf0d42")
+	)
+	(pad "34" smd custom
+		(at -4.2 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "90ca1c83-37c3-5f13-8613-9c08b5d5009c")
+	)
+	(pad "35" smd custom
+		(at -4.5 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "03133b45-d882-58f0-bdd6-259daca042cf")
+	)
+	(pad "36" smd custom
+		(at -4.8 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "06c9933c-df7b-5875-9666-227136d79101")
+	)
+	(pad "37" smd custom
+		(at -5.1 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.1 1.95) (xy -0.1 1.6) (xy -0.05 1.45) (xy -0.05 0.45) (xy -0.15 0.35)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "9e6020f0-8bf0-5c78-84d6-bd597e149f57")
+	)
+	(pad "38" smd custom
+		(at -5.4 1.6)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.05 -0.6) (xy 0.05 -0.6) (xy 0.15 -0.5) (xy 0.15 0.5) (xy 0.1 0.65) (xy 0.1 1) (xy -0.1 1) (xy -0.1 0.65) (xy -0.15 0.5) (xy -0.15 -0.5)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "3d800f2b-830b-5e5e-aa60-1ca1f9eb7cbb")
+	)
+	(pad "39" smd custom
+		(at -5.7 0.65)
+		(size 0.09 0.4)
+		(layers "F.Cu")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.15 -0.35) (xy 0.15 -0.35) (xy 0.15 0.35) (xy 0.05 0.45) (xy 0.05 1.45) (xy 0.1 1.6) (xy 0.1 1.95) (xy -0.15 1.95)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "103abd4b-576b-50d1-8002-b9a7f1d86828")
+	)
+	(fp_poly
+		(pts
+			(xy -6.2 -0.2) (xy 6.2 -0.2) (xy 6.2 2.5) (xy -6.2 2.5)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "546c7ba7-902b-567b-b5a5-d67548d25433")
+	)
+	(fp_line
+		(start -6 0)
+		(end 6 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "802193b6-836e-57cd-bddf-3bec16185304")
+	)
+	(fp_line
+		(start 6 0)
+		(end 6 3.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a3be73fa-a86c-57d4-b59f-5ec71262b6e9")
+	)
+	(fp_line
+		(start 6 3.2)
+		(end -6 3.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7a5d4f92-647c-5e9a-8ba3-fcb3211bc863")
+	)
+	(fp_line
+		(start -6 3.2)
+		(end -6 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "db8fb90a-d9cf-5740-a2cf-4da50773453d")
+	)
+	(fp_line
+		(start -6.6 2.15)
+		(end 6.6 2.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6ed39e71-4502-51fc-a97a-e00c8437e5bd")
+	)
+	(fp_line
+		(start -6.25 -0.25)
+		(end 6.25 -0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6bcadb8b-877c-52c1-9662-8d352e264ffd")
+	)
+	(fp_line
+		(start 6.25 -0.25)
+		(end 6.25 3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "be9a7631-f5b8-55e7-b59a-56c7754a5e99")
+	)
+	(fp_line
+		(start 6.25 3.3)
+		(end -6.25 3.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9a658631-b54f-5a04-9aa6-61148660046d")
+	)
+	(fp_line
+		(start -6.25 3.3)
+		(end -6.25 -0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a24ef38a-f921-589a-98e3-0df8166163aa")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3.9 0)
+		(layer "F.Fab")
+		(uuid "e784c6bb-4dc9-576c-bc6e-3629d0c0eb59")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

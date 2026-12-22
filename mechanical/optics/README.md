@@ -1,0 +1,73 @@
+# Eyepiece ray trace
+
+Designs the lens between each screen and each eye, checks it in two independent programs, and tests how much making error it
+survives. Results and what they mean for the goggle: [docs/display-optics.md](../../docs/display-optics.md). The goggle uses
+`pancake-20` (D-29). `illuminator.py` does the same job for the infrared lights: [docs/low-light.md](../../docs/low-light.md#illuminator).
+
+## Run it
+
+```bash
+python3 -m venv ~/optics && ~/optics/bin/pip install -r requirements.txt
+cd mechanical/optics
+~/optics/bin/python search.py pancake-20 40         # look for a better design for 40 s on four cores
+~/optics/bin/python check.py pancake-20             # trace a stored design in Optiland and RayOptics, write results/
+~/optics/bin/python check.py pancake-12@20          # the same lens held 20 mm from the eye
+~/optics/bin/python tolerance.py pancake-20         # 400 builds with random making errors
+~/optics/bin/python figures.py layout spots sharpness coverage
+~/optics/bin/python illuminator.py --check          # beam, range and eye safety of the three infrared LEDs
+```
+
+| File | What it does |
+|---|---|
+| `trace.py` | Small ray tracer that runs many slightly different lenses at once. Only the search and the tolerance test use it |
+| `search.py` | Damped least squares from many random starts. `CASES` holds the wanted view, eye relief, length and materials |
+| `designs.py`, `designs/*.json` | The prescriptions: radius, aspheric terms, thickness, material and clear radius of every face |
+| `check.py`, `results/*.json` | [Optiland](https://github.com/HarrisonKramer/optiland) scores the design; [RayOptics](https://github.com/mjhoptics/ray-optics) traces 45 of the same rays again |
+| `tolerance.py` | Off-centre, tilted, wedged, too thick, wrong radius, wrong glass: 400 builds, refocused each time |
+| `illuminator.py` | The three infrared LEDs: light on the scene against the camera's picture, range against moonlight, IEC 62471 eye safety |
+| `figures.py` | The pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |
+
+## How it works
+
+Rays start at the eye's pupil and run backwards to the screen. That way each view angle is one bundle, and a sharp
+eyepiece brings the bundle to one pixel. The score is for a 5 mm pupil (a dim screen at night), once with the eye looking
+straight ahead and once with the eye turned to look at the point, which moves the pupil sideways.
+
+Two things are left to the FPGA and not charged to the lens: distortion, and the shift between red, green and blue. Both are
+fixed by warping each colour on its own. The spread of wavelengths inside one colour can't be fixed that way, so it counts as blur.
+
+An earlier pancake design scored better than the one kept here and was thrown out: two of its lenses overlapped by 1.9 mm
+half way to the rim. The search now measures every gap at four radii, not only at the centre and the rim.
+
+## Designs
+
+| Design | View | Eye relief | Lens to screen | Lens diameter | Glass and plastic |
+|---|---|---|---|---|---|
+| `eyepiece-40` | 38 x 30° (the two-tube layout's picture) | 22 mm | 28 mm | 30 mm | 28 g |
+| `eyepiece-50` | 50° across | 22 mm | 29 mm | 31 mm | 30 g |
+| `pancake-12` | 90° across | 12 mm | 10 mm | 34 mm | 6 g |
+| `pancake-20` | 72° across | 20 mm | 19 mm | 38 mm | 15 g |
+
+`pancake-12` stands in for the modules on sale. It is my own design to their published figures (90°, 12 mm eye relief, 20x,
+25 % distortion), because the makers don't publish the prescription. Use it for geometry, not for judging their sharpness.
+
+## Blur, in screen pixels (root mean square radius, 5 mm pupil, Optiland)
+
+| Design | Centre | 10° | 20° | Edge | Fine build, 9 in 10 at 20° | Ordinary build, 9 in 10 at 20° |
+|---|---|---|---|---|---|---|
+| `eyepiece-50` | 1.5 | 1.6 | 2.3 | 2.3 at 25° | 2.2 | 2.3 |
+| `pancake-12` | 0.6 | 0.7 | 1.0 | 2.1 at 45° | 0.9 | 1.3 |
+| `pancake-20` | 0.2 | 0.8 | 0.8 | 3.3 at 36° | 0.9 | 1.0 |
+
+The build columns leave blue out and refocus every build, so they can come out a little below the plain trace.
+Fine: lenses within 0.02 mm and 0.05°. Ordinary: 0.05 mm and 0.10°. The full limits are at the top of `tolerance.py`.
+
+## What it does not cover yet
+
+- **Ghosts.** A pancake lens leaks a little light straight through, which shows as a faint second image of bright lamps.
+  That depends on the polariser films, not on the rays.
+- **Film flatness.** The polariser film works as a mirror here: 1 arcminute of ripple in it moves a ray by 2.5. To stay under
+  half a pixel the film has to be flat to about 0.3 arcminutes (0.1 mrad).
+- **Stress in the polycarbonate lens**, which can turn the polarisation and add to the ghost. A low-stress optical polymer or
+  glass would replace it in a production design.
+- The screen's cover glass (it moves the focus by about 0.2 mm) and heat.

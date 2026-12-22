@@ -1,0 +1,40 @@
+(version 1)
+# fab-profile: pcbway-flex
+# fab-name: PCBWay flex
+# copper-layers: 1-2
+# PCBWay flexible PCB service, 1-2 layers, 18 um (0.5 oz) copper.
+# Sources (checked 2026-12-22):
+#   https://pcbway.com/FPC-Rigid-Flex-PCB.html (flexible PCB capability table: 2/2 mil inner and outer layer track and
+#     space, 4 mil smallest mechanical drill, 8 mil coverlay bridge, laser outline +-2 mil, impedance +-10 %)
+#   https://jlcpcb.com/capabilities/flex-pcb-capabilities (18 um copper: 3.5/3.5 mil, via pad at least 0.2 mm wider
+#     than its hole, via ring to track 0.1 mm), so a board that keeps the numbers below can go to either, except for
+#     impedance control, which JLCPCB does not offer on flex
+#
+# Board Setup > Constraints. hw/fab.py writes these into the project. They are floors: net class clearances and
+# widths above them still apply.
+# board-setup: min_clearance 0.1
+# board-setup: min_track_width 0.1
+# board-setup: min_through_hole_diameter 0.2
+# board-setup: min_via_diameter 0.4
+# board-setup: min_via_annular_width 0.1
+# board-setup: min_hole_clearance 0.15
+# board-setup: min_hole_to_hole 0.25
+# board-setup: min_copper_edge_clearance 0.15
+# board-setup: min_text_height 0.8
+# board-setup: min_text_thickness 0.15
+#
+# Notes:
+# - 0.1 mm track and space is inside PCBWay's 2 mil and JLCPCB's 3.5 mil for 18 um copper.
+# - Copper to a laser-cut edge: 0.15 mm, needed at a 0.3 mm pitch connector tail. Keep 0.25 mm elsewhere.
+# - Stiffeners, bends and total thickness are not in any KiCad rule: draw them on their own layers and say so in the
+#   order notes.
+
+# ==== Board rules ====
+# This board's own rules go below. hw/fab.py keeps them when you switch fabs. When a rule here and a
+# fab rule above match the same objects, the rule here wins (KiCad: later rules take precedence).
+
+# Hirose's contact pattern for the FH26 (drawing EDC3-323714-05, sheet 2) leaves 0.07 mm between the chamfers of the two
+# rows, and 0.15 mm from the end contacts to the edge of the flex.
+(rule "thermal-flex: contacts of the tail"
+	(constraint clearance (min 0.07mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J2') && B.memberOfFootprint('J2')"))

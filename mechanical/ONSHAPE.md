@@ -1,0 +1,72 @@
+# The Onshape model
+
+[Document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805)
+(private to Aaron). Results and open guesses: [docs/mechanical.md](../docs/mechanical.md).
+
+## Tabs
+
+| Tab | What it is |
+|---|---|
+| **Goggle** | The assembly: sensor head at the eyes, two camera modules fixed in it, two display pods on slider mates (29 to 36 mm each side), battery pack |
+| BOM : Goggle | Its parts list, with where to buy each part or who can make it |
+| Display pod assembly, Camera module assembly, Sensor head assembly, Battery pack assembly | One subassembly per unit, its parts grouped |
+| Display pod, Camera module, Sensor head, Battery pack | Part studios with the real parts, one custom feature in each. Their boards are simplified: outline, holes and large parts |
+| Board B from KiCad, and one tab for each other finished board | The KiCad board with every component, as one part. The assemblies use these instead of the simplified boards |
+| Goggle parts (features) | Feature studio with the features of those tabs, from `onshape/goggle.fs` |
+| Layout variables | Variable studio with the stack-up that drives every part: eye relief, screen, pins, camera and thermal axes, walls, shoe |
+| Part Studio 1, Assembly 1, BOM : Assembly 1 | Aaron's, untouched |
+
+The two-tube layout and its part studios are gone from the workspace. They are in versions v0.1 to v0.2.1.
+
+Frame: the origin is midway between the pupils, +X is the wearer's left, +Z is up, and the goggle points along -Y so
+that Onshape's Front view shows its front. In the feature and in the scripts, "forward" is the distance ahead of the
+eyes. The display pod and the camera module are drawn on their own axis and serve both sides.
+
+Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought parts. *Vendor* and *Description* come from
+[`bom/goggle-parts.csv`](../bom/goggle-parts.csv). A bought part's density is set to give its catalogue mass.
+
+## Trying a change
+
+- **Eye spacing:** drag a pod in *Goggle*, or run `model.py pose 58`.
+- **A size:** edit the value in *Layout variables*, and the parts follow. Thirteen changes of 1 to 2 mm were tried on v0.6 and twelve
+  rebuilt cleanly; moving the cameras (`cam_x`) can break the housing, which then shows as an empty *Sensor head*. `layout.py set`
+  on its own puts every value back.
+- **To keep it:** put the change into the table in `onshape/layout.py` or the part in `onshape/goggle.fs`, then run the steps
+  below. A push writes the repository's version over the variables and features of the same name. It touches no other tab.
+
+```bash
+cd mechanical/onshape
+python3 layout.py                              # the stack-up with its values; no Onshape needed
+python3 model.py push                          # variables and the four part studios; "push head" for one
+python3 model.py clash                         # solid overlaps inside each unit and at 58, 64 and 72 mm
+python3 model.py walls 0.55                    # walls of made parts thinner than this, mm
+python3 seal.py head 0.6                       # ways in for water wider than this, mm; also pod, pack
+python3 together.py                            # can it be put together: parts and screwdrivers in the way, step by step
+python3 model.py assemble                      # subassemblies, mates, eye spacing back to 64 mm
+python3 model.py mass                          # parts and masses
+python3 layout.py version "v0.8" "what changed"
+python3 boards.py v0.8                         # outlines and part positions for KiCad, in mechanical/ecad/
+python3 section.py                             # docs/assets/img/section.svg
+python3 fit.py check                           # the KiCad boards against the goggle, component by component
+python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
+python3 machining.py                           # STEP files and drawings of the parts to make, in mechanical/parts/
+python3 photo.py                               # docs/assets/img/goggle-render.png, and goggle-open.png with the covers off
+```
+
+`clash`, `walls`, `seal.py`, `together.py`, `section.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
+`fit.py` KiCad 10, `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium, and `photo.py` `Pillow` and the Liberation fonts. All but
+`layout.py` on its own needs Onshape access: a cloud session with Onshape connected adds the credentials.
+
+## Version log
+
+| Version | Id | Date | What changed |
+|---|---|---|---|
+| v0.1 layout | `e51699586bfd95eba478f5dd` | 2026-12-22 | First space layout, two tubes. 528 g head unit with the IMX585, 667 g with the SiOnyx core |
+| v0.2 parts | `3d3000f34c1fc065996c4b39` | 2026-12-22 | Eye pod, bridge, thermal core housing and battery pack as real parts, with the *Goggle* assembly |
+| v0.2.1 parts | `0529d858ca836542afe7ceb6` | 2026-12-22 | Board A gains two ears for the pod flex connectors. 535 g head unit, no overlaps |
+| v0.3 wide goggle | `bd875c779555f699204c288d` | 2026-12-22 | New layout (D-29): cameras on the brow, pancake lenses. Real connectors and screws, walls checked, vendors in the parts list. 365 g |
+| v0.4 wide goggle | `9334f5e61f4231c88b9e2d03` | 2026-12-22 | Board A's large parts moved as its layout needs them, pod cables drawn to their plugs, button cover closed from below, battery pack with cable seal and USB plug, housings checked for ways in for water. 365 g |
+| v0.5 wide goggle | `e687bdc1d6d304b68f461d97` | 2026-12-22 | KiCad boards B, E and F placed with all their components. Film between the camera cell and board B, flexes as laid out, bottom cover on M2 x 8 pan head screws, parts ready for the drawings in `parts/`. 367 g |
+| v0.5.1 wide goggle | `9e66711bbd093d878e10b9a5` | 2026-12-22 | Pod cables drawn up to board D, large parts of board D where its layout has them, one part number per shape for the grommets, strain reliefs and USB plugs. No metal part changed |
+| v0.6 wide goggle | `67d1eb350bb72be007d4cf8e` | 2026-12-22 | It goes together now: the thermal lens's O-ring moved to where it touches the lens, a stock flat cable with slack to board F, battery lid on four screws with a foam gasket. Housing, battery tray and lid changed. 367 g |
+| v0.7 wide goggle | `649bcf8b3e8a2a1650a6598f` | 2026-12-22 | KiCad board D placed with all its components, on three thermal pads to ribs on the display carrier. Only the display carrier changed. 370 g |

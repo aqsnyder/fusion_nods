@@ -1,0 +1,121 @@
+{
+  "board": "D",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.7",
+    "version_id": "649bcf8b3e8a2a1650a6598f",
+    "tab": "Display pod"
+  },
+  "units": "mm",
+  "axes": "seen from the front of the goggle; +x = the wearer's left, +y = up; origin on the lens axis",
+  "outline": {
+    "x": [
+      -16.7,
+      16.7
+    ],
+    "y": [
+      -15.1,
+      12.7
+    ],
+    "thickness": 0.8,
+    "file": "display-board_outline.dxf"
+  },
+  "holes": [
+    {
+      "x": -15.2,
+      "y": -13.4,
+      "drill": 1.7
+    },
+    {
+      "x": -15.2,
+      "y": 11.1,
+      "drill": 1.7
+    },
+    {
+      "x": 15.2,
+      "y": -13.4,
+      "drill": 1.7
+    },
+    {
+      "x": 15.2,
+      "y": 11.1,
+      "drill": 1.7
+    }
+  ],
+  "height_limits": {
+    "top": [
+      {
+        "where": "everywhere",
+        "max_mm": 1.7
+      },
+      {
+        "where": "2.8 mm circles at the holes: bosses of the pod cover",
+        "max_mm": 0
+      }
+    ],
+    "bottom": [
+      {
+        "where": "none: the screen's folded tail runs 0.4 mm behind the board, posts of the display carrier press at the holes",
+        "max_mm": 0
+      }
+    ]
+  },
+  "placed_in_the_model": [
+    {
+      "part": "Pod cable connector with its plug",
+      "side": "top",
+      "at": [
+        0.0,
+        -8.4
+      ],
+      "size": [
+        19.0,
+        6.2
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Screen connector",
+      "side": "top",
+      "at": [
+        0.0,
+        2.4
+      ],
+      "size": [
+        18.3,
+        3.3
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "Screen supply converter",
+      "side": "top",
+      "at": [
+        13.9,
+        6.6
+      ],
+      "size": [
+        2.0,
+        2.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Supply inductor",
+      "side": "top",
+      "at": [
+        12.4,
+        -6.2
+      ],
+      "size": [
+        2.5,
+        2.0
+      ],
+      "height": 1.2
+    }
+  ],
+  "notes": [
+    "The screen's tail comes over the upper notch and folds down into its connector.",
+    "The pod cable enters through the side notch nearest the nose, so one design serves both eyes. Its connector's mouth points up."
+  ]
+}

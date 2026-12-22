@@ -1,0 +1,195 @@
+{
+  "board": "F",
+  "onshape": {
+    "document": "6920d4ee4a4d1613863cb3b9",
+    "version": "v0.7",
+    "version_id": "649bcf8b3e8a2a1650a6598f",
+    "tab": "Sensor head"
+  },
+  "units": "mm",
+  "axes": "seen from the wearer's left; +x = to the rear, +y = up; origin at the board's centre",
+  "outline": {
+    "x": [
+      -12.8,
+      12.8
+    ],
+    "y": [
+      -11.55,
+      11.55
+    ],
+    "thickness": 1.0,
+    "file": "ui-board_outline.dxf"
+  },
+  "holes": [
+    {
+      "x": -11.2,
+      "y": -1.35,
+      "drill": 1.7
+    },
+    {
+      "x": -11.2,
+      "y": 9.05,
+      "drill": 1.7
+    },
+    {
+      "x": 11.2,
+      "y": -9.15,
+      "drill": 1.7
+    },
+    {
+      "x": 11.2,
+      "y": 9.05,
+      "drill": 1.7
+    }
+  ],
+  "height_limits": {
+    "top": [
+      {
+        "where": "switches",
+        "max_mm": 1.5
+      },
+      {
+        "where": "elsewhere, away from the button caps",
+        "max_mm": 2.0
+      },
+      {
+        "where": "4.4 mm circles at the holes: posts of the button cover",
+        "max_mm": 0
+      }
+    ],
+    "bottom": [
+      {
+        "where": "everywhere, towards the housing",
+        "max_mm": 2.1
+      },
+      {
+        "where": "3.5 mm circles at the holes: housing posts",
+        "max_mm": 0
+      }
+    ]
+  },
+  "placed_in_the_model": [
+    {
+      "part": "Board A connector FH12-20S",
+      "side": "bottom",
+      "at": [
+        -4.9,
+        -7.55
+      ],
+      "size": [
+        15.1,
+        7.4
+      ],
+      "height": 2.0
+    },
+    {
+      "part": "Driver inductor",
+      "side": "bottom",
+      "at": [
+        -1.85,
+        7.8
+      ],
+      "size": [
+        2.0,
+        2.5
+      ],
+      "height": 1.2
+    },
+    {
+      "part": "Driver inductor",
+      "side": "bottom",
+      "at": [
+        6.75,
+        7.8
+      ],
+      "size": [
+        2.0,
+        2.5
+      ],
+      "height": 1.2
+    },
+    {
+      "part": "Light connector with its plug, 6 way",
+      "side": "bottom",
+      "at": [
+        7.8,
+        -5.0
+      ],
+      "size": [
+        8.8,
+        4.7
+      ],
+      "height": 1.65
+    },
+    {
+      "part": "Light driver",
+      "side": "bottom",
+      "at": [
+        -5.35,
+        7.15
+      ],
+      "size": [
+        2.9,
+        2.8
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Light driver",
+      "side": "bottom",
+      "at": [
+        3.25,
+        7.15
+      ],
+      "size": [
+        2.9,
+        2.8
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Tactile switch",
+      "side": "top",
+      "at": [
+        -5.1,
+        3.15
+      ],
+      "size": [
+        5.2,
+        5.2
+      ],
+      "height": 1.5
+    },
+    {
+      "part": "Tactile switch",
+      "side": "top",
+      "at": [
+        0.9,
+        -5.95
+      ],
+      "size": [
+        5.2,
+        5.2
+      ],
+      "height": 1.5
+    },
+    {
+      "part": "Tactile switch",
+      "side": "top",
+      "at": [
+        6.9,
+        3.15
+      ],
+      "size": [
+        5.2,
+        5.2
+      ],
+      "height": 1.5
+    }
+  ],
+  "notes": [
+    "The flat cable to board A and the light wires leave the lower edge and drop through a slot in the housing, 1.5 mm wide, from x = +5.3 to x = -12.8 mm. The wires use its rear end, down to x = +0.7.",
+    "The flat cable is centred at x = -4.9 mm, the same distance ahead as its connector on board A.",
+    "A 2.4 mm soft thermal pad fills the gap to the housing from x = -9.0 to +9.0 and y = -2.15 to +11.25 mm: keep the parts that get warm there, and the parts under it low."
+  ]
+}
