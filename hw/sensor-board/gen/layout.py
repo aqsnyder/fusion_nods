@@ -26,7 +26,7 @@ L = shared.layout()
 F, B = L.F, L.B
 IN1, IN2, IN3, IN4 = pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu
 XL, XR, YT, YB = L.XL, L.XR, L.YT, L.YB = -11.7, 11.7, -11.7, 11.7
-L.RADIUS = 1.2
+L.RADIUS = 2.1
 VIA, DRILL = 0.5, 0.2
 CLR = 0.15
 SOLID = ('C69.2', 'C37.2', 'J1.1', 'J1.4', 'J1.10', 'J1.MP', 'U1.C1', 'U1.G2')       # no room for two thermal spokes

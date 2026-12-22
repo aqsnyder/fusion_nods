@@ -85,9 +85,9 @@ The board gives off *1.0 W* at Sony's highest currents, and **it needs the camer
 | Hanging in 40 °C still air | *164 °C* | *168 °C* |
 | Front clamped to a cell at 45 °C | *55 °C* | *61 °C* |
 
-So never run it bare on the bench at full rate for long. The cell must bear on the board's bare front face, not only at the
-screws. There are live tracks under the solder mask there, so the cell needs a hard anodised face or a thin insulating thermal film
-(Q-52). A hot sensor is also a noisy one: dark current roughly doubles every *6 to 8 °C*.
+So never run it bare on the bench at full rate for long. In the goggle model the cell bears on the board's whole
+front face around the sensor, 189 mm2, through a 0.1 mm insulating thermal film. Don't leave the film out: there are live tracks under
+the solder mask there. The real temperature is still to be measured (Q-52). A hot sensor is also a noisy one: dark current roughly doubles every *6 to 8 °C*.
 
 ## Assembly
 
@@ -106,6 +106,5 @@ screws. There are live tracks under the solder mask there, so the cell needs a h
 
 - [ ] Land pattern and pin 1 against Sony's package drawing (Q-50).
 - [ ] The fab's six-layer stack-up, and the two pair widths from it (Q-53).
-- [ ] The cell's contact face, and its insulation (Q-52).
 - [ ] Prices and stock. None were checked, and nothing was ordered. Where to buy the bare sensor is open (Q-54).
 - [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights.
