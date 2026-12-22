@@ -59,8 +59,11 @@ Board C has two forms, because the bench and the goggle ask for different things
 Nothing has been ordered. Open before an order of the bench adapter: the connector's pad numbering against a real core and the
 core's mounting holes (Q-28), and the adapter card's standoff spacing and orientation (Q-29).
 
-In the goggle two pillars of the rear cover press on the lower half of the core's rear face and carry its heat out. The flex uses
-the upper half, where the connector is.
+In the goggle two pillars of the rear cover press on the lower half of the core's rear face and carry its heat out, with *about
+2 K* lost in the pads at 1 W. The flex uses the upper half, where the connector is. FLIR asks for heat to leave through the whole
+rear face and for no temperature difference across the core ([Boson datasheet rev 340](https://groupgets-files.s3.amazonaws.com/boson/documents/Boson%20datasheet,%20102-2013-40,%20Rev%20340.pdf),
+sections 9.1 and 9.4). One-sided cooling, with the FPGA warming the housing below, can shade the picture between two flat-field
+corrections. The bench test below shows whether it does.
 
 ## What the stand-in cannot show
 
@@ -78,6 +81,7 @@ Both wait for the Boson+.
 - [ ] 16-bit video captured in the FPGA; frame rate and line timing recorded.
 - [ ] Slave-sync mode tried; phase to display sync recorded.
 - [ ] Flat-field correction behaviour noted (freeze of about 0.3-0.5 s on shuttered cores).
+- [ ] Cooled only through the lower half of its rear face, as in the goggle: a uniform scene stays even from cold to 30 minutes.
 
 ## Things that do not change with electronics
 

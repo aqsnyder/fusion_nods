@@ -20,12 +20,13 @@ import layout
 
 HERE = pathlib.Path(__file__).resolve().parent
 FS_TAB = "Goggle parts (features)"
+KICAD = " from KiCad"                               # tabs that fit.py makes
 TOP = "Goggle"
 STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
-SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-117", "FN-119", "FN-120", "FN-133"}     # silicone, pads, optics: no wall check
+SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-117", "FN-119", "FN-120", "FN-124", "FN-133", "FN-134", "FN-135"}     # silicone, pads, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
@@ -64,7 +65,7 @@ def push(*only):
     if cur.get("contents") != src:
         call("POST", fs, {"contents": src, "serializationVersion": cur["serializationVersion"], "sourceMicroversion": cur["sourceMicroversion"]})
     specs = {s["featureType"]: s["namespace"] for s in call("GET", fs + "/featurespecs").get("featureSpecs", [])}
-    if len(specs) != len(STUDIOS):
+    if len(specs) != len(STUDIOS) + 1:              # and the one for boards from KiCad
         sys.exit("the feature studio does not compile")
     layout.set_variables(call)
     bad = 0
@@ -128,16 +129,22 @@ def add(call, tab, feature):
 
 
 def definition(call, tab):
-    return call("GET", f"/assemblies{BASE}/e/{tab}?includeMateConnectors=true&includeMateFeatures=true")
+    return call("GET", f"/assemblies{BASE}/e/{tab}?includeMateConnectors=true&includeMateFeatures=true&includeNonSolids=true")
 
 
 def unit(call, els, name):
     """The subassembly of one unit: every part of its studio, grouped. Returns {connector name: (path, feature id)}."""
     tab = ensure(call, "assemblies", f"{name} assembly", els)
-    want = {p["partId"] for p in call("GET", f"/parts{BASE}/e/{els[name]}")}
+    now = definition(call, tab)["rootAssembly"]["instances"]
+    real = {eid for n, eid in els.items() if n.endswith(KICAD)}
+    # boards that fit.py has put in: the simplified ones stay out
+    done = {p["partNumber"] for eid in real & {i["elementId"] for i in now} for p in call("GET", f"/parts{BASE}/e/{eid}?includeCompositeParts=true") if p["bodyType"] == "composite"}
+    want = {p["partId"] for p in call("GET", f"/parts{BASE}/e/{els[name]}") if p.get("partNumber") not in done}
     have = set()
-    for i in definition(call, tab)["rootAssembly"]["instances"]:
-        if i["partId"] in want - have:
+    for i in now:
+        if i["elementId"] in real:
+            continue
+        if i["elementId"] == els[name] and i["partId"] in want - have:
             have.add(i["partId"])
         else:                                       # a part that no longer exists
             call("DELETE", f"/assemblies{BASE}/e/{tab}/instance/nodeid/" + urllib.parse.quote(i["id"], safe=""))
@@ -148,9 +155,9 @@ def unit(call, els, name):
         for pid in want - have:
             call("POST", f"/assemblies{BASE}/e/{tab}/instances", {**new, "isWholePartStudio": False, "partId": pid})
     d = definition(call, tab)
-    ids = {i["partId"]: i["id"] for i in d["rootAssembly"]["instances"]}
-    bad = add(call, tab, group(f"{name} parts", sorted(ids.values())))
-    found = {m["featureId"].split(".")[-1]: ([ids[p["partId"]]], m["featureId"]) for p in d["parts"] for m in p.get("mateConnectors") or []}
+    ids = {i["partId"]: i["id"] for i in d["rootAssembly"]["instances"] if i["elementId"] not in real}
+    bad = add(call, tab, group(f"{name} parts", sorted(i["id"] for i in d["rootAssembly"]["instances"])))
+    found = {m["featureId"].split(".")[-1]: ([ids[p["partId"]]], m["featureId"]) for p in d["parts"] if p["elementId"] not in real for m in p.get("mateConnectors") or []}
     return tab, found, bad
 
 
@@ -244,6 +251,7 @@ def clash(limit=0.02):
     """Overlaps above limit mm3 inside each unit, and between units at 58, 64 and 72 mm. Needs manifold3d and numpy."""
     import itertools
     from concurrent.futures import ThreadPoolExecutor
+    import manifold3d
     call = layout.session()
     els = elements(call)
     with ThreadPoolExecutor(len(STUDIOS)) as pool:
@@ -251,10 +259,16 @@ def clash(limit=0.02):
     print("checked " + ", ".join(f"{STUDIOS[k][0].lower()} {len(p)} parts" for k, p in unit_solids.items()))
     found = 0
 
+    # the focus thread is drawn at its full diameter outside and at the tap drill inside, so the two overlap by its depth
+    ring = manifold3d.Manifold.cylinder(200, 18.0, 18.0, 360, True) - manifold3d.Manifold.cylinder(201, 17.55, 17.55, 360, True)
+    thread = {frozenset(("Pod body", "Lens cell")): ring.rotate((90, 0, 0))}
+
     def report(where, pairs):
         nonlocal found
         for (na, a), (nb, b) in pairs:
             overlap = a ^ b
+            if overlap.volume() > limit and frozenset((na, nb)) in thread:
+                overlap = overlap - thread[frozenset((na, nb))]
             if overlap.volume() > limit:
                 found += 1
                 print(f"  {where}: {na} / {nb} {overlap.volume():.2f} mm3 at {[round(c, 1) for c in overlap.bounding_box()]}")
@@ -278,7 +292,7 @@ def walls(limit=0.6):
     """Shoot rays into every made part from all over its faces and list the walls thinner than limit mm.
 
     Only a wall counts, metal between two faces that look away from each other: the crest of a countersink does not.
-    Threads are drawn at the tap drill, so a wall beside a tapped hole is 0.2 mm thinner than reported.
+    Tapped holes are drawn at the tap drill, so a wall beside one is 0.2 mm thinner than reported.
     """
     import numpy as np
     from concurrent.futures import ThreadPoolExecutor
