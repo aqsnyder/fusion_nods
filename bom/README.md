@@ -7,6 +7,7 @@ and where.
 | File | What it holds |
 |---|---|
 | `parts.csv` | Item, stage (`prototype` or `final`), quantity, low and high price for the whole line, basis, ECCN if the seller states one, source URL, date checked, price paid, notes |
+| `goggle-parts.csv` | Every part number in the Onshape model (FN-...): where to buy it or have it made, what to ask for, price, link, date checked. `mechanical/onshape/model.py push` writes it into the model, so the *Vendor* and *Description* columns of Onshape's BOM table show the same |
 | `bom_cost.py` | Totals the CSV by stage, adds the 15% contingency (on everything except the Boson+) and prints the table used in [`docs/cost.md`](../docs/cost.md) |
 
 Board-level BOMs are not kept here. Each board's BOM comes out of its KiCad project with kicad-fab-package and

@@ -5,11 +5,33 @@ nav_order: 2
 
 # Fusion goggle architecture and component selection study
 
-Revision D, 2026-12-15. Status: configuration chosen, nothing built or measured yet. Revision D adds SiOnyx's
-answers to the quote request and a head-to-head comparison of the XRB-1350S core with the IMX585 (4.4); it
-does not change the chosen configuration. Corrected 2026-12-22: lens masses in 4.4 replaced with catalogue figures,
-the starlight SNR range widened, and the Boson+ mass, the display's link and power, and the head-unit mass
-replaced from datasheets and the first layout (5.1, 10.1, 10.2).
+Revision E, 2026-12-22. Status: configuration chosen, nothing built or measured yet.
+
+**Revision E changes the goggle's layout.** After the eyepieces were ray traced, Aaron chose one wide unit: 1.03" screens
+behind pancake lenses close to the eyes, with both cameras and the thermal core on the brow
+([D-29](decisions.md)). The sections below still reason about the two-tube layout and are kept as the record. Where they
+disagree with this table, the table and the pages it links to hold.
+
+| Section | It says | Now |
+|---|---|---|
+| 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 49 degrees, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
+| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.3 times the noise* in starlight ([Low light](low-light.md)) |
+| 4.4 | Either low-light sensor fits the final unit | The SiOnyx core is for the bench comparison only: its lens is too large for the brow |
+| 5.1 | Sony ECX335S over LVDS. The 1.03" screen "not for v1" | SeeYA 1.03" over MIPI DSI, two ports of four lanes each (D-31) |
+| 5.2, 14 | 16-18 mm eyepiece, custom from catalogue lenses, $300-800 a pair | Pancake lens, 15 g. *$10,000-18,000* for a first custom pair, or ready-made ones on their screens at $569-595 each ([Cost](cost.md)) |
+| 6.2 | Only a few rows of delay in the FPGA | *45-65 rows, 0.3-0.5 ms*, because of the lens map ([Processing](processing.md)). Still far under 5 ms |
+| 8.1, 9.3, 10.3 | One rigid pod per eye with lens, sensor, screen and eyepiece in line | Cameras and thermal core fixed in one housing, 34 mm above the eyes. The pods hold only screen and lens ([Mechanical](mechanical.md)) |
+| 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The brow cameras add a shift against the bare eye, 1.9 degrees at 1 m |
+| 10.1 | 5.4-6.2 W, about 6 h | *5.7-7.5 W, 4.3-5.7 h* ([Power](power.md)) |
+| 10.2 | 580-610 g head unit | *385-410 g*, balanced 51 mm ahead of the eyes |
+| 11 | Six boards | The same six, with sizes from the model. In the goggle, board C is a flex ([Electronics and boards](boards.md)) |
+| 13 | $10.5-13k | *$13-16k* with ready-made lenses ([Cost](cost.md)) |
+
+Revision D, 2026-12-15, added SiOnyx's answers to the quote request and a head-to-head comparison of the
+XRB-1350S core with the IMX585 (4.4); it did not change the chosen configuration. Corrected 2026-12-22: lens
+masses in 4.4 replaced with catalogue figures, the starlight SNR range widened, and the Boson+ mass, the
+display's link and power, and the head-unit mass replaced from datasheets and the first layout (5.1, 10.1,
+10.2).
 
 **Decision (Aaron, 2026-12-14): build the most capable system. The final unit is binocular with a new Teledyne
 FLIR Boson+ 640. A monocular prototype with cheaper hardware comes first where it teaches something.** The

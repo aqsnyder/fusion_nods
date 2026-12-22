@@ -1,123 +1,335 @@
 {
   "board": "A",
-  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.2.1 parts",
-    "version_id": "0529d858ca836542afe7ceb6",
-    "tab": "Head unit layout"
+    "version": "v0.5.1",
+    "version_id": "9e66711bbd093d878e10b9a5",
+    "tab": "Sensor head"
   },
   "units": "mm",
-  "axes": "board centre; +x = wearer's left, +y = forward, seen from above",
+  "axes": "seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 66.6 mm ahead of the eyes",
   "outline": {
-    "width": 64.0,
-    "height": 42.0,
+    "x": [
+      -46.2,
+      46.2
+    ],
+    "y": [
+      -12.0,
+      12.0
+    ],
     "thickness": 1.6,
-    "ears": {
-      "total_width": 80,
-      "y_from": -10,
-      "y_to": -2
-    }
+    "file": "main-board_outline.dxf"
   },
-  "mounting_holes": [
+  "holes": [
     {
-      "x": -29,
-      "y": -18,
+      "x": -27.0,
+      "y": 7.8,
       "drill": 2.2
     },
     {
-      "x": -29,
-      "y": 18,
+      "x": -19.4,
+      "y": -9.6,
       "drill": 2.2
     },
     {
-      "x": 29,
-      "y": -18,
+      "x": -19.4,
+      "y": 9.6,
       "drill": 2.2
     },
     {
-      "x": 29,
-      "y": 18,
+      "x": 19.4,
+      "y": -9.6,
+      "drill": 2.2
+    },
+    {
+      "x": 19.4,
+      "y": 9.6,
+      "drill": 2.2
+    },
+    {
+      "x": 42.8,
+      "y": 1.4,
       "drill": 2.2
     }
   ],
-  "dowel_holes": [],
   "height_limits": {
     "top": [
       {
-        "where": "under the lid's heat block, 20 x 20 mm at the centre: the FPGA, 2.5 mm, and a 0.5 mm pad",
-        "max_mm": 2.5
-      },
-      {
-        "where": "within 3.5 mm of the four shoe-screw bosses, (+-12.7, -18.2) and (+-12.7, 7.2)",
-        "max_mm": 3.4
+        "where": "FPGA, under a 0.7 mm pad that takes its heat into the housing",
+        "max_mm": 2.4
       },
       {
         "where": "elsewhere",
-        "max_mm": 5.6
+        "max_mm": 2.6
+      },
+      {
+        "where": "4.4 mm circles at the two holes on their own and the four inner ones: housing posts",
+        "max_mm": 0
       }
     ],
     "bottom": [
       {
-        "where": "over the thermal core's screw heads, 5 mm circles at (+-7, -5.2) and (+-7, 9.5)",
+        "where": "everywhere, so that the light wires can cross under the parts",
+        "max_mm": 2.0
+      },
+      {
+        "where": "the strip y = -6.5 to -1.5, where the pod cables cross to their connectors",
         "max_mm": 1.0
       },
       {
-        "where": "elsewhere",
-        "max_mm": 2.2
+        "where": "the USB-C socket at the front edge; it stands 1 mm proud of the board",
+        "max_mm": 3.4
+      },
+      {
+        "where": "4.4 mm circles at the four inner holes: bosses of the bottom cover",
+        "max_mm": 0
+      },
+      {
+        "where": "4 mm circles at the other two: screw heads",
+        "max_mm": 0
       }
     ]
   },
-  "connectors": [
+  "placed_in_the_model": [
     {
-      "to": "Eye pod flex, left",
+      "part": "Camera flex connector FH26-39S",
       "side": "bottom",
       "at": [
-        32.0,
-        -6.4
+        -31.0,
+        -8.9
       ],
-      "note": "about 60 ways; the pod moves 29 to 36 mm from the centreline (Q-31)"
+      "size": [
+        13.2,
+        3.3
+      ],
+      "height": 1.0
     },
     {
-      "to": "Eye pod flex, right",
+      "part": "Camera flex connector FH26-39S",
       "side": "bottom",
       "at": [
-        -32.0,
-        -6.4
+        31.0,
+        -8.9
       ],
-      "note": "as left"
+      "size": [
+        13.2,
+        3.3
+      ],
+      "height": 1.0
     },
     {
-      "to": "Thermal board flex",
+      "part": "Pod cable connector with its plug",
       "side": "bottom",
       "at": [
-        0,
-        8.3
+        -29.0,
+        2.1
       ],
-      "note": "16-bit video, clock, sync, UART, supply"
+      "size": [
+        19.0,
+        6.2
+      ],
+      "height": 1.1
     },
     {
-      "to": "Battery cable",
+      "part": "Pod cable connector with its plug",
+      "side": "bottom",
+      "at": [
+        18.6,
+        2.1
+      ],
+      "size": [
+        19.0,
+        6.2
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Thermal flex connector FH26-39S",
+      "side": "bottom",
+      "at": [
+        0.0,
+        -8.9
+      ],
+      "size": [
+        13.2,
+        3.3
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "USB-C socket USB4105",
+      "side": "bottom",
+      "at": [
+        27.4,
+        9.33
+      ],
+      "size": [
+        8.94,
+        7.35
+      ],
+      "height": 3.3
+    },
+    {
+      "part": "Battery cable connector",
       "side": "top",
       "at": [
-        22.5,
-        -16.5
+        34.0,
+        -0.6
       ],
-      "note": "rear edge; the cable enters at x = 36"
+      "size": [
+        9.0,
+        4.5
+      ],
+      "height": 1.6
     },
     {
-      "to": "Board F",
+      "part": "Board F connector FH12-20S",
       "side": "top",
       "at": [
-        0,
-        18.8
+        -35.6,
+        -4.1
       ],
-      "note": "front edge"
+      "size": [
+        5.6,
+        13.1
+      ],
+      "height": 2.0
+    },
+    {
+      "part": "Configuration flash",
+      "side": "top",
+      "at": [
+        14.0,
+        -4.1
+      ],
+      "size": [
+        6.0,
+        5.0
+      ],
+      "height": 0.8
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        14.0,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        24.5,
+        -4.6
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        24.5,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        29.5,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        34.5,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "LPDDR4 memory",
+      "side": "top",
+      "at": [
+        -14.3,
+        0.05
+      ],
+      "size": [
+        10.0,
+        14.5
+      ],
+      "height": 1.1
+    },
+    {
+      "part": "Microcontroller",
+      "side": "top",
+      "at": [
+        -26.5,
+        -2.6
+      ],
+      "size": [
+        7.0,
+        7.0
+      ],
+      "height": 0.9
+    },
+    {
+      "part": "Motion sensor",
+      "side": "top",
+      "at": [
+        -34.0,
+        5.9
+      ],
+      "size": [
+        3.0,
+        2.5
+      ],
+      "height": 0.9
+    },
+    {
+      "part": "Ti180 FPGA, J484",
+      "side": "top",
+      "at": [
+        0.0,
+        2.2
+      ],
+      "size": [
+        18.0,
+        18.0
+      ],
+      "height": 2.4
     }
   ],
   "notes": [
-    "Two ears, 8 x 8 mm each side, make the board 80 mm wide from y = -10 to -2 so that the pod flex connectors fit above the pods.",
-    "FPGA centred on the board; its heat goes up through a pad into the lid, under the mount shoe.",
-    "M2 screws into posts in the bridge body: keep 2.5 mm around each hole clear on both sides."
+    "The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",
+    "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the battery cable's grommet.",
+    "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
+    "The two pod cables also leave to the rear, through the housing's rear wall at x = +-10.4."
   ]
 }

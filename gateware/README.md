@@ -9,11 +9,12 @@ to the panels. Not started. Design notes: [docs/processing.md](../docs/processin
 gateware/
   rtl/            synthesizable source, one folder per block
     csi2_rx/        IMX585 receive, crop, bin
+    lens_map/       scale and lens correction for each eye, per colour, from a few camera rows
     correct/        black level, defect, fixed pattern, gain, tone LUT
     tnr/            temporal noise reduction (LPDDR4 frame store)
     thermal/        Boson parallel capture, frame buffer, AGC or CLAHE, upscale, warp
     fusion/         blend modes and symbology
-    lvds_tx/        ECX335S transmit
+    dsi_tx/         MIPI DSI transmit, two ports per screen
     genlock/        display and thermal sync from sensor timing
     regs/           register map shared with the firmware
   sim/            testbenches and test vectors

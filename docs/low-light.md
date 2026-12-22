@@ -13,10 +13,16 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 | Item | Choice | Notes |
 |---|---|---|
 | Sensor | Sony IMX585-AAMJ1 mono (STARVIS 2), 1/1.2", 3840x2160, 2.9 um | No Bayer filter and no IR-cut. Bought as a MIPI module at first (InnoMaker, Soho Enterprise, Leopard), about $70-280 |
-| Readout | Centre 2880x2160 (8.35 x 6.26 mm), binned 2x2 to 1440x1080, 60 Hz | Effective pixel 5.8 um. Maps 1:1 to the display window |
-| Interface | MIPI CSI-2, 4 lanes, to a hard D-PHY on the Ti180; I2C control from the MCU | |
-| Lens | 12 mm f/1.4, 2/3" format or larger | 38.4 degrees horizontal on the crop. f/0.95 is the alternative (Q-12) |
-| Illuminator | One or two 850 nm LEDs (Osram SFH 4715AS class) behind a 35-40 degree lens | PWM dimmed, strobed in the exposure window |
+| Readout | The whole sensor at 60 Hz (D-30). At night 2x2 pixels are added to 5.8 um | 44 pixels per degree, 22 when binned. The screen shows 37 |
+| Lens | 6 mm f/1.0 board lens, M16 x 0.5, Tesoo TS-1830G-A00 or the same class (D-30) | 72 x 49 degrees: its 9.2 mm image circle cuts the corners. Not tested yet (Q-34) |
+| Interface | MIPI CSI-2, 4 lanes, to a hard D-PHY on the Ti180; I2C control from the MCU | [Pin list](boards.md#b-to-a-one-flex-per-camera) |
+| Illuminator | Three ams OSRAM SFH 4715B, 858 nm: two as a flood, one as a spot (D-34) | [Beam, range and safety](#illuminator) |
+
+![What each layout shows, in degrees](assets/img/optics-coverage.png)
+
+The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on 0.37 times the sensor area,
+f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*, so
+*1.3 times the noise* at starlight. An 8 mm f/1.4 C-mount lens would have 1.5 times.
 
 ## SiOnyx XRB-1350S option
 
@@ -36,14 +42,17 @@ sync available, interface documents under NDA only. The full comparison is in se
 | Price each | $100-280 | Quoted, not published here |
 
 Proposed (D-21): read the NDA and the interface document, then buy one core and test both sensors side by side
-at night (Q-25 to Q-27). The final unit's sensor is chosen from that test.
+at night (Q-25 to Q-27).
+
+The table is for the old 40 degree picture. The wide goggle has no room for the core's 140-150 g lens, so the core is a bench test
+for now: if it wins by a wide margin, the head unit has to be drawn again around a short lens for its larger sensor.
 
 ## What to expect at night
 
 {: .guess }
 These are estimates to be measured in stage 1 at known illuminance.
 
-| Scene | Expectation with f/1.4 at 60 Hz |
+| Scene | Expectation at 60 Hz, sensor binned 2x2 |
 |---|---|
 | Full to quarter moon, or urban sky glow (about 10 mlux and up) | Clean image. A few tens of electrons per binned pixel per frame |
 | Clear starlight (about 1 mlux) | Usable but grainy; a few electrons per pixel against about 2 e- read noise. Temporal noise reduction buys about 2-3x |
@@ -58,19 +67,58 @@ master for both displays and for the thermal core.
 
 ## Board B
 
-A purchased module at first. Later a custom six-layer IMX585 carrier with its LDOs and oscillator, 100 ohm
-pairs, and micro-coax or FFC to the main board. The KiCad project will be `hw/sensor-board/`.
+A purchased module at first. In the goggle, board B is 23.4 mm square with the sensor on the front and three regulators and a flex
+connector on the back ([boards](boards.md)). It is screwed to the camera cell, which holds the lens. The lens is focused and squared
+to the sensor on the bench, once, and the two stay together as one camera module. The KiCad project will be `hw/sensor-board/`.
 
-## Illuminator safety
+## Illuminator
 
-LEDs only. Keep within IEC 62471 exempt or RG1 exposure limits: a diffused LED at this power meets them at arm's
-length, a collimated one may not. 940 nm is less visible but the sensor has roughly half the response there.
+The old plan, one LED behind a 35 to 40 degree lens, would have left the sides of the wide picture at a tenth of the light in the
+middle. The SFH 4715B without any lens fits it: its own beam is 80 degrees wide. A second light, one LED behind a 10 mm lens
+([Carclo 10412](https://www.digikey.com/en/products/detail/carclo-technical-plastics/10412/2641658)), reaches further.
+
+![The old and the new beam over the camera's picture, and signal to noise against distance](assets/img/optics-illuminator.png)
+
+| | Flood | Spot |
+|---|---|---|
+| LEDs | Two in series, no lens, behind sapphire windows | One, behind a 10 mm lens |
+| Current, power into the LEDs | 0.90 A, 2.8 W | 0.90 A, 1.4 W |
+| Beam | 58 % of the middle at the sides and corners of the picture, 78 % at top and bottom | 18.5 degrees across |
+| Strength ahead | 0.96 W/sr | 7.5 W/sr |
+| A grey target is clear to | *44 m*, 33 m at the picture's edge | *123 m* |
+| It is just visible to | *96 m* | *267 m* |
+| At a tenth of the power, clear to | *14 m* | |
+
+{: .guess }
+The LED and lens figures are from the makers. The distances are worked out in
+[`mechanical/optics/illuminator.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/illuminator.py) for one
+frame with no other light, from my estimates of the sensor at 850 nm. "Clear" is a signal five times the noise, "just visible" twice.
+
+**The light can be seen.** 858 nm glows dull red when someone looks into it from nearby, and any other night vision device sees it
+from far away. 940 nm would not glow, but the sensor has roughly half the response there.
+
+### Eye safety
+
+LEDs only, never lasers (D-17). Against the limits of IEC 62471, measured at 0.2 m:
+
+| | At the eye | Limit for no risk (exempt) | Limit for risk group 1 | Result |
+|---|---|---|---|---|
+| Flood | 24 W/m2 | 100 W/m2 | 570 W/m2 | Exempt |
+| Spot | 187 W/m2 | 100 W/m2 | 570 W/m2 | Risk group 1; exempt beyond 0.27 m |
+| Both | 211 W/m2 | 100 W/m2 | 570 W/m2 | Risk group 1; exempt beyond 0.29 m |
+
+The retina limit is reached to 24 % by the flood and 38 % by the spot. This meets LL-6. The method and limits are from two ams OSRAM
+notes ([eye safety of IR LEDs](https://www.mikrocontroller.net/attachment/430118/Eye_Safety_of_IREDs_used_in_Lamp_Applications.pdf),
+[photobiological safety](https://look.ams-osram.com/m/1d720a7b18ab3fce/original/Details-on-photobiological-safety-of-LED-light-sources.pdf)).
+It is a calculation, not a measurement: don't look into the spot from less than an arm's length.
 
 ## Bring-up checklist
 
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
 - [ ] Black level, fixed-pattern and defect correction characterised.
+- [ ] The 6 mm f/1.0 lens tested for sharpness and for focus shift between daylight and the illuminator (Q-34).
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).
 - [ ] Temporal noise reduction evaluated (Q-13).
+- [ ] Illuminator beam and range compared with the table above, and its strength at 0.2 m measured.
 - [ ] Illuminator strobe aligned to the exposure window.
 - [ ] If the XRB-1350S is bought: side-by-side night test against the IMX585 (Q-27), then D-21 settled.

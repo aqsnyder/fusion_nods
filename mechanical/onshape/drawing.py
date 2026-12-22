@@ -1,104 +1,333 @@
-#!/usr/bin/env python3
-"""Draw the dimensioned side section and front view of the layout: docs/assets/img/layout.svg."""
-import pathlib
+"""Drawing sheets from STEP files: projected views with hidden lines removed, sections, balloons and tables, as SVG.
 
-import layout
+Used by machining.py. Needs OCP (pip install cadquery-ocp-novtk==7.9.3.1). One SVG unit is one millimetre on the sheet.
+Third-angle projection. Points on a part are given as (x, y, z) in the frame of its STEP file.
+"""
+import html
+import math
 
-OUT = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img/layout.svg"
-FILL = {"OPTICS": "#c9d3e3", "BOARD": "#2f8f55", "PARTS": "#bfe0c4", "STRUCTURE": "#eceff2", "THERMAL": "#f0a070",
-        "DISPLAY": "#4a90d9", "BATTERY": "#e8b83a", "METAL": "#b4b9c0"}
-S = 7.2          # pixels per millimetre
-X0, Z0 = 40, 440  # eye pupil in the side view
-FX = 1350
+from OCP.BRep import BRep_Tool
+from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+from OCP.BRepBndLib import BRepBndLib
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+from OCP.BRepGProp import BRepGProp_Face
+from OCP.BRepLib import BRepLib
+from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
+from OCP.BRepTools import BRepTools
+from OCP.Bnd import Bnd_Box
+from OCP.GCPnts import GCPnts_TangentialDeflection
+from OCP.GeomAbs import GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.gp import gp_Ax2, gp_Dir, gp_Pln, gp_Pnt, gp_Vec
+from OCP.HLRAlgo import HLRAlgo_Projector
+from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
+from OCP.STEPControl import STEPControl_Reader
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_WIRE
+from OCP.TopExp import TopExp_Explorer
+from OCP.TopoDS import TopoDS
+
+# name: (towards the viewer, to the right). The front view is the front of the goggle, so +x (the wearer's left) is on the right.
+VIEWS = {"front": ((0, -1, 0), (1, 0, 0)), "rear": ((0, 1, 0), (-1, 0, 0)), "top": ((0, 0, 1), (1, 0, 0)), "bottom": ((0, 0, -1), (1, 0, 0)),
+         "left": ((1, 0, 0), (0, 1, 0)), "right": ((-1, 0, 0), (0, -1, 0)), "iso": ((0.55, -0.65, 0.52), (0.763, 0.646, 0)), "iso rear": ((-0.55, 0.65, 0.52), (-0.763, -0.646, 0)),
+         "iso below": ((0.5, -0.6, -0.62), (0.768, 0.64, 0))}
+SUB = lambda a, b: tuple(p - q for p, q in zip(a, b))
+DOT = lambda a, b: sum(p * q for p, q in zip(a, b))
+CROSS = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
 
 
-def main():
-    v, parts = layout.evaluate()
-    head = [p for p in parts if p["studio"] == "head"]
-    o = []
-    X, Z = lambda f: X0 + f * S, lambda z: Z0 - z * S
-    text = lambda x, y, t, anchor="middle", size=17, extra="": o.append(
-        f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" {extra}>{t}</text>')
-    line = lambda a, b, c, d, extra="": o.append(f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{d:.1f}" stroke="#333" stroke-width="1.2" {extra}/>')
+def unit(a):
+    n = math.sqrt(DOT(a, a))
+    return tuple(p / n for p in a)
 
-    def dim(x1, x2, y, label, below=False):
-        line(x1, y, x2, y, 'marker-start="url(#a)" marker-end="url(#a)"')
-        text((x1 + x2) / 2, y + (20 if below else -7), label, size=16)
 
-    # side section through the wearer's left eye, thermal core behind it as a dashed outline
-    text(X0, 40, "Side section through one eye", "start", 22, 'font-weight="600"')
-    skip = ("Eye pupil", "Cables", "Board C rear", "Boson heat", "Board C,", "Thermal housing")
-    order = {"STRUCTURE": 0, "METAL": 1}
-    for p in sorted(head, key=lambda p: order.get(p["look"], 2)):
-        if p["name"].endswith("(-X)") or p["name"].startswith(skip):
+def read(path):
+    r = STEPControl_Reader()
+    r.ReadFile(str(path))
+    r.TransferRoots()
+    return r.OneShape()
+
+
+def each(shape, kind):
+    e = TopExp_Explorer(shape, kind)
+    while e.More():
+        yield e.Current()
+        e.Next()
+
+
+def box(shape):
+    b = Bnd_Box()
+    BRepBndLib.AddOptimal_s(shape, b, False, False)
+    v = b.Get()
+    return v[:3], v[3:]
+
+
+def line_of(edge, angle=0.12, chord=0.01):
+    c = BRepAdaptor_Curve(TopoDS.Edge_s(edge))
+    d = GCPnts_TangentialDeflection(c, angle, chord)
+    return [(d.Value(i).X(), d.Value(i).Y(), d.Value(i).Z()) for i in range(1, d.NbPoints() + 1)]
+
+
+def holes(shape):
+    """Round holes: [{r, axis, at, lo, hi}], with lo and hi the ends along the axis; parts of one bore are joined."""
+    found = []
+    for f in each(shape, TopAbs_FACE):
+        s = BRepAdaptor_Surface(TopoDS.Face_s(f))
+        if s.GetType() != GeomAbs_Cylinder:
             continue
-        h = p["w"] if p["shape"] == "CYLINDER" else p["h"]
-        ghost = p["look"] == "THERMAL"
-        style = 'fill="none" stroke="#d2601a" stroke-width="2" stroke-dasharray="7 5"' if ghost else f'fill="{FILL[p["look"]]}" stroke="#444" stroke-width="1"'
-        o.append(f'<rect x="{X(p["fwd"]):.1f}" y="{Z(p["cz"] + h / 2):.1f}" width="{p["len"] * S:.1f}" height="{h * S:.1f}" {style}/>')
-    line(X0 - 15, Z0, X(v["lens_front"]) + 30, Z0, 'stroke-dasharray="14 4 3 4"')
-    o.append(f'<path d="M{X0 - 14} {Z0 - 24} Q{X0 + 14} {Z0} {X0 - 14} {Z0 + 24}" fill="none" stroke="#333" stroke-width="2"/>')
-    text(X0 - 6, Z0 + 48, "eye", "middle", 16)
-
-    for f, z, t in ((34.5, 4, "eyepiece"), (100, 13, "low-light lens"), (101, -4.2, "Boson+, on the"), (101, -7.2, "centreline (dashed)"), (16, 4, "eyecup")):
-        text(X(f), Z(z) + 5, t, extra='fill="#a04410"' if "entre" in t or "Boson" in t else "")
-    text(X(60), Z(v["bridge_z"] + v["bridge_h"] + 5), "mount shoe")
-    text(X(110), Z(v["bridge_z"] + v["bridge_h"] + 1.5), "IR illuminator")
-    text(X(97), Z(v["main_z"] + 1) + 5, "board A", size=16)
-    text(X(56), Z(v["bridge_z"] - 3.5) + 5, "flex", size=15)
-    # leaders to the thin parts
-    for f, zt, tf, t in ((v["disp_plane"], -7, 46, "display panel"), (v["d_front"] - 0.4, -13.2, 55, "board D"), (v["b_rear"] + 0.6, -13.2, 64, "board B"),
-                         (v["sensor_plane"] - 0.5, -8, 74, "image sensor")):
-        level = -24 if t in ("display panel", "image sensor") else -28
-        line(X(f), Z(zt), X(tf), Z(level + 2.2))
-        text(X(tf), Z(level) + 4, t, size=16)
-    # stations ahead of the eye
-    y = Z(-36)
-    marks = [0, v["eye_relief"], v["disp_plane"], v["sensor_plane"], v["flange"], v["lens_front"]]
-    names = ["eye relief", "eyepiece to display", None, None, "lens"]
-    for m in marks:
-        line(X(m), Z(-31), X(m), y + 40, 'stroke-opacity="0.45"')
-        text(X(m), y + 60, f"{m:.1f}".removesuffix(".0"), size=16)
-    for a, b, n in zip(marks, marks[1:], names):
-        dim(X(a), X(b), y, f"{b - a:.1f}".removesuffix(".0"))
-        if n:
-            text((X(a) + X(b)) / 2, y + 20, n, size=15)
-    text(X(v["lens_front"] / 2), y + 84, "millimetres ahead of the eye", size=15)
-
-    # front view
-    FXx = lambda x: FX + x * S
-    text(FX - 49 * S, 40, f"Front view at {v['ipd']:.0f} mm between the eyes", "start", 22, 'font-weight="600"')
-    for p in sorted(head, key=lambda p: (-(p["fwd"] < 0), p["fwd"] + p["len"])):
-        if p["name"].startswith(("Eye pupil", "Cables", "Eyecup", "Focus", "Board F", "Flex", "Boson+ 640 core")):
+        c = s.Cylinder()
+        a, o = c.Axis().Direction(), c.Axis().Location()
+        axis = (a.X(), a.Y(), a.Z())
+        if next(q for q in axis if abs(q) > 1e-6) < 0:
+            axis = tuple(-q for q in axis)
+        g, p, n = BRepGProp_Face(TopoDS.Face_s(f)), gp_Pnt(), gp_Vec()
+        u0, u1, v0, v1 = BRepTools.UVBounds_s(TopoDS.Face_s(f))
+        g.Normal((u0 + u1) / 2, (v0 + v1) / 2, p, n)
+        q = SUB((p.X(), p.Y(), p.Z()), (o.X(), o.Y(), o.Z()))
+        out = SUB(q, tuple(DOT(q, axis) * k for k in axis))
+        if DOT(out, (n.X(), n.Y(), n.Z())) > 0:                 # the outside of a shaft
             continue
-        fill = FILL[p["look"]]
-        op = 0.55 if p["name"].startswith("Bridge housing") else 1
-        if p["shape"] == "CYLINDER":
-            o.append(f'<circle cx="{FXx(p["cx"]):.1f}" cy="{Z(p["cz"]):.1f}" r="{p["w"] / 2 * S:.1f}" fill="{fill}" stroke="#444"/>')
+        at = SUB((o.X(), o.Y(), o.Z()), tuple(DOT((o.X(), o.Y(), o.Z()), axis) * k for k in axis))
+        ends = [DOT(q, axis) for e in each(f, TopAbs_EDGE) for q in line_of(e)]
+        found.append(dict(r=round(c.Radius(), 4), axis=tuple(round(k, 5) for k in axis), at=at, lo=min(ends), hi=max(ends), turn=u1 - u0))
+    out = []
+    for h in found:
+        twin = next((k for k in out if k["r"] == h["r"] and k["axis"] == h["axis"] and math.dist(k["at"], h["at"]) < 0.01 and h["lo"] < k["hi"] + 0.05 and k["lo"] < h["hi"] + 0.05), None)
+        if twin:
+            twin.update(lo=min(twin["lo"], h["lo"]), hi=max(twin["hi"], h["hi"]), turn=twin["turn"] + h["turn"])
         else:
-            o.append(f'<rect x="{FXx(p["cx"] - p["w"] / 2):.1f}" y="{Z(p["cz"] + p["h"] / 2):.1f}" width="{p["w"] * S:.1f}" height="{p["h"] * S:.1f}" fill="{fill}" fill-opacity="{op}" stroke="#444"/>')
-    for sx in (-1, 1):
-        text(FXx(sx * v["ipd"] / 2), Z0 + 5, f"{v['lens_od']:.0f} mm lens")
-    text(FX, Z0 - 2, "Boson+", size=16)
-    text(FX, Z0 + 18, f"{v['keel']:.0f} mm wide", size=15)
-    text(FXx(-28), Z(v["bridge_z"] + v["bridge_h"] - 4) + 5, "bridge", size=16)
-    text(FX, Z(v["bridge_z"] + v["bridge_h"] + 5), "mount shoe")
-    y = Z(-22)
-    for x in (-v["ipd"] / 2, v["ipd"] / 2):
-        line(FXx(x), Z(-18), FXx(x), y + 8)
-    dim(FXx(-v["ipd"] / 2), FXx(v["ipd"] / 2), y, f"{v['ipd']:.0f}, adjustable 58 to 72", below=True)
-    w = v["ipd"] + v["lens_od"]
-    y = Z(-30)
-    for x in (-w / 2, w / 2):
-        line(FXx(x), Z(-2), FXx(x), y + 8, 'stroke-opacity="0.45"')
-    dim(FXx(-w / 2), FXx(w / 2), y, f"{w:.0f}", below=True)
-
-    W, H = 1740, 820
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif" fill="#222">\n'
-                   '<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5 L10 5 L0 8.5 z" fill="#333"/></marker></defs>\n'
-                   f'<rect width="{W}" height="{H}" fill="#fff"/>\n' + "\n".join(o) + "\n</svg>\n")
+            out.append(h)
+    return [h for h in out if h["turn"] > 3.6]                  # more than half round: not a pocket's corner
 
 
-if __name__ == "__main__":
-    main()
+class View:
+    """One projection of a shape on the sheet. at = where the centre of the part's box goes; cut = (point, title) for a section seen from this side."""
+
+    def __init__(self, sheet, shape, name, at, scale, title=None, cut=None, hidden=False, thin=True, lift=4):
+        self.sheet, self.at, self.scale = sheet, at, scale
+        n, r = VIEWS[name] if isinstance(name, str) else name
+        self.n, self.r = unit(n), unit(r)
+        self.u = CROSS(self.n, self.r)
+        lo, hi = box(shape)
+        self.centre = tuple((a + b) / 2 for a, b in zip(lo, hi))
+        full = shape
+        if cut:
+            plane = gp_Pln(gp_Pnt(*cut), gp_Dir(*self.n))
+            tool = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(plane, -400, 400, -400, 400).Face(), gp_Vec(*(400 * k for k in self.n))).Shape()
+            shape = BRepAlgoAPI_Cut(shape, tool).Shape()
+        algo = HLRBRep_Algo()
+        algo.Add(shape)
+        algo.Projector(HLRAlgo_Projector(gp_Ax2(gp_Pnt(*self.centre), gp_Dir(*self.n), gp_Dir(*self.r))))
+        algo.Update()
+        algo.Hide()
+        to = HLRBRep_HLRToShape(algo)
+        layers = [(to.HCompound, "hid"), (to.OutLineHCompound, "hid")] if hidden else []
+        layers += [(to.Rg1LineVCompound, "thin")] if thin else []
+        layers += [(to.VCompound, "vis"), (to.OutLineVCompound, "vis")]
+        if cut:
+            self.hatch(shape, plane)
+        xs, ys = [], []
+        for get, style in layers:
+            c = get()
+            if c is None or c.IsNull():
+                continue
+            BRepLib.BuildCurves3d_s(c)
+            d = []
+            for e in each(c, TopAbs_EDGE):
+                pts = [self.place(p[0], p[1]) for p in line_of(e, 0.15, 0.02 / scale)]
+                d.append("M" + "L".join("%.2f %.2f" % p for p in pts))
+                xs += [p[0] for p in pts]
+                ys += [p[1] for p in pts]
+            sheet.add(f'<path class="{style}" d="{"".join(d)}"/>')
+        self.box = min(xs), min(ys), max(xs), max(ys)
+        if title:
+            sheet.text(self.box[0], self.box[1] - lift, title, 3, bold=True)
+        self.full = full
+
+    def place(self, a, b):
+        return self.at[0] + a * self.scale, self.at[1] - b * self.scale
+
+    def __call__(self, p):
+        """Sheet position of a point on the part."""
+        q = SUB(p, self.centre)
+        return self.place(DOT(q, self.r), DOT(q, self.u))
+
+    def hatch(self, shape, plane, pitch=1.6):
+        n = plane.Axis().Direction()
+        o = plane.Location()
+        for f in each(shape, TopAbs_FACE):
+            s = BRepAdaptor_Surface(TopoDS.Face_s(f))
+            if s.GetType() != GeomAbs_Plane:
+                continue
+            q = s.Plane()
+            if abs(abs(q.Axis().Direction().Dot(n)) - 1) > 1e-6 or abs(DOT(SUB((q.Location().X(), q.Location().Y(), q.Location().Z()), (o.X(), o.Y(), o.Z())), self.n)) > 1e-4:
+                continue
+            sides = []
+            for w in each(f, TopAbs_WIRE):
+                for e in each(w, TopAbs_EDGE):
+                    pts = [self(p) for p in line_of(e, 0.15, 0.02 / self.scale)]
+                    sides += list(zip(pts, pts[1:]))
+            if not sides:
+                continue
+            turn = [((b[0] + b[1]) / 1.41421356, (b[1] - b[0]) / 1.41421356) for s2 in sides for b in s2]
+            turned = list(zip(turn[::2], turn[1::2]))
+            k = math.ceil(min(p[1] for p in turn) / pitch)
+            d = []
+            while k * pitch < max(p[1] for p in turn):
+                y = k * pitch + 1e-7
+                hit = sorted(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) for a, b in turned if (a[1] > y) != (b[1] > y))
+                for x0, x1 in zip(hit[::2], hit[1::2]):
+                    p0, p1 = ((x0 - y) / 1.41421356, (x0 + y) / 1.41421356), ((x1 - y) / 1.41421356, (x1 + y) / 1.41421356)
+                    d.append("M%.2f %.2fL%.2f %.2f" % (*p0, *p1))
+                k += 1
+            self.sheet.add(f'<path class="hatch" d="{"".join(d)}"/>')
+
+    # ------------------------------------------------ on top of the view
+    def balloon(self, mark, point, to):
+        """Numbered circle at the sheet offset to (dx, dy) from the point, with a leader that ends on it."""
+        x, y = self(point)
+        cx, cy = x + to[0], y + to[1]
+        k = 1 - 2.9 / math.hypot(*to)
+        self.sheet.top(f'<path class="lead" d="M{cx - to[0] * (1 - k):.2f} {cy - to[1] * (1 - k):.2f}L{x:.2f} {y:.2f}"/><circle cx="{x:.2f}" cy="{y:.2f}" r="0.45" fill="#000"/>'
+                       f'<circle class="ball" cx="{cx:.2f}" cy="{cy:.2f}" r="2.9"/>')
+        self.sheet.text(cx, cy + 1.1, str(mark), 3, "middle", over=True, bold=True)
+
+    def datum(self, mark, point, to):
+        x, y = self(point)
+        cx, cy = x + to[0], y + to[1]
+        n = math.hypot(*to)
+        ux, uy = to[0] / n, to[1] / n
+        self.sheet.top(f'<path class="lead" d="M{cx:.2f} {cy:.2f}L{x:.2f} {y:.2f}"/><path d="M{x:.2f} {y:.2f}L{x + 2.2 * ux - 1.2 * uy:.2f} {y + 2.2 * uy + 1.2 * ux:.2f}L{x + 2.2 * ux + 1.2 * uy:.2f} {y + 2.2 * uy - 1.2 * ux:.2f}Z" style="fill:#000"/>'
+                       f'<rect class="ball" x="{cx - 2.6:.2f}" y="{cy - 2.6:.2f}" width="5.2" height="5.2"/>')
+        self.sheet.text(cx, cy + 1.2, mark, 3.4, "middle", over=True, bold=True)
+
+    def tag(self, mark, point, r, turn=None, thread=0):
+        """Letter beside a hole whose rim on this side is r, towards the middle of the view, and three quarters of a thin circle for the outside of its thread."""
+        x, y = self(point)
+        if turn is None:
+            turn = math.degrees(math.atan2(y - (self.box[1] + self.box[3]) / 2, (self.box[0] + self.box[2]) / 2 - x))
+        d = max(r, thread) * self.scale + 1.9
+        if thread:
+            q = thread * self.scale
+            c, s = q * math.cos(math.radians(-80)), q * math.sin(math.radians(-80))
+            self.sheet.top(f'<path class="lead" d="M{x + c:.2f} {y - s:.2f}A{q:.2f} {q:.2f} 0 1 0 {x - q * 0.985:.2f} {y + q * 0.174:.2f}"/>')
+        self.sheet.text(x + d * math.cos(math.radians(turn)), y - d * math.sin(math.radians(turn)) + 0.9, mark, 2.6, "middle", over=True, halo=True)
+
+    def size(self, a, b, off, text=None, across=True):
+        """Dimension between two points on the part: across the sheet, or up it; off = distance of the line from the view's edge."""
+        (x1, y1), (x2, y2) = self(a), self(b)
+        k = self.scale
+        if across:
+            y = self.box[3] + off if off > 0 else self.box[1] + off
+            text = text or "%.1f" % (abs(x1 - x2) / k)
+            s = 1 if off > 0 else -1
+            self.sheet.top(f'<path class="lead" d="M{x1:.2f} {y1 + 0.8 * s:.2f}V{y + 1.2 * s:.2f}M{x2:.2f} {y2 + 0.8 * s:.2f}V{y + 1.2 * s:.2f}M{x1:.2f} {y:.2f}H{x2:.2f}"/>' + self.arrows((x1, y), (x2, y)))
+            self.sheet.text((x1 + x2) / 2, y - 0.9, text, 2.6, "middle", over=True, halo=True)
+        else:
+            x = self.box[2] + off if off > 0 else self.box[0] + off
+            text = text or "%.1f" % (abs(y1 - y2) / k)
+            s = 1 if off > 0 else -1
+            self.sheet.top(f'<path class="lead" d="M{x1 + 0.8 * s:.2f} {y1:.2f}H{x + 1.2 * s:.2f}M{x2 + 0.8 * s:.2f} {y2:.2f}H{x + 1.2 * s:.2f}M{x:.2f} {y1:.2f}V{y2:.2f}"/>' + self.arrows((x, y1), (x, y2)))
+            self.sheet.text(x - 0.9, (y1 + y2) / 2, text, 2.6, "middle", over=True, halo=True, turn=-90)
+
+    @staticmethod
+    def arrows(a, b):
+        n = math.dist(a, b)
+        ux, uy = (b[0] - a[0]) / n, (b[1] - a[1]) / n
+        if n < 6:                                               # no room between them: arrows from outside
+            ux, uy = -ux, -uy
+        out = ""
+        for p, s in ((a, 1), (b, -1)):
+            out += f'<path d="M{p[0]:.2f} {p[1]:.2f}L{p[0] + s * 2 * ux - 0.45 * uy:.2f} {p[1] + s * 2 * uy + 0.45 * ux:.2f}L{p[0] + s * 2 * ux + 0.45 * uy:.2f} {p[1] + s * 2 * uy - 0.45 * ux:.2f}Z" style="fill:#000"/>'
+        return out
+
+    def overall(self, off=6, height=True, turned=False):
+        """Width under the view and height on its left; of a turned part seen along its axis, the diameter alone."""
+        lo, hi = box(self.full)
+        corners = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+        along = lambda axis: (min(corners, key=lambda p: DOT(p, axis)), max(corners, key=lambda p: DOT(p, axis)))
+        a, b = along(self.r)
+        self.size(a, b, off, "\u2300%.1f" % DOT(SUB(b, a), self.r) if turned else None)
+        if height and not turned:
+            self.size(*along(self.u), -off, across=False)
+
+    def cutting(self, section, a, b, mark):
+        """The line of a section on this view, from a to b, with arrows the way the section is looked at."""
+        (x1, y1), (x2, y2) = self(a), self(b)
+        ux, uy = -DOT(section.n, self.r), DOT(section.n, self.u)
+        self.sheet.top(f'<path class="cut" d="M{x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}"/>')
+        for x, y in ((x1, y1), (x2, y2)):
+            tx, ty = x + 6 * ux, y + 6 * uy
+            self.sheet.top(f'<path class="vis" d="M{x:.2f} {y:.2f}L{tx:.2f} {ty:.2f}"/><path d="M{tx:.2f} {ty:.2f}L{tx - 2.4 * ux - 0.8 * uy:.2f} {ty - 2.4 * uy + 0.8 * ux:.2f}'
+                           f'L{tx - 2.4 * ux + 0.8 * uy:.2f} {ty - 2.4 * uy - 0.8 * ux:.2f}Z" style="fill:#000"/>')
+            self.sheet.text(tx + 2.4 * ux, ty + 2.4 * uy + 1.2, mark, 3.4, "middle", over=True, bold=True)
+
+
+class Sheet:
+    SIZES = {"A3": (420, 297), "A2": (594, 420)}
+    STYLE = """path{fill:none;stroke-linejoin:round;stroke-linecap:round}.vis{stroke:#000;stroke-width:.32}.thin{stroke:#555;stroke-width:.12}.hid{stroke:#555;stroke-width:.15;stroke-dasharray:1.6 .9}
+.hatch{stroke:#444;stroke-width:.1}.lead{stroke:#000;stroke-width:.16}.cut{stroke:#000;stroke-width:.3;stroke-dasharray:7 1.4 1.4 1.4}.ball{fill:#fff;stroke:#000;stroke-width:.25}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:.9;stroke-linejoin:round}.grid{stroke:#000;stroke-width:.18}.frame{stroke:#000;stroke-width:.5}text{fill:#000}"""
+
+    def __init__(self, size="A3"):
+        self.w, self.h = self.SIZES[size]
+        self.body, self.over = [], []
+
+    def add(self, s):
+        self.body.append(s)
+
+    def top(self, s):
+        self.over.append(s)
+
+    def text(self, x, y, s, size=2.6, anchor="start", bold=False, over=False, halo=False, turn=0):
+        s = html.escape(str(s))
+        (self.over if over else self.body).append(
+            f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" text-anchor="{anchor}"' + (' font-weight="700"' if bold else "") + (' class="halo"' if halo else "")
+            + (f' transform="rotate({turn} {x:.2f} {y:.2f})"' if turn else "") + f">{s}</text>")
+
+    def table(self, x, y, widths, rows, title=None, row=4.3, head=True, size=2.6):
+        """Rows of cells; the first row is the heading. Returns the y under the table."""
+        if title:
+            self.text(x, y - 1.6, title, 3, bold=True)
+        w = sum(widths)
+        for i, cells in enumerate(rows):
+            lines = max(str(c).count("\n") + 1 for c in cells)
+            h = row + (lines - 1) * (size + 0.7)
+            self.add(f'<path class="grid" d="M{x} {y:.2f}h{w}v{h:.2f}h-{w}z"/>')
+            cx = x
+            for c, cw in zip(cells, widths):
+                if cx > x:
+                    self.add(f'<path class="grid" d="M{cx} {y:.2f}v{h:.2f}"/>')
+                for k, part in enumerate(str(c).split("\n")):
+                    self.text(cx + 1.2, y + 3.1 + k * (size + 0.7), part, size, bold=head and i == 0)
+                cx += cw
+            y += h
+        return y
+
+    def title_block(self, d):
+        """The frame, and the block in the lower right corner. d: number, name, material, finish, tolerance, scale, rev, date, model, mass."""
+        self.add(f'<path class="frame" d="M8 8H{self.w - 8}V{self.h - 8}H8Z"/>')
+        w, h = 176, 47
+        x, y = self.w - 8 - w, self.h - 8 - h
+        self.add(f'<path class="frame" d="M{x} {y}h{w}v{h}h-{w}z"/><path class="grid" d="M{x} {y + 15}h{w}M{x} {y + 23}h{w}M{x} {y + 31}h{w}M{x} {y + 39}h{w}M{x + 132} {y}v{h}M{x + 88} {y + 31}v16M{x + 44} {y + 39}v8"/>')
+        cell = lambda dx, dy, name, value, size=2.8: (self.text(x + dx + 1.2, y + dy + 2.6, name, 1.8), self.text(x + dx + 1.2, y + dy + 6.3, value, size))
+        self.text(x + 3, y + 7.4, d["name"], 5.4, bold=True)
+        self.text(x + 3, y + 12.6, "Fusion goggle, github.com/aqsnyder/fusion_nods", 2.6)
+        self.text(x + 134, y + 7.6, d["number"], 6, bold=True)
+        self.text(x + 134, y + 12.6, f"Revision {d['rev']}, {d['date']}", 2.6)
+        cell(0, 15, "Material", d["material"])
+        cell(0, 23, "Finish", d["finish"], 2.5)
+        cell(0, 31, "Tolerance where none is given", d["tolerance"], 2.5)
+        cell(88, 31, "Edges", d["edges"], 2.5)
+        cell(132, 15, "Scale", d["scale"])
+        cell(132, 23, "Mass", d["mass"])
+        cell(132, 31, "Units", "millimetres")
+        cell(0, 39, "Drawn from", d["model"], 2.4)
+        cell(44, 39, "Threads", "ISO 965, as listed", 2.4)
+        cell(88, 39, "Projection", "third angle", 2.4)
+        cx, cy = x + 124, y + 43
+        self.add(f'<g stroke="#000" stroke-width=".25" fill="none"><circle cx="{cx}" cy="{cy}" r="2.2"/><circle cx="{cx}" cy="{cy}" r="1.1"/><path d="M{cx - 11} {cy - 1.1}l6 -1.1v4.4l-6 -1.1z"/></g>')
+        cell(132, 39, "Sheet", f"1 of 1, {'A2' if self.w > 500 else 'A3'}", 2.4)
+
+    def svg(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}mm" height="{self.h}mm" viewBox="0 0 {self.w} {self.h}" font-family="Liberation Sans, Arial, sans-serif">'
+                f"<style>{self.STYLE}</style><rect width='{self.w}' height='{self.h}' fill='#fff'/>" + "\n".join(self.body + self.over) + "</svg>")

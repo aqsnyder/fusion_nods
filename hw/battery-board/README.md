@@ -58,7 +58,7 @@ JST GH, `SM06B-GHS-TB`; the plug is `GHR-06V-S`.
 | 6 | `GAUGE_SDA` |
 
 The gauge bus is I2C with 100 Ω in series and ESD protection here. **Its pull-ups belong on board A**, to board A's
-3.3 V or 1.8 V, so that a switched-off head unit is not fed through them.
+3.3 V, so that a switched-off head unit is not fed through them.
 
 ## First power-up
 
@@ -92,17 +92,12 @@ inside the closed case and no contact between U1 and the case.
 
 ## Fit in the battery case
 
-Checked from the board's STEP file against case v0.2 on 2026-12-22.
-
-| | Board | Case v0.2 |
-|---|---|---|
-| Tallest part on top / bottom | 4.3 mm (J2) / 2.8 mm (F1) | 5.0 / 4.0 mm allowed. Fits |
-| USB-C shell above the board's top face | 0.1 to 3.4 mm | **The slot spans 0.6 to 4.4 mm: its lower edge hits the shell. Move it down 0.75 mm** |
-| USB-C shell past the board edge | 1.4 mm, ends 0.8 mm inside the case's outer face | **Needs a pocket around the slot about 13 × 7.5 mm and 1 mm deep, so that a cable's plug seats fully** |
-| Output cable | J2 centred at x = 16.4 mm, mating face 4.2 mm from the board edge | Hole centred at x = 20 mm, 0.7 mm above the board's top face. *Better 1.7 mm higher, so that the board edge does not cover part of it* |
+Checked component by component against model v0.5.1 on 2026-12-22 with `mechanical/onshape/fit.py`: nothing touches
+that should not, and the closest part is the USB-C socket, 0.30 mm from the tray. The tallest part is 4.3 mm on top
+(J2, 5.0 mm allowed) and 2.8 mm on the bottom (F1, 4.0 mm allowed). Run the check again after a layout change.
 
 ## Before ordering
 
-- Confirm D-35 to D-37, and the case changes above (Q-41).
+- Confirm D-35 to D-37.
 - R24 (Stackpole CSS1206FT3L00) was not in stock at DigiKey on 2026-12-22, with a 27-week lead time (Q-42).
 - No assembly drawing or fab package exists yet.

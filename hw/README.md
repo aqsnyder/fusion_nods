@@ -9,11 +9,14 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | Board | Folder | Qty per unit | State |
 |---|---|---|---|
 | A. Main (Ti180, LPDDR4, MCU, IMU, regulators) | `hw/main-board/` | 1 | Not started |
-| B. Low-light sensor carrier (IMX585) | `hw/sensor-board/` | 2 | Not started; purchased module first |
-| C. Thermal adapter (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
-| D. Display (ECX335S, 10 V boost, sequencing) | `hw/display-board/` | 2 | Not started |
+| B. Low-light sensor (IMX585) | `hw/sensor-board/` | 2 | Not started; purchased module first |
+| C. Thermal adapter for the bench (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
+| C. Thermal flex for the goggle | `hw/thermal-flex/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-flex/README.md) |
+| D. Display (1.03" screen, its supplies, sequencing) | `hw/display-board/` | 2 | Not started. Where its files live is Q-36 |
 | E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](battery-board/README.md) |
-| F. UI (buttons or encoder, illuminator driver) | `hw/ui-board/` | 1 | Not started |
+| F. Buttons and light drivers | `hw/ui-board/` | 1 | In its own pull request |
+| Camera flex | `hw/camera-flex/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](camera-flex/README.md) |
+| LED boards, aluminium core | `hw/led-boards/` | 3 | Revision 0.1 drawn and laid out, in review; the LED's pads are an estimate (Q-70). [Notes](led-boards/README.md) |
 
 Contents, stack-ups and what joins the boards: [docs/boards.md](../docs/boards.md). The folder name becomes the
 KiCad project name and the prefix of every fab output, so keep to the names above.
@@ -55,4 +58,4 @@ everything in this folder.
 - Every non-stock part comes in through kicad-part-importer with a 3D model.
 - Every buck and boost gets an entry in the board's `.loops.toml`.
 - Outline, holes and connector positions come from Onshape through [`mechanical/ecad/`](../mechanical/ecad/).
-- Measure rails and sequencing with the load absent before a Boson+ or an ECX335S is connected.
+- Measure rails and sequencing with the load absent before a Boson+ or a screen is connected.

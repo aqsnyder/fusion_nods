@@ -1,64 +1,103 @@
 {
   "board": "E",
-  "status": "layout envelope: place parts and check fit against it; not yet a fabrication outline",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.2.1 parts",
-    "version_id": "0529d858ca836542afe7ceb6",
-    "tab": "Battery pack layout"
+    "version": "v0.5.1",
+    "version_id": "9e66711bbd093d878e10b9a5",
+    "tab": "Battery pack"
   },
   "units": "mm",
-  "axes": "board centre; +x = wearer's left, +y = up, seen from the front of the goggle",
+  "axes": "seen from the front of the goggle; +x = the wearer's left, +y = up with the pack held the same way; origin at the board's centre",
   "outline": {
-    "width": 56.0,
-    "height": 15.2,
-    "thickness": 1.2
+    "x": [
+      -28.0,
+      28.0
+    ],
+    "y": [
+      -7.6,
+      7.6
+    ],
+    "thickness": 1.2,
+    "file": "battery-board_outline.dxf"
   },
-  "mounting_holes": [
+  "holes": [
     {
-      "x": -25,
-      "y": 0,
+      "x": -25.0,
+      "y": 0.0,
       "drill": 2.2
     },
     {
-      "x": 25,
-      "y": 0,
+      "x": 25.0,
+      "y": 0.0,
       "drill": 2.2
     }
   ],
-  "dowel_holes": [],
   "height_limits": {
     "top": [
       {
-        "where": "whole board, away from the helmet",
+        "where": "everywhere, away from the helmet",
         "max_mm": 5.0
       }
     ],
     "bottom": [
       {
-        "where": "whole board",
+        "where": "everywhere",
         "max_mm": 4.0
       }
     ]
   },
-  "connectors": [
+  "placed_in_the_model": [
     {
-      "to": "USB-C",
+      "part": "Charger",
       "side": "top",
       "at": [
-        0,
-        -5.5
+        -12.0,
+        0.2
       ],
-      "note": "overhangs the lower edge by 1.6 mm, through the tray wall"
+      "size": [
+        4.0,
+        4.0
+      ],
+      "height": 1.0
     },
     {
-      "to": "Output cable",
+      "part": "Charger inductor",
       "side": "top",
       "at": [
-        20,
-        -5
+        -18.0,
+        0.2
       ],
-      "note": "through the lower wall of the pack at x = 20"
+      "size": [
+        5.0,
+        5.0
+      ],
+      "height": 3.0
+    },
+    {
+      "part": "Protection and gauge",
+      "side": "top",
+      "at": [
+        10.0,
+        0.7
+      ],
+      "size": [
+        4.0,
+        3.0
+      ],
+      "height": 1.0
+    },
+    {
+      "part": "USB-C connector",
+      "side": "top",
+      "at": [
+        0.0,
+        -5.33
+      ],
+      "size": [
+        8.94,
+        7.35
+      ],
+      "height": 3.35
     }
   ],
   "notes": [
