@@ -231,7 +231,7 @@ class Tools:
         out = []
         for h in headings:
             for t in re.split(r"\n(?=- \[)", repo.section("docs/roadmap.md", h)):
-                m = re.match(r"- \[(.)\] (.*?)(?=\n\s*\n|\n#|\Z)", t, re.S)
+                m = re.match(r"- \[(.)\] (.*?)(?=\n\s*\n|\n#|\n- |\Z)", t, re.S)
                 if m and (done is None or done == (m[1] == "x")):
                     text = re.sub(r"\s+", " ", m[2])
                     out.append(f'<li class="{"done" if m[1] == "x" else "open"}">{inline(text)}</li>')

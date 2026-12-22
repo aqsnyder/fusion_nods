@@ -5,6 +5,10 @@ reads = []
 +++
 {{ order_table() }}
 
+<div class="keep">
+
 ## Bare boards and stencils
 
 {{ supplies_table() }}
+
+</div>
