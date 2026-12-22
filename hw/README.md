@@ -12,7 +12,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | B. Low-light sensor carrier (IMX585) | `hw/sensor-board/` | 2 | Not started; purchased module first |
 | C. Thermal adapter (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
 | D. Display (ECX335S, 10 V boost, sequencing) | `hw/display-board/` | 2 | Not started |
-| E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Not started |
+| E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](battery-board/README.md) |
 | F. UI (buttons or encoder, illuminator driver) | `hw/ui-board/` | 1 | Not started |
 
 Contents, stack-ups and what joins the boards: [docs/boards.md](../docs/boards.md). The folder name becomes the

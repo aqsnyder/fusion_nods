@@ -61,6 +61,6 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 
 ## Status
 
-Front-end study finished, configuration chosen. Nothing is built, ordered or measured. Board C (thermal
-adapter) is the first board into KiCad. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the
-root of the repository is the handoff for a working session.
+Front-end study finished, configuration chosen. Nothing is built, ordered or measured. Board C (thermal adapter)
+and board E (battery pack) are drawn and laid out in KiCad, in review. The [Roadmap](roadmap.md) lists the next
+tasks, and `CLAUDE.md` at the root of the repository is the handoff for a working session.

@@ -50,7 +50,7 @@ flowchart LR
 |---|---|---|
 | [`docs/`](docs/) | The documentation site: study, requirements, decisions, open questions, roadmap, one page per subsystem | Active |
 | [`bom/`](bom/) | Parts and cost tracking, one row per bought item, with a script that totals it | Estimate from the study |
-| [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Board C starting |
+| [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Boards C and E drawn and laid out, in review |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
 | [`mechanical/`](mechanical/) | Notes, exports and the board interface files from the Onshape model | Head unit and battery pack modelled as real parts, v0.2 |
