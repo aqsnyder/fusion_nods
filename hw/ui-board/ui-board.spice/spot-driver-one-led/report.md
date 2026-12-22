@@ -14,12 +14,12 @@ Placeholder models: J2 (0781715006): the LEDs on the cable, fitted to 1.55 V typ
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Start and stop, full pack 8.4 V | mean at `U2.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | – | ✓ |
-| Start and stop, full pack 8.4 V | peak to peak at `U2.1` from 0.0012 s to 0.0015 s | 2.68 mV | at most 0.02 | – | ✓ |
-| Start and stop, full pack 8.4 V | highest at `U2.1` | 100 mV | at most 0.14 | – | ✓ |
-| Start and stop, full pack 8.4 V | highest at `U2.1` from 0.0016 s to 0.002 s | 800 µV | at most 0.005 | – | ✓ |
+| Start and stop, full pack 8.4 V | mean at `U2.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
+| Start and stop, full pack 8.4 V | peak to peak at `U2.1` from 0.0012 s to 0.0015 s | 2.68 mV | at most 0.02 | same | ✓ |
+| Start and stop, full pack 8.4 V | highest at `U2.1` | 100 mV | at most 0.14 | same | ✓ |
+| Start and stop, full pack 8.4 V | highest at `U2.1` from 0.0016 s to 0.002 s | 800 µV | at most 0.005 | same | ✓ |
 
-This is the first record of this circuit.
+Nothing has moved since the record of 2026-12-22 12:20 UTC (same schematic, sidecar and models).
 
 ## Start and stop, full pack 8.4 V
 
@@ -63,13 +63,13 @@ A transient run from 0 to 2 ms.
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `65626d2720dc192b…` |
-| Schematic commit | `cd17182ee4fb` |
+| Schematic commit | `c499a402fb9e` |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `d457318761c049f6…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 12:20 UTC |
+| Run at | 2026-12-22 12:24 UTC |
 | Command | `kicad-spice run hw/ui-board/ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

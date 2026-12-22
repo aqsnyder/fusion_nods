@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-22T12:20:19Z",
+ "generated": "2026-12-22T12:24:23Z",
  "schematic": {
   "file": "ui-board.kicad_sch",
   "sha256": "65626d2720dc192b5f06e285c529bbfbfdcaba9eaa8e1510fce64a6c0d2ecb2a",
@@ -18,7 +18,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "cd17182ee4fbfa0eee96322b445fccd97c488e65",
+   "commit": "c499a402fb9e9af26a52d3a73cb9cd9b0bd209da",
    "dirty": false
   }
  },
@@ -84,7 +84,7 @@
      "value": 0.09900610173188652,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "U1.1",
@@ -95,7 +95,7 @@
      "value": 0.001961588200000003,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "U1.1",
@@ -104,7 +104,7 @@
      "value": 0.0999037483,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "U1.1",
@@ -115,7 +115,7 @@
      "value": 0.00164045055,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ]
   },
@@ -133,7 +133,7 @@
      "value": 0.09900212140515408,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "U1.1",
@@ -142,7 +142,7 @@
      "value": 0.0997226712,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ]
   },
@@ -160,7 +160,7 @@
      "value": 0.09901990153965355,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "U1.1",
@@ -169,10 +169,14 @@
      "value": 0.100249899,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ]
   }
  ],
- "since": null
+ "since": {
+  "record": "2026-12-22T12:20:19Z",
+  "changed": [],
+  "moved": 0
+ }
 }

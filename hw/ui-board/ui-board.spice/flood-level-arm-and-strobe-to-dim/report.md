@@ -14,17 +14,17 @@ Placeholder models: U3 (SN74LV1T08DCKR): a perfect gate that switches at 1.0 V w
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Full current: 84.5 % PWM at 50 kHz | mean at `U1.2` from 0.005 s to 0.006 s | 1.2 V | 1.17 to 1.23 | – | ✓ |
-| Full current: 84.5 % PWM at 50 kHz | peak to peak at `U1.2` from 0.005 s to 0.006 s | 7.17 mV | at most 0.02 | – | ✓ |
-| Full current: 84.5 % PWM at 50 kHz | lowest at `U1.2` from 0.0025 s to 0.006 s | 1.19 V | at least 1.15 | – | ✓ |
-| Lowest current: 46 % PWM at 50 kHz | mean at `U1.2` from 0.005 s to 0.006 s | 655 mV | 0.62 to 0.67 | – | ✓ |
-| Lowest current: 46 % PWM at 50 kHz | lowest at `U1.2` from 0.004 s to 0.006 s | 648 mV | at least 0.6 | – | ✓ |
-| Strobe at 1.8 V, level already settled | highest at `U1.2` from 0.001 s to 0.00499 s | 12.7 nV | at most 0.3 | – | ✓ |
-| Strobe at 1.8 V, level already settled | lowest at `U1.2` from 0.00501 s to 0.00599 s | 1.21 V | at least 1.15 | – | ✓ |
-| Strobe at 1.8 V, level already settled | highest at `U1.2` from 0.00601 s to 0.008 s | 12.7 nV | at most 0.3 | – | ✓ |
-| Strobe without arm | highest at `U1.2` | 12.7 nV | at most 0.3 | – | ✓ |
+| Full current: 84.5 % PWM at 50 kHz | mean at `U1.2` from 0.005 s to 0.006 s | 1.2 V | 1.17 to 1.23 | same | ✓ |
+| Full current: 84.5 % PWM at 50 kHz | peak to peak at `U1.2` from 0.005 s to 0.006 s | 7.17 mV | at most 0.02 | same | ✓ |
+| Full current: 84.5 % PWM at 50 kHz | lowest at `U1.2` from 0.0025 s to 0.006 s | 1.19 V | at least 1.15 | same | ✓ |
+| Lowest current: 46 % PWM at 50 kHz | mean at `U1.2` from 0.005 s to 0.006 s | 655 mV | 0.62 to 0.67 | same | ✓ |
+| Lowest current: 46 % PWM at 50 kHz | lowest at `U1.2` from 0.004 s to 0.006 s | 648 mV | at least 0.6 | same | ✓ |
+| Strobe at 1.8 V, level already settled | highest at `U1.2` from 0.001 s to 0.00499 s | 12.7 nV | at most 0.3 | same | ✓ |
+| Strobe at 1.8 V, level already settled | lowest at `U1.2` from 0.00501 s to 0.00599 s | 1.21 V | at least 1.15 | same | ✓ |
+| Strobe at 1.8 V, level already settled | highest at `U1.2` from 0.00601 s to 0.008 s | 12.7 nV | at most 0.3 | same | ✓ |
+| Strobe without arm | highest at `U1.2` | 12.7 nV | at most 0.3 | same | ✓ |
 
-This is the first record of this circuit.
+Nothing has moved since the record of 2026-12-22 12:20 UTC (same schematic, sidecar and models).
 
 ## Full current: 84.5 % PWM at 50 kHz
 
@@ -107,13 +107,13 @@ A transient run from 0 to 6 ms. Sources for this run: `ILLUM_ARM` = 0.
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `65626d2720dc192b…` |
-| Schematic commit | `cd17182ee4fb` |
+| Schematic commit | `c499a402fb9e` |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `a2aeb15d5c391553…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 12:20 UTC |
+| Run at | 2026-12-22 12:24 UTC |
 | Command | `kicad-spice run hw/ui-board/ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

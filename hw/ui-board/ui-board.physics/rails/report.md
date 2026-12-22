@@ -11,6 +11,8 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Spot LED anode: L2 to J2 | `/Illuminator drivers/SPOT_LED_A` | 0.94 | 15.11 | 14.2 | 13 | 55 | 0.49 | ok |
 | Flood LED anode: L1 to J2 | `/Illuminator drivers/FLOOD_LED_A` | 0.94 | 12.72 | 12.0 | 11 | 54 | – | ok |
 
+No rail has moved since the record of 2026-12-22 12:20 UTC (the board file has changed since).
+
 ## VBAT_IN: J1 to the fuse
 
 ![VBAT_IN: J1 to the fuse: current density and voltage drop in the copper of VBAT_IN](rail1_VBAT_IN__J1_to_the_fuse.png)
@@ -122,11 +124,11 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `c7d6c588bbd224cc2fa29cdb1c33a5677e84b8a0ce55092bd43d20c126317ed4` |
-| Board commit | `cd17182ee4fbfa0eee96322b445fccd97c488e65` |
+| Board checksum (SHA-256) | `0e323e27aca43fa335a41328ba2832898a36042e04e8b60c9bca21cdf99f34bb` |
+| Board commit | `f0097ef72d0bf9fededeb28ae0d909566aafaa40` |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `9b6f2da4be491c9a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics all hw/ui-board/ui-board.kicad_pcb` |
-| Run at | 2026-12-22 12:20:28 UTC |
+| Run at | 2026-12-22 12:23:09 UTC |

@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:20:28Z",
+ "generated": "2026-12-22T12:23:09Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "c7d6c588bbd224cc2fa29cdb1c33a5677e84b8a0ce55092bd43d20c126317ed4",
+  "sha256": "0e323e27aca43fa335a41328ba2832898a36042e04e8b60c9bca21cdf99f34bb",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "cd17182ee4fbfa0eee96322b445fccd97c488e65",
+   "commit": "f0097ef72d0bf9fededeb28ae0d909566aafaa40",
    "dirty": false
   }
  },
@@ -344,5 +344,36 @@
    "status": "ok",
    "plot": "rail4_Flood_LED_anode__L1_to_J2.png"
   }
- ]
+ ],
+ "rails_since": {
+  "record": "2026-12-22T12:20:28Z",
+  "board_changed": true,
+  "rails": [
+   {
+    "name": "VBAT_IN: J1 to the fuse",
+    "change": "same",
+    "was_drop_mV": 2.655,
+    "was_status": "ok"
+   },
+   {
+    "name": "+BATT: fuse to both drivers",
+    "change": "same",
+    "was_drop_mV": 3.31,
+    "was_status": "ok"
+   },
+   {
+    "name": "Spot LED anode: L2 to J2",
+    "change": "same",
+    "was_drop_mV": 14.201,
+    "was_status": "ok"
+   },
+   {
+    "name": "Flood LED anode: L1 to J2",
+    "change": "same",
+    "was_drop_mV": 11.958,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
 }

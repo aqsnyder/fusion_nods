@@ -5,6 +5,9 @@
 layers = 4
 thickness = "1.0 mm"
 min_track_space = "0.15 / 0.15 mm"
+finish = "ENIG"
+solder_mask = "Green, both sides"
+silkscreen = "White"
 min_hole = "0.2 mm finished"
 
 [bom]

@@ -14,16 +14,16 @@ Placeholder models: J2 (0781715006): the LEDs on the cable, fitted to 1.55 V typ
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Start and stop, 7.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | – | ✓ |
-| Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 1.96 mV | at most 0.02 | – | ✓ |
-| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 99.9 mV | at most 0.14 | – | ✓ |
-| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | – | ✓ |
-| Empty pack 6.0 V, highest LED voltage | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | – | ✓ |
-| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 99.7 mV | at most 0.14 | – | ✓ |
-| Full pack 8.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | – | ✓ |
-| Full pack 8.4 V, typical LEDs | highest at `U1.1` | 100 mV | at most 0.14 | – | ✓ |
+| Start and stop, 7.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
+| Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 1.96 mV | at most 0.02 | same | ✓ |
+| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 99.9 mV | at most 0.14 | same | ✓ |
+| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | same | ✓ |
+| Empty pack 6.0 V, highest LED voltage | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
+| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 99.7 mV | at most 0.14 | same | ✓ |
+| Full pack 8.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
+| Full pack 8.4 V, typical LEDs | highest at `U1.1` | 100 mV | at most 0.14 | same | ✓ |
 
-This is the first record of this circuit.
+Nothing has moved since the record of 2026-12-22 12:20 UTC (same schematic, sidecar and models).
 
 ## Start and stop, 7.4 V, typical LEDs
 
@@ -93,13 +93,13 @@ A transient run from 0 to 1.5 ms. Sources for this run: `+BATT` = 8.4.
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `65626d2720dc192b…` |
-| Schematic commit | `cd17182ee4fb` |
+| Schematic commit | `c499a402fb9e` |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `d457318761c049f6…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 12:20 UTC |
+| Run at | 2026-12-22 12:24 UTC |
 | Command | `kicad-spice run hw/ui-board/ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

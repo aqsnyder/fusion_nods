@@ -9,6 +9,8 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Both channels without a pause, still air at 40 C, no pad | 40 | 1.12 | 193.5 | 153.5 | U1 on B.Cu | no limit set |
 | Both channels without a pause, soft pad to the housing at 45 C | 45 | 1.12 | 70.8 | 25.8 | U1 on B.Cu | ok |
 
+No heat case has moved since the record of 2026-12-22 12:20 UTC (the board file has changed since).
+
 ## Both channels without a pause, still air at 40 C, no pad
 
 ![Both channels without a pause, still air at 40 C, no pad: the temperature of the copper, layer by layer](heat1_Both_channels_without_a_pause__still_air_at_40_C.png)
@@ -117,11 +119,11 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `c7d6c588bbd224cc2fa29cdb1c33a5677e84b8a0ce55092bd43d20c126317ed4` |
-| Board commit | `cd17182ee4fbfa0eee96322b445fccd97c488e65` |
+| Board checksum (SHA-256) | `0e323e27aca43fa335a41328ba2832898a36042e04e8b60c9bca21cdf99f34bb` |
+| Board commit | `f0097ef72d0bf9fededeb28ae0d909566aafaa40` |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `9b6f2da4be491c9a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics all hw/ui-board/ui-board.kicad_pcb` |
-| Run at | 2026-12-22 12:20:28 UTC |
+| Run at | 2026-12-22 12:23:09 UTC |
