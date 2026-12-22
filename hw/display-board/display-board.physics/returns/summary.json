@@ -4,26 +4,26 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:35:30Z",
+ "generated": "2026-12-22T14:27:16Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "97b46fd65bb67ad403a9b2a1f2eab5c2baa110c70f9be655336a89d06b35d651",
+  "sha256": "641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "1a6923816ddebfd0a1234f4301530e0784a1bc9d",
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "display-board.physics.toml",
-  "sha256": "ae4a002b1c99b960095675e26b6ddb68f79894c7ef32f95f20120c283f05c44c"
+  "sha256": "2f13b40ddc82df7366bce341be337ced554ab81de009881588418f08f8147f22"
  },
  "command": "kicad-physics all display-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
   "status": "ok",
-  "track_mm": 299.2,
+  "track_mm": 297.8,
   "off_mm": 24.2,
   "layers": [
    {
@@ -31,7 +31,7 @@
     "planes": [
      "In1.Cu"
     ],
-    "track_mm": 85.3,
+    "track_mm": 84.0,
     "off_mm": 12.2
    },
    {
@@ -39,7 +39,7 @@
     "planes": [
      "In2.Cu"
     ],
-    "track_mm": 213.9,
+    "track_mm": 213.8,
     "off_mm": 12.0
    }
   ],
@@ -48,25 +48,25 @@
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 655.7
+    "mm2": 651.5
    },
    {
     "layer": "In2.Cu",
     "net": "+5V",
     "pieces": 1,
-    "mm2": 202.6
+    "mm2": 171.0
    },
    {
     "layer": "In2.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 398.3
+    "mm2": 410.0
    },
    {
     "layer": "B.Cu",
     "net": "GND",
-    "pieces": 2,
-    "mm2": 236.6
+    "pieces": 1,
+    "mm2": 146.1
    }
   ],
   "findings": [],
@@ -80,8 +80,8 @@
   },
   "layer_changes": {
    "judged": 40,
-   "median_mm": 2.1,
-   "worst_mm": 3.6
+   "median_mm": 1.7,
+   "worst_mm": 3.5
   },
   "max_listed": null,
   "settings": {
@@ -97,7 +97,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-22T12:32:44Z",
+  "record": "2026-12-22T14:24:41Z",
   "board_changed": true,
   "new": [],
   "gone": [],

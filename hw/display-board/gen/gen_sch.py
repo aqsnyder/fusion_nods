@@ -323,7 +323,7 @@ def screen_sheet(page):
     g = G.Page('Screen', 'screen.kicad_sch', page, ('1.03 inch micro-OLED, 81 way tail,', 'its own regulators\' capacitors.'))
     g.add('J2', 'fn_connectors:Screen_1.03in_81pin', 'SCREEN', 'Connector_FFC-FPC:JAE_FF0881SA1_2Rows-81Pins_P0.40mm_Horizontal', 'FF0881SA1',
           'JAE Electronics')
-    g.block(8, TOP, 76, 62, 'SCREEN', 'Contact n of J2 touches finger 82 - n of the tail, whose contacts face the board after the fold')
+    g.block(8, TOP, 76, 62, 'SCREEN', 'Contact n of J2 touches finger n of the tail, whose contacts face the board')
     j = g.put('J2', 40, 37, ref_at=(m(47), m(22)), val_at=(m(47), m(23)))
     for net, name in (('VDDI', None), ('AVDD', 'AVDD'), ('AVEE', 'AVEE')):
         p = g.pin(j, net)

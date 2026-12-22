@@ -113,7 +113,7 @@ C1 y gnd 10p
 [models."FF0881SA1"]                         # the screen as three resistors, set by the sidecar
 kind = "subckt"
 name = "SCREENLOAD"
-pins = [26, 6, 2]
+pins = [56, 76, 80]
 placeholder = "three resistors. The real screen's current when it is dark or held in reset is not known"
 spice = '''
 .subckt SCREENLOAD v18 avdd avee

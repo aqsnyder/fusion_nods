@@ -47,7 +47,7 @@ XL, XR, YT, YB = -16.7, 16.7, -12.7, 15.1
 J2Y, J1Y = -2.4, 7.65
 # ref: (x, y, rotation, side). Rotation is KiCad's (counter-clockwise on screen)
 PLACE = {
-    'J2': (0, J2Y, 270, 'F'), 'J1': (0, J1Y, 0, 'F'),
+    'J2': (0, J2Y, 90, 'F'), 'J1': (0, J1Y, 0, 'F'),
     'H1': (-15.2, -11.1, 0, 'F'), 'H2': (15.2, -11.1, 0, 'F'), 'H3': (-15.2, 13.4, 0, 'F'), 'H4': (15.2, 13.4, 0, 'F'),
     'FID1': (8.3, -7.6, 0, 'F'), 'FID2': (-12.4, 2.6, 0, 'F'), 'FID3': (-4.7, 14.0, 0, 'F'),
     # bottom right: boost, buck, bulk
@@ -154,6 +154,7 @@ WIDE = 0.2375                                            # the same where a pair
 PITCH = 0.95                                             # from pair to pair
 FAN = [-1.8 + PITCH * (i - 4.5) + (0.25 if i > 4 else -0.25) for i in range(10)]       # a ground via fits between the ports
 ROW_A, ROW_B = 1.95, 2.60                                # the vias in front of J2, by turns
+NORTH, SOUTH = J2Y - 1.275, J2Y + 1.35                   # J2's even and odd contacts, centre
 CONTACT = J1Y + 2.35                                      # J1's contacts, centre
 INWARD, OUTWARD, BACK = CONTACT - 1.7, CONTACT + 1.55, CONTACT + 2.2    # vias on their two sides, and of the shell behind
 STEP = 0.45                                              # between neighbouring diagonals, along x
@@ -189,23 +190,23 @@ def dsi(bd):
     """Twenty tracks from J2 to J1. J2's two rows hold P and N by turns: the north one drops through a via between the
     rows, the south one through a via in front, and the pair runs on the bottom to vias behind J1's pads."""
     net = lambda f: next('DSI_' + n for n, k in X.FINGER.items() if f in k)                 # noqa: E731
-    net_at = lambda f: bd.pad('J2.%d' % (82 - f)).GetNetname()                              # noqa: E731
+    net_at = lambda f: bd.pad('J2.%d' % f).GetNetname()                                     # noqa: E731
     fx = lambda f: (f - 41) * 0.2                                                           # noqa: E731
     south, north, gnd = {}, {}, {}
     for i in range(10):
         p, n = 20 + 3 * i, 21 + 3 * i                     # fingers
-        s, m = (p, n) if p % 2 == 0 else (n, p)
+        s, m = (n, p) if p % 2 == 0 else (p, n)           # odd contacts are in the south row
         south[i], north[i] = s, m
     # -- on top: the south row's fan, with the ground contacts between the lanes
     jobs = [(fx(south[i]), FAN[i] + (WIDE if south[i] == 21 + 3 * i else -WIDE), i) for i in range(10)]
-    for f, a, b in ((22, 0, 1), (28, 2, 3), (34, 4, 5), (40, 6, 7), (46, 8, 9)):
+    for f, a, b in ((25, 1, 2), (31, 3, 4), (37, 5, 6), (43, 7, 8)):
         jobs.append((fx(f), (FAN[a] + FAN[b]) / 2, 'G'))
-    y0 = J2Y + 1.275 + 0.53
+    y0 = SOUTH + 0.455
     left = sorted(j for j in jobs if j[1] < j[0])
     right = sorted((j for j in jobs if j[1] >= j[0]), reverse=True)
     for group in (left, right):
         for (x0, x1, i), pts in zip(group, fan([(x0, y0, x1) for x0, x1, _ in group])):
-            pts[0] = (x0, J2Y + 1.275)
+            pts[0] = (x0, SOUTH)
             if i == 'G':
                 bd.track('GND', pts + [(x1, 3.4)], W, F)
             else:
@@ -213,18 +214,20 @@ def dsi(bd):
                 assert pts[-1][1] < y, 'the fan is too long'
                 bd.track(net(south[i]), pts + [(x1, y)], W, F)
                 slim(bd.via(net(south[i]), x1, y, VIA, HOLE))
-    bd.track('GND', [((FAN[0] + FAN[1]) / 2, 3.4), ((FAN[8] + FAN[9]) / 2, 3.4)], 0.3, F)          # joins those five
+    bd.track('GND', [((FAN[1] + FAN[2]) / 2, 3.4), ((FAN[7] + FAN[8]) / 2, 3.4)], 0.3, F)          # joins those four
     # -- the north row: an inner via each, the outer one of two neighbours further up
-    UP, DOWN = J2Y - 0.65, J2Y + 0.50
+    UP, DOWN = J2Y - 0.50, J2Y + 0.65
     ends, jl, jr = {}, [], []
     for i in range(10):
         f, x1 = north[i], FAN[i] + (WIDE if north[i] == 21 + 3 * i else -WIDE)
         x0 = fx(f)
-        up = (i % 2 == 0) if i < 5 else i in (7, 9)
+        up = i in (0, 2, 3, 6, 7, 9)
         y = UP if up else DOWN
         s = 1 if x1 > x0 else -1
-        x = x0 + 0.08 * s if up else x0                   # clear of the neighbour's track and via
-        bd.track(net(f), [(x0, J2Y - 1.35), (x0, y - 0.35), (x, y)], W, F)
+        x = x0 + {0: 0, 2: 0.1, 3: -0.05, 6: 0.05, 7: -0.1}.get(i, 0.08 * s) if up else x0                   # clear of the neighbour's track and via
+        if i in (4, 5):                                   # a straight track, off its contact's middle, past the via beside it
+            x0 = x = x0 + (0.03 if i == 4 else -0.03)
+        bd.track(net(f), tidy([(x0, NORTH), (x0, y - 0.35), (x, y)]), W, F)
         slim(bd.via(net(f), x, y, VIA, HOLE))
         ends[i] = (x, y)
         (jr if s > 0 else jl).append((x, y, x1, not up, i))
@@ -283,27 +286,22 @@ def dsi(bd):
             bd.track(n, tidy(pts), W, B)
     # -- the other ground contacts of J2: a stub outward to a via, shared where two are neighbours
     ground = {f for k in ('VSS', 'AVSS', 'OVSS', 'MVSS', 'OTP_PWR', 'EN_EXT_VDD', 'EN_AOI', 'IF_SEL') for f in X.FINGER[k]}
-    for odd, y0, y0_ in ((1, J2Y - 1.35, J2Y - 2.2), (0, J2Y + 1.275, J2Y + 2.15)):
-        row = sorted(f for f in ground if f % 2 == odd and (odd or not (22 <= f <= 46 or f in (12, 14, 54))))
+    for odd, y0, y0_ in ((0, NORTH, J2Y - 2.2), (1, SOUTH, J2Y + 2.2)):
+        row = sorted(f for f in ground if f % 2 == odd and not (odd and 11 <= f <= 55))
         while row:
             f = row.pop(0)
-            pair = [f] + ([row.pop(0)] if row and (row[0] == f + 2 or f == 49) else [])
-            x = sum(fx(k) for k in pair) / len(pair) + {13: -0.2, 19: 0.2}.get(f, 0)         # room for two tracks between
-            y1 = y0_ - 0.8 if f == 59 else y0_             # further out: two tracks each side of it
+            pair = [f] + ([row.pop(0)] if row and row[0] == f + 2 else [])
+            x = sum(fx(k) for k in pair) / len(pair)
             for k in pair:
-                bd.track('GND', [(fx(k), y0), (fx(k), y1 + (0.1 if odd else -0.1)), (x, y1)], W, F)
-            bd.via('GND', x, y1, VIA, HOLE)
-    for f, to in ((12, 13), (14, 13)):                   # the pairs pass below these: across to the other row
-        bd.track('GND', [(fx(f), J2Y + 1.275), (fx(f), J2Y + 0.7), (fx(to), J2Y + 0.7 - abs(fx(f) - fx(to))), (fx(to), J2Y - 1.35)], W, F)
-    # -- right of the pairs, between the rows: neighbours of one net joined across, logic down to the bottom
-    for n, f, to, w in (('GND', 54, 53, W), (net_at(52), 52, 51, W), (net_at(56), 56, 55, 0.2)):
-        bd.track(n, [(fx(f), J2Y + 1.275), (fx(f), J2Y + 0.55), (fx(to), J2Y - 0.75), (fx(to), J2Y - 1.35)], w, F)
-    y = J2Y + 1.275                                      # two core supplies, side by side round the last lane
-    bd.track(net_at(50), [(fx(50), y), (fx(50), -0.625), (3.325, 0.9), (4.0, 0.9)], W, F)
-    bd.track(net_at(52), [(fx(52), y), (fx(52), -0.65), (3.28, 0.43), (4.5, 0.43), (4.97, 0.9)], W, F)
-    for f, x, y in ((60, 3.9, J2Y + 0.35), (62, 4.55, J2Y + 0.35), (66, 5.2, J2Y + 0.35)):
-        bd.track(net_at(f), [(fx(f), J2Y + 1.275), (fx(f), y + abs(x - fx(f)) + 0.05), (x, y)], W, F)
-        bd.via(net_at(f), x, y, VIA, HOLE)
+                bd.track('GND', [(fx(k), y0), (fx(k), y0_ + (-0.1 if odd else 0.1)), (x, y0_)], W, F)
+            bd.via('GND', x, y0_, VIA, HOLE)
+    for f, x in ((19, -4.3), (49, 1.5)):               # the pairs pass below these: a via between the rows
+        bd.track('GND', [(fx(f), SOUTH), (fx(f), DOWN + 0.1), (x, DOWN)], W, F)
+        bd.via('GND', x, DOWN, VIA, HOLE)
+    # -- beside the pairs: neighbours of one net joined across, so that the south one gets out at the top
+    for f, to, w in ((11, 10, 0.2), (13, 12, W), (17, 18, W), (51, 52, W), (53, 54, W), (55, 56, 0.2)):
+        y0, y1 = (J2Y - 0.6, J2Y - 0.8) if f == 17 else (J2Y + 0.5, J2Y - 0.7)       # 17: round the first lane's via
+        bd.track(net_at(f), [(fx(f), SOUTH), (fx(f), y0), (fx(to), y1), (fx(to), NORTH)], w, F)
     # -- ground: between the two ports, and J1's ground contacts
     for x, inner, outer in ((-4.6, -4.8, -4.4), (-2.6, -2.4, -2.8), (2.6, 2.4, 2.8)):       # to the shell on both sides
         bd.track('GND', [(inner, CONTACT - 0.825), (x, CONTACT - 0.6), (x, CONTACT + 0.6), (outer, CONTACT + 0.84)], W, F)
@@ -459,9 +457,9 @@ def build(work):
             p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     j2 = bd.fps['J2']                                       # its long silkscreen line runs over the contacts' mask
     for g in [g for g in j2.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() == 'PCB_SHAPE'
-              and abs(pcbnew.ToMM(g.GetCenter().y) - ORIGIN[1] - J2Y - 1.5) < 0.5]:
+              and abs(pcbnew.ToMM(g.GetCenter().y) - ORIGIN[1] - J2Y + 1.5) < 0.5]:
         j2.Remove(g)
-    for key in ('U4.3', 'C40.2', 'C51.2', 'D4.1', 'R11.2', 'U2.1', 'J1.3', 'J1.4'):          # too hemmed in for two thermal spokes
+    for key in ('U4.3', 'C40.2', 'C51.2', 'D4.1', 'R11.2', 'U2.1', 'U5.2', 'J1.3', 'J1.4'):          # too hemmed in for two thermal spokes
         bd.pad(key).SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     for ref, model in MODELS.items():                      # stand-ins for the models KiCad lacks
         m = bd.fps[ref].Models()
