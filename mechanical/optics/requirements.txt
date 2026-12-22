@@ -1,0 +1,5 @@
+optiland==0.7.0
+rayoptics==0.9.12
+opticalglass==2.0.3
+numpy>=2.1
+matplotlib>=3.9

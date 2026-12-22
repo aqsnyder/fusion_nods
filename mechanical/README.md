@@ -8,7 +8,7 @@ came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechani
 
 ## Folders
 
-`stl/`, `optics/` and `rig/` are planned; the rest exist.
+`stl/` and `rig/` are planned; the rest exist.
 
 ```text
 mechanical/
@@ -16,7 +16,7 @@ mechanical/
   onshape/        the scripts and FeatureScript that build the parts, the assembly, the layout, the drawings and the board files
   ecad/           board outlines (DXF) and interface files (JSON) for KiCad, one set per board
   stl/            printable parts, exported from a named Onshape version
-  optics/         eyepiece and lens prescriptions, ray-trace files
+  optics/         eyepiece designs, the ray-trace scripts and their results
   rig/            bench fixtures: latency rig, calibration target, prototype mount
 ```
 

@@ -1,0 +1,472 @@
+{
+ "design": "eyepiece-40",
+ "eye_relief_mm": 22.0,
+ "eye_pupil_mm": 5.0,
+ "efl_mm": 17.252,
+ "length_mm": 28.2,
+ "lens_mass_g": 28.5,
+ "elements_g": [
+  [
+   "ohara:S-LAL18",
+   12.6
+  ],
+  [
+   "COP",
+   3.5
+  ],
+  [
+   "ohara:S-NPH1",
+   11.9
+  ],
+  [
+   "COP",
+   0.5
+  ]
+ ],
+ "lens_diameter_mm": 30.5,
+ "straight": [
+  {
+   "view_deg": 0.0,
+   "display_mm": 0.0,
+   "pixel_arcmin": 1.64,
+   "blur_arcmin": 2.15,
+   "blur_pixels": 1.31,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.35,
+     0.35
+    ],
+    "18 cycles/deg": [
+     0.04,
+     0.04
+    ]
+   },
+   "colour_split_pixels": 0.0
+  },
+  {
+   "view_deg": 4.72,
+   "display_mm": 1.426,
+   "pixel_arcmin": 1.63,
+   "blur_arcmin": 2.16,
+   "blur_pixels": 1.33,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.27,
+     0.44
+    ],
+    "18 cycles/deg": [
+     0.04,
+     0.11
+    ]
+   },
+   "colour_split_pixels": 3.7
+  },
+  {
+   "view_deg": 9.45,
+   "display_mm": 2.863,
+   "pixel_arcmin": 1.62,
+   "blur_arcmin": 2.33,
+   "blur_pixels": 1.43,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.2,
+     0.63
+    ],
+    "18 cycles/deg": [
+     0.05,
+     0.33
+    ]
+   },
+   "colour_split_pixels": 7.6
+  },
+  {
+   "view_deg": 14.17,
+   "display_mm": 4.292,
+   "pixel_arcmin": 1.64,
+   "blur_arcmin": 3.01,
+   "blur_pixels": 1.84,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.06,
+     0.66
+    ],
+    "18 cycles/deg": [
+     0.01,
+     0.34
+    ]
+   },
+   "colour_split_pixels": 11.3
+  },
+  {
+   "view_deg": 18.9,
+   "display_mm": 5.634,
+   "pixel_arcmin": 1.74,
+   "blur_arcmin": 3.62,
+   "blur_pixels": 2.07,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.08,
+     0.55
+    ],
+    "18 cycles/deg": [
+     0.09,
+     0.28
+    ]
+   },
+   "colour_split_pixels": 14.2
+  },
+  {
+   "view_deg": 23.62,
+   "display_mm": 6.713,
+   "pixel_arcmin": 2.12,
+   "blur_arcmin": 4.7,
+   "blur_pixels": 2.22,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.17,
+     0.46
+    ],
+    "18 cycles/deg": [
+     0.02,
+     0.23
+    ]
+   },
+   "colour_split_pixels": 13.8
+  }
+ ],
+ "gaze": [
+  {
+   "view_deg": 0.0,
+   "display_mm": 0.0,
+   "pixel_arcmin": 1.64,
+   "blur_arcmin": 2.15,
+   "blur_pixels": 1.31,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.35,
+     0.35
+    ],
+    "18 cycles/deg": [
+     0.04,
+     0.04
+    ]
+   },
+   "colour_split_pixels": 0.0
+  },
+  {
+   "view_deg": 4.72,
+   "display_mm": 1.43,
+   "pixel_arcmin": 1.63,
+   "blur_arcmin": 2.02,
+   "blur_pixels": 1.24,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.3,
+     0.49
+    ],
+    "18 cycles/deg": [
+     0.09,
+     0.17
+    ]
+   },
+   "colour_split_pixels": 4.9
+  },
+  {
+   "view_deg": 9.45,
+   "display_mm": 2.876,
+   "pixel_arcmin": 1.61,
+   "blur_arcmin": 2.67,
+   "blur_pixels": 1.66,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.09,
+     0.65
+    ],
+    "18 cycles/deg": [
+     0.07,
+     0.35
+    ]
+   },
+   "colour_split_pixels": 9.9
+  },
+  {
+   "view_deg": 14.17,
+   "display_mm": 4.322,
+   "pixel_arcmin": 1.63,
+   "blur_arcmin": 3.52,
+   "blur_pixels": 2.16,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.07,
+     0.6
+    ],
+    "18 cycles/deg": [
+     0.1,
+     0.31
+    ]
+   },
+   "colour_split_pixels": 15.1
+  },
+  {
+   "view_deg": 18.9,
+   "display_mm": 5.67,
+   "pixel_arcmin": 1.73,
+   "blur_arcmin": 5.12,
+   "blur_pixels": 2.97,
+   "light": 1.0,
+   "contrast": {
+    "9 cycles/deg": [
+     0.07,
+     0.38
+    ],
+    "18 cycles/deg": [
+     0.02,
+     0.22
+    ]
+   },
+   "colour_split_pixels": 19.3
+  },
+  {
+   "view_deg": 23.62,
+   "display_mm": 6.736,
+   "pixel_arcmin": 1.84,
+   "blur_arcmin": 5.79,
+   "blur_pixels": 3.14,
+   "light": 0.56,
+   "contrast": {
+    "9 cycles/deg": [
+     0.08,
+     0.22
+    ],
+    "18 cycles/deg": [
+     0.05,
+     0.1
+    ]
+   },
+   "colour_split_pixels": 17.9
+  }
+ ],
+ "eye_moved": [
+  {
+   "moved_mm": 0,
+   "centre": {
+    "view_deg": 0.0,
+    "display_mm": 0.0,
+    "pixel_arcmin": 1.64,
+    "blur_arcmin": 2.15,
+    "blur_pixels": 1.31,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.35,
+      0.35
+     ],
+     "18 cycles/deg": [
+      0.04,
+      0.04
+     ]
+    },
+    "colour_split_pixels": 0.0
+   },
+   "side": {
+    "view_deg": 14.17,
+    "display_mm": 4.292,
+    "pixel_arcmin": 1.64,
+    "blur_arcmin": 3.01,
+    "blur_pixels": 1.84,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.06,
+      0.66
+     ],
+     "18 cycles/deg": [
+      0.01,
+      0.34
+     ]
+    },
+    "colour_split_pixels": 11.3
+   }
+  },
+  {
+   "moved_mm": 1,
+   "centre": {
+    "view_deg": 0.0,
+    "display_mm": 0.007,
+    "pixel_arcmin": 1.64,
+    "blur_arcmin": 1.94,
+    "blur_pixels": 1.18,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.47,
+      0.41
+     ],
+     "18 cycles/deg": [
+      0.11,
+      0.11
+     ]
+    },
+    "colour_split_pixels": 1.4
+   },
+   "side": {
+    "view_deg": 14.17,
+    "display_mm": 4.289,
+    "pixel_arcmin": 1.64,
+    "blur_arcmin": 3.1,
+    "blur_pixels": 1.89,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.01,
+      0.55
+     ],
+     "18 cycles/deg": [
+      0.04,
+      0.28
+     ]
+    },
+    "colour_split_pixels": 10.0
+   }
+  },
+  {
+   "moved_mm": 2,
+   "centre": {
+    "view_deg": 0.0,
+    "display_mm": 0.009,
+    "pixel_arcmin": 1.64,
+    "blur_arcmin": 2.29,
+    "blur_pixels": 1.39,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.42,
+      0.49
+     ],
+     "18 cycles/deg": [
+      0.14,
+      0.17
+     ]
+    },
+    "colour_split_pixels": 2.8
+   },
+   "side": {
+    "view_deg": 14.17,
+    "display_mm": 4.299,
+    "pixel_arcmin": 1.63,
+    "blur_arcmin": 5.16,
+    "blur_pixels": 3.16,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.06,
+      0.39
+     ],
+     "18 cycles/deg": [
+      0.04,
+      0.21
+     ]
+    },
+    "colour_split_pixels": 8.7
+   }
+  },
+  {
+   "moved_mm": 3,
+   "centre": {
+    "view_deg": 0.0,
+    "display_mm": 0.002,
+    "pixel_arcmin": 1.65,
+    "blur_arcmin": 4.42,
+    "blur_pixels": 2.69,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.22,
+      0.45
+     ],
+     "18 cycles/deg": [
+      0.07,
+      0.18
+     ]
+    },
+    "colour_split_pixels": 4.3
+   },
+   "side": {
+    "view_deg": 14.17,
+    "display_mm": 4.324,
+    "pixel_arcmin": 1.62,
+    "blur_arcmin": 7.75,
+    "blur_pixels": 4.79,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.03,
+      0.23
+     ],
+     "18 cycles/deg": [
+      0.01,
+      0.12
+     ]
+    },
+    "colour_split_pixels": 7.4
+   }
+  },
+  {
+   "moved_mm": 4,
+   "centre": {
+    "view_deg": 0.0,
+    "display_mm": -0.018,
+    "pixel_arcmin": 1.64,
+    "blur_arcmin": 7.98,
+    "blur_pixels": 4.85,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.06,
+      0.32
+     ],
+     "18 cycles/deg": [
+      0.03,
+      0.17
+     ]
+    },
+    "colour_split_pixels": 5.8
+   },
+   "side": {
+    "view_deg": 14.17,
+    "display_mm": 4.359,
+    "pixel_arcmin": 1.59,
+    "blur_arcmin": 10.13,
+    "blur_pixels": 6.37,
+    "light": 1.0,
+    "contrast": {
+     "9 cycles/deg": [
+      0.01,
+      0.14
+     ],
+     "18 cycles/deg": [
+      0.01,
+      0.06
+     ]
+    },
+    "colour_split_pixels": 6.0
+   }
+  }
+ ],
+ "view_half_light_deg": 40.0,
+ "cross_check": {
+  "program": "RayOptics",
+  "rays": 45,
+  "largest_difference_um": 0.0003
+ }
+}

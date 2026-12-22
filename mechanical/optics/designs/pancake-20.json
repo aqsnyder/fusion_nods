@@ -1,0 +1,75 @@
+{
+ "name": "pancake-20",
+ "note": "Custom pancake lens for the 1.03 inch screen with 20 mm eye relief: polariser film on the flat outer face, half mirror inside a cemented pair, one field lens",
+ "efl": 14.5,
+ "eye_relief": 20.0,
+ "pupil": 8.0,
+ "display": [
+  18.432,
+  18.432
+ ],
+ "picture_radius": 9.271,
+ "edge_deg": 36.0,
+ "pixel": 0.0072,
+ "fold": [
+  0,
+  1
+ ],
+ "surfaces": [
+  {
+   "radius": null,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 4.7867,
+   "material": "COP",
+   "semi": 18.64
+  },
+  {
+   "radius": -49.8995,
+   "conic": -1.0,
+   "a4": 3.55047e-07,
+   "a6": -7.68166e-09,
+   "a8": 4.6143e-11,
+   "a10": -3.57803e-14,
+   "thickness": 3.4227,
+   "material": "PC",
+   "semi": 18.88
+  },
+  {
+   "radius": 45.3574,
+   "conic": -1.0,
+   "a4": -0.000116807,
+   "a6": 8.16607e-07,
+   "a8": -2.98801e-09,
+   "a10": 3.82e-12,
+   "thickness": 0.1394,
+   "material": null,
+   "semi": 17.51
+  },
+  {
+   "radius": 23.9828,
+   "conic": -1.0,
+   "a4": -2.53718e-05,
+   "a6": -6.63188e-07,
+   "a8": 7.08882e-09,
+   "a10": -1.52631e-11,
+   "thickness": 9.0109,
+   "material": "COP",
+   "semi": 15.4
+  },
+  {
+   "radius": 330.0294,
+   "conic": -1.0,
+   "a4": -0.000449347,
+   "a6": 5.22166e-06,
+   "a8": -2.24079e-08,
+   "a10": 3.27293e-11,
+   "thickness": 1.4565,
+   "material": null,
+   "semi": 13.85
+  }
+ ]
+}
