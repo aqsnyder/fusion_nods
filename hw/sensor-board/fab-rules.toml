@@ -1,0 +1,29 @@
+# fab-rules.toml: what a fab must know that the KiCad files do not say. Read by kicad-fab-export from the commit
+# being exported. Nothing has been ordered; the finish and colours are proposals.
+
+[spec]
+quantity = "To be decided"
+finish = "ENIG"                         # flat pads for the 122-land sensor and the 0.3 mm flex connector
+solder_mask = "Black, matte, both sides"  # less stray light behind the lens
+silkscreen = "White"
+min_track_space = "0.15 / 0.15 mm (6 / 6 mil)"
+impedance = "100 ohm differential on F.Cu and In3.Cu, camera pairs only: the fab may adjust their width and gap"
+"Via process" = "Tented"
+
+[bom]
+no_substitution = ["IMX585-AAMJ1", "TPS62824ADMQR", "TPS7A2018PDQNR", "TPS7A2033PDQNR", "FH26W-39S-0.3SHW(60)", "DFE201610E-R47M=P2"]
+
+[bom.notes]
+"IMX585-AAMJ1" = "One reflow only, cover glass 245 C at most, tape stays on the glass. Fit last."
+
+[bom.dnp_why]
+R2 = "Sync master strap: fitted instead of R1, never with it"
+
+[notes]
+assembly = [
+  "Two reflows: the bottom side first, then the top side, which holds only the image sensor U1.",
+  "U1 (image sensor) sees one reflow, with its cover glass at 245 C at most. No wash after it is fitted.",
+]
+questions = [
+  "What is your 6-layer, 1.2 mm stack-up, and which track width and gap give 100 ohm differential on the outer layer and on layer 4?",
+]

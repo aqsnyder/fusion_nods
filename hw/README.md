@@ -12,7 +12,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | B. Low-light sensor (IMX585) | `hw/sensor-board/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](sensor-board/README.md). Purchased module first |
 | C. Thermal adapter for the bench (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
 | C. Thermal flex for the goggle | `hw/thermal-flex/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-flex/README.md) |
-| D. Display (1.03" screen, its supplies, sequencing) | `hw/display-board/` | 2 | Revision 0.1 drawn and laid out. Its files are not in this repository while Q-36 is open |
+| D. Display (1.03" screen, its supplies, sequencing) | `hw/display-board/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](display-board/README.md) |
 | E. Battery pack (2S protection, gauge, USB-C charge) | `hw/battery-board/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](battery-board/README.md) |
 | F. UI (buttons, illuminator driver) | `hw/ui-board/` | 1 | Revision 0.1 drawn and routed, in review. [Notes](ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](camera-flex/README.md) |
@@ -27,14 +27,22 @@ KiCad project name and the prefix of every fab output, so keep to the names abov
 kicad-fab.toml                     kicad-fab-package settings (repository root)
 .github/workflows/hardware.yml     library check, ERC, DRC, fab check on every push; fab packages on hw-v* tags
 hw/
-  requirements-tools.txt           the KiCad tools, pinned to a release
+  requirements-tools.txt           the KiCad tools, pinned to a release or a commit
+  requirements-spice.txt           kicad-spice, installed after them (the file says why)
+  toolcheck.py, toolcheck.toml     which board still needs which tool, and why a board may skip one
+  vendorcheck.py                   compares our footprints and symbols with a maker's downloaded files
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
   tools/                           front-page and title-block scripts
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
+    CHECKED.md                     what each of our own footprints was checked against
   <board>/                         one KiCad project per board
-    <board>.loops.toml             switching loops and limits for kicad-loop-inductance
+    <board>.physics.toml           loops, rails, heat, lines and their limits for kicad-physics
+    <board>.physics/               its records, made from the committed board
+    <board>.spice.toml, .spice/    circuits and limits for kicad-spice, and its records
+    assembly.json, assembly/       notes for kicad-assembly, and its drawings and pick list
+    fab-rules.toml                 order settings, consigned parts and remarks for the fab package
     mfg/v<revision>/               released fab package for that revision
 ```
 
@@ -52,10 +60,44 @@ For another board, run only the `new-board` line with its folder and title. The 
 (`fn_connectors`, `fn_power_management`, ...); it is awkward to change once parts use it. The template's README is the manual for
 everything in this folder.
 
+## Every board goes through every tool
+
+```bash
+pip install -r hw/requirements-tools.txt && pip install --no-deps -r hw/requirements-spice.txt
+kicad-physics fasthenry                                                        # builds the loop solver, once
+sudo apt install ngspice                                                       # kicad-spice's simulator
+
+B=hw/<board>/<board>
+kicad-part-importer --library hw/lib --check-3d --verify-3d                    # every footprint's 3D model loads
+python3 hw/vendorcheck.py ~/Downloads/<part>.zip                               # our footprint against the maker's
+kicad-spice run   $B.kicad_sch                                                 # writes $B.spice/
+kicad-physics all $B.kicad_pcb                                                 # writes $B.physics/
+kicad-assembly    hw/<board>                                                   # writes hw/<board>/assembly/
+git commit ...                                                                 # the next two read the commit
+kicad-macrofab-bom HEAD --project-dir hw/<board> --out ../fab/<board>/bom
+kicad-fab-export   HEAD --project-dir hw/<board> --out ../fab/<board>          # a trial: every check passes, not committed
+python3 hw/toolcheck.py                                                        # what is missing or older than its board
+```
+
+Records are committed together with the board that they were made from, without `report.html`. A maker's simulation
+model is not ours to pass on: keep it out of the repository, and the decks that contain it too. The board's README
+has a table with the result of each tool. What a passing package needs, learnt on the first boards:
+
+- The thickness in Board Setup must be the stack-up's. The template's 1.6 mm shows up only in the fab's order sheet.
+- A place that stays empty has no solder paste (`fn_passives:R_0402_1005Metric_NoPaste`).
+- Wire pads, test points and jumpers that are in the schematic must not be excluded from the position files.
+- Finish, solder mask and silkscreen colours are set in Board Setup or in `fab-rules.toml`.
+
+**KiCad in a container** (a cloud session, CI): the image `kicad/kicad:10.0-full` has KiCad and its 3D models. For
+the tools, `KICAD_CLI` and `KICAD10_PYTHON` name two small scripts that run `kicad-cli` and `python3` in it with the
+repository mounted at the same path. `kicad-fab-export` also wants git beside KiCad, so run it inside the container,
+as the `hardware` workflow does. `hw/thermal-adapter/gen/README.md` has the commands.
+
 ## Rules
 
-- Do not edit the files `init-repo` copies into `hw/`. Change the template and run `update-repo`.
-- Every non-stock part comes in through kicad-part-importer with a 3D model.
-- Every buck and boost gets an entry in the board's `.loops.toml`.
+- Do not edit the files `init-repo` copies into `hw/` (`hw/template-files.json` lists them). Change the template and
+  run `update-repo`.
+- Every non-stock part is in `hw/lib` with a 3D model, and in `hw/lib/CHECKED.md` with what it was checked against.
+- Every buck and boost has its hot loop in the board's `.physics.toml`.
 - Outline, holes and connector positions come from Onshape through [`mechanical/ecad/`](../mechanical/ecad/).
 - Measure rails and sequencing with the load absent before a Boson+ or a screen is connected.

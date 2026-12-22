@@ -1,0 +1,161 @@
+# Physics checks of the screen board, for kicad-physics.
+# The boost's hot loop is its output capacitor (the diode is inside U3), the buck's its input capacitor. U7 is a charge
+# pump: its loops are the three capacitors around it, switched at 2 MHz.
+
+freq = 10e6
+mesh = 0.5
+margin = 1.5                                       # the tool widens it where the result still moves
+
+[[loop]]
+name = "Boost: U3 VOUT-GND, output cap C21 (10u 0603)"
+port = "U3:5-2"
+path = ["C21:2-1"]
+max_nH = 5
+
+[[loop]]
+name = "Buck: U2 VIN-GND, input cap C10 (10u 0603)"
+port = "U2:3-1"
+path = ["C10:2-1"]
+max_nH = 3
+
+[[loop]]
+name = "Inverter: U7 VIN-GND, input cap C22 (10u 0603)"
+port = "U7:1-2"
+path = ["C22:2-1"]
+max_nH = 3
+
+[[loop]]
+name = "Inverter: U7 CPOUT-GND, C24 (10u 0603)"
+port = "U7:3-2"
+path = ["C24:2-1"]
+max_nH = 3
+
+# Worst case: an all-white picture at full brightness, 0.18 A on AVDD and AVEE, 0.2 A at 1.8 V, from 4.75 V here.
+# U3 0.18 A x 6.61 V / 86 % / 4.75 V = 0.29 A. U7 0.18 A. U2 0.36 W / 88 % / 4.75 V = 0.09 A.
+
+[[rail]]
+name = "+5V: J1 to the three converters"
+from = ["J1:3", "J1:4"]
+loads = { "L2:1" = 0.29, "U7:1" = 0.18, "U2:3" = 0.09 }
+max_drop_mV = 20
+
+[[rail]]
+name = "VPOS: U3 to the 5.9 V regulator"
+from = ["U3:5"]
+loads = { "U4:6" = 0.18 }
+max_drop_mV = 50
+
+[[rail]]
+name = "AVDD: U4 to the screen connector"
+from = ["U4:1"]
+loads = { "J2:6" = 0.036, "J2:7" = 0.036, "J2:8" = 0.036, "J2:71" = 0.036, "J2:72" = 0.036 }
+max_drop_mV = 30
+
+[[rail]]
+name = "AVEE: U7 to the screen connector"
+from = ["U7:4"]
+loads = { "J2:2" = 0.036, "J2:3" = 0.036, "J2:4" = 0.036, "J2:79" = 0.036, "J2:80" = 0.036 }
+max_drop_mV = 40
+
+[[rail]]
+name = "+1V8: L1 to the screen connector"
+from = ["L1:2"]
+loads = { "J2:26" = 0.05, "J2:27" = 0.05, "J2:64" = 0.05, "J2:65" = 0.05 }
+max_drop_mV = 30
+
+[thermal]
+mesh = 0.3
+
+# Losses (estimates): U3 0.16 W and L2 0.03 W, U4 (6.61 - 5.89) V x 0.18 A = 0.13 W, U7 (5.2 - 4.5) V x 0.18 A = 0.13 W,
+# U2 0.04 W, L1 0.01 W. The closed pod is taken as still air at 40 C on both sides. The screen's own heat is not on it.
+# In still air alone a white picture without end is too much, so that case is there to show it, without a limit. An
+# ordinary picture lights far less: 40 % average is taken, with the losses in proportion. The last case has a soft pad
+# from the bare back to the screen's carrier plate. The CAD model v0.7 has three, together about 0.7 W/K; the case takes
+# a seventh of that, 100 W/m2K over the whole face, against a pod 24 K above still air (the CAD thread's estimate).
+[[heat]]
+name = "All-white picture at full brightness without end, still air at 40 C, no pad"
+watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01 }
+rails = true
+ambient_C = 40
+h_W_m2K = 8
+
+[[heat]]
+name = "Picture at 40 % average, full brightness, still air at 40 C, no pad"
+watts = { "U3" = 0.07, "L2" = 0.01, "U4" = 0.055, "U7" = 0.055, "U2" = 0.04, "L1" = 0.01 }
+ambient_C = 40
+h_W_m2K = 8
+max_C = 85
+
+[[heat]]
+name = "All-white picture without end, soft pads on the back to a pod at 64 C"
+watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01 }
+rails = true
+ambient_C = 64
+h_top_W_m2K = 8
+h_bottom_W_m2K = 100
+max_C = 85
+
+# The DSI pairs, 100 ohm differential. Off target only where they fan out at the two connectors.
+[returns]
+nets = ["DSI_*"]
+
+[[line]]
+name = "DSI port 1, D3"
+pair = ["DSI_A_D3_P", "DSI_A_D3_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 1, D0"
+pair = ["DSI_A_D0_P", "DSI_A_D0_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 1, CLK"
+pair = ["DSI_A_CLK_P", "DSI_A_CLK_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 1, D1"
+pair = ["DSI_A_D1_P", "DSI_A_D1_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 1, D2"
+pair = ["DSI_A_D2_P", "DSI_A_D2_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 2, D3"
+pair = ["DSI_B_D3_P", "DSI_B_D3_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 2, D0"
+pair = ["DSI_B_D0_P", "DSI_B_D0_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 2, CLK"
+pair = ["DSI_B_CLK_P", "DSI_B_CLK_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 2, D1"
+pair = ["DSI_B_D1_P", "DSI_B_D1_N"]
+ohm = 100
+allow_mm = 8
+
+[[line]]
+name = "DSI port 2, D2"
+pair = ["DSI_B_D2_P", "DSI_B_D2_N"]
+ohm = 100
+allow_mm = 8
+

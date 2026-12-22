@@ -5405,7 +5405,7 @@
 		(layer "B.Cu")
 		(uuid "013902b5-3597-56a5-a6e3-c7cc943ac3ed")
 		(at 147.8 104.9 180)
-		(descr "3D model: a 9.0 x 4.5 x 1.55 mm box for the mated pair, a stand-in. Molex Pico-EZmate series connector, 78171-0006 (http://www.molex.com/pdm_docs/sd/781710002_sd.pdf)")
+		(descr "3D model: a 9.0 x 4.5 x 1.65 mm box for the mated pair, a stand-in. Molex Pico-EZmate series connector, 78171-0006 (http://www.molex.com/pdm_docs/sd/781710002_sd.pdf)")
 		(tags "connector Molex Pico-EZmate vertical")
 		(property "Reference" "J2"
 			(at 0 3.5 0)
@@ -5444,7 +5444,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.55 mm mated height. Mates housing 78172"
+		(property "Description" "Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.65 mm mated height. Mates housing 78172"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)

@@ -4,7 +4,7 @@
     python3 hw/ui-board/gen/mklib.py            (needs KiCad 10: kicad-cli and the stock libraries)
 
   fn_connectors  Molex_Pico-EZmate_78171-0006: KiCad stops at 5 circuits, so this is its 5-way footprint made one
-                 1.2 mm pitch wider, with a stand-in 3D model (a box for the mated pair, 1.55 mm high)
+                 1.2 mm pitch wider, with a stand-in 3D model (a box for the mated pair, 1.65 mm high)
   fn_mechanicals_misc  MountingHole_1.7mm_M1.6_Pad: KiCad's M2 pad footprint cut down to the pads the housing posts allow
 """
 import math
@@ -50,12 +50,12 @@ def ezmate6():
                % (M.MODEL, model, -(y0 + y1) / 2), t)
     i = t.index('\t(model') if '\t(embedded_fonts' not in t else min(t.index('\t(embedded_fonts'), t.index('\t(model'))
     t = t[:i] + court + t[i:]
-    t = re.sub(r'\(descr "', '(descr "3D model: a %.1f x 4.5 x 1.55 mm box for the mated pair, a stand-in. ' % (2 * half), t, count=1)
+    t = re.sub(r'\(descr "', '(descr "3D model: a %.1f x 4.5 x 1.65 mm box for the mated pair, a stand-in. ' % (2 * half), t, count=1)
     path = os.path.join(M.LIB, 'lib_fp', 'fn_connectors.pretty', name + '.kicad_mod')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(t)
     print('footprint fn_connectors:%s' % name)
-    M.box_step(model, 2 * half, y1 - y0, 1.55)
+    M.box_step(model, 2 * half, y1 - y0, 1.65)
 
 
 def mounting_hole():

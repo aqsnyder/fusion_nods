@@ -94,3 +94,7 @@ h_top_W_m2K = 300
 h_bottom_W_m2K = 8
 max_C = 85
 part_max_C = { "U1" = 60 }                          # where Sony stops guaranteeing the picture
+
+# Return paths of every fast track: screened with the tool's own limits.
+[returns]
+max_listed = 0

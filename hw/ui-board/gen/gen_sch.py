@@ -431,7 +431,7 @@ def illuminator_sheet(page):
     g.block(127, TOP + 40, 159, TOP + 66, 'LED CABLE', 'One plug for both lights and the thermistor')
     g.add('J2', 'Connector_Generic_MountingPin:Conn_01x06_MountingPin', 'LEDS',
           'fn_connectors:Molex_Pico-EZmate_78171-0006', '0781715006', 'Molex',
-          fields={'Description': 'Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.55 mm mated height. '
+          fields={'Description': 'Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.65 mm mated height. '
                                  'Mates housing 78172'})
     j = g.put('J2', 150, TOP + 52, fields='above')
     for k, net in enumerate(J2):

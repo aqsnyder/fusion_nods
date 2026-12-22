@@ -1,0 +1,107 @@
+* 1.8 V enable, all thresholds low: 56 parts from sensor-board.kicad_sch
+
+.param vb=0.4
+.param vl2=0.3
+.param vl3=0.3
+
+* parts
+CC10 n_3_3VA 0 1e-05
+CC11 n_3_3VA 0 1e-08
+CC12 n_3_3VA 0 1e-08
+CC13 n_3_3VA 0 1e-08
+CC14 n_3_3VA 0 1e-08
+CC15 n_3_3VA 0 1e-05
+CC16 n_3_3VA 0 1e-08
+CC17 n_3_3VA 0 1e-08
+CC18 n_3_3VA 0 1e-05
+CC19 n_3_3VA 0 1e-08
+CC20 n_3_3VA 0 1e-05
+CC21 n_3_3VA 0 1e-08
+CC22 n_3_3VA 0 1e-05
+CC23 n_3_3VA 0 1e-08
+CC30 n_1V1 0 1e-05
+CC31 n_1V1 0 1e-05
+CC32 n_1V1 0 1e-07
+CC33 n_1V1 0 1e-07
+CC34 n_1V1 0 1e-07
+CC35 n_1V1 0 1e-07
+CC36 n_1V1 0 1e-07
+CC37 n_1V1 0 1e-07
+CC38 n_1V1 0 1e-07
+CC39 n_1V1 0 1e-07
+CC40 n_1V1 0 1e-07
+CC41 n_1V1 0 1e-07
+CC50 n_1V8 0 1e-06
+CC51 n_1V8 0 1e-08
+CC52 n_1V8 0 1e-08
+CC53 n_1V8 0 1e-08
+CC54 n_1V8 0 1e-06
+CC55 n_1V8 0 1e-08
+CC60 n_Regulators_EN_1V1 0 1e-06
+CC61 n_Regulators_EN_1V8 0 4.7e-07
+CC62 n_Regulators_EN_3V3 0 2.2e-07
+CC63 n_1V1 0 2.2e-05
+CC64 n_3V8 0 1e-05
+CC65 n_3V8 0 1e-07
+CC66 n_1V1 n_Net_U2_FB 1.2e-10
+CC67 n_3V8 0 1e-06
+CC68 n_1V8 0 1e-06
+CC69 n_Regulators_VIN_3V3A 0 1e-05
+CC70 n_3_3VA 0 1e-06
+XD1 n_CAM_EN n_Regulators_EN_1V1 BAT54
+XD2 n_Regulators_EN_3V3 n_CAM_EN BAT54
+RFB1 n_3V8 n_Regulators_VIN_3V3A 0.03
+LL1 n_Regulators_SW_1V1 n_1V1 4.7e-07
+RR10 n_CAM_EN 0 100000
+RR11 n_CAM_EN n_Regulators_EN_1V1 82000
+RR12 n_CAM_EN n_Regulators_EN_1V8 47000
+RR13 n_Regulators_EN_1V8 n_Regulators_EN_3V3 100000
+RR14 n_1V1 n_Net_U2_FB 82500
+RR15 n_Net_U2_FB 0 100000
+XU2 n_Regulators_EN_1V1 n_Regulators_EN_1V8 n_Net_U2_FB 0 n_Regulators_SW_1V1 n_3V8 BUCK1V1
+XU3 n_3V8 n_Regulators_EN_1V8 n_1V8 0 LDO1V8
+XU4 n_Regulators_VIN_3V3A n_Regulators_EN_3V3 n_3_3VA 0 LDO3V3
+
+* sources
+V_n_3V8 n_3V8 0 DC 3.8
+V_n_CAM_EN n_CAM_EN 0 PULSE(0 1.8 1m 10u 10u 300m 1)
+
+* models
+.subckt BAT54 a k
+D1 a k DS
+.model DS D(IS=1.2e-7 N=1.05 RS=2 CJO=10p)
+.ends
+.subckt BUCK1V1 en pg fb gnd sw vin
+Css ss gnd 1u
+Bss gnd ss I = (V(en,gnd) > {vb}) ? ((V(ss,gnd) < 1) ? 0.667m : 0) : -1m*V(ss,gnd)*10
+Bsw sw gnd I = (V(en,gnd) > {vb}) ? (V(sw,gnd) - 1.095*min(V(ss,gnd),1))*20 : 0.075*tanh(V(sw,gnd)*20)
+Bpg pg gnd I = ((V(en,gnd) > {vb}) && (V(ss,gnd) > 0.96)) ? 0 : V(pg,gnd)/50
+Rfb fb gnd 100meg
+Rvin vin gnd 1meg
+Ren en gnd 100meg
+.ends
+.subckt LDO1V8 in en out gnd
+Css ss gnd 1u
+Bss gnd ss I = (V(en,gnd) > {vl2}) ? ((V(ss,gnd) < 1) ? 1.333m : 0) : -10m*V(ss,gnd)
+Bout out gnd I = (V(en,gnd) > {vl2}) ? (V(out,gnd) - 1.8*min(V(ss,gnd),1))*20 : V(out,gnd)/150
+Ben en gnd I = (V(en,gnd) > {vl2}) ? 0 : V(en,gnd)/500k
+Rin in gnd 1meg
+.ends
+.subckt LDO3V3 in en out gnd
+Css ss gnd 1u
+Bss gnd ss I = (V(en,gnd) > {vl3}) ? ((V(ss,gnd) < 1) ? 1.333m : 0) : -10m*V(ss,gnd)
+Bout out gnd I = (V(en,gnd) > {vl3}) ? (V(out,gnd) - 3.3*min(V(ss,gnd),1))*20 : V(out,gnd)/150
+Ben en gnd I = (V(en,gnd) > {vl3}) ? 0 : V(en,gnd)/500k
+Rin in gnd 1meg
+.ends
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 0.0001 0.6
+wrdata order.tran v(n_1V1) v(n_1V8) v(n_3_3VA)
+quit
+.endc
+.end

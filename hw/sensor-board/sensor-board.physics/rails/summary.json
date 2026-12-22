@@ -1,0 +1,484 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:18:50Z",
+ "board": {
+  "file": "sensor-board.kicad_pcb",
+  "sha256": "421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "cc32dbafa0b428e00563953c11fb94841e010f4e",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "sensor-board.physics.toml",
+  "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
+ },
+ "command": "kicad-physics all hw/sensor-board/sensor-board.kicad_pcb",
+ "check": "rails",
+ "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
+ "status": "ok",
+ "rails": [
+  {
+   "name": "+3V8: flex to the buck and both LDOs",
+   "max_drop_mV": 20.0,
+   "net": "+3V8",
+   "current_A": 0.276,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J1:28",
+    "J1:29",
+    "J1:30",
+    "J1:31"
+   ],
+   "drop_mV": 3.081,
+   "loss_mW": 0.71,
+   "nodes": 1492,
+   "loads": [
+    {
+     "pads": "U2:6",
+     "A": 0.094,
+     "drop_mV": 3.081
+    },
+    {
+     "pads": "FB1:1",
+     "A": 0.176,
+     "drop_mV": 2.287
+    },
+    {
+     "pads": "U3:4",
+     "A": 0.006,
+     "drop_mV": 2.492
+    }
+   ],
+   "peak_A_mm2": 21.9,
+   "peak_at": {
+    "layer": "In3.Cu",
+    "x": 130.25,
+    "y": 101.75
+   },
+   "via_max_A": 0.103,
+   "via_at": {
+    "x": 128.85,
+    "y": 96.832
+   },
+   "vias_carrying": 9,
+   "vias": [
+    {
+     "x": 128.85,
+     "y": 96.832,
+     "hole_mm": 0.2,
+     "A": 0.103
+    },
+    {
+     "x": 136.85,
+     "y": 109.2,
+     "hole_mm": 0.2,
+     "A": 0.086
+    },
+    {
+     "x": 128.85,
+     "y": 97.483,
+     "hole_mm": 0.2,
+     "A": 0.073
+    },
+    {
+     "x": 137.45,
+     "y": 109.2,
+     "hole_mm": 0.2,
+     "A": 0.072
+    },
+    {
+     "x": 136.85,
+     "y": 108.4,
+     "hole_mm": 0.2,
+     "A": 0.063
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J1:28",
+      "A": 0.0472
+     },
+     {
+      "pad": "J1:29",
+      "A": 0.0799
+     },
+     {
+      "pad": "J1:30",
+      "A": 0.0521
+     },
+     {
+      "pad": "J1:31",
+      "A": 0.0968
+     }
+    ],
+    "to": [
+     {
+      "pad": "U2:6",
+      "A": 0.094
+     },
+     {
+      "pad": "FB1:1",
+      "A": 0.176
+     },
+     {
+      "pad": "U3:4",
+      "A": 0.006
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 3.007,
+    "moved_pct": -2.4
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail1_3V8__flex_to_the_buck_and_both_LDOs.png"
+  },
+  {
+   "name": "+1V1: buck to the sensor's far corner",
+   "max_drop_mV": 15.0,
+   "net": "+1V1",
+   "current_A": 0.276,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "L1:2"
+   ],
+   "drop_mV": 0.55,
+   "loss_mW": 0.13,
+   "nodes": 5414,
+   "loads": [
+    {
+     "pads": "U1:N6",
+     "A": 0.06,
+     "drop_mV": 0.55
+    },
+    {
+     "pads": "U1:L5",
+     "A": 0.04,
+     "drop_mV": 0.511
+    },
+    {
+     "pads": "U1:L6",
+     "A": 0.04,
+     "drop_mV": 0.5
+    },
+    {
+     "pads": "U1:L7",
+     "A": 0.04,
+     "drop_mV": 0.479
+    },
+    {
+     "pads": "U1:J1",
+     "A": 0.03,
+     "drop_mV": 0.484
+    },
+    {
+     "pads": "U1:J11",
+     "A": 0.02,
+     "drop_mV": 0.362
+    },
+    {
+     "pads": "U1:H11",
+     "A": 0.02,
+     "drop_mV": 0.34
+    },
+    {
+     "pads": "U1:C11",
+     "A": 0.01,
+     "drop_mV": 0.11
+    },
+    {
+     "pads": "U1:A4",
+     "A": 0.01,
+     "drop_mV": 0.246
+    },
+    {
+     "pads": "U1:A8",
+     "A": 0.006,
+     "drop_mV": 0.213
+    }
+   ],
+   "peak_A_mm2": 4.7,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 148.75,
+    "y": 100.75
+   },
+   "via_max_A": 0.105,
+   "via_at": {
+    "x": 133.7,
+    "y": 91.6
+   },
+   "vias_carrying": 13,
+   "vias": [
+    {
+     "x": 133.7,
+     "y": 91.6,
+     "hole_mm": 0.2,
+     "A": 0.105
+    },
+    {
+     "x": 133.7,
+     "y": 92.2,
+     "hole_mm": 0.2,
+     "A": 0.098
+    },
+    {
+     "x": 133.38,
+     "y": 93.2,
+     "hole_mm": 0.2,
+     "A": 0.072
+    },
+    {
+     "x": 148.25,
+     "y": 100.75,
+     "hole_mm": 0.2,
+     "A": 0.06
+    },
+    {
+     "x": 145.25,
+     "y": 97.75,
+     "hole_mm": 0.2,
+     "A": 0.04
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "L1:2",
+      "A": 0.276
+     }
+    ],
+    "to": [
+     {
+      "pad": "U1:N6",
+      "A": 0.06
+     },
+     {
+      "pad": "U1:L5",
+      "A": 0.04
+     },
+     {
+      "pad": "U1:L6",
+      "A": 0.04
+     },
+     {
+      "pad": "U1:L7",
+      "A": 0.04
+     },
+     {
+      "pad": "U1:J1",
+      "A": 0.03
+     },
+     {
+      "pad": "U1:J11",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:H11",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:C11",
+      "A": 0.01
+     },
+     {
+      "pad": "U1:A4",
+      "A": 0.01
+     },
+     {
+      "pad": "U1:A8",
+      "A": 0.006
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 0.589,
+    "moved_pct": 7.0
+   },
+   "notes": [
+    "the drop moves 7 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail"
+   ],
+   "over": [],
+   "status": "ok",
+   "plot": "rail2_1V1__buck_to_the_sensor_s_far_corner.png"
+  },
+  {
+   "name": "+3.3VA: LDO to the sensor",
+   "max_drop_mV": 20.0,
+   "net": "+3.3VA",
+   "current_A": 0.176,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "U4:1"
+   ],
+   "drop_mV": 0.609,
+   "loss_mW": 0.1,
+   "nodes": 2029,
+   "loads": [
+    {
+     "pads": "U1:D4",
+     "A": 0.03,
+     "drop_mV": 0.534
+    },
+    {
+     "pads": "U1:E8",
+     "A": 0.02,
+     "drop_mV": 0.548
+    },
+    {
+     "pads": "U1:J4",
+     "A": 0.02,
+     "drop_mV": 0.597
+    },
+    {
+     "pads": "U1:J8",
+     "A": 0.02,
+     "drop_mV": 0.604
+    },
+    {
+     "pads": "U1:D8",
+     "A": 0.02,
+     "drop_mV": 0.537
+    },
+    {
+     "pads": "U1:K8",
+     "A": 0.02,
+     "drop_mV": 0.609
+    },
+    {
+     "pads": "U1:D7",
+     "A": 0.02,
+     "drop_mV": 0.521
+    },
+    {
+     "pads": "U1:D6",
+     "A": 0.02,
+     "drop_mV": 0.514
+    },
+    {
+     "pads": "U1:B6",
+     "A": 0.006,
+     "drop_mV": 0.439
+    }
+   ],
+   "peak_A_mm2": 17.2,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 130.25,
+    "y": 100.75
+   },
+   "via_max_A": 0.129,
+   "via_at": {
+    "x": 130.56,
+    "y": 100.75
+   },
+   "vias_carrying": 11,
+   "vias": [
+    {
+     "x": 130.56,
+     "y": 100.75,
+     "hole_mm": 0.2,
+     "A": 0.129
+    },
+    {
+     "x": 130.56,
+     "y": 102.25,
+     "hole_mm": 0.2,
+     "A": 0.047
+    },
+    {
+     "x": 134.75,
+     "y": 102.25,
+     "hole_mm": 0.2,
+     "A": 0.03
+    },
+    {
+     "x": 134.75,
+     "y": 100.75,
+     "hole_mm": 0.2,
+     "A": 0.02
+    },
+    {
+     "x": 134.75,
+     "y": 99.25,
+     "hole_mm": 0.2,
+     "A": 0.02
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U4:1",
+      "A": 0.176
+     }
+    ],
+    "to": [
+     {
+      "pad": "U1:D4",
+      "A": 0.03
+     },
+     {
+      "pad": "U1:E8",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:J4",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:J8",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:D8",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:K8",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:D7",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:D6",
+      "A": 0.02
+     },
+     {
+      "pad": "U1:B6",
+      "A": 0.006
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 0.642,
+    "moved_pct": 5.4
+   },
+   "notes": [
+    "the drop moves 5 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail"
+   ],
+   "over": [],
+   "status": "ok",
+   "plot": "rail3_3_3VA__LDO_to_the_sensor.png"
+  }
+ ]
+}

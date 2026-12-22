@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:18:50Z",
+ "board": {
+  "file": "sensor-board.kicad_pcb",
+  "sha256": "421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "cc32dbafa0b428e00563953c11fb94841e010f4e",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "sensor-board.physics.toml",
+  "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
+ },
+ "command": "kicad-physics all hw/sensor-board/sensor-board.kicad_pcb",
+ "check": "returns",
+ "status": "ok",
+ "returns": {
+  "status": "ok",
+  "track_mm": 260.9,
+  "off_mm": 39.4,
+  "layers": [
+   {
+    "layer": "F.Cu",
+    "planes": [
+     "In1.Cu"
+    ],
+    "track_mm": 73.4,
+    "off_mm": 15.2
+   },
+   {
+    "layer": "In3.Cu",
+    "planes": [
+     "In2.Cu",
+     "In4.Cu"
+    ],
+    "track_mm": 78.3,
+    "off_mm": 8.1
+   },
+   {
+    "layer": "B.Cu",
+    "planes": [
+     "In4.Cu"
+    ],
+    "track_mm": 109.2,
+    "off_mm": 16.1
+   }
+  ],
+  "planes": [
+   {
+    "layer": "F.Cu",
+    "net": "GND",
+    "pieces": 2,
+    "mm2": 182.8
+   },
+   {
+    "layer": "In1.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 476.3
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+1V8",
+    "pieces": 2,
+    "mm2": 254.5
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+3.3VA",
+    "pieces": 1,
+    "mm2": 70.5
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 87.7
+   },
+   {
+    "layer": "In3.Cu",
+    "net": "+1V1",
+    "pieces": 1,
+    "mm2": 244.5
+   },
+   {
+    "layer": "In3.Cu",
+    "net": "+3V8",
+    "pieces": 1,
+    "mm2": 56.0
+   },
+   {
+    "layer": "In3.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 51.7
+   },
+   {
+    "layer": "In4.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 476.3
+   },
+   {
+    "layer": "B.Cu",
+    "net": "GND",
+    "pieces": 3,
+    "mm2": 245.7
+   }
+  ],
+  "findings": [],
+  "listed": 0,
+  "accepted": 0,
+  "counts": {
+   "split": 0,
+   "gap": 0,
+   "off": 0,
+   "via": 0
+  },
+  "layer_changes": {
+   "judged": 34,
+   "median_mm": 1.5,
+   "worst_mm": 3.1
+  },
+  "max_listed": 0,
+  "settings": {
+   "plane_mm2": 50.0,
+   "min_way_mm": 2.0,
+   "min_run_mm": 2.0,
+   "via_reach_mm": 5.0
+  },
+  "notes": [],
+  "plots": [
+   "returns_F_Cu.png",
+   "returns_In3_Cu.png",
+   "returns_B_Cu.png"
+  ]
+ }
+}

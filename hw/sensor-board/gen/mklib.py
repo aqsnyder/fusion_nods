@@ -4,6 +4,7 @@
     python3 hw/sensor-board/gen/mklib.py            (needs KiCad 10: kicad-cli and the stock libraries)
 
   fn_sensors           IMX585-AAMJ1 (symbol, two units) and Sony_LGA-122_20x16.8mm_P1.5mm (footprint), stand-in body
+  fn_passives          R_0402_1005Metric_NoPaste, for the strap that is not fitted
   fn_power_management  Texas_DQN0004A_X2SON-4_1x1mm: KiCad's X2SON-4 footprint with a stand-in body, because the
                        3D model KiCad names for it is not in KiCad's libraries. The TPS62824A uses board C's symbol
                        and footprint of the TPS62826A
@@ -118,8 +119,22 @@ def x2son():
     M.box_step('Texas_DQN0004A_standin.step', 1.0, 1.0, 0.4)
 
 
+def no_paste():
+    """KiCad's 0402 resistor without paste, for a place that stays empty: paste on bare pads leaves solder balls."""
+    stock, name = 'R_0402_1005Metric', 'R_0402_1005Metric_NoPaste'
+    t = open(os.path.join(M.SHARE, 'footprints', 'Resistor_SMD.pretty', stock + '.kicad_mod'), encoding='utf-8').read()
+    t = t.replace('"%s"' % stock, '"%s"' % name)
+    t = re.sub(r'\(descr "', '(descr "KiCad\'s footprint without solder paste, for a place that stays empty (DNP). ', t, count=1)
+    assert t.count(' "F.Paste"') == 2
+    t = t.replace(' "F.Paste"', '')
+    with open(os.path.join(M.LIB, 'lib_fp', 'fn_passives.pretty', name + '.kicad_mod'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(t)
+    print('footprint fn_passives:%s' % name)
+
+
 if __name__ == '__main__':
     X.check()
     symbol()
     footprint()
     x2son()
+    no_paste()

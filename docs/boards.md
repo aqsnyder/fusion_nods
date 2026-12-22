@@ -20,7 +20,7 @@ model component by component, [checked against every part around it](mechanical.
 | B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md). A bought module stands in on the bench |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
-| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out.** Its files are not in this repository while Q-36 is open |
+| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) |
 | E. Battery pack | `hw/battery-board/` | 1 | 2S protection with balancing, fuel gauge, USB-C charge, current-limited output | 56.0 x 15.2 mm, 1.2 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md) |
 | F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two 0.9 A constant-current LED drivers (flood and spot) | 25.6 x 23.1 mm, 1.0 mm, 4 layers | **Revision 0.1 drawn and routed, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 x 25.1 mm | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md) |
@@ -62,18 +62,18 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 
 | Pins on A | Signal | Notes |
 |---|---|---|
-| 1 | `POD_EN` | 1.8 V, from A: high starts the screen's supplies on D, low stops them. A keeps `VPOD` on for 0.5 s after it goes low |
-| 2, 3 | DSI port 1, pair 1 | P on the lower number of each pair |
+| 1 | `POD_EN` | 1.8 V, from A: high starts the screen's supplies on D in their order, low stops them (D-50). A keeps `VPOD` on for 0.5 s after it goes low |
+| 2, 3 | DSI port 1, D3 | P on the lower number of every pair |
 | 4 | Ground | |
-| 5-8 | DSI port 1, pairs 2 and 3 | |
+| 5-8 | DSI port 1: D0, clock | |
 | 9 | Ground | |
-| 10-13 | DSI port 1, pairs 4 and 5 | |
-| 14-21 | DSI port 2, pairs 1 to 4 | |
+| 10-13 | DSI port 1: D1, D2 | |
+| 14-21 | DSI port 2: D3, D0, clock, D1 | |
 | 22 | Ground | |
-| 23, 24 | DSI port 2, pair 5 | |
+| 23, 24 | DSI port 2, D2 | |
 | 25 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
 | 26 | Screen reset | 1.8 V, from A |
-| 27, 28 | `VPOD`, 5.3 V | 5.15 to 5.45 V on battery, 0.55 A at most, about 4.8 V when only USB-C feeds board A. Two contacts of 0.3 A: these two wires must be AWG 38 or thicker, so check the stock cable's |
+| 27, 28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, 0.3 A per contact, so the cable needs AWG 38 or thicker. The screen board works from 4.75 V |
 | 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
@@ -136,10 +136,13 @@ module onto its camera connector. How the kit reaches the screen's two DSI ports
 | Step | Tool |
 |---|---|
 | Repository and board skeleton, title block, front pages, fab rules, CI | [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) |
-| Vendor symbols, footprints and 3D models into `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) |
-| Hot-loop inductance of every buck and boost | [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance). The FPGA core rail and the screen's supplies matter most |
+| Symbols, footprints and 3D models in `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer); our own drawings are compared with the makers' files by `hw/vendorcheck.py` |
+| Hot loops, rail drops, heat, return paths, impedance | [kicad-physics](https://github.com/aqsnyder/kicad-physics), the former kicad-loop-inductance. The FPGA core rail and the screen's supplies matter most |
+| Supplies, switches and sequencing, simulated from the schematic | [kicad-spice](https://github.com/aqsnyder/kicad-spice) |
 | Assembly drawings, pick list, order sheet for hand builds | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) |
 | Fab package at a git tag | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) |
+
+Every board goes through every tool; `hw/toolcheck.py` lists what is missing or older than the board.
 
 Fab choice per board is open (Q-10). kicad-fab-package is being extended beyond MacroFab output for the fabs
 Aaron has used before.

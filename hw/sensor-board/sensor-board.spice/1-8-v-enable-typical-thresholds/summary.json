@@ -1,0 +1,221 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T12:18:51Z",
+ "schematic": {
+  "file": "sensor-board.kicad_sch",
+  "sha256": "a7d7d1202946415b4aab0914dae8a8e66ff50de6cd4111cf2bc721f04208d843",
+  "files": [
+   "sensor-board.kicad_sch",
+   "supplies.kicad_sch",
+   "power.kicad_sch",
+   "sensor.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "cc32dbafa0b428e00563953c11fb94841e010f4e",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "sensor-board.spice.toml",
+  "sha256": "c642b3d5a07b985dc3f1ef6c15cff75579030905cc0e3414963fc64f2ec47eb5"
+ },
+ "models_sha256": "1e88e1eea3456600a9d32c4fb5a2abb5f338eb5c4780d7a43e4be1a9c8b0a073",
+ "simulator": "ngspice 44.2",
+ "netlist_tool": null,
+ "command": "kicad-spice run sensor-board.kicad_sch --netlist /home/user/work/n.xml",
+ "circuit": "1.8 V enable, typical thresholds",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "C30",
+  "C31",
+  "C32",
+  "C33",
+  "C34",
+  "C35",
+  "C36",
+  "C37",
+  "C38",
+  "C39",
+  "C40",
+  "C41",
+  "C50",
+  "C51",
+  "C52",
+  "C53",
+  "C54",
+  "C55",
+  "C60",
+  "C61",
+  "C62",
+  "C63",
+  "C64",
+  "C65",
+  "C66",
+  "C67",
+  "C68",
+  "C69",
+  "C70",
+  "D1",
+  "D2",
+  "FB1",
+  "L1",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "U2",
+  "U3",
+  "U4"
+ ],
+ "models": {
+  "D1": "BAT54XV2T1G",
+  "D2": "BAT54XV2T1G",
+  "FB1": "BLM18KG121TN1D",
+  "U2": "TPS62824ADMQR",
+  "U3": "TPS7A2018PDQNR",
+  "U4": "TPS7A2033PDQNR"
+ },
+ "placeholders": {
+  "D1": "Schottky diode fitted to 0.24 V at 0.1 mA and 0.32 V at 1 mA",
+  "D2": "Schottky diode fitted to 0.24 V at 0.1 mA and 0.32 V at 1 mA",
+  "U2": "averaged buck: soft start 1.5 ms, discharge 75 mA (the data sheet's lowest), PG low until 1.05 V",
+  "U3": "LDO: 0.75 ms start-up, 150 ohm discharge, 500k pull-down on EN while it is low",
+  "U4": "LDO: 0.75 ms start-up, 150 ohm discharge, 500k pull-down on EN while it is low"
+ },
+ "left_out": {},
+ "boundary": [
+  "+1V1",
+  "+1V8",
+  "+3.3VA"
+ ],
+ "nodes": {
+  "+3.3VA": "n_3_3VA",
+  "+1V1": "n_1V1",
+  "+1V8": "n_1V8",
+  "/Regulators/EN_1V1": "n_Regulators_EN_1V1",
+  "/Regulators/EN_1V8": "n_Regulators_EN_1V8",
+  "/Regulators/EN_3V3": "n_Regulators_EN_3V3",
+  "+3V8": "n_3V8",
+  "Net-(U2-FB)": "n_Net_U2_FB",
+  "/Regulators/VIN_3V3A": "n_Regulators_VIN_3V3A",
+  "CAM_EN": "n_CAM_EN",
+  "/Regulators/SW_1V1": "n_Regulators_SW_1V1"
+ },
+ "analyses": [
+  {
+   "name": "Order",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+1V1",
+     "measure": "min",
+     "from": 0.0035,
+     "to": 0.34,
+     "min": 1.04,
+     "value": 1.09499969,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+1V8",
+     "measure": "max",
+     "to": 0.0035,
+     "max": 0.18,
+     "value": 0.0,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+1V8",
+     "measure": "min",
+     "from": 0.025,
+     "to": 0.31,
+     "min": 1.7,
+     "value": 1.79982218,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+3.3VA",
+     "measure": "max",
+     "to": 0.025,
+     "max": 0.33,
+     "value": 0.0,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+3.3VA",
+     "measure": "min",
+     "from": 0.06,
+     "to": 0.301,
+     "min": 3.2,
+     "value": 3.3,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+3.3VA",
+     "measure": "max",
+     "from": 0.322,
+     "max": 0.33,
+     "value": 0.212307181,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+1V8",
+     "measure": "max",
+     "from": 0.345,
+     "max": 0.18,
+     "value": 3.8565571e-26,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "+1V1",
+     "measure": "max",
+     "from": 0.501,
+     "max": 0.11,
+     "value": 1.97670218e-28,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ]
+  }
+ ],
+ "since": null
+}

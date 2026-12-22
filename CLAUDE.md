@@ -68,10 +68,16 @@ they do.
 | Tool | Use it for |
 |---|---|
 | [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) | `init-repo` once, then `new-board hw/<board>` per board. Gives the title block, front pages, fab profiles and checks, net classes and the `hardware` CI workflow. Don't edit the files it copies into `hw/`. |
-| [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) | Every non-stock part, with a 3D model, into `hw/lib`. |
-| [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance) | Every switching converter's hot loop, in `hw/<board>/<board>.loops.toml`. The screen's two supplies and the FPGA core rail matter most. |
-| [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings, pick list and order sheet for hand-built prototypes. |
-| [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). |
+| [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) | Every non-stock part, with a 3D model, into `hw/lib`; `--check-3d` and `--verify-3d` after every change to the library. The makers' files may not be committed here: compare them with our footprints by `hw/vendorcheck.py` and note the result in `hw/lib/CHECKED.md`. |
+| [kicad-physics](https://github.com/aqsnyder/kicad-physics) (was kicad-loop-inductance) | Hot loops, rail drops, heat, return paths and impedance, from `hw/<board>/<board>.physics.toml`. Run `all` on the finished board and commit `<board>.physics/` with it. The screen's two supplies and the FPGA core rail matter most. |
+| [kicad-spice](https://github.com/aqsnyder/kicad-spice) | Supplies, switches, sequencing and analogue circuits, from `hw/<board>/<board>.spice.toml`. Commit `<board>.spice/`, but not the makers' model files. |
+| [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings and pick list of every board (`assembly.json`, `assembly/`, both committed), and one order sheet for the whole goggle. |
+| [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). Before that, a trial run of `kicad-macrofab-bom` and `kicad-fab-export` on the commit must pass every check. |
+
+**Every board goes through all of them** (Aaron, 2026-12-22). `python3 hw/toolcheck.py` says what is missing, failing
+or older than the board. Record the results in a table in the board's README. The versions are pinned in
+`hw/requirements-tools.txt` and `hw/requirements-spice.txt`. How to run KiCad and the tools in a cloud session:
+`hw/README.md`.
 
 Mechanics are in Onshape (link in `mechanical/README.md`). Board outlines and connector positions come from
 there through `mechanical/ecad/`, and each board's STEP goes back for a fit check.

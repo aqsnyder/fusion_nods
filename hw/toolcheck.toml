@@ -1,0 +1,7 @@
+# Why a board does not need a tool, for hw/toolcheck.py. One section per board folder, one line per column.
+
+[camera-flex]
+spice = "it carries no parts, only copper from one connector to the other"
+
+[thermal-flex]
+spice = "it carries the core's connector and its bypass capacitors, no circuit that could be simulated"

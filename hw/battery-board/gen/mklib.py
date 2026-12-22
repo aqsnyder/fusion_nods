@@ -49,7 +49,7 @@ def efuse_symbol():
 
 
 def drz_footprint():
-    """TI's land pattern example for DRZ0012A, drawing 4218895/B."""
+    """TI's land pattern and stencil examples for DRZ0012A, drawing 4218895/B (data sheet pages 36 and 37)."""
     f = K.Fp('fn_power_management', 'Texas_DRZ0012A_VSON-12-1EP_4x2.5mm_P0.4mm',
              "Texas Instruments DRZ0012A, VSON 12 pin, 4 x 2.5 x 1.0 mm (BQ28Z610). TI's land pattern example 4218895/B: "
              'pads 0.6 x 0.2 mm at 0.4 mm pitch, rows 3.8 mm apart, thermal pad 2.45 x 1.95 mm with four 0.2 mm bars. '
@@ -59,11 +59,15 @@ def drz_footprint():
         f.pad(i + 1, -1.9, -1 + 0.4 * i, 0.6, 0.2, rr=0.25)
         f.pad(12 - i, 1.9, -1 + 0.4 * i, 0.6, 0.2, rr=0.25)
     f.pad(13, 0, 0, 2.45, 1.95, rr=0, paste=False)
+    windows = [(sx * 0.64, 0, 1.08, 1.75) for sx in (-1, 1)]             # TI's stencil example, 79 % of the pad
     for sx in (-1, 1):
         for sy in (-1, 1):
-            f.pad(13, sx * 1.125, sy * 1.2, 0.2, 0.5, rr=0)
-            f.out.append('\t(pad "" smd roundrect\n\t\t(at %s %s)\n\t\t(size 1.0 0.8)\n\t\t(layers "F.Paste")\n'
-                         '\t\t(roundrect_rratio 0.1)\n\t\t(uuid "%s")\n\t)' % (K.fnum(sx * 0.58), K.fnum(sy * 0.47), f._u()))
+            f.pad(13, sx * 1.125, sy * 1.2, 0.2, 0.5, rr=0, paste=False)
+            windows.append((sx * 1.125, sy * 1.2625, 0.2, 0.375))
+    for x, y, w, h in windows:
+        f.out.append('\t(pad "" smd roundrect\n\t\t(at %s %s)\n\t\t(size %s %s)\n\t\t(layers "F.Paste")\n'
+                     '\t\t(roundrect_rratio %s)\n\t\t(uuid "%s")\n\t)'
+                     % (*map(K.fnum, (x, y, w, h, 0.05 if w > 1 else 0.25)), f._u()))
     f.rect(-2, -1.25, 2, 1.25, 'F.Fab')
     f.line(-2, -0.75, -1.5, -1.25, 'F.Fab')
     f.rect(-2.45, -1.7, 2.45, 1.7, 'F.CrtYd')

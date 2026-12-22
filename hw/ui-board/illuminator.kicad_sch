@@ -9929,7 +9929,7 @@
 				)
 			)
 		)
-		(property "Description" "Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.55 mm mated height. Mates housing 78172"
+		(property "Description" "Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.65 mm mated height. Mates housing 78172"
 			(at 381 170.18 0)
 			(hide yes)
 			(show_name no)

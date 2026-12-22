@@ -37,8 +37,9 @@ Then the checks the `hardware` workflow runs:
 kicad-cli sch erc --severity-error --exit-code-violations hw/thermal-adapter/thermal-adapter.kicad_sch
 kicad-cli pcb drc --severity-error --schematic-parity --exit-code-violations hw/thermal-adapter/thermal-adapter.kicad_pcb
 python3 hw/fab.py verify --all && python3 hw/fab.py check --all
-kicad-loop-inductance hw/thermal-adapter/thermal-adapter.kicad_pcb
 ```
+
+and the tools that every board goes through, listed in [`hw/README.md`](../../README.md#every-board-goes-through-every-tool).
 
 ## The autorouter
 

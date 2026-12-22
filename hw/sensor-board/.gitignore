@@ -1,0 +1,4 @@
+# Written by the tools and rebuilt at any time: the same content is committed as report.md, summary.json and csv files.
+sensor-board.physics/**/report.html
+sensor-board.spice/**/report.html
+order/order-sheet.xlsx
