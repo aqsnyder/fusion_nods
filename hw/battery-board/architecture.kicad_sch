@@ -1,0 +1,461 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f407a9e5-58e2-5be2-a15d-415c9fd0e5e7")
+	(paper "A3")
+	(title_block
+		(title "Architecture")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
+		(comment 1 "Drawn by hw/tools/frontpages.py")
+		(comment 2 "from frontpages.json")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 289.56 199.39)
+		(end 399.68 240.03)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-0673-5bd8-aa56-8245c12098a8")
+	)
+	(rectangle
+		(start 73.66 209.55)
+		(end 121.92 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-65cd-50ee-b769-595f8a00cdb1")
+	)
+	(rectangle
+		(start 20.32 35.56)
+		(end 399.68 194.31)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-7ff4-5a5f-a1ef-8a2d2072f2b0")
+	)
+	(rectangle
+		(start 20.32 209.55)
+		(end 68.58 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-b8d8-5952-8c66-61f426932378")
+	)
+	(rectangle
+		(start 20.32 245.11)
+		(end 215.9 265.43)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-f6c2-52ff-9610-7bbaeca6bb02")
+	)
+	(text "Page 4\ncell wires, fuse, FETs, gauge, balancing,\nthermistor"
+		(exclude_from_sim no)
+		(at 97.79 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-124c-52c9-8a7c-40f90904765c")
+	)
+	(text "Page 3\nUSB-C, boost charger with power path,\neFuse, head-unit connector"
+		(exclude_from_sim no)
+		(at 44.45 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-1d8d-5376-810f-118bf37fa519")
+	)
+	(text "The sheets, in page order."
+		(exclude_from_sim no)
+		(at 20.32 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-1e8b-58b0-b2ee-a311cadcf027")
+	)
+	(text "50 ohm lines (RF_50R)"
+		(exclude_from_sim no)
+		(at 304.06 216.2544 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-26e5-50f3-94cb-4178ef1dedb0")
+	)
+	(text "ADC inputs, references and sense lines (Analog)"
+		(exclude_from_sim no)
+		(at 304.06 235.3478 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-3a78-5617-93fd-60efc4afc7df")
+	)
+	(text "Charger and output"
+		(exclude_from_sim no)
+		(at 20.32 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-59d1-5f3f-b727-842b63644b13")
+	)
+	(text "*FET_DRAIN, CELL_MID, *OUT_EN, *REGN, *CHG_STAT_N, *CHG_TS, *HEAD_S*, *BUS_S*, *GAUG ..."
+		(exclude_from_sim no)
+		(at 304.06 209.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-6507-5c96-8d90-5d804e29f2de")
+	)
+	(text "clocks, crystals and oscillators (Clock)"
+		(exclude_from_sim no)
+		(at 304.06 232.1656 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-6e80-5d91-aefc-1b8a41d0cdc6")
+	)
+	(text "SWD, JTAG and reset (Debug)"
+		(exclude_from_sim no)
+		(at 304.06 222.6189 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-750a-5631-a14f-7cb083890024")
+	)
+	(text "I2C, SPI and GPIO (Bus)"
+		(exclude_from_sim no)
+		(at 304.06 228.9833 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-7b08-55bb-b258-86a9d50e769d")
+	)
+	(text "supply rails (Power)"
+		(exclude_from_sim no)
+		(at 304.06 213.0722 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-9c8d-5c04-8f63-75c914ac08e4")
+	)
+	(text "serial ports (UART)"
+		(exclude_from_sim no)
+		(at 304.06 225.8011 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-ad55-50a6-af9c-90368bce5932")
+	)
+	(text "OVERVIEW"
+		(exclude_from_sim no)
+		(at 22.32 246.71 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-b5d6-5a81-8948-88da928a9359")
+	)
+	(text "ground (GND)"
+		(exclude_from_sim no)
+		(at 304.06 219.4367 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-c780-5fef-b302-26b72b6f4785")
+	)
+	(text "USB data (USB)"
+		(exclude_from_sim no)
+		(at 304.06 238.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-d12a-541f-9162-5587cdc17116")
+	)
+	(text "Not drawn yet. Describe it in architecture/battery-board_architecture.py beside the project (hw/tools/archdiagram.py draws it) and name that file in frontpages.json:\n\"architecture\": \"architecture/battery-board_architecture.py\". The drawing then takes this page at 1:1: its legend and region titles stand for the two blocks below, and the overview moves to the Revision History page."
+		(exclude_from_sim no)
+		(at 210 114.935 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify top)
+		)
+		(uuid "f407a9e5-da99-5afd-a21f-407b4e4d704f")
+	)
+	(text "ARCHITECTURE DIAGRAM: NOT DRAWN YET"
+		(exclude_from_sim no)
+		(at 210 111.935 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify bottom)
+		)
+		(uuid "f407a9e5-dc43-555a-81b0-a6e75039c200")
+	)
+	(text "A wire takes the colour of its net class."
+		(exclude_from_sim no)
+		(at 291.56 204.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-df4f-582d-8bf7-0b8cfc556b3b")
+	)
+	(text "NET COLOURS"
+		(exclude_from_sim no)
+		(at 291.56 200.99 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-e620-578e-9dc7-6e409e3fa032")
+	)
+	(text "Cells and protection"
+		(exclude_from_sim no)
+		(at 73.66 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-e6e9-586b-90d2-91a05b0534ee")
+	)
+	(text_box "[${#}] ${TITLE}"
+		(exclude_from_sim no)
+		(at 144.595 20.32 0)
+		(size 130.81 12.7)
+		(margins 5.9999 5.9999 5.9999 5.9999)
+		(stroke
+			(width -0.0001)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 6 6)
+				(thickness 1.2)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+		)
+		(uuid "f407a9e5-9e4a-593e-91f2-7894e44ed939")
+	)
+	(text_box "Board E of the fusion goggle: it sits under the two 21700 cells of the pack at the back of the helmet, charges them from USB-C, protects and balances them, counts their charge\nand feeds the head unit through a six-way cable.\n- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.0 A and runs the head unit from USB at the same time.\n- Protection: fuse F1, FETs Q1 and Q2 under the gauge U2 (BQ28Z610-R1), which also balances the cells.\n- Output: U3 (TPS259571) limits the cable to 2.2 A and cuts off below 5.3 V without any firmware.\n- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md."
+		(exclude_from_sim no)
+		(at 22.32 251.11 0)
+		(size 191.58 13.32)
+		(margins 1 1 1 1)
+		(stroke
+			(width -0.0001)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-c3a4-52e5-89b7-57f18ab98e53")
+	)
+	(polyline
+		(pts
+			(xy 291.56 238.53) (xy 301.56 238.53)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 194 194 1)
+		)
+		(uuid "f407a9e5-1d06-55c6-993d-0cddf3b5d1c1")
+	)
+	(polyline
+		(pts
+			(xy 291.56 222.6189) (xy 301.56 222.6189)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 0 1)
+		)
+		(uuid "f407a9e5-365e-53ee-9de8-f7e5d9c96212")
+	)
+	(polyline
+		(pts
+			(xy 291.56 225.8011) (xy 301.56 225.8011)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(uuid "f407a9e5-4540-560d-9732-699295e79d1a")
+	)
+	(polyline
+		(pts
+			(xy 291.56 235.3478) (xy 301.56 235.3478)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 204 102 0 1)
+		)
+		(uuid "f407a9e5-48e6-5c0a-995e-c25298f10c25")
+	)
+	(polyline
+		(pts
+			(xy 291.56 213.0722) (xy 301.56 213.0722)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 0 1)
+		)
+		(uuid "f407a9e5-50d8-581f-8ef5-543cbf6c3cd6")
+	)
+	(polyline
+		(pts
+			(xy 291.56 228.9833) (xy 301.56 228.9833)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 0 132 1)
+		)
+		(uuid "f407a9e5-690c-504f-8b2b-acce2cf02e09")
+	)
+	(polyline
+		(pts
+			(xy 291.56 209.89) (xy 301.56 209.89)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 132 132 1)
+		)
+		(uuid "f407a9e5-a632-5883-a1a9-307f72e793a6")
+	)
+	(polyline
+		(pts
+			(xy 291.56 232.1656) (xy 301.56 232.1656)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(uuid "f407a9e5-bb0f-5d08-b3f3-201059eed243")
+	)
+	(polyline
+		(pts
+			(xy 291.56 219.4367) (xy 301.56 219.4367)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 132 0 1)
+		)
+		(uuid "f407a9e5-cc03-5045-9156-4bbec8a0a9a1")
+	)
+	(polyline
+		(pts
+			(xy 291.56 216.2544) (xy 301.56 216.2544)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 194 1)
+		)
+		(uuid "f407a9e5-ffe3-5456-bcef-0b2a646465df")
+	)
+)

@@ -8,8 +8,9 @@ nav_order: 8
 Six boards, A to F, from section 11 of the [study](01-architecture-study.md), and three small parts that join or
 light things: two kinds of flex and the LED boards. Each is a KiCad 10 project under
 [`hw/`](https://github.com/aqsnyder/fusion_nods/tree/main/hw), started from kicad-project-template. Sizes, holes, height
-limits and connector places come from the [mechanical model](mechanical.md), v0.3, through
-[`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad).
+limits and connector places come from the [mechanical model](mechanical.md) through
+[`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad). A finished board goes back into the
+model component by component, [checked against every part around it](mechanical.md#mcad-and-ecad-stay-in-step).
 
 ## The boards
 
@@ -19,9 +20,9 @@ limits and connector places come from the [mechanical model](mechanical.md), v0.
 | B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md). A bought module stands in on the bench |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
-| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | Not started |
-| E. Battery pack | `hw/battery-board/` | 1 | 2S protection, fuel gauge, USB-C charge, output connector | 56.0 x 15.2 mm, 1.2 mm, 4 layers | In its own pull request |
-| F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two LED drivers | 25.6 x 23.1 mm, 1.0 mm, 4 layers | In its own pull request |
+| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out.** Its files are not in this repository while Q-36 is open |
+| E. Battery pack | `hw/battery-board/` | 1 | 2S protection with balancing, fuel gauge, USB-C charge, current-limited output | 56.0 x 15.2 mm, 1.2 mm, 4 layers | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md) |
+| F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two 0.9 A constant-current LED drivers (flood and spot) | 25.6 x 23.1 mm, 1.0 mm, 4 layers | **Revision 0.1 drawn and routed, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 x 25.1 mm | **Revision 0.1 drawn and laid out, in review.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md) |
 | LED boards | `hw/led-boards/` | 2 + 1 | One infrared LED each | 1.0 mm aluminium core; 7.4 x 7.9 mm (flood) and 9 mm round (spot) | **Revision 0.1 drawn and laid out, in review**, but the LED's pads are an estimate (Q-70). [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/led-boards/README.md) |
 
@@ -48,7 +49,7 @@ flowchart LR
 | A to D, one per eye | I-PEX CABLINE-CA II, 30 way, receptacle 20682-030E-02 on both boards | Stock 100 mm micro-coax cable [82287-100B-02-D](https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535), wired in reverse: pin n on A is pin 31 - n on D | Takes the 7 mm slide of each pod in any direction, which a flat flex can't. The run is about 60 mm, so there is slack for the slide |
 | B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
 | Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26W-39S-0.3SHW(60) on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
-| A to F | Hirose FH12-20S-0.5SH on both boards | One-layer flat flex, 0.5 mm pitch | Slow signals and battery power. Pin list in board F's notes (D-40) |
+| A to F | Hirose FH12-20S-0.5SH on both boards | Stock flat cable, 20 way, 0.5 mm pitch, 50 mm, contacts on the same side ([Würth 687620050002](https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287)). Pin n on A is pin 21 - n on F: a conductor stays at the same distance ahead of the eyes, and the two connectors face opposite ways round | Slow signals and battery power. Pin list in board F's notes (D-40). About 30 mm of it is slack, folded above A's connector, so that it can be plugged |
 | E to A | Molex Pico-EZmate 78171-0006 on A | Six-core cable to the JST GH plug of board E at the rear of the helmet (D-37) | A side-entry JST GH is 4.25 mm high and does not fit on A |
 | F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
 

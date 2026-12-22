@@ -31,7 +31,7 @@ def parts(key):
         out += [(n, s.translate((side * v["cam_x"], 0, v["cam_z"]))) for side in (1, -1) for n, s in model.solids(call, els, "camera")]
     if key == "pod":            # the left pod's cable seal and plug are drawn with the sensor head
         out += [(n, s.translate((-v["ipd"] / 2, 0, 0))) for n, s in model.solids(call, els, "head")
-                if n in ("Pod cable grommet", "Pod plug", "Pod cable, micro-coax", "Eye-spacing pin, 3 mm ground") and s.bounding_box()[0] > 0]
+                if n.startswith(("Pod cable", "Pod plug", "Eye-spacing pin")) and s.bounding_box()[0] > 0]
     return out
 
 
