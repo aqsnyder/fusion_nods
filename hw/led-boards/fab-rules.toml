@@ -14,7 +14,7 @@ min_hole = "no holes"
 no_substitution = ["SFH 4715B", "NCP15XH103F03RC"]
 
 [bom.notes]
-"SFH 4715B" = "Infrared, 858 nm. The land pattern is an estimate: check it against ams OSRAM's drawing first (Q-70)."
+"SFH 4715B" = "Infrared, 858 nm. The large middle pad is the anode (ams OSRAM drawing E062.3010.91-06)."
 
 [bom.dnp_why]
 J = "Wire pad: bare copper"
