@@ -64,6 +64,7 @@ cable. The cells lie across the helmet, one above the other, with board E below 
 | 1.8 V | Every link's logic; the bank that reaches the thermal core | On board A |
 | 1.8 V, 5.8-6.0 V, -4 to -5.5 V | Screen | On board D, sequenced in hardware (PWR-3). The other hot loop that matters most |
 | Sensor rails per the Sony datasheet | IMX585 | On the module, in the goggle on board B from three LDOs |
+| LED current, 0.9 A per channel | Flood and spot IR LEDs | On board F, two bucks from the battery behind a 3 A fuse |
 
 The rail list is filled in with voltages, currents and converter part numbers as each board's schematic is
 drawn.
