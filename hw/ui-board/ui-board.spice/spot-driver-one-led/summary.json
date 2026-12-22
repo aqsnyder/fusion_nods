@@ -1,0 +1,128 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T12:24:30Z",
+ "schematic": {
+  "file": "ui-board.kicad_sch",
+  "sha256": "65626d2720dc192b5f06e285c529bbfbfdcaba9eaa8e1510fce64a6c0d2ecb2a",
+  "files": [
+   "ui-board.kicad_sch",
+   "interface.kicad_sch",
+   "illuminator.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "c499a402fb9e9af26a52d3a73cb9cd9b0bd209da",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "ui-board.spice.toml",
+  "sha256": "c4c5caefd1693c7413cbd5616f10705cc39c016fbe51b13f09c6045e829af395"
+ },
+ "models_sha256": "d457318761c049f65daa9199014871aca51cd45e8e78cf0817aa62287d522b9a",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run hw/ui-board/ui-board.kicad_sch",
+ "circuit": "Spot driver: one LED",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C33",
+  "C34",
+  "C35",
+  "C36",
+  "J2",
+  "L2",
+  "R35",
+  "U2"
+ ],
+ "models": {
+  "J2": "0781715006",
+  "L2": "DFE252012F-4R7M=P2",
+  "U2": "TPS92200D1DDCR"
+ },
+ "placeholders": {
+  "J2": "the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess",
+  "U2": "TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses"
+ },
+ "left_out": {},
+ "boundary": [
+  "/Illuminator drivers/FLOOD_LED_A",
+  "/Illuminator drivers/FLOOD_LED_K",
+  "LED_TEMP"
+ ],
+ "nodes": {
+  "+BATT": "n_BATT",
+  "Net-(U2-BOOT)": "n_Net_U2_BOOT",
+  "/Illuminator drivers/SPOT_SW": "n_Illuminator_drivers_SPOT_SW",
+  "/Illuminator drivers/SPOT_LED_A": "n_Illuminator_drivers_SPOT_LED_A",
+  "/Illuminator drivers/FLOOD_LED_A": "n_Illuminator_drivers_FLOOD_LED_A",
+  "/Illuminator drivers/FLOOD_LED_K": "n_Illuminator_drivers_FLOOD_LED_K",
+  "LED_TEMP": "n_LED_TEMP",
+  "/Illuminator drivers/SPOT_LED_K": "n_Illuminator_drivers_SPOT_LED_K",
+  "/Illuminator drivers/SPOT_DIM": "n_Illuminator_drivers_SPOT_DIM"
+ },
+ "analyses": [
+  {
+   "name": "Start and stop, full pack 8.4 V",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U2.1",
+     "measure": "mean",
+     "from": 0.0012,
+     "to": 0.0015,
+     "min": 0.096,
+     "max": 0.102,
+     "value": 0.09900258092275069,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U2.1",
+     "measure": "pp",
+     "from": 0.0012,
+     "to": 0.0015,
+     "max": 0.02,
+     "value": 0.0026847606000000024,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U2.1",
+     "measure": "max",
+     "max": 0.14,
+     "value": 0.100219197,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U2.1",
+     "measure": "max",
+     "from": 0.0016,
+     "to": 0.002,
+     "max": 0.005,
+     "value": 0.000799897617,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-22T12:20:26Z",
+  "changed": [],
+  "moved": 0
+ }
+}

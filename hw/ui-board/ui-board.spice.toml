@@ -1,0 +1,123 @@
+# Simulations of the button and IR driver board, for kicad-spice.
+# The driver and LED models are stand-ins (spice-models/models.toml says why and what in them is a guess).
+
+libraries = ["spice-models"]
+
+[[circuit]]
+name = "Flood: level, arm and strobe to DIM"
+refs = ["R21", "R22", "R23", "R24", "C21", "C22", "U3", "U5", "R1"]
+sources = { "+3V3" = 3.3, "ILLUM_ARM" = 1.8, "FLOOD_STROBE" = 1.8, "FLOOD_LEVEL" = "PULSE(0 3.3 0 20n 20n 16.9u 20u)" }
+
+  [[circuit.analysis]]
+  name = "Full current: 84.5 % PWM at 50 kHz"
+  type = "tran"
+  stop = 6e-3
+  step = 1e-6
+  max_step = 1e-6
+  checks = [
+    { probe = "U1.2", measure = "mean", from = 5e-3, to = 6e-3, min = 1.17, max = 1.23 },
+    { probe = "U1.2", measure = "pp", from = 5e-3, to = 6e-3, max = 0.02 },
+    { probe = "U1.2", measure = "min", from = 2.5e-3, to = 6e-3, min = 1.15 },
+  ]
+
+  [[circuit.analysis]]
+  name = "Lowest current: 46 % PWM at 50 kHz"
+  type = "tran"
+  stop = 6e-3
+  step = 1e-6
+  max_step = 1e-6
+  sources = { "FLOOD_LEVEL" = "PULSE(0 3.3 0 20n 20n 9.2u 20u)" }
+  checks = [
+    { probe = "U1.2", measure = "mean", from = 5e-3, to = 6e-3, min = 0.62, max = 0.67 },
+    { probe = "U1.2", measure = "min", from = 4e-3, to = 6e-3, min = 0.60 },
+  ]
+
+  [[circuit.analysis]]
+  name = "Strobe at 1.8 V, level already settled"
+  type = "tran"
+  stop = 8e-3
+  step = 1e-6
+  max_step = 1e-6
+  sources = { "FLOOD_STROBE" = "PULSE(0 1.8 5m 10n 10n 1m 16m)" }
+  checks = [
+    { probe = "U1.2", measure = "max", from = 1e-3, to = 4.99e-3, max = 0.3 },
+    { probe = "U1.2", measure = "min", from = 5.01e-3, to = 5.99e-3, min = 1.15 },
+    { probe = "U1.2", measure = "max", from = 6.01e-3, to = 8e-3, max = 0.3 },
+  ]
+
+  [[circuit.analysis]]
+  name = "Strobe without arm"
+  type = "tran"
+  stop = 6e-3
+  step = 1e-6
+  max_step = 1e-6
+  sources = { "ILLUM_ARM" = 0 }
+  checks = [{ probe = "U1.2", measure = "max", max = 0.3 }]
+
+[[circuit]]
+name = "Flood driver: two LEDs"
+refs = ["U1", "L1", "C23", "C24", "C25", "C26", "R25", "J2"]
+sources = { "+BATT" = 7.4, "/Illuminator drivers/FLOOD_DIM" = "PULSE(0 1.25 20u 100n 100n 1.5m 10m)" }
+params = { vf_more = "0" }
+# The voltage on FLOOD_LED_K over 0.11 ohm is the LED current: 99 mV is 0.90 A, 140 mV (TI's over-voltage trip) 1.27 A.
+
+  [[circuit.analysis]]
+  name = "Start and stop, 7.4 V, typical LEDs"
+  type = "tran"
+  stop = 2e-3
+  step = 20e-9
+  max_step = 20e-9
+  probes = ["U1.1", "J2.1"]
+  checks = [
+    { probe = "U1.1", measure = "mean", from = 1.2e-3, to = 1.5e-3, min = 0.096, max = 0.102 },
+    { probe = "U1.1", measure = "pp", from = 1.2e-3, to = 1.5e-3, max = 0.02 },
+    { probe = "U1.1", measure = "max", max = 0.14 },
+    { probe = "U1.1", measure = "max", from = 1.6e-3, to = 2e-3, max = 0.005 },
+  ]
+
+  [[circuit.analysis]]
+  name = "Empty pack 6.0 V, highest LED voltage"
+  type = "tran"
+  stop = 1.5e-3
+  step = 20e-9
+  max_step = 20e-9
+  sources = { "+BATT" = 6.0 }
+  params = { vf_more = "0.3" }
+  probes = ["U1.1", "J2.1"]
+  checks = [
+    { probe = "U1.1", measure = "mean", from = 1.2e-3, to = 1.5e-3, min = 0.096, max = 0.102 },
+    { probe = "U1.1", measure = "max", max = 0.14 },
+  ]
+
+  [[circuit.analysis]]
+  name = "Full pack 8.4 V, typical LEDs"
+  type = "tran"
+  stop = 1.5e-3
+  step = 20e-9
+  max_step = 20e-9
+  sources = { "+BATT" = 8.4 }
+  probes = ["U1.1", "J2.1"]
+  checks = [
+    { probe = "U1.1", measure = "mean", from = 1.2e-3, to = 1.5e-3, min = 0.096, max = 0.102 },
+    { probe = "U1.1", measure = "max", max = 0.14 },
+  ]
+
+[[circuit]]
+name = "Spot driver: one LED"
+refs = ["U2", "L2", "C33", "C34", "C35", "C36", "R35", "J2"]
+sources = { "+BATT" = 8.4, "/Illuminator drivers/SPOT_DIM" = "PULSE(0 1.25 20u 100n 100n 1.5m 10m)" }
+params = { vf_more = "0" }
+
+  [[circuit.analysis]]
+  name = "Start and stop, full pack 8.4 V"
+  type = "tran"
+  stop = 2e-3
+  step = 20e-9
+  max_step = 20e-9
+  probes = ["U2.1", "J2.6"]
+  checks = [
+    { probe = "U2.1", measure = "mean", from = 1.2e-3, to = 1.5e-3, min = 0.096, max = 0.102 },
+    { probe = "U2.1", measure = "pp", from = 1.2e-3, to = 1.5e-3, max = 0.02 },
+    { probe = "U2.1", measure = "max", max = 0.14 },
+    { probe = "U2.1", measure = "max", from = 1.6e-3, to = 2e-3, max = 0.005 },
+  ]

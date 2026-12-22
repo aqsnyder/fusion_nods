@@ -1,0 +1,44 @@
+* Flood: level, arm and strobe to DIM: 9 parts from ui-board.kicad_sch
+
+
+* parts
+CC21 n_3V3 0 1e-07
+CC22 n_Illuminator_drivers_FLOOD_REF 0 1e-07
+RR1 n_ILLUM_ARM 0 100000
+RR21 n_FLOOD_STROBE 0 100000
+RR22 n_FLOOD_LEVEL n_Illuminator_drivers_FLOOD_REF 12000
+RR23 n_Illuminator_drivers_FLOOD_REF 0 10000
+RR24 n_Illuminator_drivers_FLOOD_DIM 0 100000
+XU3 n_ILLUM_ARM n_FLOOD_STROBE n_Illuminator_drivers_FLOOD_ON n_3V3 0 AND2
+XU5 n_Illuminator_drivers_FLOOD_REF 0 n_Illuminator_drivers_FLOOD_DIM n_Illuminator_drivers_FLOOD_ON n_3V3 0 SPDT
+
+* sources
+V_n_3V3 n_3V3 0 DC 3.3
+V_n_ILLUM_ARM n_ILLUM_ARM 0 DC 1.8
+V_n_FLOOD_STROBE n_FLOOD_STROBE 0 PULSE(0 1.8 5m 10n 10n 1m 16m)
+V_n_FLOOD_LEVEL n_FLOOD_LEVEL 0 PULSE(0 3.3 0 20n 20n 16.9u 20u)
+
+* models
+.subckt AND2 a b y vcc gnd
+Bg g 0 V = (v(a,gnd) > 1.0 && v(b,gnd) > 1.0) ? v(vcc,gnd) : 0
+Rg g gd 1k
+Cg gd 0 5p
+Eo yo gnd gd 0 1
+Ro yo y 25
+.ends AND2
+.subckt SPDT b1 b2 a s vcc gnd
+B1 b1 a I = v(b1,a) * (v(s,gnd) > v(vcc,gnd)/2 ? 0.1 : 1e-9)
+B2 b2 a I = v(b2,a) * (v(s,gnd) > v(vcc,gnd)/2 ? 1e-9 : 0.1)
+Cs s gnd 5p
+.ends SPDT
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 1e-06 0.008 0 1e-06
+wrdata strobe-at-1-8-v-level-already-settled.tran v(n_Illuminator_drivers_FLOOD_DIM)
+quit
+.endc
+.end

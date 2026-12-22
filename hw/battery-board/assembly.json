@@ -1,0 +1,18 @@
+{
+  "notes": {
+    "U1": "Pin 1 dot at the black pad. The pad under the part carries its heat: check for solder under it.",
+    "U2": "Gives no output until it is configured (README, First power-up).",
+    "Q1, Q2": "The large pad is the drain. Both drains face each other.",
+    "D1, D2": "Cathode band at the black pad.",
+    "D3": "Cathode at the black pad.",
+    "F1": "Fitted before any cell is wired.",
+    "TH1, TH2": "On leads, by hand, after reflow. Tape each bead to a cell.",
+    "R24": "Current sensing: no solder blobs on its inner edges."
+  },
+  "remarks": [
+    "Top side first (charger, USB-C and output), then the bottom side (fuse, FETs and gauge).",
+    "Solder the cell wires last and in this order: W3 (cell -), W2 (middle), W1 (cell +).",
+    "JP1 stays open for 8.4 V. Bridged, the charger stops at 8.2 V."
+  ],
+  "no_part": {"FID": "fiducial", "W": "cell wire pad"}
+}

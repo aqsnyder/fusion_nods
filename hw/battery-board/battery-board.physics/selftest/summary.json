@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:24:16Z",
+ "board": {
+  "file": "battery-board.kicad_pcb",
+  "sha256": "093dee40df1d169bb7629c8b6ac7c8ca037e3c1ca09c658bb5b496f159f2927d",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "2ee504b844142a4cb8fca091a4965010c0eb8206",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "battery-board.physics.toml",
+  "sha256": "64e9bd8bdf25c41aa514902beb1765707c3914d9a4ccad59061fbd3476606856"
+ },
+ "command": "kicad-physics all battery-board.kicad_pcb",
+ "check": "selftest",
+ "status": "ok",
+ "selftest": {
+  "nets_checked": 46,
+  "split": [],
+  "copper_without_pads": 0,
+  "drc_report": false,
+  "notes": [],
+  "status": "ok",
+  "since": {
+   "record": "2026-12-22T12:20:46Z",
+   "board_changed": true,
+   "newly_split": [],
+   "no_longer_split": []
+  },
+  "plot": "copper.png"
+ }
+}

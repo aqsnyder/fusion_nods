@@ -1,0 +1,946 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:24:16Z",
+ "board": {
+  "file": "battery-board.kicad_pcb",
+  "sha256": "093dee40df1d169bb7629c8b6ac7c8ca037e3c1ca09c658bb5b496f159f2927d",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "2ee504b844142a4cb8fca091a4965010c0eb8206",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "battery-board.physics.toml",
+  "sha256": "64e9bd8bdf25c41aa514902beb1765707c3914d9a4ccad59061fbd3476606856"
+ },
+ "command": "kicad-physics all battery-board.kicad_pcb",
+ "check": "rails",
+ "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
+ "status": "ok",
+ "rails": [
+  {
+   "name": "CELL +: wire to fuse",
+   "max_drop_mV": 5.0,
+   "net": "+CELL",
+   "current_A": 4.0,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "W1:1"
+   ],
+   "drop_mV": 0.723,
+   "loss_mW": 2.89,
+   "nodes": 451,
+   "R_mOhm": 0.1809,
+   "loads": [
+    {
+     "pads": "F1:1",
+     "A": 4.0,
+     "drop_mV": 0.723
+    }
+   ],
+   "peak_A_mm2": 44.5,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 115.25,
+    "y": 95.25
+   },
+   "via_max_A": 0.007,
+   "via_at": {
+    "x": 114.0,
+    "y": 94.4
+   },
+   "vias_carrying": 0,
+   "vias": [
+    {
+     "x": 114.0,
+     "y": 94.4,
+     "hole_mm": 1.15,
+     "A": 0.007
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "W1:1",
+      "A": 4.0
+     }
+    ],
+    "to": [
+     {
+      "pad": "F1:1",
+      "A": 4.0
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 0.722,
+    "moved_pct": -0.2
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail1_CELL____wire_to_fuse.png"
+  },
+  {
+   "name": "Fuse to charge FET",
+   "max_drop_mV": 5.0,
+   "net": "/Cells and protection/+FUSED",
+   "current_A": 4.0,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "F1:2"
+   ],
+   "drop_mV": 0.784,
+   "loss_mW": 3.13,
+   "nodes": 236,
+   "R_mOhm": 0.196,
+   "loads": [
+    {
+     "pads": "Q1:1,2,3",
+     "A": 4.0,
+     "drop_mV": 0.784
+    }
+   ],
+   "peak_A_mm2": 67.1,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 123.75,
+    "y": 94.25
+   },
+   "shares": {
+    "from": [
+     {
+      "pad": "F1:2",
+      "A": 4.0
+     }
+    ],
+    "to": [
+     {
+      "pad": "Q1:1",
+      "A": 1.3565
+     },
+     {
+      "pad": "Q1:2",
+      "A": 1.2366
+     },
+     {
+      "pad": "Q1:3",
+      "A": 1.4068
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 0.81,
+    "moved_pct": 3.4
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail2_Fuse_to_charge_FET.png"
+  },
+  {
+   "name": "Charge FET to discharge FET",
+   "max_drop_mV": 5.0,
+   "net": "/Cells and protection/FET_DRAIN",
+   "current_A": 4.0,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "Q1:5"
+   ],
+   "drop_mV": 3.393,
+   "loss_mW": 13.57,
+   "nodes": 262,
+   "R_mOhm": 0.8482,
+   "loads": [
+    {
+     "pads": "Q2:5",
+     "A": 4.0,
+     "drop_mV": 3.393
+    }
+   ],
+   "peak_A_mm2": 175.6,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 128.25,
+    "y": 94.25
+   },
+   "shares": {
+    "from": [
+     {
+      "pad": "Q1:5",
+      "A": 4.0
+     }
+    ],
+    "to": [
+     {
+      "pad": "Q2:5",
+      "A": 4.0
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 3.362,
+    "moved_pct": -0.9
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail3_Charge_FET_to_discharge_FET.png"
+  },
+  {
+   "name": "Discharge FET to charger BAT pins",
+   "max_drop_mV": 15.0,
+   "max_via_A": 1.0,
+   "net": "+PACK",
+   "current_A": 2.24,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.125,
+   "sources": [
+    "Q2:1",
+    "Q2:2",
+    "Q2:3"
+   ],
+   "drop_mV": 5.851,
+   "loss_mW": 13.11,
+   "nodes": 4775,
+   "R_mOhm": 2.6122,
+   "loads": [
+    {
+     "pads": "U1:13,14",
+     "A": 2.24,
+     "drop_mV": 5.851
+    }
+   ],
+   "peak_A_mm2": 84.1,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 126.25,
+    "y": 96.75
+   },
+   "via_max_A": 0.941,
+   "via_at": {
+    "x": 125.8,
+    "y": 96.38
+   },
+   "vias_carrying": 8,
+   "vias": [
+    {
+     "x": 125.8,
+     "y": 96.38,
+     "hole_mm": 0.2,
+     "A": 0.941
+    },
+    {
+     "x": 133.0,
+     "y": 95.2,
+     "hole_mm": 0.2,
+     "A": 0.593
+    },
+    {
+     "x": 133.0,
+     "y": 94.6,
+     "hole_mm": 0.2,
+     "A": 0.568
+    },
+    {
+     "x": 125.2,
+     "y": 96.38,
+     "hole_mm": 0.2,
+     "A": 0.551
+    },
+    {
+     "x": 133.0,
+     "y": 94.0,
+     "hole_mm": 0.2,
+     "A": 0.55
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "Q2:1",
+      "A": 0.7512
+     },
+     {
+      "pad": "Q2:2",
+      "A": 0.7281
+     },
+     {
+      "pad": "Q2:3",
+      "A": 0.7606
+     }
+    ],
+    "to": [
+     {
+      "pad": "U1:13",
+      "A": 1.439
+     },
+     {
+      "pad": "U1:14",
+      "A": 0.801
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.25,
+    "drop_mV": 5.722,
+    "moved_pct": -2.2
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail4_Discharge_FET_to_charger_BAT_pins.png"
+  },
+  {
+   "name": "SYS: charger to output eFuse",
+   "max_drop_mV": 25.0,
+   "max_via_A": 1.0,
+   "net": "+SYS",
+   "current_A": 2.24,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "U1:15",
+    "U1:16"
+   ],
+   "drop_mV": 23.732,
+   "loss_mW": 53.16,
+   "nodes": 2386,
+   "R_mOhm": 10.5947,
+   "loads": [
+    {
+     "pads": "U3:3,4",
+     "A": 2.24,
+     "drop_mV": 23.732
+    }
+   ],
+   "peak_A_mm2": 136.6,
+   "peak_at": {
+    "layer": "In2.Cu",
+    "x": 125.75,
+    "y": 100.25
+   },
+   "via_max_A": 0.816,
+   "via_at": {
+    "x": 149.1,
+    "y": 96.45
+   },
+   "vias_carrying": 12,
+   "vias": [
+    {
+     "x": 149.1,
+     "y": 96.45,
+     "hole_mm": 0.2,
+     "A": 0.816
+    },
+    {
+     "x": 150.2,
+     "y": 96.45,
+     "hole_mm": 0.2,
+     "A": 0.712
+    },
+    {
+     "x": 149.7,
+     "y": 96.45,
+     "hole_mm": 0.2,
+     "A": 0.712
+    },
+    {
+     "x": 124.25,
+     "y": 99.28,
+     "hole_mm": 0.2,
+     "A": 0.671
+    },
+    {
+     "x": 123.7,
+     "y": 99.28,
+     "hole_mm": 0.2,
+     "A": 0.495
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U1:15",
+      "A": 1.1445
+     },
+     {
+      "pad": "U1:16",
+      "A": 1.0955
+     }
+    ],
+    "to": [
+     {
+      "pad": "U3:3",
+      "A": 0.3645
+     },
+     {
+      "pad": "U3:4",
+      "A": 1.8755
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 23.435,
+    "moved_pct": -1.3
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail5_SYS__charger_to_output_eFuse.png"
+  },
+  {
+   "name": "VOUT: eFuse to cable",
+   "max_drop_mV": 10.0,
+   "net": "+VOUT",
+   "current_A": 2.24,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.125,
+   "sources": [
+    "U3:5"
+   ],
+   "drop_mV": 2.851,
+   "loss_mW": 6.39,
+   "nodes": 1092,
+   "R_mOhm": 1.2729,
+   "loads": [
+    {
+     "pads": "J2:1,2",
+     "A": 2.24,
+     "drop_mV": 2.851
+    }
+   ],
+   "peak_A_mm2": 189.0,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 152.75,
+    "y": 96.25
+   },
+   "via_max_A": 0.0,
+   "via_at": {
+    "x": 155.833,
+    "y": 95.115
+   },
+   "vias_carrying": 0,
+   "vias": [
+    {
+     "x": 155.833,
+     "y": 95.115,
+     "hole_mm": 0.3,
+     "A": 0.0
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U3:5",
+      "A": 2.24
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:1",
+      "A": 1.0271
+     },
+     {
+      "pad": "J2:2",
+      "A": 1.2129
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.25,
+    "drop_mV": 2.981,
+    "moved_pct": 4.5
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail6_VOUT__eFuse_to_cable.png"
+  },
+  {
+   "name": "VBUS: USB-C to charger",
+   "max_drop_mV": 25.0,
+   "max_via_A": 1.0,
+   "net": "VBUS",
+   "current_A": 2.5,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J1:A4",
+    "J1:A9",
+    "J1:B4",
+    "J1:B9"
+   ],
+   "drop_mV": 13.82,
+   "loss_mW": 34.55,
+   "nodes": 632,
+   "R_mOhm": 5.5281,
+   "loads": [
+    {
+     "pads": "U1:23",
+     "A": 2.5,
+     "drop_mV": 13.82
+    }
+   ],
+   "peak_A_mm2": 258.1,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 130.25,
+    "y": 100.75
+   },
+   "via_max_A": 0.3,
+   "via_at": {
+    "x": 136.95,
+    "y": 100.42
+   },
+   "vias_carrying": 5,
+   "vias": [
+    {
+     "x": 136.95,
+     "y": 100.42,
+     "hole_mm": 0.2,
+     "A": 0.3
+    },
+    {
+     "x": 142.4,
+     "y": 100.42,
+     "hole_mm": 0.2,
+     "A": 0.125
+    },
+    {
+     "x": 143.05,
+     "y": 100.42,
+     "hole_mm": 0.2,
+     "A": 0.081
+    },
+    {
+     "x": 143.7,
+     "y": 100.42,
+     "hole_mm": 0.2,
+     "A": 0.054
+    },
+    {
+     "x": 137.6,
+     "y": 100.42,
+     "hole_mm": 0.2,
+     "A": 0.04
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J1:B9",
+      "A": 2.2405
+     },
+     {
+      "pad": "J1:B4",
+      "A": 0.2595
+     }
+    ],
+    "to": [
+     {
+      "pad": "U1:23",
+      "A": 2.5
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 13.296,
+    "moved_pct": -3.8
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail7_VBUS__USB_C_to_charger.png"
+  },
+  {
+   "name": "Cable return to sense resistor",
+   "max_drop_mV": 10.0,
+   "max_via_A": 1.0,
+   "net": "GND",
+   "current_A": 2.24,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J2:3",
+    "J2:4"
+   ],
+   "drop_mV": 3.503,
+   "loss_mW": 7.85,
+   "nodes": 38052,
+   "R_mOhm": 1.5638,
+   "loads": [
+    {
+     "pads": "R24:1",
+     "A": 2.24,
+     "drop_mV": 3.503
+    }
+   ],
+   "peak_A_mm2": 50.6,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 157.25,
+    "y": 99.75
+   },
+   "via_max_A": 0.645,
+   "via_at": {
+    "x": 156.236,
+    "y": 100.162
+   },
+   "vias_carrying": 35,
+   "vias": [
+    {
+     "x": 156.236,
+     "y": 100.162,
+     "hole_mm": 0.3,
+     "A": 0.645
+    },
+    {
+     "x": 157.083,
+     "y": 100.365,
+     "hole_mm": 0.3,
+     "A": 0.574
+    },
+    {
+     "x": 121.5,
+     "y": 105.3,
+     "hole_mm": 0.2,
+     "A": 0.543
+    },
+    {
+     "x": 121.5,
+     "y": 106.5,
+     "hole_mm": 0.2,
+     "A": 0.505
+    },
+    {
+     "x": 121.5,
+     "y": 105.9,
+     "hole_mm": 0.2,
+     "A": 0.5
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J2:3",
+      "A": 1.1824
+     },
+     {
+      "pad": "J2:4",
+      "A": 1.0576
+     }
+    ],
+    "to": [
+     {
+      "pad": "R24:1",
+      "A": 2.24
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 3.466,
+    "moved_pct": -1.1
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail8_Cable_return_to_sense_resistor.png"
+  }
+ ],
+ "senses": [
+  {
+   "name": "Pack current: R24",
+   "max_error_pct": 1.0,
+   "resistor": "R24",
+   "mOhm": 3.0,
+   "current_A": 2.24,
+   "ideal_mV": 6.72,
+   "sides": [
+    {
+     "net": "GND",
+     "tap": "R22:1",
+     "error_mV": 0.0055,
+     "path_mOhm": 1.5638,
+     "rail": {
+      "name": "J2:3,4 to R24:1",
+      "net": "GND",
+      "current_A": 2.24,
+      "temp_C": 25.0,
+      "plating_um": 20.0,
+      "mesh_mm": 0.25,
+      "sources": [
+       "J2:3",
+       "J2:4"
+      ],
+      "drop_mV": 3.503,
+      "loss_mW": 7.85,
+      "nodes": 38052,
+      "R_mOhm": 1.5638,
+      "loads": [
+       {
+        "pads": "R24:1",
+        "A": 2.24,
+        "drop_mV": 3.503
+       }
+      ],
+      "peak_A_mm2": 50.6,
+      "peak_at": {
+       "layer": "F.Cu",
+       "x": 157.25,
+       "y": 99.75
+      },
+      "via_max_A": 0.645,
+      "via_at": {
+       "x": 156.236,
+       "y": 100.162
+      },
+      "vias_carrying": 35,
+      "vias": [
+       {
+        "x": 156.236,
+        "y": 100.162,
+        "hole_mm": 0.3,
+        "A": 0.645
+       },
+       {
+        "x": 157.083,
+        "y": 100.365,
+        "hole_mm": 0.3,
+        "A": 0.574
+       },
+       {
+        "x": 121.5,
+        "y": 105.3,
+        "hole_mm": 0.2,
+        "A": 0.543
+       },
+       {
+        "x": 121.5,
+        "y": 106.5,
+        "hole_mm": 0.2,
+        "A": 0.505
+       },
+       {
+        "x": 121.5,
+        "y": 105.9,
+        "hole_mm": 0.2,
+        "A": 0.5
+       }
+      ],
+      "shares": {
+       "from": [
+        {
+         "pad": "J2:3",
+         "A": 1.1824
+        },
+        {
+         "pad": "J2:4",
+         "A": 1.0576
+        }
+       ],
+       "to": [
+        {
+         "pad": "R24:1",
+         "A": 2.24
+        }
+       ]
+      },
+      "mesh_check": {
+       "mesh_mm": 0.5,
+       "drop_mV": 3.466,
+       "moved_pct": -1.1
+      },
+      "notes": [],
+      "over": [],
+      "status": "ok",
+      "plot": "sense1a_Pack_current__R24.png"
+     },
+     "plot": "sense1a_Pack_current__R24.png"
+    },
+    {
+     "net": "CELL_NEG",
+     "tap": "R23:1",
+     "error_mV": 0.0,
+     "path_mOhm": 0.4217,
+     "rail": {
+      "name": "R24:2 to W3:1",
+      "net": "CELL_NEG",
+      "current_A": 2.24,
+      "temp_C": 25.0,
+      "plating_um": 20.0,
+      "mesh_mm": 0.25,
+      "sources": [
+       "R24:2"
+      ],
+      "drop_mV": 0.945,
+      "loss_mW": 2.12,
+      "nodes": 2185,
+      "R_mOhm": 0.4217,
+      "loads": [
+       {
+        "pads": "W3:1",
+        "A": 2.24,
+        "drop_mV": 0.945
+       }
+      ],
+      "peak_A_mm2": 44.1,
+      "peak_at": {
+       "layer": "B.Cu",
+       "x": 117.25,
+       "y": 105.25
+      },
+      "via_max_A": 0.372,
+      "via_at": {
+       "x": 116.3,
+       "y": 105.1
+      },
+      "vias_carrying": 2,
+      "vias": [
+       {
+        "x": 116.3,
+        "y": 105.1,
+        "hole_mm": 0.2,
+        "A": 0.372
+       },
+       {
+        "x": 116.3,
+        "y": 104.5,
+        "hole_mm": 0.2,
+        "A": 0.257
+       },
+       {
+        "x": 114.0,
+        "y": 105.6,
+        "hole_mm": 1.15,
+        "A": 0.002
+       },
+       {
+        "x": 123.9,
+        "y": 103.52,
+        "hole_mm": 0.2,
+        "A": 0.0
+       },
+       {
+        "x": 125.1,
+        "y": 104.12,
+        "hole_mm": 0.2,
+        "A": 0.0
+       }
+      ],
+      "shares": {
+       "from": [
+        {
+         "pad": "R24:2",
+         "A": 2.24
+        }
+       ],
+       "to": [
+        {
+         "pad": "W3:1",
+         "A": 2.24
+        }
+       ]
+      },
+      "mesh_check": {
+       "mesh_mm": 0.5,
+       "drop_mV": 0.958,
+       "moved_pct": 1.4
+      },
+      "notes": [],
+      "over": [],
+      "status": "ok",
+      "plot": "sense1b_Pack_current__R24.png"
+     },
+     "plot": "sense1b_Pack_current__R24.png"
+    }
+   ],
+   "error_mV": 0.0055,
+   "error_pct": 0.08,
+   "reads_as_mOhm": 3.0024,
+   "notes": [
+    "the tap at R23:1 leaves from the pad of R24 itself, so no copper is counted on that side. Where on the pad it leaves is not modelled"
+   ],
+   "over": [],
+   "status": "ok"
+  }
+ ],
+ "rails_since": {
+  "record": "2026-12-22T12:20:46Z",
+  "board_changed": true,
+  "rails": [
+   {
+    "name": "CELL +: wire to fuse",
+    "change": "same",
+    "was_drop_mV": 0.723,
+    "was_status": "ok"
+   },
+   {
+    "name": "Fuse to charge FET",
+    "change": "same",
+    "was_drop_mV": 0.784,
+    "was_status": "ok"
+   },
+   {
+    "name": "Charge FET to discharge FET",
+    "change": "same",
+    "was_drop_mV": 3.393,
+    "was_status": "ok"
+   },
+   {
+    "name": "Discharge FET to charger BAT pins",
+    "change": "same",
+    "was_drop_mV": 5.851,
+    "was_status": "ok"
+   },
+   {
+    "name": "SYS: charger to output eFuse",
+    "change": "same",
+    "was_drop_mV": 23.732,
+    "was_status": "ok"
+   },
+   {
+    "name": "VOUT: eFuse to cable",
+    "change": "same",
+    "was_drop_mV": 2.851,
+    "was_status": "ok"
+   },
+   {
+    "name": "VBUS: USB-C to charger",
+    "change": "same",
+    "was_drop_mV": 13.82,
+    "was_status": "ok"
+   },
+   {
+    "name": "Cable return to sense resistor",
+    "change": "same",
+    "was_drop_mV": 3.503,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
+}

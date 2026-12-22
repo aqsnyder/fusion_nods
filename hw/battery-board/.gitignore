@@ -1,0 +1,6 @@
+# The one-file reports repeat report.md
+battery-board.physics/*/report.html
+battery-board.spice/*/report.html
+# These decks hold the text of TI's models, which is not ours to pass on (spice-models/models.toml)
+battery-board.spice/output-limiter/inputs/*.cir
+battery-board.spice/cell-fets/inputs/*.cir

@@ -1,0 +1,27 @@
+* Charge temperature window: 3 parts from battery-board.kicad_sch
+
+.param rth=15740
+
+* parts
+RR5 n_Charger_and_output_REGN n_Charger_and_output_CHG_TS 5230
+RR6 n_Charger_and_output_CHG_TS 0 30100
+XTH2 n_Charger_and_output_CHG_TS 0 NTC
+
+* sources
+V_n_Charger_and_output_REGN n_Charger_and_output_REGN 0 DC 1
+
+* models
+.subckt NTC a b
+R1 a b {rth}
+.ends
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+op
+wrdata cell-at-13-c.op v(n_Charger_and_output_CHG_TS)
+quit
+.endc
+.end
