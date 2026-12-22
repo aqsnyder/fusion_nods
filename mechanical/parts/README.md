@@ -2,7 +2,7 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.6 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.7 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
 **Revision 0.1, 2026-12-22. Nothing has been ordered.** Before the metal parts are ordered, print a set, try it on the helmet, and
 measure the mount shoe and the bought lenses: Q-28, Q-32 and Q-34 in [open questions](../../docs/open-questions.md) can still move

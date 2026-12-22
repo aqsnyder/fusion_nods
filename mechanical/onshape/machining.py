@@ -25,7 +25,7 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
-REV, DATE, MODEL = "0.1", "2026-12-22", "v0.6"
+REV, DATE, MODEL = "0.1", "2026-12-22", "v0.7"
 MATERIAL = "Aluminium 6061-T6"
 FINISH = "Fine bead blast, black anodise type II (MIL-A-8625, class 2)"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -200,6 +200,7 @@ def fn_106(p):
     p.size("Plate", "1.00 \u00b10.05", (side, P(16.7, 40.4, -9), (15, 9)))
     p.size("Ends of the four posts above A", "5.12 \u00b10.03", (side, P(15.2, 45, 10.6), (-13, 6)))
     p.size("Posts' ends in one plane, parallel to A", "0.03")
+    p.size("Three ribs for thermal pads FN-115, below the posts' ends", "0.80 \u00b10.05", (front, P(12.6, 44.2, -8), (24, 6)))
     p.hole("a", 1.7, "y", "\u23001.7 through", "M1.6 screws FN-321", front)
     return p.done(232, 14, notes=["Mask the whole screen side when anodising, and clean it: the screen's heat goes through the bond."])
 
