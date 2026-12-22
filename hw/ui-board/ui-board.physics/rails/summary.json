@@ -1,0 +1,348 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:20:28Z",
+ "board": {
+  "file": "ui-board.kicad_pcb",
+  "sha256": "c7d6c588bbd224cc2fa29cdb1c33a5677e84b8a0ce55092bd43d20c126317ed4",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "cd17182ee4fbfa0eee96322b445fccd97c488e65",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "ui-board.physics.toml",
+  "sha256": "9b6f2da4be491c9a6fe285ac6048b72349817302a03cfa0ae4450370f8d4b838"
+ },
+ "command": "kicad-physics all hw/ui-board/ui-board.kicad_pcb",
+ "check": "rails",
+ "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
+ "status": "ok",
+ "rails": [
+  {
+   "name": "VBAT_IN: J1 to the fuse",
+   "max_drop_mV": 20.0,
+   "net": "VBAT_IN",
+   "current_A": 1.08,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J1:17",
+    "J1:18",
+    "J1:3",
+    "J1:4"
+   ],
+   "drop_mV": 2.655,
+   "loss_mW": 2.87,
+   "nodes": 284,
+   "R_mOhm": 2.4586,
+   "loads": [
+    {
+     "pads": "F1:1",
+     "A": 1.08,
+     "drop_mV": 2.655
+    }
+   ],
+   "peak_A_mm2": 43.4,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 134.75,
+    "y": 107.25
+   },
+   "via_max_A": 0.605,
+   "via_at": {
+    "x": 135.3,
+    "y": 107.0
+   },
+   "vias_carrying": 2,
+   "vias": [
+    {
+     "x": 135.3,
+     "y": 107.0,
+     "hole_mm": 0.3,
+     "A": 0.605
+    },
+    {
+     "x": 135.3,
+     "y": 106.3,
+     "hole_mm": 0.3,
+     "A": 0.475
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J1:3",
+      "A": 0.2794
+     },
+     {
+      "pad": "J1:4",
+      "A": 0.2819
+     },
+     {
+      "pad": "J1:17",
+      "A": 0.259
+     },
+     {
+      "pad": "J1:18",
+      "A": 0.2597
+     }
+    ],
+    "to": [
+     {
+      "pad": "F1:1",
+      "A": 1.08
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 2.727,
+    "moved_pct": 2.7
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail1_VBAT_IN__J1_to_the_fuse.png"
+  },
+  {
+   "name": "+BATT: fuse to both drivers",
+   "max_drop_mV": 20.0,
+   "net": "+BATT",
+   "current_A": 1.08,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "F1:2"
+   ],
+   "drop_mV": 3.31,
+   "loss_mW": 3.37,
+   "nodes": 7392,
+   "loads": [
+    {
+     "pads": "U1:4",
+     "A": 0.7,
+     "drop_mV": 3.31
+    },
+    {
+     "pads": "U2:4",
+     "A": 0.38,
+     "drop_mV": 2.774
+    }
+   ],
+   "peak_A_mm2": 25.7,
+   "peak_at": {
+    "layer": "F.Cu",
+    "x": 133.25,
+    "y": 107.25
+   },
+   "via_max_A": 0.357,
+   "via_at": {
+    "x": 133.7,
+    "y": 108.6
+   },
+   "vias_carrying": 15,
+   "vias": [
+    {
+     "x": 133.7,
+     "y": 108.6,
+     "hole_mm": 0.2,
+     "A": 0.357
+    },
+    {
+     "x": 144.55,
+     "y": 91.1,
+     "hole_mm": 0.2,
+     "A": 0.307
+    },
+    {
+     "x": 144.55,
+     "y": 90.45,
+     "hole_mm": 0.2,
+     "A": 0.193
+    },
+    {
+     "x": 131.817,
+     "y": 108.745,
+     "hole_mm": 0.2,
+     "A": 0.178
+    },
+    {
+     "x": 135.95,
+     "y": 91.1,
+     "hole_mm": 0.2,
+     "A": 0.168
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "F1:2",
+      "A": 1.08
+     }
+    ],
+    "to": [
+     {
+      "pad": "U1:4",
+      "A": 0.7
+     },
+     {
+      "pad": "U2:4",
+      "A": 0.38
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 3.304,
+    "moved_pct": -0.2
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail2_BATT__fuse_to_both_drivers.png"
+  },
+  {
+   "name": "Spot LED anode: L2 to J2",
+   "max_drop_mV": 30.0,
+   "net": "/Illuminator drivers/SPOT_LED_A",
+   "current_A": 0.94,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "L2:2"
+   ],
+   "drop_mV": 14.201,
+   "loss_mW": 13.35,
+   "nodes": 373,
+   "R_mOhm": 15.108,
+   "loads": [
+    {
+     "pads": "J2:6",
+     "A": 0.94,
+     "drop_mV": 14.201
+    }
+   ],
+   "peak_A_mm2": 54.7,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 140.25,
+    "y": 92.75
+   },
+   "via_max_A": 0.489,
+   "via_at": {
+    "x": 144.1,
+    "y": 102.0
+   },
+   "vias_carrying": 4,
+   "vias": [
+    {
+     "x": 144.1,
+     "y": 102.0,
+     "hole_mm": 0.3,
+     "A": 0.489
+    },
+    {
+     "x": 139.95,
+     "y": 93.6,
+     "hole_mm": 0.3,
+     "A": 0.47
+    },
+    {
+     "x": 139.95,
+     "y": 92.9,
+     "hole_mm": 0.3,
+     "A": 0.47
+    },
+    {
+     "x": 144.8,
+     "y": 102.0,
+     "hole_mm": 0.3,
+     "A": 0.451
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "L2:2",
+      "A": 0.94
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:6",
+      "A": 0.94
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 13.853,
+    "moved_pct": -2.5
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail3_Spot_LED_anode__L2_to_J2.png"
+  },
+  {
+   "name": "Flood LED anode: L1 to J2",
+   "max_drop_mV": 30.0,
+   "net": "/Illuminator drivers/FLOOD_LED_A",
+   "current_A": 0.94,
+   "temp_C": 25.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "L1:2"
+   ],
+   "drop_mV": 11.958,
+   "loss_mW": 11.24,
+   "nodes": 290,
+   "R_mOhm": 12.7217,
+   "loads": [
+    {
+     "pads": "J2:1",
+     "A": 0.94,
+     "drop_mV": 11.958
+    }
+   ],
+   "peak_A_mm2": 54.5,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 148.75,
+    "y": 90.25
+   },
+   "shares": {
+    "from": [
+     {
+      "pad": "L1:2",
+      "A": 0.94
+     }
+    ],
+    "to": [
+     {
+      "pad": "J2:1",
+      "A": 0.94
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 12.178,
+    "moved_pct": 1.8
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail4_Flood_LED_anode__L1_to_J2.png"
+  }
+ ]
+}

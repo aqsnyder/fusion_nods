@@ -1,0 +1,178 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T12:20:19Z",
+ "schematic": {
+  "file": "ui-board.kicad_sch",
+  "sha256": "65626d2720dc192b5f06e285c529bbfbfdcaba9eaa8e1510fce64a6c0d2ecb2a",
+  "files": [
+   "ui-board.kicad_sch",
+   "interface.kicad_sch",
+   "illuminator.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "cd17182ee4fbfa0eee96322b445fccd97c488e65",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "ui-board.spice.toml",
+  "sha256": "c4c5caefd1693c7413cbd5616f10705cc39c016fbe51b13f09c6045e829af395"
+ },
+ "models_sha256": "d457318761c049f65daa9199014871aca51cd45e8e78cf0817aa62287d522b9a",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run hw/ui-board/ui-board.kicad_sch",
+ "circuit": "Flood driver: two LEDs",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C23",
+  "C24",
+  "C25",
+  "C26",
+  "J2",
+  "L1",
+  "R25",
+  "U1"
+ ],
+ "models": {
+  "J2": "0781715006",
+  "L1": "DFE252012F-4R7M=P2",
+  "U1": "TPS92200D1DDCR"
+ },
+ "placeholders": {
+  "J2": "the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess",
+  "U1": "TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses"
+ },
+ "left_out": {},
+ "boundary": [
+  "/Illuminator drivers/SPOT_LED_A",
+  "/Illuminator drivers/SPOT_LED_K",
+  "LED_TEMP"
+ ],
+ "nodes": {
+  "+BATT": "n_BATT",
+  "Net-(U1-BOOT)": "n_Net_U1_BOOT",
+  "/Illuminator drivers/FLOOD_SW": "n_Illuminator_drivers_FLOOD_SW",
+  "/Illuminator drivers/FLOOD_LED_A": "n_Illuminator_drivers_FLOOD_LED_A",
+  "/Illuminator drivers/FLOOD_LED_K": "n_Illuminator_drivers_FLOOD_LED_K",
+  "LED_TEMP": "n_LED_TEMP",
+  "/Illuminator drivers/SPOT_LED_K": "n_Illuminator_drivers_SPOT_LED_K",
+  "/Illuminator drivers/SPOT_LED_A": "n_Illuminator_drivers_SPOT_LED_A",
+  "/Illuminator drivers/FLOOD_DIM": "n_Illuminator_drivers_FLOOD_DIM"
+ },
+ "analyses": [
+  {
+   "name": "Start and stop, 7.4 V, typical LEDs",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.1",
+     "measure": "mean",
+     "from": 0.0012,
+     "to": 0.0015,
+     "min": 0.096,
+     "max": 0.102,
+     "value": 0.09900610173188652,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "U1.1",
+     "measure": "pp",
+     "from": 0.0012,
+     "to": 0.0015,
+     "max": 0.02,
+     "value": 0.001961588200000003,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "U1.1",
+     "measure": "max",
+     "max": 0.14,
+     "value": 0.0999037483,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "U1.1",
+     "measure": "max",
+     "from": 0.0016,
+     "to": 0.002,
+     "max": 0.005,
+     "value": 0.00164045055,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ]
+  },
+  {
+   "name": "Empty pack 6.0 V, highest LED voltage",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.1",
+     "measure": "mean",
+     "from": 0.0012,
+     "to": 0.0015,
+     "min": 0.096,
+     "max": 0.102,
+     "value": 0.09900212140515408,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "U1.1",
+     "measure": "max",
+     "max": 0.14,
+     "value": 0.0997226712,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ]
+  },
+  {
+   "name": "Full pack 8.4 V, typical LEDs",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "U1.1",
+     "measure": "mean",
+     "from": 0.0012,
+     "to": 0.0015,
+     "min": 0.096,
+     "max": 0.102,
+     "value": 0.09901990153965355,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    },
+    {
+     "probe": "U1.1",
+     "measure": "max",
+     "max": 0.14,
+     "value": 0.100249899,
+     "unit": "V",
+     "passed": true,
+     "since": null
+    }
+   ]
+  }
+ ],
+ "since": null
+}

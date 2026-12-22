@@ -1,0 +1,37 @@
+* TPS92200D1 buck LED driver, a stand-in written for board F from TI's data sheet SLVSER4B. Not TI's model.
+* From the data sheet: 99 mV reference, analog dimming 5 to 99 mV over 0.65 to 1.2 V on DIM, 0.5 ms soft start,
+* 1 MHz, 75 ns minimum on time, 150 and 90 mohm switches, 3.3 A high-side limit, start at 3.7 V.
+* Guesses: slope compensation (0.6 A/us), the integrator's speed (3e5 A/s for 1 V of error), and that the integrator
+* holds its value while DIM is low. Not modelled: the 36 ms shut-down, retry after a fault, over-temperature.
+.subckt TPS92200D1 fb dim gnd vin sw boot
+Rboot boot gnd 10meg
+Rfb fb gnd 10meg
+Rdim dim gnd 10meg
+* on or off, with 1 us of delay
+Ben e0 0 V = (v(dim,gnd) > 0.5 && v(vin,gnd) > 3.7) ? 1 : 0
+Ren e0 en 1k
+Cen en 0 1n
+* soft start: 0 to 1 in 0.5 ms of being on, then it stays
+Bss 0 ss I = (v(en) > 0.5 && v(ss) < 1) ? 2e-6 : 0
+Css ss 0 1n IC=0
+Rss ss 0 1e12
+Bref ref 0 V = v(ss) * min(0.099, max(0.005, 0.005 + (v(dim,gnd) - 0.65) * 0.094/0.55))
+* integrator: v(comp) is the peak current it asks for, 1 V for 1 A, 0 to 3.3 A
+Bea 0 comp I = v(en) > 0.5 ? ((v(comp) < 3.3 || v(ref) < v(fb,gnd)) && (v(comp) > 0 || v(ref) > v(fb,gnd)) ? 3e-4*(v(ref) - v(fb,gnd)) : 0) : 0
+Ccomp comp 0 1n IC=0
+Rcomp comp 0 1e12
+* clock, slope and latch
+Vclk clk 0 PULSE(0 1 0 5n 5n 70n 1u)
+Vslope slope 0 PULSE(0 0.6 0 990n 5n 5n 1u)
+Bq q0 0 V = v(clk) > 0.5 ? 1 : ((i(Vhs) + v(slope) > v(comp)) ? 0 : (v(q) > 0.5 ? 1 : 0))
+Rq q0 q 1k
+Cq q 0 3p IC=0
+* power stage
+Vhs vin h 0
+Bhs h sw I = v(h,sw) * (v(en) > 0.5 && v(q) > 0.5 ? 6.67 : 1e-7)
+Bls sw gnd I = v(sw,gnd) * (v(en) > 0.5 && v(q) < 0.5 ? 11.1 : 1e-7)
+.model BODY D(IS=1e-9 N=1 RS=0.05)
+Dls gnd sw BODY
+Dhs sw h BODY
+Csw sw gnd 100p
+.ends TPS92200D1
