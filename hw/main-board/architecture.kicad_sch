@@ -1,0 +1,766 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f407a9e5-58e2-5be2-a15d-415c9fd0e5e7")
+	(paper "A3")
+	(title_block
+		(title "Architecture")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
+		(comment 1 "Drawn by hw/tools/frontpages.py")
+		(comment 2 "from frontpages.json")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 20.32 227.33)
+		(end 60.96 240.03)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(uuid "f407a9e5-0fa8-5940-a2c1-3cef01cc7f1e")
+	)
+	(polyline
+		(pts
+			(xy 149.86 215.9) (xy 151.76 215.15) (xy 151.76 216.65) (xy 149.86 215.9)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 0 0 132 1)
+		)
+		(fill
+			(type color)
+			(color 0 0 132 1)
+		)
+		(uuid "f407a9e5-1121-55aa-b7fe-4ebc40b23ede")
+	)
+	(rectangle
+		(start 109.22 227.33)
+		(end 149.86 240.03)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(uuid "f407a9e5-28fa-51af-91cc-1b2e011e6291")
+	)
+	(rectangle
+		(start 20.32 245.11)
+		(end 215.9 264.16)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-374b-5026-8b1f-8790777fbb61")
+	)
+	(rectangle
+		(start 198.12 227.33)
+		(end 238.76 240.03)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(uuid "f407a9e5-3933-5ef9-8d96-7017e431f0ee")
+	)
+	(polyline
+		(pts
+			(xy 149.86 233.68) (xy 151.76 232.93) (xy 151.76 234.43) (xy 149.86 233.68)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type color)
+			(color 132 132 132 1)
+		)
+		(uuid "f407a9e5-8a95-5fff-84c5-aeb80a7c7194")
+	)
+	(rectangle
+		(start 198.12 209.55)
+		(end 238.76 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(uuid "f407a9e5-8bf5-5956-b5c6-d57d43e364a6")
+	)
+	(rectangle
+		(start 20.32 209.55)
+		(end 60.96 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(uuid "f407a9e5-b31c-5dff-9b84-90895ad4ca85")
+	)
+	(rectangle
+		(start 109.22 209.55)
+		(end 149.86 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(uuid "f407a9e5-c809-5fa3-a862-410a13fd2d69")
+	)
+	(polyline
+		(pts
+			(xy 109.22 215.9) (xy 107.32 216.65) (xy 107.32 215.15) (xy 109.22 215.9)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 194 0 0 1)
+		)
+		(fill
+			(type color)
+			(color 194 0 0 1)
+		)
+		(uuid "f407a9e5-d7d3-595f-9d5b-015e5c6fab1b")
+	)
+	(rectangle
+		(start 289.56 199.39)
+		(end 399.68 240.03)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-da55-5e4f-a060-53cbc910f885")
+	)
+	(polyline
+		(pts
+			(xy 198.12 215.9) (xy 196.22 216.65) (xy 196.22 215.15) (xy 198.12 215.9)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 0 0 132 1)
+		)
+		(fill
+			(type color)
+			(color 0 0 132 1)
+		)
+		(uuid "f407a9e5-ef1e-54c9-a72a-9e3f19a0e393")
+	)
+	(rectangle
+		(start 20.32 35.56)
+		(end 399.68 194.31)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-f50e-51aa-bd04-07b41c476fa9")
+	)
+	(polyline
+		(pts
+			(xy 198.12 233.68) (xy 196.22 234.43) (xy 196.22 232.93) (xy 198.12 233.68)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type color)
+			(color 132 132 132 1)
+		)
+		(uuid "f407a9e5-fad3-5876-bdc0-3e4a4e8ebe47")
+	)
+	(text "Not drawn yet. Describe it in architecture/main-board_architecture.py beside the project (hw/tools/archdiagram.py draws it) and name that file in frontpages.json:\n\"architecture\": \"architecture/main-board_architecture.py\". The drawing then takes this page at 1:1: its legend and region titles stand for the two blocks below, and the overview moves to the Revision History page."
+		(exclude_from_sim no)
+		(at 210 114.935 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify top)
+		)
+		(uuid "f407a9e5-136a-51e0-bb07-036a9171b9e9")
+	)
+	(text "Cameras and thermal core"
+		(exclude_from_sim no)
+		(at 198.12 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-1cde-579f-9e1b-7d8bc02eaada")
+	)
+	(text "ADC inputs, references and sense lines (Analog)"
+		(exclude_from_sim no)
+		(at 304.06 229.938 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-217d-5970-ab00-de5e7d6a0e23")
+	)
+	(text "clocks, crystals and oscillators (Clock)"
+		(exclude_from_sim no)
+		(at 304.06 227.074 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-21fc-5fcd-801f-dc9ede5cc716")
+	)
+	(text "serial ports (UART)"
+		(exclude_from_sim no)
+		(at 304.06 221.346 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-2486-5087-8f4b-1d8ac832b160")
+	)
+	(text "50 ohm lines (RF_50R)"
+		(exclude_from_sim no)
+		(at 304.06 212.754 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-268f-5810-9d95-3a9b243734f9")
+	)
+	(text "The six main sheets. Inputs, switched rails, configuration, supply balls and test pads are pages of their own."
+		(exclude_from_sim no)
+		(at 20.32 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-2731-5147-9ae5-cfeefb5af355")
+	)
+	(text "OVERVIEW"
+		(exclude_from_sim no)
+		(at 22.32 246.71 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-2f6c-5981-9aef-7f5e790253a4")
+	)
+	(text "I2C, SPI and GPIO (Bus)"
+		(exclude_from_sim no)
+		(at 304.06 224.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-3026-5120-9fc6-d2a0c16a5f22")
+	)
+	(text "Page 4\nseven step-down modules and their\norder"
+		(exclude_from_sim no)
+		(at 40.64 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-3174-53fe-8bea-9a0c8486621c")
+	)
+	(text "Page 8\nFPGA 1.8 V banks"
+		(exclude_from_sim no)
+		(at 129.54 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-339b-5820-86c4-2e527feb0d2e")
+	)
+	(text "NET COLOURS"
+		(exclude_from_sim no)
+		(at 291.56 200.99 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-3ecb-51e2-8b0a-6655c82d3443")
+	)
+	(text "FPGA banks 2 to 4"
+		(exclude_from_sim no)
+		(at 109.22 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-4825-56ad-a707-e3944db4f8e6")
+	)
+	(text "Converters"
+		(exclude_from_sim no)
+		(at 20.32 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-54ff-51db-82a0-85189e602c06")
+	)
+	(text "Page 9\ncamera and core flat cables"
+		(exclude_from_sim no)
+		(at 218.44 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-5b1e-5ebd-9e50-398599f4460a")
+	)
+	(text "Microcontroller"
+		(exclude_from_sim no)
+		(at 20.32 226.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-7cc2-5ecf-99c4-8c8df164c866")
+	)
+	(text "DDR_* (DDR)"
+		(exclude_from_sim no)
+		(at 304.06 235.666 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-7cd2-5283-829f-a75c32386aeb")
+	)
+	(text "USB data (USB)"
+		(exclude_from_sim no)
+		(at 304.06 232.802 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-7d24-51ca-a0cd-4f5a931e0c07")
+	)
+	(text "Page 11\nLPDDR4"
+		(exclude_from_sim no)
+		(at 129.54 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-8722-52d5-bd06-c8427b4bc46c")
+	)
+	(text "Page 6\nMCU, motion sensor, cable to board\nF"
+		(exclude_from_sim no)
+		(at 40.64 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-90a4-5372-827b-c50434c89365")
+	)
+	(text "Page 10\nscreen cables, MIPI blocks"
+		(exclude_from_sim no)
+		(at 218.44 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-a1cf-505b-94ba-c14210145214")
+	)
+	(text "0.85 V to 5 V"
+		(exclude_from_sim no)
+		(at 85.09 215.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "f407a9e5-a244-54e9-adac-2b46bdd4e8ed")
+	)
+	(text "ARCHITECTURE DIAGRAM: NOT DRAWN YET"
+		(exclude_from_sim no)
+		(at 210 111.935 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify bottom)
+		)
+		(uuid "f407a9e5-a72f-595a-b6f7-fdd2014ce7c9")
+	)
+	(text "video, sync, I2C"
+		(exclude_from_sim no)
+		(at 173.99 215.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "f407a9e5-ace2-557b-8964-3494ae8f7658")
+	)
+	(text "picture data"
+		(exclude_from_sim no)
+		(at 173.99 232.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify bottom)
+		)
+		(uuid "f407a9e5-b066-5eb2-ba55-1f467ea405f0")
+	)
+	(text "LPDDR4"
+		(exclude_from_sim no)
+		(at 109.22 226.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-b74b-50d6-ac39-b8748ce28c1a")
+	)
+	(text "DSI_*, CSI_* (MIPI)"
+		(exclude_from_sim no)
+		(at 304.06 238.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-c1ff-56fa-86ae-3802ecdccf8b")
+	)
+	(text "MIPI and screens"
+		(exclude_from_sim no)
+		(at 198.12 226.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-dba5-5f46-98a6-b1f920cebefe")
+	)
+	(text "ground (GND)"
+		(exclude_from_sim no)
+		(at 304.06 215.618 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-dbe9-5f76-a545-8b37f332af64")
+	)
+	(text "SWD, JTAG and reset (Debug)"
+		(exclude_from_sim no)
+		(at 304.06 218.482 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-e1a5-5fb5-9d11-9b153f31ac53")
+	)
+	(text "supply rails (Power)"
+		(exclude_from_sim no)
+		(at 304.06 209.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f407a9e5-e2c2-582c-997c-c5e8c14d7eff")
+	)
+	(text "A wire takes the colour of its net class."
+		(exclude_from_sim no)
+		(at 291.56 204.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-e7eb-5244-b3a7-f8129c4705d1")
+	)
+	(text_box "[${#}] ${TITLE}"
+		(exclude_from_sim no)
+		(at 144.595 20.32 0)
+		(size 130.81 12.7)
+		(margins 5.9999 5.9999 5.9999 5.9999)
+		(stroke
+			(width -0.0001)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 6 6)
+				(thickness 1.2)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+		)
+		(uuid "f407a9e5-90ca-5f6e-9678-71e49fade1a5")
+	)
+	(text_box "Board A of the fusion goggle: it takes two cameras and the thermal core, fuses them in an Efinix Ti180 and drives two screens with two four-lane DSI ports each.\n- FPGA: U1, Ti180 in the 484-ball 0.8 mm package, with 8 Gbit of LPDDR4 (U2) and a 128 Mbit flash (U3).\n- Control: U4 (STM32G474) starts the supplies in order, loads the FPGA over JTAG, reads the buttons, the motion sensor and the battery gauge, and sets the light levels.\n- Supplies: battery or USB-C through U13, seven 3 A modules with their inductors inside, load switches for the screens and the thermal core.\n- Requirements and decisions: docs/processing.md, docs/power.md, docs/boards.md, hw/main-board/README.md."
+		(exclude_from_sim no)
+		(at 22.32 251.11 0)
+		(size 191.58 12.05)
+		(margins 1 1 1 1)
+		(stroke
+			(width -0.0001)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-a662-5ee2-a6d7-9c0cee824020")
+	)
+	(polyline
+		(pts
+			(xy 291.56 221.346) (xy 301.56 221.346)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 0 132 1)
+		)
+		(uuid "f407a9e5-1abd-526e-88a2-ab73f219868a")
+	)
+	(polyline
+		(pts
+			(xy 291.56 229.938) (xy 301.56 229.938)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 204 102 0 1)
+		)
+		(uuid "f407a9e5-1f61-52fa-9175-6cd86036c48d")
+	)
+	(polyline
+		(pts
+			(xy 291.56 224.21) (xy 301.56 224.21)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 0 132 1)
+		)
+		(uuid "f407a9e5-423d-52a7-a76d-0aa41463dd81")
+	)
+	(polyline
+		(pts
+			(xy 151.46 233.68) (xy 196.52 233.68)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(uuid "f407a9e5-5018-59a6-ac90-8fa7dd251b90")
+	)
+	(polyline
+		(pts
+			(xy 291.56 227.074) (xy 301.56 227.074)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(uuid "f407a9e5-5063-5f90-80be-83096e571e6c")
+	)
+	(polyline
+		(pts
+			(xy 291.56 212.754) (xy 301.56 212.754)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 194 1)
+		)
+		(uuid "f407a9e5-565a-5192-8fa7-84a196dcd17d")
+	)
+	(polyline
+		(pts
+			(xy 291.56 238.53) (xy 301.56 238.53)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 150 120 1)
+		)
+		(uuid "f407a9e5-6f9a-543a-bdab-b28bd86f78be")
+	)
+	(polyline
+		(pts
+			(xy 291.56 235.666) (xy 301.56 235.666)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 100 194 1)
+		)
+		(uuid "f407a9e5-7576-51cf-9048-6b673fe1f603")
+	)
+	(polyline
+		(pts
+			(xy 60.96 215.9) (xy 107.62 215.9)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 0 1)
+		)
+		(uuid "f407a9e5-7e0c-5a13-b3fc-decdcba8c29d")
+	)
+	(polyline
+		(pts
+			(xy 291.56 215.618) (xy 301.56 215.618)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 132 0 1)
+		)
+		(uuid "f407a9e5-9a3a-5e7c-b813-a5b6d9397325")
+	)
+	(polyline
+		(pts
+			(xy 291.56 218.482) (xy 301.56 218.482)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 132 132 0 1)
+		)
+		(uuid "f407a9e5-d1fc-5de4-ae44-2b106f521553")
+	)
+	(polyline
+		(pts
+			(xy 151.46 215.9) (xy 196.52 215.9)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 0 132 1)
+		)
+		(uuid "f407a9e5-d924-5a8d-b6ce-24d858d30c56")
+	)
+	(polyline
+		(pts
+			(xy 291.56 232.802) (xy 301.56 232.802)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 0 194 194 1)
+		)
+		(uuid "f407a9e5-f3bc-5490-9720-ab6e0d949d9c")
+	)
+	(polyline
+		(pts
+			(xy 291.56 209.89) (xy 301.56 209.89)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+			(color 194 0 0 1)
+		)
+		(uuid "f407a9e5-ff68-513f-88e9-972aae9be172")
+	)
+)

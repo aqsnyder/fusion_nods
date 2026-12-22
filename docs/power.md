@@ -73,7 +73,7 @@ cable. The cells lie across the helmet, one above the other, with board E below 
 | Rail | Loads | Notes |
 |---|---|---|
 | Battery, 5.3-8.4 V | Everything | From board E by cable, limited to 2.24 A. Board A passes it on to board F |
-| FPGA core and I/O rails, LPDDR4 rails | Ti180, memory | On board A. The core rail's hot loop is one of the two that matter most |
+| 0.95 V, 0.85 V, 1.8 V, 1.1 V, 3.3 V | Ti180, LPDDR4, flash, microcontroller | On board A, one TPSM82903 module each, 3 A at most, started in order by hardware (D-46, [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#supplies)). The core's current is not known yet (Q-57) |
 | 5.3 V, 0.6 A at most per eye | Board D | On board A (`VPOD`, D-53). Stays on for 0.5 s after `POD_EN` goes low |
 | 3.8 V, *0.3 A* per eye | Board B's regulators | On board A (`VCAM`). Stays on for 0.2 s after the camera's enable goes low |
 | 3.3 V clean, *0.5 A* at start | Thermal core | On board A in the goggle (`3V3_CORE`), on board C on the bench |

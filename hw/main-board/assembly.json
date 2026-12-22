@@ -1,0 +1,20 @@
+{
+  "notes": {
+    "U1": "Ball A1 at the front edge, wearer's right (black pad). BGA: reflow only, X-ray afterwards.",
+    "U2": "Turned half round: ball A1 at the rear, wearer's right (black pad). BGA: reflow only, X-ray afterwards.",
+    "U3": "1.8 V flash. A 3.3 V part of the same shape will not work.",
+    "U6, U7, U8, U9, U10, U11, U12": "Pin 1 at the black pad. U7 to U10 stand the other way round from U6, U11 and U12.",
+    "J4, J5": "Stencil 0.12 mm, as I-PEX asks. Mouth to the rear.",
+    "J6, J7, J8": "Mouth to the rear. No heat on the lever.",
+    "J2": "Four shell legs go through the board: solder them by hand if they are not filled after reflow."
+  },
+  "remarks": [
+    "Bottom side first (connectors, flash, small parts), then the top side with the two BGAs, so that the BGAs see the last reflow.",
+    "The vias in the pads are filled and plated over. Refuse boards with open ones: they would drain the solder from the balls.",
+    "The microcontroller, the flash and the FPGA are blank. See the bring-up order in the README before any power is applied."
+  ],
+  "no_part": {
+    "FID": "fiducial"
+  },
+  "page": "A2"
+}

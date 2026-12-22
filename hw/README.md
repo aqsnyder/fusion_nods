@@ -8,7 +8,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 
 | Board | Folder | Qty per unit | State |
 |---|---|---|---|
-| A. Main (Ti180, LPDDR4, MCU, IMU, regulators) | `hw/main-board/` | 1 | Not started |
+| A. Main (Ti180, LPDDR4, MCU, IMU, regulators) | `hw/main-board/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](main-board/README.md) |
 | B. Low-light sensor (IMX585) | `hw/sensor-board/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](sensor-board/README.md). Purchased module first |
 | C. Thermal adapter for the bench (Boson 80-pin) | `hw/thermal-adapter/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-adapter/README.md) |
 | C. Thermal flex for the goggle | `hw/thermal-flex/` | 1 | Revision 0.1 drawn and laid out, in review. [Notes](thermal-flex/README.md) |

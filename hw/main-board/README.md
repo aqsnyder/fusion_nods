@@ -1,0 +1,149 @@
+# Main board (board A)
+
+The goggle's computer: takes two cameras and the thermal core, drives the two screens, and makes every supply in the head
+unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
+
+**Revision 0.1 is a draft, drawn and routed. Nothing has been ordered.**
+
+| | |
+|---|---|
+| Size | 92.4 x 24.0 mm with chamfered ends, 1.6 mm, 12 layers, from `mechanical/ecad/main-board_*` (Onshape v0.4). Parts up to 2.4 mm on top, 2.0 mm below, 1.0 mm in the strip where the screen cables cross |
+| Layers | S1 G2 S3 G4 S5 **P6 P7** S8 G9 S10 G11 S12: six for signals, each beside a ground plane, two for supplies |
+| Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
+| Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
+| Checks (2026-12-22) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
+| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
+| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 232 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1803 vias are listed as filled and capped. Not committed |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
+
+Everything here is generated: see [`gen/README.md`](gen/README.md).
+
+![Both sides of the board, drawn by KiCad. The top side is above. Green blocks are stand-in bodies](../../docs/assets/img/main-board.png)
+
+## Circuit
+
+| Block | Parts | Notes |
+|---|---|---|
+| FPGA | U1 Efinix TI180J484C4 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes |
+| Memory | U2 ISSI IS43LQ32256B, LPDDR4 x32, 8 Gbit | Both channels share the address bus, as the FPGA's controller wants. The clock passes channel A's balls, then B's |
+| Configuration | U3 W25Q128JW, 1.8 V quad flash | The microcontroller can also load the FPGA and program the flash through the FPGA's JTAG |
+| Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA |
+| Motion | U5 LSM6DSV16X | SPI to U4 |
+| Clock | X1 25 MHz, U22 LMK1C1102 | One copy to the PLLs at the FPGA's front edge, one to those at the rear |
+| USB-C | J2, U20 TS3USB30E | One socket. U20 connects it to the microcontroller, or to the thermal core's own USB when `USB_SEL` is high. Sink, 5 V only |
+
+### Supplies
+
+```text
+battery (J1) --+-- TPS2121 (U13) --- VIN_SYS --+-- U6  +3V3   always on: microcontroller, sensor
+USB-C (J2) ----+                               +-- U7  +0V95  FPGA core            }  1. PWR_EN
+                                               +-- U8  +0V85  LPDDR4 and MIPI PHYs }
+                                               +-- U9  +1V8   I/O, flash, LPDDR4      2. with +3V3_FPGA (U14), once 1 is good
+                                               +-- U10 +1V1   LPDDR4                  3. once 2 is good
+                                               +-- U11 +5V3   screens, by U15 and U16 4. once 3 is good (SYS_PG); also
+                                               +-- U12 +3V8   cameras                    lets the FPGA configure
+```
+
+All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 mm with the inductor inside. Each step waits for the one
+before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
+
+Three set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
+to 0.98 V), +0V85 is 0.853 V (0.82 to 0.88 V) and +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V).
+
+`3V3_CORE` for the thermal core comes from +3V3 through U17 and a bead. U17 turns on only when the microcontroller asks **and** the
+FPGA has finished configuring, so that nothing drives the core's 1.8 V pins while it is off (THM-4).
+
+## Connectors
+
+| Ref | To | Part | Pin list |
+|---|---|---|---|
+| J1 | Battery pack (board E) | Molex 78171-0006 | 1, 2 battery; 3, 4 ground; 5 `SCL`, 6 `SDA`, pulled up here |
+| J2 | USB-C | GCT USB4105-GF-A | |
+| J3 | Board F | Hirose FH12-20S-0.5SH | Pin n here is pin 21 - n in board F's list |
+| J4, J5 | Screens, left and right | I-PEX 20682-030E-02 | [A to D](../../docs/boards.md#a-to-d-one-cable-per-eye) |
+| J6, J7 | Cameras, left and right | Hirose FH26W-39S-0.3SHW(60) | [B to A](../../docs/boards.md#b-to-a-one-flex-per-camera) |
+| J8 | Thermal core | Hirose FH26W-39S-0.3SHW(60) | [Thermal core to A](../../docs/boards.md#thermal-core-to-a) |
+
+`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D: keep `VPOD` on for 0.5 s after it goes low. Keep
+the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on.
+
+### Microcontroller pins
+
+| Function | Pins |
+|---|---|
+| Buttons 1, 2, 3 | PC13, PC14, PC15 |
+| Flood level, spot level, arm; LED temperature | PB0, PB1, PB2; PA0 |
+| `PWR_EN`, `SYS_PG`, multiplexer status | PC4, PF1, PF0 |
+| Battery and USB voltage | PA1 (100k over 40k2), PA3 (100k over 100k) |
+| Screen supplies left, right; thermal core; USB select | PC10, PC11; PB6; PB9 |
+| FPGA: `CRESET_N` (open drain), `CDONE`, SPI, interrupt, UART | PA8, PA2, PA4-PA7, PB10, PA9 and PA10 |
+| FPGA JTAG: TMS, TCK, TDO, TDI | PA15, PB3, PB4, PB5 |
+| Motion sensor: SPI, interrupt | PB12-PB15, PB11 |
+| Battery gauge `SCL`, `SDA` | PC6, PB7 |
+| USB; debug | PA11, PA12; PA13, PA14, PG10, PB8 on test pads |
+
+## Before it is ordered
+
+- **The converters can't be bought today.** DigiKey had no TPSM82903SISR on 2026-12-22: 842 expected on 6 May 2027, 26 weeks lead time.
+  TI lists [TPSM82902](https://www.ti.com/product/TPSM82902) (2 A) and [TPSM82901](https://www.ti.com/product/TPSM82901) (1 A) as
+  pin-for-pin the same. The board needs 3 A parts only at U7 (core, *2.5 A*); at the others the 2 A part would do
+  if it is in stock. Aaron decides before anything changes.
+- **Check the pod cable's wires**: +5.3 V has two contacts of 0.3 A, which needs AWG 38 or thicker (Q-59).
+- **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
+- **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
+- **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *85 °C* with the housing at 57 °C; without them U7 would reach *114 °C* (Q-60). Nothing under those
+  faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
+- **The memory bus is off Efinix's guide in its line widths**: *56 to 67 ohm* where Efinix asks for 40, *95 ohm* pairs where it asks for
+  80. Its lengths are inside the limits. Simulate it before an order (Q-58).
+
+## Bring-up order
+
+1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only. Program U4 on TP11 to TP14.
+2. Raise `PWR_EN`. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
+3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3.
+4. LPDDR4 with Efinix's memory test, first at half speed.
+5. A screen, then a camera, each with its supply measured before the cable goes in. The thermal core comes last, and not before
+   board C's bench tests have passed.
+
+## Possible sources
+
+Distributors that normally carry these makers. Stock and price were not checked, and nothing was ordered.
+
+| Refs | Part | Maker | Look at |
+|---|---|---|---|
+| U1 | TI180J484C4 | Efinix | DigiKey |
+| U2 | IS43LQ32256B-053BLI | ISSI | DigiKey, Mouser |
+| U3 | W25Q128JWPIQ | Winbond | DigiKey, Mouser, LCSC |
+| U4, U5, U21 | STM32G474CEU6, LSM6DSV16XTR, USBLC6-2SC6 | STMicroelectronics | st.com, DigiKey, Mouser |
+| U6-U12 | TPSM82903SISR | Texas Instruments | ti.com, DigiKey, Mouser |
+| U13-U20, U22 | TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, SN74LV1T08DCKR, TS3USB30ERSWR, LMK1C1102PWR | Texas Instruments | ti.com, DigiKey, Mouser |
+| J1 | 78171-0006 | Molex | DigiKey, Mouser |
+| J2 | USB4105-GF-A | GCT | DigiKey, Mouser |
+| J3, J6-J8 | FH12-20S-0.5SH(55), FH26W-39S-0.3SHW(60) | Hirose | DigiKey, Mouser |
+| J4, J5 | 20682-030E-02 | I-PEX | DigiKey, Mouser |
+| X1 | ECS-2520MV-250-BN-TR | ECS | DigiKey, Mouser |
+| Passives | ERJ-2RKF, GRM and BLM series | Panasonic, Murata | DigiKey, Mouser, LCSC |
+
+Every symbol carries its `MPN` and `Manufacturer`.
+
+### Parts that did not come from the part importer
+
+`kicad-part-importer` needs a vendor's CAD zip, and the sites that have them can't be reached from where this board was drawn. These
+footprints were drawn by script instead, and are to be replaced by, or compared with, the vendor's when a zip is at hand.
+
+| Refs | Footprint from | Vendor zip |
+|---|---|---|
+| U6-U12, U13, U14-U16 and U18, U17, U22, U5 | TI's and ST's data sheets, or KiCad's own library | Exists: TPSM82903SISR, TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, LMK1C1102PWR, LSM6DSV16XTR |
+| U1 | KiCad's own 484-ball footprint (18 x 18 mm, 0.8 mm), pads changed for vias; ball names from Efinix's pin table | None found |
+| U2 | KiCad's 200-ball footprint (10 x 14.5 mm, 0.8 x 0.65 mm), pads changed for vias; ball names from the JEDEC 200-ball map. Both agree with ISSI's data sheet | None found |
+| J4, J5 | I-PEX's [drawing 20682, sheet 5](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_RECEPTACLE_20682.pdf), every pad | None found |
+| J1 | KiCad's 5-way Pico-EZmate, one pitch wider | None found |
+
+What each footprint was compared with is in [`CHECKED.md`](../lib/CHECKED.md). None is open. Pin 1, entry side and contact
+side of every cable connector were compared with the makers' drawings too, and every net lands on the right pin at the other board.
+
+U1, U2, U4, U20, X1, the converters, U13, J1, J4 and J5 have plain boxes of the right size as 3D models, because their makers' models may not
+be passed on or don't exist.
