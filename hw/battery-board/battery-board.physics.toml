@@ -1,5 +1,26 @@
-# Voltage drop and heat in the copper of the battery board, for kicad-physics (rails, thermal).
-# The switching loops are in battery-board.loops.toml. 2.24 A is the output limit of U3. U2 opens the pack at 4 A (OCD) and F1 is a 5 A fuse.
+# Physics checks of the battery board, for kicad-physics: the switching loops of U1, the voltage drop and heat in the
+# copper. 2.24 A is the output limit of U3. U2 opens the pack at 4 A (OCD) and F1 is a 5 A fuse.
+#
+# U1 (BQ25886, 1.5 MHz boost, 5 V USB to 8.4 V) is the only converter on the board. In a boost the hot loop is on
+# the output: SYS pins, output capacitor, ground, GND pins. The limit is a guess for a 100 nF 0402 beside the IC
+# with the ground plane 0.2 mm below. SW leaves between the SYS and GND pins, so the loop has to close through the
+# plane.
+
+freq = 10e6
+mesh = 0.5
+margin = 2.5
+
+[[loop]]
+name = "8.4 V boost: U1 SYS-GND, output cap C6 (100n 0402)"
+port = "U1:16-19"
+path = ["C6:2-1"]
+max_nH = 3
+
+[[loop]]
+name = "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 1206)"
+port = "U1:15-19"
+path = ["C7:2-1"]
+max_nH = 5
 
 [[rail]]
 name = "CELL +: wire to fuse"
@@ -24,6 +45,7 @@ max_drop_mV = 5
 
 [[rail]]
 name = "Discharge FET to charger BAT pins"
+mesh = 0.125
 from = ["Q2:1,2,3"]
 to = ["U1:13,14"]
 current_A = 2.24
@@ -40,6 +62,7 @@ max_via_A = 1
 
 [[rail]]
 name = "VOUT: eFuse to cable"
+mesh = 0.125
 from = ["U3:5"]
 to = ["J2:1,2"]
 current_A = 2.24
@@ -87,10 +110,9 @@ part_max_C = { "U1" = 100 }
 [[heat]]
 name = "USB input at 2.5 A, inside of the case at 35 C"
 watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
-ambient_C = 35
+ambient_C = 35                                     # no limit set: U1 regulates itself at 120 C
 h_W_m2K = 9
 junction_K_W = { "U1:25" = 3 }
-# no limit: U1's own regulation at 120 C is the limit
 
 [[heat]]
 name = "Head unit at 8 W from the cells, inside of the case at 35 C"

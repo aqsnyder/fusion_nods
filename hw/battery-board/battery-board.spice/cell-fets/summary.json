@@ -1,0 +1,143 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T12:20:42Z",
+ "schematic": {
+  "file": "battery-board.kicad_sch",
+  "sha256": "61e801677b6d4019b57b9b521381b73fb5768c5569b2ee19f540dbbf95003b7e",
+  "files": [
+   "battery-board.kicad_sch",
+   "charger.kicad_sch",
+   "cells.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "1d867c1d4f1bf3efd308c1cb3483072c494e709c",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "battery-board.spice.toml",
+  "sha256": "e7a62c9913670f237fbb694b0028c4f145f8b12c49e78fde0a24484b04404dee"
+ },
+ "models_sha256": "508355bba8f1b426a6c699cba48a21cde6216362d040c09404c538de74289c51",
+ "simulator": "ngspice 44.2",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run battery-board.kicad_sch",
+ "circuit": "Cell FETs",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C10",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C20",
+  "C22",
+  "C23",
+  "F1",
+  "Q1",
+  "Q2",
+  "R15",
+  "R16",
+  "R17",
+  "R18",
+  "R19",
+  "R20",
+  "R21",
+  "TP1",
+  "U2"
+ ],
+ "models": {
+  "F1": "0451005.MRL",
+  "Q1": "CSD17577Q3A",
+  "Q2": "CSD17577Q3A",
+  "TP1": "TestPoint",
+  "U2": "BQ28Z610DRZR-R1"
+ },
+ "placeholders": {
+  "F1": "fuse, cells and wires: 40 mohm and 400 nH",
+  "TP1": "a 10 mohm short circuit from tshort on",
+  "U2": "the gauge's gate drivers only, switched off at toff"
+ },
+ "left_out": {},
+ "boundary": [
+  "+PACK",
+  "/Cells and protection/GAUGE_TS",
+  "GAUGE_SCL",
+  "GAUGE_SDA",
+  "Net-(U2-SRN)",
+  "Net-(U2-SRP)"
+ ],
+ "nodes": {
+  "+PACK": "n_PACK",
+  "/Cells and protection/+FUSED": "n_Cells_and_protection_FUSED",
+  "Net-(C14-Pad2)": "n_Net_C14_Pad2",
+  "Net-(C16-Pad2)": "n_Net_C16_Pad2",
+  "Net-(U2-VC1)": "n_Net_U2_VC1",
+  "CELL_NEG": "n_CELL_NEG",
+  "Net-(U2-PBI)": "n_Net_U2_PBI",
+  "Net-(U2-VC2)": "n_Net_U2_VC2",
+  "+CELL": "n_CELL",
+  "/Cells and protection/FET_DRAIN": "n_Cells_and_protection_FET_DRAIN",
+  "Net-(Q1-G)": "n_Net_Q1_G",
+  "Net-(Q2-G)": "n_Net_Q2_G",
+  "/Cells and protection/GATE_CHG": "n_Cells_and_protection_GATE_CHG",
+  "/Cells and protection/GATE_DSG": "n_Cells_and_protection_GATE_DSG",
+  "/Cells and protection/GAUGE_PACK": "n_Cells_and_protection_GAUGE_PACK",
+  "CELL_MID": "n_CELL_MID"
+ },
+ "analyses": [
+  {
+   "name": "Short circuit",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+PACK",
+     "measure": "min",
+     "from": 0.0003,
+     "to": 0.00034,
+     "min": 8.2,
+     "value": 8.37886041,
+     "unit": "V",
+     "passed": true,
+     "since": "new"
+    },
+    {
+     "probe": "/Cells and protection/+FUSED",
+     "measure": "max",
+     "from": 0.00035,
+     "max": 24,
+     "value": 17.312844,
+     "unit": "V",
+     "passed": true,
+     "since": "new"
+    },
+    {
+     "probe": "+PACK",
+     "measure": "max",
+     "from": 0.00058,
+     "max": 0.1,
+     "value": 1.5324594e-11,
+     "unit": "V",
+     "passed": true,
+     "since": "new"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-22T12:18:59Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

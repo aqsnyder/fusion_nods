@@ -278,7 +278,7 @@ def charger_sheet(page):
               61, 64, 46, 'info')
     g.callout('LAYOUT: BOOST HOT LOOP\n'
               'The loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the '
-              'ground plane (battery-board.loops.toml).', 110, 64, 46, 'layout')
+              'ground plane (battery-board.physics.toml).', 110, 64, 46, 'layout')
     return g
 
 

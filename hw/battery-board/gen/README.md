@@ -29,7 +29,7 @@ python3 hw/battery-board/gen/layout.py finish /tmp/work
 python3 hw/tools/frontpages.py hw/battery-board            # the cover's board views
 ```
 
-Then ERC, DRC and `hw/fab.py` as for board C, and the simulations. They read `battery-board.loops.toml` and
+Then ERC, DRC and `hw/fab.py` as for board C, and the simulations. They read
 `battery-board.physics.toml`:
 
 ```bash

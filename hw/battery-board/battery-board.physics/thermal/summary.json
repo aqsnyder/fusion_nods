@@ -1,0 +1,388 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:41:47Z",
+ "board": {
+  "file": "battery-board.kicad_pcb",
+  "sha256": "1c5755d396be811aa4c4e9f60f75496cde7f1338732e93c05d10325dc8049b98",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "19f83550df6ad57292b6fa42f70ee22988f8d5a3",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "battery-board.physics.toml",
+  "sha256": "64e9bd8bdf25c41aa514902beb1765707c3914d9a4ccad59061fbd3476606856"
+ },
+ "command": "kicad-physics all battery-board.kicad_pcb",
+ "check": "thermal",
+ "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
+ "status": "ok",
+ "heat": [
+  {
+   "name": "Charging at 1.0 A from USB, inside of the case at 35 C",
+   "part_max_C": {
+    "U1": 100
+   },
+   "status": "ok",
+   "ambient_C": 35.0,
+   "h_top_W_m2K": 9.0,
+   "h_bottom_W_m2K": 9.0,
+   "mesh_mm": 0.5,
+   "nodes": 26008,
+   "heat_W": 0.576,
+   "parts_W": 0.576,
+   "hottest_C": 90.52,
+   "rise_K": 55.52,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 128.5,
+    "y": 97.5,
+    "near": "U1",
+    "pad": "U1:25"
+   },
+   "out_top_W": 0.28932,
+   "out_bottom_W": 0.28668,
+   "sources": [
+    {
+     "name": "U1:25",
+     "W": 0.5,
+     "pads": 1,
+     "C": 89.7,
+     "hottest_C": 90.52,
+     "junction_K_W": 3.0,
+     "junction_C": 91.2
+    },
+    {
+     "name": "L1",
+     "W": 0.06,
+     "pads": 2,
+     "C": 82.67,
+     "hottest_C": 83.93
+    },
+    {
+     "name": "F1",
+     "W": 0.013,
+     "pads": 2,
+     "C": 79.28,
+     "hottest_C": 80.3
+    },
+    {
+     "name": "R24",
+     "W": 0.003,
+     "pads": 2,
+     "C": 77.68,
+     "hottest_C": 77.97
+    }
+   ],
+   "parts": [
+    {
+     "ref": "U1",
+     "C": 89.75
+    },
+    {
+     "ref": "R3",
+     "C": 83.94
+    },
+    {
+     "ref": "L1",
+     "C": 83.92
+    },
+    {
+     "ref": "R4",
+     "C": 83.59
+    },
+    {
+     "ref": "C4",
+     "C": 83.59
+    },
+    {
+     "ref": "C5",
+     "C": 82.56
+    },
+    {
+     "ref": "R5",
+     "C": 81.64
+    },
+    {
+     "ref": "C10",
+     "C": 81.28
+    },
+    {
+     "ref": "Q2",
+     "C": 81.23
+    },
+    {
+     "ref": "Q1",
+     "C": 81.19
+    }
+   ],
+   "part_limits": [
+    {
+     "ref": "U1",
+     "C": 91.2,
+     "limit_C": 100.0,
+     "of": "junction"
+    }
+   ],
+   "mesh_check": {
+    "mesh_mm": 1.0,
+    "hottest_C": 89.2,
+    "moved_pct": -2.4
+   },
+   "notes": [],
+   "plot": "heat1_Charging_at_1_0_A_from_USB__inside_of_the_case_a.png"
+  },
+  {
+   "name": "USB input at 2.5 A, inside of the case at 35 C",
+   "status": "ok",
+   "ambient_C": 35.0,
+   "h_top_W_m2K": 9.0,
+   "h_bottom_W_m2K": 9.0,
+   "mesh_mm": 0.5,
+   "nodes": 26008,
+   "heat_W": 0.907,
+   "parts_W": 0.907,
+   "hottest_C": 121.61,
+   "rise_K": 86.61,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 128.5,
+    "y": 97.5,
+    "near": "U1",
+    "pad": "U1:25"
+   },
+   "out_top_W": 0.45557,
+   "out_bottom_W": 0.45143,
+   "sources": [
+    {
+     "name": "U1:25",
+     "W": 0.75,
+     "pads": 1,
+     "C": 120.38,
+     "hottest_C": 121.61,
+     "junction_K_W": 3.0,
+     "junction_C": 122.63
+    },
+    {
+     "name": "L1",
+     "W": 0.12,
+     "pads": 2,
+     "C": 111.18,
+     "hottest_C": 113.46
+    },
+    {
+     "name": "F1",
+     "W": 0.03,
+     "pads": 2,
+     "C": 105.2,
+     "hottest_C": 106.7
+    },
+    {
+     "name": "R24",
+     "W": 0.007,
+     "pads": 2,
+     "C": 102.47,
+     "hottest_C": 102.89
+    }
+   ],
+   "parts": [
+    {
+     "ref": "U1",
+     "C": 120.44
+    },
+    {
+     "ref": "L1",
+     "C": 113.46
+    },
+    {
+     "ref": "R3",
+     "C": 111.66
+    },
+    {
+     "ref": "C4",
+     "C": 111.6
+    },
+    {
+     "ref": "R4",
+     "C": 111.1
+    },
+    {
+     "ref": "C5",
+     "C": 109.58
+    },
+    {
+     "ref": "R5",
+     "C": 108.09
+    },
+    {
+     "ref": "C10",
+     "C": 107.8
+    },
+    {
+     "ref": "Q1",
+     "C": 107.58
+    },
+    {
+     "ref": "Q2",
+     "C": 107.58
+    }
+   ],
+   "mesh_check": {
+    "mesh_mm": 1.0,
+    "hottest_C": 119.6,
+    "moved_pct": -2.3
+   },
+   "notes": [],
+   "plot": "heat2_USB_input_at_2_5_A__inside_of_the_case_at_35_C.png"
+  },
+  {
+   "name": "Head unit at 8 W from the cells, inside of the case at 35 C",
+   "max_C": 60,
+   "status": "ok",
+   "ambient_C": 35.0,
+   "h_top_W_m2K": 9.0,
+   "h_bottom_W_m2K": 9.0,
+   "mesh_mm": 0.5,
+   "nodes": 26008,
+   "heat_W": 0.171,
+   "parts_W": 0.171,
+   "hottest_C": 49.61,
+   "rise_K": 14.61,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 151.0,
+    "y": 95.0,
+    "near": "U3",
+    "pad": "U3:2"
+   },
+   "out_top_W": 0.08547,
+   "out_bottom_W": 0.08553,
+   "sources": [
+    {
+     "name": "U1:25",
+     "W": 0.05,
+     "pads": 1,
+     "C": 47.79,
+     "hottest_C": 47.89
+    },
+    {
+     "name": "U3:9",
+     "W": 0.07,
+     "pads": 1,
+     "C": 49.3,
+     "hottest_C": 49.61
+    },
+    {
+     "name": "Q1:5",
+     "W": 0.01,
+     "pads": 1,
+     "C": 48.54,
+     "hottest_C": 48.55
+    },
+    {
+     "name": "Q2:5",
+     "W": 0.01,
+     "pads": 1,
+     "C": 48.46,
+     "hottest_C": 48.47
+    },
+    {
+     "name": "F1",
+     "W": 0.025,
+     "pads": 2,
+     "C": 47.84,
+     "hottest_C": 48.13
+    },
+    {
+     "name": "R24",
+     "W": 0.006,
+     "pads": 2,
+     "C": 46.58,
+     "hottest_C": 46.63
+    }
+   ],
+   "parts": [
+    {
+     "ref": "U3",
+     "C": 49.5
+    },
+    {
+     "ref": "C12",
+     "C": 48.68
+    },
+    {
+     "ref": "Q1",
+     "C": 48.55
+    },
+    {
+     "ref": "Q2",
+     "C": 48.46
+    },
+    {
+     "ref": "F1",
+     "C": 48.11
+    },
+    {
+     "ref": "U1",
+     "C": 47.79
+    },
+    {
+     "ref": "R15",
+     "C": 47.59
+    },
+    {
+     "ref": "C4",
+     "C": 47.5
+    },
+    {
+     "ref": "C15",
+     "C": 47.5
+    },
+    {
+     "ref": "C10",
+     "C": 47.48
+    }
+   ],
+   "mesh_check": {
+    "mesh_mm": 1.0,
+    "hottest_C": 49.98,
+    "moved_pct": 2.6
+   },
+   "notes": [],
+   "plot": "heat3_Head_unit_at_8_W_from_the_cells__inside_of_the_c.png"
+  }
+ ],
+ "heat_since": {
+  "record": "2026-12-22T12:24:16Z",
+  "board_changed": true,
+  "heat": [
+   {
+    "name": "Charging at 1.0 A from USB, inside of the case at 35 C",
+    "change": "same",
+    "was_hottest_C": 90.52,
+    "was_rise_K": 55.52,
+    "was_status": "ok"
+   },
+   {
+    "name": "USB input at 2.5 A, inside of the case at 35 C",
+    "change": "same",
+    "was_hottest_C": 121.61,
+    "was_rise_K": 86.61,
+    "was_status": "ok"
+   },
+   {
+    "name": "Head unit at 8 W from the cells, inside of the case at 35 C",
+    "change": "same",
+    "was_hottest_C": 49.61,
+    "was_rise_K": 14.61,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
+}

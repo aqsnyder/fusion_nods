@@ -12,8 +12,12 @@ in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 to
 | Size | 56.0 × 15.2 mm, 4 layers, 1.2 mm, 1 oz; two holes at x = ±25 mm, from `mechanical/ecad/battery-board_*` |
 | Layers | L1 charger, output and connectors, L2 solid ground, L3 supply planes and the gauge bus, L4 cell wires, fuse, protection |
 | Fab profile | `pcbway-standard`. Also passes `jlcpcb-multilayer` |
-| Parts | 63 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the three solder pads for the cell wires |
-| Checks (2026-12-22) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass; boost hot loop 1.1 nH |
+| Parts | 63 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the two leaded thermistors, TH1 and TH2 |
+| Checks (2026-12-22) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass |
+| Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
+| Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
+| Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |
+| Trial fab package (PCBWay, `fab-rules.toml`) | Every check passes, BOM included, with [kicad-fab-package PR 5](https://github.com/aqsnyder/kicad-fab-package/pull/5). v0.2.0 refuses the USB-C socket's slotted pads. Not committed |
 
 The sheets, the board and the library parts are generated: see [`gen/README.md`](gen/README.md) before changing
 anything by hand.
@@ -90,6 +94,27 @@ inside the closed case and no contact between U1 and the case.
 | Charging while the head unit runs, 2.5 A from USB | *U1 at 122 °C without its own protection. It lowers the current at 120 °C, so charging slows down* |
 | Head unit at 8 W from the cells | *50 °C at U3* |
 
+Settings are in `battery-board.physics.toml`, records in `battery-board.physics/`. After a layout change:
+`kicad-physics all battery-board.kicad_pcb`.
+
+## Circuit simulation
+
+Simulated from the schematic with kicad-spice on 2026-12-22, with TI's own models of U3 and the cell transistors.
+The head unit, the cell path and the short are simple stand-ins, so the figures are estimates.
+
+| Case | Result |
+|---|---|
+| Start into the head unit | *1.77 A peak* |
+| Overload | *Held at 2.22 A, and the output comes back by itself* |
+| Low battery | U3 opens and closes again within its limits |
+| Short circuit, opened by the gauge | *17.3 V peak across the transistors (rated 30 V); open about 30 µs after the command; 15.9 V gate to source (rated 20 V)* |
+| Charge temperature window, five temperatures | Each lands in the charger's right zone |
+
+TI publishes no model of the charger (U1) or the gauge (U2) that this can use, so the charger's control loop and the
+gauge's own timing are not simulated. TI's model files are not in this repository:
+[`spice-models/models.toml`](spice-models/models.toml) says where to get them. `kicad-spice status` checks the
+committed records without them.
+
 ## Fit in the battery case
 
 Checked component by component against model v0.5.1 on 2026-12-22 with `mechanical/onshape/fit.py`: nothing touches
@@ -100,4 +125,7 @@ that should not, and the closest part is the USB-C socket, 0.30 mm from the tray
 
 - Confirm D-35 to D-37.
 - R24 (Stackpole CSS1206FT3L00) was not in stock at DigiKey on 2026-12-22, with a 27-week lead time (Q-42).
-- No assembly drawing or fab package exists yet.
+- U3 and F1: compare the footprints with the vendors' own files. U2 was compared on 2026-12-22: its copper and paste
+  are TI's own examples (data sheet, drawing 4218895/B). Four open 0.2 mm vias sit under its paste, tented on both
+  sides. TI recommends filled, plugged or tented vias there. The 3D models of all three are plain boxes.
+- TH1 and TH2 are on leads: fitted by hand after assembly.

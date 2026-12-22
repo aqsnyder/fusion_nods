@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-22T12:20:37Z",
+ "schematic": {
+  "file": "battery-board.kicad_sch",
+  "sha256": "61e801677b6d4019b57b9b521381b73fb5768c5569b2ee19f540dbbf95003b7e",
+  "files": [
+   "battery-board.kicad_sch",
+   "charger.kicad_sch",
+   "cells.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "1d867c1d4f1bf3efd308c1cb3483072c494e709c",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "battery-board.spice.toml",
+  "sha256": "e7a62c9913670f237fbb694b0028c4f145f8b12c49e78fde0a24484b04404dee"
+ },
+ "models_sha256": "9c65d12f6d5348e0674c42c3bf6df11319fd8f2f547f333aa43aaff1f197a504",
+ "simulator": "ngspice 44.2",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run battery-board.kicad_sch",
+ "circuit": "Output limiter",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C11",
+  "C12",
+  "C13",
+  "J2",
+  "R8",
+  "R9",
+  "R10",
+  "U3"
+ ],
+ "models": {
+  "J2": "SM06B-GHS-TB",
+  "U3": "TPS259571DSGR"
+ },
+ "placeholders": {
+  "J2": "the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff"
+ },
+ "left_out": {},
+ "boundary": [
+  "+VOUT",
+  "/Charger and output/HEAD_SCL",
+  "/Charger and output/HEAD_SDA"
+ ],
+ "nodes": {
+  "+SYS": "n_SYS",
+  "Net-(U3-dVdt)": "n_Net_U3_dVdt",
+  "+VOUT": "n_VOUT",
+  "/Charger and output/HEAD_SCL": "n_Charger_and_output_HEAD_SCL",
+  "/Charger and output/OUT_EN": "n_Charger_and_output_OUT_EN",
+  "Net-(U3-ILM)": "n_Net_U3_ILM",
+  "unconnected-(U3-~{FLT}-Pad6)": "n_unconnected_U3_FLT_Pad6"
+ },
+ "analyses": [
+  {
+   "name": "Start and overload",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "J2.5",
+     "measure": "max",
+     "to": 0.019,
+     "max": 2.4,
+     "value": 1.7705514,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+VOUT",
+     "measure": "min",
+     "from": 0.015,
+     "to": 0.0195,
+     "min": 7.2,
+     "value": 7.37084372,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "J2.5",
+     "measure": "mean",
+     "from": 0.022,
+     "to": 0.0235,
+     "min": 1.9,
+     "max": 2.5,
+     "value": 2.218245748561873,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+VOUT",
+     "measure": "final",
+     "min": 7.2,
+     "value": 7.37084372,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "Undervoltage",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+VOUT",
+     "measure": "max",
+     "to": 0.015,
+     "max": 0.3,
+     "value": 1.05833927e-11,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+VOUT",
+     "measure": "min",
+     "from": 0.035,
+     "to": 0.04,
+     "min": 6.0,
+     "value": 6.1755845,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+VOUT",
+     "measure": "min",
+     "from": 0.05,
+     "to": 0.06,
+     "min": 5.5,
+     "value": 5.62775569,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+VOUT",
+     "measure": "max",
+     "from": 0.085,
+     "max": 0.3,
+     "value": 1.16532927e-07,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-22T12:18:55Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

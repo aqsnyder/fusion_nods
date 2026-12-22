@@ -1,0 +1,93 @@
+# Models for battery-board.spice.toml. TI's model files are not in the repository, because their terms do not say they
+# may be passed on. Fetch them once, into this folder (.gitignore keeps them out):
+#   https://www.ti.com/lit/zip/SLVMCC0  ->  ti/TPS259571_TRANS.LIB   (rev. A, 2017)
+#   https://www.ti.com/lit/zip/SLPM139  ->  ti/CSD17577Q3A.lib       (rev. B, 2014)
+# ngspice wants "=" in TI's .param lines:  sed -i -E 's/^(\s*\.param\s+\w+)\s+([^= ])/\1 = \2/I' ti/CSD17577Q3A.lib
+
+[models."TPS259571DSGR"]
+kind = "subckt"
+file = "ti/TPS259571_TRANS.LIB"
+name = "TPS259571_TRANS"
+pins = [1, 2, 6, 8, 9, 7, 5, 3, 4]         # dVdT EN_UVLO FLT GND_0 GND_1 ILIM OUT VIN_0 VIN_1
+
+[models."CSD17577Q3A"]
+kind = "subckt"
+file = "ti/CSD17577Q3A.lib"
+name = "CSD17577Q3A"
+dialect = "pspice"
+pins = [5, 4, 1]                           # D G S
+
+# The head unit, in place of J2. Pin 5 is not the gauge clock here: it reports the cable current, 1 V for 1 A.
+[models."SM06B-GHS-TB"]
+kind = "subckt"
+name = "HEADUNIT"
+pins = [1, 3, 5]                           # +VOUT GND current
+placeholder = "the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff"
+spice = '''
+.subckt HEADUNIT vout gnd isense
+Vi vout a 0
+Rc a b 0.1
+Ch b gnd 200u
+Rl b gnd {rbase}
+Bo b gnd I = (time > {ton} && time < {toff}) ? V(b,gnd)/{rover} : 0
+Hi isense 0 Vi 1
+.ends
+'''
+
+# Semitec 103AT-2 at one temperature: rth is its resistance there.
+[models."103AT-2"]
+kind = "subckt"
+name = "NTC"
+pins = [1, 2]
+spice = '''
+.subckt NTC a b
+R1 a b {rth}
+.ends
+'''
+
+# F1 stands for everything between the cells and FUSED: the fuse, the cells' own resistance and the wires' inductance.
+[models."0451005.MRL"]
+kind = "subckt"
+name = "CELLPATH"
+pins = [1, 2]
+placeholder = "fuse, cells and wires: 40 mohm and 400 nH"
+spice = '''
+.subckt CELLPATH a b
+L1 a c 400n
+R1 c b 40m
+.ends
+'''
+
+# Only the two gate drivers of the gauge, from its data sheet: 9.5 V above VC2 when on, pulled to PACK (DSG) and to
+# VC2 (CHG) when off. The pins drive through 1 kohm. It switches both off at toff: the short-circuit delay is not modelled.
+[models."BQ28Z610DRZR-R1"]
+kind = "subckt"
+name = "GATEDRIVE"
+pins = [11, 9, 8, 7, 1]                    # VC2 CHG PACK DSG VSS
+placeholder = "the gauge's gate drivers only, switched off at toff"
+spice = '''
+.subckt GATEDRIVE vc2 chg pack dsg vss
+Von on 0 PWL(0 0 10u 0 30u 1 {toff} 1 {toff+2u} 0)
+Bc cx 0 V = V(vc2) + 9.5*V(on)
+Bd dx 0 V = V(pack) + V(on)*(V(vc2) + 9.5 - V(pack))
+Rc cx chg 1k
+Rd dx dsg 1k
+Rp pack vss 1meg
+Rv vc2 vss 1meg
+.ends
+'''
+
+# The short circuit: test point TP1, 10 mohm from +PACK to ground from tshort on.
+[models."TestPoint"]
+kind = "subckt"
+name = "SHORTED"
+pins = [1]
+placeholder = "a 10 mohm short circuit from tshort on"
+spice = '''
+* ngspice's default method rings on the FET model's sub-nanohenry leads and never gets through
+.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-5
+.subckt SHORTED a
+Vs s 0 PWL(0 0 {tshort} 0 {tshort+1u} 1)
+Bs a 0 I = V(a)*(0.05 + 100*V(s))
+.ends
+'''

@@ -4449,7 +4449,7 @@
 		)
 		(uuid "dff6f486-5059-5ce4-bde4-ed94f6246f63")
 	)
-	(text_box "LAYOUT: BOOST HOT LOOP\nThe loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the ground\nplane (battery-board.loops.toml)."
+	(text_box "LAYOUT: BOOST HOT LOOP\nThe loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the ground\nplane (battery-board.physics.toml)."
 		(exclude_from_sim no)
 		(at 279.4 162.56 0)
 		(size 116.84 8.77)
