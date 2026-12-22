@@ -1,0 +1,25 @@
+{
+  "sides": [
+    "Parts",
+    "Core"
+  ],
+  "remarks": [
+    "Nothing has been ordered. This is for revision 0.1, for a used Boson 320 on the bench.",
+    "The parts side has the supplies, the buffers and the headers. J2 and the thermal core's decoupling are on the other side.",
+    "J1 (0.4 mm pitch) and U1 (1.5 mm, no leads) need a stencil."
+  ],
+  "notes": {
+    "J1": "Fits one way only for the core: compare the silkscreen 1, 2 and 79 with the core in hand before you solder it.",
+    "J2": "Goes onto QSE1 of Efinix's FMC to QSE card. Do not fit it before the card has been measured.",
+    "JP1, JP2, JP3": "Headers, soldered by hand after reflow. Shunts: JP1 at USB, JP2 off for the first test, JP3 open.",
+    "C10": "220 pF: it sets the rise of the core's supply. A higher value makes it slower than the 1 ms FLIR allows.",
+    "D1": "Green: the core's supply is on.",
+    "JP4, JP5": "Closed solder bridges in the copper, nothing to fit. Cut JP4 to measure the core's current across JP3, JP5 to turn the LED off."
+  },
+  "no_part": {
+    "FID": "fiducial",
+    "H": "slot for an M3 screw",
+    "TP": "test point, bare pad"
+  },
+  "order_note": "Reflow the core side first (J2 and the capacitors), then the parts side, then the headers by hand."
+}

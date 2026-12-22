@@ -55,7 +55,8 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Boards B to F drawn and routed; A in work |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.7, with drawings for the metal ones |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.8, with drawings for the metal ones |
+| [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
 ## Documentation
 

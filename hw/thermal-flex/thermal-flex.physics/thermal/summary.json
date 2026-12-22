@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:54:48Z",
+ "board": {
+  "file": "thermal-flex.kicad_pcb",
+  "sha256": "4d0d80600799e8ff3aa5e931552c985846530b64d46d3f96a72093be2e8365f6",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "thermal-flex.physics.toml",
+  "sha256": "96727b7c49a721c05c9184165c6f4c4ccd7b5ba08b2c377177ec8aabc120403c"
+ },
+ "command": "kicad-physics all thermal-flex.kicad_pcb",
+ "check": "thermal",
+ "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
+ "status": "ok",
+ "heat": [
+  {
+   "name": "Core at 0.7 A, air in the housing at 60 C",
+   "max_C": 70,
+   "status": "ok",
+   "ambient_C": 60.0,
+   "h_top_W_m2K": 5.0,
+   "h_bottom_W_m2K": 5.0,
+   "mesh_mm": 0.25,
+   "nodes": 27202,
+   "heat_W": 0.02099,
+   "parts_W": 0,
+   "hottest_C": 64.34,
+   "rise_K": 4.34,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 136.0,
+    "y": 135.75,
+    "near": "J2",
+    "pad": "J2:6"
+   },
+   "out_top_W": 0.0105,
+   "out_bottom_W": 0.01049,
+   "copper_W": 0.02098,
+   "rails": [
+    {
+     "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
+     "W": 0.01615,
+     "current_A": 0.7,
+     "copper_at_C": 60.0
+    },
+    {
+     "name": "GND: the core's return to the tail",
+     "W": 0.00483,
+     "current_A": 0.7,
+     "copper_at_C": 60.0
+    }
+   ],
+   "sources": [],
+   "parts": [
+    {
+     "ref": "J2",
+     "C": 64.34
+    },
+    {
+     "ref": "C2",
+     "C": 64.25
+    },
+    {
+     "ref": "C1",
+     "C": 64.24
+    },
+    {
+     "ref": "C3",
+     "C": 64.23
+    },
+    {
+     "ref": "J1",
+     "C": 64.03
+    },
+    {
+     "ref": "R3",
+     "C": 63.51
+    },
+    {
+     "ref": "R4",
+     "C": 63.42
+    },
+    {
+     "ref": "R1",
+     "C": 63.34
+    },
+    {
+     "ref": "R2",
+     "C": 63.28
+    }
+   ],
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "hottest_C": 64.32,
+    "moved_pct": -0.5
+   },
+   "notes": [],
+   "plot": "heat1_Core_at_0_7_A__air_in_the_housing_at_60_C.png"
+  }
+ ],
+ "heat_since": {
+  "record": "2026-12-22T13:28:53Z",
+  "board_changed": true,
+  "heat": [
+   {
+    "name": "Core at 0.7 A, air in the housing at 60 C",
+    "change": "same",
+    "was_hottest_C": 64.34,
+    "was_rise_K": 4.34,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
+}

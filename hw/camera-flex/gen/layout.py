@@ -32,11 +32,12 @@ def main():
     Q.project_settings(L)
     board = Q.fresh_board(L)
     bd = L.Board(board)
-    for ref, (y, rot) in (('J1', (0, 0)), ('J2', (LENGTH, 180))):
+    for ref, (y, rot) in (('J1', (shared.TAIL_ORIGIN, 0)), ('J2', (LENGTH - shared.TAIL_ORIGIN, 180))):
         fp = L.make_footprint(bd, comps[ref], libs)
         board.Add(fp)
         bd.fps[ref] = fp
         L.place(fp, 0, y, rot, 'F')
+        L.in_position_file(fp)
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)
 

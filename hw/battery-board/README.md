@@ -125,7 +125,8 @@ that should not, and the closest part is the USB-C socket, 0.30 mm from the tray
 
 - Confirm D-35 to D-37.
 - R24 (Stackpole CSS1206FT3L00) was not in stock at DigiKey on 2026-12-22, with a 27-week lead time (Q-42).
-- U3 and F1: compare the footprints with the vendors' own files. U2 was compared on 2026-12-22: its copper and paste
-  are TI's own examples (data sheet, drawing 4218895/B). Four open 0.2 mm vias sit under its paste, tented on both
-  sides. TI recommends filled, plugged or tented vias there. The 3D models of all three are plain boxes.
+- The footprints of U2, U3 and F1 were compared with the makers' files on 2026-12-22, see
+  [`hw/lib/CHECKED.md`](../lib/CHECKED.md). U2's copper and paste are TI's own examples (data sheet, drawing
+  4218895/B). Four open 0.2 mm vias sit under its paste, tented on both sides. TI recommends filled, plugged or tented
+  vias there. The 3D models of all three are plain boxes.
 - TH1 and TH2 are on leads: fitted by hand after assembly.

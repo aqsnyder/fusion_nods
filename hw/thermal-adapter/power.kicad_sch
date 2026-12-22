@@ -4759,7 +4759,7 @@
 		)
 		(uuid "e6c4c1cb-0680-5731-9d93-cdda7636d5a4")
 	)
-	(text "C4 and C5 at the VIN and GND pins, C4 nearest: the hot loop (thermal-adapter.loops.toml).\nPG is open drain: it holds CORE_EN low until the rail is in regulation."
+	(text "C4 and C5 at the VIN and GND pins, C4 nearest: the hot loop (thermal-adapter.physics.toml).\nPG is open drain: it holds CORE_EN low until the rail is in regulation."
 		(exclude_from_sim no)
 		(at 274.32 110.49 0)
 		(effects

@@ -1093,7 +1093,7 @@
 				)
 				(uuid "f407a9e5-9aaf-591e-8b63-ec3fa9cb54be")
 			)
-			(table_cell "25.10"
+			(table_cell "23.65"
 				(exclude_from_sim no)
 				(at 218.44 95.885 0)
 				(size 12.7 3.175)
@@ -1178,7 +1178,7 @@
 				)
 				(uuid "f407a9e5-1da6-5951-bb52-3300f72964ec")
 			)
-			(table_cell "0.00"
+			(table_cell "1.45"
 				(exclude_from_sim no)
 				(at 218.44 99.06 0)
 				(size 12.7 3.175)

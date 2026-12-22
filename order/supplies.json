@@ -1,0 +1,125 @@
+{
+  "checked_on": "2026-12-22",
+  "groups": [
+    {
+      "name": "Bare boards, five of each: the fabs' usual minimum",
+      "items": [
+        {
+          "item": "Board A, main",
+          "for": "The goggle needs 1",
+          "qty": "5",
+          "part": "92.4 x 24.0 x 1.6 mm, 12 layers, ENIG, 0.08 / 0.09 mm tracks, filled and plated vias in pads",
+          "where": "JLCPCB",
+          "price": "",
+          "status": "not ordered",
+          "note": "The fab has not reviewed the stack-up yet (Q-56).",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md"
+        },
+        {
+          "item": "Board B, camera sensor",
+          "for": "The goggle needs 2",
+          "qty": "5",
+          "part": "23.4 x 23.4 x 1.2 mm, 6 layers, ENIG, matte black, 100 ohm pairs",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "Ask for the stack-up first (Q-53).",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md"
+        },
+        {
+          "item": "Thermal flex",
+          "for": "The goggle needs 1",
+          "qty": "5",
+          "part": "19.6 x 41.0 mm, 2 layers, 0.14 mm, polyimide and FR4 stiffeners, one 90 ohm pair",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "Fold a paper copy into a printed housing first (Q-71).",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md"
+        },
+        {
+          "item": "Camera flex",
+          "for": "The goggle needs 2",
+          "qty": "5",
+          "part": "12.0 x 25.1 mm, 2 layers, 0.14 mm, polyimide stiffeners, five 90 to 100 ohm pairs",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "Fold a paper copy into a printed housing first (Q-71).",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md"
+        },
+        {
+          "item": "Board D, screen",
+          "for": "The goggle needs 2",
+          "qty": "5",
+          "part": "33.4 x 27.8 x 0.8 mm, 4 layers, ENIG",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "Try a real screen tail in the connector first.",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md"
+        },
+        {
+          "item": "Board E, battery",
+          "for": "The goggle needs 1",
+          "qty": "5",
+          "part": "56.0 x 15.2 x 1.2 mm, 4 layers, ENIG",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md"
+        },
+        {
+          "item": "Board F, buttons and light drivers",
+          "for": "The goggle needs 1",
+          "qty": "5",
+          "part": "25.6 x 23.1 x 1.0 mm, 4 layers, ENIG",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/ui-board/README.md"
+        },
+        {
+          "item": "Light boards",
+          "for": "The goggle needs one set: two flood, one spot",
+          "qty": "5 sets",
+          "part": "7.4 x 7.9 mm and 9.0 mm round, 1 layer on 1.0 mm aluminium, black mask, lead-free HASL",
+          "where": "JLCPCB",
+          "price": "",
+          "status": "not ordered",
+          "note": "",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/led-boards/README.md"
+        },
+        {
+          "item": "Bench adapter for the thermal core",
+          "for": "The bench prototype needs 1",
+          "qty": "5",
+          "part": "51.5 x 46.0 x 1.6 mm, 4 layers, ENIG, one 90 ohm pair",
+          "where": "PCBWay",
+          "price": "",
+          "status": "not ordered",
+          "note": "Measure a core and the kit's adapter card first (Q-28, Q-29).",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md"
+        }
+      ]
+    },
+    {
+      "name": "With the boards",
+      "items": [
+        {
+          "item": "Paste stencils",
+          "for": "Every board with parts",
+          "qty": "one per side with parts",
+          "part": "Steel, 0.1 mm foil",
+          "where": "From the same fab",
+          "price": "",
+          "status": "not ordered",
+          "note": "Not needed if the fab fits the parts.",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}

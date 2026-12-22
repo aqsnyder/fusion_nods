@@ -1420,6 +1420,68 @@
 			(net "unconnected-(J1B-NC-Pad80)")
 			(uuid "77b527c1-d8d9-5434-bb91-a948630156a3")
 		)
+		(zone
+			(layer "F.Cu")
+			(uuid "bb9ad276-0364-54c5-a312-ef652ac5560c")
+			(name "contacts of the DF40")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks allowed)
+				(vias allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 132.05 98.81) (xy 147.95 98.81) (xy 147.95 99.25) (xy 132.05 99.25)
+				)
+			)
+		)
+		(zone
+			(layer "F.Cu")
+			(uuid "3baf1e70-0e17-55a0-b950-d02d70f14c62")
+			(name "contacts of the DF40")
+			(hatch edge 0.5)
+			(connect_pads
+				(clearance 0)
+			)
+			(min_thickness 0.25)
+			(keepout
+				(tracks allowed)
+				(vias allowed)
+				(pads allowed)
+				(copperpour not_allowed)
+				(footprints allowed)
+			)
+			(placement
+				(enabled no)
+				(sheetname "")
+			)
+			(fill
+				(thermal_gap 0.5)
+				(thermal_bridge_width 0.5)
+				(island_removal_mode 0)
+			)
+			(polygon
+				(pts
+					(xy 132.05 100.75) (xy 147.95 100.75) (xy 147.95 101.19) (xy 132.05 101.19)
+				)
+			)
+		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3d_models/Hirose_DF40C_80DS_standin.step"
 			(offset
@@ -2128,11 +2190,11 @@
 	(footprint "fn_connectors:Flex_Tail_FH26-39_P0.3mm"
 		(layer "F.Cu")
 		(uuid "b252082c-a1d8-5614-911c-653c4f73a77b")
-		(at 140 137.3 180)
-		(descr "End of a flex for the Hirose FH26W-39S-0.3SHW(60) connector: 39 contacts at 0.3 mm in two staggered rows, copper as in Hirose's drawing EDC3-323714-05, sheet 2. Tip at y = 0, seen on the contact face, contact 1 at the right when the tip points up. The flex is 12.0 mm wide +-0.05, 0.20 mm thick +-0.03 over the stiffener, corner radius 0.2. Coverlay opens to 2.5 mm from the tip, stiffener on the other face to 3.0 mm at least. Copper only, no part and no paste")
+		(at 140 135.85 180)
+		(descr "End of a flex for the Hirose FH26W-39S-0.3SHW(60) connector: 39 contacts at 0.3 mm in two staggered rows, copper as in Hirose's drawing EDC3-323714-05, sheet 2. Tip at y = -1.45, seen on the contact face, contact 1 at the right when the tip points up. The flex is 12.0 mm wide +-0.05, 0.20 mm thick +-0.03 over the stiffener, corner radius 0.2. Coverlay opens to 2.5 mm from the tip, stiffener on the other face to 3.0 mm at least. Copper only, no part and no paste")
 		(tags "flex tail FPC Hirose FH26 0.3mm 39")
 		(property "Reference" "J2"
-			(at 0 4.4 180)
+			(at 0 2.95 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "dee9f602-213c-5189-9448-fd509ee59105")
@@ -2144,7 +2206,7 @@
 			)
 		)
 		(property "Value" "to board A, FH26-39"
-			(at 0 5.6 180)
+			(at 0 4.15 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e25c472e-6b04-5d29-aaf2-8aab2e32feb3")
@@ -2182,11 +2244,11 @@
 		(path "/8445f4d2-1e3c-5649-9fef-2c0ff2422a70/2b6a8d29-a7ca-5937-aec7-dbb663835414")
 		(sheetname "/Flex/")
 		(sheetfile "flex.kicad_sch")
-		(attr smd exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+		(attr smd exclude_from_bom allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
-				(xy -6.2 -0.2) (xy 6.2 -0.2) (xy 6.2 2.5) (xy -6.2 2.5)
+				(xy -6.2 -1.65) (xy 6.2 -1.65) (xy 6.2 1.05) (xy -6.2 1.05)
 			)
 			(stroke
 				(width 0)
@@ -2197,8 +2259,8 @@
 			(uuid "d0b1c91d-5099-5524-a564-289d6299c3c0")
 		)
 		(fp_line
-			(start 6.25 3.3)
-			(end -6.25 3.3)
+			(start 6.25 1.85)
+			(end -6.25 1.85)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2207,8 +2269,8 @@
 			(uuid "6528aa26-07bc-5e08-be81-66db87d858b4")
 		)
 		(fp_line
-			(start 6.25 -0.25)
-			(end 6.25 3.3)
+			(start 6.25 -1.7)
+			(end 6.25 1.85)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2217,8 +2279,8 @@
 			(uuid "b8719d2e-ba66-5a1a-a2b8-1b8b2064af92")
 		)
 		(fp_line
-			(start -6.25 3.3)
-			(end -6.25 -0.25)
+			(start -6.25 1.85)
+			(end -6.25 -1.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2227,8 +2289,8 @@
 			(uuid "e6860aba-4cef-5782-b066-ca963b654190")
 		)
 		(fp_line
-			(start -6.25 -0.25)
-			(end 6.25 -0.25)
+			(start -6.25 -1.7)
+			(end 6.25 -1.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -2237,8 +2299,8 @@
 			(uuid "e01214d6-5350-56bc-bcf9-61520ef9cc62")
 		)
 		(fp_line
-			(start 6 3.2)
-			(end -6 3.2)
+			(start 6 1.75)
+			(end -6 1.75)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2247,8 +2309,8 @@
 			(uuid "2a57d633-0a1c-56a0-86af-58785a9d2e49")
 		)
 		(fp_line
-			(start 6 0)
-			(end 6 3.2)
+			(start 6 -1.45)
+			(end 6 1.75)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2257,8 +2319,8 @@
 			(uuid "4354f615-4cc1-56d6-b074-66258626f4ac")
 		)
 		(fp_line
-			(start -6 3.2)
-			(end -6 0)
+			(start -6 1.75)
+			(end -6 -1.45)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2267,8 +2329,8 @@
 			(uuid "311a23c0-7e87-5406-bb00-57d147863228")
 		)
 		(fp_line
-			(start -6 0)
-			(end 6 0)
+			(start -6 -1.45)
+			(end 6 -1.45)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2277,8 +2339,8 @@
 			(uuid "e21d1b9c-4f25-5d4b-a537-8ebeea904c25")
 		)
 		(fp_line
-			(start -6.6 2.15)
-			(end 6.6 2.15)
+			(start -6.6 0.7)
+			(end 6.6 0.7)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2287,7 +2349,7 @@
 			(uuid "b30d9d0f-4719-5f47-b574-abe3a2aa9498")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 3.9 180)
+			(at 0 2.45 180)
 			(layer "F.Fab")
 			(uuid "f2e0781e-c733-587e-a469-4a52509968cd")
 			(effects
@@ -2298,7 +2360,7 @@
 			)
 		)
 		(pad "1" smd custom
-			(at 5.7 0.65 180)
+			(at 5.7 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")
@@ -2319,7 +2381,7 @@
 			(uuid "c4f44613-c64f-59a0-9e4f-0d06b9800420")
 		)
 		(pad "2" smd custom
-			(at 5.4 1.6 180)
+			(at 5.4 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "+3V3_CORE")
@@ -2340,7 +2402,7 @@
 			(uuid "d0b29974-b76d-5470-bbd0-e3b004e68dfd")
 		)
 		(pad "3" smd custom
-			(at 5.1 0.65 180)
+			(at 5.1 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "+3V3_CORE")
@@ -2361,7 +2423,7 @@
 			(uuid "c5030bff-fc47-5673-a935-8bfd125cde88")
 		)
 		(pad "4" smd custom
-			(at 4.8 1.6 180)
+			(at 4.8 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "+3V3_CORE")
@@ -2382,7 +2444,7 @@
 			(uuid "bcaa5357-db97-5e23-8fa2-2a3b4bd6d111")
 		)
 		(pad "5" smd custom
-			(at 4.5 0.65 180)
+			(at 4.5 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "+3V3_CORE")
@@ -2403,7 +2465,7 @@
 			(uuid "30012182-69a6-5919-b6bc-3a556a97c6bf")
 		)
 		(pad "6" smd custom
-			(at 4.2 1.6 180)
+			(at 4.2 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "+3V3_CORE")
@@ -2424,7 +2486,7 @@
 			(uuid "5b983474-15aa-5707-a384-e2fd4a32e09d")
 		)
 		(pad "7" smd custom
-			(at 3.9 0.65 180)
+			(at 3.9 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")
@@ -2445,7 +2507,7 @@
 			(uuid "73b0705f-34d2-5119-b012-dec629b71e5d")
 		)
 		(pad "8" smd custom
-			(at 3.6 1.6 180)
+			(at 3.6 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "USB_D_N")
@@ -2466,7 +2528,7 @@
 			(uuid "93481f02-1270-50a9-8df2-0578ddf34f21")
 		)
 		(pad "9" smd custom
-			(at 3.3 0.65 180)
+			(at 3.3 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "USB_D_P")
@@ -2487,7 +2549,7 @@
 			(uuid "8fecc3e8-d8c1-504b-92b7-4da4c843be30")
 		)
 		(pad "10" smd custom
-			(at 3 1.6 180)
+			(at 3 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")
@@ -2508,7 +2570,7 @@
 			(uuid "bad45417-e0ae-5b05-a6cf-6977165d7c65")
 		)
 		(pad "11" smd custom
-			(at 2.7 0.65 180)
+			(at 2.7 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "USB_VBUS")
@@ -2529,7 +2591,7 @@
 			(uuid "2fb4ee0c-4596-5e0f-8314-40778768e121")
 		)
 		(pad "12" smd custom
-			(at 2.4 1.6 180)
+			(at 2.4 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D14")
@@ -2550,7 +2612,7 @@
 			(uuid "6941aba6-ddd2-5a12-b4b1-a6efc244883e")
 		)
 		(pad "13" smd custom
-			(at 2.1 0.65 180)
+			(at 2.1 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CORE_RESET_N")
@@ -2571,7 +2633,7 @@
 			(uuid "a138d808-a466-5585-97ce-9159b686fea3")
 		)
 		(pad "14" smd custom
-			(at 1.8 1.6 180)
+			(at 1.8 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D8")
@@ -2592,7 +2654,7 @@
 			(uuid "ae0dc43b-a76b-5ede-b34e-466c1f75ff7b")
 		)
 		(pad "15" smd custom
-			(at 1.5 0.65 180)
+			(at 1.5 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D5")
@@ -2613,7 +2675,7 @@
 			(uuid "2c5f82dc-5166-585f-a289-1d27fb6368bc")
 		)
 		(pad "16" smd custom
-			(at 1.2 1.6 180)
+			(at 1.2 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D4")
@@ -2634,7 +2696,7 @@
 			(uuid "4cffe01f-4db2-5f73-818e-64fd294170bd")
 		)
 		(pad "17" smd custom
-			(at 0.9 0.65 180)
+			(at 0.9 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D6")
@@ -2655,7 +2717,7 @@
 			(uuid "dc8fe365-3ebf-596a-b07a-400297b8bc03")
 		)
 		(pad "18" smd custom
-			(at 0.6 1.6 180)
+			(at 0.6 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D7")
@@ -2676,7 +2738,7 @@
 			(uuid "cc5e8282-ef3b-50b4-9865-0fad4109f5cd")
 		)
 		(pad "19" smd custom
-			(at 0.3 0.65 180)
+			(at 0.3 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CORE_UART_SIN")
@@ -2697,7 +2759,7 @@
 			(uuid "ee89458f-92c0-56cf-a1d8-4acc8407175a")
 		)
 		(pad "20" smd custom
-			(at 0 1.6 180)
+			(at 0 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D15")
@@ -2718,7 +2780,7 @@
 			(uuid "f5c3d786-5280-55fa-80f1-1c1fbe3662e4")
 		)
 		(pad "21" smd custom
-			(at -0.3 0.65 180)
+			(at -0.3 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")
@@ -2739,7 +2801,7 @@
 			(uuid "18ece7c0-9757-5429-a791-0a46931c2343")
 		)
 		(pad "22" smd custom
-			(at -0.6 1.6 180)
+			(at -0.6 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D13")
@@ -2760,7 +2822,7 @@
 			(uuid "9592bbbd-5a42-5082-9712-4a0f89f4e296")
 		)
 		(pad "23" smd custom
-			(at -0.9 0.65 180)
+			(at -0.9 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CORE_UART_SOUT")
@@ -2781,7 +2843,7 @@
 			(uuid "eca0ea83-7d06-563c-a721-c64254fff9da")
 		)
 		(pad "24" smd custom
-			(at -1.2 1.6 180)
+			(at -1.2 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D9")
@@ -2802,7 +2864,7 @@
 			(uuid "6540504b-bb7a-555c-9242-b3f4aa2fc07b")
 		)
 		(pad "25" smd custom
-			(at -1.5 0.65 180)
+			(at -1.5 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D10")
@@ -2823,7 +2885,7 @@
 			(uuid "2f98d5f6-da8e-542c-be45-2cb548c5b03e")
 		)
 		(pad "26" smd custom
-			(at -1.8 1.6 180)
+			(at -1.8 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D11")
@@ -2844,7 +2906,7 @@
 			(uuid "51ef0f32-b1ee-5e2f-95f8-ca5827b56950")
 		)
 		(pad "27" smd custom
-			(at -2.1 0.65 180)
+			(at -2.1 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D12")
@@ -2865,7 +2927,7 @@
 			(uuid "1c93b966-af69-5ec3-8191-66c9d579d0a7")
 		)
 		(pad "28" smd custom
-			(at -2.4 1.6 180)
+			(at -2.4 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D2")
@@ -2886,7 +2948,7 @@
 			(uuid "a672d3ec-f0af-5080-8722-6b0fe8506200")
 		)
 		(pad "29" smd custom
-			(at -2.7 0.65 180)
+			(at -2.7 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_VSYNC")
@@ -2907,7 +2969,7 @@
 			(uuid "8135a422-c5ed-5331-8713-a2c60cac09de")
 		)
 		(pad "30" smd custom
-			(at -3 1.6 180)
+			(at -3 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D3")
@@ -2928,7 +2990,7 @@
 			(uuid "aae49935-ae1c-51ca-a54d-8daed1fd5607")
 		)
 		(pad "31" smd custom
-			(at -3.3 0.65 180)
+			(at -3.3 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")
@@ -2949,7 +3011,7 @@
 			(uuid "ca1b0c8f-559a-581e-90bf-4f52836f54db")
 		)
 		(pad "32" smd custom
-			(at -3.6 1.6 180)
+			(at -3.6 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_PCLK")
@@ -2970,7 +3032,7 @@
 			(uuid "6a44ceca-c9a1-5487-9173-c3640df2f322")
 		)
 		(pad "33" smd custom
-			(at -3.9 0.65 180)
+			(at -3.9 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")
@@ -2991,7 +3053,7 @@
 			(uuid "7e63e9df-a1bf-58cc-839f-d0711b031376")
 		)
 		(pad "34" smd custom
-			(at -4.2 1.6 180)
+			(at -4.2 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D1")
@@ -3012,7 +3074,7 @@
 			(uuid "70684ea7-d380-52c9-b204-c56a7d5008bb")
 		)
 		(pad "35" smd custom
-			(at -4.5 0.65 180)
+			(at -4.5 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CORE_EXT_SYNC")
@@ -3033,7 +3095,7 @@
 			(uuid "13287bfb-46ef-50fc-b9bf-b5681b489524")
 		)
 		(pad "36" smd custom
-			(at -4.8 1.6 180)
+			(at -4.8 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_HSYNC")
@@ -3054,7 +3116,7 @@
 			(uuid "6d78650b-5cfc-5aa5-a381-a81452116b39")
 		)
 		(pad "37" smd custom
-			(at -5.1 0.65 180)
+			(at -5.1 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_D0")
@@ -3075,7 +3137,7 @@
 			(uuid "4fbb7019-54d1-5a11-b879-2e63df46d2a9")
 		)
 		(pad "38" smd custom
-			(at -5.4 1.6 180)
+			(at -5.4 0.15 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "CMOS_VALID")
@@ -3096,7 +3158,7 @@
 			(uuid "578c0f17-1e18-5ae5-b40c-7eed5eb91f13")
 		)
 		(pad "39" smd custom
-			(at -5.7 0.65 180)
+			(at -5.7 -0.8 180)
 			(size 0.09 0.4)
 			(layers "F.Cu")
 			(net "GND")

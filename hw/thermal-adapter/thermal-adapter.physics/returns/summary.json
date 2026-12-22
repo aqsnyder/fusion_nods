@@ -1,0 +1,591 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:54:15Z",
+ "board": {
+  "file": "thermal-adapter.kicad_pcb",
+  "sha256": "25aa960e99c1de9457b13944d3d1c47c011392e40c13323d1cb3e97435642b1b",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "thermal-adapter.physics.toml",
+  "sha256": "5ad07e2a00ff4ae4fba33f0141d0376e48f1a08ce3a3efe6c23c723677e7b02c"
+ },
+ "command": "kicad-physics returns thermal-adapter.kicad_pcb",
+ "check": "returns",
+ "status": "ok",
+ "returns": {
+  "status": "ok",
+  "track_mm": 1071.9,
+  "off_mm": 79.3,
+  "layers": [
+   {
+    "layer": "F.Cu",
+    "planes": [
+     "In1.Cu"
+    ],
+    "track_mm": 773.0,
+    "off_mm": 41.3
+   },
+   {
+    "layer": "B.Cu",
+    "planes": [
+     "In2.Cu"
+    ],
+    "track_mm": 298.9,
+    "off_mm": 38.0
+   }
+  ],
+  "planes": [
+   {
+    "layer": "F.Cu",
+    "net": "GND",
+    "pieces": 4,
+    "mm2": 807.4
+   },
+   {
+    "layer": "In1.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 2183.6
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+1V8",
+    "pieces": 1,
+    "mm2": 493.7
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+3V3",
+    "pieces": 1,
+    "mm2": 66.2
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+3V3_BOSON",
+    "pieces": 1,
+    "mm2": 142.4
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+5V",
+    "pieces": 1,
+    "mm2": 55.4
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 1368.4
+   },
+   {
+    "layer": "B.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 1655.5
+   }
+  ],
+  "findings": [
+   {
+    "kind": "split",
+    "net": "CMOS_D11",
+    "layer": "B.Cu",
+    "x": 132.812,
+    "y": 106.297,
+    "run_mm": 0.29,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 1,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "CMOS_D5",
+    "layer": "B.Cu",
+    "x": 147.252,
+    "y": 106.297,
+    "run_mm": 0.29,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 2,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "CMOS_D6",
+    "layer": "B.Cu",
+    "x": 139.028,
+    "y": 106.297,
+    "run_mm": 0.29,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 3,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_EXT_SYNC",
+    "layer": "B.Cu",
+    "x": 132.123,
+    "y": 119.703,
+    "run_mm": 0.29,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 4,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_UART_RX",
+    "layer": "B.Cu",
+    "x": 148.914,
+    "y": 119.703,
+    "run_mm": 0.29,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 5,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "+3V3_CORE",
+    "layer": "B.Cu",
+    "x": 164.096,
+    "y": 110.7,
+    "run_mm": 0.27,
+    "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 6,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "+5V_HOST",
+    "layer": "B.Cu",
+    "x": 146.8,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 7,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "+5V_HOST",
+    "layer": "B.Cu",
+    "x": 153.668,
+    "y": 100.897,
+    "run_mm": 0.21,
+    "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 8,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "+5V_HOST",
+    "layer": "B.Cu",
+    "x": 153.668,
+    "y": 104.303,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +3V3_BOSON on In2.Cu",
+    "other_net": true,
+    "n": 9,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "+5V_HOST",
+    "layer": "B.Cu",
+    "x": 153.668,
+    "y": 104.897,
+    "run_mm": 0.21,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 10,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "BOSON_RESET_N",
+    "layer": "B.Cu",
+    "x": 158.112,
+    "y": 104.303,
+    "run_mm": 0.21,
+    "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 11,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "BOSON_RESET_N",
+    "layer": "B.Cu",
+    "x": 158.112,
+    "y": 104.897,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 12,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "BOSON_UART_SIN",
+    "layer": "B.Cu",
+    "x": 141.6,
+    "y": 106.297,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 13,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "CMOS_D1",
+    "layer": "B.Cu",
+    "x": 130.262,
+    "y": 106.297,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 14,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "CMOS_D3",
+    "layer": "B.Cu",
+    "x": 131.248,
+    "y": 106.297,
+    "run_mm": 0.21,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 15,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_D12",
+    "layer": "B.Cu",
+    "x": 140.4,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 16,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_D14",
+    "layer": "B.Cu",
+    "x": 145.2,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 17,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_D3",
+    "layer": "B.Cu",
+    "x": 135.6,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 18,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_D6",
+    "layer": "B.Cu",
+    "x": 138.0,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 19,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_D7",
+    "layer": "B.Cu",
+    "x": 142.8,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 20,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_D9",
+    "layer": "B.Cu",
+    "x": 137.2,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 21,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_HSYNC",
+    "layer": "B.Cu",
+    "x": 134.8,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from +1V8 on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 22,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_UART_TX",
+    "layer": "B.Cu",
+    "x": 142.0,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 23,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_VSYNC",
+    "layer": "B.Cu",
+    "x": 139.6,
+    "y": 119.703,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +1V8 on In2.Cu",
+    "other_net": true,
+    "n": 24,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "VBUS",
+    "layer": "B.Cu",
+    "x": 152.158,
+    "y": 100.897,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +3V3_BOSON on In2.Cu",
+    "other_net": true,
+    "n": 25,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "CORE_EN",
+    "layer": "F.Cu",
+    "x": 169.879,
+    "y": 115.061,
+    "run_mm": 2.16,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 3.1,
+    "n": 26,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "HOST_VSYNC",
+    "layer": "F.Cu",
+    "x": 139.904,
+    "y": 123.842,
+    "run_mm": 0.03,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 2.9,
+    "n": 27,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "HOST_VALID",
+    "layer": "F.Cu",
+    "x": 132.902,
+    "y": 123.965,
+    "run_mm": 0.15,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 2.8,
+    "n": 28,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "+3V3_CORE",
+    "layer": "F.Cu",
+    "x": 162.987,
+    "y": 108.867,
+    "run_mm": 2.18,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 2.5,
+    "n": 29,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "VBUS",
+    "layer": "F.Cu to B.Cu",
+    "x": 151.1,
+    "y": 102.6,
+    "what": "its planes are GND on one side and +3V3_BOSON on the other, and the nearest part between them, C15, is 6.3 mm away",
+    "far_mm": 6.3,
+    "n": 30,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_HSYNC",
+    "layer": "F.Cu to B.Cu",
+    "x": 129.728,
+    "y": 116.623,
+    "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 6.1 mm away",
+    "far_mm": 6.1,
+    "n": 31,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_D12",
+    "layer": "F.Cu to B.Cu",
+    "x": 139.737,
+    "y": 117.763,
+    "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 5.9 mm away",
+    "far_mm": 5.9,
+    "n": 32,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_VSYNC",
+    "layer": "F.Cu to B.Cu",
+    "x": 139.26,
+    "y": 118.214,
+    "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 5.9 mm away",
+    "far_mm": 5.9,
+    "n": 33,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_EXT_SYNC",
+    "layer": "F.Cu to B.Cu",
+    "x": 125.412,
+    "y": 112.41,
+    "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C20, is 5.8 mm away",
+    "far_mm": 5.8,
+    "n": 34,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_UART_TX",
+    "layer": "F.Cu to B.Cu",
+    "x": 140.988,
+    "y": 118.436,
+    "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 5.8 mm away",
+    "far_mm": 5.8,
+    "n": 35,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_EXT_SYNC",
+    "layer": "F.Cu to B.Cu",
+    "x": 129.966,
+    "y": 127.329,
+    "far_mm": 5.7,
+    "what": "the nearest GND via is 5.7 mm away",
+    "n": 36,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "CMOS_D1",
+    "layer": "F.Cu to B.Cu",
+    "x": 130.262,
+    "y": 107.586,
+    "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C24, is 5.2 mm away",
+    "far_mm": 5.2,
+    "n": 37,
+    "accepted": true
+   },
+   {
+    "kind": "via",
+    "net": "HOST_D6",
+    "layer": "F.Cu to B.Cu",
+    "x": 137.454,
+    "y": 118.569,
+    "far_mm": 5.1,
+    "what": "the nearest GND via is 5.1 mm away",
+    "n": 38,
+    "accepted": true
+   }
+  ],
+  "listed": 0,
+  "accepted": 38,
+  "counts": {
+   "split": 25,
+   "gap": 4,
+   "off": 0,
+   "via": 9
+  },
+  "layer_changes": {
+   "judged": 60,
+   "median_mm": 2.6,
+   "worst_mm": 6.3
+  },
+  "max_listed": 0,
+  "settings": {
+   "plane_mm2": 50.0,
+   "min_way_mm": 2.0,
+   "min_run_mm": 2.0,
+   "via_reach_mm": 5.0
+  },
+  "notes": [],
+  "plots": [
+   "returns_F_Cu.png",
+   "returns_B_Cu.png"
+  ]
+ },
+ "returns_since": {
+  "record": "2026-12-22T13:27:10Z",
+  "board_changed": true,
+  "new": [],
+  "gone": [
+   {
+    "kind": "split",
+    "net": "CMOS_D13",
+    "layer": "B.Cu",
+    "count": 1
+   },
+   {
+    "kind": "split",
+    "net": "CMOS_D8",
+    "layer": "B.Cu",
+    "count": 3
+   }
+  ],
+  "was_listed": 0
+ }
+}

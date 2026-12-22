@@ -1,0 +1,64 @@
+# Physics checks of the camera flex, for kicad-physics: supply drop, heat, the five MIPI pairs and their ground plane.
+
+[rails]
+temp_C = 60                                        # inside the housing
+
+[[rail]]
+name = "VCAM: board A to board B, 3.8 V"
+from = ["J2:9", "J2:10", "J2:11", "J2:12"]
+to = ["J1:28", "J1:29", "J1:30", "J1:31"]
+current_A = 0.3
+max_drop_mV = 20
+
+[[rail]]
+name = "GND: board B's return"
+from = ["J1:1", "J1:4", "J1:7", "J1:10", "J1:13", "J1:16", "J1:18", "J1:21", "J1:26", "J1:27", "J1:32", "J1:33", "J1:34",
+        "J1:35", "J1:36", "J1:37", "J1:38", "J1:39"]
+to = ["J2:39", "J2:36", "J2:33", "J2:30", "J2:27", "J2:24", "J2:22", "J2:19", "J2:14", "J2:13", "J2:8", "J2:7", "J2:6",
+      "J2:5", "J2:4", "J2:3", "J2:2", "J2:1"]
+current_A = 0.3
+max_drop_mV = 5
+
+# MIPI D-PHY: 100 ohm nominal, 80 to 125 allowed
+[[line]]
+name = "MIPI clock"
+pair = ["CLK_P", "CLK_N"]
+ohm = 100
+tolerance_pct = 20
+
+[[line]]
+name = "MIPI data 0"
+pair = ["D0_P", "D0_N"]
+ohm = 100
+tolerance_pct = 20
+
+[[line]]
+name = "MIPI data 1"
+pair = ["D1_P", "D1_N"]
+ohm = 100
+tolerance_pct = 20
+
+[[line]]
+name = "MIPI data 2"
+pair = ["D2_P", "D2_N"]
+ohm = 100
+tolerance_pct = 20
+
+[[line]]
+name = "MIPI data 3"
+pair = ["D3_P", "D3_N"]
+ohm = 100
+tolerance_pct = 20
+
+[returns]
+max_listed = 0
+
+[thermal]
+mesh = 0.25
+
+[[heat]]
+name = "Camera at 0.3 A, air in the housing at 60 C"
+rails = true
+ambient_C = 60
+h_W_m2K = 5
+max_C = 70

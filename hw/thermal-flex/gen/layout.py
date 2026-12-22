@@ -41,7 +41,7 @@ OUTLINE = [(-HEAD, -3.7, .5), (HEAD, -3.7, .5), (HEAD, 3.1, .5), (8.2, 3.1, 1), 
            (-6, 5.3, 1), (-8.2, 3.1, 1), (-HEAD, 3.1, .5)]
 
 PLACE = {                                   # ref: (x, y, rotation), all on the front
-    'J1': (0, 0, 0), 'J2': (0, TIP, 180),
+    'J1': (0, 0, 0), 'J2': (0, TIP - shared.TAIL_ORIGIN, 180),
     'C1': (-5.0, 5.75, 180), 'C2': (-5.0, 6.85, 180), 'C3': (-5.0, 7.95, 180),
     'R3': (-2.4, -3.15, 0), 'R4': (-0.4, -3.15, 0), 'R1': (2.0, -3.15, 0), 'R2': (4.0, -3.15, 0),
 }
@@ -187,6 +187,7 @@ def main():
         bd.fps[ref] = fp
         x, y, rot = PLACE[ref]
         L.place(fp, x, y, rot, 'F')
+        L.in_position_file(fp)
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)
     signals(bd)
@@ -196,6 +197,7 @@ def main():
     drawing(bd)
     L.name_uuids(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    L.check_contacts(board, 'J1')
     pcbnew.SaveBoard(L.PCB, board)
     print('%d footprints, %d tracks and vias, board saved' % (len(bd.fps), len(list(board.GetTracks()))))
 

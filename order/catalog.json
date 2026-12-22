@@ -1,0 +1,20 @@
+{
+  "checked_on": "2026-12-22",
+  "source": "DigiKey's pages, read while the boards were drawn, and only for the parts that could hold up a build.",
+  "parts": {
+    "TPSM82903SISR": {
+      "checked": true,
+      "distributor": "DigiKey",
+      "stock": "0 (842 expected 2027-05-06)",
+      "lifecycle": "26 weeks lead time",
+      "note": "All seven converters of board A. See its README before choosing another part."
+    },
+    "CSS1206FT3L00": {
+      "checked": true,
+      "distributor": "DigiKey",
+      "stock": "0",
+      "lifecycle": "27 weeks lead time",
+      "note": "The battery's current sense resistor (Q-42)."
+    }
+  }
+}

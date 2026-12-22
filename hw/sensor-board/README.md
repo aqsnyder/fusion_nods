@@ -22,7 +22,6 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 | Folder | What it holds |
 |---|---|
 | `assembly/` | From `kicad-assembly`: a drawing of each side, the pick list, and a page that marks a row's parts on the drawing |
-| `order/` | From `kicad-order-sheet`: what three boards need (one without the sensor), with spares. No prices or stock were looked up |
 | `sensor-board.physics/`, `sensor-board.spice/` | The study records behind the figures below |
 
 ## Circuit

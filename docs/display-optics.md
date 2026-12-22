@@ -104,7 +104,7 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
-| | First tubes | Same tubes, whole sensor | Wide goggle, model v0.3 |
+| | First tubes | Same tubes, whole sensor | Wide goggle, as modelled |
 |---|---|---|---|
 | Low-light picture | 38 x 30 degrees | 49 x 29 degrees | 72 x 49 degrees |
 | Camera lens, each | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 6 mm f/1.0, *13 g* |

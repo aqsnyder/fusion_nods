@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:25:57Z",
+ "board": {
+  "file": "camera-flex.kicad_pcb",
+  "sha256": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "camera-flex.physics.toml",
+  "sha256": "4e5337bda7766c89a49d603b10714b87359527c1e34709130417ac053691e65a"
+ },
+ "command": "kicad-physics all camera-flex.kicad_pcb",
+ "check": "thermal",
+ "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
+ "status": "ok",
+ "heat": [
+  {
+   "name": "Camera at 0.3 A, air in the housing at 60 C",
+   "max_C": 70,
+   "status": "ok",
+   "ambient_C": 60.0,
+   "h_top_W_m2K": 5.0,
+   "h_bottom_W_m2K": 5.0,
+   "mesh_mm": 0.25,
+   "nodes": 15029,
+   "heat_W": 0.00284,
+   "parts_W": 0,
+   "hottest_C": 61.0,
+   "rise_K": 1.0,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 137.0,
+    "y": 114.5,
+    "near": "J2",
+    "pad": "J2:10"
+   },
+   "out_top_W": 0.00142,
+   "out_bottom_W": 0.00142,
+   "copper_W": 0.00284,
+   "rails": [
+    {
+     "name": "VCAM: board A to board B, 3.8 V",
+     "W": 0.00247,
+     "current_A": 0.3,
+     "copper_at_C": 60.0
+    },
+    {
+     "name": "GND: board B's return",
+     "W": 0.00037,
+     "current_A": 0.3,
+     "copper_at_C": 60.0
+    }
+   ],
+   "sources": [],
+   "parts": [
+    {
+     "ref": "J2",
+     "C": 60.99
+    },
+    {
+     "ref": "J1",
+     "C": 60.99
+    }
+   ],
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "hottest_C": 61.0,
+    "moved_pct": -0.2
+   },
+   "notes": [],
+   "plot": "heat1_Camera_at_0_3_A__air_in_the_housing_at_60_C.png"
+  }
+ ]
+}

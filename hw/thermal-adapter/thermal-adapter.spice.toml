@@ -1,0 +1,97 @@
+# Circuit checks of the thermal adapter's supplies, for kicad-spice. The four ICs run on TI's own models
+# (spice-models/models.toml says where to get them). FLIR's limits for the core: 3.14 to 3.46 V, 60 mV peak to peak
+# of ripple, and a rise in 1 ms or less.
+
+libraries = ["spice-models"]
+
+# --- eFuse U4: plugging in USB, and a wrong 12 V supply on the connector --------------------------------------------
+
+[[circuit]]
+name = "Input eFuse"
+refs = ["U4", "C1", "C2", "C3", "C4", "C5", "R3", "R4", "R5", "R6", "JP1"]
+sources = { "VBUS" = "PWL(0 0 1m 0 1.1m 5)" }
+
+  [[circuit.analysis]]
+  name = "USB plugged in"
+  type = "tran"
+  step = 2e-6
+  stop = 0.016
+  probes = ["VBUS", "+5V", "U4.4"]
+  checks = [
+    { probe = "+5V", measure = "final", min = 4.9, max = 5.1 },
+    { probe = "+5V", measure = "max", max = 5.2 },
+  ]
+
+  [[circuit.analysis]]
+  name = "12 V by mistake"
+  type = "tran"
+  step = 1e-6
+  stop = 0.03
+  sources = { "VBUS" = "PWL(0 0 1m 0 1.1m 5 16m 5 16.2m 12)" }
+  probes = ["VBUS", "+5V", "U4.4"]
+  checks = [
+    { probe = "+5V", measure = "max", max = 5.8 },                  # U1 stands 6 V
+    { probe = "U4.4", measure = "max", max = 7.0 },                 # EN stands 7 V
+    { probe = "+5V", measure = "final", max = 3.5 },                # open: U4 discharges the capacitors
+  ]
+
+# --- Core switch U2, bead FB1, the 1.8 V regulator U3 and the core on J1 ----------------------------------------------
+# Ceramics at their capacitance under 3.3 or 5 V, *estimated*: 22 uF 0805 15 or 10, 10 uF 0603 6 or 4, 1 uF 0.7.
+
+[[circuit]]
+name = "Core switch"
+refs = ["U2", "C9", "C10", "R24", "C13", "JP4", "FB1", "C11", "C12", "C15", "C16", "C17", "C18", "J1",
+        "U3", "C14", "C19", "C20", "C24", "C25", "C26", "C27", "C28", "C29", "C30", "R13", "R12", "D1", "JP5"]
+sources = { "+3V3" = 3.32, "CORE_EN" = "PULSE(0 3 1m 1u 1u 9m 100m)" }
+params = { iload = "0.3", istep = "0.4", tstep = "6m", tlen = "1m" }
+values = { C9 = "0.7u", C11 = "15u", C12 = "6u", C13 = "0.7u", C14 = "0.8u", C15 = "6u", C16 = "0.7u" }
+
+  # On at 1 ms, off at 10 ms. In between the core goes from 0.3 A to 0.7 A for 1 ms.
+  [[circuit.analysis]]
+  name = "On, a load step, off"
+  type = "tran"
+  step = 2e-6
+  stop = 0.02
+  max_step = 2e-6
+  probes = ["CORE_EN", "+3V3_BOSON", "+1V8"]
+  checks = [
+    { probe = "+3V3_BOSON", measure = "max", to = 1.15e-3, max = 0.33 },                 # from under 10 %
+    { probe = "+3V3_BOSON", measure = "min", from = 2.1e-3, to = 9.9e-3, min = 3.14 },   # to in its range in under 1 ms
+    { probe = "+3V3_BOSON", measure = "max", max = 3.46 },
+    { probe = "+1V8", measure = "min", from = 2.1e-3, to = 9.9e-3, min = 1.71 },
+    { probe = "+1V8", measure = "max", max = 1.98 },                                     # the most a core pin may see
+    { probe = "+3V3_BOSON", measure = "final", max = 0.3 },
+    { probe = "+1V8", measure = "final", max = 0.3 },
+  ]
+
+# --- Buck U1 switching at 2.2 MHz: ripple, and the same load step ---------------------------------------------------
+# It starts with the output up and the soft start over (the .ic line), because a start of 1.5 ms takes a quarter of an hour
+# to compute. U2 is only its 53 mohm here. C7 and C8 carry 0.6 nH and 3 mohm each, for their own body and their vias
+# (*estimated*).
+
+[[circuit]]
+name = "Buck"
+refs = ["U1", "C3", "C4", "C5", "L1", "C6", "C7", "C8", "C9", "R7", "R8", "C13", "JP4", "FB1", "C11", "C12", "C15", "C16",
+        "C17", "C18", "J1"]
+sources = { "+5V" = 5.0 }
+params = { iload = "0.3", istep = "0.4", tstep = "50u", tlen = "1" }
+values = { C3 = "4u", C4 = "4u", C5 = "10u", C7 = "15u", C8 = "15u", C9 = "0.7u", C11 = "15u", C12 = "6u", C13 = "0.7u", C15 = "6u", C16 = "0.7u" }
+parasitic = [{ pin = "C7.2", henry = 0.6e-9, ohm = 0.003 }, { pin = "C8.2", henry = 0.6e-9, ohm = 0.003 }]
+spice = """
+Rsw n_3V3 n_3V3_CORE 0.053
+.ic v(n_3V3)=3.32 v(n_3V3_CORE)=3.30 v(n_3V3_BOSON)=3.29 v(n_Net_U1_FB)=0.6 v(xu1.n14556534)=1 v(xu1.ss_tr)=1.2
+"""
+
+  # The core goes from 0.3 A to 0.7 A at 50 us.
+  [[circuit.analysis]]
+  name = "Ripple and load step"
+  type = "tran"
+  step = 1e-8
+  stop = 1e-4
+  probes = ["+3V3", "+3V3_BOSON"]
+  checks = [
+    { probe = "+3V3_BOSON", measure = "pp", from = 3.5e-5, to = 4.9e-5, max = 0.060 },   # FLIR's limit
+    { probe = "+3V3_BOSON", measure = "pp", from = 8.5e-5, max = 0.060 },
+    { probe = "+3V3_BOSON", measure = "min", from = 3e-5, min = 3.14 },
+    { probe = "+3V3_BOSON", measure = "max", max = 3.46 },
+  ]

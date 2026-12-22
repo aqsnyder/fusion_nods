@@ -1,0 +1,21 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export, from the commit being exported.
+# No quantity is set: nothing is to be ordered yet. A goggle takes two flood boards and one spot board: one of each outline.
+
+[spec]
+layers = 1
+thickness = "1.0 mm aluminium core, one copper layer of 35 um"
+min_track_space = "0.2 / 0.2 mm"
+finish = "Lead-free HASL"
+solder_mask = "Black, copper side only"
+silkscreen = "White"
+min_hole = "no holes"
+
+[bom]
+no_substitution = ["SFH 4715B", "NCP15XH103F03RC"]
+
+[bom.notes]
+"SFH 4715B" = "Infrared, 858 nm. The large middle pad is the anode (ams OSRAM drawing E062.3010.91-06)."
+
+[bom.dnp_why]
+J = "Wire pad: bare copper"
+RT2 = "The right flood board has no thermistor. Both flood boards are the same, so its place stays empty"

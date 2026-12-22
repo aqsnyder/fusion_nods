@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:25:57Z",
+ "board": {
+  "file": "camera-flex.kicad_pcb",
+  "sha256": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "camera-flex.physics.toml",
+  "sha256": "4e5337bda7766c89a49d603b10714b87359527c1e34709130417ac053691e65a"
+ },
+ "command": "kicad-physics all camera-flex.kicad_pcb",
+ "check": "selftest",
+ "status": "ok",
+ "selftest": {
+  "nets_checked": 19,
+  "split": [],
+  "copper_without_pads": 0,
+  "drc_report": false,
+  "notes": [],
+  "status": "ok",
+  "plot": "copper.png"
+ }
+}

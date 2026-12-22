@@ -27,6 +27,7 @@ HW = Path(__file__).resolve().parent
 SHIFT = 0.05            # mm a pad's centre may be off before a person should look
 SIZE = 0.10             # mm a pad may be longer, shorter, wider or narrower before a person should look
 COVER = 0.6             # part of the smaller pad that the other one must cover, or the pads are different
+HEAT_PAD = {"PAD", "EP", "EPAD", "EXP", "THERMALPAD", "PPAD"}      # names of a heat pad
 TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[()]|[^\s()"]+')
 
 
@@ -89,20 +90,26 @@ def pad_box(pad, angle):
 
 
 def pads_of(footprint, on_board=False):
-    """{pad number: [(x, y, width, height), ...]} as seen from the part's own side."""
+    """{pad number: [(x, y, width, height), ...]} as seen from the part's own side. Holes without copper, which locate a
+    connector, are listed under "hole"."""
     place = numbers(first(footprint, "at")) if on_board else []
     own_angle = place[2] if len(place) > 2 else 0
     back = on_board and (first(footprint, "layer") or ["", ""])[1] == "B.Cu"
     pads = {}
     for pad in every(footprint, "pad"):
         layers = (first(pad, "layers") or [""])[1:]
+        at = numbers(first(pad, "at"))
+        if pad[2] == "np_thru_hole":
+            drill = numbers(first(pad, "drill"))[0]
+            pads.setdefault("hole", []).append((at[0], -at[1] if back else at[1], drill, drill))
+            continue
         if not any("Cu" in layer for layer in layers) or not pad[1]:
             continue
-        at = numbers(first(pad, "at"))
         angle = (at[2] if len(at) > 2 else 0) - own_angle
         cx, cy, width, height = pad_box(pad, angle)
         x, y = at[0] + cx, at[1] + cy
-        pads.setdefault(pad[1], []).append((-x if back else x, y, width, height))
+        number = re.sub(r"^0+(?=\d)", "", pad[1])          # 01 is pad 1
+        pads.setdefault(number, []).append((x, -y if back else y, width, height))
     return pads
 
 
@@ -146,7 +153,8 @@ def covered(p, q):
 
 
 def compare(ours, theirs):
-    """The best of four turns: (largest shift, largest size difference, turn, [what each pad is like])."""
+    """The best of four turns: (largest shift, largest size difference, turn, [what each pad is like]). Pads that only one
+    side has, but that lie on each other, count too: an anchor pad is MP in KiCad's library and 7 in others."""
     common = [number for number in ours if number in theirs]
     if not common:
         return None
@@ -168,6 +176,13 @@ def compare(ours, theirs):
             pairs += [(number, p, q) for p, q in zip(sorted(a), sorted(b))]
         dx = (min(p[0] - q[0] for _, p, q in pairs) + max(p[0] - q[0] for _, p, q in pairs)) / 2
         dy = (min(p[1] - q[1] for _, p, q in pairs) + max(p[1] - q[1] for _, p, q in pairs)) / 2
+        spare = [(number, box) for number in moved if number not in ours for box in moved[number]]
+        for number in (n for n in ours if n not in theirs):
+            for p in ours[number]:
+                near = min(spare, default=None, key=lambda s: math.hypot(p[0] - s[1][0] - dx, p[1] - s[1][1] - dy))
+                if near and covered(p, (near[1][0] + dx, near[1][1] + dy, *near[1][2:])) > COVER:
+                    pairs.append((f"{number} ({near[0]})", p, near[1]))
+                    spare.remove(near)
         found = []
         for number, p, q in pairs:
             shift = math.hypot(p[0] - q[0] - dx, p[1] - q[1] - dy)
@@ -186,10 +201,15 @@ def plain(text):
     return re.sub(r"[^A-Z0-9]", "", text.upper())
 
 
+def named(name, number):
+    """A connector's pins are often called ~, 7 or Pin_7: that is no name to compare."""
+    return not re.fullmatch(f"((PIN|P)?0*{re.escape(plain(number))})?", plain(name))
+
+
 def same_name(ours, theirs):
     """Pin names, where SCL/SPC is the same pin as SCL and SnapMagic calls the second GND pin GND__1."""
     ours, theirs = ({plain(name) for name in re.sub(r"__\d+$", "", text).split("/")} for text in (ours, theirs))
-    return bool(ours & theirs)
+    return bool(ours & theirs) or (ours <= HEAT_PAD and theirs <= HEAT_PAD)
 
 
 def read_zip(path):
@@ -211,7 +231,7 @@ def pins_of(library):
     """{symbol: {pin number: pin name}} of a symbol library, or of the copies in a schematic."""
     symbols = {}
     for symbol in every(library, "symbol"):
-        symbols[symbol[1]] = {first(pin, "number")[1]: first(pin, "name")[1]
+        symbols[symbol[1]] = {re.sub(r"^0+(?=\d)", "", first(pin, "number")[1]): first(pin, "name")[1]
                               for part in [symbol] + every(symbol, "symbol") for pin in every(part, "pin")}
     return symbols
 
@@ -236,10 +256,14 @@ def read_board(path):
     return parts
 
 
+def order_number(text):
+    return plain(text).lstrip("0")                  # the same Molex part is 0781715006 and 78171-5006
+
+
 def carries(fields, wanted):
     """Whether a part's order number (or value) is the downloaded part, packing suffixes aside."""
     for key in ("MPN", "Manufacturer Part Number", "Value"):
-        have = plain(fields.get(key, ""))
+        have = order_number(fields.get(key, ""))
         if len(have) >= 5 and any(have.startswith(w) or w.startswith(have) for w in wanted if len(w) >= 5):
             return True
     return False
@@ -247,7 +271,7 @@ def carries(fields, wanted):
 
 def check(zip_path, boards, ref=None):
     footprints, symbols = read_zip(zip_path)
-    wanted = [plain(zip_path.stem)] + [plain(name) for name in symbols]
+    wanted = [order_number(zip_path.stem)] + [order_number(name) for name in symbols]
     rows, seen = [], set()
     for board, parts in boards.items():
         for reference, fields, pads, names in parts:
@@ -274,7 +298,11 @@ def judge(zip_path, board, reference, fields, pads, names, footprints, symbols):
         (shift, size, turn, found), name, theirs = min(
             results, key=lambda r: (len(set(pads) ^ set(r[2])), r[0][0], r[0][1]))
         row |= {"shift": shift, "size": size, "theirs": name}
-        only_ours, only_theirs = sorted(set(pads) - set(theirs)), sorted(set(theirs) - set(pads))
+        twins = [f[0] for f in found if " (" in f[0]]
+        only_ours = sorted(n for n in set(pads) - set(theirs) if sum(t.startswith(n + " (") for t in twins) < len(outer(pads[n])))
+        only_theirs = sorted(n for n in set(theirs) - set(pads) if not any(t.endswith(f" ({n})") for t in twins))
+        if twins:
+            notes.append("the same pads under other numbers, ours (theirs): " + ", ".join(twins))
         if turn:
             notes.append(f"theirs is drawn turned by {turn} degrees")
         if size > SIZE or shift > SHIFT:
@@ -294,9 +322,9 @@ def judge(zip_path, board, reference, fields, pads, names, footprints, symbols):
             notes.append("pads only in ours: " + ", ".join(only_ours))
     if symbols and names:
         pins = max(symbols.values(), key=lambda s: len(set(s) & set(names)))
-        other = [f"{n} {names[n]} / {pins[n]}" for n in sorted(names, key=lambda n: (len(n), n))
-                 if n in pins and not same_name(names[n], pins[n])]
-        row["pins"] = f"{len(set(names) & set(pins)) - len(other)} of {len(names)}"
+        both = [n for n in sorted(names, key=lambda n: (len(n), n)) if n in pins and named(names[n], n) and named(pins[n], n)]
+        other = [f"{n} {names[n]} / {pins[n]}" for n in both if not same_name(names[n], pins[n])]
+        row["pins"] = f"{len(both) - len(other)} of {len(names)}" if both else "none, the pins have no names"
         if other:
             notes.append("pin names, ours / theirs: " + ", ".join(other))
             state = "look" if state == "ok" else state

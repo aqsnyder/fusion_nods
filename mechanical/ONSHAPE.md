@@ -44,8 +44,8 @@ python3 seal.py head 0.6                       # ways in for water wider than th
 python3 together.py                            # can it be put together: parts and screwdrivers in the way, step by step
 python3 model.py assemble                      # subassemblies, mates, eye spacing back to 64 mm
 python3 model.py mass                          # parts and masses
-python3 layout.py version "v0.8" "what changed"
-python3 boards.py v0.8                         # outlines and part positions for KiCad, in mechanical/ecad/
+python3 layout.py version "v0.9" "what changed"
+python3 boards.py v0.9                         # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
@@ -70,3 +70,4 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 | v0.5.1 wide goggle | `9e66711bbd093d878e10b9a5` | 2026-12-22 | Pod cables drawn up to board D, large parts of board D where its layout has them, one part number per shape for the grommets, strain reliefs and USB plugs. No metal part changed |
 | v0.6 wide goggle | `67d1eb350bb72be007d4cf8e` | 2026-12-22 | It goes together now: the thermal lens's O-ring moved to where it touches the lens, a stock flat cable with slack to board F, battery lid on four screws with a foam gasket. Housing, battery tray and lid changed. 367 g |
 | v0.7 wide goggle | `649bcf8b3e8a2a1650a6598f` | 2026-12-22 | KiCad board D placed with all its components, on three thermal pads to ribs on the display carrier. Only the display carrier changed. 370 g |
+| v0.8 | `512ee1db513739980ebcda78` | 2026-12-22 | KiCad board A placed with all its components, board D again with its screen connector turned round, so all five boards are the real ones. The screens stand on their heads and their tails come over board D's upper edge. The housing reaches down to the FPGA, the memory and three converters through pads. Housing, pod body, pod cover and display carrier changed. 370 g |

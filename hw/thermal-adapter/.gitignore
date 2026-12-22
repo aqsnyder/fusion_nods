@@ -1,0 +1,3 @@
+# TI's model files are not ours to pass on (spice-models/models.toml says where to get them), nor are the decks, which hold their text
+spice-models/ti/
+thermal-adapter.spice/*/inputs/*.cir

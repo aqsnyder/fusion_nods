@@ -1,0 +1,92 @@
+{
+  "boards": [
+    {
+      "name": "A main",
+      "project": "hw/main-board",
+      "units": 1,
+      "unit": "board"
+    },
+    {
+      "name": "B camera sensor",
+      "project": "hw/sensor-board",
+      "units": 3,
+      "partial": {
+        "U1": 2
+      },
+      "note": "Two for the goggle and one without the image sensor, for the first power-up."
+    },
+    {
+      "name": "C thermal flex",
+      "project": "hw/thermal-flex",
+      "units": 1,
+      "unit": "flex"
+    },
+    {
+      "name": "D screen",
+      "project": "hw/display-board",
+      "units": 2,
+      "note": "One in each pod."
+    },
+    {
+      "name": "E battery",
+      "project": "hw/battery-board",
+      "units": 1,
+      "unit": "board"
+    },
+    {
+      "name": "F buttons and light drivers",
+      "project": "hw/ui-board",
+      "units": 1,
+      "unit": "board"
+    },
+    {
+      "name": "Light boards",
+      "project": "hw/led-boards",
+      "units": 1,
+      "unit": "set of three",
+      "note": "Two flood lights and the spot light."
+    },
+    {
+      "name": "Bench adapter",
+      "project": "hw/thermal-adapter",
+      "units": 1,
+      "unit": "board",
+      "note": "For the bench prototype. In the goggle the thermal flex takes its place."
+    }
+  ],
+  "spares": {
+    "passive": {
+      "extra": 5,
+      "min": 10,
+      "round": 5
+    },
+    "other": {
+      "extra": 1
+    },
+    "by_prefix": {
+      "L": {
+        "extra": 2,
+        "min": 3,
+        "round": 1
+      },
+      "TH": {
+        "extra": 2,
+        "min": 3,
+        "round": 1
+      }
+    },
+    "overrides": {
+      "TI180J484C4": 1,
+      "IS43LQ32256B-053BLI": 1,
+      "IMX585-AAMJ1": 2,
+      "CSS1206FT3L00": 3
+    }
+  },
+  "notes": [
+    "One goggle and the bench adapter. A proposal: nothing is ordered.",
+    "Need is the fitted places on a board times the boards built. Buy adds five of each resistor and capacitor, at least ten and in fives, two of each coil, and one spare of everything else.",
+    "No spare of the FPGA, the memory or the image sensor, because they cost the most.",
+    "Prices and stock are read only where catalog.json says so. For the rest, load upload.csv into a distributor's BOM tool.",
+    "The two camera flexes carry no parts. Screens, lenses, thermal core, cables, cells and everything mechanical are in bom/goggle-parts.csv."
+  ]
+}

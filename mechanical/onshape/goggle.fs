@@ -267,7 +267,8 @@ function element(context is Context, id is Id, a is array, b is array, R)
     opDeleteBodies(context, id + "del", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
 }
 
-// a flat cable folded in the f-z plane: runs = [[f, z from, z to], ...], joined by half-turn bends; t = thickness
+// a flat cable folded in the f-z plane: runs = [[f, z from, z to], ...], or with the f of the far end as a fourth number, joined by
+// half-turn bends; t = thickness
 function folded(context is Context, id is Id, x0, x1, runs is array, t)
 {
     const S = function(f, z) { return vector(f, -z) * mm; };
@@ -279,13 +280,14 @@ function folded(context is Context, id is Id, x0, x1, runs is array, t)
         {
             const r = runs[i];
             const up = r[2] > r[1] ? 1 : -1;
-            const o = r[0] - side * up * t / 2;
-            skLineSegment(sk, "l" ~ side ~ "n" ~ i, { "start" : S(o, r[1]), "end" : S(o, r[2]) });
+            const last = size(r) > 3 ? r[3] : r[0];
+            const o = last - side * up * t / 2;
+            skLineSegment(sk, "l" ~ side ~ "n" ~ i, { "start" : S(r[0] - side * up * t / 2, r[1]), "end" : S(o, r[2]) });
             if (i < n - 1)
             {
                 const q = runs[i + 1][0];
                 const o2 = q + side * up * t / 2;
-                const rad = abs(q - r[0]) / 2 + side * up * (q > r[0] ? 1 : -1) * t / 2;
+                const rad = abs(q - last) / 2 + side * up * (q > last ? 1 : -1) * t / 2;
                 skArc(sk, "a" ~ side ~ "n" ~ i, { "start" : S(o, r[2]), "mid" : S((o + o2) / 2, r[2] + up * rad), "end" : S(o2, r[2]) });
             }
         }
@@ -313,7 +315,7 @@ function cable(context is Context, id is Id, pts is array, r)
 }
 
 // ================================================================ display pod
-const POD = [18.3, -16.7, 14.3];                    // half width, bottom and top of the box around the screen
+const POD = [18.3, -16.7, 15.0];                    // half width, bottom and top of the box around the screen
 const PODSCR = [[15.2, 11.1], [-15.2, 11.1], [15.2, -13.4], [-15.2, -13.4]];
 
 // carrier and board D share this outline, less their own notches; the carrier also has posts, up to f = post, and ribs
@@ -364,7 +366,8 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         rbox(context, p + "a" + "lug2", -9, 9, p2[0] - 2.9, p2[0] + 2.9, 12, p2[1] + 2.1, 1.2, "x");
         cylF(context, p + "a" + "drag", 0, p1[1], p1[0] - 5.6, p1[0], 2.5);
         cylF(context, p + "c" + "bore", 0, 0, thr - 2, seat - 0.9, 17.6);               // M36 x 0.75 - 6H, minor diameter
-        rbox(context, p + "c" + "window", -12.5, 12.5, seat - 1, seat + 0.1, -14.6, 12.0, 1.5, "f");        // for the screen and the fold of its tail
+        rbox(context, p + "c" + "window", -12.5, 12.5, seat - 1, seat + 0.1, -12.0, 13.0, 1.5, "f");        // for the screen
+        rbox(context, p + "c" + "fold", -11.4, 11.4, seat - 1.4, cv + 1, 9.0, 14.15, 1.5, "f");             // for the first fold of its tail, open to the front
         cylF(context, p + "c" + "lead", 0, 0, thr - 2, thr + 1, 18.65);
         rbox(context, p + "c" + "cav", -16.9, 16.9, seat, cv + 1, -15.3, 12.9, 2.0, "f");
         cylX(context, p + "c" + "pin1", p1[0], p1[1], -10, 10, 1.53);
@@ -429,25 +432,30 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         finish(context, p);
         label(context, B(p), "FN-105", "Eyecup", C_SIL, "Silicone 50A", SIL);
 
-        // ---- FN-106 display carrier: the panel is bonded to it, its tail folds under the lower edge
+        // ---- FN-106 display carrier: the panel is bonded to it with its tail at the top, and the tail folds over the upper edge
         p = id + "carrier";
         podPlate(context, p, seat, seat + 1, dr);
-        rbox(context, p + "c" + "tail", -10.8, 10.8, seat - 1, seat + 2, -18, -12.7, 1.0, "f");
+        rbox(context, p + "c" + "tail", -10.8, 10.8, seat - 1, seat + 2, 12.2, 18, 0.4, "f");
+        rbox(context, p + "c" + "lean", -10.8, 10.8, seat + 0.55, seat + 2, 8.6, 18, 0.9, "f");             // the tail leans in here, so its fold stays low
         finish(context, p);
         label(context, B(p), "FN-106", "Display carrier", C_AL2, "Aluminium 6061-T6", AL);
 
         if (definition.draw == PodDraw.MADE)
             return;
 
-        // ---- FN-302 screen and its tail. Outline from the seller's page; the tail is folded behind the carrier
+        // ---- FN-302 screen and its tail. Outline from the seller's page. The screen stands on its head, so that its tail comes
+        // over board D's upper edge with the contacts towards the board; its scan direction turns the picture back
         p = id + "panel";
-        block(context, p + "a" + "p", -10.545, 10.545, pf, seat, -12.1, 10.5);
+        block(context, p + "a" + "p", -10.545, 10.545, pf, seat, -10.5, 12.1);
         shop(context, B(p), "FN-302", "Screen, 1.03 inch micro-OLED 2560 x 2560", C_CHIP, 2);
         p = id + "active";
         block(context, p + "a" + "p", -9.216, 9.216, pf - 0.04, pf - 0.005, -9.216, 9.216);
         label(context, B(p), "FN-302", "Screen, lit area", [0.15, 0.55, 0.95, 1], "None", 0.01);
         p = id + "tail";
-        folded(context, p, -10.2, 10.2, [[seat - 0.2, -12.12, -13.4], [seat + 1.45, -13.4, 0.4], [seat + 3.05, 0.4, -11.0], [seat + 4.65, -11.0, 9.4], [df + 0.75, 9.4, 4.05]], 0.12);
+        folded(context, p, -10.2, 10.2, [[seat - 0.8, 12.12, 13.1], [seat + 0.63, 13.1, -13.0, seat + 3.2], [seat + 4.6, -13.0, 9.4], [df + 0.35, 9.4, 4.45]], 0.12);
+        for (var s in [1, -1])                      // narrower for its connector
+            block(context, p + "c" + ("n" ~ s), s > 0 ? 8.2 : -11, s > 0 ? 11 : -8.2, dr, df + 2, 2, 12);
+        finish(context, p);
         label(context, B(p), "FN-302", "Screen tail", C_FLEX, "Polyimide flex", 1.9);
 
         // ---- FN-202 board D
@@ -641,8 +649,12 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         const chinScr = [[42.2, fr + 3.7], [-44.4, fr + 3.7], [44.4, fc - 3.7], [-44.4, fc - 3.7]];         // bottom cover to housing
         const midScr = [[19.4, 57.0], [-19.4, 57.0], [19.4, 76.2], [-19.4, 76.2]];                      // through board A as well
         const nz = zg + 2.2;                        // pod cables: through the chin's rear wall just under board A, then along it
-        const podA = [29.0, -18.6];                 // to their connectors, left and right
+        const podA = [[29.0, 67.8], [-18.6, 67.4]]; // to their connectors, left and right
         const mainScr = [[27.0, 74.4], [-42.8, 68]];                                                        // hold board A on their own
+        const fpga = [-0.4, 68.8, 1.4, 1.0];        // centre on board A, height at most (Efinix packaging guide 5.2, figure 35), boss over it
+        const conv = [-22.6, 65.8, 69.8, 0.75];     // an arm of that boss over the converters U7 and U9, 1.6 mm high at most
+        const mem = [19.6, 63.4, 74.5, 1.3];        // another over the memory U2, 1.1 mm high at most; behind it the spot light's wires come down
+        const lone = [-35.4, 71.5];                 // and a small boss of its own over the converter U11
         const gland = [61.2, 17.0];                 // battery cable
         const s0 = 43.4;                            // button cover, rear and front end
         const s1 = 71.8;
@@ -664,8 +676,8 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             block(context, p + "a" + ("ear" ~ n), s > 0 ? X - 1.5 : -50.4, s > 0 ? 50.4 : -X + 1.5, fb, fr + 1, zb, zb + 2.1);
             rbox(context, p + "a" + ("in1" ~ n), s > 0 ? 12.6 : -17.4, s > 0 ? 17.4 : -12.6, p1[0] - 3.2, fb + 1, zb - 0.1, zb + 6, 1.5, "x");
             rbox(context, p + "a" + ("out1" ~ n), s > 0 ? 46.6 : -50.4, s > 0 ? 50.4 : -46.6, p1[0] - 3.2, fb + 2, zb - 0.1, zb + 6, 1.5, "x");
-            rbox(context, p + "a" + ("in2" ~ n), s > 0 ? 12.6 : -17.4, s > 0 ? 17.4 : -12.6, p2[0] - 2.8, p2[0] + 2.9, p2[1] - 2.5, zb + 2, 1.0, "x");
-            rbox(context, p + "a" + ("out2" ~ n), s > 0 ? 46.6 : -50.4, s > 0 ? 50.4 : -46.6, p2[0] - 2.8, p2[0] + 2.9, p2[1] - 2.5, zb + 2, 1.0, "x");
+            rbox(context, p + "a" + ("in2" ~ n), s > 0 ? 12.6 : -17.4, s > 0 ? 17.4 : -12.6, p2[0] - 2.8, p2[0] + 2.9, p2[1] - 2.3, zb + 2, 0.8, "x");
+            rbox(context, p + "a" + ("out2" ~ n), s > 0 ? 46.6 : -50.4, s > 0 ? 50.4 : -46.6, p2[0] - 2.8, p2[0] + 2.9, p2[1] - 2.3, zb + 2, 0.8, "x");
         }
         block(context, p + "a" + "heel", X - 1, XC, fr, fr + 4.2, zb, zb + 2.1);                  // squares the chin's corner under the button cover
         cylF(context, p + "a" + "nose", 0, tz, fw - 0.1, fw + 6, 12.5);
@@ -729,6 +741,10 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         for (var i = 0; i < 2; i += 1)
             cylZ(context, p + "p" + ("bb" ~ i), mainScr[i][0], mainScr[i][1], mz + 1.6, zb + 0.3, 2.2);
         block(context, p + "p" + "bx", -XC + 1, mainScr[1][0], mainScr[1][1] - 2.2, mainScr[1][1] + 2.2, mz + 1.6, zb + 0.3);
+        block(context, p + "p" + "fpga", fpga[0] - 9, fpga[0] + 9.4, fpga[1] - 9, fpga[1] + 9, zb - fpga[3], zb + 0.3);      // the FPGA's thermal pad sits on this
+        block(context, p + "p" + "conv", conv[0], fpga[0] - 8.9, conv[1], conv[2], zb - conv[3], zb + 0.3);                      // and those of two converters on this
+        block(context, p + "p" + "mem", fpga[0] + 9.3, mem[0], mem[1], mem[2], zb - mem[3], zb + 0.3);
+        block(context, p + "p" + "lone", lone[0] - 2.1, lone[0] + 2.1, lone[1] - 2.1, lone[1] + 1.0, zb - conv[3], zb + 0.3);          // ends where the flood light's board passes it on its way in
         for (var i = 0; i < 4; i += 1)
             cylX(context, p + "p" + ("sb" ~ i), sideScr[i][0], sideScr[i][1], X - 0.3, y0, i == 0 ? 1.45 : 1.75);      // the first one is beside the light connector
         for (var s in [1, -1])                                                                    // the flood light boards are bonded to these
@@ -743,6 +759,8 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         }
         for (var i = 0; i < 2; i += 1)
             cylZ(context, p + "d" + ("bb" ~ i), mainScr[i][0], mainScr[i][1], mz + 1, mz + 5.5, 0.8);
+        for (var i = 0; i < 2; i += 1)              // flats on two posts, 0.6 mm clear of board A's memory
+            block(context, p + "d" + ("me" ~ i), midScr[0][0] - 2.5, midScr[0][0] + 2.5, [58.7, 73.5][i], [59.7, 74.5][i], mz + 1, i == 0 ? zb : zb - mem[3]);
         for (var s in [1, -1])
         {
             cylF(context, p + "d" + ("fa" ~ s), s * flood[0], flood[1], fc - 4, fc + 1, 2.8);
@@ -927,9 +945,11 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             const o = V(context, "ipd") / 2 + POD[0];
             p = id + ("pcab" ~ n);
             const to = s > 0 ? podA[0] : podA[1];
+            const low = zg + 1.25;                  // the bundle lies on the bottom cover, clear of parts 1.2 mm high under board A
             cable(context, p, [[s * (e + 3), cf, -1], [s * (e - 2.8), cf, -1], [s * 10.4, 46.4, 7], [s * 10.4, 47.6, nz], [s * 10.4, 52.8, nz]], 1.6);
-            cable(context, p + "in", [[s * 10.4, 52.4, nz], [s * 10.4, 54.2, zg + 1.35], [s * 10.4, 62.6, zg + 1.35], [to, 62.6, zg + 1.35]], 1.2);
-            block(context, p + "f" + "fan", to - 9, to + 9, 62.2, 65.55, mz - 1.3, mz - 0.6);
+            cable(context, p + "in", [[s * 10.4, 52.4, nz], [s * 10.4, 54.2, low], [s * 10.4, 62.6, low], [to[0], 62.6, low]], 1.1);
+            const q = to[1] - 3.1;                  // from the bundle the wires fan out and climb to the connector's mouth
+            prism(context, p + "f" + "fan", "x", [[q, mz - 0.5], [q - 0.8, mz - 1.3], [61.9, mz - 1.3], [61.9, mz - 1.6], [q - 0.68, mz - 1.6], [q, mz - 0.92]], to[0] - 5.95, to[0] + 5.95);
             // in the pod the wires lie flat, over the low parts between board D's two connectors
             const ax = s * V(context, "ipd") / 2;
             const ff = V(context, "d_rear") + 1.45;
@@ -981,13 +1001,12 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         pocketCorners(context, p + "pc", B(p + "a"), "z", mz, mz + 1.6, 1.0);
         label(context, B(p), "FN-204", "Board A, main", C_PCB, "FR4", FR4);
         const t = mz + 1.6;
-        const fpga = [0, 68.8];
         // name, x, f, width along x, depth along f, height, 1 = connector
-        const top = [["Ti180 FPGA, J484", fpga[0], fpga[1], 18, 18, 2.4, 0], ["LPDDR4 memory", 14.3, 66.65, 10, 14.5, 1.1, 0], ["Microcontroller", 26.5, 64.0, 7, 7, 0.9, 0], ["Motion sensor", 34, 72.5, 3, 2.5, 0.9, 0],
-                ["Configuration flash", -14.0, 62.5, 6, 5, 0.8, 0], ["Battery cable connector", -34, 66, 9.0, 4.5, 1.6, 1], ["Board F connector FH12-20S", 35.6, 62.5, 5.6, 13.1, 2.0, 1],
-                ["Converter", -14, 73.5, 3, 2.8, 1.6, 0], ["Converter", -24.5, 73.5, 3, 2.8, 1.6, 0], ["Converter", -29.5, 73.5, 3, 2.8, 1.6, 0], ["Converter", -34.5, 73.5, 3, 2.8, 1.6, 0], ["Converter", -24.5, 62, 3, 2.8, 1.6, 0]];
-        const bot = [["Thermal flex connector FH26-39S", 0, 57.7, 13.2, 3.3, 1.0, 1], ["Camera flex connector FH26-39S", cx, 57.7, 13.2, 3.3, 1.0, 1], ["Camera flex connector FH26-39S", -cx, 57.7, 13.2, 3.3, 1.0, 1],
-                ["Pod cable connector with its plug", podA[0], 68.7, 19, 6.2, 1.1, 1], ["Pod cable connector with its plug", podA[1], 68.7, 19, 6.2, 1.1, 1]];
+        const top = [["Ti180 FPGA, J484", fpga[0], fpga[1], 18, 18, fpga[2], 0], ["LPDDR4 memory", 14.3, 66.6, 10, 14.5, 1.1, 0], ["Microcontroller", 26.5, 64.0, 7, 7, 0.9, 0], ["Motion sensor", 34, 72.9, 3, 2.5, 0.9, 0],
+                ["Battery cable connector", -34, 65.7, 9.0, 4.5, 1.6, 1], ["Board F connector FH12-20S", 35.6, 62.8, 5.6, 13.1, 2.0, 1],
+                ["Converter", -12.4, 74.9, 2.8, 3, 1.6, 0], ["Converter", -13, 67.8, 2.8, 3, 1.6, 0], ["Converter", -20.6, 67.8, 2.8, 3, 1.6, 0], ["Converter", -26.9, 75.4, 2.8, 3, 1.6, 0], ["Converter", -35.4, 71.5, 2.8, 3, 1.6, 0], ["Converter", -31.8, 58.9, 2.8, 3, 1.6, 0], ["Converter", -37, 58.9, 2.8, 3, 1.6, 0]];
+        const bot = [["Configuration flash", -13.4, 60.85, 6, 5, 0.8, 0], ["Thermal flex connector FH26-39S", 0, 57.7, 13.2, 3.3, 1.0, 1], ["Camera flex connector FH26-39S", cx, 57.7, 13.2, 3.3, 1.0, 1], ["Camera flex connector FH26-39S", -cx, 57.7, 13.2, 3.3, 1.0, 1],
+                ["Pod cable connector with its plug", podA[0][0], podA[0][1], 19, 6.2, 1.1, 1], ["Pod cable connector with its plug", podA[1][0], podA[1][1], 19, 6.2, 1.1, 1]];
         for (var side in [["top", top, t], ["bot", bot, mz]])
             for (var i = 0; i < size(side[1]); i += 1)
             {
@@ -1010,8 +1029,18 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         finish(context, p);
         label(context, B(p), "FN-120", "USB plug, head unit", C_SIL, "Silicone 50A", SIL);
         p = id + "pad";
-        block(context, p + "a" + "p", fpga[0] - 9, fpga[0] + 9, fpga[1] - 9, fpga[1] + 9, t + 2.4, zb);
+        block(context, p + "a" + "p", fpga[0] - 9, fpga[0] + 9, fpga[1] - 9, fpga[1] + 9, t + fpga[2], zb - fpga[3]);
         label(context, B(p), "FN-115", "Thermal pad, 0.7 mm", [0.75, 0.55, 0.75, 1], "Gap filler", 2.6);
+        for (var i = 0; i < 3; i += 1)
+        {
+            const c = [[-13.0, 67.8], [-20.6, 67.8], lone][i];
+            p = id + ("padc" ~ i);
+            block(context, p + "a" + "p", c[0] - 1.5, c[0] + 1.5, c[1] - 1.6, c[1] + (i == 2 ? 0.9 : 1.6), t + 1.6, zb - conv[3]);
+            label(context, B(p), "FN-115", "Thermal pad, 0.75 mm", [0.75, 0.55, 0.75, 1], "Gap filler", 2.6);
+        }
+        p = id + "padm";
+        block(context, p + "a" + "p", 9.5, 19.1, mem[1] + 0.2, 73.6, t + 1.1, zb - mem[3]);
+        label(context, B(p), "FN-115", "Thermal pad, 0.7 mm, memory", [0.75, 0.55, 0.75, 1], "Gap filler", 2.6);
 
         // ---- FN-206 board F and the buttons
         p = id + "bf";

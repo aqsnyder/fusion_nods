@@ -1,0 +1,162 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T13:54:48Z",
+ "board": {
+  "file": "thermal-flex.kicad_pcb",
+  "sha256": "4d0d80600799e8ff3aa5e931552c985846530b64d46d3f96a72093be2e8365f6",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "thermal-flex.physics.toml",
+  "sha256": "96727b7c49a721c05c9184165c6f4c4ccd7b5ba08b2c377177ec8aabc120403c"
+ },
+ "command": "kicad-physics all thermal-flex.kicad_pcb",
+ "check": "returns",
+ "status": "ok",
+ "returns": {
+  "status": "ok",
+  "track_mm": 863.7,
+  "off_mm": 42.7,
+  "layers": [
+   {
+    "layer": "F.Cu",
+    "planes": [
+     "B.Cu"
+    ],
+    "track_mm": 863.7,
+    "off_mm": 42.7
+   }
+  ],
+  "planes": [
+   {
+    "layer": "B.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 435.3
+   }
+  ],
+  "findings": [
+   {
+    "kind": "gap",
+    "net": "CORE_RESET_N",
+    "layer": "F.Cu",
+    "x": 138.0,
+    "y": 104.8,
+    "run_mm": 0.07,
+    "what": "over a gap in GND on B.Cu",
+    "way_mm": 37.2,
+    "n": 1,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "CMOS_D5",
+    "layer": "F.Cu",
+    "x": 138.5,
+    "y": 103.656,
+    "run_mm": 2.44,
+    "what": "over a gap in GND on B.Cu",
+    "way_mm": 31.2,
+    "n": 2,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "CMOS_D6",
+    "layer": "F.Cu",
+    "x": 139.2,
+    "y": 104.8,
+    "run_mm": 0.07,
+    "what": "over a gap in GND on B.Cu",
+    "way_mm": 18.9,
+    "n": 3,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "CORE_EXT_SYNC",
+    "layer": "F.Cu",
+    "x": 145.429,
+    "y": 102.771,
+    "run_mm": 2.26,
+    "what": "over a gap in GND on B.Cu",
+    "way_mm": 10.7,
+    "n": 4,
+    "accepted": true
+   },
+   {
+    "kind": "gap",
+    "net": "CORE_RESET_N",
+    "layer": "F.Cu",
+    "x": 137.6,
+    "y": 103.0,
+    "run_mm": 0.48,
+    "what": "over a gap in GND on B.Cu",
+    "way_mm": 8.0,
+    "n": 5,
+    "accepted": true
+   },
+   {
+    "kind": "off",
+    "net": "CMOS_D11",
+    "layer": "F.Cu",
+    "x": 141.8,
+    "y": 103.477,
+    "run_mm": 4.2,
+    "what": "off the edge of GND on B.Cu",
+    "n": 6,
+    "accepted": true
+   },
+   {
+    "kind": "off",
+    "net": "CMOS_D9",
+    "layer": "F.Cu",
+    "x": 141.2,
+    "y": 103.518,
+    "run_mm": 4.12,
+    "what": "off the edge of GND on B.Cu",
+    "n": 7,
+    "accepted": true
+   }
+  ],
+  "listed": 0,
+  "accepted": 7,
+  "counts": {
+   "split": 0,
+   "gap": 5,
+   "off": 2,
+   "via": 0
+  },
+  "layer_changes": {
+   "judged": 0
+  },
+  "max_listed": 0,
+  "settings": {
+   "plane_mm2": 50.0,
+   "min_way_mm": 2.0,
+   "min_run_mm": 2.0,
+   "via_reach_mm": 5.0
+  },
+  "notes": [
+   "B.Cu has no plane on a layer next to it, so its 129 mm of track were not screened"
+  ],
+  "plots": [
+   "returns_F_Cu.png"
+  ]
+ },
+ "returns_since": {
+  "record": "2026-12-22T13:28:53Z",
+  "board_changed": true,
+  "new": [],
+  "gone": [],
+  "was_listed": 0
+ }
+}

@@ -35,8 +35,8 @@ _autosave-*
 
 # Study records (kicad-physics, kicad-spice): report.md, the pictures and summary.json are committed. report.html says
 # the same as report.md with every picture inside it, and is rebuilt by each run.
-*.physics/**/report.html
-*.spice/**/report.html
+**/*.physics/**/report.html
+**/*.spice/**/report.html
 
 # kicad-order-sheet's workbook holds the same rows as the CSV files beside it, which are committed
 order-sheet.xlsx

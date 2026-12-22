@@ -1,0 +1,49 @@
+# Physics checks of the thermal flex, for kicad-physics. No converter here, so no loops: supply drop, heat, the lines'
+# impedance and their ground plane.
+
+[rails]
+temp_C = 60                                        # inside the housing
+
+# 0.7 A at the core, its shutter included: the figure every board of the goggle is built for.
+[[rail]]
+name = "+3V3_CORE: the tail's five contacts to the core's four pins"
+from = ["J2:2", "J2:3", "J2:4", "J2:5", "J2:6"]
+loads = { "J1:2" = 0.175, "J1:4" = 0.175, "J1:6" = 0.175, "J1:8" = 0.175 }
+max_drop_mV = 30
+
+[[rail]]
+name = "GND: the core's return to the tail"
+from = ["J1:1", "J1:3", "J1:5", "J1:7", "J1:10", "J1:13", "J1:19", "J1:20", "J1:29", "J1:30", "J1:39", "J1:40", "J1:49",
+        "J1:50", "J1:59", "J1:60", "J1:69", "J1:70", "J1:79"]
+to = ["J2:1", "J2:7", "J2:10", "J2:21", "J2:31", "J2:33", "J2:39"]
+current_A = 0.7
+max_drop_mV = 10
+
+# 90 ohm all the way down the flex. Off the target are the 4.7 mm at the core's connector, where the two lines come from the odd
+# row on the back and are not yet beside each other: too short to matter at 480 Mbit/s.
+[[line]]
+name = "USB pair"
+pair = ["USB_D_P", "USB_D_N"]
+ohm = 90
+allow_mm = 5.0
+
+[[line]]
+name = "Pixel clock"
+nets = ["CMOS_PCLK"]
+
+# At the core's connector the odd row of pins reaches the tail on the back copper, under the even row, so the ground plane is
+# cut there for 2 to 4 mm. These six lines cross those cuts: 27 MHz data and slow control lines. The pixel clock, the syncs
+# and the USB pair do not, and are left out of the list on purpose.
+[returns]
+accept = ["CMOS_D5", "CMOS_D6", "CMOS_D9", "CMOS_D11", "CORE_RESET_N", "CORE_EXT_SYNC"]
+max_listed = 0
+
+[thermal]
+mesh = 0.25
+
+[[heat]]
+name = "Core at 0.7 A, air in the housing at 60 C"
+rails = true
+ambient_C = 60
+h_W_m2K = 5
+max_C = 70

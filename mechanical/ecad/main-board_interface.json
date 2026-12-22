@@ -2,8 +2,8 @@
   "board": "A",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.7",
-    "version_id": "649bcf8b3e8a2a1650a6598f",
+    "version": "v0.8",
+    "version_id": "512ee1db513739980ebcda78",
     "tab": "Sensor head"
   },
   "units": "mm",
@@ -55,8 +55,16 @@
   "height_limits": {
     "top": [
       {
-        "where": "FPGA, under a 0.7 mm pad that takes its heat into the housing",
-        "max_mm": 2.4
+        "where": "18 x 18 mm round x = 0.4, y = 2.2: the FPGA (1.4 at most), under a 0.7 mm pad and a boss of the housing",
+        "max_mm": 1.4
+      },
+      {
+        "where": "x = 9.3 to 22.6, y = -0.8 to 3.2, and 4.2 x 3.1 mm round x = 35.4, y = 4.4: converters under 0.75 mm pads",
+        "max_mm": 1.6
+      },
+      {
+        "where": "x = -19.6 to -8.9, y = -3.2 to 7.9: the memory, under a 0.7 mm pad",
+        "max_mm": 1.1
       },
       {
         "where": "elsewhere",
@@ -73,8 +81,8 @@
         "max_mm": 2.0
       },
       {
-        "where": "the strip y = -6.5 to -1.5, where the pod cables cross to their connectors",
-        "max_mm": 1.0
+        "where": "the strip y = -5.5 to -1, where the pod cables cross to their connectors, and two lanes at x = +-10.4, 3 mm wide, from there to the rear edge",
+        "max_mm": 1.2
       },
       {
         "where": "the USB-C socket at the front edge; it stands 1 mm proud of the board",
@@ -118,11 +126,24 @@
       "height": 1.0
     },
     {
+      "part": "Configuration flash",
+      "side": "bottom",
+      "at": [
+        13.4,
+        -5.75
+      ],
+      "size": [
+        6.0,
+        5.0
+      ],
+      "height": 0.8
+    },
+    {
       "part": "Pod cable connector with its plug",
       "side": "bottom",
       "at": [
         -29.0,
-        2.1
+        1.2
       ],
       "size": [
         19.0,
@@ -135,7 +156,7 @@
       "side": "bottom",
       "at": [
         18.6,
-        2.1
+        0.8
       ],
       "size": [
         19.0,
@@ -174,7 +195,7 @@
       "side": "top",
       "at": [
         34.0,
-        -0.6
+        -0.9
       ],
       "size": [
         9.0,
@@ -187,7 +208,7 @@
       "side": "top",
       "at": [
         -35.6,
-        -4.1
+        -3.8
       ],
       "size": [
         5.6,
@@ -196,28 +217,15 @@
       "height": 2.0
     },
     {
-      "part": "Configuration flash",
-      "side": "top",
-      "at": [
-        14.0,
-        -4.1
-      ],
-      "size": [
-        6.0,
-        5.0
-      ],
-      "height": 0.8
-    },
-    {
       "part": "Converter",
       "side": "top",
       "at": [
-        14.0,
-        6.9
+        12.4,
+        8.3
       ],
       "size": [
-        3.0,
-        2.8
+        2.8,
+        3.0
       ],
       "height": 1.6
     },
@@ -225,12 +233,12 @@
       "part": "Converter",
       "side": "top",
       "at": [
-        24.5,
-        -4.6
+        13.0,
+        1.2
       ],
       "size": [
-        3.0,
-        2.8
+        2.8,
+        3.0
       ],
       "height": 1.6
     },
@@ -238,12 +246,12 @@
       "part": "Converter",
       "side": "top",
       "at": [
-        24.5,
-        6.9
+        20.6,
+        1.2
       ],
       "size": [
-        3.0,
-        2.8
+        2.8,
+        3.0
       ],
       "height": 1.6
     },
@@ -251,12 +259,12 @@
       "part": "Converter",
       "side": "top",
       "at": [
-        29.5,
-        6.9
+        26.9,
+        8.8
       ],
       "size": [
-        3.0,
-        2.8
+        2.8,
+        3.0
       ],
       "height": 1.6
     },
@@ -264,12 +272,38 @@
       "part": "Converter",
       "side": "top",
       "at": [
-        34.5,
-        6.9
+        31.8,
+        -7.7
       ],
       "size": [
-        3.0,
-        2.8
+        2.8,
+        3.0
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        35.4,
+        4.9
+      ],
+      "size": [
+        2.8,
+        3.0
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        37.0,
+        -7.7
+      ],
+      "size": [
+        2.8,
+        3.0
       ],
       "height": 1.6
     },
@@ -278,7 +312,7 @@
       "side": "top",
       "at": [
         -14.3,
-        0.05
+        0.0
       ],
       "size": [
         10.0,
@@ -304,7 +338,7 @@
       "side": "top",
       "at": [
         -34.0,
-        5.9
+        6.3
       ],
       "size": [
         3.0,
@@ -316,14 +350,14 @@
       "part": "Ti180 FPGA, J484",
       "side": "top",
       "at": [
-        0.0,
+        0.4,
         2.2
       ],
       "size": [
         18.0,
         18.0
       ],
-      "height": 2.4
+      "height": 1.4
     }
   ],
   "notes": [
