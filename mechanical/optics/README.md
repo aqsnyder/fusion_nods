@@ -1,7 +1,8 @@
 # Eyepiece ray trace
 
 Designs the lens between each screen and each eye, checks it in two independent programs, and tests how much making error it
-survives. Results and what they mean for the goggle: [docs/display-optics.md](../../docs/display-optics.md).
+survives. Results and what they mean for the goggle: [docs/display-optics.md](../../docs/display-optics.md). The goggle uses
+`pancake-20` (D-29). `illuminator.py` does the same job for the infrared lights: [docs/low-light.md](../../docs/low-light.md#illuminator).
 
 ## Run it
 
@@ -13,6 +14,7 @@ cd mechanical/optics
 ~/optics/bin/python check.py pancake-12@20          # the same lens held 20 mm from the eye
 ~/optics/bin/python tolerance.py pancake-20         # 400 builds with random making errors
 ~/optics/bin/python figures.py layout spots sharpness coverage
+~/optics/bin/python illuminator.py --check          # beam, range and eye safety of the three infrared LEDs
 ```
 
 | File | What it does |
@@ -22,6 +24,7 @@ cd mechanical/optics
 | `designs.py`, `designs/*.json` | The prescriptions: radius, aspheric terms, thickness, material and clear radius of every face |
 | `check.py`, `results/*.json` | [Optiland](https://github.com/HarrisonKramer/optiland) scores the design; [RayOptics](https://github.com/mjhoptics/ray-optics) traces 45 of the same rays again |
 | `tolerance.py` | Off-centre, tilted, wedged, too thick, wrong radius, wrong glass: 400 builds, refocused each time |
+| `illuminator.py` | The three infrared LEDs: light on the scene against the camera's picture, range against moonlight, IEC 62471 eye safety |
 | `figures.py` | The pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |
 
 ## How it works
@@ -40,7 +43,7 @@ half way to the rim. The search now measures every gap at four radii, not only a
 
 | Design | View | Eye relief | Lens to screen | Lens diameter | Glass and plastic |
 |---|---|---|---|---|---|
-| `eyepiece-40` | 38 x 30° (today's picture) | 22 mm | 28 mm | 30 mm | 28 g |
+| `eyepiece-40` | 38 x 30° (the two-tube layout's picture) | 22 mm | 28 mm | 30 mm | 28 g |
 | `eyepiece-50` | 50° across | 22 mm | 29 mm | 31 mm | 30 g |
 | `pancake-12` | 90° across | 12 mm | 10 mm | 34 mm | 6 g |
 | `pancake-20` | 72° across | 20 mm | 19 mm | 38 mm | 15 g |

@@ -1,0 +1,36 @@
+(version 1)
+# fab-profile: jlcpcb-aluminium
+# fab-name: JLCPCB aluminium core
+# copper-layers: 1-2
+# JLCPCB aluminium core board, one copper layer, 35 um (1 oz) copper, 1.0 mm. KiCad has no one-layer board: B.Cu stays empty.
+# Sources (checked 2026-12-22):
+#   https://jlcpcb.com/pcb-fabrication/metal-core-pcb (0.10/0.10 mm track and space, 0.65 mm smallest drill, no plated
+#     holes, boards from 5 x 5 mm, 0.8 to 1.6 mm thick, white or black mask, HASL)
+#   https://www.pcbway.com/aluminum-pcb.html (4 mil track and space, 0.8 mm smallest hole), so a board that keeps the
+#     numbers below can go to either
+#
+# Board Setup > Constraints. hw/fab.py writes these into the project. They are floors: net class clearances and
+# widths above them still apply.
+# board-setup: min_clearance 0.2
+# board-setup: min_track_width 0.2
+# board-setup: min_through_hole_diameter 0.8
+# board-setup: min_via_diameter 0.8
+# board-setup: min_via_annular_width 0.1
+# board-setup: min_hole_clearance 0.3
+# board-setup: min_hole_to_hole 0.5
+# board-setup: min_copper_edge_clearance 0.3
+# board-setup: min_text_height 0.8
+# board-setup: min_text_thickness 0.15
+#
+# Notes:
+# - 0.2 mm is wider than either fab needs. The insulation under the copper is thin and the core is live metal, so there
+#   is nothing to gain from less.
+# - Neither page gives a copper to edge distance. 0.3 mm is our number: the edge of the core is bare metal.
+
+(rule "jlcpcb-aluminium: no copper on the back"
+	(constraint disallow track via zone)
+	(layer "B.Cu"))
+
+# ==== Board rules ====
+# This board's own rules go below. hw/fab.py keeps them when you switch fabs. When a rule here and a
+# fab rule above match the same objects, the rule here wins (KiCad: later rules take precedence).

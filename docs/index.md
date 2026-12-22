@@ -20,30 +20,33 @@ not to be taken, shipped or sold abroad without a licence. See [Export control](
 ## The idea in one paragraph
 
 Fielded fusion goggles put a thermal image on top of an image-intensifier tube. This project does the same with
-a digital low-light sensor in place of the tube. Each eye gets a Sony IMX585 mono sensor behind a 12 mm lens, a
-Sony ECX335S micro-OLED and an eyepiece, set up for exactly 1.00x magnification over a 40 x 31 degree field. One
-Teledyne FLIR Boson+ 640 thermal core sits on the centreline and is warped into both eyes as an overlay. An
-Efinix Ti180 FPGA carries every pixel from sensor to panel without a frame buffer in the low-light path, which
-is what keeps the delay under 5 ms. A small microcontroller handles the controls, calibration and battery. The
-battery rides on the back of the helmet as a counterweight.
+a digital low-light sensor in place of the tube. Two Sony IMX585 mono cameras sit on the brow, 62 mm apart. Each eye looks
+at its own 1.03" micro-OLED through a thin pancake lens, at exactly 1.00x magnification over a 72 x 49 degree field, more
+than twice the area of a 40 degree tube. One Teledyne FLIR Boson+ 640 thermal core sits between the cameras and is
+warped into the middle of both pictures as an overlay. An Efinix Ti180 FPGA carries every pixel from sensor to screen
+without a frame buffer in the low-light path, which is what keeps the delay under 5 ms. A small microcontroller
+handles the controls, calibration and battery. The battery rides on the back of the helmet as a counterweight.
+
+![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
 ## Two stages
 
 | Stage | What it is | What it is for |
 |---|---|---|
-| 1. Monocular bench prototype | One eye of the final design on the Ti180 development kit, with a used Boson 320 standing in for the Boson+ on the same connector | Proves genlock, latency, panel bring-up, night performance, the Boson interface and the calibration method before the $5,580 core is bought |
-| 2. Final binocular unit | Custom boards A to F, Boson+ 640, two eyes, custom eyepieces, bridge with interpupillary adjustment | The goggle |
+| 1. Monocular bench prototype | One camera and one screen on the Ti180 development kit, with a used Boson 320 standing in for the Boson+ on the same connector and a ready-made pancake lens | Proves genlock, latency, screen bring-up, night performance, the Boson interface and the calibration method before the $5,580 core is bought |
+| 2. Final binocular unit | Custom boards A to F, Boson+ 640, two eyes, one machined housing with sliding display pods | The goggle |
 
 ## Targets and where they stand
 
 | Target | Design figure | Status |
 |---|---|---|
 | Thermal 640x512 at 60 Hz | Boson+ 640, 50 degree lens | Chosen, not ordered |
+| Field of view | 72 x 49 degrees low light, 50 x 40 degrees thermal | From the ray trace and the chosen lenses |
 | Low light | IMX585 mono, clean to about quarter moon, grainy in clear starlight | Estimate, to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 7-8 ms thermal | Estimate, to be measured |
-| Head-unit mass | 560-590 g | Estimate, from [the modelled parts](mechanical.md) |
-| Battery life 4 h or more | About 6 h on two 21700 cells | Estimate |
-| Parts cost | $10.5-13k programme | Estimate from checked prices |
+| Head-unit mass | 385-410 g | Estimate, from [the modelled parts](mechanical.md) |
+| Battery life 4 h or more | 4.3-5.7 h on two 21700 cells, infrared light off | Estimate |
+| Parts cost | $13-16k programme with ready-made pancake lenses; a custom pair adds *$10-18k* | [Estimate](cost.md), from checked prices and a rule of thumb |
 
 {: .guess }
 Every figure on this site is a design estimate until a measurement replaces it. In the study, **[V]** marks a
@@ -51,7 +54,7 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 
 ## Where to go next
 
-- [Architecture study](01-architecture-study.md): candidates, trade-offs and reasoning (revision D)
+- [Architecture study](01-architecture-study.md): candidates, trade-offs and reasoning (revision E)
 - [Requirements](requirements.md): numbered, testable
 - Subsystems: [Thermal](thermal.md), [Low light](low-light.md), [Display and optics](display-optics.md),
   [Processing and latency](processing.md), [Electronics and boards](boards.md), [Power](power.md),
@@ -61,6 +64,6 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 
 ## Status
 
-Front-end study finished, configuration chosen. Nothing is built, ordered or measured. Board C (thermal
-adapter) is the first board into KiCad. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the
-root of the repository is the handoff for a working session.
+Layout chosen on 2026-12-22 (D-29) and modelled as real parts. The boards are being drawn to fit the model. Nothing is
+built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
+repository is the handoff for a working session.

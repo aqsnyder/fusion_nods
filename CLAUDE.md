@@ -1,10 +1,11 @@
 # CLAUDE.md: handoff for working sessions
 
 This repository is a **head-mounted thermal + digital low-light fusion goggle**, built from commercial parts for
-Aaron's personal use. The final unit is binocular (one FLIR Boson+ 640 fused into both eyes; per eye a Sony
-IMX585 mono and a Sony ECX335S micro-OLED; one Efinix Ti180 FPGA). A monocular bench prototype on the Ti180
-development kit, with a used Boson 320 as the thermal stand-in, comes first. Right now the repository holds
-**documents only**. Read this file, then the docs below, before changing anything.
+Aaron's personal use. The final unit is binocular (one FLIR Boson+ 640 fused into both eyes; two Sony IMX585 mono
+cameras on the brow; per eye a 1.03" micro-OLED behind a pancake lens; one Efinix Ti180 FPGA). A monocular bench
+prototype on the Ti180 development kit, with a used Boson 320 as the thermal stand-in, comes first. Right now the
+repository holds **documents, the scripts behind the Onshape model and the first KiCad boards**. Nothing has been built.
+Read this file, then the docs below, before changing anything.
 
 ## Who and why
 
@@ -24,7 +25,7 @@ non-disclosure restriction; link to the vendor instead.
 
 | File | What it gives you |
 |---|---|
-| `docs/01-architecture-study.md` | The study (revision D): candidates, trade-offs, budgets, sources. Other documents cite its section numbers, so don't renumber sections. |
+| `docs/01-architecture-study.md` | The study (revision E): candidates, trade-offs, budgets, sources. Other documents cite its section numbers, so don't renumber sections. |
 | `docs/requirements.md` | Numbered requirements (SYS-, LAT-, THM-, LL-, DSP-, REG-, PWR-, MEC-, EXP-). Cite IDs in commits, schematics and tests. |
 | `docs/decisions.md` | D-1 onward. Confirmed means Aaron said so. Don't silently contradict one; add a superseding entry. |
 | `docs/open-questions.md` | Q-1 onward. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
@@ -68,7 +69,7 @@ they do.
 |---|---|
 | [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) | `init-repo` once, then `new-board hw/<board>` per board. Gives the title block, front pages, fab profiles and checks, net classes and the `hardware` CI workflow. Don't edit the files it copies into `hw/`. |
 | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) | Every non-stock part, with a 3D model, into `hw/lib`. |
-| [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance) | Every switching converter's hot loop, in `hw/<board>/<board>.loops.toml`. The 10 V OLED boost and the FPGA core rail matter most. |
+| [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance) | Every switching converter's hot loop, in `hw/<board>/<board>.loops.toml`. The screen's two supplies and the FPGA core rail matter most. |
 | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings, pick list and order sheet for hand-built prototypes. |
 | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). |
 
@@ -82,4 +83,4 @@ there through `mechanical/ecad/`, and each board's STEP goes back for a fit chec
 - Choosing between options an open question lists, when the choice is hard to reverse (connector families,
   stack-ups, the MCU).
 - Changing a Confirmed decision.
-- Connecting anything new to a Boson+ or an ECX335S.
+- Connecting anything new to a Boson+ or a micro-OLED screen.

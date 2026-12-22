@@ -1,0 +1,2412 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "1ce4ebce-71d2-487d-9faf-452668e687eb")
+	(paper "A3")
+	(title_block
+		(title "Cover Page")
+		(date "${RELEASE_DATE}")
+		(rev "${REVISION}")
+		(company "${COMPANY}")
+		(comment 1 "Drawn by hw/tools/frontpages.py")
+		(comment 2 "from frontpages.json")
+	)
+	(lib_symbols)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-004c-5514-b401-dade8396971a")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-0152-5ba9-b326-3993e814d87b")
+	)
+	(text "37"
+		(exclude_from_sim no)
+		(at 332.74 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-024d-50b4-80b3-c852f776a460")
+	)
+	(text "40"
+		(exclude_from_sim no)
+		(at 332.74 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-0a7d-572b-b606-3bf00419375d")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-0b85-597d-ace0-9c63927fe84e")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-0d5f-5c1a-8515-ca1878d0eec7")
+	)
+	(text "8"
+		(exclude_from_sim no)
+		(at 35.56 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-0d9b-516e-b08a-a93fc86eac03")
+	)
+	(text "Index"
+		(exclude_from_sim no)
+		(at 243.84 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-12ed-59f6-91bf-53c4bd5d3346")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-1352-5dbb-9dd8-f77cd27745fa")
+	)
+	(text "17"
+		(exclude_from_sim no)
+		(at 134.62 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-1461-5d74-a191-f0b423d91eb0")
+	)
+	(text "33"
+		(exclude_from_sim no)
+		(at 332.74 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-1873-5d74-ab00-a5c62abfe24d")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-1b16-5c42-8df9-f2dc11809152")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-1f68-5ac6-bce3-74192f1178d6")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-22be-5b49-91cf-707043f56c1b")
+	)
+	(text "32"
+		(exclude_from_sim no)
+		(at 332.74 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-2584-530b-aa55-d174350e107b")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 45.72 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-25c4-5ee1-b4ae-6318df8ca43a")
+	)
+	(text "14"
+		(exclude_from_sim no)
+		(at 134.62 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-2611-5a19-bda8-a0e8f5099fd3")
+	)
+	(text "1"
+		(exclude_from_sim no)
+		(at 35.56 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+			(href "#1")
+		)
+		(uuid "f407a9e5-2950-5c39-814f-735329b5df6a")
+	)
+	(text "27"
+		(exclude_from_sim no)
+		(at 233.68 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-2c64-5f1f-bb7f-c81da438803e")
+	)
+	(text "Lights"
+		(exclude_from_sim no)
+		(at 45.72 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "#3")
+		)
+		(uuid "f407a9e5-324b-5c32-9b2c-08c854c87681")
+	)
+	(text "${CURRENT_DATE}"
+		(exclude_from_sim no)
+		(at 388.62 40.64 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 11 11)
+				(thickness 1)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-33ad-5190-bb9f-85c28bb7e7be")
+	)
+	(text "31"
+		(exclude_from_sim no)
+		(at 332.74 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-3680-52b0-95a1-fba5aded5909")
+	)
+	(text "25"
+		(exclude_from_sim no)
+		(at 233.68 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-3abb-58a5-9ea3-3560f91a965e")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-3bb7-56a2-a890-e3a1d4f05eb0")
+	)
+	(text "DRAFT: early work, expect anything to change."
+		(exclude_from_sim no)
+		(at 222.25 198.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-3faf-51ed-8101-9c4cdc8d43a2")
+	)
+	(text "39"
+		(exclude_from_sim no)
+		(at 332.74 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-3feb-5b90-9b7e-65285207bce4")
+	)
+	(text "Page"
+		(exclude_from_sim no)
+		(at 35.56 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-3ff8-5bd2-a90b-d8e45a388287")
+	)
+	(text "29"
+		(exclude_from_sim no)
+		(at 233.68 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-4afe-514e-b28a-135caf0dc3f0")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-4d39-573b-9e67-bd339385c563")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-4e3b-53b7-af46-6aba77d1c033")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 45.72 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-5354-5e56-8fdb-d0af1cb28bd9")
+	)
+	(text "Mechanical"
+		(exclude_from_sim no)
+		(at 45.72 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "#4")
+		)
+		(uuid "f407a9e5-5888-53e4-84e6-55e5749b525e")
+	)
+	(text "15"
+		(exclude_from_sim no)
+		(at 134.62 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-58e8-511a-b1e0-c462977f92bd")
+	)
+	(text "BOTTOM VIEW"
+		(exclude_from_sim no)
+		(at 128.27 166.37 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 5 5)
+				(bold yes)
+				(color 53 60 207 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-5b54-50eb-ae11-9fbe7457ec8e")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-5e2f-58b2-ba20-e741c607378a")
+	)
+	(text "23"
+		(exclude_from_sim no)
+		(at 233.68 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-5e60-5d63-9022-b62441ab1f01")
+	)
+	(text "26"
+		(exclude_from_sim no)
+		(at 233.68 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-5eab-57bc-b766-64cfe67937da")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-5eae-5b13-ac61-9089a5f6f5a7")
+	)
+	(text "13"
+		(exclude_from_sim no)
+		(at 134.62 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-612c-50b9-af76-f383940c2da5")
+	)
+	(text "35"
+		(exclude_from_sim no)
+		(at 332.74 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-6826-5c7e-9066-3e93c6db767c")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-68d0-5a11-88a1-5d969031c146")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-69a1-55d0-86fa-5dfa3d68c9ef")
+	)
+	(text "DESIGN CONSIDERATIONS"
+		(exclude_from_sim no)
+		(at 26.67 255.27 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 1 1)
+				(bold yes)
+				(color 53 60 207 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-6af8-5d06-a385-66e3ef91bc41")
+	)
+	(text "18"
+		(exclude_from_sim no)
+		(at 134.62 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-6e92-5bfb-b038-ad3adb51e079")
+	)
+	(text "Index"
+		(exclude_from_sim no)
+		(at 342.9 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-70bb-5ec9-9222-1b152284a80b")
+	)
+	(text "4"
+		(exclude_from_sim no)
+		(at 35.56 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+			(href "#4")
+		)
+		(uuid "f407a9e5-70e2-5653-90c5-fb1819650fe6")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-7252-551b-9988-19cfbef814b9")
+	)
+	(text "Variant: ${VARIANT}"
+		(exclude_from_sim no)
+		(at 25.4 58.42 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 8 8)
+				(thickness 1)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-7345-524a-b2e6-62f56f535c83")
+	)
+	(text "Rev ${REVISION}"
+		(exclude_from_sim no)
+		(at 388.62 58.42 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 11 11)
+				(thickness 1)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-7843-5755-929b-7dde57f56f2d")
+	)
+	(text "${VARIANT} ${RELEASE_DATE}"
+		(exclude_from_sim no)
+		(at 214.376 237.998 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 10.16 10.16)
+				(thickness 0.6)
+				(bold yes)
+				(color 200 200 200 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-7940-5b79-934c-f9c0f99864be")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-7f5f-5499-84cc-883c8a914765")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 45.72 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-83cd-5fd5-82a6-f255ffdffea8")
+	)
+	(text "RELEASED: a board has been ordered from this schematic."
+		(exclude_from_sim no)
+		(at 222.25 217.17 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(color 140 140 140 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-86ad-50c4-967b-332cc6001227")
+	)
+	(text "12"
+		(exclude_from_sim no)
+		(at 134.62 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-87b4-572a-a9b0-afa10378daa0")
+	)
+	(text "10"
+		(exclude_from_sim no)
+		(at 35.56 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-8bb1-5b46-8dab-70b53397e27e")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 45.72 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-8e73-5cb7-94f4-fa0623e374f9")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-908d-5ab3-890a-7bd25278d4f0")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-9205-5b35-ba73-a1cb6545b570")
+	)
+	(text "Revision History"
+		(exclude_from_sim no)
+		(at 45.72 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "#5")
+		)
+		(uuid "f407a9e5-939d-5c43-b24d-9fcce8a41e35")
+	)
+	(text "36"
+		(exclude_from_sim no)
+		(at 332.74 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-96d0-5d67-9cfa-414e0aa2c1ba")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 45.72 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-96ee-51df-a8ab-f90530141c60")
+	)
+	(text "9"
+		(exclude_from_sim no)
+		(at 35.56 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-98b9-5f4d-b3ce-146518e6ec78")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-99c2-5f13-a108-d52b59826af5")
+	)
+	(text "Cover Page"
+		(exclude_from_sim no)
+		(at 45.72 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "#1")
+		)
+		(uuid "f407a9e5-9a5b-5cbd-bb34-2bb10e60147d")
+	)
+	(text "21"
+		(exclude_from_sim no)
+		(at 233.68 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-9ba3-5e6d-a217-73b2f3e43ac7")
+	)
+	(text "3"
+		(exclude_from_sim no)
+		(at 35.56 99.06 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+			(href "#3")
+		)
+		(uuid "f407a9e5-9cef-5e67-bd84-9cd46ca42a38")
+	)
+	(text "20"
+		(exclude_from_sim no)
+		(at 134.62 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-9e2a-5d6b-9a87-dad14c3409f2")
+	)
+	(text "Page"
+		(exclude_from_sim no)
+		(at 233.68 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-a1a8-5ff2-b279-04daf0305cd1")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-a2f0-5b94-aef9-ae87a1722e57")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-a334-5b74-a3fc-502486ae8d28")
+	)
+	(text "5"
+		(exclude_from_sim no)
+		(at 35.56 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+			(href "#5")
+		)
+		(uuid "f407a9e5-a60d-5ae1-97fb-f8811877eea3")
+	)
+	(text "TOP VIEW"
+		(exclude_from_sim no)
+		(at 26.67 166.37 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 5 5)
+				(bold yes)
+				(color 53 60 207 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-ad16-511b-ad55-cdf575827a1e")
+	)
+	(text "22"
+		(exclude_from_sim no)
+		(at 233.68 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-ae04-5b66-b4eb-169af8a45437")
+	)
+	(text "16"
+		(exclude_from_sim no)
+		(at 134.62 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-af74-52f5-aed8-12726003417f")
+	)
+	(text "34"
+		(exclude_from_sim no)
+		(at 332.74 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-b33d-5da5-a925-f11b1ceaba8b")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-b359-5f88-bce5-6f0bccaa2d5e")
+	)
+	(text "6"
+		(exclude_from_sim no)
+		(at 35.56 121.92 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-b4d5-5c08-abf0-b730a465bace")
+	)
+	(text "${BOARD_NAME}"
+		(exclude_from_sim no)
+		(at 25.4 40.64 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 11 11)
+				(thickness 1)
+				(bold yes)
+				(color 162 22 34 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-b4d7-52f9-833d-c5171918bfa3")
+	)
+	(text "7"
+		(exclude_from_sim no)
+		(at 35.56 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-bba0-506f-b5c1-595c3220c301")
+	)
+	(text "2"
+		(exclude_from_sim no)
+		(at 35.56 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+			(href "#2")
+		)
+		(uuid "f407a9e5-bc76-57b5-b576-dd6e51341e02")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-bca0-5e57-9149-bffb3a5da752")
+	)
+	(text "Architecture"
+		(exclude_from_sim no)
+		(at 45.72 91.44 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "#2")
+		)
+		(uuid "f407a9e5-bd37-5398-80eb-2de999fb2fc2")
+	)
+	(text "Parts that are not fitted (DNP) are crossed out:"
+		(exclude_from_sim no)
+		(at 222.25 187.96 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 3 3)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-c29d-5c03-ac8d-caeecfd27fac")
+	)
+	(text "38"
+		(exclude_from_sim no)
+		(at 332.74 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-c6bf-5c22-b96a-b8eef942d621")
+	)
+	(text "PRELIMINARY: drawn in full and close to final, not yet reviewed."
+		(exclude_from_sim no)
+		(at 222.25 204.47 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(color 140 140 140 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-ca24-55dc-b724-3e913d61df64")
+	)
+	(text "Index"
+		(exclude_from_sim no)
+		(at 45.72 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-ce1f-5c61-9791-adbccf773907")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-d11e-549b-a3a6-abeac3716bbf")
+	)
+	(text "Index"
+		(exclude_from_sim no)
+		(at 144.78 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-db83-5049-af77-9b151d8e55a7")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-dc82-5ccd-9657-2eb4a3dbfe64")
+	)
+	(text "30"
+		(exclude_from_sim no)
+		(at 233.68 152.4 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-e259-5874-b31b-99a293edfe3d")
+	)
+	(text "Rev 0.1 draft: drawn, placed and routed by script, not ordered."
+		(exclude_from_sim no)
+		(at 222.25 177.8 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 3 3)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-e5c8-5496-8692-f06ec56cfcdc")
+	)
+	(text "11"
+		(exclude_from_sim no)
+		(at 134.62 83.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-e654-520d-b929-3c3c7169ac02")
+	)
+	(text "Page"
+		(exclude_from_sim no)
+		(at 134.62 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-e7ef-5f92-90cd-a173eefa04ec")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 129.54 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-e991-532b-b865-28954a2d263f")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 243.84 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-ed92-53a3-8d85-5d5169497743")
+	)
+	(text "28"
+		(exclude_from_sim no)
+		(at 233.68 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-f40c-5cf3-8c5d-82fb24ac3137")
+	)
+	(text "NOTES"
+		(exclude_from_sim no)
+		(at 220.98 167.005 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 5 5)
+				(bold yes)
+				(color 53 60 207 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-f546-53be-9fee-02698c33e58e")
+	)
+	(text "CHECKED: reviewed. If you find a mistake, tell the designer."
+		(exclude_from_sim no)
+		(at 222.25 210.82 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(color 140 140 140 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-f5c2-590d-8f77-5819e7f0df3f")
+	)
+	(text "19"
+		(exclude_from_sim no)
+		(at 134.62 144.78 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-f67b-5576-9660-d444b574ac99")
+	)
+	(text "24"
+		(exclude_from_sim no)
+		(at 233.68 106.68 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-f690-51a3-bfd8-9663457fa654")
+	)
+	(text "Page"
+		(exclude_from_sim no)
+		(at 332.74 71.12 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(bold yes)
+				(color 0 0 0 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-f832-508f-bd09-53acc19e8dad")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 144.78 137.16 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-fd30-513a-a40f-54ee4622fca7")
+	)
+	(text "..........................................."
+		(exclude_from_sim no)
+		(at 342.9 114.3 0)
+		(effects
+			(font
+				(face "Times New Roman")
+				(size 4 4)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-ff36-5621-92f1-a1a3e50284e3")
+	)
+	(text_box "This page is drawn by hw/tools/frontpages.py from frontpages.json beside the project: hw/led-boards/gen/gen_sch.py writes that file on every build, so edit that script, not the items here. Board name, revision and dates: File > Schematic Setup > Project > Text Variables."
+		(exclude_from_sim no)
+		(at 8.89 300.99 0)
+		(size 250 8.89)
+		(margins 1 1 1 1)
+		(stroke
+			(width -0.0001)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-0048-53b6-aeb5-65c5c88d5c1d")
+	)
+	(text_box ""
+		(exclude_from_sim no)
+		(at 26.67 166.37 0)
+		(size 77.47 77.47)
+		(margins 1.905 1.905 1.905 1.905)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "f407a9e5-2500-5eb8-b896-d6a7635da9ce")
+	)
+	(text_box "LAYOUT:\nA rule the board layout must keep."
+		(exclude_from_sim no)
+		(at 166.37 258.445 0)
+		(size 30.48 20.32)
+		(margins 2.25 2.25 2.25 2.25)
+		(stroke
+			(width 1.5)
+			(type solid)
+			(color 0 0 255 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Arial")
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+				(color 0 0 255 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-4e86-5baa-ace3-4154f1843ad7")
+	)
+	(text_box ""
+		(exclude_from_sim no)
+		(at 128.27 166.37 0)
+		(size 77.47 77.47)
+		(margins 1.905 1.905 1.905 1.905)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.508)
+				(bold yes)
+			)
+		)
+		(uuid "f407a9e5-7574-5c47-9217-db03b1d112ea")
+	)
+	(text_box "BRING-UP:\nWhat to measure or try on the bench, and how."
+		(exclude_from_sim no)
+		(at 61.595 258.445 0)
+		(size 30.48 20.32)
+		(margins 2 2 2 2)
+		(stroke
+			(width 1)
+			(type solid)
+			(color 255 165 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Arial")
+				(size 2 2)
+				(color 0 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-b3c0-5f58-ac7a-d72c9fe15e1e")
+	)
+	(text_box "CRITICAL:\nBreak this rule and the board or its data is lost."
+		(exclude_from_sim no)
+		(at 131.445 258.445 0)
+		(size 30.48 20.32)
+		(margins 2.25 2.25 2.25 2.25)
+		(stroke
+			(width 1.5)
+			(type solid)
+			(color 255 0 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Arial")
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-ca95-5170-a1f7-c7f515a7b624")
+	)
+	(text_box "INFORMATION:\nWhat a block is for and where to read more."
+		(exclude_from_sim no)
+		(at 26.67 258.445 0)
+		(size 30.48 20.32)
+		(margins 2 2 2 2)
+		(stroke
+			(width 1)
+			(type solid)
+			(color 200 200 200 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Arial")
+				(size 2 2)
+				(color 0 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-e253-55ef-a768-d49438d5653b")
+	)
+	(text_box "CAUTION:\nWhat can harm the board or spoil a reading."
+		(exclude_from_sim no)
+		(at 96.52 258.445 0)
+		(size 30.48 20.32)
+		(margins 2 2 2 2)
+		(stroke
+			(width 1)
+			(type solid)
+			(color 250 236 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(face "Arial")
+				(size 2 2)
+				(color 0 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-f647-5a69-a1d3-9bc5a065a883")
+	)
+	(polyline
+		(pts
+			(xy 144.78 73.66) (xy 205.74 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-0e6e-5a78-9c36-3357e26b2664")
+	)
+	(polyline
+		(pts
+			(xy 45.72 73.66) (xy 106.68 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-45fa-500a-938f-461cdcdb8dd7")
+	)
+	(polyline
+		(pts
+			(xy 314.96 73.66) (xy 332.74 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-7544-508d-8934-4ca161f0790a")
+	)
+	(polyline
+		(pts
+			(xy 314.96 181.61) (xy 317.5 187.96)
+		)
+		(stroke
+			(width 1)
+			(type default)
+			(color 255 0 0 1)
+		)
+		(uuid "f407a9e5-8055-5539-a448-c22c4c120c30")
+	)
+	(polyline
+		(pts
+			(xy 342.9 73.66) (xy 403.86 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-a88f-5ecf-bd72-2604e969431e")
+	)
+	(polyline
+		(pts
+			(xy 116.84 73.66) (xy 134.62 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-c2f4-527a-a406-145ae17e302e")
+	)
+	(polyline
+		(pts
+			(xy 215.9 73.66) (xy 233.68 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-de83-5c34-8731-d2808ee01c9b")
+	)
+	(polyline
+		(pts
+			(xy 317.5 181.61) (xy 314.96 187.96)
+		)
+		(stroke
+			(width 1)
+			(type default)
+			(color 255 0 0 1)
+		)
+		(uuid "f407a9e5-e35d-5e10-9474-7bae3f5a944c")
+	)
+	(polyline
+		(pts
+			(xy 17.78 73.66) (xy 35.56 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-eeda-5fd9-acb6-1a9e0c199041")
+	)
+	(polyline
+		(pts
+			(xy 243.84 73.66) (xy 304.8 73.66)
+		)
+		(stroke
+			(width 1)
+			(type dot)
+			(color 0 0 0 1)
+		)
+		(uuid "f407a9e5-f54a-559b-bbf1-7d87179247da")
+	)
+	(image
+		(at 167.005 205.105)
+		(scale 0.777)
+		(uuid "f407a9e5-0ef1-5e5d-a25e-23721cc0fbb1")
+		(data "iVBORw0KGgoAAAANSUhEUgAABCgAAAQoCAYAAADIaO/8AAAABHNCSVQICAgIfAhkiAAAIABJREFU"
+			"eJzs3U1vVMeewOECd2M7dsao5QkBi5G4QgpSFiA1GrHIjjVI8yXgY4Cl+RL4U4zwbFlcKSOxiCW8"
+			"yMgLJEugBAioZSZ2/EqYBde5gNu4X845derU86zg3ghKimOf8+uqf4UAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADk7lTs"
+			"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"
+			"4ggUCRMrqidKAAAAlEOgaIjPY8Xp1sSFqq4tbTpRAgAAoHwCRQN9HCsOzXcvP5hot87bYXGy7Y3N"
+			"pc2XvSVBAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPeyMDAAAEPUlEQVQAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP9vDw4JAAAAAAT9f+0LEwAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwCdzaoLBWj"
+			"/L0AAAAASUVORK5CYII="
+		)
+	)
+	(image
+		(at 65.405 205.105)
+		(scale 0.777)
+		(uuid "f407a9e5-9fa0-5b57-a4a9-96a04cda85b4")
+		(data "iVBORw0KGgoAAAANSUhEUgAABCgAAAQoCAYAAADIaO/8AAAABHNCSVQICAgIfAhkiAAAIABJREFU"
+			"eJzs3X2UXGd9J/in1dVdLbdpWY1e3BZtI2IPSsQg4XbAUWQdZm2SGEYm4WXYRd7xCDAQQo6POfg4"
+			"w0IsQcLEMQuHMxwW2xCf7OCZw7C8xEriJeCZHeE4ZmIFCaKMJjAIJCNZL9O22mqk6jftH+0SrVa/"
+			"VN33W/X5/MFBUt97n2rfqnvvt37P7wkBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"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"
+			"wMuegAIAAGg4x4OKiKiNhoxkR+PS/AgoAACAhlb8lnzpqg880HpO2yrLPxqT7ULzJ6AAAACIqV0/"
+			"IiL0qWgcYyNHNh/atX+tYKI6CCgAAACmKfapiLD8o15ZxlGdBBQAAACzsPyjvljGUd0EFAAAAGcw"
+			"/dt2YUVtUS1ROwQUAAAAZRBWVD+hRG0SUAAAAMyTsKJ6CCVqn4ACAAAgAcKK7Akl6ouAAgAAIGEz"
+			"w4rm1pZldgOp3NjIkc2T4xP7hBL1SUABAACQopkP0wKLuRsbObL50K79a+28AQAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+			"0Bj+Hx/b5mxXndtDAAAAAElFTkSuQmCC"
+		)
+	)
+	(sheet
+		(at -43.18 29.21)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f407a9e5-118b-5f06-8a20-9e85c817f273")
+		(property "Sheetname" "Mechanical"
+			(at -43.18 28.1809 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mechanical.kicad_sch"
+			(at -41.91 30.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "led-boards"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at -43.18 6.35)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f407a9e5-1f18-5718-87b6-b80a0e3e41f2")
+		(property "Sheetname" "Architecture"
+			(at -43.18 5.3209 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "architecture.kicad_sch"
+			(at -41.91 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "led-boards"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at -43.18 40.64)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f407a9e5-353c-5e6b-b5b7-1a763e089ed4")
+		(property "Sheetname" "Revision History"
+			(at -43.18 39.6109 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "revision_history.kicad_sch"
+			(at -41.91 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "led-boards"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at -43.18 17.78)
+		(size 35.56 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f97e6393-bc22-5a59-8453-07e789f20259")
+		(property "Sheetname" "Lights"
+			(at -43.18 16.7509 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Times New Roman")
+					(size 3 3)
+					(bold yes)
+					(color 0 0 0 1)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lights.kicad_sch"
+			(at -41.91 19.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "led-boards"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

@@ -2,8 +2,8 @@
   "board": "A",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.3",
-    "version_id": "bd875c779555f699204c288d",
+    "version": "v0.5.1",
+    "version_id": "9e66711bbd093d878e10b9a5",
     "tab": "Sensor head"
   },
   "units": "mm",
@@ -69,8 +69,12 @@
     ],
     "bottom": [
       {
-        "where": "everywhere, so that the pod cables and the light wires can cross under the parts",
+        "where": "everywhere, so that the light wires can cross under the parts",
         "max_mm": 2.0
+      },
+      {
+        "where": "the strip y = -6.5 to -1.5, where the pod cables cross to their connectors",
+        "max_mm": 1.0
       },
       {
         "where": "the USB-C socket at the front edge; it stands 1 mm proud of the board",
@@ -87,45 +91,6 @@
     ]
   },
   "placed_in_the_model": [
-    {
-      "part": "1.1 V rail inductor",
-      "side": "bottom",
-      "at": [
-        -38.0,
-        -0.6
-      ],
-      "size": [
-        2.5,
-        2.0
-      ],
-      "height": 1.2
-    },
-    {
-      "part": "1.8 V rail inductor",
-      "side": "bottom",
-      "at": [
-        -30.0,
-        -0.6
-      ],
-      "size": [
-        2.5,
-        2.0
-      ],
-      "height": 1.2
-    },
-    {
-      "part": "3.3 V rail inductor",
-      "side": "bottom",
-      "at": [
-        -34.0,
-        -0.6
-      ],
-      "size": [
-        2.5,
-        2.0
-      ],
-      "height": 1.2
-    },
     {
       "part": "Camera flex connector FH26-39S",
       "side": "bottom",
@@ -153,36 +118,10 @@
       "height": 1.0
     },
     {
-      "part": "Core rail converter",
-      "side": "bottom",
-      "at": [
-        34.0,
-        -0.6
-      ],
-      "size": [
-        3.0,
-        3.0
-      ],
-      "height": 0.9
-    },
-    {
-      "part": "Core rail inductor",
-      "side": "bottom",
-      "at": [
-        29.0,
-        -0.6
-      ],
-      "size": [
-        4.0,
-        4.0
-      ],
-      "height": 2.0
-    },
-    {
       "part": "Pod cable connector with its plug",
       "side": "bottom",
       "at": [
-        -14.6,
+        -29.0,
         2.1
       ],
       "size": [
@@ -195,7 +134,7 @@
       "part": "Pod cable connector with its plug",
       "side": "bottom",
       "at": [
-        14.6,
+        18.6,
         2.1
       ],
       "size": [
@@ -270,10 +209,75 @@
       "height": 0.8
     },
     {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        14.0,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        24.5,
+        -4.6
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        24.5,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        29.5,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
+      "part": "Converter",
+      "side": "top",
+      "at": [
+        34.5,
+        6.9
+      ],
+      "size": [
+        3.0,
+        2.8
+      ],
+      "height": 1.6
+    },
+    {
       "part": "LPDDR4 memory",
       "side": "top",
       "at": [
-        -15.2,
+        -14.3,
         0.05
       ],
       "size": [
@@ -313,7 +317,7 @@
       "side": "top",
       "at": [
         0.0,
-        -2.0
+        2.2
       ],
       "size": [
         18.0,
@@ -323,7 +327,7 @@
     }
   ],
   "notes": [
-    "The four holes at x = +-19.4 take the bottom cover's M2 x 10 screws, which clamp the board. The other two hold it while the cover is off.",
+    "The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",
     "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the battery cable's grommet.",
     "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
     "The two pod cables also leave to the rear, through the housing's rear wall at x = +-10.4."

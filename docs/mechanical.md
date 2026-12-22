@@ -7,123 +7,147 @@ nav_order: 10
 
 The model lives in [Onshape](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805),
 which is the source of truth for geometry. Exports and the board interface files go in
-[`mechanical/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical). Reasoning is in sections 8.1 and
-10 of the [study](01-architecture-study.md). Requirements: MEC-1 to MEC-7, DSP-3 to DSP-5.
+[`mechanical/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical). Requirements: MEC-1 to MEC-7, DSP-3 to
+DSP-5. Sections 8.1 and 10 of the [study](01-architecture-study.md) reason about the earlier two-tube layout.
 
 ## Architecture
 
-- **Per eye, one rigid pod:** eyepiece axis, display centre and low-light lens axis are collinear.
-- **Two pods on a bridge** with 58-72 mm interpupillary adjustment.
-- **Thermal core fixed on the bridge centreline, between the lenses and at eye height** (D-24). It fits at every
-  setting from 58 to 72 mm with the 34 mm lenses. With the SiOnyx core and its 43 mm lenses it has to go 26 mm up.
-- **Battery pack at the rear of the helmet,** cabled to the head unit.
+- **One machined housing on the brow** holds both low-light cameras, 62 mm apart, with the thermal core between them
+  (D-29, D-41). The three can't move against each other, so one calibration holds at every eye spacing.
+- **Two display pods hang under it,** one per eye, each with a screen and its pancake lens. They slide on two 3 mm pins
+  from 58 to 72 mm eye spacing. The same pod serves both sides.
+- **The main board lies in a bay under the cameras,** and gives its heat to the housing.
+- **The battery pack sits at the rear of the helmet,** cabled to the head unit.
 
-The prototype is a printed bench mount: one pod, with the Boson directly above or beside the lens, 28-32 mm
-away.
-
-## The model, v0.2, 2026-12-22
+## The model, v0.5.1, 2026-12-22
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-The head unit and the battery pack are modelled as real parts with materials, part numbers, screws, dowels and seals: 181
-parts in one Onshape assembly, *Goggle*. The pods slide on their rods and stop at 58 and 72 mm. How it is built and
-changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md).
+212 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+their pins and stop at 58 and 72 mm. The camera, battery and button boards in it are the real ones: the KiCad layouts with every
+component on them. How it is built and changed:
+[`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 65
+part numbers, or who can make it:
+[`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
+*Vendor* and *Description* columns of the assembly's BOM table.
 
-![Sections through one eye and through the thermal core, with distances ahead of the eye](assets/img/section.svg)
+![Sections through one eye with its camera and through the thermal core, with distances ahead of the eye](assets/img/section.svg)
 
 | Unit | How it is made |
 |---|---|
-| Eye pod, the same part for both eyes | One machined 6061 body from the C-mount thread to the eyepiece, so the sensor, display and lens cannot move apart. Boards B and D and the display carrier stack on four M1.6 screws. Two 1.5 mm dowels locate the sensor board and the display (MEC-6). The eyepiece cell focuses on an M34 x 1 thread |
-| Bridge | Machined tray and lid with a gasket. Holds board A, buttons and illuminator. Each pod slides on two 3 mm ground pins and is locked by a nylon-tipped M2.5 screw. The lid is the FPGA's heat sink: chip, 0.5 mm pad, lid, mount shoe (MEC-7) |
-| Thermal core | Aluminium sleeve with an O-ring on the lens barrel, screwed to the bridge from inside. A block on the rear cover takes the heat from the lower half of the core's rear face; board C sits behind the upper half |
+| Sensor housing | One piece of 6061. Two camera bays, the thermal core's square bay and lens bore, the lugs for the eye-spacing pins, the seat of the mount shoe and the main board's bay, so everything that must stay aligned is cut in one part |
+| Camera module, two alike | Board B screwed to the rear of a machined cell, the M16 lens threaded into its front. Focused and squared on the bench as one unit, then slid into the housing from behind and held by M2 screws from the front (MEC-6) |
+| Thermal core | Slides in from behind. An O-ring seals its lens barrel. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
+| Display pod, two alike | Machined body and cover. The screen is bonded to a carrier. The three lenses sit in a cell that turns in an M36 x 0.75 thread to focus. A set screw on a nylon pellet gives the slide its drag |
+| Covers | Rear, bottom and button cover, 1.2 mm aluminium. M1.6 screws all round; four M2 screws through the bottom cover clamp the main board |
 | Battery pack | MJF nylon tray and lid, two hooks and two screws, gasket, USB-C at the bottom, loops for the helmet's webbing |
-| Helmet mount | Wilcox G24 on an Ops-Core helmet (D-27), through a bought dovetail shoe on the lid |
+| Helmet mount | Wilcox G24 on an Ops-Core helmet (D-27), through a bought dovetail shoe on top of the housing |
 
-| Result | IMX585, 12 mm f/1.4 |
+| Result | |
 |---|---|
-| Head-unit mass, every modelled part | *535 g* |
-| With wiring, adhesive, coatings and small components | *560-590 g* |
-| Balance point | 71 mm ahead of the eye, 7 mm ahead of the mount shoe's centre (MEC-3 allows 80 mm) |
-| Size | 102 mm wide at 64 mm eye spacing, 63 mm high, front of the lenses 119 mm ahead of the eye |
-| Smallest gap from thermal housing to a lens, at 58 mm | 0.5 mm |
-| Battery pack, two cells, without cable | *179 g*, 76 x 67 x 27 mm |
+| Head-unit mass, every modelled part | *367 g* |
+| With wiring, adhesive, coatings and small components | *385-410 g* |
+| Balance point | *51 mm ahead of the eyes and 22 mm above them, 5 mm behind the middle of the mount shoe* (MEC-3) |
+| Pull on the neck against the two-tube model, v0.2 | *About half: 367 g at 51 mm, was 535 g at 71 mm* |
+| Size at 64 mm eye spacing | 109 mm wide, 78 mm high, front of the thermal lens 84 mm ahead of the eyes |
+| Battery pack, two cells, without cable | *179 g*, 76 x 67 x 27 mm plus the strap loops |
+
+| Check on v0.5.1 | Result |
+|---|---|
 | Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
+| KiCad boards B, E and F against every part around them | 179 components, none touches a part it shouldn't; the closest are 0.28 mm away |
+| Thinnest walls | 0.40-0.50 mm in five small places: beside the USB socket, under the wire groove of the spot light, and around the screw heads of the button, bottom and pod covers. The rest is 0.55 mm or more |
+| Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
+| Focus travel of the lens cell | 1.3 mm to the screen's glass; -4 dioptres needs 0.92 mm |
 
-What modelling it settled or changed:
+The joints between the machined parts are closed with liquid gasket, and the pins are bonded in. Nothing has been put
+under water yet.
 
-- **Board A needs two ears.** The pod flexes land above the pods, 32 mm from the centreline, exactly where the 64 mm board
-  ended. It is now 80 mm wide over an 8 mm strip.
-- **Board C's final form is 21 x 20 mm,** not 21 x 34, so the lower half of the core's rear face is free for the heat
-  block.
-- **A flat pod flex, as drawn, does not work across the slide.** It is wide in the direction the pod moves, and a flat
-  flex cannot shear sideways. It needs micro-coax, or a different routing (Q-31). The slots it passes through are also
-  the last unsealed openings (MEC-5).
-- **The Kowa lens's locking thumb screws have to be replaced with set screws,** because of the 0.5 mm gap.
+## Making the parts
 
-What is still a guess, largest effect first:
+[`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts) holds what a shop needs: a STEP file
+for each of the 23 parts to make, and a drawing for each of the 12 metal ones with threads, fits, tolerances, finish and the
+faces to keep bare. Every hole in the STEP files is named on its drawing. The cast silicone and printed nylon parts need no drawing.
+
+The fits that decide whether the goggle works:
+
+| What | Fit | Why |
+|---|---|---|
+| Pod on its front pin | 3.010 +0.008/0 mm holes, reamed, on ground 3 mm pins; the two holes parallel within 0.02 mm | A pod must not tilt its picture by more than 3 arcminutes (MEC-2) |
+| Camera modules in the housing | Seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart | What is left is taken out by calibration (REG-1) |
+| Lens thread to the sensor's seat | Square within 0.02 mm over 23.4 mm | A tilted sensor is sharp on one side only (MEC-6) |
+| Lens bores to the focus thread | Coaxial within 0.05 mm | So that the picture does not wander while focusing |
+
+Two things to do first: print a set and try it on the helmet, and measure the bought parts in the table below.
+
+## Heat of the cameras
+
+Board B gives off about 1 W, most of it in the sensor. The camera cell bears on the whole front face of the board round the
+sensor, 189 mm2, through a thin polyimide film that keeps the board's live tracks off the metal (FN-123). *About 1 K* is lost
+along the cell and *1 to 3 K* at the flange where it meets the housing, with thermal grease there. With the cell at 45 °C the
+sensor is simulated at *55 °C*. Its dark noise at that temperature is still to be measured (Q-52).
+
+## What is still a guess
+
+{: .guess }
+Largest effect first.
 
 | Guess | Value used | What replaces it |
 |---|---|---|
-| Eyepiece optics | Three plain discs, 34 g, 32 mm from last surface to display | A ray trace (Q-21). Every millimetre here moves everything ahead of it |
-| Clearance to the helmet brim and forehead | Bridge starts 44 mm ahead of the eye, 22 mm above it | A measurement on the helmet (Q-32) |
+| Clearance to the helmet brim and forehead | Housing starts 40 mm ahead of the eye and 20 mm above it | A measurement on the helmet (Q-32) |
+| Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series | The lens in hand (Q-34) |
+| Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
 | Mount shoe | Screw holes on a 25.4 mm square, about 8 mm high, 14 g | The shoe in hand (Q-32). `shoe_pitch` moves the holes |
-| Rear mounting holes of the Boson+ | M1.6 at 7 mm either side, 7 mm below the axis | FLIR's mechanical drawing, or the core (Q-28) |
+| Mass of the boards' small parts | A few percent of the total | A scale |
 | Battery pack position on the helmet | 210 mm behind the eyes, 40 mm above them | The helmet |
 
-Not modelled yet: thread forms (threads are drawn at tap-drill or clear diameter), tolerances, and drawings for a machine shop.
-
-### Space layout and the SiOnyx option
-
-![Side section through one eye and front view, with distances ahead of the eye](assets/img/layout.svg)
-
-The sized-block layout stays in the tabs *Head unit layout* and *Battery pack layout*. It is where a sensor or lens change is
-tried first, and the only place the SiOnyx core is modelled.
-
-| Result | IMX585, 12 mm f/1.4 | SiOnyx XRB-1350S, 16 mm f/1.4 |
-|---|---|---|
-| Front of the lenses, ahead of the eye | 119 mm | 141 mm |
-| Height of the thermal axis above the eye axis | 0 mm | 26 mm |
-| Smallest gap from thermal housing to a lens, at 58 mm | 0.5 mm | 1.2 mm |
-| Head-unit mass as drawn | *527 g* | *667 g* |
-| With 10-15% growth | *580-610 g* | *730-770 g* |
-| Balance point, ahead of the eye | 73 mm | 86 mm |
-
-The low-light lenses block none of the thermal lens's 50 x 39 degree view at any setting. Boards B and D stack at 4.0 mm
-(D-25), on the connector the FRAMOS FSM-IMX585 module uses, so that module can stand in for board B in the real pod.
+The SiOnyx core does not fit this head unit: the 16 mm f/1.4 lens found for its 1" sensor weighs about 150 g per eye. It
+stays a candidate for the bench comparison (D-21, Q-27).
 
 ## Constraints for the model
 
 | Area | Constraint |
 |---|---|
-| Eye | Eye relief 20-25 mm from the last eyepiece surface; exit pupil 8 mm or more; dioptre travel about 1.8 mm |
-| Low-light lens | C or CS mount (Q-22); focus reachable from outside, or fixed at hyperfocal (about 5 m at f/1.4) |
-| Thermal lens | Protrudes through the housing; seal on its barrel; no window |
+| Eye | Eye relief 20 mm from the lens's flat face; pods from 58 to 72 mm; the lens moves 0.23 mm per dioptre |
+| Low-light lens | M16 x 0.5, 6H thread in the cell; focus by turning the lens from the front, locked by the focus ring |
+| Thermal lens | Through the front wall, sealed on its barrel; no window, because glass blocks long-wave infrared |
+| Registration | Cameras and core in one part (REG-1 calibrates what is left). A pod must not tilt its picture by more than 3 arcminutes as it slides (MEC-2), so its two pins are ground and run in reamed holes |
 | Balance | Centre of mass under 80 mm forward of the mount |
 | Mount | Dovetail shoe for the Wilcox G24 (D-27) |
-| Heat | FPGA on a thermal pad to the housing wall; 2 W in a sealed plastic shell needs an aluminium spreader |
-| Registration | Sensor boards on dowel pins, not screws alone |
-| Sealing | Splash level: O-rings on lens barrels, gasketed lid; purge port optional |
+| Heat | FPGA on a 0.7 mm pad to the housing's ceiling, light drivers on a 2.4 mm pad to its side, thermal core on the rear cover (MEC-7) |
+| Sealing | Splash level (MEC-5): O-rings on the three lenses, silicone seals on every cable and USB socket, liquid gasket in the joints |
 
 ## Mass budget (head unit)
 
 {: .guess }
-The final column is model v0.2: volumes times density for made parts, catalogue masses for bought ones. The prototype column is an estimate. A scale replaces both.
+Model v0.5.1: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
 
-| Item | Monocular prototype | Final binocular |
-|---|---|---|
-| Thermal core with lens | 30-45 g | 36 g (Boson+ datasheet rev 114) |
-| Thermal housing, heat block, board C | with the housing | 25 g |
-| Low-light lens 12 mm f/1.4 | 60-110 g | 147 g for two (Kowa LM12JCM drawing) |
-| Pod bodies, eyepiece rings and cells, eyecups | 100-200 g with the display | 122 g |
-| Eyepiece optics | with the above | 68 g, placeholder |
-| Boards, sensors, displays, screws in the pods | 45-55 g, plus the kit off-head | 20 g |
-| Bridge body and lid | 100-140 g | 75 g |
-| Board A and F, rods, illuminator, buttons, fasteners, cable | 20-30 g | 27 g |
-| Mount shoe and screws | 20 g | 16 g |
-| **Total** | **about 340-480 g if packaged** | **535 g as modelled; 560-590 g with wiring, coatings and small parts** |
+| Item | Mass |
+|---|---|
+| Sensor housing | 90 g |
+| Rear, bottom and button covers, spot light barrel | 22 g |
+| Thermal core with lens | 36 g ([Boson+ datasheet rev 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)) |
+| Two camera modules: cell 12 g, lens 13 g, focus ring, board, sensor and screws 6 g each | 62 g |
+| Two pods: body, cover, carrier and cell 29 g, lens 15 g, eyecup 4 g, screen, board and screws 5 g each | 107 g |
+| Eye-spacing pins | 8 g |
+| Boards A, C, F, flexes, cables, lights, pads, buttons, seals | 20 g |
+| Housing screws | 4 g |
+| Mount shoe with its screws | 16 g |
+| **Total** | **367 g as modelled; 385-410 g with wiring, coatings and small parts** |
 
 ## MCAD and ECAD stay in step
 
-Onshape fixes each board's outline, mounting holes, connector positions and height limits. Those are exported
-into `mechanical/ecad/` and applied to the KiCad board. Each board's STEP goes back into the Onshape assembly
-for an interference check. Record the Onshape version id with every export.
+Onshape fixes each board's outline, mounting holes, connector positions and height limits.
+[`boards.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/boards.py) reads them out of the model
+into `mechanical/ecad/`, with the Onshape version they came from, and the KiCad board starts from those files.
+
+[`fit.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/fit.py) brings the finished board back. It checks
+each component's 3D model against every part of the goggle around it, then puts the board with all its components into the
+Onshape assembly. Its first run on the real boards found the corners of board B 0.9 mm too square for the camera bay and a
+connector of board F resting on a housing post; both are fixed.
+
+| Board | Components checked | Closest to a part it must not touch |
+|---|---|---|
+| B, camera sensor | 67 | More than 0.5 mm |
+| E, battery | 61 | 0.30 mm, USB-C socket to the tray |
+| F, buttons and light drivers | 51 | 0.28 mm, light connector to the housing |
