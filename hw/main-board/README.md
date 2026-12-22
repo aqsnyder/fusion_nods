@@ -42,6 +42,9 @@ USB-C (J2) ----+                               +-- U7  +0V95  FPGA core         
 All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 mm with the inductor inside. Each step waits for the one
 before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
 
+Three set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
+to 0.98 V), +0V85 is 0.853 V (0.82 to 0.88 V) and +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V).
+
 `3V3_CORE` for the thermal core comes from +3V3 through U17 and a bead. U17 turns on only when the microcontroller asks **and** the
 FPGA has finished configuring, so that nothing drives the core's 1.8 V pins while it is off (THM-4).
 
@@ -128,6 +131,9 @@ footprints were drawn by script instead, and are to be replaced by, or compared 
 | U2 | KiCad's 200-ball footprint (10 x 14.5 mm, 0.8 x 0.65 mm), pads changed for vias; ball names from the JEDEC 200-ball map | None found |
 | J4, J5 | I-PEX's [drawing 20682, sheet 5](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_RECEPTACLE_20682.pdf), every pad | None found |
 | J1 | KiCad's 5-way Pico-EZmate, one pitch wider | None found |
+
+Pads were compared by hand with the makers' drawings for U1 (0.35 mm, solder mask not on the pad, as in Efinix's packaging guide), U2, J1,
+J4 and J5.
 
 U1, U2, U4, U20, X1, the converters, U13, J1, J4 and J5 have plain boxes of the right size as 3D models, because their makers' models may not
 be passed on or don't exist.

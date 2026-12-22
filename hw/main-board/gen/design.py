@@ -18,7 +18,7 @@ FP_R2 = 'Resistor_SMD:R_0201_0603Metric'
 FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
 R_MPN = {'33R': 'ERJ-2RKF33R0X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
          '10k': 'ERJ-2RKF1002X', '11k': 'ERJ-2RKF1102X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
-         '40k2': 'ERJ-2RKF4022X', '41k2': 'ERJ-2RKF4122X', '44k2': 'ERJ-2RKF4422X', '59k': 'ERJ-2RKF5902X',
+         '40k2': 'ERJ-2RKF4022X', '42k2': 'ERJ-2RKF4222X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
          '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '249k': 'ERJ-2RKF2493X',
          '390k': 'ERJ-2RKF3903X'}
 C_PART = {'470p': (FP_C, 'GRM1555C1H471JA01D'), '4n7': (FP_C, 'GRM155R71H472KA01D'),
@@ -150,12 +150,14 @@ MCU_PINS = ('VBAT PC13 PC14 PC15 PF0 PF1 PG10 PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 PC
             'PB9 VDD VSS').split()
 
 # the seven converters: ref, output, enable, power-good net, how the output is set, first number of its parts
+# +0V95 is set to 0.962 V, +0V85 to 0.853 V and +1V1 to 1.120 V, all within the chips' limits without load: 3 to 20 mV more than the name
+# says, for what the copper takes under load.
 RAILS = (
     ('U6', '+3V3', 'VIN_SYS', None, '249k', None),
-    ('U7', '+0V95', 'PWR_EN', 'PG_CORE', '100k', '59k'),
-    ('U8', '+0V85', 'PWR_EN', 'PG_CORE', '100k', '41k2'),
+    ('U7', '+0V95', 'PWR_EN', 'PG_CORE', '100k', '60k4'),
+    ('U8', '+0V85', 'PWR_EN', 'PG_CORE', '100k', '42k2'),
     ('U9', '+1V8', 'PG_CORE', 'PG_1V8', '21k', None),
-    ('U10', '+1V1', 'PG_1V8', 'SYS_PG', '11k', None),
+    ('U10', '+1V1', 'PG_1V8', 'SYS_PG', '100k', '86k6'),
     ('U11', '+5V3', 'SYS_PG', None, '10k', '78k7'),
     ('U12', '+3V8', 'SYS_PG', None, '61k9', None),
 )

@@ -1,0 +1,238 @@
+# Typical delays: circuit simulation
+
+**✓ 1 analysis run; all 15 limits met**
+
+Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
+
+148 parts of `main-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
+
+![The schematic sheets the circuit was cut from, plotted by kicad-cli](schematic.png)
+
+*The schematic sheets the circuit was cut from, plotted by kicad-cli*
+
+## Results at a glance
+
+| Analysis | Measure | Result | Limit | Since the last record |  |
+|---|---|---|---|---|---|
+| Order | lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | – | ✓ |
+| Order | lowest at `+0V95` from 0.00869 s to 0.04 s | 963 mV | at least 0.95 | – | ✓ |
+| Order | lowest at `+0V85` from 0.00869 s to 0.04 s | 847 mV | at least 0.82 | – | ✓ |
+| Order | highest at `+0V95` | 964 mV | at most 0.97 | – | ✓ |
+| Order | highest at `+1V1` | 1.12 V | at most 1.15 | – | ✓ |
+| Order | highest at `+1V8` from start s to 0.00869 s | 0 V | at most 0.1 | – | ✓ |
+| Order | highest at `+3V3_FPGA` from start s to 0.00865 s | 0 V | at most 0.1 | – | ✓ |
+| Order | highest at `+1V1` from start s to 0.01089 s | 20.3 mV | at most 0.1 | – | ✓ |
+| Order | lowest at `+1V8` from 0.01089 s to 0.04 s | 1.8 V | at least 1.74 | – | ✓ |
+| Order | lowest at `+1V1` from 0.0154 s to 0.04 s | 1.12 V | at least 1.06 | – | ✓ |
+| Order | lowest at `+5V3` from 0.0154 s to 0.04 s | 5.32 V | at least 5.1 | – | ✓ |
+| Order | lowest at `+3V8` from 0.0154 s to 0.04 s | 3.83 V | at least 3.7 | – | ✓ |
+| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.16 V | at least 1.0 | – | ✓ |
+| Order | highest at `+1V1` from 0.0405 s | 710 mV | at most 0.9 | – | ✓ |
+| Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | – | ✓ |
+
+This is the first record of this circuit.
+
+## Order
+
+A transient run from 0 to 60 ms.
+
+![Order: the waveform at each probe, with the window the measures look at](order.png)
+
+*Order: the waveform at each probe, with the window the measures look at*
+
+| Measure | Result | Limit |  |
+|---|---|---|---|
+| lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | ✓ |
+| lowest at `+0V95` from 0.00869 s to 0.04 s | 963 mV | at least 0.95 | ✓ |
+| lowest at `+0V85` from 0.00869 s to 0.04 s | 847 mV | at least 0.82 | ✓ |
+| highest at `+0V95` | 964 mV | at most 0.97 | ✓ |
+| highest at `+1V1` | 1.12 V | at most 1.15 | ✓ |
+| highest at `+1V8` from start s to 0.00869 s | 0 V | at most 0.1 | ✓ |
+| highest at `+3V3_FPGA` from start s to 0.00865 s | 0 V | at most 0.1 | ✓ |
+| highest at `+1V1` from start s to 0.01089 s | 20.3 mV | at most 0.1 | ✓ |
+| lowest at `+1V8` from 0.01089 s to 0.04 s | 1.8 V | at least 1.74 | ✓ |
+| lowest at `+1V1` from 0.0154 s to 0.04 s | 1.12 V | at least 1.06 | ✓ |
+| lowest at `+5V3` from 0.0154 s to 0.04 s | 5.32 V | at least 5.1 | ✓ |
+| lowest at `+3V8` from 0.0154 s to 0.04 s | 3.83 V | at least 3.7 | ✓ |
+| lowest at `+1V8` from 0.04 s to 0.0405 s | 1.16 V | at least 1.0 | ✓ |
+| highest at `+1V1` from 0.0405 s | 710 mV | at most 0.9 | ✓ |
+| highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | ✓ |
+
+## The circuit
+
+|  |  |
+|---|---|
+| Parts simulated | 148 |
+| Left out | FB1 (no model) |
+| Sheets | `/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/` |
+| Nets held by sources | `VIN_SYS` = PULSE(0 7.2 0 200u 200u 1 2), `PWR_EN` = PULSE(0 3.3 6m 1u 1u 34m 1) |
+| Nets shared with parts outside, left open | `+0V85`, `+0V85_PLL`, `+0V95`, `+0V95_A`, `+1V1`, `+1V8`, `+1V8_MIPI`, `+3V3`, `+3V3_CORE`, `+3V3_FPGA`, `+3V8`, `+5V3`, `3V3_CORE_SW`, `CORE_CT`, `CORE_EN`, `POD_L_PWR`, `POD_R_PWR`, `SYS_PG`, `VPOD_L`, `VPOD_R` |
+
+| Part | Value | Part number | Model | In the run |
+|---|---|---|---|---|
+| C8 | 470p | GRM1555C1H471JA01D | built in | simulated |
+| C9 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C10 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C11 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C12 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C13 | 100n | GRM155R71C104KA88D | built in | simulated |
+| C15 | 10u | GRM188R61A106KE69D | built in | simulated |
+| C16 | 10u | GRM188R61A106KE69D | built in | simulated |
+| C20 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C21 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C22 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C23 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C30 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C31 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C32 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C33 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C40 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C41 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C42 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C43 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C50 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C51 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C52 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C53 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C60 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C61 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C62 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C63 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C70 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C71 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C72 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C73 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C80 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
+| C81 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C82 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C83 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C100 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C101 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C102 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C103 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C104 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C105 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C106 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C107 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C108 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C109 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C110 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C111 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C112 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C113 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C114 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C115 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C116 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C117 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C118 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C119 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C120 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C121 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C122 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C123 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C124 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C125 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C126 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C127 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C128 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C129 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C130 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C131 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C132 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C133 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C134 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C135 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C136 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C137 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C138 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C139 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C140 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C141 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C142 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C143 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C144 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C145 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C146 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C147 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C148 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C149 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C150 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C151 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C152 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C153 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C154 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C155 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C156 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C157 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C158 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C159 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C160 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C161 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C162 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C163 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C164 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C165 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C166 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C167 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C168 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C169 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C170 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C171 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C172 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C173 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C174 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
+| C175 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| FB1 | 120R 3A | BLM18KG121TN1D | none | no model |
+| FB2 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
+| FB3 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
+| FB4 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
+| R12 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R13 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R14 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R15 | 10k | ERJ-2RKF1002X | built in | simulated |
+| R16 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R17 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R18 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R20 | 26k1 | ERJ-2RKF2612X | built in | simulated |
+| R21 | 249k | ERJ-2RKF2493X | built in | simulated |
+| R30 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R31 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R32 | 60k4 | ERJ-2RKF6042X | built in | simulated |
+| R40 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R41 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R42 | 41k2 | ERJ-2RKF4122X | built in | simulated |
+| R50 | 26k1 | ERJ-2RKF2612X | built in | simulated |
+| R51 | 21k | ERJ-2RKF2102X | built in | simulated |
+| R60 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R61 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R62 | 86k6 | ERJ-2RKF8662X | built in | simulated |
+| R70 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R71 | 10k | ERJ-2RKF1002X | built in | simulated |
+| R72 | 78k7 | ERJ-2RKF7872X | built in | simulated |
+| R80 | 26k1 | ERJ-2RKF2612X | built in | simulated |
+| R81 | 61k9 | ERJ-2RKF6192X | built in | simulated |
+| U6 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U7 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U8 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U9 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U10 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U11 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U12 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
+| U14 | TPS22919 | TPS22919DCKR | `TPS22919` from `inline`; PLACEHOLDER: load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low | simulated |
+
+## Where this came from
+
+|  |  |
+|---|---|
+| Schematic | `main-board.kicad_sch` and 14 sheet files |
+| Schematic checksum (SHA-256, all sheets) | `5976853d43dd3aca…` |
+| Schematic commit | `d2a32bc401fd`, plus uncommitted changes |
+| Sidecar | `main-board.spice.toml` |
+| Models checksum | `933738fd989fdc2a…` |
+| Simulator | ngspice 42 |
+| Netlist from | an XML netlist given with --netlist |
+| Tool | kicad-spice 0.1.0.dev0 |
+| Run at | 2026-12-22 13:50 UTC |
+| Command | `kicad-spice run main-board.kicad_sch --netlist /tmp/mb.xml` |
+
+Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

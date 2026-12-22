@@ -106,10 +106,15 @@ def pour(bd, work, vias, tracks):
             left.append(f[1])
         elif f[0] == 'track':
             k, v = int(f[2]), [float(q) for q in f[3:]]
-            bd.track(f[1], [(v[0], v[1]), (v[2], v[3])], 0.2, middle[k])
+            bd.track(f[1], [(v[0], v[1]), (v[2], v[3])], 0.198, middle[k])     # a hair under the router's 0.2, for its rounding
             draw(labs[k], f[1], *v, 0.1)
     if left:
         print('supplies in pieces: ' + ' '.join(left))
+    for net, k, x0, y0, x1, y1 in R.BAND:
+        (a, b), (c, d) = cell(x0, y0), cell(x1, y1)
+        for j in range(b, d):
+            for i in range(a, c):
+                labs[k][j][i] = labs[k][j][i] or net
     for k, layer in middle.items():
         nets = {q for row in labs[k] for q in row if q}
         grow(labs[k], (), 10 ** 6)

@@ -26,7 +26,7 @@ VR = 0.185                                                  # via radius that ke
 PLANES = ('GND', '+0V95', '+0V85', '+1V1', '+1V8', '+3V3', '+3V3_FPGA', '+3V3_CORE', '+3V8', '+5V3', 'VIN_SYS', 'VBAT', 'VBUS',
           'VPOD_L', 'VPOD_R', '+1V8_MIPI')
 WIDES = ('+0V95_A', '+0V85_PLL', '3V3_CORE_SW', 'CORE_VBUS')
-ESCAPE = {'U%d.%d' % (u, p) for u in range(6, 13) for p in (3, 4, 5, 6, 7)} | {'U4.9'}
+ESCAPE = {'U%d.%d' % (u, p) for u in range(6, 13) for p in (3, 4, 5, 6, 7)} - {'U8.6', 'U11.6', 'U9.6', 'U9.5'} | {'U4.9', 'J4.27', 'J5.27', 'J4.28', 'J5.28'}
 CK_X, CK_Y = -15.9, (1.6, -1.65)                            # the clock runs between columns 8 and 9 of the DRAM
 CK_LAYER = 2
 ZONE = (-18.95, -7.0, -9.65, 7.0)
@@ -209,6 +209,10 @@ def connector_end(bd, sp, name, ref, pins):
     raise SystemExit('no way out of %s for %s' % (ref, name))
 
 
+# copper kept for the FPGA's core supply on the lower supply layer, from its converter to its balls. The notch lets +1V8 reach
+# a ball in the middle.
+BAND = (('+0V95', 1, 6.9, -1.9, 14.6, 2.2), ('+0V95', 1, -0.4, 0.25, 6.9, 2.2), ('+0V95', 1, -0.4, -1.9, 2.7, 0.25))
+EXTRA = {'U7': 8, 'U10': 5}                                 # more vias at the output pins of the converters, 3 unless named here
 NO_VIA = ((31.2, 7.4, 31.95, 9.6),)                           # U12's pad: two slow lines pass between J7's rows here
 
 
@@ -269,7 +273,7 @@ def build(work):
                     dx, dy = i * 0.05, j * 0.05
                     vx, vy = round(tx + dx, 3), round(ty + dy, 3)
                     out = math.hypot(max(abs(vx - x) - rx, 0), max(abs(vy - y) - ry, 0))
-                    if out > reach + 1e-6 or any(u0 < vx < u1 and v0 < vy < v1 for u0, v0, u1, v1 in NO_VIA):
+                    if out > reach + 1e-6 or any(u0 < vx < u1 and v0 < vy < v1 for u0, v0, u1, v1 in NO_VIA + closed):
                         continue
                     c = math.hypot(dx, dy) + 2 * out
                     if (best is None or c < best[0]) and sp.via_ok(net, vx, vy):
@@ -284,11 +288,14 @@ def build(work):
         return False
 
     escaped = {}
+    closed = tuple((at[0] - 3.7, at[1] - 4.2, at[0] + 5.7, at[1] - 1.9) for at in (P.POD_L, P.POD_R))     # the way out of J4 and J5
     for ref, num, net, mask, box, rnd, hole in pads:            # pins that the supply vias would wall in
         if '%s.%s' % (ref, num) in ESCAPE:
             before = len(vias)
-            assert beside(net, mask, box, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (0, 0.4, 0.8)), (ref, num)
+            assert beside(net, mask, box, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (0, 0.4, 0.8, 1.2)), (ref, num)
             escaped[ref, num] = vias[before][1:]
+
+    closed = ()
 
     # ---- the ends of the pairs
     lines, ends = [], {}
@@ -372,6 +379,22 @@ def build(work):
                         break
             if not done:
                 bare.append((net, ref, num))
+    crowded = [('U%d' % u, ('9', '10')) for u in range(6, 13)] + [('U13', (n,)) for n in ('7', '1', '8')] + [('J1', (n,)) for n in '1234']
+    for ref, nums in crowded:                                     # more vias where the current is, as near as they fit
+        pins = [(num, net, mask, box) for r, num, net, mask, box, _, _ in pads if r == ref and num in nums]
+        done, cy = 0, sum(q[3][1] + q[3][3] for q in pins) / 2 / len(pins)
+        cx = sum(q[3][0] + q[3][2] for q in pins) / 2 / len(pins)
+        spots = [(cx + i * 0.1, cy + j * 0.1) for i in range(-14, 15) for j in range(-14, 15)]
+        for tx, ty in sorted(spots, key=lambda q: math.hypot(q[0] - cx, q[1] - cy)):
+            num, net, mask, box = min(pins, key=lambda q: abs((q[3][1] + q[3][3]) / 2 - ty))
+            x, y = min(max(tx, box[0] + 0.1), box[2] - 0.1), min(max(ty, box[1] + 0.1), box[3] - 0.1)
+            if done < EXTRA.get(ref, 3) and sp.via_ok(net, tx, ty) and sp.seg_ok(net, mask, (x, y), (tx, ty), 0.15) \
+                    and all(math.hypot(tx - vx, ty - vy) > 0.42 for vn, vx, vy in vias if vn == net):
+                via(net, round(tx, 3), round(ty, 3))
+                if math.hypot(tx - x, ty - y) > 0.01:
+                    line(net, 0 if mask == TOP else len(SIG) - 1, [(x, y), (round(tx, 3), round(ty, 3))], 0.15)
+                done += 1
+        print('%s.%s: %d more vias' % (ref, nums[0], done))
     print('%d vias on supply pads; no room at: %s' % (len(vias), ' '.join('%s.%s(%s)' % (r, n, q) for q, r, n in bare)))
 
     # ---- everything else is a tree
@@ -552,6 +575,8 @@ def power(work):
             lines.append('term %s %d 3 %.3f %.3f %.3f %.3f' % (n, g, grid(x), grid(y), grid(x), grid(y)))
     for n, x, y in vias:
         lines.append('circ %s 3 %g %.4f %.4f %.4f' % (n if n in nets else '-', CLR, x, y, 0.185))
+    for net, k, x0, y0, x1, y1 in BAND:
+        lines.append('rect %s %d 0.1 %g %g %g %g' % (net, 1 << k, x0, y0, x1, y1))
     for ref, (x, y, _, _) in Y.PLACE.items():
         if ref[0] == 'H':
             lines.append('circ - 3 0.3 %g %g 1.1' % (x, y))
@@ -573,8 +598,7 @@ def eased(work, vias, tracks):
     from relax import relax
     keep = max(Y.VIA / 2 + CLR, Y.DRILL / 2 + 0.2)
     pads = json.load(open(os.path.join(work, 'fixed.json')))
-    own = {(f[1], round(float(f[2]), 3), round(float(f[3]), 3)) for f in map(str.split, open(os.path.join(work, 'route.out'))) if f[0] == 'via'}
-    own -= {(n, round(x, 3), round(y, 3)) for n, x, y in pads['vias']}
+    own = {(n, round(x, 3), round(y, 3)) for n, x, y in vias} - {(n, round(x, 3), round(y, 3)) for n, x, y in pads['vias']}
     own = {(n, x, y) for n, x, y in own if not any(q[2] == n and q[4][0] - 0.05 < x < q[4][2] + 0.05 and q[4][1] - 0.05 < y < q[4][3] + 0.05 for q in pads['pads'])}
     loose = [(n, x, y, keep) for n, x, y in vias if (n, round(x, 3), round(y, 3)) in own]
     held = [(n, x, y) for n, x, y in vias if (n, round(x, 3), round(y, 3)) not in own]
@@ -595,29 +619,28 @@ def eased(work, vias, tracks):
 
 
 def needed(work, vias, tracks):
-    """Without the vias that lead nowhere: those of a pin or a connector whose track stayed on the pad's own side."""
-    ends = {}
-    for n, k, pts, w in tracks:
-        for x, y in pts:
-            ends.setdefault((n, round(x, 1), round(y, 1)), []).append((x, y, 1 << k))
-    pads = {}
+    """Without the vias that lead nowhere, those of a pin or a connector whose track stayed on the pad's own side, and
+    without the short tracks to them."""
+    runs, pads = {}, {}
+    for q, (n, k, pts, w) in enumerate(tracks):
+        runs.setdefault(n, []).extend((q, k, a, b) for a, b in zip(pts, pts[1:]))
     for ref, num, net, mask, box, rnd, hole in json.load(open(os.path.join(work, 'fixed.json')))['pads']:
         pads.setdefault(net, []).append((mask, box))
-    keep = []
+    keep, drop = [], set()
     for n, x, y in vias:
-        on = 0
-        for i in (-0.1, 0, 0.1):
-            for j in (-0.1, 0, 0.1):
-                for a, b, bit in ends.get((n, round(round(x, 1) + i, 1), round(round(y, 1) + j, 1)), ()):
-                    if math.hypot(a - x, b - y) < 0.1:
-                        on |= bit
+        near = [(q, k) for q, k, a, b in runs.get(n, ()) if Y.L._seg_dist(x, y, *a, *b) < 0.1]
+        on, own = 0, 0
+        for q, k in near:
+            on |= 1 << k
         for mask, b in pads.get(n, ()):
             if b[0] < x < b[2] and b[1] < y < b[3]:
-                on |= mask
-        if n in PLANES or on & (on - 1):
+                own |= mask
+        if n in PLANES or (on | own) & ((on | own) - 1):
             keep.append((n, x, y))
+        elif not own and len({q for q, _ in near}) == 1:
+            drop.add(near[0][0])
     print('%d vias not needed' % (len(vias) - len(keep)))
-    return keep, tracks
+    return keep, [t for q, t in enumerate(tracks) if q not in drop]
 
 
 def names(bd):

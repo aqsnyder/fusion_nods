@@ -22,8 +22,10 @@ params = { tdly = "0.65" }
   probes = ["+3V3", "+0V95", "+0V85", "+1V8", "+3V3_FPGA", "+1V1", "+5V3", "+3V8"]
   checks = [
     { probe = "+3V3", measure = "min", from = 0.0055, min = 3.2 },
-    { probe = "+0V95", measure = "min", from = 0.00869, to = 0.040, min = 0.92 },   # core up ...
+    { probe = "+0V95", measure = "min", from = 0.00869, to = 0.040, min = 0.95 },   # core up ...
     { probe = "+0V85", measure = "min", from = 0.00869, to = 0.040, min = 0.82 },
+    { probe = "+0V95", measure = "max", max = 0.97 },
+    { probe = "+1V1", measure = "max", max = 1.15 },
     { probe = "+1V8", measure = "max", to = 0.00869, max = 0.10 },                  # ... before the rest starts
     { probe = "+3V3_FPGA", measure = "max", to = 0.00865, max = 0.10 },
     { probe = "+1V1", measure = "max", to = 0.01089, max = 0.10 },                  # +1V8 up before +1V1 starts
@@ -51,8 +53,10 @@ params = { tdly = "1.85" }
   probes = ["+3V3", "+0V95", "+0V85", "+1V8", "+3V3_FPGA", "+1V1", "+5V3", "+3V8"]
   checks = [
     { probe = "+3V3", measure = "min", from = 0.0055, min = 3.2 },
-    { probe = "+0V95", measure = "min", from = 0.01079, to = 0.040, min = 0.92 },   # core up ...
+    { probe = "+0V95", measure = "min", from = 0.01079, to = 0.040, min = 0.95 },   # core up ...
     { probe = "+0V85", measure = "min", from = 0.01079, to = 0.040, min = 0.82 },
+    { probe = "+0V95", measure = "max", max = 0.97 },
+    { probe = "+1V1", measure = "max", max = 1.15 },
     { probe = "+1V8", measure = "max", to = 0.01079, max = 0.10 },                  # ... before the rest starts
     { probe = "+3V3_FPGA", measure = "max", to = 0.00985, max = 0.10 },
     { probe = "+1V1", measure = "max", to = 0.01419, max = 0.10 },                  # +1V8 up before +1V1 starts
