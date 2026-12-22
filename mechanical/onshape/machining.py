@@ -25,7 +25,7 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
-REV, DATE, MODEL = "0.1", "2026-12-22", "v0.5"
+REV, DATE, MODEL = "0.1", "2026-12-22", "v0.6"
 MATERIAL = "Aluminium 6061-T6"
 FINISH = "Fine bead blast, black anodise type II (MIL-A-8625, class 2)"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -244,8 +244,8 @@ def fn_111(p):
     p.size("Camera bores above the front pin holes; A in front of them", "16.40 \u00b10.05, 26.00 \u00b10.05")
     p.size("Pocket for the thermal core, square", "21.20 +0.05 / 0", (rear, P(3, 54.7, 43.1), (-9, -14)))
     p.size("Its depth from the rear face; floor parallel to A 0.05", "13.50 \u00b10.05", (core, P(0, 54.7, 22.5), (-6, 26)))
-    p.size("Bore for the thermal lens, coaxial with the pocket \u23000.05; \u230021.1 behind no. 11", "\u230020.40 +0.05 / 0", (core, P(0, 77.5, 42.7), (37, -14)))
-    p.size("Groove in it for O-ring FN-315, Ra 1.6", "\u230022.60 +0.05 / 0 x 2.0 +0.1 / 0", (core, P(0, 75.4, 21.2), (14, 18)))
+    p.size("Bore for the thermal lens, coaxial with the pocket \u23000.05; it opens to \u230021.1 behind", "\u230020.40 +0.05 / 0", (core, P(0, 77.5, 42.7), (37, -14)))
+    p.size("Groove in that \u230021.1 for O-ring FN-315, 1.90 \u00b10.05 ahead of the pocket's floor, Ra 1.6", "\u230022.60 +0.05 / 0 x 2.0 +0.1 / 0", (core, P(0, 57.6, 21.2), (-18, 21)))
     p.size("Ceiling over board A, where the FPGA's pad sits", "flat 0.05", (below, P(-7, 68, 20), (-12, 36)))
     p.size("Faces of the six posts for board A, below that ceiling", "3.10 \u00b10.05, one plane 0.05", (below, P(18.0, 57, 16.9), (-13, 11)))
     p.size("Posts for board F, above the side face", "2.40 \u00b10.05", (top, P(46.9, 46.4, 43.4), (5, 11)))
@@ -261,7 +261,8 @@ def fn_111(p):
     p.hole("i", 2.2, "z", "\u23002.2 x {L} deep, into the pocket", "spot light's wires", below)
     for bore in ((3.01, "x"), (6.45, "y"), (5.6, "y"), (21.44, "y"), (20.4, "y"), (22.6, "y"), (21.1, "y")):      # nos. 4, 15, 2, 10 and 11
         p.take(*bore)
-    return p.done(438, 14, 144, notes=["Mask the pin holes when anodising, or ream them after.",
+    return p.done(438, 14, 144, notes=["Before cutting: check nos. 8 to 11 against Teledyne FLIR's drawing of the core.",
+                                       "Mask the pin holes when anodising, or ream them after.",
                                        "Keep the six post faces for board A bare: they ground it. Chromate them.",
                                        "Cut A and the camera bores in one setup, from the rear if the tool reaches.", *BLACK])
 
@@ -394,7 +395,9 @@ def fetch(numbers):
             t = call("GET", f"/translations/{t['id']}")
         r = requests.get(f"{layout.API}/documents/d/{layout.DOC}/externaldata/{t['resultExternalDataIds'][0]}", timeout=120, headers={"Accept": "application/octet-stream", "Authorization": "Basic x"})
         r.raise_for_status()
-        (OUT / f"{n}.step").write_bytes(r.content)
+        stamp, path = re.compile(rb"time_stamp \*/ '[^']*'"), OUT / f"{n}.step"
+        if not path.exists() or stamp.sub(b"", path.read_bytes()) != stamp.sub(b"", r.content):      # leave an unchanged part's file alone
+            path.write_bytes(r.content)
 
     OUT.mkdir(exist_ok=True)
     with ThreadPoolExecutor(6) as pool:

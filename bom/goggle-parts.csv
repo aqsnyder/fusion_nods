@@ -24,7 +24,7 @@ FN-123,"Insulating thermal film, camera",DigiKey (Laird Tgard K52-1),"A14704-44,
 FN-124,"Pod cable grommet, housing end",Xometry or Protolabs (cast silicone),"Black silicone, shore 50A, slit after casting. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-131,Battery tray,Xometry or JLC3DP (MJF),"PA12, dyed black, sealed. General tolerance 0.3 mm.",Price on quote,https://www.xometry.com/hp-multi-jet-fusion,2026-12-22
 FN-132,Battery lid,Xometry or JLC3DP (MJF),"PA12, dyed black, sealed. General tolerance 0.3 mm.",Price on quote,https://www.xometry.com/hp-multi-jet-fusion,2026-12-22
-FN-133,Battery gasket,"Any gasket cutter, or cut by hand","0.5 mm silicone sheet, shore 50A, squeezed to 0.4 mm.",Price on quote,,
+FN-133,Battery gasket,Zoro,"Closed-cell silicone foam 1.6 mm (1/16 in), medium, adhesive on one side: ZUSASSR-FDA-116, 12 x 24 in sheet. Cut 2.6 mm wide round the edge of FN-131; the lid squeezes it to 1.0 mm.","$63.39 for a sheet, enough for dozens",https://www.zoro.com/zoro-select-foam-sheet-closed-cell-12-in-w-24-in-l-116-in-thick-gray-zusassr-fda-116/i/G2444445,2026-12-22
 FN-134,"Cable strain relief, battery pack",Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-135,"USB plug, battery pack",Xometry or Protolabs (cast silicone),"Black silicone, shore 50A. First samples: print in TPU.",Price on quote,https://www.xometry.com/capabilities/urethane-casting/,2026-12-22
 FN-201,"Board B, low-light sensor",JLCPCB or PCBWay,"Six-layer, 1.2 mm. Two. hw/sensor-board.",Price on quote,https://jlcpcb.com/,2026-12-22
@@ -36,7 +36,7 @@ FN-206,"Board F, buttons and light drivers",JLCPCB or PCBWay,"Four-layer, 1.0 mm
 FN-207,Camera flex,PCBWay (impedance control on request),"Two-layer polyimide, 12.0 x 25.1 mm, 39 way 0.3 mm pitch, 0.2 mm at the contacts. Two. Files: hw/camera-flex.",Price on quote,https://pcbway.com/fpc-rigid-flex-pcb.html,2026-12-22
 FN-208,"Board E, battery",JLCPCB or PCBWay,"Four-layer, 1.2 mm. hw/battery-board.",Price on quote,https://jlcpcb.com/,2026-12-22
 FN-209,LED boards,JLCPCB (aluminium core),"1.0 mm aluminium core, 1 oz copper; two 7.4 x 7.9 mm, one 9 mm round. Files: hw/led-boards.",from $4 for 5,https://jlcpcb.com/pcb-fabrication/metal-core-pcb,2026-12-22
-FN-210,"Side flex, 20 way",JLCPCB (flex),"One-layer polyimide, 0.5 mm pitch, 0.3 mm at the contacts. Slow signals, no impedance control needed.",Price on quote,https://jlcpcb.com/capabilities/flex-pcb-capabilities,2026-12-22
+FN-210,"Flat cable to board F, 20 way",DigiKey,"Würth 687620050002: 20 way, 0.5 mm pitch, 50 mm long, contacts on the same side (type 1). Folds twice above board A.",£2.40,https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287,2026-12-22
 FN-211,Light wires,Any wire seller,"Six wires, 28 AWG, 0.8 mm outside, on Pico-EZmate 78172-0006 at board F.",,,
 FN-301,Image sensor IMX585-AAMJ1,"FRAMOS, or JLCPCB parts C42442561",Sony mono sensor. Two.,Price on quote,https://www.framos.com/en/products/sony-starvis-2-imx585aamj1-c-27458,2026-12-22
 FN-302,"Screen, 1.03 inch micro-OLED 2560 x 2560",DisplayModule,Panel with MIPI DSI. Two. Tindie sells it with a lens at $569 to $595.,$399 each,https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi,2026-12-22

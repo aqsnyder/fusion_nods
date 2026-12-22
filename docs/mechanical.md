@@ -19,11 +19,11 @@ DSP-5. Sections 8.1 and 10 of the [study](01-architecture-study.md) reason about
 - **The main board lies in a bay under the cameras,** and gives its heat to the housing.
 - **The battery pack sits at the rear of the helmet,** cabled to the head unit.
 
-## The model, v0.5.1, 2026-12-22
+## The model, v0.6, 2026-12-22
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-212 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+214 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
 their pins and stop at 58 and 72 mm. The camera, battery and button boards in it are the real ones: the KiCad layouts with every
 component on them. How it is built and changed:
 [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 65
@@ -37,10 +37,10 @@ part numbers, or who can make it:
 |---|---|
 | Sensor housing | One piece of 6061. Two camera bays, the thermal core's square bay and lens bore, the lugs for the eye-spacing pins, the seat of the mount shoe and the main board's bay, so everything that must stay aligned is cut in one part |
 | Camera module, two alike | Board B screwed to the rear of a machined cell, the M16 lens threaded into its front. Focused and squared on the bench as one unit, then slid into the housing from behind and held by M2 screws from the front (MEC-6) |
-| Thermal core | Slides in from behind. An O-ring seals its lens barrel. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
+| Thermal core | Slides in from behind. An O-ring in the housing seals round its lens, next to the core. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
 | Display pod, two alike | Machined body and cover. The screen is bonded to a carrier. The three lenses sit in a cell that turns in an M36 x 0.75 thread to focus. A set screw on a nylon pellet gives the slide its drag |
 | Covers | Rear, bottom and button cover, 1.2 mm aluminium. M1.6 screws all round; four M2 screws through the bottom cover clamp the main board |
-| Battery pack | MJF nylon tray and lid, two hooks and two screws, gasket, USB-C at the bottom, loops for the helmet's webbing |
+| Battery pack | MJF nylon tray and lid, four screws in ears outside a foam gasket, USB-C at the bottom, loops for the helmet's webbing |
 | Helmet mount | Wilcox G24 on an Ops-Core helmet (D-27), through a bought dovetail shoe on top of the housing |
 
 | Result | |
@@ -50,14 +50,15 @@ part numbers, or who can make it:
 | Balance point | *51 mm ahead of the eyes and 22 mm above them, 5 mm behind the middle of the mount shoe* (MEC-3) |
 | Pull on the neck against the two-tube model, v0.2 | *About half: 367 g at 51 mm, was 535 g at 71 mm* |
 | Size at 64 mm eye spacing | 109 mm wide, 78 mm high, front of the thermal lens 84 mm ahead of the eyes |
-| Battery pack, two cells, without cable | *179 g*, 76 x 67 x 27 mm plus the strap loops |
+| Battery pack, two cells, without cable | *181 g*, 76 x 67 x 27 mm plus the strap loops; 88 mm wide at the ears |
 
-| Check on v0.5.1 | Result |
+| Check on v0.6 | Result |
 |---|---|
 | Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
 | KiCad boards B, E and F against every part around them | 179 components, none touches a part it shouldn't; the closest are 0.28 mm away |
 | Thinnest walls | 0.40-0.50 mm in five small places: beside the USB socket, under the wire groove of the spot light, and around the screw heads of the button, bottom and pod covers. The rest is 0.55 mm or more |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
+| Putting it together, step by step, with a straight screwdriver for every screw | Every part gets in, and all three covers come off again with the pods in place |
 | Focus travel of the lens cell | 1.3 mm to the screen's glass; -4 dioptres needs 0.92 mm |
 
 The joints between the machined parts are closed with liquid gasket, and the pins are bonded in. Nothing has been put
@@ -80,6 +81,42 @@ The fits that decide whether the goggle works:
 
 Two things to do first: print a set and try it on the helmet, and measure the bought parts in the table below.
 
+## Putting it together
+
+[`together.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/together.py) takes the model apart in the
+reverse of this order and reports every part and every screwdriver that is in the way. Working through the order showed four
+faults that a check for overlaps can't see, all corrected in v0.6: the thermal lens's O-ring sat where the lens is too thin to touch it, the cable to
+board F had no slack to be plugged in, the battery lid could not be unhooked with the cells in place, and its solid rubber gasket
+needed more force than nylon can take.
+
+**Each camera module.** Film FN-123 and board B on the rear of the cell, lens from the front. Focus and square it on the bench.
+
+**Each pod.**
+
+1. The carrier goes in from the front with the screen bonded to it.
+2. Plug the screen's tail and the pod cable into board D, then put the board on its posts and the cover on. The cover's screws
+   hold both.
+3. Turn the lens cell in from the eye's side. The set screw on its nylon pellet comes last.
+
+**The head unit.**
+
+1. Bond the light windows in from the front. Fit the light boards from below, the spot light from the front, the shoe on top.
+2. Grease the O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first
+   through its slot. Then pull the lens gently forward: nothing may stay pressing it towards the core.
+3. Slide the camera modules in from behind, flexes plugged in. Their screws come from the front.
+4. Hold board A below its bay and plug the battery cable and the flat cable into its upper side. The flat cable folds twice above
+   its connector; the spare length is what lets the board hang outside while it is plugged. Fix the board with its two screws.
+5. Plug the flat cable and the light wires into board F, put it on its posts, and close the button cover.
+6. Close the rear cover with its pads.
+7. Hold each pod under the housing and push its two pins in from the side.
+8. Plug the three flexes and the two pod cables into board A from below, then close the bottom cover.
+9. Turn each camera lens to infinity and clamp its focus ring where it touches the housing. The ring is then the stop.
+
+To get at the core later, the rear cover comes off with the pods in place: 2 mm back, 7 mm up, then out.
+
+**The battery pack.** Slide board E down until its USB socket is in the wall, then its two screws. The cells go in welded together,
+the foam gasket goes on the tray's rim, and the lid's four screws squeeze it from 1.6 to 1.0 mm.
+
 ## Heat of the cameras
 
 Board B gives off about 1 W, most of it in the sensor. The camera cell bears on the whole front face of the board round the
@@ -96,6 +133,7 @@ Largest effect first.
 |---|---|---|
 | Clearance to the helmet brim and forehead | Housing starts 40 mm ahead of the eye and 20 mm above it | A measurement on the helmet (Q-32) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series | The lens in hand (Q-34) |
+| Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
 | Mount shoe | Screw holes on a 25.4 mm square, about 8 mm high, 14 g | The shoe in hand (Q-32). `shoe_pitch` moves the holes |
 | Mass of the boards' small parts | A few percent of the total | A scale |
@@ -110,7 +148,7 @@ stays a candidate for the bench comparison (D-21, Q-27).
 |---|---|
 | Eye | Eye relief 20 mm from the lens's flat face; pods from 58 to 72 mm; the lens moves 0.23 mm per dioptre |
 | Low-light lens | M16 x 0.5, 6H thread in the cell; focus by turning the lens from the front, locked by the focus ring |
-| Thermal lens | Through the front wall, sealed on its barrel; no window, because glass blocks long-wave infrared |
+| Thermal lens | Through the front wall, sealed round the lens next to the core, as the datasheet asks for small lenses; no window, because glass blocks long-wave infrared |
 | Registration | Cameras and core in one part (REG-1 calibrates what is left). A pod must not tilt its picture by more than 3 arcminutes as it slides (MEC-2), so its two pins are ground and run in reamed holes |
 | Balance | Centre of mass under 80 mm forward of the mount |
 | Mount | Dovetail shoe for the Wilcox G24 (D-27) |
@@ -120,7 +158,7 @@ stays a candidate for the bench comparison (D-21, Q-27).
 ## Mass budget (head unit)
 
 {: .guess }
-Model v0.5.1: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
+Model v0.6: volume times density for made parts, catalogue masses for bought ones. A scale replaces both.
 
 | Item | Mass |
 |---|---|

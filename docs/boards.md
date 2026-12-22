@@ -49,7 +49,7 @@ flowchart LR
 | A to D, one per eye | I-PEX CABLINE-CA II, 30 way, receptacle 20682-030E-02 on both boards | Stock 100 mm micro-coax cable [82287-100B-02-D](https://www.digikey.ca/en/products/detail/i-pex/82287-100B-02-D/26975535), wired in reverse: pin n on A is pin 31 - n on D | Takes the 7 mm slide of each pod in any direction, which a flat flex can't. The run is about 60 mm, so there is slack for the slide |
 | B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
 | Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26W-39S-0.3SHW(60) on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
-| A to F | Hirose FH12-20S-0.5SH on both boards | One-layer flat flex, 0.5 mm pitch | Slow signals and battery power. Pin list in board F's notes (D-40) |
+| A to F | Hirose FH12-20S-0.5SH on both boards | Stock flat cable, 20 way, 0.5 mm pitch, 50 mm, contacts on the same side ([Würth 687620050002](https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287)). Pin n on A is pin n on F | Slow signals and battery power. Pin list in board F's notes (D-40). About 30 mm of it is slack, folded above A's connector, so that it can be plugged |
 | E to A | Molex Pico-EZmate 78171-0006 on A | Six-core cable to the JST GH plug of board E at the rear of the helmet (D-37) | A side-entry JST GH is 4.25 mm high and does not fit on A |
 | F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
 

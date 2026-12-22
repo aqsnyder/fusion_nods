@@ -2,7 +2,7 @@
 
 **Source of truth: the Onshape model**
 ([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805)).
-It holds the head unit and battery pack as real parts (v0.5.1, 2026-12-22); how it is organised and the version log are in
+It holds the head unit and battery pack as real parts (v0.6, 2026-12-22); how it is organised and the version log are in
 [ONSHAPE.md](ONSHAPE.md). This folder holds what is exported from it, with the Onshape version id each export
 came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
 
@@ -27,9 +27,9 @@ mechanical/
 | Bench mount | Prototype | One camera, the Boson beside it, and one ready-made screen module behind them |
 | Latency rig | Prototype | LED and hot resistor in front, photodiode on the eyepiece |
 | Calibration target | Prototype | Metal plate with a hole grid over a warm backing |
-| Sensor head (modelled, v0.5.1) | Final | One housing for both cameras, the thermal core, main board, buttons, lights and helmet shoe |
-| Display pod, two (modelled, v0.5.1) | Final | Screen, pancake lens with focus, board D. Slides from 58 to 72 mm eye spacing |
-| Battery pack (modelled, v0.5.1) | Final | Cells, board E, rear helmet mount |
+| Sensor head (modelled, v0.6) | Final | One housing for both cameras, the thermal core, main board, buttons, lights and helmet shoe |
+| Display pod, two (modelled, v0.6) | Final | Screen, pancake lens with focus, board D. Slides from 58 to 72 mm eye spacing |
+| Battery pack (modelled, v0.6) | Final | Cells, board E, rear helmet mount |
 
 ## Rules
 
