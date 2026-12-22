@@ -1,0 +1,124 @@
+# Behavioural models for the supplies' order, written for this board from the datasheets' figures. They are averages: no
+# switching, no ripple, no loop stability. None is a maker's model.
+
+[models."LM3880MF-1AB/NOPB"]                 # three open drain flags, 1-2-3 up and 3-2-1 down, TD between them
+kind = "subckt"
+name = "SEQ3880"
+pins = [1, 2, 3, 4, 5, 6]
+placeholder = "behavioural: three timers of 30 ms from the enable edge"
+spice = '''
+.subckt SEQ3880 vcc gnd en f3 f2 f1
+* tu and td count milliseconds since the enable went high or low
+Bu 0 tu I = V(en,gnd) > 1.25 ? 1m : -V(tu)*10
+Cu tu 0 1u ic=0
+Bd 0 td I = V(en,gnd) > 1.25 ? -V(td)*10 : 1m
+Cd td 0 1u ic=1000
+Ru tu 0 1e9
+Rd td 0 1e9
+B1 f1 gnd I = V(f1,gnd) * (((V(en,gnd) > 1.25 && V(tu) > {td}) || (V(en,gnd) <= 1.25 && V(td) < 3*{td})) ? 1e-9 : 1e-2)
+B2 f2 gnd I = V(f2,gnd) * (((V(en,gnd) > 1.25 && V(tu) > 2*{td}) || (V(en,gnd) <= 1.25 && V(td) < 2*{td})) ? 1e-9 : 1e-2)
+B3 f3 gnd I = V(f3,gnd) * (((V(en,gnd) > 1.25 && V(tu) > 3*{td}) || (V(en,gnd) <= 1.25 && V(td) < {td})) ? 1e-9 : 1e-2)
+Rv vcc gnd 200k
+.ends
+'''
+
+[models."TPS62A01ADRLR"]                     # 0.6 V reference, soft start about 1 ms, no discharge when off
+kind = "subckt"
+name = "BUCKAVG"
+pins = [1, 2, 3, 4, 5]
+placeholder = "behavioural: averaged, current source into the output, 1 A limit"
+spice = '''
+.subckt BUCKAVG gnd sw vin en fb
+Bs 0 ss I = V(en,gnd) > 1.0 ? (V(ss) < 0.6 ? 0.6m : 0) : -V(ss)*1
+Cs ss 0 1u ic=0
+Rs ss 0 1e9
+Vs s sw 0
+Bo gnd s I = (V(en,gnd) > 1.0 && V(vin,gnd) > 2.2) ? max(0, min(1, 40*(min(V(ss),0.6)-V(fb,gnd)))) : 0
+Bi vin gnd I = max(0, i(Vs)) * V(sw,gnd) / 0.88 / max(V(vin,gnd), 1)
+.ends
+'''
+
+[models."TLV61046ADBVR"]                     # 0.795 V reference; its isolation switch keeps the output at 0 V when off
+kind = "subckt"
+name = "BOOSTAVG"
+pins = [1, 2, 3, 4, 5, 6]
+placeholder = "behavioural: averaged, current source into the output, 0.5 A limit, 86 % efficient"
+spice = '''
+.subckt BOOSTAVG sw gnd fb en vout vin
+Bs 0 ss I = V(en,gnd) > 1.2 ? (V(ss) < 0.795 ? 0.4m : 0) : -V(ss)*1
+Cs ss 0 1u ic=0
+Rs ss 0 1e9
+Rsw sw gnd 1e6
+Vs s vout 0
+Bo gnd s I = V(en,gnd) > 1.2 ? max(0, min(0.5, 20*(min(V(ss),0.795)-V(fb,gnd)))) : 0
+Bi vin gnd I = max(0, i(Vs)) * V(vout,gnd) / 0.86 / max(V(vin,gnd), 1)
+.ends
+'''
+
+[models."TLV76701DRVR"]                      # 0.8 V reference, no discharge when off
+kind = "subckt"
+name = "LDOPOS"
+pins = [1, 2, 3, 4, 6]
+placeholder = "behavioural: pass element of 1 ohm at least, 1 A limit, reference vldo"
+spice = '''
+.subckt LDOPOS out fb gnd en in
+Bo in out I = V(en,gnd) > 1.0 ? max(0, min(min(1, V(in,out)/1.0), 40*({vldo}-V(fb,gnd)))) : 0
+Rq in gnd 100k
+.ends
+'''
+
+[models."LM27761DSGR"]                       # -1.22 V reference; pump and pass element together 2.5 ohm at full load
+kind = "subckt"
+name = "INVREG"
+pins = [1, 2, 3, 4, 5, 6, 7, 8]
+placeholder = "behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm, no discharge when off"
+spice = '''
+.subckt INVREG vin gnd cpout vout fb en cn cp
+Rn cn gnd 1e6
+Rl cpout gnd 1e6
+Rp cp gnd 1e6
+Vs cpout s 0
+Bp s gnd I = V(en,gnd) > 1.2 ? max(0, min(0.5, (V(vin,gnd)+V(cpout,gnd))/1.7)) : 0
+Bo vout cpout I = V(en,gnd) > 1.2 ? max(0, min(min(0.5, V(vout,cpout)/0.8), 40*(1.22+V(fb,gnd)))) : 0
+Bi vin gnd I = max(0, i(Vs))
+.ends
+'''
+
+[models."SN74LVC1G17DCKR"]                   # Schmitt buffer at 1.8 V: 1.0 V rising, 0.6 V falling
+kind = "subckt"
+name = "SCHMITT"
+pins = [2, 3, 4, 5]
+placeholder = "behavioural"
+spice = '''
+.subckt SCHMITT a gnd y vcc
+S1 vcc y a gnd SM
+R1 y gnd 10k
+.model SM SW(vt=0.8 vh=0.2 ron=50 roff=1e9)
+.ends
+'''
+
+[models."SN74LVC1G11DCKR"]                   # three-input AND
+kind = "subckt"
+name = "AND3"
+pins = [1, 2, 3, 4, 5, 6]
+placeholder = "behavioural: thresholds at half the supply"
+spice = '''
+.subckt AND3 a gnd b y vcc c
+B1 y1 0 V = (V(a,gnd) > V(vcc,gnd)/2 && V(b,gnd) > V(vcc,gnd)/2 && V(c,gnd) > V(vcc,gnd)/2 && V(vcc,gnd) > 0.8) ? V(vcc,gnd) : 0
+R1 y1 y 50
+C1 y gnd 10p
+.ends
+'''
+
+[models."FF0881SA1"]                         # the screen as three resistors, set by the sidecar
+kind = "subckt"
+name = "SCREENLOAD"
+pins = [26, 6, 2]
+placeholder = "three resistors. The real screen's current when it is dark or held in reset is not known"
+spice = '''
+.subckt SCREENLOAD v18 avdd avee
+R1 v18 0 {r18}
+R2 avdd 0 {rpos}
+R3 avee 0 {rneg}
+.ends
+'''

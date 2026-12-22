@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-22T12:29:46Z",
+ "board": {
+  "file": "display-board.kicad_pcb",
+  "sha256": "6e1506d96d96c6ddf5034453e31812521cc5eb6149703706fe9ee2e9527e519e",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "9a0690cfde66225affda9e30f1cbcc50db9089ad",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "display-board.physics.toml",
+  "sha256": "ae4a002b1c99b960095675e26b6ddb68f79894c7ef32f95f20120c283f05c44c"
+ },
+ "command": "kicad-physics all display-board.kicad_pcb",
+ "check": "loops",
+ "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "status": "ok",
+ "loops": [
+  {
+   "name": "Boost: U3 VOUT-GND, output cap C21 (10u 0603)",
+   "port": "U3:5-2",
+   "path": [
+    "C21:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 5,
+   "filaments": 1446,
+   "nets": [
+    "GND",
+    "VPOS"
+   ],
+   "margin_mm": 4.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
+   ],
+   "margin_check": {
+    "margin_mm": 7.5,
+    "L_nH": 1.08,
+    "moved_pct": -0.3,
+    "area_mm2": 2.52,
+    "area_moved_pct": -4.6
+   },
+   "L_nH": 1.08,
+   "R_mOhm": 6.6,
+   "area_mm2": 2.64,
+   "area_flat_mm2": 2.5,
+   "area_standing_mm2": 0.87,
+   "over": [],
+   "status": "ok",
+   "plot": "loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.png",
+   "model": "inputs/loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.inp"
+  },
+  {
+   "name": "Buck: U2 VIN-GND, input cap C10 (10u 0603)",
+   "port": "U2:3-1",
+   "path": [
+    "C10:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 270,
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "8 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "margin_check": {
+    "margin_mm": 4.5,
+    "L_nH": 0.47,
+    "moved_pct": -1.3,
+    "area_mm2": 0.79,
+    "area_moved_pct": -9.9
+   },
+   "L_nH": 0.48,
+   "R_mOhm": 3.3,
+   "area_mm2": 0.88,
+   "area_flat_mm2": 0.88,
+   "area_standing_mm2": 0.05,
+   "over": [],
+   "status": "ok",
+   "plot": "loop2_Buck__U2_VIN_GND__input_cap_C10__10u_0603.png",
+   "model": "inputs/loop2_Buck__U2_VIN_GND__input_cap_C10__10u_0603.inp"
+  },
+  {
+   "name": "Inverter: U7 VIN-GND, input cap C22 (10u 0603)",
+   "port": "U7:1-2",
+   "path": [
+    "C22:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 1474,
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "margin_mm": 4.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
+   ],
+   "margin_check": {
+    "margin_mm": 7.5,
+    "L_nH": 0.98,
+    "moved_pct": -0.1,
+    "area_mm2": 1.09,
+    "area_moved_pct": -14.7
+   },
+   "L_nH": 0.98,
+   "R_mOhm": 5.2,
+   "area_mm2": 1.28,
+   "area_flat_mm2": 0.97,
+   "area_standing_mm2": 0.83,
+   "over": [],
+   "status": "ok",
+   "plot": "loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.png",
+   "model": "inputs/loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.inp"
+  },
+  {
+   "name": "Inverter: U7 CPOUT-GND, C24 (10u 0603)",
+   "port": "U7:3-2",
+   "path": [
+    "C24:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 3,
+   "filaments": 227,
+   "nets": [
+    "/Supplies/CPOUT",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "margin_check": {
+    "margin_mm": 4.5,
+    "L_nH": 0.74,
+    "moved_pct": -0.2,
+    "area_mm2": 0.39,
+    "area_moved_pct": -29.0
+   },
+   "L_nH": 0.74,
+   "R_mOhm": 7.8,
+   "area_mm2": 0.55,
+   "area_flat_mm2": 0.55,
+   "area_standing_mm2": 0.01,
+   "over": [],
+   "status": "ok",
+   "plot": "loop4_Inverter__U7_CPOUT_GND__C24__10u_0603.png",
+   "model": "inputs/loop4_Inverter__U7_CPOUT_GND__C24__10u_0603.inp"
+  }
+ ]
+}
