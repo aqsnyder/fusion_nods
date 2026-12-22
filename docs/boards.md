@@ -132,10 +132,13 @@ module onto its camera connector. How the kit reaches the screen's two DSI ports
 | Step | Tool |
 |---|---|
 | Repository and board skeleton, title block, front pages, fab rules, CI | [kicad-project-template](https://github.com/aqsnyder/kicad-project-template) |
-| Vendor symbols, footprints and 3D models into `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer) |
-| Hot-loop inductance of every buck and boost | [kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance). The FPGA core rail and the screen's supplies matter most |
+| Symbols, footprints and 3D models in `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer); our own drawings are compared with the makers' files by `hw/vendorcheck.py` |
+| Hot loops, rail drops, heat, return paths, impedance | [kicad-physics](https://github.com/aqsnyder/kicad-physics), the former kicad-loop-inductance. The FPGA core rail and the screen's supplies matter most |
+| Supplies, switches and sequencing, simulated from the schematic | [kicad-spice](https://github.com/aqsnyder/kicad-spice) |
 | Assembly drawings, pick list, order sheet for hand builds | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) |
 | Fab package at a git tag | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) |
+
+Every board goes through every tool; `hw/toolcheck.py` lists what is missing or older than the board.
 
 Fab choice per board is open (Q-10). kicad-fab-package is being extended beyond MacroFab output for the fabs
 Aaron has used before.

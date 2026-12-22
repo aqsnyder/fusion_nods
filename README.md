@@ -93,7 +93,8 @@ close the matching line in [open questions](docs/open-questions.md).
 Boards are drawn in KiCad 10 with Aaron's own tools:
 [kicad-project-template](https://github.com/aqsnyder/kicad-project-template),
 [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer),
-[kicad-loop-inductance](https://github.com/aqsnyder/kicad-loop-inductance),
+[kicad-physics](https://github.com/aqsnyder/kicad-physics),
+[kicad-spice](https://github.com/aqsnyder/kicad-spice),
 [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) and
 [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package). Mechanics are in
 [Onshape](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/1422b3c69d62edbcfb09f954).

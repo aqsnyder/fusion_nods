@@ -19,3 +19,7 @@ library_model_paths = ["3d_models"]
 # Fiducials FID1.. and mounting holes H1.. (or footprints from these libraries) get no BOM or XYRS row.
 non_part_refs = '^(FID|H)\d+$'
 non_part_libs = ["Fiducial", "MountingHole"]
+
+# Package each board for the fab that its rules were set for: `hw/fab.py set` writes the fab's name into the board's
+# FAB text variable. Without this line every package would be MacroFab's.
+fab = ["auto"]

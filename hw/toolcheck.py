@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Has every board been through every KiCad tool, and are the results about the board as it is now?
+
+  python3 hw/toolcheck.py                 a table of all boards
+  python3 hw/toolcheck.py hw/ui-board     one board, with the lines behind each entry that is not ok
+  python3 hw/toolcheck.py --markdown      for hw/README.md and the run summary in CI
+
+What is asked of a board, in the order of the columns:
+  physics     kicad-physics all, its records committed, made from this board file, and passing
+  spice       kicad-spice run, the same for the schematic
+  assembly    kicad-assembly, its drawings committed and equal to what a run would write
+  fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
+  parts       every footprint from hw/lib on the board is listed in hw/lib/CHECKED.md with what it was checked against
+
+A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Exit code 1 when anything
+is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then requirements-spice.txt (see
+there). KiCad is not needed.
+"""
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+HW = Path(__file__).resolve().parent
+COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
+
+
+def run(*command):
+    if not shutil.which(command[0]):
+        return None, f"{command[0]} is not installed"
+    done = subprocess.run([str(part) for part in command], capture_output=True, text=True)
+    return done.returncode, (done.stdout + done.stderr).strip()
+
+
+def records(tool, source, settings):
+    """kicad-physics and kicad-spice print one table row per record: name, time, result, state."""
+    if not settings.exists():
+        return "missing", f"no {settings.name}"
+    code, text = run(tool, "status", source)
+    if code is None:
+        return "?", text
+    rows = [[cell.strip() for cell in line.strip("| ").split("|")] for line in text.splitlines()
+            if line.startswith("|") and not line.startswith("|---")][1:]
+    if code == 0:
+        return f"ok ({len(rows)})", ""
+    if any("NO RECORD" in row[-1] for row in rows):
+        return "missing", text
+    if any("STALE" in row[-1] for row in rows):
+        return "stale", text
+    return "failing", text
+
+
+def physics(board, name):
+    if (board / f"{name}.loops.toml").exists() and not (board / f"{name}.physics.toml").exists():
+        return "missing", f"{name}.loops.toml is the old name of {name}.physics.toml"
+    return records("kicad-physics", board / f"{name}.kicad_pcb", board / f"{name}.physics.toml")
+
+
+def spice(board, name):
+    return records("kicad-spice", board / f"{name}.kicad_sch", board / f"{name}.spice.toml")
+
+
+def assembly(board, name):
+    if not (board / "assembly").is_dir():
+        return "missing", "no assembly/ folder"
+    code, text = run("kicad-assembly", board, "--check")
+    if code is None:
+        return "?", text
+    return ("ok", "") if code == 0 else ("stale" if code == 1 else "failing", text)
+
+
+def fab_rules(board, name):
+    fab = json.loads((board / f"{name}.kicad_pro").read_text(encoding="utf-8")).get("text_variables", {}).get("FAB", "")
+    if not fab:
+        return "missing", "no FAB text variable (python3 hw/fab.py set)"
+    if not (board / "fab-rules.toml").exists():
+        return "missing", "no fab-rules.toml"
+    return f"ok ({fab.split()[0]})", ""
+
+
+def parts(board, name):
+    """Our own footprints on this board that hw/lib/CHECKED.md does not name."""
+    used = set(re.findall(r'\(footprint "(fn_[^"]+)"', (board / f"{name}.kicad_pcb").read_text(encoding="utf-8")))
+    record = HW / "lib" / "CHECKED.md"
+    listed = set(re.findall(r"^\| `([^`]+)` \|", record.read_text(encoding="utf-8"), re.M)) if record.exists() else set()
+    open_ones = sorted(f for f in used if f.split(":")[1] not in listed)
+    if open_ones:
+        return f"{len(open_ones)} of {len(used)} open", "not in hw/lib/CHECKED.md: " + ", ".join(open_ones)
+    return f"ok ({len(used)})", ""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("boards", nargs="*", type=Path)
+    parser.add_argument("--markdown", action="store_true")
+    args = parser.parse_args()
+
+    reasons = tomllib.loads((HW / "toolcheck.toml").read_text(encoding="utf-8"))
+    folders = [path.resolve() for path in args.boards] or sorted({p.parent for p in HW.glob("*/*.kicad_pro")})
+    checks = dict(zip(COLUMNS, (physics, spice, assembly, fab_rules, parts)))
+    table, details, bad = [], [], False
+    for board in folders:
+        name = board.name
+        row = [name]
+        for column, check in checks.items():
+            reason = reasons.get(name, {}).get(column)
+            state, why = ("not needed", reason) if reason else check(board, name)
+            row.append(state)
+            if not reason and not state.startswith("ok"):
+                bad = True
+                details.append(f"{name}, {column}: {state}\n" + "\n".join("    " + line for line in why.splitlines()))
+            elif reason:
+                details.append(f"{name}, {column}: not needed, {reason}")
+        table.append(row)
+
+    header = ["board"] + COLUMNS
+    if args.markdown:
+        print("| " + " | ".join(header) + " |\n" + "|---" * len(header) + "|")
+        for row in table:
+            print("| " + " | ".join(row) + " |")
+        print()
+    else:
+        widths = [max(len(row[i]) for row in [header] + table) for i in range(len(header))]
+        for row in [header] + table:
+            print("  ".join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip())
+        print()
+    if args.boards or args.markdown:
+        for entry in details:
+            print(entry if not args.markdown else "- " + " ".join(entry.splitlines()[0].split()))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
