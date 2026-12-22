@@ -6,8 +6,15 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 
 ![The goggle from the front, from behind and from below, and the battery pack](docs/assets/img/goggle-render.png)
 
-**Status (2026-12-22):** the layout is chosen and modelled as real parts in Onshape, the eyepieces are ray traced, and the
-boards are being drawn in KiCad to fit the model. Nothing is built, ordered or measured yet.
+**Status (2026-12-22):** the layout is chosen and modelled as real parts in Onshape, the eyepieces are ray traced, and all nine
+boards are drawn and routed in KiCad and fitted to the model. Nothing is built, ordered or measured yet.
+
+**The whole project in one PDF:** [fusion-nods.pdf](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf),
+for anyone, no account needed. It is rebuilt from this repository after every change ([how](master-doc/README.md)).
+**In the browser:** [the documentation](https://aqsnyder.github.io/fusion_nods/) and
+[the goggle in 3D](https://aqsnyder.github.io/fusion_nods/viewer/index.html), to turn, take apart and cut open.
+
+[![The goggle taken apart](docs/assets/img/exploded/goggle.png)](https://aqsnyder.github.io/fusion_nods/inside.html)
 
 > **Export control.** A 30/60 Hz thermal core, and any goggle built around one, is controlled under the US
 > Export Administration Regulations (ECCN 6A003.b.4). It is legal to buy, build and use in the US. It must not
@@ -50,9 +57,10 @@ flowchart LR
 
 | Path | What it holds | State |
 |---|---|---|
-| [`docs/`](docs/) | The documentation site: study, requirements, decisions, open questions, roadmap, one page per subsystem | Active |
+| [`docs/`](docs/) | The documentation site: study, requirements, decisions, open questions, roadmap, one page per subsystem, and the 3D viewer in `docs/viewer/` | Active |
+| [`master-doc/`](master-doc/) | The master document: one PDF about everything, built from the other folders | Rebuilt after every change |
 | [`bom/`](bom/) | Parts and cost tracking, one row per bought item, with a script that totals it | Estimate from the study |
-| [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1, in review. Nothing built |
+| [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1. Nothing built |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
 | [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.8, with drawings for the metal ones |
@@ -72,12 +80,12 @@ flowchart LR
 | [Electronics and boards](docs/boards.md) | The six boards, what joins them, and the KiCad tool flow |
 | [Power and battery](docs/power.md) | Power budget, rails, pack |
 | [Mechanical](docs/mechanical.md) | The Onshape model, what was checked on it, mass budget |
+| [Inside the goggle](docs/inside.md) | Exploded views, cut-open views and films |
 | [Cost](docs/cost.md) | Programme cost by stage |
 | [Export control](docs/export-control.md) | What can and cannot leave the US |
 | [Open questions](docs/open-questions.md) · [Decisions](docs/decisions.md) · [Roadmap](docs/roadmap.md) | What is unknown, what is settled, what is next |
 
-The same pages build into a searchable site with GitHub Pages (Settings, Pages, deploy from `main`, folder
-`/docs`), which is not switched on yet.
+The same pages, searchable, are at <https://aqsnyder.github.io/fusion_nods/>: GitHub Pages builds them from `docs/` on `main`.
 
 ## How to read the numbers
 
