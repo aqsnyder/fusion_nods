@@ -48,11 +48,11 @@ python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
 python3 machining.py                           # STEP files and drawings of the parts to make, in mechanical/parts/
+python3 photo.py                               # docs/assets/img/goggle-render.png, and goggle-open.png with the covers off
 ```
 
 `clash`, `walls`, `seal.py`, `together.py`, `section.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
-`fit.py` KiCad 10, and `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium.
-`docs/assets/img/goggle-render.png` is made from Onshape's own shaded views; retake it when the shape changes. All but
+`fit.py` KiCad 10, `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium, and `photo.py` `Pillow` and the Liberation fonts. All but
 `layout.py` on its own needs Onshape access: a cloud session with Onshape connected adds the credentials.
 
 ## Version log

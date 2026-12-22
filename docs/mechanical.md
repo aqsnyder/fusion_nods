@@ -83,6 +83,10 @@ Two things to do first: print a set and try it on the helmet, and measure the bo
 
 ## Putting it together
 
+![The goggle with its covers off, from behind and from below, the battery pack without its lid, and the main board from below](assets/img/goggle-open.png)
+
+Boards B, E and F in this picture are the KiCad layouts with all their components, boards A and D still simplified blocks.
+
 [`together.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/together.py) takes the model apart in the
 reverse of this order and reports every part and every screwdriver that is in the way. Working through the order showed four
 faults that a check for overlaps can't see, all corrected in v0.6: the thermal lens's O-ring sat where the lens is too thin to touch it, the cable to
