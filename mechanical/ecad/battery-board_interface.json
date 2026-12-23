@@ -2,8 +2,8 @@
   "board": "E",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.10",
-    "version_id": "81b53e281d693b667c54ff75",
+    "version": "v0.11",
+    "version_id": "611d80b024c41e5bf05e5c2b",
     "tab": "Battery pack"
   },
   "units": "mm",
@@ -91,7 +91,7 @@
       "side": "top",
       "at": [
         0.0,
-        -5.33
+        -5.32
       ],
       "size": [
         8.94,

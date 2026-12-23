@@ -2,8 +2,8 @@
   "board": "D",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.10",
-    "version_id": "81b53e281d693b667c54ff75",
+    "version": "v0.11",
+    "version_id": "611d80b024c41e5bf05e5c2b",
     "tab": "Display pod"
   },
   "units": "mm",
@@ -116,6 +116,6 @@
   ],
   "notes": [
     "The screen's tail comes over the upper notch and folds down into its connector.",
-    "The pod cable enters through the side notch nearest the nose, so one design serves both eyes. Its connector's mouth points up."
+    "The pod cable comes in through the pod cover, below the board. It climbs in front of the board on the wearer's left and turns down into its connector, whose mouth points up: one design serves both eyes. The two side notches are free."
   ]
 }

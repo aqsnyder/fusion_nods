@@ -5,8 +5,8 @@
     python3 mechanical/onshape/photo.py closed         # goggle-render.png: as it is worn
     python3 mechanical/onshape/photo.py open           # goggle-open.png: covers off, boards named
 
-"open" suppresses the covers and their screws in the assembly while the pictures are taken, and then puts them back. If it is
-interrupted, run it again: it ends with every part in place. Needs Onshape access and Pillow.
+"open" suppresses the covers and their screws, and for one picture the pods, while the pictures are taken, and then puts them back.
+If it is interrupted, run it again: it ends with every part in place. Needs Onshape access and Pillow.
 """
 import base64
 import io
@@ -22,8 +22,9 @@ import model
 
 IMG = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img"
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-COVERS = {"Sensor head assembly": ("Rear cover", "Bottom cover", "Button cover"), "Display pod assembly": ("Pod cover",), "Battery pack assembly": ("Battery lid", "Battery gasket")}
-HOLDS = ("Screw M2 x 5, pan head", "Screw M1.6 x 4, pan head", "Screw M2.5")        # these hold boards and brackets, all other screws hold covers
+COVERS = {"Sensor head assembly": ("Rear cover", "Bottom cover", "Button lid", "Key", "O-ring 66", "O-ring 72", "O-ring 29", "Screw M1.6 x 4", "Screw M1.6 x 3, countersunk", "Sealing screw"),
+          "Display pod assembly": ("Pod cover", "O-ring 41", "Screw M1.6 x 4"), "Battery pack assembly": ("Battery lid", "O-ring 107", "Vent cover", "Umbrella valve", "Screw M2 x 8")}
+PODS = {"Goggle": ("Display pod",)}                             # they stand right behind the housing
 
 
 class View:
@@ -53,41 +54,39 @@ class View:
 
 # view, title, and what to name in it: text, point (x to the wearer's left, ahead of the eyes, up), where the text goes in the picture in pixels
 CLOSED = [
-    (View("Goggle", 35, 25, (-5, 64, 20), (900, 800), 0.2), "", []),
-    (View("Goggle", 150, 25, (-2, 64, 18), (900, 800), 0.2), "", []),
-    (View("Goggle", 35, -30, (-5, 64, 16), (900, 800), 0.2), "", []),
-    (View("Battery pack assembly", 35, 25, (0, 13, -1), (900, 800), 0.2), "", []),
+    (View("Goggle", 35, 25, (0, 66, 17), (900, 800), 0.19), "", []),
+    (View("Goggle", 150, 25, (0, 66, 17), (900, 800), 0.19), "", []),
+    (View("Goggle", 35, -30, (0, 66, 15), (900, 800), 0.19), "", []),
+    (View("Battery pack assembly", 35, 25, (-1, 9, 0), (900, 800), 0.19), "", []),
 ]
 OPEN = [
-    (View("Goggle", 150, 24, (-4, 64, 21), (900, 840), 0.178), "From behind, rear and side covers off", [
-        ("F: buttons and light drivers", (47.9, 88, 44.5), (190, 105)),
-        ("B: camera sensor, two", (31, 62.9, 44), (420, 66)),
-        ("C: flex to the thermal core", (-3, 61.9, 40), (640, 105)),
-        ("B", (-31, 62.9, 44), (700, 160)),
+    (View("Goggle", 152, 24, (0, 76, 14), (900, 760), 0.17), "Sensor head from behind: pods, rear cover and buttons off", [
+        ("F: buttons and light drivers", (47.9, 74, -9), (165, 700)),
+        ("B: camera sensor, two", (31, 56.9, 9), (430, 725)),
+        ("C: flex to the thermal core", (0, 56, 4), (670, 670)),
+        ("B", (-31, 56.9, 9), (810, 560)),
     ]),
-    (View("Goggle", 8, -42, (-13, 64, 21), (900, 840), 0.178), "From below, bottom and pod covers off", [
-        ("A: main board", (-37, 89, 15.3), (175, 165)),
-        ("D: screen board, two", (33, 45.9, -11), (690, 805)),
-        ("D", (-31, 45.9, -11), (130, 700)),
+    (View("Display pod assembly", 35, 20, (0, 32, 0), (900, 760), 0.1), "Pod from ahead, cover off", [
+        ("D: screen board", (4, 45.9, -12), (640, 700)),
     ]),
-    (View("Battery pack assembly", 18, 18, (0, 13, 0), (900, 700), 0.140), "Battery pack, lid off", [
-        ("E: battery board", (-3, 6, -22), (150, 660)),
-        ("Two 21700 cells", (0, 25, 20), (640, 60)),
+    (View("Battery pack assembly", 18, 18, (-1, 9, -2), (900, 760), 0.16), "Battery pack, lid off", [
+        ("E: battery board", (0, 6.5, -37), (180, 720)),
+        ("four 21700 cells", (11, 22, 20), (640, 60)),
     ]),
-    (View("Sensor head assembly", 0, -90, (-5, 88, 15), (900, 700), 0.14), "Main board, straight from below", [
-        ("USB-C", (-27, 97, 13), (250, 130)),
-        ("cables to the screens", (13, 82, 13), (650, 655)),
-        ("flexes from the cameras and the core", (-31, 76, 13), (250, 655)),
+    (View("Sensor head assembly", 0, -90, (0, 85, -15), (900, 760), 0.125), "A: main board, straight from below", [
+        ("USB-C", (-27, 92, -21), (130, 150)),
+        ("cables to the screens", (38.4, 78, -23), (740, 725)),
+        ("camera and core flexes", (0, 71, -20), (450, 725)),
     ]),
 ]
 
 
-def off(call, els, away):
-    """Take the covers and the battery pack out of the assemblies, or put them back."""
-    for tab, names in {**COVERS, "Goggle": ("Battery pack",)}.items():
+def off(call, els, away, what):
+    """Take parts out of the assemblies, or put them back."""
+    for tab, names in what.items():
         there = call("GET", f"/assemblies{model.BASE}/e/{els[tab]}?includeNonSolids=true")["rootAssembly"]["instances"]
-        ids = [i["id"] for i in there if i["name"].startswith(names) or (tab != "Goggle" and i["name"].startswith("Screw") and not i["name"].startswith(HOLDS))]
-        call("POST", f"/assemblies{model.BASE}/e/{els[tab]}/modify", {"suppressInstances" if away else "unsuppressInstances": ids, "editDescription": "Covers off for a picture" if away else "Covers back on"})
+        ids = [i["id"] for i in there if i["name"].startswith(names)]
+        call("POST", f"/assemblies{model.BASE}/e/{els[tab]}/modify", {"suppressInstances" if away else "unsuppressInstances": ids, "editDescription": "Parts off for a picture" if away else "Parts back on"})
 
 
 def sheet(shots, name, columns=2, gap=10):
@@ -124,10 +123,13 @@ def main(*which):
             sheet(take(CLOSED), "goggle-render.png")
         if "open" in which or not which:
             try:
-                off(call, els, True)
-                shots = take(OPEN)
+                off(call, els, True, COVERS)
+                shots = take(OPEN[1:])
+                off(call, els, True, PODS)
+                shots = take(OPEN[:1]) + shots
             finally:
-                off(call, els, False)
+                off(call, els, False, COVERS)
+                off(call, els, False, PODS)
             sheet(shots, "goggle-open.png")
 
 

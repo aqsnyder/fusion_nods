@@ -18,25 +18,25 @@ REAR = layout.evaluate()["rear"]                    # the sensor housing's board
 FRONT = "seen from the front of the goggle; +x = the wearer's left, +y = up"
 # board: letter, studio, part, number, origin in the model (x, f, z), direction of +x, of +y and of the top side
 BOARDS = {
-    "main-board": ("A", "head", "Board A, main", "FN-204", (0, REAR + 26.6, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1)),
+    "main-board": ("A", "head", "Board A, main", "FN-204", (0, REAR + 28.1, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1)),
     "sensor-board": ("B", "camera", "Board B, low-light sensor", "FN-201", (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
     "display-board": ("D", "pod", "Board D, display", "FN-202", (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
     "battery-board": ("E", "pack", "Board E, battery", "FN-208", (-8, 0, -37.2), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
-    "ui-board": ("F", "head", "Board F, buttons and light drivers", "FN-206", (0, REAR + 17.6, layout.evaluate()["cam_z"] + 0.35), (0, -1, 0), (0, 0, 1), (1, 0, 0)),
+    "ui-board": ("F", "head", "Board F, buttons and light drivers", "FN-206", (0, REAR + 19.1, layout.evaluate()["cam_z"] + 0.35), (0, -1, 0), (0, 0, 1), (1, 0, 0)),
 }
 TEXT = {
     "main-board": dict(
-        axes=f"seen from above; +x = the wearer's right, +y = forward; origin on the centreline, {REAR + 26.6:.1f} mm ahead of the eyes",
+        axes=f"seen from above; +x = the wearer's right, +y = forward; origin on the centreline, {REAR + 28.1:.1f} mm ahead of the eyes",
         top=[["18 x 18 mm round x = 0.4, y = 2.2: the FPGA (1.4 at most), under a 0.7 mm pad and a boss of the housing", 1.4],
              ["x = 9.3 to 22.6, y = -0.8 to 3.2, and 4.2 x 3.1 mm round x = 35.4, y = 4.4: converters under 0.75 mm pads", 1.6],
              ["x = -19.6 to -8.9, y = -3.2 to 7.9: the memory, under a 0.7 mm pad", 1.1], ["elsewhere", 2.6], ["4.4 mm circles at the two holes on their own and the four inner ones: housing posts", 0]],
-        bottom=[["everywhere, so that the light wires can cross under the parts", 2.0], ["the strip y = -5.5 to -1, where the pod cables cross to their connectors, and two lanes at x = +-10.4, 3 mm wide, from there to the rear edge", 1.2],
+        bottom=[["everywhere, so that the light wires can cross under the parts", 2.0], ["the strip y = -5.5 to -1, where the pod cables cross to their connectors, and two lanes at x = +-32.5, 3 mm wide, from there to the rear edge", 1.2],
                 ["the USB-C socket at the front edge; it stands 1 mm proud of the board", 3.4],
                 ["4.4 mm circles at the four inner holes: bosses of the bottom cover", 0], ["4 mm circles at the other two: screw heads", 0]],
-        notes=["The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",
+        notes=["The four holes at x = +-19.4 take the bottom cover's M2 x 10 sealing screws, which clamp the board. The other two hold it while the cover is off.",
                "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the wires from the battery socket.",
                "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
-               "The two pod cables also leave to the rear, through the housing's rear wall at x = +-10.4."]),
+               "The two pod cables also leave to the rear, through the housing's rear wall at x = +-32.5."]),
     "sensor-board": dict(
         axes=FRONT + "; origin on the optical axis",
         top=[["the image sensor only; the camera cell sits on the rest", 0]],
@@ -48,14 +48,14 @@ TEXT = {
         top=[["everywhere", 1.7], ["2.8 mm circles at the holes: bosses of the pod cover", 0]],
         bottom=[["none: the screen's folded tail runs 0.4 mm behind the board, posts of the display carrier press at the holes", 0]],
         notes=["The screen's tail comes over the upper notch and folds down into its connector.",
-               "The pod cable enters through the side notch nearest the nose, so one design serves both eyes. Its connector's mouth points up."]),
+               "The pod cable comes in through the pod cover, below the board. It climbs in front of the board on the wearer's left and turns down into its connector, whose mouth points up: one design serves both eyes. The two side notches are free."]),
     "battery-board": dict(
         axes=FRONT + " with the pack held the same way; origin at the board's centre",
         top=[["everywhere, away from the helmet", 5.0]], bottom=[["everywhere", 4.0]],
         notes=["M2 screws into two posts in the tray."]),
     "ui-board": dict(
         axes="seen from the wearer's left; +x = to the rear, +y = up; origin at the board's centre",
-        top=[["switches", 1.5], ["elsewhere, away from the button caps", 2.0], ["4.4 mm circles at the holes: posts of the button cover", 0]],
+        top=[["switches", 1.5], ["elsewhere, away from the button caps", 2.0], ["4.4 mm circles at the holes: screw heads", 0]],
         bottom=[["everywhere, towards the housing", 2.1], ["3.5 mm circles at the holes: housing posts", 0]],
         notes=["The flat cable to board A and the light wires leave the lower edge and drop through a slot in the housing, 1.5 mm wide, from x = +5.3 to x = -12.8 mm. The wires use its rear end, down to x = +0.7.",
                "The flat cable is centred at x = -4.9 mm, the same distance ahead as its connector on board A.",
@@ -139,7 +139,7 @@ def main(version):
             c = [to(v["point"]) for v in bodies[studio][i]["vertices"]]
             lo, hi = [min(q[k] for q in c) for k in range(3)], [max(q[k] for q in c) for k in range(3)]
             top = (lo[2] + hi[2]) / 2 > face - thick / 2
-            placed.append({"part": p["name"], "side": "top" if top else "bottom", "at": [round((lo[k] + hi[k]) / 2, 2) for k in (0, 1)],
+            placed.append({"part": p["name"], "side": "top" if top else "bottom", "at": [round((lo[k] + hi[k]) / 2, 2) + 0.0 for k in (0, 1)],
                            "size": [round(hi[k] - lo[k], 2) for k in (0, 1)], "height": round(hi[2] - face if top else face - thick - lo[2], 2)})
         limit = lambda rows: [{"where": a, "max_mm": z} for a, z in rows]
         out = {
