@@ -37,7 +37,7 @@ parts on the right. Except for the battery connector and the shunt they sit on t
 | Molex 78171-0006 | No shop has it | [78171-5006](https://www.mouser.com/ProductDetail/Molex/78171-5006?qs=rg3U/5nEhHebybovUSxaJg%3D%3D) | 34,576 at DigiKey |
 | JST SM06B-GHS-TB on board E, made for −25 °C and up | Too narrow for the cold | The same 78171-5006, −40 to 105 °C | |
 | Efinix TI180J484C4, made for 0 °C and up | Too narrow for the cold | [TI180J484I3](https://www.digikey.com/en/products/detail/efinix-inc/TI180J484I3/21263490), −40 to 100 °C. Its memory runs at 2.5 instead of 3.0 Gbit/s, the picture links stay | 252 at DigiKey |
-| Six Murata capacitors with no stock before 2027, and others made for 85 °C | See above | The X6S or X7R version of each one | 8,000 to 5,700,000 |
+| Six Murata capacitors, and others made for 85 °C | No stock before 2027, or too little room for heat | The X6S or X7R version of each one | 8,000 to 5,700,000 |
 
 ## What will hold up the boards
 

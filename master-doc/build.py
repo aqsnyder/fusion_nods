@@ -217,11 +217,12 @@ class Tools:
         return sum(n[1 if passed else 0] for g in repo.study_totals().values() for n in g.values())
 
     def plot(self, folder, name, caption, **more):
-        """The picture of one study, found by the study's name, so that a study run again brings its new picture."""
+        """The picture of one study, found by the study's name, so that a study run again brings its new picture. In the caption
+        {result} and {limit} stand for what the study found and for what it allows."""
         for s in repo.studies(folder):
             for p in s.get("plots") or [s["plot"]]:
                 if p and (s["name"] == name or p.endswith(f"/{name}")):
-                    return self.fig(p, caption, **more)
+                    return self.fig(p, caption.replace("{result}", s["result"]).replace("{limit}", s["limit"]), **more)
         raise KeyError(f"{folder} has no study '{name}'")
 
     # -- status

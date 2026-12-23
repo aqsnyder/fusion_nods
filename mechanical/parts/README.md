@@ -25,7 +25,7 @@ All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 
 |---|---|---|---|---|---|
 | FN-101 Pod body | 2 | [PDF](FN-101.pdf) | [STEP](FN-101.step) | 14.3 g | Front pin hole 3.010 +0.008/0 mm, parallel to the rear one within 0.02 mm: the pod slides on it (MEC-2). Focus thread M37 x 0.75 |
 | FN-102 Pod cover | 2 | [PDF](FN-102.pdf) | [STEP](FN-102.step) | 5.5 g | O-ring groove round its rim, which plugs into an opening of 34.50 x 36.35 mm |
-| FN-103 Lens cell | 2 | [PDF](FN-103.pdf) | [STEP](FN-103.step) | 7.9 g | The two lens bores, 0.05 mm coaxial with the focus thread |
+| FN-103 Lens cell | 2 | [PDF](FN-103.pdf) | [STEP](FN-103.step) | 7.9 g | The two lens bores, 0.05 mm coaxial with the focus thread. Grip to the field lens's seat 5.20 ±0.03 mm: the focus stop, which keeps the glass off the screen |
 | FN-106 Display carrier | 2 | [PDF](FN-106.pdf) | [STEP](FN-106.step) | 3.7 g | The bare face the screen is bonded to, flat within 0.02 mm |
 | FN-107 Field lens retaining ring | 2 | [PDF](FN-107.pdf) | [STEP](FN-107.step) | 0.4 g | Outside diameter |
 | FN-111 Sensor housing | 1 | [PDF](FN-111.pdf), A1 | [STEP](FN-111.step) | 82.7 g | Camera seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart, top face square to them within 0.03 mm (REG-1, MEC-2) |
