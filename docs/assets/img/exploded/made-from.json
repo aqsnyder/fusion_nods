@@ -10,7 +10,7 @@
   },
   "camera": {
    "title": "Camera module, one behind each brow window",
-   "from": "1f95e288d5ba6454"
+   "from": "493d0c3fcb711a4a"
   },
   "head": {
    "title": "Sensor head, every part",
@@ -18,7 +18,7 @@
   },
   "pod": {
    "title": "Display pod, one for each eye",
-   "from": "1f95e288d5ba6454"
+   "from": "493d0c3fcb711a4a"
   },
   "electronics": {
    "title": "The electronics in place",
@@ -34,7 +34,7 @@
   },
   "cut-eye": {
    "title": "Cut through the left camera and the left eye",
-   "from": "1f95e288d5ba6454"
+   "from": "493d0c3fcb711a4a"
   },
   "cut-core": {
    "title": "Cut through the middle: thermal core, its flex and the main board",
@@ -46,7 +46,7 @@
   },
   "pack": {
    "title": "Battery pack, on the back of the helmet",
-   "from": "1f95e288d5ba6454"
+   "from": "0bcb195e61550d05"
   },
   "worn": {
    "title": "The goggle as it is worn",
@@ -75,6 +75,18 @@
   "aiming": {
    "title": "Aiming a rifle through a red dot sight",
    "from": "a593e41c36092948"
+  },
+  "cut-cable": {
+   "title": "Where a pod cable leaves the housing: a silicone boot, closed at both ends",
+   "from": "7be211eb2a30a6f4"
+  },
+  "seals": {
+   "title": "What keeps the water out: every O-ring, window and cable seal",
+   "from": "493d0c3fcb711a4a"
+  },
+  "flaps": {
+   "title": "Both lens flaps closed, for iron sights and on the way through the brush",
+   "from": "493d0c3fcb711a4a"
   }
  },
  "about": "What these were drawn from (mechanical/views/draw.mjs)"

@@ -10,7 +10,8 @@ Numbered so schematics, gateware, tests and decisions can cite them. **Must** = 
 unit, **Should** = wanted if it does not cost another must, **Could** = later. The **P** column marks what the
 monocular prototype also has to meet. Numbers in *italics* are estimates from the
 [study](01-architecture-study.md) or the model that a measurement has to confirm. Changed on 2026-12-22 for the wide goggle
-([D-29](decisions.md)): SYS-2, LL-1, LL-2, DSP-1, DSP-3, PWR-1, PWR-3, MEC-2 and MEC-6.
+([D-29](decisions.md)): SYS-2, LL-1, LL-2, DSP-1, DSP-3, PWR-1, PWR-3, MEC-2 and MEC-6. Changed on 2026-12-23 for hunting and for
+any climate, both asked for by Aaron: SYS-6, SYS-7, MEC-5, and the two new sections [Toughness](#toughness) and [Aiming](#aiming).
 
 1. TOC
 {:toc}
@@ -24,8 +25,8 @@ monocular prototype also has to meet. Numbers in *italics* are estimates from th
 | SYS-3 | Must | yes | Fusion modes: alpha blend, thermal threshold highlight, edge outline, thermal only, low light only. |
 | SYS-4 | Must | yes | The low-light image keeps running if the thermal core is absent, booting or doing a flat-field correction. |
 | SYS-5 | Must | yes | Every part can be bought and owned by a US individual. Any item with an export classification is flagged in [Export control](export-control.md). |
-| SYS-6 | Should | yes | Symbology overlay: battery, mode, boresight reticle. |
-| SYS-7 | Should | | Firmware and FPGA bitstream update over USB without opening the housing. |
+| SYS-6 | Should | yes | Symbology overlay: battery, mode, and a reticle for trimming the thermal picture (REG-2). It is not an aiming mark (AIM-6). |
+| SYS-7 | Should | | Firmware and FPGA bitstream update without opening the sealed housing, over the two data lines of the battery socket. The USB-C socket on board A is for the bench. |
 | SYS-8 | Could | | Second MIPI output from the FPGA for recording or streaming, outside the path to the eye. |
 | SYS-9 | Could | | Stereo-driven parallax correction of the thermal overlay. |
 
@@ -101,9 +102,46 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
 | MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |
-| MEC-5 | Should | | Sealed to splash level. |
+| MEC-5 | Must | | Sealed to ENV-2 and ENV-3. Every seal can be changed, and a port in the housing tests them. Was "splash level" until 2026-12-23. |
 | MEC-6 | Must | | Each camera's lens and sensor are focused and squared on the bench and then locked as one module. |
 | MEC-7 | Must | | A heat path from the FPGA to the housing wall for *2 W*. |
+
+## Toughness
+
+Aaron, 2026-12-22: "it needs to survive the most austere environments in any temperature and climate", to "the highest milspec/IP
+rating we can make it". The levels are what the goggles of US special operations forces are sold with, and the methods of MIL-STD-810H.
+Where each comes from, what the design does about it and how it will be tested: [Toughness](toughness.md). **Nothing has been tested yet.**
+
+| ID | Pri | P | Requirement |
+|---|---|---|---|
+| ENV-1 | Must | | Works in air from -40 to +49 °C, with a picture at most 3 minutes after switching on at -40 °C. In still air above *35 °C* the infrared lights may dim by themselves. Goal: -46 °C. |
+| ENV-2 | Must | | Watertight 20 m deep for 2 hours, in fresh and salt water (IP68): the goggle, the battery pack and the cable between them, and each of them unplugged. |
+| ENV-3 | Must | | Dust tight (IP6X), and works in blowing dust and sand (method 510.7). |
+| ENV-4 | Must | | Survives an aircraft's hold without pressure at 12,192 m, and losing the cabin's pressure within 15 seconds. Works at 4,572 m (500.6). |
+| ENV-5 | Must | | Survives storage from -40 to +71 °C (501.7, 502.7). Goal: -51 °C. |
+| ENV-6 | Must | | From -40 to +49 °C and back within a minute, three times: no leak, and no fog on any inner surface (503.7). |
+| ENV-7 | Must | | Rain driven by wind, ten days at up to 60 °C and 95% humidity, salt fog (506.6, 507.6, 509.7): stays tight, and every screw, seal and contact still works. |
+| ENV-8 | Must | | Knocks (516.8): works through 40 g for 11 ms in any direction, stays in one piece at 75 g for 6 ms on its mount, and works after 26 falls from 1.22 m in its case. |
+| ENV-9 | Should | | After a fall from 1.5 m onto a hard floor without its case, in any position, it is still tight and still shows a picture. A bent pod carrier may be exchanged. |
+| ENV-10 | Should | | Vibration of vehicles, boats and helicopters (514.8), kept below the 4.3 g rms its thermal core is rated for. |
+| ENV-11 | Must | | A window before a low-light lens, an eyecup and the battery cable can be changed outdoors by hand. |
+| ENV-12 | Should | | A 5 W hand-held radio 0.3 m away does not disturb the picture, and the goggle does not disturb the radio (RS103 and RE102 of MIL-STD-461G as a guide). |
+| ENV-13 | Could | | Jets of water at 80 °C and 100 bar (IPX9), with the lens flaps closed and the plug in. |
+
+## Aiming
+
+For hunting, through the gun's own sight. Aaron, 2026-12-22, about a red dot sight on a rifle: "this is the one I care about the most".
+What was checked, and how to set up a rifle: [Aiming with a gun](aiming.md).
+
+| ID | Pri | P | Requirement |
+|---|---|---|---|
+| AIM-1 | Must | yes | A red dot sight 2.91 inches above a rifle's rail can be used through the goggle: the camera on the aiming side looks along its axis with the cheek on the stock and the head tipped, leaned and turned by no more than *10°* each. It still works with the axis at 2.26 inches. |
+| AIM-2 | Must | | There, the goggle keeps *30 mm* from the rifle and the sight. |
+| AIM-3 | Must | yes | Aim mode, with one press of a button and back with another: heat is drawn only as an outline round what is warm, at most *2 mrad* wide, so that it covers neither the dot nor the animal. |
+| AIM-4 | Must | yes | At the night settings of a red dot sight its dot is a point of at most *3 mrad*, without a halo that hides the target. The scene sets the exposure, not the dot. |
+| AIM-5 | Should | | A flap with a 1.5 mm hole before each low-light lens brings iron sights and the target into focus together, and covers the window on the way. It works with gloves on. |
+| AIM-6 | Must | yes | The goggle draws no aiming mark for a gun, measures no range, computes no drop, has no laser and mounts on no gun ([why](export-control.md#hunting-and-the-itar)). |
+| AIM-7 | Should | yes | A bought infrared aiming laser of 830 to 860 nm shows as a point (LL-2 already asks for a lens that is sharp there). |
 
 ## Compliance
 

@@ -2,7 +2,7 @@
 // belong there. The viewer page plays them live, mechanical/views/draw.mjs writes them as MP4 files.
 import { Color } from 'three';
 import { P } from './stage.js';
-import { apartAll, goggle, HULL, wired } from './moves.js';
+import { apartAll, flaps, goggle, HULL, wired } from './moves.js';
 import { flip, helmet, power, swept } from './worn.js';
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -17,7 +17,7 @@ const SIDES = { left: [1, 0, 0], right: [-1, 0, 0], ahead: [0, 1, 0], back: [0, 
 const WATCH = { left: [58, 20], right: [-42, 20], ahead: [38, 20], back: [142, 24], up: [36, 34], down: [40, -24] };
 const main = ([x, f, z]) => { const a = [Math.abs(x), Math.abs(f), Math.abs(z)], k = a.indexOf(Math.max(...a)); return [['left', 'right'], ['ahead', 'back'], ['up', 'down']][k][[x, f, z][k] > 0 ? 0 : 1]; };
 
-const CARRIER = /^(Pod carrier|Dowel pin|Eye-spacing pin)/;             // of the sensor head's parts, those that hold the pods
+const CARRIER = /^(Pod carrier|Dowel pin 2|Eye-spacing pin)/;             // of the sensor head's parts, those that hold the pods
 const CHAPTERS = [
   ['camera', 'Camera module', (p) => p.unit === 'camera' && p.side === 'left'],
   ['pod', 'Display pod', (p) => p.unit === 'pod' && p.side === 'left'],
@@ -29,7 +29,7 @@ const CHAPTERS = [
 /** The parts a name in build-order.json stands for. Names of single chips are left out: they come with their board. */
 export function named(stage, unit, name) {
   const [, side, whole] = name.match(/^(left|right) (camera|pod)$/) ?? [];
-  if (whole) return stage.parts.filter((p) => p.unit === whole && p.side === side && !/^(Focus ring|Set screw M2 x 2)/.test(p.name));
+  if (whole) return stage.parts.filter((p) => p.unit === whole && p.side === side && !/^(Camera nut|Camera window|O-ring 18 x 1)/.test(p.name));          // these come later, from the front
   if (name === 'carrier') return stage.parts.filter((p) => CARRIER.test(p.name));
   for (const u of { head: ['head', 'camera', 'pod'], carrier: ['head', 'pod'] }[unit] ?? [unit]) {
     try { return stage.pick(`${u}/${name}`); } catch { /* the next unit */ }
@@ -47,8 +47,6 @@ export function buildSteps(stage, order) {
     let built = [];
     list.forEach((s, i) => {
       const solid = one([...s.parts, ...(s.soft ?? [])].flatMap((n) => named(stage, unit, n)));
-      // the set screw of a focus ring comes with it
-      if (s.parts.includes('Focus ring')) solid.push(...one(stage.pick('camera/Set screw*')));
       const screws = (s.screws ?? []).map(([n, side]) => ({ parts: one(named(stage, unit, n)), way: SIDES[side].map((v, k) => (k < 2 ? v * round : v)), side }));
       const out = (s.out ?? []).map((m) => m.map((v, k) => (k < 2 ? v * round : v)));
       const side = out.length ? main(out.reduce((a, b) => (Math.hypot(...b) > Math.hypot(...a) ? b : a))) : screws.length ? main(screws[0].way) : null;
@@ -187,7 +185,7 @@ const CUT = scenes('cut', 'The goggle cut open', 0.2, (stage) => {
     { title: 'The middle: the thermal core', text: 'The FLIR Boson+ behind its germanium lens. A flex folds from its plug down to the main board. The FPGA lies right below it.', seconds: 9, look: look(() => all, 82, 6), show: slice(X, eye, mid) },
     { title: 'Whole again', text: '', seconds: 3, look: look(() => all, 30, 14), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2); s.cut(X, mix(mid, 76, e), e < 1 ? solid : []); } },
     { title: 'From the front into the electronics bay', text: 'FPGA, memory and three converters press on the housing through soft pads: the whole goggle is their heat sink.', seconds: 9, look: look(() => all, 14, 8), show: slice(F, 126, bay) },
-    { title: 'And closed', text: 'O-rings round the three lenses and silicone round every cable keep the rain out.', seconds: 5, look: look(() => all, 30, 16), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2.6); s.cut(F, mix(bay, 126, e), e < 1 ? solid : []); } },
+    { title: 'And closed', text: 'An O-ring in every joint, a window before every camera and silicone round every cable: made for 20 m of water.', seconds: 5, look: look(() => all, 30, 16), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2.6); s.cut(F, mix(bay, 126, e), e < 1 ? solid : []); } },
   ];
 });
 
@@ -241,9 +239,9 @@ const WORN = scenes('worn', 'On the helmet', 0.66, (stage) => {
       show: (s, k, u) => { alone(s, all); s.fade(plug, clamp((u - 0.6) * 3)); s.move(plug, P(-44 * (1 - ease((u - 1.2) / 1.8)), 0, 0)); s.fade(loose, ease((u - 3.2) / 1.2)); } },
     { title: 'One hand flips it up', text: 'The mount\'s hinge turns 130 degrees. The battery cable bends along, never tighter than 20 mm.', seconds: 10, look: (s) => { alone(s, all); return s.frame([...all, ...swept(s)], -72, 8, ROOM); },
       show: (s, k, u) => { alone(s, all); flip(s, s.worn.flip * (ease((u - 1.4) / 2.6) - ease((u - 5.8) / 2.6))); } },
-    { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light cameras look out 34 mm above it. The helmet\'s brim stays 12 mm clear of the goggle.', seconds: 11, over: 2.4,
+    { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light cameras look out 34 mm above it. The helmet\'s brim stays 10 mm clear of the goggle.', seconds: 11, over: 2.4,
       look: (s) => { alone(s, all); return s.frame([...own, ...helmet(s, ['arm']), ...s.pick('wearer/Eye:left')], 82, 4, [0.12, 0.08, 0.88, 0.7]); }, show: (s, k, u) => { alone(s, all); s.cut(X, mix(140, eye, ease((u - 1.6) / 3.6)), solid); } },
-    { title: 'Power from the back of the head', text: 'The battery pack weighs 181 g, the goggle 414 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
+    { title: 'Power from the back of the head', text: 'The battery pack weighs 249 g, the goggle 494 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
       show: (s, k, u) => { alone(s, all); const e = ease(u / 1.6); s.cut(X, mix(eye, 140, e), e < 1 ? solid : []); s.fade(head, 1); power(s, (u - 1.8) * 1.1, { colour: '#4dabf7', strength: clamp(u - 1.8) }); } },
     { title: 'So far this is a design', text: 'Next, a printed housing goes on a real helmet. Metal is cut only when that fits.', seconds: 7, over: 3, look: look(() => all, -28, 10), show: (s) => alone(s, all), turn: (u, long) => 10 * ease(u / long) },
   ];

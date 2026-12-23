@@ -12,6 +12,7 @@ Needs Onshape access as mechanical/onshape/seal.py does, and gmsh, scikit-fem, p
 """
 import fnmatch
 import json
+import multiprocessing
 import pathlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -435,7 +436,7 @@ def sheet(folder, results, out):
     for r in results:
         if "hold" not in r["load"]:
             worst[r["part"]] = max(worst.get(r["part"], r), r, key=lambda q: q["stress"])
-    fig, axes = plt.subplots(2, 4, figsize=(15.2, 6.6), dpi=130)
+    fig, axes = plt.subplots(2, 4, figsize=(15.2, 7.0), dpi=130)
     number = {k: v[0] for k, v in PARTS.items()} | {"bracket": "FN-125", "bridge": "FN-126"}
     for ax, (name, (way, title)) in zip(axes.flat, VIEWS.items()):
         r = worst[number[name]]
@@ -444,9 +445,9 @@ def sheet(folder, results, out):
         ax.set_title(title, fontsize=12.5, color="#1d1d1b", pad=3)
         ax.text(0.5, -0.03, f"{r['stress']:.0f} MPa at most, {r['times']:.1f} times below yield", transform=ax.transAxes, ha="center", va="top", fontsize=11, color="#4a4a46")
     ramp = ListedColormap(shade(np.linspace(0, 1, 256)))
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.94, bottom=0.14, wspace=0.04, hspace=0.24)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.185, wspace=0.04, hspace=0.24)
     for x, top, text in ((0.06, 100, "20 m under water: stress, MPa"), (0.56, 300, "Pod carrier and mount bridge: stress, MPa")):
-        bar = fig.colorbar(plt.cm.ScalarMappable(Normalize(0, top), ramp), cax=fig.add_axes([x, 0.055, 0.38, 0.018]), orientation="horizontal")
+        bar = fig.colorbar(plt.cm.ScalarMappable(Normalize(0, top), ramp), cax=fig.add_axes([x, 0.095, 0.38, 0.017]), orientation="horizontal")
         bar.ax.tick_params(labelsize=10, colors="#4a4a46")
         bar.set_label(text, fontsize=11, color="#4a4a46")
         bar.outline.set_visible(False)
@@ -458,7 +459,7 @@ def one(job):
     """A case in a process of its own."""
     import os
     import pickle
-    os.environ["MKL_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "2"
     name, folder = job
     global HERE
     HERE = pathlib.Path(folder)
@@ -481,7 +482,8 @@ def draw_unit(job):
 def main(*names):
     import tempfile
     jobs = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "pod cover", "button lid", "pod body"]
-    with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(4) as pool:
+    fresh = multiprocessing.get_context("spawn")
+    with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(2, max_tasks_per_child=1, mp_context=fresh) as pool:      # four at a time need more than 16 GB
         list(pool.map(draw_unit, [(k, tmp) for k in sorted({PARTS[j][1] for j in jobs if j in PARTS})]))
         results = [r for rs in pool.map(one, [(j, tmp) for j in jobs]) for r in rs]
         results += windows()

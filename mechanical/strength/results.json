@@ -1,0 +1,303 @@
+{
+ "about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g. For the windows, yield is the stress they may carry for good.",
+ "mass": {
+  "goggle": 494,
+  "pods": 121
+ },
+ "cases": [
+  {
+   "case": "Sensor housing",
+   "load": "20 m under water",
+   "stress": 14.6,
+   "yield": 276,
+   "times": 18.9,
+   "moves": 0.019,
+   "part": "FN-111",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Sensor housing",
+   "load": "aircraft hold",
+   "stress": 6.0,
+   "yield": 276,
+   "times": 45.7,
+   "moves": 0.008,
+   "part": "FN-111",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery lid",
+   "load": "20 m under water",
+   "stress": 75.1,
+   "yield": 276,
+   "times": 3.7,
+   "moves": 0.181,
+   "part": "FN-132",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery lid",
+   "load": "aircraft hold",
+   "stress": 47.4,
+   "yield": 276,
+   "times": 5.8,
+   "moves": 0.15,
+   "part": "FN-132",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery tray",
+   "load": "20 m under water",
+   "stress": 84.2,
+   "yield": 276,
+   "times": 3.3,
+   "moves": 0.253,
+   "part": "FN-131",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery tray",
+   "load": "aircraft hold",
+   "stress": 34.7,
+   "yield": 276,
+   "times": 8.0,
+   "moves": 0.104,
+   "part": "FN-131",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, down",
+   "stress": 229.6,
+   "yield": 503,
+   "times": 2.2,
+   "moves": 1.111,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    306,
+    72
+   ],
+   "holds": 1095
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, up",
+   "stress": 187.3,
+   "yield": 503,
+   "times": 2.7,
+   "moves": 1.041,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    306,
+    72
+   ],
+   "holds": 1343
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, ahead",
+   "stress": 179.6,
+   "yield": 503,
+   "times": 2.8,
+   "moves": 0.666,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    514,
+    639
+   ],
+   "holds": 1400
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, back",
+   "stress": 159.9,
+   "yield": 503,
+   "times": 3.1,
+   "moves": 0.638,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    514,
+    639
+   ],
+   "holds": 1573
+  },
+  {
+   "case": "Bottom cover",
+   "load": "20 m under water",
+   "stress": 29.8,
+   "yield": 276,
+   "times": 9.2,
+   "moves": 0.032,
+   "part": "FN-113",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Bottom cover",
+   "load": "aircraft hold",
+   "stress": 16.2,
+   "yield": 276,
+   "times": 17.0,
+   "moves": 0.013,
+   "part": "FN-113",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Rear cover",
+   "load": "20 m under water",
+   "stress": 17.4,
+   "yield": 276,
+   "times": 15.9,
+   "moves": 0.023,
+   "part": "FN-112",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Rear cover",
+   "load": "aircraft hold",
+   "stress": 29.9,
+   "yield": 276,
+   "times": 9.2,
+   "moves": 0.019,
+   "part": "FN-112",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, down",
+   "stress": 217.3,
+   "yield": 503,
+   "times": 2.3,
+   "moves": 0.467,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 174
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, ahead",
+   "stress": 291.1,
+   "yield": 503,
+   "times": 1.7,
+   "moves": 0.605,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 130
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, back",
+   "stress": 291.1,
+   "yield": 503,
+   "times": 1.7,
+   "moves": 0.605,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 130
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, sideways",
+   "stress": 111.2,
+   "yield": 503,
+   "times": 4.5,
+   "moves": 0.209,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 339
+  },
+  {
+   "case": "Pod cover",
+   "load": "20 m under water",
+   "stress": 22.6,
+   "yield": 276,
+   "times": 12.2,
+   "moves": 0.024,
+   "part": "FN-102",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod cover",
+   "load": "aircraft hold",
+   "stress": 18.3,
+   "yield": 276,
+   "times": 15.1,
+   "moves": 0.021,
+   "part": "FN-102",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Button lid",
+   "load": "20 m under water",
+   "stress": 7.8,
+   "yield": 276,
+   "times": 35.5,
+   "moves": 0.003,
+   "part": "FN-118",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Button lid",
+   "load": "aircraft hold",
+   "stress": 2.6,
+   "yield": 276,
+   "times": 104.7,
+   "moves": 0.001,
+   "part": "FN-118",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod body",
+   "load": "20 m under water",
+   "stress": 17.8,
+   "yield": 276,
+   "times": 15.5,
+   "moves": 0.031,
+   "part": "FN-101",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod body",
+   "load": "aircraft hold",
+   "stress": 7.3,
+   "yield": 276,
+   "times": 37.7,
+   "moves": 0.013,
+   "part": "FN-101",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Thermal window",
+   "load": "20 m under water",
+   "stress": 3.6,
+   "yield": 25,
+   "times": 7.0,
+   "moves": 0.0009,
+   "part": "FN-352",
+   "stuff": "germanium"
+  },
+  {
+   "case": "Camera window",
+   "load": "20 m under water",
+   "stress": 22.6,
+   "yield": 100,
+   "times": 4.4,
+   "moves": 0.0037,
+   "part": "FN-346",
+   "stuff": "sapphire"
+  },
+  {
+   "case": "Flood light window",
+   "load": "20 m under water",
+   "stress": 1.9,
+   "yield": 100,
+   "times": 52.0,
+   "moves": 0.0,
+   "part": "FN-119",
+   "stuff": "sapphire"
+  }
+ ]
+}

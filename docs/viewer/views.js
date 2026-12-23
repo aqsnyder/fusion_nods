@@ -4,7 +4,7 @@
 // A pattern names parts as stage.js does: unit/name:where. Part numbers, counts and types come from the model itself, so a label can't
 // disagree with it.
 import { P } from './stage.js';
-import { apart, apartAll, goggle, HULL, wired } from './moves.js';
+import { apart, apartAll, flaps, goggle, HULL, SEALS, wired } from './moves.js';
 import { flip, helmet } from './worn.js';
 import { hold, rifle } from './aiming.js';
 
@@ -30,51 +30,53 @@ export const STILLS = [
     set(s) { const p = goggle(s); only(s, p); apartAll(s); s.frame(p, 36, 22, [0.13, 0.04, 0.87, 0.95]); },
     labels: [
       ['head/Dovetail*', 'Mount shoe', 'fits the Wilcox G24'], ['head/Sensor housing', 'Sensor housing', 'one piece of aluminium'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['camera/Camera cell', 'Camera module', 'low light, with board B'],
-      ['head/Board C, thermal flex', 'Board C, thermal flex'], ['head/Camera flex', 'Camera flex'], ['head/Rear cover', 'Rear cover'], ['head/Board F, *', 'Board F', 'buttons, light drivers'], ['head/Button cover', 'Button cover'],
+      ['head/Board C, thermal flex', 'Board C, thermal flex'], ['head/Camera flex', 'Camera flex'], ['head/Rear cover', 'Rear cover'], ['head/Board F, *', 'Board F', 'buttons, light drivers'], ['head/Button lid', 'Button lid'],
       ['head/Spot light board*', 'Spot light board', '858 nm LED'], ['head/Flood light board*', 'Flood light board', '858 nm LED'], ['head/Battery plug*', 'Battery plug', 'pulls off'], ['head/Battery socket plate', 'Socket plate'], ['head/Board A, main', 'Board A, main board'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax'],
-      ['head/Bottom cover', 'Bottom cover'], ['head/Mount bridge', 'Mount bridge'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Display carrier', 'Display carrier'], ['pod/Screen, 1.03*', 'Screen', '2560 x 2560'], ['pod/Pod body', 'Pod body'],
+      ['head/Bottom cover', 'Bottom cover'], ['head/Mount bridge', 'Mount bridge'], ['head/Lens flap*', 'Lens flap', 'covers a camera'], ['head/Thermal window, *', 'Thermal window', 'germanium'], ['camera/Camera window, *', 'Camera window', 'sapphire'], ['head/Pod cable boot', 'Cable boot', 'silicone'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Display carrier', 'Display carrier'], ['pod/Screen, 1.03*', 'Screen', '2560 x 2560'], ['pod/Pod body', 'Pod body'],
       ['pod/Lens cell', 'Lens cell'], ['pod/Lens 1*', 'Pancake lens', 'three lenses'], ['pod/Eyecup', 'Eyecup'],
     ],
   },
   {
-    id: 'camera', title: 'Camera module, one behind each brow window', size: [2400, 1000], layout: 'rows',
-    set(s) { const p = only(s, units(s, 'camera:left')); apart(s, 'camera'); s.thread([...p.filter((q) => /^Screw/.test(q.name)), ...p.filter((q) => /^Set screw/.test(q.name)).map((q) => { const at = q.centre.clone().add(q.offset); return [at, at.clone().sub(P(11, 0, 0))]; })]); s.frame(p, 62, 16, [0.03, 0.17, 0.97, 0.83]); },
+    id: 'camera', title: 'Camera module, one behind each brow window', size: [2600, 1080], layout: 'rows',
+    set(s) { const p = only(s, units(s, 'camera:left')); apart(s, 'camera'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 62, 16, [0.06, 0.17, 0.95, 0.83]); },
     labels: [
-      ['camera/Focus ring', 'Focus ring'], ['camera/Set screw*', 'Set screw M2 x 2'], ['camera/Low-light lens*', 'Low-light lens', '6 mm f/1.0'], ['camera/O-ring*', 'O-ring 18 x 1'],
-      ['camera/Camera cell', 'Camera cell'], ['camera/Insul*', 'Insulating film', '0.1 mm, keeps the cell off the board'], ['camera/Image sensor*', 'Image sensor', 'Sony IMX585'],
+      ['camera/Camera window cap', 'Window cap', 'comes off by hand'], ['camera/Camera window, *', 'Camera window', 'sapphire, 1 mm'], ['camera/O-ring 18*', 'O-ring 18 x 1', 'seals the window'], ['camera/Camera nut', 'Camera nut', 'from the front of the housing'], ['camera/Low-light lens*', 'Low-light lens', '6 mm f/1.0'],
+      ['camera/O-ring 19*', 'O-ring 19 x 1', 'seals the module in the housing'], ['camera/Dowel pin*', 'Dowel pin 1.5 x 4', 'keeps it from turning'], ['camera/Camera cell', 'Camera cell'], ['camera/Insul*', 'Insulating film', '0.1 mm, keeps the cell off the board'], ['camera/Image sensor*', 'Image sensor', 'Sony IMX585'],
       ['camera/Board B*', 'Board B'], ['camera/Screw*', 'Screw M1.6 x 4'],
     ],
   },
   {
-    id: 'pod', title: 'Display pod, one for each eye', size: [2600, 1200], layout: 'rows',
-    set(s) { const p = only(s, units(s, 'pod:left')); apart(s, 'pod'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 60, 18, [0.02, 0.15, 0.98, 0.85]); },
+    id: 'pod', title: 'Display pod, one for each eye', size: [2900, 1240], layout: 'rows', text: 28,
+    set(s) { const p = only(s, units(s, 'pod:left')); apart(s, 'pod'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 60, 18, [0.05, 0.15, 0.96, 0.85]); },
     labels: [
-      ['pod/Screw M1.6*', 'Screw M1.6 x 12'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Thermal pad*', 'Thermal pad 0.8'], ['pod/Display carrier', 'Display carrier', 'heat sink'],
-      ['pod/Screen tail', 'Screen tail'], ['pod/Screen, 1.03*', 'Micro-OLED screen', '1.03 inch, 2560 x 2560'], ['pod/Pod body', 'Pod body'], ['pod/Set screw*', 'Drag screw M2.5 x 3'], ['pod/Drag pellet*', 'Nylon pellet'],
-      ['pod/Field lens ret*', 'Retaining ring'], ['pod/Lens 3*', 'Lens 3, field lens'], ['pod/Lens cell', 'Lens cell', 'M36 thread, turns to focus'], ['pod/Lens 2*', 'Lens 2', 'half mirror'], ['pod/Lens 1*', 'Lens 1', 'polariser film'],
+      ['pod/Screw M1.6 x 4*', 'Screw M1.6 x 4'], ['pod/Pod cover', 'Pod cover'], ['pod/O-ring 37*', 'O-ring 37 x 1'], ['pod/Screw M1.6 x 8*', 'Screw M1.6 x 8'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Thermal pad*', 'Thermal pad 0.8'], ['pod/Display carrier', 'Display carrier', 'heat sink'],
+      ['pod/Screen tail', 'Screen tail'], ['pod/Screen, 1.03*', 'Micro-OLED screen', '1.03 inch'], ['pod/Pod body', 'Pod body'], ['pod/Set screw*', 'Drag screw'], ['pod/Drag pellet*', 'Nylon pellet'], ['pod/O-ring 33*', 'O-ring 33 x 1', 'seals the lens cell'],
+      ['pod/Field lens ret*', 'Retaining ring'], ['pod/Lens 3*', 'Lens 3, field lens'], ['pod/Lens cell', 'Lens cell', 'turns to focus'], ['pod/Lens 2*', 'Lens 2', 'half mirror'], ['pod/Lens 1*', 'Lens 1', 'polariser film'], ['pod/Cover glass*', 'Cover glass'],
       ['pod/Eyecup', 'Eyecup'],
     ],
   },
   {
-    id: 'head', title: 'Sensor head, every part', size: [2600, 1880], text: 26,
-    set(s) { const p = only(s, units(s, 'head', 'camera')); apart(s, 'head'); s.thread(p.filter((q) => fasteners.test(q.name) && q.unit === 'head')); s.frame(p, 36, 24, [0.12, 0.03, 0.88, 0.97]); },
+    id: 'head', title: 'Sensor head, every part', size: [2900, 2140], text: 26,
+    set(s) { const p = only(s, units(s, 'head', 'camera')); apart(s, 'head'); s.thread(p.filter((q) => fasteners.test(q.name) && q.unit === 'head')); s.frame(p, 36, 24, [0.11, 0.03, 0.89, 0.97]); },
     labels: [
-      ['head/Shoe screw*', 'Shoe screw'], ['head/Dovetail*', 'Mount shoe', 'Wilcox dovetail'], ['head/Mount bridge', 'Mount bridge'], ['head/Screw M2.5 x 6*', 'Screw M2.5 x 6'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Dowel pin*', 'Dowel pin 2 x 6'], ['head/Screw M2.5 x 8*', 'Screw M2.5 x 8'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['head/Sensor housing', 'Sensor housing'], ['camera/Focus ring', 'Focus ring'],
-      ['head/Screw M2 x 5, countersunk', 'Screw M2 x 5'], ['head/Spot lens*', 'Spot lens'], ['head/Spot light barrel', 'Spot light barrel'], ['head/Spot light board*', 'Spot light board', '858 nm LED'],
+      ['head/Shoe screw*', 'Shoe screw'], ['head/Dovetail*', 'Mount shoe', 'Wilcox dovetail'], ['head/Mount bridge', 'Mount bridge'], ['head/Screw M2.5 x 6*', 'Screw M2.5 x 6'], ['head/Lens flap*', 'Lens flap', '1.5 mm hole'], ['head/Shoulder screw*', 'Shoulder screw 4 x 20'], ['head/Spring, holds*', 'Flap spring'],
+      ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Dowel pin*', 'Dowel pin 2 x 6'], ['head/Screw M2.5 x 8*', 'Screw M2.5 x 8'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['head/Sensor housing', 'Sensor housing'],
+      ['camera/Camera window cap', 'Window cap'], ['camera/Camera window, *', 'Camera window', 'sapphire'], ['camera/O-ring 18*', 'O-ring 18 x 1'], ['camera/Camera nut', 'Camera nut'], ['head/Thermal window ring', 'Threaded ring'], ['head/Thermal window, *', 'Thermal window', 'germanium, 3 mm'], ['head/O-ring 21*', 'O-ring 21 x 1'],
+      ['head/Spot lens*', 'Spot lens'], ['head/Spot light barrel', 'Spot light barrel'], ['head/Spot light board*', 'Spot light board', '858 nm LED'],
       ['head/Flood light window*', 'Flood light window', 'sapphire'], ['head/Flood light board*', 'Flood light board', '858 nm LED'], ['head/Battery plug*', 'Battery plug', 'angled, on its cable'], ['head/Screw M1.6 x 6, countersunk, socket*', 'Screw M1.6 x 6', 'for the plate'],
-      ['head/Ring nut*', 'Ring nut', 'of the socket'], ['head/Battery socket plate', 'Socket plate'], ['head/Battery socket, *', 'Battery socket', '4 contacts'], ['head/Battery wires*', 'Battery wires', 'to J1 on A'],
+      ['head/Ring nut*', 'Ring nut', 'of the socket'], ['head/Battery socket plate', 'Socket plate'], ['head/O-ring 14*', 'O-ring 14 x 1'], ['head/Battery socket, *', 'Battery socket', '4 contacts'], ['head/Battery wires*', 'Battery wires', 'to J1 on A'],
       ['head/Thermal pad, 0.7*', 'Thermal pads', 'for the hot chips'], ['head/Board A, main', 'Board A, main board'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax'],
-      ['head/Pod cable grommet, housing*', 'Cable grommet'], ['head/Bottom cover', 'Bottom cover'], ['head/USB plug*', 'USB plug'], ['head/Screw M2 x 8*', 'Screw M2 x 8'], ['head/Screw M1.6 x 6, countersunk', 'Screw M1.6 x 6'],
-      ['head/O-ring 20*', 'O-ring 20 x 1.5'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['head/Board C, thermal flex', 'Board C, thermal flex'], ['camera/Camera cell', 'Camera module', 'with board B'], ['head/Camera flex', 'Camera flex'],
-      ['head/Thermal pad, 0.5*', 'Thermal pad 0.5', 'for the core'], ['head/Rear cover', 'Rear cover'], ['head/Screw M1.6 x 4, countersunk', 'Screw M1.6 x 4'], ['head/Thermal pad, 2.4*', 'Thermal pad 2.4'], ['head/Board F, *', 'Board F', 'buttons, light drivers'],
-      ['head/Flat cable*', 'Flat cable, 20 way'], ['head/Light wires*', 'Light wires'], ['head/Button cap', 'Button cap'], ['head/Button cover', 'Button cover'], ['head/Screw M1.6 x 6, pan*', 'Screw M1.6 x 6, pan head'],
-      ['head/Pod plug', 'Pod plug'],
+      ['head/Pod cable boot', 'Cable boot', 'silicone'], ['head/Pod cable frame', 'Clamping frame', 'steel'], ['head/Pod cable seal*', 'Silicone filling', 'second barrier'], ['head/Pod cable frame screw*', 'Screw M1.6 x 4', 'for the frames'],
+      ['head/O-ring 72*', 'O-ring 72 x 1'], ['head/Bottom cover', 'Bottom cover'], ['head/Sealing screw*', 'Sealing screw M2', 'one closes the test port'], ['head/Screw M1.6 x 4, countersunk, bottom*', 'Screw M1.6 x 4'],
+      ['head/O-ring 20*', 'O-ring 20 x 1.5'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['head/Board C, thermal flex', 'Board C, thermal flex'], ['camera/Camera cell', 'Camera module', 'with board B'], ['camera/O-ring 19*', 'O-ring 19 x 1'], ['head/Camera flex', 'Camera flex'],
+      ['head/Thermal pad, 0.5*', 'Thermal pad 0.5', 'for the core'], ['head/O-ring 27*', 'O-ring 27 x 1'], ['head/Rear cover', 'Rear cover'], ['head/Screw M1.6 x 4, countersunk, rear*', 'Screw M1.6 x 4'], ['head/Thermal pad, 2.4*', 'Thermal pad 2.4'], ['head/Board F, *', 'Board F', 'buttons, light drivers'], ['head/Screw M1.6 x 3, pan*', 'Screw M1.6 x 3'],
+      ['head/Flat cable*', 'Flat cable, 20 way'], ['head/Light wires*', 'Light wires'], ['head/Key plate', 'Key plate', 'stops the keys'], ['head/Key', 'Key', 'silicone'], ['head/O-ring 29*', 'O-ring 29 x 1'], ['head/Button lid', 'Button lid'], ['head/Screw M1.6 x 4, countersunk, button*', 'Screw M1.6 x 4'],
     ],
   },
   {
     id: 'plug', title: 'The battery plug, and its socket on a plate of its own', size: [2600, 1360], layout: 'rows',
     set(s) {
-      const row = s.pick('head/Battery *', 'head/Ring nut*', 'head/Screw M1.6 x 6, countersunk, socket*');
+      const row = s.pick('head/Battery *', 'head/Ring nut*', 'head/O-ring 14*', 'head/Screw M1.6 x 6, countersunk, socket*');
       const p = only(s, [...row, ...s.pick('head/Sensor housing', 'head/Board A, main')]);
       apart(s, 'head');
       s.cut(P(1, 0, 0), -14, p);
@@ -83,7 +85,7 @@ export const STILLS = [
     },
     labels: [
       ['head/Battery cable, *', 'Battery cable', 'to the pack on the back of the helmet', 'top'], ['head/Battery plug, moulded*', 'Battery plug', 'angled, pulls straight off', 'bottom'], ['head/Screw M1.6 x 6, countersunk, socket*', 'Screw M1.6 x 6', '', 'top'], ['head/Ring nut*', 'Ring nut', 'holds the socket in its plate', 'bottom'],
-      ['head/Battery socket plate', 'Socket plate', 'another plug changes only this part', 'top'], ['head/Battery socket, *', 'Battery socket', '4 contacts, sealed without the plug too', 'bottom'], ['head/Battery wires*', 'Battery wires', 'to J1 on board A', 'bottom'], ['head/Sensor housing', 'Sensor housing', '', 'top'],
+      ['head/Battery socket plate', 'Socket plate', 'another plug changes only this part', 'top'], ['head/O-ring 14*', 'O-ring 14 x 1', '', 'bottom'], ['head/Battery socket, *', 'Battery socket', '4 contacts, sealed without the plug too', 'bottom'], ['head/Battery wires*', 'Battery wires', 'to J1 on board A', 'bottom'], ['head/Sensor housing', 'Sensor housing', '', 'top'],
       ['head/Board A, main/J1', 'A: J1, battery', undefined, 'bottom'], ['head/Board A, main', 'Board A, main board', '', 'bottom'],
     ],
   },
@@ -142,28 +144,57 @@ export const STILLS = [
     ],
   },
   {
-    id: 'cut-eye', title: 'Cut through the left camera and the left eye', size: [2400, 1440],
+    id: 'cut-eye', title: 'Cut through the left camera and the left eye', size: [2500, 1560],
     set(s) {
       const p = only(s, units(s, 'head', 'camera', 'pod:left'));
       s.cut(P(1, 0, 0), 31.6, p.filter((q) => !/^Eye-spacing pin/.test(q.name)));
       s.frame(p.filter((q) => !/^Battery (cable|plug)/.test(q.name)), 90, 0, [0.17, 0.05, 0.83, 0.95], 4);
     },
     labels: [
-      ['camera/Low-light lens*:left', 'Low-light lens', '6 mm f/1.0', 'left'], ['camera/Camera cell:left', 'Camera cell'], ['camera/Image sensor*:left', 'Image sensor', '', 'right'], ['camera/Board B*:left', 'Board B', '', 'right'], ['head/Camera flex:left', 'Camera flex', '', 'right'],
-      ['head/Board A, main', 'Board A', '', 'left'], ['head/Sensor housing', 'Sensor housing'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'], ['pod/Pod cover', 'Pod cover', '', 'left'], ['pod/Board D*', 'Board D', '', 'left'], ['pod/Display carrier', 'Display carrier', '', 'left'],
-      ['pod/Screen, 1.03*', 'Screen', '', 'left'], ['pod/Lens 3*', 'Lens 3', '', 'right'], ['pod/Lens 2*', 'Lens 2', '', 'right'], ['pod/Lens 1*', 'Lens 1', '', 'right'], ['pod/Lens cell', 'Lens cell', '', 'right'], ['pod/Eyecup', 'Eyecup', '', 'right'],
+      ['camera/Camera window, *:left', 'Camera window', 'sapphire', 'left'], ['camera/Camera window cap:left', 'Window cap', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '6 mm f/1.0', 'left'], ['camera/O-ring 19*:left', 'O-ring', '', 'left'], ['camera/Camera cell:left', 'Camera cell', '', 'right'], ['camera/Image sensor*:left', 'Image sensor', '', 'right'], ['camera/Board B*:left', 'Board B', '', 'right'], ['head/Camera flex:left', 'Camera flex', '', 'right'],
+      ['head/Lens flap*:left', 'Lens flap', 'open', 'left'], ['head/Board A, main', 'Board A', '', 'left'], ['head/Sensor housing', 'Sensor housing', '', 'left'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'], ['head/Pod cable boot:left', 'Cable boot', 'silicone', 'left'], ['pod/Pod cover', 'Pod cover', '', 'left'], ['pod/Board D*', 'Board D', '', 'left'], ['pod/Display carrier', 'Display carrier', '', 'left'],
+      ['pod/Screen, 1.03*', 'Screen', '', 'left'], ['pod/Lens 3*', 'Lens 3', '', 'right'], ['pod/Lens 2*', 'Lens 2', '', 'right'], ['pod/Lens 1*', 'Lens 1', '', 'right'], ['pod/Cover glass*', 'Cover glass', '', 'right'], ['pod/O-ring 33*', 'O-ring', '', 'right'], ['pod/Lens cell', 'Lens cell', '', 'right'], ['pod/Eyecup', 'Eyecup', '', 'right'],
+    ],
+  },
+  {
+    id: 'cut-cable', title: 'Where a pod cable leaves the housing: a silicone boot, closed at both ends', size: [2400, 1100],
+    set(s) {
+      const p = only(s, units(s, 'head', 'camera', 'pod:left'));
+      s.fade([...units(s, 'camera'), ...s.pick('pod/Lens*', 'pod/Cover glass*', 'pod/Field lens*', 'pod/Eyecup', 'pod/O-ring 33*', 'head/Camera flex', 'head/Lens flap*', 'head/Shoulder screw*', 'head/Spring*', 'head/Mount bridge', 'head/Dovetail*', 'head/Shoe screw*')], 0);
+      s.cut(P(1, 0, 0), 32.2, p.filter((q) => !/^Eye-spacing pin/.test(q.name)));
+      s.frame(s.pick('head/Bottom cover', 'head/Pod cable boot:left', 'pod/Pod cover:left', 'pod/Board D*:left'), 90, 0, [0.215, 0.1, 0.69, 0.97], 4);
+    },
+    labels: [
+      ['head/Pod cable boot:left', 'Cable boot', 'silicone, bends as the pod slides', 'left'], ['head/Pod cable seal*:far', 'Silicone filling', 'round the cable\'s 30 wires', 'left'], ['head/Pod cable frame:far', 'Clamping frame', 'steel, screwed on the housing', 'left'], ['head/Pod cable frame:near', 'Clamping frame', 'on the pod', 'right'], ['head/Pod cable seal*:near', 'Silicone filling', '', 'right'],
+      ['head/Pod cable, *:left', 'Pod cable', '30 micro-coax', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'], ['head/Sensor housing', 'Sensor housing', '', 'left'], ['pod/Pod cover', 'Pod cover', '', 'right'], ['pod/Board D*', 'Board D', '', 'right'], ['head/Board A, main', 'Board A', '', 'left'],
+    ],
+  },
+  {
+    id: 'seals', title: 'What keeps the water out: every O-ring, window and cable seal', size: [2700, 1240],
+    set(s) {
+      const own = goggle(s), wet = s.pick(SEALS).filter((p) => own.includes(p));
+      only(s, wet);
+      s.fade(s.pick(HULL, 'head/Pod carrier', 'head/Mount bridge', 'pod/Lens cell'), 0.1, true);
+      s.glow(wet, '#e8590c', 0.55);
+      s.frame(s.pick(HULL), 34, 16, [0.17, 0.02, 0.83, 0.98]);
+    },
+    labels: [
+      ['head/Thermal window, *', 'Thermal window', 'germanium, 3 mm', 'left'], ['head/O-ring 21*', 'O-ring 21 x 1', 'thermal window', 'left'], ['camera/Camera window, *', 'Camera window', 'sapphire, 1 mm', 'left'], ['camera/O-ring 18*', 'O-ring 18 x 1', 'camera window', 'left'], ['camera/O-ring 19*', 'O-ring 19 x 1', 'camera in the housing', 'left'],
+      ['head/Flood light window*', 'Flood light window', 'sapphire, bonded', 'left'], ['head/O-ring 14*', 'O-ring 14 x 1', 'battery socket', 'left'], ['head/O-ring 72*', 'O-ring 72 x 1', 'bottom cover', 'left'], ['head/O-ring 27*', 'O-ring 27 x 1', 'rear cover', 'right'], ['head/O-ring 20*', 'O-ring 20 x 1.5', 'thermal lens, second barrier', 'right'],
+      ['head/O-ring 29*', 'O-ring 29 x 1', 'button lid', 'right'], ['head/Key', 'Key', 'silicone', 'right'], ['head/Pod cable boot', 'Cable boot', 'silicone', 'right'], ['head/Pod cable seal*', 'Silicone filling', 'both ends of each boot', 'right'], ['pod/O-ring 37*', 'O-ring 37 x 1', 'pod cover', 'left'], ['pod/O-ring 33*', 'O-ring 33 x 1', 'lens cell, turns with it', 'right'],
+      ['head/Spot lens*', 'Spot lens', 'bonded', 'right'],
     ],
   },
   {
     id: 'cut-core', title: 'Cut through the middle: thermal core, its flex and the main board', size: [2600, 1460],
     set(s) {
       const p = only(s, units(s, 'head'));
-      s.fade(s.pick('head/Battery plug*', 'head/Battery cable*', 'head/Battery wires*', 'head/Pod cable*', 'head/Pod plug'), 0);
+      s.fade(s.pick('head/Battery plug*', 'head/Battery cable*', 'head/Battery wires*', 'head/Pod cable*'), 0);
       s.cut(P(1, 0, 0), 0.4, p);
       s.frame(p.filter((q) => !/Eye-spacing/.test(q.name)), 90, 0, [0.18, 0.05, 0.82, 0.95], 4);
     },
     labels: [
-      ['head/Dovetail*', 'Mount shoe', '', 'left'], ['head/Thermal lens*', 'Germanium lens', '', 'left'], ['head/O-ring 20*', 'O-ring 20 x 1.5', '', 'left'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['head/Core connector*', 'Core\'s plug', '80 pins', 'right'], ['head/DF40C*', 'Receptacle', 'Hirose DF40C', 'right'],
+      ['head/Dovetail*', 'Mount shoe', '', 'left'], ['head/Thermal window, *', 'Thermal window', 'germanium, 3 mm', 'left'], ['head/Thermal window ring', 'Threaded ring', '', 'left'], ['head/O-ring 21*', 'O-ring 21 x 1', '', 'left'], ['head/Thermal lens*', 'The core\'s lens', '', 'left'], ['head/O-ring 20*', 'O-ring 20 x 1.5', '', 'left'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['head/Core connector*', 'Core\'s plug', '80 pins', 'right'], ['head/DF40C*', 'Receptacle', 'Hirose DF40C', 'right'],
       ['head/Board C, thermal flex', 'Board C, thermal flex', '', 'right'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Mount bridge', 'Mount bridge', '', 'left'], ['head/Pod carrier', 'Pod carrier', 'holds both pods', 'right'], ['head/Sensor housing', 'Sensor housing', 'cools the chips', 'left'], ['head/Thermal pad, 0.7 mm', 'Thermal pad', '', 'left'], ['head/Board A, main/U1', 'FPGA', undefined, 'left'], ['head/Board A, main', 'Board A', '', 'left'],
       ['head/Board A, main/J8', 'A: J8', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'],
     ],
@@ -172,14 +203,14 @@ export const STILLS = [
     id: 'cut-bay', title: 'Cut across the main board: every hot chip presses on the housing through a soft pad', size: [2600, 1500],
     set(s) {
       const p = only(s, units(s, 'head', 'camera')), [u1] = s.pick('head/Board A, main/U1');
-      s.fade(s.pick('head/Battery plug*', 'head/Battery cable*', 'head/Battery wires*', 'head/Pod cable*', 'head/Pod plug', 'head/Dovetail*', 'head/Shoe screw*'), 0);
+      s.fade(s.pick('head/Battery plug*', 'head/Battery cable*', 'head/Battery wires*', 'head/Pod cable*', 'head/Dovetail*', 'head/Shoe screw*', 'head/Lens flap*', 'head/Shoulder screw*', 'head/Spring, holds*'), 0);
       s.cut(P(0, 1, 0), u1.centre.z, p);
-      s.frame(s.pick('head/Sensor housing', 'head/Bottom cover', 'head/Button cover', 'head/Mount bridge', 'head/Ring nut of the battery socket'), 0, 0, [0.03, 0.17, 0.97, 0.83], 4);
+      s.frame(s.pick('head/Sensor housing', 'head/Bottom cover', 'head/Button lid', 'head/Mount bridge', 'head/Ring nut of the battery socket'), 0, 0, [0.03, 0.17, 0.97, 0.83], 4);
     },
     layout: 'rows',
     labels: [
       ['head/Board A, main/U1', 'U1, FPGA', undefined, 'bottom'], ['head/Board A, main/U2', 'U2, memory', undefined, 'bottom'], ['head/Board A, main/U7', 'U7, converter', undefined, 'bottom'], ['head/Board A, main/U9', 'U9, converter', undefined, 'bottom'], ['head/Thermal pad, 0.7 mm', 'Thermal pad', '', 'top'], ['head/Sensor housing', 'Sensor housing', '', 'top'],
-      ['head/Thermal core*', 'Thermal core', '', 'top'], ['camera/Camera cell', 'Camera cell', '', 'top'], ['head/Bottom cover', 'Bottom cover', '', 'bottom'], ['head/Board A, main', 'Board A', '', 'bottom'], ['head/Board F, *', 'Board F', '', 'top'], ['head/Button cover', 'Button cover', '', 'top'],
+      ['head/Thermal core*', 'Thermal core', '', 'top'], ['camera/Camera cell', 'Camera cell', '', 'top'], ['head/Bottom cover', 'Bottom cover', '', 'bottom'], ['head/Board A, main', 'Board A', '', 'bottom'], ['head/Board F, *', 'Board F', '', 'top'], ['head/Button lid', 'Button lid', '', 'top'],
       ['head/Ring nut of the battery socket', 'Battery socket', '', 'top'],
     ],
   },
@@ -216,7 +247,7 @@ export const STILLS = [
     },
     labels: [
       ['wearer/Eye:left', 'Eye', '20 mm from the first lens', 'right'], ['pod/Eyecup:left', 'Eyecup', '', 'right'], ['pod/Lens 1*:left', 'Pancake lens', '', 'left'], ['pod/Screen, 1.03*:left', 'Screen', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '34 mm above the eye', 'left'], ['camera/Image sensor*:left', 'Image sensor', '', 'left'],
-      ['helmet/Edge trim', 'Brim', '12 mm clear of the housing', 'right'], ['helmet/Helmet shell', 'Helmet shell', '', 'right'], ['helmet/Pad, front', 'Pad', '', 'right'], ['wearer/Head', 'Head', 'NIOSH medium', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'left'],
+      ['helmet/Edge trim', 'Brim', '10 mm clear of the housing', 'right'], ['helmet/Helmet shell', 'Helmet shell', '', 'right'], ['helmet/Pad, front', 'Pad', '', 'right'], ['wearer/Head', 'Head', 'NIOSH medium', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'left'],
       ['mount/Mount plate', 'Helmet mount', 'Wilcox L4 G24', 'left'], ['arm/Mount receiver', 'Receiver', '', 'left'], ['head/Mount bridge', 'Mount bridge', '', 'left'], ['head/Dovetail*', 'Mount shoe', '', 'left'],
     ],
   },
@@ -242,11 +273,18 @@ export const STILLS = [
     ],
   },
   {
-    id: 'pack', title: 'Battery pack, on the back of the helmet', size: [2400, 1300],
+    id: 'flaps', title: 'Both lens flaps closed, for iron sights and on the way through the brush', size: [2400, 1060],
+    set(s) { const p = only(s, goggle(s)); flaps(s, 1); s.frame(p, 24, 14, [0.17, 0.02, 0.83, 0.98]); },
+    labels: [
+      ['head/Lens flap*:left', 'Lens flap', 'a 1.5 mm hole', 'right'], ['head/Lens flap*:right', 'Lens flap', 'opens by hand', 'left'], ['head/Shoulder screw*:right', 'Shoulder screw', 'the pivot', 'left'], ['head/Thermal window, *', 'Thermal window', 'stays open', 'right'], ['head/Mount bridge', 'Mount bridge', '', 'right'],
+    ],
+  },
+  {
+    id: 'pack', title: 'Battery pack, on the back of the helmet', size: [2600, 1400],
     set(s) { const p = only(s, units(s, 'pack')); apart(s, 'pack'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 215, 24, [0.16, 0.05, 0.84, 0.94]); },
     labels: [
-      ['pack/Screw M2 x 12*', 'Screw M2 x 12'], ['pack/Battery lid', 'Lid'], ['pack/Battery gasket', 'Gasket'], ['pack/Cell *', 'Cell 21700', 'Molicel P50B'], ['pack/Nickel tab', 'Nickel tab'], ['pack/Board E*', 'Board E', 'charger, protection, gauge'],
-      ['pack/Battery cable*', 'Battery cable'], ['pack/Cable strain*', 'Strain relief'], ['pack/USB plug*', 'USB plug'], ['pack/Screw M2 x 5*', 'Screw M2 x 5'], ['pack/Battery tray', 'Tray'],
+      ['pack/Screw M2 x 8*', 'Screw M2 x 8'], ['pack/Battery lid', 'Lid', 'aluminium'], ['pack/O-ring 82*', 'O-ring 82 x 1'], ['pack/Vent cover', 'Vent cover'], ['pack/Umbrella valve*', 'Umbrella valve', 'pressure out, no water in'], ['pack/Cell *', 'Cell 21700', 'Molicel P50B'], ['pack/Nickel tab', 'Nickel tab'], ['pack/Board E*', 'Board E', 'charger, protection, gauge'],
+      ['pack/Battery socket*', 'Battery socket', 'as on the goggle'], ['pack/Ring nut*', 'Ring nut'], ['pack/Battery plug*', 'Battery plug', 'on the cable to the goggle'], ['pack/Screw M2 x 5*', 'Screw M2 x 5'], ['pack/Battery tray', 'Tray', 'aluminium'], ['pack/Charging cap*', 'Charging cap', 'USB-C under it'], ['pack/O-ring 14*', 'O-ring 14 x 1'],
     ],
   },
 ];
