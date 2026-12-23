@@ -7,6 +7,7 @@
 //   node draw.mjs --views              what the wearer sees through a red dot sight, into docs/assets/img/views/
 //   node draw.mjs --films              every animation, into docs/assets/video/ (a few minutes each: several browsers draw side by side)
 //   node draw.mjs --films build cut    only these
+//   node draw.mjs --moving             the README's moving picture, cut out of the film "apart" (goes with that film by itself)
 //   node draw.mjs --check              says what is older than the model, its layout or its labels (no browser needed)
 //
 // What a picture shows, from where, and its labels: docs/viewer/views.js. How far the parts move: moves.js. The animations: films.js.
@@ -52,6 +53,15 @@ if (process.argv.includes('--check')) {
   }
   process.exit(bad ? 1 : 0);
 }
+
+// GitHub plays no film in a README, but it does show a moving picture. So: taken apart, one turn at double speed, back together.
+const moving = () => new Promise((yes, no) => {
+  const cut = (name, from, to, speed) => `[${name}]trim=${from}:${to},setpts=(PTS-STARTPTS)/${speed}[${name}1]`;
+  const parts = `[0:v]crop=1500:900:210:0,split=3[a][b][c];${cut('a', 8.5, 14, 1)};${cut('b', 20.4, 30, 2)};${cut('c', 33, 36.5, 1)};[a1][b1][c1]concat=n=3:v=1,fps=12,scale=900:-2:flags=lanczos`;
+  spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(KINDS.film.out, 'apart.mp4'), '-filter_complex', parts, '-c:v', 'libwebp_anim', '-loop', '0', '-quality', '60', '-compression_level', '5', '-an',
+    path.join(KINDS.film.out, 'apart.webp')], { stdio: 'inherit' }).on('close', (c) => (c ? no(new Error(`ffmpeg ended with ${c}`)) : yes()));
+});
+if (process.argv.includes('--moving')) { await moving(); process.exit(0); }
 
 const require = createRequire(path.join(HERE, 'x.js'));
 const { chromium } = await import('playwright').catch(() => require('playwright')).then((m) => m.default ?? m);
@@ -158,6 +168,7 @@ async function film({ id, title }) {
   await sharp(await page.screenshot()).resize(1280).jpeg({ quality: 84 }).toFile(path.join(out, `${id}.jpg`));
   console.log(`  ${id}.mp4: ${Math.round(seconds)} s, ${(fs.statSync(file).size / 1e6).toFixed(1)} MB, poster at ${poster.toFixed(1)} s, drawn in ${since()} s`);
   keep(kind, id, { title, seconds: Math.round(seconds) });
+  if (id === 'apart') await moving();
 }
 
 for (const q of list) await { film, step, still, view }[kind](q);

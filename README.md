@@ -5,13 +5,20 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 (the same arrangement as the ENVG-B), with under 10 ms from glass to glass on both channels.
 
 <p align="center">
-<img src="docs/assets/img/exploded/wearing.png" width="42%" alt="The goggle on a helmet, in front of the wearer's eyes">
-<img src="docs/assets/img/goggle-render.png" width="55%" alt="The goggle from the front, from behind and from below, and the battery pack">
-<br><sub>The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
+<a href="https://aqsnyder.github.io/fusion_nods/inside.html"><img src="docs/assets/video/apart.webp" width="85%" alt="The goggle comes apart, turns once and goes back together"></a>
+<br><sub>Model v0.13, 23 December 2026, with the real circuit boards in it. A click leads to the films.</sub>
+</p>
+
+<p align="center">
+<img src="docs/assets/img/exploded/wearing.png" width="38%" alt="The goggle on a helmet, in front of the wearer's eyes">
+<img src="docs/assets/img/exploded/aiming.png" width="60%" alt="The goggle on a helmet behind a rifle with a red dot sight">
+<br><sub>The cameras look along the eyes' own line, so that a rifle's red dot works through them. The head is the NIOSH medium headform by
+tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
 </p>
 
 **Status (2026-12-23):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
-and all nine boards are drawn and routed in KiCad and fitted to the model. Water, cold, heat and knocks are calculated on every part, and so is
+and all nine boards are drawn and routed in KiCad and fitted to the model. Water, cold, heat, falls and vibration are
+[calculated](https://aqsnyder.github.io/fusion_nods/toughness.html), and so is
 [aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built, ordered or measured yet.
 
 **The whole project in one PDF:** [fusion-nods.pdf](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf),
@@ -86,8 +93,12 @@ flowchart LR
 | [Electronics and boards](docs/boards.md) | The six boards, what joins them, and the KiCad tool flow |
 | [Power and battery](docs/power.md) | Power budget, rails, pack |
 | [Mechanical](docs/mechanical.md) | The Onshape model, what was checked on it, mass budget |
+| [Toughness](docs/toughness.md) | Water, cold, heat, falls and vibration: what holds by calculation, what falls short, how it will be tested |
+| [Aiming with a gun](docs/aiming.md) | Red dots, iron sights and scopes through the goggle |
+| [Against the AN/PVS-31A](docs/pvs-31a.md) | Every point its maker states, met or not |
 | [Inside the goggle](docs/inside.md) | Exploded views, cut-open views and films |
 | [Cost](docs/cost.md) | Programme cost by stage |
+| [Part forecast](docs/part-forecast.md) | State, stock and lead time of every board part, and what fits in its place |
 | [Export control](docs/export-control.md) | What can and cannot leave the US |
 | [Open questions](docs/open-questions.md) · [Decisions](docs/decisions.md) · [Roadmap](docs/roadmap.md) | What is unknown, what is settled, what is next |
 

@@ -14,6 +14,7 @@ In a pull request the PDF hangs on the workflow run, and the check below has to 
 | Tables, pictures, study results, parts, tasks, decisions | Read from the repository at every build. Nothing is copied by hand |
 | The text in `chapters/` | Written by hand. Each chapter names its sources in its first lines (`reads`). When a source changes, the check names the chapter until someone has read it again. A PDF built before that says so on the chapter's first page |
 | Numbers in the text | Every number has to stand in one of the chapter's sources |
+| The README on GitHub | The check asks that it leads to every page of `docs/` and names the newest model |
 | New pages, pictures, studies, films | The check asks for them until a chapter shows them or [`left-out.toml`](left-out.toml) says why not |
 
 ## Working on it
