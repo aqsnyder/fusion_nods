@@ -269,7 +269,7 @@ def clash(limit=0.02):
     found = 0
 
     # the focus thread is drawn at its full diameter outside and at the tap drill inside, so the two overlap by its depth
-    ring = manifold3d.Manifold.cylinder(200, 18.0, 18.0, 360, True) - manifold3d.Manifold.cylinder(201, 17.55, 17.55, 360, True)
+    ring = manifold3d.Manifold.cylinder(200, 18.5, 18.5, 360, True) - manifold3d.Manifold.cylinder(201, 18.05, 18.05, 360, True)
     thread = {frozenset(("Pod body", "Lens cell")): ring.rotate((90, 0, 0))}
 
     def report(where, pairs):
