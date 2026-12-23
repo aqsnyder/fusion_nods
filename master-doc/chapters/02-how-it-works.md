@@ -10,7 +10,7 @@ own_numbers = ["2 °"]
 
 ## The way of a picture
 
-**1. Seeing.** Each low-light camera reads its whole sensor 60 times a second, row by row. At night it adds four neighbouring pixels into one, which makes the picture calmer. The thermal core sends its picture at the same rhythm, because the chip gives all three the same starting signal.
+**1. Seeing.** Each low-light camera reads its whole sensor 60 times a second, row by row. At night it adds four neighbouring pixels into one, which makes the picture calmer. On a dark night, while the head is still, it can also gather light for two or four times as long. The thermal core sends its picture at the same rhythm, because the chip gives all three the same starting signal.
 
 **2. Correcting and scaling.** As each row arrives, the chip takes out the sensor's flaws. At night it also averages the last pictures, each moved to where the head has turned since. Then it looks up where every pixel has to go on the screen. The lens in front of the eye stretches the picture a little, and this step undoes it. Of the 2,160 rows no more than 90 are ever held back, never a whole picture.
 

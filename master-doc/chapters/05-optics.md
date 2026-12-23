@@ -83,9 +83,9 @@ Light comes in grains. On a clear night without a moon one pixel of the night pi
 
 That was worked out from the measured brightness of a dark sky and from an astronomy camera with the same sensor. Earlier versions of this document hoped for much more.
 
-So the chip averages several pictures ([chapter 7](#c-07)). In clear starlight that is worth 8 times the light. Averaging needs things that hold still: what moves by itself stays grainier.
+So the chip averages several pictures ([chapter 7](#c-07)). In clear starlight that is worth 8 times the light, and 20 times while the head is still, because then the cameras can expose for longer. Averaging needs things that hold still: what moves by itself stays grainier.
 
-Under thick cloud without a moon next to nothing is left. There the goggle has its heat picture and its own infrared light.
+Under thick cloud without a moon next to nothing is left, or, while the head is still, the outlines of trees and fences. There the goggle has its heat picture and its own infrared light.
 
 </div>
 </div>
