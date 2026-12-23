@@ -194,7 +194,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-23",
-   "version": "7754ca9049494e98"
+   "version": "b0eeeeb6e1a3aedc"
   },
   "docs/low-light.md#Board B": {
    "on": "2026-12-23",
@@ -218,7 +218,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
-   "version": "d8f1ec9021f12fb3"
+   "version": "954f8191a87c88a7"
   },
   "hw/camera-flex/README.md": {
    "on": "2026-12-23",
@@ -304,7 +304,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-23",
-   "version": "7754ca9049494e98"
+   "version": "b0eeeeb6e1a3aedc"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-23",
@@ -346,7 +346,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
-   "version": "d8f1ec9021f12fb3"
+   "version": "954f8191a87c88a7"
   },
   "hw/main-board/README.md": {
    "on": "2026-12-23",
@@ -392,7 +392,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
-   "version": "d8f1ec9021f12fb3"
+   "version": "954f8191a87c88a7"
   }
  },
  "13": {
@@ -482,13 +482,13 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
-   "version": "d8f1ec9021f12fb3"
+   "version": "954f8191a87c88a7"
   }
  },
  "16": {
   "docs/decisions.md": {
    "on": "2026-12-23",
-   "version": "7754ca9049494e98"
+   "version": "b0eeeeb6e1a3aedc"
   },
   "docs/open-questions.md": {
    "on": "2026-12-23",
