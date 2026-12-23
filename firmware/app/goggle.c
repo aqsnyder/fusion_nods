@@ -25,15 +25,17 @@
 
 /* us */
 enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
-       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, WARM_AT_MOST = 170 * SECOND };
+       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND };
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
+#define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
 
 static enum goggle_phase phase;
 static uint32_t since, second, hung, on_since[3];       /* when this phase began; the last full second; it was flipped up; left, right and heat were last there */
 static bool on;                                 /* the wearer wants it on */
 static bool dozes;                              /* it is off only because it was flipped up for a while: the motion sensor watches */
-static bool away, lit, half, senses;            /* flipped up; the screens were started; tables half loaded; the motion sensor answers */
+static bool pressed;                            /* it was switched on by the keys, and not by itself */
+static bool away, half;                         /* flipped up; tables half loaded */
 static enum { STEADY, FILLS } change;           /* between day and night */
 static bool night;
 static int failures;
@@ -78,16 +80,17 @@ static void off(void) {
     }
     struct key_event e = keys_poll();
     if (e.press == LONG && e.keys == (FRONT | REAR)) {
-        if (dozes) motion_is_down();
         dozes = false;
-        on = true;
+        on = pressed = true;
     }
     if (on && !dozes) {
         if (port_now() - since < (uint32_t)BACK_AFTER << failures && failures) return;
         port_say("on");
         port_set(PWR_EN, true);
-        senses = imu_start(IMU_RUNS);
+        imu_start(IMU_RUNS);
         motion_start(keep.zero);
+        if (pressed) motion_is_down(SHOWS);
+        pressed = false;
         go(GOGGLE_SUPPLY);
     } else if (keep_done() && keys_quiet()) port_sleep();
 }
@@ -129,7 +132,8 @@ static void loads(void) {
     fpga_change(FPGA_CTRL, 0, CTRL_RUN);
     cameras_start(night);
     core_start();
-    lit = away = false;
+    screens_start();
+    away = false;
     change = STEADY;
     pods = motion_celsius();
     second = port_now();
@@ -138,24 +142,24 @@ static void loads(void) {
     go(GOGGLE_RUNS);
 }
 
-/* The pods warm up and cool down slowly with the housing, in which the motion sensor lies. The screens may run only between two temperatures.
- * When it is too cold they wait, but no longer than three minutes; when it gets too hot they are dimmed step by step */
+/* The pods warm up and cool down slowly with the housing, in which the motion sensor lies. When it gets too hot for the screens they are dimmed
+ * step by step. In the cold they start at once: three minutes of waiting would make them less than a degree warmer */
 static void every_second(void) {
     pods += (motion_celsius() + unit->warmer - pods) / SLOW;
-    float over = pods - (unit->screen_range[1] - 10);
+    float over = pods - (unit->screen_most - 10);
     menu_most_bright(over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f)));
-    if (!motion_lives()) senses = imu_start(IMU_RUNS);
+    if (!motion_lives()) imu_start(IMU_RUNS);
     motion_new_zero(keep.zero);
 }
 
 static unsigned faults(void) {
     enum { CAMERA = 2 * SECOND, CORE = 9 * SECOND };
     uint32_t now = port_now();
-    if (cameras_run() & 1 || change != STEADY) on_since[0] = now;
-    if (cameras_run() & 2 || change != STEADY) on_since[1] = now;
+    if (cameras_see() & 1 || change != STEADY) on_since[0] = now;
+    if (cameras_see() & 2 || change != STEADY) on_since[1] = now;
     if (core_runs()) on_since[2] = now;
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
-           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (senses && motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_range[1] ? FAULT_HOT : 0);
+           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
 }
 
 static void mind(void) {
@@ -163,10 +167,6 @@ static void mind(void) {
     if (!port_get(SYS_PG)) { fail("a supply is gone"); return; }
     if (t > 100 * MS && !picture_lives()) { fail("the FPGA is gone"); return; }
     if (t > GOOD_AFTER) failures = 0;
-    if (!lit && (pods >= unit->screen_range[0] || t > WARM_AT_MOST)) {
-        screens_start();
-        lit = true;
-    }
     if (port_now() - second > SECOND) {
         second += SECOND;
         every_second();
@@ -198,7 +198,7 @@ static void mind(void) {
 static void hands(void) {
     struct key_event e = keys_poll();
     if (away && e.press != NO_PRESS && e.keys != (FRONT | REAR)) {              /* whoever presses a key looks at it, whatever the angle */
-        motion_is_down();
+        motion_is_down(INFINITY);
         return;
     }
     if (menu_key(e)) switch_off("off");
@@ -231,7 +231,7 @@ void goggle_poll(void) {
         port_sleep();
         return;
     }
-    if (phase > GOGGLE_OFF && phase < GOGGLE_STOPS) motion_poll();
+    if (phase > GOGGLE_OFF && phase < GOGGLE_FALLS) motion_poll();
     uint32_t t = port_now() - since;
     switch (phase) {
     case GOGGLE_OFF:
@@ -252,6 +252,7 @@ void goggle_poll(void) {
         runs();
         break;
     case GOGGLE_STOPS:
+        picture_poll();                         /* the cameras still send for a moment */
         stops();
         break;
     case GOGGLE_FALLS:

@@ -1,0 +1,303 @@
+// The FPGA as the microcontroller sees it: registers, tables, the queue of the slow lines, and the clockwork that says when the cameras get
+// their sync and when a row of shifts has to be there. The picture itself isn't in here, only how bright it is. sim/rtl.cpp holds this
+// against the FPGA's real code.
+#pragma once
+#include "world.hpp"
+
+struct Register { int address, bits; uint32_t start; const char *name; };
+static const Register registers[] = {
+#include "registers.inc"
+};
+
+struct FpgaModel : Chip {
+  World &w;
+  bool on = false, gone = false;                        // gone: a test has broken it
+  double on_at = 0;
+  uint32_t reg[0x30] = {};
+  std::vector<uint32_t> table[16];
+  bool reads = false;
+  int words = 0;
+  uint32_t at = 0;
+
+  double run_at = NEVER;                                // the frame's clock began
+  int64_t frame = -1;
+  struct Event { double t; int what, arg; };
+  enum { SYNC, FIRST_ROW, TILES, IRQ, SCREEN };
+  std::vector<Event> events;
+  size_t event = 0;
+  uint32_t pictures = 0, frames = 0;
+  bool sends = true, safe = false, good = false;
+  int passed = 1, over = 0;
+  double synced = 0;
+  uint32_t light[2] = {}, sum[2] = {};
+
+  bool cam_en[2] = {}, cam_ready[2] = {};
+  double cam_since[2] = {};
+  std::deque<uint16_t> queue;
+  double word_done = NEVER;
+  uint8_t refused[4] = {};
+
+  // For the tests
+  double written[2][9] = {}, slack = NEVER;             // when each row of shifts came, and how long before it was wanted
+  int rows_right = 0, rows_wrong = 0, held = 0, longs[3] = {};
+  double screen_began[2] = {-1, -1}, shortest = NEVER, longest = 0;
+  double watch_from = 0;                                // before that nothing is counted
+  FILE *log = nullptr;
+
+  explicit FpgaModel(World &w) : w(w) { w.chip = this; }
+
+  bool configured() override { return on && !gone && w.t - on_at > 250 * MS; }
+  void lose() { power(false); on = gone = true; }     // it has lost its configuration: all that it held up falls
+  bool running() const { return reg[0] & 1; }
+  bool calm() const { return (reg[0] & 0x180) == 0x180; }
+
+  void power(bool now) override {
+    if (now == on && !gone) return;
+    if (gone && now) return;
+    gone = false;
+    on = now;
+    on_at = w.t;
+    for (auto &r : registers) reg[r.address] = r.start;
+    for (auto &t : table) t.assign(65536, 0xdeadbeef);
+    run_at = word_done = NEVER;
+    frame = -1;
+    pictures = frames = 0;
+    sends = true;
+    safe = good = false;
+    passed = 1;
+    light[0] = light[1] = sum[0] = sum[1] = 0;
+    queue.clear();
+    memset(refused, 0, sizeof refused);
+    events.clear();
+    event = 0;
+    w.core.lines = false;
+    for (int e = 0; e < 2; e++) {
+      cam_en[e] = cam_ready[e] = false;
+      cam_since[e] = w.t + 250 * MS;
+      w.camera[e].power(false);
+      w.screen[e].enable(false);
+      w.screen[e].release(false);
+      screen_began[e] = -1;
+    }
+  }
+
+  // ---- SPI ----
+  void begin(bool r) override { reads = r; words = 0; }
+  void end() override {}
+  uint32_t word(uint32_t d) override {
+    if (!configured()) return ~0u;
+    if (words++ == 0) {
+      at = d & 0xfffff;
+      if ((d >> 31) != reads) w.complaints.say(w.t, "FPGA: read or written at the wrong speed");
+      return 0;
+    }
+    if (reads) return get(at++);
+    put(at++, d);
+    return 0;
+  }
+  uint32_t get(uint32_t a) {
+    if (a >= 0x10000) return 0;
+    switch (a & 15) {
+      case 0: return frames;
+      case 1: return 0;
+      case 2: return w.core.alive();
+      case 4: case 5: return light[a & 1];
+      case 6: return pictures;
+      case 7: return (uint32_t)(good << 31 | good << 30 | sends << 29 | over << 27);
+      case 8: return (uint32_t)(cam_ready[1] << 17 | cam_ready[0] << 16 | queue.size());
+      case 9: return 0;
+      case 10: return (uint32_t)refused[3] << 24 | refused[2] << 16 | refused[1] << 8 | refused[0];
+      default: return 0x464e4f44;
+    }
+  }
+  const Register *which(uint32_t a) {
+    for (auto &r : registers) if ((uint32_t)r.address == a) return &r;
+    return nullptr;
+  }
+  void put(uint32_t a, uint32_t d) {
+    if (a >= 0x90000) {
+      if (queue.size() >= 512) { w.complaints.say(w.t, "FPGA: a word for the slow lines was lost"); return; }
+      queue.push_back((uint16_t)d);
+      if (word_done == NEVER) word_done = w.t + bits(queue.front());
+      return;
+    }
+    if (a >= 0x10000) {
+      table[a >> 16][a & 0xffff] = d;
+      if (a >> 16 == 6 && (a & 15) == 14) written[a >> 8 & 1][a >> 4 & 15] = w.t;
+      return;
+    }
+    const Register *r = which(a);
+    if (!r) { w.complaints.say(w.t, "FPGA: there is no register %02x", a); return; }
+    uint32_t was = reg[a], now = r->bits == 32 ? d : d & ((1u << r->bits) - 1);
+    if (now != d) w.complaints.say(w.t, "FPGA: %s is too large", r->name);
+    if ((a == 4 || a == 5) && running() && now != was) {
+      double p = (w.t - run_at) * CLOCK - (double)frame * reg[1];
+      if ((p > was) != (p > now)) w.complaints.say(w.t, "FPGA: a screen's start was moved over the moment that it is now");
+    }
+    reg[a] = now;
+    if (a == 0) {
+      if (now & 1 && !(was & 1)) { run_at = w.t; frame = -1; }
+      if (!(now & 1)) { run_at = NEVER; events.clear(); }
+      w.core.lines = now >> 6 & 1;
+      if (w.core.lines && (!w.core.power || w.t - w.core.on_at < 5 * MS)) w.complaints.say(w.t, "thermal core: its lines driven before it has power");
+      if ((was ^ now) & 0x180 && now & 0x30) w.complaints.say(w.t, "FPGA: day and night changed while cameras send");
+    }
+    if (a == 0x26) {
+      for (int e = 0; e < 2; e++) {
+        if (cam_en[e] && !(now >> e & 1)) {
+          cam_en[e] = cam_ready[e] = false;
+          cam_since[e] = w.t;
+          w.camera[e].power(false);
+        }
+        w.screen[e].enable(now >> (2 + e) & 1);
+        w.screen[e].release(now >> (4 + e) & now >> (2 + e) & 1);
+      }
+    }
+  }
+
+  // ---- time ----
+  double bits(uint16_t word) { return (9 + (word >> 11 & 1) + (word >> 10 & 1)) * 4 * (reg[0x2c] + 1) / CLOCK; }
+  double cam_next(int e) {
+    double wait = reg[0x27] / CLOCK;
+    if (!cam_en[e]) return reg[0x26] >> e & 1 ? std::max(cam_since[e] + wait, w.t) : NEVER;
+    return cam_ready[e] ? NEVER : cam_since[e] + wait + 55;
+  }
+  double next() override {
+    if (!on) return NEVER;
+    double n = std::min({word_done, cam_next(0), cam_next(1)});
+    if (run_at == NEVER) return n;
+    return std::min(n, event < events.size() ? events[event].t : run_at + (double)(frame + 1) * reg[1] / CLOCK);
+  }
+  void to(double t) override {
+    if (gone) { word_done = NEVER; run_at = NEVER; return; }
+    if (word_done <= t) sent();
+    for (int e = 0; e < 2; e++) {
+      if (cam_next(e) > t) continue;
+      if (!cam_en[e]) { cam_en[e] = true; cam_since[e] = t; w.camera[e].power(true); }
+      else cam_ready[e] = true;
+    }
+    if (run_at == NEVER) return;
+    if (event >= events.size() && run_at + (double)(frame + 1) * reg[1] / CLOCK <= t) begin_frame();
+    while (event < events.size() && events[event].t <= t) happens(events[event++]);
+  }
+  void begin_frame() {
+    frame++;
+    double from = run_at + (double)frame * reg[1] / CLOCK, sync = from + reg[2] / CLOCK, row = reg[6] / CLOCK;
+    events = {{sync, SYNC, 0}, {sync + 32 * row, FIRST_ROW, 0}, {from + reg[0x28] / CLOCK, IRQ, 0}, {from + reg[4] / CLOCK, SCREEN, 0}, {from + reg[5] / CLOCK, SCREEN, 1}};
+    for (int k = 1; k < 9; k++) events.push_back({sync + (22 + 256 * k) * row, TILES, k});
+    std::sort(events.begin(), events.end(), [](auto &a, auto &b) { return a.t < b.t; });
+    event = 0;
+  }
+  void happens(const Event &e) {
+    switch (e.what) {
+      case IRQ: w.irq_waits = true; w.irq_when = w.clock(); break;
+      case SCREEN:
+        if (e.arg == 0) frames++;
+        if (screen_began[e.arg] >= 0) {
+          shortest = std::min(shortest, (w.t - screen_began[e.arg]) * CLOCK);
+          longest = std::max(longest, (w.t - screen_began[e.arg]) * CLOCK);
+        }
+        screen_began[e.arg] = w.t;
+        break;
+      case SYNC: sync(); break;
+      case FIRST_ROW: first_row(); break;
+      case TILES: tiles(e.arg); break;
+    }
+  }
+  bool sending(int e) { return reg[0] >> (4 + e) & 1 && cam_ready[e] && !w.camera[e].broken; }
+
+  void sync() {
+    pictures++;
+    synced = w.t;
+    good = safe;
+    if (passed == 4 || !safe || (passed != 3 && reg[0x2d] != (16 | (pictures & 15)))) {
+      sends = true;
+      over = passed >> 1;
+      if (w.t > watch_from) longs[over]++;
+      passed = 1;
+    } else {
+      sends = false;
+      if (w.t > watch_from) held++;
+      passed++;
+    }
+    if (sends)
+      for (int e = 0; e < 2; e++) {
+        if (!(reg[0] >> (4 + e) & 1 && cam_ready[e])) continue;
+        w.camera[e].sync();
+        if (w.camera[e].halved() != (bool)(reg[0] >> 7 & 1)) w.complaints.say(w.t, "%s camera and FPGA differ about 2 x 2 pixels", w.camera[e].name.c_str());
+      }
+    safe = calm() && (sends ? sending(0) && sending(1) : safe);
+    tiles(0);
+  }
+  void tiles(int k) {
+    if (!calm() || !good) return;
+    bool right = true;
+    for (int e = 0; e < 2; e++)
+      for (int i = 0; i < 15; i++) right &= (table[6][e << 8 | k << 4 | i] >> 16 & 15) == (pictures & 15);
+    if (w.t < watch_from) return;
+    (right ? rows_right : rows_wrong)++;
+    for (int e = 0; e < 2; e++) slack = std::min(slack, w.t - written[e][k]);
+    if (!right) w.complaints.say(w.t, "FPGA: a row of shifts came too late");
+    if (log && k == 8) {
+      float head[4] = {(float)pictures, (float)(synced / SECOND), (float)sends, (float)over};
+      fwrite(head, 4, 4, log);
+      for (int e = 0; e < 2; e++)
+        for (int r = 0; r < 9; r++)
+          for (int i = 0; i < 15; i++) {
+            uint32_t v = table[6][e << 8 | r << 4 | i];
+            float f[2] = {(float)(int8_t)(v >> 8 & 255), (float)(int8_t)(v & 255)};
+            fwrite(f, 4, 2, log);
+          }
+    }
+  }
+
+  // ---- how bright the picture is ----
+  static double tone(double x) { return 255 * asinh(std::clamp(x, 0.0, 4095.0) / 90) / asinh(4095 / 90.0); }
+  void first_row() {
+    for (int e = 0; e < 2; e++) {
+      if (!sending(e)) continue;
+      light[e] = sum[e];
+      sum[e] = brightness(e);
+    }
+  }
+  uint32_t brightness(int e) {
+    auto &shot = w.camera[e].shown;
+    bool night = reg[0] >> 7 & 1;
+    int m = 1 << over;
+    double electrons = w.light[e] / (night ? 1 : 4) * (m * 2250.0 - (2250 - shot.rows)) / (m * 2160.0);
+    double steps = (night ? 0.55 : 0.11) * pow(10, shot.gain * 0.3 / 20), mean = 0;            // a little more than the calibration says
+    for (int i = 0; i < 32; i++) {                      // the scene: a third as bright to three times
+      double x = std::min(electrons * steps * exp(0.7 * 2.0 * ((i + 0.5) / 16 - 1) - 0.32), 3895.0);
+      if (night && reg[0] >> 8 & 1) x = std::min(x * (1 << reg[0x1e]), 4095.0);
+      mean += tone(x * reg[0xc] / 256) / 32;
+    }
+    return (uint32_t)(mean * 3200 * 2160 * (1 + 2e-5 * w.noise()));
+  }
+  double shown(int e) { return sum[e] / (3200.0 * 2160); }                      // 0 to 255, of the picture that is on the screen
+
+  // ---- the slow lines ----
+  void sent() {
+    uint16_t d = queue.front();
+    queue.pop_front();
+    I2cDevice *device[4] = {&w.camera[0].bus, &w.camera[1].bus, &w.screen[0].bus, &w.screen[1].bus};
+    for (int b = 0; b < 4; b++) {
+      if (!(d >> (12 + b) & 1)) continue;
+      bool there = b < 2 ? cam_ready[b] : reg[0x26] >> b & 1;
+      bool takes = there && (d >> 11 & 1 ? device[b]->start(d & 255) : device[b]->byte(d & 255));
+      if (!takes && !(d >> 9 & 1)) refused[b]++;
+      if (d >> 10 & 1 && there) device[b]->stop();
+    }
+    word_done = queue.empty() ? NEVER : w.t + bits(queue.front());
+  }
+
+  double lamp(int l) override { return running() ? std::min(1.0, (double)reg[0x2a + l] / reg[0x29]) : 0; }
+  bool dark(int) override { return !running() || !(reg[0x15] || reg[0x16] || reg[0x17]); }
+  void serial(uint8_t b) override { if (reg[0] >> 6 & 1) w.core.put(b); }
+
+  void dump(const char *file) {
+    FILE *f = fopen(file, "wb");
+    fwrite(reg, 4, 0x30, f);
+    for (int i = 1; i < 9; i++) fwrite(table[i].data(), 4, 65536, f);
+    fclose(f);
+  }
+};

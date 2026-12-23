@@ -1,0 +1,38 @@
+# What one goggle is like. Nothing has been built: these are guesses, for the simulation and for the first start on the bench. Angles are in
+# degrees: right, down, and turned clockwise, as the wearer sees it.
+
+[imu]                           # the motion sensor, U5 on board A
+axes = [[1, 0, 0],              # what it calls X, Y and Z, seen from the head: its X looks to the wearer's right,
+        [0, 0, -1],             # down is against its Z,
+        [0, 1, 0]]              # and forward is its Y. Read off the board's drawing, to be tried by tilting the board
+scale = 1.0                     # true rate for one that it shows. Its maker allows 0.3 % either way
+late_us = 1500                  # by which its rate is older than its call. Measured with the noise reduction: the average must not smear
+zero = [0, 0, 0]                # degrees per second that it shows at rest. It is learned on the way, this is only the first guess
+
+[cameras]
+turn_columns_round = true       # the lens turns the picture round, and the uppermost row of the view has to come first
+turn_rows_round = true
+day_steps = 0.105               # steps of its 12 bits for an electron, without gain: one pixel in the full well of about 39,000 electrons
+night_steps = 0.5               # the same for four pixels added, with the high conversion gain. To be measured
+night_noise = 1.4               # its own noise in four pixels, electrons
+
+[camera_left]
+turn = 0.4
+off = [0.15, -0.10]             # where its axis points
+
+[camera_right]
+turn = -0.3
+off = [-0.20, 0.12]
+
+[thermal]
+turn = 0.6
+off = [0.30, -0.25]
+distance = 100                  # metres for which heat and picture agree without the near setting
+
+[screens]
+warmer = 1.5                    # by which they end up warmer than the motion sensor (mechanical/heat)
+most = 70                       # that their maker allows them
+
+[signs]
+light = 60
+off = [[0, 0], [0, 0]]          # screen pixels to the right and down, for each eye, until the two are seen as one

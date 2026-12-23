@@ -1,6 +1,7 @@
 #include "screens.h"
 
 #include "fpga.h"
+#include "picture.h"
 #include "port.h"
 #include "screen.h"
 
@@ -153,7 +154,7 @@ void screens_poll(void) {
 
 bool screens_stop(void) {
     stops = true;
-    if (!said) return false;                    /* screens_poll sends the last command first */
+    if (!said && picture_lives()) return false; /* screens_poll sends the last command first, if the FPGA is still there to do it */
     bool off = true;
     for (int e = 0; e < 2; e++) {
         if (pod[e].is > FILLING && pod[e].is < FALLING) down(e);

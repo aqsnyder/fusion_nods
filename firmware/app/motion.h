@@ -13,7 +13,7 @@ void motion_doze(void);                         /* the same while the goggle sle
 bool motion_at(uint32_t when, struct turn *q);  /* false: nothing is known of that moment */
 float motion_turns(void);                       /* radians per second: how fast the head has turned at most in the last moments */
 bool motion_flipped_up(void);                   /* the goggle has been flipped up, or lies on its back */
-void motion_is_down(void);                      /* the wearer says that it isn't: believe it until it hangs level again */
+void motion_is_down(float seconds);             /* the wearer says that it isn't: believe it for so long, or until it hangs level again */
 bool motion_lives(void);                        /* samples come in */
 bool motion_new_zero(float zero[3]);            /* true once when the goggle has lain still for four seconds: worth to remember */
 float motion_lies(void);                        /* seconds for which nothing at all has moved it: no head holds that still */

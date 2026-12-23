@@ -21,7 +21,7 @@ struct unit {
     float heat_near;            /* pixels of the thermal core for a metre: how far the two cameras' views of it lie apart from its own */
     float heat_distance;        /* metres for which the tables are right */
     float warmer;               /* degrees C by which the screens end up warmer than the motion sensor */
-    float screen_range[2];      /* degrees C between which the screens may run */
+    float screen_most;          /* degrees C that the screens may have */
 };
 extern const struct unit *unit;
 

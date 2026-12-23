@@ -35,7 +35,7 @@ size_t boson_pack(uint8_t *out, uint32_t sequence, uint32_t function, const uint
     big(in + 1, sequence);
     big(in + 5, function);
     big(in + 9, ~0u);
-    memcpy(in + HEAD, data, n);
+    if (n) memcpy(in + HEAD, data, n);
     n += HEAD;
     uint16_t c = check(in, n);
     in[n++] = c >> 8;

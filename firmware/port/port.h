@@ -43,7 +43,6 @@ void port_keep_write(size_t at, const uint8_t eight[8]);
 bool port_keep_busy(void);
 
 void port_alive(void);                                  /* or else the watchdog starts everything anew after half a second */
-void port_rest(void);                                   /* until the next interrupt, a millisecond at most */
 void port_sleep(void);                                  /* until a key is touched or the motion sensor calls */
 void port_say(const char *text);                        /* for the bench, read out over the debug lines */
 

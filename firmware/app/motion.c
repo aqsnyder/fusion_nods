@@ -30,14 +30,15 @@ static struct {
 } rest;
 
 static float swung, beyond, below;              /* radians in the last second about the axis through the ears; seconds up, and down */
-static bool flipped, trusted;
+static float trusted;                           /* seconds for which the wearer is believed that it isn't flipped up */
+static bool flipped;
 
 void motion_start(const float known[3]) {
     memcpy(zero, known, sizeof zero);
     memset(&rest, 0, sizeof rest);
     points = 0;
-    peak = swung = beyond = below = 0;
-    upright = flipped = trusted = false;
+    peak = swung = beyond = below = trusted = 0;
+    upright = flipped = false;
 }
 
 void motion_beat(float us) {
@@ -88,8 +89,8 @@ static void watch_flip(float dt, float about_ears) {
     float a = atan2f(up[2], -up[1]) / DEGREE;
     beyond = a > 110 || a < -150 ? beyond + dt : 0;
     below = a > -120 && a < 40 ? below + dt : 0;
-    if (a > -120 && a < 90) trusted = false;
-    if (!flipped) flipped = beyond > 0.3f && !trusted;
+    trusted = a > -120 && a < 90 ? 0 : fmaxf(trusted - dt, 0);
+    if (!flipped) flipped = beyond > 0.3f && trusted <= 0;
     else if (below > 0.2f || (swung < -75 * DEGREE && a > -120 && a < 75)) flipped = false;
 }
 
@@ -189,9 +190,9 @@ bool motion_lives(void) { return points > 0 && port_now() - last_seen < 20000; }
 float motion_lies(void) { return rest.lain; }
 float motion_celsius(void) { return celsius; }
 
-void motion_is_down(void) {
+void motion_is_down(float seconds) {
     flipped = false;
-    trusted = true;
+    trusted = seconds;
     beyond = 0;
 }
 

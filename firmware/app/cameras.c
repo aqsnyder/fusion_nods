@@ -8,7 +8,8 @@
 
 /* us. The FPGA itself waits 110 ms from the supplies to the end of the reset (CAM_WAIT) */
 enum { MS = 1000, RISE_AT_MOST = 400 * MS, WAKE = 25 * MS, SUPPLY_STAYS = 200 * MS, LOOK = 2 * MS, BACK_AFTER = 250 * MS, GOOD_AFTER = 10000 * MS,
-       SAME_AT_MOST = 90,                       /* pictures: the sum of millions of noisy pixels is never the same twice, unless none come */
+       SAME_AT_MOST = 90,                       /* pictures: the sum of millions of noisy pixels is never the same twice, unless none come ... */
+       SAME_SEES = 8,                           /* ... or the FPGA shows an old one for a moment, while the exposure is longer */
        WHITE = 1720000000,                      /* or all of them are blinded */
        REFUSED_AT_MOST = 8 };
 enum state { OFF, RISES, READY, TOLD, WAKES, RUNS, BROKEN };
@@ -20,6 +21,7 @@ static struct {
     uint32_t meter;                             /* its last picture's brightness, and for how many pictures it has been the same */
     int same;
 } cam[2];
+static unsigned told;                           /* those that the light meter goes by */
 
 /* The cameras that are being set up. One job at a time, for all that are ready when it begins */
 static struct {
@@ -42,11 +44,14 @@ static void now(int e, enum state s) {
     cam[e].is = s;
     cam[e].since = port_now();
     cam[e].refused = refused(e);
-    cam[e].same = 0;
+    cam[e].same = SAME_SEES;                    /* it has yet to show something */
 }
 
-unsigned cameras_run(void) {
-    return (cam[0].is == RUNS) | (cam[1].is == RUNS) << 1;
+static bool sees(int e) { return cam[e].is == RUNS && cam[e].same < SAME_SEES; }
+unsigned cameras_see(void) { return sees(0) | sees(1) << 1; }
+
+static void tell(void) {
+    if (cameras_see() != told) picture_cameras(told = cameras_see());
 }
 
 static void broken(int e) {
@@ -54,7 +59,7 @@ static void broken(int e) {
     fpga_change(FPGA_LINES, LINES_CAMERA << e, 0);
     cam[e].failures += cam[e].failures < 5;
     now(e, BROKEN);
-    picture_cameras(cameras_run());
+    tell();
     port_say(e ? "right camera broken" : "left camera broken");
 }
 
@@ -69,7 +74,7 @@ void cameras_start(bool at_night) {
     }
     fpga_change(FPGA_LINES, 0, 3 * LINES_CAMERA);
     light_start(night);
-    picture_cameras(0);
+    picture_cameras(told = 0);
 }
 
 void cameras_change(bool to_night) {
@@ -79,7 +84,7 @@ void cameras_change(bool to_night) {
     fpga_change(FPGA_CTRL, 3 * CTRL_CAMERA, 0);
     for (int e = 0; e < 2; e++)
         if (cam[e].is >= TOLD && cam[e].is <= RUNS) now(e, READY);
-    picture_cameras(0);
+    tell();
 }
 
 bool cameras_hold(void) { return held; }
@@ -132,7 +137,6 @@ void cameras_poll(void) {
         if (cam[e].is == WAKES && t > WAKE) {
             fpga_change(FPGA_CTRL, 0, CTRL_CAMERA << e);
             now(e, RUNS);
-            picture_cameras(cameras_run());
         } else if (cam[e].is == RUNS) watch(e);
         else if (cam[e].is == BROKEN && !stops && t > (uint32_t)BACK_AFTER << cam[e].failures) {
             fpga_change(FPGA_LINES, 0, LINES_CAMERA << e);
@@ -151,6 +155,7 @@ void cameras_poll(void) {
             else if (port_now() - cam[e].since > RISE_AT_MOST) broken(e);
         }
     set_up(fresh);
+    tell();
 }
 
 bool cameras_stop(void) {
@@ -161,7 +166,7 @@ bool cameras_stop(void) {
         fpga_change(FPGA_CTRL, 3 * CTRL_CAMERA, 0);
         fpga_change(FPGA_LINES, 3 * LINES_CAMERA, 0);
         for (int e = 0; e < 2; e++) now(e, OFF);
-        picture_cameras(0);
+        tell();
     }
     return port_now() - stopped > SUPPLY_STAYS;
 }

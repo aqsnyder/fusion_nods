@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Runs the firmware on this computer against a simulated goggle, and looks at what it does.
+
+    python3 sim/run.py              # everything, about a minute on four cores; writes ../docs/simulation.json
+    python3 sim/run.py dusk keys    # only these; writes nothing
+    python3 sim/run.py --check      # is simulation.json about the firmware as it is now?
+
+Needs gcc, g++ and numpy, and Pillow for the signs. main.cpp says what each test is; the names here are the same, and a name after a colon
+is one way of it. Three things are held against the calculations in gateware/model and gateware/sim, which the FPGA's code was held against as
+well: what stands in the FPGA's tables, the signs, and how far the picture moves from one to the next while the head moves.
+"""
+import argparse
+import concurrent.futures as cf
+import csv
+import hashlib
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+GATEWARE = ROOT.parent / "gateware"
+sys.path[:0] = [str(GATEWARE / "model"), str(GATEWARE / "sim"), str(ROOT / "tools")]
+import calibration  # noqa: E402
+import calm  # noqa: E402
+import goggle as g  # noqa: E402
+import night  # noqa: E402
+import signs  # noqa: E402
+import tables  # noqa: E402
+
+WORK = ROOT / "build/sim"
+RESULT = ROOT / "docs/simulation.json"
+FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
+         "../gateware/regs/*.csv", "../gateware/model/*"]
+SANE = ["-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
+STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
+MEASURED = 8                    # ... those that are held against the exact calculation
+WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
+TESTS = ["start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+
+
+def stamp():
+    h = hashlib.sha256()
+    for p in sorted(p for f in FILES for p in ROOT.glob(f) if p.is_file() and "__pycache__" not in p.parts):
+        h.update(p.name.encode() + p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def build():
+    WORK.mkdir(parents=True, exist_ok=True)
+    rows = csv.DictReader(open(GATEWARE / "regs/registers.csv", newline=""))
+    made = "".join(f'{{{r["address"]}, {r["bits"]}, {r["default"]}, "{r["name"]}"}},\n' for r in rows)
+    inc = WORK / "registers.inc"
+    if not inc.exists() or inc.read_text() != made:
+        inc.write_text(made)
+    headers = max(p.stat().st_mtime for p in [inc, *ROOT.glob("*/*.h"), *HERE.glob("*.hpp")])
+    use = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app")] + [f"-I{WORK}"]
+    jobs, objects = [], []
+    for p in [*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), HERE / "access.c", HERE / "main.cpp", HERE / "world.cpp"]:
+        o = WORK / f"{p.name}.o"
+        objects.append(o)
+        if not o.exists() or o.stat().st_mtime < max(headers, p.stat().st_mtime):
+            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++17"]
+            jobs.append([*tool, "-O1", "-g", "-Wall", "-Wextra", "-Werror", *SANE, *use, "-c", str(p), "-o", str(o)])
+    if not jobs and (WORK / "sim").exists():
+        return
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        done = list(pool.map(lambda c: subprocess.run(c, capture_output=True, text=True), jobs))
+    done.append(subprocess.run(["g++", *SANE, *map(str, objects), "-o", str(WORK / "sim")], capture_output=True, text=True))
+    if any(r.returncode for r in done):
+        raise SystemExit("".join(r.stderr for r in done)[:6000])
+
+
+def head(kind):
+    """Angles 2,000 times a second, as night.Head makes them, but for longer: first the wearer stands, then sets off within two seconds."""
+    t = np.arange(0, STANDS + 6 + MEASURED + 4, 1 / 2000)
+    out = np.zeros((len(t), 3))
+    go = np.clip((t - STANDS) / 2, 0, 1)
+    for name, share in (("standing", 1 - go), (kind, go)):
+        rng = np.random.default_rng(5)
+        speeds, tones, turn = night.HEADS[name]
+        for k, (rms, f) in enumerate(zip(speeds, tones)):
+            a = sum(np.sin(2 * np.pi * h * t + p) / h for h, p in zip(f, rng.uniform(0, 2 * np.pi, len(f))))
+            rate = np.gradient(a, t)
+            out[:, k] += np.cumsum(rate / rate.std() * rms * share) / 2000
+        out[:, 0] += np.cumsum(turn * share) / 2000
+    f = WORK / f"head_{kind}.bin"
+    out.astype("<f4").tofile(f)
+    return f, t, out
+
+
+def shifts(kind, log):
+    """How far the firmware's shifts are from the true ones, added up over the pictures that the noise reduction averages. The true ones come
+    from night.py's own rule for where a direction lies in the world."""
+    _, t, path = head(kind)
+    a = np.fromfile(log, "<f4").reshape(-1, 4 + 2 * 9 * 15 * 2)
+    at, sends, over, moved = a[:, 1].astype(float), a[:, 2] > 0, a[:, 3].astype(int), a[:, 4:].reshape(-1, 2, 9, 15, 2)
+    at = at[0] + (a[:, 0] - a[0, 0]).astype(float) * night.PICTURE               # float32 is too coarse for this
+    unit = g.Unit()
+    r = np.minimum(np.arange(9) * calm.TILE + calm.TILE / 2 - 0.5, calm.ROWS - 1)[:, None]
+    c = (np.arange(15) * calm.TILE + calm.TILE / 2 - 0.5)[None]
+
+    def looks(n, straight):                             # turned back by a common angle, because world() can't look behind
+        exposed = (1 << over[n] if sends[n] else 1) * night.PICTURE - night.PAUSE
+        when = at[n] + 24 * g.CAM_ROW / g.CLOCK + r * night.ROW - exposed / 2
+        return np.stack([np.interp(when, t, path[:, k]) - straight * (k == 0) for k in range(3)], -1)
+
+    off = np.zeros_like(moved)
+    nowhere = moved[..., 0] == calm.NOWHERE
+    for eye in (0, 1):
+        x, y = unit.camera_sees(eye, 2 * c + 0.5 - 320, 2 * r + 0.5 - 2)
+        for n in range(1, len(a)):
+            straight = np.interp(at[n], t, path[:, 0])
+            ax, ay = night.world(x, y, looks(n, straight))
+            then = looks(n - 1, straight)
+            u, v = x, y
+            for _ in range(6):
+                bx, by = night.world(u, v, then)
+                u, v = u + ax - bx, v + ay - by
+            off[n, eye] = moved[n, eye] - np.stack(np.broadcast_arrays(v - y, u - x), -1) * night.K
+    off[nowhere] = 0
+    total = np.cumsum(off, 0)
+    out = {"nowhere": int(nowhere.sum())}
+    for n in (1, 16):                                   # an error that adds up over 16 pictures smears the average
+        e = np.linalg.norm(total[1 + n:] - total[1:-n], axis=-1)
+        out |= {f"off_after_{n}_rms": float(np.sqrt((e**2).mean())), f"off_after_{n}_most": float(e.max())}
+    out["fastest_shift"] = float(np.abs(np.where(nowhere[..., None], 0, moved)).max())
+    return out
+
+
+def in_the_fpga(dump, said):
+    """Everything that stands in the FPGA after the start, against the tables' own calculation."""
+    a = np.fromfile(dump, "<u4")
+    reg, table = a[:0x30], a[0x30:].reshape(8, 65536)
+    want, _ = tables.make(g.Unit(), half=True, hot=160, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60)))
+    differ = 0
+    for address, v in ((int(x), int(y)) for x, y in want):
+        if address >= 0x10000 and address >> 16 not in (tables.TABLE["SIGNS"] >> 16,):
+            differ += int(table[(address >> 16) - 1, address & 0xffff]) != v
+    by_gain = {"HOT", "NR_TIME_SHOT", "NR_TIME_READ", "NR_SPACE_SHOT", "NR_SPACE_READ"}         # the camera's gain has steps of 0.3 dB
+    free = calibration.OURS - by_gain - {"HEAT_LEFT", "HEAT_RIGHT"}
+    known = {int(x): int(y) for x, y in want if x < 0x10000}
+    names = {int(r["address"], 0): n for n, r in tables.REGS.items()}
+    wrong = [f"{names[i]} is {reg[i]} and not {v}" for i, v in known.items() if names[i] not in free and abs(int(reg[i]) - v) > (0.03 * v if names[i] in by_gain else 0)]
+    share = int(37 * said["battery_share"]) / 37
+    minutes = int(said["battery_minutes"])
+    px = signs.words(signs.picture(share, f"{minutes // 60}:{minutes % 60:02d}", "HEAT", "", False))
+    drawn = int((table[(tables.TABLE["SIGNS"] >> 16) - 1, :4096] != px).sum())
+    return {"table_words": sum(int(x) >= 0x10000 for x, _ in want), "table_words_wrong": differ, "registers_wrong": wrong, "sign_words_wrong": drawn}
+
+
+def one(test):
+    name, _, way = test.partition(":")
+    args = {}
+    if name == "start":
+        args = {"dump": WORK / "dump.bin"}
+    if name == "night":
+        args = {"head": head(way)[0], "log": WORK / f"shifts_{way}.bin", "light": WALKS[way], "settle": STANDS + 6 - 9.4}
+    if name == "chance":
+        args = {"seed": way}
+    if name in ("pulled", "again"):
+        args = {"save" if name == "pulled" else "keep": WORK / "keep.bin"}
+    began = time.time()
+    r = subprocess.run([WORK / "sim", name, WORK / "calibration.bin", *(f"{k}={v}" for k, v in args.items())], capture_output=True, text=True)
+    said = {w[1]: float(w[2]) for w in (x.split() for x in r.stdout.splitlines()) if w[:1] == ["="]}
+    text, good = f"  ({time.time() - began:.0f} s)\n{r.stdout}{r.stderr[-3000:]}", r.returncode == 0
+
+    def expect(right, what):
+        nonlocal good, text
+        good &= bool(right)
+        text += f"  {'ok ' if right else 'NOT'} {what}\n"
+
+    if name == "start" and "battery_share" in said:
+        f = in_the_fpga(args["dump"], said)
+        said |= f
+        expect(not f["table_words_wrong"], f"{f['table_words_wrong']} of {f['table_words']:,} words of the FPGA's tables differ from the calculation")
+        expect(not f["registers_wrong"], f"registers: {'; '.join(f['registers_wrong']) or 'as calculated'}")
+        expect(not f["sign_words_wrong"], f"{f['sign_words_wrong']} of the 4,096 words of the signs differ from the drawing")
+    if name == "night":
+        f = shifts(way, args["log"])
+        said |= f
+        expect(f["off_after_16_rms"] < 1 and f["nowhere"] == 0, f"over 16 pictures the shifts are off by {f['off_after_16_rms']:.2f} pixels rms, "
+               f"{f['off_after_16_most']:.2f} at most, from one to the next by {f['off_after_1_rms']:.2f}; they reach {f['fastest_shift']:.0f}")
+    if name == "pulled" and good:
+        more, t, g2 = one("again")
+        said, text, good = said | {f"again_{k}": v for k, v in more.items()}, text + "  -- and with a new battery --\n" + t, g2
+    return said, text, good
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("tests", nargs="*", help=", ".join(TESTS))
+    p.add_argument("--check", action="store_true")
+    a = p.parse_args()
+    if a.check:
+        old = json.loads(RESULT.read_text())
+        sys.exit(0 if old["firmware"] == stamp() else "firmware/docs/simulation.json is older than the firmware: run firmware/sim/run.py")
+    build()
+    made, _ = calibration.image(ROOT / "tools/goggle.toml", HERE / "stand_in")
+    (WORK / "calibration.bin").write_bytes(made)
+    todo = [t for t in TESTS if not a.tests or t in a.tests or t.split(":")[0] in a.tests]
+    result, bad = {}, []
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        for t, (said, text, good) in zip(todo, pool.map(one, todo)):
+            print(f"{t}\n{text}", end="", flush=True)
+            result[t] = said
+            bad += [] if good else [t]
+    print("\nAll as it should be" if not bad else f"\nNOT as it should be: {', '.join(bad)}")
+    if not a.tests and not bad:
+        RESULT.parent.mkdir(exist_ok=True)
+        RESULT.write_text(json.dumps({"about": "Results of firmware/sim/run.py", "firmware": stamp(), "tests": result}, indent=1) + "\n")
+    sys.exit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

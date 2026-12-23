@@ -11,6 +11,6 @@ void cameras_change(bool night);                /* they stop and are set up anew
 bool cameras_hold(void);                        /* none of them sends: the FPGA may be told about day or night */
 void cameras_go(void);                          /* it has been */
 bool cameras_stop(void);                        /* call it until it is true: all of them are off since a while */
-unsigned cameras_run(void);                     /* bits 0 and 1: left, right */
+unsigned cameras_see(void);                     /* whose pictures come: bits 0 and 1, left and right */
 
 #endif

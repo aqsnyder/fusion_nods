@@ -80,7 +80,8 @@ static void talk(void) {
     if (s == BOSON_WAITS) return;
     if (s != BOSON_IDLE) hear(s == BOSON_ANSWERED);
     uint32_t t = port_now() - asked;
-    if (question >= WANTS_FLAT && question < SWITCH && !flattens && (wished || (may && (wants_flat || wants_table)))) {
+    bool wants = wished || (question == WARM && may && (wants_flat || wants_table));            /* both were asked just now */
+    if (question >= WANTS_FLAT && question < SWITCH && !flattens && wants) {
         question = wants_table ? SWITCH : FLAT;
         flattens = true;
         flat = port_now();
