@@ -10,16 +10,16 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Fuse to charge FET | `/Cells and protection/+FUSED` | 4 | 0.20 | 0.8 | 3 | 67 | – | ok |
 | Charge FET to discharge FET | `/Cells and protection/FET_DRAIN` | 4 | 0.85 | 3.4 | 14 | 176 | – | ok |
 | Discharge FET to charger BAT pins | `+PACK` | 2.24 | 2.61 | 5.9 | 13 | 84 | 0.94 | ok |
-| SYS: charger to output eFuse | `+SYS` | 2.24 | 10.59 | 23.7 | 53 | 137 | 0.82 | ok |
-| VOUT: eFuse to cable | `+VOUT` | 2.24 | 1.27 | 2.9 | 6 | 189 | – | ok |
+| SYS: charger to output eFuse | `+SYS` | 2.24 | 10.29 | 23.0 | 52 | 137 | 0.82 | ok |
+| VOUT: eFuse to cable | `+VOUT` | 2.24 | 2.78 | 6.2 | 14 | 168 | – | ok |
 | VBUS: USB-C to charger | `VBUS` | 2.5 | 5.53 | 13.8 | 35 | 258 | 0.30 | ok |
-| Cable return to sense resistor | `GND` | 2.24 | 1.56 | 3.5 | 8 | 51 | 0.65 | ok |
+| Cable return to sense resistor | `GND` | 2.24 | 1.87 | 4.2 | 9 | 54 | 0.57 | ok |
 
 | Sense | Resistor | I (A) | Its own drop (mV) | Copper adds (mV) | Error (%) | Reads as (mΩ) | Result |
 |---|---|---|---|---|---|---|---|
-| Pack current: R24 | R24, 3 mΩ | 2.24 | 6.72 | 0.005 | +0.1 | 3.002 | ok |
+| Pack current: R24 | R24, 3 mΩ | 2.24 | 6.72 | 0.000 | +0.0 | 3.000 | ok |
 
-No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has changed since).
+No rail has moved since the record of 2026-12-23 09:31 UTC (same board file).
 
 ## CELL +: wire to fuse
 
@@ -131,13 +131,13 @@ No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has c
 | Net | `+SYS` |
 | Current in at | `U1:15`, `U1:16` |
 | Current out at | `U3:3,4`, 2.24 A |
-| Resistance | 10.595 mΩ |
-| Drop | 23.73 mV |
-| Heat in the copper | 53.2 mW |
+| Resistance | 10.289 mΩ |
+| Drop | 23.05 mV |
+| Heat in the copper | 51.6 mW |
 | Peak current density | 137 A/mm² on In2.Cu near (125.8, 100.2) mm, averaged over 0.5 mm |
 | Vias | 12 carry 1 % of the current or more; the largest carries 0.82 A at (149.10, 96.45) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 2386 nodes; on a 0.5 mm grid the drop is 23.43 mV (-1.3 %) |
+| Grid | 0.25 mm, 2387 nodes; on a 0.5 mm grid the drop is 22.77 mV (-1.2 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
@@ -146,8 +146,8 @@ No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has c
 
 | How the current divides between the pads it leaves at | A |
 |---|---|
-| `U3:3` | 0.364 |
-| `U3:4` | 1.875 |
+| `U3:3` | 0.384 |
+| `U3:4` | 1.856 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
@@ -168,18 +168,18 @@ No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has c
 | Net | `+VOUT` |
 | Current in at | `U3:5` |
 | Current out at | `J2:1,2`, 2.24 A |
-| Resistance | 1.273 mΩ |
-| Drop | 2.85 mV |
-| Heat in the copper | 6.4 mW |
-| Peak current density | 189 A/mm² on F.Cu near (152.8, 96.2) mm, averaged over 0.5 mm |
+| Resistance | 2.780 mΩ |
+| Drop | 6.23 mV |
+| Heat in the copper | 13.9 mW |
+| Peak current density | 168 A/mm² on F.Cu near (152.8, 95.8) mm, averaged over 0.5 mm |
 | Vias | None carries 1 % of the current or more |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.125 mm, 1092 nodes; on a 0.25 mm grid the drop is 2.98 mV (+4.5 %) |
+| Grid | 0.125 mm, 2334 nodes; on a 0.25 mm grid the drop is 6.37 mV (+2.3 %) |
 
 | How the current divides between the pads it leaves at | A |
 |---|---|
-| `J2:1` | 1.027 |
-| `J2:2` | 1.213 |
+| `J2:1` | 0.848 |
+| `J2:2` | 1.392 |
 
 ## VBUS: USB-C to charger
 
@@ -198,7 +198,7 @@ No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has c
 | Peak current density | 258 A/mm² on F.Cu near (130.2, 100.8) mm, averaged over 0.5 mm |
 | Vias | 5 carry 1 % of the current or more; the largest carries 0.30 A at (136.95, 100.42) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 632 nodes; on a 0.5 mm grid the drop is 13.30 mV (-3.8 %) |
+| Grid | 0.25 mm, 642 nodes; on a 0.5 mm grid the drop is 13.30 mV (-3.8 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
@@ -224,26 +224,26 @@ No rail has moved since the record of 2026-12-22 12:24 UTC (the board file has c
 | Net | `GND` |
 | Current in at | `J2:3`, `J2:4` |
 | Current out at | `R24:1`, 2.24 A |
-| Resistance | 1.564 mΩ |
-| Drop | 3.50 mV |
-| Heat in the copper | 7.8 mW |
-| Peak current density | 51 A/mm² on F.Cu near (157.2, 99.8) mm, averaged over 0.5 mm |
-| Vias | 35 carry 1 % of the current or more; the largest carries 0.65 A at (156.24, 100.16) mm |
+| Resistance | 1.874 mΩ |
+| Drop | 4.20 mV |
+| Heat in the copper | 9.4 mW |
+| Peak current density | 54 A/mm² on F.Cu near (156.8, 103.2) mm, averaged over 0.5 mm |
+| Vias | 39 carry 1 % of the current or more; the largest carries 0.57 A at (157.40, 101.90) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 38052 nodes; on a 0.5 mm grid the drop is 3.47 mV (-1.1 %) |
+| Grid | 0.25 mm, 37868 nodes; on a 0.5 mm grid the drop is 4.40 mV (+4.7 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
-| `J2:3` | 1.182 |
-| `J2:4` | 1.058 |
+| `J2:3` | 1.132 |
+| `J2:4` | 1.108 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (156.24, 100.16) | 0.3 | 0.65 |
-| (157.08, 100.36) | 0.3 | 0.57 |
-| (121.50, 105.30) | 0.2 | 0.54 |
-| (121.50, 106.50) | 0.2 | 0.51 |
-| (121.50, 105.90) | 0.2 | 0.50 |
+| (157.40, 101.90) | 0.2 | 0.57 |
+| (157.40, 103.10) | 0.2 | 0.53 |
+| (121.85, 105.30) | 0.2 | 0.49 |
+| (121.85, 105.90) | 0.2 | 0.47 |
+| (121.85, 106.50) | 0.2 | 0.44 |
 
 ## Pack current: R24
 
@@ -254,14 +254,14 @@ The amplifier sees the drop of R24 plus the drop in whatever power copper lies b
 | Resistor | `R24`, 3 mΩ |
 | Current | 2.24 A |
 | The resistor's own drop | 6.720 mV |
-| Copper between the taps adds | 0.005 mV |
-| The reading is off by | +0.08 % |
-| The resistor reads as | 3.0024 mΩ |
+| Copper between the taps adds | 0.000 mV |
+| The reading is off by | +0.00 % |
+| The resistor reads as | 3.0000 mΩ |
 
 | Side | Tap ends on | All the copper on this side (mΩ) | Of it, inside the tap (mΩ) | which adds (mV) |
 |---|---|---|---|---|
-| `GND` | `R22:1` | 1.564 | 0.002 | 0.005 |
-| `CELL_NEG` | `R23:1` | 0.422 | 0.000 | 0.000 |
+| `GND` | `R22:1` | 1.874 | 0.000 | 0.000 |
+| `CELL_NEG` | `R23:1` | 0.221 | 0.000 | 0.000 |
 
 ![Pack current: R24: the copper of GND, with the tap at R22:1](sense1a_Pack_current__R24.png)
 
@@ -271,6 +271,7 @@ The amplifier sees the drop of R24 plus the drop in whatever power copper lies b
 
 *Pack current: R24: the copper of CELL_NEG, with the tap at R23:1*
 
+- the tap at R22:1 leaves from the pad of R24 itself, so no copper is counted on that side. Where on the pad it leaves is not modelled
 - the tap at R23:1 leaves from the pad of R24 itself, so no copper is counted on that side. Where on the pad it leaves is not modelled
 
 ## Where this came from
@@ -278,11 +279,11 @@ The amplifier sees the drop of R24 plus the drop in whatever power copper lies b
 |  |  |
 |---|---|
 | Board file | `battery-board.kicad_pcb` |
-| Board checksum (SHA-256) | `1c5755d396be811aa4c4e9f60f75496cde7f1338732e93c05d10325dc8049b98` |
-| Board commit | `19f83550df6ad57292b6fa42f70ee22988f8d5a3`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3bf38289456a2873ec013877adc3b4951514f254689e305b82521f89a6f4ae24` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `battery-board.physics.toml` (SHA-256 `64e9bd8bdf25c41a…`) |
+| Sidecar file | `battery-board.physics.toml` (SHA-256 `a90c44ea29c391f0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics all battery-board.kicad_pcb` |
-| Run at | 2026-12-22 12:41:47 UTC |
+| Run at | 2026-12-23 09:39:29 UTC |

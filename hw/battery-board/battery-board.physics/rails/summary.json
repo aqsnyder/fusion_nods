@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:41:47Z",
+ "generated": "2026-12-23T09:39:29Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "1c5755d396be811aa4c4e9f60f75496cde7f1338732e93c05d10325dc8049b98",
+  "sha256": "3bf38289456a2873ec013877adc3b4951514f254689e305b82521f89a6f4ae24",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "19f83550df6ad57292b6fa42f70ee22988f8d5a3",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "battery-board.physics.toml",
-  "sha256": "64e9bd8bdf25c41aa514902beb1765707c3914d9a4ccad59061fbd3476606856"
+  "sha256": "a90c44ea29c391f00f00f086168397fbcf7dfa445d07ad0027ef273f393dcdc8"
  },
  "command": "kicad-physics all battery-board.kicad_pcb",
  "check": "rails",
@@ -319,15 +319,15 @@
     "U1:15",
     "U1:16"
    ],
-   "drop_mV": 23.732,
-   "loss_mW": 53.16,
-   "nodes": 2386,
-   "R_mOhm": 10.5947,
+   "drop_mV": 23.048,
+   "loss_mW": 51.63,
+   "nodes": 2387,
+   "R_mOhm": 10.2891,
    "loads": [
     {
      "pads": "U3:3,4",
      "A": 2.24,
-     "drop_mV": 23.732
+     "drop_mV": 23.048
     }
    ],
    "peak_A_mm2": 136.6,
@@ -388,18 +388,18 @@
     "to": [
      {
       "pad": "U3:3",
-      "A": 0.3645
+      "A": 0.3841
      },
      {
       "pad": "U3:4",
-      "A": 1.8755
+      "A": 1.8559
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 23.435,
-    "moved_pct": -1.3
+    "drop_mV": 22.765,
+    "moved_pct": -1.2
    },
    "notes": [],
    "over": [],
@@ -417,33 +417,33 @@
    "sources": [
     "U3:5"
    ],
-   "drop_mV": 2.851,
-   "loss_mW": 6.39,
-   "nodes": 1092,
-   "R_mOhm": 1.2729,
+   "drop_mV": 6.227,
+   "loss_mW": 13.95,
+   "nodes": 2334,
+   "R_mOhm": 2.7798,
    "loads": [
     {
      "pads": "J2:1,2",
      "A": 2.24,
-     "drop_mV": 2.851
+     "drop_mV": 6.227
     }
    ],
-   "peak_A_mm2": 189.0,
+   "peak_A_mm2": 168.4,
    "peak_at": {
     "layer": "F.Cu",
     "x": 152.75,
-    "y": 96.25
+    "y": 95.75
    },
    "via_max_A": 0.0,
    "via_at": {
-    "x": 155.833,
-    "y": 95.115
+    "x": 155.307,
+    "y": 98.05
    },
    "vias_carrying": 0,
    "vias": [
     {
-     "x": 155.833,
-     "y": 95.115,
+     "x": 155.307,
+     "y": 98.05,
      "hole_mm": 0.3,
      "A": 0.0
     }
@@ -458,18 +458,18 @@
     "to": [
      {
       "pad": "J2:1",
-      "A": 1.0271
+      "A": 0.8481
      },
      {
       "pad": "J2:2",
-      "A": 1.2129
+      "A": 1.3919
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.25,
-    "drop_mV": 2.981,
-    "moved_pct": 4.5
+    "drop_mV": 6.369,
+    "moved_pct": 2.3
    },
    "notes": [],
    "over": [],
@@ -493,7 +493,7 @@
    ],
    "drop_mV": 13.82,
    "loss_mW": 34.55,
-   "nodes": 632,
+   "nodes": 642,
    "R_mOhm": 5.5281,
    "loads": [
     {
@@ -587,70 +587,70 @@
     "J2:3",
     "J2:4"
    ],
-   "drop_mV": 3.503,
-   "loss_mW": 7.85,
-   "nodes": 38052,
-   "R_mOhm": 1.5638,
+   "drop_mV": 4.198,
+   "loss_mW": 9.4,
+   "nodes": 37868,
+   "R_mOhm": 1.8742,
    "loads": [
     {
      "pads": "R24:1",
      "A": 2.24,
-     "drop_mV": 3.503
+     "drop_mV": 4.198
     }
    ],
-   "peak_A_mm2": 50.6,
+   "peak_A_mm2": 53.5,
    "peak_at": {
     "layer": "F.Cu",
-    "x": 157.25,
-    "y": 99.75
+    "x": 156.75,
+    "y": 103.25
    },
-   "via_max_A": 0.645,
+   "via_max_A": 0.567,
    "via_at": {
-    "x": 156.236,
-    "y": 100.162
+    "x": 157.4,
+    "y": 101.9
    },
-   "vias_carrying": 35,
+   "vias_carrying": 39,
    "vias": [
     {
-     "x": 156.236,
-     "y": 100.162,
-     "hole_mm": 0.3,
-     "A": 0.645
+     "x": 157.4,
+     "y": 101.9,
+     "hole_mm": 0.2,
+     "A": 0.567
     },
     {
-     "x": 157.083,
-     "y": 100.365,
-     "hole_mm": 0.3,
-     "A": 0.574
+     "x": 157.4,
+     "y": 103.1,
+     "hole_mm": 0.2,
+     "A": 0.533
     },
     {
-     "x": 121.5,
+     "x": 121.85,
      "y": 105.3,
      "hole_mm": 0.2,
-     "A": 0.543
+     "A": 0.492
     },
     {
-     "x": 121.5,
-     "y": 106.5,
-     "hole_mm": 0.2,
-     "A": 0.505
-    },
-    {
-     "x": 121.5,
+     "x": 121.85,
      "y": 105.9,
      "hole_mm": 0.2,
-     "A": 0.5
+     "A": 0.469
+    },
+    {
+     "x": 121.85,
+     "y": 106.5,
+     "hole_mm": 0.2,
+     "A": 0.443
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "J2:3",
-      "A": 1.1824
+      "A": 1.1318
      },
      {
       "pad": "J2:4",
-      "A": 1.0576
+      "A": 1.1082
      }
     ],
     "to": [
@@ -662,8 +662,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 3.466,
-    "moved_pct": -1.1
+    "drop_mV": 4.398,
+    "moved_pct": 4.7
    },
    "notes": [],
    "over": [],
@@ -683,8 +683,8 @@
     {
      "net": "GND",
      "tap": "R22:1",
-     "error_mV": 0.0055,
-     "path_mOhm": 1.5638,
+     "error_mV": 0.0,
+     "path_mOhm": 1.8742,
      "rail": {
       "name": "J2:3,4 to R24:1",
       "net": "GND",
@@ -696,70 +696,70 @@
        "J2:3",
        "J2:4"
       ],
-      "drop_mV": 3.503,
-      "loss_mW": 7.85,
-      "nodes": 38052,
-      "R_mOhm": 1.5638,
+      "drop_mV": 4.198,
+      "loss_mW": 9.4,
+      "nodes": 37868,
+      "R_mOhm": 1.8742,
       "loads": [
        {
         "pads": "R24:1",
         "A": 2.24,
-        "drop_mV": 3.503
+        "drop_mV": 4.198
        }
       ],
-      "peak_A_mm2": 50.6,
+      "peak_A_mm2": 53.5,
       "peak_at": {
        "layer": "F.Cu",
-       "x": 157.25,
-       "y": 99.75
+       "x": 156.75,
+       "y": 103.25
       },
-      "via_max_A": 0.645,
+      "via_max_A": 0.567,
       "via_at": {
-       "x": 156.236,
-       "y": 100.162
+       "x": 157.4,
+       "y": 101.9
       },
-      "vias_carrying": 35,
+      "vias_carrying": 39,
       "vias": [
        {
-        "x": 156.236,
-        "y": 100.162,
-        "hole_mm": 0.3,
-        "A": 0.645
+        "x": 157.4,
+        "y": 101.9,
+        "hole_mm": 0.2,
+        "A": 0.567
        },
        {
-        "x": 157.083,
-        "y": 100.365,
-        "hole_mm": 0.3,
-        "A": 0.574
+        "x": 157.4,
+        "y": 103.1,
+        "hole_mm": 0.2,
+        "A": 0.533
        },
        {
-        "x": 121.5,
+        "x": 121.85,
         "y": 105.3,
         "hole_mm": 0.2,
-        "A": 0.543
+        "A": 0.492
        },
        {
-        "x": 121.5,
-        "y": 106.5,
-        "hole_mm": 0.2,
-        "A": 0.505
-       },
-       {
-        "x": 121.5,
+        "x": 121.85,
         "y": 105.9,
         "hole_mm": 0.2,
-        "A": 0.5
+        "A": 0.469
+       },
+       {
+        "x": 121.85,
+        "y": 106.5,
+        "hole_mm": 0.2,
+        "A": 0.443
        }
       ],
       "shares": {
        "from": [
         {
          "pad": "J2:3",
-         "A": 1.1824
+         "A": 1.1318
         },
         {
          "pad": "J2:4",
-         "A": 1.0576
+         "A": 1.1082
         }
        ],
        "to": [
@@ -771,8 +771,8 @@
       },
       "mesh_check": {
        "mesh_mm": 0.5,
-       "drop_mV": 3.466,
-       "moved_pct": -1.1
+       "drop_mV": 4.398,
+       "moved_pct": 4.7
       },
       "notes": [],
       "over": [],
@@ -785,7 +785,7 @@
      "net": "CELL_NEG",
      "tap": "R23:1",
      "error_mV": 0.0,
-     "path_mOhm": 0.4217,
+     "path_mOhm": 0.2205,
      "rail": {
       "name": "R24:2 to W3:1",
       "net": "CELL_NEG",
@@ -796,41 +796,41 @@
       "sources": [
        "R24:2"
       ],
-      "drop_mV": 0.945,
-      "loss_mW": 2.12,
-      "nodes": 2185,
-      "R_mOhm": 0.4217,
+      "drop_mV": 0.494,
+      "loss_mW": 1.11,
+      "nodes": 2161,
+      "R_mOhm": 0.2205,
       "loads": [
        {
         "pads": "W3:1",
         "A": 2.24,
-        "drop_mV": 0.945
+        "drop_mV": 0.494
        }
       ],
-      "peak_A_mm2": 44.1,
+      "peak_A_mm2": 33.7,
       "peak_at": {
        "layer": "B.Cu",
-       "x": 117.25,
+       "x": 116.25,
        "y": 105.25
       },
-      "via_max_A": 0.372,
+      "via_max_A": 0.292,
       "via_at": {
-       "x": 116.3,
-       "y": 105.1
+       "x": 115.8,
+       "y": 105.0
       },
       "vias_carrying": 2,
       "vias": [
        {
-        "x": 116.3,
-        "y": 105.1,
+        "x": 115.8,
+        "y": 105.0,
         "hole_mm": 0.2,
-        "A": 0.372
+        "A": 0.292
        },
        {
-        "x": 116.3,
-        "y": 104.5,
+        "x": 115.8,
+        "y": 104.4,
         "hole_mm": 0.2,
-        "A": 0.257
+        "A": 0.226
        },
        {
         "x": 114.0,
@@ -867,8 +867,8 @@
       },
       "mesh_check": {
        "mesh_mm": 0.5,
-       "drop_mV": 0.958,
-       "moved_pct": 1.4
+       "drop_mV": 0.477,
+       "moved_pct": -3.4
       },
       "notes": [],
       "over": [],
@@ -878,10 +878,11 @@
      "plot": "sense1b_Pack_current__R24.png"
     }
    ],
-   "error_mV": 0.0055,
-   "error_pct": 0.08,
-   "reads_as_mOhm": 3.0024,
+   "error_mV": 0.0,
+   "error_pct": 0.0,
+   "reads_as_mOhm": 3.0,
    "notes": [
+    "the tap at R22:1 leaves from the pad of R24 itself, so no copper is counted on that side. Where on the pad it leaves is not modelled",
     "the tap at R23:1 leaves from the pad of R24 itself, so no copper is counted on that side. Where on the pad it leaves is not modelled"
    ],
    "over": [],
@@ -889,8 +890,8 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-22T12:24:16Z",
-  "board_changed": true,
+  "record": "2026-12-23T09:31:33Z",
+  "board_changed": false,
   "rails": [
    {
     "name": "CELL +: wire to fuse",
@@ -919,13 +920,13 @@
    {
     "name": "SYS: charger to output eFuse",
     "change": "same",
-    "was_drop_mV": 23.732,
+    "was_drop_mV": 23.048,
     "was_status": "ok"
    },
    {
     "name": "VOUT: eFuse to cable",
     "change": "same",
-    "was_drop_mV": 2.851,
+    "was_drop_mV": 6.227,
     "was_status": "ok"
    },
    {
@@ -937,7 +938,7 @@
    {
     "name": "Cable return to sense resistor",
     "change": "same",
-    "was_drop_mV": 3.503,
+    "was_drop_mV": 4.198,
     "was_status": "ok"
    }
   ],

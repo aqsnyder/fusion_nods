@@ -4345,7 +4345,7 @@
 		)
 		(uuid "82899f23-239f-5405-8999-f6143d9dd6ce")
 	)
-	(text "U1 is set by resistors alone: 8.4 V, 1.0 A, 2.5 A from USB. No software can raise its limits"
+	(text "U1 is set by resistors alone: 8.4 V, 1.5 A, 2.5 A from USB. No software can raise its limits"
 		(exclude_from_sim no)
 		(at 129 43.1 0)
 		(effects
@@ -4355,7 +4355,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d7b0e443-1e71-535c-b244-09bdc36c20fe")
+		(uuid "3d2c538e-cf01-520b-b36b-d8281ffa4369")
 	)
 	(text "OUTPUT TO THE HEAD UNIT"
 		(exclude_from_sim no)
@@ -4407,7 +4407,7 @@
 		)
 		(uuid "b93ce5cd-992e-5437-aad6-3249c61b4035")
 	)
-	(text_box "CHARGE SETTINGS\nR3: 3810 ohm per ampere, so 3.83 k is 1.0 A (5.76 k: 1.5 A, if the case turns out to cool U1). JP1 open: 8.40 V. JP1\nbridged: 8.20 V, about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less when D+ and D-\nshow a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.2 A below 10 C, 8.0 V above 45 C."
+	(text_box "CHARGE SETTINGS\nR3: 3810 ohm per ampere, so 5.76 k is 1.5 A: four cells in about 8 h, with U1 cooled by the soft pad under the board. JP1\nopen: 8.40 V. JP1 bridged: 8.20 V, about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less\nwhen D+ and D- show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.2 A below 10 C, 8.0 V above 45 C."
 		(exclude_from_sim no)
 		(at 20.32 162.56 0)
 		(size 127 10.83)
@@ -4428,7 +4428,7 @@
 		)
 		(uuid "442a9aec-138a-53f1-9f26-a7ee1a481220")
 	)
-	(text_box "OUTPUT SETTINGS\nR10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.8 V, off below 5.3 V (2.65 V per cell). C12: 4.2 V/ms, so\n100 uF in the head unit draws 0.4 A at switch-on. J2 carries 1 A per contact, two contacts each way."
+	(text_box "OUTPUT SETTINGS\nR10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.8 V, off below 5.3 V (2.65 V per cell). C12: 4.2 V/ms, so\n100 uF in the head unit draws 0.4 A at switch-on. J2: two contacts each way."
 		(exclude_from_sim no)
 		(at 154.94 162.56 0)
 		(size 116.84 8.77)
@@ -7913,7 +7913,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 149.86 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -7924,7 +7924,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 149.86 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8130,7 +8130,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3k83"
+		(property "Value" "5k76"
 			(at 144.526 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8174,7 +8174,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF3831X"
+		(property "MPN" "ERJ-2RKF5761X"
 			(at 142.24 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8777,7 +8777,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "GRM21BZ71E106KE15L"
 			(at 248.92 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8959,7 +8959,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "GRM21BZ71E106KE15L"
 			(at 264.16 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9323,7 +9323,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E473KA88D"
+		(property "MPN" "C0402C473K3RACTU"
 			(at 214.63 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -9334,7 +9334,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 214.63 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -9608,7 +9608,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226KE15L"
+		(property "MPN" "GRM31CC81E226KE11L"
 			(at 242.57 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9790,7 +9790,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226KE15L"
+		(property "MPN" "GRM31CC81E226KE11L"
 			(at 257.81 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9972,7 +9972,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226KE15L"
+		(property "MPN" "GRM31CC81E226KE11L"
 			(at 273.05 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -10154,7 +10154,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226KE15L"
+		(property "MPN" "GRM31CC81E226KE11L"
 			(at 254 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -10336,7 +10336,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A475KE15D"
+		(property "MPN" "GRM188Z71A475KE15D"
 			(at 264.16 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -11316,7 +11316,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 312.42 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -11327,7 +11327,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 312.42 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -12226,7 +12226,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 373.38 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -12237,7 +12237,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 373.38 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -12557,7 +12557,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "fn_connectors:Molex_Pico-EZmate_78171-0006"
 			(at 388.62 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12568,7 +12568,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/781715006"
 			(at 388.62 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12579,7 +12579,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connectable mounting pin connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "6 way 1.2 mm receptacle, 1.65 mm mated height, -40 to 105 C. Takes the plug of the battery socket's wires"
 			(at 388.62 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12590,7 +12590,7 @@
 				)
 			)
 		)
-		(property "MPN" "SM06B-GHS-TB"
+		(property "MPN" "78171-5006"
 			(at 388.62 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12601,7 +12601,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "JST"
+		(property "Manufacturer" "Molex"
 			(at 388.62 116.84 0)
 			(hide yes)
 			(show_name no)

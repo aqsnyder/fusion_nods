@@ -3,8 +3,11 @@
 
 usage (from the repository root, inside the KiCad 10 container or any machine with pcbnew; see gen/README.md):
     python3 hw/battery-board/gen/layout.py build  WORK     # footprints, outline, planes, power copper; WORK/board.dsn
-    java -jar freerouting-1.9.0.jar -de WORK/board.dsn -do WORK/board.ses -mp 40 -da
+    java -jar freerouting-1.9.0.jar -de WORK/board.dsn -do WORK/board.ses -mp 25 -da
     python3 hw/battery-board/gen/layout.py finish WORK     # read WORK/board.ses, add plane vias, fill, save
+
+Without the router: `build` and `finish` alone make the committed board again, from the router's last answer, which
+`finish` keeps as gen/routes.ses.
 
 The board functions are board C's (hw/thermal-adapter/gen/layout.py, loaded by shared.py). This file holds what
 is particular to this board: outline, placement, planes, the charger's switching copper, the high-current path
@@ -17,6 +20,7 @@ side, which faces away from the helmet. The interface file's y points up, so its
 import math
 import os
 import re
+import shutil
 import sys
 
 import pcbnew
@@ -27,6 +31,7 @@ L = shared.layout()
 F, B, IN1, IN2 = L.F, L.B, L.IN1, L.IN2
 XL, XR, YT, YB = L.XL, L.XR, L.YT, L.YB = -28.0, 28.0, -7.6, 7.6
 L.RADIUS = 1.5
+ROUTES = os.path.join(L.HERE, 'routes.ses')
 HOLES = ((-25.0, 0.0), (25.0, 0.0))
 HEAD, POST = 1.9, 2.4                              # radius of the M2 screw head (top) and of the tray's post (bottom)
 
@@ -51,7 +56,7 @@ PLACE = L.PLACE = {
     # output
     'U3': (TX, TY, 0, 'F'), 'C11': (8.4, -4.05, 0, 'F'), 'R8': (8.9, -5.45, 0, 'F'), 'R9': (8.9, -6.65, 0, 'F'),
     'C12': (10.95, -6.8, 0, 'F'), 'R10': (13.3, -6.8, 0, 'F'), 'C13': (15.95, -5.9, 0, 'F'), 'D2': (16.2, -3.75, 0, 'F'),
-    'J2': (16.4, 0.9, 0, 'F'), 'U5': (20.5, -3.7, 0, 'F'),
+    'J2': (18.0, 2.5, 90, 'F'), 'U5': (20.5, -3.7, 0, 'F'),
     'R11': (19.4, -5.55, 0, 'F'), 'R12': (21.6, -5.55, 180, 'F'), 'R13': (19.4, -6.8, 0, 'F'), 'R14': (21.6, -6.8, 180, 'F'),
     # bottom: cells, fuse, FETs
     'W1': (-26.0, -5.6, 0, 'B'), 'W3': (-26.0, 5.6, 0, 'B'), 'W2': (-3.5, -5.9, 0, 'B'),
@@ -60,14 +65,14 @@ PLACE = L.PLACE = {
     'R16': (-7.6, -2.9, 0, 'B'), 'R18': (-7.9, -0.65, 0, 'B'), 'C16': (-5.2, -2.9, 0, 'B'), 'C17': (-5.2, -1.8, 0, 'B'),
     'R19': (-7.6, -1.86, 0, 'B'),
     # bottom: gauge
-    'U2': (GX, GY, 0, 'B'), 'R24': (-20.6, 5.9, 0, 'B'),
+    'U2': (GX, GY, 0, 'B'), 'R24': (-21.1, 5.9, 0, 'B'),
     'R23': (-22.1, 3.65, 90, 'B'), 'R22': (-20.0, 3.65, 90, 'B'), 'C19': (-20.0, 1.79, 90, 'B'),
     'C21': (-21.4, 0.6, 0, 'B'), 'C18': (-21.05, 2.86, 90, 'B'),
     'C23': (-11.1, 4.4, 0, 'B'), 'C20': (-11.2, 5.75, 0, 'B'),
     'C22': (-11.2, 2.7, 0, 'B'),
     # at the wire pads, so that only short copper is on the cells without a resistor or the fuse in the way
     'R20': (-23.6, -3.6, 90, 'F'), 'R21': (-3.3, -3.7, 0, 'B'),
-    'TH1': (-16.4, 6.6, 0, 'B'), 'TH2': (0.8, -6.5, 0, 'B'),
+    'TH1': (-15.8, 6.6, 0, 'B'), 'TH2': (0.8, -6.5, 0, 'B'),
     'H1': HOLES[0] + (0, 'F'), 'H2': HOLES[1] + (0, 'F'),
     'FID1': (-21.9, -6.1, 0, 'F'), 'FID2': (-22.3, 6.1, 0, 'F'), 'FID3': (25.6, -6.0, 0, 'F'),
 }
@@ -86,7 +91,7 @@ FACE = L.FACE = {
 L.SHOW_REF = ('U', 'J', 'F', 'JP')
 # where the reference of a part is printed: (x, y) or (x, y, angle)
 REFS = L.REFS = {
-    'J1': (5.9, 4.4), 'J2': (16.4, 1.2), 'JP1': (-4.2, -2.9, 90), 'U1': (-7.4, -0.5), 'U2': (-15.9, 1.35),
+    'J1': (5.9, 4.4), 'J2': (18.6, 2.5, 90), 'JP1': (-4.2, -2.9, 90), 'U1': (-7.4, -0.5), 'U2': (-15.9, 1.35),
     'U3': (11.5, -2.9), 'U4': (1.7, -2.3), 'U5': (22.6, -3.7, 90), 'F1': (-20.4, -3.0),
 }
 # test pads on the bottom: schematic value -> (x, y, name printed below it)
@@ -126,14 +131,14 @@ POURS = [
     ('VBUS', F, [(2.05, 2.3), (2.75, 2.3), (2.75, 0.9), (5.4, 0.9), (5.4, 3.3), (7.0, 3.3), (7.0, -0.05), (2.05, -0.05)]),
     # output
     ('+SYS', F, [(8.8, -4.75), (11.0, -4.85), (11.0, -3.95), (10.3, -3.3), (8.8, -3.3)]),
-    ('+VOUT', F, [(12.1, -4.35), (13.4, -4.35), (14.6, -6.5), (15.75, -6.5), (15.2, -4.0), (15.2, -0.1), (12.9, -0.1), (12.9, -3.95),
-                  (12.1, -3.95)]),
+    ('+VOUT', F, [(12.1, -4.35), (13.4, -4.35), (14.6, -6.5), (15.75, -6.5), (15.2, -4.0), (15.2, 3.75), (16.6, 3.75), (16.6, 6.05), (13.4, 6.05),
+                  (12.9, 5.55), (12.9, -3.95), (12.1, -3.95)]),
     # cells to the pack rail
     ('+CELL', B, [(-27.2, -7.1), (-21.8, -7.1), (-21.8, -3.8), (-27.2, -3.8)]),
     ('/Cells and protection/+FUSED', B, [(-19.0, -7.1), (-15.5, -7.1), (-15.5, -6.7), (-15.45, -6.05), (-15.45, -4.1), (-19.0, -3.8)]),
     ('/Cells and protection/FET_DRAIN', B, R(-14.9, -6.65, -9.0, -4.15)),
     ('+PACK', B, [(-8.4, -6.7), (-5.5, -6.7), (-5.5, -4.0), (-7.2, -4.0), (-7.2, -4.75), (-8.4, -4.75)]),
-    ('CELL_NEG', B, [(-27.2, 4.1), (-23.1, 4.1), (-22.8, 5.02), (-21.5, 5.02), (-21.5, 6.95), (-27.2, 6.95)]),
+    ('CELL_NEG', B, [(-27.2, 4.1), (-23.1, 4.1), (-22.8, 5.0), (-21.95, 5.0), (-21.95, 6.8), (-27.2, 6.95)]),
 ]
 # vias: (net, x, y); a third pair of numbers would be diameter and drill
 VIAS = (
@@ -146,12 +151,12 @@ VIAS = (
     + [('+PACK', x, -4.35 + dy, 0.5, 0.2) for x in (-7.0,) for dy in (-0.45, -1.05, -1.65, -2.25)]
     + [('VBUS', x, y, 0.5, 0.2) for x in (-3.05, -2.4, 2.4, 3.05, 3.7) for y in (0.42,)]
     + [('GND', x, 5.65, 0.5, 0.2) for x in (-8.75, -8.1, -6.65)]
-    + [('GND', x, y, 0.5, 0.2) for x, y in ((-18.5, 5.3), (-18.5, 5.9), (-18.5, 6.5), (-18.5, 7.05), (-17.9, 5.3))]
+    + [('GND', x, y, 0.5, 0.2) for x, y in ((-18.15, 5.3), (-18.15, 5.9), (-18.15, 6.5), (-18.15, 7.05), (-17.55, 5.3))]
     + [('CELL_NEG', GX + dx, GY + dy, 0.5, 0.2) for dx in (-0.6, 0.6) for dy in (-0.08, 0.52)]
-    + [('CELL_NEG', -23.7, y, 0.5, 0.2) for y in (4.5, 5.1)]
+    + [('CELL_NEG', -24.2, y, 0.5, 0.2) for y in (4.4, 5.0)]
     + [('+SYS', x, -3.55, 0.5, 0.2) for x in (9.1, 9.7, 10.2)]
     + [('Net-(Q1-G)', -15.84, -7.05, 0.5, 0.2), ('Net-(Q1-G)', -20.2, -3.65, 0.5, 0.2), ('CELL_NEG', -9.55, 5.85, 0.5, 0.2),
-       ('GND', -5.25, -6.31, 0.5, 0.2), ('GND', -4.85, -0.63, 0.5, 0.2), ('GND', -1.3, -0.7, 0.5, 0.2),
+       ('GND', -5.25, -6.31, 0.5, 0.2), ('GND', -4.85, -0.63, 0.5, 0.2), ('GND', -1.3, -0.7, 0.5, 0.2), ('GND', 4.7, -0.63, 0.5, 0.2),
        ('/Charger and output/REGN', -1.75, -6.0, 0.5, 0.2), ('GND', -11.68, -6.3, 0.5, 0.2), ('GND', -19.55, -5.0, 0.5, 0.2), ('GND', -19.55, -4.3, 0.5, 0.2),
        ('Net-(U2-VC2)', -15.15, -7.04, 0.5, 0.2)]
     + [('GAUGE_SDA', -18.0, 2.2, 0.5, 0.2), ('GAUGE_SCL', -18.5, 2.66, 0.5, 0.2), ('/Cells and protection/GAUGE_TS', -18.3, 3.32, 0.5, 0.2),
@@ -162,6 +167,7 @@ VIAS = (
     + [('GND', TX, TY + dy, 0.5, 0.2) for dy in (-0.45, 0.45)]
     + [('GND', x, 2.5 + dy, 0.5, 0.2) for x in (10.25,) for dy in (-0.4, 0.4)]
     + [('GND', x, -3.75 + dy, 0.5, 0.2) for x in (18.6,) for dy in (-0.4, 0.4)]
+    + [('GND', x, y, 0.5, 0.2) for x in (17.4, 18.1) for y in (1.9, 3.1)]
 )
 # tracks drawn here, so that the autorouter finds the power path joined: (net, width, layer, [pads or points])
 TRACKS = [
@@ -181,7 +187,8 @@ TRACKS = [
     ('VBUS', 0.4, F, ['J1.A9', (2.4, 0.42)]), ('VBUS', 0.6, F, [(2.4, 0.42), (3.65, 0.42), (5.9, 0.42), 'D1.1']),
     ('+SYS', 0.25, F, ['U3.3', 'U3.4']), ('+SYS', 0.25, F, ['U3.4', 'C11.1']),
     ('+VOUT', 0.25, F, ['U3.5', (13.9, -4.15), 'D2.1']), ('+VOUT', 0.8, F, ['D2.1', 'C13.1']),
-    ('+VOUT', 0.6, F, ['D2.1', (14.5, -1.6), 'J2.2']), ('+VOUT', 0.6, F, [(14.5, -2.4), 'J2.1']),
+    ('+VOUT', 0.6, F, ['D2.1', (14.4, -3.0), (14.4, 3.8), (14.9, 4.3), 'J2.2']), ('+VOUT', 0.6, F, [(14.4, 3.8), (14.4, 5.0), (14.9, 5.5), 'J2.1']),
+    ('GND', 0.5, F, ['J2.3', (17.4, 3.1)]), ('GND', 0.5, F, ['J2.4', (17.4, 1.9)]),
     # inside the VBUS area on In2, so that no via of another net can cut the link between J1's two VBUS pads
     ('VBUS', 0.6, IN2, [(-3.05, 0.42), (3.7, 0.42)]),
     ('GND', 0.5, F, ['D1.2', (10.25, 2.1)]), ('GND', 0.5, F, ['D1.2', (10.25, 2.9)]),
@@ -191,11 +198,11 @@ TRACKS = [
     ('/Cells and protection/FET_DRAIN', 0.5, B, [(-14.0, -5.57), (-10.4, -5.57)]),
     ('+PACK', 0.35, B, ['Q2.1', 'Q2.2', 'Q2.3']), ('+PACK', 0.5, B, ['Q2.2', (-7.0, -5.75), (-7.0, -4.8)]),
     ('CELL_NEG', 1.2, B, ['W3.1', 'R24.2']),
-    ('GND', 0.5, B, ['R24.1', (-18.5, 5.3)]), ('GND', 0.5, B, ['R24.1', (-18.5, 6.5)]),
+    ('GND', 0.5, B, ['R24.1', (-18.15, 5.3)]), ('GND', 0.5, B, ['R24.1', (-18.15, 6.5)]),
     ('CELL_NEG', 0.2, B, ['U2.1', (-16.5, 4.6), (-16.1, 4.1)]),
     # four-wire connection of R24: both filters start at the inner edges of its pads
     ('CELL_NEG', 0.2, B, ['R23.1', (-22.1, 5.4)]),
-    ('GND', 0.2, B, ['R22.1', (-20.0, 5.0), (-19.6, 5.4)]),
+    ('GND', 0.2, B, ['R22.1', (-20.0, 5.4)]),
     # the two filtered lines to U2, one inside the other
     ('Net-(U2-SRN)', 0.15, B, ['U2.2', (-19.0, 4.2), (-19.33, 3.87), (-19.33, 3.3), (-19.5, 3.14), 'R22.2', 'C19.1', 'C18.1']),
     ('Net-(U2-SRP)', 0.15, B, ['U2.3', (-18.85, 3.8), (-19.02, 3.63), (-19.02, 1.75), (-19.35, 1.42), 'C19.2', (-21.6, 1.42),
@@ -207,7 +214,7 @@ TRACKS = [
     ('GAUGE_SCL', 0.15, B, ['U2.5', (-17.9, 3.0), (-18.06, 2.84), (-18.32, 2.84), (-18.5, 2.66)]),
     ('GAUGE_SCL', 0.15, IN2, [(-18.5, 2.66), (-18.45, 2.68), (-6.17, 2.68), (-5.85, 3.0), (-5.85, 3.9), (-5.35, 4.4), (-5.15, 4.4)]),
     ('/Cells and protection/GAUGE_TS', 0.15, B, ['U2.4', (-18.22, 3.4), (-18.3, 3.32)]),
-    ('/Cells and protection/GAUGE_TS', 0.15, F, [(-18.3, 3.32), (-17.2, 4.42), (-17.2, 6.0), 'TH1.1']),
+    ('/Cells and protection/GAUGE_TS', 0.15, F, [(-18.3, 3.32), (-16.8, 4.82), 'TH1.1']),
     # gate drives and pack sense: DSG and PACK pass under CHG through the SYS area, along its current
     ('/Cells and protection/GATE_DSG', 0.15, B, ['U2.7', (-13.6, 2.35), (-14.25, 1.67)]),
     ('/Cells and protection/GATE_DSG', 0.15, IN2, [(-14.25, 1.67), (-7.42, 1.67), (-6.0, 0.25), (-6.0, -0.55)]), ('/Cells and protection/GATE_DSG', 0.15, B, [(-6.0, -0.55), (-6.18, -0.07), (-7.0, -0.07), 'R18.2']),
@@ -234,7 +241,7 @@ TRACKS = [
     ('GND', 0.2, F, [(-11.68, -6.3), 'R3.2', 'R4.2']), ('GND', 0.4, F, ['C10.2', (-19.55, -5.0)]), ('GND', 0.4, F, ['C10.2', (-19.55, -4.3)]),
     ('GND', 0.25, F, ['R6.2', (-5.25, -6.31)]), ('GND', 0.25, F, ['U4.4', (-1.3, -0.7)]),
     ('/Charger and output/REGN', 0.15, F, ['R5.1', (-8.75, -7.1), (-8.59, -7.26), (-2.2, -7.26), (-1.75, -6.81), (-1.75, -6.0)]),
-    ('Net-(U2-VC2)', 0.15, B, [(-15.15, -7.04), (-14.5, -7.04)]), ('GND', 0.25, F, ['R1.2', (-4.85, -0.63)]),
+    ('Net-(U2-VC2)', 0.15, B, [(-15.15, -7.04), (-14.5, -7.04)]), ('GND', 0.25, F, ['R1.2', (-4.85, -0.63)]), ('GND', 0.25, F, ['R2.2', (4.7, -0.63)]),
     # bootstrap: U1's pin 12 through a slot in the FETs' drain copper to C4 on the bottom, and back to the switch node
     ('Net-(U1-BTST)', 0.25, F, ['U1.12', (-12.2, -4.85)]),
     ('Net-(U1-BTST)', 0.25, B, [(-12.2, -4.85), (-12.2, -3.8), (-12.97, -3.03), 'C4.1']),
@@ -319,18 +326,18 @@ def outer_pours(bd):
 
 def silkscreen(bd):
     S, U = pcbnew.F_SilkS, pcbnew.B_SilkS
-    bd.text('${BOARD_NAME}', 19.0, 5.4, size=0.9)
-    bd.text('REV ${REVISION}  ${RELEASE_DATE}', 19.3, 6.7)
+    bd.text('${BOARD_NAME}', 16.9, 1.9, U, size=0.9)
+    bd.text('REV ${REVISION}  ${RELEASE_DATE}', 16.9, 3.3, U)
     bd.text('CHG', 10.6, 6.6)
     for name, (x, y) in (('CELL+', (-26.0, -3.3)), ('CELL-', (-26.0, 3.3))):
         bd.text('B' + name[-1], -26.0, y, S)
         bd.text(name, -25.2, y, U)
     bd.text('MID', -2.6, -2.5, U)
-    bd.text('TH1', -13.2, 6.7, U)
+    bd.text('TH1', -12.6, 6.9, U)
     bd.text('TH2', 0.8, -5.0, U)
-    bd.text('TO HEAD UNIT', 16.9, 3.9, U)
-    bd.text('1, 2 +VOUT  3, 4 GND', 16.9, 5.2, U)
-    bd.text('5 SCL  6 SDA', 16.9, 6.5, U)
+    bd.text('TO HEAD UNIT', 16.9, 4.5, U)
+    bd.text('1, 2 +VOUT  3, 4 GND', 16.9, 5.65, U)
+    bd.text('5 SCL  6 SDA', 16.9, 6.8, U)
 
 
 def build(work):
@@ -381,7 +388,25 @@ def build(work):
     print('%d footprints placed; board saved; DSN %s' % (len(bd.fps), 'written' if ok else 'FAILED'))
 
 
+def finish(work):
+    new = os.path.join(work, 'board.ses')
+    if os.path.exists(new):
+        shutil.copyfile(new, ROUTES)
+    board = pcbnew.LoadBoard(L.PCB)
+    if not pcbnew.ImportSpecctraSES(board, ROUTES):
+        raise SystemExit('could not read %s' % ROUTES)
+    n = L.plane_vias(board, {'GND': None, **PLANES})
+    L.name_uuids(board)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(L.PCB, board)
+    stubs = L.drop_stubs(board)
+    board = pcbnew.LoadBoard(L.PCB)                  # fill again without them
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(L.PCB, board)
+    print('routes read, %d vias to the planes added, %d stubs removed' % (n, stubs))
+
+
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] not in ('build', 'finish'):
         raise SystemExit(__doc__)
-    {'build': build, 'finish': L.finish}[sys.argv[1]](sys.argv[2])
+    {'build': build, 'finish': finish}[sys.argv[1]](sys.argv[2])

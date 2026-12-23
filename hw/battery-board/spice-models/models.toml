@@ -18,7 +18,7 @@ dialect = "pspice"
 pins = [5, 4, 1]                           # D G S
 
 # The head unit, in place of J2. Pin 5 is not the gauge clock here: it reports the cable current, 1 V for 1 A.
-[models."SM06B-GHS-TB"]
+[models."78171-5006"]
 kind = "subckt"
 name = "HEADUNIT"
 pins = [1, 3, 5]                           # +VOUT GND current

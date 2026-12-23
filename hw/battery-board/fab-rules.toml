@@ -9,11 +9,10 @@ silkscreen = "White"
 min_track_space = "0.15 / 0.15 mm (6 / 6 mil)"
 
 [bom]
-no_substitution = ["BQ25886RGER", "BQ28Z610DRZR-R1", "TPS259571DSGR", "CSD17577Q3A", "103AT-2", "0451005.MRL"]
-approval_required = ["CSS1206FT3L00"]
+no_substitution = ["BQ25886RGER", "BQ28Z610DRZR-R1", "TPS259571DSGR", "CSD17577Q3A", "103AT-2", "0451005.MRL", "WSLP12063L000FEA", "78171-5006"]
 
 [bom.notes]
-"CSS1206FT3L00" = "27 weeks lead time on 2026-12-22 (Q-42)."
+"WSLP12063L000FEA" = "3 mOhm, 1 %, 1 W. Its pads are for this series, 2 to 5.9 mOhm."
 "103AT-2" = "On leads: fitted by us after assembly."
 
 [bom.dnp_why]
