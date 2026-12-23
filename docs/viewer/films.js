@@ -169,7 +169,7 @@ const APART = scenes('apart', 'Taking the goggle apart', 0.33, (stage) => {
   const open = (s, share) => { alone(s, all); apartAll(s, share); };
   const room = [0.04, 0.03, 0.96, 0.74], wide = (az, el) => (s) => { open(s, 1); return s.frame(all, az, el, room); };
   return [
-    { title: 'The goggle as it is worn', text: 'Two low-light cameras on the brow, the thermal core between them, one display pod for each eye.', seconds: 4, look: look(goggle, 20, 14), show: (s) => alone(s, all), turn: (u) => u * 4 },
+    { title: 'The goggle as it is worn', text: 'A low-light camera straight ahead of each eye, the thermal core between them, one display pod for each eye.', seconds: 4, look: look(goggle, 20, 14), show: (s) => alone(s, all), turn: (u) => u * 4 },
     { title: 'Every part along the way it goes in', text: `${parts} parts. Each moves out the way it is fitted, so the picture is the order of assembly read from outside to inside.`, seconds: 7, over: 3.6, look: wide(36, 22), show: (s, k, u) => open(s, ease((u - 0.5) / 4.6)) },
     { title: 'Housing, cameras, thermal core, boards, pods', text: 'The green parts are the real board layouts, with every component in its place.', seconds: 13, look: wide(36, 22), show: (s) => open(s, 1), turn: (u, long) => 360 * ease(u / long), whole: [all, room] },
     { title: 'And back together', text: 'Checked in the model: no part and no screwdriver is in the way of another.', seconds: 7, over: 5.4, look: look(goggle, 36, 18), show: (s, k, u) => open(s, 1 - ease((u - 0.3) / 4.4)) },
@@ -181,8 +181,8 @@ const CUT = scenes('cut', 'The goggle cut open', 0.2, (stage) => {
   const slice = (n, from, to, late = 0.6, over = 3.4) => (s, k, u) => { alone(s, all); s.cut(n, mix(from, to, ease((u - late) / over)), solid); };
   const X = P(1, 0, 0), F = P(0, 1, 0), eye = 31.6, mid = 0.4, bay = u1.centre.z;
   return [
-    { title: 'From the side into the left eye', text: 'Above: the low-light lens, the image sensor on board B, and its flex down to the main board. Below: screen, three lenses, eyecup.', seconds: 9, look: look(() => all, 74, 8), show: slice(X, 76, eye) },
-    { title: 'The middle: the thermal core', text: 'The FLIR Boson+ behind its germanium lens. A flex folds from its plug down to the main board. The FPGA lies right below it.', seconds: 9, look: look(() => all, 82, 6), show: slice(X, eye, mid) },
+    { title: 'From the side into the left eye', text: 'In front: the low-light lens, the image sensor on board B, and its flex down to the main board. Behind them: screen, three lenses, eyecup.', seconds: 9, look: look(() => all, 74, 8), show: slice(X, 76, eye) },
+    { title: 'The middle: the thermal core', text: 'The FLIR Boson+ behind its germanium window, and the FPGA right below it. The battery wires come down inside the arm that carries the goggle.', seconds: 9, look: look(() => all, 82, 6), show: slice(X, eye, mid) },
     { title: 'Whole again', text: '', seconds: 3, look: look(() => all, 30, 14), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2); s.cut(X, mix(mid, 76, e), e < 1 ? solid : []); } },
     { title: 'From the front into the electronics bay', text: 'FPGA, memory and three converters press on the housing through soft pads: the whole goggle is their heat sink.', seconds: 9, look: look(() => all, 14, 8), show: slice(F, 126, bay) },
     { title: 'And closed', text: 'An O-ring in every joint, a window before every camera and silicone round every cable: made for 20 m of water.', seconds: 5, look: look(() => all, 30, 16), show: (s, k, u) => { alone(s, all); const e = ease((u - 0.2) / 2.6); s.cut(F, mix(bay, 126, e), e < 1 ? solid : []); } },
@@ -213,8 +213,8 @@ const SIGNALS = scenes('signals', 'The electronics at work', 0.17, (stage) => {
       show: (s, k, u) => { glass(s, 0.05); light([u1], LIT, u); run('head/Pod cable, *', () => u1, u - 0.6); light(pick('pod/Board D*/J1'), LIT, u - 2.2); } },
     { title: 'One fused picture for each eye', text: 'The screens are an inch across. Three lenses spread them to 72 degrees.', seconds: 7, look: look(() => inside, 160, 6),
       show: (s, k, u) => { glass(s, 0.05); s.fade(pick('pod/Lens cell'), 1); s.fade(pick('pod/Lens 1*', 'pod/Lens 2*', 'pod/Lens 3*'), 0.35); run('head/Pod cable, *', () => u1, u + 7.4); const e = ease((u - 1.4) / 1.2); s.glow(lit, new Color('#0b0d10').lerp(new Color(PICTURE), e), 1); } },
-    { title: 'Power: seven converters, started in order', text: 'The battery plugs in at the side. First the FPGA core and the memory interface, then 1.8 V, then the memory, last the screens and cameras.', seconds: 11, look: above,
-      show: (s, k, u) => { glass(s); light(pick('head/Battery plug*', 'head/Battery socket, *'), COLD, u); run('head/Battery wires*', () => P(-200, 81, 20), u - 0.5, COLD); light(A('J1', 'U13'), COLD, u - 1.2);
+    { title: 'Power: seven converters, started in order', text: 'The battery plugs in under the helmet mount. First the FPGA core and the memory interface, then 1.8 V, then the memory, last the screens and cameras.', seconds: 11, look: above,
+      show: (s, k, u) => { glass(s); light(pick('head/Battery plug*', 'head/Battery socket, *'), COLD, u); run('head/Battery wires*', () => P(40, 100, 160), u - 0.5, COLD); light(A('J1', 'U13'), COLD, u - 1.2);
         [['U6'], ['U7', 'U8'], ['U9', 'U14'], ['U10'], ['U11', 'U12']].forEach((q, i) => light(A(...q), COLD, (u - 2.2 - i * 1.1) * 2)); } },
     { title: 'Heat: out through the housing', text: 'FPGA, memory and three converters touch the aluminium through soft pads. In the simulation the hottest part of the board stays at 85 °C.', seconds: 9, look: look(() => boards.filter(main), 24, 24),
       show: (s, k, u) => { const box = pick('head/Sensor housing'); s.fade(s.parts, 0); s.fade(pick('head/Board A, main'), 1); s.fade(pads, 1); s.fade(box, 0.1, true);
@@ -234,14 +234,16 @@ const WORN = scenes('worn', 'On the helmet', 0.66, (stage) => {
     { title: 'The goggle as it is worn', text: 'On an Ops-Core FAST SF helmet, size L, with a Wilcox G24 mount. The head is the medium test head of the NIOSH.', seconds: 8, look: look(() => all, -66, 10), show: (s) => alone(s, all), turn: (u, long) => 48 * ease(u / long) },
     { title: 'It slides onto the mount from the front', text: 'The shoe on the goggle\'s bridge goes into the mount\'s receiver and locks there. Two buttons let it go.', seconds: 9, look: (s) => { off(s, 1); return s.frame([...own, ...helmet(s, ['arm', 'mount'])], -34, 24, ROOM); },
       show: (s, k, u) => off(s, ease((u - 0.8) / 1.8) - ease((u - 4.2) / 2.2), 1 - clamp(u * 3)) },
-    { title: 'The battery cable plugs in at the side', text: 'It fits only one way round, and pulls off again as on an AN/PVS-31A. So the goggle comes off the helmet without its cable.', seconds: 9,
-      look: (s) => { alone(s, all); s.move(plug, P(-44, 0, 0)); return s.frame([...plug, ...s.pick('head/Sensor housing', 'head/Mount bridge')], -50, 14, ROOM); },
-      show: (s, k, u) => { alone(s, all); s.fade(plug, clamp((u - 0.6) * 3)); s.move(plug, P(-44 * (1 - ease((u - 1.2) / 1.8)), 0, 0)); s.fade(loose, ease((u - 3.2) / 1.2)); } },
+    { title: 'The battery cable plugs in under the mount', text: 'Nothing sticks out at the side. The plug fits only one way round and pulls straight off, so the goggle comes off the helmet without its cable.', seconds: 9,
+      look: (s) => { alone(s, all); return s.frame([...plug, ...s.pick('head/Sensor housing', 'head/Mount bridge')], -70, 10, ROOM); },
+      show: (s, k, u) => { alone(s, all); s.fade(plug, clamp((u - 0.6) * 3)); s.move(plug, P(0, -12 * (1 - ease((u - 1.2) / 1.8)), 0)); s.fade(loose, ease((u - 3.2) / 1.2)); } },
+    { title: 'A flap before each low-light camera', text: 'Through its small hole near things turn sharp, such as iron sights. It also keeps branches off the glass.', seconds: 8, look: (s) => { alone(s, all); return s.frame(own, -30, 16, ROOM); },
+      show: (s, k, u) => { alone(s, all); flaps(s, ease((u - 1.2) / 1.4) - ease((u - 5) / 1.4)); } },
     { title: 'One hand flips it up', text: 'The mount\'s hinge turns 130 degrees. The battery cable bends along, never tighter than 20 mm.', seconds: 10, look: (s) => { alone(s, all); return s.frame([...all, ...swept(s)], -72, 8, ROOM); },
       show: (s, k, u) => { alone(s, all); flip(s, s.worn.flip * (ease((u - 1.4) / 2.6) - ease((u - 5.8) / 2.6))); } },
-    { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light cameras look out 34 mm above it. The helmet\'s brim stays 10 mm clear of the goggle.', seconds: 11, over: 2.4,
+    { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light camera looks out straight ahead of it, 84 mm further on. The helmet\'s brim stays 13 mm clear of the goggle.', seconds: 11, over: 2.4,
       look: (s) => { alone(s, all); return s.frame([...own, ...helmet(s, ['arm']), ...s.pick('wearer/Eye:left')], 82, 4, [0.12, 0.08, 0.88, 0.7]); }, show: (s, k, u) => { alone(s, all); s.cut(X, mix(140, eye, ease((u - 1.6) / 3.6)), solid); } },
-    { title: 'Power from the back of the head', text: 'The battery pack weighs 249 g, the goggle 494 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
+    { title: 'Power from the back of the head', text: 'The battery pack weighs 419 g, the goggle 443 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
       show: (s, k, u) => { alone(s, all); const e = ease(u / 1.6); s.cut(X, mix(eye, 140, e), e < 1 ? solid : []); s.fade(head, 1); power(s, (u - 1.8) * 1.1, { colour: '#4dabf7', strength: clamp(u - 1.8) }); } },
     { title: 'So far this is a design', text: 'Next, a printed housing goes on a real helmet. Metal is cut only when that fits.', seconds: 7, over: 3, look: look(() => all, -28, 10), show: (s) => alone(s, all), turn: (u, long) => 10 * ease(u / long) },
   ];
