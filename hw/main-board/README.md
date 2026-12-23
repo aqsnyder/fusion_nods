@@ -71,7 +71,7 @@ FPGA has finished configuring, so that nothing drives the core's 1.8 V pins whil
 
 `POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Switch `VPOD_L` and `VPOD_R` on one after the other,
 because each screen board fills its store with *1.5 A for 2 ms*; raise `POD_x_EN` 0.5 s later, and keep `VPOD` on for 0.5 s after it goes
-low. A plug pulled in between is board D's to survive ([its page](../display-board/README.md#a-pulled-plug)).
+low. A plug pulled in between is board D's to survive ([its page](../display-board/README.md#circuit)).
 
 Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on.
 

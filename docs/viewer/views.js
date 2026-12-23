@@ -282,10 +282,10 @@ export const STILLS = [
   },
   {
     id: 'pack', title: 'Battery pack, on the back of the helmet', size: [2600, 1400],
-    set(s) { const p = only(s, units(s, 'pack')); apart(s, 'pack'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 215, 24, [0.16, 0.05, 0.84, 0.94]); },
+    set(s) { const p = only(s, units(s, 'pack')); apart(s, 'pack'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 238, -18, [0.16, 0.05, 0.84, 0.94]); },
     labels: [
       ['pack/Screw M2 x 8*', 'Screw M2 x 8'], ['pack/Battery lid', 'Lid', 'aluminium'], ['pack/O-ring 107*', 'O-ring 107 x 1'], ['pack/Vent cover', 'Vent cover'], ['pack/Umbrella valve*', 'Umbrella valve', 'pressure out, no water in'], ['pack/Cell *', 'Cell 21700', 'Molicel P50B'], ['pack/Nickel strip*', 'Nickel strip', 'welded on'], ['pack/Insulating board*', 'Insulating board', 'fish paper'], ['pack/Battery wire, *', 'Battery wires', 'to board E'], ['pack/Board E*', 'Board E', 'charger, protection, gauge'],
-      ['pack/Battery plug*', 'Battery plug', 'on the cable to the goggle'], ['pack/Ring nut*', 'Ring nut'], ['pack/Battery socket*', 'Battery socket', 'as on the goggle'], ['pack/O-ring 12*', 'O-ring 12 x 1'], ['pack/Socket chamber cap', 'Chamber cap'], ['pack/Screw M2 x 5*', 'Screw M2 x 5'], ['pack/Battery tray', 'Tray', 'aluminium'], ['pack/Charging cap*', 'Charging cap', 'USB-C under it'], ['pack/O-ring 14*', 'O-ring 14 x 1'],
+      ['pack/Battery plug*', 'Battery plug', 'on the cable to the goggle'], ['pack/Ring nut*', 'Ring nut'], ['pack/Battery socket*', 'Battery socket', 'as on the goggle'], ['pack/O-ring 12*', 'O-ring 12 x 1'], ['pack/Socket chamber cap', 'Chamber cap'], ['pack/Screw M2 x 5*', 'Screw M2 x 5'], ['pack/Thermal pad*', 'Thermal pad', 'for the charger'], ['pack/Battery tray', 'Tray', 'aluminium'], ['pack/Charging cap*', 'Charging cap', 'USB-C under it'], ['pack/O-ring 14*', 'O-ring 14 x 1'],
     ],
   },
 ];
