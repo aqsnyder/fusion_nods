@@ -53,7 +53,7 @@ void picture_cameras(unsigned c) { light_cameras(cameras = c); }
 const struct fpga_status *picture_status(void) { return &status; }
 uint32_t picture_count(void) { return coming; }
 bool picture_fresh(void) { return numbered && port_now() - irq < 300; }
-bool picture_lives(void) { return !broken && port_now() - irq < 100000; }
+bool picture_lives(void) { return !broken && (int32_t)(port_now() - irq) < 100000; }
 
 static uint32_t at_row(float r) {               /* when the cameras are that many rows after the sync */
     return sync + (int32_t)lrintf(r * ROW * us * 60e-6f);

@@ -138,6 +138,7 @@ struct FpgaModel : Chip {
     if (a == 0) {
       if (now & 1 && !(was & 1)) { run_at = w.t; frame = -1; }
       if (!(now & 1)) { run_at = NEVER; events.clear(); }
+      if (w.core.lines != (now >> 6 & 1)) w.note("core's lines\t%d", now >> 6 & 1);
       w.core.lines = now >> 6 & 1;
       if (w.core.lines && (!w.core.power || w.t - w.core.on_at < 5 * MS)) w.complaints.say(w.t, "thermal core: its lines driven before it has power");
       if ((was ^ now) & 0x180 && now & 0x30) w.complaints.say(w.t, "FPGA: day and night changed while cameras send");
@@ -190,8 +191,9 @@ struct FpgaModel : Chip {
   }
   void happens(const Event &e) {
     switch (e.what) {
-      case IRQ: w.irq_waits = true; w.irq_when = w.clock(); break;
+      case IRQ: w.irq_waits = true; w.irq_when = w.clock(); w.note("interrupt\t0"); break;
       case SCREEN:
+        w.note("%s screen begins\t0", w.screen[e.arg].name.c_str());
         if (e.arg == 0) frames++;
         if (screen_began[e.arg] >= 0) {
           shortest = std::min(shortest, (w.t - screen_began[e.arg]) * CLOCK);
@@ -227,6 +229,7 @@ struct FpgaModel : Chip {
         if (w.camera[e].halved() != (bool)(reg[0] >> 7 & 1)) w.complaints.say(w.t, "%s camera and FPGA differ about 2 x 2 pixels", w.camera[e].name.c_str());
       }
     safe = calm() && (sends ? sending(0) && sending(1) : safe);
+    w.note("picture\t%d %d", (int)sends, over);
     tiles(0);
   }
   void tiles(int k) {
@@ -257,19 +260,19 @@ struct FpgaModel : Chip {
     for (int e = 0; e < 2; e++) {
       if (!sending(e)) continue;
       light[e] = sum[e];
-      sum[e] = brightness(e);
+      bool night = reg[0] >> 7 & 1;
+      sum[e] = brightness(w, e, night, night && reg[0] >> 8 & 1 ? 1 << reg[0x1e] : 1, over, reg[0xc]);
     }
   }
-  uint32_t brightness(int e) {
+  static uint32_t brightness(World &w, int e, bool night, int lift, int over, uint32_t gain) {
     auto &shot = w.camera[e].shown;
-    bool night = reg[0] >> 7 & 1;
     int m = 1 << over;
     double electrons = w.light[e] / (night ? 1 : 4) * (m * 2250.0 - (2250 - shot.rows)) / (m * 2160.0);
     double steps = (night ? 0.55 : 0.11) * pow(10, shot.gain * 0.3 / 20), mean = 0;            // a little more than the calibration says
     for (int i = 0; i < 32; i++) {                      // the scene: a third as bright to three times
       double x = std::min(electrons * steps * exp(0.7 * 2.0 * ((i + 0.5) / 16 - 1) - 0.32), 3895.0);
-      if (night && reg[0] >> 8 & 1) x = std::min(x * (1 << reg[0x1e]), 4095.0);
-      mean += tone(x * reg[0xc] / 256) / 32;
+      if (lift > 1) x = std::min(x * lift, 4095.0);
+      mean += tone(x * gain / 256) / 32;
     }
     return (uint32_t)(mean * 3200 * 2160 * (1 + 2e-5 * w.noise()));
   }

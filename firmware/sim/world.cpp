@@ -167,6 +167,18 @@ World::World() {
   }
 }
 
+void World::note(const char *form, ...) {
+  if (!notes) return;
+  fprintf(notes, "%.4f\t", t / MS);
+  va_list a;
+  va_start(a, form);
+  vfprintf(notes, form, a);
+  va_end(a);
+  fputc('\n', notes);
+}
+void Camera::noted(const char *what, int v) { if (world) world->note("%s camera %s\t%d", name.c_str(), what, v); }
+void Screen::noted(const char *what, int v) { world->note("%s screen %s\t%d", name.c_str(), what, v); }
+
 void World::interrupts() {
   if (irq_waits) { irq_waits = false; picture_calls(irq_when); }
   if (imu_waits && !busy) { imu_waits = false; woke = true; imu_calls(imu_when); }
@@ -244,6 +256,9 @@ void World::Imu::sample() {
 }
 
 void Camera::told(const std::vector<uint8_t> &m) {
+  int all = 0;
+  for (uint8_t b : m) all = (all * 31 + b) & 0xffffff;
+  noted("told", all);
   Complaints &c = world->complaints;
   if (m.size() < 3) { c.say(world->t, "%s camera: message of %zu bytes", name.c_str(), m.size()); return; }
   int at = m[0] << 8 | m[1];
@@ -272,6 +287,7 @@ void Camera::sync() {
   shown = stage[0];
   stage[0] = {2250 - shr, gain};
   syncs++;
+  noted("sync", shown.rows);
 }
 
 bool Screen::up() const { return vpod && en && run && !lost && world->t - en_at > 90 * MS; }
@@ -279,6 +295,7 @@ bool Screen::up() const { return vpod && en && run && !lost && world->t - en_at 
 void Screen::supply(bool on) {
   if (!on && vpod && (en || world->t - en_at < 480 * MS)) world->complaints.say(world->t, "%s screen: 5 V taken away too early", name.c_str());
   if (on && !vpod) vpod_at = world->t;
+  if (on != vpod) noted("supply", on);
   vpod = on;
   if (!on) started = lost = false;
 }
@@ -287,6 +304,7 @@ void Screen::enable(bool on) {
   if (on == en) return;
   if (on && (!vpod || world->t - vpod_at < 480 * MS)) world->complaints.say(world->t, "%s screen: started before its store was full", name.c_str());
   if (on && world->t - en_at < 480 * MS) world->complaints.say(world->t, "%s screen: started again too soon", name.c_str());
+  noted("enable", on);
   en = on;
   en_at = world->t;
   started = false;
@@ -296,12 +314,14 @@ void Screen::enable(bool on) {
 void Screen::release(bool on) {
   if (on && !run) run_at = world->t;
   if (on && !run && world->t - en_at < 90 * MS) world->complaints.say(world->t, "%s screen: out of reset before its supplies are there", name.c_str());
+  if (on != run) noted("reset let go", on);
   run = on;
   if (!on) started = false;
 }
 
 void Screen::told(const std::vector<uint8_t> &m) {
   if (!up() || world->t - run_at < 5 * MS) { world->complaints.say(world->t, "%s screen: spoken to while it is in reset", name.c_str()); return; }
+  noted("told", m[0] << 8 | m.back());
   if (m[0] == 0x29) { started = true; starts++; }
   else if (m[0] == 0x28) started = false;
   else if (m[0] == 0x51 && m.size() == 2) level = m[1];

@@ -38,6 +38,9 @@ RESULT = ROOT / "docs/simulation.json"
 FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
          "../gateware/regs/*.csv", "../gateware/model/*"]
 SANE = ["-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
+USE = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app")] + [f"-I{WORK}"]
+C = sorted([*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), HERE / "access.c"])
+CPP = [HERE / "main.cpp", HERE / "world.cpp"]
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
@@ -51,29 +54,49 @@ def stamp():
     return h.hexdigest()[:16]
 
 
+def made(command):
+    r = subprocess.run([str(c) for c in command], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit((r.stdout + r.stderr)[-6000:])
+
+
+def compiled(folder, sources, flags):
+    """Their object files, made anew where something has changed."""
+    folder.mkdir(parents=True, exist_ok=True)
+    headers = max(p.stat().st_mtime for p in [WORK / "registers.inc", *ROOT.glob("*/*.h"), *HERE.glob("*.hpp")])
+    jobs, objects = [], [folder / f"{p.name}.o" for p in sources]
+    for p, o in zip(sources, objects):
+        if not o.exists() or o.stat().st_mtime < max(headers, p.stat().st_mtime):
+            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++17"]
+            jobs.append([*tool, "-Wall", "-Wextra", "-Werror", *flags, *USE, "-c", p, "-o", o])
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        list(pool.map(made, jobs))
+    return objects, bool(jobs)
+
+
 def build():
     WORK.mkdir(parents=True, exist_ok=True)
     rows = csv.DictReader(open(GATEWARE / "regs/registers.csv", newline=""))
-    made = "".join(f'{{{r["address"]}, {r["bits"]}, {r["default"]}, "{r["name"]}"}},\n' for r in rows)
+    text = "".join(f'{{{r["address"]}, {r["bits"]}, {r["default"]}, "{r["name"]}"}},\n' for r in rows)
     inc = WORK / "registers.inc"
-    if not inc.exists() or inc.read_text() != made:
-        inc.write_text(made)
-    headers = max(p.stat().st_mtime for p in [inc, *ROOT.glob("*/*.h"), *HERE.glob("*.hpp")])
-    use = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app")] + [f"-I{WORK}"]
-    jobs, objects = [], []
-    for p in [*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), HERE / "access.c", HERE / "main.cpp", HERE / "world.cpp"]:
-        o = WORK / f"{p.name}.o"
-        objects.append(o)
-        if not o.exists() or o.stat().st_mtime < max(headers, p.stat().st_mtime):
-            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++17"]
-            jobs.append([*tool, "-O1", "-g", "-Wall", "-Wextra", "-Werror", *SANE, *use, "-c", str(p), "-o", str(o)])
-    if not jobs and (WORK / "sim").exists():
+    if not inc.exists() or inc.read_text() != text:
+        inc.write_text(text)
+    objects, new = compiled(WORK / "model", [*C, *CPP], ["-O1", "-g", *SANE])
+    if new or not (WORK / "sim").exists():
+        made(["g++", *SANE, *objects, "-o", WORK / "sim"])
+
+
+def build_rtl():
+    """The same with the FPGA's real code, all but the picture. Without the checks of the memory, because this takes long enough."""
+    left_out = {"eye", "capture", "agc", "fade", "heat_layer"}
+    rtl = sorted(GATEWARE.glob("rtl/*/*.sv"), key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p)))
+    rtl = [p for p in rtl if p.stem not in left_out] + [HERE / "rtl/still.sv"]
+    objects, new = compiled(WORK / "real", C, ["-O2"])
+    out = WORK / "rtl"
+    if not new and (out / "sim").exists() and (out / "sim").stat().st_mtime > max(p.stat().st_mtime for p in [*rtl, *CPP, *HERE.glob("*.hpp")]):
         return
-    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
-        done = list(pool.map(lambda c: subprocess.run(c, capture_output=True, text=True), jobs))
-    done.append(subprocess.run(["g++", *SANE, *map(str, objects), "-o", str(WORK / "sim")], capture_output=True, text=True))
-    if any(r.returncode for r in done):
-        raise SystemExit("".join(r.stderr for r in done)[:6000])
+    made(["verilator", "--cc", "--exe", "--build", "-j", "4", "-O3", "--x-assign", "fast", "--x-initial", "fast", "--noassert", "--top-module", "top",
+          "-Wno-fatal", "-Wno-lint", "-CFLAGS", " ".join(["-O2", "-DRTL", *USE]), "--Mdir", out, *rtl, *CPP, *objects, "-o", "sim"])
 
 
 def head(kind):

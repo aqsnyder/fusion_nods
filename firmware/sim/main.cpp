@@ -6,6 +6,9 @@
 #include <array>
 
 #include "fpga_model.hpp"
+#ifdef RTL
+#include "rtl.hpp"
+#endif
 
 extern "C" {
 #include "../app/battery.h"
@@ -34,9 +37,8 @@ static bool expect(bool right, const char *form, ...) {
 }
 static void number(const char *name, double v) { printf("= %s %.6g\n", name, v); }
 
-struct Goggle : World {
-  FpgaModel fpga{*this};
-  Goggle() {
+struct Setup : World {
+  Setup() {
     std::ifstream f(given["calibration"], std::ios::binary);
     std::vector<char> b((std::istreambuf_iterator<char>(f)), {});
     calibration.resize((b.size() + 3) / 4);
@@ -56,7 +58,6 @@ struct Goggle : World {
     press(3, 1.2);
     run(8);
   }
-  bool both() { return drawing(0) && drawing(1) && fpga.sending(0) && fpga.sending(1); }
   template <class F> double until(F what, double at_most) {             // seconds, or -1
     double from = t;
     while (t - from < at_most * SECOND) {
@@ -65,6 +66,16 @@ struct Goggle : World {
     }
     return -1;
   }
+  void wait(double seconds) {                           // long and quiet: its loop turns slower, so the test is faster
+    cost = 150;
+    run(seconds);
+    cost = 25;
+  }
+};
+
+struct Goggle : Setup {
+  FpgaModel fpga{*this};
+  bool both() { return drawing(0) && drawing(1) && fpga.sending(0) && fpga.sending(1); }
   uint32_t r(int a) { return fpga.reg[a]; }
   std::string sign() {                                  // is anything painted there: battery, time, mode, near, light
     std::string s;
@@ -100,11 +111,6 @@ struct Goggle : World {
     return s;
   }
   std::string line() { return text(66) + "|" + text(170) + "|" + text(312) + "|" + text(468); }          // the columns of app/menu.c
-  void wait(double seconds) {                           // long and quiet: its loop turns slower, so the test is faster
-    cost = 150;
-    run(seconds);
-    cost = 25;
-  }
   int finish() {
     expect(complaints.count.empty(), "nothing on the boards was treated wrongly (%zu kinds of complaint)", complaints.count.size());
     number("longest_turn_ms", longest / MS);
@@ -757,9 +763,43 @@ static int chance() {
   return w.finish();
 }
 
+// All that the FPGA has to do for the microcontroller, in a few seconds, by day and at night. It runs with the model of the FPGA and with its
+// real code, and sim/run.py looks whether the same things happen at the same times
+static int same() {
+#ifdef RTL
+  struct Real : Setup { RtlChip fpga{*this}; } w;
+#else
+  struct Real : Setup { FpgaModel fpga{*this}; } w;
+#endif
+  w.notes = fopen(given["notes"].c_str(), "w");
+  setvbuf(w.notes, nullptr, _IOLBF, 0);
+  w.light[0] = w.light[1] = 1e4;
+  w.head.wobble = 0.25;
+  w.start();
+  w.run(0.05);
+  w.press(3, 0.9);
+  w.run(0.35);
+  w.press(2, 0.85);                                     // infrared light on, while the screens still rise
+  double s = w.until([&] { return w.drawing(0) && w.drawing(1); }, 2);
+  expect(s >= 0, "both screens show something");
+  w.run(0.1);
+  w.press(1, 0.1);
+  w.light[0] = w.light[1] = 1;                          // it gets dark, and the head holds still
+  w.press(4, 0.1);
+  w.run(0.9);
+  expect(light_is_night(), "it has found out that it is night");
+  w.press(3, 0.85);
+  s = w.until([&] { return !w.pin[PWR_EN]; }, 2);
+  expect(s >= 0, "off after %.2f s", s);
+  fclose(w.notes);
+  w.notes = nullptr;
+  expect(w.complaints.count.empty(), "nothing on the boards was treated wrongly (%zu kinds of complaint)", w.complaints.count.size());
+  return wrong != 0;
+}
+
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"start", start}, {"night", night}, {"still", still}, {"dusk", dusk}, {"keys", keys}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}};
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same}};
   if (n < 3 || !tests.count(a[1])) { fprintf(stderr, "sim NAME CALIBRATION [key=value ...]\n"); return 2; }
   given["calibration"] = a[2];
   for (int i = 3; i < n; i++) if (char *e = strchr(a[i], '=')) given[std::string(a[i], e)] = e + 1;

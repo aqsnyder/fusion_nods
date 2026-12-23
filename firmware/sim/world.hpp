@@ -130,6 +130,7 @@ struct Camera {
   void power(bool now) {
     if (now == on) return;
     on = now;
+    noted(now ? "on" : "off");
     reg = {{0x3000, 1}};
     woken = NEVER;
     others = syncs = 0;
@@ -138,6 +139,7 @@ struct Camera {
   }
   void told(const std::vector<uint8_t> &m);
   void sync();                                          // XVS: a picture is read out, and the next exposure begins
+  void noted(const char *what, int v = 0);
   int get(int r, int bytes) { int v = 0; for (int i = 0; i < bytes; i++) v |= reg[r + i] << 8 * i; return v; }
   bool asleep() { return reg[0x3000] & 1; }
   bool halved() { return reg[0x301b] & 1; }
@@ -156,6 +158,7 @@ struct Screen {
   void enable(bool on);
   void release(bool on);
   void told(const std::vector<uint8_t> &m);
+  void noted(const char *what, int v = 0);
 };
 
 // The thermal core's serial line. Written after flirpy's description of the frames, and not after drivers/boson.c
@@ -232,6 +235,8 @@ struct World {
   int erases = 0, writes = 0;
 
   std::function<void()> each_ms = [] {};                // what a test does on the side
+  FILE *notes = nullptr;                                // everything that moved, to compare the FPGA's model with its real code
+  void note(const char *form, ...);
   double next_ms = MS;
   double longest = 0, polled = 0;                       // between two turns of the loop
 
@@ -256,7 +261,8 @@ struct World {
   uint32_t imu_when = 0, irq_when = 0;
   void interrupts();
   double wraps = 5 * SECOND;                            // then its clock begins anew: it counts microseconds in 32 bits
-  uint32_t clock() const { return (uint32_t)(int64_t)((t - slept) * fast + 4294967296.0 - wraps); }
+  uint32_t clock(double at) const { return (uint32_t)(int64_t)((at - slept) * fast + 4294967296.0 - wraps); }
+  uint32_t clock() const { return clock(t); }
 
   // The battery gauge's bus
   enum port_bus bus = BUS_IDLE;
