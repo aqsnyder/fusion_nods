@@ -131,7 +131,9 @@ behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.
 100 W/m2K averaged over the face. Keep the back free of parts and test points there: x 11.2 to 16.5 mm with z -11.7 to
 -5.5 and 3.5 to 9.1, and x -16.5 to -11.2 with z 3.5 to 9.1, from the eye axis, x to the wearer's left, z up.
 
-## Choices (proposed, not confirmed by Aaron)
+## Choices
+
+Aaron confirmed D-50 to D-53 on 2026-12-23. D-71 is proposed and waits for his answer.
 
 | ID | Choice | Why |
 |---|---|---|
