@@ -8,7 +8,7 @@ day and by starlight. No FPGA has run it.** What came out, with pictures:
 
 | | |
 |---|---|
-| The picture | camera corrections with a list of bad pixels and a 2 x 2 night mode, noise reduction over several night pictures (the only user of the LPDDR4), store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, signs for the wearer, screen timing, frame counter, light meter, the microcontroller's way in |
+| The picture | camera corrections with a list of bad pixels and a 2 x 2 night mode, noise reduction over several night pictures (the only user of the LPDDR4), longer exposures while the head is still, store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, signs for the wearer, screen timing, frame counter, light meter, the microcontroller's way in |
 | The slow lines that board A leads through the FPGA because they are 1.8 V | I2C to cameras and screens, their supplies and resets, the thermal core's serial line, sync and reset, the lights' pulses, the interrupt to the microcontroller |
 | Not written | a correction for every single pixel, in case a warm sensor needs it (Q-87) |
 | Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the memory controller's start, the clocks, pins, place and route: the real answer to "is it fast enough" |
@@ -19,7 +19,7 @@ Verilator 5 and Python 3.12 or newer. `apt install verilator`, then `pip install
 
 ```bash
 python3 check.py             # seconds: lint, register map, and whether the results below belong to this code
-python3 sim/run.py           # six minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
+python3 sim/run.py           # eight minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
 python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
 python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
 python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera

@@ -10,8 +10,10 @@ module eye
   input  regs_t        r,
   input  logic [31:0]  trim,
   input  logic [1:0][31:0] sign_place,      // where the two windows with signs stand on this screen
-  input  logic         vs,                  // the cameras are told to begin a picture, and its number from then on
+  input  logic         vs,                  // a picture begins, and its number from then on
   input  logic [3:0]   picture,
+  input  logic         sends,               // whether the camera sends it, or still exposes, and for how long it exposed the last one it sent
+  input  logic [1:0]   over,
 
   input  logic         cam_frame, cam_row, cam_valid,       // from the CSI-2 receiver, four pixels of 12 bits
   input  logic [47:0]  cam_px,
@@ -26,7 +28,7 @@ module eye
   output logic [1:0][2:0][7:0] scr_px,
 
   output logic [30:0]  light,               // brightness of the camera's last picture, all pixels added up
-  output logic         good, late,          // noise reduction: there is a picture to average with; a row of it came too late
+  output logic         good, safe, late,    // noise reduction: there is a picture to average with; so will there be next time; a row of it came too late
   output axi_out_t     mem_o,               // to the LPDDR4
   input  axi_in_t      mem_i,
   output logic         o_valid, o_ok,       // for the tests and the error counter: a group was drawn, and all was there for it
@@ -40,9 +42,9 @@ module eye
   assign half = r.ctrl[7];
   mend repairs (.clk, .rst, .half, .black(r.black), .hot(r.hot), .tab_we(we && block == T_BAD), .tab_a(a[9:0]), .tab_d(d[25:0]),
     .i_frame(cam_frame), .i_row(cam_row), .i_valid(cam_valid), .i_px(cam_px), .o_frame(m_frame), .o_row(m_row), .o_valid(m_begins), .o_px(m_four));
-  calm average (.clk, .rst, .on(half && r.ctrl[8]), .vs, .picture, .r, .tab_we(we && block == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
+  calm average (.clk, .rst, .on(half && r.ctrl[8]), .vs, .picture, .sends, .over, .r, .tab_we(we && block == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
     .i_frame(m_frame), .i_row(m_row), .i_valid(m_begins), .i_px(m_four), .o_frame(c_frame), .o_row(c_row), .o_valid(c_valid), .o_px(c_px),
-    .good, .late, .mem_o, .mem_i);
+    .good, .safe, .late, .mem_o, .mem_i);
   widen whole (.clk, .rst, .on(half), .cam_row(r.cam_row), .i_frame(c_frame), .i_row(c_row), .i_valid(c_valid), .i_px(c_px),
     .o_frame(w_frame), .o_row(w_row), .o_valid(w_valid), .o_px(w_px));
   assign {row_frame, row_begins} = {w_frame, w_row};

@@ -5,10 +5,12 @@ module genlock (
   input  logic [21:0] cam_at, heat_at,      // when each begins
   input  logic [11:0] cam_row,              // clocks in a row
   output logic [21:0] t,                    // the clock of the frame, for the screens
+  output logic        soon,                 // a camera picture begins with the next clock
   output logic        cam_vs, cam_hs,       // sync to both cameras, high for the first clocks of a frame and row
   output logic        heat_sync             // sync to the thermal core, high for 1.7 us
 );
   logic [11:0] n;
+  assign soon = !rst && t == cam_at;
   always_ff @(posedge clk) begin
     if (rst) begin
       t <= '0;
@@ -20,6 +22,34 @@ module genlock (
     cam_vs    <= !rst && t >= cam_at && t < cam_at + 22'd256;
     cam_hs    <= !rst && n < 12'd64;
     heat_sync <= !rst && t >= heat_at && t < heat_at + 22'd256;
+  end
+endmodule
+
+// Says for every picture whether the cameras get their sync. While the head holds still, the microcontroller can leave it out for pictures that
+// it names one by one: the cameras then go on exposing, for the time of two or four pictures, and what is shown meanwhile comes out of the
+// memory. When that has nothing to show the cameras get their sync all the same, and after the third picture without one they always do.
+module exposure (
+  input  logic       clk, rst,
+  input  logic       soon,                  // a picture begins with the next clock
+  input  logic [3:0] picture,               // the number of the one before it
+  input  logic [4:0] hold,                  // bit 4, and the number of the one that shall do without
+  input  logic       safe,                  // the picture that ends now lies whole in the memory
+  output logic       sends,                 // the cameras send this picture. From the clock in which it begins
+  output logic [1:0] over                   // the last one that they sent was exposed for 1, 2 or 4 pictures: 0, 1, 2
+);
+  logic [2:0] passed;                       // pictures since the last sync
+  always_ff @(posedge clk) begin
+    if (rst) {sends, over, passed} <= {1'b1, 2'd0, 3'd1};
+    else if (soon) begin
+      if (passed == 3'd4 || !safe || (passed != 3'd3 && hold != {1'b1, picture + 4'd1})) begin
+        sends  <= 1'b1;
+        over   <= passed[2:1];
+        passed <= 3'd1;
+      end else begin
+        sends  <= 1'b0;
+        passed <= passed + 3'd1;
+      end
+    end
   end
 endmodule
 

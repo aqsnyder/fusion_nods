@@ -18,7 +18,7 @@ module history
   output logic [15:0]  old7,                // what is known of column c, seven clocks later. 0 is nothing
   input  logic         keep_valid,          // what is to be known next time, pixel by pixel
   input  logic [15:0]  keep,
-  output logic         good, late,          // there is a picture to go back to; a row of it came too late
+  output logic         good, safe, late,    // there is a picture to go back to; the one that is written now is there as a whole; a row came too late
   output axi_out_t     mem_o,
   input  axi_in_t      mem_i
 );
@@ -27,12 +27,13 @@ module history
   // Two pictures lie in the memory, and `side` is the one that is written. The other one is good when all of it was written.
   // A row takes 4 KB there: 64 words of 512 bits, 32 pixels in each. The pixels stand in the words 4 to 63
   logic active, side, broken, overrun, quiet, whole;
+  assign safe = active && whole && quiet && !broken;
   always_ff @(posedge clk) begin
     if (rst) {active, side, good, broken} <= '0;
     else if (vs) begin
       active <= on;
       side   <= ~side;
-      good   <= active && whole && quiet && !broken;
+      good   <= safe;
       broken <= !quiet;
     end else if (overrun) broken <= 1'b1;
   end

@@ -39,18 +39,21 @@ module goggle
     else if (we && a[19:16] == 4'd0) r <= put(r, a[15:0], d);
 
   logic [21:0] t;
-  logic        still;
+  logic        still, soon, vs;
   assign still = rst || !r.ctrl[0];
   genlock timing (.clk, .rst(still), .frame(r.frame), .cam_at(r.cam_at), .heat_at(r.heat_at), .cam_row(r.cam_row),
-    .t, .cam_vs, .cam_hs, .heat_sync);
+    .t, .soon, .cam_vs(vs), .cam_hs, .heat_sync);
   assign {settings, running, now} = {r, !still, t};
 
-  // Camera pictures, counted from when the cameras are told to begin
-  logic        was, begins;
+  // Camera pictures, counted from when the cameras are told to begin, or would be if they weren't still exposing
+  logic        was, begins, sends;
+  logic [1:0]  over, safe;
   logic [31:0] picture;
-  assign begins = cam_vs && !was;
+  exposure longer (.clk, .rst(still), .soon, .picture(picture[3:0]), .hold(r.hold), .safe(&safe), .sends, .over);
+  assign cam_vs = vs && sends;
+  assign begins = vs && !was;
   always_ff @(posedge clk) begin
-    was <= cam_vs;
+    was <= vs;
     if (rst) picture <= '0;
     else if (begins) picture <= picture + 32'd1;
   end
@@ -88,11 +91,11 @@ module goggle
     assign {ar_valid[e], ar_addr[e], ar_len[e], r_ready[e], aw_valid[e], aw_addr[e], w_valid[e], w_data[e]} = o;
     assign i = {ar_ready[e], r_valid[e], r_last[e], r_data[e], aw_ready[e], w_ready[e], b_valid[e]};
     eye path (.clk, .rst, .we(mine), .block(a[19:16]), .a(a[12:0]), .d, .r, .trim(e == 0 ? r.trim_left : r.trim_right),
-      .sign_place(e == 0 ? {r.sign_b_left, r.sign_a_left} : {r.sign_b_right, r.sign_a_right}), .vs(begins), .picture(picture[3:0]),
+      .sign_place(e == 0 ? {r.sign_b_left, r.sign_a_left} : {r.sign_b_right, r.sign_a_right}), .vs(begins), .picture(picture[3:0]), .sends, .over,
       .cam_frame(cam_frame[e]), .cam_row(cam_row[e]), .cam_valid(cam_valid[e]), .cam_px(cam_px[e]),
       .row_frame(row_frame[e]), .row_begins(row_begins[e]), .heat_at(heat_at[e]), .heat_word(heat_word[e]), .heat(heat[e]), .prepare, .draw, .send, .next, .row, .send_row,
       .scr_valid(scr_valid[e]), .scr_px(scr_px[e]), .light(light[e]),
-      .good(good[e]), .late(past_late[e]), .mem_o(o), .mem_i(i), .o_valid(o_valid[e]), .o_ok(o_ok[e]), .o_c(), .o_g());
+      .good(good[e]), .safe(safe[e]), .late(past_late[e]), .mem_o(o), .mem_i(i), .o_valid(o_valid[e]), .o_ok(o_ok[e]), .o_c(), .o_g());
   end
 
   // What the microcontroller can read, regs/status.csv
@@ -115,7 +118,7 @@ module goggle
       3'(S_LIGHT_LEFT):  q <= 32'(light[0]);
       3'(S_LIGHT_RIGHT): q <= 32'(light[1]);
       3'(S_PICTURE):  q <= picture;
-      3'(S_NR_STATE): q <= {good[1], good[0], 6'd0, past_lates};
+      3'(S_NR_STATE): q <= {good[1], good[0], sends, over, 3'd0, past_lates};
       default: q <= 32'h464e4f44;           // "FNOD"
     endcase
   end

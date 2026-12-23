@@ -4,13 +4,18 @@
 // smoothed where it is flat (settle.sv). A row leaves four rows after it came, 0.06 ms. Same numbers as model/calm.py.
 //
 // The picture never waits for the memory. When that is late or gone, there is nothing to average with, and the picture is noisier.
+//
+// While the head holds still a camera may expose for two or four pictures. It sends nothing for the ones in between, and what is known so far
+// is shown for them, moved to where the head has turned. A picture that was exposed for longer is brought down to the brightness of the others.
 module calm
   import goggle_pkg::*, regs_pkg::*;
 (
   input  logic         clk, rst,
   input  logic         on,                  // off: the picture passes through
-  input  logic         vs,                  // the cameras are told to begin a picture
+  input  logic         vs,                  // a picture begins
   input  logic [3:0]   picture,             // its number, from the clock after vs on
+  input  logic         sends,               // with vs: the camera sends it
+  input  logic [1:0]   over,                // and has exposed for 1, 2 or 4 pictures: 0, 1, 2
   input  regs_t        r,
   input  logic         tab_we,              // shifts, see history.sv
   input  logic [7:0]   tab_a,
@@ -21,7 +26,7 @@ module calm
   output logic         o_frame, o_row, o_valid,
   output logic [47:0]  o_px,
 
-  output logic         good, late,          // there is a picture to average with; a row of it came too late
+  output logic         good, safe, late,    // there is a picture to average with; there will be one next time; a row of it came too late
   output axi_out_t     mem_o,
   input  axi_in_t      mem_i
 );
@@ -44,15 +49,29 @@ module calm
       room <= wa != 9'(NIGHT_COLS / 4 - 1);
       full <= wa == 9'(NIGHT_COLS / 4 - 1);
     end
+    if (vs && !sends) got <= '0;
+  end
+
+  // A picture without rows begins as long after vs as the first row of the last one that had some
+  logic        dry, first;
+  logic [1:0]  long;                        // for how many pictures that one was exposed: 0, 1, 2 for 1, 2, 4
+  logic [21:0] age, came;
+  always_ff @(posedge clk) begin
+    age   <= vs ? '0 : age + 22'd1;
+    first <= dry && age == came;
+    if (rst) dry <= 1'b0;
+    else if (vs) dry <= !sends;
+    if (vs && sends) long <= over;
+    if (full && got == 0) came <= age;
   end
 
   // A pass for every row, as soon as it is there: k is the row, c the column. After the last row four more at the same pace, for the
-  // rows still under way
+  // rows still under way. When no rows come, all of them at that pace
   logic        run, start, go, from;
   logic [10:0] k, next, c;
   logic [12:0] since;
-  assign start = full || (run && k >= 11'(NIGHT_ROWS - 1) && k < 11'(NIGHT_ROWS + 3) && since == {r.cam_row, 1'b0} - 13'd1);
-  assign next  = full ? got : k + 11'd1;
+  assign start = full || first || (run && (dry || k >= 11'(NIGHT_ROWS - 1)) && k < 11'(NIGHT_ROWS + 3) && since == {r.cam_row, 1'b0} - 13'd1);
+  assign next  = full || first ? got : k + 11'd1;
   always_ff @(posedge clk) begin
     since <= start ? '0 : since + 13'd1;
     if (rst || !on || (i_row && i_frame)) {run, go} <= '0;
@@ -67,25 +86,42 @@ module calm
     end
   end
 
+  // What a longer exposure makes of the registers: twice the light has twice its own noise and, once it is brought down again, half of it
+  logic [13:0] lay;                         // to be added to a pixel before it is halved, once or twice, so that black stays where it is
+  logic [11:0] time_shot, space_read;
+  logic [17:0] time_read;
+  logic [7:0]  space_shot;
+  always_ff @(posedge clk) begin
+    lay        <= long[1] ? 14'(r.black) + {1'b0, r.black, 1'b0} + 14'd2 : long[0] ? 14'(r.black) + 14'd1 : '0;
+    time_shot  <= r.nr_time_shot >> long;
+    time_read  <= r.nr_time_read >> {long, 1'b0};
+    space_shot <= r.nr_space_shot >> long;
+    space_read <= r.nr_space_read >> {long, 1'b0};
+  end
+
   // 7: the new pixel and what is known of it. The number of a signal says how many clocks after c it stands there
-  logic        in4, in5, in6, in7;
-  logic [10:0] c4, c5, c6, c7;
-  logic [47:0] four6;
-  logic [11:0] x7;
+  logic        in2, in4, in5, in6, in7;
+  logic [10:0] c2, c4, c5, c6, c7;
+  logic [47:0] four4;
+  logic [11:0] x5, x7;
+  logic [13:0] x6;
   logic [15:0] old7;
-  delay #(.W(12), .N(4)) hold4 (.clk, .d({go, c}), .q({in4, c4}));
-  ram #(.W(48), .D(1024)) row_ram (.wclk(clk), .we(i_valid && room), .wa({bank, wa}), .wd(i_px), .rclk(clk), .re(1'b1), .ra({from, c4[10:2]}), .rd(four6));
+  delay #(.W(12), .N(2)) hold2 (.clk, .d({go, c}), .q({in2, c2}));
+  delay #(.W(12), .N(2)) hold4 (.clk, .d({in2, c2}), .q({in4, c4}));
+  ram #(.W(48), .D(1024)) row_ram (.wclk(clk), .we(i_valid && room), .wa({bank, wa}), .wd(i_px), .rclk(clk), .re(1'b1), .ra({from, c2[10:2]}), .rd(four4));
   always_ff @(posedge clk) begin
     {in5, c5} <= {in4, c4};
     {in6, c6} <= {in5, c5};
     {in7, c7} <= {in6, c6};
-    x7 <= four6[12*c6[1:0] +: 12];
+    x5 <= four4[12*c4[1:0] +: 12];
+    x6 <= 14'(x5) + lay;
+    x7 <= dry ? r.black : long[1] ? x6[13:2] : long[0] ? x6[12:1] : x6[11:0];
   end
   logic        keep_valid, worth;           // this row is wanted for the next picture
   logic [15:0] kept;
   always_ff @(posedge clk) worth <= k <= 11'(NIGHT_ROWS + 1);
   history past (.clk, .rst, .on, .vs, .picture, .tab_we, .tab_a, .tab_d, .start, .next, .k, .c, .old7,
-    .keep_valid(keep_valid && worth), .keep(kept), .good, .late, .mem_o, .mem_i);
+    .keep_valid(keep_valid && worth), .keep(kept), .good, .safe, .late, .mem_o, .mem_i);
 
   // The four rows before it at the same column. Of the last two: count, average, new pixel. Of the two before them the difference
   typedef struct packed {
@@ -149,8 +185,8 @@ module calm
   always_ff @(posedge clk) begin
     n12     <= q11.n;
     dark12  <= q11.y > r.black ? q11.y - r.black : '0;
-    w13     <= dark12 * r.nr_time_shot;
-    w14     <= 25'(w13) + 25'(r.nr_time_read);
+    w13     <= dark12 * time_shot;
+    w14     <= 25'(w13) + 25'(time_read);
     w15     <= 26'(w14) + (n14 == 4'd1 ? 26'(w14) : n14 == 4'd2 ? 26'(w14[24:1]) : n14 == 4'd3 || n14 == 4'd4 ? 26'(w14[24:2]) : 26'd0);
     w16     <= w15;
     three16 <= 28'(w15) + {1'b0, w15, 1'b0};
@@ -159,7 +195,7 @@ module calm
   end
 
   // 17: does it stand out by 6, 9, 12 or 15 times the variance? For each of them a quarter less of the pictures before counts. 18: so many
-  // pictures count from now on. 21: the new average
+  // pictures count from now on. 21: the new average. Without a new picture nothing stands out, and everything stays
   logic [3:0]         out17, n17, most17, keep17;
   logic [4:0]         n18, n19, n21;
   logic [8:0]         share19;
@@ -174,12 +210,12 @@ module calm
   delay #(.W(1), .N(12)) mid19 (.clk, .d(in7 && there[2]), .q(valid19));
   delay #(.W(1), .N(2)) mid21 (.clk, .d(valid19), .q(valid21));
   always_ff @(posedge clk) begin
-    d12     <= signed'({1'b0, q11.x}) - signed'({1'b0, q11.y});
+    d12     <= dry ? '0 : signed'({1'b0, q11.x}) - signed'({1'b0, q11.y});
     y12     <= q11.y;
-    out17   <= {sq16 > 36'(five16), sq16 > {8'd0, w16, 2'd0}, sq16 > 36'(three16), sq16 > {9'd0, w16, 1'd0}};
+    out17   <= dry ? '0 : {sq16 > 36'(five16), sq16 > {8'd0, w16, 2'd0}, sq16 > 36'(three16), sq16 > {9'd0, w16, 1'd0}};
     n17     <= n16;
     most17  <= 4'((6'(n16) + {1'b0, n16, 1'b0}) >> 2);
-    n18     <= {1'b0, keep17} >= r.nr_most ? r.nr_most : keep17 + 5'd1;
+    n18     <= {1'b0, keep17} >= r.nr_most ? r.nr_most : keep17 + 5'(!dry);
     n19     <= n18;
     share19 <= SHARE[n18];
     p20     <= d19 * signed'({1'b0, share19});
@@ -191,7 +227,7 @@ module calm
   // What is shown of it: row k - 4
   logic        s_valid;
   logic [11:0] s_px;
-  settle flat (.clk, .start, .k, .black(r.black), .shot(r.nr_space_shot), .read(r.nr_space_read), .lift(r.nr_lift), .i_soon(valid19), .i_valid(valid21), .i(kept),
+  settle flat (.clk, .start, .k, .black(r.black), .shot(space_shot), .read(space_read), .lift(r.nr_lift), .i_soon(valid19), .i_valid(valid21), .i(kept),
     .o_valid(s_valid), .o(s_px));
   logic [1:0]  nth;
   logic [35:0] three;

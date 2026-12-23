@@ -92,6 +92,8 @@
 #define FPGA_SPOT_ON 0x0002bu
 /* Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz. 10 bits, starts as 103 */
 #define FPGA_I2C_QUARTER 0x0002cu
+/* Longer exposures at night while the head holds still. Bit 4, and the lower 4 bits of a picture's number: the cameras get no sync for this picture and go on exposing, and the noise reduction shows what it knows already. One such picture before each that the cameras send makes them expose for two pictures, three in a row for four. The FPGA takes the length into account by itself, so brightness and the other registers stay as they are. It sends the sync all the same while there is nothing to show, and after three pictures without. 5 bits, starts as 0 */
+#define FPGA_HOLD 0x0002du
 
 /* When read, the same addresses hold something else */
 /* Frames drawn on the left screen */
@@ -108,7 +110,7 @@
 #define FPGA_READ_LIGHT_RIGHT 0x00005u
 /* Camera pictures begun. The lower 4 bits are the number that SHIFT wants for the picture that comes in now */
 #define FPGA_READ_PICTURE 0x00006u
-/* Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with */
+/* Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with. Bit 29: the cameras send the picture that comes in now, and don't expose any longer. Bits 28 and 27: the last one they sent was exposed for 1, 2 or 4 pictures (0, 1, 2) */
 #define FPGA_READ_NR_STATE 0x00007u
 /* Words in the I2C queue that are not done yet, 0 to 512. Bits 16 and 17: the left and the right camera have power and are out of reset, and their I2C and sync lines work */
 #define FPGA_READ_I2C_WAITING 0x00008u
