@@ -6,6 +6,8 @@
   fn_connectors  Screen_1.03in_81pin: the screen's symbol, by contact of J2. Its footprint is KiCad's own JAE FF0881SA1.
   fn_connectors  IPEX_CABLINE-CA-II_20682-030E-02: the pod cable connector, from I-PEX's drawing 20682,
                  revision 20. Boards A and D use the same one.
+  fn_power_management  NID5100GW, an ideal diode KiCad lacks, and TPS3808DBV_OD: KiCad's TPS3808DBV with its RESET pin as
+                 the open drain it is, so that the rule check lets it share a net with another open drain output.
 """
 import os
 import sys
@@ -84,8 +86,30 @@ def pod_connector():
     M.box_step(name + '_standin.step', 19.0, 6.2, 0.95)
 
 
+def ideal_diode():
+    u = [M.rect(-5.08, 5.08, 5.08, -5.08),
+         M.pin('power_in', -7.62, 2.54, 0, 'IN', 1), M.pin('power_in', 0, -7.62, 90, 'GND', 2),
+         M.pin('input', -7.62, -2.54, 0, '~{EN}', 3), M.pin('no_connect', 0, 5.08, 270, 'NC', 4, hide=True),
+         M.pin('open_collector', 7.62, -2.54, 180, 'ST', 5), M.pin('power_out', 7.62, 2.54, 180, 'OUT', 6)]
+    return M.symbol('NID5100GW', 'U', 'Package_TO_SOT_SMD:SOT-363_SC-70-6',
+                    'https://assets.nexperia.com/documents/data-sheet/NID5100.pdf',
+                    'Ideal diode, 1.2 V to 5.5 V, 1.5 A, 31 mV regulated drop at a light load, reverse current blocking, enable low '
+                    'for on, SOT-363', 'ideal diode reverse current blocking OR-ing', {1: u}, (-5.08, 6.35), (0, 6.35))
+
+
+def supervisor():
+    u = [M.rect(-7.62, 5.08, 7.62, -5.08),
+         M.pin('open_collector', 10.16, 0, 180, '~{RESET}', 1), M.pin('power_in', 0, -7.62, 90, 'GND', 2),
+         M.pin('input', -10.16, 0, 0, '~{MR}', 3), M.pin('input', -10.16, -2.54, 0, 'CT', 4),
+         M.pin('input', -10.16, 2.54, 0, 'SENSE', 5), M.pin('power_in', 0, 7.62, 270, 'VDD', 6)]
+    return M.symbol('TPS3808DBV_OD', 'U', 'Package_TO_SOT_SMD:SOT-23-6', 'https://www.ti.com/lit/ds/symlink/tps3808e.pdf',
+                    'Voltage supervisor with a sense pin, delay set by CT (open 20 ms, to VDD 300 ms), open drain output, SOT-23-6',
+                    'supervisor reset delay open drain', {1: u}, (-7.62, 6.35), (2.54, 6.35))
+
+
 if __name__ == '__main__':
     pod_connector()
     M.box_step('JAE_FF0881SA1_standin.step', 3.3, 18.3, 1.0)      # KiCad has the footprints of these two without a model
     M.box_step('SOT-523_standin.step', 0.8, 1.6, 0.85)
     M.write_symbols('fn_connectors', [screen()])
+    M.write_symbols('fn_power_management', [ideal_diode(), supervisor()])

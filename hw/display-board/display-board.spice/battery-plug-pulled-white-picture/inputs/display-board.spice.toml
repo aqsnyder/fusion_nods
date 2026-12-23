@@ -1,0 +1,294 @@
+# The order of the screen's supplies, for kicad-spice. The screen can be damaged if they come in the wrong order: 1.8 V
+# first, then AVDD, then AVEE, and the reverse on the way down, with reset low outside. The models are our own
+# (spice-models/models.toml).
+#
+# In the first five circuits POD_EN goes high at 10 ms and low at 250 ms while the 5.3 V from the cable stays. On the way up
+# a supply may not start before the one ahead of it stands. On the way down each must stand until the one after it has been
+# switched off. The LM3880's 30 ms has a tolerance; the slow and fast cases take 15 % either way.
+# In the last five a plug is pulled while the screen runs: see the note there.
+
+libraries = ["spice-models"]
+
+[[circuit]]
+name = "Full brightness, all white"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
+exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
+sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.45
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "VPOS"]
+  checks = [
+    { probe = "+1V8", measure = "max", to = 0.0390, max = 0.1 },
+    { probe = "+1V8", measure = "min", from = 0.0680, to = 0.3390, min = 1.74 },   # stands before AVDD starts, until AVDD is off
+    { probe = "AVDD", measure = "max", to = 0.0690, max = 0.1 },
+    { probe = "AVDD", measure = "min", from = 0.0980, to = 0.3090, min = 5.80 },   # stands before AVEE starts, until AVEE is off
+    { probe = "AVDD", measure = "max", max = 6.00 },
+    { probe = "AVEE", measure = "min", to = 0.0990, min = -0.1 },
+    { probe = "AVEE", measure = "max", from = 0.1100, to = 0.2790, max = -4.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+    { probe = "AVEE", measure = "min", from = 0.3090, min = -0.5 },   # gone before AVDD falls
+    { probe = "SCR_RESET", measure = "max", to = 0.1050, max = 0.2 },
+    { probe = "SCR_RESET", measure = "min", from = 0.1900, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
+  ]
+
+[[circuit]]
+name = "Full brightness, lowest cable voltage"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
+exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
+sources = { "+5V_IN" = 4.75, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.45
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "VPOS"]
+  checks = [
+    { probe = "+1V8", measure = "max", to = 0.0390, max = 0.1 },
+    { probe = "+1V8", measure = "min", from = 0.0680, to = 0.3390, min = 1.74 },   # stands before AVDD starts, until AVDD is off
+    { probe = "AVDD", measure = "max", to = 0.0690, max = 0.1 },
+    { probe = "AVDD", measure = "min", from = 0.0980, to = 0.3090, min = 5.80 },   # stands before AVEE starts, until AVEE is off
+    { probe = "AVDD", measure = "max", max = 6.00 },
+    { probe = "AVEE", measure = "min", to = 0.0990, min = -0.1 },
+    { probe = "AVEE", measure = "max", from = 0.1100, to = 0.2790, max = -4.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+    { probe = "AVEE", measure = "min", from = 0.3090, min = -0.5 },   # gone before AVDD falls
+    { probe = "SCR_RESET", measure = "max", to = 0.1050, max = 0.2 },
+    { probe = "SCR_RESET", measure = "min", from = 0.1900, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
+  ]
+
+[[circuit]]
+name = "Dark screen"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
+exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
+sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.45
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "VPOS"]
+  checks = [
+    { probe = "+1V8", measure = "max", to = 0.0390, max = 0.1 },
+    { probe = "+1V8", measure = "min", from = 0.0680, to = 0.3390, min = 1.74 },   # stands before AVDD starts, until AVDD is off
+    { probe = "AVDD", measure = "max", to = 0.0690, max = 0.1 },
+    { probe = "AVDD", measure = "min", from = 0.0980, to = 0.3090, min = 5.80 },   # stands before AVEE starts, until AVEE is off
+    { probe = "AVDD", measure = "max", max = 6.00 },
+    { probe = "AVEE", measure = "min", to = 0.0990, min = -0.1 },
+    { probe = "AVEE", measure = "max", from = 0.1100, to = 0.2790, max = -4.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+    { probe = "AVEE", measure = "min", from = 0.3090, min = -0.5 },   # gone before AVDD falls
+    { probe = "SCR_RESET", measure = "max", to = 0.1050, max = 0.2 },
+    { probe = "SCR_RESET", measure = "min", from = 0.1900, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
+  ]
+
+[[circuit]]
+name = "Dark screen, sequencer 15 % fast"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
+exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
+sources = { "+5V_IN" = 5.5, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
+params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.45
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "VPOS"]
+  checks = [
+    { probe = "+1V8", measure = "max", to = 0.0345, max = 0.1 },
+    { probe = "+1V8", measure = "min", from = 0.0590, to = 0.3255, min = 1.74 },   # stands before AVDD starts, until AVDD is off
+    { probe = "AVDD", measure = "max", to = 0.0600, max = 0.1 },
+    { probe = "AVDD", measure = "min", from = 0.0845, to = 0.3000, min = 5.80 },   # stands before AVEE starts, until AVEE is off
+    { probe = "AVDD", measure = "max", max = 6.00 },
+    { probe = "AVEE", measure = "min", to = 0.0855, min = -0.1 },
+    { probe = "AVEE", measure = "max", from = 0.0965, to = 0.2745, max = -4.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+    { probe = "AVEE", measure = "min", from = 0.3000, min = -0.5 },   # gone before AVDD falls
+    { probe = "SCR_RESET", measure = "max", to = 0.0915, max = 0.2 },
+    { probe = "SCR_RESET", measure = "min", from = 0.1765, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
+  ]
+
+[[circuit]]
+name = "Full brightness, sequencer 15 % slow"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
+exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
+sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
+params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-4
+  stop = 0.45
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "VPOS"]
+  checks = [
+    { probe = "+1V8", measure = "max", to = 0.0435, max = 0.1 },
+    { probe = "+1V8", measure = "min", from = 0.0770, to = 0.3525, min = 1.74 },   # stands before AVDD starts, until AVDD is off
+    { probe = "AVDD", measure = "max", to = 0.0780, max = 0.1 },
+    { probe = "AVDD", measure = "min", from = 0.1115, to = 0.3180, min = 5.80 },   # stands before AVEE starts, until AVEE is off
+    { probe = "AVDD", measure = "max", max = 6.00 },
+    { probe = "AVEE", measure = "min", to = 0.1125, min = -0.1 },
+    { probe = "AVEE", measure = "max", from = 0.1235, to = 0.2835, max = -4.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+    { probe = "AVEE", measure = "min", from = 0.3180, min = -0.5 },   # gone before AVDD falls
+    { probe = "SCR_RESET", measure = "max", to = 0.1185, max = 0.2 },
+    { probe = "SCR_RESET", measure = "min", from = 0.2035, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
+  ]
+
+# ---- a plug is pulled at 160 ms, while the screen runs. J1 stands for board A behind the cable here (model BOARDA): the
+# battery behind its plug, the other loads, the 5.3 V converter, its load switch. The store (C60, C61) is 20 % under its
+# nominal value. What the screen draws with reset low is not stated anywhere: it is taken to go on drawing all it may at
+# 1.8 V, and 30 mA from AVDD, which is on the safe side. The checks hold the order the maker of the screen asks for, and more
+# time between the steps than it asks for: reset and AVEE first, then AVDD, 1.8 V last.
+
+[[circuit]]
+name = "Battery plug pulled, white picture"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-5
+  stop = 0.18
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN"]
+  checks = [
+    { probe = "SCR_RESET", measure = "min", from = 0.1500, to = 0.1600, min = 1.6 },   # the screen runs
+    { probe = "SCR_RESET", measure = "max", from = 0.1603, max = 0.2 },   # reset is low before AVEE falls
+    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.1601, max = -4.4 },   # AVEE stands until then
+    { probe = "AVEE", measure = "min", from = 0.1612, min = -0.2 },   # and is gone soon after
+    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.1623, min = 5.8 },   # AVDD stands until then
+    { probe = "AVDD", measure = "max", from = 0.1643, max = 0.2 },   # and is gone soon after
+    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.1641, min = 1.74 },   # 1.8 V stands longer still
+    { probe = "+5V", measure = "min", from = 0.0010, to = 0.1641, min = 2.7 },   # the lowest voltage U1 may work at
+    { probe = "AVDD", measure = "max", max = 6.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+  ]
+
+[[circuit]]
+name = "Battery plug pulled, dark picture"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "4", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-5
+  stop = 0.18
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN"]
+  checks = [
+    { probe = "SCR_RESET", measure = "min", from = 0.1500, to = 0.1601, min = 1.6 },   # the screen runs
+    { probe = "SCR_RESET", measure = "max", from = 0.1603, max = 0.2 },   # reset is low before AVEE falls
+    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.1602, max = -4.4 },   # AVEE stands until then
+    { probe = "AVEE", measure = "min", from = 0.1613, min = -0.2 },   # and is gone soon after
+    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.1623, min = 5.8 },   # AVDD stands until then
+    { probe = "AVDD", measure = "max", from = 0.1645, max = 0.2 },   # and is gone soon after
+    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.1642, min = 1.74 },   # 1.8 V stands longer still
+    { probe = "+5V", measure = "min", from = 0.0010, to = 0.1642, min = 2.7 },   # the lowest voltage U1 may work at
+    { probe = "AVDD", measure = "max", max = 6.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+  ]
+
+[[circuit]]
+name = "Battery plug pulled, battery nearly empty"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "6.0", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-5
+  stop = 0.18
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN"]
+  checks = [
+    { probe = "SCR_RESET", measure = "min", from = 0.1500, to = 0.1599, min = 1.6 },   # the screen runs
+    { probe = "SCR_RESET", measure = "max", from = 0.1602, max = 0.2 },   # reset is low before AVEE falls
+    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.1600, max = -4.4 },   # AVEE stands until then
+    { probe = "AVEE", measure = "min", from = 0.1611, min = -0.2 },   # and is gone soon after
+    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.1622, min = 5.8 },   # AVDD stands until then
+    { probe = "AVDD", measure = "max", from = 0.1643, max = 0.2 },   # and is gone soon after
+    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.1640, min = 1.74 },   # 1.8 V stands longer still
+    { probe = "+5V", measure = "min", from = 0.0010, to = 0.1640, min = 2.7 },   # the lowest voltage U1 may work at
+    { probe = "AVDD", measure = "max", max = 6.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+  ]
+
+[[circuit]]
+name = "Pod cable pulled, lowest cable voltage"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "5.0", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "160m" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 1e-5
+  stop = 0.18
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN"]
+  checks = [
+    { probe = "SCR_RESET", measure = "min", from = 0.1500, to = 0.1598, min = 1.6 },   # the screen runs
+    { probe = "SCR_RESET", measure = "max", from = 0.1603, max = 0.2 },   # reset is low before AVEE falls
+    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.1601, max = -3.9 },   # AVEE stands until then
+    { probe = "AVEE", measure = "min", from = 0.1612, min = -0.2 },   # and is gone soon after
+    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.1623, min = 5.8 },   # AVDD stands until then
+    { probe = "AVDD", measure = "max", from = 0.1643, max = 0.2 },   # and is gone soon after
+    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.1640, min = 1.74 },   # 1.8 V stands longer still
+    { probe = "+5V", measure = "min", from = 0.0010, to = 0.1640, min = 2.7 },   # the lowest voltage U1 may work at
+    { probe = "AVDD", measure = "max", max = 6.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+  ]
+
+[[circuit]]
+name = "Battery plug bounces"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "160m", t2 = "160.3m", t3 = "161m", t4 = "163.5m", t5 = "10" }
+
+  [[circuit.analysis]]
+  name = "Order"
+  type = "tran"
+  step = 2e-5
+  stop = 0.65
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN"]
+  checks = [
+    { probe = "SCR_RESET", measure = "min", from = 0.1500, to = 0.1600, min = 1.6 },   # the screen runs
+    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.1601, max = -4.4 },   # AVEE stands until then
+    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.1623, min = 5.8 },   # AVDD stands until then
+    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.1641, min = 1.74 },   # 1.8 V stands longer still
+    { probe = "+5V", measure = "min", from = 0.0010, to = 0.1641, min = 2.7 },   # the lowest voltage U1 may work at
+    { probe = "AVDD", measure = "max", max = 6.0 },
+    { probe = "AVEE", measure = "min", min = -5.5 },
+    { probe = "SCR_RESET", measure = "max", from = 0.1603, to = 0.5500, max = 0.2 },   # it stays down until the 5 V has been good for 0.18 s and more
+    { probe = "AVEE", measure = "min", from = 0.1612, to = 0.5400, min = -0.2 },
+    { probe = "AVDD", measure = "max", from = 0.1645, to = 0.5000, max = 0.2 },
+    { probe = "+1V8", measure = "max", from = 0.2600, to = 0.4600, max = 0.1 },   # U1 has run through its own order before the new start
+    { probe = "AVEE", measure = "max", from = 0.6200, max = -4.4 },   # then the screen starts again
+    { probe = "SCR_RESET", measure = "min", from = 0.6450, min = 1.6 },
+  ]

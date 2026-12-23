@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_sch: draw board D's three design sheets, put them on the root sheet and write frontpages.json.
+"""gen_sch: draw board D's four design sheets, put them on the root sheet and write frontpages.json.
 
 usage (from the repository root, KiCad's symbol libraries installed):
     python3 hw/display-board/gen/gen_sch.py
@@ -32,10 +32,11 @@ TOP, TI, MURATA, PANA, pt, m = G.TOP, G.TI, G.MURATA, G.PANA, G.pt, G.m
 FP_C, FP_C6, FP_C8 = G.FP_C, G.FP_C6, G.FP_C8
 G.R_MPN.update({'33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '2k2': 'ERJ-2RKF2201X', '4k7': 'ERJ-2RKF4701X',
                 '47k': 'ERJ-2RKF4702X', '121k': 'ERJ-2RKF1213X', '200k': 'ERJ-2RKF2003X', '73k2': 'ERJ-2RKF7322X',
-                '324k': 'ERJ-2RKF3243X', '68k1 0.1%': 'ERA-2AEB6812X', '10k7 0.1%': 'ERA-2AEB1072X'})
+                '324k': 'ERJ-2RKF3243X', '68k1 0.1%': 'ERA-2AEB6812X', '10k7 0.1%': 'ERA-2AEB1072X', '22R': 'ERJ-2RKF22R0X',
+                '97k6': 'ERJ-2RKF9762X'})
 G.C_PART.update({
-    '2u2': (FP_C, 'GRM155R61A225KE95D'), '4u7': (FP_C, 'GRM155R60J475ME47D'),
-    '10u': (FP_C6, 'GRM188R61A106KE69D'), '10u 16V': (FP_C6, 'GRM188R61C106KAALD'), '22u': (FP_C8, 'GRM21BR61A226ME44L')})
+    '1u': (FP_C, 'GRM155Z71A105KE01D'), '2u2': (FP_C, 'GRM155C81C225KE11D'), '4u7': (FP_C, 'GRM155C80J475MEAAD'),
+    '10n C0G': (FP_C, 'GRM1555C1E103JE01D'), '10u': (FP_C6, 'GRM188C81C106MA73D'), '22u': (FP_C8, 'GRM21BC81C226ME44L')})
 
 
 def ds(name):
@@ -52,7 +53,7 @@ def control_sheet(page):
                   'Datasheet': 'https://www.i-pex.com/product/cabline-ca-ii'})
     g.block(8, TOP, 52, 62, 'POD CABLE TO BOARD A', 'Pin n here is pin 31 - n on board A. Every coax shield and the shell are ground')
     j = g.put('J1', 14, 38, mirror='y', fields='above')
-    shape = {'POD_TE': 'input', 'POD_SDA': 'bidirectional', 'POD_SCL': 'bidirectional'}
+    shape = {'POD_SDA': 'bidirectional', 'POD_SCL': 'bidirectional'}
     vs = []
     for n in range(1, 31):
         x, y = g.pin(j, str(n))
@@ -60,7 +61,7 @@ def control_sheet(page):
         if net == 'GND':
             g.w((x, y), (x + 3, y))
             g.sh.power('GND', pt((x + 3, y)), 'right')
-        elif net == '+5V':
+        elif net == '+5V_IN':
             g.w((x, y), (x + 14, y))
             vs.append((x + 14, y))
         else:
@@ -69,19 +70,18 @@ def control_sheet(page):
     vs.sort(key=lambda p: p[1])
     g.w(vs[0], vs[-1])
     vx, vy = vs[-1]
-    g.w((vx, vy), (48, vy))
-    g.rail('+5V', (48, vy))
+    g.w((vx, vy), (40, vy))
+    g.gl('+5V_IN', (40, vy), 'right', 'output')
     g.flag((vx + 3, vy))
-    g.testpoint('5V', (vx + 6, vy))
-    g.cap('C1', '22u')
-    g.shunt('C1', 45, vy)
+    g.testpoint('5V IN', (vx + 6, vy))
     g.gnd(g.pin(j, 'MP'))
 
     # ---- sequencer
     g.block(56, TOP, 108, 62, 'POWER-UP SEQUENCER',
-            'U1 releases 1, 2, 3 at 30 ms steps when POD_EN rises and takes them back 3, 2, 1')
+            'U1 releases 1, 2, 3 at 30 ms steps when RUN rises and takes them back 3, 2, 1')
     g.add('U1', 'Power_Supervisor:LM3880', 'LM3880-1AB', 'Package_TO_SOT_SMD:SOT-23-6', 'LM3880MF-1AB/NOPB', TI, fields=ds('lm3880'))
     g.res('R1', '47k')
+    g.res('R16', '4k7')
     g.cap('C2', '100n')
     for r in ('R2', 'R3', 'R4'):
         g.res(r, '100k')
@@ -94,9 +94,12 @@ def control_sheet(page):
     g.w(v, (v[0], R5))
     g.shunt('C2', 68, R5)
     g.gnd(g.pin(u, 'GND'))
-    g.w((62, en[1]), en)
     g.gl('POD_EN', (62, en[1]), 'left', 'input')
-    g.shunt('R1', 66, en[1])
+    e = g.horiz('R16', 62, en[1], fields='above')
+    g.w(e, en)
+    g.shunt('R1', 67, en[1])
+    g.w((70, en[1]), (70, en[1] + 6))
+    g.gl('RUN', (70, en[1] + 6), 'down', 'output')
     for r, x, f, net in (('R2', 84, f1, 'EN_VDDI'), ('R3', 88, f2, 'EN_AVDD'), ('R4', 92, f3, 'EN_AVEE')):
         e = g.vert(r, x, R5)
         g.w(e, (x, f[1]))
@@ -104,10 +107,11 @@ def control_sheet(page):
         g.gl(net, (97, f[1]), 'right', 'output')
     g.note('R1 beats the 7 uA pull-up inside U1: an open cable leaves the screen off (0.33 V at EN, threshold 1.0 V).\n'
            'Order: 1.8 V, then +5.9 V, then -4.5 V, then reset is released. Off: reset first, then the reverse order.\n'
-           'Board A must keep 5 V up for 0.5 s after it takes POD_EN low.', 58, 54)
+           'RUN is POD_EN behind R16, so that the Shutdown sheet can take it low while board A still holds POD_EN high.\n'
+           'Board A keeps the 5 V up for 0.5 s after it takes POD_EN low. If the 5 V goes first, the Shutdown sheet takes over.', 58, 54)
 
     # ---- reset
-    g.block(112, TOP, 159, 62, 'RESET GATE', 'Reset leaves low only when POD_EN is high, all rails are up and board A releases it')
+    g.block(112, TOP, 159, 62, 'RESET GATE', 'Reset leaves low only when RUN is high, all rails are up and board A releases it')
     g.add('U6', '74xGxx:74LVC1G17', '74LVC1G17', 'Package_TO_SOT_SMD:SOT-353_SC-70-5', 'SN74LVC1G17DCKR', TI, fields=ds('sn74lvc1g17'))
     g.add('U5', '74xGxx:74LVC1G11', '74LVC1G11', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'SN74LVC1G11DCKR', TI, fields=ds('sn74lvc1g11'))
     g.res('R5', '100k')
@@ -130,7 +134,7 @@ def control_sheet(page):
     h = g.put('U5', 138, 43, fields='br')
     i1, i3, i6, o, vc = g.pin(h, '1'), g.pin(h, '3'), g.pin(h, '6'), g.pin(h, '4'), g.pin(h, '5')
     g.w((145, y[1]), (145, 33), (128, 33), (128, i6[1]), i6)
-    g.gl('POD_EN', (124, i1[1]), 'left', 'input')
+    g.gl('RUN', (124, i1[1]), 'left', 'input')
     g.w((124, i1[1]), i1)
     g.gl('POD_RESET', (124, i3[1]), 'left', 'input')
     g.w((124, i3[1]), i3)
@@ -175,7 +179,158 @@ def control_sheet(page):
     return g
 
 
-# ================================================================ sheet 2: supplies
+# ================================================================ sheet 2: shutdown when the 5 V goes away
+def shutdown_sheet(page):
+    g = G.Page('Shutdown', 'shutdown.kicad_sch', page, ('Energy store, watch on the cable voltage, timer:', 'the screen goes down in order when a plug is pulled.'))
+    # ---- input
+    g.block(8, TOP, 76, 47, 'INPUT SWITCH AND ENERGY STORE', 'U10 lets current in and none back out, so C60 and C61 can feed this board while it shuts the screen down')
+    g.add('U10', 'fn_power_management:NID5100GW', 'NID5100', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'NID5100GWH', 'Nexperia')
+    g.cap('C6', '1u')
+    g.cap('C1', '22u')
+    for c in ('C60', 'C61'):
+        g.add(c, 'Device:C_Polarized', '220u', 'Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B', 'T520B227M006ATE045', 'KEMET',
+              fields={'Description': '220 uF 6.3 V polymer tantalum, 45 mohm, 2.1 mm high, -55 to 105 C'})
+    R = 27
+    u = g.put('U10', 32, R + 1, fields='above')
+    vin, ce, st, out = (g.pin(u, k) for k in ('1', '3', '5', '6'))
+    g.gl('+5V_IN', (17, R), 'left', 'input')
+    g.w((17, R), vin)
+    g.shunt('C6', 21, R)
+    g.w(ce, (ce[0] - 1, ce[1]), (ce[0] - 1, 32))
+    g.gnd((ce[0] - 1, 32))
+    g.nc(st)
+    g.gnd(g.pin(u, '2'))
+    g.w(out, (66, R))
+    for c, x in (('C60', 42), ('C61', 48), ('C1', 54)):
+        g.shunt(c, x, R)
+    g.testpoint('5V', (61, R))
+    g.rail('+5V', (66, R))
+    g.note('U10 holds 31 mV across itself at a light load and lets go before the current can turn round.\n'
+           'A part that waits for 0.5 A backwards would let board A empty the store.', 10, 40)
+
+    # ---- watch
+    g.block(80, TOP, 159, 47, 'WATCH ON THE CABLE VOLTAGE',
+            'CABLE_OK falls 30 us after +5V_IN goes under 4.36 V = 0.405 V x (1 + R12 / R13), and stays low for 0.18 to 0.42 s')
+    for ref, v in (('U8', 'TPS3808EG01'), ('U9', 'TPS3808EG01')):
+        g.add(ref, 'fn_power_management:TPS3808DBV_OD', v, 'Package_TO_SOT_SMD:SOT-23-6', 'TPS3808EG01DBVR', TI, fields=ds('tps3808e'))
+    for r, v in (('R12', '97k6'), ('R13', '10k'), ('R14', '100k'), ('R15', '100k'), ('R17', '47k'), ('R18', '47k'), ('R19', '100k'),
+                 ('R27', '22R'), ('R28', '22R'), ('R29', '100k')):
+        g.res(r, v)
+    g.cap('C7', '100n')
+    g.cap('C8', '100n')
+    g.cap('C9', '10n C0G')
+    for d in ('D1', 'D2'):
+        g.add(d, 'Device:D_Schottky', 'RB521CS30L', 'Diode_SMD:D_SOD-882', 'RB521CS30L,315', 'Nexperia')
+    T = 21
+    g.gl('+5V_IN', (86, 24), 'left', 'input')
+    g.w((86, 24), (88, 24))
+    e = g.vert('R12', 88, 24)
+    u = g.put('U8', 105, 29, fields='br')
+    sense, mr, ct, vdd, rst = (g.pin(u, k) for k in ('5', '3', '4', '6', '1'))
+    g.w(e, (88, sense[1]), sense)
+    g.gnd(g.vert('R13', 88, sense[1]))
+    g.pwr('+5V', (95, mr[1]), 'left')
+    g.w((95, mr[1]), mr)
+    g.w((96, mr[1]), (96, ct[1] + 1), (97, ct[1] + 1))
+    e = g.horiz('R29', 97, ct[1] + 1, fields='below')
+    g.w(e, (e[0], ct[1]), ct)
+    g.gnd(g.pin(u, '2'))
+    g.rail('+5V', (105, T))
+    g.w((105, T), vdd)
+    g.w((105, T), (117, T))
+    g.shunt('C7', 111, T)
+    e = g.vert('R14', 117, T)
+    g.w(e, (117, rst[1]))
+    g.w(rst, (131, rst[1]))
+    g.lab('CABLE_OK', (119, rst[1]))
+    for d, y, net in (('D1', rst[1], 'EN_AVEE'), ('D2', rst[1] + 5, 'RUN')):
+        t = g.put(d, 132.5, y, fields='above')
+        k, a = g.pin(t, 'K'), g.pin(t, 'A')
+        assert k == (131, y), (d, k)
+        g.w(a, (138, y))
+        g.gl(net, (138, y), 'right', 'output')
+    g.w((129, rst[1]), (129, rst[1] + 5), (131, rst[1] + 5))
+    g.note('Low, it takes RUN down (reset falls at once) and switches the -4.5 V supply off.\n'
+           'High again, the screen starts anew by itself if board A still holds POD_EN high.', 110, 40)
+
+    # ---- timer
+    g.block(8, 51, 76, 76, 'TIMER FOR AVDD', 'EN_AVDD goes low 2.2 to 2.9 ms after CABLE_OK: R15 x C9 x ln(+5V / 0.405 V)')
+    u = g.put('U9', 42, 63, fields='br')
+    sense, mr, ct, vdd, rst = (g.pin(u, k) for k in ('5', '3', '4', '6', '1'))
+    g.w((13, sense[1]), (18, sense[1]))
+    g.lab('CABLE_OK', (13, sense[1]))
+    e = g.horiz('R15', 18, sense[1], fields='above')
+    g.w(e, sense)
+    g.lab('AVDD_TIMER', (29, sense[1]))
+    g.shunt('C9', 24, sense[1])
+    g.pwr('+5V', (34, mr[1]), 'left')
+    g.w((34, mr[1]), mr)
+    g.nc(ct)
+    g.gnd(g.pin(u, '2'))
+    g.rail('+5V', (42, 57))
+    g.w((42, 57), vdd)
+    g.w((42, 57), (48, 57))
+    g.shunt('C8', 48, 57)
+    g.w(rst, (58, rst[1]))
+    g.gl('EN_AVDD', (58, rst[1]), 'right', 'output')
+    g.note('CT open: U9 lets EN_AVDD go again 20 ms after CABLE_OK is back.', 10, 72)
+
+    # ---- the switches that empty the supplies
+    g.block(80, 51, 159, 76, 'SWITCHES THAT EMPTY AVEE AND AVDD', 'Without them the capacitors would hold AVEE and AVDD up for tens of milliseconds')
+    for q in ('Q3', 'Q4'):
+        for unit in (1, 2):
+            g.add(q, 'Transistor_FET:PMDT290UCE', 'SSM6L36FE', 'Package_TO_SOT_SMD:SOT-563', 'SSM6L36FE,LM', 'Toshiba', unit=unit,
+                  fields={'Description': 'N and P channel MOSFET pair, 20 V, 0.5 A and 0.33 A, ES6. Same pins as the PMDT290UCE of the symbol',
+                          'Datasheet': 'https://toshiba.semicon-storage.com/info/SSM6L36FE_datasheet_en_20140301.pdf?did=11223&prodName=SSM6L36FE'})
+    for q, x, net, rtop, rbot in (('Q3', 92, None, 'R17', 'R18'), ('Q4', 128, 'EN_AVDD', None, 'R19')):
+        p = g.put(q, x, 58, unit=2, fields='right')
+        gp, sp, dp = g.pin(p, '5'), g.pin(p, '4'), g.pin(p, '3')
+        if net:
+            g.gl(net, (gp[0] - 2, gp[1]), 'left', 'input')
+        else:
+            g.lab('CABLE_OK', (gp[0] - 2, gp[1]), 'left')
+        g.w((gp[0] - 2, gp[1]), gp)
+        g.pwr('+5V', sp)
+        n = g.put(q, x + 11, 65, unit=1, fields='right')
+        gn, sn, dn = g.pin(n, '2'), g.pin(n, '1'), g.pin(n, '6')
+        if rtop:
+            e = g.vert(rtop, dp[0], dp[1] + 0.5)
+            g.w(dp, (dp[0], dp[1] + 0.5))
+        else:
+            e = dp
+        g.w(e, (dp[0], gn[1]), gn)
+        e = g.vert(rbot, dp[0], gn[1] + 0.5)
+        g.w((dp[0], gn[1]), (dp[0], gn[1] + 0.5))
+        top = 'R27' if q == 'Q3' else 'R28'
+        e2 = g.vert(top, dn[0], dn[1] - 3.5)
+        g.w(e2, dn)
+        if q == 'Q3':                                       # ground through R27 into AVEE
+            g.w((dn[0], dn[1] - 3.5), (dn[0] + 4, dn[1] - 3.5))
+            g.gnd((dn[0] + 4, dn[1] - 3.5))
+            y = 71
+            g.w(e, (dp[0], y), (sn[0] + 4, y))
+            g.w(sn, (sn[0], y))
+            g.gl('AVEE', (sn[0] + 4, y), 'right', 'input')
+        else:
+            g.w((dn[0], dn[1] - 3.5), (dn[0] + 4, dn[1] - 3.5))
+            g.gl('AVDD', (dn[0] + 4, dn[1] - 3.5), 'right', 'input')
+            g.gnd(e)
+            g.gnd(sn)
+
+    g.callout('WHEN A PLUG IS PULLED\n'
+              'Reset falls and AVEE goes to ground at once. 2.2 ms later at the earliest AVDD follows, and 1.8 V stands until the store '
+              'is empty. That is the order the maker of the screen asks for, with time to spare. It is the same for '
+              'the battery plug, the pod cable and a 5 V that board A switches off too early.', 8, 79, 50, 'critical')
+    g.callout('WHAT BOARD A HAS TO KNOW\n'
+              'POD_EN counts only 0.18 to 0.42 s after the 5 V has come up. After a dip under 4.36 V the screen has lost its '
+              'settings: take POD_EN low, wait 0.5 s, start it anew.', 61, 79, 47, 'info')
+    g.callout('THE FIRST MOMENT\n'
+              'C60 and C61 draw about 1.5 A for 2 ms when board A switches the 5 V on. Its two load switches can do that, one '
+              'after the other.', 111, 79, 48, 'info')
+    return g
+
+
+# ================================================================ sheet 3: supplies
 def supply_sheet(page):
     g = G.Page('Supplies', 'supplies.kicad_sch', page, ('1.8 V buck, +5.9 V boost and regulator,', '-4.5 V inverter.'))
     # ---- 1.8 V
@@ -217,7 +372,7 @@ def supply_sheet(page):
             'AVDD of the screen, 0.18 A at most. 0.8 V x (1 + R20 / R21) = 5.89 V, 5.82 to 5.96 V over temperature')
     g.add('U4', 'Regulator_Linear:TLV76701DRVx', 'TLV76701', 'Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm', 'TLV76701DRVR', TI, fields=ds('tlv767'))
     g.cap('C13', '1u')
-    g.cap('C14', '10u 16V')
+    g.cap('C14', '10u')
     g.res('R20', '68k1 0.1%')
     g.res('R21', '10k7 0.1%')
     u = g.put('U4', 108, 28, fields='tl')
@@ -239,14 +394,14 @@ def supply_sheet(page):
     g.shunt('C14', 125, out[1])
     g.testpoint('AVDD', (133, out[1]))
     g.note('The screen accepts a window of only 0.2 V here. The converter alone is 3 % wide,\n'
-           'so it makes 6.6 V and U4, 1 % and quiet, takes it down. U4 also discharges AVDD.', 82, 41)
+           'so it makes 6.6 V and U4, 1 % and quiet, takes it down. Q4 on the Shutdown sheet empties AVDD.', 82, 41)
 
     # ---- boost
     g.block(8, 51, 76, 76, '+6.6 V BOOST', 'U3 feeds U4. 0.795 V x (1 + R22 / R23) = 6.61 V, 1 MHz. Off, it cuts the path from 5 V')
     g.add('U3', 'Regulator_Switching:TLV61046ADB', 'TLV61046A', 'Package_TO_SOT_SMD:SOT-23-6', 'TLV61046ADBVR', TI, fields=ds('tlv61046a'))
     g.add('L2', 'Device:L', '4u7', 'Inductor_SMD:L_1008_2520Metric', 'DFE252012F-4R7M=P2', MURATA,
           fields={'Description': '4.7 uH, 1.5 A rated, 2.1 A saturation, 0.19 ohm max, 2.5 x 2.0 x 1.2 mm'})
-    for c, v in (('C20', '10u'), ('C21', '10u 16V'), ('C22', '10u'), ('C23', '1u'), ('C24', '10u 16V'), ('C25', '10u 16V')):
+    for c, v in (('C20', '10u'), ('C21', '10u'), ('C22', '10u'), ('C23', '1u'), ('C24', '10u'), ('C25', '10u')):
         g.cap(c, v)
     for r, v in (('R22', '73k2'), ('R23', '10k'), ('R24', '324k'), ('R25', '121k'), ('R26', '2k2')):
         g.res(r, v)
@@ -307,10 +462,10 @@ def supply_sheet(page):
     g.testpoint('AVEE', (138, out[1]))
 
     g.callout('WHAT IT DRAWS\n'
-              'All-white at full brightness the screen takes about 1.9 W from AVDD and AVEE and 0.36 W at 1.8 V: *0.55 A* from the 5 V '
+              'All-white at full brightness the screen takes about 1.9 W from AVDD and AVEE and 0.36 W at 1.8 V: 0.55 A from the 5 V '
               'of the cable (limit 0.6 A). At night brightness it is a small part of that.', 8, 79, 46, 'info')
     g.callout('AVEE FOLLOWS THE CABLE VOLTAGE AT FULL LOAD\n'
-              'U7 can only give what it is fed, less about 0.45 V at 0.18 A. With 4.75 V here an all-white picture gets -4.2 V, still '
+              'U7 can only give what it is fed, less about 0.45 V at 0.18 A. With 4.75 V at the cable an all-white picture gets -4.2 V, still '
               'inside the -4 to -5.5 V the sellers publish. 5.3 V from board A keeps -4.5 V always (Q-66).', 57, 79, 50, 'info')
     g.callout('FIRST POWER-UP\n'
               'Without the screen: raise POD_EN and check 1.80 V, 5.89 V, -4.5 V in that order at 30 ms steps, then '
@@ -318,7 +473,7 @@ def supply_sheet(page):
     return g
 
 
-# ================================================================ sheet 3: the screen
+# ================================================================ sheet 4: the screen
 def screen_sheet(page):
     g = G.Page('Screen', 'screen.kicad_sch', page, ('1.03 inch micro-OLED, 81 way tail,', 'its own regulators\' capacitors.'))
     g.add('J2', 'fn_connectors:Screen_1.03in_81pin', 'SCREEN', 'Connector_FFC-FPC:JAE_FF0881SA1_2Rows-81Pins_P0.40mm_Horizontal', 'FF0881SA1',
@@ -387,27 +542,25 @@ def screen_sheet(page):
             g.lab(net, (x - 3, y))
 
     # ---- interface select and frame signal
-    g.block(8, 66, 76, 92, 'INTERFACE SELECT AND FRAME SIGNAL', 'IM0 high: commands over I2C or MIPI. Pictures always come over MIPI')
+    g.block(8, 66, 76, 92, 'INTERFACE SELECT AND SPARE SIGNALS', 'IM0 high: commands over I2C or MIPI. Pictures always come over MIPI')
     g.res('R30', '10k')
-    g.res('R31', '33R')
     g.res('R32', '100k')
     g.pwr('+1V8', (16, 76))
     e = g.vert('R30', 16, 76)
     g.w(e, (16, 80), (20, 80))
     g.lab('IM0', (20, 80))
-    g.w((30, 78), (36, 78))
+    g.w((30, 78), (46, 78))
     g.lab('SCR_GPIO', (30, 78))
-    e = g.horiz('R31', 36, 78, fields='above')
-    g.w(e, (48, 78))
-    g.gl('POD_TE', (48, 78), 'right', 'output')
-    g.shunt('R32', 44, 78)
+    g.shunt('R32', 41, 78)
+    g.testpoint('GPIO', (46, 78))
     g.w((60, 78), (68, 78))
     g.lab('OCP_OUT', (60, 78))
     g.testpoint('OCP', (68, 78))
-    g.note('Which pad gives the frame signal is not stated: the general purpose pin is the likely one (Q-67).\n'
-           'The FPGA times the picture itself, so nothing depends on it.', 10, 86)
+    g.note('The general purpose pin may give a frame signal (Q-67). The FPGA times the picture itself, so nothing depends\n'
+           'on it: it ends on a test pad, and its wire in the pod cable carries 5 V instead.', 10, 86)
     g.callout('SCREEN CARE\nThe rails must come and go in order: a wrong order can kill the panel. The sequencer does it without '
-              'firmware. Pulling the pod cable while the screen runs skips the order: lower POD_EN first.', 80, 66, 60, 'critical')
+              'firmware. If the battery plug or the pod cable is pulled while the screen runs, the Shutdown sheet does it from the '
+              'board\'s own energy store.', 80, 66, 60, 'critical')
     g.testpoint('GND', (84, 84))
     g.w((84, 84), (87, 84))
     g.gnd((87, 84))
@@ -421,6 +574,7 @@ OVERVIEW = [
     '- Two MIPI DSI ports of four lanes, straight through, 100 ohm.',
     '- 1.8 V, +5.9 V and -4.5 V from the 5 V of the cable, switched on and off in the screen\'s order by a sequencer.',
     '- Reset is held low in hardware until all rails are up. I2C is cut off while the screen is off.',
+    '- When the battery plug or the pod cable is pulled, the board\'s own energy store brings the screen down in the same order.',
     '- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md.',
 ]
 ORDERING = [
@@ -439,12 +593,15 @@ def front_pages():
         'status': 'DRAFT', 'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
         'overview': OVERVIEW,
         'sheets': {'Cable and sequencing': 'pod cable, power-up order, reset gate, I2C isolation',
+                   'Shutdown': 'energy store and the order of the supplies when a plug is pulled',
                    'Supplies': '1.8 V buck, 6.6 V boost and 5.9 V regulator, -4.5 V inverter',
                    'Screen': 'the 81-way screen connector and its capacitors'},
         'ordering': ORDERING,
         'labels': {'J1': ['BOARD A', '30 way micro-coax pod cable to board A'], 'J2': ['SCREEN', '81 way tail of the 1.03 inch screen']},
         'positions': 'Outline, holes and connector places are mechanical/ecad/display-board_* (Onshape v0.4).',
-        'revisions': [['0.1', 'First draft: schematic and layout generated by hw/display-board/gen.', '2026-12-22', '${FAB}; draft, not ordered']],
+        'revisions': [['0.1', 'First draft: schematic and layout generated by hw/display-board/gen.', '2026-12-22', '${FAB}; draft, not ordered'],
+                      ['0.1', 'Shutdown sheet, two legs at the lower edge for it, a third contact for the 5 V, capacitors for the cold.',
+                       '2026-12-23', '${FAB}; draft, not ordered']],
         'revisions_note': 'Oldest first. The rows are in hw/display-board/gen/gen_sch.py.',
     }
     with io.open(os.path.join(BOARD, 'frontpages.json'), 'w', encoding='utf-8', newline='\n') as f:
@@ -453,7 +610,7 @@ def front_pages():
 
 def main():
     pages, warnings = [], []
-    for i, build in enumerate((control_sheet, supply_sheet, screen_sheet)):
+    for i, build in enumerate((control_sheet, shutdown_sheet, supply_sheet, screen_sheet)):
         p = build(i + 3)
         warnings += ['%s: %s' % (p.filename, w) for w in p.sh.save(quiet=True)]
         pages.append(p)
