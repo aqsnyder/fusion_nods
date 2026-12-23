@@ -16,7 +16,7 @@ The rows are sorted for kitting and for finding a part. The parts side comes fir
 | Row | Part number | Value | Package | Side | References | Quantity | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | GRM1555C1H121JA01D | 120p | 0402 | Parts | C6 | 1 |  |
-| 2 | GRM155R61A105KE15D | 1u | 0402 | Parts, Core | C9, C13, C14, C16 | 4 |  |
+| 2 | GRM155Z71A105KE01D | 1u | 0402 | Parts, Core | C9, C13, C14, C16 | 4 |  |
 | 3 | GRM1555C1H221JA01D | 220p | 0402 | Parts | C10 | 1 | 220 pF: it sets the rise of the core's supply. A higher value makes it slower than the 1 ms FLIR allows. |
 | 4 | GRM155R71C104KA88D | 100n | 0402 | Parts, Core | C17-C20, C24-C30 | 11 |  |
 | 5 | ERJ-2RKF5101X | 5k1 | 0402 | Parts | R1, R2 | 2 |  |
@@ -27,13 +27,13 @@ The rows are sorted for kitting and for finding a part. The parts side comes fir
 | 10 | ERJ-2RKF1001X | 1k | 0402 | Parts | R12, R13 | 2 |  |
 | 11 | ERJ-2RKF1000X | 100R | 0402 | Parts | R14, R18 | 2 |  |
 | 12 | ERJ-2GE0R00X | 0R | 0402 | Parts | R24 | 1 |  |
-| 13 | GRM188R71E105KA12D | 1u 25V | 0603 | Parts | C1, C2 | 2 |  |
-| 14 | GRM188R61A106KE69D | 10u | 0603 | Parts, Core | C3, C4, C12, C15 | 4 |  |
+| 13 | C0603C105K3RACTU | 1u 25V | 0603 | Parts | C1, C2 | 2 |  |
+| 14 | GRM188C81C106MA73D | 10u | 0603 | Parts, Core | C3, C4, C12, C15 | 4 |  |
 | 15 | 150060GS75000 | green | 0603 | Parts | D1 | 1 | Green: the core's supply is on. |
 | 16 | BLM18KG121TN1D | 120R 3A | 0603 | Parts | FB1 | 1 |  |
 | 17 | EXB-28V330JX | 33R | R_Array_Convex_4x0402 | Parts | RN1-RN6 | 6 |  |
 | 18 | TPS62826ADMQR | TPS62826A | Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm_P0.5mm | Parts | U1 | 1 |  |
-| 19 | GRM21BR61A226ME44L | 22u | 0805 | Parts | C5, C7, C8, C11 | 4 |  |
+| 19 | GRM21BC81C226ME44L | 22u | 0805 | Parts | C5, C7, C8, C11 | 4 |  |
 | 20 | DFE201610E-R47M=P2 | 470n | L_Murata_DFE201610P | Parts | L1 | 1 |  |
 | 21 | TPS25200DRVR | TPS25200 | WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm | Parts | U4 | 1 |  |
 | 22 | TPS22918DBVR | TPS22918 | SOT-23-6 | Parts | U2 | 1 |  |

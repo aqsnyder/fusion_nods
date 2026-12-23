@@ -9,7 +9,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | USB pair (pair) | 90 | 90.6 | +0.7 | 37.5 | 4.7 | 5.0 | ok |
 | Pixel clock | – | 47.2 | – | 36.8 | – | – | no target |
 
-No line has moved since the record of 2026-12-22 13:28 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-22 13:54 UTC (the board file has changed since).
 
 ## USB pair
 
@@ -64,11 +64,11 @@ No line has moved since the record of 2026-12-22 13:28 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `thermal-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `4d0d80600799e8ff3aa5e931552c985846530b64d46d3f96a72093be2e8365f6` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `thermal-flex.physics.toml` (SHA-256 `96727b7c49a721c0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all thermal-flex.kicad_pcb` |
-| Run at | 2026-12-22 13:54:48 UTC |
+| Run at | 2026-12-23 09:40:24 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

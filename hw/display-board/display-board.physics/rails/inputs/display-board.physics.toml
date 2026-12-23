@@ -34,8 +34,20 @@ max_nH = 3
 # U3 0.18 A x 6.61 V / 86 % / 4.75 V = 0.29 A. U7 0.18 A. U2 0.36 W / 88 % / 4.75 V = 0.09 A.
 
 [[rail]]
-name = "+5V: J1 to the three converters"
-from = ["J1:3", "J1:4"]
+name = "+5V_IN: J1's three contacts to U10"
+from = ["J1:3", "J1:4", "J1:5"]
+loads = { "U10:1" = 0.56 }
+max_drop_mV = 10
+
+[[rail]]
+name = "+5V: U10 to the three converters"
+from = ["U10:6"]
+loads = { "L2:1" = 0.29, "U7:1" = 0.18, "U2:3" = 0.09 }
+max_drop_mV = 20
+
+[[rail]]
+name = "+5V: the store to the three converters, after a plug is pulled"
+from = ["C60:1", "C61:1"]
 loads = { "L2:1" = 0.29, "U7:1" = 0.18, "U2:3" = 0.09 }
 max_drop_mV = 20
 
@@ -67,28 +79,28 @@ max_drop_mV = 30
 mesh = 0.3
 
 # Losses (estimates): U3 0.16 W and L2 0.03 W, U4 (6.61 - 5.89) V x 0.18 A = 0.13 W, U7 (5.2 - 4.5) V x 0.18 A = 0.13 W,
-# U2 0.04 W, L1 0.01 W. The closed pod is taken as still air at 40 C on both sides. The screen's own heat is not on it.
+# U2 0.04 W, L1 0.01 W, U10 0.56 A through 0.1 ohm = 0.03 W. The closed pod is taken as still air at 40 C on both sides. The screen's own heat is not on it.
 # In still air alone a white picture without end is too much, so that case is there to show it, without a limit. An
 # ordinary picture lights far less: 40 % average is taken, with the losses in proportion. The last case has a soft pad
 # from the bare back to the screen's carrier plate. The CAD model v0.7 has three, together about 0.7 W/K; the case takes
 # a seventh of that, 100 W/m2K over the whole face, against a pod 24 K above still air (the CAD thread's estimate).
 [[heat]]
 name = "All-white picture at full brightness without end, still air at 40 C, no pad"
-watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01 }
+watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01, "U10" = 0.03 }
 rails = true
 ambient_C = 40
 h_W_m2K = 8
 
 [[heat]]
 name = "Picture at 40 % average, full brightness, still air at 40 C, no pad"
-watts = { "U3" = 0.07, "L2" = 0.01, "U4" = 0.055, "U7" = 0.055, "U2" = 0.04, "L1" = 0.01 }
+watts = { "U3" = 0.07, "L2" = 0.01, "U4" = 0.055, "U7" = 0.055, "U2" = 0.04, "L1" = 0.01, "U10" = 0.03 }
 ambient_C = 40
 h_W_m2K = 8
 max_C = 85
 
 [[heat]]
 name = "All-white picture without end, soft pads on the back to a pod at 64 C"
-watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01 }
+watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01, "U10" = 0.03 }
 rails = true
 ambient_C = 64
 h_top_W_m2K = 8

@@ -21,13 +21,15 @@ R_MPN = {'33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '240R': 'ERJ-2RKF2400X
          '40k2': 'ERJ-2RKF4022X', '42k2': 'ERJ-2RKF4222X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
          '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '249k': 'ERJ-2RKF2493X',
          '390k': 'ERJ-2RKF3903X'}
+# Series that are made for new designs and stand 125 C (X7S, X7R) or 105 C (X6S), hw/lib/CHECKED.md and docs/part-forecast.md. Murata where no
+# maker is named
 C_PART = {'470p': (FP_C, 'GRM1555C1H471JA01D'), '4n7': (FP_C, 'GRM155R71H472KA01D'),
           '10n': (FP_C, 'GRM155R71E103KA01D'), '100n': (FP_C, 'GRM155R71C104KA88D'),
-          '1u': (FP_C, 'GRM155R61A105KE15D'), '4u7': (FP_C6, 'GRM188R61A475KE15D'),
-          '1u 25V': (FP_C6, 'GRM188R71E105KA12D'), '10u': (FP_C6, 'GRM188R61A106KE69D'),
-          '10u 25V': (FP_C8, 'GRM21BR61E106KA73L'), '22u': (FP_C8, 'GRM21BR61A226ME44L'),
-          '1u 0201': ('Capacitor_SMD:C_0201_0603Metric', 'GRM033R60J105MEA2D'),
-          '22u 6V3': (FP_C6, 'GRM188R60J226MEA0D')}
+          '1u': (FP_C, 'GRM155Z71A105KE01D'), '4u7': (FP_C6, 'GRM188Z71A475KE15D'),
+          '1u 25V': (FP_C6, 'C0603C105K3RACTU', 'KEMET'), '10u': (FP_C6, 'GRM188C81C106MA73D'),
+          '10u 25V': (FP_C8, 'GRM21BZ71E106KE15L'), '22u': (FP_C8, 'GRM21BC81C226ME44L'),
+          '1u 0201': ('Capacitor_SMD:C_0201_0603Metric', 'GRM033C81A105ME05D'),
+          '22u 6V3': (FP_C6, 'CL10X226MQ8QRWC', 'Samsung')}
 
 # FPGA supply pin name -> net
 FPGA_SUPPLY = {
@@ -105,8 +107,8 @@ BOARD_F = ('GND', 'GND', 'VBAT', 'VBAT', None, 'LED_TEMP', 'FLOOD_STROBE', 'SPOT
 
 
 def pod(side):
-    n = {27: 'VPOD_' + side, 28: 'VPOD_' + side, 4: 'GND', 9: 'GND', 22: 'GND', 'MP': 'GND'}
-    for k, s in ((1, 'EN'), (25, 'TE'), (26, 'RST_N'), (29, 'SDA'), (30, 'SCL')):
+    n = {26: 'VPOD_' + side, 27: 'VPOD_' + side, 28: 'VPOD_' + side, 4: 'GND', 9: 'GND', 22: 'GND', 'MP': 'GND'}
+    for k, s in ((1, 'EN'), (25, 'RST_N'), (29, 'SDA'), (30, 'SCL')):
         n[k] = 'POD_%s_%s' % (side, s)
     for port, firsts in ((1, (2, 5, 7, 10, 12)), (2, (14, 16, 18, 20, 23))):
         for lane, first in zip('12345', firsts):                 # which lane each pair carries is set in the gateware
@@ -181,11 +183,11 @@ def parts():
         add(ref, 'Device:R', value, FP_R, R_MPN[value], PANA, {1: a, 2: b})
 
     def c(ref, value, a, b='GND'):
-        fp, mpn = C_PART[value]
-        add(ref, 'Device:C', value, fp, mpn, MURATA, {1: a, 2: b})
+        fp, mpn, mfr = (C_PART[value] + (MURATA,))[:3]
+        add(ref, 'Device:C', value, fp, mpn, mfr, {1: a, 2: b})
 
     # ---- the chips
-    add('U1', 'fn_mcus_soc:Ti180J484', 'TI180J484C4', None, 'TI180J484C4', 'Efinix', fpga_nets())
+    add('U1', 'fn_mcus_soc:Ti180J484', 'TI180J484I3', None, 'TI180J484I3', 'Efinix', fpga_nets())
     add('U2', 'fn_memory_storage:LPDDR4_x32_200ball', 'IS43LQ32256B', None, 'IS43LQ32256B-053BLI', 'ISSI', dram_nets())
     add('U3', 'Memory_Flash:W25Q128JVP', 'W25Q128JW', 'Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm', 'W25Q128JWPIQ',
         'Winbond', {1: 'CFG_SS_N', 2: 'CFG_D1', 3: 'CFG_D2', 4: 'GND', 5: 'CFG_D0', 6: 'CFG_CCK', 7: 'CFG_D3',
@@ -203,7 +205,7 @@ def parts():
 
     # ---- input: battery, USB-C, power multiplexer
     add('J1', 'Connector_Generic_MountingPin:Conn_01x06_MountingPin', 'BATTERY',
-        'fn_connectors:Molex_Pico-EZmate_78171-0006', '78171-0006', 'Molex',
+        'fn_connectors:Molex_Pico-EZmate_78171-0006', '78171-5006', 'Molex',
         {1: 'VBAT', 2: 'VBAT', 3: 'GND', 4: 'GND', 5: 'BAT_SCL', 6: 'BAT_SDA', 'MP': 'GND'})
     add('D1', 'Device:D_Zener', 'SMF9.0A', 'Diode_SMD:D_SMF', 'SMF9.0A', 'Littelfuse', {1: 'VBAT', 2: 'GND'},
         Description='TVS, unidirectional, 9 V standoff, 15.4 V clamp, SOD-123FL. Pad 1 is the cathode',

@@ -30,3 +30,4 @@ gateware/
 - The register map is one source file that generates both the RTL and the firmware header.
 - Each block has a simulation that runs in CI before it is used on hardware.
 - Keep the two-eye design building from the start, so a resource problem on the Ti180 shows early (Q-15).
+- On board A, set the memory's terminations and drive strengths in Efinity [as calculated](../hw/main-board/README.md#the-memory-lines-at-full-speed). The terminations start switched off.

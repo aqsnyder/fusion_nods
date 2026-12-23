@@ -2,7 +2,7 @@
 
 **✓ 1 analysis run; all 4 limits met**
 
-Placeholder models: J2 (0781715006): the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess; U2 (TPS92200D1DDCR): TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses. Results that depend on these parts are estimates until the maker's models replace them.
+Placeholder models: J2 (78171-5006): the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess; U2 (TPS92200D1DDCR): TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses. Results that depend on these parts are estimates until the maker's models replace them.
 
 8 parts of `ui-board.kicad_sch` simulated in ngspice 42. Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
 
@@ -19,7 +19,7 @@ Placeholder models: J2 (0781715006): the LEDs on the cable, fitted to 1.55 V typ
 | Start and stop, full pack 8.4 V | highest at `U2.1` | 100 mV | at most 0.14 | same | ✓ |
 | Start and stop, full pack 8.4 V | highest at `U2.1` from 0.0016 s to 0.002 s | 800 µV | at most 0.005 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 12:24 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-23 09:48 UTC (same schematic, sidecar and models).
 
 ## Start and stop, full pack 8.4 V
 
@@ -49,10 +49,10 @@ A transient run from 0 to 2 ms.
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
 | C33 | 10u 25V | GRM188R61E106MA73D | built in | simulated |
-| C34 | 100n 50V | GRM155R71H104KE14D | built in | simulated |
-| C35 | 100n 50V | GRM155R71H104KE14D | built in | simulated |
+| C34 | 100n 50V | CC0402KRX7R9BB104 | built in | simulated |
+| C35 | 100n 50V | CC0402KRX7R9BB104 | built in | simulated |
 | C36 | 10u 25V | GRM188R61E106MA73D | built in | simulated |
-| J2 | LEDS | 0781715006 | `LIGHTS` from `inline`; PLACEHOLDER: the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess | simulated |
+| J2 | LEDS | 78171-5006 | `LIGHTS` from `inline`; PLACEHOLDER: the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess | simulated |
 | L2 | 4u7 | DFE252012F-4R7M=P2 | inductor (henry 4.7e-06, ohm 0.19) | simulated |
 | R35 | 0R11 | ERJ-3BSFR11V | built in | simulated |
 | U2 | TPS92200D1 | TPS92200D1DDCR | `TPS92200D1` from `tps92200d1.lib`; PLACEHOLDER: TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses | simulated |
@@ -62,14 +62,14 @@ A transient run from 0 to 2 ms.
 |  |  |
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `5eca5e1ec87133f2…` |
-| Schematic commit | `1c45ea75496a` |
+| Schematic checksum (SHA-256, all sheets) | `438bca4d57d223b3…` |
+| Schematic commit | `d1dfba15d968` |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `d457318761c049f6…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 12:43 UTC |
-| Command | `kicad-spice run hw/ui-board/ui-board.kicad_sch` |
+| Run at | 2026-12-23 09:53 UTC |
+| Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

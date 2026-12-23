@@ -10,8 +10,9 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 <br><sub>The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
 </p>
 
-**Status (2026-12-22):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
-and all nine boards are drawn and routed in KiCad and fitted to the model. Nothing is built, ordered or measured yet.
+**Status (2026-12-23):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
+and all nine boards are drawn and routed in KiCad and fitted to the model. Water, cold, heat and knocks are calculated on every part, and so is
+[aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built, ordered or measured yet.
 
 **The whole project in one PDF:** [fusion-nods.pdf](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf),
 for anyone, no account needed. It is rebuilt from this repository after every change ([how](master-doc/README.md)).
@@ -30,15 +31,16 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | | Final binocular unit | Monocular bench prototype (first) |
 |---|---|---|
 | Thermal | 1 x Teledyne FLIR Boson+ 640, 9.2 mm (50 degree) lens, 60 Hz, shared by both eyes | Used FLIR Boson 320, 60 Hz, on the same connector |
-| Low light | 2 x Sony IMX585 mono (STARVIS 2) behind 6 mm f/1.0 lenses, on the brow | 1 x IMX585 mono module, the same lens |
+| Low light | 2 x Sony IMX585 mono (STARVIS 2) behind 6 mm f/1.0 lenses, level with the eyes | 1 x IMX585 mono module, the same lens |
 | Display | 2 x SeeYA 1.03" micro-OLED, 2560x2560 | 1 (plus a spare) |
 | Eyepiece | Pancake lens: custom, 72 degrees and 20 mm eye relief, or ready made, 90 degrees and 12 mm | Ready made, on its screen |
 | Processing | 1 x Efinix Titanium Ti180 FPGA with LPDDR4 on a custom main board, plus a small MCU and IMU | Ti180 J484 development kit |
-| Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 4.3-5.7 h on two 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
+| Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 8.6-11.4 h on four 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
 | Field of view | 72 x 49 degrees at 1.00x, thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
 | Latency (design) | Under 5 ms low light, 7-8 ms thermal | Low light the same; thermal 26-27 ms (older core) |
-| Head-unit mass | About 430-455 g | Bench rig |
-| Parts cost | About $13-16k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.4-4.8k of that |
+| Head-unit mass | 444 g as modelled, 445-455 g with coating and adhesive | Bench rig |
+| Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
+| Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.4-4.8k of that |
 
 Every number above is a design estimate from the study until the [roadmap](docs/roadmap.md) replaces it with a
 measurement.
@@ -67,7 +69,7 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1. Nothing built |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.10, on their helmet, with drawings for the metal ones |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.13, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
 | [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
 ## Documentation

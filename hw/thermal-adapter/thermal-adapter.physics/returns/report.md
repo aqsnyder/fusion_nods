@@ -8,10 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 60 layer changes need a return path (the nearest is 2.6 mm away at the median, 6.3 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-Since the record of 2026-12-22 13:27 UTC (the board file has changed since):
-
-- gone: CMOS_D13 on B.Cu: crosses a split
-- gone: CMOS_D8 on B.Cu: crosses a split, 3 times
+The same places are listed as in the record of 2026-12-22 13:54 UTC (the board file has changed since).
 
 | # | Net | Layer | It | No plane for (mm) | Way round (mm) | At (mm) |
 |---|---|---|---|---|---|---|
@@ -91,13 +88,13 @@ Since the record of 2026-12-22 13:27 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `25aa960e99c1de9457b13944d3d1c47c011392e40c13323d1cb3e97435642b1b` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `5ad07e2a00ff4ae4…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics returns thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-22 13:54:15 UTC |
+| Command | `kicad-physics all thermal-adapter.kicad_pcb` |
+| Run at | 2026-12-23 09:37:54 UTC |
 
 ## Reader notes
 

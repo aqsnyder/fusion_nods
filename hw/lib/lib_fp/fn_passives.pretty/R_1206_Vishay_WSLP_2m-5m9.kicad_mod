@@ -1,0 +1,192 @@
+(footprint "R_1206_Vishay_WSLP_2m-5m9"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Vishay WSLP1206, 2 to 5.9 mOhm, 3.2 x 1.6 x 0.64 mm. Vishay's land: pads 1.78 x 1.93 mm, 1.55 mm between them. 3D model: KiCad's 1206 resistor")
+	(tags "current sense resistor shunt WSLP1206")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "8b99efe7-7594-5e72-94ee-5489ce576f63")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_1206_Vishay_WSLP_2m-5m9"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "b7621889-5733-57a1-89f6-7389c6568575")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "087595cf-fd42-5157-8f92-b2e5ad145b44")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c6cada52-63e9-53f3-ba36-686ab82855a6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd roundrect
+		(at -1.665 0)
+		(size 1.78 1.93)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "fa09ab8d-f6cc-5d1d-9add-d0fb274d89d2")
+	)
+	(pad "2" smd roundrect
+		(at 1.665 0)
+		(size 1.78 1.93)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "744778c6-e54a-5f9a-9be5-51346f2c37f3")
+	)
+	(fp_line
+		(start -1.6 -0.8)
+		(end 1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1240f9c3-c172-58d3-b270-3a65272bf770")
+	)
+	(fp_line
+		(start 1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "268be9fb-49ef-5fca-9865-f164bd8dddb3")
+	)
+	(fp_line
+		(start 1.6 0.8)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f20e4c12-1d10-5a23-b434-3acdae6683e0")
+	)
+	(fp_line
+		(start -1.6 0.8)
+		(end -1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4a5502a1-fb2e-5089-b4d8-b122dcbf4c07")
+	)
+	(fp_line
+		(start -2.81 -1.22)
+		(end 2.81 -1.22)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6178025a-761a-551f-be86-535f7c21263f")
+	)
+	(fp_line
+		(start 2.81 -1.22)
+		(end 2.81 1.22)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "961b3ea9-17a2-5357-9488-657d92c2cedb")
+	)
+	(fp_line
+		(start 2.81 1.22)
+		(end -2.81 1.22)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c80c7989-cfd1-56b2-8b0c-883eefe3c8b8")
+	)
+	(fp_line
+		(start -2.81 1.22)
+		(end -2.81 -1.22)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "de623eaa-7daa-572d-aaa6-221716444c4c")
+	)
+	(fp_line
+		(start -0.45 -0.92)
+		(end 0.45 -0.92)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "50cc5f0e-a869-510f-9b6d-2cdc93cb3ccd")
+	)
+	(fp_line
+		(start -0.45 0.92)
+		(end 0.45 0.92)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c51a1525-ab2e-5898-b8b5-726f23bb6656")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "41e5af41-c99f-5f95-a449-fc84432e5a9b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3d_models/R_1206_3216Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

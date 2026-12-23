@@ -40,7 +40,7 @@ Cs s gnd 5p
 
 # What the light cable leads to: two SFH 4715B in series on the flood, one on the spot, the 10 k thermistor.
 # 1.55 V typical at 1 A; the circuit parameter `vf_more` = 0.30 makes it the 1.85 V maximum.
-[models."0781715006"]
+[models."78171-5006"]
 kind = "subckt"
 name = "LIGHTS"
 pins = [1, 2, 3, 4, 5, 6]

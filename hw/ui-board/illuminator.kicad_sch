@@ -6015,7 +6015,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 154.94 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6026,7 +6026,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 154.94 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -6276,7 +6276,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 209.55 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -6287,7 +6287,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 209.55 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9109,7 +9109,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -9120,7 +9120,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -9370,7 +9370,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 209.55 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9381,7 +9381,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 209.55 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9940,7 +9940,7 @@
 				)
 			)
 		)
-		(property "MPN" "0781715006"
+		(property "MPN" "78171-5006"
 			(at 381 170.18 0)
 			(hide yes)
 			(show_name no)

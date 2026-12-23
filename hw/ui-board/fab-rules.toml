@@ -11,7 +11,7 @@ silkscreen = "White"
 min_hole = "0.2 mm finished"
 
 [bom]
-no_substitution = ["TPS92200D1DDCR", "ERJ-3BSFR11V", "0467003.NR", "0781715006", "FH12-20S-0.5SH(55)", "SKQGAFE010"]
+no_substitution = ["TPS92200D1DDCR", "ERJ-3BSFR11V", "0467003.NR", "78171-5006", "FH12-20S-0.5SH(55)", "SKQGAFE010"]
 
 [bom.notes]
 "ERJ-3BSFR11V" = "Sets the LED current. Never fit a lower value."

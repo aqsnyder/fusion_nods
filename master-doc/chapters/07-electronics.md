@@ -17,7 +17,7 @@ own_numbers = []
 One main board does the thinking. Around it sit small boards at the places they serve, joined by flexes and thin cables. Splitting it up has a second use: if the thermal core or the sensor changes, only its own small board changes.
 
 {% for folder, letter, name, n in repo.BOARDS %}
-{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the two cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit."}[folder] }}
+{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the battery cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit."}[folder] }}
 
 {% endfor %}
 
@@ -74,7 +74,7 @@ The FPGA and the memory can be damaged if their supplies come in the wrong order
 
 Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off.
 
-{{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place, at the converter U6, stays at 85 °C; 105 °C is allowed.", inches=4.7) }}
+{{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place: {result}. {limit} is allowed.", inches=4.7) }}
 
 </div>
 </div>
@@ -94,18 +94,41 @@ Battery and USB-C can both feed the board; a small switch takes the one that is 
 <div class="split">
 <div>
 
-{{ plot("main-board", "0.95 V core to the FPGA", "The FPGA's core supply: where the 2.5 A flow and how much voltage is lost on the way, 12 mV of 32 mV allowed.", inches=4.7) }}
-{{ plot("main-board", "0V95: U7 VIN-GND, input cap C30 (10u 0805)", "The hot loop of the converter for the FPGA's core. The smaller this loop, the less it disturbs everything else: 1.0 nH, 3 nH allowed.", inches=4.7, crop=[0, 0, 1, 0.37]) }}
+{{ plot("main-board", "0.95 V core to the FPGA", "The FPGA's core supply: where its current flows and how much voltage is lost on the way. {result}, {limit} allowed.", inches=4.7) }}
+{{ plot("main-board", "0V95: U7 VIN-GND, input cap C30 (10u 0805)", "The hot loop of the converter for the FPGA's core. The smaller this loop, the less it disturbs everything else: {result}, {limit} allowed.", inches=4.7, crop=[0, 0, 1, 0.37]) }}
 
 </div>
 <div>
 
-{{ plot("main-board", "Camera L, clock", "The clock of the left camera, from connector to FPGA, and a cut through the pair of lines at the scale of a hair. 95 ohm, 100 ohm wanted.", inches=4.7) }}
-{{ plot("main-board", "Fast signals over an unbroken plane", "Return paths: every fast track, checked for the ground plane it needs beside it. 242 changes of layer were checked as well.", inches=4.7) }}
+{{ plot("main-board", "Camera L, clock", "The clock of the left camera, from connector to FPGA, and a cut through the pair of lines at the scale of a hair. {result}, {limit} wanted.", inches=4.7) }}
+{{ plot("main-board", "Fast signals over an unbroken plane", "Return paths: every fast track and every change of layer, checked for the ground plane it needs beside it. {result}.", inches=4.7) }}
 
 ### Open before it can be ordered
 
-The converters are out of stock until May 2027. The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
+The converters are out of stock until spring 2027 ([chapter 14](#c-14)). A fab has to confirm the finest holes (Q-56). The lines to the memory work by our own calculation, shown on the next page; it should be repeated with the chip makers' own models (Q-58).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## The lines to the memory
+
+The FPGA keeps the last pictures in a memory chip next to it. 32 lines carry the data, 2.5 billion bits a second each. The board has room only for lines narrower than the FPGA's maker asks for. So all of them were worked out together on the real copper, with every neighbour switching at the same moment.
+
+{{ fig("hw/main-board/main-board.membus/eyes.png", "The voltage at the receiving chip on the line with the least to spare, one bit after another laid over each other. Blue: random bits on all lines. Orange: the worst that any bits can do. Grey: what the memory needs, or takes for itself. The picture is good while orange stays clear of grey.", height=3.3) }}
+
+<div class="split w32">
+<div>
+
+{{ fig("hw/main-board/main-board.membus/windows.png", "When each line can be read, writing at full speed in the worst case. The grey band is the time in which all lines of a byte can be read at once.", height=2.6) }}
+
+</div>
+<div>
+
+**It works by this calculation.** A bit lasts 400 ps. After everything the memory takes, 92 ps are left when writing and 72 ps when reading, where at least 60 ps were asked. Lines as wide as the maker asks for would leave 110 ps.
+
+**One setting decides.** The memory has to end its lines in a resistor inside the chip. The FPGA's design tool starts with that switched off, and then writing can fail.
 
 </div>
 </div>
@@ -171,20 +194,46 @@ Both flexes are made to be bent once. Before they are ordered, paper copies will
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/boards/display-board.png", "Screen board, 33.4 x 27.8 mm. All parts are on the front; the back is bare, so that soft pads can cool it.", 5.6, height=1.5) }}
-{{ results("display-board", ["loops", "rails", "impedance", "returns"]) }}
+{{ fig("docs/assets/img/boards/display-board.png", "Screen board, 33.4 x 34.1 mm. All parts are on the front; the back is bare, so that soft pads can cool it.", 5.6, height=2.3) }}
+{{ results("display-board", ["loops", "impedance", "returns"]) }}
 
 </div>
 <div>
 
 One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9 V and minus 4.5 V.
 
-**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. The simulation covers five cases, from a dark to an all-white picture. **A sixth is open:** pulling the battery's plug while the goggle runs ends the supplies within a millisecond, in the wrong order. A small circuit against it works in a first simulation and goes on this board before one is ordered (Q-75).
+**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. A pulled plug doesn't break that order either: see the next page.
 
-The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides.
+The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides. Three of them carry the supply (Q-59).
 
-{{ plot("display-board", "Full brightness, all white", "Supplies on and off in their order, all-white picture.", inches=4.0, height=1.2) }}
-{{ results("display-board", ["thermal", "spice"]) }}
+{{ results("display-board", ["rails", "thermal"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## When a plug is pulled
+
+<div class="split w75">
+<div>
+
+{{ plot("display-board", "Battery plug pulled, white picture", "The battery plug pulled on an all-white picture, simulated. The board starts at the left; the plug lets go at 160 ms.", inches=5.0) }}
+
+</div>
+<div>
+
+The battery plug can be taken off while the goggle runs, and a pod's own cable can come loose. Nobody has switched off first. The screen board then ends the picture by itself:
+
+- **0.2 ms after the pull** the reset falls and the minus supply goes off.
+- **2.7 ms later** the 5.9 V goes off.
+- **The 1.8 V stays about 5 ms longer** and goes last.
+
+Two capacitors on the board's two legs, 440 µF together, hold the charge for this. A switch keeps it from flowing back into the cable, and two small watch chips do the switching. No firmware takes part (D-71).
+
+All ten simulated cases keep the order. In the tightest, a pod's cable pulled at the lowest voltage, the 1.8 V still stays 2.5 ms longer than the 5.9 V. What the screen draws in these milliseconds is stated nowhere: the simulation assumes 0.2 A.
+
+{{ results("display-board", ["spice"]) }}
 
 </div>
 </div>
@@ -202,16 +251,16 @@ The picture comes in through 30 coax wires, each about as thin as a hair, in a c
 </div>
 <div>
 
-It sits under two 21700 cells in the pack and does four jobs.
+It sits under the four 21700 cells in the pack and does four jobs.
 
 - **Protects** each cell from too much and too little voltage and from a short circuit, with a 5 A fuse behind that.
 - **Balances and measures**, so that the goggle can show the charge left.
-- **Charges** from any 5 V USB-C source, about 6 h for a full charge. The goggle can run meanwhile.
+- **Charges** from any 5 V USB-C source at 1.5 A, which takes four cells about 8 h. A soft pad under the charger leads its heat into the metal case. The goggle can run meanwhile.
 - **Limits the cable** to 2.24 A, so a crushed cable on the helmet does no harm.
 
 A new board gives no output until its protection chip has been set up once with the maker's tool.
 
-{{ plot("battery-board", "Charging at 1.0 A from USB, inside of the case at 35 C", "Heat while charging, in the closed case at 35 °C: 91 °C at the charger.", inches=4.0) }}
+{{ plot("battery-board", "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside", "Heat while charging in the closed pack, 35 °C outside, on the outer and the first inner copper layer. The hottest place: {result}. The table below shows what the pad is worth.", inches=4.0, crop=[0.035, 0.24, 0.5, 0.55]) }}
 {{ results("battery-board", ["thermal", "spice"]) }}
 
 </div>

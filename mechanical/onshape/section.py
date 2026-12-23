@@ -11,24 +11,26 @@ import model
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img/section.svg"
 S = 8                                                           # pixels per mm
-VIEW = {"eye": (-31, 60), "core": (-3, 68)}                     # above the eye from, to
+VIEW = {"eye": (-38, 38), "core": (-38, 66)}                    # above the eye from, to
 AHEAD = (-8, 126)
 FROM = {"eye": -9.25, "core": 36}                               # where each half begins when it is shown alone: its <view> in the drawing
 STEEL, METAL, PLATE, GLASS, FLEX, RUBBER = "#7d828a", "#c3c9d2", "#dde1e7", "#a9cbe0", "#e0a030", "#4b4d52"
-COLOURS = [("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
+COLOURS = [("O-ring", RUBBER), ("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("window ring", PLATE), ("window cap", PLATE), ("window", GLASS), ("Lens flap", "#6a6d75"), ("cable boot", RUBBER), ("filling", "#d9cba6"),
+           ("cable frame", PLATE), ("elbow", RUBBER), ("chamber cap", PLATE), ("Battery socket", "#8b8f98"), ("Battery plug", STEEL), ("nut of the battery", STEEL), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
            ("flex", FLEX), ("tail", FLEX), ("Lens cell", PLATE), ("Field lens retaining", METAL), ("front element", GLASS), ("cover glass", GLASS), ("Low-light lens", "#8b8f98"),
            ("Lens", GLASS), ("Screen", "#4a78c0"), ("Image sensor", "#4a78c0"), ("FPGA", "#4a78c0"), ("Thermal core", "#e08a52"), ("Thermal pad", "#d58bd0"),
-           ("Eyecup", RUBBER), ("O-ring", RUBBER), ("crew", STEEL), ("pin", STEEL), ("pellet", RUBBER),
+           ("Eyecup", RUBBER), ("crew", STEEL), ("pin", STEEL), ("pellet", RUBBER),
            ("housing", METAL), ("body", METAL), ("cell", PLATE), ("cover", PLATE), ("carrier", PLATE), ("ring", PLATE)]
 # text, the point it names, where the text goes: (ahead of the eye, up)
 NOTES = {
-    "eye": [("eyecup", (14, -19.8), (6, -27)), ("pancake lens", (23, -14), (20, -27)), ("lens cell, turns to focus", (33, -17.0), (37, -30)), ("screen", (39, -7), (55, -8)),
-            ("board D", (45.4, -13), (57, -14)), ("pod cover", (48.4, -15), (58, -20)), ("eye-spacing pins", (34.5, 22.8), (18, 30)), ("pod carrier", (55, 17.6), (62, 4)), ("rear cover", (60.6, 45), (46, 50)),
-            ("board B", (64.1, 44.8), (59, 56)), ("IMX585", (65.4, 40), (71, 53)), ("camera cell", (80, 44.7), (84, 53)), ("6 mm f/1.0 lens", (90, 38), (100, 56)), ("focus ring", (96, 24), (110, 24)),
-            ("board A", (97.5, 16.1), (110, 9)), ("bottom cover", (90, 10.9), (92, 3)), ("camera flex", (62.9, 23), (44, 38)), ("flat cable", (86.5, 19.5), (110, 16.5))],
-    "core": [("dovetail shoe", (90, 57), (72, 63)), ("mount bridge", (118.5, 51.6), (117, 43)), ("core connector", (63, 37.2), (44, 38)), ("board C, a flex", (62.0, 30), (44, 31)), ("rear cover", (60.6, 24), (46, 24)),
-             ("pod carrier", (55, 18), (46, 13)), ("Boson+ 640", (80, 36), (80, 33)), ("O-ring", (77.6, 43.4), (52, 48)), ("FPGA", (81, 17.7), (60, 9)), ("pad to the housing", (94, 18.75), (108, 6)), ("board A", (97.5, 16.1), (110, 14)),
-             ("bottom cover", (86, 10.9), (84, 2)), ("housing", (96, 44), (112, 38))],
+    "eye": [("eyecup", (15, -19.3), (4, -31)), ("pancake lens", (24, -14), (17, -35)), ("lens cell, turns to focus", (33, -17.4), (36, -30)), ("screen", (39.3, -7), (47, -36)),
+            ("eye-spacing pins", (34.5, 22.8), (20, 31)), ("board D", (45.4, 8.4), (37, 36)), ("pod carrier", (55.8, 18.5), (49, 29)), ("board B with the IMX585", (58.4, 10.8), (65, 35)),
+            ("lens flap, open", (80, 14.9), (92, 28)), ("window, sapphire", (91.2, 6), (112, 9)), ("6 mm f/1.0 lens", (84, -4), (112, 1)), ("camera cell", (76, -9.6), (112, -7)), ("board A", (91, -17.9), (112, -15)),
+            ("housing", (95.6, -21.5), (112, -23)), ("bottom cover", (89, -25.2), (98, -33)), ("camera flex", (67.6, -16.5), (76, -35)), ("pod cable in its boot", (57, -16.9), (59, -31))],
+    "core": [("dovetail shoe", (100, 56), (80, 62)), ("battery plug", (70, 45), (58, 56)), ("its socket", (98, 38), (78, 31)), ("cap with an O-ring", (111.2, 34.5), (114, 26)), ("mount bridge, hollow", (76, 21), (57, 32)),
+             ("pod carrier", (57, 17), (45, 24)), ("core connector", (57.6, 3), (44, 11)), ("board C, a flex", (56.2, -2), (44.5, 3)), ("rear cover", (53.3, -8), (43, -6)), ("Boson+ 640", (78, -1), (78, -2)),
+             ("O-ring", (71.8, -12.1), (55, -22)), ("germanium window", (100.2, 3), (115, 11)), ("housing", (94, 11), (108, 18)), ("FPGA", (81, -16.4), (62, -30)), ("pad to the housing", (91, -15.2), (114, -15)),
+             ("board A", (91.5, -17.9), (112, -21)), ("bottom cover", (72, -25.2), (74, -35)), ("purge port", (86.2, -23), (96, -33))],
 }
 
 
@@ -54,7 +56,7 @@ def main():
     keys = ("pod", "camera", "head")
     with ThreadPoolExecutor(3) as pool:
         got = dict(zip(keys, pool.map(lambda k: model.solids(call, els, k), keys)))
-    # the pod is drawn below its camera: that is how they stand at an eye spacing of twice the cameras' distance from the centre
+    # the pod is drawn straight behind its camera: that is how they stand at an eye spacing of twice the cameras' distance from the centre
     x = v["cam_x"]
     eye = got["head"] + [(n, s.translate((x, 0, 0))) for n, s in got["pod"]] + [(n, s.translate((x, 0, v["cam_z"]))) for n, s in got["camera"]]
     views = [("eye", f"Through the left eye and its camera, {2 * x:.0f} mm eye spacing", cut(eye, x + 0.01)), ("core", "Through the thermal core, on the centreline", cut(got["head"], 0.01))]

@@ -6,6 +6,7 @@
   fn_power_management BQ28Z610DRZ and TPS259571DSG (symbols); Texas_DRZ0012A and Texas_DSG0008A (footprints)
   fn_protection       Littelfuse_NANO2_451_453 (KiCad's land, with a 3D body that exists)
   fn_sensors          Thermistor_Leads_P2.0mm (two holes for the leads of a bead thermistor)
+  fn_passives         R_1206_Vishay_WSLP_2m-5m9 (the sense resistor, on its maker's land)
 """
 import os
 import re
@@ -17,6 +18,7 @@ K = shared.mklib()
 pin, rect = K.pin, K.rect
 BQ_DS = 'https://www.ti.com/lit/ds/symlink/bq28z610-r1.pdf'
 FUSE_DS = 'https://www.ti.com/lit/ds/symlink/tps2595.pdf'
+WSLP_DS = 'https://www.vishay.com/docs/30122/wslp.pdf'
 
 
 def bq_symbol():
@@ -106,6 +108,25 @@ def thermistor_footprint():
     f.save()
 
 
+def shunt_footprint():
+    """Vishay's land for a WSLP1206 of 2 to 5.9 mOhm (document 30122, revision of 23 November 2026): a 1.78, b 1.93, l 1.55 mm."""
+    f = K.Fp('fn_passives', 'R_1206_Vishay_WSLP_2m-5m9',
+             "Vishay WSLP1206, 2 to 5.9 mOhm, 3.2 x 1.6 x 0.64 mm. Vishay's land: pads 1.78 x 1.93 mm, 1.55 mm between them. 3D model: KiCad's 1206 "
+             'resistor', 'current sense resistor shunt WSLP1206')
+    f.header(-2.0, 2.0, WSLP_DS)
+    for n, x in ((1, -1.665), (2, 1.665)):
+        f.pad(n, x, 0, 1.78, 1.93, rr=0.1)
+    f.rect(-1.6, -0.8, 1.6, 0.8, 'F.Fab')
+    f.rect(-2.81, -1.22, 2.81, 1.22, 'F.CrtYd')
+    for y in (-0.92, 0.92):
+        f.line(-0.45, y, 0.45, y, 'F.SilkS')
+    f.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.8, thickness=0.12)
+    model = 'R_1206_3216Metric.step'
+    shutil.copyfile(os.path.join(K.SHARE, '3dmodels', 'Resistor_SMD.3dshapes', model), os.path.join(K.LIB, '3d_models', model))
+    f.model(model)
+    f.save()
+
+
 def main():
     K.write_symbols('fn_power_management', [bq_symbol(), efuse_symbol()])
     drz_footprint()
@@ -117,6 +138,7 @@ def main():
     borrow('fn_protection', 'Littelfuse_NANO2_451_453', 'Fuse.pretty/Fuse_Littelfuse-NANO2-451_453',
            'Littelfuse_NANO2_451_standin.step', '3D model: a 6.1 x 2.69 x 2.69 mm box, a stand-in')
     thermistor_footprint()
+    shunt_footprint()
 
 
 if __name__ == '__main__':

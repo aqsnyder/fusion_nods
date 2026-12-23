@@ -37,48 +37,58 @@ If the SiOnyx XRB-1350S replaces the IMX585 (D-21), add about 0.6 W per eye: 1.1
 
 ## Battery
 
-2S Li-ion in a pack at the rear of the helmet, where it counterweights the head unit.
+Four 21700 cells, two in series and two side by side (2S2P), in a pack at the rear of the helmet, where it counterweights the head unit.
+Aaron chose four on 2026-12-23 (D-60), because an AN/PVS-31A runs at least 8 hours on its battery (PWR-1).
 
-| Pack | Energy | Mass | Runtime, binocular | With illuminator on |
+| Pack | Energy | Cells alone | Runtime, binocular | With illuminator on |
 |---|---|---|---|---|
-| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *4.3 to 5.7 h* | *3.1 to 3.7 h* with the flood at full power |
-| 4 x 21700 (2S2P) | 72 Wh | 280 g | *8.6 to 11.4 h* | *6.1 to 7.4 h* |
+| **4 x 21700 (2S2P), chosen** | 72 Wh | 280 g | *8.6 to 11.4 h* | *6.1 to 7.4 h* with the flood at full power |
+| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *4.3 to 5.7 h* | *3.1 to 3.7 h* |
 
-The hours use nine tenths of the cells' energy.
+The hours use nine tenths of the cells' energy, at room temperature. In the cold less comes out: the [Molicel
+P50B](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) is made to work down to -40 °C, but how much it gives there at our low
+current is not known yet. It hangs on the helmet in the wind, so it gets as cold as the air.
 
-Two or four cells is open (Q-23).
+**The case** is machined from aluminium (D-67): 107 x 108 x 37 mm, curved to the helmet, *419 g* with cells, board E, plug and caps. It is as tight as
+the goggle, 20 m for 2 hours ([toughness](toughness.md)). A one-way valve lets out the gas of a failing cell and lets no water in. The USB-C socket
+sits under a screw cap, so charging needs a dry place.
 
 ### Board E
 
-Revision 0.1 is drawn and laid out ([board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md)). Nothing is ordered.
+Revision 0.1 is drawn and laid out ([board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md)). It was drawn for two
+cells. Nothing is ordered.
 
 | Function | Part | Setting |
 |---|---|---|
 | Protection, balancing, fuel gauge | TI BQ28Z610-R1, two CSD17577Q3A, 5 A fuse (D-36) | 4.25 V and 2.6 V per cell, 4 A discharge |
-| Charging from 5 V USB-C | TI BQ25886 (D-35) | 1.0 A to 8.4 V, or 8.2 V by a solder bridge |
+| Charging from 5 V USB-C | TI BQ25886 (D-35, D-72) | 1.5 A to 8.4 V, or 8.2 V by a solder bridge |
 | Output to the head unit | TI TPS259571 (D-37) | 2.24 A limit, off below 5.3 V |
 
-The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 4 h* on nine tenths of two cells' energy.
+The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 8 h* on nine tenths of the four cells' energy.
 
-### The plug at the goggle
+Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
+of 56 x 15 mm. With nothing to touch, the charger would reach the 120 °C at which it slows itself down. So a soft pad under it leads the
+heat into the metal tray: *64 °C* in 35 °C air, simulated (D-72, Q-40). The capacity to set in the gauge is twice one cell's (Q-43).
 
-The pack's cable unplugs at the goggle (D-57), with four contacts of 5.5 A (D-58): battery, ground and the two data lines of the gauge.
+### The battery cable and its plugs
+
+The cable is 0.39 m long and unplugs at both ends (D-57, D-65), with four contacts of 5.5 A (D-58): battery, ground and the two data lines of the gauge.
+Where it runs: [mechanical](mechanical.md#the-battery-cable).
 
 - **Plugging in with the pack on:** board E limits the current to 2.24 A. On board A the switch U13 lets the input capacitors fill slowly, and D1 takes the
   overshoot of the cable.
-- **The open socket** has no voltage of its own, because U13 blocks the way back. Its two data pins can be touched, so U23 leads static discharge to ground and
-  100 ohm in each line keep what is left away from the microcontroller.
-- **Pulling the plug with the goggle running** takes the screens' supplies down in the wrong order: 1.8 V goes first, in under a
-  millisecond on a white picture (Q-75). Switch the goggle off first. Board D gets a circuit against it before it is ordered, because
-  a tripped pack does the same.
+- **The goggle's open socket** has no voltage of its own, because U13 blocks the way back. Its two data pins can be touched, so U23 leads static discharge to
+  ground and 100 ohm in each line keep what is left away from the microcontroller.
+- **The pack's open socket carries the voltage,** up to 8.4 V, limited to 2.24 A. So its contacts are the hidden, female ones, and the pins stand in the cable's
+  end, which is dead once it is pulled out.
+- **A braid round the cable** ends on the shells of both plugs. Without it the cable would be a good antenna, for a radio nearby and for the goggle's own
+  converters (ENV-12, Q-85).
+- **Pulling the plug with the goggle running** does the screens no harm. Without a circuit against it their 1.8 V would go first, in under a millisecond on
+  a white picture, and the wrong order can damage them (PWR-3). So each screen board keeps 440 uF behind a switch that lets nothing back out, and takes its
+  supplies down in the maker's order by itself, in 3 ms (D-71). It works for a pulled pod cable and a tripped pack too. Ten simulated cases:
+  [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md#simulation).
 
-{: .guess }
-Charging takes about 6 h for two cells. The charger warms up in the closed case: simulated at 91 °C with 35 °C air
-around it, and it slows itself down when the head unit runs at the same time. Contact with the case would allow
-1.5 A (Q-40).
-
-In the [mechanical model](mechanical.md) the two-cell pack is 76 x 67 x 27 mm and *181 g* with case and board E, without its
-cable. The cells lie across the helmet, one above the other, with board E below them.
+In the [mechanical model](mechanical.md) the four cells stand side by side across the back of the helmet, with board E below them.
 
 ## Rails
 

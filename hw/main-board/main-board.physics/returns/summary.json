@@ -4,34 +4,34 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T22:39:12Z",
+ "generated": "2026-12-23T09:42:56Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409",
+  "sha256": "da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "50c9d546f5b72863b637eddef29878f06f42a624",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "4d01d38feb216537942eaaa0258d10915ad9d5c93161d069c71b58b430150899"
+  "sha256": "9bf3d5b92dd1bb97d7a530eb275e753df860c2a8a412b585176c384d1255c87b"
  },
- "command": "kicad-physics all hw/main-board/main-board.kicad_pcb",
+ "command": "kicad-physics all main-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
   "status": "ok",
-  "track_mm": 4394.3,
-  "off_mm": 203.7,
+  "track_mm": 4391.9,
+  "off_mm": 203.6,
   "layers": [
    {
     "layer": "F.Cu",
     "planes": [
      "In1.Cu"
     ],
-    "track_mm": 502.5,
+    "track_mm": 503.5,
     "off_mm": 32.3
    },
    {
@@ -41,7 +41,7 @@
      "In3.Cu"
     ],
     "track_mm": 759.5,
-    "off_mm": 33.7
+    "off_mm": 33.6
    },
    {
     "layer": "In4.Cu",
@@ -49,7 +49,7 @@
      "In3.Cu",
      "In5.Cu"
     ],
-    "track_mm": 886.4,
+    "track_mm": 886.5,
     "off_mm": 39.1
    },
    {
@@ -67,7 +67,7 @@
      "In8.Cu",
      "In10.Cu"
     ],
-    "track_mm": 695.1,
+    "track_mm": 691.6,
     "off_mm": 26.0
    },
    {
@@ -84,61 +84,55 @@
     "layer": "F.Cu",
     "net": "GND",
     "pieces": 5,
-    "mm2": 744.6
+    "mm2": 749.9
    },
    {
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 1688.7
+    "mm2": 1691.2
    },
    {
     "layer": "In3.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 1688.7
+    "mm2": 1691.2
    },
    {
     "layer": "In5.Cu",
     "net": "+1V1",
     "pieces": 1,
-    "mm2": 128.5
+    "mm2": 129.5
    },
    {
     "layer": "In5.Cu",
     "net": "+1V8",
     "pieces": 2,
-    "mm2": 276.0
+    "mm2": 260.7
    },
    {
     "layer": "In5.Cu",
     "net": "+3V3",
-    "pieces": 1,
-    "mm2": 124.3
+    "pieces": 2,
+    "mm2": 122.0
    },
    {
     "layer": "In5.Cu",
     "net": "+3V8",
     "pieces": 1,
-    "mm2": 175.5
+    "mm2": 181.7
    },
    {
     "layer": "In5.Cu",
     "net": "+5V3",
     "pieces": 1,
-    "mm2": 209.9
-   },
-   {
-    "layer": "In5.Cu",
-    "net": "VIN_SYS",
-    "pieces": 1,
-    "mm2": 56.4
+    "mm2": 222.7
    },
    {
     "layer": "In6.Cu",
     "net": "+0V95",
     "pieces": 2,
-    "mm2": 135.6
+    "mm2": 135.3
    },
    {
     "layer": "In6.Cu",
@@ -150,70 +144,63 @@
     "layer": "In6.Cu",
     "net": "+1V8",
     "pieces": 1,
-    "mm2": 57.6
+    "mm2": 54.6
    },
    {
     "layer": "In6.Cu",
     "net": "+3V3",
-    "pieces": 2,
-    "mm2": 310.0
+    "pieces": 1,
+    "mm2": 117.3
+   },
+   {
+    "layer": "In6.Cu",
+    "net": "+3V3_CORE",
+    "pieces": 1,
+    "mm2": 95.6
    },
    {
     "layer": "In6.Cu",
     "net": "VBAT",
     "pieces": 1,
-    "mm2": 385.4
+    "mm2": 405.0
    },
    {
     "layer": "In6.Cu",
     "net": "VBUS",
     "pieces": 1,
-    "mm2": 108.2
+    "mm2": 115.7
    },
    {
     "layer": "In6.Cu",
     "net": "VIN_SYS",
     "pieces": 1,
-    "mm2": 65.3
+    "mm2": 86.1
    },
    {
     "layer": "In8.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 1688.7
+    "mm2": 1691.2
    },
    {
     "layer": "In10.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 1688.7
+    "mm2": 1691.2
    },
    {
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 2,
-    "mm2": 892.1
+    "mm2": 901.2
    }
   ],
-  "findings": [
-   {
-    "kind": "gap",
-    "net": "FPGA_IRQ",
-    "layer": "In2.Cu",
-    "x": 150.226,
-    "y": 99.226,
-    "run_mm": 0.06,
-    "what": "over a gap in GND on In1.Cu",
-    "way_mm": 2.9,
-    "n": 1,
-    "accepted": true
-   }
-  ],
+  "findings": [],
   "listed": 0,
-  "accepted": 1,
+  "accepted": 0,
   "counts": {
    "split": 0,
-   "gap": 1,
+   "gap": 0,
    "off": 0,
    "via": 0
   },
@@ -240,8 +227,8 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-22T17:04:36Z",
-  "board_changed": true,
+  "record": "2026-12-23T09:30:53Z",
+  "board_changed": false,
   "new": [],
   "gone": [],
   "was_listed": 0

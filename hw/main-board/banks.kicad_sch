@@ -9430,6 +9430,10 @@
 		(uuid "bc426120-60d0-5e6c-ae72-b4413d63e7ef")
 	)
 	(no_connect
+		(at 276.86 119.38)
+		(uuid "6b18eb3a-b6be-579b-9ca7-6885abc264b6")
+	)
+	(no_connect
 		(at 276.86 121.92)
 		(uuid "67c1d5ec-da74-5741-b84b-7795fc318e8c")
 	)
@@ -9472,6 +9476,10 @@
 	(no_connect
 		(at 342.9 114.3)
 		(uuid "b800f637-46f2-5d55-b3d5-f739921692d7")
+	)
+	(no_connect
+		(at 342.9 119.38)
+		(uuid "9fe658b0-78aa-5568-b8b8-fb0f97e9b4d9")
 	)
 	(no_connect
 		(at 342.9 121.92)
@@ -10297,16 +10305,6 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 119.38) (xy 276.86 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e60b12e9-4930-5bbe-9693-7844d0028b67")
-	)
-	(wire
-		(pts
 			(xy 274.32 132.08) (xy 276.86 132.08)
 		)
 		(stroke
@@ -10444,16 +10442,6 @@
 			(type default)
 		)
 		(uuid "8a5da830-e6c5-5016-8ad6-6ff0775fb306")
-	)
-	(wire
-		(pts
-			(xy 342.9 119.38) (xy 345.44 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5f7fb03-48e4-5666-8952-f4cfd7ef1ebe")
 	)
 	(wire
 		(pts
@@ -11208,29 +11196,6 @@
 			)
 		)
 	)
-	(global_label "POD_R_TE"
-		(shape bidirectional)
-		(at 274.32 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "911edcd8-10e0-5963-9e8a-a139cedaed21")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 274.32 119.38 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "CAM_L_INCK"
 		(shape bidirectional)
 		(at 274.32 132.08 180)
@@ -11404,29 +11369,6 @@
 		(uuid "1fd2d091-3add-5963-9b16-b5d0fce1669d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 345.44 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "POD_L_TE"
-		(shape bidirectional)
-		(at 345.44 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7ea60d28-e498-5643-b2a7-91e6c550e975")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 345.44 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11966,7 +11908,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 83.82 57.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12010,7 +11952,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 114.3 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -12132,7 +12074,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 279.4 85.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12176,7 +12118,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 309.88 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -12349,7 +12291,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 83.82 146.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12393,7 +12335,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 114.3 182.88 0)
 			(hide yes)
 			(show_name no)

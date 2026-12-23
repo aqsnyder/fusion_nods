@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:18:50Z",
+ "generated": "2026-12-23T09:50:46Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4",
+  "sha256": "2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "cc32dbafa0b428e00563953c11fb94841e010f4e",
+   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
    "dirty": false
   }
  },
@@ -18,9 +18,9 @@
   "file": "sensor-board.physics.toml",
   "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
  },
- "command": "kicad-physics all hw/sensor-board/sensor-board.kicad_pcb",
+ "command": "kicad-physics all sensor-board.kicad_pcb",
  "check": "loops",
- "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "solver": "FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
  "status": "ok",
  "loops": [
   {
@@ -97,5 +97,26 @@
    "plot": "loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.png",
    "model": "inputs/loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.inp"
   }
- ]
+ ],
+ "loops_since": {
+  "record": "2026-12-23T09:32:09Z",
+  "board_changed": true,
+  "loops": [
+   {
+    "name": "1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)",
+    "change": "same",
+    "was_L_nH": 1.01,
+    "was_status": "ok"
+   },
+   {
+    "name": "1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603)",
+    "change": "same",
+    "was_L_nH": 1.05,
+    "was_status": "ok"
+   }
+  ],
+  "removed": [],
+  "couplings": [],
+  "couplings_removed": []
+ }
 }

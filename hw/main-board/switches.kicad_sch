@@ -3300,7 +3300,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 180.34 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -3676,7 +3676,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 294.64 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4710,7 +4710,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 165.1 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -4892,7 +4892,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "GRM21BC81C226ME44L"
 			(at 299.72 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -6111,7 +6111,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 187.96 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -6293,7 +6293,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 200.66 223.52 0)
 			(hide yes)
 			(show_name no)

@@ -18,7 +18,7 @@ import shared                                                                   
 G = shared.gen_sch('led-boards')
 Page, TOP, m = G.Page, G.TOP, G.m
 LED = dict(lib_id='Device:LED_Pad', value='SFH 4715B', footprint='fn_optoelectronics_displays:OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm',
-           mpn='SFH 4715B', mfr='ams OSRAM')
+           mpn='Q65115A4813', mfr='ams OSRAM')            # the order code: Q65113A9877, the same LED, is ending
 WIRE = 'Connector_Wire:SolderWirePad_1x01_SMD_1x2mm'
 
 # board: (LED, thermistor or None, fitted, [(wire pad, what it says on the board, net, the other end)])
@@ -55,7 +55,7 @@ def light_sheet(page):
             y = 39
             # the place that stays empty has pads without solder paste
             fp = 'Resistor_SMD:R_0402_1005Metric' if fitted else 'fn_passives:R_0402_1005Metric_NoPaste'
-            g.add(rt, 'Device:Thermistor_NTC', '10k B3380', fp, 'NCP15XH103F03RC', G.MURATA, dnp=not fitted)
+            g.add(rt, 'Device:Thermistor_NTC', '10k B3380', fp, 'NCU15XH103F60RC', G.MURATA, dnp=not fitted)
             r = g.put(rt, x0 + 21.5, y, 90, ref_at=(m(x0 + 20), m(y - 4)), val_at=(m(x0 + 20), m(y - 3)))
             ends = sorted((g.pin(r, '1'), g.pin(r, '2')))
             for (ref, mark, net, far), end, left in ((wires[2], ends[0], True), (wires[3], ends[1], False)):

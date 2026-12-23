@@ -12,7 +12,7 @@ spot board behind a 10 mm lens (LL-6, D-34). Board F drives them. One KiCad file
 | Size | Flood 7.4 x 7.9 mm, two needed. Spot 9.0 mm round with a 2.0 mm notch for its wires, one needed |
 | Build | One copper layer, 35 um, on a 1.0 mm aluminium core, black mask, lead-free HASL |
 | Fab profile | `jlcpcb-aluminium` (0.2 mm track and gap, 0.3 mm to the edge, no holes) |
-| Checks (2026-12-22) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
+| Checks (2026-12-23) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
 | LED pads | Pads, solder mask and paste after the drawing on page 12 of the [datasheet](https://look.ams-osram.com/m/1205c28e2c06128c/original/SFH-4715B.pdf), version 1.3. The middle pad is the anode |
 | kicad-physics, [records](led-boards.physics) | 0.9 mV at most lost in any track at 0.94 A. Temperature: see Heat below |
 | kicad-spice | Not needed: the three LEDs and the thermistor are part of [board F's simulation](../ui-board/README.md#simulation) |
@@ -33,8 +33,11 @@ Seven, 28 AWG. J2 is the light connector of [board F](https://github.com/aqsnyde
 | Board F, J2 pin 5 | Spot, `-` |
 | Board F, J2 pin 6 | Spot, `+` |
 
-Both flood boards are the same; the thermistor (Murata NCP15XH103F03RC, 10 k) is fitted on the left one only. Never plug a light into a
+Both flood boards are the same; the thermistor (Murata NCU15XH103F60RC, 10 k) is fitted on the left one only. Never plug a light into a
 live driver: with no LED its output stands at the battery voltage.
+
+Order the LED by its code, Q65115A4813. The same LED under Q65113A9877 is ending: ams OSRAM takes the last orders on 15 April 2027
+([part forecast](../../docs/part-forecast.md)).
 
 ## Heat
 

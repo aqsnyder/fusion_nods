@@ -86,7 +86,7 @@
     "One goggle and the bench adapter. A proposal: nothing is ordered.",
     "Need is the fitted places on a board times the boards built. Buy adds five of each resistor and capacitor, at least ten and in fives, two of each coil, and one spare of everything else.",
     "No spare of the FPGA, the memory or the image sensor, because they cost the most.",
-    "Prices and stock are read only where catalog.json says so. For the rest, load upload.csv into a distributor's BOM tool.",
+    "Prices are DigiKey's for one piece or for the quantity to buy, with the date beside them. Load upload.csv into a distributor's BOM tool to read them again.",
     "The two camera flexes carry no parts. Screens, lenses, thermal core, cables, cells and everything mechanical are in bom/goggle-parts.csv."
   ]
 }

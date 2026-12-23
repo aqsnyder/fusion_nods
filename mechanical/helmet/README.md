@@ -31,7 +31,7 @@ No maker publishes a drawing of the helmet, the mount or the shoe. Aaron, 2026-1
 | Mount, outer size and travel | Wilcox G24 [data sheet](https://www.agmglobalvision.com/image/catalog/product-pdf-doc/1707847995_Wilcox-TDS271-G24-MOUNT.pdf): 101 x 66 x 61 mm, 33 mm fore and aft, 23 mm up and down, 15° of tilt. [Operator manual](https://wilcoxind.com/backend/wp-content/uploads/2021/01/Wilcox-G24-Operator-Manual.pdf): it flips up 130° | Maker's figures |
 | Mount, everything else | Measured on a seller's [photographs](https://www.atomicdefense.com/collections/new-products/products/wilcox-g24) from above and from the side: hinge, arm, receiver, front plate, how far the plate leans back | *1 mm on the mount, 2 to 3 mm for where it stands on the helmet* |
 | Shoe, Wilcox 51700G01 | Measured on a seller's [photographs](https://www.hcctac.com/products/bnvd-dovetail-shoe); the seller gives 25.4 mm between two holes and 14 g. Drawn in `../onshape/goggle.fs` | *0.5 mm.* Measure a bought one before the bridge is cut (Q-32) |
-| Battery cable | Our own way: from the plug's elbow on the goggle's right side (D-57) over the helmet, under three clips, to the bottom of the pack, bent no tighter than 20 mm, four times its thickness | *The bend is an estimate* |
+| Battery cable | Our own way: from the plug's elbow under the mount's arm (D-65) past the hinge, over the helmet, under three clips, to the corner between pack and helmet, bent no tighter than 20 mm, four times its thickness | *The bend is an estimate* |
 
 The sellers' photographs are not in this repository.
 
@@ -39,7 +39,7 @@ The sellers' photographs are not in this repository.
 
 The first run, on model v0.8, found that the goggle could not be worn: the housing ran into the brim by up to 8 mm, and a G24 can
 bring its receiver no closer than about 92 mm ahead of the eyes, while the shoe stood at 56 mm. v0.9 moved the housing, put the
-pods on their own carrier and the shoe on a bridge. The numbers of the last run are in
+pods on their own carrier and the shoe on a bridge. v0.11 brought the cameras down in front of the eyes, where the brim is out of the way, and the battery plug under the mount. The numbers of the last run are in
 [docs/mechanical.md](../../docs/mechanical.md#on-the-helmet). *0 things don't fit* is the line to look for.
 
 What it leaves out: chin strap, headset, the goggle's play in the mount, and other heads. A printed goggle on the real helmet

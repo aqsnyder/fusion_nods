@@ -97,22 +97,18 @@ max_error_pct = 1
 # Both faces of the board look at the walls of the case across 8 to 14 mm of still air: about 9 W/(m2 K) with
 # radiation (estimate). ambient_C is the air inside the case. The watts are estimates from the data sheets'
 # efficiency curves and on-resistances; U1 is taken at 93 % with the inductor.
+#
+# Four cells charge at 1.5 A, which takes the whole 2.5 A of the USB supply. Without the pad U1 comes to the 120 C at which
+# it folds its current back, so this case has no limit: it is what a bare board does on the bench.
 [[heat]]
-name = "Charging at 1.0 A from USB, inside of the case at 35 C"
-watts = { "U1:25" = 0.50, "L1" = 0.06, "F1" = 0.013, "R24" = 0.003 }
+name = "Charging at 1.5 A on the bench, no pad under U1, air at 35 C"
+watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
 ambient_C = 35
 h_W_m2K = 9
 junction_K_W = { "U1:25" = 3 }
-part_max_C = { "U1" = 100 }
 
-# USB at its 2.5 A limit: charging while the head unit runs, or R3 changed to 5.76 k. U1 folds its current back at
-# a junction of 120 C.
-[[heat]]
-name = "USB input at 2.5 A, inside of the case at 35 C"
-watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
-ambient_C = 35                                     # no limit set: U1 regulates itself at 120 C
-h_W_m2K = 9
-junction_K_W = { "U1:25" = 3 }
+# In the pack a soft pad under U1 leads its heat from the board's lower side into the metal tray. kicad-physics can't describe
+# a pad; hw/tools/padheat.py runs its solver with one, from battery-board.pads.toml.
 
 [[heat]]
 name = "Head unit at 8 W from the cells, inside of the case at 35 C"

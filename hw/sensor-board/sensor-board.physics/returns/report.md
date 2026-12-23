@@ -8,6 +8,8 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 34 layer changes need a return path (the nearest is 1.5 mm away at the median, 3.1 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
+The same places are listed as in the record of 2026-12-23 09:32 UTC (the board file has changed since).
+
 ## F.Cu
 
 ![F.Cu: the planes next to it, its tracks, and the stretches with no plane under them](returns_F_Cu.png)
@@ -54,10 +56,10 @@ A signal's return current runs in the plane next to its track, right under it. W
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4` |
-| Board commit | `cc32dbafa0b428e00563953c11fb94841e010f4e` |
+| Board checksum (SHA-256) | `2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036` |
+| Board commit | `d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca` |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all hw/sensor-board/sensor-board.kicad_pcb` |
-| Run at | 2026-12-22 12:18:50 UTC |
+| Command | `kicad-physics all sensor-board.kicad_pcb` |
+| Run at | 2026-12-23 09:50:46 UTC |

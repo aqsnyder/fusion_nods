@@ -19,7 +19,7 @@ Page, TOP, m = G.Page, G.TOP, G.m
 FP_C = G.FP_C
 SHAPE = {'USB_D_P': 'bidirectional', 'USB_D_N': 'bidirectional', 'USB_VBUS': 'input', 'UART_SIN': 'input',
          'UART_SOUT': 'output', 'RESET': 'input', 'EXT_SYNC': 'bidirectional'}
-CAPS = {'C1': ('10u', 'GRM155R60J106ME15D'), 'C2': ('10u', 'GRM155R60J106ME15D'), 'C3': ('100n', 'GRM155R71C104KA88D')}
+CAPS = {'C1': ('10u', 'GRM155C80J106ME11D'), 'C2': ('10u', 'GRM155C80J106ME11D'), 'C3': ('100n', 'GRM155R71C104KA88D')}
 RES = {'R1': ('10k', 'ERJ-2RKF1002X'), 'R2': ('12k', 'ERJ-2RKF1202X'), 'R3': ('10k', 'ERJ-2RKF1002X'), 'R4': ('12k', 'ERJ-2RKF1202X')}
 
 

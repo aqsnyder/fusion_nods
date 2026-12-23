@@ -12,7 +12,7 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | Size | 25.6 x 23.1 mm, 4 layers, 1.0 mm, from `mechanical/ecad/ui-board_*` (Onshape v0.3) |
 | Layers | Outer side: buttons, their filters, fuse, bulk capacitors. L2 battery plane with a few signals, L3 solid ground. Inner side: drivers, logic, J1, J2 |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
-| Checks (2026-12-22) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| Checks (2026-12-23) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
 | kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
@@ -94,7 +94,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | U5, U6 | SN74LVC1G3157DCKR | Texas Instruments | ti.com, DigiKey, Mouser, LCSC |
 | L1, L2 | DFE252012F-4R7M=P2 | Murata | DigiKey, Mouser |
 | J1 | FH12-20S-0.5SH(55) | Hirose | DigiKey, Mouser, LCSC |
-| J2 | 78171-5006 (0781715006) | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
+| J2 | 78171-5006 | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
 | SW1-SW3 | SKQGAFE010 | Alps Alpine | Mouser, RS, LCSC |
 | F1 | 0467003.NR | Littelfuse | DigiKey, Mouser |
 | R25, R35 | ERJ-3BSFR11V | Panasonic | DigiKey, Mouser |

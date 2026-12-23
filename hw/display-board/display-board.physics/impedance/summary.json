@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T14:27:16Z",
+ "generated": "2026-12-23T09:09:50Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd",
+  "sha256": "4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "display-board.physics.toml",
-  "sha256": "2f13b40ddc82df7366bce341be337ced554ab81de009881588418f08f8147f22"
+  "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics all display-board.kicad_pcb",
+ "command": "kicad-physics all hw/display-board/display-board.kicad_pcb",
  "check": "impedance",
  "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
  "status": "ok",
@@ -4807,6 +4807,26 @@
      "n": 1,
      "layer": "B.Cu",
      "width_mm": 0.15,
+     "length_mm": 3.33,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": null,
+     "ohm": 110.93,
+     "er_eff": 3.314,
+     "ps_mm": 6.072,
+     "off_pct": 10.9,
+     "on_target": false
+    },
+    {
+     "n": 2,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
      "length_mm": 2.85,
      "planes": [
       {
@@ -4824,7 +4844,7 @@
      "on_target": true
     },
     {
-     "n": 2,
+     "n": 3,
      "layer": "F.Cu",
      "width_mm": 0.15,
      "length_mm": 2.5,
@@ -4844,30 +4864,10 @@
      "on_target": false
     },
     {
-     "n": 3,
-     "layer": "B.Cu",
-     "width_mm": 0.15,
-     "length_mm": 2.36,
-     "planes": [
-      {
-       "layer": "In2.Cu",
-       "net": "GND",
-       "side": "above",
-       "mm": 0.12
-      }
-     ],
-     "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
-    },
-    {
      "n": 4,
      "layer": "B.Cu",
      "width_mm": 0.15,
-     "length_mm": 1.23,
+     "length_mm": 1.36,
      "planes": [
       {
        "layer": "In2.Cu",
@@ -4907,30 +4907,6 @@
      "n": 6,
      "layer": "B.Cu",
      "width_mm": 0.15,
-     "length_mm": 0.85,
-     "planes": [
-      {
-       "layer": "In2.Cu",
-       "net": "GND",
-       "side": "above",
-       "mm": 0.12
-      }
-     ],
-     "gap_mm": null,
-     "pour_mm": [
-      0.2,
-      null
-     ],
-     "ohm": 108.96,
-     "er_eff": 3.243,
-     "ps_mm": 6.007,
-     "off_pct": 9.0,
-     "on_target": true
-    },
-    {
-     "n": 7,
-     "layer": "B.Cu",
-     "width_mm": 0.15,
      "length_mm": 0.36,
      "planes": [
       {
@@ -4945,6 +4921,26 @@
      "er_eff": 3.107,
      "ps_mm": 5.88,
      "off_pct": 4.3,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.24,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.8,
+     "ohm": 109.43,
+     "er_eff": 3.254,
+     "ps_mm": 6.017,
+     "off_pct": 9.4,
      "on_target": true
     },
     {
@@ -5060,14 +5056,11 @@
        "mm": 0.12
       }
      ],
-     "gap_mm": 0.33,
-     "pour_mm": [
-      0.2
-     ],
-     "ohm": 103.19,
-     "er_eff": 3.068,
-     "ps_mm": 5.843,
-     "off_pct": 3.2,
+     "gap_mm": 0.34,
+     "ohm": 104.86,
+     "er_eff": 3.12,
+     "ps_mm": 5.892,
+     "off_pct": 4.9,
      "on_target": true
     },
     {
@@ -5083,88 +5076,15 @@
        "mm": 0.12
       }
      ],
-     "gap_mm": 0.34,
-     "pour_mm": [
-      0.2
-     ],
-     "ohm": 103.45,
-     "er_eff": 3.074,
-     "ps_mm": 5.848,
-     "off_pct": 3.5,
+     "gap_mm": 0.46,
+     "ohm": 107.13,
+     "er_eff": 3.178,
+     "ps_mm": 5.946,
+     "off_pct": 7.1,
      "on_target": true
     },
     {
      "n": 15,
-     "layer": "B.Cu",
-     "width_mm": 0.15,
-     "length_mm": 0.12,
-     "planes": [
-      {
-       "layer": "In2.Cu",
-       "net": "GND",
-       "side": "above",
-       "mm": 0.12
-      }
-     ],
-     "gap_mm": 0.46,
-     "pour_mm": [
-      0.2
-     ],
-     "ohm": 105.58,
-     "er_eff": 3.126,
-     "ps_mm": 5.897,
-     "off_pct": 5.6,
-     "on_target": true
-    },
-    {
-     "n": 16,
-     "layer": "B.Cu",
-     "width_mm": 0.15,
-     "length_mm": 0.12,
-     "planes": [
-      {
-       "layer": "In2.Cu",
-       "net": "GND",
-       "side": "above",
-       "mm": 0.12
-      }
-     ],
-     "gap_mm": 0.8,
-     "pour_mm": [
-      0.2
-     ],
-     "ohm": 107.66,
-     "er_eff": 3.192,
-     "ps_mm": 5.96,
-     "off_pct": 7.7,
-     "on_target": true
-    },
-    {
-     "n": 17,
-     "layer": "B.Cu",
-     "width_mm": 0.15,
-     "length_mm": 0.12,
-     "planes": [
-      {
-       "layer": "In2.Cu",
-       "net": "GND",
-       "side": "above",
-       "mm": 0.12
-      }
-     ],
-     "gap_mm": null,
-     "pour_mm": [
-      0.225,
-      null
-     ],
-     "ohm": 109.43,
-     "er_eff": 3.256,
-     "ps_mm": 6.019,
-     "off_pct": 9.4,
-     "on_target": true
-    },
-    {
-     "n": 18,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5184,27 +5104,7 @@
      "on_target": true
     },
     {
-     "n": 19,
-     "layer": "B.Cu",
-     "width_mm": 0.15,
-     "length_mm": 0.12,
-     "planes": [
-      {
-       "layer": "In2.Cu",
-       "net": "GND",
-       "side": "above",
-       "mm": 0.12
-      }
-     ],
-     "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
-     "on_target": true
-    },
-    {
-     "n": 20,
+     "n": 16,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5224,7 +5124,7 @@
      "on_target": true
     },
     {
-     "n": 21,
+     "n": 17,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5244,7 +5144,7 @@
      "on_target": true
     },
     {
-     "n": 22,
+     "n": 18,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5264,7 +5164,7 @@
      "on_target": true
     },
     {
-     "n": 23,
+     "n": 19,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5284,7 +5184,7 @@
      "on_target": true
     },
     {
-     "n": 24,
+     "n": 20,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5297,17 +5197,14 @@
       }
      ],
      "gap_mm": 0.55,
-     "pour_mm": [
-      0.2
-     ],
-     "ohm": 106.46,
-     "er_eff": 3.152,
-     "ps_mm": 5.922,
-     "off_pct": 6.5,
+     "ohm": 108.09,
+     "er_eff": 3.207,
+     "ps_mm": 5.974,
+     "off_pct": 8.1,
      "on_target": true
     },
     {
-     "n": 25,
+     "n": 21,
      "layer": "B.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5320,17 +5217,14 @@
       }
      ],
      "gap_mm": 0.65,
-     "pour_mm": [
-      0.225
-     ],
-     "ohm": 107.52,
-     "er_eff": 3.184,
-     "ps_mm": 5.952,
-     "off_pct": 7.5,
+     "ohm": 108.78,
+     "er_eff": 3.23,
+     "ps_mm": 5.995,
+     "off_pct": 8.8,
      "on_target": true
     },
     {
-     "n": 26,
+     "n": 22,
      "layer": "F.Cu",
      "width_mm": 0.15,
      "length_mm": 0.12,
@@ -5350,7 +5244,7 @@
      "on_target": true
     },
     {
-     "n": 27,
+     "n": 23,
      "layer": "F.Cu",
      "width_mm": 0.15,
      "length_mm": 0.11,
@@ -5375,8 +5269,8 @@
     "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
    ],
    "at_holes_mm": 1.01,
-   "ohm": 98.34,
-   "delay_ps": 82.8,
+   "ohm": 110.93,
+   "delay_ps": 83.0,
    "low_ohm": 95.66,
    "high_ohm": 110.93,
    "net_mm": {
@@ -5384,14 +5278,14 @@
     "DSI_B_D2_N": 17.9
    },
    "skew_mm": 5.9,
-   "skew_ps": 34.1,
-   "off_mm": 4.86,
+   "skew_ps": 35.8,
+   "off_mm": 5.83,
    "allowed_mm": 8.0,
    "plot": "line10_DSI_port_2__D2.png"
   }
  ],
  "impedance_since": {
-  "record": "2026-12-22T14:24:41Z",
+  "record": "2026-12-22T14:27:16Z",
   "board_changed": true,
   "impedance": [
    {
@@ -5450,7 +5344,7 @@
    },
    {
     "name": "DSI port 2, D2",
-    "change": "same",
+    "change": "moved",
     "was_ohm": 98.34,
     "was_status": "ok"
    }

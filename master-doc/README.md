@@ -20,7 +20,7 @@ In a pull request the PDF hangs on the workflow run, and the check below has to 
 
 ```bash
 pip install -r master-doc/requirements.txt     # to print it also Chromium (or its path in CHROMIUM) and poppler-utils
-python3 master-doc/build.py                    # master-doc/out/fusion-nods.pdf, half a minute
+python3 master-doc/build.py                    # master-doc/out/fusion-nods.pdf, a minute. It should stay below 25 MB, to go by mail
 python3 master-doc/build.py --check            # what is missing, behind or without a source
 python3 master-doc/build.py --changed          # for each chapter that is behind: what changed in its sources
 python3 master-doc/build.py --read 05 07       # after reading and correcting: these chapters agree with their sources
@@ -31,7 +31,7 @@ After any change in the repository: `--check`. If it names a chapter, look at `-
 
 | File | What it holds |
 |---|---|
-| `chapters/` | The text, one Markdown file per chapter, `01` to `13` and the appendices `A` to `H`. `{{ ... }}` calls a function of `build.py` or `figures.py` |
+| `chapters/` | The text, one Markdown file per chapter, `01` to `16` and the appendices `A` to `H`. `{{ ... }}` calls a function of `build.py` or `figures.py` |
 | `build.py` | Puts it together, prints it, checks it |
 | `repo.py` | Reads the repository: tables, study records, parts, history |
 | `figures.py` | Diagrams drawn from the repository's numbers |

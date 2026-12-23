@@ -54,7 +54,7 @@ const LOOSE = P(0, 0, 0);          // its flow is known without looking for the 
 export function power(stage, gone, { colour = '#1c7ed6', gap = 110, strength = 1 } = {}) {
   const long = stage.worn.cable, [last] = stage.pick('pack/Battery cable, *'), [over] = stage.pick('helmet/Battery cable, *'), [first] = stage.pick('head/Battery cable, *');
   let way = 0;
-  for (const [part, from, length] of [[last, P(last.centre.x, last.centre.z, 200), long.pack], [over, last.centre, long.over], [helmet(stage, ['cable'])[0], LOOSE, long.loose], [first, P(-200, first.centre.z, first.centre.y), long.goggle]]) {
+  for (const [part, from, length] of [[last, P(last.centre.x, last.centre.z, -200), long.pack], [over, last.centre, long.over], [helmet(stage, ['cable'])[0], LOOSE, long.loose], [first, P(-200, first.centre.z, first.centre.y), long.goggle]]) {
     stage.pulse([part], from, gone - way / gap, { colour, count: length / gap, width: 0.45, strength });
     way += length;
   }

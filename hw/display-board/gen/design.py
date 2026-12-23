@@ -26,9 +26,10 @@ LANES = ['%s_%s_%s' % (p, l, s) for p in 'AB' for l in ('D3', 'D0', 'CLK', 'D1',
 # The pod cable, wire by wire, from the left of J1 on this board. The shell's ground pads stand close to the contacts, so a
 # contact can get out only on certain sides (gen/README.md): the pairs keep the screen's order and take the contacts where
 # one half leaves outward and the other inward, the contacts that cannot get out are ground or share their neighbour's +5 V.
+# Three contacts carry the 5 V, because the ready-made cable has thin wires (AWG 40): 0.18 A each at full brightness.
 _L = LANES
 WIRES = (['POD_EN'] + _L[0:2] + ['GND'] + _L[2:6] + ['GND'] + _L[6:18] + ['GND'] + _L[18:20]
-         + ['POD_TE', 'POD_RESET', '+5V', '+5V', 'POD_SDA', 'POD_SCL'])
+         + ['POD_RESET', '+5V_IN', '+5V_IN', '+5V_IN', 'POD_SDA', 'POD_SCL'])
 CABLE_A = {i + 1: net for i, net in enumerate(WIRES)}           # board A's pin. Pin 1 is at the right of J1 here:
 CABLE = {31 - n: net for n, net in CABLE_A.items()}             # the same wire is this board's pin 31 - n
 

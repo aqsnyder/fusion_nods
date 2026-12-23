@@ -10,6 +10,8 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | +1V1: buck to the sensor's far corner | `+1V1` | 0.276 | – | 0.6 | 0 | 5 | 0.10 | ok |
 | +3.3VA: LDO to the sensor | `+3.3VA` | 0.176 | – | 0.6 | 0 | 17 | 0.13 | ok |
 
+No rail has moved since the record of 2026-12-23 09:32 UTC (the board file has changed since).
+
 ## +3V8: flex to the buck and both LDOs
 
 ![+3V8: flex to the buck and both LDOs: current density and voltage drop in the copper of +3V8](rail1_3V8__flex_to_the_buck_and_both_LDOs.png)
@@ -135,11 +137,11 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4` |
-| Board commit | `cc32dbafa0b428e00563953c11fb94841e010f4e` |
+| Board checksum (SHA-256) | `2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036` |
+| Board commit | `d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca` |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics all hw/sensor-board/sensor-board.kicad_pcb` |
-| Run at | 2026-12-22 12:18:50 UTC |
+| Command | `kicad-physics all sensor-board.kicad_pcb` |
+| Run at | 2026-12-23 09:50:46 UTC |

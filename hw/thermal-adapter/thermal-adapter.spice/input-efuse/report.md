@@ -18,7 +18,7 @@
 | 12 V by mistake | highest at `U4.4` | 6.51 V | at most 7.0 | same | ✓ |
 | 12 V by mistake | final value at `+5V` | 2.77 V | at most 3.5 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 13:26 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-22 13:56 UTC (the schematic changed since).
 
 ## USB plugged in
 
@@ -60,11 +60,11 @@ A transient run from 0 to 30 ms. Sources for this run: `VBUS` = PWL(0 0 1m 0 1.1
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C1 | 1u 25V | GRM188R71E105KA12D | built in | simulated |
-| C2 | 1u 25V | GRM188R71E105KA12D | built in | simulated |
-| C3 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C4 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C5 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C1 | 1u 25V | C0603C105K3RACTU | built in | simulated |
+| C2 | 1u 25V | C0603C105K3RACTU | built in | simulated |
+| C3 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C4 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C5 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | JP1 | 5V: USB / HOST | 61300311121 | short | simulated |
 | R3 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R4 | 100k | ERJ-2RKF1003X | built in | simulated |
@@ -77,14 +77,14 @@ A transient run from 0 to 30 ms. Sources for this run: `VBUS` = PWL(0 0 1m 0 1.1
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `16fca1c372a010a3…` |
-| Schematic commit | `f8e07bdc6eec`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `6841636ad68cec74…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `df2a3a3119647d02…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 13:56 UTC |
+| Run at | 2026-12-23 09:38 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

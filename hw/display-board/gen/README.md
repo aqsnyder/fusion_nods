@@ -8,12 +8,12 @@ KiCad).
 |---|---|
 | `design.py` | Nothing. It holds the screen's pin list and the pod cable's; run it to print the cable |
 | `mklib.py` | The screen's symbol, the pod connector's footprint from I-PEX's drawing, and three stand-in 3D models, in `hw/lib` |
-| `gen_sch.py` | The three sheets, the root sheet's symbols and `frontpages.json` |
+| `gen_sch.py` | The four sheets, the root sheet's symbols and `frontpages.json` |
 | `layout.py build WORK` | `display-board.kicad_pcb`: outline, placement, DSI pairs, converter copper; and `WORK/route.in` |
 | `route.cpp` | A maze router for the supplies and the logic: reads `route.in`, writes `route.out` |
 | `add_track.py` | The router's input for one more track of a net it has already joined |
 | `routes.txt` | The routes of this revision |
-| `layout.py finish WORK` | Adds the routes and fills the zones |
+| `layout.py finish WORK` | Adds the routes, takes out what they made needless, fills the zones |
 
 ```bash
 python3 hw/display-board/gen/mklib.py
@@ -27,14 +27,15 @@ kicad-physics all hw/display-board/display-board.kicad_pcb
 ```
 
 `routes.txt` is the router's result and one more track of `+1V8`. The router joins a net once, as a tree, and so fed J2 the long way
-round, with 33 mV lost. The second way, from R30 to contact 56, brings that to 10 mV. As long as no part or hand-drawn track moves, it fits. After such a move, route again:
+round, with 33 mV lost. The second way, from the via beside R30 to contact 56, brings that to 14 mV. As long as no part or hand-drawn track moves, it fits. After such a move, route again:
 
 ```bash
 g++ -O3 -march=native -o /tmp/work/route hw/display-board/gen/route.cpp
-/tmp/work/route 10 1.4 20 < /tmp/work/route.in > /tmp/work/route.out     # 2 minutes, must end with "0 open, 0 clashes"
+/tmp/work/route 20 1.3 30 < /tmp/work/route.in > /tmp/work/route.out     # 4 minutes, must end with "0 open, 0 clashes"
 ```
 
-For the second way of `+1V8`, then join its start to the via beside R30 by hand, because the router puts its own too close to it:
+For the second way of `+1V8`, then take out the router's own first via and start its track at the one beside R30, at 6.75, 2.85, because
+the two holes would be too close:
 
 ```bash
 python3 hw/display-board/gen/add_track.py /tmp/work +1V8 0.2 3.0,-3.675 7.0,3.04 > /tmp/work/extra.in
@@ -43,6 +44,9 @@ python3 hw/display-board/gen/add_track.py /tmp/work +1V8 0.2 3.0,-3.675 7.0,3.04
 
 The router's result depends on its three settings (grudge, growth, ceiling). After a change that leaves clashes, try
 others, several at once.
+
+`finish` also tidies up. `one_hole` drops one of two holes of a net that stand closer than 0.28 mm, where the router changed layer twice,
+and joins their tracks. `idle_vias` takes out hand-drawn vias that the routes left with copper on one layer only.
 
 The DSI pairs are drawn by `dsi()` in `layout.py`. J2 carries the two halves of a pair in its two rows of contacts, so
 one half drops through a via between the rows, the other through a via in front of them, and the pair then runs on the

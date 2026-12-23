@@ -328,7 +328,7 @@
 		)
 		(uuid "f407a9e5-9e4a-593e-91f2-7894e44ed939")
 	)
-	(text_box "Board E of the fusion goggle: it sits under the two 21700 cells of the pack at the back of the helmet, charges them from USB-C, protects and balances them, counts their charge\nand feeds the head unit through a six-way cable.\n- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.0 A and runs the head unit from USB at the same time.\n- Protection: fuse F1, FETs Q1 and Q2 under the gauge U2 (BQ28Z610-R1), which also balances the cells.\n- Output: U3 (TPS259571) limits the cable to 2.2 A and cuts off below 5.3 V without any firmware.\n- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md."
+	(text_box "Board E of the fusion goggle: it sits under the four 21700 cells of the pack at the back of the helmet, charges them from USB-C, protects and balances them, counts their charge\nand feeds the head unit through the battery cable.\n- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.5 A and runs the head unit from USB at the same time.\n- Protection: fuse F1, FETs Q1 and Q2 under the gauge U2 (BQ28Z610-R1), which also balances the cells.\n- Output: U3 (TPS259571) limits the cable to 2.2 A and cuts off below 5.3 V without any firmware.\n- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md."
 		(exclude_from_sim no)
 		(at 22.32 251.11 0)
 		(size 191.58 13.32)

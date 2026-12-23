@@ -337,7 +337,7 @@ FLEXES = {
 }
 # metal-core light boards: part of the model and which of the three outlines in led-boards.kicad_pcb it is, from the left
 LIGHTS = {"Flood light board, metal core": 0, "Spot light board, metal core": 2}
-LOOK = {"Aluminium 6061-T6": (0.55, 0.42), "Steel": (0.9, 0.35), "Stainless steel": (0.9, 0.35)}              # metal and roughness by material
+LOOK = {"Aluminium 6061-T6": (0.55, 0.42), "Aluminium 7075-T651": (0.55, 0.42), "Steel": (0.9, 0.35), "Stainless steel": (0.9, 0.35)}              # metal and roughness by material
 
 
 def flex_uv(board, pts, nor, size, ends):

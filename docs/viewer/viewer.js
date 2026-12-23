@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { Stage, P } from './stage.js';
 import { annotate } from './labels.js';
-import { apart, apartAll, goggle, HULL } from './moves.js';
+import { apart, apartAll, flaps, goggle, HULL } from './moves.js';
 import { flip, helmet, swept, wear } from './worn.js';
+import { hold, rifle, shoulder } from './aiming.js';
 import { labelsOf, STILLS } from './views.js';
 import { caption, CAPTION_STYLE, FILMS, prepareBuild, showStep as placeStep } from './films.js';
 
@@ -13,7 +14,7 @@ const canvas = $('canvas'), svg = $('labels'), words = $('words'), tip = $('tip'
 document.head.append(Object.assign(document.createElement('style'), { textContent: CAPTION_STYLE }));
 const make = (kind, props = {}, ...children) => { const e = Object.assign(document.createElement(kind), props); e.append(...children); return e; };
 
-/** The goggle and the helmet, fetched with one progress bar. */
+/** The goggle, the helmet and the rifle, fetched with one progress bar. */
 async function models(...files) {
   const answers = await Promise.all(files.map((f) => fetch(f)));
   for (const [i, r] of answers.entries()) if (!r.ok) throw new Error(`${files[i]} is missing (${r.status})`);
@@ -34,7 +35,7 @@ const order = async () => (await fetch('build-order.json')).json();
 
 const stage = new Stage(canvas, { over: Math.min(2, window.devicePixelRatio || 1) });
 let stale = true, tab = 'Explore', chosen = null, still = null, step = -1, steps = [], film = null, running = false, clock = 0, labelsDue = false;
-const state = { units: { goggle: true, pack: false, helmet: false }, axis: '' };
+const state = { units: { goggle: true, pack: false, helmet: false, rifle: false }, axis: '' };
 const redraw = () => { stale = true; };
 
 function explore() {
@@ -43,8 +44,12 @@ function explore() {
   stage.fade(stage.parts, 0);
   if (units.goggle) stage.fade(goggle(stage), 1);
   if (units.pack) stage.fade(pack, 1);
-  // on the helmet everything is in its place, and the goggle turns up about the mount's hinge
-  if (units.helmet) { stage.fade(helmet(stage), 1); if (!units.goggle) stage.fade(helmet(stage, ['cable']), 0); flip(stage, +$('flip').value); } else {
+  if ($('flaps').checked) flaps(stage, 1);
+  // on the helmet everything is in its place, and the goggle turns up about the mount's hinge. Behind the rifle it stays down
+  if (units.helmet) {
+    stage.fade(helmet(stage), 1); if (!units.goggle) stage.fade(helmet(stage, ['cable']), 0);
+    if (units.rifle) { stage.fade(rifle(stage), 1); hold(stage); } else flip(stage, +$('flip').value);
+  } else {
     if (units.goggle) apartAll(stage, share);
     if (units.pack) { apart(stage, 'pack', share); if (units.goggle) stage.move(pack, P(0, 60, 0)); }
   }
@@ -56,17 +61,21 @@ function explore() {
   }
   redraw();
 }
-/** What the ticks under "Show" ask for. With the helmet nothing can be taken apart; instead the goggle flips up. */
+/** What the ticks under "Show" ask for. With the helmet nothing can be taken apart; instead the goggle flips up, or looks through the rifle's sight. */
 function showUnits() {
-  const { helmet: worn, goggle: on } = state.units;
+  const { helmet: worn, goggle: on, rifle: aimed } = state.units;
   for (const box of $('units').querySelectorAll('input')) box.checked = state.units[box.name];
   $('apart').disabled = worn;
   if (worn) { $('apart').value = 0; $('apart-out').textContent = '0 %'; }
-  $('flip-row').hidden = !worn || !on;
-  if (!worn) { $('flip').value = 0; $('flip-out').textContent = 'down'; }
+  $('flip-row').hidden = !worn || !on || aimed; $('flaps-row').hidden = !on;
+  if (!worn || aimed) { $('flip').value = 0; $('flip-out').textContent = 'down'; }
   explore();
 }
-function fit(az = stage.view.az, el = stage.view.el) { stage.frame([...stage.parts, ...(state.units.helmet && state.units.goggle ? swept(stage) : [])], az, el, [0.08, 0.08, 0.92, 0.92]); redraw(); }
+/** The whole of it in the picture: of the rifle only the end near the shooter, with the goggle on the helmet also the way it flips up. */
+function fit(az = stage.view.az, el = stage.view.el) {
+  const { helmet: worn, goggle: on, rifle: aimed } = state.units;
+  stage.frame([...stage.parts.filter((p) => p.unit !== 'rifle' || /Receiver|Stock/.test(p.name)), ...(worn && on && !aimed ? swept(stage) : [])], az, el, [0.08, 0.08, 0.92, 0.92]); redraw();
+}
 
 function showStill(v) {
   still = v; stage.reset(); v.set(stage); labelsDue = true; redraw();
@@ -192,20 +201,24 @@ function controls() {
 }
 
 async function start() {
-  const [[data, worn], sequence] = await Promise.all([models('goggle.glb', 'helmet.glb'), order()]);
+  const [[data, worn, gun], sequence] = await Promise.all([models('goggle.glb', 'helmet.glb', 'rifle.glb'), order()]);
   await stage.load(data);
   await wear(stage, worn);
+  await shoulder(stage, gun);
   resize();
   steps.order = sequence; steps = plan();
   for (const name of [...document.querySelectorAll('#panel section')].map((s) => s.dataset.tab)) document.querySelector('nav').append(make('button', { textContent: name, role: 'tab', onclick: () => open(name) }));
-  for (const [name, label] of [['goggle', 'Goggle'], ['pack', 'Battery pack'], ['helmet', 'Helmet, mount and head']]) {
+  for (const [name, label] of [['goggle', 'Goggle'], ['pack', 'Battery pack'], ['helmet', 'Helmet, mount and head'], ['rifle', 'Rifle with a red dot sight']]) {
     $('units').append(make('label', {}, make('input', { type: 'checkbox', name, checked: state.units[name], onchange: (e) => {
-      state.units[name] = e.target.checked;
-      if (name === 'helmet' && e.target.checked) state.units.pack = true;
+      const { units } = state, on = units[name] = e.target.checked;
+      if (name === 'helmet' && on) units.pack = true;
+      if (name === 'rifle' && on) units.goggle = units.pack = units.helmet = true;         // the sight is held before the worn goggle
+      if (!units.goggle || !units.helmet) units.rifle = false;
       showUnits();
-      if (name === 'helmet' && e.target.checked) fit(-38, 12); else fit();
+      if (units.rifle && on) fit(-56, 12); else if (name === 'helmet' && on) fit(-38, 12); else fit();
     } }), label));
   }
+  $('flaps').onchange = explore;
   $('flip').max = stage.worn.flip;
   $('flip').oninput = (e) => { $('flip-out').textContent = e.target.value === '0' ? 'down' : `${e.target.value}°`; explore(); };
   for (const [label, az, el] of [['Front', 0, 0], ['Side', 90, 0], ['Back', 180, 0], ['Above', 0, 89]]) $('from').append(make('button', { textContent: label, onclick: () => fit(az, el) }));

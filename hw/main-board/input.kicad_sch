@@ -6375,7 +6375,7 @@
 				)
 			)
 		)
-		(property "MPN" "78171-0006"
+		(property "MPN" "78171-5006"
 			(at 55.88 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -9346,7 +9346,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 386.08 127 0)
 			(hide yes)
 			(show_name no)
@@ -9528,7 +9528,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 45.72 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -9539,7 +9539,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 45.72 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -9710,7 +9710,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 83.82 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -9721,7 +9721,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 83.82 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -9892,7 +9892,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "GRM21BZ71E106KE15L"
 			(at 121.92 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10074,7 +10074,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "GRM21BZ71E106KE15L"
 			(at 137.16 172.72 0)
 			(hide yes)
 			(show_name no)

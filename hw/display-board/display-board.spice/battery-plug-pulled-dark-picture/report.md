@@ -1,0 +1,155 @@
+# Battery plug pulled, dark picture: circuit simulation
+
+**✓ 1 analysis run; all 10 limits met**
+
+Placeholder models: C60 (T520B227M006ATE045): capacitor cstore with 45 mohm; C61 (T520B227M006ATE045): capacitor cstore with 45 mohm; D1 (RB521CS30L,315): a diode with the data sheet's forward voltage; D2 (RB521CS30L,315): a diode with the data sheet's forward voltage; J1 (20682-030E-02): battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm; J2 (FF0881SA1): three resistors. The real screen's current when it is dark or held in reset is not known; Q3 (SSM6L36FE,LM): ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances; Q4 (SSM6L36FE,LM): ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances; U1 (LM3880MF-1AB/NOPB): behavioural: three timers of 30 ms from the enable edge; U2 (TPS62A01ADRLR): behavioural: averaged, current source into the output, 1 A limit; U3 (TLV61046ADBVR): behavioural: averaged, current source into the output, 0.5 A limit, 86 % efficient; U4 (TLV76701DRVR): behavioural: pass element of 1 ohm at least, 1 A limit, reference vldo; U5 (SN74LVC1G11DCKR): behavioural: thresholds at half the supply; U6 (SN74LVC1G17DCKR): behavioural; U7 (LM27761DSGR): behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm; its own discharge, 0.1 mA, is left out; U8 (TPS3808EG01DBVR): behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high; U9 (TPS3808EG01DBVR): behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high; U10 (NID5100GWH): behavioural: ron ohm, lets go 5 us after the voltage across it falls under 31 mV; body diode. Results that depend on these parts are estimates until the maker's models replace them.
+
+75 parts of `display-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Cable and sequencing/`, `/Shutdown/`, `/Supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
+
+![The schematic sheets the circuit was cut from, plotted by kicad-cli](schematic.png)
+
+*The schematic sheets the circuit was cut from, plotted by kicad-cli*
+
+## Results at a glance
+
+| Analysis | Measure | Result | Limit | Since the last record |  |
+|---|---|---|---|---|---|
+| Order | lowest at `SCR_RESET` from 0.15 s to 0.1601 s | 1.8 V | at least 1.6 | same | ✓ |
+| Order | highest at `SCR_RESET` from 0.1603 s | 179 µV | at most 0.2 | same | ✓ |
+| Order | highest at `AVEE` from 0.13 s to 0.1602 s | -4.47 V | at most -4.4 | same | ✓ |
+| Order | lowest at `AVEE` from 0.1613 s | -2.17 mV | at least -0.2 | same | ✓ |
+| Order | lowest at `AVDD` from 0.1 s to 0.1623 s | 5.89 V | at least 5.8 | same | ✓ |
+| Order | highest at `AVDD` from 0.1645 s | 9.14 mV | at most 0.2 | same | ✓ |
+| Order | lowest at `+1V8` from 0.1 s to 0.1642 s | 1.78 V | at least 1.74 | same | ✓ |
+| Order | lowest at `+5V` from 0.001 s to 0.1642 s | 4.09 V | at least 2.7 | same | ✓ |
+| Order | highest at `AVDD` | 5.89 V | at most 6.0 | same | ✓ |
+| Order | lowest at `AVEE` | -4.49 V | at least -5.5 | same | ✓ |
+
+Nothing has moved since the record of 2026-12-23 08:27 UTC (the schematic changed since).
+
+## Order
+
+A transient run from 0 to 180 ms.
+
+![Order: the waveform at each probe, with the window the measures look at](order.png)
+
+*Order: the waveform at each probe, with the window the measures look at*
+
+| Measure | Result | Limit |  |
+|---|---|---|---|
+| lowest at `SCR_RESET` from 0.15 s to 0.1601 s | 1.8 V | at least 1.6 | ✓ |
+| highest at `SCR_RESET` from 0.1603 s | 179 µV | at most 0.2 | ✓ |
+| highest at `AVEE` from 0.13 s to 0.1602 s | -4.47 V | at most -4.4 | ✓ |
+| lowest at `AVEE` from 0.1613 s | -2.17 mV | at least -0.2 | ✓ |
+| lowest at `AVDD` from 0.1 s to 0.1623 s | 5.89 V | at least 5.8 | ✓ |
+| highest at `AVDD` from 0.1645 s | 9.14 mV | at most 0.2 | ✓ |
+| lowest at `+1V8` from 0.1 s to 0.1642 s | 1.78 V | at least 1.74 | ✓ |
+| lowest at `+5V` from 0.001 s to 0.1642 s | 4.09 V | at least 2.7 | ✓ |
+| highest at `AVDD` | 5.89 V | at most 6.0 | ✓ |
+| lowest at `AVEE` | -4.49 V | at least -5.5 | ✓ |
+
+## The circuit
+
+|  |  |
+|---|---|
+| Parts simulated | 75 |
+| Left out | none |
+| Sheets | `/Cable and sequencing/`, `/Shutdown/`, `/Supplies/` |
+| Nets held by sources | none |
+| Nets shared with parts outside, left open | `+1V8`, `/Screen/ELVDD`, `/Screen/IM0`, `/Screen/MVDD`, `/Screen/OTP_VDD2`, `/Screen/OVDD`, `/Screen/SCR_GPIO`, `/Screen/VCOM`, `/Screen/VDD`, `/Screen/VGMP`, `/Screen/VGSP`, `/Screen/VREF1`, `/Screen/VREF2`, `/Screen/VREF3`, `POD_SCL`, `POD_SDA`, `SCR_SCL`, `SCR_SDA` |
+| ngspice mode | `ngbehavior=psa`, for vendor models written for PSpice |
+
+| Part | Value | Part number | Model | In the run |
+|---|---|---|---|---|
+| C1 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C2 | 100n | GRM155R71C104KA88D | built in | simulated |
+| C3 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C4 | 100n | GRM155R71C104KA88D | built in | simulated |
+| C5 | 100n | GRM155R71C104KA88D | built in | simulated |
+| C6 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C7 | 100n | GRM155R71C104KA88D | built in | simulated |
+| C8 | 100n | GRM155R71C104KA88D | built in | simulated |
+| C9 | 10n C0G | GRM1555C1E103JE01D | built in | simulated |
+| C10 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C11 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C12 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C13 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C14 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C20 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C21 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C22 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C23 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C24 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C25 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C40 | 2u2 | GRM155C81C225KE11D | built in | simulated |
+| C41 | 2u2 | GRM155C81C225KE11D | built in | simulated |
+| C42 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C43 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C44 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C45 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C60 | 220u | T520B227M006ATE045 | `STORE` from `inline`; PLACEHOLDER: capacitor cstore with 45 mohm | simulated |
+| C61 | 220u | T520B227M006ATE045 | `STORE` from `inline`; PLACEHOLDER: capacitor cstore with 45 mohm | simulated |
+| D1 | RB521CS30L | RB521CS30L,315 | `RB521` from `inline`; PLACEHOLDER: a diode with the data sheet's forward voltage | simulated |
+| D2 | RB521CS30L | RB521CS30L,315 | `RB521` from `inline`; PLACEHOLDER: a diode with the data sheet's forward voltage | simulated |
+| J1 | TO BOARD A | 20682-030E-02 | `BOARDA` from `inline` (PSpice); PLACEHOLDER: battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm | simulated |
+| J2 | SCREEN | FF0881SA1 | `SCREENLOAD` from `inline` (PSpice); PLACEHOLDER: three resistors. The real screen's current when it is dark or held in reset is not known | simulated |
+| L1 | 1u | DFE201610E-1R0M=P2 | built in | simulated |
+| L2 | 4u7 | DFE252012F-4R7M=P2 | built in | simulated |
+| Q3 | SSM6L36FE | SSM6L36FE,LM | `NPPAIR` from `inline`; PLACEHOLDER: ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances | simulated |
+| Q4 | SSM6L36FE | SSM6L36FE,LM | `NPPAIR` from `inline`; PLACEHOLDER: ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances | simulated |
+| R1 | 47k | ERJ-2RKF4702X | built in | simulated |
+| R2 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R3 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R4 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R5 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R6 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R7 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R8 | 4k7 | ERJ-2RKF4701X | built in | simulated |
+| R9 | 4k7 | ERJ-2RKF4701X | built in | simulated |
+| R10 | 200k | ERJ-2RKF2003X | built in | simulated |
+| R11 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R12 | 97k6 | ERJ-2RKF9762X | built in | simulated |
+| R13 | 10k | ERJ-2RKF1002X | built in | simulated |
+| R14 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R15 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R16 | 4k7 | ERJ-2RKF4701X | built in | simulated |
+| R17 | 47k | ERJ-2RKF4702X | built in | simulated |
+| R18 | 47k | ERJ-2RKF4702X | built in | simulated |
+| R19 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R20 | 68k1 0.1% | ERA-2AEB6812X | built in | simulated |
+| R21 | 10k7 0.1% | ERA-2AEB1072X | built in | simulated |
+| R22 | 73k2 | ERJ-2RKF7322X | built in | simulated |
+| R23 | 10k | ERJ-2RKF1002X | built in | simulated |
+| R24 | 324k | ERJ-2RKF3243X | built in | simulated |
+| R25 | 121k | ERJ-2RKF1213X | built in | simulated |
+| R26 | 2k2 | ERJ-2RKF2201X | built in | simulated |
+| R27 | 22R | ERJ-2RKF22R0X | built in | simulated |
+| R28 | 22R | ERJ-2RKF22R0X | built in | simulated |
+| R29 | 100k | ERJ-2RKF1003X | built in | simulated |
+| U1 | LM3880-1AB | LM3880MF-1AB/NOPB | `SEQ3880` from `inline` (PSpice); PLACEHOLDER: behavioural: three timers of 30 ms from the enable edge | simulated |
+| U2 | TPS62A01A | TPS62A01ADRLR | `BUCKAVG` from `inline` (PSpice); PLACEHOLDER: behavioural: averaged, current source into the output, 1 A limit | simulated |
+| U3 | TLV61046A | TLV61046ADBVR | `BOOSTAVG` from `inline` (PSpice); PLACEHOLDER: behavioural: averaged, current source into the output, 0.5 A limit, 86 % efficient | simulated |
+| U4 | TLV76701 | TLV76701DRVR | `LDOPOS` from `inline` (PSpice); PLACEHOLDER: behavioural: pass element of 1 ohm at least, 1 A limit, reference vldo | simulated |
+| U5 | 74LVC1G11 | SN74LVC1G11DCKR | `AND3` from `inline` (PSpice); PLACEHOLDER: behavioural: thresholds at half the supply | simulated |
+| U6 | 74LVC1G17 | SN74LVC1G17DCKR | `SCHMITT` from `inline` (PSpice); PLACEHOLDER: behavioural | simulated |
+| U7 | LM27761 | LM27761DSGR | `INVREG` from `inline` (PSpice); PLACEHOLDER: behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm; its own discharge, 0.1 mA, is left out | simulated |
+| U8 | TPS3808EG01 | TPS3808EG01DBVR | `SUP3808` from `inline` (PSpice); PLACEHOLDER: behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high | simulated |
+| U9 | TPS3808EG01 | TPS3808EG01DBVR | `SUP3808` from `inline` (PSpice); PLACEHOLDER: behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high | simulated |
+| U10 | NID5100 | NID5100GWH | `IDEALDIODE` from `inline` (PSpice); PLACEHOLDER: behavioural: ron ohm, lets go 5 us after the voltage across it falls under 31 mV; body diode | simulated |
+
+## Where this came from
+
+|  |  |
+|---|---|
+| Schematic | `display-board.kicad_sch` and 7 sheet files |
+| Schematic checksum (SHA-256, all sheets) | `92ae393f593493fc…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
+| Sidecar | `display-board.spice.toml` |
+| Models checksum | `4b92b29aa2e0c88b…` |
+| Simulator | ngspice 42 |
+| Netlist from | kicad-cli 10.0.9 |
+| Tool | kicad-spice 0.1.0.dev0 |
+| Run at | 2026-12-23 09:34 UTC |
+| Command | `kicad-spice run display-board.kicad_sch` |
+
+Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

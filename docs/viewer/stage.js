@@ -17,7 +17,7 @@ const OWN = /^(U|J|SW|F|L|Y|X|BT|D)\d+$/;
 // parts that carry something from one end to the other; a pulse can run along them
 // small parts throw no shadow: hanging in the air of an exploded view, it would look like a stain
 const SMALL = /^(Screw|Set screw|Shoe screw|Drag pellet)/;
-const CARRIES = /flex$|^Pod cable, |^Battery cable, |^Battery wires|^Light wires|^Flat cable|^Screen tail/;
+const CARRIES = /flex$|^Pod cable, |^Battery cable, |^Battery wire|^Light wires|^Flat cable|^Screen tail/;
 
 const CLIP_HEAD = `
 uniform vec4 uPlane; uniform float uCut; uniform vec4 uGlow; uniform vec4 uPulse; uniform vec3 uPulseColour;
@@ -377,7 +377,7 @@ export class Stage {
 
   /**
    * Parts by "unit/name:where". unit: head, camera, pod, pack or *. name: as in the model, * for anything. where: left, right, low, high,
-   * front or back choose between twins. The parts of a board come with it; "head/Board A, main/U1" is one component.
+   * lower or upper (in the battery pack), front, back, near or far (from the eyes) choose between twins. The parts of a board come with it; "head/Board A, main/U1" is one component.
    */
   pick(...patterns) {
     const wild = (w) => new RegExp('^' + w.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
@@ -390,7 +390,7 @@ export class Stage {
       let k = 0;
       for (const p of hits) {
         const c = p.centre;
-        if (!{ undefined: true, left: c.x > 0, right: c.x < 0, low: c.y < 25, high: c.y > 35, front: c.z > 80, back: c.z < 80 }[where]) continue;
+        if (!{ undefined: true, left: c.x > 0, right: c.x < 0, low: c.y < -14, high: c.y > -14, lower: c.y < 50, upper: c.y > 50, front: c.z > 80, back: c.z < 80, near: c.z < 60, far: c.z > 60 }[where]) continue;
         k++;
         found.add(p);
         for (const s of p.subs ?? []) found.add(s);

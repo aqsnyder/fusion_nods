@@ -2,8 +2,8 @@
   "board": "F",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.10",
-    "version_id": "81b53e281d693b667c54ff75",
+    "version": "v0.13",
+    "version_id": "a0ffc8b08d86ae9e75e50794",
     "tab": "Sensor head"
   },
   "units": "mm",
@@ -53,7 +53,7 @@
         "max_mm": 2.0
       },
       {
-        "where": "4.4 mm circles at the holes: posts of the button cover",
+        "where": "4.4 mm circles at the holes: screw heads",
         "max_mm": 0
       }
     ],

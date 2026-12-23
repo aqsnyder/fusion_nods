@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-22T12:20:42Z",
+ "generated": "2026-12-23T09:35:09Z",
  "schematic": {
   "file": "battery-board.kicad_sch",
-  "sha256": "61e801677b6d4019b57b9b521381b73fb5768c5569b2ee19f540dbbf95003b7e",
+  "sha256": "dbcb56f8ad7e64b8c660fa3b51299f2f1f9dad3c939a9f320888dfa9b454f9a8",
   "files": [
    "battery-board.kicad_sch",
    "charger.kicad_sch",
@@ -18,8 +18,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "1d867c1d4f1bf3efd308c1cb3483072c494e709c",
-   "dirty": false
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -108,7 +108,7 @@
      "value": 8.37886041,
      "unit": "V",
      "passed": true,
-     "since": "new"
+     "since": "same"
     },
     {
      "probe": "/Cells and protection/+FUSED",
@@ -118,7 +118,7 @@
      "value": 17.312844,
      "unit": "V",
      "passed": true,
-     "since": "new"
+     "since": "same"
     },
     {
      "probe": "+PACK",
@@ -128,13 +128,13 @@
      "value": 1.5324594e-11,
      "unit": "V",
      "passed": true,
-     "since": "new"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-22T12:18:59Z",
+  "record": "2026-12-22T12:20:42Z",
   "changed": [
    "the schematic"
   ],

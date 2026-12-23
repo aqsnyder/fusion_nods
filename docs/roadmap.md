@@ -28,15 +28,21 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
 - [x] Eyepieces ray traced and the layout chosen: the wide goggle (D-29), 2026-12-22 ([Display and optics](display-optics.md)).
-- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.10, 2026-12-22 ([Mechanical](mechanical.md)).
+- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.13, 2026-12-23 ([Mechanical](mechanical.md)).
 - [x] Head, FAST SF helmet and G24 mount in the model, and the goggle moved clear of the brim to where the mount reaches it, 2026-12-22 ([on the helmet](mechanical.md#on-the-helmet), D-56).
+- [x] Cameras moved from the brow to eye height, so that a red dot on a rifle works through the goggle, 2026-12-23 (D-59, [Aiming with a gun](aiming.md)).
+- [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold, knocks at the mount and vibration, calculated part by part, with a list of what still falls short, 2026-12-23 ([Toughness](toughness.md)).
+- [x] Battery pack for four cells in a metal case, and its cable under the helmet mount, 2026-12-23 (D-60, D-65, D-67).
+- [x] Stock, price and state of every board part read, and the discontinued and ending ones swapped, 2026-12-23 ([Part forecast](part-forecast.md)).
+- [x] An FPGA for the cold on board A, a connector for the cold and 1.5 A of charging current for four cells on board E, a third supply contact to each screen, 2026-12-23 (Q-40, Q-59, D-72). Every KiCad tool has been run again and the boards are back in the model.
+- [x] Pod body: the lens cell stops before a lens can touch the screen, 2026-12-23 ([Mechanical](mechanical.md#what-is-still-a-guess)).
 - [ ] Mount shoe measured (Q-32). **Done when** its holes and height in the model are real dimensions.
-- [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57) and in the model, 2026-12-22. Left before an order: the maker's drawings and a quote (Q-72, Q-73).
-- [ ] Board D: a circuit that takes the screen's supplies down in the right order when the power is cut (Q-75). **Done when** the simulation of a pulled plug is in the board's records, and before any screen board is ordered.
+- [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57) and in the model, 2026-12-22, under the mount since 2026-12-23 (D-65). Left before an order: the maker's drawings and a quote (Q-72, Q-73).
+- [x] Board D: a circuit that takes the screen's supplies down in the right order when the battery plug or the screen's own cable is pulled, simulated in ten circuits, 2026-12-23 (Q-75, D-71). Left before an order: a measurement on the first board.
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22. ERC and DRC are clean, every KiCad tool has been run on each, and each board's README says what is open before an order.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
-- [x] Drawings with threads, fits and tolerances for the 15 metal parts, and STEP files for all 25 parts to make, 2026-12-22 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
+- [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 27 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
 - [ ] A printed set of the housing parts tried on the helmet, before any metal is cut (Q-32).
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
 
@@ -103,8 +109,10 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ## Phase 4: optics and housing
 
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
-- [ ] A printed set of the housing parts to check the fit on the helmet, then the machined set.
-- [ ] Splash test of the closed housings (MEC-5).
+- [ ] The machined set, after the printed one has been on the helmet (0B).
+- [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
+- [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
+- [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
 - [ ] Calibration and alignment procedure for the binocular unit.
 - **Exit:** a wearable binocular unit.
 
@@ -127,3 +135,5 @@ From section 14 of the study, brought up to the wide layout.
 | 5 | Low-light performance below starlight will not match a tube | Illuminator and thermal cover it; expectations set in [Low light](low-light.md) |
 | 6 | The screen's documentation is confidential and informal, and sequencing errors kill screens | Buy a spare; sequence in hardware (PWR-3) |
 | 7 | Alignment between the eyes | Electronic per-eye trim (DSP-6); each pod slides on two ground pins |
+| 8 | Water, cold or a fall gets in where only a calculation says it doesn't | Test the metal empty and with a heater first ([test plan](toughness.md#how-it-will-be-tested)); the Boson+ comes last |
+| 9 | Parts with long lead times: FPGA 75 weeks, memory 99 weeks | [Part forecast](part-forecast.md): what fits in their place, and what to buy first |

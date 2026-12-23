@@ -37,7 +37,7 @@ export function annotate(stage, svg, items, { size = 24, margin = 28, top = 34, 
   const W = svg.clientWidth || +svg.getAttribute('width'), H = svg.clientHeight || +svg.getAttribute('height');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const spots = stage.spots(), hidden = [], shown = [], across = layout === 'rows';
-  const lead = make('g', { fill: 'none', 'stroke-linejoin': 'round' }, svg), text = make('g', { 'font-family': FONT, 'font-size': size }, svg);
+  const lead = make('g', { fill: 'none', 'stroke-linejoin': 'round' }, svg), text = make('g', { 'font-family': FONT, 'font-size': size, stroke: halo, 'stroke-width': size * 0.2, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, svg);
   const small = size * 0.84, gap = size * 0.66, lineHeight = size * 1.22;
   for (const it of items) {
     const seen = it.parts.map((p) => spots[p.id]).filter(Boolean).sort((a, b) => b.area - a.area);

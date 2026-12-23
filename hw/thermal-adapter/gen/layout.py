@@ -235,9 +235,12 @@ def read_netlist():
                                    sheetfile=props.get('Sheetfile', ''),
                                    path=sp.get('tstamps') + c.findtext('tstamps').split()[0], pins={})
     for n in r.iter('net'):
+        name = n.get('name')
+        if name.startswith('unconnected-('):              # the board file writes a slash in a pin's name so
+            name = name.replace('/', '{slash}')
         for nd in n.iter('node'):
             if nd.get('ref') in comps:
-                comps[nd.get('ref')]['pins'][nd.get('pin')] = n.get('name')
+                comps[nd.get('ref')]['pins'][nd.get('pin')] = name
     return comps
 
 

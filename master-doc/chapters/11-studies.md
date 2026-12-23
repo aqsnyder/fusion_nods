@@ -1,0 +1,101 @@
++++
+title = "Simulated before it is built"
+lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
+reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+own_numbers = []
++++
+<div class="split w57">
+<div>
+
+## What was asked, and of what
+
+**Hot loops.** A converter switches current millions of times a second. The smaller the loop that current runs in, the less it disturbs the sensors. Every loop is computed from the copper as drawn.
+
+**Voltage lost in the copper.** The FPGA's core takes 2.5 A at under one volt. A few hundredths of a volt lost on the way would stop it.
+
+**Heat.** Each board, layer by layer, with the heat of its chips, the pads and the housing around it.
+
+**Impedance.** The lines that carry pictures work only if their width and distance to the ground plane fit each other.
+
+**Return paths.** Every fast signal needs an unbroken plane beside it. Gaps are found and listed.
+
+**Memory lines.** The bus to the memory as a whole, with the worst bits on every line: does each bit still arrive?
+
+**Circuit.** Supplies, switches and their order, simulated from the schematic, with the makers' models where they exist and our own simple ones where not.
+
+</div>
+<div>
+
+## {{ study_count(True) }} of {{ study_count() }} results are inside their limits
+
+{{ totals() }}
+
+A study belongs to one version of a board. When the board changes, the project's checks report the study as out of date until it has been run again.
+
+These are estimates. They catch mistakes; they don't replace the measurements in each board's bring-up list. Where a chip's maker publishes no model, such as the charger's or the battery gauge's, its own behaviour is not simulated.
+
+</div>
+</div>
+
+<div class="new"></div>
+
+<div class="split">
+<div class="keep">
+
+## On the mechanical side
+
+- **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
+- **Boards against metal:** 508 components, each checked against every part around it. The closest is 0.14 mm from the metal.
+- **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
+- **Water:** no way in wider than 0.6 mm into the housing, a pod or the battery pack.
+- **Assembly:** every part gets in, and a straight screwdriver reaches every screw.
+- **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
+- **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
+- **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. The least to spare is 2.4 times ([chapter 8](#c-08)).
+- **Vibration:** the goggle first rings at 140 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
+- **Heat of the whole goggle:** 2.2 million cells. The screens stand 21.4 °C above still air.
+
+</div>
+<div class="keep">
+
+## On the optical side
+
+- **Eyepiece:** four designs, each traced in two independent programs that agree to 0.0004 µm.
+- **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
+- **Infrared light:** beam, range and eye safety worked out from the makers' figures.
+
+The files of all studies are in the project's repository, next to the boards and lenses they belong to.
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## How it could go wrong without them
+
+Six examples of what the studies and checks changed.
+
+<div class="split">
+<div>
+
+**The core converter would have run at 114 °C.** The first housing touched only the FPGA. The heat study showed the converter beside it far too hot. The housing now reaches down to five chips, and the hottest place is at 85 °C.
+
+{{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
+
+**The battery lid could not be unhooked** with the cells in place, the thermal lens's O-ring sat where the lens is too thin to touch it, and one flat cable had no slack to be plugged in. A check for overlaps can't see any of this. Taking the model apart step by step did.
+
+**An early lens design was too good to be true.** Two of its elements overlapped by 1.9 mm half way to the rim. Every gap is now measured at four distances from the middle.
+
+</div>
+<div>
+
+**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
+
+**The lens could have touched the screen.** Turned all the way in, the first lens would have met the screen 0.2 mm before its stop. Now the stop comes first, with 0.19 mm of air left.
+
+**The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
+
+{{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off: the current settles at 0.90 A and does not overshoot.", inches=4.7, height=1.8) }}
+
+</div>
+</div>

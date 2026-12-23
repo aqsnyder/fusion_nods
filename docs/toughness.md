@@ -1,0 +1,183 @@
+---
+title: Toughness
+nav_order: 10.6
+---
+
+# Toughness
+{: .no_toc }
+
+What the goggle has to survive, where each level comes from, what the design does about it, and what still falls short. Aaron, 2026-12-22: "it
+needs to survive the most austere environments in any temperature and climate". Requirements: [ENV-1 to ENV-13](requirements.md#toughness).
+
+{: .guess }
+**Nothing here has been tested.** The goggle exists on paper. *Simulated* means calculated on the drawn parts, *estimated* a hand calculation.
+
+1. TOC
+{:toc}
+
+## The levels, and whose they are
+
+The yardstick for water is the [AN/PVS-31A](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf): 66 ft for 2 hours. For the rest its sheets
+state nothing, so the levels are those of MIL-STD-810H for equipment that a person carries.
+
+| What | Level | Source | What the design does | State |
+|---|---|---|---|---|
+| Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Battery socket: [open](#what-falls-short) |
+| Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
+| Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: 3.2 times or more |
+| Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
+| Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Fluorosilicone seals, parts for -40 °C | The screens are [open](#what-falls-short) |
+| Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
+| Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, A4 screws, brass plugs; the core's magnesium case is behind a window | Not simulated |
+| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [below](#strength) |
+| Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
+
+An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
+[-51 to 49 °C](https://www.flir.com/products/pvs-14/).
+
+## How the water stays out
+
+![The head unit as a ghost, with every seal and window named](assets/img/exploded/seals.png)
+
+- **Every joint has an O-ring that can be changed.** All are fluorosilicone, [soft from -73 to 177 °C](https://www.canyoncomponents.com/product/fs70bu00-or-1x9), 1 mm thick in a groove 0.76 mm deep.
+- **The ring sits in a groove round the cover's rim and seals against the wall of the opening,** 1 mm inside. A cover may bulge by a few tenths of a millimetre, as they do under water and in an
+  aircraft, and the ring stays squeezed. The cover screws stand outside the ring. Where one has to pass inside it, it is a sealing screw with a ring of its own.
+- **A window takes the outside.** Sapphire, 1 mm, before each low-light lens, held by a cap that a gloved hand can change. Germanium, 3 mm, before the thermal lens, coated with
+  diamond-like carbon. FLIR [recommends germanium](https://flir.eu/support-center/oem/for-protection-is-a-special-window-needed-in-front-of-my-flir-camera-that-wont-interfere-with-the-thermal-imaging). The core's own lens is only rated for 1 m of water, and
+  its magnesium case doesn't like salt. The small sapphire windows of the lights are bonded in, and so is the strengthened glass in front of each eyepiece.
+- **Two barriers at the thermal window.** Behind it a second O-ring closes round the core's lens, so a cracked window doesn't flood the housing.
+- **Pods and housing are separate rooms.** The 30 wires of each pod's cable run through a silicone boot, and the gaps between the wires are filled with silicone at both ends. A leak in one
+  doesn't reach the other.
+- **The port.** A small sealing screw in the bottom cover opens into the housing. Through it the closed housing, with the mount bridge and the back of the battery socket, is pumped out, watched for
+  leaks, and filled with dry nitrogen. It holds *51 cm³* of air. The pods have no port: each, with *10 cm³*, is tested through the seat of its cable boot before the boot goes on (Q-81).
+- **The battery pack has a valve,** a silicone umbrella that opens outwards at a few millibars. A failing cell's gas gets out, and water presses the valve shut.
+- **The buttons** are three silicone keys on a plate. At 20 m the water presses each with *11 N*: it stops on the plate after 0.4 mm, and the firmware ignores all three pressed at once.
+
+![Cut through the pod's cable boot, between housing and pod](assets/img/exploded/cut-cable.png)
+
+A search through the model with a ball of 0.6 mm (`seal.py`) finds no way in, neither to the housing, nor to a pod, nor to the pack.
+
+## Strength
+
+Finite elements on every machined part that keeps water out or carries a load, from the same files the shop gets
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md)). The number is how many times the load could grow before the metal stays bent.
+
+![Stress in eight parts: housing, covers, pod body, battery case under water; pod carrier and mount bridge under a knock](assets/img/strength.png)
+
+| Part | 20 m of water | Moves | Aircraft's hold | Moves |
+|---|---|---|---|---|
+| Sensor housing | *15.7 times* | 0.02 mm | *38 times* | 0.01 mm |
+| Rear cover | *10.5 times* | 0.05 mm | *6.2 times* | 0.11 mm |
+| Bottom cover | *6.6 times* | 0.06 mm | *3.2 times* | 0.19 mm |
+| Button cover | *31 times* | 0.00 mm | *92 times* | 0.00 mm |
+| Mount bridge, hollow | *116 times* | 0.00 mm | *214 times* | 0.00 mm |
+| Pod body | *15.5 times* | 0.02 mm | *38 times* | 0.01 mm |
+| Pod cover | *9.8 times* | 0.04 mm | *11.9 times* | 0.03 mm |
+| Battery case | *2.4 times* | 0.47 mm | *5.9 times* | 0.20 mm |
+| Battery lid | *4.3 times* | 0.09 mm | *5.0 times* | 0.09 mm |
+| Thermal window, germanium | *7.0 times* | 0.001 mm | | |
+| Low-light window, sapphire | *4.4 times* | 0.004 mm | | |
+
+The battery case is the weakest, because it is large, flat and follows the helmet's curve. It is calculated without the help of its lid, and without the valve in the aircraft's hold, so it is better than this.
+
+**Knocks.** On a mount that is stopped dead, the bridge is the part that gives first:
+
+| Load | Holds up to | Wanted |
+|---|---|---|
+| Whole goggle, 444 g, on its mount: down | *350 g* | 75 g (ENV-8) |
+| Ahead or back | *426 g* | 75 g |
+| Sideways | *541 g* | 75 g |
+| Both pods on their carrier: down, up, ahead, back | *1,220, 1,160, 1,400, 1,290 g* | 500 g for a fall |
+
+{: .guess }
+What that means for a fall without the case, by hand: with the housing stopped dead, the pods stay straight up to *a fall of 1.3 m*. Straight onto an eyepiece the carrier bends from *0.3 to 0.5 m* on. It is
+then changed, four screws, and the FPGA lines the pictures up again. That is why the carrier and not the housing is the part that gives. A lanyard and a hard case are part of the outfit.
+
+## Vibration
+
+Everything has frequencies at which it rings, and shaken there it swings many times as far as what shakes it. Worked out from the stiffness of the mount bridge and the pod carrier
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *140 Hz*, tilts at *194 Hz* and turns at *217 Hz*. The circuit boards ring
+from *1,140 Hz* up.
+
+![How much harder the thermal core is shaken than the goggle's mount, by frequency](assets/img/vibration.png)
+
+| Shaken | Mount | Thermal core | Screens | Mount bridge |
+|---|---|---|---|---|
+| As [night sights are tested](https://NightVisionEquipmentEmittedReflec.emilspec.com/MIL-PRF-49064/page5.html): 5 to 55 Hz, 0.38 mm to each side | Up to 4.6 g | *Up to 4.8 g* | | |
+| In a truck, strapped down without its case | 1.04 g rms | *1.2 to 1.4 g rms* | *2.1 to 2.4 g rms* | *12 MPa* |
+| The standard's [general test](https://www.desolutions.com/?p=2651), an hour in each direction | 7.7 g rms | *24 to 28 g rms* | *27 to 32 g rms* | *62 MPa* |
+
+The core allows [4.3 g rms](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), and the bridge's metal [159 MPa](https://quickparts.com/wp-content/uploads/2024/05/Aluminum-7075.pdf), however often. The bridge's stress is three times its rms value.
+
+- **On the head it moves as one solid piece.** A seated head follows its seat most strongly at [about 5 Hz](https://www.jniosh.johas.go.jp/en/indu_hel/doc/IH_48_5_565.pdf), and up to 55 Hz the core gets only 4% more
+  than the mount. How much the helmet mount itself nods, which is far softer, shows on the first printed housing.
+- **In a truck** the core stays under a third of what it allows, even without the case and its foam.
+- **The general test is too much for the core,** whatever holds it: 7.7 g rms is more than it allows to begin with. The metal would stand it. So a dummy goes on the shaker in the core's place, and the goggle
+  travels in its case and is never screwed to a vehicle.
+- **Screws work loose long before metal breaks.** Each gets a drop of low-strength threadlocker, [made for small screws in aluminium](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html),
+  -55 to 150 °C. A screwdriver still opens them. Every closed flex connector gets a drop of adhesive.
+
+## Cold and heat
+
+![The goggle cut open, coloured by how much warmer than the air it is](assets/img/heat.png)
+
+The whole head unit in 2.2 million cells ([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)). Degrees above the air around it, once everything is warm:
+
+| | Heat inside | Screens | Housing | Image sensors | FPGA | Converters |
+|---|---|---|---|---|---|---|
+| Night picture, still air | 7.8 W | *21.4 °C* | *19.2 °C* | *19.8 °C* | *20.4 °C* | *23.5 °C* |
+| Night picture, 1 m/s of wind | 7.8 W | *13.5 °C* | *11.7 °C* | *12.2 °C* | *12.8 °C* | *15.9 °C* |
+| All white picture, still air | 9.7 W | *29.6 °C* | *21.8 °C* | *22.4 °C* | *22.9 °C* | *26.0 °C* |
+| Night picture, both infrared lights on, still air | 11.1 W | *25.8 °C* | *26.8 °C* | *27.3 °C* | *27.9 °C* | *31.1 °C* |
+
+What limits it are the parts, not the metal:
+
+| Part | Works at | Stored at | In the goggle |
+|---|---|---|---|
+| [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *70 °C* in still air of 49 °C, so the firmware dims them there; 62 °C in a breeze. *-19 °C* in still air of -40 °C, *-27 °C* in a breeze |
+| [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *68 °C* at 49 °C, 76 °C with both lights on |
+| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *69 °C* at 49 °C: more noise |
+| [FPGA](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), grade I3 (D-70) | -40 to 100 °C | | |
+| [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *70 °C* at 49 °C |
+| [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
+| [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
+
+The small parts don't limit it. All 148 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
+([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)).
+
+49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 64 to 54 °C.
+
+## What falls short
+
+| Gap | How bad | What is planned |
+|---|---|---|
+| **The screens at -40 °C.** Their makers allow -20 °C, one seller [-30](https://www.panoxdisplay.com/micro-display/1inch-microoled2560x2560.html). Switched on cold, they gain less than 1 °C in the first three minutes | Decides how far below -20 °C the goggle can be switched on | A cold test of the first bought screen (Q-77). Until then: switch it on under a jacket, and it keeps itself warm enough in still air |
+| **The battery socket at 20 m.** Its maker states [2 m for 24 hours](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf), with the plug in or out | Unknown. The AN/PVS-31A has a plug of the same series and is sold for 20 m | A pressure test of the bare socket before anything else. If it leaks, the chamber behind it is filled with silicone |
+| **The focus of the low-light cameras** may drift from one end of the climate to the other: *4 to 10 µm*, a blur of *one to two pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
+| **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
+| **A fall on an eyepiece** bends the pod carrier | The goggle needs a spare part | Accepted (ENV-9). A spare carrier goes into the case |
+| **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
+| **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
+| **A radio beside the goggle** (ENV-12) | Unknown. By hand, *5 to 15 V/m* of a 5 W radio 0.3 m away may get in through the longest joint. Industrial electronics is tested with [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html) | A braid round the battery cable, which would be the better antenna. Then a try with a real radio (Q-85) |
+
+## How it will be tested
+
+In this order, so that nothing expensive gets wet, frozen or dropped before the cheap parts have shown that they hold.
+
+1. **Leak test of the empty metal,** and later at every closing: pump the housing through its port to 200 mbar and watch it for 15 minutes. *A rise of 1 mbar, at the same temperature, stands for about a drop of water in
+   2 hours at 20 m.*
+2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
+3. **Cold and hot chamber** with a 7.8 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
+4. **Falls** with a steel dummy in place of the thermal core: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again.
+5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
+6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
+7. **The finished goggle with the Boson 320** through steps 1 to 3.
+8. Only then the Boson+.
+
+## Care
+
+- After salt water: rinse the closed goggle in fresh water, plug in, then let it dry before opening anything.
+- Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease on the ring, none on the windows.
+- Close it with a fresh drying agent, test it through the port, fill it with dry nitrogen.
+- The cap on the pack's charging socket has to be screwed down before the pack gets wet.
+- In the cold: warm hands and the goggle's own heat, never a stove. In the heat: out of the sun when it is off.

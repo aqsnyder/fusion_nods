@@ -1,5 +1,6 @@
 # Behavioural models for the supplies' order, written for this board from the datasheets' figures. They are averages: no
-# switching, no ripple, no loop stability. None is a maker's model.
+# switching, no ripple, no loop stability. None is a maker's model. s(x) goes smoothly from 0 to 1 around x = 0: a hard step
+# would let a part near its lowest voltage switch on and off without end.
 
 [models."LM3880MF-1AB/NOPB"]                 # three open drain flags, 1-2-3 up and 3-2-1 down, TD between them
 kind = "subckt"
@@ -8,33 +9,37 @@ pins = [1, 2, 3, 4, 5, 6]
 placeholder = "behavioural: three timers of 30 ms from the enable edge"
 spice = '''
 .subckt SEQ3880 vcc gnd en f3 f2 f1
-* tu and td count milliseconds since the enable went high or low
-Bu 0 tu I = V(en,gnd) > 1.25 ? 1m : -V(tu)*10
-Cu tu 0 1u ic=0
-Bd 0 td I = V(en,gnd) > 1.25 ? -V(td)*10 : 1m
-Cd td 0 1u ic=1000
-Ru tu 0 1e9
-Rd td 0 1e9
-B1 f1 gnd I = V(f1,gnd) * (((V(en,gnd) > 1.25 && V(tu) > {td}) || (V(en,gnd) <= 1.25 && V(td) < 3*{td})) ? 1e-9 : 1e-2)
-B2 f2 gnd I = V(f2,gnd) * (((V(en,gnd) > 1.25 && V(tu) > 2*{td}) || (V(en,gnd) <= 1.25 && V(td) < 2*{td})) ? 1e-9 : 1e-2)
-B3 f3 gnd I = V(f3,gnd) * (((V(en,gnd) > 1.25 && V(tu) > 3*{td}) || (V(en,gnd) <= 1.25 && V(td) < {td})) ? 1e-9 : 1e-2)
+.func s(x) {0.5*(1+tanh(x))}
+* up and dn count milliseconds since the enable went high or low
+Bon on 0 V = s((V(en,gnd)-1.25)/0.02)
+Bu 0 up I = 1m*V(on) - 10m*V(up)*(1-V(on))
+Cu up 0 1u
+Ru up 0 1e9
+Bd 0 dn I = 1m*(1-V(on)) - 10m*V(dn)*V(on)
+Cd dn 0 1u
+Rd dn 0 1e9
+B1 f1 gnd I = V(f1,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-{td})/0.02) - (1-V(on))*s((3*{td}-V(dn))/0.02)))
+B2 f2 gnd I = V(f2,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-2*{td})/0.02) - (1-V(on))*s((2*{td}-V(dn))/0.02)))
+B3 f3 gnd I = V(f3,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-3*{td})/0.02) - (1-V(on))*s(({td}-V(dn))/0.02)))
 Rv vcc gnd 200k
 .ends
 '''
 
-[models."TPS62A01ADRLR"]                     # 0.6 V reference, soft start about 1 ms, no discharge when off
+[models."TPS62A01ADRLR"]                     # 0.6 V reference, soft start about 1 ms, gives up at 2.4 V, no discharge when off
 kind = "subckt"
 name = "BUCKAVG"
 pins = [1, 2, 3, 4, 5]
 placeholder = "behavioural: averaged, current source into the output, 1 A limit"
 spice = '''
 .subckt BUCKAVG gnd sw vin en fb
-Bs 0 ss I = V(en,gnd) > 1.0 ? (V(ss) < 0.6 ? 0.6m : 0) : -V(ss)*1
-Cs ss 0 1u ic=0
+.func s(x) {0.5*(1+tanh(x))}
+Bon on 0 V = s((V(en,gnd)-0.8)/0.05)*s((V(vin,gnd)-2.4)/0.02)
+Bs 0 ss I = 3.4m*(0.62-V(ss))*V(on) - 0.1*V(ss)*(1-V(on))
+Cs ss 0 1u
 Rs ss 0 1e9
 Vs s sw 0
-Bo gnd s I = (V(en,gnd) > 1.0 && V(vin,gnd) > 2.2) ? max(0, min(1, 40*(min(V(ss),0.6)-V(fb,gnd)))) : 0
-Bi vin gnd I = max(0, i(Vs)) * V(sw,gnd) / 0.88 / max(V(vin,gnd), 1)
+Bo gnd s I = V(on)*max(0, min(1, 40*(min(V(ss),0.6)-V(fb,gnd))))
+Bi vin gnd I = max(0, i(Vs))*V(sw,gnd)/0.88/max(V(vin,gnd), 1)
 .ends
 '''
 
@@ -45,24 +50,27 @@ pins = [1, 2, 3, 4, 5, 6]
 placeholder = "behavioural: averaged, current source into the output, 0.5 A limit, 86 % efficient"
 spice = '''
 .subckt BOOSTAVG sw gnd fb en vout vin
-Bs 0 ss I = V(en,gnd) > 1.2 ? (V(ss) < 0.795 ? 0.4m : 0) : -V(ss)*1
-Cs ss 0 1u ic=0
+.func s(x) {0.5*(1+tanh(x))}
+Bon on 0 V = s((V(en,gnd)-0.8)/0.05)*s((V(vin,gnd)-1.7)/0.02)
+Bs 0 ss I = 1.8m*(0.82-V(ss))*V(on) - 0.1*V(ss)*(1-V(on))
+Cs ss 0 1u
 Rs ss 0 1e9
 Rsw sw gnd 1e6
 Vs s vout 0
-Bo gnd s I = V(en,gnd) > 1.2 ? max(0, min(0.5, 20*(min(V(ss),0.795)-V(fb,gnd)))) : 0
-Bi vin gnd I = max(0, i(Vs)) * V(vout,gnd) / 0.86 / max(V(vin,gnd), 1)
+Bo gnd s I = V(on)*max(0, min(0.5, 20*(min(V(ss),0.795)-V(fb,gnd))))
+Bi vin gnd I = max(0, i(Vs))*V(vout,gnd)/0.86/max(V(vin,gnd), 1)
 .ends
 '''
 
-[models."TLV76701DRVR"]                      # 0.8 V reference, no discharge when off
+[models."TLV76701DRVR"]                      # 0.8 V reference; its own discharge, 1.2 mA, is left out
 kind = "subckt"
 name = "LDOPOS"
 pins = [1, 2, 3, 4, 6]
 placeholder = "behavioural: pass element of 1 ohm at least, 1 A limit, reference vldo"
 spice = '''
 .subckt LDOPOS out fb gnd en in
-Bo in out I = V(en,gnd) > 1.0 ? max(0, min(min(1, V(in,out)/1.0), 40*({vldo}-V(fb,gnd)))) : 0
+.func s(x) {0.5*(1+tanh(x))}
+Bo in out I = s((V(en,gnd)-0.8)/0.05)*max(0, min(min(1, V(in,out)/1.0), 40*({vldo}-V(fb,gnd))))
 Rq in gnd 100k
 .ends
 '''
@@ -71,16 +79,96 @@ Rq in gnd 100k
 kind = "subckt"
 name = "INVREG"
 pins = [1, 2, 3, 4, 5, 6, 7, 8]
-placeholder = "behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm, no discharge when off"
+placeholder = "behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm; its own discharge, 0.1 mA, is left out"
 spice = '''
 .subckt INVREG vin gnd cpout vout fb en cn cp
+.func s(x) {0.5*(1+tanh(x))}
 Rn cn gnd 1e6
 Rl cpout gnd 1e6
 Rp cp gnd 1e6
+Bon on 0 V = s((V(en,gnd)-0.8)/0.05)*s((V(vin,gnd)-2.4)/0.02)
 Vs cpout s 0
-Bp s gnd I = V(en,gnd) > 1.2 ? max(0, min(0.5, (V(vin,gnd)+V(cpout,gnd))/1.7)) : 0
-Bo vout cpout I = V(en,gnd) > 1.2 ? max(0, min(min(0.5, V(vout,cpout)/0.8), 40*(1.22+V(fb,gnd)))) : 0
+Bp s gnd I = V(on)*max(0, min(0.5, (V(vin,gnd)+V(cpout,gnd))/1.7))
+Bo vout cpout I = V(on)*max(0, min(min(0.5, V(vout,cpout)/0.8), 40*(1.22+V(fb,gnd))))
 Bi vin gnd I = max(0, i(Vs))
+.ends
+'''
+
+[models."NID5100GWH"]                        # 31 mV across itself at a light load, 0.1 ohm at a heavy one, nothing backwards
+kind = "subckt"
+name = "IDEALDIODE"
+pins = [1, 2, 3, 6]
+placeholder = "behavioural: ron ohm, lets go 5 us after the voltage across it falls under 31 mV; body diode"
+spice = '''
+.subckt IDEALDIODE in gnd en out
+.func s(x) {0.5*(1+tanh(x))}
+Bg g0 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))
+Rg g0 g 1k
+Cg g 0 5n
+Bd in out I = V(in,out)/{ron}*V(g)
+Dbody in out DBODY
+Ren en gnd 1e9
+.model DBODY D(is=1e-9 rs=0.3 n=1.2)
+.ends
+'''
+
+[models."TPS3808EG01DBVR"]                   # 0.405 V, 30 us down; up again after 300 ms with CT at VDD, 20 ms with CT open
+kind = "subckt"
+name = "SUP3808"
+pins = [1, 2, 3, 4, 5, 6]
+placeholder = "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high"
+spice = '''
+.subckt SUP3808 rst gnd mr ct sense vdd
+.func s(x) {0.5*(1+tanh(x))}
+Rmr mr gnd 1e9
+Rct ct gnd 1e7
+Bok ok0 0 V = s((V(sense,gnd)-0.405*(1.01-0.01*V(ok)))/0.5m)*s((V(vdd,gnd)-1)/0.05)
+Rok ok0 ok 1k
+Cok ok 0 43n
+* t climbs towards 1.2 V, passes 1 V after the delay time and falls at once
+Bt 0 t I = 1.79u*(1.2-V(t))*s((V(ok)-0.5)/0.02)*(3.33+46.7*s((0.5*V(vdd,gnd)-V(ct,gnd))/0.1)) - 0.1*V(t)*s((0.5-V(ok))/0.02)
+Ct t 0 1u
+Rt t 0 1e9
+Bout rst gnd I = V(rst,gnd)*(1e-9 + 1e-2*s((1-V(t))/0.002))
+Rq vdd gnd 1e7
+.ends
+'''
+
+[models."SSM6L36FE,LM"]                      # N and P channel, 0.66 and 1.3 ohm
+kind = "subckt"
+name = "NPPAIR"
+pins = [1, 2, 3, 4, 5, 6]
+placeholder = "ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances"
+spice = '''
+.subckt NPPAIR sn gn dp sp gp dn
+MN dn gn sn NM
+MP dp gp sp PM
+.model NM VDMOS(nchan vto=0.75 kp=1.6 rd=0.2 rs=0.05 cgs=40p cgdmax=20p cgdmin=7p a=1 cjo=11p is=1e-12)
+.model PM VDMOS(pchan vto=-0.75 kp=0.8 rd=0.4 rs=0.1 cgs=36p cgdmax=18p cgdmin=6p a=1 cjo=10p is=1e-12)
+.ends
+'''
+
+[models."RB521CS30L,315"]                    # 0.12 V at 50 uA, 0.3 V at 10 mA
+kind = "subckt"
+name = "RB521"
+pins = [1, 2]
+placeholder = "a diode with the data sheet's forward voltage"
+spice = '''
+.subckt RB521 k a
+D1 a k DS
+.model DS D(is=5e-7 rs=5 n=1.03)
+.ends
+'''
+
+[models."T520B227M006ATE045"]                # 220 uF, 45 mohm
+kind = "subckt"
+name = "STORE"
+pins = [1, 2]
+placeholder = "capacitor cstore with 45 mohm"
+spice = '''
+.subckt STORE p n
+C1 p c {cstore}
+R1 c n 45m
 .ends
 '''
 
@@ -91,9 +179,13 @@ pins = [2, 3, 4, 5]
 placeholder = "behavioural"
 spice = '''
 .subckt SCHMITT a gnd y vcc
-S1 vcc y a gnd SM
-R1 y gnd 10k
-.model SM SW(vt=0.8 vh=0.2 ron=50 roff=1e9)
+.func s(x) {0.5*(1+tanh(x))}
+By y0 0 V = V(vcc,gnd)*s((V(a,gnd)-1.0+0.4*V(m))/0.02)
+Bm m0 0 V = s((V(a,gnd)-1.0+0.4*V(m))/0.02)
+Rm m0 m 1k
+Cm m 0 1n
+Ry y0 y 50
+Cy y gnd 10p
 .ends
 '''
 
@@ -104,21 +196,52 @@ pins = [1, 2, 3, 4, 5, 6]
 placeholder = "behavioural: thresholds at half the supply"
 spice = '''
 .subckt AND3 a gnd b y vcc c
-B1 y1 0 V = (V(a,gnd) > V(vcc,gnd)/2 && V(b,gnd) > V(vcc,gnd)/2 && V(c,gnd) > V(vcc,gnd)/2 && V(vcc,gnd) > 0.8) ? V(vcc,gnd) : 0
+.func s(x) {0.5*(1+tanh(x))}
+B1 y1 0 V = V(vcc,gnd)*s((V(a,gnd)-V(vcc,gnd)/2)/0.02)*s((V(b,gnd)-V(vcc,gnd)/2)/0.02)*s((V(c,gnd)-V(vcc,gnd)/2)/0.02)*s((V(vcc,gnd)-0.8)/0.05)
 R1 y1 y 50
 C1 y gnd 10p
 .ends
 '''
 
-[models."FF0881SA1"]                         # the screen as three resistors, set by the sidecar
+[models."FF0881SA1"]                         # the screen as three resistors, set by the sidecar: one value each with reset high and low
 kind = "subckt"
 name = "SCREENLOAD"
-pins = [56, 76, 80]
+pins = [56, 76, 80, 67]
 placeholder = "three resistors. The real screen's current when it is dark or held in reset is not known"
 spice = '''
-.subckt SCREENLOAD v18 avdd avee
-R1 v18 0 {r18}
-R2 avdd 0 {rpos}
-R3 avee 0 {rneg}
+.subckt SCREENLOAD v18 avdd avee rst
+.func s(x) {0.5*(1+tanh(x))}
+B1 v18 0 I = V(v18)*(1/{r18r} + (1/{r18}-1/{r18r})*s((V(rst)-0.9)/0.05))
+B2 avdd 0 I = V(avdd)*(1/{rposr} + (1/{rpos}-1/{rposr})*s((V(rst)-0.9)/0.05))
+B3 avee 0 I = V(avee)*(1/{rnegr} + (1/{rneg}-1/{rnegr})*s((V(rst)-0.9)/0.05))
+.ends
+'''
+
+[models."20682-030E-02"]                     # what the cable leads to, for the pulled plugs: board A in a few parts
+kind = "subckt"
+name = "BOARDA"
+pins = [3, 6, 30]
+placeholder = "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm"
+spice = '''
+.subckt BOARDA v5 rst en
+.func s(x) {0.5*(1+tanh(x))}
+* the battery plug is open from t1 to t2 and from t3 to t4; the pod cable is open from t5 on
+Vb bat 0 {vb}
+Vp plug 0 PWL(0 1 {t1} 1 {t1+1u} 0 {t2} 0 {t2+1u} 1 {t3} 1 {t3+1u} 0 {t4} 0 {t4+1u} 1)
+Bp bat vin I = V(bat,vin)*(1e-9 + 10*s((V(plug)-0.5)/0.05))
+Cin vin 0 50u
+Br vin 0 I = {prest}/max(V(vin),1)*s((V(vin)-2.8)/0.05)
+* the converter: 5.3 V, 3 A at most; under 5.5 V its upper switch stays on and lets current back
+Bc 0 vpod I = V(c)
+Bk c 0 V = s((V(vin)-3)/0.05)*max(0, min(3, 60*(min(5.3, V(vin)*0.97)-V(vpod))))
+Bi vin 0 I = V(c)*V(vpod)/0.92/max(V(vin),1)
+Bb vpod vin I = max(0, V(vpod)-V(vin)-0.02)/0.06*s((V(vin)-2.8)/0.05)
+Co vpod 0 24u
+Vc cab 0 PWL(0 1 {t5} 1 {t5+1u} 0)
+Bw vpod v5 I = V(vpod,v5)*(1e-9 + 5*V(cab))
+Ve en0 0 PULSE(0 1.8 1m 10u 10u 100 200)
+Vr rst0 0 1.8
+Be en0 en I = V(en0,en)*(1e-9 + 20m*V(cab))
+Bs rst0 rst I = V(rst0,rst)*(1e-9 + 20m*V(cab))
 .ends
 '''

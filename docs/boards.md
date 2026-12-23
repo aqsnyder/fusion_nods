@@ -20,7 +20,7 @@ model component by component, [checked against every part around it](mechanical.
 | B. Low-light sensor | `hw/sensor-board/` | 2 | IMX585 with its three regulators | 23.4 x 23.4 mm, 1.2 mm, 6 layers, 100 ohm pairs | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md). A bought module stands in on the bench |
 | C. Thermal adapter, bench | `hw/thermal-adapter/` | 1 | Boson 80-pin mating connector, 1.8 V buffers and series termination, clean 3.3 V, sync, UART, plug for the development kit | 51.5 x 46 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) |
 | C. Thermal flex, goggle | `hw/thermal-flex/` | 1 | The same mating connector on a flex that plugs into board A. No chips: board A has the supply, and its FPGA bank is fixed at 1.8 V | 2-layer flex, 41.0 mm long, 19.6 mm wide at the core, 12.0 mm at the tail | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
-| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies and their sequencing | 33.4 x 27.8 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) |
+| D. Display | `hw/display-board/` | 2 | Screen connector, the screen's supplies, their sequencing, and a watch that takes them down in the right order when a plug is pulled (D-71) | 33.4 x 34.1 mm, 0.8 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) |
 | E. Battery pack | `hw/battery-board/` | 1 | 2S protection with balancing, fuel gauge, USB-C charge, current-limited output | 56.0 x 15.2 mm, 1.2 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md) |
 | F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two 0.9 A constant-current LED drivers (flood and spot) | 25.6 x 23.1 mm, 1.0 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 x 25.1 mm | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md) |
@@ -50,7 +50,7 @@ flowchart LR
 | B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
 | Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26W-39S-0.3SHW(60) on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
 | A to F | Hirose FH12-20S-0.5SH on both boards | Stock flat cable, 20 way, 0.5 mm pitch, 50 mm, contacts on the same side ([Würth 687620050002](https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287)). Pin n on A is pin 21 - n on F: a conductor stays at the same distance ahead of the eyes, and the two connectors face opposite ways round | Slow signals and battery power. Pin list in board F's notes (D-40). About 30 mm of it is slack, folded above A's connector, so that it can be plugged |
-| E to A | JST GH on E, Fischer UltiMate with four contacts at the goggle, Molex Pico-EZmate 78171-0006 on A | Six-core cable from the JST GH plug at the rear of the helmet (D-37) to the plug on the goggle's right side, where the two power pairs share two of the four contacts (D-57, D-58). From the socket six short wires go on to A | The goggle comes off the helmet clean. A side-entry JST GH is 4.25 mm high and does not fit on A. The two data lines can be touched at the open socket, so A guards them with U23, R127 and R128 |
+| E to A | Molex Pico-EZmate 78171-5006 on both boards, Fischer UltiMate with four contacts at the pack and at the goggle | Six-core cable between the two plugs, where the two power pairs share two of the four contacts (D-57, D-58). From each socket six short wires go on to the board | Goggle and pack come off the helmet clean. The two data lines can be touched at the open socket, so A guards them with U23, R127 and R128 |
 | F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
 
 All of these are proposed (D-33). Logic between A and the cameras, the thermal core and the screens is 1.8 V. Buttons, light
@@ -71,10 +71,12 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 | 14-21 | DSI port 2: D3, D0, clock, D1 | |
 | 22 | Ground | |
 | 23, 24 | DSI port 2, D2 | |
-| 25 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
-| 26 | Screen reset | 1.8 V, from A |
-| 27, 28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, 0.3 A per contact, so the cable needs AWG 38 or thicker. The screen board works from 4.75 V |
+| 25 | Screen reset | 1.8 V, from A |
+| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V |
 | 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
+
+The third supply contact had the screen's own frame signal (tearing effect) until 2026-12-23. The FPGA times every picture itself, so
+nothing needs it.
 
 The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
 the layouts, because [the FPGA's MIPI blocks can swap both](https://www.efinixinc.com/docs-html/intfti/topics/titanium-mipidphy-id-tx.html).
@@ -127,7 +129,7 @@ most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 | 3 | 5 | Gauge `SCL`, pulled up on A |
 | 4 | 6 | Gauge `SDA`, pulled up on A |
 
-The plug is a Fischer UltiMate with 5.5 A per contact, on the goggle's right side (D-58). Its female half is on the cable, so nothing that carries voltage stands
+The plug is a Fischer UltiMate with 5.5 A per contact, under the helmet mount (D-58, D-65). Contacts that carry voltage are always the hidden, female ones, so nothing live stands
 out when it is open. Compare the numbers beside the contacts with the maker's drawing before the first cable is soldered (Q-72).
 
 ## The bench prototype
@@ -143,6 +145,7 @@ module onto its camera connector. How the kit reaches the screen's two DSI ports
 | Symbols, footprints and 3D models in `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer); our own drawings are compared with the makers' files by `hw/vendorcheck.py` |
 | Hot loops, rail drops, heat, return paths, impedance | [kicad-physics](https://github.com/aqsnyder/kicad-physics), the former kicad-loop-inductance. The FPGA core rail and the screen's supplies matter most |
 | Supplies, switches and sequencing, simulated from the schematic | [kicad-spice](https://github.com/aqsnyder/kicad-spice) |
+| What these two can't describe: soft pads against metal, and the main board's memory lines | Our own [`padheat.py` and `membus.py`](https://github.com/aqsnyder/fusion_nods/tree/main/hw/tools) |
 | Assembly drawings, pick list, order sheet for hand builds | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) |
 | Fab package at a git tag | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) |
 

@@ -8,7 +8,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |---|---|---|---|---|---|---|
 | Core at 0.7 A, air in the housing at 60 C | 60 | 0.021 | 64.3 | 4.3 | J2 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-22 13:28 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-22 13:54 UTC (the board file has changed since).
 
 ## Core at 0.7 A, air in the housing at 60 C
 
@@ -54,11 +54,11 @@ No heat case has moved since the record of 2026-12-22 13:28 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `thermal-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `4d0d80600799e8ff3aa5e931552c985846530b64d46d3f96a72093be2e8365f6` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `thermal-flex.physics.toml` (SHA-256 `96727b7c49a721c0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics all thermal-flex.kicad_pcb` |
-| Run at | 2026-12-22 13:54:48 UTC |
+| Run at | 2026-12-23 09:40:24 UTC |

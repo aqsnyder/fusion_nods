@@ -1,0 +1,323 @@
+{
+ "about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g. For the windows, yield is the stress they may carry for good.",
+ "mass": {
+  "goggle": 444,
+  "pods": 117
+ },
+ "cases": [
+  {
+   "case": "Sensor housing",
+   "load": "20 m under water",
+   "stress": 17.6,
+   "yield": 276,
+   "times": 15.7,
+   "moves": 0.019,
+   "part": "FN-111",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Sensor housing",
+   "load": "aircraft hold",
+   "stress": 7.3,
+   "yield": 276,
+   "times": 38.0,
+   "moves": 0.008,
+   "part": "FN-111",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery lid",
+   "load": "20 m under water",
+   "stress": 64.7,
+   "yield": 276,
+   "times": 4.3,
+   "moves": 0.094,
+   "part": "FN-132",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery lid",
+   "load": "aircraft hold",
+   "stress": 55.6,
+   "yield": 276,
+   "times": 5.0,
+   "moves": 0.085,
+   "part": "FN-132",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery tray",
+   "load": "20 m under water",
+   "stress": 114.3,
+   "yield": 276,
+   "times": 2.4,
+   "moves": 0.472,
+   "part": "FN-131",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Battery tray",
+   "load": "aircraft hold",
+   "stress": 47.1,
+   "yield": 276,
+   "times": 5.9,
+   "moves": 0.195,
+   "part": "FN-131",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, down",
+   "stress": 207.0,
+   "yield": 503,
+   "times": 2.4,
+   "moves": 0.786,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    282,
+    65
+   ],
+   "holds": 1215
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, up",
+   "stress": 216.5,
+   "yield": 503,
+   "times": 2.3,
+   "moves": 1.116,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    282,
+    65
+   ],
+   "holds": 1162
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, ahead",
+   "stress": 179.7,
+   "yield": 503,
+   "times": 2.8,
+   "moves": 0.627,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    519,
+    641
+   ],
+   "holds": 1400
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, back",
+   "stress": 194.3,
+   "yield": 503,
+   "times": 2.6,
+   "moves": 0.68,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    519,
+    641
+   ],
+   "holds": 1294
+  },
+  {
+   "case": "Bottom cover",
+   "load": "20 m under water",
+   "stress": 42.1,
+   "yield": 276,
+   "times": 6.6,
+   "moves": 0.055,
+   "part": "FN-113",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Bottom cover",
+   "load": "aircraft hold",
+   "stress": 86.0,
+   "yield": 276,
+   "times": 3.2,
+   "moves": 0.187,
+   "part": "FN-113",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Rear cover",
+   "load": "20 m under water",
+   "stress": 26.3,
+   "yield": 276,
+   "times": 10.5,
+   "moves": 0.045,
+   "part": "FN-112",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Rear cover",
+   "load": "aircraft hold",
+   "stress": 44.8,
+   "yield": 276,
+   "times": 6.2,
+   "moves": 0.106,
+   "part": "FN-112",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, down",
+   "stress": 107.8,
+   "yield": 503,
+   "times": 4.7,
+   "moves": 0.318,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 350
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, ahead",
+   "stress": 88.5,
+   "yield": 503,
+   "times": 5.7,
+   "moves": 0.248,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 426
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, back",
+   "stress": 88.5,
+   "yield": 503,
+   "times": 5.7,
+   "moves": 0.248,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 426
+  },
+  {
+   "case": "Mount bridge",
+   "load": "75 g on the goggle, sideways",
+   "stress": 69.7,
+   "yield": 503,
+   "times": 7.2,
+   "moves": 0.174,
+   "part": "FN-126",
+   "stuff": "7075-T6",
+   "holds": 541
+  },
+  {
+   "case": "Pod cover",
+   "load": "20 m under water",
+   "stress": 28.2,
+   "yield": 276,
+   "times": 9.8,
+   "moves": 0.035,
+   "part": "FN-102",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod cover",
+   "load": "aircraft hold",
+   "stress": 23.2,
+   "yield": 276,
+   "times": 11.9,
+   "moves": 0.028,
+   "part": "FN-102",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Button lid",
+   "load": "20 m under water",
+   "stress": 9.1,
+   "yield": 276,
+   "times": 30.4,
+   "moves": 0.004,
+   "part": "FN-118",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Button lid",
+   "load": "aircraft hold",
+   "stress": 3.0,
+   "yield": 276,
+   "times": 91.9,
+   "moves": 0.001,
+   "part": "FN-118",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Mount bridge",
+   "load": "20 m under water",
+   "stress": 4.3,
+   "yield": 503,
+   "times": 115.7,
+   "moves": 0.002,
+   "part": "FN-126",
+   "stuff": "7075-T6"
+  },
+  {
+   "case": "Mount bridge",
+   "load": "aircraft hold",
+   "stress": 2.3,
+   "yield": 503,
+   "times": 214.2,
+   "moves": 0.001,
+   "part": "FN-126",
+   "stuff": "7075-T6"
+  },
+  {
+   "case": "Pod body",
+   "load": "20 m under water",
+   "stress": 17.9,
+   "yield": 276,
+   "times": 15.5,
+   "moves": 0.021,
+   "part": "FN-101",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Pod body",
+   "load": "aircraft hold",
+   "stress": 7.4,
+   "yield": 276,
+   "times": 37.5,
+   "moves": 0.009,
+   "part": "FN-101",
+   "stuff": "6061-T6"
+  },
+  {
+   "case": "Thermal window",
+   "load": "20 m under water",
+   "stress": 3.6,
+   "yield": 25,
+   "times": 7.0,
+   "moves": 0.0009,
+   "part": "FN-352",
+   "stuff": "germanium"
+  },
+  {
+   "case": "Camera window",
+   "load": "20 m under water",
+   "stress": 22.6,
+   "yield": 100,
+   "times": 4.4,
+   "moves": 0.0037,
+   "part": "FN-346",
+   "stuff": "sapphire"
+  },
+  {
+   "case": "Flood light window",
+   "load": "20 m under water",
+   "stress": 1.9,
+   "yield": 100,
+   "times": 52.0,
+   "moves": 0.0,
+   "part": "FN-119",
+   "stuff": "sapphire"
+  }
+ ]
+}

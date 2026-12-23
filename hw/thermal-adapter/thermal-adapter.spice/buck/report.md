@@ -19,7 +19,7 @@ Placeholder models: FB1 (BLM18KG121TN1D): the bead as 0.3 uH beside 120 ohm, wit
 | Ripple and load step | lowest at `+3V3_BOSON` from 3e-05 s | 3.23 V | at least 3.14 | same | ✓ |
 | Ripple and load step | highest at `+3V3_BOSON` | 3.29 V | at most 3.46 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 13:27 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-22 13:56 UTC (the schematic changed since).
 
 ## Ripple and load step
 
@@ -51,18 +51,18 @@ A transient run from 0 to 100 µs.
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C3 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C4 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C5 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C3 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C4 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C5 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C6 | 120p | GRM1555C1H121JA01D | built in | simulated |
-| C7 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C8 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C9 | 1u | GRM155R61A105KE15D | built in | simulated |
-| C11 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C12 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C13 | 1u | GRM155R61A105KE15D | built in | simulated |
-| C15 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C16 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C7 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C8 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C9 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C11 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C12 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C13 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C15 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C16 | 1u | GRM155Z71A105KE01D | built in | simulated |
 | C17 | 100n | GRM155R71C104KA88D | built in | simulated |
 | C18 | 100n | GRM155R71C104KA88D | built in | simulated |
 | FB1 | 120R 3A | BLM18KG121TN1D | `BEAD` from `inline`; PLACEHOLDER: the bead as 0.3 uH beside 120 ohm, with 30 mohm in series. The inductance is estimated from its curve | simulated |
@@ -78,14 +78,14 @@ A transient run from 0 to 100 µs.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `16fca1c372a010a3…` |
-| Schematic commit | `f8e07bdc6eec`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `6841636ad68cec74…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `91f6bd16b5979e1d…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 13:56 UTC |
+| Run at | 2026-12-23 09:40 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

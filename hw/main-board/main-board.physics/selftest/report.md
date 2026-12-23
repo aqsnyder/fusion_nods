@@ -1,10 +1,10 @@
 # Reader self-test: main-board
 
-**✓ Every one of the 289 nets with two or more pads reads as one piece of copper**
+**✓ Every one of the 287 nets with two or more pads reads as one piece of copper**
 
 The self-test checks the reader, not the board: every other check works from the copper the reader finds, so a net it sees in pieces would give wrong results. Pads, tracks, vias, pours and copper drawn as graphics are compared as exact shapes.
 
-The same nets read as one piece as in the record of 2026-12-22 17:04 UTC (the board file has changed since).
+The same nets read as one piece as in the record of 2026-12-23 09:30 UTC (same board file).
 
 ![All the copper the reader found, layer by layer](copper.png)
 
@@ -13,9 +13,9 @@ The same nets read as one piece as in the record of 2026-12-22 17:04 UTC (the bo
 |  |  |
 |---|---|
 | Pads | 1624 |
-| Track segments | 11794 |
-| Vias | 1804 |
-| Filled pour outlines | 481 |
+| Track segments | 11411 |
+| Vias | 1794 |
+| Filled pour outlines | 479 |
 | Copper shapes drawn as graphics | 0 |
 | Pieces of copper with no pad on them | 0 |
 | Compared with KiCad's DRC report | no |
@@ -25,10 +25,10 @@ The same nets read as one piece as in the record of 2026-12-22 17:04 UTC (the bo
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409` |
-| Board commit | `50c9d546f5b72863b637eddef29878f06f42a624`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `main-board.physics.toml` (SHA-256 `4d01d38feb216537…`) |
+| Sidecar file | `main-board.physics.toml` (SHA-256 `9bf3d5b92dd1bb97…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all hw/main-board/main-board.kicad_pcb` |
-| Run at | 2026-12-22 22:39:12 UTC |
+| Command | `kicad-physics all main-board.kicad_pcb` |
+| Run at | 2026-12-23 09:42:56 UTC |

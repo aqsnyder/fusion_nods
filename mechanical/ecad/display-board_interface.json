@@ -2,8 +2,8 @@
   "board": "D",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.10",
-    "version_id": "81b53e281d693b667c54ff75",
+    "version": "v0.13",
+    "version_id": "a0ffc8b08d86ae9e75e50794",
     "tab": "Display pod"
   },
   "units": "mm",
@@ -14,7 +14,7 @@
       16.7
     ],
     "y": [
-      -15.1,
+      -21.4,
       12.7
     ],
     "thickness": 0.8,
@@ -45,12 +45,24 @@
   "height_limits": {
     "top": [
       {
-        "where": "everywhere",
-        "max_mm": 1.7
+        "where": "the outer 1 mm at both sides and at the feet of the legs, under the rim of the pod cover",
+        "max_mm": 1.5
       },
       {
-        "where": "2.8 mm circles at the holes: bosses of the pod cover",
+        "where": "4 mm circles at x = +-6.8, y = -18.6: posts of the pod cover",
+        "max_mm": 2.3
+      },
+      {
+        "where": "a lane 2.2 mm wide from the pod cable's connector at x = 11.4, y = -3.2 down and round to the middle between the legs: the pod cable",
+        "max_mm": 1.4
+      },
+      {
+        "where": "3.2 mm circles at the holes: screw heads",
         "max_mm": 0
+      },
+      {
+        "where": "elsewhere",
+        "max_mm": 3.7
       }
     ],
     "bottom": [
@@ -116,6 +128,6 @@
   ],
   "notes": [
     "The screen's tail comes over the upper notch and folds down into its connector.",
-    "The pod cable enters through the side notch nearest the nose, so one design serves both eyes. Its connector's mouth points up."
+    "The pod cable comes in through the pod cover, below the board. It climbs in front of the board on the wearer's left and turns down into its connector, whose mouth points up: one design serves both eyes. It leaves between the two legs."
   ]
 }

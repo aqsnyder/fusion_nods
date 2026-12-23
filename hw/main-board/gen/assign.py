@@ -26,7 +26,7 @@ DRAM = {r['name']: r['ball'] for r in csv.DictReader(open(os.path.join(HERE, 'lp
         if r['name'] not in ('VSS', 'VDD1', 'VDD2', 'VDDQ', 'NC', 'DNU')}
 
 CAM = {23: 'INCK', 21: 'XVS', 20: 'XHS', 18: 'XCLR', 17: 'SCL', 16: 'SDA', 15: 'EN'}
-POD = {1: 'EN', 25: 'TE', 26: 'RST_N', 29: 'SDA', 30: 'SCL'}
+POD = {1: 'EN', 25: 'RST_N', 29: 'SDA', 30: 'SCL'}
 STROBE = {'FLOOD_STROBE': (-33, -4), 'SPOT_STROBE': (-33, -4)}
 
 

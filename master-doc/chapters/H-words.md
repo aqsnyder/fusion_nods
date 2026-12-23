@@ -6,6 +6,8 @@ own_numbers = []
 +++
 <div class="three">
 
+**AN/PVS-31A.** The night vision binocular that US special operations forces wear, with one image tube per eye. The yardstick for this goggle.
+
 **Binning.** Adding neighbouring pixels into one larger pixel. Less detail, much less noise.
 
 **Boresight.** Lining up a mark in the picture with something else, for example the heat picture with the low-light one.
@@ -18,6 +20,8 @@ own_numbers = []
 
 **Eye relief.** The distance from the last lens to the eye at which the whole picture is seen.
 
+**Finite elements.** A way to calculate how a part bends: it is cut into many small blocks, and each one is worked out against its neighbours.
+
 **Flex.** A circuit on thin bendable film instead of a stiff board.
 
 **FPGA.** A chip whose logic is designed by its user. It works on many things at once and with a fixed delay, unlike a processor.
@@ -28,6 +32,8 @@ own_numbers = []
 
 **Interpupillary distance, eye spacing.** The distance between the pupils, 58 to 72 mm here.
 
+**ITAR.** The US rules for weapons and military equipment, stricter than the EAR.
+
 **LPDDR4.** A fast, low-power memory, as in phones.
 
 **LWIR.** Long-wave infrared, the heat that everything around us gives off. Glass blocks it, so the thermal lens is made of germanium.
@@ -36,13 +42,21 @@ own_numbers = []
 
 **MIPI CSI-2 and DSI.** The usual fast connections for cameras (CSI-2) and screens (DSI).
 
+**MIL-STD-810H.** The US military's handbook of tests for heat, cold, water, dust, knocks and more.
+
 **mlux.** A thousandth of a lux. A quarter moon gives about 10 mlux, clear starlight about 1 mlux.
+
+**mrad, milliradian.** A small angle: 1 cm at a distance of 10 m.
+
+**O-ring.** A rubber ring, squeezed in a groove, that closes a joint.
 
 **Pancake lens.** A thin eyepiece that folds the light with a half mirror and polarisers.
 
 **Parallax.** Two cameras at different places see a near object in different directions.
 
 **Rail.** One supply voltage of a circuit.
+
+**Red dot sight.** A small window on a gun that shows a dot of light on the target. It has no magnification, and the eye may be anywhere behind it.
 
 **Shoe.** The dovetail on the goggle that slides into the helmet mount.
 

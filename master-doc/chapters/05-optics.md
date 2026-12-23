@@ -59,7 +59,7 @@ Two things are not in the ray trace: ghost images of bright lamps, which every p
 
 The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is about 1.3 times as noisy by starlight.
 
-This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34).
+This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34). It is focused once, at 12 m: from 6 m on everything is sharp. Great heat or cold may blur that by one to two pixels of the night picture, unless the lens cancels it by itself; the sample will show (Q-84). In front of the lens, a window of sapphire, 1 mm thick, takes the water, the salt and the scratches.
 
 The thermal picture covers the middle 50 x 40 degrees. Outside that box the picture is low light only.
 

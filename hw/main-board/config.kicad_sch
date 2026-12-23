@@ -12933,7 +12933,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 71.12 62.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12977,7 +12977,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 101.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -13069,7 +13069,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 281.94 54.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13113,7 +13113,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 302.26 81.28 0)
 			(hide yes)
 			(show_name no)

@@ -2,17 +2,28 @@
 title = "Inside, part by part"
 lead = "Every picture here is drawn from the CAD model with the real circuit boards in it. Each part is pulled out the way it is fitted, so an exploded view can be read as the order of assembly."
 reads = ["docs/inside.md", "docs/mechanical.md", "docs/boards.md", "hw/main-board/README.md", "docs/viewer/build-order.json", "docs/display-optics.md", "docs/power.md", "docs/low-light.md#Illuminator"]
-own_numbers = ["1920"]
+own_numbers = []
 +++
-{{ fig("docs/assets/img/exploded/goggle.png", "The whole goggle apart: the housing in the middle, cameras and thermal core behind it, boards and cables below, a display pod for each eye.", height=5.2) }}
+{{ fig("docs/assets/img/exploded/goggle.png", "The whole goggle apart: the housing in the middle, cameras and thermal core behind it, boards and cables below, the bridge for the helmet mount on top, a display pod for each eye.", height=5.2) }}
 
 <div class="new"></div>
 
+<div class="split w92">
+<div>
+
+{{ fig("docs/assets/img/exploded/head.png", "The sensor head, every part, with its part number.") }}
+
+</div>
+<div>
+
 ## The sensor head
 
-One block of aluminium carries everything. The thermal core and the two camera modules slide in from behind. The main board comes up from below with its cables already in its upper side, and lies with its chips against the housing's ceiling. Board F stands on the wearer's left, behind the button cover. The carrier below holds the two pods, the bridge on top the shoe for the helmet mount.
+One block of aluminium carries everything. The thermal core and the two camera modules slide in from behind. The main board comes up from below with its cables already in its upper side, and lies with its chips against the housing's ceiling. Board F stands on the wearer's left, behind the button cover. On top sit the carrier, which holds the two pods behind the housing, and the bridge with the shoe for the helmet mount. 
 
-{{ fig("docs/assets/img/exploded/head.png", "The sensor head, every part, with its part number.", height=5.75) }}
+Every opening has a seal, and every camera a window in front.
+
+</div>
+</div>
 
 <div class="new"></div>
 
@@ -42,7 +53,7 @@ All fast connectors of the main board are on its lower side, where the bottom co
 
 ## The camera module
 
-Sensor board, lens and cell are one unit. It is focused and squared on the bench, then slides into the housing from behind. The cell is also the sensor's heat sink: the board's whole front face bears on it, with a thin film between them that insulates but lets heat pass.
+Sensor board, lens and cell are one unit. It is focused and squared on the bench, then slides into the housing from behind. Its sapphire window comes from the front, in a cap that can be changed by hand. The cell is also the sensor's heat sink: the board's whole front face bears on it, with a thin film between them that insulates but lets heat pass.
 
 {{ fig("docs/assets/img/exploded/camera.png", "The camera module, two alike.") }}
 
@@ -50,7 +61,7 @@ Sensor board, lens and cell are one unit. It is focused and squared on the bench
 
 ## The display pod
 
-The screen is bonded to an aluminium carrier. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye.
+The screen is bonded to an aluminium carrier. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye. A ring of rubber behind the thread keeps the water out while it turns.
 
 {{ fig("docs/assets/img/exploded/pod.png", "The display pod, the same part for the left and the right eye.") }}
 
@@ -58,7 +69,7 @@ The screen is bonded to an aluminium carrier. Board D sits right behind it, on s
 
 ## The battery pack
 
-Two 21700 cells and board E in a printed nylon case, 76 x 67 x 27 mm. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger. One cable goes over the helmet to the goggle, where it unplugs.
+Four 21700 cells and board E in a case milled from aluminium, 107 x 108 x 37 mm and bent like the helmet. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger, through a socket under a screw cap. A soft pad leads the charger's heat into the metal. The case is as watertight as the goggle, and a small valve lets the gas of a failing cell out. One cable, 390 mm long, goes over the helmet to the goggle and unplugs at both ends. A metal braid in it keeps it from acting as an antenna.
 
 {{ fig("docs/assets/img/exploded/pack.png", "The battery pack that rides on the back of the helmet.", height=5.0) }}
 
@@ -66,21 +77,21 @@ Two 21700 cells and board E in a printed nylon case, 76 x 67 x 27 mm. The board 
 
 ## The battery plug
 
-The cable from the battery ends in a plug on the goggle's right side, as on the AN/PVS-31A, a goggle that US special operations forces wear. So the goggle comes off the helmet clean, and the battery stays where it is. The plug is a small one of the same series, sealed whether it is in or out, with a key of its own: neither goggle's battery fits the other. The socket sits on an end plate of its own. Another connector would change only that plate.
+The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that US special operations forces wear. So the goggle comes off the helmet clean, and the battery stays where it is. The plug sits in the hollow end of the mount bridge, under the arm of the helmet mount, where no branch or sling can catch it. It is a small one of the same series as that goggle's, sealed whether it is in or out, with a key of its own: neither goggle's battery fits the other. A pull on the cable doesn't open it, a pull on its sleeve does.
 
-{{ fig("docs/assets/img/exploded/plug.png", "The plug with its elbow, the socket on its end plate, and the six short wires to the main board.", height=5.2) }}
+{{ fig("docs/assets/img/exploded/plug.png", "The plug with its elbow, the socket with its ring nut and screw cap, the hollow bridge, and the six wires that run down through it to the main board.", height=5.2) }}
 
 <div class="new"></div>
 
 ## Cut open: one camera and one eye
 
-{{ fig("docs/assets/img/exploded/cut-eye.png", "Above, the low-light lens looks out to the left, with the image sensor right behind it. Below, the screen shines to the right through three lenses into the eye.", height=6.2) }}
+{{ fig("docs/assets/img/exploded/cut-eye.png", "All on one line: the low-light lens looks out to the left, with the image sensor right behind it. Behind that the screen shines to the right through three lenses into the eye.", height=6.2) }}
 
 <div class="new"></div>
 
 ## Cut open: the thermal core
 
-{{ fig("docs/assets/img/exploded/cut-core.png", "The core fills the middle of the housing. Its flex plugs in at the back, folds down and enters the main board from behind. The FPGA lies right below the core.", height=6.1) }}
+{{ fig("docs/assets/img/exploded/cut-core.png", "The core fills the middle of the housing, behind its germanium window. Its flex plugs in at the back, folds down and enters the main board from behind. The FPGA lies right below the core.", height=6.1) }}
 
 <div class="new"></div>
 
@@ -92,7 +103,7 @@ The cable from the battery ends in a plug on the goggle's right side, as on the 
 
 ## Five films
 
-Click a picture to play the film. They are on the project's public website, so no account is needed. On the same site the goggle can be [turned, taken apart, cut open and put on a helmet](viewer/index.html) in the browser.
+Click a picture to play the film. They are on the project's public website, so no account is needed. On the same site the goggle can be [turned, taken apart, cut open, put on a helmet and held behind a rifle](viewer/index.html) in the browser.
 
 <div class="films">
 

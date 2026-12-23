@@ -24,10 +24,10 @@ KICAD = " from KiCad"                               # tabs that fit.py makes
 TOP = "Goggle"
 STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
-PACK_AT = (0, 213, 40)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
+PACK_AT = (0, 213, 41)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
-SOFT = {"FN-104", "FN-105", "FN-108", "FN-109", "FN-114", "FN-115", "FN-119", "FN-120", "FN-124", "FN-133", "FN-134", "FN-135"}     # silicone, pads, optics: no wall check
+SOFT = {"FN-104", "FN-105", "FN-109", "FN-114", "FN-115", "FN-119", "FN-123", "FN-139"}     # silicone, pads, film, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
@@ -269,7 +269,7 @@ def clash(limit=0.02):
     found = 0
 
     # the focus thread is drawn at its full diameter outside and at the tap drill inside, so the two overlap by its depth
-    ring = manifold3d.Manifold.cylinder(200, 18.0, 18.0, 360, True) - manifold3d.Manifold.cylinder(201, 17.55, 17.55, 360, True)
+    ring = manifold3d.Manifold.cylinder(200, 18.5, 18.5, 360, True) - manifold3d.Manifold.cylinder(201, 18.05, 18.05, 360, True)
     thread = {frozenset(("Pod body", "Lens cell")): ring.rotate((90, 0, 0))}
 
     def report(where, pairs):
@@ -308,7 +308,7 @@ def walls(limit=0.6):
     limit = float(limit)
     call = layout.session()
     els = elements(call)
-    made = {n for n in (f"FN-{i}" for i in range(101, 140)) if n not in SOFT}
+    made = {n for n in (f"FN-{i}" for i in range(101, 160)) if n not in SOFT}
     rng = np.random.default_rng(1)
 
     def studio(key):

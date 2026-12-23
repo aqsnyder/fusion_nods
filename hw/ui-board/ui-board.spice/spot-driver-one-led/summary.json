@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-22T12:43:12Z",
+ "generated": "2026-12-23T09:53:18Z",
  "schematic": {
   "file": "ui-board.kicad_sch",
-  "sha256": "5eca5e1ec87133f2d76ebba43fd94c29fb60223652aa69be8c2cf1c93338c290",
+  "sha256": "438bca4d57d223b39131c1ed063b879b10d179e411a4c93c414918720a705463",
   "files": [
    "ui-board.kicad_sch",
    "interface.kicad_sch",
@@ -18,7 +18,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "1c45ea75496a5e29f6292f9394726b01b8c61170",
+   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
    "dirty": false
   }
  },
@@ -29,7 +29,7 @@
  "models_sha256": "d457318761c049f65daa9199014871aca51cd45e8e78cf0817aa62287d522b9a",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run hw/ui-board/ui-board.kicad_sch",
+ "command": "kicad-spice run ui-board.kicad_sch",
  "circuit": "Spot driver: one LED",
  "status": "ok",
  "passed": true,
@@ -44,7 +44,7 @@
   "U2"
  ],
  "models": {
-  "J2": "0781715006",
+  "J2": "78171-5006",
   "L2": "DFE252012F-4R7M=P2",
   "U2": "TPS92200D1DDCR"
  },
@@ -121,10 +121,8 @@
   }
  ],
  "since": {
-  "record": "2026-12-22T12:24:30Z",
-  "changed": [
-   "the schematic"
-  ],
+  "record": "2026-12-23T09:48:28Z",
+  "changed": [],
   "moved": 0
  }
 }

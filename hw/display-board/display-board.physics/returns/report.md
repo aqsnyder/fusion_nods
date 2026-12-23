@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 40 layer changes need a return path (the nearest is 1.7 mm away at the median, 3.5 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-22 14:24 UTC (the board file has changed since).
+The same places are listed as in the record of 2026-12-22 14:27 UTC (the board file has changed since).
 
 ## F.Cu
 
@@ -33,20 +33,21 @@ The same places are listed as in the record of 2026-12-22 14:24 UTC (the board f
 
 | Layer | Net | Pieces | Area (mm²) |
 |---|---|---|---|
-| In1.Cu | `GND` | 1 | 652 |
-| In2.Cu | `+5V` | 1 | 171 |
-| In2.Cu | `GND` | 1 | 410 |
-| B.Cu | `GND` | 1 | 146 |
+| F.Cu | `GND` | 1 | 54 |
+| In1.Cu | `GND` | 1 | 830 |
+| In2.Cu | `+5V` | 1 | 394 |
+| In2.Cu | `GND` | 1 | 344 |
+| B.Cu | `GND` | 3 | 364 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `display-board.physics.toml` (SHA-256 `2f13b40ddc82df73…`) |
+| Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-22 14:27:16 UTC |
+| Command | `kicad-physics all hw/display-board/display-board.kicad_pcb` |
+| Run at | 2026-12-23 09:09:50 UTC |

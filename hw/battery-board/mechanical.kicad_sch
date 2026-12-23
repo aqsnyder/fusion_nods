@@ -40,8 +40,8 @@
 		(uuid "f407a9e5-1346-5674-b2fc-7fb937869a4a")
 	)
 	(rectangle
-		(start 107.72 87.22)
-		(end 125.66 96.82)
+		(start 115.415 87.445)
+		(end 123.095 101.395)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -234,7 +234,7 @@
 	)
 	(text "HEAD UNIT"
 		(exclude_from_sim no)
-		(at 116.69 78.07 0)
+		(at 119.255 78.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1661,7 +1661,7 @@
 				)
 				(uuid "f407a9e5-68a1-5e53-a964-41981c0d7a9e")
 			)
-			(table_cell "Cable to the head unit: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA"
+			(table_cell "To the battery socket: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA"
 				(exclude_from_sim no)
 				(at 166.37 120.65 0)
 				(size 26.67 3.175)
@@ -1695,7 +1695,7 @@
 				)
 				(uuid "f407a9e5-96e1-5f67-9de3-1e7db98f6ef9")
 			)
-			(table_cell "44.40"
+			(table_cell "46.00"
 				(exclude_from_sim no)
 				(at 205.74 120.65 0)
 				(size 12.7 3.175)
@@ -1712,7 +1712,7 @@
 				)
 				(uuid "f407a9e5-141a-5e6c-99d7-69bf9e14eaa7")
 			)
-			(table_cell "6.70"
+			(table_cell "5.10"
 				(exclude_from_sim no)
 				(at 218.44 120.65 0)
 				(size 12.7 3.175)

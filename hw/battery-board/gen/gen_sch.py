@@ -19,11 +19,11 @@ TI, MURATA, PANA, WE = G.TI, G.MURATA, G.PANA, G.WE
 TOP = G.TOP
 FP_C12 = 'Capacitor_SMD:C_1206_3216Metric'
 G.R_MPN.update({'10R': 'ERJ-2RKF10R0X', '5R1': 'ERJ-2GEJ5R1X', '442R': 'ERJ-2RKF4420X', '909R': 'ERJ-2RKF9090X',
-                '2k2': 'ERJ-2RKF2201X', '5k23': 'ERJ-2RKF5231X', '3k83': 'ERJ-2RKF3831X', '30k1': 'ERJ-2RKF3012X',
+                '2k2': 'ERJ-2RKF2201X', '5k23': 'ERJ-2RKF5231X', '5k76': 'ERJ-2RKF5761X', '30k1': 'ERJ-2RKF3012X',
                 '383k': 'ERJ-2RKF3833X', '10M': 'ERJ-2GEJ106X'})
-G.C_PART.update({'10n': (G.FP_C, 'GRM155R71E103KA01D'), '47n': (G.FP_C, 'GRM155R71E473KA88D'),
-                 '4u7': (G.FP_C6, 'GRM188R61A475KE15D'), '2u2 25V': (G.FP_C6, 'GRM188R61E225KA12D'),
-                 '10u 25V': (G.FP_C8, 'GRM21BR61E106KA73L'), '22u 25V': (FP_C12, 'GRM31CR61E226KE15L')})
+G.C_PART.update({'10n': (G.FP_C, 'GRM155R71E103KA01D'), '47n': (G.FP_C, 'C0402C473K3RACTU', 'KEMET'),
+                 '4u7': (G.FP_C6, 'GRM188Z71A475KE15D'), '2u2 25V': (G.FP_C6, 'GRM188Z71E225KE43D'),
+                 '10u 25V': (G.FP_C8, 'GRM21BZ71E106KE15L'), '22u 25V': (FP_C12, 'GRM31CC81E226KE11L')})
 FP_WIRE = 'Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm'
 
 
@@ -57,7 +57,7 @@ def charger_sheet(page):
     g.cap('C6', '100n')
     for r in ('C7', 'C8', 'C9', 'C10'):
         g.cap(r, '22u 25V')
-    g.res('R3', '3k83')
+    g.res('R3', '5k76')
     g.res('R4', '442R')
     g.add('JP1', 'Jumper:SolderJumper_2_Open', 'bridge: 8.2 V', 'Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm',
           in_bom=False)
@@ -76,7 +76,9 @@ def charger_sheet(page):
     g.cap('C13', '1u 25V')
     tvs(g, 'D2')
     g.add('J2', 'Connector_Generic_MountingPin:Conn_01x06_MountingPin', 'HEAD UNIT',
-          'Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal', 'SM06B-GHS-TB', 'JST')
+          'fn_connectors:Molex_Pico-EZmate_78171-0006', '78171-5006', 'Molex',
+          fields={'Description': '6 way 1.2 mm receptacle, 1.65 mm mated height, -40 to 105 C. Takes the plug of the battery socket\'s wires',
+                  'Datasheet': 'https://www.molex.com/en-us/products/part-detail/781715006'})
     for r in ('R11', 'R12', 'R13', 'R14'):
         g.res(r, '100R')
     g.add('U5', 'Power_Protection:TPD2E2U06DRL', 'TPD2E2U06', 'Package_TO_SOT_SMD:SOT-553', 'TPD2E2U06DRLR', TI)
@@ -123,7 +125,7 @@ def charger_sheet(page):
 
     # ---- charger
     g.block(50, TOP, 116, 60, 'TWO-CELL BOOST CHARGER WITH POWER PATH',
-            'U1 is set by resistors alone: 8.4 V, 1.0 A, 2.5 A from USB. No software can raise its limits')
+            'U1 is set by resistors alone: 8.4 V, 1.5 A, 2.5 A from USB. No software can raise its limits')
     u = g.put('U1', 78, 36, fields='tl')
     P = {k: g.pin(u, k) for k in ('VBUS', 'D+', 'D-', '~{CE}', 'OTG', 'ICHGSET', 'VSET', 'ILIM', 'STAT', '~{PG}', '21',
                                   '17', 'BTST', '15', '13', 'REGN', 'TS')}
@@ -268,13 +270,13 @@ def charger_sheet(page):
             g.lab(net, (x + 1, 82.5))
 
     g.callout('CHARGE SETTINGS\n'
-              'R3: 3810 ohm per ampere, so 3.83 k is 1.0 A (5.76 k: 1.5 A, if the case turns out to cool U1). JP1 open: 8.40 V. JP1 bridged: 8.20 V, '
-              'about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less when D+ and D- '
+              'R3: 3810 ohm per ampere, so 5.76 k is 1.5 A: four cells in about 8 h, with U1 cooled by the soft pad under the board. JP1 open: 8.40 V. '
+              'JP1 bridged: 8.20 V, about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less when D+ and D- '
               'show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.2 A below 10 C, 8.0 V above 45 C.',
               8, 64, 50, 'info')
     g.callout('OUTPUT SETTINGS\n'
               'R10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.8 V, off below 5.3 V (2.65 V per cell). C12: 4.2 V/ms, so '
-              '100 uF in the head unit draws 0.4 A at switch-on. J2 carries 1 A per contact, two contacts each way.',
+              '100 uF in the head unit draws 0.4 A at switch-on. J2: two contacts each way.',
               61, 64, 46, 'info')
     g.callout('LAYOUT: BOOST HOT LOOP\n'
               'The loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the '
@@ -285,7 +287,7 @@ def charger_sheet(page):
 # ================================================================ sheet 2: cells, gauge, protection
 def cells_sheet(page):
     g = G.Page('Cells and protection', 'cells.kicad_sch', page, (
-        'Two 21700 cells in series, fuse, protection FETs,', 'gauge with balancing.'))
+        'Two pairs of 21700 cells in series, fuse, protection', 'FETs, gauge with balancing.'))
     for i, (v, what) in enumerate((('CELL +', 'top cell +'), ('MID', 'between the cells'), ('CELL -', 'bottom cell -')), 1):
         g.add('W%d' % i, 'Connector_Generic:Conn_01x01', v, FP_WIRE, in_bom=False,
               fields={'Description': 'Wire pad, %s' % what})
@@ -297,8 +299,9 @@ def cells_sheet(page):
     for ref, v in (('R15', '10M'), ('R16', '10M'), ('R17', '5k1'), ('R18', '5k1'), ('R19', '10R'), ('R20', '5R1'),
                    ('R21', '100R'), ('R22', '100R'), ('R23', '100R')):
         g.res(ref, v)
-    g.add('R24', 'Device:R', '3m', 'Resistor_SMD:R_1206_3216Metric', 'CSS1206FT3L00', 'Stackpole Electronics',
-          fields={'Description': 'Current sense, 3 mOhm, 1 %, 50 ppm/K, 1 W, 1206'})
+    g.add('R24', 'Device:R', '3m', 'fn_passives:R_1206_Vishay_WSLP_2m-5m9', 'WSLP12063L000FEA', 'Vishay Dale',
+          fields={'Description': 'Current sense, 3 mOhm, 1 %, 150 ppm/K, 1 W, 1206, -65 to 170 C',
+                  'Datasheet': 'https://www.vishay.com/docs/30122/wslp.pdf'})
     for c in ('C14', 'C15', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21'):
         g.cap(c, '100n')
     g.cap('C22', '2u2 25V')
@@ -423,21 +426,21 @@ def cells_sheet(page):
         g.put('FID%d' % i, 130 + 10 * (i - 1), 34, fields='below')
 
     g.callout('CRITICAL: WIRE THE CELLS IN THIS ORDER\n'
-              'Two matched cells, charged to within 20 mV of each other. Solder W3 (CELL -) first, then W2 (MID), then W1 '
-              '(CELL +). Take them off in the reverse order. The cells can deliver 100 A into a slip of the iron: '
+              'Four new cells of one batch, within 20 mV of each other before two are joined side by side. Solder W3 (CELL -) first, then W2 (MID), '
+              'then W1 (CELL +). Take them off in the reverse order. The cells can deliver over 200 A into a slip of the iron: '
               'tape the open tabs.', 122, 46, 37, 'critical')
     g.callout('BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\n'
               'Use a two-channel supply in place of the cells first. Over J2 or the test pads, with TI\'s bqStudio and an '
-              'EV2400, load: two cells, R24 = 3 mOhm, cell limits 4.25 V and 2.6 V, 4 A discharge, 2.5 A charge, balancing on, '
+              'EV2400, load: two cells in series, 10000 mAh, R24 = 3 mOhm, cell limits 4.25 V and 2.6 V, 4 A discharge, 2.5 A charge, balancing on, '
               'BROADCAST off. Then set FET_EN. The settings table is in hw/battery-board/README.md.', 122, 62, 37, 'bringup')
     return g
 
 
 COMMENT = 'Rev 0.1 draft: drawn and placed by script, not ordered. Protection settings must be loaded into U2 before use.'
 OVERVIEW = [
-    'Board E of the fusion goggle: it sits under the two 21700 cells of the pack at the back of the helmet, charges them '
-    'from USB-C, protects and balances them, counts their charge and feeds the head unit through a six-way cable.',
-    '- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.0 A and runs the head unit from USB at the same time.',
+    'Board E of the fusion goggle: it sits under the four 21700 cells of the pack at the back of the helmet, charges them '
+    'from USB-C, protects and balances them, counts their charge and feeds the head unit through the battery cable.',
+    '- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.5 A and runs the head unit from USB at the same time.',
     '- Protection: fuse F1, FETs Q1 and Q2 under the gauge U2 (BQ28Z610-R1), which also balances the cells.',
     '- Output: U3 (TPS259571) limits the cable to 2.2 A and cuts off below 5.3 V without any firmware.',
     '- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md.',
@@ -465,9 +468,9 @@ def front_pages():
                    'Cells and protection': 'cell wires, fuse, FETs, gauge, balancing, thermistor'},
         'ordering': ORDERING,
         'labels': {'J1': ['USB-C', 'USB-C: charging, 5 V'],
-                   'J2': ['HEAD UNIT', 'Cable to the head unit: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA'],
-                   'W1': ['CELL +', 'Wire to the top cell, positive'], 'W2': ['MID', 'Wire to the joint of the two cells'],
-                   'W3': ['CELL -', 'Wire to the bottom cell, negative']},
+                   'J2': ['HEAD UNIT', 'To the battery socket: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA'],
+                   'W1': ['CELL +', 'Wire to the top pair of cells, positive'], 'W2': ['MID', 'Wire to the joint of the two pairs'],
+                   'W3': ['CELL -', 'Wire to the bottom pair of cells, negative']},
         'positions': 'Outline, holes, USB-C and cable positions from mechanical/ecad/battery-board_interface.json.',
         'revisions': REVISIONS,
         'revisions_note': 'Oldest first. The rows are REVISIONS in hw/battery-board/gen/gen_sch.py.',

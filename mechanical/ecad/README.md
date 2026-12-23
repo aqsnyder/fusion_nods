@@ -11,7 +11,7 @@ One pair of files per board, read out of the Onshape model by `mechanical/onshap
 |---|---|---|---|
 | A, main | `main-board_*` | 92.4 x 24.0 mm, 1.6 mm thick | 6 x 2.2 mm |
 | B, low-light sensor | `sensor-board_*` | 23.4 x 23.4 mm, 1.2 mm | 4 x 1.7 mm |
-| D, display | `display-board_*` | 33.4 x 27.8 mm, 0.8 mm | 4 x 1.7 mm |
+| D, display | `display-board_*` | 33.4 x 34.1 mm, 0.8 mm | 4 x 1.7 mm |
 | E, battery | `battery-board_*` | 56.0 x 15.2 mm, 1.2 mm | 2 x 2.2 mm |
 | F, buttons and light drivers | `ui-board_*` | 25.6 x 23.1 mm, 1.0 mm | 4 x 1.7 mm |
 

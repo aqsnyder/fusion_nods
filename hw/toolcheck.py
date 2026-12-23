@@ -6,14 +6,15 @@
   python3 hw/toolcheck.py --markdown      for hw/README.md and the run summary in CI
 
 What is asked of a board, in the order of the columns:
-  physics     kicad-physics all, its records committed, made from this board file, and passing
+  physics     kicad-physics all, its records committed, made from this board file, and passing; the same for tools/padheat.py where a
+              board has soft pads (<board>.pads.toml), and for tools/membus.py where it has a memory (<board>.membus.toml)
   spice       kicad-spice run, the same for the schematic
   assembly    kicad-assembly, its drawings committed and equal to what a run would write
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
   parts       every footprint from hw/lib on the board is in hw/lib/CHECKED.md with what it was checked against, none open
 
-A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Exit code 1 when anything
-is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then requirements-spice.txt (see
+A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table: is every part made for
+the goggle's climate (order/climate.py)? Exit code 1 when anything is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then requirements-spice.txt (see
 there). KiCad is not needed.
 """
 
@@ -28,6 +29,10 @@ import tomllib
 from pathlib import Path
 
 HW = Path(__file__).resolve().parent
+sys.path[:0] = [str(HW / "tools"), str(HW.parent / "order")]
+import climate                                        # noqa: E402
+import membus                                         # noqa: E402
+import padheat                                        # noqa: E402
 COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
 MODEL_MISSING = re.compile(r"models\.toml: file \S+ not found")
 
@@ -82,7 +87,13 @@ def without_models(tool, source):
 def physics(board, name):
     if (board / f"{name}.loops.toml").exists() and not (board / f"{name}.physics.toml").exists():
         return "missing", f"{name}.loops.toml is the old name of {name}.physics.toml"
-    return records("kicad-physics", board / f"{name}.kicad_pcb", board / f"{name}.physics.toml")
+    word, why = records("kicad-physics", board / f"{name}.kicad_pcb", board / f"{name}.physics.toml")
+    for own, settings in ((padheat, "pads"), (membus, "membus")):
+        if word.startswith("ok") and (board / f"{name}.{settings}.toml").exists():
+            state, reason = own.state(board)
+            if state != "ok":
+                return state, reason
+    return word, why
 
 
 def spice(board, name):
@@ -155,6 +166,10 @@ def main():
         for row in [header] + table:
             print("  ".join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip())
         print()
+    if not args.boards:
+        faults = climate.survey()[1]
+        print("Climate: " + ("; ".join(faults) or climate.summary()) + "\n")
+        bad = bad or bool(faults)
     if args.boards or args.markdown:
         for entry in details:
             print(entry if not args.markdown else "- " + " ".join(entry.splitlines()[0].split()))

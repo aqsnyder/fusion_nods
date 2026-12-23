@@ -2,7 +2,7 @@
 
 **✓ 2 analyses run; all 8 limits met**
 
-Placeholder models: J2 (SM06B-GHS-TB): the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff. Results that depend on these parts are estimates until the maker's models replace them.
+Placeholder models: J2 (78171-5006): the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff. Results that depend on these parts are estimates until the maker's models replace them.
 
 8 parts of `battery-board.kicad_sch` simulated in ngspice 44.2. Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
 
@@ -23,7 +23,7 @@ Placeholder models: J2 (SM06B-GHS-TB): the head unit: 0.1 ohm of cable, 200 uF, 
 | Undervoltage | lowest at `+VOUT` from 0.05 s to 0.06 s | 5.63 V | at least 5.5 | same | ✓ |
 | Undervoltage | highest at `+VOUT` from 0.085 s | 117 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 12:18 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-22 12:20 UTC (the schematic changed since).
 
 ## Start and overload
 
@@ -68,10 +68,10 @@ A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C11 | 1u 25V | GRM188R71E105KA12D | built in | simulated |
+| C11 | 1u 25V | C0603C105K3RACTU | built in | simulated |
 | C12 | 10n | GRM155R71E103KA01D | built in | simulated |
-| C13 | 1u 25V | GRM188R71E105KA12D | built in | simulated |
-| J2 | HEAD UNIT | SM06B-GHS-TB | `HEADUNIT` from `inline`; PLACEHOLDER: the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff | simulated |
+| C13 | 1u 25V | C0603C105K3RACTU | built in | simulated |
+| J2 | HEAD UNIT | 78171-5006 | `HEADUNIT` from `inline`; PLACEHOLDER: the head unit: 0.1 ohm of cable, 200 uF, a resistor load, and a second load from ton to toff | simulated |
 | R8 | 383k | ERJ-2RKF3833X | built in | simulated |
 | R9 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R10 | 909R | ERJ-2RKF9090X | built in | simulated |
@@ -82,14 +82,14 @@ A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `61e801677b6d4019…` |
-| Schematic commit | `1d867c1d4f1b` |
+| Schematic checksum (SHA-256, all sheets) | `dbcb56f8ad7e64b8…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `9c65d12f6d5348e0…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 12:20 UTC |
+| Run at | 2026-12-23 09:35 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

@@ -13,7 +13,7 @@ MEC-6).
 | Size | 23.4 x 23.4 mm, 6 layers, 1.2 mm, four M1.6 holes, from `mechanical/ecad/sensor-board_*` (Onshape v0.4) |
 | Layers | Front: the sensor, lanes D0 and D2. L2 ground. L3 3.3 V and 1.8 V. L4 1.1 V, 3.8 V, and the clock, D1 and D3. L5 ground. Back: everything else |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
-| Checks (2026-12-22) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| Checks (2026-12-23) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
 | Fab package (`kicad-fab-package` 0.2.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
@@ -28,7 +28,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ## Circuit
 
-- **Sensor.** IMX585-AAMJ1, four CSI-2 lanes, I2C address 0x1A. The pin list comes from
+- **Sensor.** IMX585-AAMJ1 (Sony's order number is IMX585AAMJ1-C), four CSI-2 lanes, I2C address 0x1A. The pin list comes from
   [StarlightEye](https://github.com/will127534/StarlightEye), an open-hardware IMX585 camera by Will Whang (MIT licence). It agrees pin for
   pin with Sony's table in the data sheet that
   [Khadas publishes](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf). The land pattern

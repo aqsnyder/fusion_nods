@@ -5,20 +5,22 @@ nav_order: 10.5
 
 # Inside the goggle
 
-Exploded views, cut-open views and films of model v0.10 with the real circuit boards in it, and of the goggle on a helmet.
+Exploded views, cut-open views and films of model v0.13 with the real circuit boards in it, and of the goggle on a helmet.
 
 [Open the 3D viewer](viewer/index.html){: .btn .btn-primary }
 
 In the viewer the goggle can be turned, taken apart, cut open, built step by step and flipped up on its helmet, and a click on a
-part names it. It loads 14 MB once. Everything on this page is drawn from the same file, which comes out of the Onshape model and the KiCad boards
+part names it. It loads 15 MB once. Everything on this page is drawn from the same file, which comes out of the Onshape model and the KiCad boards
 ([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#one-3d-file-of-everything)). Part numbers lead to
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv). Where the head, the helmet and the
 mount come from: [`mechanical/helmet/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/helmet). The head is the NIOSH medium
 headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+![The goggle from the front](assets/img/exploded/cover.png)
+
 ## Films
 
-**Building the goggle**, all 36 steps in order, with every screw:
+**Building the goggle**, all 48 steps in order, with every screw:
 
 <video controls preload="none" width="100%" poster="assets/video/build.jpg" src="assets/video/build.mp4"></video>
 
@@ -52,6 +54,14 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 ![Cut through the left eye, with the helmet](assets/img/exploded/cut-worn.png)
 
+**Behind a rifle** with a red dot sight ([aiming with a gun](aiming.md)).
+
+![Behind a rifle with a red dot sight](assets/img/exploded/aiming.png)
+
+**The right camera behind the sight,** cut open: what the camera sees through it.
+
+![Cut through the right camera behind a red dot sight](assets/img/exploded/aim.png)
+
 ## Taken apart
 
 ![The whole goggle apart](assets/img/exploded/goggle.png)
@@ -60,7 +70,7 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 ![Sensor head, every part](assets/img/exploded/head.png)
 
-**Camera module,** one behind each brow window.
+**Camera module,** one ahead of each eye.
 
 ![Camera module](assets/img/exploded/camera.png)
 
@@ -68,13 +78,27 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 ![Display pod](assets/img/exploded/pod.png)
 
-**Battery pack,** on the back of the helmet.
+**Battery pack,** on the back of the helmet: four cells between tray and lid.
 
 ![Battery pack](assets/img/exploded/pack.png)
 
-**Battery plug,** on the wearer's right: the plug with its elbow, the socket on its end plate, and the six wires to the main board.
+**Battery plug,** under the helmet mount: the plug with its elbow, the socket in the hollow mount bridge, its ring nut and cap, and the six wires to the main board.
 
 ![The battery plug and its socket](assets/img/exploded/plug.png)
+
+**Lens flaps,** closed: one before each camera, with a 1.5 mm hole for iron sights.
+
+![Both lens flaps closed](assets/img/exploded/flaps.png)
+
+## What keeps the water out
+
+**Every O-ring, window and filling,** with the housing as a ghost ([toughness](toughness.md)).
+
+![Every seal and window](assets/img/exploded/seals.png)
+
+**The pod's cable** between housing and pod, cut open: a silicone boot, clamped at both ends and filled round the wires.
+
+![Cut through the boot of a pod cable](assets/img/exploded/cut-cable.png)
 
 ## The electronics
 

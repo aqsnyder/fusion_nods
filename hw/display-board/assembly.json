@@ -8,6 +8,7 @@
   "notes": {
     "J1": "The shell's pads carry the pull of the cable: check that all 13 are wetted.",
     "J2": "The contacts are 0.2 mm wide on 0.4 mm pitch in two rows. Look for bridges before the first power-up.",
+    "C60, C61": "Polarised. The bar on the part is plus and faces the middle of the board. The tallest parts here: 2.1 mm.",
     "R20, R21": "They set +5.9 V, which has only 0.1 V of room either way. Fit the 0.1 % parts named, nothing looser."
   },
   "no_part": {"FID": "fiducial"},

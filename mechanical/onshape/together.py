@@ -19,9 +19,11 @@ from concurrent.futures import ThreadPoolExecutor
 import layout
 import model
 
-THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*")]
+THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Camera nut", "Camera cell"), ("Camera window cap", "Camera cell"), ("Thermal window ring", "Sensor housing"),
+           ("Ring nut*", "Battery socket*"), ("Socket chamber cap", "Mount bridge"), ("Socket chamber cap", "Battery tray"), ("Charging cap*", "Battery tray"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*"), ("Shoulder screw*", "*"), ("Sealing screw*", "*"),
+           ("Pod cable frame screw*", "*")]
 WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
-CARRIER = ("Pod carrier", "Dowel pin", "Eye-spacing pin")            # with the two pods on it, one unit under the housing
+CARRIER = ("Pod carrier", "Dowel pin 2", "Eye-spacing pin")            # with the two pods on it, one unit on top of the housing
 STEPS = json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/viewer/build-order.json").read_text(encoding="utf-8"))["units"]
 SOFT = sorted({p.partition(":")[0] for steps in STEPS.values() for s in steps for p in s.get("soft", [])})
 
@@ -42,7 +44,7 @@ def pick(parts, patterns):
         name, _, where = p.partition(":")
         for part in parts:
             x, _, z = middle(part[2])
-            here = {"": True, "left": x > 0, "right": x < 0, "low": z < 25, "high": z > 35}[where]
+            here = {"": True, "left": x > 0, "right": x < 0, "low": z < -14, "high": z > -14}[where]
             if part not in got and here and (part[0] == name or fnmatch.fnmatch(part[1], name)):
                 got.append(part)
     return got
@@ -103,8 +105,8 @@ def main(*units):
     keep = lambda parts: [p for p in parts if not any(fnmatch.fnmatch(p[1], s) for s in SOFT)]
     parts = {k: keep([(k, n, s) for n, s in got[k]]) for k in got}
     for side, s in (("left", 1), ("right", -1)):
-        ring = lambda n: n.startswith("Focus ring")
-        parts["head"] += [("ring" if ring(n) else f"{side} camera", n, m.translate((s * v["cam_x"], 0, v["cam_z"]))) for _, n, m in parts["camera"] if not n.startswith("Set screw")]
+        front = lambda n: n.startswith(("Camera nut", "Camera window"))                      # these go on once the module is in the housing
+        parts["head"] += [("front" if front(n) else f"{side} camera", n, m.translate((s * v["cam_x"], 0, v["cam_z"]))) for _, n, m in parts["camera"]]
         parts["head"] += [(f"{side} pod", n, m.translate((s * v["ipd"] / 2, 0, 0))) for _, n, m in parts["pod"]]
     parts["head"] = [("carrier" if n.startswith(CARRIER) else u, n, m) for u, n, m in parts["head"]]
     parts["carrier"] = [p for p in parts["head"] if p[0] in ("carrier", "left pod", "right pod")]
@@ -118,7 +120,7 @@ def main(*units):
             if names and not moving:
                 sys.exit(f"{title}: no such part")
             later = step.get("later", False)
-            still = [p for p in there if p not in moving and not (later and p[1].startswith(("Screw", "Shoe")))]
+            still = [p for p in there if p not in moving and not (later and p[1].startswith(("Screw", "Shoe", "Sealing", "Pod cable frame")))]
             found = [f"{a} / {b}: {vol:.2f} mm3, {way:.1f} mm from its place" for (a, b), (vol, way) in hits(moving, still, moves, 0.05).items()]
             there += [p for p in moving if p not in there]
             seen |= {id(p) for p in moving}

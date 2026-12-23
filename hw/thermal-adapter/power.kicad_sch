@@ -7339,7 +7339,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 109.22 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -7350,7 +7350,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 109.22 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -8174,7 +8174,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 170.18 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -8185,7 +8185,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 170.18 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9161,7 +9161,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 248.92 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9536,7 +9536,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "GRM21BC81C226ME44L"
 			(at 276.86 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9718,7 +9718,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 287.02 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10548,7 +10548,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "GRM21BC81C226ME44L"
 			(at 360.68 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10730,7 +10730,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "GRM21BC81C226ME44L"
 			(at 370.84 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11912,7 +11912,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 109.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -12745,7 +12745,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "GRM21BC81C226ME44L"
 			(at 213.36 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -12927,7 +12927,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 223.52 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -13744,7 +13744,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 297.18 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -14083,7 +14083,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 337.82 167.64 0)
 			(hide yes)
 			(show_name no)

@@ -16,13 +16,13 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 
 | Row | Part number | Value | Package | Side | References | Quantity | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | NCP15XH103F03RC | 10k B3380 | 0402 | Top | RT1 | 1 | Thermistor, on the left flood board only. |
-| 2 | SFH 4715B | SFH 4715B | OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm | Top | D1-D3 | 3 | Infrared, 858 nm. The two marks on top of the package point to the wires; the cathode is then at the - pad. |
+| 1 | NCU15XH103F60RC | 10k B3380 | 0402 | Top | RT1 | 1 | Thermistor, on the left flood board only. |
+| 2 | Q65115A4813 | SFH 4715B | OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm | Top | D1-D3 | 3 | Infrared, 858 nm. The two marks on top of the package point to the wires; the cathode is then at the - pad. |
 
 **Not fitted (DNP): these places stay empty**
 
 | References | Value | Part number | Package | Side | Note |
 | --- | --- | --- | --- | --- | --- |
-| RT2 | 10k B3380 | NCP15XH103F03RC | 0402 | Top | Stays empty: the right flood board is the same as the left one. |
+| RT2 | 10k B3380 | NCU15XH103F60RC | 0402 | Top | Stays empty: the right flood board is the same as the left one. |
 
 No part goes on: 10 wire pads.

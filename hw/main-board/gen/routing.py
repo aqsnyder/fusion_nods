@@ -26,7 +26,7 @@ VR = 0.185                                                  # via radius that ke
 PLANES = ('GND', '+0V95', '+0V85', '+1V1', '+1V8', '+3V3', '+3V3_FPGA', '+3V3_CORE', '+3V8', '+5V3', 'VIN_SYS', 'VBAT', 'VBUS',
           'VPOD_L', 'VPOD_R', '+1V8_MIPI')
 WIDES = ('+0V95_A', '+0V85_PLL', '3V3_CORE_SW', 'CORE_VBUS')
-ESCAPE = {'U%d.%d' % (u, p) for u in range(6, 13) for p in (3, 4, 5, 6, 7)} - {'U8.6', 'U11.6', 'U9.6', 'U9.5'} | {'U4.9', 'J4.27', 'J5.27', 'J4.28', 'J5.28'}
+ESCAPE = {'U%d.%d' % (u, p) for u in range(6, 13) for p in (3, 4, 5, 6, 7)} - {'U8.6', 'U11.6', 'U9.6', 'U9.5'} | {'U4.9', 'J4.26', 'J5.26', 'J4.27', 'J5.27', 'J4.28', 'J5.28'}
 CK_X, CK_Y = -15.9, (1.6, -1.65)                            # the clock runs between columns 8 and 9 of the DRAM
 CK_LAYER = 2
 ZONE = (-18.95, -7.0, -9.65, 7.0)
@@ -444,6 +444,12 @@ def build(work):
         else:
             lines.append('rect %s %d %g %.4f %.4f %.4f %.4f' % (n, mask, clr, x0, y0, x1, y1))
     lines += ['hole %s %.4f %.4f' % v for v in vias]
+    last = os.path.join(work, 'power.out')                       # after a small change: no line changes layer where a supply passed in the last run
+    if os.path.exists(last):
+        for k in (q.split() for q in open(last)):
+            x0, y0, x1, y1 = map(float, k[3:7])
+            n = max(1, math.ceil(math.hypot(x1 - x0, y1 - y0) / 0.1))
+            lines += ['circ - 0 %g %.4f %.4f 0.1' % (CLR, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
     with open(os.path.join(work, 'route.in'), 'w') as f:
         f.write('\n'.join(head + lines) + '\n')
     with open(os.path.join(work, 'fixed.json'), 'w') as f:

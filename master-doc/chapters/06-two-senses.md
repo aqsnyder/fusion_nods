@@ -22,7 +22,7 @@ SiOnyx makes a core for exactly this purpose, the XRB-1350S. On paper it has 1.9
 
 ## Heat: Teledyne FLIR Boson+ 640
 
-A thermal camera of 36 g, lens included, that needs no cooling. It sends 640 x 512 pixels of heat 60 times a second, each picture about 6 ms old. The older Boson needs 24-25 ms.
+A thermal camera of 36 g, lens included, that needs no cooling. It looks out through a window of germanium, which heat passes and water doesn't. It sends 640 x 512 pixels of heat 60 times a second, each picture about 6 ms old. The older Boson needs 24-25 ms.
 
 {{ page_table("docs/thermal.md", "Chosen parts", cls="tight") }}
 

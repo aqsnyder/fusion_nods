@@ -9,8 +9,9 @@ The parts and bare boards for one goggle and the bench adapter, added up from ev
 | `upload.csv` | The same for a distributor's BOM tool, which answers with prices and stock |
 | `supplies.csv` | The bare boards with their build, and the stencils |
 | `build.json` | How many of each board are built, and the rules for spares |
-| `catalog.json` | Prices and stock read from a distributor, with the date. So far only two parts that could not be bought on 2026-12-22 |
+| `catalog.json` | Prices, stock, lead time and state of every part, read at DigiKey and LCSC on 2026-12-23, and where else to get what they do not have. What it means is on the page [Part forecast](https://aqsnyder.github.io/fusion_nods/part-forecast.html) |
 | `supplies.json` | The source of `supplies.csv` |
+| `climate.csv` | The temperatures each part is made for, and where that was read. `python3 climate.py` lists them, and `--check` finds a part that is missing there or doesn't reach from -40 to 85 °C |
 
 After a change to a schematic, run this in the repository's top folder, with KiCad 10, and commit what it writes:
 

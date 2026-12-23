@@ -9,8 +9,8 @@
 		(date "${RELEASE_DATE}")
 		(rev "${REVISION}")
 		(company "${COMPANY}")
-		(comment 1 "Two 21700 cells in series, fuse, protection FETs,")
-		(comment 2 "gauge with balancing.")
+		(comment 1 "Two pairs of 21700 cells in series, fuse, protection")
+		(comment 2 "FETs, gauge with balancing.")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x01"
@@ -2236,7 +2236,7 @@
 		)
 		(uuid "824cb098-5dd0-5a21-8e40-7e92f1a1920b")
 	)
-	(text_box "CRITICAL: WIRE THE CELLS IN THIS ORDER\nTwo matched cells, charged to within 20 mV of each other. Solder W3 (CELL -) first, then\nW2 (MID), then W1 (CELL +). Take them off in the reverse order. The cells can deliver 100 A\ninto a slip of the iron: tape the open tabs."
+	(text_box "CRITICAL: WIRE THE CELLS IN THIS ORDER\nFour new cells of one batch, within 20 mV of each other before two are joined side by side.\nSolder W3 (CELL -) first, then W2 (MID), then W1 (CELL +). Take them off in the reverse\norder. The cells can deliver over 200 A into a slip of the iron: tape the open tabs."
 		(exclude_from_sim no)
 		(at 309.88 116.84 0)
 		(size 93.98 10.83)
@@ -2257,9 +2257,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "656d203b-0826-5c58-b2c5-d1fe41d3dc26")
+		(uuid "e886dbe2-886b-5c76-87b8-35b0a250bd60")
 	)
-	(text_box "BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\nUse a two-channel supply in place of the cells first. Over J2 or the test pads, with TI's\nbqStudio and an EV2400, load: two cells, R24 = 3 mOhm, cell limits 4.25 V and 2.6 V, 4 A\ndischarge, 2.5 A charge, balancing on, BROADCAST off. Then set FET_EN. The settings table\nis in hw/battery-board/README.md."
+	(text_box "BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\nUse a two-channel supply in place of the cells first. Over J2 or the test pads, with TI's\nbqStudio and an EV2400, load: two cells in series, 10000 mAh, R24 = 3 mOhm, cell limits\n4.25 V and 2.6 V, 4 A discharge, 2.5 A charge, balancing on, BROADCAST off. Then set\nFET_EN. The settings table is in hw/battery-board/README.md."
 		(exclude_from_sim no)
 		(at 309.88 157.48 0)
 		(size 93.98 12.89)
@@ -5287,7 +5287,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "fn_passives:R_1206_Vishay_WSLP_2m-5m9"
 			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -5298,7 +5298,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf"
 			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -5309,7 +5309,7 @@
 				)
 			)
 		)
-		(property "Description" "Current sense, 3 mOhm, 1 %, 50 ppm/K, 1 W, 1206"
+		(property "Description" "Current sense, 3 mOhm, 1 %, 150 ppm/K, 1 W, 1206, -65 to 170 C"
 			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -5320,7 +5320,7 @@
 				)
 			)
 		)
-		(property "MPN" "CSS1206FT3L00"
+		(property "MPN" "WSLP12063L000FEA"
 			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -5331,7 +5331,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Stackpole Electronics"
+		(property "Manufacturer" "Vishay Dale"
 			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -6381,7 +6381,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E105KA12D"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 187.96 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -6392,7 +6392,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 187.96 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -6587,7 +6587,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E225KA12D"
+		(property "MPN" "GRM188Z71E225KE43D"
 			(at 259.08 170.18 0)
 			(hide yes)
 			(show_name no)

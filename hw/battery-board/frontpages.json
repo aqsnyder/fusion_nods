@@ -14,8 +14,8 @@
     ]
   ],
   "overview": [
-    "Board E of the fusion goggle: it sits under the two 21700 cells of the pack at the back of the helmet, charges them from USB-C, protects and balances them, counts their charge and feeds the head unit through a six-way cable.",
-    "- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.0 A and runs the head unit from USB at the same time.",
+    "Board E of the fusion goggle: it sits under the four 21700 cells of the pack at the back of the helmet, charges them from USB-C, protects and balances them, counts their charge and feeds the head unit through the battery cable.",
+    "- Charge: U1 (BQ25886) boosts 5 V to 8.4 V at 1.5 A and runs the head unit from USB at the same time.",
     "- Protection: fuse F1, FETs Q1 and Q2 under the gauge U2 (BQ28Z610-R1), which also balances the cells.",
     "- Output: U3 (TPS259571) limits the cable to 2.2 A and cuts off below 5.3 V without any firmware.",
     "- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md."
@@ -38,19 +38,19 @@
     ],
     "J2": [
       "HEAD UNIT",
-      "Cable to the head unit: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA"
+      "To the battery socket: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA"
     ],
     "W1": [
       "CELL +",
-      "Wire to the top cell, positive"
+      "Wire to the top pair of cells, positive"
     ],
     "W2": [
       "MID",
-      "Wire to the joint of the two cells"
+      "Wire to the joint of the two pairs"
     ],
     "W3": [
       "CELL -",
-      "Wire to the bottom cell, negative"
+      "Wire to the bottom pair of cells, negative"
     ]
   },
   "positions": "Outline, holes, USB-C and cable positions from mechanical/ecad/battery-board_interface.json.",

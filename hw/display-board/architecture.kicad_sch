@@ -14,8 +14,8 @@
 	)
 	(lib_symbols)
 	(rectangle
-		(start 127 209.55)
-		(end 175.26 222.25)
+		(start 180.34 209.55)
+		(end 228.6 222.25)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -27,7 +27,7 @@
 	)
 	(rectangle
 		(start 20.32 245.11)
-		(end 215.9 265.43)
+		(end 215.9 267.97)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -73,6 +73,18 @@
 		(fill
 			(type none)
 		)
+		(uuid "f407a9e5-7c0e-5b98-a7f1-7ef109728c54")
+	)
+	(rectangle
+		(start 127 209.55)
+		(end 175.26 222.25)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
 		(uuid "f407a9e5-9511-5726-a139-474cb18b38d7")
 	)
 	(rectangle
@@ -99,9 +111,9 @@
 		)
 		(uuid "f407a9e5-0c04-5b6d-bd7b-0b40f5577e34")
 	)
-	(text "Page 4\n1.8 V buck, 6.6 V boost and 5.9 V\nregulator, -4.5 V inverter"
+	(text "Page 5\n1.8 V buck, 6.6 V boost and 5.9 V\nregulator, -4.5 V inverter"
 		(exclude_from_sim no)
-		(at 97.79 215.9 0)
+		(at 151.13 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -145,9 +157,20 @@
 		)
 		(uuid "f407a9e5-30cc-5dea-a471-df0858d16daf")
 	)
-	(text "Supplies"
+	(text "Shutdown"
 		(exclude_from_sim no)
 		(at 73.66 208.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f407a9e5-3a73-5716-8238-2a086e4bb738")
+	)
+	(text "Supplies"
+		(exclude_from_sim no)
+		(at 127 208.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -226,7 +249,7 @@
 	)
 	(text "Screen"
 		(exclude_from_sim no)
-		(at 127 208.85 0)
+		(at 180.34 208.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -292,6 +315,17 @@
 		)
 		(uuid "f407a9e5-bee8-5434-a13e-b41d70802592")
 	)
+	(text "Page 4\nenergy store and the order of the supplies\nwhen a plug is pulled"
+		(exclude_from_sim no)
+		(at 97.79 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+		)
+		(uuid "f407a9e5-e571-5403-8674-b55cdb668db2")
+	)
 	(text "USB data (USB)"
 		(exclude_from_sim no)
 		(at 304.06 235.3478 0)
@@ -315,9 +349,9 @@
 		)
 		(uuid "f407a9e5-e8f1-5c75-b655-efffb51e4459")
 	)
-	(text "Page 5\nthe 81-way screen connector and its\ncapacitors"
+	(text "Page 6\nthe 81-way screen connector and its\ncapacitors"
 		(exclude_from_sim no)
-		(at 151.13 215.9 0)
+		(at 204.47 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -339,10 +373,10 @@
 		)
 		(uuid "f407a9e5-fc52-558a-9a8c-71303ba386e2")
 	)
-	(text_box "Board D of the fusion goggle, one behind each screen. It joins the 81-way tail of the 1.03 inch micro-OLED to the 30-way pod cable from board A and makes the screen's\nsupplies.\n- Two MIPI DSI ports of four lanes, straight through, 100 ohm.\n- 1.8 V, +5.9 V and -4.5 V from the 5 V of the cable, switched on and off in the screen's order by a sequencer.\n- Reset is held low in hardware until all rails are up. I2C is cut off while the screen is off.\n- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md."
+	(text_box "Board D of the fusion goggle, one behind each screen. It joins the 81-way tail of the 1.03 inch micro-OLED to the 30-way pod cable from board A and makes the screen's\nsupplies.\n- Two MIPI DSI ports of four lanes, straight through, 100 ohm.\n- 1.8 V, +5.9 V and -4.5 V from the 5 V of the cable, switched on and off in the screen's order by a sequencer.\n- Reset is held low in hardware until all rails are up. I2C is cut off while the screen is off.\n- When the battery plug or the pod cable is pulled, the board's own energy store brings the screen down in the same order.\n- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md."
 		(exclude_from_sim no)
 		(at 22.32 251.11 0)
-		(size 191.58 13.32)
+		(size 191.58 15.86)
 		(margins 1 1 1 1)
 		(stroke
 			(width -0.0001)

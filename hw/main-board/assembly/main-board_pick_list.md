@@ -15,10 +15,10 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 
 | Row | Part number | Value | Package | Side | References | Quantity | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | GRM033R60J105MEA2D | 1u 0201 | 0201 | Top, Bottom | C100-C109, C114-C123, C126-C134, C137-C146, C149-C152, C154-C157, C159-C168, C171-C174 | 61 |  |
+| 1 | GRM033C81A105ME05D | 1u 0201 | 0201 | Top, Bottom | C100-C109, C114-C123, C126-C134, C137-C146, C149-C152, C154-C157, C159-C168, C171-C174 | 61 |  |
 | 2 | GRM155R71C104KA88D | 100n | 0402 | Top, Bottom | C1, C7, C13, C17-C19, C90-C92, C96-C98 | 12 |  |
 | 3 | GRM155R71E103KA01D | 10n | 0402 | Top | C2 | 1 |  |
-| 4 | GRM155R61A105KE15D | 1u | 0402 | Top, Bottom | C9, C11, C12, C14, C94, C95 | 6 |  |
+| 4 | GRM155Z71A105KE01D | 1u | 0402 | Top, Bottom | C9, C11, C12, C14, C94, C95 | 6 |  |
 | 5 | GRM155R71H472KA01D | 4n7 | 0402 | Top, Bottom | C23, C33, C43, C53, C63, C73, C83 | 7 |  |
 | 6 | BLM15PG100SN1D | 10R 1A | 0402 | Top, Bottom | FB2-FB4 | 3 |  |
 | 7 | ERJ-2RKF5101X | 5k1 | 0402 | Top | R1, R2 | 2 |  |
@@ -37,11 +37,11 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 20 | ERJ-2RKF2201X | 2k2 | 0402 | Top, Bottom | R121-R126 | 6 |  |
 | 21 | ERJ-2RKF1000X | 100R | 0402 | Top | R127, R128 | 2 |  |
 | 22 | BAT54XV2T1G | BAT54XV2 | D_SOD-523 | Top | D2 | 1 |  |
-| 23 | GRM188R71E105KA12D | 1u 25V | 0603 | Top, Bottom | C3, C4 | 2 |  |
-| 24 | GRM188R60J226MEA0D | 22u 6V3 | 0603 | Top, Bottom | C110-C113, C124, C125, C135, C136, C147, C148, C153, C158, C169, C170, C175 | 15 |  |
+| 23 | C0603C105K3RACTU | 1u 25V | 0603 | Top, Bottom | C3, C4 | 2 |  |
+| 24 | CL10X226MQ8QRWC | 22u 6V3 | 0603 | Top, Bottom | C110-C113, C124, C125, C135, C136, C147, C148, C153, C158, C169, C170, C175 | 15 |  |
 | 25 | BLM18KG121TN1D | 120R 3A | 0603 | Top | FB1 | 1 |  |
-| 26 | GRM21BR61E106KA73L | 10u 25V | 0805 | Top, Bottom | C5, C6, C20, C30, C40, C50, C60, C70, C80 | 9 |  |
-| 27 | GRM21BR61A226ME44L | 22u | 0805 | Top, Bottom | C10, C21, C22, C31, C32, C41, C42, C51, C52, C61, C62, C71, C72, C81, C82 | 15 |  |
+| 26 | GRM21BZ71E106KE15L | 10u 25V | 0805 | Top, Bottom | C5, C6, C20, C30, C40, C50, C60, C70, C80 | 9 |  |
+| 27 | GRM21BC81C226ME44L | 22u | 0805 | Top, Bottom | C10, C21, C22, C31, C32, C41, C42, C51, C52, C61, C62, C71, C72, C81, C82 | 15 |  |
 | 28 | TPS22919DCKR | TPS22919 | SOT-363_SC-70-6 | Top, Bottom | U14-U16, U18 | 4 |  |
 | 29 | TS3USB30ERSWR | TS3USB30E | Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm | Top | U20 | 1 |  |
 | 30 | TPS22918DBVR | TPS22918 | SOT-23-6 | Top | U17 | 1 |  |
@@ -50,18 +50,18 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 33 | LSM6DSV16XTR | LSM6DSV16X | LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y | Top | U5 | 1 |  |
 | 34 | TPSM82903SISR | TPSM82903 | Texas_SIS0011A_uSiP-11_3x2.8mm | Top | U6-U12 | 7 | Pin 1 at the black pad. U7 to U10 stand the other way round from U6, U11 and U12. |
 | 35 | LMK1C1102PWR | LMK1C1102 | TSSOP-8_4.4x3mm_P0.65mm | Top | U22 | 1 |  |
-| 36 | 78171-0006 | BATTERY | Molex_Pico-EZmate_78171-0006 | Top | J1 | 1 |  |
+| 36 | 78171-5006 | BATTERY | Molex_Pico-EZmate_78171-0006 | Top | J1 | 1 |  |
 | 37 | STM32G474CEU6 | STM32G474CEU6 | QFN48 | Top | U4 | 1 |  |
 | 38 | FH12-20S-0.5SH(55) | BUTTONS, LIGHT | Hirose_FH12-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal | Top | J3 | 1 |  |
 | 39 | IS43LQ32256B-053BLI | IS43LQ32256B | BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad | Top | U2 | 1 | Turned half round: ball A1 at the rear, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
-| 40 | TI180J484C4 | TI180J484C4 | LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad | Top | U1 | 1 | Ball A1 at the front edge, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
+| 40 | TI180J484I3 | TI180J484I3 | LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad | Top | U1 | 1 | Ball A1 at the front edge, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
 | 41 | GRM1555C1H471JA01D | 470p | 0402 | Bottom | C8 | 1 |  |
 | 42 | ERJ-2RKF3903X | 390k | 0402 | Bottom | R4 | 1 |  |
 | 43 | ERJ-2RKF4422X | 44k2 | 0402 | Bottom | R6 | 1 |  |
 | 44 | ERJ-2RKF6192X | 61k9 | 0402 | Bottom | R81 | 1 |  |
 | 45 | ERJ-2RKF2400X | 240R | 0402 | Bottom | R105, R106 | 2 |  |
-| 46 | GRM188R61A106KE69D | 10u | 0603 | Bottom | C15, C16 | 2 |  |
-| 47 | GRM188R61A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
+| 46 | GRM188C81C106MA73D | 10u | 0603 | Bottom | C15, C16 | 2 |  |
+| 47 | GRM188Z71A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
 | 48 | TPD2E2U06DRLR | TPD2E2U06 | SOT-553 | Bottom | U23 | 1 |  |
 | 49 | SN74LV1T08DCKR | SN74LV1T08 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |
 | 50 | ECS-2520MV-250-BN-TR | 25 MHz | Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm | Bottom | X1 | 1 |  |

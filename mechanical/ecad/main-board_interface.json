@@ -2,12 +2,12 @@
   "board": "A",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.10",
-    "version_id": "81b53e281d693b667c54ff75",
+    "version": "v0.13",
+    "version_id": "a0ffc8b08d86ae9e75e50794",
     "tab": "Sensor head"
   },
   "units": "mm",
-  "axes": "seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 86.6 mm ahead of the eyes",
+  "axes": "seen from above; +x = the wearer's right, +y = forward; origin on the centreline, 80.8 mm ahead of the eyes",
   "outline": {
     "x": [
       -46.2,
@@ -81,7 +81,7 @@
         "max_mm": 2.0
       },
       {
-        "where": "the strip y = -5.5 to -1, where the pod cables cross to their connectors, and two lanes at x = +-10.4, 3 mm wide, from there to the rear edge",
+        "where": "the strip y = -5.5 to -1, where the pod cables cross to their connectors, and two lanes at x = +-32.5, 3 mm wide, from there to the rear edge",
         "max_mm": 1.2
       },
       {
@@ -182,7 +182,7 @@
       "side": "bottom",
       "at": [
         27.4,
-        9.33
+        9.32
       ],
       "size": [
         8.94,
@@ -361,9 +361,9 @@
     }
   ],
   "notes": [
-    "The four holes at x = +-19.4 take the bottom cover's M2 x 8 screws, which clamp the board. The other two hold it while the cover is off.",
+    "The four holes at x = +-19.4 take the bottom cover's M2 x 10 sealing screws, which clamp the board. The other two hold it while the cover is off.",
     "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the wires from the battery socket.",
     "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
-    "The two pod cables also leave to the rear, through the housing's rear wall at x = +-10.4."
+    "The two pod cables also leave to the rear, through the housing's rear wall at x = +-32.5."
   ]
 }

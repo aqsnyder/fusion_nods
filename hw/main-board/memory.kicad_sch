@@ -10,7 +10,7 @@
 		(rev "${REVISION}")
 		(company "${COMPANY}")
 		(comment 1 "8 Gbit, 32 bits, two channels on one")
-		(comment 2 "address bus, up to 3.2 Gbit/s per pin.")
+		(comment 2 "address bus. This FPGA grade: 2.5 Gbit/s per pin.")
 	)
 	(lib_symbols
 		(symbol "Device:R"
@@ -17879,7 +17879,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 66.04 59.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17923,7 +17923,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 86.36 101.6 0)
 			(hide yes)
 			(show_name no)

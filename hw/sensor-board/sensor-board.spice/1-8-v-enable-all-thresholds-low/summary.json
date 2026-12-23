@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-22T12:18:53Z",
+ "generated": "2026-12-23T09:51:06Z",
  "schematic": {
   "file": "sensor-board.kicad_sch",
-  "sha256": "a7d7d1202946415b4aab0914dae8a8e66ff50de6cd4111cf2bc721f04208d843",
+  "sha256": "3007f95cce608ca9863da0ff4ac24892969a5c5047ae89db0d8fc43671313af8",
   "files": [
    "sensor-board.kicad_sch",
    "supplies.kicad_sch",
@@ -19,7 +19,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "cc32dbafa0b428e00563953c11fb94841e010f4e",
+   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
    "dirty": false
   }
  },
@@ -28,9 +28,9 @@
   "sha256": "c642b3d5a07b985dc3f1ef6c15cff75579030905cc0e3414963fc64f2ec47eb5"
  },
  "models_sha256": "1e88e1eea3456600a9d32c4fb5a2abb5f338eb5c4780d7a43e4be1a9c8b0a073",
- "simulator": "ngspice 44.2",
- "netlist_tool": null,
- "command": "kicad-spice run sensor-board.kicad_sch --netlist /home/user/work/n.xml",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run sensor-board.kicad_sch",
  "circuit": "1.8 V enable, all thresholds low",
  "status": "ok",
  "passed": true,
@@ -140,7 +140,7 @@
      "value": 1.0940639,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -150,7 +150,7 @@
      "value": 0.0,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -161,7 +161,7 @@
      "value": 1.79975605,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+3.3VA",
@@ -171,7 +171,7 @@
      "value": 0.0,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+3.3VA",
@@ -182,7 +182,7 @@
      "value": 3.3,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+3.3VA",
@@ -192,7 +192,7 @@
      "value": 0.212380422,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -202,7 +202,7 @@
      "value": 1.97761467e-15,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+1V1",
@@ -212,10 +212,16 @@
      "value": 3.91800935e-17,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ]
   }
  ],
- "since": null
+ "since": {
+  "record": "2026-12-23T09:35:48Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
 }

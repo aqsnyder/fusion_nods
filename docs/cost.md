@@ -8,7 +8,7 @@ nav_order: 15
 Parts cost for the whole programme, by stage. The rows live in
 [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) and the table below is the
 output of `python3 bom/bom_cost.py`. Paste it again after any change to the CSV. The rows follow the wide goggle
-(D-29) as of 2026-12-22; section 13 of the [study](01-architecture-study.md) priced the earlier two-tube layout. Prices of
+(D-29) as of model v0.13, 2026-12-23; section 13 of the [study](01-architecture-study.md) priced the earlier two-tube layout. Prices of
 the goggle's single parts are in [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv).
 
 **[V]** = price checked on a vendor or distributor page. **[E]** = estimate. **paid** = bought, with the price
@@ -32,15 +32,20 @@ paid. Low and High are for the whole line.
 | Second low-light lens | 1 | 25 | 300 | Final | [E] |
 | Second screen with a pancake lens on it | 1 | 569 | 595 | Final | [V] |
 | Custom boards A-F, flexes and light boards, prototype quantity, assembled | 1 | 900 | 1,800 | Final | [E] |
-| Machined aluminium parts, one set, after a printed set to check the fit | 1 | 1,300 | 3,000 | Final | [E] |
+| Machined metal parts, printed set, cast silicone, one set | 1 | 2,700 | 6,300 | Final | [E] |
+| Windows: one before the thermal lens, two of sapphire before the cameras, two before the lights | 1 | 564 | 2,075 | Final | [V] |
+| Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
-| **Final subtotal** | | **9,020** | **13,283** | | |
-| Contingency, 15% of everything except the Boson+ | | 956 | 1,609 | | |
-| **Programme total** | | **12,907** | **19,037** | | |
+| **Final subtotal** | | **11,384** | **19,558** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,310 | 2,550 | | |
+| **Programme total** | | **15,625** | **26,253** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
-professional-grade core is **$13-16k**, of which about **$3.4-4.8k** (with contingency) is spent before the Boson+ has to
+professional-grade core is **$17-21k**, of which about **$3.4-4.8k** (with contingency) is spent before the Boson+ has to
 be ordered.
+
+**About $4,000 of that is what any climate and 20 m of water cost** ([toughness](toughness.md)). Until 2026-12-23 it was $13-16k. The windows come to $564 with zinc selenide before the thermal
+lens or $2,075 with germanium (Q-76), the battery case is metal, there are 23 metal parts instead of 15, and every joint has its O-ring.
 
 {: .important }
 **The custom lens pair is not in the total.** It would add *$10,000 to $18,000* for a first pair, by
@@ -48,7 +53,7 @@ be ordered.
 assumes ready-made screens with a pancake lens on them for both eyes. They need the eye at 12 mm, which leaves no room for
 glasses, and are sharp over a smaller middle ([Display and optics](display-optics.md#what-the-custom-lens-costs)).
 
-What changed against the two-tube estimate of $10.5-13k: the helmet mount is now the genuine one (D-27), the housing is
+What changed against the two-tube estimate of $10.5-13k before that: the helmet mount is now the genuine one (D-27), the housing is
 machined aluminium instead of printed (D-41), and flexes and light boards were added to the boards.
 
 ## What moves the total
@@ -56,7 +61,8 @@ machined aluminium instead of printed (D-41), and flexes and light boards were a
 | Item | Swing | Settled by |
 |---|---|---|
 | Custom lens pair or ready-made lenses | *$10,000-18,000* | Q-21, after looking through a ready-made one |
-| Machined parts | *$1,300-3,000* for one set | A shop's quote on the drawings |
+| Machined parts, with cast and printed ones | *$2,700-6,300* for one set | A shop's quote on the drawings |
+| Window before the thermal lens: zinc selenide or germanium | About $1,500 | Q-76 |
 | Boson+ grade | About $1,100 | Q-1, Q-2 |
 | Low-light lenses: 6 mm f/1.0 board lens or 8 mm C-mount | Up to about $550 for the pair | Q-34 |
 | SiOnyx XRB-1350S (D-21) | One core, lens and adapter to test it on the bench. Quoted, not published here | Q-25 to Q-27 |
