@@ -23,7 +23,7 @@ THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Came
            ("Ring nut*", "Battery socket*"), ("Charging cap*", "Battery tray"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*"), ("Shoulder screw*", "*"), ("Sealing screw*", "*"),
            ("Pod cable frame screw*", "*")]
 WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
-CARRIER = ("Pod carrier", "Dowel pin 2", "Eye-spacing pin")            # with the two pods on it, one unit under the housing
+CARRIER = ("Pod carrier", "Dowel pin 2", "Eye-spacing pin")            # with the two pods on it, one unit on top of the housing
 STEPS = json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/viewer/build-order.json").read_text(encoding="utf-8"))["units"]
 SOFT = sorted({p.partition(":")[0] for steps in STEPS.values() for s in steps for p in s.get("soft", [])})
 
@@ -44,7 +44,7 @@ def pick(parts, patterns):
         name, _, where = p.partition(":")
         for part in parts:
             x, _, z = middle(part[2])
-            here = {"": True, "left": x > 0, "right": x < 0, "low": z < 25, "high": z > 35}[where]
+            here = {"": True, "left": x > 0, "right": x < 0, "low": z < -14, "high": z > -14}[where]
             if part not in got and here and (part[0] == name or fnmatch.fnmatch(part[1], name)):
                 got.append(part)
     return got

@@ -1,20 +1,1430 @@
 {
-  "checked_on": "2026-12-22",
-  "source": "DigiKey's pages, read while the boards were drawn, and only for the parts that could hold up a build.",
-  "parts": {
-    "TPSM82903SISR": {
-      "checked": true,
-      "distributor": "DigiKey",
-      "stock": "0 (842 expected 2027-05-06)",
-      "lifecycle": "26 weeks lead time",
-      "note": "All seven converters of board A. See its README before choosing another part."
-    },
-    "CSS1206FT3L00": {
-      "checked": true,
-      "distributor": "DigiKey",
-      "stock": "0",
-      "lifecycle": "27 weeks lead time",
-      "note": "The battery's current sense resistor (Q-42)."
-    }
+ "checked_on": "2026-12-23",
+ "source": "DigiKey, all parts in one list for the quantities to buy; other shops where the note says so.",
+ "parts": {
+  "GRM155R71C104KA88D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-3261-1-ND",
+   "price": {
+    "1": 0.0164
+   },
+   "stock": "10,981,961",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM155R71E103KA01D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-1312-1-ND",
+   "price": {
+    "1": 0.024
+   },
+   "stock": "997,232",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM188R71E105KA12D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "none shown",
+   "lifecycle": "Obsolete",
+   "note": "Discontinued.",
+   "substitute": "KEMET C0603C105K3RACTU, 25 V X7R, 674,671 at DigiKey"
+  },
+  "GRM21BR61E106KA73L": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-5523-1-ND",
+   "price": {
+    "1": 0.095
+   },
+   "stock": "1,426,376",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM1555C1H471JA01D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-1297-1-ND",
+   "price": {
+    "1": 0.025
+   },
+   "stock": "1,472,619",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM155R61A105KE15D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "none shown",
+   "lifecycle": "Obsolete",
+   "note": "Discontinued.",
+   "substitute": "Murata GRM155Z71A105KE01D, 10 V X7R, 25,660 at LCSC"
+  },
+  "GRM21BR61A226ME44L": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-10746-1-ND",
+   "price": {
+    "1": 0.187
+   },
+   "stock": "0, more expected 2027-03-23",
+   "lifecycle": "Active, 17 weeks lead time",
+   "substitute": "Murata GRM21BC81C226ME44L, 16 V X6S, 76,325 at LCSC"
+  },
+  "GRM188R61A106KE69D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not stocked",
+   "lifecycle": "Active, 19 weeks lead time",
+   "substitute": "Murata GRM188C81C106MA73D, 16 V X6S, 42,600 at LCSC"
+  },
+  "GRM155R71H472KA01D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-1308-1-ND",
+   "price": {
+    "1": 0.019
+   },
+   "stock": "422,255",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM188R61A475KE15D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "none shown",
+   "lifecycle": "Obsolete",
+   "note": "Discontinued.",
+   "substitute": "Murata GRM188Z71A475KE15D, 10 V X7R, 41,635 at LCSC"
+  },
+  "GRM033R60J105MEA2D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-7229-1-ND",
+   "price": {
+    "1": 0.0158
+   },
+   "stock": "0, more was due 2026-12-14",
+   "lifecycle": "Active, 17 weeks lead time",
+   "substitute": "Murata GRM033C81A105ME05D, 10 V X6S, 35,530 at LCSC"
+  },
+  "GRM188R60J226MEA0D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-7611-1-ND",
+   "price": {
+    "1": 0.084
+   },
+   "stock": "0, more expected 2027-05-25",
+   "lifecycle": "Active, 17 weeks lead time",
+   "substitute": "Taiyo Yuden JMK107BC6226MA-T, 6.3 V X6S, by the reel only on that day, or Murata GRM188R60J226ME15D, X5R, 1,150 at LCSC"
+  },
+  "SMF9.0A": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.57
+   },
+   "stock": "34,868",
+   "lifecycle": "Active"
+  },
+  "BAT54XV2T1G": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "BAT54XV2T1GOSCT-ND",
+   "price": {
+    "1": 0.15
+   },
+   "stock": "0, no date",
+   "lifecycle": "Active, 65 weeks lead time",
+   "note": "129,680 at LCSC."
+  },
+  "BLM18KG121TN1D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-5254-1-ND",
+   "price": {
+    "1": 0.107
+   },
+   "stock": "2,010,051",
+   "lifecycle": "Active, 29 weeks lead time"
+  },
+  "BLM15PG100SN1D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-5976-1-ND",
+   "price": {
+    "1": 0.079
+   },
+   "stock": "117,823",
+   "lifecycle": "Active, 23 weeks lead time"
+  },
+  "78171-0006": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not carried",
+   "lifecycle": "not carried",
+   "note": "Same connector as 0781715006, which is on the shelf.",
+   "substitute": "0781715006 (78171-5006)"
+  },
+  "USB4105-GF-A": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "2073-USB4105-GF-ACT-ND",
+   "price": {
+    "1": 0.8
+   },
+   "stock": "285,307",
+   "lifecycle": "Active, 7 weeks lead time"
+  },
+  "FH12-20S-0.5SH(55)": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "HFJ120CT-ND",
+   "price": {
+    "1": 2.19
+   },
+   "stock": "24,396",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "20682-030E-02": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "5378-20682-030E-02CT-ND",
+   "price": {
+    "1": 2.37
+   },
+   "stock": "34,798",
+   "lifecycle": "Active, 12 weeks lead time"
+  },
+  "FH26W-39S-0.3SHW(60)": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "H125803CT-ND",
+   "price": {
+    "1": 2.78
+   },
+   "stock": "27,420",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "ERJ-2RKF5101X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P5.10KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "1,411,019",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF1003X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P100KLCT-ND",
+   "price": {
+    "1": 0.0188
+   },
+   "stock": "2,255,450",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF3903X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P390KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "206,699",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF4422X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P44.2KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "185,136",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF4022X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P40.2KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "158,355",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF1002X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P10.0KLCT-ND",
+   "price": {
+    "1": 0.0188
+   },
+   "stock": "0, more expected 2027-01-15",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF2612X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P26.1KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "203,130",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF2493X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P249KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "123,732",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF1102X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P11.0KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "384,981",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF6042X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P60.4KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "451,873",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF4222X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P42.2KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "143,491",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF2102X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P21.0KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "191,578",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF8662X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P86.6KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "88,834",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF7872X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P78.7KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "81,594",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF6192X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P61.9KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "135,472",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF2400X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P240LCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "1,109,597",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF33R0X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P33.0LCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "1,921,616",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF2201X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P2.20KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "609,968",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF1000X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P100LCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "2,634,483",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "TI180J484C4": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "2134-TI180J484C4-ND",
+   "price": {
+    "1": 129.8
+   },
+   "stock": "662",
+   "lifecycle": "Active, 75 weeks lead time"
+  },
+  "IS43LQ32256B-053BLI": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "706-IS43LQ32256B-053BLI-ND",
+   "price": {
+    "1": 98.06
+   },
+   "stock": "74",
+   "lifecycle": "Active, 99 weeks lead time",
+   "note": "136 at Mouser."
+  },
+  "W25Q128JWPIQ": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not stocked",
+   "lifecycle": "Active, 36 weeks lead time",
+   "note": "4,319 at LCSC."
+  },
+  "STM32G474CEU6": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "497-STM32G474CEU6-ND",
+   "price": {
+    "1": 10.03
+   },
+   "stock": "0, no date",
+   "lifecycle": "Active, 52 weeks lead time",
+   "note": "ST makes it until January 2036 at least, but every STM32G4 is short.",
+   "substitute": "STM32G431CBU6, STM32G491CEU6 or STM32G473CEU6: same pads, pin by pin; 61 of the first at LCSC"
+  },
+  "LSM6DSV16XTR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "497-LSM6DSV16XTRCT-ND",
+   "price": {
+    "1": 5.75
+   },
+   "stock": "0, no date",
+   "lifecycle": "Active, 24 weeks lead time",
+   "note": "20,641 at Newark, 2,287 at LCSC."
+  },
+  "TPSM82903SISR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPSM82903SISRCT-ND",
+   "price": {
+    "1": 3.562
+   },
+   "stock": "0, more expected 2027-05-06",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "All seven converters of board A. See its README before choosing another part."
+  },
+  "TPS2121RUXR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-53410-1-ND",
+   "price": {
+    "1": 2.59
+   },
+   "stock": "10,592",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TPS22919DCKR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS22919DCKRCT-ND",
+   "price": {
+    "1": 0.26
+   },
+   "stock": "33,600",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TPS22918DBVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-46278-1-ND",
+   "price": {
+    "1": 0.59
+   },
+   "stock": "9,377",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "SN74LV1T08DCKR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.16
+   },
+   "stock": "0",
+   "lifecycle": "Active",
+   "note": "Hundreds of thousands at Mouser, 22,525 at LCSC."
+  },
+  "TS3USB30ERSWR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-24684-1-ND",
+   "price": {
+    "1": 1.0
+   },
+   "stock": "48,418",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "USBLC6-2SC6": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.54
+   },
+   "stock": "67,248",
+   "lifecycle": "Active"
+  },
+  "LMK1C1102PWR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-LMK1C1102PWRCT-ND",
+   "price": {
+    "1": 2.69
+   },
+   "stock": "0, more expected 2027-03-10",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "Mouser and LCSC had thousands in the autumn."
+  },
+  "TPD2E2U06DRLR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-38361-1-ND",
+   "price": {
+    "1": 1.32
+   },
+   "stock": "44,945",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "ECS-2520MV-250-BN-TR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "XC2751CT-ND",
+   "price": {
+    "1": 1.18
+   },
+   "stock": "37,395",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "GRM155R60J475ME47D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-5915-1-ND",
+   "price": {
+    "1": 0.049
+   },
+   "stock": "0, more expected 2027-02-24",
+   "lifecycle": "Active, 17 weeks lead time",
+   "substitute": "Murata GRM155C80J475MEAAD, 6.3 V X6S, 67,080 at LCSC"
+  },
+  "GRM155R60J106ME15D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-13238-1-ND",
+   "price": {
+    "1": 0.09
+   },
+   "stock": "2,072,617",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM155R71H103KA88D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-4516-1-ND",
+   "price": {
+    "1": 0.022
+   },
+   "stock": "1,732,620",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM155R61A474KE15D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-3264-1-ND",
+   "price": {
+    "1": 0.068
+   },
+   "stock": "1,198,485",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM155R71A224KE01D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-12706-1-ND",
+   "price": {
+    "1": 0.045
+   },
+   "stock": "295,397",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM1555C1H121JA01D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-1292-1-ND",
+   "price": {
+    "1": 0.033
+   },
+   "stock": "119,849",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "DFE201610E-R47M=P2": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-18109-1-ND",
+   "price": {
+    "1": 0.25
+   },
+   "stock": "65,245",
+   "lifecycle": "Active, 24 weeks lead time"
+  },
+  "ERJ-2RKF8202X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P82.0KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "298,534",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF4702X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P47.0KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "1,144,650",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF8252X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P82.5KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "147,893",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "IMX585-AAMJ1": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not carried",
+   "lifecycle": "not carried",
+   "note": "Sony's full number is IMX585AAMJ1-C. RESTAR FRAMOS lists it as active and in stock."
+  },
+  "TPS62824ADMQR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS62824ADMQRCT-ND",
+   "price": {
+    "1": 1.45
+   },
+   "stock": "4,881",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TPS7A2018PDQNR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS7A2018PDQNRCT-ND",
+   "price": {
+    "1": 0.43
+   },
+   "stock": "33,495",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TPS7A2033PDQNR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS7A2033PDQNRCT-ND",
+   "price": {
+    "1": 0.41
+   },
+   "stock": "0, more expected 2027-06-22",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "2,870 at LCSC."
+  },
+  "DF40C-80DS-0.4V(51)": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "H11633CT-ND",
+   "price": {
+    "1": 2.03
+   },
+   "stock": "20,242",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "ERJ-2RKF1202X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P12.0KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "605,012",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "GRM188R61C106KAALD": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not carried",
+   "lifecycle": "not carried",
+   "substitute": "Murata GRM188C81C106MA73D, 16 V X6S, 42,600 at LCSC"
+  },
+  "GRM155R61A225KE95D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not carried",
+   "lifecycle": "not carried",
+   "substitute": "Murata GRM155C81C225KE11D, 16 V X6S, 18,550 at LCSC"
+  },
+  "RB521CS30L,315": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "1727-1980-1-ND",
+   "price": {
+    "1": 0.28
+   },
+   "stock": "146,378",
+   "lifecycle": "Active, 20 weeks lead time"
+  },
+  "D8V0L1B2LP-7B": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "31-D8V0L1B2LP-7BCT-ND",
+   "price": {
+    "1": 0.38
+   },
+   "stock": "31,530",
+   "lifecycle": "Active, 52 weeks lead time"
+  },
+  "FF0881SA1": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "none shown",
+   "lifecycle": "Obsolete",
+   "note": "Only DigiKey calls it obsolete. JAE's lists of ended parts don't name it, and Mouser had 2,897 with 19 weeks lead time. Buy it together with the screens."
+  },
+  "DFE201610E-1R0M=P2": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-18106-1-ND",
+   "price": {
+    "1": 0.27
+   },
+   "stock": "209,207",
+   "lifecycle": "Active, 24 weeks lead time"
+  },
+  "DFE252012F-4R7M=P2": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-13051-1-ND",
+   "price": {
+    "1": 0.27
+   },
+   "stock": "40,517",
+   "lifecycle": "Active, 24 weeks lead time"
+  },
+  "DMG1012T-7": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "DMG1012T-7DICT-ND",
+   "price": {
+    "1": 0.85
+   },
+   "stock": "66,037",
+   "lifecycle": "Active, 40 weeks lead time"
+  },
+  "ERJ-2RKF4701X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P4.70KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "1,858,383",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF2003X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P200KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "949,578",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERA-2AEB6812X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P68.1KDCCT-ND",
+   "price": {
+    "1": 0.099
+   },
+   "stock": "16,503",
+   "lifecycle": "Active, 83 weeks lead time"
+  },
+  "ERA-2AEB1072X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P10.7KDCCT-ND",
+   "price": {
+    "1": 0.099
+   },
+   "stock": "73,322",
+   "lifecycle": "Active, 83 weeks lead time"
+  },
+  "ERJ-2RKF7322X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P73.2KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "74,628",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF3243X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P324KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "0, more expected 2026-12-28",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF1213X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P121KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "74,617",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "LM3880MF-1AB/NOPB": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "LM3880MF-1AB/NOPBCT-ND",
+   "price": {
+    "1": 2.09
+   },
+   "stock": "4,296",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TPS62A01ADRLR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS62A01ADRLRCT-ND",
+   "price": {
+    "1": 0.27
+   },
+   "stock": "41,758",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TLV61046ADBVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-47674-1-ND",
+   "price": {
+    "1": 1.7
+   },
+   "stock": "39,548",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TLV76701DRVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TLV76701DRVRCT-ND",
+   "price": {
+    "1": 1.24
+   },
+   "stock": "0, more expected 2027-04-01",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "12,592 at Mouser in October."
+  },
+  "SN74LVC1G11DCKR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-18066-1-ND",
+   "price": {
+    "1": 0.22
+   },
+   "stock": "244,145",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "SN74LVC1G17DCKR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.26
+   },
+   "stock": "0",
+   "lifecycle": "Active",
+   "note": "Hundreds of thousands at Mouser, 29,246 at TME."
+  },
+  "LM27761DSGR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-44379-1-ND",
+   "price": {
+    "1": 2.04
+   },
+   "stock": "91,931",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "GRM155R71E473KA88D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-3254-1-ND",
+   "price": {
+    "1": 0.023
+   },
+   "stock": "0, more expected 2027-01-11",
+   "lifecycle": "Active, 17 weeks lead time",
+   "substitute": "KEMET C0402C473K3RACTU, 25 V X7R, 255,649 at DigiKey"
+  },
+  "GRM31CR61E226KE15L": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "none shown",
+   "lifecycle": "Obsolete",
+   "note": "Discontinued.",
+   "substitute": "Murata GRM31CC81E226KE11L, 25 V X6S, 7,169 at LCSC, or Samsung CL31X226KAHN3NE, 9,937 at LCSC"
+  },
+  "GRM188R61E225KA12D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-10731-1-ND",
+   "price": {
+    "1": 0.052
+   },
+   "stock": "669,277",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "SMF10A": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.52
+   },
+   "stock": "31",
+   "lifecycle": "Active"
+  },
+  "150060RS75000": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "732-4978-1-ND",
+   "price": {
+    "1": 0.15
+   },
+   "stock": "223,518",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "0451005.MRL": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "F2587CT-ND",
+   "price": {
+    "1": 2.62
+   },
+   "stock": "32,288",
+   "lifecycle": "Active, 23 weeks lead time"
+  },
+  "SM06B-GHS-TB": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "455-1568-1-ND",
+   "price": {
+    "1": 0.49
+   },
+   "stock": "137,859",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "XAL4020-102MEC": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "not carried",
+   "lifecycle": "not carried",
+   "note": "Coilcraft sells it itself; 3,172 at LCSC."
+  },
+  "CSD17577Q3A": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-39995-1-ND",
+   "price": {
+    "1": 1.32
+   },
+   "stock": "14,117",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "ERJ-2RKF3831X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P3.83KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "93,875",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF4420X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P442LCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "9,259",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF5231X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P5.23KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "228,213",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF3012X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P30.1KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "345,450",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF3833X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P383KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "41,693",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF9090X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P909LCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "0, more expected 2027-01-19",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2GEJ106X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P10MJCT-ND",
+   "price": {
+    "1": 0.029
+   },
+   "stock": "59,495",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF10R0X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P10.0LCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "621,266",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2GEJ5R1X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P5.1JCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "130,464",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "CSS1206FT3L00": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "stock": "0, more expected 2027-06-29",
+   "lifecycle": "Active, 27 weeks lead time",
+   "note": "The battery's current sense resistor (Q-42).",
+   "substitute": "Vishay WSLP12063L000FEA, 25,861 at Mouser"
+  },
+  "103AT-2": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "4316-103AT-2-ND",
+   "price": {
+    "1": 0.68
+   },
+   "stock": "14,105",
+   "lifecycle": "Active, 12 weeks lead time"
+  },
+  "BQ25886RGER": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-53573-1-ND",
+   "price": {
+    "1": 4.36
+   },
+   "stock": "1,305",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "BQ28Z610DRZR-R1": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-BQ28Z610DRZR-R1CT-ND",
+   "price": {
+    "1": 4.56
+   },
+   "stock": "1,631",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TPS259571DSGR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-50500-1-ND",
+   "price": {
+    "1": 1.39
+   },
+   "stock": "3,346",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "GRM21BR61E226ME44L": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-10749-1-ND",
+   "price": {
+    "1": 0.216
+   },
+   "stock": "0, more expected 2027-05-24",
+   "lifecycle": "Active, 17 weeks lead time",
+   "note": "162,885 at LCSC."
+  },
+  "GRM188R61E106MA73D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-7202-1-ND",
+   "price": {
+    "1": 0.165
+   },
+   "stock": "182,781",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "GRM155R71H104KE14D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-10700-1-ND",
+   "price": {
+    "1": 0.026
+   },
+   "stock": "0, more expected 2027-02-04",
+   "lifecycle": "Active, 17 weeks lead time",
+   "substitute": "Yageo CC0402KRX7R9BB104, 50 V X7R, 1,126,945 at DigiKey"
+  },
+  "0467003.NR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "F1399CT-ND",
+   "price": {
+    "1": 1.81
+   },
+   "stock": "11,620",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "0781715006": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "WM5408CT-ND",
+   "price": {
+    "1": 0.55
+   },
+   "stock": "34,576",
+   "lifecycle": "Active, 18 weeks lead time"
+  },
+  "ERJ-2RKF1001X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P1.00KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "7,354,048",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-3BSFR11V": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P17448CT-ND",
+   "price": {
+    "1": 0.212
+   },
+   "stock": "0, more was due 2026-12-21",
+   "lifecycle": "Active, 15 weeks lead time"
+  },
+  "SKQGAFE010": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "4809-SKQGAFE010CT-ND",
+   "price": {
+    "1": 0.31
+   },
+   "stock": "3,726",
+   "lifecycle": "Active, 32 weeks lead time"
+  },
+  "TPS92200D1DDCR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS92200D1DDCRCT-ND",
+   "price": {
+    "1": 0.84
+   },
+   "stock": "0, more expected 2027-01-04",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "2,282 at LCSC."
+  },
+  "SN74LVC1G3157DCKR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.3
+   },
+   "stock": "776,894",
+   "lifecycle": "Active"
+  },
+  "SFH 4715B": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "475-SFH4715BCT-ND",
+   "price": {
+    "1": 2.56
+   },
+   "stock": "3,438",
+   "lifecycle": "Last Time Buy, 14 weeks lead time",
+   "note": "This order code, Q65113A9877, can be ordered until 15 April 2027. The maker sells the same LED as Q65115A4813, in full production: order by that code."
+  },
+  "NCP15XH103F03RC": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-4801-1-ND",
+   "price": {
+    "1": 0.12
+   },
+   "stock": "215,620",
+   "lifecycle": "Not For New Designs, 17 weeks lead time",
+   "note": "Not for new designs.",
+   "substitute": "Murata NCU15XH103F60RC, its follow-up, 33,727 at DigiKey"
+  },
+  "GRM1555C1H221JA01D": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-1293-1-ND",
+   "price": {
+    "1": 0.034
+   },
+   "stock": "696,960",
+   "lifecycle": "Active, 17 weeks lead time"
+  },
+  "150060GS75000": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "732-4971-1-ND",
+   "price": {
+    "1": 0.15
+   },
+   "stock": "447,847",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "DF40HC(4.0)-80DS-0.4V(51)": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "H11919CT-ND",
+   "price": {
+    "1": 3.29
+   },
+   "stock": "10,322",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "QTE-020-01-F-D-A": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "SAM8846-ND",
+   "price": {
+    "1": 7.09
+   },
+   "stock": "92",
+   "lifecycle": "Active, 4 weeks lead time"
+  },
+  "61300311121": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "732-5316-ND",
+   "price": {
+    "1": 0.13
+   },
+   "stock": "181,342",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "61300211121": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "732-5315-ND",
+   "price": {
+    "1": 0.13
+   },
+   "stock": "348,403",
+   "lifecycle": "Active, 16 weeks lead time"
+  },
+  "ERJ-2RKF5602X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P56.0KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "245,473",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF4533X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P453KLCT-ND",
+   "price": {
+    "1": 0.031
+   },
+   "stock": "124,491",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2GE0R00X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P0.0JCT-ND",
+   "price": {
+    "1": 0.015
+   },
+   "stock": "18,080,450",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "EXB-28V330JX": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "Y7330CT-ND",
+   "price": {
+    "1": 0.11
+   },
+   "stock": "197,275",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "TPS62826ADMQR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-TPS62826ADMQRCT-ND",
+   "price": {
+    "1": 1.46
+   },
+   "stock": "585",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "TLV75518PDBVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-50410-1-ND",
+   "price": {
+    "1": 0.53
+   },
+   "stock": "0, more expected 2027-07-08",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "6,547 at Mouser."
+  },
+  "TPS25200DRVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-37842-1-ND",
+   "price": {
+    "1": 1.25
+   },
+   "stock": "0, more expected 2027-01-12",
+   "lifecycle": "Active, 26 weeks lead time",
+   "note": "311 at Mouser in December."
+  },
+  "SN74AVC8T245PWR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-19100-1-ND",
+   "price": {
+    "1": 2.33
+   },
+   "stock": "14,804",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "SN74LVC1T45DBVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "296-16843-1-ND",
+   "price": {
+    "1": 0.79
+   },
+   "stock": "2,629",
+   "lifecycle": "Active, 26 weeks lead time"
+  },
+  "SN74LVC1G07DBVR": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "price": {
+    "1": 0.14
+   },
+   "stock": "113,592",
+   "lifecycle": "Active"
   }
+ }
 }

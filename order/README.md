@@ -9,7 +9,7 @@ The parts and bare boards for one goggle and the bench adapter, added up from ev
 | `upload.csv` | The same for a distributor's BOM tool, which answers with prices and stock |
 | `supplies.csv` | The bare boards with their build, and the stencils |
 | `build.json` | How many of each board are built, and the rules for spares |
-| `catalog.json` | Prices and stock read from a distributor, with the date. So far only two parts that could not be bought on 2026-12-22 |
+| `catalog.json` | Prices, stock, lead time and state of every part, read in DigiKey on 2026-12-23, and where to get what DigiKey does not have. What it means is on the page [Part forecast](https://aqsnyder.github.io/fusion_nods/part-forecast.html) |
 | `supplies.json` | The source of `supplies.csv` |
 
 After a change to a schematic, run this in the repository's top folder, with KiCad 10, and commit what it writes:

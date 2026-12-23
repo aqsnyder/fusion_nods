@@ -37,21 +37,26 @@ export const APART = {
     [['pod/Thermal pad*'], [0, 42, 0]],
     [['pod/Board D*'], [0, 52, 0]],
     [['pod/Screw M1.6 x 8*'], [0, 66, 0]],
-    [['pod/O-ring 37 x 1*'], [0, 73, 0]],
+    [['pod/O-ring 41 x 1*'], [0, 73, 0]],
     [['pod/Pod cover'], [0, 84, 0]],
     [['pod/Screw M1.6 x 4*'], [0, 98, 0]],
   ],
   head: [
-    [['head/Mount bridge'], [0, 0, 24]],
-    [['head/Screw M2.5 x 6, pan head'], [0, 0, 40]],
-    [['head/Dovetail*'], [0, 0, 46]],
-    [['head/Shoe screw*'], [0, 0, 64]],
-    [['head/Spring, holds*:left'], [7, 0, 24]],
-    [['head/Spring, holds*:right'], [-7, 0, 24]],
-    [['head/Lens flap*:left'], [20, 0, 24]],
-    [['head/Lens flap*:right'], [-20, 0, 24]],
-    [['head/Shoulder screw*:left'], [50, 0, 24]],
-    [['head/Shoulder screw*:right'], [-50, 0, 24]],
+    [['head/Mount bridge'], [0, 0, 30]],
+    [['head/Screw M2.5 x 6, pan head'], [0, 0, 48]],
+    [['head/Dovetail*'], [0, 0, 52]],
+    [['head/Shoe screw*'], [0, 0, 70]],
+    [['head/Spring, holds*:left'], [7, 0, 30]],
+    [['head/Spring, holds*:right'], [-7, 0, 30]],
+    [['head/Lens flap*:left'], [20, 0, 30]],
+    [['head/Lens flap*:right'], [-20, 0, 30]],
+    [['head/Shoulder screw*:left'], [50, 0, 30]],
+    [['head/Shoulder screw*:right'], [-50, 0, 30]],
+    [['head/Dowel pin 2*'], [0, 0, 14]],
+    [['head/Pod carrier'], [0, 0, 32]],
+    [['head/Screw M2.5 x 8, countersunk'], [0, 0, 54]],
+    [['head/Eye-spacing pin*:left'], [44, 0, 32]],
+    [['head/Eye-spacing pin*:right'], [-44, 0, 32]],
     [['head/Flood light window*'], [0, 40, 0]],
     [['head/Flood light board*', 'head/Infrared LED*:low'], [0, 16, -20]],
     [['head/Spot light board*', 'head/Infrared LED*:high'], [0, 30, 0]],
@@ -72,9 +77,9 @@ export const APART = {
     [['camera/Camera window cap'], [0, 162, 0]],
     [['head/Camera flex'], [0, -138, 0]],
     [['head/Thermal pad, 0.5*'], [0, -154, 0]],
-    [['head/O-ring 27*'], [0, -160, 0]],
+    [['head/O-ring 66*'], [0, -160, 0]],
     [['head/Rear cover'], [0, -174, 0]],
-    [['head/Screw M1.6 x 4, countersunk, rear cover'], [0, -188, 0]],
+    [['head/Screw M1.6 x 4, countersunk, rear cover', 'head/Sealing screw M2 x 4, rear cover'], [0, -188, 0]],
     [['head/Thermal pad, 0.7*'], [0, 0, -18]],
     [['head/Board A, main'], [0, 0, -46]],
     [['head/Screw M2 x 5, pan head'], [0, 0, -62]],
@@ -96,7 +101,7 @@ export const APART = {
     [['head/Pod cable frame screw*, pod'], [0, -20, -84]],
     [['head/O-ring 72 x 1*'], [0, 0, -84]],
     [['head/Bottom cover'], [0, 0, -94]],
-    [['head/Screw M1.6 x 4, countersunk, bottom cover', 'head/Sealing screw*'], [0, 0, -110]],
+    [['head/Screw M1.6 x 4, countersunk, bottom cover', 'head/Sealing screw M2 x 10*', 'head/Sealing screw M2 x 4, purge*'], [0, 0, -110]],
     [['head/Thermal pad, 2.4*'], [22, 0, 0]],
     [['head/Light wires*'], [42, 0, -10]],
     [['head/Board F*'], [42, 0, 0]],
@@ -107,11 +112,6 @@ export const APART = {
     [['head/O-ring 29 x 1*'], [86, 0, 0]],
     [['head/Button lid'], [95, 0, 0]],
     [['head/Screw M1.6 x 4, countersunk, button lid'], [110, 0, 0]],
-    [['head/Dowel pin*'], [0, -58, -52]],
-    [['head/Pod carrier'], [0, -58, -66]],
-    [['head/Screw M2.5 x 8, countersunk'], [0, -58, -86]],
-    [['head/Eye-spacing pin*:left'], [44, -58, -66]],
-    [['head/Eye-spacing pin*:right'], [-44, -58, -66]],
   ],
   pack: [
     [['pack/Board E*'], [0, 30, 0]],
@@ -119,12 +119,17 @@ export const APART = {
     [['pack/Battery socket*', 'pack/Battery wires*'], [0, 40, 0]],
     [['pack/Ring nut*'], [14, 0, 0]],
     [['pack/Battery plug*', 'pack/Battery cable, *'], [36, 0, 0]],
-    [['pack/Cell *', 'pack/Nickel tab'], [0, 44, 0]],
-    [['pack/O-ring 82 x 1*'], [0, 62, 0]],
-    [['pack/Battery lid'], [0, 76, 0]],
-    [['pack/Umbrella valve*'], [0, 90, 0]],
-    [['pack/Vent cover'], [0, 100, 0]],
-    [['pack/Screw M2 x 8, pan head'], [0, 96, 0]],
+    [['pack/Cell *'], [0, 52, 0]],
+    [['pack/Battery wire, *'], [0, 52, 0]],
+    [['pack/Insulating board*:upper'], [0, 52, 14]],
+    [['pack/Insulating board*:lower'], [0, 52, -14]],
+    [['pack/Nickel strip, battery*'], [0, 52, 26]],
+    [['pack/Nickel strip, middle*'], [0, 52, -26]],
+    [['pack/O-ring 107 x 1*'], [0, 84, 0]],
+    [['pack/Battery lid'], [0, 100, 0]],
+    [['pack/Umbrella valve*'], [0, 116, 0]],
+    [['pack/Vent cover'], [0, 126, 0]],
+    [['pack/Screw M2 x 8, pan head'], [0, 122, 0]],
     [['pack/O-ring 14 x 1*'], [0, 0, -11]],
     [['pack/Charging cap*'], [0, 0, -21]],
   ],
@@ -136,14 +141,14 @@ export function apart(stage, unit, share = 1) {
   for (const [names, [x, f, z]] of APART[unit]) stage.move(stage.pick(names), P(round * x * share, round * f * share, z * share));
 }
 
-/** The whole goggle at once: the pods go down and outwards, and open along their own axis. */
+/** The whole goggle at once: the pods go down from their carrier and outwards, and open along their own axis. */
 export function apartAll(stage, share = 1) {
   apart(stage, 'head', share); apart(stage, 'pod', share);
   for (const [side, way] of [['left', 1], ['right', -1]]) stage.move(stage.parts.filter((p) => p.unit === 'pod' && p.side === side), P(70 * way * share, -30 * share, -84 * share));
 }
 
 /** Every board and what runs between them. */
-export const ELECTRONICS = ['*/Board *', '*/*flex*', '*/DF40C*', '*/Core connector*', '*/Pod cable, *', '*/Battery cable*', '*/Battery plug*', '*/Battery socket, *', '*/Ring nut*', '*/Battery wires*', '*/Flat cable*', '*/Light wires*', '*/*light board*', '*/Infrared LED*', '*/Image sensor*', '*/Screen*'];
+export const ELECTRONICS = ['*/Board *', '*/*flex*', '*/DF40C*', '*/Core connector*', '*/Pod cable, *', '*/Battery cable*', '*/Battery plug*', '*/Battery socket, *', '*/Ring nut*', '*/Battery wire*', '*/Flat cable*', '*/Light wires*', '*/*light board*', '*/Infrared LED*', '*/Image sensor*', '*/Screen*'];
 /** The same of the goggle alone. */
 export const wired = (stage) => { const own = new Set(goggle(stage)); return stage.pick(ELECTRONICS).filter((p) => own.has(p)); };
 export const HULL = ['head/Sensor housing', 'head/Rear cover', 'head/Bottom cover', 'head/Button lid', 'pod/Pod body', 'pod/Pod cover'];
@@ -154,4 +159,4 @@ export const SEALS = ['*/O-ring*', '*/Camera window, *', '*/Thermal window, *', 
 export function flaps(stage, share) {
   for (const p of stage.pick('head/Lens flap*')) stage.turn([p], P(0, FLAP.f, FLAP.z), P(1, 0, 0), FLAP.way * share);
 }
-const FLAP = { f: 95.7, z: 50.7, way: 258 };        // as in goggle.fs: FLAP, 20 mm further forward, and FLAP_OPEN
+const FLAP = { f: 89.9, z: 16.7, way: 258 };        // as in goggle.fs: FLAP where the housing now is, and FLAP_OPEN

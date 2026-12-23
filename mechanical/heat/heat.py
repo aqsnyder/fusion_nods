@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""How warm does the goggle get? The whole head unit in cells of 0.8 mm: heat where the parts make it, conduction through what is there, and air.
+"""How warm does the goggle get? The whole head unit in cells of 0.5 mm: heat where the parts make it, conduction through what is there, and air.
 
-    python3 mechanical/heat/heat.py            # every case: results.json and heat.png beside this file, about four minutes
+    python3 mechanical/heat/heat.py            # every case: results.json and heat.png beside this file, about a quarter of an hour
 
 The parts come from Onshape as they are drawn. Each cell gets the conductivity of its part. Where a ball of 2.5 mm radius gets to from outside,
 air and radiation carry the heat off; the narrow gaps between, such as the one between the pods and the housing, hold still air.
@@ -20,7 +20,7 @@ sys.path[:0] = [str(HERE.parents[0] / "onshape")]
 import layout                                               # noqa: E402
 import seal                                                 # noqa: E402
 
-CELL, BALL = 0.8, 2.5       # mm
+CELL, BALL = 0.5, 2.5       # mm. With 0.8 mm some gaps close, and one pod came out 1 K warmer than the other
 STILL = 0.05                # W/mK of still air in a gap of a few mm, with the radiation across it
 BREEZE = {"still air": 5.0, "air at 1 m/s": 12.0}           # W/m2K by the air alone
 SHINE = 0.9 * 4 * 5.67e-8   # W/m2K for each K^3: black anodised metal and rubber
@@ -179,35 +179,36 @@ def sheet(c, t, heat, out):
     from matplotlib.colors import LinearSegmentedColormap, Normalize
     ramp = LinearSegmentedColormap.from_list("warmth", ["#fdf1e4", "#f8bd85", "#e8772e", "#a5430c", "#4d1d03"])
     v, seen = layout.evaluate(), np.where(c.inside, t, np.nan)
-    low, top = float(np.floor(np.nanpercentile(seen, 1) / 2) * 2), float(np.ceil(np.nanmax(seen)))
+    low, top = np.floor(np.nanpercentile(seen, 2)), np.ceil(np.nanpercentile(seen, 99.7))
     def at(axis, mm):
         return int((mm - c.lo[axis]) / CELL)
     left, back, up = [(c.lo[i], c.lo[i] + c.cells.shape[2 - i] * CELL) for i in range(3)]
     eye = v["ipd"] / 2
-    cuts = [("From above, cut at the height of the eyes", np.s_[at(2, 0)], (*left, -back[1], -back[0]), "upper"),
-            ("From the side, cut through the wearer's left eye", np.s_[:, :, at(0, eye)], (-back[0], -back[1], *up), "lower")]
-    fig, axes = plt.subplots(1, 2, figsize=(14.6, 7.2), dpi=130, gridspec_kw={"width_ratios": [abs(q[2][1] - q[2][0]) for q in cuts]})
-    for ax, (title, cut, box, origin) in zip(axes, cuts):
+    # title, cut, its edges in mm, and what is shown of it: the battery cable's elbow would stand alone beside the goggle
+    cuts = [("From above, cut at the height of the eyes", np.s_[at(2, 0)], (*left, -back[1], -back[0]), "upper", ((84, -80), (2, 112))),
+            ("From the side, cut through the wearer's left eye", np.s_[:, :, at(0, eye)], (-back[0], -back[1], *up), "lower", ((112, 6), (-58, 52)))]
+    fig, axes = plt.subplots(1, 2, figsize=(14.6, 7.0), dpi=130, gridspec_kw={"width_ratios": [abs(q[4][0][1] - q[4][0][0]) for q in cuts]})
+    for ax, (title, cut, box, origin, (wide, high)) in zip(axes, cuts):
         kinds, edge = c.cells[cut], np.zeros(c.cells[cut].shape, bool)
         edge[1:] |= kinds[1:] != kinds[:-1]
         edge[:, 1:] |= kinds[:, 1:] != kinds[:, :-1]
         ax.imshow(seen[cut], cmap=ramp, norm=Normalize(low, top), extent=box, origin=origin, interpolation="nearest")
         ax.imshow(np.where(edge, 0.0, np.nan), cmap="gray", alpha=0.35, extent=box, origin=origin, interpolation="nearest")
+        ax.set(xlim=wide, ylim=high)                        # the wearer's left on the left
         ax.axis("off")
-        ax.set_title(title, fontsize=12.5, color="#1d1d1b", pad=6)
-    axes[0].invert_xaxis()                                  # the wearer's left on the left
+        ax.set_title(title, fontsize=12.5, color="#1d1d1b", pad=2)
 
     def tell(ax, text, part, tip, place):
-        ax.annotate(f"{text} {c.of(t, part):.0f} K", tip, place, fontsize=10.5, color="#1d1d1b", ha="center", va="center", annotation_clip=False,
+        ax.annotate(f"{text} {c.of(t, *([part] if isinstance(part, str) else part)):.0f} K", tip, place, fontsize=10.5, color="#1d1d1b", ha="center", va="center",
                     arrowprops={"arrowstyle": "-", "color": "#4a4a46", "lw": 0.8, "shrinkA": 2, "shrinkB": 0})
-    tell(axes[0], "screen", "Screen, 1.03", (eye + 10, v["disp_plane"] + 1), (eye + 38, 26))
+    tell(axes[0], "screen", "Screen, 1.03", (eye + 10, v["disp_plane"] + 1), (eye + 41, 26))
     tell(axes[0], "thermal core", "Thermal core", (0, v["boson_rear"] + 8), (0, 32))
-    tell(axes[0], "camera", "Image sensor IMX585", (eye - 1, v["rear"] + 12), (eye + 32, 96))
-    tell(axes[0], "housing", "Sensor housing", (-44, v["rear"] + 20), (-64, 98))
-    tell(axes[1], "screen", "Screen, 1.03", (v["disp_plane"] + 1, 8), (24, 34))
-    tell(axes[1], "board A", "Board A", (76, v["main_z"]), (76, -42))
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.93, bottom=0.15, wspace=0.05)
-    bar = fig.colorbar(plt.cm.ScalarMappable(Normalize(low, top), ramp), cax=fig.add_axes([0.3, 0.085, 0.4, 0.02]), orientation="horizontal")
+    tell(axes[0], "camera", "Image sensor IMX585", (eye - 1, v["rear"] + 12), (eye + 38, 96))
+    tell(axes[0], "housing", "Sensor housing", (-44, v["rear"] + 20), (-66, 98))
+    tell(axes[1], "screen", "Screen, 1.03", (v["disp_plane"] + 1, 8), (24, 40))
+    tell(axes[1], "board A", "Board A", (76, v["main_z"]), (76, -40))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=0.13, wspace=0.02)
+    bar = fig.colorbar(plt.cm.ScalarMappable(Normalize(low, top), ramp), cax=fig.add_axes([0.3, 0.085, 0.4, 0.02]), orientation="horizontal", extend="max")
     bar.ax.tick_params(labelsize=10, colors="#4a4a46")
     bar.set_label(f"Warmer than the air around, K: night picture, {heat:.1f} W, still air", fontsize=11, color="#4a4a46")
     bar.outline.set_visible(False)
