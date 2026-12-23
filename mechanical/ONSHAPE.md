@@ -78,7 +78,7 @@ cd mechanical/views && npm ci                  # once
 node draw.mjs                                  # exploded and cut views, docs/assets/img/exploded/, half a minute
 node draw.mjs --steps                          # one picture for each step of building, docs/assets/img/steps/
 node draw.mjs --views                          # what the wearer sees through a red dot sight, docs/assets/img/views/
-node draw.mjs --films                          # the five films, docs/assets/video/, about 40 minutes on four cores
+node draw.mjs --films                          # the five films and the README's moving picture, docs/assets/video/, about 40 minutes on four cores
 node draw.mjs --check                          # which pictures and films are older than what they are drawn from
 ```
 

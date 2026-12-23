@@ -521,6 +521,12 @@ def check():
     for c in chapters():
         if miss := unsourced(c):
             wrong.append(f"Chapter {c.key} has numbers that none of its sources holds: {', '.join(miss)}.")
+    # the README is the front door on GitHub: it leads to every page and shows the model as it is now
+    front = (ROOT / "README.md").read_text(encoding="utf-8")
+    wrong += [f"README.md doesn't lead to docs/{p.name}." for p in sorted((ROOT / "docs").glob("*.md")) if f"(docs/{p.name})" not in front]
+    versions = re.findall(r"^\| (v[\d.]+) \|(?!.*\| Not used)", (ROOT / "mechanical/ONSHAPE.md").read_text(encoding="utf-8"), re.M)
+    if f"Model {versions[-1]}, " not in front:
+        wrong.append(f"README.md doesn't name the newest model, {versions[-1]}.")
     return wrong
 
 
