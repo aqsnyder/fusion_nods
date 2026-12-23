@@ -1,18 +1,14 @@
 # Return paths: main-board
 
-**✓ 1 place to look at: 1 crossing of a gap; 1 accepted. Within the limit of 0**
+**✓ Every screened track has a plane under it, and every layer change has a return path close by**
 
 A signal's return current runs in the plane next to its track, right under it. Where the plane has a gap or an edge under the track, the return has to go round, and the loop that opens is what radiates and picks up noise. This is a screen of the copper, not a solution of it: it says where to look.
 
-4,394 mm of track were screened, and 203.7 mm of it (5 %) have no plane under them on the layer above or below. Most of that is usually the clearance round a via or a pad, which is left out: a gap is listed when the way round it is 2 mm or more, a run off the plane when it is 2 mm or more, a split always, and a layer change when the nearest return path is more than 5 mm away.
+4,392 mm of track were screened, and 203.6 mm of it (5 %) have no plane under them on the layer above or below. Most of that is usually the clearance round a via or a pad, which is left out: a gap is listed when the way round it is 2 mm or more, a run off the plane when it is 2 mm or more, a split always, and a layer change when the nearest return path is more than 5 mm away.
 
 242 layer changes need a return path (the nearest is 0.9 mm away at the median, 3.1 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-22 17:04 UTC (the board file has changed since).
-
-| # | Net | Layer | It | No plane for (mm) | Way round (mm) | At (mm) |
-|---|---|---|---|---|---|---|
-| 1 | FPGA_IRQ | In2.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 0.1 | 3 | 150.2, 99.2 |
+The same places are listed as in the record of 2026-12-23 09:30 UTC (same board file).
 
 ## F.Cu
 
@@ -54,46 +50,46 @@ The same places are listed as in the record of 2026-12-22 17:04 UTC (the board f
 
 | Layer | Its planes are on | Track screened (mm) | No plane under (mm) |
 |---|---|---|---|
-| F.Cu | In1.Cu | 502 | 32.3 |
-| In2.Cu | In1.Cu, In3.Cu | 760 | 33.7 |
+| F.Cu | In1.Cu | 504 | 32.3 |
+| In2.Cu | In1.Cu, In3.Cu | 760 | 33.6 |
 | In4.Cu | In3.Cu, In5.Cu | 886 | 39.1 |
 | In7.Cu | In6.Cu, In8.Cu | 914 | 32.9 |
-| In9.Cu | In8.Cu, In10.Cu | 695 | 26.0 |
+| In9.Cu | In8.Cu, In10.Cu | 692 | 26.0 |
 | B.Cu | In10.Cu | 637 | 39.7 |
 
 ## What was taken as a plane
 
 | Layer | Net | Pieces | Area (mm²) |
 |---|---|---|---|
-| F.Cu | `GND` | 5 | 745 |
-| In1.Cu | `GND` | 1 | 1,689 |
-| In3.Cu | `GND` | 1 | 1,689 |
-| In5.Cu | `+1V1` | 1 | 128 |
-| In5.Cu | `+1V8` | 2 | 276 |
-| In5.Cu | `+3V3` | 1 | 124 |
-| In5.Cu | `+3V8` | 1 | 176 |
-| In5.Cu | `+5V3` | 1 | 210 |
-| In5.Cu | `VIN_SYS` | 1 | 56 |
-| In6.Cu | `+0V95` | 2 | 136 |
+| F.Cu | `GND` | 5 | 750 |
+| In1.Cu | `GND` | 1 | 1,691 |
+| In3.Cu | `GND` | 1 | 1,691 |
+| In5.Cu | `+1V1` | 1 | 130 |
+| In5.Cu | `+1V8` | 2 | 261 |
+| In5.Cu | `+3V3` | 2 | 122 |
+| In5.Cu | `+3V8` | 1 | 182 |
+| In5.Cu | `+5V3` | 1 | 223 |
+| In6.Cu | `+0V95` | 2 | 135 |
 | In6.Cu | `+1V1` | 1 | 100 |
-| In6.Cu | `+1V8` | 1 | 58 |
-| In6.Cu | `+3V3` | 2 | 310 |
-| In6.Cu | `VBAT` | 1 | 385 |
-| In6.Cu | `VBUS` | 1 | 108 |
-| In6.Cu | `VIN_SYS` | 1 | 65 |
-| In8.Cu | `GND` | 1 | 1,689 |
-| In10.Cu | `GND` | 1 | 1,689 |
-| B.Cu | `GND` | 2 | 892 |
+| In6.Cu | `+1V8` | 1 | 55 |
+| In6.Cu | `+3V3` | 1 | 117 |
+| In6.Cu | `+3V3_CORE` | 1 | 96 |
+| In6.Cu | `VBAT` | 1 | 405 |
+| In6.Cu | `VBUS` | 1 | 116 |
+| In6.Cu | `VIN_SYS` | 1 | 86 |
+| In8.Cu | `GND` | 1 | 1,691 |
+| In10.Cu | `GND` | 1 | 1,691 |
+| B.Cu | `GND` | 2 | 901 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `95d1ed9ee07bfe172824bc684968a561a7da7fa76cf6714c8f8ba220e2750409` |
-| Board commit | `50c9d546f5b72863b637eddef29878f06f42a624`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `main-board.physics.toml` (SHA-256 `4d01d38feb216537…`) |
+| Sidecar file | `main-board.physics.toml` (SHA-256 `9bf3d5b92dd1bb97…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all hw/main-board/main-board.kicad_pcb` |
-| Run at | 2026-12-22 22:39:12 UTC |
+| Command | `kicad-physics all main-board.kicad_pcb` |
+| Run at | 2026-12-23 09:42:56 UTC |

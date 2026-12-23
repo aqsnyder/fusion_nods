@@ -42,4 +42,5 @@ python3 hw/tools/frontpages.py hw/main-board          # the cover's board views
 ## After a small change
 
 `layout.py place keep` leaves every part where `placed.json` has it and looks for a new place only for those that no longer fit. The
-router keeps every net whose ends did not move when it gets the old state file.
+router keeps every net whose ends did not move when it gets the old state file. Put the last run's `power.out` into the work folder before
+`build` as well: then no signal changes layer in the way of a supply line, and the supplies stay as they are too.

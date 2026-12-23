@@ -197,23 +197,21 @@ max_drop_mV = 80            # 5.32 V set; the screen board works from 4.75 V
 [[rail]]
 name = "5.3 V to the left screen"
 from = ["U15:5", "U15:6"]
-to = ["J4:27", "J4:28"]
+to = ["J4:26", "J4:27", "J4:28"]
 current_A = 0.55
 max_drop_mV = 40
 
 [[rail]]
 name = "5.3 V to the right screen"
 from = ["U16:5", "U16:6"]
-to = ["J5:27", "J5:28"]
+to = ["J5:26", "J5:27", "J5:28"]
 current_A = 0.55
 max_drop_mV = 40
 
 # Every fast line of the board: cameras, screens, memory, thermal picture, USB, clocks, the FPGA's boot flash and its serial
 # ports. Supplies are left out: they run on the two layers in the middle, next to each other, and their loops are above.
-# The FPGA's interrupt line crosses the edge of a via's clearance, 0.1 mm wide, and changes a few times per picture.
 [returns]
 nets = ["CSI_*", "DSI_*", "DDR_*", "CMOS_*", "USB_*", "CLK25_*", "CAM_?_INCK", "CFG_*", "FPGA_*", "IMU_*"]
-accept = ["FPGA_IRQ"]
 max_listed = 0
 
 # Watts from docs/power.md, the converters at 85 to 88 %. First with nothing done about the heat, and no limit: it shows

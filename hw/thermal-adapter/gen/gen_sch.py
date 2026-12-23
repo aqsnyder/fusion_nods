@@ -44,11 +44,11 @@ FP_SJ = 'Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm'
 R_MPN = {'0R': 'ERJ-2GE0R00X', '33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '1k': 'ERJ-2RKF1001X',
          '5k1': 'ERJ-2RKF5101X', '10k': 'ERJ-2RKF1002X', '56k': 'ERJ-2RKF5602X', '100k': 'ERJ-2RKF1003X',
          '453k': 'ERJ-2RKF4533X'}
-C_PART = {                                      # value -> (footprint, Murata part)
+C_PART = {                                      # value -> (footprint, part), and its maker if that isn't Murata
     '120p': (FP_C, 'GRM1555C1H121JA01D'), '220p': (FP_C, 'GRM1555C1H221JA01D'),
-    '100n': (FP_C, 'GRM155R71C104KA88D'), '1u': (FP_C, 'GRM155R61A105KE15D'),
-    '1u 25V': (FP_C6, 'GRM188R71E105KA12D'), '10u': (FP_C6, 'GRM188R61A106KE69D'),
-    '22u': (FP_C8, 'GRM21BR61A226ME44L'),
+    '100n': (FP_C, 'GRM155R71C104KA88D'), '1u': (FP_C, 'GRM155Z71A105KE01D'),
+    '1u 25V': (FP_C6, 'C0603C105K3RACTU', 'KEMET'), '10u': (FP_C6, 'GRM188C81C106MA73D'),
+    '22u': (FP_C8, 'GRM21BC81C226ME44L'),
 }
 
 
@@ -92,8 +92,8 @@ class Page:
         self.add(ref, 'Device:R', value, FP_R, R_MPN[value], PANA, **kw)
 
     def cap(self, ref, value, **kw):
-        fp, mpn = C_PART[value]
-        self.add(ref, 'Device:C', value, fp, mpn, MURATA, **kw)
+        fp, mpn, maker = (C_PART[value] + (MURATA,))[:3]
+        self.add(ref, 'Device:C', value, fp, mpn, maker, **kw)
 
     def vert(self, ref, x, ytop, **kw):
         """A two pin part standing up with pin 1 at (x, ytop). Returns its lower end (x, ytop + 3)."""

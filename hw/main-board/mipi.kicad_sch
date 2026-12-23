@@ -10721,10 +10721,10 @@
 		)
 		(uuid "89e0b45c-c555-50d2-bca2-6cfc1fd1cc42")
 	)
-	(text_box "SCREENS\nKeep VPOD on for 0.5 s after POD_x_EN goes low: board D takes the screen down in order."
+	(text_box "SCREENS\nSwitch the two VPOD on one after the other, and raise POD_x_EN 0.5 s after its VPOD. Keep VPOD on for 0.5 s after POD_x_EN goes low. Board D takes the\nscreen down in order in both cases, and also when the cable or the battery plug is pulled."
 		(exclude_from_sim no)
 		(at 208.28 208.28 0)
-		(size 101.6 6.71)
+		(size 157.48 8.77)
 		(margins 1 1 1 1)
 		(stroke
 			(width 0.6)
@@ -10740,7 +10740,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c8297f94-e134-5b57-a846-b4e2990ba608")
+		(uuid "971425f7-5460-50d6-816d-907c45bdf635")
 	)
 	(wire
 		(pts
@@ -13974,7 +13974,7 @@
 			)
 		)
 	)
-	(global_label "POD_L_TE"
+	(global_label "POD_L_RST_N"
 		(shape bidirectional)
 		(at 218.44 177.8 180)
 		(effects
@@ -13983,7 +13983,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9a27cfb1-df2d-527a-b63a-17ca9085b087")
+		(uuid "d270a81e-8708-59e8-b31e-82df052494c8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 218.44 177.8 180)
 			(hide yes)
@@ -13997,7 +13997,7 @@
 			)
 		)
 	)
-	(global_label "POD_L_RST_N"
+	(global_label "VPOD_L"
 		(shape bidirectional)
 		(at 218.44 180.34 180)
 		(effects
@@ -14006,7 +14006,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bc2d969e-3b8f-52e5-834b-ca589f047a1f")
+		(uuid "726c629c-165d-5880-9733-9a7ec1f6d58b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 218.44 180.34 180)
 			(hide yes)
@@ -14664,7 +14664,7 @@
 			)
 		)
 	)
-	(global_label "POD_R_TE"
+	(global_label "POD_R_RST_N"
 		(shape bidirectional)
 		(at 342.9 177.8 180)
 		(effects
@@ -14673,7 +14673,7 @@
 			)
 			(justify right)
 		)
-		(uuid "80f35047-f816-5098-a8c5-bdd243622fa7")
+		(uuid "3497ba0f-7126-55a1-bef3-e59cbfe2687f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 342.9 177.8 180)
 			(hide yes)
@@ -14687,7 +14687,7 @@
 			)
 		)
 	)
-	(global_label "POD_R_RST_N"
+	(global_label "VPOD_R"
 		(shape bidirectional)
 		(at 342.9 180.34 180)
 		(effects
@@ -14696,7 +14696,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a2ffb383-e27c-5a6d-8cd4-426a738af4b4")
+		(uuid "4917d489-49a4-58c6-8597-4c68eb11397f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 342.9 180.34 180)
 			(hide yes)
@@ -15008,7 +15008,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 68.58 54.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15052,7 +15052,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 88.9 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -15165,7 +15165,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 210.82 54.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15209,7 +15209,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 231.14 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -15322,7 +15322,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 68.58 120.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15366,7 +15366,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 88.9 152.4 0)
 			(hide yes)
 			(show_name no)

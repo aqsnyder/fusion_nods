@@ -30,7 +30,7 @@ Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0
 | Order | highest at `+1V1` from 0.0405 s | 714 mV | at most 0.9 | same | ✓ |
 | Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 14:04 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-22 22:43 UTC (the schematic changed since).
 
 ## Order
 
@@ -71,117 +71,117 @@ A transient run from 0 to 60 ms.
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
 | C8 | 470p | GRM1555C1H471JA01D | built in | simulated |
-| C9 | 1u | GRM155R61A105KE15D | built in | simulated |
-| C10 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C11 | 1u | GRM155R61A105KE15D | built in | simulated |
-| C12 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C9 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C10 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C11 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C12 | 1u | GRM155Z71A105KE01D | built in | simulated |
 | C13 | 100n | GRM155R71C104KA88D | built in | simulated |
-| C15 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C16 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C20 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C21 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C22 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C15 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C16 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C20 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C21 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C22 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C23 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C30 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C31 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C32 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C30 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C31 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C32 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C33 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C40 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C41 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C42 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C40 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C41 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C42 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C43 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C50 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C51 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C52 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C50 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C51 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C52 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C53 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C60 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C61 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C62 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C60 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C61 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C62 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C63 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C70 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C71 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C72 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C70 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C71 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C72 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C73 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C80 | 10u 25V | GRM21BR61E106KA73L | built in | simulated |
-| C81 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C82 | 22u | GRM21BR61A226ME44L | built in | simulated |
+| C80 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
+| C81 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C82 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C83 | 4n7 | GRM155R71H472KA01D | built in | simulated |
-| C100 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C101 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C102 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C103 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C104 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C105 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C106 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C107 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C108 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C109 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C110 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C111 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C112 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C113 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C114 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C115 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C116 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C117 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C118 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C119 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C120 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C121 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C122 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C123 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C124 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C125 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C126 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C127 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C128 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C129 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C130 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C131 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C132 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C133 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C134 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C135 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C136 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C137 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C138 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C139 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C140 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C141 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C142 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C143 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C144 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C145 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C146 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C147 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C148 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C149 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C150 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C151 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C152 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C153 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C154 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C155 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C156 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C157 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C158 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C159 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C160 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C161 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C162 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C163 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C164 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C165 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C166 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C167 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C168 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C169 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C170 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
-| C171 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C172 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C173 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C174 | 1u 0201 | GRM033R60J105MEA2D | built in | simulated |
-| C175 | 22u 6V3 | GRM188R60J226MEA0D | built in | simulated |
+| C100 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C101 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C102 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C103 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C104 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C105 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C106 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C107 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C108 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C109 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C110 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C111 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C112 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C113 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C114 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C115 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C116 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C117 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C118 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C119 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C120 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C121 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C122 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C123 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C124 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C125 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C126 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C127 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C128 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C129 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C130 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C131 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C132 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C133 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C134 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C135 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C136 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C137 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C138 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C139 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C140 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C141 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C142 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C143 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C144 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C145 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C146 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C147 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C148 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C149 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C150 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C151 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C152 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C153 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C154 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C155 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C156 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C157 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C158 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C159 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C160 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C161 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C162 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C163 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C164 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C165 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C166 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C167 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C168 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C169 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C170 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C171 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C172 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C173 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C174 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
+| C175 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
 | FB1 | 120R 3A | BLM18KG121TN1D | none | no model |
 | FB2 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
 | FB3 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
@@ -225,14 +225,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `765745d488532410…` |
-| Schematic commit | `50c9d546f5b7`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `54e1e482c43fd1bb…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `933738fd989fdc2a…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 22:43 UTC |
-| Command | `kicad-spice run hw/main-board/main-board.kicad_sch` |
+| Run at | 2026-12-23 09:31 UTC |
+| Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

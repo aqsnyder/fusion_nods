@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T13:54:18Z",
+ "generated": "2026-12-23T09:37:54Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "25aa960e99c1de9457b13944d3d1c47c011392e40c13323d1cb3e97435642b1b",
+  "sha256": "c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "thermal-adapter.physics.toml",
   "sha256": "5ad07e2a00ff4ae4fba33f0141d0376e48f1a08ce3a3efe6c23c723677e7b02c"
  },
- "command": "kicad-physics rails thermal-adapter.kicad_pcb",
+ "command": "kicad-physics all thermal-adapter.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -869,7 +869,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-22T13:25:34Z",
+  "record": "2026-12-22T13:54:18Z",
   "board_changed": true,
   "rails": [
    {
@@ -916,14 +916,14 @@
    },
    {
     "name": "GND: the core's return to the buck",
-    "change": "moved",
-    "was_drop_mV": 1.819,
+    "change": "same",
+    "was_drop_mV": 1.985,
     "was_status": "ok"
    },
    {
     "name": "+1V8: regulator to the buffers",
     "change": "same",
-    "was_drop_mV": 0.138,
+    "was_drop_mV": 0.137,
     "was_status": "ok"
    }
   ],

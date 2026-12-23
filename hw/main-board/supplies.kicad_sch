@@ -13033,7 +13033,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TI180J484C4"
+		(property "Value" "TI180J484I3"
 			(at 53.34 70.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13077,7 +13077,7 @@
 				)
 			)
 		)
-		(property "MPN" "TI180J484C4"
+		(property "MPN" "TI180J484I3"
 			(at 78.74 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -14360,7 +14360,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -14542,7 +14542,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -14724,7 +14724,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -14906,7 +14906,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -15088,7 +15088,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 238.76 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -15270,7 +15270,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 252.73 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -15452,7 +15452,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 266.7 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -15634,7 +15634,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 280.67 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -15816,7 +15816,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 294.64 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -15998,7 +15998,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 308.61 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16180,7 +16180,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 322.58 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16191,7 +16191,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 322.58 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16362,7 +16362,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 336.55 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16373,7 +16373,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 336.55 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16544,7 +16544,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 350.52 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16555,7 +16555,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 350.52 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16726,7 +16726,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 364.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16737,7 +16737,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 364.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16908,7 +16908,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -17090,7 +17090,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -17272,7 +17272,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -17454,7 +17454,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -17636,7 +17636,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -17818,7 +17818,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18000,7 +18000,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18182,7 +18182,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18364,7 +18364,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 238.76 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18546,7 +18546,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 252.73 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18728,7 +18728,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 266.7 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18739,7 +18739,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 266.7 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18910,7 +18910,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 280.67 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -18921,7 +18921,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 280.67 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -19092,7 +19092,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -19274,7 +19274,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -19456,7 +19456,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -19638,7 +19638,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -19820,7 +19820,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20002,7 +20002,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 238.76 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20184,7 +20184,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 252.73 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20366,7 +20366,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 266.7 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20548,7 +20548,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 280.67 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20730,7 +20730,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 294.64 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20741,7 +20741,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 294.64 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20912,7 +20912,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 308.61 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20923,7 +20923,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 308.61 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -21094,7 +21094,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -21276,7 +21276,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -21458,7 +21458,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -21640,7 +21640,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -21822,7 +21822,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 238.76 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22004,7 +22004,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 252.73 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22186,7 +22186,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 266.7 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22368,7 +22368,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 280.67 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22550,7 +22550,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 294.64 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22732,7 +22732,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 308.61 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22914,7 +22914,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 322.58 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22925,7 +22925,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 322.58 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -23096,7 +23096,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 336.55 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -23107,7 +23107,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 336.55 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -23278,7 +23278,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -23460,7 +23460,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -23642,7 +23642,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -23824,7 +23824,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -24006,7 +24006,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 238.76 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -24017,7 +24017,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 238.76 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -24188,7 +24188,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -24370,7 +24370,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -24552,7 +24552,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -24734,7 +24734,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -24916,7 +24916,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 238.76 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -24927,7 +24927,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 238.76 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -25098,7 +25098,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -25280,7 +25280,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -25462,7 +25462,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -25644,7 +25644,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -25826,7 +25826,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 238.76 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26008,7 +26008,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 252.73 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26190,7 +26190,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 266.7 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26372,7 +26372,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 280.67 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26554,7 +26554,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 294.64 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26736,7 +26736,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 308.61 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26918,7 +26918,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 322.58 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26929,7 +26929,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 322.58 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -27100,7 +27100,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 336.55 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -27111,7 +27111,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 336.55 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -27282,7 +27282,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 182.88 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -27464,7 +27464,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 196.85 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -27646,7 +27646,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 210.82 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -27828,7 +27828,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033R60J105MEA2D"
+		(property "MPN" "GRM033C81A105ME05D"
 			(at 224.79 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -28010,7 +28010,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 238.76 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -28021,7 +28021,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 238.76 218.44 0)
 			(hide yes)
 			(show_name no)

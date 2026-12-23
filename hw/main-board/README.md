@@ -11,11 +11,11 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Layers | S1 G2 S3 G4 S5 **P6 P7** S8 G9 S10 G11 S12: six for signals, each beside a ground plane, two for supplies |
 | Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
-| Checks (2026-12-22) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, nearly all of it at vias and pads; one gap is crossed, by a slow interrupt line. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
+| Checks (2026-12-23) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1804 vias are listed as filled and capped. Not committed |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1794 vias are listed as filled and capped. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -26,7 +26,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 | Block | Parts | Notes |
 |---|---|---|
-| FPGA | U1 Efinix TI180J484C4 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes |
+| FPGA | U1 Efinix TI180J484I3 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes. The industrial grade, for a die of -40 to 100 °C. Its memory port stops at 2.5 Gbit/s per pin (the commercial C4 reaches 3.0), its MIPI blocks at the same 2.5 |
 | Memory | U2 ISSI IS43LQ32256B, LPDDR4 x32, 8 Gbit | Both channels share the address bus, as the FPGA's controller wants. The clock passes channel A's balls, then B's |
 | Configuration | U3 W25Q128JW, 1.8 V quad flash | The microcontroller can also load the FPGA and program the flash through the FPGA's JTAG |
 | Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA |
@@ -62,15 +62,18 @@ FPGA has finished configuring, so that nothing drives the core's 1.8 V pins whil
 
 | Ref | To | Part | Pin list |
 |---|---|---|---|
-| J1 | Battery pack (board E), by the six short wires of the plug's socket on the housing (D-58) | Molex 78171-0006 | 1, 2 battery; 3, 4 ground; 5 `SCL`, 6 `SDA`, through U23, R127 and R128 to the pull-ups and the microcontroller |
+| J1 | Battery pack (board E), by the six short wires of the plug's socket on the housing (D-58) | Molex 78171-5006, as on boards E and F | 1, 2 battery; 3, 4 ground; 5 `SCL`, 6 `SDA`, through U23, R127 and R128 to the pull-ups and the microcontroller |
 | J2 | USB-C | GCT USB4105-GF-A | |
 | J3 | Board F | Hirose FH12-20S-0.5SH | Pin n here is pin 21 - n in board F's list |
 | J4, J5 | Screens, left and right | I-PEX 20682-030E-02 | [A to D](../../docs/boards.md#a-to-d-one-cable-per-eye) |
 | J6, J7 | Cameras, left and right | Hirose FH26W-39S-0.3SHW(60) | [B to A](../../docs/boards.md#b-to-a-one-flex-per-camera) |
 | J8 | Thermal core | Hirose FH26W-39S-0.3SHW(60) | [Thermal core to A](../../docs/boards.md#thermal-core-to-a) |
 
-`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D: keep `VPOD` on for 0.5 s after it goes low. Keep
-the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on.
+`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Switch `VPOD_L` and `VPOD_R` on one after the other,
+because each screen board fills its store with *1.5 A for 2 ms*; raise `POD_x_EN` 0.5 s later, and keep `VPOD` on for 0.5 s after it goes
+low. A plug pulled in between is board D's to survive ([its page](../display-board/README.md#a-pulled-plug)).
+
+Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on.
 
 ### Microcontroller pins
 
@@ -90,10 +93,11 @@ the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `
 ## Before it is ordered
 
 - **The converters can't be bought today.** DigiKey had no TPSM82903SISR on 2026-12-22: 842 expected on 6 May 2027, 26 weeks lead time.
-  TI lists [TPSM82902](https://www.ti.com/product/TPSM82902) (2 A) and [TPSM82901](https://www.ti.com/product/TPSM82901) (1 A) as
-  pin-for-pin the same. The board needs 3 A parts only at U7 (core, *2.5 A*); at the others the 2 A part would do
-  if it is in stock. Aaron decides before anything changes.
-- **Check the pod cable's wires**: +5.3 V has two contacts of 0.3 A, which needs AWG 38 or thicker (Q-59).
+  Only U7 (core, *2.5 A*) needs 3 A. The [TPSM82902](https://www.ti.com/product/TPSM82902) for 2 A has the same pads and does at the
+  other six places: [DigiKey](https://www.digikey.ca/en/products/detail/texas-instruments/TPSM82902SISR/17394943) expects 355 on 4 March
+  2027 and 2,645 on 16 February 2028. `fab-rules.toml` allows it there and not at U7.
+- **The pod cable's wires are thin**, AWG 40. +5.3 V has had three contacts since 2026-12-23, *0.18 A each* where I-PEX allows 0.3 A
+  with a thicker wire. Measure how warm the cable gets on the first one (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
@@ -117,13 +121,13 @@ Distributors that normally carry these makers. Stock and price were not checked,
 
 | Refs | Part | Maker | Look at |
 |---|---|---|---|
-| U1 | TI180J484C4 | Efinix | DigiKey |
+| U1 | TI180J484I3 | Efinix | DigiKey |
 | U2 | IS43LQ32256B-053BLI | ISSI | DigiKey, Mouser |
 | U3 | W25Q128JWPIQ | Winbond | DigiKey, Mouser, LCSC |
 | U4, U5, U21 | STM32G474CEU6, LSM6DSV16XTR, USBLC6-2SC6 | STMicroelectronics | st.com, DigiKey, Mouser |
 | U6-U12 | TPSM82903SISR | Texas Instruments | ti.com, DigiKey, Mouser |
 | U13-U20, U22, U23 | TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, SN74LV1T08DCKR, TS3USB30ERSWR, LMK1C1102PWR, TPD2E2U06DRLR | Texas Instruments | ti.com, DigiKey, Mouser |
-| J1 | 78171-0006 | Molex | DigiKey, Mouser |
+| J1 | 78171-5006 | Molex | DigiKey, Mouser |
 | J2 | USB4105-GF-A | GCT | DigiKey, Mouser |
 | J3, J6-J8 | FH12-20S-0.5SH(55), FH26W-39S-0.3SHW(60) | Hirose | DigiKey, Mouser |
 | J4, J5 | 20682-030E-02 | I-PEX | DigiKey, Mouser |

@@ -280,12 +280,13 @@ def mipi_sheet(page):
     g.column(['R123', 'R124', 'R125', 'R126'], 143, 21, 4)
     g.callout('LANE ORDER\nThe Ti180 takes any lane on any pair of a port and either polarity, so the order at the FPGA follows the '
               'layout. Set it in the Interface Designer from gen/assign.json.', 8, 82, 70, 'layout')
-    g.callout('SCREENS\nKeep VPOD on for 0.5 s after POD_x_EN goes low: board D takes the screen down in order.', 82, 82, 40, 'info')
+    g.callout('SCREENS\nSwitch the two VPOD on one after the other, and raise POD_x_EN 0.5 s after its VPOD. Keep VPOD on for 0.5 s after '
+              'POD_x_EN goes low. Board D takes the screen down in order in both cases, and also when the cable or the battery plug is pulled.', 82, 82, 62, 'info')
     return g
 
 
 def memory_sheet(page):
-    g = Page('LPDDR4', 'memory.kicad_sch', page, ('8 Gbit, 32 bits, two channels on one', 'address bus, up to 3.2 Gbit/s per pin.'))
+    g = Page('LPDDR4', 'memory.kicad_sch', page, ('8 Gbit, 32 bits, two channels on one', 'address bus. This FPGA grade: 2.5 Gbit/s per pin.'))
     g.block(8, TOP, 60, 66, 'FPGA MEMORY PORT', 'Bits are swapped inside a byte to suit the layout')
     g.chip('U1', 34, 40, unit=4)
     g.block(62, TOP, 110, 42, 'CHANNEL A')

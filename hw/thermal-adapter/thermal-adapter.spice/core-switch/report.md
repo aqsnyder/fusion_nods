@@ -22,7 +22,7 @@ Placeholder models: D1 (150060GS75000): a green LED, about 3.0 V at 5 mA; FB1 (B
 | On, a load step, off | final value at `+3V3_BOSON` | 4.61 µV | at most 0.3 | same | ✓ |
 | On, a load step, off | final value at `+1V8` | 1.37 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 13:26 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-22 13:56 UTC (the schematic changed since).
 
 ## On, a load step, off
 
@@ -56,14 +56,14 @@ A transient run from 0 to 20 ms.
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C9 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C9 | 1u | GRM155Z71A105KE01D | built in | simulated |
 | C10 | 220p | GRM1555C1H221JA01D | built in | simulated |
-| C11 | 22u | GRM21BR61A226ME44L | built in | simulated |
-| C12 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C13 | 1u | GRM155R61A105KE15D | built in | simulated |
-| C14 | 1u | GRM155R61A105KE15D | built in | simulated |
-| C15 | 10u | GRM188R61A106KE69D | built in | simulated |
-| C16 | 1u | GRM155R61A105KE15D | built in | simulated |
+| C11 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C12 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C13 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C14 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C15 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C16 | 1u | GRM155Z71A105KE01D | built in | simulated |
 | C17 | 100n | GRM155R71C104KA88D | built in | simulated |
 | C18 | 100n | GRM155R71C104KA88D | built in | simulated |
 | C19 | 100n | GRM155R71C104KA88D | built in | simulated |
@@ -91,14 +91,14 @@ A transient run from 0 to 20 ms.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `16fca1c372a010a3…` |
-| Schematic commit | `f8e07bdc6eec`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `6841636ad68cec74…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `e33266b804cc9aa4…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 13:56 UTC |
+| Run at | 2026-12-23 09:39 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).
