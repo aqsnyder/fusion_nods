@@ -763,8 +763,8 @@ static int chance() {
   return w.finish();
 }
 
-// All that the FPGA has to do for the microcontroller, in a few seconds, by day and at night. It runs with the model of the FPGA and with its
-// real code, and sim/run.py looks whether the same things happen at the same times
+// All that the FPGA has to do for the microcontroller, in two seconds: start, day, night, longer exposures, stop. It runs with the model of the
+// FPGA and with its real code, and sim/run.py looks whether the same things happen at the same times
 static int same() {
 #ifdef RTL
   struct Real : Setup { RtlChip fpga{*this}; } w;
@@ -772,23 +772,23 @@ static int same() {
   struct Real : Setup { FpgaModel fpga{*this}; } w;
 #endif
   w.notes = fopen(given["notes"].c_str(), "w");
-  setvbuf(w.notes, nullptr, _IOLBF, 0);
   w.light[0] = w.light[1] = 1e4;
   w.head.wobble = 0.25;
   w.start();
   w.run(0.05);
   w.press(3, 0.9);
   w.run(0.35);
-  w.press(2, 0.85);                                     // infrared light on, while the screens still rise
-  double s = w.until([&] { return w.drawing(0) && w.drawing(1); }, 2);
-  expect(s >= 0, "both screens show something");
-  w.run(0.1);
   w.press(1, 0.1);
+  double s = w.until([&] { return !light_is_night(); }, 1);
+  expect(s >= 0, "it has found out that it is day");
+  w.run(0.03);
   w.light[0] = w.light[1] = 1;                          // it gets dark, and the head holds still
-  w.press(4, 0.1);
-  w.run(0.9);
-  expect(light_is_night(), "it has found out that it is night");
+  s = w.until([&] { return light_is_night(); }, 1);
+  expect(s >= 0, "and that it is night");
+  w.run(0.2);
+  w.fpga.dump(given["dump"].c_str());
   w.press(3, 0.85);
+  expect(w.drawing(0) && w.drawing(1), "both screens show something");
   s = w.until([&] { return !w.pin[PWR_EN]; }, 2);
   expect(s >= 0, "off after %.2f s", s);
   fclose(w.notes);

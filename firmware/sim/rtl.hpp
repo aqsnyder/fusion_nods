@@ -99,7 +99,7 @@ struct RtlChip : Chip {
     double t = w.t;
     for (int e = 0; e < 2; e++) {
       if ((up | down) >> (ON + e) & 1) w.camera[e].power(is >> (ON + e) & 1);
-      if (down >> (XVS + e) & 1 && is >> (ON + e) & 1) w.camera[e].sync();
+      if (down >> (XVS + e) & 1 && SIDE(e, ctrl) >> (4 + e) & 1) w.camera[e].sync();              // it also falls when it is switched off
       if (down >> (RUN + e) & 1 || up >> (RUN + e) & 1) w.screen[e].release(is >> (RUN + e) & 1);
       if ((up | down) >> (POD + e) & 1) w.screen[e].enable(is >> (POD + e) & 1);
       if (up >> (BEGINS + e) & 1) w.note("%s screen begins\t0", w.screen[e].name.c_str());
@@ -202,8 +202,9 @@ struct RtlChip : Chip {
   bool dark(int e) override { return !runs || !(SIDE(e, ctrl) & 1) || !SIDE(e, lit); }
   void serial(uint8_t b) override { if (runs && v->core_on) w.core.put(b); }
 
-  void dump(const char *file) {                         // tables 1 to 8 as the model has them, without the shifts
+  void dump(const char *file) {                         // registers and tables 1 to 8 as the model has them, but without registers and shifts
     std::vector<uint32_t> t(8 * 65536, 0xdeadbeef);
+    std::ofstream f(file, std::ios::binary);
     static const int block[] = {1, 2, 3, 4, 7, 8}, bits[] = {13, 8, 10, 10, 10, 11}, words[] = {13, 8, 10, 10, 10, 11};
     for (int i = 0; i < 6; i++)
       for (int e = 0; e < 2; e++)
@@ -212,6 +213,7 @@ struct RtlChip : Chip {
           t[(block[i] - 1) * 65536 + (e << bits[i] | a)] = SIDE(e, kept)[block[i] << 13 | (block[i] == 1 ? 0 : e << bits[i]) | a];
         }
     for (int a = 0; a < 2048; a++) t[4 * 65536 + a] = inside().top__DOT__path__DOT__layer__DOT__kept[a];
-    std::ofstream(file, std::ios::binary).write((const char *)t.data(), (std::streamsize)t.size() * 4);
+    f.write((const char *)t.data(), 0x30 * 4);
+    f.write((const char *)t.data(), (std::streamsize)t.size() * 4);
   }
 };

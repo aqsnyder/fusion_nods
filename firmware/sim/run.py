@@ -10,6 +10,7 @@ is one way of it. Three things are held against the calculations in gateware/mod
 well: what stands in the FPGA's tables, the signs, and how far the picture moves from one to the next while the head moves.
 """
 import argparse
+import collections
 import concurrent.futures as cf
 import csv
 import hashlib
@@ -44,7 +45,7 @@ CPP = [HERE / "main.cpp", HERE / "world.cpp"]
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
-TESTS = ["start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+TESTS = ["same", "start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -177,8 +178,29 @@ def in_the_fpga(dump, said):
     return {"table_words": sum(int(x) >= 0x10000 for x, _ in want), "table_words_wrong": differ, "registers_wrong": wrong, "sign_words_wrong": drawn}
 
 
+def alike(notes, dumps):
+    """What happened with the FPGA's model and with its real code: the same things, at the same times, and with the same tables in the end?"""
+    seen = []
+    for f in notes:
+        what = collections.defaultdict(list)
+        for t, k, v in (line.split("\t") for line in open(f)):
+            what[k].append((float(t), v))
+        seen.append(what)
+    out = {"events": sum(map(len, seen[1].values())), "events_differ": 0, "messages_ms_apart": 0.0, "others_ms_apart": 0.0}
+    for k in seen[0].keys() | seen[1].keys():
+        a, b = seen[0][k], seen[1][k]
+        out["events_differ"] += abs(len(a) - len(b)) + sum(x[1] != y[1] for x, y in zip(a, b))
+        w = "messages_ms_apart" if k.endswith("told") else "others_ms_apart"
+        out[w] = max([out[w], *(abs(x[0] - y[0]) for x, y in zip(a, b))])
+    model, real = (np.fromfile(f, "<u4")[0x30:].reshape(8, 65536) for f in dumps)
+    there = (model != 0xdeadbeef) & (np.arange(1, 9) != tables.TABLE["SHIFT"] >> 16)[:, None]
+    return out | {"table_words": int(there.sum()), "table_words_wrong": int((model != real)[there].sum())}
+
+
 def one(test):
     name, _, way = test.partition(":")
+    if name == "same":
+        return both_ways()
     args = {}
     if name == "start":
         args = {"dump": WORK / "dump.bin"}
@@ -215,6 +237,21 @@ def one(test):
     return said, text, good
 
 
+def both_ways():
+    began, notes, dumps = time.time(), [WORK / f"notes_{i}.txt" for i in (0, 1)], [WORK / f"dump_{i}.bin" for i in (0, 1)]
+    runs = [subprocess.Popen([s, "same", WORK / "calibration.bin", f"notes={n}", f"dump={d}"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for s, n, d in zip((WORK / "sim", WORK / "rtl/sim"), notes, dumps)]
+    said = [r.communicate()[0] for r in runs]
+    good = not any(r.returncode for r in runs)
+    f = alike(notes, dumps) if good else {}
+    text = f"  -- with the FPGA's model --\n{said[0]}  -- with its real code ({time.time() - began:.0f} s) --\n{said[1]}"
+    if f:
+        good = not f["events_differ"] and f["messages_ms_apart"] < 3 and f["others_ms_apart"] < 1 and not f["table_words_wrong"]
+        text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
+                f"the others {f['others_ms_apart']:.2f}; {f['table_words_wrong']} of {f['table_words']:,} words in the tables differ\n"
+    return f, text, good
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("tests", nargs="*", help=", ".join(TESTS))
@@ -224,8 +261,10 @@ def main():
         old = json.loads(RESULT.read_text())
         sys.exit(0 if old["firmware"] == stamp() else "firmware/docs/simulation.json is older than the firmware: run firmware/sim/run.py")
     build()
-    made, _ = calibration.image(ROOT / "tools/goggle.toml", HERE / "stand_in")
-    (WORK / "calibration.bin").write_bytes(made)
+    if not a.tests or "same" in a.tests:
+        build_rtl()
+    image, _ = calibration.image(ROOT / "tools/goggle.toml", HERE / "stand_in")
+    (WORK / "calibration.bin").write_bytes(image)
     todo = [t for t in TESTS if not a.tests or t in a.tests or t.split(":")[0] in a.tests]
     result, bad = {}, []
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:

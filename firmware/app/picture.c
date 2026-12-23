@@ -68,10 +68,10 @@ static void plan(void) {
     still.holds = still.since < wish || still.since == 3;                       /* after two without a sync the FPGA leaves out the third by itself */
     fpga_set(FPGA_HOLD, still.holds ? 16 | (coming & 15) : 0);
     still.over = still.since;
-    if (!still.holds) still.longs = still.over > 1 ? still.longs + 1 : 0;
+    if (still.holds) return;
+    still.longs = still.over > 1 ? still.longs + 1 : 0;
     int most = still.over == 4 ? 8 : 16;
-    if (still.longs) fpga_set(FPGA_NR_MOST, still.longs + 1 < most ? still.longs + 1 : most);
-    else if (wish == 1) fpga_set(FPGA_NR_MOST, 16);
+    fpga_set(FPGA_NR_MOST, still.longs && still.longs < most ? still.longs + 1 : most);
 }
 
 static void begins(void) {
