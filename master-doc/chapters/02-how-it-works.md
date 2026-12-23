@@ -1,7 +1,7 @@
 +++
 title = "How it works"
 lead = "Light goes in ahead of the eyes, through one chip, and out to them. There is no computer in the path of the picture, and that is why it has almost no delay."
-reads = ["docs/processing.md", "docs/display-optics.md", "docs/low-light.md", "docs/thermal.md", "docs/boards.md", "docs/requirements.md#System", "docs/requirements.md#Registration", "docs/index.md"]
+reads = ["docs/processing.md", "docs/picture-path.md", "docs/display-optics.md", "docs/low-light.md", "docs/thermal.md", "docs/boards.md", "docs/requirements.md#System", "docs/requirements.md#Registration", "docs/index.md"]
 own_numbers = ["2 °"]
 +++
 {{ draw("system_map", "Every unit of the goggle and what joins them. Blue is the way of the low-light picture, orange the way of the heat picture, olive is power.") }}
@@ -12,11 +12,11 @@ own_numbers = ["2 °"]
 
 **1. Seeing.** Each low-light camera reads its whole sensor 60 times a second, row by row. At night it adds four neighbouring pixels into one, which makes the picture calmer. The thermal core sends its picture at the same rhythm, because the chip gives all three the same starting signal.
 
-**2. Correcting and scaling.** As each row arrives, the chip takes out the sensor's flaws and looks up where every pixel has to go on the screen. The lens in front of the eye stretches the picture a little, and this step undoes it. Only about 35 rows are ever held back, never a whole picture.
+**2. Correcting and scaling.** As each row arrives, the chip takes out the sensor's flaws and looks up where every pixel has to go on the screen. The lens in front of the eye stretches the picture a little, and this step undoes it. Of the 2,160 rows no more than 90 are ever held back, never a whole picture.
 
-**3. Blending.** The heat picture is enlarged 2.9 times, bent to match the camera's view and mixed in. The wearer picks the mix: a blend, warm things highlighted, outlines only, heat only or low light only. Battery state and a sighting mark are added here too.
+**3. Blending.** The heat picture is enlarged 2.9 times, bent to match the camera's view and mixed in. The wearer picks the mix: a blend, warm things highlighted, outlines only, heat only or low light only. Battery state and mode are to be shown here too.
 
-**4. Showing.** The rows go straight to the two screens, which run in step with the cameras.
+**4. Showing.** The rows go straight to the two screens, which run in step with the cameras. [Chapter 7](#c-07) shows what comes out.
 
 If the thermal core is off, still starting or taking its reference picture, the low-light picture carries on without it.
 

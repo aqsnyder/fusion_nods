@@ -1,7 +1,7 @@
 +++
 title = "The electronics"
 lead = "Nine circuit board designs, all drawn for this goggle in KiCad and fitted to the CAD model. Each has been through the same set of studies on its real copper."
-reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "gateware/README.md", "firmware/README.md"]
+reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "firmware/README.md"]
 own_numbers = []
 +++
 <div class="split w84">
@@ -47,7 +47,7 @@ Every logic signal between the main board and the cameras, the core and the scre
 The goggle's computer. It takes in two cameras and the thermal core, drives both screens, and makes every supply of the head unit from the battery.
 
 - **FPGA**, an Efinix Ti180: every pixel goes through it.
-- **Memory**, 8 Gbit of LPDDR4, for thermal frames and noise reduction.
+- **Memory**, 8 Gbit of LPDDR4, for noise reduction. No picture has to wait in it.
 - **Microcontroller**, an STM32G474: buttons, settings, battery, updates over USB-C.
 - **Seven converters** of one type with the inductor inside.
 
@@ -114,7 +114,7 @@ The converters are out of stock until spring 2027 ([chapter 14](#c-14)). A fab h
 
 ## The lines to the memory
 
-The FPGA keeps the last pictures in a memory chip next to it. 32 lines carry the data, 2.5 billion bits a second each. The board has room only for lines narrower than the FPGA's maker asks for. So all of them were worked out together on the real copper, with every neighbour switching at the same moment.
+To take out noise, the FPGA keeps the last pictures in a memory chip next to it. 32 lines carry the data, 2.5 billion bits a second each. The board has room only for lines narrower than the FPGA's maker asks for. So all of them were worked out together on the real copper, with every neighbour switching at the same moment.
 
 {{ fig("hw/main-board/main-board.membus/eyes.png", "The voltage at the receiving chip on the line with the least to spare, one bit after another laid over each other. Blue: random bits on all lines. Orange: the worst that any bits can do. Grey: what the memory needs, or takes for itself. The picture is good while orange stays clear of grey.", height=3.3) }}
 
@@ -317,6 +317,66 @@ No part's footprint was taken on trust. Our own drawings of the unusual parts we
 
 <div class="new"></div>
 
+## Inside the FPGA
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/gateware/view-heat.png", "What the simulated chip sends to the left eye, seen through the eyepiece: heat in amber over low light. The scene is our own drawing: a boar at the fence, a deer at the edge of the wood, and in the middle, as a white point, the dot of a rifle's sight.", 6.2) }}
+
+</div>
+<div>
+
+The way of the picture is written, for both eyes. It was simulated at full size and in real time with made-up cameras that keep the timing of the real ones, and every pixel for the screens was compared with an exact calculation. No FPGA has run it yet.
+
+**It fits.** Both eyes take 55 % of the chip's logic, 69 % of its memory blocks and 50 % of its multipliers, by our own count.
+
+**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.10 to 0.56 ms.
+
+**It is right.** Half a brightness step of 255 off, no pixel missing, and everything within 0.4 mrad of its place, in every colour up to the edge.
+
+**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was.
+
+Whether it is fast enough on the real chip, only its maker's design tool can say. That is the next step (Q-15).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+{{ fig("docs/assets/img/gateware/screens.png", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=2.3) }}
+
+<div class="four">
+
+{{ fig("docs/assets/img/gateware/view-highlight.png", "Only what is hot is coloured", 2.4) }}
+{{ fig("docs/assets/img/gateware/view-outline.png", "An outline round it, for aiming", 2.4) }}
+{{ fig("docs/assets/img/gateware/view-low-light.png", "Low light alone", 2.4) }}
+{{ fig("docs/assets/img/gateware/view-heat-only.png", "Heat alone", 2.4) }}
+
+</div>
+
+<div class="split">
+<div>
+
+### What it changed
+
+- **The main board's clock** is 27 MHz instead of 25. From 25 the FPGA can't make the cameras' 148.5 MHz in one step.
+- **The memory chip is out of the picture's way.** The FPGA holds up to 90 camera rows and 64 thermal rows itself.
+- **The screens have to be drawn slowly,** without long pauses between two pictures. That is the first thing to try on a real one (Q-86).
+- **The cameras have to sit straight,** to 0.9°. A camera that is turned needs more rows than the chip has room for.
+
+</div>
+<div>
+
+### Its blocks
+
+{{ gateware_blocks() }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
 ## What still has to be written
 
 <div class="split w57">
@@ -324,9 +384,11 @@ No part's footprint was taken on trust. Our own drawings of the unusual parts we
 
 ### Inside the FPGA
 
-Not started. It is a chain of small blocks, one after the other, and each is proven in a simulation before it meets hardware.
-
-{{ gateware_blocks() }}
+- **Noise reduction** over several pictures, the only user of the memory chip (LL-4).
+- **A map of bad pixels** for each camera.
+- **Symbols** for battery and mode (SYS-6).
+- **The control lines** through which the microcontroller reaches cameras, screens and lights.
+- **The links** to cameras and screens. They are ready-made blocks of the FPGA's maker, put in with its design tool.
 
 </div>
 <div>

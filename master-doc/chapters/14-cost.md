@@ -60,6 +60,6 @@ If one of these ends, the goggle has to change. None has ended, as far as could 
 
 ## Parts that were swapped
 
-The first look found four discontinued parts, two that were ending and some made only for mild weather. The boards now carry the parts in the third column, and every study was run again. Most of the new capacitors also stand more heat.
+The first look found four discontinued parts, two that were ending and some made only for mild weather. The clock was changed for the cameras' timing. The boards now carry the parts in the third column, and every study was run again. Most of the new capacitors also stand more heat.
 
 {{ page_table("docs/part-forecast.md", "Swapped on 2026-12-23", cls="tight") }}
