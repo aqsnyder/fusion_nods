@@ -25,7 +25,7 @@ static unsigned told;                           /* those that the light meter go
 
 /* The cameras that are being set up. One job at a time, for all that are ready when it begins */
 static struct {
-    enum { REST, SENDS, EMPTIES } is;
+    enum { REST, SENDS, EMPTIES, WAKING } is;
     unsigned who;
     struct camera_setup setup;
 } job;
@@ -114,18 +114,22 @@ static void set_up(bool fresh) {
         camera_begin(&job.setup, job.who, night);
         job.is = SENDS;
     }
-    if (job.is == SENDS && camera_go_on(&job.setup) && fpga_room() > 60) {
+    if (job.is == SENDS && camera_go_on(&job.setup)) {
+        looked = port_now();
+        job.is = EMPTIES;
+    } else if (job.is >= EMPTIES && fresh && (seen.waiting & 1023) == 0) {      /* all has gone out: whoever refused some of it is left out */
+        bool woken = job.is == WAKING;
+        for (int e = 0; e < 2; e++) {
+            if (!(job.who >> e & 1)) continue;
+            if (cam[e].is == TOLD && refused(e) != cam[e].refused) broken(e);
+            if (cam[e].is != TOLD) job.who &= ~(1u << e);
+            else if (woken) now(e, WAKES);
+        }
+        job.is = woken || !job.who ? REST : WAKING;
+        if (job.is == REST) return;
         light_first(job.who);
         camera_wake(job.who);
         looked = port_now();
-        job.is = EMPTIES;
-    } else if (job.is == EMPTIES && fresh && (seen.waiting & 1023) == 0) {
-        for (int e = 0; e < 2; e++) {
-            if (!(job.who >> e & 1) || cam[e].is != TOLD) continue;
-            if (refused(e) != cam[e].refused) broken(e);
-            else now(e, WAKES);
-        }
-        job.is = REST;
     }
 }
 

@@ -111,9 +111,9 @@ struct I2cDevice {
   std::function<bool()> powered = [] { return true; };
   std::function<void(const std::vector<uint8_t> &)> told = [](auto &) {};       // a whole message
   std::vector<uint8_t> message;
-  bool mine = false;
-  bool start(uint8_t byte) { message.clear(); return mine = powered() && byte >> 1 == address; }
-  bool byte(uint8_t b) { if (mine && powered()) message.push_back(b); else mine = false; return mine; }
+  bool mine = false, missed = false;                    // missed: it was deaf when somebody spoke to it, so nobody can blame the others
+  bool start(uint8_t byte) { message.clear(); mine = powered() && byte >> 1 == address; missed |= !mine; return mine; }
+  bool byte(uint8_t b) { if (mine && powered()) message.push_back(b); else { mine = false; missed = true; } return mine; }
   void stop() { if (mine && !message.empty()) told(message); mine = false; }
 };
 
@@ -133,6 +133,7 @@ struct Camera {
     reg = {{0x3000, 1}};
     woken = NEVER;
     others = syncs = 0;
+    bus.missed = false;
     stage[0] = stage[1] = shown = {};
   }
   void told(const std::vector<uint8_t> &m);
@@ -212,6 +213,7 @@ struct World {
   bool on_usb = false;
 
   bool pin[PORT_OUTS] = {};
+  bool fpga_may() const { return good() && pin[CRESET_N]; }
   double pin_at[PORT_OUTS] = {};
   bool supply_broken = false;
   bool good() const { return pin[PWR_EN] && !supply_broken && t - pin_at[PWR_EN] > 12 * MS; }

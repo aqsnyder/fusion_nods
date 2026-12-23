@@ -48,9 +48,12 @@ static void go(enum goggle_phase p) {
     since = port_now();
 }
 
+/* Without the FPGA nothing can be stopped in order. It is held in reset, so that it doesn't begin anew in the middle of all this: then the
+ * boards themselves pull all of its lines down */
 static void fail(const char *what) {
     failures += failures < 6;
     port_say(what);
+    port_set(CRESET_N, false);
     go(GOGGLE_STOPS);
 }
 
@@ -86,6 +89,7 @@ static void off(void) {
     if (on && !dozes) {
         if (port_now() - since < (uint32_t)BACK_AFTER << failures && failures) return;
         port_say("on");
+        port_set(CRESET_N, true);
         port_set(PWR_EN, true);
         imu_start(IMU_RUNS);
         motion_start(keep.zero);

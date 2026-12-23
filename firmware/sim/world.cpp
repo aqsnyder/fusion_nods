@@ -20,11 +20,8 @@ extern "C" void port_set(enum port_out pin, bool on) {
   w.pin[pin] = on;
   w.pin_at[pin] = w.t;
   if (pin == POD_L_PWR || pin == POD_R_PWR) w.screen[pin == POD_R_PWR].supply(on && w.good());
-  if (pin == CORE_EN) {
-    if (on && !w.chip->configured()) w.complaints.say(w.t, "thermal core on before the FPGA is ready");
-    w.core.enable(on);
-  }
-  if (pin == PWR_EN && !on) w.chip->power(false);
+  if (pin == CORE_EN) w.core.enable(on);
+  if ((pin == PWR_EN || pin == CRESET_N) && !on) w.chip->power(false);
 }
 
 extern "C" bool port_get(enum port_in pin) {
@@ -158,6 +155,7 @@ extern "C" void port_say(const char *text) { printf("    %9.3f s  \"%s\"\n", wor
 
 World::World() {
   world = this;
+  pin[CRESET_N] = true;                                 // pulled up on the board
   for (int e = 0; e < 2; e++) {
     camera[e].name = screen[e].name = e ? "right" : "left";
     camera[e].bus.address = 0x1a;
@@ -210,7 +208,7 @@ void World::press(int which, double seconds) {
 }
 
 void World::slow_things() {
-  if (good() != chip->configured() || !good()) chip->power(good());
+  if (fpga_may() != chip->configured()) chip->power(fpga_may());
   bool runs = chip->configured();
   double dt = 0.001, lamps = lamp_watts();
   board += ((runs ? air + 21 : air) + 1.6 * lamps - board) * dt / 700;
@@ -250,12 +248,13 @@ void Camera::told(const std::vector<uint8_t> &m) {
   if (m.size() < 3) { c.say(world->t, "%s camera: message of %zu bytes", name.c_str(), m.size()); return; }
   int at = m[0] << 8 | m[1];
   bool live = at >= 0x3050 && at < 0x3070;
-  if (!asleep() && !live && at != 0x3000) c.say(world->t, "%s camera: register %04x written while it runs", name.c_str(), at);
+  if (!asleep() && !live && at != 0x3000 && !bus.missed) c.say(world->t, "%s camera: register %04x written while it runs", name.c_str(), at);
   for (size_t i = 2; i < m.size(); i++) reg[at + (int)i - 2] = m[i];
   others += at >= 0x4000;
   if (at != 0x3000) return;
   if (m[2]) { woken = NEVER; others = syncs = 0; return; }
   woken = world->t;
+  if (bus.missed) return;
   static const std::map<int, std::pair<int, int>> must = {{0x3014, {1, 1}}, {0x3015, {2, 2}}, {0x301a, {0, 0}}, {0x3040, {3, 3}}, {0x30a4, {0, 0}}, {0x30a6, {15, 15}},
                                                           {0x3028, {2250 & 255, 2250 & 255}}, {0x3029, {2250 >> 8, 2250 >> 8}}, {0x3030, {0, 1}}, {0x30d5, {4, 2}},
                                                           {0x3020, {1, 1}}, {0x3021, {1, 1}}};

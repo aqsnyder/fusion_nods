@@ -191,7 +191,7 @@ void menu_poll(void) {
     view_dark(hidden);
     screens_bright(within(keep.bright, 0, most));
     core_may_freeze(!aims);
-    float share = lit && !hidden ? powers[keep.power].share : 0;
+    float share = lit && !hidden && screens_run() ? powers[keep.power].share : 0;               /* others see it, so not when the wearer sees nothing */
     lamps_set(lights[keep.lamp].on[0] ? share : 0, lights[keep.lamp].on[1] ? share : 0);
 
     struct line l;

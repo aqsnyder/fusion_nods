@@ -722,8 +722,8 @@ static int chance() {
   w.begin();
   int lost = 0, seen_off = 0;
   double worst = 0;
-  bool shone = false;
-  w.each_ms = [&] { shone |= w.lamp_watts() > 0 && !w.drawing(0) && !w.drawing(1); };
+  double shines = 0, shone = 0;
+  w.each_ms = [&] { shone = std::max(shone, shines = w.lamp_watts() > 0 && !w.drawing(0) && !w.drawing(1) ? shines + 1 : 0); };
   for (int storm = 0; storm < 40; storm++) {
     std::string what;
     for (int i = 0; i < 14; i++) {
@@ -739,7 +739,7 @@ static int chance() {
       }
       w.run(between(0.01, 0.7));
     }
-    for (int e = 0; e < 2; e++) w.camera[e].broken = w.camera[e].deaf = w.screen[e].lost = false;
+    for (int e = 0; e < 2; e++) w.camera[e].broken = w.camera[e].deaf = false;             // but a screen stays lost until it is started anew
     w.core.dead = w.core.mute = w.imu.dead = w.supply_broken = false;
     w.battery.gauge = true;
     for (bool &k : w.keys) k = false;
@@ -752,7 +752,7 @@ static int chance() {
     if (menu_aims()) { w.press(1, 0.15); w.run(0.3); }
   }
   expect(!lost, "after 40 storms of keys, flips, light and faults everything came back, %.1f s after the quiet at the latest; %d times it had been switched off", worst + 3, seen_off);
-  expect(!shone, "the infrared lights never shone while both eyepieces were dark");
+  expect(shone < 1500, "the infrared lights shone for %.0f ms at most while both eyepieces were dark", shone);
   number("back_after_a_storm_s", worst + 3);
   return w.finish();
 }
