@@ -133,7 +133,7 @@ behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.
 
 ## Choices
 
-Aaron confirmed D-50 to D-53 on 2026-12-23. D-71 is proposed and waits for his answer.
+Aaron confirmed all of them on 2026-12-23.
 
 | ID | Choice | Why |
 |---|---|---|
