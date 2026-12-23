@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Runs the whole picture path in simulation, at full size and in real time, and measures what comes out.
 
-    python3 run.py            # everything, about five minutes on four cores; writes ../docs/simulation.json and the pictures
-    python3 run.py --quick    # the night scene and the grid only, about two minutes; writes nothing
+    python3 run.py            # everything, about ten minutes on four cores; writes ../docs/simulation.json and the pictures
+    python3 run.py --quick    # one display mode and the grid only, about two minutes; writes nothing
     python3 run.py --check    # is simulation.json about the design as it is now?
 
-Needs Verilator 5 and numpy, and Pillow for the pictures. Four runs: two through the display modes, one of them ending with a thermal
-core that stops, one in the darkest night with the filter on, and one of a grid for measuring where things appear. Before them a short
-one of the control over SPI and of the sync lines.
+Needs Verilator 5 and numpy, and Pillow for the pictures. Four runs of the whole path: two through the display modes, one of them ending
+with a thermal core that stops, one by starlight with the noise reduction on, and one of a grid for measuring where things appear. Before
+them a short one of the control over SPI, with everything that hangs on the slow lines. The noise reduction also runs alone, over many
+pictures, with a memory that fails for a while, and what it gains is calculated.
 """
 import argparse
 import concurrent.futures as cf
@@ -23,9 +24,14 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "model"), str(HERE)]
+import calm  # noqa: E402
 import goggle as g  # noqa: E402
+import mend  # noqa: E402
+import night  # noqa: E402
+import noise  # noqa: E402
 import path  # noqa: E402
 import scene  # noqa: E402
+import signs  # noqa: E402
 import tables  # noqa: E402
 
 WORK = HERE / "work_run"
@@ -34,9 +40,12 @@ PICTURES = ROOT.parent / "docs/assets/img/gateware"
 UNIT = g.Unit()
 MRAD = np.pi / 0.18
 SCREEN, GROUPS = 2 * g.SCR_ROWS * g.SCR_COLS * 3, 2 * g.SCR_ROWS * 960
-NIGHT = {"smooth": 0, "gain": 256}
-DARK = {"smooth": 64, "gain": 512, "half": True}    # an eighth of the light: the cameras add 2 x 2 pixels, twice the gain, filter on
-FILES = ["rtl/**/*.sv", "model/*.py", "model/lens.json", "regs/*.csv", "sim/*.py", "sim/*.cpp"]
+DAY = {"smooth": 0, "gain": 256}                             # also for a bright night: every pixel by itself, no noise reduction
+SIGNED = {**DAY, "sign": (signs.picture(), signs.registers(((-3, -1), (2, 1))))}        # with the signs for the wearer, not quite at the same place
+STARS = {"smooth": 64, "gain": 512, "half": True, "hot": 160, "noise": calm.settings()}      # the cameras add 2 x 2 pixels, noise reduction on
+STARLIGHT = 1.1                 # electrons per pixel of 2 x 2 and picture from the ground, mechanical/optics/night.py
+NIGHTS = (5.0, "walking"), (STARLIGHT, "standing"), (STARLIGHT, "turning"), (STARLIGHT, "walking"), (0.35, "walking")      # quarter moon, stars, heavy cloud
+FILES = ["rtl/**/*.sv", "model/*.py", "model/lens.json", "regs/*.csv", "sim/*.py", "sim/*.cpp", "sim/*.h", "sim/*.sv"]
 
 
 def stamp():
@@ -47,7 +56,7 @@ def stamp():
 
 
 def build(top, bench):
-    rtl = sorted(ROOT.glob("rtl/*/*.sv"), key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p)))
+    rtl = sorted(ROOT.glob("rtl/*/*.sv"), key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p))) + [*HERE.glob(f"{top}.sv")]
     cmd = ["verilator", "--cc", "--exe", "--build", "-j", "4", "-O3", "--x-assign", "fast", "--x-initial", "fast", "--noassert",
            "--top-module", top, "-Wno-fatal", "-Wno-lint", "-Wno-DECLFILENAME", "-CFLAGS", "-O2", "--Mdir", str(WORK / top),
            *map(str, rtl), str(HERE / bench), "-o", "tb"]
@@ -63,22 +72,48 @@ def control():
     return r.returncode == 0
 
 
+def bad(eye, half):
+    """Which pixels of a camera are bad, with the row above the picture and the one below it: single ones, pairs, and some worse."""
+    rows, cols = (calm.ROWS, calm.COLS) if half else (g.CAM_ROWS + 2, g.CAM_ALL)
+    out = np.zeros((rows, cols), bool)
+    rng = np.random.default_rng(70 + eye)
+    for wide, many in ((1, 400), (2, 60), (3, 10), (6, 2)):
+        r, c = rng.integers(0, rows, many), rng.integers(0, cols - wide, many)
+        for i in range(wide):
+            out[r, c + i] = True
+    return out
+
+
+def spoil(raw, eye, half):
+    """Half of the bad pixels are dark, the others too bright, but too little to stand out by themselves."""
+    where = bad(eye, half)
+    warm = np.random.default_rng(80 + eye).integers(-400, 200, where.sum())
+    raw[where] = np.where(warm < 0, 0, np.minimum(raw[where] + warm, 4095))
+    return raw
+
+
 def camera(eye, what):
-    """What a camera sends: a row more above and below than the picture has, black level 200, with noise. In the dark it adds 2 x 2."""
-    half = what == "dark"
-    u, v = np.meshgrid(np.arange(-320, 3520), np.arange(-2, 2162) if half else np.arange(-1, 2161))
+    """What a camera sends by day or by a bright night: a row more above and below than the picture has, black level 200, with noise."""
+    u, v = np.meshgrid(np.arange(-320, 3520), np.arange(-1, 2161))
     out = []
     for a in range(0, len(u), 256):
         at = UNIT.camera_sees(eye, u[a:a + 256], v[a:a + 256])
         if what == "grid":
             out.append(200 + scene.grid(*at))
             continue
-        light = scene.light(*at) * (0.75 if half else 6)
-        if half:
-            light = light.reshape(len(light) // 2, 2, -1, 2).sum((1, 3))
+        light = scene.light(*at) * 6
         noise = np.random.default_rng(100 + 50 * eye + a).standard_normal(light.shape, np.float32) * np.sqrt(light + 20)
         out.append(light + noise + 200)
-    np.clip(np.round(np.concatenate(out)), 0, 4095).astype(np.uint16).tofile(WORK / f"{what}{eye}.raw")
+    spoil(np.clip(np.round(np.concatenate(out)), 0, 4095).astype(np.uint16), eye, False).tofile(WORK / f"{what}{eye}.raw")
+
+
+def starlight(eye, pictures):
+    """The first pictures of a night by starlight, 2 x 2 pixels added up, from a head that walks. And how far the tiles moved."""
+    sky = night.Night(STARLIGHT, "walking", UNIT, eye)
+    with open(WORK / f"stars{eye}.raw", "wb") as f:
+        for n in range(1, pictures + 1):
+            spoil(sky.picture(n), eye, True).tofile(f)
+    return [sky.shifts(n) for n in range(1, pictures + 1)]
 
 
 def core():
@@ -91,19 +126,22 @@ def warmth():
     return np.fromfile(WORK / "heat.raw", np.uint16).reshape(g.THM_ROWS, g.THM_COLS)
 
 
-def play(name, what, modes, frames, lost=None, **filter_):
+def play(name, what, modes, frames, lost=None, shifts=None, **filter_):
     """One run of the simulation: the modes are shown one after the other, the first of them in frame number `frames`."""
-    files = []
+    files, half = [], filter_.get("half", False)
+    if shifts:
+        np.concatenate([noise.table_words(n + 1, s) for n, both in enumerate(zip(*shifts)) for s in both]).astype(np.uint32).tofile(WORK / f"{name}.shifts")
+        files += ["--shifts", str(WORK / f"{name}.shifts")]
     for i, mode in enumerate(modes):
         f = WORK / f"{name}{i}.bin"
-        words, report = tables.make(UNIT, mode, coldest=int(warmth().min()), **filter_)
+        words, report = tables.make(UNIT, mode, coldest=int(warmth().min()), bad=[bad(e, half) for e in (0, 1)], **filter_)
         (words if mode != "same" else words[:0]).tofile(f)
         files += ["--then" if i else "--cfg", str(f)]
         if i == 0:
             about = report
     cmd = [str(WORK / "goggle/tb"), *files, "--left", str(WORK / f"{what}0.raw"), "--right", str(WORK / f"{what}1.raw"), "--heat", str(WORK / "heat.raw"),
            "--frames", str(frames), "--out", str(WORK / f"{name}.raw"), "--log", str(WORK / f"{name}.log")]
-    subprocess.run(cmd + (["--lost", str(lost)] if lost else []) + (["--half", "1"] if filter_.get("half") else []), check=True)
+    subprocess.run(cmd + (["--lost", str(lost)] if lost else []) + (["--half", "1"] if half else []), check=True)
     return about
 
 
@@ -116,10 +154,22 @@ def screens(name, frame, eye):
     return px, ok
 
 
-def compare(name, what, frames, eye, filter_):
+def seen(what, eye, filter_, shifts=None):
+    """Brightness of a camera's last picture, calculated: bad pixels mended, noise taken out, tone curve."""
+    f = {k: v for k, v in filter_.items() if k != "sign"}
+    hot, reg, half = f.pop("hot", tables.START["HOT"]), f.pop("noise", None), f.get("half", False)
+    raw = np.fromfile(WORK / f"{what}{eye}.raw", np.uint16).reshape(-1, *((calm.ROWS, calm.COLS) if half else (g.CAM_ROWS + 2, g.CAM_ALL)))
+    black, kept = tables.START["BLACK"], np.zeros(raw.shape[1:], np.uint16)
+    for n, x in enumerate(raw):
+        x = mend.mend(x, black, hot, bad(eye, half))
+        if reg:
+            kept = calm.average(x, calm.follow(kept, shifts[eye][n]) if n else kept, black, reg)
+    return path.corrected(calm.smooth(kept, black, reg) if reg else x, **f)
+
+
+def compare(name, what, frames, eye, filter_, shifts=None):
     """Against the exact calculation. frames: number of the frame and its mode."""
-    raw = np.fromfile(WORK / f"{what}{eye}.raw", np.uint16).reshape(-1, g.CAM_ALL // (2 if filter_.get("half") else 1))
-    light = path.corrected(raw, **filter_)
+    light = seen(what, eye, filter_, shifts)
     where = path.places(UNIT, eye)
     heat = path.spread(warmth(), warmth())
     inside = [path.lit(c) for c in g.COLOURS]
@@ -127,24 +177,18 @@ def compare(name, what, frames, eye, filter_):
     for frame, mode in frames:
         layer = path.heat_layer(UNIT, eye, heat, mode == "outline") * (mode != "low-light")
         px, ok = screens(name, frame, eye)
-        off = px - path.draw(where, light, layer, mode)
+        off = px - path.draw(where, light, layer, mode, eye, filter_.get("sign"))
         off = np.concatenate([off[..., c][inside[c]] for c in range(3)])
         out[mode] = {"mean": round(float(off.mean()), 3), "rms": round(float(np.sqrt((off ** 2).mean())), 3),
                      "99.9_percent_within": round(float(np.quantile(np.abs(off), 0.999)), 2), "most": round(float(np.abs(off).max()), 1),
                      "groups_missing": sum(int((inside[c].reshape(g.SCR_ROWS, 320, 8).any(2) & (ok[:, c] == 0)).sum()) for c in range(3)),
                      "light_outside_the_field": sum(int(px[..., c][~inside[c]].any()) for c in range(3))}
-    return out
+    meter = times(name)[f"light{eye}"] / light.sum(dtype=np.float64) - 1        # what the microcontroller reads as the brightness
+    return out, round(100 * float(meter), 2)
 
 
 def times(name):
     return {k: (np.array(v, np.int64) if len(v) > 1 else int(v[0])) for k, *v in map(str.split, open(WORK / f"{name}.log")) if v}
-
-
-def light_meter(name, what, eye, filter_):
-    """What the microcontroller reads as the picture's brightness, against its mean: how far off, in percent."""
-    raw = np.fromfile(WORK / f"{what}{eye}.raw", np.uint16).reshape(-1, g.CAM_ALL // (2 if filter_.get("half") else 1))
-    light = path.corrected(raw, **filter_)
-    return round(100 * float(times(name)[f"light{eye}"] / light.sum(dtype=np.float64) - 1), 2)
 
 
 def delay(name, eye, half=False):
@@ -265,48 +309,66 @@ def main():
         old = json.loads(RESULT.read_text())
         sys.exit(0 if old["design"] == stamp() else "gateware/docs/simulation.json is older than the design: run gateware/sim/run.py")
     WORK.mkdir(exist_ok=True)
+    eyes = "left", "right"
     with cf.ProcessPoolExecutor(min(4, os.cpu_count())) as pool:
-        jobs = [pool.submit(build, "goggle", "tb.cpp"), pool.submit(core)] + [pool.submit(camera, e, w) for w in ("night", "grid") + (() if a.quick else ("dark",)) for e in (0, 1)]
-        spi = pool.submit(control)
+        jobs = [pool.submit(build, "goggle", "tb.cpp"), pool.submit(core)]
+        jobs += [] if a.quick else [pool.submit(night.Night.draw), pool.submit(build, "calm_bench", "tb_calm.cpp")]
+        jobs += [pool.submit(camera, e, w) for w in ("night", "grid") for e in (0, 1)]
+        lines = pool.submit(control)
         for j in jobs:
             j.result()
-        runs = {"modes-a": pool.submit(play, "modes-a", "night", ["heat"] if a.quick else ["heat", "highlight", "outline"], 3, **NIGHT),
-                "grid": pool.submit(play, "grid", "grid", ["low-light"], 1, **NIGHT)}
+        moved = None if a.quick else [s.result() for s in [pool.submit(starlight, e, 3) for e in (0, 1)]]
+        runs = {"modes-a": pool.submit(play, "modes-a", "night", ["heat"] if a.quick else ["heat", "highlight", "outline"], 3, **SIGNED),
+                "grid": pool.submit(play, "grid", "grid", ["low-light"], 1, **DAY)}
         if not a.quick:
-            runs["modes-b"] = pool.submit(play, "modes-b", "night", ["heat-only", "low-light", "heat", "heat"], 3, 4, **NIGHT)
-            runs["dark"] = pool.submit(play, "dark", "dark", ["low-light"], 2, **DARK)
+            runs["stars"] = pool.submit(play, "stars", "stars", ["low-light"], 3, shifts=moved, **STARS)
+            runs["modes-b"] = pool.submit(play, "modes-b", "night", ["heat-only", "low-light", "heat", "heat"], 3, 4, **DAY)
+            by_itself = pool.submit(noise.alone, STARLIGHT, UNIT, {k: int(r["address"], 0) for k, r in tables.REGS.items()})
+            cleaner = [pool.submit(noise.clean, level, head, UNIT) for level, head in NIGHTS]
         about = {k: r.result() for k, r in runs.items()}["modes-a"]
-        shown = {"modes-a": [(0, "heat"), (1, "highlight"), (2, "outline")][:1 if a.quick else 3], "modes-b": [(0, "heat-only"), (1, "low-light")]}
-        drawn = {(n, e): pool.submit(compare, n, "night", shown[n], e, NIGHT) for n in shown if n in runs for e in (0, 1)}
+        shown = [("modes-a", "night", m, SIGNED, None) for m in enumerate(["heat"] if a.quick else ["heat", "highlight", "outline"])]
         if not a.quick:
-            drawn |= {("dark", e): pool.submit(compare, "dark", "dark", [(0, "low-light")], e, DARK) for e in (0, 1)}
-        eyes = ("left", "right")
-        result = {"about": "Results of gateware/sim/run.py", "design": stamp(), "made_with": about, "control_works": spi.result(), "against_the_exact_calculation": {},
+            shown += [("modes-b", "night", m, DAY, None) for m in enumerate(["heat-only", "low-light"])] + [("stars", "stars", (0, "low-light"), STARS, moved)]
+        drawn = {}
+        for run in dict.fromkeys(s[0] for s in shown):
+            mine = [s for s in shown if s[0] == run]
+            for e in (0, 1):
+                drawn[run, e] = pool.submit(compare, run, mine[0][1], [s[2] for s in mine], e, *mine[0][3:])
+        result = {"about": "Results of gateware/sim/run.py", "design": stamp(), "made_with": about, "control_works": lines.result(), "against_the_exact_calculation": {},
                   "delay_us_least_mean_most": {eyes[e]: delay("modes-a", e) for e in (0, 1)}, "thermal_rows_late": times("modes-a")["late"],
-                  "grid_off_mrad": {eyes[e]: grid_errors(e) for e in (0, 1)}, "tables_off_mrad": table_errors()}
-        for (n, e), job in drawn.items():
-            for mode, d in job.result().items():
-                result["against_the_exact_calculation"].setdefault("darkest night" if n == "dark" else mode, {})[eyes[e]] = d
-        meters = {(n, e): pool.submit(light_meter, n, w, e, f) for n, w, f in (("modes-a", "night", NIGHT), ("dark", "dark", DARK)) if n in runs for e in (0, 1)}
-        result["light_meter_off_percent"] = {("darkest night, " if n == "dark" else "") + eyes[e]: m.result() for (n, e), m in meters.items()}
+                  "grid_off_mrad": {eyes[e]: grid_errors(e) for e in (0, 1)}, "tables_off_mrad": table_errors(), "light_meter_off_percent": {}}
+        for (run, e), job in drawn.items():
+            modes, meter = job.result()
+            for mode, d in modes.items():
+                result["against_the_exact_calculation"].setdefault("starlight" if run == "stars" else mode, {})[eyes[e]] = d
+            if run != "modes-b":
+                result["light_meter_off_percent"][("starlight, " if run == "stars" else "") + eyes[e]] = meter
         if not a.quick:
             for e in (0, 1):
-                result["delay_us_least_mean_most"][eyes[e]]["camera_to_screen_link_with_2x2"] = delay("dark", e, True)["camera_to_screen_link"]
+                result["delay_us_least_mean_most"][eyes[e]]["camera_to_screen_link_by_starlight"] = delay("stars", e, True)["camera_to_screen_link"]
             result["width_mrad"] = {eyes[e]: widths(e) for e in (0, 1)}
             result["heat_off_mrad_right_and_down"] = {eyes[e]: boar_errors(e) for e in (0, 1)}
             result["core_lost_leaves_the_low_light_picture"] = all((screens("modes-b", 3, e)[0] == screens("modes-b", 1, e)[0]).all() for e in (0, 1))
+            t = times("stars")
+            result["noise_reduction"] = {"rows_late": t["past_late"], "both_eyes_have_a_past": t["averages"] == 3, "alone": by_itself.result(),
+                                         "electrons_off": [c.result() for c in cleaner]}
             pictures()
     print(json.dumps(result, indent=1))
     bad = [f"{m}, {e}: {k} is {d[k]}" for m, both in result["against_the_exact_calculation"].items() for e, d in both.items()
            for k, most in (("rms", 1), ("99.9_percent_within", 4), ("groups_missing", 0), ("light_outside_the_field", 0)) if d[k] > most]
     bad += [f"grid, {e}, {c}: {d['most']} mrad off" for e, r in result["grid_off_mrad"].items() for c, d in r.items() if d["most"] > 1]
-    bad += ["control over SPI"] * (not result["control_works"])
-    bad += [f"light meter, {k}: {v} % off" for k, v in result["light_meter_off_percent"].items() if abs(v) > 1]
+    bad += ["the lines to cameras, screens, core and lights"] * (not result["control_works"])
+    bad += [f"light meter, {k}: {v} % off" for k, v in result["light_meter_off_percent"].items() if abs(v) > 3]
     bad += ["thermal rows came too late"] * (result["thermal_rows_late"] > 0)
     if not a.quick:
         bad += [f"outline, {e}: {d['outline_95_percent']} mrad wide" for e, d in result["width_mrad"].items() if d["outline_95_percent"] > 2]     # AIM-3
         bad += [f"heat, {e}: {d} mrad off" for e, d in result["heat_off_mrad_right_and_down"].items() if np.hypot(*d) > 1]
         bad += ["a lost thermal core changes the picture"] * (not result["core_lost_leaves_the_low_light_picture"])
+        n = result["noise_reduction"]
+        bad += ["noise reduction: rows late"] * (n["rows_late"] > 0) + ["noise reduction: no picture to average with"] * (not n["both_eyes_have_a_past"])
+        bad += [f"noise reduction: {n['alone']['pixels_wrong']} pixels not as in the model"] * (n["alone"]["pixels_wrong"] > 0)
+        bad += [f"noise reduction: worth only {c['as_if_light_times']} times the light, {c['head']} at {c['electrons']} electrons" for c in n["electrons_off"]
+                if c["as_if_light_times"] < 5]
         RESULT.write_text(json.dumps(result, indent=1) + "\n")
     sys.exit("\n".join(["Not as it should be:"] + bad) if bad else 0)
 

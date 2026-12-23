@@ -9,17 +9,27 @@ module goggle
   input  logic [31:0]  d,
   output logic [31:0]  q,
 
+  output regs_t        settings,            // the registers and the frame's clock, for the lines round the picture path
+  output logic         running,
+  output logic [21:0]  now,
+
   output logic         cam_vs, cam_hs,      // to both cameras: a frame begins, a row begins
   input  logic [1:0]   cam_frame, cam_row, cam_valid,       // left, right
   input  logic [1:0][47:0] cam_px,
 
   output logic         heat_sync,           // to the thermal core
-  output logic [2:0]   power,               // the left camera, the right one and the core have power
   input  logic         heat_clk, heat_vsync, heat_valid,
   input  logic [15:0]  heat_data,
 
   output logic [1:0]   scr_vs, scr_hs, scr_valid,   // left, right: frame begins, row begins, pixels
   output logic [1:0][1:0][2:0][7:0] scr_px,         // by eye, half of the screen and colour
+
+  output logic [1:0]   ar_valid, r_ready, aw_valid, w_valid,         // to the LPDDR4, AXI4: a port of the memory controller for each eye
+  output logic [1:0][23:0]  ar_addr, aw_addr,
+  output logic [1:0][2:0]   ar_len,
+  output logic [1:0][511:0] w_data,
+  input  logic [1:0]   ar_ready, r_valid, r_last, aw_ready, w_ready, b_valid,
+  input  logic [1:0][511:0] r_data,
 
   output logic [1:0]   o_valid, o_ok        // for the tests
 );
@@ -33,7 +43,17 @@ module goggle
   assign still = rst || !r.ctrl[0];
   genlock timing (.clk, .rst(still), .frame(r.frame), .cam_at(r.cam_at), .heat_at(r.heat_at), .cam_row(r.cam_row),
     .t, .cam_vs, .cam_hs, .heat_sync);
-  assign power = r.ctrl[6:4];
+  assign {settings, running, now} = {r, !still, t};
+
+  // Camera pictures, counted from when the cameras are told to begin
+  logic        was, begins;
+  logic [31:0] picture;
+  assign begins = cam_vs && !was;
+  always_ff @(posedge clk) begin
+    was <= cam_vs;
+    if (rst) picture <= '0;
+    else if (begins) picture <= picture + 32'd1;
+  end
 
   // Heat
   logic        c_valid, c_first, c_row, g_valid, g_first, g_row, h_valid, h_first, h_row, alive, ready, late;
@@ -61,22 +81,32 @@ module goggle
     screen_rows rows (.clk, .rst(still), .t, .at(e == 0 ? r.scr_left : r.scr_right), .scr_row(r.scr_row), .out_after(r.out_after),
       .vs(scr_vs[e]), .prepare, .next, .draw, .send, .row, .send_row);
     assign scr_hs[e] = send;
-    assign mine = we && (a[19:16] == T_LENS ? a[13] : a[19:16] == T_STORE ? a[8] : a[10]) == 1'(e);
-    eye path (.clk, .rst, .we(mine), .block(a[19:16]), .a(a[12:0]), .d(d[19:0]), .r, .trim(e == 0 ? r.trim_left : r.trim_right),
+    axi_out_t    o;
+    axi_in_t     i;
+    assign mine = we && a[19:16] == T_SIGNS || we && (a[19:16] == T_LENS ? a[13] : a[19:16] == T_STORE || a[19:16] == T_SHIFT ? a[8] : a[10]) == 1'(e);
+    assign {ar_valid[e], ar_addr[e], ar_len[e], r_ready[e], aw_valid[e], aw_addr[e], w_valid[e], w_data[e]} = o;
+    assign i = {ar_ready[e], r_valid[e], r_last[e], r_data[e], aw_ready[e], w_ready[e], b_valid[e]};
+    eye path (.clk, .rst, .we(mine), .block(a[19:16]), .a(a[12:0]), .d, .r, .trim(e == 0 ? r.trim_left : r.trim_right),
+      .sign_place(e == 0 ? {r.sign_b_left, r.sign_a_left} : {r.sign_b_right, r.sign_a_right}), .vs(begins), .picture(picture[3:0]),
       .cam_frame(cam_frame[e]), .cam_row(cam_row[e]), .cam_valid(cam_valid[e]), .cam_px(cam_px[e]),
       .row_frame(row_frame[e]), .row_begins(row_begins[e]), .heat_at(heat_at[e]), .heat_word(heat_word[e]), .heat(heat[e]), .prepare, .draw, .send, .next, .row, .send_row,
-      .scr_valid(scr_valid[e]), .scr_px(scr_px[e]), .light(light[e]), .o_valid(o_valid[e]), .o_ok(o_ok[e]), .o_c(), .o_g());
+      .scr_valid(scr_valid[e]), .scr_px(scr_px[e]), .light(light[e]),
+      .good(good[e]), .late(past_late[e]), .mem_o(o), .mem_i(i), .o_valid(o_valid[e]), .o_ok(o_ok[e]), .o_c(), .o_g());
   end
 
   // What the microcontroller can read, regs/status.csv
   logic [31:0] frames, lates;
+  logic [1:0]  good, past_late;
+  logic [23:0] past_lates;
   always_ff @(posedge clk) begin
     if (rst) begin
       frames <= '0;
       lates  <= '0;
+      past_lates <= '0;
     end else begin
       if (scr_vs[0]) frames <= frames + 32'd1;
       if (late)   lates  <= lates + 32'd1;
+      if (|past_late) past_lates <= past_lates + 24'd1;
     end
     case (a[2:0])
       3'(S_FRAMES): q <= frames;
@@ -84,6 +114,8 @@ module goggle
       3'(S_ALIVE):  q <= 32'(alive);
       3'(S_LIGHT_LEFT):  q <= 32'(light[0]);
       3'(S_LIGHT_RIGHT): q <= 32'(light[1]);
+      3'(S_PICTURE):  q <= picture;
+      3'(S_NR_STATE): q <= {good[1], good[0], 6'd0, past_lates};
       default: q <= 32'h464e4f44;           // "FNOD"
     endcase
   end

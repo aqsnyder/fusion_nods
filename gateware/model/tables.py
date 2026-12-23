@@ -14,7 +14,10 @@ import pathlib
 
 import numpy as np
 
+import calm
 import goggle as g
+import mend
+import signs
 
 HERE = pathlib.Path(__file__).resolve().parent
 BIAS = 256
@@ -27,6 +30,7 @@ AMBER = np.array([255, 140, 16])
 WARM_UP = 0.006 * g.CLOCK + g.THM_BLANK * g.THM_LINE * g.CLOCK     # clocks from the thermal core's sync to its first pixel
 THERMAL_KEPT = 64               # rows, ROWS in rtl/thermal/heat_layer.sv
 MARGIN = 150                    # clocks between the last camera pixel and the first use of its row
+CALM = 9, 10                    # rows by which noise reduction holds the picture back, at least and at most: 9.8 were measured
 
 
 def fixed(x):
@@ -85,12 +89,13 @@ def seen(colour, y):
     return np.where(n < 160, 159 - n, n - 160) * 8 < lit(colour, y)[:, None]
 
 
-def schedule(nodes, scr_row, half=False, cam_row=g.CAM_ROW):
+def schedule(nodes, scr_row, half=False, cam_row=g.CAM_ROW, held=(0, 0)):
     """When the screens may begin at the earliest, and how many rows each word of columns has to keep. half: the cameras send half the
-    rows and columns, so rtl/correct/widen.sv can hand on a row only after it has come in whole, one to two rows later."""
+    rows and columns, so rtl/correct/widen.sv can hand on a row only after it has come in whole, one to two rows later. held: rows by
+    which the picture is held back before that, at least and at most."""
     y = np.arange(g.SCR_ROWS)
     when = (y[:, None] + 1) * scr_row + np.arange(320) + 9                      # after scr_at, for red
-    done = lambda row: (g.CAM_FIRST + 2 * half + row - BIAS + 3) * cam_row      # after cam_at: this row is in the store at the latest
+    done = lambda row: (g.CAM_FIRST + 2 * half + held[1] + row - BIAS + 3) * cam_row        # after cam_at: this row is in the store at the latest
     start, wants = -1 << 60, []
     for nu, nv in nodes:
         first, last, col = asked(nu, nv, y)
@@ -102,7 +107,7 @@ def schedule(nodes, scr_row, half=False, cam_row=g.CAM_ROW):
     for i in range(len(nodes)):
         rows = np.zeros(WORDS, np.int64)
         for use, first, word, at in wants[3 * i:3 * i + 3]:
-            now = np.minimum((start + at + 4) // cam_row - g.CAM_FIRST - half - 2, g.CAM_ROWS - 1) + BIAS       # row being written, at most
+            now = np.minimum((start + at + 4) // cam_row - g.CAM_FIRST - half - held[0] - 2, g.CAM_ROWS - 1) + BIAS     # row being written, at most
             for w in (word, word + 1):
                 ok = use & (w >= 0) & (w < WORDS)
                 np.maximum.at(rows, w[ok], (now + 2 - first)[ok])
@@ -124,10 +129,10 @@ def store_table(rows):
     return table, int(used)
 
 
-def heat_schedule(nodes, half=False):
+def heat_schedule(nodes, half=False, held=(0, 0)):
     """Latest start of the thermal picture at which no row comes too late, and how many rows are kept then."""
     k = np.arange(g.CAM_ROWS // 2)
-    at = (g.CAM_FIRST + half + 2 * k[:, None]) * g.CAM_ROW + 12 + np.arange(0, 1600, 8) * 1.06         # after cam_at: when a sample is worked out, at the earliest
+    at = (g.CAM_FIRST + half + held[0] + 2 * k[:, None]) * g.CAM_ROW + 12 + np.arange(0, 1600, 8) * 1.06       # after cam_at: when a sample is worked out, at the earliest
     line = g.THM_LINE * g.CLOCK
     start, rows = 1e18, 0
     for step in (0, 1):
@@ -139,7 +144,7 @@ def heat_schedule(nodes, half=False):
             if step == 0:
                 start = min(start, (at - (row + 3) * line)[use].min() - MARGIN)
             else:
-                now = np.minimum(np.floor((at + half * g.CAM_ROW - start) / line), g.THM_ROWS - 1)
+                now = np.minimum(np.floor((at + (half + held[1] - held[0]) * g.CAM_ROW - start) / line), g.THM_ROWS - 1)
                 rows = max(rows, int((now + 2 - (row - 1))[use].max()))
     return start, rows
 
@@ -168,19 +173,25 @@ def fusion_table(mode):
     return np.array([np.round(colour[c] * light).astype(np.int64) << 8 | keep for c in range(3)])
 
 
-def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, coldest=20000):
+def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, coldest=20000, hot=START["HOT"], noise=None, bad=(None, None), sign=None):
+    """noise: settings of the noise reduction (calm.settings), or None. bad: for each camera a picture in which the bad pixels are marked.
+    sign: the small picture with the signs for the wearer and its registers (signs.py), or None."""
     scr_row = g.FRAME // scr_rows
+    held = CALM if noise else (0, 0)
     words, report = [], {}
     lens = [lens_nodes(unit, e) for e in (0, 1)]
-    start, rows = zip(*((s, r[0]) for s, r in (schedule([nodes], scr_row, half) for nodes in lens)))
+    start, rows = zip(*((s, r[0]) for s, r in (schedule([nodes], scr_row, half, held=held) for nodes in lens)))
     heat = [heat_nodes(unit, e) for e in (0, 1)]
-    first, kept = heat_schedule(heat, half)
+    first, kept = heat_schedule(heat, half, held)
     assert kept <= THERMAL_KEPT, f"{kept} thermal rows would have to be kept"
     cam_at = max(0, -min(start) + 100)                                               # so that nothing begins before the frame does
-    reg = {"CTRL": 0x71 | half << 7 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": g.FRAME, "CAM_AT": cam_at,
+    reg = {"CTRL": 0x71 | half << 7 | bool(noise) << 8 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": g.FRAME, "CAM_AT": cam_at,
            "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - WARM_UP) % g.FRAME, "CAM_ROW": g.CAM_ROW,
-           "SCR_ROW": scr_row, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0}
+           "SCR_ROW": scr_row, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
     reg |= {f"REACH_{c.upper()}": reach(c) for c in g.COLOURS}
+    if sign:
+        reg |= sign[1]
+        words += [(TABLE["SIGNS"] | i, v) for i, v in enumerate(signs.words(sign[0]))]
     for e in (0, 1):
         nu, nv = lens[e]
         n = np.arange(nu.size)
@@ -189,6 +200,7 @@ def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, colde
         words += [(TABLE["STORE"] | e << 8 | w, v) for w, v in store]
         words += [(TABLE["TONE"] | e << 10 | i, v) for i, v in enumerate(tone())]
         words += [(TABLE["FUSION"] | e << 10 | c << 8 | i, v) for c, t in enumerate(fusion_table(mode)) for i, v in enumerate(t)]
+        words += [(TABLE["BAD"] | e << 10 | i, v) for i, v in enumerate(mend.words(bad[e] if bad[e] is not None else np.zeros((1, 4), bool)))]
         nu, nv = heat[e]
         words += [(TABLE["HEAT"] | (e * nu.size + i) << 1 | b, v) for b, t in ((0, nu), (1, nv)) for i, v in enumerate(t.ravel())]
         report[("left", "right")[e]] = {"rows_most": int(rows[e].max()), "rows_mean": round(float(rows[e][rows[e] > 0].mean()), 1),

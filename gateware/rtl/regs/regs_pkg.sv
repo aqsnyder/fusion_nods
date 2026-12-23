@@ -1,7 +1,7 @@
 // Made by gateware/regs/make.py from registers.csv, status.csv and tables.csv. Don't edit it.
 package regs_pkg;
   typedef struct packed {
-    logic [7:0] ctrl;
+    logic [8:0] ctrl;
     logic [21:0] frame;
     logic [21:0] cam_at;
     logic [21:0] heat_at;
@@ -26,10 +26,30 @@ package regs_pkg;
     logic [31:0] trim_right;
     logic [31:0] heat_left;
     logic [31:0] heat_right;
+    logic [4:0] nr_most;
+    logic [11:0] nr_time_shot;
+    logic [17:0] nr_time_read;
+    logic [7:0] nr_space_shot;
+    logic [11:0] nr_space_read;
+    logic [1:0] nr_lift;
+    logic [7:0] sign_light;
+    logic [25:0] sign_a;
+    logic [31:0] sign_a_left;
+    logic [31:0] sign_a_right;
+    logic [25:0] sign_b;
+    logic [31:0] sign_b_left;
+    logic [31:0] sign_b_right;
+    logic [6:0] lines;
+    logic [24:0] cam_wait;
+    logic [21:0] irq_at;
+    logic [21:0] lamp_every;
+    logic [21:0] flood_on;
+    logic [21:0] spot_on;
+    logic [9:0] i2c_quarter;
   } regs_t;
 
   localparam regs_t DEFAULTS = '{
-    ctrl: 8'd0,
+    ctrl: 9'd0,
     frame: 22'd2475000,
     cam_at: 22'd0,
     heat_at: 22'd0,
@@ -53,7 +73,27 @@ package regs_pkg;
     trim_left: 32'd0,
     trim_right: 32'd0,
     heat_left: 32'd0,
-    heat_right: 32'd0
+    heat_right: 32'd0,
+    nr_most: 5'd16,
+    nr_time_shot: 12'd1200,
+    nr_time_read: 18'd37632,
+    nr_space_shot: 8'd128,
+    nr_space_read: 12'd502,
+    nr_lift: 2'd2,
+    sign_light: 8'd60,
+    sign_a: 26'd0,
+    sign_a_left: 32'd0,
+    sign_a_right: 32'd0,
+    sign_b: 26'd0,
+    sign_b_left: 32'd0,
+    sign_b_right: 32'd0,
+    lines: 7'd0,
+    cam_wait: 25'd16335000,
+    irq_at: 22'd0,
+    lamp_every: 22'd123750,
+    flood_on: 22'd0,
+    spot_on: 22'd0,
+    i2c_quarter: 10'd103
   };
 
   localparam logic [15:0] A_CTRL = 16'h00;
@@ -81,6 +121,26 @@ package regs_pkg;
   localparam logic [15:0] A_TRIM_RIGHT = 16'h12;
   localparam logic [15:0] A_HEAT_LEFT = 16'h13;
   localparam logic [15:0] A_HEAT_RIGHT = 16'h14;
+  localparam logic [15:0] A_NR_MOST = 16'h19;
+  localparam logic [15:0] A_NR_TIME_SHOT = 16'h1a;
+  localparam logic [15:0] A_NR_TIME_READ = 16'h1b;
+  localparam logic [15:0] A_NR_SPACE_SHOT = 16'h1c;
+  localparam logic [15:0] A_NR_SPACE_READ = 16'h1d;
+  localparam logic [15:0] A_NR_LIFT = 16'h1e;
+  localparam logic [15:0] A_SIGN_LIGHT = 16'h1f;
+  localparam logic [15:0] A_SIGN_A = 16'h20;
+  localparam logic [15:0] A_SIGN_A_LEFT = 16'h21;
+  localparam logic [15:0] A_SIGN_A_RIGHT = 16'h22;
+  localparam logic [15:0] A_SIGN_B = 16'h23;
+  localparam logic [15:0] A_SIGN_B_LEFT = 16'h24;
+  localparam logic [15:0] A_SIGN_B_RIGHT = 16'h25;
+  localparam logic [15:0] A_LINES = 16'h26;
+  localparam logic [15:0] A_CAM_WAIT = 16'h27;
+  localparam logic [15:0] A_IRQ_AT = 16'h28;
+  localparam logic [15:0] A_LAMP_EVERY = 16'h29;
+  localparam logic [15:0] A_FLOOD_ON = 16'h2a;
+  localparam logic [15:0] A_SPOT_ON = 16'h2b;
+  localparam logic [15:0] A_I2C_QUARTER = 16'h2c;
 
   localparam logic [15:0] S_FRAMES = 16'h00;
   localparam logic [15:0] S_LATE = 16'h01;
@@ -88,17 +148,26 @@ package regs_pkg;
   localparam logic [15:0] S_NAME = 16'h03;
   localparam logic [15:0] S_LIGHT_LEFT = 16'h04;
   localparam logic [15:0] S_LIGHT_RIGHT = 16'h05;
+  localparam logic [15:0] S_PICTURE = 16'h06;
+  localparam logic [15:0] S_NR_STATE = 16'h07;
+  localparam logic [15:0] S_I2C_WAITING = 16'h08;
+  localparam logic [15:0] S_I2C_READ = 16'h09;
+  localparam logic [15:0] S_I2C_REFUSED = 16'h0a;
 
   localparam logic [3:0] T_LENS = 4'd1;
   localparam logic [3:0] T_STORE = 4'd2;
   localparam logic [3:0] T_TONE = 4'd3;
   localparam logic [3:0] T_FUSION = 4'd4;
   localparam logic [3:0] T_HEAT = 4'd5;
+  localparam logic [3:0] T_SHIFT = 4'd6;
+  localparam logic [3:0] T_BAD = 4'd7;
+  localparam logic [3:0] T_SIGNS = 4'd8;
+  localparam logic [3:0] T_I2C = 4'd9;
 
   function automatic regs_t put(input regs_t old, input logic [15:0] a, input logic [31:0] d);
     put = old;
     case (a)
-      A_CTRL: put.ctrl = d[7:0];
+      A_CTRL: put.ctrl = d[8:0];
       A_FRAME: put.frame = d[21:0];
       A_CAM_AT: put.cam_at = d[21:0];
       A_HEAT_AT: put.heat_at = d[21:0];
@@ -123,6 +192,26 @@ package regs_pkg;
       A_TRIM_RIGHT: put.trim_right = d[31:0];
       A_HEAT_LEFT: put.heat_left = d[31:0];
       A_HEAT_RIGHT: put.heat_right = d[31:0];
+      A_NR_MOST: put.nr_most = d[4:0];
+      A_NR_TIME_SHOT: put.nr_time_shot = d[11:0];
+      A_NR_TIME_READ: put.nr_time_read = d[17:0];
+      A_NR_SPACE_SHOT: put.nr_space_shot = d[7:0];
+      A_NR_SPACE_READ: put.nr_space_read = d[11:0];
+      A_NR_LIFT: put.nr_lift = d[1:0];
+      A_SIGN_LIGHT: put.sign_light = d[7:0];
+      A_SIGN_A: put.sign_a = d[25:0];
+      A_SIGN_A_LEFT: put.sign_a_left = d[31:0];
+      A_SIGN_A_RIGHT: put.sign_a_right = d[31:0];
+      A_SIGN_B: put.sign_b = d[25:0];
+      A_SIGN_B_LEFT: put.sign_b_left = d[31:0];
+      A_SIGN_B_RIGHT: put.sign_b_right = d[31:0];
+      A_LINES: put.lines = d[6:0];
+      A_CAM_WAIT: put.cam_wait = d[24:0];
+      A_IRQ_AT: put.irq_at = d[21:0];
+      A_LAMP_EVERY: put.lamp_every = d[21:0];
+      A_FLOOD_ON: put.flood_on = d[21:0];
+      A_SPOT_ON: put.spot_on = d[21:0];
+      A_I2C_QUARTER: put.i2c_quarter = d[9:0];
       default: ;
     endcase
   endfunction
