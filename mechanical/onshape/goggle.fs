@@ -363,17 +363,18 @@ function cable(context is Context, id is Id, pts is array, r)
 }
 
 // ================================================================ display pod
-const POD = [18.3, -16.7, 15.6];                    // half width, bottom and top of the box around the screen
-const PODMOUTH = [-17.25, 17.25, -15.65, 14.4, 3.3];   // its opening, closed by the cover's rim. Its corners just let board D pass
+const POD = [18.3, -23.0, 15.6];                    // half width, bottom and top of the box around the screen
+const PODFLOOR = -16.7;                             // behind board D the box is only as tall as the screen's carrier needs
+const PODMOUTH = [-17.25, 17.25, -21.95, 14.4, 3.3];   // its opening, closed by the cover's rim. Its corners just let board D pass
 const PODSCR = [[15.2, 11.1], [-15.2, 11.1], [15.2, -13.4], [-15.2, -13.4]];          // carrier and board D to the body
-const PODEAR = [[20.2, 9.5], [-20.2, 9.5], [20.2, -10.5], [-20.2, -10.5]];            // cover to the body, outside the seal
+const PODEAR = [[20.2, 9.5], [-20.2, 9.5], [20.2, -15.5], [-20.2, -15.5]];            // cover to the body, outside the seal
 // The pod cable's way out, at both ends of its boot: an opening that lets the cable's plug through end first, its wires folded over it.
 // Width, height, and half the distance of the two screws of the frame that holds the boot's flange down
 const WAY = [7.2, 3.4, 6.8];
-const PODWAY = 10.2;                                // its height on the pod cover
+const PODWAY = -18.6;                               // its height on the pod cover: the boot runs below the housing to the main board's bay
 const FLANGE = 0.8;                                 // the boot's flange, squeezed, and its frame
 const FRAME = 1.5;
-const BOOT = [32.5, 13.9];                         // the boot's other end, on the housing: x and z
+const BOOT = [32.5, 13.9];                         // the boot's other end, on the housing: x and z, as the housing is drawn
 
 // carrier and board D share this outline, less their own notches; the carrier also has posts, up to f = post, and ribs
 // [x0, x1, z0, z1] that stop 0.8 mm short of them, for thermal pads
@@ -431,8 +432,10 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
 
         // ---- FN-101 pod body
         var p = id + "body";
-        cylF(context, p + "a" + "collar", 0, 0, c0, be + 0.9, 20.0);
-        rbox(context, p + "a" + "box", -POD[0], POD[0], seat - 4.7, cv, POD[1], POD[2], 3, "f");
+        cylF(context, p + "a" + "collar", 0, 0, c0, t1 + 0.4, 19.6);
+        cylF(context, p + "a" + "collar2", 0, 0, t1, be + 0.9, 18.8);
+        rbox(context, p + "a" + "box", -POD[0], POD[0], seat - 3.2, cv, PODFLOOR, POD[2], 3, "f");
+        rbox(context, p + "a" + "foot", -POD[0], POD[0], dr - 1.3, cv, POD[1], 0, 3, "f");               // room for the pod cable, and for more on board D
         rbox(context, p + "a" + "lug1", -9, 9, p1[0] - 3.1, p1[0] + 3.1, 14, p1[1] + 3.1, 1.5, "x");
         rbox(context, p + "a" + "lug2", -9, 9, p2[0] - 2.9, p2[0] + 2.9, 12, p2[1] + 2.1, 1.2, "x");
         cylF(context, p + "a" + "drag", 0, p1[1], p1[0] - 5.6, p1[0], 2.5);
@@ -441,10 +444,12 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         cylF(context, p + "c" + "seal", 0, 0, t1 - 0.1, be, 17.65);                     // the cell's O-ring runs in here
         rbox(context, p + "c" + "window", -12.5, 12.5, be - 0.1, seat + 0.1, -12.0, 13.0, 1.5, "f");        // for the screen
         rbox(context, p + "c" + "fold", -11.4, 11.4, be - 0.1, seat + 1, 9.0, 14.15, 1.5, "f");             // for the first fold of its tail
-        ebox(context, p + "c" + "cav", "f", PODMOUTH, 0, seat, cv + 1);
+        rbox(context, p + "c" + "cav", PODMOUTH[0], PODMOUTH[1], seat, cv + 1, PODFLOOR + 1.05, PODMOUTH[3], PODMOUTH[4], "f");
+        ebox(context, p + "c" + "cav2", "f", PODMOUTH, 0, dr - 0.1, cv + 1);
         cylX(context, p + "c" + "pin1", p1[0], p1[1], -10, 10, 1.53);
         cylX(context, p + "c" + "pin2", p2[0], p2[1], -10, 10, 1.505);
         rbox(context, p + "c" + "relief1", -4.5, 4.5, p1[0] - 1.8, p1[0] + 6, p1[1] - 1.8, p1[1] + 4, 1.5, "z");
+        block(context, p + "c" + "relief2", -4.5, 4.5, p2[0] - 4, p2[0] + 4, POD[2] + 0.1, p2[1] + 4);
         cylF(context, p + "c" + "dragt", 0, p1[1], p1[0] - 7, p1[0], 1.03);             // M2.5 set screw on a nylon pellet
         for (var i = 0; i < 4; i += 1)
         {
@@ -459,8 +464,8 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         rbox(context, p + "a" + "p", -POD[0], POD[0], cv, fr, POD[1], POD[2], 3, "f");
         rim(context, p + "a" + "rim", "f", PODMOUTH, cv, -1);
         podEars(context, p + "a", cv, fr);
-        for (var s in [1, -1])                      // blind threads for the boot's frame
-            cylF(context, p + "a" + ("b" ~ s), s * WAY[2], PODWAY, cv - 1.4, cv + 0.1, 1.8);
+        for (var s in [1, -1])                      // blind threads for the boot's frame, their bosses run into the rim
+            cylF(context, p + "a" + ("b" ~ s), s * WAY[2], PODWAY, cv - 1.4, cv + 0.1, 2.0);
         for (var i = 0; i < 4; i += 1)
             sink(context, p + "c" + ("h" ~ i), "f", PODEAR[i][0], PODEAR[i][1], fr, -1, cv - 1, M16);
         for (var s in [1, -1])
@@ -472,7 +477,7 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         // ---- FN-103 lens cell: holds the three lenses and screws in the pod for focus, 0.23 mm per dioptre. The thread is on the wet side,
         // an O-ring behind it
         p = id + "cell";
-        cylF(context, p + "a" + "grip", 0, 0, er - 1.2, n0, 20.6);
+        cylF(context, p + "a" + "grip", 0, 0, er - 1.2, n0, 20.2);
         cylF(context, p + "a" + "thread", 0, 0, n0 - 0.1, 32.45, 18.45);            // M37 x 0.75 - 6g
         cylF(context, p + "a" + "end", 0, 0, 32.4, 34.4, 17.57);
         cylF(context, p + "a" + "neck", 0, 0, 34.3, 35.85, 16.9);                   // the O-ring's groove
@@ -481,7 +486,7 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         fCone(context, p + "c" + "cone", { "bottomCenter" : P(0, e2 - 0.01, 0), "topCenter" : P(0, e3 + 0.01, 0), "bottomRadius" : 17.65 * mm, "topRadius" : 15.5 * mm });
         cylF(context, p + "c" + "field", 0, 0, e3, ce + 1, 16.15);
         for (var i = 0; i < 30; i += 1)
-            cylF(context, p + "c" + ("k" ~ i), 21.1 * cos(i * 12 * degree), 21.1 * sin(i * 12 * degree), er + 5.5, e2 + 1, 1.0);
+            cylF(context, p + "c" + ("k" ~ i), 20.75 * cos(i * 12 * degree), 20.75 * sin(i * 12 * degree), er + 5.5, e2 + 1, 1.0);
         finish(context, p);
         label(context, B(p), "FN-103", "Lens cell", C_AL2, "Aluminium 6061-T6", AL);
 
@@ -511,13 +516,13 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
         // ---- FN-105 eyecup, turns with the cell. It narrows towards the eye: a straight one 9 mm shorter would still press on the side of the
         // nose (mechanical/helmet). At its rim the picture's light is 11.5 mm from the axis at most, with the eye 4 mm off it.
         p = id + "cup";
-        cylF(context, p + "a" + "sleeve", 0, 0, er - 1.3, er + 5, 21.9);
-        cylF(context, p + "a" + "root", 0, 0, er - 3, er - 1.2, 22.6);
-        fCone(context, p + "a" + "cup", { "bottomCenter" : P(0, er - 10, 0), "topCenter" : P(0, er - 3, 0), "bottomRadius" : 17.5 * mm, "topRadius" : 22.6 * mm });
-        cylF(context, p + "c" + "s", 0, 0, er - 1.25, er + 6, 20.65);
+        cylF(context, p + "a" + "sleeve", 0, 0, er - 1.3, er + 5, 21.5);
+        cylF(context, p + "a" + "root", 0, 0, er - 3, er - 1.2, 22.2);
+        fCone(context, p + "a" + "cup", { "bottomCenter" : P(0, er - 10, 0), "topCenter" : P(0, er - 3, 0), "bottomRadius" : 17.5 * mm, "topRadius" : 22.2 * mm });
+        cylF(context, p + "c" + "s", 0, 0, er - 1.25, er + 6, 20.25);
         cylF(context, p + "c" + "lip", 0, 0, er - 2.4, er, 18.95);
-        cylF(context, p + "c" + "r", 0, 0, er - 3.01, er - 2.0, 20.87);
-        fCone(context, p + "c" + "v", { "bottomCenter" : P(0, er - 11, 0), "topCenter" : P(0, er - 3, 0), "bottomRadius" : 15.04 * mm, "topRadius" : 20.87 * mm });
+        cylF(context, p + "c" + "r", 0, 0, er - 3.01, er - 2.0, 20.47);
+        fCone(context, p + "c" + "v", { "bottomCenter" : P(0, er - 11, 0), "topCenter" : P(0, er - 3, 0), "bottomRadius" : 15.09 * mm, "topRadius" : 20.47 * mm });
         finish(context, p);
         opFillet(context, p + "soft", { "entities" : qCoincidesWithPlane(qOwnedByBody(B(p), EntityType.EDGE), plane(P(0, er - 10, 0), vector(0, 1, 0))), "radius" : 0.6 * mm });
         label(context, B(p), "FN-105", "Eyecup", C_SIL, "Silicone 50A", SIL);
@@ -587,7 +592,7 @@ export const displayPod = defineFeature(function(context is Context, id is Id, d
             screwSunk(context, p, "f", PODEAR[i][0], PODEAR[i][1], fr, -1, 4, M16);
             shop(context, B(p), "FN-336", "Screw M1.6 x 4, countersunk, pod cover", C_STEEL, 0.07);
         }
-        rimRing(context, id + "coring", "f", PODMOUTH, cv, -1, "FN-344", "O-ring 37 x 1, pod cover");
+        rimRing(context, id + "coring", "f", PODMOUTH, cv, -1, "FN-344", "O-ring 41 x 1, pod cover");
         roundRing(context, id + "loring", "f", 0, 0, 34.48, 35.67, 16.92, 17.63, "FN-345", "O-ring 33 x 1, lens cell");
         p = id + "drag";
         cylF(context, p + "a" + "s", 0, p1[1], p1[0] - 5.6, p1[0] - 2.6, 1.0);
@@ -623,8 +628,9 @@ export const cameraModule = defineFeature(function(context is Context, id is Id,
         // front; an O-ring round its tube seals it in the housing, and a nut on the tube holds it there, so no screw goes through the front wall
         var p = id + "cell";
         rbox(context, p + "a" + "rear", -h, h, bf + 0.1, bf + 4.0, -h, h, 2.6, "f");
-        turned(context, p + "a" + "tube", 0, 0, [[bf + 3.9, fw - 1.6, 10.7], [fw - 1.65, fw - 0.35, 9.95], [fw - 0.4, fw, 10.7], [fw - 0.05, tip - 0.45, 10.5]]);
-        rbox(context, p + "a" + "front", -h, h, sh - 3.2, sh, -h, h, 2.6, "f");
+        turned(context, p + "a" + "tube", 0, 0, [[bf + 3.9, back + 7.6, 9.25], [back + 7.5, sh, 10.2], [sh - 0.1, fw - 1.6, 10.7], [fw - 1.65, fw - 0.35, 9.95], [fw - 0.4, fw, 10.7], [fw - 0.05, tip - 0.45, 10.5]]);
+        rbox(context, p + "a" + "front", -h, h, sh - 2.2, sh, -h, h, 2.6, "f");
+        cylF(context, p + "a" + "pinb", 9.7, -9.7, sh - 3.5, sh - 2.1, 2.0);
         rbox(context, p + "c" + "sensor", -10.3, 10.3, bf - 1, bf + 2.6, -8.7, 8.7, 1, "f");
         cylF(context, p + "c" + "trap", 0, 0, bf + 2.5, back + 0.1, 7.4);
         cylF(context, p + "c" + "thread", 0, 0, back - 0.6, back + 8.1, 7.73);          // M16 x 0.5 - 6H, minor diameter
@@ -720,12 +726,14 @@ export const cameraModule = defineFeature(function(context is Context, id is Id,
     }, { draw : PodDraw.ALL });
 
 // ================================================================ the two brackets that fit the sensor head to a face and a helmet
-// The housing and everything in it is drawn with its rear cover at HOME ahead of the eyes and then moved to where the variable "rear"
-// wants it. Only these two parts, and the pod cables, change with it. Places on the housing are given from HOME.
+// The housing and everything in it is drawn with its rear cover at HOME ahead of the eyes and its cameras at HOMEZ above them, and then
+// moved to where the variables "rear" and "cam_z" want it. Only these two parts, and the pod cables, change with it. Places on the housing
+// are given as it is drawn.
 const HOME = 38.5;
-const ARM = [[16.8, 43.3], [13.2, 47.5], [-16.8, 43.3], [-13.2, 47.5]];          // pod carrier to the housing's underside, M2.5 x 8
-const DOWEL = [[17.3, 48.5], [-17.3, 48.5]];                                    // and its two dowel pins, 2 x 6
-const FOOT = [[12.7, 44.4], [-12.7, 44.4], [12.7, 65], [-12.7, 65]];            // mount bridge to the housing's top, M2.5 x 6
+const HOMEZ = 34;
+const ARM = [[15.0, 44.1, 4.2], [13.0, 50.2, 3.4], [-15.0, 44.1, 4.2], [-13.0, 50.2, 3.4]];      // pod carrier to the housing's top, M2.5 x 8: x, f, and its head above that top
+const DOWEL = [[17.4, 50.6], [-17.4, 50.6]];                                    // and its two dowel pins, 2 x 6
+const FOOT = [[13.7, 55.8], [-13.7, 55.8], [13.7, 66.5], [-13.7, 66.5]];        // mount bridge to the housing's top, M2.5 x 6
 // The mount's shoe, Wilcox 51700G01, measured on the seller's two photographs to about half a millimetre: [x, f] from the middle of its four
 // screws, right half from the front edge to the tip. Measure the bought shoe and correct these, shoe_pitch, shoe_depth and shoe_screws.
 const SHOE_TOP = [[14.7, 0.7], [10.06, -19.5], [4.1, -25.2]];                    // dovetail, its widest outline
@@ -735,45 +743,47 @@ const SPOT = [15.75, 42.4];                         // axis of the spot light's 
 const FLAP = [75.7, 50.7];                          // pivot of the flaps before the low-light lenses, on the bridge's sides: f and z
 const FLAP_OPEN = 258;                              // degrees from closed to lying on the housing's top, forwards and up
 
-// ---- FN-125 pod carrier: holds the eye-spacing pins behind the housing, clear of the helmet's brim, and covers the pod cables
+// ---- FN-125 pod carrier: holds the eye-spacing pins, on the housing's top. The pods hang before the rear cover: with this part they come off together
 function podCarrier(context is Context, id is Id)
 {
     const p1 = [V(context, "pin1_f"), V(context, "pin1_z")];
     const p2 = [V(context, "pin2_f"), V(context, "pin2_z")];
-    const f0 = V(context, "rear");
-    const o = f0 - HOME;
-    const zb = V(context, "base_z");
-    const a0 = V(context, "pod_front") + 0.4;       // the beam runs across between the pods' covers
-    const a1 = f0 - 0.5;                            // and the housing's rear cover
-    block(context, id + "a" + "beam", -50.4, 50.4, a0, a1, zb - 3.8, zb);
-    block(context, id + "a" + "ridge", -50.4, 50.4, a0, a1 - 2.4, zb - 0.1, zb + 3.5);         // dropped on a pod, the lugs bend this beam
-    block(context, id + "a" + "roof", -12.7, 12.7, p1[0] + 3.5, a0 + 1, zb - 1.5, zb + 0.6);
+    const o = V(context, "rear") - HOME;
+    const zt = V(context, "top_z");
+    const a0 = o + 40.7;                            // the beam runs across the housing's top, just ahead of the rear cover
+    const a1 = a0 + 6.0;
+    const h = 6.0;
+    const low = p2[1] - 2.3;                        // 0.3 mm above the pods' covers
+    block(context, id + "a" + "beam", -50.0, 50.0, a0, a1, zt, zt + h);
     for (var s in [1, -1])
     {
         const n = s > 0 ? "L" : "R";
-        for (var k in [["in", 12.6, 17.4], ["out", 46.6, 50.4]])
+        for (var k in [["in", 13.2, 17.0], ["out", 47.0, 50.0]])
         {
             const x0 = s > 0 ? k[1] : -k[2];
             const x1 = s > 0 ? k[2] : -k[1];
-            rbox(context, id + "a" + (k[0] ~ "1" ~ n), x0, x1, p1[0] - 3.2, a1, zb - 0.1, zb + 6, 1.5, "x");
-            rbox(context, id + "a" + (k[0] ~ "2" ~ n), x0, x1, p2[0] - 2.8, a0 + 3, p2[1] - 2.3, zb + 2, 0.8, "x");
+            // from the rear pin over the front one to the beam, clear of the pods below and of the rear cover, which comes off backwards
+            prism(context, id + "a" + (k[0] ~ n), "x", [[p1[0] - 3.0, p1[1] + 3.0], [p1[0] - 3.0, p1[1] - 2.2], [p1[0] - 1.6, p1[1] - 3.2], [p2[0] - 2.4, low], [o + HOME - 1.6, low],
+                        [a0 + 0.1, zt + 0.4], [a1 - 0.1, zt + 0.4], [a1 - 0.1, zt + h], [p1[0] + 3.0, p1[1] + 3.0]], x0, x1);
         }
-        rbox(context, id + "a" + ("foot" ~ n), s > 0 ? 8 : -20.4, s > 0 ? 20.4 : -8, a0, o + 50.3, zb - 5.5, zb, 1.5, "z");     // all the pods' weight bends these
+        rbox(context, id + "a" + ("foot" ~ n), s > 0 ? 9.6 : -20.0, s > 0 ? 20.0 : -9.6, a0 + 1, o + 53.0, zt, zt + ARM[1][2], 1.5, "z");
     }
     for (var s in [1, -1])                          // eye-spacing pins, reamed through both lugs in one setup
         for (var q in [p1, p2])
             cylX(context, id + "c" + ((q == p1 ? "p1" : "p2") ~ (s > 0 ? "L" : "R")), q[0], q[1], s > 0 ? 12.0 : -51, s > 0 ? 51 : -12.0, 1.505);
-    prism(context, id + "c" + "slope", "x", [[p1[0] + 4.5, zb + 6.01], [a1 + 1, zb + 1.5], [a1 + 1, zb + 7], [p1[0] + 4.5, zb + 7]], -51, 51);
-    block(context, id + "c" + "gap", -51, 51, a1 - 2, f0 + 1.4, zb - 0.2, zb + 7);          // lets the rear cover come back and up, with the pods in place
     for (var i = 0; i < 4; i += 1)
     {
-        sink(context, id + "c" + ("s" ~ i), "z", ARM[i][0], ARM[i][1] + o, zb - 3, 1, zb + 1, M25);
-        cylZ(context, id + "c" + ("sb" ~ i), ARM[i][0], ARM[i][1] + o, zb - 6, zb - 2.99, 2.75);
+        sink(context, id + "c" + ("s" ~ i), "z", ARM[i][0], ARM[i][1] + o, zt + ARM[i][2], -1, zt - 1, M25);
+        cylZ(context, id + "c" + ("sb" ~ i), ARM[i][0], ARM[i][1] + o, zt + ARM[i][2] - 0.01, zt + 9, 2.75);
     }
-    for (var s in [1, -1])                          // for a lanyard to the helmet
-        cylX(context, id + "c" + ("cord" ~ s), p1[0] + 5.5, zb + 2.9, s > 0 ? 45 : -52, s > 0 ? 52 : -45, 1.6);
+    for (var s in [1, -1])                          // drilled hollow from its ends, with a small hole at the bottom for water to run out
+    {
+        cylX(context, id + "c" + ("tube" ~ s), a0 + 3.0, zt + 3.4, s > 0 ? 21.5 : -52, s > 0 ? 52 : -21.5, 1.8);
+        cylF(context, id + "c" + ("dry" ~ s), s * 22.6, zt + 2.3, a0 - 1, a0 + 3, 0.6);
+    }
+    block(context, id + "c" + "lid", 42.4, 52, a0 - 1, a1 + 1, zt - 1, zt + 0.7);        // the button bay's frame stands a little higher than the housing
     for (var i = 0; i < 2; i += 1)
-        cylZ(context, id + "c" + ("d" ~ i), DOWEL[i][0], DOWEL[i][1] + o, zb - 4, zb + 1, 1.0);
+        cylZ(context, id + "c" + ("d" ~ i), DOWEL[i][0], DOWEL[i][1] + o, zt - 1, zt + 4, 1.0);
     finish(context, id);
     label(context, B(id), "FN-125", "Pod carrier", C_AL2, "Aluminium 7075-T651", 2.81);
 }
@@ -787,37 +797,44 @@ function shoeScrews(context is Context) returns array
     return [[x, g - f], [-x, g - f], [x, g + f], [-x, g + f]];
 }
 
-// ---- FN-126 mount bridge: carries the mount's shoe where the mount reaches it, and high enough that neither shows in the cameras' picture
+// ---- FN-126 mount bridge: carries the mount's shoe where the mount reaches it. Two rails on the housing's top, a square tube on them that
+// leans forward, open at both ends, and the shoe's seat on the tube
 function mountBridge(context is Context, id is Id)
 {
     const o = V(context, "rear") - HOME;
     const zt = V(context, "top_z");
     const zs = V(context, "shoe_z");
-    const fw = V(context, "front");
     const g = V(context, "shoe_screws");
     const back = g + SHOE_BASE[1] - 0.5;
     const e = g + 12.2;                             // its front edge, 2.4 mm ahead of the front screws
-    // Its underside rises ahead of the low-light lenses. Their 6 mm pupils lie 6.5 mm behind the front lens, and the picture ends 24.5 degrees up:
-    // above this line it takes no more than a twelfth of the light at the picture's upper edge.
-    const eye = V(context, "lens_front") - 6.5;
-    const seen = V(context, "cam_z") + 2.7;
-    const line = function(f) { return seen + 0.4557 * (f - eye); };
-    prism(context, id + "a" + "p", "x", [[o + 40.4, zt], [eye + (zt - seen) / 0.4557, zt], [e, line(e)], [e, zs], [back, zs], [back - 2.5, zt + 4], [o + 41.4, zt + 4], [o + 40.4, zt + 3]], -16.5, 16.5);
-    opFillet(context, id + "r", { "entities" : qParallelEdges(qCreatedBy(id + "a", EntityType.EDGE), vector(0, 0, 1)), "radius" : 3 * mm });
-    // weight relief from above, closed by the shoe's base: half width, from, to, floor
-    const relief = [[10, back + 1.6, g + 3.5, zt + 2], [13.6, g - 3.4, g + 3.5, zt + 2], [13.6, g + 2, g + 7, line(g + 7) + 1.4], [8.5, o + 45, back - 4, zt + 2.2]];
+    const seat = zs - 4.0;                          // underside of the plate that the shoe stands on
+    const r0 = o + 53.2;                            // the rails, from here
+    const r1 = o + FLAP[0] + 3.2;                   // to here, round the flaps' pivots
+    for (var s in [1, -1])
+    {
+        const n = s > 0 ? "L" : "R";
+        rbox(context, id + "a" + ("rail" ~ n), s > 0 ? 8.4 : -16.5, s > 0 ? 16.5 : -8.4, r0, r1 - 3.2, zt, zt + 2.2, 1.2, "z");
+        cylX(context, id + "a" + ("hub" ~ n), o + FLAP[0], V(context, "cam_z") - HOMEZ + FLAP[1], s > 0 ? 11.4 : -16.5, s > 0 ? 16.5 : -11.4, 3.2);
+        block(context, id + "a" + ("hubb" ~ n), s > 0 ? 11.4 : -16.5, s > 0 ? 16.5 : -11.4, r1 - 9, r1 - 3.2, zt, zt + 6.4);
+        prism(context, id + "a" + ("leg" ~ n), "x", [[r0 + 0.6, zt + 1], [r1 - 6, zt + 1], [r1 - 6, zt + 3], [g + 1, seat + 0.5], [back, seat + 0.5], [back, seat - 2], [r0 + 0.6, zt + 5]], s > 0 ? 8.4 : -9.6, s > 0 ? 9.6 : -8.4);
+    }
+    prism(context, id + "a" + "front", "x", [[r1 - 6, zt + 1], [r1 - 6, zt + 3], [g + 1, seat + 0.5], [g - 0.4, seat + 0.5], [r1 - 7.4, zt + 3], [r1 - 7.4, zt + 1]], -9, 9);
+    prism(context, id + "a" + "rear", "x", [[r0 + 0.6, zt + 2.4], [r0 + 0.6, zt + 5], [back, seat - 2], [back, seat + 0.5], [back + 1.4, seat + 0.5], [back + 1.4, seat - 2.5], [r0 + 2.0, zt + 4.5], [r0 + 2.0, zt + 2.4]], -9, 9);
+    rbox(context, id + "a" + "seat", -15.3, 15.3, back, e, seat, zs, 2.5, "z");
+    // weight relief from above, closed by the shoe's base: half width, from, to
+    const relief = [[7.6, back + 1.6, g - 1.2], [9.4, g + 2.2, e - 1.6]];
     for (var i = 0; i < size(relief); i += 1)
-        rbox(context, id + "c" + ("w" ~ i), -relief[i][0], relief[i][0], relief[i][1], relief[i][2], relief[i][3], zs + 1, 1.5, "z");
+        rbox(context, id + "c" + ("w" ~ i), -relief[i][0], relief[i][0], relief[i][1], relief[i][2], seat - 0.5, zs + 1, 1.5, "z");
     const holes = shoeScrews(context);
     for (var i = 0; i < 4; i += 1)
     {
         cylZ(context, id + "c" + ("h" ~ i), FOOT[i][0], FOOT[i][1] + o, zt - 1, zt + 5, 1.35);
-        cylZ(context, id + "c" + ("b" ~ i), FOOT[i][0], FOOT[i][1] + o, zt + 2, zs + 1, 2.8);
-        cylZ(context, id + "c" + ("t" ~ i), holes[i][0], holes[i][1], zt - 1, zs + 1, 1.15);          // No. 4-40, for the shoe
+        cylZ(context, id + "c" + ("t" ~ i), holes[i][0], holes[i][1], seat - 1, zs + 1, 1.15);          // No. 4-40, for the shoe
     }
-    cylF(context, id + "c" + "spot", SPOT[0], SPOT[1], fw - 1, fw + 12, 6.3);
+    cylF(context, id + "c" + "spot", SPOT[0], V(context, "cam_z") - HOMEZ + SPOT[1], V(context, "front") - 1, V(context, "front") + 12, 6.3);
+    cylX(context, id + "c" + "cord", r1 - 0.4, (zt + zs) / 2 - 1.5, -12, 12, 1.8);          // for a lanyard to the helmet
     for (var s in [1, -1])                          // pivots of the lens flaps, M3
-        cylX(context, id + "c" + ("fp" ~ s), FLAP[0] + o, FLAP[1], s > 0 ? 9 : -17, s > 0 ? 17 : -9, 1.25);
+        cylX(context, id + "c" + ("fp" ~ s), FLAP[0] + o, V(context, "cam_z") - HOMEZ + FLAP[1], s > 0 ? 11.3 : -18, s > 0 ? 18 : -11.3, 1.25);
     finish(context, id);
     label(context, B(id), "FN-126", "Mount bridge", C_AL2, "Aluminium 7075-T651", 2.81);
 }
@@ -825,7 +842,7 @@ function mountBridge(context is Context, id is Id)
 // the finished housing with all that is in it to its place, and the brackets to it
 function intoPlace(context is Context, id is Id)
 {
-    opTransform(context, id + "place", { "bodies" : B(id), "transform" : transform(P(0, V(context, "rear") - HOME, 0)) });
+    opTransform(context, id + "place", { "bodies" : B(id), "transform" : transform(P(0, V(context, "rear") - HOME, V(context, "cam_z") - HOMEZ)) });
     podCarrier(context, id + "carrier");
     mountBridge(context, id + "bridge");
 }
@@ -901,18 +918,19 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
     }
     {
         const cx = V(context, "cam_x");
-        const cz = V(context, "cam_z");
-        const tz = V(context, "th_z");
-        const o = V(context, "rear") - HOME;        // how far it is moved at the end: until then every f here is from HOME
+        const o = V(context, "rear") - HOME;        // how far it is moved at the end, ahead and up: until then every f and z here is as it is drawn
+        const up = V(context, "cam_z") - HOMEZ;
+        const cz = HOMEZ;
+        const tz = V(context, "th_z") - up;
         const f0 = HOME;                            // outer face of the rear cover
         const fb = f0 + 1.2;                        // rear face of the housing
         const fw = V(context, "front") - o;         // outer face of the front wall
         const fc = V(context, "chin_front") - o;
-        const zb = V(context, "base_z");            // underside of the housing above the pods = ceiling over board A
-        const zt = V(context, "top_z");
-        const zc = V(context, "chin_z");            // outer face of the bottom cover
+        const zb = V(context, "base_z") - up;            // underside of the housing above the pods = ceiling over board A
+        const zt = V(context, "top_z") - up;
+        const zc = V(context, "chin_z") - up;            // outer face of the bottom cover
         const zg = zc + 1.2;                        // its inner face
-        const mz = V(context, "main_z");            // underside of board A
+        const mz = V(context, "main_z") - up;            // underside of board A
         const nk = V(context, "boson_rear") - o;
         const p1 = [V(context, "pin1_f"), V(context, "pin1_z")];
         const p2 = [V(context, "pin2_f"), V(context, "pin2_z")];
@@ -923,11 +941,11 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         const bay = 11.9;                           // half size of a camera bay
         // The housing's four kinds of opening. Each is closed by a cover whose rim plugs in with an O-ring round it, and every screw of a cover
         // stands outside that ring, or has an O-ring of its own
-        const camMouth = function(s) { return [s * cx - 12.3, s * cx + 12.3, zb + 1.1, cz + 12.3, 3.5]; };
-        const coreMouth = [-12.2, 12.2, zb + 1.0, 45.4, 3.8];
+        const backMouth = [-43.3, 43.3, zb + 1.1, cz + 12.3, 3.5];                  // one for both cameras and the core: the webs between them end at the cover
         const chinMouth = [1.5 - XC, XC - 1.5, fr + 1.5, fc - 1.5, 4.6];
         const keyMouth = [44.0, 71.2, zb + 1.2, 46.7, 3.6];
-        const covScr = [[44.9, 45.0], [-44.9, 45.0], [44.9, 22.4], [-44.9, 22.4], [15.45, 44.0], [-15.45, 44.0], [15.45, 29.4], [-15.45, 29.4]];
+        const covScr = [[44.9, 45.0], [-44.9, 45.0], [44.9, 22.4], [-44.9, 22.4]];                      // rear cover to housing
+        const webScr = [[13.4, 26.9], [-13.4, 26.9]];                   // and in the webs, inside the ring: these have O-rings under their heads
         const chinScr = [[46.0, fr + 2.0], [-46.0, fr + 2.0], [46.0, fc - 2.0], [-46.0, fc - 2.0]];         // bottom cover to housing
         const midScr = [[19.4, 57.0], [-19.4, 57.0], [19.4, 76.2], [-19.4, 76.2]];                      // through board A as well: these have O-rings under their heads
         const purge = [0, 72.0];                    // one more of them, to fill the housing with dry nitrogen and to test it for leaks
@@ -977,32 +995,43 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         var p = id + "body";
         rbox(context, p + "a" + "up", -X, X, fb, fw, zb, zt, 1.2, "f");
         rbox(context, p + "a" + "chin", -XC, XC, fr, fc, zg, zb + 2.1, 2.0, "z");
-        rbox(context, p + "a" + "port", px, 0.1 - X, port[0] - pw, port[0] + pw, port[1] - pw, port[1] + pw, 2.2, "x");
+        rbox(context, p + "a" + "port", px, px + 5.6, port[0] - pw, port[0] + pw, port[1] - pw, port[1] + pw, 2.2, "x");       // flange for the socket's plate
+        cylX(context, p + "a" + "porttube", port[0], port[1], px + 5, 0.1 - X, 8.3);                            // on a tube
         ebox(context, p + "a" + "keys", "x", keyMouth, 1.2, X - 1.3, lidIn);                                   // the frame round board F
         lidLugs(p + "a", lidIn - 3.8, lidIn);
-        cylF(context, p + "a" + "nose", 0, tz, fw - 0.1, fw + 9.5, 12.5);                         // slim beside the spot light, then as wide as the cameras' picture allows
-        fCone(context, p + "a" + "nose1", { "bottomCenter" : P(0, fw + 9.4, tz), "topCenter" : P(0, fw + 11.2, tz), "bottomRadius" : 12.5 * mm, "topRadius" : 14.3 * mm });
-        cylF(context, p + "a" + "nose2", 0, tz, fw + 11.1, fw + 16.4, 14.3);
+        cylF(context, p + "a" + "nose", 0, tz, fw - 0.1, fw + 9.5, 11.8);                         // slim beside the spot light, then as wide as the cameras' picture allows
+        fCone(context, p + "a" + "nose1", { "bottomCenter" : P(0, fw + 9.4, tz), "topCenter" : P(0, fw + 11.4, tz), "bottomRadius" : 11.8 * mm, "topRadius" : 14.3 * mm });
+        cylF(context, p + "a" + "nose2", 0, tz, fw + 11.3, fw + 16.4, 14.3);
         fCone(context, p + "a" + "nose3", { "bottomCenter" : P(0, fw + 16.39, tz), "topCenter" : P(0, fw + 17.3, tz), "bottomRadius" : 14.3 * mm, "topRadius" : 13.75 * mm });
         ears(p + "a", fb, fb + 4.4);
         for (var s in [1, -1])
         {
             const n = s > 0 ? "L" : "R";
-            // camera bay from the rear, with a channel for its flex, a window down to board A and a bore for the cell
-            ebox(context, p + "c" + ("mouth" ~ n), "f", camMouth(s), 0, fb - 1, fb + 2.6);
-            rbox(context, p + "c" + ("bay" ~ n), s * cx - bay, s * cx + bay, fb - 1, fw - 2, cz - bay, cz + bay, 2.5, "f");
-            rbox(context, p + "c" + ("chan" ~ n), s * cx - 7.2, s * cx + 7.2, fb - 1, 56, zb + 1.1, cz - bay + 3, 1.2, "f");
+            // camera bay from the rear, with a window down to board A and a bore for the cell
+            const side = [s * (cx - bay), s * backMouth[1]];
+            rbox(context, p + "c" + ("bay" ~ n), min(side[0], side[1]), max(side[0], side[1]), fb - 1, fw - 2, backMouth[2], backMouth[3], 2.5, "f");
             rbox(context, p + "c" + ("win" ~ n), s * cx - 7.2, s * cx + 7.2, fr + 1.5, 56, zb - 1, cz - bay + 0.5, 1.5, "z");
             cylF(context, p + "c" + ("bore" ~ n), s * cx, cz, fw - 3, fw + 1, 10.72);
             cylF(context, p + "c" + ("pin" ~ n), s * cx + 9.9, cz - 9.9, fw - 3, fw - 0.6, 0.76);     // the camera cell's pin, which keeps it from turning
-            // weight relief in the web between camera and thermal core, from board A's bay; the left one also takes the spot light's wires
-            rbox(context, p + "c" + ("lite" ~ n), s > 0 ? 12.4 : -17.2, s > 0 ? 17.2 : -12.4, 52.6, 62.8, zb - 1, zb + 22, 2.2, "z");
+            // the web between camera and thermal core is hollow, from the rear; it opens to board A's bay, and the spot light's wires come down the left one
+            rbox(context, p + "c" + ("web" ~ n), s > 0 ? 12.1 : -17.8, s > 0 ? 17.8 : -12.1, fb - 1, fw - 2, 28.6, 41.2, 2.5, "f");
+            cylF(context, p + "c" + ("wsink" ~ n), webScr[0][0] * s, webScr[0][1], fb - 1, fb + 1.8, 3.4);     // for the cover's boss
+            cylF(context, p + "c" + ("wscr" ~ n), webScr[0][0] * s, webScr[0][1], fb, fb + 5.2, 0.8);          // M2
+            rbox(context, p + "c" + ("lite" ~ n), s > 0 ? 12.4 : -17.2, s > 0 ? 17.2 : -12.4, 52.6, 62.8, zb - 1, zb + 8.8, 2.2, "z");
             rbox(context, p + "c" + ("way" ~ n), s * BOOT[0] - WAY[0] / 2, s * BOOT[0] + WAY[0] / 2, fr - 1, fr + 3, BOOT[1] - WAY[1] / 2, BOOT[1] + WAY[1] / 2, WAY[1] / 2 - 0.01, "f");
         }
-        ebox(context, p + "c" + "mouthC", "f", coreMouth, 0, fb - 1, fb + 2.6);
+        ebox(context, p + "c" + "mouth" + "a" + "o", "f", backMouth, 0, fb - 1, fb + 2.6);        // a channel for the cover's rim, round the ends of the webs
+        ebox(context, p + "c" + "mouth" + "c" + "i", "f", backMouth, -1.75, fb - 2, fb + 3);
+        finish(context, p + "c" + "mouth");
+        rbox(context, p + "c" + "roof", -6.8, 6.8, fb - 1, nk + 11, 42, 45.9, 1.5, "f");          // over the core: it is guided beside this
+        rbox(context, p + "c" + "top", -10.4, 10.4, 56.2, 69.4, 45.2, zt + 1, 2.0, "z");          // weight taken out from above, between the mount bridge's rails
+        for (var s in [1, -1])
+            rbox(context, p + "c" + ("top" ~ s), s > 0 ? 6.4 : -10.4, s > 0 ? 10.4 : -6.4, 56.2, 69.4, 43.0, 46, 1.9, "z");
         rbox(context, p + "c" + "core", -10.6, 10.6, fb - 1, nk + 11, tz - 10.6, tz + 10.6, 1.25, "f");
         for (var i = 0; i < 4; i += 1)                                                            // corner relief for the square core
             cylF(context, p + "c" + ("rel" ~ i), 9.35 * CORNERS[i][0], tz + 10.35 * CORNERS[i][1], fb - 1, nk + 11, 1.25);
+        for (var s in [1, -1])                                                                    // which runs into the channel at the upper corners
+            block(context, p + "c" + ("relb" ~ s), s > 0 ? 8.1 : -10.6, s > 0 ? 10.6 : -8.1, fb - 1, fb + 2.6, tz + 9, backMouth[3] - 1.7);
         rbox(context, p + "c" + "chan", -7.2, 7.2, fb - 1, 55.5, tz - 11.5, tz - 8, 1.5, "f");
         rbox(context, p + "c" + "win", -7.2, 7.2, fr + 1.5, 55.5, zb - 1, tz - 10, 1.5, "z");
         cylF(context, p + "c" + "barrel", 0, tz, nk + 10, fw - 2, 10.55);
@@ -1022,12 +1051,12 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         for (var i = 0; i < 4; i += 1)
         {
             cylZ(context, p + "c" + ("sh" ~ i), FOOT[i][0], FOOT[i][1], zt - 5, zt + 1, 1.025);       // mount bridge, M2.5
-            cylZ(context, p + "c" + ("ca" ~ i), ARM[i][0], ARM[i][1], zb - 1, zb + 6, 1.025);         // pod carrier, M2.5
+            cylZ(context, p + "c" + ("ca" ~ i), ARM[i][0], ARM[i][1], zt - 5, zt + 1, 1.025);         // pod carrier, M2.5
             cylX(context, p + "c" + ("lt" ~ i), lugs[i][0], lugs[i][1], lidIn - 2.8, lidIn + 1, 0.625);     // button lid, M1.6
         }
         for (var i = 0; i < 2; i += 1)
-            cylZ(context, p + "c" + ("dw" ~ i), DOWEL[i][0], DOWEL[i][1], zb - 1, zb + 3.3, 1.0);
-        for (var i = 0; i < 8; i += 1)
+            cylZ(context, p + "c" + ("dw" ~ i), DOWEL[i][0], DOWEL[i][1], zt - 3.3, zt + 1, 1.0);
+        for (var i = 0; i < 4; i += 1)
             cylF(context, p + "c" + ("cv" ~ i), covScr[i][0], covScr[i][1], fb - 1, fb + 3.4, 0.625);
         finish(context, p);
         // screw posts, left standing in the main board's bay and tied to the nearest wall. All of it stops above the bottom cover's rim
@@ -1059,7 +1088,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         {
             cylZ(context, p + "d" + ("cb" ~ i), chinScr[i][0], chinScr[i][1], zg - 1, zc + 4.8, 0.625);          // M1.6
             cylZ(context, p + "d" + ("mb" ~ i), midScr[i][0], midScr[i][1], mz + 1, zb + 0.7, 0.8);              // M2
-            cylX(context, p + "d" + ("sb" ~ i), sideScr[i][0], sideScr[i][1], X - 0.7, X + 3, 0.625);            // M1.6
+            cylX(context, p + "d" + ("sb" ~ i), sideScr[i][0], sideScr[i][1], X - 0.6, X + 3, 0.625);            // M1.6
         }
         for (var i = 0; i < 2; i += 1)
             cylZ(context, p + "d" + ("bb" ~ i), mainScr[i][0], mainScr[i][1], mz + 1, mz + 5.5, 0.8);
@@ -1078,21 +1107,30 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         cut(context, p + "dk", B(p + "a"), B(p + "d"));
         label(context, B(p), "FN-111", "Sensor housing", C_AL, "Aluminium 6061-T6", AL);
 
-        // ---- FN-112 rear cover: a rim with an O-ring for each camera bay and the core's, and two pillars that press on the lower half of the
-        // core's rear face and take its heat out
+        // ---- FN-112 rear cover: one rim with an O-ring round both camera bays and the core's, two pillars that press on the lower half of the
+        // core's rear face and take its heat out, and two bosses for the screws in the webs. Thinner over the camera bays
         p = id + "rear";
         rbox(context, p + "a" + "p", -X, X, f0, fb, zb, zt, 1.2, "f");
-        ears(p + "a", f0, fb);
+        for (var s in [1, -1])
+            rbox(context, p + "c" + ("thin" ~ s), s > 0 ? 20.4 : -41.6, s > 0 ? 41.6 : -20.4, fb - 0.3, fb + 1, backMouth[2] + 1.75, backMouth[3] - 1.75, 2.0, "f");
+        finish(context, p);
+        rim(context, p + "r" + "rim", "f", backMouth, fb, 1);
+        ears(p + "r", f0, fb);
         for (var s in [1, -1])
         {
             const n = s > 0 ? "L" : "R";
-            block(context, p + "a" + ("pil" ~ n), s > 0 ? 6.8 : -10.2, s > 0 ? 10.2 : -6.8, fb - 0.1, nk - 0.5, tz - 8.2, tz - 0.4);
-            rim(context, p + "a" + ("rim" ~ n), "f", camMouth(s), fb, 1);
+            block(context, p + "r" + ("pil" ~ n), s > 0 ? 6.8 : -10.2, s > 0 ? 10.2 : -6.8, fb - 0.1, nk - 0.5, tz - 8.2, tz - 0.4);
+            cylF(context, p + "r" + ("boss" ~ n), s * webScr[0][0], webScr[0][1], f0 + 0.5, fb + 1.7, 3.3);
         }
-        rim(context, p + "a" + "rimC", "f", coreMouth, fb, 1);
-        for (var i = 0; i < 8; i += 1)
-            sink(context, p + "c" + ("h" ~ i), "f", covScr[i][0], covScr[i][1], f0, 1, fb + 1, M16);
-        finish(context, p);
+        join(context, p + "rj", qUnion([B(p + "a"), B(p + "r")]));
+        for (var i = 0; i < 4; i += 1)
+            sink(context, p + "d" + ("h" ~ i), "f", covScr[i][0], covScr[i][1], f0, 1, fb + 1, M16);
+        for (var i = 0; i < 2; i += 1)
+        {
+            cylF(context, p + "d" + ("wh" ~ i), webScr[i][0], webScr[i][1], f0 - 1, fb + 3, 1.18);
+            cylF(context, p + "d" + ("wk" ~ i), webScr[i][0], webScr[i][1], f0 - 1, f0 + 1.7, 2.6);
+        }
+        cut(context, p + "dk", B(p + "a"), B(p + "d"));
         label(context, B(p), "FN-112", "Rear cover", C_AL2, "Aluminium 6061-T6", AL);
 
         // ---- FN-113 bottom cover, with a rim, four bosses that clamp board A against the housing, and the purge port
@@ -1105,6 +1143,13 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             cylZ(context, p + "a" + ("w" ~ i), midScr[i][0], midScr[i][1], zg - 0.1, zc + 2.9, 3.3);
         }
         cylZ(context, p + "a" + "pw", purge[0], purge[1], zg - 0.1, zc + 5.2, 3.3);
+        ebox(context, p + "c" + "thin" + "a" + "o", "z", chinMouth, -1.75, zg - 0.3, zg + 0.5);           // thinner between the screws' bosses
+        for (var i = 0; i < 5; i += 1)
+        {
+            const c = i < 4 ? midScr[i] : purge;
+            cylZ(context, p + "c" + "thin" + "c" + ("b" ~ i), c[0], c[1], zg - 1, zg + 1, 3.9);
+        }
+        finish(context, p + "c" + "thin");
         for (var i = 0; i < 4; i += 1)
         {
             sink(context, p + "c" + ("e" ~ i), "z", chinScr[i][0], chinScr[i][1], zc, 1, zg + 1, M16);
@@ -1376,11 +1421,17 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         }
 
         // ---- hardware
-        for (var i = 0; i < 8; i += 1)
+        for (var i = 0; i < 4; i += 1)
         {
             p = id + ("rscr" ~ i);
             screwSunk(context, p, "f", covScr[i][0], covScr[i][1], f0, 1, 4, M16);
             shop(context, B(p), "FN-336", "Screw M1.6 x 4, countersunk, rear cover", C_STEEL, 0.07);
+        }
+        for (var i = 0; i < 2; i += 1)
+        {
+            p = id + ("wscr" ~ i);                  // its head's O-ring keeps the web's hole tight
+            screwF(context, p, webScr[i][0], webScr[i][1], f0 + 1.7, 4, 2.5, 1.6, 0.78);
+            shop(context, B(p), "FN-355", "Sealing screw M2 x 4, rear cover", C_STEEL, 0.28);
         }
         const sealed = function(p, x, f, len)       // a screw with an O-ring in a groove under its head, M2: APM Hexseal Seelskrew
             {
@@ -1427,9 +1478,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         }
 
         // ---- seals and the thermal window
-        for (var s in [1, -1])
-            rimRing(context, id + ("ringcam" ~ s), "f", camMouth(s), fb, 1, "FN-348", "O-ring 27 x 1, rear cover, camera");
-        rimRing(context, id + "ringcore", "f", coreMouth, fb, 1, "FN-348", "O-ring 27 x 1, rear cover, thermal core");
+        rimRing(context, id + "ringback", "f", backMouth, fb, 1, "FN-348", "O-ring 66 x 1, rear cover");
         rimRing(context, id + "ringchin", "z", chinMouth, zg, 1, "FN-349", "O-ring 72 x 1, bottom cover");
         rimRing(context, id + "ringkeys", "x", keyMouth, lidIn, -1, "FN-350", "O-ring 29 x 1, button lid");
         roundRing(context, id + "ringwin", "f", 0, tz, fw + 11.77, fw + 12.49, 10.77, 11.97, "FN-351", "O-ring 21 x 1, thermal window");
@@ -1471,6 +1520,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             const n = s > 0 ? "L" : "R";
             const ax = s * V(context, "ipd") / 2;   // the pod's axis
             const bx = s * BOOT[0];
+            const bz = BOOT[1] + up;
             const stadium = function(q, x, z, f0, f1, w, h) { rbox(context, q, x - w / 2, x + w / 2, f0, f1, z - h / 2, z + h / 2, h / 2 - 0.01, "f"); };
             const slant = function(q, w, h)         // between the two frames, at a slant that changes with the eye spacing
                 {
@@ -1483,41 +1533,41 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
                     skArc(sk, "r", { "start" : vector(w / 2 - r, r) * mm, "mid" : vector(w / 2, 0) * mm, "end" : vector(w / 2 - r, -r) * mm });
                     skArc(sk, "l", { "start" : vector(-w / 2 + r, r) * mm, "mid" : vector(-w / 2, 0) * mm, "end" : vector(-w / 2 + r, -r) * mm });
                     skSolve(sk);
-                    const way = P(bx, to, BOOT[1]) - P(ax, from, PODWAY);
+                    const way = P(bx, to, bz) - P(ax, from, PODWAY);
                     opExtrude(context, q + "ex", { "entities" : qSketchRegion(q + "sk"), "direction" : normalize(way), "endBound" : BoundingType.BLIND, "endDepth" : norm(way) });
                     opDeleteBodies(context, q + "del", { "entities" : qCreatedBy(q + "sk", EntityType.BODY) });
                 };
             p = id + ("boot" ~ n);
             const W = WAY[0] + 2.2;
             const H = WAY[1] + 2.2;
-            rbox(context, p + "a" + "f1", ax - 8.7, ax + 8.7, pf, pf + FLANGE, PODWAY - 4.3, PODWAY + 4.3, 2.5, "f");
+            rbox(context, p + "a" + "f1", ax - 8.7, ax + 8.7, pf, pf + FLANGE, PODWAY - 4.2, PODWAY + 4.2, 2.5, "f");
             stadium(p + "a" + "t1", ax, PODWAY, pf + 0.1, pf + FLANGE + FRAME, W, H);
             slant(p + "a" + "t", W, H);
-            stadium(p + "a" + "t2", bx, BOOT[1], cf - FLANGE - FRAME, cf - 0.1, W, H);
-            rbox(context, p + "a" + "f2", bx - 8.7, bx + 8.7, cf - FLANGE, cf, BOOT[1] - 4.3, BOOT[1] + 4.3, 2.5, "f");
+            stadium(p + "a" + "t2", bx, bz, cf - FLANGE - FRAME, cf - 0.1, W, H);
+            rbox(context, p + "a" + "f2", bx - 8.7, bx + 8.7, cf - FLANGE, cf, bz - 4.2, bz + 4.2, 2.5, "f");
             stadium(p + "c" + "t1", ax, PODWAY, pf - 1, pf + FLANGE + FRAME, WAY[0], WAY[1]);
             slant(p + "c" + "t", WAY[0], WAY[1]);
-            stadium(p + "c" + "t2", bx, BOOT[1], cf - FLANGE - FRAME, cf + 1, WAY[0], WAY[1]);
+            stadium(p + "c" + "t2", bx, bz, cf - FLANGE - FRAME, cf + 1, WAY[0], WAY[1]);
             for (var k in [1, -1])
             {
                 cylF(context, p + "c" + ("h1" ~ k), ax + k * WAY[2], PODWAY, pf - 1, pf + 2, 0.9);
-                cylF(context, p + "c" + ("h2" ~ k), bx + k * WAY[2], BOOT[1], cf - 2, cf + 1, 0.9);
+                cylF(context, p + "c" + ("h2" ~ k), bx + k * WAY[2], bz, cf - 2, cf + 1, 0.9);
             }
             finish(context, p);
             label(context, B(p), "FN-109", "Pod cable boot", C_SIL, "Silicone 40A", SIL);
             for (var e in [0, 1])
             {
                 const x = [ax, bx][e];
-                const z = [PODWAY, BOOT[1]][e];
+                const z = [PODWAY, bz][e];
                 const face = [pf + FLANGE, cf - FLANGE][e];                    // on the boot's flange
                 const out = [1, -1][e];
                 p = id + ("frame" ~ n ~ e);
-                rbox(context, p + "a" + "p", x - 8.7, x + 8.7, min(face, face + out * FRAME), max(face, face + out * FRAME), z - 4.3, z + 4.3, 2.5, "f");
+                rbox(context, p + "a" + "p", x - 8.7, x + 8.7, min(face, face + out * FRAME), max(face, face + out * FRAME), z - 4.2, z + 4.2, 2.5, "f");
                 stadium(p + "c" + "w", x, z, face - 3, face + 3, W + 0.4, H + 0.4);
                 for (var k in [1, -1])
                     sink(context, p + "c" + ("h" ~ k), "f", x + k * WAY[2], z, face + out * FRAME, -out, face - out, M16);
                 finish(context, p);
-                label(context, B(p), "FN-128", "Pod cable frame", C_STEEL, "Stainless steel 316", 7.95);
+                label(context, B(p), "FN-128", "Pod cable frame", C_AL2, "Aluminium 7075-T651", 2.81);
                 for (var k in [1, -1])
                 {
                     const q = id + ("fscr" ~ n ~ e ~ k);
@@ -1528,28 +1578,32 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
 
             p = id + ("pcab" ~ n);
             const to = s > 0 ? podA[0] : podA[1];
-            const low = zg + 1.25;                  // the bundle's middle where it lies on the bottom cover, below everything under board A
-            const lay = s > 0 ? [[39.5, 60.5], [39.5, 69.0], [36.0, 72.5], [28.0, 72.5], [24.6, 69.0], [24.6, 63.5], [26.2, 60.8], [29.0, 60.8]]
-                : [[-39.2, 60.5], [-39.2, 66.0], [-35.6, 69.6], [-28.4, 69.6], [-24.8, 66.0], [-24.8, 63.0], [-23.2, 61.6], [-18.6, 61.6]];
-            var way = [[ax, pf - 2.2, PODWAY], [ax, pf + 2.6, PODWAY], [bx, cf - 2.4, BOOT[1]], [bx, cf + 2.9, BOOT[1] - 0.5], [bx, cf + 5.9, low]];
+            const low = zg + up + 1.25;             // the bundle's middle where it lies on the bottom cover, below everything under board A
+            const bd = mz + up;                     // underside of board A
+            // the cable is a ready-made one, 100 mm +-5 from plug to plug: the loops take what the way doesn't need
+            const lay = s > 0 ? [[37.2, 60.2], [38.6, 64.2], [36.0, 68.4], [29.2, 68.6], [25.6, 65.6], [25.8, 62.0], [29.0, 60.8]]
+                : [[-37.2, 60.4], [-38.4, 64.0], [-35.8, 67.2], [-28.8, 67.4], [-25.0, 64.8], [-22.8, 61.6], [-18.6, 61.6]];
+            // in the pod the bundle goes round the end of board D's connector and over its small parts, on the wearer's left of each pod
+            const df = V(context, "d_rear") + 0.8;
+            const deep = df + 2.5;
+            var way = [[ax + 5.6, deep, -1.4], [ax + 9.6, deep, -1.4], [ax + 11.4, deep, -3.2], [ax + 11.4, deep, -14.2], [ax + 7.8, df + 0.6, -18.7], [ax + 2.6, df + 0.6, -18.7], [ax, pf - 1.6, PODWAY], [ax, pf + 2.6, PODWAY],
+                [bx, cf - 2.4, bz], [bx, cf + 2.9, bz - 0.5], [bx, cf + 5.9, low]];
             for (var q in lay)                      // the slack that lets board A and the pods' boards be plugged with their covers off
                 way = append(way, [q[0], q[1] + o, low]);
             cable(context, p, way, 1.1);
             // from the bundle the wires fan out and climb to the connector's mouth
             const q = to[1] + o - 3.1;
             const from = lay[size(lay) - 1][1] + o;
-            prism(context, p + "f" + "fan", "x", [[q, mz - 0.5], [q - 0.8, mz - 1.3], [from, low + 0.6], [from, low - 0.6], [q - 0.8, mz - 1.8], [q, mz - 0.92]], to[0] - 5.95, to[0] + 5.95);
-            // in the pod they come up flat from board D's lower connector, over the upper one
-            const df = V(context, "d_rear") + 0.8;
-            block(context, p + "g" + "flat", ax - 5.95, ax + 5.95, df + 0.62, df + 1.09, -5.28, 0.3);
-            prism(context, p + "g" + "over", "x", [[df + 0.62, 0.0], [df + 1.1, 0.6], [df + 1.1, 7.6], [df + 1.9, 7.6], [df + 1.9, 0.3], [df + 1.09, -0.4]], ax - 5.95, ax + 5.95);
-            prism(context, p + "g" + "in", "z", [[ax - 5.95, df + 1.1], [ax + 5.95, df + 1.1], [ax + 4.6, df + 1.9], [ax + 1.0, df + 3.0], [ax - 1.0, df + 3.0], [ax - 4.6, df + 1.9]], 7.5, PODWAY + 0.9);
+            prism(context, p + "f" + "fan", "x", [[q, bd - 0.5], [q - 0.8, bd - 1.3], [from, low + 0.6], [from, low - 0.6], [q - 0.8, bd - 1.8], [q, bd - 0.92]], to[0] - 5.95, to[0] + 5.95);
+            // on board D they leave the connector flat, upwards, and gather into the bundle
+            block(context, p + "g" + "flat", ax - 5.95, ax + 5.95, df + 0.62, df + 1.09, -5.28, -3.0);
+            prism(context, p + "g" + "in", "f", [[ax - 5.95, -3.6], [ax + 5.95, -3.6], [ax + 9.0, -2.4], [ax + 9.0, -0.4], [ax + 5.6, -0.4]], df + 0.62, df + 1.6);
             join(context, p + "fj", qUnion([B(p + "a"), B(p + "f"), B(p + "g")]));
             label(context, B(p), "FN-203", "Pod cable, micro-coax", C_SIL, "Cable", 1.8);
             for (var e in [0, 1])                   // the second barrier: a leaking boot floods neither the pod nor the housing
             {
                 const q = id + ("fill" ~ n ~ e);
-                stadium(q + "a" + "s", [ax, bx][e], [PODWAY, BOOT[1]][e], [pf - 1.2, cf - FLANGE][e], [pf + FLANGE, cf + 1.5][e], WAY[0], WAY[1]);
+                stadium(q + "a" + "s", [ax, bx][e], [PODWAY, bz][e], [pf - 1.2, cf - FLANGE][e], [pf + FLANGE, cf + 1.5][e], WAY[0], WAY[1]);
                 opBoolean(context, q + "k", { "tools" : B(p), "targets" : B(q + "a"), "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
                 label(context, B(q), "FN-139", "Pod cable seal, silicone filling", [0.86, 0.80, 0.68, 1], "Silicone, soft, two parts", SIL);
             }
@@ -1586,33 +1640,34 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
 
         // ---- FN-140 flaps before the low-light lenses. Closed, the 1.5 mm hole gives the camera a depth of focus from a rifle's rear sight to far off, and
         // the windows are covered on the way; open, a flap lies on the housing's top. Each turns on a shoulder screw in the bridge's side
+        const ez = cz + up;                         // the cameras' height
         for (var s in [1, -1])
         {
             const n = s > 0 ? "L" : "R";
-            const pivot = [FLAP[0] + o, FLAP[1]];
+            const pivot = [FLAP[0] + o, FLAP[1] + up];
             const x = s * cx;
             const g0 = V(context, "lens_front") + 2.1;                         // closed, on the window's cap
             p = id + ("flap" ~ n);
-            cylF(context, p + "a" + "d", x, cz, g0, g0 + 1.4, 11.5);
-            prism(context, p + "a" + "arm", "x", [[g0, cz + 7], [g0 + 1.4, cz + 7], [g0 + 1.4, pivot[1] - 0.5], [pivot[0] + 1.6, pivot[1] + 2.7], [pivot[0], pivot[1]],
+            cylF(context, p + "a" + "d", x, ez, g0, g0 + 1.4, 11.5);
+            prism(context, p + "a" + "arm", "x", [[g0, ez + 7], [g0 + 1.4, ez + 7], [g0 + 1.4, pivot[1] - 0.5], [pivot[0] + 1.6, pivot[1] + 2.7], [pivot[0], pivot[1]],
                     [pivot[0] - 0.5, pivot[1] - 2.9], [g0, pivot[1] - 3.6]], x - 5.4, x + 5.4);
             cylX(context, p + "a" + "hub", pivot[0], pivot[1], x - 5.4, x + 5.4, 3.2);
-            rbox(context, p + "a" + "tab", x - 5, x + 5, g0 + 1, g0 + 3.4, cz - 10.2, cz - 8.6, 0.7, "f");             // for a gloved finger
+            rbox(context, p + "a" + "tab", x - 5, x + 5, g0 + 1, g0 + 3.4, ez - 10.2, ez - 8.6, 0.7, "f");             // for a gloved finger
             for (var k in [1, -1])                  // room for the spot light's barrel, on both sides so that one flap serves left and right
-                cylF(context, p + "c" + ("s" ~ k), x + k * (cx - SPOT[0]), SPOT[1], g0 - 1, g0 + 1.45, 6.0);
+                cylF(context, p + "c" + ("s" ~ k), x + k * (cx - SPOT[0]), SPOT[1] + up, g0 - 1, g0 + 1.45, 6.0);
             cylX(context, p + "c" + "h", pivot[0], pivot[1], x - 6, x + 6, 2.03);
-            cylF(context, p + "c" + "hole", x, cz, g0 - 1, g0 + 3, 0.75);
-            fCone(context, p + "c" + "in", { "bottomCenter" : P(x, g0 - 0.01, cz), "topCenter" : P(x, g0 + 0.55, cz), "bottomRadius" : 1.42 * mm, "topRadius" : 0.75 * mm });
-            fCone(context, p + "c" + "out", { "bottomCenter" : P(x, g0 + 0.85, cz), "topCenter" : P(x, g0 + 1.41, cz), "bottomRadius" : 0.75 * mm, "topRadius" : 1.42 * mm });
+            cylF(context, p + "c" + "hole", x, ez, g0 - 1, g0 + 3, 0.75);
+            fCone(context, p + "c" + "in", { "bottomCenter" : P(x, g0 - 0.01, ez), "topCenter" : P(x, g0 + 0.55, ez), "bottomRadius" : 1.42 * mm, "topRadius" : 0.75 * mm });
+            fCone(context, p + "c" + "out", { "bottomCenter" : P(x, g0 + 0.85, ez), "topCenter" : P(x, g0 + 1.41, ez), "bottomRadius" : 0.75 * mm, "topRadius" : 1.42 * mm });
             finish(context, p);
             opTransform(context, p + "open", { "bodies" : B(p), "transform" : rotationAround(line(P(x, pivot[0], pivot[1]), vector(1, 0, 0)), -FLAP_OPEN * degree) });
             label(context, B(p), "FN-140", "Lens flap with a 1.5 mm hole", C_DARK, "PA12, black", 1.01);
             p = id + ("fpin" ~ n);
             cylX(context, p + "a" + "s", pivot[0], pivot[1], s > 0 ? 16.5 : -36.5, s > 0 ? 36.5 : -16.5, 1.99);
-            cylX(context, p + "a" + "t", pivot[0], pivot[1], s > 0 ? 9.6 : -16.6, s > 0 ? 16.6 : -9.6, 1.24);
-            cylX(context, p + "a" + "h", pivot[0], pivot[1], s > 0 ? 36.49 : -39.5, s > 0 ? 39.5 : -36.49, 3.5);
+            cylX(context, p + "a" + "t", pivot[0], pivot[1], s > 0 ? 12.5 : -16.6, s > 0 ? 16.6 : -12.5, 1.24);
+            cylX(context, p + "a" + "h", pivot[0], pivot[1], s > 0 ? 36.49 : -38.5, s > 0 ? 38.5 : -36.49, 3.0);
             finish(context, p);
-            shop(context, B(p), "FN-363", "Shoulder screw 4 x 20, M3", C_STEEL, 2.9);
+            shop(context, B(p), "FN-363", "Shoulder screw 4 x 20, M3", C_STEEL, 2.6);
             p = id + ("fspr" ~ n);
             cylX(context, p + "a" + "o", pivot[0], pivot[1], s > 0 ? 16.6 : x + 5.45, s > 0 ? x - 5.45 : -16.6, 2.75);
             cylX(context, p + "c" + "i", pivot[0], pivot[1], s > 0 ? 16 : x + 5, s > 0 ? x - 5 : -16, 2.25);
@@ -1626,16 +1681,16 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             screwZ(context, p, holes[i][0], holes[i][1], z0 + 1.7, 4.76, 2.6, 1.25, 1.1);        // no higher than the recess: the mount slides over them
             shop(context, B(p), "FN-329", "Shoe screw", C_STEEL, 0.4);
             p = id + ("ascr" ~ i);
-            screwSunk(context, p, "z", ARM[i][0], ARM[i][1] + o, zb - 3, 1, 8, M25);
+            screwSunk(context, p, "z", ARM[i][0], ARM[i][1] + o, zt + up + ARM[i][2], -1, 8, M25);
             shop(context, B(p), "FN-339", "Screw M2.5 x 8, countersunk", C_STEEL, 0.29);
             p = id + ("fscrew" ~ i);
-            screwZ(context, p, FOOT[i][0], FOOT[i][1] + o, zt + 2, 6, 2.5, 2.1, 1.0);
+            screwZ(context, p, FOOT[i][0], FOOT[i][1] + o, zt + up + 2.2, 6, 2.5, 2.1, 1.0);
             shop(context, B(p), "FN-341", "Screw M2.5 x 6, pan head", C_STEEL, 0.36);
         }
         for (var i = 0; i < 2; i += 1)
         {
             p = id + ("dowel" ~ i);
-            cylZ(context, p + "a" + "r", DOWEL[i][0], DOWEL[i][1] + o, zb - 2.9, zb + 3.1, 0.995);
+            cylZ(context, p + "a" + "r", DOWEL[i][0], DOWEL[i][1] + o, zt + up - 3.1, zt + up + 2.9, 0.995);
             shop(context, B(p), "FN-342", "Dowel pin 2 x 6", C_STEEL, 0.15);
         }
         for (var s in [1, -1])
@@ -1653,11 +1708,12 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             };
         at("slide", "carrier", 0, p2[0], p2[1], vector(0, 1, 0), vector(1, 0, 0));
         at("eyes", "body", 0, 0, 0, vector(1, 0, 0), vector(0, 0, 1));
-        at("camL", "body", cx, fw + o - 2, cz, vector(1, 0, 0), vector(0, 0, 1));
-        at("camR", "body", -cx, fw + o - 2, cz, vector(1, 0, 0), vector(0, 0, 1));
+        at("camL", "body", cx, fw + o - 2, ez, vector(1, 0, 0), vector(0, 0, 1));
+        at("camR", "body", -cx, fw + o - 2, ez, vector(1, 0, 0), vector(0, 0, 1));
     }, { draw : PodDraw.ALL });
 
-// ================================================================ battery pack, about its own origin; f = 0 is the face on the helmet
+// ================================================================ battery pack, about its own origin; f = 0 is its middle on the helmet
+// Four cells stand side by side, two and two, in an arc round the helmet: the outer pair lies 4.2 mm nearer to the head. Board E hangs below them
 annotation { "Feature Type Name" : "Battery pack" }
 export const batteryPack = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
@@ -1666,94 +1722,143 @@ export const batteryPack = defineFeature(function(context is Context, id is Id, 
         definition.draw is PodDraw;
     }
     {
-        const hx = 38.5;
-        const z0 = -34;
-        const z1 = 33;
-        const T = 27;
-        const w = 1.4;
-        const split = 20.4;                         // rim of the tray, ahead of the cells' tabs
+        const hx = 45;
+        const z0 = -47;
+        const z1 = 47;
+        const w = 1.2;
+        const cells = [[-32.8, 7.95], [-11.1, 12.15], [11.1, 12.15], [32.8, 7.95]];     // axes: x and f
+        const cr = 10.95;                           // radius of their seats
+        const cz0 = z0 + 20.3;                      // from here
+        const cz1 = cz0 + 70;                       // to here
+        const T = cells[1][1] + cr + w;             // the pack's outer face
+        const split = 16;                           // rim of the tray
         const mouth = [w - hx, hx - w, z0 + w, z1 - w, 3.8];                       // its opening, closed by the lid's rim
-        const cells = [20, -2];
-        const ears = [[41.1, 24], [-41.1, 24], [30, z0 - 2.4], [-30, z0 - 2.4]];   // lid screws, outside the O-ring
-        const bx = -6;                              // board E's middle: beside it the cable's socket has room for its wires
-        const sock = [11.6, z0 + 11.8];             // the socket's axis on the wearer's right side: f and z
-        const turn = 200;                           // its cable leaves forwards, along the helmet, and 20 degrees down
-        const usb = [bx, 12.55];                    // the charging socket: x and f
-        const vent = [18, z0 + 11];                 // the umbrella valve in the lid: x and z
+        const ears = [[hx + 2.4, z0 + 31], [-hx - 2.4, z0 + 31], [hx + 2.4, z1 - 14], [-hx - 2.4, z1 - 14], [22, z0 - 2.4], [-33, z0 - 2.4], [22, z1 + 2.4], [-22, z1 + 2.4]];     // lid screws, outside the O-ring
+        const bx = -8;                              // board E's middle: beside it the cable's socket has room for its wires
+        const bf = 5.05;                            // its rear face
+        const sock = [6.4, z0 + 11.8];              // the socket's axis on the wearer's right side: f and z
+        const turn = 120;                           // its cable leaves forwards and 60 degrees up, straight to where the run above the helmet's rail begins
+        const usb = [bx, bf + 2.95];                // the charging socket: x and f
+        const vent = [0, z0 + 11];                  // the umbrella valve in the lid: x and z
+        // outlines [x, f] seen from above: the side to the helmet and the outer side, each moved inwards by g. Flat over the inner cells, then along the
+        // line that touches an inner and an outer cell
+        const lean = atan2(cells[1][1] - cells[0][1], cells[3][0] - cells[2][0]);
+        const arc = function(g, out)
+            {
+                const R = cr + w - g;
+                const c1 = cells[2];
+                const c2 = cells[3];
+                const k = tan(lean);
+                const side = hx - g;
+                var right = [];
+                if (out)
+                {
+                    const f1 = c2[1] + R / cos(lean) + k * c2[0];               // the leaning line at x = 0
+                    const flat = c1[1] + R;
+                    right = [[(f1 - flat) / k, flat], [side - 1.2, f1 - k * (side - 1.2)], [side, f1 - k * (side - 1.2) - 1.2], [side, split - 3]];
+                }
+                else
+                {
+                    const f1 = c2[1] - R / cos(lean) + k * c2[0];
+                    const flat = c1[1] - R;
+                    const f2 = c2[1] - R / cos(50 * degree) - tan(50 * degree) * c2[0];        // round the outer cell at 50 degrees
+                    const x = (f1 - f2) / (tan(50 * degree) + k);
+                    right = [[(f1 - flat) / k, flat], [x, f1 - k * x], [side, f2 + tan(50 * degree) * side], [side, split + 3]];
+                }
+                return concatenateArrays([right, mapArray(reverse(right), function(q) { return [-q[0], q[1]]; })]);
+            };
+        const both = function(q, from, to, m, g, d0, d1, pts)      // that outline, with the corners of outline m seen from outside
+            {
+                prism(context, q + "p", "z", pts, from, to);
+                ebox(context, q + "m", "f", m, g, d0, d1);
+                opBoolean(context, q + "i", { "tools" : qUnion([B(q + "p"), B(q + "m")]), "operationType" : BooleanOperationType.INTERSECTION });
+            };
+        const shell = [-hx, hx, z0, z1, 5.2];
+        const floorAt = function(x) { return min(0, cells[2][1] - cr - w - tan(lean) * (abs(x) - 9.9)); };        // the tray's outer face towards the helmet, below the cells
         const earAt = function(q, from, to)
             {
-                for (var i = 0; i < 4; i += 1)
+                for (var i = 0; i < size(ears); i += 1)
                 {
                     const x = ears[i][0];
                     const z = ears[i][1];
                     cylF(context, q + ("b" ~ i), x, z, from, to, 2.9);
-                    if (i < 2)
-                        block(context, q + ("bb" ~ i), min(x, x * 0.9), max(x, x * 0.9), from, to, z - 2.9, z + 2.9);
+                    if (i < 4)
+                        block(context, q + ("bb" ~ i), min(x, x * 0.92), max(x, x * 0.92), from, to, z - 2.9, z + 2.9);
                     else
-                        block(context, q + ("bb" ~ i), x - 2.9, x + 2.9, from, to, z, z0 + 1);
+                        block(context, q + ("bb" ~ i), x - 2.9, x + 2.9, from, to, min(z, z * 0.96), max(z, z * 0.96));
                 }
-            };
-        const ribs = function(q, from, to)          // they bear on the cells, so that these carry the water's weight on the flat faces
-            {
-                for (var x in [-30, -10, 10, 30])
-                    block(context, q + ("s" ~ x), x - 1, x + 1, from, to, -12, 30);
             };
 
         // ---- FN-131 tray
         var p = id + "tray";
-        rbox(context, p + "a" + "o", -hx, hx, 0, split, z0, z1, 5.2, "f");
-        cylX(context, p + "a" + "sock", sock[0], sock[1], hx - 1, hx + 0.6, 8);
-        cylZ(context, p + "a" + "neck", usb[0], 12, z0 - 6, z0 + 0.5, 8);          // for the cap over the charging socket, M16 x 1
-        ebox(context, p + "c" + "i", "f", mouth, 0, w, split + 1);
-        finish(context, p);
-        rbox(context, p + "l" + "floor", usb[0] - 8.5, usb[0] + 8.5, w - 0.1, 16.8, z0 + w - 0.1, z0 + 2.0, 1.5, "z");       // under the charging plug
-        ribs(p + "l", w - 0.5, 8);
-        earAt(p + "l" + "e", 13, split);
-        for (var s in [1, -1])                  // posts for board E
-            cylF(context, p + "l" + ("p" ~ s), bx + s * 25, z0 + 9.8, w - 0.5, 9.6, 2.4);
-        for (var s in [1, -1])                  // strap loops for the helmet's rear webbing
-            block(context, p + "l" + ("loop" ~ s), s > 0 ? hx - 1 : -hx - 5, s > 0 ? hx + 5 : -hx + 1, 0, 3.5, -12, 18);
-        join(context, p + "lj", qUnion([B(p + "a"), B(p + "l")]));
-        for (var i = 0; i < 2; i += 1)
-            cylX(context, p + "d" + ("cell" ~ i), T / 2, cells[i], -hx + w, hx - w, 10.95);
+        both(p + "o", z0, z1, shell, 0, -12, split, arc(0, false));
+        cylX(context, p + "l" + "sock", sock[0], sock[1], hx - 1, hx + 0.6, 8);
+        cylZ(context, p + "l" + "neck", usb[0], usb[1], z0 - 6, z0 + 0.5, 8);      // for the cap over the charging socket, M16 x 1
+        earAt(p + "l" + "e", split - 7.4, split);
+        for (var s in [1, -1])                      // strap loops for the helmet's rear webbing
+            block(context, p + "l" + ("loop" ~ s), s > 0 ? hx - 1 : -hx - 5, s > 0 ? hx + 5 : -hx + 1, 4.2, 7.7, -8, 22);
+        for (var k in [["port", 0, 3.0, shell], ["i2", w, 2.0, mouth]])            // the corner that holds the socket is a box, outside and inside
+        {
+            const g = k[1];
+            rbox(context, p + k[0] + "p", hx - 14 + g, hx - g, sock[0] - 8.6 + g, split - 0.01 + g, z0 + g, z0 + 22.0 - g, k[2], "f");
+            ebox(context, p + k[0] + "m", "f", k[3], 0, -12, split + 5);
+            opBoolean(context, p + k[0] + "i", { "tools" : qUnion([B(p + k[0] + "p"), B(p + k[0] + "m")]), "operationType" : BooleanOperationType.INTERSECTION });
+        }
+        join(context, p + "lj", qUnion([B(p + "o"), B(p + "l"), B(p + "port")]));
+        both(p + "i", z0 + w, z1 - w, mouth, 0, -12, split + 1, arc(w, false));
+        cut(context, p + "ik", B(p + "o"), qUnion([B(p + "i"), B(p + "i2")]));
+        for (var s in [1, -1])                      // posts for board E
+            cylF(context, p + "m" + ("p" ~ s), bx + s * 25, z0 + 9.8, floorAt(abs(bx + s * 25) - 2.4) + 0.6, bf, 2.4);
+        rbox(context, p + "m" + "floor", usb[0] - 8.5, usb[0] + 8.5, 0.2, 13.4, z0 + w - 0.1, z0 + 2.0, 1.5, "z");       // under the charging plug
+        for (var i = 0; i < 6; i += 1)              // saddles that keep the cells apart
+        {
+            const x = [-21.95, 0, 21.95][i % 3];
+            const z = i < 3 ? cz0 + 8 : cz1 - 14;
+            block(context, p + "m" + ("s" ~ i), x - 2.6, x + 2.6, floorAt(abs(x) - 2.6) + 0.4, i % 3 == 1 ? 5.0 : 2.8, z, z + 6);
+        }
+        join(context, p + "mj", qUnion([B(p + "o"), B(p + "m")]));
         for (var s in [1, -1])
         {
-            cylF(context, p + "d" + ("et" ~ s), bx + s * 25, z0 + 9.8, 4, 10, 0.8);
-            block(context, p + "d" + ("sl" ~ s), s > 0 ? hx + 0.8 : -hx - 3.2, s > 0 ? hx + 3.2 : -hx - 0.8, -1, 5, -10, 16);
+            cylF(context, p + "d" + ("et" ~ s), bx + s * 25, z0 + 9.8, bf - 5.2, bf + 1, 0.8);
+            block(context, p + "d" + ("sl" ~ s), s > 0 ? hx + 0.8 : -hx - 3.2, s > 0 ? hx + 3.2 : -hx - 0.8, 3, 9, -6, 20);
         }
         for (var i = 0; i < 4; i += 1)
-            cylF(context, p + "d" + ("t" ~ i), ears[i][0], ears[i][1], 14.2, split + 1, 0.8);
-        rbox(context, p + "d" + "usb", usb[0] - 4.8, usb[0] + 4.8, 10.65, 14.45, z0 - 1, z0 + 2.5, 1.5, "z");
-        rbox(context, p + "d" + "plug", usb[0] - 6.5, usb[0] + 6.5, 8.3, 15.8, z0 - 7, z0 + 1.0, 2.5, "z");          // so that a plug seats fully
+            cylZ(context, p + "d" + ("cell" ~ i), cells[i][0], cells[i][1], cz0 - 0.4, cz1 + 0.4, cr);
+        for (var i = 0; i < size(ears); i += 1)
+            cylF(context, p + "d" + ("t" ~ i), ears[i][0], ears[i][1], split - 6.2, split + 1, 0.8);
+        rbox(context, p + "d" + "usb", usb[0] - 4.8, usb[0] + 4.8, usb[1] - 1.9, usb[1] + 1.9, z0 - 1, z0 + 2.5, 1.5, "z");
+        rbox(context, p + "d" + "plug", usb[0] - 6.5, usb[0] + 6.5, usb[1] - 3.75, usb[1] + 3.75, z0 - 7, z0 + 1.0, 2.5, "z");          // so that a plug seats fully
         cylX(context, p + "h" + "hole", sock[0], sock[1], hx - 4, hx + 2, 4.55);
         prism(context, p + "e" + "flat", "x", socketFlat(sock, turn, 3.45), hx - 5, hx + 3);
         cut(context, p + "hk", B(p + "h"), B(p + "e"));
-        cut(context, p + "dk", B(p + "a"), qUnion([B(p + "d"), B(p + "h")]));
+        cut(context, p + "dk", B(p + "o"), qUnion([B(p + "d"), B(p + "h")]));
         label(context, B(p), "FN-131", "Battery tray", C_AL, "Aluminium 6061-T6", AL);
 
-        // ---- FN-132 lid: a rim with an O-ring, ribs over the cells, and a seat for the vent
+        // ---- FN-132 lid: a rim with an O-ring, ribs between the cells, and a seat for the vent
         p = id + "lid";
-        rbox(context, p + "a" + "o", -hx, hx, split, split + 1.8, z0, z1, 5.2, "f");
-        rbox(context, p + "a" + "o2", 1.5 - hx, hx - 1.5, split + 1.7, T, z0 + 1.5, z1 - 1.5, 3.7, "f");
-        ebox(context, p + "c" + "i", "f", mouth, -RIM[3], split - 1, T - w);
-        finish(context, p);
-        earAt(p + "l" + "e", split, split + 3);
-        ribs(p + "l" + "r", split + 0.5, T - 1);
+        both(p + "o", z0, z1, shell, 0, split, split + 1.8, arc(0, true));
+        both(p + "o2", z0, z1, shell, -1.5, split + 1.7, T + 2, arc(0, true));
+        join(context, p + "oj", qUnion([B(p + "o"), B(p + "o2")]));
+        both(p + "i", z0, z1, mouth, -RIM[3], split - 1, T + 2, arc(w, true));
+        cut(context, p + "ik", B(p + "o"), B(p + "i"));
+        earAt(p + "l" + "e", split, split + 2.4);
+        for (var x in [-21.95, 0, 21.95])
+            block(context, p + "l" + ("s" ~ x), x - 0.6, x + 0.6, T - w - 4.2 - (abs(x) < 1 ? 0 : 2.0), T - w - (abs(x) < 1 ? -0.3 : 1.2), cz0 + 0.5, cz1 - 0.5);
         cylF(context, p + "l" + "v", vent[0], vent[1], T - 5.5, T - 0.5, 9.6);
         rim(context, p + "l" + "rim", "f", mouth, split, -1);
-        join(context, p + "lj", qUnion([B(p + "a"), B(p + "l")]));
-        for (var i = 0; i < 2; i += 1)
-            cylX(context, p + "d" + ("cell" ~ i), T / 2, cells[i], -35.6, 35.6, 10.95);
+        join(context, p + "lj", qUnion([B(p + "o"), B(p + "l")]));
         for (var i = 0; i < 4; i += 1)
+            cylZ(context, p + "d" + ("cell" ~ i), cells[i][0], cells[i][1], cz0 - 0.4, cz1 + 0.4, cr);
+        for (var i = 0; i < size(ears); i += 1)
         {
             cylF(context, p + "d" + ("s" ~ i), ears[i][0], ears[i][1], split - 1, T + 1, 1.1);
-            cylF(context, p + "d" + ("h" ~ i), ears[i][0], ears[i][1], split + 3, T + 1, 2.9);
+            cylF(context, p + "d" + ("h" ~ i), ears[i][0], ears[i][1], split + 2.4, T + 1, 2.9);
         }
         cylF(context, p + "d" + "v", vent[0], vent[1], T - 4.0, T + 1, 8.0);                                         // the valve lies in here, under its cover
         cylF(context, p + "d" + "vs", vent[0], vent[1], T - 6, T + 1, 1.6);
         for (var i = 0; i < 6; i += 1)
             cylF(context, p + "d" + ("vh" ~ i), vent[0] + 3.8 * cos(i * 60 * degree), vent[1] + 3.8 * sin(i * 60 * degree), T - 6, T + 1, 0.9);
-        cut(context, p + "dk", B(p + "a"), B(p + "d"));
+        cut(context, p + "dk", B(p + "o"), B(p + "d"));
         label(context, B(p), "FN-132", "Battery lid", C_AL2, "Aluminium 6061-T6", AL);
 
         // ---- FN-138 cover over the vent, pressed in
@@ -1766,51 +1871,81 @@ export const batteryPack = defineFeature(function(context is Context, id is Id, 
 
         // ---- FN-135 cap over the charging socket, with an O-ring on the neck's end
         p = id + "cap";
-        cylZ(context, p + "a" + "o", usb[0], 12, z0 - 8.5, z0 - 0.3, 9.4);
-        cylZ(context, p + "c" + "t", usb[0], 12, z0 - 6.8, z0 + 1, 8.03);
+        cylZ(context, p + "a" + "o", usb[0], usb[1], z0 - 8.5, z0 - 0.3, 9.4);
+        cylZ(context, p + "c" + "t", usb[0], usb[1], z0 - 6.8, z0 + 1, 8.03);
         for (var i = 0; i < 18; i += 1)
-            cylZ(context, p + "c" + ("k" ~ i), usb[0] + 9.8 * cos(i * 20 * degree), 12 + 9.8 * sin(i * 20 * degree), z0 - 9, z0 + 1, 0.7);
+            cylZ(context, p + "c" + ("k" ~ i), usb[0] + 9.8 * cos(i * 20 * degree), usb[1] + 9.8 * sin(i * 20 * degree), z0 - 9, z0 + 1, 0.7);
         finish(context, p);
         label(context, B(p), "FN-135", "Charging cap, battery pack", C_AL2, "Aluminium 6061-T6", AL);
 
         if (definition.draw == PodDraw.MADE)
             return;
 
-        rimRing(context, id + "ringlid", "f", mouth, split, -1, "FN-360", "O-ring 82 x 1, battery lid");
-        roundRing(context, id + "ringcap", "z", usb[0], 12, z0 - 6.79, z0 - 6.01, 6.9, 7.9, "FN-361", "O-ring 14 x 1, charging cap");
+        rimRing(context, id + "ringlid", "f", mouth, split, -1, "FN-360", "O-ring 107 x 1, battery lid");
+        roundRing(context, id + "ringcap", "z", usb[0], usb[1], z0 - 6.79, z0 - 6.01, 6.9, 7.9, "FN-361", "O-ring 14 x 1, charging cap");
         p = id + "valve";
         cylF(context, p + "a" + "u", vent[0], vent[1], T - 3.98, T - 3.0, 6.25);
         cylF(context, p + "a" + "s", vent[0], vent[1], T - 9.0, T - 3.5, 1.55);
         finish(context, p);
         shop(context, B(p), "FN-362", "Umbrella valve 12.5 mm, vent", C_SIL, 0.2);
-        for (var i = 0; i < 2; i += 1)
+        for (var i = 0; i < 4; i += 1)
         {
             p = id + ("cell" ~ i);
-            cylX(context, p + "a" + "c", T / 2, cells[i], -35.0, 35.0, 10.775);
+            cylZ(context, p + "a" + "c", cells[i][0], cells[i][1], cz0, cz1, 10.775);
             shop(context, B(p), "FN-316", "Cell 21700 INR21700-P50B", C_CELL, 71);
-            for (var s in [1, -1])
-            {
-                p = id + ("tab" ~ i ~ (s > 0 ? "L" : "R"));
-                block(context, p + "a" + "t", s > 0 ? 35.02 : -35.2, s > 0 ? 35.2 : -35.02, T / 2 - 4, T / 2 + 4, cells[i] - 6, cells[i] + 6);
-                label(context, B(p), "FN-317", "Nickel tab", C_STEEL, "Nickel", 8.9);
-            }
+        }
+        // the wearer's left pair stands with its plus up, the right pair with its minus: two strips at the top are the battery's ends, one below joins
+        // both pairs and is their middle
+        for (var i = 0; i < 3; i += 1)
+        {
+            p = id + ("strip" ~ i);
+            const from = [cells[0], cells[2], cells[0]][i];
+            const to = [cells[1], cells[3], cells[3]][i];
+            const at = [cz1 + 0.02, cz1 + 0.02, cz0 - 0.22][i];
+            var pts = [[from[0] - 4.5, from[1]]];
+            for (var c in cells)
+                if (c[0] >= from[0] && c[0] <= to[0])
+                    pts = append(pts, [c[0], c[1]]);
+            pts = append(pts, [to[0] + 4.5, to[1]]);
+            const up_ = mapArray(pts, function(q) { return [q[0], q[1] + 4]; });
+            const down = mapArray(reverse(pts), function(q) { return [q[0], q[1] - 4]; });
+            prism(context, p + "a" + "s", "z", concatenateArrays([up_, down]), at, at + 0.2);
+            if (i < 2)                              // a tab for the wire
+                block(context, p + "a" + "t", (i == 0 ? -24.2 : 24.2) - 2.5, (i == 0 ? -24.2 : 24.2) + 2.5, 12.5, 18.2, at, at + 0.2);
+            finish(context, p);
+            label(context, B(p), "FN-317", ["Nickel strip, battery plus", "Nickel strip, battery minus", "Nickel strip, middle of the battery"][i], C_STEEL, "Nickel", 8.9);
+        }
+        for (var i = 0; i < 2; i += 1)              // insulation over the strips
+        {
+            p = id + ("fish" ~ i);
+            const at = [cz1 + 0.25, cz0 - 0.65][i];
+            both(p + "o", at, at + 0.4, [2.1 - hx, hx - 2.1, z0 + 2, z1 - 2, 3], 0, -12, split + 9, concatenateArrays([
+                            [[9.93, 1.6], [37.3, -3.6], [42.6, 3.6], [41.4, 13], [38, 17.0], [12.3, 22.4]], [[-12.3, 22.4], [-38, 17.0], [-41.4, 13], [-42.6, 3.6], [-37.3, -3.6], [-9.93, 1.6]]]));
+            if (i == 1)
+                block(context, p + "h" + "v", vent[0] - 6, vent[0] + 6, 18.2, 25, at - 1, at + 2);                  // the lower one ends before the vent
+            for (var h in i == 0 ? [] : [[-24.2, 17.3, 1.2], [24.2, 17.3, 1.2], [-15.5, 9.4, 0.9]])              // and the wires pass it
+                cylZ(context, p + "h" + ("w" ~ h[0]), h[0], h[1], at - 1, at + 2, h[2]);
+            if (i == 1)
+                cut(context, p + "k", B(p + "o"), B(p + "h"));
+            label(context, B(p), "FN-365", "Insulating board, battery cells", [0.42, 0.47, 0.40, 1], "Vulcanised fibre", 1.2);
         }
         p = id + "be";
-        rbox(context, p + "a" + "p", bx - 28, bx + 28, 9.6, 10.8, z0 + 2.2, z0 + 17.4, 1.5, "f");
+        rbox(context, p + "a" + "p", bx - 28, bx + 28, bf, bf + 1.2, z0 + 2.2, z0 + 17.4, 1.5, "f");
         for (var s in [1, -1])
-            cylF(context, p + "c" + ("h" ~ s), bx + s * 25, z0 + 9.8, 9, 12, 1.1);
+            cylF(context, p + "c" + ("h" ~ s), bx + s * 25, z0 + 9.8, bf - 1, bf + 2, 1.1);
         finish(context, p);
         label(context, B(p), "FN-208", "Board E, battery", C_PCB, "FR4", FR4);
         p = id + "bep";
-        block(context, p + "a" + "chg", bx - 14, bx - 10, 10.8, 11.8, z0 + 8, z0 + 12);
-        block(context, p + "a" + "ind", bx - 20.5, bx - 15.5, 10.8, 13.8, z0 + 7.5, z0 + 12.5);
-        block(context, p + "a" + "prot", bx + 8, bx + 12, 10.8, 11.8, z0 + 9, z0 + 12);
+        const bt = bf + 1.2;
+        block(context, p + "a" + "chg", bx - 14, bx - 10, bt, bt + 1, z0 + 8, z0 + 12);
+        block(context, p + "a" + "ind", bx - 20.5, bx - 15.5, bt, bt + 3, z0 + 7.5, z0 + 12.5);
+        block(context, p + "a" + "prot", bx + 8, bx + 12, bt, bt + 1, z0 + 9, z0 + 12);
         const names = { "chg" : "Charger", "ind" : "Charger inductor", "prot" : "Protection and gauge" };
         for (var k in ["chg", "ind", "prot"])
             label(context, B(p + "a" + k), "FN-208", names[k], C_CHIP, "Mixed", 2.2);
         p = id + "usbsocket";
-        rbox(context, p + "a" + "b", bx - 4.47, bx + 4.47, 10.95, 14.15, z0 + 0.8, z0 + 8.15, 1.4, "z");
-        rbox(context, p + "c" + "in", bx - 4.17, bx + 4.17, 11.27, 13.83, z0, z0 + 7.0, 1.2, "z");
+        rbox(context, p + "a" + "b", usb[0] - 4.47, usb[0] + 4.47, usb[1] - 1.6, usb[1] + 1.6, z0 + 0.8, z0 + 8.15, 1.4, "z");
+        rbox(context, p + "c" + "in", usb[0] - 4.17, usb[0] + 4.17, usb[1] - 1.28, usb[1] + 1.28, z0, z0 + 7.0, 1.2, "z");
         finish(context, p);
         label(context, B(p), "FN-208", "USB-C connector", C_STEEL, "Mixed", 2.2);
 
@@ -1819,21 +1954,32 @@ export const batteryPack = defineFeature(function(context is Context, id is Id, 
         socketParts(context, id, sock, hx - w, 1, w + 0.6, turn, "Battery socket, pack end, 4 contacts");
         plugParts(context, id, sock, hx - w, 1, turn, "Battery cable, last part");
         p = id + "pwires";
-        cable(context, p, [[hx - w - 10.75, sock[0], sock[1]], [hx - w - 12.5, sock[0] + 1.0, sock[1]], [bx + 28, 14.6, sock[1]], [bx + 20.5, 14.6, sock[1]]], 1.0);
+        cable(context, p, [[hx - w - 10.75, sock[0], sock[1]], [hx - w - 12.5, sock[0] + 1.0, sock[1]], [bx + 28.5, bt + 3.8, sock[1]], [bx + 20.5, bt + 3.8, sock[1]]], 1.0);
         label(context, B(p), "FN-213", "Battery wires, pack", C_SIL, "Cable", 1.8);
+        // plus and minus come down between an inner and an outer cell, on the lid's side; they and the battery's middle go to their pads on board E's rear face
+        const pads = [bx - 26, z0 + 15.4, bx - 26, z0 + 4.2, bx - 3.5, z0 + 15.7];         // plus, minus, middle: x and z
+        const leads = [["Battery wire, plus", 0.8, [[-24.2, 17.3, cz1], [-24.2, 17.3, cz0 - 1.5], [-38.4, 11.0, pads[1] + 1.6], [-39.0, 4.6, pads[1]], [pads[0], bf - 1.0, pads[1]]]],
+            ["Battery wire, minus", 0.8, [[24.2, 17.3, cz1], [24.2, 17.3, cz0 - 1.5], [15.0, 13.0, z0 + 12.5], [-36.5, 13.0, z0 + 8.6], [-40.4, 8.6, z0 + 5.6], [-39.0, 3.8, pads[3]], [pads[2], bf - 1.0, pads[3]]]],
+            ["Battery wire, middle", 0.55, [[-15.5, 9.4, cz0 - 0.25], [-15.5, 9.4, cz0 - 1.5], [-13.6, 3.4, z0 + 18.3], [pads[4], bf - 0.8, pads[5]]]]];
+        for (var i = 0; i < 3; i += 1)
+        {
+            p = id + ("lead" ~ i);
+            cable(context, p, leads[i][2], leads[i][1]);
+            label(context, B(p), "FN-213", leads[i][0], C_SIL, "Cable", 1.8);
+        }
         for (var s in [1, -1])
         {
             p = id + ("escr" ~ (s > 0 ? "L" : "R"));
-            cylF(context, p + "a" + "h", bx + s * 25, z0 + 9.8, 10.8, 12.4, 2.0);
-            cylF(context, p + "a" + "s", bx + s * 25, z0 + 9.8, 5.8, 10.81, 0.78);
+            cylF(context, p + "a" + "h", bx + s * 25, z0 + 9.8, bt, bt + 1.6, 2.0);
+            cylF(context, p + "a" + "s", bx + s * 25, z0 + 9.8, bt - 5, bt + 0.01, 0.78);
             finish(context, p);
             shop(context, B(p), "FN-324", "Screw M2 x 5, pan head", C_STEEL, 0.17);
         }
-        for (var i = 0; i < 4; i += 1)
+        for (var i = 0; i < size(ears); i += 1)
         {
             p = id + ("scr" ~ i);
-            cylF(context, p + "a" + "h", ears[i][0], ears[i][1], split + 3, split + 4.6, 2.0);
-            cylF(context, p + "a" + "s", ears[i][0], ears[i][1], split - 5, split + 3.01, 0.78);
+            cylF(context, p + "a" + "h", ears[i][0], ears[i][1], split + 2.4, split + 4.0, 2.0);
+            cylF(context, p + "a" + "s", ears[i][0], ears[i][1], split - 5.6, split + 2.41, 0.78);
             finish(context, p);
             shop(context, B(p), "FN-333", "Screw M2 x 8, pan head", C_STEEL, 0.22);
         }

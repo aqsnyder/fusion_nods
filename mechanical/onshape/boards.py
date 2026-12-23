@@ -21,8 +21,8 @@ BOARDS = {
     "main-board": ("A", "head", "Board A, main", "FN-204", (0, REAR + 26.6, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1)),
     "sensor-board": ("B", "camera", "Board B, low-light sensor", "FN-201", (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
     "display-board": ("D", "pod", "Board D, display", "FN-202", (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
-    "battery-board": ("E", "pack", "Board E, battery", "FN-208", (0, 0, -24.2), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
-    "ui-board": ("F", "head", "Board F, buttons and light drivers", "FN-206", (0, REAR + 17.6, 34.35), (0, -1, 0), (0, 0, 1), (1, 0, 0)),
+    "battery-board": ("E", "pack", "Board E, battery", "FN-208", (-8, 0, -37.2), (1, 0, 0), (0, 0, 1), (0, 1, 0)),
+    "ui-board": ("F", "head", "Board F, buttons and light drivers", "FN-206", (0, REAR + 17.6, layout.evaluate()["cam_z"] + 0.35), (0, -1, 0), (0, 0, 1), (1, 0, 0)),
 }
 TEXT = {
     "main-board": dict(

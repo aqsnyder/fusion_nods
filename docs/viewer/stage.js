@@ -17,7 +17,7 @@ const OWN = /^(U|J|SW|F|L|Y|X|BT|D)\d+$/;
 // parts that carry something from one end to the other; a pulse can run along them
 // small parts throw no shadow: hanging in the air of an exploded view, it would look like a stain
 const SMALL = /^(Screw|Set screw|Shoe screw|Drag pellet)/;
-const CARRIES = /flex$|^Pod cable, |^Battery cable, |^Battery wires|^Light wires|^Flat cable|^Screen tail/;
+const CARRIES = /flex$|^Pod cable, |^Battery cable, |^Battery wire|^Light wires|^Flat cable|^Screen tail/;
 
 const CLIP_HEAD = `
 uniform vec4 uPlane; uniform float uCut; uniform vec4 uGlow; uniform vec4 uPulse; uniform vec3 uPulseColour;

@@ -390,16 +390,16 @@ def cable_end(body, high):
 
 def battery_cable(shell, stand):
     """The cable from the goggle to the pack, on the wearer's right: loose as far as a clip beside the mount, so that the goggle can be turned
-    up, then on the shell above the rail, and down to the pack's lower edge."""
+    up, then on the shell above the rail, and down behind it into the pack's plug, which points that way."""
     _, goggle = read_glb(GOGGLE, pack=True)
     first, last = (next(b for _, n, b in goggle if n == f"Battery cable, {q} part") for q in ("first", "last"))
-    (start, up), (end, down) = cable_end(first, True), cable_end(last, False)
-    round_ = np.radians(np.linspace(-30, -150, 95))
-    u = np.clip((degrees_from_front(round_) - 132) / 18, 0, 1)                         # behind the rail it turns down, at the end by 60 degrees
-    height = shell.brim + 39 - 51 * (3 - 2 * u) * u * u + 70 * (1 - u) * u * u
+    (start, up), (end, out) = cable_end(first, True), cable_end(last, True)
+    round_ = np.radians(np.linspace(-30, -140, 87))
+    past = np.clip((degrees_from_front(round_) - 130) * 2.15, 0, None)                 # mm along the shell: behind the rail it turns down, by 55 degrees
+    height = shell.brim + 39 - (27 - np.sqrt(27 ** 2 - np.minimum(past, 23) ** 2))
     way = stand.to_goggle(shell.by_height(round_, height, SHELL + CABLE + 0.2))
     unit = lambda q: q / np.linalg.norm(q)
-    (back,), _ = slack([(way[-1], unit(way[-1] - way[-2]))], end, -down)
+    (back,), _ = slack([(way[-1], unit(way[-1] - way[-2]))], end, -out)
     # it comes to the first clip from straight ahead, so that the loop stays beside the mount
     front = way[0] + [0, 12, 0]
     fixed = np.concatenate([bezier(front, [0, -8, 0], way[4], unit(way[5] - way[4]) * 6, 12), way[5:], back[1:]])
@@ -411,7 +411,7 @@ def battery_cable(shell, stand):
     print(f"battery cable: {total:.0f} mm from the plug to the pack, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [back, *lines])):.0f} mm at the tightest")
     return {"fixed": tube(stand.to_head(fixed), CABLE), "loose": tube(stand.to_head(lines[0]), CABLE),
             "about": {"cable": {"pack": round(inside[1], 1), "over": round(length(fixed), 1), "loose": long, "goggle": round(inside[0], 1)}, "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
-        [(np.degrees(round_[i]), height[i]) for i in (6, 50, 92)]
+        [(np.degrees(round_[i]), height[i]) for i in (6, 44, 76)]
 
 
 def parts(stl):
@@ -507,7 +507,10 @@ def read_glb(path, pack=False):
     def meshes(i, move, round_):
         n = doc["nodes"][i]
         move = move + round_ * n.get("translation", [0, 0, 0])
-        out = [(array(p["attributes"]["POSITION"]) * round_ + move, array(p["indices"]).reshape(-1, 3)) for p in (doc["meshes"][n["mesh"]]["primitives"] if "mesh" in n else [])]
+        out = []
+        for part in doc["meshes"][n["mesh"]]["primitives"] if "mesh" in n else []:                  # corners joined before they are moved: rounding would join others
+            q, index = np.unique(np.round(array(part["attributes"]["POSITION"]) * 1e6).astype(np.int64), axis=0, return_inverse=True)
+            out.append((q / 1e6 * round_ + move, index.reshape(-1)[array(part["indices"]).reshape(-1, 3)]))
         return out + [q for c in n.get("children", []) for q in meshes(c, move, round_)]
 
     out, zero, one = [], np.zeros(3), np.ones(3)
@@ -519,9 +522,8 @@ def read_glb(path, pack=False):
                 continue
             where, which = np.array(unit.get("translation", zero)), f"{unit['extras'].get('side') or ''} {unit['extras']['unit']}".strip()
             for p, t in meshes(c, where, one * ([-1, 1, -1] if "rotation" in unit else 1)):         # the pack looks backwards; nothing else is turned
-                q, index = np.unique(np.round(p[:, [0, 2, 1]] * 1e6).astype(np.int64), axis=0, return_inverse=True)       # to (x, f, z), and corners joined
-                q, t = q / 1000, index.reshape(-1)[t][:, ::-1]
-                mesh = m.Mesh(q.astype(np.float32), t.astype(np.uint32))
+                q = p[:, [0, 2, 1]] * 1000                          # to (x, f, z), mm
+                mesh = m.Mesh(q.astype(np.float32), t[:, ::-1].astype(np.uint32))
                 mesh.merge()
                 try:
                     body = m.Manifold(mesh)

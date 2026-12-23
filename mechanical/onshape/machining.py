@@ -456,9 +456,8 @@ PARTS = {  # number: (name, studio, how to draw it, sheet size, scale)
     "FN-125": ("Pod carrier", "head", fn_125, "A3", "2 : 1"), "FN-126": ("Mount bridge", "head", fn_126, "A3", "2 : 1"), "FN-127": ("Battery socket plate", "head", fn_127, "A3", "5 : 1"),
     "FN-121": ("Camera cell", "camera", fn_121, "A3", "3 : 1"), "FN-122": ("Focus ring", "camera", fn_122, "A3", "4 : 1"),
 }
-# made from the STEP file alone: cast in silicone (pod, head, pack) or printed in nylon (FN-131, FN-132)
-PLAIN = {"FN-105": "pod", "FN-108": "head", "FN-109": "head", "FN-114": "head", "FN-120": "head", "FN-124": "head",
-         "FN-131": "pack", "FN-132": "pack", "FN-134": "pack", "FN-135": "pack"}
+# made from the STEP file alone: cast in silicone, or printed in nylon (FN-140)
+PLAIN = {"FN-105": "pod", "FN-109": "head", "FN-114": "head", "FN-140": "head"}
 
 
 def fetch(numbers):

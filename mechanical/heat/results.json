@@ -1,0 +1,84 @@
+{
+ "cells, million": 0.58,
+ "air reaches, cm2": 418,
+ "K above the air": {
+  "night picture, still air": {
+   "heat, W": 7.8,
+   "given off, W/m2K": 10.3,
+   "screens": 21.7,
+   "board D": 21.1,
+   "pods": 20.8,
+   "housing": 19.8,
+   "thermal core": 20.0,
+   "image sensors": 20.3,
+   "FPGA": 21.1,
+   "memory": 20.7,
+   "converters": 23.4
+  },
+  "night picture, 1 m/s": {
+   "heat, W": 7.8,
+   "given off, W/m2K": 17.4,
+   "screens": 13.7,
+   "board D": 13.2,
+   "pods": 12.9,
+   "housing": 12.1,
+   "thermal core": 12.3,
+   "image sensors": 12.5,
+   "FPGA": 13.4,
+   "memory": 13.0,
+   "converters": 15.7
+  },
+  "all white, still air": {
+   "heat, W": 9.7,
+   "given off, W/m2K": 10.6,
+   "screens": 28.3,
+   "board D": 27.6,
+   "pods": 26.9,
+   "housing": 23.1,
+   "thermal core": 23.2,
+   "image sensors": 23.6,
+   "FPGA": 24.3,
+   "memory": 23.9,
+   "converters": 26.6
+  },
+  "night picture and both lights, still air": {
+   "heat, W": 11.1,
+   "given off, W/m2K": 10.8,
+   "screens": 27.3,
+   "board D": 26.8,
+   "pods": 26.5,
+   "housing": 27.1,
+   "thermal core": 27.3,
+   "image sensors": 27.5,
+   "FPGA": 28.4,
+   "memory": 28.1,
+   "converters": 30.6
+  }
+ },
+ "cold start, K above the first moment": {
+  "screens, from the electronics alone": {
+   "30 s": 0.04,
+   "60 s": 0.13,
+   "90 s": 0.25,
+   "120 s": 0.4,
+   "150 s": 0.56,
+   "180 s": 0.75,
+   "210 s": 0.94,
+   "240 s": 1.15,
+   "270 s": 1.36,
+   "300 s": 1.58
+  },
+  "screens, for each watt on each screen's carrier": {
+   "30 s": 0.63,
+   "60 s": 1.05,
+   "90 s": 1.39,
+   "120 s": 1.69,
+   "150 s": 1.95,
+   "180 s": 2.19,
+   "210 s": 2.41,
+   "240 s": 2.61,
+   "270 s": 2.79,
+   "300 s": 2.97
+  }
+ }
+}

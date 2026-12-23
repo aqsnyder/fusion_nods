@@ -5,7 +5,7 @@
 
 Every part is drawn into 0.2 mm cells. A ball of the limit's size then tries to roll from outside to a point next to
 the boards. Each way in that it finds is listed at its narrowest place and plugged, until there are none left.
-The joints between machined parts are thinner than this can see: they are closed with liquid gasket.
+The joints between machined parts are thinner than this can see: an O-ring closes each of them.
 Needs manifold3d, numpy, scipy and Pillow.
 """
 import sys
@@ -18,9 +18,9 @@ import layout
 import model
 
 CELL = 0.2
-REAR = layout.evaluate()["rear"]
+V = layout.evaluate()
 # where the electronics are, in the unit's own frame: x, f (ahead of the eyes; from the helmet for the pack), z, each from and to
-INSIDE = {"head": ((-40, 40), (REAR + 20, REAR + 38), (12, 14)), "pod": ((-14, 14), (43, 48), (-14, 12)), "pack": ((-15, 15), (11, 17), (-24, -14))}
+INSIDE = {"head": ((-40, 40), (V["rear"] + 20, V["rear"] + 38), (V["chin_z"] + 3.6, V["chin_z"] + 5.6)), "pod": ((-14, 14), (43, 48), (-14, 12)), "pack": ((-15, 15), (11, 17), (-24, -14))}
 
 
 def parts(key):
@@ -36,8 +36,8 @@ def parts(key):
     return out
 
 
-def fill(solids):
-    """Number of the part in each cell, 0 for air, with a margin of air; and the place of cell 0."""
+def fill(solids, numbers=None):
+    """Number of the part in each cell, 0 for air, with a margin of air; and the place of cell 0. The numbers count from 1, if they aren't given."""
     box = np.array([s.bounding_box() for _, s in solids])
     lo, hi = box[:, :3].min(0) - 1.5, box[:, 3:].max(0) + 1.5
     nx, ny, nz = np.ceil((hi - lo) / CELL).astype(int)
@@ -52,7 +52,7 @@ def fill(solids):
             for j in sorted(range(len(loops)), key=lambda j: -abs(area[j])):
                 if len(loops[j]) > 2:
                     draw.polygon([tuple(q) for q in (loops[j] - lo[:2]) / CELL - 0.5], fill=int(area[j] > 0))
-            cells[k][np.asarray(picture)] = i % 255 + 1
+            cells[k][np.asarray(picture)] = numbers[i] if numbers else i % 255 + 1
     return cells, lo
 
 
