@@ -50,7 +50,7 @@ flowchart LR
 | B to A, two | [Hirose FH26W-39S-0.3SHW(60)](https://www.hirose.com/en/product/p/CL0580-2412-8-60) on both boards | Our own two-layer flex, 0.2 mm thick at the contacts, contacts on the same face at both ends. Pin n on A is pin 40 - n on B | 1.0 mm high, 13 mm wide |
 | Core to A | Hirose DF40C-80DS-0.4V(51) at the core, FH26W-39S-0.3SHW(60) on A | Board C, thermal flex | The core's connector is on its rear face, A lies below it |
 | A to F | Hirose FH12-20S-0.5SH on both boards | Stock flat cable, 20 way, 0.5 mm pitch, 50 mm, contacts on the same side ([Würth 687620050002](https://www.digikey.co.uk/en/products/detail/würth-elektronik/687620050002/2811287)). Pin n on A is pin 21 - n on F: a conductor stays at the same distance ahead of the eyes, and the two connectors face opposite ways round | Slow signals and battery power. Pin list in board F's notes (D-40). About 30 mm of it is slack, folded above A's connector, so that it can be plugged |
-| E to A | JST GH on E, Fischer UltiMate with four contacts at the goggle, Molex Pico-EZmate 78171-0006 on A | Six-core cable from the JST GH plug at the rear of the helmet (D-37) to the plug on the goggle's right side, where the two power pairs share two of the four contacts (D-57, D-58). From the socket six short wires go on to A | The goggle comes off the helmet clean. A side-entry JST GH is 4.25 mm high and does not fit on A. The two data lines can be touched at the open socket, so A guards them with U23, R127 and R128 |
+| E to A | JST GH on E, Fischer UltiMate with four contacts at the pack and at the goggle, Molex Pico-EZmate 78171-0006 on A | Six-core cable between the two plugs, where the two power pairs share two of the four contacts (D-57, D-58). From each socket six short wires go on to the board. The next revision of E gets a Pico-EZmate too: the JST GH is only made for -25 °C and warmer | Goggle and pack come off the helmet clean. A side-entry JST GH is 4.25 mm high and does not fit on A. The two data lines can be touched at the open socket, so A guards them with U23, R127 and R128 |
 | F to the LEDs | Molex Pico-EZmate, 6 way, on F | Six wires, 28 AWG | |
 
 All of these are proposed (D-33). Logic between A and the cameras, the thermal core and the screens is 1.8 V. Buttons, light
@@ -73,7 +73,7 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 | 23, 24 | DSI port 2, D2 | |
 | 25 | Tearing effect | 1.8 V, from D: the screen's own frame signal |
 | 26 | Screen reset | 1.8 V, from A |
-| 27, 28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, 0.3 A per contact, so the cable needs AWG 38 or thicker. The screen board works from 4.75 V |
+| 27, 28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, 0.3 A per contact. The stock cable is AWG 40, too thin for that, so the next revision of A and D uses a third contact (Q-59). The screen board works from 4.75 V |
 | 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The shields and the connector's shell are ground as well. The order of lanes inside a port, and P against N, may change to suit
@@ -127,7 +127,7 @@ most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 | 3 | 5 | Gauge `SCL`, pulled up on A |
 | 4 | 6 | Gauge `SDA`, pulled up on A |
 
-The plug is a Fischer UltiMate with 5.5 A per contact, on the goggle's right side (D-58). Its female half is on the cable, so nothing that carries voltage stands
+The plug is a Fischer UltiMate with 5.5 A per contact, under the helmet mount (D-58, D-65). Contacts that carry voltage are always the hidden, female ones, so nothing live stands
 out when it is open. Compare the numbers beside the contacts with the maker's drawing before the first cable is soldered (Q-72).
 
 ## The bench prototype

@@ -20,12 +20,14 @@ not to be taken, shipped or sold abroad without a licence. See [Export control](
 ## The idea in one paragraph
 
 Fielded fusion goggles put a thermal image on top of an image-intensifier tube. This project does the same with
-a digital low-light sensor in place of the tube. Two Sony IMX585 mono cameras sit on the brow, 62 mm apart. Each eye looks
+a digital low-light sensor in place of the tube. Two Sony IMX585 mono cameras stand level with the eyes, 62 mm apart. Each eye looks
 at its own 1.03" micro-OLED through a thin pancake lens, at exactly 1.00x magnification over a 72 x 49 degree field, more
 than twice the area of a 40 degree tube. One Teledyne FLIR Boson+ 640 thermal core sits between the cameras and is
 warped into the middle of both pictures as an overlay. An Efinix Ti180 FPGA carries every pixel from sensor to screen
 without a frame buffer in the low-light path, which is what keeps the delay under 5 ms. A small microcontroller
 handles the controls, calibration and battery. The battery rides on the back of the helmet as a counterweight.
+The goggle is drawn to be used in any climate and behind a rifle's red dot sight, and to meet or beat the
+[AN/PVS-31A](pvs-31a.md) that special operations forces wear.
 
 <p>
 <img src="assets/img/exploded/wearing.png" width="42%" alt="The goggle on a helmet, in front of the wearer's eyes">
@@ -50,9 +52,11 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 | Field of view | 72 x 49 degrees low light, 50 x 40 degrees thermal | From the ray trace and the chosen lenses |
 | Low light | IMX585 mono, clean to about quarter moon, grainy in clear starlight | Estimate, to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 7-8 ms thermal | Estimate, to be measured |
-| Head-unit mass | 430-455 g | Estimate, from [the modelled parts](mechanical.md) |
-| Battery life 4 h or more | 4.3-5.7 h on two 21700 cells, infrared light off | Estimate |
-| Parts cost | $13-16k programme with ready-made pancake lenses; a custom pair adds *$10-18k* | [Estimate](cost.md), from checked prices and a rule of thumb |
+| Head-unit mass under 450 g | 443 g as modelled, 445-455 g with coating and adhesive | Estimate, from [the modelled parts](mechanical.md) |
+| Battery life 8 h or more | 8.6-11.4 h on four 21700 cells, infrared light off | Estimate |
+| 20 m of water for 2 hours, -40 to 49 °C | Every part holds 2.4 times the water's load or more; the screens below -20 °C are open | [Simulated](toughness.md), nothing tested |
+| Aiming through a rifle's red dot sight | Lines up at every usual mount height | [Calculated](aiming.md) |
+| Parts cost | $17-21k programme with ready-made pancake lenses; a custom pair adds *$10-18k* | [Estimate](cost.md), from checked prices and a rule of thumb |
 
 {: .guess }
 Every figure on this site is a design estimate until a measurement replaces it. In the study, **[V]** marks a
@@ -65,13 +69,16 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 - Subsystems: [Thermal](thermal.md), [Low light](low-light.md), [Display and optics](display-optics.md),
   [Processing and latency](processing.md), [Electronics and boards](boards.md), [Power](power.md),
   [Mechanical](mechanical.md) with [exploded views and films](inside.md)
+- [Toughness](toughness.md): water, cold, heat, falls, and what still falls short
+- [Aiming with a gun](aiming.md)
+- [Against the AN/PVS-31A](pvs-31a.md), point by point
 - [The goggle in 3D](viewer/index.html), to turn, take apart and cut open
 - [The whole project in one PDF](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf), rebuilt after every change
-- [Cost](cost.md) and [Export control](export-control.md)
+- [Cost](cost.md), [Part forecast](part-forecast.md) and [Export control](export-control.md)
 - [Open questions](open-questions.md), [Decisions](decisions.md), [Roadmap](roadmap.md)
 
 ## Status
 
-Layout chosen on 2026-12-22 (D-29) and modelled as real parts. All nine boards are drawn, routed and fitted to the model. Nothing
-is built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
+Layout chosen on 2026-12-22 (D-29), cameras moved to eye height on 2026-12-23 (D-59), and modelled as real parts. All nine boards are drawn, routed and fitted to the
+model. Nothing is built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
 repository is the handoff for a working session.

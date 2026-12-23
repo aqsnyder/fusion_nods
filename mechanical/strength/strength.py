@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does the goggle hold 20 m under water, an aircraft's hold and a hard knock? Finite elements on every part that keeps water out or carries a load.
 
-    python3 mechanical/strength/strength.py                    # all cases: results.json and strength.png beside this file
+    python3 mechanical/strength/strength.py                    # all cases: results.json beside this file, and docs/assets/img/strength.png
     python3 mechanical/strength/strength.py housing "pod body"  # some of them, printed only
 
 Each part is meshed from its STEP file in mechanical/parts with quadratic tetrahedra. Where water touches is not marked by hand: the whole
@@ -491,7 +491,7 @@ def main(*names):
         if not names:
             (HERE / "results.json").write_text(json.dumps({"about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g. For the windows, yield is the stress they may carry for good.",
                                                            "mass": dict(zip(("goggle", "pods"), (round(weight("pod", "camera", "head")[0]), round(weight("pod")[0])))), "cases": results}, indent=1) + "\n")
-            sheet(pathlib.Path(tmp), results, HERE / "strength.png")
+            sheet(pathlib.Path(tmp), results, ROOT / "docs/assets/img/strength.png")
 
 
 if __name__ == "__main__":

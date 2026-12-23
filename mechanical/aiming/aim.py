@@ -4,7 +4,7 @@
     python3 mechanical/aiming/aim.py             # write the file
     python3 mechanical/aiming/aim.py --check     # for each sight height: how the head is held, the room to the goggle, what the cameras see
 
-The camera takes the eye's place behind the sight. It sits 34 mm higher and 90 mm further ahead than the eye. So the check looks for the
+The camera takes the eye's place behind the sight. It stands level with the eye and 84 mm ahead of it. So the check looks for the
 way to hold the head that is nearest to upright, with the camera on the sight's axis, the cheek on the stock and the goggle clear of the
 rifle; and for the bare eye behind the same rifle, to compare. Results and what to do with them: docs/aiming.md.
 

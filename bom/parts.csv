@@ -7,12 +7,14 @@ P-BENCH,prototype,The same screen with its HDMI driver board,1,342,475,V,,https:
 P-FPGA,prototype,Efinix TI180J484C-DK development kit,1,825,825,V,,https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929,2026-12-14,,75 week factory lead time; 10 in stock when checked
 P-PCB,prototype,"Adapter and display boards, first spin",1,300,500,E,,,,,Boards C and D
 P-MISC,prototype,"MCU, IMU, illuminator, connectors, cables",1,120,200,E,,,,,
-P-BATT,prototype,"Battery pack, cells, charger",1,60,120,E,,,,,
+P-BATT,prototype,"Battery pack, cells, charger",1,60,120,E,,,,,"Four Molicel P50B at $9.99 each (D-60), board E's parts, a USB-C supply"
 P-MECH,prototype,"Printed housing, latency rig, calibration target",1,250,450,E,,,,,
 F-THM,final,"Teledyne FLIR Boson+ 640, 50 degree lens",1,5580,6700,V,6A003.b.4,https://www.oemcameras.com/products/22640a032-htm,2026-12-14,,Professional to industrial grade at 14 mm variant pricing; 50 degree price on the open quote; excludes sales tax
 F-LL,final,Second IMX585 module,1,100,280,V,,https://commonlands.com/pages/image-sensors/imx585,2026-12-14,,Or two loose IMX585-AAMJ1 once board B replaces the modules
 F-LENS,final,Second low-light lens,1,25,300,E,,https://www.ebay.com/itm/235034746328,2026-12-22,,The same type as the first (Q-34)
 F-OLED,final,Second screen with a pancake lens on it,1,569,595,V,,https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/,2026-12-22,,"The lens comes with it, so there is no eyepiece row any more. The custom lens pair is an option outside the total, see docs/cost.md"
 F-PCB,final,"Custom boards A-F, flexes and light boards, prototype quantity, assembled",1,900,1800,E,,,,,
-F-MECH,final,"Machined aluminium parts, one set, after a printed set to check the fit",1,1300,3000,E,,,,,"No quote asked. Housing 300-700, two pods 540-1160, two camera cells and rings 220-420, covers 140-410, printed set and nylon battery case 100-300"
+F-MECH,final,"Machined metal parts, printed set, cast silicone, one set",1,2700,6300,E,,,,,"No quote asked. Housing 400-900, two pods 600-1300, two camera cells with nuts and window caps 280-560, covers, rings and frames 350-900, pod carrier and mount bridge in 7075 250-700, battery tray and lid 400-1000, cast silicone 300-700, a printed set and the flaps 100-250. Was 1300-3000 before the goggle was made for 20 m of water (2026-12-23)"
+F-WIN,final,"Windows: one before the thermal lens, two of sapphire before the cameras, two before the lights",1,564,2075,V,,https://edmundoptics.co.uk/p/25mm-dia-x-3mm-thick-8-12mum-ar-coated-dlc-coated-ge-window/42393,2026-12-23,,"Low: zinc selenide, £205 at Crystran. High: germanium, £1,388 at Edmund Optics (Q-76). $1.28 to the pound. Sapphire 2 x $113 and 2 x $37.75. No spares"
+F-SEAL,final,"Battery plugs, sockets and cable, O-rings, sealing screws, valve",1,400,900,E,,https://www.trustedparts.com/en/part/fischer/UP01L07%20M004S%20BK1%20Z2ZB,2026-12-23,,"No quote asked (Q-73, Q-83). A straight plug of the size is listed at $69; two plugs, one with a moulded elbow, and two sockets"
 F-MOUNT,final,Wilcox G24 mount and dovetail shoe,1,546,608,V,,https://shop.gentexcorp.com/wilcox-g24-nvg-breakaway-helmet-mount/,2026-12-22,,"Mount $489 at Gentex to $551 at TNVC, shoe about $57 at HCC Tactical (D-27)"

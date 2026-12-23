@@ -10,8 +10,8 @@ Numbered so schematics, gateware, tests and decisions can cite them. **Must** = 
 unit, **Should** = wanted if it does not cost another must, **Could** = later. The **P** column marks what the
 monocular prototype also has to meet. Numbers in *italics* are estimates from the
 [study](01-architecture-study.md) or the model that a measurement has to confirm. Changed on 2026-12-22 for the wide goggle
-([D-29](decisions.md)): SYS-2, LL-1, LL-2, DSP-1, DSP-3, PWR-1, PWR-3, MEC-2 and MEC-6. Changed on 2026-12-23 for hunting and for
-any climate, both asked for by Aaron: SYS-6, SYS-7, MEC-5, and the two new sections [Toughness](#toughness) and [Aiming](#aiming).
+([D-29](decisions.md)): SYS-2, LL-1, LL-2, DSP-1, DSP-3, PWR-1, PWR-3, MEC-2 and MEC-6. Changed on 2026-12-23 for hunting, for
+any climate and to match the AN/PVS-31A, all three asked for by Aaron: SYS-6, SYS-7, PWR-1, MEC-1, MEC-5, and the two new sections [Toughness](#toughness) and [Aiming](#aiming).
 
 1. TOC
 {:toc}
@@ -89,7 +89,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| PWR-1 | Must | | At least 4 h of runtime without the illuminator; design figure *4.3 to 5.7 h* on two 21700 cells at *5.7-7.5 W*. |
+| PWR-1 | Must | | At least 8 h of runtime without the illuminator, as the [AN/PVS-31A](pvs-31a.md); design figure *8.6 to 11.4 h* on four 21700 cells at *5.7-7.5 W*. |
 | PWR-2 | Must | | 2S Li-ion pack (6.0-8.4 V) at the rear of the helmet, with protection, fuel gauge and USB-C charging. |
 | PWR-3 | Must | yes | Rail sequencing for the screens and the Boson follows their datasheets and is enforced in hardware, not only firmware. |
 | PWR-4 | Must | | Every switching converter's hot loop is checked with kicad-physics (called kicad-loop-inductance until 2026-12). |
@@ -98,7 +98,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| MEC-1 | Should | | Head-unit mass under *700 g*. |
+| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *443 g* as modelled. |
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
 | MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |
@@ -114,7 +114,7 @@ Where each comes from, what the design does about it and how it will be tested: 
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| ENV-1 | Must | | Works in air from -40 to +49 °C, with a picture at most 3 minutes after switching on at -40 °C. In still air above *35 °C* the infrared lights may dim by themselves. Goal: -46 °C. |
+| ENV-1 | Must | | Works in air from -40 to +49 °C, with a picture at most 3 minutes after switching on at -40 °C, which rests on a cold test of a bought screen (Q-77). In still air above *35 °C* the infrared lights may dim by themselves. Goal: -46 °C. |
 | ENV-2 | Must | | Watertight 20 m deep for 2 hours, in fresh and salt water (IP68): the goggle, the battery pack and the cable between them, and each of them unplugged. |
 | ENV-3 | Must | | Dust tight (IP6X), and works in blowing dust and sand (method 510.7). |
 | ENV-4 | Must | | Survives an aircraft's hold without pressure at 12,192 m, and losing the cabin's pressure within 15 seconds. Works at 4,572 m (500.6). |

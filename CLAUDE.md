@@ -2,7 +2,7 @@
 
 This repository is a **head-mounted thermal + digital low-light fusion goggle**, built from commercial parts for
 Aaron's personal use. The final unit is binocular (one FLIR Boson+ 640 fused into both eyes; two Sony IMX585 mono
-cameras on the brow; per eye a 1.03" micro-OLED behind a pancake lens; one Efinix Ti180 FPGA). A monocular bench
+cameras level with the eyes, in front of the screens; per eye a 1.03" micro-OLED behind a pancake lens; one Efinix Ti180 FPGA). A monocular bench
 prototype on the Ti180 development kit, with a used Boson 320 as the thermal stand-in, comes first. Right now the
 repository holds **documents, the scripts behind the Onshape model and the KiCad boards, all as revision 0.1**. Nothing has been built.
 Read this file, then the docs below, before changing anything.
@@ -31,6 +31,7 @@ non-disclosure restriction; link to the vendor instead.
 | `docs/open-questions.md` | Q-1 onward. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
 | `docs/roadmap.md` | Phased tasks with done-when lines. **Start here for what to do next.** |
 | `docs/thermal.md`, `low-light.md`, `display-optics.md`, `processing.md`, `power.md`, `mechanical.md` | One working page per subsystem: chosen parts, interfaces, bring-up checklists. |
+| `docs/toughness.md`, `aiming.md`, `pvs-31a.md`, `part-forecast.md` | What Aaron asked for on 2026-12-22 and 23: any climate and the highest MIL level, a red dot on a rifle, no worse than an AN/PVS-31A, no discontinued parts. A change to a part, a seal or a board has to keep to them. |
 | `docs/boards.md`, `hw/README.md` | The six boards, their folder names, and how `hw/` is set up. |
 | `bom/` | What things cost and, later, what was paid. |
 
@@ -75,7 +76,7 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `order/` | Parts and bare boards for one goggle, from every board's schematic |
 | `gateware/` | Efinity project and RTL for the Ti180 |
 | `firmware/` | Microcontroller firmware |
-| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it |
+| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand |
 
 ## ECAD tools (KiCad sessions)
 

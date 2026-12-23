@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How warm does the goggle get? The whole head unit in cells of 0.5 mm: heat where the parts make it, conduction through what is there, and air.
 
-    python3 mechanical/heat/heat.py            # every case: results.json and heat.png beside this file, about a quarter of an hour
+    python3 mechanical/heat/heat.py            # every case: results.json beside this file, and docs/assets/img/heat.png; about a quarter of an hour
 
 The parts come from Onshape as they are drawn. Each cell gets the conductivity of its part. Where a ball of 2.5 mm radius gets to from outside,
 air and radiation carry the heat off; the narrow gaps between, such as the one between the pods and the housing, hold still air.
@@ -32,7 +32,7 @@ STUFF = [
     (((16, 1.3, 1.3), 4.0), "Eye-spacing pin"),             # a sliding fit: 0.03 mm of air round it
     (STEEL, "Screw", "Pod cable frame screw", "Sealing screw", "Shoe screw", "Shoulder", "Set screw", "Dowel", "Spring", "Dovetail"),
     (ALU, "Pod body", "Pod cover", "Lens cell", "Display carrier", "Field lens retaining", "Camera cell", "Camera nut", "Camera window cap", "Sensor housing", "Rear cover", "Bottom cover", "Button lid",
-     "Battery socket plate", "Spot light barrel", "Key plate", "Thermal window ring"),
+     "Spot light barrel", "Key plate", "Thermal window ring"),
     (((50, 50, 1), 2.2), "Board A, "), (((1, 30, 30), 2.0), "Board F, "), (((30, 1, 30), 2.0), "Board B", "Board D"),
     ((6.2, 2.5), "Thermal pad"), ((50, 1.9), "Thermal core"), ((58, 1.7), "Thermal lens", "Thermal window"), ((35, 3.0), "Camera window", "Flood light window"),
     ((100, 2.4), "Flood light board", "Spot light board", "Infrared LED"), ((20, 2.6), "Image sensor IMX585"), ((10, 2.2), "Low-light lens, 6"), ((0.6, 1.5), "Insulating thermal film"),
@@ -229,7 +229,7 @@ def main():
         out["K above the air"][name] = {"heat, W": round(sum(heat.values()), 1), "given off, W/m2K": round(h, 1)} | {n: round(c.of(t, *([k] if isinstance(k, str) else k)), 1) for n, k in SHOW.items()}
         print(name, out["K above the air"][name], flush=True)
         if name == next(iter(CASES)):
-            sheet(c, t, sum(heat.values()), HERE / "heat.png")
+            sheet(c, t, sum(heat.values()), HERE.parents[1] / "docs/assets/img/heat.png")
     for name, heat in {"screens, from the electronics alone": INSIDE, "screens, for each watt on each screen's carrier": {"Display carrier": 2.0}}.items():      # any heater is a sum of the two
         out["cold start, K above the first moment"][name] = {f"{s} s": round(c.of(t, "Screen, 1.03"), 2) for s, t in c.start(heat, -40, 300)}
         print(name, out["cold start, K above the first moment"][name], flush=True)

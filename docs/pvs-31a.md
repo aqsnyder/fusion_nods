@@ -1,0 +1,71 @@
+---
+title: Against the AN/PVS-31A
+nav_order: 10.8
+---
+
+# Against the AN/PVS-31A
+
+Aaron, 2026-12-23: "we need to meet or exceed the PVS-31A" ([D-61](decisions.md)). It is the binocular that [US Special Operations Command
+buys](https://www.militaryaerospace.com/communications/article/16719447/l-3-to-provide-binocular-night-vision-devices-to-us-special-operations-command), and this
+goggle hangs on the same helmet and mount (D-27). This page goes through every point its maker states, and a few that matter although no sheet states them.
+
+{: .guess }
+Theirs are the maker's figures for a goggle that has been in the field for years. Ours are calculated for a goggle that doesn't exist yet. *Met* here means met on paper.
+
+Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf) and
+[2025](https://l3harris.com/sites/default/files/2025-01/l3harris-binocular-night-vision-device-bnvd-an-pvs-31a-sell-sheet-ps-cs-ivs.pdf).
+
+## Point by point
+
+| | AN/PVS-31A | Ours, model v0.11 | |
+|---|---|---|---|
+| Weight before the eyes | Under 450 g, with its AA cell | *443 g* as modelled, with the plug of its battery cable; *445 to 455 g* with coating, adhesive and solder | **Met,** just |
+| Weight on the helmet in all | The same, plus a battery pack if one is worn | *419 g* more: the battery pack at the back, which balances the goggle | Heavier |
+| Pull on the neck, weight times distance | *84 mm* ahead of the eyes, read off photographs | *66 mm* | **Better,** about a fifth less |
+| Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
+| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *8.6 to 11.4 h* | **Met** for the least, not for the average |
+| Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *8.6 to 11.4 h* | Not met |
+| Field of view | 40°, round | *72 x 49°* | **Better,** 2.6 times the area |
+| Magnification | 1x | 1.00x | **Met** |
+| Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 22 on a dark night* | [Not met](#sharpness) |
+| Seeing in the dark | *A picture in starlight, even under clouds* | *Clean to a quarter moon, grainy in clear starlight,* below that heat and its own infrared light | [Not met](#in-the-dark) |
+| Seeing heat | No | 640 x 512, 60 Hz, 50 x 40° | **Better** |
+| Focus | 45 cm to infinity, turned by hand | *6 m* to infinity, fixed; *1.4 m* through the flap | Not met |
+| Setting for the wearer's eyes | -0.5, or +2 to -2 with extra lenses | -4 to +2, turned by hand | **Better** |
+| Water | 20 m for 2 hours | The same, as designed | **Open** until it is [tested](toughness.md#how-it-will-be-tested) |
+| Finish | Matte black, corrosion resistant | Hard anodised black, blackened screws, sapphire windows | **Met** |
+| Off when stowed, back on when flipped down | By itself | The motion sensor on board A feels the flip; firmware to be written | **Met,** once written |
+| Warning before the battery is empty | A light, at least 10 minutes before | Percent in the picture, from the pack's gauge | **Met,** once written |
+| Used with one eye | One side turns out of the way | No: both pods stay down | Not met |
+| Helmet mount | Dovetail | The same dovetail, for the Wilcox G24 | **Met** |
+| Delay of the picture | None | *Under 5 ms*, heat *7 to 8 ms* | Not met; too short to notice |
+| Temperature, shock, eye spacing, eye relief | On none of the sheets | [-40 to 49 °C](toughness.md), 75 g, 58 to 72 mm, 20 mm | Can't be compared |
+
+So it beats the AN/PVS-31A in what you see at once, in heat, and in balance. It falls short in fine detail, in the darkest nights, in close work and in battery life. Fine detail is the price of the wide picture,
+the darkest nights are the price of a digital sensor in place of an image tube.
+
+## Sharpness
+
+An image tube resolves 64 to 72 line pairs per millimetre. Behind the usual 26 mm lens that is as fine as *58 to 65 pixels per degree*. Our screens show 37 at their middle, because they spread 2,560 pixels over 72 degrees, and on a dark night the
+camera joins its pixels in fours to gather light, which leaves 22. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by up to 2.6 in the dark, where a tube loses some of its own sharpness too.
+
+Width and sharpness trade against each other on the same screen:
+
+| Picture | Pixels per degree | What changes |
+|---|---|---|
+| **72 x 49°, as designed** | 37 | |
+| 60 x 41° | *45* | Longer camera lens and eyepiece |
+| 47 x 32° | *58*, as sharp as the tube | The same, and the picture is hardly wider than the tube's |
+
+Aaron was asked on 2026-12-23 and has not chosen a narrower one (Q-78). What helps without giving up width: the FPGA joins pixels only where the picture is dark, and keeps all 44 pixels per degree of the camera
+wherever there is light enough.
+
+## In the dark
+
+A third-generation tube makes a picture from starlight under clouds. The IMX585 is [clean to about a quarter moon](low-light.md) and grainy in clear starlight; under clouds without a moon it sees little by itself. Three things stand in for it: the
+thermal picture, which needs no light at all, the goggle's own infrared light, which another goggle can see, and noise reduction over several pictures (Q-13).
+
+## The wide one
+
+L3Harris's panoramic goggle, the [GPNVG](https://l3harris.com/sites/default/files/2025-01/cs-ivs-white-phosphor-ground-panoramic-night-vision-gpnvg-spec-sheet.pdf), shows 97 x 40° with four tubes, weighs under 800 g and runs 14 hours. It is wider than ours by 25°, ours is taller by 9°,
+and ours is 350 g lighter before the eyes. Turning our two cameras and pods *12.5° outwards* would make about 97° too, with both eyes seeing the middle 47°. It would need another housing, but the same lenses, screens and boards. An idea, not a plan.

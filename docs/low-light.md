@@ -15,10 +15,15 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 | Sensor | Sony IMX585-AAMJ1 mono (STARVIS 2), 1/1.2", 3840x2160, 2.9 um | No Bayer filter and no IR-cut. Bought as a MIPI module at first (InnoMaker, Soho Enterprise, Leopard), about $70-280 |
 | Readout | The whole sensor at 60 Hz (D-30). At night 2x2 pixels are added to 5.8 um | 44 pixels per degree, 22 when binned. The screen shows 37 |
 | Lens | 6 mm f/1.0 board lens, M16 x 0.5, Tesoo TS-1830G-A00 or the same class (D-30) | 72 x 49 degrees: its 9.2 mm image circle cuts the corners. Not tested yet (Q-34) |
+| Window | [Sapphire, 20 x 1 mm](https://www.edmundoptics.com/p/20mm-dia-1mm-thick-vis-nir-ar-coated-sapphire-window/47481/), coated for 400 to 1000 nm (D-66) | Takes the water, the salt and the scratches. Its cap comes off by hand |
 | Interface | MIPI CSI-2, 4 lanes, to a hard D-PHY on the Ti180; I2C control from the MCU | [Pin list](boards.md#b-to-a-one-flex-per-camera) |
 | Illuminator | Three ams OSRAM SFH 4715B, 858 nm: two as a flood, one as a spot (D-34) | [Beam, range and safety](#illuminator) |
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
+
+The two cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of them (D-59). Each is focused once, on the bench, at 12 m: *from 6 m on everything is
+sharp* in a pixel of the binned picture. Nearer things get sharp through the flap in front of the window, whose 1.5 mm hole lets a sixteenth of the light
+through ([aiming](aiming.md#iron-sights-and-the-flaps)).
 
 The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on 0.37 times the sensor area,
 f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*, so
@@ -69,7 +74,7 @@ Both sensors run from one sync source so both eyes see the same instant (LL-5, Q
 
 A purchased module at first, on the bench. In the goggle, board B is 23.4 mm square with the sensor on the front and three regulators and a flex
 connector on the back ([boards](boards.md)). It is screwed to the camera cell, which holds the lens. The lens is focused and squared
-to the sensor on the bench, once, and the two stay together as one camera module. Revision 0.1 is drawn and routed in
+to the sensor on the bench, once, and the two stay together as one camera module, which slides into the housing from behind. Revision 0.1 is drawn and routed in
 [`hw/sensor-board/`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/sensor-board/README.md); nothing has been ordered.
 
 ![Board B, front and back](assets/img/boards/sensor-board.png)

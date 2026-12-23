@@ -37,20 +37,26 @@ If the SiOnyx XRB-1350S replaces the IMX585 (D-21), add about 0.6 W per eye: 1.1
 
 ## Battery
 
-2S Li-ion in a pack at the rear of the helmet, where it counterweights the head unit.
+Four 21700 cells, two in series and two side by side (2S2P), in a pack at the rear of the helmet, where it counterweights the head unit.
+Aaron chose four on 2026-12-23 (D-60), because an AN/PVS-31A runs at least 8 hours on its battery (PWR-1).
 
-| Pack | Energy | Mass | Runtime, binocular | With illuminator on |
+| Pack | Energy | Cells alone | Runtime, binocular | With illuminator on |
 |---|---|---|---|---|
-| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *4.3 to 5.7 h* | *3.1 to 3.7 h* with the flood at full power |
-| 4 x 21700 (2S2P) | 72 Wh | 280 g | *8.6 to 11.4 h* | *6.1 to 7.4 h* |
+| **4 x 21700 (2S2P), chosen** | 72 Wh | 280 g | *8.6 to 11.4 h* | *6.1 to 7.4 h* with the flood at full power |
+| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *4.3 to 5.7 h* | *3.1 to 3.7 h* |
 
-The hours use nine tenths of the cells' energy.
+The hours use nine tenths of the cells' energy, at room temperature. In the cold less comes out: the [Molicel
+P50B](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) is made to work down to -40 °C, but how much it gives there at our low
+current is not known yet. It hangs on the helmet in the wind, so it gets as cold as the air.
 
-Two or four cells is open (Q-23).
+**The case** is machined from aluminium (D-67): 107 x 108 x 37 mm, curved to the helmet, *419 g* with cells, board E, plug and caps. It is as tight as
+the goggle, 20 m for 2 hours ([toughness](toughness.md)). A one-way valve lets out the gas of a failing cell and lets no water in. The USB-C socket
+sits under a screw cap, so charging needs a dry place.
 
 ### Board E
 
-Revision 0.1 is drawn and laid out ([board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md)). Nothing is ordered.
+Revision 0.1 is drawn and laid out ([board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md)). It was drawn for two
+cells. Nothing is ordered.
 
 | Function | Part | Setting |
 |---|---|---|
@@ -58,27 +64,31 @@ Revision 0.1 is drawn and laid out ([board notes](https://github.com/aqsnyder/fu
 | Charging from 5 V USB-C | TI BQ25886 (D-35) | 1.0 A to 8.4 V, or 8.2 V by a solder bridge |
 | Output to the head unit | TI TPS259571 (D-37) | 2.24 A limit, off below 5.3 V |
 
-The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 4 h* on nine tenths of two cells' energy.
+The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 8 h* on nine tenths of the four cells' energy.
 
-### The plug at the goggle
+Four cells ask three things of its next revision:
 
-The pack's cable unplugs at the goggle (D-57), with four contacts of 5.5 A (D-58): battery, ground and the two data lines of the gauge.
+- **More charging current.** They take *about 12 h* at 1.0 A, and the charger stops itself after 12 h. The charger is simulated at 91 °C at 1.0 A in 35 °C
+  air, with nothing to touch. The case is metal now, so a soft pad to it is the way to 1.5 A or more (Q-40).
+- **The gauge's capacity,** twice one cell's (Q-43).
+- **A cable connector for the cold.** The JST GH is made for -25 °C and warmer; the Molex Pico-EZmate of the other boards goes to -40 °C.
+
+### The battery cable and its plugs
+
+The cable is 0.39 m long and unplugs at both ends (D-57, D-65), with four contacts of 5.5 A (D-58): battery, ground and the two data lines of the gauge.
+Where it runs: [mechanical](mechanical.md#the-battery-cable).
 
 - **Plugging in with the pack on:** board E limits the current to 2.24 A. On board A the switch U13 lets the input capacitors fill slowly, and D1 takes the
   overshoot of the cable.
-- **The open socket** has no voltage of its own, because U13 blocks the way back. Its two data pins can be touched, so U23 leads static discharge to ground and
-  100 ohm in each line keep what is left away from the microcontroller.
+- **The goggle's open socket** has no voltage of its own, because U13 blocks the way back. Its two data pins can be touched, so U23 leads static discharge to
+  ground and 100 ohm in each line keep what is left away from the microcontroller.
+- **The pack's open socket carries the voltage,** up to 8.4 V, limited to 2.24 A. So its contacts are the hidden, female ones, and the pins stand in the cable's
+  end, which is dead once it is pulled out.
 - **Pulling the plug with the goggle running** takes the screens' supplies down in the wrong order: 1.8 V goes first, in under a
   millisecond on a white picture (Q-75). Switch the goggle off first. Board D gets a circuit against it before it is ordered, because
   a tripped pack does the same.
 
-{: .guess }
-Charging takes about 6 h for two cells. The charger warms up in the closed case: simulated at 91 °C with 35 °C air
-around it, and it slows itself down when the head unit runs at the same time. Contact with the case would allow
-1.5 A (Q-40).
-
-In the [mechanical model](mechanical.md) the two-cell pack is 76 x 67 x 27 mm and *181 g* with case and board E, without its
-cable. The cells lie across the helmet, one above the other, with board E below them.
+In the [mechanical model](mechanical.md) the four cells stand side by side across the back of the helmet, with board E below them.
 
 ## Rails
 

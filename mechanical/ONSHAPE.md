@@ -48,9 +48,12 @@ python3 model.py assemble                      # subassemblies, mates, eye spaci
 python3 model.py mass                          # parts, masses and the centre of mass (MEC-3)
 python3 export.py                              # the 3D file, which the next two read: see below
 python3 ../helmet/helmet.py --check            # does it fit on the helmet? helmet/README.md
+python3 ../aiming/aim.py --check               # a rifle with a red dot in front of it: aiming/README.md
 python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
-python3 layout.py version "v0.10" "what changed"
-python3 boards.py v0.10                        # outlines and part positions for KiCad, in mechanical/ecad/
+python3 ../strength/strength.py                # does it hold? strength/README.md, seven minutes
+python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour
+python3 layout.py version "v0.11" "what changed"
+python3 boards.py v0.11                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
@@ -65,8 +68,8 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 ## One 3D file of everything
 
 `docs/viewer/goggle.glb` holds the whole goggle: every part of the model by name and number, and the KiCad boards with every
-component. `docs/viewer/helmet.glb` holds the head, the helmet and the mount ([`helmet/`](helmet/README.md)). The 3D viewer, the exploded
-views and the films are drawn from these two, so they need neither Onshape nor KiCad.
+component. `docs/viewer/helmet.glb` holds the head, the helmet and the mount ([`helmet/`](helmet/README.md)), `rifle.glb` a rifle with a red dot sight
+([`aiming/`](aiming/README.md)). The 3D viewer, the exploded views and the films are drawn from these three, so they need neither Onshape nor KiCad.
 
 ```bash
 python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
@@ -74,7 +77,8 @@ python3 mechanical/onshape/export.py --check   # is it about the parts and board
 cd mechanical/views && npm ci                  # once
 node draw.mjs                                  # exploded and cut views, docs/assets/img/exploded/, half a minute
 node draw.mjs --steps                          # one picture for each step of building, docs/assets/img/steps/
-node draw.mjs --films                          # the five films, docs/assets/video/, about 5 minutes each on four cores
+node draw.mjs --views                          # what the wearer sees through a red dot sight, docs/assets/img/views/
+node draw.mjs --films                          # the five films, docs/assets/video/, about 40 minutes on four cores
 node draw.mjs --check                          # which pictures and films are older than what they are drawn from
 ```
 
@@ -85,6 +89,7 @@ node draw.mjs --check                          # which pictures and films are ol
 | `build-order.json` | The order of assembly with its texts. `together.py` checks it against the model, the films and pictures show it |
 | `films.js` | The films |
 | `worn.js` | How the goggle flips up on its mount, how the cable bends along, and the pulses that show the battery's power |
+| `aiming.js` | How the rifle is held in front of the goggle |
 | `stage.js`, `labels.js` | How everything is drawn |
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
@@ -107,3 +112,4 @@ the change can be seen in them.
 | v0.8 | `512ee1db513739980ebcda78` | 2026-12-22 | KiCad board A placed with all its components, board D again with its screen connector turned round, so all five boards are the real ones. The screens stand on their heads and their tails come over board D's upper edge. The housing reaches down to the FPGA, the memory and three converters through pads. Housing, pod body, pod cover and display carrier changed. 370 g |
 | v0.9 | `a10f52646f532205ecab137c` | 2026-12-22 | It fits on a helmet now (D-56). The housing begins 60 mm ahead of the eyes, clear of the brim. The pods hang on their own carrier, FN-125, the shoe on a bridge, FN-126, where a Wilcox G24 reaches it. Shoe drawn from photographs of the real one, tapered eyecups that clear the nose, longer pod cables. New assembly *Goggle on the helmet*. No board changed. 400 g |
 | v0.10 | `81b53e281d693b667c54ff75` | 2026-12-22 | The battery cable unplugs at the goggle, on the wearer's right, as on an AN/PVS-31A (D-57). The housing's rear right corner ends in a short tube, closed by the socket's end plate, FN-127, with four M1.6 screws; the strain relief FN-117 is gone. Socket, its six wires to board A, and the plug with its elbow and the first part of the cable are parts of their own. Board A again, with three parts that guard the battery's data lines. Housing changed, no other part. 414 g with the plug, 408 g without |
+| v0.11 | `611d80b024c41e5bf05e5c2b` | 2026-12-23 | The cameras stand level with the eyes, in front of the screens (D-59). Everything is sealed for 20 m of water: O-rings in place of liquid gasket, windows before all cameras, silicone boots on the pod cables, a port for the leak test (D-66). The battery pack holds four cells in a metal case that follows the helmet (D-60, D-67). The battery cable plugs in under the mount's arm, in the hollow bridge (D-65), and the goggle's outer edges are rounded where that helps (D-63). Pod carrier and bridge in 7075, hardened pins (D-68), lens flaps (D-69). Every made part changed. 443 g with the plug, 431 g without |

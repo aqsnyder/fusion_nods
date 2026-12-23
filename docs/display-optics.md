@@ -12,14 +12,14 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 
 | Item | Value |
 |---|---|
-| Camera | IMX585 behind a 6 mm f/1.0 lens, on the brow ([Low light](low-light.md)) |
+| Camera | IMX585 behind a 6 mm f/1.0 lens, level with the eye and 84 mm ahead of it ([Low light](low-light.md)) |
 | Screen | SeeYA 1.03" micro-OLED, 2560 x 2560, 7.2 um pixels, 18.4 mm square, 60 to 90 Hz, 1800 cd/m2, 2 g (D-31) |
 | Part of the screen used | About 2460 x 1720 pixels for the picture. The rest, above and below, is free for symbols |
 | Lens | Custom pancake lens `pancake-20`, 15.4 mm focal length, 20 mm eye relief, 15 g, three plastic elements |
 | Field of view | 72 x 49 degrees of low light, 50 x 40 degrees of thermal in the middle |
 | Angular resolution | 37 pixels per degree at the centre, 1.6 arcminutes per pixel, about 20/32. The camera gives 44, or 22 when binned at night |
 | Magnification | 1.00x, made by the FPGA: it stretches the camera picture so that each degree of the scene is a degree at the eye |
-| Focus | -4 to +2 dioptres, by turning the lens cell in its M36 x 0.75 thread: 0.23 mm per dioptre |
+| Focus | -4 to +2 dioptres, by turning the lens cell in its M37 x 0.75 thread: 0.23 mm per dioptre |
 | Link | MIPI DSI, two ports of four lanes. 2560 x 1760 pixels at 60 Hz and 24 bits is 6.5 Gbit/s |
 | Supplies | 1.8 V, 5.8 to 6.0 V and -4 to -5.5 V. 1.6 W at 1800 cd/m2, much less at night |
 
@@ -100,7 +100,7 @@ the custom pair (Q-21). The pods in the model are drawn for the custom lens; a p
 
 ## Which layout
 
-Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind it, with the wide goggle as modelled since.
+Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind it, with the wide goggle as modelled since (v0.11).
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
@@ -110,36 +110,51 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 | Camera lens, each | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 6 mm f/1.0, *13 g* |
 | Noise at starlight | 1 | 1 | *1.3* |
 | Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 22 (44 unbinned, in better light) |
-| Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 123 mm |
-| Head unit, all modelled parts | 535 g | *about 550 g* | 414 g |
-| Balance point ahead of the eyes | 71 mm | *71 mm* | 67 mm |
-| Pull on the neck (mass times distance) | 1 | *1* | 0.7 |
-| Camera above the eye | 0 | 0 | 34 mm |
+| Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 125 mm |
+| Head unit, all modelled parts | 535 g | *about 550 g* | 443 g, sealed for 20 m of water |
+| Balance point ahead of the eyes | 71 mm | *71 mm* | 66 mm |
+| Pull on the neck (mass times distance) | 1 | *1* | 0.8 |
+| Camera above the eye | 0 | 0 | 0 (34 mm until v0.10) |
 | Screen drive | LVDS, 1920x1080 | LVDS, 1920x1080 | MIPI DSI, two ports |
 | Eyepieces | 30 g of glass each | 30 g of glass each | Custom pancake, *$10,000 to $18,000 for a first pair*, or bought modules |
 
-The tubes were never tried on a helmet. The wide goggle was, in 3D, and moved 20 mm forward for it (D-56); before that its pull was half
-that of the tubes.
+The tubes were never tried on a helmet, nor sealed. The wide goggle was, in 3D, and moved forward for it (D-56).
+
+### Why the cameras came down from the brow
+
+The wide goggle first carried its cameras on the brow, 34 mm above the eyes, because that made it short. Then the helmet's brim pushed the
+housing 20 mm forward, clear of the brim, and the brow had nothing left to give. Since v0.11 the cameras stand in front of the screens, level
+with the eyes (D-59, decided by Aaron on 2026-12-23).
+
+| | On the brow, v0.10 | In line with the eyes, v0.11 |
+|---|---|---|
+| Low-light lens above the eye, and ahead of it | 34 mm, 95 mm | 0, 84 mm |
+| Furthest point ahead of the eyes, but for the mount shoe | 104 mm | 104 mm |
+| Red dot on a rifle: heights above the rail that line up | 2.91 inches only | 2.91, 2.26, 1.93 and 1.57 inches ([aiming](aiming.md)) |
+| Your own hand, seen through the goggle | Lower than it feels: 1.9 degrees at 1 m | Where it is, 8% larger at 1 m |
+| Housing to the helmet's brim | 12 mm | 13 mm, and well below it |
+
+What it costs: the pods now sit right behind the warm housing, and each pod's cable climbs in front of its screen board, one bend more. No
+board changed for it.
 
 ## Layout and parallax
 
-The two cameras sit on the brow, 62 mm apart, 34 mm above the eyes and about 95 mm ahead of them. The thermal lens is between them,
+The two low-light cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of the eyes. The thermal lens is between them,
 1.5 mm lower. None of them moves when the pods slide. Distances below count from the cameras.
 
-| Object distance | Thermal against low light, set at 10 m | Low light against the bare eye, set for far away |
+| Object distance | Thermal against low light, set at 10 m | Low light against the bare eye |
 |---|---|---|
-| 0.5 m | 3.4 degrees | 3.9 degrees |
-| 1 m | 1.6 degrees | 1.9 degrees |
-| 3 m | 0.41 degrees | 0.65 degrees |
-| 10 m | 0 | 0.19 degrees |
-| 50 m and beyond | 0.14-0.18 degrees | under 0.04 degrees |
+| 0.5 m | 3.4 degrees | 17% larger |
+| 1 m | 1.6 degrees | 8% larger |
+| 3 m | 0.41 degrees | 3% larger |
+| 10 m | 0 | 0.8% larger |
+| 50 m and beyond | 0.14-0.18 degrees | 0.2% or less |
 
 - **Thermal against low light** is a sideways shift, equal and opposite in the two eyes, which the brain reads as depth and not as
   smear. One thermal pixel is 0.08 degrees, so inside 3 m it shows. There is a "near" preset (REG-3), and outline mode tolerates
-  it better than a blend.
-- **Low light against the bare eye** is the price of the brow cameras: the picture shows the world from 34 mm above your eyes. It is
-  the same in both eyes, so there is no double vision, but near things appear lower than your hand expects. The FPGA can set it
-  right for one distance, for example 1 m for handwork (Q-16).
+  it better than a blend (Q-16).
+- **Low light against the bare eye:** the picture shows the world from 84 mm ahead of your eyes, at their own height. Near things look a
+  little larger, as if you leaned forward, and nothing is shifted up, down or sideways. Tube goggles do the same.
 - **Depth** looks nearly natural, because 62 mm is a normal eye spacing.
 
 ## Calibration
