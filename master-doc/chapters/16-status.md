@@ -14,8 +14,7 @@ own_numbers = []
 
 <div class="new"></div>
 
-<div class="split">
-<div>
+<div class="two">
 
 ## Stage 1: the bench prototype
 
@@ -29,8 +28,6 @@ own_numbers = []
 
 {{ todo("1D: firmware", done=False) }}
 
-</div>
-<div>
 
 ### Gateware, the design inside the FPGA
 
@@ -40,7 +37,6 @@ own_numbers = []
 
 {{ todo("1E: bench rig, optics and measurement", done=False) }}
 
-</div>
 </div>
 
 <div class="new"></div>

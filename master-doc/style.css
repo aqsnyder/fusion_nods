@@ -39,10 +39,10 @@ code { font: 0.88em PlexMono; }
 .contents h1 { font-size: 25pt; letter-spacing: -0.015em; margin: 0 0 0.16in; }
 .contents .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3in; margin: 0 0 0.2in; padding-bottom: 0.14in; border-bottom: 1px solid var(--line); }
 .contents .how p { margin: 0; }
-.contents ol { columns: 4; column-gap: 0.28in; list-style: none; margin: 0; padding: 0; font: 7.6pt/1.27 PlexNarrow; }
-.contents li { break-inside: avoid; margin: 0 0 0.065in; }
+.contents ol { columns: 4; column-gap: 0.28in; list-style: none; margin: 0; padding: 0; font: 7.3pt/1.22 PlexNarrow; }
+.contents li { break-inside: avoid; margin: 0 0 0.05in; }
 .contents li a { display: grid; grid-template-columns: 1fr auto; gap: 0.1in; }
-.contents li > a { font: 600 8.5pt/1.32 Plex; } .contents li div a { color: var(--soft); }
+.contents li > a { font: 600 8.2pt/1.28 Plex; } .contents li div a { color: var(--soft); }
 .contents .n { font-variant-numeric: tabular-nums; }
 
 /* chapters */
@@ -82,7 +82,7 @@ td { vertical-align: top; border-bottom: 1px solid var(--hair); padding: 0.035in
 th:last-child, td:last-child { padding-right: 0; } td em { color: var(--soft); }
 table.facts thead { display: none; } table.facts td:first-child { width: 1.25in; }
 table.totals td:not(:first-child), table.totals th:not(:first-child) { text-align: center; } table.totals td { white-space: nowrap; }
-table.tight td, table.tight th { padding-top: 0.02in; padding-bottom: 0.02in; }
+table.tight td, table.tight th { padding-top: 0.02in; padding-bottom: 0.02in; } table.snug { font-size: 7.9pt; line-height: 1.3; }
 table.results { font-size: 7.5pt; line-height: 1.3; } table.results td { padding: 0.02in 0.1in 0.02in 0; } table.results td:nth-child(n+2) { white-space: nowrap; }
 table.results .kind th { padding-top: 0.08in; font-size: 7.9pt; } table.results tr:first-child th { padding-top: 0; } table.results .kind { break-after: avoid; }
 table.results td:last-child { color: var(--low); font-weight: 600; text-align: right; }

@@ -18,7 +18,7 @@ own_numbers = []
 
 ## The sensor head
 
-One block of aluminium carries everything. The thermal core and the two camera modules slide in from behind. The main board comes up from below with its cables already in its upper side, and lies with its chips against the housing's ceiling. Board F stands on the wearer's left, behind the button cover. On top sit the carrier, which holds the two pods behind the housing, and the bridge with the shoe for the helmet mount. 
+One block of aluminium carries everything. The thermal core and the two camera modules slide in from behind. The main board comes up from below with its cables already in its upper side, and lies with its chips against the housing's ceiling. Board F stands on the wearer's left, behind the button cover. On top sit the carrier, which holds the two pods behind the housing, and the bridge with the shoe for the helmet mount. Two flaps on the bridge swing before the low-light cameras, one with a lens for near things and one with a small hole.
 
 Every opening has a seal, and every camera a window in front.
 

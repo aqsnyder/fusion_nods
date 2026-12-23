@@ -9,7 +9,7 @@ own_numbers = ["100 %"]
 <p><b>72 x 49°</b>low-light view for both eyes, at life size</p>
 <p><b>640 x 512</b>pixels of heat picture, 60 times a second, laid over the middle 50 x 40°</p>
 <p><b>under 5 ms</b>delay for low light, 8-10 ms for heat</p>
-<p><b>445-455 g</b>on the front of the helmet</p>
+<p><b>446-456 g</b>on the front of the helmet</p>
 <p><b>8.6-11.4 h</b>on one charge, infrared light off</p>
 <p><b>$17-21k</b>for the whole programme, prototype included</p>
 
@@ -52,7 +52,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - The eyepiece lens is ray traced in two independent programs.
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
-- The 27 parts to make have files for a shop, 23 also have drawings.
+- The 28 parts to make have files for a shop, 23 also have drawings.
 - None of the 148 different parts on the boards is discontinued. The few out of stock have a way round.
 - Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,580 core is bought when that works.
 

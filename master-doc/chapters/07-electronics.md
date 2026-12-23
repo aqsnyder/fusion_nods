@@ -428,20 +428,20 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 - **The links** to cameras and screens and the way into the memory chip. They are ready-made blocks of the FPGA's maker, put in with its design tool.
 - **Perhaps a correction for every pixel,** if a warm sensor shows a pattern of its own (Q-87).
 
-### Between the two
-
-The FPGA waits for the microcontroller at a few moments:
-
-{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
-
-</div>
-<div>
-
 ### Inside the microcontroller
 
 Not started. Everything that is not a pixel: it sets up the chips, reads the buttons, the battery and the motion sensor, and updates the goggle over USB.
 
 {{ page_table("firmware/README.md", "What it does", cls="tight") }}
+
+</div>
+<div>
+
+### Between the two
+
+The FPGA waits for the microcontroller at a few moments:
+
+{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
 
 </div>
 </div>

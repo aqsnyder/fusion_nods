@@ -59,12 +59,37 @@ Two things are not in the ray trace: ghost images of bright lamps, which every p
 
 The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is 1.1 to 1.2 times as noisy at night.
 
-This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34). It is focused once, at 12 m: from 6 m on everything is sharp. Great heat or cold may blur that by one to two pixels of the night picture, unless the lens cancels it by itself; the sample will show (Q-84). In front of the lens, a window of sapphire, 1 mm thick, takes the water, the salt and the scratches.
+This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34). It is focused once, at 12 m: from 4 m on everything is sharp, and what is nearer through a flap, as the next page shows. Great heat or cold may blur that by one to two pixels of the night picture, unless the lens cancels it by itself; the sample will show (Q-84). In front of the lens, a window of sapphire, 1 mm thick, takes the water, the salt and the scratches.
 
 The thermal picture covers the middle 50 x 40 degrees. Outside that box the picture is low light only.
 
 The screen shows 37 pixels per degree at the centre, about 20/32 vision. The camera delivers 44, or 22 at night when it adds pixels together.
 
+</div>
+
+<div class="new"></div>
+
+## Near things
+
+<div class="split w57">
+<div>
+
+{{ fig("docs/assets/img/optics-near.png", "Where things are sharp. Dark: to one pixel of the night picture, light: to two. AN/PVS-31A: the goggle that chapter 10 compares with.", 5.6) }}
+
+</div>
+<div>
+
+The cameras are focused once and sit behind sealed windows, so there is no ring to turn for a map or a knot. Two small flaps in front of the windows do that instead.
+
+**The near lens,** in the left flap, is a weak spectacle lens, as in reading glasses. Hands and maps about half a metre from the eyes are sharp through it, and hardly any light is lost. The left eye then sees what is near and the right eye what is far.
+
+**The small hole,** in the right flap, makes everything sharp from 1.4 m on, for a sixteenth of the light. It is there for iron sights ([chapter 9](#c-09)).
+
+Both flaps fit either side. Heat doesn't fit what is so near, a warm hand would glow 4 degrees beside itself, so for close work the goggle shows low light only.
+
+An optician can make the lens from an ordinary one. Ready-made reading glasses, held before the first camera, will show which strength suits (Q-92).
+
+</div>
 </div>
 
 <div class="new"></div>

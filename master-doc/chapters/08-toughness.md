@@ -58,7 +58,7 @@ The numbers say how many times the load could grow before the metal stays bent. 
 
 {{ page_table("docs/toughness.md", "Strength", nth=1, cls="tight") }}
 
-In a fall without its case, straight onto an eyepiece, the carrier of the pods bends from 0.3 to 0.5 m on. That is on purpose: it is a cheap part with four screws, and the chip lines the pictures up again after it was changed.
+On concrete, without its case, the carrier of the pods starts to bend in a fall from 0.3 to 0.75 m, depending on the direction, and from 0.1 m if the goggle lands straight on one eyepiece. On earth it stays straight. That it is the carrier that gives is on purpose: it is a cheap part with four screws, and the chip lines the pictures up again after it was changed.
 
 </div>
 </div>
@@ -72,7 +72,7 @@ In a fall without its case, straight onto an eyepiece, the carrier of the pods b
 <div class="split">
 <div>
 
-Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 140 Hz, 140 times a second. Its circuit boards ring from 1,140 Hz up.
+Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 141 Hz, 141 times a second. Its circuit boards ring from 1,140 Hz up.
 
 **On the head** it moves as one solid piece. A body follows its seat most strongly at about 5 Hz, far below.
 

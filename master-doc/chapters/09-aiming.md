@@ -67,11 +67,11 @@ One press of a button. Heat is then drawn as an outline round what is warm, so t
 
 ## Iron sights
 
-A wide open lens can't show an iron sight and the target sharp at the same time. So each low-light window has a flap with a hole of 1.5 mm, moved by hand. Behind it both are sharp enough to aim.
+A wide open lens can't show an iron sight and the target sharp at the same time. So the window on the side one aims with has a flap with a hole of 1.5 mm, moved by hand. Behind it both are sharp enough to aim.
 
 The price is light: the hole lets through a sixteenth. That does for dusk, a full moon or the goggle's own infrared light, not for starlight.
 
-The closed flaps also protect the windows on the way, and near work such as a map or a knot is sharp through them from about 1.4 m on.
+The flap before the other window holds a weak lens for hands and maps ([chapter 5](#c-05)). Both fit either side, and closed they protect the windows on the way.
 
 ## Scopes
 
@@ -80,7 +80,7 @@ A scope that magnifies wants the eye at one exact place, and the camera stands 8
 </div>
 <div>
 
-{{ fig("docs/assets/img/exploded/flaps.png", "The front of the goggle with both flaps closed. The thermal window between them stays open.", 5.6) }}
+{{ fig("docs/assets/img/exploded/flaps.png", "The front of the goggle with both flaps closed: the lens for near things on the wearer's left, the small hole on the right. The thermal window between them stays open.", 5.6) }}
 
 ## What the law draws a line at
 
