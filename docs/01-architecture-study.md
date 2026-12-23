@@ -5,7 +5,11 @@ nav_order: 2
 
 # Fusion goggle architecture and component selection study
 
-Revision F, 2026-12-23. Status: configuration chosen, nothing built or measured yet.
+Revision G, 2026-12-23. Status: configuration chosen, nothing built or measured yet.
+
+**Revision G corrects 4.4 on one point.** SiOnyx sells its night camera also with a small 65 degree lens of its own, the XRB-1350-S65, as long and as heavy as the goggle's
+camera ([what is known](low-light.md#the-one-that-comes-with-a-lens)). So it could go into the goggle, and that is the one to test ([D-81](decisions.md)). What 4.4 says about lens, mass
+and layout holds for the bare core with a C-mount lens. Compared with the tubes of an AN/PVS-31A, it would cut their lead in starlight from *8 times* the light to *2 to 3 times*.
 
 **Revision F corrects how much light there is at night** (4.2 and 4.4). Worked out from the measured brightness of a dark sky, the sensor collects *six to ten times less* than the
 earlier revisions guessed: at a quarter moon about 5 electrons in a pixel and picture behind the goggle's lens, in clear starlight about 1. So noise reduction over several
@@ -22,14 +26,14 @@ disagree with this table, the table and the pages it links to hold.
 |---|---|---|
 | 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 49 degrees, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
 | 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.1 to 1.2 times the noise* for the same piece of the scene ([Low light](low-light.md)) |
-| 4.4 | Either low-light sensor fits the final unit | The SiOnyx core is for the bench comparison only: its lens is too large for the housing |
+| 4.4 | The SiOnyx core with a 16 mm C-mount lens | That lens is too large and too heavy for the wide goggle. The XRB-1350-S65, the same core with a small lens, is not (D-81) |
 | 5.1 | Sony ECX335S over LVDS. The 1.03" screen "not for v1" | SeeYA 1.03" over MIPI DSI, two ports of four lanes each (D-31) |
 | 5.2, 14 | 16-18 mm eyepiece, custom from catalogue lenses, $300-800 a pair | Pancake lens, 15 g. *$10,000-18,000* for a first custom pair, or ready-made ones on their screens at $569-595 each ([Cost](cost.md)) |
 | 6.2 | Only a few rows of delay in the FPGA | *45-65 rows, 0.3-0.5 ms*, because of the lens map ([Processing](processing.md)). Still far under 5 ms |
 | 8.1, 9.3, 10.3 | One rigid pod per eye with lens, sensor, screen and eyepiece in line | Cameras and thermal core fixed in one housing, level with the eyes. The pods behind it hold only screen and lens ([Mechanical](mechanical.md)) |
 | 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The cameras stand 84 mm ahead of the eyes, so near things look a little larger ([Display and optics](display-optics.md)) |
 | 10.1 | 5.4-6.2 W, about 6 h on two cells | *5.7-7.5 W, 8.6-11.4 h* on four ([Power](power.md)) |
-| 10.2 | 580-610 g head unit | *444 g* as modelled, balanced 66 mm ahead of the eyes |
+| 10.2 | 580-610 g head unit | *445 g* as modelled, balanced 66 mm ahead of the eyes |
 | 10.3 | Splash level, no window before the thermal lens, target under 80 mm forward | 20 m of water, a window before every camera ([Toughness](toughness.md)) |
 | 11 | Six boards | The same six, with sizes from the model. In the goggle, board C is a flex ([Electronics and boards](boards.md)) |
 | 13 | $10.5-13k | *$17-21k* with ready-made lenses, sealed for 20 m of water ([Cost](cost.md)) |
@@ -182,7 +186,7 @@ number; whether external frame sync exists.
 | Sensor | Format | Pixel | Rate | Interface | Price | Notes |
 |---|---|---|---|---|---|---|
 | Sony IMX585-AAMJ1 (mono), STARVIS 2 | 1/1.2", 3840x2160 | 2.9 um (5.8 um binned) [V] | up to 90 fps [V] | MIPI CSI-2 4 lane | Module about $70-280 [V, RMB 500-2000]; InnoMaker CAM-IMX585-Mono on Amazon US, Soho Enterprise SE-SB8M-IMX585, Leopard LI-IMX585 | Recommended. Mono version has no Bayer filter and no IR-cut, which is worth about 2-3x in signal at night [E]. Bare sensor is stocked by Framos and LCSC for a later custom carrier. |
-| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | Quoted 2026-12-15, sold direct to an individual; figure not published here | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. |
+| SiOnyx XRB-1350S core (XQE-1350 black silicon) | 1", 1280x1024 | 9.5 um [V] | 30-120 fps [V] | MIPI CSI-2 4 lane, 400 MHz; UART and I2C control [V] | Quoted 2026-12-15, sold direct to an individual; figure not published here | 23.75 mm square board, under 7 g, 1.1 W, rated 0.5 mlux [V]. Much better response at 850-1050 nm where night-sky glow is. US made, EAR99 [Q]. 90 us readout to line out; on-board pipeline can be bypassed for raw 10-bit; external sync; ICD under NDA only [Q]. Compared head to head in 4.4: test both in the prototype. Also sold with a 65 degree lens f/1.28, 25 mm square, 32 mm long and under 31 g in all [V] (revision G). |
 | Sony IMX662 / IMX462 | 1/2.8", 1920x1080 | 2.9 um | 60-90 fps | MIPI 2/4 lane | $20-80 [V] | Same pixel as the IMX585 with a quarter of the area. A cheap bench stand-in, and it works with small light M12 lenses. |
 | Sony IMX678 | 1/1.8", 4K | 2.0 um | 60 fps | MIPI | $35-125 [V] | Smaller pixel, worse at night than IMX585. |
 | Gpixel GSENSE400BSI/2020BSI (sCMOS) | 1.2-2", 4 MP | 6.5-11 um | 24-48 fps | LVDS | $1.5-4k [E] | Best silicon available, but slow, power hungry and expensive. Rejected. |
@@ -219,6 +223,9 @@ consumer sale by FDA rules and add eye-safety risk for no benefit at these range
 SiOnyx answered the quote request on 2026-12-15. Figures from that reply are marked **[Q]**. Nothing below
 comes from the interface control document, which SiOnyx releases only under a non-disclosure agreement (NDA),
 and nothing from it may be added to this public repository (see [export control](export-control.md) rule 3).
+
+*Revision G:* this section compares the bare core. The version with a small lens is on the page [Low light](low-light.md#the-one-that-comes-with-a-lens), with its own figures and with
+what it would change in the goggle.
 
 **What SiOnyx said [Q]**
 
@@ -373,7 +380,7 @@ sensors, so give each core a path to the housing; dark current doubles every 6-8
 | Lens, each | $120-350 [E] | about $300-500 [V, E] | same |
 | Custom sensor carrier (board B) | 6 layer IMX585 carrier to design and build | Not needed: the core is the sensor board; board B becomes a flex adapter with sync | |
 
-**Grade: XRB-1350S.** -20 to +55 C covers a personal head-mounted device in winter and summer; the sealed
+**Grade: XRB-1350S** *(superseded by D-81: the goggle has to work from -40 C)*. -20 to +55 C covers a personal head-mounted device in winter and summer; the sealed
 housing will run 10-15 C above ambient [E], which is the limit to watch in a hot summer. The aerospace grade
 buys -40 C and +65 C, which this project does not need.
 
@@ -433,7 +440,7 @@ Sequence, each step Aaron's to approve:
 
 1. Ask SiOnyx for the NDA and read it (Q-25).
 2. If acceptable, read the ICD for Q-26. Stop here if raw bypass or external sync turn out to be unusable.
-3. Buy one XRB-1350S with its XRB-PDK and a 16 mm f/1.4 1" lens.
+3. Buy one XRB-1350S with its XRB-PDK and a 16 mm f/1.4 1" lens. *Since D-81: one XRB-1350-S65 with the kit, and no lens.*
 4. Night test (Q-27): same site and night, IMX585 at 12 mm f/1.4 (and f/0.95 if one can be borrowed) against the
    XQE at 16 mm f/1.4, both at 60 Hz and 16.7 ms, raw frames of a grey-step target, under quarter moon and clear
    moonless sky, with sky brightness logged.
@@ -796,7 +803,7 @@ quoted prices are kept out of this public repository.
 5. **Refinement.** Temporal noise reduction, gyro reprojection if it proves worth having, stereo-driven parallax
    correction if wanted.
 
-## 16. Sources checked 2026-12-13/14, 2026-12-15 for revision D and 2026-12-23 for revision F
+## 16. Sources checked 2026-12-13/14, 2026-12-15 for revision D and 2026-12-23 for revisions F and G
 
 - GroupGets Boson 640 (price, lenses, ECCN): https://groupgets.com/products/flir-boson-640-instocknow
 - OEMCameras Boson+ 640 (price, power, ECCN): https://www.oemcameras.com/products/22640a032-htm
@@ -809,6 +816,7 @@ quoted prices are kept out of this public repository.
 - IMX585 summary: https://commonlands.com/pages/image-sensors/imx585
 - Sony IMX module price notes: https://knightli.com/en/2026/05/01/sony-imx-camera-module-guide/
 - SiOnyx camera core specification: https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Production_Camera_Core_-_Monochrome_Color_Spec_Sheet_R2_-_2024.02.07.pdf
+- Checked 2026-12-23: SiOnyx camera core with a 65 degree lens: https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Production_Camera_Module_Lensed_Monochrome_Color_Spec_Sheet_R2_-_2024.02.07.pdf
 - SiOnyx sensors and cores: https://www.sionyx.com/pages/sensors
 - SiOnyx XQE-1350 sensor specification (read noise, active area, dynamic range): https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Monochrome_XQE-1350___Color_XQE-1351_Spec_Sheet_R3_-_9.5.23.pdf
 - SiOnyx XRB product development kit specification: https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Monochrome_or_Color_Product_Development_Kit_Spec_Sheet_R3_-_5.24.23.pdf
@@ -821,6 +829,7 @@ quoted prices are kept out of this public repository.
 - Checked 2026-12-22: public Linux driver for the IMX585, mono variant and sync modes: https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com
 - Checked 2026-12-23: brightness of a dark sky in six colours, Rubin Observatory's SMTN-002: https://smtn-002.lsst.io/
 - Checked 2026-12-23: read noise and peak response of the IMX585 (ZWO ASI585): https://us.zwoastro.com/products/asi585mc-mm
+- Checked 2026-12-23: Fairchild Imaging HWK1411, noise and response from 400 to 1000 nm: https://fairchildimaging.com/hubfs/Product%20Briefs/HWK1411_NOV2024_VF.pdf
 - Kowa LM16HC 16 mm f/1.4 1" (price): https://www.baslerweb.com/en/shop/kowa-lens-lm16hc-f1-4-f16mm-1/
 - ECX335S on Tindie: https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/
 - ECX335SN-6 on DisplayModule: https://www.displaymodule.com/products/0-7-inch-micro-oled-high-brightness-display-1920x1080-3000nits-with-lvds

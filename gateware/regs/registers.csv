@@ -44,3 +44,4 @@ LAMP_EVERY,0x29,22,99000,"Clocks from one pulse of the lights to the next, count
 FLOOD_ON,0x2a,22,0,"Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never"
 SPOT_ON,0x2b,22,0,"The same for the spot light"
 I2C_QUARTER,0x2c,10,103,"Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz"
+HOLD,0x2d,5,0,"Longer exposures at night while the head holds still. Bit 4, and the lower 4 bits of a picture's number: the cameras get no sync for this picture and go on exposing, and the noise reduction shows what it knows already. One such picture before each that the cameras send makes them expose for two pictures, three in a row for four. The FPGA takes the length into account by itself, so brightness and the other registers stay as they are. It sends the sync all the same while there is nothing to show, and after three pictures without"

@@ -51,9 +51,9 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Assembly:** every part gets in, and a straight screwdriver reaches every screw.
 - **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
 - **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
-- **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. The least to spare is 2.4 times ([chapter 8](#c-08)).
-- **Vibration:** the goggle first rings at 140 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
-- **Heat of the whole goggle:** 2.2 million cells. The screens stand 21.4 °C above still air.
+- **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
+- **Vibration:** the goggle first rings at 141 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
+- **Heat of the whole goggle:** 2.3 million cells. The screens stand 22.4 °C above still air.
 
 </div>
 <div class="keep">
@@ -63,12 +63,13 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Eyepiece:** four designs, each traced in two independent programs that agree to 0.0004 µm.
 - **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
 - **Infrared light:** beam, range and eye safety worked out from the makers' figures.
-- **Light at night:** from the measured brightness of a dark sky to electrons in a pixel, and the same for an image tube ([chapter 5](#c-05)).
+- **Near things:** what is sharp at which distance, through the open window, the small hole and the near lens ([chapter 5](#c-05)).
+- **Light at night:** from the measured brightness of a dark sky to electrons in a pixel, and the same for an image tube ([chapter 5](#c-05)) and for other cameras, tried on what people could read through real goggles ([chapter 10](#c-10)).
 
 ## Inside the FPGA
 
 - **Picture path:** both eyes at full size, five modes and a night by starlight, against an exact calculation: no pixel missing, half a brightness step off.
-- **Noise reduction:** bit for bit as calculated, also when the memory chip stops.
+- **Noise reduction and longer exposures:** bit for bit as calculated, also when the memory chip stops.
 - **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
 - **Size:** 65 % of the chip's logic, 79 % of its memory blocks ([chapter 7](#c-07)).
 

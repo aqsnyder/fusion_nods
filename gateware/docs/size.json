@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "a2cdc8aa7362549a",
+ "design": "2d76c608ae6faaa3",
  "blocks": {
   "mend": {
    "name": "Bad pixels",
@@ -18,11 +18,11 @@
   "calm": {
    "name": "Noise reduction",
    "times": 2,
-   "cells": 5620,
-   "lut": 2136,
-   "add": 1782,
-   "ff": 3456,
-   "shift": 150,
+   "cells": 5962,
+   "lut": 2338,
+   "add": 1849,
+   "ff": 3594,
+   "shift": 138,
    "memories": 52,
    "multiplications": 12,
    "dsp": 12,
@@ -213,15 +213,15 @@
   "genlock": {
    "name": "Frame clock",
    "times": 1,
-   "cells": 343,
-   "lut": 137,
+   "cells": 355,
+   "lut": 149,
    "add": 206,
    "ff": 37,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
    "dsp": 0,
-   "levels": 5.4
+   "levels": 5.5
   },
   "spi": {
    "name": "Control from the microcontroller",
@@ -276,19 +276,19 @@
   }
  },
  "all_blocks_together": {
-  "cells": 93948,
-  "lut": 61108,
-  "add": 17980,
-  "ff": 44404,
-  "shift": 1624,
+  "cells": 94525,
+  "lut": 61431,
+  "add": 18094,
+  "ff": 44624,
+  "shift": 1600,
   "memories": 853,
   "multiplications": 341,
   "dsp": 341,
-  "levels": 8.2
+  "levels": 7.5
  },
  "total": {
-  "cells": 112240,
-  "shift": 1624,
+  "cells": 112817,
+  "shift": 1600,
   "memories": 1007,
   "dsp": 341
  },
@@ -299,8 +299,8 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 65.0,
-  "shift": 5.1,
+  "cells": 65.3,
+  "shift": 5.0,
   "memories": 78.7,
   "dsp": 53.3
  }

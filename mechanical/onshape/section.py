@@ -15,7 +15,7 @@ VIEW = {"eye": (-38, 38), "core": (-38, 66)}                    # above the eye 
 AHEAD = (-8, 126)
 FROM = {"eye": -9.25, "core": 36}                               # where each half begins when it is shown alone: its <view> in the drawing
 STEEL, METAL, PLATE, GLASS, FLEX, RUBBER = "#7d828a", "#c3c9d2", "#dde1e7", "#a9cbe0", "#e0a030", "#4b4d52"
-COLOURS = [("O-ring", RUBBER), ("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("window ring", PLATE), ("window cap", PLATE), ("window", GLASS), ("Lens flap", "#6a6d75"), ("cable boot", RUBBER), ("filling", "#d9cba6"),
+COLOURS = [("O-ring", RUBBER), ("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("window ring", PLATE), ("window cap", PLATE), ("window", GLASS), ("Near lens", GLASS), ("Lens flap", "#6a6d75"), ("cable boot", RUBBER), ("filling", "#d9cba6"),
            ("cable frame", PLATE), ("elbow", RUBBER), ("chamber cap", PLATE), ("Battery socket", "#8b8f98"), ("Battery plug", STEEL), ("nut of the battery", STEEL), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
            ("flex", FLEX), ("tail", FLEX), ("Lens cell", PLATE), ("Field lens retaining", METAL), ("front element", GLASS), ("cover glass", GLASS), ("Low-light lens", "#8b8f98"),
            ("Lens", GLASS), ("Screen", "#4a78c0"), ("Image sensor", "#4a78c0"), ("FPGA", "#4a78c0"), ("Thermal core", "#e08a52"), ("Thermal pad", "#d58bd0"),
@@ -25,7 +25,7 @@ COLOURS = [("O-ring", RUBBER), ("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("w
 NOTES = {
     "eye": [("eyecup", (15, -19.3), (4, -31)), ("pancake lens", (24, -14), (17, -35)), ("lens cell, turns to focus", (33, -17.4), (36, -30)), ("screen", (39.3, -7), (47, -36)),
             ("eye-spacing pins", (34.5, 22.8), (20, 31)), ("board D", (45.4, 8.4), (37, 36)), ("pod carrier", (55.8, 18.5), (49, 29)), ("board B with the IMX585", (58.4, 10.8), (65, 35)),
-            ("lens flap, open", (80, 14.9), (92, 28)), ("window, sapphire", (91.2, 6), (112, 9)), ("6 mm f/1.0 lens", (84, -4), (112, 1)), ("camera cell", (76, -9.6), (112, -7)), ("board A", (91, -17.9), (112, -15)),
+            ("flap with the near lens, open", (80, 14.9), (92, 28)), ("window, sapphire", (91.2, 6), (112, 9)), ("6 mm f/1.0 lens", (84, -4), (112, 1)), ("camera cell", (76, -9.6), (112, -7)), ("board A", (91, -17.9), (112, -15)),
             ("housing", (95.6, -21.5), (112, -23)), ("bottom cover", (89, -25.2), (98, -33)), ("camera flex", (67.6, -16.5), (76, -35)), ("pod cable in its boot", (57, -16.9), (59, -31))],
     "core": [("dovetail shoe", (100, 56), (80, 62)), ("battery plug", (70, 45), (58, 56)), ("its socket", (98, 38), (78, 31)), ("cap with an O-ring", (111.2, 34.5), (114, 26)), ("mount bridge, hollow", (76, 21), (57, 32)),
              ("pod carrier", (57, 17), (45, 24)), ("core connector", (57.6, 3), (44, 11)), ("board C, a flex", (56.2, -2), (44.5, 3)), ("rear cover", (53.3, -8), (43, -6)), ("Boson+ 640", (78, -1), (78, -2)),

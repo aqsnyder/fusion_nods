@@ -64,6 +64,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | LL-4 | Should | yes | Usable image in clear starlight (*1 mlux*) with noise reduction over several pictures. |
 | LL-5 | Must | | Both sensors exposed at the same instant from one sync source. |
 | LL-6 | Should | yes | 850 nm LED illuminator, dimmed by pulses that give every camera row the same light, within IEC 62471 exempt or RG1 limits. No lasers. |
+| LL-7 | Should | yes | Hands, a map and a weapon's controls *45 cm* ahead of the goggle are sharp without losing light, after one movement of a gloved hand (D-83). |
 
 ## Display and eyepiece
 
@@ -99,7 +100,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *444 g* as modelled. |
+| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *445 g* as modelled. |
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
 | MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |
@@ -140,7 +141,7 @@ What was checked, and how to set up a rifle: [Aiming with a gun](aiming.md).
 | AIM-2 | Must | | There, the goggle keeps *30 mm* from the rifle and the sight. |
 | AIM-3 | Must | yes | Aim mode, with one press of a button and back with another: heat is drawn only as an outline round what is warm, at most *2 mrad* wide, so that it covers neither the dot nor the animal. |
 | AIM-4 | Must | yes | At the night settings of a red dot sight its dot is a point of at most *3 mrad*, without a halo that hides the target. The scene sets the exposure, not the dot. |
-| AIM-5 | Should | | A flap with a 1.5 mm hole before each low-light lens brings iron sights and the target into focus together, and covers the window on the way. It works with gloves on. |
+| AIM-5 | Should | | A flap with a 1.5 mm hole before the low-light lens one aims with brings iron sights and the target into focus together, and covers the window on the way. It works with gloves on. |
 | AIM-6 | Must | yes | The goggle draws no aiming mark for a gun, measures no range, computes no drop, has no laser and mounts on no gun ([why](export-control.md#hunting-and-the-itar)). |
 | AIM-7 | Should | yes | A bought infrared aiming laser of 830 to 860 nm shows as a point (LL-2 already asks for a lens that is sharp there). |
 

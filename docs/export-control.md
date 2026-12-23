@@ -17,7 +17,7 @@ From section 12 of the [study](01-architecture-study.md), checked 2026-12-13/14.
 | The same cores at under 9 Hz | ECCN 6A993.a | Exportable to most countries; useless for a goggle |
 | Imported 640x512 60 Hz cores (fallback only) | Subject to the EAR once in the US; the same logic applies to re-export (estimate) | Legal to import and own. Expect Section 301 duty. Check the seller against the BIS Entity List and OFAC SDN list at time of purchase |
 | IMX585, micro-OLED, FPGA, lenses | EAR99 or low-control classes (estimate) | No practical restriction |
-| SiOnyx XRB-1350 / XRB-1350S core | EAR99, stated by SiOnyx 2026-12-15 | No practical restriction. Its interface documents come under an NDA and stay out of this repository (rule 3) |
+| SiOnyx XRB-1350 / XRB-1350S core | EAR99, stated by SiOnyx 2026-12-15 for the bare core. For the one with a lens (D-81) to be confirmed before it is bought | No practical restriction. Its interface documents come under an NDA and stay out of this repository (rule 3) |
 | IR illuminator | LED: none. Laser: FDA class limits | LEDs only (D-17) |
 | **The finished goggle** | Controlled at least as tightly as its thermal core | Fine to build and use in the US. Do not export it, travel abroad with it or sell it without a classification first |
 

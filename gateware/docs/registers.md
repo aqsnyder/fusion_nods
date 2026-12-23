@@ -51,6 +51,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x0002a` | `FLOOD_ON` | 22 | 0 | Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never |
 | `0x0002b` | `SPOT_ON` | 22 | 0 | The same for the spot light |
 | `0x0002c` | `I2C_QUARTER` | 10 | 103 | Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz |
+| `0x0002d` | `HOLD` | 5 | 0 | Longer exposures at night while the head holds still. Bit 4, and the lower 4 bits of a picture's number: the cameras get no sync for this picture and go on exposing, and the noise reduction shows what it knows already. One such picture before each that the cameras send makes them expose for two pictures, three in a row for four. The FPGA takes the length into account by itself, so brightness and the other registers stay as they are. It sends the sync all the same while there is nothing to show, and after three pictures without |
 
 Registers and tables can only be written. When read, the lowest addresses hold what the FPGA has to say:
 
@@ -63,7 +64,7 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x00004` | `LIGHT_LEFT` | Brightness of the left camera's last picture after the tone table, all its 3200 x 2160 pixels added up. The exposure is set by it, so a red dot in the picture hardly counts |
 | `0x00005` | `LIGHT_RIGHT` | The same on the right |
 | `0x00006` | `PICTURE` | Camera pictures begun. The lower 4 bits are the number that SHIFT wants for the picture that comes in now |
-| `0x00007` | `NR_STATE` | Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with |
+| `0x00007` | `NR_STATE` | Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with. Bit 29: the cameras send the picture that comes in now, and don't expose any longer. Bits 28 and 27: the last one they sent was exposed for 1, 2 or 4 pictures (0, 1, 2) |
 | `0x00008` | `I2C_WAITING` | Words in the I2C queue that are not done yet, 0 to 512. Bits 16 and 17: the left and the right camera have power and are out of reset, and their I2C and sync lines work |
 | `0x00009` | `I2C_READ` | The last four bytes read over I2C, the newest in the lower 8 bits |
 | `0x0000a` | `I2C_REFUSED` | Bytes that nobody acknowledged, 8 bits for each bus, the left camera's lowest |

@@ -377,6 +377,30 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 <div class="new"></div>
 
+### While the head is still
+
+<div class="two">
+
+{{ fig("docs/assets/img/gateware/clouds-one.png", "Under clouds without a moon, with noise reduction: one electron in a pixel in five pictures. The outline of the wood shows, posts and boar can only be guessed.", 4.7) }}
+
+{{ fig("docs/assets/img/gateware/clouds-four.png", "The same light, with exposures of four pictures' time: the trees, the posts and wires of the fence, and the boar as a dark patch.", 4.7) }}
+
+</div>
+
+<div class="two">
+
+**The cameras can gather light for longer.** They add noise of their own each time they are read, under clouds far more than the light brings. So while the head is still, the chip leaves out one or three starts in a row, and the cameras expose for the time of two or four pictures (D-82). In clear starlight noise reduction is then worth 20 times the light.
+
+**The wearer still sees 60 pictures a second.** The chip fills the ones between from the average in the memory chip, moved to where the head has turned.
+
+**It costs hardly anything.** 600 logic cells, no memory and no part. What moves by itself is renewed 30 or 15 times a second and smears over that time. The heat stays as quick as it was.
+
+**It has to be tried on the camera.** Sony describes this way of exposing longer in the data sheets of two sister sensors, not in a public one of this sensor (Q-90).
+
+</div>
+
+<div class="new"></div>
+
 {{ fig("docs/assets/img/gateware/screens.jpg", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=1.75) }}
 
 <div class="four">
@@ -404,20 +428,20 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 - **The links** to cameras and screens and the way into the memory chip. They are ready-made blocks of the FPGA's maker, put in with its design tool.
 - **Perhaps a correction for every pixel,** if a warm sensor shows a pattern of its own (Q-87).
 
-### Between the two
-
-The FPGA waits for the microcontroller at a few moments:
-
-{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
-
-</div>
-<div>
-
 ### Inside the microcontroller
 
 Not started. Everything that is not a pixel: it sets up the chips, reads the buttons, the battery and the motion sensor, and updates the goggle over USB.
 
 {{ page_table("firmware/README.md", "What it does", cls="tight") }}
+
+</div>
+<div>
+
+### Between the two
+
+The FPGA waits for the microcontroller at a few moments:
+
+{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
 
 </div>
 </div>

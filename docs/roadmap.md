@@ -14,12 +14,12 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 
 ## Phase 0: front end
 
-- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout, revision F the light there is at night (4.2).
+- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout, revision F the light there is at night (4.2), revision G SiOnyx's camera with a lens (4.4).
 - [x] Repository laid out: requirements, decisions, open questions, subsystem pages.
 - [ ] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). **Done when** the answers are in [Thermal](thermal.md) and section 3.2 of the study.
 - [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
 - [ ] SiOnyx NDA read and, if acceptable, the interface document read (Q-25, Q-26). **Done when** Aaron has
-  decided whether to buy one XRB-1350S for the prototype (D-21).
+  decided whether to buy one XRB-1350-S65 for the prototype (D-81).
 - [x] kicad-fab-package can produce a release for the fab of each board, tried on all nine, 2026-12-22. Which fab gets the order is Q-10.
 
 ### 0B: layout before buying (D-26)
@@ -28,7 +28,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
 - [x] Eyepieces ray traced and the layout chosen: the wide goggle (D-29), 2026-12-22 ([Display and optics](display-optics.md)).
-- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.13, 2026-12-23 ([Mechanical](mechanical.md)).
+- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.14, 2026-12-23 ([Mechanical](mechanical.md)).
 - [x] Head, FAST SF helmet and G24 mount in the model, and the goggle moved clear of the brim to where the mount reaches it, 2026-12-22 ([on the helmet](mechanical.md#on-the-helmet), D-56).
 - [x] Cameras moved from the brow to eye height, so that a red dot on a rifle works through the goggle, 2026-12-23 (D-59, [Aiming with a gun](aiming.md)).
 - [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold, knocks at the mount and vibration, calculated part by part, with a list of what still falls short, 2026-12-23 ([Toughness](toughness.md)).
@@ -36,13 +36,14 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Stock, price and state of every board part read, and the discontinued and ending ones swapped, 2026-12-23 ([Part forecast](part-forecast.md)).
 - [x] An FPGA for the cold on board A, a connector for the cold and 1.5 A of charging current for four cells on board E, a third supply contact to each screen, 2026-12-23 (Q-40, Q-59, D-72). Every KiCad tool has been run again and the boards are back in the model.
 - [x] Pod body: the lens cell stops before a lens can touch the screen, 2026-12-23 ([Mechanical](mechanical.md#what-is-still-a-guess)).
+- [x] A near lens in one of the two flaps, ray traced and drawn, so that hands and maps are sharp as in an AN/PVS-31A, 2026-12-23 (D-83, [close work](low-light.md#close-work)). Left: which strength (Q-92).
 - [ ] Mount shoe measured (Q-32). **Done when** its holes and height in the model are real dimensions.
 - [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57) and in the model, 2026-12-22, under the mount since 2026-12-23 (D-65). Left before an order: the maker's drawings and a quote (Q-72, Q-73).
 - [x] Board D: a circuit that takes the screen's supplies down in the right order when the battery plug or the screen's own cable is pulled, simulated in ten circuits, 2026-12-23 (Q-75, D-71). Left before an order: a measurement on the first board.
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22. ERC and DRC are clean, every KiCad tool has been run on each, and each board's README says what is open before an order.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
-- [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 27 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
+- [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 28 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
 - [ ] A printed set of the housing parts tried on the helmet, before any metal is cut (Q-32).
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
 
@@ -78,6 +79,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
 - [ ] The slow lines tried on the kit: a camera and a screen switched on and set up through the FPGA.
 - [ ] Noise reduction tried at night, standing and walking (Q-88), and with a warm camera (Q-87).
+- [ ] Longer exposures tried on the first camera (Q-90), and SiOnyx's camera beside it (D-81).
+- [ ] Reading glasses of three strengths held before the first camera, to choose the near lens (Q-92).
 
 ### 1D: firmware
 
@@ -121,7 +124,6 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ## Phase 5: refinement
 
-- [ ] Temporal noise reduction, if not already in.
 - [ ] Gyro reprojection, if Q-17 says it is worth it.
 - [ ] Stereo-driven parallax correction (SYS-9), if wanted.
 
@@ -135,7 +137,7 @@ From section 14 of the study, brought up to the wide layout.
 | 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
 | 3 | The 6 mm f/1.0 board lens may be soft wide open, or focus infrared elsewhere | One sample on a bought module before anything depends on it (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
 | 4 | Ti180 factory lead time is 75 weeks | Buy the kit now and loose devices early |
-| 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *8 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |
+| 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *8 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, [longer exposures](picture-path.md#longer-exposures-while-the-head-is-still) more while the head is still. SiOnyx's camera would be a better sensor (D-81). Heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |
 | 6 | The screen's documentation is confidential and informal, and sequencing errors kill screens | Buy a spare; sequence in hardware (PWR-3) |
 | 7 | Alignment between the eyes | Electronic per-eye trim (DSP-6); each pod slides on two ground pins |
 | 8 | Water, cold or a fall gets in where only a calculation says it doesn't | Test the metal empty and with a heater first ([test plan](toughness.md#how-it-will-be-tested)); the Boson+ comes last |

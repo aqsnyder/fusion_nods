@@ -1,7 +1,8 @@
 """What a camera sees at night from a head that never holds still, picture after picture, and what the motion sensor makes of it.
 
 Light is counted in electrons per pixel of the 2 x 2 picture and per picture, and arrives one by one: that is the noise. The camera reads
-its rows one after the other, each at the end of its exposure, so a turning head bends the picture as well as blurring it.
+its rows one after the other, each at the end of its exposure, so a turning head bends the picture as well as blurring it. While the head
+holds still it may expose for the time of two or four pictures: `plan` says for how many, picture by picture, and 0 where it sends nothing.
 """
 import pathlib
 
@@ -15,7 +16,8 @@ WORK = pathlib.Path(__file__).resolve().parent / "work_run"
 K = g.CAM_K / 2                 # pixels of 2 x 2 per degree
 PICTURE = g.FRAME / g.CLOCK     # s
 ROW = 2 * g.CAM_ROW / g.CLOCK
-EXPOSURE = 0.96 * PICTURE
+PAUSE = 0.04 * PICTURE          # between one exposure and the next
+EXPOSURE = PICTURE - PAUSE
 READ_NOISE = 1.4                # electrons: 0.7 in each of four pixels (ZWO's figure for a camera with this sensor)
 STEPS = 16                      # of the camera's 12 bits for one electron
 BLACK = 200
@@ -61,10 +63,10 @@ def world(x, y, head):
 
 
 class Night:
-    """`level` electrons from the ground, for the camera of one eye."""
+    """`level` electrons from the ground in an ordinary exposure, for the camera of one eye."""
 
-    def __init__(self, level, head, unit, eye=0, seed=3):
-        self.level, self.head, self.unit, self.eye = level, Head(head), unit, eye
+    def __init__(self, level, head, unit, eye=0, seed=3, plan=lambda n: 1):
+        self.level, self.head, self.unit, self.eye, self.plan = level, Head(head), unit, eye, plan
         self.rng = np.random.default_rng([seed, eye])
         self.left_over = np.zeros((*calm.TILES, 2))
 
@@ -89,14 +91,19 @@ class Night:
         x, y = self.unit.camera_sees(self.eye, 2 * c + 0.5 - 320, 2 * r + 0.5 - 2)
         return world(x, y, self.head.at(t))
 
+    def exposure(self, n):
+        return max(self.plan(n), 1) * PICTURE - PAUSE
+
     def light(self, n, parts=4):
         """Electrons to be expected in every pixel of picture n, without the noise."""
         still, cover, coat = self.paint
+        exposure = self.exposure(n)
+        parts *= max(self.plan(n), 1)
         r, c = np.arange(0, calm.ROWS + 32, 32), np.arange(0, calm.COLS + 32, 32)
         up = [np.maximum(1 - np.abs(np.arange(k)[:, None] - q) / 32, 0).astype(np.float32) for k, q in ((calm.ROWS, r), (calm.COLS, c))]
         out = np.zeros((calm.ROWS, calm.COLS), np.float32)
         for i in range(parts):
-            t = n * PICTURE + r * ROW - EXPOSURE * (1 - (i + 0.5) / parts)
+            t = n * PICTURE + r * ROW - exposure * (1 - (i + 0.5) / parts)
             u, v = (up[0] @ w.astype(np.float32) @ up[1].T for w in self.directions(t[:, None], r[:, None], c[None]))
             u, v = (u + WIDE) * FINE - 0.5, (v + HIGH) * FINE - 0.5
             part = _between(still, u, v)
@@ -109,7 +116,7 @@ class Night:
                 a = _between(cover, u[at] - ahead, v[at])
                 part[at] += a * (_between(coat, u[at] - ahead, v[at]) - part[at])
             out += part / parts
-        return out * self.level
+        return out * self.level * (exposure / EXPOSURE)
 
     def picture(self, n, light=None):
         """The camera's 12 bits for picture n."""
@@ -120,11 +127,12 @@ class Night:
     def shifts(self, n, scale=1.01, drift=0.1, late=0.0005):
         """What the microcontroller writes for picture n: where the middle of each tile stood in the picture before, by a motion sensor
         that measures 1 % too much, drifts by 0.1 degrees per second and is half a millisecond late. Whole pixels; what is left over
-        counts for the next picture, so that nothing adds up."""
+        counts for the next picture, so that nothing adds up. A picture stands for the middle of its exposure, and one that the camera
+        doesn't send for the moment for which it would have, had it exposed as usual."""
         r = np.minimum(np.arange(calm.TILES[0]) * calm.TILE + calm.TILE / 2, calm.ROWS - 1)[:, None]
         c = (np.arange(calm.TILES[1]) * calm.TILE + calm.TILE / 2 - 0.5)[None]
         x, y = self.unit.camera_sees(self.eye, 2 * c + 0.5 - 320, 2 * r + 0.5 - 2)
-        now, then = (self.head.at(k * PICTURE + r * ROW - EXPOSURE / 2 + late, scale, drift) for k in (n, n - 1))
+        now, then = (self.head.at(k * PICTURE + r * ROW - self.exposure(k) / 2 + late, scale, drift) for k in (n, n - 1))
         ax, ay = world(x, y, now)                                               # there the tile looks now ...
         u, v = x, y
         for _ in range(4):                                                      # ... and from where in the picture before did it come?

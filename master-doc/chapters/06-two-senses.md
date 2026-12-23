@@ -15,7 +15,9 @@ A black and white sensor from security cameras, 3840 x 2160 pixels of 2.9 µm. I
 
 ### The other candidate
 
-SiOnyx makes a core for exactly this purpose, the XRB-1350S. On paper it has 2.5 to 3.4 times the signal to noise at 1 mlux, and 1.5 to 2 times behind a lens as wide as this goggle's. The usual lens for it weighs 140-150 g per eye, too much here, so it is a bench test for now: both sensors side by side on a dark night (Q-27). SiOnyx sells it to private buyers, but its interface papers come only under a confidentiality agreement (Q-25).
+SiOnyx makes a camera for exactly this purpose. With a small 65° lens of its own, the XRB-1350-S65 is as large and as heavy as our camera, so it could take its place. In clear starlight an image tube makes use of 2 to 3 times as much light as this camera does, and of 8 times as much as ours.
+
+The price is sharpness by day: 20 pixels per degree instead of 37, and 3.5° at each side of the screens stay dark. So the proposal is to buy one for a test, and to look through both side by side on a dark night (D-81, Q-27). SiOnyx sells it to private buyers, but its interface papers come only under a confidentiality agreement (Q-25).
 
 </div>
 <div>

@@ -1,6 +1,6 @@
 # How warm the goggle gets
 
-The whole head unit in 2.2 million cells of 0.5 mm: heat where the parts make it, conduction through what is there, air and radiation outside. Results and what they mean:
+The whole head unit in 2.3 million cells of 0.5 mm: heat where the parts make it, conduction through what is there, air and radiation outside. Results and what they mean:
 [docs/toughness.md](../../docs/toughness.md#cold-and-heat).
 
 ## Run it
@@ -42,13 +42,13 @@ It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
 | Radiation | 0.9 of a black body | Handbook: hard anodised metal, rubber |
 | Behind the eyecups | Nothing | The wearer's face is there, and it is warm |
 
-Air reaches 430 cm²: every face that a ball of 2.5 mm radius touches from outside. Narrower gaps, such as the one between pods and housing, hold still air.
+Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outside. Narrower gaps, such as the one between pods and housing, hold still air.
 
 ## What to know about it
 
 - **0.5 mm is needed.** With cells of 0.8 mm some gaps close, and one pod came out 1 °C warmer than the other.
-- **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.4 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.8 °C* in the
+- **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.4 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
-- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 21.4 °C of warming make a screen of 70 °C.
+- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 22.4 °C of warming make a screen of 71 °C.
 - **It leaves out** the sun, which can add *10 to 20 °C* to anything black, and the helmet mount, which takes a little heat away.
 - **A heater in the machined housing replaces it:** 7.8 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).

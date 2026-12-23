@@ -32,7 +32,7 @@ export const STILLS = [
       ['head/Dovetail*', 'Mount shoe', 'fits the Wilcox G24'], ['head/Sensor housing', 'Sensor housing', 'one piece of aluminium'], ['head/Thermal core*', 'Thermal core', 'Boson+ 640'], ['camera/Camera cell', 'Camera module', 'low light, with board B'],
       ['head/Board C, thermal flex', 'Board C, thermal flex'], ['head/Camera flex', 'Camera flex'], ['head/Rear cover', 'Rear cover'], ['head/Board F, *', 'Board F', 'buttons, light drivers'], ['head/Button lid', 'Button lid'],
       ['head/Spot light board*', 'Spot light board', '858 nm LED'], ['head/Flood light board*', 'Flood light board', '858 nm LED'], ['head/Battery plug*', 'Battery plug', 'pulls off'], ['head/Socket chamber cap', 'Chamber cap', 'before the socket'], ['head/Board A, main', 'Board A, main board'], ['head/Pod cable, *', 'Pod cable', '30 micro-coax'],
-      ['head/Bottom cover', 'Bottom cover'], ['head/Mount bridge', 'Mount bridge'], ['head/Lens flap*', 'Lens flap', 'covers a camera'], ['head/Thermal window, *', 'Thermal window', 'germanium'], ['camera/Camera window, *', 'Camera window', 'sapphire'], ['head/Pod cable boot', 'Cable boot', 'silicone'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Display carrier', 'Display carrier'], ['pod/Screen, 1.03*', 'Screen', '2560 x 2560'], ['pod/Pod body', 'Pod body'],
+      ['head/Bottom cover', 'Bottom cover'], ['head/Mount bridge', 'Mount bridge'], ['head/Lens flap with*', 'Lens flap', '1.5 mm hole'], ['head/Near lens*', 'Near lens', 'for hands and maps'], ['head/Thermal window, *', 'Thermal window', 'germanium'], ['camera/Camera window, *', 'Camera window', 'sapphire'], ['head/Pod cable boot', 'Cable boot', 'silicone'], ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['pod/Pod cover', 'Pod cover'], ['pod/Board D*', 'Board D', 'screen supplies'], ['pod/Display carrier', 'Display carrier'], ['pod/Screen, 1.03*', 'Screen', '2560 x 2560'], ['pod/Pod body', 'Pod body'],
       ['pod/Lens cell', 'Lens cell'], ['pod/Lens 1*', 'Pancake lens', 'three lenses'], ['pod/Eyecup', 'Eyecup'],
     ],
   },
@@ -59,7 +59,7 @@ export const STILLS = [
     id: 'head', title: 'Sensor head, every part', size: [2900, 2640], text: 26,
     set(s) { const p = only(s, units(s, 'head', 'camera')); apart(s, 'head'); s.thread(p.filter((q) => fasteners.test(q.name) && q.unit === 'head')); s.frame(p, 36, 24, [0.11, 0.03, 0.89, 0.97]); },
     labels: [
-      ['head/Shoe screw*', 'Shoe screw'], ['head/Dovetail*', 'Mount shoe', 'Wilcox dovetail'], ['head/Mount bridge', 'Mount bridge'], ['head/Screw M2.5 x 6*', 'Screw M2.5 x 6'], ['head/Lens flap*', 'Lens flap', '1.5 mm hole'], ['head/Shoulder screw*', 'Shoulder screw 4 x 20'], ['head/Spring, holds*', 'Flap spring'],
+      ['head/Shoe screw*', 'Shoe screw'], ['head/Dovetail*', 'Mount shoe', 'Wilcox dovetail'], ['head/Mount bridge', 'Mount bridge'], ['head/Screw M2.5 x 6*', 'Screw M2.5 x 6'], ['head/Lens flap with*', 'Lens flap', '1.5 mm hole'], ['head/Near lens*', 'Near lens', 'in flap FN-141'], ['head/Shoulder screw*', 'Shoulder screw 4 x 20'], ['head/Spring, holds*', 'Flap spring'],
       ['head/Pod carrier', 'Pod carrier', 'holds both pods'], ['head/Dowel pin*', 'Dowel pin 2 x 6'], ['head/Screw M2.5 x 8*', 'Screw M2.5 x 8'], ['head/Eye-spacing pin*', 'Eye-spacing pin'], ['head/Sensor housing', 'Sensor housing'],
       ['camera/Camera window cap', 'Window cap'], ['camera/Camera window, *', 'Camera window', 'sapphire'], ['camera/O-ring 18*', 'O-ring 18 x 1'], ['camera/Camera nut', 'Camera nut'], ['head/Thermal window ring', 'Threaded ring'], ['head/Thermal window, *', 'Thermal window', 'germanium, 3 mm'], ['head/O-ring 21*', 'O-ring 21 x 1'],
       ['head/Spot lens*', 'Spot lens'], ['head/Spot light barrel', 'Spot light barrel'], ['head/Spot light board*', 'Spot light board', '858 nm LED'],
@@ -154,7 +154,7 @@ export const STILLS = [
     },
     labels: [
       ['camera/Camera window, *:left', 'Camera window', 'sapphire', 'left'], ['camera/Camera window cap:left', 'Window cap', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '6 mm f/1.0', 'left'], ['camera/O-ring 19*:left', 'O-ring', '', 'left'], ['camera/Camera cell:left', 'Camera cell', '', 'right'], ['camera/Image sensor*:left', 'Image sensor', '', 'right'], ['camera/Board B*:left', 'Board B', '', 'right'], ['head/Camera flex:left', 'Camera flex', '', 'right'],
-      ['head/Lens flap*:left', 'Lens flap', 'open', 'left'], ['head/Board A, main', 'Board A', '', 'left'], ['head/Sensor housing', 'Sensor housing', '', 'left'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'], ['head/Pod cable boot:left', 'Cable boot', 'silicone', 'left'], ['pod/Pod cover', 'Pod cover', '', 'left'], ['pod/Board D*', 'Board D', '', 'left'], ['pod/Display carrier', 'Display carrier', '', 'left'],
+      ['head/Lens flap*:left', 'Lens flap', 'open', 'left'], ['head/Near lens*', 'Near lens', 'in the open flap', 'right'], ['head/Board A, main', 'Board A', '', 'left'], ['head/Sensor housing', 'Sensor housing', '', 'left'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'], ['head/Pod cable boot:left', 'Cable boot', 'silicone', 'left'], ['pod/Pod cover', 'Pod cover', '', 'left'], ['pod/Board D*', 'Board D', '', 'left'], ['pod/Display carrier', 'Display carrier', '', 'left'],
       ['pod/Screen, 1.03*', 'Screen', '', 'left'], ['pod/Lens 3*', 'Lens 3', '', 'right'], ['pod/Lens 2*', 'Lens 2', '', 'right'], ['pod/Lens 1*', 'Lens 1', '', 'right'], ['pod/Cover glass*', 'Cover glass', '', 'right'], ['pod/O-ring 33*', 'O-ring', '', 'right'], ['pod/Lens cell', 'Lens cell', '', 'right'], ['pod/Eyecup', 'Eyecup', '', 'right'],
     ],
   },
@@ -274,10 +274,10 @@ export const STILLS = [
     ],
   },
   {
-    id: 'flaps', title: 'Both lens flaps closed, for iron sights and on the way through the brush', size: [2400, 1060],
+    id: 'flaps', title: 'Both lens flaps closed: the small hole for iron sights, the near lens for hands and maps', size: [2400, 1060],
     set(s) { const p = only(s, goggle(s)); flaps(s, 1); s.frame(p, 24, 14, [0.17, 0.02, 0.83, 0.93]); },
     labels: [
-      ['head/Lens flap*:left', 'Lens flap', 'a 1.5 mm hole', 'right'], ['head/Lens flap*:right', 'Lens flap', 'opens by hand', 'left'], ['head/Shoulder screw*:right', 'Shoulder screw', 'the pivot', 'left'], ['head/Thermal window, *', 'Thermal window', 'stays open', 'right'], ['head/Mount bridge', 'Mount bridge', '', 'right'],
+      ['head/Near lens*', 'Near lens', 'sharp at 45 cm', 'right'], ['head/Lens flap with*', 'Lens flap', 'a 1.5 mm hole', 'left'], ['head/Shoulder screw*:right', 'Shoulder screw', 'the pivot', 'left'], ['head/Thermal window, *', 'Thermal window', 'stays open', 'right'], ['head/Mount bridge', 'Mount bridge', '', 'right'],
     ],
   },
   {

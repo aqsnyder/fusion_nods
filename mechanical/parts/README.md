@@ -2,7 +2,7 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.13 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.14 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
 **Revision 0.1, 2026-12-23. Nothing has been ordered and no shop has seen them.** Before the metal parts are ordered, print a set, try it on the helmet, and
 measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../docs/open-questions.md) can still move holes and faces.
@@ -69,7 +69,8 @@ Print the first samples in TPU, for the shape only. General tolerance ±0.2 mm, 
 
 | Part | Per goggle | Model | After printing |
 |---|---|---|---|
-| FN-140 Lens flap with a 1.5 mm hole | 2 | [STEP](FN-140.step) | Dye black. Ream the hub to 4.05 mm |
+| FN-140 Lens flap with a 1.5 mm hole | 1 | [STEP](FN-140.step) | Dye black. Ream the hub to 4.05 mm |
+| FN-141 Lens flap for the near lens | 1 | [STEP](FN-141.step) | The same. Then bed the lens FN-368 in it from behind, its hollow side to the camera, in DOWSIL 3145. Its edge has to lie on the lip all round |
 
 Not here: the pancake lens (FN-104) is in [`optics/designs/pancake-20.json`](../optics/designs/pancake-20.json); the thermal pads, the film and the cells' insulating boards (FN-115, FN-123, FN-365) are cut by hand,
 and the silicone filling of the pod cables (FN-139) is poured. Who can make each part: [`bom/goggle-parts.csv`](../../bom/goggle-parts.csv).

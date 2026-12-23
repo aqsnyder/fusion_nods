@@ -19,7 +19,7 @@ thermal core, screens and memory keep the times of the real ones. No FPGA has ru
 |---|---|
 | Do both eyes fit into the Ti180 (Q-15)? | **Yes.** With everything described here they take 65 % of its logic, 79 % of its memory blocks and 53 % of its multipliers, Efinix's six link cores included |
 | What does the FPGA add to the delay (LAT-1)? | **0.10 to 0.56 ms** to the low-light picture, 0.33 ms on average, from a pixel's arrival to its departure for the screen. By starlight, with noise reduction, 0.19 to 0.65 ms |
-| How much darker a night does noise reduction allow (LL-4)? | In clear starlight it is worth **8 times the light**, whether the head is still, turns or walks. [How that looks](#by-starlight) |
+| How much darker a night does noise reduction allow (LL-4)? | In clear starlight it is worth **8 times the light**, whether the head is still, turns or walks. [How that looks](#by-starlight). [Longer exposures](#longer-exposures-while-the-head-is-still) make it *18 to 23 times* while the head is still |
 | How many camera rows must it hold? | **Up to 90**, where 35 were planned, because the lens bends one screen row over up to 44 camera rows and the screen is drawn slower than the camera is read |
 | Is the memory chip in the picture's way? | **No.** Low light and heat both do without it. Only noise reduction uses it. When the simulated memory stops, the picture goes on, only noisier, and it recovers by itself, so the goggle works even if the memory bus gives trouble (Q-58) |
 | Does everything appear where it is? | **Within 0.4 mrad**, less than one screen pixel, in all three colours up to the edge |
@@ -74,6 +74,29 @@ What it can't do:
 - The motion sensor feels how the head turns, not that it moves forward. While walking the near ground may blur (Q-88).
 - What is the same in every picture doesn't average out, and a warm sensor may have such a pattern. Single bad pixels are on a list (D-80), the rest has to be measured (Q-87).
 - It needs the motion sensor's zero, which drifts. When it is off by 1° per second, as its maker allows, the noise is hardly higher, but things that hold still smear over *a quarter of a degree*.
+
+### Longer exposures while the head is still
+
+Under clouds without a moon a pixel gets one electron in five pictures, and the camera adds 1.4 of its own each time it is read. So while the head is still the cameras may expose for the
+time of two or four pictures (D-82): all their light, read once. The FPGA doesn't start the cameras meanwhile. It shows the average from the memory chip, moved to where the head has
+turned, so the wearer still sees 60 pictures a second. The same place as above under clouds, for a head that sways by 1° a second, after 0.8 seconds:
+
+| One picture at a time | Four pictures at a time |
+|---|---|
+| ![The outline of the wood in coarse grain; the fence and the boar can only be guessed](assets/img/gateware/clouds-one.png) | ![The outline of the wood, the posts and wires of the fence, and the boar as a dark patch](assets/img/gateware/clouds-four.png) |
+
+| Signal over noise of what holds still | One picture at a time | Two | Four |
+|---|---|---|---|
+| Clear, no moon: 1 electron in a pixel and picture | *2.9* | *4.1* | *4.6* |
+| Clouds, no moon: 0.2 | *0.7* | *1.1* | *1.4* |
+
+- **What it costs.** What moves by itself is renewed 30 or 15 times a second and smears over 33 or 67 ms. The heat isn't touched and stays at 60.
+- **When.** As long as the head turns by less than one pixel of the night picture during an exposure: two pictures below *1.4°* a second, four below *0.7°*. The microcontroller
+  knows this from the motion sensor and asks for every picture that is to be left out ([firmware](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md)).
+- **The cameras can't be left without a start.** When the memory has nothing to show, or after three pictures left out in a row, the FPGA starts them whatever it was asked for.
+- **It takes hardly anything of the chip:** *600 logic cells*, no memory. Bit for bit the FPGA does what the exact calculation says, also when the memory fails in the middle of a long exposure.
+
+Whether the IMX585 goes along has to be tried. Sony describes this way of exposing longer in the data sheets of two of its sisters (Q-90).
 
 ## How it works
 

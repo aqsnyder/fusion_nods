@@ -46,6 +46,7 @@ package regs_pkg;
     logic [21:0] flood_on;
     logic [21:0] spot_on;
     logic [9:0] i2c_quarter;
+    logic [4:0] hold;
   } regs_t;
 
   localparam regs_t DEFAULTS = '{
@@ -93,7 +94,8 @@ package regs_pkg;
     lamp_every: 22'd99000,
     flood_on: 22'd0,
     spot_on: 22'd0,
-    i2c_quarter: 10'd103
+    i2c_quarter: 10'd103,
+    hold: 5'd0
   };
 
   localparam logic [15:0] A_CTRL = 16'h00;
@@ -141,6 +143,7 @@ package regs_pkg;
   localparam logic [15:0] A_FLOOD_ON = 16'h2a;
   localparam logic [15:0] A_SPOT_ON = 16'h2b;
   localparam logic [15:0] A_I2C_QUARTER = 16'h2c;
+  localparam logic [15:0] A_HOLD = 16'h2d;
 
   localparam logic [15:0] S_FRAMES = 16'h00;
   localparam logic [15:0] S_LATE = 16'h01;
@@ -212,6 +215,7 @@ package regs_pkg;
       A_FLOOD_ON: put.flood_on = d[21:0];
       A_SPOT_ON: put.spot_on = d[21:0];
       A_I2C_QUARTER: put.i2c_quarter = d[9:0];
+      A_HOLD: put.hold = d[4:0];
       default: ;
     endcase
   endfunction

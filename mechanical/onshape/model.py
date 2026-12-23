@@ -257,8 +257,9 @@ def solids(call, els, key):
 
 
 def clash(limit=0.02):
-    """Overlaps above limit mm3 inside each unit, and between units at 58, 64 and 72 mm. Needs manifold3d and numpy."""
+    """Overlaps above limit mm3 inside each unit, between units at 58, 64 and 72 mm, and of the lens flaps on their way. Needs manifold3d and numpy."""
     import itertools
+    import re
     from concurrent.futures import ThreadPoolExecutor
     import manifold3d
     call = layout.session()
@@ -293,6 +294,16 @@ def clash(limit=0.02):
         # the pod cables are flexible; they and the plugs are drawn for 64 mm
         fixed = cameras[0] + cameras[1] + [p for p in unit_solids["head"] if ipd == 64 or not p[0].startswith(("Pod cable", "Pod plug"))]
         report(f"Pods at {ipd} mm", itertools.chain(itertools.product(left + right, fixed), itertools.product(left, right)))
+
+    fs = (HERE / "goggle.fs").read_text()
+    number = lambda name: [float(x) for x in re.search(rf"const {name} = \[?([^\];]+)", fs)[1].split(",")]
+    hinge = 0, -(number("FLAP")[0] + v["rear"] - number("HOME")[0]), number("FLAP")[1] + v["cam_z"] - number("HOMEZ")[0]
+    for name, way in zip(("near lens", "hole"), number("FLAP_OPEN")):
+        moving = [p for p in unit_solids["head"] if p[0].startswith("Lens flap") and name in p[0] or name == "near lens" and p[0].startswith("Near lens")]
+        still = cameras[0] + cameras[1] + [p for p in unit_solids["head"] if p not in moving]
+        for step in range(1, 25):
+            turned = [(n, s.translate([-c for c in hinge]).rotate((way * step / 24, 0, 0)).translate(hinge)) for n, s in moving]
+            report(f"Flap {100 * step // 24} % closed", itertools.product(turned, still))
     print(f"{found} overlaps")
     sys.exit(1 if found else 0)
 

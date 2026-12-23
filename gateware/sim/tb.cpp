@@ -2,14 +2,15 @@
 // to the second for the FPGA and 27 million for the thermal core.
 //
 //   tb --cfg words.bin --left camera.raw --right camera.raw --heat thermal.raw --frames 3 --out screens.raw --log log.txt
-//      [--then words.bin]... [--lost 5] [--half 1] [--shifts words.bin]
+//      [--then words.bin]... [--lost 5] [--half 1] [--shifts words.bin [--hold 4]...]
 //
 // A camera answers the sync with 2162 rows of 3840 pixels, the first and the last of them beyond the picture. The thermal core answers
 // with 512 rows of 640, delayed as in its data sheet; from frame `lost` on it no longer does. Frame number `frames` is written out,
 // and when each row went in and came out. For each `then` the words are written during the pause after a frame, as when the wearer
 // chooses another picture, and the frame after it is written out as well. With --half the cameras add 2 x 2 pixels: 1082 rows of 1920.
-// A camera's file may hold several pictures, which come one after the other; the last one stays. --shifts holds 2 x 135 words for each of
-// them, how far every tile has moved, and they are written shortly before the picture begins.
+// A camera's file may hold several pictures, which come one after the other; the last one stays. --shifts holds 2 x 135 words for each
+// picture that is shown, how far every tile has moved, and they are written shortly before the picture begins. --hold is the number of a
+// picture for which the cameras are to get no sync, so that they go on exposing: that is written with them.
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -18,6 +19,7 @@
 #include <string>
 #include <vector>
 
+#include "../../firmware/include/fpga_regs.h"
 #include "Vgoggle.h"
 #include "memory.h"
 #include "verilated.h"
@@ -66,13 +68,14 @@ struct Camera {
 int main(int argc, char **argv) {
   std::string name[2], hot, out, log, moved;
   std::vector<std::string> cfg;
+  std::vector<int> holds;
   int frames = 3, lost = 1 << 30, half = 0;
   for (int i = 1; i + 1 < argc; i += 2) {
     std::string k = argv[i], v = argv[i + 1];
     if (k == "--cfg" || k == "--then") cfg.push_back(v); else if (k == "--left") name[0] = v; else if (k == "--right") name[1] = v;
     else if (k == "--heat") hot = v; else if (k == "--frames") frames = atoi(v.c_str()); else if (k == "--out") out = v;
     else if (k == "--log") log = v; else if (k == "--lost") lost = atoi(v.c_str());
-    else if (k == "--half") half = atoi(v.c_str()); else if (k == "--shifts") moved = v;
+    else if (k == "--half") half = atoi(v.c_str()); else if (k == "--shifts") moved = v; else if (k == "--hold") holds.push_back(atoi(v.c_str()));
     else { fprintf(stderr, "what is %s?\n", k.c_str()); return 1; }
   }
   std::vector<std::vector<uint32_t>> words;
@@ -89,8 +92,8 @@ int main(int argc, char **argv) {
   std::vector<uint32_t> shifts;
   if (!moved.empty()) shifts = load<uint32_t>(moved.c_str(), 0);
   static const int TILES = 135, FRAME = 2475000;
-  int64_t began = -1;                                   // when the cameras were last told to begin, and how often
-  int pictures = 0;
+  int64_t began = -1;                                   // when the last picture began, how many have, and how many of them the cameras were told to send
+  int pictures = 0, sent = 0;
   Memory mem[2];
   auto heat = load<uint16_t>(hot.c_str(), size_t(THM_COLS) * THM_ROWS);
   std::vector<uint8_t> screen(size_t(2) * SCR_ROWS * SCR_COLS * 3), ok(size_t(2) * SCR_ROWS * 960);
@@ -113,8 +116,12 @@ int main(int argc, char **argv) {
   while (shown[0] < last || shown[1] < last || ended < 2) {
     // What the FPGA gives out before this clock's edge
     if (t > 20) {
-      if (top->cam_vs && !vs) {
-        for (int e = 0; e < 2; e++) { cam[e].start = t + int64_t(CAM_FIRST) * CAM_ROW + 7 * e; cam[e].now = std::min(pictures, cam[e].pictures - 1); }
+      bool told = top->cam_vs && !vs;
+      if (told) {
+        for (int e = 0; e < 2; e++) { cam[e].start = t + int64_t(CAM_FIRST) * CAM_ROW + 7 * e; cam[e].now = std::min(sent, cam[e].pictures - 1); }
+        sent++;
+      }
+      if (told || (began >= 0 && t - began == FRAME)) {
         began = t;
         pictures++;
       }
@@ -173,8 +180,12 @@ int main(int argc, char **argv) {
     } else if (began >= 0 && t - began >= FRAME - 1000 && t - began < FRAME - 1000 + 2 * TILES && size_t(pictures + 1) * 2 * TILES <= shifts.size()) {
       int i = t - began - (FRAME - 1000);
       top->we = 1;
-      top->a = 6 << 16 | (i / TILES) << 8 | (i % TILES / 15) << 4 | i % TILES % 15;
+      top->a = FPGA_SHIFT | (i / TILES) << 8 | (i % TILES / 15) << 4 | i % TILES % 15;
       top->d = shifts[size_t(pictures) * 2 * TILES + i];
+    } else if (began >= 0 && t - began == FRAME - 500 && std::count(holds.begin(), holds.end(), pictures + 1)) {
+      top->we = 1;
+      top->a = FPGA_HOLD;
+      top->d = 16 | ((pictures + 1) & 15);
     }
     for (int e = 0; e < 2; e++) {
       int f = top->cam_frame & ~(1 << e), r = top->cam_row & ~(1 << e), v = top->cam_valid & ~(1 << e);

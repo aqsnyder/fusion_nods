@@ -800,8 +800,10 @@ const SHOE_TOP = [[14.7, 0.7], [10.06, -19.5], [4.1, -25.2]];                   
 const SHOE_NECK = [[11.62, 0.7], [7.34, -17.95], [2.9, -22.2]];                  // the same 3 mm further in, where it stands on the base
 const SHOE_BASE = [15.3, -15.1, 14.3, 3.0];                                      // half width, rear edge, front edge, thickness
 const SPOT = [15.75, 42.4];                         // axis of the spot light's barrel, which the bridge leaves room for
-const FLAP = [75.7, 50.7];                          // pivot of the flaps before the low-light lenses, on the bridge's sides: f and z
-const FLAP_OPEN = 258;                              // degrees from closed to lying on the housing's top, forwards and up
+const FLAP = [78.3, 51.5];                          // pivot of the flaps before the low-light lenses, on the bridge's sides: f and z. In the plane of their rear faces, so that open they lie flat
+const FLAP_OPEN = [265, 266.5];                     // degrees from closed to lying on the housing's top, forwards and up: the near lens's flap, the one with the hole
+const NEAR = [10.0, 3.0, 88.3, 132.0];              // the near lens, from ../optics/near.py: radius, thickness in its middle, radii of its front and its hollow rear
+const NEARLIP = [3.1, 4.0];                         // its flap: the lip before the lens's front edge begins this far ahead of the window cap, and ends the frame here
 // The battery cable's plug lies behind the mount bridge's head, right under the helmet mount. Its socket looks back at the wearer: height of its axis,
 // the inner face of the panel that holds it and the front end of the chamber behind that, as worn
 const SOCKET = [41, 94, 112.7];
@@ -878,7 +880,8 @@ function mountBridge(context is Context, id is Id)
     const e = g + 12.2;                             // its front edge, 2.4 mm ahead of the front screws
     const seat = zs - 4.0;                          // underside of the plate that the shoe stands on
     const r0 = o + 53.2;                            // the foot, from here
-    const r1 = o + FLAP[0] + 3.2;                   // and its arms to here, round the flaps' pivots
+    const r1 = o + FLAP[0];                         // and its arms to here, to the flaps' pivots, so high
+    const h1 = V(context, "cam_z") - HOMEZ + FLAP[1];
     const zp = zt + 2.2;                            // top of the foot
     const sr = 8.3;                                 // outside radius of the head, and half the neck's width
     const sz = SOCKET[0];
@@ -890,8 +893,8 @@ function mountBridge(context is Context, id is Id)
     for (var s in [1, -1])
     {
         const n = s > 0 ? "L" : "R";
-        cylX(context, id + "a" + ("hub" ~ n), o + FLAP[0], V(context, "cam_z") - HOMEZ + FLAP[1], s > 0 ? 11.4 : -16.5, s > 0 ? 16.5 : -11.4, 3.2);
-        block(context, id + "a" + ("hubb" ~ n), s > 0 ? 11.4 : -16.5, s > 0 ? 16.5 : -11.4, r1 - 9, r1 - 3.2, zt, zt + 6.4);
+        cylX(context, id + "a" + ("hub" ~ n), r1, h1, s > 0 ? 11.4 : -16.5, s > 0 ? 16.5 : -11.4, 3.2);
+        prism(context, id + "a" + ("hubb" ~ n), "x", [[o + 69.8, zt], [r1 - 5, zt], [r1 + 0.7, h1 - 3.1], [r1 - 1.3, h1 + 2.9], [o + 69.8, zp + 1]], s > 0 ? 11.4 : -16.5, s > 0 ? 16.5 : -11.4);
     }
     prism(context, id + "a" + "neck", "x", [at(zt + 0.5, -w), at(sz, -w), [tip, sz], [tip, zt + (tip - at(zt, w)[0]) * k], at(zt + 0.5, w)], -sr, sr);
     cylF(context, id + "a" + "head", 0, sz, SOCKET[1] - PANEL, tip, sr);
@@ -1759,8 +1762,9 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         finish(context, p);
         shop(context, B(p), "FN-312", "Dovetail mount shoe", [0.16, 0.16, 0.17, 1], 14);
 
-        // ---- FN-140 flaps before the low-light lenses. Closed, the 1.5 mm hole gives the camera a depth of focus from a rifle's rear sight to far off, and
-        // the windows are covered on the way; open, a flap lies on the housing's top. Each turns on a shoulder screw in the bridge's side
+        // ---- Flaps before the low-light lenses, one for each camera. FN-140 has a 1.5 mm hole, which gives the camera a depth of focus from a rifle's rear
+        // sight to far off. FN-141 holds the near lens, FN-368, for hands and maps at 45 cm. Closed, both cover the window on the way; open, they lie on the
+        // housing's top. Each turns on a shoulder screw in the bridge's side and fits on either side: drawn here with the hole on the wearer's right
         const ez = cz + up;                         // the cameras' height
         for (var s in [1, -1])
         {
@@ -1769,20 +1773,44 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             const x = s * cx;
             const g0 = V(context, "lens_front") + 2.1;                         // closed, on the window's cap
             p = id + ("flap" ~ n);
-            cylF(context, p + "a" + "d", x, ez, g0, g0 + 1.4, 11.5);
-            prism(context, p + "a" + "arm", "x", [[g0, ez + 7], [g0 + 1.4, ez + 7], [g0 + 1.4, pivot[1] - 0.5], [pivot[0] + 1.6, pivot[1] + 2.7], [pivot[0], pivot[1]],
-                    [pivot[0] - 0.5, pivot[1] - 2.9], [g0, pivot[1] - 3.6]], x - 5.4, x + 5.4);
+            const near = s > 0;
+            const thick = near ? NEARLIP[1] : 1.4;
+            cylF(context, p + "a" + "d", x, ez, g0, g0 + thick - 0.6, 11.5);
+            fCone(context, p + "a" + "e", { "bottomCenter" : P(x, g0 + thick - 0.6, ez), "topCenter" : P(x, g0 + thick, ez), "bottomRadius" : 11.5 * mm, "topRadius" : 10.9 * mm });
+            const arm = near ? 2.4 : 1.4;
+            prism(context, p + "a" + "arm", "x", [[g0, ez + 7], [g0 + arm, ez + 7], [g0 + arm, pivot[1] - 0.5], [pivot[0], pivot[1] + 1], [pivot[0] - 2.4, pivot[1] - 1.4], [g0, pivot[1] - 4]],
+                    x - 5.4, x + 5.4);
             cylX(context, p + "a" + "hub", pivot[0], pivot[1], x - 5.4, x + 5.4, 3.2);
-            rbox(context, p + "a" + "tab", x - 5, x + 5, g0 + 1, g0 + 3.4, ez - 10.2, ez - 8.6, 0.7, "f");             // for a gloved finger
-            for (var k in [1, -1])                  // room for the spot light's barrel, on both sides so that one flap serves left and right
-                cylF(context, p + "c" + ("s" ~ k), x + k * (cx - SPOT[0]), SPOT[1] + up, g0 - 1, g0 + 1.45, 6.0);
+            rbox(context, p + "a" + "tab", x - 5, x + 5, g0 + 0.7, g0 + (near ? 6.0 : 5.0), ez - 11.5, ez - 10.0, 0.7, "f");          // for a gloved finger
+            for (var k in [1, -1])                  // room for the spot light's barrel, on both sides so that a flap serves left and right
+                cylF(context, p + "c" + ("s" ~ k), x + k * (cx - SPOT[0]), SPOT[1] + up, g0 - 1, g0 + 5, 6.0);
             cylX(context, p + "c" + "h", pivot[0], pivot[1], x - 6, x + 6, 2.03);
-            cylF(context, p + "c" + "hole", x, ez, g0 - 1, g0 + 3, 0.75);
-            fCone(context, p + "c" + "in", { "bottomCenter" : P(x, g0 - 0.01, ez), "topCenter" : P(x, g0 + 0.55, ez), "bottomRadius" : 1.42 * mm, "topRadius" : 0.75 * mm });
-            fCone(context, p + "c" + "out", { "bottomCenter" : P(x, g0 + 0.85, ez), "topCenter" : P(x, g0 + 1.41, ez), "bottomRadius" : 0.75 * mm, "topRadius" : 1.42 * mm });
+            if (near)
+            {
+                cylF(context, p + "c" + "bore", x, ez, g0 - 1, g0 + NEARLIP[0], NEAR[0] + 0.1);
+                fCone(context, p + "c" + "lip", { "bottomCenter" : P(x, g0 + NEARLIP[0] - 0.01, ez), "topCenter" : P(x, g0 + NEARLIP[1] + 0.01, ez), "bottomRadius" : 9.5 * mm, "topRadius" : 10.3 * mm });
+            }
+            else
+            {
+                cylF(context, p + "c" + "hole", x, ez, g0 - 1, g0 + 3, 0.75);
+                fCone(context, p + "c" + "in", { "bottomCenter" : P(x, g0 - 0.01, ez), "topCenter" : P(x, g0 + 0.55, ez), "bottomRadius" : 1.42 * mm, "topRadius" : 0.75 * mm });
+                fCone(context, p + "c" + "out", { "bottomCenter" : P(x, g0 + 0.85, ez), "topCenter" : P(x, g0 + 1.41, ez), "bottomRadius" : 0.75 * mm, "topRadius" : 1.42 * mm });
+            }
             finish(context, p);
-            opTransform(context, p + "open", { "bodies" : B(p), "transform" : rotationAround(line(P(x, pivot[0], pivot[1]), vector(1, 0, 0)), -FLAP_OPEN * degree) });
-            label(context, B(p), "FN-140", "Lens flap with a 1.5 mm hole", C_DARK, "PA12, black", 1.01);
+            const open = rotationAround(line(P(x, pivot[0], pivot[1]), vector(1, 0, 0)), -FLAP_OPEN[near ? 0 : 1] * degree);
+            opTransform(context, p + "open", { "bodies" : B(p), "transform" : open });
+            if (near)
+            {
+                label(context, B(p), "FN-141", "Lens flap for the near lens", C_DARK, "PA12, black", 1.01);
+                const face = function(f, r) { return [f, -1 / r, -1 / (8 * r ^ 3), 0, 0, 0, NEAR[0] - 0.3]; };         // a sphere, hollow towards the camera
+                const middle = g0 + NEARLIP[0] - 0.02 + (NEAR[0] - 0.3) ^ 2 / (2 * NEAR[2]);          // of its front, whose edge stands against the lip
+                const q = id + "near";
+                element(context, q, face(middle - NEAR[1], NEAR[3]), face(middle, NEAR[2]), NEAR[0]);
+                opTransform(context, q + "open", { "bodies" : B(q), "transform" : open * transform(P(x, 0, ez)) });
+                shop(context, B(q), "FN-368", "Near lens, +2.25, 20 mm", C_GLASS, 1.1);
+            }
+            else
+                label(context, B(p), "FN-140", "Lens flap with a 1.5 mm hole", C_DARK, "PA12, black", 1.01);
             p = id + ("fpin" ~ n);
             cylX(context, p + "a" + "s", pivot[0], pivot[1], s > 0 ? 16.5 : -36.5, s > 0 ? 36.5 : -16.5, 1.99);
             cylX(context, p + "a" + "t", pivot[0], pivot[1], s > 0 ? 12.5 : -16.6, s > 0 ? 16.6 : -12.5, 1.24);

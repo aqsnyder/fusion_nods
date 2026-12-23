@@ -4,6 +4,8 @@ A night picture has 1082 rows of 1920 pixels, one row more at the top and at the
 with its black level still in them, so that the noise round black averages out. What is kept from one picture to the next is a word of
 16 bits for each pixel: the average so far in the lower 12, and over how many pictures it goes in the upper 4. 0 there means that
 nothing is known.
+
+While the head holds still a camera may expose for two or four pictures' time. The pictures between then show what is known already.
 """
 import numpy as np
 
@@ -19,6 +21,16 @@ def settings(per_electron=16, read_noise=1.4, most=16, stand_out=1.0, smooth=1.0
     read = (read_noise * per_electron) ** 2
     return {"NR_MOST": most, "NR_TIME_SHOT": round(75 * per_electron * stand_out), "NR_TIME_READ": round(75 * read * stand_out),
             "NR_SPACE_SHOT": round(8 * per_electron * smooth), "NR_SPACE_READ": round(read * smooth), "NR_LIFT": lift}
+
+
+def as_one(x, black, over):
+    """A picture that the camera has exposed for the time of 1, 2 or 4 pictures, only as bright as if it had been one."""
+    return ((x.astype(np.int64) + (over - 1) * black + over // 2) // over).astype(np.uint16)
+
+
+def longer(reg, over):
+    """The register values that fit the noise of such a picture. The FPGA works them out by itself."""
+    return {**reg, **{k: reg[k] // over for k in ("NR_TIME_SHOT", "NR_SPACE_SHOT")}, **{k: reg[k] // over ** 2 for k in ("NR_TIME_READ", "NR_SPACE_READ")}}
 
 
 def follow(kept, shifts):
@@ -53,6 +65,12 @@ def average(x, old, black, reg):
     keep = 4 - sum((t > i * w).astype(np.int64) for i in (2, 3, 4, 5))
     n = np.minimum((n1 * keep >> 2) + 1, reg["NR_MOST"])
     return (np.minimum(n, 15) << 12 | y1 + (d * (256 // n) + 128 >> 8)).astype(np.uint16)
+
+
+def between(old, black, reg):
+    """What is kept in a picture for which the camera sends nothing because it still exposes: what was, and black where nothing is known."""
+    n = np.minimum(old >> 12, reg["NR_MOST"])
+    return np.where(n > 0, n << 12 | old & 0xfff, black).astype(np.uint16)
 
 
 def _five(a):

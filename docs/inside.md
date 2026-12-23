@@ -5,7 +5,7 @@ nav_order: 10.5
 
 # Inside the goggle
 
-Exploded views, cut-open views and films of model v0.13 with the real circuit boards in it, and of the goggle on a helmet.
+Exploded views, cut-open views and films of model v0.14 with the real circuit boards in it, and of the goggle on a helmet.
 
 [Open the 3D viewer](viewer/index.html){: .btn .btn-primary }
 
@@ -86,7 +86,7 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 ![The battery plug and its socket](assets/img/exploded/plug.png)
 
-**Lens flaps,** closed: one before each camera, with a 1.5 mm hole for iron sights.
+**Lens flaps,** closed: the near lens for hands and maps on the wearer's left, the 1.5 mm hole for iron sights on the right.
 
 ![Both lens flaps closed](assets/img/exploded/flaps.png)
 

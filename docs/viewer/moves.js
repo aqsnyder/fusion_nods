@@ -56,6 +56,7 @@ export const APART = {
     [['head/Spring, holds*:left'], [7, 0, 34]],
     [['head/Spring, holds*:right'], [-7, 0, 34]],
     [['head/Lens flap*:left'], [20, 0, 34]],
+    [['head/Near lens*'], [20, 0, 48]],
     [['head/Lens flap*:right'], [-20, 0, 34]],
     [['head/Shoulder screw*:left'], [50, 0, 34]],
     [['head/Shoulder screw*:right'], [-50, 0, 34]],
@@ -161,6 +162,6 @@ export const SEALS = ['*/O-ring*', '*/Camera window, *', '*/Thermal window, *', 
 
 /** Close the flaps before the low-light lenses by a share of their way: they turn forwards and down about their screws in the mount bridge. */
 export function flaps(stage, share) {
-  for (const p of stage.pick('head/Lens flap*')) stage.turn([p], P(0, FLAP.f, FLAP.z), P(1, 0, 0), FLAP.way * share);
+  for (const [names, way] of FLAP.ways) for (const p of stage.pick(names)) stage.turn([p], P(0, FLAP.f, FLAP.z), P(1, 0, 0), way * share);
 }
-const FLAP = { f: 89.9, z: 16.7, way: 258 };        // as in goggle.fs: FLAP where the housing now is, and FLAP_OPEN
+const FLAP = { f: 92.5, z: 17.5, ways: [[['head/Lens flap for*', 'head/Near lens*'], 265], [['head/Lens flap with*'], 266.5]] };        // as in goggle.fs: FLAP where the housing now is, and FLAP_OPEN

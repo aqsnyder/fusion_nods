@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/sim/run.py",
- "design": "82546dc749c4e159",
+ "design": "893f6b7af2eb8132",
  "made_with": {
   "left": {
    "rows_most": 89,
@@ -135,18 +135,54 @@
   },
   "starlight": {
    "left": {
-    "mean": -0.06,
-    "rms": 0.389,
-    "99.9_percent_within": 1.13,
-    "most": 2.8,
+    "mean": -0.061,
+    "rms": 0.393,
+    "99.9_percent_within": 1.16,
+    "most": 2.6,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.06,
-    "rms": 0.39,
-    "99.9_percent_within": 1.13,
+    "mean": -0.062,
+    "rms": 0.393,
+    "99.9_percent_within": 1.16,
+    "most": 2.5,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "starlight, the camera still exposing": {
+   "left": {
+    "mean": -0.061,
+    "rms": 0.393,
+    "99.9_percent_within": 1.16,
+    "most": 2.4,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.062,
+    "rms": 0.393,
+    "99.9_percent_within": 1.16,
     "most": 2.6,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "starlight, exposed for two pictures": {
+   "left": {
+    "mean": -0.061,
+    "rms": 0.402,
+    "99.9_percent_within": 1.22,
+    "most": 3.0,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.061,
+    "rms": 0.402,
+    "99.9_percent_within": 1.22,
+    "most": 2.4,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -232,8 +268,8 @@
  "light_meter_off_percent": {
   "left": -0.01,
   "right": -0.01,
-  "starlight, left": -2.04,
-  "starlight, right": -2.15
+  "starlight, left": -0.1,
+  "starlight, right": -0.1
  },
  "width_mrad": {
   "left": {
@@ -268,16 +304,18 @@
   "rows_late": 0,
   "both_eyes_have_a_past": true,
   "alone": {
-   "pictures": 10,
+   "pictures": 19,
+   "held_back_as_asked": true,
    "pixels_wrong": 0,
    "clocks_from_row_in_to_row_out": 8853,
-   "memory_words_a_picture": 142718
+   "memory_words_a_picture": 146070
   },
   "electrons_off": [
    {
     "electrons": 20.0,
     "head": "walking",
     "motion_sensor_off": 0.1,
+    "exposed_for": 1,
     "one_picture": 5.18,
     "averaged": 1.45,
     "shown": 1.37,
@@ -288,6 +326,7 @@
     "electrons": 5.0,
     "head": "walking",
     "motion_sensor_off": 0.1,
+    "exposed_for": 1,
     "one_picture": 2.84,
     "averaged": 0.64,
     "shown": 0.31,
@@ -296,18 +335,9 @@
    },
    {
     "electrons": 1.0,
-    "head": "standing",
-    "motion_sensor_off": 0.1,
-    "one_picture": 1.79,
-    "averaged": 0.39,
-    "shown": 0.11,
-    "pictures_averaged": 14.7,
-    "as_if_light_times": 8.3
-   },
-   {
-    "electrons": 1.0,
     "head": "turning",
     "motion_sensor_off": 0.1,
+    "exposed_for": 1,
     "one_picture": 1.79,
     "averaged": 0.38,
     "shown": 0.11,
@@ -318,6 +348,7 @@
     "electrons": 1.0,
     "head": "walking",
     "motion_sensor_off": 0.1,
+    "exposed_for": 1,
     "one_picture": 1.78,
     "averaged": 0.39,
     "shown": 0.11,
@@ -328,6 +359,7 @@
     "electrons": 0.2,
     "head": "walking",
     "motion_sensor_off": 0.1,
+    "exposed_for": 1,
     "one_picture": 1.49,
     "averaged": 0.32,
     "shown": 0.08,
@@ -338,11 +370,78 @@
     "electrons": 1.0,
     "head": "standing",
     "motion_sensor_off": 1.0,
+    "exposed_for": 1,
     "one_picture": 1.79,
     "averaged": 0.4,
     "shown": 0.14,
     "pictures_averaged": 14.7,
     "as_if_light_times": 7.9
+   },
+   {
+    "electrons": 1.0,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "exposed_for": 1,
+    "one_picture": 1.78,
+    "averaged": 0.34,
+    "shown": 0.1,
+    "pictures_averaged": 14.8,
+    "as_if_light_times": 10.2
+   },
+   {
+    "electrons": 1.0,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "exposed_for": 2,
+    "one_picture": 1.06,
+    "averaged": 0.25,
+    "shown": 0.1,
+    "pictures_averaged": 14.7,
+    "as_if_light_times": 18.4
+   },
+   {
+    "electrons": 1.0,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "exposed_for": 4,
+    "one_picture": 0.66,
+    "averaged": 0.22,
+    "shown": 0.1,
+    "pictures_averaged": 7.9,
+    "as_if_light_times": 22.6
+   },
+   {
+    "electrons": 0.2,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "exposed_for": 1,
+    "one_picture": 1.48,
+    "averaged": 0.28,
+    "shown": 0.07,
+    "pictures_averaged": 14.8,
+    "as_if_light_times": 6.3
+   },
+   {
+    "electrons": 0.2,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "exposed_for": 2,
+    "one_picture": 0.78,
+    "averaged": 0.18,
+    "shown": 0.06,
+    "pictures_averaged": 14.8,
+    "as_if_light_times": 11.6
+   },
+   {
+    "electrons": 0.2,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "exposed_for": 4,
+    "one_picture": 0.43,
+    "averaged": 0.14,
+    "shown": 0.05,
+    "pictures_averaged": 7.9,
+    "as_if_light_times": 16.5
    }
   ]
  }

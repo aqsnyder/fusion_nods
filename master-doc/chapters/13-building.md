@@ -1,6 +1,6 @@
 +++
 title = "Making and building it"
-lead = "Twenty-seven parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
+lead = "Twenty-eight parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
 reads = ["docs/mechanical.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)"]
 own_numbers = []
 +++
@@ -26,7 +26,7 @@ Three more are cut from 7075, a harder aluminium, because they carry the load:
 
 ## Who can make them
 
-A mill and a lathe can cut all 23 metal parts. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon.
+A mill and a lathe can cut all 23 metal parts. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon. An optician cuts the near lens for one of them.
 
 The drawings of all metal parts are in [appendix F](#c-F).
 
