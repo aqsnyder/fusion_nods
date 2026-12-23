@@ -1,6 +1,6 @@
 +++
 title = "How it works"
-lead = "Light goes in at the brow, through one chip, and out to the eyes. There is no computer in the path of the picture, and that is why it has almost no delay."
+lead = "Light goes in ahead of the eyes, through one chip, and out to them. There is no computer in the path of the picture, and that is why it has almost no delay."
 reads = ["docs/processing.md", "docs/display-optics.md", "docs/low-light.md", "docs/thermal.md", "docs/boards.md", "docs/requirements.md#System", "docs/requirements.md#Registration", "docs/index.md"]
 own_numbers = ["2 °"]
 +++
@@ -26,20 +26,16 @@ A small computer would collect a whole picture, work on it, and then wait for th
 
 {{ draw("latency", "Delay from light in to light out. Design figures; a test rig with a flashing light and a light sensor will replace them with measurements.") }}
 
-## Cameras above the eyes
+## Cameras level with the eyes
 
-The cameras sit on the brow, not in front of the pupils. So the wearer sees the world from 34 mm higher up. Far away this makes no difference. Close up, things appear lower than the hand expects.
+The two low-light cameras stand at the height of the eyes and 84 mm ahead of them. So everything appears where it is. Only near things look a little larger, as if the wearer leaned forward.
 
-{{ draw("offset", "The camera sees a near object at another angle than the bare eye would.") }}
+{{ draw("offset", "The camera stands on the eye's own line of sight, but closer to the object, so the object fills a wider angle.") }}
 
 {{ page_table("docs/display-optics.md", "Layout and parallax", cols=[0, 2, 1], head=["Distance to the object", "Low light against the bare eye", "Heat against low light"], cls="tight") }}
 
-Three things keep this harmless. It is the same in both eyes, so there is never a double picture. The cameras are 62 mm apart, a normal eye spacing, so depth looks natural. And the chip can shift the pictures to be exactly right at one distance, for example at 1 m for work with the hands. The prototype will show how much it bothers a person walking around (Q-16).
+The cameras are 62 mm apart, a normal eye spacing, so depth looks natural. The thermal camera sits between them. Far away its picture lies exactly on the other one. Inside 3 m the two come apart sideways, by the same amount in both eyes. For near work the chip has a second setting, and heat drawn as an outline forgives more than a blend (Q-16).
 
-## What it shows in which light
-
-{{ page_table("docs/low-light.md", "What to expect at night", cls="tight") }}
-
-It is not as good as the best night vision tubes below starlight. There the heat picture and the goggle's own infrared light take over.
+What the goggle shows in which light: [chapter 10](#c-10).
 
 </div>

@@ -31,7 +31,7 @@ After any change in the repository: `--check`. If it names a chapter, look at `-
 
 | File | What it holds |
 |---|---|
-| `chapters/` | The text, one Markdown file per chapter, `01` to `13` and the appendices `A` to `H`. `{{ ... }}` calls a function of `build.py` or `figures.py` |
+| `chapters/` | The text, one Markdown file per chapter, `01` to `16` and the appendices `A` to `H`. `{{ ... }}` calls a function of `build.py` or `figures.py` |
 | `build.py` | Puts it together, prints it, checks it |
 | `repo.py` | Reads the repository: tables, study records, parts, history |
 | `figures.py` | Diagrams drawn from the repository's numbers |

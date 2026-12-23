@@ -17,7 +17,7 @@ own_numbers = []
 One main board does the thinking. Around it sit small boards at the places they serve, joined by flexes and thin cables. Splitting it up has a second use: if the thermal core or the sensor changes, only its own small board changes.
 
 {% for folder, letter, name, n in repo.BOARDS %}
-{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the two cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit."}[folder] }}
+{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the battery cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit."}[folder] }}
 
 {% endfor %}
 
@@ -105,7 +105,7 @@ Battery and USB-C can both feed the board; a small switch takes the one that is 
 
 ### Open before it can be ordered
 
-The converters are out of stock until May 2027. The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
+The converters are out of stock until May 2027, and the FPGA is swapped for its grade for the cold ([chapter 14](#c-14)). The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
 
 </div>
 </div>
@@ -181,7 +181,7 @@ One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9
 
 **The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. The simulation covers five cases, from a dark to an all-white picture. **A sixth is open:** pulling the battery's plug while the goggle runs ends the supplies within a millisecond, in the wrong order. A small circuit against it works in a first simulation and goes on this board before one is ordered (Q-75).
 
-The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides.
+The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides. The wires of the ready-made cable are thinner than first planned, so the next revision carries the supply on three of them instead of two (Q-59).
 
 {{ plot("display-board", "Full brightness, all white", "Supplies on and off in their order, all-white picture.", inches=4.0, height=1.2) }}
 {{ results("display-board", ["thermal", "spice"]) }}
@@ -202,11 +202,11 @@ The picture comes in through 30 coax wires, each about as thin as a hair, in a c
 </div>
 <div>
 
-It sits under two 21700 cells in the pack and does four jobs.
+It sits under the 21700 cells in the pack and does four jobs. It was drawn for two of them. The pack has four now, so its next revision charges faster and gets a connector for the cold.
 
 - **Protects** each cell from too much and too little voltage and from a short circuit, with a 5 A fuse behind that.
 - **Balances and measures**, so that the goggle can show the charge left.
-- **Charges** from any 5 V USB-C source, about 6 h for a full charge. The goggle can run meanwhile.
+- **Charges** from any 5 V USB-C source. Four cells take about 12 h at today's 1.0 A; a soft pad to the metal case is the way to 1.5 A or more. The goggle can run meanwhile.
 - **Limits the cable** to 2.24 A, so a crushed cable on the helmet does no harm.
 
 A new board gives no output until its protection chip has been set up once with the maker's tool.

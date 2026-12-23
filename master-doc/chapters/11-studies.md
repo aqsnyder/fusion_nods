@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/display-optics.md", "mechanical/optics/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -43,11 +43,14 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 ## On the mechanical side
 
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
-- **Boards against metal:** 485 components, each checked against every part around it. The closest is 0.18 mm from the metal.
-- **Walls:** 0.40 to 0.50 mm in five small places, 0.55 mm or more everywhere else.
+- **Boards against metal:** 485 components, each checked against every part around it. The closest is 0.14 mm from the metal.
+- **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
 - **Water:** no way in wider than 0.6 mm into the housing, a pod or the battery pack.
 - **Assembly:** every part gets in, and a straight screwdriver reaches every screw.
-- **On the helmet:** 12 mm free to the brim, and all three cameras see past the mount.
+- **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
+- **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
+- **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. The least to spare is 2.4 times ([chapter 8](#c-08)).
+- **Heat of the whole goggle:** 2.2 million cells. The screens stand 21.5 °C above still air.
 
 </div>
 <div class="keep">
@@ -63,9 +66,11 @@ The files of all studies are in the project's repository, next to the boards and
 </div>
 </div>
 
+<div class="new"></div>
+
 ## How it could go wrong without them
 
-Five examples of what the studies and checks changed.
+Six examples of what the studies and checks changed.
 
 <div class="split">
 <div>
@@ -81,7 +86,9 @@ Five examples of what the studies and checks changed.
 </div>
 <div>
 
-**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward, and the pods stayed at the eyes.
+**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
+
+**The lens could have touched the screen.** Turned all the way in, the first lens would have met the screen 0.2 mm before its stop. The next version of the model puts the stop first.
 
 **The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 

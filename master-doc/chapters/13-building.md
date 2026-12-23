@@ -1,26 +1,40 @@
 +++
 title = "Making and building it"
-lead = "Twenty-five parts are made for it, the rest is bought. The order of assembly was worked out by taking the model apart, one part and one screwdriver at a time."
+lead = "Twenty-seven parts are made for it, the rest is bought. The order of assembly was worked out by taking the model apart, one part and one screwdriver at a time."
 reads = ["docs/mechanical.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)"]
 own_numbers = []
 +++
-<div class="split w75">
-<div>
-
 ## The metal parts
 
-{{ page_table("mechanical/parts/README.md", "Metal, 6061-T6, black anodised", cols=[0, 1, 4], cls="tight") }}
+{{ page_table("mechanical/parts/README.md", "Metal", nth=0, cols=[0, 1, 4, 5], cls="tight metal") }}
 
-</div>
+Three more are cut from 7075, a harder aluminium, because they carry the load:
+
+{{ page_table("mechanical/parts/README.md", "Metal", nth=1, cols=[0, 1, 4, 5], cls="tight metal") }}
+
+<div class="new"></div>
+
+<div class="split w75">
 <div>
 
 ## The fits that decide whether it works
 
 {{ page_table("docs/mechanical.md", "Making the parts", cls="tight") }}
 
-All metal parts can be cut on a mill and a lathe, from 6061 aluminium, anodised black. The seals and caps are cast in black silicone, the battery case is printed in nylon. The drawings of all metal parts are in [appendix F](#c-F).
+</div>
+<div>
 
-Before any metal is cut, a printed set is tried on the helmet.
+## Who can make them
+
+A mill and a lathe can cut all 23 metal parts. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon.
+
+The drawings of all metal parts are in [appendix F](#c-F).
+
+## Before any metal is cut
+
+A printed set is tried on the helmet, and the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+
+{{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
 
 </div>
 </div>
@@ -29,11 +43,11 @@ Before any metal is cut, a printed set is tried on the helmet.
 
 ## Step by step: the camera module, twice
 
-{{ steps("camera") }}
+{{ steps("camera", across=5) }}
 
 ## Step by step: the display pod, twice
 
-{{ steps("pod") }}
+{{ steps("pod", across=5) }}
 
 <div class="new"></div>
 
@@ -43,11 +57,11 @@ Before any metal is cut, a printed set is tried on the helmet.
 
 ## Step by step: the sensor head
 
-{{ steps("head") }}
+{{ steps("head", across=5) }}
 
 ## Step by step: the battery pack
 
-{{ steps("pack") }}
+{{ steps("pack", across=5) }}
 
 <div class="split keep">
 <div>
@@ -63,7 +77,7 @@ Each board is powered alone first, with a limited current and without what it fe
 
 ## Ordering the electronics
 
-The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the bench adapter, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Prices and stock are filled in when the order is near.
+The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the bench adapter, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Price, stock and state of every part were read on 23 December 2026. [Chapter 14](#c-14) says which parts are hard to get and which are swapped.
 
 Every board has an assembly drawing for each side and a pick list. A fab package was built from each as a trial, and every check of it passed.
 

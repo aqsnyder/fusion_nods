@@ -71,7 +71,7 @@ def chapters():
 
 # ---- links and Markdown --------------------------------------------------------------------------------------------------
 
-ID = re.compile(r"\b((?:D|Q|SYS|LAT|THM|LL|DSP|REG|PWR|MEC|EXP)-\d+)\b")
+ID = re.compile(r"\b((?:D|Q|SYS|LAT|THM|LL|DSP|REG|PWR|MEC|ENV|AIM|EXP)-\d+)\b")
 
 
 def public(url, base="docs/"):
@@ -464,8 +464,8 @@ def unsourced(c):
 def inventory():
     """Everything in the repository that the document must show or say why not."""
     names = []
-    for pattern in ("README.md", "docs/*.md", "hw/*/README.md", "docs/assets/img/**/*.png", "docs/assets/img/**/*.svg", "docs/assets/video/*.mp4", "hw/*/*.physics/*/summary.json",
-                    "hw/*/*.spice/*/summary.json", "mechanical/*.md", "mechanical/*/README.md", "mechanical/optics/results/*.json",
+    for pattern in ("README.md", "docs/*.md", "hw/*/README.md", "docs/assets/img/**/*.png", "docs/assets/img/**/*.svg", "docs/assets/img/views/*.jpg", "docs/assets/video/*.mp4", "hw/*/*.physics/*/summary.json",
+                    "hw/*/*.spice/*/summary.json", "mechanical/*.md", "mechanical/*/README.md", "mechanical/optics/results/*.json", "mechanical/*/results.json",
                     "mechanical/parts/*.pdf", "bom/*.csv", "order/*.csv", "gateware/README.md", "firmware/README.md", "hw/lib/CHECKED.md"):
         names += [str(p.relative_to(ROOT)) for p in ROOT.glob(pattern)]
     return sorted(set(names))

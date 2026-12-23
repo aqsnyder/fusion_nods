@@ -4,18 +4,30 @@ lead = "The front end is nearly done: layout, model and boards. The next stage i
 reads = ["docs/roadmap.md", "docs/open-questions.md", "docs/decisions.md"]
 own_numbers = []
 +++
-<div class="split">
-<div>
+<div class="two small">
 
 ## Before any part is bought
 
 {{ todo("Phase 0: front end") }}
 
+</div>
+
+<div class="new"></div>
+
+<div class="split">
+<div>
+
 ## Stage 1: the bench prototype
 
 **It ends with** a fused picture on the screen, the delay measured, and the picture quality measured at a known brightness at night.
 
+### Parts and board C
+
 {{ todo("1A: buy the prototype parts", "1B: board C, thermal adapter", done=False) }}
+
+### Firmware
+
+{{ todo("1D: firmware", done=False) }}
 
 </div>
 <div>
@@ -24,16 +36,14 @@ own_numbers = []
 
 {{ todo("1C: gateware on the development kit", done=False) }}
 
-### Firmware
-
-{{ todo("1D: firmware", done=False) }}
-
 ### Bench and measurements
 
 {{ todo("1E: bench rig, optics and measurement", done=False) }}
 
 </div>
 </div>
+
+<div class="new"></div>
 
 <div class="split">
 <div>

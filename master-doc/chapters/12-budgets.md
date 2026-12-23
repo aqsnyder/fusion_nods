@@ -11,11 +11,11 @@ own_numbers = []
 
 {{ draw("power", "Where the battery's power goes, finished goggle. Dark: at least; pale: at most.") }}
 
-The goggle takes 5.7-7.5 W with the infrared lights off. Two 21700 cells hold about 36 Wh. That is 4.3 to 5.7 h, with 4 h required. With the flood light at full power it is 3.1 to 3.7 h.
+The goggle takes 5.7-7.5 W with the infrared lights off. Four 21700 cells hold 72 Wh. That is 8.6 to 11.4 h, with 8 h required. With the flood light at full power it is 6.1 to 7.4 h. In the cold less comes out of the cells; how much less has to be measured.
 
 {{ page_table("docs/power.md", "Battery", cls="tight") }}
 
-Whether the pack gets two cells or four is still open (Q-23): twice the time against 140 g more at the back of the helmet.
+Four cells and not two, because an AN/PVS-31A runs at least 8 hours on its battery (D-60). Their weight hangs at the back of the helmet, where the goggle needs a counterweight anyway.
 
 </div>
 <div>
@@ -44,7 +44,7 @@ One row takes 7.4 µs. The low-light picture is never more than about 65 rows be
 
 ## Weight
 
-The head unit is 414 g as modelled, with the battery's plug in it, and 430-455 g with wiring and coatings, against a limit of 700 g. It balances 67 mm ahead of the eyes, 4 mm ahead of the mount's hinge. That pulls about 27% less on the neck than an AN/PVS-31A. The battery pack, 181 g, hangs on the other side of the head and pulls the helmet back into balance.
+The head unit is 443 g as modelled, with the battery's plug in it, and 445-455 g with coating, adhesive, solder and grease. The aim is to stay under 450 g, like an AN/PVS-31A: it will be close. It balances 66 mm ahead of the eyes, 2 mm ahead of the mount's hinge. That pulls about a fifth less on the neck. The battery pack, 419 g, hangs on the other side of the head and pulls the helmet back into balance.
 
 </div>
 </div>

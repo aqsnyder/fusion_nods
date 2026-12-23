@@ -84,7 +84,7 @@ def system_map():
         d.box(800, y, 170, 140, f"Display pod, {side} eye", ["Board D: supplies in", "their safe order", "Screen: 1.03 inch OLED,", "2560 x 2560", "Lens: pancake, 72° view,", "20 mm from the eye"], INK)
     # battery and buttons
     d.text(0, 356, "FEED AND CONTROL", 10, SOFT, 600, letter_spacing="1.2")
-    d.box(0, 366, 250, 78, "Battery pack, rear of the helmet", ["Board E: protects, measures and charges", "two 21700 cells, USB-C, 6 to 8.4 V"], POWER)
+    d.box(0, 366, 250, 78, "Battery pack, rear of the helmet", ["Board E: protects, measures and charges", "four 21700 cells, USB-C, 6 to 8.4 V"], POWER)
     d.box(420, 366, 240, 78, "Buttons and light drivers", ["Board F: three buttons, two constant-", "current drivers"])
     d.box(800, 366, 170, 78, "Infrared lights", ["Two flood LEDs and a", "spot, 858 nm"])
     # links
@@ -99,7 +99,7 @@ def system_map():
     d.lines(690, 66, ["30-way micro-coax", "8 fast lanes per eye"], 10.2, 12.5, colour=INK)
     d.lines(690, 265, ["the same cable;", "it bends as the pod", "slides"], 10.2, 12.5, colour=INK)
     d.path("M250 394H300V336H575V308", POWER, 1.8, arrow=True)
-    d.lines(258, 408, ["6 wires, battery", "and its gauge"], 10.2, 12.5, colour=POWER)
+    d.lines(258, 408, ["cable with 4 contacts:", "battery and its gauge"], 10.2, 12.5, colour=POWER)
     d.path("M415 364V308", SOFT, 1.6, arrow=True)
     d.text(424, 332, "20-way flat cable", 10.2, SOFT)
     d.path("M660 405H798", SOFT, 1.6, arrow=True)
@@ -140,9 +140,10 @@ def latency():
 def mass():
     """What the head unit weighs, part by part, from docs/mechanical.md."""
     rows = [(clean(r[0]).split(":")[0], span(r[1])) for r in repo.table("docs/mechanical.md", "Mass budget (head unit)")[1] if "Total" not in r[0]]
-    short = {"Rear, bottom and button covers": "Covers, socket plate", "Battery socket": "Battery socket and plug", "Thermal core with lens": "Thermal core", "Boards A, C, F, flexes, cables, lights, pads, buttons, seals": "Boards, cables, seals", "Mount shoe with its screws": "Mount shoe"}
+    short = {"Rear, bottom and button covers": "Covers, small metal parts", "Thermal core with lens": "Thermal core", "Thermal window": "Windows, spot lens", "Boards A, C, F": "Boards, cables, seals", "Lens flaps": "Lens flaps",
+             "Battery socket": "Battery socket", "Battery plug": "Battery plug", "Mount shoe": "Mount shoe"}
     rows = sorted(((next((s for k, s in short.items() if n.startswith(k)), n), v) for n, v in rows), key=lambda r: -r[1][0])
-    return bars([(n, v, "#475569", None) for n, v in rows], "g", "Mass of the head unit by part", step=26)
+    return bars([(n, v, "#475569", None) for n, v in rows], "g", "Mass of the head unit by part", step=20)
 
 
 def power():
@@ -157,21 +158,19 @@ def power():
 
 
 def offset():
-    """Side view: the camera sits above and ahead of the eye."""
-    d = Drawing(470, 150, "Side view of the eye, the camera above and ahead of it, and an object")
-    ex, ey, cx, cy, ox, oy = 40, 118, 100, 72, 440, 118
-    d.path(f"M{ex} {ey}H{ox}", SOFT, 1.2, "4 3")
-    d.path(f"M{cx} {cy}L{ox} {oy}", LOW, 1.6)
-    d.out.append(f'<circle cx="{ex}" cy="{ey}" r="9" fill="#fff" stroke="{INK}" stroke-width="1.5"/><circle cx="{ex + 4}" cy="{ey}" r="3.4" fill="{INK}"/>')
-    d.rect(cx - 26, cy - 9, 26, 18, "#e2eef0", LOW, 3, 1.4)
-    d.out.append(f'<circle cx="{ox}" cy="{oy}" r="5" fill="{HEAT}"/>')
-    d.path(f"M{ex} {ey - 14}V{cy}M{ex - 4} {cy}H{ex + 4}", SOFT, 1)
-    d.path(f"M{ex} {cy - 22}H{cx}M{ex} {cy - 26}V{cy - 18}M{cx} {cy - 26}V{cy - 18}", SOFT, 1)
-    up, ahead = re.search(r"(\d+) mm above the eyes and about (\d+) mm ahead", repo.section("docs/display-optics.md", "Layout and parallax")).groups()
-    d.text(ex - 8, (ey + cy) / 2, f"{up} mm", 10.6, SOFT, anchor="end")
-    d.text((ex + cx) / 2, cy - 29, f"{ahead} mm", 10.6, SOFT, anchor="middle")
-    d.text(cx + 8, cy - 4, "camera", 11, LOW, 600)
-    d.text(ex, ey + 24, "eye", 11, INK, 600, "middle")
-    d.text(ox, oy + 20, "object", 11, HEAT, 600, "middle")
-    d.text(250, ey + 16, "what the bare eye would see", 10.6, SOFT, anchor="middle")
+    """Side view: the camera stands on the eye's line of sight, ahead of it, so a near object looks larger."""
+    d = Drawing(470, 150, "Side view of the eye, the camera ahead of it at the same height, and an object that fills a wider angle for the camera")
+    ex, cx, y, ox, top = 34, 142, 82, 430, 34
+    d.path(f"M{ex} {y}H{ox}", SOFT, 1.2, "4 3")
+    for x, colour in ((ex, SOFT), (cx, LOW)):
+        d.path(f"M{ox} {top}L{x} {y}L{ox} {2 * y - top}", colour, 1.2 if x == ex else 1.8, "2 3" if x == ex else None)
+    d.path(f"M{ox} {top}V{2 * y - top}", HEAT, 5)
+    d.out.append(f'<circle cx="{ex}" cy="{y}" r="9" fill="#fff" stroke="{INK}" stroke-width="1.5"/><circle cx="{ex + 4}" cy="{y}" r="3.4" fill="{INK}"/>')
+    d.rect(cx - 26, y - 9, 26, 18, "#e2eef0", LOW, 3, 1.4)
+    ahead = re.search(r"their pupils (\d+) mm ahead of the eyes", re.sub(r"\s+", " ", repo.section("docs/display-optics.md", "Layout and parallax")))[1]
+    d.path(f"M{ex} 128H{cx}M{ex} 124V132M{cx} 124V132", SOFT, 1)
+    d.text((ex + cx) / 2, 144, f"{ahead} mm", 10.6, SOFT, anchor="middle")
+    d.text(cx - 13, y - 16, "camera", 11, LOW, 600, "middle")
+    d.text(ex, y - 16, "eye", 11, INK, 600, "middle")
+    d.text(ox + 10, y + 4, "object", 11, HEAT, 600)
     return d.svg()

@@ -1,7 +1,7 @@
 +++
 title = "The project at a glance"
 lead = "A helmet-worn goggle that shows heat and starlight in one picture, designed so that one person can build it at home from parts a private buyer in the US can get."
-reads = ["docs/index.md", "docs/processing.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
+reads = ["docs/index.md", "docs/processing.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
 own_numbers = ["100 %"]
 +++
 <div class="tiles">
@@ -9,9 +9,9 @@ own_numbers = ["100 %"]
 <p><b>72 x 49°</b>low-light view for both eyes, at life size</p>
 <p><b>640 x 512</b>pixels of heat picture, 60 times a second, laid over the middle 50 x 40°</p>
 <p><b>under 5 ms</b>delay for low light, 7-8 ms for heat</p>
-<p><b>430-455 g</b>on the front of the helmet</p>
-<p><b>4.3-5.7 h</b>on one charge, infrared light off</p>
-<p><b>$13-16k</b>for the whole programme, prototype included</p>
+<p><b>445-455 g</b>on the front of the helmet</p>
+<p><b>8.6-11.4 h</b>on one charge, infrared light off</p>
+<p><b>$17-21k</b>for the whole programme, prototype included</p>
 
 </div>
 <div class="split">
@@ -21,9 +21,11 @@ own_numbers = ["100 %"]
 
 Soldiers' fused goggles lay a heat picture over a night vision tube. This project does the same with digital cameras in place of the tube.
 
-Two very sensitive cameras on the brow see by moonlight and starlight. Between them a thermal camera sees heat: people, animals and engines, in complete darkness and through light smoke or leaves. One chip blends the pictures and shows them on two small screens, one in front of each eye, at exactly life size. It does this so fast that the wearer notices no delay.
+Two very sensitive cameras, one ahead of each eye, see by moonlight and starlight. Between them a thermal camera sees heat: people, animals and engines, in complete darkness and through light smoke or leaves. One chip blends the pictures and shows them on two small screens, one in front of each eye, at exactly life size. It does this so fast that the wearer notices no delay.
 
 The goggle hangs in front of the eyes on a standard helmet mount and flips up when it isn't needed. The battery rides on the back of the helmet, and its cable unplugs at the goggle.
+
+It is drawn for any climate and for 20 m of water, and a hunter can aim with it through a rifle's red dot sight. The yardstick is the AN/PVS-31A, the goggle of US special operations forces: [chapter 10](#c-10) compares the two line by line.
 
 It is Aaron Snyder's own project, for personal use. All of it is designed from scratch: the housing, nine circuit boards, the lens in front of the eye, and the way it goes together.
 
@@ -47,9 +49,10 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - The goggle is a full CAD model with {{ count("part numbers") }} part numbers. Its circuit boards are the real layouts, with every component.
 - All nine boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
 - The eyepiece lens is ray traced in two independent programs.
-- It was tried on a helmet, in 3D: 12 mm of room to the brim, and the mount reaches it.
-- The 25 parts to make have files for a machine shop, the 15 metal ones also drawings.
-- Nothing has been ordered. A bench prototype comes first, before the $5,580 thermal core is bought.
+- It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
+- Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
+- The 27 parts to make have files for a machine shop, the 23 metal ones also drawings.
+- Nothing has been ordered. A bench prototype comes first, with one camera, one screen and a used thermal core. The $5,580 core is bought when that works.
 
 </div>
 <div>
@@ -64,7 +67,3 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 ## Targets and where they stand
 
 {{ page_table("docs/index.md", "Targets and where they stand") }}
-
-## Two stages
-
-{{ page_table("docs/index.md", "Two stages") }}
