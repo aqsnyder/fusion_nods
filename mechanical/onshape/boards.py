@@ -45,13 +45,16 @@ TEXT = {
                "One design for both cameras."]),
     "display-board": dict(
         axes=FRONT + "; origin on the lens axis",
-        top=[["everywhere", 1.7], ["2.8 mm circles at the holes: bosses of the pod cover", 0]],
+        top=[["the outer 1 mm at both sides and at the feet of the legs, under the rim of the pod cover", 1.5], ["4 mm circles at x = +-6.8, y = -18.6: posts of the pod cover", 2.3],
+             ["a lane 2.2 mm wide from the pod cable's connector at x = 11.4, y = -3.2 down and round to the middle between the legs: the pod cable", 1.4],
+             ["3.2 mm circles at the holes: screw heads", 0], ["elsewhere", 3.7]],
         bottom=[["none: the screen's folded tail runs 0.4 mm behind the board, posts of the display carrier press at the holes", 0]],
         notes=["The screen's tail comes over the upper notch and folds down into its connector.",
-               "The pod cable comes in through the pod cover, below the board. It climbs in front of the board on the wearer's left and turns down into its connector, whose mouth points up: one design serves both eyes. The two side notches are free."]),
+               "The pod cable comes in through the pod cover, below the board. It climbs in front of the board on the wearer's left and turns down into its connector, whose mouth points up: one design serves both eyes. It leaves between the two legs."]),
     "battery-board": dict(
         axes=FRONT + " with the pack held the same way; origin at the board's centre",
-        top=[["everywhere, away from the helmet", 5.0]], bottom=[["everywhere", 4.0]],
+        top=[["everywhere, away from the helmet", 5.0]],
+        bottom=[["x = -12.5 to -8.7, y = -0.5 to 3.4: a soft pad on a raised place of the tray, for the charger's heat", 0], ["elsewhere", 3.8]],
         notes=["M2 screws into two posts in the tray."]),
     "ui-board": dict(
         axes="seen from the wearer's left; +x = to the rear, +y = up; origin at the board's centre",

@@ -33,7 +33,7 @@ The high column stacks every worst case, including the industrial grade of the t
 
 ## Can the parts still be bought?
 
-Nothing that its maker has ended goes into the goggle. All 144 part numbers on the boards were looked up on 23 December 2026.
+Nothing that its maker has ended goes into the goggle. All 148 part numbers on the boards were looked up on 23 December 2026.
 
 <div class="split w57">
 <div>
@@ -58,8 +58,8 @@ If one of these ends, the goggle has to change. None has ended, as far as could 
 
 <div class="new"></div>
 
-## Parts that will be swapped
+## Parts that were swapped
 
-The next revision of the boards takes the parts on the right. They fit the same pads. Most of the new capacitors also stand more heat.
+The first look found four discontinued parts, two that were ending and some made only for mild weather. The boards now carry the parts in the third column, and every study was run again. Most of the new capacitors also stand more heat.
 
-{{ page_table("docs/part-forecast.md", "To be swapped", cls="tight") }}
+{{ page_table("docs/part-forecast.md", "Swapped on 2026-12-23", cls="tight") }}

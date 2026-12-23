@@ -44,7 +44,7 @@ hw/
   <board>/                         one KiCad project per board
     <board>.physics.toml           loops, rails, heat, lines and their limits for kicad-physics
     <board>.physics/               its records, made from the committed board
-    <board>.pads.toml              soft pads for padheat.py, where a board has them
+    <board>.pads.toml, .pads/      soft pads for padheat.py, where a board has them, and its record
     <board>.spice.toml, .spice/    circuits and limits for kicad-spice, and its records
     assembly.json, assembly/       notes for kicad-assembly, and its drawings and pick list
     fab-rules.toml                 order settings, consigned parts and remarks for the fab package

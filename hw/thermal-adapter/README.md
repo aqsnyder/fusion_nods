@@ -18,7 +18,7 @@ before a Boson+ is connected (D-5, THM-4).
 | Checks (2026-12-23) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
 | kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). At most 6.2 mV lost in any supply track with the core at 0.7 A. 0.40 W, 79 °C at U1 in air of 30 °C. USB pair 90 Ω |
 | kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
-| kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 33 part numbers |
+| kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 32 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check. One warning stays: the ODB++ file also counts the two mounting slots |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1, J2 and U1 are our own drawings, compared with the makers' drawings and files ([list](../lib/CHECKED.md)) |
 

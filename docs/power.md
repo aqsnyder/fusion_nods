@@ -68,7 +68,7 @@ The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would 
 
 Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
 of 56 x 15 mm. With nothing to touch, the charger would reach the 120 °C at which it slows itself down. So a soft pad under it leads the
-heat into the metal tray: *63 °C* in 35 °C air, simulated (D-72, Q-40). The capacity to set in the gauge is twice one cell's (Q-43).
+heat into the metal tray: *64 °C* in 35 °C air, simulated (D-72, Q-40). The capacity to set in the gauge is twice one cell's (Q-43).
 
 ### The battery cable and its plugs
 

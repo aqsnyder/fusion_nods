@@ -8,34 +8,36 @@ nav_order: 15.5
 Can every part still be bought, and for how long? Nothing that its maker has ended goes into the goggle (D-62). Aaron, 2026-12-23:
 "I would rather not order something that is discontinued. we should be mindful of or component forecasting."
 
-All 144 part numbers on the boards were read in one DigiKey list on 2026-12-23, for the quantities of one goggle and the bench adapter.
-Stock, price, lead time and state of each one are in [`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv).
-Nothing was ordered.
+All 148 part numbers on the boards were read on 2026-12-23, for the quantities of one goggle and the bench adapter: at DigiKey, and most
+capacitors at LCSC. Stock, price, lead time and state of each one are in
+[`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv). Nothing was ordered.
 
 | On that day | Part numbers |
 |---|---|
-| Made, and on DigiKey's shelf | 106 |
-| Made, not on DigiKey's shelf, but there is a way round it | 32 |
-| Ending: the shelf is full, but the maker names an end | 2 |
-| Discontinued | 4 |
+| Made, and on the shelf | 126 |
+| Made, not on the shelf that was read, but there is a way round it | 21 |
+| Called obsolete by one shop, not by its maker: the screen's connector | 1 |
+| Discontinued, or its maker names an end | 0 |
 
-## To be swapped
+## Swapped on 2026-12-23
 
-The next revision of the boards takes the parts on the right. They fit the same pads. Most of the new capacitors also stand 105 or 125 °C
-where the old ones stand 85 °C, which boards A and D need in hot weather.
+The first reading found four discontinued parts, two that were ending and several too weak for the cold or the heat. The boards now carry the
+parts on the right. Except for the battery connector and the shunt they sit on the same pads. Most of the new capacitors also stand 105 or
+125 °C where the old ones stand 85 °C, which boards A and D need in hot weather. Every board went through all its checks again.
 
-| Part now | Why it goes | Its place is taken by | On the shelf (2026-12-23) |
+| Part before | Why it went | On the boards now | On the shelf (2026-12-23) |
 |---|---|---|---|
-| Murata GRM155R61A105KE15D, 1 µF 0402 | **Discontinued** | [GRM155Z71A105KE01D](https://www.lcsc.com/product-detail/C528974.html), X7R | 25,660 at LCSC |
-| Murata GRM188R61A475KE15D, 4.7 µF 0603 | **Discontinued** | [GRM188Z71A475KE15D](https://www.lcsc.com/product-detail/C913474.html), X7R | 41,635 at LCSC |
-| Murata GRM188R71E105KA12D, 1 µF 25 V 0603 | **Discontinued** | [KEMET C0603C105K3RACTU](https://www.oemstrade.com/search/C0603C105K3RACTU), X7R | 674,671 at DigiKey |
-| Murata GRM31CR61E226KE15L, 22 µF 25 V 1206 | **Discontinued** | [GRM31CC81E226KE11L](https://www.lcsc.com/product-detail/C521069.html), X6S, or [Samsung CL31X226KAHN3NE](https://www.lcsc.com/product-detail/C478862.html) | 7,169 and 9,937 at LCSC |
-| ams OSRAM SFH 4715B, order code Q65113A9877 | **Last orders on 15 April 2027** | [The same LED under code Q65115A4813](https://ams-osram.com/products/leds/ir-leds/osram-oslon-black-sfh-4715b), in full production | Not found at a shop yet; 3,438 of the old code |
-| Murata NCP15XH103F03RC, thermistor | Not for new designs | NCU15XH103F60RC, its follow-up | 33,727 at DigiKey |
-| Bourns CSS1206FT3L00, 3 mΩ | None before June 2027 | [Vishay WSLP12063L000FEA](https://www.oemstrade.com/search/WSLP12063L000FEA) | 25,861 at Mouser |
-| Molex 78171-0006 | No shop has it | [78171-5006](https://www.mouser.com/ProductDetail/Molex/78171-5006?qs=rg3U/5nEhHebybovUSxaJg%3D%3D), already on board F | 34,576 at DigiKey |
-| Efinix TI180J484C4, made for 0 °C and up | Too narrow for the cold | [TI180J484I3](https://www.digikey.ca/en/products/detail/efinix-inc/TI180J484I3/21263490), −40 to 100 °C. Its memory runs at 2.5 instead of 3.0 Gbit/s, the picture links stay | 252 at DigiKey |
-| Six Murata capacitors with no stock before 2027 | See `order/parts.csv` | The X6S version of each one | 18,000 to 76,000 at LCSC |
+| Murata GRM155R61A105KE15D, 1 µF 0402 | **Discontinued** | [GRM155Z71A105KE01D](https://www.lcsc.com/product-detail/C528974.html), X7R | 25,580 at LCSC |
+| Murata GRM188R61A475KE15D, 4.7 µF 0603 | **Discontinued** | [GRM188Z71A475KE15D](https://www.lcsc.com/product-detail/C913474.html), X7R | 41,565 at LCSC |
+| Murata GRM188R71E105KA12D, 1 µF 25 V 0603 | **Discontinued** | [KEMET C0603C105K3RACTU](https://www.digikey.com/en/products/detail/kemet/C0603C105K3RACTU/3317410), X7R | 674,543 at DigiKey |
+| Murata GRM31CR61E226KE15L, 22 µF 25 V 1206 | **Discontinued** | [GRM31CC81E226KE11L](https://www.lcsc.com/product-detail/C521069.html), X6S | 7,169 at LCSC |
+| ams OSRAM SFH 4715B, order code Q65113A9877 | **Last orders on 15 April 2027** | [The same light under code Q65115A4813](https://ams-osram.com/products/leds/ir-leds/osram-oslon-black-sfh-4715b), in full production | Not found at a shop yet; 3,438 of the old code |
+| Murata NCP15XH103F03RC, thermistor | Not for new designs | [NCU15XH103F60RC](https://www.digikey.com/en/products/detail/murata-electronics/NCU15XH103F60RC/9686714), its follow-up | 33,727 at DigiKey |
+| Stackpole CSS1206FT3L00, 3 mΩ | None before June 2027 | [Vishay WSLP12063L000FEA](https://www.digikey.com/en/products/detail/vishay-dale/WSLP12063L000FEA/9758363) | 11,985 at DigiKey |
+| Molex 78171-0006 | No shop has it | [78171-5006](https://www.mouser.com/ProductDetail/Molex/78171-5006?qs=rg3U/5nEhHebybovUSxaJg%3D%3D) | 34,576 at DigiKey |
+| JST SM06B-GHS-TB on board E, made for −25 °C and up | Too narrow for the cold | The same 78171-5006, −40 to 105 °C | |
+| Efinix TI180J484C4, made for 0 °C and up | Too narrow for the cold | [TI180J484I3](https://www.digikey.com/en/products/detail/efinix-inc/TI180J484I3/21263490), −40 to 100 °C. Its memory runs at 2.5 instead of 3.0 Gbit/s, the picture links stay | 252 at DigiKey |
+| Six Murata capacitors with no stock before 2027, and others made for 85 °C | See above | The X6S or X7R version of each one | 8,000 to 5,700,000 |
 
 ## What will hold up the boards
 
@@ -60,8 +62,8 @@ If one of these ends, the goggle has to change. None has ended, as far as could 
 | Battery cells, INR21700-P50B | Molicel | Sold by [many shops](https://www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery). Other 21700 cells fit the same case |
 
 {: .guess }
-Stock changes by the day. The swaps fit by size and voltage from the makers' numbers; how much each capacitor keeps at its working voltage is
-checked again when the boards are revised.
+Stock changes by the day. Each new capacitor has the size of the old one and the same or a higher rated voltage, so it should keep about as much
+of its value at its working voltage. The makers' curves were not read one by one.
 
 ## How to read it again
 

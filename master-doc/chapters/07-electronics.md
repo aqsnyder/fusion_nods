@@ -105,7 +105,7 @@ Battery and USB-C can both feed the board; a small switch takes the one that is 
 
 ### Open before it can be ordered
 
-The converters are out of stock until May 2027, and the FPGA is swapped for its grade for the cold ([chapter 14](#c-14)). The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
+The converters are out of stock until spring 2027 ([chapter 14](#c-14)). The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
 
 </div>
 </div>
@@ -171,7 +171,7 @@ Both flexes are made to be bent once. Before they are ordered, paper copies will
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/boards/display-board.png", "Screen board, 33.4 x 27.8 mm. All parts are on the front; the back is bare, so that soft pads can cool it.", 5.6, height=1.5) }}
+{{ fig("docs/assets/img/boards/display-board.png", "Screen board, 33.4 x 34.1 mm. All parts are on the front; the back is bare, so that soft pads can cool it.", 5.6, height=2.3) }}
 {{ results("display-board", ["loops", "rails", "impedance", "returns"]) }}
 
 </div>
@@ -179,11 +179,13 @@ Both flexes are made to be bent once. Before they are ordered, paper copies will
 
 One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9 V and minus 4.5 V.
 
-**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. The simulation covers five cases, from a dark to an all-white picture. **A sixth is open:** pulling the battery's plug while the goggle runs ends the supplies within a millisecond, in the wrong order. A small circuit against it works in a first simulation and goes on this board before one is ordered (Q-75).
+**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does.
 
-The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides. The wires of the ready-made cable are thinner than first planned, so the next revision carries the supply on three of them instead of two (Q-59).
+**A pulled plug doesn't break that order.** Two capacitors, 440 µF together, on the board's two legs keep it alive for a few milliseconds more. In that time two small watch chips take the screen down in the right order, without any firmware. All ten simulated cases pass, among them a pulled battery plug and a pulled screen cable (D-71).
 
-{{ plot("display-board", "Full brightness, all white", "Supplies on and off in their order, all-white picture.", inches=4.0, height=1.2) }}
+The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides. Three of them carry the supply (Q-59).
+
+{{ plot("display-board", "Battery plug pulled, white picture", "The battery plug pulled on an all-white picture: reset and the minus supply at once, then 5.9 V, last 1.8 V.", inches=4.0, height=1.2) }}
 {{ results("display-board", ["thermal", "spice"]) }}
 
 </div>
@@ -202,16 +204,16 @@ The picture comes in through 30 coax wires, each about as thin as a hair, in a c
 </div>
 <div>
 
-It sits under the 21700 cells in the pack and does four jobs. It was drawn for two of them. The pack has four now, so its next revision charges faster and gets a connector for the cold.
+It sits under the four 21700 cells in the pack and does four jobs.
 
 - **Protects** each cell from too much and too little voltage and from a short circuit, with a 5 A fuse behind that.
 - **Balances and measures**, so that the goggle can show the charge left.
-- **Charges** from any 5 V USB-C source. Four cells take about 12 h at today's 1.0 A; a soft pad to the metal case is the way to 1.5 A or more. The goggle can run meanwhile.
+- **Charges** from any 5 V USB-C source at 1.5 A, which takes four cells about 8 h. A soft pad under the charger leads its heat into the metal case. The goggle can run meanwhile.
 - **Limits the cable** to 2.24 A, so a crushed cable on the helmet does no harm.
 
 A new board gives no output until its protection chip has been set up once with the maker's tool.
 
-{{ plot("battery-board", "Charging at 1.0 A from USB, inside of the case at 35 C", "Heat while charging, in the closed case at 35 °C: 91 °C at the charger.", inches=4.0) }}
+{{ plot("battery-board", "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside", "Heat while charging in the closed pack, 35 °C outside: 64 °C beside the charger. Without the pad it would be 126 °C.", inches=4.0) }}
 {{ results("battery-board", ["thermal", "spice"]) }}
 
 </div>

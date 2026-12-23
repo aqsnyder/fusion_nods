@@ -96,15 +96,15 @@ Simulated from the board file with kicad-physics on 2026-12-23. Temperatures are
 | Cell + to cable at 2.24 A, copper only | about 40 mV; the ground return adds 4 mV |
 | R24 current reading | exact: both taps leave from its own pads |
 | Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 122 °C without its own protection. It lowers the current at 120 °C, so charging slows down* |
-| Charging at 1.5 A in the pack, soft pad to the tray | *63 °C at U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
+| Charging at 1.5 A in the pack, soft pad to the tray | *64 °C at the hottest place, between U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
 | Head unit at 8 W from the cells | *49 °C at U3* |
 
 kicad-physics can't describe a soft pad, so [`hw/tools/padheat.py`](../tools/padheat.py) runs its solver with one put in, from
 `battery-board.pads.toml`: a 1 mm sheet squeezed to 0.8 mm, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under
 U1, x −12.6 to −8.6 and y −3.6 to 0.5 from the board's middle, as drawn.
 
-Settings are in `battery-board.physics.toml`, records in `battery-board.physics/`. After a layout change:
-`kicad-physics all battery-board.kicad_pcb`.
+Settings are in `battery-board.physics.toml` and `battery-board.pads.toml`, records in `battery-board.physics/` and `battery-board.pads/`.
+After a layout change: `kicad-physics all battery-board.kicad_pcb`, then `python3 hw/tools/padheat.py hw/battery-board` in the repository's top folder.
 
 ## Circuit simulation
 

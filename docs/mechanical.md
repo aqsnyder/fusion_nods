@@ -222,8 +222,8 @@ Largest effect first.
 | Temperatures | Calculated | A heater and thermocouples in the machined housing |
 | Mass of the boards' small parts | A few percent of the total | A scale |
 
-**To be corrected in the next version of the model.** Turned all the way towards the screen, the field lens would meet the screen's glass *0.2 mm* before the lens cell meets its stop. The pod body's collar
-gets 0.4 mm longer. Within -4 to +2 dioptres nothing touches: at -4 there are *about 0.2 mm* left.
+**The focus.** Turned all the way towards the screen, the lens cell meets its stop while *0.19 mm* of air are left between the field lens and the
+screen's glass. The stop lies 0.07 mm behind the -4 dioptre setting. Up to v0.11 the glass came first, and the pod body's collar has grown by 0.4 mm.
 
 The SiOnyx core does not fit this head unit: the 16 mm f/1.4 lens found for its 1" sensor weighs about 150 g per eye. It
 stays a candidate for the bench comparison (D-21, Q-27).

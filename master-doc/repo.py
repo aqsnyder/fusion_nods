@@ -185,6 +185,10 @@ def studies(folder):
             plots = sorted(p.name for p in rec.parent.glob("returns_*.png"))
             share = 100 * x["off_mm"] / x["track_mm"] if x["track_mm"] else 0
             add("Fast signals over an unbroken plane", f"{x['track_mm'] / 1000:.1f} m of track, {share:.0f} % without a plane, {x['listed']} faults", f"{x['max_listed']} faults" if x.get("max_listed") is not None else "", x["status"] == "ok", plots[0] if plots else None)
+    pads = f"hw/{folder}/{folder}.pads"                      # heat with soft pads, by hw/tools/padheat.py
+    for x in data(f"{pads}/summary.json")["heat"] if (ROOT / pads).is_dir() else []:
+        out.append({"kind": "thermal", "name": x["name"], "result": f"{x['hottest_C']:.0f} °C at {x['hottest']['near']}, {x['heat_W']:.1f} W",
+                    "limit": f"{x['max_C']:g} °C" if x.get("max_C") else "", "passed": x["status"] == "ok", "plot": f"{pads}/{x['plot']}", "record": pads})
     for rec in sorted((ROOT / f"hw/{folder}/{folder}.spice").glob("*/summary.json")):
         d = data(str(rec.relative_to(ROOT)))
         at = str(rec.parent.relative_to(ROOT))

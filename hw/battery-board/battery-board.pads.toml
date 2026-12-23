@@ -3,7 +3,8 @@
 # (estimate: 0.9 W into a case that gives off about 0.15 W/K), and so does the air in the case.
 
 [[case]]
-name = "Charging at 1.5 A in the pack, 35 °C outside, with the pad"
+name = "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside"
+max_C = 85                             # what U1 and the capacitors beside it are made for
 watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
 ambient_C = 41
 wall_C = 41
@@ -11,7 +12,7 @@ h_W_m2K = 9
 pads = [{ side = "bottom", box = [-12.6, -3.6, -8.6, 0.5], mm = 0.8, W_mK = 6.2 }]
 
 [[case]]
-name = "The same without the pad"
+name = "The same without a pad"
 watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
 ambient_C = 41
 h_W_m2K = 9

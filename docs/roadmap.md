@@ -33,12 +33,12 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Cameras moved from the brow to eye height, so that a red dot on a rifle works through the goggle, 2026-12-23 (D-59, [Aiming with a gun](aiming.md)).
 - [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold and knocks at the mount, calculated part by part, with a list of what still falls short, 2026-12-23 ([Toughness](toughness.md)).
 - [x] Battery pack for four cells in a metal case, and its cable under the helmet mount, 2026-12-23 (D-60, D-65, D-67).
-- [x] Stock, price and state of all 144 board parts read, 2026-12-23 ([Part forecast](part-forecast.md)).
-- [ ] Boards A, B, D, E and F: the parts of the forecast swapped, the connector for the cold on board E, its charging current for four cells, the third supply contact to the screens (Q-40, Q-59). **Done when** every KiCad tool has been run again and the boards are back in the model.
-- [ ] Pod body: the lens cell stops before a lens can touch the screen ([Mechanical](mechanical.md#what-is-still-a-guess)). Goes into the model with the changed boards.
+- [x] Stock, price and state of every board part read, and the discontinued and ending ones swapped, 2026-12-23 ([Part forecast](part-forecast.md)).
+- [x] An FPGA for the cold on board A, a connector for the cold and 1.5 A of charging current for four cells on board E, a third supply contact to each screen, 2026-12-23 (Q-40, Q-59, D-72). Every KiCad tool has been run again and the boards are back in the model.
+- [x] Pod body: the lens cell stops before a lens can touch the screen, 2026-12-23 ([Mechanical](mechanical.md#what-is-still-a-guess)).
 - [ ] Mount shoe measured (Q-32). **Done when** its holes and height in the model are real dimensions.
 - [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57) and in the model, 2026-12-22, under the mount since 2026-12-23 (D-65). Left before an order: the maker's drawings and a quote (Q-72, Q-73).
-- [ ] Board D: a circuit that takes the screen's supplies down in the right order when the power is cut (Q-75). **Done when** the simulation of a pulled plug is in the board's records, and before any screen board is ordered.
+- [x] Board D: a circuit that takes the screen's supplies down in the right order when the battery plug or the screen's own cable is pulled, simulated in ten circuits, 2026-12-23 (Q-75, D-71). Left before an order: a measurement on the first board.
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22. ERC and DRC are clean, every KiCad tool has been run on each, and each board's README says what is open before an order.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
