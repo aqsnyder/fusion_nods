@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T14:27:16Z",
+ "generated": "2026-12-23T09:09:50Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd",
+  "sha256": "4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "display-board.physics.toml",
-  "sha256": "2f13b40ddc82df7366bce341be337ced554ab81de009881588418f08f8147f22"
+  "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics all display-board.kicad_pcb",
+ "command": "kicad-physics all hw/display-board/display-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -30,11 +30,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 64832,
-   "heat_W": 0.50754,
-   "parts_W": 0.5,
-   "hottest_C": 93.12,
-   "rise_K": 53.12,
+   "nodes": 80763,
+   "heat_W": 0.53892,
+   "parts_W": 0.53,
+   "hottest_C": 86.27,
+   "rise_K": 46.27,
    "hottest": {
     "layer": "F.Cu",
     "x": 154.5,
@@ -42,37 +42,49 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.25463,
-   "out_bottom_W": 0.25291,
-   "copper_W": 0.00755,
+   "out_top_W": 0.27037,
+   "out_bottom_W": 0.26854,
+   "copper_W": 0.00891,
    "rails": [
     {
-     "name": "+5V: J1 to the three converters",
-     "W": 0.001,
+     "name": "+5V_IN: J1's three contacts to U10",
+     "W": 0.00071,
+     "current_A": 0.56,
+     "copper_at_C": 25.0
+    },
+    {
+     "name": "+5V: U10 to the three converters",
+     "W": 0.00045,
+     "current_A": 0.56,
+     "copper_at_C": 25.0
+    },
+    {
+     "name": "+5V: the store to the three converters, after a plug is pulled",
+     "W": 0.00037,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
     {
      "name": "VPOS: U3 to the 5.9 V regulator",
-     "W": 0.00211,
+     "W": 0.00217,
      "current_A": 0.18,
      "copper_at_C": 25.0
     },
     {
      "name": "AVDD: U4 to the screen connector",
-     "W": 0.00178,
+     "W": 0.00192,
      "current_A": 0.18,
      "copper_at_C": 25.0
     },
     {
      "name": "AVEE: U7 to the screen connector",
-     "W": 0.00065,
+     "W": 0.00063,
      "current_A": 0.18,
      "copper_at_C": 25.0
     },
     {
      "name": "+1V8: L1 to the screen connector",
-     "W": 0.00201,
+     "W": 0.00266,
      "current_A": 0.2,
      "copper_at_C": 25.0
     }
@@ -82,94 +94,101 @@
      "name": "U3",
      "W": 0.16,
      "pads": 6,
-     "C": 89.54,
-     "hottest_C": 93.12
+     "C": 82.84,
+     "hottest_C": 86.27
     },
     {
      "name": "L2",
      "W": 0.03,
      "pads": 2,
-     "C": 86.09,
-     "hottest_C": 87.52
+     "C": 79.48,
+     "hottest_C": 81.01
     },
     {
      "name": "U4",
      "W": 0.13,
      "pads": 7,
-     "C": 85.81,
-     "hottest_C": 87.4
+     "C": 78.64,
+     "hottest_C": 79.95
     },
     {
      "name": "U7",
      "W": 0.13,
      "pads": 9,
-     "C": 86.69,
-     "hottest_C": 89.09
+     "C": 81.08,
+     "hottest_C": 83.45
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 86.28,
-     "hottest_C": 92.25
+     "C": 79.79,
+     "hottest_C": 85.78
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 85.11,
-     "hottest_C": 85.71
+     "C": 78.07,
+     "hottest_C": 78.71
+    },
+    {
+     "name": "U10",
+     "W": 0.03,
+     "pads": 6,
+     "C": 77.22,
+     "hottest_C": 80.25
     }
    ],
    "parts": [
     {
      "ref": "U3",
-     "C": 92.89
+     "C": 86.05
     },
     {
      "ref": "U2",
-     "C": 92.24
+     "C": 85.77
     },
     {
      "ref": "U7",
-     "C": 89.01
-    },
-    {
-     "ref": "R23",
-     "C": 88.17
+     "C": 83.37
     },
     {
      "ref": "C23",
-     "C": 88.07
+     "C": 82.43
+    },
+    {
+     "ref": "R23",
+     "C": 81.64
     },
     {
      "ref": "C21",
-     "C": 87.77
-    },
-    {
-     "ref": "U4",
-     "C": 87.24
-    },
-    {
-     "ref": "L2",
-     "C": 86.94
-    },
-    {
-     "ref": "R22",
-     "C": 86.86
+     "C": 80.94
     },
     {
      "ref": "R24",
-     "C": 86.3
+     "C": 80.54
+    },
+    {
+     "ref": "L2",
+     "C": 80.45
+    },
+    {
+     "ref": "R22",
+     "C": 80.38
+    },
+    {
+     "ref": "U10",
+     "C": 80.25
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 92.65,
+    "hottest_C": 85.84,
     "moved_pct": -0.9
    },
    "notes": [
-    "the rails were solved with their copper at 25 °C; where it is at the 93 °C found here, copper has 26 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the rails were solved with their copper at 25 °C; where it is at the 86 °C found here, copper has 24 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat1_All_white_picture_at_full_brightness_without_end.png"
   },
@@ -181,11 +200,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 64832,
-   "heat_W": 0.24,
-   "parts_W": 0.24,
-   "hottest_C": 70.56,
-   "rise_K": 30.56,
+   "nodes": 80763,
+   "heat_W": 0.27,
+   "parts_W": 0.27,
+   "hottest_C": 68.61,
+   "rise_K": 28.61,
    "hottest": {
     "layer": "F.Cu",
     "x": 147.0,
@@ -193,98 +212,105 @@
     "near": "U2",
     "pad": "U2:6"
    },
-   "out_top_W": 0.1204,
-   "out_bottom_W": 0.1196,
+   "out_top_W": 0.13546,
+   "out_bottom_W": 0.13454,
    "sources": [
     {
      "name": "U3",
      "W": 0.07,
      "pads": 6,
-     "C": 63.53,
-     "hottest_C": 65.2
+     "C": 61.32,
+     "hottest_C": 62.94
     },
     {
      "name": "L2",
      "W": 0.01,
      "pads": 2,
-     "C": 61.84,
-     "hottest_C": 62.43
+     "C": 59.63,
+     "hottest_C": 60.28
     },
     {
      "name": "U4",
      "W": 0.055,
      "pads": 7,
-     "C": 61.06,
-     "hottest_C": 61.73
+     "C": 58.58,
+     "hottest_C": 59.14
     },
     {
      "name": "U7",
      "W": 0.055,
      "pads": 9,
-     "C": 61.62,
-     "hottest_C": 62.62
+     "C": 59.89,
+     "hottest_C": 60.88
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 64.48,
-     "hottest_C": 70.56
+     "C": 62.47,
+     "hottest_C": 68.61
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 62.65,
-     "hottest_C": 63.42
+     "C": 60.3,
+     "hottest_C": 61.06
+    },
+    {
+     "name": "U10",
+     "W": 0.03,
+     "pads": 6,
+     "C": 60.31,
+     "hottest_C": 63.33
     }
    ],
    "parts": [
     {
      "ref": "U2",
-     "C": 70.56
+     "C": 68.61
+    },
+    {
+     "ref": "U10",
+     "C": 63.33
     },
     {
      "ref": "U3",
-     "C": 65.1
+     "C": 62.84
     },
     {
      "ref": "L1",
-     "C": 63.41
+     "C": 61.06
     },
     {
      "ref": "R23",
-     "C": 63.01
-    },
-    {
-     "ref": "C21",
-     "C": 62.79
+     "C": 60.89
     },
     {
      "ref": "U7",
-     "C": 62.59
+     "C": 60.85
     },
     {
-     "ref": "R22",
-     "C": 62.42
-    },
-    {
-     "ref": "R11",
-     "C": 62.31
+     "ref": "C21",
+     "C": 60.53
     },
     {
      "ref": "C23",
-     "C": 62.19
+     "C": 60.45
     },
     {
-     "ref": "L2",
-     "C": 62.14
+     "ref": "R22",
+     "C": 60.33
+    },
+    {
+     "ref": "R11",
+     "C": 60.25
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 68.66,
-    "moved_pct": -6.2
+    "hottest_C": 66.76,
+    "moved_pct": -6.5
    },
    "notes": [
     "the hottest point's rise moves 6 % between a 0.6 mm and a 0.3 mm grid, so this grid has not settled it. Set mesh = 0.15"
@@ -299,11 +325,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 100.0,
    "mesh_mm": 0.3,
-   "nodes": 64832,
-   "heat_W": 0.50754,
-   "parts_W": 0.5,
-   "hottest_C": 82.7,
-   "rise_K": 18.7,
+   "nodes": 80763,
+   "heat_W": 0.53892,
+   "parts_W": 0.53,
+   "hottest_C": 80.87,
+   "rise_K": 16.87,
    "hottest": {
     "layer": "F.Cu",
     "x": 154.5,
@@ -311,37 +337,49 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.04073,
-   "out_bottom_W": 0.46681,
-   "copper_W": 0.00755,
+   "out_top_W": 0.04329,
+   "out_bottom_W": 0.49562,
+   "copper_W": 0.00891,
    "rails": [
     {
-     "name": "+5V: J1 to the three converters",
-     "W": 0.001,
+     "name": "+5V_IN: J1's three contacts to U10",
+     "W": 0.00071,
+     "current_A": 0.56,
+     "copper_at_C": 25.0
+    },
+    {
+     "name": "+5V: U10 to the three converters",
+     "W": 0.00045,
+     "current_A": 0.56,
+     "copper_at_C": 25.0
+    },
+    {
+     "name": "+5V: the store to the three converters, after a plug is pulled",
+     "W": 0.00037,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
     {
      "name": "VPOS: U3 to the 5.9 V regulator",
-     "W": 0.00211,
+     "W": 0.00217,
      "current_A": 0.18,
      "copper_at_C": 25.0
     },
     {
      "name": "AVDD: U4 to the screen connector",
-     "W": 0.00178,
+     "W": 0.00192,
      "current_A": 0.18,
      "copper_at_C": 25.0
     },
     {
      "name": "AVEE: U7 to the screen connector",
-     "W": 0.00065,
+     "W": 0.00063,
      "current_A": 0.18,
      "copper_at_C": 25.0
     },
     {
      "name": "+1V8: L1 to the screen connector",
-     "W": 0.00201,
+     "W": 0.00266,
      "current_A": 0.2,
      "copper_at_C": 25.0
     }
@@ -351,119 +389,126 @@
      "name": "U3",
      "W": 0.16,
      "pads": 6,
-     "C": 79.11,
-     "hottest_C": 82.7
+     "C": 77.42,
+     "hottest_C": 80.87
     },
     {
      "name": "L2",
      "W": 0.03,
      "pads": 2,
-     "C": 75.66,
-     "hottest_C": 77.22
+     "C": 74.04,
+     "hottest_C": 75.69
     },
     {
      "name": "U4",
      "W": 0.13,
      "pads": 7,
-     "C": 76.67,
-     "hottest_C": 78.27
+     "C": 74.65,
+     "hottest_C": 75.97
     },
     {
      "name": "U7",
      "W": 0.13,
      "pads": 9,
-     "C": 75.94,
-     "hottest_C": 78.37
+     "C": 75.21,
+     "hottest_C": 77.61
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 76.02,
-     "hottest_C": 82.12
+     "C": 74.5,
+     "hottest_C": 80.61
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 74.69,
-     "hottest_C": 75.39
+     "C": 72.67,
+     "hottest_C": 73.37
+    },
+    {
+     "name": "U10",
+     "W": 0.03,
+     "pads": 6,
+     "C": 72.23,
+     "hottest_C": 75.27
     }
    ],
    "parts": [
     {
      "ref": "U3",
-     "C": 82.48
+     "C": 80.65
     },
     {
      "ref": "U2",
-     "C": 82.11
+     "C": 80.6
     },
     {
      "ref": "U7",
-     "C": 78.29
-    },
-    {
-     "ref": "U4",
-     "C": 78.11
-    },
-    {
-     "ref": "R23",
-     "C": 77.87
+     "C": 77.53
     },
     {
      "ref": "C23",
-     "C": 77.35
+     "C": 76.59
+    },
+    {
+     "ref": "R23",
+     "C": 76.34
+    },
+    {
+     "ref": "U4",
+     "C": 75.87
     },
     {
      "ref": "C21",
-     "C": 77.28
+     "C": 75.47
+    },
+    {
+     "ref": "U10",
+     "C": 75.26
     },
     {
      "ref": "L2",
-     "C": 76.65
+     "C": 75.14
     },
     {
      "ref": "R22",
-     "C": 76.58
-    },
-    {
-     "ref": "R24",
-     "C": 75.65
+     "C": 75.09
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 82.28,
+    "hottest_C": 80.48,
     "moved_pct": -2.3
    },
    "notes": [
-    "the rails were solved with their copper at 25 °C; where it is at the 83 °C found here, copper has 22 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the rails were solved with their copper at 25 °C; where it is at the 81 °C found here, copper has 22 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat3_All_white_picture_without_end__soft_pads_on_the_.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-22T14:24:41Z",
+  "record": "2026-12-22T14:27:16Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All-white picture at full brightness without end, still air at 40 C, no pad",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 93.12,
     "was_rise_K": 53.12,
     "was_status": "ok"
    },
    {
     "name": "Picture at 40 % average, full brightness, still air at 40 C, no pad",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 70.56,
     "was_rise_K": 30.56,
     "was_status": "ok"
    },
    {
     "name": "All-white picture without end, soft pads on the back to a pod at 64 C",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 82.7,
     "was_rise_K": 18.7,
     "was_status": "ok"

@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-23T08:27:00Z",
+ "generated": "2026-12-23T09:33:58Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "3689f911ad1261ed54a87a04c41c74fde974c31a783cc108b9e0b6ebb767f6c4",
+  "sha256": "92ae393f593493fc38dbba1a31df0926c78afb5d998c3bcd163d611291d50b89",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,7 +20,7 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "04a585cca2c647cc235231a4c54b700aaf691bcf",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
@@ -225,7 +225,7 @@
      "value": 1.78373678,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -235,7 +235,7 @@
      "value": 0.000276033377,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -246,7 +246,7 @@
      "value": -4.47014971,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -256,7 +256,7 @@
      "value": -0.00207693413,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -267,7 +267,7 @@
      "value": 5.8588872,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -277,7 +277,7 @@
      "value": 0.0117661848,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -288,7 +288,7 @@
      "value": 1.78512364,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "+5V",
@@ -299,7 +299,7 @@
      "value": 3.77261026,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -308,7 +308,7 @@
      "value": 5.88657654,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -317,10 +317,16 @@
      "value": -4.47096616,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ]
   }
  ],
- "since": null
+ "since": {
+  "record": "2026-12-23T08:27:00Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
 }

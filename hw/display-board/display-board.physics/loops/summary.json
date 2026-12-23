@@ -4,23 +4,23 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T14:27:16Z",
+ "generated": "2026-12-23T09:09:50Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd",
+  "sha256": "4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "display-board.physics.toml",
-  "sha256": "2f13b40ddc82df7366bce341be337ced554ab81de009881588418f08f8147f22"
+  "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics all display-board.kicad_pcb",
+ "command": "kicad-physics all hw/display-board/display-board.kicad_pcb",
  "check": "loops",
- "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "solver": "FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
  "status": "ok",
  "loops": [
   {
@@ -31,30 +31,30 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 5,
-   "filaments": 1418,
+   "filaments": 2898,
    "nets": [
     "GND",
     "VPOS"
    ],
-   "margin_mm": 4.5,
+   "margin_mm": 7.5,
    "mesh_mm": 0.5,
    "notes": [
-    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
-    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
-    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
+    "9 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "17 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 7.5 mm round the loop's pads: set margin = 7.5 on this loop to start there"
    ],
    "margin_check": {
-    "margin_mm": 7.5,
-    "L_nH": 1.08,
-    "moved_pct": -0.3,
-    "area_mm2": 2.46,
-    "area_moved_pct": -9.4
+    "margin_mm": 11.25,
+    "L_nH": 1.07,
+    "moved_pct": -0.5,
+    "area_mm2": 4.96,
+    "area_moved_pct": 24.2
    },
-   "L_nH": 1.08,
+   "L_nH": 1.07,
    "R_mOhm": 6.6,
-   "area_mm2": 2.72,
-   "area_flat_mm2": 2.58,
-   "area_standing_mm2": 0.85,
+   "area_mm2": 3.99,
+   "area_flat_mm2": 3.92,
+   "area_standing_mm2": 0.76,
    "over": [],
    "status": "ok",
    "plot": "loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.png",
@@ -68,7 +68,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 270,
+   "filaments": 319,
    "nets": [
     "+5V",
     "GND"
@@ -76,21 +76,21 @@
    "margin_mm": 1.5,
    "mesh_mm": 0.5,
    "notes": [
-    "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
-    "8 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+    "4 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
    "margin_check": {
     "margin_mm": 4.5,
-    "L_nH": 0.47,
-    "moved_pct": -1.2,
-    "area_mm2": 0.78,
-    "area_moved_pct": -11.1
+    "L_nH": 0.42,
+    "moved_pct": -1.4,
+    "area_mm2": 1.04,
+    "area_moved_pct": 8.6
    },
-   "L_nH": 0.48,
-   "R_mOhm": 3.3,
-   "area_mm2": 0.88,
-   "area_flat_mm2": 0.88,
-   "area_standing_mm2": 0.05,
+   "L_nH": 0.43,
+   "R_mOhm": 2.7,
+   "area_mm2": 0.95,
+   "area_flat_mm2": 0.95,
+   "area_standing_mm2": 0.04,
    "over": [],
    "status": "ok",
    "plot": "loop2_Buck__U2_VIN_GND__input_cap_C10__10u_0603.png",
@@ -104,7 +104,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 1430,
+   "filaments": 1319,
    "nets": [
     "+5V",
     "GND"
@@ -112,20 +112,21 @@
    "margin_mm": 4.5,
    "mesh_mm": 0.5,
    "notes": [
-    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "4 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
     "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
    ],
    "margin_check": {
     "margin_mm": 7.5,
-    "L_nH": 0.98,
-    "moved_pct": -0.3,
-    "area_mm2": 0.94,
-    "area_moved_pct": -30.5
+    "L_nH": 0.99,
+    "moved_pct": -0.4,
+    "area_mm2": 0.96,
+    "area_moved_pct": -38.7
    },
    "L_nH": 0.99,
    "R_mOhm": 5.2,
-   "area_mm2": 1.36,
-   "area_flat_mm2": 1.07,
+   "area_mm2": 1.57,
+   "area_flat_mm2": 1.33,
    "area_standing_mm2": 0.84,
    "over": [],
    "status": "ok",
@@ -140,7 +141,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 220,
+   "filaments": 207,
    "nets": [
     "/Supplies/CPOUT",
     "GND"
@@ -155,8 +156,8 @@
     "margin_mm": 4.5,
     "L_nH": 0.74,
     "moved_pct": -0.2,
-    "area_mm2": 0.37,
-    "area_moved_pct": -26.8
+    "area_mm2": 0.36,
+    "area_moved_pct": -29.2
    },
    "L_nH": 0.74,
    "R_mOhm": 7.8,
@@ -170,7 +171,7 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-22T14:24:41Z",
+  "record": "2026-12-22T14:27:16Z",
   "board_changed": true,
   "loops": [
    {

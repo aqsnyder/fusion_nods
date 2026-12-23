@@ -11,12 +11,15 @@ silkscreen = "White"
 min_hole = "0.2 mm finished"
 
 [bom]
-no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01ADRLR", "TLV61046ADBVR", "TLV76701DRVR", "LM27761DSGR", "ERA-2AEB6812X", "ERA-2AEB1072X"]
+no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01ADRLR", "TLV61046ADBVR", "TLV76701DRVR", "LM27761DSGR", "ERA-2AEB6812X", "ERA-2AEB1072X", "NID5100GWH", "TPS3808EG01DBVR", "SSM6L36FE,LM", "T520B227M006ATE045", "GRM1555C1E103JE01D"]
 
 [bom.notes]
 "ERA-2AEB6812X" = "0.1 %. Sets +5.9 V, which has 0.1 V of room either way."
 "ERA-2AEB1072X" = "0.1 %. Sets +5.9 V, which has 0.1 V of room either way."
 "LM3880MF-1AB/NOPB" = "The -1AB version sets the order and the 30 ms steps."
+"NID5100GWH" = "Lets go by itself when the 5 V cable is pulled. A load switch such as LM66100 lets go too late and is no substitute."
+"T520B227M006ATE045" = "Two of them feed the board while it switches the screen off after a pulled cable. 220 uF and 45 mOhm at -40 C too: no ceramic instead."
+"GRM1555C1E103JE01D" = "C0G. It sets the time between two of the screen's supplies."
 
 [bom.dnp_why]
 TP = "Test point: bare pad"

@@ -15,11 +15,13 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | DSI port 2, D0 (pair) | 100 | 98.3 | -1.7 | 14.4 | 4.7 | 8.0 | ok |
 | DSI port 2, CLK (pair) | 100 | 110.9 | +10.9 | 14.7 | 5.7 | 8.0 | ok |
 | DSI port 2, D1 (pair) | 100 | 98.3 | -1.7 | 14.9 | 4.9 | 8.0 | ok |
-| DSI port 2, D2 (pair) | 100 | 98.3 | -1.7 | 14.9 | 4.9 | 8.0 | ok |
+| DSI port 2, D2 (pair) | 100 | 110.9 | +10.9 | 14.9 | 5.8 | 8.0 | ok |
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
-No line has moved since the record of 2026-12-22 14:24 UTC (the board file has changed since).
+Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
+
+- DSI port 2, D2: 110.9 Ω, was 98.3
 
 ## DSI port 1, D3
 
@@ -251,31 +253,30 @@ No line has moved since the record of 2026-12-22 14:24 UTC (the board file has c
 |---|---|
 | Nets | `DSI_B_D2_P`, `DSI_B_D2_N` |
 | Target | 100 Ω differential, within 10 % |
-| Off target | 4.9 mm of 14.9 mm; 8.0 mm are allowed |
+| Off target | 5.8 mm of 14.9 mm; 8.0 mm are allowed |
 | Delay | 83 ps along the tracks |
-| Length of each track | `DSI_B_D2_P` 12.00 mm, `DSI_B_D2_N` 17.90 mm: 5.90 mm apart, 34.1 ps |
+| Length of each track | `DSI_B_D2_P` 12.00 mm, `DSI_B_D2_N` 17.90 mm: 5.90 mm apart, 35.8 ps |
 | Vias | 4, not in the numbers; nor are 1.0 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | 0.2 | – | 2.9 | 98.3 | -1.7 |
-| 2 | F.Cu | In1.Cu (`GND`) 0.12 mm below | 0.15 | apart | – | 2.5 | 110.9 | +10.9 ✗ |
-| 3 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | apart | – | 2.4 | 110.9 | +10.9 ✗ |
-| 4 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | 0.33 | – | 1.2 | 104.6 | +4.6 |
+| 1 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | apart | – | 3.3 | 110.9 | +10.9 ✗ |
+| 2 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | 0.2 | – | 2.9 | 98.3 | -1.7 |
+| 3 | F.Cu | In1.Cu (`GND`) 0.12 mm below | 0.15 | apart | – | 2.5 | 110.9 | +10.9 ✗ |
+| 4 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | 0.33 | – | 1.4 | 104.6 | +4.6 |
 | 5 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | 0.17 | – | 1.0 | 95.7 | -4.3 |
-| 6 | B.Cu | In2.Cu (`GND`) 0.12 mm above | 0.15 | apart | 0.2 on one side | 0.8 | 109.0 | +9.0 |
-|  | 21 shorter |  |  |  |  | 3.2 | 100 to 110 |  |
+|  | 18 shorter |  |  |  |  | 3.0 | 100 to 110 |  |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `641f6fca05d63c324f1f53fe3868229cb448124f3095f9c820adc72b8ce49ecd` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `display-board.physics.toml` (SHA-256 `2f13b40ddc82df73…`) |
+| Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-22 14:27:16 UTC |
+| Command | `kicad-physics all hw/display-board/display-board.kicad_pcb` |
+| Run at | 2026-12-23 09:09:50 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

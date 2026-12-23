@@ -14,20 +14,20 @@ Placeholder models: C60 (T520B227M006ATE045): capacitor cstore with 45 mohm; C61
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Order | highest at `+1V8` from start s to 0.0435 s | 1.86e-27 V | at most 0.1 | changed | ✓ |
+| Order | highest at `+1V8` from start s to 0.0435 s | 1.86e-27 V | at most 0.1 | same | ✓ |
 | Order | lowest at `+1V8` from 0.077 s to 0.3525 s | 1.79 V | at least 1.74 | same | ✓ |
-| Order | highest at `AVDD` from start s to 0.078 s | 194 fV | at most 0.1 | changed | ✓ |
+| Order | highest at `AVDD` from start s to 0.078 s | 194 fV | at most 0.1 | same | ✓ |
 | Order | lowest at `AVDD` from 0.1115 s to 0.318 s | 5.86 V | at least 5.8 | same | ✓ |
 | Order | highest at `AVDD` | 5.86 V | at most 6.0 | same | ✓ |
-| Order | lowest at `AVEE` from start s to 0.1125 s | 216 nV | at least -0.1 | changed | ✓ |
+| Order | lowest at `AVEE` from start s to 0.1125 s | 216 nV | at least -0.1 | same | ✓ |
 | Order | highest at `AVEE` from 0.1235 s to 0.2835 s | -4.47 V | at most -4.0 | same | ✓ |
 | Order | lowest at `AVEE` | -4.47 V | at least -5.5 | same | ✓ |
-| Order | lowest at `AVEE` from 0.318 s | 215 nV | at least -0.5 | +169409331991983832603362117962910543873310720.0 % | ✓ |
-| Order | highest at `SCR_RESET` from start s to 0.1185 s | 2.47e-16 V | at most 0.2 | changed | ✓ |
+| Order | lowest at `AVEE` from 0.318 s | 215 nV | at least -0.5 | same | ✓ |
+| Order | highest at `SCR_RESET` from start s to 0.1185 s | 2.47e-16 V | at most 0.2 | same | ✓ |
 | Order | lowest at `SCR_RESET` from 0.2035 s to 0.2499 s | 1.78 V | at least 1.6 | same | ✓ |
-| Order | highest at `SCR_RESET` from 0.251 s | 1.44 µV | at most 0.2 | -78.7 % | ✓ |
+| Order | highest at `SCR_RESET` from 0.251 s | 1.44 µV | at most 0.2 | same | ✓ |
 
-6 results moved since the record of 2026-12-22 14:27 UTC (the schematic and the sidecar and the models changed since).
+Nothing has moved since the record of 2026-12-23 08:26 UTC (the schematic changed since).
 
 ## Order
 
@@ -145,14 +145,14 @@ A transient run from 0 to 450 ms.
 |  |  |
 |---|---|
 | Schematic | `display-board.kicad_sch` and 7 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `3689f911ad1261ed…` |
-| Schematic commit | `04a585cca2c6`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `92ae393f593493fc…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `display-board.spice.toml` |
 | Models checksum | `6bc38c3521352912…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-23 08:26 UTC |
+| Run at | 2026-12-23 09:33 UTC |
 | Command | `kicad-spice run display-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

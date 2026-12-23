@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-23T08:26:31Z",
+ "generated": "2026-12-23T09:33:11Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "3689f911ad1261ed54a87a04c41c74fde974c31a783cc108b9e0b6ebb767f6c4",
+  "sha256": "92ae393f593493fc38dbba1a31df0926c78afb5d998c3bcd163d611291d50b89",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,7 +20,7 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "04a585cca2c647cc235231a4c54b700aaf691bcf",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
@@ -239,7 +239,7 @@
      "value": 3.71707467e-26,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -260,7 +260,7 @@
      "value": 8.22942293e-12,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -280,7 +280,7 @@
      "value": 5.93105754,
      "unit": "V",
      "passed": true,
-     "since": "+0.7 %"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -290,7 +290,7 @@
      "value": 5.49774415e-06,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -310,7 +310,7 @@
      "value": -4.49204604,
      "unit": "V",
      "passed": true,
-     "since": "-0.1 %"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -330,7 +330,7 @@
      "value": 2.43631588e-16,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -351,18 +351,16 @@
      "value": 1.46127241e-06,
      "unit": "V",
      "passed": true,
-     "since": "-78.3 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-22T14:27:19Z",
+  "record": "2026-12-23T08:26:31Z",
   "changed": [
-   "the schematic",
-   "the sidecar",
-   "the models"
+   "the schematic"
   ],
-  "moved": 7
+  "moved": 0
  }
 }
