@@ -1,7 +1,7 @@
 +++
 title = "The project at a glance"
 lead = "A helmet-worn goggle that shows heat and starlight in one picture, designed so that one person can build it at home from parts a private buyer in the US can get."
-reads = ["docs/index.md", "docs/processing.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
+reads = ["docs/index.md", "docs/processing.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/part-forecast.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
 own_numbers = ["100 %"]
 +++
 <div class="tiles">
@@ -52,6 +52,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
 - The 27 parts to make have files for a machine shop, the 23 metal ones also drawings.
+- None of the 148 different parts on the boards is discontinued. The few that are out of stock have a way round.
 - Nothing has been ordered. A bench prototype comes first, with one camera, one screen and a used thermal core. The $5,580 core is bought when that works.
 
 </div>

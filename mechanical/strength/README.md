@@ -21,7 +21,7 @@ It works on two parts at a time; four need more than 16 GB of memory.
 | 20 m of water | 0.2 MPa from outside on everything it reaches | ENV-2 |
 | Aircraft's hold | 0.0825 MPa from inside: 18.8 kPa outside at 12,192 m, and the 101.3 kPa the goggle was closed with inside | ENV-4 |
 | A fall | 500 g on the mass of both pods, 116 g, with the pod carrier's screws held | *Estimate* for a stop within a millimetre or two |
-| Mount stopped dead | 75 g on the whole goggle, 443 g, with the mount shoe held | ENV-8 |
+| Mount stopped dead | 75 g on the whole goggle, 444 g, with the mount shoe held | ENV-8 |
 
 ## How it works
 
@@ -34,10 +34,10 @@ It works on two parts at a time; four need more than 16 GB of memory.
 - **"Times"** is the yield stress divided by that stress: 276 MPa for 6061-T6, 503 MPa for 7075-T6. For the windows it is the stress glass may carry for good: 25 MPa for germanium, 100 MPa for sapphire, *a third to
   a fifth* of what breaks it.
 
-## Results, model v0.11
+## Results, model v0.13
 
 `results.json` holds all of them, with the place of the highest stress printed on the way. The weakest is the battery tray, 2.4 times, calculated without the help of its lid. Next are the bottom cover in an
-aircraft's hold, 3.2 times, and the battery lid under water, 4.3 times. The mount bridge starts to bend at 352 g downwards.
+aircraft's hold, 3.2 times, and the battery lid under water, 4.3 times. The mount bridge starts to bend at 350 g downwards.
 
 ## What it leaves out
 

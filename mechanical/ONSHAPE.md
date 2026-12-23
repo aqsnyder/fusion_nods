@@ -52,8 +52,8 @@ python3 ../aiming/aim.py --check               # a rifle with a red dot in front
 python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
 python3 ../strength/strength.py                # does it hold? strength/README.md, seven minutes
 python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour
-python3 layout.py version "v0.11" "what changed"
-python3 boards.py v0.11                        # outlines and part positions for KiCad, in mechanical/ecad/
+python3 layout.py version "v0.13" "what changed"
+python3 boards.py v0.13                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
@@ -113,3 +113,5 @@ the change can be seen in them.
 | v0.9 | `a10f52646f532205ecab137c` | 2026-12-22 | It fits on a helmet now (D-56). The housing begins 60 mm ahead of the eyes, clear of the brim. The pods hang on their own carrier, FN-125, the shoe on a bridge, FN-126, where a Wilcox G24 reaches it. Shoe drawn from photographs of the real one, tapered eyecups that clear the nose, longer pod cables. New assembly *Goggle on the helmet*. No board changed. 400 g |
 | v0.10 | `81b53e281d693b667c54ff75` | 2026-12-22 | The battery cable unplugs at the goggle, on the wearer's right, as on an AN/PVS-31A (D-57). The housing's rear right corner ends in a short tube, closed by the socket's end plate, FN-127, with four M1.6 screws; the strain relief FN-117 is gone. Socket, its six wires to board A, and the plug with its elbow and the first part of the cable are parts of their own. Board A again, with three parts that guard the battery's data lines. Housing changed, no other part. 414 g with the plug, 408 g without |
 | v0.11 | `611d80b024c41e5bf05e5c2b` | 2026-12-23 | The cameras stand level with the eyes, in front of the screens (D-59). Everything is sealed for 20 m of water: O-rings in place of liquid gasket, windows before all cameras, silicone boots on the pod cables, a port for the leak test (D-66). The battery pack holds four cells in a metal case that follows the helmet (D-60, D-67). The battery cable plugs in under the mount's arm, in the hollow bridge (D-65), and the goggle's outer edges are rounded where that helps (D-63). Pod carrier and bridge in 7075, hardened pins (D-68), lens flaps (D-69). Every made part changed. 443 g with the plug, 431 g without |
+| v0.12 | `4bcd464f59c4cfe48d59e200` | 2026-12-23 | Not used. Like v0.13, but a corner of the raised place under board E's charger stood 0.3 mm out of the battery tray's outside |
+| v0.13 | `a0ffc8b08d86ae9e75e50794` | 2026-12-23 | The lens cell meets its focus stop before the glass reaches the screen, with 0.19 mm of air left. All five boards placed again with their changes: board D takes its screen down in the right order when the plug is pulled (D-71), board E charges four cells at 1.5 A over a soft pad to a raised place in the tray (D-72), new battery connectors, no part that is ending. Pod body and battery tray changed. 444 g with the plug, 432 g without |

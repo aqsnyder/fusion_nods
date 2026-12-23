@@ -109,7 +109,7 @@ A printed goggle on a real helmet will settle it before any metal is cut. The sh
 
 What tires the neck is not only the weight but how far forward it hangs. For comparison: the AN/PVS-31A, a night vision goggle that US special operations forces use, weighs less than 450 g, with its middle about 84 mm ahead of the eyes.
 
-This goggle's 443 g at 66 mm pull about a fifth less.
+This goggle's 444 g at 66 mm pull about a fifth less.
 
 The battery pack hangs about 224 mm behind the eyes and pulls the other way. Its 419 g take the place of dead weight: a counterweight kit for this helmet holds up to 385 g.
 

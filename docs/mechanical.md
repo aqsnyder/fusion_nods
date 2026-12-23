@@ -27,10 +27,10 @@ DSP-5, ENV-1 to ENV-13. What it has to survive is on its own page, [Toughness](t
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-Version v0.11 of 2026-12-23: 254 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+Version v0.13 of 2026-12-23: 255 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
 their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. A second
 assembly, *Goggle on the helmet*, hangs the goggle on its mount and lets it flip up. How it is
-built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 91
+built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 92
 part numbers, or who can make it:
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
@@ -52,17 +52,17 @@ part numbers, or who can make it:
 
 | Result | |
 |---|---|
-| Head-unit mass, every modelled part | *443 g with the battery plug in it, 431 g without* |
+| Head-unit mass, every modelled part | *444 g with the battery plug in it, 432 g without* |
 | With coating, adhesive, solder and grease | *445 to 455 g* (MEC-1) |
 | Balance point | *66 mm ahead of the eyes and 5 mm above them, 2 mm ahead of the mount's hinge* (MEC-3) |
-| Pull on the neck | *443 g at 66 mm: about a fifth less than an [AN/PVS-31A](pvs-31a.md)* |
+| Pull on the neck | *444 g at 66 mm: about a fifth less than an [AN/PVS-31A](pvs-31a.md)* |
 | Size at 64 mm eye spacing | 110 mm wide, 115 mm long, 84 mm high with the shoe. The camera windows stand 92 mm, the thermal window 104 mm and the front of the shoe 125 mm ahead of the eyes |
 | Battery pack with its plug | *419 g*, 107 mm wide, 108 mm high, 37 mm deep |
 
-| Check on v0.11 | Result |
+| Check on v0.13 | Result |
 |---|---|
 | Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
-| All five KiCad boards against every part around them | 485 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
+| All five KiCad boards against every part around them | 508 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
 | Thinnest walls | 0.40 mm in two small places: at the front end of the camera cells and under the wire groove of the spot light. The rest is 0.55 mm or more |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together, step by step, with a straight screwdriver for every screw | Every part gets in, and all three covers come off again with the pods in place |
@@ -80,8 +80,8 @@ sacrifice function for form" (D-63). So an edge was only rounded where that also
 | Battery cable, in all, and loose at the hinge | 579 mm, 125 mm | *390 mm, 95 mm* |
 | Sides the housing is machined from | Six | Five |
 | Width of the block it is cut from | 109 mm | 100 mm |
-| Load downwards at which the mount bridge starts to bend | 271 g | *352 g* |
-| Weight with the plug | 447 g | *443 g* |
+| Load downwards at which the mount bridge starts to bend | 271 g | *350 g* |
+| Weight with the plug | 447 g | *444 g* |
 
 **What is still a box, and why:**
 
@@ -121,7 +121,7 @@ of medium size. Helmet and mount are known to 2 or 3 mm.
 ![Flipped up, seen from the wearer's right](assets/img/exploded/worn-up.png)
 
 **The balance.** An AN/PVS-31A weighs [less than 450 g](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf),
-and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 443 g at 66 mm pull *about a fifth less*. The battery pack hangs about 224 mm behind
+and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 444 g at 66 mm pull *about a fifth less*. The battery pack hangs about 224 mm behind
 the eyes and pulls the other way. Its 419 g take the place of dead weight: Ops-Core's own [counterweight kit](https://tnvc.com/shop/ops-core-counterweight-kit/) holds up to 385 g.
 
 ### The battery cable
@@ -245,7 +245,7 @@ stays a candidate for the bench comparison (D-21, Q-27).
 ## Mass budget (head unit)
 
 {: .guess }
-Model v0.11: volume times density for made parts, catalogue masses for bought ones. A scale replaces both. The rows are rounded.
+Model v0.13: volume times density for made parts, catalogue masses for bought ones. A scale replaces both. The rows are rounded.
 
 | Item | Mass |
 |---|---|
@@ -264,7 +264,7 @@ Model v0.11: volume times density for made parts, catalogue masses for bought on
 | Battery plug with its elbow | 12 g |
 | Mount shoe with its screws | 16 g |
 | Housing screws and dowels | 7 g |
-| **Total** | **443 g as modelled; 445 to 455 g with coating, adhesive, solder and grease** |
+| **Total** | **444 g as modelled; 445 to 455 g with coating, adhesive, solder and grease** |
 
 The battery pack: four cells 284 g, tray 62 g, lid 39 g, socket and plug 20 g, the rest 14 g.
 
@@ -276,12 +276,12 @@ into `mechanical/ecad/`, with the Onshape version they came from, and the KiCad 
 
 [`fit.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/fit.py) brings the finished board back. It checks
 each component's 3D model against every part of the goggle around it, then puts the board with all its components into the
-Onshape assembly. On v0.11:
+Onshape assembly. On v0.13:
 
 | Board | Components checked | Closest to a part it must not touch |
 |---|---|---|
 | A, main | 235 | 0.14 mm, USB-C socket to the bottom cover; 0.18 mm, two capacitors to the battery's wires |
 | B, camera sensor | 67 | More than 0.5 mm |
-| D, screen | 71 | 0.07 mm, capacitors to the pod cable, which bends |
+| D, screen | 94 | Capacitors to the pod cable, which bends |
 | E, battery | 61 | 0.30 mm, USB-C socket to the tray |
 | F, buttons and light drivers | 51 | 0.10 mm, connector to the light's wires; 0.28 mm, light connector to the housing |

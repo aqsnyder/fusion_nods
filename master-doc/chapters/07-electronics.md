@@ -213,7 +213,7 @@ It sits under the four 21700 cells in the pack and does four jobs.
 
 A new board gives no output until its protection chip has been set up once with the maker's tool.
 
-{{ plot("battery-board", "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside", "Heat while charging in the closed pack, 35 °C outside: 64 °C beside the charger. Without the pad it would be 126 °C.", inches=4.0) }}
+{{ plot("battery-board", "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside", "Heat while charging in the closed pack, 35 °C outside: 64 °C beside the charger. Without the pad the charger itself would reach 126 °C.", inches=4.0) }}
 {{ results("battery-board", ["thermal", "spice"]) }}
 
 </div>

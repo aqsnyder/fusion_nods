@@ -98,7 +98,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *443 g* as modelled. |
+| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *444 g* as modelled. |
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
 | MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |

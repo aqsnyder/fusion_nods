@@ -38,7 +38,7 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 8.6-11.4 h on four 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
 | Field of view | 72 x 49 degrees at 1.00x, thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
 | Latency (design) | Under 5 ms low light, 7-8 ms thermal | Low light the same; thermal 26-27 ms (older core) |
-| Head-unit mass | 443 g as modelled, 445-455 g with coating and adhesive | Bench rig |
+| Head-unit mass | 444 g as modelled, 445-455 g with coating and adhesive | Bench rig |
 | Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
 | Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.4-4.8k of that |
 
@@ -69,7 +69,7 @@ flowchart LR
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1. Nothing built |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Not started |
 | [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.11, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.13, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
 | [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
 ## Documentation

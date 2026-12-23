@@ -2,7 +2,7 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.11 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.13 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
 **Revision 0.1, 2026-12-23. Nothing has been ordered and no shop has seen them.** Before the metal parts are ordered, print a set, try it on the helmet, and
 measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../docs/open-questions.md) can still move holes and faces.
@@ -15,8 +15,6 @@ measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../do
 | Fischer's drawings of socket and plug (Q-72) | FN-126, FN-131, FN-136 |
 | The eyepiece's lenses, once a maker has drawn them (Q-21) | FN-101, FN-103, FN-106, FN-107 |
 
-FN-101 changes in the next version of the model: its collar at the eye's side gets 0.4 mm longer, so that the lens cell stops before a lens can touch the screen.
-
 ## Metal
 
 All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 0.025 mm thick. Threads, reamed holes and the faces called bare are masked and get a chemical film. General tolerance ±0.1 mm.
@@ -25,7 +23,7 @@ All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 
 
 | Part | Per goggle | Drawing | Model | Mass | The size that matters most |
 |---|---|---|---|---|---|
-| FN-101 Pod body | 2 | [PDF](FN-101.pdf) | [STEP](FN-101.step) | 14.1 g | Front pin hole 3.010 +0.008/0 mm, parallel to the rear one within 0.02 mm: the pod slides on it (MEC-2). Focus thread M37 x 0.75 |
+| FN-101 Pod body | 2 | [PDF](FN-101.pdf) | [STEP](FN-101.step) | 14.3 g | Front pin hole 3.010 +0.008/0 mm, parallel to the rear one within 0.02 mm: the pod slides on it (MEC-2). Focus thread M37 x 0.75 |
 | FN-102 Pod cover | 2 | [PDF](FN-102.pdf) | [STEP](FN-102.step) | 5.5 g | O-ring groove round its rim, which plugs into an opening of 34.50 x 36.35 mm |
 | FN-103 Lens cell | 2 | [PDF](FN-103.pdf) | [STEP](FN-103.step) | 7.9 g | The two lens bores, 0.05 mm coaxial with the focus thread |
 | FN-106 Display carrier | 2 | [PDF](FN-106.pdf) | [STEP](FN-106.step) | 3.7 g | The bare face the screen is bonded to, flat within 0.02 mm |
@@ -39,7 +37,7 @@ All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 
 | FN-122 Camera nut | 2 | [PDF](FN-122.pdf) | [STEP](FN-122.step) | 0.3 g | Face on the housing |
 | FN-129 Camera window cap | 2 | [PDF](FN-129.pdf) | [STEP](FN-129.step) | 1.0 g | Seat of the window, coaxial with the thread |
 | FN-130 Thermal window ring | 1 | [PDF](FN-130.pdf) | [STEP](FN-130.step) | 0.9 g | Its face on the germanium: flat within 0.01 mm, no burr |
-| FN-131 Battery tray | 1 | [PDF](FN-131.pdf), A1 | [STEP](FN-131.step) | 61.6 g | Opening of 87.60 x 91.60 mm that the lid's O-ring runs in, and the socket's chamber |
+| FN-131 Battery tray | 1 | [PDF](FN-131.pdf), A1 | [STEP](FN-131.step) | 61.7 g | Opening of 87.60 x 91.60 mm that the lid's O-ring runs in, and the socket's chamber |
 | FN-132 Battery lid | 1 | [PDF](FN-132.pdf), A1 | [STEP](FN-132.step) | 39.1 g | O-ring groove round its rim, and the seat of the valve, flat within 0.02 mm |
 | FN-135 Charging cap | 1 | [PDF](FN-135.pdf) | [STEP](FN-135.step) | 2.5 g | Floor the O-ring seals on |
 | FN-136 Socket chamber cap | 2 | [PDF](FN-136.pdf) | [STEP](FN-136.step) | 1.7 g | O-ring groove and thread M15 |

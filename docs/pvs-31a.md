@@ -17,9 +17,9 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 
 ## Point by point
 
-| | AN/PVS-31A | Ours, model v0.11 | |
+| | AN/PVS-31A | Ours, model v0.13 | |
 |---|---|---|---|
-| Weight before the eyes | Under 450 g, with its AA cell | *443 g* as modelled, with the plug of its battery cable; *445 to 455 g* with coating, adhesive and solder | **Met,** just |
+| Weight before the eyes | Under 450 g, with its AA cell | *444 g* as modelled, with the plug of its battery cable; *445 to 455 g* with coating, adhesive and solder | **Met,** just |
 | Weight on the helmet in all | The same, plus a battery pack if one is worn | *419 g* more: the battery pack at the back, which balances the goggle | Heavier |
 | Pull on the neck, weight times distance | *84 mm* ahead of the eyes, read off photographs | *66 mm* | **Better,** about a fifth less |
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |

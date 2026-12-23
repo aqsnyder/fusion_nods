@@ -69,7 +69,7 @@ The screen is bonded to an aluminium carrier. Board D sits right behind it, on s
 
 ## The battery pack
 
-Four 21700 cells and board E in a case milled from aluminium, 107 x 108 x 37 mm and bent like the helmet. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger, through a socket under a screw cap. The case is as watertight as the goggle, and a small valve lets the gas of a failing cell out. One cable, 390 mm long, goes over the helmet to the goggle. It unplugs at both ends.
+Four 21700 cells and board E in a case milled from aluminium, 107 x 108 x 37 mm and bent like the helmet. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger, through a socket under a screw cap. A soft pad leads the charger's heat into the metal. The case is as watertight as the goggle, and a small valve lets the gas of a failing cell out. One cable, 390 mm long, goes over the helmet to the goggle. It unplugs at both ends.
 
 {{ fig("docs/assets/img/exploded/pack.png", "The battery pack that rides on the back of the helmet.", height=5.0) }}
 

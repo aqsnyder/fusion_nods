@@ -25,7 +25,7 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
-REV, DATE, MODEL = "0.1", "2026-12-23", "v0.11"
+REV, DATE, MODEL = "0.1", "2026-12-23", "v0.13"
 MATERIAL = {"6061": ("Aluminium 6061-T6", 2.70), "7075": ("Aluminium 7075-T651", 2.81)}
 FINISH = "Fine bead blast, black hard anodise (MIL-A-8625 type III, class 2), 0.025 thick"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -186,6 +186,7 @@ def fn_101(p):
     p.size("Front pin holes above B and ahead of A", "18.20 \u00b10.05, 4.12 \u00b10.05")
     p.size("From A to the face of the cover", f"{p.apart('f', 39.88, 49.5)} \u00b10.05", (side, P(0, 49.5, -22.6), (-9, 9)))
     p.opening("Opening for the pod cover", "xz", [-17.25, 17.25, -21.95, 14.4], 3.3, (front, P(17.25, 49.5, 3), (20, -4)))
+    p.size("From A to the rear end. The lens cell stops here, 0.19 before its glass would reach the screen", f"{p.apart('f', 39.88, 29.54)} \u00b10.03", (side, P(0, 29.54, -19.1), (14, 8)))
     p.hole("a", 1.25, "y", M16 + ", drill 1.25 x {L} deep, thread {T}", "pod cover, screws FN-336", front, deep=3.6)
     p.hole("b", 1.25, "y", M16 + ", drill 1.25 x {L} deep, bottoming tap", "carrier and board D, screws FN-359", front, deep=2.6)
     p.hole("c", 2.06, "y", M25 + ", through to the pin hole", "drag set screw FN-326", rear, turn=20, rim=2.6)
@@ -227,6 +228,7 @@ def fn_103(p):
     p.size("Between the seats of the two", "%.2f \u00b10.02" % gap(p, 37.9, 32.3), (side, P(0, 28.09, -18.3), (13, -15)))
     p.size("Both bores and the lands coaxial with B", "\u23000.05")
     p.size("Both seats, run-out to B", "0.02")
+    p.size("From the grip, which stops at the pod body, to the seat of the field lens", f"{p.apart('f', 33.994, 28.79)} \u00b10.03", (side, P(0, 28.79, 19.4), (7, -8)))
     p.take(37.9, "y")                                           # nos. 4 and 5
     p.take(32.3, "y")
     return p.done(232, 14, notes=["Turned; the 30 grooves of the grip are milled, R1.0.", *BLACK])
@@ -574,6 +576,7 @@ def fn_131(p):
     p.size("Opening for the USB-C socket; room for the plug's body before it", f"{p.apart('x', -12.8, -3.2)} x {p.apart('f', 6.1, 9.9)}; {p.apart('x', -14.5, -1.5)} x {p.apart('f', 4.25, 11.75)}", (low, P(-3.2, 8, -46), (17, 14)))
     p.size("Two posts for board E, below A; ends in one plane 0.05", f"{p.apart('f', 16, 5.05)} \u00b10.05", (inside, P(17, 5.05, -35.4), (10, 9)))
     p.size("Slots for the helmet's webbing, edges rounded R0.5", f"2 x {p.apart('x', 45.8, 48.2)} x {p.apart('z', 6, 32)}", (outer, P(-47, 4.2, 22), (12.6, -14)))
+    p.size("Raised place for the soft pad under board E's charger, below A", f"{p.apart('f', 16, 4.25)} \u00b10.05", (inside, P(-18.6, 4.25, -35.8), (14, -9)))
     p.hole("a", 1.6, "y", M20 + ", drill 1.6 x {L} deep, thread {T}", "lid, screws FN-333", inside, deep=6.2)
     p.hole("b", 1.6, "y", M20 + ", drill 1.6 x {L} deep, bottoming tap", "board E, screws FN-324", inside, deep=5.2)
     p.take(4.0, (0.643, 0.766, 0))                              # no. 9

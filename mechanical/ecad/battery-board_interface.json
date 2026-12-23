@@ -2,8 +2,8 @@
   "board": "E",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.11",
-    "version_id": "611d80b024c41e5bf05e5c2b",
+    "version": "v0.13",
+    "version_id": "a0ffc8b08d86ae9e75e50794",
     "tab": "Battery pack"
   },
   "units": "mm",
@@ -41,8 +41,12 @@
     ],
     "bottom": [
       {
-        "where": "everywhere",
-        "max_mm": 4.0
+        "where": "x = -12.5 to -8.7, y = -0.5 to 3.4: a soft pad on a raised place of the tray, for the charger's heat",
+        "max_mm": 0
+      },
+      {
+        "where": "elsewhere",
+        "max_mm": 3.8
       }
     ]
   },

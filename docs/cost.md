@@ -8,7 +8,7 @@ nav_order: 15
 Parts cost for the whole programme, by stage. The rows live in
 [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) and the table below is the
 output of `python3 bom/bom_cost.py`. Paste it again after any change to the CSV. The rows follow the wide goggle
-(D-29) as of model v0.11, 2026-12-23; section 13 of the [study](01-architecture-study.md) priced the earlier two-tube layout. Prices of
+(D-29) as of model v0.13, 2026-12-23; section 13 of the [study](01-architecture-study.md) priced the earlier two-tube layout. Prices of
 the goggle's single parts are in [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv).
 
 **[V]** = price checked on a vendor or distributor page. **[E]** = estimate. **paid** = bought, with the price

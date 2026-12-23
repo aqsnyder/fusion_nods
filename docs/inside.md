@@ -5,7 +5,7 @@ nav_order: 10.5
 
 # Inside the goggle
 
-Exploded views, cut-open views and films of model v0.11 with the real circuit boards in it, and of the goggle on a helmet.
+Exploded views, cut-open views and films of model v0.13 with the real circuit boards in it, and of the goggle on a helmet.
 
 [Open the 3D viewer](viewer/index.html){: .btn .btn-primary }
 

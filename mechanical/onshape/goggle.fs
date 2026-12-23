@@ -1861,7 +1861,7 @@ export const batteryPack = defineFeature(function(context is Context, id is Id, 
                                                     // lie in there, under the strap
         const sz = z0 + 18.7;                       // the inner face of its panel, over a chamber like the one at the goggle, open at the bottom
         const usb = [bx, bf + 2.95];                // the charging socket: x and f
-        const hot = [bx - 12.5, bx - 8.7, z0 + 9.3, z0 + 13.2];       // under board E's charger: a raised place of the tray takes its heat through a soft pad, 1 mm
+        const hot = [bx - 12.5, bx - 8.7, z0 + 9.3, z0 + 13.2];       // under board E's charger: a raised place of the tray takes its heat through a soft pad, a 1 mm sheet squeezed to 0.8
         const vent = [0, z0 + 11];                  // the umbrella valve in the lid: x and z
         // outlines [x, f] seen from above: the side to the helmet and the outer side, each moved inwards by g. Flat over the inner cells, then along the
         // line that touches an inner and an outer cell
@@ -1934,7 +1934,7 @@ export const batteryPack = defineFeature(function(context is Context, id is Id, 
         cut(context, p + "ik", B(p + "o"), B(p + "i"));
         for (var s in [1, -1])                      // posts for board E
             cylF(context, p + "m" + ("p" ~ s), bx + s * 25, z0 + 9.8, floorAt(abs(bx + s * 25) - 2.4) + 0.6, bf, 2.4);
-        block(context, p + "m" + "hot", hot[0], hot[1], floorAt(-hot[0]) + 0.4, bf - 0.8, hot[2], hot[3]);
+        block(context, p + "m" + "hot", hot[0], hot[1], floorAt(-hot[1]) + 0.3, bf - 0.8, hot[2], hot[3]);       // begins inside the wall, which leans
         rbox(context, p + "m" + "floor", usb[0] - 8.5, usb[0] + 8.5, 0.2, 13.4, z0 + w - 0.1, z0 + 2.0, 1.5, "z");       // under the charging plug
         for (var i = 0; i < 6; i += 1)              // saddles that keep the cells apart
         {

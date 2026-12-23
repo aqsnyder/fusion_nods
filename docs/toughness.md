@@ -84,10 +84,10 @@ The battery case is the weakest, because it is large, flat and follows the helme
 
 | Load | Holds up to | Wanted |
 |---|---|---|
-| Whole goggle, 443 g, on its mount: down | *352 g* | 75 g (ENV-8) |
-| Ahead or back | *428 g* | 75 g |
-| Sideways | *543 g* | 75 g |
-| Both pods on their carrier: down, up, ahead, back | *1,220, 1,170, 1,420, 1,310 g* | 500 g for a fall |
+| Whole goggle, 444 g, on its mount: down | *350 g* | 75 g (ENV-8) |
+| Ahead or back | *426 g* | 75 g |
+| Sideways | *541 g* | 75 g |
+| Both pods on their carrier: down, up, ahead, back | *1,220, 1,160, 1,400, 1,290 g* | 500 g for a fall |
 
 {: .guess }
 What that means for a fall without the case, by hand: with the housing stopped dead, the pods stay straight up to *a fall of 1.3 m*. Straight onto an eyepiece the carrier bends from *0.3 to 0.5 m* on. It is
