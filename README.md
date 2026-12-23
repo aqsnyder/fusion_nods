@@ -84,7 +84,7 @@ flowchart LR
 | Doc | |
 |---|---|
 | [Overview](docs/index.md) | The project on one page |
-| [Architecture study](docs/01-architecture-study.md) | Revision F. Candidates, trade-offs and the reasoning behind every choice |
+| [Architecture study](docs/01-architecture-study.md) | Revision G. Candidates, trade-offs and the reasoning behind every choice |
 | [Requirements](docs/requirements.md) | Numbered and testable |
 | [Thermal channel](docs/thermal.md) | Boson+ 640, its interface, and the Boson 320 stand-in |
 | [Low-light channel](docs/low-light.md) | IMX585, lens, IR illuminator |

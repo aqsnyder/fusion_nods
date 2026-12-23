@@ -230,8 +230,9 @@ Largest effect first.
 **The focus.** Turned all the way towards the screen, the lens cell meets its stop while *0.19 mm* of air are left between the field lens and the
 screen's glass. The stop lies 0.07 mm behind the -4 dioptre setting. Up to v0.11 the glass came first, and the pod body's collar has grown by 0.4 mm.
 
-The SiOnyx core does not fit this head unit: the 16 mm f/1.4 lens found for its 1" sensor weighs about 150 g per eye. It
-stays a candidate for the bench comparison (D-21, Q-27).
+**Another low-light camera.** SiOnyx sells its night sensor with a small 65° lens, as long and as heavy as our camera module ([what is known](low-light.md#the-one-that-comes-with-a-lens)).
+If the night test speaks for it (D-81, Q-27), the housing keeps its outside, and the camera's fastening, its window cap and the opening in the front wall are drawn again from SiOnyx's drawing
+(Q-89). The bare core does not fit: a C-mount lens for it weighs about 150 g per eye.
 
 ## Constraints for the model
 

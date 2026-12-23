@@ -65,7 +65,7 @@ machined aluminium instead of printed (D-41), and flexes and light boards were a
 | Window before the thermal lens: zinc selenide or germanium | About $1,500 | Q-76 |
 | Boson+ grade | About $1,100 | Q-1, Q-2 |
 | Low-light lenses: 6 mm f/1.0 board lens or 8 mm C-mount | Up to about $550 for the pair | Q-34 |
-| SiOnyx XRB-1350S (D-21) | One core, lens and adapter to test it on the bench. Quoted, not published here | Q-25 to Q-27 |
+| SiOnyx's camera (D-21, D-81) | One with its lens, to test it on the bench. Price asked for on 2026-12-23 | Q-25 to Q-27, Q-89 |
 | Sales tax and shipping | Not included | |
 
 ## Options not in the total
@@ -74,12 +74,11 @@ machined aluminium instead of printed (D-41), and flexes and light boards were a
 |---|---|---|---|
 | Custom pancake lens, first pair | *$10,000-18,000* | [E], rule of thumb | 72 degrees, 20 mm eye relief. The pods in the model are drawn for it |
 | Two bare screens for the custom lenses | $399 each | [V] [DisplayModule](https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi) | Not needed if the ready-made modules' lenses come off their screens |
-| SiOnyx XRB-1350S core | Not published here | Quoted by SiOnyx 2026-12-15 | Sold direct, EAR99. -20 to +55 C |
-| SiOnyx XRB-1350 core (aerospace grade) | Not published here | Quoted by SiOnyx 2026-12-15 | -40 to +65 C. Not proposed |
+| SiOnyx XRB-1350-S65, the core with a 65° lens | To be quoted | Asked 2026-12-23 (Q-89) | The one to test (D-81). -40 to +65 °C |
+| SiOnyx XRB-1350 and XRB-1350S, the bare cores | Not published here | Quoted by SiOnyx 2026-12-15 | Sold direct, EAR99. -40 to +65 and -20 to +55 °C. Each would need a C-mount lens, EUR 419 list, that is too heavy for the goggle |
 | SiOnyx XRB-PDK development kit | Not published here | Quoted by SiOnyx 2026-12-15 | USB-C to a PC at 60 fps; MIPI breakout |
-| 16 mm f/1.4 1" C-mount lens (Kowa LM16HC class) | EUR 419 list | [V] Basler shop | One per XRB core |
 
-An option moves into `bom/parts.csv` when Aaron decides to buy it. The SiOnyx core is D-21.
+An option moves into `bom/parts.csv` when Aaron decides to buy it. SiOnyx's camera is D-21 and D-81.
 
 ## Spent so far
 

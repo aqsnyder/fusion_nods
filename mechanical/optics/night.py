@@ -77,22 +77,37 @@ def electrons(mlx, ground):
     return np.sum(natural(mlx) * curve(ground) * curve(SENSOR)) * I.LENS_T / (4 * I.F_NUMBER ** 2) * I.PIXEL ** 2 * EXPOSURE
 
 
-def tube(mlx, ground):
-    """How many times as much light the tube makes use of as our cameras, for the same piece of the scene and the same time: electrons
-    without any noise of their own that would give as clean a picture."""
+def through_tube(photons, snr=TUBE_SNR):
+    """What the tube makes of light that the scene sends back, given per s, m2 and nm: electrons per s and steradian without any noise of their
+    own that would give as clean a picture."""
     shape = curve(TUBE)
-    good = TUBE_SNR ** 2 * 2 * 10 / (0.108 * np.pi * 0.1e-3 ** 2) / np.sum(light(glow(2856)) * shape)       # electrons that count, for one of the shape
-    theirs = np.sum(natural(mlx) * curve(ground) * shape * good) * TUBE_T / (4 * TUBE_N ** 2) * (TUBE_F * 1e-3) ** 2
-    s = electrons(mlx, ground)
-    ours = s ** 2 / (s + I.READ ** 2) / I.PICTURE / I.PIXEL ** 2 * (LENS_F * 1e-3) ** 2
-    return theirs / ours
+    good = snr ** 2 * 2 * 10 / (0.108 * np.pi * 0.1e-3 ** 2) / np.sum(light(glow(2856)) * shape)            # electrons that count, for one of the shape
+    return np.sum(photons * shape * good) * TUBE_T / (4 * TUBE_N ** 2) * (TUBE_F * 1e-3) ** 2
 
 
-def simulated():
-    """Electrons in a pixel, error of the average, how many times as much light that is worth: for a walking head."""
+def through_camera(s, read=I.READ, pixel=I.PIXEL, focal=LENS_F, time=I.PICTURE):
+    """The same for a camera that collects s electrons in a pixel and picture."""
+    return s ** 2 / (s + read ** 2) / time / pixel ** 2 * (focal * 1e-3) ** 2
+
+
+def tube(mlx, ground):
+    """How many times as much light the tube makes use of as our cameras, for the same piece of the scene and the same time."""
+    return through_tube(natural(mlx) * curve(ground)) / through_camera(electrons(mlx, ground))
+
+
+def simulated(head="walking", over=1):
+    """What the noise reduction makes of a picture when every exposure lasts for so many pictures: electrons in a pixel and picture, error of the
+    average, how many times as much light that is worth, and by how much it takes down the square of a single picture's error."""
     path = os.path.join(HERE, "..", "..", "gateware", "docs", "simulation.json")
-    runs = json.load(open(path))["noise_reduction"]["electrons_off"]
-    return np.array(sorted((r["electrons"], r["averaged"], r["as_if_light_times"], (r["one_picture"] / r["averaged"]) ** 2) for r in runs if r["head"] == "walking")).T
+    runs = [r for r in json.load(open(path))["noise_reduction"]["electrons_off"] if r["head"] == head and r["motion_sensor_off"] < 1]
+    one = {r["electrons"]: r["one_picture"] for r in runs if r["exposed_for"] == 1}
+    return np.array(sorted((r["electrons"], r["averaged"], r["as_if_light_times"], (one[r["electrons"]] / r["averaged"]) ** 2) for r in runs if r["exposed_for"] == over)).T
+
+
+def steady(s, over=1):
+    """How many times as much light noise reduction is worth as the eye's own averaging, for what holds still. No number where nothing was simulated."""
+    e, _, _, times = simulated("walking" if over == 1 else "standing", over)
+    return np.interp(np.log(s), np.log(e), times) / (EYE / I.PICTURE) if s < 1.1 * e[-1] else np.nan
 
 
 def with_noise_reduction(s):
@@ -115,12 +130,11 @@ def table():
         print(f"  {name:20} {mlx:6.1f} mlx: {s.min():5.2f} to {s.max():5.2f} electrons, signal {one.min():4.2f} to {one.max():4.2f} times the noise in one picture, "
               f"{eye.min():.1f} to {eye.max():.1f} as the eye averages them"
               + (f", {with_noise_reduction(s).min():.1f} to {with_noise_reduction(s).max():.1f} with noise reduction" if s.max() <= simulated()[0].max() else ""))
-    e, _, worth, times = simulated()
     s = electrons(1, GRASS)
     print(f"in clear starlight noise reduction is worth {as_if(with_noise_reduction(s)) / s:.1f} times the light, the eye's own averaging {as_if(I.clarity(s) * np.sqrt(EYE / I.PICTURE)) / s:.1f}")
     for name, mlx in NIGHTS[1:]:
         t = [tube(mlx, g) for g in (GRASS, EARTH)]
-        still = np.interp(np.log(electrons(mlx, GRASS)), np.log(e), times) / (EYE / I.PICTURE)          # what the average adds to the eye's own
+        still = steady(electrons(mlx, GRASS))
         print(f"  {name:20} an image tube makes use of {min(t):.1f} to {max(t):.1f} times the light, {min(t) / still:.1f} to {max(t) / still:.1f} times for things that hold still")
 
 
@@ -141,6 +155,10 @@ def figure():
     at = np.interp(e, s, mlx)
     ax.plot(at, e / off, color=F.ORANGE, lw=2, marker="o", ms=8, mec=F.PAGE, mew=1.5)
     ax.text(at[-2] * 0.80, e[-2] / off[-2] * 1.08, "with noise reduction", color=F.INK, fontsize=11, ha="right")
+    e, off, *_ = simulated("standing", 4)
+    ax.plot(np.interp(e, s, mlx), e / off, color=F.ORANGE, lw=2, dashes=(2.5, 1.5), marker="o", ms=8, mfc=F.PAGE, mec=F.ORANGE, mew=2)
+    ax.text(np.interp(e[-1], s, mlx) * 0.86, e[-1] / off[-1] * 1.30, "and longer exposures,\nwhile the head is still", color=F.INK, fontsize=11, ha="right", va="bottom",
+            linespacing=1.15, bbox=dict(fc=F.PAGE, ec="none", pad=1))
     for y, name in ((I.clarity(s[-1]) * np.sqrt(EYE / I.PICTURE), "as the eye averages\nsix pictures by itself"), (I.clarity(s[-1]), "one picture")):
         ax.text(mlx[-1] * 1.07, y, name, color=F.INK, fontsize=11, ha="left", va="center")
     for y, name in ((5, "clear"), (2, "just visible")):

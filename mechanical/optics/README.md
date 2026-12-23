@@ -3,7 +3,7 @@
 Designs the lens between each screen and each eye, checks it in two independent programs, and tests how much making error it
 survives. Results and what they mean for the goggle: [docs/display-optics.md](../../docs/display-optics.md). The goggle uses
 `pancake-20` (D-29). `illuminator.py` does the same job for the infrared lights, `night.py` for the light that the night itself gives:
-[docs/low-light.md](../../docs/low-light.md#what-to-expect-at-night).
+[docs/low-light.md](../../docs/low-light.md#what-to-expect-at-night). `sensors.py` holds other cameras against an image tube: [docs/pvs-31a.md](../../docs/pvs-31a.md#in-the-dark).
 
 ## Run it
 
@@ -17,6 +17,7 @@ cd mechanical/optics
 ~/optics/bin/python figures.py layout spots sharpness coverage
 ~/optics/bin/python illuminator.py --check          # beam, range and eye safety of the three infrared LEDs
 ~/optics/bin/python night.py --check                # electrons and noise from full moon to clouds, against an image tube
+~/optics/bin/python sensors.py                      # how much more light an AN/PVS-31A makes use of than each camera
 ```
 
 | File | What it does |
@@ -28,6 +29,7 @@ cd mechanical/optics
 | `tolerance.py` | Off-centre, tilted, wedged, too thick, wrong radius, wrong glass: 400 builds, refocused each time |
 | `illuminator.py` | The three infrared LEDs: light on the scene against the camera's picture, range, IEC 62471 eye safety |
 | `night.py` | How clean the low-light picture is under a moon, stars and clouds: the sky's measured colours and brightness, the sensor's data, and the gain of the noise reduction from `gateware/docs/simulation.json`. The same for an image tube |
+| `sensors.py` | Our camera, SiOnyx's with its own lens, and Fairchild's sensor, against the same tube. The sum is tried on sharpness that the US Air Force measured through real goggles |
 | `figures.py` | The pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |
 
 ## How it works

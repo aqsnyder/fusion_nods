@@ -29,7 +29,7 @@ The screen's seller gives 1.6 W each for a white picture at 1800 cd/m2. How much
 measured. The lights are 2.8 W and 1.4 W in the LEDs ([figures](low-light.md#illuminator)) plus their drivers' loss. At a tenth of
 its power the flood still reaches 14 m and costs 0.3 W.
 
-If the SiOnyx XRB-1350S replaces the IMX585 (D-21), add about 0.6 W per eye: 1.1 W per core against about 0.5 W.
+If SiOnyx's camera replaces the IMX585 (D-21, D-81), add about 0.6 W per eye: 1.1 W each against about 0.5 W. The runtime falls to *7.5 to 9.4 h*, and at the lower end PWR-1 is missed.
 
 | Measured | Prototype | Binocular | Date |
 |---|---|---|---|

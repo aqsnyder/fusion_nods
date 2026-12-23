@@ -83,10 +83,10 @@ built early in stage 1 and is the acceptance test for any thermal core.
 
 ## Low-light front end, two sensors
 
-The prototype has to run either the IMX585 or the SiOnyx XRB-1350S (D-21, study 4.4). What differs between them stands in constants, registers and
+The FPGA has to be able to run either the IMX585 or SiOnyx's camera (D-21, D-81). What differs between them stands in constants, registers and
 tables: CSI-2 lane rate, rows and columns, the lens map's table, and defect correction (static map or dynamic). The FPGA's frame counter drives either
-sensor and the Boson (D-44). What is written so far has the IMX585's rows and columns. The XQE may add up to about
-2 ms of FIFO at the top of the frame if it cannot window its readout to the used rows (Q-26).
+sensor and the Boson (D-44). What is written so far has the IMX585's rows and columns; the 1280 x 1024 of SiOnyx's fit inside the night picture of 1920 x 1082. What may not fit is
+the time. The FPGA holds 90 rows, so the camera's have to come over *15 ms* or more, as the screen draws them. If they come faster, they have to wait in the LPDDR4 (Q-26).
 
 ## Gateware function list
 

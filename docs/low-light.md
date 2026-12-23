@@ -54,10 +54,46 @@ sync available, interface documents under NDA only. The full comparison is in se
 Proposed (D-21): read the NDA and the interface document, then buy one core and test both sensors side by side
 at night (Q-25 to Q-27).
 
-The table is for the old 40 degree picture. In the wide goggle the core would need a lens of *8.4 mm*. Those on sale for its larger sensor open to
-[f/1.4](https://www.baslerweb.com/en-sg/shop/kowa-lens-lm8hc-f1-4-f8mm-1), which lets in just as much light as our 6 mm at f/1.0. What remains is its better sight in the
-infrared and its quieter pixels: *1.5 to 2 times* our signal to noise in clear starlight. So the core is a bench test for now, and if it wins by a wide margin, the
-head unit has to be drawn again around such a lens.
+The table is for the old 40 degree picture and for the bare core. In the wide goggle the core would need a lens of *8.4 mm*, and those on sale for its larger sensor
+[open to f/1.4](https://www.baslerweb.com/en-sg/shop/kowa-lens-lm8hc-f1-4-f8mm-1) and are far too heavy for this head unit.
+
+### The one that comes with a lens
+
+{: .guess }
+Found on 2026-12-23. What SiOnyx states is on its [public sheet](https://cdn.shopify.com/s/files/1/0146/9199/1616/files/SIONYX_Production_Camera_Module_Lensed_Monochrome_Color_Spec_Sheet_R2_-_2024.02.07.pdf).
+What it would see is calculated, in [`sensors.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/sensors.py). SiOnyx shows no curve of its sensor's response, so these
+figures go from that of our IMX585 to that of [another sensor made for the night](https://fairchildimaging.com/hubfs/Product%20Briefs/HWK1411_NOV2024_VF.pdf).
+
+These pages used to say that SiOnyx's camera is too heavy for this goggle. That holds for the core with a C-mount lens. SiOnyx also sells the same core with a small lens of its own,
+the **XRB-1350-S65**, and that one is as large and as heavy as our camera:
+
+| | Ours: IMX585 behind 6 mm f/1.0 | XRB-1350-S65 |
+|---|---|---|
+| Picture | 72 x 49° | 65° wide and *52 to 54°* high, if the sheet means the width (Q-89) |
+| Pixels per degree, by day and at night | 44, of which the screen shows 37, and 22 | 20 |
+| Opening of the lens | 6.0 mm | *7.5 mm*, f/1.28 |
+| Electrons in a pixel and picture in clear starlight, and its own noise | *1.0*, 1.4 | *1.6 to 2.4*, 1.2 |
+| From the back of the board to the front of the lens | 32.7 mm | *Under 32 mm*: with a housing round it, it is 32.0 |
+| Board | 23.4 mm square | 23.75 mm square |
+| Weight | *29 g* with its cell and window | Under 31 g with a housing round it |
+| Power | *0.5 W* | 1.1 W |
+| Made for | -30 to 85 °C | -40 to 65 °C; the cheaper grade -20 to 55 °C |
+
+In clear starlight the tubes of an AN/PVS-31A make use of *2 to 3 times* as much light as this camera does, instead of *8 times* as much as ours ([every kind of
+night](pvs-31a.md#in-the-dark)). The price is sharpness by day and by moonlight, 20 pixels per degree instead of 37, and 3.5° at each side of the screens that stay dark.
+
+What it would change in the goggle:
+
+- **Housing.** The outside stays. The head of its lens is *19 to 21 mm* wide, read off the photograph on the sheet. That goes through the housing's openings of 21.4 mm, but not with our
+  camera cell round it, so the way it is fastened and the window's cap would be drawn again.
+- **Main board.** It wants 3.3, 1.8 and 1.2 V and has a flex with a 48-pin Hirose connector of its own. A small board between that and our camera flex would make them from the
+  3.8 V that is there. It draws *0.33 A* of that, a little more than the 0.3 A that board A plans for.
+- **FPGA.** Its 1280 x 1024 pixels are fewer than the night picture that is taken already, so numbers and tables change and the path doesn't. Open is how fast its rows come: the
+  FPGA holds 90, so they have to come over nearly the whole time between two pictures, or wait in the LPDDR4 (Q-26).
+- **Heat.** In the desert our cameras get *69 °C* warm, 4 °C more than this one is made for.
+
+So this is the one to test (D-81), beside the IMX585, on the same night (Q-27). It needs no other lens for that, and with SiOnyx's development kit no FPGA either. Nothing in the
+goggle has to be drawn again before that test has shown the difference.
 
 ## What to expect at night
 
@@ -79,8 +115,12 @@ the pixels they cover.
 
 ![Signal over noise against the light on the ground: one picture, as the eye averages, and with noise reduction](assets/img/optics-night.png)
 
+**A head that is still sees more.** Then the cameras can expose for two or four pictures at a time (D-82), and with noise reduction the signal stands *4.6* instead of *2.5* times above the
+noise in clear starlight, and *1.4* instead of *0.6* times under clouds: trees and fences show, where there was next to nothing. What moves by itself gets less out of it
+([picture path](picture-path.md#longer-exposures-while-the-head-is-still)).
+
 **This page and the study used to be too hopeful.** They expected a few tens of electrons at a quarter moon and a few in starlight. It is about 5 and 1, so noise
-reduction is needed from the first build (Q-13). In clear starlight it is worth *8 times* the light.
+reduction is needed from the first build (Q-13). In clear starlight it is worth *8 times* the light, and *20 times* with longer exposures while the head is still.
 
 It is not an image tube, which makes better use of the night the darker it is: [how much, against the AN/PVS-31A](pvs-31a.md#in-the-dark).
 
@@ -159,6 +199,7 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 - [ ] The same lens on a far chart with the camera at -20, 25 and 70 °C: does it stay in focus (Q-84)?
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).
 - [ ] Noise reduction tried standing and walking: is the near ground still clear (Q-88)?
+- [ ] One, then three pulses on `XVS` left out: is the picture 2.0 and 4.1 times as bright, and does it come once (Q-90)?
 - [ ] Illuminator beam and range compared with the table above, and its strength at 0.2 m measured.
 - [ ] No bands in the picture with the illuminator dimmed to a tenth by the FPGA's pulses.
-- [ ] If the XRB-1350S is bought: side-by-side night test against the IMX585 (Q-27), then D-21 settled.
+- [ ] If the XRB-1350-S65 is bought: side-by-side night test against the IMX585 (Q-27), then D-21 settled.
