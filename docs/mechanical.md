@@ -171,6 +171,9 @@ Every part is pulled out the way it is put in. All 48 steps with a picture each,
 [`together.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/together.py) takes the model apart in the
 reverse of the same order and reports every part and every screwdriver that is in the way. It finds none. What the pictures don't show:
 
+**Every screw** gets a drop of low-strength threadlocker, [Loctite 222](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html) or its like, so that [vibration](toughness.md#vibration) can't
+turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and none near the plastic lenses: it [can crack them](https://docs.rs-online.com/dd60/0900766b801e03b5.pdf).
+
 **Each camera module.** Film FN-123 and board B on the rear of the cell, lens from the front. Focus it on the bench at 12 m and square it, then a drop of adhesive on the thread.
 
 **Each pod.**

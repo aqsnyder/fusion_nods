@@ -43,6 +43,8 @@ A printed set is tried on the helmet, and the bought parts that others are built
 
 ## Step by step: the camera module, twice
 
+Every screw but the drag screw of the eyepiece gets a drop of low-strength threadlocker, a weak glue that keeps shaking from turning it out. A screwdriver still can.
+
 {{ steps("camera", across=5) }}
 
 ## Step by step: the display pod, twice

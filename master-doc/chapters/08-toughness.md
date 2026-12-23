@@ -65,6 +65,31 @@ In a fall without its case, straight onto an eyepiece, the carrier of the pods b
 
 <div class="new"></div>
 
+## Shaken
+
+{{ fig("docs/assets/img/vibration.png", "How much harder the thermal core is shaken than the goggle's mount, at each frequency.", height=3.7) }}
+
+<div class="split">
+<div>
+
+Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 140 Hz, 140 times a second. Its circuit boards ring from 1,140 Hz up.
+
+**On the head** it moves as one solid piece. A body follows its seat most strongly at about 5 Hz, far below.
+
+**In a truck,** strapped down without its case, the thermal core gets 1.2 to 1.4 g on average. It allows 4.3 g.
+
+</div>
+<div>
+
+**The standard's general test** shakes far harder than a truck: 7.7 g, an hour in each direction. The core would get 24 to 28 g. That is too much for it, so a dummy is tested in its place, and the goggle travels in its case.
+
+**The screws** get a drop of a weak glue, so that shaking can't turn them out. A screwdriver still can.
+
+</div>
+</div>
+
+<div class="new"></div>
+
 ## Warm enough, cool enough
 
 {{ fig("docs/assets/img/heat.png", "The goggle cut open, coloured by how much warmer than the air it is, with a night picture in still air.", height=2.5) }}

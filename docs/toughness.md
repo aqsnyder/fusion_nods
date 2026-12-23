@@ -30,7 +30,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
 | Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, A4 screws, brass plugs; the core's magnesium case is behind a window | Not simulated |
 | Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [below](#strength) |
-| Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Not looked at yet |
+| Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
 
 An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
 [-51 to 49 °C](https://www.flir.com/products/pvs-14/).
@@ -93,6 +93,30 @@ The battery case is the weakest, because it is large, flat and follows the helme
 What that means for a fall without the case, by hand: with the housing stopped dead, the pods stay straight up to *a fall of 1.3 m*. Straight onto an eyepiece the carrier bends from *0.3 to 0.5 m* on. It is
 then changed, four screws, and the FPGA lines the pictures up again. That is why the carrier and not the housing is the part that gives. A lanyard and a hard case are part of the outfit.
 
+## Vibration
+
+Everything has frequencies at which it rings, and shaken there it swings many times as far as what shakes it. Worked out from the stiffness of the mount bridge and the pod carrier
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *140 Hz*, tilts at *194 Hz* and turns at *217 Hz*. The circuit boards ring
+from *1,140 Hz* up.
+
+![How much harder the thermal core is shaken than the goggle's mount, by frequency](assets/img/vibration.png)
+
+| Shaken | Mount | Thermal core | Screens | Mount bridge |
+|---|---|---|---|---|
+| As [night sights are tested](https://NightVisionEquipmentEmittedReflec.emilspec.com/MIL-PRF-49064/page5.html): 5 to 55 Hz, 0.38 mm to each side | Up to 4.6 g | *Up to 4.8 g* | | |
+| In a truck, strapped down without its case | 1.04 g rms | *1.2 to 1.4 g rms* | *2.1 to 2.4 g rms* | *12 MPa* |
+| The standard's [general test](https://www.desolutions.com/?p=2651), an hour in each direction | 7.7 g rms | *24 to 28 g rms* | *27 to 32 g rms* | *62 MPa* |
+
+The core allows [4.3 g rms](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), and the bridge's metal [159 MPa](https://quickparts.com/wp-content/uploads/2024/05/Aluminum-7075.pdf), however often. The bridge's stress is three times its rms value.
+
+- **On the head it moves as one solid piece.** A seated head follows its seat most strongly at [about 5 Hz](https://www.jniosh.johas.go.jp/en/indu_hel/doc/IH_48_5_565.pdf), and up to 55 Hz the core gets only 4% more
+  than the mount. How much the helmet mount itself nods, which is far softer, shows on the first printed housing.
+- **In a truck** the core stays under a third of what it allows, even without the case and its foam.
+- **The general test is too much for the core,** whatever holds it: 7.7 g rms is more than it allows to begin with. The metal would stand it. So a dummy goes on the shaker in the core's place, and the goggle
+  travels in its case and is never screwed to a vehicle.
+- **Screws work loose long before metal breaks.** Each gets a drop of low-strength threadlocker, [made for small screws in aluminium](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html),
+  -55 to 150 °C. A screwdriver still opens them. Every closed flex connector gets a drop of adhesive.
+
 ## Cold and heat
 
 ![The goggle cut open, coloured by how much warmer than the air it is](assets/img/heat.png)
@@ -133,7 +157,8 @@ The small parts don't limit it. All 148 part numbers on the boards were looked u
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **A fall on an eyepiece** bends the pod carrier | The goggle needs a spare part | Accepted (ENV-9). A spare carrier goes into the case |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
-| **The flexes' connectors under vibration**, a radio beside the goggle (ENV-10, ENV-12) | Not looked at yet | Adhesive over each closed connector, conformal coat on the boards, conductive gaskets if a test asks for them |
+| **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
+| **A radio beside the goggle** (ENV-12) | Not looked at yet | Conductive gaskets if a test asks for them |
 
 ## How it will be tested
 
@@ -144,9 +169,10 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
 3. **Cold and hot chamber** with a 7.8 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
 4. **Falls** with a steel dummy in place of the thermal core: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again.
-5. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
-6. **The finished goggle with the Boson 320** through steps 1 to 3.
-7. Only then the Boson+.
+5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
+6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
+7. **The finished goggle with the Boson 320** through steps 1 to 3.
+8. Only then the Boson+.
 
 ## Care
 

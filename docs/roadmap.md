@@ -112,7 +112,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [ ] The machined set, after the printed one has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
-- [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
+- [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
 - [ ] Calibration and alignment procedure for the binocular unit.
 - **Exit:** a wearable binocular unit.
 

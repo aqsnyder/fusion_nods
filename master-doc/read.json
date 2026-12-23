@@ -42,7 +42,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "b1b242760fdf0638"
+   "version": "d4d57bd3d6b6506f"
   }
  },
  "02": {
@@ -86,7 +86,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-23",
-   "version": "a8c6f0a149d9282b"
+   "version": "263070a08209ad03"
   },
   "docs/requirements.md#Mechanical": {
    "on": "2026-12-23",
@@ -112,7 +112,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-23",
-   "version": "a8c6f0a149d9282b"
+   "version": "263070a08209ad03"
   },
   "docs/power.md": {
    "on": "2026-12-23",
@@ -252,7 +252,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "b1b242760fdf0638"
+   "version": "d4d57bd3d6b6506f"
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-23",
@@ -264,7 +264,7 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-23",
-   "version": "8aa538eb70ea3266"
+   "version": "5830cfa9e35e7242"
   },
   "mechanical/strength/results.json": {
    "on": "2026-12-23",
@@ -318,7 +318,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-23",
-   "version": "a8c6f0a149d9282b"
+   "version": "263070a08209ad03"
   },
   "docs/requirements.md#Power": {
    "on": "2026-12-23",
@@ -326,7 +326,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "b1b242760fdf0638"
+   "version": "d4d57bd3d6b6506f"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
@@ -354,13 +354,13 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-23",
-   "version": "8aa538eb70ea3266"
+   "version": "5830cfa9e35e7242"
   }
  },
  "12": {
   "docs/mechanical.md": {
    "on": "2026-12-23",
-   "version": "a8c6f0a149d9282b"
+   "version": "263070a08209ad03"
   },
   "docs/power.md": {
    "on": "2026-12-23",
@@ -382,11 +382,11 @@
  "13": {
   "docs/mechanical.md": {
    "on": "2026-12-23",
-   "version": "a8c6f0a149d9282b"
+   "version": "263070a08209ad03"
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
-   "version": "005c3d4e7367c7e9"
+   "version": "2a77411d45f48448"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-23",
@@ -428,7 +428,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
-   "version": "005c3d4e7367c7e9"
+   "version": "2a77411d45f48448"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-23",
@@ -462,7 +462,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "b1b242760fdf0638"
+   "version": "d4d57bd3d6b6506f"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
@@ -480,7 +480,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
-   "version": "005c3d4e7367c7e9"
+   "version": "2a77411d45f48448"
   }
  },
  "A": {},
@@ -509,7 +509,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-23",
-   "version": "a8c6f0a149d9282b"
+   "version": "263070a08209ad03"
   },
   "docs/processing.md": {
    "on": "2026-12-23",
