@@ -20,7 +20,7 @@ import layout
 import model
 
 THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Camera nut", "Camera cell"), ("Camera window cap", "Camera cell"), ("Thermal window ring", "Sensor housing"),
-           ("Ring nut*", "Battery socket*"), ("Charging cap*", "Battery tray"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*"), ("Shoulder screw*", "*"), ("Sealing screw*", "*"),
+           ("Ring nut*", "Battery socket*"), ("Socket chamber cap", "Mount bridge"), ("Socket chamber cap", "Battery tray"), ("Charging cap*", "Battery tray"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*"), ("Shoulder screw*", "*"), ("Sealing screw*", "*"),
            ("Pod cable frame screw*", "*")]
 WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
 CARRIER = ("Pod carrier", "Dowel pin 2", "Eye-spacing pin")            # with the two pods on it, one unit on top of the housing

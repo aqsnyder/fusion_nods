@@ -33,6 +33,7 @@ SHELL = 5.58                 # thickness of the FAST SF's shell [V]
 AREA = 955.0                 # cm2 that a size L shell covers [V]: decides how far down it reaches at the back
 FLARE = 2.5                  # the brim turns out by this much [E, from the maker's photo]
 CABLE, BEND = 2.4, 20.0      # radius of the battery cable, as in goggle.fs, and the tightest that it may be bent: four times its thickness [E]
+RUN = (-28, -132), 38, 45     # its way on the shell, on the wearer's right: from and to, in degrees from ahead, and its height above the brim at both
 SHROUD = 24.0, 5.7           # the front plate: its lower edge above the brim, and its thickness where it is thinnest [E, from photos of a G24 on a FAST]
 
 
@@ -370,8 +371,8 @@ class Stand:
         return outward(self.to_head(p), t)
 
 
-def cable_end(body, high):
-    """Where a cable that ends in the open is cut off, and the way it points there: the higher or the lower one of its two flat ends."""
+def cable_end(body, side):
+    """Where a cable that ends in the open is cut off, and the way it points there: that one of its two flat ends that lies farthest to a side (x, f, z)."""
     p, t = solid(body)
     n = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]) / 2
     size = np.linalg.norm(n, axis=1)
@@ -384,34 +385,31 @@ def cable_end(body, high):
             ends.append((np.average(at[k], axis=0, weights=size[k]), np.average(n[k], axis=0, weights=size[k])))
     if len(ends) != 2:
         sys.exit(f"the battery cable has {len(ends)} flat ends, not two")
-    at, way = max(ends, key=lambda q: q[0][2] * (1 if high else -1))
+    at, way = max(ends, key=lambda q: q[0] @ side)
     return at, way / np.linalg.norm(way)
 
 
 def battery_cable(shell, stand):
-    """The cable from the goggle to the pack, on the wearer's right: loose as far as a clip beside the mount, so that the goggle can be turned
-    up, then on the shell above the rail, and down behind it into the pack's plug, which points that way."""
+    """The cable from the goggle to the pack, on the wearer's right: loose as far as a clip beside the mount's plate, so that the goggle can be turned
+    up, then on the shell above the rail, and behind that in a bow, down into the pack's plug, which stands between the pack and the shell."""
     _, goggle = read_glb(GOGGLE, pack=True)
     first, last = (next(b for _, n, b in goggle if n == f"Battery cable, {q} part") for q in ("first", "last"))
-    (start, up), (end, out) = cable_end(first, True), cable_end(last, True)
-    round_ = np.radians(np.linspace(-30, -140, 87))
-    past = np.clip((degrees_from_front(round_) - 130) * 2.15, 0, None)                 # mm along the shell: behind the rail it turns down, by 55 degrees
-    height = shell.brim + 39 - (27 - np.sqrt(27 ** 2 - np.minimum(past, 23) ** 2))
-    way = stand.to_goggle(shell.by_height(round_, height, SHELL + CABLE + 0.2))
+    (start, up), (end, out) = cable_end(first, [-1, 0, 0]), cable_end(last, [0, 0, 1])
     unit = lambda q: q / np.linalg.norm(q)
+    round_ = np.radians(np.linspace(*RUN[0], 87))
+    height = shell.brim + RUN[1] + (RUN[2] - RUN[1]) * smooth((RUN[0][0] - np.degrees(round_)) / 40)
+    way = stand.to_goggle(shell.by_height(round_, height, SHELL + CABLE + 0.2))
     (back,), _ = slack([(way[-1], unit(way[-1] - way[-2]))], end, -out)
-    # it comes to the first clip from straight ahead, so that the loop stays beside the mount
-    front = way[0] + [0, 12, 0]
-    fixed = np.concatenate([bezier(front, [0, -8, 0], way[4], unit(way[5] - way[4]) * 6, 12), way[5:], back[1:]])
+    fixed = np.concatenate([way, back[1:]])
     turn = lambda q, d: mount.flipped((q - stand.hinge)[None], d)[0] + stand.hinge
     angles = list(range(0, int(mount.FLIP) + 1, 10))
-    lines, long = slack([(turn(start, d), turn(start + up, d) - turn(start, d)) for d in angles], front, [0, -1, 0])
+    lines, long = slack([(turn(start, d), turn(start + up, d) - turn(start, d)) for d in angles], way[0], unit(way[1] - way[0]))
     inside = [b.volume() / (np.pi * CABLE ** 2) for b in (first, last)]
     total = inside[0] + long + length(fixed) + inside[1]
-    print(f"battery cable: {total:.0f} mm from the plug to the pack, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [back, *lines])):.0f} mm at the tightest")
+    print(f"battery cable: {total:.0f} mm from the plug to the pack, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [fixed, *lines])):.0f} mm at the tightest")
     return {"fixed": tube(stand.to_head(fixed), CABLE), "loose": tube(stand.to_head(lines[0]), CABLE),
             "about": {"cable": {"pack": round(inside[1], 1), "over": round(length(fixed), 1), "loose": long, "goggle": round(inside[0], 1)}, "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
-        [(np.degrees(round_[i]), height[i]) for i in (6, 44, 76)]
+        [(np.degrees(round_[i]), height[i]) for i in (2, 43, 84)]
 
 
 def parts(stl):

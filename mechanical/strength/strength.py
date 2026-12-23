@@ -29,17 +29,18 @@ WATER, HOLD = 0.2, -0.0825  # MPa on the outside: 20 m of sea water; and 18.8 kP
 G = 9.81e-3                 # N, the weight of a gram
 KNOCK, CRASH = 500, 75      # g on a pod's own mass in a fall; and on the whole goggle at the mount (MIL-STD-810H, 516.8, crash hazard)
 STUFF = {"6061-T6": (68900, 0.33, 276), "7075-T6": (71700, 0.33, 503)}      # modulus, Poisson's ratio, yield stress, MPa
-BOLTED = "Mount bridge", "Pod carrier", "Dovetail", "Shoe screw", "Lens flap", "Shoulder screw", "Spring, holds"      # outside the seals: water gets between them and the housing
+BOLTED = "Pod carrier", "Dovetail", "Shoe screw", "Lens flap", "Shoulder screw", "Spring, holds"      # outside the seals: water gets between them and the housing
 CELL, BALL = 0.3, 0.45      # mm: the cells the unit is drawn in, and the ball's radius
 PARTS = {   # number, unit, name, material, size of the elements; neighbours that lean on it, in groups; neighbours it rests on
-    "housing": ("FN-111", "head", "Sensor housing", "6061-T6", 1.8, [["Rear cover"], ["Bottom cover"], ["Button lid", "Key*"], ["Battery socket*", "Ring nut*", "Battery plug*"], ["Thermal window*", "O-ring 21*"],
+    "housing": ("FN-111", "head", "Sensor housing", "6061-T6", 1.8, [["Rear cover"], ["Bottom cover"], ["Button lid", "Key*"], ["Mount bridge", "Battery socket*", "Ring nut*", "Battery plug*", "Socket chamber cap"], ["Thermal window*", "O-ring 21*"],
                 ["left camera"], ["right camera"], ["Spot*"], ["Flood light window*"], ["Pod cable*"]], []),
     "rear cover": ("FN-112", "head", "Rear cover", "6061-T6", 1.2, [], ["Sensor housing"]),
     "bottom cover": ("FN-113", "head", "Bottom cover", "6061-T6", 1.2, [["Sealing screw*"]], ["Sensor housing"]),
     "button lid": ("FN-118", "head", "Button lid", "6061-T6", 1.0, [["Key*"]], ["Sensor housing"]),
+    "mount bridge": ("FN-126", "head", "Mount bridge", "7075-T6", 1.3, [["Battery socket*", "Ring nut*", "Battery plug*"], ["Socket chamber cap"]], ["Sensor housing"]),      # hollow: the battery wires run through it
     "pod body": ("FN-101", "pod", "Pod body", "6061-T6", 1.3, [["Pod cover", "Pod cable*"], ["Lens*", "Cover glass*", "Field lens*", "Eyecup"]], []),
     "pod cover": ("FN-102", "pod", "Pod cover", "6061-T6", 1.0, [], ["Pod body"]),
-    "battery tray": ("FN-131", "pack", "Battery tray", "6061-T6", 1.4, [["Battery lid", "Vent cover", "Umbrella*"], ["Battery socket*", "Ring nut*", "Battery plug*"], ["Charging cap*"]], []),
+    "battery tray": ("FN-131", "pack", "Battery tray", "6061-T6", 1.4, [["Battery lid", "Vent cover", "Umbrella*"], ["Battery socket*", "Ring nut*", "Battery plug*"], ["Socket chamber cap"], ["Charging cap*"]], []),
     "battery lid": ("FN-132", "pack", "Battery lid", "6061-T6", 1.3, [["Umbrella*", "Vent cover"]], ["Battery tray"]),
 }
 
@@ -481,7 +482,7 @@ def draw_unit(job):
 
 def main(*names):
     import tempfile
-    jobs = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "pod cover", "button lid", "pod body"]
+    jobs = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "pod cover", "button lid", "mount bridge", "pod body"]
     fresh = multiprocessing.get_context("spawn")
     with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(2, max_tasks_per_child=1, mp_context=fresh) as pool:      # four at a time need more than 16 GB
         list(pool.map(draw_unit, [(k, tmp) for k in sorted({PARTS[j][1] for j in jobs if j in PARTS})]))

@@ -101,7 +101,7 @@ export const APART = {
     [['head/Pod cable frame screw*, pod'], [0, -20, -84]],
     [['head/O-ring 72 x 1*'], [0, 0, -84]],
     [['head/Bottom cover'], [0, 0, -94]],
-    [['head/Screw M1.6 x 4, countersunk, bottom cover', 'head/Sealing screw M2 x 10*', 'head/Sealing screw M2 x 4, purge*'], [0, 0, -110]],
+    [['head/Sealing screw M2 x 10*', 'head/Sealing screw M2 x 4, purge*'], [0, 0, -110]],
     [['head/Thermal pad, 2.4*'], [22, 0, 0]],
     [['head/Light wires*'], [42, 0, -10]],
     [['head/Board F*'], [42, 0, 0]],
