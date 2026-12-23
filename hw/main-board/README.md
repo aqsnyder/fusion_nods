@@ -12,7 +12,8 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
 | Checks (2026-12-23) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat, and the memory lines: see [Before it is ordered](#before-it-is-ordered) |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
+| `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1794 vias are listed as filled and capped. Not committed |
@@ -90,6 +91,38 @@ Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camer
 | Battery gauge `SCL`, `SDA` | PC6, PB7 |
 | USB; debug | PA11, PA12; PA13, PA14, PG10, PB8 on test pads |
 
+## The memory lines at full speed
+
+Efinix asks for 40 ohm lines and 80 ohm pairs to the memory. Board A has room only for narrower ones: *56 to 67 ohm*, and pairs of *95 ohm*.
+[`membus.py`](../tools/membus.py) works out from the routed copper whether that does: every track, via and neighbour of the bus as one network, and for each
+line the worst picture that any pattern of bits can give ([settings, with their sources](main-board.membus.toml), [record](main-board.membus)).
+
+**By this calculation it works at the full 2.5 Gbit/s.** One bit lasts 400 ps, one command 800 ps:
+
+| | Tightest line | Its worst eye | A whole byte at once | The memory takes | Left | Asked |
+|---|---|---|---|---|---|---|
+| Writing | `DQ9_A` | *288 ps, 271 mV* | *192 ps* | 100 ps, 140 mV | *92 ps* | 60 ps |
+| Reading | `DQ9_A` | *290 ps, 270 mV* | *192 ps* | 120 ps | *72 ps* | 60 ps |
+| Commands | `CA5` | *576 ps, 308 mV* | *486 ps* | 240 ps, 155 mV | *246 ps* | 120 ps |
+
+![The tightest line with random bits on all lines, blue; the worst any bits can do, orange; what the memory takes, grey](main-board.membus/eyes.png)
+
+![When each line is open in the worst case, writing. Grey: when the whole byte is](main-board.membus/windows.png)
+
+What is left is for the FPGA's own jitter and for the strobe's place in the eye. It is counted for a byte that is timed as a whole. Efinix's
+[debug tool](https://www.efinixinc.com/docs/an056-using-the-lpddr4-debug-tool-v2.3.pdf) finds a window for every single line; if its controller uses them, *188 ps* are left
+when writing and *170 ps* when reading. The strobes swing by *656 mV* and the clock by *535 mV*, where the memory asks for 340 and 360.
+
+- **Wider lines wouldn't help much.** With 40 ohm lines three widths apart, as Efinix asks, *110 ps* would be left instead of 92.
+- **The memory's termination has to be on.** Efinity starts with it off, and then a write can fail (*-40 ps*). In its
+  [memory settings](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf) (tables 39 and 40): the FPGA's DQ drive strength 40 ohm, up and
+  down (it starts at 48); its DQ pull-down termination 48 ohm (starts at 60); the memory's DQ termination RZQ/5 and its CA termination
+  RZQ/2 at both channels (both start at *Disable*); its pull-down drive strength RZQ/6 (as it starts).
+- **Slower leaves more:** *157 ps* at 2.0 Gbit/s, *274 ps* at 1.6. The frame stores need a fraction of what the bus carries (D-47).
+- **It is not the last word** (Q-58). What is inside the chips was taken from data sheets or guessed, and noise on the supplies is not in
+  it. The guess that matters most is the FPGA's pin capacitance, 2 pF at most: with 3 pF only *50 ps* would be left when writing. Slower
+  edges or a longer way inside its package change the result by 10 ps.
+
 ## Before it is ordered
 
 - **The converters can't be bought today.** DigiKey had no TPSM82903SISR on 2026-12-22: 842 expected on 6 May 2027, 26 weeks lead time.
@@ -103,15 +136,16 @@ Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camer
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
   soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *85 °C* with the housing at 57 °C; without them U7 would reach *114 °C* (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
-- **The memory bus is off Efinix's guide in its line widths**: *56 to 67 ohm* where Efinix asks for 40, *95 ohm* pairs where it asks for
-  80. Its lengths are inside the limits. Simulate it before an order (Q-58).
+- **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
+  that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.
 
 ## Bring-up order
 
 1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only. Program U4 on TP11 to TP14.
 2. Raise `PWR_EN`. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
 3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3.
-4. LPDDR4 with Efinix's memory test, first at half speed.
+4. LPDDR4 with Efinix's memory test, first at half speed, with the terminations [as calculated](#the-memory-lines-at-full-speed). Then its
+   debug tool at full speed: the window of every line belongs next to the calculated one.
 5. A screen, then a camera, each with its supply measured before the cable goes in. The thermal core comes last, and not before
    board C's bench tests have passed.
 

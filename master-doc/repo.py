@@ -189,6 +189,11 @@ def studies(folder):
     for x in data(f"{pads}/summary.json")["heat"] if (ROOT / pads).is_dir() else []:
         out.append({"kind": "thermal", "name": x["name"], "result": f"{x['hottest_C']:.0f} °C at {x['hottest']['near']}, {x['heat_W']:.1f} W",
                     "limit": f"{x['max_C']:g} °C" if x.get("max_C") else "", "passed": x["status"] == "ok", "plot": f"{pads}/{x['plot']}", "record": pads})
+    bus = f"hw/{folder}/{folder}.membus"                     # the lines to a fast memory, by hw/tools/membus.py
+    for x in data(f"{bus}/summary.json")["cases"] if (ROOT / bus).is_dir() else []:
+        if x["status"] != "shown":
+            out.append({"kind": "membus", "name": x["name"], "result": f"{x['left_ps']:.0f} of {x['bit_ps']:.0f} ps left", "limit": f"{x['asked_ps']:.0f} ps",
+                        "passed": x["status"] == "ok", "plot": f"{bus}/eyes.png", "record": bus})
     for rec in sorted((ROOT / f"hw/{folder}/{folder}.spice").glob("*/summary.json")):
         d = data(str(rec.relative_to(ROOT)))
         at = str(rec.parent.relative_to(ROOT))
@@ -199,7 +204,7 @@ def studies(folder):
     return out
 
 
-KINDS = {"loops": "Hot loops of the converters", "rails": "Voltage lost in the copper", "thermal": "Heat", "impedance": "Impedance of fast lines", "returns": "Return paths of fast signals", "spice": "Circuit simulation"}
+KINDS = {"loops": "Hot loops of the converters", "rails": "Voltage lost in the copper", "thermal": "Heat", "impedance": "Impedance of fast lines", "returns": "Return paths of fast signals", "membus": "Memory lines at full speed", "spice": "Circuit simulation"}
 
 
 def study_totals():

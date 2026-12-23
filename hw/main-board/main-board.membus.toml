@@ -1,0 +1,99 @@
+# The bus between the FPGA and the LPDDR4 memory, for hw/tools/membus.py. A first answer to Q-58.
+# The makers' own models of the two chips aren't public. What is inside the chips stands here: from data sheets where one says it,
+# otherwise a guess. JEDEC sets the same limits for every LPDDR4, so they were read from a public data sheet of another maker's chip:
+# https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7283/IMAG32L4KBBG-046.pdf ("IM" below). Its slowest column is for
+# 3733 Mbit/s; the limits for slower grades are the same or easier.
+
+gbit_s = 2.5                    # Ti180, speed grade 3
+swing_V = 0.367                 # VDDQ / 3, the smaller of the memory's two output levels (IM table 11)
+edge_ps = [70, 150]             # guess: a driver's edge from end to end, fast and slow; 8 to 3 V/ns
+board_off = 1.10                # the fab may miss the impedance by 10 %; upwards is the worse way here
+spare_UI = 0.15                 # our own rule: at least this much of a bit has to be left for jitter and the strobe's place
+
+[chip.U1]                       # Ti180 in the J484 package: guesses
+pF = [1.0, 2.0]
+package = [50, 40]              # ohm and ps of the line from ball to die, about 6 mm
+
+[chip.U2]                       # IS43LQ32256B
+pF = [0.7, 1.3]                 # data pins, die alone (IM table 36: CIO); command pins have 0.5 to 0.9
+package = [50, 20]              # guess
+
+[lane]                          # one byte with its strobe each. Efinix's debug tool shows a window for every single line (AN 056), so its controller
+                                # may time each one by itself. That would leave more than what is asked here, all lines of a byte open at once
+A0 = ["DDR_DQ[0-7]_A", "DDR_DMI0_A", "DDR_DQS0_A_?"]
+A1 = ["DDR_DQ[89]_A", "DDR_DQ1[0-5]_A", "DDR_DMI1_A", "DDR_DQS1_A_?"]
+B0 = ["DDR_DQ[0-7]_B", "DDR_DMI0_B", "DDR_DQS0_B_?"]
+B1 = ["DDR_DQ[89]_B", "DDR_DQ1[0-5]_B", "DDR_DMI1_B", "DDR_DQS1_B_?"]
+commands = ["DDR_CA[0-5]", "DDR_CS_?", "DDR_CK_?"]
+
+[lane_names]
+A0 = "Channel A, byte 0"
+A1 = "Channel A, byte 1"
+B0 = "Channel B, byte 0"
+B1 = "Channel B, byte 1"
+
+[[case]]
+name = "Write"
+lanes = ["A0", "A1", "B0", "B1"]
+from = "U1"
+to = "U2"
+driver_ohm = 40                 # Efinity: DQ pull-down and pull-up drive strength
+load_ohm = 48                   # Efinity: DQ bus receiver on-die termination, RZQ/5
+mask_mV = 140                   # IM table 45
+mask_UI = 0.25                  # IM table 40
+pair_mV = 340                   # IM table 27
+rates = [1.6, 2.0, 2.5, 3.0, 3.2]
+eye = "Writing"
+
+[[case]]
+name = "Read"
+lanes = ["A0", "A1", "B0", "B1"]
+from = "U2"
+to = "U1"
+driver_ohm = 40                 # Efinity: pull-down drive strength of the memory, RZQ/6
+load_ohm = 48                   # Efinity: DQ pull-down on-die termination
+mask_mV = 140                   # guess: as for the memory, because Efinix states none
+mask_UI = 0.30                  # the memory's own timing takes this much of every bit (IM table 39: tQW_total 0.70 UI)
+pair_mV = 340
+rates = [1.6, 2.0, 2.5, 3.0, 3.2]
+eye = "Reading"
+
+[[case]]
+name = "Commands and clock"
+lanes = ["commands"]
+bits = 2                        # one command lasts two data bits
+from = "U1"
+to = "U2"
+driver_ohm = 40                 # guess: Efinity has no setting for it
+load_ohm = 120                  # Efinity: CA bus receiver on-die termination, RZQ/2, at both channels
+open_V = 0.61                   # 0.367 V into 60 ohm
+mask_mV = 155                   # IM table 44
+mask_UI = 0.30
+pair_mV = 360                   # IM table 21
+
+[[case]]
+name = "Write, with the memory's termination off"
+only_show = true                # Efinity starts with this setting
+lanes = ["A0", "A1", "B0", "B1"]
+from = "U1"
+to = "U2"
+driver_ohm = 40
+load_ohm = 0
+open_V = 0.67                   # as with 48 ohm
+mask_mV = 140
+mask_UI = 0.25
+pair_mV = 340
+
+[[case]]
+name = "Write, with lines as Efinix asks"
+only_show = true
+line_ohm = 40
+line_gap = 0.38                 # mm, three widths
+lanes = ["A0", "A1", "B0", "B1"]
+from = "U1"
+to = "U2"
+driver_ohm = 40
+load_ohm = 40
+mask_mV = 140
+mask_UI = 0.25
+pair_mV = 340

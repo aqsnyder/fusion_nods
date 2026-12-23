@@ -7,7 +7,7 @@
 
 What is asked of a board, in the order of the columns:
   physics     kicad-physics all, its records committed, made from this board file, and passing; the same for tools/padheat.py where a
-              board has soft pads (<board>.pads.toml)
+              board has soft pads (<board>.pads.toml), and for tools/membus.py where it has a memory (<board>.membus.toml)
   spice       kicad-spice run, the same for the schematic
   assembly    kicad-assembly, its drawings committed and equal to what a run would write
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
@@ -31,6 +31,7 @@ from pathlib import Path
 HW = Path(__file__).resolve().parent
 sys.path[:0] = [str(HW / "tools"), str(HW.parent / "order")]
 import climate                                        # noqa: E402
+import membus                                         # noqa: E402
 import padheat                                        # noqa: E402
 COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
 MODEL_MISSING = re.compile(r"models\.toml: file \S+ not found")
@@ -87,10 +88,11 @@ def physics(board, name):
     if (board / f"{name}.loops.toml").exists() and not (board / f"{name}.physics.toml").exists():
         return "missing", f"{name}.loops.toml is the old name of {name}.physics.toml"
     word, why = records("kicad-physics", board / f"{name}.kicad_pcb", board / f"{name}.physics.toml")
-    if word.startswith("ok") and (board / f"{name}.pads.toml").exists():
-        pads, reason = padheat.state(board)
-        if pads != "ok":
-            return pads, reason
+    for own, settings in ((padheat, "pads"), (membus, "membus")):
+        if word.startswith("ok") and (board / f"{name}.{settings}.toml").exists():
+            state, reason = own.state(board)
+            if state != "ok":
+                return state, reason
     return word, why
 
 

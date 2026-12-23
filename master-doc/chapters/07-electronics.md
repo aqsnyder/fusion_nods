@@ -105,7 +105,30 @@ Battery and USB-C can both feed the board; a small switch takes the one that is 
 
 ### Open before it can be ordered
 
-The converters are out of stock until spring 2027 ([chapter 14](#c-14)). The lines to the memory are narrower than the FPGA's maker recommends and have to be simulated first (Q-58). A fab has to confirm the finest holes (Q-56).
+The converters are out of stock until spring 2027 ([chapter 14](#c-14)). A fab has to confirm the finest holes (Q-56). The lines to the memory work by our own calculation, shown on the next page; it should be repeated with the chip makers' own models (Q-58).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## The lines to the memory
+
+The FPGA keeps the last pictures in a memory chip next to it. 32 lines carry the data, 2.5 billion bits a second each. The board has room only for lines narrower than the FPGA's maker asks for. So all of them were worked out together on the real copper, with every neighbour switching at the same moment.
+
+{{ fig("hw/main-board/main-board.membus/eyes.png", "The voltage at the receiving chip on the line with the least to spare, one bit after another laid over each other. Blue: random bits on all lines. Orange: the worst that any bits can do. Grey: what the memory needs, or takes for itself. The picture is good while orange stays clear of grey.", height=3.3) }}
+
+<div class="split w32">
+<div>
+
+{{ fig("hw/main-board/main-board.membus/windows.png", "When each line can be read, writing at full speed in the worst case. The grey band is the time in which all lines of a byte can be read at once.", height=2.6) }}
+
+</div>
+<div>
+
+**It works by this calculation.** A bit lasts 400 ps. After everything the memory takes, 92 ps are left when writing and 72 ps when reading, where at least 60 ps were asked. Lines as wide as the maker asks for would leave 110 ps.
+
+**One setting decides.** The memory has to end its lines in a resistor inside the chip. The FPGA's design tool starts with that switched off, and then writing can fail.
 
 </div>
 </div>

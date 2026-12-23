@@ -19,6 +19,8 @@ own_numbers = []
 
 **Return paths.** Every fast signal needs an unbroken plane beside it. Gaps are found and listed.
 
+**Memory lines.** The bus to the memory as a whole, with the worst bits on every line: does each bit still arrive?
+
 **Circuit.** Supplies, switches and their order, simulated from the schematic, with the makers' models where they exist and our own simple ones where not.
 
 </div>
