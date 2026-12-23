@@ -99,6 +99,21 @@ def holes(shape):
     return [h for h in out if h["turn"] > 3.6]                  # more than half round: not a pocket's corner
 
 
+def faces(shape):
+    """What sizes are read from: {"x": places of the flat faces square to x, "f": the same along f = -y, "z": ...}, and the diameters of all round faces."""
+    flat, round_ = {"x": set(), "f": set(), "z": set()}, set()
+    for f in each(shape, TopAbs_FACE):
+        s = BRepAdaptor_Surface(TopoDS.Face_s(f))
+        if s.GetType() == GeomAbs_Cylinder:
+            round_.add(round(2 * s.Cylinder().Radius(), 3))
+        elif s.GetType() == GeomAbs_Plane:
+            n, o = s.Plane().Axis().Direction(), s.Plane().Location()
+            for k, sign, along, at in (("x", 1, n.X(), o.X()), ("f", -1, n.Y(), o.Y()), ("z", 1, n.Z(), o.Z())):
+                if abs(along) > 0.99999:
+                    flat[k].add(round(sign * at, 3))
+    return flat, round_
+
+
 class View:
     """One projection of a shape on the sheet. at = where the centre of the part's box goes; cut = (point, title) for a section seen from this side."""
 
@@ -201,10 +216,11 @@ class View:
         self.sheet.text(cx, cy + 1.2, mark, 3.4, "middle", over=True, bold=True)
 
     def tag(self, mark, point, r, turn=None, thread=0):
-        """Letter beside a hole whose rim on this side is r, towards the middle of the view, and three quarters of a thin circle for the outside of its thread."""
+        """Letter beside a hole whose rim on this side is r, and three quarters of a thin circle for the outside of its thread.
+        turn = where the letter stands, in degrees; None is towards the middle of the view, "out" away from it."""
         x, y = self(point)
-        if turn is None:
-            turn = math.degrees(math.atan2(y - (self.box[1] + self.box[3]) / 2, (self.box[0] + self.box[2]) / 2 - x))
+        if turn in (None, "out"):
+            turn = math.degrees(math.atan2(y - (self.box[1] + self.box[3]) / 2, (self.box[0] + self.box[2]) / 2 - x)) + 180 * (turn == "out")
         d = max(r, thread) * self.scale + 1.9
         if thread:
             q = thread * self.scale
