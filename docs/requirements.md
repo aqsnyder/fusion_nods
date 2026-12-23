@@ -12,6 +12,7 @@ monocular prototype also has to meet. Numbers in *italics* are estimates from th
 [study](01-architecture-study.md) or the model that a measurement has to confirm. Changed on 2026-12-22 for the wide goggle
 ([D-29](decisions.md)): SYS-2, LL-1, LL-2, DSP-1, DSP-3, PWR-1, PWR-3, MEC-2 and MEC-6. Changed on 2026-12-23 for hunting, for
 any climate and to match the AN/PVS-31A, all three asked for by Aaron: SYS-6, SYS-7, PWR-1, MEC-1, MEC-5, and the two new sections [Toughness](#toughness) and [Aiming](#aiming).
+The same day the figures of LAT-1 and LAT-2 were replaced by those of the [simulated picture path](picture-path.md), and LAT-3 names the FPGA's counter as the master (D-44).
 
 1. TOC
 {:toc}
@@ -36,9 +37,9 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.15-0.3 ms* of pipeline plus panel allowance). |
-| LAT-2 | Must | | Thermal path under 20 ms; design target *7-8 ms* with the Boson+ slaved to display sync. |
-| LAT-3 | Must | yes | No frame buffer in the low-light path to the eye. The sensor is the timing master and the display is genlocked to it. |
+| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.7 ms* in the FPGA and its links, plus what the screen adds). |
+| LAT-2 | Must | | Thermal path under 20 ms; design target *8-10 ms* with the Boson+ slaved to display sync. |
+| LAT-3 | Must | yes | No frame buffer in the low-light path to the eye. Sensors, displays and thermal core all run from one frame counter in the FPGA. |
 | LAT-4 | Must | yes | Latency is measured on the bench rig (LED and hot resistor in, photodiode on the eyepiece), not inferred. |
 | LAT-5 | Could | | Gyro reprojection of the thermal layer between thermal frames. |
 

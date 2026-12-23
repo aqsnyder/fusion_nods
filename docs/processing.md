@@ -96,7 +96,8 @@ colour; the fusion modes (alpha blend, thermal threshold highlight, edge outline
 microcontroller's way in over SPI.
 
 Still to come: Efinix's CSI-2 receivers and DSI transmitters in an Efinity project; the static map of bad pixels and fixed pattern; temporal noise
-reduction with the LPDDR4; symbols (battery, mode, boresight reticle).
+reduction with the LPDDR4; symbols (battery, mode, boresight reticle); the slow 1.8 V lines that board A leads through the FPGA: I2C, supplies and resets of cameras and
+screens, the core's serial line, the lights' strobes. With a rolling shutter the lights have to stay on through the whole picture, or it shows bands.
 
 ## Clocks
 

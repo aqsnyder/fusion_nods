@@ -104,7 +104,8 @@ flowchart LR
   [transmitter](https://www.efinixinc.com/docs/mipi-2-5g-dsi-tx-core-ug-v1.0.pdf)).
 - **Real sensors.** Their noise and their timing are made up from data sheets. The IMX585's own needs an agreement with Sony; its row times come from
   a [public Linux driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com).
-- **What isn't written yet:** noise reduction over several pictures (LL-4), a map of bad pixels, and the symbols for battery and mode (SYS-6).
+- **What isn't written yet:** noise reduction over several pictures (LL-4), a map of bad pixels, the symbols for battery and mode (SYS-6), and the slow control lines
+  that run through the FPGA to cameras, screens, core and lights. None of them stands in the picture's way; together they need a small part of what is free.
 
 The full numbers: [simulation](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/simulation.json),
 [size](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/size.json), [registers](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/registers.md).

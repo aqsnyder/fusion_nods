@@ -69,13 +69,14 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ### 1C: gateware on the development kit
 
-- [ ] `gateware/` Efinity project for the kit, with simulation running in CI.
-- [ ] IMX585 CSI-2 receive, crop, 2x2 bin, black level. **Done when** frames are captured and checked.
-- [ ] Screen over MIPI DSI (Q-35), first from a test pattern, then genlocked to the sensor (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
-- [ ] Lens map: scale and correct the camera picture for the eyepiece, per colour, from at most 33 camera rows.
-- [ ] Boson parallel capture, frame buffer in LPDDR4, AGC on 16-bit data, upscale and warp.
-- [ ] Fusion modes (SYS-3) and symbology.
-- [ ] Trial place and route of the two-eye design (Q-15).
+- [x] The picture path of both eyes written and simulated at full size, in CI: camera corrections, 2x2 night mode, lens map per colour, thermal capture, contrast, upscale and warp, fusion modes (SYS-3), screen timing. 2026-12-23: [what came out](picture-path.md).
+- [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores. Needs a free account with Efinix, which Aaron opens.
+- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 55 % of the logic and 69 % of the memory.
+- [ ] Screen over MIPI DSI (Q-35), first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
+- [ ] IMX585 over CSI-2. **Done when** frames are captured and checked.
+- [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
+- [ ] The control lines through the FPGA: I2C, supplies and resets of cameras and screens, the core's serial line, the lights' strobes.
+- [ ] Map of bad pixels, temporal noise reduction (LL-4, Q-13), symbols (SYS-6).
 
 ### 1D: firmware
 

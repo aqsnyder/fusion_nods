@@ -14,7 +14,7 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 |---|---|
 | Camera | IMX585 behind a 6 mm f/1.0 lens, level with the eye and 84 mm ahead of it ([Low light](low-light.md)) |
 | Screen | SeeYA 1.03" micro-OLED, 2560 x 2560, 7.2 um pixels, 18.4 mm square, 60 to 90 Hz, 1800 cd/m2, 2 g (D-31) |
-| Part of the screen used | About 2460 x 1720 pixels for the picture. The rest, above and below, is free for symbols |
+| Part of the screen used | About 2460 x 1720 pixels for the picture, out of the 2560 x 1760 that the FPGA draws. There is no time to draw the rest ([why](picture-path.md#what-it-means-for-the-design)), so battery and mode are shown at the edge of the picture itself |
 | Lens | Custom pancake lens `pancake-20`, 15.4 mm focal length, 20 mm eye relief, 15 g, three plastic elements |
 | Field of view | 72 x 49 degrees of low light, 50 x 40 degrees of thermal in the middle |
 | Angular resolution | 37 pixels per degree at the centre, 1.6 arcminutes per pixel, about 20/32. The camera gives 44, or 22 when binned at night |
