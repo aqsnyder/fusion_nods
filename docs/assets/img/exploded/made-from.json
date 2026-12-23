@@ -67,6 +67,14 @@
   "plug": {
    "title": "The battery plug, and its socket on a plate of its own",
    "from": "1f95e288d5ba6454"
+  },
+  "aim": {
+   "title": "Behind a red dot sight, cut through the right eye",
+   "from": "a593e41c36092948"
+  },
+  "aiming": {
+   "title": "Aiming a rifle through a red dot sight",
+   "from": "a593e41c36092948"
   }
  },
  "about": "What these were drawn from (mechanical/views/draw.mjs)"

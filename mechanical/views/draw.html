@@ -9,7 +9,9 @@ import { Stage } from '/viewer/stage.js';
 import { annotate } from '/viewer/labels.js';
 import { STILLS, labelsOf } from '/viewer/views.js';
 import { wear } from '/viewer/worn.js';
+import { shoulder } from '/viewer/aiming.js';
 import { FILMS, CAPTION_STYLE, caption, prepareBuild, showStep } from '/viewer/films.js';
+import { throughSight } from './sight.js';
 const canvas = document.getElementById('canvas'), svg = document.getElementById('labels'), words = document.getElementById('words');
 document.head.append(Object.assign(document.createElement('style'), { textContent: CAPTION_STYLE }));
 const stage = window.stage = new Stage(canvas, { over: 1.5 });
@@ -27,6 +29,10 @@ window.still = (id) => {
   stage.reset(); v.set(stage); stage.render();
   return annotate(stage, svg, labelsOf(stage, v), { size: v.text ?? 30, layout: v.layout }).map((q) => q.title);
 };
+// what is calculated instead of drawn from the model: each gives a canvas
+const VIEWS = { 'red-dot': ['What the wearer sees through a red dot sight', () => throughSight('/viewer/rifle.glb')] };
+window.views = Object.entries(VIEWS).map(([id, [title]]) => ({ id, title }));
+window.view = async (id) => (await VIEWS[id][1]()).toDataURL('image/jpeg', 0.95).split(',')[1];
 // one picture for every step of building
 window.steps = [];
 window.prepareSteps = async (w, h) => {
@@ -55,5 +61,5 @@ window.moment = (id, t) => {
   return { drawn, words: JSON.stringify(said) };
 };
 window.poster = (id) => { const t = ready[id].seconds * (FILMS.find((q) => q.id === id).poster ?? 0.5); last = ''; moment(id, t); return t; };
-try { await stage.load('/viewer/goggle.glb'); await wear(stage, '/viewer/helmet.glb'); window.ready = 'ok'; } catch (e) { window.ready = `can't load the goggle: ${e.stack}`; }
+try { await stage.load('/viewer/goggle.glb'); await wear(stage, '/viewer/helmet.glb'); await shoulder(stage, '/viewer/rifle.glb'); window.ready = 'ok'; } catch (e) { window.ready = `can't load the goggle: ${e.stack}`; }
 </script>

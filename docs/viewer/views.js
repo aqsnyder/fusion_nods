@@ -6,6 +6,7 @@
 import { P } from './stage.js';
 import { apart, apartAll, goggle, HULL, wired } from './moves.js';
 import { flip, helmet } from './worn.js';
+import { hold, rifle } from './aiming.js';
 
 const units = (stage, ...names) => stage.parts.filter((p) => names.some((n) => { const [unit, side] = n.split(':'); return p.unit === unit && (!side || p.side === side); }));
 /** Show these parts alone. */
@@ -217,6 +218,27 @@ export const STILLS = [
       ['wearer/Eye:left', 'Eye', '20 mm from the first lens', 'right'], ['pod/Eyecup:left', 'Eyecup', '', 'right'], ['pod/Lens 1*:left', 'Pancake lens', '', 'left'], ['pod/Screen, 1.03*:left', 'Screen', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '34 mm above the eye', 'left'], ['camera/Image sensor*:left', 'Image sensor', '', 'left'],
       ['helmet/Edge trim', 'Brim', '12 mm clear of the housing', 'right'], ['helmet/Helmet shell', 'Helmet shell', '', 'right'], ['helmet/Pad, front', 'Pad', '', 'right'], ['wearer/Head', 'Head', 'NIOSH medium', 'right'], ['head/Pod carrier', 'Pod carrier', '', 'left'],
       ['mount/Mount plate', 'Helmet mount', 'Wilcox L4 G24', 'left'], ['arm/Mount receiver', 'Receiver', '', 'left'], ['head/Mount bridge', 'Mount bridge', '', 'left'], ['head/Dovetail*', 'Mount shoe', '', 'left'],
+    ],
+  },
+  {
+    id: 'aim', title: 'Behind a red dot sight, cut through the right eye', size: [2600, 1240],
+    set(s) {
+      const own = goggle(s), p = only(s, [...own, ...s.pick('wearer/Eye:right'), ...rifle(s)]), [x, f, z] = s.aim.camera;
+      s.cut(P(-1, 0, 0), -x, p.filter((q) => q.unit !== 'rifle' && !/^Eye-spacing pin/.test(q.name)));
+      s.frame([...own, ...s.pick('sight/*', 'wearer/Eye:right', 'rifle/Receiver', 'rifle/Buffer tube')], -90, 0, [0.16, 0.06, 0.86, 0.96], 4);
+      s.thread([[P(x - 20, f, z), P(x - 20, 306, z)], [P(x - 20, 0, 0), P(x - 20, 306, 0)]], { colour: '#c2410c', width: 3.2 });
+    },
+    labels: [
+      ['camera/Low-light lens*:right', 'Low-light lens', 'sees along the sight\'s axis', 'left'], ['wearer/Eye:right', 'Eye', '34 mm lower', 'left'], ['pod/Screen, 1.03*:right', 'Screen', 'shows what the lens sees', 'left'],
+      ['sight/Holographic sight', 'Red dot sight', 'its axis 2.91 in above the rail', 'right'], ['sight/Riser', 'Riser', 'makes up the 34 mm', 'right'], ['rifle/Handguard', 'Rail', '', 'right'], ['rifle/Buffer tube', 'Stock', '', 'left'],
+    ],
+  },
+  {
+    id: 'aiming', title: 'Aiming a rifle through a red dot sight', size: [2500, 1560],
+    set(s) { const p = only(s, [...worn(s), ...rifle(s)]); hold(s); s.frame([...worn(s), ...s.pick('sight/*', 'rifle/Receiver', 'rifle/Stock')], -56, 12, [0.12, 0.02, 0.8, 0.98]); },
+    labels: [
+      ['sight/Holographic sight', 'Red dot sight', 'on a 2.91 in mount', 'right'], ['camera/Low-light lens*:right', 'Low-light camera', 'looks through the sight', 'right'], ['head/Thermal lens*', 'Thermal camera', 'looks past the sight', 'right'],
+      ['pod/Pod body:right', 'Display pod', '', 'left'], ['rifle/Stock', 'Stock', 'against the cheek', 'left'], ['helmet/Helmet shell', 'Helmet', '', 'left'],
     ],
   },
   {

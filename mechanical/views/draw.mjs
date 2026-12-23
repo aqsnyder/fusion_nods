@@ -4,6 +4,7 @@
 //   node draw.mjs                      every picture, into docs/assets/img/exploded/
 //   node draw.mjs pod cut-eye          only these
 //   node draw.mjs --steps              one small picture for every step of building, into docs/assets/img/steps/
+//   node draw.mjs --views              what the wearer sees through a red dot sight, into docs/assets/img/views/
 //   node draw.mjs --films              every animation, into docs/assets/video/ (a few minutes each: several browsers draw side by side)
 //   node draw.mjs --films build cut    only these
 //   node draw.mjs --check              says what is older than the model, its layout or its labels (no browser needed)
@@ -22,8 +23,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HERE, '../..');
 const VIEWER = path.join(REPO, 'docs/viewer');
 const KINDS = {
-  still: { out: path.join(REPO, 'docs/assets/img/exploded'), ending: 'png', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'labels.js', 'moves.js', 'worn.js', 'views.js'] },
+  still: { out: path.join(REPO, 'docs/assets/img/exploded'), ending: 'png', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'labels.js', 'moves.js', 'worn.js', 'views.js', 'rifle.glb', 'aiming.js'] },
   step: { out: path.join(REPO, 'docs/assets/img/steps'), ending: 'jpg', sources: ['goggle.glb', 'stage.js', 'films.js', 'build-order.json'] },
+  view: { out: path.join(REPO, 'docs/assets/img/views'), ending: 'jpg', sources: ['rifle.glb', '../../mechanical/views/sight.js'] },
   film: { out: path.join(REPO, 'docs/assets/video'), ending: 'mp4', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'moves.js', 'worn.js', 'films.js', 'build-order.json'] },
 };
 const hash = (kind) => {
@@ -40,7 +42,7 @@ const keep = (kind, id, about) => {
   fs.writeFileSync(record(kind), JSON.stringify(all, null, 1) + '\n');
 };
 
-const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : 'still';
+const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : process.argv.includes('--views') ? 'view' : 'still';
 if (process.argv.includes('--check')) {
   let bad = 0;
   for (const k of Object.keys(KINDS)) {
@@ -80,7 +82,7 @@ const { out, ending } = KINDS[kind];
 fs.mkdirSync(out, { recursive: true });
 const STEP = [840, 480];
 if (kind === 'step') await page.setViewportSize({ width: STEP[0], height: STEP[1] });
-const all = await page.evaluate(kind === 'film' ? 'window.films' : kind === 'step' ? `prepareSteps(${STEP})` : 'window.stills');
+const all = await page.evaluate(kind === 'film' ? 'window.films' : kind === 'step' ? `prepareSteps(${STEP})` : kind === 'view' ? 'window.views' : 'window.stills');
 const list = all.filter((q) => !names.length || names.includes(q.id));
 let bad = 0;
 for (const id of names) if (!list.some((q) => q.id === id)) { console.error(`no ${kind} is called ${id}`); bad++; }
@@ -100,6 +102,13 @@ async function step({ id, title }) {
   await page.evaluate((i) => window.step(i), all.findIndex((q) => q.id === id));
   await sharp(await page.screenshot()).jpeg({ quality: 84 }).toFile(file);
   console.log(`  ${id}.jpg: ${title}, ${Math.round(fs.statSync(file).size / 1024)} kB`);
+  keep(kind, id, { title });
+}
+
+async function view({ id, title }) {
+  const file = path.join(out, `${id}.${ending}`), began = Date.now();
+  await sharp(Buffer.from(await page.evaluate((k) => window.view(k), id), 'base64')).jpeg({ quality: 86, mozjpeg: true }).toFile(file);
+  console.log(`  ${id}.jpg: ${title}, ${Math.round(fs.statSync(file).size / 1024)} kB, ${Math.round((Date.now() - began) / 1000)} s`);
   keep(kind, id, { title });
 }
 
@@ -151,6 +160,6 @@ async function film({ id, title }) {
   keep(kind, id, { title, seconds: Math.round(seconds) });
 }
 
-for (const q of list) await { film, step, still }[kind](q);
+for (const q of list) await { film, step, still, view }[kind](q);
 await Promise.all(browsers.map((b) => b.close())); server.close();
 process.exit(bad ? 1 : 0);
