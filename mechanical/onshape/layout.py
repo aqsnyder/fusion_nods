@@ -25,7 +25,7 @@ VARIABLES = [
     ("eye_relief", "20", "Eye to the flat face of the pancake lens [T]"),
     ("disp_plane", "#eye_relief + 19.05", "Emitting plane of the screen: 18.82 mm of lens and air, and 0.23 mm for the screen's 0.7 mm cover glass [T]"),
     ("d_rear", "#disp_plane + 5.95", "Eye-side face of board D: panel, 1 mm carrier, 4.1 mm for the folded screen tail [C]"),
-    ("pod_front", "#d_rear + 5.4", "Outside of the pod cover: 3.4 mm ahead of board D for its parts and the pod cable's wires [C]"),
+    ("pod_front", "#d_rear + 5.7", "Outside of the pod cover: 3.7 mm ahead of board D for its screws, the cover's rim and the pod cable's wires [C]"),
     ("pin1_f", "34.5", "Rear eye-spacing pin, ahead of the eye [C]"),
     ("pin1_z", "22.8", "Rear eye-spacing pin, above the eye axis [C]"),
     ("pin2_f", "44", "Front eye-spacing pin, ahead of the eye [C]"),

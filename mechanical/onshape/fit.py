@@ -40,7 +40,7 @@ MEANT = {
                    ("*", "Thermal pad*", "a soft pad closes around the parts")],
     "display-board": [("J*", "Pod cable*", "the cable's plug"), ("J*", "Screen*tail*", "the tail sits in its connector")],
     "battery-board": [("J1", "USB plug*", "the plug fills the socket")],
-    "ui-board": [("SW*", "Button cap", "the cap rests on its switch"), ("J1", "Flat cable*", "the flex sits in its connector"), ("J2", "Light wires*", "the wires sit in their plug"), ("*", "Thermal pad*", "a soft pad closes around the parts")],
+    "ui-board": [("SW*", "Key", "the key rests on its switch"), ("J1", "Flat cable*", "the flex sits in its connector"), ("J2", "Light wires*", "the wires sit in their plug"), ("*", "Thermal pad*", "a soft pad closes around the parts")],
 }
 
 
