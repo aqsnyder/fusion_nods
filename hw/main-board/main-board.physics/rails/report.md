@@ -18,7 +18,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | 5.3 V to the left screen | `VPOD_L` | 0.55 | 8.00 | 4.4 | 2 | 92 | 0.22 | ok |
 | 5.3 V to the right screen | `VPOD_R` | 0.55 | 12.96 | 7.1 | 4 | 76 | 0.38 | ok |
 
-No rail has moved since the record of 2026-12-23 09:30 UTC (same board file).
+No rail has moved since the record of 2026-12-23 09:42 UTC (the board file has changed since).
 
 ## 0.95 V core to the FPGA
 
@@ -510,11 +510,11 @@ No rail has moved since the record of 2026-12-23 09:30 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `7314b9704248a8b58d5aad09cf3a13ced899701ac308bfc0b23d027da2a06268` |
+| Board commit | `ae41169d7074924dce0b7ce9366424c397e4a867`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `main-board.physics.toml` (SHA-256 `9bf3d5b92dd1bb97…`) |
+| Sidecar file | `main-board.physics.toml` (SHA-256 `661a2b099170fcce…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics all main-board.kicad_pcb` |
-| Run at | 2026-12-23 09:42:56 UTC |
+| Command | `kicad-physics rails hw/main-board/main-board.kicad_pcb` |
+| Run at | 2026-12-23 14:17:41 UTC |

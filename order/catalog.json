@@ -558,15 +558,15 @@
    "stock": "44,945",
    "lifecycle": "Active, 26 weeks lead time"
   },
-  "ECS-2520MV-250-BN-TR": {
+  "SG-210STF 27.0000ML3": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "XC2751CT-ND",
+   "distributor_pn": "114-SG-210STF27.0000ML3CT-ND",
    "price": {
-    "1": 1.18
+    "1": 2.48
    },
-   "stock": "37,395",
-   "lifecycle": "Active, 19 weeks lead time"
+   "stock": "6,100",
+   "lifecycle": "Active, 24 weeks lead time"
   },
   "GRM155C80J475MEAAD": {
    "checked": true,

@@ -64,7 +64,7 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 47 | GRM188Z71A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
 | 48 | TPD2E2U06DRLR | TPD2E2U06 | SOT-553 | Bottom | U23 | 1 |  |
 | 49 | SN74LV1T08DCKR | SN74LV1T08 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |
-| 50 | ECS-2520MV-250-BN-TR | 25 MHz | Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm | Bottom | X1 | 1 |  |
+| 50 | SG-210STF 27.0000ML3 | 27 MHz | Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm | Bottom | X1 | 1 |  |
 | 51 | SMF9.0A | SMF9.0A | D_SMF | Bottom | D1 | 1 |  |
 | 52 | W25Q128JWPIQ | W25Q128JW | WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm | Bottom | U3 | 1 | 1.8 V flash. A 3.3 V part of the same shape will not work. |
 | 53 | FH26W-39S-0.3SHW(60) | CAMERA L / CAMERA R / THERMAL CORE | Hirose_FH26-39S-0.3SHW_2Rows-39Pins-1MP_P0.60mm_Horizontal | Bottom | J6-J8 | 3 | Mouth to the rear. No heat on the lever. |

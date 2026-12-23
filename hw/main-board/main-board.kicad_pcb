@@ -9429,7 +9429,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_Y1")
+			(net "REFCLK_Y1")
 			(uuid "6bfaf84e-0f57-5836-bb2e-9c93503dc89d")
 		)
 		(pad "2" smd roundrect
@@ -9437,7 +9437,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_FRONT")
+			(net "REFCLK_FRONT")
 			(uuid "c279c7b2-85ff-54d7-9e8c-d03d0e4cdd45")
 		)
 		(embedded_fonts no)
@@ -23252,7 +23252,7 @@
 			(size 1.475 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_OSC")
+			(net "REFCLK_OSC")
 			(uuid "ab5147e5-3e7c-51ac-80eb-2b984a97991f")
 		)
 		(pad "2" smd roundrect
@@ -23268,7 +23268,7 @@
 			(size 1.475 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_Y0")
+			(net "REFCLK_Y0")
 			(uuid "8ab91ab7-85dc-5e3e-a203-5081ff4e492c")
 		)
 		(pad "4" smd roundrect
@@ -23308,7 +23308,7 @@
 			(size 1.475 0.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_Y1")
+			(net "REFCLK_Y1")
 			(uuid "4974e0ec-00e3-5a0c-8fce-3bf7fe9087e0")
 		)
 		(embedded_fonts no)
@@ -28874,7 +28874,7 @@
 			(size 0.35 0.35)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "CLK25_FRONT")
+			(net "REFCLK_FRONT")
 			(solder_mask_margin -0.015)
 			(uuid "d1aa4ab2-1957-513b-b13e-9a749b715fa0")
 		)
@@ -28991,7 +28991,7 @@
 			(size 0.35 0.35)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "CLK25_REAR")
+			(net "REFCLK_REAR")
 			(solder_mask_margin -0.015)
 			(uuid "e75dd8df-0542-50e0-8e36-6e766a9b1ef6")
 		)
@@ -29180,7 +29180,7 @@
 			(size 0.35 0.35)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "CLK25_REAR")
+			(net "REFCLK_REAR")
 			(solder_mask_margin -0.015)
 			(uuid "9b4cff8d-bed7-580e-805e-68c8f6d39a07")
 		)
@@ -29297,7 +29297,7 @@
 			(size 0.35 0.35)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "CLK25_FRONT")
+			(net "REFCLK_FRONT")
 			(solder_mask_margin -0.015)
 			(uuid "57e1c856-a9a0-578f-8c28-8a0ce1411d44")
 		)
@@ -29387,7 +29387,7 @@
 			(size 0.35 0.35)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "CLK25_REAR")
+			(net "REFCLK_REAR")
 			(solder_mask_margin -0.015)
 			(uuid "faf1356f-38bb-5a34-94e6-2cb9fc201746")
 		)
@@ -29576,7 +29576,7 @@
 			(size 0.35 0.35)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "CLK25_REAR")
+			(net "REFCLK_REAR")
 			(solder_mask_margin -0.015)
 			(uuid "e61df405-d098-5ff2-b44b-0b7d618895dd")
 		)
@@ -49241,7 +49241,7 @@
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_Y0")
+			(net "REFCLK_Y0")
 			(uuid "8588b0d7-4cc5-551a-a867-3a7f367f92cd")
 		)
 		(pad "2" smd roundrect
@@ -49249,7 +49249,7 @@
 			(size 0.54 0.64)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_REAR")
+			(net "REFCLK_REAR")
 			(uuid "e4130ef1-891f-51a7-b6bd-64144e821850")
 		)
 		(embedded_fonts no)
@@ -57513,7 +57513,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "25 MHz"
+		(property "Value" "27 MHz"
 			(at 0 -2.5 180)
 			(layer "B.Fab")
 			(uuid "b8737b5b-da77-5063-bf64-2c5420e04394")
@@ -57525,7 +57525,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf"
+		(property "Datasheet" "https://support.epson.biz/td/api/doc_check.php?mode=dl&lang=en&Parts=SG-210STF"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -57539,7 +57539,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "HCMOS Crystal Clock Oscillator, 2.5x2.0 mm SMD"
+		(property "Description" "CMOS Crystal Oscillator SPXO"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -57553,7 +57553,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ECS-2520MV-250-BN-TR"
+		(property "MPN" "SG-210STF 27.0000ML3"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -57565,7 +57565,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "ECS"
+		(property "Manufacturer" "Epson"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -57766,7 +57766,7 @@
 			(size 0.8 0.9)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "CLK25_OSC")
+			(net "REFCLK_OSC")
 			(uuid "ebce7b6e-c4e8-54c9-a9e2-cbe447d10d86")
 		)
 		(pad "4" smd roundrect
@@ -146415,7 +146415,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_Y0")
+		(net "REFCLK_Y0")
 		(uuid "12ff2d8b-faee-5029-aeb5-83f0055f41db")
 	)
 	(segment
@@ -146424,7 +146424,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_Y0")
+		(net "REFCLK_Y0")
 		(uuid "4898782c-0369-567e-9ca3-6f8b0c23570d")
 	)
 	(via
@@ -146435,7 +146435,7 @@
 		(locked yes)
 		(capping yes)
 		(filling yes)
-		(net "CLK25_Y0")
+		(net "REFCLK_Y0")
 		(uuid "125f988e-b7b8-5530-98cd-8663e75c428f")
 	)
 	(segment
@@ -146444,7 +146444,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_Y0")
+		(net "REFCLK_Y0")
 		(uuid "35caac63-1e31-5410-9dcc-56b9e7c78fb8")
 	)
 	(segment
@@ -146453,7 +146453,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "0c46eb6b-6020-5f3a-b261-39a4d5b1257e")
 	)
 	(segment
@@ -146462,7 +146462,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "178c6611-465b-5ec9-8868-99c55f450a61")
 	)
 	(segment
@@ -146471,7 +146471,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "60710ace-99af-5428-984c-3deebfba4f91")
 	)
 	(via
@@ -146482,7 +146482,7 @@
 		(locked yes)
 		(capping yes)
 		(filling yes)
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "5b9c1157-9493-5544-bc78-141f9ecb78d3")
 	)
 	(via
@@ -146493,7 +146493,7 @@
 		(locked yes)
 		(capping yes)
 		(filling yes)
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "bbaa9763-6e83-578a-9dfa-c3519e7d7e36")
 	)
 	(segment
@@ -146502,7 +146502,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "365d92f4-8ee7-5771-a46e-2286d366608a")
 	)
 	(segment
@@ -146511,7 +146511,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "5f27ae73-7ec8-59f5-b4a3-f3a94bb166a0")
 	)
 	(segment
@@ -146520,7 +146520,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "a406718b-b048-5268-a4cd-adf52ab7edb6")
 	)
 	(segment
@@ -146529,7 +146529,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "b59cace7-4214-5c90-9c9d-49cb0c2be4f8")
 	)
 	(segment
@@ -146538,7 +146538,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "e3209744-90e7-509a-96ce-fe8a472ffba0")
 	)
 	(segment
@@ -146547,7 +146547,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "07e95767-500c-505e-8a53-47cb158f81d3")
 	)
 	(segment
@@ -146556,7 +146556,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "08526d7a-f2e1-5fa9-a8e4-1062aabdc5ca")
 	)
 	(segment
@@ -146565,7 +146565,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "105b6c8d-4dca-515b-813a-109e83b8f17d")
 	)
 	(segment
@@ -146574,7 +146574,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "1724351f-2920-5f17-9776-c8d5f03ae679")
 	)
 	(segment
@@ -146583,7 +146583,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "1e8e62fc-be5f-5426-9b96-f90dbee3375f")
 	)
 	(segment
@@ -146592,7 +146592,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "2d538005-8bd8-5ee2-a414-fe67433fec4e")
 	)
 	(segment
@@ -146601,7 +146601,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "2ec57249-925e-5bb7-bdf2-157669fd12dd")
 	)
 	(segment
@@ -146610,7 +146610,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "35b9fd5f-5054-5527-88f6-522d80132e5d")
 	)
 	(segment
@@ -146619,7 +146619,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "3dd958f5-f636-5d65-9be4-a996ae690de5")
 	)
 	(segment
@@ -146628,7 +146628,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "420e447c-a63d-5156-bc57-340d55f47acf")
 	)
 	(segment
@@ -146637,7 +146637,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "43df555b-212e-5055-8994-d9830bfb9a39")
 	)
 	(segment
@@ -146646,7 +146646,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "49d6b544-8ca9-51be-9dc4-bb3dafb29d21")
 	)
 	(segment
@@ -146655,7 +146655,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "56848939-7933-5c0d-bead-d3aae1a7f005")
 	)
 	(segment
@@ -146664,7 +146664,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "57b070d0-238f-55e5-9863-815a994aa387")
 	)
 	(segment
@@ -146673,7 +146673,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "59ff2254-dbba-5a05-a54d-f62a10a1e4c8")
 	)
 	(segment
@@ -146682,7 +146682,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "5a570350-bb98-5253-a08c-ac5f743305dc")
 	)
 	(segment
@@ -146691,7 +146691,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "6d7aef19-49d0-57f7-b285-9cf0513d099d")
 	)
 	(segment
@@ -146700,7 +146700,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "6e16cad5-e1ab-5b93-b393-cf6fb37a482a")
 	)
 	(segment
@@ -146709,7 +146709,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "73a1ba84-8356-5b87-9349-0ff42d1abf39")
 	)
 	(segment
@@ -146718,7 +146718,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "763c6358-c5a6-518d-9d61-07efca37c3e7")
 	)
 	(segment
@@ -146727,7 +146727,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "7925261e-203f-5518-86d1-63508eb3a37d")
 	)
 	(segment
@@ -146736,7 +146736,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "7d4b2f2d-5dce-5a31-96f8-b7b658874a84")
 	)
 	(segment
@@ -146745,7 +146745,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "7e534ad7-dd6c-50b4-b9ab-8c43f3e360ef")
 	)
 	(segment
@@ -146754,7 +146754,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "87cb5885-c798-5a69-91ad-c70e22d0aa22")
 	)
 	(segment
@@ -146763,7 +146763,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "996f965c-abc7-554b-9cb7-5b29663c41f6")
 	)
 	(segment
@@ -146772,7 +146772,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "9d72bef6-b110-569e-96da-06c773c30997")
 	)
 	(segment
@@ -146781,7 +146781,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "a089e2eb-c53c-5690-a3a3-3cdd033552bf")
 	)
 	(segment
@@ -146790,7 +146790,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "a7059a12-6385-59e8-9339-5e8d37b2e457")
 	)
 	(segment
@@ -146799,7 +146799,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "ab5aed03-71f8-54cb-8e04-7a431e05e5a7")
 	)
 	(segment
@@ -146808,7 +146808,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "b83d621d-7d26-5de7-ad02-7a54f48be3cb")
 	)
 	(segment
@@ -146817,7 +146817,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "bbc612fd-e899-5725-92b4-6f8de1a9b20c")
 	)
 	(segment
@@ -146826,7 +146826,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "bc4938fa-fe0e-586f-b337-0b958b319faa")
 	)
 	(segment
@@ -146835,7 +146835,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "c0d443c6-7434-5578-813e-521fa1a65637")
 	)
 	(segment
@@ -146844,7 +146844,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "c1f2762e-a671-5668-b08b-54a437af0e86")
 	)
 	(segment
@@ -146853,7 +146853,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "c8080ff7-f802-58b4-a7b7-647f39986964")
 	)
 	(segment
@@ -146862,7 +146862,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "cfdaf49b-26fc-545d-bed0-f115f5106db6")
 	)
 	(segment
@@ -146871,7 +146871,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "d1f4b86a-e848-5c7b-9ca4-555d370ae39e")
 	)
 	(segment
@@ -146880,7 +146880,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "dbd9ff4a-f321-5ddd-8f7e-f0e4492e40f3")
 	)
 	(segment
@@ -146889,7 +146889,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "dc4317b3-396e-5ba4-a667-c898b91e861f")
 	)
 	(segment
@@ -146898,7 +146898,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "dc64d3e2-6962-5f4a-9f8f-0ac3a294cc5d")
 	)
 	(segment
@@ -146907,7 +146907,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "e3cdee43-a609-5fe6-89d0-2dca8fc56a0f")
 	)
 	(segment
@@ -146916,7 +146916,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "e4986b18-e9f0-5fd5-9d7e-8e90d0cc9417")
 	)
 	(segment
@@ -146925,7 +146925,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In4.Cu")
-		(net "CLK25_REAR")
+		(net "REFCLK_REAR")
 		(uuid "f9e781a1-0fe8-5783-9aac-0de8ee4fe770")
 	)
 	(segment
@@ -146934,7 +146934,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_Y1")
+		(net "REFCLK_Y1")
 		(uuid "126bc373-44ac-5e51-b469-74cfd8513c90")
 	)
 	(segment
@@ -146943,7 +146943,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_Y1")
+		(net "REFCLK_Y1")
 		(uuid "1b06a273-f437-5ac4-b2c5-5e0f6a95d3dd")
 	)
 	(segment
@@ -146952,7 +146952,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_Y1")
+		(net "REFCLK_Y1")
 		(uuid "232f6b36-b236-5afb-9246-b7c92089e727")
 	)
 	(segment
@@ -146961,7 +146961,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_Y1")
+		(net "REFCLK_Y1")
 		(uuid "a9339c87-3209-5216-9c27-255cf268c5f1")
 	)
 	(segment
@@ -146970,7 +146970,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "11fbbb14-6d5e-511c-97da-15aff243243d")
 	)
 	(segment
@@ -146979,7 +146979,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "1a57864e-1ecd-50a9-9b17-558e9d0a6e7e")
 	)
 	(segment
@@ -146988,7 +146988,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "1f4f88ca-ad64-5408-81d5-c54b53c9e5ba")
 	)
 	(segment
@@ -146997,7 +146997,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "22c7c404-5881-57f6-93b0-d765dccbfdae")
 	)
 	(segment
@@ -147006,7 +147006,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "5122d79d-b871-5431-9583-53e4c15c2609")
 	)
 	(segment
@@ -147015,7 +147015,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "64738f7e-71dd-5e88-91a9-6b51ee671269")
 	)
 	(segment
@@ -147024,7 +147024,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "96f1e688-3953-503c-b28d-7a4f14e2a7a0")
 	)
 	(segment
@@ -147033,7 +147033,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "99ffa5e9-6803-5bc0-b9c1-6c808dc3e4e8")
 	)
 	(segment
@@ -147042,7 +147042,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "9da141f7-4e4f-58d3-a4e3-2f250af191fc")
 	)
 	(segment
@@ -147051,7 +147051,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "c51326f5-c838-5324-9283-d8005eba7f27")
 	)
 	(segment
@@ -147060,7 +147060,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "d57c3792-94a6-5db2-a706-74ed8ca6caf9")
 	)
 	(segment
@@ -147069,7 +147069,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "da0b369f-6918-511b-800d-d58b045aa457")
 	)
 	(segment
@@ -147078,7 +147078,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "faa386ff-e6a6-54ad-85a1-601d2a9aa416")
 	)
 	(via
@@ -147089,7 +147089,7 @@
 		(locked yes)
 		(capping yes)
 		(filling yes)
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "3bfc0fb6-1c62-55f6-8a81-143145d81bb8")
 	)
 	(via
@@ -147100,7 +147100,7 @@
 		(locked yes)
 		(capping yes)
 		(filling yes)
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "aeab66a3-1e2d-553d-87e5-5754ae55141e")
 	)
 	(segment
@@ -147109,7 +147109,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "033e5055-458e-534c-afd5-1ec6fa03840f")
 	)
 	(segment
@@ -147118,7 +147118,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "05df78f5-63c1-5bd8-9bc2-b22f67603607")
 	)
 	(segment
@@ -147127,7 +147127,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "0c61eaa9-b1d1-528c-898d-d14174028209")
 	)
 	(segment
@@ -147136,7 +147136,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "178fb77c-9bef-55d1-9ae6-cdcaa9282592")
 	)
 	(segment
@@ -147145,7 +147145,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "22b54d04-ea0e-56ba-9132-c3297952fdac")
 	)
 	(segment
@@ -147154,7 +147154,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "24533d52-4668-5485-9217-6607a152c837")
 	)
 	(segment
@@ -147163,7 +147163,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "27d2c2b3-c580-518d-8715-cae160b1a3ae")
 	)
 	(segment
@@ -147172,7 +147172,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "2d448562-189d-5251-8f3a-a23f2f145f77")
 	)
 	(segment
@@ -147181,7 +147181,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "307c0c51-dc3c-52e3-9e34-0df37829a292")
 	)
 	(segment
@@ -147190,7 +147190,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "30b04b09-e94d-5790-b533-69a933f8cc32")
 	)
 	(segment
@@ -147199,7 +147199,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "384c68ef-60e9-5638-b87a-9ca4a180324b")
 	)
 	(segment
@@ -147208,7 +147208,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "39d04e35-8a66-5089-b5a3-653dd9f56209")
 	)
 	(segment
@@ -147217,7 +147217,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "409b684e-95c0-506e-a04e-2d2e57e1a037")
 	)
 	(segment
@@ -147226,7 +147226,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "4844387b-9968-5d63-bf6d-27740d6b5a58")
 	)
 	(segment
@@ -147235,7 +147235,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "4bb16e99-94e7-5b5e-bd88-06e35dc92c56")
 	)
 	(segment
@@ -147244,7 +147244,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "4e726c45-bb7d-5c9d-a80a-8b599299eccf")
 	)
 	(segment
@@ -147253,7 +147253,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "55c50fc9-3e23-5c08-a4f1-09922e8f2b9b")
 	)
 	(segment
@@ -147262,7 +147262,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "583616b6-9b4d-592a-a2ce-df412f9bc332")
 	)
 	(segment
@@ -147271,7 +147271,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "5fb0ac45-a9d2-5159-8408-4dafc9f08f04")
 	)
 	(segment
@@ -147280,7 +147280,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "60b14d85-c209-50ac-aad0-dd9b64470312")
 	)
 	(segment
@@ -147289,7 +147289,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "61399078-257a-5b0b-8d59-cb4ce7843e7b")
 	)
 	(segment
@@ -147298,7 +147298,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "6267dc3e-8c06-5651-b226-65db71195a49")
 	)
 	(segment
@@ -147307,7 +147307,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "6968f224-b396-512f-8f7d-2fea61c967a8")
 	)
 	(segment
@@ -147316,7 +147316,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "6a345fb1-5c03-528d-84d7-9ec2e50bd7cb")
 	)
 	(segment
@@ -147325,7 +147325,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "7649a1bf-f471-54ec-ac15-064bbd7defbc")
 	)
 	(segment
@@ -147334,7 +147334,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "78af563d-a537-5b7b-b83d-618cb67fbc7d")
 	)
 	(segment
@@ -147343,7 +147343,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "7e1b38f6-d007-54e6-a52f-9ce31bd176b3")
 	)
 	(segment
@@ -147352,7 +147352,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "8758f38f-4f1a-58c9-a10e-c2e7c733802e")
 	)
 	(segment
@@ -147361,7 +147361,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "87a18406-57f3-53f7-bd0d-6d500b4f04ba")
 	)
 	(segment
@@ -147370,7 +147370,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "87f2b489-18f9-5fd6-9b43-42a93180b9fd")
 	)
 	(segment
@@ -147379,7 +147379,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "89add7d3-0077-5f38-bcb6-6f35c03609b6")
 	)
 	(segment
@@ -147388,7 +147388,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "918ba054-595c-56e9-8703-b386a0fc548e")
 	)
 	(segment
@@ -147397,7 +147397,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "952ca0e5-556a-5766-b523-a2f528193953")
 	)
 	(segment
@@ -147406,7 +147406,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "9fb50c03-b0d9-5850-aa22-d9927083ea46")
 	)
 	(segment
@@ -147415,7 +147415,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "a06f955f-dc05-51cf-839d-9d0b9cc46cd9")
 	)
 	(segment
@@ -147424,7 +147424,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "a4f5cce2-4bdb-5ac0-9f22-31547f9bf84e")
 	)
 	(segment
@@ -147433,7 +147433,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "acfd9c0d-b36f-5286-9c88-1486e1f8f93b")
 	)
 	(segment
@@ -147442,7 +147442,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "bdb54dfa-3a87-53e6-9e25-1cbf9d609655")
 	)
 	(segment
@@ -147451,7 +147451,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "be736a1b-dc23-5ac6-91cb-cb7c5d65d67e")
 	)
 	(segment
@@ -147460,7 +147460,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "c0009445-b1ee-5faf-a95a-d4bb05389c44")
 	)
 	(segment
@@ -147469,7 +147469,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "c3c71630-9383-5b27-ba78-371fad83310d")
 	)
 	(segment
@@ -147478,7 +147478,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "c3d5a6ee-2de4-5d4a-810e-cb3d0b8b9a8e")
 	)
 	(segment
@@ -147487,7 +147487,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "c69ce38c-971b-5419-9398-9153899091ba")
 	)
 	(segment
@@ -147496,7 +147496,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "c80ebf89-d4c6-5475-ac71-c3edc4d451d7")
 	)
 	(segment
@@ -147505,7 +147505,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "cb35d9f6-75cf-50bf-a757-5923e32700c4")
 	)
 	(segment
@@ -147514,7 +147514,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "d37b3e50-8638-5b2e-aa97-606ad294a765")
 	)
 	(segment
@@ -147523,7 +147523,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "d8a0dc86-82bf-5cfe-ba6b-23556ad4993f")
 	)
 	(segment
@@ -147532,7 +147532,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "e085c55d-5632-5173-a0fe-dd23023daba6")
 	)
 	(segment
@@ -147541,7 +147541,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "e2d2f303-0706-5dcf-811c-13a74b147ca9")
 	)
 	(segment
@@ -147550,7 +147550,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "fc52380f-5a99-5fed-ab6c-bd9ff2d931f0")
 	)
 	(segment
@@ -147559,7 +147559,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "In2.Cu")
-		(net "CLK25_FRONT")
+		(net "REFCLK_FRONT")
 		(uuid "fd0c4b44-c780-5f33-b303-577a22ff55bc")
 	)
 	(segment
@@ -180657,7 +180657,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_OSC")
+		(net "REFCLK_OSC")
 		(uuid "9fc8fea9-8b1f-58da-a5a9-66ea00881a90")
 	)
 	(segment
@@ -180666,7 +180666,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "F.Cu")
-		(net "CLK25_OSC")
+		(net "REFCLK_OSC")
 		(uuid "c1b0ed51-f067-5233-a7e1-080eb4fb86d8")
 	)
 	(via
@@ -180677,7 +180677,7 @@
 		(locked yes)
 		(capping yes)
 		(filling yes)
-		(net "CLK25_OSC")
+		(net "REFCLK_OSC")
 		(uuid "bb3055d8-f69a-591c-9129-5c13919a9942")
 	)
 	(segment
@@ -180686,7 +180686,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_OSC")
+		(net "REFCLK_OSC")
 		(uuid "133dd9a7-b4e2-50d1-aaaa-8f2b49e4f867")
 	)
 	(segment
@@ -180695,7 +180695,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_OSC")
+		(net "REFCLK_OSC")
 		(uuid "960d9ece-eeb9-5b8b-8693-d52e450a30d2")
 	)
 	(segment
@@ -180704,7 +180704,7 @@
 		(width 0.09)
 		(locked yes)
 		(layer "B.Cu")
-		(net "CLK25_OSC")
+		(net "REFCLK_OSC")
 		(uuid "b05c6e33-2711-5bc9-afeb-c1c25c804ac9")
 	)
 	(segment
