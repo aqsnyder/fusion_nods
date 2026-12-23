@@ -47,7 +47,7 @@ Air reaches 430 cm²: every face that a ball of 2.5 mm radius touches from outsi
 ## What to know about it
 
 - **0.5 mm is needed.** With cells of 0.8 mm some gaps close, and one pod came out 1 °C warmer than the other.
-- **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.4 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
+- **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.4 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.8 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
 - **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 21.4 °C of warming make a screen of 70 °C.
 - **It leaves out** the sun, which can add *10 to 20 °C* to anything black, and the helmet mount, which takes a little heat away.

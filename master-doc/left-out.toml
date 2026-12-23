@@ -9,3 +9,4 @@
 "mechanical/ecad/README.md" = "How board outlines pass from the CAD model to KiCad and back. The sizes are with each board in chapter 7."
 "mechanical/optics/results/*.json" = "The numbers behind the pictures and the table of chapter 5."
 "order/upload.csv" = "The parts of appendix E once more, in the form a distributor's website reads."
+"order/climate.csv" = "The temperature range of every board part, read one by one. What came of it is in chapter 8."
