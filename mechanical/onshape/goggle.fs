@@ -758,7 +758,7 @@ function podCarrier(context is Context, id is Id)
             rbox(context, id + "a" + (k[0] ~ "1" ~ n), x0, x1, p1[0] - 3.2, a1, zb - 0.1, zb + 6, 1.5, "x");
             rbox(context, id + "a" + (k[0] ~ "2" ~ n), x0, x1, p2[0] - 2.8, a0 + 3, p2[1] - 2.3, zb + 2, 0.8, "x");
         }
-        rbox(context, id + "a" + ("foot" ~ n), s > 0 ? 8 : -19.4, s > 0 ? 19.4 : -8, a1 - 3, o + 50.3, zb - 3, zb, 1.5, "z");
+        rbox(context, id + "a" + ("foot" ~ n), s > 0 ? 8 : -20.4, s > 0 ? 20.4 : -8, a0, o + 50.3, zb - 5.5, zb, 1.5, "z");     // all the pods' weight bends these
     }
     for (var s in [1, -1])                          // eye-spacing pins, reamed through both lugs in one setup
         for (var q in [p1, p2])
@@ -766,11 +766,16 @@ function podCarrier(context is Context, id is Id)
     prism(context, id + "c" + "slope", "x", [[p1[0] + 4.5, zb + 6.01], [a1 + 1, zb + 1.5], [a1 + 1, zb + 7], [p1[0] + 4.5, zb + 7]], -51, 51);
     block(context, id + "c" + "gap", -51, 51, a1 - 2, f0 + 1.4, zb - 0.2, zb + 7);          // lets the rear cover come back and up, with the pods in place
     for (var i = 0; i < 4; i += 1)
+    {
         sink(context, id + "c" + ("s" ~ i), "z", ARM[i][0], ARM[i][1] + o, zb - 3, 1, zb + 1, M25);
+        cylZ(context, id + "c" + ("sb" ~ i), ARM[i][0], ARM[i][1] + o, zb - 6, zb - 2.99, 2.75);
+    }
+    for (var s in [1, -1])                          // for a lanyard to the helmet
+        cylX(context, id + "c" + ("cord" ~ s), p1[0] + 5.5, zb + 2.9, s > 0 ? 45 : -52, s > 0 ? 52 : -45, 1.6);
     for (var i = 0; i < 2; i += 1)
         cylZ(context, id + "c" + ("d" ~ i), DOWEL[i][0], DOWEL[i][1] + o, zb - 4, zb + 1, 1.0);
     finish(context, id);
-    label(context, B(id), "FN-125", "Pod carrier", C_AL2, "Aluminium 6061-T6", AL);
+    label(context, B(id), "FN-125", "Pod carrier", C_AL2, "Aluminium 7075-T651", 2.81);
 }
 
 // places of the shoe's four screws, [x, f]
@@ -797,16 +802,16 @@ function mountBridge(context is Context, id is Id)
     const eye = V(context, "lens_front") - 6.5;
     const seen = V(context, "cam_z") + 2.7;
     const line = function(f) { return seen + 0.4557 * (f - eye); };
-    prism(context, id + "a" + "p", "x", [[o + 41.6, zt], [eye + (zt - seen) / 0.4557, zt], [e, line(e)], [e, zs], [back, zs], [back - 7, zt + 2], [o + 41.6, zt + 2]], -16.5, 16.5);
+    prism(context, id + "a" + "p", "x", [[o + 40.4, zt], [eye + (zt - seen) / 0.4557, zt], [e, line(e)], [e, zs], [back, zs], [back - 2.5, zt + 4], [o + 41.4, zt + 4], [o + 40.4, zt + 3]], -16.5, 16.5);
     opFillet(context, id + "r", { "entities" : qParallelEdges(qCreatedBy(id + "a", EntityType.EDGE), vector(0, 0, 1)), "radius" : 3 * mm });
     // weight relief from above, closed by the shoe's base: half width, from, to, floor
-    const relief = [[10, back + 1.6, g + 3.5, zt + 1.5], [13.6, g - 3.4, g + 3.5, zt + 1.5], [13.6, g + 2, g + 7, line(g + 7) + 1.4], [8.5, o + 45, back - 1.4, zt + 1.5]];
+    const relief = [[10, back + 1.6, g + 3.5, zt + 2], [13.6, g - 3.4, g + 3.5, zt + 2], [13.6, g + 2, g + 7, line(g + 7) + 1.4], [8.5, o + 45, back - 4, zt + 2.2]];
     for (var i = 0; i < size(relief); i += 1)
         rbox(context, id + "c" + ("w" ~ i), -relief[i][0], relief[i][0], relief[i][1], relief[i][2], relief[i][3], zs + 1, 1.5, "z");
     const holes = shoeScrews(context);
     for (var i = 0; i < 4; i += 1)
     {
-        cylZ(context, id + "c" + ("h" ~ i), FOOT[i][0], FOOT[i][1] + o, zt - 1, zt + 3, 1.35);
+        cylZ(context, id + "c" + ("h" ~ i), FOOT[i][0], FOOT[i][1] + o, zt - 1, zt + 5, 1.35);
         cylZ(context, id + "c" + ("b" ~ i), FOOT[i][0], FOOT[i][1] + o, zt + 2, zs + 1, 2.8);
         cylZ(context, id + "c" + ("t" ~ i), holes[i][0], holes[i][1], zt - 1, zs + 1, 1.15);          // No. 4-40, for the shoe
     }
@@ -814,7 +819,7 @@ function mountBridge(context is Context, id is Id)
     for (var s in [1, -1])                          // pivots of the lens flaps, M3
         cylX(context, id + "c" + ("fp" ~ s), FLAP[0] + o, FLAP[1], s > 0 ? 9 : -17, s > 0 ? 17 : -9, 1.25);
     finish(context, id);
-    label(context, B(id), "FN-126", "Mount bridge", C_AL2, "Aluminium 6061-T6", AL);
+    label(context, B(id), "FN-126", "Mount bridge", C_AL2, "Aluminium 7075-T651", 2.81);
 }
 
 // the finished housing with all that is in it to its place, and the brackets to it
