@@ -27,10 +27,10 @@ DSP-5, ENV-1 to ENV-13. What it has to survive is on its own page, [Toughness](t
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-Version v0.13 of 2026-12-23: 255 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+Version v0.14 of 2026-12-23: 256 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
 their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. A second
 assembly, *Goggle on the helmet*, hangs the goggle on its mount and lets it flip up. How it is
-built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 92
+built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 94
 part numbers, or who can make it:
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
@@ -46,22 +46,22 @@ part numbers, or who can make it:
 | Thermal core | Slides in from behind. An O-ring closes round its lens, behind the germanium window. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
 | Display pod, two alike | Machined body and cover. The screen is bonded to a carrier. The three lenses sit in a cell that turns in an M37 x 0.75 thread to focus, with an O-ring behind it. A set screw on a nylon pellet gives the slide its drag |
 | Covers | Rear, bottom and pods 1.2 mm, buttons 1.8 mm. Each plugs into its opening with a rim that carries an O-ring; the screws stand outside the ring |
-| Lens flaps | Nylon, one before each camera, each with a 1.5 mm hole ([aiming](aiming.md#iron-sights-and-the-flaps)). They turn on shoulder screws and stay where a spring holds them |
+| Lens flaps | Nylon, one before each camera: the right one with a 1.5 mm hole for [iron sights](aiming.md#iron-sights-and-the-flaps), the left one with a [near lens](low-light.md#close-work) for hands and maps (D-83). Either fits either side. They turn on shoulder screws, a spring holds them where they are put, and open they lie flat over the housing's front |
 | Battery pack | Tray and lid milled from 6061, bent along the helmet. Four 21700 cells, board E, a USB-C socket under a screw cap, a valve that lets gas out. Hook and loop holds it on the helmet |
 | Helmet mount | Wilcox G24 on an Ops-Core FAST SF, size L (D-27), through a bought dovetail shoe on the bridge |
 
 | Result | |
 |---|---|
-| Head-unit mass, every modelled part | *444 g with the battery plug in it, 432 g without* |
-| With coating, adhesive, solder and grease | *445 to 455 g* (MEC-1) |
+| Head-unit mass, every modelled part | *445 g with the battery plug in it, 433 g without* |
+| With coating, adhesive, solder and grease | *446 to 456 g* (MEC-1) |
 | Balance point | *66 mm ahead of the eyes and 5 mm above them, 2 mm ahead of the mount's hinge* (MEC-3) |
-| Pull on the neck | *444 g at 66 mm: about a fifth less than an [AN/PVS-31A](pvs-31a.md)* |
+| Pull on the neck | *445 g at 66 mm: about a fifth less than an [AN/PVS-31A](pvs-31a.md)* |
 | Size at 64 mm eye spacing | 110 mm wide, 115 mm long, 84 mm high with the shoe. The camera windows stand 92 mm, the thermal window 104 mm and the front of the shoe 125 mm ahead of the eyes |
 | Battery pack with its plug | *419 g*, 107 mm wide, 108 mm high, 37 mm deep |
 
-| Check on v0.13 | Result |
+| Check on v0.14 | Result |
 |---|---|
-| Overlaps between solids, inside each unit and at 58, 64 and 72 mm | None |
+| Overlaps between solids, inside each unit, at 58, 64 and 72 mm and on the flaps' way from open to closed | None |
 | All five KiCad boards against every part around them | 508 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
 | Thinnest walls | 0.40 mm in two small places: at the front end of the camera cells and under the wire groove of the spot light. The rest is 0.55 mm or more |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
@@ -80,8 +80,8 @@ sacrifice function for form" (D-63). So an edge was only rounded where that also
 | Battery cable, in all, and loose at the hinge | 579 mm, 125 mm | *390 mm, 95 mm* |
 | Sides the housing is machined from | Six | Five |
 | Width of the block it is cut from | 109 mm | 100 mm |
-| Load downwards at which the mount bridge starts to bend | 271 g | *350 g* |
-| Weight with the plug | 447 g | *444 g* |
+| Load downwards at which the mount bridge starts to bend | 271 g | *360 g* |
+| Weight with the plug | 447 g | *445 g* |
 
 **What is still a box, and why:**
 
@@ -121,7 +121,7 @@ of medium size. Helmet and mount are known to 2 or 3 mm.
 ![Flipped up, seen from the wearer's right](assets/img/exploded/worn-up.png)
 
 **The balance.** An AN/PVS-31A weighs [less than 450 g](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf),
-and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 444 g at 66 mm pull *about a fifth less*. The battery pack hangs about 224 mm behind
+and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 445 g at 66 mm pull *about a fifth less*. The battery pack hangs about 224 mm behind
 the eyes and pulls the other way. Its 419 g take the place of dead weight: Ops-Core's own [counterweight kit](https://tnvc.com/shop/ops-core-counterweight-kit/) holds up to 385 g.
 
 ### The battery cable
@@ -145,7 +145,7 @@ in all, *95 mm* of it loose beside the mount's hinge. When the goggle flips up t
 ## Making the parts
 
 [`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts) holds what a shop needs: a STEP file
-for each of the 27 parts to make, and a drawing for each of the 23 metal ones with threads, fits, tolerances, finish and the
+for each of the 28 parts to make, and a drawing for each of the 23 metal ones with threads, fits, tolerances, finish and the
 faces to keep bare. Every hole in the STEP files is named on its drawing. The cast silicone and the printed flaps need no drawing.
 
 The fits that decide whether the goggle works:
@@ -198,18 +198,20 @@ turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and
 
 To get at the core later, both pods come off first with their carrier, by four screws; the dowels put it back in the same place. The battery plug has to be out for that.
 
+**The flaps.** The near lens goes into its flap from behind, its hollow side to the camera, bedded in silicone. Each flap then takes its shoulder screw and spring. Decide first which eye aims: the flap with the hole belongs before that one.
+
 **The battery pack.** Slide board E down until its USB socket is in the wall, then its two screws. The cells go in welded together. The lid's eight screws draw it onto its O-ring.
 
 ## How warm it gets
 
-The whole outside is the heat sink. In still air the housing stands *19 °C* and the screens *21.4 °C* above the air around them with a night picture, *12 and 13.5 °C* in a light breeze. The whole table, with
+The whole outside is the heat sink. In still air the housing stands *21 °C* and the screens *22 °C* above the air around them with a night picture, *13 and 14 °C* in a light breeze. The whole table, with
 what each part allows, is on [Toughness](toughness.md#cold-and-heat). It comes from a [calculation of the whole head unit](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)
-in 2.2 million cells; a 7.8 W heater in the machined housing and a few thermocouples will replace it.
+in 2.3 million cells; a 7.8 W heater in the machined housing and a few thermocouples will replace it.
 
 - **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. Without the pads the converter for the FPGA's core was simulated at *114 °C*; 105 °C is allowed (Q-60).
 - **The cameras** give off about 1 W each. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
-- **The infrared lights** add *4 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).
+- **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).
 
 ## What is still a guess
 
@@ -251,7 +253,7 @@ If the night test speaks for it (D-81, Q-27), the housing keeps its outside, and
 ## Mass budget (head unit)
 
 {: .guess }
-Model v0.13: volume times density for made parts, catalogue masses for bought ones. A scale replaces both. The rows are rounded.
+Model v0.14: volume times density for made parts, catalogue masses for bought ones. A scale replaces both. The rows are rounded.
 
 | Item | Mass |
 |---|---|
@@ -265,12 +267,12 @@ Model v0.13: volume times density for made parts, catalogue masses for bought on
 | Two pods: body, cover, carrier and cell 32 g, lens with its glass 18 g, eyecup 3 g, screen, board, pads and screws 5 g each | 116 g |
 | Eye-spacing pins | 8 g |
 | Boards A, C, F, flexes, cables, boots, lights, pads, keys, seals | 19 g |
-| Lens flaps with their screws | 7 g |
+| Lens flaps with their screws and the near lens | 8 g |
 | Battery socket with its nut and wires | 9 g |
 | Battery plug with its elbow | 12 g |
 | Mount shoe with its screws | 16 g |
 | Housing screws and dowels | 7 g |
-| **Total** | **444 g as modelled; 445 to 455 g with coating, adhesive, solder and grease** |
+| **Total** | **445 g as modelled; 446 to 456 g with coating, adhesive, solder and grease** |
 
 The battery pack: four cells 284 g, tray 62 g, lid 39 g, socket and plug 20 g, the rest 14 g.
 
@@ -282,7 +284,7 @@ into `mechanical/ecad/`, with the Onshape version they came from, and the KiCad 
 
 [`fit.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/fit.py) brings the finished board back. It checks
 each component's 3D model against every part of the goggle around it, then puts the board with all its components into the
-Onshape assembly. On v0.13:
+Onshape assembly. On v0.14:
 
 | Board | Components checked | Closest to a part it must not touch |
 |---|---|---|

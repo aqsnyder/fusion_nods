@@ -25,7 +25,7 @@ import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
-REV, DATE, MODEL = "0.1", "2026-12-23", "v0.13"
+REV, DATE, MODEL = "0.1", "2026-12-23", "v0.14"
 MATERIAL = {"6061": ("Aluminium 6061-T6", 2.70), "7075": ("Aluminium 7075-T651", 2.81)}
 FINISH = "Fine bead blast, black hard anodise (MIL-A-8625 type III, class 2), 0.025 thick"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -677,8 +677,8 @@ PARTS = {  # number: (name, studio, how to draw it, sheet size, scale, and the m
     "FN-131": ("Battery tray", "pack", fn_131, "A1", "2 : 1"), "FN-132": ("Battery lid", "pack", fn_132, "A1", "2 : 1"), "FN-135": ("Charging cap", "pack", fn_135, "A3", "4 : 1"),
     "FN-136": ("Socket chamber cap", "head", fn_136, "A3", "6 : 1"), "FN-137": ("Key plate", "head", fn_137, "A3", "3 : 1"), "FN-138": ("Vent cover", "pack", fn_138, "A3", "5 : 1"),
 }
-# made from the STEP file alone: cast in silicone, or printed in nylon (FN-140)
-PLAIN = {"FN-105": "pod", "FN-109": "head", "FN-114": "head", "FN-140": "head"}
+# made from the STEP file alone: cast in silicone, or printed in nylon (FN-140, FN-141)
+PLAIN = {"FN-105": "pod", "FN-109": "head", "FN-114": "head", "FN-140": "head", "FN-141": "head"}
 
 
 def fetch(numbers):

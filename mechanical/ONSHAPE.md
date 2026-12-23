@@ -40,7 +40,7 @@ Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought 
 cd mechanical/onshape
 python3 layout.py                              # the stack-up with its values; no Onshape needed
 python3 model.py push                          # variables and the four part studios; "push head" for one
-python3 model.py clash                         # solid overlaps inside each unit and at 58, 64 and 72 mm
+python3 model.py clash                         # solid overlaps inside each unit, at 58, 64 and 72 mm, and on the way of the two lens flaps
 python3 model.py walls 0.55                    # walls of made parts thinner than this, mm
 python3 seal.py head 0.6                       # ways in for water wider than this, mm; also pod, pack
 python3 together.py                            # can it be put together: parts and screwdrivers in the way, step by step
@@ -52,8 +52,8 @@ python3 ../aiming/aim.py --check               # a rifle with a red dot in front
 python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
 python3 ../strength/strength.py                # does it hold? strength/README.md, seven minutes
 python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour
-python3 layout.py version "v0.13" "what changed"
-python3 boards.py v0.13                        # outlines and part positions for KiCad, in mechanical/ecad/
+python3 layout.py version "v0.14" "what changed"
+python3 boards.py v0.14                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
@@ -116,3 +116,4 @@ After a change to the model or a board: run `export.py`, `helmet.py --check`, `d
 | v0.11 | `611d80b024c41e5bf05e5c2b` | 2026-12-23 | The cameras stand level with the eyes, in front of the screens (D-59). Everything is sealed for 20 m of water: O-rings in place of liquid gasket, windows before all cameras, silicone boots on the pod cables, a port for the leak test (D-66). The battery pack holds four cells in a metal case that follows the helmet (D-60, D-67). The battery cable plugs in under the mount's arm, in the hollow bridge (D-65), and the goggle's outer edges are rounded where that helps (D-63). Pod carrier and bridge in 7075, hardened pins (D-68), lens flaps (D-69). Every made part changed. 443 g with the plug, 431 g without |
 | v0.12 | `4bcd464f59c4cfe48d59e200` | 2026-12-23 | Not used. Like v0.13, but a corner of the raised place under board E's charger stood 0.3 mm out of the battery tray's outside |
 | v0.13 | `a0ffc8b08d86ae9e75e50794` | 2026-12-23 | The lens cell meets its focus stop before the glass reaches the screen, with 0.19 mm of air left. All five boards placed again with their changes: board D takes its screen down in the right order when the plug is pulled (D-71), board E charges four cells at 1.5 A over a soft pad to a raised place in the tray (D-72), new battery connectors, no part that is ending. Pod body and battery tray changed. 444 g with the plug, 432 g without |
+| v0.14 | `f1cec1304f6e59c44e51e1c9` | 2026-12-23 | Two kinds of lens flap (D-83): the left one, FN-141, holds a near lens for hands and maps, FN-368, the right one keeps its 1.5 mm hole for iron sights, and either fits either side. Their hinge moved 2.6 mm forward and 0.8 mm up, so that both lie flat over the housing when open, clear of the pod carrier. Mount bridge and flaps changed, no other part and no board. `model.py clash` turns both flaps from open to closed as well. 445 g with the plug, 433 g without |

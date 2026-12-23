@@ -87,13 +87,14 @@ One press puts the goggle into aim mode, another takes it back (AIM-3).
 
 ## Iron sights and the flaps
 
-An iron sight and the target can't both be sharp for a wide open lens. So each low-light window has a flap with a 1.5 mm hole, moved by hand and held by a spring. Behind it the
+An iron sight and the target can't both be sharp for a wide open lens. So the window on the side one aims with has a flap with a 1.5 mm hole, moved by hand and held by a spring. Behind it the
 rifle's front sight at 0.65 m is blurred over *2.2 mrad* instead of 8.7, and the target stays sharp. Other goggles use a [cover of the same kind](https://tnvc.com/shop/phokus-hoplite-nvg-focusing-cover/).
+The flap before the other window holds a [near lens for hands and maps](low-light.md#close-work) (D-83). As built, the hole is on the right. For the left shoulder the two are swapped, one screw each.
 
-![The front of the goggle with both flaps closed](assets/img/exploded/flaps.png)
+![The front of the goggle with both flaps closed: the near lens on the wearer's left, the small hole on the right](assets/img/exploded/flaps.png)
 
 The price is light: the hole lets through *a sixteenth*. That does for dusk, a full moon or the goggle's own infrared light, not for starlight. It also narrows
-the picture: full light within 18° of its middle, nothing beyond 22°. The closed flaps cover the windows on the way, and near work such as a map or a knot is sharp through them from *about 1.4 m* on.
+the picture: full light within *14°* of its middle, half of it at *18°*, nothing beyond *22°*. Closed, both flaps cover the windows on the way. For a red dot sight both stay open.
 
 ## Scopes
 

@@ -21,18 +21,44 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
-The two cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of them (D-59). Each is focused once, on the bench, at 12 m: *from 6 m on everything is
-sharp* in a pixel of the binned picture. Nearer things get sharp through the flap in front of the window, whose 1.5 mm hole lets a sixteenth of the light
-through ([aiming](aiming.md#iron-sights-and-the-flaps)).
+The two cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of them (D-59). Each is focused once, on the bench, at 12 m, and is sharp
+*from 4 m on* without anything to turn. Nearer things get sharp through the flaps in front of the windows: [close work](#close-work).
 
 Heat and cold move the focus, because the metal round a lens [grows more than its glass](https://www.edmundoptics.co.uk/resources/application-notes/optics/an-introduction-to-passive-athermalization/).
-Between a goggle in the snow and one in the desert the cameras go from *-20 to 69 °C*. At either end the sensor would stand *4 to 10 µm* from where it
+Between a goggle in the snow and one in the desert the cameras go from *-19 to 70 °C*. At either end the sensor would stand *4 to 10 µm* from where it
 belongs. In the heat the cameras would focus at *3 to 5 m* instead of 12 m, and blur far things over *one to two pixels* of the night picture. Lenses for outdoor
 cameras are often built to cancel this; whether this one is, its maker doesn't say. The first sample has to show it (Q-84).
 
 The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on 0.37 times the sensor area,
 f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*. The signal stands *1.2 times* less far above
 the noise for it at a quarter moon and *1.1 times* in starlight, where fewer pixels for the same piece of the scene also bring less noise of their own.
+
+## Close work
+
+An AN/PVS-31A is turned by hand to 45 cm for a map or a knot. Our cameras sit behind sealed windows and have no ring to turn, so each window has a flap instead, and
+the two flaps do different things (D-83, [picture](aiming.md#iron-sights-and-the-flaps)):
+
+![Bars that show at which distances things are sharp: from 4 m on with the flap open, from 41 to 47 cm through the near lens, from 1.4 m on through the small hole, and an AN/PVS-31A focused far from 19 m on and turned to 45 cm from 44 to 46 cm](assets/img/optics-near.png)
+
+- **Near lens, in the left flap.** A weak spectacle lens of +2.25, as in reading glasses. Hands, maps and a weapon's controls are sharp *41 to 47 cm* ahead of the goggle, which is
+  *50 to 56 cm* from the eyes, and hardly any light is lost.
+- **Small hole, in the right flap.** 1.5 mm wide. Everything is sharp *from 1.4 m on*, and the front sight of a rifle nearly so, but only *a sixteenth* of the light gets through. That is for
+  [iron sights](aiming.md#iron-sights-and-the-flaps), or for the ground at one's feet with the goggle's own infrared light on.
+
+With one near lens closed, the left eye sees what is near and the right eye what is far. Contact lenses are worn that way too, as
+[monovision](https://en.wikipedia.org/wiki/Monovision). Both flaps fit either side, on one screw each, so someone who aims with the left eye swaps them, and someone without iron sights
+puts a near lens before both eyes.
+
+The rims of the picture are softer. A flat map at 45 cm is blurred over *less than a pixel* of the night picture in the middle, *two* at 20° and *five* at the left and right edge.
+Heat doesn't fit what is so near: the thermal camera sits 31 mm beside each low-light camera, so a warm hand glows *4°* beside itself. For close work the goggle is set to low light only (SYS-3).
+
+{: .guess }
+Ray traced in [`near.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/near.py), in light from 486 to 850 nm. Not tried yet. Which strength suits is a matter of arms and
+habits, and ready-made reading glasses held before the first camera will tell (Q-92). Steiner sold the same idea for the PVS-31's own lenses, sharp at 20 to 24 inches:
+the [Refocus Lens](https://www.steiner-optics.com/node/314), since ended.
+
+The lens is an ordinary one: polycarbonate, which doesn't shatter, with a hard coat, *from $9* at [Zenni](https://www.zennioptical.com/polycarbonate-lenses), cut round to 20 mm by an optician and glued
+into the flap. It stands in front of the sapphire window, outside every seal, so a scratched one costs a flap and no water gets in.
 
 ## SiOnyx XRB-1350S option
 
@@ -90,7 +116,7 @@ What it would change in the goggle:
   3.8 V that is there. It draws *0.33 A* of that, a little more than the 0.3 A that board A plans for.
 - **FPGA.** Its 1280 x 1024 pixels are fewer than the night picture that is taken already, so numbers and tables change and the path doesn't. Open is how fast its rows come: the
   FPGA holds 90, so they have to come over nearly the whole time between two pictures, or wait in the LPDDR4 (Q-26).
-- **Heat.** In the desert our cameras get *69 °C* warm, 4 °C more than this one is made for.
+- **Heat.** In the desert our cameras get *70 °C* warm, 5 °C more than this one is made for.
 
 So this is the one to test (D-81), beside the IMX585, on the same night (Q-27). It needs no other lens for that, and with SiOnyx's development kit no FPGA either. Nothing in the
 goggle has to be drawn again before that test has shown the difference.
