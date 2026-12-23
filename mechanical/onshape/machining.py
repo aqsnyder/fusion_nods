@@ -565,7 +565,7 @@ def fn_131(p):
     p.opening("Opening for the lid FN-132", "xz", [-43.8, 43.8, -45.8, 45.8], 3.8, (inside, P(5, 16, 45.8), (8, -12)))
     p.size("Seats of the four cells, side by side 11.10 and 32.80 from the middle, below A 3.85 and 8.05", f"4 x {p.dia(21.9)} \u00b10.1 x 70.8", (across, P(11.1, 1.25, 10), (6, 22)), (across, P(-32.8, -2.95, 10), (-9, 19)))
     p.size("Wall all round and under the cells", "1.20 \u00b10.1", (across, P(20, -1.6, 10), (6, -12)))
-    p.size("Hole for the battery socket FN-343, Fischer UltiMate UR02 size 07. The flat keeps it from turning: it faces the cells", "\u23009.10 +0.10 / 0, 8.00 +0.10 / 0 over the flat", (inside, P(48.2, -4.3, -26.3), (12, -22)))
+    p.size("Hole for the battery socket FN-367, Fischer UltiMate UR02 size 07. The flat keeps it from turning: it faces the cells", "\u23009.10 +0.10 / 0, 8.00 +0.10 / 0 over the flat", (inside, P(48.2, -4.3, -26.3), (12, -22)))
     p.size("Panel with that hole: the maker allows 3.5 at most. Below, where the socket's O-ring seals, flat 0.03, Ra 1.6", f"{p.apart('z', -26.3, -28.3)} \u00b10.05", (chamber, P(48.2, 0.9, -27.3), (-20, -9)))
     p.size("Chamber for the socket and its wires, square to the panel 0.05. The cap's O-ring FN-366 seals in it: Ra 0.8, first edge behind the thread 45\u00b0, then R0.3", f"{p.dia(13.6)} +0.05 / 0", (chamber, P(48.2, 2.5, -34), (-21, 9)))
     p.size("Thread for the chamber's cap FN-136", "M15 x 0.5 - 6H x 4.4", (chamber, P(48.2, 2.9, -45), (-21, 9)))

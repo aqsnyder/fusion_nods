@@ -61,17 +61,14 @@ cells. Nothing is ordered.
 | Function | Part | Setting |
 |---|---|---|
 | Protection, balancing, fuel gauge | TI BQ28Z610-R1, two CSD17577Q3A, 5 A fuse (D-36) | 4.25 V and 2.6 V per cell, 4 A discharge |
-| Charging from 5 V USB-C | TI BQ25886 (D-35) | 1.0 A to 8.4 V, or 8.2 V by a solder bridge |
+| Charging from 5 V USB-C | TI BQ25886 (D-35, D-72) | 1.5 A to 8.4 V, or 8.2 V by a solder bridge |
 | Output to the head unit | TI TPS259571 (D-37) | 2.24 A limit, off below 5.3 V |
 
 The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 8 h* on nine tenths of the four cells' energy.
 
-Four cells ask three things of its next revision:
-
-- **More charging current.** They take *about 12 h* at 1.0 A, and the charger stops itself after 12 h. The charger is simulated at 91 °C at 1.0 A in 35 °C
-  air, with nothing to touch. The case is metal now, so a soft pad to it is the way to 1.5 A or more (Q-40).
-- **The gauge's capacity,** twice one cell's (Q-43).
-- **A cable connector for the cold.** The JST GH is made for -25 °C and warmer; the Molex Pico-EZmate of the other boards goes to -40 °C.
+Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
+of 56 x 15 mm. With nothing to touch, the charger would reach the 120 °C at which it slows itself down. So a soft pad under it leads the
+heat into the metal tray: *63 °C* in 35 °C air, simulated (D-72, Q-40). The capacity to set in the gauge is twice one cell's (Q-43).
 
 ### The battery cable and its plugs
 
@@ -84,9 +81,10 @@ Where it runs: [mechanical](mechanical.md#the-battery-cable).
   ground and 100 ohm in each line keep what is left away from the microcontroller.
 - **The pack's open socket carries the voltage,** up to 8.4 V, limited to 2.24 A. So its contacts are the hidden, female ones, and the pins stand in the cable's
   end, which is dead once it is pulled out.
-- **Pulling the plug with the goggle running** takes the screens' supplies down in the wrong order: 1.8 V goes first, in under a
-  millisecond on a white picture (Q-75). Switch the goggle off first. Board D gets a circuit against it before it is ordered, because
-  a tripped pack does the same.
+- **Pulling the plug with the goggle running** does the screens no harm. Without a circuit against it their 1.8 V would go first, in under a millisecond on
+  a white picture, and the wrong order can damage them (PWR-3). So each screen board keeps 440 uF behind a switch that lets nothing back out, and takes its
+  supplies down in the maker's order by itself, in 3 ms (D-71). It works for a pulled pod cable and a tripped pack too. Ten simulated cases:
+  [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md#simulation).
 
 In the [mechanical model](mechanical.md) the four cells stand side by side across the back of the helmet, with board E below them.
 
