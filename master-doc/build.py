@@ -22,6 +22,7 @@ import os
 import pathlib
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tomllib
@@ -367,10 +368,35 @@ def print_pdf(text, to):
                    check=True, capture_output=True, timeout=600)
 
 
+def unswell(w):
+    """Chromium unpacks every PNG to full colour. Put each back as its file holds it: a fifth less to send by mail, and no pixel changes."""
+    from pypdf.generic import ArrayObject, ByteStringObject, DictionaryObject, NameObject, NumberObject, StreamObject
+    held = {}
+    for name in set(re.findall(r'img/([^"]+\.png)"', (OUT / "master.html").read_text(encoding="utf-8"))):
+        raw, at, chunks = (OUT / "img" / name).read_bytes(), 8, {}
+        while at < len(raw):
+            size, kind = struct.unpack(">I4s", raw[at:at + 8])
+            chunks[kind] = chunks.get(kind, b"") + raw[at + 8:at + 8 + size]
+            at += 12 + size
+        if b"PLTE" in chunks:
+            held[hashlib.sha256(Image.open(OUT / "img" / name).convert("RGB").tobytes()).digest()] = chunks
+    for o in w._objects:
+        if isinstance(o, StreamObject) and o.get("/Subtype") == "/Image" and o.get("/Filter") == "/FlateDecode":
+            png = held.get(hashlib.sha256(o.get_data()).digest())
+            if png:
+                bits, colours = NumberObject(png[b"IHDR"][8]), png[b"PLTE"]
+                o._data = png[b"IDAT"]
+                o[NameObject("/BitsPerComponent")] = bits
+                o[NameObject("/ColorSpace")] = ArrayObject([NameObject("/Indexed"), o.raw_get("/ColorSpace"), NumberObject(len(colours) // 3 - 1), ByteStringObject(colours)])
+                o[NameObject("/DecodeParms")] = DictionaryObject({NameObject("/Predictor"): NumberObject(15), NameObject("/Colors"): NumberObject(1), NameObject("/BitsPerComponent"): bits,
+                                                                  NameObject("/Columns"): o["/Width"]})
+
+
 def finish(pdf, to, pages):
-    """Bookmarks of our own, because Chromium's repeat some headings, and the title."""
+    """Bookmarks of our own, because Chromium's repeat some headings, the title, and the pictures as small as they were."""
     from pypdf import PdfReader, PdfWriter
     w = PdfWriter(clone_from=PdfReader(pdf))
+    unswell(w)
     w._root_object.pop("/Outlines", None)
     for c in chapters():
         top = w.add_outline_item(f"{'Appendix ' if c.appendix else ''}{c.label}. {c.title}", pages[f"c-{c.key}"] - 1)
@@ -550,7 +576,8 @@ def main():
     print_pdf(build_html(pages), OUT / "first.pdf")
     finish(OUT / "first.pdf", PDF, pages)
     (OUT / "first.pdf").unlink()
-    print(f"{PDF.relative_to(ROOT)}  {count} pages, {PDF.stat().st_size / 1e6:.1f} MB")
+    size = PDF.stat().st_size / 1e6
+    print(f"{PDF.relative_to(ROOT)}  {count} pages, {size:.1f} MB{', too large for many mailboxes (25 MB)' if size > 25 else ''}")
 
 
 if __name__ == "__main__":
