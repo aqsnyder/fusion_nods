@@ -24,7 +24,7 @@ disagree with this table, the table and the pages it links to hold.
 | 8.1, 9.3, 10.3 | One rigid pod per eye with lens, sensor, screen and eyepiece in line | Cameras and thermal core fixed in one housing, level with the eyes. The pods behind it hold only screen and lens ([Mechanical](mechanical.md)) |
 | 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The cameras stand 84 mm ahead of the eyes, so near things look a little larger ([Display and optics](display-optics.md)) |
 | 10.1 | 5.4-6.2 W, about 6 h on two cells | *5.7-7.5 W, 8.6-11.4 h* on four ([Power](power.md)) |
-| 10.2 | 580-610 g head unit | *443 g* as modelled, balanced 66 mm ahead of the eyes |
+| 10.2 | 580-610 g head unit | *444 g* as modelled, balanced 66 mm ahead of the eyes |
 | 10.3 | Splash level, no window before the thermal lens, target under 80 mm forward | 20 m of water, a window before every camera ([Toughness](toughness.md)) |
 | 11 | Six boards | The same six, with sizes from the model. In the goggle, board C is a flex ([Electronics and boards](boards.md)) |
 | 13 | $10.5-13k | *$17-21k* with ready-made lenses, sealed for 20 m of water ([Cost](cost.md)) |

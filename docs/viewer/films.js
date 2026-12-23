@@ -167,7 +167,7 @@ const look = (parts, az, el, room = ROOM, fov = 12) => (s) => { alone(s, parts(s
 const APART = scenes('apart', 'Taking the goggle apart', 0.33, (stage) => {
   const all = goggle(stage), parts = all.filter((p) => !p.of).length;
   const open = (s, share) => { alone(s, all); apartAll(s, share); };
-  const room = [0.04, 0.03, 0.96, 0.74], wide = (az, el) => (s) => { open(s, 1); return s.frame(all, az, el, room); };
+  const room = [0.04, 0.06, 0.96, 0.74], wide = (az, el) => (s) => { open(s, 1); return s.frame(all, az, el, room); };
   return [
     { title: 'The goggle as it is worn', text: 'A low-light camera straight ahead of each eye, the thermal core between them, one display pod for each eye.', seconds: 4, look: look(goggle, 20, 14), show: (s) => alone(s, all), turn: (u) => u * 4 },
     { title: 'Every part along the way it goes in', text: `${parts} parts. Each moves out the way it is fitted, so the picture is the order of assembly read from outside to inside.`, seconds: 7, over: 3.6, look: wide(36, 22), show: (s, k, u) => open(s, ease((u - 0.5) / 4.6)) },
@@ -243,7 +243,7 @@ const WORN = scenes('worn', 'On the helmet', 0.66, (stage) => {
       show: (s, k, u) => { alone(s, all); flip(s, s.worn.flip * (ease((u - 1.4) / 2.6) - ease((u - 5.8) / 2.6))); } },
     { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light camera looks out straight ahead of it, 84 mm further on. The helmet\'s brim stays 13 mm clear of the goggle.', seconds: 11, over: 2.4,
       look: (s) => { alone(s, all); return s.frame([...own, ...helmet(s, ['arm']), ...s.pick('wearer/Eye:left')], 82, 4, [0.12, 0.08, 0.88, 0.7]); }, show: (s, k, u) => { alone(s, all); s.cut(X, mix(140, eye, ease((u - 1.6) / 3.6)), solid); } },
-    { title: 'Power from the back of the head', text: 'The battery pack weighs 419 g, the goggle 443 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
+    { title: 'Power from the back of the head', text: 'The battery pack weighs 419 g, the goggle 444 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
       show: (s, k, u) => { alone(s, all); const e = ease(u / 1.6); s.cut(X, mix(eye, 140, e), e < 1 ? solid : []); s.fade(head, 1); power(s, (u - 1.8) * 1.1, { colour: '#4dabf7', strength: clamp(u - 1.8) }); } },
     { title: 'So far this is a design', text: 'Next, a printed housing goes on a real helmet. Metal is cut only when that fits.', seconds: 7, over: 3, look: look(() => all, -28, 10), show: (s) => alone(s, all), turn: (u, long) => 10 * ease(u / long) },
   ];

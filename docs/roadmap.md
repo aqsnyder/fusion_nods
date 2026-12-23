@@ -31,7 +31,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.13, 2026-12-23 ([Mechanical](mechanical.md)).
 - [x] Head, FAST SF helmet and G24 mount in the model, and the goggle moved clear of the brim to where the mount reaches it, 2026-12-22 ([on the helmet](mechanical.md#on-the-helmet), D-56).
 - [x] Cameras moved from the brow to eye height, so that a red dot on a rifle works through the goggle, 2026-12-23 (D-59, [Aiming with a gun](aiming.md)).
-- [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold and knocks at the mount, calculated part by part, with a list of what still falls short, 2026-12-23 ([Toughness](toughness.md)).
+- [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold, knocks at the mount and vibration, calculated part by part, with a list of what still falls short, 2026-12-23 ([Toughness](toughness.md)).
 - [x] Battery pack for four cells in a metal case, and its cable under the helmet mount, 2026-12-23 (D-60, D-65, D-67).
 - [x] Stock, price and state of every board part read, and the discontinued and ending ones swapped, 2026-12-23 ([Part forecast](part-forecast.md)).
 - [x] An FPGA for the cold on board A, a connector for the cold and 1.5 A of charging current for four cells on board E, a third supply contact to each screen, 2026-12-23 (Q-40, Q-59, D-72). Every KiCad tool has been run again and the boards are back in the model.

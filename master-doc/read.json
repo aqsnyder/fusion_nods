@@ -38,7 +38,7 @@
   },
   "docs/roadmap.md#0B: layout before buying (D-26)": {
    "on": "2026-12-23",
-   "version": "99bfaa00961ef1b1"
+   "version": "59aa77eff6a88aeb"
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
@@ -386,7 +386,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
-   "version": "2a77411d45f48448"
+   "version": "be595b9a74367134"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-23",
@@ -428,7 +428,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
-   "version": "2a77411d45f48448"
+   "version": "be595b9a74367134"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-23",
@@ -480,7 +480,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
-   "version": "2a77411d45f48448"
+   "version": "be595b9a74367134"
   }
  },
  "A": {},
