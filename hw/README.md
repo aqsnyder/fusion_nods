@@ -34,14 +34,17 @@ hw/
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
-  tools/                           front-page and title-block scripts from the template, and two of our own:
+  tools/                           front-page and title-block scripts from the template, and four of our own:
     boardphotos.py                 a picture of every board, for the documentation
     standins.py                    our own 3D models of parts whose maker's model may not be passed on
+    partfields.py                  copies part numbers from the schematic onto a finished board, after a swap that fits the same pads
+    padheat.py                     a board's heat with soft pads against metal, from <board>.pads.toml: kicad-physics can't describe them
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
     CHECKED.md                     what each of our own footprints was checked against
   <board>/                         one KiCad project per board
     <board>.physics.toml           loops, rails, heat, lines and their limits for kicad-physics
     <board>.physics/               its records, made from the committed board
+    <board>.pads.toml              soft pads for padheat.py, where a board has them
     <board>.spice.toml, .spice/    circuits and limits for kicad-spice, and its records
     assembly.json, assembly/       notes for kicad-assembly, and its drawings and pick list
     fab-rules.toml                 order settings, consigned parts and remarks for the fab package

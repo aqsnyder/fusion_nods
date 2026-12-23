@@ -4,8 +4,8 @@ Sits in the battery case at the rear of the helmet, under four 21700 cells: two 
 (D-60). It protects and balances the cells, measures their charge, charges them from USB-C and feeds the head unit 6.0 to
 8.4 V through a current limiter. The head unit can run while the pack charges.
 
-**Revision 0.1 is a draft for review. Nothing has been ordered.** The circuit choices are proposals D-35 to D-37
-in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 to Q-43.
+**Revision 0.1 is a draft for review. Nothing has been ordered.** The circuit choices are proposals D-35 to D-37 and D-72
+in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 and Q-43.
 
 ![Both sides of the board, drawn by KiCad](../../docs/assets/img/boards/battery-board.png)
 
@@ -96,11 +96,11 @@ Simulated from the board file with kicad-physics on 2026-12-23. Temperatures are
 | Cell + to cable at 2.24 A, copper only | about 40 mV; the ground return adds 4 mV |
 | R24 current reading | exact: both taps leave from its own pads |
 | Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 122 °C without its own protection. It lowers the current at 120 °C, so charging slows down* |
-| Charging at 1.5 A in the pack, soft pad to the tray | *65 °C at U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
+| Charging at 1.5 A in the pack, soft pad to the tray | *63 °C at U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
 | Head unit at 8 W from the cells | *49 °C at U3* |
 
 kicad-physics can't describe a soft pad, so [`hw/tools/padheat.py`](../tools/padheat.py) runs its solver with one put in, from
-`battery-board.pads.toml`: 1 mm thick, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under
+`battery-board.pads.toml`: a 1 mm sheet squeezed to 0.8 mm, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under
 U1, x −12.6 to −8.6 and y −3.6 to 0.5 from the board's middle, as drawn.
 
 Settings are in `battery-board.physics.toml`, records in `battery-board.physics/`. After a layout change:
@@ -126,14 +126,15 @@ committed records without them.
 
 ## Fit in the battery case
 
-Checked component by component against model v0.5.1 on 2026-12-22 with `mechanical/onshape/fit.py`: nothing touches
-that should not, and the closest part is the USB-C socket, 0.30 mm from the tray. The tallest part is 4.3 mm on top
-(J2, 5.0 mm allowed) and 2.8 mm on the bottom (F1, 4.0 mm allowed). Run the check again after a layout change.
+Checked component by component against the four-cell pack on 2026-12-23 with `mechanical/onshape/fit.py`: nothing touches
+that should not, and the closest part is the USB-C socket, 0.30 mm from the tray. That socket is the tallest part on top,
+3.3 mm, where 5.0 mm are free. On the bottom it is the fuse F1, 2.7 mm, 3.85 mm above the tray's floor. Run the check
+again after a layout change.
 
 ## Before ordering
 
-- Confirm D-35 to D-37.
-- R24 (Stackpole CSS1206FT3L00) was not in stock at DigiKey on 2026-12-22, with a 27-week lead time (Q-42).
+- Confirm D-35 to D-37 and D-72.
+- R24 is a Vishay WSLP12063L000FEA: 11,985 at DigiKey on 2026-12-23. The first drawing's Stackpole part had none until June 2027.
 - The footprints of U2, U3 and F1 were compared with the makers' files on 2026-12-22, see
   [`hw/lib/CHECKED.md`](../lib/CHECKED.md). U2's copper and paste are TI's own examples (data sheet, drawing
   4218895/B). Four open 0.2 mm vias sit under its paste, tented on both sides. TI recommends filled, plugged or tented

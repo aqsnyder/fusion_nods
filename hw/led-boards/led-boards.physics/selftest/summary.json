@@ -4,14 +4,14 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:41:52Z",
+ "generated": "2026-12-23T09:53:19Z",
  "board": {
   "file": "led-boards.kicad_pcb",
   "sha256": "ec8c5716b034dfc34d9eb4a13e9b7cdabf8d4268c665acb69ab5b71372b323d3",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
-   "dirty": true
+   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
+   "dirty": false
   }
  },
  "sidecar": {
@@ -29,8 +29,8 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-22T13:42:40Z",
-   "board_changed": true,
+   "record": "2026-12-23T09:41:52Z",
+   "board_changed": false,
    "newly_split": [],
    "no_longer_split": []
   },

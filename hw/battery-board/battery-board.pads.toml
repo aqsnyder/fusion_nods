@@ -1,5 +1,5 @@
 # The battery board with a soft pad between its lower side, under the charger U1, and a raised place of the metal tray (FN-131).
-# Read by hw/tools/padheat.py. Pad: t-Global TG-A6200, 6.2 W/mK, squeezed to 1 mm. The tray stands 6 K above the air outside
+# Read by hw/tools/padheat.py. Pad: t-Global TG-A6200, 6.2 W/mK, a 1 mm sheet squeezed to 0.8 mm. The tray stands 6 K above the air outside
 # (estimate: 0.9 W into a case that gives off about 0.15 W/K), and so does the air in the case.
 
 [[case]]
@@ -8,7 +8,7 @@ watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
 ambient_C = 41
 wall_C = 41
 h_W_m2K = 9
-pads = [{ side = "bottom", box = [-12.6, -3.6, -8.6, 0.5], mm = 1.0, W_mK = 6.2 }]
+pads = [{ side = "bottom", box = [-12.6, -3.6, -8.6, 0.5], mm = 0.8, W_mK = 6.2 }]
 
 [[case]]
 name = "The same without the pad"

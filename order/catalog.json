@@ -1,6 +1,6 @@
 {
  "checked_on": "2026-12-23",
- "source": "DigiKey, all parts in one list for the quantities to buy; other shops where the note says so.",
+ "source": "DigiKey for the quantities to buy, and LCSC for most of the capacitors; other shops where the note says so.",
  "parts": {
   "GRM155R71C104KA88D": {
    "checked": true,
@@ -22,23 +22,28 @@
    "stock": "997,232",
    "lifecycle": "Active, 17 weeks lead time"
   },
-  "GRM188R71E105KA12D": {
+  "C0603C105K3RACTU": {
    "checked": true,
    "distributor": "DigiKey",
-   "stock": "none shown",
-   "lifecycle": "Obsolete",
-   "note": "Discontinued.",
-   "substitute": "KEMET C0603C105K3RACTU, 25 V X7R, 674,671 at DigiKey"
-  },
-  "GRM21BR61E106KA73L": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-5523-1-ND",
+   "distributor_pn": "399-C0603C105K3RACTUCT-ND",
    "price": {
-    "1": 0.095
+    "1": 0.66,
+    "10": 0.402,
+    "100": 0.2697
    },
-   "stock": "1,426,376",
-   "lifecycle": "Active, 17 weeks lead time"
+   "stock": "674,543",
+   "lifecycle": "Active, 38 weeks lead time"
+  },
+  "GRM21BZ71E106KE15L": {
+   "checked": true,
+   "distributor": "LCSC",
+   "distributor_pn": "C237493",
+   "price": {
+    "1": 0.2447,
+    "50": 0.1885
+   },
+   "stock": "85,535",
+   "lifecycle": "In production"
   },
   "GRM1555C1H471JA01D": {
    "checked": true,
@@ -50,31 +55,38 @@
    "stock": "1,472,619",
    "lifecycle": "Active, 17 weeks lead time"
   },
-  "GRM155R61A105KE15D": {
+  "GRM155Z71A105KE01D": {
    "checked": true,
-   "distributor": "DigiKey",
-   "stock": "none shown",
-   "lifecycle": "Obsolete",
-   "note": "Discontinued.",
-   "substitute": "Murata GRM155Z71A105KE01D, 10 V X7R, 25,660 at LCSC"
-  },
-  "GRM21BR61A226ME44L": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-10746-1-ND",
+   "distributor": "LCSC",
+   "distributor_pn": "C528974",
    "price": {
-    "1": 0.187
+    "1": 0.0427,
+    "200": 0.0378
    },
-   "stock": "0, more expected 2027-03-23",
-   "lifecycle": "Active, 17 weeks lead time",
-   "substitute": "Murata GRM21BC81C226ME44L, 16 V X6S, 76,325 at LCSC"
+   "stock": "25,580",
+   "lifecycle": "In production"
   },
-  "GRM188R61A106KE69D": {
+  "GRM21BC81C226ME44L": {
    "checked": true,
-   "distributor": "DigiKey",
-   "stock": "not stocked",
-   "lifecycle": "Active, 19 weeks lead time",
-   "substitute": "Murata GRM188C81C106MA73D, 16 V X6S, 42,600 at LCSC"
+   "distributor": "LCSC",
+   "distributor_pn": "C258782",
+   "price": {
+    "1": 0.2322,
+    "50": 0.1854
+   },
+   "stock": "70,260",
+   "lifecycle": "In production"
+  },
+  "GRM188C81C106MA73D": {
+   "checked": true,
+   "distributor": "LCSC",
+   "distributor_pn": "C182375",
+   "price": {
+    "1": 0.0797,
+    "100": 0.0646
+   },
+   "stock": "38,600",
+   "lifecycle": "In production"
   },
   "GRM155R71H472KA01D": {
    "checked": true,
@@ -86,35 +98,40 @@
    "stock": "422,255",
    "lifecycle": "Active, 17 weeks lead time"
   },
-  "GRM188R61A475KE15D": {
+  "GRM188Z71A475KE15D": {
    "checked": true,
-   "distributor": "DigiKey",
-   "stock": "none shown",
-   "lifecycle": "Obsolete",
-   "note": "Discontinued.",
-   "substitute": "Murata GRM188Z71A475KE15D, 10 V X7R, 41,635 at LCSC"
-  },
-  "GRM033R60J105MEA2D": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-7229-1-ND",
+   "distributor": "LCSC",
+   "distributor_pn": "C913474",
    "price": {
-    "1": 0.0158
+    "1": 0.1019,
+    "50": 0.0815
    },
-   "stock": "0, more was due 2026-12-14",
-   "lifecycle": "Active, 17 weeks lead time",
-   "substitute": "Murata GRM033C81A105ME05D, 10 V X6S, 35,530 at LCSC"
+   "stock": "41,565",
+   "lifecycle": "In production"
   },
-  "GRM188R60J226MEA0D": {
+  "GRM033C81A105ME05D": {
    "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-7611-1-ND",
+   "distributor": "LCSC",
+   "distributor_pn": "C237278",
    "price": {
-    "1": 0.084
+    "1": 0.1184,
+    "100": 0.0957
    },
-   "stock": "0, more expected 2027-05-25",
-   "lifecycle": "Active, 17 weeks lead time",
-   "substitute": "Taiyo Yuden JMK107BC6226MA-T, 6.3 V X6S, by the reel only on that day, or Murata GRM188R60J226ME15D, X5R, 1,150 at LCSC"
+   "stock": "35,530",
+   "lifecycle": "In production"
+  },
+  "CL10X226MQ8QRWC": {
+   "checked": true,
+   "distributor": "LCSC",
+   "distributor_pn": "C2991805",
+   "price": {
+    "1": 0.101,
+    "50": 0.0793
+   },
+   "stock": "8,345",
+   "lifecycle": "In production",
+   "note": "DigiKey expects more on 2027-05-24.",
+   "substitute": "Taiyo Yuden JMK107BC6226MA-T, 6.3 V X6S, 0603"
   },
   "SMF9.0A": {
    "checked": true,
@@ -156,13 +173,16 @@
    "stock": "117,823",
    "lifecycle": "Active, 23 weeks lead time"
   },
-  "78171-0006": {
+  "78171-5006": {
    "checked": true,
    "distributor": "DigiKey",
-   "stock": "not carried",
-   "lifecycle": "not carried",
-   "note": "Same connector as 0781715006, which is on the shelf.",
-   "substitute": "0781715006 (78171-5006)"
+   "distributor_pn": "WM5408CT-ND",
+   "price": {
+    "1": 0.55
+   },
+   "stock": "34,576",
+   "lifecycle": "Active, 18 weeks lead time",
+   "note": "DigiKey lists it as 0781715006."
   },
   "USB4105-GF-A": {
    "checked": true,
@@ -394,15 +414,16 @@
    "stock": "2,634,483",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "TI180J484C4": {
+  "TI180J484I3": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "2134-TI180J484C4-ND",
+   "distributor_pn": "2134-TI180J484I3-ND",
    "price": {
     "1": 129.8
    },
-   "stock": "662",
-   "lifecycle": "Active, 75 weeks lead time"
+   "stock": "252",
+   "lifecycle": "Active, 75 weeks lead time",
+   "note": "Buy it early: after these 252 the wait is 75 weeks."
   },
   "IS43LQ32256B-053BLI": {
    "checked": true,
@@ -454,7 +475,8 @@
    },
    "stock": "0, more expected 2027-05-06",
    "lifecycle": "Active, 26 weeks lead time",
-   "note": "All seven converters of board A. See its README before choosing another part."
+   "note": "All seven converters of board A. See its README before choosing another part.",
+   "substitute": "TPSM82902SISR, 2 A, on the same pads in six of the seven places: 355 expected at DigiKey on 2027-03-04"
   },
   "TPS2121RUXR": {
    "checked": true,
@@ -546,26 +568,27 @@
    "stock": "37,395",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "GRM155R60J475ME47D": {
+  "GRM155C80J475MEAAD": {
    "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-5915-1-ND",
+   "distributor": "LCSC",
+   "distributor_pn": "C464981",
    "price": {
-    "1": 0.049
+    "1": 0.0333,
+    "200": 0.0281
    },
-   "stock": "0, more expected 2027-02-24",
-   "lifecycle": "Active, 17 weeks lead time",
-   "substitute": "Murata GRM155C80J475MEAAD, 6.3 V X6S, 67,080 at LCSC"
+   "stock": "67,080",
+   "lifecycle": "In production"
   },
-  "GRM155R60J106ME15D": {
+  "GRM155C80J106ME11D": {
    "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-13238-1-ND",
+   "distributor": "LCSC",
+   "distributor_pn": "C237279",
    "price": {
-    "1": 0.09
+    "1": 0.0579,
+    "100": 0.0472
    },
-   "stock": "2,072,617",
-   "lifecycle": "Active, 17 weeks lead time"
+   "stock": "90,600",
+   "lifecycle": "In production"
   },
   "GRM155R71H103KA88D": {
    "checked": true,
@@ -577,15 +600,16 @@
    "stock": "1,732,620",
    "lifecycle": "Active, 17 weeks lead time"
   },
-  "GRM155R61A474KE15D": {
+  "GRM155R71C474KE01D": {
    "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-3264-1-ND",
+   "distributor": "LCSC",
+   "distributor_pn": "C471404",
    "price": {
-    "1": 0.068
+    "1": 0.0236,
+    "200": 0.0191
    },
-   "stock": "1,198,485",
-   "lifecycle": "Active, 17 weeks lead time"
+   "stock": "16,380",
+   "lifecycle": "In production"
   },
   "GRM155R71A224KE01D": {
    "checked": true,
@@ -647,12 +671,12 @@
    "stock": "147,893",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "IMX585-AAMJ1": {
+  "IMX585AAMJ1-C": {
    "checked": true,
-   "distributor": "DigiKey",
-   "stock": "not carried",
-   "lifecycle": "not carried",
-   "note": "Sony's full number is IMX585AAMJ1-C. RESTAR FRAMOS lists it as active and in stock."
+   "distributor": "RESTAR FRAMOS",
+   "stock": "in stock, price on quote",
+   "lifecycle": "Active",
+   "note": "DigiKey does not carry it."
   },
   "TPS62824ADMQR": {
    "checked": true,
@@ -705,19 +729,39 @@
    "stock": "605,012",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "GRM188R61C106KAALD": {
+  "GRM1555C1E103JE01D": {
    "checked": true,
-   "distributor": "DigiKey",
-   "stock": "not carried",
-   "lifecycle": "not carried",
-   "substitute": "Murata GRM188C81C106MA73D, 16 V X6S, 42,600 at LCSC"
+   "distributor": "LCSC",
+   "distributor_pn": "C3855387",
+   "price": {
+    "1": 0.0962,
+    "50": 0.079
+   },
+   "stock": "31,305",
+   "lifecycle": "In production"
   },
-  "GRM155R61A225KE95D": {
+  "GRM155C81C225KE11D": {
+   "checked": true,
+   "distributor": "LCSC",
+   "distributor_pn": "C437523",
+   "price": {
+    "1": 0.0616,
+    "100": 0.0496
+   },
+   "stock": "18,550",
+   "lifecycle": "In production"
+  },
+  "T520B227M006ATE045": {
    "checked": true,
    "distributor": "DigiKey",
-   "stock": "not carried",
-   "lifecycle": "not carried",
-   "substitute": "Murata GRM155C81C225KE11D, 16 V X6S, 18,550 at LCSC"
+   "distributor_pn": "399-5755-1-ND",
+   "price": {
+    "1": 1.43,
+    "10": 0.937,
+    "100": 0.6821
+   },
+   "stock": "101,067",
+   "lifecycle": "Active, 34 weeks lead time"
   },
   "RB521CS30L,315": {
    "checked": true,
@@ -776,6 +820,18 @@
    "stock": "66,037",
    "lifecycle": "Active, 40 weeks lead time"
   },
+  "SSM6L36FE,LM": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "SSM6L36FELMCT-ND",
+   "price": {
+    "1": 0.43,
+    "10": 0.261,
+    "100": 0.1642
+   },
+   "stock": "78,318",
+   "lifecycle": "Active, 24 weeks lead time"
+  },
   "ERJ-2RKF4701X": {
    "checked": true,
    "distributor": "DigiKey",
@@ -794,6 +850,18 @@
     "1": 0.031
    },
    "stock": "949,578",
+   "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF9762X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P97.6KLCT-ND",
+   "price": {
+    "1": 0.1,
+    "10": 0.031,
+    "100": 0.0155
+   },
+   "stock": "53,585",
    "lifecycle": "Active, 19 weeks lead time"
   },
   "ERA-2AEB6812X": {
@@ -845,6 +913,19 @@
    },
    "stock": "74,617",
    "lifecycle": "Active, 19 weeks lead time"
+  },
+  "ERJ-2RKF22R0X": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "P22.0LCT-ND",
+   "price": {
+    "1": 0.1,
+    "10": 0.031,
+    "100": 0.0155
+   },
+   "stock": "0 in October, 10,000 were due 2026-10-05",
+   "lifecycle": "Active, 15 weeks lead time",
+   "note": "Any 22 ohm, 1 %, 0402 resistor will do."
   },
   "LM3880MF-1AB/NOPB": {
    "checked": true,
@@ -917,34 +998,63 @@
    "stock": "91,931",
    "lifecycle": "Active, 26 weeks lead time"
   },
-  "GRM155R71E473KA88D": {
+  "TPS3808EG01DBVR": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "490-3254-1-ND",
+   "distributor_pn": "296-TPS3808EG01DBVRCT-ND",
    "price": {
-    "1": 0.023
+    "1": 1.96,
+    "10": 1.437,
+    "100": 1.1643
    },
-   "stock": "0, more expected 2027-01-11",
-   "lifecycle": "Active, 17 weeks lead time",
-   "substitute": "KEMET C0402C473K3RACTU, 25 V X7R, 255,649 at DigiKey"
+   "stock": "12,536",
+   "lifecycle": "Active, 26 weeks lead time"
   },
-  "GRM31CR61E226KE15L": {
+  "NID5100GWH": {
    "checked": true,
    "distributor": "DigiKey",
-   "stock": "none shown",
-   "lifecycle": "Obsolete",
-   "note": "Discontinued.",
-   "substitute": "Murata GRM31CC81E226KE11L, 25 V X6S, 7,169 at LCSC, or Samsung CL31X226KAHN3NE, 9,937 at LCSC"
-  },
-  "GRM188R61E225KA12D": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "490-10731-1-ND",
+   "distributor_pn": "1727-NID5100GWHCT-ND",
    "price": {
-    "1": 0.052
+    "1": 0.32,
+    "10": 0.219,
+    "100": 0.1669
    },
-   "stock": "669,277",
-   "lifecycle": "Active, 17 weeks lead time"
+   "stock": "91,569",
+   "lifecycle": "Active, 12 weeks lead time"
+  },
+  "C0402C473K3RACTU": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "399-C0402C473K3RACTUCT-ND",
+   "price": {
+    "1": 0.13,
+    "10": 0.073,
+    "100": 0.0434
+   },
+   "stock": "255,649",
+   "lifecycle": "Active, 27 weeks lead time"
+  },
+  "GRM31CC81E226KE11L": {
+   "checked": true,
+   "distributor": "LCSC",
+   "distributor_pn": "C521069",
+   "price": {
+    "1": 0.4551,
+    "10": 0.3664
+   },
+   "stock": "7,169",
+   "lifecycle": "In production"
+  },
+  "GRM188Z71E225KE43D": {
+   "checked": true,
+   "distributor": "LCSC",
+   "distributor_pn": "C415535",
+   "price": {
+    "1": 0.0601,
+    "100": 0.0463
+   },
+   "stock": "12,670",
+   "lifecycle": "In production"
   },
   "SMF10A": {
    "checked": true,
@@ -975,16 +1085,6 @@
    "stock": "32,288",
    "lifecycle": "Active, 23 weeks lead time"
   },
-  "SM06B-GHS-TB": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "455-1568-1-ND",
-   "price": {
-    "1": 0.49
-   },
-   "stock": "137,859",
-   "lifecycle": "Active, 16 weeks lead time"
-  },
   "XAL4020-102MEC": {
    "checked": true,
    "distributor": "DigiKey",
@@ -1002,14 +1102,16 @@
    "stock": "14,117",
    "lifecycle": "Active, 26 weeks lead time"
   },
-  "ERJ-2RKF3831X": {
+  "ERJ-2RKF5761X": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "P3.83KLCT-ND",
+   "distributor_pn": "P5.76KLCT-ND",
    "price": {
-    "1": 0.031
+    "1": 0.1,
+    "10": 0.031,
+    "100": 0.0155
    },
-   "stock": "93,875",
+   "stock": "81,894",
    "lifecycle": "Active, 19 weeks lead time"
   },
   "ERJ-2RKF4420X": {
@@ -1092,13 +1194,18 @@
    "stock": "130,464",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "CSS1206FT3L00": {
+  "WSLP12063L000FEA": {
    "checked": true,
    "distributor": "DigiKey",
-   "stock": "0, more expected 2027-06-29",
-   "lifecycle": "Active, 27 weeks lead time",
-   "note": "The battery's current sense resistor (Q-42).",
-   "substitute": "Vishay WSLP12063L000FEA, 25,861 at Mouser"
+   "distributor_pn": "541-10095-1-ND",
+   "price": {
+    "1": 1.46,
+    "10": 0.959,
+    "100": 0.7273
+   },
+   "stock": "11,985",
+   "lifecycle": "Active, 53 weeks lead time",
+   "note": "25,861 at Mouser."
   },
   "103AT-2": {
    "checked": true,
@@ -1161,16 +1268,17 @@
    "stock": "182,781",
    "lifecycle": "Active, 17 weeks lead time"
   },
-  "GRM155R71H104KE14D": {
+  "CC0402KRX7R9BB104": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "490-10700-1-ND",
+   "distributor_pn": "311-3566-1-ND",
    "price": {
-    "1": 0.026
+    "1": 0.1,
+    "100": 0.0044
    },
-   "stock": "0, more expected 2027-02-04",
-   "lifecycle": "Active, 17 weeks lead time",
-   "substitute": "Yageo CC0402KRX7R9BB104, 50 V X7R, 1,126,945 at DigiKey"
+   "stock": "1,126,945",
+   "lifecycle": "Active, 16 weeks lead time",
+   "note": "5,686,000 at LCSC."
   },
   "0467003.NR": {
    "checked": true,
@@ -1181,16 +1289,6 @@
    },
    "stock": "11,620",
    "lifecycle": "Active, 19 weeks lead time"
-  },
-  "0781715006": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "WM5408CT-ND",
-   "price": {
-    "1": 0.55
-   },
-   "stock": "34,576",
-   "lifecycle": "Active, 18 weeks lead time"
   },
   "ERJ-2RKF1001X": {
    "checked": true,
@@ -1242,28 +1340,25 @@
    "stock": "776,894",
    "lifecycle": "Active"
   },
-  "SFH 4715B": {
+  "Q65115A4813": {
    "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "475-SFH4715BCT-ND",
-   "price": {
-    "1": 2.56
-   },
-   "stock": "3,438",
-   "lifecycle": "Last Time Buy, 14 weeks lead time",
-   "note": "This order code, Q65113A9877, can be ordered until 15 April 2027. The maker sells the same LED as Q65115A4813, in full production: order by that code."
+   "distributor": "ams OSRAM",
+   "stock": "not found at a shop",
+   "lifecycle": "In production",
+   "note": "The SFH 4715B under its present order code. The former code Q65113A9877 is the same light: 3,438 at DigiKey (475-SFH4715BCT-ND) for $2.56, last orders on 15 April 2027.",
+   "substitute": "Q65113A9877 (SFH 4715B), while it lasts"
   },
-  "NCP15XH103F03RC": {
+  "NCU15XH103F60RC": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "490-4801-1-ND",
+   "distributor_pn": "490-18149-1-ND",
    "price": {
-    "1": 0.12
+    "1": 0.1,
+    "10": 0.065,
+    "100": 0.0527
    },
-   "stock": "215,620",
-   "lifecycle": "Not For New Designs, 17 weeks lead time",
-   "note": "Not for new designs.",
-   "substitute": "Murata NCU15XH103F60RC, its follow-up, 33,727 at DigiKey"
+   "stock": "33,727",
+   "lifecycle": "Active, 17 weeks lead time"
   },
   "GRM1555C1H221JA01D": {
    "checked": true,
