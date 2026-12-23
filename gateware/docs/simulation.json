@@ -1,0 +1,259 @@
+{
+ "about": "Results of gateware/sim/run.py",
+ "design": "cc9eac7da8276f71",
+ "made_with": {
+  "left": {
+   "rows_most": 89,
+   "rows_mean": 66.7,
+   "memory_used": 0.856,
+   "screen_after_camera_us": 318.6
+  },
+  "right": {
+   "rows_most": 85,
+   "rows_mean": 64.3,
+   "memory_used": 0.833,
+   "screen_after_camera_us": 231.3
+  },
+  "registers": {
+   "CTRL": 115,
+   "FRAME": 2475000,
+   "CAM_AT": 0,
+   "SCR_LEFT": 47315,
+   "SCR_RIGHT": 34342,
+   "HEAT_AT": 1246496,
+   "CAM_ROW": 1100,
+   "SCR_ROW": 1387,
+   "SMOOTH": 0,
+   "GAIN": 256,
+   "AGC_LO": 20029,
+   "AGC_SHIFT": 0,
+   "REACH_RED": 1238,
+   "REACH_GREEN": 1230,
+   "REACH_BLUE": 1221
+  },
+  "thermal_rows": 57
+ },
+ "control_works": true,
+ "against_the_exact_calculation": {
+  "heat": {
+   "left": {
+    "mean": 0.005,
+    "rms": 0.425,
+    "99.9_percent_within": 1.38,
+    "most": 3.5,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": 0.005,
+    "rms": 0.425,
+    "99.9_percent_within": 1.37,
+    "most": 3.4,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "highlight": {
+   "left": {
+    "mean": -0.007,
+    "rms": 0.379,
+    "99.9_percent_within": 1.06,
+    "most": 9.5,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.007,
+    "rms": 0.378,
+    "99.9_percent_within": 1.06,
+    "most": 8.7,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "outline": {
+   "left": {
+    "mean": -0.007,
+    "rms": 0.514,
+    "99.9_percent_within": 1.06,
+    "most": 195.7,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.007,
+    "rms": 0.448,
+    "99.9_percent_within": 1.06,
+    "most": 171.9,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "heat-only": {
+   "left": {
+    "mean": -0.335,
+    "rms": 0.455,
+    "99.9_percent_within": 1.19,
+    "most": 32.7,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.335,
+    "rms": 0.454,
+    "99.9_percent_within": 1.19,
+    "most": 35.8,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "low-light": {
+   "left": {
+    "mean": -0.007,
+    "rms": 0.377,
+    "99.9_percent_within": 1.04,
+    "most": 3.7,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.007,
+    "rms": 0.376,
+    "99.9_percent_within": 1.04,
+    "most": 4.0,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "darkest night": {
+   "left": {
+    "mean": -0.055,
+    "rms": 0.38,
+    "99.9_percent_within": 1.08,
+    "most": 12.9,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.055,
+    "rms": 0.38,
+    "99.9_percent_within": 1.08,
+    "most": 3.0,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  }
+ },
+ "delay_us_least_mean_most": {
+  "left": {
+   "camera_to_screen_link": [
+    106.6,
+    335.2,
+    562.7
+   ],
+   "thermal_to_screen_link": [
+    473.5,
+    1189.7,
+    1902.6
+   ],
+   "camera_to_screen_link_with_2x2": [
+    117.2,
+    348.1,
+    578.1
+   ]
+  },
+  "right": {
+   "camera_to_screen_link": [
+    103.5,
+    319.4,
+    533.3
+   ],
+   "thermal_to_screen_link": [
+    386.1,
+    1102.5,
+    1815.2
+   ],
+   "camera_to_screen_link_with_2x2": [
+    111.9,
+    332.3,
+    551.0
+   ]
+  }
+ },
+ "thermal_rows_late": 0,
+ "grid_off_mrad": {
+  "left": {
+   "red": {
+    "mean": -0.003,
+    "rms": 0.06,
+    "most": 0.237
+   },
+   "green": {
+    "mean": -0.001,
+    "rms": 0.071,
+    "most": 0.256
+   },
+   "blue": {
+    "mean": -0.002,
+    "rms": 0.09,
+    "most": 0.352
+   }
+  },
+  "right": {
+   "red": {
+    "mean": 0.002,
+    "rms": 0.061,
+    "most": 0.239
+   },
+   "green": {
+    "mean": -0.003,
+    "rms": 0.069,
+    "most": 0.287
+   },
+   "blue": {
+    "mean": -0.001,
+    "rms": 0.087,
+    "most": 0.362
+   }
+  }
+ },
+ "tables_off_mrad": {
+  "lens": 0.477,
+  "heat": 0.003
+ },
+ "light_meter_off_percent": {
+  "left": -0.01,
+  "right": -0.01,
+  "darkest night, left": -0.06,
+  "darkest night, right": -0.06
+ },
+ "width_mrad": {
+  "left": {
+   "outline_mean": 1.03,
+   "outline_95_percent": 1.31,
+   "dot": [
+    3.49,
+    3.4
+   ]
+  },
+  "right": {
+   "outline_mean": 1.02,
+   "outline_95_percent": 1.31,
+   "dot": [
+    3.49,
+    3.23
+   ]
+  }
+ },
+ "heat_off_mrad_right_and_down": {
+  "left": [
+   0.41,
+   -0.01
+  ],
+  "right": [
+   -0.21,
+   -0.0
+  ]
+ },
+ "core_lost_leaves_the_low_light_picture": true
+}

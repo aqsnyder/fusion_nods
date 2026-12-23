@@ -1,33 +1,63 @@
 # Gateware
 
-The FPGA design for the Efinix Titanium Ti180 (J484), built with Efinity. It owns every pixel from the sensors
-to the panels. Not started. Design notes: [docs/processing.md](../docs/processing.md).
+The design for the FPGA, an Efinix Titanium Ti180 (J484). It owns every pixel from the sensors to the panels.
 
-## Planned layout
+**State, 2026-12-23: the picture path is written for both eyes and simulated at full size. No FPGA has run it.** What came out, with pictures:
+[picture path simulation](https://aqsnyder.github.io/fusion_nods/picture-path.html). What each stage is for: [processing](../docs/processing.md).
+
+| | |
+|---|---|
+| Written and simulated | camera corrections with a 2 x 2 night mode, store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, screen timing, frame counter, light meter, the microcontroller's way in |
+| Not written | noise reduction over several pictures (the only user of the LPDDR4), a map of bad pixels and fixed pattern, symbols. The slow lines that board A leads through the FPGA because they are 1.8 V: I2C, supplies and resets of cameras and screens, the thermal core's serial line, the lights' strobes, the interrupt to the microcontroller |
+| Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the clocks, pins, place and route: the real answer to "is it fast enough" |
+
+## Running it
+
+Verilator 5 and Python 3.12 or newer. `apt install verilator`, then `pip install -r requirements.txt`.
+
+```bash
+python3 check.py             # seconds: lint, register map, and whether the results below belong to this code
+python3 sim/run.py           # five minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
+python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
+python3 synth/count.py       # two minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
+python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera
+python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
+```
+
+The workflow `gateware` does the first, second and fourth for every pull request that changes something here. After a change to the RTL or the model run
+`run.py` and `count.py` and commit their results: `check.py` fails until they fit.
+
+## Layout
 
 ```text
 gateware/
-  rtl/            synthesizable source, one folder per block
-    csi2_rx/        IMX585 receive, crop, bin
-    lens_map/       scale and lens correction for each eye, per colour, from a few camera rows
-    correct/        black level, defect, fixed pattern, gain, tone LUT
-    tnr/            temporal noise reduction (LPDDR4 frame store)
-    thermal/        Boson parallel capture, frame buffer, AGC or CLAHE, upscale, warp
-    fusion/         blend modes and symbology
-    dsi_tx/         MIPI DSI transmit, two ports per screen
-    genlock/        display and thermal sync from sensor timing
-    regs/           register map shared with the firmware
-  sim/            testbenches and test vectors
-  boards/
-    ti180-devkit/   constraints and Efinity project for the TI180J484C-DK (prototype)
-    main-board/     constraints and Efinity project for board A
-  docs/           register map, timing diagrams
+  rtl/            the design, one folder per block
+    correct/        black level, hot pixels, night filter, gain, tone table, light meter; 2 x 2 pixels at night
+    lens_map/       store of the newest camera rows, and the lens correction for each eye and colour
+    thermal/        capture of the core's pixels, contrast, laying heat over the camera's pixels, outline
+    fusion/         mixing low light and heat by a table for each mode, round field of view
+    genlock/        the frame counter that starts cameras, thermal core and screens
+    dsi_tx/         a finished row in the order in which the screen's two halves want it
+    regs/           settings and tables from the microcontroller, over SPI
+    top/            one eye, both eyes, and what goes into the FPGA
+    common/         memories, delays, and the sizes that all share
+  model/          the same path as an exact calculation, and the program that makes the tables for one goggle
+  regs/           the register map: registers, tables and what can be read
+  sim/            simulated cameras, core and night scene, the test benches, and the run that measures
+  synth/          the count of what it takes
+  docs/           results and the register map, all written by the scripts
+  boards/         (to come) pins, clocks and the Efinity project, for the development kit and for board A
 ```
 
 ## Rules
 
-- No frame buffer in the low-light path to the display (LAT-3).
-- The register map is one source file that generates both the RTL and the firmware header.
-- Each block has a simulation that runs in CI before it is used on hardware.
-- Keep the two-eye design building from the start, so a resource problem on the Ti180 shows early (Q-15).
+- **No whole picture in the way to the eye.** Neither low light nor heat goes through the LPDDR4 (LAT-3, D-75).
+- **One clock, 148.5 MHz**, for everything between the receivers and the transmitters. It comes from the same oscillator as the cameras' clock (D-74).
+- **The first row of every picture is its uppermost.** Cameras and screens are set to it, because nothing here can turn a picture over.
+- **What belongs to one goggle stands in the tables**, not in the code: how each camera points, how the lens bends, where each eye's picture lies.
+- The register map is one set of files that makes both the RTL and the firmware's header.
+- Each block runs in simulation before it is used on hardware.
+- Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).
+- Memories are written in one of the shapes of `rtl/common/ram.sv` and take two clocks from address to data, so that the block's own output register is used.
+  A DSP block multiplies up to 19 x 18 bits, followed by a register.
 - On board A, set the memory's terminations and drive strengths in Efinity [as calculated](../hw/main-board/README.md#the-memory-lines-at-full-speed). The terminations start switched off.

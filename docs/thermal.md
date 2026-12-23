@@ -16,7 +16,7 @@ sections 3 and 6.3 of the [study](01-architecture-study.md). Requirements: THM-1
 | Lens | 9.2 mm compact, catalogue 50 degrees (45.3 degrees horizontal paraxial) | Whatever the used core carries, commonly 13.8 or 18 mm (16 or 12 degrees of the field) |
 | Price | $5,580 checked for the professional-grade 14 mm variant; the 50 degree price is on the open quote (Q-1) | $340-380 on eBay |
 | Mass, power | 7.5 g without lens, 36 g with (datasheet rev 114); 21 x 21 x 40 mm; about 1.0 W | 30-45 g with lens; 0.5-1.0 W |
-| Pipeline delay | About 6 ms | 24-25 ms |
+| Pipeline delay | About 6 ms, and *8 ms* until a pixel has left the core: 88 empty rows come before the first of its picture | 24-25 ms |
 
 All 640 columns are shown, in the middle 50 x 40 degrees of the 72 x 49 degree low-light picture, upscaled *2.9 times*. Outside that box
 the picture is low light only. A wider lens would cover more with coarser pixels.
@@ -68,7 +68,7 @@ corrections. The bench test below shows whether it does.
 ## What the stand-in cannot show
 
 - Full-field registration: the Boson 320's narrow lens covers only the middle of the display.
-- The 7-8 ms thermal latency: the older core's own delay is 25 ms.
+- The 8-10 ms thermal latency: the older core's own delay is 25 ms.
 
 Both wait for the Boson+.
 

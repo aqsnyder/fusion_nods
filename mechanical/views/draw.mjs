@@ -7,6 +7,8 @@
 //   node draw.mjs --views              what the wearer sees through a red dot sight, into docs/assets/img/views/
 //   node draw.mjs --films              every animation, into docs/assets/video/ (a few minutes each: several browsers draw side by side)
 //   node draw.mjs --films build cut    only these
+//   node draw.mjs --films --same       after a change that the films may not show, such as another part number: compares one picture in every
+//                                      two seconds with the film's own. A film that still looks the same counts as up to date
 //   node draw.mjs --moving             the README's moving picture, cut out of the film "apart" (goes with that film by itself)
 //   node draw.mjs --check              says what is older than the model, its layout or its labels (no browser needed)
 //
@@ -171,6 +173,40 @@ async function film({ id, title }) {
   if (id === 'apart') await moving();
 }
 
-for (const q of list) await { film, step, still, view }[kind](q);
+// Does a film still show what it would show now? Both pictures at a quarter of their size, compared in squares of 8 pixels. The film's
+// compression changes the colour of a square by up to 16 steps of 255 where something moves; another sentence changes it by about 40.
+async function same({ id, title }) {
+  const [W, H, SQUARE, LIMIT, rate, every] = [480, 270, 8, 24, 24, 48], file = path.join(out, `${id}.${ending}`), chunks = [], began = Date.now();
+  if (!fs.existsSync(file)) { console.log(`  ${id}: there is none`); bad++; return; }
+  const read = spawn('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `select=not(mod(n\\,${every})),scale=${W}:${H}:flags=area`, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
+  read.stdout.on('data', (c) => chunks.push(c));
+  await new Promise((r) => read.on('close', r));
+  const film = Buffer.concat(chunks), size = W * H * 3, count = film.length / size;
+  let seconds, taken = 0, most = 0, where = 0;
+  for (const p of crew) {
+    await p.setViewportSize({ width: 1920, height: 1080 });
+    seconds = await p.evaluate(([k, w, h]) => window.film(k, w, h), [id, 1920, 1080]);
+  }
+  await Promise.all(crew.map(async (p) => {
+    while (taken < count) {
+      const i = taken++;
+      await p.evaluate(([k, t]) => window.moment(k, t), [id, i * every / rate]);
+      const shot = await sharp(await p.screenshot({ type: 'jpeg', quality: 96 })).removeAlpha().raw().toBuffer(), now = new Float32Array(size), then = film.subarray(i * size, (i + 1) * size);
+      for (let y = 0; y < 4 * H; y++) for (let x = 0; x < 4 * W; x++) for (let c = 0; c < 3; c++) now[3 * ((y >> 2) * W + (x >> 2)) + c] += shot[3 * (y * 4 * W + x) + c] / 16;
+      for (let y = 0; y + SQUARE <= H; y += SQUARE) for (let x = 0; x + SQUARE <= W; x += SQUARE) {
+        let d = 0;
+        for (let r = y; r < y + SQUARE; r++) for (let c = 3 * (r * W + x); c < 3 * (r * W + x + SQUARE); c++) d += Math.abs(now[c] - then[c]);
+        d /= 3 * SQUARE * SQUARE;
+        if (d > most) [most, where] = [d, i * every / rate];
+      }
+    }
+  }));
+  const ok = most <= LIMIT && Math.ceil(Math.round(seconds * rate) / every) === count;
+  console.log(`  ${id}: ${ok ? 'still the same' : 'DRAW IT AGAIN'}, ${count} pictures compared, at most ${most.toFixed(1)} apart, at ${where} s, in ${Math.round((Date.now() - began) / 1000)} s`);
+  if (ok) keep(kind, id, { ...recorded(kind).made[id], title }); else bad++;
+}
+
+const compare = kind === 'film' && process.argv.includes('--same');
+for (const q of list) await (compare ? same : { film, step, still, view }[kind])(q);
 await Promise.all(browsers.map((b) => b.close())); server.close();
 process.exit(bad ? 1 : 0);

@@ -51,7 +51,7 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 | Thermal 640x512 at 60 Hz | Boson+ 640, 50 degree lens | Chosen, not ordered |
 | Field of view | 72 x 49 degrees low light, 50 x 40 degrees thermal | From the ray trace and the chosen lenses |
 | Low light | IMX585 mono, clean to about quarter moon, grainy in clear starlight | Estimate, to be measured in stage 1 |
-| Glass-to-glass latency under 20 ms | Under 5 ms low light, 7-8 ms thermal | Estimate, to be measured |
+| Glass-to-glass latency under 20 ms | Under 5 ms low light, 8-10 ms thermal | The FPGA's part, 0.1-0.6 ms, is [simulated](picture-path.md); the rest is an estimate |
 | Head-unit mass under 450 g | 444 g as modelled, 445-455 g with coating and adhesive | Estimate, from [the modelled parts](mechanical.md) |
 | Battery life 8 h or more | 8.6-11.4 h on four 21700 cells, infrared light off | Estimate |
 | 20 m of water for 2 hours, -40 to 49 °C | Every part holds 2.4 times the water's load or more; the screens below -20 °C are open | [Simulated](toughness.md), nothing tested |
@@ -67,7 +67,7 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 - [Architecture study](01-architecture-study.md): candidates, trade-offs and reasoning (revision E)
 - [Requirements](requirements.md): numbered, testable
 - Subsystems: [Thermal](thermal.md), [Low light](low-light.md), [Display and optics](display-optics.md),
-  [Processing and latency](processing.md), [Electronics and boards](boards.md), [Power](power.md),
+  [Processing and latency](processing.md) with the [picture path in simulation](picture-path.md), [Electronics and boards](boards.md), [Power](power.md),
   [Mechanical](mechanical.md) with [exploded views and films](inside.md)
 - [Toughness](toughness.md): water, cold, heat, falls, and what still falls short
 - [Aiming with a gun](aiming.md)
@@ -80,5 +80,5 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 ## Status
 
 Layout chosen on 2026-12-22 (D-29), cameras moved to eye height on 2026-12-23 (D-59), and modelled as real parts. All nine boards are drawn, routed and fitted to the
-model. Nothing is built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
+model. The FPGA's [picture path](picture-path.md) is written for both eyes and simulated. Nothing is built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
 repository is the handoff for a working session.

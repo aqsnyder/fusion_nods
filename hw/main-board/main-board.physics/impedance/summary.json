@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:42:56Z",
+ "generated": "2026-12-23T14:17:03Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289",
+  "sha256": "7314b9704248a8b58d5aad09cf3a13ced899701ac308bfc0b23d027da2a06268",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "ae41169d7074924dce0b7ce9366424c397e4a867",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "9bf3d5b92dd1bb97d7a530eb275e753df860c2a8a412b585176c384d1255c87b"
+  "sha256": "661a2b099170fcced409f105f730946798c25bdea6b1ddb85205fb97e749d8de"
  },
- "command": "kicad-physics all main-board.kicad_pcb",
+ "command": "kicad-physics impedance hw/main-board/main-board.kicad_pcb",
  "check": "impedance",
  "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
  "status": "ok",
@@ -4847,8 +4847,8 @@
   }
  ],
  "impedance_since": {
-  "record": "2026-12-23T09:30:53Z",
-  "board_changed": false,
+  "record": "2026-12-23T09:42:56Z",
+  "board_changed": true,
   "impedance": [
    {
     "name": "Camera L, clock",

@@ -211,7 +211,7 @@ max_drop_mV = 40
 # Every fast line of the board: cameras, screens, memory, thermal picture, USB, clocks, the FPGA's boot flash and its serial
 # ports. Supplies are left out: they run on the two layers in the middle, next to each other, and their loops are above.
 [returns]
-nets = ["CSI_*", "DSI_*", "DDR_*", "CMOS_*", "USB_*", "CLK25_*", "CAM_?_INCK", "CFG_*", "FPGA_*", "IMU_*"]
+nets = ["CSI_*", "DSI_*", "DDR_*", "CMOS_*", "USB_*", "REFCLK_*", "CAM_?_INCK", "CFG_*", "FPGA_*", "IMU_*"]
 max_listed = 0
 
 # Watts from docs/power.md, the converters at 85 to 88 %. First with nothing done about the heat, and no limit: it shows

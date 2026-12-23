@@ -155,6 +155,7 @@ The fits that decide whether the goggle works:
 | Pod on its front pin | 3.010 +0.008/0 mm holes, reamed, on ground 3 mm pins; the two holes parallel within 0.02 mm | A pod must not tilt its picture by more than 3 arcminutes (MEC-2) |
 | Camera modules in the housing | Seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart | What is left is taken out by calibration (REG-1) |
 | Lens thread to the sensor's seat | Square within 0.02 mm over 23.4 mm | A tilted sensor is sharp on one side only (MEC-6) |
+| Each camera, turned about its own axis | Within 0.9°, its sensor's place on board B included. A dowel pin 14 mm from the axis leaves *0.3°*, the sensor on its board *0.4°* | The FPGA's memory holds only the camera rows that a straight camera needs ([picture path](picture-path.md#what-it-means-for-the-design)) |
 | Lens bores to the focus thread | Coaxial within 0.05 mm | So that the picture does not wander while focusing |
 | Focus stop | Pod body: 10.34 ±0.03 mm from the display carrier's seat to its rear end. Lens cell: 5.20 ±0.03 mm from its grip to the seat of the field lens | The lens cell stops *0.19 mm* before its glass would reach the screen |
 | Pod carrier on the housing | Two 2 mm dowel pins, pressed into the carrier, loose by 0.04 to 0.07 mm in the housing; flat faces, screwed together | It comes off and goes back without force, and turns by no more than *7 arcminutes*. That moves both eyes' pictures alike, by 4 pixels at most |

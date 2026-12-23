@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -64,6 +64,11 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
 - **Infrared light:** beam, range and eye safety worked out from the makers' figures.
 
+## Inside the FPGA
+
+- **Picture path:** both eyes at full size, five modes and the darkest night, against an exact calculation: no pixel missing, half a brightness step off.
+- **Size:** 55 % of the chip's logic, 69 % of its memory blocks ([chapter 7](#c-07)).
+
 The files of all studies are in the project's repository, next to the boards and lenses they belong to.
 
 </div>
@@ -73,7 +78,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Six examples of what the studies and checks changed.
+Seven examples of what the studies and checks changed.
 
 <div class="split">
 <div>
@@ -83,6 +88,8 @@ Six examples of what the studies and checks changed.
 {{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 
 **The battery lid could not be unhooked** with the cells in place, the thermal lens's O-ring sat where the lens is too thin to touch it, and one flat cable had no slack to be plugged in. A check for overlaps can't see any of this. Taking the model apart step by step did.
+
+**The main board had the wrong clock.** Writing out the FPGA's picture path showed that its 25 MHz can't become the 148.5 MHz that the cameras need, not in one step. A 27 MHz clock of the same size took its place.
 
 **An early lens design was too good to be true.** Two of its elements overlapped by 1.9 mm half way to the rim. Every gap is now measured at four distances from the middle.
 

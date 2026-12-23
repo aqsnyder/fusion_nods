@@ -1,0 +1,242 @@
+{
+ "about": "Results of gateware/synth/count.py",
+ "design": "f87bea94fa8f68c4",
+ "blocks": {
+  "widen": {
+   "name": "Night mode, 2 x 2 pixels",
+   "times": 2,
+   "cells": 208,
+   "lut": 116,
+   "add": 85,
+   "ff": 91,
+   "shift": 0,
+   "memories": 5,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 4.3
+  },
+  "front": {
+   "name": "Camera corrections",
+   "times": 2,
+   "cells": 2296,
+   "lut": 882,
+   "add": 780,
+   "ff": 1395,
+   "shift": 0,
+   "memories": 14,
+   "multiplications": 12,
+   "dsp": 12,
+   "levels": 5.1
+  },
+  "mesh": {
+   "name": "Lens tables",
+   "times": 2,
+   "cells": 2142,
+   "lut": 818,
+   "add": 702,
+   "ff": 1050,
+   "shift": 10,
+   "memories": 19,
+   "multiplications": 2,
+   "dsp": 2,
+   "levels": 4.5
+  },
+  "row_store": {
+   "name": "Store of camera rows",
+   "times": 2,
+   "cells": 1494,
+   "lut": 509,
+   "add": 358,
+   "ff": 885,
+   "shift": 1,
+   "memories": 259,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.2
+  },
+  "lens_map": {
+   "name": "Lens correction",
+   "times": 2,
+   "cells": 27002,
+   "lut": 22335,
+   "add": 2747,
+   "ff": 11182,
+   "shift": 535,
+   "memories": 0,
+   "multiplications": 113,
+   "dsp": 113,
+   "levels": 6.3
+  },
+  "fusion": {
+   "name": "Blending",
+   "times": 2,
+   "cells": 686,
+   "lut": 66,
+   "add": 352,
+   "ff": 336,
+   "shift": 76,
+   "memories": 8,
+   "multiplications": 8,
+   "dsp": 8,
+   "levels": 5.2
+  },
+  "round_field": {
+   "name": "Round field",
+   "times": 2,
+   "cells": 435,
+   "lut": 190,
+   "add": 200,
+   "ff": 147,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 2,
+   "dsp": 2,
+   "levels": 6.3
+  },
+  "row_out": {
+   "name": "Rows for the screen's links",
+   "times": 2,
+   "cells": 291,
+   "lut": 259,
+   "add": 22,
+   "ff": 62,
+   "shift": 0,
+   "memories": 24,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 3.1
+  },
+  "screen_rows": {
+   "name": "Screen timing",
+   "times": 2,
+   "cells": 152,
+   "lut": 57,
+   "add": 58,
+   "ff": 61,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 6.3
+  },
+  "capture": {
+   "name": "Thermal input",
+   "times": 1,
+   "cells": 669,
+   "lut": 310,
+   "add": 35,
+   "ff": 376,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 4.0
+  },
+  "agc": {
+   "name": "Thermal contrast",
+   "times": 1,
+   "cells": 968,
+   "lut": 516,
+   "add": 271,
+   "ff": 401,
+   "shift": 3,
+   "memories": 3,
+   "multiplications": 1,
+   "dsp": 1,
+   "levels": 6.4
+  },
+  "fade": {
+   "name": "Fading at the edge",
+   "times": 1,
+   "cells": 241,
+   "lut": 102,
+   "add": 100,
+   "ff": 56,
+   "shift": 3,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 6.3
+  },
+  "heat_layer": {
+   "name": "Laying the heat over both pictures",
+   "times": 1,
+   "cells": 5434,
+   "lut": 3240,
+   "add": 1430,
+   "ff": 2784,
+   "shift": 64,
+   "memories": 65,
+   "multiplications": 42,
+   "dsp": 42,
+   "levels": 6.3
+  },
+  "genlock": {
+   "name": "Frame clock",
+   "times": 1,
+   "cells": 343,
+   "lut": 137,
+   "add": 206,
+   "ff": 37,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.4
+  },
+  "spi": {
+   "name": "Control from the microcontroller",
+   "times": 1,
+   "cells": 226,
+   "lut": 124,
+   "add": 27,
+   "ff": 132,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.4
+  },
+  "MIPI CSI-2 receivers, one per camera": {
+   "name": "MIPI CSI-2 receivers, one per camera",
+   "times": 2,
+   "cells": 3308,
+   "memories": 21
+  },
+  "MIPI DSI transmitters, two per screen": {
+   "name": "MIPI DSI transmitters, two per screen",
+   "times": 4,
+   "cells": 2919,
+   "memories": 28
+  }
+ },
+ "all_blocks_together": {
+  "cells": 77514,
+  "lut": 54587,
+  "add": 12770,
+  "ff": 34841,
+  "shift": 1314,
+  "memories": 726,
+  "multiplications": 317,
+  "dsp": 317,
+  "levels": 7.4
+ },
+ "total": {
+  "cells": 95806,
+  "shift": 1314,
+  "memories": 880,
+  "dsp": 317
+ },
+ "chip": {
+  "cells": 172800,
+  "shift": 32000,
+  "memories": 1280,
+  "dsp": 640
+ },
+ "share_percent": {
+  "cells": 55.4,
+  "shift": 4.1,
+  "memories": 68.8,
+  "dsp": 49.5
+ }
+}

@@ -287,7 +287,7 @@ class Tools:
 
     def gateware_blocks(self):
         """The blocks of the FPGA design, from the folder list in gateware/README.md."""
-        rows = re.findall(r"^    (\w+)/ +(\S.*)$", repo.section("gateware/README.md", "Planned layout"), re.M)
+        rows = re.findall(r"^    (\w+)/ +(\S.*)$", repo.section("gateware/README.md", "Layout"), re.M)
         return self.table(["Block", "What it does"], [[f"`{name}`", what] for name, what in rows], "tight")
 
     def history_table(self, count):

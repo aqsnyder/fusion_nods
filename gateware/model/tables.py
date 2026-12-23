@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Works out what the microcontroller writes into the FPGA for one goggle: the lens tables, which camera rows are kept, when the
+cameras, the thermal core and the screens begin, the tone curve and the fusion tables.
+
+    python3 tables.py [--mode heat|highlight|outline|heat-only|low-light] [--out FILE]
+
+The places of the lens map are worked out with the same whole numbers as in rtl/lens_map, so the rows it asks for are exactly the
+ones the FPGA will ask for.
+"""
+import argparse
+import csv
+import json
+import pathlib
+
+import numpy as np
+
+import goggle as g
+
+HERE = pathlib.Path(__file__).resolve().parent
+BIAS = 256
+WORDS = g.CAM_COLS // 16
+REGS = {r["name"]: r for r in csv.DictReader(open(HERE.parent / "regs/registers.csv", newline=""))}
+START = {k: int(r["default"], 0) for k, r in REGS.items()}
+TABLE = {t["name"]: int(t["block"]) << 16 for t in csv.DictReader(open(HERE.parent / "regs/tables.csv", newline=""))}
+MODES = ("heat", "highlight", "outline", "heat-only", "low-light")
+AMBER = np.array([255, 140, 16])
+WARM_UP = 0.006 * g.CLOCK + g.THM_BLANK * g.THM_LINE * g.CLOCK     # clocks from the thermal core's sync to its first pixel
+THERMAL_KEPT = 64               # rows, ROWS in rtl/thermal/heat_layer.sv
+MARGIN = 150                    # clocks between the last camera pixel and the first use of its row
+
+
+def fixed(x):
+    return np.clip(np.round((x + BIAS) * 256), 0, (1 << 20) - 1).astype(np.int64)
+
+
+def lens_nodes(unit, eye):
+    """u and v by colour, row and column of points."""
+    x, y = np.meshgrid(np.arange(41) * 64.0, np.arange(29) * 64.0)
+    out = [unit.camera(eye, *g.screen_sees(x, y, c)) for c in g.COLOURS]
+    return fixed(np.array([o[0] for o in out])), fixed(np.array([o[1] for o in out]))
+
+
+def heat_nodes(unit, eye):
+    n, k = np.meshgrid(np.arange(26) * 64.0, np.arange(18) * 64.0)
+    u, v = unit.thermal(eye, *unit.camera_sees(eye, 2 * n + 1, 2 * k + 1))
+    return fixed(u), fixed(v)
+
+
+def stretches(nu, nv, y):
+    """What rtl/lens_map/mesh.sv hands out for rows y: start, steps and slope of every stretch of 64."""
+    j, f = y >> 6, (y & 63)[:, None]
+    p = [(n[..., j, :] << 6) + (n[..., j + 1, :] - n[..., j, :]) * f for n in (nu, nv)]
+    eu, ev = (np.diff(q, axis=-1) for q in p)
+    u, v = ((q[..., :-1] + 4) >> 3 for q in p)
+    size = np.where(ev < 0, (-ev) >> 6, ev >> 6)
+    slope = (size << 12) // np.maximum(eu >> 6, 1)
+    return u, v, (eu + 8) >> 4, (ev + 8) >> 4, np.where(ev < 0, -slope, slope)
+
+
+def asked(nu, nv, y):
+    """First and last row and first column that rtl/lens_map/lens_map.sv asks the store for: by colour, row and group of eight.
+    Rows above and below the camera's picture are dark and need not be kept."""
+    u, v, du, dv, slope = (np.repeat(q, 8, axis=-1) for q in stretches(nu, nv, y))
+    j = np.tile(np.arange(8), 40)
+    u3, v3 = (u << 5) + ((du * j) << 3), (v << 5) + ((dv * j) << 3)
+    v5 = v3 - ((((65536 + (u3 & 0xffff)) >> 4) * slope) >> 8)
+    w = [((v5 & 0xffff) + ((m * slope) << 4) + 1024) >> 16 for m in (0, 15)]
+    row = v5 >> 16
+    return np.maximum(row + np.minimum(*w) - 2, BIAS), np.minimum(row + np.maximum(*w) + 2, BIAS + g.CAM_ROWS - 1), (u3 >> 16) - 1
+
+
+def reach(colour):
+    """Radius of the round field on the screen, whole pixels."""
+    return int(g.radius_of(g.FIELD, colour))
+
+
+def lit(colour, y):
+    """How many pixels of row y are lit on either side of the middle, as in rtl/fusion/round_field.sv."""
+    return (np.sqrt(np.maximum(4.0 * reach(colour) ** 2 - (2.0 * y - g.SCR_ROWS + 1) ** 2, 0)).astype(np.int64) + 1) // 2
+
+
+def seen(colour, y):
+    """Which groups of eight have a pixel inside the round field."""
+    n = np.arange(320)
+    return np.where(n < 160, 159 - n, n - 160) * 8 < lit(colour, y)[:, None]
+
+
+def schedule(nodes, scr_row, half=False, cam_row=g.CAM_ROW):
+    """When the screens may begin at the earliest, and how many rows each word of columns has to keep. half: the cameras send half the
+    rows and columns, so rtl/correct/widen.sv can hand on a row only after it has come in whole, one to two rows later."""
+    y = np.arange(g.SCR_ROWS)
+    when = (y[:, None] + 1) * scr_row + np.arange(320) + 9                      # after scr_at, for red
+    done = lambda row: (g.CAM_FIRST + 2 * half + row - BIAS + 3) * cam_row      # after cam_at: this row is in the store at the latest
+    start, wants = -1 << 60, []
+    for nu, nv in nodes:
+        first, last, col = asked(nu, nv, y)
+        for c, colour in enumerate(g.COLOURS):
+            use = seen(colour, y) & (first[c] <= last[c])                       # else all of it is dark
+            start = max(start, (done(last[c]) + MARGIN - when - 320 * c)[use].max())
+            wants.append((use, first[c], (col[c] >> 4) - BIAS // 16, when + 320 * c))
+    depth, delay = [], []
+    for i in range(len(nodes)):
+        rows = np.zeros(WORDS, np.int64)
+        for use, first, word, at in wants[3 * i:3 * i + 3]:
+            now = np.minimum((start + at + 4) // cam_row - g.CAM_FIRST - half - 2, g.CAM_ROWS - 1) + BIAS       # row being written, at most
+            for w in (word, word + 1):
+                ok = use & (w >= 0) & (w < WORDS)
+                np.maximum.at(rows, w[ok], (now + 2 - first)[ok])
+        depth.append(rows)
+    return int(start), depth
+
+
+def store_table(rows):
+    """Depth in eights and first address of each word; even and odd words lie in memories of their own, 1024 deep. The words on
+    either side of the picture hold nothing, but are never too old."""
+    deep = np.maximum((rows + 7) // 8, 1)
+    base = np.zeros_like(deep)
+    for p in (0, 1):
+        base[p::2] = np.cumsum(deep[p::2]) - deep[p::2]
+    assert deep.max() < 16, "a column would need more than 120 rows"
+    used = max((base + deep)[0::2].max(), (base + deep)[1::2].max())
+    assert used <= 1024, f"the camera rows need {used} words of 1024"
+    table = [(w, int(d) << 10 | int(b)) for w, (d, b) in enumerate(zip(deep, base))] + [(WORDS, 15 << 10), (255, 15 << 10)]
+    return table, int(used)
+
+
+def heat_schedule(nodes, half=False):
+    """Latest start of the thermal picture at which no row comes too late, and how many rows are kept then."""
+    k = np.arange(g.CAM_ROWS // 2)
+    at = (g.CAM_FIRST + half + 2 * k[:, None]) * g.CAM_ROW + 12 + np.arange(0, 1600, 8) * 1.06         # after cam_at: when a sample is worked out, at the earliest
+    line = g.THM_LINE * g.CLOCK
+    start, rows = 1e18, 0
+    for step in (0, 1):
+        for nu, nv in nodes:
+            u, v, du, dv, _ = (np.repeat(q, 8, axis=-1)[:, :200] for q in stretches(nu, nv, k))
+            j = np.tile(np.arange(8), 25)
+            col, row = (((u << 5) + du * 8 * j) >> 16) - BIAS, (((v << 5) + dv * 8 * j) >> 16) - BIAS
+            use = (col > 0) & (col < g.THM_COLS - 2) & (row > 0) & (row < g.THM_ROWS - 2)
+            if step == 0:
+                start = min(start, (at - (row + 3) * line)[use].min() - MARGIN)
+            else:
+                now = np.minimum(np.floor((at + half * g.CAM_ROW - start) / line), g.THM_ROWS - 1)
+                rows = max(rows, int((now + 2 - (row - 1))[use].max()))
+    return start, rows
+
+
+def brightness(x):
+    """Tone curve: brightness on the screen for a camera value of 0 to 4095, steep where it is dark."""
+    return 255 * np.arcsinh(x / 90.0) / np.arcsinh(4095 / 90.0)
+
+
+def tone():
+    """The tone curve for each of the 1024 folded camera values."""
+    i = np.arange(1024)
+    x = np.where(i < 512, i, np.where(i < 640, 512 + (i - 512) * 4, np.where(i < 768, 1024 + (i - 640) * 8, 2048 + (i - 768) * 8)))
+    step = np.where(i < 512, 0, np.where(i < 640, 1.5, 3.5))                    # the middle of the values that share an entry
+    return np.round(brightness(x + step)).astype(np.int64)
+
+
+def fusion_table(mode):
+    """By colour and heat: light added, and share of the camera's picture that is kept."""
+    t = np.arange(256) / 255
+    share = {"heat": 0.85 * t ** 3, "highlight": np.clip((t - 0.72) / 0.12, 0, 1) * 0.8, "outline": t, "heat-only": np.ones(256),
+             "low-light": 0 * t}[mode]
+    colour = np.ones(3) * 255 if mode == "heat-only" else AMBER
+    light = t if mode == "heat-only" else share
+    keep = np.round(255 * (1 - share)).astype(np.int64)
+    return np.array([np.round(colour[c] * light).astype(np.int64) << 8 | keep for c in range(3)])
+
+
+def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, coldest=20000):
+    scr_row = g.FRAME // scr_rows
+    words, report = [], {}
+    lens = [lens_nodes(unit, e) for e in (0, 1)]
+    start, rows = zip(*((s, r[0]) for s, r in (schedule([nodes], scr_row, half) for nodes in lens)))
+    heat = [heat_nodes(unit, e) for e in (0, 1)]
+    first, kept = heat_schedule(heat, half)
+    assert kept <= THERMAL_KEPT, f"{kept} thermal rows would have to be kept"
+    cam_at = max(0, -min(start) + 100)                                               # so that nothing begins before the frame does
+    reg = {"CTRL": 0x71 | half << 7 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": g.FRAME, "CAM_AT": cam_at,
+           "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - WARM_UP) % g.FRAME, "CAM_ROW": g.CAM_ROW,
+           "SCR_ROW": scr_row, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0}
+    reg |= {f"REACH_{c.upper()}": reach(c) for c in g.COLOURS}
+    for e in (0, 1):
+        nu, nv = lens[e]
+        n = np.arange(nu.size)
+        words += [(TABLE["LENS"] | e << 13 | i << 1 | b, v) for b, t in ((0, nu), (1, nv)) for i, v in zip(n, t.ravel())]
+        store, used = store_table(rows[e])
+        words += [(TABLE["STORE"] | e << 8 | w, v) for w, v in store]
+        words += [(TABLE["TONE"] | e << 10 | i, v) for i, v in enumerate(tone())]
+        words += [(TABLE["FUSION"] | e << 10 | c << 8 | i, v) for c, t in enumerate(fusion_table(mode)) for i, v in enumerate(t)]
+        nu, nv = heat[e]
+        words += [(TABLE["HEAT"] | (e * nu.size + i) << 1 | b, v) for b, t in ((0, nu), (1, nv)) for i, v in enumerate(t.ravel())]
+        report[("left", "right")[e]] = {"rows_most": int(rows[e].max()), "rows_mean": round(float(rows[e][rows[e] > 0].mean()), 1),
+                                        "memory_used": round(used / 1024, 3), "screen_after_camera_us": round(start[e] / g.CLOCK * 1e6, 1)}
+    words += [(int(REGS[k]["address"], 0), v) for k, v in reg.items() if k != "CTRL"]
+    words += [(int(REGS["CTRL"]["address"], 0), reg["CTRL"])]                   # last: it starts the picture
+    report |= {"registers": {k: int(v) for k, v in reg.items()}, "thermal_rows": kept}
+    return np.array(words, np.uint32), report
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--mode", choices=MODES, default="heat")
+    p.add_argument("--out", type=pathlib.Path)
+    a = p.parse_args()
+    table, about = make(g.Unit(), a.mode)
+    if a.out:
+        table.tofile(a.out)
+    print(json.dumps(about, indent=1))

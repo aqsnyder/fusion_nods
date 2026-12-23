@@ -32,7 +32,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 | Configuration | U3 W25Q128JW, 1.8 V quad flash | The microcontroller can also load the FPGA and program the flash through the FPGA's JTAG |
 | Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA |
 | Motion | U5 LSM6DSV16X | SPI to U4 |
-| Clock | X1 25 MHz, U22 LMK1C1102 | One copy to the PLLs at the FPGA's front edge, one to those at the rear |
+| Clock | X1 27 MHz, U22 LMK1C1102 | One copy to the PLLs at the FPGA's front edge, one to those at the rear. 27 MHz since 2026-12-23: the cameras' timing needs 148.5 MHz, which the FPGA can't make from 25 in one step (D-74, [clocks](../../docs/processing.md#clocks)) |
 | USB-C | J2, U20 TS3USB30E | One socket. U20 connects it to the microcontroller, or to the thermal core's own USB when `USB_SEL` is high. Sink, 5 V only |
 
 ### Supplies
@@ -118,7 +118,8 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
   [memory settings](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf) (tables 39 and 40): the FPGA's DQ drive strength 40 ohm, up and
   down (it starts at 48); its DQ pull-down termination 48 ohm (starts at 60); the memory's DQ termination RZQ/5 and its CA termination
   RZQ/2 at both channels (both start at *Disable*); its pull-down drive strength RZQ/6 (as it starts).
-- **Slower leaves more:** *157 ps* at 2.0 Gbit/s, *274 ps* at 1.6. The frame stores need a fraction of what the bus carries (D-47).
+- **Slower leaves more:** *157 ps* at 2.0 Gbit/s, *274 ps* at 1.6. Noise reduction, all that uses the memory (D-75), needs a fraction of what the bus carries.
+  From the 27 MHz clock it runs at 2.484 Gbit/s, which leaves a few picoseconds more than the table.
 - **It is not the last word** (Q-58). What is inside the chips was taken from data sheets or guessed, and noise on the supplies is not in
   it. The guess that matters most is the FPGA's pin capacitance, 2 pF at most: with 3 pF only *50 ps* would be left when writing. Slower
   edges or a longer way inside its package change the result by 10 ps.
@@ -165,7 +166,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | J2 | USB4105-GF-A | GCT | DigiKey, Mouser |
 | J3, J6-J8 | FH12-20S-0.5SH(55), FH26W-39S-0.3SHW(60) | Hirose | DigiKey, Mouser |
 | J4, J5 | 20682-030E-02 | I-PEX | DigiKey, Mouser |
-| X1 | ECS-2520MV-250-BN-TR | ECS | DigiKey, Mouser |
+| X1 | SG-210STF 27.0000ML3 | Epson | DigiKey, Mouser |
 | Passives | ERJ-2RKF, GRM and BLM series | Panasonic, Murata | DigiKey, Mouser, LCSC |
 
 Every symbol carries its `MPN` and `Manufacturer`.
@@ -185,6 +186,9 @@ footprints were drawn by script instead, and are to be replaced by, or compared 
 
 What each footprint was compared with is in [`CHECKED.md`](../lib/CHECKED.md). None is open. Pin 1, entry side and contact
 side of every cable connector were compared with the makers' drawings too, and every net lands on the right pin at the other board.
+
+X1 stands on KiCad's footprint for ECS's 2520MV, which the board had before. KiCad's own for the Epson part has the same four pads in the same order, *0.08 mm* off
+at most, and the part's terminals lie on ours. ECS makes the same clock for it too, ECS-2520MVLC-270-BN-TR.
 
 U1, U2, U4, U20, X1, the converters, U13, J1, J4 and J5 have plain boxes of the right size as 3D models, because their makers' models may not
 be passed on or don't exist.

@@ -70,6 +70,10 @@ These are estimates to be measured in stage 1 at known illuminance.
 
 This is not a Gen 3 tube and will not perform like one below starlight.
 
+**At night the cameras add 2 x 2 pixels, and nothing moves.** The FPGA lays each of these larger pixels over the four places it stands for and can smooth
+over their neighbours, so the tables that put everything in its place are the same by day and by night ([picture path](picture-path.md)). The switch
+costs 0.015 ms. It also adds up the brightness of every picture, and the microcontroller sets exposure and gain by that sum (D-76).
+
 ## Two sensors (final unit)
 
 Both sensors run from one sync source so both eyes see the same instant (LL-5, Q-7). In the goggle that source is the FPGA: it drives
@@ -135,6 +139,7 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
 - [ ] Black level, fixed-pattern and defect correction characterised.
+- [ ] The camera read from its uppermost row, at 60 Hz, with its rows timed by the FPGA's 148.5 MHz (D-74).
 - [ ] The 6 mm f/1.0 lens tested for sharpness and for focus shift between daylight and the illuminator (Q-34).
 - [ ] The same lens on a far chart with the camera at -20, 25 and 70 °C: does it stay in focus (Q-84)?
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).

@@ -45,9 +45,9 @@ FPGA_SUPPLY = {
 FPGA_FIXED = {
     'TCK': 'JTAG_TCK', 'TMS': 'JTAG_TMS', 'TDI': 'JTAG_TDI', 'TDO': 'JTAG_TDO',
     'GPIOL_00_PLLIN1': 'FPGA_SPI_CS_N', 'GPIOL_03_CLK24': 'FPGA_SPI_SCK', 'GPIOL_04_CLK25': 'FPGA_SPI_MISO',
-    'GPIOL_05_CLK26': 'FPGA_SPI_MOSI', 'GPIOL_06_CLK27': 'CLK25_FRONT', 'GPIOL_07': 'CLK25_FRONT',
-    'GPIOL_26_PLLIN1': 'CLK25_REAR', 'GPIOL_27_CLK28': 'CLK25_REAR', 'GPIOL_28_CLK29': 'CLK25_REAR',
-    'GPIOL_32_PLLIN1': 'CLK25_REAR',
+    'GPIOL_05_CLK26': 'FPGA_SPI_MOSI', 'GPIOL_06_CLK27': 'REFCLK_FRONT', 'GPIOL_07': 'REFCLK_FRONT',
+    'GPIOL_26_PLLIN1': 'REFCLK_REAR', 'GPIOL_27_CLK28': 'REFCLK_REAR', 'GPIOL_28_CLK29': 'REFCLK_REAR',
+    'GPIOL_32_PLLIN1': 'REFCLK_REAR',
     'GPIOR_70': 'FPGA_IRQ', 'GPIOR_69': 'FPGA_UART_RX', 'GPIOR_71': 'FPGA_UART_TX',
     'GPIOB_P_09_CDI0': 'CFG_D0', 'GPIOB_N_09_CDI1': 'CFG_D1', 'GPIOB_N_10_CDI2': 'CFG_D2',
     'GPIOB_P_10_CDI3': 'CFG_D3', 'GPIOB_N_01_CCK': 'CFG_CCK', 'GPIOB_P_08_SSL_N': 'CFG_SS_N',
@@ -317,12 +317,13 @@ def parts():
     r('R117', '10k', 'JTAG_TCK')
     add('D2', 'Device:D_Schottky', 'BAT54XV2', 'Diode_SMD:D_SOD-523', 'BAT54XV2T1G', 'onsemi', {1: 'SYS_PG', 2: 'CRESET_N'})
     c('C17', '100n', '+1V8')
-    add('X1', 'Oscillator:ECS-2520MV-xxx-xx', '25 MHz', None, 'ECS-2520MV-250-BN-TR', 'ECS',
-        {1: '+3V3_FPGA', 2: 'GND', 3: 'CLK25_OSC', 4: '+3V3_FPGA'})
+    # 27 MHz: one PLL of the FPGA makes 148.5 MHz, twice the cameras' clock, from it. 25 MHz would take two in a row
+    add('X1', 'Oscillator:SG-210STF', '27 MHz', 'Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm', 'SG-210STF 27.0000ML3', 'Epson',
+        {1: '+3V3_FPGA', 2: 'GND', 3: 'REFCLK_OSC', 4: '+3V3_FPGA'})
     add('U22', 'fn_ics_general:LMK1C1102PW', 'LMK1C1102', None, 'LMK1C1102PWR', TI,
-        {1: 'CLK25_OSC', 2: '+3V3_FPGA', 3: 'CLK25_Y0', 4: 'GND', 5: None, 6: '+3V3_FPGA', 7: None, 8: 'CLK25_Y1'})
-    r('R118', '33R', 'CLK25_Y0', 'CLK25_REAR')
-    r('R119', '33R', 'CLK25_Y1', 'CLK25_FRONT')
+        {1: 'REFCLK_OSC', 2: '+3V3_FPGA', 3: 'REFCLK_Y0', 4: 'GND', 5: None, 6: '+3V3_FPGA', 7: None, 8: 'REFCLK_Y1'})
+    r('R118', '33R', 'REFCLK_Y0', 'REFCLK_REAR')
+    r('R119', '33R', 'REFCLK_Y1', 'REFCLK_FRONT')
     c('C18', '100n', '+3V3_FPGA')
     c('C19', '100n', '+3V3_FPGA')
 

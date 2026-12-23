@@ -1,14 +1,14 @@
 +++
 title = "The project at a glance"
 lead = "A helmet-worn goggle that shows heat and starlight in one picture, designed so that one person can build it at home from parts a private buyer in the US can get."
-reads = ["docs/index.md", "docs/processing.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/part-forecast.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
+reads = ["docs/index.md", "docs/processing.md", "docs/picture-path.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/part-forecast.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
 own_numbers = ["100 %"]
 +++
 <div class="tiles">
 
 <p><b>72 x 49°</b>low-light view for both eyes, at life size</p>
 <p><b>640 x 512</b>pixels of heat picture, 60 times a second, laid over the middle 50 x 40°</p>
-<p><b>under 5 ms</b>delay for low light, 7-8 ms for heat</p>
+<p><b>under 5 ms</b>delay for low light, 8-10 ms for heat</p>
 <p><b>445-455 g</b>on the front of the helmet</p>
 <p><b>8.6-11.4 h</b>on one charge, infrared light off</p>
 <p><b>$17-21k</b>for the whole programme, prototype included</p>
@@ -48,12 +48,13 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 
 - The goggle is a full CAD model with {{ count("part numbers") }} part numbers. Its circuit boards are the real layouts, with every component.
 - All nine boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
+- The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond.
 - The eyepiece lens is ray traced in two independent programs.
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
-- The 27 parts to make have files for a machine shop, the 23 metal ones also drawings.
+- The 27 parts to make have files for a shop, 23 also have drawings.
 - None of the 148 different parts on the boards is discontinued. The few that are out of stock have a way round.
-- Nothing has been ordered. A bench prototype comes first, with one camera, one screen and a used thermal core. The $5,580 core is bought when that works.
+- Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,580 core is bought when that works.
 
 </div>
 <div>

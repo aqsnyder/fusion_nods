@@ -59,6 +59,7 @@ ul, ol { margin: 0 0 0.62em; padding-left: 1.15em; } li { margin-bottom: 0.22em;
 .new { break-before: page; }
 .two { columns: 2; column-gap: 0.36in; } .three { columns: 3; column-gap: 0.3in; }
 .two > *:first-child, .three > *:first-child { margin-top: 0; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.16in; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.36in; align-items: start; margin-bottom: 0.12in; }
 .split.w57 { grid-template-columns: 5fr 7fr; } .split.w32 { grid-template-columns: 3fr 2fr; } .split.w75 { grid-template-columns: 7fr 5fr; } .split.w48 { grid-template-columns: 1fr 2fr; } .split.w84 { grid-template-columns: 2fr 1fr; } .split.w92 { grid-template-columns: 7.1in 1fr; gap: 0.3in; }
 .split > div > *:first-child { margin-top: 0; } .split > div > *:last-child { margin-bottom: 0; }

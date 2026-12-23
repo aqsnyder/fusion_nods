@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 242 layer changes need a return path (the nearest is 0.9 mm away at the median, 3.1 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-23 09:30 UTC (same board file).
+The same places are listed as in the record of 2026-12-23 09:42 UTC (the board file has changed since).
 
 ## F.Cu
 
@@ -86,10 +86,10 @@ The same places are listed as in the record of 2026-12-23 09:30 UTC (same board 
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `7314b9704248a8b58d5aad09cf3a13ced899701ac308bfc0b23d027da2a06268` |
+| Board commit | `ae41169d7074924dce0b7ce9366424c397e4a867`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `main-board.physics.toml` (SHA-256 `9bf3d5b92dd1bb97…`) |
+| Sidecar file | `main-board.physics.toml` (SHA-256 `661a2b099170fcce…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all main-board.kicad_pcb` |
-| Run at | 2026-12-23 09:42:56 UTC |
+| Command | `kicad-physics returns hw/main-board/main-board.kicad_pcb` |
+| Run at | 2026-12-23 14:17:49 UTC |

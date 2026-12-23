@@ -38,7 +38,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Warning before the battery is empty | A light, at least 10 minutes before | Percent in the picture, from the pack's gauge | **Met,** once written |
 | Used with one eye | One side turns out of the way | No: both pods stay down | Not met |
 | Helmet mount | Dovetail | The same dovetail, for the Wilcox G24 | **Met** |
-| Delay of the picture | None | *Under 5 ms*, heat *7 to 8 ms* | Not met; too short to notice |
+| Delay of the picture | None | *Under 5 ms*, heat *8 to 10 ms* | Not met; too short to notice |
 | Temperature, shock, eye spacing, eye relief | On none of the sheets | [-40 to 49 °C](toughness.md), 75 g, 58 to 72 mm, 20 mm | Can't be compared |
 
 So it beats the AN/PVS-31A in what you see at once, in heat, and in balance. It falls short in fine detail, in the darkest nights, in close work and in battery life. Fine detail is the price of the wide picture,

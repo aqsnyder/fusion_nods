@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/membus.py, on kicad-physics's field solver",
  "files": {
-  "main-board.kicad_pcb": "da6bbadc1d22203c2b485cb0b79f383fb84792ce2fc3b00e7c43ae31307bb289",
+  "main-board.kicad_pcb": "7314b9704248a8b58d5aad09cf3a13ced899701ac308bfc0b23d027da2a06268",
   "main-board.membus.toml": "f0ff30b913ca68f00869a11077d08876f2e6c380c946d63a281e30f8ddfec6e9"
  },
  "gbit_s": 2.5,
