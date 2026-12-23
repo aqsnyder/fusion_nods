@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion NODs: the goggle in 3D</title>
-<meta name="description" content="The CAD model of the goggle with its real circuit boards: turn it, take it apart, cut it open, build it step by step, see it on a helmet.">
+<meta name="description" content="The CAD model of the goggle with its real circuit boards: turn it, take it apart, cut it open, build it step by step, see it on a helmet and behind a rifle's red dot sight.">
 <link rel="stylesheet" href="viewer.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
 </head>
@@ -26,6 +26,7 @@
     <label class="slide">Take apart <output id="apart-out">0 %</output><input id="apart" type="range" min="0" max="100" value="0"></label>
     <label class="slide">Housing <output id="hull-out">solid</output><input id="hull" type="range" min="0" max="100" value="100"></label>
     <fieldset id="units"><legend>Show</legend></fieldset>
+    <label id="flaps-row"><input id="flaps" type="checkbox">Lens flaps closed</label>
     <label class="slide" id="flip-row" hidden>Flip up <output id="flip-out">down</output><input id="flip" type="range" min="0" max="130" value="0"></label>
     <fieldset id="cut"><legend>Cut open</legend>
       <div class="choice"><label><input type="radio" name="axis" value="" checked>whole</label><label><input type="radio" name="axis" value="x">from the side</label><label><input type="radio" name="axis" value="f">from the front</label><label><input type="radio" name="axis" value="z">from above</label></div>
