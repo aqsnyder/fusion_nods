@@ -4,8 +4,8 @@ Sits in the battery case at the rear of the helmet, under four 21700 cells: two 
 (D-60). It protects and balances the cells, measures their charge, charges them from USB-C and feeds the head unit 6.0 to
 8.4 V through a current limiter. The head unit can run while the pack charges.
 
-**Revision 0.1 is a draft for review. Nothing has been ordered.** The circuit choices are proposals D-35 to D-37 and D-72
-in [`docs/decisions.md`](../../docs/decisions.md); what is still open is Q-40 and Q-43.
+**Revision 0.1 is a draft for review. Nothing has been ordered.** Aaron confirmed the circuit choices, D-35 to D-37 and D-72
+in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still open is Q-40 and Q-43.
 
 ![Both sides of the board, drawn by KiCad](../../docs/assets/img/boards/battery-board.png)
 
@@ -133,7 +133,6 @@ again after a layout change.
 
 ## Before ordering
 
-- Confirm D-35 to D-37 and D-72.
 - R24 is a Vishay WSLP12063L000FEA: 11,985 at DigiKey on 2026-12-23. The first drawing's Stackpole part had none until June 2027.
 - The footprints of U2, U3 and F1 were compared with the makers' files on 2026-12-22, see
   [`hw/lib/CHECKED.md`](../lib/CHECKED.md). U2's copper and paste are TI's own examples (data sheet, drawing
