@@ -1,0 +1,168 @@
+#include "screens.h"
+
+#include "fpga.h"
+#include "port.h"
+#include "screen.h"
+
+/* us. Each screen board fills a store of 440 uF, so the right one comes later. From POD_EN on a sequencer brings the screen's supplies up in 90 ms */
+enum { MS = 1000, APART = 10 * MS, FILLS = 500 * MS, RISES = 115 * MS, RESET = 10 * MS, EMPTIES = 500 * MS, LOOK = 2 * MS, ASK = 1000 * MS,
+       BACK_AFTER = 500 * MS, GOOD_AFTER = 10000 * MS };
+enum state { OFF, FILLING, RISING, FREED, READY, STARTING, RUNS, FALLING, BROKEN };
+static struct {
+    enum state is;
+    uint32_t since;
+    int failures;
+    uint8_t refused;
+} pod[2];
+static const enum port_out supply[2] = {POD_L_PWR, POD_R_PWR};
+
+static struct {                                 /* what is being sent, to whom, and when all of it had gone into the queue */
+    enum { REST, SENDS, WENT } is;
+    unsigned to, part;
+    struct screen_play play;
+} job;
+static struct fpga_status seen;
+static uint32_t looked, asked;
+static int level, told;                         /* brightness wished, and sent */
+static bool stops, said;                        /* going off; and the screens' maker's last command has been sent */
+
+static uint8_t refused(int e) { return seen.refused >> (16 + 8 * e) & 255; }
+
+static void now(int e, enum state s) {
+    pod[e].is = s;
+    pod[e].since = port_now();
+}
+
+unsigned screens_run(void) { return (pod[0].is == RUNS) | (pod[1].is == RUNS) << 1; }
+void screens_bright(int l) { level = l; }
+
+static void down(int e) {                       /* the sequencer takes its supplies back in order; its 5 V has to stay meanwhile */
+    fpga_change(FPGA_LINES, (LINES_SCREEN | LINES_SCREEN_RUNS) << e, 0);
+    now(e, FALLING);
+}
+
+static void broken(int e) {
+    down(e);
+    pod[e].failures += pod[e].failures < 4;
+    port_say(e ? "right screen broken" : "left screen broken");
+}
+
+void screens_start(void) {
+    stops = said = false;
+    job.is = REST;
+    told = -1;
+    for (int e = 0; e < 2; e++) {
+        pod[e].failures = 0;
+        now(e, OFF);
+    }
+    port_set(supply[0], true);
+    now(0, FILLING);
+}
+
+static void send(unsigned to, unsigned part) {
+    fpga_look(&seen);
+    for (int e = 0; e < 2; e++) pod[e].refused = refused(e);
+    job.to = to;
+    job.part = part;
+    job.is = screen_play(&job.play, part) ? SENDS : WENT;       /* no commands for this in the calibration: then none are needed */
+    looked = asked = port_now();
+}
+
+static void answered(void) {                    /* all has gone out: did both of them acknowledge it? */
+    job.is = REST;
+    for (int e = 0; e < 2; e++) {
+        if (!(job.to >> e & 1)) continue;
+        if (refused(e) != pod[e].refused) broken(e);
+        else if (pod[e].is == STARTING) {
+            now(e, RUNS);
+            told = -1;
+        }
+    }
+    if (job.part == SCREEN_STOP) said = true;
+}
+
+static void talk(void) {
+    unsigned ready = (pod[0].is == READY) | (pod[1].is == READY) << 1, run = screens_run();
+    for (int e = 0; e < 2; e++)
+        if (pod[e].is >= FILLING && pod[e].is <= FREED) ready = 0;              /* better both at once */
+    if (job.is == SENDS) {
+        if (screen_go_on(&job.play, job.to * BUS_SCREEN)) {
+            job.is = WENT;
+            looked = port_now();
+        }
+    } else if (job.is == REST) {
+        if (stops) {
+            if (run && !said) send(run, SCREEN_STOP);
+            said |= job.is == REST;             /* nobody listens */
+        } else if (ready) {
+            for (int e = 0; e < 2; e++)
+                if (ready >> e & 1) now(e, STARTING);
+            send(ready, SCREEN_START);
+        } else if (run && (level != told || port_now() - asked > ASK)) {        /* again and again: a screen that lost its supply won't answer */
+            told = level;
+            send(run, SCREEN_LEVEL + (unsigned)level);
+        }
+    }
+    if (job.is != REST && port_now() - looked > LOOK) {
+        fpga_look(&seen);
+        looked = port_now();
+        if (job.is == WENT && (seen.waiting & 1023) == 0) answered();
+    }
+}
+
+void screens_poll(void) {
+    for (int e = 0; e < 2; e++) {
+        uint32_t t = port_now() - pod[e].since;
+        switch (pod[e].is) {
+        case OFF:
+            if (e == 1 && !stops && t > APART) {
+                port_set(supply[1], true);
+                now(1, FILLING);
+            }
+            break;
+        case FILLING:
+            if (t > FILLS && !stops) {
+                fpga_change(FPGA_LINES, 0, LINES_SCREEN << e);
+                now(e, RISING);
+            }
+            break;
+        case RISING:
+            if (t > RISES) {
+                fpga_change(FPGA_LINES, 0, LINES_SCREEN_RUNS << e);
+                now(e, FREED);
+            }
+            break;
+        case FREED:
+            if (t > RESET) now(e, READY);
+            break;
+        case RUNS:
+            if (t > GOOD_AFTER) pod[e].failures = 0;
+            break;
+        case FALLING:
+            if (t > EMPTIES) now(e, BROKEN);
+            break;
+        case BROKEN:                            /* once more, later each time */
+            if (!stops && t > (uint32_t)BACK_AFTER << pod[e].failures) now(e, FILLING);
+            break;
+        default:
+            break;
+        }
+    }
+    talk();
+}
+
+bool screens_stop(void) {
+    stops = true;
+    if (!said) return false;                    /* screens_poll sends the last command first */
+    bool off = true;
+    for (int e = 0; e < 2; e++) {
+        if (pod[e].is > FILLING && pod[e].is < FALLING) down(e);
+        if (pod[e].is == FALLING) off = false;
+    }
+    if (off)
+        for (int e = 0; e < 2; e++) {
+            port_set(supply[e], false);
+            now(e, OFF);
+        }
+    return off;
+}

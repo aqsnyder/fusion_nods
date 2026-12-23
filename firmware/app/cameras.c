@@ -1,0 +1,167 @@
+#include "cameras.h"
+
+#include "camera.h"
+#include "fpga.h"
+#include "light.h"
+#include "picture.h"
+#include "port.h"
+
+/* us. The FPGA itself waits 110 ms from the supplies to the end of the reset (CAM_WAIT) */
+enum { MS = 1000, RISE_AT_MOST = 400 * MS, WAKE = 25 * MS, SUPPLY_STAYS = 200 * MS, LOOK = 2 * MS, BACK_AFTER = 250 * MS, GOOD_AFTER = 10000 * MS,
+       SAME_AT_MOST = 90,                       /* pictures: the sum of millions of noisy pixels is never the same twice, unless none come */
+       WHITE = 1720000000,                      /* or all of them are blinded */
+       REFUSED_AT_MOST = 8 };
+enum state { OFF, RISES, READY, TOLD, WAKES, RUNS, BROKEN };
+static struct {
+    enum state is;
+    uint32_t since;
+    int failures;                               /* one after the other */
+    uint8_t refused;                            /* bytes that it hadn't acknowledged when this state began */
+    uint32_t meter;                             /* its last picture's brightness, and for how many pictures it has been the same */
+    int same;
+} cam[2];
+
+/* The cameras that are being set up. One job at a time, for all that are ready when it begins */
+static struct {
+    enum { REST, SENDS, EMPTIES } is;
+    unsigned who;
+    struct camera_setup setup;
+} job;
+static struct fpga_status seen;
+static uint32_t looked, stopped, picture;       /* `looked`: when `seen` was read, or something was sent of which it can't know */
+static bool night, held, stops;
+
+static void look(void) {
+    fpga_look(&seen);
+    looked = port_now();
+}
+
+static uint8_t refused(int e) { return seen.refused >> 8 * e & 255; }
+
+static void now(int e, enum state s) {
+    cam[e].is = s;
+    cam[e].since = port_now();
+    cam[e].refused = refused(e);
+    cam[e].same = 0;
+}
+
+unsigned cameras_run(void) {
+    return (cam[0].is == RUNS) | (cam[1].is == RUNS) << 1;
+}
+
+static void broken(int e) {
+    fpga_change(FPGA_CTRL, CTRL_CAMERA << e, 0);
+    fpga_change(FPGA_LINES, LINES_CAMERA << e, 0);
+    cam[e].failures += cam[e].failures < 5;
+    now(e, BROKEN);
+    picture_cameras(cameras_run());
+    port_say(e ? "right camera broken" : "left camera broken");
+}
+
+void cameras_start(bool at_night) {
+    night = at_night;
+    held = stops = false;
+    job.is = REST;
+    look();
+    for (int e = 0; e < 2; e++) {
+        cam[e].failures = 0;
+        now(e, RISES);
+    }
+    fpga_change(FPGA_LINES, 0, 3 * LINES_CAMERA);
+    light_start(night);
+    picture_cameras(0);
+}
+
+void cameras_change(bool to_night) {
+    night = to_night;
+    held = true;
+    job.is = REST;
+    fpga_change(FPGA_CTRL, 3 * CTRL_CAMERA, 0);
+    for (int e = 0; e < 2; e++)
+        if (cam[e].is >= TOLD && cam[e].is <= RUNS) now(e, READY);
+    picture_cameras(0);
+}
+
+bool cameras_hold(void) { return held; }
+
+void cameras_go(void) {
+    held = false;
+    light_start(night);
+}
+
+/* Refused bytes show a camera that has gone, a sum that never changes one that sends no picture */
+static void watch(int e) {
+    if (port_now() - cam[e].since > GOOD_AFTER) cam[e].failures = 0;
+    const struct fpga_status *s = picture_status();
+    if (s->picture == picture) return;
+    cam[e].same = s->light[e] == cam[e].meter && s->light[e] < WHITE ? cam[e].same + 1 : 0;
+    cam[e].meter = s->light[e];
+    if (cam[e].same > SAME_AT_MOST || (uint8_t)((s->refused >> 8 * e) - cam[e].refused) > REFUSED_AT_MOST) broken(e);
+}
+
+static void set_up(bool fresh) {
+    if (job.is == REST) {
+        job.who = (cam[0].is == READY) | (cam[1].is == READY) << 1;
+        if (!job.who || held) return;
+        look();
+        for (int e = 0; e < 2; e++)
+            if (job.who >> e & 1) now(e, TOLD);
+        camera_begin(&job.setup, job.who, night);
+        job.is = SENDS;
+    }
+    if (job.is == SENDS && camera_go_on(&job.setup) && fpga_room() > 60) {
+        light_first(job.who);
+        camera_wake(job.who);
+        looked = port_now();
+        job.is = EMPTIES;
+    } else if (job.is == EMPTIES && fresh && (seen.waiting & 1023) == 0) {
+        for (int e = 0; e < 2; e++) {
+            if (!(job.who >> e & 1) || cam[e].is != TOLD) continue;
+            if (refused(e) != cam[e].refused) broken(e);
+            else now(e, WAKES);
+        }
+        job.is = REST;
+    }
+}
+
+void cameras_poll(void) {
+    bool fresh = false, asks = job.is != REST;
+    for (int e = 0; e < 2; e++) {
+        uint32_t t = port_now() - cam[e].since;
+        asks |= cam[e].is == RISES;
+        if (cam[e].is == WAKES && t > WAKE) {
+            fpga_change(FPGA_CTRL, 0, CTRL_CAMERA << e);
+            now(e, RUNS);
+            picture_cameras(cameras_run());
+        } else if (cam[e].is == RUNS) watch(e);
+        else if (cam[e].is == BROKEN && !stops && t > (uint32_t)BACK_AFTER << cam[e].failures) {
+            fpga_change(FPGA_LINES, 0, LINES_CAMERA << e);
+            now(e, RISES);
+        }
+    }
+    picture = picture_status()->picture;
+    if (asks && port_now() - looked > LOOK) {
+        look();
+        fresh = true;
+    }
+    if (fresh)
+        for (int e = 0; e < 2; e++) {
+            if (cam[e].is != RISES) continue;
+            if (seen.waiting >> (16 + e) & 1) now(e, READY);
+            else if (port_now() - cam[e].since > RISE_AT_MOST) broken(e);
+        }
+    set_up(fresh);
+}
+
+bool cameras_stop(void) {
+    if (!stops) {
+        stops = true;
+        stopped = port_now();
+        job.is = REST;
+        fpga_change(FPGA_CTRL, 3 * CTRL_CAMERA, 0);
+        fpga_change(FPGA_LINES, 3 * LINES_CAMERA, 0);
+        for (int e = 0; e < 2; e++) now(e, OFF);
+        picture_cameras(0);
+    }
+    return port_now() - stopped > SUPPLY_STAYS;
+}
