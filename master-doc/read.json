@@ -194,7 +194,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-23",
-   "version": "ea7c096398c088d1"
+   "version": "7754ca9049494e98"
   },
   "docs/low-light.md#Board B": {
    "on": "2026-12-23",
@@ -226,7 +226,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2026-12-23",
-   "version": "486200ec6bcdaed7"
+   "version": "4cd314930fe27788"
   },
   "hw/led-boards/README.md": {
    "on": "2026-12-23",
@@ -304,7 +304,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-23",
-   "version": "ea7c096398c088d1"
+   "version": "7754ca9049494e98"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-23",
@@ -488,7 +488,7 @@
  "16": {
   "docs/decisions.md": {
    "on": "2026-12-23",
-   "version": "ea7c096398c088d1"
+   "version": "7754ca9049494e98"
   },
   "docs/open-questions.md": {
    "on": "2026-12-23",
