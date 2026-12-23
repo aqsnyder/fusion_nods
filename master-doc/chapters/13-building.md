@@ -1,6 +1,6 @@
 +++
 title = "Making and building it"
-lead = "Twenty-seven parts are made for it, the rest is bought. The order of assembly was worked out by taking the model apart, one part and one screwdriver at a time."
+lead = "Twenty-seven parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
 reads = ["docs/mechanical.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)"]
 own_numbers = []
 +++

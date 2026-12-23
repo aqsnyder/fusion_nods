@@ -92,17 +92,15 @@ Everything has frequencies at which it rings, as a glass does. Shaken there, it 
 
 ## Warm enough, cool enough
 
-{{ fig("docs/assets/img/heat.png", "The goggle cut open, coloured by how much warmer than the air it is, with a night picture in still air.", height=2.5) }}
+{{ fig("docs/assets/img/heat.png", "The goggle cut open, coloured by how much warmer than the air it is, with a night picture in still air.", height=2.4) }}
 
 The whole outside of the goggle gets rid of the heat. So many degrees above the air, once everything is warm:
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=0, cls="tight metal") }}
 
-What limits the goggle are its parts, not the metal:
+What limits the goggle are its large parts, not the metal. All 148 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor:
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
-
-The small parts don't limit it. All 148 part numbers on the boards were looked up: every one is made for -40 to 85 °C or more, except the image sensor.
 
 <div class="new"></div>
 
