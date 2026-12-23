@@ -28,7 +28,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ## Circuit
 
-- **Sensor.** IMX585-AAMJ1, four CSI-2 lanes, I2C address 0x1A. The pin list comes from
+- **Sensor.** IMX585-AAMJ1 (Sony's order number is IMX585AAMJ1-C), four CSI-2 lanes, I2C address 0x1A. The pin list comes from
   [StarlightEye](https://github.com/will127534/StarlightEye), an open-hardware IMX585 camera by Will Whang (MIT licence). It agrees pin for
   pin with Sony's table in the data sheet that
   [Khadas publishes](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf). The land pattern

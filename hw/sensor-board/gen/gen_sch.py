@@ -21,15 +21,15 @@ D, F, Page, TOP, pt = G.D, G.F, G.Page, G.TOP, G.pt
 FP_C, FP_C6 = G.FP_C, G.FP_C6
 G.R_MPN.update({'2k2': 'ERJ-2RKF2201X', '47k': 'ERJ-2RKF4702X', '82k': 'ERJ-2RKF8202X', '82k5': 'ERJ-2RKF8252X'})
 G.C_PART.update({'10n': (FP_C, 'GRM155R71H103KA88D'), '220n': (FP_C, 'GRM155R71A224KE01D'),
-                 '470n': (FP_C, 'GRM155R61A474KE15D'), '4u7': (FP_C, 'GRM155R60J475ME47D'),
-                 '10u 6.3V': (FP_C, 'GRM155R60J106ME15D'), '22u 6.3V': (FP_C6, 'GRM188R60J226MEA0D')})
+                 '470n': (FP_C, 'GRM155R71C474KE01D'), '4u7': (FP_C, 'GRM155C80J475MEAAD'),
+                 '10u 6.3V': (FP_C, 'GRM155C80J106ME11D'), '22u 6.3V': (FP_C6, 'CL10X226MQ8QRWC', 'Samsung')})
 SENSOR = 'fn_sensors:IMX585-AAMJ1'
 SENSOR_FP = 'fn_sensors:Sony_LGA-122_20x16.8mm_P1.5mm'
 LDO = ('Regulator_Linear:TPS7A20xxxDQN', 'fn_power_management:Texas_DQN0004A_X2SON-4_1x1mm')
 
 
 def sensor(g, unit):
-    g.add('U1', SENSOR, 'IMX585-AAMJ1', SENSOR_FP, 'IMX585-AAMJ1', 'Sony', unit=unit)
+    g.add('U1', SENSOR, 'IMX585-AAMJ1', SENSOR_FP, 'IMX585AAMJ1-C', 'Sony', unit=unit)
 
 
 # ================================================================ sheet 1: the sensor's signals and the flex

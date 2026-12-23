@@ -6007,7 +6007,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 76.2 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6189,7 +6189,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 86.36 81.28 0)
 			(hide yes)
 			(show_name no)

@@ -350,7 +350,7 @@
 				)
 			)
 		)
-		(property "MPN" "IMX585-AAMJ1"
+		(property "MPN" "IMX585AAMJ1-C"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2557,7 +2557,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -4078,7 +4078,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -4258,7 +4258,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -4438,7 +4438,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -6544,7 +6544,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -7445,7 +7445,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -7625,7 +7625,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -8426,7 +8426,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8724,7 +8724,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -10344,7 +10344,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM188R61A106KE69D"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -11377,7 +11377,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A474KE15D"
+		(property "MPN" "GRM155R71C474KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -11737,7 +11737,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -12097,7 +12097,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -12457,7 +12457,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -13296,7 +13296,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -14035,7 +14035,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J475ME47D"
+		(property "MPN" "GRM155C80J475MEAAD"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -14955,7 +14955,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -15135,7 +15135,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM188R60J226MEA0D"
+		(property "MPN" "CL10X226MQ8QRWC"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -15147,7 +15147,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -15315,7 +15315,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -16168,7 +16168,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R60J106ME15D"
+		(property "MPN" "GRM155C80J106ME11D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -16708,7 +16708,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)

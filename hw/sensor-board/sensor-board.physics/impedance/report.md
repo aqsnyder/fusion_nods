@@ -14,6 +14,8 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
+No line has moved since the record of 2026-12-22 12:18 UTC (the board file has changed since).
+
 ## Camera clock
 
 ![Camera clock: where it runs, and the cross-section most of it has](line1_Camera_clock.png)
@@ -134,11 +136,11 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `421dcd4101d3528504b9d468d705df57ce13645666ba5214eba8338d055e2bd4` |
-| Board commit | `cc32dbafa0b428e00563953c11fb94841e010f4e` |
+| Board checksum (SHA-256) | `251a707cd340b366379e6eb439c06cf8f90c83278ad18c41669f2b87dd0240bd` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all hw/sensor-board/sensor-board.kicad_pcb` |
-| Run at | 2026-12-22 12:18:50 UTC |
+| Command | `kicad-physics all sensor-board.kicad_pcb` |
+| Run at | 2026-12-23 09:32:09 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

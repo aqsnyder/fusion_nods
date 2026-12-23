@@ -33,8 +33,11 @@ Seven, 28 AWG. J2 is the light connector of [board F](https://github.com/aqsnyde
 | Board F, J2 pin 5 | Spot, `-` |
 | Board F, J2 pin 6 | Spot, `+` |
 
-Both flood boards are the same; the thermistor (Murata NCP15XH103F03RC, 10 k) is fitted on the left one only. Never plug a light into a
+Both flood boards are the same; the thermistor (Murata NCU15XH103F60RC, 10 k) is fitted on the left one only. Never plug a light into a
 live driver: with no LED its output stands at the battery voltage.
+
+Order the LED by its code, Q65115A4813. The same LED under Q65113A9877 is ending: ams OSRAM takes the last orders on 15 April 2027
+([part forecast](../../docs/part-forecast.md)).
 
 ## Heat
 

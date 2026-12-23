@@ -12,14 +12,14 @@
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Nominal | voltage at `R1.2` | 1.81 V | 1.76 to 1.86 | – | ✓ |
-| Nominal | voltage at `R3.2` | 1.81 V | 1.76 to 1.86 | – | ✓ |
-| Supply at 3.46 V, resistors 1 % off the wrong way | voltage at `R1.2` | 1.9 V | at most 1.98 | – | ✓ |
-| Supply at 3.46 V, resistors 1 % off the wrong way | voltage at `R3.2` | 1.9 V | at most 1.98 | – | ✓ |
-| Supply at 3.14 V, resistors 1 % off the other way | voltage at `R1.2` | 1.7 V | at least 1.62 | – | ✓ |
-| Supply at 3.14 V, resistors 1 % off the other way | voltage at `R3.2` | 1.7 V | at least 1.62 | – | ✓ |
+| Nominal | voltage at `R1.2` | 1.81 V | 1.76 to 1.86 | same | ✓ |
+| Nominal | voltage at `R3.2` | 1.81 V | 1.76 to 1.86 | same | ✓ |
+| Supply at 3.46 V, resistors 1 % off the wrong way | voltage at `R1.2` | 1.9 V | at most 1.98 | same | ✓ |
+| Supply at 3.46 V, resistors 1 % off the wrong way | voltage at `R3.2` | 1.9 V | at most 1.98 | same | ✓ |
+| Supply at 3.14 V, resistors 1 % off the other way | voltage at `R1.2` | 1.7 V | at least 1.62 | same | ✓ |
+| Supply at 3.14 V, resistors 1 % off the other way | voltage at `R3.2` | 1.7 V | at least 1.62 | same | ✓ |
 
-This is the first record of this circuit.
+Nothing has moved since the record of 2026-12-22 13:26 UTC (the schematic changed since).
 
 ## Nominal
 
@@ -72,8 +72,8 @@ The DC operating point: every capacitor open, every inductor shorted. Sources fo
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C1 | 10u | GRM155R60J106ME15D | built in | simulated |
-| C2 | 10u | GRM155R60J106ME15D | built in | simulated |
+| C1 | 10u | GRM155C80J106ME11D | built in | simulated |
+| C2 | 10u | GRM155C80J106ME11D | built in | simulated |
 | C3 | 100n | GRM155R71C104KA88D | built in | simulated |
 | R1 | 10k | ERJ-2RKF1002X | built in | simulated |
 | R2 | 12k | ERJ-2RKF1202X | built in | simulated |
@@ -85,14 +85,14 @@ The DC operating point: every capacitor open, every inductor shorted. Sources fo
 |  |  |
 |---|---|
 | Schematic | `thermal-flex.kicad_sch` and 4 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `89f0602a83d5db9b…` |
-| Schematic commit | `3a731e370375` |
+| Schematic checksum (SHA-256, all sheets) | `d7b85526d4536f17…` |
+| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
 | Sidecar | `thermal-flex.spice.toml` |
 | Models checksum | `e3b0c44298fc1c14…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-22 13:26 UTC |
+| Run at | 2026-12-23 09:41 UTC |
 | Command | `kicad-spice run thermal-flex.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T12:41:11Z",
+ "generated": "2026-12-23T09:35:51Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "8a3d803cdc8f4cc5174f75b39571f29d9ad7a87ee71c31920c4ef8e16264b60d",
+  "sha256": "9dfedea7927e5c42643549c93fa8983ecd3c5d2869fab6b4dac8fde7ad32ad70",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "ff63625330ccba458827a88e3e502c78d1be39b5",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
@@ -18,9 +18,9 @@
   "file": "ui-board.physics.toml",
   "sha256": "9b6f2da4be491c9a6fe285ac6048b72349817302a03cfa0ae4450370f8d4b838"
  },
- "command": "kicad-physics all hw/ui-board/ui-board.kicad_pcb",
+ "command": "kicad-physics all ui-board.kicad_pcb",
  "check": "loops",
- "solver": "FastHenry (binary SHA-256 `b9b552fec6336a40…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
+ "solver": "FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
  "status": "ok",
  "loops": [
   {
@@ -97,7 +97,7 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-22T12:25:28Z",
+  "record": "2026-12-22T12:41:11Z",
   "board_changed": true,
   "loops": [
    {

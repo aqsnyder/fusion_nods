@@ -39,9 +39,9 @@ FP_R, FP_C = 'Resistor_SMD:R_0402_1005Metric', 'Capacitor_SMD:C_0402_1005Metric'
 FP_C6, FP_C8 = 'Capacitor_SMD:C_0603_1608Metric', 'Capacitor_SMD:C_0805_2012Metric'
 FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
 R_MPN = {'1k': 'ERJ-2RKF1001X', '10k': 'ERJ-2RKF1002X', '12k': 'ERJ-2RKF1202X', '100k': 'ERJ-2RKF1003X'}
-C_PART = {                                      # value -> (footprint, Murata part)
-    '100n': (FP_C, 'GRM155R71C104KA88D'), '100n 50V': (FP_C, 'GRM155R71H104KE14D'),
-    '1u': (FP_C, 'GRM155R61A105KE15D'), '10u 25V': (FP_C6, 'GRM188R61E106MA73D'),
+C_PART = {                                      # value -> (footprint, part), and its maker if that isn't Murata
+    '100n': (FP_C, 'GRM155R71C104KA88D'), '100n 50V': (FP_C, 'CC0402KRX7R9BB104', 'Yageo'),
+    '1u': (FP_C, 'GRM155Z71A105KE01D'), '10u 25V': (FP_C6, 'GRM188R61E106MA73D'),
     '22u 25V': (FP_C8, 'GRM21BR61E226ME44L'),
 }
 # J1, pin by pin. It reads the same from both ends where it matters: a flat cable fitted the wrong way round (pin
@@ -92,8 +92,8 @@ class Page:
         self.add(ref, 'Device:R', value, FP_R, R_MPN[value], PANA, **kw)
 
     def cap(self, ref, value, **kw):
-        fp, mpn = C_PART[value]
-        self.add(ref, 'Device:C', value, fp, mpn, MURATA, **kw)
+        fp, mpn, maker = (C_PART[value] + (MURATA,))[:3]
+        self.add(ref, 'Device:C', value, fp, mpn, maker, **kw)
 
     def vert(self, ref, x, ytop, **kw):
         """A two pin part standing up with pin 1 at (x, ytop). Returns its lower end (x, ytop + 3)."""
@@ -430,7 +430,7 @@ def illuminator_sheet(page):
               127, TOP + 28, 32, 'caution')
     g.block(127, TOP + 40, 159, TOP + 66, 'LED CABLE', 'One plug for both lights and the thermistor')
     g.add('J2', 'Connector_Generic_MountingPin:Conn_01x06_MountingPin', 'LEDS',
-          'fn_connectors:Molex_Pico-EZmate_78171-0006', '0781715006', 'Molex',
+          'fn_connectors:Molex_Pico-EZmate_78171-0006', '78171-5006', 'Molex',
           fields={'Description': 'Pico-EZmate 1.2 mm, 6 circuits, 1.5 A per contact, 1.65 mm mated height. '
                                  'Mates housing 78172'})
     j = g.put('J2', 150, TOP + 52, fields='above')

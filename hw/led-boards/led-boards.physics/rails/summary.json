@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T13:42:40Z",
+ "generated": "2026-12-23T09:41:52Z",
  "board": {
   "file": "led-boards.kicad_pcb",
-  "sha256": "af82760c54534c669aa6015f2595b2ac35df1d9a599ca92a153e00368ec19743",
+  "sha256": "ec8c5716b034dfc34d9eb4a13e9b7cdabf8d4268c665acb69ab5b71372b323d3",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
@@ -341,43 +341,43 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-22T13:26:21Z",
+  "record": "2026-12-22T13:42:40Z",
   "board_changed": true,
   "rails": [
    {
     "name": "Flood left: wire to anode",
-    "change": "moved",
-    "was_drop_mV": 0.791,
+    "change": "same",
+    "was_drop_mV": 0.885,
     "was_status": "ok"
    },
    {
     "name": "Flood left: cathode to wire",
-    "change": "moved",
-    "was_drop_mV": 0.791,
+    "change": "same",
+    "was_drop_mV": 0.888,
     "was_status": "ok"
    },
    {
     "name": "Flood right: wire to anode",
-    "change": "moved",
-    "was_drop_mV": 0.791,
+    "change": "same",
+    "was_drop_mV": 0.885,
     "was_status": "ok"
    },
    {
     "name": "Flood right: cathode to wire",
-    "change": "moved",
-    "was_drop_mV": 0.791,
+    "change": "same",
+    "was_drop_mV": 0.888,
     "was_status": "ok"
    },
    {
     "name": "Spot: wire to anode",
-    "change": "moved",
-    "was_drop_mV": 0.23,
+    "change": "same",
+    "was_drop_mV": 0.304,
     "was_status": "ok"
    },
    {
     "name": "Spot: cathode to wire",
-    "change": "moved",
-    "was_drop_mV": 0.23,
+    "change": "same",
+    "was_drop_mV": 0.305,
     "was_status": "ok"
    }
   ],

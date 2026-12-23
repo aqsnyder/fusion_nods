@@ -15,7 +15,7 @@ The rows are sorted for kitting and for finding a part. The parts side comes fir
 
 | Row | Part number | Value | Package | Side | References | Quantity | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | GRM155R60J106ME15D | 10u | 0402 | Parts | C1, C2 | 2 |  |
+| 1 | GRM155C80J106ME11D | 10u | 0402 | Parts | C1, C2 | 2 |  |
 | 2 | GRM155R71C104KA88D | 100n | 0402 | Parts | C3 | 1 |  |
 | 3 | ERJ-2RKF1002X | 10k | 0402 | Parts | R1, R3 | 2 | Two dividers that hold UART_SIN and pin 58 at 1.80 V. Never change one alone: no core pin may see more than 1.98 V. |
 | 4 | ERJ-2RKF1202X | 12k | 0402 | Parts | R2, R4 | 2 | Two dividers that hold UART_SIN and pin 58 at 1.80 V. Never change one alone: no core pin may see more than 1.98 V. |

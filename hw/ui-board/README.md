@@ -94,7 +94,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | U5, U6 | SN74LVC1G3157DCKR | Texas Instruments | ti.com, DigiKey, Mouser, LCSC |
 | L1, L2 | DFE252012F-4R7M=P2 | Murata | DigiKey, Mouser |
 | J1 | FH12-20S-0.5SH(55) | Hirose | DigiKey, Mouser, LCSC |
-| J2 | 78171-5006 (0781715006) | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
+| J2 | 78171-5006 | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
 | SW1-SW3 | SKQGAFE010 | Alps Alpine | Mouser, RS, LCSC |
 | F1 | 0467003.NR | Littelfuse | DigiKey, Mouser |
 | R25, R35 | ERJ-3BSFR11V | Panasonic | DigiKey, Mouser |

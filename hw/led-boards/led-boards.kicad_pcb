@@ -505,7 +505,7 @@
 				)
 			)
 		)
-		(property "MPN" "SFH 4715B"
+		(property "MPN" "Q65115A4813"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1447,7 +1447,7 @@
 				)
 			)
 		)
-		(property "MPN" "SFH 4715B"
+		(property "MPN" "Q65115A4813"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1773,7 +1773,7 @@
 				)
 			)
 		)
-		(property "MPN" "NCP15XH103F03RC"
+		(property "MPN" "NCU15XH103F60RC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1936,7 +1936,7 @@
 				)
 			)
 		)
-		(property "MPN" "SFH 4715B"
+		(property "MPN" "Q65115A4813"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2262,7 +2262,7 @@
 				)
 			)
 		)
-		(property "MPN" "NCP15XH103F03RC"
+		(property "MPN" "NCU15XH103F60RC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2840,42 +2840,6 @@
 		)
 	)
 	(segment
-		(start 139.1 102.92)
-		(end 139.1 104.25)
-		(width 0.3)
-		(locked yes)
-		(layer "F.Cu")
-		(net "/Lights/TL_1")
-		(uuid "027f2433-b00e-5b42-80b0-5105caa8c2b4")
-	)
-	(segment
-		(start 139.49 102.5)
-		(end 139.1 102.92)
-		(width 0.3)
-		(locked yes)
-		(layer "F.Cu")
-		(net "/Lights/TL_1")
-		(uuid "3ef2696d-26d0-59a9-b9dd-803f5db8e8eb")
-	)
-	(segment
-		(start 140.9 102.92)
-		(end 140.9 104.25)
-		(width 0.3)
-		(locked yes)
-		(layer "F.Cu")
-		(net "/Lights/TL_2")
-		(uuid "0549318a-4a2a-5413-80b4-84dc1489facf")
-	)
-	(segment
-		(start 140.51 102.5)
-		(end 140.9 102.92)
-		(width 0.3)
-		(locked yes)
-		(layer "F.Cu")
-		(net "/Lights/TL_2")
-		(uuid "2d24986b-2d16-5678-99c6-fce40ae52dbc")
-	)
-	(segment
 		(start 150.1 102.92)
 		(end 150.1 104.25)
 		(width 0.3)
@@ -2910,6 +2874,42 @@
 		(layer "F.Cu")
 		(net "/Lights/TR_2")
 		(uuid "b3054690-fd84-5b1b-8250-d49b4650a63d")
+	)
+	(segment
+		(start 139.1 102.92)
+		(end 139.1 104.25)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_1")
+		(uuid "027f2433-b00e-5b42-80b0-5105caa8c2b4")
+	)
+	(segment
+		(start 139.49 102.5)
+		(end 139.1 102.92)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_1")
+		(uuid "3ef2696d-26d0-59a9-b9dd-803f5db8e8eb")
+	)
+	(segment
+		(start 140.9 102.92)
+		(end 140.9 104.25)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_2")
+		(uuid "0549318a-4a2a-5413-80b4-84dc1489facf")
+	)
+	(segment
+		(start 140.51 102.5)
+		(end 140.9 102.92)
+		(width 0.3)
+		(locked yes)
+		(layer "F.Cu")
+		(net "/Lights/TL_2")
+		(uuid "2d24986b-2d16-5678-99c6-fce40ae52dbc")
 	)
 	(zone
 		(net "/Lights/FL_A")

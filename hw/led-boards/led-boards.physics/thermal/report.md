@@ -9,10 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | All three on without a pause, housing at 45 C | 45 | 1.5 | 55.4 | 10.4 | D1 on F.Cu | ok |
 | All the power as heat, housing at 45 C | 45 | 4.38 | 75.3 | 30.4 | D1 on F.Cu | ok |
 
-Since the record of 2026-12-22 13:26 UTC (the board file has changed since):
-
-- All three on without a pause, housing at 45 C: hottest 55.4 °C, was 56.6
-- All the power as heat, housing at 45 C: hottest 75.3 °C, was 78.7
+No heat case has moved since the record of 2026-12-22 13:42 UTC (the board file has changed since).
 
 ## All three on without a pause, housing at 45 C
 
@@ -112,11 +109,11 @@ Since the record of 2026-12-22 13:26 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `led-boards.kicad_pcb` |
-| Board checksum (SHA-256) | `af82760c54534c669aa6015f2595b2ac35df1d9a599ca92a153e00368ec19743` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `ec8c5716b034dfc34d9eb4a13e9b7cdabf8d4268c665acb69ab5b71372b323d3` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `led-boards.physics.toml` (SHA-256 `eee665d3d48deaf0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics all led-boards.kicad_pcb` |
-| Run at | 2026-12-22 13:42:40 UTC |
+| Run at | 2026-12-23 09:41:52 UTC |

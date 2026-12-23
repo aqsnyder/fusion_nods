@@ -8349,7 +8349,7 @@
 				)
 			)
 		)
-		(property "MPN" "IMX585-AAMJ1"
+		(property "MPN" "IMX585AAMJ1-C"
 			(at 233.68 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8597,7 +8597,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 172.72 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8779,7 +8779,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 182.88 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8961,7 +8961,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 193.04 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -9143,7 +9143,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R60J475ME47D"
+		(property "MPN" "GRM155C80J475MEAAD"
 			(at 203.2 109.22 0)
 			(hide yes)
 			(show_name no)

@@ -4192,7 +4192,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A105KE15D"
+		(property "MPN" "GRM155Z71A105KE01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5469,7 +5469,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0781715006"
+		(property "MPN" "78171-5006"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -5866,7 +5866,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -5878,7 +5878,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9801,7 +9801,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9813,7 +9813,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -12094,7 +12094,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -12106,7 +12106,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -13218,7 +13218,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CC0402KRX7R9BB104"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -13230,7 +13230,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)

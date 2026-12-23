@@ -11,10 +11,10 @@ silkscreen = "White"
 min_hole = "no holes"
 
 [bom]
-no_substitution = ["SFH 4715B", "NCP15XH103F03RC"]
+no_substitution = ["Q65115A4813", "NCU15XH103F60RC"]
 
 [bom.notes]
-"SFH 4715B" = "Infrared, 858 nm. The large middle pad is the anode (ams OSRAM drawing E062.3010.91-06)."
+"Q65115A4813" = "SFH 4715B, infrared, 858 nm. Not order code Q65113A9877, whose last orders end on 15 April 2027. The large middle pad is the anode (ams OSRAM drawing E062.3010.91-06)."
 
 [bom.dnp_why]
 J = "Wire pad: bare copper"

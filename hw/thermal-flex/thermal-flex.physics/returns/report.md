@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 0 layer changes need a return path. That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-22 13:28 UTC (the board file has changed since).
+The same places are listed as in the record of 2026-12-22 13:54 UTC (the board file has changed since).
 
 | # | Net | Layer | It | No plane for (mm) | Way round (mm) | At (mm) |
 |---|---|---|---|---|---|---|
@@ -45,10 +45,10 @@ The same places are listed as in the record of 2026-12-22 13:28 UTC (the board f
 |  |  |
 |---|---|
 | Board file | `thermal-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `4d0d80600799e8ff3aa5e931552c985846530b64d46d3f96a72093be2e8365f6` |
-| Board commit | `f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2` |
+| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `thermal-flex.physics.toml` (SHA-256 `96727b7c49a721c0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all thermal-flex.kicad_pcb` |
-| Run at | 2026-12-22 13:54:48 UTC |
+| Run at | 2026-12-23 09:40:24 UTC |

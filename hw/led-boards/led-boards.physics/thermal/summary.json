@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T13:42:40Z",
+ "generated": "2026-12-23T09:41:52Z",
  "board": {
   "file": "led-boards.kicad_pcb",
-  "sha256": "af82760c54534c669aa6015f2595b2ac35df1d9a599ca92a153e00368ec19743",
+  "sha256": "ec8c5716b034dfc34d9eb4a13e9b7cdabf8d4268c665acb69ab5b71372b323d3",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "f8e07bdc6eec52fa72d931ff86b1bbf83bf552b7",
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
    "dirty": true
   }
  },
@@ -293,21 +293,21 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-22T13:26:21Z",
+  "record": "2026-12-22T13:42:40Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All three on without a pause, housing at 45 C",
-    "change": "moved",
-    "was_hottest_C": 56.56,
-    "was_rise_K": 11.56,
+    "change": "same",
+    "was_hottest_C": 55.4,
+    "was_rise_K": 10.4,
     "was_status": "ok"
    },
    {
     "name": "All the power as heat, housing at 45 C",
-    "change": "moved",
-    "was_hottest_C": 78.74,
-    "was_rise_K": 33.74,
+    "change": "same",
+    "was_hottest_C": 75.35,
+    "was_rise_K": 30.35,
     "was_status": "ok"
    }
   ],

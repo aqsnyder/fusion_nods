@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-22T13:26:34Z",
+ "generated": "2026-12-23T09:41:51Z",
  "schematic": {
   "file": "thermal-flex.kicad_sch",
-  "sha256": "89f0602a83d5db9b75f34e44f765d3b35d8d741d55207b6e8e9f0f1f22841ec6",
+  "sha256": "d7b85526d4536f17856bbbeb85ea04e1a15e29792485fefebbf991f772eb99d0",
   "files": [
    "thermal-flex.kicad_sch",
    "flex.kicad_sch",
@@ -17,8 +17,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
-   "dirty": false
+   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -66,7 +66,7 @@
      "value": 1.81090909,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "R3.2",
@@ -76,7 +76,7 @@
      "value": 1.81090909,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ],
    "voltages": {
@@ -95,7 +95,7 @@
      "value": 1.90441417,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "R3.2",
@@ -104,7 +104,7 @@
      "value": 1.90441417,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ],
    "voltages": {
@@ -123,7 +123,7 @@
      "value": 1.69714286,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     },
     {
      "probe": "R3.2",
@@ -132,7 +132,7 @@
      "value": 1.69714286,
      "unit": "V",
      "passed": true,
-     "since": null
+     "since": "same"
     }
    ],
    "voltages": {
@@ -141,5 +141,11 @@
    }
   }
  ],
- "since": null
+ "since": {
+  "record": "2026-12-22T13:26:34Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
 }
