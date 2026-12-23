@@ -79,6 +79,7 @@ node draw.mjs                                  # exploded and cut views, docs/as
 node draw.mjs --steps                          # one picture for each step of building, docs/assets/img/steps/
 node draw.mjs --views                          # what the wearer sees through a red dot sight, docs/assets/img/views/
 node draw.mjs --films                          # the five films and the README's moving picture, docs/assets/video/, about 40 minutes on four cores
+node draw.mjs --films --same                   # does the change show in a film at all? Films that still look the same count as up to date
 node draw.mjs --check                          # which pictures and films are older than what they are drawn from
 ```
 
@@ -93,8 +94,8 @@ node draw.mjs --check                          # which pictures and films are ol
 | `stage.js`, `labels.js` | How everything is drawn |
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
-After a change to the model or a board: run `export.py`, `helmet.py --check`, `draw.mjs` and `draw.mjs --steps`, and look at the result. The films only when
-the change can be seen in them.
+After a change to the model or a board: run `export.py`, `helmet.py --check`, `draw.mjs` and `draw.mjs --steps`, and look at the result. For the films
+`draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example).
 
 ## Version log
 

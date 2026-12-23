@@ -13,7 +13,7 @@ The design for the FPGA, an Efinix Titanium Ti180 (J484). It owns every pixel fr
 
 ## Running it
 
-Verilator 5 and Python 3.13. `apt install verilator`, then `pip install -r requirements.txt`.
+Verilator 5 and Python 3.12 or newer. `apt install verilator`, then `pip install -r requirements.txt`.
 
 ```bash
 python3 check.py             # seconds: lint, register map, and whether the results below belong to this code
