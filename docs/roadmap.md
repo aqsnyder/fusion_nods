@@ -70,7 +70,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ### 1C: gateware on the development kit
 
 - [x] The picture path of both eyes written and simulated at full size, in CI: camera corrections, 2x2 night mode, lens map per colour, thermal capture, contrast, upscale and warp, fusion modes (SYS-3), screen timing. 2026-12-23: [what came out](picture-path.md).
-- [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores. Needs a free account with Efinix, which Aaron opens.
+- [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
 - [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 55 % of the logic and 69 % of the memory.
 - [ ] Screen over MIPI DSI (Q-35), first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
 - [ ] IMX585 over CSI-2. **Done when** frames are captured and checked.

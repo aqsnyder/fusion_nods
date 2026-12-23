@@ -6,8 +6,8 @@ nav_order: 7.5
 # Picture path simulation
 {: .no_toc }
 
-**Everything the FPGA does to a picture is written, for both eyes, and runs in simulation at full size and in real time** (2026-12-23). The
-simulated cameras, thermal core and screens keep the times of the real ones. No FPGA has run it yet. The code, and how to run it:
+**The FPGA's picture path is written for both eyes and runs in simulation, at full size and in real time** (2026-12-23). The simulated cameras,
+thermal core and screens keep the times of the real ones. Noise reduction and symbols are still missing, and no FPGA has run it yet. The code, and how to run it:
 [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware).
 
 1. TOC
@@ -98,14 +98,14 @@ flowchart LR
 ## What it can't show yet
 
 - **Whether the logic is fast enough on the chip.** At most *8 logic cells* stand one behind the other between two registers, in 6.7 ns. Only Efinix's Efinity
-  can lay it out and say how much time is left. It needs a free account with Efinix.
+  can lay it out and say how much time is left. The tool is [free after registering](https://www.efinixinc.com/products-efinity.html).
 - **The links.** The simulation begins behind the camera's receiver and ends before the screen's transmitter. Both are Efinix's own cores,
   counted with the numbers from their guides ([receiver](https://www.efinixinc.com/docs/mipi-2-5g-csi2-rx-core-ug-v1.0.pdf),
   [transmitter](https://www.efinixinc.com/docs/mipi-2-5g-dsi-tx-core-ug-v1.0.pdf)).
 - **Real sensors.** Their noise and their timing are made up from data sheets. The IMX585's own needs an agreement with Sony; its row times come from
   a [public Linux driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com).
 - **What isn't written yet:** noise reduction over several pictures (LL-4), a map of bad pixels, the symbols for battery and mode (SYS-6), and the slow control lines
-  that run through the FPGA to cameras, screens, core and lights. None of them stands in the picture's way; together they need a small part of what is free.
+  that run through the FPGA to cameras, screens, core and lights. None of them stands in the picture's way. What they take of the chip is not counted yet.
 
 The full numbers: [simulation](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/simulation.json),
 [size](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/size.json), [registers](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/registers.md).

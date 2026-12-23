@@ -48,7 +48,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 
 - The goggle is a full CAD model with {{ count("part numbers") }} part numbers. Its circuit boards are the real layouts, with every component.
 - All nine boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
-- What the FPGA does to the picture is written and simulated at full size: it fits the chip and delays low light by less than a millisecond.
+- The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond.
 - The eyepiece lens is ray traced in two independent programs.
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
