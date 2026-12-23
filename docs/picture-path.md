@@ -6,8 +6,8 @@ nav_order: 7.5
 # Picture path simulation
 {: .no_toc }
 
-**The FPGA's picture path is written for both eyes and runs in simulation, at full size and in real time** (2026-12-23). The simulated cameras,
-thermal core and screens keep the times of the real ones. Noise reduction and symbols are still missing, and no FPGA has run it yet. The code, and how to run it:
+**The FPGA's picture path is written for both eyes and runs in simulation, at full size and in real time** (2026-12-23), by day and by starlight. The simulated cameras,
+thermal core, screens and memory keep the times of the real ones. No FPGA has run it yet. The code, and how to run it:
 [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware).
 
 1. TOC
@@ -17,13 +17,15 @@ thermal core and screens keep the times of the real ones. Noise reduction and sy
 
 | Question | Answer |
 |---|---|
-| Do both eyes fit into the Ti180 (Q-15)? | **Yes.** They take 55 % of its logic, 69 % of its memory blocks and 50 % of its multipliers, Efinix's six link cores included |
-| What does the FPGA add to the delay (LAT-1)? | **0.10 to 0.56 ms** to the low-light picture, 0.33 ms on average, from a pixel's arrival to its departure for the screen |
+| Do both eyes fit into the Ti180 (Q-15)? | **Yes.** With everything described here they take 65 % of its logic, 79 % of its memory blocks and 53 % of its multipliers, Efinix's six link cores included |
+| What does the FPGA add to the delay (LAT-1)? | **0.10 to 0.56 ms** to the low-light picture, 0.33 ms on average, from a pixel's arrival to its departure for the screen. By starlight, with noise reduction, 0.19 to 0.65 ms |
+| How much darker a night does noise reduction allow (LL-4)? | In clear starlight it is worth **8 times the light**, whether the head is still, turns or walks. [How that looks](#by-starlight) |
 | How many camera rows must it hold? | **Up to 90**, where 35 were planned, because the lens bends one screen row over up to 44 camera rows and the screen is drawn slower than the camera is read |
-| Is the memory chip in the picture's way? | **No.** Low light and heat both do without it. Only noise reduction will use it, so the goggle shows its picture even if the memory bus gives trouble (Q-58) |
+| Is the memory chip in the picture's way? | **No.** Low light and heat both do without it. Only noise reduction uses it. When the simulated memory stops, the picture goes on, only noisier, and it recovers by itself, so the goggle works even if the memory bus gives trouble (Q-58) |
 | Does everything appear where it is? | **Within 0.4 mrad**, less than one screen pixel, in all three colours up to the edge |
 | Is the picture right? | It agrees with the exact calculation to *half a brightness step* of 255. No pixel is missing |
 | What if the thermal core stops? | Heat goes away and the low-light picture stays, bit for bit (SYS-4) |
+| Do cameras and screens start in the right order? | **Yes.** No line to a camera is ever above the camera's supply, whatever the microcontroller does (D-79) |
 
 ## What the wearer would see
 
@@ -31,28 +33,57 @@ This is what the simulated FPGA sent to the left screen, seen through the eyepie
 at the edge of a wood, and the dot of a red dot sight in the middle. The simulated goggle is deliberately crooked: each camera is turned by up to
 0.4° and points up to 0.2° past its mark, the thermal core is turned by 0.6°, and the tables make up for it.
 
-![The night scene with heat laid over it in amber: boar and deer stand out](assets/img/gateware/view-heat.png)
+![The night scene with heat laid over it in amber: boar and deer stand out, and a line of green signs below](assets/img/gateware/view-heat.jpg)
 
 | | |
 |---|---|
-| ![Only what is hot is coloured](assets/img/gateware/view-highlight.png) | ![Only an outline round what is hot](assets/img/gateware/view-outline.png) |
-| ![Low light alone](assets/img/gateware/view-low-light.png) | ![Heat alone](assets/img/gateware/view-heat-only.png) |
+| ![Only what is hot is coloured](assets/img/gateware/view-highlight.jpg) | ![Only an outline round what is hot](assets/img/gateware/view-outline.jpg) |
+| ![Low light alone](assets/img/gateware/view-low-light.jpg) | ![Heat alone](assets/img/gateware/view-heat-only.jpg) |
 
 All five modes of SYS-3 are the same logic with another table, so a sixth costs nothing. The outline, meant for aiming (AIM-3), is *1.0 mrad* wide, at
 most 2 are allowed, and leaves the dot of the sight alone. A dot of 3 mrad appears *3.2 to 3.5 mrad* wide.
 
+**The signs** (SYS-6, D-78) stand 18.6° below the middle, out of the way: battery, hours left, mode, the distance for which the heat is lined up when it's near (REG-3), and a warning while the goggle's own infrared light
+is on, because others can see it. The pictures show all of them at once. The green cross is there only while the wearer trims the heat over the low light (REG-2). It is not an
+aiming mark (AIM-6); that is the white dot of the sight.
+
 On the screens themselves the picture is bent, and each colour a little differently, so that the lens straightens it and brings the colours together:
 
-![Both screens as the FPGA draws them, with coloured rims](assets/img/gateware/screens.png)
+![Both screens as the FPGA draws them, with coloured rims](assets/img/gateware/screens.jpg)
+
+## By starlight
+
+On a clear night without a moon a pixel of the night picture gets about one electron in a sixtieth of a second, and the camera's own noise is 1.4
+([what to expect at night](low-light.md#what-to-expect-at-night)). The scene above is drawn for a brighter night. This is part of it by starlight, 24 x 16°, seen by somebody who walks:
+
+| One picture | With noise reduction |
+|---|---|
+| ![Hardly more than noise: the edge of the wood and a dark patch where the boar stands](assets/img/gateware/starlight-one.png) | ![The edge of the wood, the fence and the boar can be seen clearly](assets/img/gateware/starlight-clean.png) |
+
+The left one looks worse than it would on the screen, because the eye averages about six pictures by itself. That is worth about 3 times the light, the noise reduction 8 times.
+
+- **It averages up to 16 pictures**, each laid where it belongs now. A head is never still, so the microcontroller works out from the motion sensor how far each of 135 parts of the
+  picture has moved since the last one (D-77).
+- **What moves by itself leaves no ghost.** Where the new picture differs from the average by more than noise explains, the average starts anew. The boar walks through the picture above.
+- **What noise is left is smoothed where there is no detail.** That makes the picture calmer. It can't bring back what the light didn't carry.
+- **It adds 0.09 ms**, not a whole picture, because the new picture goes straight through and the average comes to it from the memory chip. This takes 9 of the chip's 79 Gbit/s.
+
+What it can't do:
+
+- Things that move by themselves stay as noisy as in one picture, only smoother.
+- The motion sensor feels how the head turns, not that it moves forward. While walking the near ground may blur (Q-88).
+- What is the same in every picture doesn't average out, and a warm sensor may have such a pattern. Single bad pixels are on a list (D-80), the rest has to be measured (Q-87).
+- It needs the motion sensor's zero, which drifts. When it is off by 1° per second, as its maker allows, the noise is hardly higher, but things that hold still smear over *a quarter of a degree*.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  C[Camera<br/>3840 x 2160] --> K[black level, hot pixels,<br/>night filter, gain, tone]
+  C[Camera<br/>3840 x 2160] --> K[bad pixels, noise<br/>reduction, gain, tone]
+  M[(LPDDR4: average of the<br/>last night pictures)] <-.-> K
   K --> R[(newest rows,<br/>up to 90)]
   T[Thermal core<br/>640 x 512] --> A[contrast] --> H[laid over<br/>the camera's pixels] --> R
-  R --> L[lens correction<br/>for each colour] --> B[blending] --> F[round field] --> S[screen<br/>2560 x 1760]
+  R --> L[lens correction<br/>for each colour] --> B[blending] --> F[round field,<br/>signs] --> S[screen<br/>2560 x 1760]
   Z[(tables of<br/>this goggle)] -.-> L
   Z -.-> H
   Z -.-> B
@@ -67,8 +98,10 @@ flowchart LR
   not a whole picture.
 - **Contrast**: the thermal picture is counted as it comes in, and the count sets how the next one is spread over the 255 steps. Every
   temperature between the coldest and the warmest gets at least a share, so a wood that fills half the picture doesn't take all the contrast.
-- **At night** the cameras add 2 x 2 pixels, and a filter in the FPGA smooths over 3 x 3 (LL-1). The FPGA measures the brightness of each picture, and the
+- **At night** the cameras add 2 x 2 pixels (LL-1), and the [noise reduction](#by-starlight) works. The FPGA measures the brightness of each picture, and the
   microcontroller sets the exposure by it. A red dot hardly counts in it (AIM-4).
+- **The slow lines** to cameras, screens and thermal core run through the FPGA too: supplies, resets, I2C, the core's serial line, the infrared lights' pulses
+  ([more](processing.md#gateware-function-list)).
 
 ## What it means for the design
 
@@ -99,13 +132,13 @@ flowchart LR
 
 - **Whether the logic is fast enough on the chip.** At most *8 logic cells* stand one behind the other between two registers, in 6.7 ns. Only Efinix's Efinity
   can lay it out and say how much time is left. The tool is [free after registering](https://www.efinixinc.com/products-efinity.html).
-- **The links.** The simulation begins behind the camera's receiver and ends before the screen's transmitter. Both are Efinix's own cores,
+- **The links and the memory chip.** The simulation begins behind the camera's receiver, ends before the screen's transmitter, and has a simple memory in place of the LPDDR4 and its
+  controller, with pauses like the real one's. The links are Efinix's own cores,
   counted with the numbers from their guides ([receiver](https://www.efinixinc.com/docs/mipi-2-5g-csi2-rx-core-ug-v1.0.pdf),
   [transmitter](https://www.efinixinc.com/docs/mipi-2-5g-dsi-tx-core-ug-v1.0.pdf)).
 - **Real sensors.** Their noise and their timing are made up from data sheets. The IMX585's own needs an agreement with Sony; its row times come from
   a [public Linux driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com).
-- **What isn't written yet:** noise reduction over several pictures (LL-4), a map of bad pixels, the symbols for battery and mode (SYS-6), and the slow control lines
-  that run through the FPGA to cameras, screens, core and lights. None of them stands in the picture's way. What they take of the chip is not counted yet.
+- **The night itself.** The simulated scene is far away and holds still, but for the boar. Trees in the wind, rain and the ground under one's feet are left for the first camera on a helmet.
 
 The full numbers: [simulation](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/simulation.json),
 [size](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/size.json), [registers](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/registers.md).

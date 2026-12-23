@@ -27,18 +27,18 @@ def gain(level, one, after):
     return (s + np.sqrt(s * s + 4 * s * night.READ_NOISE ** 2)) / 2 / level
 
 
-def clean(level, head, unit, pictures=24):
-    """What is left of the noise after so many pictures, calculated."""
+def clean(level, head, unit, drift=0.1, pictures=24):
+    """What is left of the noise after so many pictures, calculated. The motion sensor's zero is off by `drift` degrees per second."""
     sky, kept = night.Night(level, head, unit), None
     for n in range(1, pictures + 1):
         light = sky.light(n)
-        x, shifts = sky.picture(n, light), sky.shifts(n)
+        x, shifts = sky.picture(n, light), sky.shifts(n, drift=drift)
         kept = calm.average(x, calm.follow(kept, shifts) if n > 1 else np.zeros_like(x), night.BLACK, REG)
     shown = calm.smooth(kept, night.BLACK, REG)
     one, after, seen = error(x, light), error(kept & 0xfff, light), error(shown, light, 1 << REG["NR_LIFT"])
-    if level < 2:
+    if level == 1 and drift < 1:
         np.savez(WORK / f"clean_{level}_{head}.npz", light=light, one=x, average=kept, shown=shown)
-    return {"electrons": level, "head": head, "one_picture": round(one, 2), "averaged": round(after, 2), "shown": round(seen, 2),
+    return {"electrons": level, "head": head, "motion_sensor_off": drift, "one_picture": round(one, 2), "averaged": round(after, 2), "shown": round(seen, 2),
             "pictures_averaged": round(float((kept >> 12)[EDGE].mean()), 1), "as_if_light_times": round(gain(level, one, after), 1)}
 
 

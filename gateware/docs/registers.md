@@ -39,7 +39,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x0001e` | `NR_LIFT` | 2 | 2 | The picture leaves the noise reduction 1, 2, 4 or 8 times as bright, so that steps smaller than the camera's are not lost |
 | `0x0001f` | `SIGN_LIGHT` | 8 | 60 | How bright the signs for the wearer are, 0 to 255 |
 | `0x00020` | `SIGN_A` | 26 | 0 | First window on the picture of signs: bits 25 to 19 its rows, 18 to 12 its words of eight pixels, 11 to 6 the row and 5 to 0 the word where it begins there. 0 is off. The two windows must not touch each other |
-| `0x00021` | `SIGN_A_LEFT` | 32 | 0 | Where it stands on the left screen: its first column in the lower half, its first row in the upper |
+| `0x00021` | `SIGN_A_LEFT` | 32 | 0 | Where it stands on the left screen: bits 11 to 0 its first column, 26 to 16 its first row. Bits 31 to 27 and 15 to 12 are rows and columns, with a sign, by which it stands further down and to the right in red, and as much the other way in blue, because the lens shows the colours at different sizes |
 | `0x00022` | `SIGN_A_RIGHT` | 32 | 0 | The same on the right |
 | `0x00023` | `SIGN_B` | 26 | 0 | Second window on the picture of signs |
 | `0x00024` | `SIGN_B_LEFT` | 32 | 0 | Where it stands on the left screen |
@@ -47,7 +47,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x00026` | `LINES` | 7 | 0x00 | Switches what hangs on board A. Bits 0 and 1: the left and the right camera; the FPGA itself keeps the order in which their lines come up. Bits 2 and 3: supplies of the left and the right screen. Bits 4 and 5: they leave their reset. Bit 6 pulls the thermal core's reset down |
 | `0x00027` | `CAM_WAIT` | 25 | 16335000 | Clocks from a camera's supplies to the end of its reset, and that it stays off at least before it comes on again: 110 ms |
 | `0x00028` | `IRQ_AT` | 22 | 0 | Clock of the frame at which the interrupt line rises, for the work that belongs to every picture |
-| `0x00029` | `LAMP_EVERY` | 22 | 123750 | Clocks from one pulse of the lights to the next, counted from the start of the frame. When it divides FRAME, every row of the camera gets the same light |
+| `0x00029` | `LAMP_EVERY` | 22 | 99000 | Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, 90 camera rows each |
 | `0x0002a` | `FLOOD_ON` | 22 | 0 | Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never |
 | `0x0002b` | `SPOT_ON` | 22 | 0 | The same for the spot light |
 | `0x0002c` | `I2C_QUARTER` | 10 | 103 | Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz |

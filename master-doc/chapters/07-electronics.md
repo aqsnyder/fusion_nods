@@ -322,41 +322,24 @@ No part's footprint was taken on trust. Our own drawings of the unusual parts we
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/gateware/view-heat.png", "What the simulated chip sends to the left eye, seen through the eyepiece: heat in amber over low light. The scene is our own drawing: a boar at the fence, a deer at the edge of the wood, and in the middle, as a white point, the dot of a rifle's sight.", 6.2) }}
+{{ fig("docs/assets/img/gateware/view-heat.jpg", "What the simulated chip sends to the left eye, seen through the eyepiece: heat in amber over low light. The scene is our own drawing: a boar at the fence, a deer at the edge of the wood, and in the middle, as a white point, the dot of a rifle's sight. Green: the signs for the wearer, all of them at once.", 6.2) }}
+
+{{ fig("docs/assets/img/gateware/view-heat.jpg", "The signs, larger: battery with the hours left, the mode, what the heat is lined up for, and a warning that the goggle's own infrared light is on", 5.4, crop=(0.38, 0.868, 0.62, 0.912)) }}
 
 </div>
 <div>
 
 The way of the picture is written, for both eyes. It was simulated at full size and in real time with made-up cameras that keep the timing of the real ones, and every pixel for the screens was compared with an exact calculation. No FPGA has run it yet.
 
-**It fits.** Both eyes take 55 % of the chip's logic, 69 % of its memory blocks and 50 % of its multipliers, by our own count.
+**It fits.** Both eyes take 65 % of the chip's logic, 79 % of its memory blocks and 53 % of its multipliers, by our own count.
 
-**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.10 to 0.56 ms.
+**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.10 to 0.56 ms, by starlight up to 0.65.
 
 **It is right.** Half a brightness step of 255 off, no pixel missing, and everything within 0.4 mrad of its place, in every colour up to the edge.
 
-**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was.
+**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When the memory chip stops, the night picture is only noisier.
 
 Whether it is fast enough on the real chip, only its maker's design tool can say. That is the next step (Q-15).
-
-</div>
-</div>
-
-<div class="new"></div>
-
-{{ fig("docs/assets/img/gateware/screens.png", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=2.3) }}
-
-<div class="four">
-
-{{ fig("docs/assets/img/gateware/view-highlight.png", "Only what is hot is coloured", 2.4) }}
-{{ fig("docs/assets/img/gateware/view-outline.png", "An outline round it, for aiming", 2.4) }}
-{{ fig("docs/assets/img/gateware/view-low-light.png", "Low light alone", 2.4) }}
-{{ fig("docs/assets/img/gateware/view-heat-only.png", "Heat alone", 2.4) }}
-
-</div>
-
-<div class="split">
-<div>
 
 ### What it changed
 
@@ -366,14 +349,48 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 - **The cameras have to sit straight,** to 0.9°. A camera that is turned needs more rows than the chip has room for.
 
 </div>
-<div>
+</div>
+
+<div class="new"></div>
+
+### By starlight
+
+<div class="two">
+
+{{ fig("docs/assets/img/gateware/starlight-one.png", "One picture, a sixtieth of a second, on a clear night without a moon: one electron in a pixel. The eye would average about six of these by itself.", 4.7) }}
+
+{{ fig("docs/assets/img/gateware/starlight-clean.png", "The same with noise reduction: the edge of the wood, the fence and the boar. The wearer walks, and so does the boar.", 4.7) }}
+
+</div>
+
+<div class="two">
+
+**The chip averages up to 16 pictures.** A head is never still, so the microcontroller works out from the motion sensor how far each of 135 parts of the picture has moved since the last one, and the chip lays the average there. In clear starlight that is worth 8 times the light (D-77).
+
+**What moves by itself leaves no ghost.** Where the new picture differs from the average by more than graininess explains, the average starts anew.
+
+**It costs 0.09 ms.** The new picture goes straight through, and the average comes to it from the memory chip.
+
+**It has limits.** What moves by itself stays grainier than what holds still. While the wearer walks, the ground near the feet may blur, because the motion sensor feels how the head turns but not that it moves forward (Q-88). And what is the same in every picture, such as a warm sensor's own pattern, doesn't average out (Q-87).
+
+</div>
+
+<div class="new"></div>
+
+{{ fig("docs/assets/img/gateware/screens.jpg", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=1.75) }}
+
+<div class="four">
+
+{{ fig("docs/assets/img/gateware/view-highlight.jpg", "Only what is hot is coloured", 2.4) }}
+{{ fig("docs/assets/img/gateware/view-outline.jpg", "An outline round it, for aiming", 2.4) }}
+{{ fig("docs/assets/img/gateware/view-low-light.jpg", "Low light alone", 2.4) }}
+{{ fig("docs/assets/img/gateware/view-heat-only.jpg", "Heat alone", 2.4) }}
+
+</div>
 
 ### Its blocks
 
 {{ gateware_blocks() }}
-
-</div>
-</div>
 
 <div class="new"></div>
 
@@ -384,18 +401,21 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 ### Inside the FPGA
 
-- **Noise reduction** over several pictures, the only user of the memory chip (LL-4).
-- **A map of bad pixels** for each camera.
-- **Symbols** for battery and mode (SYS-6).
-- **The control lines** through which the microcontroller reaches cameras, screens and lights.
-- **The links** to cameras and screens. They are ready-made blocks of the FPGA's maker, put in with its design tool.
+- **The links** to cameras and screens and the way into the memory chip. They are ready-made blocks of the FPGA's maker, put in with its design tool.
+- **Perhaps a correction for every pixel,** if a warm sensor shows a pattern of its own (Q-87).
+
+### Between the two
+
+The FPGA waits for the microcontroller at a few moments:
+
+{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
 
 </div>
 <div>
 
 ### Inside the microcontroller
 
-Not started. Everything that is not a pixel: it sets up the chips, reads the buttons and the battery, and updates the goggle over USB.
+Not started. Everything that is not a pixel: it sets up the chips, reads the buttons, the battery and the motion sensor, and updates the goggle over USB.
 
 {{ page_table("firmware/README.md", "What it does", cls="tight") }}
 

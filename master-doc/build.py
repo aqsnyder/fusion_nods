@@ -394,6 +394,7 @@ def unswell(w):
 
 def finish(pdf, to, pages):
     """Bookmarks of our own, because Chromium's repeat some headings, the title, and the pictures as small as they were."""
+    import pikepdf
     from pypdf import PdfReader, PdfWriter
     w = PdfWriter(clone_from=PdfReader(pdf))
     unswell(w)
@@ -405,6 +406,8 @@ def finish(pdf, to, pages):
                 w.add_outline_item(TITLES[f"c-{c.key}-{n}"], pages[f"c-{c.key}-{n}"] - 1, parent=top)
     w.add_metadata({"/Title": "Fusion NODs: master document", "/Author": "Aaron Snyder", "/Subject": f"Built from version {repo.version()['commit']}"})
     w.write(to)
+    with pikepdf.open(to, allow_overwriting_input=True) as p:       # thousands of small objects, packed together: a tenth less to send
+        p.save(to, object_stream_mode=pikepdf.ObjectStreamMode.generate)
 
 
 def headings(pdf, text):
@@ -491,7 +494,7 @@ def unsourced(c):
 def inventory():
     """Everything in the repository that the document must show or say why not."""
     names = []
-    for pattern in ("README.md", "docs/*.md", "hw/*/README.md", "docs/assets/img/**/*.png", "docs/assets/img/**/*.svg", "docs/assets/img/views/*.jpg", "docs/assets/video/*.mp4", "hw/*/*.physics/*/summary.json",
+    for pattern in ("README.md", "docs/*.md", "hw/*/README.md", "docs/assets/img/**/*.png", "docs/assets/img/**/*.svg", "docs/assets/img/**/*.jpg", "docs/assets/video/*.mp4", "hw/*/*.physics/*/summary.json",
                     "hw/*/*.spice/*/summary.json", "mechanical/*.md", "mechanical/*/README.md", "mechanical/optics/results/*.json", "mechanical/*/results.json",
                     "mechanical/parts/*.pdf", "bom/*.csv", "order/*.csv", "gateware/README.md", "firmware/README.md", "hw/lib/CHECKED.md"):
         names += [str(p.relative_to(ROOT)) for p in ROOT.glob(pattern)]

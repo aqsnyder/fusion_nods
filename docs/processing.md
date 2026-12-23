@@ -14,7 +14,7 @@ the [study](01-architecture-study.md). Requirements: LAT-1 to LAT-5, SYS-3, SYS-
 |---|---|---|
 | Owns | Every pixel | Everything else |
 | Inputs | 2 x MIPI CSI-2 (low light), 1 x 16-bit parallel (thermal) | Buttons, IMU over SPI, battery gauge |
-| Outputs | 4 x MIPI DSI, two per screen; clock and sync to both cameras, sync to the thermal core; light strobes | Boson UART, camera and screen I2C, illuminator arm and level |
+| Outputs | 4 x MIPI DSI, two per screen; clock and sync to both cameras, sync to the thermal core; the lights' pulses; I2C, supplies and resets of cameras and screens (D-79) | What is said over those lines, the thermal core's serial line, illuminator arm and level |
 | Stores | The newest rows of each camera in its own memory blocks. LPDDR4 only for noise reduction (D-75) | Calibration in flash, sent to the FPGA at every start |
 | Updated by | Bitstream loaded by the MCU or from flash | USB |
 
@@ -28,18 +28,18 @@ cameras use two receivers, two screens use all four transmitters. Efinix has a
 
 ```mermaid
 flowchart LR
-  S[IMX585<br/>CSI-2 RX] --> C1[black level, hot pixels,<br/>night filter, gain, tone LUT]
+  S[IMX585<br/>CSI-2 RX] --> C1[bad pixels, noise reduction,<br/>night filter, gain, tone LUT]
   C1 --> R[(up to 90<br/>camera rows)] --> W[scale and lens map<br/>per colour]
   W --> F[blend, round field<br/>and symbols] --> L[2 x DSI TX] --> P[1.03 inch screen]
-  C1 -. "previous frame, in parallel" .- M[(LPDDR4)]
+  C1 -. "average of the last night pictures, beside the path" .- M[(LPDDR4)]
   T[Boson<br/>parallel capture] --> A[contrast<br/>on 16-bit] --> U[64 rows, upscale<br/>and projective warp] --> R
   G[one frame counter] -. sync .-> S
   G -. sync .-> T
   G -. sync .-> L
 ```
 
-**Neither path keeps a whole picture.** Each has only the rows it needs at the moment. Temporal noise reduction reads the previous frame from
-memory in parallel and adds no delay. All of this but the noise reduction and the symbols is written and
+**Neither path keeps a whole picture.** Each has only the rows it needs at the moment. At night the [noise reduction](picture-path.md#by-starlight) reads the average of the last
+pictures from the memory beside the path. It adds 0.09 ms, and the picture never waits for the memory. All of this is written and
 [simulated at full size](picture-path.md).
 
 **Scale and lens map** is the stage the wide goggle adds. Camera and screen have different pixel counts, and the pancake lens stretches
@@ -59,10 +59,10 @@ All design figures. The FPGA's own share comes from the [simulation](picture-pat
 | CSI-2 receiver | 1-2 rows |
 | Corrections, lens map, blend, in simulation | 14-76 rows, 45 on average |
 | DSI and the screen's own driver | 1-2 rows, and whatever the screen adds (Q-14) |
-| **Total at 7.4 us per camera row** | **0.1-0.7 ms, 0.4 ms on average** (budget 5 ms) |
+| **Total at 7.4 us per camera row** | **0.1-0.7 ms, 0.4 ms on average,** at night up to 0.8 ms (budget 5 ms) |
 
-The delay differs over the picture, because the lens bends the screen's rows against the camera's. At night, when the camera adds 2 x 2 pixels, it
-is about 0.015 ms longer.
+The delay differs over the picture, because the lens bends the screen's rows against the camera's. At night, with 2 x 2 pixels added and noise
+reduction, it is about 0.09 ms longer.
 
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
@@ -91,13 +91,17 @@ sensor and the Boson (D-44). What is written so far has the IMX585's rows and co
 ## Gateware function list
 
 Written, in [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware), and [simulated](picture-path.md): one frame counter for cameras, core and
-screens; black level, hot pixels, night filter, gain and tone; thermal capture, contrast on 16-bit data, bicubic upscale and warp; scale and lens map per
-colour; the fusion modes (alpha blend, thermal threshold highlight, edge outline, thermal only, low light only); a light meter for the exposure; the
-microcontroller's way in over SPI.
+screens; a list of bad pixels, black level, hot pixels, noise reduction over several night pictures with the LPDDR4, night filter, gain and tone; thermal capture, contrast
+on 16-bit data, bicubic upscale and warp; scale and lens map per colour; the fusion modes (alpha blend, thermal threshold highlight, edge outline, thermal only, low light
+only); signs for the wearer; a light meter for the exposure; the microcontroller's way in over SPI; the slow 1.8 V lines that board A leads through the FPGA.
 
-Still to come: Efinix's CSI-2 receivers and DSI transmitters in an Efinity project; the static map of bad pixels and fixed pattern; temporal noise
-reduction with the LPDDR4; symbols (battery, mode, boresight reticle); the slow 1.8 V lines that board A leads through the FPGA: I2C, supplies and resets of cameras and
-screens, the core's serial line, the lights' strobes. With a rolling shutter the lights have to stay on through the whole picture, or it shows bands.
+Still to come: Efinix's CSI-2 receivers, DSI transmitters and memory controller in an Efinity project; perhaps a correction for every single pixel, if a warm sensor
+shows a pattern of its own (Q-87).
+
+**The slow lines** (D-79). The FPGA itself keeps the order in which a camera's supplies, reset, clock and data lines come up and go down, because no input of the sensor
+may stand above its supply. It has one I2C master with four buses and a queue: one message can go to both cameras, so a new exposure starts in the same picture on both sides.
+The lights are dimmed by 25 pulses in every picture. The cameras expose one row after the other, and when the exposure is a whole number of pulses, every row gets the
+same light and there are no bands.
 
 ## Clocks
 

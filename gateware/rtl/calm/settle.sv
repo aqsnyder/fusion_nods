@@ -82,10 +82,9 @@ module settle
   logic [11:0] dark10;
   logic [19:0] u11;
   logic [17:0] u12;
-  logic [3:0]  n12;
+  logic [3:0]  n1, n12;
   assign m10 = m8;
   delay #(.W(16), .N(8)) hold9 (.clk, .d({n1, v1[2]}), .q(mid9));
-  logic [3:0]  n1;
   delay #(.W(4), .N(3)) holdn (.clk, .d(mid9[15:12]), .q(n12));
   always_ff @(posedge clk) begin
     n1     <= m2[15:12];

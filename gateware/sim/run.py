@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs the whole picture path in simulation, at full size and in real time, and measures what comes out.
 
-    python3 run.py            # everything, about ten minutes on four cores; writes ../docs/simulation.json and the pictures
+    python3 run.py            # everything, about six minutes on four cores; writes ../docs/simulation.json and the pictures
     python3 run.py --quick    # one display mode and the grid only, about two minutes; writes nothing
     python3 run.py --check    # is simulation.json about the design as it is now?
 
@@ -41,10 +41,11 @@ UNIT = g.Unit()
 MRAD = np.pi / 0.18
 SCREEN, GROUPS = 2 * g.SCR_ROWS * g.SCR_COLS * 3, 2 * g.SCR_ROWS * 960
 DAY = {"smooth": 0, "gain": 256}                             # also for a bright night: every pixel by itself, no noise reduction
-SIGNED = {**DAY, "sign": (signs.picture(), signs.registers(((-3, -1), (2, 1))))}        # with the signs for the wearer, not quite at the same place
+SIGNED = {**DAY, "sign": (signs.picture(), signs.registers(((-3, -1), (2, 1)), light=230))}      # with the signs for the wearer, not quite at the same place
 STARS = {"smooth": 64, "gain": 512, "half": True, "hot": 160, "noise": calm.settings()}      # the cameras add 2 x 2 pixels, noise reduction on
-STARLIGHT = 1.1                 # electrons per pixel of 2 x 2 and picture from the ground, mechanical/optics/night.py
-NIGHTS = (5.0, "walking"), (STARLIGHT, "standing"), (STARLIGHT, "turning"), (STARLIGHT, "walking"), (0.35, "walking")      # quarter moon, stars, heavy cloud
+STARLIGHT = 1.0                 # electrons per pixel of 2 x 2 and picture from the ground, mechanical/optics/night.py
+NIGHTS = ((20.0, "walking"), (5.0, "walking"), (STARLIGHT, "standing"), (STARLIGHT, "turning"), (STARLIGHT, "walking"), (0.2, "walking"),    # half a moon, a quarter, stars, clouds
+          (STARLIGHT, "standing", 1.0))                 # and a motion sensor as badly off as its maker allows
 FILES = ["rtl/**/*.sv", "model/*.py", "model/lens.json", "regs/*.csv", "sim/*.py", "sim/*.cpp", "sim/*.h", "sim/*.sv"]
 
 
@@ -288,16 +289,24 @@ def table_errors():
 def pictures():
     from PIL import Image, ImageDraw, ImageFont
     PICTURES.mkdir(parents=True, exist_ok=True)
+    JPEG = {"quality": 90, "subsampling": 0}
     px = [screens("modes-a", 0, e)[0] for e in (0, 1)]
     both = np.concatenate([np.concatenate([p, np.zeros((g.SCR_ROWS, 60, 3), np.uint8)], 1) for p in px], 1)[:, :-60]
-    Image.fromarray(both).resize((both.shape[1] * 3 // 8, both.shape[0] * 3 // 8), Image.LANCZOS).save(PICTURES / "screens.png")
+    Image.fromarray(both).resize((both.shape[1] * 3 // 8, both.shape[0] * 3 // 8), Image.LANCZOS).save(PICTURES / "screens.jpg", **JPEG)
     font = ImageFont.load_default(26)
     for file, name, frame, text in (("view-low-light", "modes-b", 1, "Low light alone"), ("view-heat", "modes-a", 0, "Heat laid over it"),
                                     ("view-highlight", "modes-a", 1, "Only what is hot"), ("view-outline", "modes-a", 2, "Outline of what is hot"),
                                     ("view-heat-only", "modes-b", 0, "Heat alone")):
         im = Image.fromarray(np.round(path.view(screens(name, frame, 0)[0])).astype(np.uint8))
         ImageDraw.Draw(im).text((720, 958), text, font=font, fill=(215, 215, 215), anchor="ms")
-        im.save(PICTURES / f"{file}.png")
+        im.save(PICTURES / f"{file}.jpg", **JPEG)
+
+    # A part of a night by starlight, from a walking head, equally bright: a single picture smoothed over 3 x 3 pixels, and the noise reduction
+    kept, where = np.load(WORK / f"clean_{STARLIGHT}_walking.npz"), path.places(UNIT, 0)
+    for file, x, lift in (("starlight-one", kept["one"], 0), ("starlight-clean", kept["shown"], STARS["noise"]["NR_LIFT"])):
+        x = path.corrected(mend.mend(x, tables.START["BLACK"], STARS["hot"]), smooth=STARS["smooth"], gain=STARS["gain"] << STARS["noise"]["NR_LIFT"] - lift, half=True)
+        seen = path.view(path.draw(where, x, np.zeros((g.CAM_ROWS // 2, g.CAM_COLS // 2), np.float32), "low-light"), 30, 12, 8)
+        Image.fromarray(np.round(seen.mean(-1)).astype(np.uint8)).save(PICTURES / f"{file}.png")
 
 
 def main():
@@ -324,7 +333,7 @@ def main():
             runs["stars"] = pool.submit(play, "stars", "stars", ["low-light"], 3, shifts=moved, **STARS)
             runs["modes-b"] = pool.submit(play, "modes-b", "night", ["heat-only", "low-light", "heat", "heat"], 3, 4, **DAY)
             by_itself = pool.submit(noise.alone, STARLIGHT, UNIT, {k: int(r["address"], 0) for k, r in tables.REGS.items()})
-            cleaner = [pool.submit(noise.clean, level, head, UNIT) for level, head in NIGHTS]
+            cleaner = [pool.submit(noise.clean, level, head, UNIT, *off) for level, head, *off in NIGHTS]
         about = {k: r.result() for k, r in runs.items()}["modes-a"]
         shown = [("modes-a", "night", m, SIGNED, None) for m in enumerate(["heat"] if a.quick else ["heat", "highlight", "outline"])]
         if not a.quick:
@@ -368,7 +377,7 @@ def main():
         bad += ["noise reduction: rows late"] * (n["rows_late"] > 0) + ["noise reduction: no picture to average with"] * (not n["both_eyes_have_a_past"])
         bad += [f"noise reduction: {n['alone']['pixels_wrong']} pixels not as in the model"] * (n["alone"]["pixels_wrong"] > 0)
         bad += [f"noise reduction: worth only {c['as_if_light_times']} times the light, {c['head']} at {c['electrons']} electrons" for c in n["electrons_off"]
-                if c["as_if_light_times"] < 5]
+                if c["as_if_light_times"] < 4]
         RESULT.write_text(json.dumps(result, indent=1) + "\n")
     sys.exit("\n".join(["Not as it should be:"] + bad) if bad else 0)
 

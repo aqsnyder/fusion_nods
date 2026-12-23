@@ -1,7 +1,33 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "f87bea94fa8f68c4",
+ "design": "a2cdc8aa7362549a",
  "blocks": {
+  "mend": {
+   "name": "Bad pixels",
+   "times": 2,
+   "cells": 2254,
+   "lut": 1040,
+   "add": 577,
+   "ff": 1233,
+   "shift": 4,
+   "memories": 3,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 6.4
+  },
+  "calm": {
+   "name": "Noise reduction",
+   "times": 2,
+   "cells": 5620,
+   "lut": 2136,
+   "add": 1782,
+   "ff": 3456,
+   "shift": 150,
+   "memories": 52,
+   "multiplications": 12,
+   "dsp": 12,
+   "levels": 6.3
+  },
   "widen": {
    "name": "Night mode, 2 x 2 pixels",
    "times": 2,
@@ -18,15 +44,15 @@
   "front": {
    "name": "Camera corrections",
    "times": 2,
-   "cells": 2296,
-   "lut": 882,
-   "add": 780,
-   "ff": 1395,
+   "cells": 1174,
+   "lut": 343,
+   "add": 477,
+   "ff": 857,
    "shift": 0,
    "memories": 14,
    "multiplications": 12,
    "dsp": 12,
-   "levels": 5.1
+   "levels": 4.1
   },
   "mesh": {
    "name": "Lens tables",
@@ -79,6 +105,19 @@
    "multiplications": 8,
    "dsp": 8,
    "levels": 5.2
+  },
+  "signs": {
+   "name": "Signs for the wearer",
+   "times": 2,
+   "cells": 774,
+   "lut": 391,
+   "add": 322,
+   "ff": 254,
+   "shift": 1,
+   "memories": 8,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.3
   },
   "round_field": {
    "name": "Round field",
@@ -197,6 +236,32 @@
    "dsp": 0,
    "levels": 5.4
   },
+  "lines": {
+   "name": "Switching lines and lights",
+   "times": 1,
+   "cells": 625,
+   "lut": 309,
+   "add": 292,
+   "ff": 116,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.5
+  },
+  "i2c": {
+   "name": "I2C to cameras and screens",
+   "times": 1,
+   "cells": 291,
+   "lut": 118,
+   "add": 117,
+   "ff": 167,
+   "shift": 0,
+   "memories": 1,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.0
+  },
   "MIPI CSI-2 receivers, one per camera": {
    "name": "MIPI CSI-2 receivers, one per camera",
    "times": 2,
@@ -211,21 +276,21 @@
   }
  },
  "all_blocks_together": {
-  "cells": 77514,
-  "lut": 54587,
-  "add": 12770,
-  "ff": 34841,
-  "shift": 1314,
-  "memories": 726,
-  "multiplications": 317,
-  "dsp": 317,
-  "levels": 7.4
+  "cells": 93948,
+  "lut": 61108,
+  "add": 17980,
+  "ff": 44404,
+  "shift": 1624,
+  "memories": 853,
+  "multiplications": 341,
+  "dsp": 341,
+  "levels": 8.2
  },
  "total": {
-  "cells": 95806,
-  "shift": 1314,
-  "memories": 880,
-  "dsp": 317
+  "cells": 112240,
+  "shift": 1624,
+  "memories": 1007,
+  "dsp": 341
  },
  "chip": {
   "cells": 172800,
@@ -234,9 +299,9 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 55.4,
-  "shift": 4.1,
-  "memories": 68.8,
-  "dsp": 49.5
+  "cells": 65.0,
+  "shift": 5.1,
+  "memories": 78.7,
+  "dsp": 53.3
  }
 }

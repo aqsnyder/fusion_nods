@@ -75,6 +75,7 @@ module goggle
     .i_valid(h_valid), .i_first(h_first), .i_row(h_row), .i_px(h_px),
     .cam_frame(row_frame[0] && row_begins[0]), .cam_row(row_begins[0]), .r_at(heat_at), .r_word(heat_word), .r_heat(heat), .late);
 
+  logic [1:0]  good, past_late;
   for (genvar e = 0; e < 2; e++) begin : side
     logic        mine, prepare, draw, send;
     logic [10:0] next, row, send_row;
@@ -96,7 +97,6 @@ module goggle
 
   // What the microcontroller can read, regs/status.csv
   logic [31:0] frames, lates;
-  logic [1:0]  good, past_late;
   logic [23:0] past_lates;
   always_ff @(posedge clk) begin
     if (rst) begin

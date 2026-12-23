@@ -14,7 +14,7 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 
 ## Phase 0: front end
 
-- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout.
+- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout, revision F the light there is at night (4.2).
 - [x] Repository laid out: requirements, decisions, open questions, subsystem pages.
 - [ ] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). **Done when** the answers are in [Thermal](thermal.md) and section 3.2 of the study.
 - [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
@@ -70,18 +70,20 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ### 1C: gateware on the development kit
 
 - [x] The picture path of both eyes written and simulated at full size, in CI: camera corrections, 2x2 night mode, lens map per colour, thermal capture, contrast, upscale and warp, fusion modes (SYS-3), screen timing. 2026-12-23: [what came out](picture-path.md).
-- [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
-- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 55 % of the logic and 69 % of the memory.
+- [x] The rest of what the FPGA does, written and simulated the same way: list of bad pixels, noise reduction over several night pictures (LL-4), signs for the wearer (SYS-6), and the slow lines: I2C, supplies and resets of cameras and screens, the core's serial line, the lights' pulses. 2026-12-23 (D-77 to D-80).
+- [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores and its memory controller. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
+- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 65 % of the logic and 79 % of the memory blocks.
 - [ ] Screen over MIPI DSI (Q-35), first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
 - [ ] IMX585 over CSI-2. **Done when** frames are captured and checked.
 - [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
-- [ ] The control lines through the FPGA: I2C, supplies and resets of cameras and screens, the core's serial line, the lights' strobes.
-- [ ] Map of bad pixels, temporal noise reduction (LL-4, Q-13), symbols (SYS-6).
+- [ ] The slow lines tried on the kit: a camera and a screen switched on and set up through the FPGA.
+- [ ] Noise reduction tried at night, standing and walking (Q-88), and with a warm camera (Q-87).
 
 ### 1D: firmware
 
 - [ ] `firmware/` project on the chosen MCU (Q-9): Boson UART protocol, sensor I2C, screen start-up commands and supply sequencing.
-- [ ] Buttons, mode switching, boresight trim (REG-2), calibration storage.
+- [ ] Buttons, mode switching, boresight trim (REG-2), calibration storage, the signs in the picture.
+- [ ] For every picture: how far the head has turned, from the motion sensor, and the exposure ([what the FPGA wants, and when](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md#what-the-fpga-wants-and-when)).
 
 ### 1E: bench rig, optics and measurement
 
@@ -89,7 +91,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [ ] Printed bench mount: one camera with the Boson 31 mm beside it, and the screen module behind and below them as in the goggle.
 - [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
 - [ ] Calibration target visible in both bands, and the calibration procedure (REG-1).
-- [ ] Night tests at known illuminance (Q-12, Q-13).
+- [ ] Night tests at known illuminance (Q-12), with a longer f/1.0 lens beside the 6 mm one, if one is found: is a narrower but sharper and brighter picture worth it (Q-78)?
 - [ ] Power and temperature measurements (Q-18).
 
 ## Phase 2: order the long-lead and expensive parts
@@ -133,7 +135,7 @@ From section 14 of the study, brought up to the wide layout.
 | 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
 | 3 | The 6 mm f/1.0 board lens may be soft wide open, or focus infrared elsewhere | One sample on a bought module before anything depends on it (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
 | 4 | Ti180 factory lead time is 75 weeks | Buy the kit now and loose devices early |
-| 5 | Low-light performance below starlight will not match a tube | Illuminator and thermal cover it; expectations set in [Low light](low-light.md) |
+| 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *8 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |
 | 6 | The screen's documentation is confidential and informal, and sequencing errors kill screens | Buy a spare; sequence in hardware (PWR-3) |
 | 7 | Alignment between the eyes | Electronic per-eye trim (DSP-6); each pod slides on two ground pins |
 | 8 | Water, cold or a fall gets in where only a calculation says it doesn't | Test the metal empty and with a heater first ([test plan](toughness.md#how-it-will-be-tested)); the Boson+ comes last |

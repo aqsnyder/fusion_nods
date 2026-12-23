@@ -19,51 +19,66 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 
 | | AN/PVS-31A | Ours, model v0.13 | |
 |---|---|---|---|
-| Weight before the eyes | Under 450 g, with its AA cell | *444 g* as modelled, with the plug of its battery cable; *445 to 455 g* with coating, adhesive and solder | **Met,** just |
+| Weight before the eyes | Under 450 g, with its AA cell | *444 g* as modelled, with its cable's plug; *445 to 455 g* with coating and solder | **Met,** just |
 | Weight on the helmet in all | The same, plus a battery pack if one is worn | *419 g* more: the battery pack at the back, which balances the goggle | Heavier |
 | Pull on the neck, weight times distance | *84 mm* ahead of the eyes, read off photographs | *66 mm* | **Better,** about a fifth less |
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
-| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *8.6 to 11.4 h* | **Met** for the least, not for the average |
+| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *8.6 to 11.4 h* | The least is **met,** the average not |
 | Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *8.6 to 11.4 h* | Not met |
 | Field of view | 40°, round | *72 x 49°* | **Better,** 2.6 times the area |
 | Magnification | 1x | 1.00x | **Met** |
 | Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 22 on a dark night* | [Not met](#sharpness) |
-| Seeing in the dark | *A picture in starlight, even under clouds* | *Clean to a quarter moon, grainy in clear starlight,* below that heat and its own infrared light | [Not met](#in-the-dark) |
+| Seeing in the dark | *A picture in starlight, even under clouds* | *Clean at a quarter moon and grainy in clear starlight, both with noise reduction,* below that heat and its own infrared light | [Not met](#in-the-dark) |
 | Seeing heat | No | 640 x 512, 60 Hz, 50 x 40° | **Better** |
 | Focus | 45 cm to infinity, turned by hand | *6 m* to infinity, fixed; *1.4 m* through the flap | Not met |
 | Setting for the wearer's eyes | -0.5, or +2 to -2 with extra lenses | -4 to +2, turned by hand | **Better** |
 | Water | 20 m for 2 hours | The same, as designed | **Open** until it is [tested](toughness.md#how-it-will-be-tested) |
 | Finish | Matte black, corrosion resistant | Hard anodised black, blackened screws, sapphire windows | **Met** |
 | Off when stowed, back on when flipped down | By itself | The motion sensor on board A feels the flip; firmware to be written | **Met,** once written |
-| Warning before the battery is empty | A light, at least 10 minutes before | Percent in the picture, from the pack's gauge | **Met,** once written |
+| Low battery warning | A light, at least 10 minutes before | Hours left, always in the picture below the middle, from the pack's gauge | **Met,** once written |
 | Used with one eye | One side turns out of the way | No: both pods stay down | Not met |
 | Helmet mount | Dovetail | The same dovetail, for the Wilcox G24 | **Met** |
 | Delay of the picture | None | *Under 5 ms*, heat *8 to 10 ms* | Not met; too short to notice |
 | Temperature, shock, eye spacing, eye relief | On none of the sheets | [-40 to 49 °C](toughness.md), 75 g, 58 to 72 mm, 20 mm | Can't be compared |
 
-So it beats the AN/PVS-31A in what you see at once, in heat, and in balance. It falls short in fine detail, in the darkest nights, in close work and in battery life. Fine detail is the price of the wide picture,
-the darkest nights are the price of a digital sensor in place of an image tube.
+So it beats the AN/PVS-31A in what you see at once, in heat, and in balance. It falls short in fine detail, in the darkest nights, in close work and in battery life. Fine detail and most of the light in the darkest nights are the
+price of the wide picture: the short lens that shows it gathers less.
 
 ## Sharpness
 
 An image tube resolves 64 to 72 line pairs per millimetre. Behind the usual 26 mm lens that is as fine as *58 to 65 pixels per degree*. Our screens show 37 at their middle, because they spread 2,560 pixels over 72 degrees, and on a dark night the
 camera joins its pixels in fours to gather light, which leaves 22. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by up to 2.6 in the dark, where a tube loses some of its own sharpness too.
 
-Width and sharpness trade against each other on the same screen:
+Width trades against sharpness on the same screen. It also trades against light at night, because a longer lens with the same f-number has a wider opening:
 
-| Picture | Pixels per degree | What changes |
-|---|---|---|
-| **72 x 49°, as designed** | 37 | |
-| 60 x 41° | *45* | Longer camera lens and eyepiece |
-| 47 x 32° | *58*, as sharp as the tube | The same, and the picture is hardly wider than the tube's |
+| Picture | Pixels per degree | Light from the same thing, at f/1.0 | What changes |
+|---|---|---|---|
+| **72 x 49°, as designed** | 37 | 1 | |
+| 60 x 41° | *45* | *1.5 times* | Longer camera lens and eyepiece |
+| 47 x 32° | *58*, as sharp as the tube | *2.5 times* | The same, and the picture is hardly wider than the tube's |
 
-Aaron was asked on 2026-12-23 and has not chosen a narrower one (Q-78). What helps without giving up width: the FPGA joins pixels only where the picture is dark, and keeps all 44 pixels per degree of the camera
-wherever there is light enough.
+Aaron was asked on 2026-12-23 and has not chosen a narrower one (Q-78). The first night test can show what it would bring, with a longer lens beside the 6 mm one, before any metal is cut. What helps without giving up width: the
+FPGA joins pixels only at night, and keeps all 44 pixels per degree of the camera as long as there is light enough.
 
 ## In the dark
 
-A third-generation tube makes a picture from starlight under clouds. The IMX585 is [clean to about a quarter moon](low-light.md) and grainy in clear starlight; under clouds without a moon it sees little by itself. Three things stand in for it: the
-thermal picture, which needs no light at all, the goggle's own infrared light, which another goggle can see, and noise reduction over several pictures (Q-13).
+A third-generation tube makes a picture from starlight under clouds. Ours is [clean at a quarter moon and grainy in clear starlight](low-light.md#what-to-expect-at-night), and only because the FPGA averages several pictures
+([how that looks](picture-path.md#by-starlight)). Under clouds without a moon it sees next to nothing by itself. There the thermal picture stands in, which needs no light at all, and the goggle's own infrared light, which another goggle can see.
+
+How many times as much light a tube makes use of, for the same piece of the scene:
+
+| Night | Whatever moves | What holds still |
+|---|---|---|
+| Quarter moon | *4 to 5* | *1.3* |
+| Clear, no moon | *8* | *2.3* |
+| Clouds, no moon | *29* | *8* |
+
+{: .guess }
+Worked out in [`night.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/night.py) from the signal to noise ratio of the tube, [33, which is what they are said to have at least](https://miltechguy.substack.com/p/first-blog-on-substack),
+and [how that is measured](https://wydawnictwo.pan.pl/index.php/mms/article/download/1035/848/4096), behind a 26 mm lens at f/1.2.
+
+**Most of it is the lens.** Behind 26 mm at f/1.2 thirteen times as much light comes together from the same piece of the scene as behind our 6 mm at f/1.0, and only a short lens shows 72 degrees on this sensor. Of the light that arrives our sensor
+makes better use, until so little is left that its own noise counts. For what holds still the noise reduction wins some of it back, because it averages for longer than the eye does.
 
 ## The wide one
 

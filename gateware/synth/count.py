@@ -31,14 +31,14 @@ RESULT = ROOT / "docs/size.json"
 YOSYS = os.environ.get("YOSYS") or shutil.which("yowasp-yosys") or shutil.which("yosys") or str(pathlib.Path(sys.executable).parent / "yowasp-yosys")
 CHIP = {"cells": 172_800, "shift": 32_000, "memories": 1_280, "dsp": 640}       # Ti180 data sheet v3.5, table 1
 BLOCKS = {                                                                      # how often each is there
-    "widen": 2, "front": 2, "mesh": 2, "row_store": 2, "lens_map": 2, "fusion": 2, "round_field": 2, "row_out": 2, "screen_rows": 2,
-    "capture": 1, "agc": 1, "fade": 1, "heat_layer": 1, "genlock": 1, "spi": 1}
+    "mend": 2, "calm": 2, "widen": 2, "front": 2, "mesh": 2, "row_store": 2, "lens_map": 2, "fusion": 2, "signs": 2, "round_field": 2, "row_out": 2,
+    "screen_rows": 2, "capture": 1, "agc": 1, "fade": 1, "heat_layer": 1, "genlock": 1, "spi": 1, "lines": 1, "i2c": 1}
 WHOLE = "top"
 NAMES = {
-    "widen": "Night mode, 2 x 2 pixels", "front": "Camera corrections", "mesh": "Lens tables", "row_store": "Store of camera rows", "lens_map": "Lens correction", "fusion": "Blending",
-    "round_field": "Round field", "row_out": "Rows for the screen's links", "screen_rows": "Screen timing", "capture": "Thermal input",
+    "mend": "Bad pixels", "calm": "Noise reduction", "widen": "Night mode, 2 x 2 pixels", "front": "Camera corrections", "mesh": "Lens tables", "row_store": "Store of camera rows",
+    "lens_map": "Lens correction", "fusion": "Blending", "signs": "Signs for the wearer", "round_field": "Round field", "row_out": "Rows for the screen's links", "screen_rows": "Screen timing", "capture": "Thermal input",
     "agc": "Thermal contrast", "fade": "Fading at the edge", "heat_layer": "Laying the heat over both pictures", "genlock": "Frame clock",
-    "spi": "Control from the microcontroller"}
+    "spi": "Control from the microcontroller", "lines": "Switching lines and lights", "i2c": "I2C to cameras and screens"}
 # Efinix's own cores, from their user guides, for the C4 grade with four lanes: cells (the larger of LUTs and flip-flops), memories
 CORES = {"MIPI CSI-2 receivers, one per camera": (2, 3308, 21), "MIPI DSI transmitters, two per screen": (4, 2919, 28)}
 SHAPES = [(512, 20), (1024, 10), (2048, 5), (4096, 2), (8192, 1)]
@@ -190,7 +190,7 @@ def main():
         sys.exit(0 if json.loads(RESULT.read_text())["design"] == stamp() else "gateware/docs/size.json is older than the design: run gateware/synth/count.py")
     WORK.mkdir(exist_ok=True)
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
-        list(pool.map(synthesise, [WHOLE, *sorted(BLOCKS, key=lambda b: b not in ("lens_map", "row_store", "heat_layer"))]))
+        list(pool.map(synthesise, [WHOLE, *sorted(BLOCKS, key=lambda b: b not in ("calm", "lens_map", "row_store", "heat_layer"))]))
     rows, total = {}, collections.Counter()
     for block, times in [*BLOCKS.items(), (WHOLE, 1)]:
         n = count(block)

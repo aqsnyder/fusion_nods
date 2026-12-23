@@ -90,7 +90,7 @@ package regs_pkg;
     lines: 7'd0,
     cam_wait: 25'd16335000,
     irq_at: 22'd0,
-    lamp_every: 22'd123750,
+    lamp_every: 22'd99000,
     flood_on: 22'd0,
     spot_on: 22'd0,
     i2c_quarter: 10'd103

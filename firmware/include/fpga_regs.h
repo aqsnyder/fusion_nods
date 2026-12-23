@@ -68,7 +68,7 @@
 #define FPGA_SIGN_LIGHT 0x0001fu
 /* First window on the picture of signs: bits 25 to 19 its rows, 18 to 12 its words of eight pixels, 11 to 6 the row and 5 to 0 the word where it begins there. 0 is off. The two windows must not touch each other. 26 bits, starts as 0 */
 #define FPGA_SIGN_A 0x00020u
-/* Where it stands on the left screen: its first column in the lower half, its first row in the upper. 32 bits, starts as 0 */
+/* Where it stands on the left screen: bits 11 to 0 its first column, 26 to 16 its first row. Bits 31 to 27 and 15 to 12 are rows and columns, with a sign, by which it stands further down and to the right in red, and as much the other way in blue, because the lens shows the colours at different sizes. 32 bits, starts as 0 */
 #define FPGA_SIGN_A_LEFT 0x00021u
 /* The same on the right. 32 bits, starts as 0 */
 #define FPGA_SIGN_A_RIGHT 0x00022u
@@ -84,7 +84,7 @@
 #define FPGA_CAM_WAIT 0x00027u
 /* Clock of the frame at which the interrupt line rises, for the work that belongs to every picture. 22 bits, starts as 0 */
 #define FPGA_IRQ_AT 0x00028u
-/* Clocks from one pulse of the lights to the next, counted from the start of the frame. When it divides FRAME, every row of the camera gets the same light. 22 bits, starts as 123750 */
+/* Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, 90 camera rows each. 22 bits, starts as 99000 */
 #define FPGA_LAMP_EVERY 0x00029u
 /* Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never. 22 bits, starts as 0 */
 #define FPGA_FLOOD_ON 0x0002au

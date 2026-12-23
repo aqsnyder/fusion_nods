@@ -5,9 +5,14 @@ nav_order: 2
 
 # Fusion goggle architecture and component selection study
 
-Revision E, 2026-12-22. Status: configuration chosen, nothing built or measured yet.
+Revision F, 2026-12-23. Status: configuration chosen, nothing built or measured yet.
 
-**Revision E changes the goggle's layout.** After the eyepieces were ray traced, Aaron chose one wide unit: 1.03" screens
+**Revision F corrects how much light there is at night** (4.2 and 4.4). Worked out from the measured brightness of a dark sky, the sensor collects *six to ten times less* than the
+earlier revisions guessed: at a quarter moon about 5 electrons in a pixel and picture behind the goggle's lens, in clear starlight about 1. So noise reduction over several
+pictures is needed from the start. It is written and simulated ([picture path](picture-path.md#by-starlight)), and with it a quarter moon is clean and clear starlight grainy. The
+SiOnyx core's lead in starlight grows to *2.5 to 3.4 times*. The choices stay as they are.
+
+**Revision E, 2026-12-22, changed the goggle's layout.** After the eyepieces were ray traced, Aaron chose one wide unit: 1.03" screens
 behind pancake lenses close to the eyes, with both cameras and the thermal core on the brow
 ([D-29](decisions.md)). On 2026-12-23 he moved the cameras down to eye height, in front of the screens ([D-59](decisions.md)), and asked for a
 goggle that can be aimed with, that survives any climate, and that meets or beats the AN/PVS-31A. The sections below still reason about the two-tube layout and are kept as the record. Where they
@@ -16,7 +21,7 @@ disagree with this table, the table and the pages it links to hold.
 | Section | It says | Now |
 |---|---|---|
 | 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 49 degrees, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
-| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.3 times the noise* in starlight ([Low light](low-light.md)) |
+| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.1 to 1.2 times the noise* for the same piece of the scene ([Low light](low-light.md)) |
 | 4.4 | Either low-light sensor fits the final unit | The SiOnyx core is for the bench comparison only: its lens is too large for the housing |
 | 5.1 | Sony ECX335S over LVDS. The 1.03" screen "not for v1" | SeeYA 1.03" over MIPI DSI, two ports of four lanes each (D-31) |
 | 5.2, 14 | 16-18 mm eyepiece, custom from catalogue lenses, $300-800 a pair | Pancake lens, 15 g. *$10,000-18,000* for a first custom pair, or ready-made ones on their screens at $569-595 each ([Cost](cost.md)) |
@@ -52,7 +57,7 @@ for the Boson+ core and a binocular unit:
 | Target | Verdict | What to change |
 |---|---|---|
 | 640x480-class LWIR at 30/60 Hz | Feasible | Chosen: one new Boson+ 640 with the 50 degree (9.2 mm) lens, $5,580 [V], feeding both eyes. Fallbacks: an imported 640x512 12 um core (about $1.3k [V] before duty) or a used Boson 640 ($1.0-2.6k on eBay [V]). |
-| Best starlight CMOS | Feasible, with honest limits | Sony IMX585 mono is the best sensor an individual can buy off the shelf. It works to roughly quarter-moon without help. It is not a Gen 3 tube; under overcast starlight it needs the IR illuminator or the thermal channel. |
+| Best starlight CMOS | Feasible, with honest limits | Sony IMX585 mono is the best sensor an individual can buy off the shelf. It is clean to roughly quarter-moon with noise reduction over several pictures. It is not a Gen 3 tube; under overcast starlight it needs the IR illuminator or the thermal channel. |
 | Micro-OLED with eyepiece | Feasible | Sony ECX335S 0.71" 1920x1080, $238-399 [V]. The eyepiece is the largest optical risk. |
 | Under 20 ms glass to glass | Feasible: under 5 ms low light, about 7-8 ms thermal | Requires an FPGA streaming pipeline with no frame buffer in the low-light path, and the Boson+ slaved to display sync. A Jetson/RK3588/Pi-class SoC cannot do it. |
 | Helmet weight | Feasible: about 580-610 g binocular head unit | The monocular prototype is about 340-480 g. Battery goes on the back of the helmet as a counterweight. |
@@ -185,13 +190,18 @@ number; whether external frame sync exists.
 
 ### 4.2 What to expect at night
 
-With a 12 mm f/1.4 lens, 5.8 um binned pixels and a 16.7 ms exposure, the IMX585 mono collects on the order of
-a few tens of electrons per pixel per frame at 10 mlux scene illumination (quarter moon) and a few electrons at
-1 mlux (clear starlight) [E, to be measured]. Read noise is about 1 e- per native pixel at high gain, about 2 e-
-per binned pixel [E]. So:
+Corrected in revision F. With a 12 mm f/1.4 lens, 5.8 um binned pixels and a 16.4 ms exposure, the IMX585 mono collects
+about 2.5-2.8 electrons per pixel per frame at 10 mlux scene illumination (quarter moon) and about 0.5 at 1 mlux (clear
+starlight). That comes from the brightness of a dark sky in six colours, [measured for the Rubin telescope](https://smtn-002.lsst.io/) [V], and
+the response of [an astronomy camera with this sensor](https://us.zwoastro.com/products/asi585mc-mm) [V]; the rest is
+[E, to be measured]: [`night.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/night.py). Revisions A to E said "a few tens" and "a few", which was a
+guess. Read noise is 0.7 e- per native pixel at high gain [V, the same camera], so 1.4 e- per binned pixel. In a single frame the signal is then 1.2-1.3 times the noise at a
+quarter moon and 0.3 times in starlight. So:
 
-- Full to quarter moon, or any urban sky glow: clean image at 60 Hz.
-- Clear starlight: usable but grainy. Motion-adaptive temporal noise reduction in the FPGA buys about 2-3x.
+- Full moon, or urban sky glow of the same strength: clean image at 60 Hz.
+- Quarter moon: grainy in a single frame, clean with temporal noise reduction that follows the head's turn. In simulation that is worth 8 to 13 times
+  the light ([picture path](picture-path.md#by-starlight)).
+- Clear starlight: grainy even with noise reduction. Trees, fences and animals show, small things don't.
 - Overcast starlight, under canopy, indoors unlit: not usable passively. Use the illuminator, or lean on thermal.
 
 An f/0.95-1.0 lens roughly doubles the light over f/1.4 at about three times the mass. Start with f/1.4.
@@ -239,7 +249,7 @@ MIPI output on a standard connector, UART and I2C headers, 5 V input).
 | Format of the used area | 8.35 x 6.26 mm, 10.4 mm diagonal | up to 12.2 x 9.7 mm, 15.6 mm diagonal (1") |
 | Objective for about 40 deg H | 12 mm, 2/3" | 16 mm, 1" (Kowa LM16HC class, list EUR 419 [V]) |
 | Entrance pupil at f/1.4 | 8.6 mm | 11.4 mm |
-| Read noise | about 0.8 e- native at high gain [V, QHY], about 1.5-2 e- per binned pixel [E] | 1.2 e- or less [V] |
+| Read noise | 0.7-0.8 e- native at high gain [V, ZWO and QHY], about 1.4-1.6 e- per binned pixel | 1.2 e- or less [V] |
 | NIR response | Good for a Sony part, falling past 850 nm [E] | SiOnyx claims 2x at 850 nm, more than 3x at 940 nm and about 10x at 1064 nm against "incumbent" CMOS [V, 2013 claims against older sensors] |
 | Dynamic range | Clear HDR in a single frame [V, Framos] | 72 dB native, 80-90 dB in HDR modes [V] |
 | Angular resolution on the display | 36 px/deg, 1.67 arcmin | 30.6 px/deg, 1.96 arcmin |
@@ -269,19 +279,17 @@ gives that pupil.
    ratios are against 2013-era sensors, and STARVIS 2 has much better NIR response than those, so the real ratio
    against the IMX585 mono is unknown. A guess for the airglow-weighted photoelectron ratio is 1.3-2x [E]. It is
    the largest uncertainty in this comparison and only a night test settles it.
-3. **Read noise.** 1.2 e- per 9.5 um pixel against about 1.5-2 e- per binned IMX585 pixel [E]. It matters only
+3. **Read noise.** 1.2 e- per 9.5 um pixel against about 1.4 e- per binned IMX585 pixel. It matters only
    at the bottom of the range, where it does matter.
 
-Put together for clear starlight (1 mlux), 60 Hz, 16.7 ms exposure, both at f/1.4 [E throughout]: the IMX585
-collects about 3 e- per binned pixel (section 4.2), SNR about 3 / sqrt(3 + 2^2) = 1.1. The XQE collects
-3 x 2.7 x (1.3 to 2) = 10-16 e- per pixel, SNR about 3.0-3.9. About 1.2x of that ratio is bought with the
-XQE's coarser pixels; at equal angular resolution (IMX585 signal summed over 1.5 binned pixels, SNR about 1.4)
-the ratio is about 2.2-2.8x. That uses the pessimistic 2 e- for the IMX585; at 1.5 e- it is about 1.9-2.4x, so
-the honest range is 1.9-2.8x. Either way it is the difference between noise with shapes in it and a usable
-grainy image, before temporal noise reduction, which helps both equally. At quarter
-moon (10 mlux) both are shot-noise limited and the XQE's advantage shrinks to the square root of its signal
-ratio, about 1.9-2.3x in SNR. Against an IMX585 behind an f/0.95 lens, the XQE at f/1.4 is ahead only by the
-spectral factor and the read noise: roughly even to 1.6x [E].
+Put together for clear starlight (1 mlux), 60 Hz, 16.4 ms exposure, both at f/1.4 [E throughout, corrected in revision F]: the IMX585
+collects about 0.5 e- per binned pixel (section 4.2), SNR about 0.5 / sqrt(0.5 + 1.4^2) = 0.32. The XQE collects
+0.5 x 2.7 x (1.3 to 2) = 1.7-2.7 e- per pixel, SNR about 1.0-1.3. About 1.2x of that ratio is bought with the
+XQE's coarser pixels; at equal angular resolution (IMX585 signal summed over 1.5 binned pixels, SNR about 0.39)
+the ratio is about 2.5-3.4x. Revisions D and E took six times as much light and said 1.9-2.8x: the darker the night, the more
+the XQE's lower read noise for the same piece of the scene counts. Temporal noise reduction helps both equally. At quarter
+moon (10 mlux) the XQE's advantage is about 1.9-2.4x in SNR. Against an IMX585 behind an f/0.95 lens, the XQE at f/1.4 is ahead only by the
+spectral factor and the read noise: 1.3-1.7x in starlight, 1.1-1.4x at a quarter moon [E].
 
 SiOnyx rates the sensor at 0.5 mlux at 90 fps with f/1.2, and the development kit at 0.5 mlux at 30 fps with
 f/1.28 [V]; the two sheets do not agree, and neither says what image quality that means. There is no equivalent figure for the IMX585.
@@ -410,7 +418,7 @@ test.** Do not switch the binocular plan yet and do not drop the SiOnyx core.
 
 Reasons:
 
-1. On paper the XQE is the better night sensor by about 1.9-2.8x in SNR at 1 mlux at equal resolution with ordinary f/1.4
+1. On paper the XQE is the better night sensor by about 2.5-3.4x in SNR at 1 mlux at equal resolution with ordinary f/1.4
    glass (above),
    and D-1 asks for the most capable system. The size of that margin rests on the spectral factor, which is a
    guess against a modern sensor, and on read noise at 60 Hz, which SiOnyx states only as a maximum.
@@ -788,7 +796,7 @@ quoted prices are kept out of this public repository.
 5. **Refinement.** Temporal noise reduction, gyro reprojection if it proves worth having, stereo-driven parallax
    correction if wanted.
 
-## 16. Sources checked 2026-12-13/14, and 2026-12-15 for revision D
+## 16. Sources checked 2026-12-13/14, 2026-12-15 for revision D and 2026-12-23 for revision F
 
 - GroupGets Boson 640 (price, lenses, ECCN): https://groupgets.com/products/flir-boson-640-instocknow
 - OEMCameras Boson+ 640 (price, power, ECCN): https://www.oemcameras.com/products/22640a032-htm
@@ -811,6 +819,8 @@ quoted prices are kept out of this public repository.
 - Checked 2026-12-22: Kowa LM16HC mass and size, https://www.baumer.com/us/en/product-overview/industrial-cameras-image-processing/image-processing-accessories/lenses/obj-kowa-lm16hc-16mm-f1-4/p/24265 and https://avsupply.com/ITM/1078/lm16hc.html/ ; Kowa LM12JCM mass and size, https://pyramidimaging.com/specs/Kowa/LM12JCM.pdf
 - Checked 2026-12-22: Teledyne FLIR Boson+ datasheet rev 114: https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf
 - Checked 2026-12-22: public Linux driver for the IMX585, mono variant and sync modes: https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com
+- Checked 2026-12-23: brightness of a dark sky in six colours, Rubin Observatory's SMTN-002: https://smtn-002.lsst.io/
+- Checked 2026-12-23: read noise and peak response of the IMX585 (ZWO ASI585): https://us.zwoastro.com/products/asi585mc-mm
 - Kowa LM16HC 16 mm f/1.4 1" (price): https://www.baslerweb.com/en/shop/kowa-lens-lm16hc-f1-4-f16mm-1/
 - ECX335S on Tindie: https://www.tindie.com/products/oled-modules/sony-ecx335s-micro-071-oled-display-1920x1080/
 - ECX335SN-6 on DisplayModule: https://www.displaymodule.com/products/0-7-inch-micro-oled-high-brightness-display-1920x1080-3000nits-with-lvds

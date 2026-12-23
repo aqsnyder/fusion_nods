@@ -63,11 +63,14 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Eyepiece:** four designs, each traced in two independent programs that agree to 0.0004 µm.
 - **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
 - **Infrared light:** beam, range and eye safety worked out from the makers' figures.
+- **Light at night:** from the measured brightness of a dark sky to electrons in a pixel, and the same for an image tube ([chapter 5](#c-05)).
 
 ## Inside the FPGA
 
-- **Picture path:** both eyes at full size, five modes and the darkest night, against an exact calculation: no pixel missing, half a brightness step off.
-- **Size:** 55 % of the chip's logic, 69 % of its memory blocks ([chapter 7](#c-07)).
+- **Picture path:** both eyes at full size, five modes and a night by starlight, against an exact calculation: no pixel missing, half a brightness step off.
+- **Noise reduction:** bit for bit as calculated, also when the memory chip stops.
+- **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
+- **Size:** 65 % of the chip's logic, 79 % of its memory blocks ([chapter 7](#c-07)).
 
 The files of all studies are in the project's repository, next to the boards and lenses they belong to.
 

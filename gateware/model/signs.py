@@ -53,10 +53,11 @@ def registers(off=((0, 0), (0, 0)), line=True, cross=True, light=120):
     """off: how far they are moved for each eye, columns and rows, so that the two are seen as one."""
     out = {"SIGN_LIGHT": light, "SIGN_A": shape(LINE) * line, "SIGN_B": shape(CROSS) * cross}
     first = (g.SCR_COLS - LINE[3]) // 2, round((g.SCR_ROWS - 1) / 2 + float(g.radius_of(DOWN, "green")))
+    apart = round(float(g.radius_of(DOWN + 0.4, "red") - g.radius_of(DOWN + 0.4, "blue")) / 2)      # rows that red stands lower, and blue higher
     middle = g.SCR_COLS // 2 - 15, g.SCR_ROWS // 2 - 15
     for eye, (x, y) in zip(("LEFT", "RIGHT"), off):
-        for window, at in (("A", first), ("B", middle)):
-            out[f"SIGN_{window}_{eye}"] = at[1] + y << 16 | at[0] + x
+        for window, at, a in (("A", first, apart), ("B", middle, 0)):
+            out[f"SIGN_{window}_{eye}"] = (a & 31) << 27 | at[1] + y << 16 | at[0] + x
     return out
 
 
@@ -66,9 +67,13 @@ def lay_over(screen, px, reg, eye):
         s, at = reg[f"SIGN_{window}"], reg[f"SIGN_{window}_{('LEFT', 'RIGHT')[eye]}"]
         rows, cols, row, col = s >> 19, 8 * (s >> 12 & 127), s >> 6 & 63, 8 * (s & 63)
         part = px[row:row + rows, col:col + cols]
-        there = screen[at >> 16:(at >> 16) + rows, at & 0xfff:(at & 0xfff) + cols]
-        there[part > 0] = 0
-        there[..., 1] += np.array([0, 0, reg["SIGN_LIGHT"] >> 1, reg["SIGN_LIGHT"]], screen.dtype)[part]
+        down, right = ((at >> 27) + 16) % 32 - 16, ((at >> 12 & 15) + 8) % 16 - 8
+        for c, way in enumerate((1, 0, -1)):
+            r, k = (at >> 16 & 0x7ff) + way * down, (at & 0xfff) + way * right
+            there = screen[r:r + rows, k:k + cols, c]
+            there[part > 0] = 0
+            if c == 1:
+                there += np.array([0, 0, reg["SIGN_LIGHT"] >> 1, reg["SIGN_LIGHT"]], screen.dtype)[part]
 
 
 if __name__ == "__main__":

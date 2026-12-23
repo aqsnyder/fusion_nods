@@ -31,8 +31,8 @@ belongs. In the heat the cameras would focus at *3 to 5 m* instead of 12 m, and 
 cameras are often built to cancel this; whether this one is, its maker doesn't say. The first sample has to show it (Q-84).
 
 The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on 0.37 times the sensor area,
-f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*, so
-*1.3 times the noise* at starlight. An 8 mm f/1.4 C-mount lens would have 1.5 times.
+f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*. The signal stands *1.2 times* less far above
+the noise for it at a quarter moon and *1.1 times* in starlight, where fewer pixels for the same piece of the scene also bring less noise of their own.
 
 ## SiOnyx XRB-1350S option
 
@@ -44,7 +44,7 @@ sync available, interface documents under NDA only. The full comparison is in se
 |---|---|---|
 | Lens for 40 deg | 12 mm f/1.4, 2/3" | 16 mm f/1.4, 1" |
 | Signal per sensor pixel, same f-number | 1 | about 2.7x from geometry, times an unmeasured NIR factor |
-| SNR at 1 mlux, equal resolution | 1 | *about 1.9-2.8x* |
+| SNR at 1 mlux, equal resolution | 1 | *about 2.5-3.4x* |
 | Resolution on the display | 36 px/deg | 30.6 px/deg |
 | Display fit | 1:1 | 1.226x scaler into the same 1440x1080 window |
 | Lens mass, each | 75 g (Kowa LM12JCM) | 140-150 g (Kowa LM16HC) |
@@ -54,25 +54,39 @@ sync available, interface documents under NDA only. The full comparison is in se
 Proposed (D-21): read the NDA and the interface document, then buy one core and test both sensors side by side
 at night (Q-25 to Q-27).
 
-The table is for the old 40 degree picture. The wide goggle has no room for the core's 140-150 g lens, so the core is a bench test
-for now: if it wins by a wide margin, the head unit has to be drawn again around a short lens for its larger sensor.
+The table is for the old 40 degree picture. In the wide goggle the core would need a lens of *8.4 mm*. Those on sale for its larger sensor open to
+[f/1.4](https://www.baslerweb.com/en-sg/shop/kowa-lens-lm8hc-f1-4-f8mm-1), which lets in just as much light as our 6 mm at f/1.0. What remains is its better sight in the
+infrared and its quieter pixels: *1.5 to 2 times* our signal to noise in clear starlight. So the core is a bench test for now, and if it wins by a wide margin, the
+head unit has to be drawn again around such a lens.
 
 ## What to expect at night
 
 {: .guess }
-These are estimates to be measured in stage 1 at known illuminance.
+Worked out on 2026-12-23, not measured. The light is from [how bright a dark sky is](https://smtn-002.lsst.io/) and from the moon's colour, the sensor from
+[an astronomy camera that has it](https://us.zwoastro.com/products/asi585mc-mm) (0.7 electrons of noise in each pixel), and what the noise reduction does from the
+[simulation of the FPGA](picture-path.md#by-starlight). The method is in [`night.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/night.py). To be
+measured in stage 1 (Q-12).
 
-| Scene | Expectation at 60 Hz, sensor binned 2x2 |
-|---|---|
-| Full to quarter moon, or urban sky glow (about 10 mlux and up) | Clean image. A few tens of electrons per binned pixel per frame |
-| Clear starlight (about 1 mlux) | Usable but grainy; a few electrons per pixel against about 2 e- read noise. Temporal noise reduction buys about 2-3x |
-| Overcast starlight, under canopy, unlit indoors | Not usable passively. Use the illuminator or lean on thermal |
+| Night | On the ground | Electrons in a pixel and picture | Signal over noise in one picture | As the eye averages | With noise reduction | What is seen |
+|---|---|---|---|---|---|---|
+| Full moon, high up | 100 mlx | *44 to 51* | *6.7* | *16* | not needed | Clean |
+| Quarter moon | 10 mlx | *4.9 to 5.5* | *1.9* | *4.7* | *8* | Clean with noise reduction, grainy without |
+| Clear, no moon | 1 mlx | *1.0* | *0.6* | *1.4* | *2.5* | Trees, fences and animals, but grainy and without small things |
+| Clouds, no moon | 0.2 mlx | *0.2* | *0.1* | *0.3* | *0.6* | Next to nothing: heat, or our own infrared light |
 
-This is not a Gen 3 tube and will not perform like one below starlight.
+These are single pixels, 2 x 2 of the sensor's, looking at grass or bare ground. At 5 a thing is clear, at 2 just visible; larger things show at less, because the eye adds up
+the pixels they cover.
 
-**At night the cameras add 2 x 2 pixels, and nothing moves.** The FPGA lays each of these larger pixels over the four places it stands for and can smooth
-over their neighbours, so the tables that put everything in its place are the same by day and by night ([picture path](picture-path.md)). The switch
-costs 0.015 ms. It also adds up the brightness of every picture, and the microcontroller sets exposure and gain by that sum (D-76).
+![Signal over noise against the light on the ground: one picture, as the eye averages, and with noise reduction](assets/img/optics-night.png)
+
+**This page and the study used to be too hopeful.** They expected a few tens of electrons at a quarter moon and a few in starlight. It is about 5 and 1, so noise
+reduction is needed from the first build (Q-13). In clear starlight it is worth *8 times* the light.
+
+It is not an image tube, which makes better use of the night the darker it is: [how much, against the AN/PVS-31A](pvs-31a.md#in-the-dark).
+
+**At night the cameras add 2 x 2 pixels, and nothing moves.** The FPGA lays each of these larger pixels over the four places it stands for, so the tables that put
+everything in its place are the same by day and by night ([picture path](picture-path.md)). It averages up to 16 of these pictures, each moved to where the head has
+turned meanwhile (D-77), and this adds 0.09 ms. It also adds up the brightness of every picture, and the microcontroller sets exposure and gain by that sum (D-76).
 
 ## Two sensors (final unit)
 
@@ -108,14 +122,15 @@ middle. The SFH 4715B without any lens fits it: its own beam is 80 degrees wide.
 | Current, power into the LEDs | 0.90 A, 2.8 W | 0.90 A, 1.4 W |
 | Beam | 58 % of the middle at the sides and corners of the picture, 78 % at top and bottom | 18.5 degrees across |
 | Strength ahead | 0.96 W/sr | 7.5 W/sr |
-| A grey target is clear to | *44 m*, 33 m at the picture's edge | *123 m* |
-| It is just visible to | *96 m* | *267 m* |
+| A grey target is clear to | *44 m*, 34 m at the picture's edge | *124 m* |
+| It is just visible to | *99 m* | *275 m* |
 | At a tenth of the power, clear to | *14 m* | |
+| With [noise reduction](picture-path.md#by-starlight), clear if it holds still | *140 m* | *400 m*, where a person is hardly two pixels wide and six high |
 
 {: .guess }
 The LED and lens figures are from the makers. The distances are worked out in
 [`mechanical/optics/illuminator.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/illuminator.py) for one
-frame with no other light, from my estimates of the sensor at 850 nm. "Clear" is a signal five times the noise, "just visible" twice.
+picture with no other light, from my estimates of the sensor at 850 nm. "Clear" is a signal five times the noise, "just visible" twice.
 
 **The light can be seen.** 858 nm glows dull red when someone looks into it from nearby, and any other night vision device sees it
 from far away. 940 nm would not glow, but the sensor has roughly half the response there.
@@ -138,12 +153,12 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 ## Bring-up checklist
 
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
-- [ ] Black level, fixed-pattern and defect correction characterised.
+- [ ] Black level and bad pixels characterised, and the sensor's own pattern when it is 55 °C warm (Q-87).
 - [ ] The camera read from its uppermost row, at 60 Hz, with its rows timed by the FPGA's 148.5 MHz (D-74).
 - [ ] The 6 mm f/1.0 lens tested for sharpness and for focus shift between daylight and the illuminator (Q-34).
 - [ ] The same lens on a far chart with the camera at -20, 25 and 70 °C: does it stay in focus (Q-84)?
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).
-- [ ] Temporal noise reduction evaluated (Q-13).
+- [ ] Noise reduction tried standing and walking: is the near ground still clear (Q-88)?
 - [ ] Illuminator beam and range compared with the table above, and its strength at 0.2 m measured.
-- [ ] Illuminator strobe aligned to the exposure window.
+- [ ] No bands in the picture with the illuminator dimmed to a tenth by the FPGA's pulses.
 - [ ] If the XRB-1350S is bought: side-by-side night test against the IMX585 (Q-27), then D-21 settled.

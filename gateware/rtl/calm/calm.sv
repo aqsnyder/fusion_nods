@@ -1,7 +1,7 @@
 // Noise reduction over several pictures, for one eye at night, when the camera adds 2 x 2 pixels: 1082 rows of 1920. Every new pixel is
 // laid on the average of the ones before it, which comes from the LPDDR4 (history.sv), from where the head's turn has moved it. Where the
 // new picture differs by more than its noise explains, something has moved there and the average starts again. What is shown is then
-// smoothed where it is flat (settle.sv). A row leaves five rows after it came, 0.07 ms. Same numbers as model/calm.py.
+// smoothed where it is flat (settle.sv). A row leaves four rows after it came, 0.06 ms. Same numbers as model/calm.py.
 //
 // The picture never waits for the memory. When that is late or gone, there is nothing to average with, and the picture is noisier.
 module calm
@@ -81,10 +81,11 @@ module calm
     {in7, c7} <= {in6, c6};
     x7 <= four6[12*c6[1:0] +: 12];
   end
-  logic        keep_valid;
+  logic        keep_valid, worth;           // this row is wanted for the next picture
   logic [15:0] kept;
+  always_ff @(posedge clk) worth <= k <= 11'(NIGHT_ROWS + 1);
   history past (.clk, .rst, .on, .vs, .picture, .tab_we, .tab_a, .tab_d, .start, .next, .k, .c, .old7,
-    .keep_valid(keep_valid && k <= 11'(NIGHT_ROWS + 1)), .keep(kept), .good, .late, .mem_o, .mem_i);
+    .keep_valid(keep_valid && worth), .keep(kept), .good, .late, .mem_o, .mem_i);
 
   // The four rows before it at the same column. Of the last two: count, average, new pixel. Of the two before them the difference
   typedef struct packed {
@@ -94,15 +95,17 @@ module calm
   function automatic logic signed [11:0] off(input pixel_t p);          // how far the new pixel lies from the average
     logic signed [12:0] d;
     d   = signed'({1'b0, p.x}) - signed'({1'b0, p.y});
-    off = d > 13'sd2047 ? 12'sd2047 : d < -13'sd2048 ? 12'sh800 : 12'(d);
+    off = d[12] == d[11] ? d[11:0] : {d[12], {11{!d[12]}}};             // -2048 to 2047
   endfunction
   pixel_t             p0, p1, p2, m1, m2;
   logic signed [11:0] m3, m4;
+  logic [4:0]         there;                // are the row itself and the ones 1, 2, 3 and 4 above it in the picture
+  always_ff @(posedge clk) there <= {k >= 11'd4, k >= 11'd3, k >= 11'd2, k >= 11'd1, k < 11'(NIGHT_ROWS)};
   always_comb begin
     p0 = '0;
-    if (k < 11'(NIGHT_ROWS)) p0 = {old7[15:12] != 0 ? old7 : {4'd0, x7}, x7};
-    p1 = k >= 11'd1 ? m1 : '0;
-    p2 = k >= 11'd2 ? m2 : '0;
+    if (there[0]) p0 = {old7[15:12] != 0 ? old7 : {4'd0, x7}, x7};
+    p1 = there[1] ? m1 : '0;
+    p2 = there[2] ? m2 : '0;
   end
   ram #(.W(80), .D(2048)) rows_ram (.wclk(clk), .we(in7), .wa(c7), .wd({m3, off(m2), m1, p0}), .rclk(clk), .re(1'b1), .ra(c5), .rd({m4, m3, m2, m1}));
 
@@ -116,8 +119,8 @@ module calm
     a8  <= in7 ? off(p0) : '0;
     b8  <= in7 ? off(p1) : '0;
     c8  <= in7 ? off(p2) : '0;
-    d8  <= in7 && k >= 11'd3 ? m3 : '0;
-    e8  <= in7 && k >= 11'd4 ? m4 : '0;
+    d8  <= in7 && there[3] ? m3 : '0;
+    e8  <= in7 && there[4] ? m4 : '0;
     a9  <= 13'(a8) + 13'(b8);
     b9  <= 13'(c8) + 13'(d8);
     e9  <= e8;
@@ -139,10 +142,10 @@ module calm
   logic [27:0]        three16;
   logic [28:0]        five16;
   logic signed [35:0] sq16;
-  logic [3:0]         n12, n14, n17;
+  logic [3:0]         n12, n14, n16;
   delay #(.W(28), .N(4)) hold11 (.clk, .d(p2), .q(q11));
   delay #(.W(4), .N(2)) hold14 (.clk, .d(n12), .q(n14));
-  delay #(.W(4), .N(3)) hold17 (.clk, .d(n14), .q(n17));
+  delay #(.W(4), .N(2)) hold16 (.clk, .d(n14), .q(n16));
   always_ff @(posedge clk) begin
     n12     <= q11.n;
     dark12  <= q11.y > r.black ? q11.y - r.black : '0;
@@ -155,29 +158,28 @@ module calm
     sq16    <= s13 * s13;                   // s13 stands at 15 for the pixel in the middle
   end
 
-  // 17: does it stand out by 6, 9, 12 or 15 times the variance? 18: so many pictures count from now on. 21: the new average
-  logic [3:0]         out17;
-  logic [2:0]         stay17;
-  logic [6:0]         part17;
-  logic [4:0]         more17, n18, n19, n21;
+  // 17: does it stand out by 6, 9, 12 or 15 times the variance? For each of them a quarter less of the pictures before counts. 18: so many
+  // pictures count from now on. 21: the new average
+  logic [3:0]         out17, n17, most17, keep17;
+  logic [4:0]         n18, n19, n21;
   logic [8:0]         share19;
   logic signed [12:0] d12, d19;
   logic signed [22:0] p20;
   logic [11:0]        y12, y20, y21;
   logic               valid19, valid21;
-  assign stay17 = 3'd4 - 3'(out17[0]) - 3'(out17[1]) - 3'(out17[2]) - 3'(out17[3]);
-  assign part17 = n17 * stay17;
-  assign more17 = part17[6:2] + 5'd1;
+  assign keep17 = out17[3] ? 4'd0 : out17[2] ? n17 >> 2 : out17[1] ? n17 >> 1 : out17[0] ? most17 : n17;
   delay #(.W(13), .N(7)) hold19 (.clk, .d(d12), .q(d19));
   delay #(.W(12), .N(8)) hold20 (.clk, .d(y12), .q(y20));
   delay #(.W(5), .N(2)) hold21 (.clk, .d(n19), .q(n21));
-  delay #(.W(1), .N(12)) mid19 (.clk, .d(in7 && k >= 11'd2), .q(valid19));
+  delay #(.W(1), .N(12)) mid19 (.clk, .d(in7 && there[2]), .q(valid19));
   delay #(.W(1), .N(2)) mid21 (.clk, .d(valid19), .q(valid21));
   always_ff @(posedge clk) begin
     d12     <= signed'({1'b0, q11.x}) - signed'({1'b0, q11.y});
     y12     <= q11.y;
     out17   <= {sq16 > 36'(five16), sq16 > {8'd0, w16, 2'd0}, sq16 > 36'(three16), sq16 > {9'd0, w16, 1'd0}};
-    n18     <= more17 > r.nr_most ? r.nr_most : more17;
+    n17     <= n16;
+    most17  <= 4'((6'(n16) + {1'b0, n16, 1'b0}) >> 2);
+    n18     <= {1'b0, keep17} >= r.nr_most ? r.nr_most : keep17 + 5'd1;
     n19     <= n18;
     share19 <= SHARE[n18];
     p20     <= d19 * signed'({1'b0, share19});
