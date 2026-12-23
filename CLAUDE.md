@@ -73,7 +73,7 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `master-doc/` | The master document: its text, and the scripts that build and check it |
 | `bom/` | Programme parts and cost |
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
-| `order/` | Parts and bare boards for one goggle, from every board's schematic |
+| `order/` | Parts and bare boards for one goggle, from every board's schematic, with each part's state, stock and temperature range. A new part number needs an entry in `catalog.json` and `climate.csv` |
 | `gateware/` | Efinity project and RTL for the Ti180 |
 | `firmware/` | Microcontroller firmware |
 | `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand |

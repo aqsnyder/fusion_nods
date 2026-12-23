@@ -198,7 +198,7 @@ To get at the core later, both pods come off first with their carrier, by four s
 
 ## How warm it gets
 
-The whole outside is the heat sink. In still air the housing stands *19 °C* and the screens *21.5 °C* above the air around them with a night picture, *12 and 13.5 °C* in a light breeze. The whole table, with
+The whole outside is the heat sink. In still air the housing stands *19 °C* and the screens *21.4 °C* above the air around them with a night picture, *12 and 13.5 °C* in a light breeze. The whole table, with
 what each part allows, is on [Toughness](toughness.md#cold-and-heat). It comes from a [calculation of the whole head unit](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)
 in 2.2 million cells; a 7.8 W heater in the machined housing and a few thermocouples will replace it.
 

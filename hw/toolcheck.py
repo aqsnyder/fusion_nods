@@ -13,8 +13,8 @@ What is asked of a board, in the order of the columns:
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
   parts       every footprint from hw/lib on the board is in hw/lib/CHECKED.md with what it was checked against, none open
 
-A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Exit code 1 when anything
-is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then requirements-spice.txt (see
+A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table: is every part made for
+the goggle's climate (order/climate.py)? Exit code 1 when anything is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then requirements-spice.txt (see
 there). KiCad is not needed.
 """
 
@@ -29,7 +29,8 @@ import tomllib
 from pathlib import Path
 
 HW = Path(__file__).resolve().parent
-sys.path.insert(0, str(HW / "tools"))
+sys.path[:0] = [str(HW / "tools"), str(HW.parent / "order")]
+import climate                                        # noqa: E402
 import padheat                                        # noqa: E402
 COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
 MODEL_MISSING = re.compile(r"models\.toml: file \S+ not found")
@@ -163,6 +164,10 @@ def main():
         for row in [header] + table:
             print("  ".join(cell.ljust(width) for cell, width in zip(row, widths)).rstrip())
         print()
+    if not args.boards:
+        faults = climate.survey()[1]
+        print("Climate: " + ("; ".join(faults) or climate.summary()) + "\n")
+        bad = bad or bool(faults)
     if args.boards or args.markdown:
         for entry in details:
             print(entry if not args.markdown else "- " + " ".join(entry.splitlines()[0].split()))

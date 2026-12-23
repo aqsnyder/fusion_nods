@@ -101,10 +101,10 @@ The whole head unit in 2.2 million cells ([how](https://github.com/aqsnyder/fusi
 
 | | Heat inside | Screens | Housing | Image sensors | FPGA | Converters |
 |---|---|---|---|---|---|---|
-| Night picture, still air | 7.8 W | *21.5 °C* | *19.2 °C* | *19.7 °C* | *20.4 °C* | *23.5 °C* |
+| Night picture, still air | 7.8 W | *21.4 °C* | *19.2 °C* | *19.8 °C* | *20.4 °C* | *23.5 °C* |
 | Night picture, 1 m/s of wind | 7.8 W | *13.5 °C* | *11.7 °C* | *12.2 °C* | *12.8 °C* | *15.9 °C* |
-| All white picture, still air | 9.7 W | *29.6 °C* | *21.8 °C* | *22.3 °C* | *22.9 °C* | *26.0 °C* |
-| Night picture, both infrared lights on, still air | 11.1 W | *25.8 °C* | *26.8 °C* | *27.2 °C* | *27.9 °C* | *31.1 °C* |
+| All white picture, still air | 9.7 W | *29.6 °C* | *21.8 °C* | *22.4 °C* | *22.9 °C* | *26.0 °C* |
+| Night picture, both infrared lights on, still air | 11.1 W | *25.8 °C* | *26.8 °C* | *27.3 °C* | *27.9 °C* | *31.1 °C* |
 
 What limits it are the parts, not the metal:
 
@@ -118,6 +118,9 @@ What limits it are the parts, not the metal:
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
+The small parts don't limit it. All 148 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
+([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)).
+
 49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 64 to 54 °C.
 
 ## What falls short
@@ -126,6 +129,7 @@ What limits it are the parts, not the metal:
 |---|---|---|
 | **The screens at -40 °C.** Their makers allow -20 °C, one seller [-30](https://www.panoxdisplay.com/micro-display/1inch-microoled2560x2560.html). Switched on cold, they gain less than 1 °C in the first three minutes | Decides how far below -20 °C the goggle can be switched on | A cold test of the first bought screen (Q-77). Until then: switch it on under a jacket, and it keeps itself warm enough in still air |
 | **The battery socket at 20 m.** Its maker states [2 m for 24 hours](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf), with the plug in or out | Unknown. The AN/PVS-31A has a plug of the same series and is sold for 20 m | A pressure test of the bare socket before anything else. If it leaks, the chamber behind it is filled with silicone |
+| **The focus of the low-light cameras** may drift from one end of the climate to the other: *4 to 10 µm*, a blur of *one to two pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **A fall on an eyepiece** bends the pod carrier | The goggle needs a spare part | Accepted (ENV-9). A spare carrier goes into the case |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
@@ -140,7 +144,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
 3. **Cold and hot chamber** with a 7.8 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
 4. **Falls** with a steel dummy in place of the thermal core: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again.
-5. **A screen, a camera and board A in the cold chamber** on their own.
+5. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
 6. **The finished goggle with the Boson 320** through steps 1 to 3.
 7. Only then the Boson+.
 

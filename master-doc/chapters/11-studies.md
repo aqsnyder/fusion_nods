@@ -50,7 +50,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
 - **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. The least to spare is 2.4 times ([chapter 8](#c-08)).
-- **Heat of the whole goggle:** 2.2 million cells. The screens stand 21.5 °C above still air.
+- **Heat of the whole goggle:** 2.2 million cells. The screens stand 21.4 °C above still air.
 
 </div>
 <div class="keep">

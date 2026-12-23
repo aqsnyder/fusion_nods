@@ -77,6 +77,8 @@ What limits the goggle are its parts, not the metal:
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
 
+The small parts don't limit it. All 148 part numbers on the boards were looked up: every one is made for -40 to 85 °C or more, except the image sensor.
+
 <div class="new"></div>
 
 ## What still falls short

@@ -25,6 +25,11 @@ The two cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead
 sharp* in a pixel of the binned picture. Nearer things get sharp through the flap in front of the window, whose 1.5 mm hole lets a sixteenth of the light
 through ([aiming](aiming.md#iron-sights-and-the-flaps)).
 
+Heat and cold move the focus, because the metal round a lens [grows more than its glass](https://www.edmundoptics.co.uk/resources/application-notes/optics/an-introduction-to-passive-athermalization/).
+Between a goggle in the snow and one in the desert the cameras go from *-20 to 69 °C*. At either end the sensor would stand *4 to 10 µm* from where it
+belongs. In the heat the cameras would focus at *3 to 5 m* instead of 12 m, and blur far things over *one to two pixels* of the night picture. Lenses for outdoor
+cameras are often built to cancel this; whether this one is, its maker doesn't say. The first sample has to show it (Q-84).
+
 The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on 0.37 times the sensor area,
 f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*, so
 *1.3 times the noise* at starlight. An 8 mm f/1.4 C-mount lens would have 1.5 times.
@@ -131,6 +136,7 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
 - [ ] Black level, fixed-pattern and defect correction characterised.
 - [ ] The 6 mm f/1.0 lens tested for sharpness and for focus shift between daylight and the illuminator (Q-34).
+- [ ] The same lens on a far chart with the camera at -20, 25 and 70 °C: does it stay in focus (Q-84)?
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).
 - [ ] Temporal noise reduction evaluated (Q-13).
 - [ ] Illuminator beam and range compared with the table above, and its strength at 0.2 m measured.
