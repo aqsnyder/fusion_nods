@@ -71,22 +71,22 @@ def give(part, loads, hold=None, rest=None):
 
 def bridge():
     part = strength.Part("FN-126", "7075-T6", 1.4)
-    touches = strength.neighbours(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 6", "Mount bridge", "Dovetail", "Shoe screw")))
-    F, c = spread(part, np.flatnonzero(touches("Sensor housing", "Screw M2.5")))
-    U = give(part, F, hold=np.flatnonzero(touches("Dovetail", "Shoe screw")))
+    beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 6", "Mount bridge", "Dovetail", "Shoe screw")))
+    F, c = spread(part, np.flatnonzero(beside.near("Sensor housing", "Screw M2.5*")))
+    U = give(part, F, hold=np.flatnonzero(beside.near("Dovetail*", "Shoe screw*")))
     return {"give": F.T @ U, "at": c, "stress": tensors(part, U)}
 
 
 def under_bridge():
     part = strength.Part("FN-111", "6061-T6", 1.8)
-    F, _ = spread(part, np.flatnonzero(strength.neighbours(part, strength.cells_of(("Sensor housing", "Mount bridge")))("Mount bridge")))
+    F, _ = spread(part, np.flatnonzero(strength.Beside(part, strength.cells_of(("Sensor housing", "Mount bridge"))).near("Mount bridge")))
     return {"give": F.T @ give(part, F)}
 
 
 def carrier():
     """Three directions at each of the eight holes for the eye-spacing pins, which are short and stiff themselves."""
     part, v = strength.Part("FN-125", "7075-T6", 1.3), layout.evaluate()
-    touches = strength.neighbours(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 8", "Pod carrier")))
+    beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 8", "Pod carrier")))
     loads, at = [], []
     for side in (1, -1):
         for f, z in ((v["pin1_f"], v["pin1_z"]), (v["pin2_f"], v["pin2_z"])):
@@ -99,7 +99,7 @@ def carrier():
                     t[bore, k] = 1 / part.area[bore].sum()
                     loads.append(part.load(t))
     F = np.array(loads).T
-    U = give(part, F, hold=np.flatnonzero(touches("Screw M2.5")), rest=np.flatnonzero(touches("Sensor housing")))
+    U = give(part, F, hold=np.flatnonzero(beside.near("Screw M2.5*")), rest=np.flatnonzero(beside.near("Sensor housing")))
     return {"give": F.T @ U, "at": np.array(at), "stress": tensors(part, U)}
 
 

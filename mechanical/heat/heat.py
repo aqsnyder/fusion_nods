@@ -38,7 +38,7 @@ STUFF = [
     ((100, 2.4), "Flood light board", "Spot light board", "Infrared LED"), ((20, 2.6), "Image sensor IMX585"), ((10, 2.2), "Low-light lens, 6"), ((0.6, 1.5), "Insulating thermal film"),
     (((60, 10, 60), 1.8), "Screen, 1.03"), (GLASS, "Screen, lit", "Image sensor, cover", "Low-light lens, front", "Cover glass"),
     ((60, 3.2), "Battery socket, ", "Battery plug"), (BRASS, "Ring nut"),
-    (RUBBER, "O-ring", "Key", "Eyecup", "Pod cable boot", "Pod cable seal", "Battery plug, moulded"), (PLASTIC, "Lens", "Spot lens", "Drag pellet"),
+    (RUBBER, "O-ring", "Key", "Eyecup", "Pod cable boot", "Pod cable seal", "Battery plug, moulded"), (PLASTIC, "Lens", "Near lens", "Spot lens", "Drag pellet"),
     (WIRES, "Pod cable, ", "Camera flex", "Board C", "Flat cable", "Battery wires", "Battery cable", "Light wires", "Screen tail"),
 ]
 MIXED = 15.0, 2.2           # a chip or connector on its solder
@@ -69,8 +69,18 @@ class Cells:
         seal.CELL = CELL
         self.names = sorted({n for n, _ in solids})
         kinds = {n: i + 1 for i, n in enumerate(self.names)}
-        self.solids = solids
-        cells, self.lo = seal.fill(solids, [kinds[n] for n, _ in solids])           # [up][back][left]
+        solids = sorted(solids, key=lambda q: (q[0], tuple(q[1].bounding_box())))       # the order in which Onshape lists them must not matter
+        numbers = [kinds[n] for n, _ in solids]
+        cells, self.lo = seal.fill(solids, numbers, exact=True)                     # [up][back][left]
+        cells = np.where(cells > 0, cells, seal.fill(solids, numbers)[0])           # a cell that parts only reach into isn't air either: fits of a few hundredths of a mm stay closed
+        for name, s in solids:                              # thinner than a cell: it gets one layer of them, and its W/mK is that of the layer
+            if name.startswith("Insulating thermal film"):
+                p, box = np.array(s.refine_to_length(CELL / 3).to_mesh().vert_properties)[:, :3], np.reshape(s.bounding_box(), (2, 3))
+                thin = np.argmin(box[1] - box[0])
+                p[:, thin] = box[:, thin].mean()
+                cells[tuple(np.floor((p - self.lo) / CELL).astype(int)[:, ::-1].T)] = kinds[name]
+        round_ = int(np.ceil(BALL / CELL))                  # room for the ball all round: from any nearer it would reach through a thin wall
+        cells, self.lo = np.pad(cells, round_), self.lo - round_ * CELL
         self.cells = cells
         air = ndimage.distance_transform_edt(cells == 0).astype(np.float32) * CELL
         for side in (np.s_[0], np.s_[-1], np.s_[:, 0], np.s_[:, -1], np.s_[:, :, 0], np.s_[:, :, -1]):
@@ -78,6 +88,8 @@ class Cells:
         region, _ = ndimage.label(air >= BALL)
         self.outside = ndimage.distance_transform_edt(region != region[0, 0, 0]).astype(np.float32) * CELL <= BALL
         self.outside &= cells == 0
+        region, _ = ndimage.label(self.outside)
+        self.outside = region == region[0, 0, 0]
         table = np.array([(STILL, STILL, STILL, 0.0012)] + [stuff(n) for n in self.names], np.float32)
         *self.k, self.c = [table[cells][..., i] for i in range(4)]              # along x, y, z; and what it stores
         self.inside, self.help = ~self.outside, None

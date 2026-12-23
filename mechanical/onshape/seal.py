@@ -36,8 +36,27 @@ def parts(key):
     return out
 
 
-def fill(solids, numbers=None):
-    """Number of the part in each cell, 0 for air, with a margin of air; and the place of cell 0. The numbers count from 1, if they aren't given."""
+def middles(loops, lo, nx, ny):
+    """Which cells of a layer have their middle inside the loops."""
+    ends = np.zeros((ny, nx + 1), np.int32)
+    for p in loops:
+        p = (p - lo[:2]) / CELL - 0.5                       # now the middles are whole numbers
+        q = np.roll(p, -1, 0)
+        up = (p[:, 1] < q[:, 1])[:, None]
+        a, b = np.where(up, p, q), np.where(up, q, p)       # each edge, its lower end first
+        first = np.ceil(a[:, 1]).astype(int)
+        n = np.ceil(b[:, 1]).astype(int) - first            # the rows of middles that it crosses
+        e = np.repeat(np.arange(len(p)), n)
+        row = first[e] + np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
+        x = a[e, 0] + (row - a[e, 1]) * (b[e, 0] - a[e, 0]) / (b[e, 1] - a[e, 1])
+        np.add.at(ends, (row, np.ceil(x).astype(int)), 1)
+    return np.cumsum(ends, 1)[:, :-1] % 2 == 1
+
+
+def fill(solids, numbers=None, exact=False):
+    """Number of the part in each cell, 0 for air, with a margin of air; and the place of cell 0. The numbers count from 1, if they aren't given.
+    Cells that a part's edge only crosses are filled too, and where two parts touch the later one gets them. With exact a cell belongs to the
+    part that its middle is in, so the order of the parts doesn't matter."""
     box = np.array([s.bounding_box() for _, s in solids])
     lo, hi = box[:, :3].min(0) - 1.5, box[:, 3:].max(0) + 1.5
     nx, ny, nz = np.ceil((hi - lo) / CELL).astype(int)
@@ -45,9 +64,12 @@ def fill(solids, numbers=None):
     for i, (_, s) in enumerate(solids):
         b = s.bounding_box()
         for k in range(max(0, int((b[2] - lo[2]) / CELL)), min(nz, int((b[5] - lo[2]) / CELL) + 1)):
+            loops = [np.asarray(p) for p in s.slice(lo[2] + (k + 0.5) * CELL).to_polygons()]
+            if exact:
+                cells[k][middles(loops, lo, nx, ny)] = numbers[i] if numbers else i % 255 + 1
+                continue
             picture = Image.new("1", (nx, ny), 0)
             draw = ImageDraw.Draw(picture)
-            loops = [np.asarray(p) for p in s.slice(lo[2] + (k + 0.5) * CELL).to_polygons()]
             area = [np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]) for p in loops]
             for j in sorted(range(len(loops)), key=lambda j: -abs(area[j])):
                 if len(loops[j]) > 2:
