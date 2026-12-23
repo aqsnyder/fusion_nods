@@ -5,12 +5,14 @@ import goggle as g
 import tables
 
 
-def corrected(raw, black=tables.START["BLACK"], hot=tables.START["HOT"], smooth=0, gain=256):
-    """Camera picture of 2162 x 3840 values as brightness on the screen, 0 to 255, 2160 x 3200."""
+def corrected(raw, black=tables.START["BLACK"], hot=tables.START["HOT"], smooth=0, gain=256, half=False):
+    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3200."""
     x = np.maximum(raw.astype(np.float32) - black, 0)
     n = np.maximum(np.maximum(x[:, :-4], x[:, 1:-3]), np.maximum(x[:, 3:-1], x[:, 4:]))
     mid = x[:, 2:-2]
     x[:, 2:-2] = np.where(mid > n + np.floor(n / 4) + hot, n, mid)
+    if half:
+        x = np.repeat(np.repeat(x, 2, 0), 2, 1)[1:-1]
     s = smooth / 256
     x = x[1:-1] + s * (x[:-2] + x[2:] - 2 * x[1:-1])
     edge = (g.CAM_ALL - g.CAM_COLS) // 2
@@ -19,27 +21,31 @@ def corrected(raw, black=tables.START["BLACK"], hot=tables.START["HOT"], smooth=
 
 
 def spread(px, last, plateau=tables.START["PLATEAU"], even=tables.START["EVEN"]):
-    """What rtl/thermal/agc.sv makes of a thermal picture after it has seen `last`, in whole numbers."""
+    """What rtl/thermal/agc.sv and fade.sv make of a thermal picture after they have seen `last`, in whole numbers."""
     lo, span = int(last.min()), int(last.max()) - int(last.min())
     sh = next(s for s in range(7) if span >> s < 1024)
-    bins = lambda p: np.clip((p.astype(np.int64) - lo) >> sh, 0, 1023) * (p >= lo)
+    bins = lambda p: np.minimum(np.maximum(p.astype(np.int64) - lo, 0) >> sh, 1023)
     count = np.minimum(np.bincount(bins(last).ravel(), minlength=1024), plateau) + even * (np.arange(1024) <= span >> sh)
-    table = np.minimum(np.cumsum(count) * ((255 << 20) // count.sum()) >> 20, 255)
-    return table[bins(px)].astype(np.float32)
+    table = np.minimum((np.cumsum(count) >> 3) * ((255 << 17) // (count.sum() >> 3)) >> 17, 255)
+    r, c = np.ogrid[0:px.shape[0], 0:px.shape[1]]
+    f = np.minimum(np.minimum(np.minimum(r, px.shape[0] - 1 - r), np.minimum(c, px.shape[1] - 1 - c)) + 1, 8)
+    return (table[bins(px)] * f >> 3).astype(np.float32)
 
 
 def cubic(picture, u, v):
-    """Interpolates between 4 x 4 pixels (Catmull-Rom). Points too near the border come out as nan."""
+    """Interpolates between 4 x 4 pixels (Catmull-Rom). Rows above and below the picture are dark."""
+    h, w = picture.shape
+    p = np.zeros((h + 8, w + 8), np.float32)
+    p[4:-4, 4:-4] = picture
+    u, v = np.clip(u, -3, w + 1), np.clip(v, -3, h + 1)
     iu, iv = np.floor(u).astype(np.int32), np.floor(v).astype(np.int32)
-    ok = (iu >= 1) & (iv >= 1) & (iu < picture.shape[1] - 2) & (iv < picture.shape[0] - 2)
-    iu, iv, fu, fv = np.where(ok, iu, 1), np.where(ok, iv, 1), (u - iu).astype(np.float32), (v - iv).astype(np.float32)
-    w = lambda f: (((-0.5 * f + 1) * f - 0.5) * f, (1.5 * f - 2.5) * f * f + 1, ((-1.5 * f + 2) * f + 0.5) * f, (0.5 * f - 0.5) * f * f)
-    wu, wv = w(fu), w(fv)
-    at, out = (iv - 1) * picture.shape[1] + iu - 1, 0
-    flat = picture.ravel()
+    fu, fv = (u - iu).astype(np.float32), (v - iv).astype(np.float32)
+    weights = lambda f: (((-0.5 * f + 1) * f - 0.5) * f, (1.5 * f - 2.5) * f * f + 1, ((-1.5 * f + 2) * f + 0.5) * f, (0.5 * f - 0.5) * f * f)
+    wu, wv = weights(fu), weights(fv)
+    at, flat, out = (iv + 3) * (w + 8) + iu + 3, p.ravel(), 0
     for j in range(4):
-        out = out + wv[j] * sum(wu[i] * flat[at + j * picture.shape[1] + i] for i in range(4))
-    return np.where(ok, out, np.nan)
+        out = out + wv[j] * sum(wu[i] * flat[at + j * (w + 8) + i] for i in range(4))
+    return out
 
 
 def between(nodes, x, y):
@@ -47,34 +53,80 @@ def between(nodes, x, y):
     i, j = x >> 6, y >> 6
     fx, fy = (x & 63) / 64, (y & 63) / 64
     n = nodes / 256.0 - tables.BIAS
-    return ((n[j, i] * (1 - fx) + n[j, i + 1] * fx) * (1 - fy) + (n[j + 1, i] * (1 - fx) + n[j + 1, i + 1] * fx) * fy).astype(np.float64)
+    return (n[j, i] * (1 - fx) + n[j, i + 1] * fx) * (1 - fy) + (n[j + 1, i] * (1 - fx) + n[j + 1, i + 1] * fx) * fy
 
 
-def draw(unit, eye, camera, thermal, mode="heat", limit=200):
-    """A screen, 1760 x 2560 x 3, from a corrected camera picture and a thermal picture of 8 bits. Also the camera places of every pixel."""
+def places(unit, eye):
+    """Camera column and row of every screen pixel, for each colour, by the lens table."""
+    y, x = np.mgrid[0:g.SCR_ROWS, 0:g.SCR_COLS]
+    nu, nv = tables.lens_nodes(unit, eye)
+    return [(between(nu[c], x, y), between(nv[c], x, y)) for c in range(3)]
+
+
+def heat_places(unit, eye):
+    """Thermal column and row of every sample of heat: one for every second camera row and column."""
     k, n = np.mgrid[0:g.CAM_ROWS // 2, 0:g.CAM_COLS // 2]
     nu, nv = tables.heat_nodes(unit, eye)
-    layer = np.nan_to_num(np.clip(cubic(thermal, between(nu, n, k), between(nv, n, k)), 0, 255)).astype(np.float32)
-    if mode == "low-light":
-        layer[:] = 0
-    if mode == "outline":
+    return between(nu, n, k), between(nv, n, k)
+
+
+def heat_layer(unit, eye, thermal, outline=False, limit=tables.START["LIMIT"]):
+    """The thermal picture, spread to 8 bits, laid over a camera's."""
+    u, v = heat_places(unit, eye)
+    iu, iv = np.floor(u), np.floor(v)
+    inside = (iu > 0) & (iu < g.THM_COLS - 2) & (iv > 0) & (iv < g.THM_ROWS - 2)
+    layer = np.where(inside, np.clip(cubic(thermal, u, v), 0, 255), 0).astype(np.float32)
+    if outline:
         hot = np.round(layer) >= limit
         layer = 255 * ((hot != np.roll(hot, 1, 1)) | (hot != np.roll(hot, 1, 0))).astype(np.float32)
-    y, x = np.mgrid[0:g.SCR_ROWS, 0:g.SCR_COLS]
-    out, places = np.empty((g.SCR_ROWS, g.SCR_COLS, 3), np.float32), []
-    table = tables.fusion_table(mode)
-    lens = tables.lens_nodes(unit, eye)
-    for c in range(3):
-        u, v = between(lens[0][c], x, y), between(lens[1][c], x, y)
-        light = np.clip(cubic(camera, u, v), 0, 255)
-        hu, hv = (u - 1) / 2, (v - 1) / 2                                       # a sample of heat stands at column 2n + 1, row 2k + 1
-        iu, iv = np.clip(np.floor(hu).astype(int), 0, layer.shape[1] - 2), np.clip(np.floor(hv).astype(int), 0, layer.shape[0] - 2)
-        fu, fv = hu - iu, hv - iv
-        t = (layer[iv, iu] * (1 - fu) + layer[iv, iu + 1] * fu) * (1 - fv) + (layer[iv + 1, iu] * (1 - fu) + layer[iv + 1, iu + 1] * fu) * fv
-        t = np.clip(t, 0, 255)
+    return layer
+
+
+def heat_at(layer, u, v):
+    """The heat at places in the camera's picture. Its samples stand on the odd columns and rows, counted from 0."""
+    hu, hv = (u - 1) / 2, (v - 1) / 2
+    iu, iv = np.clip(np.floor(hu).astype(int), 0, layer.shape[1] - 2), np.clip(np.floor(hv).astype(int), 0, layer.shape[0] - 2)
+    fu, fv = hu - iu, hv - iv
+    t = (layer[iv, iu] * (1 - fu) + layer[iv, iu + 1] * fu) * (1 - fv) + (layer[iv + 1, iu] * (1 - fu) + layer[iv + 1, iu + 1] * fu) * fv
+    return np.clip(t, 0, 255)
+
+
+def lit(colour):
+    """Pixels inside the round field."""
+    n = np.arange(g.SCR_COLS // 2)
+    half = n < tables.lit(colour, np.arange(g.SCR_ROWS))[:, None]
+    return np.concatenate([half[:, ::-1], half], 1)
+
+
+def draw(where, camera, layer, mode):
+    """A screen, 1760 x 2560 x 3, from a corrected camera picture and the heat that lies over it."""
+    out = np.empty((g.SCR_ROWS, g.SCR_COLS, 3), np.float32)
+    for c, table in enumerate(tables.fusion_table(mode)):
+        light = np.clip(cubic(camera, *where[c]), 0, 255)
+        t = heat_at(layer, *where[c])
         it = np.minimum(t.astype(int), 254)
         ft = t - it
-        keep, add = table[c] & 255, table[c] >> 8
-        out[..., c] = np.clip(light * (keep[it] * (1 - ft) + keep[it + 1] * ft) / 255 + add[it] * (1 - ft) + add[it + 1] * ft, 0, 255)
-        places.append((u, v))
-    return out, places
+        keep, add = table & 255, table >> 8
+        out[..., c] = lit(g.COLOURS[c]) * np.clip(light * (keep[it] * (1 - ft) + keep[it + 1] * ft + 1) / 256 + add[it] * (1 - ft) + add[it + 1] * ft, 0, 255)
+    return out
+
+
+def look(screen, ax, ay, colour):
+    """Brightness that the eye sees in directions ax, ay through the lens, looking straight ahead."""
+    a = np.hypot(ax, ay)
+    k = g.radius_of(a, colour) / np.maximum(a, 1e-9)
+    u, v = ax * k + (g.SCR_COLS - 1) / 2, ay * k + (g.SCR_ROWS - 1) / 2
+    ok = (u >= 0) & (v >= 0) & (u < g.SCR_COLS - 1) & (v < g.SCR_ROWS - 1) & (a <= g.FIELD)
+    iu, iv = np.where(ok, u, 0).astype(int), np.where(ok, v, 0).astype(int)
+    fu, fv = u - iu, v - iv
+    p = screen[..., g.COLOURS.index(colour)].astype(np.float32)
+    return ok * ((p[iv, iu] * (1 - fu) + p[iv, iu + 1] * fu) * (1 - fv) + (p[iv + 1, iu] * (1 - fu) + p[iv + 1, iu + 1] * fu) * fv)
+
+
+def view(screen, per_degree=20, wide=36.0, high=24.5):
+    """The same as a picture: a point at (x, y) degrees lands at ((x + wide) * per_degree, (y + high) * per_degree)."""
+    fine = 2                                                                    # points to a pixel of the result, each way
+    n = per_degree * fine
+    ax, ay = np.meshgrid((np.arange(int(2 * wide * n)) + 0.5) / n - wide, (np.arange(int(2 * high * n)) + 0.5) / n - high)
+    shape = ax.shape[0] // fine, fine, ax.shape[1] // fine, fine
+    return np.stack([look(screen, ax, ay, c).reshape(shape).mean((1, 3)) for c in g.COLOURS], -1)

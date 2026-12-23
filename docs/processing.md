@@ -14,8 +14,8 @@ the [study](01-architecture-study.md). Requirements: LAT-1 to LAT-5, SYS-3, SYS-
 |---|---|---|
 | Owns | Every pixel | Everything else |
 | Inputs | 2 x MIPI CSI-2 (low light), 1 x 16-bit parallel (thermal) | Buttons, IMU over SPI, battery gauge |
-| Outputs | 4 x MIPI DSI, two per screen; sync to the thermal core and both cameras; light strobes | Boson UART, camera and screen I2C, illuminator arm and level |
-| Stores | Frame stores in LPDDR4 (noise reduction, thermal) | Calibration in flash |
+| Outputs | 4 x MIPI DSI, two per screen; clock and sync to both cameras, sync to the thermal core; light strobes | Boson UART, camera and screen I2C, illuminator arm and level |
+| Stores | The newest rows of each camera in its own memory blocks. LPDDR4 only for noise reduction (D-75) | Calibration in flash, sent to the FPGA at every start |
 | Updated by | Bitstream loaded by the MCU or from flash | USB |
 
 The prototype uses the TI180J484C-DK development kit ($825, 75 week factory lead time). The custom main board
@@ -28,48 +28,49 @@ cameras use two receivers, two screens use all four transmitters. Efinix has a
 
 ```mermaid
 flowchart LR
-  S[IMX585<br/>CSI-2 RX] --> C1[black level, defect,<br/>fixed pattern, gain, tone LUT]
-  C1 --> W[scale and lens map<br/>about 35 rows]
-  W --> F[blend and<br/>symbols]
-  F --> X[FIFO to<br/>display timing] --> L[2 x DSI TX] --> P[1.03 inch screen]
+  S[IMX585<br/>CSI-2 RX] --> C1[black level, hot pixels,<br/>night filter, gain, tone LUT]
+  C1 --> R[(up to 90<br/>camera rows)] --> W[scale and lens map<br/>per colour]
+  W --> F[blend, round field<br/>and symbols] --> L[2 x DSI TX] --> P[1.03 inch screen]
   C1 -. "previous frame, in parallel" .- M[(LPDDR4)]
-  T[Boson<br/>parallel capture] --> M
-  M --> A[AGC or CLAHE<br/>on 16-bit] --> U[upscale 2.9x<br/>and projective warp] --> F
-  S -. frame timing .-> PLL[PLL / genlock] -.-> X
-  PLL -. sync .-> T
+  T[Boson<br/>parallel capture] --> A[contrast<br/>on 16-bit] --> U[64 rows, upscale<br/>and projective warp] --> R
+  G[one frame counter] -. sync .-> S
+  G -. sync .-> T
+  G -. sync .-> L
 ```
 
-The low-light path has line buffers only. Temporal noise reduction reads the previous frame from memory in
-parallel and adds no delay. The thermal path is the only one with a frame buffer.
+**Neither path keeps a whole picture.** Each has only the rows it needs at the moment. Temporal noise reduction reads the previous frame from
+memory in parallel and adds no delay. All of this but the noise reduction and the symbols is written and
+[simulated at full size](picture-path.md).
 
 **Scale and lens map** is the stage the wide goggle adds. Camera and screen have different pixel counts, and the pancake lens stretches
 the picture by 8 % less at the edge than in the middle, so every screen pixel is looked up from a table and interpolated. From the
-[ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22), one screen row needs at most 33 camera rows at a time. The
+[ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22), one screen row runs over up to 44 camera rows in the three colours together. The
+FPGA holds up to 90, because it reads the camera faster than it draws the screen. The
 same stage does the per-eye shift, turn and scale (DSP-6), and one table per colour removes the lens's colour fringes.
 
 ## Latency budget
 
 {: .guess }
-All design figures. The latency rig replaces them with measurements.
+All design figures. The FPGA's own share comes from the [simulation](picture-path.md). The latency rig replaces them with measurements.
 
 | Low-light stage | Delay |
 |---|---|
 | Sensor readout and MIPI packetisation | under 0.1 ms |
-| CSI-2 receive and corrections | 3-5 rows |
-| Scale and lens map, alignment | 35-45 rows |
-| Spatial filter and blend | 3-5 rows |
-| Clock-domain FIFO | 2-8 rows |
+| CSI-2 receiver | 1-2 rows |
+| Corrections, lens map, blend, in simulation | 14-76 rows, 45 on average |
 | DSI and the screen's own driver | 1-2 rows, and whatever the screen adds (Q-14) |
-| **Total at 7.4 us per camera row** | **45-65 rows, 0.3-0.5 ms** (budget 5 ms) |
+| **Total at 7.4 us per camera row** | **0.1-0.7 ms, 0.4 ms on average** (budget 5 ms) |
+
+The delay differs over the picture, because the lens bends the screen's rows against the camera's. At night, when the camera adds 2 x 2 pixels, it
+is about 0.015 ms longer.
 
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
-| Core pipeline | about 6 ms | 24-25 ms |
-| Wait for the next display frame, core slaved | about 1 ms | about 1 ms |
-| Upscale, warp, blend | under 1 ms | under 1 ms |
-| **Total** | **7-8 ms** | **26-27 ms** |
+| Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | 24-25 ms |
+| Contrast, warp, lens map, blend, in simulation | 0.4-1.9 ms, 1.1 ms on average | about the same |
+| **Total** | **8-10 ms** | **25-27 ms** |
 
-If the Boson+ cannot be slaved (Q-4) it free-runs at 6-23 ms, 14 ms on average.
+If the Boson+ cannot be slaved (Q-4), whole thermal pictures have to wait in the memory chip for the camera's: *8 to 27 ms*, 17 on average.
 
 | Measured | Low light | Thermal | Date | Setup |
 |---|---|---|---|---|
@@ -82,17 +83,31 @@ built early in stage 1 and is the acceptance test for any thermal core.
 
 ## Low-light front end, two sensors
 
-The front end is written with the sensor as a parameter so the prototype can run either the IMX585 or the SiOnyx
-XRB-1350S (D-21, study 4.4): CSI-2 lane rate, crop, the lens map's table, defect correction (static map or dynamic), and sync
-direction (sensor as master, or the FPGA timing generator driving both sensors and the Boson). The XQE may add up to about
+The prototype has to run either the IMX585 or the SiOnyx XRB-1350S (D-21, study 4.4). What differs between them stands in constants, registers and
+tables: CSI-2 lane rate, rows and columns, the lens map's table, and defect correction (static map or dynamic). The FPGA's frame counter drives either
+sensor and the Boson (D-44). What is written so far has the IMX585's rows and columns. The XQE may add up to about
 2 ms of FIFO at the top of the frame if it cannot window its readout to the used rows (Q-26).
 
 ## Gateware function list
 
-CSI-2 receive; fixed-pattern, defect and gain correction; temporal noise reduction; thermal capture, frame
-buffer, AGC or CLAHE on 14/16-bit data, bicubic upscale and projective warp; scale and lens map per colour; fusion modes (alpha
-blend, thermal threshold highlight, edge outline, thermal only, low light only); symbology overlay (battery, mode, boresight
-reticle); DSI transmit on two ports per screen; display genlock. Source goes in [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware).
+Written, in [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware), and [simulated](picture-path.md): one frame counter for cameras, core and
+screens; black level, hot pixels, night filter, gain and tone; thermal capture, contrast on 16-bit data, bicubic upscale and warp; scale and lens map per
+colour; the fusion modes (alpha blend, thermal threshold highlight, edge outline, thermal only, low light only); a light meter for the exposure; the
+microcontroller's way in over SPI.
+
+Still to come: Efinix's CSI-2 receivers and DSI transmitters in an Efinity project; the static map of bad pixels and fixed pattern; temporal noise
+reduction with the LPDDR4; symbols (battery, mode, boresight reticle).
+
+## Clocks
+
+One of the FPGA's clock generators makes everything the picture needs from board A's 27 MHz (D-74): 27 x 44 = 1,188 MHz, divided by 8 for the picture path
+(148.5 MHz), by 32 for the cameras' `INCK` (37.125 MHz, one of the five that the
+[IMX585 takes](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com)), by 12 for the link
+cores (99 MHz) and by 60 for the screens' commands (19.8 MHz). Cameras and FPGA must come from the same clock, or their rows drift against each
+other. A second generator makes the memory's clock, for 2,484 Mbit/s.
+
+From 25 MHz this can't be done in one step: the generators [take no less than 16 MHz and multiply by 255 at most](https://www.efinixinc.com/docs/titanium180-ds-v3.5.pdf), and
+148.5 MHz is 297/50 of 25. Two in a row would do it, by way of 99 MHz. The development kit has [an oscillator of 74.25 MHz](https://www.efinixinc.com/products-devkits-titaniumti180j484.html) for this.
 
 ## Firmware function list
 

@@ -1,0 +1,4 @@
+# For the simulation, its pictures and the count. Beside them: Verilator 5 (`apt install verilator`)
+numpy==2.5.5
+pillow==13.0.0
+yowasp-yosys==0.72.0.0.post1310

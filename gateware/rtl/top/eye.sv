@@ -12,6 +12,7 @@ module eye
 
   input  logic         cam_frame, cam_row, cam_valid,       // from the CSI-2 receiver, four pixels of 12 bits
   input  logic [47:0]  cam_px,
+  output logic         row_frame, row_begins,       // whole rows begin, for the heat: with row_frame the first of a picture
   output logic [11:0]  heat_at,             // the heat's place in the store, and the heat itself two clocks later
   output logic [7:0]   heat_word,
   input  logic [31:0]  heat,
@@ -21,16 +22,34 @@ module eye
   output logic         scr_valid,           // to the two DSI transmitters
   output logic [1:0][2:0][7:0] scr_px,
 
+  output logic [30:0]  light,               // brightness of the camera's last picture, all pixels added up
   output logic         o_valid, o_ok,       // for the tests and the error counter: a group was drawn, and all was there for it
   output logic [1:0]   o_c,
   output logic [8:0]   o_g
 );
-  logic        f_frame, f_row, f_valid;
+  logic        w_frame, w_row, w_valid, f_frame, f_row, f_valid;
+  logic [47:0] w_px;
   logic [31:0] f_px;
-  front corrections (.clk, .rst, .black(r.black), .hot(r.hot), .smooth(r.smooth), .gain(r.gain),
+  widen whole (.clk, .rst, .on(r.ctrl[7]), .cam_row(r.cam_row), .i_frame(cam_frame), .i_row(cam_row), .i_valid(cam_valid), .i_px(cam_px),
+    .o_frame(w_frame), .o_row(w_row), .o_valid(w_valid), .o_px(w_px));
+  assign {row_frame, row_begins} = {w_frame, w_row};
+  front corrections (.clk, .rst, .half(r.ctrl[7]), .black(r.black), .hot(r.hot), .smooth(r.smooth), .gain(r.gain),
     .tab_we(we && block == T_TONE), .tab_a(a[9:0]), .tab_d(d[7:0]),
-    .i_frame(cam_frame), .i_row(cam_row), .i_valid(cam_valid), .i_px(cam_px),
+    .i_frame(w_frame), .i_row(w_row), .i_valid(w_valid), .i_px(w_px),
     .o_frame(f_frame), .o_row(f_row), .o_valid(f_valid), .o_px(f_px));
+
+  logic        four_valid;
+  logic [9:0]  four;
+  logic [30:0] sum;
+  always_ff @(posedge clk) begin
+    four       <= 10'(f_px[7:0]) + 10'(f_px[15:8]) + 10'(f_px[23:16]) + 10'(f_px[31:24]);
+    four_valid <= f_valid;
+    if (rst) {sum, light} <= '0;
+    else if (f_row && f_frame) begin
+      light <= sum;
+      sum   <= '0;
+    end else if (four_valid) sum <= sum + 31'(four);
+  end
 
   logic [11:0]           r_row, r_last, r_col;
   logic                  r_ok;

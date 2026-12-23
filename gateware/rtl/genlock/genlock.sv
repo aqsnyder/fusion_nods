@@ -5,7 +5,7 @@ module genlock (
   input  logic [21:0] cam_at, heat_at,      // when each begins
   input  logic [11:0] cam_row,              // clocks in a row
   output logic [21:0] t,                    // the clock of the frame, for the screens
-  output logic        cam_xvs, cam_xhs,     // sync to both cameras, high for the first clocks of a frame and row
+  output logic        cam_vs, cam_hs,       // sync to both cameras, high for the first clocks of a frame and row
   output logic        heat_sync             // sync to the thermal core, high for 1.7 us
 );
   logic [11:0] n;
@@ -17,8 +17,8 @@ module genlock (
       t <= t == frame - 22'd1 ? '0 : t + 22'd1;
       n <= t == cam_at || n == cam_row - 12'd1 ? '0 : n + 12'd1;
     end
-    cam_xvs   <= !rst && t >= cam_at && t < cam_at + 22'd256;
-    cam_xhs   <= !rst && n < 12'd64;
+    cam_vs    <= !rst && t >= cam_at && t < cam_at + 22'd256;
+    cam_hs    <= !rst && n < 12'd64;
     heat_sync <= !rst && t >= heat_at && t < heat_at + 22'd256;
   end
 endmodule

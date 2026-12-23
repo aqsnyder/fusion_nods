@@ -1,0 +1,52 @@
+# The FPGA's picture path (gateware/): is the code clean, do its results belong to it, and does a whole run at full size, with every
+# display mode, still show every pixel where and when it should be?
+name: gateware
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["gateware/**", "firmware/include/fpga_regs.h", ".github/workflows/gateware.yml"]
+  pull_request:
+    paths: ["gateware/**", "firmware/include/fpga_regs.h", ".github/workflows/gateware.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gateware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulate:
+    name: Picture path in simulation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r gateware/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends verilator
+      - run: python3 gateware/check.py
+      # Fails when a limit is broken: missing pixels, too far from the exact calculation, out of place, a thermal row too late
+      - run: python3 gateware/sim/run.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: docs/assets/img/gateware/
+
+  count:
+    name: Does it fit?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r gateware/requirements.txt
+      - run: |
+          python3 gateware/synth/count.py | tee -a "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code gateware/docs/size.json

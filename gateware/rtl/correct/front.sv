@@ -5,6 +5,7 @@ module front
   import goggle_pkg::*;
 (
   input  logic         clk, rst,
+  input  logic         half,                // every pixel comes four times (widen.sv)
   input  logic [11:0]  black, hot,          // black level; how far a hot pixel must stand out
   input  logic [7:0]   smooth,              // night filter: share of each neighbour in 1/256. 0 is off, 64 is 1-2-1, 85 is flat
   input  logic [11:0]  gain,                // 4.8
@@ -19,71 +20,80 @@ module front
 );
   localparam int FIRST = (3840 - CAM_COLS) / 8;     // group of four pixels where the kept columns begin
 
-  // Rows and groups. Every stage works when a group comes in, so three of them stand side by side
-  logic [1:0] rows;                         // rows seen, up to two
-  logic [9:0] n0, n1, n2, n3, n4, n5, n6;
-  logic       ce;
+  // Rows and groups. Every stage works when a group comes in, so the groups stand side by side in it
+  logic [1:0]       rows;                   // rows seen, up to two
+  logic [12:0][9:0] n;                      // n[k] is the group that stands in stage k; n[0] comes next
+  logic             ce;
   assign ce = i_valid;
   always_ff @(posedge clk) begin
     o_frame <= 1'b0;
     o_row   <= 1'b0;
     if (rst) rows <= '0;
     else if (i_row) begin
-      n0      <= '0;
+      n[0]    <= '0;
       rows    <= i_frame ? 2'd0 : rows == 2'd3 ? 2'd3 : rows + 2'd1;
       o_frame <= !i_frame && rows == 2'd1;
       o_row   <= !i_frame && rows != 2'd0;
-    end else if (ce) n0 <= n0 + 10'd1;
+    end else if (ce) n[0] <= n[0] + 10'd1;
+    if (ce) n[12:1] <= n[11:0];
   end
 
-  // Black level, then single hot pixels: brighter than both neighbours on either side by a quarter and more
-  logic [3:0][11:0] a, b1, c1;              // a: newest group
+  // 1: black level. 3 to 6: single hot pixels, brighter than both neighbours on either side by a quarter and more. When every pixel
+  // comes twice in a row, the neighbours are the ones two and three columns away
+  logic [3:0][11:0]  a, b1, c1;
   logic [11:0][11:0] w;                     // columns -4 .. 7
   assign w = {a, b1, c1};
   function automatic logic [11:0] max2(input logic [11:0] x, y);
     max2 = x > y ? x : y;
   endfunction
-  logic [3:0][11:0] m2, x2, l2, r2, h3;
+  logic [3:0][11:0] x3, l3, r3, x4, m4, x5, m5, h;
+  logic [3:0][13:0] most5;
   always_ff @(posedge clk) if (ce) begin
-    for (int p = 0; p < 4; p++) a[p] <= i_px[12*p +: 12] > black ? i_px[12*p +: 12] - black : '0;
     b1 <= a;
     c1 <= b1;
     for (int p = 0; p < 4; p++) begin
-      l2[p] <= max2(w[p+2], w[p+3]);
-      r2[p] <= max2(w[p+5], w[p+6]);
-      x2[p] <= w[p+4];
+      a[p]     <= i_px[12*p +: 12] > black ? i_px[12*p +: 12] - black : '0;
+      l3[p]    <= max2(w[p+2], half ? w[p+1] : w[p+3]);
+      r3[p]    <= max2(w[p+6], half ? w[p+7] : w[p+5]);
+      x3[p]    <= w[p+4];
+      m4[p]    <= max2(l3[p], r3[p]);
+      x4[p]    <= x3[p];
+      most5[p] <= 14'(m4[p]) + 14'(m4[p][11:2]) + 14'(hot);
+      m5[p]    <= m4[p];
+      x5[p]    <= x4[p];
+      h[p]     <= {2'b0, x5[p]} > most5[p] ? m5[p] : x5[p];
     end
-    for (int p = 0; p < 4; p++) h3[p] <= {2'b0, x2[p]} > 14'(m2[p]) + 14'(m2[p][11:2]) + 14'(hot) ? m2[p] : x2[p];
-    n1 <= n0;                               // a holds group n1, b1 group n2, x2 group n3, h3 group n4
-    n2 <= n1;
-    n3 <= n2;
-    n4 <= n3;
   end
-  always_comb for (int p = 0; p < 4; p++) m2[p] = max2(l2[p], r2[p]);
 
-  // The two rows before, beside h3, which holds group n4
+  // The two rows before, beside h
   logic [3:0][11:0] top, mid;
-  ram #(.W(96), .D(1024)) rows_ram (.wclk(clk), .we(ce && n4 < 10'd960), .wa(n4), .wd({mid, h3}),
-    .rclk(clk), .re(ce), .ra(n3 + 10'd1), .rd({top, mid}));
+  ram #(.W(96), .D(1024)) rows_ram (.wclk(clk), .we(ce && n[6] < 10'd960), .wa(n[6]), .wd({mid, h}),
+    .rclk(clk), .re(ce), .ra(n[5] + 10'd1), .rd({top, mid}));
 
-  // Night filter: down, then across. 12.2
-  function automatic logic [13:0] mix(input logic [13:0] l, m, r, input logic [7:0] s);
-    logic signed [15:0] d;
-    logic signed [24:0] q;
-    d = $signed({2'b0, l}) + $signed({2'b0, r}) - $signed({1'b0, m, 1'b0});
-    q = d * $signed({1'b0, s});
-    mix = 14'($signed({1'b0, m}) + 15'((q + 25'sd128) >>> 8));
-  endfunction
-  logic [3:0][13:0] v5, v6, v7, s8;
+  // Night filter, 7 to 9 down and 10 to 13 across: the middle, and a share of how far its two neighbours lie from it. 12.2
+  logic signed [3:0][13:0] d7;
+  logic signed [3:0][22:0] q8;
+  logic signed [3:0][15:0] d11;
+  logic signed [3:0][24:0] q12;
+  logic [3:0][11:0]  c7, c8;
+  logic [3:0][13:0]  v9, v10, v11, c11, c12, s13;
   logic [11:0][13:0] vw;
-  assign vw = {v5, v6, v7};
+  assign vw = {v9, v10, v11};
   always_ff @(posedge clk) if (ce) begin
-    for (int p = 0; p < 4; p++) v5[p] <= mix({top[p], 2'd0}, {mid[p], 2'd0}, {h3[p], 2'd0}, smooth);
-    v6 <= v5;
-    v7 <= v6;
-    for (int p = 0; p < 4; p++) s8[p] <= mix(vw[p+3], vw[p+4], vw[p+5], smooth);
-    n5 <= n4;                               // v5 holds group n5, v6 group n6
-    n6 <= n5;
+    v10 <= v9;
+    v11 <= v10;
+    c8  <= c7;
+    c12 <= c11;
+    c7  <= mid;
+    for (int p = 0; p < 4; p++) begin
+      d7[p]  <= 14'(signed'({2'b0, top[p]}) + signed'({2'b0, h[p]}) - signed'({1'b0, mid[p], 1'b0}));
+      q8[p]  <= $signed(d7[p]) * $signed({1'b0, smooth});
+      v9[p]  <= 14'(signed'({1'b0, c8[p], 2'd0}) + 15'((signed'(q8[p]) + 23'sd32) >>> 6));
+      c11[p] <= vw[p+4];
+      d11[p] <= 16'(signed'({2'b0, vw[p+3]}) + signed'({2'b0, vw[p+5]}) - signed'({1'b0, vw[p+4], 1'b0}));
+      q12[p] <= $signed(d11[p]) * $signed({1'b0, smooth});
+      s13[p] <= 14'(signed'({1'b0, c12[p]}) + 15'((signed'(q12[p]) + 25'sd128) >>> 8));
+    end
   end
 
   // Gain, then the table. Its 1024 entries are close together where it is dark
@@ -97,9 +107,9 @@ module front
     else                   fold = 10'd768 + 10'(x[10:3]);
   endfunction
   always_ff @(posedge clk) begin
-    on8 <= ce && n6 >= 10'(FIRST) && n6 < 10'(FIRST + CAM_COLS / 4) && rows >= 2'd2;
+    on8 <= ce && n[12] >= 10'(FIRST) && n[12] < 10'(FIRST + CAM_COLS / 4) && rows >= 2'd2;
     for (int p = 0; p < 4; p++) begin
-      g9[p]  <= s8[p] * gain;
+      g9[p]  <= s13[p] * gain;
       i10[p] <= fold(|g9[p][25:22] ? 12'hfff : g9[p][21:10]);
     end
     {on9, on10, on11, on12} <= {on8, on9, on10, on11};

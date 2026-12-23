@@ -70,23 +70,24 @@ module heat_layer
 
   // One row of heat for every second camera row
   logic        odd, prepare, draw;
-  logic [10:0] k, k_next;
+  logic [10:0] k, k_next;                       // the row being worked out and the one after it, from the last back to the first
   always_ff @(posedge clk) begin
     prepare <= 1'b0;
     draw    <= 1'b0;
     if (rst) begin
-      odd <= 1'b1;
-      k   <= '0;
+      odd    <= 1'b1;
+      k      <= '0;
+      k_next <= 11'd1;
     end else if (cam_row) begin
       odd <= cam_frame ? 1'b1 : ~odd;               // the row that comes next is an odd one
       if (cam_frame || !odd) begin
         k       <= cam_frame ? 11'd0 : k + 11'd1;
+        k_next  <= cam_frame ? 11'd1 : k >= 11'(CAM_ROWS / 2 - 2) ? 11'd0 : k + 11'd2;
         prepare <= cam_frame || k < 11'(CAM_ROWS / 2);
         draw    <= cam_frame || k < 11'(CAM_ROWS / 2 - 1);
       end
     end
   end
-  assign k_next = k >= 11'(CAM_ROWS / 2 - 1) ? 11'd0 : k + 11'd1;
 
   // Where to look. Both eyes run in step and share the table's one output
   logic     eye0, eye1, eye2;
@@ -122,8 +123,8 @@ module heat_layer
   end
 
   logic        run1, run2, run4;
-  logic [10:0] n1, n2, n10;
-  logic        run10, half;
+  logic [10:0] n1, n2, n13;
+  logic        run13, half;
   logic [1:0]  miss;
   always_ff @(posedge clk) if (ce) begin
     run1 <= run;
@@ -143,13 +144,15 @@ module heat_layer
   end
 
   delay_ce #(.W(1), .N(2)) hold_run (.clk, .ce, .d(run2), .q(run4));
-  delay_ce #(.W(12), .N(8)) hold_n (.clk, .ce, .d({run2, n2}), .q({run10, n10}));
+  delay_ce #(.W(12), .N(11)) hold_n (.clk, .ce, .d({run2, n2}), .q({run13, n13}));
 
-  logic [1:0][7:0] heat10;
+  logic [1:0][7:0] heat13;
   for (genvar e = 0; e < 2; e++) begin : eye
     // 1: place of the sample, 12.16
     logic        [27:0] u1;
     logic signed [28:0] v1;
+    logic        [16:0] now_du;
+    logic signed [16:0] now_dv;
     always_ff @(posedge clk) if (ce) begin
       if (n[5:0] == 0) begin
         u1 <= {ahead[e].u, 5'd0};
@@ -158,12 +161,10 @@ module heat_layer
         u1 <= u1 + 28'(now_du);
         v1 <= v1 + 29'(now_dv);
       end
-    end
-    logic        [16:0] now_du;
-    logic signed [16:0] now_dv;
-    always_ff @(posedge clk) if (ce && n[5:0] == 0) begin
-      now_du <= ahead[e].du;
-      now_dv <= ahead[e].dv;
+      if (n[5:0] == 0) begin
+        now_du <= ahead[e].du;
+        now_dv <= ahead[e].dv;
+      end
     end
 
     // 2: to 1/32; is it inside the thermal picture, and are its rows there?
@@ -217,66 +218,69 @@ module heat_layer
 
     // 8: turn them into order
     logic [1:0] r7, c7;
-    logic [4:0] fu8, fv7;
-    logic       in9;
+    logic [4:0] fu9, fv7;
+    logic       in12;
     delay_ce #(.W(4), .N(3)) hold_rc (.clk, .ce, .d({r4, c4[1:0]}), .q({r7, c7}));
-    delay_ce #(.W(5), .N(6)) hold_fu (.clk, .ce, .d(fu2), .q(fu8));
+    delay_ce #(.W(5), .N(7)) hold_fu (.clk, .ce, .d(fu2), .q(fu9));
     delay_ce #(.W(5), .N(5)) hold_fv (.clk, .ce, .d(fv2), .q(fv7));
-    delay_ce #(.W(1), .N(5)) hold_in (.clk, .ce, .d(in4), .q(in9));
-    logic [3:0][1:0] tr, tc;
-    logic [3:0][3:0][7:0] w7;
-    always_comb begin
-      for (int i = 0; i < 4; i++) begin
-        tr[i] = 2'(i) + r7;
-        tc[i] = 2'(i) + c7;
-      end
-      for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) w7[r][c] = q[e][tr[r]][tc[c]];
+    delay_ce #(.W(1), .N(8)) hold_in (.clk, .ce, .d(in4), .q(in12));
+    logic [3:0][1:0]      tr, tc;
+    logic [3:0][3:0][7:0] w8;
+    weights_t             wv8, wh10;
+    always_comb for (int i = 0; i < 4; i++) begin
+      tr[i] = 2'(i) + r7;
+      tc[i] = 2'(i) + c7;
+    end
+    always_ff @(posedge clk) if (ce) begin
+      for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) w8[r][c] <= q[e][tr[r]][tc[c]];
+      wv8  <= CUBIC[fv7];
+      wh10 <= CUBIC[fu9];
     end
 
-    // 8: down (multiply and add in one clock each), 9: across
-    logic signed [3:0][12:0] d8;
-    logic signed [15:0]      x9;
-    weights_t wv, wh;
-    assign wv = CUBIC[fv7];
-    assign wh = CUBIC[fu8];
+    // 9, 10: down, 11, 12: across
+    logic signed [3:0][3:0][18:0] p9;
+    logic signed [3:0][12:0]      d10;
+    logic signed [3:0][22:0]      p11;
+    logic signed [15:0]           x12;
     always_ff @(posedge clk) if (ce) begin
-      for (int c = 0; c < 4; c++)
-        d8[c] <= 13'((21'($signed({1'b0, w7[0][c]}) * $signed(wv[0])) + 21'($signed({1'b0, w7[1][c]}) * $signed(wv[1]))
-                    + 21'($signed({1'b0, w7[2][c]}) * $signed(wv[2])) + 21'($signed({1'b0, w7[3][c]}) * $signed(wv[3])) + 21'sd16) >>> 5);
-      x9 <= 16'((26'($signed(d8[0]) * $signed(wh[0])) + 26'($signed(d8[1]) * $signed(wh[1]))
-               + 26'($signed(d8[2]) * $signed(wh[2])) + 26'($signed(d8[3]) * $signed(wh[3])) + 26'sd1024) >>> 11);
-      heat10[e] <= in9 && on ? clip8(x9) : 8'd0;
+      for (int c = 0; c < 4; c++) begin
+        for (int r = 0; r < 4; r++) p9[c][r] <= $signed({1'b0, w8[r][c]}) * $signed(wv8[r]);
+        d10[c] <= 13'((21'(signed'(p9[c][0])) + 21'(signed'(p9[c][1])) + 21'(signed'(p9[c][2])) + 21'(signed'(p9[c][3])) + 21'sd16) >>> 5);
+        p11[c] <= $signed(d10[c]) * $signed(wh10[c]);
+      end
+      x12 <= 16'((26'(signed'(p11[0])) + 26'(signed'(p11[1])) + 26'(signed'(p11[2])) + 26'(signed'(p11[3])) + 26'sd1024) >>> 11);
+      heat13[e] <= in12 && on ? clip8(x12) : 8'd0;
     end
   end
 
   // The line round what is hot: samples whose neighbour to the left or above is on the other side of the limit
-  logic        run11, run12;
-  logic [10:0] n11, n12;
-  logic [1:0]  hot11, hot12, left12, above;
-  logic [1:0][7:0] out12;
-  logic [1:0][7:0] heat11;
-  ram #(.W(2), .D(2048)) above_ram (.wclk(clk), .we(ce && run11), .wa(n11), .wd(hot11), .rclk(clk), .re(ce), .ra(n10), .rd(above));
+  logic        run14, run15;
+  logic [10:0] n14, n15;
+  logic [1:0]  hot14, hot15, left15, above;
+  logic [1:0][7:0] out15;
+  logic [1:0][7:0] heat14;
+  ram #(.W(2), .D(2048)) above_ram (.wclk(clk), .we(ce && run14), .wa(n14), .wd(hot14), .rclk(clk), .re(ce), .ra(n13), .rd(above));
   always_ff @(posedge clk) if (ce) begin
-    run11 <= run10;
-    run12 <= run11;
-    n11   <= n10;
-    n12   <= n11;
-    for (int e = 0; e < 2; e++) hot11[e] <= heat10[e] >= limit && limit != 0;
-    heat11 <= heat10;
-    hot12  <= hot11;
-    left12 <= n11 == 0 ? hot11 : hot12;
-    out12  <= heat11;
+    run14 <= run13;
+    run15 <= run14;
+    n14   <= n13;
+    n15   <= n14;
+    for (int e = 0; e < 2; e++) hot14[e] <= heat13[e] >= limit && limit != 0;
+    heat14 <= heat13;
+    hot15  <= hot14;
+    left15 <= n14 == 0 ? hot14 : hot15;
+    out15  <= heat14;
   end
 
   // Two rows of the result for each eye: one is written while the other is read
   logic [1:0][23:0] four;
   logic [1:0][7:0]  one;
-  always_comb for (int e = 0; e < 2; e++) one[e] = !outline ? out12[e] : (hot12[e] != left12[e] || hot12[e] != above[e]) ? 8'hff : 8'd0;
-  always_ff @(posedge clk) if (ce && run12) for (int e = 0; e < 2; e++) four[e] <= {one[e], four[e][23:8]};
+  always_comb for (int e = 0; e < 2; e++) one[e] = !outline ? out15[e] : (hot15[e] != left15[e] || hot15[e] != above[e]) ? 8'hff : 8'd0;
+  always_ff @(posedge clk) if (ce && run15) for (int e = 0; e < 2; e++) four[e] <= {one[e], four[e][23:8]};
   for (genvar e = 0; e < 2; e++) begin : result
     logic [8:0] at;
     assign at = {r_word[e], r_at[e][0]};
-    ram #(.W(32), .D(1024)) m (.wclk(clk), .we(ce && run12 && n12[1:0] == 2'd3), .wa({half, n12[10:2]}), .wd({one[e], four[e]}),
+    ram #(.W(32), .D(1024)) m (.wclk(clk), .we(ce && run15 && n15[1:0] == 2'd3), .wa({half, n15[10:2]}), .wd({one[e], four[e]}),
       .rclk(clk), .re(1'b1), .ra({r_at[e][1], at}), .rd(r_heat[e]));
   end
   always_ff @(posedge clk) late <= on && ce && run4 && |miss;

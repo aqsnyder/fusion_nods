@@ -74,9 +74,10 @@ module row_store
   logic [2:0]        low3, low4, low5;
   logic [3:0]        s_e3, s_o3, s_e4, s_o4, n_e5, n_o5;
   logic [3:0]        back;
-  logic              ok3, in2;
+  logic              in2, in3, in4, ok5;
   logic [8:0]        group2;
-  logic [11:0]       from2, upto2;
+  logic [11:0]       from3, upto3;
+  logic [12:0]       next3, next4, end_e4, end_o4;  // the row whose writing may already have begun; the first row no longer kept
   logic              one3, two3, one4, two4, one5, two5;        // the first group of eight rows lies in the picture, the second one
   logic [7:0]        in6;
   logic [7:0][9:0]   ra_e, ra_o;
@@ -89,23 +90,28 @@ module row_store
   delay #(.W(25), .N(2)) hold (.clk, .d({r_row, r_last, w0 + 9'd1 <= 9'(CAM_COLS / 16)}), .q({row2, last2, in2}));
   localparam logic [8:0] FIRST = 9'(BIAS / 8), LAST = 9'((BIAS + CAM_ROWS) / 8 - 1);
   assign group2 = row2[11:3];
-  assign from2  = row2 < 12'(BIAS) ? 12'(BIAS) : row2;
-  assign upto2  = last2 >= 12'(BIAS + CAM_ROWS) ? 12'(BIAS + CAM_ROWS - 1) : last2;
 
   function automatic logic [3:0] earlier(input logic [3:0] now, input logic [3:0] by, input logic [3:0] depth);
     logic [4:0] t;
     t = {1'b0, now} - {1'b0, by};
     earlier = t[4] ? t[3:0] + depth : t[3:0];
   endfunction
-  function automatic logic kept(input logic [11:0] row, input logic [11:0] now, input logic [3:0] depth);
-    kept = {1'b0, row} + {6'd0, depth, 3'd0} > {1'b0, now} + 13'd1;      // the next row's writing may already have begun
-  endfunction
   always_ff @(posedge clk) begin
     s_e3 <= slot[d_e];
     s_o3 <= slot[d_o];
     back <= 4'(cur[11:3] - row2[11:3]);
     {d_e3, b_e3, d_o3, b_o3, low3} <= {d_e, b_e, d_o, b_o, row2[2:0]};
-    ok3  <= in2 && upto2 <= done && kept(from2, cur, d_e) && kept(from2, cur, d_o);
+
+    // Is all of it there that lies in the picture, and not written over yet?
+    in3    <= in2;
+    from3  <= row2 < 12'(BIAS) ? 12'(BIAS) : row2;
+    upto3  <= last2 >= 12'(BIAS + CAM_ROWS) ? 12'(BIAS + CAM_ROWS - 1) : last2;
+    next3  <= {1'b0, cur} + 13'd1;
+    in4    <= in3 && upto3 <= done;
+    end_e4 <= {1'b0, from3} + {6'd0, d_e3, 3'd0};
+    end_o4 <= {1'b0, from3} + {6'd0, d_o3, 3'd0};
+    next4  <= next3;
+    ok5    <= in4 && end_e4 > next4 && end_o4 > next4;
     one3 <= group2 >= FIRST && group2 <= LAST;
     two3 <= group2 + 9'd1 >= FIRST && group2 < LAST;
     {one4, two4, one5, two5} <= {one3, two3, one4, two4};
@@ -126,7 +132,7 @@ module row_store
       in6[b]  <= 3'(b) >= low5 ? one5 : two5;
     end
   end
-  delay #(.W(1), .N(5)) hold_ok (.clk, .d(ok3), .q(r_ok));
+  delay #(.W(1), .N(3)) hold_ok (.clk, .d(ok5), .q(r_ok));
   delay #(.W(8), .N(2)) hold_in (.clk, .d(in6), .q(r_in));
 
   logic         we;

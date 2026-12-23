@@ -1,7 +1,7 @@
-// Made by gateware/regs/make.py from registers.csv and tables.csv. Don't edit it.
+// Made by gateware/regs/make.py from registers.csv, status.csv and tables.csv. Don't edit it.
 package regs_pkg;
   typedef struct packed {
-    logic [3:0] ctrl;
+    logic [7:0] ctrl;
     logic [21:0] frame;
     logic [21:0] cam_at;
     logic [21:0] heat_at;
@@ -29,7 +29,7 @@ package regs_pkg;
   } regs_t;
 
   localparam regs_t DEFAULTS = '{
-    ctrl: 4'd0,
+    ctrl: 8'd0,
     frame: 22'd2475000,
     cam_at: 22'd0,
     heat_at: 22'd0,
@@ -82,6 +82,13 @@ package regs_pkg;
   localparam logic [15:0] A_HEAT_LEFT = 16'h13;
   localparam logic [15:0] A_HEAT_RIGHT = 16'h14;
 
+  localparam logic [15:0] S_FRAMES = 16'h00;
+  localparam logic [15:0] S_LATE = 16'h01;
+  localparam logic [15:0] S_ALIVE = 16'h02;
+  localparam logic [15:0] S_NAME = 16'h03;
+  localparam logic [15:0] S_LIGHT_LEFT = 16'h04;
+  localparam logic [15:0] S_LIGHT_RIGHT = 16'h05;
+
   localparam logic [3:0] T_LENS = 4'd1;
   localparam logic [3:0] T_STORE = 4'd2;
   localparam logic [3:0] T_TONE = 4'd3;
@@ -91,7 +98,7 @@ package regs_pkg;
   function automatic regs_t put(input regs_t old, input logic [15:0] a, input logic [31:0] d);
     put = old;
     case (a)
-      A_CTRL: put.ctrl = d[3:0];
+      A_CTRL: put.ctrl = d[7:0];
       A_FRAME: put.frame = d[21:0];
       A_CAM_AT: put.cam_at = d[21:0];
       A_HEAT_AT: put.heat_at = d[21:0];

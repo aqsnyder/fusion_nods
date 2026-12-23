@@ -1,8 +1,8 @@
-/* Made by gateware/regs/make.py from registers.csv and tables.csv. Don't edit it. */
+/* Made by gateware/regs/make.py from registers.csv, status.csv and tables.csv. Don't edit it. */
 #ifndef FPGA_REGS_H
 #define FPGA_REGS_H
 
-/* Bit 0 runs the picture, 1 shows the heat, 2 draws only its outline, 3 uses AGC_LO and AGC_SHIFT. 4 bits, starts as 0x00 */
+/* Bit 0 runs the picture, 1 shows the heat, 2 draws only its outline, 3 uses AGC_LO and AGC_SHIFT. Bits 4, 5 and 6 say that the left camera, the right camera and the thermal core have power: until then their sync lines stay low. Bit 7: the cameras add 2 x 2 pixels and send half the rows and columns. 8 bits, starts as 0x00 */
 #define FPGA_CTRL 0x00000u
 /* Clocks in a frame, 60 Hz at 148.5 MHz. 22 bits, starts as 2475000 */
 #define FPGA_FRAME 0x00001u
@@ -14,7 +14,7 @@
 #define FPGA_SCR_LEFT 0x00004u
 /* The same on the right. 22 bits, starts as 0 */
 #define FPGA_SCR_RIGHT 0x00005u
-/* Clocks in a camera row. 12 bits, starts as 1100 */
+/* Clocks in a camera row, or in half a row when the cameras add 2 x 2 pixels. 12 bits, starts as 1100 */
 #define FPGA_CAM_ROW 0x00006u
 /* Clocks in a screen row. 12 bits, starts as 1387 */
 #define FPGA_SCR_ROW 0x00007u
@@ -28,7 +28,7 @@
 #define FPGA_SMOOTH 0x0000bu
 /* Gain after the filter in 1/256. 12 bits, starts as 256 */
 #define FPGA_GAIN 0x0000cu
-/* No thermal value counts more often than this when heat is spread over the 8 bits. At least 64. 16 bits, starts as 300 */
+/* No thermal value counts more often than this when heat is spread over the 8 bits. Together with EVEN at least 512. 16 bits, starts as 300 */
 #define FPGA_PLATEAU 0x0000du
 /* Counted for every thermal value between the coldest and the warmest, whether it occurs or not. 0 spreads by how often values occur, a large number in proportion. 10 bits, starts as 400 */
 #define FPGA_EVEN 0x00018u
@@ -52,6 +52,20 @@
 #define FPGA_HEAT_LEFT 0x00013u
 /* The same on the right. 32 bits, starts as 0 */
 #define FPGA_HEAT_RIGHT 0x00014u
+
+/* When read, the same addresses hold something else */
+/* Frames drawn on the left screen */
+#define FPGA_READ_FRAMES 0x00000u
+/* How often a thermal row came too late to be laid over the camera picture */
+#define FPGA_READ_LATE 0x00001u
+/* 1 while the thermal core sends pictures */
+#define FPGA_READ_ALIVE 0x00002u
+/* 0x464e4f44, to see that the line works */
+#define FPGA_READ_NAME 0x00003u
+/* Brightness of the left camera's last picture after the tone table, all its 3200 x 2160 pixels added up. The exposure is set by it, so a red dot in the picture hardly counts */
+#define FPGA_READ_LIGHT_LEFT 0x00004u
+/* The same on the right */
+#define FPGA_READ_LIGHT_RIGHT 0x00005u
 
 /* Table of each eyepiece: bit 13 is the eye, bits 12 to 1 the point (red, green, blue; 29 rows of 41 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
 #define FPGA_LENS 0x10000u

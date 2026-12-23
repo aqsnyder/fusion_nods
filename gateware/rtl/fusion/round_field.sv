@@ -15,10 +15,12 @@ module round_field
   // In half pixels from the middle: (2x - 2559)^2 + (2 row - 1759)^2 <= (2 reach)^2
   logic signed [11:0] dy;
   logic [21:0]        yy;
+  logic [10:0]        radius;
   logic [23:0]        left;
+  logic signed [24:0] rest;
   logic [13:0]        rem;
   logic [11:0]        root;
-  logic [3:0]         n;
+  logic [4:0]         n;
   logic [1:0]         i;
   logic               go;
   logic [2:0][10:0]   half;                 // pixels lit on either side of the middle
@@ -33,16 +35,21 @@ module round_field
       i  <= '0;
       n  <= '0;
     end else if (go) begin
-      n <= n + 4'd1;
+      n <= n + 5'd1;
       case (n)
-        4'd0: yy   <= 22'(dy * dy);
-        4'd1: left <= {22'(reach[i] * reach[i]), 2'b00};
-        4'd2: begin
-          left <= left > 24'(yy) ? left - 24'(yy) : '0;
+        5'd0: begin
+          yy     <= 22'(dy * dy);
+          radius <= reach[i];
+        end
+        5'd1: left <= {22'(radius * radius), 2'b00};
+        5'd2: rest <= $signed({1'b0, left}) - $signed({3'b0, yy});
+        5'd3: begin
+          left <= rest < 0 ? '0 : rest[23:0];
           rem  <= '0;
           root <= '0;
         end
-        4'd15: begin
+        5'd16: begin
+          n       <= '0;
           half[i] <= 11'((13'(root) + 13'd1) >> 1);
           i       <= i + 2'd1;
           if (i == 2'd2) go <= 1'b0;

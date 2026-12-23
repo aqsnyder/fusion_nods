@@ -240,29 +240,34 @@ module lens_map
     end
   end
 
-  // 23: for every pixel its four columns
-  logic [7:0][8:0] pos22;
-  logic            e22;
-  delay #(.W(72), .N(18)) hold_pos (.clk, .d(pos4), .q(pos22));
-  delay #(.W(1), .N(3)) hold_e2 (.clk, .d(e19), .q(e22));
+  // 22, 23: for every pixel its four columns
+  logic [7:0][8:0] pos21;
+  logic            e21;
+  delay #(.W(72), .N(17)) hold_pos (.clk, .d(pos4), .q(pos21));
+  delay #(.W(1), .N(2)) hold_e2 (.clk, .d(e19), .q(e21));
   logic signed [7:0][3:0][12:0] tap23;
   weights_t [7:0]               wd23;
   logic [7:0][11:0]             xa23, xb23;
   logic [7:0][5:0]              xf23;
-  logic [7:0][3:0][3:0]         ct;         // which of the 16; past the last one the weight is 0
-  logic [7:0][8:0]              hq;         // place along the heat samples, to 1/64
-  logic [7:0][2:0]              hx;
-  always_comb for (int k = 0; k < 8; k++) begin
-    for (int t = 0; t < 4; t++) ct[k][t] = 5'(pos22[k][8:5]) + 5'(t) > 5'(M - 1) ? 4'(M - 1) : pos22[k][8:5] + 4'(t);
-    hq[k] = pos22[k] + {3'd0, e22, 5'd0};
-    hx[k] = hq[k][8:6] == 3'd7 ? 3'd7 : hq[k][8:6] + 3'd1;
-  end
+  logic [7:0][3:0][3:0]         ct22;       // which of the 16; past the last one the weight is 0
+  weights_t [7:0]               wd22;
+  logic [7:0][8:0]              hq21;       // place along the heat samples, to 1/64
+  logic [7:0][2:0]              ha22, hb22;
+  logic [7:0][5:0]              xf22;
+  always_comb for (int k = 0; k < 8; k++) hq21[k] = pos21[k] + {3'd0, e21, 5'd0};
   always_ff @(posedge clk) for (int k = 0; k < 8; k++) begin
-    for (int t = 0; t < 4; t++) tap23[k][t] <= a22[ct[k][t]];
-    wd23[k] <= CUBIC[pos22[k][4:0]];
-    xa23[k] <= h22[hq[k][8:6]];
-    xb23[k] <= h22[hx[k]];
-    xf23[k] <= hq[k][5:0];
+    for (int t = 0; t < 4; t++) begin
+      ct22[k][t]  <= 5'(pos21[k][8:5]) + 5'(t) > 5'(M - 1) ? 4'(M - 1) : pos21[k][8:5] + 4'(t);
+      tap23[k][t] <= a22[ct22[k][t]];
+    end
+    wd22[k] <= CUBIC[pos21[k][4:0]];
+    wd23[k] <= wd22[k];
+    ha22[k] <= hq21[k][8:6];
+    hb22[k] <= hq21[k][8:6] == 3'd7 ? 3'd7 : hq21[k][8:6] + 3'd1;
+    xf22[k] <= hq21[k][5:0];
+    xa23[k] <= h22[ha22[k]];
+    xb23[k] <= h22[hb22[k]];
+    xf23[k] <= xf22[k];
   end
 
   // 24, 25: along the line

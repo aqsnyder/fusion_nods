@@ -85,11 +85,12 @@ def seen(colour, y):
     return np.where(n < 160, 159 - n, n - 160) * 8 < lit(colour, y)[:, None]
 
 
-def schedule(nodes, scr_row, cam_row=g.CAM_ROW):
-    """When the screens may begin at the earliest, and how many rows each word of columns has to keep."""
+def schedule(nodes, scr_row, half=False, cam_row=g.CAM_ROW):
+    """When the screens may begin at the earliest, and how many rows each word of columns has to keep. half: the cameras send half the
+    rows and columns, so rtl/correct/widen.sv can hand on a row only after it has come in whole, one to two rows later."""
     y = np.arange(g.SCR_ROWS)
     when = (y[:, None] + 1) * scr_row + np.arange(320) + 9                      # after scr_at, for red
-    done = lambda row: (g.CAM_FIRST + row - BIAS + 3) * cam_row                 # after cam_at: this row is in the store
+    done = lambda row: (g.CAM_FIRST + 2 * half + row - BIAS + 3) * cam_row      # after cam_at: this row is in the store at the latest
     start, wants = -1 << 60, []
     for nu, nv in nodes:
         first, last, col = asked(nu, nv, y)
@@ -101,7 +102,7 @@ def schedule(nodes, scr_row, cam_row=g.CAM_ROW):
     for i in range(len(nodes)):
         rows = np.zeros(WORDS, np.int64)
         for use, first, word, at in wants[3 * i:3 * i + 3]:
-            now = np.minimum((start + at + 4) // cam_row - g.CAM_FIRST - 2, g.CAM_ROWS - 1) + BIAS      # row being written
+            now = np.minimum((start + at + 4) // cam_row - g.CAM_FIRST - half - 2, g.CAM_ROWS - 1) + BIAS       # row being written, at most
             for w in (word, word + 1):
                 ok = use & (w >= 0) & (w < WORDS)
                 np.maximum.at(rows, w[ok], (now + 2 - first)[ok])
@@ -123,10 +124,10 @@ def store_table(rows):
     return table, int(used)
 
 
-def heat_schedule(nodes, scr_cam_at=0):
+def heat_schedule(nodes, half=False):
     """Latest start of the thermal picture at which no row comes too late, and how many rows are kept then."""
     k = np.arange(g.CAM_ROWS // 2)
-    at = (g.CAM_FIRST + 2 * k[:, None]) * g.CAM_ROW + 12 + np.arange(0, 1600, 8) * 1.06     # when a sample is worked out, after cam_at
+    at = (g.CAM_FIRST + half + 2 * k[:, None]) * g.CAM_ROW + 12 + np.arange(0, 1600, 8) * 1.06         # after cam_at: when a sample is worked out, at the earliest
     line = g.THM_LINE * g.CLOCK
     start, rows = 1e18, 0
     for step in (0, 1):
@@ -138,7 +139,7 @@ def heat_schedule(nodes, scr_cam_at=0):
             if step == 0:
                 start = min(start, (at - (row + 3) * line)[use].min() - MARGIN)
             else:
-                now = np.minimum(np.floor((at - start) / line), g.THM_ROWS - 1)
+                now = np.minimum(np.floor((at + half * g.CAM_ROW - start) / line), g.THM_ROWS - 1)
                 rows = max(rows, int((now + 2 - (row - 1))[use].max()))
     return start, rows
 
@@ -159,7 +160,7 @@ def tone():
 def fusion_table(mode):
     """By colour and heat: light added, and share of the camera's picture that is kept."""
     t = np.arange(256) / 255
-    share = {"heat": 0.8 * t ** 1.5, "highlight": np.clip((t - 0.72) / 0.12, 0, 1) * 0.8, "outline": t, "heat-only": np.ones(256),
+    share = {"heat": 0.85 * t ** 3, "highlight": np.clip((t - 0.72) / 0.12, 0, 1) * 0.8, "outline": t, "heat-only": np.ones(256),
              "low-light": 0 * t}[mode]
     colour = np.ones(3) * 255 if mode == "heat-only" else AMBER
     light = t if mode == "heat-only" else share
@@ -167,18 +168,18 @@ def fusion_table(mode):
     return np.array([np.round(colour[c] * light).astype(np.int64) << 8 | keep for c in range(3)])
 
 
-def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256):
+def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, coldest=20000):
     scr_row = g.FRAME // scr_rows
     words, report = [], {}
     lens = [lens_nodes(unit, e) for e in (0, 1)]
-    start, rows = zip(*((s, r[0]) for s, r in (schedule([nodes], scr_row) for nodes in lens)))
+    start, rows = zip(*((s, r[0]) for s, r in (schedule([nodes], scr_row, half) for nodes in lens)))
     heat = [heat_nodes(unit, e) for e in (0, 1)]
-    first, kept = heat_schedule(heat)
+    first, kept = heat_schedule(heat, half)
     assert kept <= THERMAL_KEPT, f"{kept} thermal rows would have to be kept"
     cam_at = max(0, -min(start) + 100)                                               # so that nothing begins before the frame does
-    reg = {"CTRL": 1 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": g.FRAME, "CAM_AT": cam_at,
+    reg = {"CTRL": 0x71 | half << 7 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": g.FRAME, "CAM_AT": cam_at,
            "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - WARM_UP) % g.FRAME, "CAM_ROW": g.CAM_ROW,
-           "SCR_ROW": scr_row, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": 20000, "AGC_SHIFT": 0}
+           "SCR_ROW": scr_row, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0}
     reg |= {f"REACH_{c.upper()}": reach(c) for c in g.COLOURS}
     for e in (0, 1):
         nu, nv = lens[e]
