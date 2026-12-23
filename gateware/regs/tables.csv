@@ -1,0 +1,6 @@
+name,block,words,bits,meaning
+LENS,1,16384,20,"Table of each eyepiece: bit 13 is the eye, bits 12 to 1 the point (red, green, blue; 29 rows of 41 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256"
+STORE,2,512,14,"For each word of 16 camera columns: rows kept, in eights, and first address. Bit 8 is the eye"
+TONE,3,2048,8,"Brightness on the screen for each folded camera value. Bit 10 is the eye"
+FUSION,4,2048,16,"Light added and share of the camera's picture kept: bit 10 is the eye, bits 9 and 8 the colour, bits 7 to 0 the heat"
+HEAT,5,2048,20,"Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 26 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256"
