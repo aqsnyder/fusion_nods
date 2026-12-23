@@ -158,7 +158,7 @@ The small parts don't limit it. All 148 part numbers on the boards were looked u
 | **A fall on an eyepiece** bends the pod carrier | The goggle needs a spare part | Accepted (ENV-9). A spare carrier goes into the case |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
-| **A radio beside the goggle** (ENV-12) | Not looked at yet | Conductive gaskets if a test asks for them |
+| **A radio beside the goggle** (ENV-12) | Unknown. By hand, *5 to 15 V/m* of a 5 W radio 0.3 m away may get in through the longest joint. Industrial electronics is tested with [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html) | A braid round the battery cable, which would be the better antenna. Then a try with a real radio (Q-85) |
 
 ## How it will be tested
 

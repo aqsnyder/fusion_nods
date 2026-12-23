@@ -30,7 +30,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-23",
-   "version": "3e24052d3f92b1f5"
+   "version": "f29e48c1bfd3160c"
   },
   "docs/processing.md": {
    "on": "2026-12-23",
@@ -42,7 +42,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "d4d57bd3d6b6506f"
+   "version": "b5403f83c490e02c"
   }
  },
  "02": {
@@ -116,7 +116,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-23",
-   "version": "3e24052d3f92b1f5"
+   "version": "f29e48c1bfd3160c"
   },
   "docs/viewer/build-order.json": {
    "on": "2026-12-23",
@@ -194,7 +194,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-23",
-   "version": "3e24052d3f92b1f5"
+   "version": "f29e48c1bfd3160c"
   },
   "firmware/README.md": {
    "on": "2026-12-23",
@@ -252,7 +252,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "d4d57bd3d6b6506f"
+   "version": "b5403f83c490e02c"
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-23",
@@ -326,7 +326,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "d4d57bd3d6b6506f"
+   "version": "b5403f83c490e02c"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
@@ -364,7 +364,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-23",
-   "version": "3e24052d3f92b1f5"
+   "version": "f29e48c1bfd3160c"
   },
   "docs/processing.md": {
    "on": "2026-12-23",
@@ -420,7 +420,7 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2026-12-23",
-   "version": "8434564770f4f60e"
+   "version": "5593774edead51c6"
   },
   "docs/part-forecast.md": {
    "on": "2026-12-23",
@@ -454,7 +454,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-23",
-   "version": "3e24052d3f92b1f5"
+   "version": "f29e48c1bfd3160c"
   },
   "docs/requirements.md#Compliance": {
    "on": "2026-12-23",
@@ -462,7 +462,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-23",
-   "version": "d4d57bd3d6b6506f"
+   "version": "b5403f83c490e02c"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-23",
@@ -476,7 +476,7 @@
   },
   "docs/open-questions.md": {
    "on": "2026-12-23",
-   "version": "1e37962646fd37ab"
+   "version": "060907d3b3ac8085"
   },
   "docs/roadmap.md": {
    "on": "2026-12-23",
