@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/sim/run.py",
- "design": "cc9eac7da8276f71",
+ "design": "82546dc749c4e159",
  "made_with": {
   "left": {
    "rows_most": 89,
@@ -23,13 +23,21 @@
    "HEAT_AT": 1246496,
    "CAM_ROW": 1100,
    "SCR_ROW": 1387,
+   "HOT": 64,
    "SMOOTH": 0,
    "GAIN": 256,
    "AGC_LO": 20029,
    "AGC_SHIFT": 0,
    "REACH_RED": 1238,
    "REACH_GREEN": 1230,
-   "REACH_BLUE": 1221
+   "REACH_BLUE": 1221,
+   "SIGN_LIGHT": 230,
+   "SIGN_A": 17039360,
+   "SIGN_B": 16271360,
+   "SIGN_A_LEFT": 369296381,
+   "SIGN_B_LEFT": 56624366,
+   "SIGN_A_RIGHT": 369427458,
+   "SIGN_B_RIGHT": 56755443
   },
   "thermal_rows": 57
  },
@@ -38,7 +46,7 @@
   "heat": {
    "left": {
     "mean": 0.005,
-    "rms": 0.425,
+    "rms": 0.424,
     "99.9_percent_within": 1.38,
     "most": 3.5,
     "groups_missing": 0,
@@ -46,7 +54,7 @@
    },
    "right": {
     "mean": 0.005,
-    "rms": 0.425,
+    "rms": 0.424,
     "99.9_percent_within": 1.37,
     "most": 3.4,
     "groups_missing": 0,
@@ -56,7 +64,7 @@
   "highlight": {
    "left": {
     "mean": -0.007,
-    "rms": 0.379,
+    "rms": 0.378,
     "99.9_percent_within": 1.06,
     "most": 9.5,
     "groups_missing": 0,
@@ -82,7 +90,7 @@
    },
    "right": {
     "mean": -0.007,
-    "rms": 0.448,
+    "rms": 0.447,
     "99.9_percent_within": 1.06,
     "most": 171.9,
     "groups_missing": 0,
@@ -125,20 +133,20 @@
     "light_outside_the_field": 0
    }
   },
-  "darkest night": {
+  "starlight": {
    "left": {
-    "mean": -0.055,
-    "rms": 0.38,
-    "99.9_percent_within": 1.08,
-    "most": 12.9,
+    "mean": -0.06,
+    "rms": 0.389,
+    "99.9_percent_within": 1.13,
+    "most": 2.8,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
-    "mean": -0.055,
-    "rms": 0.38,
-    "99.9_percent_within": 1.08,
-    "most": 3.0,
+    "mean": -0.06,
+    "rms": 0.39,
+    "99.9_percent_within": 1.13,
+    "most": 2.6,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -156,10 +164,10 @@
     1189.7,
     1902.6
    ],
-   "camera_to_screen_link_with_2x2": [
-    117.2,
-    348.1,
-    578.1
+   "camera_to_screen_link_by_starlight": [
+    191.3,
+    422.2,
+    652.2
    ]
   },
   "right": {
@@ -173,10 +181,10 @@
     1102.5,
     1815.2
    ],
-   "camera_to_screen_link_with_2x2": [
-    111.9,
-    332.3,
-    551.0
+   "camera_to_screen_link_by_starlight": [
+    186.0,
+    406.4,
+    625.0
    ]
   }
  },
@@ -224,8 +232,8 @@
  "light_meter_off_percent": {
   "left": -0.01,
   "right": -0.01,
-  "darkest night, left": -0.06,
-  "darkest night, right": -0.06
+  "starlight, left": -2.04,
+  "starlight, right": -2.15
  },
  "width_mrad": {
   "left": {
@@ -255,5 +263,87 @@
    -0.0
   ]
  },
- "core_lost_leaves_the_low_light_picture": true
+ "core_lost_leaves_the_low_light_picture": true,
+ "noise_reduction": {
+  "rows_late": 0,
+  "both_eyes_have_a_past": true,
+  "alone": {
+   "pictures": 10,
+   "pixels_wrong": 0,
+   "clocks_from_row_in_to_row_out": 8853,
+   "memory_words_a_picture": 142718
+  },
+  "electrons_off": [
+   {
+    "electrons": 20.0,
+    "head": "walking",
+    "motion_sensor_off": 0.1,
+    "one_picture": 5.18,
+    "averaged": 1.45,
+    "shown": 1.37,
+    "pictures_averaged": 14.5,
+    "as_if_light_times": 9.6
+   },
+   {
+    "electrons": 5.0,
+    "head": "walking",
+    "motion_sensor_off": 0.1,
+    "one_picture": 2.84,
+    "averaged": 0.64,
+    "shown": 0.31,
+    "pictures_averaged": 14.7,
+    "as_if_light_times": 12.8
+   },
+   {
+    "electrons": 1.0,
+    "head": "standing",
+    "motion_sensor_off": 0.1,
+    "one_picture": 1.79,
+    "averaged": 0.39,
+    "shown": 0.11,
+    "pictures_averaged": 14.7,
+    "as_if_light_times": 8.3
+   },
+   {
+    "electrons": 1.0,
+    "head": "turning",
+    "motion_sensor_off": 0.1,
+    "one_picture": 1.79,
+    "averaged": 0.38,
+    "shown": 0.11,
+    "pictures_averaged": 14.7,
+    "as_if_light_times": 8.4
+   },
+   {
+    "electrons": 1.0,
+    "head": "walking",
+    "motion_sensor_off": 0.1,
+    "one_picture": 1.78,
+    "averaged": 0.39,
+    "shown": 0.11,
+    "pictures_averaged": 14.7,
+    "as_if_light_times": 8.3
+   },
+   {
+    "electrons": 0.2,
+    "head": "walking",
+    "motion_sensor_off": 0.1,
+    "one_picture": 1.49,
+    "averaged": 0.32,
+    "shown": 0.08,
+    "pictures_averaged": 14.8,
+    "as_if_light_times": 5.5
+   },
+   {
+    "electrons": 1.0,
+    "head": "standing",
+    "motion_sensor_off": 1.0,
+    "one_picture": 1.79,
+    "averaged": 0.4,
+    "shown": 0.14,
+    "pictures_averaged": 14.7,
+    "as_if_light_times": 7.9
+   }
+  ]
+ }
 }

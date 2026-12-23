@@ -2,7 +2,7 @@
 #ifndef FPGA_REGS_H
 #define FPGA_REGS_H
 
-/* Bit 0 runs the picture, 1 shows the heat, 2 draws only its outline, 3 uses AGC_LO and AGC_SHIFT. Bits 4, 5 and 6 say that the left camera, the right camera and the thermal core have power: until then their sync lines stay low. Bit 7: the cameras add 2 x 2 pixels and send half the rows and columns. 8 bits, starts as 0x00 */
+/* Bit 0 runs the picture, 1 shows the heat, 2 draws only its outline, 3 uses AGC_LO and AGC_SHIFT. Bits 4, 5 and 6 let the sync lines of the left camera, the right camera and the thermal core run. A camera wants them 24 ms after it has left standby. Bit 6 also says that the core has power: until then all lines to it are left alone. Bit 7: the cameras add 2 x 2 pixels and send half the rows and columns. Bit 8, only with bit 7: noise reduction over several pictures. 9 bits, starts as 0x00 */
 #define FPGA_CTRL 0x00000u
 /* Clocks in a frame, 60 Hz at 148.5 MHz. 22 bits, starts as 2475000 */
 #define FPGA_FRAME 0x00001u
@@ -52,6 +52,46 @@
 #define FPGA_HEAT_LEFT 0x00013u
 /* The same on the right. 32 bits, starts as 0 */
 #define FPGA_HEAT_RIGHT 0x00014u
+/* Noise reduction: pictures averaged at most, 1 to 16. 5 bits, starts as 16 */
+#define FPGA_NR_MOST 0x00019u
+/* How far the new picture may differ from the average before the pictures before count for less: 75 x the camera's steps per electron. 12 bits, starts as 1200 */
+#define FPGA_NR_TIME_SHOT 0x0001au
+/* The same without any light: 75 x the variance of the camera's own noise, in steps squared. 18 bits, starts as 37632 */
+#define FPGA_NR_TIME_READ 0x0001bu
+/* How much noise the smoothing afterwards takes out: 8 x the camera's steps per electron. More smooths more, and 0 here and in NR_SPACE_READ nothing. 8 bits, starts as 128 */
+#define FPGA_NR_SPACE_SHOT 0x0001cu
+/* The same without any light: variance of the camera's own noise, in steps squared. 12 bits, starts as 502 */
+#define FPGA_NR_SPACE_READ 0x0001du
+/* The picture leaves the noise reduction 1, 2, 4 or 8 times as bright, so that steps smaller than the camera's are not lost. 2 bits, starts as 2 */
+#define FPGA_NR_LIFT 0x0001eu
+/* How bright the signs for the wearer are, 0 to 255. 8 bits, starts as 60 */
+#define FPGA_SIGN_LIGHT 0x0001fu
+/* First window on the picture of signs: bits 25 to 19 its rows, 18 to 12 its words of eight pixels, 11 to 6 the row and 5 to 0 the word where it begins there. 0 is off. The two windows must not touch each other. 26 bits, starts as 0 */
+#define FPGA_SIGN_A 0x00020u
+/* Where it stands on the left screen: bits 11 to 0 its first column, 26 to 16 its first row. Bits 31 to 27 and 15 to 12 are rows and columns, with a sign, by which it stands further down and to the right in red, and as much the other way in blue, because the lens shows the colours at different sizes. 32 bits, starts as 0 */
+#define FPGA_SIGN_A_LEFT 0x00021u
+/* The same on the right. 32 bits, starts as 0 */
+#define FPGA_SIGN_A_RIGHT 0x00022u
+/* Second window on the picture of signs. 26 bits, starts as 0 */
+#define FPGA_SIGN_B 0x00023u
+/* Where it stands on the left screen. 32 bits, starts as 0 */
+#define FPGA_SIGN_B_LEFT 0x00024u
+/* The same on the right. 32 bits, starts as 0 */
+#define FPGA_SIGN_B_RIGHT 0x00025u
+/* Switches what hangs on board A. Bits 0 and 1: the left and the right camera; the FPGA itself keeps the order in which their lines come up. Bits 2 and 3: supplies of the left and the right screen. Bits 4 and 5: they leave their reset. Bit 6 pulls the thermal core's reset down. 7 bits, starts as 0x00 */
+#define FPGA_LINES 0x00026u
+/* Clocks from a camera's supplies to the end of its reset, and that it stays off at least before it comes on again: 110 ms. 25 bits, starts as 16335000 */
+#define FPGA_CAM_WAIT 0x00027u
+/* Clock of the frame at which the interrupt line rises, for the work that belongs to every picture. 22 bits, starts as 0 */
+#define FPGA_IRQ_AT 0x00028u
+/* Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, 90 camera rows each. 22 bits, starts as 99000 */
+#define FPGA_LAMP_EVERY 0x00029u
+/* Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never. 22 bits, starts as 0 */
+#define FPGA_FLOOD_ON 0x0002au
+/* The same for the spot light. 22 bits, starts as 0 */
+#define FPGA_SPOT_ON 0x0002bu
+/* Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz. 10 bits, starts as 103 */
+#define FPGA_I2C_QUARTER 0x0002cu
 
 /* When read, the same addresses hold something else */
 /* Frames drawn on the left screen */
@@ -66,6 +106,16 @@
 #define FPGA_READ_LIGHT_LEFT 0x00004u
 /* The same on the right */
 #define FPGA_READ_LIGHT_RIGHT 0x00005u
+/* Camera pictures begun. The lower 4 bits are the number that SHIFT wants for the picture that comes in now */
+#define FPGA_READ_PICTURE 0x00006u
+/* Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with */
+#define FPGA_READ_NR_STATE 0x00007u
+/* Words in the I2C queue that are not done yet, 0 to 512. Bits 16 and 17: the left and the right camera have power and are out of reset, and their I2C and sync lines work */
+#define FPGA_READ_I2C_WAITING 0x00008u
+/* The last four bytes read over I2C, the newest in the lower 8 bits */
+#define FPGA_READ_I2C_READ 0x00009u
+/* Bytes that nobody acknowledged, 8 bits for each bus, the left camera's lowest */
+#define FPGA_READ_I2C_REFUSED 0x0000au
 
 /* Table of each eyepiece: bit 13 is the eye, bits 12 to 1 the point (red, green, blue; 29 rows of 41 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
 #define FPGA_LENS 0x10000u
@@ -77,5 +127,13 @@
 #define FPGA_FUSION 0x40000u
 /* Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 26 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
 #define FPGA_HEAT 0x50000u
+/* How far each tile of 128 x 128 pixels of a night picture has moved since the last one, written anew for every picture: bit 8 is the eye, bits 7 to 4 the row of tiles, bits 3 to 0 the tile. Bits 19 to 16 hold the picture's number, 15 to 8 the rows down and 7 to 0 the columns to the right where its content stood before, with a sign. -128 rows: start afresh. 20 bits */
+#define FPGA_SHIFT 0x60000u
+/* Bad pixels of each camera, in the order in which they come: bits 25 to 14 the row, counted from the one above the picture, 13 to 4 the group of four, 3 to 0 which of the four. After the last one a row 4095. Bit 10 is the eye. The camera has another list for 2 x 2 pixels. 26 bits */
+#define FPGA_BAD 0x70000u
+/* Small picture of 512 x 64 pixels with the signs for the wearer: bits 11 to 6 are the row, bits 5 to 0 the word of eight pixels. Two bits for each pixel, the leftmost lowest: 0 nothing, 1 dark, 2 half as bright as 3. 16 bits */
+#define FPGA_SIGNS 0x80000u
+/* Queue for the I2C lines; every word written here goes to its end. Bits 15 to 12 are the buses it goes to (right screen, left screen, right camera, left camera), 11 begins with a start, 10 ends with a stop, 9 reads a byte, 8 declines more of them (for the last one that is read), 7 to 0 the byte to send. 16 bits */
+#define FPGA_I2C 0x90000u
 
 #endif

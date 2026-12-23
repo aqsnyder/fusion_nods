@@ -44,7 +44,7 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Processing | 1 x Efinix Titanium Ti180 FPGA with LPDDR4 on a custom main board, plus a small MCU and IMU | Ti180 J484 development kit |
 | Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 8.6-11.4 h on four 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
 | Field of view | 72 x 49 degrees at 1.00x, thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
-| Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [0.1-0.6 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 25-27 ms (older core) |
+| Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [0.1-0.7 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 25-27 ms (older core) |
 | Head-unit mass | 444 g as modelled, 445-455 g with coating and adhesive | Bench rig |
 | Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
 | Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.4-4.8k of that |
@@ -84,7 +84,7 @@ flowchart LR
 | Doc | |
 |---|---|
 | [Overview](docs/index.md) | The project on one page |
-| [Architecture study](docs/01-architecture-study.md) | Revision E. Candidates, trade-offs and the reasoning behind every choice |
+| [Architecture study](docs/01-architecture-study.md) | Revision F. Candidates, trade-offs and the reasoning behind every choice |
 | [Requirements](docs/requirements.md) | Numbered and testable |
 | [Thermal channel](docs/thermal.md) | Boson+ 640, its interface, and the Boson 320 stand-in |
 | [Low-light channel](docs/low-light.md) | IMX585, lens, IR illuminator |

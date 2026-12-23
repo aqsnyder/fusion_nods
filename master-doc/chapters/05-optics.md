@@ -57,7 +57,7 @@ Two things are not in the ray trace: ghost images of bright lamps, which every p
 
 <div class="two">
 
-The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is about 1.3 times as noisy by starlight.
+The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is 1.1 to 1.2 times as noisy at night.
 
 This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34). It is focused once, at 12 m: from 6 m on everything is sharp. Great heat or cold may blur that by one to two pixels of the night picture, unless the lens cancels it by itself; the sample will show (Q-84). In front of the lens, a window of sapphire, 1 mm thick, takes the water, the salt and the scratches.
 
@@ -66,6 +66,31 @@ The thermal picture covers the middle 50 x 40 degrees. Outside that box the pict
 The screen shows 37 pixels per degree at the centre, about 20/32 vision. The camera delivers 44, or 22 at night when it adds pixels together.
 
 </div>
+
+<div class="new"></div>
+
+## How much light there is at night
+
+<div class="split w57">
+<div>
+
+{{ fig("docs/assets/img/optics-night.png", "How far the picture stands above its own graininess, against the light on the ground. Both scales go up in steps of ten.", 5.6) }}
+
+</div>
+<div>
+
+Light comes in grains. On a clear night without a moon one pixel of the night picture gets about one electron in a sixtieth of a second, and the camera's own noise is 1.4. A quarter moon gives about 5.
+
+That was worked out from the measured brightness of a dark sky and from an astronomy camera with the same sensor. Earlier versions of this document hoped for much more.
+
+So the chip averages several pictures ([chapter 7](#c-07)). In clear starlight that is worth 8 times the light. Averaging needs things that hold still: what moves by itself stays grainier.
+
+Under thick cloud without a moon next to nothing is left. There the goggle has its heat picture and its own infrared light.
+
+</div>
+</div>
+
+{{ page_table("docs/low-light.md", "What to expect at night", cls="tight") }}
 
 <div class="new"></div>
 
@@ -82,7 +107,7 @@ The screen shows 37 pixels per degree at the centre, about 20/32 vision. The cam
 
 In a cellar or under thick cloud there is nothing left to amplify. For that the goggle carries three infrared LEDs at 858 nm: two as a flood that fills the picture, one behind a small lens as a spot.
 
-At full power the flood shows a grey target clearly to 44 m and the spot to 123 m. At a tenth of the power the flood still reaches 14 m.
+At full power the flood shows a grey target clearly to 44 m and the spot to 124 m, in one picture. At a tenth of the power the flood still reaches 14 m. With noise reduction, things that hold still are clear about three times as far away.
 
 **The light can be seen.** At 858 nm an LED glows dull red from close by, and any other night vision device sees it from far away.
 

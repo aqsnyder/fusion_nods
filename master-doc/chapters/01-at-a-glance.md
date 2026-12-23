@@ -41,19 +41,19 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 
 <div class="new"></div>
 
-<div class="split">
+<div class="split w84">
 <div>
 
 ## Where it stands
 
-- The goggle is a full CAD model with {{ count("part numbers") }} part numbers. Its circuit boards are the real layouts, with every component.
+- The goggle is a full CAD model of {{ count("part numbers") }} part numbers, with the real layouts of its circuit boards.
 - All nine boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
-- The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond.
+- The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond. Its noise reduction is worth 8 times the light in clear starlight.
 - The eyepiece lens is ray traced in two independent programs.
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
 - The 27 parts to make have files for a shop, 23 also have drawings.
-- None of the 148 different parts on the boards is discontinued. The few that are out of stock have a way round.
+- None of the 148 different parts on the boards is discontinued. The few out of stock have a way round.
 - Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,580 core is bought when that works.
 
 </div>

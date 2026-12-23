@@ -6,7 +6,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 
 | Address | Register | Bits | Starts as | Meaning |
 |---|---|---|---|---|
-| `0x00000` | `CTRL` | 8 | 0x00 | Bit 0 runs the picture, 1 shows the heat, 2 draws only its outline, 3 uses AGC_LO and AGC_SHIFT. Bits 4, 5 and 6 say that the left camera, the right camera and the thermal core have power: until then their sync lines stay low. Bit 7: the cameras add 2 x 2 pixels and send half the rows and columns |
+| `0x00000` | `CTRL` | 9 | 0x00 | Bit 0 runs the picture, 1 shows the heat, 2 draws only its outline, 3 uses AGC_LO and AGC_SHIFT. Bits 4, 5 and 6 let the sync lines of the left camera, the right camera and the thermal core run. A camera wants them 24 ms after it has left standby. Bit 6 also says that the core has power: until then all lines to it are left alone. Bit 7: the cameras add 2 x 2 pixels and send half the rows and columns. Bit 8, only with bit 7: noise reduction over several pictures |
 | `0x00001` | `FRAME` | 22 | 2475000 | Clocks in a frame, 60 Hz at 148.5 MHz |
 | `0x00002` | `CAM_AT` | 22 | 0 | Clock of the frame at which the cameras begin |
 | `0x00003` | `HEAT_AT` | 22 | 0 | Clock at which the thermal core's sync rises |
@@ -31,6 +31,26 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x00012` | `TRIM_RIGHT` | 32 | 0 | The same on the right |
 | `0x00013` | `HEAT_LEFT` | 32 | 0 | Moves the heat over the left picture, in 1/256 thermal pixels: columns in the lower half, rows in the upper |
 | `0x00014` | `HEAT_RIGHT` | 32 | 0 | The same on the right |
+| `0x00019` | `NR_MOST` | 5 | 16 | Noise reduction: pictures averaged at most, 1 to 16 |
+| `0x0001a` | `NR_TIME_SHOT` | 12 | 1200 | How far the new picture may differ from the average before the pictures before count for less: 75 x the camera's steps per electron |
+| `0x0001b` | `NR_TIME_READ` | 18 | 37632 | The same without any light: 75 x the variance of the camera's own noise, in steps squared |
+| `0x0001c` | `NR_SPACE_SHOT` | 8 | 128 | How much noise the smoothing afterwards takes out: 8 x the camera's steps per electron. More smooths more, and 0 here and in NR_SPACE_READ nothing |
+| `0x0001d` | `NR_SPACE_READ` | 12 | 502 | The same without any light: variance of the camera's own noise, in steps squared |
+| `0x0001e` | `NR_LIFT` | 2 | 2 | The picture leaves the noise reduction 1, 2, 4 or 8 times as bright, so that steps smaller than the camera's are not lost |
+| `0x0001f` | `SIGN_LIGHT` | 8 | 60 | How bright the signs for the wearer are, 0 to 255 |
+| `0x00020` | `SIGN_A` | 26 | 0 | First window on the picture of signs: bits 25 to 19 its rows, 18 to 12 its words of eight pixels, 11 to 6 the row and 5 to 0 the word where it begins there. 0 is off. The two windows must not touch each other |
+| `0x00021` | `SIGN_A_LEFT` | 32 | 0 | Where it stands on the left screen: bits 11 to 0 its first column, 26 to 16 its first row. Bits 31 to 27 and 15 to 12 are rows and columns, with a sign, by which it stands further down and to the right in red, and as much the other way in blue, because the lens shows the colours at different sizes |
+| `0x00022` | `SIGN_A_RIGHT` | 32 | 0 | The same on the right |
+| `0x00023` | `SIGN_B` | 26 | 0 | Second window on the picture of signs |
+| `0x00024` | `SIGN_B_LEFT` | 32 | 0 | Where it stands on the left screen |
+| `0x00025` | `SIGN_B_RIGHT` | 32 | 0 | The same on the right |
+| `0x00026` | `LINES` | 7 | 0x00 | Switches what hangs on board A. Bits 0 and 1: the left and the right camera; the FPGA itself keeps the order in which their lines come up. Bits 2 and 3: supplies of the left and the right screen. Bits 4 and 5: they leave their reset. Bit 6 pulls the thermal core's reset down |
+| `0x00027` | `CAM_WAIT` | 25 | 16335000 | Clocks from a camera's supplies to the end of its reset, and that it stays off at least before it comes on again: 110 ms |
+| `0x00028` | `IRQ_AT` | 22 | 0 | Clock of the frame at which the interrupt line rises, for the work that belongs to every picture |
+| `0x00029` | `LAMP_EVERY` | 22 | 99000 | Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, 90 camera rows each |
+| `0x0002a` | `FLOOD_ON` | 22 | 0 | Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never |
+| `0x0002b` | `SPOT_ON` | 22 | 0 | The same for the spot light |
+| `0x0002c` | `I2C_QUARTER` | 10 | 103 | Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz |
 
 Registers and tables can only be written. When read, the lowest addresses hold what the FPGA has to say:
 
@@ -42,6 +62,11 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x00003` | `NAME` | 0x464e4f44, to see that the line works |
 | `0x00004` | `LIGHT_LEFT` | Brightness of the left camera's last picture after the tone table, all its 3200 x 2160 pixels added up. The exposure is set by it, so a red dot in the picture hardly counts |
 | `0x00005` | `LIGHT_RIGHT` | The same on the right |
+| `0x00006` | `PICTURE` | Camera pictures begun. The lower 4 bits are the number that SHIFT wants for the picture that comes in now |
+| `0x00007` | `NR_STATE` | Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with |
+| `0x00008` | `I2C_WAITING` | Words in the I2C queue that are not done yet, 0 to 512. Bits 16 and 17: the left and the right camera have power and are out of reset, and their I2C and sync lines work |
+| `0x00009` | `I2C_READ` | The last four bytes read over I2C, the newest in the lower 8 bits |
+| `0x0000a` | `I2C_REFUSED` | Bytes that nobody acknowledged, 8 bits for each bus, the left camera's lowest |
 
 | From | Table | Words | Bits | Meaning |
 |---|---|---|---|---|
@@ -50,3 +75,7 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x30000` | `TONE` | 2048 | 8 | Brightness on the screen for each folded camera value. Bit 10 is the eye |
 | `0x40000` | `FUSION` | 2048 | 16 | Light added and share of the camera's picture kept: bit 10 is the eye, bits 9 and 8 the colour, bits 7 to 0 the heat |
 | `0x50000` | `HEAT` | 2048 | 20 | Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 26 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256 |
+| `0x60000` | `SHIFT` | 512 | 20 | How far each tile of 128 x 128 pixels of a night picture has moved since the last one, written anew for every picture: bit 8 is the eye, bits 7 to 4 the row of tiles, bits 3 to 0 the tile. Bits 19 to 16 hold the picture's number, 15 to 8 the rows down and 7 to 0 the columns to the right where its content stood before, with a sign. -128 rows: start afresh |
+| `0x70000` | `BAD` | 2048 | 26 | Bad pixels of each camera, in the order in which they come: bits 25 to 14 the row, counted from the one above the picture, 13 to 4 the group of four, 3 to 0 which of the four. After the last one a row 4095. Bit 10 is the eye. The camera has another list for 2 x 2 pixels |
+| `0x80000` | `SIGNS` | 4096 | 16 | Small picture of 512 x 64 pixels with the signs for the wearer: bits 11 to 6 are the row, bits 5 to 0 the word of eight pixels. Two bits for each pixel, the leftmost lowest: 0 nothing, 1 dark, 2 half as bright as 3 |
+| `0x90000` | `I2C` | 1 | 16 | Queue for the I2C lines; every word written here goes to its end. Bits 15 to 12 are the buses it goes to (right screen, left screen, right camera, left camera), 11 begins with a start, 10 ends with a stop, 9 reads a byte, 8 declines more of them (for the last one that is read), 7 to 0 the byte to send |

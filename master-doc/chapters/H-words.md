@@ -48,6 +48,8 @@ own_numbers = []
 
 **mrad, milliradian.** A small angle: 1 cm at a distance of 10 m.
 
+**Noise reduction.** Averaging the last pictures, so that the graininess goes and what holds still stays.
+
 **O-ring.** A rubber ring, squeezed in a groove, that closes a joint.
 
 **Pancake lens.** A thin eyepiece that folds the light with a half mirror and polarisers.

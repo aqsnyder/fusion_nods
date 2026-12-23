@@ -32,8 +32,9 @@ F_NUMBER = 1.0
 LENS_T = 0.80              # [E]
 PIXEL = 5.8e-6             # m, 2 x 2 pixels of the IMX585 added together
 QE = 0.40                  # [E] at 850 nm
+PICTURE = 1 / 60           # s from one to the next
 EXPOSURE = 16e-3           # s
-READ = 1.6                 # [E] electrons, after adding four pixels
+READ = 1.4                 # electrons, after adding four pixels of 0.7 each: ZWO's figure for a camera with this sensor
 TARGET = 0.30              # reflectance [E]
 
 EXEMPT_IR, RG1_IR = 100.0, 570.0     # W/m2 at the eye, IEC 62471, for 1000 s and 100 s

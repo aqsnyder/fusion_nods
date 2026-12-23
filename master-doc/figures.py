@@ -74,7 +74,7 @@ def system_map():
     d.rect(352, 164, 180, 27, "#fff", INK, 3)
     d.text(360, 181.5, "blend both, add symbols", 10.6)
     d.box(554, 54, 96, 66, "Memory", ["LPDDR4,", "noise reduction"])
-    d.box(554, 136, 96, 66, "Motion", ["sensor, for", "later use"])
+    d.box(554, 136, 96, 66, "Motion", ["of the head, for", "noise reduction"])
     d.box(342, 214, 146, 92, "Microcontroller", ["buttons, light level,", "camera and screen", "settings, calibration,", "battery, updates"])
     d.box(500, 214, 150, 92, "Supplies", ["seven converters that", "start in a fixed order,", "whatever the firmware", "does"])
     d.path("M542 87H552", SOFT, 1.2, arrow=True)

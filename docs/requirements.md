@@ -37,7 +37,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.7 ms* in the FPGA and its links, plus what the screen adds). |
+| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.8 ms* in the FPGA and its links, plus what the screen adds). |
 | LAT-2 | Must | | Thermal path under 20 ms; design target *8-10 ms* with the Boson+ slaved to display sync. |
 | LAT-3 | Must | yes | No frame buffer in the low-light path to the eye. Sensors, displays and thermal core all run from one frame counter in the FPGA. |
 | LAT-4 | Must | yes | Latency is measured on the bench rig (LED and hot resistor in, photodiode on the eyepiece), not inferred. |
@@ -60,10 +60,10 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 |---|---|---|---|
 | LL-1 | Must | yes | Sony IMX585 mono, whole sensor (3840x2160) at 60 Hz over MIPI CSI-2, 4 lanes; 2x2 binned at night. |
 | LL-2 | Must | yes | Lens of about 6 mm, f/1.0, image circle at least 9.2 mm, sharp from 500 to 900 nm at one focus setting (Q-34). |
-| LL-3 | Must | yes | Clean 60 Hz image at *10 mlux* scene illumination (quarter moon). |
-| LL-4 | Should | yes | Usable image in clear starlight (*1 mlux*) with temporal noise reduction. |
+| LL-3 | Must | yes | Clean 60 Hz image at *10 mlux* scene illumination (quarter moon), with noise reduction over several pictures. |
+| LL-4 | Should | yes | Usable image in clear starlight (*1 mlux*) with noise reduction over several pictures. |
 | LL-5 | Must | | Both sensors exposed at the same instant from one sync source. |
-| LL-6 | Should | yes | 850 nm LED illuminator, PWM dimmed and strobed in the exposure window, within IEC 62471 exempt or RG1 limits. No lasers. |
+| LL-6 | Should | yes | 850 nm LED illuminator, dimmed by pulses that give every camera row the same light, within IEC 62471 exempt or RG1 limits. No lasers. |
 
 ## Display and eyepiece
 

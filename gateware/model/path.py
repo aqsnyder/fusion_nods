@@ -2,15 +2,14 @@
 import numpy as np
 
 import goggle as g
+import signs
 import tables
 
 
-def corrected(raw, black=tables.START["BLACK"], hot=tables.START["HOT"], smooth=0, gain=256, half=False):
-    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3200."""
-    x = np.maximum(raw.astype(np.float32) - black, 0)
-    n = np.maximum(np.maximum(x[:, :-4], x[:, 1:-3]), np.maximum(x[:, 3:-1], x[:, 4:]))
-    mid = x[:, 2:-2]
-    x[:, 2:-2] = np.where(mid > n + np.floor(n / 4) + hot, n, mid)
+def corrected(x, black=tables.START["BLACK"], smooth=0, gain=256, half=False):
+    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3200. Its bad pixels
+    are mended already, and its noise taken out."""
+    x = np.maximum(x.astype(np.float32) - black, 0)
     if half:
         x = np.repeat(np.repeat(x, 2, 0), 2, 1)[1:-1]
     s = smooth / 256
@@ -98,8 +97,8 @@ def lit(colour):
     return np.concatenate([half[:, ::-1], half], 1)
 
 
-def draw(where, camera, layer, mode):
-    """A screen, 1760 x 2560 x 3, from a corrected camera picture and the heat that lies over it."""
+def draw(where, camera, layer, mode, eye=0, sign=None):
+    """A screen, 1760 x 2560 x 3, from a corrected camera picture and the heat that lies over it, with the signs for the wearer if there are any."""
     out = np.empty((g.SCR_ROWS, g.SCR_COLS, 3), np.float32)
     for c, table in enumerate(tables.fusion_table(mode)):
         light = np.clip(cubic(camera, *where[c]), 0, 255)
@@ -107,8 +106,10 @@ def draw(where, camera, layer, mode):
         it = np.minimum(t.astype(int), 254)
         ft = t - it
         keep, add = table & 255, table >> 8
-        out[..., c] = lit(g.COLOURS[c]) * np.clip(light * (keep[it] * (1 - ft) + keep[it + 1] * ft + 1) / 256 + add[it] * (1 - ft) + add[it + 1] * ft, 0, 255)
-    return out
+        out[..., c] = np.clip(light * (keep[it] * (1 - ft) + keep[it + 1] * ft + 1) / 256 + add[it] * (1 - ft) + add[it + 1] * ft, 0, 255)
+    if sign:
+        signs.lay_over(out, *sign, eye)
+    return out * np.stack([lit(c) for c in g.COLOURS], -1)
 
 
 def look(screen, ax, ay, colour):

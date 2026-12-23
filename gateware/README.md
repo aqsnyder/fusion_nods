@@ -2,14 +2,16 @@
 
 The design for the FPGA, an Efinix Titanium Ti180 (J484). It owns every pixel from the sensors to the panels.
 
-**State, 2026-12-23: the picture path is written for both eyes and simulated at full size. No FPGA has run it.** What came out, with pictures:
+**State, 2026-12-23: everything between the cameras' receivers and the screens' transmitters is written for both eyes and simulated at full size, by
+day and by starlight. No FPGA has run it.** What came out, with pictures:
 [picture path simulation](https://aqsnyder.github.io/fusion_nods/picture-path.html). What each stage is for: [processing](../docs/processing.md).
 
 | | |
 |---|---|
-| Written and simulated | camera corrections with a 2 x 2 night mode, store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, screen timing, frame counter, light meter, the microcontroller's way in |
-| Not written | noise reduction over several pictures (the only user of the LPDDR4), a map of bad pixels and fixed pattern, symbols. The slow lines that board A leads through the FPGA because they are 1.8 V: I2C, supplies and resets of cameras and screens, the thermal core's serial line, the lights' strobes, the interrupt to the microcontroller |
-| Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the clocks, pins, place and route: the real answer to "is it fast enough" |
+| The picture | camera corrections with a list of bad pixels and a 2 x 2 night mode, noise reduction over several night pictures (the only user of the LPDDR4), store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, signs for the wearer, screen timing, frame counter, light meter, the microcontroller's way in |
+| The slow lines that board A leads through the FPGA because they are 1.8 V | I2C to cameras and screens, their supplies and resets, the thermal core's serial line, sync and reset, the lights' pulses, the interrupt to the microcontroller |
+| Not written | a correction for every single pixel, in case a warm sensor needs it (Q-87) |
+| Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the memory controller's start, the clocks, pins, place and route: the real answer to "is it fast enough" |
 
 ## Running it
 
@@ -17,9 +19,9 @@ Verilator 5 and Python 3.12 or newer. `apt install verilator`, then `pip install
 
 ```bash
 python3 check.py             # seconds: lint, register map, and whether the results below belong to this code
-python3 sim/run.py           # five minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
+python3 sim/run.py           # six minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
 python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
-python3 synth/count.py       # two minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
+python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
 python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
 ```
@@ -32,14 +34,16 @@ The workflow `gateware` does the first, second and fourth for every pull request
 ```text
 gateware/
   rtl/            the design, one folder per block
-    correct/        black level, hot pixels, night filter, gain, tone table, light meter; 2 x 2 pixels at night
+    correct/        bad pixels, black level, hot pixels, night filter, gain, tone table, light meter; 2 x 2 pixels at night
+    calm/           noise reduction at night: fetches the average of the last pictures from where the head has moved it, adds the new one, smooths
     lens_map/       store of the newest camera rows, and the lens correction for each eye and colour
     thermal/        capture of the core's pixels, contrast, laying heat over the camera's pixels, outline
-    fusion/         mixing low light and heat by a table for each mode, round field of view
+    fusion/         mixing low light and heat by a table for each mode, round field of view, signs for the wearer
     genlock/        the frame counter that starts cameras, thermal core and screens
+    control/        the slow lines: the order in which a camera comes up, I2C, the lights' pulses
     dsi_tx/         a finished row in the order in which the screen's two halves want it
     regs/           settings and tables from the microcontroller, over SPI
-    top/            one eye, both eyes, and what goes into the FPGA
+    top/            one eye, both eyes, and the whole FPGA but for Efinix's own cores
     common/         memories, delays, and the sizes that all share
   model/          the same path as an exact calculation, and the program that makes the tables for one goggle
   regs/           the register map: registers, tables and what can be read
@@ -51,13 +55,15 @@ gateware/
 
 ## Rules
 
-- **No whole picture in the way to the eye.** Neither low light nor heat goes through the LPDDR4 (LAT-3, D-75).
+- **No whole picture in the way to the eye.** Neither low light nor heat goes through the LPDDR4 (LAT-3, D-75). Noise reduction reads the pictures before from there,
+  but the new one never waits for them: what comes too late is left out (D-77).
 - **One clock, 148.5 MHz**, for everything between the receivers and the transmitters. It comes from the same oscillator as the cameras' clock (D-74).
 - **The first row of every picture is its uppermost.** Cameras and screens are set to it, because nothing here can turn a picture over.
 - **What belongs to one goggle stands in the tables**, not in the code: how each camera points, how the lens bends, where each eye's picture lies.
 - The register map is one set of files that makes both the RTL and the firmware's header.
 - Each block runs in simulation before it is used on hardware.
 - Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).
+- Everything is declared above the place where it is used. Verilator doesn't mind, Yosys refuses the rest.
 - Memories are written in one of the shapes of `rtl/common/ram.sv` and take two clocks from address to data, so that the block's own output register is used.
   A DSP block multiplies up to 19 x 18 bits, followed by a register.
 - On board A, set the memory's terminations and drive strengths in Efinity [as calculated](../hw/main-board/README.md#the-memory-lines-at-full-speed). The terminations start switched off.

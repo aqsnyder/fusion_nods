@@ -71,10 +71,15 @@ how stable TI's own control loop is.
 
 ## Before it is used
 
-- **Strobe timing.** TI recommends 100 Hz to 2 kHz for this driver's PWM dimming. A 60 Hz strobe is below that;
-  the driver starts in about 0.5 ms and shuts down fully after 36 ms off. Measure the turn-on delay (Q-46).
-- **Rolling shutter.** A strobe saves power only in the time all rows expose together. Otherwise the light must be
-  steady over the whole frame, or the picture shows bands.
+- **Strobe timing.** [TI recommends](https://www.ti.com/lit/ds/symlink/tps92200.pdf) 100 Hz to 2 kHz for this driver's
+  PWM dimming, and the FPGA's 1.5 kHz lies inside. In TI's own picture at 2 kHz the LED current needs *about 0.1 ms* to
+  rise and as long to fall, so below about a sixth of the time a pulse gives less light than its length says. The soft
+  start of 0.5 ms comes back only after a pause of 36 ms. One thing TI doesn't show: its pulses are above 1.4 V, ours go
+  from 0 V up to the level of 0.65 to 1.2 V. Measure that on a bench board (Q-46). If it doesn't work, the light stays on
+  without pulses and the level alone dims it.
+- **Rolling shutter.** The camera exposes its rows one after the other, and at night there is no moment when all of them
+  do. So the FPGA dims the light by 25 pulses in every picture, 1.5 kHz, and the exposure is a whole number of them.
+  Every row then gets the same light, and the picture shows no bands (D-79).
 - **Never plug an LED in live.** With no LED the output sits at the battery voltage.
 - **Heat.** With both channels on without a pause the board gives off *about 1.1 W*, most of it in U1. In still air
   that is far too hot (*over 150 K rise*). The housing model has a

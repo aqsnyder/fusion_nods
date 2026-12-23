@@ -8,6 +8,8 @@ package goggle_pkg;
   localparam int SCR_ROWS = 1760;           // of the screen's 2560
   localparam int THM_COLS = 640;
   localparam int THM_ROWS = 512;
+  localparam int NIGHT_COLS = 1920;         // what a camera sends at night, when it adds 2 x 2 pixels
+  localparam int NIGHT_ROWS = 1082;         // with one row more above and below than the picture has
 
   // A stretch of 64 pixels in one row: where it starts in the other picture, and how far each pixel moves on.
   typedef struct packed {
@@ -34,6 +36,28 @@ package goggle_pkg;
     for (int p = 0; p < 32; p++) all_weights[p] = weights(p);
   endfunction
   localparam weights_t [31:0] CUBIC = all_weights();
+
+  // 256 / n for the average over n pictures. A count of 0 is taken as 1
+  function automatic logic [31:0][8:0] shares();
+    for (int n = 0; n < 32; n++) shares[n] = 9'(256 / (n == 0 ? 1 : n));
+  endfunction
+  localparam logic [31:0][8:0] SHARE = shares();
+
+  // One port of the Ti180's memory controller, AXI4 with 512 bits, whole words only. The answer to a write is always taken
+  typedef struct packed {
+    logic         ar_valid;
+    logic [23:0]  ar_addr;
+    logic [2:0]   ar_len;                   // words less one
+    logic         r_ready, aw_valid;
+    logic [23:0]  aw_addr;                  // one word at a time
+    logic         w_valid;
+    logic [511:0] w_data;
+  } axi_out_t;
+  typedef struct packed {
+    logic         ar_ready, r_valid, r_last;
+    logic [511:0] r_data;
+    logic         aw_ready, w_ready, b_valid;
+  } axi_in_t;
 
   function automatic logic [7:0] clip8(input logic signed [15:0] x);
     clip8 = x < 0 ? 8'd0 : x > 255 ? 8'd255 : x[7:0];

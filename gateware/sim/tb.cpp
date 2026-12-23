@@ -2,12 +2,15 @@
 // to the second for the FPGA and 27 million for the thermal core.
 //
 //   tb --cfg words.bin --left camera.raw --right camera.raw --heat thermal.raw --frames 3 --out screens.raw --log log.txt
-//      [--then words.bin]... [--lost 5] [--half 1]
+//      [--then words.bin]... [--lost 5] [--half 1] [--shifts words.bin]
 //
 // A camera answers the sync with 2162 rows of 3840 pixels, the first and the last of them beyond the picture. The thermal core answers
 // with 512 rows of 640, delayed as in its data sheet; from frame `lost` on it no longer does. Frame number `frames` is written out,
 // and when each row went in and came out. For each `then` the words are written during the pause after a frame, as when the wearer
 // chooses another picture, and the frame after it is written out as well. With --half the cameras add 2 x 2 pixels: 1082 rows of 1920.
+// A camera's file may hold several pictures, which come one after the other; the last one stays. --shifts holds 2 x 135 words for each of
+// them, how far every tile has moved, and they are written shortly before the picture begins.
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -16,6 +19,7 @@
 #include <vector>
 
 #include "Vgoggle.h"
+#include "memory.h"
 #include "verilated.h"
 
 static const int CAM_COLS = 3840, CAM_ROWS = 2162, CAM_ROW = 1100, CAM_FIRST = 24;
@@ -54,12 +58,13 @@ struct Rows {
 
 struct Camera {
   std::vector<uint16_t> px;
+  int pictures = 0, now = -1;                           // in the file, and which one of them comes
   int64_t start = -1;                                   // clock of its first row
   Rows in{0};
 };
 
 int main(int argc, char **argv) {
-  std::string name[2], hot, out, log;
+  std::string name[2], hot, out, log, moved;
   std::vector<std::string> cfg;
   int frames = 3, lost = 1 << 30, half = 0;
   for (int i = 1; i + 1 < argc; i += 2) {
@@ -67,7 +72,7 @@ int main(int argc, char **argv) {
     if (k == "--cfg" || k == "--then") cfg.push_back(v); else if (k == "--left") name[0] = v; else if (k == "--right") name[1] = v;
     else if (k == "--heat") hot = v; else if (k == "--frames") frames = atoi(v.c_str()); else if (k == "--out") out = v;
     else if (k == "--log") log = v; else if (k == "--lost") lost = atoi(v.c_str());
-    else if (k == "--half") half = atoi(v.c_str());
+    else if (k == "--half") half = atoi(v.c_str()); else if (k == "--shifts") moved = v;
     else { fprintf(stderr, "what is %s?\n", k.c_str()); return 1; }
   }
   std::vector<std::vector<uint32_t>> words;
@@ -76,9 +81,17 @@ int main(int argc, char **argv) {
   Camera cam[2];
   const int cols = half ? CAM_COLS / 2 : CAM_COLS, rows = half ? CAM_ROWS / 2 + 1 : CAM_ROWS, clocks = half ? 2 * CAM_ROW : CAM_ROW;
   for (int e = 0; e < 2; e++) {
-    cam[e].px = load<uint16_t>(name[e].c_str(), size_t(cols) * rows);
+    cam[e].px = load<uint16_t>(name[e].c_str(), 0);
+    cam[e].pictures = cam[e].px.size() / (size_t(cols) * rows);
+    if (!cam[e].pictures) { fprintf(stderr, "%s is too small\n", name[e].c_str()); return 1; }
     cam[e].in.rows = rows;
   }
+  std::vector<uint32_t> shifts;
+  if (!moved.empty()) shifts = load<uint32_t>(moved.c_str(), 0);
+  static const int TILES = 135, FRAME = 2475000;
+  int64_t began = -1;                                   // when the cameras were last told to begin, and how often
+  int pictures = 0;
+  Memory mem[2];
   auto heat = load<uint16_t>(hot.c_str(), size_t(THM_COLS) * THM_ROWS);
   std::vector<uint8_t> screen(size_t(2) * SCR_ROWS * SCR_COLS * 3), ok(size_t(2) * SCR_ROWS * 960);
   FILE *f = fopen(out.c_str(), "wb");
@@ -100,7 +113,11 @@ int main(int argc, char **argv) {
   while (shown[0] < last || shown[1] < last || ended < 2) {
     // What the FPGA gives out before this clock's edge
     if (t > 20) {
-      if (top->cam_vs && !vs) for (int e = 0; e < 2; e++) cam[e].start = t + int64_t(CAM_FIRST) * CAM_ROW + 7 * e;
+      if (top->cam_vs && !vs) {
+        for (int e = 0; e < 2; e++) { cam[e].start = t + int64_t(CAM_FIRST) * CAM_ROW + 7 * e; cam[e].now = std::min(pictures, cam[e].pictures - 1); }
+        began = t;
+        pictures++;
+      }
       if (top->heat_sync && !sync && ++asked < lost) thm.push_back(thm_tick + THM_DELAY + int64_t(THM_BLANK) * THM_LINE);
       vs = top->cam_vs;
       sync = top->heat_sync;
@@ -132,10 +149,20 @@ int main(int argc, char **argv) {
         gx[e]++;
       }
     }
+    for (int e = 0; e < 2; e++)
+      mem[e].edge(t, top->ar_valid >> e & 1, top->ar_addr >> 24 * e & 0xffffff, top->ar_len >> 3 * e & 7, top->r_ready >> e & 1,
+                  top->aw_valid >> e & 1, top->aw_addr >> 24 * e & 0xffffff, top->w_valid >> e & 1, &top->w_data[16 * e]);
     top->clk = 1;
     top->eval();
 
     // What it is given after the edge
+    top->ar_ready = mem[1].ar_ready << 1 | mem[0].ar_ready;
+    top->r_valid = mem[1].r_valid << 1 | mem[0].r_valid;
+    top->r_last = mem[1].r_last << 1 | mem[0].r_last;
+    top->aw_ready = mem[1].aw_ready << 1 | mem[0].aw_ready;
+    top->w_ready = mem[1].w_ready << 1 | mem[0].w_ready;
+    top->b_valid = mem[1].b_valid << 1 | mem[0].b_valid;
+    for (int e = 0; e < 2; e++) mem[e].give(&top->r_data[16 * e]);
     if (t == 10) top->rst = 0;
     top->we = 0;
     if (t > 12 && w < words[set].size()) {
@@ -143,6 +170,11 @@ int main(int argc, char **argv) {
       top->a = words[set][w];
       top->d = words[set][w + 1];
       w += 2;
+    } else if (began >= 0 && t - began >= FRAME - 1000 && t - began < FRAME - 1000 + 2 * TILES && size_t(pictures + 1) * 2 * TILES <= shifts.size()) {
+      int i = t - began - (FRAME - 1000);
+      top->we = 1;
+      top->a = 6 << 16 | (i / TILES) << 8 | (i % TILES / 15) << 4 | i % TILES % 15;
+      top->d = shifts[size_t(pictures) * 2 * TILES + i];
     }
     for (int e = 0; e < 2; e++) {
       int f = top->cam_frame & ~(1 << e), r = top->cam_row & ~(1 << e), v = top->cam_valid & ~(1 << e);
@@ -153,7 +185,7 @@ int main(int argc, char **argv) {
         int b = c - 20;                                 // four pixels in ten of eleven clocks
         if (b >= 0 && b % 11 != 10 && b / 11 * 10 + b % 11 < cols / 4) {
           int beat = b / 11 * 10 + b % 11;
-          const uint16_t *p = &cam[e].px[size_t(row) * cols + beat * 4];
+          const uint16_t *p = &cam[e].px[(size_t(cam[e].now) * rows + row) * cols + beat * 4];
           uint64_t d = uint64_t(p[0]) | uint64_t(p[1]) << 12 | uint64_t(p[2]) << 24 | uint64_t(p[3]) << 36;
           v |= 1 << e;
           if (e == 0) { top->cam_px[0] = uint32_t(d); top->cam_px[1] = (top->cam_px[1] & 0xffff0000u) | uint32_t(d >> 32); }
@@ -183,8 +215,8 @@ int main(int argc, char **argv) {
     top->eval();
     t++;
   }
-  uint32_t status[6];                                   // regs/status.csv
-  for (int a = 0; a < 6; a++) {
+  uint32_t status[8];                                   // regs/status.csv
+  for (int a = 0; a < 8; a++) {
     top->a = a;
     for (int i = 0; i < 2; i++) { top->clk = 1; top->eval(); top->clk = 0; top->eval(); }
     status[a] = top->q;
@@ -192,7 +224,9 @@ int main(int argc, char **argv) {
 
   fclose(f);
   f = fopen(log.c_str(), "w");
-  fprintf(f, "clocks %lld\nlate %u\nlight0 %u\nlight1 %u\n", (long long)t, status[1], status[4], status[5]);
+  fprintf(f, "clocks %lld\nlate %u\nlight0 %u\nlight1 %u\npictures %u\npast_late %u\naverages %u\n", (long long)t, status[1], status[4], status[5], status[6],
+          status[7] & 0xffffff, status[7] >> 30);
+  fprintf(f, "memory %lld\n", (long long)(mem[0].read_words + mem[0].written_words + mem[1].read_words + mem[1].written_words));
   thm_in.print(f, "heat", went[0][SCR_ROWS / 2]);
   for (int e = 0; e < 2; e++) {
     cam[e].in.print(f, e ? "in1" : "in0", went[e][SCR_ROWS / 2]);

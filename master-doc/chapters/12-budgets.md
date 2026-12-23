@@ -25,7 +25,7 @@ Four cells and not two, because an AN/PVS-31A runs at least 8 hours on its batte
 {{ page_table("docs/processing.md", "Latency budget", nth=0, cls="tight") }}
 {{ page_table("docs/processing.md", "Latency budget", nth=1, cls="tight") }}
 
-One row takes 7.4 µs. The low-light picture is at most 0.7 ms behind the world, plus whatever the screen adds of its own (Q-14). Heat is older, because the thermal core itself takes about 8 ms.
+One row takes 7.4 µs. The low-light picture is at most 0.7 ms behind the world, 0.8 ms at night, plus whatever the screen adds of its own (Q-14). Heat is older, because the thermal core itself takes about 8 ms.
 
 **How it will be measured:** a light and a hot resistor in front of the cameras, a light sensor at the eyepiece, an oscilloscope on both. This rig is one of the first things to be built.
 
