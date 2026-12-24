@@ -93,6 +93,10 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
   [while PA9 and PA10 are high](https://community.st.com/t5/stm32-mcus-products/disabling-the-pull-down-on-pb6-ucpd1-cc1-via-pa9/m-p/57998), which on board A is the serial line to the FPGA at rest.
 - **`SYS_PG` and `CDONE` come at 1.8 V,** too little for an input of this chip to be sure of a high level. Both are measured with a converter instead.
 - **The settings lie beside the calibration,** in the second half of the flash. While a page of the settings is erased, 22 ms, reading the calibration would stop the processor. So whatever reads it waits.
+- **The chip has no crystal.** By itself its clock may be [0.75 % slow or 0.5 % fast, and 1 % more either way between 0 and 85 °C](https://community.st.com/stm32-mcus-products-25/stm32g431-hsi16-are-fhsi16-at30-0c-and-dtemp-hsi16-additive-ds12589-rev-2-table-44-168177);
+  for -40 °C the simulation takes *3 % slow*. The FPGA has a crystal. So `app/picture.c` counts how long a picture lasts and goes by that, or the last shifts of each picture would come too late.
+- **The gauge's own time to empty** goes by [its mean current over 15 s](https://www.ti.com/lit/ug/sluuc81/sluuc81.pdf), which begins at nothing: a few seconds after the start it is four times too long. So
+  `app/battery.c` works the time out from the charge that is left, and from what the goggle takes with a picture on.
 - **The chip's own faults** that matter here are in ST's [errata sheet](https://www.st.com/resource/en/errata_sheet/es0430-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf); `port/stm32g474/board.c` says where it goes round one.
 
 ## What real parts have to show

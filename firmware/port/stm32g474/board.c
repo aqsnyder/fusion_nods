@@ -60,8 +60,8 @@ static void time_begins(void) {
 
 uint32_t port_now(void) { return TIM2->CNT; }
 
-static void wait(uint32_t us) {
-    for (uint32_t from = port_now(); port_now() - from <= us;) {}
+static void wait(uint32_t us) {                 /* at least that long, also when the clock is a little fast */
+    for (uint32_t from = port_now(); port_now() - from <= us + us / 16 + 1;) {}
 }
 
 void lines_call(void) {

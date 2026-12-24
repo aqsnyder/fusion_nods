@@ -8,7 +8,8 @@
 struct gauge {
     bool there;                                 /* it has answered lately */
     float celsius, volts, amperes;              /* a negative current leaves the battery */
-    int percent, minutes;                       /* until it is empty, at the mean current of late; -1: not known */
+    float left;                                 /* ampere-hours */
+    int percent;                                /* -1: not known */
 };
 extern struct gauge gauge;
 void gauge_poll(void);                          /* asks once a second */

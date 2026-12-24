@@ -20,7 +20,10 @@ static atomic_uint calls;                       /* the interrupt's: how many hav
 static atomic_uint called;
 static unsigned seen;
 static uint32_t irq, sync, coming;              /* the last interrupt, the sync after it, and the number of the picture that begins there */
-static float us = 1e6f / 60;                    /* for a picture, as port_now counts them */
+/* For a picture, as port_now counts them. The FPGA has a crystal, this chip has none, and in the cold its clock may be 3 % slow. Then the last
+ * shifts of each picture would come too late if it went by its own time */
+static float us = 1e6f / 60;
+static int beats;                               /* pictures in a row by which that is known */
 static bool numbered, looked = true, broken;
 static int row = TILE_ROWS;
 static unsigned cameras;
@@ -41,6 +44,7 @@ void picture_start(void) {
     seen = atomic_load(&calls);
     irq = port_now();
     numbered = broken = false;
+    beats = 0;
     looked = true;
     row = TILE_ROWS;
     still.since = still.over = 1;
@@ -77,8 +81,9 @@ static void begins(void) {
     uint32_t when = atomic_load_explicit(&called, memory_order_relaxed);
     unsigned n = atomic_load(&calls);
     float period = (when - irq) / (float)(n - seen);
-    if (numbered && fabsf(period - us) < 300) {
-        us += (period - us) / 16;
+    if (numbered && fabsf(period * 60e-6f - 1) < 0.045f) {
+        beats += beats < 16;
+        us += (period - us) / beats;
         motion_beat(us);
     }
     coming += n - seen;

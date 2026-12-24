@@ -60,6 +60,7 @@ What is set stays, also when the battery is taken out.
 | **A shot, or another flash** | One bright picture alone doesn't count, so those after it are no darker | Eight flashes, each a thousand times as bright as the scene: no change |
 | **The head holds still in the dark** | Exposures of two or four pictures (D-82), and back as soon as it moves | Four pictures all the time at rest, one all the time when the head moves |
 | **In aim mode** | The thermal core has to wait with its own corrections, which freeze the heat for a moment (THM-6) | |
+| **The infrared light goes on** | The hours left change in one step to what they are with it, and back when it goes off | After 5 s, within *3 %* of the truth |
 | **Half an hour of battery left** | The battery's sign blinks | At 30 minutes |
 | **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
 | **Too hot** | The infrared lights dim by their own sensor from 70 °C on, the screens step by step from 10 °C below their limit | In air of 30 °C both lights settle at *79 °C* and half their power |
@@ -90,7 +91,7 @@ allow, such as a supply taken away too early.
 
 | Simulated goggle | What it is for |
 |---|---|
-| The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts |
+| The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
 | The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,337 things happen, within *0.01 ms*, and all 24,226 words of the FPGA's tables agree |
 | The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,337 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
@@ -99,12 +100,17 @@ allow, such as a supply taken away too early.
 | How long until both eyes see? | *1.1 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
 | Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.2 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.8 pixels* of the exact calculation on average (rms), 2 at most |
-| How busy is the processor? | *23 to 30 %* of its time |
+| How busy is the processor? | *22 to 30 %* of its time |
 | Does it fit? | 47 of 256 KB of flash, and 83 KB of another 256 for this goggle's own tables. 39 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
-**What went wrong first, and is corrected:** the settings were written into the flash every six seconds, which would have worn it out after some 2,000 hours. Erasing an old page of them held up everything for
-22 ms. And a single flash of light made the next picture ten times too dark.
+**What went wrong first, and is corrected:**
+
+- The settings were written into the flash every six seconds, which would have worn it out after some 2,000 hours.
+- Erasing an old page of them held up everything for 22 ms.
+- A single flash of light made the next picture ten times too dark.
+- Just after the start the sign promised four times too many hours, because the pack's gauge begins its average with the current of a goggle that is off.
+- The microcontroller has no crystal, and at -40 °C its clock may be *3 % slow*. Then one in nine of the shifts for the noise reduction came too late. Now it keeps time by the pictures of the FPGA, which has a crystal.
 
 {: .guess }
 All of this is a simulation, and its parts behave as their makers describe them, or as we guess where they don't say. What only real parts can show stands below.

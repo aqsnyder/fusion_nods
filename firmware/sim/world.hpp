@@ -181,9 +181,11 @@ struct Core {
 struct Battery {
   double full = 65 * 3600, energy = full, celsius = 20;                 // joules that can be used
   bool plugged = true, gauge = true;
-  double watts = 0, mean = 5;
+  double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
   double share() const { return std::max(0.0, energy / full); }
-  double volts() const;
+  double rest(double share) const;                      // volts without a load
+  double volts() const { return rest(share()) - watts / rest(share()) * 0.06; }
+  double charge() const;                                // ampere-hours that are left
 };
 
 // The FPGA, either way
@@ -203,7 +205,8 @@ struct Chip {
 
 struct World {
   double t = 0;
-  double fast = 1.006;                                  // the microcontroller's clock against the true time: 1 % is allowed
+  double fast = 1.006;                                  // the microcontroller's clock against the true time
+  static constexpr double SLOWEST = 0.971, FASTEST = 1.021;                     // at -40 and at 125 degrees, with the worst chip
   double slept = 0, cost = 25;                          // us in deep sleep, when its clock stands still; us of work for each turn of its loop
   Complaints complaints;
   std::mt19937 random{1};

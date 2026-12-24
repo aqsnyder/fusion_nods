@@ -107,7 +107,8 @@ std::vector<uint8_t> World::gauge(uint8_t device, uint8_t command, size_t bytes)
   word(0x06, (battery.celsius + 273.15) * 10);
   word(0x08, battery.volts() * 1000);
   word(0x0c, -battery.watts / battery.volts() * 1000);
-  word(0x16, std::min(battery.energy / battery.mean / 60, 65534.0));
+  word(0x10, battery.charge() * 1000);
+  word(0x16, std::min(battery.charge() * battery.volts() / battery.mean * 60, 65534.0));      // TI: "average current value with a time constant of 15 s"
   word(0x2c, battery.share() * 100);
   for (size_t i = 0; i < bytes; i++) answer.push_back(map[(command + i) & 255]);
   return answer;
@@ -245,7 +246,7 @@ void World::slow_things() {
   if (led > -273) led += (board + 12 * lamps - led) * dt / 40;
   core.celsius = board + 8;
   battery.watts = 0.01 + (runs ? 4.0 + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1 : 0) + 1.1 * lamps : 0);
-  battery.mean += (battery.watts - battery.mean) * dt / 60;
+  battery.mean += (battery.watts - battery.mean) * dt / 15;
   battery.energy -= battery.watts * dt;
   each_ms();
 }
@@ -406,11 +407,14 @@ void Core::frame() {
   line_free = at;
 }
 
-double Battery::volts() const {
+double Battery::rest(double x) const {
   static const double s[] = {0, 0.05, 0.1, 0.4, 0.75, 1}, v[] = {5.6, 6.4, 6.9, 7.3, 7.8, 8.3};
-  double x = share();
   int i = 1;
   while (i < 5 && x > s[i]) i++;
-  double o = v[i - 1] + (v[i] - v[i - 1]) * (x - s[i - 1]) / (s[i] - s[i - 1]);
-  return o - watts / o * 0.06;
+  return v[i - 1] + (v[i] - v[i - 1]) * (x - s[i - 1]) / (s[i] - s[i - 1]);
+}
+double Battery::charge() const {
+  double coulombs = 0;
+  for (int i = 0; i < 40; i++) coulombs += energy / 40 / rest(share() * (i + 0.5) / 40);
+  return coulombs / 3600;
 }

@@ -534,7 +534,7 @@ static int signs() {
   w.run(4);
   shows("A fault, here the left camera", "LEFT OUT");
   w.camera[0].broken = false;
-  w.battery.energy = w.battery.watts * 15 * 60;
+  w.battery.energy = w.battery.watts * 25 * 60;
   w.run(4);
   w.until([&] { return w.sign()[0] == '.'; }, 2);
   w.until([&] { return w.sign()[0] == '#'; }, 2);
@@ -736,16 +736,44 @@ static int faults() {
   return w.finish();
 }
 
+// Does the sign tell the truth about the hours left, at once and calmly? Then the warning, and the end
 static int battery_runs_out() {
   Goggle w;
   w.light[0] = w.light[1] = 8;
-  w.begin();
-  expect(!battery.low && battery.minutes > 300, "a full battery lasts %d:%02d hours", battery.minutes / 60, battery.minutes % 60);
+  auto truth = [&] { return w.battery.energy / w.battery.watts / 60; };
+  auto watched = [&](const char *when, int seconds, int changes_at_most) {
+    double off = 0;
+    int changes = 0, was = battery.minutes;
+    for (int i = 0; i < seconds; i++, was = battery.minutes) {
+      w.run(1);
+      off = std::max(off, fabs(battery.minutes / truth() - 1));
+      changes += battery.minutes != was;
+    }
+    expect(off < 0.12 && changes <= changes_at_most, "%s it says %d:%02d, all the time within %.0f %% of the truth, with %d changes in %d s", when,
+           battery.minutes / 60, battery.minutes % 60, 100 * off, changes, seconds);
+  };
+  w.start();
+  w.run(0.2);
+  w.press(3, 1.2);
+  w.until([&] { return w.both(); }, 5);
+  w.run(4);                                             // until the thermal core runs, too
+  watched("full,", 60, 2);
+  number("minutes_when_full", battery.minutes);
+  keep.power = 3;                                       // the flood light at its brightest: half the time
+  w.press(2, 1.2);
+  w.run(5);
+  watched("with the flood light", 40, 2);
+  w.press(2, 1.2);
+  w.run(5);
+  watched("without it", 40, 2);
+  w.battery.energy = w.battery.full * 0.4;
+  w.run(2);
+  watched("less than half full,", 10, 1);
   w.battery.energy = w.battery.watts * 31 * 60;
   w.run(2);
   expect(!battery.low, "31 minutes left: no warning yet");
   double s = w.until([&] { return battery.low; }, 200);
-  expect(s >= 0, "warned with %d minutes left", battery.minutes);
+  expect(s >= 0 && fabs(truth() - 30) < 4, "warned with %d minutes left, in truth %.0f", battery.minutes, truth());
   int on = 0, off = 0;
   for (int i = 0; i < 40; i++) { w.run(0.1); (w.sign()[0] == '#' ? on : off)++; }
   expect(on > 12 && off > 12, "its sign blinks");
@@ -820,6 +848,7 @@ static int cold() {
   Goggle w;
   w.air = w.board = w.pods = w.battery.celsius = -40;
   w.led = -40;
+  w.fast = Goggle::SLOWEST;
   w.light[0] = w.light[1] = 8;
   w.start();
   w.press(3, 1.2);
@@ -834,6 +863,7 @@ static int hot() {
   Goggle w;
   w.air = 49;
   w.board = w.pods = 60;
+  w.fast = Goggle::FASTEST;
   w.light[0] = w.light[1] = 8;
   w.begin();
   int before = w.screen[0].level;
@@ -924,6 +954,7 @@ static int chance() {
   auto roll = [&](int n) { return (int)(dice() % (unsigned)n); };
   auto between = [&](double a, double b) { return a + (b - a) * dice() / 4294967296.0; };
   w.wraps = between(1, 400) * SECOND;
+  w.fast = seed % 2 ? Goggle::SLOWEST : Goggle::FASTEST;
   w.light[0] = w.light[1] = 8;
   w.begin();
   int lost = 0, seen_off = 0;
