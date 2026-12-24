@@ -484,6 +484,15 @@ static int trial() {
     for (int i = 0; i < 10 && !how && is.place == 1 && is.on; i++) how = lives(w, false, 2);
     expect(!how && is.place == 1 && is.on, "and it comes on again after each of ten new batteries");
   }
+  {
+    Update w(a);
+    w.puts(1, 2, b.program[1], b.calibration, 2, b.design, false);
+    w.camera[1].broken = true;
+    is = {};
+    int how = lives(w, true, 15), n = 1;
+    while (!how && is.place == 1 && !is.proven && n < 20) { how = lives(w, false, 15); n++; }
+    expect(!how && is.place == 0 && n == TRIES + 1, "one that only brings one eye to life is given up after %d starts", n - 1);
+  }
   for (auto [kind, what] : {std::pair{STRANGE_DESIGN, "a design that doesn't know our registers"}, {(Kind)0, "a design that the FPGA doesn't take"}}) {
     Update w(a);
     Set c(3, Setup::LITTLE, STRANGE_DESIGN);

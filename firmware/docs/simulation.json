@@ -1,6 +1,6 @@
 {
  "about": "Results of firmware/sim/run.py",
- "firmware": "d561bd62e524b8bd",
+ "firmware": "38e34729c0021e7f",
  "tests": {
   "same": {
    "events": 2337,

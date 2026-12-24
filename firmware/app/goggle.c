@@ -38,7 +38,7 @@ static bool dozes;                              /* it is off only because it was
 static bool pressed;                            /* it was switched on by the keys, and not by itself */
 static bool away, half;                         /* flipped up; tables half loaded */
 static bool asked;                              /* the FPGA's first design was told to load the big one */
-static bool proven;                             /* this program has shown a picture for a while, now or before. Until then it is on trial (place.h) */
+static bool proven;                             /* this program has shown both eyes a picture for a while, now or before. Until then it is on trial (place.h) */
 static enum { STEADY, FILLS } change;           /* between day and night */
 static bool night;
 static int failures;
@@ -192,7 +192,7 @@ static void mind(void) {
     if (t > 100 * MS && !picture_lives()) { fail("the FPGA is gone"); return; }
     if (t > GOOD_AFTER) {
         failures = 0;
-        if (!proven && cameras_see() && screens_run()) {                        /* writing it holds up everything for a tenth of a millisecond */
+        if (!proven && cameras_see() == 3 && screens_run() == 3) {              /* writing it holds up everything for a tenth of a millisecond */
             place_mark(port_place(), MARK_PROVEN);
             proven = true;
         }
