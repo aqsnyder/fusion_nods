@@ -9,8 +9,9 @@
 #include <stdint.h>
 
 #include "place.h"
+#include "port.h"
 
-enum { LOADER_VERSION = 1, BOARD = 1 };         /* BOARD: what the program finds round it. Another number as soon as an old program can't run any more */
+enum { LOADER_VERSION = 1 };
 enum { PIECE = 4096 };                          /* bytes, the most in one answer */
 
 enum what { HELLO, PROGRAM_A, PROGRAM_B, CALIBRATION, DESIGN };

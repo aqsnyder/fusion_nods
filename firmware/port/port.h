@@ -7,6 +7,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/* The board that a program is built for. The loader refuses an update for another one. As soon as an old program can't run any more on a new board
+ * A, that one gets another number */
+enum { BENCH = 0, BOARD_A = 1 };                        /* BENCH: a bought board with the same chip, wired to the FPGA's development kit (docs/bench.md) */
+#ifndef BOARD                                           /* build.py names it */
+#define BOARD BOARD_A
+#endif
+
 enum port_out { PWR_EN, POD_L_PWR, POD_R_PWR, CORE_EN, CRESET_N, ILLUM_ARM, USB_SEL, PORT_OUTS };
 enum port_in { KEY_FRONT, KEY_REAR, KEY_LOWER, SYS_PG, CDONE, ON_USB, PORT_INS };       /* a pressed key is true */
 enum port_volts { BATTERY, LIGHT_TEMP };

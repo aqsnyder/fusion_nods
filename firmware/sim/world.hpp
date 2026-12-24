@@ -243,6 +243,7 @@ struct World {
   double air = 20, board = 20, pods = 20, led = 20;     // degrees
   bool keys[3] = {};
   bool on_usb = false;
+  bool bought = false;                                  // the bench: a bought board, whose crystal hangs on PF0 and PF1, and an FPGA that already holds its design
 
   bool pin[PORT_OUTS] = {};
   bool fpga_may() const { return good() && pin[CRESET_N]; }

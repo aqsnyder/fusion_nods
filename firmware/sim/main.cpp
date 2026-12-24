@@ -78,6 +78,7 @@ struct Setup : World {
     std::copy(design.begin(), design.end(), &store.bytes[Store::SLOTS[slot]]);
   }
   Setup() {
+    bought = given.count("bought");
     bool bench = given.count("bench");                  // as it is put on a new board: one image, and no first design, so the FPGA loads the big one by itself
     auto first = bitstream(bench ? BIG_DESIGN : FIRST_DESIGN, LITTLE, 1), whole = bench ? file(given["bench"]) : std::vector<uint8_t>();
     std::copy(first.begin(), first.end(), store.bytes.begin());
@@ -1118,7 +1119,7 @@ int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"keys", keys}, {"signs", signs}, {"stow", stow},
     {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
-    {"doze", doze}, {"crash", crash}, {"bench", bench},
+    {"doze", doze}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else
     {"speed", speed}, {"cuts", cuts}, {"line", line}, {"refusals", refusals}, {"choice", choice}, {"trial", trial}, {"wire", wire},
 #endif

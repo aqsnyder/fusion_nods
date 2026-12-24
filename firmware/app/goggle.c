@@ -27,6 +27,7 @@
 /* us */
 enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
        BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250 };
+enum { EYES = BOARD == BENCH ? 1 : 3 };         /* that a new version has to give a picture: the bench begins with the left one */
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
@@ -38,7 +39,7 @@ static bool dozes;                              /* it is off only because it was
 static bool pressed;                            /* it was switched on by the keys, and not by itself */
 static bool away, half;                         /* flipped up; tables half loaded */
 static bool asked;                              /* the FPGA's first design was told to load the big one */
-static bool proven;                             /* this program has shown both eyes a picture for a while, now or before. Until then it is on trial (place.h) */
+static bool proven;                             /* this program has given the EYES a picture for a while, now or before. Until then it is on trial (place.h) */
 static enum { STEADY, FILLS } change;           /* between day and night */
 static bool night;
 static int failures;
@@ -192,7 +193,7 @@ static void mind(void) {
     if (t > 100 * MS && !picture_lives()) { fail("the FPGA is gone"); return; }
     if (t > GOOD_AFTER) {
         failures = 0;
-        if (!proven && cameras_see() == 3 && screens_run() == 3) {              /* writing it holds up everything for a tenth of a millisecond */
+        if (!proven && (cameras_see() & screens_run() & EYES) == EYES) {        /* writing it holds up everything for a tenth of a millisecond */
             place_mark(port_place(), MARK_PROVEN);
             proven = true;
         }
