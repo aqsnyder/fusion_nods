@@ -16,6 +16,5 @@ bool picture_fresh(void);                       /* the interrupt has only just c
 bool picture_lives(void);                       /* interrupts come, and the FPGA answers */
 void picture_cameras(unsigned cameras);         /* whose pictures come: bits 0 and 1 */
 const struct fpga_status *picture_status(void); /* as the FPGA was in the last picture */
-uint32_t picture_count(void);
 
 #endif

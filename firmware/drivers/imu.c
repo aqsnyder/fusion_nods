@@ -11,7 +11,6 @@ enum { READ = 0x80, IT_IS = 0x70 };
 enum { WAITING = 64 };
 static struct imu_sample ring[WAITING];
 static atomic_uint in, out;
-static unsigned lost;
 
 static uint8_t get(uint8_t r) {
     uint8_t o[2] = {READ | r}, i[2];
@@ -49,7 +48,7 @@ void imu_calls(uint32_t when) {
     uint8_t o[15] = {READ | OUT_TEMP}, i[15];
     unsigned n = atomic_load_explicit(&in, memory_order_relaxed);
     port_imu(o, i, sizeof o);
-    if (n - atomic_load_explicit(&out, memory_order_acquire) == WAITING) { lost++; return; }
+    if (n - atomic_load_explicit(&out, memory_order_acquire) == WAITING) return;           /* no room, so this one is lost */
     struct imu_sample *s = &ring[n % WAITING];
     s->when = when;
     for (int k = 0; k < 7; k++) s->raw[k] = (int16_t)(i[1 + 2 * k] | i[2 + 2 * k] << 8);
@@ -62,8 +61,4 @@ bool imu_next(struct imu_sample *s) {
     *s = ring[n % WAITING];
     atomic_store_explicit(&out, n + 1, memory_order_release);
     return true;
-}
-
-unsigned imu_lost(void) {
-    return lost;
 }

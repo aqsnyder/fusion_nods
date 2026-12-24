@@ -30,7 +30,7 @@ enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MO
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
 
-static enum goggle_phase phase;
+static enum phase { IS_OFF, SUPPLY, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
 static uint32_t since, second, hung, on_since[3];       /* when this phase began; the last full second; it was flipped up; left, right and heat were last there */
 static bool on;                                 /* the wearer wants it on */
 static bool dozes;                              /* it is off only because it was flipped up for a while: the motion sensor watches */
@@ -41,9 +41,7 @@ static bool night;
 static int failures;
 static float pods;                              /* degrees C, about, at the screens */
 
-enum goggle_phase goggle_phase(void) { return phase; }
-
-static void go(enum goggle_phase p) {
+static void go(enum phase p) {
     phase = p;
     since = port_now();
 }
@@ -54,18 +52,23 @@ static void fail(const char *what) {
     failures += failures < 6;
     port_say(what);
     port_set(CRESET_N, false);
-    go(GOGGLE_STOPS);
+    go(STOPS);
+}
+
+static void stop(const char *why) {
+    port_say(why);
+    motion_zero(keep.zero);
+    go(STOPS);
 }
 
 static void switch_off(const char *why) {
-    port_say(why);
     on = false;
     keep.on = false;
-    go(GOGGLE_STOPS);
+    stop(why);
 }
 
 void goggle_start(void) {
-    go(GOGGLE_OFF);
+    go(IS_OFF);
     if (!unit_open()) {
         port_say("no calibration");             /* nothing that it could show */
         return;
@@ -78,7 +81,7 @@ void goggle_start(void) {
 
 /* What it has to do takes less than a third of the processor's time. Asked while interrupts wait, so that none is missed */
 static uint32_t rest(void) {
-    uint32_t left = phase == GOGGLE_RUNS || phase == GOGGLE_STOPS ? picture_waits() : REST;
+    uint32_t left = phase == RUNS || phase == STOPS ? picture_waits() : REST;
     return left < REST ? left : REST;
 }
 
@@ -101,7 +104,7 @@ static void off(void) {
         motion_start(keep.zero);
         if (pressed) motion_is_down(SHOWS);
         pressed = false;
-        go(GOGGLE_SUPPLY);
+        go(SUPPLY);
     } else if (keep_done() && keys_quiet()) port_sleep();
     else port_rest(rest);
 }
@@ -115,7 +118,7 @@ static void configures(void) {
             fpga_forget();
             tables_begin(TABLES_COMMON);
             half = false;
-            go(GOGGLE_LOADS);
+            go(LOADS);
             return;
         }
     }
@@ -150,7 +153,7 @@ static void loads(void) {
     second = port_now();
     for (int i = 0; i < 3; i++) on_since[i] = second;
     keep.on = true;
-    go(GOGGLE_RUNS);
+    go(RUNS);
 }
 
 /* The pods warm up and cool down slowly with the housing, in which the motion sensor lies. When it gets too hot for the screens they are dimmed
@@ -160,7 +163,7 @@ static void every_second(void) {
     float over = pods - (unit->screen_most - 10);
     menu_most_bright(over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f)));
     if (!motion_lives()) imu_start(IMU_RUNS);
-    motion_new_zero(keep.zero);
+    if (motion_lay()) motion_zero(keep.zero);   /* it changes all the time, and the flash wears out */
 }
 
 static unsigned faults(void) {
@@ -199,9 +202,8 @@ static void mind(void) {
     menu_hidden(away);
     menu_faults(faults());
     if (away && port_now() - hung > STOWED) {
-        port_say("stowed");
         dozes = true;
-        go(GOGGLE_STOPS);
+        stop("stowed");
     } else if (motion_lies() > LEFT_ALONE && !port_get(ON_USB)) switch_off("left alone");
     else if (battery.empty) switch_off("battery empty");
 }
@@ -235,10 +237,10 @@ static void stops(void) {
     core_poll();
     bool screens = screens_stop(), cameras = cameras_stop(), core = core_stop();
     if (!(screens && cameras && core) && t < STOP_AT_MOST) return;
-    static const enum port_out all[] = {ILLUM_ARM, POD_L_PWR, POD_R_PWR, CORE_EN, PWR_EN};             /* even if the FPGA hasn't done as told */
+    static const enum port_out all[] = {ILLUM_ARM, POD_L_PWR, POD_R_PWR, USB_SEL, CORE_EN, PWR_EN};    /* even if the FPGA hasn't done as told */
     for (unsigned i = 0; i < sizeof all / sizeof *all; i++) port_set(all[i], false);
     imu_start(dozes ? IMU_WATCHES : IMU_OFF);
-    go(GOGGLE_FALLS);
+    go(FALLS);
 }
 
 void goggle_poll(void) {
@@ -247,35 +249,35 @@ void goggle_poll(void) {
         port_sleep();
         return;
     }
-    if (phase > GOGGLE_OFF && phase < GOGGLE_FALLS) motion_poll();
+    if (phase > IS_OFF && phase < FALLS) motion_poll();
     uint32_t t = port_now() - since;
     switch (phase) {
-    case GOGGLE_OFF:
+    case IS_OFF:
         off();
         break;
-    case GOGGLE_SUPPLY:
-        if (port_get(SYS_PG)) go(GOGGLE_CONFIGURES);
+    case SUPPLY:
+        if (port_get(SYS_PG)) go(CONFIGURES);
         else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
         port_rest(rest);
         break;
-    case GOGGLE_CONFIGURES:
+    case CONFIGURES:
         configures();
         port_rest(rest);
         break;
-    case GOGGLE_LOADS:
+    case LOADS:
         loads();
         break;
-    case GOGGLE_RUNS:
+    case RUNS:
         picture_poll();
         runs();
         break;
-    case GOGGLE_STOPS:
+    case STOPS:
         picture_poll();                         /* the cameras still send for a moment */
         stops();
         port_rest(rest);
         break;
-    case GOGGLE_FALLS:
-        if (t > FALL) go(GOGGLE_OFF);
+    case FALLS:
+        if (t > FALL) go(IS_OFF);
         port_rest(rest);
         break;
     }

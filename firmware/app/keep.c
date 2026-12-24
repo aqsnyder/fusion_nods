@@ -36,11 +36,11 @@ static bool empty(unsigned i) {
 
 void keep_open(void) {
     int newest = -1;
-    keep = (struct keep){.zero = {unit->imu_zero[0], unit->imu_zero[1], unit->imu_zero[2]}, .bright = 4, .near = 2, .power = 2, .night = 1};
+    keep = (struct keep){.zero = {unit->imu_zero[0], unit->imu_zero[1], unit->imu_zero[2]}, .bright = 4, .near = 2, .power = 2, .night = 1, .layout = KEEP_LAYOUT};
     number = 0;
     for (unsigned i = 0; i < PLACES; i++) {
         const struct record *r = record(i);
-        if (r->check != crc32(r, sizeof *r - 4) || r->number == ~0u || (newest >= 0 && (int32_t)(r->number - number) <= 0)) continue;
+        if (r->check != crc32(r, sizeof *r - 4) || r->number == ~0u || r->keep.layout != KEEP_LAYOUT || (newest >= 0 && (int32_t)(r->number - number) <= 0)) continue;
         newest = (int)i;
         number = r->number;
         keep = r->keep;

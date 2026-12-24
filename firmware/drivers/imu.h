@@ -18,6 +18,5 @@ enum imu_mode { IMU_OFF, IMU_WATCHES, IMU_RUNS };       /* WATCHES: only the acc
 
 bool imu_start(enum imu_mode mode);             /* false: there is no such sensor */
 bool imu_next(struct imu_sample *s);            /* the oldest sample that waits */
-unsigned imu_lost(void);                        /* samples for which nobody had room */
 
 #endif

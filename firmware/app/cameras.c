@@ -87,8 +87,6 @@ void cameras_change(bool to_night) {
     tell();
 }
 
-bool cameras_hold(void) { return held; }
-
 void cameras_go(void) {
     held = false;
     light_start(night);

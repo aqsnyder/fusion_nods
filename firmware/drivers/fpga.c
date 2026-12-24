@@ -4,7 +4,7 @@
 
 #include "port.h"
 
-enum { REGISTERS = 0x30, QUEUE = 512, START = 1 << 11, STOP = 1 << 10, READ = 1 << 9, LAST = 1 << 8 };
+enum { REGISTERS = 0x30, QUEUE = 512, START = 1 << 11, STOP = 1 << 10 };
 static uint32_t held[REGISTERS];
 static bool known[REGISTERS];
 static size_t room = QUEUE;             /* in the I2C queue, at least */
@@ -58,29 +58,13 @@ size_t fpga_room(void) {
     return room;
 }
 
-static bool queue(const uint32_t *words, size_t n) {
-    if (n > room) return false;
-    fpga_write(FPGA_I2C, words, n);
-    room -= n;
-    return true;
-}
-
 bool fpga_say(unsigned buses, uint8_t device, const uint8_t *bytes, size_t n) {
     uint32_t w[40];
-    if (n + 1 > sizeof w / 4) return false;
+    if (n + 1 > sizeof w / 4 || n + 1 > room) return false;
     w[0] = buses << 12 | START | device << 1;
     for (size_t i = 0; i < n; i++) w[i + 1] = buses << 12 | bytes[i];
     w[n] |= STOP;
-    return queue(w, n + 1);
-}
-
-bool fpga_ask(unsigned bus, uint8_t device, const uint8_t *bytes, size_t n, size_t n_back) {
-    uint32_t w[12];
-    if (n + n_back + 2 > sizeof w / 4 || n_back == 0) return false;
-    w[0] = bus << 12 | START | device << 1;
-    for (size_t i = 0; i < n; i++) w[i + 1] = bus << 12 | bytes[i];
-    w[n + 1] = bus << 12 | START | device << 1 | 1;
-    for (size_t i = 0; i < n_back; i++) w[n + 2 + i] = bus << 12 | READ;
-    w[n + 1 + n_back] |= STOP | LAST;
-    return queue(w, n + n_back + 2);
+    fpga_write(FPGA_I2C, w, n + 1);
+    room -= n + 1;
+    return true;
 }

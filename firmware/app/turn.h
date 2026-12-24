@@ -31,13 +31,4 @@ static inline void turn_matrix(struct turn q, float m[9]) {
     m[6] = x * q.z - y * q.w; m[7] = y * q.z + x * q.w; m[8] = 1 - x * q.x - y * q.y;
 }
 
-static inline void matrix_mul(const float a[9], const float b[9], float out[9]) {
-    for (int i = 0; i < 9; i += 3)
-        for (int j = 0; j < 3; j++) out[i + j] = a[i] * b[j] + a[i + 1] * b[3 + j] + a[i + 2] * b[6 + j];
-}
-
-static inline void matrix_flip(const float a[9], float out[9]) {
-    for (int i = 0; i < 9; i++) out[i] = a[3 * (i % 3) + i / 3];
-}
-
 #endif

@@ -13,13 +13,12 @@ static uint32_t since, seen, asked, flat;       /* when its last picture was, it
 static int failures;
 static bool may = true, wished, stops, flattens;        /* wished: by the wearer */
 static bool wants_flat, wants_table;            /* by the core itself. A table belongs to a range of temperatures */
-static float celsius;
 
 /* It has to follow our sync, and must not correct its flat field by itself: that is told at every start, until it agrees. After that it is
- * asked every other second what it wants, and how warm it is */
-static enum { SYNC, BY_HAND, WANTS_FLAT, WANTS_TABLE, WARM, SWITCH, FLAT } question;
+ * asked every other second what it wants */
+static enum { SYNC, BY_HAND, WANTS_FLAT, WANTS_TABLE, SWITCH, FLAT } question;
 static const struct { uint32_t function; bool numbered; uint32_t number; } asks[] = {
-    {BOSON_SET_SYNC, true, 2}, {BOSON_SET_CORRECT_MODE, true, 0}, {BOSON_WANTS_CORRECT, false, 0}, {BOSON_WANTS_TABLE, false, 0}, {BOSON_CELSIUS, false, 0},
+    {BOSON_SET_SYNC, true, 2}, {BOSON_SET_CORRECT_MODE, true, 0}, {BOSON_WANTS_CORRECT, false, 0}, {BOSON_WANTS_TABLE, false, 0},
     {BOSON_TABLE, false, 0}, {BOSON_CORRECT, false, 0}};
 
 static void now(int s) {
@@ -36,6 +35,7 @@ void core_start(void) {
 
 static void down(void) {                        /* its lines first, then its supply */
     fpga_change(FPGA_CTRL, CTRL_CORE, 0);
+    port_set(USB_SEL, false);
     port_set(CORE_EN, false);
     flattens = false;
     now(FALLS);
@@ -45,7 +45,12 @@ void core_flat(void) { wished = true; }
 void core_may_freeze(bool m) { may = m; }
 bool core_runs(void) { return state == RUNS && port_now() - seen < GONE; }
 bool core_flattens(void) { return flattens; }
-float core_celsius(void) { return celsius; }
+
+static void flatten(void) {
+    question = wants_table ? SWITCH : FLAT;
+    flattens = true;
+    flat = port_now();
+}
 
 static void hear(bool good) {                   /* what has come of the question */
     switch (question) {
@@ -59,11 +64,8 @@ static void hear(bool good) {                   /* what has come of the question
         break;
     case WANTS_TABLE:
         wants_table = good && boson_number();
-        question = WARM;
-        break;
-    case WARM:
-        if (good) celsius = (int16_t)boson_number() * 0.1f;
         question = WANTS_FLAT;
+        if (may && (wants_flat || wants_table) && !flattens) flatten();
         break;
     case SWITCH:
         question = FLAT;
@@ -80,12 +82,8 @@ static void talk(void) {
     if (s == BOSON_WAITS) return;
     if (s != BOSON_IDLE) hear(s == BOSON_ANSWERED);
     uint32_t t = port_now() - asked;
-    bool wants = wished || (question == WARM && may && (wants_flat || wants_table));            /* both were asked just now */
-    if (question >= WANTS_FLAT && question < SWITCH && !flattens && wants) {
-        question = wants_table ? SWITCH : FLAT;
-        flattens = true;
-        flat = port_now();
-    } else if ((question < WANTS_FLAT && t < AGAIN) || (question == WANTS_FLAT && t < EVERY)) return;
+    if (wished && !flattens && (question == WANTS_FLAT || question == WANTS_TABLE)) flatten();
+    else if ((question < WANTS_FLAT && t < AGAIN) || (question == WANTS_FLAT && t < EVERY)) return;
     asked = port_now();
     if (asks[question].numbered) boson_ask_number(asks[question].function, asks[question].number);
     else boson_ask(asks[question].function, NULL, 0);
@@ -100,6 +98,7 @@ void core_poll(void) {
     case RISES:
         if (t > SUPPLY) {
             fpga_change(FPGA_CTRL, 0, CTRL_CORE);
+            port_set(USB_SEL, true);            /* the USB-C socket leads to it while it runs, for FLIR's own software */
             question = SYNC;
             wants_flat = wants_table = false;
             now(BOOTS);

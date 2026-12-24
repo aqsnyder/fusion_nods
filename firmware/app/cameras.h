@@ -7,9 +7,8 @@
 
 void cameras_start(bool night);                 /* the FPGA has its tables and its clock runs */
 void cameras_poll(void);
-void cameras_change(bool night);                /* they stop and are set up anew */
-bool cameras_hold(void);                        /* none of them sends: the FPGA may be told about day or night */
-void cameras_go(void);                          /* it has been */
+void cameras_change(bool night);                /* they stop, so that the FPGA can be told about day or night ... */
+void cameras_go(void);                          /* ... and are set up anew */
 bool cameras_stop(void);                        /* call it until it is true: all of them are off since a while */
 unsigned cameras_see(void);                     /* whose pictures come: bits 0 and 1, left and right */
 

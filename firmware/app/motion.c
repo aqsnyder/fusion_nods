@@ -196,9 +196,10 @@ void motion_is_down(float seconds) {
     beyond = 0;
 }
 
-bool motion_new_zero(float out[3]) {
+void motion_zero(float out[3]) { memcpy(out, zero, sizeof zero); }
+
+bool motion_lay(void) {
     bool tell = rest.tell;
-    memcpy(out, zero, sizeof zero);
     rest.tell = false;
     return tell;
 }

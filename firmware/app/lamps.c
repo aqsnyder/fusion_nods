@@ -16,7 +16,7 @@
 #define UNKNOWN 0.3f                            /* without a thermistor no more than this */
 enum { EVERY = 100000 };
 
-static float wished[2], given[2], celsius = -300, limit = 1;
+static float wished[2], given[2];
 static uint32_t since;
 static bool hot;
 
@@ -28,7 +28,6 @@ void lamps_set(float flood, float spot) {
 }
 
 bool lamps_lit(void) { return given[0] > 0 || given[1] > 0; }
-float lamps_celsius(void) { return celsius; }
 
 /* A thermistor of 10 kOhm at 25 degrees with B = 3380 K (Murata NCU15XH103) against 10 kOhm to 3.3 V */
 static float thermistor(float volts) {
@@ -39,10 +38,10 @@ static float thermistor(float volts) {
 void lamps_poll(void) {
     if (port_now() - since < EVERY) return;
     since = port_now();
-    celsius = thermistor(port_volts(LIGHT_TEMP));
+    float celsius = thermistor(port_volts(LIGHT_TEMP));
     if (celsius > OFF) hot = true;
     else if (celsius < EASY) hot = false;
-    limit = hot ? 0 : celsius < -299 ? UNKNOWN : celsius < EASY ? 1 : fmaxf(LOWEST, 1 - (1 - LOWEST) * (celsius - EASY) / (HARD - EASY));
+    float limit = hot ? 0 : celsius < -299 ? UNKNOWN : celsius < EASY ? 1 : fmaxf(LOWEST, 1 - (1 - LOWEST) * (celsius - EASY) / (HARD - EASY));
     static const uint8_t on_for[2] = {FPGA_FLOOD_ON, FPGA_SPOT_ON};
     uint32_t every = fpga_is(FPGA_LAMP_EVERY);
     bool pulsed = false, lit = false;

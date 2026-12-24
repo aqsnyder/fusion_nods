@@ -8,11 +8,10 @@
 
 /* The numbers of its functions and the frame round them are public in the library flirpy, https://pypi.org/project/flirpy/ */
 enum boson_function {
-    BOSON_SERIAL = 0x00050002, BOSON_CORRECT = 0x00050007,              /* the flat field, now */
-    BOSON_SET_CORRECT_MODE = 0x00050012,                                /* 0 when told, 1 by itself, 2 against something in front of the lens */
-    BOSON_CELSIUS = 0x00050030,                                         /* in tenths */
+    BOSON_CORRECT = 0x00050007,                 /* the flat field, now */
+    BOSON_SET_CORRECT_MODE = 0x00050012,        /* 0 when told, 1 by itself, 2 against something in front of the lens */
     BOSON_WANTS_CORRECT = 0x00050055, BOSON_WANTS_TABLE = 0x0005005f, BOSON_TABLE = 0x00050050,
-    BOSON_SET_SYNC = 0x00050098, BOSON_SYNC = 0x00050099,               /* 0 off, 1 gives it, 2 takes it */
+    BOSON_SET_SYNC = 0x00050098,                /* 0 off, 1 gives it, 2 takes it */
 };
 enum boson_state { BOSON_IDLE, BOSON_WAITS, BOSON_ANSWERED, BOSON_SILENT, BOSON_REFUSED };
 

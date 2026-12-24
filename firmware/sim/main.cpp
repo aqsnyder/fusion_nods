@@ -27,6 +27,7 @@ extern "C" {
 #include "../app/motion.h"
 #include "../app/unit.h"
 #include "../app/view.h"
+#include "../drivers/boson.h"
 const void *mode_table(int mode, size_t *bytes);        // access.c
 }
 
@@ -164,6 +165,23 @@ struct Goggle : Setup {
     return wrong != 0;
   }
 };
+
+// Commands to the thermal core as they go over the line, and the check of the calibration and the settings, for sim/run.py to compare
+static int frames() {
+  std::mt19937 dice(1);
+  FILE *f = fopen(given["out"].c_str(), "w");
+  for (int i = 0; i < 500; i++) {
+    uint8_t data[16], line[2 * sizeof data + 34];
+    size_t n = dice() % (sizeof data + 1);
+    for (uint8_t &b : data) b = i % 2 ? (uint8_t)dice() : (uint8_t)"\x8e\x9e\xae\x81\x91\xa1\x0d\x00"[dice() % 8];               // the marks, too
+    uint32_t sequence = dice(), function = i % 3 ? dice() : 0x00050007;
+    size_t m = boson_pack(line, sequence, function, data, n);
+    fprintf(f, "%u %u %u ", sequence, function, crc32(data, n));
+    for (auto [b, k] : {std::pair{data, n}, {line, m}}) { for (size_t j = 0; j < k; j++) fprintf(f, "%02x", b[j]); fputs(k ? " " : "- ", f); }
+    fputc('\n', f);
+  }
+  return fclose(f);
+}
 
 static int start() {
   Goggle w;
@@ -541,7 +559,7 @@ static int alone() {
   w.run(30);
   expect(!w.pin[PWR_EN], "and it doesn't come on when it is carried away");
   float zero[3];
-  motion_new_zero(zero);
+  motion_zero(zero);
   expect(fabs(keep.zero[0] - zero[0]) < 1e-4, "what the motion sensor shows at rest was kept");
   return w.finish();
 }
@@ -657,8 +675,8 @@ static int pulled() {
   w.begin();
   w.press(2, 0.15);
   w.run(8);
-  int written = w.writes;
   w.press(2, 0.15);
+  int written = w.writes;
   for (double end = w.t + 10 * SECOND; w.writes < written + 2 && w.t < end;) w.run(2e-5);
   expect(w.writes == written + 2, "the plug is pulled while a record is half written");
   std::ofstream(given["save"], std::ios::binary).write((const char *)w.keep.data(), (std::streamsize)w.keep.size());
@@ -785,7 +803,7 @@ static int gyro() {
   double from = w.t;
   auto off = [&] {
     float z[3];
-    motion_new_zero(z);
+    motion_zero(z);
     double warm = w.board - 25, chip[3], worst = 0;
     for (int k = 0; k < 3; k++) chip[k] = w.imu.zero[k] + 0.006 * warm;
     double want[3] = {chip[0], -chip[2], chip[1]};
@@ -800,6 +818,7 @@ static int gyro() {
     if (s == 60) { expect(o < 0.15, "after a minute: %.2f", o); number("zero_off_60s", o); }
     if (s == 900) { expect(o < 0.15, "after a quarter of an hour, %.0f degrees warmer: %.2f", w.board - 5, o); number("zero_off_900s", o); }
   }
+  expect(w.writes <= 8, "meanwhile %d records were written to the flash, which wears out", w.writes / 4);
   return w.finish();
 }
 
@@ -885,7 +904,7 @@ static int same() {
 }
 
 int main(int n, char **a) {
-  static const std::map<std::string, int (*)()> tests = {{"start", start}, {"night", night}, {"still", still}, {"dusk", dusk}, {"keys", keys}, {"stow", stow},
+  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"dusk", dusk}, {"keys", keys}, {"stow", stow},
     {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same},
 #ifdef CHIP
     {"doze", doze},

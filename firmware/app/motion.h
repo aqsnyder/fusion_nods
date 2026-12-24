@@ -15,7 +15,8 @@ float motion_turns(void);                       /* radians per second: how fast 
 bool motion_flipped_up(void);                   /* the goggle has been flipped up, or lies on its back */
 void motion_is_down(float seconds);             /* the wearer says that it isn't: believe it for so long, or until it hangs level again */
 bool motion_lives(void);                        /* samples come in */
-bool motion_new_zero(float zero[3]);            /* true once when the goggle has lain still for four seconds: worth to remember */
+void motion_zero(float zero[3]);                /* what the sensor shows at rest, as far as is known by now */
+bool motion_lay(void);                          /* true once, when the goggle has lain still for four seconds: this zero is worth to be kept */
 float motion_lies(void);                        /* seconds for which nothing at all has moved it: no head holds that still */
 float motion_celsius(void);
 void motion_beat(float us);                     /* what port_now counts from one picture to the next. It is 1/60 s, so this says how fast our clock runs */

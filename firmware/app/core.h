@@ -11,6 +11,5 @@ void core_may_freeze(bool may);                 /* false while aiming: it waits 
 bool core_stop(void);                           /* call it until it is true: it is off */
 bool core_runs(void);                           /* its pictures come */
 bool core_flattens(void);                       /* it is just doing it */
-float core_celsius(void);
 
 #endif

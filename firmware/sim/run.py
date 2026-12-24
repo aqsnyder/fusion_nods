@@ -14,6 +14,7 @@ There are three goggles. Most tests run the firmware's source with a model of th
 those that begin with "chip" run the finished program, instruction by instruction, on a simulated microcontroller.
 """
 import argparse
+import binascii
 import collections
 import concurrent.futures as cf
 import csv
@@ -21,9 +22,11 @@ import hashlib
 import json
 import os
 import pathlib
+import struct
 import subprocess
 import sys
 import time
+import zlib
 
 import numpy as np
 
@@ -51,7 +54,7 @@ CHIP = {"image": ROOT / "build/goggle.bin", "symbols": WORK / "symbols.txt"}
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
-TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "frames", "start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -198,20 +201,34 @@ def in_the_fpga(dump, said):
     return {"table_words": sum(int(x) >= 0x10000 for x, _ in want), "table_words_wrong": differ, "registers_wrong": wrong, "sign_words_wrong": drawn}
 
 
-def alike(notes, dumps):
-    """What happened with the FPGA's model and with its real code: the same things, at the same times, and with the same tables in the end?"""
+def frames(out):
+    """How many of the frames and checks differ from what Python's own functions make of the same."""
+    bad = 0
+    for sequence, function, crc, data, line in (x.split() for x in open(out)):
+        data = bytes.fromhex(data.strip("-"))
+        inside = struct.pack(">BIII", 0, int(sequence), int(function), 0xFFFFFFFF) + data
+        inside += struct.pack(">H", binascii.crc_hqx(inside, 0x1D0F))
+        want = b"\x8e" + b"".join(bytes([0x9E, b - 13]) if b in (0x8E, 0x9E, 0xAE) else bytes([b]) for b in inside) + b"\xae"
+        bad += line != want.hex() or zlib.crc32(data) != int(crc)
+    return bad
+
+
+def alike(notes, dumps, chip):
+    """What happened in both: the same things, at the same times, and with the same tables in the end? The keys are looked at every 5 ms, so
+    the finished program may begin and end by so much earlier or later than the source; its times count from the first picture on."""
     seen = []
     for f in notes:
         what = collections.defaultdict(list)
         for t, k, v in (line.split("\t") for line in open(f)):
             what[k].append((float(t), v))
         seen.append(what)
+    apart = seen[1]["picture"][0][0] - seen[0]["picture"][0][0] if chip else 0
     out = {"events": sum(map(len, seen[1].values())), "events_differ": 0, "messages_ms_apart": 0.0, "others_ms_apart": 0.0}
     for k in seen[0].keys() | seen[1].keys():
         a, b = seen[0][k], seen[1][k]
         out["events_differ"] += abs(len(a) - len(b)) + sum(x[1] != y[1] for x, y in zip(a, b))
         w = "messages_ms_apart" if k.endswith("told") else "others_ms_apart"
-        out[w] = max([out[w], *(abs(x[0] - y[0]) for x, y in zip(a, b))])
+        out[w] = max([out[w], *(abs(x[0] + apart - y[0]) for x, y in zip(a, b))])
     model, real = (np.fromfile(f, "<u4")[0x30:].reshape(8, 65536) for f in dumps)
     there = (model != 0xdeadbeef) & (np.arange(1, 9) != tables.TABLE["SHIFT"] >> 16)[:, None]
     return out | {"table_words": int(there.sum()), "table_words_wrong": int((model != real)[there].sum())}
@@ -224,6 +241,8 @@ def one(test):
     if name == "same":
         return both_ways(where if chip else WORK / "rtl")
     args = CHIP if chip else {}
+    if name == "frames":
+        args = args | {"out": where / "frames.txt"}
     if name == "start":
         args = args | {"dump": where / "dump.bin"}
     if name == "night":
@@ -244,6 +263,9 @@ def one(test):
         good &= bool(right)
         text += f"  {'ok ' if right else 'NOT'} {what}\n"
 
+    if name == "frames":
+        said["frames_wrong"] = n = frames(args["out"])
+        expect(not n, f"{n} of 500 commands to the thermal core, or of their checks, differ from Python's own")
     if name == "start" and "battery_share" in said:
         f = in_the_fpga(args["dump"], said)
         said |= f
@@ -269,10 +291,10 @@ def both_ways(other):
             for s, n, d in zip((WORK / "sim", other / "sim"), notes, dumps)]
     said = [r.communicate()[0] for r in runs]
     good = not any(r.returncode for r in runs)
-    f = alike(notes, dumps) if good else {}
+    f = alike(notes, dumps, chip) if good else {}
     text = f"  -- the source, with the FPGA's model --\n{said[0]}  -- {'the finished program' if chip else 'with its real code'} ({time.time() - began:.0f} s) --\n{said[1]}"
     if f:
-        good = not f["events_differ"] and f["messages_ms_apart"] < 3 and f["others_ms_apart"] < 1 and not f["table_words_wrong"]
+        good = not f["events_differ"] and f["messages_ms_apart"] < 3 and f["others_ms_apart"] < (5 if chip else 1) and not f["table_words_wrong"]
         text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
                 f"the others {f['others_ms_apart']:.2f}; {f['table_words_wrong']} of {f['table_words']:,} words in the tables differ\n"
     return f, text, good

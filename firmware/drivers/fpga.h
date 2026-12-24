@@ -31,7 +31,6 @@ void fpga_forget(void);
 
 /* I2C. A message goes to all buses of `buses` at the same time. False: the queue has no room for it now */
 bool fpga_say(unsigned buses, uint8_t device, const uint8_t *bytes, size_t n);
-bool fpga_ask(unsigned bus, uint8_t device, const uint8_t *bytes, size_t n, size_t n_back);
 size_t fpga_room(void);
 
 #endif

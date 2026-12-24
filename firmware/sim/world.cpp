@@ -19,6 +19,7 @@ extern "C" void port_set(enum port_out pin, bool on) {
   if (pin == PWR_EN && !on && (w.pin[POD_L_PWR] || w.pin[POD_R_PWR] || w.pin[CORE_EN])) w.complaints.say(w.t, "main supplies off before the ones that hang on them");
   w.pin[pin] = on;
   w.pin_at[pin] = w.t;
+  if (w.pin[USB_SEL] && !w.pin[CORE_EN]) w.complaints.say(w.t, "USB leads to the thermal core while that has no supply");
   if (pin == POD_L_PWR || pin == POD_R_PWR) w.screen[pin == POD_R_PWR].supply(on && w.good());
   if (pin == CORE_EN) w.core.enable(on);
   if ((pin == PWR_EN || pin == CRESET_N) && !on) w.chip->power(false);

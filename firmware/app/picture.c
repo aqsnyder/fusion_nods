@@ -51,7 +51,6 @@ void picture_start(void) {
 
 void picture_cameras(unsigned c) { light_cameras(cameras = c); }
 const struct fpga_status *picture_status(void) { return &status; }
-uint32_t picture_count(void) { return coming; }
 bool picture_fresh(void) { return numbered && port_now() - irq < 300; }
 bool picture_lives(void) { return !broken && (int32_t)(port_now() - irq) < 100000; }
 

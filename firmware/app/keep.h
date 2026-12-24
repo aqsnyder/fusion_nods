@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+enum { KEEP_LAYOUT = 1 };                       /* another number whenever the fields below change */
 struct keep {
     float zero[3];                              /* what the motion sensor showed last at rest: radians per second, head's axes */
     int16_t heat[2];                            /* the heat is moved by so many halves of its pixels: right, down */
@@ -15,7 +16,7 @@ struct keep {
     uint8_t lamp, power;                        /* which infrared light and how strong: there as well */
     uint8_t night;                              /* it was dark when it was last on */
     uint8_t on;                                 /* it has not been switched off: after a new battery it comes on by itself */
-    uint8_t spare;
+    uint8_t layout;                             /* KEEP_LAYOUT: records of a firmware that knew other fields don't count */
 };
 extern struct keep keep;                        /* change it at will */
 
