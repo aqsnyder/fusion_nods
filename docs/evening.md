@@ -71,7 +71,8 @@ A goggle needs two lenses that [draw alike](picture-path.md#which-lens-fits): to
 2. **Cap on, "Pictures without light"**, once.
 3. **Call the place "window", and take it through each lens in turn,** each focused anew and with its own number on the page. The camera stays where it is. If it gets a nudge of a degree or two, that does no harm.
 4. **Read what it says below the picture.** From the second lens on: by how much it draws larger or smaller than the first one, and how sharp it is beside it at the five places. Above that the verdict, such as
-   *"No. 1 and no. 3 draw alike to 0.5 %, good enough for one goggle, which takes 3 %."*
+   *"No. 1 and no. 3 draw alike to 0.5 %, good enough for one goggle, which takes 3 %."* "Under 40" at a place means that this lens shows nothing sharp there where the first one does, "over 250" the other way round, and "?" that there is
+   nothing to see.
 
 In [the trial](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/preview/README.md) it found a made-up lens of 2.3 % more size right to 0.1 %. A lens that is softer than the others on one side is worse than one that draws a
 little larger, so look at the sharpness first.
@@ -98,11 +99,11 @@ New moon is on 2027-01-07 and 2027-02-06, half a moon on 2027-01-15 and 2027-02-
 ## Outside
 
 1. **Set up and switch on.** After a minute the network `goggle` is there. Choose the lens on the page and its number, if you have several of a kind.
-2. **Focus** on the newspaper, 12 m away and lit by the torch. Tap the picture for its middle, then turn the lens slowly until the number has gone through 100 and falls again, and back to where it was 100. "Sharpness anew"
+2. **Cap on, "Pictures without light".** Half a minute, and before focusing, because the cap could turn the lens. Once an evening is enough, and once more at the end, when the camera has been on for hours (Q-87).
+3. **Cap off, focus** on the newspaper, 12 m away and lit by the torch. Tap the picture for its middle, then turn the lens slowly until the number has gone through 100 and falls again, and back to where it was 100. "Sharpness anew"
    forgets an older best. Now look at the whole picture: if one side comes to its 100 at another turn of the lens than the other, the camera sits tilted, and
    [a strip of paper](bench.md#the-lens-on-the-camera) evens it out.
-3. **Cap on, "Pictures without light".** Half a minute. Once an evening is enough, and once more at the end, when the camera has been on for hours (Q-87).
-4. **Torch off, cap off.** Give the place a name that says what the sky is like, such as "meadow clouds". **"Take this place"**: ten seconds, in which nothing may move and
+4. **Torch off.** Give the place a name that says what the sky is like, such as "meadow clouds". **"Take this place"**: ten seconds, in which nothing may move and
    the phone faces you. On a dark night the camera sees its light on the ground.
 5. **The other lens.** Leave the tripod where it is, change the ring, choose the lens on the page, focus again, take the same place again.
 6. **Look at both** on the phone, and up at the same view with your own eyes. It takes about a minute until a picture is ready. The next one can be taken meanwhile.

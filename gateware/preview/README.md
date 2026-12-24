@@ -36,12 +36,12 @@ It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driv
 
 **Sharpness** is the edges of one picture multiplied with those of the next. Noise is never twice the same and falls out, so the number can be trusted also where the single picture is all grain. The camera's own pattern and its stuck
 pixels are always the same: they are known from the pictures without light and taken off. Edges count in proportion to the light around them, so that a lamp's flicker doesn't matter. Where nothing stands out of the noise there is no
-number.
+number. The best so far, which the page's percent are of, is forgotten with another lens, after new pictures without light, and by "Sharpness anew".
 
 **Which lenses are alike:** `alike.py` compares each further lens of a kind with the first one at the same place. It lays one picture on the other in some hundred patches and finds by how much it is larger, turned and shifted, and then
-holds the edges at the five places of sharpness against each other. By hand: `python3 alike.py evenings/2027-01-07/01-window-long-1 evenings/2027-01-07/02-window-long-2`. On the simulation's night scene the size was right to 0.1 %
-between 4 % smaller and 9 % larger, with either kind of lens, from a quarter moon up, with the camera turned by 2 degrees in between, and while lamps flickered with the mains. The sharpness was right to 10 % by day, to 15 % under
-flickering lamps, and to 20 % at a quarter moon. Where the size isn't sure to 0.15 % it says nothing.
+holds the edges at the five places of sharpness against each other. Where only one of the two has edges that stand out of the noise it says "under 40" or "over 250". By hand: `python3 alike.py evenings/2027-01-07/01-window-long-1
+evenings/2027-01-07/02-window-long-2`. On the simulation's night scene the size was right to 0.1 % between 4 % smaller and 9 % larger, with either kind of lens, from a quarter moon up, with the camera turned by 2 degrees in between,
+and while lamps flickered with the mains. The sharpness was right to 10 % by day and under flickering lamps, and to 20 % at a quarter moon. Where the size isn't sure to 0.15 % it says nothing.
 
 `outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start, now and then a
 picture lost, pixels that flicker, once unplugged. For the lit room its lamps flicker 120 times a second. The trial then does what a thumb would, also in the wrong order and with the cap forgotten, and compares every number on the page

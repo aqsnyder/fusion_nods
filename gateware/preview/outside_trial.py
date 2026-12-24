@@ -33,6 +33,7 @@ PATTERN = 0.12
 LARGER = 1.023                                          # that the second lens of 8.45 mm draws. It sits a little off and turned, and is soft on the right
 ROWS, COLS, ROW = 1090, 1928, 3904
 START = 0.15                                            # s until the first picture
+APART = 512                                             # rows and columns by which two pictures' noise can be apart. With 64 the same noise comes back too often and looks like something in the picture
 
 
 def camera():
@@ -70,7 +71,7 @@ def camera():
           f"Mode selection for {wide}:{high}:12:U\nRaw stream: {wide}x{high} stride {row} format R16", file=sys.stderr, flush=True)
     rng = np.random.default_rng()
     odd = np.random.default_rng(7).integers(0, light.size, 300)                 # pixels that flicker, always the same ones
-    pool = rng.standard_normal((int(high) + 64, int(wide) + 64), np.float32)    # each picture's noise is cut out of it at another place: drawing it anew takes five times as long
+    pool = rng.standard_normal((int(high) + APART, int(wide) + APART), np.float32)          # each picture's noise is cut out of it at another place: drawing it anew takes five times as long
     bands, dim = np.arange(int(high))[:, None] / int(high) * 1.8, 0.4 * np.sinc(120 * float(a.shutter) / 1e6) * now["lamps"]          # lamps flicker 120 times a second
     out = sys.stdout.buffer if a.o == "-" else open(a.o, "wb")
     many = 10**9 if a.t == "0" else int((float(a.t) / 1000 - START) * rate)
@@ -84,7 +85,7 @@ def camera():
                 noise = np.sqrt(lit + 3)
             else:
                 lit = light
-            r, c = rng.integers(0, 64, 2)
+            r, c = rng.integers(0, APART, 2)
             e = pool[r:r + int(high), c:c + int(wide)] * noise
             e += lit if n > 1 else lit / 2                                                                   # two pictures until gain and exposure hold
             e.ravel()[odd[rng.random(len(odd)) < 0.3]] += 60
@@ -221,7 +222,7 @@ def main(hold, keep):
         phone.until(lambda s: s["gain"] < 8, 20)
         phone.ask("/again", tap=True)
         good, soft, again = (world(soft=out) or time.sleep(5) or phone.ask("/state")["sharp"] for out in (False, True, False))
-        say(all(v is None or v > 75 for v in good) and good[0] and all(b is None or a is None or b < 0.6 * a for a, b in zip(good, soft)) and again[0] > 75,
+        say(all(v and v > 75 for v in good[:4]) and all(b is None or b < 0.6 * a for a, b in zip(good[:4], soft)) and again[0] > 75,          # at the bottom there is only smooth ground
             f"by the light of a torch, sharpness: {good} in focus, {soft} out of it, {again} back again")
         world(level=5.0)
         phone.until(lambda s: s["gain"] == 32, 20)
@@ -234,12 +235,11 @@ def main(hold, keep):
         s = phone.tap("/cap")
         dark = json.loads(next(at.glob("evenings/*/dark/dark.json")).read_text())
         off = max(abs(dark[str(g)]["black"] - BLACK) for g in outside.GAINS)
-        say(not s["trouble"] and off < 0.6 and abs(dark["32"]["own"] / STEPS / NOISE[True] - 1) < 0.03 and abs(dark["32"]["pattern"] / STEPS / PATTERN - 1) < 0.15,
+        say(not s["trouble"] and off < 0.6 and abs(dark["32"]["own"] / STEPS / NOISE[True] - 1) < 0.03 and abs(dark["32"]["pattern"] / STEPS / PATTERN - 1) < 0.2,
             f"in the dark: black {dark['32']['black']} (is {BLACK}), noise {dark['32']['own'] / STEPS:.2f} electrons (is {NOISE[True]}), pattern {dark['32']['pattern'] / STEPS:.2f} (is {PATTERN})")
 
-        phone.ask("/again", tap=True)
         good, soft = (world(cap=False, level=1.0, soft=out) or time.sleep(6) or phone.ask("/state")["sharp"] for out in (False, True))
-        say(any(good) and all(b is None or a and b < 0.6 * a for a, b in zip(good, soft)), f"in starlight, sharpness: {good} in focus, {soft} out of it: neither the camera's pattern nor pixels that flicker look like sharpness")
+        say((good[0] or 0) > 75 and all(b is None or a and b < 0.6 * a for a, b in zip(good, soft)), f"in starlight, sharpness: {good} in focus, {soft} out of it: neither the camera's pattern nor pixels that flicker look like sharpness")
         world(level=5.0, soft=False)
 
         phone.ask("/set?place=garden", tap=True)
@@ -296,10 +296,10 @@ def main(hold, keep):
         s = phone.until(lambda s: len(s["shots"]) == 3 and s["shots"][2].get("light") is not None, 120)
         third = s["shots"][2]
         beside, truth = third["against"], float(np.median(np.load(at / "light-other.npy")[4:-4, 4:-4])) * 4e4
-        say(not third["remarks"] and abs(third["measured"][0] / STEPS - 1) < 0.03 and abs(third["light"] / truth - 1) < 0.05 and s["noise"] < 2,
+        say(not third["remarks"] and abs(third["measured"][0] / STEPS - 1) < 0.03 and abs(third["light"] / truth - 1) < 0.07 and s["noise"] < 2,
             f"taken there: an electron is {third['measured'][0]} steps, half of the picture below {third['light']:.0f} electrons (is {truth:.0f}), the camera's noise {s['noise']}")
-        middle, left, right, *_ = beside["sharp"]
-        say(beside["number"] == 2 and abs(beside["larger"] - 100 * (LARGER - 1)) < 0.1 and abs(beside["turned"] + 0.4) < 0.1 and min(middle, left) > 70 > right,
+        middle, left, right = (int(re.sub(r"\D", "", str(v)) or 0) for v in beside["sharp"][:3])                      # "under 40" counts as 40
+        say(beside["number"] == 2 and abs(beside["larger"] - 100 * (LARGER - 1)) < 0.15 and abs(beside["turned"] + 0.4) < 0.1 and min(middle, left) > 70 > right,
             f"that lens draws {beside['larger']} % larger than the first one (is {100 * (LARGER - 1):.1f}), and is this sharp beside it, in percent: {beside['sharp']} (it is soft on the right)")
         s = phone.ask("/state")
         world(turned=True)

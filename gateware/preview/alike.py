@@ -168,21 +168,33 @@ def shared(x, y):
 
 
 def edges(two, dark, row, col):
-    """How much edges stand out there, and whether that is well above what noise alone would give. The camera's own pattern is in both halves too: what they show of it
-    without light is taken off."""
+    """How much edges stand out there, and how much has to stand out so that it is surely no noise. None beyond the picture. The camera's own pattern is in both halves too:
+    what they show of it without light is taken off."""
     r, c = two.shape[1] // 2 + round(row), two.shape[2] // 2 + round(col)
     if min(r, c, two.shape[1] - r, two.shape[2] - c) < HALF:
-        return 1.0, False
+        return None
     here = np.s_[:, r - HALF:r + HALF, c - HALF:c + HALF]
     light = around(two[here].mean(0))
     x, own = flat(two[here], light), dark[here] / light
-    both = shared(*x) - shared(*own)
-    return max(both, 1e-9), both > 10 * float((x[0] - x[1]).var() + (own[0] - own[1]).var()) / HALF
+    return shared(*x) - shared(*own), max(10 * float((x[0] - x[1]).var() + (own[0] - own[1]).var()) / HALF, 1e-9)
+
+
+def beside_it(a, b, size):
+    """How sharp b is in percent of a, from the edges of both. "under 40" or "over 250" where only one of them has edges that stand out of the noise. None where nothing tells."""
+    if a is None or b is None:
+        return None
+    (one, least), (other, lesser) = a, b
+    percent = round(100 * float(np.sqrt(max(other, lesser) / max(one, least) * size)))                          # in a larger picture fewer edges fall into the same square
+    if one > least and other > lesser:
+        return percent
+    if one > least and percent < 100:
+        return f"under {percent}"
+    return f"over {percent}" if other > lesser and percent > 100 else None
 
 
 def compare(a, b, lens, without=None):
-    """Two halves each, black taken off, and the same for each `without` light. By how many percent b draws larger than a, and how sharp it is at the five places in percent
-    of a, or None where nothing tells. None altogether if they don't show the same or it is too dark."""
+    """Two halves each, black taken off, and the same for each `without` light. By how many percent b draws larger than a, and how sharp it is beside it at the five places.
+    None if they don't show the same or it is too dark."""
     dark_a, dark_b = without or (np.zeros_like(a), np.zeros_like(b))
     a, dark_a, b, dark_b = (healed(x, bad) for x, dark, bad in ((a, dark_a, stuck(dark_a)), (b, dark_b, stuck(dark_b))) for x in (x, dark))
     found = lies(a.mean(0), b.mean(0), lens)
@@ -190,10 +202,7 @@ def compare(a, b, lens, without=None):
         return None
     size, turn, dr, dc = found
     along, across = size * np.cos(np.radians(turn)), size * np.sin(np.radians(turn))
-    sharp = []
-    for r, c in five(lens):
-        (one, sure), (other, too) = edges(a, dark_a, r, c), edges(b, dark_b, along * r - across * c + dr, across * r + along * c + dc)
-        sharp.append(round(100 * float(np.sqrt(other / one * size))) if sure and too else None)                 # in a larger picture fewer edges fall into the same square
+    sharp = [beside_it(edges(a, dark_a, r, c), edges(b, dark_b, along * r - across * c + dr, across * r + along * c + dc), size) for r, c in five(lens)]
     return {"larger": round(100 * (size - 1), 2), "turned": round(turn, 2), "sharp": sharp}
 
 

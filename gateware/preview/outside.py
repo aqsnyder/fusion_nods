@@ -180,8 +180,8 @@ class Live(threading.Thread):
         self.wanted.set()
 
     def again(self):
-        """The sharpness is compared with the best so far. A new lens starts afresh."""
-        self.five, self.best = alike.five(self.evening.set["lens"]), np.zeros(5)
+        """The sharpness is compared with the best so far. With a new lens it starts afresh, and with new pictures without light, because what they show is taken off."""
+        self.five, self.anew = alike.five(self.evening.set["lens"]), True
 
     def run(self):
         while True:
@@ -232,7 +232,7 @@ class Live(threading.Thread):
                 if (wide, high) != (COLS, ROWS) or stride < 2 * COLS:
                     raise Trouble(f"The camera sends {wide} x {high} pixels, {stride} bytes in a row, instead of {COLS} x {ROWS} with two bytes each. Is it the right driver?")
                 raw, black, self.count, self.trouble = np.empty((ROWS, stride // 2), "<u2"), self.evening.black(gain), 0, None
-                self.pairs, self.same, self.spread, self.dark = 0, *np.zeros((2, 5)), self.evening.pattern(gain)
+                self.pairs, self.same, self.spread, self.light, self.dark = 0, *np.zeros((2, 5)), 1, self.evening.pattern(gain)
                 self.bad = None if self.dark is None else alike.stuck(self.dark)
                 while self.wanted.is_set() and p.stdout.readinto(raw) == raw.nbytes:
                     x = raw[:, :COLS]
@@ -252,12 +252,20 @@ class Live(threading.Thread):
         """A new picture. The sharpness multiplies the edges of one picture with those of the next: noise is never twice the same, so it falls out."""
         self.count += 1
         self.mean += (x - np.float32(black) - self.mean) * max(1 / self.count, 1 / 8)
-        if self.count % 8 == 0:
-            self.squares, self.last = [np.s_[..., ROWS // 2 + r - HALF:ROWS // 2 + r + HALF, COLS // 2 + c - HALF:COLS // 2 + c + HALF] for r, c in self.five], None
-            self.own = [0 if self.dark is None else alike.shared(*(self.square(self.dark, s) / alike.around(self.square(self.mean, s)))) for s in self.squares]
         if self.count < 8:
             return
+        if self.count % 8 == 0 or self.anew:
+            light = float(self.mean[::8, ::8].mean())
+            if self.anew or not 0.5 < light / self.light < 2:                                       # the cap is off, or somebody has switched on a lamp
+                self.pairs, self.same, self.spread, self.light = 0, *np.zeros((2, 5)), max(light, 1)
+            if self.anew:
+                self.best, self.anew = np.zeros(5), False
+            self.squares, self.last = [np.s_[..., ROWS // 2 + r - HALF:ROWS // 2 + r + HALF, COLS // 2 + c - HALF:COLS // 2 + c + HALF] for r, c in self.five], None
+            self.own = [0 if self.dark is None else alike.shared(*(self.square(self.dark, s) / alike.around(self.square(self.mean, s)))) for s in self.squares]
         now = [self.square(x, s) - np.float32(black) for s in self.squares]
+        if np.mean(now) < 1:                                                                        # under the cap there is nothing to be sharp
+            self.last = None
+            return
         now = [alike.flat(x, alike.around(x), 3 if self.gain < 1 else np.inf) for x in now]         # in the dark a lamp is the best to focus by, and longer exposures don't see it flicker
         if self.last:
             self.pairs += 1
@@ -281,9 +289,9 @@ class Live(threading.Thread):
 
     def sharp(self):
         """How sharp the middle is, the left, the right, the top and the bottom, in percent of the best so far. None where there is nothing to tell it by."""
-        if self.trouble or self.count < 8 or self.pairs < 5:
+        if self.trouble or self.anew or self.count < 8 or self.pairs < 5:
             return [None] * 5
-        sure = self.same > 5 * np.sqrt(self.spread / 30)                        # the mean of fifteen pictures, so weighted, is that uncertain
+        sure = self.same > 5 * np.sqrt(self.spread / min(self.pairs, 30))       # the mean of so many pictures is that uncertain. The weights of all those before the last fifteen fade
         value = np.where(sure, self.same, 0)
         self.best = np.maximum(self.best, value)
         found = [round(100 * float(v / b)) if s else None for v, b, s in zip(value, self.best, sure)]
@@ -330,11 +338,12 @@ def without_light(evening, live, say):
                 alike.keep(folder, pictures, black)
             if gain == GAINS[0]:
                 shutil.move(raw, folder / f"{over}.raw")
-    found["time"] = f"{evening.now():%H:%M:%S}"
-    keep(folder / "dark.json", found)
-    if last.exists():
-        last.rename(last.with_name("dark-" + evening.dark()["time"].replace(":", "")))
-    folder.rename(last)
+        found["time"] = f"{evening.now():%H:%M:%S}"
+        keep(folder / "dark.json", found)
+        if last.exists():
+            last.rename(last.with_name("dark-" + evening.dark()["time"].replace(":", "")))
+        folder.rename(last)
+        live.again()
 
 
 def shows_all(gain, small):
