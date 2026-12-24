@@ -19,7 +19,7 @@ Placeholder models: FB1 (BLM18KG121TN1D): the bead as 0.3 uH beside 120 ohm, wit
 | Ripple and load step | lowest at `+3V3_BOSON` from 3e-05 s | 3.23 V | at least 3.14 | same | ✓ |
 | Ripple and load step | highest at `+3V3_BOSON` | 3.29 V | at most 3.46 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-23 09:40 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-24 11:03 UTC (the schematic changed since).
 
 ## Ripple and load step
 
@@ -78,14 +78,14 @@ A transient run from 0 to 100 µs.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `554a2201bd90a48e…` |
-| Schematic commit | `b60011d9838d`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `f60eb8ae62975da3…` |
+| Schematic commit | `9a7930035a2c` |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `91f6bd16b5979e1d…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 08:46 UTC |
+| Run at | 2026-12-24 11:09 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

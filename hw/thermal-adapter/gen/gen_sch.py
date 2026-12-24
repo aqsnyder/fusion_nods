@@ -504,9 +504,9 @@ def front_pages(pages):
                    'Boson core': 'core connector, decoupling, reset driver, EXT_SYNC transceiver',
                    'Buffers and host': '1.8 V buffers, series termination, Samtec QTE to the Ti180 kit'},
         'ordering': ORDERING,
-        'labels': {'J1': ['BOSON', 'Boson core connector (Hirose DF40HC(4.0)-80DS)'],
-                   'J2': ['HOST', 'Samtec QTE-020 to QSE1 of the adapter card (bottom side)'],
-                   'J3': ['USB-C', 'USB-C: bench supply and the core\'s USB 2.0']},
+        'labels': {'J1': [None, 'Boson core'],
+                   'J2': [None, 'Adapter card, QSE1'],
+                   'J3': ['USB-C', 'USB-C']},
         'positions': 'H1 and H2 are M3 slots for the adapter card\'s standoffs. Its holes are 29.65 mm apart, by the '
                      'pitch of the connector beside them in the maker\'s photographs. The board reaches out over the '
                      'card\'s edge.',

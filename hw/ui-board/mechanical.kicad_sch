@@ -1130,7 +1130,7 @@
 				)
 				(uuid "f407a9e5-c065-5e31-81f9-5cbd85948927")
 			)
-			(table_cell "20 way 0.5 mm flat cable to board A (bottom side, leaves downward)"
+			(table_cell "Flat cable to board A"
 				(exclude_from_sim no)
 				(at 166.37 121.285 0)
 				(size 26.67 3.175)
@@ -1215,7 +1215,7 @@
 				)
 				(uuid "f407a9e5-f625-5f75-b617-d106b461ba3b")
 			)
-			(table_cell "Flood and spot LEDs and thermistor, Pico-EZmate 6 way (bottom side)"
+			(table_cell "To the light boards"
 				(exclude_from_sim no)
 				(at 166.37 124.46 0)
 				(size 26.67 3.175)

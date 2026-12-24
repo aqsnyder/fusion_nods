@@ -265,15 +265,14 @@
 		)
 		(uuid "f407a9e5-fa11-5d04-8fc3-9cb93dea224a")
 	)
-	(text "CORE"
+	(text "J1"
 		(exclude_from_sim no)
-		(at 92.09 48.47 0)
+		(at 92.09 57.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-0e46-59c3-82f6-95aa8e186b3e")
 	)
@@ -349,15 +348,14 @@
 		)
 		(uuid "f407a9e5-9a44-5068-986a-8797ed015fb8")
 	)
-	(text "BOARD A"
+	(text "J2"
 		(exclude_from_sim no)
-		(at 92.09 48.47 0)
+		(at 92.09 128.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-a03c-5e33-8699-bdb73b5503ff")
 	)
@@ -756,7 +754,7 @@
 				)
 				(uuid "f407a9e5-f0e7-5834-a778-10178bf2e528")
 			)
-			(table_cell "Thermal core connector (Hirose DF40C-80DS)"
+			(table_cell "Thermal core"
 				(exclude_from_sim no)
 				(at 166.37 95.885 0)
 				(size 26.67 3.175)
@@ -841,7 +839,7 @@
 				)
 				(uuid "f407a9e5-651b-5a47-b725-ee5bc99c738a")
 			)
-			(table_cell "Tail for board A's FH26 connector (copper only)"
+			(table_cell "Board A"
 				(exclude_from_sim no)
 				(at 166.37 99.06 0)
 				(size 26.67 3.175)

@@ -317,15 +317,14 @@
 		)
 		(uuid "f407a9e5-eaa7-5613-a0e9-c2cc2318c497")
 	)
-	(text "BOARD A"
+	(text "J1"
 		(exclude_from_sim no)
-		(at 92.09 46.845 0)
+		(at 92.09 100.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-062d-5c24-a6d6-4fdb7314a35c")
 	)
@@ -353,15 +352,14 @@
 		)
 		(uuid "f407a9e5-0971-56ad-a1ae-c63e9b27164f")
 	)
-	(text "SCREEN"
+	(text "J2"
 		(exclude_from_sim no)
-		(at 92.09 46.845 0)
+		(at 92.09 73.3825 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-0a85-5533-b57f-79ccc50eaf79")
 	)
@@ -2010,7 +2008,7 @@
 				)
 				(uuid "f407a9e5-8288-5cf2-bbbf-c0382443e2f1")
 			)
-			(table_cell "30 way micro-coax pod cable to board A"
+			(table_cell "Cable to board A"
 				(exclude_from_sim no)
 				(at 166.37 121.285 0)
 				(size 26.67 3.175)
@@ -2095,7 +2093,7 @@
 				)
 				(uuid "f407a9e5-d4f3-567c-816a-62843266650f")
 			)
-			(table_cell "81 way tail of the 1.03 inch screen"
+			(table_cell "Tail of the screen"
 				(exclude_from_sim no)
 				(at 166.37 124.46 0)
 				(size 26.67 3.175)

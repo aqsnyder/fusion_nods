@@ -280,15 +280,14 @@
 		)
 		(uuid "f407a9e5-3ff9-5ce5-9332-45105386c706")
 	)
-	(text "BOSON"
+	(text "J1"
 		(exclude_from_sim no)
-		(at 82.715 54.97 0)
+		(at 82.715 82.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-4361-56a0-b913-8d021bcc6dc3")
 	)
@@ -304,15 +303,15 @@
 		)
 		(uuid "f407a9e5-4f30-5229-a34c-987d6b8bc4b9")
 	)
-	(text "HOST"
+	(text "J2 (bottom)"
 		(exclude_from_sim no)
-		(at 82.715 54.97 0)
+		(at 67.965 111.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-a384-597b-88fb-a48d7ffe4754")
 	)
@@ -893,7 +892,7 @@
 				)
 				(uuid "f407a9e5-e770-5b23-940c-62b39464df27")
 			)
-			(table_cell "Boson core connector (Hirose DF40HC(4.0)-80DS)"
+			(table_cell "Boson core"
 				(exclude_from_sim no)
 				(at 166.37 117.475 0)
 				(size 26.67 3.175)
@@ -978,7 +977,7 @@
 				)
 				(uuid "f407a9e5-d46b-5555-850c-c1ee983450a4")
 			)
-			(table_cell "Samtec QTE-020 to QSE1 of the adapter card (bottom side)"
+			(table_cell "Adapter card, QSE1"
 				(exclude_from_sim no)
 				(at 166.37 120.65 0)
 				(size 26.67 3.175)
@@ -1063,7 +1062,7 @@
 				)
 				(uuid "f407a9e5-7ae0-5c5d-b34a-84f6d860ba53")
 			)
-			(table_cell "USB-C: bench supply and the core's USB 2.0"
+			(table_cell "USB-C"
 				(exclude_from_sim no)
 				(at 166.37 123.825 0)
 				(size 26.67 3.175)

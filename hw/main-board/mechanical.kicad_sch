@@ -435,15 +435,15 @@
 		)
 		(uuid "f407a9e5-d7d5-540e-9a7c-32f5269d77bd")
 	)
-	(text "CORE"
+	(text "J8 (bottom)"
 		(exclude_from_sim no)
-		(at 92.09 77.47 0)
+		(at 85.99 98.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-06f5-5283-aa90-26681b5a71f0")
 	)
@@ -471,27 +471,27 @@
 		)
 		(uuid "f407a9e5-0d8d-5b1b-9e3b-c991f24b33ec")
 	)
-	(text "USB-C"
+	(text "J2 (bottom)"
 		(exclude_from_sim no)
-		(at 119.49 77.47 0)
+		(at 115.17 78.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-1894-5750-9982-09cb3ddde641")
 	)
-	(text "CAM R"
+	(text "J7 (bottom)"
 		(exclude_from_sim no)
-		(at 123.09 77.47 0)
+		(at 116.99 98.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-19c4-5a01-96b7-5549eb57c43c")
 	)
@@ -506,27 +506,26 @@
 		)
 		(uuid "f407a9e5-2e20-5c67-8966-bbffc387fd00")
 	)
-	(text "SCREEN R"
+	(text "J5 (bottom)"
 		(exclude_from_sim no)
-		(at 110.69 77.47 0)
+		(at 101.89 87.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-2e41-5ae5-8f44-d90a09a59d15")
 	)
-	(text "BATTERY"
+	(text "J1"
 		(exclude_from_sim no)
-		(at 126.09 77.47 0)
+		(at 126.09 91.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-30ba-5c9e-85ec-5d68002f9f08")
 	)
@@ -552,15 +551,14 @@
 		)
 		(uuid "f407a9e5-5ef8-541c-abfa-9a5431688976")
 	)
-	(text "BOARD F"
+	(text "J3"
 		(exclude_from_sim no)
-		(at 55.54 77.47 0)
+		(at 55.54 88.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 96 96 96 1)
 			)
-			(justify bottom)
 		)
 		(uuid "f407a9e5-64fd-5b2f-a2ba-00d5f4a9e463")
 	)
@@ -576,15 +574,15 @@
 		)
 		(uuid "f407a9e5-6b1c-5c59-a76c-8074e5e2e930")
 	)
-	(text "CAM L"
+	(text "J6 (bottom)"
 		(exclude_from_sim no)
-		(at 61.09 77.47 0)
+		(at 54.99 98.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-6c96-5d7d-82e9-8fa52f24e311")
 	)
@@ -625,15 +623,15 @@
 		)
 		(uuid "f407a9e5-b08a-5ebd-847e-ab2d23298e74")
 	)
-	(text "SCREEN L"
+	(text "J4 (bottom)"
 		(exclude_from_sim no)
-		(at 63.09 77.47 0)
+		(at 54.29 86.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-b740-5b1c-bf6d-1abcbc7ad6b1")
 	)
@@ -3742,7 +3740,7 @@
 				)
 				(uuid "f407a9e5-ac22-5fc6-81ba-cc1b7a9044b2")
 			)
-			(table_cell "Buttons and light drivers"
+			(table_cell "Buttons and lights"
 				(exclude_from_sim no)
 				(at 31.75 189.865 0)
 				(size 26.67 3.175)

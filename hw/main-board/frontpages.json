@@ -81,35 +81,35 @@
   },
   "labels": {
     "J1": [
-      "BATTERY",
+      null,
       "Battery socket, 6 wires"
     ],
     "J2": [
-      "USB-C",
+      null,
       "USB-C, service port"
     ],
     "J3": [
-      "BOARD F",
-      "Buttons and light drivers"
+      null,
+      "Buttons and lights"
     ],
     "J4": [
-      "SCREEN L",
+      null,
       "Left screen"
     ],
     "J5": [
-      "SCREEN R",
+      null,
       "Right screen"
     ],
     "J6": [
-      "CAM L",
+      null,
       "Left camera"
     ],
     "J7": [
-      "CAM R",
+      null,
       "Right camera"
     ],
     "J8": [
-      "CORE",
+      null,
       "Thermal core"
     ]
   },

@@ -14,11 +14,11 @@ Placeholder models: F1 (0451005.MRL): fuse, cells and wires: 40 mohm and 400 nH;
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Short circuit | lowest at `+PACK` from 0.0003 s to 0.00034 s | 8.38 V | at least 8.2 | same | ✓ |
-| Short circuit | highest at `/Cells and protection/+FUSED` from 0.00035 s | 17.3 V | at most 24 | same | ✓ |
-| Short circuit | highest at `+PACK` from 0.00058 s | 15.3 pV | at most 0.1 | same | ✓ |
+| Short circuit | lowest at `+PACK` from 0.0003 s to 0.00034 s | 8.38 V | at least 8.2 | new | ✓ |
+| Short circuit | highest at `/Cells and protection/+FUSED` from 0.00035 s | 17.3 V | at most 24 | new | ✓ |
+| Short circuit | highest at `+PACK` from 0.00058 s | 15.3 pV | at most 0.1 | new | ✓ |
 
-Nothing has moved since the record of 2026-12-22 12:20 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-24 11:07 UTC (same schematic, sidecar and models).
 
 ## Short circuit
 
@@ -73,14 +73,14 @@ A transient run from 0 to 600 µs.
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `dbcb56f8ad7e64b8…` |
-| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `73e3a35ca41caa28…` |
+| Schematic commit | `9a7930035a2c` |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `508355bba8f1b426…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-23 09:35 UTC |
+| Run at | 2026-12-24 11:08 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).
