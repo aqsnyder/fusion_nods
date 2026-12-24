@@ -17,7 +17,7 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 | Part of the screen used | About 2460 x 1720 pixels for the picture, out of the 2560 x 1760 that the FPGA draws. There is no time to draw the rest ([why](picture-path.md#what-it-means-for-the-design)), so battery and mode are shown at the edge of the picture itself |
 | Lens | Custom pancake lens `pancake-20`, 15.4 mm focal length, 20 mm eye relief, 15 g, three plastic elements |
 | Field of view | 72 x 49 degrees of low light, 50 x 40 degrees of thermal in the middle |
-| Angular resolution | 37 pixels per degree at the centre, 1.6 arcminutes per pixel, about 20/32. The camera gives 44, or 22 when binned at night |
+| Angular resolution | 37 pixels per degree at the centre, 1.6 arcminutes per pixel, about 20/32. The camera gives *36 to 44* ([which lens](picture-path.md#which-lens-fits)), and half of that when binned at night |
 | Magnification | 1.00x, made by the FPGA: it stretches the camera picture so that each degree of the scene is a degree at the eye |
 | Focus | -4 to +2 dioptres, by turning the lens cell in its M37 x 0.75 thread: 0.23 mm per dioptre |
 | Link | MIPI DSI, two ports of four lanes. 2560 x 1760 pixels at 60 Hz and 24 bits is 6.5 Gbit/s |
@@ -109,7 +109,7 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 | Low-light picture | 38 x 30 degrees | 49 x 29 degrees | 72 x 49 degrees |
 | Camera lens, each | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 6 mm f/1.0, *13 g* |
 | Noise against the signal, quarter moon and starlight | 1 | 1 | *1.2 and 1.1* |
-| Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | 22 (44 unbinned, in better light) |
+| Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | *18 to 22* (36 to 44 unbinned, in better light) |
 | Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 125 mm |
 | Head unit, all modelled parts | 535 g | *about 550 g* | 445 g, sealed for 20 m of water |
 | Balance point ahead of the eyes | 71 mm | *71 mm* | 66 mm |
@@ -159,15 +159,8 @@ The two low-light cameras stand level with the eyes, 62 mm apart, their pupils 8
 
 ## Calibration
 
-Per unit, with a target visible in both bands (a metal plate with a hole grid over a warm backing):
-
-1. Solve lens distortion for each channel.
-2. Solve the homography from thermal to each low-light channel.
-3. For the binocular unit, solve the per-eye shift, rotation and scale, and the per-panel brightness and gamma.
-4. Store in MCU flash; load into the FPGA warp as a coarse mesh at boot.
-
-Field correction is a four-way boresight trim in the UI. The procedure will be written up here once it has been
-run on the prototype.
+Each goggle is photographed through its own eyepieces, and a program works out from the photographs what its tables need: [Calibration](calibration.md) (D-94). On the way the wearer
+trims the heat with the buttons (REG-2).
 
 ## Bring-up checklist
 

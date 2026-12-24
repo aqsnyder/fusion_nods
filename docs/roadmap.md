@@ -57,7 +57,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 - [ ] Ti180 J484 development kit. DigiKey had 10 on 2026-12-14 and 6 on 2026-12-24, and the factory takes 75 weeks. If they are gone, the [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye (D-88).
 - [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
-- [ ] IMX585 mono MIPI module and a 6 mm f/1.0 M16 lens (Q-34).
+- [ ] IMX585 mono MIPI module, and two or three 6 mm f/1.0 M16 lenses, to find the two that draw most alike (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - **Done when** each has a row in [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) with the price paid.
 
@@ -74,9 +74,9 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [x] The picture path of both eyes written and simulated at full size, in CI: camera corrections, 2x2 night mode, lens map per colour, thermal capture, contrast, upscale and warp, fusion modes (SYS-3), screen timing. 2026-12-23: [what came out](picture-path.md).
 - [x] The rest of what the FPGA does, written and simulated the same way: list of bad pixels, noise reduction over several night pictures (LL-4), signs for the wearer (SYS-6), and the slow lines: I2C, supplies and resets of cameras and screens, the core's serial line, the lights' pulses. 2026-12-23 (D-77 to D-80).
 - [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores and its memory controller. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
-- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 65 % of the logic and 79 % of the memory blocks.
+- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 65 % of the logic and 80 % of the memory blocks.
 - [ ] Screen over MIPI DSI (Q-35), first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
-- [ ] IMX585 over CSI-2. **Done when** frames are captured and checked.
+- [ ] IMX585 over CSI-2, first all its rows, then only those that the screen shows, each read more slowly (Q-98). **Done when** frames are captured and checked.
 - [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
 - [ ] The slow lines tried on the kit: a camera and a screen switched on and set up through the FPGA.
 - [ ] Noise reduction tried at night, standing and walking (Q-88), and with a warm camera (Q-87).
@@ -97,7 +97,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [ ] Latency rig: LED and hot resistor in front of the lenses, photodiode at the screen's lens, scope on both (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
 - [ ] Printed bench mount: the screen module straight behind one camera, and the Boson 31 mm beside it, as in the goggle (D-59).
 - [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
-- [ ] Calibration target visible in both bands, and the calibration procedure (REG-1).
+- [x] How a goggle is calibrated: a board with dots that low light and heat both see, photographs through the eyepieces, and the program that works out the goggle's data from them. Written and tried on made-up goggles 2026-12-24 (D-94): [how it goes, and what came out](calibration.md).
+- [ ] The same on the bench: the board made, one small camera behind the lens (REG-1, Q-99). **Done when** the program calls the second round good.
 - [ ] Night tests at known illuminance (Q-12), with a longer f/1.0 lens beside the 6 mm one, if one is found: is a narrower but sharper and brighter picture worth it (Q-78)?
 - [ ] Power and temperature measurements (Q-18).
 
@@ -114,7 +115,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [ ] Board D, display (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-66 to Q-68.
 - [ ] Boards E (battery) and F (UI). Revision 0.1 of both is drawn and laid out; what is left before an order is Q-40 to Q-49.
 - [ ] Monocular bring-up on own boards, then fit the Boson+ and measure thermal latency with sync (LAT-2).
-- [ ] Populate the second eye; per-eye alignment trim (DSP-6).
+- [ ] Populate the second eye.
 
 ## Phase 4: optics and housing
 
@@ -123,7 +124,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
-- [ ] Calibration and alignment procedure for the binocular unit.
+- [ ] A printed stand that holds the goggle before two small cameras, and the goggle [calibrated](calibration.md) in it (DSP-6, REG-1, Q-99).
 - **Exit:** a wearable binocular unit.
 
 ## Phase 5: refinement

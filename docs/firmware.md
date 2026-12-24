@@ -131,10 +131,10 @@ The FPGA's small first design is its real code in all three. The updates run in 
 | Question | Answer |
 |---|---|
 | How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
-| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.2 ms* before they are wanted |
-| Are they right? | Over 16 pictures they stay within *0.8 pixels* of the exact calculation on average (rms), 2 at most |
-| How busy is the processor? | *22 to 30 %* of its time |
-| Does it fit? | 48 of the 116 KB in each of its two places, and 83 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 39 of 128 KB of memory |
+| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.17 ms* before they are wanted |
+| Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: with two unequal ones of 6 mm they would be *7 pixels* off without it |
+| How busy is the processor? | *25 to 33 %* of its time |
+| Does it fit? | 49 of the 116 KB in each of its two places, and 83 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**

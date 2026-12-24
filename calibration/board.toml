@@ -1,0 +1,20 @@
+# The board with dots and the stand for the two small cameras, in millimetres. How to make them: docs/calibration.md
+
+[board]
+columns = 15                    # dots, and so many rows of them
+rows = 9
+pitch = 130                     # from the middle of one to the next
+dot = 38                        # across. Round labels of 1.5 and 2.5 inches are sold everywhere
+big = 64                        # across: the one in the middle, the next one to its right and the next one above it: they show which dot is which
+distance = 1300                 # from the board to the small cameras' front lenses, measured with a tape. 3 mm more or less hardly matter
+
+[stand]
+apart = 64                      # between the two small cameras. It must be the distance that the eyepieces are set to
+
+[goggle]                        # where its lenses are, from the point midway between the eyes: to the right, down, ahead (mechanical/onshape/layout.py)
+left = [-31, 0, 83.9]
+right = [31, 0, 83.9]
+core = [0, 1.5, 97.9]
+
+[camera]
+across = 102                    # degrees that a photograph shows from left to right. Raspberry Pi Camera Module 3 Wide

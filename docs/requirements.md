@@ -58,8 +58,8 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| LL-1 | Must | yes | Sony IMX585 mono, whole sensor (3840x2160) at 60 Hz over MIPI CSI-2, 4 lanes; 2x2 binned at night. |
-| LL-2 | Must | yes | Lens of about 6 mm, f/1.0, image circle at least 9.2 mm, sharp from 500 to 900 nm at one focus setting (Q-34). |
+| LL-1 | Must | yes | Sony IMX585 mono at 60 Hz over MIPI CSI-2, 4 lanes: all 3,840 columns, and as many of its 2,160 rows as the screens show (D-93); 2x2 binned at night. |
+| LL-2 | Must | yes | Lens of 5 to 7.3 mm, f/1.0, that shows 72 degrees, draws 8 to 25 % shorter at 36 degrees than one that keeps lines straight ([why](picture-path.md#which-lens-fits)), and is sharp from 500 to 900 nm at one focus setting (Q-34). The two of a goggle draw equally large, to 5 %. |
 | LL-3 | Must | yes | Clean 60 Hz image at *10 mlux* scene illumination (quarter moon), with noise reduction over several pictures. |
 | LL-4 | Should | yes | Usable image in clear starlight (*1 mlux*) with noise reduction over several pictures. |
 | LL-5 | Must | | Both sensors exposed at the same instant from one sync source. |
@@ -75,14 +75,14 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | DSP-3 | Must | | Eyepiece shows at least 72 degrees of the 18.4 mm screen, with a blur of at most 1 pixel out to 20 degrees. |
 | DSP-4 | Must | | Eye relief at least 20 mm, exit pupil at least 8 mm. |
 | DSP-5 | Must | | Dioptre adjustment -4 to +2. |
-| DSP-6 | Must | | Per-eye electronic alignment trim (shift, rotate, scale) and per-panel brightness and gamma trim, stored in calibration. |
+| DSP-6 | Must | | Both eyes see everything at the same place and equally bright, by tables for each eye that are stored in the calibration: shift, turn, size, the lenses' curves, brightness ([how](calibration.md)). Between the eyes at most *0.1 degrees* up and down and *0.15* sideways, root of the mean square. Gamma only if two screens turn out to need it (Q-99). |
 | DSP-7 | Should | | Eyepiece mass under *40 g* each. |
 
 ## Registration
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| REG-1 | Must | yes | Thermal overlay registered to the low-light image by a stored per-unit calibration (lens distortion per channel plus a thermal-to-low-light homography). |
+| REG-1 | Must | yes | Thermal overlay registered to the low-light image by a stored per-unit calibration (lens distortion per channel plus a thermal-to-low-light homography), to *0.1 degrees*, a little more than a pixel of the core ([how](calibration.md)). |
 | REG-2 | Must | yes | Four-way boresight trim in the UI. |
 | REG-3 | Should | | A "near" preset that re-shifts the overlay for about 2 m. |
 | REG-4 | Must | | Thermal-to-eye shift recomputed from the interpupillary setting. *Nothing is left to recompute since the cameras stand still while the pods slide (D-59).* |

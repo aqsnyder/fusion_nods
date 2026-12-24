@@ -157,7 +157,7 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 | The motion sensor's X looks to the wearer's right, its Y forward; its readings are 1.5 ms old (Q-94) | `tools/goggle.toml` |
 | The second picture that a camera sends after a message is the first with the new exposure (Q-96) | `DELAY` in `app/light.c` |
 | The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |
-| The screen starts at -40 °C (Q-77) and bears one picture that is 89 µs longer or shorter at dusk and dawn (Q-86) | |
+| The screen starts at -40 °C (Q-77) and bears one picture that is about 0.1 ms longer or shorter at dusk and dawn (Q-86) | |
 | The FPGA loads its first design in *0.15 s* and a big one in *0.25 s*, the thermal core sends its first picture *3 s* after its supply | `sim/titanium.hpp`, `sim/world.cpp` |
 | The FPGA goes from its first design to a big one as its maker describes it, and its flash answers at 5.3 MHz through it (Q-97) | `sim/titanium.hpp`, `sim/store.hpp` |
 | The Pico answers at 360 kHz over the battery cable, and hands on 100 KB a second (Q-97) | `sim/adapter.hpp` |

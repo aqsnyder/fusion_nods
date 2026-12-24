@@ -13,8 +13,8 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 | Item | Choice | Notes |
 |---|---|---|
 | Sensor | Sony IMX585-AAMJ1 mono (STARVIS 2), 1/1.2", 3840x2160, 2.9 um | No Bayer filter and no IR-cut. Bought as a MIPI module at first (InnoMaker, Soho Enterprise, Leopard), about $70-280 |
-| Readout | The whole sensor at 60 Hz (D-30). At night 2x2 pixels are added to 5.8 um | 44 pixels per degree, 22 when binned. The screen shows 37 |
-| Lens | 6 mm f/1.0 board lens, M16 x 0.5, Tesoo TS-1830G-A00 or the same class (D-30) | 72 x 49 degrees: its 9.2 mm image circle cuts the corners. Not tested yet (Q-34) |
+| Readout | At 60 Hz the whole width (D-30), and as many rows as the screens show (D-93). At night 2x2 pixels are added to 5.8 um | *36 to 44 pixels per degree*, half of that when binned. The screen shows 37 |
+| Lens | 6 mm f/1.0 board lens, M16 x 0.5, Tesoo TS-1830G-A00 or the same class (D-30) | 72 x 49 degrees. By its focal length it is a 6 mm lens, by its maker's angles one of 7.3 mm, and [both fit](picture-path.md#which-lens-fits). Not tested yet (Q-34) |
 | Window | [Sapphire, 20 x 1 mm](https://www.edmundoptics.com/p/20mm-dia-1mm-thick-vis-nir-ar-coated-sapphire-window/47481/), coated for 400 to 1000 nm (D-66) | Takes the water, the salt and the scratches. Its cap comes off by hand |
 | Interface | MIPI CSI-2, 4 lanes, to a hard D-PHY on the Ti180; I2C control from the MCU | [Pin list](boards.md#b-to-a-one-flex-per-camera) |
 | Illuminator | Three ams OSRAM SFH 4715B, 858 nm: two as a flood, one as a spot (D-34) | [Beam, range and safety](#illuminator) |
@@ -29,9 +29,9 @@ Between a goggle in the snow and one in the desert the cameras go from *-19 to 7
 belongs. In the heat the cameras would focus at *3 to 5 m* instead of 12 m, and blur far things over *one to two pixels* of the night picture. Lenses for outdoor
 cameras are often built to cancel this; whether this one is, its maker doesn't say. The first sample has to show it (Q-84).
 
-The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on 0.37 times the sensor area,
-f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.6 times the light*. The signal stands *1.2 times* less far above
-the noise for it at a quarter moon and *1.1 times* in starlight, where fewer pixels for the same piece of the scene also bring less noise of their own.
+The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on a quarter of the sensor area if this really is a 6 mm lens, and on 0.37 times if it is one of 7.3 mm.
+f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.4 to 0.6 times the light*. The signal stands *1.2 to 1.5 times* less far above
+the noise for it at a quarter moon and *1.1 to 1.4 times* in starlight, where fewer pixels for the same piece of the scene also bring less noise of their own.
 
 ## Close work
 
@@ -96,7 +96,7 @@ the **XRB-1350-S65**, and that one is as large and as heavy as our camera:
 | | Ours: IMX585 behind 6 mm f/1.0 | XRB-1350-S65 |
 |---|---|---|
 | Picture | 72 x 49° | 65° wide and *52 to 54°* high, if the sheet means the width (Q-89) |
-| Pixels per degree, by day and at night | 44, of which the screen shows 37, and 22 | 20 |
+| Pixels per degree, by day and at night | *36 to 44*, of which the screen shows 37, and *18 to 22* | 20 |
 | Opening of the lens | 6.0 mm | *7.5 mm*, f/1.28 |
 | Electrons in a pixel and picture in clear starlight, and its own noise | *1.0*, 1.4 | *1.6 to 2.4*, 1.2 |
 | From the back of the board to the front of the lens | 32.7 mm | *Under 32 mm*: with a housing round it, it is 32.0 |
