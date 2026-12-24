@@ -25,12 +25,12 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
 | Time on a battery | At least 8 h, 16 h on average, from one AA cell | *8.6 to 11.4 h* | The least is **met,** the average not |
 | Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *8.6 to 11.4 h* | Not met |
-| Field of view | 40°, round | *72 x 49°* | **Better,** 2.6 times the area |
+| Field of view | 40°, round | *72 x 45°*, or 72 x 50° with the [shorter lens](low-light.md#the-lens) | **Better,** 2.4 to 2.6 times the area |
 | Magnification | 1x | 1.00x | **Met** |
-| Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 18 to 22 on a dark night* | [Not met](#sharpness) |
+| Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 21 to 25 on a dark night* | [Not met](#sharpness) |
 | Seeing in the dark | *A picture in starlight, even under clouds* | *Clean at a quarter moon and grainy in clear starlight, both with noise reduction,* below that heat and its own infrared light | [Not met](#in-the-dark) |
 | Seeing heat | No | 640 x 512, 60 Hz, 50 x 40° | **Better** |
-| Focus | 45 cm to infinity, turned by hand | *4 m* to infinity without a hand; *41 to 47 cm* through the near lens in the left flap | [**Met** at both ends](#near-and-far), not between |
+| Focus | 45 cm to infinity, turned by hand | *6 m* to infinity without a hand; *42 to 45 cm* through the near lens in the left flap | [**Met** at both ends](#near-and-far), not between |
 | Setting for the wearer's eyes | -0.5, or +2 to -2 with extra lenses | -4 to +2, turned by hand | **Better** |
 | Water | 20 m for 2 hours | The same, as designed | **Open** until it is [tested](toughness.md#how-it-will-be-tested) |
 | Finish | Matte black, corrosion resistant | Hard anodised black, blackened screws, sapphire windows | **Met** |
@@ -42,22 +42,23 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Temperature, shock, eye spacing, eye relief | On none of the sheets | [-40 to 49 °C](toughness.md), 75 g, 58 to 72 mm, 20 mm | Can't be compared |
 
 So it beats the AN/PVS-31A in what you see at once, in heat, and in balance. It falls short in fine detail, in the darkest nights and in battery life. Fine detail is the
-price of the wide picture, and so is a part of what is missing in the darkest nights, because the short lens that shows it gathers less light. The rest is the camera sensor's own noise, which an image tube doesn't have.
+price of the wide picture, and so is a small part of what is missing in the darkest nights, because a lens that shows it gathers less light. Most of that is the camera sensor's own noise, which an image tube doesn't have.
 
 ## Sharpness
 
 An image tube resolves 64 to 72 line pairs per millimetre. Behind the usual 26 mm lens that is as fine as *58 to 65 pixels per degree*. Our screens show 37 at their middle, because they spread 2,560 pixels over 72 degrees, and on a dark night the
-camera joins its pixels in fours to gather light, which leaves *18 to 22*. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by up to *3* in the dark, where a tube loses some of its own sharpness too.
+camera joins its pixels in fours to gather light, which leaves *21 to 25*. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by *2.3 to 2.8* in the dark, where a tube loses some of its own sharpness too.
 
-Width trades against sharpness on the same screen. It also trades against light at night, because a longer lens with the same f-number has a wider opening:
+Size trades against sharpness on the same screen. It also trades against light at night, because a longer lens with the same f-number has a wider opening:
 
-| Picture | Pixels per degree | Light from the same thing, at f/1.0 | What changes |
+| Picture | Pixels per degree | Light from the same thing, at f/1.0 | What it takes |
 |---|---|---|---|
-| **72 x 49°, as designed** | 37 | 1 | |
-| 60 x 41° | *45* | *1.5 times* | Longer camera lens and eyepiece |
-| 47 x 32° | *58*, as sharp as the tube | *2.5 times* | The same, and the picture is hardly wider than the tube's |
+| 72 x 50° | *27 to 31*, and *14 to 15* at night | 1 | The 5.1 mm lens |
+| **72 x 45°, as planned** | 37, and *21 to 25* at night | *2.7 times* | The 8.45 mm lens |
+| 60 x 37° | *45*, and *25 to 30* at night | *4 times* | A lens of about 10 mm and another eyepiece |
+| 47 x 30° | *58*, as sharp as the tube, and *31 to 38* at night | *6 times* | One of about 12.5 mm, another eyepiece, and the picture is hardly wider than the tube's |
 
-Aaron was asked on 2026-12-23 and has not chosen a narrower one (Q-78). The first night test can show what it would bring, with a longer lens beside the 6 mm one, before any metal is cut. What helps without giving up width: the
+The first two differ only in the lens, so a night outside can decide between them before any metal is cut (Q-34). Aaron was asked on 2026-12-23 about a narrower one and has not chosen it (Q-78). What helps without giving up width: the
 FPGA joins pixels only at night, and keeps all pixels of the camera as long as there is light enough.
 
 ## In the dark
@@ -69,12 +70,14 @@ How many times as much light a tube makes use of, for the same piece of the scen
 
 | | | Quarter moon | Clear, no moon | Clouds, no moon |
 |---|---|---|---|---|
-| **As designed** | What moves | *4 to 5* | *8* | *29* |
-| | What holds still | *1.3* | *2.3* | *8* |
-| **While the head is still,** cameras exposed for two pictures (D-82) | What moves | *4* | *5* | *16* |
-| | What holds still | not simulated | *0.9* | *2.6* |
-| **The same, for four pictures** | What moves | *3 to 4* | *4* | *9* |
-| | What holds still | not simulated | *0.7* | *1.6* |
+| **As planned,** behind the 8.45 mm lens | What moves | *2.1 to 2.3* | *4* | *15* |
+| | What holds still | *0.7* | *1.1* | *4* |
+| **While the head is still,** cameras exposed for two pictures (D-82) | What moves | *2* | *2.6* | *8* |
+| | What holds still | not simulated | *0.4* | *1.3* |
+| **The same, for four pictures** | What moves | *1.8* | *2* | *5* |
+| | What holds still | not simulated | *0.4* | *0.8* |
+| **Behind the [5.1 mm lens](low-light.md#the-lens),** which shows the higher picture | What moves | *6* | *11* | *40* |
+| | What holds still | *1.9* | *3* | *11* |
 | **SiOnyx's camera** with its own 65° lens (D-81) | What moves | *2 to 3* | *2 to 3* | *5 to 10* |
 | | What holds still | *0.7 to 0.9* | *0.5 to 1* | *1.3 to 2.7* |
 
@@ -87,11 +90,11 @@ saw stood *1.3 to 2.1 times* above the noise in the darkest two, and 2 is what t
 
 **Two things make the difference.**
 
-- **The lens.** Behind 26 mm at f/1.2 thirteen times as much light comes together from the same piece of the scene as behind our 6 mm at f/1.0, and only a short lens shows 72 degrees on
-  this sensor. Of the light that arrives our sensor makes better use, so a factor of *about 3* is left, on every night.
 - **The noise that our sensor adds each time it is read.** It costs a factor of *1.4* at a quarter moon, *3* in clear starlight and *11* under clouds. A tube has nothing like it.
+- **The lens.** Behind 26 mm at f/1.2 *6.6 times* as much light comes together from the same piece of the scene as behind our 8.45 mm at f/1.0, and only a short lens shows 72 degrees on
+  this sensor. Of the light that arrives our sensor makes better use, so a factor of *1.3 to 1.6* is left. With the 5.1 mm lens it would be *about 4*.
 
-The first is the price of the wide picture. The second can be brought down. For what holds still the noise reduction already does, because it averages for longer than the eye. The other
+The second is the price of the wide picture. The first can be brought down. For what holds still the noise reduction already does, because it averages for longer than the eye. The other
 ways are in the table:
 
 - **Longer exposures while the head is still.** The camera is read half or a quarter as often, so it adds less noise, and it costs no part. The FPGA fills the pictures between from its memory
@@ -100,12 +103,12 @@ ways are in the table:
 
 ## Near and far
 
-An AN/PVS-31A shows one distance at a time. Focused far, it is sharp *from 19 m on* by the measure that is used here for ours, a pixel of our night picture, and the wearer turns both its lenses for anything nearer.
-Our short lens is sharp *from 4 m on* and is never turned. For hands and maps a [near lens in a flap](low-light.md#close-work) swings before one camera.
+An AN/PVS-31A shows one distance at a time. Focused far, it is sharp *from 27 m on* by the measure that is used here for ours, a pixel of our night picture, and the wearer turns both its lenses for anything nearer.
+Our lens is so much shorter that it is sharp *from 6 m on* and is never turned. For hands and maps a [near lens in a flap](low-light.md#close-work) swings before one camera.
 
-Between *half a metre and 2.5 m* ours has no answer in full light: there is only the small hole in the other flap, with *a sixteenth* of the light. The infrared light makes up for that, but another goggle can see it.
+Between *half a metre and 4 m* ours has no answer in full light: there is only the small hole in the other flap, with *a thirtieth* of the light. The infrared light makes up for that, but another goggle can see it.
 
 ## The wide one
 
-L3Harris's panoramic goggle, the [GPNVG](https://l3harris.com/sites/default/files/2025-01/cs-ivs-white-phosphor-ground-panoramic-night-vision-gpnvg-spec-sheet.pdf), shows 97 x 40° with four tubes, weighs under 800 g and runs 14 hours. It is wider than ours by 25°, ours is taller by 9°,
+L3Harris's panoramic goggle, the [GPNVG](https://l3harris.com/sites/default/files/2025-01/cs-ivs-white-phosphor-ground-panoramic-night-vision-gpnvg-spec-sheet.pdf), shows 97 x 40° with four tubes, weighs under 800 g and runs 14 hours. It is wider than ours by 25°, ours is taller by *5 to 10°*,
 and ours is 350 g lighter before the eyes. Turning our two cameras and pods *12.5° outwards* would make about 97° too, with both eyes seeing the middle 47°. It would need another housing, but the same lenses, screens and boards. An idea, not a plan.

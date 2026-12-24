@@ -38,16 +38,16 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | | Final binocular unit | Monocular bench prototype (first) |
 |---|---|---|
 | Thermal | 1 x Teledyne FLIR Boson+ 640, 9.2 mm (50 degree) lens, 60 Hz, shared by both eyes | Used FLIR Boson 320, 60 Hz, on the same connector |
-| Low light | 2 x Sony IMX585 mono (STARVIS 2) behind 6 mm f/1.0 lenses, level with the eyes | 1 x IMX585 mono module, the same lens |
+| Low light | 2 x Sony IMX585 mono (STARVIS 2) behind 8.45 mm f/1.0 lenses, level with the eyes | 1 x IMX585 mono module, that lens and a [shorter one](https://aqsnyder.github.io/fusion_nods/low-light.html#the-lens) |
 | Display | 2 x SeeYA 1.03" micro-OLED, 2560x2560 | 1 (plus a spare) |
 | Eyepiece | Pancake lens: custom, 72 degrees and 20 mm eye relief, or ready made, 90 degrees and 12 mm | Ready made, on its screen |
 | Processing | 1 x Efinix Titanium Ti180 FPGA with LPDDR4 on a custom main board, plus a small MCU and IMU | Ti180 J484 development kit |
 | Power | Rear 2S Li-ion pack, about 5.7-7.5 W, 8.6-11.4 h on four 21700 cells | Bench supply or the same pack, 3.7-5.3 W |
-| Field of view | 72 x 49 degrees at 1.00x, thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
-| Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [0.1-0.7 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 25-27 ms (older core) |
+| Field of view | 72 x 45 degrees at 1.00x, or 72 x 50 with the shorter lens; thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
+| Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [less than 0.4 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 25-27 ms (older core) |
 | Head-unit mass | 445 g as modelled, 446-456 g with coating and adhesive | Bench rig |
 | Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
-| Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.8-5.4k of that |
+| Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.8-5.3k of that |
 
 Every number above is a design estimate from the study until the [roadmap](docs/roadmap.md) replaces it with a
 measurement.
@@ -85,7 +85,7 @@ flowchart LR
 | Doc | |
 |---|---|
 | [Overview](docs/index.md) | The project on one page |
-| [Architecture study](docs/01-architecture-study.md) | Revision G. Candidates, trade-offs and the reasoning behind every choice |
+| [Architecture study](docs/01-architecture-study.md) | Revision H. Candidates, trade-offs and the reasoning behind every choice |
 | [Requirements](docs/requirements.md) | Numbered and testable |
 | [Thermal channel](docs/thermal.md) | Boson+ 640, its interface, and the Boson 320 stand-in |
 | [Low-light channel](docs/low-light.md) | IMX585, lens, IR illuminator |

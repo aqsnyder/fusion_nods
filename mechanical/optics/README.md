@@ -16,6 +16,7 @@ cd mechanical/optics
 ~/optics/bin/python check.py pancake-12@20          # the same lens held 20 mm from the eye
 ~/optics/bin/python tolerance.py pancake-20         # 400 builds with random making errors
 ~/optics/bin/python figures.py layout spots sharpness coverage
+~/optics/bin/python lens.py                         # how large, how wide and how fine the two camera lenses draw
 ~/optics/bin/python illuminator.py --check          # beam, range and eye safety of the three infrared LEDs
 ~/optics/bin/python night.py --check                # electrons and noise from full moon to clouds, against an image tube
 ~/optics/bin/python sensors.py                      # how much more light an AN/PVS-31A makes use of than each camera
@@ -29,6 +30,7 @@ cd mechanical/optics
 | `designs.py`, `designs/*.json` | The prescriptions: radius, aspheric terms, thickness, material and clear radius of every face |
 | `check.py`, `results/*.json` | [Optiland](https://github.com/HarrisonKramer/optiland) scores the design; [RayOptics](https://github.com/mjhoptics/ray-optics) traces 45 of the same rays again |
 | `tolerance.py` | Off-centre, tilted, wedged, too thick, wrong radius, wrong glass: 400 builds, refocused each time |
+| `lens.py` | The two lenses on sale that are tried in the low-light cameras, by their maker's data sheets. `night.py`, `sensors.py`, `near.py` and `figures.py` take them from here |
 | `illuminator.py` | The three infrared LEDs: light on the scene against the camera's picture, range, IEC 62471 eye safety |
 | `night.py` | How clean the low-light picture is under a moon, stars and clouds: the sky's measured colours and brightness, the sensor's data, and the gain of the noise reduction from `gateware/docs/simulation.json`. The same for an image tube |
 | `sensors.py` | Our camera, SiOnyx's with its own lens, and Fairchild's sensor, against the same tube. The sum is tried on sharpness that the US Air Force measured through real goggles |

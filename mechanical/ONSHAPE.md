@@ -103,6 +103,8 @@ After a change to the model or a board: run `export.py`, `helmet.py --check`, `t
 
 - **Pod carrier FN-125:** the rooms for the heads of the two rear screws, at x ±15, break through the beam's front face by 0.15 mm and leave a knife edge there. Open them to the front, or make the beam a millimetre deeper.
   Found while the carrier was made ready for printing (2026-12-24).
+- **Low-light lens FN-303:** the head is 18 mm wide here and 20 mm on both lenses that are bought (D-97). The camera cell FN-121, its nut FN-122, the window with its cap FN-129 and the O-rings FN-318 and FN-347 have to
+  grow by about 2 mm, once a lens has been measured (Q-34). It is also still called "6 mm f/1.0" in `goggle.fs`, `section.py`, `bom/goggle-parts.csv`, `docs/viewer/views.js` and `docs/viewer/build-order.json`.
 
 ## Version log
 

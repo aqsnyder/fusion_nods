@@ -4,7 +4,6 @@
 
 Writes PNG files to docs/assets/img/.
 """
-import json
 import os
 import sys
 
@@ -15,6 +14,7 @@ import numpy as np
 
 import check
 import designs
+from lens import LONG, SHORT, HIGH
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "docs", "assets", "img")
@@ -161,19 +161,20 @@ def coverage():
         r = np.minimum(circle, np.minimum(half[0] / np.maximum(np.abs(np.cos(a)), 1e-9), half[1] / np.maximum(np.abs(np.sin(a)), 1e-9)))
         x, y = r * np.cos(a) / f, r * np.sin(a) / f
         return np.degrees(np.arctan(x)), np.degrees(np.arctan(y))
-    def board_lens(scale=0.1278, half=(5.568, 3.132), circle=4.6):
-        """The same for the 6 mm f/1.0 board lens. Its maker's 60 x 34 degrees on a 7.68 x 4.32 mm sensor is 0.128 mm per degree all the way out."""
+    def board_lens(c, half=(5.568, 3.132)):
+        """The same for one of the two f/1.0 lenses, as their maker's data sheets draw them (lens.py), and as far as the eyepiece shows it."""
         a = np.linspace(0, 2 * np.pi, 721)
-        r = np.minimum(circle, np.minimum(half[0] / np.maximum(np.abs(np.cos(a)), 1e-9), half[1] / np.maximum(np.abs(np.sin(a)), 1e-9)))
-        return r * np.cos(a) / scale, r * np.sin(a) / scale
+        r = np.minimum(half[0] / np.maximum(np.abs(np.cos(a)), 1e-9), half[1] / np.maximum(np.abs(np.sin(a)), 1e-9))
+        r = np.minimum(np.minimum(c.angle(r), 36), HIGH / np.maximum(np.abs(np.sin(a)), 1e-9))
+        return r * np.cos(a), r * np.sin(a)
     turn = np.linspace(0, 2 * np.pi, 361)
     fig, axes = plt.subplots(1, 3, figsize=(14.2, 5.0), sharey=True)
     now = (np.array([-19.2, 19.2, 19.2, -19.2, -19.2]), np.array([-14.8, -14.8, 14.8, 14.8, -14.8]))
-    wide = board_lens()
+    axes[2].plot(*board_lens(SHORT), color=BLUE, lw=1.5, dashes=(1.2, 1.6), zorder=3)
     for ax, title, sub, view, lens_r in (
             (axes[0], "First tubes: 38° x 30°", "12 mm camera lens, 3/4 of the sensor's width", now, None),
             (axes[1], "Same tubes, whole sensor: 49° x 29°", "12 mm camera lens, wider eyepiece", box(12.0), 25),
-            (axes[2], "Wide pancake goggle: 72° x 49°", "6 mm f/1.0 camera lens, 72° eyepiece", wide, 36)):
+            (axes[2], "Wide pancake goggle: 72° x 45°", f"{LONG.focal} mm f/1.0 camera lens. Dotted: {SHORT.focal} mm, 72° x 50°", board_lens(LONG), 36)):
         if lens_r:
             ax.fill(lens_r * np.cos(turn), lens_r * np.sin(turn), fc="#f4f4f4", ec="none", zorder=1)
         ax.plot(20 * np.cos(turn), 20 * np.sin(turn), color=SOFT, lw=1.5, dashes=(4, 2.7), zorder=4)

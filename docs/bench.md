@@ -168,12 +168,13 @@ It needs a mono IMX585, all four lanes, and the sensor's sync pins on pads, beca
 [CAM-CSI](https://www.kurokesu.com/item/CAM-CSI): a bare board of 26 x 26 mm with a 22-pin plug, which fits the kit's camera card, and five pads for sync. The
 [pinout](https://wiki.kurokesu.com/books/462x-csi-camera/page/pinout) is that of its sister with another sensor. Its [driver](https://github.com/Kurokesu/imx585-rpi-driver) knows the mono sensor, and a mode in which both sync lines come
 from outside. With a colour IMX585 and without a mount it is [€227](https://www.kurokesu.com/item/585C-CSI) with tax. Its shop lists the mono version too, but neither the price nor the stock of the two together,
-so that has to be asked. The [StarlightEye](https://shop.willwhang.dev/shop/p/starlighteye-v20), from $199, was sold out on 2026-12-24.
+so that was asked on 2026-12-24. The [StarlightEye](https://shop.willwhang.dev/shop/p/starlighteye-v20), from $199, was sold out on 2026-12-24.
 
 For the [first step](#what-to-buy-first), on a Raspberry Pi, no sync is needed, and InnoMaker's [CAM-IMX585-Mono](https://github.com/INNO-MAKER/CAM-IMX585) would do as well: a board of 38 x 38 mm with a CS mount, made for the Raspberry Pi 5.
-Whether it has sync pads is still to be looked up in its manual.
+Its [manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/CAM-IMX585-Mono-Color-User-Manual.pdf) says nothing of sync pads, nor of the module's clock, so for the FPGA it would have to be asked, or another module bought.
 
-A holder for our M16 lens on either board is still missing. It can be printed.
+**The lens comes with a holder,** a black plastic box of 22 x 21.6 mm and 15.5 mm high for two screws 22 mm apart. Its little pane keeps infrared away above 650 nm, and that is *three quarters or more* of what the
+camera sees by at night, so the pane has to come out. A printed plate, *about 2 mm* thick, takes the holder on one side and the camera's board on the other. It can be drawn when the holes of that board are known. For InnoMaker's board they are in the [3D model](https://github.com/INNO-MAKER/CAM-IMX585/tree/main/mechanical) that its maker offers, and its CS mount, held by four screws, comes off.
 
 ## The first time on
 
@@ -242,7 +243,7 @@ a bulb a grey card shines for the camera about as [grass does under a quarter mo
 | Development kit TI180J484C-DK | $825 | In its box: all grey cards, the camera's cable, the 12 V supply, standoffs and screws. The cheaper [Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) comes without the cards |
 | Used Boson 320, 60 Hz, bare core | $340 to $400 | |
 | Camera module with sync pads, mono | *$150 to $350* | The price of the one above has to be asked |
-| Three M16 lenses, 6 mm f/1.0 | $25 each | To find the two that draw alike (Q-34) |
+| Two kinds of M16 lenses, 8.45 and 5.1 mm f/1.0, three of each | [$49 for all six](https://www.aliexpress.us/item/3256808493002556.html) | To choose between them at night, and to find two that draw alike (Q-34) |
 | Screen with a pancake lens, and one with its HDMI board | $569 to $595, $342 to $475 | |
 | Boards C and D and the screen adapter, with the screen's cable | *$380 to $620* | [All three are drawn](boards.md) |
 | [WeAct's board with the STM32G474CEU6](https://www.cnx-software.com/2024/03/01/weact-stm32g4-tiny-board-stm32g4-mixed-signal-microcontroller/) | $5.79 | The same chip in the same package as on board A |
@@ -255,14 +256,14 @@ All of it with its sources: [cost](cost.md). What the trials above take besides,
 
 ### What to buy first
 
-Not everything at once. In this order each step answers questions that decide on the next, and the cheapest step comes first. Nothing is ordered without Aaron's word.
+Not everything at once. In this order each step answers questions that decide on the next, and the cheapest step comes first. Aaron began with it on 2026-12-24 (D-96).
 
 | | What | Costs | What it answers |
 |---|---|---|---|
-| **1** | The camera module, the three lenses, and a Raspberry Pi 5 with cables, card and supply, which the [calibration](calibration.md#what-it-takes) needs anyway | *$330 to $830* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), wide or sharp (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
+| **1** | The camera module, three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-2gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$340 to $540* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
 | **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | What such a lens looks like, and whether the custom pair is worth its price (Q-21) |
 | **3** | The used Boson 320 and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? |
-| **4** | The kit and all the rest | The rest of *$3,291 to $4,670* | Everything above |
+| **4** | The kit and all the rest | The rest of *$3,265 to $4,644* | Everything above |
 
 **The one part that may be gone by then is the kit.** DigiKey had 6 of them on 2026-12-24, and the next ones take 75 weeks. Its [sister with the Tz170](part-forecast.md#a-second-fpga-for-the-same-pads) then does it
 too: 22 in stock, about $400, without the cards.

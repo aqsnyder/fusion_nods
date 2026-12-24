@@ -596,12 +596,13 @@ def check():
     stuck = shared(shoe, arm)
     bad += stuck > 1
     print(f"  {'ok ' if stuck <= 1 else 'NO '} shoe in the receiver: {stuck:.1f} mm3 in the way")
-    # the low-light lens is a 6 mm f/1.0: its pupil is 6 mm wide and lies about 6.5 mm behind the front lens, or the 16 mm wide front lens would cut
-    # the corners off [E]. Its 9.2 mm image circle cuts them off at 75 degrees. The goggle's own edges may take a twelfth of the light at the
-    # picture's rim: 0.8 of the pupil's 6 mm.
-    low = lambda s, pupil: view(s * v["cam_x"], v["lens_front"] - 6.5, v["cam_z"], 72, 49, 75, pupil, 6.5)
+    # the longer of the two low-light lenses, 8.45 mm f/1.0 (mechanical/optics/lens.py), has a pupil of 8.4 mm, about 6.5 mm behind its front lens,
+    # or the 16 mm wide front lens would cut the corners off [E]. In the corners its own barrel leaves 41 % of the light, by its data sheet: as much
+    # as a pupil of 2.7 mm to each side would. That much the goggle's edges have to leave free. It is more than the whole pupil of the shorter lens,
+    # which shows the higher picture, 72 x 50 degrees.
+    low = lambda s, pupil: view(s * v["cam_x"], v["lens_front"] - 6.5, v["cam_z"], 72, 50.2, 72, pupil, 6.5)
     heat = lambda pupil: view(0, v["boson_rear"] + 40, v["th_z"], 50, 40, 90, pupil, 0.1)
-    eyes = {"left low-light camera": (low, 1, 3.0, 2.2, "left camera"), "right low-light camera": (low, -1, 3.0, 2.2, "right camera"), "thermal camera": (None, 0, 7.9, 7.9, "Thermal")}
+    eyes = {"left low-light camera": (low, 1, 4.2, 2.7, "left camera"), "right low-light camera": (low, -1, 4.2, 2.7, "right camera"), "thermal camera": (None, 0, 7.9, 7.9, "Thermal")}
     print("in the picture")
     for name, (make, s, whole, most, own) in eyes.items():
         wide, near = (make(s, whole), make(s, most)) if make else (heat(whole), heat(most))

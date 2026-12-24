@@ -22,7 +22,7 @@ The same day the figures of LAT-1 and LAT-2 were replaced by those of the [simul
 | ID | Pri | P | Requirement |
 |---|---|---|---|
 | SYS-1 | Must | | Binocular low light with one thermal core fused into both eyes. |
-| SYS-2 | Must | yes | Unity magnification (1.00x, within *1-2%*) over the whole picture: *72 x 49 degrees* of low light with *50 x 40 degrees* of thermal in the middle. |
+| SYS-2 | Must | yes | Unity magnification (1.00x, within *1-2%*) over the whole picture: *72 x 49 degrees* of low light with *50 x 40 degrees* of thermal in the middle. The lens that is planned for shows *45* of the 49 and gathers more light, a shorter one shows *50*: Aaron chooses after a night with both (D-97, Q-34). |
 | SYS-3 | Must | yes | Fusion modes: alpha blend, thermal threshold highlight, edge outline, thermal only, low light only. |
 | SYS-4 | Must | yes | The low-light image keeps running if the thermal core is absent, booting or doing a flat-field correction. |
 | SYS-5 | Must | yes | Every part can be bought and owned by a US individual. Any item with an export classification is flagged in [Export control](export-control.md). |
@@ -37,7 +37,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.8 ms* in the FPGA and its links, plus what the screen adds). |
+| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.6 ms* in the FPGA and its links, behind the shorter lens up to *0.9*, plus what the screen adds). |
 | LAT-2 | Must | | Thermal path under 20 ms; design target *8-10 ms* with the Boson+ slaved to display sync. |
 | LAT-3 | Must | yes | No frame buffer in the low-light path to the eye. Sensors, displays and thermal core all run from one frame counter in the FPGA. |
 | LAT-4 | Must | yes | Latency is measured on [the bench rig](processing.md#measuring-it) (a blink of light and of heat in, a photodiode at the eyepiece), not inferred. |
@@ -59,7 +59,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | ID | Pri | P | Requirement |
 |---|---|---|---|
 | LL-1 | Must | yes | Sony IMX585 mono at 60 Hz over MIPI CSI-2, 4 lanes: all 3,840 columns, and as many of its 2,160 rows as the screens show (D-93); 2x2 binned at night. |
-| LL-2 | Must | yes | Lens of 5 to 7.3 mm, f/1.0, that shows 72 degrees, draws 8 to 25 % shorter at 36 degrees than one that keeps lines straight ([why](picture-path.md#which-lens-fits)), and is sharp from 500 to 900 nm at one focus setting (Q-34). The two of a goggle draw equally large, to 5 %. |
+| LL-2 | Must | yes | Lens of f/1.0 that shows 72 degrees and is sharp from 500 to 900 nm at one focus setting (Q-34): 8.45 mm, or 5.1 mm (D-97), each to 5 % ([what else fits](picture-path.md#which-lens-fits)). The two of a goggle draw equally large, to 3 %, or to 8 % if they are the shorter ones. |
 | LL-3 | Must | yes | Clean 60 Hz image at *10 mlux* scene illumination (quarter moon), with noise reduction over several pictures. |
 | LL-4 | Should | yes | Usable image in clear starlight (*1 mlux*) with noise reduction over several pictures. |
 | LL-5 | Must | | Both sensors exposed at the same instant from one sync source. |
