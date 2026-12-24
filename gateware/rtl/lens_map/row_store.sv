@@ -75,7 +75,7 @@ module row_store
   logic [2:0]        low3, low4, low5;
   logic [3:0]        s_e3, s_o3, s_e4, s_o4, n_e5, n_o5;
   logic [3:0]        back;
-  logic              in2, in3, in4, ok5;
+  logic              in2, in3, in4, ok5, none3, none4;
   logic [8:0]        group2;
   logic [11:0]       from3, upto3;
   logic [12:0]       next3, next4, end_e4, end_o4;  // the row whose writing may already have begun; the first row no longer kept
@@ -105,7 +105,9 @@ module row_store
     back <= 4'(cur[11:3] - row2[11:3]);
     {d_e3, b_e3, d_o3, b_o3, low3} <= {d_e, b_e, d_o, b_o, row2[2:0]};
 
-    // Is all of it there that lies in the picture, and not written over yet?
+    // Is all of it there that lies in the picture, and not written over yet? Above and below the picture nothing has to be
+    none3  <= last2 < 12'(BIAS) || row2 > bottom;
+    none4  <= none3;
     in3    <= in2;
     from3  <= row2 < 12'(BIAS) ? 12'(BIAS) : row2;
     upto3  <= last2 > bottom ? bottom : last2;
@@ -114,7 +116,7 @@ module row_store
     end_e4 <= {1'b0, from3} + {6'd0, d_e3, 3'd0};
     end_o4 <= {1'b0, from3} + {6'd0, d_o3, 3'd0};
     next4  <= next3;
-    ok5    <= in4 && end_e4 > next4 && end_o4 > next4;
+    ok5    <= none4 || (in4 && end_e4 > next4 && end_o4 > next4);
     one3 <= group2 >= FIRST && group2 <= bottom[11:3];
     two3 <= group2 + 9'd1 >= FIRST && group2 < bottom[11:3];
     {one4, two4, one5, two5} <= {one3, two3, one4, two4};

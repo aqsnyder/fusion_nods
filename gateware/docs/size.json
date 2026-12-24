@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "1669e128ee988556",
+ "design": "aea69cbe433d82bb",
  "blocks": {
   "mend": {
    "name": "Bad pixels",
@@ -18,10 +18,10 @@
   "calm": {
    "name": "Noise reduction",
    "times": 2,
-   "cells": 5962,
-   "lut": 2338,
-   "add": 1849,
-   "ff": 3594,
+   "cells": 6050,
+   "lut": 2377,
+   "add": 1874,
+   "ff": 3608,
    "shift": 138,
    "memories": 52,
    "multiplications": 12,
@@ -31,10 +31,10 @@
   "widen": {
    "name": "Night mode, 2 x 2 pixels",
    "times": 2,
-   "cells": 208,
-   "lut": 116,
-   "add": 85,
-   "ff": 91,
+   "cells": 225,
+   "lut": 122,
+   "add": 97,
+   "ff": 102,
    "shift": 0,
    "memories": 5,
    "multiplications": 0,
@@ -70,10 +70,10 @@
   "row_store": {
    "name": "Store of camera rows",
    "times": 2,
-   "cells": 1494,
-   "lut": 509,
-   "add": 358,
-   "ff": 885,
+   "cells": 1551,
+   "lut": 540,
+   "add": 395,
+   "ff": 899,
    "shift": 1,
    "memories": 259,
    "multiplications": 0,
@@ -200,12 +200,12 @@
   "heat_layer": {
    "name": "Laying the heat over both pictures",
    "times": 1,
-   "cells": 5434,
-   "lut": 3240,
-   "add": 1430,
-   "ff": 2784,
+   "cells": 5495,
+   "lut": 3276,
+   "add": 1445,
+   "ff": 2801,
    "shift": 64,
-   "memories": 65,
+   "memories": 81,
    "multiplications": 42,
    "dsp": 42,
    "levels": 6.3
@@ -276,15 +276,15 @@
   }
  },
  "all_blocks_together": {
-  "cells": 94525,
-  "lut": 61431,
-  "add": 18094,
-  "ff": 44624,
+  "cells": 94788,
+  "lut": 61541,
+  "add": 18198,
+  "ff": 44696,
   "shift": 1600,
-  "memories": 853,
+  "memories": 869,
   "multiplications": 341,
   "dsp": 341,
-  "levels": 7.5
+  "levels": 8.3
  },
  "first_design": {
   "cells": 197,
@@ -298,9 +298,9 @@
   "levels": 3.0
  },
  "total": {
-  "cells": 112817,
+  "cells": 113080,
   "shift": 1600,
-  "memories": 1007,
+  "memories": 1023,
   "dsp": 341
  },
  "chip": {
@@ -310,9 +310,9 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 65.3,
+  "cells": 65.4,
   "shift": 5.0,
-  "memories": 78.7,
+  "memories": 79.9,
   "dsp": 53.3
  }
 }

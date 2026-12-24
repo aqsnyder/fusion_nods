@@ -42,7 +42,7 @@ UNIT, OTHER = g.Unit(), g.OTHER
 MRAD = np.pi / 0.18
 SCREEN, GROUPS = 2 * g.SCR_ROWS * g.SCR_COLS * 3, 2 * g.SCR_ROWS * 960
 DAY = {"smooth": 0, "gain": 256}                             # also for a bright night: every pixel by itself, no noise reduction
-SIGNED = {**DAY, "sign": (signs.picture(), signs.registers(((-3, -1), (2, 1)), light=230))}      # with the signs for the wearer, not quite at the same place
+SIGNED = {**DAY, "sign": (signs.picture(), signs.registers(((-3, -1), (2, 1)), ((-2, 3), (4, -5)), light=230))}      # with the signs for the wearer, not quite at the same place
 STARS = {"smooth": 64, "gain": 512, "half": True, "hot": 160, "noise": calm.settings()}      # the cameras add 2 x 2 pixels, noise reduction on
 STARLIGHT = 1.0                 # electrons per pixel of 2 x 2 and picture from the ground, mechanical/optics/night.py
 CLOUDS = 0.2
@@ -213,7 +213,7 @@ def compare(name, what, frames, eye, filter_, shifts=None):
         picture, title = more or (0, mode)
         layer = path.heat_layer(unit, eye, heat, mode == "outline") * (mode != "low-light")
         px, ok = screens(name, frame, eye)
-        off = px - path.draw(where, lights[picture], layer, mode, eye, filter_.get("sign"))
+        off = px - path.draw(where, lights[picture], layer, mode, eye, filter_.get("sign"), unit.bright[eye])
         off = np.concatenate([off[..., c][inside[c]] for c in range(3)])
         out[title] = {"mean": round(float(off.mean()), 3), "rms": round(float(np.sqrt((off ** 2).mean())), 3),
                      "99.9_percent_within": round(float(np.quantile(np.abs(off), 0.999)), 2), "most": round(float(np.abs(off).max()), 1),

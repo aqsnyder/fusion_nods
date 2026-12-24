@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""How many camera rows the lens correction needs, how crooked a camera may sit before the store of 1024 words is full, and with which lenses it fits.
+"""How many camera rows the lens correction needs, how crooked a camera may sit before the store of 1024 words is full, with which lenses it fits, and
+how different the two of a goggle may be.
 
-    python3 limits.py       # two minutes on four cores
+    python3 limits.py       # a quarter of a minute on four cores
 """
 import concurrent.futures as cf
 
@@ -11,6 +12,7 @@ import tables
 TOTALS = (1768, 1776, 1784, 1792, 1800)
 FOCAL = (5.0, 5.5, 6.0, 6.5, 7.0, 7.3)                          # mm
 SHORT = (0.05, 0.08, 0.11, 0.135, 0.16, 0.19, 0.22, 0.25)       # by which a lens draws shorter at 36 degrees than one that keeps straight lines straight
+APART = range(9)                                                # percent by which one lens draws larger than the other
 
 
 def need(rows_per_frame, turn=0.0, right=0.0, down=0.0):
@@ -29,11 +31,16 @@ def row(total):
     return (total, *need(total), round(good, 1), other)
 
 
-def lens(at):
+def lens(focal, short, apart=0):
     """What a goggle, as crooked as the one that all is worked out for, needs at night with two such lenses, and the rows that its cameras read then."""
-    unit = g.Unit(cam_bend=g.lens(*at))
+    unit = g.Unit(cam_bend=[g.lens(focal * (1 + s * apart / 200), short) for s in (-1, 1)])
     tried = tables.choose(unit)
     return tried[unit.whole], unit.rows
+
+
+def share(at):
+    share, rows = at.result()
+    return f"{100 * share:.0f} % ({rows})" if share <= 1 else "no"
 
 
 if __name__ == "__main__":
@@ -43,6 +50,10 @@ if __name__ == "__main__":
         for r in pool.map(row, TOTALS):
             print("| %d | %d | %d | %.1f° | %d |" % r)
         print("\n| Focal length | " + " | ".join(f"{100 * s:g} % shorter" for s in SHORT) + " |\n|" + "---|" * (len(SHORT) + 1))
-        made = pool.map(lens, [(f, s) for f in FOCAL for s in SHORT])
+        made = {(f, s): pool.submit(lens, f, s) for f in FOCAL for s in SHORT}
+        made |= {(f, a): pool.submit(lens, f, 0.135, a) for f in (6.0, 7.3) for a in APART}
         for f in FOCAL:
-            print(f"| {f:g} mm | " + " | ".join(f"{100 * share:.0f} % ({rows})" if share <= 1 else "no" for share, rows in (next(made) for _ in SHORT)) + " |", flush=True)
+            print(f"| {f:g} mm | " + " | ".join(share(made[f, s]) for s in SHORT) + " |", flush=True)
+        print("\n| One lens draws larger than the other by | " + " | ".join(f"{a} %" for a in APART) + " |\n|" + "---|" * (len(APART) + 1))
+        for f in (6.0, 7.3):
+            print(f"| {f:g} mm, 13.5 % shorter | " + " | ".join(share(made[f, a]) for a in APART) + " |")

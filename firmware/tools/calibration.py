@@ -4,8 +4,8 @@ what the makers of the screen and of the camera sensor don't allow to be publish
 
     python3 tools/calibration.py OUT.bin [--goggle tools/goggle.toml aligned.toml] [--private firmware/private]
 
-goggle.toml holds what is measured on the bench, and what tools/align.py finds out from photographs through the eyepieces it writes into a file of the
-same kind. What stands in a later file counts. The folder of private files holds
+goggle.toml holds what is measured on the bench, and what ../calibration/align.py finds out from photographs through the eyepieces it writes into a file of
+the same kind. What stands in a later file counts. The folder of private files holds
     screen.toml     start, stop: lists of messages, each the device's address and its bytes; a number alone is a pause in ms.
                     levels: eight such lists, from the darkest to the brightest
     camera.csv      register, value: what Sony recommends beside the registers that drivers/camera.c knows
@@ -77,10 +77,10 @@ def unit(t, goggle):
     """struct unit in app/unit.h."""
     rad = np.radians
     near = g.THM_K * np.degrees(0.031)                  # the core stands 31 mm from each camera
-    return struct.pack("<9ff f3f f2f4f40f I2ff 2f 2f".replace(" ", ""), *np.ravel(t["imu"]["axes"]), t["imu"]["scale"], t["imu"]["late_us"], *rad(t["imu"]["zero"]),
+    return struct.pack("<9ff f3f f2f4f40f I2ff 2f 2f 2f".replace(" ", ""), *np.ravel(t["imu"]["axes"]), t["imu"]["scale"], t["imu"]["late_us"], *rad(t["imu"]["zero"]),
                        np.degrees(g.CAM_K), *rad(goggle.cam_turn), *rad(goggle.cam_off).ravel(), *rad(goggle.cam_bend).ravel(),
                        t["cameras"]["turn_columns_round"] | t["cameras"]["turn_rows_round"] << 1, t["cameras"]["day_steps"], t["cameras"]["night_steps"],
-                       t["cameras"]["night_noise"], near, goggle.distance, t["screens"]["warmer"], t["screens"]["most"])
+                       t["cameras"]["night_noise"], near, goggle.distance, t["screens"]["warmer"], t["screens"]["most"], *goggle.bright)
 
 
 def runs(words):
@@ -97,7 +97,7 @@ def runs(words):
 
 def fpga(t, goggle):
     """What day and night have in common, what is only right by day, and at night."""
-    sign = signs.picture(), signs.registers(t["signs"]["off"], light=t["signs"]["light"])
+    sign = signs.picture(), signs.registers(t["signs"]["off"], t["signs"]["line_off"], light=t["signs"]["light"])
     keep = {int(r["address"], 0): n for n, r in tables.REGS.items() if n not in OURS}
     made = []
     for half in (False, True):

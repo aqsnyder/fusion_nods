@@ -551,7 +551,12 @@ struct Micro {
     shut(false);
     return true;
   }
-  static bool too_early(uc_engine *, uc_mem_type, uint64_t, int, int64_t, void *me) { return ((Micro *)me)->stands_still(); }
+  static bool too_early(uc_engine *, uc_mem_type, uint64_t, int, int64_t, void *me) {
+    auto m = (Micro *)me;
+    if (m->now() < m->w.flash_busy) return m->stands_still();
+    m->shut(false);                                     // it is done by now, and the program has asked
+    return true;
+  }
   uint32_t kept(uint32_t a, unsigned size) {
     if (flash_busy() && now() < w.flash_busy && a >= BANK2) stands_still();
     if (w.torn.count((a & ~7u) - FLASH_AT)) { reg[REG(FLASH, FLASH, ECCR)] |= FLASH_ECCR_ECCD; look = true; }

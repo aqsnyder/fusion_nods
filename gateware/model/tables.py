@@ -14,7 +14,6 @@ import pathlib
 
 import numpy as np
 
-import calm
 import goggle as g
 import mend
 import signs
@@ -177,23 +176,24 @@ def brightness(x):
     return 255 * np.arcsinh(x / 90.0) / np.arcsinh(4095 / 90.0)
 
 
-def tone(bright=1):
-    """The tone curve for each of the 1024 folded camera values. bright: what the screen is dimmed to."""
+def tone():
+    """The tone curve for each of the 1024 folded camera values."""
     i = np.arange(1024)
     x = np.where(i < 512, i, np.where(i < 640, 512 + (i - 512) * 4, np.where(i < 768, 1024 + (i - 640) * 8, 2048 + (i - 768) * 8)))
     step = np.where(i < 512, 0, np.where(i < 640, 1.5, 3.5))                    # the middle of the values that share an entry
-    return np.round(brightness(x + step) * bright).astype(np.int64)
+    return np.round(brightness(x + step)).astype(np.int64)
 
 
-def fusion_table(mode):
-    """By colour and heat: light added, and share of the camera's picture that is kept."""
+def fusion_table(mode, bright=1):
+    """By colour and heat: light added, and share of the camera's picture that is kept. bright: what the screen is dimmed to. That has to happen
+    here, behind the light meter, or the exposure would make up for it."""
     t = np.arange(256) / 255
     share = {"heat": 0.85 * t ** 3, "highlight": np.clip((t - 0.72) / 0.12, 0, 1) * 0.8, "outline": t, "heat-only": np.ones(256),
              "low-light": 0 * t}[mode]
     colour = np.ones(3) * 255 if mode == "heat-only" else AMBER
     light = t if mode == "heat-only" else share
-    keep = np.round(255 * (1 - share)).astype(np.int64)
-    return np.array([np.round(colour[c] * light).astype(np.int64) << 8 | keep for c in range(3)])
+    dimmed = lambda x: np.rint(np.rint(x).astype(np.float32) * np.float32(bright)).astype(np.int64)         # the same as in firmware/app/view.c
+    return np.array([dimmed(colour[c] * light) << 8 | dimmed(255 * (1 - share)) for c in range(3)])
 
 
 def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, coldest=20000, hot=START["HOT"], noise=None, bad=(None, None), sign=None):
@@ -220,8 +220,8 @@ def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, colde
         n = np.arange(nu.size)
         words += [(TABLE["LENS"] | e << 13 | i << 1 | b, v) for b, t in ((0, nu), (1, nv)) for i, v in zip(n, t.ravel())]
         words += [(TABLE["STORE"] | e << 8 | w, v) for w, v in store_table(rows[e])]
-        words += [(TABLE["TONE"] | e << 10 | i, v) for i, v in enumerate(tone(unit.bright[e]))]
-        words += [(TABLE["FUSION"] | e << 10 | c << 8 | i, v) for c, t in enumerate(fusion_table(mode)) for i, v in enumerate(t)]
+        words += [(TABLE["TONE"] | e << 10 | i, v) for i, v in enumerate(tone())]
+        words += [(TABLE["FUSION"] | e << 10 | c << 8 | i, v) for c, t in enumerate(fusion_table(mode, unit.bright[e])) for i, v in enumerate(t)]
         words += [(TABLE["BAD"] | e << 10 | i, v) for i, v in enumerate(mend.words(bad[e] if bad[e] is not None else np.zeros((1, 4), bool)))]
         nu, nv = heat[e]
         words += [(TABLE["HEAT"] | (e * nu.size + i) << 1 | b, v) for b, t in ((0, nu), (1, nv)) for i, v in enumerate(t.ravel())]

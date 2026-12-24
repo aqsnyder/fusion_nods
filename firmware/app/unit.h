@@ -24,6 +24,7 @@ struct unit {
     float heat_distance;        /* metres for which the tables are right */
     float warmer;               /* degrees C by which the screens end up warmer than the motion sensor */
     float screen_most;          /* degrees C that the screens may have */
+    float bright[2];            /* what each screen's picture is dimmed to, so that the two are alike */
 };
 extern const struct unit *unit;
 

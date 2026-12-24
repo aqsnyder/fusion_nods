@@ -156,10 +156,10 @@ class Unit:
 
 
 # The maker of the low-light lens calls it 6 mm, but his angles fit one of 7.3 mm, which Unit() has. This is a goggle to try everything with that differs
-# from one to the next: two lenses of 6 mm that aren't quite alike, the left one off centre, and a thermal lens that is 1 % longer than listed. Its cameras
-# read 1808 rows, more slowly
+# from one to the next: two lenses of 6 mm that aren't quite alike, the left one off centre, a thermal lens that is 1 % longer than listed, and a right screen that is
+# brighter. Its cameras read 1808 rows, more slowly
 OTHER = Unit((-0.5, 0.35), ((-0.20, 0.15), (0.10, -0.20)), -0.4, (-0.25, 0.30), 100.0,
-             (lens(6.05, 0.12) + np.reshape([0, 0, 0.1, 0, 0.1, *[0] * 8, 0.1, *[0] * 6], (2, 10)), lens(5.97, 0.135)), np.eye(2, 10) * 0.36, whole=1900)
+             (lens(6.05, 0.12) + np.reshape([0, 0, 0.1, 0, 0.1, *[0] * 8, 0.1, *[0] * 6], (2, 10)), lens(5.97, 0.135)), np.eye(2, 10) * 0.36, bright=(1, 0.93), whole=1900)
 
 
 def screen_sees(x, y, colour):

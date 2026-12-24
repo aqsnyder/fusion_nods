@@ -97,11 +97,12 @@ def lit(colour):
     return np.concatenate([half[:, ::-1], half], 1)
 
 
-def draw(where, camera, layer, mode, eye=0, sign=None):
-    """A screen, 1760 x 2560 x 3, from a corrected camera picture and the heat that lies over it, with the signs for the wearer if there are any."""
+def draw(where, camera, layer, mode, eye=0, sign=None, bright=1):
+    """A screen, 1760 x 2560 x 3, from a corrected camera picture (None: the lens is covered) and the heat that lies over it, with the signs for the
+    wearer if there are any. bright: what the screen is dimmed to."""
     out = np.empty((g.SCR_ROWS, g.SCR_COLS, 3), np.float32)
-    for c, table in enumerate(tables.fusion_table(mode)):
-        light = np.clip(cubic(camera, *where[c]), 0, 255)
+    for c, table in enumerate(tables.fusion_table(mode, bright)):
+        light = 0 if camera is None else np.clip(cubic(camera, *where[c]), 0, 255)
         t = heat_at(layer, *where[c])
         it = np.minimum(t.astype(int), 254)
         ft = t - it

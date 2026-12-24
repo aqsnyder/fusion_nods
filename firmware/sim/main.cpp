@@ -440,9 +440,13 @@ static int dusk() {
   expect(w.fpga.shown(0) > 60 && w.fpga.shown(0) < 130, "one lens covered: the other eye still sees at %.0f of 255", w.fpga.shown(0));
   number("screen_frame_shortest_clocks", w.fpga.shortest);
   number("screen_frame_longest_clocks", w.fpga.longest);
-  expect(w.fpga.shortest >= 2475000 - 13300 && w.fpga.longest <= 2475000 + 13300, "frames of the screens took %.0f to %.0f clocks", w.fpga.shortest, w.fpga.longest);
+  double whole = w.r(FPGA_FRAME), step = 12 * w.r(FPGA_CAM_ROW) + 100;          // at night the screens begin later by a few of the cameras' rows
+  expect(w.fpga.shortest >= whole - step && w.fpga.longest <= whole + step, "frames of the screens took %.0f to %.0f clocks", w.fpga.shortest, w.fpga.longest);
   return w.finish();
 }
+
+// How far the heat has to move at so many metres, in 256ths of the core's pixels: tables for 100 m, 31 mm between it and a camera, its lens of 9.2 mm, pixels of 12 um
+static int closer(double metres) { return (int)lrint(256 * 0.031 * 9.2e-3 / 12e-6 * (1 / metres - 0.01)); }
 
 static int keys() {
   Goggle w;
@@ -472,7 +476,7 @@ static int keys() {
   }
   tap(4);
   int l = (int16_t)(w.r(FPGA_HEAT_LEFT) & 0xffff), r = (int16_t)(w.r(FPGA_HEAT_RIGHT) & 0xffff);
-  expect(l == -2852 && r == 2852, "lower key: heat fits at 2 m, %.2f pixels each way", r / 256.0);
+  expect(l == -closer(2) && r == closer(2), "lower key: heat fits at 2 m, %.2f pixels each way", r / 256.0);
   expect(w.text(312) == "NEAR 2 m", "and the line says so [%s]", w.line().c_str());
   tap(4);
   expect(w.r(FPGA_HEAT_LEFT) == 0 && w.r(FPGA_HEAT_RIGHT) == 0, "and back");
@@ -524,7 +528,7 @@ static int keys() {
   w.run(11);
   expect(w.text(170) == "HEAT", "the line closes by itself [%s]", w.line().c_str());
   tap(4);
-  expect((int16_t)(w.r(FPGA_HEAT_RIGHT) & 0xffff) == 1882 - 384, "the near setting is 3 m, on top of the trim (%d)", (int16_t)(w.r(FPGA_HEAT_RIGHT) & 0xffff));
+  expect((int16_t)(w.r(FPGA_HEAT_RIGHT) & 0xffff) == closer(3) - 384, "the near setting is 3 m, on top of the trim (%d)", (int16_t)(w.r(FPGA_HEAT_RIGHT) & 0xffff));
   tap(4);
 
   std::string state = std::to_string(w.r(0)) + w.sign() + std::to_string(w.r(FPGA_HEAT_LEFT)) + std::to_string(w.screen[0].level);

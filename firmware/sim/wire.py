@@ -10,7 +10,6 @@ import os
 import pathlib
 import random
 import struct
-import sys
 import threading
 import types
 

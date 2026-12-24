@@ -35,4 +35,5 @@ most = 70                       # that their maker allows them
 
 [signs]
 light = 60
-off = [[0, 0], [0, 0]]          # screen pixels to the right and down, for each eye, until the two are seen as one
+off = [[0, 0], [0, 0]]          # the cross: screen pixels to the right and down, for each eye, until the two are seen as one
+line_off = [[0, 0], [0, 0]]     # the same for the line. It needs its own, because one eyepiece may show things larger than the other
