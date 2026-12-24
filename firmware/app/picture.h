@@ -11,6 +11,7 @@ enum { PICTURE_IRQ_ROW = 2186 };                /* the interrupt comes when the 
 
 void picture_start(void);                       /* the FPGA begins to count */
 void picture_poll(void);
+uint32_t picture_waits(void);                   /* so many microseconds until picture_poll has something to do again, if no interrupt comes */
 bool picture_fresh(void);                       /* the interrupt has only just come: nothing in the FPGA begins for half a millisecond */
 bool picture_lives(void);                       /* interrupts come, and the FPGA answers */
 void picture_cameras(unsigned cameras);         /* whose pictures come: bits 0 and 1 */

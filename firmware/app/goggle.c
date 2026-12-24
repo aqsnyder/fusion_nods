@@ -25,7 +25,7 @@
 
 /* us */
 enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
-       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND };
+       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250 };
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
@@ -76,6 +76,12 @@ void goggle_start(void) {
     imu_start(IMU_OFF);
 }
 
+/* What it has to do takes less than a third of the processor's time. Asked while interrupts wait, so that none is missed */
+static uint32_t rest(void) {
+    uint32_t left = phase == GOGGLE_RUNS || phase == GOGGLE_STOPS ? picture_waits() : REST;
+    return left < REST ? left : REST;
+}
+
 static void off(void) {
     if (dozes) {
         motion_doze();
@@ -97,6 +103,7 @@ static void off(void) {
         pressed = false;
         go(GOGGLE_SUPPLY);
     } else if (keep_done() && keys_quiet()) port_sleep();
+    else port_rest(rest);
 }
 
 static void configures(void) {
@@ -208,17 +215,22 @@ static void hands(void) {
     if (menu_key(e)) switch_off("off");
 }
 
+/* One of them after every look at the picture. The last four read the calibration. That lies beside the settings, and while a page of these is
+ * erased, 22 ms, whoever reads there would hold up everything */
 static void runs(void) {
-    static void (*const jobs[])(void) = {hands, mind, cameras_poll, screens_poll, core_poll, lamps_poll, menu_poll, signs_poll, view_poll, battery_poll, keep_poll};
+    static void (*const jobs[])(void) = {hands, core_poll, lamps_poll, menu_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
+    enum { JOBS = sizeof jobs / sizeof *jobs, READERS = 4 };
     static unsigned next;
-    if (next >= sizeof jobs / sizeof *jobs) next = 0;
-    jobs[next++]();
+    if (next < JOBS - READERS || !port_keep_busy()) jobs[next]();
+    next = (next + 1) % JOBS;
+    if (!next && change != FILLS) port_rest(rest);
 }
 
 static void stops(void) {
     uint32_t t = port_now() - since;
     lamps_set(0, 0);
     lamps_poll();
+    if (port_keep_busy()) return;
     screens_poll();
     core_poll();
     bool screens = screens_stop(), cameras = cameras_stop(), core = core_stop();
@@ -244,9 +256,11 @@ void goggle_poll(void) {
     case GOGGLE_SUPPLY:
         if (port_get(SYS_PG)) go(GOGGLE_CONFIGURES);
         else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
+        port_rest(rest);
         break;
     case GOGGLE_CONFIGURES:
         configures();
+        port_rest(rest);
         break;
     case GOGGLE_LOADS:
         loads();
@@ -258,9 +272,11 @@ void goggle_poll(void) {
     case GOGGLE_STOPS:
         picture_poll();                         /* the cameras still send for a moment */
         stops();
+        port_rest(rest);
         break;
     case GOGGLE_FALLS:
         if (t > FALL) go(GOGGLE_OFF);
+        port_rest(rest);
         break;
     }
 }

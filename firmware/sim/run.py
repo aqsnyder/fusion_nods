@@ -5,9 +5,13 @@
     python3 sim/run.py dusk keys    # only these; writes nothing
     python3 sim/run.py --check      # is simulation.json about the firmware as it is now?
 
-Needs gcc, g++ and numpy, and Pillow for the signs. main.cpp says what each test is; the names here are the same, and a name after a colon
-is one way of it. Three things are held against the calculations in gateware/model and gateware/sim, which the FPGA's code was held against as
-well: what stands in the FPGA's tables, the signs, and how far the picture moves from one to the next while the head moves.
+Needs gcc, g++ and numpy, Pillow for the signs, Verilator for "same", and for "chip" what build.py needs and Unicorn (pip install unicorn).
+main.cpp says what each test is; the names here are the same, and a name after a colon is one way of it. Three things are held against the
+calculations in gateware/model and gateware/sim, which the FPGA's code was held against as well: what stands in the FPGA's tables, the signs, and
+how far the picture moves from one to the next while the head moves.
+
+There are three goggles. Most tests run the firmware's source with a model of the FPGA. "same" runs it with the FPGA's real code as well, and
+those that begin with "chip" run the finished program, instruction by instruction, on a simulated microcontroller.
 """
 import argparse
 import collections
@@ -26,7 +30,8 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 GATEWARE = ROOT.parent / "gateware"
-sys.path[:0] = [str(GATEWARE / "model"), str(GATEWARE / "sim"), str(ROOT / "tools")]
+sys.path[:0] = [str(GATEWARE / "model"), str(GATEWARE / "sim"), str(ROOT / "tools"), str(ROOT)]
+import build as program  # noqa: E402
 import calibration  # noqa: E402
 import calm  # noqa: E402
 import goggle as g  # noqa: E402
@@ -36,16 +41,17 @@ import tables  # noqa: E402
 
 WORK = ROOT / "build/sim"
 RESULT = ROOT / "docs/simulation.json"
-FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
+FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "port/stm32g474/*", "build.py", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
          "../gateware/regs/*.csv", "../gateware/model/*"]
 SANE = ["-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
 USE = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app")] + [f"-I{WORK}"]
 C = sorted([*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), HERE / "access.c"])
 CPP = [HERE / "main.cpp", HERE / "world.cpp"]
+CHIP = {"image": ROOT / "build/goggle.bin", "symbols": WORK / "symbols.txt"}
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
-TESTS = ["same", "start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -68,7 +74,7 @@ def compiled(folder, sources, flags):
     jobs, objects = [], [folder / f"{p.name}.o" for p in sources]
     for p, o in zip(sources, objects):
         if not o.exists() or o.stat().st_mtime < max(headers, p.stat().st_mtime):
-            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++17"]
+            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++20"]
             jobs.append([*tool, "-Wall", "-Wextra", "-Werror", *flags, *USE, "-c", p, "-o", o])
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
         list(pool.map(made, jobs))
@@ -98,6 +104,20 @@ def build_rtl():
         return
     made(["verilator", "--cc", "--exe", "--build", "-j", "4", "-O3", "--x-assign", "fast", "--x-initial", "fast", "--noassert", "--top-module", "top",
           "-Wno-fatal", "-Wno-lint", "-CFLAGS", " ".join(["-O2", "-DRTL", *USE]), "--Mdir", out, *rtl, *CPP, *objects, "-o", "sim"])
+
+
+def build_chip():
+    """The finished program, and the simulated microcontroller that runs it."""
+    try:
+        import unicorn
+    except ImportError:
+        raise SystemExit("Unicorn is missing: pip install unicorn")
+    there = pathlib.Path(unicorn.__file__).parent
+    elf = program.build()
+    (WORK / "symbols.txt").write_text(program.run("arm-none-eabi-nm", elf))
+    objects, new = compiled(WORK / "chip", [*C, *CPP], ["-O2", "-DCHIP", f"-I{there / 'include'}"])
+    if new or not (WORK / "chip/sim").exists():
+        made(["g++", *objects, there / "lib/libunicorn.so.2", f"-Wl,-rpath,{there / 'lib'}", "-o", WORK / "chip/sim"])
 
 
 def head(kind):
@@ -198,20 +218,24 @@ def alike(notes, dumps):
 
 
 def one(test):
-    name, _, way = test.partition(":")
+    chip = test.startswith("chip:")
+    name, _, way = test.removeprefix("chip:").partition(":")
+    where = WORK / "chip" if chip else WORK
     if name == "same":
-        return both_ways()
-    args = {}
+        return both_ways(where if chip else WORK / "rtl")
+    args = CHIP if chip else {}
     if name == "start":
-        args = {"dump": WORK / "dump.bin"}
+        args = args | {"dump": where / "dump.bin"}
     if name == "night":
-        args = {"head": head(way)[0], "log": WORK / f"shifts_{way}.bin", "light": WALKS[way], "settle": STANDS + 6 - 9.4}
+        args = args | {"head": head(way)[0], "log": where / f"shifts_{way}.bin", "light": WALKS[way], "settle": STANDS + 6 - 9.4}
     if name == "chance":
-        args = {"seed": way}
+        args = args | {"seed": way}
     if name in ("pulled", "again"):
-        args = {"save" if name == "pulled" else "keep": WORK / "keep.bin"}
+        args = args | {"save" if name == "pulled" else "keep": where / "keep.bin"}
+    if chip and name == "again":
+        args = args | {"used": 1}
     began = time.time()
-    r = subprocess.run([WORK / "sim", name, WORK / "calibration.bin", *(f"{k}={v}" for k, v in args.items())], capture_output=True, text=True)
+    r = subprocess.run([where / "sim", name, WORK / "calibration.bin", *(f"{k}={v}" for k, v in args.items())], capture_output=True, text=True)
     said = {w[1]: float(w[2]) for w in (x.split() for x in r.stdout.splitlines()) if w[:1] == ["="]}
     text, good = f"  ({time.time() - began:.0f} s)\n{r.stdout}{r.stderr[-3000:]}", r.returncode == 0
 
@@ -232,19 +256,21 @@ def one(test):
         expect(f["off_after_16_rms"] < 1 and f["nowhere"] == 0, f"over 16 pictures the shifts are off by {f['off_after_16_rms']:.2f} pixels rms, "
                f"{f['off_after_16_most']:.2f} at most, from one to the next by {f['off_after_1_rms']:.2f}; they reach {f['fastest_shift']:.0f}")
     if name == "pulled" and good:
-        more, t, g2 = one("again")
+        more, t, g2 = one(test.replace("pulled", "again"))
         said, text, good = said | {f"again_{k}": v for k, v in more.items()}, text + "  -- and with a new battery --\n" + t, g2
     return said, text, good
 
 
-def both_ways():
-    began, notes, dumps = time.time(), [WORK / f"notes_{i}.txt" for i in (0, 1)], [WORK / f"dump_{i}.bin" for i in (0, 1)]
-    runs = [subprocess.Popen([s, "same", WORK / "calibration.bin", f"notes={n}", f"dump={d}"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            for s, n, d in zip((WORK / "sim", WORK / "rtl/sim"), notes, dumps)]
+def both_ways(other):
+    """The firmware's source with the FPGA's model, and either with the FPGA's real code or as the finished program."""
+    chip = other.name == "chip"
+    began, notes, dumps = time.time(), [other / f"notes_{i}.txt" for i in (0, 1)], [other / f"dump_{i}.bin" for i in (0, 1)]
+    runs = [subprocess.Popen([s, "same", WORK / "calibration.bin", f"notes={n}", f"dump={d}", *(f"{k}={v}" for k, v in CHIP.items())], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for s, n, d in zip((WORK / "sim", other / "sim"), notes, dumps)]
     said = [r.communicate()[0] for r in runs]
     good = not any(r.returncode for r in runs)
     f = alike(notes, dumps) if good else {}
-    text = f"  -- with the FPGA's model --\n{said[0]}  -- with its real code ({time.time() - began:.0f} s) --\n{said[1]}"
+    text = f"  -- the source, with the FPGA's model --\n{said[0]}  -- {'the finished program' if chip else 'with its real code'} ({time.time() - began:.0f} s) --\n{said[1]}"
     if f:
         good = not f["events_differ"] and f["messages_ms_apart"] < 3 and f["others_ms_apart"] < 1 and not f["table_words_wrong"]
         text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
@@ -260,12 +286,14 @@ def main():
     if a.check:
         old = json.loads(RESULT.read_text())
         sys.exit(0 if old["firmware"] == stamp() else "firmware/docs/simulation.json is older than the firmware: run firmware/sim/run.py")
+    todo = [t for t in TESTS if not a.tests or t in a.tests or t.split(":")[0] in a.tests]
     build()
-    if not a.tests or "same" in a.tests:
+    if "same" in todo:
         build_rtl()
+    if any(t.startswith("chip") for t in todo):
+        build_chip()
     image, _ = calibration.image(ROOT / "tools/goggle.toml", HERE / "stand_in")
     (WORK / "calibration.bin").write_bytes(image)
-    todo = [t for t in TESTS if not a.tests or t in a.tests or t.split(":")[0] in a.tests]
     result, bad = {}, []
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
         for t, (said, text, good) in zip(todo, pool.map(one, todo)):

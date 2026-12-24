@@ -231,7 +231,7 @@ struct World {
 
   std::vector<uint32_t> calibration;
   std::vector<uint8_t> keep = std::vector<uint8_t>(PORT_KEEP_PAGES * PORT_PAGE, 0xff);
-  double flash_busy = -NEVER;
+  double flash_busy = -NEVER, erasing = 22 * MS;
   int erases = 0, writes = 0;
 
   std::function<void()> each_ms = [] {};                // what a test does on the side
@@ -241,8 +241,10 @@ struct World {
   double longest = 0, polled = 0;                       // between two turns of the loop
 
   World();
+  virtual ~World() = default;
+  double next();                                        // when something happens by itself
   void advance(double us);
-  void to(double when);                                 // the goggle runs until then
+  virtual void to(double when);                         // the goggle runs until then
   void run(double seconds) { to(t + seconds * SECOND); }
   void press(int which, double seconds);                // bits 0 to 2: front, rear, lower
   void slow_things();
@@ -255,11 +257,13 @@ struct World {
     double zero[3] = {0.7, -0.5, 0.4}, scale = 1.002, late = 1500;              // degrees per second that it shows at rest, chip's axes; us
     bool dead = false;
     uint8_t out[14] = {};
+    int asked = -1;                                     // the first byte of a message, and then the register that is next
+    uint8_t exchange(bool first, uint8_t byte);         // one byte each way
     void sample();
   } imu;
   bool busy = false, imu_waits = false, irq_waits = false;                      // the main loop holds the motion sensor's line; interrupts wait
   uint32_t imu_when = 0, irq_when = 0;
-  void interrupts();
+  virtual void interrupts();
   double wraps = 5 * SECOND;                            // then its clock begins anew: it counts microseconds in 32 bits
   uint32_t clock(double at) const { return (uint32_t)(int64_t)((at - slept) * fast + 4294967296.0 - wraps); }
   uint32_t clock() const { return clock(t); }
@@ -269,5 +273,6 @@ struct World {
   double bus_done = NEVER;
   std::vector<uint8_t> bus_answer;
   uint8_t *bus_to = nullptr;
+  std::vector<uint8_t> gauge(uint8_t device, uint8_t command, size_t bytes);    // what it answers, or nothing
   std::deque<uint8_t> heard;                            // from the thermal core
 };

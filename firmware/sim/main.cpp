@@ -2,12 +2,19 @@
 //
 //     sim NAME CALIBRATION [key=value ...]
 //
+// Built with CHIP, it is not the firmware's source that runs, but the finished program on a simulated microcontroller (chip.hpp). The tests can
+// only look at the few of its variables that are mirrored then.
+//
 // It prints what it saw, one line "= name value" for each number that sim/run.py keeps, and ends with 1 if something wasn't as it should be.
 #include <array>
+#include <memory>
 
 #include "fpga_model.hpp"
 #ifdef RTL
 #include "rtl.hpp"
+#endif
+#ifdef CHIP
+#include "chip.hpp"
 #endif
 
 extern "C" {
@@ -18,6 +25,7 @@ extern "C" {
 #include "../app/light.h"
 #include "../app/menu.h"
 #include "../app/motion.h"
+#include "../app/unit.h"
 #include "../app/view.h"
 const void *mode_table(int mode, size_t *bytes);        // access.c
 }
@@ -51,7 +59,32 @@ struct Setup : World {
       memcpy(head.path.data(), a.data(), head.path.size() * 12);
     }
   }
-  void start() { goggle_start(); }
+#ifdef CHIP
+  std::unique_ptr<Micro> micro;
+  void start() {
+    if (!micro) {
+      micro = std::make_unique<Micro>(*this, given["image"], given["symbols"]);
+      micro->watches = given.count("profile");
+    }
+    micro->supplied();
+  }
+  void to(double when) override {
+    while (t < when) {
+      micro->run(when);
+      micro->listen();
+    }
+    micro->mirror("keep", ::keep);
+    micro->mirror("battery", ::battery);
+  }
+  void watch() { longest = 0; micro->watch(); }         // the numbers about the processor's work are to begin here
+  void interrupts() override {
+    if (irq_waits) { irq_waits = false; micro->rises(10); }
+    if (imu_waits) { imu_waits = false; micro->rises(11); }
+  }
+#else
+  void start() { goggle_start(); }                      // as after a reset
+  void watch() { longest = 0; }
+#endif
   void begin() {                                        // on, and everything runs
     start();
     run(0.2);
@@ -114,6 +147,15 @@ struct Goggle : Setup {
   int finish() {
     expect(complaints.count.empty(), "nothing on the boards was treated wrongly (%zu kinds of complaint)", complaints.count.size());
     number("longest_turn_ms", longest / MS);
+#ifdef CHIP
+    number("starts", micro->starts);
+    number("option_bytes_written", micro->option_writes);
+    number("works_share", micro->works());
+    number("interrupts_share", micro->calls());
+    number("longest_interrupt_us", (double)micro->longest_call / 170);
+    number("stack_bytes", micro->stack_used());
+    if (micro->watches) micro->tell();
+#endif
     if (fpga.rows_right + fpga.rows_wrong) {
       number("shift_rows", fpga.rows_right + fpga.rows_wrong);
       number("shift_rows_late", fpga.rows_wrong);
@@ -163,6 +205,7 @@ static int night() {
   w.run(atof(given["settle"].c_str()));
   w.fpga.log = fopen(given["log"].c_str(), "wb");
   w.fpga.watch_from = w.t;
+  w.watch();
   w.run(8);
   fclose(w.fpga.log);
   expect(w.fpga.rows_wrong == 0 && w.fpga.rows_right > 3500, "%d rows of shifts came in time, %d too late, the closest %.2f ms before it was wanted", w.fpga.rows_right,
@@ -460,6 +503,31 @@ static int stow() {
   return w.finish();
 }
 
+#ifdef CHIP
+// The same in short, for the simulated chip: the five minutes are left out by moving the moment at which it was flipped up
+static int doze() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  w.begin();
+  w.head.flip(w.t, 130, 0.5);
+  w.run(2);
+  expect(!w.drawing(0) && w.pin[PWR_EN], "flipped up: dark, but ready");
+  w.micro->change("hung", -296 * SECOND);
+  double s = w.until([&] { return !w.pin[PWR_EN]; }, 10) + 296;
+  expect(s > 296 && s < 302, "off by itself after %.0f s", s);
+  w.run(3);
+  double slept = w.slept, at = w.t;
+  w.run(100);
+  number("awake_share", 1 - (w.slept - slept) / (w.t - at));
+  expect(keep.on && (w.slept - slept) / (w.t - at) > 0.97, "asleep %.2f %% of the time, and the motion sensor watches", 100 * (w.slept - slept) / (w.t - at));
+  w.head.flip(w.t, 0, 0.4);
+  s = w.until([&] { return w.both(); }, 5);
+  expect(s >= 0 && s < 3, "flipped down: on by itself, a picture after %.2f s", s);
+  w.run(2);
+  return w.finish();
+}
+#endif
+
 static int alone() {
   Goggle w;
   w.head.wobble = 0;
@@ -597,21 +665,40 @@ static int pulled() {
   return w.finish();
 }
 
+// With "used" the flash is almost full, as after many evenings, so a few changes are enough to see a page being erased
 static int again() {
   Goggle w;
   w.light[0] = w.light[1] = 8;
+  bool used = given.count("used");
+  if (used) {
+    constexpr size_t EACH = 32, PAGE = PORT_PAGE / EACH;                        // app/keep.c: a number, the settings, and a check
+    uint32_t newest[EACH / 4] = {}, r[EACH / 4];
+    for (size_t i = 0; i < w.keep.size(); i += EACH) {
+      memcpy(r, &w.keep[i], EACH);
+      if (r[0] != ~0u && r[0] >= newest[0] && r[EACH / 4 - 1] == crc32(r, EACH - 4)) memcpy(newest, r, EACH);
+    }
+    for (size_t i = 0; i < 2 * PAGE - 3; i++) {
+      newest[0]++;
+      newest[EACH / 4 - 1] = crc32(newest, EACH - 4);
+      memcpy(&w.keep[(i + PAGE) % (2 * PAGE) * EACH], newest, EACH);
+    }
+    std::fill(w.keep.begin() + (PAGE - 3) * EACH, w.keep.begin() + PAGE * EACH, 0xff);
+    w.erasing = 1.2 * SECOND;                           // 50 times too long: whoever reads the calibration meanwhile is sure to be caught
+  }
   w.start();
   double s = w.until([&] { return w.both(); }, 5);
   expect(s >= 0, "a new battery: it comes on by itself after %.2f s", s);
   expect(keep.mode == MODE_HOT, "with what was set before (mode %d)", keep.mode);
   w.run(7);
-  for (int i = 0; i < 150; i++) {
+  int changes = used ? 6 : 150;
+  for (int i = 0; i < changes; i++) {
     w.press(2, 0.12);
     w.wait(5.4);
   }
-  expect(w.erases >= 1 && w.erases <= 3, "150 changes later the flash was erased %d times", w.erases);
+  expect(w.erases >= 1 && w.erases <= 3, "%d changes later the flash was erased %d times", changes, w.erases);
+  expect(w.complaints.count.empty(), "and nothing was treated wrongly meanwhile");
   struct keep want = keep;
-  goggle_start();                                       // as after a reset
+  w.start();
   expect(!memcmp(&want, &keep, sizeof want), "and the last one is there");
   w.complaints.count.clear();
   return w.finish();
@@ -779,11 +866,11 @@ static int same() {
   w.press(3, 0.9);
   w.run(0.35);
   w.press(1, 0.1);
-  double s = w.until([&] { return !light_is_night(); }, 1);
+  double s = w.until([&] { return !keep.night; }, 1);
   expect(s >= 0, "it has found out that it is day");
   w.run(0.03);
   w.light[0] = w.light[1] = 1;                          // it gets dark, and the head holds still
-  s = w.until([&] { return light_is_night(); }, 1);
+  s = w.until([&] { return keep.night; }, 1);
   expect(s >= 0, "and that it is night");
   w.run(0.2);
   w.fpga.dump(given["dump"].c_str());
@@ -799,7 +886,11 @@ static int same() {
 
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"start", start}, {"night", night}, {"still", still}, {"dusk", dusk}, {"keys", keys}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same}};
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same},
+#ifdef CHIP
+    {"doze", doze},
+#endif
+  };
   if (n < 3 || !tests.count(a[1])) { fprintf(stderr, "sim NAME CALIBRATION [key=value ...]\n"); return 2; }
   given["calibration"] = a[2];
   for (int i = 3; i < n; i++) if (char *e = strchr(a[i], '=')) given[std::string(a[i], e)] = e + 1;

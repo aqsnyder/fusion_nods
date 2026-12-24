@@ -9,7 +9,7 @@
 
 enum port_out { PWR_EN, POD_L_PWR, POD_R_PWR, CORE_EN, CRESET_N, ILLUM_ARM, USB_SEL, PORT_OUTS };
 enum port_in { KEY_FRONT, KEY_REAR, KEY_LOWER, SYS_PG, CDONE, ON_USB, PORT_INS };       /* a pressed key is true */
-enum port_volts { BATTERY, USB, LIGHT_TEMP, PORT_VOLTS };
+enum port_volts { BATTERY, LIGHT_TEMP };
 enum port_bus { BUS_IDLE, BUS_BUSY, BUS_DONE, BUS_FAILED };
 
 uint32_t port_now(void);                                /* microseconds since the start; begins anew after 71 minutes */
@@ -30,7 +30,8 @@ void port_imu(const uint8_t *out, uint8_t *in, size_t n);
 void port_serial_put(const uint8_t *bytes, size_t n);
 int port_serial_get(void);                              /* -1: nothing has come */
 
-/* The two data lines of the battery socket, I2C: write, then read. Only one at a time, and it goes on by itself */
+/* The two data lines of the battery socket, I2C: write up to eight bytes, which are copied, then read. Only one at a time, and it goes on
+ * whenever its state is asked */
 void port_bus(uint8_t device, const uint8_t *out, size_t n_out, uint8_t *in, size_t n_in);
 enum port_bus port_bus_state(void);
 
@@ -43,6 +44,7 @@ void port_keep_write(size_t at, const uint8_t eight[8]);
 bool port_keep_busy(void);
 
 void port_alive(void);                                  /* or else the watchdog starts everything anew after half a second */
+void port_rest(uint32_t (*most)(void));                 /* until an interrupt comes, or for so many microseconds. Asked while interrupts wait */
 void port_sleep(void);                                  /* until a key is touched or the motion sensor calls */
 void port_say(const char *text);                        /* for the bench, read out over the debug lines */
 

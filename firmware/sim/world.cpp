@@ -37,7 +37,6 @@ extern "C" bool port_get(enum port_in pin) {
 extern "C" float port_volts(enum port_volts what) {
   World &w = *world;
   if (what == BATTERY) return (float)(w.battery.plugged ? w.battery.volts() : 0);
-  if (what == USB) return w.on_usb ? 5.f : 0.f;
   if (w.led < -273) return 3.3f;                        // the cable to the light's board is open
   double r = 1e4 * exp(3380 * (1 / (w.led + 273.15) - 1 / 298.15));
   return (float)(3.3 * r / (r + 1e4));
@@ -56,22 +55,26 @@ extern "C" uint32_t port_fpga_word(uint32_t out) {
 }
 extern "C" void port_fpga_end(void) { world->chip->end(); world->advance(0.2); }
 
+uint8_t World::Imu::exchange(bool first, uint8_t byte) {
+  if (first) { asked = byte; return 0; }
+  int a = asked & 127;
+  bool reads = asked & 128;
+  asked = (asked & 128) | ((a + 1) & 127);
+  if (dead) return 0xff;
+  if (reads) return a >= 0x20 && a < 0x2e ? out[a - 0x20] : a == 0x0f ? 0x70 : reg[a];
+  reg[a] = byte;
+  double was = period;
+  period = (reg[0x11] & 15) == 9 ? SECOND / 960 * 1.008 : reg[0x10] == 0x44 ? SECOND / 30 * 1.008 : 0;
+  if (period != was) next = period ? world->t + period : NEVER;
+  return 0;
+}
+
 extern "C" void port_imu(const uint8_t *out, uint8_t *in, size_t n) {
   World &w = *world;
   bool was = w.busy;
   w.busy = true;
-  uint8_t a = out[0] & 127;
-  in[0] = 0;
-  for (size_t i = 1; i < n; i++, a++) {
-    if (out[0] & 128) in[i] = w.imu.dead ? 0xff : a >= 0x20 && a < 0x2e ? w.imu.out[a - 0x20] : a == 0x0f ? 0x70 : w.imu.reg[a];
-    else if (!w.imu.dead) {
-      w.imu.reg[a] = out[i];
-      double was_every = w.imu.period;
-      w.imu.period = (w.imu.reg[0x11] & 15) == 9 ? SECOND / 960 * 1.008 : w.imu.reg[0x10] == 0x44 ? SECOND / 30 * 1.008 : 0;
-      if (w.imu.period != was_every) w.imu.next = w.imu.period ? w.t + w.imu.period : NEVER;
-    }
-  }
-  w.advance(n * 0.8 + 1);
+  for (size_t i = 0; i < n; i++) in[i] = w.imu.exchange(!i, out[i]);
+  w.advance(n * 1.6 + 1);
   w.busy = was;
   w.interrupts();
 }
@@ -92,16 +95,21 @@ extern "C" void port_bus(uint8_t device, const uint8_t *out, size_t n_out, uint8
   w.bus = BUS_BUSY;
   w.bus_done = w.t + (n_out + n_in + 3) * 90;
   w.bus_to = in;
-  w.bus_answer.clear();
-  if (device != 0x55 || !w.battery.plugged || !w.battery.gauge || n_out != 1) return;
+  w.bus_answer = w.gauge(device, out[0], n_out == 1 ? n_in : 0);
+}
+
+std::vector<uint8_t> World::gauge(uint8_t device, uint8_t command, size_t bytes) {
+  std::vector<uint8_t> answer;
+  if (device != 0x55 || !battery.plugged || !battery.gauge) return answer;
   uint8_t map[256] = {};
   auto word = [&](int a, double v) { int i = (int)lround(v); map[a] = i & 255; map[a + 1] = i >> 8 & 255; };
-  word(0x06, (w.battery.celsius + 273.15) * 10);
-  word(0x08, w.battery.volts() * 1000);
-  word(0x0c, -w.battery.watts / w.battery.volts() * 1000);
-  word(0x16, std::min(w.battery.energy / w.battery.mean / 60, 65534.0));
-  word(0x2c, w.battery.share() * 100);
-  for (size_t i = 0; i < n_in; i++) w.bus_answer.push_back(map[(out[0] + i) & 255]);
+  word(0x06, (battery.celsius + 273.15) * 10);
+  word(0x08, battery.volts() * 1000);
+  word(0x0c, -battery.watts / battery.volts() * 1000);
+  word(0x16, std::min(battery.energy / battery.mean / 60, 65534.0));
+  word(0x2c, battery.share() * 100);
+  for (size_t i = 0; i < bytes; i++) answer.push_back(map[(command + i) & 255]);
+  return answer;
 }
 extern "C" enum port_bus port_bus_state(void) { return world->bus; }
 
@@ -115,7 +123,7 @@ extern "C" void port_keep_erase(int page) {
   World &w = *world;
   if (port_keep_busy()) w.complaints.say(w.t, "flash asked while it was busy");
   std::fill_n(w.keep.begin() + page * PORT_PAGE, (size_t)PORT_PAGE, 0xff);
-  w.flash_busy = w.t + 22 * MS;
+  w.flash_busy = w.t + w.erasing;
   w.erases++;
 }
 extern "C" void port_keep_write(size_t at, const uint8_t eight[8]) {
@@ -134,6 +142,12 @@ extern "C" void port_alive(void) {
   if (w.polled > 0 && gap > w.longest) w.longest = gap;
   if (gap > 450 * MS && w.polled > 0) w.complaints.say(w.t, "the watchdog would have bitten");
   w.polled = w.t;
+}
+
+extern "C" void port_rest(uint32_t (*most)(void)) {
+  World &w = *world;
+  double end = std::min(stop_at, w.t + most() / w.fast);
+  for (woke = false; !woke && w.t < end;) w.advance(std::min(end, w.next()) - w.t);
 }
 
 extern "C" void port_sleep(void) {
@@ -180,14 +194,16 @@ void Camera::noted(const char *what, int v) { if (world) world->note("%s camera 
 void Screen::noted(const char *what, int v) { world->note("%s screen %s\t%d", name.c_str(), what, v); }
 
 void World::interrupts() {
-  if (irq_waits) { irq_waits = false; picture_calls(irq_when); }
+  if (irq_waits) { irq_waits = false; woke = true; picture_calls(irq_when); }
   if (imu_waits && !busy) { imu_waits = false; woke = true; imu_calls(imu_when); }
 }
+
+double World::next() { return std::min({imu.next, chip->next(), next_ms, bus_done, core.out.empty() ? NEVER : core.out.front().first}); }
 
 void World::advance(double us) {
   double end = t + us;
   for (;;) {
-    double c = core.out.empty() ? NEVER : core.out.front().first, n = std::min({imu.next, chip->next(), next_ms, bus_done, c});
+    double n = next();
     if (n > end) break;
     t = std::max(t, n);
     if (n == imu.next) imu.sample();
@@ -196,7 +212,7 @@ void World::advance(double us) {
       bus_done = NEVER;
       bus = bus_answer.empty() ? BUS_FAILED : BUS_DONE;
       std::copy(bus_answer.begin(), bus_answer.end(), bus_to);
-    } else if (n == c) {
+    } else if (!core.out.empty() && n == core.out.front().first) {
       if (heard.size() < 256) heard.push_back(core.out.front().second);
       core.out.pop_front();
     } else chip->to(t);

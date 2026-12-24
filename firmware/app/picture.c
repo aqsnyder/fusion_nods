@@ -112,6 +112,13 @@ static uint32_t wanted(int k) {
     return k ? at_row(FIRST + 2 * k * TILE - 2) : sync;
 }
 
+uint32_t picture_waits(void) {
+    if (atomic_load_explicit(&calls, memory_order_relaxed) != seen) return 0;
+    if (row == TILE_ROWS && looked) return ~0u;
+    int32_t left = (int32_t)((row < TILE_ROWS ? wanted(row) - LEAD : sync + LOOK) - port_now());
+    return left < 0 ? 0 : (uint32_t)left;
+}
+
 void picture_poll(void) {
     if (atomic_load_explicit(&calls, memory_order_acquire) != seen) {
         begins();
