@@ -381,11 +381,11 @@ No part's footprint was taken on trust. Our own drawings of the unusual parts we
 
 The way of the picture is written, for both eyes. It was simulated at full size and in real time with made-up cameras that keep the timing of the real ones, and every pixel for the screens was compared with an exact calculation. No FPGA has run it yet.
 
-**It fits.** Both eyes take 65 % of the chip's logic, 80 % of its memory blocks and 53 % of its multipliers, by our own count.
+**It fits.** Both eyes take 66 % of the chip's logic, 80 % of its memory blocks and 53 % of its multipliers, by our own count.
 
-**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.10 to 0.56 ms, by starlight up to 0.65.
+**It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.05 to 0.35 ms, by starlight up to 0.44. Behind the shorter lens it is up to 0.61.
 
-**It is right.** Half a brightness step of 255 off, no pixel missing, and everything within 0.4 mrad of its place, in every colour up to the edge.
+**It is right.** Half a brightness step of 255 off, no pixel missing. Everything is within 0.15 mrad of its place on average, and at the left and right edge within 1.
 
 **It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When the memory chip stops, the night picture is only noisier.
 
@@ -394,10 +394,10 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 ### What it changed
 
 - **The main board's clock** is 27 MHz instead of 25. From 25 the FPGA can't make the cameras' 148.5 MHz in one step.
-- **The memory chip is out of the picture's way.** The FPGA holds up to 90 camera rows and 96 thermal rows itself.
+- **The memory chip is out of the picture's way.** The FPGA holds up to 63 camera rows and 96 thermal rows itself.
 - **The screens have to be drawn slowly,** without long pauses between two pictures. That is the first thing to try on a real one (Q-86).
-- **The cameras have to sit straight,** to 0.9°. A camera that is turned needs more rows than the chip has room for.
-- **The cameras read only the rows that are shown,** more slowly. So lenses of 5 to 7.3 mm fit and not just one (D-93). The sensor has to be tried (Q-98).
+- **The cameras have to sit straight,** to 1.5°. A camera that is turned needs more rows than the chip has room for.
+- **Cameras and screens keep step,** whatever the lens. With one that draws small the cameras read fewer rows (D-93), with one that draws large the screens leave out those that would stay dark (D-98). So both lenses that are planned for fit, and most others from 5 to 8 mm.
 
 </div>
 </div>

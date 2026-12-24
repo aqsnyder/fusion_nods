@@ -51,7 +51,7 @@ Thirty of the [requirements](#c-A) hold for the prototype too. This is how each 
 
 ### What to buy first
 
-Not everything at once: each step answers questions that decide on the next, and the cheapest comes first.
+Not everything at once: each step answers questions that decide on the next, and the cheapest comes first. The first one is decided since 2026-12-24 (D-96).
 
 {{ page_table("docs/bench.md", "What to buy first", cls="tight") }}
 
