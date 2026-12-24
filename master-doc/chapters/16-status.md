@@ -55,7 +55,26 @@ Not everything at once: each step answers questions that decide on the next, and
 
 {{ page_table("docs/bench.md", "What to buy first", cls="tight") }}
 
-**A program shows what the goggle would make of the first camera's pictures.** It sends them through the goggle's own noise reduction, tone curve and lens map, and writes what the eye would see, so the night can be judged before there is an FPGA.
+</div>
+
+<div class="keep">
+
+### The first camera, before there is an FPGA
+
+<div class="split w84">
+<div>
+
+{{ fig("docs/assets/img/bench/camera-stand.png", "What holds the first camera and its lens, to print.", 6.2, height=1.9) }}
+
+</div>
+<div>
+
+**Printed parts hold it,** made in 2 hours and 39 minutes. The lens cuts its own thread into the ring, and the ring clamps camera and stand together.
+
+**A program shows what the goggle would make of its pictures.** It sends them through the goggle's own noise reduction, tone curve and lens map, and writes what the eye would see.
+
+</div>
+</div>
 
 </div>
 

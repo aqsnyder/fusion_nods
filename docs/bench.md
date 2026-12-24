@@ -165,7 +165,7 @@ The FPGA gets the same design, and the microcontroller nearly the same program: 
 ## The camera's module
 
 It needs a mono IMX585, all four lanes, and the sensor's sync pins on pads, because cameras, screens and thermal core all follow one counter in the FPGA (LAT-3). One that has all of it is Kurokesu's
-[CAM-CSI](https://www.kurokesu.com/item/CAM-CSI): a bare board of 26 x 26 mm with a 22-pin plug, which fits the kit's camera card, and five pads for sync. The
+[CAM-CSI](https://www.kurokesu.com/item/CAM-CSI): a board of 26 x 26 mm with a 22-pin plug, which fits the kit's camera card, and five pads for sync. The
 [pinout](https://wiki.kurokesu.com/books/462x-csi-camera/page/pinout) is that of its sister with another sensor. Its [driver](https://github.com/Kurokesu/imx585-rpi-driver) knows the mono sensor, and a mode in which both sync lines come
 from outside. With a colour IMX585 and without a mount it is [€227](https://www.kurokesu.com/item/585C-CSI) with tax. Its shop lists the mono version too, but neither the price nor the stock of the two together,
 so that was asked on 2026-12-24. The [StarlightEye](https://shop.willwhang.dev/shop/p/starlighteye-v20), from $199, was sold out on 2026-12-24.
@@ -173,8 +173,46 @@ so that was asked on 2026-12-24. The [StarlightEye](https://shop.willwhang.dev/s
 For the [first step](#what-to-buy-first), on a Raspberry Pi, no sync is needed, and InnoMaker's [CAM-IMX585-Mono](https://github.com/INNO-MAKER/CAM-IMX585) would do as well: a board of 38 x 38 mm with a CS mount, made for the Raspberry Pi 5.
 Its [manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/CAM-IMX585-Mono-Color-User-Manual.pdf) says nothing of sync pads, nor of the module's clock, so for the FPGA it would have to be asked, or another module bought.
 
-**The lens comes with a holder,** a black plastic box of 22 x 21.6 mm and 15.5 mm high for two screws 22 mm apart. Its little pane keeps infrared away above 650 nm, and that is *three quarters or more* of what the
-camera sees by at night, so the pane has to come out. A printed plate, *about 2 mm* thick, takes the holder on one side and the camera's board on the other. It can be drawn when the holes of that board are known. For InnoMaker's board they are in the [3D model](https://github.com/INNO-MAKER/CAM-IMX585/tree/main/mechanical) that its maker offers, and its CS mount, held by four screws, comes off.
+## The lens on the camera
+
+![The camera taken apart: cap, lens, printed ring, the stand with its hole, the camera with its CS mount, and the Raspberry Pi held by two straps](assets/img/bench/camera-stand.png)
+
+**A printed ring brings the lens's M16 thread into the camera's CS mount.** So the camera is bought with one: InnoMaker's has it, and Kurokesu's shop offers it. On its way in, the ring goes through a stand and clamps
+the camera to it. The stand goes on a table or on a tripod, and carries the Raspberry Pi behind the camera, so that their cable stays short. A cap makes it dark for the picture without light.
+
+The plastic holder that comes with each lens stays in its bag. Inside it is 17.3 mm wide, but the sensor's package is 20 mm long, so the holder would have to stand on a plate above it, and there the lens ends *0.7 mm*
+short of its focus. Besides, its little pane keeps infrared away above 650 nm, *three quarters or more* of what the camera sees by at night.
+
+[`camera-stand.3mf`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/camera-stand/camera-stand.3mf) is a project for Bambu Studio and a Bambu Lab X1 Carbon: two plates, 2 hours and 39 minutes. Take black PLA. Nobody has printed it yet.
+
+| Plate | What is on it | Time | Plastic |
+|---|---|---|---|
+| 1. Rings and cap | `ring-1.stl`, `ring-2.stl`, `ring-3.stl`, `cap.stl` | 1 h 25 min | 27 g of PLA |
+| 2. Stand | `stand.stl` | 1 h 14 min | 39 g of PLA |
+
+![Cut through the lens, the ring in the camera's CS mount, the stand between them, and the sensor](assets/img/bench/camera-ring.png)
+
+1. **Choose the ring.** The lens cuts its thread into the plastic by itself. How wide a printed hole comes out differs from printer to printer, so there are three. Begin with the one that has two dots, start the lens
+   straight, and turn it in by hand. It has to go tightly. If it wobbles take the ring with one dot, if it sticks the one with three.
+2. **Clamp the camera.** The ring goes through the stand into the camera's mount and is tightened by hand while the camera is held level. A mount that also takes C lenses comes with a spacer ring of 5 mm: that stays off.
+3. **Focus** on something 12 m away, as in [the goggle](low-light.md): then everything is sharp from *6 m* on. `rpicam-hello -t 0 --roi 0.45,0.45,0.1,0.1` shows the middle ten times larger. At f/1.0 the lens is choosy:
+   a turn of *4 degrees* already blurs a point over one pixel of the night picture.
+4. **Compare the edges.** If the camera sits tilted by a tenth of a millimetre across its mount, one edge of the picture blurs over *three pixels*. Then a strip of paper between stand and camera, on the one side or on the
+   other, evens it out.
+5. **Is it dark under the cap?** Some black plastics let infrared through. An old light bulb close by must not change the picture. If it does, wrap kitchen foil round cap and ring.
+
+Such a ring of metal is [$13.29](https://www.ebay.com/itm/395035233321) with free shipping. It comes between January 8 and 19, and its thread, *about 4 mm* long, is too short to go through the stand as well.
+
+The single files, for any printer with a 0.4 mm nozzle, are in [`stl/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/camera-stand/stl). They lie the right way up and need no supports. Print rings and cap in layers of
+0.12 mm and solid.
+
+| File | What it is | On the bed, mm | Solid, g |
+|---|---|---|---|
+| `ring-1.stl` | Ring for the lens, bore 15.70 mm, 1 dot | 36 x 36 x 12 | 6 |
+| `ring-2.stl` | Ring for the lens, bore 15.85 mm, 2 dots | 36 x 36 x 12 | 6 |
+| `ring-3.stl` | Ring for the lens, bore 16.00 mm, 3 dots | 36 x 36 x 12 | 6 |
+| `stand.stl` | Stand with the Raspberry Pi's place | 84 x 166 x 63 | 61 |
+| `cap.stl` | Cap, for the picture without light | 40 x 40 x 19 | 8 |
 
 ## The first time on
 
@@ -260,7 +298,7 @@ Not everything at once. In this order each step answers questions that decide on
 
 | | What | Costs | What it answers |
 |---|---|---|---|
-| **1** | The camera module, three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-2gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$340 to $540* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
+| **1** | The camera module with a [CS mount](#the-lens-on-the-camera), three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-2gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$340 to $540* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
 | **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | What such a lens looks like, and whether the custom pair is worth its price (Q-21) |
 | **3** | The used Boson 320 and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? |
 | **4** | The kit and all the rest | The rest of *$3,265 to $4,644* | Everything above |

@@ -8,13 +8,13 @@ lens map. A camera module, a lens and a Raspberry Pi 5 are enough for that, so t
 
 ## Taking the pictures
 
-The camera lies still on a table, in the dark, and nothing much moves before it. The IMX585 needs its [public driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/); how it gets onto a Raspberry Pi, its
+The camera stands still in the dark, on [a printed stand](https://aqsnyder.github.io/fusion_nods/bench.html#the-lens-on-the-camera) that also holds its lens, and nothing much moves before it. The IMX585 needs its [public driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/); how it gets onto a Raspberry Pi, its
 author shows for [a camera of his own](https://github.com/will127534/StarlightEye/wiki/StarlightEye-Quick-Start-Guide). The driver's own version has a
 [switch for the high conversion gain](https://patchew.org/linux/20250810220921.14307-1-will@willwhang.com/20250810220921.14307-5-will@willwhang.com), which is off at first and has to be on:
 without it the camera's own noise is much higher than the 0.7 electrons that the goggle is laid out for.
 
 ```bash
-# On the Raspberry Pi: once with the lens covered, once open. A second is 250 MB, so it goes into the memory, not onto the card
+# On the Raspberry Pi: once with the cap on the lens, once open. A second is 250 MB, so it goes into the memory, not onto the card
 rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16000 --gain 32 -o /dev/shm/dark.raw
 rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16000 --gain 32 -o /dev/shm/night.raw
 ```

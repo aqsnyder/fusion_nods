@@ -1,0 +1,70 @@
+{
+ "pieces": [
+  {
+   "file": "ring-1.stl",
+   "name": "Ring for the lens, bore 15.70 mm, 1 dot",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    36,
+    36,
+    12
+   ],
+   "g": 6.3,
+   "supports": false
+  },
+  {
+   "file": "ring-2.stl",
+   "name": "Ring for the lens, bore 15.85 mm, 2 dots",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    36,
+    36,
+    12
+   ],
+   "g": 6.3,
+   "supports": false
+  },
+  {
+   "file": "ring-3.stl",
+   "name": "Ring for the lens, bore 16.00 mm, 3 dots",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    36,
+    36,
+    12
+   ],
+   "g": 6.2,
+   "supports": false
+  },
+  {
+   "file": "stand.stl",
+   "name": "Stand with the Raspberry Pi's place",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    84,
+    166,
+    63
+   ],
+   "g": 60.9,
+   "supports": false
+  },
+  {
+   "file": "cap.stl",
+   "name": "Cap, for the picture without light",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    40,
+    40,
+    19
+   ],
+   "g": 7.6,
+   "supports": false
+  }
+ ],
+ "deeper": 1.7
+}

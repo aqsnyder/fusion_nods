@@ -63,6 +63,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three each of the two f/1.0 M16 lenses, 8.45 and 5.1 mm (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - [ ] The small things: a board with the STM32G474, a motion sensor, two Raspberry Pi Picos, buttons and wires ([the list](bench.md#what-it-takes)).
+- [x] What holds the first camera, its lens and the Raspberry Pi, [to print](bench.md#the-lens-on-the-camera): 2026-12-24, not printed yet.
 - **Done when** each has a row in [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) with the price paid.
 
 ### 1B: board C, thermal adapter

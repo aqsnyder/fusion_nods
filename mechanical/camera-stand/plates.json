@@ -1,0 +1,40 @@
+{
+ "made with": "Bambu Studio 2.9.2.62",
+ "for": [
+  "Bambu Lab X1 Carbon 0.4 nozzle",
+  "0.20mm Standard @BBL X1C",
+  "Bambu PLA Basic @BBL X1C"
+ ],
+ "plates": [
+  {
+   "name": "Rings and cap",
+   "files": [
+    "ring-1.stl",
+    "ring-2.stl",
+    "ring-3.stl",
+    "cap.stl"
+   ],
+   "minutes": 85,
+   "g": 26.8,
+   "of": "PLA"
+  },
+  {
+   "name": "Stand",
+   "files": [
+    "stand.stl"
+   ],
+   "minutes": 74,
+   "g": 39.1,
+   "of": "PLA"
+  }
+ ],
+ "warnings": [],
+ "from": {
+  "cap.stl": "a2af7a737b42dd1d2f7b1f76b7872761ea919e4e79f7300bcf1297a84eaac9b1",
+  "ring-1.stl": "08e3b8ac32afabfb8cd21a4bf880b3601a39a5409db9e5be3adcb562c6a72454",
+  "ring-2.stl": "afbb71faa4abb5766abd3e6e18e5ebd3ef3d9ad3bd01f9bf4d4f3372adb9b2a0",
+  "ring-3.stl": "848e06063c425463a81b6914693b9b8b58218f7217be855f1692e77495001fc4",
+  "stand.stl": "d807b27fb2c42b1fb979a798582d95171d0fd3c64be91652dc98e043c73108a9"
+ },
+ "project": "1034694e662c6d9f2817f7e7d8f73396e7ac71789bd0df81a5aa50bcc669e2c0"
+}

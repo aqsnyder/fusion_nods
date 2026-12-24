@@ -10,7 +10,6 @@ What to print, how it goes together and what to find out with it: docs/try-on.md
 
 Needs numpy and manifold3d, as mechanical/helmet/helmet.py does.
 """
-import hashlib
 import json
 import pathlib
 import struct
@@ -432,13 +431,13 @@ def table(found):
     return "\n".join(out)
 
 
-def write_stl(path, solid):
+def write_stl(path, solid, of="try-on set"):
     a, b, c = corners(solid)
     n = np.cross(b - a, c - a)
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
     rows = np.zeros(len(a), np.dtype([("v", "<f4", (4, 3)), ("end", "<u2")]))
     rows["v"] = np.stack([n, a, b, c], 1)
-    path.write_bytes(f"fusion_nods try-on set, {path.stem}, mm".encode().ljust(80) + struct.pack("<I", len(a)) + rows.tobytes())
+    path.write_bytes(f"fusion_nods {of}, {path.stem}, mm".encode().ljust(80) + struct.pack("<I", len(a)) + rows.tobytes())
 
 
 def read_stl(path):
