@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An evening outside</title>
+<style>
+  /* Dim red on black, so that eyes used to the dark stay that way */
+  :root { color-scheme: dark; --ink: #d5674c; --faint: #a04c38; --line: #4a2118; --on: #5c2519 }
+  * { box-sizing: border-box }
+  body { margin: 0 auto; max-width: 1464px; padding: 0 12px 40px; background: #000; color: var(--ink); font: 17px/1.4 system-ui, sans-serif }
+  .outside { max-width: 720px }
+  h2 { font-size: 17px; margin: 28px 0 8px }
+  p { margin: 8px 0 }
+  .faint { color: var(--faint); font-size: 15px }
+  .row { display: flex; gap: 8px; margin: 8px 0 }
+  button, input { font: inherit; color: inherit; background: #000; border: 1px solid var(--line); border-radius: 8px; min-height: 48px; padding: 6px 12px; min-width: 0 }
+  button { flex: 1 1 0; cursor: pointer }
+  button.on { background: var(--on) }
+  button:disabled { color: var(--line); cursor: default }
+  button.big { width: 100%; min-height: 64px; margin: 6px 0; border-color: var(--ink) }
+  button.big:disabled { border-color: var(--line) }
+  button small { display: block; font-size: 14px; color: var(--faint) }
+  button:disabled small { color: inherit }
+  input { flex: 1; width: 100% }
+  label { display: flex; align-items: center; gap: 10px; flex: 1 }
+  .picture { position: relative; margin: 0 -12px; background: #000; line-height: 0 }
+  .picture img { width: 100%; min-height: 40px; cursor: pointer }
+  .outside .picture::after { content: ""; position: absolute; inset: 0; background: #e8583a; mix-blend-mode: multiply; pointer-events: none }
+  .picture b { position: absolute; z-index: 1; transform: translate(-50%, -50%); font: 600 16px/1 system-ui, sans-serif; background: #000b; border-radius: 5px; padding: 4px 6px }
+  #trouble { color: #ff8a66; font-weight: 600 }
+  #told { min-height: 24px }
+  [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<section id="live">
+  <div class="picture"><img id="now" alt="What the camera sees now">
+    <b id="centre" style="left: 50%; top: 50%"></b><b style="left: 17%; top: 50%"></b><b style="left: 83%; top: 50%"></b><b style="left: 50%; top: 13%"></b><b style="left: 50%; top: 87%"></b></div>
+  <p id="trouble" role="alert"></p>
+  <p id="told" class="faint"></p>
+  <div class="row"><button id="middle">Only the middle</button><button id="again">Sharpness anew</button><button id="turned">Upside down</button></div>
+  <div class="row"><button data-lens="long">8.45 mm<small>sold as 6 mm</small></button><button data-lens="short">5.1 mm<small>sold as 4 mm</small></button></div>
+  <div class="row"><button data-number="1">No. 1</button><button data-number="2">No. 2</button><button data-number="3">No. 3</button></div>
+  <div class="row"><label>Place <input id="place" autocomplete="off" maxlength="40"></label></div>
+  <button id="cap" class="big">Pictures without light<small></small></button>
+  <button id="take" class="big">Take this place<small></small></button>
+</section>
+<section id="taken" hidden>
+  <h2>What the goggle would show</h2>
+  <div id="places" class="row" style="flex-wrap: wrap"></div>
+  <div id="lenses" class="row" style="flex-wrap: wrap"></div>
+  <div class="picture"><img id="shot" alt="What the goggle would show"></div>
+  <p id="about" class="faint"></p>
+  <div class="row"><button id="still"></button><button id="part"></button></div>
+</section>
+<section id="end">
+  <h2>At the end</h2>
+  <button id="off" class="big">Switch the Raspberry Pi off</button>
+</section>
+<script>
+const $ = id => document.getElementById(id), LENS = {long: '8.45 mm', short: '5.1 mm'}
+let state = {shots: []}, middle = false, place = null, chosen = null, still = false, part = false, sure = 0, broken = false
+
+const ask = (path, words) => fetch(path + (words ? '?' + new URLSearchParams(words) : ''), {method: 'POST'}).then(r => r.json()).then(show).catch(lost)
+const lost = () => { broken = true; $('trouble').textContent = 'No answer from the Raspberry Pi. Is this phone still in its network?' }
+const button = (text, on, press) => { const b = document.createElement('button'); b.textContent = text; b.classList.toggle('on', on); b.onclick = press; return b }
+
+function show(s) {
+  const fresh = s.shots.length > state.shots.length && state.evening
+  state = s
+  broken = false
+  $('live').hidden = $('end').hidden = !s.camera
+  document.body.classList.toggle('outside', s.camera)               // in the field the pictures are red too, at home they are as the goggle shows them
+  if (s.camera && !s.clock) ask('/clock', {ms: Date.now()})
+  if (s.camera) live(s)
+  if (fresh || !s.shots.some(x => x.id === chosen)) { chosen = s.shots.length ? s.shots[s.shots.length - 1].id : null; place = null }
+  taken()
+}
+
+function live(s) {
+  $('trouble').textContent = s.trouble || (s.whole === false ? 'This mode shows only the middle of the sensor. The driver has to be changed: README.md' : '')
+  const quiet = s.noise > 2.2 ? `. The camera's own noise is ${s.noise} electrons, it should be about 1.4: its quiet mode is off` : ''
+  $('told').textContent = s.busy || `The very middle gets ${s.electrons == null ? '?' : s.electrons < 10 ? s.electrons.toFixed(1) : Math.round(s.electrons)} electrons in a pixel, gain ${s.gain}, ${s.free} GB free${quiet}`
+  document.querySelectorAll('#live b').forEach((b, i) => { b.textContent = s.sharp[i] ?? ''; b.hidden = s.sharp[i] == null || (middle && i > 0) })
+  $('centre').style.top = middle ? '13%' : '50%'                    // so that it doesn't cover what is to get sharp
+  document.querySelectorAll('[data-lens]').forEach(b => b.classList.toggle('on', b.dataset.lens === s.lens))
+  document.querySelectorAll('[data-number]').forEach(b => b.classList.toggle('on', +b.dataset.number === s.number))
+  $('middle').classList.toggle('on', middle)
+  $('turned').classList.toggle('on', s.turned)
+  if (document.activeElement !== $('place')) $('place').value = s.place
+  $('cap').disabled = !!s.busy
+  $('cap').lastChild.textContent = s.dark ? `taken at ${s.dark}` : 'first of all: put the cap on, then tap. Half a minute'
+  $('take').disabled = !!s.busy || !s.dark
+  $('take').lastChild.textContent = s.busy ? s.busy : s.dark ? 'ten seconds, nothing may move' : 'after the pictures without light'
+}
+
+function taken() {
+  const shots = state.shots, now = shots.find(s => s.id === chosen)
+  $('taken').hidden = !now
+  if (!now) return
+  place = place ?? now.place
+  const names = [...new Set(shots.map(s => s.place))], here = shots.filter(s => s.place === place)
+  $('places').replaceChildren(...names.map(n => button(n, n === place, () => { place = n; chosen = shots.filter(s => s.place === n).pop().id; taken() })))
+  $('lenses').replaceChildren(...here.map(s => button(`${LENS[s.lens]} no. ${s.number}, ${s.time}`, s.id === chosen, () => { chosen = s.id; taken() })))
+  const ready = now.light != null, src = `/shot/${encodeURIComponent(now.id)}/${still ? 4 : 1}-${part ? 'middle' : 'all'}.jpg`
+  if (ready && $('shot').getAttribute('src') !== src) $('shot').src = src
+  $('shot').hidden = !ready
+  $('about').textContent = ready
+    ? `Half of the picture gets less than ${now.light} electrons in a pixel. ${here.length > 1 ? 'Tap the picture for the next one of this place. ' : ''}${now.remarks.join('. ')}`
+    : now.id === state.showing ? 'Being worked out: about a minute' : 'Waits until it is worked out'
+  $('still').textContent = still ? 'The head is still' : 'The head moves'
+  $('part').textContent = part ? 'Only the middle' : 'All of it'
+}
+
+$('shot').onclick = () => { const here = state.shots.filter(s => s.place === place && s.light != null), i = here.findIndex(s => s.id === chosen); chosen = here[(i + 1) % here.length].id; taken() }
+$('still').onclick = () => { still = !still; taken() }
+$('part').onclick = () => { part = !part; taken() }
+$('middle').onclick = $('now').onclick = () => { middle = !middle; live(state) }
+$('again').onclick = () => ask('/again')
+$('turned').onclick = () => ask('/set', {turned: state.turned ? 0 : 1})
+document.querySelectorAll('[data-lens]').forEach(b => b.onclick = () => ask('/set', {lens: b.dataset.lens}))
+document.querySelectorAll('[data-number]').forEach(b => b.onclick = () => ask('/set', {number: b.dataset.number}))
+$('place').onchange = () => ask('/set', {place: $('place').value})
+$('cap').onclick = () => ask('/cap')
+$('take').onclick = () => ask('/take')
+$('off').onclick = () => {
+  if (Date.now() - sure < 4000) { ask('/off'); $('off').textContent = 'When its light is red, unplug it'; return }
+  sure = Date.now()
+  $('off').textContent = 'Tap again to switch off'
+  setTimeout(() => { if (Date.now() - sure >= 4000) $('off').textContent = 'Switch the Raspberry Pi off' }, 4100)
+}
+
+const look = () => fetch('/state').then(r => r.json()).then(show).catch(lost).finally(() => setTimeout(look, state.camera ? 700 : 3000))
+const next = () => { if (state.camera && !state.busy && !document.hidden && !broken) $('now').src = `/now.jpg?${middle ? 'middle' : 'whole'}&${Date.now()}`; else setTimeout(next, 400) }
+$('now').onload = () => setTimeout(next, 100)
+$('now').onerror = () => setTimeout(next, 1000)
+ask('/clock', {ms: Date.now()}).then(() => { look(); next() })
+</script>
+</body>
+</html>

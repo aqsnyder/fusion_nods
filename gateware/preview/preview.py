@@ -5,12 +5,15 @@
     python3 preview.py dark.raw --covered                       # with the lens covered: black level, the camera's own noise, does it have a pattern (Q-87)?
     python3 preview.py night.raw                                # goggle.png: what the eye would see, one.png: the same of a single picture
     python3 preview.py night.raw --card 900,500,60,60 --film    # how much light a grey card gives, and the grain in motion
+    python3 preview.py evenings/2027-01-07/02-garden-long-1     # one that outside.py took: it knows the lens and the black level
     python3 preview.py --trial                                  # tries itself out on made-up pictures of which everything is known
 
 The camera stands still, and nothing much moves before it. It adds 2 x 2 pixels, 60 pictures a second, and there are at least 30 of them, in one file or
 many: rows of 1928 pixels, 1090 of them, two bytes for each pixel, no header. How they are taken: README.md.
 """
 import argparse
+import functools
+import json
 import pathlib
 import subprocess
 import sys
@@ -37,10 +40,10 @@ MIDDLE_VIEW = 40, 14, 10            # points to a degree, more than the screen h
 
 
 class Pictures:
-    """The raw pictures of all files, one after the other, cut to the rows and columns that the goggle reads."""
+    """The raw pictures of all files, one after the other, cut to the rows and columns that the goggle reads. turned: the camera stood on its head."""
 
-    def __init__(self, files, rows):
-        self.at, self.rows = [], rows
+    def __init__(self, files, rows, turned=False):
+        self.at, self.rows, self.way = [], rows, -1 if turned else 1
         for f in files:
             size = pathlib.Path(f).stat().st_size
             wide = next((w for w in (-(-2 * COLS // k) * k for k in (64, 32, 16, 256, 128, 2)) if size and size % (w * ROWS) == 0), None)       # a row may be filled up
@@ -50,10 +53,12 @@ class Pictures:
         if len(self.at) < 30:
             raise SystemExit(f"{len(self.at)} pictures are too few, at least 30 are needed")
         self.up = not any((self._whole(n) & 15).any() for n in (0, len(self) // 2, len(self) - 1))       # the Pi 5 puts the 12 bits at the upper end of the 16
+        first, usual = [float(self._whole(n)[::16, ::16].mean()) for n in range(8)], float(self._whole(len(self) // 2)[::16, ::16].mean())
+        self.at = self.at[max((n + 1 for n, x in enumerate(first) if abs(x / usual - 1) > 0.02), default=0):]       # those before the camera had its exposure and gain
 
     def _whole(self, n):
         f, start, wide = self.at[n]
-        return np.fromfile(f, "<u2", wide * ROWS, offset=start).reshape(ROWS, wide)[:, :COLS]
+        return np.fromfile(f, "<u2", wide * ROWS, offset=start).reshape(ROWS, wide)[::self.way, :COLS][:, ::self.way]
 
     def __len__(self):
         return len(self.at)
@@ -103,6 +108,13 @@ def camera(mean, noise, black):
     return float(slope), float(np.sqrt(max(start, 0)) / slope)
 
 
+def goggle_with(lens, shorter=0.15):
+    """The goggle with one of the two lenses, "long" or "short", or with another one: its focal length in mm, and by which share it draws smaller 36 degrees off."""
+    unit = g.Unit((0, 0), 0, 0, 0, 100, g.lens(*g.LENSES[lens]) if lens in g.LENSES else g.lens(float(lens), -shorter))
+    tables.choose(unit)
+    return unit
+
+
 def lift(x, black):
     """How many times brighter the goggle makes such a picture, when its light meter has settled."""
     light = np.maximum(x[::4, ::4].astype(np.float32) - black, 0)
@@ -118,11 +130,14 @@ class Goggle:
 
     def __init__(self, unit, black, steps, own, exposed_for):
         self.unit, self.black, self.steps, self.over = unit, black, steps, exposed_for
-        self.where = path.places(unit, 0)
         self.nothing = np.zeros((unit.rows // 2, g.CAM_COLS // 2), np.float32)
         self.reg = calm.longer(calm.settings(steps, own, MOST[exposed_for], lift=0), exposed_for)
         self.bright = 1.0
         self.kept = np.zeros((unit.rows // 2 + 2, calm.COLS), np.uint16)
+
+    @functools.cached_property
+    def where(self):
+        return path.places(self.unit, 0)
 
     def meter(self, x):
         """The first bits of brightness come out of the noise reduction, so that nothing is lost in between: firmware/app/light.c, show()."""
@@ -143,6 +158,21 @@ class Goggle:
     def seen(self, x, lifted=0, view=(20, 36.0, 24.5)):
         """Through the eyepiece: points to a degree, and degrees to the side and up."""
         return np.round(path.view(path.draw(self.where, self.corrected(x, lifted), self.nothing, "low-light", skip=self.unit.skip), *view)).astype(np.uint8)
+
+    @functools.lru_cache(2)
+    def _strips(self, per_degree, wide, high, rows=20):
+        """Where each point of the picture lies in the camera's, four points to a pixel. A few rows at a time, because a Raspberry Pi has little memory."""
+        strips = []
+        for top in range(0, high, rows):
+            x, y = np.meshgrid((np.arange(2 * wide) + 0.5 - wide) / (2 * per_degree), (np.arange(2 * top, 2 * min(top + rows, high)) + 0.5 - high) / (2 * per_degree))
+            strips.append((*(a.astype(np.float32) for a in self.unit.camera(0, x, y)), np.hypot(x, y) <= g.FIELD))
+        return strips
+
+    def straight(self, x, per_degree=20, wide=1440, high=980):
+        """The same in grey and much quicker: from the camera's places to the eye's without the screen's pixels between them."""
+        x = self.corrected(x, self.reg["NR_LIFT"])
+        seen = [(np.clip(path.cubic(x, u, v), 0, 255) * inside).reshape(-1, 2, wide, 2).mean((1, 3)) for u, v, inside in self._strips(per_degree, wide, high)]
+        return np.round(np.concatenate(seen)).astype(np.uint8)
 
 
 def save(name, picture, out):
@@ -183,9 +213,8 @@ def judge(pictures, eye, mean, noise):
 
 
 def run(a):
-    unit = g.Unit((0, 0), 0, 0, 0, 100, g.lens(*g.LENSES[a.lens]) if a.lens in g.LENSES else g.lens(float(a.lens), -a.shorter))
-    tables.choose(unit)
-    pictures = Pictures(a.files, unit.rows // 2 + 2)
+    unit = goggle_with(a.lens, a.shorter)
+    pictures = Pictures(a.files, unit.rows // 2 + 2, a.turned)
     a.out.mkdir(parents=True, exist_ok=True)
     if a.covered:
         return covered(pictures, a.out)
@@ -217,25 +246,21 @@ def run(a):
 
 
 def film(pictures, eye, name, wide=1440, high=980):
-    """The same at 60 pictures a second, because grain that moves looks finer than in a single picture. Straight from the camera's places to the eye's, which is quicker than over
-    the screen's pixels."""
-    x, y = np.meshgrid(*((np.arange(2 * n) + 0.5) / 40 - n / 40 for n in (wide, high)))
-    where, inside = eye.unit.camera(0, x, y), np.hypot(x, y) <= g.FIELD
+    """The same at 60 pictures a second, because grain that moves looks finer than in a single picture."""
     eye.kept[:] = 0
     into = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{wide}x{high}", "-r", "60", "-i", "-", "-pix_fmt", "yuv420p", "-crf", "14",
                              str(name)], stdin=subprocess.PIPE)
     for n, x in enumerate(pictures):
         y = eye.next(eye.mended(x))
         if n >= SETTLED:
-            seen = np.clip(path.cubic(eye.corrected(y, eye.reg["NR_LIFT"]), *where), 0, 255) * inside
-            into.stdin.write(np.round(seen.reshape(high, 2, wide, 2).mean((1, 3))).astype(np.uint8).tobytes())
+            into.stdin.write(eye.straight(y, 20, wide, high).tobytes())
     into.stdin.close()
     if into.wait():
         raise SystemExit("ffmpeg failed")
     print(f"{name.name}: the grain in motion, {len(pictures) - SETTLED} pictures.")
 
 
-def main(words=None):
+def asked(words=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("files", nargs="*", type=pathlib.Path)
     p.add_argument("--covered", action="store_true", help="these pictures were taken with the lens covered")
@@ -248,6 +273,7 @@ def main(words=None):
     p.add_argument("--card", type=lambda s: [int(v) for v in s.split(",")], help="column, row, width and height of a grey card in camera.png")
     p.add_argument("--film", action="store_true", help="also goggle.mp4, with ffmpeg: two or three seconds for each picture")
     p.add_argument("--out", type=pathlib.Path, help="folder for the pictures; otherwise one beside the first file")
+    p.add_argument("--turned", action="store_true", help="the camera stood on its head")
     p.add_argument("--trial", action="store_true")
     a = p.parse_args(words)
     if a.trial:
@@ -255,8 +281,15 @@ def main(words=None):
         sys.exit(trial.main())
     if not a.files:
         p.error("no pictures")
+    if a.files[0].is_dir():                                                     # from outside.py: what was taken as the goggle takes it while the head moves, or --exposed-for 4
+        about = json.loads((a.files[0] / "about.json").read_text())
+        a.files, a.lens, a.black, a.turned = [a.files[0] / f"{a.exposed_for}.raw"], about["lens"], about["black"], about["turned"]
     a.out = a.out or a.files[0].with_name(a.files[0].stem + "-goggle")
-    return run(a)
+    return a
+
+
+def main(words=None):
+    return run(asked(words))
 
 
 if __name__ == "__main__":

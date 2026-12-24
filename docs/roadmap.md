@@ -64,6 +64,8 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - [ ] The small things: a board with the STM32G474, a motion sensor, two Raspberry Pi Picos, buttons and wires ([the list](bench.md#what-it-takes)).
 - [x] What holds the first camera, its lens and the Raspberry Pi, [to print](bench.md#the-lens-on-the-camera): 2026-12-24, not printed yet.
+- [x] A program for the Raspberry Pi that takes the night pictures and shows at once what the goggle would make of them, worked from a phone: 2026-12-24, tried with a made-up camera.
+- [ ] [An evening outside](evening.md) with that camera and both lenses, in January or early February without a moon. **Done when** Aaron knows whether the picture in starlight is good enough (Q-12) and which lens it is to be (Q-34).
 - **Done when** each has a row in [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) with the price paid.
 
 ### 1B: board C, thermal adapter

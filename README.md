@@ -96,6 +96,7 @@ flowchart LR
 | [Buttons and firmware](docs/firmware.md) | What the three buttons do, what the goggle does by itself, how new software gets in, and how the microcontroller's program was tried |
 | [Electronics and boards](docs/boards.md) | The six boards, what joins them, and the KiCad tool flow |
 | [The bench](docs/bench.md) | The first prototype on a table: what plugs into the development kit, every wire, the first start |
+| [An evening outside](docs/evening.md) | The first camera in the dark, worked from a phone: is the night picture good enough, and through which lens? |
 | [Power and battery](docs/power.md) | Power budget, rails, pack |
 | [Mechanical](docs/mechanical.md) | The Onshape model, what was checked on it, mass budget |
 | [Printed goggle to try on](docs/try-on.md) | Files for a 3D printer: the real outside, weight and balance, to try on the helmet and behind a rifle before any metal is cut |

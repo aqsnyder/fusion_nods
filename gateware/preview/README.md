@@ -4,32 +4,60 @@
 lens map. A camera module, a lens and a Raspberry Pi 5 are enough for that, so the night picture can be judged before the FPGA's kit is bought
 ([what to buy first](https://aqsnyder.github.io/fusion_nods/bench.html#what-to-buy-first)). It is there to answer Q-12, Q-34, Q-78 and Q-87.
 
-**State, 2026-12-24: tried on made-up pictures only.** No camera has been bought.
+`outside.py` runs on the Raspberry Pi and takes those pictures. It is worked from a phone and shows the result there. **[How an evening with it goes](https://aqsnyder.github.io/fusion_nods/evening.html).**
 
-## Taking the pictures
+**State, 2026-12-24: both tried with a made-up camera only.** None has been bought.
 
-The camera stands still in the dark, on [a printed stand](https://aqsnyder.github.io/fusion_nods/bench.html#the-lens-on-the-camera) that also holds its lens, and nothing much moves before it. The IMX585 needs its [public driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/); how it gets onto a Raspberry Pi, its
-author shows for [a camera of his own](https://github.com/will127534/StarlightEye/wiki/StarlightEye-Quick-Start-Guide). The driver's own version has a
-[switch for the high conversion gain](https://patchew.org/linux/20250810220921.14307-1-will@willwhang.com/20250810220921.14307-5-will@willwhang.com), which is off at first and has to be on:
-without it the camera's own noise is much higher than the 0.7 electrons that the goggle is laid out for.
+## `outside.py`, on the Raspberry Pi
+
+```bash
+python3 outside.py                                      # then http://<address of the Raspberry Pi>:8000 on a phone in the same network
+python3 outside.py --look evenings/2027-01-07           # at home, on any computer: only what was taken that evening
+python3 outside_trial.py                                # its trial, three minutes
+```
+
+It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driver will do that this program can use. By itself it looks
+
+- for the driver's [switch for the high conversion gain](https://patchew.org/linux/20250810220921.14307-1-will@willwhang.com/20250810220921.14307-5-will@willwhang.com), which is off at first, and turns it on. Without it the camera's own noise is much
+  higher than the 0.7 electrons in each of the four pixels that the goggle is laid out for. If the driver has no such switch, the noise that it measures from the first pictures says which it is
+- whether the mode with 2 x 2 pixels added shows as much as the one with every pixel. InnoMaker's [manual](https://github.com/INNO-MAKER/CAM-IMX585) calls it "cropped", the driver that it comes from adds pixels
+- which gain the goggle's program would set in that light, by the same rule as [`light.c`](../../firmware/app/light.c)
+- whether it is dark under the cap: more gain must not make those pictures brighter
+
+| In `evenings/2027-01-07/` | |
+|---|---|
+| `dark/` | Without light: a second at the highest gain (`1.raw`), three seconds of longer exposures (`4.raw`), and `dark.json` with black level, noise and pattern for every gain. If it was taken twice, that of 21:05 lies in `dark-210512/` |
+| `02-meadow-long-1/` | The second place of the evening, called "meadow", with the long lens no. 1 |
+| `1.raw`, `4.raw` in it | 50 pictures of 1/60 s, as the goggle takes them while the head moves, and 40 of four times that, as while it is still. 400 MB together |
+| `about.json` | Lens, gain, black level, time, the sensor's temperature, and what wasn't as it was asked for |
+| `1-all.jpg`, `1-middle.jpg`, `4-all.jpg`, `4-middle.jpg`, `seen.json` | What the goggle would show: 20 points to a degree, and the middle with 40. They are made by the goggle's own noise reduction, tone curve and lens map, but without its screen's pixels in between, which makes a
+  difference of about 1 in 255 |
+
+**Sharpness** is the edges of one picture multiplied with those of the next. Noise is never twice the same and falls out, so the number can be trusted also where the single picture is all grain. Where nothing stands out of the noise there is no number.
+
+`outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start, now and then a picture lost,
+pixels that flicker, once unplugged. The trial then does what a thumb would, also in the wrong order and with the cap forgotten, and compares every number on the page with what is known. The workflow `gateware` runs it.
+
+## Taking pictures by hand
+
+The camera stands still in the dark, and nothing much moves before it.
 
 ```bash
 # On the Raspberry Pi: once with the cap on the lens, once open. A second is 250 MB, so it goes into the memory, not onto the card
-rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16000 --gain 32 -o /dev/shm/dark.raw
-rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16000 --gain 32 -o /dev/shm/night.raw
+rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16500 --gain 32 -o /dev/shm/dark.raw
+rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16500 --gain 32 -o /dev/shm/night.raw
 ```
 
 That is the sensor's mode with 2 x 2 pixels added, as in the goggle at night, 12 bits unpacked, and a gain at which an electron should give *about 16* steps. `preview.py` measures how many it gives.
 
-InnoMaker's [manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/CAM-IMX585-Mono-Color-User-Manual.pdf) calls this mode of its camera "cropped". So look first whether the picture shows as much of the room as one of
-3856 x 2180 pixels. If it shows only the middle, it is the wrong mode, and the public driver has to go in instead of the maker's own.
-
-## Looking at them
+## `preview.py`, on any computer
 
 ```bash
 pip install numpy pillow                                                    # and ffmpeg for the film
 python3 preview.py dark.raw --covered                                       # black level, the camera's own noise, and its pattern (Q-87)
 python3 preview.py night.raw --black 200 --card 900,500,60,60 --film        # the black level it found, and where a grey card is in camera.png
+python3 preview.py evenings/2027-01-07/02-meadow-long-1 --film              # a place from outside.py: lens and black level are known
+python3 preview.py evenings/2027-01-07/02-meadow-long-1 --exposed-for 4     # the same as while the head is still
 ```
 
 The pictures go into a folder beside the file, `night-goggle`.

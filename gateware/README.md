@@ -26,9 +26,10 @@ python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti
 python3 model/limits.py      # two minutes: how long the screens may pause, how crooked a camera may sit, and which lenses fit
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
 python3 preview/preview.py night.raw       # what the goggle would show of a real camera's night, before there is an FPGA: preview/README.md
+python3 preview/outside.py                 # on the Raspberry Pi behind that camera: takes the pictures, worked from a phone
 ```
 
-The workflow `gateware` does the first, second and fourth for every pull request that changes something here, and the trial of `preview.py`. After a change to the RTL or the model run
+The workflow `gateware` does the first, second and fourth for every pull request that changes something here, and the trials of the two programs in `preview/`. After a change to the RTL or the model run
 `run.py` and `count.py` and commit their results: `check.py` fails until they fit.
 
 ## Layout
@@ -50,7 +51,7 @@ gateware/
     common/         memories, delays, and the sizes that all share
   model/          the same path as an exact calculation, and the program that makes the tables for one goggle
   regs/           the register map: registers, tables and what can be read
-  preview/        what the goggle would show of the raw pictures of a real camera on a Raspberry Pi, by the model
+  preview/        takes the raw pictures of a real camera on a Raspberry Pi, and shows what the goggle would make of them, by the model
   sim/            simulated cameras, core and night scene, the test benches, and the run that measures
   synth/          the count of what it takes
   docs/           results and the register map, all written by the scripts

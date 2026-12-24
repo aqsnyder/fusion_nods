@@ -195,8 +195,8 @@ short of its focus. Besides, its little pane keeps infrared away above 650 nm, *
 1. **Choose the ring.** The lens cuts its thread into the plastic by itself. How wide a printed hole comes out differs from printer to printer, so there are three. Begin with the one that has two dots, start the lens
    straight, and turn it in by hand. It has to go tightly. If it wobbles take the ring with one dot, if it sticks the one with three.
 2. **Clamp the camera.** The ring goes through the stand into the camera's mount and is tightened by hand while the camera is held level. A mount that also takes C lenses comes with a spacer ring of 5 mm: that stays off.
-3. **Focus** on something 12 m away, as in [the goggle](low-light.md): then everything is sharp from *6 m* on. `rpicam-hello -t 0 --roi 0.45,0.45,0.1,0.1` shows the middle ten times larger. At f/1.0 the lens is choosy:
-   a turn of *4 degrees* already blurs a point over one pixel of the night picture.
+3. **Focus** on something 12 m away, as in [the goggle](low-light.md): then everything is sharp from *6 m* on. `rpicam-hello -t 0 --roi 0.45,0.45,0.1,0.1` shows the middle ten times larger, and
+   [on a phone](evening.md#what-the-phone-shows) numbers tell how sharp it is. At f/1.0 the lens is choosy: a turn of *4 degrees* already blurs a point over one pixel of the night picture.
 4. **Compare the edges.** If the camera sits tilted by a tenth of a millimetre across its mount, one edge of the picture blurs over *three pixels*. Then a strip of paper between stand and camera, on the one side or on the
    other, evens it out.
 5. **Is it dark under the cap?** Some black plastics let infrared through. An old light bulb close by must not change the picture. If it does, wrap kitchen foil round cap and ring.
@@ -312,6 +312,9 @@ too: 22 in stock, about $400, without the cards.
 **What the goggle would make of those pictures** shows [`preview.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/preview/README.md). It takes one second of raw pictures of a scene, sends them through the
 goggle's own noise reduction, tone curve and lens map, calculated, and writes what the eye would see, as a picture and as a film. It also finds out how many electrons a pixel really gets and how far things stand above
 the noise, which is what the trial at night asks for. So Q-12 can be answered by looking, before there is an FPGA.
+
+**[An evening outside](evening.md)** says how to go about it: a program on the Raspberry Pi is worked from a phone, takes those pictures with one tap, and shows soon after what the goggle would make of the same place
+through either lens.
 
 ## What only the parts can show
 

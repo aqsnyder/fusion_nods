@@ -1,7 +1,7 @@
 +++
 title = "Status and plan"
 lead = "The front end is nearly done: layout, model, boards, and the programs of both chips, run in simulation. The next stage is a bench prototype with one camera, one screen and a used thermal core. It is worked out down to every wire."
-reads = ["docs/roadmap.md", "docs/bench.md", "docs/open-questions.md", "docs/decisions.md"]
+reads = ["docs/roadmap.md", "docs/bench.md", "docs/evening.md", "docs/open-questions.md", "docs/decisions.md"]
 own_numbers = []
 +++
 <div class="two small">
@@ -64,19 +64,43 @@ Not everything at once: each step answers questions that decide on the next, and
 <div class="split w84">
 <div>
 
-{{ fig("docs/assets/img/bench/camera-stand.png", "What holds the first camera and its lens, to print.", 6.2, height=1.9) }}
+{{ fig("docs/assets/img/bench/camera-stand.png", "What holds the first camera and its lens, to print.", 6.2, height=1.75) }}
 
 </div>
 <div>
 
-**Printed parts hold it,** made in 2 hours and 39 minutes. The lens cuts its own thread into the ring, and the ring clamps camera and stand together.
-
-**A program shows what the goggle would make of its pictures.** It sends them through the goggle's own noise reduction, tone curve and lens map, and writes what the eye would see.
+**Printed parts hold it,** made in 2 hours and 39 minutes. The lens cuts its own thread into the ring, and the ring clamps camera and stand together. The stand goes on a tripod and carries the small computer behind the camera.
 
 </div>
 </div>
 
 </div>
+
+<div class="keep">
+
+### An evening outside
+
+<div class="split w48">
+<div>
+
+{{ fig("docs/assets/img/bench/evening.png", "The phone: the camera now, and what the goggle would show.", 2.6, height=1.9) }}
+
+</div>
+<div>
+
+**One dark evening tells whether the night picture is good enough, and through which lens.** The camera stands on a tripod and is worked from a phone. The phone shows what the camera sees, helps to focus, and takes the
+pictures of a place with one tap.
+
+**Soon after it shows what the goggle would make of them,** by the goggle's own noise reduction, tone curve and lens map. So the picture can be held against what the eyes see there. It is dim red, so that they stay used to the dark.
+
+**The evening has to be without a moon:** January 5 to 9, 2027, or January 25 to February 9. Until now all of it was tried with a made-up camera only.
+
+</div>
+</div>
+
+</div>
+
+{{ page_table("docs/evening.md", "What it decides", cls="tight") }}
 
 <div class="split">
 <div>

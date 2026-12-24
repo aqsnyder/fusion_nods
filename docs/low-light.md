@@ -43,7 +43,7 @@ Two lenses fit, and both are bought and tried on the same nights (Q-34). They co
 | Price with a holder, 2026-12-24 | $8.59 | $7.65 |
 
 **The longer one is planned for** (D-97). It halves the distance to the AN/PVS-31A at night, and by day it is as sharp as the screen. It costs 4 to 5 degrees of the height that Aaron chose (SYS-2), so
-the last word is his, after a night outside with both. No f/1.0 lens between the two was to be found on sale.
+the last word is his, after [a night outside](evening.md) with both. No f/1.0 lens between the two was to be found on sale.
 
 - **The FPGA takes either** (D-98). The goggle's data say which lenses it has, and from that follows how many rows the cameras read and the screens show ([picture path](picture-path.md#which-lens-fits)).
 - **Three of each,** to find the two that draw most alike. The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
@@ -247,7 +247,7 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 
 ## Bring-up checklist
 
-The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first)).
+The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first), [and how](evening.md)).
 
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
 - [ ] Black level and bad pixels characterised, and the sensor's own pattern when it is 55 °C warm (Q-87).

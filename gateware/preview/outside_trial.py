@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Tries outside.py with a made-up camera before the simulation's night scene: programs rpicam-raw and v4l2-ctl that behave as the real ones do by their source and the
+driver's manual, a page that is worked as a thumb would, and a person who forgets the cap.
+
+    python3 outside_trial.py                        # two and a half minutes
+    python3 outside_trial.py --hold 8000            # leaves it running after that, to look at the page
+"""
+import argparse
+import atexit
+import concurrent.futures
+import contextlib
+import itertools
+import json
+import os
+import pathlib
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+STEPS, BLACK = 11.3, 203                                # of the made-up camera at the highest gain, steps for an electron, and its black level
+NOISE = {True: 1.7, False: 4.4}                         # electrons, with the quiet mode and without
+PATTERN = 0.12
+ROWS, COLS, ROW = 1090, 1928, 3904
+START = 0.15                                            # s until the first picture
+
+
+def camera():
+    """The made-up rpicam-raw."""
+    p = argparse.ArgumentParser()
+    for name in ("-t", "--mode", "--framerate", "--shutter", "--gain", "-o", "--metadata"):
+        p.add_argument(name)
+    a = p.parse_args(sys.argv[2:])
+    at = pathlib.Path(os.environ["MADE_UP"])
+    now = json.loads((at / "now.json").read_text())
+    if now["gone"]:
+        print("ERROR: *** no cameras available ***", file=sys.stderr)
+        sys.exit(255)
+    wide, high, bits, packing = a.mode.split(":")
+    assert (bits, packing) == ("12", "U")
+    rate, over, gain = float(a.framerate), float(a.shutter) / 16500, float(a.gain)
+    assert over * 16500 < 1e6 / rate, "the exposure doesn't fit into the time of a picture"
+    small = int(wide) == COLS
+
+    def falls():
+        """Electrons in a picture, and what the noise adds to them: as if they came one by one, and the camera's own."""
+        s = json.loads((at / "now.json").read_text())
+        light = np.load(at / f"light-{s['lens']}{'-soft' if s['soft'] else ''}.npy") * (0 if s["cap"] else s["level"]) * over
+        light = light[::-1, ::-1] if s["turned"] else light
+        own = NOISE[(at / "quiet").exists()]
+        if not small:
+            light, own = np.repeat(np.repeat(light, 2, 0), 2, 1) / 4, own / 2
+        elif s["cropped"]:
+            light = np.repeat(np.repeat(light, 2, 0), 2, 1)[ROWS // 2:ROWS // 2 + ROWS, COLS // 2:COLS // 2 + COLS] / 4
+        return light + (np.load(at / "pattern.npy") if small else 0), np.sqrt(light + own**2)
+
+    seen, (light, noise) = (at / "now.json").stat().st_mtime_ns, falls()
+    row = -(-2 * int(wide) // 64) * 64
+    print("[0:12:34.567890123] [1234]  INFO Camera camera_manager.cpp:340 libcamera v0.6.0\n"
+          f"Mode selection for {wide}:{high}:12:U\nRaw stream: {wide}x{high} stride {row} format R16", file=sys.stderr, flush=True)
+    rng = np.random.default_rng()
+    odd = rng.integers(0, light.size, 300)
+    out = sys.stdout.buffer if a.o == "-" else open(a.o, "wb")
+    many = 10**9 if a.t == "0" else int((float(a.t) / 1000 - START) * rate)
+    told, begun = [], time.time()
+    with contextlib.suppress(BrokenPipeError):
+        for n in range(many):
+            if a.o == "-" and (at / "now.json").stat().st_mtime_ns != seen:
+                seen, (light, noise) = (at / "now.json").stat().st_mtime_ns, falls()
+            e = light * (1 if n > 1 else 0.5) + rng.standard_normal(light.shape, np.float32) * noise         # two pictures until gain and exposure hold
+            e.ravel()[odd[rng.random(len(odd)) < 0.3]] += 60
+            raw = np.full((int(high), row // 2), 0xabc0, np.uint16)
+            raw[:, :int(wide)] = np.clip(np.rint(e * STEPS * gain / 32 + BLACK), 0, 4095).astype(np.uint16) << 4
+            out.write(raw.tobytes())
+            told.append(f'{{\n "SensorTimestamp": {int(1e9 * (12 + (n + (now["loses"] and n > 20)) / rate))},\n "ExposureTime": {a.shutter},\n "AnalogueGain": {gain:.6f},\n "ColourGains": [ 1.000000, 1.000000 ],'
+                        f'\n "SensorTemperature": 31.000000\n}}')
+            if a.o == "-":
+                time.sleep(max(0, begun + (n + 1) / rate - time.time()))
+        out.flush()
+    if a.metadata:
+        pathlib.Path(a.metadata).write_text("[\n" + ",\n".join(told) + "\n]\n")
+
+
+def lights(at):
+    """What falls on the sensor behind each lens, in electrons a picture where the ground gets one."""
+    import night
+    import preview
+    night.HEADS["lying"] = (0.0, 0.0, 0.0), ((1.0,),) * 3, 0.0
+    night.WORK = at
+    night.Night.draw()
+    for lens in preview.g.LENSES:
+        unit = preview.goggle_with(lens)
+        sky = night.Night(1.0, "lying", unit)
+        light, r, c = np.zeros((ROWS, COLS), np.float32), (ROWS - sky.rows) // 2, (COLS - night.calm.COLS) // 2
+        light[r:r + sky.rows, c:c + night.calm.COLS] = sky.light(1, 1)
+        light[:, :c], light[:, -c:], light[:r], light[-r:] = light[:, c:c + 1], light[:, -c - 1:-c], light[r], light[-r - 1]
+        np.save(at / f"light-{lens}.npy", light)
+        p = np.pad(light, 3, "edge")                                            # out of focus: spread over 7 x 7 pixels
+        np.save(at / f"light-{lens}-soft.npy", sum(np.roll(p, (i, j), (0, 1)) for i in range(-3, 4) for j in range(-3, 4))[3:-3, 3:-3] / 49)
+    np.save(at / "pattern.npy", np.random.default_rng(11).standard_normal((ROWS, COLS), np.float32) * PATTERN)
+
+
+def slow(folder):
+    """Green of what the eye sees, by the way that preview.py takes, over every pixel of the screen, with what it reads from the folder."""
+    import preview
+    a = preview.asked([str(folder)])
+    unit, about = preview.goggle_with(a.lens), json.loads((folder / "seen.json").read_text())
+    pictures = preview.Pictures(a.files, unit.rows // 2 + 2, a.turned)
+    eye = preview.Goggle(unit, a.black, *about["measured"], a.exposed_for)
+    eye.meter(preview.mean_and_noise(pictures)[0])
+    for x in itertools.islice(pictures, 20):
+        last = eye.next(eye.mended(x))
+    return eye.seen(last, eye.reg["NR_LIFT"])[..., 1].astype(float)
+
+
+class Phone:
+    """What a thumb does on the page, and what the eyes read there."""
+
+    def __init__(self, at, words=()):
+        self.program = subprocess.Popen([sys.executable, str(HERE / "outside.py"), "--port", "0", *words], stdout=subprocess.PIPE, text=True, cwd=at)
+        atexit.register(self.program.kill)
+        self.said = []
+        for line in self.program.stdout:
+            self.said.append(line.strip())
+            if line.startswith("http://"):
+                break
+        self.home = self.said[-1]
+
+    def ask(self, path, tap=False):
+        with urllib.request.urlopen(urllib.request.Request(self.home + path, method="POST" if tap else "GET"), timeout=20) as r:
+            body = r.read()
+        return body if r.headers["Content-Type"] == "image/jpeg" else json.loads(body)
+
+    def until(self, right, most=90):
+        """Waits until the page says so."""
+        end = time.time() + most
+        while time.time() < end:
+            s = self.ask("/state")
+            if right(s):
+                return s
+            time.sleep(0.2)
+        raise SystemExit(f"NOT ok  that never came. The page says: {s}")
+
+    def tap(self, path):
+        self.ask(path, tap=True)
+        return self.until(lambda s: not s["busy"])
+
+
+def main(hold, keep):
+    bad, begun = 0, time.time()
+
+    def say(ok, text):
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok' if ok else 'NOT ok':6s}  {text}", flush=True)
+
+    import preview
+    from PIL import Image
+
+    import outside
+    light = (HERE.parents[1] / "firmware/app/light.c").read_text()
+    right, less = float(re.search(r"define RIGHT ([\d.]+)", light)[1]), float(re.search(r"\? ([\d.]+)f : 1\)\) steps /= 2", light)[1])
+    say(right == outside.RIGHT and less == outside.LESS, "the gain goes by the same two numbers as in the firmware")
+    with tempfile.TemporaryDirectory(dir="/dev/shm") as d:
+        at = pathlib.Path(d)
+        (at / "bin").mkdir()
+        for name, what in {"rpicam-raw": f'exec "{sys.executable}" "{__file__}" --camera "$@"', "sudo": f"printf '%s ' \"$@\" > {at}/sudo",
+                           "v4l2-ctl": f'case "$*" in *--list-ctrls*) echo "                     hcg_enable 0x009819e2 (bool)   : default=0 value=0";; *hcg_enable=1*) touch {at}/quiet;; esac'}.items():
+            (at / "bin" / name).write_text(f"#!/bin/sh\n{what}\n")
+            (at / "bin" / name).chmod(stat.S_IRWXU)
+        os.environ |= {"PATH": f"{at}/bin:{os.environ['PATH']}", "MADE_UP": d, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}
+        lights(at)
+
+        def world(**new):
+            now.update(new)
+            (at / "next.json").write_text(json.dumps(now))
+            (at / "next.json").replace(at / "now.json")
+
+        now = {}
+        world(lens="long", cap=False, level=5.0, soft=False, cropped=False, turned=False, gone=False, loses=False)
+        outside.MEMORY = at
+        small = np.load(at / "light-long.npy") * 5
+        crop = np.repeat(np.repeat(small, 2, 0), 2, 1)[ROWS // 2:ROWS // 2 + ROWS, COLS // 2:COLS // 2 + COLS] / 4
+        say(outside.shows_all(32, small) is True and outside.shows_all(32, crop) is False, "it can tell a mode that shows everything from one that shows only the middle")
+
+        phone = Phone(at)
+        phone.ask("/clock?ms=1799368200000", tap=True)                          # the evening of 2027-01-07 in New York
+        say("is on" in phone.said[0] and (at / "quiet").exists(), "it finds the switch for the sensor's quiet mode")
+        s = phone.until(lambda s: s["electrons"] and not s["trouble"] and s["sharp"][0])
+        say(s["gain"] == 32, f"a quarter moon: gain {s['gain']}")
+
+        phone.ask("/again", tap=True)
+        good, soft, again = (world(soft=out) or time.sleep(5) or phone.ask("/state")["sharp"] for out in (False, True, False))
+        say(all(v is None or v > 75 for v in good) and good[0] and all(b is None or a is None or b < 0.6 * a for a, b in zip(good, soft)) and again[0] > 75,
+            f"sharpness: {good} in focus, {soft} out of it, {again} back again")
+
+        s = phone.tap("/take")
+        say("cap" in (s["trouble"] or ""), f"without dark pictures: “{s['trouble']}”")
+        s = phone.tap("/cap")
+        say("Light gets in" in (s["trouble"] or ""), f"the cap forgotten: “{s['trouble']}”")
+        world(cap=True)
+        s = phone.tap("/cap")
+        dark = json.loads(next(at.glob("evenings/*/dark/dark.json")).read_text())
+        off = max(abs(dark[str(g)]["black"] - BLACK) for g in outside.GAINS)
+        say(not s["trouble"] and off < 0.6 and abs(dark["32"]["own"] / STEPS / NOISE[True] - 1) < 0.03 and abs(dark["32"]["pattern"] / STEPS / PATTERN - 1) < 0.15,
+            f"in the dark: black {dark['32']['black']} (is {BLACK}), noise {dark['32']['own'] / STEPS:.2f} electrons (is {NOISE[True]}), pattern {dark['32']['pattern'] / STEPS:.2f} (is {PATTERN})")
+
+        phone.ask("/set?place=garden", tap=True)
+        for lens in ("long", "short"):
+            world(cap=False, lens=lens, loses=lens == "short", turned=lens == "short")                      # the short one with the camera on its head, and pictures get lost
+            phone.ask(f"/set?lens={lens}&number=2&turned={int(now['turned'])}", tap=True)
+            s = phone.tap("/take")
+            say(not s["trouble"] and len(s["shots"]) == (1 if lens == "long" else 2) and s["shots"][-1]["remarks"] == [f"{x} x: 1 lost on the way" for x in (1, 4)][:2 * now["loses"]],
+                f"{lens} lens: taken as {s['shots'][-1]['id'] if s['shots'] else s}, {s['shots'][-1]['remarks'] or 'no remarks'}")
+        s = phone.until(lambda s: len(s["shots"]) == 2 and all(shot.get("light") is not None for shot in s["shots"]), 240)
+        say(s["whole"] is True, "the mode shows everything")
+        folders, seen = [at / "evenings/2027-01-07" / shot["id"] for shot in s["shots"]], []
+        with concurrent.futures.ProcessPoolExecutor(2) as pool:
+            whole = list(pool.map(slow, folders))
+        for shot, lens, folder, longer_way in zip(s["shots"], ("long", "short"), folders, whole):
+            rows = preview.goggle_with(lens).rows // 2 + 2
+            truth = np.load(at / f"light-{lens}.npy")[(ROWS - rows) // 2:, 4:-4][:rows] * 5
+            steps, noise = shot["measured"]
+            say(abs(steps / STEPS - 1) < 0.03 and abs(noise / NOISE[True] - 1) < 0.06 and abs(shot["light"] / np.median(truth) - 1) < 0.05,
+                f"{lens} lens: an electron is {steps} steps (is {STEPS}), noise {noise} (is {NOISE[True]}), half of the picture below {shot['light']} electrons (is {np.median(truth):.2f})")
+            quick, still = (np.array(Image.open(folder / f"{over}-all.jpg")).astype(float) for over in (1, 4))
+            off = np.abs(longer_way - quick).mean()
+            seen.append(quick[200:-200, 200:-200])
+            say(off < 1.5 and np.abs(still - quick).mean() < 9, f"{lens} lens: the phone's picture is {off:.1f} of 255 from the one that goes over the screen's pixels")
+        like, upside = (float(np.corrcoef(seen[0].ravel(), x.ravel())[0, 1]) for x in (seen[1], seen[1][::-1, ::-1]))
+        say(like > 0.9 > upside, f"both lenses show everything at the same place, also with the camera on its head: alike to {like:.2f}, turned {upside:.2f}")
+        say(phone.ask("/shot/" + s["shots"][0]["id"] + "/4-middle.jpg")[:2] == b"\xff\xd8" and phone.ask("/now.jpg?middle")[:2] == b"\xff\xd8", "the pictures reach the phone")
+        for path in ("/shot/../../bin/sudo", "/shot/dark/1.raw", f"/shot/{s['shots'][0]['id']}/about.json", "/set.json"):
+            with contextlib.suppress(urllib.error.HTTPError):
+                phone.ask(path)
+                say(False, f"{path} should not be there")
+
+        world(gone=True)
+        phone.ask("/take", tap=True)
+        s = phone.until(lambda s: s["trouble"])
+        say("no cameras available" in s["trouble"], f"the cable out: “{s['trouble']}”")
+        world(gone=False, level=400.0)
+        want = next(g for g in outside.GAINS if outside.looks(np.load(at / "light-short.npy") * 400 * STEPS * g / 32) <= outside.RIGHT)
+        phone.until(lambda s: not s["trouble"] and s["gain"] == want, 30)
+        time.sleep(2)
+        s = phone.ask("/state")
+        say(s["gain"] == want, f"in again, under street lamps: gain {s['gain']} (should be {want})")
+
+        world(cap=True)
+        s = phone.tap("/cap")
+        both = sorted(f.parent.name for f in at.glob("evenings/2027-01-07/dark*/1.raw"))
+        say(not s["trouble"] and len(both) == 2 and both[0] == "dark" and s["dark"], f"without light once more at the end, and the first ones are kept: {both}")
+
+        phone.ask("/off", tap=True)
+        time.sleep(0.5)
+        say((at / "sudo").read_text().split() == ["-n", "poweroff"], "it can be switched off from the phone")
+        phone.program.terminate()
+        next(at.glob("evenings/*/02-*/seen.json")).unlink()
+        phone = Phone(at)
+        phone.ask("/clock?ms=1799368200000", tap=True)
+        s = phone.ask("/state")
+        say(len(s["shots"]) == 2 and s["dark"] and s["place"] == "garden", "switched on again it goes on where it was")
+        second = subprocess.run([sys.executable, str(HERE / "outside.py"), "--port", phone.home.rsplit(":", 1)[1]], cwd=at, capture_output=True, text=True, timeout=20)
+        say(second.returncode and "Does it run already?" in second.stderr, f"started twice: “{second.stderr.strip().splitlines()[-1]}”")
+        s = phone.until(lambda s: s["shots"][1].get("light") is not None)
+        say(True, "and works out what was left undone")
+        phone.program.terminate()
+        home = Phone(at, ["--look", str(next(at.glob("evenings/2027-01-07")))])
+        s = home.ask("/state")
+        say(not s["camera"] and len(s["shots"]) == 2, "at home it shows the evening without a camera")
+        print(f"{bad} things are not right. {time.time() - begun:.0f} s", flush=True)
+        if keep:
+            shutil.copytree(at / "evenings", keep, dirs_exist_ok=True)
+        if hold:
+            world(level=5.0, lens="long", turned=False, loses=False)
+            os.chdir(at)
+            subprocess.run([sys.executable, str(HERE / "outside.py"), "--port", str(hold)])
+    return bad > 0
+
+
+if __name__ == "__main__":
+    if "--camera" in sys.argv[1:2]:
+        camera()
+    else:
+        q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+        q.add_argument("--hold", type=int, metavar="PORT")
+        q.add_argument("--keep", type=pathlib.Path, metavar="FOLDER", help="copy what was taken there")
+        b = q.parse_args()
+        sys.path[:0] = [str(HERE.parent / "model"), str(HERE.parent / "sim")]
+        sys.exit(main(b.hold, b.keep))
