@@ -9,6 +9,9 @@ on:
       - "gateware/**"
       - "firmware/include/fpga_regs.h"
       - ".github/workflows/gateware.yml"
+      # What gateware/preview/trial.py compares its numbers with
+      - "firmware/app/light.c"
+      - "firmware/tools/calibration.py"
       # What gateware/boards/pins.py compares the pins with
       - "firmware/adapter/main.py"
       - "docs/bench.md"
@@ -22,6 +25,8 @@ on:
       - "gateware/**"
       - "firmware/include/fpga_regs.h"
       - ".github/workflows/gateware.yml"
+      - "firmware/app/light.c"
+      - "firmware/tools/calibration.py"
       - "firmware/adapter/main.py"
       - "docs/bench.md"
       - "hw/main-board/gen/**"
@@ -53,6 +58,8 @@ jobs:
       - run: python3 gateware/check.py
       # Fails when a limit is broken: missing pixels, too far from the exact calculation, out of place, a thermal row too late
       - run: python3 gateware/sim/run.py
+      # What the goggle would show of a real camera's pictures, on made-up ones of which everything is known
+      - run: python3 gateware/preview/preview.py --trial
       - uses: actions/upload-artifact@v7
         with:
           name: pictures

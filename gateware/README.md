@@ -25,6 +25,7 @@ python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothi
 python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
 python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera, and which lenses fit
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
+python3 preview/preview.py night.raw       # what the goggle would show of a real camera's night, before there is an FPGA: preview/README.md
 ```
 
 The workflow `gateware` does the first, second and fourth for every pull request that changes something here. After a change to the RTL or the model run
@@ -49,6 +50,7 @@ gateware/
     common/         memories, delays, and the sizes that all share
   model/          the same path as an exact calculation, and the program that makes the tables for one goggle
   regs/           the register map: registers, tables and what can be read
+  preview/        what the goggle would show of the raw pictures of a real camera on a Raspberry Pi, by the model
   sim/            simulated cameras, core and night scene, the test benches, and the run that measures
   synth/          the count of what it takes
   docs/           results and the register map, all written by the scripts
