@@ -10,14 +10,14 @@ static bool known[REGISTERS];
 static size_t room = QUEUE;             /* in the I2C queue, at least */
 
 void fpga_write(uint32_t address, const uint32_t *words, size_t n) {
-    port_fpga_begin(false);
+    port_fpga_begin(WRITES);
     port_fpga_word(address);
     while (n--) port_fpga_word(*words++);
     port_fpga_end();
 }
 
 void fpga_read(uint32_t address, uint32_t *words, size_t n) {
-    port_fpga_begin(true);
+    port_fpga_begin(READS);
     port_fpga_word(1u << 31 | address);
     while (n--) *words++ = port_fpga_word(0);
     port_fpga_end();
@@ -25,6 +25,10 @@ void fpga_read(uint32_t address, uint32_t *words, size_t n) {
 
 void fpga_put(uint32_t address, uint32_t word) {
     fpga_write(address, &word, 1);
+}
+
+void fpga_load(int slot) {
+    fpga_put(0x10, 0x4c4f4100u | (uint32_t)slot);                       /* "LOA" */
 }
 
 void fpga_look(struct fpga_status *s) {

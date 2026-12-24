@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Runs the firmware on this computer against a simulated goggle, and looks at what it does.
 
-    python3 sim/run.py              # everything, two minutes on four cores, the first time five; writes ../docs/simulation.json
+    python3 sim/run.py              # everything, which takes some minutes on four cores; writes ../docs/simulation.json
     python3 sim/run.py dusk keys    # only these; writes nothing
     python3 sim/run.py --check      # is simulation.json about the firmware as it is now?
 
-Needs gcc, g++ and numpy, Pillow for the signs, Verilator for "same", and for "chip" what build.py needs and Unicorn (pip install unicorn).
-main.cpp says what each test is; the names here are the same, and a name after a colon is one way of it. Three things are held against the
+Needs gcc, g++, numpy and Verilator, Pillow for the signs, and for "chip" what build.py needs and Unicorn (pip install unicorn).
+main.cpp and updates.hpp say what each test is; the names here are the same, and a name after a colon is one way of it. Three things are held against the
 calculations in gateware/model and gateware/sim, which the FPGA's code was held against as well: what stands in the FPGA's tables, the signs, and
 how far the picture moves from one to the next while the head moves.
 
 There are three goggles. Most tests run the firmware's source with a model of the FPGA. "same" runs it with the FPGA's real code as well, and
-those that begin with "chip" run the finished program, instruction by instruction, on a simulated microcontroller.
+those that begin with "chip" run the finished programs, instruction by instruction, on a simulated microcontroller. The FPGA's small first design
+is the real code in all three. For "wire" the adapter's program and tools/update.py run as well, joined to the goggle by a pipe: wire.py.
 """
 import argparse
 import binascii
@@ -22,6 +23,7 @@ import hashlib
 import json
 import os
 import pathlib
+import socket
 import struct
 import subprocess
 import sys
@@ -41,21 +43,27 @@ import goggle as g  # noqa: E402
 import night  # noqa: E402
 import signs  # noqa: E402
 import tables  # noqa: E402
+import update  # noqa: E402
+import wire  # noqa: E402
 
 WORK = ROOT / "build/sim"
 RESULT = ROOT / "docs/simulation.json"
 PICTURE = ROOT.parent / "docs/assets/img/firmware/signs.png"
-FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "port/stm32g474/*", "build.py", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
-         "../gateware/regs/*.csv", "../gateware/model/*"]
+FILES = ["app/*.[ch]", "drivers/*.[ch]", "loader/*.[ch]", "adapter/*", "include/*.h", "port/port.h", "port/stm32g474/*", "build.py", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
+         "../gateware/regs/*.csv", "../gateware/model/*", "../gateware/rtl/first/*"]
 SANE = ["-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
-USE = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app")] + [f"-I{WORK}"]
-C = sorted([*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), HERE / "access.c"])
+FIRST = WORK / "first"
+USE = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app", "loader")] + [f"-I{WORK}", f"-I{FIRST}"]
+C = sorted([*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), *ROOT.glob("loader/*.c"), HERE / "access.c"])
 CPP = [HERE / "main.cpp", HERE / "world.cpp"]
-CHIP = {"image": ROOT / "build/goggle.bin", "symbols": WORK / "symbols.txt"}
+CHIP = {"loader": ROOT / "build/loader.bin", "program_a": ROOT / "build/goggle_a.bin", "program_b": ROOT / "build/goggle_b.bin",
+        "loader_symbols": WORK / "loader.txt", "symbols": WORK / "goggle.txt"}
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
-TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+LARGEST = 6_262_080             # bytes of a bitstream for the Ti180, by its data sheet
+TESTS = ["same", "chip:same", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash",
+         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -78,11 +86,21 @@ def compiled(folder, sources, flags):
     jobs, objects = [], [folder / f"{p.name}.o" for p in sources]
     for p, o in zip(sources, objects):
         if not o.exists() or o.stat().st_mtime < max(headers, p.stat().st_mtime):
-            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++20"]
+            tool = ["gcc", "-std=c11", "-Wdouble-promotion", "-fexceptions"] if p.suffix == ".c" else ["g++", "-std=c++20"]
             jobs.append([*tool, "-Wall", "-Wextra", "-Werror", *flags, *USE, "-c", p, "-o", o])
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
         list(pool.map(made, jobs))
     return objects, bool(jobs)
+
+
+def build_first():
+    """The real code of the FPGA's first design, which is in all three goggles, and what Verilator needs beside it"""
+    source = GATEWARE / "rtl/first/first.sv"
+    there = pathlib.Path(program.run("verilator", "--getenv", "VERILATOR_ROOT").strip()) / "include"
+    parts = [FIRST / "Vfirst__ALL.a", FIRST / "libverilated.a"]
+    if not all(p.exists() and p.stat().st_mtime > source.stat().st_mtime for p in parts):
+        made(["verilator", "--cc", "--build", "-j", "4", "-O3", "--top-module", "first", "--prefix", "Vfirst", "--Mdir", FIRST, source])
+    return parts, [f"-isystem{there}", f"-isystem{there / 'vltstd'}"]
 
 
 def build():
@@ -92,36 +110,44 @@ def build():
     inc = WORK / "registers.inc"
     if not inc.exists() or inc.read_text() != text:
         inc.write_text(text)
-    objects, new = compiled(WORK / "model", [*C, *CPP], ["-O1", "-g", *SANE])
+    first, use = build_first()
+    objects, new = compiled(WORK / "model", [*C, *CPP], ["-O1", "-g", *SANE, *use])
     if new or not (WORK / "sim").exists():
-        made(["g++", *SANE, *objects, "-o", WORK / "sim"])
+        made(["g++", *SANE, *objects, *first, "-lpthread", "-latomic", "-o", WORK / "sim"])
 
 
 def build_rtl():
     """The same with the FPGA's real code, all but the picture. Without the checks of the memory, because this takes long enough."""
-    left_out = {"eye", "capture", "agc", "fade", "heat_layer"}
+    left_out = {"first", "eye", "capture", "agc", "fade", "heat_layer"}
     rtl = sorted(GATEWARE.glob("rtl/*/*.sv"), key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p)))
     rtl = [p for p in rtl if p.stem not in left_out] + [HERE / "rtl/still.sv"]
+    first, _ = build_first()
     objects, new = compiled(WORK / "real", C, ["-O2"])
     out = WORK / "rtl"
     if not new and (out / "sim").exists() and (out / "sim").stat().st_mtime > max(p.stat().st_mtime for p in [*rtl, *CPP, *HERE.glob("*.hpp")]):
         return
     made(["verilator", "--cc", "--exe", "--build", "-j", "4", "-O3", "--x-assign", "fast", "--x-initial", "fast", "--noassert", "--top-module", "top",
-          "-Wno-fatal", "-Wno-lint", "-CFLAGS", " ".join(["-O2", "-DRTL", *USE]), "--Mdir", out, *rtl, *CPP, *objects, "-o", "sim"])
+          "-Wno-fatal", "-Wno-lint", "-CFLAGS", " ".join(["-std=c++20", "-O2", "-DRTL", *USE]), "--Mdir", out, *rtl, *CPP, *objects, first[0], "-o", "sim"])
 
 
 def build_chip():
-    """The finished program, and the simulated microcontroller that runs it."""
+    """The finished programs, and the simulated microcontroller that runs them."""
     try:
         import unicorn
     except ImportError:
         raise SystemExit("Unicorn is missing: pip install unicorn")
     there = pathlib.Path(unicorn.__file__).parent
-    elf = program.build()
-    (WORK / "symbols.txt").write_text(program.run("arm-none-eabi-nm", elf))
-    objects, new = compiled(WORK / "chip", [*C, *CPP], ["-O2", "-DCHIP", f"-I{there / 'include'}"])
+    elves = program.build()
+    names = {n: program.run("arm-none-eabi-nm", e) for n, e in elves.items()}
+    ram = [sorted(x for x in names[n].splitlines() if x.startswith("2000")) for n in ("goggle_a", "goggle_b")]
+    if ram[0] != ram[1]:
+        raise SystemExit("the variables of the two programs don't lie at the same places")
+    CHIP["loader_symbols"].write_text(names["loader"])
+    CHIP["symbols"].write_text(names["goggle_a"])
+    first, use = build_first()
+    objects, new = compiled(WORK / "chip", [*C, *CPP], ["-O2", "-DCHIP", f"-I{there / 'include'}", *use])
     if new or not (WORK / "chip/sim").exists():
-        made(["g++", *objects, there / "lib/libunicorn.so.2", f"-Wl,-rpath,{there / 'lib'}", "-o", WORK / "chip/sim"])
+        made(["g++", *objects, *first, there / "lib/libunicorn.so.2", f"-Wl,-rpath,{there / 'lib'}", "-lpthread", "-latomic", "-o", WORK / "chip/sim"])
 
 
 def head(kind):
@@ -258,6 +284,8 @@ def one(test):
     where = WORK / "chip" if chip else WORK
     if name == "same":
         return both_ways(where if chip else WORK / "rtl")
+    if name == "wire":
+        return wired()
     args = CHIP if chip else {}
     if name == "frames":
         args = args | {"out": where / "frames.txt"}
@@ -269,6 +297,12 @@ def one(test):
         args = args | {"head": head(way)[0], "log": where / f"shifts_{way}.bin", "light": WALKS[way], "settle": STANDS + 6 - 9.4}
     if name == "chance":
         args = args | {"seed": way}
+    if name == "speed":
+        args = args | {"bytes": LARGEST if way == "largest" else LARGEST // 2, "as": "update_s"}
+    if name == "cuts":
+        args = args | {"part": way, "parts": 4}
+    if name == "bench":
+        args = args | {"bench": ROOT / "build/goggle.bin"}
     if name in ("pulled", "again"):
         args = args | {"save" if name == "pulled" else "keep": where / "keep.bin"}
     if chip and name == "again":
@@ -320,6 +354,62 @@ def both_ways(other):
         text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
                 f"the others {f['others_ms_apart']:.2f}; {f['table_words_wrong']} of {f['table_words']:,} words in the tables differ\n"
     return f, text, good
+
+
+def wired():
+    """An update with the adapter's own program and the computer's own: tools/update.py is used as Aaron will, and what it says is looked at."""
+    began, folder, dice = time.time(), WORK / "wire", np.random.default_rng(3)
+    folder.mkdir(exist_ok=True)
+    body = dice.bytes(30001)
+    parts = {"program_a": dice.bytes(48003), "program_b": dice.bytes(47998), "calibration": (WORK / "calibration.bin").read_bytes(),
+             "design": struct.pack("<4I", 0x42495453, 2, len(body), zlib.crc32(body)) + body}                                                   # sim/store.hpp
+    (folder / "picture.hex").write_text("".join(f"{b:02X}\n" for b in parts["design"]))
+    for name, data in parts.items():
+        (folder / f"{name}.bin").write_bytes(data)
+    update.pack(folder / "goggle.zip", "wire", parts | {"design": update.picture(folder / "picture.hex")})
+    update.pack(folder / "short.zip", "short", parts | {"calibration": b"", "design": b""})
+    mine, other = socket.socketpair()
+    goggle = subprocess.Popen([WORK / "sim", "wire", WORK / "calibration.bin", f"pipe={other.fileno()}", *(f"{n}={folder / n}.bin" for n in parts)], pass_fds=[other.fileno()],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    other.close()
+    text, good, desk = "", True, wire.Desk(mine.fileno())
+
+    def expect(right, what, said=""):
+        nonlocal good, text
+        good &= bool(right)
+        text += f"  {'ok ' if right else 'NOT'} {what}\n" + ("" if right else said)
+
+    def after(*arguments, until=None):
+        code, said = desk.runs(*arguments, until=until)
+        last = said.replace("\r", "\n").strip().splitlines()
+        return code, said, last[-1] if last else ""
+
+    try:
+        code, said, _ = after("state")
+        expect(code == 0 and "-> place A: number 1" in said and "place B: empty" in said, "state: it says what is in the goggle", said)
+        for until in (300, 800, 1100):
+            code, said, last = after("send", folder / "goggle.zip", until=until)
+            expect(code is None and "%" in last, f"send, and stopped after {until} messages: {last}", said)
+        code, said, _ = after("send", folder / "goggle.zip")
+        expect(code == 0 and "The update is in the goggle." in said and "-> place B: wire (number 2" in said, "send, begun once more: the update is in the goggle, and is next", said)
+        expect(desk.battery() == 1, "with the battery back the new program starts")
+        code, said, _ = after("back")
+        expect(code == 0 and "goes back to the version before" in said and "-> place A: number 1" in said and "called back" in said, "back: the one before it is next", said)
+        code, said, _ = after("back")
+        expect(code == 1 and "no other version" in said, "back once more: there is no other one", said)
+        expect(desk.battery() == 0, "with the battery the one before starts")
+        code, said, _ = after("send", folder / "short.zip")
+        expect(code == 0 and "-> place B: short (number 3" in said, "a program without its calibration and design, which the goggle has already", said)
+        code, said, _ = after("send", folder / "goggle.zip")
+        expect(code == 0 and "-> place B: wire (number 4" in said, "and the first file again", said)
+        expect(desk.pico.lights > 100, f"the adapter's light has changed {desk.pico.lights} times")
+        desk.end()
+    except (EOFError, OSError) as e:
+        expect(False, f"{e}")
+    mine.close()
+    said = goggle.communicate(timeout=60)[0]
+    good &= goggle.returncode == 0
+    return {"wire_messages": desk.messages}, f"  ({time.time() - began:.0f} s)\n{text}{said}", good
 
 
 def main():

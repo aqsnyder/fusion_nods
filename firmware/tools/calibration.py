@@ -21,13 +21,14 @@ import zlib
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "gateware/model"))
+sys.path[:0] = [str(HERE.parents[1] / "gateware/model"), str(HERE.parent)]
+import build  # noqa: E402
 import calm  # noqa: E402
 import goggle as g  # noqa: E402
 import signs  # noqa: E402
 import tables  # noqa: E402
 
-MAGIC, VERSION = b"FNOD", 1
+MAGIC, LAYOUT = b"FNOD", build.layout()
 UNIT, WORDS, FUSION, SCREEN, CAMERA = range(1, 6)       # enum block in app/unit.h
 COMMON, DAY, NIGHT = range(3)                           # enum tables in app/tables.h
 MESSAGE = 32                                            # bytes in one to the screen, at most: fpga_say in drivers/fpga.c takes 38
@@ -103,7 +104,7 @@ def image(goggle, private):
         rows = [[int(x, 0) for x in r] for r in csv.reader(open(camera, newline="")) if r and r[0].strip()[0] in "0123456789"]
         blocks.append((CAMERA, 0, b"".join(struct.pack("<HB", a, v) for a, v in rows)))
     body = b"".join(struct.pack("<HHI", kind, item, len(b)) + b + bytes(-len(b) % 4) for kind, item, b in blocks) + bytes(8)
-    return MAGIC + struct.pack("<III", VERSION, len(body), zlib.crc32(body)) + body, [n.name for n in (screen, camera) if not n.exists()]
+    return MAGIC + struct.pack("<III", LAYOUT, len(body), zlib.crc32(body)) + body, [n.name for n in (screen, camera) if not n.exists()]
 
 
 if __name__ == "__main__":

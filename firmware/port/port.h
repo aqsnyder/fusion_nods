@@ -18,8 +18,9 @@ bool port_get(enum port_in pin);
 float port_volts(enum port_volts what);                 /* at the connector, not behind the divider */
 void port_level(int light, float share);                /* current of a light: 0 flood, 1 spot; 0.05 to 1 */
 
-/* The FPGA's SPI, 32 bits at a time. Reading goes at half the speed */
-void port_fpga_begin(bool reads);
+/* The FPGA's SPI, 32 bits at a time. Reading goes at half the speed, and through its first design to its flash at a quarter */
+enum port_pace { WRITES, READS, PASSES };
+void port_fpga_begin(enum port_pace pace);
 uint32_t port_fpga_word(uint32_t out);
 void port_fpga_end(void);
 
@@ -30,18 +31,26 @@ void port_imu(const uint8_t *out, uint8_t *in, size_t n);
 void port_serial_put(const uint8_t *bytes, size_t n);
 int port_serial_get(void);                              /* -1: nothing has come */
 
-/* The two data lines of the battery socket, I2C: write up to eight bytes, which are copied, then read. Only one at a time, and it goes on
- * whenever its state is asked */
+/* The two data lines of the battery socket, I2C: write up to eight bytes, which are copied, then read up to 255, or none. Only one at a
+ * time, and it goes on whenever its state is asked. 100 kHz for the pack, 400 kHz for the adapter that brings an update */
 void port_bus(uint8_t device, const uint8_t *out, size_t n_out, uint8_t *in, size_t n_in);
 enum port_bus port_bus_state(void);
+void port_bus_fast(void);
 
-/* Flash that isn't code: what this one goggle is like, and what its wearer has set. Pages of 2 KB, written in pieces of 8 bytes */
-enum { PORT_PAGE = 2048, PORT_KEEP_PAGES = 2 };
-const uint8_t *port_calibration(size_t *size);
-const uint8_t *port_keep(void);
-void port_keep_erase(int page);
-void port_keep_write(size_t at, const uint8_t eight[8]);
-bool port_keep_busy(void);
+/* The chip's own flash behind the loader: the program twice, each with what this one goggle is like, and what its wearer has set. Pages of 2 KB,
+ * written in pieces of 8 bytes. Only one at a time. What lies in the same half of the flash can't be read meanwhile */
+enum port_area { AREA_KEEP, AREA_PLACE_A, AREA_PLACE_B, AREA_CALIBRATION_A, AREA_CALIBRATION_B, PORT_AREAS };
+enum { PORT_PAGE = 2048, PORT_KEEP_PAGES = 2, PORT_HEAD = 4096 };               /* the program lies behind its place's label, see place.h */
+const uint8_t *port_area(enum port_area area, size_t *size);
+void port_erase(enum port_area area, int page);
+void port_write(enum port_area area, size_t at, const uint8_t eight[8]);
+bool port_flash_busy(void);
+
+/* Which of the two places this program runs from, 0 or 1. And the whole chip begins anew: with the loader, or, which only that one asks for,
+ * straight with the program of a place */
+int port_place(void);
+enum { LOADER = -1 };
+void port_restart(int place) __attribute__((noreturn));
 
 void port_alive(void);                                  /* or else the watchdog starts everything anew after half a second */
 void port_rest(uint32_t (*most)(void));                 /* until an interrupt comes, or for so many microseconds. Asked while interrupts wait */

@@ -1,5 +1,6 @@
 # The microcontroller's firmware (firmware/): does it build for the chip, and does it still do all that it should in the simulated goggle: as
-# source with a model of the FPGA and with the FPGA's real code, and as the finished program on a simulated chip?
+# source with a model of the FPGA and with the FPGA's real code, and as the finished programs on a simulated chip? What comes out is kept for two
+# weeks: goggle.bin for a new board, and goggle.zip, which firmware/tools/update.py puts into a closed goggle.
 name: firmware
 
 on:
@@ -21,7 +22,7 @@ jobs:
   simulate:
     name: Firmware in a simulated goggle
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -31,10 +32,13 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends verilator gcc-arm-none-eabi libnewlib-arm-none-eabi
       - run: python3 firmware/check.py
       - run: python3 firmware/build.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python3 firmware/tools/update.py make firmware/build/goggle.zip
       - run: python3 firmware/sim/run.py
       - uses: actions/upload-artifact@v7
         with:
           name: goggle-firmware
+          retention-days: 14
           path: |
             firmware/build/goggle.bin
-            firmware/build/goggle.elf
+            firmware/build/goggle.zip
+            firmware/build/*.elf

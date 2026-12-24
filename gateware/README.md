@@ -10,6 +10,7 @@ day and by starlight. No FPGA has run it.** What came out, with pictures:
 |---|---|
 | The picture | camera corrections with a list of bad pixels and a 2 x 2 night mode, noise reduction over several night pictures (the only user of the LPDDR4), longer exposures while the head is still, store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, signs for the wearer, screen timing, frame counter, light meter, the microcontroller's way in |
 | The slow lines that board A leads through the FPGA because they are 1.8 V | I2C to cameras and screens, their supplies and resets, the thermal core's serial line, sync and reset, the lights' pulses, the interrupt to the microcontroller |
+| The first design | a small one of its own, which the FPGA always loads before this one. It lets the microcontroller write the FPGA's flash, and has the FPGA load one of two big designs (D-90). 197 of the chip's 172,800 cells. It is simulated together with [the firmware's updates](../firmware/README.md#updates) |
 | Not written | a correction for every single pixel, in case a warm sensor needs it (Q-87) |
 | Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the memory controller's start, the clocks, pins, place and route: the real answer to "is it fast enough" |
 
@@ -44,6 +45,7 @@ gateware/
     dsi_tx/         a finished row in the order in which the screen's two halves want it
     regs/           settings and tables from the microcontroller, over SPI
     top/            one eye, both eyes, and the whole FPGA but for Efinix's own cores
+    first/          the small first design, by itself
     common/         memories, delays, and the sizes that all share
   model/          the same path as an exact calculation, and the program that makes the tables for one goggle
   regs/           the register map: registers, tables and what can be read

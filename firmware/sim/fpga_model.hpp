@@ -1,4 +1,4 @@
-// The FPGA as the microcontroller sees it: registers, tables, the queue of the slow lines, and the clockwork that says when the cameras get
+// The FPGA with its big design (titanium.hpp says how it gets there), as the microcontroller sees it: registers, tables, the queue of the slow lines, and the clockwork that says when the cameras get
 // their sync and when a row of shifts has to be there. The picture itself isn't in here, only how bright it is. sim/rtl.cpp holds this
 // against the FPGA's real code.
 #pragma once
@@ -11,11 +11,10 @@ static const Register registers[] = {
 
 struct FpgaModel : Chip {
   World &w;
-  bool on = false, gone = false;                        // gone: a test has broken it
-  double on_at = 0;
+  bool on = false;
   uint32_t reg[0x30] = {};
   std::vector<uint32_t> table[16];
-  bool reads = false;
+  enum port_pace pace = WRITES;
   int words = 0;
   uint32_t at = 0;
 
@@ -44,19 +43,16 @@ struct FpgaModel : Chip {
   double watch_from = 0;                                // before that nothing is counted
   FILE *log = nullptr;
 
-  explicit FpgaModel(World &w) : w(w) { w.chip = this; }
+  explicit FpgaModel(World &w) : w(w) { w.design = this; }
 
-  bool configured() override { return on && !gone && w.t - on_at > 250 * MS; }
-  void lose() { power(false); on = gone = true; }     // it has lost its configuration: all that it held up falls
+  bool configured() override { return on; }
+  void lose() override { w.chip->lose(); }
   bool running() const { return reg[0] & 1; }
   bool calm() const { return (reg[0] & 0x180) == 0x180; }
 
   void power(bool now) override {
-    if (now == on && !gone) return;
-    if (gone && now) return;
-    gone = false;
+    if (now == on) return;
     on = now;
-    on_at = w.t;
     for (auto &r : registers) reg[r.address] = r.start;
     for (auto &t : table) t.assign(65536, 0xdeadbeef);
     run_at = word_done = NEVER;
@@ -73,7 +69,7 @@ struct FpgaModel : Chip {
     w.core.lines = false;
     for (int e = 0; e < 2; e++) {
       cam_en[e] = cam_ready[e] = false;
-      cam_since[e] = w.t + 250 * MS;
+      cam_since[e] = w.t;
       w.camera[e].power(false);
       w.screen[e].enable(false);
       w.screen[e].release(false);
@@ -82,16 +78,16 @@ struct FpgaModel : Chip {
   }
 
   // ---- SPI ----
-  void begin(bool r) override { reads = r; words = 0; }
+  void begin(enum port_pace p) override { pace = p; words = 0; }
   void end() override {}
   uint32_t word(uint32_t d) override {
     if (!configured()) return ~0u;
     if (words++ == 0) {
       at = d & 0xfffff;
-      if ((d >> 31) != reads) w.complaints.say(w.t, "FPGA: read or written at the wrong speed");
+      if (pace != (d >> 31 ? READS : WRITES)) w.complaints.say(w.t, "FPGA: read or written at the wrong speed");
       return 0;
     }
-    if (reads) return get(at++);
+    if (pace == READS) return get(at++);
     put(at++, d);
     return 0;
   }
@@ -175,7 +171,6 @@ struct FpgaModel : Chip {
     return std::min(n, event < events.size() ? events[event].t : run_at + (double)(frame + 1) * reg[1] / CLOCK);
   }
   void to(double t) override {
-    if (gone) { word_done = NEVER; run_at = NEVER; return; }
     if (word_done <= t) sent();
     for (int e = 0; e < 2; e++) {
       if (cam_next(e) > t) continue;

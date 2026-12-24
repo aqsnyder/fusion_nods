@@ -14,6 +14,7 @@
 #include "menu.h"
 #include "motion.h"
 #include "picture.h"
+#include "place.h"
 #include "port.h"
 #include "screen.h"
 #include "screens.h"
@@ -36,6 +37,8 @@ static bool on;                                 /* the wearer wants it on */
 static bool dozes;                              /* it is off only because it was flipped up for a while: the motion sensor watches */
 static bool pressed;                            /* it was switched on by the keys, and not by itself */
 static bool away, half;                         /* flipped up; tables half loaded */
+static bool asked;                              /* the FPGA's first design was told to load the big one */
+static bool proven;                             /* this program has shown a picture for a while, now or before. Until then it is on trial (place.h) */
 static enum { STEADY, FILLS } change;           /* between day and night */
 static bool night;
 static int failures;
@@ -69,6 +72,7 @@ static void switch_off(const char *why) {
 
 void goggle_start(void) {
     go(IS_OFF);
+    proven = !place_label(port_place()) || place_marked(port_place(), MARK_PROVEN);              /* without a label it comes from a debugger */
     if (!unit_open()) {
         port_say("no calibration");             /* nothing that it could show */
         return;
@@ -91,6 +95,7 @@ static void off(void) {
         if (!motion_flipped_up()) dozes = false;
     }
     struct key_event e = keys_poll();
+    if (e.press != NO_PRESS && place_on_adapter()) port_restart(LOADER);        /* put there so quickly that the chip hasn't noticed */
     if (e.press == LONG && e.keys == (FRONT | REAR)) {
         dozes = false;
         on = pressed = true;
@@ -120,6 +125,11 @@ static void configures(void) {
             half = false;
             go(LOADS);
             return;
+        }
+        if (s.name == FPGA_FIRST && !asked) {   /* then CDONE falls, and rises again with the big design */
+            const struct label *l = place_label(port_place());
+            if (l && l->slot) fpga_load((int)l->slot);
+            asked = true;
         }
     }
     if (t > CONFIGURE_AT_MOST) fail("the FPGA doesn't start");
@@ -180,7 +190,13 @@ static void mind(void) {
     uint32_t t = port_now() - since;
     if (!port_get(SYS_PG)) { fail("a supply is gone"); return; }
     if (t > 100 * MS && !picture_lives()) { fail("the FPGA is gone"); return; }
-    if (t > GOOD_AFTER) failures = 0;
+    if (t > GOOD_AFTER) {
+        failures = 0;
+        if (!proven && cameras_see() && screens_run()) {                        /* writing it holds up everything for a tenth of a millisecond */
+            place_mark(port_place(), MARK_PROVEN);
+            proven = true;
+        }
+    }
     if (port_now() - second > SECOND) {
         second += SECOND;
         every_second();
@@ -223,7 +239,7 @@ static void runs(void) {
     static void (*const jobs[])(void) = {hands, core_poll, lamps_poll, menu_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
     enum { JOBS = sizeof jobs / sizeof *jobs, READERS = 4 };
     static unsigned next;
-    if (next < JOBS - READERS || !port_keep_busy()) jobs[next]();
+    if (next < JOBS - READERS || !port_flash_busy()) jobs[next]();
     next = (next + 1) % JOBS;
     if (!next && change != FILLS) port_rest(rest);
 }
@@ -232,7 +248,7 @@ static void stops(void) {
     uint32_t t = port_now() - since;
     lamps_set(0, 0);
     lamps_poll();
-    if (port_keep_busy()) return;
+    if (port_flash_busy()) return;
     screens_poll();
     core_poll();
     bool screens = screens_stop(), cameras = cameras_stop(), core = core_stop();
@@ -241,6 +257,12 @@ static void stops(void) {
     for (unsigned i = 0; i < sizeof all / sizeof *all; i++) port_set(all[i], false);
     imu_start(dozes ? IMU_WATCHES : IMU_OFF);
     go(FALLS);
+}
+
+/* A new program that can't get the goggle going doesn't try for ever. The loader starts it a few times more, and then the one before it */
+static void give_up(void) {
+    keep.on = on;
+    if (keep_done()) port_restart(LOADER);
 }
 
 void goggle_poll(void) {
@@ -256,6 +278,7 @@ void goggle_poll(void) {
         off();
         break;
     case SUPPLY:
+        asked = false;
         if (port_get(SYS_PG)) go(CONFIGURES);
         else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
         port_rest(rest);
@@ -277,7 +300,10 @@ void goggle_poll(void) {
         port_rest(rest);
         break;
     case FALLS:
-        if (t > FALL) go(IS_OFF);
+        if (t > FALL) {
+            if (failures && !proven) give_up();
+            else go(IS_OFF);
+        }
         port_rest(rest);
         break;
     }

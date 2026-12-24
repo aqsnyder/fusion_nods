@@ -1,14 +1,15 @@
-/* Two banks of flash: the program in the first, the calibration and the wearer's settings in the second, so that the program goes on while a
- * setting is written. The stack lies at the very bottom of the RAM: one that grows too long faults instead of eating variables */
+/* For all three programs: the loader at the beginning of the flash, and the goggle's own for each of its two places. build.py says where, with
+ * FROM, ROOM, RAM_FROM and RAM_ROOM. The loader keeps away from the first half of the RAM, so that what a crashed program has left there can still be
+ * read. The stack lies at the very bottom of the RAM: one that grows too long faults instead of eating variables */
 MEMORY {
-  program (rx) : ORIGIN = 0x08000000, LENGTH = 256K
-  ram (rwx)    : ORIGIN = 0x20000000, LENGTH = 128K
+  program (rx) : ORIGIN = FROM, LENGTH = ROOM
+  ram (rwx)    : ORIGIN = RAM_FROM, LENGTH = RAM_ROOM
 }
 STACK = 8K;
 
 SECTIONS {
-  .vectors : { KEEP(*(.vectors)) } > program
-  .about 0x08000200 : { KEEP(*(.about)) } > program
+  .vectors : { program_begin = .; KEEP(*(.vectors)) } > program
+  .about FROM + 0x200 : { KEEP(*(.about)) } > program
   .text : { *(.text*) *(.rodata*) . = ALIGN(8); } > program
   .ARM.exidx : { *(.ARM.exidx*) } > program
   .stack (NOLOAD) : { . += STACK; stack_top = .; } > ram

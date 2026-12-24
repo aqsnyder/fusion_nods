@@ -1,4 +1,5 @@
-// The microcontroller itself: runs the finished program, the very bytes that are to be flashed, inside the simulated goggle. Unicorn
+// The microcontroller itself: runs the finished programs, the very bytes that are to be flashed, inside the simulated goggle: first the loader,
+// and then the one that this starts. Unicorn
 // (https://www.unicorn-engine.org) carries out Arm's instructions. Round them stand the parts of the STM32G474 that the port uses, written
 // after ST's reference manual RM0440 and not after the port. They complain when something is used in a way that the manual, the data sheet or the
 // boards don't allow: a part without its clock, a pin that doesn't lead to it, a flash that is too slow for the clock ...
@@ -11,25 +12,28 @@
 
 #include "world.hpp"
 extern "C" {
+#include "../drivers/place.h"
 #include "../port/stm32g474/chip.h"
 }
 
 #define REG(part, type, name) (part##_BASE + (uint32_t)offsetof(type##_TypeDef, name))
 
 struct Micro {
-  static constexpr uint32_t FLASH_AT = 0x08000000, BANK2 = 0x08040000, KEEP_AT = 0x0807f000, RAM_AT = 0x20000000, BACK = 0x1fff0000;
+  static constexpr uint32_t FLASH_AT = 0x08000000, BANK2 = 0x08040000, RAM_AT = 0x20000000, BACK = 0x1fff0000;
   enum { A, B, C, F = 5 };                              // the ports
+  struct Region { Micro *me; uint32_t from, size; };
   World &w;
   uc_engine *uc = nullptr;
-  std::vector<uint8_t> flash = std::vector<uint8_t>(0x80000, 0xff), ram = std::vector<uint8_t>(0x20000);
-  std::map<std::string, uint32_t> symbols;
+  uint8_t *flash = &w.flash[0];
+  std::vector<uint8_t> ram = std::vector<uint8_t>(0x20000);
+  std::map<std::string, uint32_t> symbols, loaders;     // of the program, whose variables lie at the same place in both, and of the loader
   struct Registers {                                    // of all parts, by their address
     std::vector<uint32_t> v = std::vector<uint32_t>(0x10000 + 0x40000);
     uint32_t &operator[](uint32_t a) { return v[a >> 28 == 0xe ? 0x10000 + (a >> 2 & 0x3ffff) : a >> 27 == 9 ? 0xe000 + (a >> 2 & 0xfff) : a >> 28 == 5 ? 0xf000 + (a >> 2 & 0xfff) : a >> 2 & 0xffff]; }
   } reg;
   uint32_t options = 0xffeff8aa;                        // as it comes from the factory
-  int starts = 0, option_writes = 0;
-  std::set<uint32_t> torn;                              // pieces of eight bytes that were being written when the supply went
+  int starts = 0, option_writes = 0, bites = 0, crashes = 0, spoiled = 0;       // the last one: pieces of the flash that were read and couldn't be
+  bool is_bad = false;                                  // the program that runs may hang or crash
 
   // ---- time: clocks of the processor ----
   uint64_t cycles = 0, stop_at = 0, since_c = 0;
@@ -134,7 +138,8 @@ struct Micro {
   static void each(uc_engine *, uint64_t pc, uint32_t size, void *me) { ((Micro *)me)->step((uint32_t)pc, size); }
   void step(uint32_t pc, uint32_t size) {
     if ((look || cycles >= stop_at || pc == BACK) && !(get(UC_ARM_REG_XPSR) & 0x0600fc00)) { uc_emu_stop(uc); return; }          // not between IT and what hangs on it
-    if (pc < FLASH_AT || pc >= BANK2) lost("it has run away");
+    bool loader = pc >= FLASH_AT && pc < FLASH_AT + label_of(0);                // from there it goes to the program with its last few steps
+    if (!loader && (running < 0 || pc < here(running) || pc >= FLASH_AT + label_of(running) + World::AREAS[AREA_PLACE_A].pages * PORT_PAGE)) lost("it has run away");
     const Block &b = known(pc, size);
     uint64_t began = cycles;
     if (pc != expected) cycles += 2;                    // a branch that is taken fills the pipeline anew
@@ -198,11 +203,13 @@ struct Micro {
   uint32_t word(uint32_t a) { uint32_t v; memcpy(&v, &flash[a - FLASH_AT], 4); return v; }
   void enter(int exception) {
     for (size_t i = 0; i < REGS.size() && REGS[i]; i++) saved[i] = get(REGS[i]);
-    uint32_t sp = (get(UC_ARM_REG_SP) - 104) & ~7u;     // room for all that the processor puts there
+    uint32_t sp = (get(UC_ARM_REG_SP) - 104) & ~7u;     // room for all that the processor puts there, and the first eight words of it
+    uint32_t frame[8] = {saved[0], saved[1], saved[2], saved[3], saved[4], saved[5], get(UC_ARM_REG_PC), saved[6]};
+    if (sp >= RAM_AT && sp + 104 <= RAM_AT + ram.size()) memcpy(&ram[sp - RAM_AT], frame, sizeof frame);
     set(UC_ARM_REG_SP, sp);
     set(UC_ARM_REG_LR, BACK | 1);
     set(UC_ARM_REG_IPSR, (uint32_t)exception);
-    set(UC_ARM_REG_PC, word(reg[0xe000ed08] + 4 * (uint32_t)exception) | 1);
+    set(UC_ARM_REG_PC, word(std::max(reg[0xe000ed08], FLASH_AT) + 4 * (uint32_t)exception) | 1);
     if (exception > 15) pending[(exception - 16) / 32] &= ~(1u << (exception - 16) % 32);
     in_call = true;
     cycles += 12;
@@ -239,7 +246,7 @@ struct Micro {
     if (!w.good()) fed("a pin changed");
     bool f = mode(A, 4) == 1 && !high(A, 4), m = mode(B, 12) == 1 && !high(B, 12);
     if (f != fpga_selected && w.good()) {
-      if (f) w.chip->begin((reg[REG(SPI1, SPI, CR1)] >> SPI_CR1_BR_Pos & 7) > 2);
+      if (f) w.chip->begin((enum port_pace)((int)(reg[REG(SPI1, SPI, CR1)] >> SPI_CR1_BR_Pos & 7) - 2));
       else w.chip->end();
       spi1_halves = 0;
     }
@@ -411,13 +418,14 @@ struct Micro {
   }
   uint32_t heard_all = 0;
 
-  // ---- I2C4: the battery ----
-  struct { bool begun = false, reads = false, nobody = false; double ready = 0; size_t left = 0; std::vector<uint8_t> out, in; uint32_t flags = 1; } i2c;
-  static constexpr double BIT = 10;                     // us
+  // ---- I2C4: the battery, or the adapter ----
+  struct { bool begun = false, reads = false, nobody = false; uint8_t device = 0; double ready = 0, byte = 0; size_t left = 0; std::vector<uint8_t> out, in; uint32_t flags = 1; } i2c;
   void i2c_starts(uint32_t c) {
     uint32_t t = reg[REG(I2C4, I2C, TIMINGR)];
-    double tick = ((t >> 28) + 1) / 16.0, clock = 1000 / (((t & 255) + 1 + (t >> 8 & 255) + 1) * tick + 0.5);                 // 0.5 us for the edges
-    if (field(REG(RCC, RCC, CCIPR2), 0, 2) != 2 || clock < 80 || clock > 110) bad("I2C4 runs at %.0f kHz", clock);
+    double tick = ((t >> 28) + 1) / 16.0, low = ((t & 255) + 1) * tick, high = ((t >> 8 & 255) + 1) * tick, clock = 1000 / (low + high + 0.5);               // 0.5 us for the edges
+    bool fast = clock > 110;
+    if (field(REG(RCC, RCC, CCIPR2), 0, 2) != 2 || clock < 80 || clock > 400 || (fast && (low < 1.3 || high < 0.6))) bad("I2C4 runs at %.0f kHz", clock);
+    if (fast && (c >> 1 & 127) != 0x4e) bad("I2C4: the gauge is made for 100 kHz");
     if (!leads(C, 6, 8) || !leads(B, 7, 3) || !open_drain(C, 6) || !open_drain(B, 7)) bad("I2C4 isn't connected to its pins as it should be");
     if (!(reg[I2C4_BASE] & I2C_CR1_PE)) bad("I2C4 is off");
     sync();
@@ -425,16 +433,26 @@ struct Micro {
     i2c.left = c >> I2C_CR2_NBYTES_Pos & 255;
     if (!i2c.reads) i2c.out.clear();
     i2c.begun = true;
-    i2c.in = i2c.reads ? w.gauge(c >> 1 & 127, i2c.out.empty() ? 0 : i2c.out[0], i2c.left) : std::vector<uint8_t>();
-    i2c.nobody = w.gauge(c >> 1 & 127, 0, 1).empty();
-    i2c.ready = now() + 11 * BIT;
+    i2c.device = c >> 1 & 127;
+    i2c.nobody = !w.bus_hears(i2c.device);
+    i2c.byte = 9000 / clock + (i2c.device == 0x4e ? 3 : 0);                     // the adapter holds the clock for a moment
+    i2c.in = i2c.reads && !i2c.nobody ? w.bus_says(i2c.device, i2c.out.empty() ? std::vector<uint8_t>{0} : i2c.out, i2c.left) : std::vector<uint8_t>();
+    if (i2c.reads) i2c.out.clear();
+    i2c.ready = now() + i2c.byte * 11 / 9;
+    plan();
   }
   uint32_t i2c_state() {
     uint32_t f = i2c.flags;
+    if (i2c.begun && running < 0) until(i2c.ready);     // the loader does nothing else meanwhile
     if (!i2c.begun || now() < i2c.ready) return f;
     if (i2c.nobody) { i2c.flags |= I2C_ISR_NACKF | I2C_ISR_STOPF; i2c.begun = false; return i2c.flags; }
     if (i2c.left) return f | (i2c.reads ? I2C_ISR_RXNE : I2C_ISR_TXIS);
-    if (reg[REG(I2C4, I2C, CR2)] & I2C_CR2_AUTOEND) { i2c.flags |= I2C_ISR_STOPF; i2c.begun = false; return i2c.flags; }
+    if (reg[REG(I2C4, I2C, CR2)] & I2C_CR2_AUTOEND) {
+      if (!i2c.reads) { sync(); w.bus_says(i2c.device, i2c.out, 0); plan(); }   // a message that only tells something
+      i2c.flags |= I2C_ISR_STOPF;
+      i2c.begun = false;
+      return i2c.flags;
+    }
     return f | I2C_ISR_TC;
   }
 
@@ -481,7 +499,7 @@ struct Micro {
   int key = 0, option_key = 0;
   bool locked = true;
   uint32_t first_half = 0, first_at = 0;
-  bool flash_busy() { return port_keep_busy(); }
+  bool flash_busy() { return port_flash_busy(); }
   void flash_control(uint32_t v) {
     uint32_t &c = reg[REG(FLASH, FLASH, CR)];
     if (locked) { bad("flash: it is locked"); return; }
@@ -489,12 +507,11 @@ struct Micro {
     c = v & ~(FLASH_CR_STRT | FLASH_CR_OPTSTRT | FLASH_CR_OBL_LAUNCH);
     if (v & (FLASH_CR_STRT | FLASH_CR_PG) && reg[REG(FLASH, FLASH, ACR)] & FLASH_ACR_DCEN) bad("flash: written with the data cache on, ES0430 2.2.2");
     if (v & FLASH_CR_STRT) {
-      int page = (int)(v >> FLASH_CR_PNB_Pos & 127) - 126;
-      if (!(v & FLASH_CR_PER) || !(v & FLASH_CR_BKER) || page < 0) { bad("flash: the wrong page would be erased"); return; }
+      uint32_t at = (v & FLASH_CR_BKER ? BANK2 - FLASH_AT : 0) + (v >> FLASH_CR_PNB_Pos & 127) * PORT_PAGE;
+      if (!(v & FLASH_CR_PER) || !may_change(at)) { bad("flash: the wrong page would be erased, at %x", at); return; }
       sync();
-      port_keep_erase(page);
-      shut(true);
-      std::erase_if(torn, [&](uint32_t a) { return (int)((a - KEEP_AT) / PORT_PAGE) == page; });
+      w.erase(at);
+      works_on(at);
     }
     if (v & FLASH_CR_OPTSTRT) {
       if (option_key != 2) bad("flash: the option bytes are locked");
@@ -504,19 +521,28 @@ struct Micro {
     }
     if (v & FLASH_CR_OBL_LAUNCH) { restarts = RCC_CSR_OBLRSTF; look = true; }
   }
-  // The settings' two pages are asked for piece by piece; the rest of the bank can't be read at all while one of them is written
+  // The loader may change all but itself, a program only its marks and the settings
+  bool may_change(uint32_t at) {
+    static constexpr uint32_t KEEP = World::AREAS[AREA_KEEP].at;
+    return running < 0 ? at >= World::AREAS[AREA_PLACE_A].at : at >= KEEP || (at >= label_of(running) && at < label_of(running) + PORT_HEAD);
+  }
   void programs(uint32_t a, unsigned size, uint32_t v) {
-    if (locked || !(reg[REG(FLASH, FLASH, CR)] & FLASH_CR_PG) || size != 4 || a < KEEP_AT) { bad("flash: written where or when it can't be, at %08x", a); return; }
+    if (locked || !(reg[REG(FLASH, FLASH, CR)] & FLASH_CR_PG) || size != 4 || !may_change(a - FLASH_AT)) { bad("flash: written where or when it can't be, at %08x", a); return; }
     if (!(a & 4)) { first_half = v; first_at = a; return; }
     if (first_at != a - 4) bad("flash: half a piece written");
     uint32_t piece[2] = {first_half, v};
     sync();
-    port_keep_write(a - 4 - KEEP_AT, (const uint8_t *)piece);
-    shut(true);
+    w.write(a - 4 - FLASH_AT, (const uint8_t *)piece);
+    works_on(a - FLASH_AT);
+  }
+  // All programs run from the first half. While something is written there they stand still. While it is the second half, nobody may look into that one
+  void works_on(uint32_t at) {
+    if (at < BANK2 - FLASH_AT) until(w.flash_busy);
+    else if (running >= 0) shut(true);
   }
   bool is_shut = false;
   void shut(bool now) {
-    if (now != is_shut) uc_mem_protect(uc, BANK2, KEEP_AT - BANK2, now ? UC_PROT_NONE : UC_PROT_READ);
+    if (now != is_shut) uc_mem_protect(uc, BANK2, World::AREAS[AREA_KEEP].at - (BANK2 - FLASH_AT), now ? UC_PROT_NONE : UC_PROT_READ);
     is_shut = now;
   }
   bool stands_still() {
@@ -527,11 +553,49 @@ struct Micro {
   }
   static bool too_early(uc_engine *, uc_mem_type, uint64_t, int, int64_t, void *me) { return ((Micro *)me)->stands_still(); }
   uint32_t kept(uint32_t a, unsigned size) {
-    if (flash_busy()) stands_still();
-    if (torn.count(a & ~7u)) { reg[REG(FLASH, FLASH, ECCR)] |= FLASH_ECCR_ECCD; look = true; }
+    if (flash_busy() && now() < w.flash_busy && a >= BANK2) stands_still();
+    if (w.torn.count((a & ~7u) - FLASH_AT)) { reg[REG(FLASH, FLASH, ECCR)] |= FLASH_ECCR_ECCD; look = true; }
     uint32_t v = 0;
-    memcpy(&v, &w.keep[a - KEEP_AT], size);
+    memcpy(&v, &flash[a - FLASH_AT], size);
     return v;
+  }
+
+  // ---- what can be run ----
+  // The loader runs from its 16 KB and asks for all the rest piece by piece. A program runs from its place, and the labels and the settings
+  // are asked for piece by piece
+  int running = -1;                                     // the loader, or the program in that place
+  static uint32_t label_of(int place) { return (uint32_t)World::AREAS[AREA_PLACE_A + place].at; }
+  static uint32_t here(int program) { return FLASH_AT + (program < 0 ? 0 : label_of(program) + PORT_HEAD); }
+  std::vector<std::pair<uint32_t, uint32_t>> mapped;    // from, bytes
+  std::deque<Region> pieces;
+  void map(int program) {
+    auto must = [](uc_err e) { if (e) { printf("NOT the emulator: %s\n", uc_strerror(e)); exit(2); } };
+    for (auto [from, n] : mapped) must(uc_mem_unmap(uc, from, n));
+    mapped.clear();
+    pieces.clear();
+    auto straight = [&](uint32_t from, uint32_t to, uint32_t how) { must(uc_mem_map_ptr(uc, from, to - from, how, &flash[from - FLASH_AT])); mapped.push_back({from, to - from}); };
+    auto in_pieces = [&](uint32_t from, uint32_t to) {
+      pieces.push_back({this, from, to - from});
+      must(uc_mmio_map(uc, from, to - from, reads, &pieces.back(), writes, &pieces.back()));
+      mapped.push_back({from, to - from});
+    };
+    const uint32_t a = FLASH_AT + label_of(0), b = FLASH_AT + label_of(1), keep = FLASH_AT + World::AREAS[AREA_KEEP].at, end = FLASH_AT + 0x80000;
+    straight(FLASH_AT, a, UC_PROT_READ | UC_PROT_EXEC);
+    if (program < 0) in_pieces(a, end);
+    else {
+      in_pieces(a, a + PORT_HEAD);
+      straight(a + PORT_HEAD, b, UC_PROT_READ | UC_PROT_EXEC);
+      in_pieces(b, b + PORT_HEAD);
+      straight(b + PORT_HEAD, BANK2, UC_PROT_READ | UC_PROT_EXEC);
+      straight(BANK2, keep, UC_PROT_READ);
+      in_pieces(keep, end);
+    }
+    must(uc_ctl_flush_tb(uc));
+    blocks.assign(blocks.size(), {});
+    is_shut = false;
+    running = program;
+    if (program >= 0) w.place = program;
+    std::fill_n(&ram[lowest()], stack(), 0xa5);
   }
 
   // ---- registers ----
@@ -556,9 +620,9 @@ struct Micro {
       case REG(I2C4, I2C, RXDR):
         if (!i2c.reads || !i2c.left || now() < i2c.ready) { bad("I2C4: fetched before it came"); return 0; }
         v = i2c.in[i2c.in.size() - i2c.left--];
-        i2c.ready = now() + 9 * BIT;
+        i2c.ready = now() + i2c.byte;
         return v;
-      case REG(FLASH, FLASH, SR): if (flash_busy()) sync(); return flash_busy() && now() < w.flash_busy ? FLASH_SR_BSY : 0;
+      case REG(FLASH, FLASH, SR): if (flash_busy()) { if (running < 0) until(w.flash_busy); sync(); } return flash_busy() && now() < w.flash_busy ? FLASH_SR_BSY : 0;
       case REG(FLASH, FLASH, CR): return v | (locked ? FLASH_CR_LOCK : 0);
       case REG(IWDG, IWDG, SR): return 0;
     }
@@ -593,6 +657,7 @@ struct Micro {
     reg[a] = v;
     switch (a) {
       case 0xe000ed0c: if (v == 0x05fa0004) { restarts = RCC_CSR_SFTRSTF; look = true; } break;
+      case 0xe000ed08: look = true; break;              // the loader goes to a program
       case REG(RCC, RCC, CR): if (v & RCC_CR_PLLON && !(was & RCC_CR_PLLON)) pll_ready = now() + 40; break;
       case REG(RCC, RCC, CFGR): case REG(FLASH, FLASH, ACR): case REG(PWR, PWR, CR5): clocks(); if (v & FLASH_ACR_DCRST) data = Cache{32}; break;
       case REG(RCC, RCC, CSR): if (v & RCC_CSR_RMVF) reg[a] = v & 1; break;
@@ -622,7 +687,7 @@ struct Micro {
         if (i2c.reads || !i2c.left || now() < i2c.ready) { bad("I2C4: sent when it can't"); break; }
         i2c.out.push_back((uint8_t)v);
         i2c.left--;
-        i2c.ready = now() + 9 * BIT;
+        i2c.ready = now() + i2c.byte;
         break;
       case REG(I2C4, I2C, ICR): i2c.flags &= ~(v & (I2C_ISR_NACKF | I2C_ISR_STOPF)); break;
       case REG(ADC1, ADC, CR): adc_control(0, was, v); break;
@@ -636,40 +701,38 @@ struct Micro {
       case REG(IWDG, IWDG, KR):
         if (v == 0xaaaa) { sync(); port_alive(); turns(); }
         if (v == 0xcccc) guarded = true;
+        fed_at = now();
         break;
       case REG(IWDG, IWDG, RLR): if (reg[REG(IWDG, IWDG, PR)] || v < 3900 || v > 4095) bad("the watchdog isn't set to half a second"); break;
     }
   }
   bool guarded = false;                                 // by the watchdog
-  struct Region { Micro *me; uint32_t from, size; } regions[5] = {{this, 0x40000000, 0x30000}, {this, 0x48000000, 0x2000}, {this, 0x50000000, 0x1000}, {this, 0xe0000000, 0x100000},
-                                                                  {this, KEEP_AT, PORT_KEEP_PAGES * PORT_PAGE}};
+  double fed_at = 0;
+  Region regions[4] = {{this, 0x40000000, 0x30000}, {this, 0x48000000, 0x2000}, {this, 0x50000000, 0x1000}, {this, 0xe0000000, 0x100000}};
   static uint64_t reads(uc_engine *, uint64_t o, unsigned n, void *region) {
     Region &r = *(Region *)region;
-    return r.from == KEEP_AT ? r.me->kept(r.from + (uint32_t)o, n) : r.me->read(r.from + (uint32_t)o);
+    return r.from >> 24 == 8 ? r.me->kept(r.from + (uint32_t)o, n) : r.me->read(r.from + (uint32_t)o);
   }
   static void writes(uc_engine *, uint64_t o, unsigned n, uint64_t v, void *region) {
     Region &r = *(Region *)region;
-    if (r.from == KEEP_AT) r.me->programs(r.from + (uint32_t)o, n, (uint32_t)v);
+    if (r.from >> 24 == 8) r.me->programs(r.from + (uint32_t)o, n, (uint32_t)v);
     else r.me->write(r.from + (uint32_t)o, (uint32_t)v, n);
   }
 
   // ---- on, off, asleep ----
-  Micro(World &w, const std::string &image, const std::string &names) : w(w) {
-    std::ifstream f(image, std::ios::binary);
-    f.read((char *)flash.data(), 0x40000);
-    std::ifstream s(names);
-    std::string at, kind, name;
-    while (s >> at >> kind >> name) {
-      symbols[name] = (uint32_t)std::stoul(at, nullptr, 16);
-      if ((kind == "t" || kind == "T") && name[0] != '$') functions[symbols[name]] = name;
+  Micro(World &w, const std::string &names, const std::string &loaders_names) : w(w) {
+    for (auto [file, all] : {std::pair{&names, &symbols}, {&loaders_names, &loaders}}) {
+      std::ifstream s(*file);
+      std::string at, kind, name;
+      while (s >> at >> kind >> name) {
+        (*all)[name] = (uint32_t)std::stoul(at, nullptr, 16);
+        if ((kind == "t" || kind == "T") && name[0] != '$') functions[(*all)[name]] = name;
+      }
     }
-    memcpy(&flash[BANK2 - FLASH_AT], w.calibration.data(), w.calibration.size() * 4);
     for (uint8_t &b : ram) b = (uint8_t)w.random();
     auto must = [](uc_err e) { if (e) { printf("NOT the emulator: %s\n", uc_strerror(e)); exit(2); } };
     must(uc_open(UC_ARCH_ARM, (uc_mode)(UC_MODE_THUMB | UC_MODE_MCLASS), &uc));
     must(uc_ctl_set_cpu_model(uc, UC_CPU_ARM_CORTEX_M4));
-    must(uc_mem_map_ptr(uc, FLASH_AT, BANK2 - FLASH_AT, UC_PROT_READ | UC_PROT_EXEC, flash.data()));
-    must(uc_mem_map_ptr(uc, BANK2, KEEP_AT - BANK2, UC_PROT_READ, &flash[BANK2 - FLASH_AT]));
     must(uc_mem_map_ptr(uc, RAM_AT, ram.size(), UC_PROT_READ | UC_PROT_WRITE, ram.data()));
     must(uc_mem_map(uc, BACK, 0x1000, UC_PROT_ALL));
     for (auto &r : regions) must(uc_mmio_map(uc, r.from, r.size, reads, &r, writes, &r));
@@ -708,10 +771,10 @@ struct Micro {
     since_t = w.t;
     since_c = cycles;
     outputs();
+    map(-1);
     set(UC_ARM_REG_IPSR, 0);
     set(UC_ARM_REG_PRIMASK, 0);
     set(UC_ARM_REG_SP, word(FLASH_AT));
-    std::fill_n(ram.begin(), stack(), 0xa5);
     set(UC_ARM_REG_PC, word(FLASH_AT + 4));
     w.polled = 0;
     starts++;
@@ -722,7 +785,13 @@ struct Micro {
   void run(double when) {                               // until then, or until something needs attention
     follow_keys();
     if (is_shut && !flash_busy()) shut(false);
+    if (guarded && w.t > fed_at + 0.51 * SECOND) {      // 4,096 ticks of 32 kHz, divided by four
+      bites++;
+      if (!is_bad) bad("the watchdog bites");
+      restarts = RCC_CSR_IWDGRSTF;
+    }
     if (restarts) reset(restarts);
+    for (int p = 0; p < PLACES; p++) if (reg[0xe000ed08] == here(p) && running != p) map(p);
     bool waits_for = wants(TIM2_IRQn) || wants(EXTI15_10_IRQn);
     if (asleep && !waits_for && !deep()) {
       uint64_t c = compared();
@@ -738,6 +807,7 @@ struct Micro {
       double from = w.t;
       w.advance(std::max(0.0, std::min(when, w.next()) - w.t));
       w.slept += w.t - from;
+      fed_at += w.t - from;
       since_t = w.t;
       since_c = cycles;
       return;
@@ -756,19 +826,23 @@ struct Micro {
       }
     }
     look = false;
-    if (!in_call && nmi()) enter(2);
+    if (!in_call && nmi()) { spoiled++; enter(2); }
     else if (!in_call && wants(TIM2_IRQn) && !get(UC_ARM_REG_PRIMASK)) enter(16 + TIM2_IRQn);
     else if (!in_call && wants(EXTI15_10_IRQn) && !get(UC_ARM_REG_PRIMASK)) enter(16 + EXTI15_10_IRQn);
     stop_at = std::max(cycles + 1, at(std::min(when, w.next())));
     uc_err e = uc_emu_start(uc, get(UC_ARM_REG_PC) | 1, 0xfffffffe, 0, 0);
-    if (e) lost(uc_strerror(e));
+    if (e && is_bad && running >= 0 && !in_call) {
+      crashes++;
+      enter(3);
+    } else if (e) lost(uc_strerror(e));
     if (in_call && get(UC_ARM_REG_PC) == BACK) leave();
     sync();
   }
 
   // What the program says goes into a ring in its RAM, as port_say in the port describes it
   void listen() {
-    uint32_t at = symbols.count("rtt") ? symbols["rtt"] - RAM_AT : 0, v[4];
+    auto &names = running < 0 ? loaders : symbols;
+    uint32_t at = names.count("rtt") ? names["rtt"] - RAM_AT : 0, v[4];
     if (!at) return;
     memcpy(v, &ram[at + 28], 16);                       // where, size, written, read
     if (v[0] < RAM_AT || v[1] != 1024 || v[2] >= v[1] || v[3] >= v[1]) return;
@@ -794,11 +868,12 @@ struct Micro {
     memcpy(variable(name), &v, 4);
   }
 
-  // The stack is at the very beginning of the RAM, so that one that is too deep crashes and doesn't write over something
-  uint32_t stack() { return word(FLASH_AT) - RAM_AT; }
+  // The stack is at the very beginning of the RAM that belongs to a program, so that one that is too deep crashes and doesn't write over something
+  uint32_t lowest() { return running < 0 ? 0x10000 : 0; }
+  uint32_t stack() { return word(here(running)) - RAM_AT - lowest(); }
   uint32_t stack_used() {
     uint32_t n = 0;
-    while (n < stack() && ram[n] == 0xa5) n++;
+    while (n < stack() && ram[lowest() + n] == 0xa5) n++;
     return stack() - n;
   }
 };

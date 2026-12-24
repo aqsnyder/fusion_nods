@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "crc.h"
 #include "port.h"
 #include "unit.h"
 
@@ -23,8 +24,11 @@ static unsigned place;                          /* where the next one goes */
 static unsigned at = sizeof out;                /* bytes of `out` that are written */
 static bool waits, hurry;
 
+static size_t where(unsigned i) { return i / EACH * PORT_PAGE + i % EACH * sizeof(struct record); }
+
 static const struct record *record(unsigned i) {
-    return (const struct record *)(port_keep() + i / EACH * PORT_PAGE + i % EACH * sizeof(struct record));
+    size_t size;
+    return (const struct record *)(port_area(AREA_KEEP, &size) + where(i));
 }
 
 static bool empty(unsigned i) {
@@ -52,17 +56,17 @@ void keep_open(void) {
 }
 
 void keep_poll(void) {
-    if (port_keep_busy()) return;
+    if (port_flash_busy()) return;
     if (at < sizeof out) {
         if (place % EACH == 0 && at == 0 && !empty(place)) {    /* a new page: all of it has to go first */
-            port_keep_erase((int)(place / EACH));
+            port_erase(AREA_KEEP, (int)(place / EACH));
             return;
         }
         if (at == 0 && !empty(place)) {         /* half a record from when the battery was pulled */
             place = (place + 1) % PLACES;
             return;
         }
-        port_keep_write((size_t)((const uint8_t *)record(place) - port_keep()) + at, (const uint8_t *)&out + at);
+        port_write(AREA_KEEP, where(place) + at, (const uint8_t *)&out + at);
         at += 8;
         if (at == sizeof out) place = (place + 1) % PLACES;
         return;
@@ -87,5 +91,5 @@ bool keep_done(void) {
     hurry = true;
     keep_poll();
     hurry = false;
-    return at == sizeof out && !port_keep_busy() && memcmp(&keep, &written, sizeof keep) == 0;
+    return at == sizeof out && !port_flash_busy() && memcmp(&keep, &written, sizeof keep) == 0;
 }

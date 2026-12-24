@@ -1,4 +1,4 @@
-// The FPGA's real code (gateware/rtl), clock by clock, in place of the model in fpga_model.hpp. The microcontroller speaks to it over the four
+// The real code of the FPGA's big design (gateware/rtl), clock by clock, in place of the model in fpga_model.hpp. The microcontroller speaks to it over the four
 // wires of the SPI, the cameras and screens hang on the wires of the I2C, and all lines that switch something are watched. Only the picture
 // itself is left out (rtl/still.sv). Its clock runs a little ahead while words go over the SPI, two microseconds at most.
 #pragma once
@@ -13,12 +13,11 @@ struct RtlChip : Chip {
   World &w;
   VerilatedContext context;
   std::unique_ptr<Vtop> v;
-  bool on = false, runs = false;
-  double on_at = 0, began = 0;
+  bool on = false;
+  double began = 0;
   int64_t n = 0;                                        // clocks since then
   double spi = 0;                                       // clocks for half a bit
   double edge = 0;                                      // when the SPI's next one is due, in clocks
-  bool reads = false;
   uint32_t was = 0;                                     // the lines that switch
   int64_t highs[2] = {}, frame = 0;
   double share[2] = {};
@@ -51,7 +50,7 @@ struct RtlChip : Chip {
   int busy = 0;
 
   explicit RtlChip(World &w) : w(w) {
-    w.chip = this;
+    w.design = this;
     for (int b = 0; b < 4; b++) {
       slave[b].device = b < 2 ? &w.camera[b].bus : &w.screen[b - 2].bus;
       slave[b].there = [this, b] { return b < 2 ? v->cam_xclr >> b & 1 : v->pod_en >> (b - 2) & 1; };
@@ -62,13 +61,13 @@ struct RtlChip : Chip {
 #define SIDE(e, what) (e ? inside().top__DOT__path__DOT__side__BRA__1__KET____DOT__path__DOT__##what : inside().top__DOT__path__DOT__side__BRA__0__KET____DOT__path__DOT__##what)
 
   double now() const { return began + (double)n / CLOCK; }
-  bool configured() override { return on && w.t >= on_at + 250 * MS; }
+  bool configured() override { return on; }
 
   void power(bool to) override {
     if (to == on) return;
     on = to;
-    on_at = w.t;
-    if (!on) { lines(0); v.reset(); runs = false; }
+    if (on) wake();
+    else { lines(0); v.reset(); }
   }
 
   void wake() {                                         // it has loaded itself
@@ -81,8 +80,7 @@ struct RtlChip : Chip {
     inside().top__DOT__path__DOT__core__DOT__comes = 0;
     for (int i = 0; i < 10; i++) { v->clk = 1; v->eval(); v->clk = 0; v->eval(); }
     v->rst = 0;
-    runs = true;
-    began = std::max(w.t, on_at + 250 * MS);
+    began = w.t;
     n = 0;
     edge = 0;
     was = 0;
@@ -157,11 +155,9 @@ struct RtlChip : Chip {
     w.note("picture\t%d %d", (int)sends, (int)SIDE(0, exposed));
   }
 
-  double next() override { return configured() || (on && !runs) ? std::max(runs ? now() + 10 : on_at + 250 * MS, w.t) : NEVER; }
+  double next() override { return on ? std::max(now() + 10, w.t) : NEVER; }
   void to(double t) override {
-    if (!configured()) return;
-    if (!runs) wake();
-    while (now() < t) clock();
+    while (on && now() < t) clock();
   }
 
   // SPI mode 0. Its clock has nothing to do with the FPGA's, so where the edges fall moves from bit to bit
@@ -169,17 +165,16 @@ struct RtlChip : Chip {
     edge = ((double)n > edge + 1.5 ? (double)n : edge) + spi;          // between two words time may have passed
     while ((double)n < edge) clock();
   }
-  void begin(bool r) override {
-    if (!configured()) return;
+  void begin(enum port_pace pace) override {
+    if (!on) return;
     to(w.t);
-    reads = r;
-    spi = CLOCK / ((r ? 10.625 : 21.25) * w.fast) / 2;
+    spi = CLOCK / (21.25 / (1 << pace) * w.fast) / 2;
     v->cs_n = 0;
     edge = std::max(edge, (double)n + 0.37);
     half(); half();
   }
   uint32_t word(uint32_t out) override {
-    if (!configured() || !runs) return ~0u;
+    if (!on) return ~0u;
     uint32_t in = 0;
     for (int i = 31; i >= 0; i--) {
       v->mosi = out >> i & 1;
@@ -192,15 +187,15 @@ struct RtlChip : Chip {
     return in;
   }
   void end() override {
-    if (!configured() || !runs) return;
+    if (!on) return;
     half();
     v->cs_n = 1;
     half(); half();
   }
 
-  double lamp(int l) override { return runs ? share[l] : 0; }
-  bool dark(int e) override { return !runs || !(SIDE(e, ctrl) & 1) || !SIDE(e, lit); }
-  void serial(uint8_t b) override { if (runs && v->core_on) w.core.put(b); }
+  double lamp(int l) override { return on ? share[l] : 0; }
+  bool dark(int e) override { return !on || !(SIDE(e, ctrl) & 1) || !SIDE(e, lit); }
+  void serial(uint8_t b) override { if (on && v->core_on) w.core.put(b); }
 
   void dump(const char *file) {                         // registers and tables 1 to 8 as the model has them, but without registers and shifts
     std::vector<uint32_t> t(8 * 65536, 0xdeadbeef);
