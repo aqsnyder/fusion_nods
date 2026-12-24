@@ -1,0 +1,284 @@
+#include "goggle.h"
+
+#include <math.h>
+
+#include "battery.h"
+#include "cameras.h"
+#include "core.h"
+#include "fpga.h"
+#include "imu.h"
+#include "keep.h"
+#include "keys.h"
+#include "lamps.h"
+#include "light.h"
+#include "menu.h"
+#include "motion.h"
+#include "picture.h"
+#include "port.h"
+#include "screen.h"
+#include "screens.h"
+#include "shifts.h"
+#include "signs.h"
+#include "tables.h"
+#include "unit.h"
+#include "view.h"
+
+/* us */
+enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
+       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250 };
+#define LEFT_ALONE 600.0f                       /* seconds */
+#define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
+#define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
+
+static enum phase { IS_OFF, SUPPLY, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
+static uint32_t since, second, hung, on_since[3];       /* when this phase began; the last full second; it was flipped up; left, right and heat were last there */
+static bool on;                                 /* the wearer wants it on */
+static bool dozes;                              /* it is off only because it was flipped up for a while: the motion sensor watches */
+static bool pressed;                            /* it was switched on by the keys, and not by itself */
+static bool away, half;                         /* flipped up; tables half loaded */
+static enum { STEADY, FILLS } change;           /* between day and night */
+static bool night;
+static int failures;
+static float pods;                              /* degrees C, about, at the screens */
+
+static void go(enum phase p) {
+    phase = p;
+    since = port_now();
+}
+
+/* Without the FPGA nothing can be stopped in order. It is held in reset, so that it doesn't begin anew in the middle of all this: then the
+ * boards themselves pull all of its lines down */
+static void fail(const char *what) {
+    failures += failures < 6;
+    port_say(what);
+    port_set(CRESET_N, false);
+    go(STOPS);
+}
+
+static void stop(const char *why) {
+    port_say(why);
+    motion_zero(keep.zero);
+    go(STOPS);
+}
+
+static void switch_off(const char *why) {
+    on = false;
+    keep.on = false;
+    stop(why);
+}
+
+void goggle_start(void) {
+    go(IS_OFF);
+    if (!unit_open()) {
+        port_say("no calibration");             /* nothing that it could show */
+        return;
+    }
+    keep_open();
+    on = keep.on;
+    night = keep.night;
+    imu_start(IMU_OFF);
+}
+
+/* What it has to do takes less than a third of the processor's time. Asked while interrupts wait, so that none is missed */
+static uint32_t rest(void) {
+    uint32_t left = phase == RUNS || phase == STOPS ? picture_waits() : REST;
+    return left < REST ? left : REST;
+}
+
+static void off(void) {
+    if (dozes) {
+        motion_doze();
+        if (!motion_flipped_up()) dozes = false;
+    }
+    struct key_event e = keys_poll();
+    if (e.press == LONG && e.keys == (FRONT | REAR)) {
+        dozes = false;
+        on = pressed = true;
+    }
+    if (on && !dozes) {
+        if (port_now() - since < (uint32_t)BACK_AFTER << failures && failures) return;
+        port_say("on");
+        port_set(CRESET_N, true);
+        port_set(PWR_EN, true);
+        imu_start(IMU_RUNS);
+        motion_start(keep.zero);
+        if (pressed) motion_is_down(SHOWS);
+        pressed = false;
+        go(SUPPLY);
+    } else if (keep_done() && keys_quiet()) port_sleep();
+    else port_rest(rest);
+}
+
+static void configures(void) {
+    struct fpga_status s;
+    uint32_t t = port_now() - since;
+    if (port_get(CDONE) && t > 5 * MS) {
+        fpga_look(&s);
+        if (s.name == FPGA_NAME) {
+            fpga_forget();
+            tables_begin(TABLES_COMMON);
+            half = false;
+            go(LOADS);
+            return;
+        }
+    }
+    if (t > CONFIGURE_AT_MOST) fail("the FPGA doesn't start");
+}
+
+static void by_night(bool n) {
+    fpga_change(FPGA_CTRL, CTRL_HALF | CTRL_CALM, n ? CTRL_HALF | CTRL_CALM : 0);
+}
+
+static void loads(void) {
+    if (!tables_go_on()) return;
+    tables_registers();
+    if (!half) {
+        half = true;
+        tables_begin(night ? TABLES_NIGHT : TABLES_DAY);
+        return;
+    }
+    by_night(night);
+    signs_start();
+    view_start();
+    shifts_start();
+    menu_start();
+    picture_start();
+    fpga_change(FPGA_CTRL, 0, CTRL_RUN);
+    cameras_start(night);
+    core_start();
+    screens_start();
+    away = false;
+    change = STEADY;
+    pods = motion_celsius();
+    second = port_now();
+    for (int i = 0; i < 3; i++) on_since[i] = second;
+    keep.on = true;
+    go(RUNS);
+}
+
+/* The pods warm up and cool down slowly with the housing, in which the motion sensor lies. When it gets too hot for the screens they are dimmed
+ * step by step. In the cold they start at once: three minutes of waiting would make them less than a degree warmer */
+static void every_second(void) {
+    pods += (motion_celsius() + unit->warmer - pods) / SLOW;
+    float over = pods - (unit->screen_most - 10);
+    menu_most_bright(over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f)));
+    if (!motion_lives()) imu_start(IMU_RUNS);
+    if (motion_lay()) motion_zero(keep.zero);   /* it changes all the time, and the flash wears out */
+}
+
+static unsigned faults(void) {
+    enum { CAMERA = 2 * SECOND, CORE = 9 * SECOND };
+    uint32_t now = port_now();
+    if (cameras_see() & 1 || change != STEADY) on_since[0] = now;
+    if (cameras_see() & 2 || change != STEADY) on_since[1] = now;
+    if (core_runs()) on_since[2] = now;
+    return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
+           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
+}
+
+static void mind(void) {
+    uint32_t t = port_now() - since;
+    if (!port_get(SYS_PG)) { fail("a supply is gone"); return; }
+    if (t > 100 * MS && !picture_lives()) { fail("the FPGA is gone"); return; }
+    if (t > GOOD_AFTER) failures = 0;
+    if (port_now() - second > SECOND) {
+        second += SECOND;
+        every_second();
+    }
+    if (change == STEADY && light_should_change()) {
+        night = !night;
+        cameras_change(night);
+        tables_begin(night ? TABLES_NIGHT : TABLES_DAY);
+        change = FILLS;
+    } else if (change == FILLS && tables_go_on() && picture_fresh()) {           /* now none of the screens begins a picture */
+        tables_registers();
+        by_night(night);
+        cameras_go();
+        keep.night = night;
+        change = STEADY;
+    }
+    if (motion_flipped_up() && !away) hung = port_now();
+    away = motion_flipped_up();
+    menu_hidden(away);
+    menu_faults(faults());
+    if (away && port_now() - hung > STOWED) {
+        dozes = true;
+        stop("stowed");
+    } else if (motion_lies() > LEFT_ALONE && !port_get(ON_USB)) switch_off("left alone");
+    else if (battery.empty) switch_off("battery empty");
+}
+
+static void hands(void) {
+    struct key_event e = keys_poll();
+    if (away && e.press != NO_PRESS && e.keys != (FRONT | REAR)) {              /* whoever presses a key looks at it, whatever the angle */
+        motion_is_down(INFINITY);
+        return;
+    }
+    if (menu_key(e)) switch_off("off");
+}
+
+/* One of them after every look at the picture. The last four read the calibration. That lies beside the settings, and while a page of these is
+ * erased, 22 ms, whoever reads there would hold up everything */
+static void runs(void) {
+    static void (*const jobs[])(void) = {hands, core_poll, lamps_poll, menu_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
+    enum { JOBS = sizeof jobs / sizeof *jobs, READERS = 4 };
+    static unsigned next;
+    if (next < JOBS - READERS || !port_keep_busy()) jobs[next]();
+    next = (next + 1) % JOBS;
+    if (!next && change != FILLS) port_rest(rest);
+}
+
+static void stops(void) {
+    uint32_t t = port_now() - since;
+    lamps_set(0, 0);
+    lamps_poll();
+    if (port_keep_busy()) return;
+    screens_poll();
+    core_poll();
+    bool screens = screens_stop(), cameras = cameras_stop(), core = core_stop();
+    if (!(screens && cameras && core) && t < STOP_AT_MOST) return;
+    static const enum port_out all[] = {ILLUM_ARM, POD_L_PWR, POD_R_PWR, USB_SEL, CORE_EN, PWR_EN};    /* even if the FPGA hasn't done as told */
+    for (unsigned i = 0; i < sizeof all / sizeof *all; i++) port_set(all[i], false);
+    imu_start(dozes ? IMU_WATCHES : IMU_OFF);
+    go(FALLS);
+}
+
+void goggle_poll(void) {
+    port_alive();
+    if (!unit) {
+        port_sleep();
+        return;
+    }
+    if (phase > IS_OFF && phase < FALLS) motion_poll();
+    uint32_t t = port_now() - since;
+    switch (phase) {
+    case IS_OFF:
+        off();
+        break;
+    case SUPPLY:
+        if (port_get(SYS_PG)) go(CONFIGURES);
+        else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
+        port_rest(rest);
+        break;
+    case CONFIGURES:
+        configures();
+        port_rest(rest);
+        break;
+    case LOADS:
+        loads();
+        break;
+    case RUNS:
+        picture_poll();
+        runs();
+        break;
+    case STOPS:
+        picture_poll();                         /* the cameras still send for a moment */
+        stops();
+        port_rest(rest);
+        break;
+    case FALLS:
+        if (t > FALL) go(IS_OFF);
+        port_rest(rest);
+        break;
+    }
+}

@@ -1,0 +1,4 @@
+# For firmware/sim/run.py, tools/ and check.py
+numpy==2.5.5
+pillow==13.0.0
+unicorn==2.1.4

@@ -1,7 +1,7 @@
 +++
 title = "The electronics"
 lead = "Nine circuit board designs, all drawn for this goggle in KiCad and fitted to the CAD model. Each has been through the same set of studies on its real copper."
-reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "firmware/README.md"]
+reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/firmware.md", "firmware/README.md"]
 own_numbers = []
 +++
 <div class="split w84">
@@ -48,7 +48,7 @@ The goggle's computer. It takes in two cameras and the thermal core, drives both
 
 - **FPGA**, an Efinix Ti180: every pixel goes through it.
 - **Memory**, 8 Gbit of LPDDR4, for noise reduction. No picture has to wait in it.
-- **Microcontroller**, an STM32G474: buttons, settings, battery, updates over USB-C.
+- **Microcontroller**, an STM32G474: buttons, exposure, motion sensor, battery, start and stop.
 - **Seven converters** of one type with the inductor inside.
 
 They fit because the board has 12 layers, with six for signals, each beside a ground plane. Its long, notched shape follows the housing.
@@ -418,26 +418,85 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 <div class="new"></div>
 
-## What still has to be written
+## The three buttons
 
-<div class="split w57">
+<div class="split">
 <div>
 
-### Inside the FPGA
+They sit on the wearer's left: one in front, one behind it, and one below, between the two (D-84).
 
-- **The links** to cameras and screens and the way into the memory chip. They are ready-made blocks of the FPGA's maker, put in with its design tool.
-- **Perhaps a correction for every pixel,** if a warm sensor shows a pattern of its own (Q-87).
+{{ page_table("docs/firmware.md", "The three buttons", nth=0, cls="tight") }}
 
-### Inside the microcontroller
-
-Not started. Everything that is not a pixel: it sets up the chips, reads the buttons, the battery and the motion sensor, and updates the goggle over USB.
-
-{{ page_table("firmware/README.md", "What it does", cls="tight") }}
+What others can see, and what takes the picture away, must not happen by accident. So the infrared light and switching off need a longer press, and they happen when the button is let go. Until then the line in the picture says what will happen.
 
 </div>
 <div>
 
-### Between the two
+{{ fig("docs/assets/img/firmware/signs.png", "The line in the picture after each press, drawn by the program itself in the simulation.", 4.7) }}
+
+### The settings
+
+They come one after the other in the same line. The lower button goes on to the next, the front one means less and the rear one more.
+
+{{ page_table("docs/firmware.md", "The three buttons", nth=1, cls="tight") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## What it does by itself
+
+{{ page_table("docs/firmware.md", "What it does by itself", cls="tight") }}
+
+<div class="new"></div>
+
+## Inside the microcontroller
+
+<div class="split">
+<div>
+
+Its program is everything that is not a pixel. It is written, in plain C for the bare chip (D-86), and no real chip has run it yet. But the finished program ran, instruction by instruction, in a simulated chip inside a simulated goggle.
+
+**Sixty times a second** it tells the FPGA how far each of 135 parts of each eye's night picture has moved, how long the cameras shall expose, and how bright the picture shall be. The buttons and all the rest wait for a pause in between.
+
+**The motion sensor's zero** wanders with its temperature. So the program learns it while the goggle is worn: what is left when all the wobbling of a head is averaged out must be the sensor's own.
+
+{{ page_table("docs/firmware.md", "How it was tried", nth=0, cls="tight") }}
+
+</div>
+<div>
+
+{{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
+
+### Five mistakes came out, all corrected
+
+- The settings were written into the flash every six seconds. After some 2,000 hours that would have worn it out.
+- Erasing an old page of them held up everything for 22 ms, longer than a picture.
+- A single flash of light, such as a shot, made the next picture ten times too dark.
+- Just after the start the battery's sign promised four times too many hours.
+- In great cold its clock runs slow, and the last numbers for each picture came too late. Now it keeps time by the FPGA's pictures.
+
+</div>
+</div>
+
+<div class="new"></div>
+
+<div class="split">
+<div>
+
+## What still has to be written
+
+- **An update of the closed goggle.** The loader that the microcontroller's maker built in can't use the battery socket's data lines, so it takes a way of our own (Q-93).
+- **The links** to cameras and screens and the way into the memory chip. They are ready-made blocks of the FPGA's maker, put in with its design tool.
+- **Perhaps a correction for every pixel,** if a warm sensor shows a pattern of its own (Q-87).
+
+The commands that wake the screens, and most of the camera's, come from data sheets that may not be passed on. They stay out of the public files and are added when one goggle's own calibration is made (D-87).
+
+</div>
+<div>
+
+## Between the two chips
 
 The FPGA waits for the microcontroller at a few moments:
 

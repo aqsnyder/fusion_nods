@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Runs the firmware on this computer against a simulated goggle, and looks at what it does.
+
+    python3 sim/run.py              # everything, two minutes on four cores, the first time five; writes ../docs/simulation.json
+    python3 sim/run.py dusk keys    # only these; writes nothing
+    python3 sim/run.py --check      # is simulation.json about the firmware as it is now?
+
+Needs gcc, g++ and numpy, Pillow for the signs, Verilator for "same", and for "chip" what build.py needs and Unicorn (pip install unicorn).
+main.cpp says what each test is; the names here are the same, and a name after a colon is one way of it. Three things are held against the
+calculations in gateware/model and gateware/sim, which the FPGA's code was held against as well: what stands in the FPGA's tables, the signs, and
+how far the picture moves from one to the next while the head moves.
+
+There are three goggles. Most tests run the firmware's source with a model of the FPGA. "same" runs it with the FPGA's real code as well, and
+those that begin with "chip" run the finished program, instruction by instruction, on a simulated microcontroller.
+"""
+import argparse
+import binascii
+import collections
+import concurrent.futures as cf
+import csv
+import hashlib
+import json
+import os
+import pathlib
+import struct
+import subprocess
+import sys
+import time
+import zlib
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+GATEWARE = ROOT.parent / "gateware"
+sys.path[:0] = [str(GATEWARE / "model"), str(GATEWARE / "sim"), str(ROOT / "tools"), str(ROOT)]
+import build as program  # noqa: E402
+import calibration  # noqa: E402
+import calm  # noqa: E402
+import goggle as g  # noqa: E402
+import night  # noqa: E402
+import signs  # noqa: E402
+import tables  # noqa: E402
+
+WORK = ROOT / "build/sim"
+RESULT = ROOT / "docs/simulation.json"
+PICTURE = ROOT.parent / "docs/assets/img/firmware/signs.png"
+FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "port/stm32g474/*", "build.py", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
+         "../gateware/regs/*.csv", "../gateware/model/*"]
+SANE = ["-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
+USE = [f"-I{ROOT / d}" for d in ("include", "port", "drivers", "app")] + [f"-I{WORK}"]
+C = sorted([*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), HERE / "access.c"])
+CPP = [HERE / "main.cpp", HERE / "world.cpp"]
+CHIP = {"image": ROOT / "build/goggle.bin", "symbols": WORK / "symbols.txt"}
+STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
+MEASURED = 8                    # ... those that are held against the exact calculation
+WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
+TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+
+
+def stamp():
+    h = hashlib.sha256()
+    for p in sorted(p for f in FILES for p in ROOT.glob(f) if p.is_file() and "__pycache__" not in p.parts):
+        h.update(p.name.encode() + p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def made(command):
+    r = subprocess.run([str(c) for c in command], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit((r.stdout + r.stderr)[-6000:])
+
+
+def compiled(folder, sources, flags):
+    """Their object files, made anew where something has changed."""
+    folder.mkdir(parents=True, exist_ok=True)
+    headers = max(p.stat().st_mtime for p in [WORK / "registers.inc", *ROOT.glob("*/*.h"), *HERE.glob("*.hpp")])
+    jobs, objects = [], [folder / f"{p.name}.o" for p in sources]
+    for p, o in zip(sources, objects):
+        if not o.exists() or o.stat().st_mtime < max(headers, p.stat().st_mtime):
+            tool = ["gcc", "-std=c11", "-Wdouble-promotion"] if p.suffix == ".c" else ["g++", "-std=c++20"]
+            jobs.append([*tool, "-Wall", "-Wextra", "-Werror", *flags, *USE, "-c", p, "-o", o])
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        list(pool.map(made, jobs))
+    return objects, bool(jobs)
+
+
+def build():
+    WORK.mkdir(parents=True, exist_ok=True)
+    rows = csv.DictReader(open(GATEWARE / "regs/registers.csv", newline=""))
+    text = "".join(f'{{{r["address"]}, {r["bits"]}, {r["default"]}, "{r["name"]}"}},\n' for r in rows)
+    inc = WORK / "registers.inc"
+    if not inc.exists() or inc.read_text() != text:
+        inc.write_text(text)
+    objects, new = compiled(WORK / "model", [*C, *CPP], ["-O1", "-g", *SANE])
+    if new or not (WORK / "sim").exists():
+        made(["g++", *SANE, *objects, "-o", WORK / "sim"])
+
+
+def build_rtl():
+    """The same with the FPGA's real code, all but the picture. Without the checks of the memory, because this takes long enough."""
+    left_out = {"eye", "capture", "agc", "fade", "heat_layer"}
+    rtl = sorted(GATEWARE.glob("rtl/*/*.sv"), key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p)))
+    rtl = [p for p in rtl if p.stem not in left_out] + [HERE / "rtl/still.sv"]
+    objects, new = compiled(WORK / "real", C, ["-O2"])
+    out = WORK / "rtl"
+    if not new and (out / "sim").exists() and (out / "sim").stat().st_mtime > max(p.stat().st_mtime for p in [*rtl, *CPP, *HERE.glob("*.hpp")]):
+        return
+    made(["verilator", "--cc", "--exe", "--build", "-j", "4", "-O3", "--x-assign", "fast", "--x-initial", "fast", "--noassert", "--top-module", "top",
+          "-Wno-fatal", "-Wno-lint", "-CFLAGS", " ".join(["-O2", "-DRTL", *USE]), "--Mdir", out, *rtl, *CPP, *objects, "-o", "sim"])
+
+
+def build_chip():
+    """The finished program, and the simulated microcontroller that runs it."""
+    try:
+        import unicorn
+    except ImportError:
+        raise SystemExit("Unicorn is missing: pip install unicorn")
+    there = pathlib.Path(unicorn.__file__).parent
+    elf = program.build()
+    (WORK / "symbols.txt").write_text(program.run("arm-none-eabi-nm", elf))
+    objects, new = compiled(WORK / "chip", [*C, *CPP], ["-O2", "-DCHIP", f"-I{there / 'include'}"])
+    if new or not (WORK / "chip/sim").exists():
+        made(["g++", *objects, there / "lib/libunicorn.so.2", f"-Wl,-rpath,{there / 'lib'}", "-o", WORK / "chip/sim"])
+
+
+def head(kind):
+    """Angles 2,000 times a second, as night.Head makes them, but for longer: first the wearer stands, then sets off within two seconds."""
+    t = np.arange(0, STANDS + 6 + MEASURED + 4, 1 / 2000)
+    out = np.zeros((len(t), 3))
+    go = np.clip((t - STANDS) / 2, 0, 1)
+    for name, share in (("standing", 1 - go), (kind, go)):
+        rng = np.random.default_rng(5)
+        speeds, tones, turn = night.HEADS[name]
+        for k, (rms, f) in enumerate(zip(speeds, tones)):
+            a = sum(np.sin(2 * np.pi * h * t + p) / h for h, p in zip(f, rng.uniform(0, 2 * np.pi, len(f))))
+            rate = np.gradient(a, t)
+            out[:, k] += np.cumsum(rate / rate.std() * rms * share) / 2000
+        out[:, 0] += np.cumsum(turn * share) / 2000
+    f = WORK / f"head_{kind}.bin"
+    out.astype("<f4").tofile(f)
+    return f, t, out
+
+
+def shifts(kind, log):
+    """How far the firmware's shifts are from the true ones, added up over the pictures that the noise reduction averages. The true ones come
+    from night.py's own rule for where a direction lies in the world."""
+    _, t, path = head(kind)
+    a = np.fromfile(log, "<f4").reshape(-1, 4 + 2 * 9 * 15 * 2)
+    at, sends, over, moved = a[:, 1].astype(float), a[:, 2] > 0, a[:, 3].astype(int), a[:, 4:].reshape(-1, 2, 9, 15, 2)
+    at = at[0] + (a[:, 0] - a[0, 0]).astype(float) * night.PICTURE               # float32 is too coarse for this
+    unit = g.Unit()
+    r = np.minimum(np.arange(9) * calm.TILE + calm.TILE / 2 - 0.5, calm.ROWS - 1)[:, None]
+    c = (np.arange(15) * calm.TILE + calm.TILE / 2 - 0.5)[None]
+
+    def looks(n, straight):                             # turned back by a common angle, because world() can't look behind
+        exposed = (1 << over[n] if sends[n] else 1) * night.PICTURE - night.PAUSE
+        when = at[n] + 24 * g.CAM_ROW / g.CLOCK + r * night.ROW - exposed / 2
+        return np.stack([np.interp(when, t, path[:, k]) - straight * (k == 0) for k in range(3)], -1)
+
+    off = np.zeros_like(moved)
+    nowhere = moved[..., 0] == calm.NOWHERE
+    for eye in (0, 1):
+        x, y = unit.camera_sees(eye, 2 * c + 0.5 - 320, 2 * r + 0.5 - 2)
+        for n in range(1, len(a)):
+            straight = np.interp(at[n], t, path[:, 0])
+            ax, ay = night.world(x, y, looks(n, straight))
+            then = looks(n - 1, straight)
+            u, v = x, y
+            for _ in range(6):
+                bx, by = night.world(u, v, then)
+                u, v = u + ax - bx, v + ay - by
+            off[n, eye] = moved[n, eye] - np.stack(np.broadcast_arrays(v - y, u - x), -1) * night.K
+    off[nowhere] = 0
+    total = np.cumsum(off, 0)
+    out = {"nowhere": int(nowhere.sum())}
+    for n in (1, 16):                                   # an error that adds up over 16 pictures smears the average
+        e = np.linalg.norm(total[1 + n:] - total[1:-n], axis=-1)
+        out |= {f"off_after_{n}_rms": float(np.sqrt((e**2).mean())), f"off_after_{n}_most": float(e.max())}
+    out["fastest_shift"] = float(np.abs(np.where(nowhere[..., None], 0, moved)).max())
+    return out
+
+
+def in_the_fpga(dump, said):
+    """Everything that stands in the FPGA after the start, against the tables' own calculation."""
+    a = np.fromfile(dump, "<u4")
+    reg, table = a[:0x30], a[0x30:].reshape(8, 65536)
+    want, _ = tables.make(g.Unit(), half=True, hot=160, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60)))
+    differ = 0
+    for address, v in ((int(x), int(y)) for x, y in want):
+        if address >= 0x10000 and address >> 16 not in (tables.TABLE["SIGNS"] >> 16,):
+            differ += int(table[(address >> 16) - 1, address & 0xffff]) != v
+    by_gain = {"HOT", "NR_TIME_SHOT", "NR_TIME_READ", "NR_SPACE_SHOT", "NR_SPACE_READ"}         # the camera's gain has steps of 0.3 dB
+    free = calibration.OURS - by_gain - {"HEAT_LEFT", "HEAT_RIGHT"}
+    known = {int(x): int(y) for x, y in want if x < 0x10000}
+    names = {int(r["address"], 0): n for n, r in tables.REGS.items()}
+    wrong = [f"{names[i]} is {reg[i]} and not {v}" for i, v in known.items() if names[i] not in free and abs(int(reg[i]) - v) > (0.03 * v if names[i] in by_gain else 0)]
+    share = int(37 * said["battery_share"]) / 37
+    minutes = int(said["battery_minutes"])
+    px = signs.words(signs.picture(share, f"{minutes // 60}:{minutes % 60:02d}", "HEAT", "", False))
+    drawn = int((table[(tables.TABLE["SIGNS"] >> 16) - 1, :4096] != px).sum())
+    return {"table_words": sum(int(x) >= 0x10000 for x, _ in want), "table_words_wrong": differ, "registers_wrong": wrong, "sign_words_wrong": drawn}
+
+
+def frames(out):
+    """How many of the frames and checks differ from what Python's own functions make of the same."""
+    bad = 0
+    for sequence, function, crc, data, line in (x.split() for x in open(out)):
+        data = bytes.fromhex(data.strip("-"))
+        inside = struct.pack(">BIII", 0, int(sequence), int(function), 0xFFFFFFFF) + data
+        inside += struct.pack(">H", binascii.crc_hqx(inside, 0x1D0F))
+        want = b"\x8e" + b"".join(bytes([0x9E, b - 13]) if b in (0x8E, 0x9E, 0xAE) else bytes([b]) for b in inside) + b"\xae"
+        bad += line != want.hex() or zlib.crc32(data) != int(crc)
+    return bad
+
+
+def alike(notes, dumps, chip):
+    """What happened in both: the same things, at the same times, and with the same tables in the end? The firmware looks at
+    the keys every 5 ms and for answers every 2 ms, so the finished program may do things half a picture earlier or later than the source, no
+    more; its times count from the first picture on."""
+    seen = []
+    for f in notes:
+        what = collections.defaultdict(list)
+        for t, k, v in (line.split("\t") for line in open(f)):
+            what[k].append((float(t), v))
+        seen.append(what)
+    apart = seen[1]["picture"][0][0] - seen[0]["picture"][0][0] if chip else 0
+    out = {"events": sum(map(len, seen[1].values())), "events_differ": 0, "messages_ms_apart": 0.0, "others_ms_apart": 0.0}
+    for k in seen[0].keys() | seen[1].keys():
+        a, b = seen[0][k], seen[1][k]
+        out["events_differ"] += abs(len(a) - len(b)) + sum(x[1] != y[1] for x, y in zip(a, b))
+        w = "messages_ms_apart" if k.endswith("told") else "others_ms_apart"
+        out[w] = max([out[w], *(abs(x[0] + apart - y[0]) for x, y in zip(a, b))])
+    model, real = (np.fromfile(f, "<u4")[0x30:].reshape(8, 65536) for f in dumps)
+    there = (model != 0xdeadbeef) & (np.arange(1, 9) != tables.TABLE["SHIFT"] >> 16)[:, None]
+    return out | {"table_words": int(there.sum()), "table_words_wrong": int((model != real)[there].sum())}
+
+
+def drawing(file):
+    """The line in the picture at every step of the test "signs", as the FPGA would draw it, for docs/firmware.md."""
+    from PIL import Image, ImageDraw, ImageFont
+    data, one, high, left = file.read_bytes(), 80 + 4 * 2048, 84, 560
+    im = Image.new("RGB", (left + 1040, high * (len(data) // one) - 12), "white")
+    d, font = ImageDraw.Draw(im), ImageFont.load_default(26)
+    for i in range(len(data) // one):
+        words = np.frombuffer(data, "<u4", 2048, i * one + 80).reshape(32, 64, 1)
+        px = (words >> 2 * np.arange(8) & 3).reshape(32, 512).repeat(2, 0).repeat(2, 1)
+        colours = np.array([(26, 38, 28), (0, 0, 0), (50, 128, 66), (104, 255, 136)], np.uint8)
+        im.paste(Image.fromarray(np.pad(colours[px], ((4, 4), (8, 8), (0, 0)), constant_values=26)), (left, i * high))
+        d.text((left - 20, i * high + 36), data[i * one:][:80].decode().strip(), font=font, fill="#191919", anchor="rm")
+    PICTURE.parent.mkdir(exist_ok=True)
+    im.quantize(64).save(PICTURE)
+
+
+def one(test):
+    chip = test.startswith("chip:")
+    name, _, way = test.removeprefix("chip:").partition(":")
+    where = WORK / "chip" if chip else WORK
+    if name == "same":
+        return both_ways(where if chip else WORK / "rtl")
+    args = CHIP if chip else {}
+    if name == "frames":
+        args = args | {"out": where / "frames.txt"}
+    if name == "start":
+        args = args | {"dump": where / "dump.bin"}
+    if name == "signs":
+        args = args | {"out": where / "signs.bin"}
+    if name == "night":
+        args = args | {"head": head(way)[0], "log": where / f"shifts_{way}.bin", "light": WALKS[way], "settle": STANDS + 6 - 9.4}
+    if name == "chance":
+        args = args | {"seed": way}
+    if name in ("pulled", "again"):
+        args = args | {"save" if name == "pulled" else "keep": where / "keep.bin"}
+    if chip and name == "again":
+        args = args | {"used": 1}
+    began = time.time()
+    r = subprocess.run([where / "sim", name, WORK / "calibration.bin", *(f"{k}={v}" for k, v in args.items())], capture_output=True, text=True)
+    said = {w[1]: float(w[2]) for w in (x.split() for x in r.stdout.splitlines()) if w[:1] == ["="]}
+    text, good = f"  ({time.time() - began:.0f} s)\n{r.stdout}{r.stderr[-3000:]}", r.returncode == 0
+
+    def expect(right, what):
+        nonlocal good, text
+        good &= bool(right)
+        text += f"  {'ok ' if right else 'NOT'} {what}\n"
+
+    if name == "signs" and good:
+        drawing(args["out"])
+    if name == "frames":
+        said["frames_wrong"] = n = frames(args["out"])
+        expect(not n, f"{n} of 500 commands to the thermal core, or of their checks, differ from Python's own")
+    if name == "start" and "battery_share" in said:
+        f = in_the_fpga(args["dump"], said)
+        said |= f
+        expect(not f["table_words_wrong"], f"{f['table_words_wrong']} of {f['table_words']:,} words of the FPGA's tables differ from the calculation")
+        expect(not f["registers_wrong"], f"registers: {'; '.join(f['registers_wrong']) or 'as calculated'}")
+        expect(not f["sign_words_wrong"], f"{f['sign_words_wrong']} of the 4,096 words of the signs differ from the drawing")
+    if name == "night":
+        f = shifts(way, args["log"])
+        said |= f
+        expect(f["off_after_16_rms"] < 1 and f["nowhere"] == 0, f"over 16 pictures the shifts are off by {f['off_after_16_rms']:.2f} pixels rms, "
+               f"{f['off_after_16_most']:.2f} at most, from one to the next by {f['off_after_1_rms']:.2f}; they reach {f['fastest_shift']:.0f}")
+    if name == "pulled" and good:
+        more, t, g2 = one(test.replace("pulled", "again"))
+        said, text, good = said | {f"again_{k}": v for k, v in more.items()}, text + "  -- and with a new battery --\n" + t, g2
+    return said, text, good
+
+
+def both_ways(other):
+    """The firmware's source with the FPGA's model, and either with the FPGA's real code or as the finished program."""
+    chip = other.name == "chip"
+    began, notes, dumps = time.time(), [other / f"notes_{i}.txt" for i in (0, 1)], [other / f"dump_{i}.bin" for i in (0, 1)]
+    runs = [subprocess.Popen([s, "same", WORK / "calibration.bin", f"notes={n}", f"dump={d}", *(f"{k}={v}" for k, v in CHIP.items())], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for s, n, d in zip((WORK / "sim", other / "sim"), notes, dumps)]
+    said = [r.communicate()[0] for r in runs]
+    good = not any(r.returncode for r in runs)
+    f = alike(notes, dumps, chip) if good else {}
+    text = f"  -- the source, with the FPGA's model --\n{said[0]}  -- {'the finished program' if chip else 'with its real code'} ({time.time() - began:.0f} s) --\n{said[1]}"
+    if f:
+        good = not f["events_differ"] and max(f["messages_ms_apart"], f["others_ms_apart"]) < (8 if chip else 1) and not f["table_words_wrong"]
+        text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
+                f"the others {f['others_ms_apart']:.2f}; {f['table_words_wrong']} of {f['table_words']:,} words in the tables differ\n"
+    return f, text, good
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("tests", nargs="*", help=", ".join(TESTS))
+    p.add_argument("--check", action="store_true")
+    a = p.parse_args()
+    if a.check:
+        old = json.loads(RESULT.read_text())
+        sys.exit(0 if old["firmware"] == stamp() else "firmware/docs/simulation.json is older than the firmware: run firmware/sim/run.py")
+    todo = [t for t in TESTS if not a.tests or t in a.tests or t.split(":")[0] in a.tests]
+    build()
+    if "same" in todo:
+        build_rtl()
+    if any(t.startswith("chip") for t in todo):
+        build_chip()
+    image, _ = calibration.image(ROOT / "tools/goggle.toml", HERE / "stand_in")
+    (WORK / "calibration.bin").write_bytes(image)
+    result, bad = {}, []
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        for t, (said, text, good) in zip(todo, pool.map(one, todo)):
+            print(f"{t}\n{text}", end="", flush=True)
+            result[t] = said
+            bad += [] if good else [t]
+    print("\nAll as it should be" if not bad else f"\nNOT as it should be: {', '.join(bad)}")
+    if not a.tests and not bad:
+        RESULT.parent.mkdir(exist_ok=True)
+        RESULT.write_text(json.dumps({"about": "Results of firmware/sim/run.py", "firmware": stamp(), "tests": result}, indent=1) + "\n")
+    sys.exit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

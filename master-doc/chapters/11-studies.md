@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -72,6 +72,11 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Noise reduction and longer exposures:** bit for bit as calculated, also when the memory chip stops.
 - **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
 - **Size:** 65 % of the chip's logic, 79 % of its memory blocks ([chapter 7](#c-07)).
+
+## Inside the microcontroller
+
+- **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for less than a third of it.
+- **160 storms** of random buttons, flips, light and broken parts: the picture came back after each, and no part was treated wrongly.
 
 The files of all studies are in the project's repository, next to the boards and lenses they belong to.
 

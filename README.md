@@ -74,8 +74,8 @@ flowchart LR
 | [`master-doc/`](master-doc/) | The master document: one PDF about everything, built from the other folders | Rebuilt after every change |
 | [`bom/`](bom/) | Parts and cost tracking, one row per bought item, with a script that totals it | Estimate from the study |
 | [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1. Nothing built |
-| [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Picture path for both eyes written and simulated at full size; it fits the chip by our count. Noise reduction, symbols and the Efinity project are missing |
-| [`firmware/`](firmware/) | Microcontroller firmware: UI, core and sensor control, calibration, battery | Not started |
+| [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Picture path for both eyes, with noise reduction and signs, written and simulated at full size; it fits the chip by our count. The Efinity project is missing |
+| [`firmware/`](firmware/) | The microcontroller's program: buttons, cameras, screens, thermal core, exposure, motion sensor, battery | Written, and run in simulation down to the finished program on a simulated chip |
 | [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.14, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
 | [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
@@ -91,6 +91,7 @@ flowchart LR
 | [Display and optics](docs/display-optics.md) | Screen, pancake lens and its ray trace, registration and calibration |
 | [Processing and latency](docs/processing.md) | FPGA, MCU, the pixel pipeline, the latency budget and how it is measured |
 | [Picture path simulation](docs/picture-path.md) | What the FPGA's code does to a night scene, how long it takes, and whether it fits the chip |
+| [Buttons and firmware](docs/firmware.md) | What the three buttons do, what the goggle does by itself, and how the microcontroller's program was tried |
 | [Electronics and boards](docs/boards.md) | The six boards, what joins them, and the KiCad tool flow |
 | [Power and battery](docs/power.md) | Power budget, rails, pack |
 | [Mechanical](docs/mechanical.md) | The Onshape model, what was checked on it, mass budget |

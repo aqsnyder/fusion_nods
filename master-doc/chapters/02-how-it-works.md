@@ -1,7 +1,7 @@
 +++
 title = "How it works"
 lead = "Light goes in ahead of the eyes, through one chip, and out to them. There is no computer in the path of the picture, and that is why it has almost no delay."
-reads = ["docs/processing.md", "docs/picture-path.md", "docs/display-optics.md", "docs/low-light.md", "docs/thermal.md", "docs/boards.md", "docs/requirements.md#System", "docs/requirements.md#Registration", "docs/index.md"]
+reads = ["docs/processing.md", "docs/picture-path.md", "docs/firmware.md", "docs/display-optics.md", "docs/low-light.md", "docs/thermal.md", "docs/boards.md", "docs/requirements.md#System", "docs/requirements.md#Registration", "docs/index.md"]
 own_numbers = ["2 °"]
 +++
 {{ draw("system_map", "Every unit of the goggle and what joins them. Blue is the way of the low-light picture, orange the way of the heat picture, olive is power.") }}
@@ -19,6 +19,8 @@ own_numbers = ["2 °"]
 **4. Showing.** The rows go straight to the two screens, which run in step with the cameras. [Chapter 7](#c-07) shows what comes out.
 
 If the thermal core is off, still starting or taking its reference picture, the low-light picture carries on without it.
+
+A second, much smaller chip minds everything that is not a pixel: the buttons, the exposure, the battery, and switching off when the goggle is flipped up.
 
 ## Why no computer
 

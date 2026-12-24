@@ -1,7 +1,7 @@
 +++
 title = "Law and safety"
 lead = "The goggle is legal to build, own and use in the US. It may not leave the country without a licence, not even in luggage."
-reads = ["docs/export-control.md", "docs/low-light.md#Eye safety", "docs/power.md", "docs/toughness.md", "hw/battery-board/README.md", "docs/requirements.md#Compliance", "docs/display-optics.md#Layout and parallax", "README.md"]
+reads = ["docs/export-control.md", "docs/low-light.md#Eye safety", "docs/power.md", "docs/toughness.md", "hw/battery-board/README.md", "docs/requirements.md#Compliance", "docs/display-optics.md#Layout and parallax", "docs/firmware.md#The three buttons", "docs/firmware.md#What it does by itself", "README.md"]
 own_numbers = []
 +++
 <div class="law">
@@ -34,9 +34,9 @@ So there will be no clip-on thermal sight and no aiming laser of our own: either
 
 ## Safety in use
 
-- **Infrared light:** LEDs only, no lasers. The flood is in the exempt group of IEC 62471. The spot is in risk group 1 and exempt beyond 0.27 m. Don't look into it from less than an arm's length.
+- **Infrared light:** LEDs only, no lasers. The flood is in the exempt group of IEC 62471. The spot is in risk group 1 and exempt beyond 0.27 m. Don't look into it from less than an arm's length. It goes on only by a long press, and off by itself when the goggle is flipped up.
 - **Battery:** each cell is protected against too much and too little voltage, and the cable to the head is limited to 2.24 A. While the pack is built, the cells can deliver over 100 A into a slip.
-- **Battery plug:** better switch the goggle off before pulling it. If it is torn out while the goggle runs, each screen board takes its screen down in the right order by itself (D-71).
+- **Battery plug:** better switch the goggle off before pulling it: front and rear button together for a second. If it is torn out while the goggle runs, each screen board takes its screen down in the right order by itself (D-71).
 - **Charging:** only above 0 °C, and in a dry place. Take the battery pack out of a car that stands in the sun: its cells are made for 60 °C at most.
 - **Walking:** the picture is at life size and starts 84 mm ahead of the eyes. It still hides the ground at your feet. Try it on level ground first.
 - **Hunting:** state laws on night vision and thermal devices differ. Check them first.

@@ -84,9 +84,11 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ### 1D: firmware
 
-- [ ] `firmware/` project on the chosen MCU (Q-9): Boson UART protocol, sensor I2C, screen start-up commands and supply sequencing.
-- [ ] Buttons, mode switching, boresight trim (REG-2), calibration storage, the signs in the picture.
-- [ ] For every picture: how far the head has turned, from the motion sensor, and the exposure ([what the FPGA wants, and when](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md#what-the-fpga-wants-and-when)).
+- [x] The microcontroller's program written for board A: start, stop and what to do when a part fails; setup of cameras, screens and thermal core; exposure; buttons, settings (REG-2), signs; infrared lights; battery; calibration in the flash. 2026-12-23 (D-84 to D-87): [what it does, and what came out](firmware.md).
+- [x] For every picture: how far the head has turned, from the motion sensor ([what the FPGA wants, and when](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md#what-the-fpga-wants-and-when)). In time in the simulation, where the finished program runs instruction by instruction on a simulated chip.
+- [ ] The program on a real STM32G474, wired to the development kit. **Done when** a camera, a screen and a Boson run through it, and its times are measured.
+- [ ] The motion sensor's axes and delay (Q-94), the buttons and the flip on a helmet (Q-95), the camera's exposure (Q-96).
+- [ ] An update of both chips through the battery socket (Q-93, SYS-7). **Done when** a new program and a new FPGA design went in that way on the bench.
 
 ### 1E: bench rig, optics and measurement
 

@@ -91,6 +91,10 @@ Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camer
 | Battery gauge `SCL`, `SDA` | PC6, PB7 |
 | USB; debug | PA11, PA12; PA13, PA14, PG10, PB8 on test pads |
 
+- **`SYS_PG` and `CDONE` stand at 1.8 V when they are high.** An input at 3.3 V needs [at least 1.9 V](https://community.st.com/stm32-mcus-products-25/stm32g4-i-o-input-high-level-voltage-129545) for that. PF1 and PA2
+  can measure voltages too, so [the firmware](../../firmware/README.md#traps) does that instead of reading them (2026-12-23). Nothing on the board changes.
+- **`USB_SEL`** leads the USB-C socket to the thermal core while the goggle runs, for FLIR's own software, and to the microcontroller while it is off.
+
 ## The memory lines at full speed
 
 Efinix asks for 40 ohm lines and 80 ohm pairs to the memory. Board A has room only for narrower ones: *56 to 67 ohm*, and pairs of *95 ohm*.
@@ -142,7 +146,7 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
 
 ## Bring-up order
 
-1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only. Program U4 on TP11 to TP14.
+1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only. Program U4 on TP11 to TP14 ([how](../../firmware/README.md#build-it-try-it-load-it)).
 2. Raise `PWR_EN`. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
 3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3.
 4. LPDDR4 with Efinix's memory test, first at half speed, with the terminations [as calculated](#the-memory-lines-at-full-speed). Then its
