@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The quick checks, a few seconds: is the code clean for Verilator, do RTL and firmware have the registers of regs/, and are the results in
-docs/ about the design as it is now? The long ones are sim/run.py and synth/count.py.
+"""The quick checks, a few seconds: is the code clean for Verilator, do RTL and firmware have the registers of regs/, do the pins in boards/ fit
+the boards as they are drawn, and are the results in docs/ about the design as it is now? The long ones are sim/run.py and synth/count.py.
 
     python3 check.py
 """
@@ -18,7 +18,7 @@ def main():
     rtl = sorted((str(f) for f in ROOT.glob("rtl/*/*.sv") if f != first), key=lambda f: ("goggle_pkg" not in f, "_pkg" not in f, f))
     lint = ["verilator", "--lint-only", "-Wall", *(f"-Wno-{w}" for w in LEAVE), "--top-module"]
     jobs = {"Verilator's lint": [*lint, "top", *rtl], "the same for the first design": [*lint, "first", str(first)]}
-    jobs |= {f: [sys.executable, str(ROOT / f), "--check"] for f in ("regs/make.py", "sim/run.py", "synth/count.py")}
+    jobs |= {f: [sys.executable, str(ROOT / f), "--check"] for f in ("regs/make.py", "boards/pins.py", "sim/run.py", "synth/count.py")}
     bad = 0
     for name, cmd in jobs.items():
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)

@@ -108,13 +108,13 @@ same light and there are no bands.
 ## Clocks
 
 One of the FPGA's clock generators makes everything the picture needs from board A's 27 MHz (D-74): 27 x 44 = 1,188 MHz, divided by 8 for the picture path
-(148.5 MHz), by 32 for the cameras' `INCK` (37.125 MHz, one of the five that the
-[IMX585 takes](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com)), by 12 for the link
-cores (99 MHz) and by 60 for the screens' commands (19.8 MHz). Cameras and FPGA must come from the same clock, or their rows drift against each
+(148.5 MHz), by 12 for the link cores (99 MHz) and by 60 for the screens' commands (19.8 MHz). A quarter of the picture path's clock goes to the cameras as `INCK`: 37.125 MHz, one of the five that the
+[IMX585 takes](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com). Cameras and FPGA must come from the same clock, or their rows drift against each
 other. A second generator makes the memory's clock, for 2,484 Mbit/s.
 
 From 25 MHz this can't be done in one step: the generators [take no less than 16 MHz and multiply by 255 at most](https://www.efinixinc.com/docs/titanium180-ds-v3.5.pdf), and
-148.5 MHz is 297/50 of 25. Two in a row would do it, by way of 99 MHz. The development kit has [an oscillator of 74.25 MHz](https://www.efinixinc.com/products-devkits-titaniumti180j484.html) for this.
+148.5 MHz is 297/50 of 25. Two in a row would do it, by way of 99 MHz. The development kit has [an oscillator of 74.25 MHz](https://www.efinixinc.com/products-devkits-titaniumti180j484.html) for this. Where each clock comes in, on board A and on the kit, and what is made of it:
+[`gateware/boards/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware/boards).
 
 ## Firmware function list
 

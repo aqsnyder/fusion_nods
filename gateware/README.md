@@ -12,7 +12,7 @@ day and by starlight. No FPGA has run it.** What came out, with pictures:
 | The slow lines that board A leads through the FPGA because they are 1.8 V | I2C to cameras and screens, their supplies and resets, the thermal core's serial line, sync and reset, the lights' pulses, the interrupt to the microcontroller |
 | The first design | a small one of its own, which the FPGA always loads before this one. It lets the microcontroller write the FPGA's flash, and has the FPGA load one of two big designs (D-90). 197 of the chip's 172,800 cells. It is simulated together with [the firmware's updates](../firmware/README.md#updates) |
 | Not written | a correction for every single pixel, in case a warm sensor needs it (Q-87) |
-| Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the memory controller's start, the clocks, pins, place and route: the real answer to "is it fast enough" |
+| Needs Efinity, so a free account with Efinix | the two CSI-2 receivers and four DSI transmitters, the memory controller's start, the clock generators, place and route: the real answer to "is it fast enough" |
 
 ## Running it
 
@@ -52,7 +52,7 @@ gateware/
   sim/            simulated cameras, core and night scene, the test benches, and the run that measures
   synth/          the count of what it takes
   docs/           results and the register map, all written by the scripts
-  boards/         (to come) pins, clocks and the Efinity project, for the development kit and for board A
+  boards/         pins, lanes and clocks on the development kit and on board A, and the wires of the bench (the Efinity project is still to come)
 ```
 
 ## Rules

@@ -36,6 +36,17 @@ GROUND = (5, 6, 11, 12, 17, 18, 23, 24, 29, 30, 35, 36)     # of every QSE conne
 BOARD_C = {"core_on": "HOST_PWR_EN", "core_sync": "HOST_EXT_SYNC", "core_sync_dir": "HOST_SYNC_DIR", "core_sin": "HOST_UART_RX",
            "core_sout": "HOST_UART_TX", "core_reset": "HOST_RESET_N", "heat_clk": "HOST_PCLK", "heat_vsync": "HOST_VSYNC",
            "heat_valid": "HOST_VALID", **{f"heat_data[{i}]": f"HOST_D{i}" for i in range(16)}}
+# Where the wires end that lead to neither a card, a board of ours nor the microcontroller
+ENDS = {"motion sensor": {"3V3": "+3V3", "GND": "GND", "CS": "IMU_SPI_CS_N", "SCK": "IMU_SPI_SCK", "SDI": "IMU_SPI_MOSI", "SDO": "IMU_SPI_MISO", "INT1": "IMU_INT1"},
+        "front": {"button": "BTN1"}, "rear": {"button": "BTN2"}, "lower": {"button": "BTN3"}, "kit": {"J9.8": "CRESET_N"}}
+# Where at least one wire has to end
+NEEDED = {f"{place} {pin}" for place, pins in ENDS.items() for pin in pins} | {"board C JP2.2", "adapter VBUS", "adapter GND"} | \
+         {f"{eye} {what}" for eye in ("left", "right") for what in ("camera XMASTER", "camera XVS", "camera XHS", "camera GND", *(f"screen adapter {j}.{n}" for j in ("J4", "J5") for n in "123"),
+                                                                   "screen adapter JP2.2")}
+# What the microcontroller has no wire for: its board has a socket, keys and a header of its own, a computer loads the FPGA, there are no infrared lights,
+# and the bench's program doesn't ask about supplies
+WITHOUT = {"MCU_NRST", "MCU_BOOT0", "MCU_SWDIO", "MCU_SWCLK", "USB_MCU_N", "USB_MCU_P", "USB_SEL", "JTAG_TMS", "JTAG_TCK", "JTAG_TDO", "JTAG_TDI",
+           "FLOOD_LEVEL", "SPOT_LEVEL", "ILLUM_ARM", "MUX_ST", "SYS_PG", "VBUS_SENSE"}
 bad = []
 
 
@@ -88,7 +99,7 @@ def pins(board, fpga):
     ok(set(listed) == expected, board, "lacks or has too much:", sorted(set(listed) ^ expected))
     for port, r in listed.items():
         if not r["ball"]:
-            ok(r["note"], board, port, "has no pin and no reason")
+            ok(r["note"] and not any(r[k] for k in ("leads_to", "fpga_pin", "bank", "volts")), board, port, "has no pin, but no reason or half an entry")
             continue
         name, bank = BALLS[r["ball"]]
         ok((r["fpga_pin"], r["bank"]) == (name, bank), board, port, "is not", name, "of bank", bank)
@@ -114,10 +125,20 @@ def connectors():
         ok(BALLS[r["ball"]] == (r["fpga_pin"], r["bank"]), n, "is", *BALLS[r["ball"]])
     joined = [r["ball"] for r in KIT.values() if not r["resistor_left_out"]]
     ok(len(set(joined)) == len(joined), "kit-connectors has a ball on two connectors")
+    left_out = [r["resistor_left_out"] for r in KIT.values() if r["resistor_left_out"]]
+    ok(len(set(left_out)) == len(left_out), "kit-connectors has a resistor on two pins")
 
 
 def clocks(fpga):
+    for board in LISTS:
+        ok(sorted(r["feeds"] for r in CLOCKS if r["board"] == board) == ["MIPI0_TX", "MIPI1_TX", "MIPI2_TX", "MIPI3_TX", "PLL_TL0", "PLL_TL2"],
+           board, "lacks a clock or has one twice")
     for r in CLOCKS:
+        times = re.match(r"x (\d+) = ([\d,]+) MHz", r["makes"])
+        if times:
+            fast = float(r["mhz"]) * int(times[1])
+            ok(fast == float(times[2].replace(",", "")) == 1188, r["board"], "makes", fast, "MHz")
+            ok(all(abs(fast / int(by) - float(mhz)) < 0.01 for by, mhz in re.findall(r"/ (\d+) = [^(]*\(([\d.]+)\)", r["makes"])), r["board"], "divides wrongly")
         ok(BALLS[r["ball"]] == (r["fpga_pin"], r["bank"]), r["board"], "clock at", r["ball"], "is", BALLS[r["ball"]])
         ok(r["board"] == "kit" or fpga[r["ball"]].startswith("REFCLK"), "board A has no clock at", r["ball"])
 
@@ -125,6 +146,9 @@ def clocks(fpga):
 def lanes(fpga):
     """From the FPGA's ball through connector, cable and screen board: what is on each lane, and is it turned over?"""
     screen, adapter, out = pads("display-board", "J1"), pads("screen-adapter", "J1"), pads("screen-adapter", "J2")
+    links = sorted(f"{eye} {what}" for eye in ("left", "right") for what in ("camera", "screen A", "screen B"))
+    for board in LISTS:
+        ok(sorted(r["link"] for r in LANES if r["board"] == board) == links, board, "lacks a link or has one twice")
     for r in LANES:
         for lane, half in ((k, h) for k in range(5) for h in "PN"):
             block, way = r["block"].split("_")
@@ -132,10 +156,10 @@ def lanes(fpga):
             wanted = r[f"lane_{lane}"] + "_" + (half if r["turned"] == "no" else "NP"["PN".index(half)])
             where = f"{r['board']}, {r['link']}, lane {lane}{half}:"
             if r["board"] == "kit":
-                (pin,) = (n for n, k in KIT.items() if k["ball"] == ball)
+                pin = next((n for n, k in KIT.items() if k["ball"] == ball and not k["resistor_left_out"]), "nowhere")
                 ok(pin.split(".")[0] == r["leads_to"], where, "is on", pin)
-                if way == "RX":
-                    continue                                        # Efinix's camera card: the order is from its schematic
+                if way == "RX" or pin == "nowhere":                 # Efinix's camera card: the order is from its schematic
+                    continue
                 net = adapter[pin.split(".")[1]]
                 contacts = [n for n, x in out.items() if x == net]
             else:
@@ -193,17 +217,22 @@ def wires(mcu):
                 ok(there == {"POD_PWR": "SCREEN_ON"}.get(plain, plain), where, "but", there)
             elif place.endswith("camera"):
                 ok(signal == "GND" == pin or signal.endswith({"XMASTER": "_EN"}.get(pin, "_" + pin)), where)
+            else:
+                ok(ENDS.get(place, {}).get(pin) == signal, where)
             ok(not re.match("left|right", place) or signal == "GND" or f"_{place[0].upper()}_" in signal, where)
     on_headers = {p for p, r in LISTS["kit"].items() if r["leads_to"].startswith(tuple(c + "." for c, _ in HEADERS.values()))}
     ok(sorted(used) == sorted([*on_headers, "powered"]), "wires: without one, or with two:", sorted(on_headers ^ set(used)) or used)      # that one has two
-    ends = [w["from"] for w in WIRES]
-    ok(len(ends) == len({(e, w["to"]) for e, w in zip(ends, WIRES)}), "wires: one is listed twice")
+    ends = [(w["from"], w["to"]) for w in WIRES]
+    ok(len(ends) == len(set(ends)), "wires: one is listed twice")
+    ok(NEEDED <= {to for _, to in ends}, "wires: none leads to", sorted(NEEDED - {to for _, to in ends}))
+    at = {mcu.get(end.split()[-1]) for pair in ends for end in pair if end.startswith("microcontroller")} - {None}
+    ok(at == set(mcu.values()) - WITHOUT, "wires: the microcontroller lacks", sorted(set(mcu.values()) - WITHOUT - at))
 
 
 def tables():
     out = []
-    for group in dict.fromkeys(w["group"] for w in WIRES):
-        out += [f"**{group}**", "", "| Signal | From | To | Volts | |", "|---|---|---|---|---|"]
+    for number, group in enumerate(dict.fromkeys(w["group"] for w in WIRES), 1):
+        out += [f"**{number}. {group}**", "", "| Signal | From | To | Volts | |", "|---|---|---|---|---|"]
         out += [f"| `{w['signal']}` | {w['from']} | {w['to']} | {w['volts']} | {w['note']} |" for w in WIRES if w["group"] == group] + [""]
     return "\n".join(out)
 

@@ -5,9 +5,30 @@ name: gateware
 on:
   push:
     branches: ["**"]
-    paths: ["gateware/**", "firmware/include/fpga_regs.h", ".github/workflows/gateware.yml"]
+    paths:
+      - "gateware/**"
+      - "firmware/include/fpga_regs.h"
+      - ".github/workflows/gateware.yml"
+      # What gateware/boards/pins.py compares the pins with
+      - "firmware/adapter/main.py"
+      - "docs/bench.md"
+      - "hw/main-board/gen/**"
+      - "hw/main-board/main-board.kicad_pcb"
+      - "hw/display-board/display-board.kicad_pcb"
+      - "hw/screen-adapter/screen-adapter.kicad_pcb"
+      - "hw/thermal-adapter/thermal-adapter.kicad_pcb"
   pull_request:
-    paths: ["gateware/**", "firmware/include/fpga_regs.h", ".github/workflows/gateware.yml"]
+    paths:
+      - "gateware/**"
+      - "firmware/include/fpga_regs.h"
+      - ".github/workflows/gateware.yml"
+      - "firmware/adapter/main.py"
+      - "docs/bench.md"
+      - "hw/main-board/gen/**"
+      - "hw/main-board/main-board.kicad_pcb"
+      - "hw/display-board/display-board.kicad_pcb"
+      - "hw/screen-adapter/screen-adapter.kicad_pcb"
+      - "hw/thermal-adapter/thermal-adapter.kicad_pcb"
   workflow_dispatch:
 
 permissions:
