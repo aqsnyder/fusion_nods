@@ -166,10 +166,14 @@ The FPGA gets the same design, and the microcontroller nearly the same program: 
 
 It needs a mono IMX585, all four lanes, and the sensor's sync pins on pads, because cameras, screens and thermal core all follow one counter in the FPGA (LAT-3). One that has all of it is Kurokesu's
 [CAM-CSI](https://www.kurokesu.com/item/CAM-CSI): a bare board of 26 x 26 mm with a 22-pin plug, which fits the kit's camera card, and five pads for sync. The
-[pinout](https://wiki.kurokesu.com/books/462x-csi-camera/page/pinout) is that of its sister with another sensor. Its shop lists the IMX585 and the mono version, but neither the price nor the stock of the two together,
+[pinout](https://wiki.kurokesu.com/books/462x-csi-camera/page/pinout) is that of its sister with another sensor. Its [driver](https://github.com/Kurokesu/imx585-rpi-driver) knows the mono sensor, and a mode in which both sync lines come
+from outside. With a colour IMX585 and without a mount it is [€227](https://www.kurokesu.com/item/585C-CSI) with tax. Its shop lists the mono version too, but neither the price nor the stock of the two together,
 so that has to be asked. The [StarlightEye](https://shop.willwhang.dev/shop/p/starlighteye-v20), from $199, was sold out on 2026-12-24.
 
-A holder for our M16 lens on that board is still missing. It can be printed.
+For the [first step](#what-to-buy-first), on a Raspberry Pi, no sync is needed, and InnoMaker's [CAM-IMX585-Mono](https://github.com/INNO-MAKER/CAM-IMX585) would do as well: a board of 38 x 38 mm with a CS mount, made for the Raspberry Pi 5.
+Whether it has sync pads is still to be looked up in its manual.
+
+A holder for our M16 lens on either board is still missing. It can be printed.
 
 ## The first time on
 
@@ -276,7 +280,7 @@ the noise, which is what the trial at night asks for. So Q-12 can be answered by
 |---|---|
 | **The module's sync pads** | At which voltage they work. The sensor's own pins are at 1.8 V, like the FPGA's here |
 | **Its clock, and whether its I2C lines have pull-ups** | With the kit's alone, 10 k, the lines rise slowly. The FPGA waits for that, so it only takes longer |
-| **Whether it takes the start of each row from outside** | The module has a clock of its own. If it only takes the start of each picture, its rows drift by up to *1.7 µs* until the next one, and the FPGA reads a row 1.0 µs after its last pixel has come. Then that wait has to grow: `MARGIN` in [`tables.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/model/tables.py) |
+| **Whether it takes the start of each row from outside** | The module has a clock of its own. Between two StarlightEye boards, each with its own clock too, [it works](https://github.com/will127534/StarlightEye/wiki/IMX585-Camera-Clock-Synchronization-Guide): led by both lines, their pictures were nearly the same. If this module only takes the start of each picture, its rows drift by up to *1.7 µs* until the next one, and the FPGA reads a row 1.0 µs after its last pixel has come. Then that wait has to grow: `MARGIN` in [`tables.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/model/tables.py) |
 | **The screen's lanes** | Whether *0.9 Gbit/s* on each arrives clean through three plugs and a cable. On paper the adapter's copper is right: 97 to 98 ohm |
 | **The SPI over a header and 10 cm of wire** | Whether it runs at 21 MHz. If not, the program can halve that |
 | **The camera's rows** | Whether it reads only those that are shown (Q-98) |
