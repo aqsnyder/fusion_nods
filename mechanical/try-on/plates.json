@@ -29,8 +29,8 @@
     "flap-near.stl",
     "camera-ring.stl"
    ],
-   "minutes": 106,
-   "g": 40.9,
+   "minutes": 107,
+   "g": 41.4,
    "of": "PLA"
   },
   {
@@ -59,13 +59,13 @@
   "carrier.stl": "2e1e04374aae56f9100dcc9fb33b07398159bfa1a81bcea075659e4f3ebf0408",
   "chin.stl": "fb8b7eb25b7f9d74c5626425c1710408c54bd6eebdf5efc05de3b8edf09de21e",
   "eyecup.stl": "302cf94ff8712b1fa58dcf867c5af0a06a60852eec08835802abc31ebe48ecd7",
-  "flap-hole.stl": "d570d73dd1c339c537382c207d7c73124db97020a7fcf02aea07aa49ce537c89",
-  "flap-near.stl": "73694e82440463af2bedd0d11d3b372e549fd1b75ae55c94f055cf2aa9670de8",
-  "head.stl": "5b4cb0ee96aa205711152bee9d017daa1a614119d7160f6a157a832c8803ef40",
+  "flap-hole.stl": "92bfde0fd16668178c46b28adfbb8604def489f365954e93f9bf120c856213aa",
+  "flap-near.stl": "1e9cd8a7a219dbb0bc728c4d08dd2546136244fd9536622ab3421a2750f0dec6",
+  "head.stl": "b24832aa4d010c63e066631077be7af8baf9fd9cb30f3a60b950025baee4437f",
   "pack.stl": "bea0165f7e7bee3c908d977fd2afa01718ea5d6c753788fb8859de536aaa7047",
   "plug.stl": "dbebfdb8ead0a662511e2a1a4e211cc940515cc69f77b0dde0bcad3e0e6ffaed",
   "pod.stl": "04d0010e84c63b120241d15eace6915dc2b38d8f4bc1b68d3e72a1f6a7d4b6eb",
-  "shoe.stl": "d8954a14ce1789d9a71b66f3450b5b3e9ed99ed74856789b16478afec7509c20"
+  "shoe.stl": "ef6d6c6c3671d9eea3d0611fa48c1bc3206f8238e78b93e0644358c7878ea7c6"
  },
- "project": "63186ed1a07c58383ca379b373f51fbee1c9b53169434ba364fb7fc015539b96"
+ "project": "0550e017762ad5aa63fb3842165994bb72e3fdc0d45341d878ab836f4b1c1769"
 }

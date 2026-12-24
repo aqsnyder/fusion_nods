@@ -70,8 +70,8 @@
     40,
     9
    ],
-   "cm3": 4.6,
-   "g": 5.7,
+   "cm3": 4.7,
+   "g": 5.8,
    "nickels": 0,
    "supports": true
   },
@@ -126,12 +126,12 @@
    "copies": 1,
    "of": "PLA",
    "size": [
-    23,
+    26,
     32,
     8
    ],
-   "cm3": 0.9,
-   "g": 1.1,
+   "cm3": 1.1,
+   "g": 1.3,
    "nickels": 0,
    "supports": true
   },
@@ -141,12 +141,12 @@
    "copies": 1,
    "of": "PLA",
    "size": [
-    23,
+    26,
     32,
     9
    ],
-   "cm3": 0.7,
-   "g": 0.9,
+   "cm3": 0.9,
+   "g": 1.1,
    "nickels": 0,
    "supports": true
   },
@@ -162,7 +162,7 @@
    ],
    "cm3": 93.6,
    "g": 116.0,
-   "nickels": 68,
+   "nickels": 72,
    "supports": true
   },
   {
@@ -182,9 +182,9 @@
   }
  ],
  "goggle": {
-  "without": 251,
+  "without": 252,
   "nickels": 39,
-  "g": 446,
+  "g": 447,
   "ahead": 67,
   "up": -2
  },

@@ -10,3 +10,5 @@
 "mechanical/optics/results/*.json" = "The numbers behind the pictures and the table of chapter 5."
 "order/upload.csv" = "The parts of appendix E once more, in the form a distributor's website reads."
 "order/climate.csv" = "The temperature range of every board part, read one by one. What came of it is in chapter 8."
+"mechanical/try-on/README.md" = "How the files of the printed goggle are made. What it is for is in chapter 13."
+"docs/assets/img/try-on/bed.png" = "The same twelve pieces as in chapter 13, lying on the printer's bed."

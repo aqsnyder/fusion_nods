@@ -95,7 +95,7 @@ The first lens ends 20 mm in front of the eye. Screen and camera follow on the s
 
 No maker publishes a drawing of the helmet or the mount. Both were rebuilt from manuals, data sheets and photographs, and are right to 2 or 3 mm. And every head is different.
 
-A printed goggle on a real helmet will settle it before any metal is cut. The shoe for the mount has to be bought first: four threads in the bridge follow its holes, and those were measured on photographs (Q-32).
+A [goggle of plastic](#c-13) on a real helmet will settle it before any metal is cut: the files for it are ready. The shoe for the mount has to be bought first: four threads in the bridge follow its holes, and those were measured on photographs (Q-32).
 
 </div>
 </div>

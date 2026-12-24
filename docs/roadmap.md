@@ -44,7 +44,8 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
 - [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 28 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
-- [ ] A printed set of the housing parts tried on the helmet, before any metal is cut (Q-32).
+- [x] A [printed goggle to try on](try-on.md): twelve files with the real outside, weight and balance, 2026-12-24 (D-92).
+- [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [eight questions](try-on.md#what-to-find-out) are answered.
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
 
 ## Phase 1: monocular bench prototype
@@ -94,7 +95,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ### 1E: bench rig, optics and measurement
 
 - [ ] Latency rig: LED and hot resistor in front of the lenses, photodiode at the screen's lens, scope on both (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
-- [ ] Printed bench mount: one camera with the Boson 31 mm beside it, and the screen module behind and below them as in the goggle.
+- [ ] Printed bench mount: the screen module straight behind one camera, and the Boson 31 mm beside it, as in the goggle (D-59).
 - [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
 - [ ] Calibration target visible in both bands, and the calibration procedure (REG-1).
 - [ ] Night tests at known illuminance (Q-12), with a longer f/1.0 lens beside the 6 mm one, if one is found: is a narrower but sharper and brighter picture worth it (Q-78)?
@@ -118,7 +119,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ## Phase 4: optics and housing
 
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
-- [ ] The machined set, after the printed one has been on the helmet (0B).
+- [ ] The machined set, after the [printed one](try-on.md) has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).

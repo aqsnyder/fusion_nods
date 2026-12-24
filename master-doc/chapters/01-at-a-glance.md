@@ -51,7 +51,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond. Its noise reduction is worth 8 times the light in clear starlight, and 20 times while the head is still.
 - The microcontroller's program is written too, and runs on a simulated chip in a simulated goggle: three buttons, dark by itself when flipped up, hours left in the picture. New software for both chips goes in through the battery's socket, without opening the goggle.
 - The eyepiece lens is ray traced in two independent programs.
-- It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
+- It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height. A [plastic goggle](#c-13) to try that on a real head is ready to print.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
 - The 28 parts to make have files for a shop, 23 also have drawings.
 - None of the 148 different parts on the boards is discontinued. The few out of stock have a way round.

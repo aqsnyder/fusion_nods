@@ -85,7 +85,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | REG-1 | Must | yes | Thermal overlay registered to the low-light image by a stored per-unit calibration (lens distortion per channel plus a thermal-to-low-light homography). |
 | REG-2 | Must | yes | Four-way boresight trim in the UI. |
 | REG-3 | Should | | A "near" preset that re-shifts the overlay for about 2 m. |
-| REG-4 | Must | | Thermal-to-eye shift recomputed from the interpupillary setting. |
+| REG-4 | Must | | Thermal-to-eye shift recomputed from the interpupillary setting. *Nothing is left to recompute since the cameras stand still while the pods slide (D-59).* |
 
 ## Power
 

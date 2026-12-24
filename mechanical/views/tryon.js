@@ -55,17 +55,17 @@ export const SETS = [
       move([0, 40, 72], 'shoe'); move([0, 40, 88], 'shoe screws');
       move([0, 40, 40], 'bridge'); move([0, 40, 58], 'bridge screws'); move([0, -2, 58], 'plug');
       move([20, 40, 30], 'flap-near'); move([-20, 40, 30], 'flap-hole');
-      const [r, l] = [s.pick('flap screws/*:right'), s.pick('flap screws/*:left')];
-      s.move(l, P(44, 40, 30)); s.move(r, P(-44, 40, 30));
+      move([44, 40, 30], 'flap-near screws'); move([-44, 40, 30], 'flap-hole screws');
       move([0, -44, 18], 'carrier'); move([0, -44, 36], 'carrier screws'); move([112, -44, 18], 'rods');
       move([14, -98, -6], 'left pod'); move([-14, -98, -6], 'right pod'); move([14, -134, -6], 'left eyecup'); move([-14, -134, -6], 'right eyecup');
+      move([14, -112, -6], 'left pod screws'); move([-14, -112, -6], 'right pod screws');
       move([0, 0, -38], 'nickels, head'); move([0, 0, -44], 'nickels, chin'); move([0, 0, -66], 'chin'); move([0, 0, -88], 'chin screws');
       s.frame(p, 36, 22, [0.16, 0.025, 0.85, 0.975]);
     },
     labels: [
       ['shoe screws/*', 'Screw M2.5 x 8', 'countersunk'], ['shoe/*', 'Mount shoe'], ['bridge screws/*', 'Screw M2.5 x 6', 'pan head'], ['bridge/*', 'Mount bridge'], ['plug/*', 'Battery plug', 'a 4.8 mm cord goes into it'],
-      ['flap-near/*', 'Flap of the near lens', 'without its lens'], ['flap-hole/*', 'Flap with the 1.5 mm hole'], ['flap screws/*', 'Screw M3 x 25', 'the flap\'s hinge'], ['carrier screws/*', 'Screw M2.5 x 8', 'countersunk'], ['carrier/*', 'Pod carrier'], ['rods/*', 'Steel rod 3 x 100'],
-      ['* pod/*', 'Pod'], ['* eyecup/*', 'Eyecup', 'of TPU'], ['head/*', 'Sensor head'], ['nickels, head/*', 'US nickels', 'in the head'], ['nickels, chin/*', 'US nickels', 'in the chin'], ['chin/*', 'Chin'], ['chin screws/*', 'Screw M2.5 x 20', 'countersunk'],
+      ['flap-near/*', 'Flap of the near lens', 'without its lens'], ['flap-hole/*', 'Flap with the 1.5 mm hole'], ['flap-* screws/*', 'Screw M3 x 25', 'the flap\'s hinge'], ['carrier screws/*', 'Screw M2.5 x 8', 'countersunk'], ['carrier/*', 'Pod carrier'], ['rods/*', 'Steel rod 3 x 100'],
+      ['* pod screws/*', 'Screw M2.5 x 6', 'holds the eye spacing'], ['* pod/*', 'Pod'], ['* eyecup/*', 'Eyecup', 'of TPU'], ['head/*', 'Sensor head'], ['nickels, head/*', 'US nickels', 'in the head'], ['nickels, chin/*', 'US nickels', 'in the chin'], ['chin/*', 'Chin'], ['chin screws/*', 'Screw M2.5 x 16', 'countersunk'],
     ],
   },
   {
@@ -79,7 +79,7 @@ export const SETS = [
       };
       row(120, ['pack', 107], ['left pod', 49], ['right pod', 49], ['bridge', 37], ['plug', 26]);
       row(56, ['head', 103], ['chin', 96], ['left eyecup', 45], ['right eyecup', 45]);
-      row(0, ['carrier', 100], ['shoe', 31], ['flap-hole', 23], ['flap-near', 23], ['camera-ring', 19], ['nickels, chin', 21]);
+      row(0, ['carrier', 100], ['shoe', 31], ['flap-hole', 26], ['flap-near', 26], ['camera-ring', 19], ['nickels, chin', 21]);
       only(s, p);
       s.frame(p, 180, 56, [0.13, 0.03, 0.87, 0.97]);
     },

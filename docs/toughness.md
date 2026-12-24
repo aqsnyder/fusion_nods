@@ -112,7 +112,7 @@ from *1,140 Hz* up.
 The core allows [4.3 g rms](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), and the bridge's metal [159 MPa](https://quickparts.com/wp-content/uploads/2024/05/Aluminum-7075.pdf), however often. The bridge's stress is three times its rms value.
 
 - **On the head it moves as one solid piece.** A seated head follows its seat most strongly at [about 5 Hz](https://www.jniosh.johas.go.jp/en/indu_hel/doc/IH_48_5_565.pdf), and up to 55 Hz the core gets only 4% more
-  than the mount. How much the helmet mount itself nods, which is far softer, shows on the first printed housing.
+  than the mount. How much the helmet mount itself nods, which is far softer, shows on the [printed goggle](try-on.md).
 - **In a truck** the core stays under a third of what it allows, even without the case and its foam.
 - **The general test is too much for the core,** whatever holds it: 7.7 g rms is more than it allows to begin with. The metal would stand it. So a dummy goes on the shaker in the core's place, and the goggle
   travels in its case and is never screwed to a vehicle.

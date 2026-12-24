@@ -74,6 +74,7 @@ Switched on by hand it shows a picture for ten seconds even if it hangs flipped 
 
 The goggle is sealed, so new software comes in through the battery's socket (SYS-7). The adapter for it, a [Raspberry Pi Pico 2](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) with a
 diode and a socket like the pack's, takes the pack's place at the end of the battery cable, and a computer has the rest (D-91). No board had to change for it.
+Whoever holds the goggle can put a program in: nothing is signed. For Aaron's own goggle that is enough. One for sale would need a proper programmer, and a loader that takes signed programs only.
 
 1. On the computer: `python3 firmware/tools/update.py send goggle.zip`.
 2. The pack comes off the battery cable, the adapter's plug goes there instead. The goggle knows the adapter by its voltage: 5 V from USB, where a pack doesn't switch itself on below 5.8 V. It stays

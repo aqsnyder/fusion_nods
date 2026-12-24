@@ -19,13 +19,13 @@ Two things differ from the real goggle. **A hole runs along each low-light camer
 
 ## What to print
 
-[`try-on.3mf`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/try-on/try-on.3mf) is a project for Bambu Studio, laid out for a Bambu Lab X1 Carbon with a 0.4 mm nozzle: four plates, ten hours in all.
+[`try-on.3mf`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/try-on/try-on.3mf) is a project for Bambu Studio, laid out for a Bambu Lab X1 Carbon with a 0.4 mm nozzle: four plates, ten hours and 300 g of plastic in all.
 Every piece has its settings in it. Choose your build plate and your filaments, slice, and print.
 
 | Plate | What is on it | Time | Plastic |
 |---|---|---|---|
 | 1. Head, chin and pods | `head.stl`, `chin.stl`, `pod.stl` twice | 5 h 04 min | 188 g of PLA |
-| 2. Small pieces | `carrier.stl`, `bridge.stl`, `shoe.stl`, `plug.stl`, `flap-hole.stl`, `flap-near.stl`, `camera-ring.stl` | 1 h 46 min | 41 g of PLA |
+| 2. Small pieces | `carrier.stl`, `bridge.stl`, `shoe.stl`, `plug.stl`, `flap-hole.stl`, `flap-near.stl`, `camera-ring.stl` | 1 h 47 min | 41 g of PLA |
 | 3. Battery pack | `pack.stl` | 2 h 45 min | 62 g of PLA |
 | 4. Eyecups, soft | `eyecup.stl` twice | 0 h 24 min | 7 g of TPU |
 
@@ -47,8 +47,8 @@ For any other printer with a 0.4 mm nozzle and 180 mm of bed, the same pieces ar
 | `plug.stl` | Battery plug | 1 | 26 x 18 x 31 | 4 | yes |
 | `pod.stl` | Pod | 2 | 44 x 49 x 32 | 40 each | no |
 | `eyecup.stl` | Eyecup, of TPU | 2 | 44 x 44 x 15 | 4 each | no |
-| `flap-hole.stl` | Flap with the 1.5 mm hole | 1 | 23 x 32 x 8 | 1 | yes |
-| `flap-near.stl` | Flap of the near lens | 1 | 23 x 32 x 9 | 1 | yes |
+| `flap-hole.stl` | Flap with the 1.5 mm hole | 1 | 26 x 32 x 8 | 1 | yes |
+| `flap-near.stl` | Flap of the near lens | 1 | 26 x 32 x 9 | 1 | yes |
 | `pack.stl` | Battery pack | 1 | 107 x 37 x 99 | 116 | yes |
 | `camera-ring.stl` | Ring for an endoscope | 1 | 19 x 19 x 10 | 2 | no |
 
@@ -60,8 +60,8 @@ What else it takes:
 |---|---|---|
 | Screw M2.5 x 6, pan head | 6 | Bridge on the head, and one behind each pod |
 | Screw M2.5 x 8, countersunk | 8 | Carrier on the head, shoe on the bridge |
-| Screw M2.5 x 20, countersunk | 4 | Chin under the head |
-| Screw M3 x 25 | 2 | Hinges of the flaps |
+| Screw M2.5 x 16, countersunk | 4 | Chin under the head |
+| Screw M3 x 25, pan head | 2 | Hinges of the flaps |
 | Steel rod, 3 mm thick, 100 mm long | 2 | The pods slide on them |
 | US nickels | 111 | 39 in the goggle, about 72 in the pack: three rolls |
 | Cord, 4.8 mm thick, 400 mm long | 1 | Stands in for the battery cable |
@@ -85,16 +85,16 @@ The screws cut their own thread into the plastic. Turn them in slowly, and stop 
 ![The printed goggle taken apart, with its screws, rods and nickels](assets/img/try-on/apart.png)
 
 1. **Nickels:** 21 on edge into the trough under the head, 18 flat into the four pockets of the chin. A strip of tape keeps them from rattling.
-2. **Chin** under the head: four M2.5 x 20 from below.
+2. **Chin** under the head: four M2.5 x 16 from below.
 3. **Carrier** on the head: four M2.5 x 8. If a rod doesn't pass its holes, clear them with a 3.2 mm drill.
 4. **Pods** between the carrier's lugs, the side with the slots ahead, both rods through everything. A drop of glue holds the rods in the outer lugs, not in the pods. An M2.5 x 6 in the small boss behind each pod presses on the upper rod
-   and holds the eye spacing. Then the eyecups.
+   and holds the eye spacing. Then the eyecups. Their soft rim gives way when a screwdriver has to get to that screw again.
 5. **Bridge** on the head: four M2.5 x 6.
-6. **Flaps** on the bridge's two ears, one M3 x 25 each: the one with the small hole on the right, the ring for the near lens on the left. Their bore is 4 mm, for the real shoulder screw. A few turns of tape round the M3 screw take up the play.
+6. **Flaps** on the bridge's two ears, one M3 x 25 each: the one with the small hole on the right, the ring for the near lens on the left. Tighten the screw until the flap stays where you put it.
 7. **Shoe** on the bridge: four M2.5 x 8. If you have the real shoe already, use that one: whether its four holes fit is the first answer.
-8. **Plug** into the socket under the shoe, from behind. The cord goes into its elbow and, at its other end, into the pack.
+8. **Plug** into the socket under the shoe, from behind. The cord goes into its elbow and, at its other end, into the pack. If the plug is loose, a strip of tape holds it.
 9. **Weigh it.** 445 g with the plug. A nickel more or less is 5 g; the pods have slots for twelve more. Laid across a ruler's edge it should balance 14 mm ahead of the head's flat rear side, which is 67 mm ahead of your eyes. The real one: 66.
-10. **Pack:** nickels into its four tubes until it weighs 419 g, tape over them, hook and loop on its hollow side.
+10. **Pack:** 18 nickels into each of its four tubes, with crumpled paper below and above, so that they sit in the middle, and tape over the top. It should weigh 419 g. Hook and loop go on its hollow side.
 11. **Lanyard** through the eye beside the shoe and to the helmet. The printed dovetail carries the weight; it is not made for a fall.
 
 ## What to find out
@@ -145,4 +145,4 @@ Try it with your glasses on too: there are *20 mm* between eye and lens.
 | Sight, height, cheek | [What is still a guess](aiming.md#what-is-still-a-guess) about aiming |
 
 After a change to the model, [`tryon.py` and `bambu.py`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/try-on) make the files again. Their checks compare them with the model on every pull request: closed, printable, no layer in the
-air, the goggle's outline from the side, from ahead and from above to 0.5 mm, no two pieces in one place at 58, 64 and 72 mm eye spacing, room for the nickels, weight and balance.
+air, the goggle's outline from the side, from ahead and from above to 0.5 mm, no two pieces in one place at 58, 64 and 72 mm eye spacing, a free way for every piece, screw and screwdriver, room for the nickels, weight and balance.

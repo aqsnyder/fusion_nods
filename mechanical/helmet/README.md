@@ -42,5 +42,5 @@ bring its receiver no closer than about 92 mm ahead of the eyes, while the shoe 
 pods on their own carrier and the shoe on a bridge. v0.11 brought the cameras down in front of the eyes, where the brim is out of the way, and the battery plug under the mount. The numbers of the last run are in
 [docs/mechanical.md](../../docs/mechanical.md#on-the-helmet). *0 things don't fit* is the line to look for.
 
-What it leaves out: chin strap, headset, the goggle's play in the mount, and other heads. A printed goggle on the real helmet
+What it leaves out: chin strap, headset, the goggle's play in the mount, and other heads. The [printed goggle](../try-on/README.md) on the real helmet
 answers those (Q-32).

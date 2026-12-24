@@ -5,7 +5,7 @@ STL files of a goggle to try on before any metal is cut (Q-32). What to print, h
 
 ```bash
 python3 mechanical/try-on/tryon.py            # write stl/, pieces.json and docs/viewer/try-on.glb: a quarter of a minute
-python3 mechanical/try-on/tryon.py --check    # is all of that as old as the model, printable, and the goggle's outside?
+python3 mechanical/try-on/tryon.py --check    # is all of that as old as the model, printable, the goggle's outside, and can it be put together?
 python3 mechanical/try-on/bambu.py            # slice it, write try-on.3mf and plates.json: half a minute
 python3 mechanical/try-on/bambu.py --check    # is the project made of these files?
 cd mechanical/views && node draw.mjs --sets   # the three pictures
@@ -28,9 +28,9 @@ If a number in one of the page's two tables has changed, copy the table that the
 
 - **From the goggle's 3D file.** Each piece is a few of the goggle's own parts in one, with every hollow filled that the outside reaches only through openings under 5 mm. So the outside is the real one, and nothing has to be drawn twice.
 - **Filled in steps of half a millimetre.** In deep corners, round the camera barrels for example, small steps show. They stand inside the real outline.
-- **Carrier, eyecups, flaps and shoe** are the goggle's own parts as they are.
+- **Carrier and eyecups** are the goggle's own parts as they are. The flaps have a longer barrel, which fills the place of their spring, and a bore for an M3 screw. The shoe's four holes are countersunk.
 - **The lens snout is cut flat below,** 1.75 mm, so that the head stands on its underside while it prints.
 - **A small rib under the spot light** is not in the goggle either. Without it the light's barrel would begin in mid-air.
-- **The nickels' slots** are 0.6 mm wider than a coin. Screw holes are 2.2 mm for M2.5 and 2.6 mm for M3, which cut their own thread.
+- **The nickels' slots** are 0.6 mm wider than a coin. Screw holes are 2.2 mm for M2.5 and 2.6 mm for M3, which cut their own thread, and end at least 0.5 mm beyond the screw's tip.
 - **The hole to look through** runs from the eye to the camera's window. It leans by half a degree, because the cameras stand 62 mm apart and the eyes are drawn at 64.
 - **Weights** are counted with PLA at 1.24 g/cm³ and TPU at 1.21, printed solid. *The screws are taken as 10 g.*

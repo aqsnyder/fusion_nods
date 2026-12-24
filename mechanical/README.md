@@ -17,6 +17,7 @@ mechanical/
   ecad/           board outlines (DXF) and interface files (JSON) for KiCad, one set per board
   parts/          STEP files of the parts to make, with drawings for the metal ones
   helmet/         the head, the helmet and the mount in 3D, and the check of the room around the goggle
+  try-on/         a goggle to print and try on before any metal is cut: STL files, a project for the printer
   optics/         eyepiece designs, the ray-trace scripts, the illuminator's beam, and the results
   strength/       finite elements: water, an aircraft's hold, knocks
   heat/           how warm everything gets, in cells of 0.5 mm
