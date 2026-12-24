@@ -40,7 +40,7 @@ BOARD_C = {"core_on": "HOST_PWR_EN", "core_sync": "HOST_EXT_SYNC", "core_sync_di
 ENDS = {"motion sensor": {"3V3": "+3V3", "GND": "GND", "CS": "IMU_SPI_CS_N", "SCK": "IMU_SPI_SCK", "SDI": "IMU_SPI_MOSI", "SDO": "IMU_SPI_MISO", "INT1": "IMU_INT1"},
         "front": {"button": "BTN1"}, "rear": {"button": "BTN2"}, "lower": {"button": "BTN3"}, "kit": {"J9.8": "CRESET_N"}}
 # Where at least one wire has to end
-NEEDED = {f"{place} {pin}" for place, pins in ENDS.items() for pin in pins} | {"board C JP2.2", "adapter VBUS", "adapter GND"} | \
+NEEDED = {f"{place} {pin}" for place, pins in ENDS.items() for pin in pins} | {"microcontroller 3V3", "board C JP2.2", "adapter VBUS", "adapter GND"} | \
          {f"{eye} {what}" for eye in ("left", "right") for what in ("camera XMASTER", "camera XVS", "camera XHS", "camera GND", *(f"screen adapter {j}.{n}" for j in ("J4", "J5") for n in "123"),
                                                                    "screen adapter JP2.2")}
 # What the microcontroller has no wire for: its board has a socket, keys and a header of its own, a computer loads the FPGA, there are no infrared lights,
@@ -152,6 +152,7 @@ def lanes(fpga):
     for board in LISTS:
         ok(sorted(r["link"] for r in LANES if r["board"] == board) == links, board, "lacks a link or has one twice")
     for r in LANES:
+        ok(sorted(r[f"lane_{k}"] for k in range(5)) == ["CLK", "D0", "D1", "D2", "D3"], r["board"], r["link"], "lacks a lane or has one twice")
         for lane, half in ((k, h) for k in range(5) for h in "PN"):
             block, way = r["block"].split("_")
             ball = BALL[f"{block}_{way}D{half}{lane}"]
@@ -194,6 +195,7 @@ def wires(mcu):
     used = []
     for w in WIRES:
         signal, plain = w["signal"], re.sub("_[LR]_", "_", w["signal"])
+        volts = "0" if "GND" in (signal, w["to"].split()[-1]) else {"adapter VBUS": "4.7", "kit J9.8": "1.8"}.get(w["to"], "3.3")
         for end in (w["from"], w["to"]):
             place, pin = end.rsplit(" ", 1)
             where = f"wires: {end} is not {signal}"
@@ -203,8 +205,8 @@ def wires(mcu):
                 if port:
                     used.append(port)
                     ok(signal in net[port], where, "but", port)
-                    ok(LISTS["kit"][port]["volts"] == w["volts"], "wires:", signal, "has another voltage")
-                    if "microcontroller" in w["to"] and w["volts"] != "3.3":
+                    volts = LISTS["kit"][port]["volts"]
+                    if "microcontroller" in w["to"] and volts != "3.3":
                         ok(WAYS[port] == "input" or signal == "CDONE", "wires: the microcontroller needs 3.3 V to read", signal)
                         ok(WAYS[port] == "output" or "kΩ in the wire" in w["note"] or signal == "CRESET_N", "wires: 3.3 V without a divider at", end)
                 else:
@@ -222,6 +224,7 @@ def wires(mcu):
             else:
                 ok(ENDS.get(place, {}).get(pin) == signal, where)
             ok(not re.match("left|right", place) or signal == "GND" or f"_{place[0].upper()}_" in signal, where)
+        ok(w["volts"] == volts, "wires:", signal, "at", w["to"], "is not at", w["volts"], "V")
     on_headers = {p for p, r in LISTS["kit"].items() if r["leads_to"].startswith(tuple(c + "." for c, _ in HEADERS.values()))}
     ok(sorted(used) == sorted([*on_headers, "powered"]), "wires: without one, or with two:", sorted(on_headers ^ set(used)) or used)      # that one has two
     ends = [(w["from"], w["to"]) for w in WIRES]
