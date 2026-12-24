@@ -40,7 +40,7 @@ def fixed(x):
 def lens_nodes(unit, eye):
     """u and v by colour, row and column of points."""
     x, y = np.meshgrid(np.arange(41) * 64.0, np.arange(29) * 64.0)
-    out = [unit.camera(eye, *g.screen_sees(x, y, c)) for c in g.COLOURS]
+    out = [unit.camera(eye, *unit.screen_sees(eye, x, y, c)) for c in g.COLOURS]
     return fixed(np.array([o[0] for o in out])), fixed(np.array([o[1] for o in out]))
 
 
@@ -154,12 +154,12 @@ def brightness(x):
     return 255 * np.arcsinh(x / 90.0) / np.arcsinh(4095 / 90.0)
 
 
-def tone():
-    """The tone curve for each of the 1024 folded camera values."""
+def tone(bright=1):
+    """The tone curve for each of the 1024 folded camera values. bright: what the screen is dimmed to."""
     i = np.arange(1024)
     x = np.where(i < 512, i, np.where(i < 640, 512 + (i - 512) * 4, np.where(i < 768, 1024 + (i - 640) * 8, 2048 + (i - 768) * 8)))
     step = np.where(i < 512, 0, np.where(i < 640, 1.5, 3.5))                    # the middle of the values that share an entry
-    return np.round(brightness(x + step)).astype(np.int64)
+    return np.round(brightness(x + step) * bright).astype(np.int64)
 
 
 def fusion_table(mode):
@@ -198,7 +198,7 @@ def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, colde
         words += [(TABLE["LENS"] | e << 13 | i << 1 | b, v) for b, t in ((0, nu), (1, nv)) for i, v in zip(n, t.ravel())]
         store, used = store_table(rows[e])
         words += [(TABLE["STORE"] | e << 8 | w, v) for w, v in store]
-        words += [(TABLE["TONE"] | e << 10 | i, v) for i, v in enumerate(tone())]
+        words += [(TABLE["TONE"] | e << 10 | i, v) for i, v in enumerate(tone(unit.bright[e]))]
         words += [(TABLE["FUSION"] | e << 10 | c << 8 | i, v) for c, t in enumerate(fusion_table(mode)) for i, v in enumerate(t)]
         words += [(TABLE["BAD"] | e << 10 | i, v) for i, v in enumerate(mend.words(bad[e] if bad[e] is not None else np.zeros((1, 4), bool)))]
         nu, nv = heat[e]
