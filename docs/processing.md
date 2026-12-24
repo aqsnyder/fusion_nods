@@ -16,8 +16,8 @@ the [study](01-architecture-study.md). Requirements: LAT-1 to LAT-5, SYS-3, SYS-
 | Inputs | 2 x MIPI CSI-2 (low light), 1 x 16-bit parallel (thermal) | Buttons, IMU over SPI, battery gauge |
 | Outputs | 4 x MIPI DSI, two per screen; clock and sync to both cameras, sync to the thermal core; the lights' pulses; I2C, supplies and resets of cameras and screens (D-79) | What is said over those lines, the thermal core's serial line, illuminator arm and level |
 | Stores | The newest rows of each camera in its own memory blocks. LPDDR4 only for noise reduction (D-75) | Calibration in flash, sent to the FPGA at every start |
-| Loaded from | Its own flash chip | Its own flash |
-| Updated | On the bench over JTAG | On the bench over its debug pads or USB-C. For both in the closed goggle: Q-93 |
+| Loaded from | Its own flash chip: first a small design that never changes, then one of two big ones (D-90) | Its own flash: a small loader that never changes, then one of two programs (D-89) |
+| Updated | On the bench over JTAG, in the closed goggle by the microcontroller through the first design | On the bench over its debug pads or USB-C, in the closed goggle [through the battery's socket](firmware.md#updates-without-opening-the-goggle) (D-91) |
 
 The prototype uses the TI180J484C-DK development kit ($825, 75 week factory lead time). Chip and kit have a sister on the same pads, in case they
 are sold out: the Topaz Tz170 ([part forecast](part-forecast.md#a-second-fpga-for-the-same-pads), D-88). The custom main board
@@ -120,9 +120,7 @@ From 25 MHz this can't be done in one step: the generators [take no less than 16
 
 Written, in [`firmware/`](https://github.com/aqsnyder/fusion_nods/tree/main/firmware), and [simulated](firmware.md): start, stop and what to do when a part fails; the setup of cameras, screens and
 thermal core; the exposure; how far each piece of the night picture has moved, from the motion sensor; buttons, settings and signs; infrared lights; battery; calibration and settings in the flash. Off
-when the goggle is flipped up, and on again when it comes down.
-
-Still to come: a way to update both chips without opening the goggle (Q-93).
+when the goggle is flipped up, and on again when it comes down. Updates of both chips [without opening the goggle](firmware.md#updates-without-opening-the-goggle).
 
 ## Why there is no SoC in the path
 

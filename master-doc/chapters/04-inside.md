@@ -77,7 +77,7 @@ Four 21700 cells and board E in a case milled from aluminium, 107 x 108 x 37 mm 
 
 ## The battery plug
 
-The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that US special operations forces wear. So the goggle comes off the helmet clean, and the battery stays where it is. The plug sits in the hollow end of the mount bridge, under the arm of the helmet mount, where no branch or sling can catch it. It is a small one of the same series as that goggle's, sealed whether it is in or out, with a key of its own: neither goggle's battery fits the other. A pull on the cable doesn't open it, a pull on its sleeve does.
+The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that US special operations forces wear. So the goggle comes off the helmet clean, and the battery stays where it is. The plug sits in the hollow end of the mount bridge, under the arm of the helmet mount, where no branch or sling can catch it. It is a small one of the same series as that goggle's, sealed whether it is in or out, with a key of its own: neither goggle's battery fits the other. A pull on the cable doesn't open it, a pull on its sleeve does. New software comes in the same way, from an adapter in the battery pack's place ([chapter 7](#c-07)).
 
 {{ fig("docs/assets/img/exploded/plug.png", "The plug with its elbow, the socket with its ring nut and screw cap, the hollow bridge, and the six wires that run down through it to the main board.", height=5.2) }}
 

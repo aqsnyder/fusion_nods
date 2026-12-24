@@ -55,6 +55,8 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Vibration:** the goggle first rings at 141 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **Heat of the whole goggle:** 2.3 million cells. The screens stand 22.4 °C above still air.
 
+The files of all studies are in the project's repository, next to the boards and lenses they belong to.
+
 </div>
 <div class="keep">
 
@@ -77,8 +79,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 
 - **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for less than a third of it.
 - **160 storms** of random buttons, flips, light and broken parts: the picture came back after each, and no part was treated wrongly.
-
-The files of all studies are in the project's repository, next to the boards and lenses they belong to.
+- **New software:** the plug pulled at 234 moments, 16 kinds of wrong file, a new version that hangs or shows no picture. A version that works always came back.
 
 </div>
 </div>

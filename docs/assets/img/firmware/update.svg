@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 366" font-family="sans-serif" font-size="15" fill="#191919">
+<rect width="980" height="366" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#191919"/></marker></defs>
+<rect x="10" y="10" width="166" height="62" rx="6" fill="#f4f6f9" stroke="#999999"/>
+<text x="93" y="36" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Computer</text>
+<text x="93" y="58" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">tools/update.py</text>
+<path d="M181 41H269.667" stroke="#191919" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="225.333" y="31" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">USB</text>
+<text x="225.333" y="60" font-size="13" fill="#666666" font-weight="400" text-anchor="middle"></text>
+<rect x="274.667" y="10" width="166" height="62" rx="6" fill="#f4f6f9" stroke="#999999"/>
+<text x="357.667" y="36" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Adapter</text>
+<text x="357.667" y="58" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">a Raspberry Pi Pico</text>
+<path d="M445.667 41H534.333" stroke="#191919" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="490" y="31" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">battery cable</text>
+<text x="490" y="60" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">5 V, data</text>
+<rect x="539.333" y="10" width="166" height="62" rx="6" fill="#f4f6f9" stroke="#999999"/>
+<text x="622.333" y="36" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">Microcontroller</text>
+<text x="622.333" y="58" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">its loader asks</text>
+<path d="M710.333 41H799" stroke="#191919" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="754.667" y="31" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">SPI</text>
+<text x="754.667" y="60" font-size="13" fill="#666666" font-weight="400" text-anchor="middle"></text>
+<rect x="804" y="10" width="166" height="62" rx="6" fill="#f4f6f9" stroke="#999999"/>
+<text x="887" y="36" font-size="16" fill="#191919" font-weight="600" text-anchor="middle">FPGA</text>
+<text x="887" y="58" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">its first design</text>
+<text x="10" y="112" font-size="15" fill="#191919" font-weight="600" text-anchor="start">Flash of the microcontroller, 512 KB</text>
+<rect x="11" y="124" width="28" height="62" rx="3" fill="#d9dde2" stroke="#999999" stroke-width="1.5"/>
+<text x="10" y="204" font-size="13" fill="#666666" font-weight="400" text-anchor="start">Loader, 16 KB</text>
+<rect x="41" y="124" width="223" height="62" rx="3" fill="#d3e5fa" stroke="#257de0" stroke-width="1.5"/>
+<text x="152.5" y="151" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">Program</text>
+<text x="152.5" y="172" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">place A, 120 KB</text>
+<rect x="266" y="124" width="223" height="62" rx="3" fill="#fff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="377.5" y="151" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">Program</text>
+<text x="377.5" y="172" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">place B, 120 KB</text>
+<rect x="491" y="124" width="234.25" height="62" rx="3" fill="#d3e5fa" stroke="#257de0" stroke-width="1.5"/>
+<text x="608.125" y="151" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">Its calibration</text>
+<text x="608.125" y="172" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">126 KB</text>
+<rect x="727.25" y="124" width="234.25" height="62" rx="3" fill="#fff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="844.375" y="151" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">Its calibration</text>
+<text x="844.375" y="172" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">126 KB</text>
+<rect x="963.5" y="124" width="5.5" height="62" rx="3" fill="#d9dde2" stroke="#999999" stroke-width="1.5"/>
+<text x="970" y="204" font-size="13" fill="#666666" font-weight="400" text-anchor="end">What the wearer has set, 4 KB</text>
+<text x="10" y="240" font-size="15" fill="#191919" font-weight="600" text-anchor="start">Flash of the FPGA, 16 MB</text>
+<rect x="11" y="252" width="238" height="62" rx="3" fill="#d9dde2" stroke="#999999" stroke-width="1.5"/>
+<text x="130" y="279" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">First design</text>
+<text x="130" y="300" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">4 MB</text>
+<rect x="251" y="252" width="358" height="62" rx="3" fill="#d3e5fa" stroke="#257de0" stroke-width="1.5"/>
+<text x="430" y="279" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">Big design</text>
+<text x="430" y="300" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">slot 1, 6 MB</text>
+<rect x="611" y="252" width="358" height="62" rx="3" fill="#fff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="790" y="279" font-size="15" fill="#191919" font-weight="400" text-anchor="middle">Big design</text>
+<text x="790" y="300" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">slot 2, 6 MB</text>
+<rect x="10" y="341" width="22" height="15" rx="3" fill="#d3e5fa" stroke="#257de0" stroke-width="1.5"/>
+<text x="40" y="354" font-size="14" fill="#191919" font-weight="400" text-anchor="start">In use now</text>
+<rect x="150" y="341" width="22" height="15" rx="3" fill="#fff" stroke="#f47230" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="180" y="354" font-size="14" fill="#191919" font-weight="400" text-anchor="start">Takes the next update, then they change over</text>
+<rect x="510" y="341" width="22" height="15" rx="3" fill="#d9dde2" stroke="#999999" stroke-width="1.5"/>
+<text x="540" y="354" font-size="14" fill="#191919" font-weight="400" text-anchor="start">No update touches it</text>
+</svg>

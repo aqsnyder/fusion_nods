@@ -3,11 +3,11 @@
 #   pip install --no-deps -r hw/requirements-spice.txt
 # To upgrade, change the tags or commits here and let CI run.
 kicad-part-importer @ git+https://github.com/aqsnyder/kicad-part-importer@v0.1.0
-# v0.2.0 and the plated slots of a USB-C socket's shell (https://github.com/aqsnyder/kicad-fab-package/pull/5).
-# Back to a tag when that is merged and released.
+# v0.2.0 and the plated slots of a USB-C socket's shell (https://github.com/aqsnyder/kicad-fab-package/pull/5, merged).
+# Back to a tag when there is a release with it.
 kicad-fab-package[toml] @ git+https://github.com/aqsnyder/kicad-fab-package@8863cecff4d0b211c834cdb91726415d2dc26c2b
 # 0.1.0, parts that stand out past the board's edge (https://github.com/aqsnyder/kicad-assembly-kit/pull/1) and A2 pages
-# for board A (https://github.com/aqsnyder/kicad-assembly-kit/pull/2, which holds the first one too).
+# for board A (https://github.com/aqsnyder/kicad-assembly-kit/pull/2, which holds the first one too). Merged, not released yet.
 kicad-assembly-kit @ git+https://github.com/aqsnyder/kicad-assembly-kit@3862ab6e7de4bf22be6839b789164acc3ef2ca06
 # 0.2.0, the tool that was called kicad-loop-inductance. It has no tags.
 kicad-physics @ git+https://github.com/aqsnyder/kicad-physics@73ea787b72e99aabc362b2c6e973f926e74d0e93

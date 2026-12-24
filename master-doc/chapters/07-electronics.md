@@ -403,7 +403,7 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 <div class="new"></div>
 
-{{ fig("docs/assets/img/gateware/screens.jpg", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=1.75) }}
+{{ fig("docs/assets/img/gateware/screens.jpg", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=1.55) }}
 
 <div class="four">
 
@@ -453,6 +453,33 @@ They come one after the other in the same line. The lower button goes on to the 
 
 <div class="new"></div>
 
+## Updates without opening the goggle
+
+<div class="split">
+<div>
+
+The goggle is sealed, so new software comes in through the battery's socket. The adapter, a Raspberry Pi Pico 2 with a diode and a socket like the pack's, takes the pack's place at the end of the battery cable, and a program on a computer has the rest (D-91). No board had to change for it.
+
+**What works stays until the new one has proved itself** (D-89). Both chips have room for two versions. An update goes where nothing is in use, counts when all of it has arrived, and is on trial until both eyes have had a picture for ten seconds.
+
+</div>
+<div>
+
+**A small first design in the FPGA** opens the way to its flash memory, which nothing else can reach, and then has it load the big design (D-90). It lies in a part of the memory that is locked while anything is written.
+
+**A program alone takes 3.4 seconds,** a new design for the FPGA 2.7 to 5.2 minutes, most of it on the socket's two data lines.
+
+**All of it is simulated,** with the real program of the loader, of the adapter and of the computer. Next it has to be tried on a development kit (Q-97).
+
+</div>
+</div>
+
+{{ fig("docs/assets/img/firmware/update.svg", "The way of an update, and what lies in the two flash memories.", height=2.45) }}
+
+{{ page_table("docs/firmware.md", "Updates without opening the goggle", cls="tight") }}
+
+<div class="new"></div>
+
 ## Inside the microcontroller
 
 <div class="split">
@@ -471,13 +498,14 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 {{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
 
-### Five mistakes came out, all corrected
+### Nine mistakes came out, all corrected
 
 - The settings were written into the flash every six seconds. After some 2,000 hours that would have worn it out.
 - Erasing an old page of them held up everything for 22 ms, longer than a picture.
 - A single flash of light, such as a shot, made the next picture ten times too dark.
 - Just after the start the battery's sign promised four times too many hours.
 - In great cold its clock runs slow, and the last numbers for each picture came too late. Now it keeps time by the FPGA's pictures.
+- Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a battery whose plug bounces could be taken for the adapter.
 
 </div>
 </div>
@@ -489,7 +517,6 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 ## What still has to be written
 
-- **An update of the closed goggle.** The loader that the microcontroller's maker built in can't use the battery socket's data lines, so it takes a way of our own (Q-93).
 - **The links** to cameras and screens and the way into the memory chip. They are ready-made blocks of the FPGA's maker, put in with its design tool.
 - **Perhaps a correction for every pixel,** if a warm sensor shows a pattern of its own (Q-87).
 
