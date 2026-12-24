@@ -25,7 +25,7 @@ paid. Low and High are for the whole line.
 | Boards C and D, screen adapter, screen cable, first spin | 1 | 380 | 620 | Prototype | [E] |
 | Microcontroller, motion sensor, small parts, infrared lamp | 1 | 120 | 200 | Prototype | [E] |
 | Battery pack, cells, charger | 1 | 60 | 120 | Prototype | [E] |
-| Printed housing, latency rig | 1 | 200 | 400 | Prototype | [E] |
+| Printed housing, latency rig, things for the trials | 1 | 200 | 400 | Prototype | [E] |
 | Calibration kit: two small cameras, Raspberry Pi 5, board, stand | 1 | 230 | 310 | Prototype | [E] |
 | **Prototype subtotal** | | **3,291** | **4,670** | | |
 | Teledyne FLIR Boson+ 640, 50 degree lens | 1 | 5,580 | 6,700 | Final | [V] |
@@ -44,7 +44,7 @@ paid. Low and High are for the whole line.
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
 professional-grade core is **$17-21k**, of which about **$3.8-5.4k** (with contingency) is spent before the Boson+ has to
-be ordered.
+be ordered. It doesn't have to be spent at once: [the first step](bench.md#what-to-buy-first), the camera with three lenses on a Raspberry Pi, is *$330 to $830* and shows whether the night picture is good enough.
 
 **About $4,000 of that is what any climate and 20 m of water cost** ([toughness](toughness.md)). Until 2026-12-23 it was $13-16k. The windows come to $564 with zinc selenide before the thermal
 lens or $2,075 with germanium (Q-76), the battery case is metal, there are 23 metal parts instead of 15, and every joint has its O-ring.

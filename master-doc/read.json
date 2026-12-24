@@ -10,7 +10,7 @@
   },
   "docs/cost.md": {
    "on": "2026-12-24",
-   "version": "591056990ad7222d"
+   "version": "8f1ac90776afc7fe"
   },
   "docs/firmware.md": {
    "on": "2026-12-24",
@@ -46,7 +46,7 @@
   },
   "docs/processing.md": {
    "on": "2026-12-24",
-   "version": "f1db1c87be83ff73"
+   "version": "e65ca075a1f55d66"
   },
   "docs/roadmap.md#0B: layout before buying (D-26)": {
    "on": "2026-12-24",
@@ -80,7 +80,7 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-24",
-   "version": "abfa7059e665a781"
+   "version": "533b48b6ff247eec"
   },
   "docs/picture-path.md": {
    "on": "2026-12-24",
@@ -88,7 +88,7 @@
   },
   "docs/processing.md": {
    "on": "2026-12-24",
-   "version": "f1db1c87be83ff73"
+   "version": "e65ca075a1f55d66"
   },
   "docs/requirements.md#Registration": {
    "on": "2026-12-24",
@@ -154,7 +154,7 @@
  "05": {
   "docs/cost.md": {
    "on": "2026-12-24",
-   "version": "591056990ad7222d"
+   "version": "8f1ac90776afc7fe"
   },
   "docs/display-optics.md": {
    "on": "2026-12-24",
@@ -162,7 +162,7 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-24",
-   "version": "abfa7059e665a781"
+   "version": "533b48b6ff247eec"
   },
   "docs/picture-path.md#Which lens fits": {
    "on": "2026-12-24",
@@ -196,7 +196,7 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-24",
-   "version": "abfa7059e665a781"
+   "version": "533b48b6ff247eec"
   },
   "docs/thermal.md": {
    "on": "2026-12-24",
@@ -210,7 +210,7 @@
  "07": {
   "docs/bench.md": {
    "on": "2026-12-24",
-   "version": "c150582d80a5d5e8"
+   "version": "366211019d38c9bd"
   },
   "docs/boards.md": {
    "on": "2026-12-24",
@@ -246,7 +246,7 @@
   },
   "gateware/README.md": {
    "on": "2026-12-24",
-   "version": "4d08db3274b6915c"
+   "version": "8d29adbf46e70f67"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-24",
@@ -428,11 +428,11 @@
   },
   "docs/processing.md": {
    "on": "2026-12-24",
-   "version": "f1db1c87be83ff73"
+   "version": "e65ca075a1f55d66"
   },
   "docs/requirements.md": {
    "on": "2026-12-24",
-   "version": "0f7f1adc353da8ea"
+   "version": "8f5c924b70c03e12"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-24",
@@ -446,7 +446,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-24",
-   "version": "7f443977003e3ed3"
+   "version": "3aef33d387418649"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-24",
@@ -474,9 +474,13 @@
   }
  },
  "14": {
+  "docs/bench.md#What it takes": {
+   "on": "2026-12-24",
+   "version": "82beb25cad1ce65b"
+  },
   "docs/cost.md": {
    "on": "2026-12-24",
-   "version": "591056990ad7222d"
+   "version": "8f1ac90776afc7fe"
   },
   "docs/display-optics.md#What the custom lens costs": {
    "on": "2026-12-24",
@@ -484,7 +488,7 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2026-12-24",
-   "version": "9abff8c8222e93a2"
+   "version": "396f59f9d7789f72"
   },
   "docs/part-forecast.md": {
    "on": "2026-12-24",
@@ -492,7 +496,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-24",
-   "version": "7f443977003e3ed3"
+   "version": "3aef33d387418649"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-24",
@@ -542,17 +546,21 @@
   }
  },
  "16": {
+  "docs/bench.md": {
+   "on": "2026-12-24",
+   "version": "366211019d38c9bd"
+  },
   "docs/decisions.md": {
    "on": "2026-12-24",
    "version": "f1768edcc612e154"
   },
   "docs/open-questions.md": {
    "on": "2026-12-24",
-   "version": "73a1d19b65b0842e"
+   "version": "dc42490d20a6c930"
   },
   "docs/roadmap.md": {
    "on": "2026-12-24",
-   "version": "7f443977003e3ed3"
+   "version": "3aef33d387418649"
   }
  },
  "A": {},
@@ -585,7 +593,7 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-24",
-   "version": "abfa7059e665a781"
+   "version": "533b48b6ff247eec"
   },
   "docs/mechanical.md": {
    "on": "2026-12-24",
@@ -593,7 +601,7 @@
   },
   "docs/processing.md": {
    "on": "2026-12-24",
-   "version": "f1db1c87be83ff73"
+   "version": "e65ca075a1f55d66"
   }
  }
 }

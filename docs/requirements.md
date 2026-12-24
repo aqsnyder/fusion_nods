@@ -40,7 +40,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.8 ms* in the FPGA and its links, plus what the screen adds). |
 | LAT-2 | Must | | Thermal path under 20 ms; design target *8-10 ms* with the Boson+ slaved to display sync. |
 | LAT-3 | Must | yes | No frame buffer in the low-light path to the eye. Sensors, displays and thermal core all run from one frame counter in the FPGA. |
-| LAT-4 | Must | yes | Latency is measured on the bench rig (LED and hot resistor in, photodiode on the eyepiece), not inferred. |
+| LAT-4 | Must | yes | Latency is measured on [the bench rig](processing.md#measuring-it) (a blink of light and of heat in, a photodiode at the eyepiece), not inferred. |
 | LAT-5 | Could | | Gyro reprojection of the thermal layer between thermal frames. |
 
 ## Thermal channel

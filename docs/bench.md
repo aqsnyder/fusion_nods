@@ -203,6 +203,34 @@ dfu-util -a 0 -s 0x08040000 -D bench.bin
 `bench.toml` holds only what is different from `goggle.toml`: how the motion sensor lies. A debugger on the board's four pins does the same, and it shows what the program says while it runs. A Raspberry Pi Pico with
 [debugprobe](https://github.com/raspberrypi/debugprobe) is one.
 
+## What it has to prove
+
+[Thirty requirements](requirements.md) hold for the prototype too. This is how each of them is tried, and what counts as good.
+
+| | How it is tried | Good when |
+|---|---|---|
+| **Delay** (LAT-1, LAT-3, LAT-4, Q-14) | A light blinks before the camera and hot water before the core, and a photodiode stands where the eye would be: [the rig](processing.md#measuring-it) | Light takes less than 5 ms to come through, in no case 20. An hour later it is still the same |
+| **Life size and straight** (SYS-2, DSP-1) | [The board with dots](calibration.md#on-the-bench-with-one-eye), photographed through the eyepiece and without it | Everything is within *0.1°* of where it really is |
+| **Heat on its source** (REG-1, REG-2) | The same photographs. Then a chimney or a street lamp 100 m away, and heat moved onto it with the buttons (Q-99) | Within *0.1°*, and still there after switching off and on |
+| **Low light and heat together** (SYS-3, SYS-4, SYS-6, THM-2) | The rear button through all five modes. Then without a core, while a core starts, and while its shutter clicks | Low light never stops or blinks, and the signs can be read |
+| **The core's board** (THM-4) | [Board C's own list](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md#bring-up-in-this-order) | Every step passed with the Boson 320, before a Boson+ comes near it |
+| **Camera** (LL-1, Q-90, Q-96, Q-98) | All its rows, then only those that are shown, then longer and changed exposures | 60 whole pictures a second in all of it, 3,840 pixels wide |
+| **Lens** (LL-2, Q-34, Q-84) | Three of them: a chart by day and by 858 nm light, a ruler for the size, and the camera cold and hot | Sharp in both lights at one setting. Two of them draw alike to 5 % |
+| **Night** (LL-3, LL-4, Q-12) | A scene with a grey card by [the light of a small bulb](#light-for-the-night-test), first on a [Raspberry Pi](#what-to-buy-first) | At 10 mlux a pixel gets *6 to 8 electrons* of the card, and what gives so many stands at least 5 times above what is left of the noise, *8 to 10* are expected. At 1 mlux *about 2* |
+| **Infrared light** (LL-6) | The kit's lamp LED6, which blinks in its place, held before the camera with paper between them, in the dark, dimmed to a tenth | No bands run through the picture |
+| **Close work** (LL-7, Q-92) | Reading glasses of +2.00, +2.25 and +2.50 held before the lens | With one of them a map 45 cm ahead can be read |
+| **Dark enough** (DSP-2) | The screen at its darkest, beside white paper under 10 lux, both in one photograph | It is no brighter than the paper, which has *2.5 cd/m²* |
+| **Order of the supplies** (PWR-3) | A scope on [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md#first-power-up) and on board C, without a screen or a core: on, off, and the plug pulled | The order holds each time, whatever the program does |
+| **Aiming** (AIM-1, AIM-3, AIM-4, AIM-7) | A red dot sight on the table before the camera, at its night settings, and a warm mug behind it. Instead of a laser an infrared LED 10 m away | The dot is a point of at most 3 mrad without a halo, *6 pixels* of the screen. The outline round the mug is at most 2 mrad wide. The LED is a point too |
+
+The other six are rules for what is bought and built, with nothing to measure: SYS-5, THM-3, AIM-6 and EXP-1 to EXP-3.
+
+### Light for the night test
+
+No ordinary meter reads 10 mlux well, but distance divides light by a known number. A torch bulb goes into a box behind white paper with a hole before it. Where the meter shows 1 lux 0.5 m from
+the hole, there are 10 mlux at 5 m, and 1 mlux with a hole 3.2 times narrower. It has to be a bulb: for the same lux a white LED, which has no infrared, gives the camera only *a sixth to a fourth* of the light. With
+a bulb a grey card shines for the camera about as [grass does under a quarter moon](low-light.md#what-to-expect-at-night).
+
 ## What it takes
 
 | Part | | |
@@ -219,7 +247,28 @@ dfu-util -a 0 -s 0x08040000 -D bench.bin
 | Three push buttons, wires, a Schottky diode, and resistors: four of 1 k, two of 1.2 k and of 2.2 k, one of 10 k, 39 k and 100 k | *$20* | |
 | Bench supply for 5.3 V, 1 A | | Its current limit is used |
 
-All of it with its sources: [cost](cost.md).
+All of it with its sources: [cost](cost.md). What the trials above take besides, from the photodiode to the reading glasses, is in the row "Printed housing, latency rig, things for the trials" there.
+
+### What to buy first
+
+Not everything at once. In this order each step answers questions that decide on the next, and the cheapest step comes first. Nothing is ordered without Aaron's word.
+
+| | What | Costs | What it answers |
+|---|---|---|---|
+| **1** | The camera module, the three lenses, and a Raspberry Pi 5 with cables, card and supply, which the [calibration](calibration.md#what-it-takes) needs anyway | *$330 to $830* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), wide or sharp (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
+| **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | What such a lens looks like, and whether the custom pair is worth its price (Q-21) |
+| **3** | The used Boson 320 and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? |
+| **4** | The kit and all the rest | The rest of *$3,291 to $4,670* | Everything above |
+
+**The one part that may be gone by then is the kit.** DigiKey had 6 of them on 2026-12-24, and the next ones take 75 weeks. Its [sister with the Tz170](part-forecast.md#a-second-fpga-for-the-same-pads) then does it
+too: 22 in stock, about $400, without the cards.
+
+**The camera on a Raspberry Pi 5** needs none of our boards. The [public driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/) for the IMX585, also for the mono one, was tried there: four lanes,
+60 pictures a second. It knows five clocks (24, 27, 37.125, 72 and 74.25 MHz), and the module has to have one of them, which is worth asking together with its price.
+
+**What the goggle would make of those pictures** shows [`preview.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/preview/README.md). It takes one second of raw pictures of a scene, sends them through the
+goggle's own noise reduction, tone curve and lens map, calculated, and writes what the eye would see, as a picture and as a film. It also finds out how many electrons a pixel really gets and how far things stand above
+the noise, which is what the trial at night asks for. So Q-12 can be answered by looking, before there is an FPGA.
 
 ## What only the parts can show
 

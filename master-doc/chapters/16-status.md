@@ -1,7 +1,7 @@
 +++
 title = "Status and plan"
 lead = "The front end is nearly done: layout, model, boards, and the programs of both chips, run in simulation. The next stage is a bench prototype with one camera, one screen and a used thermal core. It is worked out down to every wire."
-reads = ["docs/roadmap.md", "docs/open-questions.md", "docs/decisions.md"]
+reads = ["docs/roadmap.md", "docs/bench.md", "docs/open-questions.md", "docs/decisions.md"]
 own_numbers = []
 +++
 <div class="two small">
@@ -40,6 +40,24 @@ own_numbers = []
 </div>
 
 <div class="new"></div>
+
+## What the bench prototype has to prove
+
+Thirty of the [requirements](#c-A) hold for the prototype too. This is how each of them is tried, and what counts as good. The other six are rules for what is bought and built.
+
+{{ page_table("docs/bench.md", "What it has to prove", cls="tight") }}
+
+<div class="keep">
+
+### What to buy first
+
+Not everything at once: each step answers questions that decide on the next, and the cheapest comes first.
+
+{{ page_table("docs/bench.md", "What to buy first", cls="tight") }}
+
+**A program shows what the goggle would make of the first camera's pictures.** It sends them through the goggle's own noise reduction, tone curve and lens map, and writes what the eye would see, so the night can be judged before there is an FPGA.
+
+</div>
 
 <div class="split">
 <div>

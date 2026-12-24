@@ -55,6 +55,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ### 1A: buy the prototype parts
 
+In [four steps](bench.md#what-to-buy-first), each of which answers questions for the next: camera and lenses on a Raspberry Pi 5, the two screens, the Boson 320 with board C, and then the kit with the rest.
+
 - [ ] Ti180 J484 development kit. DigiKey had 6 left on 2026-12-24, and the factory takes 75 weeks. The [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye too (D-88).
 - [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
 - [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three 6 mm f/1.0 M16 lenses (Q-34).
@@ -98,12 +100,13 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ### 1E: bench rig, optics and measurement
 
-- [ ] Latency rig: LED and hot resistor in front of the lenses, photodiode at the screen's lens, scope on both (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
+- [ ] [Latency rig](processing.md#measuring-it): a blink of light before the camera, hot water behind a turning disc before the core, a photodiode at the screen's lens, a scope on all of it (LAT-4). **Done when** the low-light figure is in [Processing and latency](processing.md).
 - [ ] Printed bench mount: the screen module straight behind one camera, and the Boson 31 mm beside it, as in the goggle (D-59).
 - [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
 - [x] How a goggle is calibrated: a board with dots that low light and heat both see, photographs through the eyepieces, and the program that works out the goggle's data from them. Written and tried on made-up goggles 2026-12-24 (D-94): [how it goes, and what came out](calibration.md).
 - [ ] The calibration on the bench: the board with dots made, one small camera behind the lens (REG-1, Q-99). **Done when** the program calls the second round good.
-- [ ] Night tests at known illuminance (Q-12), with a longer f/1.0 lens beside the 6 mm one, if one is found: is a narrower but sharper and brighter picture worth it (Q-78)?
+- [x] How each requirement is tried on the bench, and what counts as good. 2026-12-24: [the list](bench.md#what-it-has-to-prove).
+- [ ] Night tests [at known illuminance](bench.md#what-it-has-to-prove) (Q-12), with a longer f/1.0 lens beside the 6 mm one, if one is found: is a narrower but sharper and brighter picture worth it (Q-78)?
 - [ ] Power and temperature measurements (Q-18).
 
 ## Phase 2: order the long-lead and expensive parts
