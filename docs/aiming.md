@@ -111,7 +111,7 @@ All of this is geometry and light on paper. Nobody has looked through a sight wi
 
 | Guess | What replaces it |
 |---|---|
-| Rifle, sights and stock are simple shapes in their outer sizes, the head is one medium head | The printed goggle on the helmet, behind an unloaded rifle (Q-32) |
+| Rifle, sights and stock are simple shapes in their outer sizes, the head is one medium head | The [printed goggle](try-on.md#behind-a-rifle), behind an unloaded rifle (Q-32) |
 | How large a dot's halo gets on the sensor (AIM-4) | A bought camera module behind the sight, at each night setting |
 | How much near-infrared light the sight's coated window lets through | The same test, with and without the sight |
 | That a boar's outline is quick to read | Aim mode on the bench prototype |

@@ -44,7 +44,7 @@ The whole goggle, helmet, mount and head were put behind a rifle in 3D, with the
 
 {{ page_table("docs/aiming.md", "Which height", cls="tight") }}
 
-2.91 or 2.26 inches is the one to buy: the head stays most upright and the rifle stays clear of the goggle.
+2.91 or 2.26 inches is the one to buy: the head stays most upright and the rifle stays clear of the goggle. A [printed goggle](#c-13) shows beforehand how that works out with one's own cheek and stock.
 
 </div>
 <div>

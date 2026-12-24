@@ -1,7 +1,7 @@
 +++
 title = "Making and building it"
 lead = "Twenty-eight parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
-reads = ["docs/mechanical.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)"]
+reads = ["docs/mechanical.md", "docs/try-on.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)"]
 own_numbers = []
 +++
 ## The metal parts
@@ -32,9 +32,51 @@ The drawings of all metal parts are in [appendix F](#c-F).
 
 ## Before any metal is cut
 
-A printed set is tried on the helmet, and the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+A goggle of plastic is tried on: the next two pages. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
 
 {{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## A goggle of plastic first
+
+<div class="split">
+<div>
+
+Twelve files for a 3D printer make a goggle with the real one's outside and nothing inside. It answers what no calculation can: does it fit this wearer's face, helmet and mount, and does the wearer get behind a red dot sight with it?
+
+</div>
+<div>
+
+**It weighs what the real one will.** Slots take US nickels, 5.00 g each, until it is at 445 g. **And one can see through it.** A hole runs along each low-light camera's line. A dot that the wearer sees through it, behind an unloaded rifle, is one that the camera will see too.
+
+</div>
+</div>
+
+{{ fig("docs/assets/img/try-on/worn.png", "The printed goggle on a head with helmet and mount. The numbers are the eight things to find out, on the next page.", 9.7, height=4.75) }}
+
+<div class="new"></div>
+
+{{ page_table("docs/try-on.md", "What to find out", nth=0, cols=[0, 1, 2, 3], cls="tight") }}
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/try-on/apart.png", "Taken apart: the printed pieces, their screws, two steel rods and 39 nickels.", 5.6) }}
+
+</div>
+<div>
+
+### How it is made
+
+A script makes the files from the 3D model and compares them with it after every change: closed, printable, the same outline from the side, from ahead and from above to 0.5 mm, no two pieces in one place, the right weight and balance.
+
+{{ page_table("docs/try-on.md", "What to print", nth=0, cols=[0, 2, 3], cls="tight") }}
+
+It is about ten hours of printing and 300 g of plastic. Nobody has printed it yet.
 
 </div>
 </div>

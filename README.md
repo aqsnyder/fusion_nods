@@ -95,6 +95,7 @@ flowchart LR
 | [Electronics and boards](docs/boards.md) | The six boards, what joins them, and the KiCad tool flow |
 | [Power and battery](docs/power.md) | Power budget, rails, pack |
 | [Mechanical](docs/mechanical.md) | The Onshape model, what was checked on it, mass budget |
+| [Printed goggle to try on](docs/try-on.md) | Files for a 3D printer: the real outside, weight and balance, to try on the helmet and behind a rifle before any metal is cut |
 | [Toughness](docs/toughness.md) | Water, cold, heat, falls and vibration: what holds by calculation, what falls short, how it will be tested |
 | [Aiming with a gun](docs/aiming.md) | Red dots, iron sights and scopes through the goggle |
 | [Against the AN/PVS-31A](docs/pvs-31a.md) | Every point its maker states, met or not |

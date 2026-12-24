@@ -71,6 +71,7 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
   [Mechanical](mechanical.md) with [exploded views and films](inside.md)
 - [Toughness](toughness.md): water, cold, heat, falls, and what still falls short
 - [Aiming with a gun](aiming.md)
+- [Printed goggle to try on](try-on.md), before any metal is cut
 - [Against the AN/PVS-31A](pvs-31a.md), point by point
 - [The goggle in 3D](viewer/index.html), to turn, take apart and cut open
 - [The whole project in one PDF](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf), rebuilt after every change

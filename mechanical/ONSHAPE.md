@@ -49,6 +49,7 @@ python3 model.py mass                          # parts, masses and the centre of
 python3 export.py                              # the 3D file, which the next two read: see below
 python3 ../helmet/helmet.py --check            # does it fit on the helmet? helmet/README.md
 python3 ../aiming/aim.py --check               # a rifle with a red dot in front of it: aiming/README.md
+python3 ../try-on/tryon.py                     # the printed goggle's files; then ../try-on/bambu.py: try-on/README.md
 python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
 python3 ../strength/strength.py                # does it hold? strength/README.md, seven minutes
 python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour
@@ -69,7 +70,7 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 
 `docs/viewer/goggle.glb` holds the whole goggle: every part of the model by name and number, and the KiCad boards with every
 component. `docs/viewer/helmet.glb` holds the head, the helmet and the mount ([`helmet/`](helmet/README.md)), `rifle.glb` a rifle with a red dot sight
-([`aiming/`](aiming/README.md)). The 3D viewer, the exploded views and the films are drawn from these three, so they need neither Onshape nor KiCad.
+([`aiming/`](aiming/README.md)), `try-on.glb` the printed goggle ([`try-on/`](try-on/README.md)). The 3D viewer, the exploded views and the films are drawn from these, so they need neither Onshape nor KiCad.
 
 ```bash
 python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
@@ -78,6 +79,7 @@ cd mechanical/views && npm ci                  # once
 node draw.mjs                                  # exploded and cut views, docs/assets/img/exploded/, half a minute
 node draw.mjs --steps                          # one picture for each step of building, docs/assets/img/steps/
 node draw.mjs --views                          # what the wearer sees through a red dot sight, docs/assets/img/views/
+node draw.mjs --sets                           # the printed goggle, docs/assets/img/try-on/
 node draw.mjs --films                          # the five films and the README's moving picture, docs/assets/video/, about 40 minutes on four cores
 node draw.mjs --films --same                   # does the change show in a film at all? Films that still look the same count as up to date
 node draw.mjs --check                          # which pictures and films are older than what they are drawn from
@@ -94,8 +96,13 @@ node draw.mjs --check                          # which pictures and films are ol
 | `stage.js`, `labels.js` | How everything is drawn |
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
-After a change to the model or a board: run `export.py`, `helmet.py --check`, `draw.mjs` and `draw.mjs --steps`, and look at the result. For the films
+After a change to the model or a board: run `export.py`, `helmet.py --check`, `tryon.py`, `bambu.py`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
 `draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example).
+
+## Left for the next version
+
+- **Pod carrier FN-125:** the rooms for the heads of the two rear screws, at x ±15, break through the beam's front face by 0.15 mm and leave a knife edge there. Open them to the front, or make the beam a millimetre deeper.
+  Found while the carrier was made ready for printing (2026-12-24).
 
 ## Version log
 

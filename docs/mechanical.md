@@ -107,7 +107,7 @@ the brow the housing had to stay in front of the brim. At eye height it moves in
 
 {: .guess }
 Checked in 3D by [`helmet.py --check`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/helmet/helmet.py) on one head
-of medium size. Helmet and mount are known to 2 or 3 mm.
+of medium size. Helmet and mount are known to 2 or 3 mm. A [goggle to print and try on](try-on.md) finds out the rest.
 
 | Room | Result |
 |---|---|
@@ -161,7 +161,7 @@ The fits that decide whether the goggle works:
 | Pod carrier on the housing | Two 2 mm dowel pins, pressed into the carrier, loose by 0.04 to 0.07 mm in the housing; flat faces, screwed together | It comes off and goes back without force, and turns by no more than *7 arcminutes*. That moves both eyes' pictures alike, by 4 pixels at most |
 | O-rings of the covers | Groove 1.30 wide and 0.76 mm deep for a 1 mm ring, Ra 0.8 | Squeezed by a quarter, with room to swell |
 
-Two things to do first: print a set and try it on the helmet, and measure the bought parts in the table below. The mount shoe comes
+Two things to do first: try the [printed goggle](try-on.md) on the helmet, and measure the bought parts in the table below. The mount shoe comes
 first of these: the bridge's four threads follow its holes.
 
 ## Putting it together
@@ -221,7 +221,7 @@ Largest effect first.
 | Guess | Value used | What replaces it |
 |---|---|---|
 | Mount shoe | Screw holes *25.4 mm apart across and 19.5 mm front to back*, read off a seller's photographs to 0.5 mm. The four threads of the bridge follow them | The shoe in hand, before the bridge is cut (Q-32) |
-| Clearance to helmet, mount and face | *13 mm to the brim, 2.6 mm to the nose*, from a modelled helmet on one medium head | A printed goggle on the real helmet (Q-32) |
+| Clearance to helmet, mount and face | *13 mm to the brim, 2.6 mm to the nose*, from a modelled helmet on one medium head | The [printed goggle](try-on.md) on the real helmet (Q-32) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series | The lens in hand (Q-34) |
 | Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |

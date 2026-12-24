@@ -81,7 +81,8 @@ newest program that isn't called back, and that has either shown a picture (a ma
 made before it starts). If there is none it takes the newest that is whole.
 
 **How the two talk.** The adapter is a piece of memory with the address 0x4e. The goggle writes a question there and looks until the answer lies in it; the Pico hands both on over USB and understands neither.
-[`loader/wire.h`](loader/wire.h) and [`loader/wire.c`](loader/wire.c) say what stands where. Nothing is signed: whoever holds the goggle can put a program in.
+[`loader/wire.h`](loader/wire.h) and [`loader/wire.c`](loader/wire.c) say what stands where. Nothing is signed: whoever holds the goggle can put a program in. A goggle for sale would need a loader that checks a signature, and
+that before the first one is closed (D-91).
 
 **The loader is there for good.** Whatever it needs of `drivers/` and `port/` is built into it, so a later change there reaches new boards only. If a new program should ever need another board or another language on the
 line, `BOARD` and `LOADER_VERSION` in `wire.h` say so, and `update.py` refuses before anything is written.

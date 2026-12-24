@@ -1,0 +1,215 @@
+{
+ "pieces": [
+  {
+   "file": "head.stl",
+   "name": "Sensor head",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    103,
+    51,
+    28
+   ],
+   "cm3": 68.7,
+   "g": 85.2,
+   "nickels": 21,
+   "supports": false
+  },
+  {
+   "file": "chin.stl",
+   "name": "Chin, below the head",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    96,
+    32,
+    12
+   ],
+   "cm3": 18.7,
+   "g": 23.2,
+   "nickels": 20,
+   "supports": false
+  },
+  {
+   "file": "carrier.stl",
+   "name": "Pod carrier",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    100,
+    36,
+    12
+   ],
+   "cm3": 5.3,
+   "g": 6.6,
+   "nickels": 0,
+   "supports": true
+  },
+  {
+   "file": "bridge.stl",
+   "name": "Mount bridge",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    37,
+    56,
+    38
+   ],
+   "cm3": 13.1,
+   "g": 16.2,
+   "nickels": 0,
+   "supports": true
+  },
+  {
+   "file": "shoe.stl",
+   "name": "Mount shoe",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    31,
+    40,
+    9
+   ],
+   "cm3": 4.7,
+   "g": 5.8,
+   "nickels": 0,
+   "supports": true
+  },
+  {
+   "file": "plug.stl",
+   "name": "Battery plug",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    26,
+    18,
+    31
+   ],
+   "cm3": 3.6,
+   "g": 4.4,
+   "nickels": 0,
+   "supports": true
+  },
+  {
+   "file": "pod.stl",
+   "name": "Pod",
+   "copies": 2,
+   "of": "PLA",
+   "size": [
+    44,
+    49,
+    32
+   ],
+   "cm3": 32.1,
+   "g": 39.9,
+   "nickels": 6,
+   "supports": false
+  },
+  {
+   "file": "eyecup.stl",
+   "name": "Eyecup",
+   "copies": 2,
+   "of": "TPU",
+   "size": [
+    44,
+    44,
+    15
+   ],
+   "cm3": 3.0,
+   "g": 3.6,
+   "nickels": 0,
+   "supports": false
+  },
+  {
+   "file": "flap-hole.stl",
+   "name": "Flap with the 1.5 mm hole",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    26,
+    32,
+    8
+   ],
+   "cm3": 1.1,
+   "g": 1.3,
+   "nickels": 0,
+   "supports": true
+  },
+  {
+   "file": "flap-near.stl",
+   "name": "Flap of the near lens",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    26,
+    32,
+    9
+   ],
+   "cm3": 0.9,
+   "g": 1.1,
+   "nickels": 0,
+   "supports": true
+  },
+  {
+   "file": "pack.stl",
+   "name": "Battery pack",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    107,
+    37,
+    99
+   ],
+   "cm3": 93.6,
+   "g": 116.0,
+   "nickels": 72,
+   "supports": true
+  },
+  {
+   "file": "camera-ring.stl",
+   "name": "Ring for an endoscope",
+   "copies": 1,
+   "of": "PLA",
+   "size": [
+    19,
+    19,
+    10
+   ],
+   "cm3": 2.0,
+   "g": 2.5,
+   "nickels": 0,
+   "supports": false
+  }
+ ],
+ "goggle": {
+  "without": 252,
+  "nickels": 39,
+  "g": 447,
+  "ahead": 67,
+  "up": -2
+ },
+ "pack": {
+  "nickels": 72,
+  "room": 152
+ },
+ "sees": [
+  6.8,
+  5.6,
+  6.2,
+  6.2
+ ],
+ "sight": {
+  "2.91": [
+   0,
+   20,
+   5
+  ],
+  "2.26": [
+   5,
+   20,
+   5
+  ],
+  "1.93": null,
+  "1.57": null
+ }
+}

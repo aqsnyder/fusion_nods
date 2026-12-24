@@ -458,7 +458,7 @@ They come one after the other in the same line. The lower button goes on to the 
 <div class="split">
 <div>
 
-The goggle is sealed, so new software comes in through the battery's socket. The adapter, a Raspberry Pi Pico 2 with a diode and a socket like the pack's, takes the pack's place at the end of the battery cable, and a program on a computer has the rest (D-91). No board had to change for it.
+The goggle is sealed, so new software comes in through the battery's socket. The adapter, a Raspberry Pi Pico 2 with a diode and a socket like the pack's, takes the pack's place at the end of the battery cable, and a program on a computer has the rest (D-91). No board had to change for it. Nothing is signed.
 
 **What works stays until the new one has proved itself** (D-89). Both chips have room for two versions. An update goes where nothing is in use, counts when all of it has arrived, and is on trial until both eyes have had a picture for ten seconds.
 
