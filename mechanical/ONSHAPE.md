@@ -110,6 +110,8 @@ After a change to the model or a board: run `export.py`, `helmet.py --check`, `t
 - **Image sensor on board B:** by the package drawing in Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 54, read 2026-12-24) it is 2.62 ±0.2 mm high, here 2.0. The camera cell's
   room for it ends 2.6 mm above the board, so the cell would stand on the cover glass. Make it 3.2 mm: 0.8 mm of the cell's rear plate are left behind the lens. The picture falls 0.92 ±0.1 mm above the board, where
   `lens_front` in `layout.py` assumes 1.5, so the lens stands 0.6 mm further back. Board B's stand-in in `hw/tools/standins.py` gets the same height.
+- **A soft pad on the image sensor's rim:** a frame of 0.5 mm on the ceramic round the cover glass, 95 mm², against the floor of the same room. The heat then leaves the sensor straight into its cell and not only through board B: it would stand
+  *2 °C* above the housing instead of 5, calculated as in `heat/`. On a warm night that takes away a quarter of the electrons that the warmth adds (Q-87). It has to be a pad without silicone oil, because the glass lies beside it.
 
 ## Version log
 

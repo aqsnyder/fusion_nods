@@ -7,18 +7,18 @@ The whole head unit in 2.3 million cells of 0.5 mm: heat where the parts make it
 
 ```bash
 python3 -m venv ~/heat && ~/heat/bin/pip install manifold3d numpy scipy pyamg matplotlib pillow requests
-~/heat/bin/python mechanical/heat/heat.py       # about a quarter of an hour: results.json and docs/assets/img/heat.png
+~/heat/bin/python mechanical/heat/heat.py       # about ten minutes on four cores: results.json and docs/assets/img/heat.png
 ```
 
-It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
+It takes the shapes from Onshape, with the same access as `mechanical/onshape/`. Four calculations run side by side and take up to 3 GB of memory each.
 
 ## What goes in
 
 | Heat | W | From |
 |---|---|---|
 | Thermal core | 1.0 | Maker |
-| Both image sensors, their regulators | 0.8, 0.2 | [Power budget](../../docs/power.md), upper end, *estimate* |
-| FPGA, memory, microcontroller | 1.9, 0.4, 0.15 | The same |
+| Both image sensors, their regulators | 1.8, 0.3 | Their highest currents, page 15 of Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) |
+| FPGA, memory, microcontroller | 1.9, 0.4, 0.15 | [Power budget](../../docs/power.md), upper end, *estimate* |
 | Seven converters | 1.0 | The same |
 | Both screens, a night picture; all white | 2.0; 3.2 | The same |
 | Their supplies, a night picture; all white | 0.4; 1.0 | Simulated in `hw/display-board` |
@@ -34,6 +34,8 @@ It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
 | Rubber and plastic | 0.2 | Handbook |
 | Cables | 5 | *Estimate* |
 | Air in narrow gaps, with the radiation across | 0.05 | *Estimate* |
+| Gaps narrower than a cell: image sensor to its cell 0.3 mm, board B to the housing 0.2, board D to the pod 0.5, thermal core to the housing 0.1 | 0.026, and radiation | As drawn |
+| Polyimide film before board B, clamped dry | 0.6, and 0.5 cm²K/W on each face | Maker, *estimate* |
 
 | Outside | | From |
 |---|---|---|
@@ -47,8 +49,10 @@ Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outsi
 ## What to know about it
 
 - **0.5 mm is needed.** With cells of 0.8 mm some gaps close, and one pod came out 1 °C warmer than the other.
-- **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.4 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
+- **Even so the cells close gaps that are narrower.** Until 2026-12-24 the image sensors touched the metal round them in this calculation and came out *4 °C* too cool. `JOINTS` in `heat.py` holds such gaps back; a new part
+  that stands less than 0.5 mm from another needs a line there, if heat goes that way.
+- **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.5 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
-- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 22.4 °C of warming make a screen of 71 °C.
+- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.1 °C of warming make a screen of 73 °C.
 - **It leaves out** the sun, which can add *10 to 20 °C* to anything black, and the helmet mount, which takes a little heat away.
-- **A heater in the machined housing replaces it:** 7.8 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).
+- **A heater in the machined housing replaces it:** 8.9 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).

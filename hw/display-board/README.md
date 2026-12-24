@@ -126,6 +126,9 @@ The converters lose about *0.5 W* on an all-white picture at full brightness, 0.
 | All white without end, still air at 40 C | 86 C |
 | All white without end, soft pads on the back to a pod at 64 C (24 C above still air, *estimate*) | 81 C |
 
+The [calculation of the whole goggle](../../mechanical/heat/README.md) came later. It puts the pods *23 C* above still air with a night picture and *31 C* with an all-white one, so the
+last case would be *7 C* warmer. Before that the firmware dims the screens.
+
 The screen's aluminium carrier has three ribs that press soft pads (t-Global TG-A6200, 0.8 mm squeezed) on the bare back,
 behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.7 W/K*. The case takes a seventh of that,
 100 W/m2K averaged over the face. Keep the back free of parts and test points there: x 11.2 to 16.5 mm with z -11.7 to

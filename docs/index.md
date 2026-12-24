@@ -53,7 +53,7 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 | Low light | IMX585 mono: clean at a quarter moon, grainy in clear starlight | [Worked out](low-light.md#what-to-expect-at-night), with [noise reduction in simulation](picture-path.md#by-starlight); to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 8-10 ms thermal | The FPGA's part, less than 0.4 ms, is [simulated](picture-path.md); the rest is an estimate |
 | Head-unit mass under 450 g | 445 g as modelled, 446-456 g with coating and adhesive | Estimate, from [the modelled parts](mechanical.md) |
-| Battery life 8 h or more | 8.6-11.4 h on four 21700 cells, infrared light off | Estimate |
+| Battery life 8 h or more | 7.7-10.5 h on four 21700 cells, infrared light off | Estimate |
 | 20 m of water for 2 hours, -40 to 49 °C | Every part holds 2.4 times the water's load or more; the screens below -20 °C are open | [Simulated](toughness.md), nothing tested |
 | Aiming through a rifle's red dot sight | Lines up at every usual mount height | [Calculated](aiming.md) |
 | Parts cost | $17-21k programme with ready-made pancake lenses; a custom pair adds *$10-18k* | [Estimate](cost.md), from checked prices and a rule of thumb |

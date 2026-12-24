@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """How warm does the goggle get? The whole head unit in cells of 0.5 mm: heat where the parts make it, conduction through what is there, and air.
 
-    python3 mechanical/heat/heat.py            # every case: results.json beside this file, and docs/assets/img/heat.png; about a quarter of an hour
+    python3 mechanical/heat/heat.py            # every case: results.json beside this file, and docs/assets/img/heat.png; about ten minutes on four cores
 
 The parts come from Onshape as they are drawn. Each cell gets the conductivity of its part. Where a ball of 2.5 mm radius gets to from outside,
-air and radiation carry the heat off; the narrow gaps between, such as the one between the pods and the housing, hold still air.
+air and radiation carry the heat off; the narrow gaps between, such as the one between the pods and the housing, hold still air. JOINTS are the gaps that
+are narrower than a cell.
 README.md says which numbers are the makers' and which are estimates.
 
 Needs Onshape access as mechanical/onshape/seal.py does, and manifold3d, numpy, scipy, pyamg, matplotlib and Pillow.
 """
+import concurrent.futures as cf
 import json
+import multiprocessing
 import pathlib
 import sys
 
@@ -42,8 +45,18 @@ STUFF = [
     (WIRES, "Pod cable, ", "Camera flex", "Board C", "Flat cable", "Battery wires", "Battery cable", "Light wires", "Screen tail"),
 ]
 MIXED = 15.0, 2.2           # a chip or connector on its solder
-# W in the parts whose names start so, shared by their volume: the upper end of the budget in docs/power.md
-INSIDE = {"Thermal core": 1.0, "Image sensor IMX585": 0.8, "Sensor regulator": 0.2, "Ti180 FPGA": 1.9, "LPDDR4": 0.4, "Microcontroller": 0.15, "Converter": 1.0}
+
+
+def gap(mm):
+    """m2K/W across still air, with the radiation."""
+    return 1 / (0.026 / (mm * 1e-3) + 6)
+
+
+# Between parts whose names start so, where cells of 0.5 mm would let them touch: the gaps as they are drawn, and a film that is clamped dry holds back on both faces, too
+JOINTS = [("Image sensor", ("Camera cell", "Insulating thermal film"), gap(0.3)), ("Board B", "Sensor housing", gap(0.2)), ("Board D", "Pod body", gap(0.5)), ("Thermal core", "Sensor housing", gap(0.1)),
+          ("Insulating thermal film", ("Board B", "Camera cell"), 0.5e-4), ("Board B", "Camera cell", 0.1e-3 / 0.6 + 1e-4)]
+# W in the parts whose names start so, shared by their volume: the upper end of the budget in docs/power.md, and for the cameras Sony's highest currents
+INSIDE = {"Thermal core": 1.0, "Image sensor IMX585": 1.8, "Sensor regulator": 0.3, "Ti180 FPGA": 1.9, "LPDDR4": 0.4, "Microcontroller": 0.15, "Converter": 1.0}
 NIGHT, WHITE = {"Screen, 1.03": 2.0, "Screen supply converter": 0.24, "Supply inductor": 0.16}, {"Screen, 1.03": 3.2, "Screen supply converter": 0.6, "Supply inductor": 0.4}
 LIGHTS = {"Infrared LED": 2.7, "Light driver": 0.35, "Driver inductor": 0.15}       # 4.2 W go in, a third leaves as light
 CASES = {"night picture, still air": (INSIDE | NIGHT, "still air"), "night picture, 1 m/s": (INSIDE | NIGHT, "air at 1 m/s"), "all white, still air": (INSIDE | WHITE, "still air"), "night picture and both lights, still air": (INSIDE | NIGHT | LIGHTS, "still air")}
@@ -121,14 +134,19 @@ class Cells:
     def between(self):
         """W/K from cell to cell."""
         import scipy.sparse as sp
-        n = int(self.inside.sum())
+        n, side = int(self.inside.sum()), CELL * 1e-3
         rows, cols, vals, diag = [], [], [], np.zeros(n)
+        joints = [[[i + 1 for i, name in enumerate(self.names) if name.startswith(start)] for start in q[:2]] + [q[2]] for q in JOINTS]
         for axis, k in ((2, self.k[0]), (1, self.k[1]), (0, self.k[2])):
             a, b = [slice(None)] * 3, [slice(None)] * 3
             a[axis], b[axis] = slice(None, -1), slice(1, None)
             a, b = tuple(a), tuple(b)
             both = self.inside[a] & self.inside[b]
-            g = 2 / (1 / k[a][both] + 1 / k[b][both]) * CELL * 1e-3
+            g = 2 / (1 / k[a][both] + 1 / k[b][both]) * side
+            one, other = self.cells[a][both], self.cells[b][both]
+            for here, there, holds in joints:
+                on = np.isin(one, here) & np.isin(other, there) | np.isin(one, there) & np.isin(other, here)
+                g[on] = 1 / (1 / g[on] + holds / side ** 2)
             i, j = self.number[a][both], self.number[b][both]
             rows += [i, j]
             cols += [j, i]
@@ -214,7 +232,7 @@ def sheet(c, t, heat, out):
         ax.annotate(f"{text} {c.of(t, *([part] if isinstance(part, str) else part)):.0f} K", tip, place, fontsize=10.5, color="#1d1d1b", ha="center", va="center",
                     arrowprops={"arrowstyle": "-", "color": "#4a4a46", "lw": 0.8, "shrinkA": 2, "shrinkB": 0})
     tell(axes[0], "screen", "Screen, 1.03", (eye + 10, v["disp_plane"] + 1), (eye + 41, 26))
-    tell(axes[0], "thermal core", "Thermal core", (0, v["boson_rear"] + 8), (0, 32))
+    tell(axes[0], "thermal\ncore", "Thermal core", (0, v["boson_rear"] + 8), (0, 32))
     tell(axes[0], "camera", "Image sensor IMX585", (eye - 1, v["rear"] + 12), (eye + 38, 96))
     tell(axes[0], "housing", "Sensor housing", (-44, v["rear"] + 20), (-66, 98))
     tell(axes[1], "screen", "Screen, 1.03", (v["disp_plane"] + 1, 8), (24, 40))
@@ -232,19 +250,31 @@ SHOW = {"screens": "Screen, 1.03", "board D": "Board D", "pods": ("Pod body", "P
         "FPGA": "Ti180", "memory": "LPDDR4", "converters": "Converter"}
 
 
-def main():
-    c = Cells(goggle())
-    out = {"cells, million": round(float(c.inside.sum()) / 1e6, 2), "air reaches, cm2": round(float(c.skin.sum()) / 100), "K above the air": {}, "cold start, K above the first moment": {}}
-    print(out, flush=True)
-    for name, (heat, air) in CASES.items():
+COLD = {"screens, from the electronics alone": INSIDE, "screens, for each watt on each screen's carrier": {"Display carrier": 2.0}}      # any heater is a sum of the two
+
+
+def case(name):
+    c = GOGGLE
+    if name in COLD:
+        out = {f"{s} s": round(c.of(t, "Screen, 1.03"), 2) for s, t in c.start(COLD[name], -40, 300)}
+    else:
+        heat, air = CASES[name]
         t, h = c.steady(heat, air)
-        out["K above the air"][name] = {"heat, W": round(sum(heat.values()), 1), "given off, W/m2K": round(h, 1)} | {n: round(c.of(t, *([k] if isinstance(k, str) else k)), 1) for n, k in SHOW.items()}
-        print(name, out["K above the air"][name], flush=True)
+        out = {"heat, W": round(sum(heat.values()), 1), "given off, W/m2K": round(h, 1)} | {n: round(c.of(t, *([k] if isinstance(k, str) else k)), 1) for n, k in SHOW.items()}
         if name == next(iter(CASES)):
             sheet(c, t, sum(heat.values()), HERE.parents[1] / "docs/assets/img/heat.png")
-    for name, heat in {"screens, from the electronics alone": INSIDE, "screens, for each watt on each screen's carrier": {"Display carrier": 2.0}}.items():      # any heater is a sum of the two
-        out["cold start, K above the first moment"][name] = {f"{s} s": round(c.of(t, "Screen, 1.03"), 2) for s, t in c.start(heat, -40, 300)}
-        print(name, out["cold start, K above the first moment"][name], flush=True)
+    print(name, out, flush=True)
+    return out
+
+
+def main():
+    global GOGGLE
+    c = GOGGLE = Cells(goggle())
+    out = {"cells, million": round(float(c.inside.sum()) / 1e6, 2), "air reaches, cm2": round(float(c.skin.sum()) / 100)}
+    print(out, flush=True)
+    with cf.ProcessPoolExecutor(4, multiprocessing.get_context("fork")) as pool:        # each takes up to 3 GB
+        found = dict(zip([*CASES, *COLD], pool.map(case, [*CASES, *COLD])))
+    out |= {"K above the air": {n: found[n] for n in CASES}, "cold start, K above the first moment": {n: found[n] for n in COLD}}
     (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

@@ -45,7 +45,7 @@ W25Q128JWPIQ,Winbond flash,-40,85,https://www.lcsc.com/product-detail/C2689660.h
 STM32G474CEU6,ST microcontroller,-40,85,https://www.lcsc.com/product-detail/C1235412.html,
 LSM6DSV16XTR,ST motion sensor,-40,85,https://www.digikey.com/en/products/detail/stmicroelectronics/LSM6DSV16XTR/16841908,
 SG-210STF 27.0000ML3,"Epson clock, 27 MHz",-40,85,https://www.digikey.com/en/products/detail/epson/SG-210STF-27-0000ML3/4437338,
-IMX585AAMJ1-C,Sony image sensor,-30,85,https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf,"Stored at -40 °C. Once on, it stands 21 °C above the air around the goggle (docs/toughness.md)"
+IMX585AAMJ1-C,Sony image sensor,-30,85,https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf,"Stored at -40 °C. Once on, it stands 29 °C above the still air around the goggle (docs/toughness.md)"
 TPSM82903SISR,Texas Instruments TPSM82903,-40,125,https://www.ti.com/product/TPSM82903,
 TPS2121RUXR,Texas Instruments TPS2121,-40,125,https://www.ti.com/product/TPS2121,
 TPS22919DCKR,Texas Instruments TPS22919,-40,105,https://www.ti.com/product/TPS22919,

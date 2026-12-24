@@ -204,12 +204,12 @@ To get at the core later, both pods come off first with their carrier, by four s
 
 ## How warm it gets
 
-The whole outside is the heat sink. In still air the housing stands *21 °C* and the screens *22 °C* above the air around them with a night picture, *13 and 14 °C* in a light breeze. The whole table, with
+The whole outside is the heat sink. In still air the housing and the screens stand *24 °C* above the air around them with a night picture, *15 °C* in a light breeze. The whole table, with
 what each part allows, is on [Toughness](toughness.md#cold-and-heat). It comes from a [calculation of the whole head unit](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)
-in 2.3 million cells; a 7.8 W heater in the machined housing and a few thermocouples will replace it.
+in 2.3 million cells; an 8.9 W heater in the machined housing and a few thermocouples will replace it.
 
 - **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. Without the pads the converter for the FPGA's core was simulated at *114 °C*; 105 °C is allowed (Q-60).
-- **The cameras** give off about 1 W each. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
+- **The cameras** give off about 1 W each, and their sensors stand *5 °C* above the housing. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
 - **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).
 

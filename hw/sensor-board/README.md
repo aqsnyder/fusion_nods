@@ -96,6 +96,9 @@ The board gives off *1.0 W* at Sony's highest currents, and **it needs the camer
 | Hanging in 40 °C still air | *164 °C* | *168 °C* |
 | Front clamped to a cell at 45 °C | *55 °C* | *61 °C* |
 
+The clamped case takes a guess for the joint. With the film and the gaps as drawn the [calculation of the whole goggle](../../mechanical/heat/README.md) puts the sensor
+only *5 °C* above the housing.
+
 So never run it bare on the bench at full rate for long. In the goggle model the cell bears on the board's whole
 front face around the sensor, 189 mm2, through a 0.1 mm insulating thermal film. Don't leave the film out: there are live tracks under
 the solder mask there. The real temperature is still to be measured (Q-52). A hot sensor is also a noisy one: by [ZWO's measurement](https://www.zwoastro.com/product/asi585mc-mm-pro/)
