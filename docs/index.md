@@ -49,7 +49,7 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 | Target | Design figure | Status |
 |---|---|---|
 | Thermal 640x512 at 60 Hz | Boson+ 640, 50 degree lens | Chosen, not ordered |
-| Field of view | 72 x 45 degrees low light, 50 x 40 degrees thermal | From the ray trace and the lenses' data sheets. A [shorter lens](low-light.md#the-lens) shows 72 x 50 and gathers less light |
+| Field of view | 72 x 45 degrees low light, 50 x 40 degrees thermal | Ray trace and data sheets. A [shorter lens](low-light.md#the-lens) shows 72 x 50 but gathers less light |
 | Low light | IMX585 mono: clean at a quarter moon, grainy in clear starlight | [Worked out](low-light.md#what-to-expect-at-night), with [noise reduction in simulation](picture-path.md#by-starlight); to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 8-10 ms thermal | The FPGA's part, less than 0.4 ms, is [simulated](picture-path.md); the rest is an estimate |
 | Head-unit mass under 450 g | 445 g as modelled, 446-456 g with coating and adhesive | Estimate, from [the modelled parts](mechanical.md) |

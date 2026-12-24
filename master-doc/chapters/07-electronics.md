@@ -397,7 +397,7 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 - **The memory chip is out of the picture's way.** The FPGA holds up to 63 camera rows and 96 thermal rows itself.
 - **The screens have to be drawn slowly,** without long pauses between two pictures. That is the first thing to try on a real one (Q-86).
 - **The cameras have to sit straight,** to 1.5°. A camera that is turned needs more rows than the chip has room for.
-- **Cameras and screens keep step,** whatever the lens. With one that draws small the cameras read fewer rows (D-93), with one that draws large the screens leave out those that would stay dark (D-98). So both lenses that are planned for fit, and most others from 5 to 8 mm.
+- **Cameras and screens keep step.** By the lens, the cameras read fewer rows (D-93) or the screens show fewer (D-98). So most lenses from 5 to 8 mm fit.
 
 </div>
 </div>

@@ -18,7 +18,7 @@ paid. Low and High are for the whole line.
 |---|---|---|---|---|---|
 | Used FLIR Boson 320, 60 Hz, with lens | 1 | 340 | 400 | Prototype | [V] |
 | Camera module, mono Sony IMX585, MIPI, with sync pads | 1 | 150 | 350 | Prototype | [E] |
-| Low-light lenses, f/1.0, M16 x 0.5: three of 8.45 mm and three of 5.1 mm, with holders | 6 | 49 | 349 | Prototype | [V] |
+| Low-light lenses f/1.0: three of 8.45 mm, three of 5.1 mm | 6 | 49 | 349 | Prototype | [V] |
 | 1.03" micro-OLED 2560 x 2560 with a pancake lens on it | 1 | 569 | 595 | Prototype | [V] |
 | The same screen with its HDMI driver board | 1 | 342 | 475 | Prototype | [V] |
 | Efinix TI180J484C-DK development kit | 1 | 825 | 825 | Prototype | [V] |
