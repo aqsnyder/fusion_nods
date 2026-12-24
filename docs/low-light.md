@@ -46,7 +46,7 @@ Two lenses fit, and both are bought and tried on the same nights (Q-34). They co
 the last word is his, after [a night outside](evening.md) with both. No f/1.0 lens between the two was to be found on sale.
 
 - **The FPGA takes either** (D-98). The goggle's data say which lenses it has, and from that follows how many rows the cameras read and the screens show ([picture path](picture-path.md#which-lens-fits)).
-- **Three of each,** to find the two that draw most alike. The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
+- **Three of each,** to find [the two that draw most alike](evening.md#which-two-belong-together). The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
 - **The goggle grows round it.** Both are 30 mm long, as modelled, but their heads are 20 mm wide instead of 18. The cell, the window and its cap get about 2 mm wider in the next model, once a lens has been measured.
 - **The picture gets darker towards its left and right edge,** and nothing evens that out yet (Q-100).
 

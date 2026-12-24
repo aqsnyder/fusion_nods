@@ -5,6 +5,7 @@ lens map. A camera module, a lens and a Raspberry Pi 5 are enough for that, so t
 ([what to buy first](https://aqsnyder.github.io/fusion_nods/bench.html#what-to-buy-first)). It is there to answer Q-12, Q-34, Q-78 and Q-87.
 
 `outside.py` runs on the Raspberry Pi and takes those pictures. It is worked from a phone and shows the result there. **[How an evening with it goes](https://aqsnyder.github.io/fusion_nods/evening.html).**
+It also finds out, by day, which two of several lenses draw alike enough for one goggle: that is `alike.py`.
 
 **State, 2026-12-24: both tried with a made-up camera only.** None has been bought.
 
@@ -21,7 +22,7 @@ It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driv
 - for the driver's [switch for the high conversion gain](https://patchew.org/linux/20250810220921.14307-1-will@willwhang.com/20250810220921.14307-5-will@willwhang.com), which is off at first, and turns it on. Without it the camera's own noise is much
   higher than the 0.7 electrons in each of the four pixels that the goggle is laid out for. If the driver has no such switch, the noise that it measures from the first pictures says which it is
 - whether the mode with 2 x 2 pixels added shows as much as the one with every pixel. InnoMaker's [manual](https://github.com/INNO-MAKER/CAM-IMX585) calls it "cropped", the driver that it comes from adds pixels
-- which gain the goggle's program would set in that light, by the same rule as [`light.c`](../../firmware/app/light.c)
+- which gain the goggle's program would set in that light, by the same rule as [`light.c`](../../firmware/app/light.c). Where that would be less than 1 it exposes for so much shorter
 - whether it is dark under the cap: more gain must not make those pictures brighter
 
 | In `evenings/2027-01-07/` | |
@@ -30,13 +31,21 @@ It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driv
 | `02-meadow-long-1/` | The second place of the evening, called "meadow", with the long lens no. 1 |
 | `1.raw`, `4.raw` in it | 50 pictures of 1/60 s, as the goggle takes them while the head moves, and 40 of four times that, as while it is still. 400 MB together |
 | `about.json` | Lens, gain, black level, time, the sensor's temperature, and what wasn't as it was asked for |
-| `1-all.jpg`, `1-middle.jpg`, `4-all.jpg`, `4-middle.jpg`, `seen.json` | What the goggle would show: 20 points to a degree, and the middle with 40. They are made by the goggle's own noise reduction, tone curve and lens map, but without its screen's pixels in between, which makes a
-  difference of about 1 in 255 |
+| `halves.npy`, also in `dark/` | The mean of every other picture, and that of those between, for `alike.py` |
+| `1-all.jpg`, `1-middle.jpg`, `4-all.jpg`, `4-middle.jpg`, `seen.json` | What the goggle would show: 20 points to a degree, and the middle with 40. They are made by the goggle's own noise reduction, tone curve and lens map, but without its screen's pixels in between, which makes a difference of about 1 in 255 |
 
-**Sharpness** is the edges of one picture multiplied with those of the next. Noise is never twice the same and falls out, so the number can be trusted also where the single picture is all grain. Where nothing stands out of the noise there is no number.
+**Sharpness** is the edges of one picture multiplied with those of the next. Noise is never twice the same and falls out, so the number can be trusted also where the single picture is all grain. The camera's own pattern and its stuck
+pixels are always the same: they are known from the pictures without light and taken off. Edges count in proportion to the light around them, so that a lamp's flicker doesn't matter. Where nothing stands out of the noise there is no
+number.
 
-`outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start, now and then a picture lost,
-pixels that flicker, once unplugged. The trial then does what a thumb would, also in the wrong order and with the cap forgotten, and compares every number on the page with what is known. The workflow `gateware` runs it.
+**Which lenses are alike:** `alike.py` compares each further lens of a kind with the first one at the same place. It lays one picture on the other in some hundred patches and finds by how much it is larger, turned and shifted, and then
+holds the edges at the five places of sharpness against each other. By hand: `python3 alike.py evenings/2027-01-07/01-window-long-1 evenings/2027-01-07/02-window-long-2`. On the simulation's night scene the size was right to 0.1 %
+between 4 % smaller and 9 % larger, with either kind of lens, from a quarter moon up, with the camera turned by 2 degrees in between, and while lamps flickered with the mains. The sharpness was right to 10 % by day, to 15 % under
+flickering lamps, and to 20 % at a quarter moon. Where the size isn't sure to 0.15 % it says nothing.
+
+`outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start, now and then a
+picture lost, pixels that flicker, once unplugged. For the lit room its lamps flicker 120 times a second. The trial then does what a thumb would, also in the wrong order and with the cap forgotten, and compares every number on the page
+with what is known. The workflow `gateware` runs it.
 
 ## Taking pictures by hand
 

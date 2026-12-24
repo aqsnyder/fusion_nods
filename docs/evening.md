@@ -30,7 +30,7 @@ Outside, the page and its pictures are dim red, so that your eyes stay used to t
 
 ## At home, before
 
-1. **Print and put together** [ring, stand and cap](bench.md#the-lens-on-the-camera). Print the ring that fits once more, so that each lens stays in a ring of its own. Then changing the lens takes a minute, also with cold fingers.
+1. **Print and put together** [ring, stand and cap](bench.md#the-lens-on-the-camera). Print the ring that fits once for each lens, so that every one stays in a ring of its own. Then changing the lens takes a minute, also with cold fingers.
 2. **Install the camera's driver** by [its manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/raspberry_pi_driver/UserManual.md). For the mono camera the line in `config.txt` is `dtoverlay=imx585,mono`. After a new start
    `rpicam-hello --list-cameras` has to name it, with 1928 x 1090 among its modes.
 3. **Get our program.** It is about 1 MB, without the rest of this project:
@@ -42,7 +42,8 @@ Outside, the page and its pictures are dim red, so that your eyes stay used to t
    python3 outside.py
    ```
 
-4. **Try all of it in a room** where the light can be dimmed until you hardly see anything. A phone in the same Wi-Fi opens `http://raspberrypi.local:8000`, or whatever name the Raspberry Pi has. Then as outside, from step 2 on.
+4. **Try all of it in a room.** A phone in the same Wi-Fi opens `http://raspberrypi.local:8000`, or whatever name the Raspberry Pi has. Then as outside, from step 2 on. Where it is light the program exposes for a shorter time, down to 1/60,000 of a
+   second. Dim the lamps until you hardly see anything, and it shows what it is for.
    The program looks after three things by itself and says so on the page if they aren't right: that the camera's quiet mode is on, that its small pictures show as much as the large ones, and that it is dark under the cap.
 5. **Give it a network of its own,** because there is none in the field, and let the program start by itself:
 
@@ -59,6 +60,21 @@ Outside, the page and its pictures are dim red, so that your eyes stay used to t
    Raspberry Pi OS, Trixie.
    `sudo nmcli connection modify goggle connection.autoconnect no` and a new start bring the Wi-Fi at home back.
 6. **Once from the power bank,** for half an hour. If the Raspberry Pi starts anew by itself, the bank is too weak.
+
+## Which two belong together
+
+A goggle needs two lenses that [draw alike](picture-path.md#which-lens-fits): to 3 % the longer ones, to 8 % the shorter ones, and their maker allows 5 % either way. That is why there are
+[three of each kind](bench.md#what-to-buy-first). To choose the two takes no dark evening, only a window:
+
+1. **The camera on its tripod looks out,** at dusk or on a dull day, at houses or bare trees 30 m away or more, rather through the open window than through the pane. In sunshine even the shortest exposure is too long, and the page says
+   "still too bright".
+2. **Cap on, "Pictures without light"**, once.
+3. **Call the place "window", and take it through each lens in turn,** each focused anew and with its own number on the page. The camera stays where it is. If it gets a nudge of a degree or two, that does no harm.
+4. **Read what it says below the picture.** From the second lens on: by how much it draws larger or smaller than the first one, and how sharp it is beside it at the five places. Above that the verdict, such as
+   *"No. 1 and no. 3 draw alike to 0.5 %, good enough for one goggle, which takes 3 %."*
+
+In [the trial](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/preview/README.md) it found a made-up lens of 2.3 % more size right to 0.1 %. A lens that is softer than the others on one side is worse than one that draws a
+little larger, so look at the sharpness first.
 
 ## What to take along
 
@@ -127,6 +143,7 @@ What [`preview.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/p
 | Question | How this evening answers it |
 |---|---|
 | Is the night picture good enough (Q-12)? | The meadow in starlight, beside what your own eyes see |
+| Which two of a kind belong into one goggle (Q-34)? | [A window at home](#which-two-belong-together), before the evening |
 | 8.45 or 5.1 mm (Q-34, D-97)? | The same place through both. The longer one shows more detail and gathers 2.7 times the light from each thing, the shorter one shows 4 to 5 degrees more of the height |
 | Would a narrower and brighter picture be worth more (Q-78)? | The step from the shorter to the longer lens shows what a narrower picture brings. One of 12.5 mm would bring *2.2 times* the light once more, and a picture of 47 x 30 degrees |
 | Does the camera have a pattern of its own when it is warm (Q-87)? | The pictures without light at the start and at the end |

@@ -92,6 +92,7 @@ Not everything at once: each step answers questions that decide on the next, and
 pictures of a place with one tap.
 
 **Soon after it shows what the goggle would make of them,** by the goggle's own noise reduction, tone curve and lens map. So the picture can be held against what the eyes see there. It is dim red, so that they stay used to the dark.
+By day, from a window, the same program finds out which two of three lenses draw alike enough for one goggle.
 
 **The evening has to be without a moon:** January 5 to 9, 2027, or January 25 to February 9. Until now all of it was tried with a made-up camera only.
 
