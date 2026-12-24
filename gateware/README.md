@@ -28,7 +28,7 @@ python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmwa
 python3 preview/preview.py night.raw       # what the goggle would show of a real camera's night, before there is an FPGA: preview/README.md
 ```
 
-The workflow `gateware` does the first, second and fourth for every pull request that changes something here. After a change to the RTL or the model run
+The workflow `gateware` does the first, second and fourth for every pull request that changes something here, and the trial of `preview.py`. After a change to the RTL or the model run
 `run.py` and `count.py` and commit their results: `check.py` fails until they fit.
 
 ## Layout

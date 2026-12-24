@@ -50,5 +50,5 @@ is still: `--exposed-for 4`.
 
 ## Its trial
 
-`python3 preview.py --trial` makes such files itself, two minutes long work: a quarter moon and starlight over the simulation's night scene, from a camera whose gain, noise and black level aren't what the goggle is laid out for, with
+`python3 preview.py --trial` makes such files itself, in a minute and a half: a quarter moon and starlight over the simulation's night scene, from a camera whose gain, noise and black level aren't what the goggle is laid out for, with
 pixels that differ and some that flicker. `preview.py` has to find gain and noise within 3 and 5 %, and it does within 1. The workflow `gateware` runs it.
