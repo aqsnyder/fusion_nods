@@ -1,0 +1,13 @@
+board,mhz,fpga_pin,ball,bank,feeds,makes
+kit,74.25,GPIOL_26_PLLIN1,L16,TL,PLL_TL0,"x 16 = 1,188 MHz: / 8 = clk (148.5), / 12 = the links' cores (99), / 60 = the transmitters' commands (19.8)"
+kit,33.33,GPIOL_32_PLLIN1,K17,TL,PLL_TL2,"CLKOUT4 = 600 MHz, the memory's clock for 2,400 Mbit/s"
+kit,25,GPIOL_06_CLK27,K7,BL,MIPI0_TX,and the first design's clk
+kit,25,GPIOL_07,H4,BL,MIPI1_TX,
+kit,25,GPIOL_27_CLK28,H17,TL,MIPI2_TX,
+kit,25,GPIOL_28_CLK29,J16,TL,MIPI3_TX,
+board-a,27,GPIOL_26_PLLIN1,L16,TL,PLL_TL0,"x 44 = 1,188 MHz, and on as on the kit"
+board-a,27,GPIOL_32_PLLIN1,K17,TL,PLL_TL2,"CLKOUT4 = 621 MHz, the memory's clock for 2,484 Mbit/s"
+board-a,27,GPIOL_06_CLK27,K7,BL,MIPI0_TX,and the first design's clk
+board-a,27,GPIOL_07,H4,BL,MIPI1_TX,
+board-a,27,GPIOL_27_CLK28,H17,TL,MIPI2_TX,
+board-a,27,GPIOL_28_CLK29,J16,TL,MIPI3_TX,
