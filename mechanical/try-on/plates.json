@@ -1,0 +1,71 @@
+{
+ "made with": "Bambu Studio 2.9.2.62",
+ "for": [
+  "Bambu Lab X1 Carbon 0.4 nozzle",
+  "0.20mm Standard @BBL X1C",
+  "Bambu PLA Basic @BBL X1C",
+  "Bambu TPU 95A HF @BBL X1C"
+ ],
+ "plates": [
+  {
+   "name": "Head, chin and pods",
+   "files": [
+    "head.stl",
+    "chin.stl",
+    "pod.stl"
+   ],
+   "minutes": 304,
+   "g": 187.5,
+   "of": "PLA"
+  },
+  {
+   "name": "Small pieces",
+   "files": [
+    "carrier.stl",
+    "bridge.stl",
+    "shoe.stl",
+    "plug.stl",
+    "flap-hole.stl",
+    "flap-near.stl",
+    "camera-ring.stl"
+   ],
+   "minutes": 106,
+   "g": 40.9,
+   "of": "PLA"
+  },
+  {
+   "name": "Battery pack",
+   "files": [
+    "pack.stl"
+   ],
+   "minutes": 165,
+   "g": 61.5,
+   "of": "PLA"
+  },
+  {
+   "name": "Eyecups, soft",
+   "files": [
+    "eyecup.stl"
+   ],
+   "minutes": 24,
+   "g": 7.4,
+   "of": "TPU"
+  }
+ ],
+ "warnings": [],
+ "from": {
+  "bridge.stl": "689a9dc9a1ad3812184f44053edafd0b09b2aef80ed05551bb1ca04804534353",
+  "camera-ring.stl": "71187dd9fd742741e38dc2990afea07f3ec3cf00f37641955c329f0468084d44",
+  "carrier.stl": "2e1e04374aae56f9100dcc9fb33b07398159bfa1a81bcea075659e4f3ebf0408",
+  "chin.stl": "fb8b7eb25b7f9d74c5626425c1710408c54bd6eebdf5efc05de3b8edf09de21e",
+  "eyecup.stl": "302cf94ff8712b1fa58dcf867c5af0a06a60852eec08835802abc31ebe48ecd7",
+  "flap-hole.stl": "d570d73dd1c339c537382c207d7c73124db97020a7fcf02aea07aa49ce537c89",
+  "flap-near.stl": "73694e82440463af2bedd0d11d3b372e549fd1b75ae55c94f055cf2aa9670de8",
+  "head.stl": "5b4cb0ee96aa205711152bee9d017daa1a614119d7160f6a157a832c8803ef40",
+  "pack.stl": "bea0165f7e7bee3c908d977fd2afa01718ea5d6c753788fb8859de536aaa7047",
+  "plug.stl": "dbebfdb8ead0a662511e2a1a4e211cc940515cc69f77b0dde0bcad3e0e6ffaed",
+  "pod.stl": "04d0010e84c63b120241d15eace6915dc2b38d8f4bc1b68d3e72a1f6a7d4b6eb",
+  "shoe.stl": "d8954a14ce1789d9a71b66f3450b5b3e9ed99ed74856789b16478afec7509c20"
+ },
+ "project": "63186ed1a07c58383ca379b373f51fbee1c9b53169434ba364fb7fc015539b96"
+}

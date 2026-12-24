@@ -1,0 +1,17 @@
+{
+ "made": {
+  "apart": {
+   "title": "The printed goggle taken apart",
+   "from": "e343b76ee5ea39f3"
+  },
+  "bed": {
+   "title": "The files as they lie on the printer's bed",
+   "from": "e343b76ee5ea39f3"
+  },
+  "worn": {
+   "title": "What to find out on the helmet",
+   "from": "e343b76ee5ea39f3"
+  }
+ },
+ "about": "What these were drawn from (mechanical/views/draw.mjs)"
+}

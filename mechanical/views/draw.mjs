@@ -5,6 +5,7 @@
 //   node draw.mjs pod cut-eye          only these
 //   node draw.mjs --steps              one small picture for every step of building, into docs/assets/img/steps/
 //   node draw.mjs --views              what the wearer sees through a red dot sight, into docs/assets/img/views/
+//   node draw.mjs --sets               the printed goggle to try on, into docs/assets/img/try-on/
 //   node draw.mjs --films              every animation, into docs/assets/video/ (a few minutes each: several browsers draw side by side)
 //   node draw.mjs --films build cut    only these
 //   node draw.mjs --films --same       after a change that the films may not show, such as another part number: compares one picture in every
@@ -29,6 +30,7 @@ const KINDS = {
   still: { out: path.join(REPO, 'docs/assets/img/exploded'), ending: 'png', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'labels.js', 'moves.js', 'worn.js', 'views.js', 'rifle.glb', 'aiming.js'] },
   step: { out: path.join(REPO, 'docs/assets/img/steps'), ending: 'jpg', sources: ['goggle.glb', 'stage.js', 'films.js', 'build-order.json'] },
   view: { out: path.join(REPO, 'docs/assets/img/views'), ending: 'jpg', sources: ['rifle.glb', '../../mechanical/views/sight.js'] },
+  set: { out: path.join(REPO, 'docs/assets/img/try-on'), ending: 'png', sources: ['try-on.glb', 'helmet.glb', 'stage.js', 'labels.js', 'worn.js', '../../mechanical/views/tryon.js'] },
   film: { out: path.join(REPO, 'docs/assets/video'), ending: 'mp4', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'moves.js', 'worn.js', 'films.js', 'build-order.json'] },
 };
 const hash = (kind) => {
@@ -45,7 +47,7 @@ const keep = (kind, id, about) => {
   fs.writeFileSync(record(kind), JSON.stringify(all, null, 1) + '\n');
 };
 
-const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : process.argv.includes('--views') ? 'view' : 'still';
+const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : process.argv.includes('--views') ? 'view' : process.argv.includes('--sets') ? 'set' : 'still';
 if (process.argv.includes('--check')) {
   let bad = 0;
   for (const k of Object.keys(KINDS)) {
@@ -94,7 +96,7 @@ const { out, ending } = KINDS[kind];
 fs.mkdirSync(out, { recursive: true });
 const STEP = [840, 480];
 if (kind === 'step') await page.setViewportSize({ width: STEP[0], height: STEP[1] });
-const all = await page.evaluate(kind === 'film' ? 'window.films' : kind === 'step' ? `prepareSteps(${STEP})` : kind === 'view' ? 'window.views' : 'window.stills');
+const all = await page.evaluate(kind === 'film' ? 'window.films' : kind === 'step' ? `prepareSteps(${STEP})` : `window.${kind}s`);
 const list = all.filter((q) => !names.length || names.includes(q.id));
 let bad = 0;
 for (const id of names) if (!list.some((q) => q.id === id)) { console.error(`no ${kind} is called ${id}`); bad++; }
@@ -102,7 +104,7 @@ for (const id of names) if (!list.some((q) => q.id === id)) { console.error(`no 
 async function still({ id, title, size: [width, height] }) {
   const file = path.join(out, `${id}.${ending}`);
   await page.setViewportSize({ width, height });
-  const lost = await page.evaluate((k) => window.still(k), id);
+  const lost = await page.evaluate(([k, i]) => window[k](i), [kind, id]);
   await sharp(await page.screenshot()).png({ palette: true, quality: 92, effort: 8 }).toFile(file);
   if (lost.length) bad++;
   console.log(`  ${id}.png: ${width} x ${height}, ${Math.round(fs.statSync(file).size / 1024)} kB${lost.length ? `, NOT SEEN: ${lost.join('; ')}` : ''}`);
@@ -207,6 +209,6 @@ async function same({ id, title }) {
 }
 
 const compare = kind === 'film' && process.argv.includes('--same');
-for (const q of list) await (compare ? same : { film, step, still, view }[kind])(q);
+for (const q of list) await (compare ? same : { film, step, still, set: still, view }[kind])(q);
 await Promise.all(browsers.map((b) => b.close())); server.close();
 process.exit(bad ? 1 : 0);
