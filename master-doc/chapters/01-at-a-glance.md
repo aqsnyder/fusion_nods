@@ -1,7 +1,7 @@
 +++
 title = "The project at a glance"
 lead = "A helmet-worn goggle that shows heat and starlight in one picture, designed so that one person can build it at home from parts a private buyer in the US can get."
-reads = ["docs/index.md", "docs/processing.md", "docs/picture-path.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/part-forecast.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
+reads = ["docs/index.md", "docs/processing.md", "docs/picture-path.md", "docs/firmware.md", "docs/mechanical.md#The model", "docs/mechanical.md#On the helmet", "docs/mechanical.md#Making the parts", "docs/toughness.md", "docs/part-forecast.md", "docs/aiming.md#Which height", "docs/cost.md", "docs/power.md", "docs/roadmap.md#0B: layout before buying (D-26)"]
 own_numbers = ["100 %"]
 +++
 <div class="tiles">
@@ -49,6 +49,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - The goggle is a full CAD model of {{ count("part numbers") }} part numbers, with the real layouts of its circuit boards.
 - All nine boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
 - The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond. Its noise reduction is worth 8 times the light in clear starlight, and 20 times while the head is still.
+- The microcontroller's program is written too, and runs on a simulated chip in a simulated goggle: three buttons, dark by itself when flipped up, hours left in the picture.
 - The eyepiece lens is ray traced in two independent programs.
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.

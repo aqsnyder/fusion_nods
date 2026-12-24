@@ -1,7 +1,7 @@
 +++
 title = "Words used here"
 lead = "Short meanings, for readers from another field."
-reads = ["docs/processing.md", "docs/low-light.md", "docs/display-optics.md", "docs/mechanical.md", "docs/export-control.md", "docs/boards.md"]
+reads = ["docs/processing.md", "docs/low-light.md", "docs/display-optics.md", "docs/mechanical.md", "docs/export-control.md", "docs/boards.md", "docs/firmware.md"]
 own_numbers = []
 +++
 <div class="three">
@@ -21,6 +21,10 @@ own_numbers = []
 **Eye relief.** The distance from the last lens to the eye at which the whole picture is seen.
 
 **Finite elements.** A way to calculate how a part bends: it is cut into many small blocks, and each one is worked out against its neighbours.
+
+**Firmware.** The program of a microcontroller, the small processor that minds buttons, supplies and battery.
+
+**Flash.** A memory that keeps its content without power. Each place in it can be erased only so many times.
 
 **Flex.** A circuit on thin bendable film instead of a stiff board.
 

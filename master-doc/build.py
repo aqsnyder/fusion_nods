@@ -46,7 +46,7 @@ TITLES = {}           # headings by their place in the document
 DPI = 230
 COVER = ("docs/assets/img/exploded/cover.png", "width: 8.3in; right: -0.3in; top: 0.5in")
 
-md = MarkdownIt("commonmark", {"html": True, "typographer": True}).enable(["table", "strikethrough", "replacements"])
+md = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
 
 
 # ---- chapters ----------------------------------------------------------------------------------------------------------

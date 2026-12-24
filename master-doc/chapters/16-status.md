@@ -1,6 +1,6 @@
 +++
 title = "Status and plan"
-lead = "The front end is nearly done: layout, model, boards, and the FPGA's picture path in simulation. The next stage is a bench prototype with one camera, one screen and a used thermal core."
+lead = "The front end is nearly done: layout, model, boards, and the programs of both chips, run in simulation. The next stage is a bench prototype with one camera, one screen and a used thermal core."
 reads = ["docs/roadmap.md", "docs/open-questions.md", "docs/decisions.md"]
 own_numbers = []
 +++
