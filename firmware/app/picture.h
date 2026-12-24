@@ -13,6 +13,7 @@ uint32_t picture_waits(void);                   /* so many microseconds until pi
 bool picture_fresh(void);                       /* the interrupt has only just come: nothing in the FPGA begins for half a millisecond */
 bool picture_lives(void);                       /* interrupts come, and the FPGA answers */
 void picture_cameras(unsigned cameras);         /* whose pictures come: bits 0 and 1 */
+unsigned picture_came(void);                    /* from whom the last one came, of those that were asked for */
 const struct fpga_status *picture_status(void); /* as the FPGA was in the last picture */
 
 #endif

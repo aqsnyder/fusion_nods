@@ -17,6 +17,7 @@ module eye
   input  logic [1:0]   over,
   input  logic         cam_frame, cam_row, cam_valid,
   input  logic [47:0]  cam_px,
+  input  logic         steady,
   output logic         row_frame, row_begins,
   output logic [11:0]  heat_at,
   output logic [7:0]   heat_word,
@@ -50,9 +51,9 @@ module eye
   assign lit = |{r.reach_red, r.reach_green, r.reach_blue};
   always_ff @(posedge clk) begin
     if (we) kept[{block, a}] <= d;
-    good <= !rst && (vs ? whole : good);
+    good <= !rst && (vs ? safe : good);
   end
-  assign {light, safe} = {bright, whole};
+  assign {light, safe} = {bright, whole && steady};
   assign {row_frame, row_begins, heat_at, heat_word, scr_valid, scr_px, late, mem_o, o_valid, o_ok, o_c, o_g} = '0;
 endmodule
 

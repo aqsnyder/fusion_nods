@@ -168,7 +168,7 @@ struct Setup : World {
 
 struct Goggle : Setup {
   FpgaModel fpga{*this};
-  bool both() { return drawing(0) && drawing(1) && fpga.sending(0) && fpga.sending(1); }
+  bool both() { return drawing(0) && drawing(1) && fpga.shows(0) && fpga.shows(1); }
   uint32_t r(int a) { return fpga.reg[a]; }
   std::string sign() {                                  // is anything painted there: battery, time, mode, near, light
     std::string s;
@@ -373,16 +373,18 @@ static int dusk() {
   w.light[0] = w.light[1] = 1e6;
   int changes = 0;
   bool was = false;
-  double least = 255, most = 0, jump = 0, last[2] = {}, dark = 0, longest_dark = 0, changed = 0;
+  double least = 255, most = 0, jump = 0, last[2] = {}, away = 0, longest = 0, changed = 0;
   uint32_t picture = 0;
+  bool heat = true;                                     // it stays on both screens all the time
   w.begin();
   expect(!light_is_night(), "by day it has found out by itself");
   was = light_is_night();
   auto watch = [&] {
     if (light_is_night() != was) { was = !was; changes++; changed = w.t; printf("    %.1f s: %s at %.3g electrons\n", w.t / SECOND, was ? "night" : "day", w.light[0]); }
-    bool sees = w.fpga.sending(0) && w.fpga.sending(1);
-    dark = sees ? 0 : dark + 1;
-    longest_dark = std::max(longest_dark, dark);
+    bool sees = w.fpga.shows(0) && w.fpga.shows(1);
+    away = sees ? 0 : away + 1;
+    longest = std::max(longest, away);
+    heat &= w.drawing(0) && w.drawing(1) && w.core.alive() && (w.r(FPGA_CTRL) & CTRL_HEAT);
     if (w.fpga.pictures == picture) return;
     picture = w.fpga.pictures;
     for (int e = 0; e < 2; e++) {
@@ -408,21 +410,19 @@ static int dusk() {
   expect(changes == 1, "from day to night it changed over %d times", changes);
   expect(least > 60 && most < 130, "mean brightness on the screens stayed between %.0f and %.0f of 255", least, most);
   expect(jump < 12, "and never jumped by more than %.0f from one picture to the next", jump);
-  expect(longest_dark < 200, "dark for %.0f ms while it changed over", longest_dark);
-  number("changeover_ms", longest_dark);
+  expect(longest < 250 && heat, "the low light was away for %.0f ms while it changed over, and the heat stayed", longest);
+  number("changeover_ms", longest);
   number("brightness_least", least);
   number("brightness_most", most);
-  double d = longest_dark;
-  least = 255, most = jump = 0, longest_dark = 0;
+  least = 255, most = jump = 0, longest = 0;
   sweep(0.7, 1e6, 60);
   w.run(3);
   expect(changes == 2, "and back once");
-  expect(least > 60 && most < 140 && jump < 15 && longest_dark < 200, "brightness %.0f to %.0f, jumps of at most %.0f, dark for %.0f ms", least, most, jump, longest_dark);
-  number("changeover_back_ms", longest_dark);
-  (void)d;
+  expect(least > 60 && most < 140 && jump < 15 && longest < 250 && heat, "brightness %.0f to %.0f, jumps of at most %.0f, the low light away for %.0f ms", least, most, jump, longest);
+  number("changeover_back_ms", longest);
   w.light[0] = w.light[1] = 3e5;                        // out of a dark house into the light, and back: how long until it sees?
   w.run(5);
-  auto right = [&] { return w.fpga.sending(0) && w.fpga.shown(0) > 60 && w.fpga.shown(0) < 130; };
+  auto right = [&] { return w.fpga.shown(0) > 60 && w.fpga.shown(0) < 130; };
   w.light[0] = w.light[1] = 3e3;
   w.run(0.05);
   double s = w.until(right, 5);
@@ -736,7 +736,7 @@ static int faults() {
   s = w.until([&] { return !w.camera[0].on; }, 5);
   expect(s >= 0 && s < 2, "left camera sends nothing: switched off after %.2f s", s);
   w.run(4);
-  expect(w.fpga.sending(1) && w.drawing(1) && w.text(312) == "LEFT OUT", "the right eye goes on, and the line says what is missing [%s]", w.line().c_str());
+  expect(w.fpga.shows(1) && w.drawing(1) && w.text(312) == "LEFT OUT", "the right eye goes on, and the line says what is missing [%s]", w.line().c_str());
   w.camera[0].broken = false;
   s = w.until(eyes, 20);
   expect(s >= 0, "it comes back after %.1f s", s);
@@ -1085,6 +1085,21 @@ static int same() {
     w.until([&] { return w.irq_when != last; }, 3);
     w.to(w.t - (uint32_t)(w.clock() - w.irq_when) + 0.008 * SECOND);
   };
+  auto says = [&](const char *when) {                   // exposure, 2 x 2 pixels and the way round, out of the row that each camera sends before its picture
+#ifndef CHIP                                            // whose program may be speaking to the FPGA just now
+    bool right = true;
+    for (int e = 0; e < 2; e++) {
+      w.fpga.begin(READS);
+      w.fpga.word(1u << 31 | (FPGA_READ_TAKEN_LEFT + (uint32_t)e));
+      uint32_t taken = w.fpga.word(0);
+      w.fpga.end();
+      right &= taken && taken == w.camera[e].taken;
+    }
+    expect(right, "%s the FPGA can tell how each camera has taken its picture", when);
+#else
+    (void)when;
+#endif
+  };
   w.notes = fopen(given["notes"].c_str(), "w");
   w.light[0] = w.light[1] = 1e4;
   w.head.wobble = w.imu.loud = 0;                       // nothing by chance, and nothing close to where the firmware decides one way or the other
@@ -1098,7 +1113,9 @@ static int same() {
   w.press(1, 0.1);
   double s = w.until([&] { return !keep.night; }, 1);
   expect(s >= 0, "it has found out that it is day");
+  w.run(0.25);                                          // until both cameras send again
   picture();
+  says("by day");
   w.light[0] = w.light[1] = 1;                          // it gets dark, and the head holds still
   s = w.until([&] { return keep.night; }, 1);
   expect(s >= 0, "and that it is night");
@@ -1106,6 +1123,8 @@ static int same() {
   w.run(0.2);
   w.imu.zero[0] = 0.2;                                  // and now of four
   w.run(0.3);
+  picture();
+  says("at night");
   w.fpga.dump(given["dump"].c_str());
   w.press(3, 0.85);
   expect(w.drawing(0) && w.drawing(1), "both screens show something");

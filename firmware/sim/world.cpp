@@ -312,12 +312,22 @@ void Camera::told(const std::vector<uint8_t> &m) {
   Complaints &c = world->complaints;
   if (m.size() < 3) { c.say(world->t, "%s camera: message of %zu bytes", name.c_str(), m.size()); return; }
   int at = m[0] << 8 | m[1];
-  bool live = at >= 0x3050 && at < 0x3070;
-  if (!asleep() && !live && at != 0x3000 && !bus.missed) c.say(world->t, "%s camera: register %04x written while it runs", name.c_str(), at);
+  bool live = at >= 0x3050 && at < 0x3070, sleeps = asleep();
+  if (!bus.missed && at != 0x3000) {
+    if (!sleeps && !live) c.say(world->t, "%s camera: register %04x written while it runs", name.c_str(), at);
+    if (sleeps && world->t < ends) c.say(world->t, "%s camera: register %04x written before its last picture is out", name.c_str(), at);
+  }
+  if (!sleeps && syncs && bus.began < synced + 5 * row && world->t > synced + 2 * row)                    // page 27: not from the 3rd to the 5th XHS
+    c.say(world->t, "%s camera: spoken to while it takes over its registers", name.c_str());
   for (size_t i = 2; i < m.size(); i++) reg[at + (int)i - 2] = m[i];
   others += at >= 0x4000;
   if (at != 0x3000) return;
-  if (m[2]) { woken = NEVER; others = syncs = 0; return; }
+  if (m[2]) {
+    if (!sleeps) slept = world->t;
+    woken = NEVER;
+    others = syncs = 0;
+    return;
+  }
   woken = world->t;
   if (bus.missed) return;
   static const std::map<int, std::pair<int, int>> must = {{0x3014, {1, 1}}, {0x3015, {2, 2}}, {0x301a, {0, 0}}, {0x3040, {3, 3}}, {0x30a4, {0, 0}}, {0x30a6, {15, 15}},
@@ -327,10 +337,21 @@ void Camera::told(const std::vector<uint8_t> &m) {
   if (others != 239) c.say(world->t, "%s camera: woken after %d of its 239 further registers", name.c_str(), others);
 }
 
-void Camera::sync(int clocks, int row, int rows) {
+// Pages 42 to 44: it is sent into its standby first, finishes the picture that it is sending, and only then its sync may stop and its supplies go
+void Camera::leaves(const char *what) {
+  if (broken || deaf || bus.missed) return;
+  if (!asleep()) world->complaints.say(world->t, "%s camera: %s while it runs", name.c_str(), what);
+  else if (world->t < ends) world->complaints.say(world->t, "%s camera: %s before its last picture is out", name.c_str(), what);
+}
+
+void Camera::sync(int clocks, int pitch, int rows) {
   Complaints &c = world->complaints;
+  if (asleep()) {                                       // it may get it for a moment, but not for nothing
+    if (world->t - slept > 60 * MS) c.say(world->t, "%s camera: sync while it is in standby", name.c_str());
+    return;
+  }
   int all = whole(), pace = get(0x302c, 2), wide = 3856, high = 2180;
-  if (all * row != clocks || 2 * pace != row) c.say(world->t, "%s camera: reads %d rows of %d clocks, and the FPGA goes by %d of %d", name.c_str(), all, 2 * pace, clocks / row, row);
+  if (all * pitch != clocks || 2 * pace != pitch) c.say(world->t, "%s camera: reads %d rows of %d clocks, and the FPGA goes by %d of %d", name.c_str(), all, 2 * pace, clocks / pitch, pitch);
   if (all & 1 || pace < 550) c.say(world->t, "%s camera: an odd number of rows, or faster than it can", name.c_str());
   if (reg[0x3018] == 4) {                               // a window, as its sister has them: at least 1040 x 956, and 70 rows of pause
     int left = get(0x303c, 2), top = get(0x3044, 2);
@@ -340,13 +361,16 @@ void Camera::sync(int clocks, int row, int rows) {
       c.say(world->t, "%s camera: a window of %d x %d from %d, %d can't be", name.c_str(), wide, high, left, top);
   }
   if (wide < 3840 || high < rows + 4 || (rows < 2160 && high != rows + 4)) c.say(world->t, "%s camera: sends %d x %d, and the FPGA wants %d rows", name.c_str(), wide, high, rows);
-  if (asleep()) c.say(world->t, "%s camera: sync while it is in standby", name.c_str());
-  else if (world->t - woken < 24 * MS) c.say(world->t, "%s camera: sync too soon after standby", name.c_str());
+  if (world->t - woken < 24 * MS) c.say(world->t, "%s camera: sync too soon after standby", name.c_str());
   int shr = get(0x3050, 3), gain = get(0x306c, 2);
   if (shr & 1 || shr < all / 25 || shr > all - 2 || gain > 240) c.say(world->t, "%s camera: exposure or gain out of range", name.c_str());
   shown = stage[0];
   stage[0] = {all - shr, gain};
   syncs++;
+  synced = world->t;
+  row = pitch / CLOCK;
+  ends = synced + (38 + high + 2) * row;                // pages 36 and 38: 38 rows until the first one with pixels, and two after the last
+  taken = (uint32_t)(shr | get(0x3020, 1) << 20 | get(0x3021, 1) << 21 | get(0x301b, 1) << 22 | get(0x3018, 1) << 24);
   noted("sync", shown.rows);
 }
 

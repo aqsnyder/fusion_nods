@@ -100,6 +100,8 @@
 #define FPGA_I2C_QUARTER 0x0002cu
 /* Longer exposures at night while the head holds still. Bit 4, and the lower 4 bits of a picture's number: the cameras get no sync for this picture and go on exposing, and the noise reduction shows what it knows already. One such picture before each that the cameras send makes them expose for two pictures, three in a row for four. The FPGA takes the length into account by itself, so brightness and the other registers stay as they are. It sends the sync all the same while there is nothing to show, and after three pictures without. 5 bits, starts as 0 */
 #define FPGA_HOLD 0x0002du
+/* All of their addresses are below this */
+#define FPGA_REGISTERS 0x00031u
 
 /* When read, the same addresses hold something else */
 /* Frames drawn on the left screen */
@@ -152,7 +154,8 @@
 /* Queue for the I2C lines; every word written here goes to its end. Bits 15 to 12 are the buses it goes to (right screen, left screen, right camera, left camera), 11 begins with a start, 10 ends with a stop, 9 reads a byte, 8 declines more of them (for the last one that is read), 7 to 0 the byte to send. 16 bits */
 #define FPGA_I2C 0x90000u
 
-/* Columns that it keeps of a camera's 3840, as in gateware/rtl/common/goggle_pkg.sv */
+/* As in gateware/rtl/common/goggle_pkg.sv: columns that it keeps of a camera's 3840, and rows from the cameras' sync to the first one that they send */
 #define FPGA_CAM_COLS 3456u
+#define FPGA_CAM_FIRST 38u
 
 #endif

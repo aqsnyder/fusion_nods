@@ -22,8 +22,9 @@ struct camera_setup {                           /* sends it piece by piece, as t
     bool night;
 };
 void camera_begin(struct camera_setup *s, unsigned buses, bool night);  /* leaves the camera in standby */
-bool camera_go_on(struct camera_setup *s);      /* true: all of it is in the queue */
+bool camera_go_on(struct camera_setup *s);      /* some of it at a time. True: all of it is in the queue */
 bool camera_wake(unsigned buses);               /* end of standby: 24 ms later it wants its sync */
+bool camera_sleep(unsigned buses);              /* standby: it finishes the picture that it is sending, and wants its sync until then */
 bool camera_expose(unsigned buses, int rows, int gain);
 
 #endif

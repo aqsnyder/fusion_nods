@@ -128,33 +128,42 @@ struct I2cDevice {
   std::function<void(const std::vector<uint8_t> &)> told = [](auto &) {};       // a whole message
   std::vector<uint8_t> message;
   bool mine = false, missed = false;                    // missed: it was deaf when somebody spoke to it, so nobody can blame the others
+  double began = 0;                                     // the last message on its bus
   bool start(uint8_t byte) { message.clear(); mine = powered() && byte >> 1 == address; missed |= !mine; return mine; }
   bool byte(uint8_t b) { if (mine && powered()) message.push_back(b); else { mine = false; missed = true; } return mine; }
   void stop() { if (mine && !message.empty()) told(message); mine = false; }
 };
 
-// A low-light camera, as far as its registers and its clocks go
+// A low-light camera, as far as its registers and its clocks go, by Sony's data sheet of the IMX585, which hw/sensor-board/README.md links to
 struct Camera {
   I2cDevice bus;
   bool on = false, broken = false, deaf = false;        // has power and a clock; sends no picture; doesn't answer
   std::map<int, int> reg;
-  double woken = NEVER;
+  double woken = NEVER, slept = -NEVER;                 // when it was let out of its standby, and when it was sent there
+  double synced = -NEVER, row = 0, ends = -NEVER;       // its last XVS, a row in us, and when the last row of its last picture is out
+  static constexpr int UNSTEADY = 8;                    // so many pictures after its start aren't fit to be seen
   int others = 0;                                       // registers written that drivers/camera.c doesn't name
   struct Shot { int rows = 0, gain = 0; } stage[2], shown;
-  int syncs = 0;
+  int syncs = 0;                                        // since it was woken
+  uint32_t taken = 0;                                   // what it says of its newest picture, as TAKEN_LEFT in gateware/regs/status.csv
   std::string name;
-  void power(bool now) {
+  void power(bool now, bool in_order = true) {
     if (now == on) return;
+    if (!now && in_order) leaves("its supplies go");
     on = now;
     noted(now ? "on" : "off");
     reg = {{0x3000, 1}};
     woken = NEVER;
+    slept = synced = ends = -NEVER;
     others = syncs = 0;
+    taken = 0;
     bus.missed = false;
     stage[0] = stage[1] = shown = {};
   }
   void told(const std::vector<uint8_t> &m);
   void sync(int clocks, int row, int rows);             // XVS: a picture is read out, and the next exposure begins. And what the FPGA goes by: clocks from one to the next, for a row, and rows
+  void leaves(const char *what);                        // something is taken away from it that it still may need
+  bool sends() { return on && !broken && !asleep(); }
   void noted(const char *what, int v = 0);
   int get(int r, int bytes) { int v = 0; for (int i = 0; i < bytes; i++) v |= reg[r + i] << 8 * i; return v; }
   int whole() { return get(0x3028, 3); }                // rows in the time of a picture

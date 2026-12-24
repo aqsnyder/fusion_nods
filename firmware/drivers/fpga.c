@@ -4,9 +4,9 @@
 
 #include "port.h"
 
-enum { REGISTERS = 0x30, QUEUE = 512, START = 1 << 11, STOP = 1 << 10 };
-static uint32_t held[REGISTERS];
-static bool known[REGISTERS];
+enum { QUEUE = 512, START = 1 << 11, STOP = 1 << 10 };
+static uint32_t held[FPGA_REGISTERS];
+static bool known[FPGA_REGISTERS];
 static size_t room = QUEUE;             /* in the I2C queue, at least */
 
 void fpga_write(uint32_t address, const uint32_t *words, size_t n) {

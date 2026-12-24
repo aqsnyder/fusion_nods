@@ -1,7 +1,20 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "39f87422a2400aaf",
+ "design": "d14a0ac2cbdf0a8d",
  "blocks": {
+  "row_in": {
+   "name": "Cutting the picture out of what a camera sends",
+   "times": 2,
+   "cells": 459,
+   "lut": 127,
+   "add": 123,
+   "ff": 279,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.3
+  },
   "mend": {
    "name": "Bad pixels",
    "times": 2,
@@ -213,15 +226,15 @@
   "genlock": {
    "name": "Frame clock",
    "times": 1,
-   "cells": 355,
-   "lut": 149,
-   "add": 206,
-   "ff": 37,
+   "cells": 376,
+   "lut": 141,
+   "add": 235,
+   "ff": 49,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
    "dsp": 0,
-   "levels": 5.5
+   "levels": 5.6
   },
   "spi": {
    "name": "Control from the microcontroller",
@@ -239,21 +252,21 @@
   "lines": {
    "name": "Switching lines and lights",
    "times": 1,
-   "cells": 625,
-   "lut": 309,
+   "cells": 634,
+   "lut": 317,
    "add": 292,
-   "ff": 116,
+   "ff": 117,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
    "dsp": 0,
-   "levels": 5.5
+   "levels": 5.4
   },
   "i2c": {
    "name": "I2C to cameras and screens",
    "times": 1,
-   "cells": 291,
-   "lut": 118,
+   "cells": 292,
+   "lut": 119,
    "add": 117,
    "ff": 167,
    "shift": 0,
@@ -276,10 +289,10 @@
   }
  },
  "all_blocks_together": {
-  "cells": 94917,
-  "lut": 61623,
-  "add": 18238,
-  "ff": 44712,
+  "cells": 96074,
+  "lut": 62009,
+  "add": 18482,
+  "ff": 45381,
   "shift": 1600,
   "memories": 869,
   "multiplications": 341,
@@ -298,7 +311,7 @@
   "levels": 3.0
  },
  "total": {
-  "cells": 113209,
+  "cells": 114366,
   "shift": 1600,
   "memories": 1023,
   "dsp": 341
@@ -310,7 +323,7 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 65.5,
+  "cells": 66.2,
   "shift": 5.0,
   "memories": 79.9,
   "dsp": 53.3

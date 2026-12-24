@@ -597,7 +597,7 @@ static int kit() {
   w.battery.plugged = false;
   w.camera[1].deaf = true;
   w.screen[1].bus.powered = [] { return false; };
-  auto left = [&] { return w.drawing(0) && w.fpga.sending(0); };
+  auto left = [&] { return w.drawing(0) && w.fpga.shows(0); };
   w.start();
   w.run(0.2);
   w.press(3, 1.2);

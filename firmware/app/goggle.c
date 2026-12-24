@@ -40,7 +40,7 @@ static bool pressed;                            /* it was switched on by the key
 static bool away, half;                         /* flipped up; tables half loaded */
 static bool asked;                              /* the FPGA's first design was told to load the big one */
 static bool proven;                             /* this program has given the EYES a picture for a while, now or before. Until then it is on trial (place.h) */
-static enum { STEADY, FILLS } change;           /* between day and night */
+static enum { STEADY, SLEEPS, FILLS } change;   /* between day and night: the cameras do, and then the tables are filled */
 static bool night;
 static int failures;
 static float pods;                              /* degrees C, about, at the screens */
@@ -205,6 +205,8 @@ static void mind(void) {
     if (change == STEADY && light_should_change()) {
         night = !night;
         cameras_change(night);
+        change = SLEEPS;
+    } else if (change == SLEEPS && cameras_asleep()) {
         tables_begin(night ? TABLES_NIGHT : TABLES_DAY);
         change = FILLS;
     } else if (change == FILLS && tables_go_on() && picture_fresh()) {           /* now none of the screens begins a picture */
