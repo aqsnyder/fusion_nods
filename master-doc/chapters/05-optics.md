@@ -1,7 +1,7 @@
 +++
 title = "Lenses and light"
 lead = "Three optical parts decide how good the picture is: the lens in front of the eye, the lens of the low-light camera, and the goggle's own infrared light. The first and the last were traced ray by ray."
-reads = ["docs/display-optics.md", "docs/low-light.md", "mechanical/optics/README.md", "docs/requirements.md#Display and eyepiece", "docs/cost.md"]
+reads = ["docs/display-optics.md", "docs/low-light.md", "mechanical/optics/README.md", "docs/requirements.md#Display and eyepiece", "docs/cost.md", "docs/picture-path.md#Which lens fits"]
 own_numbers = ["400"]
 +++
 <div class="split w57">
@@ -57,13 +57,13 @@ Two things are not in the ray trace: ghost images of bright lamps, which every p
 
 <div class="two">
 
-The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is 1.1 to 1.2 times as noisy at night.
+The low-light camera uses a 6 mm lens with a very wide opening, f/1.0, on Sony's IMX585 sensor. It covers 72 x 49 degrees, the same as the eyepiece, so the world appears at life size. A wide view costs light: compared with a narrower 12 mm lens the picture is 1.1 to 1.5 times as noisy at night.
 
-This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, and whether visible and infrared light focus in the same place, has to be tried on a sample (Q-34). It is focused once, at 12 m: from 4 m on everything is sharp, and what is nearer through a flap, as the next page shows. Great heat or cold may blur that by one to two pixels of the night picture, unless the lens cancels it by itself; the sample will show (Q-84). In front of the lens, a window of sapphire, 1 mm thick, takes the water, the salt and the scratches.
+This lens weighs 13 g instead of 75 g. Whether it is sharp enough wide open, whether visible and infrared light focus in the same place, and how large it really draws, has to be tried on a sample (Q-34): its maker's angles belong to a lens of 7.3 mm. The goggle takes either. It is focused once, at 12 m: from 4 m on everything is sharp, and what is nearer through a flap, as the next page shows. Great heat or cold may blur that by one to two pixels of the night picture, unless the lens cancels it by itself; the sample will show (Q-84). In front of the lens, a window of sapphire, 1 mm thick, takes the water, the salt and the scratches.
 
 The thermal picture covers the middle 50 x 40 degrees. Outside that box the picture is low light only.
 
-The screen shows 37 pixels per degree at the centre, about 20/32 vision. The camera delivers 44, or 22 at night when it adds pixels together.
+The screen shows 37 pixels per degree at the centre, about 20/32 vision. The camera delivers 36 with a true 6 mm lens and 44 with one of 7.3 mm, and half of that at night, when it adds pixels together.
 
 </div>
 

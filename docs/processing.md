@@ -34,7 +34,7 @@ flowchart LR
   C1 --> R[(up to 90<br/>camera rows)] --> W[scale and lens map<br/>per colour]
   W --> F[blend, round field<br/>and symbols] --> L[2 x DSI TX] --> P[1.03 inch screen]
   C1 -. "average of the last night pictures, beside the path" .- M[(LPDDR4)]
-  T[Boson<br/>parallel capture] --> A[contrast<br/>on 16-bit] --> U[64 rows, upscale<br/>and projective warp] --> R
+  T[Boson<br/>parallel capture] --> A[contrast<br/>on 16-bit] --> U[96 rows, upscale<br/>and projective warp] --> R
   G[one frame counter] -. sync .-> S
   G -. sync .-> T
   G -. sync .-> L
@@ -69,7 +69,7 @@ reduction, it is about 0.09 ms longer.
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
 | Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | 24-25 ms |
-| Contrast, warp, lens map, blend, in simulation | 0.4-1.9 ms, 1.1 ms on average | about the same |
+| Contrast, warp, lens map, blend, in simulation | 0.5-1.9 ms, 1.2 ms on average | about the same |
 | **Total** | **8-10 ms** | **25-27 ms** |
 
 If the Boson+ cannot be slaved (Q-4), whole thermal pictures have to wait in the memory chip for the camera's: *8 to 27 ms*, 17 on average.

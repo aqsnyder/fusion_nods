@@ -31,7 +31,8 @@ def gain(level, one, after):
 def clean(level, head, unit, drift=0.1, pictures=24, over=1):
     """What is left of the noise after so many pictures, calculated. The motion sensor's zero is off by `drift` degrees per second. The
     camera exposes each time for `over` pictures."""
-    sky, kept = night.Night(level, head, unit, plan=lambda n: 0 if n % over else over), np.zeros((calm.ROWS, calm.COLS), np.uint16)
+    sky = night.Night(level, head, unit, plan=lambda n: 0 if n % over else over)
+    kept = np.zeros((sky.rows, calm.COLS), np.uint16)
     reg = calm.longer({**REG, "NR_MOST": MOST[over]}, over)
     for n in range(1, pictures + 1):
         kept = calm.follow(kept, sky.shifts(n, drift=drift))
@@ -57,20 +58,20 @@ def alone(level, unit, registers):
     sky, rng, total = night.Night(level, "walking", unit, plan=lambda n: exposed[n - 1]), np.random.default_rng(7), len(exposed)
     pictures, shifts = [], []
     for n in range(total):
-        pictures.append(rng.integers(0, 4096, (calm.ROWS, calm.COLS)).astype(np.uint16) if n == noise or not exposed[n] else sky.picture(n + 1))
+        pictures.append(rng.integers(0, 4096, (sky.rows, calm.COLS)).astype(np.uint16) if n == noise or not exposed[n] else sky.picture(n + 1))
         s = sky.shifts(n + 1)
         if n in jumps:
             s = rng.integers(-127, 128, s.shape)
             s[rng.random(calm.TILES) < 0.1, 0] = calm.NOWHERE
         shifts.append(s)
     f = {k: str(WORK / f"alone.{k}") for k in ("cfg", "px", "shifts", "holds", "out", "kept")}
-    np.array([[registers[k], v] for k, v in {**REG, "CTRL": 0x181}.items()], np.uint32).tofile(f["cfg"])
+    np.array([[registers[k], v] for k, v in {**REG, "CTRL": 0x181, "CAM_ROWS": unit.rows}.items()], np.uint32).tofile(f["cfg"])
     np.stack(pictures).tofile(f["px"])
     np.concatenate([table_words(n + 1, s) for n, s in enumerate(shifts)]).astype(np.uint32).tofile(f["shifts"])
     np.array([(16 | (n + 1) & 15) * (n in asked) for n in range(total)], np.uint32).tofile(f["holds"])
-    r = subprocess.run([str(WORK / "calm_bench/tb"), "--frames", str(total), *(a for k, v in f.items() for a in (f"--{k}", v)), *(a for d in dead for a in ("--dead", str(d)))],
+    r = subprocess.run([str(WORK / "calm_bench/tb"), "--frames", str(total), "--rows", str(sky.rows), *(a for k, v in f.items() for a in (f"--{k}", v)), *(a for d in dead for a in ("--dead", str(d)))],
                        capture_output=True, text=True, check=True)
-    out, kept = (np.fromfile(f[k], np.uint16).reshape(total, calm.ROWS, calm.COLS) for k in ("out", "kept"))
+    out, kept = (np.fromfile(f[k], np.uint16).reshape(total, sky.rows, calm.COLS) for k in ("out", "kept"))
     gone = [d for m in dead for d in (m, m + 1)]                                    # a picture without a memory isn't kept, nor is the one that finds it still busy
     past, wrong, reg = np.zeros_like(kept[0]), [], REG
     for n, over in enumerate(exposed):

@@ -321,21 +321,31 @@ void Camera::told(const std::vector<uint8_t> &m) {
   woken = world->t;
   if (bus.missed) return;
   static const std::map<int, std::pair<int, int>> must = {{0x3014, {1, 1}}, {0x3015, {2, 2}}, {0x301a, {0, 0}}, {0x3040, {3, 3}}, {0x30a4, {0, 0}}, {0x30a6, {15, 15}},
-                                                          {0x3028, {2250 & 255, 2250 & 255}}, {0x3029, {2250 >> 8, 2250 >> 8}}, {0x3030, {0, 1}}, {0x30d5, {4, 2}},
-                                                          {0x3020, {1, 1}}, {0x3021, {1, 1}}};
+                                                          {0x3030, {0, 1}}, {0x30d5, {4, 2}}, {0x3020, {1, 1}}, {0x3021, {1, 1}}};
   for (auto &[r, v] : must)
     if (!reg.count(r) || reg[r] != (halved() ? v.second : v.first)) c.say(world->t, "%s camera: woken with a wrong register %04x", name.c_str(), r);
   if (others != 239) c.say(world->t, "%s camera: woken after %d of its 239 further registers", name.c_str(), others);
 }
 
-void Camera::sync() {
+void Camera::sync(int clocks, int row, int rows) {
   Complaints &c = world->complaints;
+  int all = whole(), pace = get(0x302c, 2), wide = 3856, high = 2180;
+  if (all * row != clocks || 2 * pace != row) c.say(world->t, "%s camera: reads %d rows of %d clocks, and the FPGA goes by %d of %d", name.c_str(), all, 2 * pace, clocks / row, row);
+  if (all & 1 || pace < 550) c.say(world->t, "%s camera: an odd number of rows, or faster than it can", name.c_str());
+  if (reg[0x3018] == 4) {                               // a window, as its sister has them: at least 1040 x 956, and 70 rows of pause
+    int left = get(0x303c, 2), top = get(0x3044, 2);
+    wide = get(0x303e, 2);
+    high = get(0x3046, 2);
+    if (left % 4 || top % 4 || wide % 16 || high % 4 || wide < 1040 || high < 956 || left + wide > 3856 || top + high > 2180 || all < high + 70)
+      c.say(world->t, "%s camera: a window of %d x %d from %d, %d can't be", name.c_str(), wide, high, left, top);
+  }
+  if (wide < 3840 || high < rows + 4 || (rows < 2160 && high != rows + 4)) c.say(world->t, "%s camera: sends %d x %d, and the FPGA wants %d rows", name.c_str(), wide, high, rows);
   if (asleep()) c.say(world->t, "%s camera: sync while it is in standby", name.c_str());
   else if (world->t - woken < 24 * MS) c.say(world->t, "%s camera: sync too soon after standby", name.c_str());
   int shr = get(0x3050, 3), gain = get(0x306c, 2);
-  if (shr & 1 || shr < 90 || shr > 2248 || gain > 240) c.say(world->t, "%s camera: exposure or gain out of range", name.c_str());
+  if (shr & 1 || shr < all / 25 || shr > all - 2 || gain > 240) c.say(world->t, "%s camera: exposure or gain out of range", name.c_str());
   shown = stage[0];
-  stage[0] = {2250 - shr, gain};
+  stage[0] = {all - shr, gain};
   syncs++;
   noted("sync", shown.rows);
 }

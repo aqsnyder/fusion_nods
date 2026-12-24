@@ -66,9 +66,9 @@ papers, compared ball by ball on 2026-12-24:
 | Temperature of the die | -40 to 100 °C | The same |
 | Links to cameras and screens | Four in, four out, up to 2.5 Gbit/s a lane | Four in, four out, up to 2.0. The cameras need 1.8, the screens *0.8* plus pauses |
 | Memory chip | 2.5 Gbit/s a pin | 2.4. Noise reduction needs an eighth of that |
-| What both eyes take of its logic, memory blocks and multipliers | 65, 79 and 53 % | 66, 93 and 63 %, by [the same count](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/size.json) |
+| What both eyes take of its logic, memory blocks and multipliers | 65, 80 and 53 % | 66, 94 and 63 %, by [the same count](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/size.json) |
 
-So board A can carry either of them without a change. The weak point is the memory blocks: with 93 % of them taken, place and route may not
+So board A can carry either of them without a change. The weak point is the memory blocks: with 94 % of them taken, place and route may not
 find a way, and only Efinix's own program can tell (Q-15). One eye on the bench takes about half.
 
 The two development kits are the same board with the same connectors, pin for pin ([Ti180](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf),

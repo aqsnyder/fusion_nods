@@ -8,6 +8,7 @@ module history
   import goggle_pkg::*;
 (
   input  logic         clk, rst, on,
+  input  logic [10:0]  rows,                // of a picture
   input  logic         vs,                  // a picture begins
   input  logic [3:0]   picture,             // its number, from the next clock on
   input  logic         tab_we,
@@ -55,7 +56,7 @@ module history
   assign last  = !next[0];
   assign from  = signed'({1'b0, row}) + 12'(signed'(entry[15:8]));
   assign word  = signed'({1'b0, tile, 2'b0}) + 7'(signed'(entry[7:5]));             // -4 to 59
-  assign known = entry[19:16] == picture && entry[15:8] != 8'h80 && from >= 0 && from < 12'(NIGHT_ROWS);
+  assign known = entry[19:16] == picture && entry[15:8] != 8'h80 && from >= 0 && from < signed'({1'b0, rows});
   always_ff @(posedge clk) begin
     late <= 1'b0;
     if (rst) {wanted, busy, asking, expired, ar_valid, step, tile, sure, there} <= '0;
@@ -65,7 +66,7 @@ module history
         expired <= 1'b1;
         there   <= '0;
       end else if (start) begin
-        wanted     <= next < 11'(NIGHT_ROWS - 1);
+        wanted     <= next + 11'd1 < rows;
         wanted_row <= next + 11'd1;
         expired    <= 1'b1;                 // what has not come by now is too late
         late       <= busy && !expired;
@@ -183,7 +184,7 @@ module history
         w_word <= w_word == 6'd63 ? 6'd4 : w_word + 6'd1;
         if (w_word == 6'd63) begin
           w_row <= w_row + 11'd1;
-          whole <= w_row == 11'(NIGHT_ROWS - 1);
+          whole <= w_row + 11'd1 == rows;
         end
       end
     end

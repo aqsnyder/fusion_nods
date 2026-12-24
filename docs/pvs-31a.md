@@ -27,7 +27,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *8.6 to 11.4 h* | Not met |
 | Field of view | 40°, round | *72 x 49°* | **Better,** 2.6 times the area |
 | Magnification | 1x | 1.00x | **Met** |
-| Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 22 on a dark night* | [Not met](#sharpness) |
+| Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 18 to 22 on a dark night* | [Not met](#sharpness) |
 | Seeing in the dark | *A picture in starlight, even under clouds* | *Clean at a quarter moon and grainy in clear starlight, both with noise reduction,* below that heat and its own infrared light | [Not met](#in-the-dark) |
 | Seeing heat | No | 640 x 512, 60 Hz, 50 x 40° | **Better** |
 | Focus | 45 cm to infinity, turned by hand | *4 m* to infinity without a hand; *41 to 47 cm* through the near lens in the left flap | [**Met** at both ends](#near-and-far), not between |
@@ -47,7 +47,7 @@ price of the wide picture, and so is a part of what is missing in the darkest ni
 ## Sharpness
 
 An image tube resolves 64 to 72 line pairs per millimetre. Behind the usual 26 mm lens that is as fine as *58 to 65 pixels per degree*. Our screens show 37 at their middle, because they spread 2,560 pixels over 72 degrees, and on a dark night the
-camera joins its pixels in fours to gather light, which leaves 22. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by up to 2.6 in the dark, where a tube loses some of its own sharpness too.
+camera joins its pixels in fours to gather light, which leaves *18 to 22*. Reading a sign at a distance, the AN/PVS-31A wins by a factor of 1.6 in moonlight, and by up to *3* in the dark, where a tube loses some of its own sharpness too.
 
 Width trades against sharpness on the same screen. It also trades against light at night, because a longer lens with the same f-number has a wider opening:
 
@@ -58,7 +58,7 @@ Width trades against sharpness on the same screen. It also trades against light 
 | 47 x 32° | *58*, as sharp as the tube | *2.5 times* | The same, and the picture is hardly wider than the tube's |
 
 Aaron was asked on 2026-12-23 and has not chosen a narrower one (Q-78). The first night test can show what it would bring, with a longer lens beside the 6 mm one, before any metal is cut. What helps without giving up width: the
-FPGA joins pixels only at night, and keeps all 44 pixels per degree of the camera as long as there is light enough.
+FPGA joins pixels only at night, and keeps all pixels of the camera as long as there is light enough.
 
 ## In the dark
 

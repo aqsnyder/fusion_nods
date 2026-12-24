@@ -20,6 +20,9 @@ firmware/**/build/
 # What the makers of the screen and the camera don't allow to be published (D-87)
 firmware/private/
 
+# The photographs that calibration/sim.py draws
+calibration/work/
+
 # Scratch output
 /out/
 

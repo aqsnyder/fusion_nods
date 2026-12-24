@@ -19,6 +19,6 @@ void motion_zero(float zero[3]);                /* what the sensor shows at rest
 bool motion_lay(void);                          /* true once, when the goggle has lain still for four seconds: this zero is worth to be kept */
 float motion_lies(void);                        /* seconds for which nothing at all has moved it: no head holds that still */
 float motion_celsius(void);
-void motion_beat(float us);                     /* what port_now counts from one picture to the next. It is 1/60 s, so this says how fast our clock runs */
+void motion_beat(float fast);                   /* what port_now counts in a true microsecond, by the FPGA's pictures */
 
 #endif

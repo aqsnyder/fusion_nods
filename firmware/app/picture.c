@@ -10,8 +10,7 @@
 #include "shifts.h"
 #include "unit.h"
 
-/* Times here are microseconds, and rows are the cameras', of 7.41 us */
-#define ROW (1e6f * 1100 / 148.5e6f)
+/* Times here are microseconds, and rows are the cameras', of 7.41 us or more: camera.h */
 enum { FIRST = 24,                              /* rows from the cameras' sync to the first one of the picture */
        LEAD = 500,                              /* before the FPGA asks for a row of tiles, it has to be there */
        LOOK = 700 };                            /* after the sync it is known whether the cameras send, and then the light meters are new as well */
@@ -20,12 +19,12 @@ static atomic_uint calls;                       /* the interrupt's: how many hav
 static atomic_uint called;
 static unsigned seen;
 static uint32_t irq, sync, coming;              /* the last interrupt, the sync after it, and the number of the picture that begins there */
-/* For a picture, as port_now counts them. The FPGA has a crystal, this chip has none, and in the cold its clock may be 3 % slow. Then the last
- * shifts of each picture would come too late if it went by its own time */
-static float us = 1e6f / 60;
+/* What port_now counts in a true microsecond. The FPGA has a crystal, this chip has none, and in the cold its clock may be 3 % slow. Then the
+ * last shifts of each picture would come too late if it went by its own time */
+static float fast = 1;
 static int beats;                               /* pictures in a row by which that is known */
 static bool numbered, looked = true, broken;
-static int row = TILE_ROWS;
+static int row, rows;                           /* of tiles: the next one that is wanted, and how many there are */
 static unsigned cameras;
 static struct fpga_status status;
 
@@ -34,6 +33,9 @@ static struct fpga_status status;
 static struct { int since, over, longs; bool holds, metered; } still = {.since = 1, .over = 1};
 #define DARK 4.0f                               /* electrons: with more light the camera's own noise hardly counts */
 #define TWO 0.0244f                             /* radians per second: 1.4 degrees, so that a pixel doesn't smear in two pictures */
+
+/* The interrupt comes when the cameras' last row is in: at least 64 rows, 0.47 ms, before the next picture */
+static int last_row(void) { return FIRST + camera_rows() + 2; }
 
 void picture_calls(uint32_t when) {
     atomic_store_explicit(&called, when, memory_order_relaxed);
@@ -46,11 +48,11 @@ void picture_start(void) {
     numbered = broken = false;
     beats = 0;
     looked = true;
-    row = TILE_ROWS;
+    row = rows = shifts_rows();
     still.since = still.over = 1;
     still.longs = 0;
     still.holds = still.metered = false;
-    fpga_set(FPGA_IRQ_AT, (fpga_is(FPGA_CAM_AT) + PICTURE_IRQ_ROW * 1100) % fpga_is(FPGA_FRAME));
+    fpga_set(FPGA_IRQ_AT, (fpga_is(FPGA_CAM_AT) + last_row() * fpga_is(FPGA_CAM_ROW)) % fpga_is(FPGA_FRAME));
 }
 
 void picture_cameras(unsigned c) { light_cameras(cameras = c); }
@@ -58,8 +60,8 @@ const struct fpga_status *picture_status(void) { return &status; }
 bool picture_fresh(void) { return numbered && port_now() - irq < 300; }
 bool picture_lives(void) { return !broken && (int32_t)(port_now() - irq) < 100000; }
 
-static uint32_t at_row(float r) {               /* when the cameras are that many rows after the sync */
-    return sync + (int32_t)lrintf(r * ROW * us * 60e-6f);
+static int32_t after(float r) {                 /* so many rows, as port_now counts */
+    return (int32_t)lrintf(r * camera_row_us() * fast);
 }
 
 /* Shall the cameras go on exposing during the coming picture, instead of sending it? */
@@ -80,16 +82,16 @@ static void plan(void) {
 static void begins(void) {
     uint32_t when = atomic_load_explicit(&called, memory_order_relaxed);
     unsigned n = atomic_load(&calls);
-    float period = (when - irq) / (float)(n - seen);
-    if (numbered && fabsf(period * 60e-6f - 1) < 0.045f) {
+    float now = (when - irq) / (float)(n - seen) / (camera_whole() * camera_row_us());
+    if (numbered && fabsf(now - 1) < 0.045f) {
         beats += beats < 16;
-        us += (period - us) / beats;
-        motion_beat(us);
+        fast += (now - fast) / beats;
+        motion_beat(fast);
     }
     coming += n - seen;
     seen = n;
     irq = when;
-    sync = irq + (uint32_t)lrintf((CAMERA_ROWS - PICTURE_IRQ_ROW) * ROW * us * 60e-6f);
+    sync = irq + after(camera_whole() - last_row());
     if (!numbered) {
         fpga_look(&status);
         coming = status.picture + 1;
@@ -97,7 +99,7 @@ static void begins(void) {
     }
     still.holds = false;
     if (light_is_night()) plan();
-    row = light_is_night() ? 0 : TILE_ROWS;
+    row = light_is_night() ? 0 : rows;
     looked = false;
 }
 
@@ -113,25 +115,25 @@ static void look(void) {
 
 /* The first row of tiles is wanted at the sync, the others when the row above them has come */
 static uint32_t wanted(int k) {
-    return k ? at_row(FIRST + 2 * k * TILE - 2) : sync;
+    return k ? sync + after(FIRST + 2 * k * TILE - 2) : sync;
 }
 
 uint32_t picture_waits(void) {
     if (atomic_load_explicit(&calls, memory_order_relaxed) != seen) return 0;
-    if (row == TILE_ROWS && looked) return ~0u;
-    int32_t left = (int32_t)((row < TILE_ROWS ? wanted(row) - LEAD : sync + LOOK) - port_now());
+    if (row == rows && looked) return ~0u;
+    int32_t left = (int32_t)((row < rows ? wanted(row) - LEAD : sync + LOOK) - port_now());
     return left < 0 ? 0 : (uint32_t)left;
 }
 
 void picture_poll(void) {
     if (atomic_load_explicit(&calls, memory_order_acquire) != seen) {
         begins();
-        if (row == TILE_ROWS) light_picture(coming, true);
+        if (row == rows) light_picture(coming, true);
     }
-    if (row < TILE_ROWS && (int32_t)(port_now() - (wanted(row) - LEAD)) >= 0) {
+    if (row < rows && (int32_t)(port_now() - (wanted(row) - LEAD)) >= 0) {
         int over = still.holds ? 1 : still.over;
-        float exposed = over * CAMERA_ROWS - (CAMERA_ROWS - CAMERA_MOST);
-        shifts_row(row, coming, at_row(FIRST + 2 * shifts_middle(row) - exposed / 2));
+        float exposed = over * camera_whole() - camera_pulse();
+        shifts_row(row, coming, sync + after(FIRST + 2 * shifts_middle(row) - exposed / 2));
         if (row++ == 0) light_picture(coming, !still.holds);
     } else if (!looked && (int32_t)(port_now() - sync - LOOK) >= 0) look();
 }

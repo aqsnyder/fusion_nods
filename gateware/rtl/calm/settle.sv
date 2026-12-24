@@ -5,7 +5,7 @@ module settle
 (
   input  logic        clk,
   input  logic        start,                // a row begins
-  input  logic [10:0] k,
+  input  logic [10:0] k, rows,              // which one, and how many there are
   input  logic [11:0] black,
   input  logic [7:0]  shot,                 // variance of the noise in a pixel for each step above black, 5.3
   input  logic [11:0] read,                 // and without any light
@@ -20,11 +20,13 @@ module settle
   logic [15:0]      m1, m2;
   logic [11:0]      m3, m4;
   logic [4:0][11:0] v1;
+  logic [1:0]       below;                  // rows that lie below the picture
   always_ff @(posedge clk) begin
     ra <= start ? '0 : ra + 11'(i_soon);
     wa <= start ? '0 : wa + 11'(i_valid);
-    v1[0] <= k < 11'(NIGHT_ROWS + 2) ? i[11:0] : m2[11:0];
-    v1[1] <= k < 11'(NIGHT_ROWS + 3) ? m1[11:0] : m2[11:0];
+    below <= {k >= rows + 11'd3, k >= rows + 11'd2};
+    v1[0] <= below[0] ? m2[11:0] : i[11:0];
+    v1[1] <= below[1] ? m2[11:0] : m1[11:0];
     v1[2] <= m2[11:0];
     v1[3] <= k >= 11'd5 ? m3 : m2[11:0];
     v1[4] <= k >= 11'd6 ? m4 : m2[11:0];

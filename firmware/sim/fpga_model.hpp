@@ -49,6 +49,9 @@ struct FpgaModel : Chip {
   void lose() override { w.chip->lose(); }
   bool running() const { return reg[0] & 1; }
   bool calm() const { return (reg[0] & 0x180) == 0x180; }
+  int whole() const { return (int)(reg[1] / reg[6]); }  // camera rows in the time of a picture
+  int rows() const { return (int)reg[0x2e]; }           // and in the picture
+  int tile_rows() const { return (rows() / 2 + 2 + 127) / 128; }
 
   void power(bool now) override {
     if (now == on) return;
@@ -185,7 +188,7 @@ struct FpgaModel : Chip {
     frame++;
     double from = run_at + (double)frame * reg[1] / CLOCK, sync = from + reg[2] / CLOCK, row = reg[6] / CLOCK;
     events = {{sync, SYNC, 0}, {sync + 32 * row, FIRST_ROW, 0}, {from + reg[0x28] / CLOCK, IRQ, 0}, {from + reg[4] / CLOCK, SCREEN, 0}, {from + reg[5] / CLOCK, SCREEN, 1}};
-    for (int k = 1; k < 9; k++) events.push_back({sync + (22 + 256 * k) * row, TILES, k});
+    for (int k = 1; k < tile_rows(); k++) events.push_back({sync + (22 + 256 * k) * row, TILES, k});
     std::sort(events.begin(), events.end(), [](auto &a, auto &b) { return a.t < b.t; });
     event = 0;
   }
@@ -225,7 +228,7 @@ struct FpgaModel : Chip {
     if (sends)
       for (int e = 0; e < 2; e++) {
         if (!(reg[0] >> (4 + e) & 1 && cam_ready[e])) continue;
-        w.camera[e].sync();
+        w.camera[e].sync((int)reg[1], (int)reg[6], rows());
         if (w.camera[e].halved() != (bool)(reg[0] >> 7 & 1)) w.complaints.say(w.t, "%s camera and FPGA differ about 2 x 2 pixels", w.camera[e].name.c_str());
       }
     safe = calm() && (sends ? sending(0) && sending(1) : safe);
@@ -241,7 +244,7 @@ struct FpgaModel : Chip {
     (right ? rows_right : rows_wrong)++;
     for (int e = 0; e < 2; e++) slack = std::min(slack, w.t - written[e][k]);
     if (!right) w.complaints.say(w.t, "FPGA: a row of shifts came too late");
-    if (log && k == 8) {
+    if (log && k == tile_rows() - 1) {
       float head[4] = {(float)pictures, (float)(synced / SECOND), (float)sends, (float)over};
       fwrite(head, 4, 4, log);
       for (int e = 0; e < 2; e++)
@@ -261,22 +264,22 @@ struct FpgaModel : Chip {
       if (!sending(e)) continue;
       light[e] = sum[e];
       bool night = reg[0] >> 7 & 1;
-      sum[e] = brightness(w, e, night, night && reg[0] >> 8 & 1 ? 1 << reg[0x1e] : 1, over, reg[0xc]);
+      sum[e] = brightness(w, e, night, night && reg[0] >> 8 & 1 ? 1 << reg[0x1e] : 1, over, reg[0xc], whole(), rows());
     }
   }
-  static uint32_t brightness(World &w, int e, bool night, int lift, int over, uint32_t gain) {
+  static uint32_t brightness(World &w, int e, bool night, int lift, int over, uint32_t gain, int whole, int rows) {
     auto &shot = w.camera[e].shown;
     int m = 1 << over;
-    double electrons = w.light[e] / (night ? 1 : 4) * (m * 2250.0 - (2250 - shot.rows)) / (m * 2160.0);
+    double electrons = w.light[e] / (night ? 1 : 4) * ((m - 1.0) * whole + shot.rows) / (m * 0.96 * whole);
     double steps = (night ? 0.55 : 0.11) * pow(10, shot.gain * 0.3 / 20), mean = 0;            // a little more than the calibration says
     for (int i = 0; i < 32; i++) {                      // the scene: a third as bright to three times
       double x = std::min(electrons * steps * exp(0.7 * 2.0 * ((i + 0.5) / 16 - 1) - 0.32), 3895.0);
       if (lift > 1) x = std::min(x * lift, 4095.0);
       mean += tone(x * gain / 256) / 32;
     }
-    return (uint32_t)(mean * 3200 * 2160 * (1 + 2e-5 * w.noise()));
+    return (uint32_t)(mean * 3200 * rows * (1 + 2e-5 * w.noise()));
   }
-  double shown(int e) { return sum[e] / (3200.0 * 2160); }                      // 0 to 255, of the picture that is on the screen
+  double shown(int e) { return sum[e] / (3200.0 * rows()); }                    // 0 to 255, of the picture that is on the screen
 
   // ---- the slow lines ----
   void sent() {

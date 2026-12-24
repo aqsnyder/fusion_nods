@@ -25,7 +25,7 @@ disagree with this table, the table and the pages it links to hold.
 | Section | It says | Now |
 |---|---|---|
 | 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 49 degrees, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
-| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.1 to 1.2 times the noise* for the same piece of the scene ([Low light](low-light.md)) |
+| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.1 to 1.5 times the noise* for the same piece of the scene ([Low light](low-light.md)) |
 | 4.4 | The SiOnyx core with a 16 mm C-mount lens | That lens is too large and too heavy for the wide goggle. The XRB-1350-S65, the same core with a small lens, is not (D-81) |
 | 5.1 | Sony ECX335S over LVDS. The 1.03" screen "not for v1" | SeeYA 1.03" over MIPI DSI, two ports of four lanes each (D-31) |
 | 5.2, 14 | 16-18 mm eyepiece, custom from catalogue lenses, $300-800 a pair | Pancake lens, 15 g. *$10,000-18,000* for a first custom pair, or ready-made ones on their screens at $569-595 each ([Cost](cost.md)) |

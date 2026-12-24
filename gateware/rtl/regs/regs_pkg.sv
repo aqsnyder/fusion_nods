@@ -8,6 +8,7 @@ package regs_pkg;
     logic [21:0] scr_left;
     logic [21:0] scr_right;
     logic [11:0] cam_row;
+    logic [11:0] cam_rows;
     logic [11:0] scr_row;
     logic [11:0] out_after;
     logic [11:0] black;
@@ -57,6 +58,7 @@ package regs_pkg;
     scr_left: 22'd0,
     scr_right: 22'd0,
     cam_row: 12'd1100,
+    cam_rows: 12'd2160,
     scr_row: 12'd1387,
     out_after: 12'd850,
     black: 12'd200,
@@ -105,6 +107,7 @@ package regs_pkg;
   localparam logic [15:0] A_SCR_LEFT = 16'h04;
   localparam logic [15:0] A_SCR_RIGHT = 16'h05;
   localparam logic [15:0] A_CAM_ROW = 16'h06;
+  localparam logic [15:0] A_CAM_ROWS = 16'h2e;
   localparam logic [15:0] A_SCR_ROW = 16'h07;
   localparam logic [15:0] A_OUT_AFTER = 16'h08;
   localparam logic [15:0] A_BLACK = 16'h09;
@@ -177,6 +180,7 @@ package regs_pkg;
       A_SCR_LEFT: put.scr_left = d[21:0];
       A_SCR_RIGHT: put.scr_right = d[21:0];
       A_CAM_ROW: put.cam_row = d[11:0];
+      A_CAM_ROWS: put.cam_rows = d[11:0];
       A_SCR_ROW: put.scr_row = d[11:0];
       A_OUT_AFTER: put.out_after = d[11:0];
       A_BLACK: put.black = d[11:0];

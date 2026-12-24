@@ -7,8 +7,6 @@
 
 #include "fpga.h"
 
-enum { PICTURE_IRQ_ROW = 2186 };                /* the interrupt comes when the cameras' last row is in: 64 rows, 0.47 ms, before the next picture */
-
 void picture_start(void);                       /* the FPGA begins to count */
 void picture_poll(void);
 uint32_t picture_waits(void);                   /* so many microseconds until picture_poll has something to do again, if no interrupt comes */

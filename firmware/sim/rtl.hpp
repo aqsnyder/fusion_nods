@@ -97,7 +97,7 @@ struct RtlChip : Chip {
     double t = w.t;
     for (int e = 0; e < 2; e++) {
       if ((up | down) >> (ON + e) & 1) w.camera[e].power(is >> (ON + e) & 1);
-      if (down >> (XVS + e) & 1 && SIDE(e, ctrl) >> (4 + e) & 1) w.camera[e].sync();              // it also falls when it is switched off
+      if (down >> (XVS + e) & 1 && SIDE(e, ctrl) >> (4 + e) & 1) w.camera[e].sync((int)SIDE(e, every), SIDE(e, cam_every), SIDE(e, rows));       // it also falls when it is switched off
       if (down >> (RUN + e) & 1 || up >> (RUN + e) & 1) w.screen[e].release(is >> (RUN + e) & 1);
       if ((up | down) >> (POD + e) & 1) w.screen[e].enable(is >> (POD + e) & 1);
       if (up >> (BEGINS + e) & 1) w.note("%s screen begins\t0", w.screen[e].name.c_str());
@@ -132,7 +132,7 @@ struct RtlChip : Chip {
     if (is != was) lines(is);
     highs[0] += v->flood;
     highs[1] += v->spot;
-    if (++frame == 2475000) {
+    if (++frame >= (int64_t)SIDE(0, every)) {
       for (int l = 0; l < 2; l++) share[l] = (double)highs[l] / (double)frame, highs[l] = 0;
       frame = 0;
       inside().top__DOT__path__DOT__core__DOT__comes = w.core.alive();
@@ -150,7 +150,7 @@ struct RtlChip : Chip {
       SIDE(e, whole) = whole;
       if (!sending(e)) continue;
       SIDE(e, bright) = sum[e];
-      sum[e] = FpgaModel::brightness(w, e, night, night ? 1 << SIDE(e, lift) : 1, SIDE(e, exposed), SIDE(e, gain));
+      sum[e] = FpgaModel::brightness(w, e, night, night ? 1 << SIDE(e, lift) : 1, SIDE(e, exposed), SIDE(e, gain), (int)SIDE(e, every) / SIDE(e, cam_every), SIDE(e, rows));
     }
     w.note("picture\t%d %d", (int)sends, (int)SIDE(0, exposed));
   }

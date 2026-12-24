@@ -6,6 +6,7 @@ module widen
   input  logic        clk, rst,
   input  logic        on,                   // off: the picture passes through
   input  logic [11:0] cam_row,              // clocks between the rows handed on
+  input  logic [11:0] cam_rows,             // how many of them the picture has
   input  logic        i_frame, i_row, i_valid,      // one row more above and below than the picture has, here too
   input  logic [47:0] i_px,
   output logic        o_frame, o_row, o_valid,
@@ -38,14 +39,16 @@ module widen
   // Every row twice, but the one above the picture and the one below it once
   logic        play, again, first, from;
   logic [11:0] n;
+  logic [10:0] last;                        // the row below the picture
   always_ff @(posedge clk) begin
+    last <= cam_rows[11:1] + 11'd1;
     if (rst || !on) play <= 1'b0;
     else if (full) begin
       play  <= 1'b1;
       n     <= '0;
       from  <= bank;
       first <= got == 0;
-      again <= got != 0 && got != 11'(CAM_ROWS / 2 + 1);
+      again <= got != 0 && got != last;
     end else if (play) begin
       n <= n + 12'd1;
       if (n == cam_row - 12'd1) begin

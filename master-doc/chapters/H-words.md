@@ -1,7 +1,7 @@
 +++
 title = "Words used here"
 lead = "Short meanings, for readers from another field."
-reads = ["docs/processing.md", "docs/low-light.md", "docs/display-optics.md", "docs/mechanical.md", "docs/export-control.md", "docs/boards.md", "docs/firmware.md"]
+reads = ["docs/processing.md", "docs/low-light.md", "docs/display-optics.md", "docs/mechanical.md", "docs/export-control.md", "docs/boards.md", "docs/firmware.md", "docs/calibration.md"]
 own_numbers = []
 +++
 <div class="three">
@@ -12,7 +12,7 @@ own_numbers = []
 
 **Boresight.** Lining up a mark in the picture with something else, for example the heat picture with the low-light one.
 
-**Calibration.** What is special about one single goggle: how its cameras point, how its lenses bend, which pixels are bad.
+**Calibration.** What is special about one single goggle: how its cameras point, how its lenses bend, which pixels are bad. And finding that out, by photographs through its eyepieces.
 
 **Dioptre.** The unit of a lens's strength. The focus range of -4 to +2 replaces most glasses.
 

@@ -23,13 +23,17 @@ void view_mode(enum mode m, bool pause) {
     next = 0;
 }
 
+static uint32_t dimmed(uint32_t word, float by) {       /* the light that the heat adds, and the share of the camera's picture that is kept */
+    return (uint32_t)lrintf((float)(word >> 8) * by) << 8 | (uint32_t)lrintf((float)(word & 255) * by);
+}
+
 void view_poll(void) {
     if (next >= 2 * 3 * 256) return;
     size_t bytes;
     const uint16_t *table = unit_block(BLOCK_FUSION, shown, &bytes);
     uint32_t words[PIECE];
     if (bytes == 3 * 256 * sizeof *table) {
-        for (unsigned i = 0; i < PIECE; i++) words[i] = table[(next + i) % (3 * 256)];
+        for (unsigned i = 0; i < PIECE; i++) words[i] = dimmed(table[(next + i) % (3 * 256)], unit->bright[next / (3 * 256)]);
         fpga_write(FPGA_FUSION | next / (3 * 256) << 10 | next % (3 * 256), words, PIECE);
     }
     next += PIECE;

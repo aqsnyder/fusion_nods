@@ -76,7 +76,7 @@ module goggle
     .trim_u({r.heat_right[15:0], r.heat_left[15:0]}), .trim_v({r.heat_right[31:16], r.heat_left[31:16]}),
     .on(r.ctrl[1] && ready), .outline(r.ctrl[2]), .limit(r.limit),
     .i_valid(h_valid), .i_first(h_first), .i_row(h_row), .i_px(h_px),
-    .cam_frame(row_frame[0] && row_begins[0]), .cam_row(row_begins[0]), .r_at(heat_at), .r_word(heat_word), .r_heat(heat), .late);
+    .cam_rows(r.cam_rows), .cam_frame(row_frame[0] && row_begins[0]), .cam_row(row_begins[0]), .r_at(heat_at), .r_word(heat_word), .r_heat(heat), .late);
 
   logic [1:0]  good, past_late;
   for (genvar e = 0; e < 2; e++) begin : side

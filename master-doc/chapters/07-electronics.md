@@ -1,7 +1,7 @@
 +++
 title = "The electronics"
 lead = "Nine circuit board designs, all drawn for this goggle in KiCad and fitted to the CAD model. Each has been through the same set of studies on its real copper."
-reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/firmware.md", "firmware/README.md"]
+reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/calibration.md", "docs/firmware.md", "firmware/README.md"]
 own_numbers = []
 +++
 <div class="split w84">
@@ -333,7 +333,7 @@ No part's footprint was taken on trust. Our own drawings of the unusual parts we
 
 The way of the picture is written, for both eyes. It was simulated at full size and in real time with made-up cameras that keep the timing of the real ones, and every pixel for the screens was compared with an exact calculation. No FPGA has run it yet.
 
-**It fits.** Both eyes take 65 % of the chip's logic, 79 % of its memory blocks and 53 % of its multipliers, by our own count.
+**It fits.** Both eyes take 65 % of the chip's logic, 80 % of its memory blocks and 53 % of its multipliers, by our own count.
 
 **It is quick.** From a camera pixel's arrival to its departure for the screen it takes 0.10 to 0.56 ms, by starlight up to 0.65.
 
@@ -346,9 +346,10 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 ### What it changed
 
 - **The main board's clock** is 27 MHz instead of 25. From 25 the FPGA can't make the cameras' 148.5 MHz in one step.
-- **The memory chip is out of the picture's way.** The FPGA holds up to 90 camera rows and 64 thermal rows itself.
+- **The memory chip is out of the picture's way.** The FPGA holds up to 90 camera rows and 96 thermal rows itself.
 - **The screens have to be drawn slowly,** without long pauses between two pictures. That is the first thing to try on a real one (Q-86).
 - **The cameras have to sit straight,** to 0.9°. A camera that is turned needs more rows than the chip has room for.
+- **The cameras read only the rows that are shown,** more slowly. So lenses of 5 to 7.3 mm fit and not just one (D-93). The sensor has to be tried (Q-98).
 
 </div>
 </div>
@@ -417,6 +418,52 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 ### Its blocks
 
 {{ gateware_blocks() }}
+
+<div class="new"></div>
+
+## Lining up both eyes and the heat
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/calibration/before-after.jpg", "What each eye sees of a made-up goggle, before and after it was corrected. Orange is the outline of the heat. The blue lines stand in the same place for both eyes.", 6.2) }}
+
+{{ page_table("docs/calibration.md", "What comes out", cls="tight") }}
+
+</div>
+<div>
+
+**No two goggles come out alike.** A camera looks a third of a degree to the side, a screen sits a tenth of a millimetre too low, one lens draws 1 % larger than its twin. Together that is up to 2 degrees between the two eyes. The Army allows its AN/PVS-5 half a degree up and down, because eyes can't turn apart that way.
+
+**So each finished goggle is photographed through its own eyepieces.** A program finds out from the photographs what is off, and the goggle takes it out of its picture (D-94). That way cameras, lenses, screens and eyepieces are measured all at once, just as the wearer sees them.
+
+**It works on goggles that exist only in the computer.** The table holds six of them, in degrees. How crooked their parts sit is a guess. A real goggle may be off in ways that nobody thought of (Q-99).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+{{ fig("docs/assets/img/calibration/stand.svg", "Two small cameras stand where the eyes go and look at a board with dots. The dots are bare metal on black paint, so low light and heat both see them.", height=3.1) }}
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/calibration/photographs.jpg", "Four of the photographs for the left eye, as the simulation draws them.", 5.3) }}
+
+</div>
+<div>
+
+**Five photographs for each eye.** First the board alone. Then through the goggle: in low light, its heat alone, and a cross on the dark screens. Then the board alone once more, to show that the small cameras haven't moved. Where a dot lies in the first and where it appears in the next: the difference is the error.
+
+**One round is enough.** The photographs are taken again to make sure of it.
+
+**It refuses wrong photographs** and says why: upside down, left and right mixed up, a small camera that was knocked by a tenth of a degree.
+
+**All it takes** is two camera modules, a Raspberry Pi, foil-faced insulation board, round labels and black paint: about $250.
+
+</div>
+</div>
 
 <div class="new"></div>
 
