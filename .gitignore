@@ -17,6 +17,8 @@ gateware/**/*.hex
 
 # Firmware build output
 firmware/**/build/
+# What the makers of the screen and the camera don't allow to be published (D-87)
+firmware/private/
 
 # Scratch output
 /out/

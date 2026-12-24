@@ -4,8 +4,8 @@ This repository is a **head-mounted thermal + digital low-light fusion goggle**,
 Aaron's personal use. The final unit is binocular (one FLIR Boson+ 640 fused into both eyes; two Sony IMX585 mono
 cameras level with the eyes, in front of the screens; per eye a 1.03" micro-OLED behind a pancake lens; one Efinix Ti180 FPGA). A monocular bench
 prototype on the Ti180 development kit, with a used Boson 320 as the thermal stand-in, comes first. Right now the
-repository holds **documents, the scripts behind the Onshape model, the KiCad boards, all as revision 0.1, and the FPGA's picture path in
-simulation**. Nothing has been built.
+repository holds **documents, the scripts behind the Onshape model, the KiCad boards, all as revision 0.1, and the code of the FPGA and the
+microcontroller, both run in simulation only**. Nothing has been built.
 Read this file, then the docs below, before changing anything.
 
 ## Who and why
@@ -34,6 +34,7 @@ non-disclosure restriction; link to the vendor instead.
 | `docs/thermal.md`, `low-light.md`, `display-optics.md`, `processing.md`, `power.md`, `mechanical.md` | One working page per subsystem: chosen parts, interfaces, bring-up checklists. |
 | `docs/toughness.md`, `aiming.md`, `pvs-31a.md`, `part-forecast.md` | What Aaron asked for on 2026-12-22 and 23: any climate and the highest MIL level, a red dot on a rifle, no worse than an AN/PVS-31A, no discontinued parts. A change to a part, a seal or a board has to keep to them. |
 | `docs/picture-path.md`, `gateware/README.md` | What the FPGA's code does, what came out of its simulation, and how to run it. A change to the lens, a camera's or a screen's timing has to keep to its limits. |
+| `docs/firmware.md`, `firmware/README.md` | What the buttons and the microcontroller do, how that was simulated, and how to run it. A change to a pin, a supply's order or a register concerns it |
 | `docs/boards.md`, `hw/README.md` | The six boards, their folder names, and how `hw/` is set up. |
 | `bom/` | What things cost and, later, what was paid. |
 
@@ -77,7 +78,7 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
 | `order/` | Parts and bare boards for one goggle, from every board's schematic, with each part's state, stock and temperature range. A new part number needs an entry in `catalog.json` and `climate.csv` |
 | `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The Efinity project is still missing |
-| `firmware/` | Microcontroller firmware |
+| `firmware/` | The microcontroller's program in C, with a simulated goggle and a simulated chip. After a change here or in `gateware/regs` and `gateware/model` run `sim/run.py`, then `check.py`. Commands from data sheets that may not be published go into `firmware/private/`, which git ignores |
 | `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand |
 
 ## ECAD tools (KiCad sessions)
