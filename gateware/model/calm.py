@@ -1,15 +1,15 @@
 """Noise reduction over several night pictures, in the same whole numbers as rtl/calm/. Bit for bit the same: sim/run.py compares them.
 
-A night picture has 1082 rows of 1920 pixels, one row more at the top and at the bottom than is seen. Pixels are the camera's 12 bits
-with its black level still in them, so that the noise round black averages out. What is kept from one picture to the next is a word of
-16 bits for each pixel: the average so far in the lower 12, and over how many pictures it goes in the upper 4. 0 there means that
-nothing is known.
+A night picture has 1082 rows of 1920 pixels, one row more at the top and at the bottom than is seen, or fewer when the lens draws smaller
+(goggle.py, Unit.read). Pixels are the camera's 12 bits with its black level still in them, so that the noise round black averages out.
+What is kept from one picture to the next is a word of 16 bits for each pixel: the average so far in the lower 12, and over how many
+pictures it goes in the upper 4. 0 there means that nothing is known.
 
 While the head holds still a camera may expose for two or four pictures' time. The pictures between then show what is known already.
 """
 import numpy as np
 
-ROWS, COLS = 1082, 1920
+ROWS, COLS = 1082, 1920         # at most
 TILE = 128                      # pixels each way for which one shift is set
 TILES = (ROWS + TILE - 1) // TILE, COLS // TILE
 NOWHERE = -128                  # a shift of that many rows says: start afresh
@@ -35,17 +35,18 @@ def longer(reg, over):
 
 def follow(kept, shifts):
     """The kept picture where the world is now: every tile is fetched `shifts[tile row, tile] = down, right` pixels away."""
-    r, c = np.mgrid[0:ROWS, 0:COLS]
+    rows = len(kept)
+    r, c = np.mgrid[0:rows, 0:COLS]
     down, right = shifts[r // TILE, c // TILE, 0], shifts[r // TILE, c // TILE, 1]
     r, c = r + down, c + right
-    there = (down != NOWHERE) & (r >= 0) & (r < ROWS) & (c >= 0) & (c < COLS)
-    return np.where(there, kept[np.clip(r, 0, ROWS - 1), np.clip(c, 0, COLS - 1)], 0).astype(np.uint16)
+    there = (down != NOWHERE) & (r >= 0) & (r < rows) & (c >= 0) & (c < COLS)
+    return np.where(there, kept[np.clip(r, 0, rows - 1), np.clip(c, 0, COLS - 1)], 0).astype(np.uint16)
 
 
 def _box(a):
     """Sum over 5 x 5 pixels. Outside the picture there is nothing."""
     p = np.pad(a, 2)
-    a = sum(p[i:i + ROWS] for i in range(5))
+    a = sum(p[i:i + len(a)] for i in range(5))
     return sum(a[:, i:i + COLS] for i in range(5))
 
 
@@ -75,8 +76,8 @@ def between(old, black, reg):
 
 def _five(a):
     """Weighted sum over 5 x 5 pixels. A row above or below the picture is taken to be like the row in the middle."""
-    r = np.arange(ROWS)
-    rows = [np.where((r + i >= 0) & (r + i < ROWS), r + i, r) for i in range(-2, 3)]
+    r = np.arange(len(a))
+    rows = [np.where((r + i >= 0) & (r + i < len(a)), r + i, r) for i in range(-2, 3)]
     a = np.pad(sum(w * a[i] for w, i in zip(W5, rows)), ((0, 0), (2, 2)))
     return sum(w * a[:, i:i + COLS] for i, w in enumerate(W5))
 

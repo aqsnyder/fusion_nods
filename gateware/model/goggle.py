@@ -12,9 +12,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 CLOCK = 148.5e6                 # Hz, of the whole path
 FRAME = 2_475_000               # clocks, 60 Hz
-CAM_COLS, CAM_ROWS = 3200, 2160 # kept of the camera's 3840 x 2160
+CAM_COLS, CAM_ROWS = 3200, 2160 # kept of the camera's 3840 x 2160, all of its rows at most
 CAM_ALL = 3840
-CAM_ROW = 1100                  # clocks: 2250 rows in a frame
+CAM_WHOLE, CAM_PAUSE = 2250, 90 # rows in a frame when it reads as fast as it can, and of them at least the pause between two pictures
+PULSES = 25                     # of the lights in a frame
 CAM_FIRST = 24                  # rows from the sync to the row above the picture (assumed; the sensor's data sheet needs an agreement)
 SCR_COLS, SCR_ROWS = 2560, 1760
 THM_COLS, THM_ROWS = 640, 512
@@ -22,7 +23,8 @@ THM_LINE = 750 / 27e6           # s, a row of the thermal core: 750 clocks of 27
 THM_BLANK = 88                  # rows between its pictures
 PITCH, MM_PER_DEG = 0.0029, 0.1278      # the camera's pixels and its lens, mechanical/optics/figures.py
 CAM_K = MM_PER_DEG / PITCH      # camera pixels per degree, 44.07
-THM_K = 640 / 50                # thermal pixels per degree: 50 degrees across, catalogue figure of the lens
+THM_K = np.radians(9.2 / 0.012) # thermal pixels per degree in the middle: a lens of 9.2 mm, pixels of 12 um
+THM_SHORT = 0.103               # by so much it draws shorter at 24.95 degrees than a lens that keeps lines straight. It then shows 49.9 x 39.3 degrees, as FLIR lists it
 FIELD = 36.0                    # degrees from the axis that the eyepiece shows
 STRAIGHT = np.zeros((2, 10))    # a lens that draws as the design says
 COLOURS = ("red", "green", "blue")
@@ -41,6 +43,7 @@ def _curve(column):
 
 
 CURVE = {c: _curve(i + 1) for i, c in enumerate(COLOURS)}
+THM_CURVE = np.degrees(np.tan(np.radians(_fine))) * THM_K * (1 - THM_SHORT * (_fine / 24.95)**2)
 
 
 def angle_of(radius, colour):
@@ -61,21 +64,39 @@ def powers(x, y):
     return np.stack([*same, x * far]), np.stack([*same, y * far])
 
 
+def lens(focal, short):
+    """The bend of a camera lens of `focal` mm that draws shorter at 36 degrees, by the share `short`, than one that keeps straight lines straight."""
+    a = np.linspace(1, 40, 40)
+    off = focal / PITCH * np.tan(np.radians(a)) * (1 - short * (a / FIELD)**2) / CAM_K - a
+    first, third, fifth = np.linalg.lstsq(np.stack([(a / FIELD)**i for i in (1, 3, 5)], 1), off, rcond=None)[0]
+    return np.array([[first, 0, 0, 0, 0, third, 0, third, 0, fifth], [0, first, 0, 0, 0, 0, third, 0, third, fifth]])
+
+
 class Unit:
     """One goggle as it was built: how far each part is off. Angles in degrees, right, down and turned clockwise. What is given once for the
     thermal core holds for both eyes.
 
     cam_bend, thm_bend: for each eye what the lens draws differently from the design besides, in degrees: ten numbers for right and ten for
     down, for the powers above. fringe: for each eye how much further out than by the design red and then blue are seen, as shares: in the
-    middle, and what comes to it at 36 degrees. bright: what each screen is dimmed to, so that the two are alike."""
+    middle, and what comes to it at 36 degrees. bright: what each screen is dimmed to, so that the two are alike.
+
+    whole: how many rows of a camera the time of a frame holds. The FPGA keeps only the newest rows, so the cameras have to read what the screens
+    show at the pace at which they show it. With a lens that draws smaller that is fewer rows, each of them read more slowly."""
 
     def __init__(self, cam_turn=(0.4, -0.3), cam_off=((0.15, -0.10), (-0.20, 0.12)), thm_turn=0.6, thm_off=(0.30, -0.25), distance=100.0,
-                 cam_bend=STRAIGHT, thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1)):
+                 cam_bend=STRAIGHT, thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE):
         self.distance = distance
+        self.read(whole)
         self.cam_turn, self.thm_turn, self.bright = (np.broadcast_to(np.asarray(v, float), 2) for v in (cam_turn, thm_turn, bright))
         self.cam_off, self.thm_off = (np.broadcast_to(np.asarray(v, float), (2, 2)) for v in (cam_off, thm_off))
         self.cam_bend, self.thm_bend = (np.broadcast_to(np.asarray(v, float), (2, 2, 10)) for v in (cam_bend, thm_bend))
         self.fringe = np.broadcast_to(np.asarray(fringe, float), (2, 2, 2))
+
+    def read(self, whole):
+        assert whole % (2 * PULSES) == 0, "the lights' pulses must each last a whole number of rows, and the camera counts its exposure in pairs of them"
+        self.whole, self.rows = whole, min((whole - CAM_PAUSE) // 16 * 16, CAM_ROWS)
+        self.row = 2 * -(-FRAME // (2 * whole))                                 # clocks; the camera counts in pairs of them
+        self.frame = whole * self.row                                           # never shorter than FRAME: the thermal core couldn't keep up
 
     @staticmethod
     def _turn(x, y, deg):
@@ -102,10 +123,10 @@ class Unit:
     def camera(self, eye, ax, ay):
         """Kept column and row at which a camera sees a direction. eye 0 is the left one."""
         x, y = self._drawn(ax, ay, self.cam_off[eye], self.cam_turn[eye], self.cam_bend[eye])
-        return CAM_K * x + (CAM_COLS - 1) / 2, CAM_K * y + (CAM_ROWS - 1) / 2
+        return CAM_K * x + (CAM_COLS - 1) / 2, CAM_K * y + (self.rows - 1) / 2
 
     def camera_sees(self, eye, u, v):
-        return self._seen((u - (CAM_COLS - 1) / 2) / CAM_K, (v - (CAM_ROWS - 1) / 2) / CAM_K, self.cam_off[eye], self.cam_turn[eye], self.cam_bend[eye])
+        return self._seen((u - (CAM_COLS - 1) / 2) / CAM_K, (v - (self.rows - 1) / 2) / CAM_K, self.cam_off[eye], self.cam_turn[eye], self.cam_bend[eye])
 
     def near(self, eye, distance=None):
         """Degrees by which an eye's camera sees a thing further to the right than the core does: that stands between the cameras, 31 mm from each."""
@@ -114,10 +135,15 @@ class Unit:
     def thermal(self, eye, ax, ay, distance=None):
         """Thermal column and row of what an eye's camera sees in a direction."""
         x, y = self._drawn(ax - self.near(eye, distance), ay, self.thm_off[eye], self.thm_turn[eye], self.thm_bend[eye])
-        return THM_K * x + (THM_COLS - 1) / 2, THM_K * y + (THM_ROWS - 1) / 2
+        a = np.hypot(x, y)
+        k = np.divide(np.interp(a, _fine, THM_CURVE), a, out=np.full(np.shape(a), THM_K), where=a > 1e-6)
+        return k * x + (THM_COLS - 1) / 2, k * y + (THM_ROWS - 1) / 2
 
     def thermal_sees(self, u, v, eye=0):
-        return self._seen((u - (THM_COLS - 1) / 2) / THM_K, (v - (THM_ROWS - 1) / 2) / THM_K, self.thm_off[eye], self.thm_turn[eye], self.thm_bend[eye])
+        x, y = u - (THM_COLS - 1) / 2, v - (THM_ROWS - 1) / 2
+        r = np.hypot(x, y)
+        k = np.divide(np.interp(r, THM_CURVE, _fine), r, out=np.full(np.shape(r), 1 / THM_K), where=r > 1e-6)
+        return self._seen(x * k, y * k, self.thm_off[eye], self.thm_turn[eye], self.thm_bend[eye])
 
     def screen_sees(self, eye, x, y, colour):
         """Direction in which this goggle's wearer sees a screen pixel in one colour."""
@@ -127,6 +153,13 @@ class Unit:
         middle, edge = self.fringe[eye][0 if colour == "red" else 1]
         k = 1 + middle + edge * np.minimum(np.hypot(ax, ay) / FIELD, 40 / FIELD)**2
         return ax * k, ay * k
+
+
+# The maker of the low-light lens calls it 6 mm, but his angles fit one of 7.3 mm, which Unit() has. This is a goggle to try everything with that differs
+# from one to the next: two lenses of 6 mm that aren't quite alike, the left one off centre, and a thermal lens that is 1 % longer than listed. Its cameras
+# read 1808 rows, more slowly
+OTHER = Unit((-0.5, 0.35), ((-0.20, 0.15), (0.10, -0.20)), -0.4, (-0.25, 0.30), 100.0,
+             (lens(6.05, 0.12) + np.reshape([0, 0, 0.1, 0, 0.1, *[0] * 8, 0.1, *[0] * 6], (2, 10)), lens(5.97, 0.135)), np.eye(2, 10) * 0.36, whole=1900)
 
 
 def screen_sees(x, y, colour):

@@ -5,17 +5,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { TILE_ROWS = 9, TILES = 15, TILE = 128, NIGHT_ROWS = 1082, NIGHT_COLS = 1920 };
+enum { TILE_ROWS = 9, TILES = 15, TILE = 128 }; /* at most nine rows of tiles: fewer when the cameras read fewer rows */
 
 void shifts_start(void);
+int shifts_rows(void);                          /* of tiles in a night picture */
+int shifts_middle(int row);                     /* the pixel row in the middle of a row of tiles */
 
 /* Works out one row of tiles for both cameras and writes it. `middle` is when the middle of its exposure was, or will be */
 void shifts_row(int row, uint32_t picture, uint32_t middle);
-
-/* The pixel row in the middle of a row of tiles */
-static inline int shifts_middle(int row) {
-    int r = row * TILE + TILE / 2;
-    return r < NIGHT_ROWS ? r : NIGHT_ROWS - 1;
-}
 
 #endif

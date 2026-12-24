@@ -45,7 +45,7 @@ module eye
   calm average (.clk, .rst, .on(half && r.ctrl[8]), .vs, .picture, .sends, .over, .r, .tab_we(we && block == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
     .i_frame(m_frame), .i_row(m_row), .i_valid(m_begins), .i_px(m_four), .o_frame(c_frame), .o_row(c_row), .o_valid(c_valid), .o_px(c_px),
     .good, .safe, .late, .mem_o, .mem_i);
-  widen whole (.clk, .rst, .on(half), .cam_row(r.cam_row), .i_frame(c_frame), .i_row(c_row), .i_valid(c_valid), .i_px(c_px),
+  widen whole (.clk, .rst, .on(half), .cam_row(r.cam_row), .cam_rows(r.cam_rows), .i_frame(c_frame), .i_row(c_row), .i_valid(c_valid), .i_px(c_px),
     .o_frame(w_frame), .o_row(w_row), .o_valid(w_valid), .o_px(w_px));
   assign {row_frame, row_begins} = {w_frame, w_row};
   front corrections (.clk, .rst, .black(r.black), .smooth(r.smooth), .gain(r.gain),
@@ -71,7 +71,7 @@ module eye
   logic [7:0]            r_in;
   logic [7:0][31:0][7:0] r_px;
   logic [3:0][15:0][7:0] r_heat;
-  row_store store (.clk, .rst, .tab_we(we && block == T_STORE), .tab_a(a[7:0]), .tab_d(d[13:0]),
+  row_store store (.clk, .rst, .cam_rows(r.cam_rows), .tab_we(we && block == T_STORE), .tab_a(a[7:0]), .tab_d(d[13:0]),
     .w_frame(f_frame), .w_row(f_row), .w_valid(f_valid), .w_px(f_px), .w_at(heat_at), .w_word(heat_word), .w_heat(heat),
     .r_row, .r_last, .r_col(r_col[11:4]), .r_ok, .r_in, .r_px, .r_heat);
 

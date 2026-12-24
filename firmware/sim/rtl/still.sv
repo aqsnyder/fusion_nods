@@ -38,11 +38,15 @@ module eye
   logic        whole             /*verilator public_flat_rw*/;
   logic [8:0]  ctrl              /*verilator public_flat_rd*/;
   logic [11:0] gain              /*verilator public_flat_rd*/;
+  logic [21:0] every             /*verilator public_flat_rd*/;
+  logic [11:0] cam_every         /*verilator public_flat_rd*/;
+  logic [11:0] rows              /*verilator public_flat_rd*/;
   logic [1:0]  lift              /*verilator public_flat_rd*/;
   logic [1:0]  exposed           /*verilator public_flat_rd*/;
   logic        lit               /*verilator public_flat_rd*/;
   logic        sent              /*verilator public_flat_rd*/;
   assign {ctrl, gain, lift, exposed, sent} = {r.ctrl, r.gain, r.nr_lift, over, sends};
+  assign {every, cam_every, rows} = {r.frame, r.cam_row, r.cam_rows};
   assign lit = |{r.reach_red, r.reach_green, r.reach_blue};
   always_ff @(posedge clk) begin
     if (we) kept[{block, a}] <= d;
@@ -103,6 +107,7 @@ module heat_layer
   input  logic [7:0]    limit,
   input  logic          i_valid, i_first, i_row,
   input  logic [7:0]    i_px,
+  input  logic [11:0]   cam_rows,
   input  logic          cam_frame, cam_row,
   input  logic [1:0][11:0] r_at,
   input  logic [1:0][7:0]  r_word,

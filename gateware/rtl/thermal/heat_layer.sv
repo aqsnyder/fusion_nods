@@ -1,10 +1,10 @@
-// Brings the thermal picture into place over both cameras' pictures. It keeps the last 64 thermal rows, and for each pair of
+// Brings the thermal picture into place over both cameras' pictures. It keeps the last 96 thermal rows, and for each pair of
 // camera rows it works out one row of heat for each eye, with one sample for each pair of columns. Where a sample lies in the
 // thermal picture comes from a table, as for the lens, one table for each eye.
 module heat_layer
   import goggle_pkg::*;
 #(
-  parameter int ROWS = 64,
+  parameter int ROWS = 96,
   parameter int NX = 26, parameter int NY = 18, parameter int AN = $clog2(NX * NY * 2)
 ) (
   input  logic          clk, rst,
@@ -19,25 +19,27 @@ module heat_layer
   input  logic          i_valid, i_first, i_row,    // the thermal picture, eight bits
   input  logic [7:0]    i_px,
 
-  input  logic          cam_frame, cam_row,         // a camera row comes in; with cam_frame it is the first
+  input  logic [11:0]   cam_rows,                   // rows of a camera picture
+  input  logic          cam_frame, cam_row,         // one of them comes in; with cam_frame it is the first
   input  logic [1:0][11:0] r_at,                    // for each eye: camera row and word of 16 columns wanted
   input  logic [1:0][7:0]  r_word,
   output logic [1:0][31:0] r_heat,                  // four samples, two clocks later
   output logic          late                        // a thermal row was wanted that wasn't there (any more)
 );
   localparam int SLOTS = ROWS / 4;
+  localparam int SW = $clog2(SLOTS);
   localparam int PA = $clog2(SLOTS * THM_COLS / 4);
   localparam int OUT = CAM_COLS / 2;                // samples in a row
 
   // The store: 4 x 4 memories, so that 4 x 4 neighbours can be read in one clock
   logic [9:0]  row, col, done;                      // place of the next thermal pixel, last whole row
-  logic [3:0]  slot;
+  logic [SW-1:0] slot;
   logic [23:0] part;
   logic        we;
   logic [1:0]  we_row;
   logic [PA-1:0] we_a;
   logic [31:0] we_d;
-  function automatic logic [PA-1:0] place(input logic [3:0] s, input logic [7:0] c);
+  function automatic logic [PA-1:0] place(input logic [SW-1:0] s, input logic [7:0] c);
     place = PA'({s, 7'd0}) + PA'({s, 5'd0}) + PA'(c);       // 160 words to a row
   endfunction
   always_ff @(posedge clk) begin
@@ -49,10 +51,10 @@ module heat_layer
       done <= '0;
     end else if (i_valid) begin
       logic [9:0] r, c;
-      logic [3:0] s;
+      logic [SW-1:0] s;
       r = i_first ? 10'd0 : i_row ? row + 10'd1 : row;
       c = i_row || i_first ? 10'd0 : col;
-      s = i_first ? 4'd0 : i_row && row[1:0] == 2'd3 ? (slot == 4'(SLOTS - 1) ? 4'd0 : slot + 4'd1) : slot;
+      s = i_first ? '0 : i_row && row[1:0] == 2'd3 ? (slot == SW'(SLOTS - 1) ? '0 : slot + SW'(1)) : slot;
       row  <= r;
       col  <= c + 10'd1;
       slot <= s;
@@ -71,7 +73,9 @@ module heat_layer
   // One row of heat for every second camera row
   logic        odd, prepare, draw;
   logic [10:0] k, k_next;                       // the row being worked out and the one after it, from the last back to the first
+  logic [10:0] pairs;                           // how many there are
   always_ff @(posedge clk) begin
+    pairs   <= cam_rows[11:1];
     prepare <= 1'b0;
     draw    <= 1'b0;
     if (rst) begin
@@ -82,9 +86,9 @@ module heat_layer
       odd <= cam_frame ? 1'b1 : ~odd;               // the row that comes next is an odd one
       if (cam_frame || !odd) begin
         k       <= cam_frame ? 11'd0 : k + 11'd1;
-        k_next  <= cam_frame ? 11'd1 : k >= 11'(CAM_ROWS / 2 - 2) ? 11'd0 : k + 11'd2;
-        prepare <= cam_frame || k < 11'(CAM_ROWS / 2);
-        draw    <= cam_frame || k < 11'(CAM_ROWS / 2 - 1);
+        k_next  <= cam_frame ? 11'd1 : k + 11'd2 >= pairs ? 11'd0 : k + 11'd2;
+        prepare <= cam_frame || k < pairs;
+        draw    <= cam_frame || k + 11'd1 < pairs;
       end
     end
   end
@@ -178,32 +182,32 @@ module heat_layer
 
     // 3: first row and column of the 4 x 4; how many groups of rows ago
     logic [9:0] first3, c3;
-    logic [3:0] back3, slot3;
+    logic [SW-1:0] back3, slot3;
     logic       old3;
     always_ff @(posedge clk) if (ce) begin
       first3 <= 10'(iv2 - 12'(BIAS + 1));
       c3    <= 10'(iu2 - 12'(BIAS + 1));
       in3   <= iu2 > 12'(BIAS) && iu2 < 12'(BIAS + THM_COLS - 2) && iv2 > 12'(BIAS) && iv2 < 12'(BIAS + THM_ROWS - 2);
-      back3 <= 4'(row[9:2] - 8'((iv2 - 12'(BIAS + 1)) >> 2));
+      back3 <= SW'(row[9:2] - 8'((iv2 - 12'(BIAS + 1)) >> 2));
       slot3 <= slot;
       old3  <= 12'(row) + 12'd1 >= iv2 - 12'(BIAS + 1) + 12'(ROWS) || iv2 - 12'(BIAS + 1) + 12'd4 > 12'(done);
     end
 
     // 4: slots of the two groups of rows
-    logic [3:0] s4, t4;
+    logic [SW-1:0] s4, t4;
     logic [9:0] c4;
     logic [1:0] r4;
     logic       in4;
-    logic [4:0] sum3;
+    logic [SW:0] sum3;
     assign sum3 = {1'b0, slot3} - {1'b0, back3};
     always_ff @(posedge clk) if (ce) begin
-      s4  <= sum3[4] ? sum3[3:0] + 4'(SLOTS) : sum3[3:0];
+      s4  <= sum3[SW] ? sum3[SW-1:0] + SW'(SLOTS) : sum3[SW-1:0];
       r4  <= first3[1:0];
       c4  <= c3;
       in4 <= in3 && !old3;
       miss[e] <= in3 && old3;
     end
-    assign t4 = s4 == 4'(SLOTS - 1) ? 4'd0 : s4 + 4'd1;
+    assign t4 = s4 == SW'(SLOTS - 1) ? '0 : s4 + SW'(1);
 
     // 5: sixteen addresses; 7: sixteen pixels
     logic [3:0][3:0][PA-1:0] a5;

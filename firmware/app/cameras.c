@@ -10,7 +10,7 @@
 enum { MS = 1000, RISE_AT_MOST = 400 * MS, WAKE = 25 * MS, SUPPLY_STAYS = 200 * MS, LOOK = 2 * MS, BACK_AFTER = 250 * MS, GOOD_AFTER = 10000 * MS,
        SAME_AT_MOST = 90,                       /* pictures: the sum of millions of noisy pixels is never the same twice, unless none come ... */
        SAME_SEES = 8,                           /* ... or the FPGA shows an old one for a moment, while the exposure is longer */
-       WHITE = 1720000000,                      /* or all of them are blinded */
+       WHITE = 249,                             /* or all of them are blinded: the mean of its pixels */
        REFUSED_AT_MOST = 8 };
 enum state { OFF, RISES, READY, TOLD, WAKES, RUNS, BROKEN };
 static struct {
@@ -97,7 +97,7 @@ static void watch(int e) {
     if (port_now() - cam[e].since > GOOD_AFTER) cam[e].failures = 0;
     const struct fpga_status *s = picture_status();
     if (s->picture == picture) return;
-    cam[e].same = s->light[e] == cam[e].meter && s->light[e] < WHITE ? cam[e].same + 1 : 0;
+    cam[e].same = s->light[e] == cam[e].meter && s->light[e] < WHITE * 3200u * camera_rows() ? cam[e].same + 1 : 0;
     cam[e].meter = s->light[e];
     if (cam[e].same > SAME_AT_MOST || (uint8_t)((s->refused >> 8 * e) - cam[e].refused) > REFUSED_AT_MOST) broken(e);
 }

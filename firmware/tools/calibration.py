@@ -2,9 +2,10 @@
 """Makes the calibration of one goggle: an image for the microcontroller's flash with everything that isn't the same in the next one, and with
 what the makers of the screen and of the camera sensor don't allow to be published.
 
-    python3 tools/calibration.py OUT.bin [--goggle tools/goggle.toml] [--private firmware/private]
+    python3 tools/calibration.py OUT.bin [--goggle tools/goggle.toml aligned.toml] [--private firmware/private]
 
-goggle.toml holds what is measured on the bench. The folder of private files holds
+goggle.toml holds what is measured on the bench, and what tools/align.py finds out from photographs through the eyepieces it writes into a file of the
+same kind. What stands in a later file counts. The folder of private files holds
     screen.toml     start, stop: lists of messages, each the device's address and its bytes; a number alone is a pause in ms.
                     levels: eight such lists, from the darkest to the brightest
     camera.csv      register, value: what Sony recommends beside the registers that drivers/camera.c knows
@@ -12,6 +13,7 @@ The FPGA's tables come from gateware/model/tables.py. How the image is built up 
 """
 import argparse
 import csv
+import json
 import pathlib
 import struct
 import sys
@@ -37,15 +39,48 @@ OURS = {"CTRL", "GAIN", "HEAT_LEFT", "HEAT_RIGHT", "SIGN_A", "SIGN_B", "LINES", 
         "NR_MOST", "NR_TIME_SHOT", "NR_TIME_READ", "NR_SPACE_SHOT", "NR_SPACE_READ", "NR_LIFT"}
 
 
-def unit(t):
+def read(files):
+    """All that these files say, the later ones before the earlier ones."""
+    t = {}
+    for f in files:
+        for table, values in tomllib.loads(pathlib.Path(f).read_text()).items():
+            t.setdefault(table, {}).update(values)
+    return t
+
+
+def optics(t):
+    """The goggle as gateware/model/goggle.py knows it."""
+    cams, thermal, eyes = [t["camera_left"], t["camera_right"]], t["thermal"], t.get("eyepieces", {})
+    made = g.Unit([c["turn"] for c in cams], [c["off"] for c in cams], thermal["turn"], thermal["off"], thermal["distance"], [c.get("bend", g.STRAIGHT) for c in cams],
+                  thermal.get("bend", g.STRAIGHT), eyes.get("fringe", ((0, 0), (0, 0))), eyes.get("bright", (1, 1)))
+    tables.choose(made)
+    return made
+
+
+def written(goggle):
+    """The other way round: what optics() reads."""
+    n = lambda v: json.dumps(np.asarray(v, float).tolist())
+    cams = "".join(f"[camera_{side}]\nturn = {n(goggle.cam_turn[e])}\noff = {n(goggle.cam_off[e])}\nbend = {n(goggle.cam_bend[e])}\n\n" for e, side in enumerate(("left", "right")))
+    return f"""{cams}[thermal]
+turn = {n(goggle.thm_turn)}
+off = {n(goggle.thm_off)}
+bend = {n(goggle.thm_bend)}
+distance = {n(goggle.distance)}
+
+[eyepieces]
+fringe = {n(goggle.fringe)}
+bright = {n(goggle.bright)}
+"""
+
+
+def unit(t, goggle):
     """struct unit in app/unit.h."""
     rad = np.radians
-    cams = [t["camera_left"], t["camera_right"]]
     near = g.THM_K * np.degrees(0.031)                  # the core stands 31 mm from each camera
-    return struct.pack("<9ff f3f f2f4f I2ff 2f 2f".replace(" ", ""), *np.ravel(t["imu"]["axes"]), t["imu"]["scale"], t["imu"]["late_us"], *rad(t["imu"]["zero"]),
-                       np.degrees(g.CAM_K), *rad([c["turn"] for c in cams]), *rad([c["off"] for c in cams]).ravel(),
+    return struct.pack("<9ff f3f f2f4f40f I2ff 2f 2f".replace(" ", ""), *np.ravel(t["imu"]["axes"]), t["imu"]["scale"], t["imu"]["late_us"], *rad(t["imu"]["zero"]),
+                       np.degrees(g.CAM_K), *rad(goggle.cam_turn), *rad(goggle.cam_off).ravel(), *rad(goggle.cam_bend).ravel(),
                        t["cameras"]["turn_columns_round"] | t["cameras"]["turn_rows_round"] << 1, t["cameras"]["day_steps"], t["cameras"]["night_steps"],
-                       t["cameras"]["night_noise"], near, t["thermal"]["distance"], t["screens"]["warmer"], t["screens"]["most"])
+                       t["cameras"]["night_noise"], near, goggle.distance, t["screens"]["warmer"], t["screens"]["most"])
 
 
 def runs(words):
@@ -60,10 +95,8 @@ def runs(words):
     return np.array([x for r in out for x in r], np.uint32).tobytes()
 
 
-def fpga(t):
+def fpga(t, goggle):
     """What day and night have in common, what is only right by day, and at night."""
-    goggle = g.Unit([t[c]["turn"] for c in ("camera_left", "camera_right")], [t[c]["off"] for c in ("camera_left", "camera_right")],
-                    t["thermal"]["turn"], t["thermal"]["off"], t["thermal"]["distance"])
     sign = signs.picture(), signs.registers(t["signs"]["off"], light=t["signs"]["light"])
     keep = {int(r["address"], 0): n for n, r in tables.REGS.items() if n not in OURS}
     made = []
@@ -90,10 +123,11 @@ def played(messages):
     return out + bytes(2)
 
 
-def image(goggle, private):
-    t = tomllib.loads(pathlib.Path(goggle).read_text())
-    blocks = [(UNIT, 0, unit(t))]
-    blocks += [(WORDS, i, runs(w.items())) for i, w in zip((COMMON, DAY, NIGHT), fpga(t))]
+def image(files, private):
+    t = read(files)
+    goggle = optics(t)
+    blocks = [(UNIT, 0, unit(t, goggle))]
+    blocks += [(WORDS, i, runs(w.items())) for i, w in zip((COMMON, DAY, NIGHT), fpga(t, goggle))]
     blocks += [(FUSION, i, tables.fusion_table(m).astype("<u2").tobytes()) for i, m in enumerate(tables.MODES)]
     screen, camera = private / "screen.toml", private / "camera.csv"
     if screen.exists():
@@ -110,7 +144,7 @@ def image(goggle, private):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("out", type=pathlib.Path)
-    p.add_argument("--goggle", type=pathlib.Path, default=HERE / "goggle.toml")
+    p.add_argument("--goggle", type=pathlib.Path, nargs="+", default=[HERE / "goggle.toml"])
     p.add_argument("--private", type=pathlib.Path, default=HERE.parent / "private")
     a = p.parse_args()
     made, missing = image(a.goggle, a.private)

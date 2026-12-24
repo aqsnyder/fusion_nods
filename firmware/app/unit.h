@@ -7,7 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-enum { UNIT_LAYOUT = 1 };       /* another number whenever something changes below, or in what the blocks hold: then a program needs a new calibration */
+enum { UNIT_LAYOUT = 2 };       /* another number whenever something changes below, or in what the blocks hold: then a program needs a new calibration */
 struct unit {
     float imu_axes[9];          /* what the motion sensor calls X, Y, Z, in the head's right, down and forward: by rows */
     float imu_scale;            /* true rate for a measured one */
@@ -16,6 +16,7 @@ struct unit {
     float cam_k;                /* pixels of the whole picture to a radian, at the middle */
     float cam_turn[2];          /* how each camera is turned clockwise about its axis, radians: left, right */
     float cam_off[2][2];        /* and where its axis points: right, down */
+    float cam_bend[2][2][10];   /* what each camera's lens draws differently from the design, radians to the right and down: goggle.py in gateware/model, powers */
     uint32_t cam_flips;         /* bit 0 turns the columns round, bit 1 the rows: the uppermost row of what it sees has to come first */
     float day_steps, night_steps;   /* of the camera's 12 bits for an electron without gain: a pixel by day; four added at night, high conversion gain */
     float night_noise;          /* the camera's own noise in such a night pixel, electrons */

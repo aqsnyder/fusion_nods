@@ -5,6 +5,7 @@ module row_store
   import goggle_pkg::*;
 (
   input  logic         clk, rst,
+  input  logic [11:0]  cam_rows,            // rows of a picture
   input  logic         tab_we,              // the table: depth in groups of eight rows, and first address
   input  logic [7:0]   tab_a,
   input  logic [13:0]  tab_d,
@@ -88,7 +89,9 @@ module row_store
     .rclk(clk), .re(1'b1), .ra(w0[7:1]), .rd({d_o, b_o}));
   // The words just outside the picture on either side may be asked for as well: only dark pixels need them
   delay #(.W(25), .N(2)) hold (.clk, .d({r_row, r_last, w0 + 9'd1 <= 9'(CAM_COLS / 16)}), .q({row2, last2, in2}));
-  localparam logic [8:0] FIRST = 9'(BIAS / 8), LAST = 9'((BIAS + CAM_ROWS) / 8 - 1);
+  localparam logic [8:0] FIRST = 9'(BIAS / 8);
+  logic [11:0] bottom;                              // the picture's last row
+  always_ff @(posedge clk) bottom <= 12'(BIAS - 1) + cam_rows;
   assign group2 = row2[11:3];
 
   function automatic logic [3:0] earlier(input logic [3:0] now, input logic [3:0] by, input logic [3:0] depth);
@@ -105,15 +108,15 @@ module row_store
     // Is all of it there that lies in the picture, and not written over yet?
     in3    <= in2;
     from3  <= row2 < 12'(BIAS) ? 12'(BIAS) : row2;
-    upto3  <= last2 >= 12'(BIAS + CAM_ROWS) ? 12'(BIAS + CAM_ROWS - 1) : last2;
+    upto3  <= last2 > bottom ? bottom : last2;
     next3  <= {1'b0, cur} + 13'd1;
     in4    <= in3 && upto3 <= done;
     end_e4 <= {1'b0, from3} + {6'd0, d_e3, 3'd0};
     end_o4 <= {1'b0, from3} + {6'd0, d_o3, 3'd0};
     next4  <= next3;
     ok5    <= in4 && end_e4 > next4 && end_o4 > next4;
-    one3 <= group2 >= FIRST && group2 <= LAST;
-    two3 <= group2 + 9'd1 >= FIRST && group2 < LAST;
+    one3 <= group2 >= FIRST && group2 <= bottom[11:3];
+    two3 <= group2 + 9'd1 >= FIRST && group2 < bottom[11:3];
     {one4, two4, one5, two5} <= {one3, two3, one4, two4};
 
     s_e4 <= earlier(s_e3, back, d_e3);

@@ -979,7 +979,8 @@ static int lamps() {
   w.light[0] = w.light[1] = 3e4;                        // by day the exposure must be a whole number of pulses while they are dimmed
   keep.power = 0;
   w.run(4);
-  expect(!light_is_night() && w.camera[0].shown.rows % 90 == 0, "exposure of %d rows with pulsed lights", w.camera[0].shown.rows);
+  int pulse = w.camera[0].whole() / 25;
+  expect(!light_is_night() && w.camera[0].shown.rows % pulse == 0, "exposure of %d rows with pulsed lights, one every %d", w.camera[0].shown.rows, pulse);
   return w.finish();
 }
 

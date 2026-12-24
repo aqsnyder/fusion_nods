@@ -7,8 +7,8 @@ import tables
 
 
 def corrected(x, black=tables.START["BLACK"], smooth=0, gain=256, half=False):
-    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3200. Its bad pixels
-    are mended already, and its noise taken out."""
+    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3200. It may have fewer
+    rows. Its bad pixels are mended already, and its noise taken out."""
     x = np.maximum(x.astype(np.float32) - black, 0)
     if half:
         x = np.repeat(np.repeat(x, 2, 0), 2, 1)[1:-1]
@@ -64,7 +64,7 @@ def places(unit, eye):
 
 def heat_places(unit, eye):
     """Thermal column and row of every sample of heat: one for every second camera row and column."""
-    k, n = np.mgrid[0:g.CAM_ROWS // 2, 0:g.CAM_COLS // 2]
+    k, n = np.mgrid[0:unit.rows // 2, 0:g.CAM_COLS // 2]
     nu, nv = tables.heat_nodes(unit, eye)
     return between(nu, n, k), between(nv, n, k)
 

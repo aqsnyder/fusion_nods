@@ -41,8 +41,8 @@ void motion_start(const float known[3]) {
     upright = flipped = false;
 }
 
-void motion_beat(float us) {
-    if (us > 16000 && us < 17400) pace += (16666.67f / us - pace) / 64;
+void motion_beat(float fast) {
+    pace += (1 / fast - pace) / 64;
 }
 
 /* The sensor's zero wanders with its temperature. While the goggle lies on a table it can be read off. On a head that holds still, what is

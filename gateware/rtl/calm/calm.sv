@@ -1,4 +1,4 @@
-// Noise reduction over several pictures, for one eye at night, when the camera adds 2 x 2 pixels: 1082 rows of 1920. Every new pixel is
+// Noise reduction over several pictures, for one eye at night, when the camera adds 2 x 2 pixels: up to 1082 rows of 1920. Every new pixel is
 // laid on the average of the ones before it, which comes from the LPDDR4 (history.sv), from where the head's turn has moved it. Where the
 // new picture differs by more than its noise explains, something has moved there and the average starts again. What is shown is then
 // smoothed where it is flat (settle.sv). A row leaves four rows after it came, 0.06 ms. Same numbers as model/calm.py.
@@ -67,12 +67,14 @@ module calm
 
   // A pass for every row, as soon as it is there: k is the row, c the column. After the last row four more at the same pace, for the
   // rows still under way. When no rows come, all of them at that pace
-  logic        run, start, go, from;
-  logic [10:0] k, next, c;
+  logic        run, start, go, from, alone;
+  logic [10:0] k, next, c, rows;
   logic [12:0] since;
-  assign start = full || first || (run && (dry || k >= 11'(NIGHT_ROWS - 1)) && k < 11'(NIGHT_ROWS + 3) && since == {r.cam_row, 1'b0} - 13'd1);
+  assign start = full || first || (alone && since == {r.cam_row, 1'b0} - 13'd1);
   assign next  = full || first ? got : k + 11'd1;
   always_ff @(posedge clk) begin
+    rows  <= r.cam_rows[11:1] + 11'd2;      // one row more above and below than the picture has
+    alone <= run && (dry || k + 11'd1 >= rows) && k < rows + 11'd3;
     since <= start ? '0 : since + 13'd1;
     if (rst || !on || (i_row && i_frame)) {run, go} <= '0;
     else if (start) begin
@@ -119,8 +121,8 @@ module calm
   end
   logic        keep_valid, worth;           // this row is wanted for the next picture
   logic [15:0] kept;
-  always_ff @(posedge clk) worth <= k <= 11'(NIGHT_ROWS + 1);
-  history past (.clk, .rst, .on, .vs, .picture, .tab_we, .tab_a, .tab_d, .start, .next, .k, .c, .old7,
+  always_ff @(posedge clk) worth <= k < rows + 11'd2;
+  history past (.clk, .rst, .on, .rows, .vs, .picture, .tab_we, .tab_a, .tab_d, .start, .next, .k, .c, .old7,
     .keep_valid(keep_valid && worth), .keep(kept), .good, .safe, .late, .mem_o, .mem_i);
 
   // The four rows before it at the same column. Of the last two: count, average, new pixel. Of the two before them the difference
@@ -136,7 +138,7 @@ module calm
   pixel_t             p0, p1, p2, m1, m2;
   logic signed [11:0] m3, m4;
   logic [4:0]         there;                // are the row itself and the ones 1, 2, 3 and 4 above it in the picture
-  always_ff @(posedge clk) there <= {k >= 11'd4, k >= 11'd3, k >= 11'd2, k >= 11'd1, k < 11'(NIGHT_ROWS)};
+  always_ff @(posedge clk) there <= {k >= 11'd4, k >= 11'd3, k >= 11'd2, k >= 11'd1, k < rows};
   always_comb begin
     p0 = '0;
     if (there[0]) p0 = {old7[15:12] != 0 ? old7 : {4'd0, x7}, x7};
@@ -227,7 +229,7 @@ module calm
   // What is shown of it: row k - 4
   logic        s_valid;
   logic [11:0] s_px;
-  settle flat (.clk, .start, .k, .black(r.black), .shot(space_shot), .read(space_read), .lift(r.nr_lift), .i_soon(valid19), .i_valid(valid21), .i(kept),
+  settle flat (.clk, .start, .k, .rows, .black(r.black), .shot(space_shot), .read(space_read), .lift(r.nr_lift), .i_soon(valid19), .i_valid(valid21), .i(kept),
     .o_valid(s_valid), .o(s_px));
   logic [1:0]  nth;
   logic [35:0] three;

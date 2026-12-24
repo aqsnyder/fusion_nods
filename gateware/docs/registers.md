@@ -13,6 +13,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x00004` | `SCR_LEFT` | 22 | 0 | Clock at which the left screen's frame begins |
 | `0x00005` | `SCR_RIGHT` | 22 | 0 | The same on the right |
 | `0x00006` | `CAM_ROW` | 12 | 1100 | Clocks in a camera row, or in half a row when the cameras add 2 x 2 pixels |
+| `0x0002e` | `CAM_ROWS` | 12 | 2160 | Rows of the cameras' pictures that are kept: a multiple of 16, at most 2160. By day the cameras send one more above and below, and at night, when they add 2 x 2 pixels, half as many and two more |
 | `0x00007` | `SCR_ROW` | 12 | 1387 | Clocks in a screen row |
 | `0x00008` | `OUT_AFTER` | 12 | 850 | Clocks from the start of a row's calculation to its first pixel on the link |
 | `0x00009` | `BLACK` | 12 | 200 | Black level of the cameras, taken off every pixel |
@@ -47,7 +48,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x00026` | `LINES` | 7 | 0x00 | Switches what hangs on board A. Bits 0 and 1: the left and the right camera; the FPGA itself keeps the order in which their lines come up. Bits 2 and 3: supplies of the left and the right screen. Bits 4 and 5: they leave their reset. Bit 6 pulls the thermal core's reset down |
 | `0x00027` | `CAM_WAIT` | 25 | 16335000 | Clocks from a camera's supplies to the end of its reset, and that it stays off at least before it comes on again: 110 ms |
 | `0x00028` | `IRQ_AT` | 22 | 0 | Clock of the frame at which the interrupt line rises, for the work that belongs to every picture |
-| `0x00029` | `LAMP_EVERY` | 22 | 99000 | Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, 90 camera rows each |
+| `0x00029` | `LAMP_EVERY` | 22 | 99000 | Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, so each lasts a 25th of the camera's rows |
 | `0x0002a` | `FLOOD_ON` | 22 | 0 | Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never |
 | `0x0002b` | `SPOT_ON` | 22 | 0 | The same for the spot light |
 | `0x0002c` | `I2C_QUARTER` | 10 | 103 | Clocks in a quarter of a bit on the I2C lines, less one: 357 kHz |
@@ -61,7 +62,7 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x00001` | `LATE` | How often a thermal row came too late to be laid over the camera picture |
 | `0x00002` | `ALIVE` | 1 while the thermal core sends pictures |
 | `0x00003` | `NAME` | 0x464e4f44, to see that the line works |
-| `0x00004` | `LIGHT_LEFT` | Brightness of the left camera's last picture after the tone table, all its 3200 x 2160 pixels added up. The exposure is set by it, so a red dot in the picture hardly counts |
+| `0x00004` | `LIGHT_LEFT` | Brightness of the left camera's last picture after the tone table, all its pixels added up, 3200 in each of CAM_ROWS rows. The exposure is set by it, so a red dot in the picture hardly counts |
 | `0x00005` | `LIGHT_RIGHT` | The same on the right |
 | `0x00006` | `PICTURE` | Camera pictures begun. The lower 4 bits are the number that SHIFT wants for the picture that comes in now |
 | `0x00007` | `NR_STATE` | Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with. Bit 29: the cameras send the picture that comes in now, and don't expose any longer. Bits 28 and 27: the last one they sent was exposed for 1, 2 or 4 pictures (0, 1, 2) |

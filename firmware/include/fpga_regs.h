@@ -16,6 +16,8 @@
 #define FPGA_SCR_RIGHT 0x00005u
 /* Clocks in a camera row, or in half a row when the cameras add 2 x 2 pixels. 12 bits, starts as 1100 */
 #define FPGA_CAM_ROW 0x00006u
+/* Rows of the cameras' pictures that are kept: a multiple of 16, at most 2160. By day the cameras send one more above and below, and at night, when they add 2 x 2 pixels, half as many and two more. 12 bits, starts as 2160 */
+#define FPGA_CAM_ROWS 0x0002eu
 /* Clocks in a screen row. 12 bits, starts as 1387 */
 #define FPGA_SCR_ROW 0x00007u
 /* Clocks from the start of a row's calculation to its first pixel on the link. 12 bits, starts as 850 */
@@ -84,7 +86,7 @@
 #define FPGA_CAM_WAIT 0x00027u
 /* Clock of the frame at which the interrupt line rises, for the work that belongs to every picture. 22 bits, starts as 0 */
 #define FPGA_IRQ_AT 0x00028u
-/* Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, 90 camera rows each. 22 bits, starts as 99000 */
+/* Clocks from one pulse of the lights to the next, counted from the start of the frame. It must divide FRAME, and the cameras' exposure must be a whole number of pulses, or some rows get more light than others. 25 pulses a frame, so each lasts a 25th of the camera's rows. 22 bits, starts as 99000 */
 #define FPGA_LAMP_EVERY 0x00029u
 /* Clocks that the flood light is on in each of them. As much as LAMP_EVERY is always, 0 never. 22 bits, starts as 0 */
 #define FPGA_FLOOD_ON 0x0002au
@@ -104,7 +106,7 @@
 #define FPGA_READ_ALIVE 0x00002u
 /* 0x464e4f44, to see that the line works */
 #define FPGA_READ_NAME 0x00003u
-/* Brightness of the left camera's last picture after the tone table, all its 3200 x 2160 pixels added up. The exposure is set by it, so a red dot in the picture hardly counts */
+/* Brightness of the left camera's last picture after the tone table, all its pixels added up, 3200 in each of CAM_ROWS rows. The exposure is set by it, so a red dot in the picture hardly counts */
 #define FPGA_READ_LIGHT_LEFT 0x00004u
 /* The same on the right */
 #define FPGA_READ_LIGHT_RIGHT 0x00005u

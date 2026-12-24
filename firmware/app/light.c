@@ -12,7 +12,6 @@
 #define CURVE 90.0f
 #define CURVE_TOP 4.511f                        /* asinh(4095 / 90) */
 #define RIGHT 211.0f                            /* 90 sinh(90 / 255 * 4.511) */
-#define PIXELS (3200.0f * 2160.0f)
 #define MOST_LIFT 24.0f                         /* brighter than that only shows more noise */
 enum { FULL_STEPS = 16,                         /* of the camera for an electron on a dark night, so that its own steps don't show */
        DELAY = 2,                               /* the second picture that the camera sends after a message is the first to be exposed that way */
@@ -50,21 +49,22 @@ static float brighter(void) {                   /* the eye that sees more: the o
  * reduction start afresh. What is between the FPGA does behind it. By day each camera goes its own way, without any lift */
 static struct look wanted(void) {
     struct look w = now;
+    int most = camera_most();
     if (night) {
         float light = exp2f(brighter()), steps = FULL_STEPS;
         while (steps > 1 && light * steps > RIGHT * (now.steps[0] < 0.75f * steps ? 0.75f : 1)) steps /= 2;
         int g = gain_for(steps / unit->night_steps);
         for (int e = 0; e < 2; e++) {
-            w.rows[e] = CAMERA_MOST;
+            w.rows[e] = most;
             w.gain[e] = g;
             w.steps[e] = steps_for(unit->night_steps, g);
         }
     } else for (int e = 0; e < 2; e++) {
         float times = RIGHT * 4 / (exp2f(scene[e]) * unit->day_steps);         /* than the longest exposure without gain gives */
-        int rows = CAMERA_MOST, unit_rows = pulsed ? 90 : 2;
-        if (times < 1) rows = (int)lrintf(times * CAMERA_MOST / unit_rows) * unit_rows;
+        int rows = most, unit_rows = pulsed ? camera_pulse() : 2;
+        if (times < 1) rows = (int)lrintf(times * most / unit_rows) * unit_rows;
         w.rows[e] = rows < unit_rows ? unit_rows : rows;
-        w.gain[e] = gain_for(times * CAMERA_MOST / w.rows[e]);
+        w.gain[e] = gain_for(times * most / w.rows[e]);
         w.steps[e] = steps_for(unit->day_steps, w.gain[e]);
     }
     return w;
@@ -128,10 +128,11 @@ void light_picture(uint32_t picture, bool sends) {
  * pictures after a shot would go dark */
 void light_meter(uint32_t picture, const uint32_t meter[2]) {
     const struct look *was = &past[picture % 4];
+    float pixels = 3200.0f * camera_rows();
     for (int e = 0; e < 2; e++) {
         if (!(cameras >> e & 1) || was->lift == 0) continue;
-        float x = fmaxf(CURVE * sinhf(meter[e] / PIXELS / 255 * CURVE_TOP), 0.25f);
-        float light = log2f(x * (night ? 1 : 4) * CAMERA_MOST / (was->lift * was->steps[e] * was->rows[e])), off = light - scene[e];
+        float x = fmaxf(CURVE * sinhf(meter[e] / pixels / 255 * CURVE_TOP), 0.25f);
+        float light = log2f(x * (night ? 1 : 4) * camera_most() / (was->lift * was->steps[e] * was->rows[e])), off = light - scene[e];
         bool far = fabsf(off) > 1, alone = far && strange[e] * off <= 0;
         strange[e] = far ? off : 0;
         if (alone) continue;

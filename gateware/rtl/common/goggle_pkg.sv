@@ -2,14 +2,12 @@
 package goggle_pkg;
   // Every position in a camera picture is counted from BIAS, so that points just outside the picture stay positive.
   localparam int BIAS     = 256;
-  localparam int CAM_COLS = 3200;           // columns kept of the camera's 3840: all that the eyepiece shows
-  localparam int CAM_ROWS = 2160;
+  localparam int CAM_COLS = 3200;           // columns kept of the camera's 3840: all that the eyepiece shows. Its rows are a register, CAM_ROWS
   localparam int SCR_COLS = 2560;
   localparam int SCR_ROWS = 1760;           // of the screen's 2560
   localparam int THM_COLS = 640;
   localparam int THM_ROWS = 512;
   localparam int NIGHT_COLS = 1920;         // what a camera sends at night, when it adds 2 x 2 pixels
-  localparam int NIGHT_ROWS = 1082;         // with one row more above and below than the picture has
 
   // A stretch of 64 pixels in one row: where it starts in the other picture, and how far each pixel moves on.
   typedef struct packed {

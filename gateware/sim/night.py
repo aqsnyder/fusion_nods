@@ -13,9 +13,7 @@ import goggle as g
 import scene
 
 WORK = pathlib.Path(__file__).resolve().parent / "work_run"
-K = g.CAM_K / 2                 # pixels of 2 x 2 per degree
 PICTURE = g.FRAME / g.CLOCK     # s
-ROW = 2 * g.CAM_ROW / g.CLOCK
 PAUSE = 0.04 * PICTURE          # between one exposure and the next
 EXPOSURE = PICTURE - PAUSE
 READ_NOISE = 1.4                # electrons: 0.7 in each of four pixels (ZWO's figure for a camera with this sensor)
@@ -26,7 +24,7 @@ HEADS = {                       # wobble in degrees per second (yaw, pitch, roll
     "standing": ((1.0, 1.0, 0.5), ((0.4, 1.1, 2.3), (0.5, 1.3, 2.9), (0.3, 0.9, 2.1)), 0.0),
     "turning": ((1.0, 1.0, 0.5), ((0.4, 1.1, 2.3), (0.5, 1.3, 2.9), (0.3, 0.9, 2.1)), 10.0),
     "walking": ((8.0, 8.0, 4.0), ((0.9, 1.8), (1.9, 3.8), (0.9, 1.9)), 0.0)}
-WIDE, HIGH, FINE = 52.0, 33.0, 44            # the scene is drawn once, so many degrees each way and points per degree
+WIDE, HIGH, FINE = 58.0, 33.0, 44            # the scene is drawn once, so many degrees each way and points per degree
 BOAR = 3.0                                   # degrees per second that the boar walks to the right
 
 
@@ -69,7 +67,7 @@ class Night:
         self.level, self.head, self.unit, self.eye, self.plan = level, Head(head), unit, eye, plan
         self.rng = np.random.default_rng([seed, eye])
         self.left_over = np.zeros((*calm.TILES, 2))
-
+        self.rows, self.row = unit.rows // 2 + 2, 2 * unit.row / g.CLOCK        # of a night picture, and s from one to the next
         self.paint = [np.load(f, mmap_mode="r") for f in self.files()]
 
     @staticmethod
@@ -99,13 +97,14 @@ class Night:
         still, cover, coat = self.paint
         exposure = self.exposure(n)
         parts *= max(self.plan(n), 1)
-        r, c = np.arange(0, calm.ROWS + 32, 32), np.arange(0, calm.COLS + 32, 32)
-        up = [np.maximum(1 - np.abs(np.arange(k)[:, None] - q) / 32, 0).astype(np.float32) for k, q in ((calm.ROWS, r), (calm.COLS, c))]
-        out = np.zeros((calm.ROWS, calm.COLS), np.float32)
+        r, c = np.arange(0, self.rows + 32, 32), np.arange(0, calm.COLS + 32, 32)
+        up = [np.maximum(1 - np.abs(np.arange(k)[:, None] - q) / 32, 0).astype(np.float32) for k, q in ((self.rows, r), (calm.COLS, c))]
+        out = np.zeros((self.rows, calm.COLS), np.float32)
         for i in range(parts):
-            t = n * PICTURE + r * ROW - exposure * (1 - (i + 0.5) / parts)
+            t = n * PICTURE + r * self.row - exposure * (1 - (i + 0.5) / parts)
             u, v = (up[0] @ w.astype(np.float32) @ up[1].T for w in self.directions(t[:, None], r[:, None], c[None]))
             u, v = (u + WIDE) * FINE - 0.5, (v + HIGH) * FINE - 0.5
+            assert min(u.min(), v.min()) >= 0 and u.max() < still.shape[1] - 1 and v.max() < still.shape[0] - 1, "the camera sees more than was drawn"
             part = _between(still, u, v)
             ahead = BOAR * (t[17] - EXPOSURE / 2) * FINE                    # near enough the same for every row of it
             x0, y0, wide, high = scene.BOAR[0]
@@ -129,16 +128,18 @@ class Night:
         that measures 1 % too much, drifts by 0.1 degrees per second and is half a millisecond late. Whole pixels; what is left over
         counts for the next picture, so that nothing adds up. A picture stands for the middle of its exposure, and one that the camera
         doesn't send for the moment for which it would have, had it exposed as usual."""
-        r = np.minimum(np.arange(calm.TILES[0]) * calm.TILE + calm.TILE / 2, calm.ROWS - 1)[:, None]
+        r = np.minimum(np.arange(calm.TILES[0]) * calm.TILE + calm.TILE / 2, self.rows - 1)[:, None]
         c = (np.arange(calm.TILES[1]) * calm.TILE + calm.TILE / 2 - 0.5)[None]
-        x, y = self.unit.camera_sees(self.eye, 2 * c + 0.5 - 320, 2 * r + 0.5 - 2)
-        now, then = (self.head.at(k * PICTURE + r * ROW - self.exposure(k) / 2 + late, scale, drift) for k in (n, n - 1))
+        here = 2 * c + 0.5 - 320, 2 * r + 0.5 - 2
+        x, y = self.unit.camera_sees(self.eye, *here)
+        now, then = (self.head.at(k * PICTURE + r * self.row - self.exposure(k) / 2 + late, scale, drift) for k in (n, n - 1))
         ax, ay = world(x, y, now)                                               # there the tile looks now ...
         u, v = x, y
         for _ in range(4):                                                      # ... and from where in the picture before did it come?
             bx, by = world(u, v, then)
             u, v = u + ax - bx, v + ay - by
-        move = np.stack(np.broadcast_arrays(v - y, u - x), -1) * K + self.left_over
+        there = self.unit.camera(self.eye, u, v)
+        move = np.stack(np.broadcast_arrays(there[1] - here[1], there[0] - here[0]), -1) / 2 + self.left_over
         whole = np.rint(move)
         self.left_over = move - whole
         whole[np.abs(whole).max(-1) > 127] = calm.NOWHERE

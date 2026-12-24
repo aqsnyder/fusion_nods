@@ -1,8 +1,8 @@
 // Plays one camera at night, the microcontroller that writes the shifts, and the memory, round the noise reduction of one eye.
 //
-//   tb --cfg words.bin --px pictures.raw --shifts words.bin --frames 6 --out shown.raw --kept kept.raw [--holds words.bin] [--dead 3]...
+//   tb --cfg words.bin --px pictures.raw --shifts words.bin --frames 6 --out shown.raw --kept kept.raw [--holds words.bin] [--dead 3]... [--rows 1082]
 //
-// Pictures are 1082 rows of 1920 pixels of 16 bits, one after the other. Shifts are 135 table words for each picture, in the order of the
+// Pictures are 1082 rows of 1920 pixels of 16 bits, or as many as --rows says, one after the other. Shifts are 135 table words for each picture, in the order of the
 // tiles. Written out are what is shown, and what lies in the memory after each picture. While a picture `dead` comes in the memory is off.
 // Holds are what the microcontroller writes into the register HOLD before each picture. A picture that the camera doesn't send then is left
 // out, although it stands in the file.
@@ -16,7 +16,7 @@
 #include "memory.h"
 #include "verilated.h"
 
-static const int COLS = 1920, ROWS = 1082, ROW = 2200, FIRST = 26400, FRAME = 2475000, TILES = 135;
+static const int COLS = 1920, ROW = 2200, FIRST = 26400, FRAME = 2475000, TILES = 135;
 
 template <class T> static std::vector<T> load(const std::string &name) {
   FILE *f = fopen(name.c_str(), "rb");
@@ -32,11 +32,12 @@ template <class T> static std::vector<T> load(const std::string &name) {
 int main(int argc, char **argv) {
   std::string cfg, px, sh, out, kept, ho;
   std::vector<int> dead;
-  int frames = 1;
+  int frames = 1, ROWS = 1082;
   for (int i = 1; i + 1 < argc; i += 2) {
     std::string k = argv[i], v = argv[i + 1];
     if (k == "--cfg") cfg = v; else if (k == "--px") px = v; else if (k == "--shifts") sh = v; else if (k == "--out") out = v;
     else if (k == "--kept") kept = v; else if (k == "--frames") frames = atoi(v.c_str()); else if (k == "--dead") dead.push_back(atoi(v.c_str())); else if (k == "--holds") ho = v;
+    else if (k == "--rows") ROWS = atoi(v.c_str());
     else { fprintf(stderr, "what is %s?\n", k.c_str()); return 1; }
   }
   auto words = load<uint32_t>(cfg), shifts = load<uint32_t>(sh), holds = ho.empty() ? std::vector<uint32_t>(frames) : load<uint32_t>(ho);

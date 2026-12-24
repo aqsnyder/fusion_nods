@@ -154,9 +154,10 @@ struct Camera {
     stage[0] = stage[1] = shown = {};
   }
   void told(const std::vector<uint8_t> &m);
-  void sync();                                          // XVS: a picture is read out, and the next exposure begins
+  void sync(int clocks, int row, int rows);             // XVS: a picture is read out, and the next exposure begins. And what the FPGA goes by: clocks from one to the next, for a row, and rows
   void noted(const char *what, int v = 0);
   int get(int r, int bytes) { int v = 0; for (int i = 0; i < bytes; i++) v |= reg[r + i] << 8 * i; return v; }
+  int whole() { return get(0x3028, 3); }                // rows in the time of a picture
   bool asleep() { return reg[0x3000] & 1; }
   bool halved() { return reg[0x301b] & 1; }
 };
