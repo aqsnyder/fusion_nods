@@ -395,7 +395,7 @@
 		)
 		(uuid "f407a9e5-218c-5b58-a742-f84cd24fb845")
 	)
-	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG, 100 ohm pairs.\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nParts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the\nglass.\nDo not order without Aaron's go-ahead. Check the sensor's land pattern against Sony's package drawing first."
+	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG, 100 ohm pairs.\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nParts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the\nglass, and no X-ray.\nDo not order without Aaron's go-ahead. Lay a sensor on a bare board before one is soldered."
 		(exclude_from_sim no)
 		(at 156.94 33.94 0)
 		(size 123 12.05)

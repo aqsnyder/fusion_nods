@@ -14,7 +14,7 @@ impedance = "100 ohm differential on F.Cu and In3.Cu, camera pairs only: the fab
 no_substitution = ["IMX585AAMJ1-C", "TPS62824ADMQR", "TPS7A2018PDQNR", "TPS7A2033PDQNR", "FH26W-39S-0.3SHW(60)", "DFE201610E-R47M=P2"]
 
 [bom.notes]
-"IMX585AAMJ1-C" = "One reflow only, cover glass 245 C at most, tape stays on the glass. Fit last."
+"IMX585AAMJ1-C" = "One reflow only, cover glass 245 C at most, tape stays on the glass. No X-ray. Fit last."
 
 [bom.dnp_why]
 R2 = "Sync master strap: fitted instead of R1, never with it"
@@ -22,7 +22,9 @@ R2 = "Sync master strap: fitted instead of R1, never with it"
 [notes]
 assembly = [
   "Two reflows: the bottom side first, then the top side, which holds only the image sensor U1.",
-  "U1 (image sensor) sees one reflow, with its cover glass at 245 C at most. No wash after it is fitted.",
+  "U1 (image sensor) sees one reflow, with its cover glass at 245 C at most: 60 to 120 s at 150 to 180 C, 10 to 30 s above 230 C, peak 240 C +-5 C. No wash after it is fitted.",
+  "No X-ray inspection of U1, or of a board that carries it: Sony warns that it can damage the sensor.",
+  "U1 is soldered within 72 hours of opening its bag. After that it is baked first, once only, 24 hours at 125 C.",
 ]
 questions = [
   "What is your 6-layer, 1.2 mm stack-up, and which track width and gap give 100 ohm differential on the outer layer and on layer 4?",
