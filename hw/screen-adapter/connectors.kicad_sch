@@ -3146,7 +3146,7 @@
 		)
 		(uuid "6a9f8d44-b3f0-537b-965d-4b5f04db5d2b")
 	)
-	(text "1.8 V. From the pins of the same numbers\non Efinix's expansion card, plugged onto J3\nof the FMC card. The README has the table,\nand the four resistors that take the place\nof the wires."
+	(text "1.8 V. For the left eye from the pins of the same\nnumbers on Efinix's expansion card, plugged onto\nJ2 of the FMC card. The README has the table,\nand the four resistors that take the place\nof the wires."
 		(exclude_from_sim no)
 		(at 25.4 195.58 0)
 		(effects
@@ -3155,7 +3155,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3c2e2ef7-9299-5aa3-8080-8b5e1482c825")
+		(uuid "62ed1820-6f37-59c2-aa35-5e969c07d0a5")
 	)
 	(text "MOUNTING AND FIDUCIALS"
 		(exclude_from_sim no)

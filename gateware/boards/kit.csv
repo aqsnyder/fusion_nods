@@ -10,7 +10,8 @@ flash_miso,flash,GPIOB_N_09_CDI1,H2,4C,1.8,the same
 irq,QSE2.37,GPIOL_00_PLLIN1,J7,BL,3.3,
 uart_rx,QSE2.8,GPIOR_P_25_CLK10_P,F13,3B,1.8,
 uart_tx,QSE2.39,GPIOL_36_PLLIN1,K18,TL,3.3,
-configured,QSE2.10,GPIOR_N_25_CLK10_N,G13,3B,1.8,the kit's own top: always 1. Stands in for CDONE
+configured,QSE2.10,GPIOR_N_25_CLK10_N,G13,3B,1.8,the kit's own top: high as soon as the design is out of its reset. Stands in for CDONE
+powered,QSE2.13,GPIOR_P_42,A21,3A,1.8,"the kit's own top, an input: low holds the whole design in reset, as if it had no supply"
 cam_en[0],QSE2.7,GPIOR_P_41,B19,3A,1.8,to the module's XMASTER: high makes it follow
 cam_xclr[0],P2.40,GPIOB_P_00_PLLIN0,G1,4C,1.8,
 cam_inck[0],,,,,,not led out: the camera module has a clock of its own

@@ -318,19 +318,19 @@
 		)
 		(uuid "f407a9e5-38b2-5209-a6cf-3ac074cf69c7")
 	)
-	(text "KIT"
+	(text "J1 (bottom)"
 		(exclude_from_sim no)
-		(at 92.09 60.595 0)
+		(at 66.84 95.795 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(bold yes)
+				(color 160 160 160 1)
 			)
-			(justify bottom)
+			(justify left top)
 		)
 		(uuid "f407a9e5-436a-5581-84a8-7cdf7cf646bf")
 	)
-	(text "ENABLE, RESET"
+	(text "EN, RST"
 		(exclude_from_sim no)
 		(at 140.59 60.595 0)
 		(effects
@@ -1651,7 +1651,7 @@
 				)
 				(uuid "f407a9e5-93ba-5ee1-876b-780b16d26874")
 			)
-			(table_cell "Samtec QTE-020 to P3 or P4 of the kit (bottom side)"
+			(table_cell "Kit, P3 or P4"
 				(exclude_from_sim no)
 				(at 166.37 117.475 0)
 				(size 26.67 3.175)
@@ -1736,7 +1736,7 @@
 				)
 				(uuid "f407a9e5-ea2d-54f5-b05a-2577677ee61f")
 			)
-			(table_cell "30 way micro-coax cable to the screen board"
+			(table_cell "Cable to the screen"
 				(exclude_from_sim no)
 				(at 166.37 120.65 0)
 				(size 26.67 3.175)
@@ -1821,7 +1821,7 @@
 				)
 				(uuid "f407a9e5-b067-5d59-81f0-6c20e5a42c3e")
 			)
-			(table_cell "Header for a bench supply, 5.3 V in the middle"
+			(table_cell "Bench supply, 5.3 V"
 				(exclude_from_sim no)
 				(at 166.37 123.825 0)
 				(size 26.67 3.175)
@@ -1906,7 +1906,7 @@
 				)
 				(uuid "f407a9e5-41fc-587e-a2a9-ae57a62a12c4")
 			)
-			(table_cell "Header for the wires from the FMC card"
+			(table_cell "Wires, 1.8 V"
 				(exclude_from_sim no)
 				(at 166.37 127 0)
 				(size 26.67 3.175)
@@ -1991,7 +1991,7 @@
 				)
 				(uuid "f407a9e5-3288-51b0-80d0-f0f23015a123")
 			)
-			(table_cell "Header for the wires from the FMC card"
+			(table_cell "Wires, 1.8 V"
 				(exclude_from_sim no)
 				(at 166.37 130.175 0)
 				(size 26.67 3.175)

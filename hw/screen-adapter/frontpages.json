@@ -33,24 +33,24 @@
   ],
   "labels": {
     "J1": [
-      "KIT",
-      "Samtec QTE-020 to P3 or P4 of the kit (bottom side)"
+      null,
+      "Kit, P3 or P4"
     ],
     "J2": [
       "SCREEN",
-      "30 way micro-coax cable to the screen board"
+      "Cable to the screen"
     ],
     "J3": [
       "BENCH SUPPLY",
-      "Header for a bench supply, 5.3 V in the middle"
+      "Bench supply, 5.3 V"
     ],
     "J4": [
-      "ENABLE, RESET",
-      "Header for the wires from the FMC card"
+      "EN, RST",
+      "Wires, 1.8 V"
     ],
     "J5": [
       "I2C",
-      "Header for the wires from the FMC card"
+      "Wires, 1.8 V"
     ]
   },
   "positions": "H1 and H2 are M3 slots for the kit's standoffs, 29.65 mm apart by the pitch of the connector beside them in the maker's photographs. The board reaches out over the kit's edge.",

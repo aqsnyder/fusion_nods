@@ -21,6 +21,8 @@ nav_order: 8.5
 | `FPGA_UART_TX` | expansion card 39 | microcontroller PA10 | 3.3 |  |
 | `FPGA_UART_RX` | expansion card 8 | microcontroller PA9 | 1.8 | 1 kΩ in the wire, then 1.2 kΩ from pin 8 to ground: this pin stands 1.8 V only |
 | `CDONE` | expansion card 10 | microcontroller PA2 | 1.8 | 1 kΩ to ground keeps it low until the FPGA has loaded |
+| `PWR_EN` | expansion card 13 | microcontroller PC4 | 1.8 | 1 kΩ in the wire, then 1.2 kΩ from pin 13 to ground. The kit's FPGA can't be switched off: this holds its design in reset instead |
+| `CRESET_N` | expansion card 13 | microcontroller PA8 | 1.8 | straight to the same pin, because it only pulls down |
 | `GND` | expansion card 12 | microcontroller GND | 0 |  |
 
 **Left camera**
@@ -69,14 +71,23 @@ nav_order: 8.5
 | `BTN1` | microcontroller PC13 | front button | 3.3 | to ground through 1 kΩ, because the board's own key joins this pin to 3.3 V |
 | `BTN2` | microcontroller PC14 | rear button | 3.3 | to ground. Close the board's solder bridge SB1 |
 | `BTN3` | microcontroller PC15 | lower button | 3.3 | to ground. Close the board's solder bridge SB2 |
-| `VBAT_SENSE` | microcontroller PA1 | microcontroller 3V3 | 2.1 | 10 kΩ in this wire and 18 kΩ from PA1 to ground: reads as a battery at 7.4 V |
+| `VBAT_SENSE` | microcontroller PA1 | microcontroller GND | 0 | through 39 kΩ. It means that there is no battery, and the line in the picture says USB |
 | `LED_TEMP` | microcontroller PA0 | microcontroller GND | 0 | reads as no thermistor, so the lights stay at 30 % at most |
 
-**Only once the design lies in the kit's flash**
+**For updates of the microcontroller, later**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
-| `CRESET_N` | microcontroller PA8 | kit J9.8 | 1.8 | the program restarts the FPGA with it. That would wipe a design loaded by JTAG |
+| `VBAT_SENSE` | microcontroller PA1 | adapter VBUS | 4.7 | through a Schottky diode and 100 kΩ. The 39 kΩ to ground stay |
+| `GND` | microcontroller GND | adapter GND | 0 |  |
+| `GAUGE_SDA` | microcontroller PB7 | adapter GP4 | 3.3 | 2.2 kΩ to 3.3 V |
+| `GAUGE_SCL` | microcontroller PC6 | adapter GP5 | 3.3 | 2.2 kΩ to 3.3 V. The board's own lamp hangs on this pin and does no harm |
+
+**Once the design lies in the kit's flash**
+
+| Signal | From | To | Volts | |
+|---|---|---|---|---|
+| `CRESET_N` | microcontroller PA8 | kit J9.8 | 1.8 | instead of pin 13: the program restarts the FPGA with it, which would wipe a design loaded over JTAG |
 
 **For the second eye**
 

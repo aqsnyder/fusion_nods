@@ -9,6 +9,8 @@ Microcontroller and FPGA,FPGA_IRQ,expansion card 37,microcontroller PB10,3.3,
 Microcontroller and FPGA,FPGA_UART_TX,expansion card 39,microcontroller PA10,3.3,
 Microcontroller and FPGA,FPGA_UART_RX,expansion card 8,microcontroller PA9,1.8,"1 kΩ in the wire, then 1.2 kΩ from pin 8 to ground: this pin stands 1.8 V only"
 Microcontroller and FPGA,CDONE,expansion card 10,microcontroller PA2,1.8,1 kΩ to ground keeps it low until the FPGA has loaded
+Microcontroller and FPGA,PWR_EN,expansion card 13,microcontroller PC4,1.8,"1 kΩ in the wire, then 1.2 kΩ from pin 13 to ground. The kit's FPGA can't be switched off: this holds its design in reset instead"
+Microcontroller and FPGA,CRESET_N,expansion card 13,microcontroller PA8,1.8,"straight to the same pin, because it only pulls down"
 Microcontroller and FPGA,GND,expansion card 12,microcontroller GND,0,
 Left camera,CAM_L_EN,expansion card 7,left camera XMASTER,1.8,high: the module follows
 Left camera,CAM_L_XVS,expansion card 2,left camera XVS,1.8,starts each picture
@@ -32,9 +34,13 @@ Motion sensor,IMU_INT1,microcontroller PB11,motion sensor INT1,3.3,
 Buttons and what the microcontroller measures,BTN1,microcontroller PC13,front button,3.3,"to ground through 1 kΩ, because the board's own key joins this pin to 3.3 V"
 Buttons and what the microcontroller measures,BTN2,microcontroller PC14,rear button,3.3,to ground. Close the board's solder bridge SB1
 Buttons and what the microcontroller measures,BTN3,microcontroller PC15,lower button,3.3,to ground. Close the board's solder bridge SB2
-Buttons and what the microcontroller measures,VBAT_SENSE,microcontroller PA1,microcontroller 3V3,2.1,"10 kΩ in this wire and 18 kΩ from PA1 to ground: reads as a battery at 7.4 V"
+Buttons and what the microcontroller measures,VBAT_SENSE,microcontroller PA1,microcontroller GND,0,"through 39 kΩ. It means that there is no battery, and the line in the picture says USB"
 Buttons and what the microcontroller measures,LED_TEMP,microcontroller PA0,microcontroller GND,0,"reads as no thermistor, so the lights stay at 30 % at most"
-Only once the design lies in the kit's flash,CRESET_N,microcontroller PA8,kit J9.8,1.8,the program restarts the FPGA with it. That would wipe a design loaded by JTAG
+"For updates of the microcontroller, later",VBAT_SENSE,microcontroller PA1,adapter VBUS,4.7,"through a Schottky diode and 100 kΩ. The 39 kΩ to ground stay"
+"For updates of the microcontroller, later",GND,microcontroller GND,adapter GND,0,
+"For updates of the microcontroller, later",GAUGE_SDA,microcontroller PB7,adapter GP4,3.3,2.2 kΩ to 3.3 V
+"For updates of the microcontroller, later",GAUGE_SCL,microcontroller PC6,adapter GP5,3.3,2.2 kΩ to 3.3 V. The board's own lamp hangs on this pin and does no harm
+Once the design lies in the kit's flash,CRESET_N,microcontroller PA8,kit J9.8,1.8,"instead of pin 13: the program restarts the FPGA with it, which would wipe a design loaded over JTAG"
 For the second eye,CAM_R_EN,expansion card 9,right camera XMASTER,1.8,
 For the second eye,CAM_R_XVS,expansion card 14,right camera XVS,1.8,
 For the second eye,CAM_R_XHS,expansion card 16,right camera XHS,1.8,

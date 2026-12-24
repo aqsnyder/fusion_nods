@@ -37,16 +37,17 @@ screen's supply made safe.
 - **The four slow lines need a way of their own.** Enable, reset and the screen's I2C lie on pins 32, 34, 38 and 40 of P3 and P4, but the kit is sold without
   the 0 ohm resistors that join these to the FPGA (page 8 of the schematics). The same FPGA pins lead to the FMC connector instead. So there are two ways:
 
-  | Line | Here | By wire, nothing to solder: pin of Efinix's expansion card on J3 of the FMC card | FPGA pin, ball | Or by a 0 ohm resistor, 0402, on the kit: for P3 | for P4 |
+  | Line | Here | By wire, nothing to solder: pin of Efinix's expansion card on J2 of the FMC card. Left eye, on P4 | Right eye, on P3 | Or by a 0 ohm resistor, 0402, on the kit: for P4 | for P3 |
   |---|---|---|---|---|---|
-  | `POD_EN` | J4, pin 1 | 32 | GPIOT_P_15, G20 | R163 | R175 |
-  | `POD_RST_N` | J4, pin 3 | 34 | GPIOT_N_15, H20 | R164 | R176 |
-  | `POD_SDA` | J5, pin 1 | 38 | GPIOT_P_16, F19 | R171 | R189 |
-  | `POD_SCL` | J5, pin 3 | 40 | GPIOT_N_16, G19 | R172 | R190 |
-  | Ground | J4 and J5, pin 2 | 35, 36 | | | |
+  | `POD_EN` | J4, pin 1 | 32 | 20 | R175 | R163 |
+  | `POD_RST_N` | J4, pin 3 | 34 | 22 | R176 | R164 |
+  | `POD_SDA` | J5, pin 1 | 38 | 26 | R189 | R171 |
+  | `POD_SCL` | J5, pin 3 | 40 | 28 | R190 | R172 |
+  | Ground | J4 and J5, pin 2 | 30, 36 | 24, 29 | | |
 
-  Both cards come with the kit: [FMC card](https://www.efinixinc.com/docs/fmc-to-qse-c-adapter-card-schematics-v2.1.pdf),
-  [expansion card](https://www.efinixinc.com/docs/mipi-lvds-card-schematics-v1.0.pdf). With the resistors the lines sit on the FPGA pins of the table under Pins.
+  The bench uses the wires. Its other ones, and the FPGA pin behind each: [the bench](../../docs/bench.md#every-wire). Both cards come with the kit:
+  [FMC card](https://www.efinixinc.com/docs/fmc-to-qse-c-adapter-card-schematics-v2.1.pdf), [expansion card](https://www.efinixinc.com/docs/mipi-lvds-card-schematics-v1.0.pdf).
+  With the resistors the lines sit on the FPGA pins of the table under Pins.
 - **These lines need 1.8 V:** jumper J10 of the kit on 1-2 and 3-4, as it comes. Bank 4B, which P4 uses too, is fixed at 1.8 V.
 - Plug and unplug only with the kit and the bench supply switched off.
 

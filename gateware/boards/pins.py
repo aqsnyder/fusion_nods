@@ -25,8 +25,8 @@ INSIDE = {"top": {"clk", "rst", "cam_frame", "cam_row", "cam_valid", "cam_px", "
                   *(f"{bus}_{x}" for bus in ("ar", "aw") for x in ("valid", "ready", "addr")), "ar_len",
                   *(f"{bus}_{x}" for bus in ("r", "w", "b") for x in ("valid", "ready")), "r_last", "r_data", "w_data"},
           "first": {"clk", "pick", "enable", "go", "failed"}}
-# What only the kit's own top has, and the net on board A that it stands in for
-KIT_ONLY = {"configured": "CDONE", "core_sync_dir": None}
+# What only the kit's own top has, and the nets of board A that lead there
+KIT_ONLY = {"configured": ("output", {"CDONE"}), "powered": ("input", {"PWR_EN", "CRESET_N"}), "core_sync_dir": ("output", set())}
 CLOCK_PINS = ("sck", "heat_clk")
 # Where two pin headers of Efinix's cards lead: their pin -> the pin of the kit's connector
 HEADERS = {"SPI card": ("P1", {"J1.1": 37, "J1.3": 39, "J1.5": 38, "J1.7": 32, "J1.9": 34, "J1.11": 40, "J3.2": 1, "J3.3": 5}),
@@ -77,7 +77,7 @@ BALL = {name: ball for ball, (name, _) in BALLS.items()}
 KIT = {f"{r['connector']}.{r['pin']}": r for r in rows(HERE / "kit-connectors.csv")}
 LISTS = {b: {r["port"]: r for r in rows(HERE / f"{b}.csv")} for b in ("kit", "board-a")}
 CLOCKS, LANES, WIRES = (rows(HERE / f"{name}.csv") for name in ("clocks", "lanes", "wires"))
-WAYS = ports("top") | ports("first") | dict.fromkeys(KIT_ONLY, "output")
+WAYS = ports("top") | ports("first") | {p: way for p, (way, _) in KIT_ONLY.items()}
 
 
 def pins(board, fpga):
@@ -160,9 +160,11 @@ def core():
 
 def wires(mcu):
     """Every wire has the same signal at both ends, and every pin that comes out on a header has its wire"""
-    net = {p: r["leads_to"] for p, r in LISTS["board-a"].items()} | {p: n for p, n in KIT_ONLY.items() if n}
+    net = {p: {r["leads_to"]} for p, r in LISTS["board-a"].items()} | {p: nets for p, (_, nets) in KIT_ONLY.items()}
     kit = {r["leads_to"]: p for p, r in LISTS["kit"].items()}
     parts = {j: pads("screen-adapter", j) for j in ("J4", "J5", "JP2")} | {"board C": pads("thermal-adapter", "JP2")}
+    pico = dict(re.findall(r"\b(sda|scl)=Pin\((\d+)\)", (ROOT / "firmware/adapter/main.py").read_text(encoding="utf-8")))
+    grounded = {"VBAT_SENSE", "LED_TEMP"}                           # what reads as "no battery" and as "no thermistor"
     used = []
     for w in WIRES:
         signal, plain = w["signal"], re.sub("_[LR]_", "_", w["signal"])
@@ -174,15 +176,17 @@ def wires(mcu):
                 port = kit.get(f"{connector}.{table[pin]}")
                 if port:
                     used.append(port)
-                    ok(net[port] == signal, where, "but", port)
+                    ok(signal in net[port], where, "but", port)
                     ok(LISTS["kit"][port]["volts"] == w["volts"], "wires:", signal, "has another voltage")
-                    to_mcu = "microcontroller" in w["to"] and WAYS[port] == "output"
-                    ok(not to_mcu or w["volts"] == "3.3" or signal == "CDONE", "wires: the microcontroller needs 3.3 V to read", signal)
+                    if "microcontroller" in w["to"] and w["volts"] != "3.3":
+                        ok(WAYS[port] == "input" or signal == "CDONE", "wires: the microcontroller needs 3.3 V to read", signal)
+                        ok(WAYS[port] == "output" or "kΩ in the wire" in w["note"] or signal == "CRESET_N", "wires: 3.3 V without a divider at", end)
                 else:
                     ok(signal == {1: "+3V3", **dict.fromkeys(GROUND, "GND")}.get(table[pin]), where)
             elif place == "microcontroller":
-                ok(pin == {"GND": "GND", "+3V3": "3V3"}.get(signal) or mcu.get(pin) == signal or (signal == "VBAT_SENSE" and pin == "3V3")
-                   or (signal == "LED_TEMP" and pin == "GND"), where)
+                ok(pin == {"GND": "GND", "+3V3": "3V3"}.get(signal) or mcu.get(pin) == signal or (pin == "GND" and signal in grounded), where)
+            elif place == "adapter":
+                ok({"GND": "GND", "VBUS": "VBAT_SENSE", f"GP{pico['sda']}": "GAUGE_SDA", f"GP{pico['scl']}": "GAUGE_SCL"}.get(pin) == signal, where)
             elif "adapter" in place or place == "board C":
                 ref, n = pin.split(".")
                 there = parts[place if place == "board C" else ref][n]
@@ -191,7 +195,7 @@ def wires(mcu):
                 ok(signal == "GND" == pin or signal.endswith({"XMASTER": "_EN"}.get(pin, "_" + pin)), where)
             ok(not re.match("left|right", place) or signal == "GND" or f"_{place[0].upper()}_" in signal, where)
     on_headers = {p for p, r in LISTS["kit"].items() if r["leads_to"].startswith(tuple(c + "." for c, _ in HEADERS.values()))}
-    ok(sorted(used) == sorted(on_headers), "wires: without one, or with two:", sorted(on_headers ^ set(used)) or used)
+    ok(sorted(used) == sorted([*on_headers, "powered"]), "wires: without one, or with two:", sorted(on_headers ^ set(used)) or used)      # that one has two
     ends = [w["from"] for w in WIRES]
     ok(len(ends) == len({(e, w["to"]) for e, w in zip(ends, WIRES)}), "wires: one is listed twice")
 

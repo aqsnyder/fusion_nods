@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T10:05:27Z",
+ "generated": "2026-12-24T10:57:29Z",
  "schematic": {
   "file": "screen-adapter.kicad_sch",
-  "sha256": "124e0b3d321b852b43d97d60099fbcfc007ec74aeb378299ea376ff78e84810e",
+  "sha256": "9eb98b8e8c9c8ab4dc2a18437637b4d043b64bc66a24c1fa66493b03f91b8a58",
   "files": [
    "screen-adapter.kicad_sch",
    "connectors.kicad_sch",
@@ -18,8 +18,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "d5cd6ae85276da6a4d75884098ecffba31349039",
-   "dirty": true
+   "commit": "be0e067a6fd0d2730f637dc4723561dffee895e7",
+   "dirty": false
   }
  },
  "sidecar": {
@@ -79,7 +79,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-24T09:58:20Z",
+  "record": "2026-12-24T10:56:09Z",
   "changed": [
    "the schematic"
   ],
