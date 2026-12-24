@@ -208,6 +208,8 @@ struct Battery {
   double full = 65 * 3600, energy = full, celsius = 20;                 // joules that can be used
   bool plugged = true, gauge = true;
   double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
+  double greed = 1;                                     // 1.15 for a goggle that takes the most that docs/power.md allows
+  static constexpr double LIMIT = 2.05;                 // amperes: board E's limiter by its tolerance
   double share() const { return std::max(0.0, energy / full); }
   double rest(double share) const;                      // volts without a load
   double volts() const { return rest(share()) - watts / rest(share()) * 0.06; }

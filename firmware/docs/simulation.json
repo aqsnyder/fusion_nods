@@ -1,6 +1,6 @@
 {
  "about": "Results of firmware/sim/run.py",
- "firmware": "f9a79e48e9a72317",
+ "firmware": "501ca1b5744a7865",
  "tests": {
   "same": {
    "events": 2425,
@@ -13,15 +13,15 @@
   "chip:same": {
    "events": 2425,
    "events_differ": 0,
-   "messages_ms_apart": 1.9212000000002263,
-   "others_ms_apart": 3.2761000000002696,
+   "messages_ms_apart": 4.33380000000011,
+   "others_ms_apart": 3.305600000000595,
    "table_words": 24402,
    "table_words_wrong": 0
   },
   "other:same": {
    "events": 2443,
    "events_differ": 0,
-   "messages_ms_apart": 1.0565000000001419,
+   "messages_ms_apart": 2.018500000000131,
    "others_ms_apart": 0.010000000000218279,
    "table_words": 24402,
    "table_words_wrong": 0
@@ -30,12 +30,12 @@
    "on_s": 1.2348,
    "heat_after_s": 2.23329,
    "battery_share": 1.0,
-   "battery_minutes": 580.0,
+   "battery_minutes": 530.0,
    "off_s": 0.593072,
    "longest_turn_ms": 0.396612,
    "shift_rows": 2826.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 397.516,
+   "shift_slack_us": 356.047,
    "table_words": 24402,
    "table_words_wrong": 0,
    "registers_wrong": [],
@@ -51,10 +51,10 @@
    "shift_rows_late": 0.0,
    "shift_slack_us": 375.078,
    "nowhere": 0,
-   "off_after_1_rms": 0.5820140838623047,
-   "off_after_1_most": 1.329628586769104,
-   "off_after_16_rms": 0.6251076459884644,
-   "off_after_16_most": 2.230825424194336,
+   "off_after_1_rms": 0.5822715759277344,
+   "off_after_1_most": 1.365975022315979,
+   "off_after_16_rms": 0.6263074278831482,
+   "off_after_16_most": 2.370356559753418,
    "fastest_shift": 7.0
   },
   "other:still": {
@@ -77,10 +77,11 @@
    "shift_slack_us": 397.19
   },
   "other:lamps": {
+   "most_amperes": 1.97925,
    "longest_turn_ms": 0.371991,
-   "shift_rows": 148122.0,
+   "shift_rows": 156750.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 328.375
+   "shift_slack_us": 318.043
   },
   "speed:largest": {
    "update_s": 311.569
@@ -89,126 +90,126 @@
    "update_s": 161.072
   },
   "chip:start": {
-   "on_s": 1.23907,
-   "heat_after_s": 2.23515,
+   "on_s": 1.23906,
+   "heat_after_s": 2.23514,
    "battery_share": 1.0,
-   "battery_minutes": 580.0,
-   "off_s": 0.598027,
-   "longest_turn_ms": 8.00103,
+   "battery_minutes": 530.0,
+   "off_s": 0.598015,
+   "longest_turn_ms": 8.00111,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.25779,
-   "interrupts_share": 0.0023817,
-   "longest_interrupt_us": 25.4294,
+   "works_share": 0.25648,
+   "interrupts_share": 0.00238544,
+   "longest_interrupt_us": 25.4765,
    "stack_bytes": 736.0,
    "shift_rows": 4239.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 237.49,
+   "shift_slack_us": 212.632,
    "table_words": 24402,
    "table_words_wrong": 0,
    "registers_wrong": [],
    "sign_words_wrong": 0
   },
   "chip:bench": {
-   "longest_turn_ms": 13.6034,
+   "longest_turn_ms": 13.6454,
    "starts": 4.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.187498,
-   "interrupts_share": 0.00150719,
-   "longest_interrupt_us": 25.4059,
+   "works_share": 0.186028,
+   "interrupts_share": 0.00152184,
+   "longest_interrupt_us": 25.4588,
    "stack_bytes": 736.0,
    "shift_rows": 198.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 278.642
+   "shift_slack_us": 277.326
   },
   "chip:kit": {
    "longest_turn_ms": 37.2127,
    "starts": 6.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.484411,
-   "interrupts_share": 0.00193987,
-   "longest_interrupt_us": 25.4647,
+   "works_share": 0.485792,
+   "interrupts_share": 0.00193828,
+   "longest_interrupt_us": 25.3941,
    "stack_bytes": 736.0,
    "shift_rows": 9805.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 159.505
+   "shift_slack_us": 155.114
   },
   "chip:night:turning": {
-   "held": 287.0,
-   "exposed_1": 1366.0,
-   "exposed_2": 269.0,
-   "exposed_4": 6.0,
-   "longest_turn_ms": 0.43316,
+   "held": 290.0,
+   "exposed_1": 1358.0,
+   "exposed_2": 275.0,
+   "exposed_4": 5.0,
+   "longest_turn_ms": 0.437031,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.343773,
-   "interrupts_share": 0.00296159,
-   "longest_interrupt_us": 25.3765,
+   "works_share": 0.341995,
+   "interrupts_share": 0.00296259,
+   "longest_interrupt_us": 25.4353,
    "stack_bytes": 736.0,
    "shift_rows": 17132.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 268.386,
+   "shift_slack_us": 204.479,
    "nowhere": 0,
-   "off_after_1_rms": 0.5835278630256653,
-   "off_after_1_most": 1.3846015930175781,
-   "off_after_16_rms": 0.7086214423179626,
-   "off_after_16_most": 1.794296145439148,
+   "off_after_1_rms": 0.5836784839630127,
+   "off_after_1_most": 1.3534945249557495,
+   "off_after_16_rms": 0.7068294882774353,
+   "off_after_16_most": 1.7454912662506104,
    "fastest_shift": 6.0
   },
   "chip:still": {
-   "longest_turn_ms": 8.00103,
+   "longest_turn_ms": 8.00111,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.330178,
-   "interrupts_share": 0.00287223,
-   "longest_interrupt_us": 25.4412,
+   "works_share": 0.328487,
+   "interrupts_share": 0.00287408,
+   "longest_interrupt_us": 25.6412,
    "stack_bytes": 736.0,
    "shift_rows": 18428.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 263.985
+   "shift_slack_us": 203.368
   },
   "chip:pulled": {
-   "longest_turn_ms": 8.00103,
+   "longest_turn_ms": 8.00111,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.323917,
-   "interrupts_share": 0.00281488,
-   "longest_interrupt_us": 25.4412,
+   "works_share": 0.3221,
+   "interrupts_share": 0.00281752,
+   "longest_interrupt_us": 25.4588,
    "stack_bytes": 736.0,
-   "shift_rows": 11029.0,
+   "shift_rows": 11026.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 197.628,
-   "again_longest_turn_ms": 8.21678,
+   "shift_slack_us": 204.537,
+   "again_longest_turn_ms": 8.21686,
    "again_starts": 5.0,
    "again_bites": 0.0,
    "again_option_bytes_written": 1.0,
-   "again_works_share": 0.341811,
-   "again_interrupts_share": 0.00295731,
-   "again_longest_interrupt_us": 25.4176,
+   "again_works_share": 0.339904,
+   "again_interrupts_share": 0.00295894,
+   "again_longest_interrupt_us": 25.4765,
    "again_stack_bytes": 384.0,
    "again_shift_rows": 21863.0,
    "again_shift_rows_late": 0.0,
-   "again_shift_slack_us": 204.461
+   "again_shift_slack_us": 160.569
   },
   "chip:doze": {
-   "awake_share": 0.00289124,
-   "longest_turn_ms": 8.00103,
+   "awake_share": 0.0028786,
+   "longest_turn_ms": 8.00111,
    "starts": 3.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.309004,
-   "interrupts_share": 0.00272624,
-   "longest_interrupt_us": 25.4412,
+   "works_share": 0.307366,
+   "interrupts_share": 0.00273095,
+   "longest_interrupt_us": 25.4941,
    "stack_bytes": 736.0,
    "shift_rows": 7650.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 273.292
+   "shift_slack_us": 204.537
   },
   "chip:update": {
    "loader_stack_bytes": 720.0,
@@ -216,13 +217,13 @@
    "starts": 6.0,
    "bites": 0.0,
    "option_bytes_written": 1.0,
-   "works_share": 0.592134,
-   "interrupts_share": 0.0015892,
-   "longest_interrupt_us": 25.4529,
+   "works_share": 0.591391,
+   "interrupts_share": 0.00159079,
+   "longest_interrupt_us": 25.5059,
    "stack_bytes": 736.0,
-   "shift_rows": 5692.0,
+   "shift_rows": 5693.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 277.472
+   "shift_slack_us": 159.753
   },
   "chip:crash": {},
   "wire": {
@@ -235,8 +236,8 @@
   "refusals": {},
   "choice": {},
   "trial": {
-   "given_up_strange_s": 12.1461,
-   "given_up_broken_s": 12.1461
+   "given_up_strange_s": 12.1451,
+   "given_up_broken_s": 12.1451
   },
   "cuts:0": {
    "moments": 59.0
@@ -254,10 +255,10 @@
    "frames_wrong": 0
   },
   "start": {
-   "on_s": 1.23474,
-   "heat_after_s": 2.2346,
+   "on_s": 1.23501,
+   "heat_after_s": 2.23433,
    "battery_share": 1.0,
-   "battery_minutes": 580.0,
+   "battery_minutes": 530.0,
    "off_s": 0.598553,
    "longest_turn_ms": 0.396718,
    "shift_rows": 4239.0,
@@ -276,12 +277,12 @@
    "longest_turn_ms": 0.326491,
    "shift_rows": 17135.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 375.406,
+   "shift_slack_us": 342.97,
    "nowhere": 0,
-   "off_after_1_rms": 0.5598146319389343,
-   "off_after_1_most": 1.3668245077133179,
-   "off_after_16_rms": 0.6579354405403137,
-   "off_after_16_most": 1.6642112731933594,
+   "off_after_1_rms": 0.5597925186157227,
+   "off_after_1_most": 1.3673065900802612,
+   "off_after_16_rms": 0.6596904397010803,
+   "off_after_16_most": 1.6718573570251465,
    "fastest_shift": 2.0
   },
   "night:walking": {
@@ -292,12 +293,12 @@
    "longest_turn_ms": 0.326491,
    "shift_rows": 17135.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 375.406,
+   "shift_slack_us": 342.97,
    "nowhere": 0,
-   "off_after_1_rms": 0.5776739120483398,
-   "off_after_1_most": 1.3705053329467773,
-   "off_after_16_rms": 0.6709124445915222,
-   "off_after_16_most": 1.719081997871399,
+   "off_after_1_rms": 0.5792113542556763,
+   "off_after_1_most": 1.3901760578155518,
+   "off_after_16_rms": 0.6726646423339844,
+   "off_after_16_most": 1.6669150590896606,
    "fastest_shift": 8.0
   },
   "night:turning": {
@@ -308,25 +309,25 @@
    "longest_turn_ms": 0.326491,
    "shift_rows": 17135.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 375.406,
+   "shift_slack_us": 342.97,
    "nowhere": 0,
-   "off_after_1_rms": 0.5838420987129211,
-   "off_after_1_most": 1.3568832874298096,
-   "off_after_16_rms": 0.7009424567222595,
-   "off_after_16_most": 1.764150857925415,
+   "off_after_1_rms": 0.5844023823738098,
+   "off_after_1_most": 1.3609833717346191,
+   "off_after_16_rms": 0.7019322514533997,
+   "off_after_16_most": 1.7741402387619019,
    "fastest_shift": 6.0
   },
   "still": {
    "longest_turn_ms": 0.396,
    "shift_rows": 18431.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 372.757
+   "shift_slack_us": 342.97
   },
   "shot": {
    "longest_turn_ms": 0.396,
    "shift_rows": 11997.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 375.667
+   "shift_slack_us": 342.97
   },
   "dusk": {
    "changeover_ms": 216.0,
@@ -366,30 +367,30 @@
    "longest_turn_ms": 0.47642,
    "shift_rows": 326691.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 214.961
+   "shift_slack_us": 182.636
   },
   "faults": {
    "screen_back_s": 2.33243,
-   "fpga_back_s": 1.66036,
+   "fpga_back_s": 1.66091,
    "longest_turn_ms": 0.396718,
    "shift_rows": 98835.0,
    "shift_rows_late": 0.0,
    "shift_slack_us": 287.002
   },
   "battery": {
-   "minutes_when_full": 580.0,
-   "empty_volts": 5.5828,
-   "longest_turn_ms": 0.396918,
-   "shift_rows": 140229.0,
+   "minutes_when_full": 530.0,
+   "empty_volts": 5.62823,
+   "longest_turn_ms": 0.44485,
+   "shift_rows": 136458.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 297.533
+   "shift_slack_us": 303.358
   },
   "pulled": {
    "longest_turn_ms": 0.396906,
    "shift_rows": 11031.0,
    "shift_rows_late": 0.0,
    "shift_slack_us": 310.874,
-   "again_longest_turn_ms": 0.571288,
+   "again_longest_turn_ms": 0.570788,
    "again_shift_rows": 451107.0,
    "again_shift_rows_late": 0.0,
    "again_shift_slack_us": 177.228
@@ -398,28 +399,29 @@
    "longest_turn_ms": 0.485146,
    "shift_rows": 162213.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 228.632
+   "shift_slack_us": 203.079
   },
   "hot": {
-   "longest_turn_ms": 0.46893,
+   "longest_turn_ms": 0.472212,
    "shift_rows": 1915450.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 201.316
+   "shift_slack_us": 184.801
   },
   "lamps": {
+   "most_amperes": 1.97925,
    "longest_turn_ms": 0.396,
-   "shift_rows": 222345.0,
+   "shift_rows": 235305.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 311.22
+   "shift_slack_us": 305.702
   },
   "gyro": {
-   "zero_off_10s": 0.0555327,
-   "zero_off_60s": 0.0270022,
-   "zero_off_900s": 0.00879516,
+   "zero_off_10s": 0.0553814,
+   "zero_off_60s": 0.0280395,
+   "zero_off_900s": 0.00934074,
    "longest_turn_ms": 0.396,
    "shift_rows": 485531.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 331.821
+   "shift_slack_us": 342.701
   },
   "chance:1": {
    "back_after_a_storm_s": 8.17315,
@@ -429,15 +431,15 @@
    "shift_slack_us": 244.558
   },
   "chance:2": {
-   "back_after_a_storm_s": 9.5374,
-   "longest_turn_ms": 0.427848,
-   "shift_rows": 47941.0,
+   "back_after_a_storm_s": 9.53669,
+   "longest_turn_ms": 0.417729,
+   "shift_rows": 47933.0,
    "shift_rows_late": 0.0,
-   "shift_slack_us": 180.058
+   "shift_slack_us": 187.032
   },
   "chance:3": {
    "back_after_a_storm_s": 12.2889,
-   "longest_turn_ms": 0.455329,
+   "longest_turn_ms": 0.454541,
    "shift_rows": 52979.0,
    "shift_rows_late": 0.0,
    "shift_slack_us": 238.115

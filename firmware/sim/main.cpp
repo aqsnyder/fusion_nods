@@ -827,7 +827,7 @@ static int battery_runs_out() {
   w.run(4);                                             // until the thermal core runs, too
   watched("full,", 60, 2);
   number("minutes_when_full", battery.minutes);
-  keep.power = 3;                                       // the flood light at its brightest: half the time
+  keep.power = 3;                                       // the flood light at its brightest
   w.press(2, 1.2);
   w.run(5);
   watched("with the flood light", 40, 2);
@@ -985,6 +985,20 @@ static int lamps() {
     w.run(0.3);
     expect(fabs(w.lamp_watts() / 4.2 / share[i] - 1) < 0.02, "%.0f %%: %.3f W, current at %.0f %%, on for %.0f %% of the time", 100 * share[i], w.lamp_watts(), 100 * w.level[0], 100 * w.fpga.lamp(0));
   }
+  w.battery.greed = 1.15;                               // a hungry goggle with both lights, down to the last drop: the pack's limiter must never cut it off
+  double amperes = 0, dimmest = 9;
+  w.each_ms = [&] { amperes = std::max(amperes, w.battery.watts / w.battery.volts()); };
+  for (double left = 0.1; left > 0.005; left -= 0.005) {
+    w.battery.energy = w.battery.full * left;
+    w.run(1);
+    if (w.both()) dimmest = std::min(dimmest, w.lamp_watts());
+  }
+  expect(amperes < Battery::LIMIT && dimmest > 2 && dimmest < 4, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W at last", amperes, dimmest);
+  number("most_amperes", amperes);
+  w.battery.greed = 1;
+  w.battery.energy = w.battery.full;
+  w.each_ms = [] {};
+  w.run(5);
   w.light[0] = w.light[1] = 3e4;                        // by day the exposure must be a whole number of pulses while they are dimmed
   keep.power = 0;
   w.run(4);

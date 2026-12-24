@@ -14,6 +14,11 @@
 #define HARD 85.0f
 #define OFF 95.0f
 #define UNKNOWN 0.3f                            /* without a thermistor no more than this */
+/* The pack's limiter lets 2.05 A through for certain, and above that the whole goggle would go dark. Without lights it takes 8.4 W from the battery at
+ * the most (docs/power.md), and with each of them this much more. So a nearly empty battery gives both together a little less than they ask for */
+#define AMPERES 1.95f
+#define OTHERS 8.4f
+static const float takes[2] = {3.1f, 1.6f};
 enum { EVERY = 100000 };
 
 static float wished[2], given[2];
@@ -42,6 +47,8 @@ void lamps_poll(void) {
     if (celsius > OFF) hot = true;
     else if (celsius < EASY) hot = false;
     float limit = hot ? 0 : celsius < -299 ? UNKNOWN : celsius < EASY ? 1 : fmaxf(LOWEST, 1 - (1 - LOWEST) * (celsius - EASY) / (HARD - EASY));
+    float volts = port_volts(BATTERY), all = takes[0] * (wished[0] > 0) + takes[1] * (wished[1] > 0);
+    if (volts > 4 && all > 0) limit = fminf(limit, fmaxf(0, AMPERES * volts - OTHERS) / all);           /* less than 4 V is no battery */
     static const uint8_t on_for[2] = {FPGA_FLOOD_ON, FPGA_SPOT_ON};
     uint32_t every = fpga_is(FPGA_LAMP_EVERY);
     bool pulsed = false, lit = false;

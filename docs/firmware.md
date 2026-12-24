@@ -62,6 +62,7 @@ What is set stays, also when the battery is taken out.
 | **In aim mode** | The thermal core has to wait with its own corrections, which freeze the heat for a moment (THM-6) | |
 | **The infrared light goes on** | The hours left change in one step to what they are with it, and back when it goes off | After 5 s, within *3 %* of the truth |
 | **Half an hour of battery left** | The battery's sign blinks | At 30 minutes |
+| **Both infrared lights at full power on a nearly empty battery** | They are dimmed, because the pack [lets no more than 2.05 A through for certain](power.md#board-e) | Down to *half* in the worst case, at *2.0 A* |
 | **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
 | **Too hot** | The infrared lights dim by their own sensor from 70 °C on, the screens step by step from 10 °C below their limit | In air of 30 °C both lights settle at *79 °C* and half their power |
 | **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION. Without a camera both eyes still get the heat | A screen is back after *2 to 3 s*, the whole goggle after a fault of the FPGA in *2 s* |
@@ -124,7 +125,7 @@ allow, such as a supply taken away too early. For the cameras that is Sony's [da
 |---|---|
 | The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
 | The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,425 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *2 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
-| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,425 things happen, never more than *4 ms* apart, because the buttons are looked at every 5 ms |
+| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,425 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
 The version for the [bench](bench.md#what-is-different-from-the-goggle), where the chip sits on a bought board without a battery and with one eye, runs in the third: from its first start to an update.
@@ -146,6 +147,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - Just after the start the sign promised four times too many hours, because the pack's gauge begins its average with the current of a goggle that is off.
 - The microcontroller has no crystal, and at -40 °C its clock may be *3 % slow*. Then one in nine of the shifts for the noise reduction came too late. Now it keeps time by the pictures of the FPGA, which has a crystal.
 - The cameras lost their signals and supplies while they were awake. Sony wants them to fall asleep first and to finish their picture. That came out when its data sheet turned up (D-99).
+- With both infrared lights at full power and a nearly empty battery it asked the pack for *2.3 A*. The pack's limiter may hold back from 2.05 A on, and the wearer would have stood in the dark.
 - One wrong bit in what the goggle says of itself stopped an update for good.
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.

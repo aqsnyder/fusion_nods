@@ -11,7 +11,7 @@ enum { EVERY = 100000, SURE = 30,               /* us; readings in a row */
 #define NONE 4.0f                               /* volts: less than that is no battery */
 #define EMPTY 5.8f                              /* two cells in series, under load. The pack's own protection waits below */
 #define AT_LAST 6.2f                            /* volts, when there is little left */
-#define USUAL 6.6f                              /* watts, with a picture and without infrared light */
+#define USUAL 7.3f                              /* watts, with a picture and without infrared light */
 struct battery battery = {.share = 1, .minutes = -1};
 static uint32_t since;
 static float volts, takes = USUAL;

@@ -273,11 +273,13 @@ void World::slow_things() {
   chip->power(fpga_may());
   bool runs = chip->runs();
   double dt = 0.001, lamps = lamp_watts();
-  board += ((runs ? air + 21 : air) + 1.6 * lamps - board) * dt / 700;
-  pods += ((runs ? air + 22 : air) + 1.2 * lamps - pods) * dt / 1200;
+  board += ((runs ? air + 24 : air) + 1.9 * lamps - board) * dt / 700;           // as mechanical/heat/results.json says
+  pods += ((runs ? air + 24 : air) + 1.1 * lamps - pods) * dt / 1200;
   if (led > -273) led += (board + 12 * lamps - led) * dt / 40;
   core.celsius = board + 8;
-  battery.watts = 0.01 + (runs ? 4.0 + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1 : 0) + 1.1 * lamps : 0);
+  double cameras = 0.85 * (camera[0].sends() + camera[1].sends());
+  battery.watts = 0.01 + (runs ? battery.greed * (3.0 + cameras + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1 : 0)) + 1.12 * lamps : 0);
+  if (battery.plugged && battery.watts > Battery::LIMIT * battery.volts()) complaints.say(t, "the pack's limiter cuts the goggle off");
   battery.mean += (battery.watts - battery.mean) * dt / 15;
   battery.energy -= battery.watts * dt;
   each_ms();
