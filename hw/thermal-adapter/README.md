@@ -64,7 +64,7 @@ not ours to pass on: [`spice-models/models.toml`](spice-models/models.toml) says
 | | |
 |---|---|
 | JP1 | 5 V source: shunt at `USB` or at `HOST` |
-| JP2 | Core enable: `ON` or `HOST` |
+| JP2 | Core enable: `ON` or `HOST`. Where the microcontroller does it, no shunt: its pin PB6 comes to the middle pin through 10 kΩ, because the buck holds this line low until its output is good |
 | JP3, JP4 | Core current. JP4 is a closed solder bridge; cut it and put a meter across the JP3 pins |
 | JP5 | Closed solder bridge; cut it to turn the green LED (core rail on) off |
 
@@ -74,9 +74,9 @@ Test points are bare 1 mm pads with the net name beside them: `+3V3`, `+3V3_BOSO
 
 ## Host connector J2 (pin map for the gateware)
 
-Samtec QTE-020-01-F-D-A on the bottom, onto J1 "QSE1" of the FMC-to-QSE card. Set the card's bank jumpers and
-VADJ to 1.8 V. The table is `HOST` and `FPGA` in [`gen/design.py`](gen/design.py); the Ti180 names are from
-Efinix's card and kit schematics and pinout table, read 2026-12-15.
+Samtec QTE-020-01-F-D-A on the bottom, onto J1 "QSE1" of the FMC-to-QSE card, whose jumpers stay as they come, on 5-6 and 7-8.
+What else stands on the kit: [the bench](../../docs/bench.md). The table is `HOST` and `FPGA` in [`gen/design.py`](gen/design.py); the
+Ti180 names are from Efinix's card and kit schematics and pinout table, read 2026-12-15.
 
 | J2 pin | Net | Core signal (J1 pin) | FMC pin | Ti180 pin name | Ball | Bank |
 |---|---|---|---|---|---|---|
@@ -126,9 +126,10 @@ a problem.
    rise time (1 ms or less) and the ripple (60 mVpp or less) there.
 4. On the kit, before this board is plugged on: jumper off PT10, as Efinix's
    [guide](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf) asks before the first power-up; bank jumpers J10
-   to J13 at 1.8 V, which is how they come; `FMC_VADJ` turned down from 3.3 V to 1.8 V with VR1, measured at J8. The kit's
-   R140 to R143 join `FMC_VADJ` to the card and are only fitted where a card needs it. Then check that no signal pin of
-   QSE1 sits above 1.8 V.
+   to J13 at 1.8 V, which is how they come. **Erase the kit's flash:** the example design in it starts by itself and drives
+   these very pins, where Efinix's HDMI card sits. The kit's `FMC_VADJ`, 3.3 V, doesn't reach the card as the kit is sold;
+   if R140 to R143 are fitted, turn it down to 1.8 V with VR1 first, measured at J8. Then check that no signal pin of
+   QSE1 sits above *2 V*.
 5. Fit the Boson 320. Measure the core's current across JP3. Talk to it over USB with FLIR's software, then
    over the UART from the FPGA, then look at `PCLK`, `VSYNC` and `VALID` on the test points.
 

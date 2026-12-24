@@ -1,13 +1,13 @@
 +++
 title = "The electronics"
-lead = "Nine circuit board designs, all drawn for this goggle in KiCad and fitted to the CAD model. Each has been through the same set of studies on its real copper."
-reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/calibration.md", "docs/firmware.md", "firmware/README.md"]
+lead = "Ten circuit board designs, all drawn in KiCad for this project. Those of the goggle are fitted to its CAD model. Each has been through the same set of studies on its real copper."
+reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "hw/screen-adapter/README.md", "docs/bench.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/calibration.md", "docs/firmware.md", "firmware/README.md"]
 own_numbers = []
 +++
-<div class="split w84">
+<div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/boards/all.png", "Every board of the goggle and the bench adapter, drawn by KiCad at one scale. All are revision 0.1; none has been ordered.", 6.3, height=5.2) }}
+{{ fig("docs/assets/img/boards/all.png", "Every board of the goggle and the two adapters for the bench, drawn by KiCad at one scale. All are revision 0.1; none has been ordered.", 6.3, height=5.2) }}
 
 </div>
 <div>
@@ -17,7 +17,7 @@ own_numbers = []
 One main board does the thinking. Around it sit small boards at the places they serve, joined by flexes and thin cables. Splitting it up has a second use: if the thermal core or the sensor changes, only its own small board changes.
 
 {% for folder, letter, name, n in repo.BOARDS %}
-{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the battery cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit."}[folder] }}
+{% if letter %}**{{ letter }}. {% else %}**{% endif %}{{ name }}{% if n > 1 %}, {{ n }} per goggle{% endif %}.** {{ {"main-board": "Computer, memory and all supplies of the head unit.", "sensor-board": "The image sensor and its three supplies.", "thermal-flex": "Joins the thermal core to the main board.", "display-board": "Supplies and starts one screen.", "battery-board": "Protects, measures and charges the battery cells.", "ui-board": "Three buttons, two drivers for the infrared LEDs.", "camera-flex": "39 conductors from a sensor board to the main board.", "led-boards": "One infrared LED each, on aluminium. A set is three.", "thermal-adapter": "Joins the thermal core to the development kit.", "screen-adapter": "Joins a screen board to the development kit."}[folder] }}
 
 {% endfor %}
 
@@ -291,28 +291,76 @@ Three buttons and two drivers for the infrared LEDs. Each driver holds the curre
 
 <div class="new"></div>
 
-## The bench adapter
+## The first prototype
+
+{{ fig("docs/assets/img/bench/wiring.svg", "One eye on a table, from above, with every connector where it really is. Grey comes in the kit's box, blue is ours, white is bought. The numbers are those of the wire tables on the page about the bench.", height=4.3) }}
+
+<div class="split">
+<div>
+
+Before any board of the goggle is ordered, one eye is built on a table around the FPGA maker's development kit, which carries the same FPGA as the main board. A bought camera module, a used thermal core and a $5.79 board with the same microcontroller complete it.
+
+Every plug and every wire is worked out, and a program follows each through the boards as they are drawn, from the FPGA's ball to the last pin.
+
+</div>
+<div>
+
+That turned up two things that the kit's guide doesn't say:
+
+- The slow lines of the screens' connectors lead nowhere as the kit is sold. They go by wire from another card.
+- The kit starts an example design by itself. It drives the pins on which the thermal core will sit, so it is erased first.
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## Thermal adapter, for the bench
 
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/boards/thermal-adapter.png", "Thermal adapter, 51.5 x 46.0 mm. The first board that will be built.", 5.6, height=2.2) }}
+{{ fig("docs/assets/img/boards/thermal-adapter.png", "Thermal adapter, 51.5 x 46.0 mm.", 5.6, height=2.2) }}
 {{ results("thermal-adapter", ["loops", "rails", "thermal", "impedance"]) }}
 
 </div>
 <div>
 
-It joins a thermal core to the FPGA maker's development kit, long before the main board exists. Because that kit is an unproven host for an expensive core, every signal is buffered at 1.8 V and the supply is switched, filtered and limited.
+It joins a thermal core to the kit. Because that is an unproven host for an expensive core, every signal is buffered at 1.8 V and the supply is switched, filtered and limited.
 
 The input stands a wrong 12 V supply: the fuse chip lets the board's 5 V rise to 5.4 V, which its parts stand, and then switches off.
 
 In the goggle the thermal flex takes its place.
 
+{{ results("thermal-adapter", ["returns", "spice"]) }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## Screen adapter, for the bench
+
+<div class="split w57">
+<div>
+
+{{ fig("docs/assets/img/boards/screen-adapter.png", "Screen adapter, 42.0 x 23.1 mm.", 4.4, height=2.3) }}
+
+It joins the kit to the goggle's own screen cable, so that the same screen board and the same cable are tried as in the goggle (D-95). The screen must never see more than 5.5 V: a fuse chip holds the supply under that, also when it is turned up to 12 V.
+
 ### Checked against the makers' drawings
 
-No part's footprint was taken on trust. Our own drawings of the unusual parts were compared with the makers' drawings and files, pad by pad. This found three mistakes that no rule check sees, all corrected: LED pads 0.4 mm off, copper under a connector's contacts, and a screen connector that faced the wrong way.
+No part's footprint was taken on trust. Our own drawings of the unusual parts were compared with the makers' drawings and files, pad by pad, and the plugs with photographs of the kit. This found four mistakes that no rule check sees, all corrected:
 
-{{ results("thermal-adapter", ["returns", "spice"]) }}
+- LED pads 0.4 mm off,
+- copper under a connector's contacts,
+- a screen connector that faced the wrong way,
+- and a thermal adapter whose plug was turned round, so that it would have lain across the kit's card.
+
+</div>
+<div>
+
+{{ results("screen-adapter") }}
 
 </div>
 </div>

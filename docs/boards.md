@@ -5,8 +5,8 @@ nav_order: 8
 
 # Electronics and boards
 
-Six boards, A to F, from section 11 of the [study](01-architecture-study.md), and three small parts that join or
-light things: two kinds of flex and the LED boards. Each is a KiCad 10 project under
+Six boards, A to F, from section 11 of the [study](01-architecture-study.md), three small parts that join or
+light things, two kinds of flex and the LED boards, and an adapter that only the [bench](bench.md) needs. Each is a KiCad 10 project under
 [`hw/`](https://github.com/aqsnyder/fusion_nods/tree/main/hw), started from kicad-project-template. Sizes, holes, height
 limits and connector places come from the [mechanical model](mechanical.md) through
 [`mechanical/ecad/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/ecad). A finished board goes back into the
@@ -25,12 +25,13 @@ model component by component, [checked against every part around it](mechanical.
 | F. Buttons and light drivers | `hw/ui-board/` | 1 | Three buttons, two 0.9 A constant-current LED drivers (flood and spot) | 25.6 x 23.1 mm, 1.0 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | 39 straight conductors over a ground plane | 2-layer flex, 12.0 x 25.1 mm | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/camera-flex/README.md) |
 | LED boards | `hw/led-boards/` | 2 + 1 | One infrared LED each | 1.0 mm aluminium core; 7.4 x 7.9 mm (flood) and 9 mm round (spot) | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/led-boards/README.md) |
+| Screen adapter, bench | `hw/screen-adapter/` | none | From the development kit to the cable of board D, with a limit for the screen's supply (D-95) | 42.0 x 23.1 mm, 1.6 mm, 4 layers | **Revision 0.1 drawn and laid out.** [Board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md) |
 
-The bench adapter and the thermal flex are the two forms of board C. The adapter protects the core from an unproven host, so it
+The thermal adapter and the thermal flex are the two forms of board C. The adapter protects the core from an unproven host, so it
 buffers every signal. In the goggle there is no room for that and less need: board A has one fixed 1.8 V bank for the core.
 They are the only boards that change if the thermal core changes (THM-3).
 
-![Every board of the goggle and the bench adapter at one scale](assets/img/boards/all.png)
+![Every board of the goggle and the two adapters for the bench at one scale](assets/img/boards/all.png)
 
 ## What joins them in the goggle
 
@@ -134,8 +135,8 @@ out when it is open. Compare the numbers beside the contacts with the maker's dr
 
 ## The bench prototype
 
-The development kit stands in for board A. Board C's bench adapter plugs onto the kit's FMC-to-QSE card (D-22) and a bought IMX585
-module onto its camera connector. How the kit reaches the screen's two DSI ports is open (Q-35).
+The development kit stands in for board A. Board C plugs onto the kit's FMC-to-QSE card (D-22), a bought IMX585 module onto its camera card, and the screen adapter
+onto its connector P4 (D-95). A bought board carries the microcontroller. What goes where, every wire, and the first start: [the bench](bench.md).
 
 ## Tool flow
 

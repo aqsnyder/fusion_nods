@@ -17,19 +17,19 @@ paid. Low and High are for the whole line.
 | Item | Qty | Low | High | Stage | Basis |
 |---|---|---|---|---|---|
 | Used FLIR Boson 320, 60 Hz, with lens | 1 | 340 | 400 | Prototype | [V] |
-| Sony IMX585 mono MIPI module | 1 | 100 | 280 | Prototype | [V] |
+| Camera module, mono Sony IMX585, MIPI, with sync pads | 1 | 150 | 350 | Prototype | [E] |
 | Low-light lens 6 mm f/1.0, M16 x 0.5 | 3 | 75 | 375 | Prototype | [E] |
 | 1.03" micro-OLED 2560 x 2560 with a pancake lens on it | 1 | 569 | 595 | Prototype | [V] |
 | The same screen with its HDMI driver board | 1 | 342 | 475 | Prototype | [V] |
 | Efinix TI180J484C-DK development kit | 1 | 825 | 825 | Prototype | [V] |
-| Adapter and display boards, first spin | 1 | 300 | 500 | Prototype | [E] |
-| MCU, IMU, illuminator, connectors, cables | 1 | 120 | 200 | Prototype | [E] |
+| Boards C and D, screen adapter, screen cable, first spin | 1 | 380 | 620 | Prototype | [E] |
+| Microcontroller, motion sensor, small parts, infrared lamp | 1 | 120 | 200 | Prototype | [E] |
 | Battery pack, cells, charger | 1 | 60 | 120 | Prototype | [E] |
 | Printed housing, latency rig | 1 | 200 | 400 | Prototype | [E] |
 | Calibration kit: two small cameras, Raspberry Pi 5, board, stand | 1 | 230 | 310 | Prototype | [E] |
-| **Prototype subtotal** | | **3,161** | **4,480** | | |
+| **Prototype subtotal** | | **3,291** | **4,670** | | |
 | Teledyne FLIR Boson+ 640, 50 degree lens | 1 | 5,580 | 6,700 | Final | [V] |
-| Second IMX585 module | 1 | 100 | 280 | Final | [V] |
+| Second IMX585 module | 1 | 150 | 350 | Final | [E] |
 | Second low-light lens | 1 | 0 | 300 | Final | [E] |
 | Second screen with a pancake lens on it | 1 | 569 | 595 | Final | [V] |
 | Custom boards A-F, flexes and light boards, prototype quantity, assembled | 1 | 900 | 1,800 | Final | [E] |
@@ -38,12 +38,12 @@ paid. Low and High are for the whole line.
 | Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
 | Update adapter: Raspberry Pi Pico 2, a diode, one more battery socket | 1 | 60 | 110 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
-| **Final subtotal** | | **11,419** | **19,668** | | |
-| Contingency, 15% of everything except the Boson+ | | 1,350 | 2,617 | | |
-| **Programme total** | | **15,930** | **26,765** | | |
+| **Final subtotal** | | **11,469** | **19,738** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,377 | 2,656 | | |
+| **Programme total** | | **16,137** | **27,064** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
-professional-grade core is **$17-21k**, of which about **$3.6-5.2k** (with contingency) is spent before the Boson+ has to
+professional-grade core is **$17-21k**, of which about **$3.8-5.4k** (with contingency) is spent before the Boson+ has to
 be ordered.
 
 **About $4,000 of that is what any climate and 20 m of water cost** ([toughness](toughness.md)). Until 2026-12-23 it was $13-16k. The windows come to $564 with zinc selenide before the thermal

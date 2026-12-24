@@ -35,7 +35,7 @@ screen's supply made safe.
   17.3 mm outwards and 5.8 mm inwards from the middle of the connector. The screen's cable leaves away from the kit.
 - Two M3 screws into the 5 mm standoffs that come with the kit, in slots that forgive 1 mm either way.
 - **The four slow lines need a way of their own.** Enable, reset and the screen's I2C lie on pins 32, 34, 38 and 40 of P3 and P4, but the kit is sold without
-  the 0 ohm resistors that join these to the FPGA (page 8 of the schematics). The same FPGA pins lead to the FMC connector instead. So there are two ways:
+  the 0 ohm resistors that join these to the FPGA (page 8 of the schematics). Its pins lead to the FMC connector instead. So there are two ways, over different pins of the FPGA:
 
   | Line | Here | By wire, nothing to solder: pin of Efinix's expansion card on J2 of the FMC card. Left eye, on P4 | Right eye, on P3 | Or by a 0 ohm resistor, 0402, on the kit: for P4 | for P3 |
   |---|---|---|---|---|---|

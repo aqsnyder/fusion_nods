@@ -17,6 +17,7 @@ and `new-board hw/thermal-adapter` were run on 2026-12-15; later boards only nee
 | F. UI (buttons, illuminator driver) | `hw/ui-board/` | 1 | Revision 0.1 drawn and routed, in review. [Notes](ui-board/README.md) |
 | Camera flex | `hw/camera-flex/` | 2 | Revision 0.1 drawn and laid out, in review. [Notes](camera-flex/README.md) |
 | LED boards, aluminium core | `hw/led-boards/` | 3 | Revision 0.1 drawn and laid out, in review. [Notes](led-boards/README.md) |
+| Screen adapter for the bench: the development kit to the screen's cable | `hw/screen-adapter/` | 0 | Revision 0.1 drawn and laid out, in review. [Notes](screen-adapter/README.md) |
 
 Contents, stack-ups and what joins the boards: [docs/boards.md](../docs/boards.md). The folder name becomes the
 KiCad project name and the prefix of every fab output, so keep to the names above.
@@ -72,7 +73,7 @@ everything in this folder.
 ```bash
 pip install -r hw/requirements-tools.txt && pip install --no-deps -r hw/requirements-spice.txt
 kicad-physics fasthenry                                                        # builds the loop solver, once
-sudo apt install ngspice                                                       # kicad-spice's simulator
+sudo apt install ngspice                                                       # kicad-spice's simulator. battery-board needs 44 or newer, 42 stops in its short circuit
 
 B=hw/<board>/<board>
 kicad-part-importer --library hw/lib --check-3d --verify-3d                    # every footprint's 3D model loads

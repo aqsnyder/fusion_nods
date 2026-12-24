@@ -127,6 +127,8 @@ def connectors():
     ok(len(set(joined)) == len(joined), "kit-connectors has a ball on two connectors")
     left_out = [r["resistor_left_out"] for r in KIT.values() if r["resistor_left_out"]]
     ok(len(set(left_out)) == len(left_out), "kit-connectors has a resistor on two pins")
+    slow = {"P1.38", "P1.40"} | {f"{c}.{n}" for c in ("P3", "P4") for n in (32, 34, 37, 38, 39, 40)}        # page 8 of the kit's schematics
+    ok({n for n, r in KIT.items() if r["resistor_left_out"]} == slow, "kit-connectors has a resistor on another pin than the schematics")
 
 
 def clocks(fpga):
@@ -225,6 +227,7 @@ def wires(mcu):
     ends = [(w["from"], w["to"]) for w in WIRES]
     ok(len(ends) == len(set(ends)), "wires: one is listed twice")
     ok(NEEDED <= {to for _, to in ends}, "wires: none leads to", sorted(NEEDED - {to for _, to in ends}))
+    ok(grounded == {w["signal"] for w in WIRES if w["to"] == "microcontroller GND"} - {"GND"}, "wires: to the microcontroller's own ground belong", sorted(grounded))
     at = {mcu.get(end.split()[-1]) for pair in ends for end in pair if end.startswith("microcontroller")} - {None}
     ok(at == set(mcu.values()) - WITHOUT, "wires: the microcontroller lacks", sorted(set(mcu.values()) - WITHOUT - at))
 

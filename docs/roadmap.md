@@ -57,8 +57,9 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 - [ ] Ti180 J484 development kit. DigiKey had 6 left on 2026-12-24, and the factory takes 75 weeks. The [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye too (D-88).
 - [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
-- [ ] IMX585 mono MIPI module, and three 6 mm f/1.0 M16 lenses (Q-34).
+- [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three 6 mm f/1.0 M16 lenses (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
+- [ ] The small things: a board with the STM32G474, a motion sensor, two Raspberry Pi Picos, buttons and wires ([the list](bench.md#what-it-takes)).
 - **Done when** each has a row in [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) with the price paid.
 
 ### 1B: board C, thermal adapter
@@ -73,9 +74,11 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 - [x] The picture path of both eyes written and simulated at full size, in CI: camera corrections, 2x2 night mode, lens map per colour, thermal capture, contrast, upscale and warp, fusion modes (SYS-3), screen timing. 2026-12-23: [what came out](picture-path.md).
 - [x] The rest of what the FPGA does, written and simulated the same way: list of bad pixels, noise reduction over several night pictures (LL-4), signs for the wearer (SYS-6), and the slow lines: I2C, supplies and resets of cameras and screens, the core's serial line, the lights' pulses. 2026-12-23 (D-77 to D-80).
+- [x] What plugs into what on the bench, every wire, and the pins and clocks of the FPGA on the kit, checked against the boards. 2026-12-24: [the bench](bench.md).
 - [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores and its memory controller. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
 - [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 65 % of the logic and 80 % of the memory blocks.
-- [ ] Screen over MIPI DSI (Q-35), first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
+- [ ] The screen adapter (D-95) built with board D and tried by [its list](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md#first-power-up). It is drawn, routed and through every check since 2026-12-24.
+- [ ] Screen over MIPI DSI, first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
 - [ ] IMX585 over CSI-2: all its rows, then only those that are shown (Q-98). **Done when** frames are captured and checked.
 - [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
 - [ ] The slow lines tried on the kit: a camera and a screen switched on and set up through the FPGA.
@@ -87,7 +90,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 - [x] The microcontroller's program written for board A: start, stop and what to do when a part fails; setup of cameras, screens and thermal core; exposure; buttons, settings (REG-2), signs; infrared lights; battery; calibration in the flash. 2026-12-23 (D-84 to D-87): [what it does, and what came out](firmware.md).
 - [x] For every picture: how far the head has turned, from the motion sensor ([what the FPGA wants, and when](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md#what-the-fpga-wants-and-when)). In time in the simulation, where the finished program runs instruction by instruction on a simulated chip.
-- [ ] The program on a real STM32G474, wired to the development kit. **Done when** a camera, a screen and a Boson run through it, and its times are measured.
+- [x] The program in a version for the bench, where the chip sits on a bought board without a battery and with one eye. In the simulation since 2026-12-24.
+- [ ] The program on a real STM32G474, [wired to the development kit](bench.md#every-wire). **Done when** a camera, a screen and a Boson run through it, and its times are measured.
 - [ ] The motion sensor's axes and delay (Q-94), the buttons and the flip on a helmet (Q-95), the camera's exposure (Q-96).
 - [x] An update of both chips through the battery socket (SYS-7): loader, first design for the FPGA, adapter, and the program for a computer. Written and simulated 2026-12-24 (D-89 to D-91): [how it goes, and what came out](firmware.md#updates-without-opening-the-goggle).
 - [ ] The same on the bench, with a Pico as the adapter (Q-97). **Done when** a new program and a new FPGA design went in that way, and pulling the plug in the middle did no harm.

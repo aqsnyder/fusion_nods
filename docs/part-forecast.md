@@ -10,7 +10,7 @@ Can every part still be bought, and for how long? Nothing that its maker has end
 
 All 148 part numbers on the boards were read on 2026-12-23, for the quantities of one goggle and the bench adapter: at DigiKey, and most
 capacitors at LCSC. Stock, price, lead time and state of each one are in
-[`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv). Nothing was ordered.
+[`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv). Nothing was ordered. The screen adapter for the bench, drawn the day after, needs no other part numbers.
 
 | On that day | Part numbers |
 |---|---|
@@ -72,9 +72,9 @@ So board A can carry either of them without a change. The weak point is the memo
 find a way, and only Efinix's own program can tell (Q-15). One eye on the bench takes about half.
 
 The two development kits are the same board with the same connectors, pin for pin ([Ti180](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf),
-[Tz170](https://www.efinixinc.com/docs/tz170j484-devkit-ug-v1.1.pdf)), so board C plugs in the same way. The small one comes without Efinix's
-plug-in cards. The bench needs two of them: the FMC-to-QSE card for board C, [*about $96*](https://www.digikey.com/en/products/detail/efinix-inc/EFX-GPIO-FL-DC-C/25318112),
-and the card that takes a camera with four lanes. That one was found only in the big kit, so we would make a small board for it.
+[Tz170](https://www.efinixinc.com/docs/tz170j484-devkit-ug-v1.1.pdf)), so board C and the screen adapter plug in the same way. The small one comes without Efinix's
+plug-in cards, and [the bench](bench.md#what-plugs-in-where) needs four of them: the FMC-to-QSE card, [*about $96*](https://www.digikey.com/en/products/detail/efinix-inc/EFX-GPIO-FL-DC-C/25318112) by itself,
+two camera cards, and the one that brings out wires. Those three were found only in the big kit, so we would make a small board in their place.
 
 ## Only one maker
 

@@ -16,7 +16,7 @@ own_numbers = []
 
 ## How to read it
 
-The high column stacks every worst case, including the industrial grade of the thermal core. About $3.6-5.2k is spent before that core has to be ordered. If the prototype disappoints, the project can stop there.
+The high column stacks every worst case, including the industrial grade of the thermal core. About $3.8-5.4k is spent before that core has to be ordered. If the prototype disappoints, the project can stop there.
 
 **About $4,000 of it is what any climate and 20 m of water cost:** windows before the cameras, a metal battery case, more machined parts, a seal in every joint.
 

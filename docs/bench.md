@@ -4,10 +4,49 @@ nav_order: 8.5
 ---
 
 # The bench
+{: .no_toc }
+
+**The first prototype is one eye on a table** ([roadmap](roadmap.md#phase-1-monocular-bench-prototype), phase 1): Efinix's development kit with the same FPGA as board A, one camera, one screen,
+a used Boson 320, and a bought board with our microcontroller. This page has every plug and every wire of it, worked out on 2026-12-24 so that nothing is missing when the parts are ordered.
+Nothing has been bought, and nothing here has been tried.
+
+1. TOC
+{:toc}
+
+## What plugs in where
+
+![The kit seen from above. At its lower edge the left camera and the left screen, at its upper edge a card that brings out wires to the microcontroller, and on the right the FMC card with board C and the expansion card](assets/img/bench/wiring.svg)
+
+Every connector is drawn where it really is.
+
+| Connector | What goes there | |
+|---|---|---|
+| **P4** | Our [screen adapter](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md), then the goggle's own cable, and [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) with the left screen | The screen's 5.3 V come from a bench supply |
+| **P2** | One of the two IMX477 camera cards. The left camera goes to the socket on its top side, by the 100 mm cable from the kit's box | All its jumpers on, as it comes. Compare pin 1 at both ends of the cable before anything gets power |
+| **P1** | The other camera card, nothing at its sockets | All its jumpers off. It only brings out the microcontroller's SPI and 3.3 V |
+| **J5** | The FMC-to-QSE card | Its jumpers stay on 5-6 and 7-8 |
+| J1 of that card | [Board C](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) with the Boson on it | |
+| J2 of that card | The MIPI and LVDS expansion card | Nearly all wires start from its 40 pins |
+| **P3** | Later a second screen adapter, for the right eye | |
+
+**Jumpers on the kit:** the one on PT10 comes off before the kit gets power, as Efinix's [guide](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf) demands. J10 to J13 stay on 1-2 and
+3-4, which gives the FPGA's pins 1.8 V.
+
+{: .important }
+The slow lines of P3 and P4, and two of P1, lead nowhere as the kit is sold. The guide lists them, but the [schematics](https://www.efinixinc.com/docs/ti180j484-dev-board-schematics-v1.0.pdf)
+(page 8) show that their 0 ohm resistors aren't fitted: the FPGA's pins lead to the FMC connector instead. So the wires start from the cards on that connector, and nothing has to be soldered on the kit.
+
+## Every wire
+
+The numbers are those in the picture. *SPI card* is the camera card in P1, *expansion card 13* is pin 13 of the 40 on the expansion card, and *kit J9.8* is pin 8 of the kit's J9. The signals have the names that they
+have on board A.
+
+{: .important }
+Most of the FPGA's pins here work at 1.8 V and stand no more, but the microcontroller works at 3.3 V. Where the two meet, the table asks for two resistors. Measure those pins before the FPGA is wired to them.
 
 <!-- wires: made by gateware/boards/pins.py -->
 
-**Microcontroller and FPGA**
+**1. Microcontroller and FPGA**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -25,7 +64,7 @@ nav_order: 8.5
 | `CRESET_N` | expansion card 13 | microcontroller PA8 | 1.8 | straight to the same pin, because it only pulls down |
 | `GND` | expansion card 12 | microcontroller GND | 0 |  |
 
-**Left camera**
+**2. Left camera**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -34,7 +73,7 @@ nav_order: 8.5
 | `CAM_L_XHS` | expansion card 4 | left camera XHS | 1.8 | starts each row |
 | `GND` | expansion card 6 | left camera GND | 0 |  |
 
-**Left screen**
+**3. Left screen**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -46,13 +85,13 @@ nav_order: 8.5
 | `POD_L_SCL` | expansion card 40 | left screen adapter J5.3 | 1.8 |  |
 | `POD_L_PWR` | microcontroller PC10 | left screen adapter JP2.2 | 3.3 | on the middle pin in place of the shunt |
 
-**Thermal core**
+**4. Thermal core**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
 | `CORE_EN` | microcontroller PB6 | board C JP2.2 | 3.3 | on the middle pin in place of the shunt, with 10 kΩ in the wire: the board holds this line low until its supply is up |
 
-**Motion sensor**
+**5. Motion sensor**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -64,7 +103,7 @@ nav_order: 8.5
 | `IMU_SPI_MISO` | microcontroller PB14 | motion sensor SDO | 3.3 |  |
 | `IMU_INT1` | microcontroller PB11 | motion sensor INT1 | 3.3 |  |
 
-**Buttons and what the microcontroller measures**
+**6. Buttons and what the microcontroller measures**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -74,7 +113,7 @@ nav_order: 8.5
 | `VBAT_SENSE` | microcontroller PA1 | microcontroller GND | 0 | through 39 kΩ. It means that there is no battery, and the line in the picture says USB |
 | `LED_TEMP` | microcontroller PA0 | microcontroller GND | 0 | reads as no thermistor, so the lights stay at 30 % at most |
 
-**For updates of the microcontroller, later**
+**7. For updates of the microcontroller, later**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -83,13 +122,13 @@ nav_order: 8.5
 | `GAUGE_SDA` | microcontroller PB7 | adapter GP4 | 3.3 | 2.2 kΩ to 3.3 V |
 | `GAUGE_SCL` | microcontroller PC6 | adapter GP5 | 3.3 | 2.2 kΩ to 3.3 V. The board's own lamp hangs on this pin and does no harm |
 
-**Once the design lies in the kit's flash**
+**8. Once the design lies in the kit's flash**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
 | `CRESET_N` | microcontroller PA8 | kit J9.8 | 1.8 | instead of pin 13: the program restarts the FPGA with it, which would wipe a design loaded over JTAG |
 
-**For the second eye**
+**9. For the second eye**
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
@@ -105,3 +144,90 @@ nav_order: 8.5
 | `POD_R_SCL` | expansion card 28 | right screen adapter J5.3 | 1.8 |  |
 | `POD_R_PWR` | microcontroller PC11 | right screen adapter JP2.2 | 3.3 | on the middle pin in place of the shunt |
 <!-- end of the wires -->
+
+The lists behind these tables are in [`gateware/boards/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware/boards), together with the FPGA's pins on the kit and on board A, its clocks, and what every fast lane
+carries. A program there follows each line through the boards as they are drawn.
+
+## What is different from the goggle
+
+The FPGA gets the same design, and the microcontroller nearly the same program: `python3 firmware/build.py` puts the bench's into `firmware/build/bench/`.
+
+| | In the goggle | On the bench |
+|---|---|---|
+| **Supplies** | The microcontroller switches the FPGA's on and sees when they are good | The kit's are always on. The same line holds the FPGA's design in reset instead, so that a start goes the same way |
+| **Eyes** | Both | The left one. The line in the picture says RIGHT OUT, and a new program is trusted when one eye had a picture |
+| **Battery** | Its voltage, and what the pack says | None. The line says USB, and nothing switches itself off when it lies still |
+| **FPGA's design** | From board A's flash | From a computer, each time the kit is switched on. The kit's flash is of another make, which our loader doesn't know |
+| **Camera's clock** | 37.125 MHz from the FPGA | The module has its own. That is one register, a line in `firmware/private/camera.csv` |
+| **Infrared lights** | On board F | The kit's lamps LED6 and LED7 blink in their place |
+| **Motion sensor** | On board A | On a small board that can lie any way round. Its axes go into a `goggle.toml` for the bench |
+
+## The camera's module
+
+It needs a mono IMX585, all four lanes, and the sensor's sync pins on pads, because cameras, screens and thermal core all follow one counter in the FPGA (LAT-3). One that has all of it is Kurokesu's
+[CAM-CSI](https://www.kurokesu.com/item/CAM-CSI): a bare board of 26 x 26 mm with a 22-pin plug, which fits the kit's camera card, and five pads for sync. The
+[pinout](https://wiki.kurokesu.com/books/462x-csi-camera/page/pinout) is that of its sister with another sensor. Its shop lists the IMX585 and the mono version, but neither the price nor the stock of the two together,
+so that has to be asked. The [StarlightEye](https://shop.willwhang.dev/shop/p/starlighteye-v20), from $199, was sold out on 2026-12-24.
+
+A holder for our M16 lens on that board is still missing. It can be printed.
+
+## The first time on
+
+{: .important }
+**The kit comes with an example design in its flash,** which starts by itself whenever the kit is switched on. It drives the pins on which board C, the screen and our wires will sit. So that flash is erased before anything
+of ours is plugged in.
+
+Never plug or unplug anything while the kit or a supply is on. One step works before the next one begins.
+
+1. **The kit alone,** with that example, the Raspberry Pi camera and the HDMI card from its box, as its guide shows. That proves its memory, its MIPI inputs and the camera cards. Then the flash is erased.
+2. **The cards,** as in the picture, still without wires. No pin of the expansion card may stand above *2 V*, except 1, 37 and 39 at 3.3 V and 3 at 5 V.
+3. **The microcontroller alone,** on its own USB socket (below).
+4. **Both together,** the USB cable out and tables 1, 5 and 6 wired, but not yet pins 8 and 13 of the expansion card: their wires may show no more than 1.8 V while the program runs. Then those too, and the FPGA's
+   design. The program finds it and says so.
+5. **The screen,** by the lists of the [adapter](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md#first-power-up) and of [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md#first-power-up): both boards first, the screen last. A still
+   picture, then the signs.
+6. **The camera.** Its sync pads are measured before their wires go on. First all its rows, then only those that are shown (Q-98).
+7. **The thermal core,** by the [list of board C](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md#bring-up-in-this-order): the empty board, the board on the kit, the core last.
+8. **An update** of the program, with a Pico as the adapter and table 7 (Q-97).
+
+**The microcontroller's first program** goes in over the board's USB-C socket. Its BOOT0 key is held while it is plugged in, and [dfu-util](https://dfu-util.sourceforge.net/) does the rest.
+None of our wires may be on it yet: the chip's own loader listens on other pins too, and [a signal on PA3 can hold it up](https://community.st.com/stm32-mcus-products-25/stm32g474vet6-dfu-usb-169398).
+
+```bash
+python3 firmware/build.py
+python3 firmware/tools/calibration.py bench.bin --goggle firmware/tools/goggle.toml bench.toml
+dfu-util -a 0 -s 0x08000000 -D firmware/build/bench/goggle.bin
+dfu-util -a 0 -s 0x08040000 -D bench.bin
+```
+
+`bench.toml` holds only what is different from `goggle.toml`: how the motion sensor lies. A debugger on the board's four pins does the same, and it shows what the program says while it runs. A Raspberry Pi Pico with
+[debugprobe](https://github.com/raspberrypi/debugprobe) is one.
+
+## What it takes
+
+| Part | | |
+|---|---|---|
+| Development kit TI180J484C-DK | $825 | In its box: all grey cards, the camera's cable, the 12 V supply, standoffs and screws. The cheaper [Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) comes without the cards |
+| Used Boson 320, 60 Hz, bare core | $340 to $400 | |
+| Camera module with sync pads, mono | *$150 to $350* | The price of the one above has to be asked |
+| Three M16 lenses, 6 mm f/1.0 | $25 each | To find the two that draw alike (Q-34) |
+| Screen with a pancake lens, and one with its HDMI board | $569 to $595, $342 to $475 | |
+| Boards C and D and the screen adapter, with the screen's cable | *$380 to $620* | [All three are drawn](boards.md) |
+| [WeAct's board with the STM32G474CEU6](https://www.cnx-software.com/2024/03/01/weact-stm32g4-tiny-board-stm32g4-mixed-signal-microcontroller/) | $5.79 | The same chip in the same package as on board A |
+| [Motion sensor LSM6DSV16X on SparkFun's small board](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-lsm6dsv16x-qwiic.html) | $24.54 | |
+| Two Raspberry Pi Picos | *$5* each | One as the debugger, one as the adapter for updates |
+| Three push buttons, wires, a Schottky diode, and resistors: four of 1 k, two of 1.2 k and of 2.2 k, one of 10 k, 39 k and 100 k | *$20* | |
+| Bench supply for 5.3 V, 1 A | | Its current limit is used |
+
+All of it with its sources: [cost](cost.md).
+
+## What only the parts can show
+
+| | |
+|---|---|
+| **The module's sync pads** | At which voltage they work. The sensor's own pins are at 1.8 V, like the FPGA's here |
+| **Its clock, and whether its I2C lines have pull-ups** | With the kit's alone, 10 k, the lines rise slowly. The FPGA waits for that, so it only takes longer |
+| **Whether it takes the start of each row from outside** | The module has a clock of its own. If it only takes the start of each picture, its rows drift by up to *1.7 µs* until the next one, and the FPGA reads a row 1.0 µs after its last pixel has come. Then that wait has to grow: `MARGIN` in [`tables.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/model/tables.py) |
+| **The screen's lanes** | Whether *0.9 Gbit/s* on each arrives clean through three plugs and a cable. On paper the adapter's copper is right: 97 to 98 ohm |
+| **The SPI over a header and 10 cm of wire** | Whether it runs at 21 MHz. If not, the program can halve that |
+| **The camera's rows** | Whether it reads only those that are shown (Q-98) |

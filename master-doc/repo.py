@@ -138,7 +138,7 @@ BOARDS = [  # folder, letter, name, how many in a goggle
     ("thermal-flex", "C", "Thermal flex", 1), ("display-board", "D", "Screen board", 2),
     ("battery-board", "E", "Battery board", 1), ("ui-board", "F", "Button and light driver board", 1),
     ("camera-flex", "", "Camera flex", 2), ("led-boards", "", "Infrared light boards", 1),
-    ("thermal-adapter", "C", "Thermal adapter, bench only", 1)]
+    ("thermal-adapter", "C", "Thermal adapter, bench only", 1), ("screen-adapter", "", "Screen adapter, bench only", 1)]
 
 
 def board_facts(folder):
