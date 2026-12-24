@@ -28,7 +28,7 @@ python3 firmware/build.py                     # build/goggle.bin for a new board
 python3 firmware/sim/run.py                   # all tests, three minutes once everything is compiled
 python3 firmware/sim/run.py dusk chip:start   # only these
 python3 firmware/check.py                     # seconds: does everything that is made from something else still fit?
-python3 firmware/tools/calibration.py calibration.bin   # this one goggle's own data
+python3 firmware/tools/calibration.py calibration.bin   # this one goggle's own data. After it was measured: --goggle firmware/tools/goggle.toml aligned.toml
 ```
 
 After a change to the program, the simulation or what the FPGA is like, run all tests again and commit `docs/simulation.json`; `check.py` and the workflow fail if it is older than the program.
@@ -47,7 +47,7 @@ What the program says while it runs ("on", "left camera broken") goes into a rin
 ## Updates
 
 ```bash
-python3 firmware/tools/calibration.py calibration.bin                                         # only if the new program needs another one
+python3 firmware/tools/calibration.py calibration.bin                                         # only if the new program needs another one, or the goggle was measured
 python3 firmware/tools/update.py make goggle.zip --fpga picture.hex --calibration calibration.bin     # what is left out stays as it is in the goggle
 python3 firmware/tools/update.py send goggle.zip                                              # needs pyserial, and the adapter
 python3 firmware/tools/update.py state                                                        # what is in the goggle
@@ -105,8 +105,8 @@ firmware/
 There is one endless loop. Between any two of its other jobs it looks whether something for the picture is due, and a look comes at least every *0.4 ms*. Interrupts only note when a picture begins and
 fetch the motion sensor's readings. When nothing is due the processor rests.
 
-**The calibration** is made by [`tools/calibration.py`](tools/calibration.py) from what is measured on the bench ([`tools/goggle.toml`](tools/goggle.toml), for now all guesses), from the
-[FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.
+**The calibration** is made by [`tools/calibration.py`](tools/calibration.py) from what is measured on the bench ([`tools/goggle.toml`](tools/goggle.toml), for now all guesses), from what
+[photographs through the eyepieces](../calibration/) tell about the finished goggle (a second file of the same kind: what stands in the later one counts), from the [FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.
 The simulation takes invented ones from `sim/stand_in/` (D-87).
 
 ## The simulated goggle
@@ -154,6 +154,7 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 
 | Assumed | Where it stands |
 |---|---|
+| The IMX585 reads a window of its rows as its sister IMX678 does, and each row more slowly (Q-98) | `shape` in `drivers/camera.c` |
 | The motion sensor's X looks to the wearer's right, its Y forward; its readings are 1.5 ms old (Q-94) | `tools/goggle.toml` |
 | The second picture that a camera sends after a message is the first with the new exposure (Q-96) | `DELAY` in `app/light.c` |
 | The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |

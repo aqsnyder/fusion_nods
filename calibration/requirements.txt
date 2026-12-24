@@ -1,0 +1,4 @@
+# For align.py and sim.py
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0

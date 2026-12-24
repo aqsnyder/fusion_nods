@@ -1,0 +1,35 @@
+# The goggle's calibration (calibration/): do its results belong to the programs, and do made-up goggles still come out as good as DSP-6 and REG-1 ask?
+name: calibration
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["calibration/**", "gateware/model/**", "gateware/regs/**", "gateware/sim/scene.py", "firmware/tools/calibration.py", ".github/workflows/calibration.yml"]
+  pull_request:
+    paths: ["calibration/**", "gateware/model/**", "gateware/regs/**", "gateware/sim/scene.py", "firmware/tools/calibration.py", ".github/workflows/calibration.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calibration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  try:
+    name: Made-up goggles, photographed and corrected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r calibration/requirements.txt
+      - run: python3 calibration/sim.py --check
+      - run: python3 calibration/sim.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pictures
+          path: docs/assets/img/calibration/

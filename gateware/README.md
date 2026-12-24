@@ -2,7 +2,7 @@
 
 The design for the FPGA, an Efinix Titanium Ti180 (J484). It owns every pixel from the sensors to the panels.
 
-**State, 2026-12-23: everything between the cameras' receivers and the screens' transmitters is written for both eyes and simulated at full size, by
+**State, 2026-12-24: everything between the cameras' receivers and the screens' transmitters is written for both eyes and simulated at full size, by
 day and by starlight. No FPGA has run it.** What came out, with pictures:
 [picture path simulation](https://aqsnyder.github.io/fusion_nods/picture-path.html). What each stage is for: [processing](../docs/processing.md).
 
@@ -23,7 +23,7 @@ python3 check.py             # seconds: lint, register map, and whether the resu
 python3 sim/run.py           # eight minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
 python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
 python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
-python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera
+python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera, and which lenses fit
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
 ```
 
@@ -61,7 +61,10 @@ gateware/
   but the new one never waits for them: what comes too late is left out (D-77).
 - **One clock, 148.5 MHz**, for everything between the receivers and the transmitters. It comes from the same oscillator as the cameras' clock (D-74).
 - **The first row of every picture is its uppermost.** Cameras and screens are set to it, because nothing here can turn a picture over.
-- **What belongs to one goggle stands in the tables**, not in the code: how each camera points, how the lens bends, where each eye's picture lies.
+- **What belongs to one goggle stands in the tables**, not in the code: how each camera points, how the lens bends, where each eye's picture lies. [`calibration/`](../calibration/) finds it out by photographs through
+  the eyepieces. The simulation runs a second goggle beside the first, with two unequal lenses and one brighter screen, so that nothing holds for the first one only.
+- **The cameras read only as many rows as the screens show** (D-93): `CAM_ROWS`, chosen for each goggle by `model/tables.py`. By day the FPGA wants one more above and one below, because each pixel is corrected by its
+  neighbours. A camera's rows can only be chosen four at a time, so it sends two more on either side. The receivers, still to be written, leave out the first and the last.
 - The register map is one set of files that makes both the RTL and the firmware's header.
 - Each block runs in simulation before it is used on hardware.
 - Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).
