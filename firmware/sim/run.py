@@ -218,7 +218,7 @@ def in_the_fpga(dump, said, unit):
     """Everything that stands in the FPGA after the start, against the tables' own calculation."""
     a = np.fromfile(dump, "<u4")
     reg, table = a[:0x30], a[0x30:].reshape(8, 65536)
-    want, _ = tables.make(unit, half=True, hot=160, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60)))
+    want, _ = tables.make(unit, half=True, hot=160, smooth=64, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60)))
     differ = 0
     for address, v in ((int(x), int(y)) for x, y in want):
         if address >= 0x10000 and address >> 16 not in (tables.TABLE["SIGNS"] >> 16,):

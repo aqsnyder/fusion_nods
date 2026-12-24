@@ -33,6 +33,7 @@ import tables  # noqa: E402
 MAGIC, LAYOUT = b"FNOD", build.layout()
 UNIT, WORDS, FUSION, SCREEN, CAMERA = range(1, 6)       # enum block in app/unit.h
 COMMON, DAY, NIGHT = range(3)                           # enum tables in app/tables.h
+NIGHT_FILTER = 64                                       # softens the steps between the camera's 2 x 2 pixels: share of each neighbour in 1/256, as in gateware/sim/run.py
 MESSAGE = 32                                            # bytes in one to the screen, at most: fpga_say in drivers/fpga.c takes 38
 # The firmware sets these by itself
 OURS = {"CTRL", "GAIN", "HEAT_LEFT", "HEAT_RIGHT", "SIGN_A", "SIGN_B", "LINES", "IRQ_AT", "FLOOD_ON", "SPOT_ON", "HOLD",
@@ -101,7 +102,7 @@ def fpga(t, goggle):
     keep = {int(r["address"], 0): n for n, r in tables.REGS.items() if n not in OURS}
     made = []
     for half in (False, True):
-        words, _ = tables.make(goggle, half=half, noise=calm.settings() if half else None, sign=sign)
+        words, _ = tables.make(goggle, half=half, smooth=NIGHT_FILTER * half, noise=calm.settings() if half else None, sign=sign)
         w = {a: tables.START[n] for a, n in keep.items()} | {int(a): int(v) for a, v in words}
         made.append({a: v for a, v in w.items() if a in keep or (a >= 0x10000 and a >> 16 not in (tables.TABLE["FUSION"] >> 16, tables.TABLE["SIGNS"] >> 16))})
     hot = int(tables.REGS["HOT"]["address"], 0)             # at night the firmware sets it by itself, and has to get the day's back
