@@ -7,7 +7,8 @@ what the makers of the screen and of the camera sensor don't allow to be publish
 goggle.toml holds what is measured on the bench, and what ../calibration/align.py finds out from photographs through the eyepieces it writes into a file of
 the same kind. What stands in a later file counts. The folder of private files holds
     screen.toml     start, stop: lists of messages, each the device's address and its bytes; a number alone is a pause in ms.
-                    levels: eight such lists, from the darkest to the brightest
+                    levels: eight such lists, from the darkest to the brightest. How many rows the screen shows hangs on the lenses, so in place of a
+                    byte a message may say "rows high", "rows low", and in the same way "first ...", "last ..." and "pause ...": see filled()
     camera.csv      register, value: what Sony recommends beside the registers that drivers/camera.c knows
 The FPGA's tables come from gateware/model/tables.py. How the image is built up is said in app/unit.h and app/unit.c.
 """
@@ -34,6 +35,7 @@ MAGIC, LAYOUT = b"FNOD", build.layout()
 UNIT, WORDS, FUSION, SCREEN, CAMERA = range(1, 6)       # enum block in app/unit.h
 COMMON, DAY, NIGHT = range(3)                           # enum tables in app/tables.h
 NIGHT_FILTER = 64                                       # softens the steps between the camera's 2 x 2 pixels: share of each neighbour in 1/256, as in gateware/sim/run.py
+SCREEN_ROWS = 2560                                      # that a screen has. It shows the middle ones
 MESSAGE = 32                                            # bytes in one to the screen, at most: fpga_say in drivers/fpga.c takes 38
 # The firmware sets these by itself
 OURS = {"CTRL", "GAIN", "HEAT_LEFT", "HEAT_RIGHT", "SIGN_A", "SIGN_B", "LINES", "IRQ_AT", "FLOOD_ON", "SPOT_ON", "HOLD",
@@ -52,7 +54,8 @@ def read(files):
 def optics(t):
     """The goggle as gateware/model/goggle.py knows it."""
     cams, thermal, eyes = [t["camera_left"], t["camera_right"]], t["thermal"], t.get("eyepieces", {})
-    made = g.Unit([c["turn"] for c in cams], [c["off"] for c in cams], thermal["turn"], thermal["off"], thermal["distance"], [c.get("bend", g.STRAIGHT) for c in cams],
+    by_its_sheet = g.lens(*g.LENSES[t["cameras"]["lens"]])
+    made = g.Unit([c["turn"] for c in cams], [c["off"] for c in cams], thermal["turn"], thermal["off"], thermal["distance"], [c.get("bend", by_its_sheet) for c in cams],
                   thermal.get("bend", g.STRAIGHT), eyes.get("fringe", ((0, 0), (0, 0))), eyes.get("bright", (1, 1)))
     tables.choose(made)
     return made
@@ -111,6 +114,16 @@ def fpga(t, goggle):
     return [both] + [{a: v for a, v in m.items() if a not in both} for m in made]
 
 
+def filled(messages, goggle):
+    """Puts in which rows of its own the screen shows: the first and the last one, counted from 0, and how many. And how many empty ones the FPGA
+    leaves between two pictures."""
+    rows = len(goggle.shown)
+    first = (SCREEN_ROWS - rows) // 2
+    at = {f"{name} {part}": n >> 8 if part == "high" else n & 255 for name, n in (("first", first), ("last", first + rows - 1), ("rows", rows), ("pause", goggle.pause))
+          for part in ("high", "low")}
+    return [m if isinstance(m, int) else [at[b] if isinstance(b, str) else b for b in m] for m in messages]
+
+
 def played(messages):
     """The bytes that drivers/screen.c plays."""
     out = b""
@@ -134,7 +147,7 @@ def image(files, private):
     if screen.exists():
         s = tomllib.loads(screen.read_text())
         assert len(s["levels"]) == 8
-        blocks += [(SCREEN, i, played(m)) for i, m in enumerate([s["start"], s["stop"], *s["levels"]])]
+        blocks += [(SCREEN, i, played(filled(m, goggle))) for i, m in enumerate([s["start"], s["stop"], *s["levels"]])]
     if camera.exists():
         rows = [[int(x, 0) for x in r] for r in csv.reader(open(camera, newline="")) if r and r[0].strip()[0] in "0123456789"]
         blocks.append((CAMERA, 0, b"".join(struct.pack("<HB", a, v) for a, v in rows)))

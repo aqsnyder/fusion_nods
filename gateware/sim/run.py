@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Runs the whole picture path in simulation, at full size and in real time, and measures what comes out.
 
-    python3 run.py            # everything, about six minutes on four cores; writes ../docs/simulation.json and the pictures
+    python3 run.py            # everything, about nine minutes on four cores; writes ../docs/simulation.json and the pictures
     python3 run.py --quick    # one display mode and the grid only, about two minutes; writes nothing
     python3 run.py --check    # is simulation.json about the design as it is now?
 
 Needs Verilator 5 and numpy, and Pillow for the pictures. Six runs of the whole path: two through the display modes, one of them ending
 with a thermal core that stops, one by starlight with the noise reduction on, one of a grid for measuring where things appear, and two, by
-day and by starlight, of another goggle whose lenses draw smaller, so that its cameras read fewer rows. Before them a short one of the
-control over SPI, with everything that hangs on the slow lines. The noise reduction also runs alone, over many pictures, with a memory
-that fails for a while, and what it gains is calculated.
+day and by starlight, of another goggle. The first one's lenses draw large, so its screens leave rows out, and the other one's draw small, so
+its cameras read fewer rows. Before them a short one of the control over SPI, with everything that hangs on the slow lines. The noise reduction
+also runs alone, over many pictures, with a memory that fails for a while, and what it gains is calculated.
 """
 import argparse
 import concurrent.futures as cf
@@ -111,7 +111,7 @@ def spoil(raw, unit, eye, half):
 def camera(eye, what):
     """What a camera sends by day or by a bright night: a row more above and below than the picture has, black level 200, with noise."""
     unit = unit_of(what)
-    u, v = np.meshgrid(np.arange(-320, 3520), np.arange(-1, unit.rows + 1))
+    u, v = np.meshgrid(np.arange(-g.CAM_SIDE, g.CAM_COLS + g.CAM_SIDE), np.arange(-1, unit.rows + 1))
     out = []
     for a in range(0, len(u), 256):
         at = unit.camera_sees(eye, u[a:a + 256], v[a:a + 256])
@@ -166,7 +166,8 @@ def play(name, what, modes, frames, lost=None, shifts=None, **filter_):
         words.tofile(f)
         files += ["--then" if i else "--cfg", str(f)]
     cmd = [str(WORK / "goggle/tb"), *files, "--left", str(WORK / f"{what}0.raw"), "--right", str(WORK / f"{what}1.raw"), "--heat", str(warm(unit)),
-           "--rows", str(unit.rows), "--row", str(unit.row), "--frame", str(unit.frame), "--frames", str(frames), "--out", str(WORK / f"{name}.raw"), "--log", str(WORK / f"{name}.log")]
+           "--rows", str(unit.rows), "--row", str(unit.row), "--frame", str(unit.frame), "--skip", str(unit.skip), "--frames", str(frames),
+           "--out", str(WORK / f"{name}.raw"), "--log", str(WORK / f"{name}.log")]
     subprocess.run(cmd + (["--lost", str(lost)] if lost else []) + (["--half", "1"] if half else []), check=True)
     return about
 
@@ -207,13 +208,13 @@ def compare(name, what, frames, eye, filter_, shifts=None):
     lights, unit = list(seen(what, eye, filter_, shifts)), unit_of(name)
     where = path.places(unit, eye)
     heat = path.spread(warmth(unit), warmth(unit))
-    inside = [path.lit(c) for c in g.COLOURS]
+    inside = [path.lit(c, unit.skip) for c in g.COLOURS]
     out = {}
     for frame, mode, *more in frames:
         picture, title = more or (0, mode)
         layer = path.heat_layer(unit, eye, heat, mode == "outline") * (mode != "low-light")
         px, ok = screens(name, frame, eye)
-        off = px - path.draw(where, lights[picture], layer, mode, eye, filter_.get("sign"), unit.bright[eye])
+        off = px - path.draw(where, lights[picture], layer, mode, eye, filter_.get("sign"), unit.bright[eye], unit.skip)
         off = np.concatenate([off[..., c][inside[c]] for c in range(3)])
         out[title] = {"mean": round(float(off.mean()), 3), "rms": round(float(np.sqrt((off ** 2).mean())), 3),
                      "99.9_percent_within": round(float(np.quantile(np.abs(off), 0.999)), 2), "most": round(float(np.abs(off).max()), 1),
@@ -233,12 +234,12 @@ def delay(name, eye, half=False):
     y, x = np.mgrid[0:g.SCR_ROWS:4, 0:g.SCR_COLS:4]
     a = g.screen_sees(x, y, "green")
     sent = t[f"out{eye}"][y] + x % 1280
-    field = path.lit("green")[::4, ::4]
+    field = path.lit("green", unit.skip)[::4, ::4]
     u, v = unit.camera(eye, *a)
     ok = field & (v > 0) & (v < unit.rows - 1)
     row = np.where(ok, np.round(v), 0).astype(int) + 1
-    cam = sent - (t[f"in{eye}"][(row + 1) // 2] - (g.CAM_ALL // 2 - 1 - (u + 320) / 2) * 0.275 if half else
-                  t[f"in{eye}"][row] - (g.CAM_ALL - 1 - u - 320) * 0.275)
+    cam = sent - (t[f"in{eye}"][(row + 1) // 2] - (g.CAM_ALL // 2 - 1 - (u + g.CAM_SIDE) / 2) * 0.275 if half else
+                  t[f"in{eye}"][row] - (g.CAM_ALL - 1 - u - g.CAM_SIDE) * 0.275)
     tu, tv = unit.thermal(eye, *a)
     ok2 = field & (tv > 1) & (tv < g.THM_ROWS - 2) & (tu > 1) & (tu < g.THM_COLS - 2)
     hot = sent - (t["heat"][np.where(ok2, np.round(tv), 0).astype(int)] - (g.THM_COLS - 1 - tu) * 5.5)
@@ -251,7 +252,7 @@ def grid_errors(eye):
     px, _ = screens("grid", 0, eye)
     s = np.linspace(-0.4, 0.4, 81)
     out = {}
-    upright = [(x, y) for x in range(-35, 36, 5) for y in np.arange(-22.5, 23, 5) if np.hypot(abs(x) + 0.5, y) < g.FIELD]
+    upright = [(x, y) for x in range(-35, 36, 5) for y in (-21.5, *np.arange(-17.5, 18, 5), 21.5) if np.hypot(abs(x) + 0.5, y) < g.FIELD]     # the picture ends at 22.6
     level = [(x, y) for y in range(-20, 21, 5) for x in np.arange(-32.5, 33, 5) if np.hypot(x, abs(y) + 0.5) < g.FIELD]
     for colour in g.COLOURS:
         off = []
@@ -310,7 +311,7 @@ def table_errors(unit):
     for c, colour in enumerate(g.COLOURS):
         nu, nv = tables.lens_nodes(unit, 0)
         u, v = unit.camera(0, *g.screen_sees(x, y, colour))
-        off = np.hypot(path.between(nu[c], x, y) - u, path.between(nv[c], x, y) - v)[path.lit(colour)[::3, ::3]]
+        off = np.hypot(path.between(nu[c], x, y) - u, path.between(nv[c], x, y) - v)[path.lit(colour, unit.skip)[::3, ::3]]
         lens = max(lens, off.max())
     out["lens"] = round(lens / g.CAM_K * MRAD, 3)
     k, n = np.mgrid[0:unit.rows // 2:3, 0:g.CAM_COLS // 2:3]
@@ -343,7 +344,7 @@ def pictures():
                                           ("clouds-one", CLOUDS, "standing_1", "shown", 5), ("clouds-four", CLOUDS, "standing_4", "shown", 5)):
         x = mend.mend(np.load(WORK / f"clean_{level}_{head}.npz")[what], tables.START["BLACK"], STARS["hot"])
         x = path.corrected(x, smooth=STARS["smooth"], gain=STARS["gain"] * more, half=True)
-        seen = path.view(path.draw(where, x, np.zeros((UNIT.rows // 2, g.CAM_COLS // 2), np.float32), "low-light"), 30, 12, 8)
+        seen = path.view(path.draw(where, x, np.zeros((UNIT.rows // 2, g.CAM_COLS // 2), np.float32), "low-light", skip=UNIT.skip), 30, 12, 8)
         Image.fromarray(np.round(seen.mean(-1)).astype(np.uint8)).save(PICTURES / f"{file}.png")
 
 
@@ -398,9 +399,13 @@ def main():
         if not a.quick:
             for e in (0, 1):
                 result["delay_us_least_mean_most"][eyes[e]]["camera_to_screen_link_by_starlight"] = delay("stars", e, True)["camera_to_screen_link"]
-            fits, wants = OTHER.whole, tables.choose(OTHER)
-            result["another_goggle"] = {"made_with": about["other"], "by_starlight": {e: about["other-stars"][e] for e in eyes}, "rows_in_a_frame": fits, "best": OTHER.whole,
-                                        "memory_needed": {k: round(float(v), 2) for k, v in wants.items()}, "tables_off_mrad": table_errors(OTHER),
+            result["rows"] = {}
+            for name, unit in (("this goggle", UNIT), ("another goggle", OTHER)):
+                set_to, wants = (unit.whole, unit.skip, unit.pause), tables.choose(unit)
+                result["rows"][name] = {"in_a_camera_frame": set_to[0], "left_out_above_and_below": set_to[1], "empty_between_two_pictures": set_to[2],
+                                        "best": (unit.whole, unit.skip, unit.pause) == set_to,
+                                        "memory_needed": {f"{whole}, {skip} left out": round(float(v), 2) if np.isfinite(v) else None for (whole, skip), v in wants.items()}}
+            result["another_goggle"] = {"made_with": about["other"], "by_starlight": {e: about["other-stars"][e] for e in eyes}, "tables_off_mrad": table_errors(OTHER),
                                         "delay_us_least_mean_most": {eyes[e]: delay("other", e) for e in (0, 1)},
                                         "rows_late": sum(times(r)[k] for r in ("other", "other-stars") for k in ("late", "past_late"))}
             result["width_mrad"] = {eyes[e]: widths(e) for e in (0, 1)}
@@ -422,7 +427,7 @@ def main():
         bad += [f"heat, {e}: {d} mrad off" for e, d in result["heat_off_mrad_right_and_down"].items() if np.hypot(*d) > 1]
         bad += ["a lost thermal core changes the picture"] * (not result["core_lost_leaves_the_low_light_picture"])
         o = result["another_goggle"]
-        bad += [f"the other goggle: {o['rows_late']} rows late"] * (o["rows_late"] > 0) + ["the other goggle reads another number of rows than is best"] * (o["best"] != o["rows_in_a_frame"])
+        bad += [f"the other goggle: {o['rows_late']} rows late"] * (o["rows_late"] > 0) + [f"{k}: another number of rows would be better" for k, d in result["rows"].items() if not d["best"]]
         n = result["noise_reduction"]
         bad += ["noise reduction: rows late"] * (n["rows_late"] > 0) + ["noise reduction: no picture to average with"] * (not n["both_eyes_have_a_past"])
         bad += [f"noise reduction: {n['alone']['pixels_wrong']} pixels not as in the model"] * (n["alone"]["pixels_wrong"] > 0)

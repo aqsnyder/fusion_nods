@@ -24,7 +24,7 @@ HEADS = {                       # wobble in degrees per second (yaw, pitch, roll
     "standing": ((1.0, 1.0, 0.5), ((0.4, 1.1, 2.3), (0.5, 1.3, 2.9), (0.3, 0.9, 2.1)), 0.0),
     "turning": ((1.0, 1.0, 0.5), ((0.4, 1.1, 2.3), (0.5, 1.3, 2.9), (0.3, 0.9, 2.1)), 10.0),
     "walking": ((8.0, 8.0, 4.0), ((0.9, 1.8), (1.9, 3.8), (0.9, 1.9)), 0.0)}
-WIDE, HIGH, FINE = 58.0, 33.0, 44            # the scene is drawn once, so many degrees each way and points per degree
+WIDE, HIGH, FINE = 68.0, 33.0, 44            # the scene is drawn once, so many degrees each way and points per degree
 BOAR = 3.0                                   # degrees per second that the boar walks to the right
 
 
@@ -86,7 +86,7 @@ class Night:
 
     def directions(self, t, r, c):
         """Of the pixels in rows r and columns c, for heads at times t, in the world."""
-        x, y = self.unit.camera_sees(self.eye, 2 * c + 0.5 - 320, 2 * r + 0.5 - 2)
+        x, y = self.unit.camera_sees(self.eye, 2 * c + 0.5 - g.CAM_SIDE, 2 * r + 0.5 - 2)
         return world(x, y, self.head.at(t))
 
     def exposure(self, n):
@@ -130,7 +130,7 @@ class Night:
         doesn't send for the moment for which it would have, had it exposed as usual."""
         r = np.minimum(np.arange(calm.TILES[0]) * calm.TILE + calm.TILE / 2, self.rows - 1)[:, None]
         c = (np.arange(calm.TILES[1]) * calm.TILE + calm.TILE / 2 - 0.5)[None]
-        here = 2 * c + 0.5 - 320, 2 * r + 0.5 - 2
+        here = 2 * c + 0.5 - g.CAM_SIDE, 2 * r + 0.5 - 2
         x, y = self.unit.camera_sees(self.eye, *here)
         now, then = (self.head.at(k * PICTURE + r * self.row - self.exposure(k) / 2 + late, scale, drift) for k in (n, n - 1))
         ax, ay = world(x, y, now)                                               # there the tile looks now ...

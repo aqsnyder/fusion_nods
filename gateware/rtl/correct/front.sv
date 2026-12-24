@@ -1,6 +1,6 @@
 // From the camera's numbers to brightness: black level, a night filter over 3 x 3 pixels, gain and the tone table. The picture comes in
-// as whole rows of 3840 pixels, one row more at the top and at the bottom than it has. It leaves as 3200 columns of eight bits, one
-// row later.
+// as whole rows of 3840 pixels, one row more at the top and at the bottom than it has. It leaves as CAM_COLS columns of eight
+// bits, one row later.
 module front
   import goggle_pkg::*;
 (

@@ -128,7 +128,7 @@ void light_picture(uint32_t picture, bool sends) {
  * pictures after a shot would go dark */
 void light_meter(uint32_t picture, const uint32_t meter[2]) {
     const struct look *was = &past[picture % 4];
-    float pixels = 3200.0f * camera_rows();
+    float pixels = (float)FPGA_CAM_COLS * camera_rows();
     for (int e = 0; e < 2; e++) {
         if (!(cameras >> e & 1) || was->lift == 0) continue;
         float x = fmaxf(CURVE * sinhf(meter[e] / pixels / 255 * CURVE_TOP), 0.25f);

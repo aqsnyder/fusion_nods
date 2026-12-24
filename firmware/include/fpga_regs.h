@@ -20,6 +20,8 @@
 #define FPGA_CAM_ROWS 0x0002eu
 /* Clocks in a screen row. 12 bits, starts as 1387 */
 #define FPGA_SCR_ROW 0x00007u
+/* Rows that the screens leave out above, and as many below: a multiple of 8. They show 1760 less twice as many. A camera lens that draws large shows less of the view, and then fewer rows, each of them drawn more slowly, keep step with the camera. 8 bits, starts as 0 */
+#define FPGA_SCR_SKIP 0x0002fu
 /* Clocks from the start of a row's calculation to its first pixel on the link. 12 bits, starts as 850 */
 #define FPGA_OUT_AFTER 0x00008u
 /* Black level of the cameras, taken off every pixel. 12 bits, starts as 200 */
@@ -106,7 +108,7 @@
 #define FPGA_READ_ALIVE 0x00002u
 /* 0x464e4f44, to see that the line works */
 #define FPGA_READ_NAME 0x00003u
-/* Brightness of the left camera's last picture after the tone table, all its pixels added up, 3200 in each of CAM_ROWS rows. The exposure is set by it, so a red dot in the picture hardly counts */
+/* Brightness of the left camera's last picture after the tone table, all its pixels added up, 3456 in each of CAM_ROWS rows. The exposure is set by it, so a red dot in the picture hardly counts */
 #define FPGA_READ_LIGHT_LEFT 0x00004u
 /* The same on the right */
 #define FPGA_READ_LIGHT_RIGHT 0x00005u
@@ -129,7 +131,7 @@
 #define FPGA_TONE 0x30000u
 /* Light added and share of the camera's picture kept: bit 10 is the eye, bits 9 and 8 the colour, bits 7 to 0 the heat. 16 bits */
 #define FPGA_FUSION 0x40000u
-/* Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 26 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
+/* Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 28 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
 #define FPGA_HEAT 0x50000u
 /* How far each tile of 128 x 128 pixels of a night picture has moved since the last one, written anew for every picture: bit 8 is the eye, bits 7 to 4 the row of tiles, bits 3 to 0 the tile. Bits 19 to 16 hold the picture's number, 15 to 8 the rows down and 7 to 0 the columns to the right where its content stood before, with a sign. -128 rows: start afresh. 20 bits */
 #define FPGA_SHIFT 0x60000u
@@ -139,5 +141,8 @@
 #define FPGA_SIGNS 0x80000u
 /* Queue for the I2C lines; every word written here goes to its end. Bits 15 to 12 are the buses it goes to (right screen, left screen, right camera, left camera), 11 begins with a start, 10 ends with a stop, 9 reads a byte, 8 declines more of them (for the last one that is read), 7 to 0 the byte to send. 16 bits */
 #define FPGA_I2C 0x90000u
+
+/* Columns that it keeps of a camera's 3840, as in gateware/rtl/common/goggle_pkg.sv */
+#define FPGA_CAM_COLS 3456u
 
 #endif

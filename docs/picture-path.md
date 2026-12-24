@@ -17,13 +17,13 @@ thermal core, screens and memory keep the times of the real ones. No FPGA has ru
 
 | Question | Answer |
 |---|---|
-| Do both eyes fit into the Ti180 (Q-15)? | **Yes.** With everything described here they take 65 % of its logic, 80 % of its memory blocks and 53 % of its multipliers, Efinix's six link cores included |
-| What does the FPGA add to the delay (LAT-1)? | **0.10 to 0.56 ms** to the low-light picture, 0.33 ms on average, from a pixel's arrival to its departure for the screen. By starlight, with noise reduction, 0.19 to 0.65 ms |
+| Do both eyes fit into the Ti180 (Q-15)? | **Yes.** With everything described here they take 66 % of its logic, 80 % of its memory blocks and 53 % of its multipliers, Efinix's six link cores included |
+| What does the FPGA add to the delay (LAT-1)? | **0.05 to 0.35 ms** to the low-light picture, 0.20 ms on average, from a pixel's arrival to its departure for the screen. By starlight, with noise reduction, 0.13 to 0.44 ms. Behind the shorter lens it is up to 0.61 ms by day |
 | How much darker a night does noise reduction allow (LL-4)? | In clear starlight it is worth **8 times the light**, whether the head is still, turns or walks. [How that looks](#by-starlight). [Longer exposures](#longer-exposures-while-the-head-is-still) make it *18 to 23 times* while the head is still |
-| Which low-light lens does it have room for? | One of **5 to 7.3 mm that bends the picture's edge inwards by 8 to 25 %**, because the cameras read only the rows that are shown. [More](#which-lens-fits) |
-| How many camera rows must it hold? | **Up to 90**, where 35 were planned, because the lens bends one screen row over up to 44 camera rows and the screen is drawn slower than the camera is read |
+| Which low-light lens does it have room for? | **For both that are planned for,** 8.45 and 5.1 mm, each to 5 % of what its data sheet says, and for most others from 5 to 8 mm. [More](#which-lens-fits) |
+| How many camera rows must it hold? | **Up to 63** in any column, where 35 were planned, because camera lens and eyepiece don't bend their rows alike, and a crooked camera tilts them. The simulated goggles need 33 to 63 % of the memory set aside for it |
 | Is the memory chip in the picture's way? | **No.** Low light and heat both do without it. Only noise reduction uses it. When the simulated memory stops, the picture goes on, only noisier, and it recovers by itself, so the goggle works even if the memory bus gives trouble (Q-58) |
-| Does everything appear where it is? | **Within 0.4 mrad**, less than one screen pixel, in all three colours up to the edge |
+| Does everything appear where it is? | **Within 0.15 mrad** on average (rms), a third of a screen pixel, in all three colours. At the left and right edge, where the longer lens bends the picture most, up to *1 mrad* |
 | Is the picture right? | It agrees with the exact calculation to *half a brightness step* of 255. No pixel is missing |
 | What if the thermal core stops? | Heat goes away and the low-light picture stays, bit for bit (SYS-4) |
 | Do cameras and screens start in the right order? | **Yes.** No line to a camera is ever above the camera's supply, whatever the microcontroller does (D-79) |
@@ -41,8 +41,8 @@ at the edge of a wood, and the dot of a red dot sight in the middle. The simulat
 | ![Only what is hot is coloured](assets/img/gateware/view-highlight.jpg) | ![Only an outline round what is hot](assets/img/gateware/view-outline.jpg) |
 | ![Low light alone](assets/img/gateware/view-low-light.jpg) | ![Heat alone](assets/img/gateware/view-heat-only.jpg) |
 
-All five modes of SYS-3 are the same logic with another table, so a sixth costs nothing. The outline, meant for aiming (AIM-3), is *1.0 mrad* wide, at
-most 2 are allowed, and leaves the dot of the sight alone. A dot of 3 mrad appears *3.2 to 3.5 mrad* wide.
+All five modes of SYS-3 are the same logic with another table, so a sixth costs nothing. The outline, meant for aiming (AIM-3), is *0.9 to 1.0 mrad* wide, at
+most 2 are allowed, and leaves the dot of the sight alone. A dot of 3 mrad appears *3.2 to 3.4 mrad* wide.
 
 **The signs** (SYS-6, D-78) stand 18.6° below the middle, out of the way: battery, hours left, mode, the distance for which the heat is lined up when it's near (REG-3), and a warning while the goggle's own infrared light
 is on, because others can see it. The pictures show all of them at once. The green cross is there only while the wearer trims the heat over the low light (REG-2). It is not an
@@ -105,9 +105,9 @@ Whether the IMX585 goes along has to be tried. Sony describes this way of exposi
 flowchart LR
   C[Camera<br/>3840 x up to 2160] --> K[bad pixels, noise<br/>reduction, gain, tone]
   M[(LPDDR4: average of the<br/>last night pictures)] <-.-> K
-  K --> R[(newest rows,<br/>up to 90)]
+  K --> R[(newest rows,<br/>up to 63)]
   T[Thermal core<br/>640 x 512] --> A[contrast] --> H[laid over<br/>the camera's pixels] --> R
-  R --> L[lens correction<br/>for each colour] --> B[blending] --> F[round field,<br/>signs] --> S[screen<br/>2560 x 1760]
+  R --> L[lens correction<br/>for each colour] --> B[blending] --> F[round field,<br/>signs] --> S[screen<br/>2560 x up to 1760]
   Z[(tables of<br/>this goggle)] -.-> L
   Z -.-> H
   Z -.-> B
@@ -129,63 +129,79 @@ flowchart LR
 
 ## What it means for the design
 
-1. **The screens must be drawn slowly.** 1,760 rows of the screen are seen. Drawn within 1,784 row times of a frame they need up to 73 camera rows,
-   and the FPGA has room for them. A screen that needs longer pauses between its pictures needs more rows, and one that insists on drawing
-   all its 2,560 rows would need 724 of them, for which there is no room. Whether the screen does this has to be the first thing tried on it (Q-86).
+1. **The screens must be drawn slowly,** in step with the cameras, because the FPGA keeps only the newest rows. Behind the [longer lens](low-light.md#the-lens) it draws 1,616 of a screen's 2,560 rows, all
+   for which the cameras have something, and leaves 66 empty before the next picture. Behind the shorter one it draws 1,760 and leaves 24 empty. A screen that needs longer pauses shows a little less of the
+   height. How much of the memory for camera rows is used then, and how far up and down the picture reaches:
 
-   | Row times in a frame, 1,760 of them seen | Camera rows held at most | Memory for them used | A camera may be turned by |
-   |---|---|---|---|
-   | 1,768 | 59 | 67 % | 1.4° |
-   | 1,776 | 64 | 69 % | 1.2° |
-   | **1,784** | **73** | **76 %** | **0.9°** |
-   | 1,792 | 82 | 83 % | 0.7° |
-   | 1,800 | 91 | 91 % | 0.3° |
+   | Empty rows between two pictures, at least | 24 | 48 | 72 | 96 | 144 | 192 |
+   |---|---|---|---|---|---|---|
+   | 8.45 mm lens | 64 %, 22.7° | 64 %, 22.7° | 64 %, 22.7° | 81 %, 22.7° | 80 %, 22.0° | 80 %, 21.3° |
+   | 5.1 mm lens | 78 %, 25.0° | 78 %, 24.6° | 78 %, 24.4° | 64 %, 23.9° | 49 %, 23.2° | 49 %, 22.5° |
 
-2. **The cameras must sit straight, to 0.9°.** A camera that is turned makes every screen row run over more camera rows. The crooked goggle of the
-   simulation needs 89. Pointing too high, too low or to one side by 1° costs almost nothing. A dowel pin 14 mm from the lens's axis keeps each camera
+   There is no room for a screen that insists on drawing all its 2,560 rows. Whether this one goes along has to be the first thing tried on it (Q-86).
+
+2. **The cameras must sit straight, to 1.5°,** because one that is turned makes every screen row run over more camera rows. This is with both turned by as much, one to either side:
+
+   | Each camera turned by | 0° | 0.5° | 1° | 1.5° | 2° | 2.5° |
+   |---|---|---|---|---|---|---|
+   | 8.45 mm lens | 59 %, 22.7° | 68 %, 22.7° | 80 %, 22.7° | 96 %, 22.7° | no | no |
+   | 5.1 mm lens | 75 %, 25.0° | 77 %, 25.0° | 82 %, 25.0° | 70 %, 24.2° | 75 %, 24.2° | 79 %, 24.1° |
+
+   Pointing too low or to one side by 1° costs hardly anything, nor does it when one camera points 1° lower than the other. A dowel pin 14 mm from the lens's axis keeps each camera
    from turning. With the sensor's place on its board, *about half a degree* is left, to be measured on every camera on the bench.
 3. **Board A gets a 27 MHz clock** instead of 25 (D-74). The FPGA's clock generator can't make 148.5 MHz from 25 MHz in one step.
 4. **All first rows must be the upper ones**, because without a whole picture in store the FPGA can't turn one upside down. The screens stand on their heads and are
    set to draw from the other end ([board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md)), the cameras can be read from either end, and
    the thermal core stands upright in the model, with its connector above the middle as its data sheet asks.
 5. **Heat is *8 to 10 ms* old, not 7 to 8.** The core sends a pixel about 8 ms after it has read it, by its data sheet: 6 ms of its own, and 88 empty rows
-   before the first of the picture. The FPGA adds 0.5 to 1.9 ms, depending on the row. LAT-2 asks for less than 20.
-6. **A dark rim of about half a degree** stays above and below: the camera's picture ends at 24.5°, the screen at 25.
+   before the first of the picture. The FPGA adds 0.3 to 0.9 ms, depending on the row, and up to 1.9 behind the shorter lens. LAT-2 asks for less than 20.
+6. **A dark rim** stays above and below: *0.1 to 0.3°* behind the longer lens, where the cameras' pictures end 22.6 to 22.9° from the middle and the screens' rows at 23°. Behind the shorter one it is *0.5 to 1.4°*.
 
 ## Which lens fits
 
-**Until 2026-12-24 there was room for one lens only.** It had to draw 44 camera pixels to every degree, by at most 3 % less or 1 % more. Real lenses differ by 5 %, and what the maker of ours
-says about it doesn't fit together: it is a 6 mm lens by its focal length, and one of 7.3 mm by its [angles](https://www.tesoooptical.com/products/starlight-lens/).
+**Both that are planned for, and most others from 5 to 8 mm.** The FPGA keeps only the newest rows, so the cameras have to go down the view as fast as the screens draw it. Hardly a lens makes them do that by
+itself:
 
-The FPGA keeps only the newest rows, so the cameras have to go down the view as fast as the screens draw it. A lens that draws smaller puts more of the view into each row, and then
-the cameras run ahead. **Now they read only as many rows as the screens show, and take the whole time of a picture for them** (D-93). How many rows that is follows from the lens
-as it was [measured in the goggle](calibration.md). The share of the FPGA's memory for camera rows that this takes in a goggle as crooked as the one above, and in brackets the rows that are read:
+- **One that draws small** puts more of the view into each row, and the cameras would run ahead. So they read fewer rows, and take the whole time of a picture for them (D-93): 1,504 of their 2,160 behind the
+  5.1 mm lens.
+- **One that draws large** shows less of the view in height than the screens could. If the screens drew the dark rows above and below as well, they would have less time for the others, and it would be them that run ahead. So they
+  leave them out and pause for longer (D-98): behind the 8.45 mm lens they draw 1,616 rows of 1,760.
 
-| Focal length | Edge drawn 5 % shorter | 8 % | 11 % | 13.5 % | 16 % | 19 % | 22 % | 25 % |
+How many it is follows from the lenses as they were [measured in the goggle](calibration.md). The share of the FPGA's memory for camera rows that this takes in a goggle as crooked as the one above, and how far up
+and down its picture reaches:
+
+| The lens draws, against its data sheet, | -5 % | -2.5 % | as large | +2.5 % | +5 % |
+|---|---|---|---|---|---|
+| 8.45 mm | 62 %, 24.1° | 65 %, 23.4° | 64 %, 22.7° | 66 %, 22.1° | 71 %, 21.5° |
+| 5.1 mm | 73 %, 24.6° | 76 %, 24.8° | 78 %, 25.0° | 87 %, 25.1° | 70 %, 24.5° |
+
+The two lenses must also be alike, because both cameras read the same rows and both screens draw them at the same pace:
+
+| One lens draws larger than the other by | 0 % | 1 % | 2 % | 3 % | 4 % | 5 % | 6 % | 7 % | 8 % |
+|---|---|---|---|---|---|---|---|---|---|
+| 8.45 mm | 64 %, 22.7° | 71 %, 22.7° | 81 %, 22.7° | 92 %, 22.8° | no | no | no | no | no |
+| 5.1 mm | 78 %, 25.0° | 82 %, 25.0° | 65 %, 24.2° | 68 %, 24.2° | 70 %, 24.2° | 72 %, 24.2° | 74 %, 24.2° | 77 %, 24.2° | 80 %, 24.2° |
+
+- **What to buy by** (Q-34): three of a kind, and use the two that draw most alike. For the 8.45 mm lens that has to be within 3 %, for the 5.1 mm lens within 8 %. Three longer ones hold such a pair *94 times in
+  100*, even if they use up their maker's 5 % either way evenly.
+- **If they don't,** each screen could get rows and a pace of its own. That is a small change of the FPGA's code and the firmware, which isn't made.
+- **Tried in full** with a second goggle, whose lenses are of 5.1 mm and not quite alike: its cameras read 1,456 rows, and the picture agrees with the exact calculation as well as the first one's.
+- **What isn't sure:** whether the sensor can read only some of its rows. Sony's [flyer](https://www.framos.com/wp-content/uploads/IMX585-AAMJ1_Flyer.pdf) says so, but its registers for that are only known from
+  [its sister IMX678](https://kernelsources.org/source/xref/linux/drivers/media/i2c/imx678.c) (Q-98). Only the shorter lens needs it.
+
+If neither lens is any good, others can take their place. "Shorter" is against a lens that keeps lines straight, 36° from the middle: 22 % for the 8.45 mm lens and 17 % for the 5.1 mm one.
+
+| Focal length | Edge drawn 5 % shorter | 8 % | 11 % | 14 % | 17 % | 20 % | 23 % | 26 % |
 |---|---|---|---|---|---|---|---|---|
-| 5 mm | 85 % (1552) | 74 % (1504) | 77 % (1504) | 67 % (1456) | 71 % (1456) | 76 % (1456) | 72 % (1408) | 96 % (1408) |
-| 5.5 mm | no | 86 % (1696) | 75 % (1648) | 66 % (1600) | 70 % (1600) | 61 % (1552) | 81 % (1552) | 80 % (1504) |
-| 6 mm | no | 93 % (1856) | 73 % (1808) | 65 % (1760) | 69 % (1760) | 60 % (1696) | 94 % (1696) | 94 % (1648) |
-| 6.5 mm | no | no | 84 % (1952) | 71 % (1904) | 61 % (1856) | 61 % (1856) | 69 % (1808) | no |
-| 7 mm | no | no | no | 82 % (2096) | 67 % (2048) | 69 % (2000) | 82 % (1952) | no |
-| 7.3 mm | no | no | no | 84 % (2160) | 66 % (2096) | 52 % (2048) | 96 % (2048) | no |
-
-"Shorter" is against a lens that keeps lines straight, 36° from the middle. Wide lenses of this kind do that by themselves: a [5.1 mm one](https://aico-lens.com/product/f1-0-m16-mount-super-starlight-cctv-lens-acof10093/)
-by 27 % at its own edge, 48° out. 13.5 % is a lens that gives every degree the same width.
-
-The two lenses must also be alike, because both cameras read the same number of rows:
-
-| One lens draws larger than the other by | 0 % | 1 % | 2 % | 3 % | 4 % | 5 % | 6 % |
-|---|---|---|---|---|---|---|---|
-| 6 mm, 13.5 % shorter | 65 % | 65 % | 70 % | 76 % | 85 % | 93 % | no |
-| 7.3 mm, 13.5 % shorter | 84 % | 88 % | 98 % | no | no | no | no |
-
-- **What to buy by** (Q-34): 5 to 7.3 mm, 8 to 25 % shorter at 36°, and out of a few samples the two that draw most alike: within 5 % for 6 mm, within 2 % for 7.3 mm.
-- **Tried in full** with a second goggle, whose lenses are of 6 mm and not quite alike: its cameras read 1,808 rows, and the picture agrees with the exact calculation as well as the first one's.
-- **What the lens decides besides.** With 6 mm the middle of the view gets 36 camera pixels per degree, about as many as the screen shows, and with 7.3 mm 44. At the same f/1.0 the longer one
-  also gathers half as much light again from the same thing.
-- **Not tried:** Sony's [flyer](https://www.framos.com/wp-content/uploads/IMX585-AAMJ1_Flyer.pdf) says that the sensor can read a window of its rows, but its registers for that are only known from
-  [its sister IMX678](https://kernelsources.org/source/xref/linux/drivers/media/i2c/imx678.c) (Q-98).
+| 5 mm | 86 %, 24.7° | 88 %, 25.0° | 92 %, 25.1° | 82 %, 25.0° | 73 %, 24.6° | 64 %, 24.1° | 60 %, 23.6° | 58 %, 22.7° |
+| 5.5 mm | no | 87 %, 24.9° | 94 %, 25.1° | 79 %, 25.0° | 71 %, 24.6° | 64 %, 24.2° | 62 %, 23.8° | 68 %, 23.3° |
+| 6 mm | no | 94 %, 25.0° | 99 %, 25.1° | 78 %, 25.1° | 70 %, 24.8° | 68 %, 24.3° | 71 %, 23.9° | 75 %, 22.7° |
+| 6.5 mm | no | no | 85 %, 24.7° | 82 %, 25.0° | 75 %, 24.8° | 79 %, 24.5° | 62 %, 23.5° | 78 %, 22.9° |
+| 7 mm | no | no | no | 85 %, 25.0° | 82 %, 24.8° | 90 %, 24.5° | 72 %, 23.6° | 92 %, 23.3° |
+| 7.5 mm | no | no | no | 79 %, 24.0° | 57 %, 24.4° | 59 %, 24.0° | 84 %, 23.7° | no |
+| 8 mm | no | no | no | 84 %, 22.5° | 52 %, 22.8° | 62 %, 23.1° | 87 %, 23.4° | no |
+| 8.5 mm | no | no | no | 84 %, 21.2° | 54 %, 21.4° | 66 %, 21.7° | 93 %, 21.9° | no |
+| 9 mm | no | no | no | 86 %, 20.0° | 73 %, 20.2° | 69 %, 20.4° | 100 %, 20.5° | no |
 
 ## What it can't show yet
 

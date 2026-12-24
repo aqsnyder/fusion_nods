@@ -21,6 +21,9 @@ rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16000 --gain 3
 
 That is the sensor's mode with 2 x 2 pixels added, as in the goggle at night, 12 bits unpacked, and a gain at which an electron should give *about 16* steps. `preview.py` measures how many it gives.
 
+InnoMaker's [manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/CAM-IMX585-Mono-Color-User-Manual.pdf) calls this mode of its camera "cropped". So look first whether the picture shows as much of the room as one of
+3856 x 2180 pixels. If it shows only the middle, it is the wrong mode, and the public driver has to go in instead of the maker's own.
+
 ## Looking at them
 
 ```bash
@@ -33,7 +36,7 @@ The pictures go into a folder beside the file, `night-goggle`.
 
 | | |
 |---|---|
-| `goggle.png` | What the eye sees, 72 x 49 degrees |
+| `goggle.png` | What the eye sees: 72 x 45 degrees with the long lens, 72 x 50 with the short one |
 | `middle.png` | The middle of it, with every pixel of the screen |
 | `goggle.mp4` | The same at 60 pictures a second. Moving grain looks finer than the grain of a single picture. Look at it in a dark room on a dim monitor |
 | `one.png` | A single picture without noise reduction |
@@ -43,7 +46,8 @@ It says besides how many electrons a pixel gets in each picture, and for every b
 [what to expect at night](https://aqsnyder.github.io/fusion_nods/low-light.html#what-to-expect-at-night). The card's electrons say whether lens and sensor let through as much light as we calculated: at 10 mlux from a
 small bulb *6 to 8*.
 
-Another lens: `--lens 6 --shorter 0.13` for one of 6 mm that draws 13 % smaller at 36 degrees than one that keeps lines straight. Pictures that were exposed for two or four pictures' time, as the goggle does while the head
+`--lens short` for the lens that is sold as "4 mm"; without it `preview.py` takes the picture for that of the one sold as "6 mm" ([the two lenses](https://aqsnyder.github.io/fusion_nods/low-light.html#the-lens)). Any
+other: `--lens 7 --shorter 0.13` for one of 7 mm that draws 13 % smaller at 36 degrees than one that keeps lines straight. Pictures that were exposed for two or four pictures' time, as the goggle does while the head
 is still: `--exposed-for 4`.
 
 **What it can't show** is a head that moves: there is no motion sensor beside this camera. That is [simulated](https://aqsnyder.github.io/fusion_nods/picture-path.html#by-starlight).

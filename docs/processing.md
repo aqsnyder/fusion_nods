@@ -31,7 +31,7 @@ cameras use two receivers, two screens use all four transmitters. Efinix has a
 ```mermaid
 flowchart LR
   S[IMX585<br/>CSI-2 RX] --> C1[bad pixels, noise reduction,<br/>night filter, gain, tone LUT]
-  C1 --> R[(up to 90<br/>camera rows)] --> W[scale and lens map<br/>per colour]
+  C1 --> R[(up to 63<br/>camera rows)] --> W[scale and lens map<br/>per colour]
   W --> F[blend, round field<br/>and symbols] --> L[2 x DSI TX] --> P[1.03 inch screen]
   C1 -. "average of the last night pictures, beside the path" .- M[(LPDDR4)]
   T[Boson<br/>parallel capture] --> A[contrast<br/>on 16-bit] --> U[96 rows, upscale<br/>and projective warp] --> R
@@ -45,9 +45,9 @@ pictures from the memory beside the path. It adds 0.09 ms, and the picture never
 [simulated at full size](picture-path.md).
 
 **Scale and lens map** is the stage the wide goggle adds. Camera and screen have different pixel counts, and the pancake lens stretches
-the picture by 8 % less at the edge than in the middle, so every screen pixel is looked up from a table and interpolated. From the
-[ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22), one screen row runs over up to 44 camera rows in the three colours together. The
-FPGA holds up to 90, because it reads the camera faster than it draws the screen. The
+the picture by 8 % less at the edge than in the middle, so every screen pixel is looked up from a table and interpolated. Near the top
+and the bottom one screen row runs over *about 100* camera rows from its middle to its ends. Every column keeps only those that it still needs, at most 63 in the
+simulated goggles, because cameras and screens go down the view at the same pace ([which lens fits](picture-path.md#which-lens-fits)). The
 same stage does the per-eye shift, turn and scale (DSP-6), and one table per colour removes the lens's colour fringes.
 
 ## Latency budget
@@ -59,17 +59,17 @@ All design figures. The FPGA's own share comes from the [simulation](picture-pat
 |---|---|
 | Sensor readout and MIPI packetisation | under 0.1 ms |
 | CSI-2 receiver | 1-2 rows |
-| Corrections, lens map, blend, in simulation | 14-76 rows, 45 on average |
+| Corrections, lens map, blend, in simulation | 6-47 rows, 26 on average |
 | DSI and the screen's own driver | 1-2 rows, and whatever the screen adds (Q-14) |
-| **Total at 7.4 us per camera row** | **0.1-0.7 ms, 0.4 ms on average,** at night up to 0.8 ms (budget 5 ms) |
+| **Total at 7.4 us per camera row** | **0.1-0.5 ms, 0.3 ms on average,** at night up to 0.6 ms (budget 5 ms) |
 
 The delay differs over the picture, because the lens bends the screen's rows against the camera's. At night, with 2 x 2 pixels added and noise
-reduction, it is about 0.09 ms longer.
+reduction, it is about 0.09 ms longer. All this is with the [longer lens](low-light.md#the-lens). Behind the shorter one the low-light picture is up to 0.8 ms old by day and 0.9 at night.
 
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
 | Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | 24-25 ms |
-| Contrast, warp, lens map, blend, in simulation | 0.5-1.9 ms, 1.2 ms on average | about the same |
+| Contrast, warp, lens map, blend, in simulation | 0.3-0.9 ms, 0.6 ms on average, behind the shorter lens up to 1.9 | about the same |
 | **Total** | **8-10 ms** | **25-27 ms** |
 
 If the Boson+ cannot be slaved (Q-4), whole thermal pictures have to wait in the memory chip for the camera's: *8 to 27 ms*, 17 on average.
@@ -91,7 +91,7 @@ Worked out on 2026-12-24, not built yet.
 | **What blinks** | A white LED behind a piece of paper, a few millimetres before the camera's lens, so that it fills the picture | A closed mug of hot water, close before the core's lens. Between them a card with a hole of 3 mm, and a cardboard disc with a quarter cut out that turns on a PC fan at 5 V |
 | **How fast it comes** | At once. A pixel that it reaches is white in less than *0.1 ms* | At 600 turns a minute the disc's edge runs at *2.5 m/s*, 40 mm from the middle, and opens the hole in *1.2 ms*. The core's own pixels then take *8 to 12 ms* to warm up |
 | **Where the scope starts** | At the LED's voltage | At a second photodiode beside the hole, with an LED on the other side of the disc |
-| **What should come out** | *0.1 to 0.7 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *25 to 27 ms* with the Boson 320, *8 to 10* with the Boson+ |
+| **What should come out** | *0.1 to 0.5 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *25 to 27 ms* with the Boson 320, *8 to 10* with the Boson+ |
 
 **The photodiode** is a BPW34 in a box of black card on the eyepiece. With a 9 V battery in series and a plain lead, not a 10:1 probe, the scope's own 1 MΩ is all it needs. A white picture of *200 cd/m²* gives it *1.4 µA*, so 1.4 V. The camera
 reads row after row and the screen lights up the same way, so the voltage climbs by *80 mV* in every millisecond, beginning with the row that the camera was reading when the light came on. **The time from the LED

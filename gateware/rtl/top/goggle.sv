@@ -82,7 +82,7 @@ module goggle
   for (genvar e = 0; e < 2; e++) begin : side
     logic        mine, prepare, draw, send;
     logic [10:0] next, row, send_row;
-    screen_rows rows (.clk, .rst(still), .t, .at(e == 0 ? r.scr_left : r.scr_right), .scr_row(r.scr_row), .out_after(r.out_after),
+    screen_rows rows (.clk, .rst(still), .t, .at(e == 0 ? r.scr_left : r.scr_right), .scr_row(r.scr_row), .skip(r.scr_skip), .out_after(r.out_after),
       .vs(scr_vs[e]), .prepare, .next, .draw, .send, .row, .send_row);
     assign scr_hs[e] = send;
     axi_out_t    o;

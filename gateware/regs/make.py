@@ -6,6 +6,7 @@
 """
 import csv
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ def rows(name):
 
 
 REGISTERS, STATUS, TABLES = rows("registers.csv"), rows("status.csv"), rows("tables.csv")
+CAM_COLS = re.search(r"CAM_COLS *= (\d+)", (ROOT / "gateware/rtl/common/goggle_pkg.sv").read_text())[1]
 
 
 def package():
@@ -46,6 +48,7 @@ def header():
     out += [""]
     for t in TABLES:
         out += [f"/* {t['meaning']}. {t['bits']} bits */", f"#define FPGA_{t['name']} 0x{int(t['block']) << 16:05x}u"]
+    out += ["", "/* Columns that it keeps of a camera's 3840, as in gateware/rtl/common/goggle_pkg.sv */", f"#define FPGA_CAM_COLS {CAM_COLS}u"]
     return "\n".join(out + ["", "#endif", ""])
 
 

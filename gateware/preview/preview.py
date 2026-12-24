@@ -142,7 +142,7 @@ class Goggle:
 
     def seen(self, x, lifted=0, view=(20, 36.0, 24.5)):
         """Through the eyepiece: points to a degree, and degrees to the side and up."""
-        return np.round(path.view(path.draw(self.where, self.corrected(x, lifted), self.nothing, "low-light"), *view)).astype(np.uint8)
+        return np.round(path.view(path.draw(self.where, self.corrected(x, lifted), self.nothing, "low-light", skip=self.unit.skip), *view)).astype(np.uint8)
 
 
 def save(name, picture, out):
@@ -183,7 +183,7 @@ def judge(pictures, eye, mean, noise):
 
 
 def run(a):
-    unit = g.Unit((0, 0), 0, 0, 0, 100, (g.lens(a.lens, a.shorter),) * 2)
+    unit = g.Unit((0, 0), 0, 0, 0, 100, g.lens(*g.LENSES[a.lens]) if a.lens in g.LENSES else g.lens(float(a.lens), -a.shorter))
     tables.choose(unit)
     pictures = Pictures(a.files, unit.rows // 2 + 2)
     a.out.mkdir(parents=True, exist_ok=True)
@@ -243,8 +243,8 @@ def main(words=None):
     p.add_argument("--steps", type=float, help="steps of the 12 bits for an electron, if the pictures don't show it by themselves")
     p.add_argument("--noise", type=float, help="the camera's own noise in a pixel, electrons, likewise")
     p.add_argument("--exposed-for", type=int, choices=MOST, default=1, help="for how many pictures' time each was exposed, as the goggle does when the head is still")
-    p.add_argument("--lens", type=float, default=7.3, help="focal length in mm")
-    p.add_argument("--shorter", type=float, default=0.135, help="share by which the lens draws smaller 36 degrees off than one that keeps lines straight")
+    p.add_argument("--lens", default="long", help="long or short: the lens sold as 6 mm or the one sold as 4 mm (../model/goggle.py). Or the focal length of another one, in mm")
+    p.add_argument("--shorter", type=float, default=0.15, help="for another one: share by which it draws smaller 36 degrees off than one that keeps lines straight")
     p.add_argument("--card", type=lambda s: [int(v) for v in s.split(",")], help="column, row, width and height of a grey card in camera.png")
     p.add_argument("--film", action="store_true", help="also goggle.mp4, with ffmpeg: two or three seconds for each picture")
     p.add_argument("--out", type=pathlib.Path, help="folder for the pictures; otherwise one beside the first file")

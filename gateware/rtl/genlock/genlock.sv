@@ -54,13 +54,16 @@ module exposure (
 endmodule
 
 // Drives one screen from it, so that every row is drawn shortly after it was read. Each screen begins on its own: the two cameras
-// never stand at quite the same height, and the higher one would have to keep more rows if it waited for the other.
+// never stand at quite the same height, and the higher one would have to keep more rows if it waited for the other. With a camera lens
+// that draws large it leaves rows out above and below, where the camera shows nothing: the others then have more time, and don't run ahead
+// of the camera. A row keeps its number.
 module screen_rows
   import goggle_pkg::*;
 (
   input  logic        clk, rst,
   input  logic [21:0] t, at,                // clock of the frame, and when this screen begins
   input  logic [11:0] scr_row,              // clocks in a row
+  input  logic [7:0]  skip,                 // rows left out above, and as many below
   input  logic [11:0] out_after,            // from the start of a row's calculation to its first pixel on the link
   output logic        vs,                   // the screen's frame begins
   output logic        prepare,              // the lens's table works out row `next`
@@ -72,7 +75,9 @@ module screen_rows
   logic        on;
   logic [11:0] n;
   logic [10:0] y;                           // 0 prepares the first row, 1 draws it
+  logic [10:0] rows;                        // that are drawn
   always_ff @(posedge clk) begin
+    rows    <= 11'(SCR_ROWS) - {2'd0, skip, 1'b0};
     vs      <= 1'b0;
     prepare <= 1'b0;
     draw    <= 1'b0;
@@ -88,17 +93,17 @@ module screen_rows
       if (n == scr_row - 12'd1) begin
         n <= '0;
         y <= y + 11'd1;
-        if (y == 11'(SCR_ROWS + 1)) on <= 1'b0;
+        if (y == rows + 11'd1) on <= 1'b0;
       end
       if (n == 0) begin
-        prepare <= y <= 11'(SCR_ROWS);
-        next    <= y;
-        draw    <= y != 0 && y <= 11'(SCR_ROWS);
-        row     <= y - 11'd1;
+        prepare <= y <= rows;
+        next    <= y + 11'(skip);
+        draw    <= y != 0 && y <= rows;
+        row     <= y + 11'(skip) - 11'd1;
       end
-      if (n == out_after && y != 0 && y <= 11'(SCR_ROWS)) begin
+      if (n == out_after && y != 0 && y <= rows) begin
         send     <= 1'b1;
-        send_row <= y - 11'd1;
+        send_row <= y + 11'(skip) - 11'd1;
       end
     end
   end

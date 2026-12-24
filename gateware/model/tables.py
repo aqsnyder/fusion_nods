@@ -9,6 +9,7 @@ ones the FPGA will ask for.
 """
 import argparse
 import csv
+import functools
 import json
 import pathlib
 
@@ -21,6 +22,7 @@ import signs
 HERE = pathlib.Path(__file__).resolve().parent
 BIAS = 256
 WORDS = g.CAM_COLS // 16
+HEAT_POINTS = g.CAM_COLS // 128 + 1             # in a row of the table for the heat, one for every 64 pairs of columns
 REGS = {r["name"]: r for r in csv.DictReader(open(HERE.parent / "regs/registers.csv", newline=""))}
 START = {k: int(r["default"], 0) for k, r in REGS.items()}
 TABLE = {t["name"]: int(t["block"]) << 16 for t in csv.DictReader(open(HERE.parent / "regs/tables.csv", newline=""))}
@@ -44,7 +46,7 @@ def lens_nodes(unit, eye):
 
 
 def heat_nodes(unit, eye):
-    n, k = np.meshgrid(np.arange(26) * 64.0, np.arange(18) * 64.0)
+    n, k = np.meshgrid(np.arange(HEAT_POINTS) * 64.0, np.arange(18) * 64.0)
     u, v = unit.thermal(eye, *unit.camera_sees(eye, 2 * n + 1, 2 * k + 1))
     return fixed(u), fixed(v)
 
@@ -88,12 +90,13 @@ def seen(colour, y):
     return np.where(n < 160, 159 - n, n - 160) * 8 < lit(colour, y)[:, None]
 
 
-def schedule(unit, nodes, scr_row, half=False, held=(0, 0)):
-    """When a screen may begin at the earliest, and how many rows each word of columns has to keep. half: the cameras send half the
-    rows and columns, so rtl/correct/widen.sv can hand on a row only after it has come in whole, one to two rows later. held: rows by
-    which the picture is held back before that, at least and at most."""
-    y = np.arange(g.SCR_ROWS)
-    when = (y[:, None] + 1) * scr_row + np.arange(320) + 9                      # after scr_at, for red
+def schedule(unit, nodes, scr_row, half=False, held=(0, 0), every=1):
+    """When a screen may begin at the earliest, how many rows each word of columns has to keep, and how many clocks the store still holds the
+    picture after the screen's last row has asked for it: the next one's first row puts an end to it. half: the cameras send half the rows and
+    columns, so rtl/correct/widen.sv can hand on a row only after it has come in whole, one to two rows later. held: rows by which the picture is
+    held back before that, at least and at most. every: looks only at every so many rows of the screen, which is quicker and nearly right."""
+    y = unit.shown[::every]
+    when = (y[:, None] - unit.skip + 1) * scr_row + np.arange(320) + 9          # after scr_at, for red
     done = lambda row: (g.CAM_FIRST + 2 * half + held[1] + row - BIAS + 3) * unit.row       # after cam_at: this row is in the store at the latest
     start, wants = -1 << 60, []
     first, last, col = asked(*nodes, y, unit.rows)
@@ -101,13 +104,13 @@ def schedule(unit, nodes, scr_row, half=False, held=(0, 0)):
         use = seen(colour, y) & (first[c] <= last[c])                           # else all of it is dark
         start = max(start, (done(last[c]) + MARGIN - when - 320 * c)[use].max())
         wants.append((use, first[c], (col[c] >> 4) - BIAS // 16, when + 320 * c))
-    rows = np.zeros(WORDS, np.int64)
+    rows, early = np.zeros(WORDS, np.int64), g.CAM_FIRST + half + held[0] + 2
     for use, first, word, at in wants:
-        now = np.minimum((start + at + 4) // unit.row - g.CAM_FIRST - half - held[0] - 2, unit.rows - 1) + BIAS     # row being written, at most
+        now = np.minimum((start + at + 4) // unit.row - early, unit.rows - 1) + BIAS                                # row being written, at most
         for w in (word, word + 1):
             ok = use & (w >= 0) & (w < WORDS)
             np.maximum.at(rows, w[ok], (now + 2 - first)[ok])
-    return int(start), rows
+    return int(start), rows, int((unit.whole + early) * unit.row - start - max(at[use].max() for use, _, _, at in wants))
 
 
 def depths(rows):
@@ -132,13 +135,13 @@ def store_table(rows):
 def heat_schedule(unit, nodes, half=False, held=(0, 0)):
     """Latest start of the thermal picture at which no row comes too late, and how many rows are kept then."""
     k = np.arange(unit.rows // 2)
-    at = (g.CAM_FIRST + half + held[0] + 2 * k[:, None]) * unit.row + 12 + np.arange(0, 1600, 8) * 1.06       # after cam_at: when a sample is worked out, at the earliest
+    at = (g.CAM_FIRST + half + held[0] + 2 * k[:, None]) * unit.row + 12 + np.arange(0, g.CAM_COLS // 2, 8) * 1.06       # after cam_at: when a sample is worked out, at the earliest
     line = g.THM_LINE * g.CLOCK
     start, rows = 1e18, 0
     for step in (0, 1):
         for nu, nv in nodes:
-            u, v, du, dv, _ = (np.repeat(q, 8, axis=-1)[:, :200] for q in stretches(nu, nv, k))
-            j = np.tile(np.arange(8), 25)
+            u, v, du, dv, _ = (np.repeat(q, 8, axis=-1)[:, :WORDS] for q in stretches(nu, nv, k))
+            j = np.tile(np.arange(8), WORDS // 8)
             col, row = (((u << 5) + du * 8 * j) >> 16) - BIAS, (((v << 5) + dv * 8 * j) >> 16) - BIAS
             use = (col > 0) & (col < g.THM_COLS - 2) & (row > 0) & (row < g.THM_ROWS - 2)
             if step == 0:
@@ -149,25 +152,77 @@ def heat_schedule(unit, nodes, half=False, held=(0, 0)):
     return start, rows
 
 
-def needs(unit, scr_rows=1784):
-    """What a goggle needs of the FPGA's memory at night, when it is a little more than by day: the share for each eye's camera rows, and
-    the thermal rows."""
-    eyes = [depths(schedule(unit, lens_nodes(unit, e), unit.frame // scr_rows, True, CALM)[1])[1] for e in (0, 1)]
-    return eyes, heat_schedule(unit, [heat_nodes(unit, e) for e in (0, 1)], True, CALM)[1]
+def views(unit):
+    """What needs() has to know of a goggle, however many rows its screens leave out: the tables of both lenses, and the share of the memory for the heat."""
+    return [lens_nodes(unit, e) for e in (0, 1)], heat_schedule(unit, [heat_nodes(unit, e) for e in (0, 1)], True, CALM)[1] / THERMAL_KEPT
 
 
-def choose(unit, scr_rows=1784):
-    """Has the cameras read as many rows as this goggle needs the least memory with. The picture has to reach at least 24.2 degrees up and down."""
-    high = min(abs(unit.camera(e, 0.0, a)[1] - (unit.rows - 1) / 2) for e in (0, 1) for a in (-24.2, 24.2))
-    step = 2 * g.PULSES
-    tried, least = {}, step * int(np.ceil((2 * high + g.CAM_PAUSE) / step))
-    for whole in range(min(least, g.CAM_WHOLE), g.CAM_WHOLE + 1, step):
-        unit.read(whole)
-        eyes, heat = needs(unit, scr_rows)
-        tried[whole] = max(*eyes, heat / THERMAL_KEPT)
-        if tried[whole] > min(tried.values()) + 0.1:
-            break
-    unit.read(min(tried, key=tried.get))
+def needs(unit, lenses, heat):
+    """Which share of the FPGA's memory a goggle needs at night, when it is a little more than by day. Infinite if a screen would still be at its last
+    rows when the next picture comes in: that is closer at night, too."""
+    eyes = [schedule(unit, nodes, unit.scr_row, True, CALM) for nodes in lenses]
+    return max(*(depths(rows)[1] for _, rows, _ in eyes), heat) if min(left for *_, left in eyes) > MARGIN else np.inf
+
+
+def shows(unit):
+    """Degrees up and down that the wearer sees, on average over both eyes and both ways: where the camera's picture ends, or the screen's."""
+    screen = -g.screen_sees((g.SCR_COLS - 1) / 2, float(unit.shown[0]), "green")[1]
+    return np.mean([min(screen, abs(unit.camera_sees(e, (g.CAM_COLS - 1) / 2, v)[1])) for e in (0, 1) for v in (0, unit.rows - 1)])
+
+
+def in_step(unit, lenses):
+    """How many rows, with the empty ones, a frame of the screens has to have so that they draw the view about as fast as the cameras read it. Where the
+    cameras are too slow for screens that show all their rows, it looks for the number with which the least memory is needed: turned cameras move it."""
+    x, y = np.array([-12, 0, 12.0]), np.array([[-22.0], [22.0]])
+    read = np.mean([np.ptp(unit.camera(e, x, y)[1].mean(1)) for e in (0, 1)])
+    lines = int(unit.whole * 2 * g.radius_of(22.0, "green") / read)
+    if lines > g.SCR_LINES:
+        return lines
+    unit.read(unit.whole, (g.SCR_LINES - lines) // 16 * 8 + 24)
+
+    @functools.cache
+    def share(lines):
+        return max(depths(schedule(unit, nodes, unit.frame // lines, True, CALM, 8)[1])[1] for nodes in lenses)
+    low, high = lines - 24, lines + 60
+    while high - low > 6:                                                       # it falls until there and rises from there on
+        a, b = low + round(0.382 * (high - low)), low + round(0.618 * (high - low))
+        low, high = (low, b) if share(a) < share(b) else (a, high)
+    return min((low + high) // 2, g.SCR_LINES)
+
+
+def choose(unit, pause=g.SCR_PAUSE):
+    """Sets how many rows the cameras read of this goggle, how many the screens leave out, and how many empty ones these have between two pictures:
+    `pause` or more. Of all that the FPGA has room for, that which shows most, and if there are several the one that takes the least memory. A lens that
+    draws small lets the cameras read fewer rows. With one that draws large they read all, and still go down the view more slowly than the screens
+    would with all of theirs: then the screens leave out some above and below, where the cameras show nothing or hardly anything, and pause for longer.
+    Returns the share of the memory for all that was tried, by `whole` and `skip`."""
+    tried, seen, pauses = {}, {}, {}
+
+    def fits(whole, skip, lines, known=None):
+        rows, at = g.SCR_ROWS - 2 * skip, (whole, skip)
+        pauses[at] = int(np.clip(lines - rows, pause, g.SCR_LINES - rows))
+        unit.read(*at, pauses[at])
+        tried[at], seen[at] = needs(unit, *(known or views(unit))), shows(unit)
+        return tried[at] <= 1
+
+    first, step = -(-(pause - g.SCR_PAUSE) // 16) * 8, 2 * g.PULSES             # a longer pause leaves less time for rows
+    unit.read(g.CAM_WHOLE, first)
+    known = views(unit)
+    lines = in_step(unit, known[0])
+    if lines > g.SCR_LINES:
+        for whole in range(g.SCR_LINES * g.CAM_WHOLE // lines // step * step - 2 * step, g.CAM_WHOLE + 1, step):
+            if not fits(whole, first, g.SCR_LINES) and (tried[whole, first] == np.inf or min(tried.values()) <= 1):
+                break                                                           # from here on the cameras are only faster
+    else:
+        last = int(g.SCR_ROWS / 2 - g.radius_of(20.0, "green")) // 8 * 8        # so much it has to show
+        for skip in range(min(max(first, (g.SCR_LINES - lines) // 16 * 8), last), last + 1, 8):
+            if not fits(g.CAM_WHOLE, skip, lines, known) and np.inf > tried[g.CAM_WHOLE, skip] > min(tried.values()) + 0.1:
+                break                                                           # it doesn't get better
+            if seen[g.CAM_WHOLE, skip] < max((seen[k] for k, v in tried.items() if v <= 1), default=0) - 0.1:
+                break                                                           # it only shows less from here on
+    good = [k for k, v in tried.items() if v <= 1] or [min(tried, key=tried.get)]
+    best = min((k for k in good if seen[k] > max(seen[q] for q in good) - 0.1), key=tried.get)
+    unit.read(*best, pauses[best])
     return tried
 
 
@@ -196,21 +251,22 @@ def fusion_table(mode, bright=1):
     return np.array([dimmed(colour[c] * light) << 8 | dimmed(255 * (1 - share)) for c in range(3)])
 
 
-def make(unit, mode="heat", scr_rows=1784, smooth=0, gain=256, half=False, coldest=20000, hot=START["HOT"], noise=None, bad=(None, None), sign=None):
+def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=START["HOT"], noise=None, bad=(None, None), sign=None):
     """noise: settings of the noise reduction (calm.settings), or None. bad: for each camera a picture in which the bad pixels are marked.
     sign: the small picture with the signs for the wearer and its registers (signs.py), or None."""
-    scr_row = unit.frame // scr_rows
+    scr_row = unit.scr_row
     held = CALM if noise else (0, 0)
     words, report = [], {}
     lens = [lens_nodes(unit, e) for e in (0, 1)]
-    start, rows = zip(*(schedule(unit, nodes, scr_row, half, held) for nodes in lens))
+    start, rows, left = zip(*(schedule(unit, nodes, scr_row, half, held) for nodes in lens))
+    assert min(left) > 0, "a screen would still be drawn when the next picture comes in"
     heat = [heat_nodes(unit, e) for e in (0, 1)]
     first, kept = heat_schedule(unit, heat, half, held)
     assert kept <= THERMAL_KEPT, f"{kept} thermal rows would have to be kept"
     cam_at = max(0, -min(start) + 100)                                               # so that nothing begins before the frame does
     reg = {"CTRL": 0x71 | half << 7 | bool(noise) << 8 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": unit.frame, "CAM_AT": cam_at,
            "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - WARM_UP) % unit.frame, "CAM_ROW": unit.row,
-           "CAM_ROWS": unit.rows, "LAMP_EVERY": unit.frame // g.PULSES, "SCR_ROW": scr_row, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
+           "CAM_ROWS": unit.rows, "LAMP_EVERY": unit.frame // g.PULSES, "SCR_ROW": scr_row, "SCR_SKIP": unit.skip, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
     reg |= {f"REACH_{c.upper()}": reach(c) for c in g.COLOURS}
     if sign:
         reg |= sign[1]

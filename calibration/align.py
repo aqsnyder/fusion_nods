@@ -41,7 +41,6 @@ import tables  # noqa: E402
 
 EYES = "left", "right"
 SETUP = tomllib.loads((HERE / "board.toml").read_text())
-HIGH = float(-g.screen_sees((g.SCR_COLS - 1) / 2, 0.0, "green")[1])     # degrees that the screen shows above and below the middle
 BLUR = 0.6                      # degrees by which a dot reaches further than it is large, because the goggle is focused on what is far away
 LINE = float(g.angle_of(signs.LINE[3] / 2, "green")), signs.DOWN, signs.DOWN + 1         # degrees: the line with the signs lies so far to either side, and from there to there below the middle
 STAYS = 0.03                    # degrees by which a small camera may have moved while the goggle was put in and taken out
@@ -358,6 +357,7 @@ class Photographs:
     def __init__(self, folder, unit, off, line_off):
         """off, line_off: by how many pixels the goggle's data move the cross and the line on each screen."""
         self.unit, size = unit, None
+        self.high = float(-g.screen_sees((g.SCR_COLS - 1) / 2, float(unit.shown[0]), "green")[1])               # degrees that the screens show above and below the middle
 
         def photo(e, what):
             nonlocal size
@@ -429,9 +429,9 @@ class Photographs:
     def _whole(self, eye, a):
         """Is all of a dot to be seen, away from every edge and free of the signs? Else its middle is not where it seems."""
         (x, y), (right, down), half = a - self.screens[eye], a - self.signs[eye], np.degrees(SETUP["board"]["dot"] / 2 / SETUP["board"]["distance"]) + BLUR
-        u, v = self.unit.camera(eye, x, y)
-        inside = min(u, v, g.CAM_COLS - 1 - u, self.unit.rows - 1 - v) > half * g.CAM_K
-        return inside and np.hypot(x, y) + half < g.FIELD and abs(y) + half < HIGH and not (abs(right) < LINE[0] + half and LINE[1] - half < down < LINE[2] + half)
+        u, v = self.unit.camera(eye, x + np.array([half, -half, 0, 0]), y + np.array([0, 0, half, -half]))
+        inside = min(u.min(), v.min(), g.CAM_COLS - 1 - u.max(), self.unit.rows - 1 - v.max()) > 0
+        return inside and np.hypot(x, y) + half < g.FIELD and abs(y) + half < self.high and not (abs(right) < LINE[0] + half and LINE[1] - half < down < LINE[2] + half)
 
     def _low_light(self, e, bare, photo):
         found, lies = dots(photo[..., 1], f"{EYES[e]}-light"), self._lies(e, EYES[e])
@@ -463,7 +463,7 @@ def aligned(unit, photos):
     parts = "cam_turn", "cam_off", "cam_bend", "thm_turn", "thm_off", "thm_bend", "fringe", "bright"
     for name in parts:
         setattr(new, name, getattr(new, name).copy())
-    straight = g.Unit(0, (0, 0), 0, (0, 0), whole=unit.whole)
+    straight = g.Unit(0, (0, 0), 0, (0, 0), cam_bend=g.STRAIGHT, whole=unit.whole, skip=unit.skip, pause=unit.pause)
     for e in photos.eyes:
         middle = photos.screens[e]                                              # all directions in the goggle's data are counted from there
         true, seen = (np.array([d[i] for d in photos.light[e].values()]) - middle for i in (0, 1))
@@ -499,11 +499,13 @@ def moved(off, line_off, photos):
 
 def about(unit, eyes=(0, 1)):
     """How crooked the goggle is, and whether the FPGA has room for it."""
-    share = min(tables.choose(unit).values())
+    share = tables.choose(unit)[unit.whole, unit.skip]
     focal = {e: np.ptp(unit.camera(e, unit.cam_off[e][0] + np.array([-1, 1]), unit.cam_off[e][1])[0]) * np.degrees(0.5) * g.PITCH for e in eyes}
     lines = [f"  {EYES[e]} camera against its screen: turned by {unit.cam_turn[e]:+.1f}°, looks {unit.cam_off[e][0]:+.1f}° to the right and {unit.cam_off[e][1]:+.1f}° down, "
              f"draws like a lens of {focal[e]:.2f} mm" for e in eyes]
-    return "\n".join(lines + [f"  The FPGA needs {share:.0%} of its memory for it" + ("" if share <= 1 else ". THAT IS TOO MUCH: turn the cameras straight, or take two lenses that draw equally large")]), share <= 1
+    lines += [f"  The picture will reach {tables.shows(unit):.1f}° up and down, and the FPGA needs {share:.0%} of its memory for it" +
+              ("" if share <= 1 else ". THAT IS TOO MUCH: turn the cameras straight, or take two lenses that draw equally large")]
+    return "\n".join(lines), share <= 1
 
 
 def report(photos):

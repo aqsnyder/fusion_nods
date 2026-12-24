@@ -133,7 +133,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 |---|---|
 | How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
 | Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.17 ms* before they are wanted |
-| Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: with two unequal ones of 6 mm they would be *7 pixels* off without it |
+| Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
 | How busy is the processor? | *25 to 33 %* of its time |
 | Does it fit? | 49 of the 116 KB in each of its two places, and 83 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |

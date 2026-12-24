@@ -10,6 +10,7 @@ late_us = 1500                  # by which its rate is older than its call. Meas
 zero = [0, 0, 0]                # degrees per second that it shows at rest. It is learned on the way, this is only the first guess
 
 [cameras]
+lens = "long"                   # until they are measured: the lens sold as "6 mm", or "short" for the one sold as "4 mm" (gateware/model/goggle.py)
 turn_columns_round = true       # the lens turns the picture round, and the uppermost row of the view has to come first
 turn_rows_round = true
 day_steps = 0.105               # steps of its 12 bits for an electron, without gain: one pixel in the full well of about 39,000 electrons
