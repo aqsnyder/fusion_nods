@@ -423,7 +423,8 @@
    },
    "stock": "252",
    "lifecycle": "Active, 75 weeks lead time",
-   "note": "Buy it early: after these 252 the wait is 75 weeks."
+   "note": "Buy it early: after these 252 the wait is 75 weeks.",
+   "substitute": "TZ170J484I3: the same 484 balls and supplies, a little smaller; 90 at DigiKey on 2026-12-24"
   },
   "IS43LQ32256B-053BLI": {
    "checked": true,
@@ -453,7 +454,7 @@
    "stock": "0, no date",
    "lifecycle": "Active, 52 weeks lead time",
    "note": "ST makes it until January 2036 at least, but every STM32G4 is short.",
-   "substitute": "STM32G431CBU6, STM32G491CEU6 or STM32G473CEU6: same pads, pin by pin; 61 of the first at LCSC"
+   "substitute": "STM32G473CEU6: the same chip without the high-resolution timer, which the firmware doesn't use; 1,508 at LCSC (C1342773) on 2026-12-24, from $6.38"
   },
   "LSM6DSV16XTR": {
    "checked": true,
@@ -475,7 +476,7 @@
    },
    "stock": "0, more expected 2027-05-06",
    "lifecycle": "Active, 26 weeks lead time",
-   "note": "All seven converters of board A. See its README before choosing another part.",
+   "note": "All seven converters of board A. See its README before choosing another part. LCSC had 329 on 2026-12-24, at $44 each.",
    "substitute": "TPSM82902SISR, 2 A, on the same pads in six of the seven places: 355 expected at DigiKey on 2027-03-04"
   },
   "TPS2121RUXR": {

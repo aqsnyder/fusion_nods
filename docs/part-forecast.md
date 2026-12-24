@@ -42,12 +42,39 @@ parts on the right. Except for the battery connector and the shunt they sit on t
 
 ## What will hold up the boards
 
+Read again on 2026-12-24, because the program for the microcontroller is written now and says which chips it can run on. The small STM32G431CBU6, of
+which LCSC has [4,898](https://www.lcsc.com/product-detail/C529356.html), is out: it has 32 KB of memory, and the program takes 39.
+
 | Part | State | Way round it |
 |---|---|---|
-| Converter modules, seven TI TPSM82903 | None anywhere. DigiKey expects 842 on 6 May 2027; lead time 26 weeks | Six of the seven supplies need 2 A at most, so the [TPSM82902](https://www.digikey.ca/en/products/detail/texas-instruments/TPSM82902SISR/17394943) fits there, pad for pad: 355 expected on 4 March 2027. Only the FPGA's core supply needs the 3 A part |
-| Microcontroller ST STM32G474CEU6 | None anywhere, 52 weeks. All of ST's G4 family [is short through 2027](https://www.773grp.com/blogs/news/stm32-shortage-2026-lead-times-by-family), but ST [makes it until January 2036](https://www.st.com/en/microcontrollers-microprocessors/stm32g474ce.html) | STM32G431CBU6 and STM32G491CEU6 have the same pads, pin for pin. [LCSC had 61](https://www.lcsc.com/product-detail/C529356.html) of the first. The battery gauge's bus then has to be made in software |
+| Converter modules, seven TI TPSM82903 | DigiKey has none and expects 842 on 6 May 2027; lead time 26 weeks. [LCSC has 329](https://www.lcsc.com/product-detail/C6290583.html), but at $44 each, twelve times DigiKey's price | Six of the seven supplies need 2 A at most, so the [TPSM82902](https://www.digikey.ca/en/products/detail/texas-instruments/TPSM82902SISR/17394943) fits there, pad for pad: 355 expected on 4 March 2027. Only the FPGA's core supply needs the 3 A part |
+| Microcontroller ST STM32G474CEU6 | None anywhere, 52 weeks. All of ST's G4 family [is short through 2027](https://www.773grp.com/blogs/news/stm32-shortage-2026-lead-times-by-family), but ST [makes it until January 2036](https://www.st.com/en/microcontrollers-microprocessors/stm32g474ce.html) | **Its twin, the STM32G473CEU6: [1,508 at LCSC](https://www.lcsc.com/product-detail/C1342773.html), from $6.38.** It is [the same chip without one timer](https://community.st.com/stm32-mcus-embedded-software-32/the-software-project-about-stm32g473cbt6-and-stm32g474cbt6-166921), which the goggle doesn't use. ST's register files of the two differ in nothing else, so the [firmware](firmware.md) needs no change for it |
 | Memory, ISSI IS43LQ32256B | 74 at DigiKey, 136 at Mouser, then 99 weeks | Buy it early |
-| FPGA, Efinix Ti180 | 252 of the wide temperature grade, then 75 weeks | Buy it early |
+| FPGA, Efinix Ti180 | 252 of the wide temperature grade, then 75 weeks | Its sister, the Topaz Tz170: [90 at DigiKey](https://www.digikey.com/en/products/detail/efinix-inc/TZ170J484I3/26079992), then 71 weeks. [It fits the same pads](#a-second-fpga-for-the-same-pads) |
+| The FPGA's [development kit](https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929), TI180J484C-DK | 31 at DigiKey on 28 September 2026, 10 on 14 December, 6 on 24 December, then 75 weeks | The sister's kit: [22 at DigiKey](https://www.digikey.com/en/products/detail/efinix-inc/TZ170J484C-DK/25973135), about $400 |
+
+### A second FPGA for the same pads
+
+Efinix makes two families out of the same building blocks: Titanium, to which the Ti180 belongs, and the cheaper Topaz. From Efinix's own
+papers, compared ball by ball on 2026-12-24:
+
+| | Ti180, as drawn | Topaz Tz170 |
+|---|---|---|
+| Type for the goggle | TI180J484I3, $130 | TZ170J484I3, *about $110* |
+| Package | 18 x 18 mm, 484 balls ([list](https://www.efinixinc.com/docs/ti180_pinout-v2.6.xlsx)) | The same, and all 484 balls have the same names ([list](https://www.efinixinc.com/docs/tz170_pinout-v0.3.xlsx)) |
+| Supplies | 0.95, 0.85, 1.1, 1.8 and 3.3 V | The same, switched on in the same order ([data sheet](https://www.efinixinc.com/docs/topaz170-ds-v1.5.pdf)) |
+| Temperature of the die | -40 to 100 °C | The same |
+| Links to cameras and screens | Four in, four out, up to 2.5 Gbit/s a lane | Four in, four out, up to 2.0. The cameras need 1.8, the screens *0.8* plus pauses |
+| Memory chip | 2.5 Gbit/s a pin | 2.4. Noise reduction needs an eighth of that |
+| What both eyes take of its logic, memory blocks and multipliers | 65, 79 and 53 % | 66, 93 and 63 %, by [the same count](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/size.json) |
+
+So board A can carry either of them without a change. The weak point is the memory blocks: with 93 % of them taken, place and route may not
+find a way, and only Efinix's own program can tell (Q-15). One eye on the bench takes about half.
+
+The two development kits are the same board with the same connectors, pin for pin ([Ti180](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf),
+[Tz170](https://www.efinixinc.com/docs/tz170j484-devkit-ug-v1.1.pdf)), so board C plugs in the same way. The small one comes without Efinix's
+plug-in cards. The bench needs two of them: the FMC-to-QSE card for board C, [*about $96*](https://www.digikey.com/en/products/detail/efinix-inc/EFX-GPIO-FL-DC-C/25318112),
+and the card that takes a camera with four lanes. That one was found only in the big kit, so we would make a small board for it.
 
 ## Only one maker
 

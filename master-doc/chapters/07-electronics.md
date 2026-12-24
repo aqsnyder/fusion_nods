@@ -53,6 +53,8 @@ The goggle's computer. It takes in two cameras and the thermal core, drives both
 
 They fit because the board has 12 layers, with six for signals, each beside a ground plane. Its long, notched shape follows the housing.
 
+The FPGA and the microcontroller each have a twin that fits the same pads, in case one can't be bought.
+
 {{ facts("main-board", ["Size", "Layers", "Lines", "Fab profile"]) }}
 
 </div>

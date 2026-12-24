@@ -4,7 +4,7 @@ P-LL,prototype,Sony IMX585 mono MIPI module,1,100,280,V,,https://commonlands.com
 P-LENS,prototype,"Low-light lens 6 mm f/1.0, M16 x 0.5",1,25,300,E,,https://www.ebay.com/itm/235034746328,2026-12-22,,"About $25 on eBay. The high end is an 8 mm f/1.4 C-mount lens, if Q-34 rules the first one out. Replaces the 12 mm f/1.4 (D-30)"
 P-OLED,prototype,"1.03"" micro-OLED 2560 x 2560 with a pancake lens on it",1,569,595,V,,https://www.tindie.com/products/oled-module/3d-pancake-vr-lenses-with-103-25k-micro-display/,2026-12-22,,"One eye, ready made: 90 degree lens, 12 mm eye relief. Replaces two ECX335S panels (D-31)"
 P-BENCH,prototype,The same screen with its HDMI driver board,1,342,475,V,,https://www.tindie.com/products/oled-module/2k-micro-oled-103-inch-2560x2560-1800nits-for-ar,2026-12-22,,"Shows a picture before the FPGA drives a screen, and is the spare. $342 to $475 from two sellers. Replaces the ECX335S driver board and the astronomy eyepiece"
-P-FPGA,prototype,Efinix TI180J484C-DK development kit,1,825,825,V,,https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929,2026-12-14,,75 week factory lead time; 10 in stock when checked
+P-FPGA,prototype,Efinix TI180J484C-DK development kit,1,825,825,V,,https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929,2026-12-24,,"75 week factory lead time; 6 in stock at DigiKey, 10 on 2026-12-14. If gone: TZ170J484C-DK, about $400 without plug-in cards (D-88)"
 P-PCB,prototype,"Adapter and display boards, first spin",1,300,500,E,,,,,Boards C and D
 P-MISC,prototype,"MCU, IMU, illuminator, connectors, cables",1,120,200,E,,,,,
 P-BATT,prototype,"Battery pack, cells, charger",1,60,120,E,,,,,"Four Molicel P50B at $9.99 each (D-60), board E's parts, a USB-C supply"

@@ -33,25 +33,29 @@ The high column stacks every worst case, including the industrial grade of the t
 
 ## Can the parts still be bought?
 
-Nothing that its maker has ended goes into the goggle. All 148 part numbers on the boards were looked up on 23 December 2026.
+Nothing that its maker has ended goes into the goggle. All 148 part numbers on the boards were looked up on 23 December 2026, the scarce ones again a day later.
 
 <div class="split w57">
 <div>
 
 {{ page_table("docs/part-forecast.md", nth=0, cls="tight") }}
 
-### What will hold up the boards
-
-{{ page_table("docs/part-forecast.md", "What will hold up the boards", cls="tight") }}
-
-</div>
-<div>
-
 ### Only one maker
 
 If one of these ends, the goggle has to change. None has ended, as far as could be read.
 
 {{ page_table("docs/part-forecast.md", "Only one maker", cls="tight") }}
+
+</div>
+<div>
+
+### What will hold up the boards
+
+{{ page_table("docs/part-forecast.md", "What will hold up the boards", cls="tight") }}
+
+### The FPGA and its twin
+
+{{ page_table("docs/part-forecast.md", "A second FPGA for the same pads", cls="tight") }}
 
 </div>
 </div>
