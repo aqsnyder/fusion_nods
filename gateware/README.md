@@ -73,7 +73,7 @@ gateware/
   lays them out (page 36 for all pixels, page 38 for 2 x 2). What it cuts away stands in `CAM_SKIP`. When a row doesn't come in time, a dark one takes its place, so that the heat and the other eye go on.
 - **By day the FPGA wants one camera row more above and one below,** because each pixel is corrected by its neighbours. A camera that sends all its rows has a margin round its picture for that. One that sends a window can only
   choose its rows four at a time, so it sends two more on either side, and `csi_rx/` leaves out the first and the last.
-- **A picture of a camera that has just started isn't shown,** the first 8 by Sony's data sheet. The light meter and the noise reduction don't go by them either.
+- **A picture of a camera that has just started isn't shown,** the first 8 by Sony's data sheet, and the noise reduction doesn't go back to one. Only the light meter goes by them, so that the exposure is right by the time that the wearer sees the first one.
 - The register map is one set of files that makes both the RTL and the firmware's header.
 - Each block runs in simulation before it is used on hardware.
 - Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).

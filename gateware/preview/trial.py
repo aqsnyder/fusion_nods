@@ -22,7 +22,7 @@ STEPS, NOISE, BLACK = 11.3, 1.7, 203                    # of the made-up camera:
 PATTERN = 0.12                                          # electrons by which its pixels always differ
 FLICKER = 300                                           # pixels that are far too bright now and then
 LEVELS = {"quarter moon": 5.0, "starlight": 1.0}        # electrons from the ground
-PICTURES = 48
+PICTURES = 48 + preview.UNSTEADY
 ROW = 3904                                              # bytes: the Pi fills its rows up to a multiple of 64
 
 
@@ -39,7 +39,7 @@ def write(d, rng, pattern):
                 e[r:r + sky.rows, c:c + night.calm.COLS] += rng.poisson(light * LEVELS[name])
             e.ravel()[odd[rng.random(FLICKER) < 0.3]] += 60
             raw = np.full((preview.ROWS, ROW // 2), 0xabcd, np.uint16)                                  # what fills the rows up may be anything
-            raw[:, :preview.COLS] = np.clip(np.rint(e * STEPS + BLACK), 0, 4095).astype(np.uint16) << 4
+            raw[:, :preview.COLS] = np.clip(np.rint(e * STEPS + BLACK + max(27 - 3 * n, 0)), 0, 4095).astype(np.uint16) << 4         # at first the camera isn't steady
             f.write(raw.tobytes())
     for f in files.values():
         f.close()

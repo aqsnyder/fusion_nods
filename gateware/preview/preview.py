@@ -35,6 +35,7 @@ MIDDLE, MOST_LIFT = 90, 24          # brightness, out of 255, to which it brings
 STEPS_MOST = 16                     # of the camera for an electron
 NIGHT_FILTER = 64                   # softens the steps between the 2 x 2 pixels
 SETTLED = 16                        # pictures until the noise reduction has settled
+UNSTEADY = 8                        # pictures after its start until a camera is steady, by Sony's data sheet (docs/low-light.md): they are left out
 LIGHT = (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 1000)
 MIDDLE_VIEW = 40, 14, 10            # points to a degree, more than the screen has, and degrees to the side and up
 
@@ -49,9 +50,9 @@ class Pictures:
             wide = next((w for w in (-(-2 * COLS // k) * k for k in (64, 32, 16, 256, 128, 2)) if size and size % (w * ROWS) == 0), None)       # a row may be filled up
             if not wide:
                 raise SystemExit(f"{f} doesn't hold whole pictures of {COLS} x {ROWS} pixels with two bytes each. Was it taken with --mode {COLS}:{ROWS}:12:U?")
-            self.at += [(f, n * wide * ROWS, wide // 2) for n in range(size // (wide * ROWS))]
+            self.at += [(f, n * wide * ROWS, wide // 2) for n in range(UNSTEADY, size // (wide * ROWS))]
         if len(self.at) < 30:
-            raise SystemExit(f"{len(self.at)} pictures are too few, at least 30 are needed")
+            raise SystemExit(f"{len(self.at)} pictures are too few, at least 30 are needed. The first {UNSTEADY} of each file don't count: the camera isn't steady yet")
         self.up = not any((self._whole(n) & 15).any() for n in (0, len(self) // 2, len(self) - 1))       # the Pi 5 puts the 12 bits at the upper end of the 16
         first, usual = [float(self._whole(n)[::16, ::16].mean()) for n in range(8)], float(self._whole(len(self) // 2)[::16, ::16].mean())
         self.at = self.at[max((n + 1 for n, x in enumerate(first) if abs(x / usual - 1) > 0.02), default=0):]       # those before the camera had its exposure and gain

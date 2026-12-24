@@ -36,6 +36,16 @@ START = 0.15                                            # s until the first pict
 APART = 512                                             # rows and columns by which two pictures' noise can be apart. With 64 the same noise comes back too often and looks like something in the picture
 
 
+def flicker(n, rows, shutter):
+    """How bright each row of picture n is under lamps that flicker 120 times a second. shutter: µs"""
+    wave = np.sin(2 * np.pi * (np.arange(rows)[:, None] / rows * 1.8 + 0.005 * n))
+    return (1 + 0.4 * np.sinc(120 * shutter / 1e6) * wave).astype(np.float32)
+
+
+def recorded(seconds, rate):
+    return int((seconds - START) * rate)
+
+
 def camera():
     """The made-up rpicam-raw."""
     p = argparse.ArgumentParser()
@@ -72,16 +82,15 @@ def camera():
     rng = np.random.default_rng()
     odd = np.random.default_rng(7).integers(0, light.size, 300)                 # pixels that flicker, always the same ones
     pool = rng.standard_normal((int(high) + APART, int(wide) + APART), np.float32)          # each picture's noise is cut out of it at another place: drawing it anew takes five times as long
-    bands, dim = np.arange(int(high))[:, None] / int(high) * 1.8, 0.4 * np.sinc(120 * float(a.shutter) / 1e6) * now["lamps"]          # lamps flicker 120 times a second
     out = sys.stdout.buffer if a.o == "-" else open(a.o, "wb")
-    many = 10**9 if a.t == "0" else int((float(a.t) / 1000 - START) * rate)
+    many = 10**9 if a.t == "0" else recorded(float(a.t) / 1000, rate)
     told, begun = [], time.time()
     with contextlib.suppress(BrokenPipeError):
         for n in range(many):
             if a.o == "-" and (at / "now.json").stat().st_mtime_ns != seen:
                 seen, (light, noise) = (at / "now.json").stat().st_mtime_ns, falls()
-            if dim:
-                lit = light * (1 + dim * np.sin(2 * np.pi * (bands + 0.005 * n))).astype(np.float32)
+            if now["lamps"]:
+                lit = light * flicker(n, int(high), float(a.shutter))
                 noise = np.sqrt(lit + 3)
             else:
                 lit = light
@@ -90,7 +99,7 @@ def camera():
             e += lit if n > 1 else lit / 2                                                                   # two pictures until gain and exposure hold
             e.ravel()[odd[rng.random(len(odd)) < 0.3]] += 60
             e *= np.float32(STEPS * gain / 32)
-            e += np.float32(BLACK + 0.5)
+            e += np.float32(BLACK + 0.5 + max(24 - 3 * n, 0))                                                # Sony calls the first 8 not yet steady: here black sinks to where it belongs
             raw = np.full((int(high), row // 2), 0xabc0, np.uint16)
             raw[:, :int(wide)] = np.clip(e, 0, 4095).astype(np.uint16) << 4
             out.write(raw.tobytes())
@@ -295,8 +304,10 @@ def main(hold, keep):
         s = phone.tap("/take")
         s = phone.until(lambda s: len(s["shots"]) == 3 and s["shots"][2].get("light") is not None, 120)
         third = s["shots"][2]
-        beside, truth = third["against"], float(np.median(np.load(at / "light-other.npy")[4:-4, 4:-4])) * 4e4
-        say(not third["remarks"] and abs(third["measured"][0] / STEPS - 1) < 0.03 and abs(third["light"] / truth - 1) < 0.07 and s["noise"] < 2,
+        # what flickers looks like 2 % more noise, and so like larger steps
+        lamps = np.mean([flicker(n, ROWS, outside.SHUTTER[1] * gain) for n in range(preview.UNSTEADY, recorded(outside.SECONDS[1], 60))], 0)
+        beside, truth = third["against"], float(np.median((np.load(at / "light-other.npy") * lamps)[4:-4, 4:-4])) * 4e4
+        say(not third["remarks"] and abs(third["measured"][0] / STEPS - 1) < 0.04 and abs(third["light"] / truth - 1) < 0.07 and s["noise"] < 2,
             f"taken there: an electron is {third['measured'][0]} steps, half of the picture below {third['light']:.0f} electrons (is {truth:.0f}), the camera's noise {s['noise']}")
         middle, left, right = (int(re.sub(r"\D", "", str(v)) or 0) for v in beside["sharp"][:3])                      # "under 40" counts as 40
         say(beside["number"] == 2 and abs(beside["larger"] - 100 * (LARGER - 1)) < 0.15 and abs(beside["turned"] + 0.4) < 0.1 and min(middle, left) > 70 > right,

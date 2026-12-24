@@ -74,16 +74,17 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## Inside the FPGA
 
-- **Picture path:** both eyes of two goggles, one with each kind of lens, at full size, by day and by starlight, against an exact calculation: no pixel missing, half a brightness step off.
+- **Picture path:** both eyes of two goggles, one with each kind of lens, at full size, by day, by starlight and with a camera missing, against an exact calculation: no pixel missing, half a brightness step off.
 - **Noise reduction and longer exposures:** bit for bit as calculated, also when the memory chip stops.
+- **What a camera sends,** row for row by Sony's data sheet: the picture is cut out of it as it should, also when the camera stops, loses a row or is missing.
 - **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
 - **Size:** 66 % of the chip's logic, 80 % of its memory blocks ([chapter 7](#c-07)).
 
 ## Inside the microcontroller
 
-- **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for less than a third of it.
+- **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for about a third of it.
 - **160 storms** of random buttons, flips, light and broken parts: the picture came back after each, and no part was treated wrongly.
-- **New software:** the plug pulled at 234 moments, 16 kinds of wrong file, a new version that hangs or shows no picture. A version that works always came back.
+- **New software:** the plug pulled at 235 moments, 16 kinds of wrong file, a new version that hangs or shows no picture. A version that works always came back.
 
 </div>
 </div>

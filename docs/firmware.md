@@ -88,7 +88,7 @@ nothing is in use. It counts when all of it has arrived, and is on trial until b
 
 | What goes wrong | What happens | In the simulation |
 |---|---|---|
-| **The plug is pulled,** or the computer stops | The version before starts with the next battery. The update can be sent again at any time | Pulled at 234 moments of an update |
+| **The plug is pulled,** or the computer stops | The version before starts with the next battery. The update can be sent again at any time | Pulled at 235 moments of an update |
 | **Something arrives garbled** | Each piece of 4 KB carries a check, and is asked for once more | With one bad message in a hundred it takes half as long again |
 | **The file doesn't fit:** another board, damaged, a part missing | The goggle refuses it, and the computer says why | 16 kinds |
 | **The new program hangs or crashes** | After five starts the version before is back, by itself | *2.6 s* later |
@@ -118,8 +118,7 @@ turning when all the wobbling of a head is averaged out must be the sensor's own
 ## How it was tried
 
 There are three simulated goggles, each with its cameras, screens, thermal core, lights, battery, motion sensor and a wearer's head. They complain when something is done to a part that its maker doesn't
-allow, such as a supply taken away too early. The cameras go by Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf): the program of before 2026-12-24 took their signals away
-while they were awake, and that was found like this.
+allow, such as a supply taken away too early. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf).
 
 | Simulated goggle | What it is for |
 |---|---|
@@ -133,10 +132,10 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | Question | Answer |
 |---|---|
 | How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
-| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.17 ms* before they are wanted |
+| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.16 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
-| How busy is the processor? | *25 to 33 %* of its time |
-| Does it fit? | 49 of the 116 KB in each of its two places, and 83 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
+| How busy is the processor? | *26 to 34 %* of its time |
+| Does it fit? | 50 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**
@@ -146,6 +145,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - A single flash of light made the next picture ten times too dark.
 - Just after the start the sign promised four times too many hours, because the pack's gauge begins its average with the current of a goggle that is off.
 - The microcontroller has no crystal, and at -40 °C its clock may be *3 % slow*. Then one in nine of the shifts for the noise reduction came too late. Now it keeps time by the pictures of the FPGA, which has a crystal.
+- The cameras lost their signals and supplies while they were awake. Sony wants them to fall asleep first and to finish their picture. That came out when its data sheet turned up (D-99).
 - One wrong bit in what the goggle says of itself stopped an update for good.
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.

@@ -18,7 +18,7 @@ own_numbers = ["2 °"]
 
 **4. Showing.** The rows go straight to the two screens, which run in step with the cameras. [Chapter 7](#c-07) shows what comes out.
 
-If the thermal core is off, still starting or taking its reference picture, the low-light picture carries on without it.
+If the thermal core is off, still starting or taking its reference picture, the low-light picture carries on without it. And if a low-light camera fails, both eyes still get the heat.
 
 A second, much smaller chip minds everything that is not a pixel: the buttons, the exposure, the battery, and switching off when the goggle is flipped up.
 

@@ -148,7 +148,7 @@ To take out noise, the FPGA keeps the last pictures in a memory chip next to it.
 </div>
 <div>
 
-One behind each low-light lens. The front carries only the image sensor. Its back has three quiet supplies and the plug for the camera flex.
+One behind each low-light lens. The front carries only the image sensor. Its back has three quiet supplies and the plug for the camera flex. Lands and supplies agree with Sony's data sheet (Q-50).
 
 The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is switched off. Resistors, capacitors and two diodes do it, so no firmware can get it wrong.
 
@@ -387,7 +387,7 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It is right.** Half a brightness step of 255 off, no pixel missing. Everything is within 0.15 mrad of its place on average, and at the left and right edge within 1.
 
-**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When the memory chip stops, the night picture is only noisier.
+**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When a camera stops, its eye still gets the heat, and the other eye loses nothing (D-99). When the memory chip stops, the night picture is only noisier.
 
 Whether it is fast enough on the real chip, only its maker's design tool can say. That is the next step (Q-15).
 
@@ -446,7 +446,7 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 **It costs hardly anything.** 600 logic cells, no memory and no part. What moves by itself is renewed 30 or 15 times a second and smears over that time. The heat stays as quick as it was.
 
-**It has to be tried on the camera.** Sony describes this way of exposing longer in the data sheets of two sister sensors, not in a public one of this sensor (Q-90).
+**It has to be tried on the camera.** Sony describes this way of exposing longer in the data sheets of two sister sensors, not in this one's (Q-90).
 
 </div>
 
@@ -593,12 +593,13 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 {{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
 
-### Nine mistakes came out, all corrected
+### Ten mistakes came out, all corrected
 
 - The settings were written into the flash every six seconds. After some 2,000 hours that would have worn it out.
 - Erasing an old page of them held up everything for 22 ms, longer than a picture.
 - A single flash of light, such as a shot, made the next picture ten times too dark.
 - Just after the start the battery's sign promised four times too many hours.
+- The cameras lost their signals and supplies while they were awake, which Sony's data sheet rules out. Now they fall asleep first.
 - In great cold its clock runs slow, and the last numbers for each picture came too late. Now it keeps time by the FPGA's pictures.
 - Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a battery whose plug bounces could be taken for the adapter.
 

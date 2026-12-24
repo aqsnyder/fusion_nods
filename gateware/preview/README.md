@@ -27,7 +27,7 @@ It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driv
 
 | In `evenings/2027-01-07/` | |
 |---|---|
-| `dark/` | Without light: a second at the highest gain (`1.raw`), three seconds of longer exposures (`4.raw`), and `dark.json` with black level, noise and pattern for every gain. If it was taken twice, that of 21:05 lies in `dark-210512/` |
+| `dark/` | Without light: a good second at the highest gain (`1.raw`), three and a half of longer exposures (`4.raw`), and `dark.json` with black level, noise and pattern for every gain. If it was taken twice, that of 21:05 lies in `dark-210512/` |
 | `02-meadow-long-1/` | The second place of the evening, called "meadow", with the long lens no. 1 |
 | `1.raw`, `4.raw` in it | 50 pictures of 1/60 s, as the goggle takes them while the head moves, and 40 of four times that, as while it is still. 400 MB together |
 | `about.json` | Lens, gain, black level, time, the sensor's temperature, and what wasn't as it was asked for |
@@ -43,7 +43,7 @@ holds the edges at the five places of sharpness against each other. Where only o
 evenings/2027-01-07/02-window-long-2`. On the simulation's night scene the size was right to 0.1 % between 4 % smaller and 9 % larger, with either kind of lens, from a quarter moon up, with the camera turned by 2 degrees in between,
 and while lamps flickered with the mains. The sharpness was right to 10 % by day and under flickering lamps, and to 20 % at a quarter moon. Where the size isn't sure to 0.15 % it says nothing.
 
-`outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start, now and then a
+`outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start and black not yet where it belongs, now and then a
 picture lost, pixels that flicker, once unplugged. For the lit room its lamps flicker 120 times a second. The trial then does what a thumb would, also in the wrong order and with the cap forgotten, and compares every number on the page
 with what is known. The workflow `gateware` runs it.
 
@@ -58,6 +58,7 @@ rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16500 --gain 3
 ```
 
 That is the sensor's mode with 2 x 2 pixels added, as in the goggle at night, 12 bits unpacked, and a gain at which an electron should give *about 16* steps. `preview.py` measures how many it gives.
+It leaves out the first 8 pictures of each file, because by Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 44) the sensor isn't steady before.
 
 ## `preview.py`, on any computer
 
