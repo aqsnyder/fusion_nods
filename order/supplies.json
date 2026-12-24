@@ -102,6 +102,17 @@
           "status": "not ordered",
           "note": "Measure a core and the kit's adapter card first (Q-28, Q-29).",
           "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md"
+        },
+        {
+          "item": "Screen adapter",
+          "for": "The bench prototype needs 1 for each screen",
+          "qty": "5",
+          "part": "42.0 x 23.1 x 1.6 mm, 4 layers, ENIG, ten 100 ohm pairs",
+          "where": "JLCPCB",
+          "price": "",
+          "status": "not ordered",
+          "note": "Hold the outline beside the kit's connector P3 first (Q-35).",
+          "url": "https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md"
         }
       ]
     },

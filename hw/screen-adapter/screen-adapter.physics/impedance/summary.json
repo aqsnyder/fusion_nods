@@ -1,0 +1,3695 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-24T09:58:05Z",
+ "board": {
+  "file": "screen-adapter.kicad_pcb",
+  "sha256": "8a578561db6d04083dbea4ed0d0aee350d689110dbbc7089d9c3e9b8accc7657",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "d5cd6ae85276da6a4d75884098ecffba31349039",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "screen-adapter.physics.toml",
+  "sha256": "ae78d138ea3c23b1ac20e36b24c88865f658cd2ea3fc25d26e5652c886f0616b"
+ },
+ "command": "kicad-physics all screen-adapter.kicad_pcb",
+ "check": "impedance",
+ "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
+ "status": "ok",
+ "impedance": [
+  {
+   "name": "DSI port 1, D3",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_A_D3_P",
+    "DSI_A_D3_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 14.35,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 11.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.7,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.58,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.275
+     ],
+     "ohm": 108.05,
+     "er_eff": 3.2,
+     "ps_mm": 5.967,
+     "off_pct": 8.1,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 107.09,
+     "er_eff": 3.172,
+     "ps_mm": 5.941,
+     "off_pct": 7.1,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.16,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.14,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.24,
+     "ohm": 100.98,
+     "er_eff": 3.047,
+     "ps_mm": 5.822,
+     "off_pct": 1.0,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.14,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 101.51,
+     "er_eff": 3.055,
+     "ps_mm": 5.831,
+     "off_pct": 1.5,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.02,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "pour_mm": [
+      0.3
+     ],
+     "ohm": 98.75,
+     "er_eff": 3.004,
+     "ps_mm": 5.781,
+     "off_pct": -1.3,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.02,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "ohm": 99.09,
+     "er_eff": 3.019,
+     "ps_mm": 5.795,
+     "off_pct": -0.9,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 0.9,
+   "ohm": 98.34,
+   "delay_ps": 78.1,
+   "low_ohm": 97.22,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_A_D3_P": 14.35,
+    "DSI_A_D3_N": 14.35
+   },
+   "skew_mm": 0.0,
+   "skew_ps": 0.0,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line1_DSI_port_1__D3.png"
+  },
+  {
+   "name": "DSI port 1, D0",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_A_D0_P",
+    "DSI_A_D0_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 15.03,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 11.23,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.86,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.13,
+     "ohm": 96.69,
+     "er_eff": 2.889,
+     "ps_mm": 5.669,
+     "off_pct": -3.3,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.7,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.24,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.16,
+     "ohm": 101.15,
+     "er_eff": 2.926,
+     "ps_mm": 5.706,
+     "off_pct": 1.2,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.275
+     ],
+     "ohm": 108.05,
+     "er_eff": 3.2,
+     "ps_mm": 5.967,
+     "off_pct": 8.1,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 107.09,
+     "er_eff": 3.172,
+     "ps_mm": 5.941,
+     "off_pct": 7.1,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.21,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 103.47,
+     "er_eff": 2.948,
+     "ps_mm": 5.728,
+     "off_pct": 3.5,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.16,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 99.83,
+     "er_eff": 2.914,
+     "ps_mm": 5.694,
+     "off_pct": -0.2,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.22,
+     "ohm": 106.98,
+     "er_eff": 2.989,
+     "ps_mm": 5.767,
+     "off_pct": 7.0,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.05,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 94.87,
+     "er_eff": 2.875,
+     "ps_mm": 5.656,
+     "off_pct": -5.1,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 0.9,
+   "ohm": 98.34,
+   "delay_ps": 81.8,
+   "low_ohm": 94.87,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_A_D0_P": 15.07,
+    "DSI_A_D0_N": 14.99
+   },
+   "skew_mm": 0.08,
+   "skew_ps": 0.5,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line2_DSI_port_1__D0.png"
+  },
+  {
+   "name": "DSI port 1, CLK",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_A_CLK_P",
+    "DSI_A_CLK_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 15.61,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 11.88,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 1.01,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.13,
+     "ohm": 96.69,
+     "er_eff": 2.889,
+     "ps_mm": 5.669,
+     "off_pct": -3.3,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.7,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.275
+     ],
+     "ohm": 108.05,
+     "er_eff": 3.2,
+     "ps_mm": 5.967,
+     "off_pct": 8.1,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 107.09,
+     "er_eff": 3.172,
+     "ps_mm": 5.941,
+     "off_pct": 7.1,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.2,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 103.47,
+     "er_eff": 2.948,
+     "ps_mm": 5.728,
+     "off_pct": 3.5,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.16,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 99.83,
+     "er_eff": 2.914,
+     "ps_mm": 5.694,
+     "off_pct": -0.2,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.22,
+     "ohm": 106.98,
+     "er_eff": 2.989,
+     "ps_mm": 5.767,
+     "off_pct": 7.0,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.05,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 94.87,
+     "er_eff": 2.875,
+     "ps_mm": 5.656,
+     "off_pct": -5.1,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.03,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.17,
+     "ohm": 102.36,
+     "er_eff": 2.937,
+     "ps_mm": 5.717,
+     "off_pct": 2.4,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 0.9,
+   "ohm": 98.34,
+   "delay_ps": 85.1,
+   "low_ohm": 94.87,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_A_CLK_P": 15.57,
+    "DSI_A_CLK_N": 15.65
+   },
+   "skew_mm": 0.08,
+   "skew_ps": 0.5,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line3_DSI_port_1__CLK.png"
+  },
+  {
+   "name": "DSI port 1, D1",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_A_D1_P",
+    "DSI_A_D1_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 16.29,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 13.23,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.7,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.27,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.17,
+     "ohm": 95.66,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.3,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.275
+     ],
+     "ohm": 108.05,
+     "er_eff": 3.2,
+     "ps_mm": 5.967,
+     "off_pct": 8.1,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 107.09,
+     "er_eff": 3.172,
+     "ps_mm": 5.941,
+     "off_pct": 7.1,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.16,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.14,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.14,
+     "ohm": 92.08,
+     "er_eff": 2.939,
+     "ps_mm": 5.719,
+     "off_pct": -7.9,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "ohm": 97.53,
+     "er_eff": 2.998,
+     "ps_mm": 5.776,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.11,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 96.65,
+     "er_eff": 2.987,
+     "ps_mm": 5.765,
+     "off_pct": -3.4,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 101.51,
+     "er_eff": 3.055,
+     "ps_mm": 5.831,
+     "off_pct": 1.5,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 93.41,
+     "er_eff": 2.952,
+     "ps_mm": 5.731,
+     "off_pct": -6.6,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 0.9,
+   "ohm": 98.34,
+   "delay_ps": 89.2,
+   "low_ohm": 92.08,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_A_D1_P": 16.28,
+    "DSI_A_D1_N": 16.3
+   },
+   "skew_mm": 0.02,
+   "skew_ps": 0.1,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line4_DSI_port_1__D1.png"
+  },
+  {
+   "name": "DSI port 1, D2",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_A_D2_P",
+    "DSI_A_D2_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 16.87,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 8.86,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 5.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.7,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.275
+     ],
+     "ohm": 108.05,
+     "er_eff": 3.2,
+     "ps_mm": 5.967,
+     "off_pct": 8.1,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 107.09,
+     "er_eff": 3.172,
+     "ps_mm": 5.941,
+     "off_pct": 7.1,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.2,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 96.65,
+     "er_eff": 2.987,
+     "ps_mm": 5.765,
+     "off_pct": -3.4,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 87.16,
+     "er_eff": 2.898,
+     "ps_mm": 5.678,
+     "off_pct": -12.8,
+     "on_target": false
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.16,
+     "ohm": 94.59,
+     "er_eff": 2.964,
+     "ps_mm": 5.743,
+     "off_pct": -5.4,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 93.41,
+     "er_eff": 2.952,
+     "ps_mm": 5.731,
+     "off_pct": -6.6,
+     "on_target": true
+    },
+    {
+     "n": 12,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 85.2,
+     "er_eff": 2.883,
+     "ps_mm": 5.664,
+     "off_pct": -14.8,
+     "on_target": false
+    },
+    {
+     "n": 13,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 101.08,
+     "er_eff": 3.031,
+     "ps_mm": 5.807,
+     "off_pct": 1.1,
+     "on_target": true
+    },
+    {
+     "n": 14,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 101.51,
+     "er_eff": 3.055,
+     "ps_mm": 5.831,
+     "off_pct": 1.5,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 0.9,
+   "ohm": 98.34,
+   "delay_ps": 92.4,
+   "low_ohm": 85.2,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_A_D2_P": 16.86,
+    "DSI_A_D2_N": 16.88
+   },
+   "skew_mm": 0.02,
+   "skew_ps": 0.1,
+   "off_mm": 0.18,
+   "allowed_mm": 5.0,
+   "plot": "line5_DSI_port_1__D2.png"
+  },
+  {
+   "name": "DSI port 2, D3",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_B_D3_P",
+    "DSI_B_D3_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 9.09,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 2.69,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 1.43,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 1.41,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.13,
+     "ohm": 96.69,
+     "er_eff": 2.889,
+     "ps_mm": 5.669,
+     "off_pct": -3.3,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.54,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.49,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.25,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.5,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 107.29,
+     "er_eff": 3.177,
+     "ps_mm": 5.946,
+     "off_pct": 7.3,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.19,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.16,
+     "ohm": 101.15,
+     "er_eff": 2.926,
+     "ps_mm": 5.706,
+     "off_pct": 1.2,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 99.83,
+     "er_eff": 2.914,
+     "ps_mm": 5.694,
+     "off_pct": -0.2,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.11,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 96.43,
+     "er_eff": 2.963,
+     "ps_mm": 5.741,
+     "off_pct": -3.6,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.11,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 103.47,
+     "er_eff": 2.948,
+     "ps_mm": 5.728,
+     "off_pct": 3.5,
+     "on_target": true
+    },
+    {
+     "n": 12,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.22,
+     "ohm": 106.98,
+     "er_eff": 2.989,
+     "ps_mm": 5.767,
+     "off_pct": 7.0,
+     "on_target": true
+    },
+    {
+     "n": 13,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "ohm": 104.46,
+     "er_eff": 2.959,
+     "ps_mm": 5.738,
+     "off_pct": 4.5,
+     "on_target": true
+    },
+    {
+     "n": 14,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.39,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 104.53,
+     "er_eff": 3.098,
+     "ps_mm": 5.871,
+     "off_pct": 4.5,
+     "on_target": true
+    },
+    {
+     "n": 15,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 101.08,
+     "er_eff": 3.031,
+     "ps_mm": 5.807,
+     "off_pct": 1.1,
+     "on_target": true
+    },
+    {
+     "n": 16,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.4,
+     "ohm": 106.19,
+     "er_eff": 3.152,
+     "ps_mm": 5.922,
+     "off_pct": 6.2,
+     "on_target": true
+    },
+    {
+     "n": 17,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 18,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "pour_mm": [
+      0.25
+     ],
+     "ohm": 98.49,
+     "er_eff": 2.995,
+     "ps_mm": 5.773,
+     "off_pct": -1.5,
+     "on_target": true
+    },
+    {
+     "n": 19,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.05,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 94.87,
+     "er_eff": 2.875,
+     "ps_mm": 5.656,
+     "off_pct": -5.1,
+     "on_target": true
+    },
+    {
+     "n": 20,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.01,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.375
+     ],
+     "ohm": 97.38,
+     "er_eff": 2.991,
+     "ps_mm": 5.769,
+     "off_pct": -2.6,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 1.02,
+   "ohm": 97.22,
+   "delay_ps": 46.5,
+   "low_ohm": 94.87,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_B_D3_P": 9.11,
+    "DSI_B_D3_N": 9.08
+   },
+   "skew_mm": 0.03,
+   "skew_ps": 0.2,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line6_DSI_port_2__D3.png"
+  },
+  {
+   "name": "DSI port 2, D0",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_B_D0_P",
+    "DSI_B_D0_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 8.81,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 2.52,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 1.59,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.13,
+     "ohm": 96.69,
+     "er_eff": 2.889,
+     "ps_mm": 5.669,
+     "off_pct": -3.3,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 1.43,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.49,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.25,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.5,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 107.29,
+     "er_eff": 3.177,
+     "ps_mm": 5.946,
+     "off_pct": 7.3,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.18,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 99.83,
+     "er_eff": 2.914,
+     "ps_mm": 5.694,
+     "off_pct": -0.2,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.139,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "ohm": 102.36,
+     "er_eff": 3.0,
+     "ps_mm": 5.778,
+     "off_pct": 2.4,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 96.43,
+     "er_eff": 2.963,
+     "ps_mm": 5.741,
+     "off_pct": -3.6,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 103.47,
+     "er_eff": 2.948,
+     "ps_mm": 5.728,
+     "off_pct": 3.5,
+     "on_target": true
+    },
+    {
+     "n": 12,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.22,
+     "ohm": 106.98,
+     "er_eff": 2.989,
+     "ps_mm": 5.767,
+     "off_pct": 7.0,
+     "on_target": true
+    },
+    {
+     "n": 13,
+     "layer": "F.Cu",
+     "width_mm": 0.139,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "ohm": 100.71,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": 0.7,
+     "on_target": true
+    },
+    {
+     "n": 14,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.39,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 104.53,
+     "er_eff": 3.098,
+     "ps_mm": 5.871,
+     "off_pct": 4.5,
+     "on_target": true
+    },
+    {
+     "n": 15,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 101.08,
+     "er_eff": 3.031,
+     "ps_mm": 5.807,
+     "off_pct": 1.1,
+     "on_target": true
+    },
+    {
+     "n": 16,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.4,
+     "ohm": 106.19,
+     "er_eff": 3.152,
+     "ps_mm": 5.922,
+     "off_pct": 6.2,
+     "on_target": true
+    },
+    {
+     "n": 17,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 18,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "pour_mm": [
+      0.25
+     ],
+     "ohm": 98.49,
+     "er_eff": 2.995,
+     "ps_mm": 5.773,
+     "off_pct": -1.5,
+     "on_target": true
+    },
+    {
+     "n": 19,
+     "layer": "F.Cu",
+     "width_mm": 0.127,
+     "length_mm": 0.05,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.12,
+     "ohm": 94.87,
+     "er_eff": 2.875,
+     "ps_mm": 5.656,
+     "off_pct": -5.1,
+     "on_target": true
+    },
+    {
+     "n": 20,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.01,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.375
+     ],
+     "ohm": 97.38,
+     "er_eff": 2.991,
+     "ps_mm": 5.769,
+     "off_pct": -2.6,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 1.02,
+   "ohm": 97.22,
+   "delay_ps": 44.8,
+   "low_ohm": 94.87,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_B_D0_P": 8.76,
+    "DSI_B_D0_N": 8.85
+   },
+   "skew_mm": 0.08,
+   "skew_ps": 0.5,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line7_DSI_port_2__D0.png"
+  },
+  {
+   "name": "DSI port 2, CLK",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_B_CLK_P",
+    "DSI_B_CLK_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 8.65,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 3.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 2.13,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.49,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.33,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.25,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.5,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 107.29,
+     "er_eff": 3.177,
+     "ps_mm": 5.946,
+     "off_pct": 7.3,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.21,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.2,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 96.65,
+     "er_eff": 2.987,
+     "ps_mm": 5.765,
+     "off_pct": -3.4,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 96.43,
+     "er_eff": 2.963,
+     "ps_mm": 5.741,
+     "off_pct": -3.6,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 87.16,
+     "er_eff": 2.898,
+     "ps_mm": 5.678,
+     "off_pct": -12.8,
+     "on_target": false
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.16,
+     "ohm": 94.59,
+     "er_eff": 2.964,
+     "ps_mm": 5.743,
+     "off_pct": -5.4,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 93.41,
+     "er_eff": 2.952,
+     "ps_mm": 5.731,
+     "off_pct": -6.6,
+     "on_target": true
+    },
+    {
+     "n": 12,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.1,
+     "ohm": 85.2,
+     "er_eff": 2.883,
+     "ps_mm": 5.664,
+     "off_pct": -14.8,
+     "on_target": false
+    },
+    {
+     "n": 13,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.4,
+     "ohm": 106.19,
+     "er_eff": 3.152,
+     "ps_mm": 5.922,
+     "off_pct": 6.2,
+     "on_target": true
+    },
+    {
+     "n": 14,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 15,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.39,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 104.53,
+     "er_eff": 3.098,
+     "ps_mm": 5.871,
+     "off_pct": 4.5,
+     "on_target": true
+    },
+    {
+     "n": 16,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 101.08,
+     "er_eff": 3.031,
+     "ps_mm": 5.807,
+     "off_pct": 1.1,
+     "on_target": true
+    },
+    {
+     "n": 17,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 101.51,
+     "er_eff": 3.055,
+     "ps_mm": 5.831,
+     "off_pct": 1.5,
+     "on_target": true
+    },
+    {
+     "n": 18,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "pour_mm": [
+      0.25
+     ],
+     "ohm": 98.49,
+     "er_eff": 2.995,
+     "ps_mm": 5.773,
+     "off_pct": -1.5,
+     "on_target": true
+    },
+    {
+     "n": 19,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.01,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.375
+     ],
+     "ohm": 97.38,
+     "er_eff": 2.991,
+     "ps_mm": 5.769,
+     "off_pct": -2.6,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 1.02,
+   "ohm": 98.34,
+   "delay_ps": 44.1,
+   "low_ohm": 85.2,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_B_CLK_P": 8.68,
+    "DSI_B_CLK_N": 8.62
+   },
+   "skew_mm": 0.07,
+   "skew_ps": 0.4,
+   "off_mm": 0.18,
+   "allowed_mm": 5.0,
+   "plot": "line8_DSI_port_2__CLK.png"
+  },
+  {
+   "name": "DSI port 2, D1",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_B_D1_P",
+    "DSI_B_D1_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 9.31,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 3.3,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 2.76,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.49,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.25,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.5,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 107.29,
+     "er_eff": 3.177,
+     "ps_mm": 5.946,
+     "off_pct": 7.3,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.23,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 96.43,
+     "er_eff": 2.963,
+     "ps_mm": 5.741,
+     "off_pct": -3.6,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.17,
+     "ohm": 95.66,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.3,
+     "on_target": true
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "ohm": 97.53,
+     "er_eff": 2.998,
+     "ps_mm": 5.776,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.11,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.18,
+     "ohm": 96.65,
+     "er_eff": 2.987,
+     "ps_mm": 5.765,
+     "off_pct": -3.4,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 101.51,
+     "er_eff": 3.055,
+     "ps_mm": 5.831,
+     "off_pct": 1.5,
+     "on_target": true
+    },
+    {
+     "n": 12,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.09,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.15,
+     "ohm": 93.41,
+     "er_eff": 2.952,
+     "ps_mm": 5.731,
+     "off_pct": -6.6,
+     "on_target": true
+    },
+    {
+     "n": 13,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "ohm": 99.09,
+     "er_eff": 3.019,
+     "ps_mm": 5.795,
+     "off_pct": -0.9,
+     "on_target": true
+    },
+    {
+     "n": 14,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.4,
+     "ohm": 106.19,
+     "er_eff": 3.152,
+     "ps_mm": 5.922,
+     "off_pct": 6.2,
+     "on_target": true
+    },
+    {
+     "n": 15,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 16,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.39,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 104.53,
+     "er_eff": 3.098,
+     "ps_mm": 5.871,
+     "off_pct": 4.5,
+     "on_target": true
+    },
+    {
+     "n": 17,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 101.08,
+     "er_eff": 3.031,
+     "ps_mm": 5.807,
+     "off_pct": 1.1,
+     "on_target": true
+    },
+    {
+     "n": 18,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "pour_mm": [
+      0.25
+     ],
+     "ohm": 98.49,
+     "er_eff": 2.995,
+     "ps_mm": 5.773,
+     "off_pct": -1.5,
+     "on_target": true
+    },
+    {
+     "n": 19,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.01,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.375
+     ],
+     "ohm": 97.38,
+     "er_eff": 2.991,
+     "ps_mm": 5.769,
+     "off_pct": -2.6,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 1.02,
+   "ohm": 98.34,
+   "delay_ps": 48.0,
+   "low_ohm": 93.41,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_B_D1_P": 9.35,
+    "DSI_B_D1_N": 9.28
+   },
+   "skew_mm": 0.07,
+   "skew_ps": 0.4,
+   "off_mm": 0,
+   "allowed_mm": 5.0,
+   "plot": "line9_DSI_port_2__D1.png"
+  },
+  {
+   "name": "DSI port 2, D2",
+   "status": "ok",
+   "kind": "pair",
+   "nets": [
+    "DSI_B_D2_P",
+    "DSI_B_D2_N"
+   ],
+   "target_ohm": 100.0,
+   "tolerance_pct": 10.0,
+   "length_mm": 9.83,
+   "rows": [
+    {
+     "n": 1,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 3.4,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 2,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 3.1,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 97.22,
+     "er_eff": 2.972,
+     "ps_mm": 5.751,
+     "off_pct": -2.8,
+     "on_target": true
+    },
+    {
+     "n": 3,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.49,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.65,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 108.43,
+     "er_eff": 3.214,
+     "ps_mm": 5.98,
+     "off_pct": 8.4,
+     "on_target": true
+    },
+    {
+     "n": 4,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.25,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.5,
+     "pour_mm": [
+      0.35
+     ],
+     "ohm": 107.29,
+     "er_eff": 3.177,
+     "ps_mm": 5.946,
+     "off_pct": 7.3,
+     "on_target": true
+    },
+    {
+     "n": 5,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.24,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "ohm": 98.34,
+     "er_eff": 3.009,
+     "ps_mm": 5.786,
+     "off_pct": -1.7,
+     "on_target": true
+    },
+    {
+     "n": 6,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.22,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 97.53,
+     "er_eff": 2.98,
+     "ps_mm": 5.758,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 7,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.21,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "ohm": 97.53,
+     "er_eff": 2.998,
+     "ps_mm": 5.776,
+     "off_pct": -2.5,
+     "on_target": true
+    },
+    {
+     "n": 8,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.16,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.11,
+     "ohm": 87.16,
+     "er_eff": 2.898,
+     "ps_mm": 5.678,
+     "off_pct": -12.8,
+     "on_target": false
+    },
+    {
+     "n": 9,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.15,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.16,
+     "ohm": 94.59,
+     "er_eff": 2.964,
+     "ps_mm": 5.743,
+     "off_pct": -5.4,
+     "on_target": true
+    },
+    {
+     "n": 10,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 96.43,
+     "er_eff": 2.963,
+     "ps_mm": 5.741,
+     "off_pct": -3.6,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.39,
+     "pour_mm": [
+      0.2
+     ],
+     "ohm": 104.53,
+     "er_eff": 3.098,
+     "ps_mm": 5.871,
+     "off_pct": 4.5,
+     "on_target": true
+    },
+    {
+     "n": 12,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "pour_mm": [
+      0.225
+     ],
+     "ohm": 101.08,
+     "er_eff": 3.031,
+     "ps_mm": 5.807,
+     "off_pct": 1.1,
+     "on_target": true
+    },
+    {
+     "n": 13,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.4,
+     "ohm": 106.19,
+     "er_eff": 3.152,
+     "ps_mm": 5.922,
+     "off_pct": 6.2,
+     "on_target": true
+    },
+    {
+     "n": 14,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.08,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.26,
+     "ohm": 102.0,
+     "er_eff": 3.064,
+     "ps_mm": 5.839,
+     "off_pct": 2.0,
+     "on_target": true
+    },
+    {
+     "n": 15,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.21,
+     "pour_mm": [
+      0.25
+     ],
+     "ohm": 98.49,
+     "er_eff": 2.995,
+     "ps_mm": 5.773,
+     "off_pct": -1.5,
+     "on_target": true
+    },
+    {
+     "n": 16,
+     "layer": "F.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.06,
+     "planes": [
+      {
+       "layer": "In1.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 101.51,
+     "er_eff": 3.055,
+     "ps_mm": 5.831,
+     "off_pct": 1.5,
+     "on_target": true
+    },
+    {
+     "n": 17,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.02,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.2,
+     "pour_mm": [
+      0.325
+     ],
+     "ohm": 98.09,
+     "er_eff": 2.997,
+     "ps_mm": 5.775,
+     "off_pct": -1.9,
+     "on_target": true
+    },
+    {
+     "n": 18,
+     "layer": "B.Cu",
+     "width_mm": 0.15,
+     "length_mm": 0.01,
+     "planes": [
+      {
+       "layer": "In2.Cu",
+       "net": "GND",
+       "side": "above",
+       "mm": 0.12
+      }
+     ],
+     "gap_mm": 0.19,
+     "pour_mm": [
+      0.375
+     ],
+     "ohm": 97.38,
+     "er_eff": 2.991,
+     "ps_mm": 5.769,
+     "off_pct": -2.6,
+     "on_target": true
+    }
+   ],
+   "vias": 2,
+   "notes": [
+    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
+   ],
+   "at_holes_mm": 1.02,
+   "ohm": 98.34,
+   "delay_ps": 51.0,
+   "low_ohm": 87.16,
+   "high_ohm": 108.43,
+   "net_mm": {
+    "DSI_B_D2_P": 9.87,
+    "DSI_B_D2_N": 9.8
+   },
+   "skew_mm": 0.07,
+   "skew_ps": 0.4,
+   "off_mm": 0.16,
+   "allowed_mm": 5.0,
+   "plot": "line10_DSI_port_2__D2.png"
+  }
+ ],
+ "impedance_since": {
+  "record": "2026-12-24T09:42:45Z",
+  "board_changed": true,
+  "impedance": [
+   {
+    "name": "DSI port 1, D3",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 1, D0",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 1, CLK",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 1, D1",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 1, D2",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 2, D3",
+    "change": "same",
+    "was_ohm": 97.22,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 2, D0",
+    "change": "same",
+    "was_ohm": 97.22,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 2, CLK",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 2, D1",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   },
+   {
+    "name": "DSI port 2, D2",
+    "change": "same",
+    "was_ohm": 98.34,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
+}

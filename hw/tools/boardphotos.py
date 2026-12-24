@@ -32,7 +32,7 @@ CLI = os.environ.get('KICAD_CLI', 'kicad-cli')
 BOARDS = {
     'main-board': 'Main board (A)', 'sensor-board': 'Camera sensor board (B), two', 'display-board': 'Screen board (D), two',
     'ui-board': 'Button and infrared driver board (F)', 'battery-board': 'Battery board (E)',
-    'thermal-adapter': 'Thermal adapter (C), bench only', 'thermal-flex': 'Thermal flex', 'camera-flex': 'Camera flex, two',
+    'thermal-adapter': 'Thermal adapter (C), bench only', 'screen-adapter': 'Screen adapter, bench only', 'thermal-flex': 'Thermal flex', 'camera-flex': 'Camera flex, two',
     'led-boards': 'Infrared light boards, three',
 }
 RENDER = 1500, 2400      # pixels a side of KiCad's picture, before it is cut to the board: most boards, wide boards

@@ -1,0 +1,104 @@
+# Circuit checks of the screen adapter, for kicad-spice. U1 and U2 run on TI's own models (spice-models/models.toml says where to
+# get them). What the screen board asks for: 5.15 to 5.5 V, never above, and *about 1.5 A for 2 ms* while its store fills
+# (hw/display-board/README.md).
+
+libraries = ["spice-models"]
+
+# --- The electronic fuse with a bench supply in front of it and a screen board behind it ------------------------------------------
+# The leads of the supply count as 0.1 ohm, so VIN shows the current: 0.1 V below 5.3 V is 1 A.
+
+[[circuit]]
+name = "Electronic fuse and screen board"
+refs = ["J3", "JP1", "C1", "U1", "R1", "R2", "C2", "R4", "R5", "D1", "JP3", "J2"]
+sources = { "/Screen supply/VEXT" = 5.3, "SCREEN_ON" = "PULSE(0 3 1m 1u 1u 24m 200m)" }
+params = { iload = "0.6", ton = "15m", tshort = "1" }
+values = { C1 = "0.7u", C2 = "4u" }                       # ceramics at 5 V, *estimated*
+parasitic = [{ pin = "JP1.1", ohm = 0.1 }]
+
+  # On at 1 ms into an empty store, a white picture from 15 ms on, off at 25 ms
+  [[circuit.analysis]]
+  name = "On, a white picture, off"
+  type = "tran"
+  step = 2e-6
+  stop = 0.04
+  max_step = 2e-6
+  probes = ["SCREEN_ON", "VIN", "VPOD"]
+  checks = [
+    { probe = "VIN", measure = "min", from = 1e-3, to = 14e-3, min = 5.14 },               # 1.6 A at most while the store fills
+    { probe = "VPOD", measure = "min", from = 12e-3, to = 24.9e-3, min = 5.15 },
+    { probe = "VPOD", measure = "max", max = 5.5 },
+    { probe = "VPOD", measure = "final", max = 4.3 },                # under 4.36 V the screen board shuts its screen down
+  ]
+
+  # The supply jumps to 12 V while the screen shows a picture
+  [[circuit.analysis]]
+  name = "12 V by mistake"
+  type = "tran"
+  step = 2e-6
+  stop = 0.03
+  max_step = 2e-6
+  sources = { "/Screen supply/VEXT" = "PWL(0 5.3 20m 5.3 20.2m 12)" }
+  probes = ["VIN", "VPOD"]
+  checks = [
+    { probe = "VPOD", measure = "max", max = 5.8 },                  # the board's converters stand 6 V
+    { probe = "VPOD", measure = "final", max = 4.3 },                # open: the same
+  ]
+
+  # The cable's 5 V shorted to ground through 0.1 ohm at 20 ms
+  [[circuit.analysis]]
+  name = "Short circuit in the cable"
+  type = "tran"
+  step = 2e-6
+  stop = 0.03
+  max_step = 2e-6
+  params = { tshort = "20m" }
+  probes = ["VIN", "VPOD"]
+  checks = [
+    { probe = "VIN", measure = "min", from = 25e-3, min = 5.05 },    # 2.5 A at most, a few milliseconds later
+    { probe = "VPOD", measure = "final", max = 0.5 },
+  ]
+
+# --- The four slow lines -----------------------------------------------------------------------------------------------------------
+# The kit pulls these lines up to 1.8 V with 10 kohm (its schematics, page 7: R210, R211, R224, R225), a wire from the FMC card may add
+# another 10 kohm, and the FPGA adds 18 to 47 kohm while it configures itself. R8 and R9 have to win: below 0.63 V the screen board surely
+# stays off (hw/display-board, U1).
+
+[[circuit]]
+name = "Enable and reset while the FPGA configures itself"
+refs = ["R8", "R9"]
+spice = """
+Vio nio 0 1.89
+Rp1 nio n_POD_EN 18k
+Rp2 nio n_POD_RST_N 18k
+Rkit1 nio n_POD_EN 9.9k
+Rkit2 nio n_POD_RST_N 9.9k
+Rfmc1 nio n_POD_EN 9.9k
+Rfmc2 nio n_POD_RST_N 9.9k
+"""
+
+  [[circuit.analysis]]
+  name = "Strongest pull-ups, highest 1.8 V"
+  type = "op"
+  probes = ["POD_EN", "POD_RST_N"]
+  checks = [
+    { probe = "POD_EN", measure = "v", max = 0.45 },
+    { probe = "POD_RST_N", measure = "v", max = 0.45 },
+  ]
+
+[[circuit]]
+name = "1.8 V for the pull-ups"
+refs = ["U2", "C3", "C4", "R6", "R7"]
+sources = { "+3V3" = "PWL(0 0 1m 0 2m 3.3)", "POD_SDA" = 0, "POD_SCL" = 0 }
+values = { C3 = "0.8u", C4 = "0.8u" }
+
+  # Both I2C lines held low: the most it ever has to give
+  [[circuit.analysis]]
+  name = "The kit switched on"
+  type = "tran"
+  step = 1e-6
+  stop = 0.01
+  probes = ["+3V3", "+1V8"]
+  checks = [
+    { probe = "+1V8", measure = "final", min = 1.71, max = 1.89 },
+    { probe = "+1V8", measure = "max", max = 1.89 },
+  ]

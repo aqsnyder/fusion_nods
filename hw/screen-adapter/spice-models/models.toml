@@ -1,0 +1,62 @@
+# Models for screen-adapter.spice.toml. TI's model files are not in the repository, because their terms do not say they
+# may be passed on. Fetch them once, into the folder ti/ (.gitignore keeps them out):
+#   https://www.ti.com/lit/zip/SLVMA73  ->  ti/tps25200_trans.lib    (rev. A, 2014)
+#   https://www.ti.com/lit/zip/SBVM840  ->  ti/TLV75518P_TRANS.lib   (2018)
+# One change: TI writes "exclusive or" as ^, which ngspice reads as a power. In that folder:
+#   sed -i -E 's/\) (>) (\{?[A-Za-z0-9.]+\}?) +\^ +/) \1 \2 != /' tps25200_trans.lib
+
+[models."TPS25200DRVR"]
+kind = "subckt"
+file = "ti/tps25200_trans.lib"
+name = "TPS25200_TRANS"
+pins = [7, 4, 6, 3, 2, 1, 5]               # PWPD EN IN FAULT_B ILIM OUT GND
+
+[models."TLV75518PDBVR"]
+kind = "subckt"
+file = "ti/TLV75518P_TRANS.lib"
+name = "TLV75518P_TRANS"
+pins = [3, 2, 1, 5, 4]                     # EN GND VIN VOUT NC
+
+# The screen board behind its cable, seen from the 5 V: 60 mohm of cable and contacts, its switch, a store of 440 uF, and what
+# its converters draw once POD_EN is up: `iload` from `ton` on, as long as there are more than 4 V. From `tshort` on the cable is
+# shorted through 0.1 ohm.
+[models."20682-030E-02"]
+kind = "subckt"
+name = "SCREENBOARD"
+pins = [26, 27, 28, 4, 9, 22]              # VPOD VPOD VPOD GND GND GND
+placeholder = "the screen board: its store of 440 uF behind 0.1 ohm, and a constant current while it runs"
+spice = '''
+.subckt SCREENBOARD a b c g h i
+Ra a v 0.18
+Rb b v 0.18
+Rc c v 0.18
+Rg g i 1m
+Rh h i 1m
+Rs v s 0.05
+Cs s i 440u IC=0
+Vt t 0 PWL(0 0 {ton} 0 {ton+1m} {iload})
+Bl s i I = V(t) * (0.5 + 0.5*tanh((V(s,i)-4)*10))
+Vx x 0 PWL(0 0 {tshort} 0 {tshort+10u} 1)
+Bx v i I = V(x) * V(v,i) / 0.1
+.ends
+'''
+
+# Shunts: JP1 on EXT, JP2 on ON
+[models."61300311121"]
+kind = "short"
+pins = [1, 2]
+
+[models."cut: LED off"]
+kind = "short"
+
+[models."150060GS75000"]
+kind = "subckt"
+name = "LEDG"
+pins = [2, 1]                              # A K
+placeholder = "a green LED, about 3.0 V at 2 mA"
+spice = '''
+.subckt LEDG a k
+.model G D(IS=1e-24 N=2.3 RS=8)
+D1 a k G
+.ends
+'''

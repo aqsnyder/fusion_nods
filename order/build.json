@@ -52,6 +52,13 @@
       "units": 1,
       "unit": "board",
       "note": "For the bench prototype. In the goggle the thermal flex takes its place."
+    },
+    {
+      "name": "Screen adapter",
+      "project": "hw/screen-adapter",
+      "units": 1,
+      "unit": "board",
+      "note": "For the bench prototype, one for each screen on the development kit. The goggle has none."
     }
   ],
   "spares": {
