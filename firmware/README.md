@@ -1,6 +1,6 @@
 # Firmware
 
-The program of the STM32G474 on board A (D-45): everything that is not a pixel. It is plain C for the bare chip, without the chip maker's library or an operating system (D-86), and it
+The program of the STM32G474 on board A (D-45), or of its twin on the same pads, the STM32G473 (D-88): everything that is not a pixel. It is plain C for the bare chip, without the chip maker's library or an operating system (D-86), and it
 runs on a computer too, against a simulated goggle. The finished program runs there as well, on a simulated chip. **No real chip has run it yet.** What the wearer gets from
 it, and what came out of the simulation: [docs/firmware.md](../docs/firmware.md).
 

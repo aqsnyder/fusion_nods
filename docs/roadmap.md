@@ -54,7 +54,7 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 
 ### 1A: buy the prototype parts
 
-- [ ] Ti180 J484 development kit (75 week factory lead time; stock is the risk).
+- [ ] Ti180 J484 development kit. DigiKey had 10 on 2026-12-14 and 6 on 2026-12-24, and the factory takes 75 weeks. If they are gone, the [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye (D-88).
 - [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
 - [ ] IMX585 mono MIPI module and a 6 mm f/1.0 M16 lens (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
@@ -138,7 +138,7 @@ From section 14 of the study, brought up to the wide layout.
 | 1 | The Boson+ is a single $5,580 part with no spare, and distributor stock is thin | Board C and the gateware are proven on a Boson 320 first (THM-4) |
 | 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
 | 3 | The 6 mm f/1.0 board lens may be soft wide open, or focus infrared elsewhere | One sample on a bought module before anything depends on it (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
-| 4 | Ti180 factory lead time is 75 weeks | Buy the kit now and loose devices early |
+| 4 | Ti180 factory lead time is 75 weeks | Buy the kit and loose devices early. The Topaz Tz170 fits the same pads, and its kit does for the bench (D-88) |
 | 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *8 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, [longer exposures](picture-path.md#longer-exposures-while-the-head-is-still) more while the head is still. SiOnyx's camera would be a better sensor (D-81). Heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |
 | 6 | The screen's documentation is confidential and informal, and sequencing errors kill screens | Buy a spare; sequence in hardware (PWR-3) |
 | 7 | Alignment between the eyes | Electronic per-eye trim (DSP-6); each pod slides on two ground pins |

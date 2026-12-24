@@ -27,10 +27,10 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 | Block | Parts | Notes |
 |---|---|---|
-| FPGA | U1 Efinix TI180J484I3 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes. The industrial grade, for a die of -40 to 100 °C. Its memory port stops at 2.5 Gbit/s per pin (the commercial C4 reaches 3.0), its MIPI blocks at the same 2.5 |
+| FPGA | U1 Efinix TI180J484I3 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes. The industrial grade, for a die of -40 to 100 °C. Its memory port stops at 2.5 Gbit/s per pin (the commercial C4 reaches 3.0), its MIPI blocks at the same 2.5. The Topaz TZ170J484I3 fits the same pads ([part forecast](../../docs/part-forecast.md#a-second-fpga-for-the-same-pads), D-88) |
 | Memory | U2 ISSI IS43LQ32256B, LPDDR4 x32, 8 Gbit | Both channels share the address bus, as the FPGA's controller wants. The clock passes channel A's balls, then B's |
 | Configuration | U3 W25Q128JW, 1.8 V quad flash | The microcontroller can also load the FPGA and program the flash through the FPGA's JTAG |
-| Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA |
+| Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA. The STM32G473CEU6 is the same chip without a timer that isn't used, and can be bought (D-88) |
 | Motion | U5 LSM6DSV16X | SPI to U4 |
 | Clock | X1 27 MHz, U22 LMK1C1102 | One copy to the PLLs at the FPGA's front edge, one to those at the rear. 27 MHz since 2026-12-23: the cameras' timing needs 148.5 MHz, which the FPGA can't make from 25 in one step (D-74, [clocks](../../docs/processing.md#clocks)) |
 | USB-C | J2, U20 TS3USB30E | One socket. U20 connects it to the microcontroller, or to the thermal core's own USB when `USB_SEL` is high. Sink, 5 V only |

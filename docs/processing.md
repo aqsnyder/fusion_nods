@@ -19,7 +19,8 @@ the [study](01-architecture-study.md). Requirements: LAT-1 to LAT-5, SYS-3, SYS-
 | Loaded from | Its own flash chip | Its own flash |
 | Updated | On the bench over JTAG | On the bench over its debug pads or USB-C. For both in the closed goggle: Q-93 |
 
-The prototype uses the TI180J484C-DK development kit ($825, 75 week factory lead time). The custom main board
+The prototype uses the TI180J484C-DK development kit ($825, 75 week factory lead time). Chip and kit have a sister on the same pads, in case they
+are sold out: the Topaz Tz170 ([part forecast](part-forecast.md#a-second-fpga-for-the-same-pads), D-88). The custom main board
 uses the same device in the same package (D-32), so the gateware carries over. The J484 package has four hard MIPI receivers and four
 hard transmitters, each of four lanes at up to 2.5 Gbit/s ([datasheet](https://www.efinixinc.com/docs/titanium180-ds-v3.5.pdf)). Two
 cameras use two receivers, two screens use all four transmitters. Efinix has a
