@@ -166,6 +166,6 @@ trims the heat with the buttons (REG-2).
 
 - [ ] Bought screen module lit from its seller's driver board; ghosts, sharpness and view judged by eye (Q-21).
 - [ ] Screen supplies and their sequence on board D captured on a scope with no screen fitted.
-- [ ] Screen driven over MIPI DSI from the development kit with a test pattern (Q-35).
+- [ ] Screen driven over MIPI DSI from the development kit, through the [screen adapter](bench.md#what-plugs-in-where), with a test pattern.
 - [ ] Night brightness range and any internal panel delay measured (Q-14).
 - [ ] Magnification checked against the unaided eye.

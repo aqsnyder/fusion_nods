@@ -485,7 +485,7 @@ struct Micro {
       if (k == 0 && channel == 1) volts = port_volts(LIGHT_TEMP);
       else if (k == 0 && channel == 2) volts = port_volts(BATTERY) * 40.2 / 140.2;
       else if (k == 0 && channel == 3) volts = port_get(CDONE) ? 1.8 : 0.02;
-      else if (k == 1 && channel == 10) { volts = port_get(SYS_PG) ? 1.8 : 0.02; port = F; n = 1; }
+      else if (k == 1 && channel == 10 && !w.bought) { volts = port_get(SYS_PG) ? 1.8 : 0.02; port = F; n = 1; }
       else bad("ADC%d measures at channel %d", k + 1, channel);
       if (mode(port, n) != 3) bad("ADC%d measures a pin that isn't set to it", k + 1);
       a.done = now() + (sampled[s & 7] + 12.5) / f;
@@ -614,7 +614,7 @@ struct Micro {
       case REG(TIM2, TIM, CCR4): reg[REG(TIM2, TIM, SR)] &= ~TIM_SR_CC4IF; return v;
       case REG(RCC, RCC, CR): if (v & RCC_CR_PLLON) { until(pll_ready); v |= RCC_CR_PLLRDY; } return v;
       case REG(GPIOC, GPIO, IDR): return (uint32_t)(!w.keys[0] << 13 | !w.keys[1] << 14 | !w.keys[2] << 15);
-      case REG(GPIOF, GPIO, IDR): return !w.on_usb;
+      case REG(GPIOF, GPIO, IDR): if (w.bought) bad("a pin is read that leads to the crystal"); return !w.on_usb;
       case REG(SPI1, SPI, SR): return spi_state(0);
       case REG(SPI2, SPI, SR): return spi_state(1);
       case REG(SPI1, SPI, DR): return spi_get(0);

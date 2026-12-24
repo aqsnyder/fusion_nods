@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-23T09:41:51Z",
+ "generated": "2026-12-24T11:08:19Z",
  "schematic": {
   "file": "thermal-flex.kicad_sch",
-  "sha256": "d7b85526d4536f17856bbbeb85ea04e1a15e29792485fefebbf991f772eb99d0",
+  "sha256": "959a98b9bc2254626415b73d9779a155ef3fd4f73be7bf5b843a8db97331866a",
   "files": [
    "thermal-flex.kicad_sch",
    "flex.kicad_sch",
@@ -17,8 +17,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
-   "dirty": true
+   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "dirty": false
   }
  },
  "sidecar": {
@@ -142,7 +142,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-22T13:26:34Z",
+  "record": "2026-12-24T11:05:25Z",
   "changed": [
    "the schematic"
   ],

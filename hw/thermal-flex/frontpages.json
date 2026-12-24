@@ -33,12 +33,12 @@
   ],
   "labels": {
     "J1": [
-      "CORE",
-      "Thermal core connector (Hirose DF40C-80DS)"
+      null,
+      "Thermal core"
     ],
     "J2": [
-      "BOARD A",
-      "Tail for board A's FH26 connector (copper only)"
+      null,
+      "Board A"
     ]
   },
   "positions": "Path, bends and stiffeners follow the goggle model (Onshape, part FN-205).",

@@ -27,7 +27,7 @@ The goggle hangs in front of the eyes on a standard helmet mount and flips up wh
 
 It is drawn for any climate and for 20 m of water, and a hunter can aim with it through a rifle's red dot sight. The yardstick is the AN/PVS-31A, the goggle of US special operations forces: [chapter 10](#c-10) compares the two line by line.
 
-It is Aaron Snyder's own project, for personal use. All of it is designed from scratch: the housing, nine circuit boards, the lens in front of the eye, and the way it goes together.
+It is Aaron Snyder's own project, for personal use. All of it is designed from scratch: the housing, ten circuit boards, the lens in front of the eye, and the way it goes together.
 
 </div>
 <div>
@@ -47,7 +47,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 ## Where it stands
 
 - The goggle is a full CAD model of {{ count("part numbers") }} part numbers, with the real layouts of its circuit boards.
-- All nine boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
+- All ten boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
 - The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond. Its noise reduction is worth 8 times the light in clear starlight, and 20 times while the head is still.
 - The microcontroller's program is written too, and runs on a simulated chip in a simulated goggle. New software for both chips goes in through the battery's socket, without opening the goggle.
 - A finished goggle is measured by photographs through its eyepieces, so that both eyes and the heat line up.

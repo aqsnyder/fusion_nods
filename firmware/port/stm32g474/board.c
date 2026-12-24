@@ -132,15 +132,15 @@ void port_set(enum port_out what, bool on) {
 }
 
 /* SYS_PG and CDONE rise to 1.8 V, and at a supply of 3.3 V this chip needs 1.92 V for a sure high (data sheet DS12288, I/O static characteristics).
- * So they are measured */
+ * So they are measured. The bench has neither SYS_PG nor the multiplexer: a crystal hangs on their pins there */
 bool port_get(enum port_in what) {
     switch (what) {
     case KEY_FRONT: return !is_high(GPIOC, 13);
     case KEY_REAR: return !is_high(GPIOC, 14);
     case KEY_LOWER: return !is_high(GPIOC, 15);
-    case SYS_PG: return measure(ADC2, 10) > 0.9f;
+    case SYS_PG: return BOARD == BENCH || measure(ADC2, 10) > 0.9f;
     case CDONE: return measure(ADC1, 3) > 0.9f;
-    default: return !is_high(GPIOF, 0);         /* the multiplexer pulls it down while it takes its second input */
+    default: return BOARD == BENCH || !is_high(GPIOF, 0);           /* the multiplexer pulls it down while it takes its second input */
     }
 }
 

@@ -1,0 +1,90 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-24T10:57:34Z",
+ "schematic": {
+  "file": "screen-adapter.kicad_sch",
+  "sha256": "9eb98b8e8c9c8ab4dc2a18437637b4d043b64bc66a24c1fa66493b03f91b8a58",
+  "files": [
+   "screen-adapter.kicad_sch",
+   "connectors.kicad_sch",
+   "supply.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "be0e067a6fd0d2730f637dc4723561dffee895e7",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "screen-adapter.spice.toml",
+  "sha256": "63a7e7f4b4600ffbf43884c3e7e0d76e06bc259252b89ee0a17a7f5f22ec3967"
+ },
+ "models_sha256": "81c77bc381c221dcb9b6a756400e99ecb8c02e704592e719bb28715a80482d6b",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run screen-adapter.kicad_sch",
+ "circuit": "1.8 V for the pull-ups",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C3",
+  "C4",
+  "R6",
+  "R7",
+  "U2"
+ ],
+ "models": {
+  "U2": "TLV75518PDBVR"
+ },
+ "placeholders": {},
+ "left_out": {},
+ "boundary": [],
+ "nodes": {
+  "+3V3": "n_3V3",
+  "+1V8": "n_1V8",
+  "POD_SDA": "n_POD_SDA",
+  "POD_SCL": "n_POD_SCL",
+  "unconnected-(U2-NC-Pad4)": "n_unconnected_U2_NC_Pad4"
+ },
+ "analyses": [
+  {
+   "name": "The kit switched on",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+1V8",
+     "measure": "final",
+     "min": 1.71,
+     "max": 1.89,
+     "value": 1.83415874,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "+1V8",
+     "measure": "max",
+     "max": 1.89,
+     "value": 1.83627472,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-24T10:56:15Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

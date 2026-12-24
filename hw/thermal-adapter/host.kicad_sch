@@ -3150,7 +3150,7 @@
 		)
 		(uuid "6526abd3-7a3b-5944-80a3-b5f64a10d21e")
 	)
-	(text_box "HOST PIN MAP\nPCLK is on a clock-capable pin of bank 3B (GPIOR_P_24_CLK11_P). The map follows the\nboard's routing; it is the HOST table in gen/design.py, with the FPGA ball for every pin, and\nthe README has it as a table for the gateware."
+	(text_box "HOST PIN MAP\nPCLK is on a clock-capable pin of bank 3B (GPIOR_P_20_CLK15_P). The map follows the\nboard's routing; it is the HOST table in gen/design.py, with the FPGA ball for every pin, and\nthe README has it as a table for the gateware."
 		(exclude_from_sim no)
 		(at 121.92 243.84 0)
 		(size 96.52 10.83)
@@ -6050,7 +6050,7 @@
 			)
 		)
 	)
-	(global_label "HOST_PWR_EN"
+	(global_label "HOST_SYNC_DIR"
 		(shape output)
 		(at 284.48 85.09 0)
 		(effects
@@ -6059,7 +6059,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b6b7591e-e11b-5310-890c-2585bcc0c244")
+		(uuid "9689f1fd-76bb-5e58-ba3a-0f4ffd5470eb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 85.09 0)
 			(hide yes)
@@ -6096,8 +6096,8 @@
 			)
 		)
 	)
-	(global_label "HOST_RESET_N"
-		(shape output)
+	(global_label "HOST_EXT_SYNC"
+		(shape bidirectional)
 		(at 284.48 87.63 0)
 		(effects
 			(font
@@ -6105,7 +6105,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e3ca0a27-1a19-54de-b689-1715b1478162")
+		(uuid "190a3c03-a13f-5b73-a993-e00f0bc02190")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 87.63 0)
 			(hide yes)
@@ -6119,7 +6119,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D14"
+	(global_label "HOST_D0"
 		(shape input)
 		(at 243.84 92.71 180)
 		(effects
@@ -6128,7 +6128,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8e46f343-50e9-5fb0-a019-9590100881c6")
+		(uuid "199effbd-eccd-5ba1-a110-4bb37c8ddbc5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 92.71 180)
 			(hide yes)
@@ -6142,8 +6142,8 @@
 			)
 		)
 	)
-	(global_label "HOST_UART_RX"
-		(shape output)
+	(global_label "HOST_VALID"
+		(shape input)
 		(at 284.48 92.71 0)
 		(effects
 			(font
@@ -6151,7 +6151,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c806dd64-087d-52a7-a08d-d1db4161ddfb")
+		(uuid "d62c2460-0b7d-5936-9611-5b35f35d5df1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 92.71 0)
 			(hide yes)
@@ -6165,7 +6165,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D5"
+	(global_label "HOST_D1"
 		(shape input)
 		(at 243.84 95.25 180)
 		(effects
@@ -6174,7 +6174,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b2c7d7a2-1787-55c5-a586-4b9e7f15d2f7")
+		(uuid "5b80d581-fbd0-551a-926f-82e06b1f54fc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 95.25 180)
 			(hide yes)
@@ -6188,7 +6188,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D8"
+	(global_label "HOST_HSYNC"
 		(shape input)
 		(at 284.48 95.25 0)
 		(effects
@@ -6197,7 +6197,7 @@
 			)
 			(justify left)
 		)
-		(uuid "248e5f1c-e262-5cc3-8688-7522f51e796b")
+		(uuid "5b2a5a70-8f42-558b-afdd-8e6d80b9210b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 95.25 0)
 			(hide yes)
@@ -6211,7 +6211,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D7"
+	(global_label "HOST_D11"
 		(shape input)
 		(at 243.84 100.33 180)
 		(effects
@@ -6220,7 +6220,7 @@
 			)
 			(justify right)
 		)
-		(uuid "232acbac-bf2f-52ac-99de-3c7da1fe43d5")
+		(uuid "e802f18e-fc00-5b6d-b661-db128be65069")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 100.33 180)
 			(hide yes)
@@ -6234,7 +6234,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D4"
+	(global_label "HOST_D3"
 		(shape input)
 		(at 284.48 100.33 0)
 		(effects
@@ -6243,7 +6243,7 @@
 			)
 			(justify left)
 		)
-		(uuid "adbdc06b-a21e-5c69-a6f3-ea3c251f0e20")
+		(uuid "bf865b7e-6764-58b3-b36c-5227c63ee0d7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 100.33 0)
 			(hide yes)
@@ -6257,7 +6257,7 @@
 			)
 		)
 	)
-	(global_label "HOST_UART_TX"
+	(global_label "HOST_D15"
 		(shape input)
 		(at 243.84 102.87 180)
 		(effects
@@ -6266,7 +6266,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bace35da-a042-54a3-9168-f91cdac5a1da")
+		(uuid "f8a1f0c0-feca-50bf-b398-ffa7ce4c29f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 102.87 180)
 			(hide yes)
@@ -6280,7 +6280,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D13"
+	(global_label "HOST_D9"
 		(shape input)
 		(at 284.48 102.87 0)
 		(effects
@@ -6289,7 +6289,7 @@
 			)
 			(justify left)
 		)
-		(uuid "55bc3ccd-0ffc-55bd-a207-2f115b28b1b2")
+		(uuid "43347123-e790-516e-bb34-abdefb4fb048")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 102.87 0)
 			(hide yes)
@@ -6303,7 +6303,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D12"
+	(global_label "HOST_PCLK"
 		(shape input)
 		(at 243.84 107.95 180)
 		(effects
@@ -6312,7 +6312,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c18b6f50-0a22-5743-adbb-aa6c1bf436fa")
+		(uuid "eed9b40f-ce55-57d2-a7e0-fdb47ff7e70e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 107.95 180)
 			(hide yes)
@@ -6326,7 +6326,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D10"
+	(global_label "HOST_D6"
 		(shape input)
 		(at 284.48 107.95 0)
 		(effects
@@ -6335,7 +6335,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2b36894e-0d4f-5523-9d02-eac86d53ca0c")
+		(uuid "486c063f-2c77-5c5a-ae93-c9e0f7ce5f1c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 107.95 0)
 			(hide yes)
@@ -6349,7 +6349,7 @@
 			)
 		)
 	)
-	(global_label "HOST_VSYNC"
+	(global_label "HOST_D2"
 		(shape input)
 		(at 243.84 110.49 180)
 		(effects
@@ -6358,7 +6358,7 @@
 			)
 			(justify right)
 		)
-		(uuid "031d9110-35e1-5dbd-89b3-668b7f13e1aa")
+		(uuid "50c99f0f-d9db-5a1d-af65-50f467691e61")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 110.49 180)
 			(hide yes)
@@ -6372,7 +6372,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D2"
+	(global_label "HOST_VSYNC"
 		(shape input)
 		(at 284.48 110.49 0)
 		(effects
@@ -6381,7 +6381,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5f226683-7edf-5324-a7a3-b9dc7115c597")
+		(uuid "50575d38-df95-56b6-ad04-075cfbfadb70")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 110.49 0)
 			(hide yes)
@@ -6395,7 +6395,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D6"
+	(global_label "HOST_D10"
 		(shape input)
 		(at 243.84 115.57 180)
 		(effects
@@ -6404,7 +6404,7 @@
 			)
 			(justify right)
 		)
-		(uuid "da1bc3dc-0958-5686-8513-d0a559848a2e")
+		(uuid "8ff02724-22ef-5b47-b2f8-5c984f0fd8dd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 115.57 180)
 			(hide yes)
@@ -6418,7 +6418,7 @@
 			)
 		)
 	)
-	(global_label "HOST_PCLK"
+	(global_label "HOST_D12"
 		(shape input)
 		(at 284.48 115.57 0)
 		(effects
@@ -6427,7 +6427,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e47a6fcd-dddb-5e0f-bb21-5ac1a9964071")
+		(uuid "6e716cdf-352d-5134-bdcf-eabf3e26a43a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 115.57 0)
 			(hide yes)
@@ -6441,7 +6441,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D9"
+	(global_label "HOST_D13"
 		(shape input)
 		(at 243.84 118.11 180)
 		(effects
@@ -6450,7 +6450,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e3b73251-fb0e-557e-bf77-c6cd2c2e478e")
+		(uuid "d64e62eb-64d4-553d-bc0e-5c3c529e4392")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 118.11 180)
 			(hide yes)
@@ -6464,7 +6464,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D15"
+	(global_label "HOST_UART_TX"
 		(shape input)
 		(at 284.48 118.11 0)
 		(effects
@@ -6473,7 +6473,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8bbbb536-9d6d-50a4-9278-7e1020673f85")
+		(uuid "86f09a60-7b10-5d32-a728-5fcc3ab8607f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 118.11 0)
 			(hide yes)
@@ -6487,7 +6487,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D3"
+	(global_label "HOST_D4"
 		(shape input)
 		(at 243.84 123.19 180)
 		(effects
@@ -6496,7 +6496,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2839a529-5788-5679-8dea-96f033b1e398")
+		(uuid "b0f5b101-cc75-5784-8a87-7a909367bf52")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 123.19 180)
 			(hide yes)
@@ -6510,7 +6510,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D11"
+	(global_label "HOST_D7"
 		(shape input)
 		(at 284.48 123.19 0)
 		(effects
@@ -6519,7 +6519,7 @@
 			)
 			(justify left)
 		)
-		(uuid "505c2069-dc1e-58b0-a4a8-77ecdc2089a8")
+		(uuid "c0e21a4c-bbd5-5dd0-b15f-5441f8462158")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 123.19 0)
 			(hide yes)
@@ -6533,8 +6533,8 @@
 			)
 		)
 	)
-	(global_label "HOST_HSYNC"
-		(shape input)
+	(global_label "HOST_PWR_EN"
+		(shape output)
 		(at 243.84 125.73 180)
 		(effects
 			(font
@@ -6542,7 +6542,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9b0c0005-6439-5be4-8b12-2e84aa1abe62")
+		(uuid "19ad2cd7-9efe-5010-a256-ed3c345a8b97")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 125.73 180)
 			(hide yes)
@@ -6556,7 +6556,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D1"
+	(global_label "HOST_D5"
 		(shape input)
 		(at 284.48 125.73 0)
 		(effects
@@ -6565,7 +6565,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ad4ee5be-3f8b-5bd4-ae5c-f35972220daa")
+		(uuid "0c07967b-d038-5cf9-b19f-75c16c28071a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 125.73 0)
 			(hide yes)
@@ -6579,8 +6579,8 @@
 			)
 		)
 	)
-	(global_label "HOST_VALID"
-		(shape input)
+	(global_label "HOST_RESET_N"
+		(shape output)
 		(at 243.84 130.81 180)
 		(effects
 			(font
@@ -6588,7 +6588,7 @@
 			)
 			(justify right)
 		)
-		(uuid "38661cb2-c3c7-5cf7-9c81-a61744c592a6")
+		(uuid "f9dfbc60-c116-5817-8f93-d32679e6345f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 130.81 180)
 			(hide yes)
@@ -6602,7 +6602,7 @@
 			)
 		)
 	)
-	(global_label "HOST_D0"
+	(global_label "HOST_D8"
 		(shape input)
 		(at 284.48 130.81 0)
 		(effects
@@ -6611,7 +6611,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c3e01dc7-cdce-5879-9b1d-10cb63854c57")
+		(uuid "14545ff8-186d-5c08-9257-ede6cb20bb58")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 130.81 0)
 			(hide yes)
@@ -6625,8 +6625,8 @@
 			)
 		)
 	)
-	(global_label "HOST_EXT_SYNC"
-		(shape bidirectional)
+	(global_label "HOST_UART_RX"
+		(shape output)
 		(at 243.84 133.35 180)
 		(effects
 			(font
@@ -6634,7 +6634,7 @@
 			)
 			(justify right)
 		)
-		(uuid "19063884-279d-5bfc-986d-83f52cbfc1e7")
+		(uuid "5dda9455-a5b7-54d4-ba4d-79ebfdd35c03")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 243.84 133.35 180)
 			(hide yes)
@@ -6648,8 +6648,8 @@
 			)
 		)
 	)
-	(global_label "HOST_SYNC_DIR"
-		(shape output)
+	(global_label "HOST_D14"
+		(shape input)
 		(at 284.48 133.35 0)
 		(effects
 			(font
@@ -6657,7 +6657,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8c9a57bb-3df0-5aa8-8798-6aa7657f6c76")
+		(uuid "7d4b1a75-a58f-574a-831d-61cd406f8a2b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 133.35 0)
 			(hide yes)

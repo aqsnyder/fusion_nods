@@ -30,7 +30,7 @@ Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0
 | Order | highest at `+1V1` from 0.0405 s | 710 mV | at most 0.9 | same | ✓ |
 | Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-23 09:31 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-24 11:06 UTC (the schematic changed since).
 
 ## Order
 
@@ -225,14 +225,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `a7226506a871f370…` |
-| Schematic commit | `4f31ecaa46fb` |
+| Schematic checksum (SHA-256, all sheets) | `158247f3dda1500f…` |
+| Schematic commit | `9a7930035a2c` |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `933738fd989fdc2a…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-23 14:19 UTC |
-| Command | `kicad-spice run hw/main-board/main-board.kicad_sch` |
+| Run at | 2026-12-24 11:09 UTC |
+| Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

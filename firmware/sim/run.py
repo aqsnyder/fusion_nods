@@ -60,12 +60,14 @@ C = sorted([*ROOT.glob("app/*.c"), *ROOT.glob("drivers/*.c"), *ROOT.glob("loader
 CPP = [HERE / "main.cpp", HERE / "world.cpp"]
 CHIP = {"loader": ROOT / "build/loader.bin", "program_a": ROOT / "build/goggle_a.bin", "program_b": ROOT / "build/goggle_b.bin",
         "loader_symbols": WORK / "loader.txt", "symbols": WORK / "goggle.txt"}
+KIT = {"bench": ROOT / "build/bench/goggle.bin", "bench_a": ROOT / "build/bench/goggle_a.bin", "bench_b": ROOT / "build/bench/goggle_b.bin",
+       "loader_symbols": WORK / "bench_loader.txt", "symbols": WORK / "bench_goggle.txt", "bought": 1}
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
 LARGEST = 6_262_080             # bytes of a bitstream for the Ti180, by its data sheet
 UNITS = {"calibration.bin": g.Unit(), "other.bin": g.OTHER}             # what the calibrations are of
-TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash",
+TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash",
          "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
@@ -140,13 +142,13 @@ def build_chip():
     except ImportError:
         raise SystemExit("Unicorn is missing: pip install unicorn")
     there = pathlib.Path(unicorn.__file__).parent
-    elves = program.build()
-    names = {n: program.run("arm-none-eabi-nm", e) for n, e in elves.items()}
-    ram = [sorted(x for x in names[n].splitlines() if x.startswith("2000")) for n in ("goggle_a", "goggle_b")]
-    if ram[0] != ram[1]:
-        raise SystemExit("the variables of the two programs don't lie at the same places")
-    CHIP["loader_symbols"].write_text(names["loader"])
-    CHIP["symbols"].write_text(names["goggle_a"])
+    for board, files in (("BOARD_A", CHIP), ("BENCH", KIT)):
+        names = {n: program.run("arm-none-eabi-nm", e) for n, e in program.build(board).items()}
+        ram = [sorted(x for x in names[n].splitlines() if x.startswith("2000")) for n in ("goggle_a", "goggle_b")]
+        if ram[0] != ram[1]:
+            raise SystemExit("the variables of the two programs don't lie at the same places")
+        files["loader_symbols"].write_text(names["loader"])
+        files["symbols"].write_text(names["goggle_a"])
     first, use = build_first()
     objects, new = compiled(WORK / "chip", [*C, *CPP], ["-O2", "-DCHIP", f"-I{there / 'include'}", *use])
     if new or not (WORK / "chip/sim").exists():
@@ -311,6 +313,8 @@ def one(test):
         args = args | {"part": way, "parts": 4}
     if name == "bench":
         args = args | {"bench": ROOT / "build/goggle.bin"}
+    if name == "kit":
+        args = args | KIT
     if name in ("pulled", "again"):
         args = args | {"save" if name == "pulled" else "keep": where / "keep.bin"}
     if chip and name == "again":

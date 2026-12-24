@@ -1105,7 +1105,7 @@
 				)
 				(uuid "f407a9e5-8e3b-5975-bf4f-c439e3545c58")
 			)
-			(table_cell "39 way 0.3 mm flex to board A (bottom side, leaves downward)"
+			(table_cell "Flex to board A"
 				(exclude_from_sim no)
 				(at 166.37 139.065 0)
 				(size 26.67 3.175)

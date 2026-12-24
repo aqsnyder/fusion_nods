@@ -127,6 +127,7 @@ allow, such as a supply taken away too early.
 | The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,337 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
+The version for the [bench](bench.md#what-is-different-from-the-goggle), where the chip sits on a bought board without a battery and with one eye, runs in the third: from its first start to an update.
 
 | Question | Answer |
 |---|---|
@@ -156,7 +157,8 @@ All of this is a simulation, and its parts behave as their makers describe them,
 
 - **Two signals reach the chip at 1.8 V,** where a 3.3 V input of this chip needs [at least 1.9 V](https://community.st.com/stm32-mcus-products-25/stm32g4-i-o-input-high-level-voltage-129545):
   "supplies are good" and "FPGA is loaded". Both pins can measure voltages as well, so the program does that. The board stays as it is.
-- **The update on real parts** (Q-97): above all, whether the FPGA goes from its first design to a big one as its maker describes it. That can be tried on the development kit.
+- **The update on real parts** (Q-97): above all, whether the FPGA goes from its first design to a big one as its maker describes it. That can be tried on the development kit,
+  with [the bench's program and wires](bench.md).
 - **The screens' start-up commands and most of the camera's** come from data sheets that may not be passed on. They stay out of the repository and are added when the calibration of a goggle is made (D-87).
   The simulation uses stand-ins.
 - How the motion sensor lies on the board (Q-94), whether the buttons' times and the angle of the flip suit a wearer (Q-95), and from which picture on a camera uses a new exposure (Q-96).

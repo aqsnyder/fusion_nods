@@ -9,11 +9,11 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | USB: connector to the protection (pair) | 90 | 127.1 | +41.2 | 4.6 | 4.6 | 5.0 | ok |
 | USB: protection to the core (pair) | 90 | 90.1 | +0.1 | 29.7 | 3.7 | 4.0 | ok |
 | Pixel clock, core side | – | 71.3 | – | 8.0 | – | – | no target |
-| Pixel clock, host side | – | 71.3 | – | 13.3 | – | – | no target |
+| Pixel clock, host side | – | 71.3 | – | 12.6 | – | – | no target |
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
-No line has moved since the record of 2026-12-22 13:54 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-24 08:45 UTC (same board file).
 
 ## USB: connector to the protection
 
@@ -88,27 +88,27 @@ No line has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 |  |  |
 |---|---|
 | Nets | `HOST_PCLK` |
-| Length | 13.3 mm |
-| Delay | 72 ps along the tracks |
-| Vias | 1, not in the numbers; nor are 1.3 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
+| Length | 12.6 mm |
+| Delay | 66 ps along the tracks |
+| Vias | 1, not in the numbers; nor are 1.4 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
 
 | # | Layer | Its plane | Width (mm) | Pour beside it (mm) | Length (mm) | Ω |
 |---|---|---|---|---|---|---|
-| 1 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | – | 10.6 | 71.3 |
-| 2 | B.Cu | In2.Cu (`GND`) 0.2 mm above | 0.15 | – | 1.4 | 71.3 |
+| 1 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | – | 10.4 | 71.3 |
+| 2 | B.Cu | In2.Cu (`GND`) 0.2 mm above | 0.15 | – | 0.7 | 71.3 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b` |
+| Board commit | `b60011d9838ddaa9ac24fe09452dec0a3391048a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `5ad07e2a00ff4ae4…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `ac09dbbb631a53fc…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-23 09:37:54 UTC |
+| Run at | 2026-12-24 08:55:16 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |
 
 ## Reader notes

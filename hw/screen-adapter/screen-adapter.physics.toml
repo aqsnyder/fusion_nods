@@ -1,0 +1,127 @@
+# Physics checks of the screen adapter, for kicad-physics. There is no converter on it, so there are no switching loops.
+# The screen board takes up to 0.6 A at 5.3 V: an all-white picture at full brightness (hw/display-board/README.md).
+
+mesh = 0.25
+margin = 1.5                                       # the tool widens it where the result still moves
+
+[rails]
+temp_C = 45
+
+[[rail]]
+name = "VEXT: header of the bench supply to the source jumper"
+from = ["J3:2"]
+to = ["JP1:1"]
+current_A = 0.6
+max_drop_mV = 5
+
+[[rail]]
+name = "+5V_KIT: the kit's pin 3 to the source jumper"             # the long way, round the connector's end
+from = ["J1:3"]
+to = ["JP1:3"]
+current_A = 0.6
+max_drop_mV = 20
+
+[[rail]]
+name = "VIN: source jumper to the electronic fuse"
+from = ["JP1:2"]
+to = ["U1:6"]
+current_A = 0.6
+max_drop_mV = 10
+
+[[rail]]
+name = "VPOD: electronic fuse to the cable's three contacts"
+from = ["U1:1"]
+loads = { "J2:26" = 0.2, "J2:27" = 0.2, "J2:28" = 0.2 }
+max_drop_mV = 10
+mesh = 0.1
+
+[[rail]]
+name = "GND: the cable's shell back to the bench supply"
+from = ["J2:MP"]
+to = ["J3:1", "J3:3"]
+current_A = 0.6
+max_drop_mV = 5
+
+[[rail]]
+name = "+3V3: the kit's pin 1 to the 1.8 V regulator"
+from = ["J1:1"]
+to = ["U2:1"]
+current_A = 0.02
+max_drop_mV = 2
+
+# The DSI pairs, 100 ohm differential, 0.9 Gbit/s a lane. Off target where their halves part: at the kit's connector, at the
+# change of layer and between the pads of the cable connector's shell.
+[[line]]
+name = "DSI port 1, D3"
+pair = ["DSI_A_D3_P", "DSI_A_D3_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 1, D0"
+pair = ["DSI_A_D0_P", "DSI_A_D0_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 1, CLK"
+pair = ["DSI_A_CLK_P", "DSI_A_CLK_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 1, D1"
+pair = ["DSI_A_D1_P", "DSI_A_D1_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 1, D2"
+pair = ["DSI_A_D2_P", "DSI_A_D2_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 2, D3"
+pair = ["DSI_B_D3_P", "DSI_B_D3_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 2, D0"
+pair = ["DSI_B_D0_P", "DSI_B_D0_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 2, CLK"
+pair = ["DSI_B_CLK_P", "DSI_B_CLK_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 2, D1"
+pair = ["DSI_B_D1_P", "DSI_B_D1_N"]
+ohm = 100
+allow_mm = 5
+
+[[line]]
+name = "DSI port 2, D2"
+pair = ["DSI_B_D2_P", "DSI_B_D2_N"]
+ohm = 100
+allow_mm = 5
+
+[returns]
+max_listed = 0
+
+# U1 0.6 A through *90 mohm*, U2 20 mA at (3.3 - 1.8) V
+[thermal]
+mesh = 0.5
+
+[[heat]]
+name = "White picture without end, on the bench at 30 C"
+watts = { "U1" = 0.035, "U2" = 0.03, "D1" = 0.01 }
+rails = true
+ambient_C = 30
+h_W_m2K = 8
+max_C = 60

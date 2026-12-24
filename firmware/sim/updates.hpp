@@ -585,4 +585,53 @@ static int bench() {
   expect(s > 0 && s < 2.5 && w.titanium.loaded == 1 && place_label(0)->slot == 0, "goggle.bin on a new board, whose FPGA loads the big design by itself: both eyes see after %.2f s", s);
   return w.finish();
 }
+
+// The bench of docs/bench.md: the program that build.py makes for it, on a bought board, wired to the FPGA's development kit. No battery, nothing
+// that says how the supplies are, and nothing of the right eye. Then an update, which is trusted although only the left eye sees
+static int kit() {
+  Set b(2);
+  b.program[0] = file(given["bench_a"]);
+  b.program[1] = file(given["bench_b"]);
+  Connected w;
+  w.light[0] = w.light[1] = 8;
+  w.battery.plugged = false;
+  w.camera[1].deaf = true;
+  w.screen[1].bus.powered = [] { return false; };
+  auto left = [&] { return w.drawing(0) && w.fpga.sending(0); };
+  w.start();
+  w.run(0.2);
+  w.press(3, 1.2);
+  double s = w.until(left, 5);
+  expect(s > 0 && s < 1.5, "a bought board and the development kit: the left eye sees after %.2f s", s);
+  w.run(6);
+  std::string line = w.Goggle::line();
+  expect(left() && w.core.alive() && line.find("RIGHT OUT") != line.npos && line.find("USB") != line.npos, "heat is there too, and the line says how things are [%s]", line.c_str());
+  w.press(3, 1.2);
+  s = w.until([&] { return !w.pin[PWR_EN]; }, 3);
+  expect(s > 0 && s < 1.5, "off again after %.2f s", s);
+  w.run(4);
+
+  w.adapter_in();                                       // its supply comes from the kit and never goes, so a key has to say that the adapter is there
+  w.line->takes = MS;
+  w.line->byte = 0;
+  w.offers(1, b, "bench", true, false);
+  w.computer.order.board = BOARD_A;
+  w.press(1, 0.2);
+  s = w.until([&] { return w.answered(); }, 10);
+  expect(s >= 0 && w.came(OTHER_BOARD), "it doesn't take an update for the goggle");
+  w.computer.order.board = BENCH;
+  w.computer.order.number++;
+  s = w.until([&] { return w.answered(); }, 60);
+  expect(s > 0 && w.came(DONE) && !w.pin[PWR_EN], "but one for the bench, without a design for the FPGA");
+  w.line.reset();
+  w.run(1);
+  expect(w.place == 1 && w.micro->running == 1, "as soon as the adapter is gone, the new program starts by itself");
+  w.press(3, 1.2);
+  s = w.until(left, 5);
+  expect(s > 0 && !place_marked(1, MARK_PROVEN), "it shows a picture after %.2f s", s);
+  s = w.until([&] { return place_marked(1, MARK_PROVEN); }, 20);
+  expect(s > 5, "and is trusted %.0f s later, with one eye", s);
+  w.run(1);
+  return w.finish();
+}
 #endif

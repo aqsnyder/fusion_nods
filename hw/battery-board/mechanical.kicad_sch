@@ -1661,7 +1661,7 @@
 				)
 				(uuid "f407a9e5-68a1-5e53-a964-41981c0d7a9e")
 			)
-			(table_cell "To the battery socket: 1, 2 +VOUT; 3, 4 GND; 5 SCL; 6 SDA"
+			(table_cell "To the battery socket"
 				(exclude_from_sim no)
 				(at 166.37 120.65 0)
 				(size 26.67 3.175)

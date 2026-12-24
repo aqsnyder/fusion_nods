@@ -1,6 +1,6 @@
 # The microcontroller's firmware (firmware/): does it build for the chip, and does it still do all that it should in the simulated goggle: as
 # source with a model of the FPGA and with the FPGA's real code, and as the finished programs on a simulated chip? What comes out is kept for two
-# weeks: goggle.bin for a new board, and goggle.zip, which firmware/tools/update.py puts into a closed goggle.
+# weeks: goggle.bin for a new board, the same for the bench, and goggle.zip, which firmware/tools/update.py puts into a closed goggle.
 name: firmware
 
 on:
@@ -40,5 +40,6 @@ jobs:
           retention-days: 14
           path: |
             firmware/build/goggle.bin
+            firmware/build/bench/goggle.bin
             firmware/build/goggle.zip
             firmware/build/*.elf

@@ -1,0 +1,63 @@
+port,leads_to,fpga_pin,ball,bank,volts,note
+sck,P1.34,GPIOL_03_CLK24,H6,BL,3.3,needs a clock pin
+cs_n,P1.32,GPIOL_29_CLK30,J18,TL,3.3,
+mosi,P1.39,GPIOR_65,G9,BR,3.3,
+miso,P1.37,GPIOR_66,F7,BR,3.3,
+flash_cs_n,flash,GPIOB_P_08_SSL_N,E2,4C,1.8,the first design only. The pin has loaded the FPGA before
+flash_sck,flash,GPIOB_N_01_CCK,J2,4C,1.8,the same
+flash_mosi,flash,GPIOB_P_09_CDI0,G2,4C,1.8,the same
+flash_miso,flash,GPIOB_N_09_CDI1,H2,4C,1.8,the same
+irq,QSE2.37,GPIOL_00_PLLIN1,J7,BL,3.3,
+uart_rx,QSE2.8,GPIOR_P_25_CLK10_P,F13,3B,1.8,
+uart_tx,QSE2.39,GPIOL_36_PLLIN1,K18,TL,3.3,
+configured,QSE2.10,GPIOR_N_25_CLK10_N,G13,3B,1.8,the kit's own top: high as soon as the design is out of its reset. Stands in for CDONE
+powered,QSE2.13,GPIOR_P_42,A21,3A,1.8,"the kit's own top, an input: low holds the whole design in reset, as if it had no supply"
+cam_en[0],QSE2.7,GPIOR_P_41,B19,3A,1.8,to the module's XMASTER: high makes it follow
+cam_xclr[0],P2.40,GPIOB_P_00_PLLIN0,G1,4C,1.8,
+cam_inck[0],,,,,,not led out: the camera module has a clock of its own
+cam_xvs[0],QSE2.2,GPIOR_P_27_CLK8_P,C17,3B,1.8,
+cam_xhs[0],QSE2.4,GPIOR_N_27_CLK8_N,C18,3B,1.8,
+scl[0],P2.32,GPIOL_04_CLK25,H5,BL,3.3,
+sda[0],P2.34,GPIOL_05_CLK26,J6,BL,3.3,
+cam_en[1],QSE2.9,GPIOR_N_41,C19,3A,1.8,the same
+cam_xclr[1],P2.38,GPIOB_P_01_EXTFB,J3,4C,1.8,
+cam_inck[1],,,,,,not led out either
+cam_xvs[1],QSE2.14,GPIOR_P_28,E16,3B,1.8,
+cam_xhs[1],QSE2.16,GPIOR_N_28,E15,3B,1.8,
+scl[1],P2.37,GPIOR_69,H7,BR,3.3,
+sda[1],P2.39,GPIOR_70,G7,BR,3.3,
+pod_en[0],QSE2.32,GPIOT_P_17_CLK20_P,H18,2B,1.8,
+pod_rst_n[0],QSE2.34,GPIOT_N_17_CLK20_N,G18,2B,1.8,
+scl[2],QSE2.40,GPIOB_N_16_CLK3_N,A3,4B,1.8,
+sda[2],QSE2.38,GPIOB_P_16_EXTSPICLK_CLK3_P,A4,4B,1.8,
+pod_en[1],QSE2.20,GPIOR_P_26_CLK9_P,A17,3B,1.8,
+pod_rst_n[1],QSE2.22,GPIOR_N_26_CLK9_N,B17,3B,1.8,
+scl[3],QSE2.28,GPIOR_N_31,A19,3B,1.8,
+sda[3],QSE2.26,GPIOR_P_31_PLLIN1,A18,3B,1.8,
+core_on,QSE1.33,GPIOR_N_16,A13,3B,1.8,"board C has a jumper for it; on the bench the microcontroller switches the core, as in the goggle"
+core_sync,QSE1.4,GPIOR_N_23_CLK12_N,A16,3B,1.8,
+core_sync_dir,QSE1.2,GPIOR_P_23_CLK12_P,A15,3B,1.8,the kit's own top: low while core_on is high. Then board C drives the core's sync
+core_sin,QSE1.39,GPIOT_N_13_CLK16_N,J19,2B,1.8,
+core_sout,QSE1.28,GPIOR_N_24_CLK11_N,C16,3B,1.8,
+core_reset,QSE1.37,GPIOT_P_13_CLK16_P,H19,2B,1.8,pulls down only
+heat_clk,QSE1.19,GPIOR_P_20_CLK15_P,C15,3B,1.8,needs a clock pin
+heat_vsync,QSE1.22,GPIOR_N_22_CLK13_N,G12,3B,1.8,
+heat_valid,QSE1.8,GPIOR_P_21_CLK14_P,E13,3B,1.8,
+heat_data[0],QSE1.7,GPIOR_P_19,C14,3B,1.8,
+heat_data[1],QSE1.9,GPIOR_N_19,D14,3B,1.8,
+heat_data[2],QSE1.21,GPIOR_N_20_CLK15_N,B15,3B,1.8,
+heat_data[3],QSE1.14,GPIOT_P_20_CLK23_P,C22,2B,1.8,
+heat_data[4],QSE1.31,GPIOR_P_16_PLLIN1,A14,3B,1.8,
+heat_data[5],QSE1.34,GPIOT_N_12,H22,2B,1.8,
+heat_data[6],QSE1.20,GPIOR_P_22_CLK13_P,G11,3B,1.8,
+heat_data[7],QSE1.32,GPIOT_P_12_EXTFB,G22,2B,1.8,
+heat_data[8],QSE1.38,GPIOB_P_15_CLK2_P,C3,4B,1.8,
+heat_data[9],QSE1.16,GPIOT_N_20_CLK23_N,C21,2B,1.8,
+heat_data[10],QSE1.25,GPIOR_P_17,E11,3B,1.8,
+heat_data[11],QSE1.13,GPIOR_P_18,B13,3B,1.8,
+heat_data[12],QSE1.26,GPIOR_P_24_CLK11_P,D16,3B,1.8,
+heat_data[13],QSE1.27,GPIOR_N_17,E12,3B,1.8,
+heat_data[14],QSE1.40,GPIOB_N_15_CLK2_N,B3,4B,1.8,
+heat_data[15],QSE1.15,GPIOR_N_18,C13,3B,1.8,
+flood,LED6,GPIOB_N_11,B1,4B,1.8,a lamp on the kit in place of the light
+spot,LED7,GPIOB_P_12_EXTFB,B2,4B,1.8,the same

@@ -1,6 +1,6 @@
 # Order sheet
 
-The parts and bare boards for one goggle and the bench adapter, added up from every board's schematic by
+The parts and bare boards for one goggle and the two adapters for the bench, added up from every board's schematic by
 [`kicad-order-sheet`](https://github.com/aqsnyder/kicad-assembly-kit). Nothing has been ordered.
 
 | File | What it holds |

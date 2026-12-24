@@ -35,12 +35,12 @@
   ],
   "labels": {
     "J1": [
-      "BOARD A",
-      "30 way micro-coax pod cable to board A"
+      null,
+      "Cable to board A"
     ],
     "J2": [
-      "SCREEN",
-      "81 way tail of the 1.03 inch screen"
+      null,
+      "Tail of the screen"
     ]
   },
   "positions": "Outline, holes and connector places are mechanical/ecad/display-board_* (Onshape v0.4).",

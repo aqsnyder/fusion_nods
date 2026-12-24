@@ -57,7 +57,7 @@ Board C has two forms, because the bench and the goggle ask for different things
 | State | Revision 0.1 drawn and laid out, in review. [Notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md) | Revision 0.1 drawn and laid out, in review. [Notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-flex/README.md) |
 
 Nothing has been ordered. Open before an order of the bench adapter: the connector's pad numbering against a real core and the
-core's mounting holes (Q-28), and the adapter card's standoff spacing and orientation (Q-29).
+core's mounting holes (Q-28), and a look at Efinix's card, which so far is known from photographs only (Q-29).
 
 In the goggle two pillars of the rear cover press on the lower half of the core's rear face and carry its heat out, with *about
 2 K* lost in the pads at 1 W. The flex uses the upper half, where the connector is. FLIR asks for heat to leave through the whole

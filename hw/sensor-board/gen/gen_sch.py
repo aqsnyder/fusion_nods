@@ -371,7 +371,7 @@ def front_pages():
                    'Sensor supplies': 'supply pins of the sensor and their decoupling',
                    'Regulators': '1.1 V buck, 1.8 V and 3.3 V LDOs and the supply order'},
         'ordering': ORDERING,
-        'labels': {'J1': ['BOARD A', '39 way 0.3 mm flex to board A (bottom side, leaves downward)']},
+        'labels': {'J1': ['BOARD A', 'Flex to board A']},
         'positions': 'Outline and holes are mechanical/ecad/sensor-board_* (Onshape v0.3). J1 sits 0.5 mm lower than there.',
         'revisions': REVISIONS,
         'revisions_note': 'Oldest first. The rows are REVISIONS in hw/sensor-board/gen/gen_sch.py.',

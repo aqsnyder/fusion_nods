@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-24T10:57:27Z",
+ "schematic": {
+  "file": "screen-adapter.kicad_sch",
+  "sha256": "9eb98b8e8c9c8ab4dc2a18437637b4d043b64bc66a24c1fa66493b03f91b8a58",
+  "files": [
+   "screen-adapter.kicad_sch",
+   "connectors.kicad_sch",
+   "supply.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch"
+  ],
+  "git": {
+   "commit": "be0e067a6fd0d2730f637dc4723561dffee895e7",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "screen-adapter.spice.toml",
+  "sha256": "63a7e7f4b4600ffbf43884c3e7e0d76e06bc259252b89ee0a17a7f5f22ec3967"
+ },
+ "models_sha256": "b94cfbb47e6bf9396b9edacf74197a959c2a7f9c9eac6b3f34597047fd34a004",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run screen-adapter.kicad_sch",
+ "circuit": "Electronic fuse and screen board",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C1",
+  "C2",
+  "D1",
+  "J2",
+  "J3",
+  "JP1",
+  "JP3",
+  "R1",
+  "R2",
+  "R4",
+  "R5",
+  "U1"
+ ],
+ "models": {
+  "D1": "150060GS75000",
+  "J2": "20682-030E-02",
+  "J3": "61300311121",
+  "JP1": "61300311121",
+  "JP3": "cut: LED off",
+  "U1": "TPS25200DRVR"
+ },
+ "placeholders": {
+  "D1": "a green LED, about 3.0 V at 2 mA",
+  "J2": "the screen board: its store of 440 uF behind 0.1 ohm, and a constant current while it runs"
+ },
+ "left_out": {},
+ "boundary": [
+  "+5V_KIT",
+  "DSI_A_CLK_N",
+  "DSI_A_CLK_P",
+  "DSI_A_D0_N",
+  "DSI_A_D0_P",
+  "DSI_A_D1_N",
+  "DSI_A_D1_P",
+  "DSI_A_D2_N",
+  "DSI_A_D2_P",
+  "DSI_A_D3_N",
+  "DSI_A_D3_P",
+  "DSI_B_CLK_N",
+  "DSI_B_CLK_P",
+  "DSI_B_D0_N",
+  "DSI_B_D0_P",
+  "DSI_B_D1_N",
+  "DSI_B_D1_P",
+  "DSI_B_D2_N",
+  "DSI_B_D2_P",
+  "DSI_B_D3_N",
+  "DSI_B_D3_P",
+  "POD_EN",
+  "POD_RST_N",
+  "POD_SCL",
+  "POD_SDA"
+ ],
+ "nodes": {
+  "VIN": "n_VIN",
+  "VPOD": "n_VPOD",
+  "Net-(D1-A)": "n_Net_D1_A",
+  "Net-(D1-K)": "n_Net_D1_K",
+  "/Screen supply/VEXT": "n_Screen_supply_VEXT",
+  "JP1_1_layout": "n_JP1_1_layout",
+  "JP1_1_layout_r": "n_JP1_1_layout_r",
+  "Net-(U1-ILIM)": "n_Net_U1_ILIM",
+  "Net-(U1-~{FAULT})": "n_Net_U1_FAULT",
+  "SCREEN_ON": "n_SCREEN_ON"
+ },
+ "analyses": [
+  {
+   "name": "On, a white picture, off",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "VIN",
+     "measure": "min",
+     "from": 0.001,
+     "to": 0.014,
+     "min": 5.14,
+     "value": 5.21159102,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "VPOD",
+     "measure": "min",
+     "from": 0.012,
+     "to": 0.0249,
+     "min": 5.15,
+     "value": 5.20199465,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "VPOD",
+     "measure": "max",
+     "max": 5.5,
+     "value": 5.29960156,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "VPOD",
+     "measure": "final",
+     "max": 4.3,
+     "value": 3.52931233,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "12 V by mistake",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "VPOD",
+     "measure": "max",
+     "max": 5.8,
+     "value": 5.3644042,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "VPOD",
+     "measure": "final",
+     "max": 4.3,
+     "value": 3.62135764,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  },
+  {
+   "name": "Short circuit in the cable",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "VIN",
+     "measure": "min",
+     "from": 0.025,
+     "min": 5.05,
+     "value": 5.12524788,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "VPOD",
+     "measure": "final",
+     "max": 0.5,
+     "value": -1.12124112e-13,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-24T10:56:06Z",
+  "changed": [
+   "the schematic"
+  ],
+  "moved": 0
+ }
+}

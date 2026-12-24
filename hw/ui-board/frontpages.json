@@ -33,11 +33,11 @@
   "labels": {
     "J1": [
       "BOARD A",
-      "20 way 0.5 mm flat cable to board A (bottom side, leaves downward)"
+      "Flat cable to board A"
     ],
     "J2": [
       "LEDS",
-      "Flood and spot LEDs and thermistor, Pico-EZmate 6 way (bottom side)"
+      "To the light boards"
     ]
   },
   "positions": "Outline, holes and switch places are mechanical/ecad/ui-board_* (Onshape v0.3).",

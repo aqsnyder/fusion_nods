@@ -1,0 +1,23 @@
+# What a fab needs to know that the KiCad files do not say. Read by kicad-fab-export, from the commit being exported.
+# No quantity is set: nothing is to be ordered yet.
+
+[spec]
+layers = 4
+thickness = "1.6 mm"
+min_track_space = "0.127 / 0.1 mm"
+finish = "ENIG"
+solder_mask = "Green, both sides"
+silkscreen = "White"
+min_hole = "0.2 mm finished"
+impedance = "100 ohm differential, ten pairs (DSI_*: 0.15 mm tracks, 0.2 mm apart) on F.Cu over In1.Cu and on B.Cu over In2.Cu. The fab may adjust the width."
+
+[bom]
+no_substitution = ["QTE-020-01-F-D-A", "20682-030E-02", "TPS25200DRVR", "TLV75518PDBVR", "ERJ-2RKF5602X"]
+
+[bom.notes]
+"ERJ-2RKF5602X" = "Sets the electronic fuse's current limit, 1.7 A."
+"61300311121" = "Fitted by hand after reflow."
+
+[bom.dnp_why]
+TP = "Test point: bare pad"
+JP3 = "Closed solder bridge in the copper. Cut it to turn the green LED off"

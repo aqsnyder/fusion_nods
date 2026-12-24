@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Builds the three programs for board A's microcontroller: the loader, which stays in the chip for good, and the goggle's own twice, once for each
-of its two places in the flash (D-89).
+of its two places in the flash (D-89). And the same three for the bench (docs/bench.md), where the chip sits on a bought board.
 
     python3 build.py            needs Arm's compiler, arm-none-eabi-gcc with newlib (Ubuntu: gcc-arm-none-eabi, libnewlib-arm-none-eabi)
 
     build/goggle.bin                    for a new board, to be flashed at 0x08000000: the loader, and the program in place A
     build/loader.elf, goggle_a.elf ...  for a debugger. goggle_a.bin and goggle_b.bin are what tools/update.py puts into an update
+    build/bench/                        all of this for the bench
 
 It also says how much of the chip is used. How much of its stack the program needs, and of the processor's time, comes from running it on a
 simulated chip: sim/run.py.
 """
+import concurrent.futures as cf
+import os
 import pathlib
 import re
 import struct
@@ -19,7 +22,7 @@ import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 PORT = HERE / "port" / "stm32g474"
-OUT = HERE / "build" / "chip"
+OUT = {"BOARD_A": HERE / "build", "BENCH": HERE / "build/bench"}     # the boards, by their names in port/port.h
 CPU = ["-mcpu=cortex-m4", "-mthumb", "-mfpu=fpv4-sp-d16", "-mfloat-abi=hard"]
 FLAGS = [*CPU, "-std=c11", "-O2", "-g", "-ffunction-sections", "-fdata-sections", "-fno-math-errno", "-Wall", "-Wextra", "-Werror",
          "-Wdouble-promotion", "-Wshadow", "-Wundef", "-Wno-override-init", *(f"-I{HERE / d}" for d in ("app", "drivers", "include", "loader", "port", "port/stm32g474"))]
@@ -53,34 +56,34 @@ def layout():
     return int(re.search(r"UNIT_LAYOUT = (\d+)", (HERE / "app/unit.h").read_text())[1])
 
 
-def board():
-    """The number of the board that it is for"""
-    return int(re.search(r"BOARD = (\d+)", (HERE / "loader/wire.h").read_text())[1])
+def number(board):
+    return int(re.search(rf"\b{board} = (\d+)", (HERE / "port/port.h").read_text())[1])
 
 
-def label(program, number=1, slot=0, design=b"", name=""):
-    body = LABEL.pack(0x4C504E46, number, len(program), zlib.crc32(program), layout(), slot, zlib.crc32(design), len(design), name.encode()[:27])
+def label(program, count=1, slot=0, design=b"", name=""):
+    body = LABEL.pack(0x4C504E46, count, len(program), zlib.crc32(program), layout(), slot, zlib.crc32(design), len(design), name.encode()[:27])
     return body + struct.pack("<I", zlib.crc32(body))
 
 
-def build():
+def build(board="BOARD_A"):
     """The three programs, by their names: where their .elf is. The .bin lies beside it"""
-    OUT.mkdir(parents=True, exist_ok=True)
-    objects, elves = {}, {}
-    for s in {*GOGGLE, *LOADER}:
-        objects[s] = OUT / f"{s.parent.name}_{s.stem}.o"
-        run("arm-none-eabi-gcc", *FLAGS, f'-DPROGRAM_NAME="{version()}"', "-c", s, "-o", objects[s])
+    out = OUT[board]
+    parts = out / "chip"
+    parts.mkdir(parents=True, exist_ok=True)
+    objects, elves, called = {s: parts / f"{s.parent.name}_{s.stem}.o" for s in {*GOGGLE, *LOADER}}, {}, version()
+    with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
+        list(pool.map(lambda s: run("arm-none-eabi-gcc", *FLAGS, f"-DBOARD={board}", f'-DPROGRAM_NAME="{called}"', "-c", s, "-o", objects[s]), objects))
     for name, (sources, at, most, ram, ram_most) in PROGRAMS.items():
-        elf = elves[name] = OUT.parent / f"{name}.elf"
+        elf = elves[name] = out / f"{name}.elf"
         where = {"FROM": at, "ROOM": most, "RAM_FROM": ram, "RAM_ROOM": ram_most}
         run("arm-none-eabi-gcc", *CPU, "-nostartfiles", "--specs=nano.specs", "-Wl,--gc-sections", "-Wl,--fatal-warnings", f"-Wl,-T{PORT / 'flash.ld'}",
-            *(f"-Wl,--defsym={k}={v:#x}" for k, v in where.items()), f"-Wl,-Map={OUT / name}.map", *(objects[s] for s in sources), "-lm", "-o", elf)
+            *(f"-Wl,--defsym={k}={v:#x}" for k, v in where.items()), f"-Wl,-Map={parts / name}.map", *(objects[s] for s in sources), "-lm", "-o", elf)
         run("arm-none-eabi-objcopy", "-O", "binary", elf, elf.with_suffix(".bin"))
     program = elves["goggle_a"].with_suffix(".bin").read_bytes()
     proven = bytes.fromhex("ff" * 40 + "00" * 8)            # the marks: no tries, and it counts as one that works
     whole = elves["loader"].with_suffix(".bin").read_bytes().ljust(PLACES["goggle_a"] - FLASH, b"\xff")
-    whole += (label(program, name=version()) + proven).ljust(HEAD, b"\xff") + program
-    (OUT.parent / "goggle.bin").write_bytes(whole)
+    whole += (label(program, name=called) + proven).ljust(HEAD, b"\xff") + program
+    (out / "goggle.bin").write_bytes(whole)
     return elves
 
 
@@ -94,3 +97,4 @@ if __name__ == "__main__":
     for name, elf in build().items():
         flash, ram, stack = sizes(elf)
         print(f"{name:9s} flash {flash / 1024:.1f} of {PROGRAMS[name][2] // 1024} KB, RAM {ram / 1024:.1f} KB and {stack // 1024} KB of stack, of {PROGRAMS[name][4] // 1024} KB")
+    build("BENCH")

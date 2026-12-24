@@ -32,12 +32,12 @@
   ],
   "labels": {
     "J1": [
-      "BOARD B",
-      "Tail for the sensor board's FH26 connector (copper only)"
+      null,
+      "Board B"
     ],
     "J2": [
-      "BOARD A",
-      "Tail for board A's FH26 connector (copper only)"
+      null,
+      "Board A"
     ]
   },
   "positions": "Path, bends and stiffeners follow the goggle model (Onshape, part FN-207).",

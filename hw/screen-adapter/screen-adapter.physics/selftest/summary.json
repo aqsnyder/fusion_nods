@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-24T09:58:05Z",
+ "board": {
+  "file": "screen-adapter.kicad_pcb",
+  "sha256": "8a578561db6d04083dbea4ed0d0aee350d689110dbbc7089d9c3e9b8accc7657",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "d5cd6ae85276da6a4d75884098ecffba31349039",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "screen-adapter.physics.toml",
+  "sha256": "ae78d138ea3c23b1ac20e36b24c88865f658cd2ea3fc25d26e5652c886f0616b"
+ },
+ "command": "kicad-physics all screen-adapter.kicad_pcb",
+ "check": "selftest",
+ "status": "ok",
+ "selftest": {
+  "nets_checked": 37,
+  "split": [],
+  "copper_without_pads": 0,
+  "drc_report": false,
+  "notes": [
+   "not read: 1 copper shapes drawn inside footprints"
+  ],
+  "status": "ok",
+  "since": {
+   "record": "2026-12-24T09:42:45Z",
+   "board_changed": true,
+   "newly_split": [],
+   "no_longer_split": []
+  },
+  "plot": "copper.png"
+ }
+}

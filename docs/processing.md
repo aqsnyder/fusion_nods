@@ -80,8 +80,28 @@ If the Boson+ cannot be slaved (Q-4), whole thermal pictures have to wait in the
 
 ## Measuring it
 
-An LED and a hot resistor in front of the lenses, a photodiode on the eyepiece, a scope on both. This rig is
-built early in stage 1 and is the acceptance test for any thermal core.
+A blink of light or of heat goes in at the front, a photodiode stands where the eye's pupil would be, and a scope shows both (LAT-4). The rig is built early in stage 1 and is the
+acceptance test for any thermal core.
+
+{: .guess }
+Worked out on 2026-12-24, not built yet.
+
+| | Light | Heat |
+|---|---|---|
+| **What blinks** | A white LED behind a piece of paper, a few millimetres before the camera's lens, so that it fills the picture | A closed mug of hot water, close before the core's lens. Between them a card with a hole of 3 mm, and a cardboard disc with a quarter cut out that turns on a PC fan at 5 V |
+| **How fast it comes** | At once. A pixel that it reaches is white in less than *0.1 ms* | At 600 turns a minute the disc's edge runs at *2.5 m/s*, 40 mm from the middle, and opens the hole in *1.2 ms*. The core's own pixels then take *8 to 12 ms* to warm up |
+| **Where the scope starts** | At the LED's voltage | At a second photodiode beside the hole, with an LED on the other side of the disc |
+| **What should come out** | *0.1 to 0.7 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *25 to 27 ms* with the Boson 320, *8 to 10* with the Boson+ |
+
+**The photodiode** is a BPW34 in a box of black card on the eyepiece. With a 9 V battery in series and a plain lead, not a 10:1 probe, the scope's own 1 MΩ is all it needs. A white picture of *200 cd/m²* gives it *1.4 µA*, so 1.4 V. The camera
+reads row after row and the screen lights up the same way, so the voltage climbs by *80 mV* in every millisecond, beginning with the row that the camera was reading when the light came on. **The time from the LED
+to the foot of that climb is the delay.** Heat fills only a small part of the view and gives so much less.
+
+**The LED blinks 11 times a second.** That doesn't go into 60, so it comes on at another row each time, and the foot still has to stay where it is. If camera and screen didn't follow the same counter (LAT-3), it would
+wander. Only a blink in the camera's pause between two pictures shows up to *0.8 ms* later. A Raspberry Pi Pico makes the blinks with
+[one line of MicroPython](https://docs.micropython.org/en/latest/rp2/quickref.html): `PWM(Pin(15), freq=11, duty_u16=20000)`.
+
+The study wanted a hot resistor instead. Even at ten times the power it is made for, one warms up by no more than *1 °C in a millisecond*, and the small ones that are so fast cover *0.3 %* of what the lens collects.
 
 ## Low-light front end, two sensors
 
@@ -108,13 +128,13 @@ same light and there are no bands.
 ## Clocks
 
 One of the FPGA's clock generators makes everything the picture needs from board A's 27 MHz (D-74): 27 x 44 = 1,188 MHz, divided by 8 for the picture path
-(148.5 MHz), by 32 for the cameras' `INCK` (37.125 MHz, one of the five that the
-[IMX585 takes](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com)), by 12 for the link
-cores (99 MHz) and by 60 for the screens' commands (19.8 MHz). Cameras and FPGA must come from the same clock, or their rows drift against each
+(148.5 MHz), by 12 for the link cores (99 MHz) and by 60 for the screens' commands (19.8 MHz). A quarter of the picture path's clock goes to the cameras as `INCK`: 37.125 MHz, one of the five that the
+[IMX585 takes](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com). Cameras and FPGA must come from the same clock, or their rows drift against each
 other. A second generator makes the memory's clock, for 2,484 Mbit/s.
 
 From 25 MHz this can't be done in one step: the generators [take no less than 16 MHz and multiply by 255 at most](https://www.efinixinc.com/docs/titanium180-ds-v3.5.pdf), and
-148.5 MHz is 297/50 of 25. Two in a row would do it, by way of 99 MHz. The development kit has [an oscillator of 74.25 MHz](https://www.efinixinc.com/products-devkits-titaniumti180j484.html) for this.
+148.5 MHz is 297/50 of 25. Two in a row would do it, by way of 99 MHz. The development kit has [an oscillator of 74.25 MHz](https://www.efinixinc.com/products-devkits-titaniumti180j484.html) for this. Where each clock comes in, on board A and on the kit, and what is made of it:
+[`gateware/boards/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware/boards).
 
 ## Firmware function list
 

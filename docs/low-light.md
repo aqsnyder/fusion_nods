@@ -6,13 +6,13 @@ nav_order: 5
 # Low-light channel
 
 The working page for the sensor, its lens and the illuminator. Reasoning and candidates are in section 4 of the
-[study](01-architecture-study.md). Requirements: LL-1 to LL-6, LAT-1, LAT-3.
+[study](01-architecture-study.md). Requirements: LL-1 to LL-7, LAT-1, LAT-3.
 
 ## Chosen parts
 
 | Item | Choice | Notes |
 |---|---|---|
-| Sensor | Sony IMX585-AAMJ1 mono (STARVIS 2), 1/1.2", 3840x2160, 2.9 um | No Bayer filter and no IR-cut. Bought as a MIPI module at first (InnoMaker, Soho Enterprise, Leopard), about $70-280 |
+| Sensor | Sony IMX585-AAMJ1 mono (STARVIS 2), 1/1.2", 3840x2160, 2.9 um | No Bayer filter and no IR-cut. Bought at first as a MIPI module that has [the sensor's sync pins on pads](bench.md#the-cameras-module), *$150 to 350* |
 | Readout | At 60 Hz the whole width (D-30), and as many rows as the screens show (D-93). At night 2x2 pixels are added to 5.8 um | *36 to 44 pixels per degree*, half of that when binned. The screen shows 37 |
 | Lens | 6 mm f/1.0 board lens, M16 x 0.5, Tesoo TS-1830G-A00 or the same class (D-30) | 72 x 49 degrees. By its focal length it is a 6 mm lens, by its maker's angles one of 7.3 mm, and [both fit](picture-path.md#which-lens-fits). Not tested yet (Q-34) |
 | Window | [Sapphire, 20 x 1 mm](https://www.edmundoptics.com/p/20mm-dia-1mm-thick-vis-nir-ar-coated-sapphire-window/47481/), coated for 400 to 1000 nm (D-66) | Takes the water, the salt and the scratches. Its cap comes off by hand |
@@ -218,12 +218,14 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 
 ## Bring-up checklist
 
+The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first)).
+
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
 - [ ] Black level and bad pixels characterised, and the sensor's own pattern when it is 55 °C warm (Q-87).
-- [ ] The camera read from its uppermost row, at 60 Hz, with its rows timed by the FPGA's 148.5 MHz (D-74).
+- [ ] The camera's rows timed by the FPGA's 148.5 MHz (D-74): all of them at 60 Hz, then only those that are shown, each read more slowly (D-93, Q-98).
 - [ ] The 6 mm f/1.0 lens tested for sharpness and for focus shift between daylight and the illuminator (Q-34).
 - [ ] The same lens on a far chart with the camera at -20, 25 and 70 °C: does it stay in focus (Q-84)?
-- [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12).
+- [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12), [with a bulb](bench.md#what-it-has-to-prove).
 - [ ] Noise reduction tried standing and walking: is the near ground still clear (Q-88)?
 - [ ] One, then three pulses on `XVS` left out: is the picture 2.0 and 4.1 times as bright, and does it come once (Q-90)?
 - [ ] Illuminator beam and range compared with the table above, and its strength at 0.2 m measured.

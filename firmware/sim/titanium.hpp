@@ -69,7 +69,7 @@ struct Titanium : Chip {
     if (on) store.supplied();
     is = on ? LOADS_FIRST : OFF;
     slot = 0;
-    ready = on ? w.t + (kind(0) == BIG_DESIGN ? BIG_TAKES : FIRST_TAKES) : NEVER;
+    ready = on ? w.t + (w.bought ? 0 : kind(0) == BIG_DESIGN ? BIG_TAKES : FIRST_TAKES) : NEVER;
   }
   void lose() override {                                // its configuration is gone: all that it held up falls
     if (is == RUNS) w.design->power(false);

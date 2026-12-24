@@ -377,9 +377,9 @@ def front_pages(pages):
         'written_by': 'hw/main-board/gen/gen_sch.py', 'comment': COMMENT, 'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']], 'overview': OVERVIEW,
         'sheets': {p.name: what for p, (_, what) in zip(pages, SHEETS)}, 'ordering': ORDERING, 'diagram': DIAGRAM,
-        'labels': {'J1': ['BATTERY', 'Battery socket, 6 wires'], 'J2': ['USB-C', 'USB-C, service port'],
-                   'J3': ['BOARD F', 'Buttons and light drivers'], 'J4': ['SCREEN L', 'Left screen'], 'J5': ['SCREEN R', 'Right screen'],
-                   'J6': ['CAM L', 'Left camera'], 'J7': ['CAM R', 'Right camera'], 'J8': ['CORE', 'Thermal core']},
+        'labels': {'J1': [None, 'Battery socket, 6 wires'], 'J2': [None, 'USB-C, service port'],
+                   'J3': [None, 'Buttons and lights'], 'J4': [None, 'Left screen'], 'J5': [None, 'Right screen'],
+                   'J6': [None, 'Left camera'], 'J7': [None, 'Right camera'], 'J8': [None, 'Thermal core']},
         'positions': 'From mechanical/ecad/main-board_*',
         'revisions': REVISIONS, 'revisions_note': 'Oldest first. The rows are REVISIONS in hw/main-board/gen/gen_sch.py.',
     }

@@ -1,0 +1,22 @@
+{
+  "sides": ["Parts", "Kit"],
+  "remarks": [
+    "Nothing has been ordered. This is for revision 0.1. One adapter per screen board, for the bench only.",
+    "Only J1 is on the kit side.",
+    "J2 (0.4 mm pitch) and U1 (0.65 mm, no leads) need a stencil."
+  ],
+  "notes": {
+    "J1": "Goes onto P3 or P4 of Efinix's kit. Hold a bare board beside the kit before you solder it: the board has to reach out over the kit's edge.",
+    "J2": "The shell's pads carry the pull of the cable and the return current: check that all of them are wetted.",
+    "J3, J4, J5, JP1, JP2": "Headers, soldered by hand after reflow. Shunts: JP1 at EXT, JP2 at OFF for the first test.",
+    "R1": "56 k: it sets the electronic fuse's limit, 1.7 A.",
+    "D1": "Green: the screen board has its supply.",
+    "JP3": "Closed solder bridge in the copper, nothing to fit. Cut it to turn the LED off."
+  },
+  "no_part": {
+    "FID": "fiducial",
+    "H": "slot for an M3 screw",
+    "TP": "test point, bare pad"
+  },
+  "order_note": "Reflow the kit side first (J1), then the parts side, then the headers by hand."
+}

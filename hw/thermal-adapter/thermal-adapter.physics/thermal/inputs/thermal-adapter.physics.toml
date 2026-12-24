@@ -33,6 +33,13 @@ current_A = 0.55
 max_drop_mV = 15
 
 [[rail]]
+name = "+5V_HOST: Efinix's card to the source jumper"        # the long way: J2's pin 3 is at the other end of the board
+from = ["J2:3"]
+to = ["JP1:3"]
+current_A = 0.55
+max_drop_mV = 60
+
+[[rail]]
 name = "5 V in: source jumper to the eFuse"
 from = ["JP1:2"]
 to = ["U4:6"]
@@ -113,11 +120,12 @@ nets = ["HOST_PCLK"]
 
 # The bottom layer runs over L3, which is ground with islands of +1V8 and +3V3_BOSON in it. The nets below cross from one
 # piece to the next where the gap is 0.2 to 0.3 mm wide, or change layer 5 to 6 mm from the nearest capacitor. They were
-# looked at one by one: slow lines, supplies, and data lines of the 27 MHz bus behind 33 ohm. The two pixel clocks and the
+# looked at one by one: slow lines, supplies, and data lines of the 27 MHz bus behind 33 ohm. HOST_SYNC_DIR runs 3 mm beside
+# the strip that carries +5V_HOST on L3; it is set once and never switches while the core runs. The two pixel clocks and the
 # USB pairs are left out on purpose, so a later layout that breaks one of their planes fails.
 [returns]
-accept = ["CMOS_D*", "HOST_D*", "HOST_HSYNC", "HOST_VSYNC", "HOST_VALID", "HOST_EXT_SYNC", "HOST_UART_?X", "BOSON_UART_SIN",
-          "BOSON_RESET_N", "CORE_EN", "VBUS", "+5V_HOST", "+3V3_CORE"]
+accept = ["CMOS_D*", "HOST_D*", "HOST_HSYNC", "HOST_VSYNC", "HOST_VALID", "HOST_EXT_SYNC", "HOST_SYNC_DIR", "HOST_UART_?X",
+          "BOSON_UART_SIN", "BOSON_RESET_N", "CORE_EN", "VBUS", "+5V_HOST", "+3V3_CORE"]
 max_listed = 0
 
 [thermal]

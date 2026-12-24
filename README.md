@@ -17,7 +17,7 @@ tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href=
 </p>
 
 **Status (2026-12-23):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
-and all nine boards are drawn and routed in KiCad and fitted to the model. Water, cold, heat, falls and vibration are
+and all ten boards are drawn and routed in KiCad, those of the goggle fitted to the model. Water, cold, heat, falls and vibration are
 [calculated](https://aqsnyder.github.io/fusion_nods/toughness.html), and so is
 [aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built, ordered or measured yet.
 
@@ -47,7 +47,7 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [0.1-0.7 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 25-27 ms (older core) |
 | Head-unit mass | 445 g as modelled, 446-456 g with coating and adhesive | Bench rig |
 | Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
-| Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.6-5.2k of that |
+| Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.8-5.4k of that |
 
 Every number above is a design estimate from the study until the [roadmap](docs/roadmap.md) replaces it with a
 measurement.
@@ -73,7 +73,7 @@ flowchart LR
 | [`docs/`](docs/) | The documentation site: study, requirements, decisions, open questions, roadmap, one page per subsystem, and the 3D viewer in `docs/viewer/` | Active |
 | [`master-doc/`](master-doc/) | The master document: one PDF about everything, built from the other folders | Rebuilt after every change |
 | [`bom/`](bom/) | Parts and cost tracking, one row per bought item, with a script that totals it | Estimate from the study |
-| [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI) and the shared part library | Every board of the goggle drawn and laid out as revision 0.1. Nothing built |
+| [`hw/`](hw/) | KiCad 10 projects, one folder per board (A main, B low-light sensor, C thermal adapter, D display, E battery, F UI, flexes, light boards, and an adapter from the development kit to the screen) and the shared part library | All drawn and laid out as revision 0.1. Nothing built |
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Picture path for both eyes, with noise reduction and signs, written and simulated at full size; it fits the chip by our count. The Efinity project is missing |
 | [`firmware/`](firmware/) | The microcontroller's program: buttons, cameras, screens, thermal core, exposure, motion sensor, battery, and updates of both chips without opening the goggle | Written, and run in simulation down to the finished program on a simulated chip |
 | [`calibration/`](calibration/) | Measures a finished goggle by photographs through its eyepieces, so that both eyes and the heat line up | Written, and tried on goggles that exist only in the computer |
@@ -95,6 +95,7 @@ flowchart LR
 | [Calibration](docs/calibration.md) | How each finished goggle is measured and corrected: the board with dots, the stand, the steps, and how good it gets |
 | [Buttons and firmware](docs/firmware.md) | What the three buttons do, what the goggle does by itself, how new software gets in, and how the microcontroller's program was tried |
 | [Electronics and boards](docs/boards.md) | The six boards, what joins them, and the KiCad tool flow |
+| [The bench](docs/bench.md) | The first prototype on a table: what plugs into the development kit, every wire, the first start |
 | [Power and battery](docs/power.md) | Power budget, rails, pack |
 | [Mechanical](docs/mechanical.md) | The Onshape model, what was checked on it, mass budget |
 | [Printed goggle to try on](docs/try-on.md) | Files for a 3D printer: the real outside, weight and balance, to try on the helmet and behind a rifle before any metal is cut |

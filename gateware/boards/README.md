@@ -1,0 +1,41 @@
+# Pins, clocks and wires
+
+Where the FPGA's ports lie, on the development kit and on board A. An Efinity project needs these lists, and the [bench](../../docs/bench.md) is wired by them.
+
+| File | One row for |
+|---|---|
+| `kit.csv`, `board-a.csv` | every port of the big design and of the first one: where it leads, pin, ball, bank and voltage. A port without a pin says why |
+| `clocks.csv` | every clock that comes in: its pin, what it feeds, and what the generators make of it |
+| `lanes.csv` | every MIPI link: which block, what lies on its lanes 0 to 4, and whether the two halves of all pairs are exchanged. Both are settings of the block |
+| `wires.csv` | every wire of the bench. The tables in `docs/bench.md` are made from it |
+| `kit-connectors.csv` | every pin of the kit's P1 to P4 and of QSE1 to QSE3 on its FMC card, with the resistors that Efinix leaves out |
+
+```bash
+python3 gateware/boards/pins.py            # compares all of it, and writes the tables of docs/bench.md
+python3 gateware/boards/pins.py --check    # the same without writing. gateware/check.py runs it
+```
+
+**What it compares:**
+
+- Every port of `rtl/top` and `rtl/first` is there once, on a pin that Efinix's table knows and that nothing else takes, with the voltage of its bank. A clock is on a pin for clocks.
+- On board A the net of that ball in the board's file has the name that the list says.
+- On the kit the connector's pin leads to that ball, and the 0 ohm resistor on the way is fitted.
+- Every lane of a screen, from the FPGA's ball through the adapter's copper and the cable to the contact on board D: does the right lane arrive, and the right half of it? The camera's lanes on board A the same way.
+- The thermal core's lines through board C.
+- Every wire has the same signal at both ends, in the firmware's pin list, on our boards and in the update adapter's program. None lacks and none is there twice, and 3.3 V meet a 1.8 V pin only behind a divider.
+
+The camera's lanes on the kit are the exception: they go through Efinix's camera card, so their order is read from its [schematic](https://www.efinixinc.com/docs/imx477-daughter-card-schematics-v1.0.pdf).
+
+## What the kit needs around the design
+
+The big design is the same on both. On the kit a small module around it, still to be written, has three ports more and leaves one open:
+
+| Port | |
+|---|---|
+| `powered` | In, pulled up. While it is low everything is held in reset, the memory's controller too. The microcontroller drives it with the line that switches the FPGA's supplies on board A, so that a start goes the same way on both |
+| `configured` | Out. High as soon as the design runs and `powered` is high. It stands in for `CDONE`, which the kit doesn't bring out |
+| `core_sync_dir` | Out. Low while `core_on` is high: only then board C hands the FPGA's sync on to the core |
+| `cam_inck` | Open. A bought camera module has a clock of its own |
+
+The kit's 74.25 MHz give the same 1,188 MHz as board A's 27, so nothing behind the generator is different. On the left side of the chip Efinity allows eight global clocks. With the four that the transmitters want, one of these goes on a
+regional one.

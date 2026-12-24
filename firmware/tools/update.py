@@ -2,7 +2,8 @@
 """Puts new software into the closed goggle, through its battery socket.
 
     python3 tools/update.py make goggle.zip --fpga picture.hex      from the programs that build.py has made, and Efinity's file
-                            [--calibration calibration.bin]         only if this program needs another one than is in the goggle
+                            [--calibration calibration.bin]         only if this program needs another one, or the goggle was measured
+                            [--bench]                               for the bought board on the bench: neither takes the other's
     python3 tools/update.py show goggle.zip         what is in such a file
     python3 tools/update.py send goggle.zip         into the goggle
     python3 tools/update.py state                   what is in the goggle
@@ -37,6 +38,7 @@ PARTS = ["program_a", "program_b", "calibration", "design"]
 FILES = {"program_a": "program_a.bin", "program_b": "program_b.bin", "calibration": "calibration.bin", "design": "fpga.bin"}
 WORDS = {"program_a": "the program", "program_b": "the program", "calibration": "the calibration", "design": "the FPGA's design"}
 MOST = {"program_a": build.PROGRAM, "program_b": build.PROGRAM, "calibration": 63 * 2048, "design": 0x600000}
+BOARDS = {build.number("BOARD_A"): "board A", build.number("BENCH"): "the bench"}
 PIECE, HELLO = 4096, 0
 WAIT, UPDATE, BACK = range(3)
 QUESTION, STATE, LABEL = struct.Struct("<5I"), struct.Struct("<2Ii4I64s64sI"), struct.Struct("<8I28sI")
@@ -73,21 +75,21 @@ def picture(file):
     return data
 
 
-def make(file, fpga=None, calibration=None):
-    build.build()
-    parts = {f"program_{p}": (build.OUT.parent / f"goggle_{p}.bin").read_bytes() for p in "ab"}
+def make(file, fpga=None, calibration=None, board="BOARD_A"):
+    build.build(board)
+    parts = {f"program_{p}": (build.OUT[board] / f"goggle_{p}.bin").read_bytes() for p in "ab"}
     parts["calibration"] = pathlib.Path(calibration).read_bytes() if calibration else b""
     parts["design"] = picture(fpga) if fpga else b""
-    pack(file, build.version(), parts)
+    pack(file, build.version(), parts, board)
 
 
-def pack(file, name, parts):
+def pack(file, name, parts, board="BOARD_A"):
     if parts["calibration"] and struct.unpack_from("<4sI", parts["calibration"]) != (b"FNOD", build.layout()):
         sys.exit("this calibration is made for another program: make it again with tools/calibration.py")
     for p in PARTS:
         if len(parts[p]) > MOST[p]:
             sys.exit(f"{WORDS[p]} is too large: {len(parts[p]):,} bytes, and there is room for {MOST[p]:,}")
-    about = {"board": build.board(), "layout": build.layout(), "name": name, "made": time.strftime("%Y-%m-%d"),
+    about = {"board": build.number(board), "layout": build.layout(), "name": name, "made": time.strftime("%Y-%m-%d"),
              "parts": {p: {"bytes": len(parts[p]), "check": zlib.crc32(parts[p])} for p in PARTS}}
     with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("update.json", json.dumps(about, indent=1) + "\n")
@@ -108,7 +110,7 @@ def opened(file):
 
 def show(file):
     about, parts = opened(file)
-    print(f"{about['name']}, made on {about['made']}, for board {about['board']}")
+    print(f"{about['name']}, made on {about['made']}, for {BOARDS.get(about['board'], 'another board')}")
     for p in PARTS[1:]:
         print(f"  {WORDS[p]:20s}{f'{len(parts[p]):,} bytes' if parts[p] else 'none: that in the goggle stays in use'}")
 
@@ -240,7 +242,7 @@ def send(file, port):
     about, parts = opened(file)
     state = first(port)
     if state[1] != about["board"]:
-        sys.exit(f"This update is for board {about['board']}, and this goggle has board {state[1]}. Nothing was changed")
+        sys.exit(f"This update is for {BOARDS.get(about['board'], 'another board')}, and this is {BOARDS.get(state[1], 'none that I know')}. Nothing was changed")
     print(f"Sending {about['name']}. The design takes a few minutes if the goggle doesn't have it already. Pulling the plug does no harm")
     sizes = [x for p in PARTS for x in (about["parts"][p]["bytes"], about["parts"][p]["check"])]
     g = Goggle(port, lambda n: ORDER.pack(UPDATE, n, about["board"], about["layout"], *sizes, about["name"].encode()[:27]), parts, Bar(parts))
@@ -278,11 +280,12 @@ def main(arguments=None, port=None):
     p.add_argument("file", nargs="?")
     p.add_argument("--fpga")
     p.add_argument("--calibration")
+    p.add_argument("--bench", action="store_true")
     a = p.parse_args(arguments)
     if a.what in ("make", "show", "send") and not a.file:
         p.error(f"{a.what} needs the name of the file")
     if a.what == "make":
-        make(a.file, a.fpga, a.calibration)
+        make(a.file, a.fpga, a.calibration, "BENCH" if a.bench else "BOARD_A")
     if a.what in ("make", "show"):
         return show(a.file)
     port = port or connect()

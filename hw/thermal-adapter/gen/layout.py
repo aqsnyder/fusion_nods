@@ -8,6 +8,8 @@ and, after parts have moved so far that routes.txt no longer fits, once with the
     python3 hw/thermal-adapter/gen/layout.py build  WORK     # everything but the signals; WORK/board.dsn
     java -jar freerouting-1.9.0.jar -de WORK/board.dsn -do WORK/board.ses -mp 40 -da
     python3 hw/thermal-adapter/gen/layout.py finish WORK     # read WORK/board.ses, add plane vias, write routes.txt, draw
+With `HOST_ +5V_HOST` after WORK, in both calls, only the nets whose names begin like that are routed; the others keep
+their tracks.
 
 What this script fixes: the board outline, every placement (PLACE), the four layers and their planes, the supply
 path from USB-C to the core, the core's USB pair, the buck converter's hot loop, the ground spine and the fan-out
@@ -22,6 +24,7 @@ ORIGIN is where that point lies on the KiCad page.
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import uuid
@@ -50,7 +53,7 @@ BX, BY = 25.2, 0.5                                 # U1, the buck converter
 
 # ref: (x, y, rotation, side). Rotation is KiCad's (counter-clockwise on screen).
 PLACE = {
-    'J1': (0, 0, 180, 'F'), 'J2': (0, YQ, 180, 'B'),
+    'J1': (0, 0, 180, 'F'), 'J2': (0, YQ, 0, 'B'),
     'U6': (-9.6, 11.6, 270, 'F'), 'U7': (0, 11.6, 270, 'F'), 'U8': (9.6, 11.6, 270, 'F'),
     'RN1': (-8.95, 16.6, 270, 'F'), 'RN2': (-11.6, 16.6, 270, 'F'),
     'RN3': (0.65, 16.6, 270, 'F'), 'RN4': (-2.0, 16.6, 270, 'F'),
@@ -93,7 +96,7 @@ PLACE = {
     # lamp
     'R12': (29.8, 21.3, 90, 'F'), 'D1': (29.8, 24.0, 90, 'F'), 'JP5': (27.3, 25.2, 0, 'F'),
     # mechanical
-    'H1': (-14.5, YQ, 0, 'F'), 'H2': (14.5, YQ, 0, 'F'),
+    'H1': (-14.8, YQ, 0, 'F'), 'H2': (14.8, YQ, 0, 'F'),      # the card's M3 holes are 29.65 mm apart in Efinix's photographs
     'FID1': (-18.0, -16.0, 0, 'F'), 'FID2': (-18.0, 16.6, 0, 'F'), 'FID3': (30.5, 2.7, 0, 'F'),
 }
 # after placing, turn these parts by 180 degrees if needed so that the named pad faces n, s, e or w
@@ -115,7 +118,7 @@ TESTPOINTS = {
     'RESET_N': (20.0, 19.7, 'right'), 'OE_N': (5.4, 16.6, 'below'),
     'EXT_SYNC': (-7.7, 27.1, 'up'), 'VALID': (-5.5, 27.1, 'up'), 'D0': (-3.3, 27.1, 'up'),
     'HSYNC': (-1.1, 27.1, 'up'), 'PCLK': (1.1, 27.1, 'up'), 'VSYNC': (3.3, 27.1, 'up'),
-    'UART_TX': (5.5, 27.1, 'up'), 'UART_RX': (7.7, 27.1, 'up'), '+3V3_HOST': (11.0, 27.2, 'right'),
+    'UART_TX': (5.5, 27.1, 'up'), 'UART_RX': (7.7, 27.1, 'up'), '+3V3_HOST': (-10.25, 27.1, 'up'),
 }
 GND_TESTPOINTS = [(-15.4, -16.0, 'below'), (-17.9, 27.2, 'right'), (21.5, 27.0, 'right')]
 
@@ -127,6 +130,9 @@ PLANES = {
     '+5V': [(14.3, -5.4), (18.2, -5.4), (18.2, -6.9), (22.2, -6.9), (22.2, -5.4), (25.2, -5.4), (25.2, -0.4),
             (14.3, -0.4)],
     '+3V3': [(26.4, -4.4), (31.5, -4.4), (31.5, 9.2), (26.4, 9.2)],
+    # the host's 5 V, from J2's left end to JP1, passes under HOST_SYNC_DIR here
+    '+5V_HOST': [(-14.7, 15.2), (-12.95, 15.2), (-12.95, 18.9), (-9.5, 20.6), (-9.5, 23.1), (-10.9, 23.1), (-10.9, 21.2),
+                 (-14.7, 18.0)],
 }
 # pours on the outer layers. Either pads, whose bounding box plus a margin is poured on their layer, or an
 # outline on the top layer.
@@ -915,10 +921,13 @@ def save(bd):
     pcbnew.SaveBoard(PCB, bd.b)
 
 
-def build(work):
+def build(work, anew=()):
     """For the autorouter. It gets the inner planes only: it then drops a via at every ground and supply pad that the
-    hand-drawn copper has not reached, instead of counting on an outer pour that its own tracks cut up."""
+    hand-drawn copper has not reached, instead of counting on an outer pour that its own tracks cut up. With `anew`, the
+    beginnings of some nets' names, every other net keeps its tracks from routes.txt."""
     bd = fixed()
+    if anew:
+        print('%d lines of routes.txt stay' % read_routes(bd, but=tuple(anew), lock=True))
     rn_stubs(bd)
     pcbnew.ZONE_FILLER(bd.b).Fill(bd.b.Zones())
     os.makedirs(work, exist_ok=True)
@@ -941,19 +950,21 @@ def draw():
 # ---------------------------------------------------------------- routes.txt: the signal tracks as text
 # One line per run of track: net, layer (F or B), width, then x y of each point. One line per via: net, "via",
 # diameter/hole, x y. Tabs between the fields, millimetres in this file's frame.
-def read_routes(bd):
+def read_routes(bd, but=(), lock=False):
     n = 0
     for ln in open(ROUTES, encoding='utf-8'):
         if ln.startswith('#') or not ln.strip():
             continue
         net, what, size, at = ln.rstrip('\n').split('\t')
+        if but and net.startswith(but):
+            continue
         v = [float(t) for t in at.split()]
         assert bd.b.FindNet(net) is not None, 'routes.txt: the board has no net %s' % net
         if what == 'via':
             d, hole = size.split('/')
-            bd.via(net, v[0], v[1], float(d), float(hole), lock=False)
+            bd.via(net, v[0], v[1], float(d), float(hole), lock=lock)
         else:
-            bd.track(net, list(zip(v[::2], v[1::2])), float(size), {'F': F, 'B': B}[what], lock=False)
+            bd.track(net, list(zip(v[::2], v[1::2])), float(size), {'F': F, 'B': B}[what], lock=lock)
         n += 1
     return n
 
@@ -980,8 +991,11 @@ def _runs(segs):
     return out
 
 
-def write_routes(board):
-    """Every track and via that fixed() does not draw."""
+def write_routes(board, anew=()):
+    """Every track and via that fixed() does not draw. With `anew`, only those of the nets whose names begin like that; the
+    lines of the others stay as they stand."""
+    kept = [ln.rstrip('\n') for ln in open(ROUTES, encoding='utf-8')
+            if ln.strip() and not ln.startswith('#') and not ln.startswith(tuple(anew))] if anew else []
     def xy(p):
         return (round(pcbnew.ToMM(p.x) - ORIGIN[0], 4) + 0.0, round(pcbnew.ToMM(p.y) - ORIGIN[1], 4) + 0.0)
 
@@ -990,9 +1004,9 @@ def write_routes(board):
             sorted((xy(t.GetStart()), xy(t.GetEnd()))))
 
     drawn = {where(t) for t in fixed().b.GetTracks()}
-    segs, lines = {}, []
+    segs, lines = {}, kept
     for t in board.GetTracks():
-        if where(t) in drawn:
+        if where(t) in drawn or (anew and not t.GetNetname().startswith(tuple(anew))):
             continue
         if t.GetClass() == 'PCB_VIA':
             lines.append('%s\tvia\t%g/%g\t%g %g' % ((t.GetNetname(), pcbnew.ToMM(t.GetWidth(F)), pcbnew.ToMM(t.GetDrill()))
@@ -1216,11 +1230,13 @@ def drop_stubs(board):
                                for o, ox0, oy0, ox1, oy1, oL in segs))
                 if held:
                     continue
-                # a free end: cut the segment back to the last point where another track joins it
+                # a free end: cut the segment back to the last point where another track or a via joins it
                 fx, fy = ends[1 - e]                     # the far, held end
                 joins = [(math.hypot(px - fx, py - fy), px, py)
                          for o, ox0, oy0, ox1, oy1, oL in segs if o is not m and oL == L
                          for px, py in ((ox0, oy0), (ox1, oy1)) if _seg_dist(px, py, x0, y0, x1, y1) < 0.05]
+                joins += [(math.hypot(vx - fx, vy - fy), vx, vy) for vx, vy in vias
+                          if _seg_dist(vx, vy, x0, y0, x1, y1) < 0.05]
                 joins = [j for j in joins if j[0] > 0.02]
                 if not joins:
                     change = (m, '')
@@ -1243,7 +1259,7 @@ def drop_stubs(board):
     return dropped
 
 
-def finish(work):
+def finish(work, anew=()):
     board = pcbnew.LoadBoard(PCB)
     ses = os.path.join(work, 'board.ses')
     if not pcbnew.ImportSpecctraSES(board, ses):
@@ -1259,16 +1275,16 @@ def finish(work):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(PCB, board)
     print('routes read, %d vias to the planes added, %d stubs removed' % (n, stubs))
-    os.replace(PCB, PCB + '-routed')                     # fixed() starts the board file anew
-    write_routes(pcbnew.LoadBoard(PCB + '-routed'))
-    os.remove(PCB + '-routed')
+    routed = os.path.join(work, 'routed.kicad_pcb')      # fixed() starts the board file anew
+    shutil.move(PCB, routed)
+    write_routes(pcbnew.LoadBoard(routed), anew)
     draw()
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['draw']:
         draw()
-    elif len(sys.argv) == 3 and sys.argv[1] in ('build', 'finish'):
-        {'build': build, 'finish': finish}[sys.argv[1]](sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] in ('build', 'finish'):
+        {'build': build, 'finish': finish}[sys.argv[1]](sys.argv[2], sys.argv[3:])
     else:
         raise SystemExit(__doc__)

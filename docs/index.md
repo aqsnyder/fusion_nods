@@ -69,6 +69,7 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 - Subsystems: [Thermal](thermal.md), [Low light](low-light.md), [Display and optics](display-optics.md),
   [Processing and latency](processing.md) with the [picture path in simulation](picture-path.md), [Calibration](calibration.md), [Buttons and firmware](firmware.md), [Electronics and boards](boards.md), [Power](power.md),
   [Mechanical](mechanical.md) with [exploded views and films](inside.md)
+- [The bench](bench.md): the first prototype on a table, every plug and wire of it
 - [Toughness](toughness.md): water, cold, heat, falls, and what still falls short
 - [Aiming with a gun](aiming.md)
 - [Printed goggle to try on](try-on.md), before any metal is cut
@@ -80,6 +81,6 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
 
 ## Status
 
-Layout chosen on 2026-12-22 (D-29), cameras moved to eye height on 2026-12-23 (D-59), and modelled as real parts. All nine boards are drawn, routed and fitted to the
+Layout chosen on 2026-12-22 (D-29), cameras moved to eye height on 2026-12-23 (D-59), and modelled as real parts. All ten boards are drawn and routed, those of the goggle fitted to the
 model. The FPGA's [picture path](picture-path.md) and the microcontroller's [firmware](firmware.md) are written and simulated, and so is the [calibration](calibration.md) that lines up both eyes and the heat. Nothing is built, ordered or measured. The [Roadmap](roadmap.md) lists the next tasks, and `CLAUDE.md` at the root of the
 repository is the handoff for a working session.

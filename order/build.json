@@ -52,6 +52,13 @@
       "units": 1,
       "unit": "board",
       "note": "For the bench prototype. In the goggle the thermal flex takes its place."
+    },
+    {
+      "name": "Screen adapter",
+      "project": "hw/screen-adapter",
+      "units": 1,
+      "unit": "board",
+      "note": "For the bench prototype, one for each screen on the development kit. The goggle has none."
     }
   ],
   "spares": {
@@ -83,7 +90,7 @@
     }
   },
   "notes": [
-    "One goggle and the bench adapter. A proposal: nothing is ordered.",
+    "One goggle and the two adapters for the bench. A proposal: nothing is ordered.",
     "Need is the fitted places on a board times the boards built. Buy adds five of each resistor and capacitor, at least ten and in fives, two of each coil, and one spare of everything else.",
     "No spare of the FPGA, the memory or the image sensor, because they cost the most.",
     "Prices are DigiKey's for one piece or for the quantity to buy, with the date beside them. Load upload.csv into a distributor's BOM tool to read them again.",

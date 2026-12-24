@@ -24,7 +24,7 @@ it, how an update goes in, and what came out of the simulation: [docs/firmware.m
 
 ```bash
 pip install -r firmware/requirements.txt      # and from the package manager: gcc-arm-none-eabi libnewlib-arm-none-eabi verilator
-python3 firmware/build.py                     # build/goggle.bin for a new board, and what a debugger wants. Fetches ST's list of registers the first time
+python3 firmware/build.py                     # build/goggle.bin for a new board A, build/bench/goggle.bin for the bench, and what a debugger wants. Fetches ST's list of registers the first time
 python3 firmware/sim/run.py                   # all tests, three minutes once everything is compiled
 python3 firmware/sim/run.py dusk chip:start   # only these
 python3 firmware/check.py                     # seconds: does everything that is made from something else still fit?
@@ -41,6 +41,10 @@ openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c "program firmware/buil
 
 Like this the FPGA may load any design by itself, over JTAG or from its flash. For the closed goggle, write [the first design](../gateware/rtl/first/first.sv) to the beginning of the FPGA's flash with Efinity's
 programmer, and send everything else as an [update](#updates), the big design included. From then on both chips know which design belongs to which program.
+
+**On the bench** the chip sits on a bought board beside the development kit: [every wire, and how its first program gets in](../docs/bench.md). It has a program of its own, because nothing there switches or measures
+supplies. This one takes them as good, has no battery to watch, and trusts a new version when one eye had a picture. All else is the same code: `BOARD` in [`port/port.h`](port/port.h) makes the difference.
+`update.py make goggle.zip --bench` packs an update for it. Neither board takes the other's.
 
 What the program says while it runs ("on", "left camera broken") goes into a ring in memory that OpenOCD, probe-rs and J-Link can read, laid out as SEGGER's RTT.
 
@@ -77,7 +81,7 @@ On the bench the same four wires go to J1 of board A. The goggle takes whatever 
 | The FPGA's flash, `0x400000`, `0xa00000` | 6 M each | Slot 1 and slot 2 for the big design | The loader, through the first design |
 
 **What starts.** The label says how long the program is, its check, which calibration layout it wants, and which slot holds its design. It is written last of all, so a place without a good one is empty. The loader takes the
-newest program that isn't called back, and that has either shown a picture (a mark that the program makes itself, after ten seconds with both cameras and both screens) or has not used up its five starts (a mark for each,
+newest program that isn't called back, and that has either shown a picture (a mark that the program makes itself, after ten seconds with both cameras and both screens, on the bench with one of each) or has not used up its five starts (a mark for each,
 made before it starts). If there is none it takes the newest that is whole.
 
 **How the two talk.** The adapter is a piece of memory with the address 0x4e. The goggle writes a question there and looks until the answer lies in it; the Pico hands both on over USB and understands neither.
@@ -85,7 +89,7 @@ made before it starts). If there is none it takes the newest that is whole.
 that before the first one is closed (D-91).
 
 **The loader is there for good.** Whatever it needs of `drivers/` and `port/` is built into it, so a later change there reaches new boards only. If a new program should ever need another board or another language on the
-line, `BOARD` and `LOADER_VERSION` in `wire.h` say so, and `update.py` refuses before anything is written.
+line, `BOARD` in `port/port.h` and `LOADER_VERSION` in `wire.h` say so, and `update.py` refuses before anything is written.
 
 ## How it is laid out
 

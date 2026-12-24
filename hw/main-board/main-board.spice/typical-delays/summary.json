@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-23T14:19:55Z",
+ "generated": "2026-12-24T11:09:11Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "a7226506a871f3704416a2b4bd909276fb4db03db40264c12f1b353a30be3427",
+  "sha256": "158247f3dda1500f3131b7738de8ae5b67ac7db434f4550566cbbb8128814628",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,7 +27,7 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "4f31ecaa46fb865183903717e4793e224ba5795c",
+   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
    "dirty": false
   }
  },
@@ -38,7 +38,7 @@
  "models_sha256": "933738fd989fdc2abcac7a2bba3c1e092eff10dd8731fadd82de2761fd4b3d0d",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run hw/main-board/main-board.kicad_sch",
+ "command": "kicad-spice run main-board.kicad_sch",
  "circuit": "Typical delays",
  "status": "ok",
  "passed": true,
@@ -454,7 +454,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-23T09:31:00Z",
+  "record": "2026-12-24T11:06:04Z",
   "changed": [
    "the schematic"
   ],
