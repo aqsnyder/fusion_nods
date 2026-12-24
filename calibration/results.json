@@ -1,6 +1,6 @@
 {
  "about": "Results of calibration/sim.py. Degrees, root of the mean square and the most",
- "design": "5f791db4591812fc",
+ "design": "ec4e204890867545",
  "goggles": {
   "1": {
    "rows": [
@@ -33,95 +33,95 @@
     },
     {
      "eyes_up_and_down": [
-      0.043,
-      0.104
+      0.042,
+      0.088
      ],
      "eyes_sideways": [
-      0.034,
-      0.077
+      0.036,
+      0.126
      ],
      "things": [
-      0.067,
-      0.118
+      0.064,
+      0.103
      ],
      "heat": [
-      0.048,
-      0.113
+      0.035,
+      0.087
      ],
      "signs": [
-      0.02,
-      0.032
+      0.019,
+      0.027
      ]
     },
     {
      "eyes_up_and_down": [
       0.042,
-      0.085
+      0.084
      ],
      "eyes_sideways": [
-      0.033,
-      0.088
+      0.035,
+      0.112
      ],
      "things": [
       0.066,
       0.106
      ],
      "heat": [
-      0.05,
-      0.109
+      0.035,
+      0.086
      ],
      "signs": [
-      0.02,
-      0.032
+      0.013,
+      0.024
      ]
     }
    ],
    "photographs": [
     {
      "say": [
-      "The small cameras: 1.9 pixels off their best fit. Dots: left 96 and 49 in the heat, right 92 and 52 in the heat",
-      "  between the eyes, up and down         0.972° root mean square, at most  1.449°   TOO MUCH: 0.1° would be good",
-      "  between the eyes, sideways            0.327° root mean square, at most  0.779°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.876° root mean square, at most  1.249°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      0.798° root mean square, at most  1.066°",
-      "  left: heat from what is warm          0.247° root mean square, at most  0.341°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     0.423° root mean square, at most  0.819°",
-      "  right: heat from what is warm         0.479° root mean square, at most  0.771°   TOO MUCH: 0.1° would be good",
-      "  the right eye's picture is 1.37 times as bright as the left one's",
+      "The small cameras: 1.0 pixels off their best fit. Dots: left 95 and 50 in the heat, right 90 and 50 in the heat",
+      "  between the eyes, up and down         0.976° root mean square, at most  1.421°   TOO MUCH: 0.1° would be good",
+      "  between the eyes, sideways            0.329° root mean square, at most  0.772°   TOO MUCH: 0.15° would be good",
+      "  signs, between the eyes               0.881° root mean square, at most  1.256°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      0.800° root mean square, at most  1.056°",
+      "  left: heat from what is warm          0.246° root mean square, at most  0.332°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     0.425° root mean square, at most  0.787°",
+      "  right: heat from what is warm         0.474° root mean square, at most  0.774°   TOO MUCH: 0.1° would be good",
+      "  the right eye's picture is 1.38 times as bright as the left one's",
       "  left camera against its screen: turned by -0.2°, looks +0.1° to the right and -0.7° down, draws like a lens of 6.01 mm",
-      "  right camera against its screen: turned by +0.1°, looks +0.3° to the right and +0.2° down, draws like a lens of 6.04 mm",
+      "  right camera against its screen: turned by +0.1°, looks +0.3° to the right and +0.2° down, draws like a lens of 6.05 mm",
       "  The FPGA needs 62% of its memory for it"
      ],
      "good": false
     },
     {
      "say": [
-      "The small cameras: 1.9 pixels off their best fit. Dots: left 95 and 49 in the heat, right 91 and 52 in the heat",
-      "  between the eyes, up and down         0.021° root mean square, at most  0.064°   good",
-      "  between the eyes, sideways            0.019° root mean square, at most  0.047°   good",
-      "  signs, between the eyes               0.017° root mean square, at most  0.027°   good",
-      "  left: things from where they are      0.026° root mean square, at most  0.054°",
-      "  left: heat from what is warm          0.025° root mean square, at most  0.067°   good",
-      "  right: things from where they are     0.026° root mean square, at most  0.120°",
-      "  right: heat from what is warm         0.029° root mean square, at most  0.066°   good",
-      "  the right eye's picture is 0.99 times as bright as the left one's",
-      "  left camera against its screen: turned by -0.2°, looks +0.1° to the right and -0.7° down, draws like a lens of 6.01 mm",
+      "The small cameras: 1.0 pixels off their best fit. Dots: left 95 and 50 in the heat, right 92 and 50 in the heat",
+      "  between the eyes, up and down         0.013° root mean square, at most  0.040°   good",
+      "  between the eyes, sideways            0.016° root mean square, at most  0.059°   good",
+      "  signs, between the eyes               0.013° root mean square, at most  0.017°   good",
+      "  left: things from where they are      0.022° root mean square, at most  0.051°",
+      "  left: heat from what is warm          0.024° root mean square, at most  0.060°   good",
+      "  right: things from where they are     0.023° root mean square, at most  0.057°",
+      "  right: heat from what is warm         0.025° root mean square, at most  0.067°   good",
+      "  the right eye's picture is 1.00 times as bright as the left one's",
+      "  left camera against its screen: turned by -0.2°, looks +0.1° to the right and -0.7° down, draws like a lens of 6.00 mm",
       "  right camera against its screen: turned by +0.1°, looks +0.3° to the right and +0.2° down, draws like a lens of 6.04 mm",
-      "  The FPGA needs 62% of its memory for it"
+      "  The FPGA needs 61% of its memory for it"
      ],
      "good": true
     }
    ],
-   "memory": 0.62,
+   "memory": 0.61,
    "signs_moved": [
     [
      [
       -7,
-      -19
+      -20
      ],
      [
-      7,
-      20
+      8,
+      19
      ]
     ],
     [
@@ -166,23 +166,23 @@
     },
     {
      "eyes_up_and_down": [
-      0.022,
-      0.093
+      0.018,
+      0.061
      ],
      "eyes_sideways": [
-      0.042,
-      0.105
+      0.043,
+      0.104
      ],
      "things": [
-      0.057,
+      0.058,
       0.123
      ],
      "heat": [
-      0.053,
-      0.125
+      0.052,
+      0.113
      ],
      "signs": [
-      0.032,
+      0.027,
       0.044
      ]
     }
@@ -190,15 +190,15 @@
    "photographs": [
     {
      "say": [
-      "The small cameras: 1.9 pixels off their best fit. Dots: left 89 and 56 in the heat, right 92 and 56 in the heat",
-      "  between the eyes, up and down         0.382° root mean square, at most  0.863°   TOO MUCH: 0.1° would be good",
+      "The small cameras: 1.9 pixels off their best fit. Dots: left 88 and 55 in the heat, right 92 and 57 in the heat",
+      "  between the eyes, up and down         0.384° root mean square, at most  0.864°   TOO MUCH: 0.1° would be good",
       "  between the eyes, sideways            0.754° root mean square, at most  1.097°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.472° root mean square, at most  0.574°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      0.270° root mean square, at most  0.558°",
-      "  left: heat from what is warm          0.466° root mean square, at most  0.887°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     0.842° root mean square, at most  1.343°",
-      "  right: heat from what is warm         0.544° root mean square, at most  1.120°   TOO MUCH: 0.1° would be good",
-      "  the right eye's picture is 0.76 times as bright as the left one's",
+      "  signs, between the eyes               0.475° root mean square, at most  0.586°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      0.273° root mean square, at most  0.560°",
+      "  left: heat from what is warm          0.461° root mean square, at most  0.769°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     0.833° root mean square, at most  1.345°",
+      "  right: heat from what is warm         0.545° root mean square, at most  1.133°   TOO MUCH: 0.1° would be good",
+      "  the right eye's picture is 0.77 times as bright as the left one's",
       "  left camera against its screen: turned by +0.4°, looks -0.0° to the right and -0.1° down, draws like a lens of 6.02 mm",
       "  right camera against its screen: turned by -0.5°, looks -0.7° to the right and +0.1° down, draws like a lens of 6.01 mm",
       "  The FPGA needs 70% of its memory for it"
@@ -224,8 +224,8 @@
       -9
      ],
      [
-      -10,
-      9
+      -11,
+      10
      ]
     ]
    ]
@@ -261,22 +261,22 @@
     {
      "eyes_up_and_down": [
       0.024,
-      0.06
+      0.065
      ],
      "eyes_sideways": [
-      0.032,
-      0.115
+      0.044,
+      0.116
      ],
      "things": [
-      0.052,
-      0.121
+      0.053,
+      0.101
      ],
      "heat": [
       0.044,
-      0.118
+      0.089
      ],
      "signs": [
-      0.047,
+      0.054,
       0.07
      ]
     }
@@ -284,15 +284,15 @@
    "photographs": [
     {
      "say": [
-      "The small cameras: 2.1 pixels off their best fit. Dots: left 81 and 52 in the heat, right 80 and 53 in the heat",
-      "  between the eyes, up and down         0.229° root mean square, at most  0.415°   TOO MUCH: 0.1° would be good",
-      "  between the eyes, sideways            0.734° root mean square, at most  1.074°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.520° root mean square, at most  0.841°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      1.153° root mean square, at most  2.205°",
-      "  left: heat from what is warm          0.736° root mean square, at most  1.446°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     1.041° root mean square, at most  2.115°",
-      "  right: heat from what is warm         0.802° root mean square, at most  1.719°   TOO MUCH: 0.1° would be good",
-      "  the right eye's picture is 1.23 times as bright as the left one's",
+      "The small cameras: 1.1 pixels off their best fit. Dots: left 81 and 44 in the heat, right 81 and 44 in the heat",
+      "  between the eyes, up and down         0.230° root mean square, at most  0.423°   TOO MUCH: 0.1° would be good",
+      "  between the eyes, sideways            0.732° root mean square, at most  1.070°   TOO MUCH: 0.15° would be good",
+      "  signs, between the eyes               0.530° root mean square, at most  0.846°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      1.155° root mean square, at most  2.211°",
+      "  left: heat from what is warm          0.744° root mean square, at most  1.448°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     1.061° root mean square, at most  2.141°",
+      "  right: heat from what is warm         0.769° root mean square, at most  1.722°   TOO MUCH: 0.1° would be good",
+      "  the right eye's picture is 1.24 times as bright as the left one's",
       "  left camera against its screen: turned by +0.0°, looks +0.4° to the right and +0.0° down, draws like a lens of 6.17 mm",
       "  right camera against its screen: turned by +0.7°, looks -0.4° to the right and -0.0° down, draws like a lens of 6.14 mm",
       "  The FPGA needs 84% of its memory for it"
@@ -304,11 +304,11 @@
    "signs_moved": [
     [
      [
-      11,
+      12,
       0
      ],
      [
-      -11,
+      -12,
       0
      ]
     ],
@@ -354,47 +354,47 @@
     },
     {
      "eyes_up_and_down": [
-      0.043,
-      0.078
+      0.041,
+      0.072
      ],
      "eyes_sideways": [
-      0.024,
-      0.095
+      0.023,
+      0.089
      ],
      "things": [
-      0.056,
+      0.057,
       0.105
      ],
      "heat": [
-      0.044,
-      0.109
+      0.043,
+      0.087
      ],
      "signs": [
-      0.015,
-      0.017
+      0.025,
+      0.042
      ]
     }
    ],
    "photographs": [
     {
      "say": [
-      "The small cameras: 2.0 pixels off their best fit. Dots: left 89 and 49 in the heat, right 101 and 51 in the heat",
-      "  between the eyes, up and down         0.389° root mean square, at most  0.813°   TOO MUCH: 0.1° would be good",
-      "  between the eyes, sideways            0.622° root mean square, at most  1.267°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.465° root mean square, at most  0.615°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      0.596° root mean square, at most  0.983°",
-      "  left: heat from what is warm          1.273° root mean square, at most  1.691°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     0.570° root mean square, at most  0.893°",
-      "  right: heat from what is warm         1.026° root mean square, at most  1.794°   TOO MUCH: 0.1° would be good",
+      "The small cameras: 1.0 pixels off their best fit. Dots: left 90 and 49 in the heat, right 98 and 50 in the heat",
+      "  between the eyes, up and down         0.389° root mean square, at most  0.812°   TOO MUCH: 0.1° would be good",
+      "  between the eyes, sideways            0.624° root mean square, at most  1.273°   TOO MUCH: 0.15° would be good",
+      "  signs, between the eyes               0.468° root mean square, at most  0.622°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      0.595° root mean square, at most  0.983°",
+      "  left: heat from what is warm          1.266° root mean square, at most  1.684°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     0.557° root mean square, at most  0.897°",
+      "  right: heat from what is warm         0.995° root mean square, at most  1.590°   TOO MUCH: 0.1° would be good",
       "  the right eye's picture is 0.86 times as bright as the left one's",
       "  left camera against its screen: turned by -0.9°, looks +0.2° to the right and +0.4° down, draws like a lens of 6.04 mm",
       "  right camera against its screen: turned by -0.1°, looks -0.2° to the right and +0.4° down, draws like a lens of 5.90 mm",
-      "  The FPGA needs 79% of its memory for it"
+      "  The FPGA needs 78% of its memory for it"
      ],
      "good": false
     }
    ],
-   "memory": 0.79,
+   "memory": 0.78,
    "signs_moved": [
     [
      [
@@ -403,7 +403,7 @@
      ],
      [
       -8,
-      6
+      7
      ]
     ],
     [
@@ -412,8 +412,8 @@
       -10
      ],
      [
-      -7,
-      10
+      -8,
+      11
      ]
     ]
    ]
@@ -448,52 +448,52 @@
     },
     {
      "eyes_up_and_down": [
-      0.016,
-      0.075
+      0.03,
+      0.113
      ],
      "eyes_sideways": [
-      0.037,
-      0.145
+      0.048,
+      0.159
      ],
      "things": [
       0.064,
-      0.14
+      0.121
      ],
      "heat": [
-      0.044,
-      0.133
+      0.049,
+      0.163
      ],
      "signs": [
-      0.019,
-      0.032
+      0.014,
+      0.027
      ]
     }
    ],
    "photographs": [
     {
      "say": [
-      "The small cameras: 2.2 pixels off their best fit. Dots: left 95 and 51 in the heat, right 99 and 51 in the heat",
-      "  between the eyes, up and down         1.676° root mean square, at most  1.981°   TOO MUCH: 0.1° would be good",
-      "  between the eyes, sideways            1.229° root mean square, at most  1.488°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.800° root mean square, at most  0.945°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      0.781° root mean square, at most  1.167°",
-      "  left: heat from what is warm          0.728° root mean square, at most  1.056°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     1.551° root mean square, at most  2.216°",
-      "  right: heat from what is warm         0.595° root mean square, at most  0.925°   TOO MUCH: 0.1° would be good",
+      "The small cameras: 1.0 pixels off their best fit. Dots: left 95 and 49 in the heat, right 99 and 50 in the heat",
+      "  between the eyes, up and down         1.684° root mean square, at most  1.956°   TOO MUCH: 0.1° would be good",
+      "  between the eyes, sideways            1.228° root mean square, at most  1.541°   TOO MUCH: 0.15° would be good",
+      "  signs, between the eyes               0.805° root mean square, at most  0.930°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      0.782° root mean square, at most  1.188°",
+      "  left: heat from what is warm          0.724° root mean square, at most  1.022°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     1.552° root mean square, at most  2.289°",
+      "  right: heat from what is warm         0.582° root mean square, at most  0.901°   TOO MUCH: 0.1° would be good",
       "  the right eye's picture is 0.72 times as bright as the left one's",
       "  left camera against its screen: turned by +0.2°, looks +0.5° to the right and -0.3° down, draws like a lens of 5.87 mm",
-      "  right camera against its screen: turned by +0.5°, looks -0.6° to the right and +1.3° down, draws like a lens of 5.85 mm",
-      "  The FPGA needs 72% of its memory for it"
+      "  right camera against its screen: turned by +0.6°, looks -0.6° to the right and +1.3° down, draws like a lens of 5.86 mm",
+      "  The FPGA needs 73% of its memory for it"
      ],
      "good": false
     }
    ],
-   "memory": 0.72,
+   "memory": 0.73,
    "signs_moved": [
     [
      [
       14,
-      -14
+      -15
      ],
      [
       -14,
@@ -506,8 +506,8 @@
       -16
      ],
      [
-      -13,
-      16
+      -14,
+      15
      ]
     ]
    ]
@@ -547,18 +547,18 @@
      ],
      "eyes_sideways": [
       0.057,
-      0.152
+      0.151
      ],
      "things": [
       0.062,
-      0.143
+      0.14
      ],
      "heat": [
-      0.075,
-      0.185
+      0.074,
+      0.174
      ],
      "signs": [
-      0.022,
+      0.018,
       0.033
      ]
     }
@@ -566,15 +566,15 @@
    "photographs": [
     {
      "say": [
-      "The small cameras: 2.1 pixels off their best fit. Dots: left 91 and 52 in the heat, right 88 and 53 in the heat",
-      "  between the eyes, up and down         0.616° root mean square, at most  0.740°   TOO MUCH: 0.1° would be good",
-      "  between the eyes, sideways            0.925° root mean square, at most  1.179°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.503° root mean square, at most  0.744°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      0.550° root mean square, at most  0.854°",
-      "  left: heat from what is warm          1.105° root mean square, at most  1.712°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     1.155° root mean square, at most  1.512°",
-      "  right: heat from what is warm         0.981° root mean square, at most  1.510°   TOO MUCH: 0.1° would be good",
-      "  the right eye's picture is 0.92 times as bright as the left one's",
+      "The small cameras: 1.1 pixels off their best fit. Dots: left 90 and 53 in the heat, right 87 and 52 in the heat",
+      "  between the eyes, up and down         0.616° root mean square, at most  0.738°   TOO MUCH: 0.1° would be good",
+      "  between the eyes, sideways            0.924° root mean square, at most  1.173°   TOO MUCH: 0.15° would be good",
+      "  signs, between the eyes               0.506° root mean square, at most  0.746°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      0.554° root mean square, at most  0.855°",
+      "  left: heat from what is warm          1.116° root mean square, at most  1.729°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     1.154° root mean square, at most  1.512°",
+      "  right: heat from what is warm         0.992° root mean square, at most  1.524°   TOO MUCH: 0.1° would be good",
+      "  the right eye's picture is 0.91 times as bright as the left one's",
       "  left camera against its screen: turned by +0.3°, looks -0.1° to the right and -0.4° down, draws like a lens of 6.17 mm",
       "  right camera against its screen: turned by +0.1°, looks -1.1° to the right and +0.2° down, draws like a lens of 6.12 mm",
       "  The FPGA needs 57% of its memory for it"
@@ -590,7 +590,7 @@
       -4
      ],
      [
-      -12,
+      -11,
       4
      ]
     ],
@@ -601,7 +601,7 @@
      ],
      [
       -13,
-      3
+      2
      ]
     ]
    ]
@@ -637,45 +637,45 @@
     },
     {
      "eyes_up_and_down": [
-      0.082,
-      0.144
+      0.024,
+      0.079
      ],
      "eyes_sideways": [
-      0.117,
-      0.171
+      0.03,
+      0.139
      ],
      "things": [
-      0.078,
-      0.116
+      0.036,
+      0.088
      ],
      "heat": [
-      0.083,
-      0.28
+      0.045,
+      0.241
      ],
      "signs": [
-      0.031,
+      0.039,
       0.048
      ]
     },
     {
      "eyes_up_and_down": [
       0.011,
-      0.041
+      0.043
      ],
      "eyes_sideways": [
       0.024,
-      0.088
+      0.073
      ],
      "things": [
       0.037,
-      0.077
+      0.08
      ],
      "heat": [
       0.046,
-      0.213
+      0.244
      ],
      "signs": [
-      0.031,
+      0.036,
       0.048
      ]
     }
@@ -683,40 +683,40 @@
    "photographs": [
     {
      "say": [
-      "The small cameras: 2.0 pixels off their best fit. Dots: left 130 and 48 in the heat, right 127 and 48 in the heat",
-      "  between the eyes, up and down         0.202° root mean square, at most  0.358°   TOO MUCH: 0.1° would be good",
-      "  between the eyes, sideways            1.205° root mean square, at most  1.577°   TOO MUCH: 0.15° would be good",
-      "  signs, between the eyes               0.414° root mean square, at most  0.578°   TOO MUCH: 0.05° would be good",
-      "  left: things from where they are      5.118° root mean square, at most  8.297°",
-      "  left: heat from what is warm          3.040° root mean square, at most  4.913°   TOO MUCH: 0.1° would be good",
-      "  right: things from where they are     4.702° root mean square, at most  7.223°",
-      "  right: heat from what is warm         2.981° root mean square, at most  4.548°   TOO MUCH: 0.1° would be good",
-      "  the right eye's picture is 1.06 times as bright as the left one's",
+      "The small cameras: 1.0 pixels off their best fit. Dots: left 130 and 48 in the heat, right 127 and 48 in the heat",
+      "  between the eyes, up and down         0.200° root mean square, at most  0.362°   TOO MUCH: 0.1° would be good",
+      "  between the eyes, sideways            1.206° root mean square, at most  1.575°   TOO MUCH: 0.15° would be good",
+      "  signs, between the eyes               0.408° root mean square, at most  0.572°   TOO MUCH: 0.05° would be good",
+      "  left: things from where they are      5.118° root mean square, at most  8.315°",
+      "  left: heat from what is warm          3.038° root mean square, at most  4.908°   TOO MUCH: 0.1° would be good",
+      "  right: things from where they are     4.702° root mean square, at most  7.237°",
+      "  right: heat from what is warm         2.981° root mean square, at most  4.547°   TOO MUCH: 0.1° would be good",
+      "  the right eye's picture is 1.05 times as bright as the left one's",
       "  left camera against its screen: turned by -0.5°, looks +0.8° to the right and +0.3° down, draws like a lens of 5.95 mm",
-      "  right camera against its screen: turned by -0.2°, looks -0.0° to the right and +0.3° down, draws like a lens of 6.08 mm",
+      "  right camera against its screen: turned by -0.2°, looks +0.0° to the right and +0.2° down, draws like a lens of 6.08 mm",
       "  The FPGA needs 65% of its memory for it"
      ],
      "good": false
     },
     {
      "say": [
-      "The small cameras: 2.0 pixels off their best fit. Dots: left 94 and 48 in the heat, right 90 and 48 in the heat",
-      "  between the eyes, up and down         0.079° root mean square, at most  0.103°   good",
-      "  between the eyes, sideways            0.128° root mean square, at most  0.164°   good",
-      "  signs, between the eyes               0.011° root mean square, at most  0.018°   good",
-      "  left: things from where they are      0.087° root mean square, at most  0.132°",
-      "  left: heat from what is warm          0.087° root mean square, at most  0.141°   good",
-      "  right: things from where they are     0.069° root mean square, at most  0.109°",
-      "  right: heat from what is warm         0.080° root mean square, at most  0.124°   good",
-      "  the right eye's picture is 1.00 times as bright as the left one's",
+      "The small cameras: 1.0 pixels off their best fit. Dots: left 95 and 48 in the heat, right 90 and 48 in the heat",
+      "  between the eyes, up and down         0.018° root mean square, at most  0.044°   good",
+      "  between the eyes, sideways            0.013° root mean square, at most  0.036°   good",
+      "  signs, between the eyes               0.010° root mean square, at most  0.018°   good",
+      "  left: things from where they are      0.035° root mean square, at most  0.088°",
+      "  left: heat from what is warm          0.031° root mean square, at most  0.077°   good",
+      "  right: things from where they are     0.027° root mean square, at most  0.062°",
+      "  right: heat from what is warm         0.031° root mean square, at most  0.057°   good",
+      "  the right eye's picture is 0.98 times as bright as the left one's",
       "  left camera against its screen: turned by -0.5°, looks +0.7° to the right and +0.3° down, draws like a lens of 5.95 mm",
       "  right camera against its screen: turned by -0.2°, looks +0.0° to the right and +0.2° down, draws like a lens of 6.08 mm",
-      "  The FPGA needs 66% of its memory for it"
+      "  The FPGA needs 65% of its memory for it"
      ],
      "good": true
     }
    ],
-   "memory": 0.66,
+   "memory": 0.65,
    "signs_moved": [
     [
      [
@@ -734,7 +734,7 @@
       -1
      ],
      [
-      -9,
+      -8,
       1
      ]
     ]
@@ -744,7 +744,7 @@
  "wrong_photographs": {
   "The goggle's lens turns its picture round, and nobody turned it back": "left-light: the picture is mirrored and upside down. Change turn_columns_round or turn_rows_round in goggle.toml",
   "The small camera stands on its head": "left-bare: the picture is mirrored and upside down. Turn the small camera round",
-  "The small camera was knocked by a tenth of a degree": "The right small camera has moved by 0.09° between right-bare and right-after. Take all photographs again",
+  "The small camera was knocked by a tenth of a degree": "The right small camera has moved by 0.12° between right-bare and right-after. Take all photographs again",
   "A hand before the goggle's lens": "right-light: the three big dots are not to be found",
   "The cross wasn't switched on": "left-cross: no cross to be seen",
   "Left and right were mixed up": "The photographs called left seem to be the right eye's, and the other way round"
@@ -752,11 +752,11 @@
  "goggle_for_one_eye": {
   "things": [
    0.036,
-   0.062
+   0.058
   ],
   "heat": [
    0.06,
-   0.102
+   0.114
   ]
  },
  "all": {
@@ -767,9 +767,9 @@
     2.022
    ],
    "after": [
-    0.016,
+    0.018,
     0.048,
-    0.104
+    0.113
    ]
   },
   "eyes_sideways": {
@@ -779,9 +779,9 @@
     1.508
    ],
    "after": [
-    0.024,
+    0.023,
     0.057,
-    0.152
+    0.159
    ]
   },
   "things": {
@@ -791,9 +791,9 @@
     2.498
    ],
    "after": [
-    0.052,
-    0.067,
-    0.143
+    0.053,
+    0.064,
+    0.14
    ]
   },
   "heat": {
@@ -803,9 +803,9 @@
     1.937
    ],
    "after": [
-    0.044,
-    0.075,
-    0.185
+    0.035,
+    0.074,
+    0.174
    ]
   },
   "signs": {
@@ -815,8 +815,8 @@
     1.232
    ],
    "after": [
-    0.015,
-    0.047,
+    0.014,
+    0.054,
     0.07
    ]
   }

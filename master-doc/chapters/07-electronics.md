@@ -444,7 +444,7 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 <div class="new"></div>
 
-{{ fig("docs/assets/img/calibration/stand.svg", "Two small cameras stand where the eyes go and look at a board with dots. The dots are bare metal on black paint, so low light and heat both see them.", height=2.55) }}
+{{ fig("docs/assets/img/calibration/stand.svg", "Two small cameras stand where the eyes go and look at a board with dots. The dots are bare metal on black paint, so low light and heat both see them.", height=3.1) }}
 
 <div class="split w75">
 <div>

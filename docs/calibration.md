@@ -26,11 +26,11 @@ Six made-up goggles, each photographed and corrected once. Degrees, root of the 
 
 | | Before | After | At most, anywhere | Good enough |
 |---|---|---|---|---|
-| Between the eyes, up and down | 0.24 to 1.67 | **0.02 to 0.05** | 0.10 | *0.1* |
-| Between the eyes, sideways | 0.32 to 1.20 | **0.02 to 0.06** | 0.15 | *0.15* |
-| Heat, from what is warm | 0.36 to 1.18 | **0.04 to 0.08** | 0.19 | *0.1* |
-| Battery, mode and cross, between the eyes | 0.45 to 0.87 | **0.02 to 0.05** | 0.07 | *0.05* |
-| Things, from where they really are | 0.59 to 1.19 | **0.05 to 0.07** | 0.14 | |
+| Between the eyes, up and down | 0.24 to 1.67 | **0.02 to 0.05** | 0.11 | *0.1* |
+| Between the eyes, sideways | 0.32 to 1.20 | **0.02 to 0.06** | 0.16 | *0.15* |
+| Heat, from what is warm | 0.36 to 1.18 | **0.04 to 0.07** | 0.17 | *0.1* |
+| Battery, mode and cross, between the eyes | 0.45 to 0.87 | **0.01 to 0.05** | 0.07 | *0.05* |
+| Things, from where they really are | 0.59 to 1.19 | **0.05 to 0.06** | 0.14 | |
 
 Why that is good enough:
 
@@ -64,8 +64,8 @@ Cameras tell bare metal from black paint by its brightness, and the thermal core
 3. Paint it black, and pull the labels off before the paint is hard.
 4. Hang it upright and level, its middle as high as the goggle's lenses, lit evenly.
 
-For the heat it has to be **1 °C warmer than the room, or colder.** Go over it with a hair dryer, as unevenly as you like: in the trial a board that was 3 °C warmer here and 20 °C there did as well as an even one.
-At 0.3 °C the program sees no dots. Foil is cold again after *half a minute*, sheet metal after *a few minutes*.
+For the heat it has to be **1 °C warmer than the room, or colder.** Go over it with a hair dryer, as unevenly as you like. In the trial one board was 3 °C warmer here and 20 °C there, one was 1 °C warmer and one 2 °C colder,
+and all did as well as the others. At 0.3 °C the program doesn't find the dots any more. Foil is cold again after *half a minute*, sheet metal after *a few minutes*.
 
 ### The stand
 
@@ -106,6 +106,7 @@ shoot() {
 ```
 
 Choose `--shutter` so that the brightest dots don't turn white, the same for both cameras and at least 100000: that is a tenth of a second, six pictures of the screen.
+Photographs of half the size do as well, with `--width 2304 --height 1296`: the trial used them for all goggles but one.
 
 ### Then the computer
 
@@ -122,13 +123,13 @@ python3 firmware/tools/update.py send goggle.zip                                
 
 | | First photographs | Second photographs |
 |---|---|---|
-| Between the eyes, up and down | 0.972° TOO MUCH: 0.1° would be good | 0.021° good |
-| Between the eyes, sideways | 0.327° TOO MUCH: 0.15° would be good | 0.019° good |
-| Signs, between the eyes | 0.876° TOO MUCH: 0.05° would be good | 0.017° good |
-| Left: heat from what is warm | 0.247° TOO MUCH: 0.1° would be good | 0.025° good |
-| Right: heat from what is warm | 0.479° TOO MUCH: 0.1° would be good | 0.029° good |
+| Between the eyes, up and down | 0.976° TOO MUCH: 0.1° would be good | 0.013° good |
+| Between the eyes, sideways | 0.329° TOO MUCH: 0.15° would be good | 0.016° good |
+| Signs, between the eyes | 0.881° TOO MUCH: 0.05° would be good | 0.013° good |
+| Left: heat from what is warm | 0.246° TOO MUCH: 0.1° would be good | 0.024° good |
+| Right: heat from what is warm | 0.474° TOO MUCH: 0.1° would be good | 0.025° good |
 
-One round was enough for all six. A seventh, whose data belonged to quite another lens and which showed things 4 degrees from where they are, was good after one round as well and better after two.
+One round was enough for all six, and for a seventh whose data belonged to quite another lens, so that things appeared 4 degrees from where they are.
 
 ### What it refuses
 
@@ -136,7 +137,7 @@ One round was enough for all six. A seventh, whose data belonged to quite anothe
 |---|---|
 | The goggle's lens turns the picture round, and nobody turned it back | left-light: the picture is mirrored and upside down. Change turn_columns_round or turn_rows_round in goggle.toml |
 | A small camera stands on its head | left-bare: the picture is mirrored and upside down. Turn the small camera round |
-| A small camera was knocked by a tenth of a degree | The right small camera has moved by 0.09° between right-bare and right-after. Take all photographs again |
+| A small camera was knocked by a tenth of a degree | The right small camera has moved by 0.12° between right-bare and right-after. Take all photographs again |
 | A hand before the goggle's lens | right-light: the three big dots are not to be found |
 | The cross wasn't switched on | left-cross: no cross to be seen |
 | Left and right were mixed up | The photographs called left seem to be the right eye's, and the other way round |
@@ -145,7 +146,7 @@ It also says how crooked cameras and core sit, and how much of its memory the FP
 
 ### On the bench, with one eye
 
-The prototype has one camera and one eyepiece. The left photographs alone do for it: things came out within 0.06 degrees at most of where they are, heat within 0.10.
+The prototype has one camera and one eyepiece. The left photographs alone do for it: things came out within 0.06 degrees at most of where they are, heat within 0.11.
 
 ## What only a real goggle can show
 

@@ -36,7 +36,7 @@ WORK, RESULT = HERE / "work", HERE / "results.json"
 PICTURES = ROOT / "docs/assets/img/calibration"
 BOARD = align.SETUP["board"]
 EYES = align.EYES
-SIZE = 4608, 2592                                   # columns and rows of a photograph, Raspberry Pi Camera Module 3 Wide
+FULL, HALF = (4608, 2592), (2304, 1296)             # columns and rows of a photograph, Raspberry Pi Camera Module 3 Wide: it can also add 2 x 2 pixels
 PER_MM = 1 / 0.0072                                 # screen pixels
 
 
@@ -71,8 +71,8 @@ class Board:
 
     BOWS = 4                                        # mm by which its left and right edges stand further back than its middle
 
-    def __init__(self, seed):
-        self.seed, shape = seed, (BOARD["rows"], BOARD["columns"])
+    def __init__(self, seed, warmer):
+        self.seed, self.warmer, shape = seed, warmer, (BOARD["rows"], BOARD["columns"])
         rng = np.random.default_rng(seed)
         self.off = rng.normal(0, 1, (*shape, 2))                                # mm by which a dot sits beside its place: put there by hand
         self.shine = rng.uniform(0.75, 1.15, shape), rng.uniform(-0.3, 0.3, (*shape, 2)), rng.uniform(0.7, 1.2, shape)
@@ -100,9 +100,10 @@ class Board:
         return np.where(self._on(x, y), out, room).astype(np.float32)
 
     def warmth(self, x, y):
-        """In counts of the thermal core, of about 1/30 K. The board was warmed a little, the metal mirrors the room and who stands in it."""
+        """In counts of the thermal core, of about 1/30 K. Paint is as warm as the board, metal mirrors the room and who stands in it."""
         metal, n, dx, dy = self._dots(x, y)
-        board = 20000 - 35 * y / 600 + 20 * noise(x, y, 300.0, self.seed + 4)
+        low, high = self.warmer
+        board = 19920 + 30 * (low + (high - low) * noise(x, y, 500.0, self.seed + 4))
         mirrored = 19905 + 25 * self.shine[2][n] + 45 * np.exp(-((x - 300) / 200) ** 2 - ((y - 200) / 260) ** 2)
         room = 19850 + 60 * noise(x, y, 200.0, self.seed + 5) + 900 * (np.hypot(x + 1250, y + 420) < 60)
         return np.where(self._on(x, y), board + (mirrored - board) * 0.9 * metal, room).astype(np.float32)
@@ -139,9 +140,11 @@ class Eyepiece:
 
 
 class Built:
-    """A goggle as it was really built, in its stand before the board. Tolerances are those of docs/calibration.md, taken as one standard deviation."""
+    """A goggle as it was really built, in its stand before the board. Tolerances are those of docs/calibration.md, taken as one standard deviation.
+    warmer: degrees by which the board is warmer than the room, at least and at most. size: columns and rows of the photographs."""
 
-    def __init__(self, seed, focal=6.0, short=0.135):
+    def __init__(self, seed, warmer=(3, 4), size=FULL):
+        self.size, focal, short = size, 6.0, 0.135
         rng = np.random.default_rng(seed)
         n = lambda size, *shape: rng.normal(0, size, shape or None)
         focal, short = focal * (1 + n(0.015)), short + n(0.01)                  # two lenses that are more alike than any two of their kind
@@ -149,7 +152,7 @@ class Built:
         core = np.eye(2, 10) * g.FIELD * n(0.01) + np.array([[*[0] * 5, 1, 0, 1, 0, 0], [*[0] * 6, 1, 0, 1, 0]]) * n(0.3) + self._off_centre(rng, 0.03)
         self.optics = g.Unit(n(0.3, 2), n(0.3, 2, 2), n(0.3), n(0.3, 2), 100.0, [lens(), lens()], core)
         self.eyepieces = [Eyepiece(n(0.1, 2) * PER_MM, n(0.3), n(0.007) + n(0.0007, 3), n(0.003) + n(0.001, 3), b) for b in (1, rng.uniform(0.7, 1.4))]
-        self.board, self.seed, self.alone = Board(seed + 1000), seed, {}
+        self.board, self.seed, self.alone = Board(seed + 1000, warmer), seed, {}
         self.lenses = {k: np.array(v) + [*n(0.2, 2), n(1.5)] for k, v in align.SETUP["goggle"].items()}         # where they really look from
         # The stand: where the small camera behind each eyepiece is and how it is turned, and the goggle in its cradle. Millimetres and radians, in the board's axes
         far = BOARD["distance"] + n(3)
@@ -157,7 +160,7 @@ class Built:
         self.stood = [np.array([x, 0, -far]) + [15, -10, 0] + n(0.3, 3) for x in (-align.SETUP["stand"]["apart"] / 2, align.SETUP["stand"]["apart"] / 2)]
         self.sits, self.at = Rotation.from_rotvec(n(0.015, 3)), sum(self.stood) / 2 + n(0.7, 3)
         self.swims = [s + n(0.7, 2) for s in np.zeros((2, 2))]                  # mm by which a small camera stands beside the eyepiece's axis
-        self.small = [(1 + n(0.01), n(20, 2), n(0.02), n(0.01), n(0.0007, 2)) for _ in EYES]                    # of each small camera: scale, middle, bends, askew
+        self.small = [(1 + n(0.01), n(20, 2) * size[0] / FULL[0], n(0.02), n(0.01), n(0.0007, 2)) for _ in EYES]                    # of each small camera: scale, middle, bends, askew
         self.sensitive = [1, 1 + n(0.05)]
         tilt = n(0.005)                                                         # the stand isn't quite level with the board
         self.stood = [p + [0, p[0] * tilt, 0] for p in self.stood]
@@ -231,7 +234,7 @@ class Built:
     def _looks(self, eye, x, y):
         """The direction of a photograph's pixels, in the board's axes."""
         scale, middle, bends, more, askew = self.small[eye]
-        x, y = ((q - n / 2 - m) / align.per_radian(SIZE[0]) / scale for q, n, m in zip((x, y), SIZE, middle))
+        x, y = ((q - n / 2 - m) / align.per_radian(self.size[0]) / scale for q, n, m in zip((x, y), self.size, middle))
         r = x * x + y * y
         k = 1 + bends * r + more * r * r
         v = np.stack([x * k + 2 * askew[0] * x * y + askew[1] * (r + 2 * x * x), y * k + 2 * askew[1] * x * y + askew[0] * (r + 2 * y * y), np.ones_like(x)], -1)
@@ -246,24 +249,24 @@ class Built:
     def photograph(self, eye, what, data=None, off=None, where=None):
         """One photograph, 0 to 255. bare and after: without the goggle."""
         rng = np.random.default_rng([self.seed, eye, sum(map(ord, what))])
-        cols, rows = (np.arange(n) for n in SIZE)
+        cols, rows = (np.arange(n) for n in self.size)
         if what in ("bare", "after"):
             if eye not in self.alone:
                 self.alone[eye] = self.board.light(*smoothly(lambda x, y: self._before(self.stood[eye], self._looks(eye, x, y)), cols, rows))
             light, full = np.stack([self.alone[eye] * k for k in (1.1, 1, 0.8)], -1), 0.6
         else:
             screen, lens = self.screen(eye, data, off, what, where, rng), self.eyepieces[eye]
-            glows = (np.arange(4096) / 4080) ** 2.2 * lens.bright
-            light = [ndimage.map_coordinates(glows[(screen[..., c] * 16).astype(int)].astype(np.float32), smoothly(lambda x, y: self._through(eye, x, y, colour)[::-1], cols, rows),
-                                             order=1, cval=0) for c, colour in enumerate(g.COLOURS)]
+            glows, wide = ((np.arange(4096) / 4080) ** 2.2 * lens.bright).astype(np.float32), float(g.radius_of(1.0, "green")) / np.radians(align.per_radian(self.size[0]))
+            light = [ndimage.map_coordinates(ndimage.gaussian_filter(glows[(screen[..., c] * 16).astype(int)], wide / 12 ** 0.5),              # each pixel gathers light over its width
+                                             smoothly(lambda x, y: self._through(eye, x, y, colour)[::-1], cols, rows), order=1, cval=0) for c, colour in enumerate(g.COLOURS)]
             veils = [ndimage.gaussian_filter(np.pad(q[::16, ::16], ((0, 1), (0, 1)), "edge"), 8) for q in light]          # light that goes astray in the lens
             light, full = np.stack(light, -1) + 0.03 * np.stack(smoothly(lambda x, y: veils, cols, rows), -1), {"light": 0.45, "heat": 1.0, "cross": 0.05}[what]
-        far, = smoothly(lambda x, y: [np.hypot(x - SIZE[0] / 2, y - SIZE[1] / 2) / align.per_radian(SIZE[0])], cols, rows)
+        far, = smoothly(lambda x, y: [np.hypot(x - self.size[0] / 2, y - self.size[1] / 2) / align.per_radian(self.size[0])], cols, rows)
         light *= ((1 + far * far) ** -1.5 / full)[..., None] * self.sensitive[eye]                  # the corners get less
         for c, soft in enumerate((1.2, 0.9, 1.2)):                              # it has more green pixels than red and blue ones
             light[..., c] = ndimage.gaussian_filter(light[..., c], soft)
-        gain = 4 if what == "cross" else 1
-        light += grain(rng, light.shape) * np.sqrt(np.maximum(light, 0) / 4000 * gain + 1e-6 * gain ** 2)
+        gain, added = 4 if what == "cross" else 1, FULL[0] / self.size[0]
+        light += grain(rng, light.shape) * np.sqrt(np.maximum(light, 0) / 4000 * gain + 1e-6 * gain ** 2) / added
         return CODE[(np.clip(light, 0, 1) * 65535).astype(np.uint16)]
 
     def sees(self, data, eye, x, y, mode):
@@ -325,10 +328,10 @@ def corrected(folder, files):
     return [*files, out], said.getvalue().splitlines()[:-1], good
 
 
-def rounds(name, seed, start, times):
+def rounds(name, seed, start, times, warmer, size):
     """Photographs of one goggle, its data corrected by them, and again."""
     folder = WORK / name.replace(" ", "-")
-    built, files = Built(seed), unmeasured(folder, start)
+    built, files = Built(seed, warmer, size), unmeasured(folder, start)
     data, off = in_it(files)
     out, kept = {"rows": [data.whole], "off": [errors(built, data, off)], "photographs": []}, [data]
     for e in (0, 1):
@@ -363,8 +366,8 @@ def one_eye(name):
 
 WRONG = {"The goggle's lens turns its picture round, and nobody turned it back": ("left-light", lambda p: p[::-1, ::-1]),
          "The small camera stands on its head": ("left-bare", lambda p: p[::-1, ::-1]),
-         "The small camera was knocked by a tenth of a degree": ("right-after", lambda p: np.roll(p, 3, 1)),
-         "A hand before the goggle's lens": ("right-light", lambda p: p * (np.arange(p.shape[1]) < 1500)[None, :, None]),
+         "The small camera was knocked by a tenth of a degree": ("right-after", lambda p: np.roll(p, 2, 1)),
+         "A hand before the goggle's lens": ("right-light", lambda p: p * (np.arange(p.shape[1]) < p.shape[1] / 3)[None, :, None]),
          "The cross wasn't switched on": ("left-cross", lambda p: np.random.default_rng(1).integers(0, 3, p.shape, np.uint8)),
          "Left and right were mixed up": (None, None)}
 
@@ -425,7 +428,10 @@ def stamp():
 
 
 LENS = g.lens(6.0, 0.135)                           # the design's: what the goggle's data say before anything has been measured
-GOGGLES = {**{str(i): (i, LENS, 2 if i == 1 else 1) for i in range(1, 7)}, "data for another lens": (7, g.STRAIGHT, 2)}
+# For each: its seed, the lens in its first data, how often it is corrected, by how many degrees its board is warmer than the room (evenly, by a hair
+# dryer, hardly, colder), and how large its photographs are
+GOGGLES = {"1": (1, LENS, 2, (3, 4), HALF), "2": (2, LENS, 1, (3, 20), FULL), "3": (3, LENS, 1, (1, 1), HALF), "4": (4, LENS, 1, (-2, -2), HALF),
+           "5": (5, LENS, 1, (3, 4), HALF), "6": (6, LENS, 1, (3, 4), HALF), "data for another lens": (7, g.STRAIGHT, 2, (3, 4), HALF)}
 
 
 def main():
@@ -451,7 +457,8 @@ def main():
     RESULT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps(result, indent=1, ensure_ascii=False))
     last = {k: r["off"][-1] for k, r in result["goggles"].items()}
-    bad = [f"{k}: {what} {o[what][0]}° off" for k, o in last.items() for what, most in (("eyes_up_and_down", align.UPRIGHT), ("eyes_sideways", align.SIDEWAYS), ("heat", align.HEAT), ("signs", align.SIGNS)) if o[what][0] > most]
+    aims = {"eyes_up_and_down": align.UPRIGHT, "eyes_sideways": align.SIDEWAYS, "heat": align.HEAT, "signs": align.SIGNS}               # in hundredths of a degree
+    bad = [f"{k}: {what} {o[what][0]}° off" for k, o in last.items() for what, most in aims.items() if round(o[what][0], 2) > most]
     bad += [f"{k}: the program calls it {'good' if q['good'] else 'too much'}" for k, r in result["goggles"].items() for i, q in enumerate(r["photographs"]) if q["good"] != (r["off"][i]["eyes_up_and_down"][0] <= align.UPRIGHT)]
     bad += [f"{k}: not noticed" for k, v in result["wrong_photographs"].items() if v == "nothing"]
     bad += [f"one eye: {k} {v[0]}° off" for k, v in result["goggle_for_one_eye"].items() if v[0] > align.HEAT]

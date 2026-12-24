@@ -68,6 +68,17 @@ def vectors(a):
     return np.stack([a[..., 0] * k, a[..., 1] * k, np.cos(r)], -1)
 
 
+def pixels(a):
+    """Degrees to the right and down from the middle of a screen, as its pixels."""
+    r = np.hypot(*a)
+    return np.array(a, float) * g.radius_of(r, "green") / max(r, 1e-9)
+
+
+def degrees(px):
+    r = np.hypot(*px)
+    return np.array(px, float) * g.angle_of(r, "green") / max(r, 1e-9)
+
+
 # ---- what is on a photograph ----
 def photograph(folder, name):
     """Red, green and blue as light, 0 to 1."""
@@ -93,10 +104,11 @@ def spots(picture, across):
     out, one = [], np.pi / 4 * across ** 2
     for k, at in enumerate(ndimage.find_objects(inside), 1):
         h, w = (s.stop - s.start for s in at)
-        if not 0.4 * across < min(h, w) <= max(h, w) < 3 * across or max(h, w) > 1.8 * min(h, w):
+        cut_off = any(s.start == 0 or s.stop == size for s, size in zip(at, fine.shape))
+        if cut_off or not 0.4 * across < min(h, w) <= max(h, w) < 3 * across or max(h, w) > 1.8 * min(h, w):
             continue
         r = int(0.35 * max(h, w)) + 2
-        box = tuple(slice(max(s.start - r, 0), s.stop + r) for s in at)
+        box = tuple(slice(max(s.start - r, 0), min(s.stop + r, size)) for s, size in zip(at, fine.shape))
         mine, px = inside[box] == k, fine[box]
         area = mine.sum()
         if not 0.15 * one < area < 7 * one or area < 0.6 * h * w:
@@ -214,7 +226,7 @@ def likest(picture, drawn):
     power = part(picture ** 2, ones) - part(picture, ones) ** 2 / drawn.size
     like = part(picture, drawn) / np.sqrt(np.maximum(power, 1e-9 * drawn.size) * (drawn ** 2).sum())
     y, x = (int(np.clip(i, 1, n - 2)) for i, n in zip(np.unravel_index(np.argmax(like), like.shape), like.shape))
-    top = lambda a, b, c: np.clip((a - c) / (a - 2 * b + c) / 2, -1, 1)         # of a parabola through three neighbours
+    top = lambda a, b, c: np.clip((a - c) / min(a - 2 * b + c, -1e-9) / 2, -1, 1)        # of a parabola through three neighbours. b is the largest
     return np.array([x + top(*like[y, x - 1:x + 2]), y + top(*like[y - 1:y + 2, x])]), like.max()
 
 
@@ -230,9 +242,10 @@ def cross(photo, name):
     y0, x0, r = h // 2, w // 2, int(6 * degree)
     row, col, rows, cols = signs.CROSS
     drawn = (signs.picture()[row:row + rows, col:col + rows] > 1).astype(np.float32)
-    drawn = ndimage.gaussian_filter(ndimage.zoom(drawn, degree / float(g.radius_of(1.0, "green")), order=1), 1.5)
+    zoom = degree / float(g.radius_of(1.0, "green"))
+    drawn = ndimage.zoom(ndimage.gaussian_filter(drawn, 1.5 / zoom), zoom, order=1)        # blurred first, or a small photograph would lose its thin lines
     corner, like = likest(green(photo[y0 - r:y0 + r, x0 - r:x0 + r]), drawn)
-    if like < 0.7:
+    if not like >= 0.7:
         raise Unclear(f"{name}: no cross to be seen")
     return corner + [x0 - r, y0 - r] + (np.array(drawn.shape[::-1]) - 1) / 2
 
@@ -242,10 +255,10 @@ class Bench:
     """How the two small cameras draw and how they stood, from the photographs of the board alone. The board's axes: to the right, down and away from the
     cameras, from its middle dot. What describes a camera: pixels per radian, three bends, the middle, two numbers for a lens that sits askew, and how it
     was turned. Then for both the place midway between them. That one is hard to tell, because a camera further to the right that is turned a little to the
-    left sees nearly the same. It hardly matters either, for what is wrong with it is the same with the goggle and without."""
+    left sees nearly the same if its lens may sit anywhere. It hardly matters either, for what is wrong with it is the same with the goggle and without."""
 
     ONE = 11                                        # numbers for each camera
-    LOOSE = 100                                     # mm by which the place may be off for what one pixel costs
+    BESIDE, ASKEW, LOOSE = 0.01, 0.001, 100         # what costs as much as one pixel: the middle so far off, as a share of the photograph's width; a lens so askew; mm that the place is off
 
     def __init__(self, bare, size):
         """bare: for each eye, or for one alone, the dots' places on the photograph. size: columns and rows of the photograph."""
@@ -260,10 +273,14 @@ class Bench:
             start += [k, 1 / 3, 2 / 15, 17 / 315, size[0] / 2, size[1] / 2, 0, 0, aim[1], -aim[0], 0]
         scale = np.r_[np.tile([k / 10, 0.1, 0.1, 0.1, 20, 20, 0.001, 0.001, 0.05, 0.05, 0.05], len(bare)), 50, 50]
 
-        def off(p):
-            return np.concatenate([*((self._draws(p, e, spots[e] - self._place(p, e)) - px[e]).ravel() for e in bare), p[-2:] / self.LOOSE])
-        self.fit = optimize.least_squares(off, [*start, 0, 0], x_scale=scale, loss="soft_l1", f_scale=0.3).x
-        self.pixels_off = float(np.sqrt(np.mean(off(self.fit)[:-2] ** 2)))
+        def misses(p):
+            return np.concatenate([(self._draws(p, e, spots[e] - self._place(p, e)) - px[e]).ravel() for e in bare])
+
+        def costs(p):
+            each = p[:-2].reshape(-1, self.ONE)
+            return np.r_[misses(p), ((each[:, 4:6] / size - 0.5) * [1, size[1] / size[0]] / self.BESIDE).ravel(), each[:, 6:8].ravel() / self.ASKEW, p[-2:] / self.LOOSE]
+        self.fit = optimize.least_squares(costs, [*start, 0, 0], x_scale=scale, loss="soft_l1", f_scale=0.3).x
+        self.pixels_off = float(np.sqrt(np.mean(misses(self.fit) ** 2)))
         self.dots = {e: dict(zip(map(tuple, n), self._on_board(e, px[e]))) for e, n in index.items()}             # where they really are
 
     def _place(self, p, eye):
@@ -338,8 +355,16 @@ class Photographs:
     """All that the photographs tell, in directions: for each eye and dot where it should appear and where it does. A goggle for one eye has only that
     one's photographs."""
 
-    def __init__(self, folder, unit):
-        self.unit, photo = unit, lambda e, what: photograph(folder, f"{EYES[e]}-{what}")
+    def __init__(self, folder, unit, off, line_off):
+        """off, line_off: by how many pixels the goggle's data move the cross and the line on each screen."""
+        self.unit, size = unit, None
+
+        def photo(e, what):
+            nonlocal size
+            p = photograph(folder, f"{EYES[e]}-{what}")
+            if p.shape != (size := size or p.shape):
+                raise Unclear("{0}-{1} has {3} x {2} pixels, but the photographs before it {5} x {4}".format(EYES[e], what, *p.shape[:2], *size[:2]))
+            return p
         self.eyes = [e for e in (0, 1) if any(folder.glob(f"{EYES[e]}-*"))]
         if not self.eyes:
             raise Unclear(f"{folder} has no photographs that are called left-bare and so on")
@@ -355,6 +380,8 @@ class Photographs:
         middles = {e: self.bench.looks(e, cross(p, f"{EYES[e]}-cross"))[0] for e, p in shown.items()}
         self.goggle = Rotation.from_rotvec(np.cross([0, 0, 1], vectors(angles(sum(middles.values())))))         # it looks between where the two crosses are seen
         self.crosses = {e: angles(self.goggle.inv().apply(m)) for e, m in middles.items()}
+        self.screens = {e: a - degrees(off[e]) for e, a in self.crosses.items()}                                # where the middle of each screen is seen
+        self.signs = {e: a + degrees(line_off[e]) for e, a in self.screens.items()}                             # and what LINE is counted from
         self.light, self.fringe, self.heat, self.lines, self.right_brighter = {}, {}, {}, {}, 1.0
         for e in self.eyes:
             self._low_light(e, bare[e], photo(e, "light"))
@@ -377,17 +404,17 @@ class Photographs:
 
     def _line(self, shown):
         """The direction in which each eye sees the middle of the line of signs. One photograph laid over the other tells how far they are apart."""
-        step, spare = 0.025, 0.8                                                # degrees: between two samples, and how far the lines may be apart more than the crosses
+        step, spare = 0.025, 0.8                                                # degrees: between two samples, and how far the line may be from where it should be seen
 
         def view(e, more):
             x, y = (np.arange(a - more, b + more + step / 2, step) for a, b in ((-LINE[0] - 0.2, LINE[0] + 0.2), (LINE[1] - 0.3, LINE[2] + 0.3)))
-            a = np.stack(np.meshgrid(x, y), -1) + self.crosses[e]
+            a = np.stack(np.meshgrid(x, y), -1) + self.signs[e]
             px = self.bench.draws(e, self.goggle.apply(vectors(a).reshape(-1, 3)))
-            return ndimage.map_coordinates(shown[e], px.T[::-1], order=1).reshape(a.shape[:2])
+            return ndimage.gaussian_filter(ndimage.map_coordinates(shown[e], px.T[::-1], order=1).reshape(a.shape[:2]), 0.05 / step)
         off, like = likest(view(1, spare), view(0, 0))
-        if like < 0.7:
+        if not like >= 0.7:
             raise Unclear("left-cross and right-cross don't show the same line of signs. Take both at the same time")
-        self.lines = {e: self.crosses[e] + [0, sum(LINE[1:]) / 2] + e * (off * step - spare) for e in (0, 1)}
+        self.lines = {e: self.signs[e] + [0, sum(LINE[1:]) / 2] + e * (off * step - spare) for e in (0, 1)}
 
     def _appears(self, eye, px):
         """The direction, seen from the goggle, of what is at this place on a photograph."""
@@ -401,10 +428,10 @@ class Photographs:
 
     def _whole(self, eye, a):
         """Is all of a dot to be seen, away from every edge and free of the signs? Else its middle is not where it seems."""
-        (x, y), half = a - self.crosses[eye], np.degrees(SETUP["board"]["dot"] / 2 / SETUP["board"]["distance"]) + BLUR
-        u, v = self.unit.camera(eye, *a)
+        (x, y), (right, down), half = a - self.screens[eye], a - self.signs[eye], np.degrees(SETUP["board"]["dot"] / 2 / SETUP["board"]["distance"]) + BLUR
+        u, v = self.unit.camera(eye, x, y)
         inside = min(u, v, g.CAM_COLS - 1 - u, self.unit.rows - 1 - v) > half * g.CAM_K
-        return inside and np.hypot(x, y) + half < g.FIELD and abs(y) + half < HIGH and not (abs(x) < LINE[0] + half and LINE[1] - half < y < LINE[2] + half)
+        return inside and np.hypot(x, y) + half < g.FIELD and abs(y) + half < HIGH and not (abs(right) < LINE[0] + half and LINE[1] - half < down < LINE[2] + half)
 
     def _low_light(self, e, bare, photo):
         found, lies = dots(photo[..., 1], f"{EYES[e]}-light"), self._lies(e, EYES[e])
@@ -419,7 +446,7 @@ class Photographs:
         self.heat[e] = {}
         for n, p in found.items():
             a = self._appears(e, p)[0]
-            u, v = self.unit.thermal(e, *a)
+            u, v = self.unit.thermal(e, *a - self.screens[e])
             if n in lies and self._whole(e, a) and rim < u < g.THM_COLS - rim and rim < v < g.THM_ROWS - rim:
                 self.heat[e][n] = lies[n] + [self.unit.near(e), 0], a                # as if it were as far away as the goggle is set to
 
@@ -438,16 +465,17 @@ def aligned(unit, photos):
         setattr(new, name, getattr(new, name).copy())
     straight = g.Unit(0, (0, 0), 0, (0, 0), whole=unit.whole)
     for e in photos.eyes:
-        true, seen = (np.array([d[i] for d in photos.light[e].values()]) for i in (0, 1))
+        middle = photos.screens[e]                                              # all directions in the goggle's data are counted from there
+        true, seen = (np.array([d[i] for d in photos.light[e].values()]) - middle for i in (0, 1))
         drawn = np.stack(straight.camera_sees(e, *unit.camera(e, *seen.T)), -1)
         new.cam_off[e], new.cam_turn[e], new.cam_bend[e] = fitted(true, drawn, unit.cam_off[e], unit.cam_turn[e], unit.cam_bend[e])
-        true, seen = (np.array([d[i] for d in photos.heat[e].values()]) for i in (0, 1))
+        true, seen = (np.array([d[i] for d in photos.heat[e].values()]) - middle for i in (0, 1))
         drawn = np.stack(straight.thermal_sees(*unit.thermal(e, *seen.T)), -1)
         new.thm_off[e], new.thm_turn[e], new.thm_bend[e] = fitted(true - [unit.near(e), 0], drawn, unit.thm_off[e], unit.thm_turn[e], unit.thm_bend[e])
-        a = np.array([photos.light[e][n][1] for n in photos.fringe[e]])
+        a = np.array([photos.light[e][n][1] for n in photos.fringe[e]]) - middle
         far = np.hypot(*a.T)
         for c in (0, 1):
-            out = np.array([p[c] for p in photos.fringe[e].values()])
+            out = np.array([p[c] for p in photos.fringe[e].values()]) - middle
             more = ((out - a) * a).sum(1) / far ** 2                            # further out than green, as a share
             new.fringe[e][c] += np.linalg.lstsq(np.c_[far, far * (far / g.FIELD) ** 2], more * far, rcond=None)[0]
     new.bright *= np.array([1, 1 / photos.right_brighter]) ** (1 / 2.2)
@@ -458,11 +486,14 @@ def aligned(unit, photos):
 
 
 def moved(off, line_off, photos):
-    """Where the cross and the line have to stand on each screen, so that both eyes see them at one place."""
+    """Where the cross and the line have to stand on each screen, so that both eyes see them at one place. They can only move by whole pixels, so the
+    right one also makes up for what the left one was rounded by."""
     if len(photos.eyes) < 2:
         return off, line_off
-    pixels = lambda a: a * g.radius_of(np.hypot(*a), "green") / max(np.hypot(*a), 1e-9)
-    to = lambda old, wanted, seen: [np.rint(old[e] + pixels(wanted) - pixels(seen[e])).astype(int).tolist() for e in (0, 1)]
+
+    def to(old, wanted, seen):
+        left, right = (old[e] + pixels(wanted) - pixels(seen[e]) for e in (0, 1))
+        return [np.rint(v).astype(int).tolist() for v in (left, right + np.rint(left) - left)]
     return to(off, np.zeros(2), photos.crosses), to(line_off, (photos.lines[0] + photos.lines[1]) / 2, photos.lines)
 
 
@@ -509,7 +540,7 @@ def main(arguments=None):
     data = calibration.read(a.goggle)
     unit = calibration.optics(data)
     try:
-        photos = Photographs(a.photos, unit)
+        photos = Photographs(a.photos, unit, data["signs"]["off"], data["signs"]["line_off"])
     except Unclear as e:
         sys.exit(str(e))
     said, good = report(photos)
