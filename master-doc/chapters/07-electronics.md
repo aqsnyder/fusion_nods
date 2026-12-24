@@ -154,7 +154,7 @@ The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is swi
 
 Both sensors take their timing from the FPGA, so both eyes see the same instant.
 
-The board gives off 1.0 W, most of it in the sensor, and needs the camera cell as its heat sink. Clamped to a cell at 45 °C the sensor is simulated at 55 °C. It should never run bare on the bench for long.
+The board gives off 1.0 W, most of it in the sensor. The camera cell is its heat sink: in the goggle the sensor stands 5 °C above the housing. It should never run bare on the bench for long.
 
 {{ plot("sensor-board", "1.8 V enable, typical thresholds", "The three supplies switched on and off, simulated.", inches=4.0, height=1.65) }}
 {{ results("sensor-board", ["spice"]) }}
@@ -389,7 +389,7 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When a camera stops, its eye still gets the heat, and the other eye loses nothing (D-99). When the memory chip stops, the night picture is only noisier.
 
-Whether it is fast enough on the real chip, only its maker's design tool can say. That is the next step (Q-15).
+**Is the chip fast enough?** Only its maker's tool can say (Q-15).
 
 ### What it changed
 
@@ -452,7 +452,7 @@ Whether it is fast enough on the real chip, only its maker's design tool can say
 
 <div class="new"></div>
 
-{{ fig("docs/assets/img/gateware/screens.jpg", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=1.55) }}
+{{ fig("docs/assets/img/gateware/screens.jpg", "Both screens as the FPGA draws them. The picture is bent and its colours lie a little apart, so that the lens straightens the one and joins the others.", 9.7, height=1.4) }}
 
 <div class="four">
 
@@ -593,13 +593,14 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 {{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
 
-### Ten mistakes came out, all corrected
+### Eleven mistakes came out, all corrected
 
 - The settings were written into the flash every six seconds. After some 2,000 hours that would have worn it out.
 - Erasing an old page of them held up everything for 22 ms, longer than a picture.
 - A single flash of light, such as a shot, made the next picture ten times too dark.
 - Just after the start the battery's sign promised four times too many hours.
 - The cameras lost their signals and supplies while they were awake, which Sony's data sheet rules out. Now they fall asleep first.
+- With both infrared lights on full and a nearly empty battery, the pack might have cut it off. Now they dim in time.
 - In great cold its clock runs slow, and the last numbers for each picture came too late. Now it keeps time by the FPGA's pictures.
 - Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a battery whose plug bounces could be taken for the adapter.
 

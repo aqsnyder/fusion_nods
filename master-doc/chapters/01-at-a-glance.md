@@ -10,7 +10,7 @@ own_numbers = ["100 %"]
 <p><b>640 x 512</b>pixels of heat picture, 60 times a second, laid over the middle 50 x 40°</p>
 <p><b>under 5 ms</b>delay for low light, 8-10 ms for heat</p>
 <p><b>446-456 g</b>on the front of the helmet</p>
-<p><b>8.6-11.4 h</b>on one charge, infrared light off</p>
+<p><b>7.7-10.5 h</b>on one charge, infrared light off</p>
 <p><b>$17-21k</b>for the whole programme, prototype included</p>
 
 </div>
