@@ -113,6 +113,9 @@ fetch the motion sensor's readings. When nothing is due the processor rests.
 [photographs through the eyepieces](../calibration/) tell about the finished goggle (a second file of the same kind: what stands in the later one counts), from the [FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.
 The simulation takes invented ones from `sim/stand_in/` (D-87).
 
+Which of the two lenses a goggle has says `lens` in `goggle.toml`, until photographs have measured them. How many rows its screens show, and how many empty ones follow, hangs on them (D-98). So in the screen's commands
+words may stand in place of those bytes, such as `"rows high"`: `calibration.py` puts the numbers in.
+
 ## The simulated goggle
 
 `sim/world.*` holds the parts around the program: both cameras, screens, thermal core, lights, battery with its gauge, motion sensor, the wearer's head. Each keeps the times of the real one as far as its maker

@@ -14,7 +14,7 @@ After a change here, in `gateware/model`, in `gateware/sim/scene.py` or in `firm
 
 ```bash
 pip install -r calibration/requirements.txt
-python3 calibration/sim.py            # 3 min on four cores. Also draws the pictures for the page
+python3 calibration/sim.py            # 5 min on four cores. Also draws the pictures for the page
 python3 calibration/sim.py --check    # do the results belong to the programs as they are now?
 ```
 

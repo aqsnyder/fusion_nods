@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "aea69cbe433d82bb",
+ "design": "39f87422a2400aaf",
  "blocks": {
   "mend": {
    "name": "Bad pixels",
@@ -70,8 +70,8 @@
   "row_store": {
    "name": "Store of camera rows",
    "times": 2,
-   "cells": 1551,
-   "lut": 540,
+   "cells": 1553,
+   "lut": 542,
    "add": 395,
    "ff": 899,
    "shift": 1,
@@ -148,10 +148,10 @@
   "screen_rows": {
    "name": "Screen timing",
    "times": 2,
-   "cells": 152,
-   "lut": 57,
-   "add": 58,
-   "ff": 61,
+   "cells": 203,
+   "lut": 83,
+   "add": 84,
+   "ff": 70,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
@@ -200,10 +200,10 @@
   "heat_layer": {
    "name": "Laying the heat over both pictures",
    "times": 1,
-   "cells": 5495,
-   "lut": 3276,
-   "add": 1445,
-   "ff": 2801,
+   "cells": 5498,
+   "lut": 3281,
+   "add": 1443,
+   "ff": 2800,
    "shift": 64,
    "memories": 81,
    "multiplications": 42,
@@ -276,15 +276,15 @@
   }
  },
  "all_blocks_together": {
-  "cells": 94788,
-  "lut": 61541,
-  "add": 18198,
-  "ff": 44696,
+  "cells": 94917,
+  "lut": 61623,
+  "add": 18238,
+  "ff": 44712,
   "shift": 1600,
   "memories": 869,
   "multiplications": 341,
   "dsp": 341,
-  "levels": 8.3
+  "levels": 7.4
  },
  "first_design": {
   "cells": 197,
@@ -298,7 +298,7 @@
   "levels": 3.0
  },
  "total": {
-  "cells": 113080,
+  "cells": 113209,
   "shift": 1600,
   "memories": 1023,
   "dsp": 341
@@ -310,7 +310,7 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 65.4,
+  "cells": 65.5,
   "shift": 5.0,
   "memories": 79.9,
   "dsp": 53.3

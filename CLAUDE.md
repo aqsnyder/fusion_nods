@@ -26,7 +26,7 @@ non-disclosure restriction; link to the vendor instead.
 
 | File | What it gives you |
 |---|---|
-| `docs/01-architecture-study.md` | The study (revision G): candidates, trade-offs, budgets, sources. Other documents cite its section numbers, so don't renumber sections. |
+| `docs/01-architecture-study.md` | The study (revision H): candidates, trade-offs, budgets, sources. Other documents cite its section numbers, so don't renumber sections. |
 | `docs/requirements.md` | Numbered requirements (SYS-, LAT-, THM-, LL-, DSP-, REG-, PWR-, MEC-, EXP-). Cite IDs in commits, schematics and tests. |
 | `docs/decisions.md` | D-1 onward. Confirmed means Aaron said so. Don't silently contradict one; add a superseding entry. |
 | `docs/open-questions.md` | Q-1 onward. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
@@ -39,6 +39,7 @@ non-disclosure restriction; link to the vendor instead.
 | `docs/firmware.md`, `firmware/README.md` | What the buttons and the microcontroller do, how that was simulated, and how to run it. A change to a pin, a supply's order or a register concerns it |
 | `docs/boards.md`, `hw/README.md` | The boards, their folder names, and how `hw/` is set up. |
 | `docs/bench.md`, `gateware/boards/` | The first prototype on a table: what plugs in where, every wire, the first start. A change to a pin of board A, C or D, of the kit or of the update adapter concerns it: `python3 gateware/boards/pins.py` compares them |
+| `docs/evening.md`, `gateware/preview/README.md` | The night test with the first camera, and the program on the Raspberry Pi that is worked from a phone. After a change to it run `gateware/preview/outside_trial.py`, after one to `preview.py` its `--trial` too |
 | `bom/` | What things cost and, later, what was paid. |
 
 ## Conventions
@@ -80,10 +81,10 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `bom/` | Programme parts and cost |
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-flex`, `display-board`, `battery-board`, `ui-board`, `camera-flex`, `led-boards`, and for the bench `thermal-adapter` and `screen-adapter`), and `hw/lib/` |
 | `order/` | Parts and bare boards for one goggle, from every board's schematic, with each part's state, stock and temperature range. A new part number needs an entry in `catalog.json` and `climate.csv` |
-| `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The small first design, `rtl/first`, is simulated with the firmware instead. The Efinity project is still missing; the pins and clocks for it are lists in `boards/`. `preview/` shows what the goggle would make of a real camera's raw pictures |
+| `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The small first design, `rtl/first`, is simulated with the firmware instead. The Efinity project is still missing; the pins and clocks for it are lists in `boards/`. `preview/` takes a real camera's raw pictures and shows what the goggle would make of them |
 | `firmware/` | The microcontroller's program and its loader in C, the update adapter's program and `tools/update.py` in Python, with a simulated goggle and a simulated chip. After a change here or in `gateware/regs`, `gateware/model` and `gateware/rtl/first` run `sim/run.py`, then `check.py`. The loader stays in a goggle for good, so a change to `loader/`, or to what it shares, only reaches new boards. Commands from data sheets that may not be published go into `firmware/private/`, which git ignores |
 | `calibration/` | The program that measures a goggle by photographs, and its trial on made-up ones. After a change here, in `gateware/model`, `gateware/sim/scene.py` or `firmware/tools/calibration.py` run `sim.py`, three minutes, and correct the numbers on the page |
-| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand. `try-on/` makes the printed goggle from it: run it again after any change to a part that shows |
+| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand. `try-on/` makes the printed goggle from it: run it again after any change to a part that shows. `camera-stand/` stands for itself: printed parts for the first camera |
 
 ## ECAD tools (KiCad sessions)
 

@@ -5,7 +5,12 @@ nav_order: 2
 
 # Fusion goggle architecture and component selection study
 
-Revision G, 2026-12-23. Status: configuration chosen, nothing built or measured yet.
+Revision H, 2026-12-24. Status: configuration chosen, nothing built or measured yet.
+
+**Revision H puts the lens right** (4.1, 4.2 and 4.4). The f/1.0 board lens that revision E took for one of 6 mm has 8.45 mm by its maker's data sheet, and its shorter sister 5.1 mm
+([the lens](low-light.md#the-lens)). The longer one gathers *2.7 times* the light of the shorter from the same thing and shows 72 x 45 degrees instead of 72 x 49. With it the tubes of an
+AN/PVS-31A make use of *4 times* as much light in clear starlight as our camera, not *8 times*, and SiOnyx's camera with its own lens would be worth *1.2 to 2.2 times* the light there, not *2 to 4 times*. Both
+lenses are to be tried outside at night before one is chosen ([D-97](decisions.md)).
 
 **Revision G corrects 4.4 on one point.** SiOnyx sells its night camera also with a small 65 degree lens of its own, the XRB-1350-S65, as long and as heavy as the goggle's
 camera ([what is known](low-light.md#the-one-that-comes-with-a-lens)). So it could go into the goggle, and that is the one to test ([D-81](decisions.md)). What 4.4 says about lens, mass
@@ -24,8 +29,8 @@ disagree with this table, the table and the pages it links to hold.
 
 | Section | It says | Now |
 |---|---|---|
-| 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 49 degrees, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
-| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | 6 mm f/1.0, the whole sensor. *1.1 to 1.5 times the noise* for the same piece of the scene ([Low light](low-light.md)) |
+| 1, 2, 2.1 | 40 x 31 degrees, 1440 x 1080 pixels shown 1:1, no scaler | 72 x 45 degrees, or 72 x 50 with the shorter lens, scaled and lens-corrected onto a 2560 x 2560 screen ([Display and optics](display-optics.md)) |
+| 4.1, 4.2 | 12 mm f/1.4 lens, the middle of the IMX585 | f/1.0 and 8.45 mm, or 5.1 mm, the whole sensor. *1.0 to 1.1 times the noise* for the same piece of the scene, or *1.6 to 1.7 times* ([Low light](low-light.md)) |
 | 4.4 | The SiOnyx core with a 16 mm C-mount lens | That lens is too large and too heavy for the wide goggle. The XRB-1350-S65, the same core with a small lens, is not (D-81) |
 | 5.1 | Sony ECX335S over LVDS. The 1.03" screen "not for v1" | SeeYA 1.03" over MIPI DSI, two ports of four lanes each (D-31) |
 | 5.2, 14 | 16-18 mm eyepiece, custom from catalogue lenses, $300-800 a pair | Pancake lens, 15 g. *$10,000-18,000* for a first custom pair, or ready-made ones on their screens at $569-595 each ([Cost](cost.md)) |

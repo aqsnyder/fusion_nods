@@ -16,7 +16,7 @@ own_numbers = []
 
 ## How to read it
 
-The high column stacks every worst case, including the industrial grade of the thermal core. About $3.8-5.4k is spent before that core has to be ordered. If the prototype disappoints, the project can stop there. The very first step, a camera and three lenses on a Raspberry Pi, is $330 to $830 and already shows whether the night picture is good enough ([in what order](#c-16)).
+The high column stacks every worst case, including the industrial grade of the thermal core. About $3.8-5.3k is spent before that core has to be ordered. If the prototype disappoints, the project can stop there. The very first step, a camera and six lenses on a Raspberry Pi, is $340 to $540 and already shows whether the night picture is good enough ([in what order](#c-16)).
 
 **About $4,000 of it is what any climate and 20 m of water cost:** windows before the cameras, a metal battery case, more machined parts, a seal in every joint.
 

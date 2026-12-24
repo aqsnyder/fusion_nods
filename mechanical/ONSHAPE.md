@@ -70,7 +70,8 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 
 `docs/viewer/goggle.glb` holds the whole goggle: every part of the model by name and number, and the KiCad boards with every
 component. `docs/viewer/helmet.glb` holds the head, the helmet and the mount ([`helmet/`](helmet/README.md)), `rifle.glb` a rifle with a red dot sight
-([`aiming/`](aiming/README.md)), `try-on.glb` the printed goggle ([`try-on/`](try-on/README.md)). The 3D viewer, the exploded views and the films are drawn from these, so they need neither Onshape nor KiCad.
+([`aiming/`](aiming/README.md)), `try-on.glb` the printed goggle ([`try-on/`](try-on/README.md)). `camera-stand.glb` isn't made from the model: it is the
+stand for the first camera ([`camera-stand/`](camera-stand/README.md)). The 3D viewer, the exploded views and the films are drawn from these, so they need neither Onshape nor KiCad.
 
 ```bash
 python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
@@ -80,6 +81,7 @@ node draw.mjs                                  # exploded and cut views, docs/as
 node draw.mjs --steps                          # one picture for each step of building, docs/assets/img/steps/
 node draw.mjs --views                          # what the wearer sees through a red dot sight, docs/assets/img/views/
 node draw.mjs --sets                           # the printed goggle, docs/assets/img/try-on/
+node draw.mjs --stands                         # the stand for the first camera, docs/assets/img/bench/
 node draw.mjs --films                          # the five films and the README's moving picture, docs/assets/video/, about 40 minutes on four cores
 node draw.mjs --films --same                   # does the change show in a film at all? Films that still look the same count as up to date
 node draw.mjs --check                          # which pictures and films are older than what they are drawn from
@@ -96,13 +98,15 @@ node draw.mjs --check                          # which pictures and films are ol
 | `stage.js`, `labels.js` | How everything is drawn |
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
-After a change to the model or a board: run `export.py`, `helmet.py --check`, `tryon.py`, `bambu.py`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
+After a change to the model or a board: run `export.py`, `helmet.py --check`, `tryon.py`, `bambu.py try-on`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
 `draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example).
 
 ## Left for the next version
 
 - **Pod carrier FN-125:** the rooms for the heads of the two rear screws, at x ±15, break through the beam's front face by 0.15 mm and leave a knife edge there. Open them to the front, or make the beam a millimetre deeper.
   Found while the carrier was made ready for printing (2026-12-24).
+- **Low-light lens FN-303:** the head is 18 mm wide here and 20 mm on both lenses that are bought (D-97). The camera cell FN-121, its nut FN-122, the window with its cap FN-129 and the O-rings FN-318 and FN-347 have to
+  grow by about 2 mm, once a lens has been measured (Q-34). It is also still called "6 mm f/1.0" in `goggle.fs`, `section.py`, `bom/goggle-parts.csv`, `docs/viewer/views.js` and `docs/viewer/build-order.json`.
 
 ## Version log
 

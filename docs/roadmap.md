@@ -14,7 +14,7 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 
 ## Phase 0: front end
 
-- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout, revision F the light there is at night (4.2), revision G SiOnyx's camera with a lens (4.4).
+- [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout, revision F the light there is at night (4.2), revision G SiOnyx's camera with a lens (4.4), revision H the lenses that can be bought (4.1, 4.2).
 - [x] Repository laid out: requirements, decisions, open questions, subsystem pages.
 - [ ] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). **Done when** the answers are in [Thermal](thermal.md) and section 3.2 of the study.
 - [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
@@ -56,12 +56,16 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 ### 1A: buy the prototype parts
 
 In [four steps](bench.md#what-to-buy-first), each of which answers questions for the next: camera and lenses on a Raspberry Pi 5, the two screens, the Boson 320 with board C, and then the kit with the rest.
+Aaron began with the first of them on 2026-12-24 (D-96).
 
 - [ ] Ti180 J484 development kit. DigiKey had 6 left on 2026-12-24, and the factory takes 75 weeks. The [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye too (D-88).
 - [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
-- [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three 6 mm f/1.0 M16 lenses (Q-34).
+- [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three each of the two f/1.0 M16 lenses, 8.45 and 5.1 mm (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - [ ] The small things: a board with the STM32G474, a motion sensor, two Raspberry Pi Picos, buttons and wires ([the list](bench.md#what-it-takes)).
+- [x] What holds the first camera, its lens and the Raspberry Pi, [to print](bench.md#the-lens-on-the-camera): 2026-12-24, not printed yet.
+- [x] A program for the Raspberry Pi that takes the night pictures and shows at once what the goggle would make of them, worked from a phone: 2026-12-24, tried with a made-up camera.
+- [ ] [An evening outside](evening.md) with that camera and both lenses, in January or early February without a moon. **Done when** Aaron knows whether the picture in starlight is good enough (Q-12) and which lens it is to be (Q-34).
 - **Done when** each has a row in [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) with the price paid.
 
 ### 1B: board C, thermal adapter
@@ -78,9 +82,9 @@ In [four steps](bench.md#what-to-buy-first), each of which answers questions for
 - [x] The rest of what the FPGA does, written and simulated the same way: list of bad pixels, noise reduction over several night pictures (LL-4), signs for the wearer (SYS-6), and the slow lines: I2C, supplies and resets of cameras and screens, the core's serial line, the lights' pulses. 2026-12-23 (D-77 to D-80).
 - [x] What plugs into what on the bench, every wire, and the pins and clocks of the FPGA on the kit, checked against the boards. 2026-12-24: [the bench](bench.md).
 - [ ] Efinity project for the kit, with Efinix's CSI-2 and DSI cores and its memory controller. The tool is free, but Aaron has to [register with Efinix and ask for the licence](https://www.efinixinc.com/products-efinity.html).
-- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 65 % of the logic and 80 % of the memory blocks.
+- [ ] Trial place and route of the two-eye design (Q-15), and the power estimate from it (Q-57). Our own count says 66 % of the logic and 80 % of the memory blocks.
 - [ ] The screen adapter (D-95) built with board D and tried by [its list](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md#first-power-up). It is drawn, routed and through every check since 2026-12-24.
-- [ ] Screen over MIPI DSI, first from a test pattern: 1,760 rows in 1,784 row times, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
+- [ ] Screen over MIPI DSI, first from a test pattern: 1,616 rows and 66 empty ones, or 1,760 and 24, by the lens, turned by 180 degrees (Q-86). Then on the common frame counter (LAT-3). **Done when** the phase between sensor and panel is fixed and measured.
 - [ ] IMX585 over CSI-2: all its rows, then only those that are shown (Q-98). **Done when** frames are captured and checked.
 - [ ] A Boson's pixels in the picture. **Done when** heat lies where the low light shows its source (REG-1).
 - [ ] The slow lines tried on the kit: a camera and a screen switched on and set up through the FPGA.
@@ -106,7 +110,7 @@ In [four steps](bench.md#what-to-buy-first), each of which answers questions for
 - [x] How a goggle is calibrated: a board with dots that low light and heat both see, photographs through the eyepieces, and the program that works out the goggle's data from them. Written and tried on made-up goggles 2026-12-24 (D-94): [how it goes, and what came out](calibration.md).
 - [ ] The calibration on the bench: the board with dots made, one small camera behind the lens (REG-1, Q-99). **Done when** the program calls the second round good.
 - [x] How each requirement is tried on the bench, and what counts as good. 2026-12-24: [the list](bench.md#what-it-has-to-prove).
-- [ ] Night tests [at known illuminance](bench.md#what-it-has-to-prove) (Q-12), with a longer f/1.0 lens beside the 6 mm one, if one is found: is a narrower but sharper and brighter picture worth it (Q-78)?
+- [ ] Night tests [at known illuminance](bench.md#what-it-has-to-prove) (Q-12), with the 8.45 mm lens and the 5.1 mm one side by side: is a picture that is less high but sharper and brighter worth it (Q-34), and would a still narrower one be (Q-78)?
 - [ ] Power and temperature measurements (Q-18).
 
 ## Phase 2: order the long-lead and expensive parts
@@ -147,9 +151,9 @@ From section 14 of the study, brought up to the wide layout.
 |---|---|---|
 | 1 | The Boson+ is a single $5,580 part with no spare, and distributor stock is thin | Board C and the gateware are proven on a Boson 320 first (THM-4) |
 | 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
-| 3 | The 6 mm f/1.0 board lens may be soft wide open, or focus infrared elsewhere | One sample on a bought module before anything depends on it (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
+| 3 | The f/1.0 board lenses may be soft wide open, or focus infrared elsewhere | Samples of both on a bought module before anything depends on them (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
 | 4 | Ti180 factory lead time is 75 weeks | Buy the kit and loose devices early. The Topaz Tz170 fits the same pads, and its kit does for the bench (D-88) |
-| 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *8 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, [longer exposures](picture-path.md#longer-exposures-while-the-head-is-still) more while the head is still. SiOnyx's camera would be a better sensor (D-81). Heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |
+| 5 | On dark nights the low-light picture doesn't match an image tube: in clear starlight the tube makes use of *4 times* as much light | [Noise reduction](picture-path.md#by-starlight) wins part of it back, [longer exposures](picture-path.md#longer-exposures-while-the-head-is-still) more while the head is still. SiOnyx's camera would be a better sensor (D-81). Heat and our own infrared light stand in below that. What to expect: [Low light](low-light.md#what-to-expect-at-night), [against the tube](pvs-31a.md#in-the-dark) |
 | 6 | The screen's documentation is confidential and informal, and sequencing errors kill screens | Buy a spare; sequence in hardware (PWR-3) |
 | 7 | Alignment between the eyes | Electronic per-eye trim (DSP-6); each pod slides on two ground pins |
 | 8 | Water, cold or a fall gets in where only a calculation says it doesn't | Test the metal empty and with a heater first ([test plan](toughness.md#how-it-will-be-tested)); the Boson+ comes last |

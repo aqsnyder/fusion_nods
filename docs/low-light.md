@@ -13,8 +13,8 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 | Item | Choice | Notes |
 |---|---|---|
 | Sensor | Sony IMX585-AAMJ1 mono (STARVIS 2), 1/1.2", 3840x2160, 2.9 um | No Bayer filter and no IR-cut. Bought at first as a MIPI module that has [the sensor's sync pins on pads](bench.md#the-cameras-module), *$150 to 350* |
-| Readout | At 60 Hz the whole width (D-30), and as many rows as the screens show (D-93). At night 2x2 pixels are added to 5.8 um | *36 to 44 pixels per degree*, half of that when binned. The screen shows 37 |
-| Lens | 6 mm f/1.0 board lens, M16 x 0.5, Tesoo TS-1830G-A00 or the same class (D-30) | 72 x 49 degrees. By its focal length it is a 6 mm lens, by its maker's angles one of 7.3 mm, and [both fit](picture-path.md#which-lens-fits). Not tested yet (Q-34) |
+| Readout | At 60 Hz the whole width (D-30), and as many rows as the screens show (D-93). At night 2x2 pixels are added to 5.8 um | *42 to 51 pixels per degree* behind the longer lens, half of that when binned. The screen shows 37 |
+| Lens | An f/1.0 board lens with an M16 x 0.5 thread: 8.45 mm planned for, 5.1 mm as the other choice (D-97) | 72 degrees wide, and *45 or 50* high. [What each gives](#the-lens). Not tested yet (Q-34) |
 | Window | [Sapphire, 20 x 1 mm](https://www.edmundoptics.com/p/20mm-dia-1mm-thick-vis-nir-ar-coated-sapphire-window/47481/), coated for 400 to 1000 nm (D-66) | Takes the water, the salt and the scratches. Its cap comes off by hand |
 | Interface | MIPI CSI-2, 4 lanes, to a hard D-PHY on the Ti180; I2C control from the MCU | [Pin list](boards.md#b-to-a-one-flex-per-camera) |
 | Illuminator | Three ams OSRAM SFH 4715B, 858 nm: two as a flood, one as a spot (D-34) | [Beam, range and safety](#illuminator) |
@@ -22,34 +22,63 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
 The two cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of them (D-59). Each is focused once, on the bench, at 12 m, and is sharp
-*from 4 m on* without anything to turn. Nearer things get sharp through the flaps in front of the windows: [close work](#close-work).
+*from 6 m on* without anything to turn. Nearer things get sharp through the flaps in front of the windows: [close work](#close-work).
+
+## The lens
+
+Two lenses fit, and both are bought and tried on the same nights (Q-34). They come from one maker, YTOT, and **neither is what it is sold as**: the shops' "6 mm" lens has 8.45 mm, and their
+"4 mm" lens 5.1 mm. That is in the maker's data sheets, which are among the pictures of [the offer](https://www.aliexpress.us/item/3256808493002556.html).
+
+| | 8.45 mm, sold as "6mm-22" | 5.1 mm, sold as "4mm-22" |
+|---|---|---|
+| What the goggle shows with it | 72 x *45°* | 72 x *50°*, all that the screens can |
+| Pixels per degree by day | *42 to 51*, of which the screen shows 37 | *27 to 31* |
+| The same at night | *21 to 25* | *14 to 15* |
+| Light from the same thing | *2.7 times as much* | 1 |
+| In clear starlight, an AN/PVS-31A [makes use of so many times as much](pvs-31a.md#in-the-dark) | *4* | *11* |
+| Sharp without a flap | *From 6 m on* | *From 3.3 m on* |
+| At 36° it draws shorter than a lens that keeps lines straight | 22 % | 17 % |
+| Light in the corners, against the middle | 41 % | 42 % |
+| Its maker's picture ends, from the middle | *35°*, ours at 36° | 45° |
+| Price with a holder, 2026-12-24 | $8.59 | $7.65 |
+
+**The longer one is planned for** (D-97). It halves the distance to the AN/PVS-31A at night, and by day it is as sharp as the screen. It costs 4 to 5 degrees of the height that Aaron chose (SYS-2), so
+the last word is his, after [a night outside](evening.md) with both. No f/1.0 lens between the two was to be found on sale.
+
+- **The FPGA takes either** (D-98). The goggle's data say which lenses it has, and from that follows how many rows the cameras read and the screens show ([picture path](picture-path.md#which-lens-fits)).
+- **Three of each,** to find the two that draw most alike. The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
+- **The goggle grows round it.** Both are 30 mm long, as modelled, but their heads are 20 mm wide instead of 18. The cell, the window and its cap get about 2 mm wider in the next model, once a lens has been measured.
+- **The picture gets darker towards its left and right edge,** and nothing evens that out yet (Q-100).
 
 Heat and cold move the focus, because the metal round a lens [grows more than its glass](https://www.edmundoptics.co.uk/resources/application-notes/optics/an-introduction-to-passive-athermalization/).
-Between a goggle in the snow and one in the desert the cameras go from *-19 to 70 °C*. At either end the sensor would stand *4 to 10 µm* from where it
-belongs. In the heat the cameras would focus at *3 to 5 m* instead of 12 m, and blur far things over *one to two pixels* of the night picture. Lenses for outdoor
-cameras are often built to cancel this; whether this one is, its maker doesn't say. The first sample has to show it (Q-84).
+Between a goggle in the snow and one in the desert the cameras go from *-19 to 70 °C*. At either end the sensor would stand *6 to 14 µm* from where it
+belongs. In the heat the cameras would focus at *3.5 to 6 m* instead of 12 m, and blur far things over *one to two and a half pixels* of the night picture, with the shorter lens over two thirds of that. Lenses for outdoor
+cameras are often built to cancel this; whether these are, their maker doesn't say. The first samples have to show it (Q-84).
 
-The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on a quarter of the sensor area if this really is a 6 mm lens, and on 0.37 times if it is one of 7.3 mm.
-f/1.0 lets in twice as much, and a small lens like this one may lose *a fifth* in its glass. That is *0.4 to 0.6 times the light*. The signal stands *1.2 to 1.5 times* less far above
-the noise for it at a quarter moon and *1.1 to 1.4 times* in starlight, where fewer pixels for the same piece of the scene also bring less noise of their own.
+The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on half the sensor area behind the longer one, and on less than a fifth behind the shorter.
+f/1.0 lets in twice as much, and small lenses like these may lose *a fifth* in their glass. That is *0.8* and *0.3 times the light*. For the same piece of the scene the signal stands nearly as far above
+the noise with the longer one as with the old lens, and *1.6 to 1.7 times* less far with the shorter.
 
 ## Close work
 
 An AN/PVS-31A is turned by hand to 45 cm for a map or a knot. Our cameras sit behind sealed windows and have no ring to turn, so each window has a flap instead, and
 the two flaps do different things (D-83, [picture](aiming.md#iron-sights-and-the-flaps)):
 
-![Bars that show at which distances things are sharp: from 4 m on with the flap open, from 41 to 47 cm through the near lens, from 1.4 m on through the small hole, and an AN/PVS-31A focused far from 19 m on and turned to 45 cm from 44 to 46 cm](assets/img/optics-near.png)
+![Bars that show at which distances things are sharp: from 6 m on with the flap open, from 42 to 45 cm through the near lens, from 1.8 m on through the small hole, and an AN/PVS-31A focused far from 27 m on and turned to 45 cm from 44 to 46 cm](assets/img/optics-near.png)
 
-- **Near lens, in the left flap.** A weak spectacle lens of +2.25, as in reading glasses. Hands, maps and a weapon's controls are sharp *41 to 47 cm* ahead of the goggle, which is
+- **Near lens, in the left flap.** A weak spectacle lens of +2.25, as in reading glasses. Hands, maps and a weapon's controls are sharp *42 to 45 cm* ahead of the goggle and nearly so from 41 to 47, which is
   *50 to 56 cm* from the eyes, and hardly any light is lost.
-- **Small hole, in the right flap.** 1.5 mm wide. Everything is sharp *from 1.4 m on*, and the front sight of a rifle nearly so, but only *a sixteenth* of the light gets through. That is for
+- **Small hole, in the right flap.** 1.5 mm wide. Everything is sharp *from 1.8 m on*, and the front sight of a rifle nearly so, but only *a thirtieth* of the light gets through. That is for
   [iron sights](aiming.md#iron-sights-and-the-flaps), or for the ground at one's feet with the goggle's own infrared light on.
+
+All of this is for the longer lens. With the shorter one more is sharp, by the measure of its coarser night picture: from 3.3 m on with the flap open, *40 to 48 cm* through the near lens, and from 1.2 m on through the hole,
+which then lets a twelfth of the light in.
 
 With one near lens closed, the left eye sees what is near and the right eye what is far. Contact lenses are worn that way too, as
 [monovision](https://en.wikipedia.org/wiki/Monovision). Both flaps fit either side, on one screw each, so someone who aims with the left eye swaps them, and someone without iron sights
 puts a near lens before both eyes.
 
-The rims of the picture are softer. A flat map at 45 cm is blurred over *less than a pixel* of the night picture in the middle, *two* at 20° and *five* at the left and right edge.
+The rims of the picture are softer. A flat map at 45 cm is blurred over *less than a pixel* of the night picture in the middle, *four* at 20° and *nine* at the left and right edge.
 Heat doesn't fit what is so near: the thermal camera sits 31 mm beside each low-light camera, so a warm hand glows *4°* beside itself. For close work the goggle is set to low light only (SYS-3).
 
 {: .guess }
@@ -93,11 +122,11 @@ figures go from that of our IMX585 to that of [another sensor made for the night
 These pages used to say that SiOnyx's camera is too heavy for this goggle. That holds for the core with a C-mount lens. SiOnyx also sells the same core with a small lens of its own,
 the **XRB-1350-S65**, and that one is as large and as heavy as our camera:
 
-| | Ours: IMX585 behind 6 mm f/1.0 | XRB-1350-S65 |
+| | Ours: IMX585 behind 8.45 mm f/1.0 | XRB-1350-S65 |
 |---|---|---|
-| Picture | 72 x 49° | 65° wide and *52 to 54°* high, if the sheet means the width (Q-89) |
-| Pixels per degree, by day and at night | *36 to 44*, of which the screen shows 37, and *18 to 22* | 20 |
-| Opening of the lens | 6.0 mm | *7.5 mm*, f/1.28 |
+| Picture | 72 x 45° | 65° wide and *52 to 54°* high, if the sheet means the width (Q-89) |
+| Pixels per degree, by day and at night | *42 to 51*, of which the screen shows 37, and *21 to 25* | 20 |
+| Opening of the lens | 8.45 mm | *7.5 mm*, f/1.28 |
 | Electrons in a pixel and picture in clear starlight, and its own noise | *1.0*, 1.4 | *1.6 to 2.4*, 1.2 |
 | From the back of the board to the front of the lens | 32.7 mm | *Under 32 mm*: with a housing round it, it is 32.0 |
 | Board | 23.4 mm square | 23.75 mm square |
@@ -105,7 +134,7 @@ the **XRB-1350-S65**, and that one is as large and as heavy as our camera:
 | Power | *0.5 W* | 1.1 W |
 | Made for | -30 to 85 °C | -40 to 65 °C; the cheaper grade -20 to 55 °C |
 
-In clear starlight the tubes of an AN/PVS-31A make use of *2 to 3 times* as much light as this camera does, instead of *8 times* as much as ours ([every kind of
+In clear starlight the tubes of an AN/PVS-31A make use of *2 to 3 times* as much light as this camera does, instead of *4 times* as much as ours, and *11 times* with our shorter lens ([every kind of
 night](pvs-31a.md#in-the-dark)). The price is sharpness by day and by moonlight, 20 pixels per degree instead of 37, and 3.5° at each side of the screens that stay dark.
 
 What it would change in the goggle:
@@ -137,7 +166,7 @@ measured in stage 1 (Q-12).
 | Clouds, no moon | 0.2 mlx | *0.2* | *0.1* | *0.3* | *0.6* | Next to nothing: heat, or our own infrared light |
 
 These are single pixels, 2 x 2 of the sensor's, looking at grass or bare ground. At 5 a thing is clear, at 2 just visible; larger things show at less, because the eye adds up
-the pixels they cover.
+the pixels they cover. Each pixel gets the same behind [either lens](#the-lens), but behind the longer one the same thing covers 2.7 times as many of them.
 
 ![Signal over noise against the light on the ground: one picture, as the eye averages, and with noise reduction](assets/img/optics-night.png)
 
@@ -218,13 +247,14 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 
 ## Bring-up checklist
 
-The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first)).
+The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first), [and how](evening.md)).
 
 - [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
 - [ ] Black level and bad pixels characterised, and the sensor's own pattern when it is 55 °C warm (Q-87).
 - [ ] The camera's rows timed by the FPGA's 148.5 MHz (D-74): all of them at 60 Hz, then only those that are shown, each read more slowly (D-93, Q-98).
-- [ ] The 6 mm f/1.0 lens tested for sharpness and for focus shift between daylight and the illuminator (Q-34).
-- [ ] The same lens on a far chart with the camera at -20, 25 and 70 °C: does it stay in focus (Q-84)?
+- [ ] Both lenses measured: how large they draw, how sharp they are, by daylight and by the illuminator's, and how wide their heads are (Q-34).
+- [ ] An evenly lit wall through each: how dark do the edges get, and does the picture reach 36° (Q-100)?
+- [ ] Both on a far chart with the camera at -20, 25 and 70 °C: do they stay in focus (Q-84)?
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12), [with a bulb](bench.md#what-it-has-to-prove).
 - [ ] Noise reduction tried standing and walking: is the near ground still clear (Q-88)?
 - [ ] One, then three pulses on `XVS` left out: is the picture 2.0 and 4.1 times as bright, and does it come once (Q-90)?

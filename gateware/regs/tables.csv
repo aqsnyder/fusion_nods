@@ -3,7 +3,7 @@ LENS,1,16384,20,"Table of each eyepiece: bit 13 is the eye, bits 12 to 1 the poi
 STORE,2,512,14,"For each word of 16 camera columns: rows kept, in eights, and first address. Bit 8 is the eye"
 TONE,3,2048,8,"Brightness on the screen for each folded camera value. Bit 10 is the eye"
 FUSION,4,2048,16,"Light added and share of the camera's picture kept: bit 10 is the eye, bits 9 and 8 the colour, bits 7 to 0 the heat"
-HEAT,5,2048,20,"Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 26 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256"
+HEAT,5,2048,20,"Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 28 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256"
 SHIFT,6,512,20,"How far each tile of 128 x 128 pixels of a night picture has moved since the last one, written anew for every picture: bit 8 is the eye, bits 7 to 4 the row of tiles, bits 3 to 0 the tile. Bits 19 to 16 hold the picture's number, 15 to 8 the rows down and 7 to 0 the columns to the right where its content stood before, with a sign. -128 rows: start afresh"
 BAD,7,2048,26,"Bad pixels of each camera, in the order in which they come: bits 25 to 14 the row, counted from the one above the picture, 13 to 4 the group of four, 3 to 0 which of the four. After the last one a row 4095. Bit 10 is the eye. The camera has another list for 2 x 2 pixels"
 SIGNS,8,4096,16,"Small picture of 512 x 64 pixels with the signs for the wearer: bits 11 to 6 are the row, bits 5 to 0 the word of eight pixels. Two bits for each pixel, the leftmost lowest: 0 nothing, 1 dark, 2 half as bright as 3"

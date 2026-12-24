@@ -12,7 +12,7 @@ own_numbers = ["2 °"]
 
 **1. Seeing.** Each low-light camera reads its sensor 60 times a second, row by row, as far as the screens show it. At night it adds four neighbouring pixels into one, which makes the picture calmer. On a dark night, while the head is still, it can also gather light for two or four times as long. The thermal core sends its picture at the same rhythm, because the chip gives all three the same starting signal.
 
-**2. Correcting and scaling.** As each row arrives, the chip takes out the sensor's flaws. At night it also averages the last pictures, each moved to where the head has turned since. Then it looks up where every pixel has to go on the screen. The lens in front of the eye stretches the picture a little, and this step undoes it. It also takes out what sits crooked in this one goggle, so that both eyes and the heat line up ([chapter 7](#c-07)). No more than 90 rows are ever held back, never a whole picture.
+**2. Correcting and scaling.** As each row arrives, the chip takes out the sensor's flaws. At night it also averages the last pictures, each moved to where the head has turned since. Then it looks up where every pixel has to go on the screen. The lens in front of the eye stretches the picture a little, and this step undoes it. It also takes out what sits crooked in this one goggle, so that both eyes and the heat line up ([chapter 7](#c-07)). In the simulation no more than 63 rows are held back at any place, never a whole picture.
 
 **3. Blending.** The heat picture is enlarged 2.9 times, bent to match the camera's view and mixed in. The wearer picks the mix: a blend, warm things highlighted, outlines only, heat only or low light only. A line below the middle shows battery, mode and warnings.
 

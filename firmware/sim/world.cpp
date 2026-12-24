@@ -385,6 +385,7 @@ void Screen::told(const std::vector<uint8_t> &m) {
   if (m[0] == 0x29) { started = true; starts++; }
   else if (m[0] == 0x28) started = false;
   else if (m[0] == 0x51 && m.size() == 2) level = m[1];
+  else if (m[0] == 0x11 && m.size() == 7) { first = m[1] << 8 | m[2]; last = m[3] << 8 | m[4]; pause = m[5] << 8 | m[6]; }
 }
 
 void Core::enable(bool on) {

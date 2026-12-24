@@ -6,7 +6,7 @@
 Light: the brightness of a dark sky in six colours, as measured for the Rubin telescope (https://smtn-002.lsst.io/), taken to be the same all
 over the sky. Moonlight as a glowing body of 4,100 K. Camera: peak response and noise of an astronomy camera with the same sensor
 (https://us.zwoastro.com/products/asi585mc-mm), lens and exposure as in illuminator.py. What the noise reduction adds comes from the
-simulation of the FPGA, gateware/docs/simulation.json.
+simulation of the FPGA, gateware/docs/simulation.json. The camera's lens is the longer of the two in lens.py.
 
 For comparison an image tube, by the way its signal to noise ratio is measured: a spot of 0.2 mm, 0.108 mlx of light of 2,856 K, noise
 within 10 Hz (https://wydawnictwo.pan.pl/index.php/mms/article/download/1035/848/4096). 33 is what the tubes of an AN/PVS-31A are said
@@ -19,6 +19,7 @@ import sys
 import numpy as np
 
 import illuminator as I
+import lens
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 H, C, K, E = 6.62607e-34, 2.99792e8, 1.380649e-23, 1.602177e-19
@@ -36,7 +37,7 @@ FLYER = 31300 * 38700 / 3895 / 2.9e-6 ** 2      # Sony's sensitivity: digits per
 TUBE = {380: .02, 450: .10, 500: .20, 550: .28, 600: .36, 650: .40, 700: .42, 750: .42, 800: .40, 830: .36, 850: .30, 880: .13, 900: .05, 920: .01, 930: 0, 1100: 0}      # [E] gallium arsenide, only its shape counts
 TUBE_SNR = 33.0
 TUBE_F, TUBE_N, TUBE_T = 26.0, 1.2, 0.85        # mm, f-number, [E] transmission
-LENS_F = 6.0                            # mm, of the camera
+LENS_F = lens.LONG.focal                # mm, of the camera
 EYE = 0.1                               # s over which the eye itself averages [E]
 
 NIGHTS = (("full moon, high up", 100.0), ("quarter moon", 10.0), ("clear, no moon", 1.0), ("clouds, no moon", 0.2))      # mlx
@@ -169,7 +170,7 @@ def figure():
     ax.set_xticks((0.1, 1, 10, 100), ("0.1", "1", "10", "100")), ax.set_yticks((0.1, 0.3, 1, 3, 10, 30), ("0.1", "0.3", "1", "3", "10", "30"))
     ax.minorticks_off(), ax.grid(axis="y", color=F.HAIR, lw=0.7), ax.set_axisbelow(True)
     fig.suptitle("How clean the low-light picture is at night", x=0.125, y=1.06, ha="left", fontsize=13, fontweight="bold")
-    fig.text(0.125, 0.995, "signal divided by noise in one pixel of 2 x 2, grass, 6 mm f/1.0 lens, 60 pictures a second, estimated", color=F.SOFT, fontsize=10.5)
+    fig.text(0.125, 0.995, "signal divided by noise in one pixel of 2 x 2, grass, f/1.0 lens, 60 pictures a second, estimated", color=F.SOFT, fontsize=10.5)
     fig.savefig(os.path.join(F.OUT, "optics-night.png"), dpi=170, bbox_inches="tight", pad_inches=0.2)
 
 

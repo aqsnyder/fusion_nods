@@ -1,13 +1,13 @@
 // What the wearer's right eye sees when aiming a rifle through a red dot sight: calculated, not a photograph. Used by draw.html.
 //
 // The rifle and its sight (docs/viewer/rifle.glb) are drawn from many places in the low-light lens's pupil and averaged: so they are as blurred
-// as the lens, focused far away, blurs them, and the sight's rim lets as much of the scene past as it really does. One pixel is one pair of
-// binned camera pixels, 0.97 mrad. Field, trees and boar are made up; the boar stands at 60 m, and its outline is as coarse as the thermal picture.
+// as the lens, focused far away, blurs them, and the sight's rim lets as much of the scene past as it really does. It is calculated for every
+// pair of binned camera pixels, 0.69 mrad, and shown a little smaller. Field, trees and boar are made up; the boar stands at 60 m, and its outline is as coarse as the thermal picture.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const PIXEL = 2 * 2.9 / 6000, WIDE = 2 * Math.tan(36 * Math.PI / 180), HIGH = 2 * Math.tan(24.5 * Math.PI / 180);     // two 2.9 um pixels behind a 6 mm lens; the picture is 72 x 49 degrees
-const W = Math.round(WIDE / PIXEL), H = Math.round(HIGH / PIXEL), TIMES = 5, GAP = 14;
+const PIXEL = 2 * 2.9 / 8450, WIDE = 2 * Math.tan(36 * Math.PI / 180), HIGH = 2 * Math.tan(22.7 * Math.PI / 180);     // two 2.9 um pixels behind the 8.45 mm lens; the picture is 72 x 45 degrees
+const W = Math.round(WIDE / PIXEL), H = Math.round(HIGH / PIXEL), SHOWN = 1500 / W, TIMES = 5, GAP = 14;
 const FAR = 60, EYES = 1.5, AIM = [0.52, 0.42];                       // metres to the boar, height of the lens above the ground, and where the dot stands on the boar
 const BOAR = [[0, .33], [.03, .4], [.12, .46], [.22, .56], [.25, .69], [.31, .64], [.36, .68], [.5, .8], [.68, .85], [.9, .82], [1.1, .75], [1.25, .65], [1.33, .52], [1.38, .36], [1.36, .35], [1.32, .44], [1.31, .3], [1.28, .16], [1.29, 0], [1.2, 0],
   [1.18, .16], [1.1, .27], [.95, .27], [.72, .23], [.62, .2], [.6, 0], [.52, 0], [.5, .18], [.46, .22], [.44, .02], [.37, .02], [.38, .24], [.28, .26], [.16, .25], [.06, .27]];
@@ -57,7 +57,7 @@ export async function throughSight(source) {
   const moon = new THREE.DirectionalLight(0xffffff, 1.3); moon.position.set(0.6, 1, -0.7); three.add(moon);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setSize(W, H, false); renderer.setClearColor(0, 0); renderer.toneMapping = THREE.NoToneMapping;
-  const camera = new THREE.PerspectiveCamera(49, W / H, 0.002, 5), lens = at(...aim.camera);
+  const camera = new THREE.PerspectiveCamera(2 * Math.atan(HIGH / 2) * 180 / Math.PI, W / H, 0.002, 5), lens = at(...aim.camera);
   // straight ahead of the goggle and up from it, in the rifle's axes. The lean to the side turns the picture and the world alike: left out
   const ahead = new THREE.Vector3(-Math.sin(yaw) * Math.cos(nod), -Math.sin(nod), Math.cos(yaw) * Math.cos(nod)), across = new THREE.Vector3(-Math.cos(yaw), 0, -Math.sin(yaw)), up = across.clone().cross(ahead);
   camera.up.copy(up);
@@ -102,18 +102,18 @@ export async function throughSight(source) {
     image.data.set([...c, 255], 4 * o);
   }
   q.putImageData(image, 0, 0);
-  const out = document.createElement('canvas'), side = Math.floor(H / TIMES);
-  out.width = W + GAP + side * TIMES; out.height = side * TIMES;
+  const out = document.createElement('canvas'), wide = Math.round(W * SHOWN), side = Math.floor(H * SHOWN / TIMES), part = side / SHOWN;
+  out.width = wide + GAP + side * TIMES; out.height = side * TIMES;
   const d = out.getContext('2d');
   d.fillStyle = '#fff'; d.fillRect(0, 0, out.width, out.height);
-  d.drawImage(picture, 0, 0);
   d.imageSmoothingQuality = 'high';
-  d.drawImage(picture, Math.round(middle[0] - side / 2), Math.round(middle[1] - side / 2), side, side, W + GAP, 0, side * TIMES, side * TIMES);
-  d.strokeStyle = '#ffffffb0'; d.lineWidth = 2; d.strokeRect(middle[0] - side / 2, middle[1] - side / 2, side, side);
+  d.drawImage(picture, 0, 0, wide, H * SHOWN);
+  d.drawImage(picture, middle[0] - part / 2, middle[1] - part / 2, part, part, wide + GAP, 0, side * TIMES, side * TIMES);
+  d.strokeStyle = '#ffffffb0'; d.lineWidth = 2; d.strokeRect(middle[0] * SHOWN - side / 2, middle[1] * SHOWN - side / 2, side, side);
   const say = (text, x, y, size, colour) => { d.font = `600 ${size}px Inter, system-ui, sans-serif`; d.lineWidth = size / 5; d.strokeStyle = '#000000c0'; d.lineJoin = 'round'; d.strokeText(text, x, y); d.fillStyle = colour; d.fillText(text, x, y); };
-  say('What the right eye sees: 72 x 49 degrees', 24, 46, 28, '#fff');
-  say('The middle, five times larger', W + GAP + 24, 46, 28, '#fff');
-  say('AIM', 24, out.height - 28, 22, '#ffb454'); say('HEAT: OUTLINE', 84, out.height - 28, 22, '#ffb454'); say('84 %', W - 90, out.height - 28, 22, '#ffb454');
+  say('What the right eye sees: 72 x 45 degrees', 24, 46, 28, '#fff');
+  say('The middle, five times larger', wide + GAP + 24, 46, 28, '#fff');
+  say('AIM', 24, out.height - 28, 22, '#ffb454'); say('HEAT: OUTLINE', 84, out.height - 28, 22, '#ffb454'); say('84 %', wide - 90, out.height - 28, 22, '#ffb454');
   renderer.dispose();
   return out;
 }

@@ -20,15 +20,16 @@ Verilator 5 and Python 3.12 or newer. `apt install verilator`, then `pip install
 
 ```bash
 python3 check.py             # seconds: lint, register map, and whether the results below belong to this code
-python3 sim/run.py           # eight minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
+python3 sim/run.py           # ten minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
 python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
 python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
-python3 model/limits.py      # how many camera rows it needs for a screen timing and a crooked camera, and which lenses fit
+python3 model/limits.py      # two minutes: how long the screens may pause, how crooked a camera may sit, and which lenses fit
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
 python3 preview/preview.py night.raw       # what the goggle would show of a real camera's night, before there is an FPGA: preview/README.md
+python3 preview/outside.py                 # on the Raspberry Pi behind that camera: takes the pictures, worked from a phone
 ```
 
-The workflow `gateware` does the first, second and fourth for every pull request that changes something here, and the trial of `preview.py`. After a change to the RTL or the model run
+The workflow `gateware` does the first, second and fourth for every pull request that changes something here, and the trials of the two programs in `preview/`. After a change to the RTL or the model run
 `run.py` and `count.py` and commit their results: `check.py` fails until they fit.
 
 ## Layout
@@ -50,7 +51,7 @@ gateware/
     common/         memories, delays, and the sizes that all share
   model/          the same path as an exact calculation, and the program that makes the tables for one goggle
   regs/           the register map: registers, tables and what can be read
-  preview/        what the goggle would show of the raw pictures of a real camera on a Raspberry Pi, by the model
+  preview/        takes the raw pictures of a real camera on a Raspberry Pi, and shows what the goggle would make of them, by the model
   sim/            simulated cameras, core and night scene, the test benches, and the run that measures
   synth/          the count of what it takes
   docs/           results and the register map, all written by the scripts
@@ -65,8 +66,10 @@ gateware/
 - **The first row of every picture is its uppermost.** Cameras and screens are set to it, because nothing here can turn a picture over.
 - **What belongs to one goggle stands in the tables**, not in the code: how each camera points, how the lens bends, where each eye's picture lies. [`calibration/`](../calibration/) finds it out by photographs through
   the eyepieces. The simulation runs a second goggle beside the first, with two unequal lenses and one brighter screen, so that nothing holds for the first one only.
-- **The cameras read only as many rows as the screens show** (D-93): `CAM_ROWS`, chosen for each goggle by `model/tables.py`. By day the FPGA wants one more above and one below, because each pixel is corrected by its
-  neighbours. A camera's rows can only be chosen four at a time, so it sends two more on either side. The receivers, still to be written, leave out the first and the last.
+- **Cameras and screens go down the view at the same pace,** because the FPGA keeps only the newest rows. With a lens that draws small the cameras read fewer rows (`CAM_ROWS`, D-93). With one that draws large the
+  screens leave out some above and below (`SCR_SKIP`) and pause for longer between two pictures (`SCR_ROW`, D-98). `choose` in `model/tables.py` finds all three for each goggle.
+- **By day the FPGA wants one camera row more above and one below,** because each pixel is corrected by its neighbours. A camera's rows can only be chosen four at a time, so it sends two more on either side.
+  The receivers, still to be written, leave out the first and the last.
 - The register map is one set of files that makes both the RTL and the firmware's header.
 - Each block runs in simulation before it is used on hardware.
 - Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).

@@ -185,7 +185,7 @@ def shifts(kind, log, unit):
     at = at[0] + (a[:, 0] - a[0, 0]).astype(float) * period                      # float32 is too coarse for this
     r = np.minimum(np.arange(moved.shape[2]) * calm.TILE + calm.TILE / 2 - 0.5, rows - 1)[:, None]
     c = (np.arange(15) * calm.TILE + calm.TILE / 2 - 0.5)[None]
-    here = 2 * c + 0.5 - 320, 2 * r + 0.5 - 2
+    here = 2 * c + 0.5 - g.CAM_SIDE, 2 * r + 0.5 - 2
 
     def looks(n, straight):                             # turned back by a common angle, because world() can't look behind
         exposed = (1 << over[n] if sends[n] else 1) * period - period / g.PULSES

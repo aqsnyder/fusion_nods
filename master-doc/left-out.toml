@@ -11,4 +11,6 @@
 "order/upload.csv" = "The parts of appendix E once more, in the form a distributor's website reads."
 "order/climate.csv" = "The temperature range of every board part, read one by one. What came of it is in chapter 8."
 "mechanical/try-on/README.md" = "How the files of the printed goggle are made. What it is for is in chapter 13."
+"mechanical/camera-stand/README.md" = "How the files of the first camera's stand are made. What it is for is in chapter 16."
+"docs/assets/img/bench/camera-ring.png" = "How the lens sits in the ring of that stand, cut through, for whoever puts it together."
 "docs/assets/img/try-on/bed.png" = "The same twelve pieces as in chapter 13, lying on the printer's bed."

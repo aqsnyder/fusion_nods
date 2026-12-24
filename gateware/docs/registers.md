@@ -15,6 +15,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x00006` | `CAM_ROW` | 12 | 1100 | Clocks in a camera row, or in half a row when the cameras add 2 x 2 pixels |
 | `0x0002e` | `CAM_ROWS` | 12 | 2160 | Rows of the cameras' pictures that are kept: a multiple of 16, at most 2160. By day the cameras send one more above and below, and at night, when they add 2 x 2 pixels, half as many and two more |
 | `0x00007` | `SCR_ROW` | 12 | 1387 | Clocks in a screen row |
+| `0x0002f` | `SCR_SKIP` | 8 | 0 | Rows that the screens leave out above, and as many below: a multiple of 8. They show 1760 less twice as many. A camera lens that draws large shows less of the view, and then fewer rows, each of them drawn more slowly, keep step with the camera |
 | `0x00008` | `OUT_AFTER` | 12 | 850 | Clocks from the start of a row's calculation to its first pixel on the link |
 | `0x00009` | `BLACK` | 12 | 200 | Black level of the cameras, taken off every pixel |
 | `0x0000a` | `HOT` | 12 | 64 | How far a single pixel must stand out before it counts as a hot one. 4095 is off |
@@ -62,7 +63,7 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x00001` | `LATE` | How often a thermal row came too late to be laid over the camera picture |
 | `0x00002` | `ALIVE` | 1 while the thermal core sends pictures |
 | `0x00003` | `NAME` | 0x464e4f44, to see that the line works |
-| `0x00004` | `LIGHT_LEFT` | Brightness of the left camera's last picture after the tone table, all its pixels added up, 3200 in each of CAM_ROWS rows. The exposure is set by it, so a red dot in the picture hardly counts |
+| `0x00004` | `LIGHT_LEFT` | Brightness of the left camera's last picture after the tone table, all its pixels added up, 3456 in each of CAM_ROWS rows. The exposure is set by it, so a red dot in the picture hardly counts |
 | `0x00005` | `LIGHT_RIGHT` | The same on the right |
 | `0x00006` | `PICTURE` | Camera pictures begun. The lower 4 bits are the number that SHIFT wants for the picture that comes in now |
 | `0x00007` | `NR_STATE` | Noise reduction: rows whose past came too late from the memory, 24 bits. Bits 30 and 31: the left and the right eye have a picture to average with. Bit 29: the cameras send the picture that comes in now, and don't expose any longer. Bits 28 and 27: the last one they sent was exposed for 1, 2 or 4 pictures (0, 1, 2) |
@@ -76,7 +77,7 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x20000` | `STORE` | 512 | 14 | For each word of 16 camera columns: rows kept, in eights, and first address. Bit 8 is the eye |
 | `0x30000` | `TONE` | 2048 | 8 | Brightness on the screen for each folded camera value. Bit 10 is the eye |
 | `0x40000` | `FUSION` | 2048 | 16 | Light added and share of the camera's picture kept: bit 10 is the eye, bits 9 and 8 the colour, bits 7 to 0 the heat |
-| `0x50000` | `HEAT` | 2048 | 20 | Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 26 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256 |
+| `0x50000` | `HEAT` | 2048 | 20 | Where the heat lies for each eye: bits 10 to 1 are the point (left, right; 18 rows of 28 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256 |
 | `0x60000` | `SHIFT` | 512 | 20 | How far each tile of 128 x 128 pixels of a night picture has moved since the last one, written anew for every picture: bit 8 is the eye, bits 7 to 4 the row of tiles, bits 3 to 0 the tile. Bits 19 to 16 hold the picture's number, 15 to 8 the rows down and 7 to 0 the columns to the right where its content stood before, with a sign. -128 rows: start afresh |
 | `0x70000` | `BAD` | 2048 | 26 | Bad pixels of each camera, in the order in which they come: bits 25 to 14 the row, counted from the one above the picture, 13 to 4 the group of four, 3 to 0 which of the four. After the last one a row 4095. Bit 10 is the eye. The camera has another list for 2 x 2 pixels |
 | `0x80000` | `SIGNS` | 4096 | 16 | Small picture of 512 x 64 pixels with the signs for the wearer: bits 11 to 6 are the row, bits 5 to 0 the word of eight pixels. Two bits for each pixel, the leftmost lowest: 0 nothing, 1 dark, 2 half as bright as 3 |

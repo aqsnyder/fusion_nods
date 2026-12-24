@@ -6,7 +6,7 @@ STL files of a goggle to try on before any metal is cut (Q-32). What to print, h
 ```bash
 python3 mechanical/try-on/tryon.py            # write stl/, pieces.json and docs/viewer/try-on.glb: a quarter of a minute
 python3 mechanical/try-on/tryon.py --check    # is all of that as old as the model, printable, the goggle's outside, and can it be put together?
-python3 mechanical/try-on/bambu.py            # slice it, write try-on.3mf and plates.json: half a minute
+python3 mechanical/try-on/bambu.py try-on     # slice it, write try-on.3mf and plates.json: half a minute
 python3 mechanical/try-on/bambu.py --check    # is the project made of these files?
 cd mechanical/views && node draw.mjs --sets   # the three pictures
 ```
@@ -20,7 +20,7 @@ If a number in one of the page's two tables has changed, copy the table that the
 | `tryon.py` | The pieces, their weight, the check |
 | `stl/` | The files to print, in mm, as they lie on the bed |
 | `pieces.json` | Size, weight and nickels of each piece, weight and balance of the whole, what one sees through the hole, and with which sight the dot comes into it |
-| `bambu.py` | Which piece goes on which plate and with which settings |
+| `bambu.py` | Which piece goes on which plate and with which settings, here and for the [first camera's stand](../camera-stand/README.md). Without a name it makes and checks both |
 | `try-on.3mf` | The project for Bambu Studio and a Bambu Lab X1 Carbon. Its settings are the printer's own standard ones but for walls, infill and supports, which each piece has for itself |
 | `plates.json` | Time and plastic of each plate, Bambu Studio's warnings, and which files the project is made of |
 

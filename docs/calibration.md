@@ -26,11 +26,11 @@ Six made-up goggles, each photographed and corrected once. Degrees, root of the 
 
 | | Before | After | At most, anywhere | Good enough |
 |---|---|---|---|---|
-| Between the eyes, up and down | 0.24 to 1.67 | **0.02 to 0.05** | 0.11 | *0.1* |
-| Between the eyes, sideways | 0.32 to 1.20 | **0.02 to 0.06** | 0.16 | *0.15* |
-| Heat, from what is warm | 0.36 to 1.18 | **0.04 to 0.07** | 0.17 | *0.1* |
+| Between the eyes, up and down | 0.25 to 1.65 | **0.02 to 0.05** | 0.11 | *0.1* |
+| Between the eyes, sideways | 0.26 to 1.19 | **0.02 to 0.06** | 0.16 | *0.15* |
+| Heat, from what is warm | 0.36 to 1.30 | **0.03 to 0.06** | 0.17 | *0.1* |
 | Battery, mode and cross, between the eyes | 0.45 to 0.87 | **0.01 to 0.05** | 0.07 | *0.05* |
-| Things, from where they really are | 0.59 to 1.19 | **0.05 to 0.06** | 0.14 | |
+| Things, from where they really are | 0.56 to 1.37 | **0.05 to 0.06** | 0.14 | |
 
 Why that is good enough:
 
@@ -123,13 +123,13 @@ python3 firmware/tools/update.py send goggle.zip                                
 
 | | First photographs | Second photographs |
 |---|---|---|
-| Between the eyes, up and down | 0.976° TOO MUCH: 0.1° would be good | 0.013° good |
-| Between the eyes, sideways | 0.329° TOO MUCH: 0.15° would be good | 0.016° good |
+| Between the eyes, up and down | 0.942° TOO MUCH: 0.1° would be good | 0.014° good |
+| Between the eyes, sideways | 0.263° TOO MUCH: 0.15° would be good | 0.017° good |
 | Signs, between the eyes | 0.881° TOO MUCH: 0.05° would be good | 0.013° good |
-| Left: heat from what is warm | 0.246° TOO MUCH: 0.1° would be good | 0.024° good |
-| Right: heat from what is warm | 0.474° TOO MUCH: 0.1° would be good | 0.025° good |
+| Left: heat from what is warm | 0.284° TOO MUCH: 0.1° would be good | 0.029° good |
+| Right: heat from what is warm | 0.478° TOO MUCH: 0.1° would be good | 0.030° good |
 
-One round was enough for all six, and for a seventh whose data belonged to quite another lens, so that things appeared 4 degrees from where they are.
+One round was enough for all six, of which four have the [longer lens](low-light.md#the-lens) and two the shorter one, and for a seventh whose data belonged to the other kind of lens, so that things appeared 9 degrees from where they are.
 
 ### What it refuses
 
@@ -142,11 +142,11 @@ One round was enough for all six, and for a seventh whose data belonged to quite
 | The cross wasn't switched on | left-cross: no cross to be seen |
 | Left and right were mixed up | The photographs called left seem to be the right eye's, and the other way round |
 
-It also says how crooked cameras and core sit, and how much of its memory the FPGA needs for that. More than 100 % means: turn a camera straight, or take two lenses that [draw more alike](picture-path.md#which-lens-fits).
+It also says how crooked cameras and core sit, how far up and down the picture will reach, and how much of its memory the FPGA needs for that. If the FPGA hasn't got that much, turn a camera straight, or take two lenses that [draw more alike](picture-path.md#which-lens-fits).
 
 ### On the bench, with one eye
 
-The prototype has one camera and one eyepiece. The left photographs alone do for it: things came out within 0.06 degrees at most of where they are, heat within 0.11.
+The prototype has one camera and one eyepiece. The left photographs alone do for it: things came out within 0.08 degrees at most of where they are, heat within 0.12.
 
 ## What only a real goggle can show
 
@@ -161,7 +161,7 @@ The prototype has one camera and one eyepiece. The left photographs alone do for
 The housing is sealed and no picture comes out of it but through the eyepieces. That is where the photographs are taken, so lens, camera, screen and eyepiece are measured all at once, as you see them.
 
 The photograph of the board alone tells which direction each place on it stands for. So one through the goggle tells in which direction every dot appears. Where it should appear follows from the sizes of board and stand.
-The goggle's old data say which camera pixel was shown in the wrong direction, and that pixel belongs in the right one. From about 90 dots in low light and 50 in the heat the program works out for each eye:
+The goggle's old data say which camera pixel was shown in the wrong direction, and that pixel belongs in the right one. From 80 to 110 dots in low light and about 50 in the heat the program works out for each eye:
 
 - how the camera is turned, where it looks, and how its lens draws, in ten numbers for each direction,
 - the same for the thermal core,

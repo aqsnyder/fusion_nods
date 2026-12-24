@@ -19,7 +19,7 @@ import illuminator as I
 import night as N
 
 FOCUS = 12000.0                         # mm
-PUPIL, INTO = 3.0, 6.5                  # mm: radius of the camera's pupil, and how far behind the lens's front rim it lies [E, as in ../aiming/aim.py]
+PUPIL, INTO = N.LENS_F / I.F_NUMBER / 2, 6.5         # mm: radius of the camera's pupil, and how far behind the lens's front rim it lies [E, as in ../aiming/aim.py]
 HOLE = 0.75                             # mm, radius of the hole in the other flap
 PIXEL = np.degrees(I.PIXEL * 1e3 / N.LENS_F)        # degrees, 2 x 2 pixels in the middle of the picture
 
@@ -144,7 +144,7 @@ def figure():
     fig, ax = plt.subplots(figsize=(8.6, 4.4))
     by_hand = dict(opening=TUBE, focus=450 + INTO)
     rows = (("Flap open", "all the light", {}, F.BLUE, "from {:.0f} m on"), ("Near lens", "all the light", dict(power=POWER), F.BLUE, "{:.0f} to {:.0f} cm"),
-            ("Small hole", "a sixteenth of the light", dict(opening=HOLE), F.BLUE, "from {:.1f} m on"),
+            ("Small hole", f"1/{(PUPIL / HOLE) ** 2:.0f} of the light", dict(opening=HOLE), F.BLUE, "from {:.1f} m on"),
             ("AN/PVS-31A, focused far", "all the light", dict(opening=TUBE, focus=1e9), F.SOFT, "from {:.0f} m on"),
             ("The same, turned to 45 cm", "all the light", by_hand, F.SOFT, "{:.0f} to {:.0f} cm"))
     left, right = 0.25, 100.0
@@ -162,7 +162,7 @@ def figure():
     ax.set_xticks((0.3, 0.5, 1, 2, 5, 10, 30, 100), ("0.3", "0.5", "1", "2", "5", "10", "30", "100")), ax.set_yticks(()), ax.minorticks_off()
     ax.spines["left"].set_visible(False)
     fig.suptitle("Where things are sharp", x=-0.13, y=1.13, ha="left", fontsize=13, fontweight="bold")
-    fig.text(-0.13, 1.045, "dark: blurred over no more than one pixel of the night picture (0.055°) in its middle, light: over no more than two", color=F.SOFT, fontsize=10.5)
+    fig.text(-0.13, 1.045, f"dark: blurred over no more than one pixel of the night picture ({PIXEL:.3f}°) in its middle, light: over no more than two", color=F.SOFT, fontsize=10.5)
     fig.savefig(os.path.join(F.OUT, "optics-near.png"), dpi=170, bbox_inches="tight", pad_inches=0.2)
 
 

@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>Drawing board for draw.mjs</title>
 <style>body { margin: 0; background: #fff; } canvas, svg { position: absolute; left: 0; top: 0; }</style>
-<canvas id="canvas"></canvas><canvas id="set" hidden></canvas><svg id="labels"></svg><div id="words"></div>
+<canvas id="canvas"></canvas><canvas id="set" hidden></canvas><canvas id="stand" hidden></canvas><svg id="labels"></svg><div id="words"></div>
 <script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
 <script type="module">
 import { Stage } from '/viewer/stage.js';
@@ -13,6 +13,7 @@ import { shoulder } from '/viewer/aiming.js';
 import { FILMS, CAPTION_STYLE, caption, prepareBuild, showStep } from '/viewer/films.js';
 import { throughSight } from './sight.js';
 import { SETS, drawSet } from './tryon.js';
+import { STANDS, drawStand } from './stand.js';
 const canvas = document.getElementById('canvas'), svg = document.getElementById('labels'), words = document.getElementById('words');
 document.head.append(Object.assign(document.createElement('style'), { textContent: CAPTION_STYLE }));
 const stage = window.stage = new Stage(canvas, { over: 1.5 });
@@ -37,6 +38,9 @@ window.view = async (id) => (await VIEWS[id][1]()).toDataURL('image/jpeg', 0.95)
 // the printed goggle to try on, on a stage of its own
 window.sets = SETS.map(({ id, title, size }) => ({ id, title, size }));
 window.set = (id) => { const own = document.getElementById('set'); canvas.hidden = true; own.hidden = false; words.replaceChildren(); return drawSet(id, own, svg); };
+// what holds the first camera, likewise
+window.stands = STANDS.map(({ id, title, size }) => ({ id, title, size }));
+window.stand = (id) => { const own = document.getElementById('stand'); canvas.hidden = true; own.hidden = false; words.replaceChildren(); return drawStand(id, own, svg); };
 // one picture for every step of building
 window.steps = [];
 window.prepareSteps = async (w, h) => {

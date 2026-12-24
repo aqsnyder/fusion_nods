@@ -69,7 +69,7 @@ One press of a button. Heat is then drawn as an outline round what is warm, so t
 
 A wide open lens can't show an iron sight and the target sharp at the same time. So the window on the side one aims with has a flap with a hole of 1.5 mm, moved by hand. Behind it both are sharp enough to aim.
 
-The price is light: the hole lets through a sixteenth. That does for dusk, a full moon or the goggle's own infrared light, not for starlight.
+The price is light: the hole lets through a thirtieth. That does for dusk, a full moon or the goggle's own infrared light, not for starlight.
 
 The flap before the other window holds a weak lens for hands and maps ([chapter 5](#c-05)). Both fit either side, and closed they protect the windows on the way.
 

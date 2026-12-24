@@ -18,7 +18,7 @@ sections 3 and 6.3 of the [study](01-architecture-study.md). Requirements: THM-1
 | Mass, power | 7.5 g without lens, 36 g with (datasheet rev 114); 21 x 21 x 40 mm; about 1.0 W | 30-45 g with lens; 0.5-1.0 W |
 | Pipeline delay | About 6 ms, and *8 ms* until a pixel has left the core: 88 empty rows come before the first of its picture | 24-25 ms |
 
-All 640 columns are shown, in the middle 50 x 40 degrees of the 72 x 49 degree low-light picture, upscaled *2.9 times*. Outside that box
+All 640 columns are shown, in the middle 50 x 40 degrees of a low-light picture that is 72 degrees wide, upscaled *2.9 times*. Outside that box
 the picture is low light only. A wider lens would cover more with coarser pixels.
 
 ## Interface to the system

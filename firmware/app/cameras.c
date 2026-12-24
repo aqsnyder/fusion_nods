@@ -97,7 +97,7 @@ static void watch(int e) {
     if (port_now() - cam[e].since > GOOD_AFTER) cam[e].failures = 0;
     const struct fpga_status *s = picture_status();
     if (s->picture == picture) return;
-    cam[e].same = s->light[e] == cam[e].meter && s->light[e] < WHITE * 3200u * camera_rows() ? cam[e].same + 1 : 0;
+    cam[e].same = s->light[e] == cam[e].meter && s->light[e] < WHITE * FPGA_CAM_COLS * camera_rows() ? cam[e].same + 1 : 0;
     cam[e].meter = s->light[e];
     if (cam[e].same > SAME_AT_MOST || (uint8_t)((s->refused >> 8 * e) - cam[e].refused) > REFUSED_AT_MOST) broken(e);
 }

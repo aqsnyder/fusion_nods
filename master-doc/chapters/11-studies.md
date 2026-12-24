@@ -57,7 +57,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 
 ## Both eyes and the heat in line
 
-- **Calibration:** six made-up goggles, measured by photographs through their eyepieces. Between the eyes they were 0.24 to 1.67° off, up and down, and 0.02 to 0.05° afterwards ([chapter 7](#c-07)).
+- **Calibration:** six made-up goggles, measured by photographs through their eyepieces. Between the eyes they were 0.25 to 1.65° off, up and down, and 0.02 to 0.05° afterwards ([chapter 7](#c-07)).
 
 The files of all studies are in the project's repository, next to the boards and lenses they belong to.
 
@@ -74,10 +74,10 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## Inside the FPGA
 
-- **Picture path:** both eyes of two unlike goggles at full size, by day and by starlight, against an exact calculation: no pixel missing, half a brightness step off.
+- **Picture path:** both eyes of two goggles, one with each kind of lens, at full size, by day and by starlight, against an exact calculation: no pixel missing, half a brightness step off.
 - **Noise reduction and longer exposures:** bit for bit as calculated, also when the memory chip stops.
 - **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
-- **Size:** 65 % of the chip's logic, 80 % of its memory blocks ([chapter 7](#c-07)).
+- **Size:** 66 % of the chip's logic, 80 % of its memory blocks ([chapter 7](#c-07)).
 
 ## Inside the microcontroller
 

@@ -50,12 +50,12 @@ jobs:
           pip install --quiet numpy==2.5.5 manifold3d==4.0.0
           python3 mechanical/helmet/helmet.py --check | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::The goggle doesn't fit on the helmet any more, or helmet.glb is older than the goggle (mechanical/helmet/README.md)"
       # A warning as well: the files to print may lag behind a model that is being worked on.
-      - name: Is the printed goggle the one of the model?
+      - name: Are the parts to print the ones of the model?
         if: always()
         run: |
           set -o pipefail
-          for script in tryon.py bambu.py; do
-            python3 mechanical/try-on/$script --check | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::The files to print are older than the model, or don't fit (mechanical/try-on/README.md)"
+          for script in try-on/tryon.py camera-stand/stand.py try-on/bambu.py; do
+            python3 mechanical/$script --check | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::The files to print are older than the model, or don't fit (README.md beside $script)"
           done
 
   build:

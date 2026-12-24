@@ -5,7 +5,7 @@ module heat_layer
   import goggle_pkg::*;
 #(
   parameter int ROWS = 96,
-  parameter int NX = 26, parameter int NY = 18, parameter int AN = $clog2(NX * NY * 2)
+  parameter int NX = CAM_COLS / 128 + 1, parameter int NY = 18, parameter int AN = $clog2(NX * NY * 2)
 ) (
   input  logic          clk, rst,
   input  logic          tab_u, tab_v,

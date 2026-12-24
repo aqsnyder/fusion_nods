@@ -256,6 +256,10 @@ static int start() {
   double s = w.until([&] { return w.both(); }, 5);
   expect(s > 0 && s < 2.5, "both eyes see %.2f s after the keys are let go", s);
   number("on_s", s);
+  int skip = w.r(FPGA_SCR_SKIP), shown = 1760 - 2 * skip, lines = w.r(FPGA_FRAME) / w.r(FPGA_SCR_ROW);
+  for (Screen &c : w.screen)
+    expect(c.first == (2560 - shown) / 2 && c.last == c.first + shown - 1 && abs(c.pause - (lines - shown)) < 3,
+           "the %s screen was told what the FPGA draws: its rows %d to %d, then %d empty ones", c.name.c_str(), c.first, c.last, c.pause);
   s = w.until([&] { return w.core.alive(); }, 6);
   expect(s >= 0, "heat comes %.1f s later", s);
   number("heat_after_s", s);

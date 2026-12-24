@@ -12,21 +12,24 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 CLOCK = 148.5e6                 # Hz, of the whole path
 FRAME = 2_475_000               # clocks, 60 Hz
-CAM_COLS, CAM_ROWS = 3200, 2160 # kept of the camera's 3840 x 2160, all of its rows at most
+CAM_COLS, CAM_ROWS = 3456, 2160 # kept of the camera's 3840 x 2160, all of its rows at most
 CAM_ALL = 3840
+CAM_SIDE = (CAM_ALL - CAM_COLS) // 2                            # columns that are left out on either side
 CAM_WHOLE, CAM_PAUSE = 2250, 90 # rows in a frame when it reads as fast as it can, and of them at least the pause between two pictures
 PULSES = 25                     # of the lights in a frame
 CAM_FIRST = 24                  # rows from the sync to the row above the picture (assumed; the sensor's data sheet needs an agreement)
-SCR_COLS, SCR_ROWS = 2560, 1760
+SCR_COLS, SCR_ROWS = 2560, 1760 # of the screen's 2560 x 2560, at most
+SCR_PAUSE = 24                  # empty rows between two of its pictures, at least
+SCR_LINES = SCR_ROWS + SCR_PAUSE        # rows in a frame with the empty ones, at most: the links are reckoned for that
 THM_COLS, THM_ROWS = 640, 512
 THM_LINE = 750 / 27e6           # s, a row of the thermal core: 750 clocks of 27 MHz (Boson+ data sheet, revision 114)
 THM_BLANK = 88                  # rows between its pictures
-PITCH, MM_PER_DEG = 0.0029, 0.1278      # the camera's pixels and its lens, mechanical/optics/figures.py
-CAM_K = MM_PER_DEG / PITCH      # camera pixels per degree, 44.07
+PITCH, MM_PER_DEG = 0.0029, 0.1278      # the camera's pixels, and the even scale from which it is counted how its lens draws
+CAM_K = MM_PER_DEG / PITCH      # camera pixels per degree on that scale, 44.07
 THM_K = np.radians(9.2 / 0.012) # thermal pixels per degree in the middle: a lens of 9.2 mm, pixels of 12 um
 THM_SHORT = 0.103               # by so much it draws shorter at 24.95 degrees than a lens that keeps lines straight. It then shows 49.9 x 39.3 degrees, as FLIR lists it
 FIELD = 36.0                    # degrees from the axis that the eyepiece shows
-STRAIGHT = np.zeros((2, 10))    # a lens that draws as the design says
+STRAIGHT = np.zeros((2, 10))    # a lens that draws by that scale
 COLOURS = ("red", "green", "blue")
 
 _lens = np.array(json.loads((HERE / "lens.json").read_text())["rows"])
@@ -64,12 +67,17 @@ def powers(x, y):
     return np.stack([*same, x * far]), np.stack([*same, y * far])
 
 
-def lens(focal, short):
-    """The bend of a camera lens of `focal` mm that draws shorter at 36 degrees, by the share `short`, than one that keeps straight lines straight."""
+def lens(focal, square, fourth=0.0):
+    """The bend of a camera lens of `focal` mm. One that keeps straight lines straight draws an angle a at focal x tan(a). This one draws it
+    1 + square x (a / 36)^2 + fourth x (a / 36)^4 times as far from the middle."""
     a = np.linspace(1, 40, 40)
-    off = focal / PITCH * np.tan(np.radians(a)) * (1 - short * (a / FIELD)**2) / CAM_K - a
+    off = focal / PITCH * np.tan(np.radians(a)) * (1 + square * (a / FIELD)**2 + fourth * (a / FIELD)**4) / CAM_K - a
     first, third, fifth = np.linalg.lstsq(np.stack([(a / FIELD)**i for i in (1, 3, 5)], 1), off, rcond=None)[0]
     return np.array([[first, 0, 0, 0, 0, third, 0, third, 0, fifth], [0, first, 0, 0, 0, 0, third, 0, third, fifth]])
+
+
+# The two lenses that are tried in the low-light cameras, by their maker's data sheets (../../mechanical/optics/lens.py): sold as "6 mm" and as "4 mm"
+LENSES = {"long": (8.45, -0.336, 0.116), "short": (5.1, -0.174, 0.0015)}
 
 
 class Unit:
@@ -81,22 +89,29 @@ class Unit:
     middle, and what comes to it at 36 degrees. bright: what each screen is dimmed to, so that the two are alike.
 
     whole: how many rows of a camera the time of a frame holds. The FPGA keeps only the newest rows, so the cameras have to read what the screens
-    show at the pace at which they show it. With a lens that draws smaller that is fewer rows, each of them read more slowly."""
+    show at the pace at which they show it. With a lens that draws small that is fewer rows, each of them read more slowly.
+
+    skip: how many rows the screens leave out above, and as many below, a multiple of 8. A lens that draws large shows less of the view than the
+    screens can, and then these would run ahead of the cameras. pause: how many empty rows they have between two pictures."""
 
     def __init__(self, cam_turn=(0.4, -0.3), cam_off=((0.15, -0.10), (-0.20, 0.12)), thm_turn=0.6, thm_off=(0.30, -0.25), distance=100.0,
-                 cam_bend=STRAIGHT, thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE):
+                 cam_bend=lens(*LENSES["long"]), thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE, skip=72, pause=66):
         self.distance = distance
-        self.read(whole)
+        self.read(whole, skip, pause)
         self.cam_turn, self.thm_turn, self.bright = (np.broadcast_to(np.asarray(v, float), 2) for v in (cam_turn, thm_turn, bright))
         self.cam_off, self.thm_off = (np.broadcast_to(np.asarray(v, float), (2, 2)) for v in (cam_off, thm_off))
         self.cam_bend, self.thm_bend = (np.broadcast_to(np.asarray(v, float), (2, 2, 10)) for v in (cam_bend, thm_bend))
         self.fringe = np.broadcast_to(np.asarray(fringe, float), (2, 2, 2))
 
-    def read(self, whole):
+    def read(self, whole, skip, pause=SCR_PAUSE):
         assert whole % (2 * PULSES) == 0, "the lights' pulses must each last a whole number of rows, and the camera counts its exposure in pairs of them"
         self.whole, self.rows = whole, min((whole - CAM_PAUSE) // 16 * 16, CAM_ROWS)
         self.row = 2 * -(-FRAME // (2 * whole))                                 # clocks; the camera counts in pairs of them
         self.frame = whole * self.row                                           # never shorter than FRAME: the thermal core couldn't keep up
+        self.skip, self.pause = skip, pause
+        self.shown = np.arange(skip, SCR_ROWS - skip)                           # the screens' rows
+        assert skip % 8 == 0 and pause >= SCR_PAUSE and len(self.shown) + pause <= SCR_LINES
+        self.scr_row = self.frame // (len(self.shown) + pause)                  # clocks
 
     @staticmethod
     def _turn(x, y, deg):
@@ -155,11 +170,11 @@ class Unit:
         return ax * k, ay * k
 
 
-# The maker of the low-light lens calls it 6 mm, but his angles fit one of 7.3 mm, which Unit() has. This is a goggle to try everything with that differs
-# from one to the next: two lenses of 6 mm that aren't quite alike, the left one off centre, a thermal lens that is 1 % longer than listed, and a right screen that is
-# brighter. Its cameras read 1808 rows, more slowly
+# Unit() has the long lens. This is a goggle to try everything with that differs from one to the next: it has two of the short ones that aren't quite alike, the
+# left one off centre, a thermal lens that is 1 % longer than listed, and a right screen that is brighter
 OTHER = Unit((-0.5, 0.35), ((-0.20, 0.15), (0.10, -0.20)), -0.4, (-0.25, 0.30), 100.0,
-             (lens(6.05, 0.12) + np.reshape([0, 0, 0.1, 0, 0.1, *[0] * 8, 0.1, *[0] * 6], (2, 10)), lens(5.97, 0.135)), np.eye(2, 10) * 0.36, bright=(1, 0.93), whole=1900)
+             (lens(5.14, -0.165, 0.0015) + np.reshape([0, 0, 0.1, 0, 0.1, *[0] * 8, 0.1, *[0] * 6], (2, 10)), lens(5.07, -0.18, 0.0015)), np.eye(2, 10) * 0.36,
+             bright=(1, 0.93), whole=1550, skip=0, pause=SCR_PAUSE)
 
 
 def screen_sees(x, y, colour):

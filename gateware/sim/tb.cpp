@@ -2,10 +2,11 @@
 // to the second for the FPGA and 27 million for the thermal core.
 //
 //   tb --cfg words.bin --left camera.raw --right camera.raw --heat thermal.raw --frames 3 --out screens.raw --log log.txt
-//      [--then words.bin]... [--lost 5] [--half 1] [--shifts words.bin [--hold 4]...] [--rows 2160 --row 1100 --frame 2475000]
+//      [--then words.bin]... [--lost 5] [--half 1] [--shifts words.bin [--hold 4]...] [--rows 2160 --row 1100 --frame 2475000] [--skip 0]
 //
 // A camera answers the sync with 2162 rows of 3840 pixels, the first and the last of them beyond the picture, or with as many as --rows
-// says and two more; --row and --frame are the clocks of a row and of a frame. The thermal core answers
+// says and two more; --row and --frame are the clocks of a row and of a frame. The screens show 1760 rows, or as many less above and below
+// as --skip says. The thermal core answers
 // with 512 rows of 640, delayed as in its data sheet; from frame `lost` on it no longer does. Frame number `frames` is written out,
 // and when each row went in and came out. For each `then` the words are written during the pause after a frame, as when the wearer
 // chooses another picture, and the frame after it is written out as well. With --half the cameras add 2 x 2 pixels: 1082 rows of 1920.
@@ -70,7 +71,7 @@ int main(int argc, char **argv) {
   std::string name[2], hot, out, log, moved;
   std::vector<std::string> cfg;
   std::vector<int> holds;
-  int frames = 3, lost = 1 << 30, half = 0, cam_rows = 2160, cam_row = 1100, frame = 2475000;
+  int frames = 3, lost = 1 << 30, half = 0, cam_rows = 2160, cam_row = 1100, frame = 2475000, skip = 0;
   for (int i = 1; i + 1 < argc; i += 2) {
     std::string k = argv[i], v = argv[i + 1];
     if (k == "--cfg" || k == "--then") cfg.push_back(v); else if (k == "--left") name[0] = v; else if (k == "--right") name[1] = v;
@@ -78,11 +79,12 @@ int main(int argc, char **argv) {
     else if (k == "--log") log = v; else if (k == "--lost") lost = atoi(v.c_str());
     else if (k == "--half") half = atoi(v.c_str()); else if (k == "--shifts") moved = v; else if (k == "--hold") holds.push_back(atoi(v.c_str()));
     else if (k == "--rows") cam_rows = atoi(v.c_str()); else if (k == "--row") cam_row = atoi(v.c_str()); else if (k == "--frame") frame = atoi(v.c_str());
+    else if (k == "--skip") skip = atoi(v.c_str());
     else { fprintf(stderr, "what is %s?\n", k.c_str()); return 1; }
   }
   std::vector<std::vector<uint32_t>> words;
   for (auto &c : cfg) words.push_back(load<uint32_t>(c.c_str(), 0));
-  const int last = frames + int(cfg.size()) - 1;
+  const int last = frames + int(cfg.size()) - 1, below = SCR_ROWS - skip;       // the first row that the screens don't show any more
   Camera cam[2];
   const int cols = half ? CAM_COLS / 2 : CAM_COLS, rows = half ? cam_rows / 2 + 2 : cam_rows + 2, clocks = half ? 2 * cam_row : cam_row;
   for (int e = 0; e < 2; e++) {
@@ -98,7 +100,9 @@ int main(int argc, char **argv) {
   int pictures = 0, sent = 0;
   Memory mem[2];
   auto heat = load<uint16_t>(hot.c_str(), size_t(THM_COLS) * THM_ROWS);
-  std::vector<uint8_t> screen(size_t(2) * SCR_ROWS * SCR_COLS * 3), ok(size_t(2) * SCR_ROWS * 960);
+  std::vector<uint8_t> screen[2], ok[2];                // a picture of each, and which groups of it had all they needed
+  std::deque<std::vector<uint8_t>> whole[2], good[2];   // those that are ready. One screen may begin its next picture before the other ends its last
+  for (int e = 0; e < 2; e++) { screen[e].resize(size_t(SCR_ROWS) * SCR_COLS * 3); ok[e].resize(size_t(SCR_ROWS) * 960); }
   FILE *f = fopen(out.c_str(), "wb");
   std::vector<int64_t> went[2];
   went[0].assign(SCR_ROWS, -1);
@@ -114,8 +118,8 @@ int main(int argc, char **argv) {
   int gap = 0, shown[2] = {0, 0}, y[2] = {-1, -1}, x[2] = {0, 0}, gy[2] = {-1, -1}, gx[2] = {0, 0};
   bool vs = false, sync = false;
   size_t w = 0, set = 0;
-  int asked = 0, ended = 0;                             // pictures asked of the thermal core, screens that have ended this frame
-  while (shown[0] < last || shown[1] < last || ended < 2) {
+  int asked = 0, written = frames - 1;                  // pictures asked of the thermal core, and the last one that is in the file
+  while (written < last) {
     // What the FPGA gives out before this clock's edge
     if (t > 20) {
       bool told = top->cam_vs && !vs;
@@ -133,30 +137,36 @@ int main(int argc, char **argv) {
     }
     for (int e = 0; e < 2; e++) {
       if (top->scr_vs >> e & 1) {
-        if (shown[0] == shown[1]) ended = 0;
         shown[e]++;
-        y[e] = gy[e] = -1;
+        y[e] = gy[e] = skip - 1;
         gx[e] = 960;
       }
-      bool keep = shown[e] >= frames;
-      if (top->scr_hs >> e & 1) { y[e]++; x[e] = 0; went[e][y[e]] = -1; }
+      bool keep = shown[e] >= frames && shown[e] <= last;
+      if (top->scr_hs >> e & 1) { y[e]++; x[e] = 0; if (keep) went[e][y[e]] = -1; }
       if ((top->scr_valid >> e & 1) && keep) {
         if (went[e][y[e]] < 0) went[e][y[e]] = t;
         for (int h = 0; h < 2; h++) for (int c = 0; c < 3; c++) {
           int bit = ((e * 2 + h) * 3 + c) * 8;
-          screen[((size_t(e) * SCR_ROWS + y[e]) * SCR_COLS + h * SCR_COLS / 2 + x[e]) * 3 + c] = top->scr_px[bit / 32] >> (bit % 32) & 255;
+          screen[e][(size_t(y[e]) * SCR_COLS + h * SCR_COLS / 2 + x[e]) * 3 + c] = top->scr_px[bit / 32] >> (bit % 32) & 255;
         }
       }
-      if ((top->scr_valid >> e & 1) && ++x[e] == SCR_COLS / 2 && y[e] == SCR_ROWS - 1 && ++ended == 2 && keep) {
-        fwrite(screen.data(), 1, screen.size(), f);
-        fwrite(ok.data(), 1, ok.size(), f);
-        if (shown[e] < last) { set++; w = 0; }
+      if ((top->scr_valid >> e & 1) && ++x[e] == SCR_COLS / 2 && y[e] == below - 1 && keep) {
+        whole[e].push_back(screen[e]);
+        good[e].push_back(ok[e]);
       }
       if (top->o_valid >> e & 1) {
         if (gx[e] >= 960) { gx[e] = 0; gy[e]++; }
-        if (keep && gy[e] < SCR_ROWS) ok[(size_t(e) * SCR_ROWS + gy[e]) * 960 + gx[e]] = top->o_ok >> e & 1;
+        if (keep && gy[e] < below) ok[e][size_t(gy[e]) * 960 + gx[e]] = top->o_ok >> e & 1;
         gx[e]++;
       }
+    }
+    if (!whole[0].empty() && !whole[1].empty()) {
+      for (auto &q : {whole, good})
+        for (int e = 0; e < 2; e++) {
+          fwrite(q[e].front().data(), 1, q[e].front().size(), f);
+          q[e].pop_front();
+        }
+      if (++written < last) { set++; w = 0; }
     }
     for (int e = 0; e < 2; e++)
       mem[e].edge(t, top->ar_valid >> e & 1, top->ar_addr >> 24 * e & 0xffffff, top->ar_len >> 3 * e & 7, top->r_ready >> e & 1,

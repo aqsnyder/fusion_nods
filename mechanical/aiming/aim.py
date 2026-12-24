@@ -10,7 +10,6 @@ rifle; and for the bare eye behind the same rifle, to compare. Results and what 
 
 Needs numpy and manifold3d, as mechanical/helmet/helmet.py does. Not a drawing of any maker's rifle or sight: simple shapes in their outer sizes.
 """
-import json
 import pathlib
 import sys
 
@@ -35,7 +34,7 @@ BUFFER, TOP = 14.6, 24.0     # radius of the buffer tube, and top of the receive
 CHEEK = 8.0                  # the stock presses that far into the cheek [E]
 BEHIND = 80.0                # the eye stands that far behind the receiver's rear end [E]
 PLACE = 105.0                # rear end of the sight ahead of the receiver's rear end [E]: at the front of the receiver
-PUPIL, INTO = 3.0, 6.5       # radius of the low-light lens's pupil, and how far behind its front rim it lies [E, as in helmet.py]
+PUPIL, INTO = 4.2, 6.5       # radius of the low-light lens's pupil, 8.45 mm f/1.0 (mechanical/optics/lens.py), and how far behind its front rim it lies [E, as in helmet.py]
 HEAT = 4.6, 40.0             # the same for the thermal lens: 9.2 mm f/1.0, its front rim ahead of the core's rear face
 # length, width and height of each sight, the clear opening (across, up; or its radius), where that begins and ends from the sight's rear end
 SIGHTS = {
@@ -230,7 +229,7 @@ def check():
         ahead = turn @ [0, 1, 0]
         up, left = np.degrees(np.arctan2(ahead[2], ahead[1])), np.degrees(np.arctan2(ahead[0], ahead[1]))
         eye = turn.T @ (np.array([cam[0], 0, 0]) - shift)
-        print(f"      the dot stands {up:.0f} degrees above and {left:.0f} left of the picture's middle (its edges: 24.5 and 36); the eye is {eye[2] - RAIL:.0f} mm above the rail; the stock presses {pressed(head, turn, shift):.0f} mm into the cheek")
+        print(f"      the dot stands {up:.0f} degrees above and {left:.0f} left of the picture's middle (its edges: 22.7 and 36); the eye is {eye[2] - RAIL:.0f} mm above the rail; the stock presses {pressed(head, turn, shift):.0f} mm into the cheek")
         rest = [(n, moved(b, turn, shift)) for n, _, b in gun]
         for kind, s in SIGHTS.items():
             seen = [(n, moved(b, turn, shift)) for n, _, b in sight(kind, inches * INCH)]

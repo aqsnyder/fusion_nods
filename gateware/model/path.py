@@ -7,14 +7,14 @@ import tables
 
 
 def corrected(x, black=tables.START["BLACK"], smooth=0, gain=256, half=False):
-    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3200. It may have fewer
+    """Camera picture of 2162 x 3840 values, or half as many each way, as brightness on the screen, 0 to 255, 2160 x 3456. It may have fewer
     rows. Its bad pixels are mended already, and its noise taken out."""
     x = np.maximum(x.astype(np.float32) - black, 0)
     if half:
         x = np.repeat(np.repeat(x, 2, 0), 2, 1)[1:-1]
     s = smooth / 256
     x = x[1:-1] + s * (x[:-2] + x[2:] - 2 * x[1:-1])
-    edge = (g.CAM_ALL - g.CAM_COLS) // 2
+    edge = g.CAM_SIDE
     x = x[:, edge:-edge] + s * (x[:, edge - 1:-edge - 1] + x[:, edge + 1:-edge + 1] - 2 * x[:, edge:-edge])
     return tables.brightness(np.minimum(x * gain / 256, 4095)).astype(np.float32)
 
@@ -90,16 +90,17 @@ def heat_at(layer, u, v):
     return np.clip(t, 0, 255)
 
 
-def lit(colour):
-    """Pixels inside the round field."""
+def lit(colour, skip=0):
+    """Pixels inside the round field, without the rows that are left out above and below."""
     n = np.arange(g.SCR_COLS // 2)
     half = n < tables.lit(colour, np.arange(g.SCR_ROWS))[:, None]
+    half[:skip] = half[g.SCR_ROWS - skip:] = False
     return np.concatenate([half[:, ::-1], half], 1)
 
 
-def draw(where, camera, layer, mode, eye=0, sign=None, bright=1):
+def draw(where, camera, layer, mode, eye=0, sign=None, bright=1, skip=0):
     """A screen, 1760 x 2560 x 3, from a corrected camera picture (None: the lens is covered) and the heat that lies over it, with the signs for the
-    wearer if there are any. bright: what the screen is dimmed to."""
+    wearer if there are any. bright: what the screen is dimmed to. skip: rows that it leaves out above, and as many below."""
     out = np.empty((g.SCR_ROWS, g.SCR_COLS, 3), np.float32)
     for c, table in enumerate(tables.fusion_table(mode, bright)):
         light = 0 if camera is None else np.clip(cubic(camera, *where[c]), 0, 255)
@@ -110,7 +111,7 @@ def draw(where, camera, layer, mode, eye=0, sign=None, bright=1):
         out[..., c] = np.clip(light * (keep[it] * (1 - ft) + keep[it + 1] * ft + 1) / 256 + add[it] * (1 - ft) + add[it + 1] * ft, 0, 255)
     if sign:
         signs.lay_over(out, *sign, eye)
-    return out * np.stack([lit(c) for c in g.COLOURS], -1)
+    return out * np.stack([lit(c, skip) for c in g.COLOURS], -1)
 
 
 def look(screen, ax, ay, colour):

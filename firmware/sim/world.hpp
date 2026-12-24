@@ -168,7 +168,7 @@ struct Screen {
   std::string name;
   bool vpod = false, en = false, run = false, started = false, lost = false;    // lost: its 5 V fell for a moment, so its board has shut it down
   double vpod_at = -NEVER, en_at = -NEVER, run_at = -NEVER;
-  int level = -1, starts = 0;
+  int level = -1, starts = 0, first = -1, last = -1, pause = -1;                 // the rows it was told to show, and the empty ones after them
   bool up() const;
   bool lit() const { return started && up(); }
   void supply(bool on);
