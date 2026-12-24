@@ -17,7 +17,8 @@ CAM_ALL = 3840
 CAM_SIDE = (CAM_ALL - CAM_COLS) // 2                            # columns that are left out on either side
 CAM_WHOLE, CAM_PAUSE = 2250, 90 # rows in a frame when it reads as fast as it can, and of them at least the pause between two pictures
 PULSES = 25                     # of the lights in a frame
-CAM_FIRST = 24                  # rows from the sync to the row above the picture (assumed; the sensor's data sheet needs an agreement)
+CAM_FIRST = 38                  # rows from the cameras' sync to their first one with pixels, by day and at night (the IMX585's data sheet, pages 36 and 38)
+CAM_UNSTEADY = 8                # pictures after a camera's start that aren't steady yet (page 44)
 SCR_COLS, SCR_ROWS = 2560, 1760 # of the screen's 2560 x 2560, at most
 SCR_PAUSE = 24                  # empty rows between two of its pictures, at least
 SCR_LINES = SCR_ROWS + SCR_PAUSE        # rows in a frame with the empty ones, at most: the links are reckoned for that
@@ -112,6 +113,17 @@ class Unit:
         self.shown = np.arange(skip, SCR_ROWS - skip)                           # the screens' rows
         assert skip % 8 == 0 and pause >= SCR_PAUSE and len(self.shown) + pause <= SCR_LINES
         self.scr_row = self.frame // (len(self.shown) + pause)                  # clocks
+
+    def margin(self, half=False):
+        """What a camera sends before the picture besides the one row above it that the FPGA wants: rows, and groups of four columns on the left. If it
+        reads a window, that has two rows more than the picture above and below. half: it adds 2 x 2 pixels."""
+        if self.rows < CAM_ROWS:
+            return (0, 0) if half else (1, 0)
+        return (5, 1) if half else (11, 2)
+
+    def first(self, half=False):
+        """Rows from the cameras' sync to the row above the picture. With 2 x 2 pixels each row that they send takes two."""
+        return CAM_FIRST + self.margin(half)[0] * (2 if half else 1)
 
     @staticmethod
     def _turn(x, y, deg):

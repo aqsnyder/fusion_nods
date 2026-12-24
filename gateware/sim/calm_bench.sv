@@ -35,6 +35,6 @@ module calm_bench
   assign i = '{ar_ready: ar_ready, r_valid: r_valid, r_last: r_last, r_data: r_data, aw_ready: aw_ready, w_ready: w_ready, b_valid: b_valid};
   assign {ar_valid, ar_addr, ar_len, r_ready} = {o.ar_valid, o.ar_addr, o.ar_len, o.r_ready};
   assign {aw_valid, aw_addr, w_valid, w_data} = {o.aw_valid, o.aw_addr, o.w_valid, o.w_data};
-  calm block (.clk, .rst, .on(r.ctrl[8]), .vs, .picture, .sends, .over, .r, .tab_we(we && a[19:16] == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
+  calm block (.clk, .rst, .on(r.ctrl[8]), .vs, .picture, .sends, .over, .steady(1'b1), .r, .tab_we(we && a[19:16] == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
     .i_frame, .i_row, .i_valid, .i_px, .o_frame, .o_row, .o_valid, .o_px, .good, .safe, .late, .mem_o(o), .mem_i(i));
 endmodule

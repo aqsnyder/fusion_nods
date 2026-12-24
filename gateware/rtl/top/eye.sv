@@ -15,8 +15,9 @@ module eye
   input  logic         sends,               // whether the camera sends it, or still exposes, and for how long it exposed the last one it sent
   input  logic [1:0]   over,
 
-  input  logic         cam_frame, cam_row, cam_valid,       // from the CSI-2 receiver, four pixels of 12 bits
+  input  logic         cam_frame, cam_row, cam_valid,       // from csi_rx/row_in.sv, four pixels of 12 bits
   input  logic [47:0]  cam_px,
+  input  logic         steady,              // low: the light meter may see this picture, and nobody else
   output logic         row_frame, row_begins,       // whole rows begin, for the heat: with row_frame the first of a picture
   output logic [11:0]  heat_at,             // the heat's place in the store, and the heat itself two clocks later
   output logic [7:0]   heat_word,
@@ -42,7 +43,7 @@ module eye
   assign half = r.ctrl[7];
   mend repairs (.clk, .rst, .half, .black(r.black), .hot(r.hot), .tab_we(we && block == T_BAD), .tab_a(a[9:0]), .tab_d(d[25:0]),
     .i_frame(cam_frame), .i_row(cam_row), .i_valid(cam_valid), .i_px(cam_px), .o_frame(m_frame), .o_row(m_row), .o_valid(m_begins), .o_px(m_four));
-  calm average (.clk, .rst, .on(half && r.ctrl[8]), .vs, .picture, .sends, .over, .r, .tab_we(we && block == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
+  calm average (.clk, .rst, .on(half && r.ctrl[8]), .vs, .picture, .sends, .over, .steady, .r, .tab_we(we && block == T_SHIFT), .tab_a(a[7:0]), .tab_d(d[19:0]),
     .i_frame(m_frame), .i_row(m_row), .i_valid(m_begins), .i_px(m_four), .o_frame(c_frame), .o_row(c_row), .o_valid(c_valid), .o_px(c_px),
     .good, .safe, .late, .mem_o, .mem_i);
   widen whole (.clk, .rst, .on(half), .cam_row(r.cam_row), .cam_rows(r.cam_rows), .i_frame(c_frame), .i_row(c_row), .i_valid(c_valid), .i_px(c_px),
@@ -72,7 +73,7 @@ module eye
   logic [7:0][31:0][7:0] r_px;
   logic [3:0][15:0][7:0] r_heat;
   row_store store (.clk, .rst, .cam_rows(r.cam_rows), .tab_we(we && block == T_STORE), .tab_a(a[7:0]), .tab_d(d[13:0]),
-    .w_frame(f_frame), .w_row(f_row), .w_valid(f_valid), .w_px(f_px), .w_at(heat_at), .w_word(heat_word), .w_heat(heat),
+    .w_frame(f_frame), .w_row(f_row), .w_valid(f_valid), .w_px(f_px & {32{steady}}), .w_at(heat_at), .w_word(heat_word), .w_heat(heat),
     .r_row, .r_last, .r_col(r_col[11:4]), .r_ok, .r_in, .r_px, .r_heat);
 
   logic [1:0] s_c;

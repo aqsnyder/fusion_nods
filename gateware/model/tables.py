@@ -97,14 +97,14 @@ def schedule(unit, nodes, scr_row, half=False, held=(0, 0), every=1):
     held back before that, at least and at most. every: looks only at every so many rows of the screen, which is quicker and nearly right."""
     y = unit.shown[::every]
     when = (y[:, None] - unit.skip + 1) * scr_row + np.arange(320) + 9          # after scr_at, for red
-    done = lambda row: (g.CAM_FIRST + 2 * half + held[1] + row - BIAS + 3) * unit.row       # after cam_at: this row is in the store at the latest
+    done = lambda row: (unit.first(half) + 2 * half + held[1] + row - BIAS + 3) * unit.row       # after cam_at: this row is in the store at the latest
     start, wants = -1 << 60, []
     first, last, col = asked(*nodes, y, unit.rows)
     for c, colour in enumerate(g.COLOURS):
         use = seen(colour, y) & (first[c] <= last[c])                           # else all of it is dark
         start = max(start, (done(last[c]) + MARGIN - when - 320 * c)[use].max())
         wants.append((use, first[c], (col[c] >> 4) - BIAS // 16, when + 320 * c))
-    rows, early = np.zeros(WORDS, np.int64), g.CAM_FIRST + half + held[0] + 2
+    rows, early = np.zeros(WORDS, np.int64), unit.first(half) + half + held[0] + 2
     for use, first, word, at in wants:
         now = np.minimum((start + at + 4) // unit.row - early, unit.rows - 1) + BIAS                                # row being written, at most
         for w in (word, word + 1):
@@ -135,7 +135,7 @@ def store_table(rows):
 def heat_schedule(unit, nodes, half=False, held=(0, 0)):
     """Latest start of the thermal picture at which no row comes too late, and how many rows are kept then."""
     k = np.arange(unit.rows // 2)
-    at = (g.CAM_FIRST + half + held[0] + 2 * k[:, None]) * unit.row + 12 + np.arange(0, g.CAM_COLS // 2, 8) * 1.06       # after cam_at: when a sample is worked out, at the earliest
+    at = (unit.first(half) + half + held[0] + 2 * k[:, None]) * unit.row + 12 + np.arange(0, g.CAM_COLS // 2, 8) * 1.06       # after cam_at: when a sample is worked out, at the earliest
     line = g.THM_LINE * g.CLOCK
     start, rows = 1e18, 0
     for step in (0, 1):
@@ -251,10 +251,11 @@ def fusion_table(mode, bright=1):
     return np.array([dimmed(colour[c] * light) << 8 | dimmed(255 * (1 - share)) for c in range(3)])
 
 
-def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=START["HOT"], noise=None, bad=(None, None), sign=None):
+def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=START["HOT"], noise=None, bad=(None, None), sign=None, unsteady=g.CAM_UNSTEADY):
     """noise: settings of the noise reduction (calm.settings), or None. bad: for each camera a picture in which the bad pixels are marked.
-    sign: the small picture with the signs for the wearer and its registers (signs.py), or None."""
-    scr_row = unit.scr_row
+    sign: the small picture with the signs for the wearer and its registers (signs.py), or None. unsteady: pictures after the start of a camera that
+    only the light meter sees."""
+    scr_row, (above, beside) = unit.scr_row, unit.margin(half)
     held = CALM if noise else (0, 0)
     words, report = [], {}
     lens = [lens_nodes(unit, e) for e in (0, 1)]
@@ -266,7 +267,7 @@ def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=S
     cam_at = max(0, -min(start) + 100)                                               # so that nothing begins before the frame does
     reg = {"CTRL": 0x71 | half << 7 | bool(noise) << 8 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": unit.frame, "CAM_AT": cam_at,
            "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - WARM_UP) % unit.frame, "CAM_ROW": unit.row,
-           "CAM_ROWS": unit.rows, "LAMP_EVERY": unit.frame // g.PULSES, "SCR_ROW": scr_row, "SCR_SKIP": unit.skip, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
+           "CAM_ROWS": unit.rows, "CAM_SKIP": unsteady << 6 | beside << 4 | above, "LAMP_EVERY": unit.frame // g.PULSES, "SCR_ROW": scr_row, "SCR_SKIP": unit.skip, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
     reg |= {f"REACH_{c.upper()}": reach(c) for c in g.COLOURS}
     if sign:
         reg |= sign[1]

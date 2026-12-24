@@ -8,6 +8,7 @@ module history
   import goggle_pkg::*;
 (
   input  logic         clk, rst, on,
+  input  logic         steady,              // the picture that comes in is worth keeping
   input  logic [10:0]  rows,                // of a picture
   input  logic         vs,                  // a picture begins
   input  logic [3:0]   picture,             // its number, from the next clock on
@@ -28,7 +29,7 @@ module history
   // Two pictures lie in the memory, and `side` is the one that is written. The other one is good when all of it was written.
   // A row takes 4 KB there: 64 words of 512 bits, 32 pixels in each. The pixels stand in the words 4 to 63
   logic active, side, broken, overrun, quiet, whole;
-  assign safe = active && whole && quiet && !broken;
+  assign safe = active && whole && quiet && !broken && steady;
   always_ff @(posedge clk) begin
     if (rst) {active, side, good, broken} <= '0;
     else if (vs) begin

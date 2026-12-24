@@ -9,6 +9,7 @@ package regs_pkg;
     logic [21:0] scr_right;
     logic [11:0] cam_row;
     logic [11:0] cam_rows;
+    logic [9:0] cam_skip;
     logic [11:0] scr_row;
     logic [7:0] scr_skip;
     logic [11:0] out_after;
@@ -60,6 +61,7 @@ package regs_pkg;
     scr_right: 22'd0,
     cam_row: 12'd1100,
     cam_rows: 12'd2160,
+    cam_skip: 10'd555,
     scr_row: 12'd1387,
     scr_skip: 8'd0,
     out_after: 12'd850,
@@ -110,6 +112,7 @@ package regs_pkg;
   localparam logic [15:0] A_SCR_RIGHT = 16'h05;
   localparam logic [15:0] A_CAM_ROW = 16'h06;
   localparam logic [15:0] A_CAM_ROWS = 16'h2e;
+  localparam logic [15:0] A_CAM_SKIP = 16'h30;
   localparam logic [15:0] A_SCR_ROW = 16'h07;
   localparam logic [15:0] A_SCR_SKIP = 16'h2f;
   localparam logic [15:0] A_OUT_AFTER = 16'h08;
@@ -162,6 +165,10 @@ package regs_pkg;
   localparam logic [15:0] S_I2C_WAITING = 16'h08;
   localparam logic [15:0] S_I2C_READ = 16'h09;
   localparam logic [15:0] S_I2C_REFUSED = 16'h0a;
+  localparam logic [15:0] S_SENT_LEFT = 16'h0b;
+  localparam logic [15:0] S_SENT_RIGHT = 16'h0c;
+  localparam logic [15:0] S_TAKEN_LEFT = 16'h0d;
+  localparam logic [15:0] S_TAKEN_RIGHT = 16'h0e;
 
   localparam logic [3:0] T_LENS = 4'd1;
   localparam logic [3:0] T_STORE = 4'd2;
@@ -184,6 +191,7 @@ package regs_pkg;
       A_SCR_RIGHT: put.scr_right = d[21:0];
       A_CAM_ROW: put.cam_row = d[11:0];
       A_CAM_ROWS: put.cam_rows = d[11:0];
+      A_CAM_SKIP: put.cam_skip = d[9:0];
       A_SCR_ROW: put.scr_row = d[11:0];
       A_SCR_SKIP: put.scr_skip = d[7:0];
       A_OUT_AFTER: put.out_after = d[11:0];

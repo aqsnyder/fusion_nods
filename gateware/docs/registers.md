@@ -14,6 +14,7 @@ The microcontroller writes 32-bit words to 20-bit addresses. The upper four bits
 | `0x00005` | `SCR_RIGHT` | 22 | 0 | The same on the right |
 | `0x00006` | `CAM_ROW` | 12 | 1100 | Clocks in a camera row, or in half a row when the cameras add 2 x 2 pixels |
 | `0x0002e` | `CAM_ROWS` | 12 | 2160 | Rows of the cameras' pictures that are kept: a multiple of 16, at most 2160. By day the cameras send one more above and below, and at night, when they add 2 x 2 pixels, half as many and two more |
+| `0x00030` | `CAM_SKIP` | 10 | 0x22b | What is left out of the cameras' pictures. An IMX585 sends a margin round its picture: by day 12 rows above and 8 columns on the left, with 2 x 2 pixels added up 6 and 4, and less with a window of its rows. Bits 3 to 0: rows before the one above the picture. Bits 5 and 4: groups of four columns. The margins below and on the right are left out by themselves. Bits 9 to 6: pictures after the start of a camera, 14 at most, that only the light meter sees, because they aren't steady yet |
 | `0x00007` | `SCR_ROW` | 12 | 1387 | Clocks in a screen row |
 | `0x0002f` | `SCR_SKIP` | 8 | 0 | Rows that the screens leave out above, and as many below: a multiple of 8. They show 1760 less twice as many. A camera lens that draws large shows less of the view, and then fewer rows, each of them drawn more slowly, keep step with the camera |
 | `0x00008` | `OUT_AFTER` | 12 | 850 | Clocks from the start of a row's calculation to its first pixel on the link |
@@ -70,6 +71,10 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x00008` | `I2C_WAITING` | Words in the I2C queue that are not done yet, 0 to 512. Bits 16 and 17: the left and the right camera have power and are out of reset, and their I2C and sync lines work |
 | `0x00009` | `I2C_READ` | The last four bytes read over I2C, the newest in the lower 8 bits |
 | `0x0000a` | `I2C_REFUSED` | Bytes that nobody acknowledged, 8 bits for each bus, the left camera's lowest |
+| `0x0000b` | `SENT_LEFT` | Bits 11 to 0: rows with pixels that the left camera sent between the last two syncs. An IMX585 sends 2180 by day and 1090 with 2 x 2 pixels added up, or as many as its window has, and none for a picture during which it exposes. Bits 31 to 12: the clock of the frame at which the first of them came, divided by 4 |
+| `0x0000c` | `SENT_RIGHT` | The same on the right |
+| `0x0000d` | `TAKEN_LEFT` | How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 4 for a window |
+| `0x0000e` | `TAKEN_RIGHT` | The same on the right |
 
 | From | Table | Words | Bits | Meaning |
 |---|---|---|---|---|

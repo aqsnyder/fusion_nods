@@ -3,6 +3,7 @@ package goggle_pkg;
   // Every position in a camera picture is counted from BIAS, so that points just outside the picture stay positive.
   localparam int BIAS     = 256;
   localparam int CAM_COLS = 3456;           // columns kept of the camera's 3840: all that the eyepiece shows, a multiple of 128. Its rows are a register, CAM_ROWS
+  localparam int CAM_FIRST = 38;            // rows from the cameras' sync to their first one with pixels, by day and at night: data sheet of the IMX585
   localparam int SCR_COLS = 2560;
   localparam int SCR_ROWS = 1760;           // of the screen's 2560, at most: the register SCR_SKIP leaves some of them out
   localparam int THM_COLS = 640;

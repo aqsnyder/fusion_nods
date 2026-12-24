@@ -103,7 +103,7 @@ module mend
     end
   end
   assign o_valid = v[4];
-  delay #(.W(2), .N(12)) begins (.clk, .d({i_row && i_frame, i_row}), .q({o_frame, o_row}));
+  delay #(.W(2), .N(11)) begins (.clk, .d({i_row && i_frame, i_row}), .q({o_frame, o_row}));       // as long as the pixels need
 endmodule
 
 // Groups of a row, each one beside the one before and the one after it. NONE stands where the row has ended.

@@ -16,6 +16,7 @@ module calm
   input  logic [3:0]   picture,             // its number, from the clock after vs on
   input  logic         sends,               // with vs: the camera sends it
   input  logic [1:0]   over,                // and has exposed for 1, 2 or 4 pictures: 0, 1, 2
+  input  logic         steady,              // from its first row on: this picture is good enough to go back to
   input  regs_t        r,
   input  logic         tab_we,              // shifts, see history.sv
   input  logic [7:0]   tab_a,
@@ -122,7 +123,7 @@ module calm
   logic        keep_valid, worth;           // this row is wanted for the next picture
   logic [15:0] kept;
   always_ff @(posedge clk) worth <= k < rows + 11'd2;
-  history past (.clk, .rst, .on, .rows, .vs, .picture, .tab_we, .tab_a, .tab_d, .start, .next, .k, .c, .old7,
+  history past (.clk, .rst, .on, .steady, .rows, .vs, .picture, .tab_we, .tab_a, .tab_d, .start, .next, .k, .c, .old7,
     .keep_valid(keep_valid && worth), .keep(kept), .good, .safe, .late, .mem_o, .mem_i);
 
   // The four rows before it at the same column. Of the last two: count, average, new pixel. Of the two before them the difference

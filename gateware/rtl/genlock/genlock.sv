@@ -7,20 +7,22 @@ module genlock (
   output logic [21:0] t,                    // the clock of the frame, for the screens
   output logic        soon,                 // a camera picture begins with the next clock
   output logic        cam_vs, cam_hs,       // sync to both cameras, high for the first clocks of a frame and row
+  output logic [11:0] y, n,                 // rows since the cameras began, and clock of the row
   output logic        heat_sync             // sync to the thermal core, high for 1.7 us
 );
-  logic [11:0] n;
   assign soon = !rst && t == cam_at;
   always_ff @(posedge clk) begin
     if (rst) begin
       t <= '0;
       n <= '0;
+      y <= '0;
     end else begin
       t <= t == frame - 22'd1 ? '0 : t + 22'd1;
       n <= t == cam_at || n == cam_row - 12'd1 ? '0 : n + 12'd1;
+      y <= t == cam_at ? '0 : y + 12'(n == cam_row - 12'd1);
     end
     cam_vs    <= !rst && t >= cam_at && t < cam_at + 22'd256;
-    cam_hs    <= !rst && n < 12'd64;
+    cam_hs    <= !rst && n >= 12'd4 && n < 12'd68;        // an IMX585 wants it after cam_vs, never before
     heat_sync <= !rst && t >= heat_at && t < heat_at + 22'd256;
   end
 endmodule

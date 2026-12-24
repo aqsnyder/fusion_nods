@@ -21,7 +21,7 @@ ROOT = HERE.parents[1]
 PAGE = ROOT / "docs/bench.md"
 
 # Ports that end inside the FPGA: at Efinix's cores, at a clock generator, or as the switch of a pin that others pull at too
-INSIDE = {"top": {"clk", "rst", "cam_frame", "cam_row", "cam_valid", "cam_px", "scr_vs", "scr_hs", "scr_valid", "scr_px", "scl_low", "sda_low",
+INSIDE = {"top": {"clk", "rst", "cam_valid", "cam_type", "cam_data", "scr_vs", "scr_hs", "scr_valid", "scr_px", "scl_low", "sda_low",
                   *(f"{bus}_{x}" for bus in ("ar", "aw") for x in ("valid", "ready", "addr")), "ar_len",
                   *(f"{bus}_{x}" for bus in ("r", "w", "b") for x in ("valid", "ready")), "r_last", "r_data", "w_data"},
           "first": {"clk", "pick", "enable", "go", "failed"}}
