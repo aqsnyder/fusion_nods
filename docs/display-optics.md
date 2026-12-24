@@ -108,7 +108,7 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 |---|---|---|---|
 | Low-light picture | 38 x 30 degrees | 49 x 29 degrees | 72 x 49 degrees |
 | Camera lens, each | 12 mm f/1.4, 75 g | 12 mm f/1.4, 75 g | 6 mm f/1.0, *13 g* |
-| Noise against the signal, quarter moon and starlight | 1 | 1 | *1.2 and 1.1* |
+| Noise against the signal, quarter moon and starlight | 1 | 1 | *1.2 to 1.5 and 1.1 to 1.4* |
 | Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | *18 to 22* (36 to 44 unbinned, in better light) |
 | Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 125 mm |
 | Head unit, all modelled parts | 535 g | *about 550 g* | 445 g, sealed for 20 m of water |

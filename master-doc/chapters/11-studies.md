@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -55,6 +55,10 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Vibration:** the goggle first rings at 141 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **Heat of the whole goggle:** 2.3 million cells. The screens stand 22.4 °C above still air.
 
+## Both eyes and the heat in line
+
+- **Calibration:** six made-up goggles, measured by photographs through their eyepieces. Between the eyes they were 0.24 to 1.67° off, up and down, and 0.02 to 0.05° afterwards ([chapter 7](#c-07)).
+
 The files of all studies are in the project's repository, next to the boards and lenses they belong to.
 
 </div>
@@ -70,10 +74,10 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## Inside the FPGA
 
-- **Picture path:** both eyes at full size, five modes and a night by starlight, against an exact calculation: no pixel missing, half a brightness step off.
+- **Picture path:** both eyes of two unlike goggles at full size, by day and by starlight, against an exact calculation: no pixel missing, half a brightness step off.
 - **Noise reduction and longer exposures:** bit for bit as calculated, also when the memory chip stops.
 - **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
-- **Size:** 65 % of the chip's logic, 79 % of its memory blocks ([chapter 7](#c-07)).
+- **Size:** 65 % of the chip's logic, 80 % of its memory blocks ([chapter 7](#c-07)).
 
 ## Inside the microcontroller
 

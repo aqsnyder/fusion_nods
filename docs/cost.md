@@ -26,7 +26,7 @@ paid. Low and High are for the whole line.
 | MCU, IMU, illuminator, connectors, cables | 1 | 120 | 200 | Prototype | [E] |
 | Battery pack, cells, charger | 1 | 60 | 120 | Prototype | [E] |
 | Printed housing, latency rig | 1 | 200 | 400 | Prototype | [E] |
-| Calibration kit: two small cameras, Raspberry Pi 5, board with dots, stand | 1 | 230 | 310 | Prototype | [E] |
+| Calibration kit: two small cameras, Raspberry Pi 5, board, stand | 1 | 230 | 310 | Prototype | [E] |
 | **Prototype subtotal** | | **3,161** | **4,480** | | |
 | Teledyne FLIR Boson+ 640, 50 degree lens | 1 | 5,580 | 6,700 | Final | [V] |
 | Second IMX585 module | 1 | 100 | 280 | Final | [V] |
@@ -34,7 +34,7 @@ paid. Low and High are for the whole line.
 | Second screen with a pancake lens on it | 1 | 569 | 595 | Final | [V] |
 | Custom boards A-F, flexes and light boards, prototype quantity, assembled | 1 | 900 | 1,800 | Final | [E] |
 | Machined metal parts, printed set, cast silicone, one set | 1 | 2,700 | 6,300 | Final | [E] |
-| Windows: one before the thermal lens, two of sapphire before the cameras, two before the lights | 1 | 564 | 2,075 | Final | [V] |
+| Windows: thermal lens, two cameras (sapphire), two lights | 1 | 564 | 2,075 | Final | [V] |
 | Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
 | Update adapter: Raspberry Pi Pico 2, a diode, one more battery socket | 1 | 60 | 110 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
