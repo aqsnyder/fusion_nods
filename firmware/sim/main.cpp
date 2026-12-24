@@ -270,6 +270,39 @@ static int still() {
   return w.finish();
 }
 
+// A flash of light, as from a shot, falls into one picture. Those after it must not be darker for it
+static int shot() {
+  Goggle w;
+  w.light[0] = w.light[1] = 1.2;
+  w.begin();
+  auto middle = [&] {                                   // of the next picture
+    for (uint32_t p = w.fpga.pictures; w.fpga.pictures == p;) w.run(0.001);
+    w.run(0.008);
+  };
+  struct { double light, wobble; const char *what; } cases[] = {{1.2, 0.25, "head at rest in the dark"}, {1.2, 6, "the head moves in the dark"}, {3e3, 6, "by day"}};
+  for (auto &c : cases) {
+    w.light[0] = w.light[1] = c.light;
+    w.head.wobble = c.wobble;
+    w.run(4);
+    double before = w.fpga.shown(0), least = 255, most = 0;
+    bool night = light_is_night(), same = true;
+    for (int i = 0; i < 8; i++) {
+      middle();
+      w.light[0] = w.light[1] = 1000 * c.light;
+      middle();
+      w.light[0] = w.light[1] = c.light;
+      for (int k = 0; k < 22; k++) {
+        middle();
+        least = std::min(least, w.fpga.shown(0));
+        most = std::max(most, w.fpga.shown(0));
+        same &= light_is_night() == night;
+      }
+    }
+    expect(least > 0.9 * before && most < 1.1 * before && same, "%s: brightness %.0f before eight flashes, %.0f to %.0f after them", c.what, before, least, most);
+  }
+  return w.finish();
+}
+
 // From daylight into a dark night and back
 static int dusk() {
   Goggle w;
@@ -450,6 +483,67 @@ static int keys() {
            o[order][0], o[order][1], o[order][2]);
     if (menu_aims()) tap(1);
   }
+  return w.finish();
+}
+
+// The line in the picture at every step, for the page about the buttons: sim/run.py draws it
+static int signs() {
+  Goggle w;
+  FILE *f = fopen(given["out"].c_str(), "wb");
+  w.light[0] = w.light[1] = 8;
+  auto shows = [&](const char *when, const char *what) {
+    fprintf(f, "%-80s", when);
+    fwrite(w.fpga.table[8].data(), 4, 2048, f);
+    std::string line = w.text(66) + "|" + w.text(170) + "|" + w.text(312) + "|" + w.text(468);
+    expect(line.find(what) != std::string::npos, "%s: %s", when, line.c_str());
+  };
+  auto tap = [&](int k) { w.press(k, 0.15); w.run(0.2); };
+  auto holds = [&](int k, const char *when, const char *what) {
+    for (int i = 0; i < 3; i++) w.keys[i] = k >> i & 1;
+    w.run(1);
+    shows(when, what);
+    for (bool &key : w.keys) key = false;
+    w.run(0.3);
+  };
+  w.begin();
+  shows("On: battery, hours left, how heat is shown", "|HEAT||");
+  tap(1);
+  shows("Front button: aim mode", "|AIM||");
+  tap(1);
+  tap(2);
+  shows("Rear button: the next way to show heat", "|HOT||");
+  tap(4);
+  shows("Lower button: heat fits at close range", "NEAR 2 m");
+  holds(2, "Rear button held", "LET GO: IR ON");
+  shows("and let go: the infrared light is on", "|IR");
+  w.keys[2] = true;
+  w.run(0.2);
+  w.keys[0] = true;
+  w.run(0.15);
+  shows("Lower button held, front button: brighter", "BRIGHT");
+  w.keys[0] = w.keys[2] = false;
+  w.run(2.5);
+  holds(4, "Lower button held", "LET GO: SET UP");
+  shows("and let go: the first line of the settings", "LIGHT: FLOOD");
+  tap(4);
+  tap(4);
+  for (int i = 0; i < 3; i++) tap(2);
+  shows("Settings: moving the heat, half a pixel a step", "HEAT ACROSS: +1.5");
+  holds(4, "The same button held again", "LET GO: DONE");
+  w.camera[0].broken = true;
+  w.run(4);
+  shows("A fault, here the left camera", "LEFT OUT");
+  w.camera[0].broken = false;
+  w.battery.energy = w.battery.watts * 15 * 60;
+  w.run(4);
+  w.until([&] { return w.sign()[0] == '.'; }, 2);
+  w.until([&] { return w.sign()[0] == '#'; }, 2);
+  w.run(0.05);
+  shows("Half an hour left or less: this blinks", "0:2");
+  w.battery.energy = w.battery.full;
+  w.run(4);
+  holds(3, "Both upper buttons held", "LET GO: OFF");
+  fclose(f);
   return w.finish();
 }
 
@@ -877,21 +971,32 @@ static int same() {
 #else
   struct Real : Setup { FpgaModel fpga{*this}; } w;
 #endif
+  auto picture = [&] {                                  // on to 8 ms after the next picture's interrupt
+    uint32_t last = w.irq_when;
+    w.until([&] { return w.irq_when != last; }, 3);
+    w.to(w.t - (uint32_t)(w.clock() - w.irq_when) + 0.008 * SECOND);
+  };
   w.notes = fopen(given["notes"].c_str(), "w");
   w.light[0] = w.light[1] = 1e4;
-  w.head.wobble = 0.25;
+  w.head.wobble = w.imu.loud = 0;                       // nothing by chance, and nothing close to where the firmware decides one way or the other
+  w.imu.zero[0] = 1;                                    // as if the head turned slowly: exposures of two pictures
+  w.imu.zero[1] = w.imu.zero[2] = 0;
   w.start();
   w.run(0.05);
   w.press(3, 0.9);
-  w.run(0.35);
+  picture();                                            // from here on the world goes by the pictures: the finished program begins a little later
+  w.run(0.3);
   w.press(1, 0.1);
   double s = w.until([&] { return !keep.night; }, 1);
   expect(s >= 0, "it has found out that it is day");
-  w.run(0.03);
+  picture();
   w.light[0] = w.light[1] = 1;                          // it gets dark, and the head holds still
   s = w.until([&] { return keep.night; }, 1);
   expect(s >= 0, "and that it is night");
+  picture();
   w.run(0.2);
+  w.imu.zero[0] = 0.2;                                  // and now of four
+  w.run(0.3);
   w.fpga.dump(given["dump"].c_str());
   w.press(3, 0.85);
   expect(w.drawing(0) && w.drawing(1), "both screens show something");
@@ -904,7 +1009,7 @@ static int same() {
 }
 
 int main(int n, char **a) {
-  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"dusk", dusk}, {"keys", keys}, {"stow", stow},
+  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"keys", keys}, {"signs", signs}, {"stow", stow},
     {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same},
 #ifdef CHIP
     {"doze", doze},

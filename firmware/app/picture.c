@@ -101,7 +101,7 @@ static void look(void) {
     fpga_look(&status);
     if (status.name != FPGA_NAME) { broken = true; return; }
     if (status.picture != coming) numbered = false;             /* we have missed one: count anew at the next interrupt */
-    if (still.metered && numbered && cameras) light_meter(coming - 1, status.light);         /* its last row was the last to be added up */
+    if (still.metered && still.since == 1 && numbered && cameras) light_meter(coming - 1, status.light);       /* the last one, if the cameras sent it */
     still.metered = numbered && cameras;
     still.since = status.state & STATE_SENDS ? 1 : still.since + 1;
 }

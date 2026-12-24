@@ -29,6 +29,7 @@ static int waits;                               /* pictures that the camera send
 static bool night, pulsed;
 static unsigned cameras, unsure, pictures;
 static float scene[2] = {5, 5};                 /* log2 of the electrons */
+static float strange[2];                        /* how far off the last picture was, if that was more than twice or half as bright */
 
 static float steps_for(float base, int gain) {
     return base * powf(10, gain * CAMERA_GAIN_STEP / 20);
@@ -123,13 +124,18 @@ void light_picture(uint32_t picture, bool sends) {
     past[picture % 4] = now;
 }
 
+/* One picture alone that is far off is a flash, such as a shot, or a camera's first one. Only a second one like it is believed: otherwise the
+ * pictures after a shot would go dark */
 void light_meter(uint32_t picture, const uint32_t meter[2]) {
     const struct look *was = &past[picture % 4];
     for (int e = 0; e < 2; e++) {
         if (!(cameras >> e & 1) || was->lift == 0) continue;
         float x = fmaxf(CURVE * sinhf(meter[e] / PIXELS / 255 * CURVE_TOP), 0.25f);
         float light = log2f(x * (night ? 1 : 4) * CAMERA_MOST / (was->lift * was->steps[e] * was->rows[e])), off = light - scene[e];
-        scene[e] += off * (fabsf(off) > 1 ? 1 : fabsf(off) > 0.25f ? 0.5f : 0.1f);
+        bool far = fabsf(off) > 1, alone = far && strange[e] * off <= 0;
+        strange[e] = far ? off : 0;
+        if (alone) continue;
+        scene[e] += off * (far ? 1 : fabsf(off) > 0.25f ? 0.5f : 0.1f);
         scene[e] = fmaxf(-5, fminf(24, scene[e]));
     }
     bool wrong = night ? brighter() > log2f(TO_DAY) : brighter() < log2f(TO_NIGHT);

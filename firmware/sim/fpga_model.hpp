@@ -157,7 +157,12 @@ struct FpgaModel : Chip {
   }
 
   // ---- time ----
-  double bits(uint16_t word) { return (9 + (word >> 11 & 1) + (word >> 10 & 1)) * 4 * (reg[0x2c] + 1) / CLOCK; }
+  // A byte and its answer on the slow lines, with a start and a stop where they are asked for. The clock line takes time to rise, and the FPGA
+  // waits for it: 28 of its clocks, as in rtl.hpp
+  double bits(uint16_t word) {
+    int stop = word >> 10 & 1;
+    return ((9 + (word >> 11 & 1) + stop) * 4 * (reg[0x2c] + 1) + (9 + stop) * 28 + 4) / CLOCK;
+  }
   double cam_next(int e) {
     double wait = reg[0x27] / CLOCK;
     if (!cam_en[e]) return reg[0x26] >> e & 1 ? std::max(cam_since[e] + wait, w.t) : NEVER;

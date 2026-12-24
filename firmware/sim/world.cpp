@@ -262,9 +262,9 @@ void World::Imu::sample() {
   int16_t raw[7];
   raw[0] = (int16_t)lround(warm * 256);
   for (int k = 0; k < 3; k++) {
-    double dps = chip[0][k] * 180 / PI * scale + zero[k] + 0.006 * warm + 0.055 * w.noise();
+    double dps = chip[0][k] * 180 / PI * scale + zero[k] + 0.006 * warm + 0.055 * loud * w.noise();
     raw[1 + k] = rates ? (int16_t)std::clamp(lround(dps / 0.035), -32768L, 32767L) : 0;
-    raw[4 + k] = (int16_t)std::clamp(lround((chip[1][k] + 0.0015 * w.noise()) / 0.000244), -32768L, 32767L);
+    raw[4 + k] = (int16_t)std::clamp(lround((chip[1][k] + 0.0015 * loud * w.noise()) / 0.000244), -32768L, 32767L);
   }
   memcpy(out, raw, sizeof raw);
   if (dead || !(reg[0x0d] & (rates ? 2 : 1))) return;

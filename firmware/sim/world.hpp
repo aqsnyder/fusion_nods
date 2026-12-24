@@ -254,7 +254,7 @@ struct World {
   struct Imu {
     uint8_t reg[128] = {};
     double next = NEVER, period = 0;
-    double zero[3] = {0.7, -0.5, 0.4}, scale = 1.002, late = 1500;              // degrees per second that it shows at rest, chip's axes; us
+    double zero[3] = {0.7, -0.5, 0.4}, scale = 1.002, late = 1500, loud = 1;    // degrees per second that it shows at rest, chip's axes; us
     bool dead = false;
     uint8_t out[14] = {};
     int asked = -1;                                     // the first byte of a message, and then the register that is next

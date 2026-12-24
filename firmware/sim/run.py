@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs the firmware on this computer against a simulated goggle, and looks at what it does.
 
-    python3 sim/run.py              # everything, about a minute on four cores; writes ../docs/simulation.json
+    python3 sim/run.py              # everything, two minutes on four cores, the first time five; writes ../docs/simulation.json
     python3 sim/run.py dusk keys    # only these; writes nothing
     python3 sim/run.py --check      # is simulation.json about the firmware as it is now?
 
@@ -44,6 +44,7 @@ import tables  # noqa: E402
 
 WORK = ROOT / "build/sim"
 RESULT = ROOT / "docs/simulation.json"
+PICTURE = ROOT.parent / "docs/assets/img/firmware/signs.png"
 FILES = ["app/*.[ch]", "drivers/*.[ch]", "include/*.h", "port/port.h", "port/stm32g474/*", "build.py", "sim/*.*pp", "sim/*.c", "sim/*.py", "sim/stand_in/*", "tools/*",
          "../gateware/regs/*.csv", "../gateware/model/*"]
 SANE = ["-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
@@ -54,7 +55,7 @@ CHIP = {"image": ROOT / "build/goggle.bin", "symbols": WORK / "symbols.txt"}
 STANDS = 20                     # seconds that the wearer stands still before setting off, and then ...
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
-TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "frames", "start", *(f"night:{h}" for h in WALKS), "still", "dusk", "keys", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+TESTS = ["same", "chip:same", "chip:start", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -214,8 +215,9 @@ def frames(out):
 
 
 def alike(notes, dumps, chip):
-    """What happened in both: the same things, at the same times, and with the same tables in the end? The keys are looked at every 5 ms, so
-    the finished program may begin and end by so much earlier or later than the source; its times count from the first picture on."""
+    """What happened in both: the same things, at the same times, and with the same tables in the end? The firmware looks at
+    the keys every 5 ms and for answers every 2 ms, so the finished program may do things half a picture earlier or later than the source, no
+    more; its times count from the first picture on."""
     seen = []
     for f in notes:
         what = collections.defaultdict(list)
@@ -234,6 +236,22 @@ def alike(notes, dumps, chip):
     return out | {"table_words": int(there.sum()), "table_words_wrong": int((model != real)[there].sum())}
 
 
+def drawing(file):
+    """The line in the picture at every step of the test "signs", as the FPGA would draw it, for docs/firmware.md."""
+    from PIL import Image, ImageDraw, ImageFont
+    data, one, high, left = file.read_bytes(), 80 + 4 * 2048, 84, 560
+    im = Image.new("RGB", (left + 1040, high * (len(data) // one) - 12), "white")
+    d, font = ImageDraw.Draw(im), ImageFont.load_default(26)
+    for i in range(len(data) // one):
+        words = np.frombuffer(data, "<u4", 2048, i * one + 80).reshape(32, 64, 1)
+        px = (words >> 2 * np.arange(8) & 3).reshape(32, 512).repeat(2, 0).repeat(2, 1)
+        colours = np.array([(26, 38, 28), (0, 0, 0), (50, 128, 66), (104, 255, 136)], np.uint8)
+        im.paste(Image.fromarray(np.pad(colours[px], ((4, 4), (8, 8), (0, 0)), constant_values=26)), (left, i * high))
+        d.text((left - 20, i * high + 36), data[i * one:][:80].decode().strip(), font=font, fill="#191919", anchor="rm")
+    PICTURE.parent.mkdir(exist_ok=True)
+    im.quantize(64).save(PICTURE)
+
+
 def one(test):
     chip = test.startswith("chip:")
     name, _, way = test.removeprefix("chip:").partition(":")
@@ -245,6 +263,8 @@ def one(test):
         args = args | {"out": where / "frames.txt"}
     if name == "start":
         args = args | {"dump": where / "dump.bin"}
+    if name == "signs":
+        args = args | {"out": where / "signs.bin"}
     if name == "night":
         args = args | {"head": head(way)[0], "log": where / f"shifts_{way}.bin", "light": WALKS[way], "settle": STANDS + 6 - 9.4}
     if name == "chance":
@@ -263,6 +283,8 @@ def one(test):
         good &= bool(right)
         text += f"  {'ok ' if right else 'NOT'} {what}\n"
 
+    if name == "signs" and good:
+        drawing(args["out"])
     if name == "frames":
         said["frames_wrong"] = n = frames(args["out"])
         expect(not n, f"{n} of 500 commands to the thermal core, or of their checks, differ from Python's own")
@@ -294,7 +316,7 @@ def both_ways(other):
     f = alike(notes, dumps, chip) if good else {}
     text = f"  -- the source, with the FPGA's model --\n{said[0]}  -- {'the finished program' if chip else 'with its real code'} ({time.time() - began:.0f} s) --\n{said[1]}"
     if f:
-        good = not f["events_differ"] and f["messages_ms_apart"] < 3 and f["others_ms_apart"] < (5 if chip else 1) and not f["table_words_wrong"]
+        good = not f["events_differ"] and max(f["messages_ms_apart"], f["others_ms_apart"]) < (8 if chip else 1) and not f["table_words_wrong"]
         text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
                 f"the others {f['others_ms_apart']:.2f}; {f['table_words_wrong']} of {f['table_words']:,} words in the tables differ\n"
     return f, text, good

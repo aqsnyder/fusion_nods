@@ -1,0 +1,310 @@
+{
+ "about": "Results of firmware/sim/run.py",
+ "firmware": "c6668421fe11d7e4",
+ "tests": {
+  "same": {
+   "events": 2337,
+   "events_differ": 0,
+   "messages_ms_apart": 0.03379999999992833,
+   "others_ms_apart": 0.010099999999965803,
+   "table_words": 24226,
+   "table_words_wrong": 0
+  },
+  "chip:same": {
+   "events": 2337,
+   "events_differ": 0,
+   "messages_ms_apart": 4.442199999999957,
+   "others_ms_apart": 1.0743000000002212,
+   "table_words": 24226,
+   "table_words_wrong": 0
+  },
+  "chip:start": {
+   "on_s": 1.08508,
+   "heat_after_s": 2.23315,
+   "battery_share": 1.0,
+   "battery_minutes": 800.0,
+   "off_s": 0.594014,
+   "longest_turn_ms": 7.85715,
+   "starts": 2.0,
+   "option_bytes_written": 1.0,
+   "works_share": 0.226078,
+   "interrupts_share": 0.00242977,
+   "longest_interrupt_us": 25.4706,
+   "stack_bytes": 712.0,
+   "shift_rows": 4311.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 280.034,
+   "table_words": 24226,
+   "table_words_wrong": 0,
+   "registers_wrong": [],
+   "sign_words_wrong": 0
+  },
+  "chip:night:turning": {
+   "held": 0.0,
+   "exposed_1": 1937.0,
+   "exposed_2": 0.0,
+   "exposed_4": 0.0,
+   "longest_turn_ms": 0.372091,
+   "starts": 2.0,
+   "option_bytes_written": 1.0,
+   "works_share": 0.299053,
+   "interrupts_share": 0.00302971,
+   "longest_interrupt_us": 25.4176,
+   "stack_bytes": 712.0,
+   "shift_rows": 17288.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 254.138,
+   "nowhere": 0,
+   "off_after_1_rms": 0.5846865177154541,
+   "off_after_1_most": 1.35849928855896,
+   "off_after_16_rms": 0.7558478116989136,
+   "off_after_16_most": 1.9226782321929932,
+   "fastest_shift": 5.0
+  },
+  "chip:still": {
+   "longest_turn_ms": 7.85715,
+   "starts": 2.0,
+   "option_bytes_written": 1.0,
+   "works_share": 0.288546,
+   "interrupts_share": 0.0029379,
+   "longest_interrupt_us": 25.4353,
+   "stack_bytes": 712.0,
+   "shift_rows": 18584.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 275.841
+  },
+  "chip:pulled": {
+   "longest_turn_ms": 7.85715,
+   "starts": 2.0,
+   "option_bytes_written": 1.0,
+   "works_share": 0.283656,
+   "interrupts_share": 0.00288114,
+   "longest_interrupt_us": 25.4353,
+   "stack_bytes": 712.0,
+   "shift_rows": 11185.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 273.929,
+   "again_longest_turn_ms": 7.87674,
+   "again_starts": 3.0,
+   "again_option_bytes_written": 1.0,
+   "again_works_share": 0.298361,
+   "again_interrupts_share": 0.00302669,
+   "again_longest_interrupt_us": 25.4706,
+   "again_stack_bytes": 0.0,
+   "again_shift_rows": 21935.0,
+   "again_shift_rows_late": 0.0,
+   "again_shift_slack_us": 266.724
+  },
+  "chip:doze": {
+   "awake_share": 0.00288643,
+   "longest_turn_ms": 7.85715,
+   "starts": 2.0,
+   "option_bytes_written": 1.0,
+   "works_share": 0.273762,
+   "interrupts_share": 0.00278961,
+   "longest_interrupt_us": 25.4824,
+   "stack_bytes": 712.0,
+   "shift_rows": 7884.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 276.133
+  },
+  "frames": {
+   "frames_wrong": 0
+  },
+  "start": {
+   "on_s": 1.08282,
+   "heat_after_s": 2.23372,
+   "battery_share": 1.0,
+   "battery_minutes": 800.0,
+   "off_s": 0.597001,
+   "longest_turn_ms": 1.16319,
+   "shift_rows": 4311.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 317.746,
+   "table_words": 24226,
+   "table_words_wrong": 0,
+   "registers_wrong": [],
+   "sign_words_wrong": 0
+  },
+  "night:standing": {
+   "held": 534.0,
+   "exposed_1": 888.0,
+   "exposed_2": 507.0,
+   "exposed_4": 9.0,
+   "longest_turn_ms": 0.351491,
+   "shift_rows": 17290.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 340.545,
+   "nowhere": 0,
+   "off_after_1_rms": 0.5578367114067078,
+   "off_after_1_most": 1.3556315898895264,
+   "off_after_16_rms": 0.6484985947608948,
+   "off_after_16_most": 1.6115455627441406,
+   "fastest_shift": 2.0
+  },
+  "night:walking": {
+   "held": 0.0,
+   "exposed_1": 1938.0,
+   "exposed_2": 0.0,
+   "exposed_4": 0.0,
+   "longest_turn_ms": 0.351491,
+   "shift_rows": 17290.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 340.545,
+   "nowhere": 0,
+   "off_after_1_rms": 0.5788165330886841,
+   "off_after_1_most": 1.3814432621002197,
+   "off_after_16_rms": 0.7114870548248291,
+   "off_after_16_most": 1.9438042640686035,
+   "fastest_shift": 7.0
+  },
+  "night:turning": {
+   "held": 0.0,
+   "exposed_1": 1938.0,
+   "exposed_2": 0.0,
+   "exposed_4": 0.0,
+   "longest_turn_ms": 0.351491,
+   "shift_rows": 17290.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 340.545,
+   "nowhere": 0,
+   "off_after_1_rms": 0.5845534801483154,
+   "off_after_1_most": 1.3661279678344727,
+   "off_after_16_rms": 0.7505830526351929,
+   "off_after_16_most": 1.9206113815307617,
+   "fastest_shift": 5.0
+  },
+  "still": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 18586.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 340.545
+  },
+  "shot": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 12132.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 351.079
+  },
+  "dusk": {
+   "changeover_ms": 73.0,
+   "brightness_least": 74.9202,
+   "brightness_most": 90.8905,
+   "changeover_back_ms": 73.0,
+   "into_dark_s": 0.640999,
+   "screen_frame_shortest_clocks": 2461800.0,
+   "screen_frame_longest_clocks": 2488200.0,
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 31082.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 329.183
+  },
+  "keys": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 60491.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 305.052
+  },
+  "signs": {
+   "longest_turn_ms": 1.16402,
+   "shift_rows": 14040.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 305.052
+  },
+  "stow": {
+   "stowed_dark_s": 0.678527,
+   "unstowed_s": 0.2385,
+   "wakes_s": 1.60878,
+   "longest_turn_ms": 1.16402,
+   "shift_rows": 390754.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 191.014
+  },
+  "alone": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 326844.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 202.608
+  },
+  "faults": {
+   "screen_back_s": 2.29322,
+   "fpga_back_s": 1.51071,
+   "longest_turn_ms": 1.16402,
+   "shift_rows": 93955.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 339.968
+  },
+  "battery": {
+   "empty_volts": 5.5828,
+   "longest_turn_ms": 1.16364,
+   "shift_rows": 65215.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 304.783
+  },
+  "pulled": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 11184.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 300.733,
+   "again_longest_turn_ms": 1.16401,
+   "again_shift_rows": 451178.0,
+   "again_shift_rows_late": 0.0,
+   "again_shift_slack_us": 165.6
+  },
+  "cold": {
+   "longest_turn_ms": 1.16319,
+   "shift_rows": 162270.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 202.697
+  },
+  "hot": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 1915610.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 201.117
+  },
+  "lamps": {
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 222498.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 282.561
+  },
+  "gyro": {
+   "zero_off_10s": 0.0556316,
+   "zero_off_60s": 0.0270292,
+   "zero_off_900s": 0.00884622,
+   "longest_turn_ms": 1.16307,
+   "shift_rows": 485686.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 327.969
+  },
+  "chance:1": {
+   "back_after_a_storm_s": 17.3644,
+   "longest_turn_ms": 1.18786,
+   "shift_rows": 45445.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 205.214
+  },
+  "chance:2": {
+   "back_after_a_storm_s": 18.5839,
+   "longest_turn_ms": 1.18786,
+   "shift_rows": 38819.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 245.665
+  },
+  "chance:3": {
+   "back_after_a_storm_s": 18.5796,
+   "longest_turn_ms": 1.18786,
+   "shift_rows": 47818.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 245.665
+  },
+  "chance:4": {
+   "back_after_a_storm_s": 10.1772,
+   "longest_turn_ms": 1.18786,
+   "shift_rows": 57490.0,
+   "shift_rows_late": 0.0,
+   "shift_slack_us": 236.642
+  }
+ }
+}

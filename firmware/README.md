@@ -1,47 +1,106 @@
 # Firmware
 
-Microcontroller firmware: everything that is not a pixel. Not started, except for the list of the FPGA's registers, which the gateware writes. The
-microcontroller is an STM32G474 on board A (D-45). Design notes: [docs/processing.md](../docs/processing.md).
+The program of the STM32G474 on board A (D-45): everything that is not a pixel. It is plain C for the bare chip, without the chip maker's library or an operating system (D-86), and it
+runs on a computer too, against a simulated goggle. The finished program runs there as well, on a simulated chip. **No real chip has run it yet.** What the wearer gets from
+it, and what came out of the simulation: [docs/firmware.md](../docs/firmware.md).
 
 ## What it does
 
 | Function | Detail |
 |---|---|
-| Thermal core | FLIR Boson UART command protocol: configuration, flat-field correction, status |
-| Low-light sensors | IMX585 register setup over I2C, with the uppermost row first. Exposure and gain from the FPGA's light meter, 2 x 2 pixels at night (D-76) |
-| Screens | Start-up commands over I2C, turned by 180 degrees; supply sequencing enables |
-| FPGA | Bitstream load; registers and tables over SPI, listed in [`include/fpga_regs.h`](include/fpga_regs.h): 29,184 words of tables at every start, *47 ms* at 20 MHz. The I2C lines, supplies and resets of cameras and screens run through it too |
-| Calibration | The tables of this one goggle, made on a computer by [`gateware/model/tables.py`](../gateware/model/tables.py), stored in flash |
-| UI | Buttons or encoder: mode, brightness, boresight trim, near preset, illuminator |
-| IMU | Gyro over SPI. The noise reduction needs it for every picture: how far has each part of it moved? |
-| Battery | Fuel gauge readout for the signs in the picture |
-| Update | USB for firmware and FPGA bitstream |
+| Start and stop | Supplies, FPGA, tables, cameras, screens, thermal core, each when the one before is ready, and back in reverse. A part that fails is switched off and tried again, later each time |
+| FPGA | It loads itself from its own flash. Then registers and tables over SPI, listed in [`include/fpga_regs.h`](include/fpga_regs.h): *24,226 words* at every start by night, *47 ms*. The I2C lines, supplies and resets of cameras and screens run through it too |
+| Low-light sensors | IMX585 register setup over I2C, both cameras at once. Exposure and gain from the FPGA's light meter, 2 x 2 pixels at night (D-76), longer exposures while the head holds still (D-82) |
+| Motion sensor | 960 readings a second over SPI. The noise reduction needs them for every picture: how far has each part of it moved? They also tell when the goggle is flipped up |
+| Screens | Start-up and brightness over I2C, turned by 180 degrees; both supplies in turn. The screen boards keep the order of the supplies themselves (D-50) |
+| Thermal core | FLIR's serial commands: outer sync, flat field, the table for its temperature. Its output format is set once, with FLIR's own software over the USB-C socket, which leads to the core while the goggle runs |
+| Wearer | Three buttons, the line with the signs, five ways to show heat, near setting, trim, brightness (D-84) |
+| Infrared lights | Current and pulses for each, dimmed by the thermistor beside the flood light |
+| Battery | The pack's gauge over I2C, its voltage if the gauge is silent, warning at 30 minutes, orderly stop |
+| Settings | Kept in two pages of the flash, written a few seconds after a change. A battery that is pulled in the middle costs only the last one |
+| Update | Over the debug pads or the USB-C socket on the open bench. For the closed goggle it is still open (Q-93) |
+
+## Build it, try it, load it
+
+```bash
+pip install -r firmware/requirements.txt      # and from the package manager: gcc-arm-none-eabi libnewlib-arm-none-eabi verilator
+python3 firmware/build.py                     # build/goggle.elf and goggle.bin. Fetches ST's list of registers the first time
+python3 firmware/sim/run.py                   # all tests, two minutes; the first time five
+python3 firmware/sim/run.py dusk chip:start   # only these
+python3 firmware/check.py                     # seconds: does everything that is made from something else still fit?
+python3 firmware/tools/calibration.py calibration.bin   # this one goggle's own data
+```
+
+After a change to the program, the simulation or what the FPGA is like, run all tests again and commit `docs/simulation.json`; `check.py` and the workflow fail if it is older than the program.
+
+Loading goes over the debug pads TP11 to TP14 of board A. The program lies at the beginning of the flash, the calibration in its second half:
+
+```bash
+openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c "program firmware/build/goggle.elf verify" -c "program calibration.bin verify reset exit 0x08040000"
+```
+
+What the program says while it runs ("on", "left camera broken") goes into a ring in memory that OpenOCD, probe-rs and J-Link can read, laid out as SEGGER's RTT.
+
+## How it is laid out
+
+```text
+firmware/
+  app/        what the goggle does: goggle.c is the start, stop and order of all the rest
+  drivers/    FPGA, motion sensor, camera, screen, thermal core, battery gauge
+  port/       port.h: what app/ and drivers/ ask of the hardware. stm32g474/ answers it on board A
+  include/    fpga_regs.h, made by gateware/regs/make.py
+  tools/      calibration.py with goggle.toml, and letters.py, which draws the letters of the signs
+  sim/        the simulated goggle and its tests
+  docs/       simulation.json, their results
+```
+
+There is one endless loop. Between any two of its other jobs it looks whether something for the picture is due, and a look comes at least every *0.4 ms*. Interrupts only note when a picture begins and
+fetch the motion sensor's readings. When nothing is due the processor rests.
+
+**The calibration** is made by [`tools/calibration.py`](tools/calibration.py) from what is measured on the bench ([`tools/goggle.toml`](tools/goggle.toml), for now all guesses), from the
+[FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.
+The simulation takes invented ones from `sim/stand_in/` (D-87).
+
+## The simulated goggle
+
+`sim/world.*` holds the parts around the program: both cameras, screens, thermal core, lights, battery with its gauge, motion sensor, the wearer's head. Each keeps the times of the real one as far as its maker
+states them, and complains when it is treated wrongly. `sim/main.cpp` holds the tests. The FPGA in the middle is either a model, `sim/fpga_model.hpp`, or its real code (`sim/rtl.hpp`), all but the picture.
+
+`sim/chip.hpp` is an STM32G474 as far as this program uses it. [Unicorn](https://www.unicorn-engine.org/) runs the instructions. The rest is ours, after ST's
+[reference manual](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) and Arm's counts of cycles: clocks, flash with its waits and caches, interrupts,
+timers, serial lines with DMA, converters, watchdog and sleep. It complains about everything that the program does and that it doesn't know. `sim/run.py chip:start` and the others that begin with `chip:` use it.
+
+Held against calculations that were made before for the FPGA: every word of its tables, the drawing of the signs, and the shifts of the picture while a head stands, walks or turns.
 
 ## What the FPGA wants, and when
 
 | When | What |
 |---|---|
-| Once, after the bitstream | The tables of this goggle, the lists of bad pixels, the small picture with the signs ([`gateware/model/signs.py`](../gateware/model/signs.py) draws it) |
+| Once, after the bitstream | The tables of this goggle, the lists of bad pixels, the small picture with the signs ([`gateware/model/signs.py`](../gateware/model/signs.py) draws the same) |
 | A camera goes on | Bit 0 or 1 of `LINES`. The FPGA gives it supplies, reset and clock in the order that it needs and says after *110 ms*, in bit 16 or 17 of `I2C_WAITING`, that its lines may be used. Then the setup through the queue `I2C`, the end of standby, and 24 ms later bit 4 or 5 of `CTRL`, which starts its sync lines |
-| Every picture, on the interrupt | The shifts of 2 x 135 tiles with the number of the coming picture (0.5 ms on the line), worked out as in `Night.shifts` of [`gateware/sim/night.py`](../gateware/sim/night.py): whole pixels, and what is left over counts for the next picture. Then the two light meters, and a new exposure as one message to both cameras, so that both change in the same picture |
+| Every picture, on the interrupt | The shifts of 2 x 135 tiles with the number of the coming picture (0.5 ms on the line), worked out as in `Night.shifts` of [`gateware/sim/night.py`](../gateware/sim/night.py): whole pixels, and what is left over counts for the next picture. The first row of tiles is wanted when the picture begins, the others a row at a time, 1.9 ms apart. Then the two light meters, and a new exposure as one message to both cameras, so that both change in the same picture |
 | Head still on a dark night | Longer exposures (D-82): `HOLD` with the number of the coming picture, on the interrupt of each picture that the cameras shall not send. One before each that they send gives an exposure of two pictures, three in a row one of four. What the head turns meanwhile has to stay under a pixel of the night picture: two below *1.4 degrees per second* by the gyro, four below *0.7*. The shifts go on for every picture and stand for the middle of its exposure. `NR_MOST` begins at 2 and goes up by one with each long exposure, to 16 for two pictures and 8 for four: under clouds that leaves *a fifth less noise* after three of them than if the old average kept its weight |
-| Dusk | Cameras to 2 x 2 pixels with about 16 steps to an electron; bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back |
+| Dusk | Cameras to 2 x 2 pixels with about 16 steps to an electron; bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
 | A new minute, or a button | The letters that change, and where the signs stand: `SIGN_A` to `SIGN_B_RIGHT` |
 
 **The gyro's zero has to be measured again and again.** The simulation of the noise reduction assumes that it is known to 0.1 degrees per second. Its maker allows
 [1 as delivered, and 0.006 more for each degree of warming](https://cdn.sparkfun.com/assets/4/1/8/e/2/lsm6dsv16x.pdf). With 1 the average is still nearly as quiet, but
-what holds still smears over *5 to 6 pixels*, a quarter of a degree.
+what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion.c` learns it while the goggle is worn: in the simulation it is known to *0.06* after ten seconds and to *0.03* after a minute.
 
-**Set `UCPD1_DBDIS` in `PWR_CR3` first of all.** PB6 (`CORE_EN`) and PB4 (`JTAG_TDO`) are the microcontroller's USB-C pins as well, and it pulls them down
-[while PA9 and PA10 are high](https://community.st.com/t5/stm32-mcus-products/disabling-the-pull-down-on-pb6-ucpd1-cc1-via-pa9/m-p/57998), which on board A is the serial line to the FPGA at rest.
+## Traps
 
-## Planned layout
+- **Set `UCPD1_DBDIS` in `PWR_CR3` first of all.** PB6 (`CORE_EN`) and PB4 (`JTAG_TDO`) are the microcontroller's USB-C pins as well, and it pulls them down
+  [while PA9 and PA10 are high](https://community.st.com/t5/stm32-mcus-products/disabling-the-pull-down-on-pb6-ucpd1-cc1-via-pa9/m-p/57998), which on board A is the serial line to the FPGA at rest.
+- **`SYS_PG` and `CDONE` come at 1.8 V,** too little for an input of this chip to be sure of a high level. Both are measured with a converter instead.
+- **The settings lie beside the calibration,** in the second half of the flash. While a page of the settings is erased, 22 ms, reading the calibration would stop the processor. So whatever reads it waits.
+- **The chip's own faults** that matter here are in ST's [errata sheet](https://www.st.com/resource/en/errata_sheet/es0430-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf); `port/stm32g474/board.c` says where it goes round one.
 
-```text
-firmware/
-  include/    fpga_regs.h, made by gateware/regs/make.py
-  app/        application
-  drivers/    boson, imx585, screen, fpga, gauge, imu
-  tests/      host-side unit tests (protocol encode and decode, calibration storage)
-  tools/      PC-side scripts for calibration and register access
-```
+## What real parts have to show
+
+| Assumed | Where it stands |
+|---|---|
+| The motion sensor's X looks to the wearer's right, its Y forward; its readings are 1.5 ms old (Q-94) | `tools/goggle.toml` |
+| The second picture that a camera sends after a message is the first with the new exposure (Q-96) | `DELAY` in `app/light.c` |
+| The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |
+| The screen starts at -40 °C (Q-77) and bears one picture that is 89 µs longer or shorter at dusk and dawn (Q-86) | |
+| The FPGA has loaded itself *0.25 s* after its supplies came, the thermal core sends its first picture *3 s* after its own | `sim/fpga_model.hpp`, `sim/world.cpp` |

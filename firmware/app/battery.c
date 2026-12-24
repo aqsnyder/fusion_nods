@@ -23,6 +23,12 @@ static float by_volts(float v) {
     return 1;
 }
 
+/* A number that moves all the time catches the eye. So above an hour it goes in steps of ten minutes */
+static int in_steps(int shown, int m) {
+    int step = m > 60 ? 10 : 1;
+    return shown < 0 || m - shown >= step || shown - m >= step ? m - m % step : shown;
+}
+
 void battery_poll(void) {
     gauge_poll();
     if (port_now() - since < EVERY) return;
@@ -33,7 +39,7 @@ void battery_poll(void) {
     bool knows = gauge.there && gauge.percent >= 0;
     float share = knows ? gauge.percent * 0.01f : by_volts(volts);
     battery.share = knows ? share : battery.share + (share - battery.share) / 16;
-    battery.minutes = knows ? gauge.minutes : -1;
+    battery.minutes = knows && gauge.minutes >= 0 ? in_steps(battery.minutes, gauge.minutes) : -1;
     battery.low = !battery.usb && (battery.minutes >= 0 ? battery.minutes <= WARN : battery.share < (battery.low ? 0.08f : 0.06f));
     empties = !battery.usb && v < EMPTY ? empties + 1 : 0;
     battery.empty = empties > SURE;
