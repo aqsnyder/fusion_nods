@@ -116,6 +116,8 @@ has a table with the result of each tool. What a passing package needs, learnt o
 
 The drawings that `kicad-assembly` makes show all of them.
 
+Left for the same time: on `sensor-board` the stand-in for the image sensor is 2.0 mm high where the real one has 2.62 (`gen/mklib.py`, `tools/standins.py`), and the text in its footprint still asks for a comparison that is done.
+
 Two more things that the tools do not say by themselves:
 
 - Some connectors want no other copper under their contacts. KiCad's footprints leave that out: read the maker's drawing

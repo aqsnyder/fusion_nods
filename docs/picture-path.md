@@ -26,6 +26,7 @@ thermal core, screens and memory keep the times of the real ones. No FPGA has ru
 | Does everything appear where it is? | **Within 0.15 mrad** on average (rms), a third of a screen pixel, in all three colours. At the left and right edge, where the longer lens bends the picture most, up to *1 mrad* |
 | Is the picture right? | It agrees with the exact calculation to *half a brightness step* of 255. No pixel is missing |
 | What if the thermal core stops? | Heat goes away and the low-light picture stays, bit for bit (SYS-4) |
+| What if a camera stops? | Its eye shows the heat alone, and the other eye loses nothing. The same while a camera starts: its first 8 pictures aren't steady yet, so they are not shown (D-99) |
 | Do cameras and screens start in the right order? | **Yes.** No line to a camera is ever above the camera's supply, whatever the microcontroller does (D-79) |
 
 ## What the wearer would see
@@ -97,13 +98,13 @@ turned, so the wearer still sees 60 pictures a second. The same place as above u
 - **The cameras can't be left without a start.** When the memory has nothing to show, or after three pictures left out in a row, the FPGA starts them whatever it was asked for.
 - **It takes hardly anything of the chip:** *600 logic cells*, no memory. Bit for bit the FPGA does what the exact calculation says, also when the memory fails in the middle of a long exposure.
 
-Whether the IMX585 goes along has to be tried. Sony describes this way of exposing longer in the data sheets of two of its sisters (Q-90).
+Whether the IMX585 goes along has to be tried. Sony describes this way of exposing longer in the data sheets of two of its sisters, but not in the IMX585's own (Q-90).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  C[Camera<br/>3840 x up to 2160] --> K[bad pixels, noise<br/>reduction, gain, tone]
+  C[Camera<br/>3840 x up to 2160] --> X[picture cut out of<br/>what the camera sends] --> K[bad pixels, noise<br/>reduction, gain, tone]
   M[(LPDDR4: average of the<br/>last night pictures)] <-.-> K
   K --> R[(newest rows,<br/>up to 63)]
   T[Thermal core<br/>640 x 512] --> A[contrast] --> H[laid over<br/>the camera's pixels] --> R
@@ -115,6 +116,8 @@ flowchart LR
 
 - **One clock for everything**, 148.5 MHz, twice the cameras' own. A counter in the FPGA starts the cameras, the thermal core and both screens
   in every frame (D-44), so nothing drifts and nothing waits for the next frame.
+- **The picture is cut out** of what a camera sends, because it sends more: rows about itself, dark rows and a margin. By Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf)
+  the picture begins 49 rows after the start signal. Every camera picture also carries the exposure and the mode it was taken with, and the FPGA keeps them for the microcontroller to read.
 - **The lens correction** works out 24 values in every clock for each eye, each from 4 x 4 camera pixels. Where they lie comes from a table with a point
   every 64 pixels, one table for each colour and eye. It also holds everything that is crooked in this one goggle, so the alignment of
   the two eyes (REG-1, DSP-6) costs nothing more.
@@ -207,12 +210,12 @@ If neither lens is any good, others can take their place. "Shorter" is against a
 
 - **Whether the logic is fast enough on the chip.** At most *8 logic cells* stand one behind the other between two registers, in 6.7 ns. Only Efinix's Efinity
   can lay it out and say how much time is left. The tool is [free after registering](https://www.efinixinc.com/products-efinity.html).
-- **The links and the memory chip.** The simulation begins behind the camera's receiver, ends before the screen's transmitter, and has a simple memory in place of the LPDDR4 and its
+- **The links and the memory chip.** The simulation begins where the camera's receiver hands over what the camera sent, ends before the screen's transmitter, and has a simple memory in place of the LPDDR4 and its
   controller, with pauses like the real one's. The links are Efinix's own cores,
   counted with the numbers from their guides ([receiver](https://www.efinixinc.com/docs/mipi-2-5g-csi2-rx-core-ug-v1.0.pdf),
   [transmitter](https://www.efinixinc.com/docs/mipi-2-5g-dsi-tx-core-ug-v1.0.pdf)).
-- **Real sensors.** Their noise and their timing are made up from data sheets. The IMX585's own needs an agreement with Sony; its row times come from
-  a [public Linux driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com).
+- **Real sensors.** Their noise and their timing are made up from data sheets. The simulated cameras send row for row what the IMX585's own [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) shows. How long a row
+  lasts comes from a [public Linux driver](https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com).
 - **The night itself.** The simulated scene is far away and holds still, but for the boar. Trees in the wind, rain and the ground under one's feet are left for the first camera on a helmet.
 
 The full numbers: [simulation](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/docs/simulation.json),

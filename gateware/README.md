@@ -8,7 +8,7 @@ day and by starlight. No FPGA has run it.** What came out, with pictures:
 
 | | |
 |---|---|
-| The picture | camera corrections with a list of bad pixels and a 2 x 2 night mode, noise reduction over several night pictures (the only user of the LPDDR4), longer exposures while the head is still, store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, signs for the wearer, screen timing, frame counter, light meter, the microcontroller's way in |
+| The picture | the picture cut out of all that a camera sends, camera corrections with a list of bad pixels and a 2 x 2 night mode, noise reduction over several night pictures (the only user of the LPDDR4), longer exposures while the head is still, store of camera rows, lens correction per colour, heat with contrast control and outline, five display modes, signs for the wearer, screen timing, frame counter, light meter, the microcontroller's way in |
 | The slow lines that board A leads through the FPGA because they are 1.8 V | I2C to cameras and screens, their supplies and resets, the thermal core's serial line, sync and reset, the lights' pulses, the interrupt to the microcontroller |
 | The first design | a small one of its own, which the FPGA always loads before this one. It lets the microcontroller write the FPGA's flash, and has the FPGA load one of two big designs (D-90). 197 of the chip's 172,800 cells. It is simulated together with [the firmware's updates](../firmware/README.md#updates) |
 | Not written | a correction for every single pixel, in case a warm sensor needs it (Q-87) |
@@ -37,13 +37,14 @@ The workflow `gateware` does the first, second and fourth for every pull request
 ```text
 gateware/
   rtl/            the design, one folder per block
+    csi_rx/         behind each camera's receiver: which rows and columns are the picture, dark rows when a camera sends none, what the camera says about itself
     correct/        bad pixels, black level, hot pixels, night filter, gain, tone table, light meter; 2 x 2 pixels at night
     calm/           noise reduction at night: fetches the average of the last pictures from where the head has moved it, adds the new one, smooths
     lens_map/       store of the newest camera rows, and the lens correction for each eye and colour
     thermal/        capture of the core's pixels, contrast, laying heat over the camera's pixels, outline
     fusion/         mixing low light and heat by a table for each mode, round field of view, signs for the wearer
     genlock/        the frame counter that starts cameras, thermal core and screens
-    control/        the slow lines: the order in which a camera comes up, I2C, the lights' pulses
+    control/        the slow lines: the order in which a camera comes up, I2C and when a camera may hear it, the lights' pulses
     dsi_tx/         a finished row in the order in which the screen's two halves want it
     regs/           settings and tables from the microcontroller, over SPI
     top/            one eye, both eyes, and the whole FPGA but for Efinix's own cores
@@ -68,8 +69,11 @@ gateware/
   the eyepieces. The simulation runs a second goggle beside the first, with two unequal lenses and one brighter screen, so that nothing holds for the first one only.
 - **Cameras and screens go down the view at the same pace,** because the FPGA keeps only the newest rows. With a lens that draws small the cameras read fewer rows (`CAM_ROWS`, D-93). With one that draws large the
   screens leave out some above and below (`SCR_SKIP`) and pause for longer between two pictures (`SCR_ROW`, D-98). `choose` in `model/tables.py` finds all three for each goggle.
-- **By day the FPGA wants one camera row more above and one below,** because each pixel is corrected by its neighbours. A camera's rows can only be chosen four at a time, so it sends two more on either side.
-  The receivers, still to be written, leave out the first and the last.
+- **The FPGA goes by its own start signal, never by a camera's** (D-99). `csi_rx/` counts a camera's rows from there and knows them by their kind, as Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf)
+  lays them out (page 36 for all pixels, page 38 for 2 x 2). What it cuts away stands in `CAM_SKIP`. When a row doesn't come in time, a dark one takes its place, so that the heat and the other eye go on.
+- **By day the FPGA wants one camera row more above and one below,** because each pixel is corrected by its neighbours. A camera that sends all its rows has a margin round its picture for that. One that sends a window can only
+  choose its rows four at a time, so it sends two more on either side, and `csi_rx/` leaves out the first and the last.
+- **A picture of a camera that has just started isn't shown,** the first 8 by Sony's data sheet. The light meter and the noise reduction don't go by them either.
 - The register map is one set of files that makes both the RTL and the firmware's header.
 - Each block runs in simulation before it is used on hardware.
 - Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).

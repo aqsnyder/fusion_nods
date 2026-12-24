@@ -177,6 +177,10 @@ noise in clear starlight, and *1.4* instead of *0.6* times under clouds: trees a
 **This page and the study used to be too hopeful.** They expected a few tens of electrons at a quarter moon and a few in starlight. It is about 5 and 1, so noise
 reduction is needed from the first build (Q-13). In clear starlight it is worth *8 times* the light, and *20 times* with longer exposures while the head is still.
 
+**A warm camera sees a little less.** In a warm sensor electrons come up without any light. ZWO has [measured](https://www.zwoastro.com/product/asi585mc-mm-pro/) 0.12 a second in a pixel of this one at 20 °C, and 0.51 at 30 °C.
+*On a night of 20 °C our sensor is at 41 °C. That adds 0.15 electrons to the 1.0 of clear starlight, and 3 % to the noise. On a night of 35 °C it is at 56 °C, and they are 0.9, nearly as many as the
+starlight brings, with 15 % more noise.* Noise reduction averages that away too, but not what differs from one pixel to the next (Q-87).
+
 It is not an image tube, which makes better use of the night the darker it is: [how much, against the AN/PVS-31A](pvs-31a.md#in-the-dark).
 
 **At night the cameras add 2 x 2 pixels, and nothing moves.** The FPGA lays each of these larger pixels over the four places it stands for, so the tables that put
@@ -186,7 +190,8 @@ turned meanwhile (D-77), and this adds 0.09 ms. It also adds up the brightness o
 ## Two sensors (final unit)
 
 Both sensors run from one sync source so both eyes see the same instant (LL-5, Q-7). In the goggle that source is the FPGA: it drives
-`XVS` and `XHS` of both sensors, and times the displays and the thermal core from the same counter (D-44).
+`XVS` and `XHS` of both sensors, and times the displays and the thermal core from the same counter (D-44). A camera's first 8 pictures aren't
+steady yet, so they are not shown, and when one camera sends nothing, the heat goes on in both eyes (D-99).
 
 ## Board B
 
@@ -197,7 +202,8 @@ to the sensor on the bench, once, and the two stay together as one camera module
 
 ![Board B, front and back](assets/img/boards/sensor-board.png)
 
-- The IMX585's pin list is public, so Sony's non-disclosure agreement is not needed for the board (D-42).
+- Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) for the colour version is public, so its non-disclosure agreement is not needed for the board (D-42). Lands,
+  supplies and their order agree with it. Only the list of all registers is missing there.
 - One small buck and two LDOs make its three supplies, and parts on the board, not firmware, keep Sony's order (D-43).
 - Both sensors are sync slaves of the FPGA (D-44).
 - It gives off *1.0 W* at full rate and needs the camera cell as its heat sink: *55 °C* at the sensor when clamped to a cell at 45 °C,
@@ -249,7 +255,8 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 
 The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first), [and how](evening.md)).
 
-- [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
+- [ ] Module streams over CSI-2 into the dev kit at the crop and binning above. The FPGA counts the rows of every picture and reads out of it which exposure and mode it was taken with
+  ([bench](bench.md#the-first-time-on)).
 - [ ] Black level and bad pixels characterised, and the sensor's own pattern when it is 55 °C warm (Q-87).
 - [ ] The camera's rows timed by the FPGA's 148.5 MHz (D-74): all of them at 60 Hz, then only those that are shown, each read more slowly (D-93, Q-98).
 - [ ] Both lenses measured: how large they draw, how sharp they are, by daylight and by the illuminator's, and how wide their heads are (Q-34).

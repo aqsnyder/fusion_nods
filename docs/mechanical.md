@@ -224,6 +224,7 @@ Largest effect first.
 | Clearance to helmet, mount and face | *13 mm to the brim, 2.6 mm to the nose*, from a modelled helmet on one medium head | The [printed goggle](try-on.md) on the real helmet (Q-32) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series. The [two that are bought](low-light.md#the-lens) are as long, but their heads are 20 mm wide | The lens in hand (Q-34) |
+| Image sensor | 2.0 mm high, its picture 1.5 mm above the board. Sony's drawing, read since, says 2.62 ±0.2 and 0.92 ±0.1, so the camera cell gets a deeper room for it (Q-50) | The [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) |
 | Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
 | Battery socket and plug | Lengths and masses by the maker's tables, whose letters no public page explains | The maker's drawings, before the bridge and the battery tray are cut (Q-72) |
 | Temperatures | Calculated | A heater and thermocouples in the machined housing |

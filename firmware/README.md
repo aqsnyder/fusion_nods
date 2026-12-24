@@ -9,8 +9,8 @@ it, how an update goes in, and what came out of the simulation: [docs/firmware.m
 | Function | Detail |
 |---|---|
 | Start and stop | Supplies, FPGA, tables, cameras, screens, thermal core, each when the one before is ready, and back in reverse. A part that fails is switched off and tried again, later each time |
-| FPGA | It loads a small first design from its own flash, and then the big one that it is told to (D-90). Then registers and tables over SPI, listed in [`include/fpga_regs.h`](include/fpga_regs.h): *24,226 words* at every start by night, *47 ms*. The I2C lines, supplies and resets of cameras and screens run through it too |
-| Low-light sensors | IMX585 register setup over I2C, both cameras at once. Exposure and gain from the FPGA's light meter, 2 x 2 pixels at night (D-76), longer exposures while the head holds still (D-82) |
+| FPGA | It loads a small first design from its own flash, and then the big one that it is told to (D-90). Then registers and tables over SPI, listed in [`include/fpga_regs.h`](include/fpga_regs.h): *24,402 words* at every start by night, *47 ms*. The I2C lines, supplies and resets of cameras and screens run through it too |
+| Low-light sensors | IMX585 register setup over I2C, both cameras at once. They fall asleep before their signals or supplies go, as Sony asks (D-99). Exposure and gain from the FPGA's light meter, 2 x 2 pixels at night (D-76), longer exposures while the head holds still (D-82) |
 | Motion sensor | 960 readings a second over SPI. The noise reduction needs them for every picture: how far has each part of it moved? They also tell when the goggle is flipped up |
 | Screens | Start-up and brightness over I2C, turned by 180 degrees; both supplies in turn. The screen boards keep the order of the supplies themselves (D-50) |
 | Thermal core | FLIR's serial commands: outer sync, flat field, the table for its temperature. Its output format is set once, with FLIR's own software over the USB-C socket, which leads to the core while the goggle runs |
@@ -119,7 +119,8 @@ words may stand in place of those bytes, such as `"rows high"`: `calibration.py`
 ## The simulated goggle
 
 `sim/world.*` holds the parts around the program: both cameras, screens, thermal core, lights, battery with its gauge, motion sensor, the wearer's head. Each keeps the times of the real one as far as its maker
-states them, and complains when it is treated wrongly. `sim/main.cpp` holds the tests. The FPGA in the middle is either a model, `sim/fpga_model.hpp`, or its real code (`sim/rtl.hpp`), all but the picture.
+states them, and complains when it is treated wrongly. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf). `sim/main.cpp` holds the tests. The FPGA in the middle is either
+a model, `sim/fpga_model.hpp`, or its real code (`sim/rtl.hpp`), all but the picture: of that the simulated cameras send only the beginning of each row, and what they write into every picture about themselves.
 
 `sim/chip.hpp` is an STM32G474 as far as this program uses it. [Unicorn](https://www.unicorn-engine.org/) runs the instructions. The rest is ours, after ST's
 [reference manual](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) and Arm's counts of cycles: clocks, flash with its waits and caches, interrupts,
@@ -135,10 +136,11 @@ Held against calculations that were made before for the FPGA: every word of its 
 | When | What |
 |---|---|
 | Once, after the bitstream | The tables of this goggle, the lists of bad pixels, the small picture with the signs ([`gateware/model/signs.py`](../gateware/model/signs.py) draws the same) |
-| A camera goes on | Bit 0 or 1 of `LINES`. The FPGA gives it supplies, reset and clock in the order that it needs and says after *110 ms*, in bit 16 or 17 of `I2C_WAITING`, that its lines may be used. Then the setup through the queue `I2C`, the end of standby, and 24 ms later bit 4 or 5 of `CTRL`, which starts its sync lines |
-| Every picture, on the interrupt | The shifts of 2 x 135 tiles with the number of the coming picture (0.5 ms on the line), worked out as in `Night.shifts` of [`gateware/sim/night.py`](../gateware/sim/night.py): whole pixels, and what is left over counts for the next picture. The first row of tiles is wanted when the picture begins, the others a row at a time, 1.9 ms apart. Then the two light meters, and a new exposure as one message to both cameras, so that both change in the same picture |
+| A camera goes on | Bit 0 or 1 of `LINES`. The FPGA gives it supplies, reset and clock in the order that it needs and says after *110 ms*, in bit 16 or 17 of `I2C_WAITING`, that its lines may be used. Then the setup through the queue `I2C`, the end of standby, and 24 ms later bit 4 or 5 of `CTRL`, which starts its sync lines. The FPGA keeps its first 8 pictures to itself (`CAM_SKIP`) |
+| A camera goes off, or changes between all pixels and 2 x 2 | First the message that puts it to sleep. When that has left the queue, the picture that it is sending needs up to 17 ms to go out. Only then bit 4 or 5 of `CTRL`, and to switch it off bit 0 or 1 of `LINES` after that (`TIRED`, `HEARS` and `DOZES` in [`app/cameras.c`](app/cameras.c)) |
+| Every picture, on the interrupt | The shifts of 2 x 135 tiles with the number of the coming picture (0.5 ms on the line), worked out as in `Night.shifts` of [`gateware/sim/night.py`](../gateware/sim/night.py): whole pixels, and what is left over counts for the next picture. The first row of tiles is wanted when the picture begins, the others a row at a time, 1.9 ms apart. Then the two light meters, and a new exposure as one message to both cameras, so that both change in the same picture. `SENT_LEFT` and `SENT_RIGHT` say how many rows came: the light meter only goes by an eye whose picture has come, and a camera that sends nothing for half a second is started afresh |
 | Head still on a dark night | Longer exposures (D-82): `HOLD` with the number of the coming picture, on the interrupt of each picture that the cameras shall not send. One before each that they send gives an exposure of two pictures, three in a row one of four. What the head turns meanwhile has to stay under a pixel of the night picture: two below *1.4 degrees per second* by the gyro, four below *0.7*. The shifts go on for every picture and stand for the middle of its exposure. `NR_MOST` begins at 2 and goes up by one with each long exposure, to 16 for two pictures and 8 for four: under clouds that leaves *a fifth less noise* after three of them than if the old average kept its weight |
-| Dusk | Cameras to 2 x 2 pixels with about 16 steps to an electron; bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
+| Dusk | Cameras to sleep, then to 2 x 2 pixels with about 16 steps to an electron; bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
 | A new minute, or a button | The letters that change, and where the signs stand: `SIGN_A` to `SIGN_B_RIGHT` |
 
 **The gyro's zero has to be measured again and again.** The simulation of the noise reduction assumes that it is known to 0.1 degrees per second. Its maker allows
@@ -163,7 +165,7 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 |---|---|
 | The IMX585 reads a window of its rows as its sister IMX678 does, and each row more slowly (Q-98) | `shape` in `drivers/camera.c` |
 | The motion sensor's X looks to the wearer's right, its Y forward; its readings are 1.5 ms old (Q-94) | `tools/goggle.toml` |
-| The second picture that a camera sends after a message is the first with the new exposure (Q-96) | `DELAY` in `app/light.c` |
+| The second picture that a camera sends after a message is the first with the new exposure, as its data sheet says (Q-96) | `DELAY` in `app/light.c` |
 | The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |
 | The screen starts at -40 °C (Q-77) and bears one picture that is about 0.1 ms longer or shorter at dusk and dawn (Q-86) | |
 | The FPGA loads its first design in *0.15 s* and a big one in *0.25 s*, the thermal core sends its first picture *3 s* after its supply | `sim/titanium.hpp`, `sim/world.cpp` |

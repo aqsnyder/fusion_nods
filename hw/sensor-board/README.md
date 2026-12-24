@@ -32,7 +32,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
   [StarlightEye](https://github.com/will127534/StarlightEye), an open-hardware IMX585 camera by Will Whang (MIT licence). It agrees pin for
   pin with Sony's table in the data sheet that
   [Khadas publishes](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf). The land pattern
-  is StarlightEye's as well; it is not yet checked against Sony's package drawing (Q-50).
+  is StarlightEye's as well and agrees with the package drawing on page 54 (Q-50). So do supplies, capacitors and pull-ups with Sony's own circuit on page 46.
 - **Supplies.** 3.8 V comes from board A.
 
   | Rail | Regulator | Sensor's highest current |
@@ -68,8 +68,10 @@ lower than in model v0.4, because the vias of the camera pairs need the room abo
 1. Hold `INCK`, `XVS`, `XHS`, `XCLR`, `SCL` and `SDA` low or floating while the board is off. No input may stand more than
    0.3 V above the sensor's own 1.8 V.
 2. Raise `CAM_EN`, wait 100 ms, release `XCLR`. The clock may start 1 us later, I2C 20 us after that.
-3. Leave standby, wait 24 ms, then send `XVS` and `XHS`.
-4. To switch off, take `CAM_EN` low and **keep 3.8 V on for another 0.2 s**. If 3.8 V goes first, the rails fall together.
+3. Leave standby, wait 24 ms, then send `XVS` and `XHS`. `XHS` falls together with `XVS` or a moment after it, never before, and each stays low for 0.11 us or more. The first 8 pictures
+   aren't steady.
+4. To switch off, or to change between all pixels and 2 x 2, put the sensor into standby **first** and let the picture that it is sending go out. Only then stop `XVS` and `XHS`.
+5. Then `XCLR` low, `INCK` and all other inputs low, `CAM_EN` low, and **keep 3.8 V on for another 0.2 s**. If 3.8 V goes first, the rails fall together.
 
 *Simulated* order, over the spread of the parts: on, 1.1 V stands at 1.4 ms, 1.8 V at 4 to 22 ms, 3.3 V at 14 to 51 ms. Off, 3.3 V is under
 10 % after 18 ms, 1.8 V falls at 11 to 38 ms and 1.1 V at 48 to 171 ms. In the slowest corner, with no load at all, the last of
@@ -96,11 +98,14 @@ The board gives off *1.0 W* at Sony's highest currents, and **it needs the camer
 
 So never run it bare on the bench at full rate for long. In the goggle model the cell bears on the board's whole
 front face around the sensor, 189 mm2, through a 0.1 mm insulating thermal film. Don't leave the film out: there are live tracks under
-the solder mask there. The real temperature is still to be measured (Q-52). A hot sensor is also a noisy one: dark current roughly doubles every *6 to 8 °C*.
+the solder mask there. The real temperature is still to be measured (Q-52). A hot sensor is also a noisy one: by [ZWO's measurement](https://www.zwoastro.com/product/asi585mc-mm-pro/)
+its dark current doubles every 5 °C ([what that costs at night](https://aqsnyder.github.io/fusion_nods/low-light.html#what-to-expect-at-night)).
 
 ## Assembly
 
-- **The sensor takes one reflow only,** and its cover glass 245 °C at most. Solder the back first, the sensor last.
+- **The sensor takes one reflow only,** within 72 hours after its dry bag was opened. Preheat 60 to 120 s at 150 to 180 °C, then 10 to 30 s above 230 °C, peak 240 ±5 °C. Its cover glass bears 245 °C at most.
+  Solder the back first, the sensor last. If it lay open for longer, bake it once, 24 hours at 125 °C.
+- **No X-ray of the sensor,** nor of a board that carries it: that can damage it. So the solder joints under it can't be looked at. A bare board with a sensor only laid on shows whether the lands fit.
 - Keep the protective tape on the glass until the board is on its cell, and work clean.
 - Hand soldering the sensor is not possible: 122 lands under the package.
 
@@ -113,10 +118,12 @@ the solder mask there. The real temperature is still to be measured (Q-52). A ho
 
 ## Before an order
 
-- [ ] Land pattern and pin 1 against Sony's package drawing (Q-50).
+- [x] Land pattern and pin 1 against Sony's package drawing: they agree, 2026-12-24 (Q-50).
+- [ ] One sensor laid on a bare board, before one is soldered.
 - [ ] The fab's six-layer stack-up, and the two pair widths from it (Q-53).
 - [ ] Prices and stock. None were checked, and nothing was ordered. Where to buy the bare sensor is open (Q-54).
 - [ ] U3 and U4 against TI's own CAD file. U2 was compared on 2026-12-22 and matches in pads and pins. TI's files may not be
   published, so the footprints here stay our own drawings; the results of all boards go into `hw/lib/CHECKED.md`.
-- [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights.
+- [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights. U1's is 2.0 mm high and the real sensor 2.62 ±0.2 mm, so the camera cell needs a deeper room for it
+  ([next version of the model](../../mechanical/ONSHAPE.md#left-for-the-next-version)).
 - [ ] Finish and colours in `fab-rules.toml` (ENIG, matte black mask) are proposals.

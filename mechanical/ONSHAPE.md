@@ -107,6 +107,9 @@ After a change to the model or a board: run `export.py`, `helmet.py --check`, `t
   Found while the carrier was made ready for printing (2026-12-24).
 - **Low-light lens FN-303:** the head is 18 mm wide here and 20 mm on both lenses that are bought (D-97). The camera cell FN-121, its nut FN-122, the window with its cap FN-129 and the O-rings FN-318 and FN-347 have to
   grow by about 2 mm, once a lens has been measured (Q-34). It is also still called "6 mm f/1.0" in `goggle.fs`, `section.py`, `bom/goggle-parts.csv`, `docs/viewer/views.js` and `docs/viewer/build-order.json`.
+- **Image sensor on board B:** by the package drawing in Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 54, read 2026-12-24) it is 2.62 ±0.2 mm high, here 2.0. The camera cell's
+  room for it ends 2.6 mm above the board, so the cell would stand on the cover glass. Make it 3.2 mm: 0.8 mm of the cell's rear plate are left behind the lens. The picture falls 0.92 ±0.1 mm above the board, where
+  `lens_front` in `layout.py` assumes 1.5, so the lens stands 0.6 mm further back. Board B's stand-in in `hw/tools/standins.py` gets the same height.
 
 ## Version log
 

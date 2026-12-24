@@ -229,7 +229,8 @@ Never plug or unplug anything while the kit or a supply is on. One step works be
    design. The program finds it and says so.
 5. **The screen,** by the lists of the [adapter](https://github.com/aqsnyder/fusion_nods/blob/main/hw/screen-adapter/README.md#first-power-up) and of [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md#first-power-up): both boards first, the screen last. A still
    picture, then the signs.
-6. **The camera.** Its sync pads are measured before their wires go on. First all its rows, then only those that are shown (Q-98).
+6. **The camera.** Its sync pads are measured before their wires go on. First all its rows, then only those that are shown (Q-98). The FPGA says at once whether the camera does what it was told. It counts the rows
+   of every picture, 2,180 by day and 1,090 with 2 x 2 pixels, and reads out of it the exposure, the way round and the mode with which it was taken. A debugger shows them as `sent` and `taken` in `status`, in `app/picture.c`.
 7. **The thermal core,** by the [list of board C](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md#bring-up-in-this-order): the empty board, the board on the kit, the core last.
 8. **An update** of the program, with a Pico as the adapter and table 7 (Q-97).
 
@@ -325,4 +326,4 @@ through either lens.
 | **Whether it takes the start of each row from outside** | The module has a clock of its own. Between two StarlightEye boards, each with its own clock too, [it works](https://github.com/will127534/StarlightEye/wiki/IMX585-Camera-Clock-Synchronization-Guide): led by both lines, their pictures were nearly the same. If this module only takes the start of each picture, its rows drift by up to *1.7 µs* until the next one, and the FPGA reads a row 1.0 µs after its last pixel has come. Then that wait has to grow: `MARGIN` in [`tables.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/model/tables.py) |
 | **The screen's lanes** | Whether *0.9 Gbit/s* on each arrives clean through three plugs and a cable. On paper the adapter's copper is right: 97 to 98 ohm |
 | **The SPI over a header and 10 cm of wire** | Whether it runs at 21 MHz. If not, the program can halve that |
-| **The camera's rows** | Whether it reads only those that are shown (Q-98) |
+| **The camera's rows** | Whether it reads only those that are shown (Q-98), and in which row such a picture begins. The FPGA counts them, and which it takes is a number in the calibration (`CAM_SKIP`) |

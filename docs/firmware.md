@@ -55,8 +55,8 @@ What is set stays, also when the battery is taken out.
 | **Down again after that** | It goes on by itself. The infrared light stays off | A picture after *1.8 s* |
 | **Left on a table for ten minutes** | It goes off, unless it runs on USB | After 598 s |
 | **The battery is changed** while it was on | It goes on by itself with the next one, as it was set | A picture after *1.2 s* |
-| **Dusk and dawn** | The cameras begin or stop adding 2 x 2 pixels (D-76), once each way | Dark for *73 ms* |
-| **Out of daylight into a dark room** | Exposure, gain and the FPGA's brightness follow together | Right again after *0.64 s* |
+| **Dusk and dawn** | The cameras begin or stop adding 2 x 2 pixels (D-76), once each way. For that they have to fall asleep, and after waking their first 8 pictures aren't steady (D-99) | The low light is away for *0.22 s*, the heat stays |
+| **Out of daylight into a dark room** | Exposure, gain and the FPGA's brightness follow together | Right again after *0.8 s* |
 | **A shot, or another flash** | One bright picture alone doesn't count, so those after it are no darker | Eight flashes, each a thousand times as bright as the scene: no change |
 | **The head holds still in the dark** | Exposures of two or four pictures (D-82), and back as soon as it moves | Four pictures all the time at rest, one all the time when the head moves |
 | **In aim mode** | The thermal core has to wait with its own corrections, which freeze the heat for a moment (THM-6) | |
@@ -64,7 +64,7 @@ What is set stays, also when the battery is taken out.
 | **Half an hour of battery left** | The battery's sign blinks | At 30 minutes |
 | **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
 | **Too hot** | The infrared lights dim by their own sensor from 70 °C on, the screens step by step from 10 °C below their limit | In air of 30 °C both lights settle at *79 °C* and half their power |
-| **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION | A screen is back after *2 to 3 s*, the whole goggle after a fault of the FPGA in *2 s* |
+| **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION. Without a camera both eyes still get the heat | A screen is back after *2 to 3 s*, the whole goggle after a fault of the FPGA in *2 s* |
 
 Switched on by hand it shows a picture for ten seconds even if it hangs flipped up, because whoever presses the buttons wants to see something.
 
@@ -118,13 +118,14 @@ turning when all the wobbling of a head is averaged out must be the sensor's own
 ## How it was tried
 
 There are three simulated goggles, each with its cameras, screens, thermal core, lights, battery, motion sensor and a wearer's head. They complain when something is done to a part that its maker doesn't
-allow, such as a supply taken away too early.
+allow, such as a supply taken away too early. The cameras go by Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf): the program of before 2026-12-24 took their signals away
+while they were awake, and that was found like this.
 
 | Simulated goggle | What it is for |
 |---|---|
 | The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
-| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,337 things happen, within *0.01 ms*, and all 24,226 words of the FPGA's tables agree |
-| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,337 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
+| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,425 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *2 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
+| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,425 things happen, never more than *4 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
 The version for the [bench](bench.md#what-is-different-from-the-goggle), where the chip sits on a bought board without a battery and with one eye, runs in the third: from its first start to an update.
@@ -161,5 +162,5 @@ All of this is a simulation, and its parts behave as their makers describe them,
   with [the bench's program and wires](bench.md).
 - **The screens' start-up commands and most of the camera's** come from data sheets that may not be passed on. They stay out of the repository and are added when the calibration of a goggle is made (D-87).
   The simulation uses stand-ins.
-- How the motion sensor lies on the board (Q-94), whether the buttons' times and the angle of the flip suit a wearer (Q-95), and from which picture on a camera uses a new exposure (Q-96).
+- How the motion sensor lies on the board (Q-94), whether the buttons' times and the angle of the flip suit a wearer (Q-95), and whether a camera uses a new exposure from the picture on that its data sheet names (Q-96).
 - **The shift from the eye spacing** (REG-4) needs no firmware. The cameras stay where they are when the pods are moved, and heat is laid over their picture before it goes to the screens.

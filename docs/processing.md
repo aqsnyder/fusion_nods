@@ -30,7 +30,7 @@ cameras use two receivers, two screens use all four transmitters. Efinix has a
 
 ```mermaid
 flowchart LR
-  S[IMX585<br/>CSI-2 RX] --> C1[bad pixels, noise reduction,<br/>night filter, gain, tone LUT]
+  S[IMX585<br/>CSI-2 RX] --> C1[picture cut out, bad pixels, noise reduction,<br/>night filter, gain, tone LUT]
   C1 --> R[(up to 63<br/>camera rows)] --> W[scale and lens map<br/>per colour]
   W --> F[blend, round field<br/>and symbols] --> L[2 x DSI TX] --> P[1.03 inch screen]
   C1 -. "average of the last night pictures, beside the path" .- M[(LPDDR4)]
@@ -113,7 +113,7 @@ the time. The FPGA holds 90 rows, so the camera's have to come over *15 ms* or m
 ## Gateware function list
 
 Written, in [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware), and [simulated](picture-path.md): one frame counter for cameras, core and
-screens; a list of bad pixels, black level, hot pixels, noise reduction over several night pictures with the LPDDR4, night filter, gain and tone; thermal capture, contrast
+screens; the picture cut out of all that a camera sends (D-99); a list of bad pixels, black level, hot pixels, noise reduction over several night pictures with the LPDDR4, night filter, gain and tone; thermal capture, contrast
 on 16-bit data, bicubic upscale and warp; scale and lens map per colour; the fusion modes (alpha blend, thermal threshold highlight, edge outline, thermal only, low light
 only); signs for the wearer; a light meter for the exposure; the microcontroller's way in over SPI; the slow 1.8 V lines that board A leads through the FPGA.
 
@@ -122,6 +122,7 @@ shows a pattern of its own (Q-87).
 
 **The slow lines** (D-79). The FPGA itself keeps the order in which a camera's supplies, reset, clock and data lines come up and go down, because no input of the sensor
 may stand above its supply. It has one I2C master with four buses and a queue: one message can go to both cameras, so a new exposure starts in the same picture on both sides.
+A message to a camera waits while that takes over its settings, in the first rows after its start signal (page 27 of Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf)).
 The lights are dimmed by 25 pulses in every picture. The cameras expose one row after the other, and when the exposure is a whole number of pulses, every row gets the
 same light and there are no bands.
 
