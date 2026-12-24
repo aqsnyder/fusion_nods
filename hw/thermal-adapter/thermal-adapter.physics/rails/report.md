@@ -1,22 +1,23 @@
 # DC rails: thermal-adapter
 
-**✓ All 9 rails are within their limits**
+**✓ All 10 rails are within their limits**
 
 DC drop in the copper: each rail's net is solved as it is drawn in the board file, with its tracks, pours and vias, for the current the sidecar file gives it. Connectors, wires and the parts themselves come on top.
 
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
 | VBUS: USB-C to the source jumper | `VBUS` | 0.55 | 4.67 | 2.6 | 1 | 34 | 0.04 | ok |
+| +5V_HOST: Efinix's card to the source jumper | `+5V_HOST` | 0.55 | 79.72 | 43.8 | 24 | 53 | 0.42 | ok |
 | 5 V in: source jumper to the eFuse | `/Power/VIN_5V` | 0.55 | 11.29 | 6.2 | 3 | 32 | – | ok |
 | +5V: eFuse to the buck | `+5V` | 0.55 | 8.09 | 4.4 | 2 | 58 | 0.29 | ok |
 | +3V3: inductor to the core switch | `+3V3` | 0.75 | 7.02 | 5.3 | 4 | 62 | 0.75 | ok |
 | +3V3_CORE: core switch to the current jumper and the 1.8 V regulator | `+3V3_CORE` | 0.73 | – | 0.4 | 0 | 13 | – | ok |
 | Current jumper to the ferrite bead | `Net-(JP3-B)` | 0.7 | 1.28 | 0.9 | 1 | 21 | – | ok |
 | +3V3_BOSON: ferrite bead to the core's four supply pins | `+3V3_BOSON` | 0.7 | – | 5.6 | 4 | 29 | 0.28 | ok |
-| GND: the core's return to the buck | `GND` | 0.7 | 2.83 | 2.0 | 1 | 64 | 0.54 | ok |
+| GND: the core's return to the buck | `GND` | 0.7 | 2.84 | 2.0 | 1 | 64 | 0.54 | ok |
 | +1V8: regulator to the buffers | `+1V8` | 0.03 | – | 0.1 | 0 | 2 | 0.03 | ok |
 
-No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has changed since).
+No rail has moved since the record of 2026-12-24 08:45 UTC (same board file).
 
 ## VBUS: USB-C to the source jumper
 
@@ -47,9 +48,35 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 | (163.30, 86.60) | 0.3 | 0.04 |
 | (163.30, 91.40) | 0.3 | 0.04 |
 
+## +5V_HOST: Efinix's card to the source jumper
+
+![+5V_HOST: Efinix's card to the source jumper: current density and voltage drop in the copper of +5V_HOST](rail2_5V_HOST__Efinix_s_card_to_the_source_jumper.png)
+
+*+5V_HOST: Efinix's card to the source jumper: current density and voltage drop in the copper of +5V_HOST*
+
+|  |  |
+|---|---|
+| Net | `+5V_HOST` |
+| Current in at | `J2:3` |
+| Current out at | `JP1:3`, 0.55 A |
+| Resistance | 79.722 mΩ |
+| Drop | 43.85 mV |
+| Heat in the copper | 24.1 mW |
+| Peak current density | 53 A/mm² on B.Cu near (147.2, 114.2) mm, averaged over 0.5 mm |
+| Vias | 4 carry 1 % of the current or more; the largest carries 0.42 A at (126.50, 116.50) mm |
+| Copper taken at | 60 °C; plated holes with a 20 µm wall |
+| Grid | 0.25 mm, 936 nodes; on a 0.5 mm grid the drop is 43.66 mV (-0.4 %) |
+
+| Via or plated hole at (mm) | Hole (mm) | Current (A) |
+|---|---|---|
+| (126.50, 116.50) | 0.3 | 0.42 |
+| (129.85, 122.10) | 0.3 | 0.36 |
+| (129.85, 121.25) | 0.3 | 0.19 |
+| (125.90, 115.90) | 0.3 | 0.13 |
+
 ## 5 V in: source jumper to the eFuse
 
-![5 V in: source jumper to the eFuse: current density and voltage drop in the copper of /Power/VIN_5V](rail2_5_V_in__source_jumper_to_the_eFuse.png)
+![5 V in: source jumper to the eFuse: current density and voltage drop in the copper of /Power/VIN_5V](rail3_5_V_in__source_jumper_to_the_eFuse.png)
 
 *5 V in: source jumper to the eFuse: current density and voltage drop in the copper of /Power/VIN_5V*
 
@@ -68,7 +95,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## +5V: eFuse to the buck
 
-![+5V: eFuse to the buck: current density and voltage drop in the copper of +5V](rail3_5V__eFuse_to_the_buck.png)
+![+5V: eFuse to the buck: current density and voltage drop in the copper of +5V](rail4_5V__eFuse_to_the_buck.png)
 
 *+5V: eFuse to the buck: current density and voltage drop in the copper of +5V*
 
@@ -94,7 +121,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## +3V3: inductor to the core switch
 
-![+3V3: inductor to the core switch: current density and voltage drop in the copper of +3V3](rail4_3V3__inductor_to_the_core_switch.png)
+![+3V3: inductor to the core switch: current density and voltage drop in the copper of +3V3](rail5_3V3__inductor_to_the_core_switch.png)
 
 *+3V3: inductor to the core switch: current density and voltage drop in the copper of +3V3*
 
@@ -119,7 +146,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## +3V3_CORE: core switch to the current jumper and the 1.8 V regulator
 
-![+3V3_CORE: core switch to the current jumper and the 1.8 V regulator: current density and voltage drop in the copper of +3V3_CORE](rail5_3V3_CORE__core_switch_to_the_current_jumper_and_.png)
+![+3V3_CORE: core switch to the current jumper and the 1.8 V regulator: current density and voltage drop in the copper of +3V3_CORE](rail6_3V3_CORE__core_switch_to_the_current_jumper_and_.png)
 
 *+3V3_CORE: core switch to the current jumper and the 1.8 V regulator: current density and voltage drop in the copper of +3V3_CORE*
 
@@ -142,7 +169,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## Current jumper to the ferrite bead
 
-![Current jumper to the ferrite bead: current density and voltage drop in the copper of Net-(JP3-B)](rail6_Current_jumper_to_the_ferrite_bead.png)
+![Current jumper to the ferrite bead: current density and voltage drop in the copper of Net-(JP3-B)](rail7_Current_jumper_to_the_ferrite_bead.png)
 
 *Current jumper to the ferrite bead: current density and voltage drop in the copper of Net-(JP3-B)*
 
@@ -161,7 +188,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## +3V3_BOSON: ferrite bead to the core's four supply pins
 
-![+3V3_BOSON: ferrite bead to the core's four supply pins: current density and voltage drop in the copper of +3V3_BOSON](rail7_3V3_BOSON__ferrite_bead_to_the_core_s_four_suppl.png)
+![+3V3_BOSON: ferrite bead to the core's four supply pins: current density and voltage drop in the copper of +3V3_BOSON](rail8_3V3_BOSON__ferrite_bead_to_the_core_s_four_suppl.png)
 
 *+3V3_BOSON: ferrite bead to the core's four supply pins: current density and voltage drop in the copper of +3V3_BOSON*
 
@@ -194,7 +221,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## GND: the core's return to the buck
 
-![GND: the core's return to the buck: current density and voltage drop in the copper of GND](rail8_GND__the_core_s_return_to_the_buck.png)
+![GND: the core's return to the buck: current density and voltage drop in the copper of GND](rail9_GND__the_core_s_return_to_the_buck.png)
 
 *GND: the core's return to the buck: current density and voltage drop in the copper of GND*
 
@@ -207,9 +234,9 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 | Drop | 1.99 mV |
 | Heat in the copper | 1.4 mW |
 | Peak current density | 64 A/mm² on F.Cu near (165.8, 99.8) mm, averaged over 0.5 mm |
-| Vias | 27 carry 1 % of the current or more; the largest carries 0.54 A at (166.65, 100.40) mm |
+| Vias | 26 carry 1 % of the current or more; the largest carries 0.54 A at (166.65, 100.40) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.125 mm, 421734 nodes; on a 0.25 mm grid the drop is 2.01 mV (+1.2 %) |
+| Grid | 0.125 mm, 418702 nodes; on a 0.25 mm grid the drop is 2.01 mV (+1.2 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
@@ -228,7 +255,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 
 ## +1V8: regulator to the buffers
 
-![+1V8: regulator to the buffers: current density and voltage drop in the copper of +1V8](rail9_1V8__regulator_to_the_buffers.png)
+![+1V8: regulator to the buffers: current density and voltage drop in the copper of +1V8](rail10_1V8__regulator_to_the_buffers.png)
 
 *+1V8: regulator to the buffers: current density and voltage drop in the copper of +1V8*
 
@@ -242,7 +269,7 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 | Peak current density | 2 A/mm² on F.Cu near (155.8, 105.2) mm, averaged over 0.5 mm |
 | Vias | 7 carry 1 % of the current or more; the largest carries 0.03 A at (155.45, 105.60) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 9178 nodes; on a 0.5 mm grid the drop is 0.13 mV (-2.3 %) |
+| Grid | 0.25 mm, 9047 nodes; on a 0.5 mm grid the drop is 0.13 mV (-2.3 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
@@ -266,14 +293,14 @@ No rail has moved since the record of 2026-12-22 13:54 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b` |
+| Board commit | `b60011d9838ddaa9ac24fe09452dec0a3391048a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `5ad07e2a00ff4ae4…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `ac09dbbb631a53fc…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics all thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-23 09:37:54 UTC |
+| Run at | 2026-12-24 08:55:16 UTC |
 
 ## Reader notes
 

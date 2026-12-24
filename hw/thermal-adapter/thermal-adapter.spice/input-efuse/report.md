@@ -18,7 +18,7 @@
 | 12 V by mistake | highest at `U4.4` | 6.51 V | at most 7.0 | same | ✓ |
 | 12 V by mistake | final value at `+5V` | 2.77 V | at most 3.5 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-22 13:56 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-23 09:38 UTC (the schematic changed since).
 
 ## USB plugged in
 
@@ -77,14 +77,14 @@ A transient run from 0 to 30 ms. Sources for this run: `VBUS` = PWL(0 0 1m 0 1.1
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `6841636ad68cec74…` |
-| Schematic commit | `bcab241ebb16`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `554a2201bd90a48e…` |
+| Schematic commit | `b60011d9838d`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `df2a3a3119647d02…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-23 09:38 UTC |
+| Run at | 2026-12-24 08:46 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

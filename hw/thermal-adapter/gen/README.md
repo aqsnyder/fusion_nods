@@ -45,7 +45,8 @@ and the tools that every board goes through, listed in [`hw/README.md`](../../RE
 One line per track or via: net, layer (`F`, `B` or `via`), width (or via and hole diameter), then the points in millimetres
 from the centre of J1. A track that has to move is a line to edit. The list came out of an autorouter on 2026-12-15.
 On 2026-12-22 VBUS, USB_VBUS and FAULT were drawn again by hand to make room for the USB pair, and seven tracks at J1
-because Hirose wants no other copper under the connector's contacts. `check_contacts` in `layout.py` stops the script when
+because Hirose wants no other copper under the connector's contacts. On 2026-12-24 J2 was turned round (Q-29) and the 28
+tracks to it were laid anew, most of them by the autorouter and the 5 V by hand. `check_contacts` in `layout.py` stops the script when
 a track or via of another net lies there.
 
 After parts have moved, let the autorouter make a new list:
@@ -60,6 +61,9 @@ python3 hw/thermal-adapter/gen/layout.py finish /tmp/work    # writes routes.txt
 machine without one, start it with `xvfb-run -a java -jar ...`. `-da` turns its usage reporting off. Version 2.1.0 did
 not stop at the pass limit here and never wrote its result, so 1.9.0 is the one to use. The same input gives the same
 routes.
+
+With the beginnings of net names behind it, such as `build /tmp/work HOST_` and the same behind `finish`, only those nets are
+given to the autorouter; every other track stays as `routes.txt` has it.
 
 `layout.py build` writes the autorouter's input with the inner planes only. `layout.py finish` reads the routes back, gives
 each ground or supply pad that is not yet on its plane a via beside it and trims the escape stubs the autorouter did not

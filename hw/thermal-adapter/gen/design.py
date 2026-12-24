@@ -33,21 +33,24 @@ HOST_NAME = dict({'CMOS_D%d' % i: 'HOST_D%d' % i for i in range(16)},
                  UART_SOUT='HOST_UART_TX')
 
 # ---------------------------------------------------------------- host connector J2 (QSE1 of the adapter card)
+# The card's even pins face its outer edge (Efinix's photographs), and this board reaches out over that edge, so J2's even
+# row is the one toward J1. Seen from the top with J2 at the bottom edge, the pins then rise from left to right, and the
+# list runs like the buffers above: nothing crosses. Left column: the row at the board's edge.
 HOST = {
-    1: '+3V3_HOST', 3: '+5V_HOST',
-    2: 'HOST_PWR_EN', 4: 'HOST_RESET_N',
-    7: 'HOST_D14', 8: 'HOST_UART_RX',
-    9: 'HOST_D5', 10: 'HOST_D8',
-    13: 'HOST_D7', 14: 'HOST_D4',
-    15: 'HOST_UART_TX', 16: 'HOST_D13',
-    19: 'HOST_D12', 20: 'HOST_D10',
-    21: 'HOST_VSYNC', 22: 'HOST_D2',
-    25: 'HOST_D6', 26: 'HOST_PCLK',
-    27: 'HOST_D9', 28: 'HOST_D15',
-    31: 'HOST_D3', 32: 'HOST_D11',
-    33: 'HOST_HSYNC', 34: 'HOST_D1',
-    37: 'HOST_VALID', 38: 'HOST_D0',
-    39: 'HOST_EXT_SYNC', 40: 'HOST_SYNC_DIR',
+    1: '+3V3_HOST', 2: 'HOST_SYNC_DIR',
+    3: '+5V_HOST', 4: 'HOST_EXT_SYNC',
+    7: 'HOST_D0', 8: 'HOST_VALID',
+    9: 'HOST_D1', 10: 'HOST_HSYNC',
+    13: 'HOST_D11', 14: 'HOST_D3',
+    15: 'HOST_D15', 16: 'HOST_D9',
+    19: 'HOST_PCLK', 20: 'HOST_D6',
+    21: 'HOST_D2', 22: 'HOST_VSYNC',
+    25: 'HOST_D10', 26: 'HOST_D12',
+    27: 'HOST_D13', 28: 'HOST_UART_TX',
+    31: 'HOST_D4', 32: 'HOST_D7',
+    33: 'HOST_PWR_EN', 34: 'HOST_D5',
+    37: 'HOST_RESET_N', 38: 'HOST_D8',
+    39: 'HOST_UART_RX', 40: 'HOST_D14',
 }
 HOST_GND = [5, 6, 11, 12, 17, 18, 23, 24, 29, 30, 35, 36]
 
@@ -84,7 +87,10 @@ def check():
     for pin, net in HOST.items():
         if pin > 4:
             assert pin in FPGA, pin
-    assert HOST[26] == 'HOST_PCLK' and 'CLK' in FPGA[26][1]
+    pin = {net: p for p, net in HOST.items()}
+    signal, bank = FPGA[pin['HOST_PCLK']][1], FPGA[pin['HOST_PCLK']][3]
+    assert 'CLK' in signal and signal.endswith('_P') and bank == '3B', signal     # a clock input, in the bank of most data
+    assert pin['HOST_PWR_EN'] not in PULLED_UP_ON_ADAPTER                         # or the core starts before the FPGA does
 
 
 check()

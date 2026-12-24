@@ -304,7 +304,8 @@ def host_sheet(page):
               'FMC_VADJ to 1.8 V. The buffers stand 3.6 V on the host side, so a wrong jumper does not reach the '
               'core, but the FPGA would then read 1.8 V levels against a 3.3 V bank.', 8, 96, 38, 'caution')
     g.callout('HOST PIN MAP\n'
-              'PCLK is on a clock-capable pin of bank 3B (GPIOR_P_24_CLK11_P). The map follows the board\'s '
+              'PCLK is on a clock-capable pin of bank 3B (%s). The map follows the board\'s '
               'routing; it is the HOST table in gen/design.py, with the FPGA ball for every pin, and the README '
-              'has it as a table for the gateware.', 48, 96, 38, 'info')
+              'has it as a table for the gateware.' % X.FPGA[{n: p for p, n in X.HOST.items()}['HOST_PCLK']][1],
+              48, 96, 38, 'info')
     return g

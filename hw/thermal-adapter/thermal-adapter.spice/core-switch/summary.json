@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-23T09:39:10Z",
+ "generated": "2026-12-24T08:46:12Z",
  "schematic": {
   "file": "thermal-adapter.kicad_sch",
-  "sha256": "6841636ad68cec74954fee55589b9b768b35ee76dd24d54adf70e362c2cf99ba",
+  "sha256": "554a2201bd90a48efc02198dfe3afa86faf9d81ab06cc5037acd0ef2055bbe1d",
   "files": [
    "thermal-adapter.kicad_sch",
    "host.kicad_sch",
@@ -19,7 +19,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "b60011d9838ddaa9ac24fe09452dec0a3391048a",
    "dirty": true
   }
  },
@@ -203,7 +203,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-22T13:56:23Z",
+  "record": "2026-12-23T09:39:10Z",
   "changed": [
    "the schematic"
   ],

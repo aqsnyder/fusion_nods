@@ -507,8 +507,9 @@ def front_pages(pages):
         'labels': {'J1': ['BOSON', 'Boson core connector (Hirose DF40HC(4.0)-80DS)'],
                    'J2': ['HOST', 'Samtec QTE-020 to QSE1 of the adapter card (bottom side)'],
                    'J3': ['USB-C', 'USB-C: bench supply and the core\'s USB 2.0']},
-        'positions': 'H1 and H2 are M3 slots for the adapter card\'s standoffs; their spacing was scaled from a '
-                     'photograph and is to be measured on the card.',
+        'positions': 'H1 and H2 are M3 slots for the adapter card\'s standoffs. Its holes are 29.65 mm apart, by the '
+                     'pitch of the connector beside them in the maker\'s photographs. The board reaches out over the '
+                     'card\'s edge.',
         'revisions': REVISIONS,
         'revisions_note': 'Oldest first. The rows are REVISIONS in hw/thermal-adapter/gen/gen_sch.py.',
     }

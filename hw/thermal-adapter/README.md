@@ -3,6 +3,8 @@
 Carries the mate of a Teledyne FLIR Boson or Boson+ (80-pin Hirose DF40) and plugs onto QSE1 of Efinix's
 FMC-to-QSE adapter card on the Ti180 J484 development kit. It gives the core a clean, switched 3.3 V, buffers
 every core signal at 1.8 V with 33 Ω in series, and routes external sync so that it works in either direction.
+The board reaches out over the card's edge, so that the core stands free beside the card and a camera and an
+eyepiece fit 31 mm next to it, as in the goggle (D-59).
 
 **Revision 0.1 is a draft for review. Nothing has been ordered.** It is meant to be proven on a used Boson 320
 before a Boson+ is connected (D-5, THM-4).
@@ -15,8 +17,8 @@ before a Boson+ is connected (D-5, THM-4).
 | Layers | L1 parts and signals, L2 solid ground, L3 supply planes in ground, L4 signals, J2 and the core's decoupling |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere). Also passes `jlcpcb-multilayer` |
 | Parts | 104, all with `MPN` and `Manufacturer`; 0402 passives, one 0.4 mm pitch connector (J1), one 1.5 mm DFN (U1) |
-| Checks (2026-12-23) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
-| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). At most 6.2 mV lost in any supply track with the core at 0.7 A. 0.40 W, 79 °C at U1 in air of 30 °C. USB pair 90 Ω |
+| Checks (2026-12-24) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
+| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). With the core at 0.7 A the host's 5 V loses 44 mV on its way across the board, every other supply at most 6.2 mV. 0.42 W, 80 °C at U1 in air of 30 °C. USB pair 90 Ω |
 | kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 32 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check. One warning stays: the ODB++ file also counts the two mounting slots |
@@ -68,7 +70,7 @@ not ours to pass on: [`spice-models/models.toml`](spice-models/models.toml) says
 
 Test points are bare 1 mm pads with the net name beside them: `+3V3`, `+3V3_BOSON`, `+1V8`, `+3V3_HOST`,
 `CORE_EN`, `FAULT`, `RESET_N`, `OE_N`, `PCLK`, `VSYNC`, `HSYNC`, `VALID`, `D0`, `EXT_SYNC`, `UART_TX`,
-`UART_RX` and three `GND`. Everything in the bottom row is a 1.8 V signal.
+`UART_RX` and three `GND`. Everything in the bottom row but `+3V3_HOST` is a 1.8 V signal.
 
 ## Host connector J2 (pin map for the gateware)
 
@@ -79,38 +81,39 @@ Efinix's card and kit schematics and pinout table, read 2026-12-15.
 | J2 pin | Net | Core signal (J1 pin) | FMC pin | Ti180 pin name | Ball | Bank |
 |---|---|---|---|---|---|---|
 | 1 | `+3V3_HOST` (test point only) | | | | | |
-| 2 | `HOST_PWR_EN` | | H10 | GPIOR_P_23_CLK12_P | A15 | 3B |
+| 2 | `HOST_SYNC_DIR` | | H10 | GPIOR_P_23_CLK12_P | A15 | 3B |
 | 3 | `+5V_HOST` (to JP1) | | | | | |
-| 4 | `HOST_RESET_N` | RESET (24) | H11 | GPIOR_N_23_CLK12_N | A16 | 3B |
-| 7 | `HOST_D14` | d14 (21) | G15 | GPIOR_P_19 | C14 | 3B |
-| 8 | `HOST_UART_RX` | uart_sin (33) | G12 | GPIOR_P_21_CLK14_P | E13 | 3B |
-| 9 | `HOST_D5` | d5 (28) | G16 | GPIOR_N_19 | D14 | 3B |
-| 10 | `HOST_D8` | d8 (25) | G13 | GPIOR_N_21_CLK14_N | E14 | 3B |
-| 13 | `HOST_D7` | d7 (31) | C18 | GPIOR_P_18 | B13 | 3B |
-| 14 | `HOST_D4` | d4 (27) | G2 | GPIOT_P_20_CLK23_P | C22 | 2B |
-| 15 | `HOST_UART_TX` | uart_sout (43) | C19 | GPIOR_N_18 | C13 | 3B |
-| 16 | `HOST_D13` | d13 (41) | G3 | GPIOT_N_20_CLK23_N | C21 | 2B |
-| 19 | `HOST_D12` | d12 (47) | C14 | GPIOR_P_20_CLK15_P | C15 | 3B |
-| 20 | `HOST_D10` | d10 (45) | C10 | GPIOR_P_22_CLK13_P | G11 | 3B |
-| 21 | `HOST_VSYNC` | vsync (53) | C15 | GPIOR_N_20_CLK15_N | B15 | 3B |
-| 22 | `HOST_D2` | d2 (51) | C11 | GPIOR_N_22_CLK13_N | G12 | 3B |
-| 25 | `HOST_D6` | d6 (32) | G18 | GPIOR_P_17 | E11 | 3B |
-| 26 | `HOST_PCLK` | pclk (55) | H7 | GPIOR_P_24_CLK11_P | D16 | 3B |
-| 27 | `HOST_D9` | d9 (46) | G19 | GPIOR_N_17 | E12 | 3B |
-| 28 | `HOST_D15` | d15 (38) | H8 | GPIOR_N_24_CLK11_N | C16 | 3B |
-| 31 | `HOST_D3` | d3 (56) | G6 | GPIOR_P_16_PLLIN1 | A14 | 3B |
-| 32 | `HOST_D11` | d11 (48) | H16 | GPIOT_P_12_EXTFB | G22 | 2B |
-| 33 | `HOST_HSYNC` | hsync (73) | G7 | GPIOR_N_16 | A13 | 3B |
-| 34 | `HOST_D1` | d1 (62) | H17 | GPIOT_N_12 | H22 | 2B |
-| 37 | `HOST_VALID` | valid (78) | H4 | GPIOT_P_13_CLK16_P | H19 | 2B |
-| 38 | `HOST_D0` | d0 (77) | H19 | GPIOB_P_15_CLK2_P | C3 | 4B |
-| 39 | `HOST_EXT_SYNC` | EXT_SYNC (72) | H5 | GPIOT_N_13_CLK16_N | J19 | 2B |
-| 40 | `HOST_SYNC_DIR` | | H20 | GPIOB_N_15_CLK2_N | B3 | 4B |
+| 4 | `HOST_EXT_SYNC` | EXT_SYNC (72) | H11 | GPIOR_N_23_CLK12_N | A16 | 3B |
+| 7 | `HOST_D0` | d0 (77) | G15 | GPIOR_P_19 | C14 | 3B |
+| 8 | `HOST_VALID` | valid (78) | G12 | GPIOR_P_21_CLK14_P | E13 | 3B |
+| 9 | `HOST_D1` | d1 (62) | G16 | GPIOR_N_19 | D14 | 3B |
+| 10 | `HOST_HSYNC` | hsync (73) | G13 | GPIOR_N_21_CLK14_N | E14 | 3B |
+| 13 | `HOST_D11` | d11 (48) | C18 | GPIOR_P_18 | B13 | 3B |
+| 14 | `HOST_D3` | d3 (56) | G2 | GPIOT_P_20_CLK23_P | C22 | 2B |
+| 15 | `HOST_D15` | d15 (38) | C19 | GPIOR_N_18 | C13 | 3B |
+| 16 | `HOST_D9` | d9 (46) | G3 | GPIOT_N_20_CLK23_N | C21 | 2B |
+| 19 | `HOST_PCLK` | pclk (55) | C14 | GPIOR_P_20_CLK15_P | C15 | 3B |
+| 20 | `HOST_D6` | d6 (32) | C10 | GPIOR_P_22_CLK13_P | G11 | 3B |
+| 21 | `HOST_D2` | d2 (51) | C15 | GPIOR_N_20_CLK15_N | B15 | 3B |
+| 22 | `HOST_VSYNC` | vsync (53) | C11 | GPIOR_N_22_CLK13_N | G12 | 3B |
+| 25 | `HOST_D10` | d10 (45) | G18 | GPIOR_P_17 | E11 | 3B |
+| 26 | `HOST_D12` | d12 (47) | H7 | GPIOR_P_24_CLK11_P | D16 | 3B |
+| 27 | `HOST_D13` | d13 (41) | G19 | GPIOR_N_17 | E12 | 3B |
+| 28 | `HOST_UART_TX` | uart_sout (43) | H8 | GPIOR_N_24_CLK11_N | C16 | 3B |
+| 31 | `HOST_D4` | d4 (27) | G6 | GPIOR_P_16_PLLIN1 | A14 | 3B |
+| 32 | `HOST_D7` | d7 (31) | H16 | GPIOT_P_12_EXTFB | G22 | 2B |
+| 33 | `HOST_PWR_EN` | | G7 | GPIOR_N_16 | A13 | 3B |
+| 34 | `HOST_D5` | d5 (28) | H17 | GPIOT_N_12 | H22 | 2B |
+| 37 | `HOST_RESET_N` | RESET (24) | H4 | GPIOT_P_13_CLK16_P | H19 | 2B |
+| 38 | `HOST_D8` | d8 (25) | H19 | GPIOB_P_15_CLK2_P | C3 | 4B |
+| 39 | `HOST_UART_RX` | uart_sin (33) | H5 | GPIOT_N_13_CLK16_N | J19 | 2B |
+| 40 | `HOST_D14` | d14 (21) | H20 | GPIOB_N_15_CLK2_N | B3 | 4B |
 
 Ground: 5, 6, 11, 12, 17, 18, 23, 24, 29, 30, 35, 36 and the centre blades. The card pulls pins 32, 34, 37, 38,
-39 and 40 to VADJ through 10 kΩ. The pixel clock is on a clock-capable pin of bank 3B. Six video signals
-(d0, d1, d4, d11, d13, valid) land in banks 2B and 4B because QSE1 has only twenty bank 3B pins; at 27 MHz
-that is a timing constraint to write, not a problem.
+39 and 40 to VADJ through 10 kΩ, so `HOST_PWR_EN` is not on one of them: the core stays off until the FPGA wants
+it. The pixel clock is on a clock-capable pin of bank 3B. Six video signals (d3, d5, d7, d8, d9, d14) land in
+banks 2B and 4B because QSE1 has only twenty bank 3B pins; at 27 MHz that is a timing constraint to write, not
+a problem.
 
 ## Bring-up, in this order
 
@@ -121,7 +124,11 @@ that is a timing constraint to write, not a problem.
 2. No core, JP2 open, 5 V on USB-C: `+3V3` reads 3.3 V, `FAULT` is high, `+3V3_BOSON` and `+1V8` read 0 V.
 3. JP2 at `ON`: `+3V3_BOSON` 3.14 to 3.46 V and `+1V8` 1.8 V. With a 3.3 Ω load on `+3V3_BOSON`, measure the
    rise time (1 ms or less) and the ripple (60 mVpp or less) there.
-4. On the kit: bank jumpers and VADJ at 1.8 V, then check that no J2 signal pin sits above 1.8 V.
+4. On the kit, before this board is plugged on: jumper off PT10, as Efinix's
+   [guide](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf) asks before the first power-up; bank jumpers J10
+   to J13 at 1.8 V, which is how they come; `FMC_VADJ` turned down from 3.3 V to 1.8 V with VR1, measured at J8. The kit's
+   R140 to R143 join `FMC_VADJ` to the card and are only fitted where a card needs it. Then check that no signal pin of
+   QSE1 sits above 1.8 V.
 5. Fit the Boson 320. Measure the core's current across JP3. Talk to it over USB with FLIR's software, then
    over the UART from the FPGA, then look at `PCLK`, `VSYNC` and `VALID` on the test points.
 
@@ -130,12 +137,14 @@ that is a timing constraint to write, not a problem.
 - **J1 orientation and the core's mounting holes (Q-28).** The Boson's rear M1.6 hole positions are in FLIR's
   Mechanical IDD, which needs a login. Revision 0.1 has no holes for the core; it is held by the connector
   alone. The silkscreen corner marks show the body from datasheet figure 5, ±1 mm.
-- **The FMC-to-QSE card (Q-29).** H1 and H2 are M3 slots on J2's axis, 29 mm apart ±1 mm, scaled from a photograph in
-  Efinix's user guide. Measure the card. Which way the board lies on the card (over it or off its edge) follows
-  from where pin 1 of QSE1 is, which the documents do not show.
+- **The FMC-to-QSE card (Q-29).** H1 and H2 are M3 slots on J2's axis, 29.6 mm apart ±1 mm. In the photographs of
+  Efinix's [user guide](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf) the holes beside every
+  such connector are 29.65 mm apart, measured by the 0.8 mm pitch of its pins, and the numbers printed there show
+  the even pins at the card's outer edge. J2 is turned accordingly since 2026-12-24: J1 lies 16 mm outside the card's edge.
+  Before that the board would have lain over the card. Compare with the card in hand before ordering.
 - **Stack-up.** The board file holds a nominal 0.2 mm prepreg stack, and the USB pair is drawn for 90 Ω on it. Take the
   fab's real one at order (Q-10).
 - **3D models.** J1 and J2 are stand-in blocks of the right size; J3 and the rest are KiCad's.
-- **Signal tracks.** An autorouter's list, corrected by hand and not length matched. 38 places where a track crosses from
+- **Signal tracks.** An autorouter's list, corrected by hand and not length matched. 43 places where a track crosses from
   ground to a supply plane, or changes layer away from a capacitor, are accepted: 1.8 V signals of 27 MHz or less, with
-  33 Ω in series.
+  33 Ω in series, and lines that are set once and then rest.

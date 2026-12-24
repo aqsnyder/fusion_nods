@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:37:54Z",
+ "generated": "2026-12-24T08:55:16Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8",
+  "sha256": "3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "b60011d9838ddaa9ac24fe09452dec0a3391048a",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "5ad07e2a00ff4ae4fba33f0141d0376e48f1a08ce3a3efe6c23c723677e7b02c"
+  "sha256": "ac09dbbb631a53fc7e193c8ad1e518e72838160eceab4c7ff0b73cc7442dd38b"
  },
  "command": "kicad-physics all thermal-adapter.kicad_pcb",
  "check": "rails",
@@ -121,6 +121,96 @@
    "plot": "rail1_VBUS__USB_C_to_the_source_jumper.png"
   },
   {
+   "name": "+5V_HOST: Efinix's card to the source jumper",
+   "max_drop_mV": 60.0,
+   "net": "+5V_HOST",
+   "current_A": 0.55,
+   "temp_C": 60.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J2:3"
+   ],
+   "drop_mV": 43.847,
+   "loss_mW": 24.12,
+   "nodes": 936,
+   "R_mOhm": 79.7215,
+   "loads": [
+    {
+     "pads": "JP1:3",
+     "A": 0.55,
+     "drop_mV": 43.847
+    }
+   ],
+   "peak_A_mm2": 53.4,
+   "peak_at": {
+    "layer": "B.Cu",
+    "x": 147.25,
+    "y": 114.25
+   },
+   "via_max_A": 0.422,
+   "via_at": {
+    "x": 126.5,
+    "y": 116.5
+   },
+   "vias_carrying": 4,
+   "vias": [
+    {
+     "x": 126.5,
+     "y": 116.5,
+     "hole_mm": 0.3,
+     "A": 0.422
+    },
+    {
+     "x": 129.85,
+     "y": 122.1,
+     "hole_mm": 0.3,
+     "A": 0.361
+    },
+    {
+     "x": 129.85,
+     "y": 121.25,
+     "hole_mm": 0.3,
+     "A": 0.189
+    },
+    {
+     "x": 125.9,
+     "y": 115.9,
+     "hole_mm": 0.3,
+     "A": 0.128
+    },
+    {
+     "x": 153.6,
+     "y": 90.68,
+     "hole_mm": 1.0,
+     "A": 0.001
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J2:3",
+      "A": 0.55
+     }
+    ],
+    "to": [
+     {
+      "pad": "JP1:3",
+      "A": 0.55
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 43.661,
+    "moved_pct": -0.4
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail2_5V_HOST__Efinix_s_card_to_the_source_jumper.png"
+  },
+  {
    "name": "5 V in: source jumper to the eFuse",
    "max_drop_mV": 15.0,
    "net": "/Power/VIN_5V",
@@ -184,7 +274,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail2_5_V_in__source_jumper_to_the_eFuse.png"
+   "plot": "rail3_5_V_in__source_jumper_to_the_eFuse.png"
   },
   {
    "name": "+5V: eFuse to the buck",
@@ -274,7 +364,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail3_5V__eFuse_to_the_buck.png"
+   "plot": "rail4_5V__eFuse_to_the_buck.png"
   },
   {
    "name": "+3V3: inductor to the core switch",
@@ -364,7 +454,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail4_3V3__inductor_to_the_core_switch.png"
+   "plot": "rail5_3V3__inductor_to_the_core_switch.png"
   },
   {
    "name": "+3V3_CORE: core switch to the current jumper and the 1.8 V regulator",
@@ -444,7 +534,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail5_3V3_CORE__core_switch_to_the_current_jumper_and_.png"
+   "plot": "rail6_3V3_CORE__core_switch_to_the_current_jumper_and_.png"
   },
   {
    "name": "Current jumper to the ferrite bead",
@@ -510,7 +600,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail6_Current_jumper_to_the_ferrite_bead.png"
+   "plot": "rail7_Current_jumper_to_the_ferrite_bead.png"
   },
   {
    "name": "+3V3_BOSON: ferrite bead to the core's four supply pins",
@@ -626,7 +716,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail7_3V3_BOSON__ferrite_bead_to_the_core_s_four_suppl.png"
+   "plot": "rail8_3V3_BOSON__ferrite_bead_to_the_core_s_four_suppl.png"
   },
   {
    "name": "GND: the core's return to the buck",
@@ -644,8 +734,8 @@
    ],
    "drop_mV": 1.985,
    "loss_mW": 1.39,
-   "nodes": 421734,
-   "R_mOhm": 2.835,
+   "nodes": 418702,
+   "R_mOhm": 2.8353,
    "loads": [
     {
      "pads": "U1:4",
@@ -664,7 +754,7 @@
     "x": 166.65,
     "y": 100.4
    },
-   "vias_carrying": 27,
+   "vias_carrying": 26,
    "vias": [
     {
      "x": 166.65,
@@ -731,7 +821,7 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail8_GND__the_core_s_return_to_the_buck.png"
+   "plot": "rail9_GND__the_core_s_return_to_the_buck.png"
   },
   {
    "name": "+1V8: regulator to the buffers",
@@ -744,14 +834,14 @@
    "sources": [
     "U3:5"
    ],
-   "drop_mV": 0.137,
+   "drop_mV": 0.138,
    "loss_mW": 0.0,
-   "nodes": 9178,
+   "nodes": 9047,
    "loads": [
     {
      "pads": "U6:1",
      "A": 0.008,
-     "drop_mV": 0.137
+     "drop_mV": 0.138
     },
     {
      "pads": "U7:1",
@@ -766,7 +856,7 @@
     {
      "pads": "U9:1",
      "A": 0.002,
-     "drop_mV": 0.111
+     "drop_mV": 0.112
     },
     {
      "pads": "U10:1",
@@ -865,17 +955,23 @@
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail9_1V8__regulator_to_the_buffers.png"
+   "plot": "rail10_1V8__regulator_to_the_buffers.png"
   }
  ],
  "rails_since": {
-  "record": "2026-12-22T13:54:18Z",
-  "board_changed": true,
+  "record": "2026-12-24T08:45:53Z",
+  "board_changed": false,
   "rails": [
    {
     "name": "VBUS: USB-C to the source jumper",
     "change": "same",
     "was_drop_mV": 2.57,
+    "was_status": "ok"
+   },
+   {
+    "name": "+5V_HOST: Efinix's card to the source jumper",
+    "change": "same",
+    "was_drop_mV": 43.847,
     "was_status": "ok"
    },
    {
@@ -923,7 +1019,7 @@
    {
     "name": "+1V8: regulator to the buffers",
     "change": "same",
-    "was_drop_mV": 0.137,
+    "was_drop_mV": 0.138,
     "was_status": "ok"
    }
   ],

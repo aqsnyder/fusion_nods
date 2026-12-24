@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:37:54Z",
+ "generated": "2026-12-24T08:55:16Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8",
+  "sha256": "3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "b60011d9838ddaa9ac24fe09452dec0a3391048a",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "5ad07e2a00ff4ae4fba33f0141d0376e48f1a08ce3a3efe6c23c723677e7b02c"
+  "sha256": "ac09dbbb631a53fc7e193c8ad1e518e72838160eceab4c7ff0b73cc7442dd38b"
  },
  "command": "kicad-physics all thermal-adapter.kicad_pcb",
  "check": "thermal",
@@ -31,11 +31,11 @@
    "h_top_W_m2K": 10.0,
    "h_bottom_W_m2K": 10.0,
    "mesh_mm": 0.5,
-   "nodes": 68271,
-   "heat_W": 0.39729,
+   "nodes": 68190,
+   "heat_W": 0.42141,
    "parts_W": 0.38,
-   "hottest_C": 79.05,
-   "rise_K": 49.05,
+   "hottest_C": 79.52,
+   "rise_K": 49.52,
    "hottest": {
     "layer": "F.Cu",
     "x": 165.0,
@@ -43,13 +43,19 @@
     "near": "U1",
     "pad": "U1:2"
    },
-   "out_top_W": 0.20067,
-   "out_bottom_W": 0.19662,
-   "copper_W": 0.01728,
+   "out_top_W": 0.21256,
+   "out_bottom_W": 0.20884,
+   "copper_W": 0.0414,
    "rails": [
     {
      "name": "VBUS: USB-C to the source jumper",
      "W": 0.00141,
+     "current_A": 0.55,
+     "copper_at_C": 60.0
+    },
+    {
+     "name": "+5V_HOST: Efinix's card to the source jumper",
+     "W": 0.02412,
      "current_A": 0.55,
      "copper_at_C": 60.0
     },
@@ -107,83 +113,83 @@
      "name": "U1",
      "W": 0.25,
      "pads": 6,
-     "C": 66.94,
-     "hottest_C": 79.05
+     "C": 67.42,
+     "hottest_C": 79.52
     },
     {
      "name": "L1",
      "W": 0.03,
      "pads": 2,
-     "C": 54.58,
-     "hottest_C": 65.56
+     "C": 55.05,
+     "hottest_C": 66.03
     },
     {
      "name": "U4",
      "W": 0.02,
      "pads": 7,
-     "C": 41.97,
-     "hottest_C": 42.49
+     "C": 42.47,
+     "hottest_C": 42.99
     },
     {
      "name": "U2",
      "W": 0.03,
      "pads": 6,
-     "C": 44.05,
-     "hottest_C": 45.25
+     "C": 44.53,
+     "hottest_C": 45.73
     },
     {
      "name": "U3",
      "W": 0.05,
      "pads": 5,
-     "C": 44.39,
-     "hottest_C": 47.21
+     "C": 44.9,
+     "hottest_C": 47.73
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 77.91
+     "C": 78.39
     },
     {
      "ref": "L1",
-     "C": 64.34
+     "C": 64.81
     },
     {
      "ref": "R8",
-     "C": 53.71
+     "C": 54.19
     },
     {
      "ref": "R7",
-     "C": 53.34
+     "C": 53.82
     },
     {
      "ref": "C6",
-     "C": 51.72
+     "C": 52.19
     },
     {
      "ref": "C4",
-     "C": 50.12
+     "C": 50.6
     },
     {
      "ref": "U3",
-     "C": 47.21
+     "C": 47.73
     },
     {
      "ref": "C5",
-     "C": 46.38
+     "C": 46.85
     },
     {
      "ref": "U2",
-     "C": 45.22
+     "C": 45.69
     },
     {
      "ref": "C10",
-     "C": 44.76
+     "C": 45.24
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 79.34,
+    "hottest_C": 79.82,
     "moved_pct": 0.6
    },
    "notes": [],
@@ -191,14 +197,14 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-22T13:54:49Z",
-  "board_changed": true,
+  "record": "2026-12-24T08:45:53Z",
+  "board_changed": false,
   "heat": [
    {
     "name": "Core at 0.7 A, on the bench at 30 C",
     "change": "same",
-    "was_hottest_C": 79.05,
-    "was_rise_K": 49.05,
+    "was_hottest_C": 79.52,
+    "was_rise_K": 49.52,
     "was_status": "ok"
    }
   ],

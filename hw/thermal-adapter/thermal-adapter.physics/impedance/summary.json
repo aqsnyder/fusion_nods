@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:37:54Z",
+ "generated": "2026-12-24T08:55:16Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8",
+  "sha256": "3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "b60011d9838ddaa9ac24fe09452dec0a3391048a",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "5ad07e2a00ff4ae4fba33f0141d0376e48f1a08ce3a3efe6c23c723677e7b02c"
+  "sha256": "ac09dbbb631a53fc7e193c8ad1e518e72838160eceab4c7ff0b73cc7442dd38b"
  },
  "command": "kicad-physics all thermal-adapter.kicad_pcb",
  "check": "impedance",
@@ -1071,13 +1071,13 @@
    ],
    "target_ohm": null,
    "tolerance_pct": 10.0,
-   "length_mm": 13.3,
+   "length_mm": 12.6,
    "rows": [
     {
      "n": 1,
      "layer": "F.Cu",
      "width_mm": 0.15,
-     "length_mm": 10.6,
+     "length_mm": 10.42,
      "planes": [
       {
        "layer": "In1.Cu",
@@ -1094,7 +1094,7 @@
      "n": 2,
      "layer": "B.Cu",
      "width_mm": 0.15,
-     "length_mm": 1.38,
+     "length_mm": 0.73,
      "planes": [
       {
        "layer": "In2.Cu",
@@ -1112,17 +1112,17 @@
    "notes": [
     "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
    ],
-   "at_holes_mm": 1.32,
+   "at_holes_mm": 1.45,
    "ohm": 71.32,
-   "delay_ps": 71.5,
+   "delay_ps": 66.5,
    "low_ohm": 71.32,
    "high_ohm": 71.32,
    "plot": "line4_Pixel_clock__host_side.png"
   }
  ],
  "impedance_since": {
-  "record": "2026-12-22T13:54:17Z",
-  "board_changed": true,
+  "record": "2026-12-24T08:45:53Z",
+  "board_changed": false,
   "impedance": [
    {
     "name": "USB: connector to the protection",

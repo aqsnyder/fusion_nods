@@ -1,24 +1,24 @@
 # Return paths: thermal-adapter
 
-**✓ 38 places to look at: 25 crossings of a split, 4 crossings of a gap, 9 layer changes with no return path close by; 38 accepted. Within the limit of 0**
+**✓ 43 places to look at: 26 crossings of a split, 5 crossings of a gap, 1 run off the plane, 11 layer changes with no return path close by; 43 accepted. Within the limit of 0**
 
 A signal's return current runs in the plane next to its track, right under it. Where the plane has a gap or an edge under the track, the return has to go round, and the loop that opens is what radiates and picks up noise. This is a screen of the copper, not a solution of it: it says where to look.
 
-1,072 mm of track were screened, and 79.3 mm of it (7 %) have no plane under them on the layer above or below. Most of that is usually the clearance round a via or a pad, which is left out: a gap is listed when the way round it is 2 mm or more, a run off the plane when it is 2 mm or more, a split always, and a layer change when the nearest return path is more than 5 mm away.
+1,080 mm of track were screened, and 85.7 mm of it (8 %) have no plane under them on the layer above or below. Most of that is usually the clearance round a via or a pad, which is left out: a gap is listed when the way round it is 2 mm or more, a run off the plane when it is 2 mm or more, a split always, and a layer change when the nearest return path is more than 5 mm away.
 
-60 layer changes need a return path (the nearest is 2.6 mm away at the median, 6.3 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
+57 layer changes need a return path (the nearest is 3 mm away at the median, 8.6 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-22 13:54 UTC (the board file has changed since).
+The same places are listed as in the record of 2026-12-24 08:45 UTC (same board file).
 
 | # | Net | Layer | It | No plane for (mm) | Way round (mm) | At (mm) |
 |---|---|---|---|---|---|---|
 | 1 | CMOS_D11 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 132.8, 106.3 |
 | 2 | CMOS_D5 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 147.3, 106.3 |
 | 3 | CMOS_D6 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 139.0, 106.3 |
-| 4 | HOST_EXT_SYNC | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.3 | – | 132.1, 119.7 |
-| 5 | HOST_UART_RX | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 148.9, 119.7 |
-| 6 | +3V3_CORE | B.Cu | crosses a split: from +3V3_BOSON on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 164.1, 110.7 |
-| 7 | +5V_HOST | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 146.8, 119.7 |
+| 4 | HOST_D14 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.3 | – | 147.9, 119.7 |
+| 5 | HOST_SYNC_DIR | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 130.2, 119.7 |
+| 6 | HOST_UART_RX | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 148.9, 119.7 |
+| 7 | +3V3_CORE | B.Cu | crosses a split: from +3V3_BOSON on In2.Cu to GND on In2.Cu (accepted) | 0.3 | – | 164.1, 110.7 |
 | 8 | +5V_HOST | B.Cu | crosses a split: from +3V3_BOSON on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 153.7, 100.9 |
 | 9 | +5V_HOST | B.Cu | crosses a split: from GND on In2.Cu to +3V3_BOSON on In2.Cu (accepted) | 0.2 | – | 153.7, 104.3 |
 | 10 | +5V_HOST | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 153.7, 104.9 |
@@ -27,29 +27,34 @@ The same places are listed as in the record of 2026-12-22 13:54 UTC (the board f
 | 13 | BOSON_UART_SIN | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 141.6, 106.3 |
 | 14 | CMOS_D1 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 130.3, 106.3 |
 | 15 | CMOS_D3 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 131.2, 106.3 |
-| 16 | HOST_D12 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 140.4, 119.7 |
-| 17 | HOST_D14 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 145.2, 119.7 |
-| 18 | HOST_D3 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 135.6, 119.7 |
-| 19 | HOST_D6 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 138.0, 119.7 |
-| 20 | HOST_D7 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 142.8, 119.7 |
-| 21 | HOST_D9 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 137.2, 119.7 |
-| 22 | HOST_HSYNC | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 134.8, 119.7 |
-| 23 | HOST_UART_TX | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 142.0, 119.7 |
-| 24 | HOST_VSYNC | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 139.6, 119.7 |
-| 25 | VBUS | B.Cu | crosses a split: from GND on In2.Cu to +3V3_BOSON on In2.Cu (accepted) | 0.2 | – | 152.2, 100.9 |
-| 26 | CORE_EN | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 2.2 | 3 | 169.9, 115.1 |
-| 27 | HOST_VSYNC | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 0.0 | 3 | 139.9, 123.8 |
-| 28 | HOST_VALID | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 0.1 | 3 | 132.9, 124.0 |
-| 29 | +3V3_CORE | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 2.2 | 2 | 163.0, 108.9 |
-| 30 | VBUS | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +3V3_BOSON on the other, and the nearest part between them, C15, is 6.3 mm away (accepted) | – | – | 151.1, 102.6 |
-| 31 | HOST_HSYNC | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 6.1 mm away (accepted) | – | – | 129.7, 116.6 |
-| 32 | HOST_D12 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 5.9 mm away (accepted) | – | – | 139.7, 117.8 |
-| 33 | HOST_VSYNC | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 5.9 mm away (accepted) | – | – | 139.3, 118.2 |
-| 34 | HOST_EXT_SYNC | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C20, is 5.8 mm away (accepted) | – | – | 125.4, 112.4 |
-| 35 | HOST_UART_TX | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 5.8 mm away (accepted) | – | – | 141.0, 118.4 |
-| 36 | HOST_EXT_SYNC | F.Cu to B.Cu | changes layer with no return path close by: the nearest GND via is 5.7 mm away (accepted) | – | – | 130.0, 127.3 |
-| 37 | CMOS_D1 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C24, is 5.2 mm away (accepted) | – | – | 130.3, 107.6 |
-| 38 | HOST_D6 | F.Cu to B.Cu | changes layer with no return path close by: the nearest GND via is 5.1 mm away (accepted) | – | – | 137.5, 118.6 |
+| 16 | HOST_D12 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 142.0, 119.7 |
+| 17 | HOST_D3 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 137.2, 119.7 |
+| 18 | HOST_D5 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 145.2, 119.7 |
+| 19 | HOST_D6 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 139.6, 119.7 |
+| 20 | HOST_D7 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 144.4, 119.7 |
+| 21 | HOST_D8 | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 146.8, 119.7 |
+| 22 | HOST_D9 | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 138.0, 119.7 |
+| 23 | HOST_HSYNC | B.Cu | crosses a split: from GND on In2.Cu to +1V8 on In2.Cu (accepted) | 0.2 | – | 135.6, 119.7 |
+| 24 | HOST_UART_TX | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 142.8, 119.7 |
+| 25 | HOST_VALID | B.Cu | crosses a split: from +1V8 on In2.Cu to GND on In2.Cu (accepted) | 0.2 | – | 134.8, 119.7 |
+| 26 | VBUS | B.Cu | crosses a split: from GND on In2.Cu to +3V3_BOSON on In2.Cu (accepted) | 0.2 | – | 152.2, 100.9 |
+| 27 | HOST_SYNC_DIR | B.Cu | crosses a gap: over a gap in +1V8 on In2.Cu (accepted) | 3.1 | 13 | 126.2, 117.4 |
+| 28 | CORE_EN | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 2.2 | 3 | 169.9, 115.1 |
+| 29 | HOST_D10 | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 0.0 | 3 | 140.4, 118.2 |
+| 30 | HOST_D11 | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 0.2 | 3 | 130.8, 117.9 |
+| 31 | +3V3_CORE | F.Cu | crosses a gap: over a gap in GND on In1.Cu (accepted) | 2.2 | 2 | 163.0, 108.9 |
+| 32 | +5V_HOST | B.Cu | runs off the plane: off the edge of GND on In2.Cu (accepted) | 2.1 | – | 129.8, 122.3 |
+| 33 | HOST_VALID | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 8.6 mm away (accepted) | – | – | 127.7, 118.1 |
+| 34 | HOST_SYNC_DIR | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C20, is 7.6 mm away (accepted) | – | – | 124.7, 114.5 |
+| 35 | HOST_D3 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 6.4 mm away (accepted) | – | – | 130.3, 118.1 |
+| 36 | VBUS | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +3V3_BOSON on the other, and the nearest part between them, C15, is 6.3 mm away (accepted) | – | – | 151.1, 102.6 |
+| 37 | HOST_D12 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 6.2 mm away (accepted) | – | – | 139.9, 118.0 |
+| 38 | HOST_D14 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 6.2 mm away (accepted) | – | – | 149.5, 118.1 |
+| 39 | HOST_UART_TX | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 5.8 mm away (accepted) | – | – | 140.9, 118.4 |
+| 40 | HOST_D13 | F.Cu to B.Cu | changes layer with no return path close by: the nearest GND via is 5.7 mm away (accepted) | – | – | 142.8, 127.9 |
+| 41 | HOST_D8 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 5.4 mm away (accepted) | – | – | 148.3, 118.1 |
+| 42 | HOST_D9 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 5.4 mm away (accepted) | – | – | 131.3, 117.8 |
+| 43 | CMOS_D1 | F.Cu to B.Cu | changes layer with no return path close by: its planes are GND on one side and +1V8 on the other, and the nearest part between them, C24, is 5.2 mm away (accepted) | – | – | 130.3, 107.6 |
 
 ## F.Cu
 
@@ -67,34 +72,34 @@ The same places are listed as in the record of 2026-12-22 13:54 UTC (the board f
 
 | Layer | Its planes are on | Track screened (mm) | No plane under (mm) |
 |---|---|---|---|
-| F.Cu | In1.Cu | 773 | 41.3 |
-| B.Cu | In2.Cu | 299 | 38.0 |
+| F.Cu | In1.Cu | 727 | 41.9 |
+| B.Cu | In2.Cu | 352 | 43.8 |
 
 ## What was taken as a plane
 
 | Layer | Net | Pieces | Area (mm²) |
 |---|---|---|---|
-| F.Cu | `GND` | 4 | 807 |
-| In1.Cu | `GND` | 1 | 2,184 |
-| In2.Cu | `+1V8` | 1 | 494 |
+| F.Cu | `GND` | 4 | 887 |
+| In1.Cu | `GND` | 1 | 2,182 |
+| In2.Cu | `+1V8` | 1 | 483 |
 | In2.Cu | `+3V3` | 1 | 66 |
 | In2.Cu | `+3V3_BOSON` | 1 | 142 |
 | In2.Cu | `+5V` | 1 | 55 |
-| In2.Cu | `GND` | 1 | 1,368 |
-| B.Cu | `GND` | 1 | 1,656 |
+| In2.Cu | `GND` | 1 | 1,364 |
+| B.Cu | `GND` | 2 | 1,583 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b` |
+| Board commit | `b60011d9838ddaa9ac24fe09452dec0a3391048a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `5ad07e2a00ff4ae4…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `ac09dbbb631a53fc…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-23 09:37:54 UTC |
+| Run at | 2026-12-24 08:55:16 UTC |
 
 ## Reader notes
 

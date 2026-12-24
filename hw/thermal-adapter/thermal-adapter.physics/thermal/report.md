@@ -6,9 +6,9 @@ Steady state: the temperature of the board's copper once it has stopped changing
 
 | Case | Air (°C) | Heat (W) | Hottest (°C) | Rise (K) | Hottest at | Result |
 |---|---|---|---|---|---|---|
-| Core at 0.7 A, on the bench at 30 C | 30 | 0.397 | 79.0 | 49.0 | U1 on F.Cu | ok |
+| Core at 0.7 A, on the bench at 30 C | 30 | 0.421 | 79.5 | 49.5 | U1 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-22 13:54 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-24 08:45 UTC (same board file).
 
 ## Core at 0.7 A, on the bench at 30 C
 
@@ -18,23 +18,24 @@ No heat case has moved since the record of 2026-12-22 13:54 UTC (the board file 
 
 |  |  |
 |---|---|
-| Heat into the board | 0.397 W: 0.38 W from the parts and 17.3 mW made in the rails' copper |
+| Heat into the board | 0.421 W: 0.38 W from the parts and 41.4 mW made in the rails' copper |
 | Air | 30 °C; the top face loses 10 W/(m² K) to it and the bottom face 10 |
-| Hottest copper | 79.0 °C, 49.0 K over the air, on F.Cu at (165.0, 101.5) mm, by `U1:2` |
-| Heat leaves by | the top face 0.201 W, the bottom face 0.197 W |
-| Grid | 0.5 mm, 68271 nodes; on a 1 mm grid the hottest point is at 79.3 °C (+0.6 % of the rise) |
+| Hottest copper | 79.5 °C, 49.5 K over the air, on F.Cu at (165.0, 101.5) mm, by `U1:2` |
+| Heat leaves by | the top face 0.213 W, the bottom face 0.209 W |
+| Grid | 0.5 mm, 68190 nodes; on a 1 mm grid the hottest point is at 79.8 °C (+0.6 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
-| `U1` | 0.25 | 66.9 | 79.0 |
-| `L1` | 0.03 | 54.6 | 65.6 |
-| `U4` | 0.02 | 42.0 | 42.5 |
-| `U2` | 0.03 | 44.0 | 45.2 |
-| `U3` | 0.05 | 44.4 | 47.2 |
+| `U1` | 0.25 | 67.4 | 79.5 |
+| `L1` | 0.03 | 55.0 | 66.0 |
+| `U4` | 0.02 | 42.5 | 43.0 |
+| `U2` | 0.03 | 44.5 | 45.7 |
+| `U3` | 0.05 | 44.9 | 47.7 |
 
 | Rail whose copper loss is in the case | A | mW |
 |---|---|---|
 | VBUS: USB-C to the source jumper | 0.55 | 1.4 |
+| +5V_HOST: Efinix's card to the source jumper | 0.55 | 24.1 |
 | 5 V in: source jumper to the eFuse | 0.55 | 3.4 |
 | +5V: eFuse to the buck | 0.55 | 2.4 |
 | +3V3: inductor to the core switch | 0.75 | 4.0 |
@@ -46,16 +47,16 @@ No heat case has moved since the record of 2026-12-22 13:54 UTC (the board file 
 
 | The ten hottest parts, by their pads | °C |
 |---|---|
-| `U1` | 77.9 |
-| `L1` | 64.3 |
-| `R8` | 53.7 |
-| `R7` | 53.3 |
-| `C6` | 51.7 |
-| `C4` | 50.1 |
-| `U3` | 47.2 |
-| `C5` | 46.4 |
-| `U2` | 45.2 |
-| `C10` | 44.8 |
+| `U1` | 78.4 |
+| `L1` | 64.8 |
+| `R8` | 54.2 |
+| `R7` | 53.8 |
+| `C6` | 52.2 |
+| `C4` | 50.6 |
+| `U3` | 47.7 |
+| `C5` | 46.9 |
+| `U2` | 45.7 |
+| `C10` | 45.2 |
 
 ## The board as it was modelled
 
@@ -74,14 +75,14 @@ No heat case has moved since the record of 2026-12-22 13:54 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `c89f3d9a28ef224652a92932cd76986b278fd16d760453f095ec08728de737c8` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b` |
+| Board commit | `b60011d9838ddaa9ac24fe09452dec0a3391048a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `5ad07e2a00ff4ae4…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `ac09dbbb631a53fc…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics all thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-23 09:37:54 UTC |
+| Run at | 2026-12-24 08:55:16 UTC |
 
 ## Reader notes
 
