@@ -52,9 +52,9 @@ What is set stays, also when the battery is taken out.
 | **Flipped up** | Both eyepieces and the infrared light go dark, so that nothing shines at the helmet's brim. Looking up steeply doesn't count, up to 110° | *0.7 s* after the flip begins |
 | **Flipped down** | The picture is back, and the light as it was | *0.24 s* after it begins |
 | **Up for five minutes** | Everything goes off, except the motion sensor (D-85) | The chip sleeps for 99.7 % of the time |
-| **Down again after that** | It goes on by itself. The infrared light stays off | A picture after *1.6 s* |
+| **Down again after that** | It goes on by itself. The infrared light stays off | A picture after *1.8 s* |
 | **Left on a table for ten minutes** | It goes off, unless it runs on USB | After 598 s |
-| **The battery is changed** while it was on | It goes on by itself with the next one, as it was set | A picture after *1.1 s* |
+| **The battery is changed** while it was on | It goes on by itself with the next one, as it was set | A picture after *1.2 s* |
 | **Dusk and dawn** | The cameras begin or stop adding 2 x 2 pixels (D-76), once each way | Dark for *73 ms* |
 | **Out of daylight into a dark room** | Exposure, gain and the FPGA's brightness follow together | Right again after *0.64 s* |
 | **A shot, or another flash** | One bright picture alone doesn't count, so those after it are no darker | Eight flashes, each a thousand times as bright as the scene: no change |
@@ -69,6 +69,36 @@ What is set stays, also when the battery is taken out.
 Switched on by hand it shows a picture for ten seconds even if it hangs flipped up, because whoever presses the buttons wants to see something.
 
 **In the cold the screens start at once,** without a wait (Q-77). Three minutes of the goggle's own heat would make them less than a degree warmer.
+
+## Updates without opening the goggle
+
+The goggle is sealed, so new software comes in through the battery's socket (SYS-7). The adapter for it, a [Raspberry Pi Pico 2](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) with a
+diode and a socket like the pack's, takes the pack's place at the end of the battery cable, and a computer has the rest (D-91). No board had to change for it.
+
+1. On the computer: `python3 firmware/tools/update.py send goggle.zip`.
+2. The pack comes off the battery cable, the adapter's plug goes there instead. The goggle knows the adapter by its voltage: 5 V from USB, where a pack doesn't switch itself on below 5.8 V. It stays
+   dark and asks the computer for what is new.
+3. When the computer says that the update is in the goggle, the pack goes back, and the goggle works as always.
+
+![The computer, the adapter, the microcontroller and the FPGA in a row, and below them what lies in the two flash memories: what is in use, what the next update takes, and what no update touches](assets/img/firmware/update.svg)
+
+**What works stays until the new one has proved itself** (D-89). There are two places for the program, each with the calibration that belongs to it, and two for the FPGA's big design. An update only goes where
+nothing is in use. It counts when all of it has arrived, and is on trial until both eyes have had a picture for ten seconds.
+
+| What goes wrong | What happens | In the simulation |
+|---|---|---|
+| **The plug is pulled,** or the computer stops | The version before starts with the next battery. The update can be sent again at any time | Pulled at 234 moments of an update |
+| **Something arrives garbled** | Each piece of 4 KB carries a check, and is asked for once more | With one bad message in a hundred it takes half as long again |
+| **The file doesn't fit:** another board, damaged, a part missing | The goggle refuses it, and the computer says why | 16 kinds |
+| **The new program hangs or crashes** | After five starts the version before is back, by itself | *2.6 s* later |
+| **The new FPGA design doesn't work** | The same | A picture *12 s* after the buttons were pressed |
+| **The version before was better** | `update.py back` | |
+
+**How long it takes:** a program alone *3.4 s*. A new design for the FPGA *2.7 to 5.2 minutes*, depending on how much smaller it gets when it is compressed. More than half of that is the two data lines of the socket.
+A design that the goggle has already isn't sent again.
+
+**The FPGA's flash can only be reached through the FPGA.** So that one always loads a small design of ours first (D-90), from a quarter of the flash that is locked while anything is written. It leads the
+microcontroller through to the flash, and has the FPGA load one of the two big designs. That makes every start *0.15 s* longer.
 
 ## The work behind every picture
 
@@ -95,13 +125,15 @@ allow, such as a supply taken away too early.
 | The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,337 things happen, within *0.01 ms*, and all 24,226 words of the FPGA's tables agree |
 | The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,337 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
+The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
+
 | Question | Answer |
 |---|---|
-| How long until both eyes see? | *1.1 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
+| How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
 | Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.2 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.8 pixels* of the exact calculation on average (rms), 2 at most |
 | How busy is the processor? | *22 to 30 %* of its time |
-| Does it fit? | 47 of 256 KB of flash, and 83 KB of another 256 for this goggle's own tables. 39 of 128 KB of memory |
+| Does it fit? | 48 of the 116 KB in each of its two places, and 83 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 39 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**
@@ -111,6 +143,10 @@ allow, such as a supply taken away too early.
 - A single flash of light made the next picture ten times too dark.
 - Just after the start the sign promised four times too many hours, because the pack's gauge begins its average with the current of a goggle that is off.
 - The microcontroller has no crystal, and at -40 °C its clock may be *3 % slow*. Then one in nine of the shifts for the noise reduction came too late. Now it keeps time by the pictures of the FPGA, which has a crystal.
+- One wrong bit in what the goggle says of itself stopped an update for good.
+- Called back twice in a row, the goggle went back to the version that had just been given up.
+- The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.
+- A battery whose plug bounces could be taken for the adapter, and the goggle would have stayed dark until it was plugged in again.
 
 {: .guess }
 All of this is a simulation, and its parts behave as their makers describe them, or as we guess where they don't say. What only real parts can show stands below.
@@ -119,7 +155,7 @@ All of this is a simulation, and its parts behave as their makers describe them,
 
 - **Two signals reach the chip at 1.8 V,** where a 3.3 V input of this chip needs [at least 1.9 V](https://community.st.com/stm32-mcus-products-25/stm32g4-i-o-input-high-level-voltage-129545):
   "supplies are good" and "FPGA is loaded". Both pins can measure voltages as well, so the program does that. The board stays as it is.
-- **An update without opening the goggle** (SYS-7) needs a way of our own, because the loader that ST has built into the chip can't use the two data lines of the battery socket (Q-93).
+- **The update on real parts** (Q-97): above all, whether the FPGA goes from its first design to a big one as its maker describes it. That can be tried on the development kit.
 - **The screens' start-up commands and most of the camera's** come from data sheets that may not be passed on. They stay out of the repository and are added when the calibration of a goggle is made (D-87).
   The simulation uses stand-ins.
 - How the motion sensor lies on the board (Q-94), whether the buttons' times and the angle of the flip suit a wearer (Q-95), and from which picture on a camera uses a new exposure (Q-96).

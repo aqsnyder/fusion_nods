@@ -88,7 +88,8 @@ illuminance, and the seven decisions in section 9.2 of the study made.
 - [x] For every picture: how far the head has turned, from the motion sensor ([what the FPGA wants, and when](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md#what-the-fpga-wants-and-when)). In time in the simulation, where the finished program runs instruction by instruction on a simulated chip.
 - [ ] The program on a real STM32G474, wired to the development kit. **Done when** a camera, a screen and a Boson run through it, and its times are measured.
 - [ ] The motion sensor's axes and delay (Q-94), the buttons and the flip on a helmet (Q-95), the camera's exposure (Q-96).
-- [ ] An update of both chips through the battery socket (Q-93, SYS-7). **Done when** a new program and a new FPGA design went in that way on the bench.
+- [x] An update of both chips through the battery socket (SYS-7): loader, first design for the FPGA, adapter, and the program for a computer. Written and simulated 2026-12-24 (D-89 to D-91): [how it goes, and what came out](firmware.md#updates-without-opening-the-goggle).
+- [ ] The same on the bench, with a Pico as the adapter (Q-97). **Done when** a new program and a new FPGA design went in that way, and pulling the plug in the middle did no harm.
 
 ### 1E: bench rig, optics and measurement
 

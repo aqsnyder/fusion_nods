@@ -12,6 +12,8 @@ own_numbers = []
 
 **Boresight.** Lining up a mark in the picture with something else, for example the heat picture with the low-light one.
 
+**Calibration.** What is special about one single goggle: how its cameras point, how its lenses bend, which pixels are bad.
+
 **Dioptre.** The unit of a lens's strength. The focus range of -4 to +2 replaces most glasses.
 
 **Dowel pin.** A ground steel pin that brings two parts together in the same place every time.
@@ -37,6 +39,8 @@ own_numbers = []
 **Interpupillary distance, eye spacing.** The distance between the pupils, 58 to 72 mm here.
 
 **ITAR.** The US rules for weapons and military equipment, stricter than the EAR.
+
+**Loader.** The small program that runs first after every start of a chip. It decides which of two versions follows, and takes in new ones.
 
 **LPDDR4.** A fast, low-power memory, as in phones.
 
@@ -65,6 +69,8 @@ own_numbers = []
 **Red dot sight.** A small window on a gun that shows a dot of light on the target. It has no magnification, and the eye may be anywhere behind it.
 
 **Shoe.** The dovetail on the goggle that slides into the helmet mount.
+
+**SPI.** A simple connection between two chips, four wires.
 
 **STEP.** A file format for solid shapes that every CAD program and machine shop can read.
 

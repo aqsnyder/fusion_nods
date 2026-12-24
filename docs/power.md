@@ -73,6 +73,7 @@ heat into the metal tray: *64 °C* in 35 °C air, simulated (D-72, Q-40). The ca
 ### The battery cable and its plugs
 
 The cable is 0.39 m long and unplugs at both ends (D-57, D-65), with four contacts of 5.5 A (D-58): battery, ground and the two data lines of the gauge.
+In the pack's place it also takes the adapter that brings [new software](firmware.md#updates-without-opening-the-goggle), over the same two lines (D-91).
 Where it runs: [mechanical](mechanical.md#the-battery-cable).
 
 - **Plugging in with the pack on:** board E limits the current to 2.24 A. On board A the switch U13 lets the input capacitors fill slowly, and D1 takes the

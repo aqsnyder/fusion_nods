@@ -2,14 +2,14 @@
 
 The program of the STM32G474 on board A (D-45), or of its twin on the same pads, the STM32G473 (D-88): everything that is not a pixel. It is plain C for the bare chip, without the chip maker's library or an operating system (D-86), and it
 runs on a computer too, against a simulated goggle. The finished program runs there as well, on a simulated chip. **No real chip has run it yet.** What the wearer gets from
-it, and what came out of the simulation: [docs/firmware.md](../docs/firmware.md).
+it, how an update goes in, and what came out of the simulation: [docs/firmware.md](../docs/firmware.md).
 
 ## What it does
 
 | Function | Detail |
 |---|---|
 | Start and stop | Supplies, FPGA, tables, cameras, screens, thermal core, each when the one before is ready, and back in reverse. A part that fails is switched off and tried again, later each time |
-| FPGA | It loads itself from its own flash. Then registers and tables over SPI, listed in [`include/fpga_regs.h`](include/fpga_regs.h): *24,226 words* at every start by night, *47 ms*. The I2C lines, supplies and resets of cameras and screens run through it too |
+| FPGA | It loads a small first design from its own flash, and then the big one that it is told to (D-90). Then registers and tables over SPI, listed in [`include/fpga_regs.h`](include/fpga_regs.h): *24,226 words* at every start by night, *47 ms*. The I2C lines, supplies and resets of cameras and screens run through it too |
 | Low-light sensors | IMX585 register setup over I2C, both cameras at once. Exposure and gain from the FPGA's light meter, 2 x 2 pixels at night (D-76), longer exposures while the head holds still (D-82) |
 | Motion sensor | 960 readings a second over SPI. The noise reduction needs them for every picture: how far has each part of it moved? They also tell when the goggle is flipped up |
 | Screens | Start-up and brightness over I2C, turned by 180 degrees; both supplies in turn. The screen boards keep the order of the supplies themselves (D-50) |
@@ -18,14 +18,14 @@ it, and what came out of the simulation: [docs/firmware.md](../docs/firmware.md)
 | Infrared lights | Current and pulses for each, dimmed by the thermistor beside the flood light |
 | Battery | The pack's gauge over I2C, its voltage if the gauge is silent, warning at 30 minutes, orderly stop |
 | Settings | Kept in two pages of the flash, written a few seconds after a change. A battery that is pulled in the middle costs only the last one |
-| Update | Over the debug pads or the USB-C socket on the open bench. For the closed goggle it is still open (Q-93) |
+| Update | Of both chips, through the battery's socket: [below](#updates). On the open bench also over the debug pads or the USB-C socket |
 
 ## Build it, try it, load it
 
 ```bash
 pip install -r firmware/requirements.txt      # and from the package manager: gcc-arm-none-eabi libnewlib-arm-none-eabi verilator
-python3 firmware/build.py                     # build/goggle.elf and goggle.bin. Fetches ST's list of registers the first time
-python3 firmware/sim/run.py                   # all tests, two minutes; the first time five
+python3 firmware/build.py                     # build/goggle.bin for a new board, and what a debugger wants. Fetches ST's list of registers the first time
+python3 firmware/sim/run.py                   # all tests, three minutes once everything is compiled
 python3 firmware/sim/run.py dusk chip:start   # only these
 python3 firmware/check.py                     # seconds: does everything that is made from something else still fit?
 python3 firmware/tools/calibration.py calibration.bin   # this one goggle's own data
@@ -33,23 +33,70 @@ python3 firmware/tools/calibration.py calibration.bin   # this one goggle's own 
 
 After a change to the program, the simulation or what the FPGA is like, run all tests again and commit `docs/simulation.json`; `check.py` and the workflow fail if it is older than the program.
 
-Loading goes over the debug pads TP11 to TP14 of board A. The program lies at the beginning of the flash, the calibration in its second half:
+**A new board** gets its first program over the debug pads TP11 to TP14 of board A: `goggle.bin` is the loader with the goggle's program behind it, and the calibration goes into the second half of the flash.
 
 ```bash
-openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c "program firmware/build/goggle.elf verify" -c "program calibration.bin verify reset exit 0x08040000"
+openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c "program firmware/build/goggle.bin verify 0x08000000" -c "program calibration.bin verify reset exit 0x08040000"
 ```
 
+Like this the FPGA may load any design by itself, over JTAG or from its flash. For the closed goggle, write [the first design](../gateware/rtl/first/first.sv) to the beginning of the FPGA's flash with Efinity's
+programmer, and send everything else as an [update](#updates), the big design included. From then on both chips know which design belongs to which program.
+
 What the program says while it runs ("on", "left camera broken") goes into a ring in memory that OpenOCD, probe-rs and J-Link can read, laid out as SEGGER's RTT.
+
+## Updates
+
+```bash
+python3 firmware/tools/calibration.py calibration.bin                                         # only if the new program needs another one
+python3 firmware/tools/update.py make goggle.zip --fpga picture.hex --calibration calibration.bin     # what is left out stays as it is in the goggle
+python3 firmware/tools/update.py send goggle.zip                                              # needs pyserial, and the adapter
+python3 firmware/tools/update.py state                                                        # what is in the goggle
+python3 firmware/tools/update.py back                                                         # to the version before
+```
+
+The workflow `firmware` keeps a `goggle.zip` with the newest program for two weeks. A file with a calibration can hold what must not be published (D-87), so don't pass it on.
+
+**The adapter** is a Raspberry Pi Pico (any of them) with [MicroPython](https://micropython.org/download/RPI_PICO2/) 1.26 or newer (tried with 1.26.1; in 1.29, the newest, the part it needs is the same) and
+[`adapter/main.py`](adapter/main.py), which `update.py adapter` puts there (it needs `mpremote`). Four wires lead to a socket like the pack's (FN-367), so that the battery cable fits:
+
+| Pico | Goggle | |
+|---|---|---|
+| VBUS | Battery contact | Through a Schottky diode for 1 A or more, so that nothing can flow back into the computer |
+| GND | Ground contact | |
+| GP4, GP5 | `SDA`, `SCL` | Straight through. Board A pulls both up to 3.3 V |
+
+On the bench the same four wires go to J1 of board A. The goggle takes whatever has 3.5 to 5.5 V there for the adapter: all that USB allows, less the diode. A pack doesn't switch itself on below 5.8 V.
+
+| In the flash from | Bytes | What | Written by |
+|---|---|---|---|
+| `0x08000000` | 16 K | The loader | Only the debugger |
+| `0x08004000`, `0x08022000` | 120 K each | Place A and place B: 4 K for a label and marks, then the program | The loader |
+| `0x08040000`, `0x0805f800` | 126 K each | The calibration for A and for B | The loader |
+| `0x0807f000` | 4 K | What the wearer has set | The program |
+| The FPGA's flash, `0` | 4 M | The first design | Only the bench. Locked during an update |
+| The FPGA's flash, `0x400000`, `0xa00000` | 6 M each | Slot 1 and slot 2 for the big design | The loader, through the first design |
+
+**What starts.** The label says how long the program is, its check, which calibration layout it wants, and which slot holds its design. It is written last of all, so a place without a good one is empty. The loader takes the
+newest program that isn't called back, and that has either shown a picture (a mark that the program makes itself, after ten seconds with both cameras and both screens) or has not used up its five starts (a mark for each,
+made before it starts). If there is none it takes the newest that is whole.
+
+**How the two talk.** The adapter is a piece of memory with the address 0x4e. The goggle writes a question there and looks until the answer lies in it; the Pico hands both on over USB and understands neither.
+[`loader/wire.h`](loader/wire.h) and [`loader/wire.c`](loader/wire.c) say what stands where. Nothing is signed: whoever holds the goggle can put a program in.
+
+**The loader is there for good.** Whatever it needs of `drivers/` and `port/` is built into it, so a later change there reaches new boards only. If a new program should ever need another board or another language on the
+line, `BOARD` and `LOADER_VERSION` in `wire.h` say so, and `update.py` refuses before anything is written.
 
 ## How it is laid out
 
 ```text
 firmware/
+  loader/     the first program after every start: which one follows, and updates
   app/        what the goggle does: goggle.c is the start, stop and order of all the rest
-  drivers/    FPGA, motion sensor, camera, screen, thermal core, battery gauge
+  drivers/    FPGA, motion sensor, camera, screen, thermal core, battery gauge, the two places
   port/       port.h: what app/ and drivers/ ask of the hardware. stm32g474/ answers it on board A
   include/    fpga_regs.h, made by gateware/regs/make.py
-  tools/      calibration.py with goggle.toml, and letters.py, which draws the letters of the signs
+  adapter/    the Pico's own program, in MicroPython
+  tools/      update.py, calibration.py with goggle.toml, and letters.py, which draws the letters of the signs
   sim/        the simulated goggle and its tests
   docs/       simulation.json, their results
 ```
@@ -69,6 +116,9 @@ states them, and complains when it is treated wrongly. `sim/main.cpp` holds the 
 `sim/chip.hpp` is an STM32G474 as far as this program uses it. [Unicorn](https://www.unicorn-engine.org/) runs the instructions. The rest is ours, after ST's
 [reference manual](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) and Arm's counts of cycles: clocks, flash with its waits and caches, interrupts,
 timers, serial lines with DMA, converters, watchdog and sleep. It complains about everything that the program does and that it doesn't know. `sim/run.py chip:start` and the others that begin with `chip:` use it.
+
+`sim/updates.hpp` holds the tests of updates, with a model of the adapter and of the computer (`sim/adapter.hpp`), of the FPGA while it loads (`sim/titanium.hpp`) and of its flash (`sim/store.hpp`). The first design runs with
+its real code. In the test `wire` the adapter's program and `tools/update.py` themselves take the place of the models (`sim/wire.py`).
 
 Held against calculations that were made before for the FPGA: every word of its tables, the drawing of the signs, and the shifts of the picture while a head stands, walks or turns.
 
@@ -107,4 +157,6 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 | The second picture that a camera sends after a message is the first with the new exposure (Q-96) | `DELAY` in `app/light.c` |
 | The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |
 | The screen starts at -40 °C (Q-77) and bears one picture that is 89 µs longer or shorter at dusk and dawn (Q-86) | |
-| The FPGA has loaded itself *0.25 s* after its supplies came, the thermal core sends its first picture *3 s* after its own | `sim/fpga_model.hpp`, `sim/world.cpp` |
+| The FPGA loads its first design in *0.15 s* and a big one in *0.25 s*, the thermal core sends its first picture *3 s* after its supply | `sim/titanium.hpp`, `sim/world.cpp` |
+| The FPGA goes from its first design to a big one as its maker describes it, and its flash answers at 5.3 MHz through it (Q-97) | `sim/titanium.hpp`, `sim/store.hpp` |
+| The Pico answers at 360 kHz over the battery cable, and hands on 100 KB a second (Q-97) | `sim/adapter.hpp` |

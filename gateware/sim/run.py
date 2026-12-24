@@ -49,18 +49,19 @@ NIGHTS = [(20.0, "walking", {}), (5.0, "walking", {}), (STARLIGHT, "turning", {}
           (STARLIGHT, "standing", {"drift": 1.0})]      # and a motion sensor as badly off as its maker allows
 NIGHTS += [(e, "standing", {"over": o, "pictures": 48}) for e in (STARLIGHT, CLOUDS) for o in (1, 2, 4)]        # a head that is still: longer exposures
 EXPOSED = 1, 1, 0, 2            # by starlight the cameras send two pictures, then none, then one that was exposed for two
-FILES = ["rtl/**/*.sv", "model/*.py", "model/lens.json", "regs/*.csv", "sim/*.py", "sim/*.cpp", "sim/*.h", "sim/*.sv"]
+RTL = [p for p in ROOT.glob("rtl/*/*.sv") if p.stem != "first"]                      # that one is simulated together with the microcontroller: ../firmware/sim
+FILES = ["model/*.py", "model/lens.json", "regs/*.csv", "sim/*.py", "sim/*.cpp", "sim/*.h", "sim/*.sv"]
 
 
 def stamp():
     h = hashlib.sha256()
-    for p in sorted(p for f in FILES for p in ROOT.glob(f)):
+    for p in sorted([*RTL, *(p for f in FILES for p in ROOT.glob(f))]):
         h.update(p.relative_to(ROOT).as_posix().encode() + p.read_bytes())
     return h.hexdigest()[:16]
 
 
 def build(top, bench):
-    rtl = sorted(ROOT.glob("rtl/*/*.sv"), key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p))) + [*HERE.glob(f"{top}.sv")]
+    rtl = sorted(RTL, key=lambda p: (not p.stem.endswith("_pkg"), p.stem != "goggle_pkg", str(p))) + [*HERE.glob(f"{top}.sv")]
     cmd = ["verilator", "--cc", "--exe", "--build", "-j", "4", "-O3", "--x-assign", "fast", "--x-initial", "fast", "--noassert",
            "--top-module", top, "-Wno-fatal", "-Wno-lint", "-Wno-DECLFILENAME", "-CFLAGS", "-O2", "--Mdir", str(WORK / top),
            *map(str, rtl), str(HERE / bench), "-o", "tb"]

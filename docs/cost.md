@@ -35,10 +35,11 @@ paid. Low and High are for the whole line.
 | Machined metal parts, printed set, cast silicone, one set | 1 | 2,700 | 6,300 | Final | [E] |
 | Windows: one before the thermal lens, two of sapphire before the cameras, two before the lights | 1 | 564 | 2,075 | Final | [V] |
 | Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
+| Update adapter: Raspberry Pi Pico 2, a diode, one more battery socket | 1 | 60 | 110 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
-| **Final subtotal** | | **11,384** | **19,558** | | |
-| Contingency, 15% of everything except the Boson+ | | 1,310 | 2,550 | | |
-| **Programme total** | | **15,625** | **26,253** | | |
+| **Final subtotal** | | **11,444** | **19,668** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,319 | 2,567 | | |
+| **Programme total** | | **15,694** | **26,380** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
 professional-grade core is **$17-21k**, of which about **$3.4-4.8k** (with contingency) is spent before the Boson+ has to

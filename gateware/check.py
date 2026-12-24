@@ -14,8 +14,10 @@ LEAVE = ["DECLFILENAME", "UNUSEDPARAM", "UNUSEDSIGNAL", "PINCONNECTEMPTY", "VARH
 
 
 def main():
-    rtl = sorted(map(str, ROOT.glob("rtl/*/*.sv")), key=lambda f: ("goggle_pkg" not in f, "_pkg" not in f, f))
-    jobs = {"Verilator's lint": ["verilator", "--lint-only", "-Wall", *(f"-Wno-{w}" for w in LEAVE), "--top-module", "top", *rtl]}
+    first = ROOT / "rtl/first/first.sv"                     # a design of its own, which loads the other one
+    rtl = sorted((str(f) for f in ROOT.glob("rtl/*/*.sv") if f != first), key=lambda f: ("goggle_pkg" not in f, "_pkg" not in f, f))
+    lint = ["verilator", "--lint-only", "-Wall", *(f"-Wno-{w}" for w in LEAVE), "--top-module"]
+    jobs = {"Verilator's lint": [*lint, "top", *rtl], "the same for the first design": [*lint, "first", str(first)]}
     jobs |= {f: [sys.executable, str(ROOT / f), "--check"] for f in ("regs/make.py", "sim/run.py", "synth/count.py")}
     bad = 0
     for name, cmd in jobs.items():

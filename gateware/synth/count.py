@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Does the design fit into the Ti180? Synthesises all of it, and every block alone, with Yosys, and counts logic, memories and multipliers.
+The small first design (rtl/first) is counted by itself: it is never loaded together with the other one.
 
     python3 count.py            # about two minutes; writes ../docs/size.json
     python3 count.py --check    # is size.json about the design as it is now?
@@ -33,7 +34,7 @@ CHIP = {"cells": 172_800, "shift": 32_000, "memories": 1_280, "dsp": 640}       
 BLOCKS = {                                                                      # how often each is there
     "mend": 2, "calm": 2, "widen": 2, "front": 2, "mesh": 2, "row_store": 2, "lens_map": 2, "fusion": 2, "signs": 2, "round_field": 2, "row_out": 2,
     "screen_rows": 2, "capture": 1, "agc": 1, "fade": 1, "heat_layer": 1, "genlock": 1, "spi": 1, "lines": 1, "i2c": 1}
-WHOLE = "top"
+WHOLE, FIRST = "top", "first"
 NAMES = {
     "mend": "Bad pixels", "calm": "Noise reduction", "widen": "Night mode, 2 x 2 pixels", "front": "Camera corrections", "mesh": "Lens tables", "row_store": "Store of camera rows",
     "lens_map": "Lens correction", "fusion": "Blending", "signs": "Signs for the wearer", "round_field": "Round field", "row_out": "Rows for the screen's links", "screen_rows": "Screen timing", "capture": "Thermal input",
@@ -190,21 +191,23 @@ def main():
         sys.exit(0 if json.loads(RESULT.read_text())["design"] == stamp() else "gateware/docs/size.json is older than the design: run gateware/synth/count.py")
     WORK.mkdir(exist_ok=True)
     with cf.ThreadPoolExecutor(os.cpu_count()) as pool:
-        list(pool.map(synthesise, [WHOLE, *sorted(BLOCKS, key=lambda b: b not in ("calm", "lens_map", "row_store", "heat_layer"))]))
+        list(pool.map(synthesise, [WHOLE, FIRST, *sorted(BLOCKS, key=lambda b: b not in ("calm", "lens_map", "row_store", "heat_layer"))]))
     rows, total = {}, collections.Counter()
-    for block, times in [*BLOCKS.items(), (WHOLE, 1)]:
+    for block, times in [*BLOCKS.items(), (WHOLE, 1), (FIRST, 1)]:
         n = count(block)
         line = {k: n[k] for k in ("cells", "lut", "add", "ff", "shift", "memories", "multiplications", "dsp", "levels")}
         print(f"{block:12s} x{times} " + " ".join(f"{k} {v}" for k, v in line.items()) + f"  {n['path'][:200]}")
         if block == WHOLE:
             whole = line
+        elif block == FIRST:
+            first = line
         else:
             rows[block] = {"name": NAMES[block], "times": times, **line}
     total.update({k: whole[k] for k in ("cells", "shift", "memories", "dsp")})
     for name, (times, cells, memories) in CORES.items():
         rows[name] = {"name": name, "times": times, "cells": cells, "memories": memories}
         total.update(cells=times * cells, memories=times * memories)
-    result = {"about": "Results of gateware/synth/count.py", "design": stamp(), "blocks": rows, "all_blocks_together": whole, "total": dict(total), "chip": CHIP,
+    result = {"about": "Results of gateware/synth/count.py", "design": stamp(), "blocks": rows, "all_blocks_together": whole, "first_design": first, "total": dict(total), "chip": CHIP,
               "share_percent": {k: round(100 * total[k] / CHIP[k], 1) for k in CHIP}}
     RESULT.write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result["total"]), json.dumps(result["share_percent"]))

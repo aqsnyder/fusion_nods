@@ -153,12 +153,12 @@ void port_level(int light, float share) {
 
 /* ---- the FPGA, SPI1 ---- */
 
-void port_fpga_begin(bool reads) {
+void port_fpga_begin(enum port_pace pace) {
     if (!to_fpga) {
         lines_to_fpga(true);
         wait(1);
     }
-    SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | (reads ? 3u : 2u) << SPI_CR1_BR_Pos;        /* 10.6 or 21.25 MHz */
+    SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | (2u + pace) << SPI_CR1_BR_Pos;             /* 21.25, 10.6 or 5.3 MHz */
     SPI1->CR1 |= SPI_CR1_SPE;
     level(GPIOA, FPGA_CS, false);
 }
@@ -230,15 +230,21 @@ static void serial_begins(void) {
     USART1->CR1 = USART_CR1_UE | USART_CR1_TE | USART_CR1_RE;
 }
 
-/* ---- the battery's data lines, I2C4 at 100 kHz ---- */
+/* ---- the battery's data lines, I2C4 ---- */
 
 static struct { enum port_bus state; uint8_t device, out[8], *in; size_t n_out, sent, n_in, come; uint32_t since; } bus;
+static uint32_t bus_pace = 0x30420f13;          /* 100 kHz from 16 MHz: RM0440, table of examples */
 
 static void bus_begins(void) {
     I2C4->CR1 = 0;
     (void)I2C4->CR1;                            /* it wants to be off for three clocks */
-    I2C4->TIMINGR = 0x30420f13;                 /* from 16 MHz: RM0440, table of examples */
+    I2C4->TIMINGR = bus_pace;
     I2C4->CR1 = I2C_CR1_PE;
+}
+
+void port_bus_fast(void) {
+    bus_pace = 0x1032050b;                      /* 1.5 us low and 0.75 us high at least: with the edges 330 to 360 kHz */
+    bus_begins();
 }
 
 void port_bus(uint8_t device, const uint8_t *out, size_t n_out, uint8_t *in, size_t n_in) {
@@ -250,7 +256,7 @@ void port_bus(uint8_t device, const uint8_t *out, size_t n_out, uint8_t *in, siz
     bus.sent = bus.come = 0;
     bus.since = port_now();
     bus.state = BUS_BUSY;
-    I2C4->CR2 = (uint32_t)device << 1 | n_out << I2C_CR2_NBYTES_Pos | I2C_CR2_START;
+    I2C4->CR2 = (uint32_t)device << 1 | n_out << I2C_CR2_NBYTES_Pos | I2C_CR2_START | (n_in ? 0 : I2C_CR2_AUTOEND);
 }
 
 /* Takes one step whenever it is asked. Until then the clock line is held low, which the battery puts up with for two seconds */
@@ -273,17 +279,22 @@ enum port_bus port_bus_state(void) {
     return bus.state;
 }
 
-/* ---- the second bank of the flash ---- */
+/* ---- the chip's own flash ---- */
 
-enum { BANK = 0x08040000, KEEP = 0x08080000 - PORT_KEEP_PAGES * PORT_PAGE, FIRST_PAGE = 128 - PORT_KEEP_PAGES };
+/* Two halves of 256 KB, and a program in the first goes on while the second is written: therefore the settings lie there. The loader has the first 16 KB */
+enum { FLASH_AT = 0x08000000, HALF = 128 };     /* pages */
+static const struct { uint32_t at, pages; } areas[PORT_AREAS] = {
+    [AREA_KEEP] = {0x0807f000, PORT_KEEP_PAGES}, [AREA_PLACE_A] = {0x08004000, 60}, [AREA_PLACE_B] = {0x08022000, 60},
+    [AREA_CALIBRATION_A] = {0x08040000, 63}, [AREA_CALIBRATION_B] = {0x0805f800, 63}};
+extern const char program_begin[];              /* flash.ld */
 static bool writes;
 
-const uint8_t *port_calibration(size_t *size) {
-    *size = KEEP - BANK;
-    return (const uint8_t *)BANK;
+const uint8_t *port_area(enum port_area area, size_t *size) {
+    *size = areas[area].pages * PORT_PAGE;
+    return (const uint8_t *)areas[area].at;
 }
 
-const uint8_t *port_keep(void) { return (const uint8_t *)KEEP; }
+int port_place(void) { return (uint32_t)program_begin > areas[AREA_PLACE_B].at; }
 
 static void flash_opens(uint32_t for_what) {
     if (FLASH->CR & FLASH_CR_LOCK) {
@@ -296,14 +307,15 @@ static void flash_opens(uint32_t for_what) {
     writes = true;
 }
 
-void port_keep_erase(int page) {
-    flash_opens(FLASH_CR_PER | FLASH_CR_BKER | (uint32_t)(FIRST_PAGE + page) << FLASH_CR_PNB_Pos);
+void port_erase(enum port_area area, int page) {
+    uint32_t n = (areas[area].at - FLASH_AT) / PORT_PAGE + (uint32_t)page;
+    flash_opens(FLASH_CR_PER | (n < HALF ? 0 : FLASH_CR_BKER) | n % HALF << FLASH_CR_PNB_Pos);
     FLASH->CR |= FLASH_CR_STRT;
 }
 
-void port_keep_write(size_t at, const uint8_t eight[8]) {
+void port_write(enum port_area area, size_t at, const uint8_t eight[8]) {
     uint32_t words[2];
-    volatile uint32_t *to = (volatile uint32_t *)(KEEP + at);
+    volatile uint32_t *to = (volatile uint32_t *)(areas[area].at + at);
     memcpy(words, eight, 8);
     flash_opens(FLASH_CR_PG);
     to[0] = words[0];
@@ -311,7 +323,7 @@ void port_keep_write(size_t at, const uint8_t eight[8]) {
     to[1] = words[1];
 }
 
-bool port_keep_busy(void) {
+bool port_flash_busy(void) {
     if (FLASH->SR & FLASH_SR_BSY) return true;
     if (writes) {
         writes = false;
@@ -340,7 +352,7 @@ static void options(void) {
 
 /* ---- watchdog and sleep ---- */
 
-static void watchdog_begins(void) {
+void watchdog_begins(void) {
     IWDG->KR = 0xcccc;
     IWDG->KR = 0x5555;
     IWDG->PR = 0;                               /* 32 kHz / 4 */
@@ -449,7 +461,7 @@ void board_start(void) {
     RCC->APB1ENR2 |= RCC_APB1ENR2_I2C4EN;
     RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN | RCC_APB2ENR_SPI1EN | RCC_APB2ENR_USART1EN;
     (void)RCC->APB2ENR;
-    SCB_VTOR = 0x08000000;
+    SCB_VTOR = (uint32_t)program_begin;
     DBGMCU->APB1FZR1 |= DBGMCU_APB1FZR1_DBG_IWDG_STOP | DBGMCU_APB1FZR1_DBG_TIM2_STOP;
     say_begins();
     time_begins();

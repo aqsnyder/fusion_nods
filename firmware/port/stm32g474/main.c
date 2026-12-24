@@ -1,9 +1,16 @@
 #include "board.h"
 #include "chip.h"
+#include "core.h"
 #include "goggle.h"
 #include "port.h"
 
 __attribute__((section(".about"), used)) static const char about[] = "Fusion NOD's " PROGRAM_NAME;
+
+/* Which program comes next is the loader's to say. This one only gives itself up */
+_Noreturn void port_restart(int place) {
+    (void)place;
+    restart();
+}
 
 static void say_why(void) {
     struct crash c;

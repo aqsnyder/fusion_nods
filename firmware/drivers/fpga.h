@@ -18,6 +18,11 @@ struct fpga_status {
 };
 enum { FPGA_NAME = 0x464e4f44, STATE_SENDS = 1 << 29 };
 
+/* When its supplies have come the FPGA loads a small first design, gateware/rtl/first (D-90). That one has another name, in the same place, and
+ * goes on to the design in one of two slots of the flash, 1 or 2 */
+enum { FPGA_FIRST = 0x46495253 };
+void fpga_load(int slot);
+
 void fpga_write(uint32_t address, const uint32_t *words, size_t n);
 void fpga_read(uint32_t address, uint32_t *words, size_t n);
 void fpga_put(uint32_t address, uint32_t word);

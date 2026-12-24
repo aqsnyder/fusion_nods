@@ -5,11 +5,15 @@
 // Built with CHIP, it is not the firmware's source that runs, but the finished program on a simulated microcontroller (chip.hpp). The tests can
 // only look at the few of its variables that are mirrored then.
 //
+// A start begins with the loader, which looks for a program and starts it. The tests of updates are in updates.hpp.
+//
 // It prints what it saw, one line "= name value" for each number that sim/run.py keeps, and ends with 1 if something wasn't as it should be.
 #include <array>
 #include <memory>
 
+#include "adapter.hpp"
 #include "fpga_model.hpp"
+#include "titanium.hpp"
 #ifdef RTL
 #include "rtl.hpp"
 #endif
@@ -28,6 +32,8 @@ extern "C" {
 #include "../app/unit.h"
 #include "../app/view.h"
 #include "../drivers/boson.h"
+#include "../drivers/place.h"
+#include "../loader/loader.h"
 const void *mode_table(int mode, size_t *bytes);        // access.c
 }
 
@@ -46,12 +52,43 @@ static bool expect(bool right, const char *form, ...) {
 }
 static void number(const char *name, double v) { printf("= %s %.6g\n", name, v); }
 
+static std::vector<uint8_t> file(const std::string &name) {
+  std::ifstream f(name, std::ios::binary);
+  std::vector<uint8_t> b((std::istreambuf_iterator<char>(f)), {});
+  if (b.empty()) { printf("NOT the file %s\n", name.c_str()); exit(2); }
+  return b;
+}
+
 struct Setup : World {
+  Titanium titanium{*this};
+  Store &store = titanium.store;
+  static constexpr size_t LITTLE = 40000;               // bytes of a design, so that nobody waits for it. Only one test takes the full size
+
+  // One set of all that an update brings, as if it had stood there for a while: program, calibration, and the FPGA's design in a slot
+  void puts(int place, uint32_t number, const std::vector<uint8_t> &program, const std::vector<uint8_t> &calibration, int slot, const std::vector<uint8_t> &design, bool proven = true) {
+    uint8_t *at = &flash[AREAS[AREA_PLACE_A + place].at];
+    struct label l = {LABEL, number, (uint32_t)program.size(), crc32(program.data(), program.size()), UNIT_LAYOUT, (uint32_t)slot, crc32(design.data(), design.size()), (uint32_t)design.size(), {}, 0};
+    snprintf(l.name, sizeof l.name, "number %u", number);
+    l.own = crc32(&l, sizeof l - 4);
+    std::fill_n(at, AREAS[AREA_PLACE_A].pages * PORT_PAGE, 0xff);
+    memcpy(at, &l, sizeof l);
+    if (proven) std::fill_n(at + sizeof l + 8 * MARK_PROVEN, 8, 0);
+    std::copy(program.begin(), program.end(), at + PORT_HEAD);
+    std::copy(calibration.begin(), calibration.end(), &flash[AREAS[AREA_CALIBRATION_A + place].at]);
+    std::copy(design.begin(), design.end(), &store.bytes[Store::SLOTS[slot]]);
+  }
   Setup() {
-    std::ifstream f(given["calibration"], std::ios::binary);
-    std::vector<char> b((std::istreambuf_iterator<char>(f)), {});
-    calibration.resize((b.size() + 3) / 4);
-    memcpy(calibration.data(), b.data(), b.size());
+    bool bench = given.count("bench");                  // as it is put on a new board: one image, and no first design, so the FPGA loads the big one by itself
+    auto first = bitstream(bench ? BIG_DESIGN : FIRST_DESIGN, LITTLE, 1), whole = bench ? file(given["bench"]) : std::vector<uint8_t>();
+    std::copy(first.begin(), first.end(), store.bytes.begin());
+#ifdef CHIP
+    auto loader = file(given["loader"]);
+    std::copy(loader.begin(), loader.end(), flash.begin());
+    puts(0, 1, file(given["program_a"]), file(given["calibration"]), 1, bitstream(BIG_DESIGN, LITTLE, 2));
+#else
+    puts(0, 1, std::vector<uint8_t>(5000, 0x55), file(given["calibration"]), 1, bitstream(BIG_DESIGN, LITTLE, 2));
+#endif
+    std::copy(whole.begin(), whole.end(), flash.begin());
     if (given.count("keep")) { std::ifstream k(given["keep"], std::ios::binary); k.read((char *)keep.data(), (std::streamsize)keep.size()); }
     if (given.count("head")) {
       std::ifstream h(given["head"], std::ios::binary);
@@ -64,7 +101,7 @@ struct Setup : World {
   std::unique_ptr<Micro> micro;
   void start() {
     if (!micro) {
-      micro = std::make_unique<Micro>(*this, given["image"], given["symbols"]);
+      micro = std::make_unique<Micro>(*this, given["symbols"], given["loader_symbols"]);
       micro->watches = given.count("profile");
     }
     micro->supplied();
@@ -83,7 +120,28 @@ struct Setup : World {
     if (imu_waits) { imu_waits = false; micro->rises(11); }
   }
 #else
-  void start() { goggle_start(); }                      // as after a reset
+  // Its supply comes up: first the loader, then the program that this one starts. -1: none, it stays there itself
+  int loads() {
+    int which = -1;
+    for (int p = 0; p < PORT_OUTS; p++) port_set((enum port_out)p, p == CRESET_N);              // nobody holds the pins: the boards pull them down, and that one up
+    blocks = true;
+    polled = 0;
+    bus_byte = 90;
+    for (bool once_more = true; once_more;) {
+      once_more = false;
+      try { loader(); }
+      catch (Restart &r) { which = r.place; once_more = which == LOADER; }
+      catch (Enough &) {}
+      stopped();
+    }
+    return which;
+  }
+  void start() {
+    place = loads();
+    polled = 0;
+    if (place >= 0) goggle_start();
+    else expect(false, "the loader starts a program");
+  }
   void watch() { longest = 0; }
 #endif
   void begin() {                                        // on, and everything runs
@@ -150,6 +208,7 @@ struct Goggle : Setup {
     number("longest_turn_ms", longest / MS);
 #ifdef CHIP
     number("starts", micro->starts);
+    number("bites", micro->bites);
     number("option_bytes_written", micro->option_writes);
     number("works_share", micro->works());
     number("interrupts_share", micro->calls());
@@ -822,13 +881,21 @@ static int again() {
       newest[EACH / 4 - 1] = crc32(newest, EACH - 4);
       memcpy(&w.keep[(i + PAGE) % (2 * PAGE) * EACH], newest, EACH);
     }
-    std::fill(w.keep.begin() + (PAGE - 3) * EACH, w.keep.begin() + PAGE * EACH, 0xff);
+    uint8_t *half = &w.keep[(PAGE - 3) * EACH];         // the next one was half written when the battery was pulled, and one of its pieces is spoiled
+    std::fill_n(half, 3 * EACH, 0xff);
+    newest[0]++;
+    memcpy(half, newest, 16);
+    for (size_t i = 16; i < 24; i++) half[i] = (uint8_t)w.random();
+    w.torn.insert((size_t)(half - w.flash.begin()) + 16);
     w.erasing = 1.2 * SECOND;                           // 50 times too long: whoever reads the calibration meanwhile is sure to be caught
   }
   w.start();
   double s = w.until([&] { return w.both(); }, 5);
   expect(s >= 0, "a new battery: it comes on by itself after %.2f s", s);
   expect(keep.mode == MODE_HOT, "with what was set before (mode %d)", keep.mode);
+#ifdef CHIP
+  expect(!used || w.micro->spoiled > 0, "a spoiled piece of the flash is skipped, although the processor calls out each time it is read");
+#endif
   w.run(7);
   int changes = used ? 6 : 150;
   for (int i = 0; i < changes; i++) {
@@ -839,6 +906,7 @@ static int again() {
   expect(w.complaints.count.empty(), "and nothing was treated wrongly meanwhile");
   struct keep want = keep;
   w.start();
+  w.run(0.05);
   expect(!memcmp(&want, &keep, sizeof want), "and the last one is there");
   w.complaints.count.clear();
   return w.finish();
@@ -1039,11 +1107,15 @@ static int same() {
   return wrong != 0;
 }
 
+#include "updates.hpp"
+
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"keys", keys}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same},
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
-    {"doze", doze},
+    {"doze", doze}, {"crash", crash}, {"bench", bench},
+#else
+    {"speed", speed}, {"cuts", cuts}, {"line", line}, {"refusals", refusals}, {"choice", choice}, {"trial", trial}, {"wire", wire},
 #endif
   };
   if (n < 3 || !tests.count(a[1])) { fprintf(stderr, "sim NAME CALIBRATION [key=value ...]\n"); return 2; }

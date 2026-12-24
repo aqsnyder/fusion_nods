@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "2d76c608ae6faaa3",
+ "design": "1669e128ee988556",
  "blocks": {
   "mend": {
    "name": "Bad pixels",
@@ -285,6 +285,17 @@
   "multiplications": 341,
   "dsp": 341,
   "levels": 7.5
+ },
+ "first_design": {
+  "cells": 197,
+  "lut": 76,
+  "add": 32,
+  "ff": 134,
+  "shift": 0,
+  "memories": 0,
+  "multiplications": 0,
+  "dsp": 0,
+  "levels": 3.0
  },
  "total": {
   "cells": 112817,

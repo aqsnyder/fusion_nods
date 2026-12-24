@@ -29,7 +29,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 |---|---|---|
 | FPGA | U1 Efinix TI180J484I3 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes. The industrial grade, for a die of -40 to 100 °C. Its memory port stops at 2.5 Gbit/s per pin (the commercial C4 reaches 3.0), its MIPI blocks at the same 2.5. The Topaz TZ170J484I3 fits the same pads ([part forecast](../../docs/part-forecast.md#a-second-fpga-for-the-same-pads), D-88) |
 | Memory | U2 ISSI IS43LQ32256B, LPDDR4 x32, 8 Gbit | Both channels share the address bus, as the FPGA's controller wants. The clock passes channel A's balls, then B's |
-| Configuration | U3 W25Q128JW, 1.8 V quad flash | The microcontroller can also load the FPGA and program the flash through the FPGA's JTAG |
+| Configuration | U3 W25Q128JW, 1.8 V quad flash | In the closed goggle the microcontroller writes this flash through a small first design in the FPGA (D-90, [updates](../../firmware/README.md#updates)). The FPGA's JTAG lines lead to it as well, unused so far |
 | Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA. The STM32G473CEU6 is the same chip without a timer that isn't used, and can be bought (D-88) |
 | Motion | U5 LSM6DSV16X | SPI to U4 |
 | Clock | X1 27 MHz, U22 LMK1C1102 | One copy to the PLLs at the FPGA's front edge, one to those at the rear. 27 MHz since 2026-12-23: the cameras' timing needs 148.5 MHz, which the FPGA can't make from 25 in one step (D-74, [clocks](../../docs/processing.md#clocks)) |
@@ -147,8 +147,9 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
 ## Bring-up order
 
 1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only. Program U4 on TP11 to TP14 ([how](../../firmware/README.md#build-it-try-it-load-it)).
+   Not 5 V: anything between 3.5 and 5.5 V at J1 looks like the update adapter, and the loader waits for a computer (D-91).
 2. Raise `PWR_EN`. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
-3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3.
+3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3: the first design at its beginning, before the housing is closed.
 4. LPDDR4 with Efinix's memory test, first at half speed, with the terminations [as calculated](#the-memory-lines-at-full-speed). Then its
    debug tool at full speed: the window of every line belongs next to the calculated one.
 5. A screen, then a camera, each with its supply measured before the cable goes in. The thermal core comes last, and not before

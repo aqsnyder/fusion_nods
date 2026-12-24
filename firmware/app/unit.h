@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+enum { UNIT_LAYOUT = 1 };       /* another number whenever something changes below, or in what the blocks hold: then a program needs a new calibration */
 struct unit {
     float imu_axes[9];          /* what the motion sensor calls X, Y, Z, in the head's right, down and forward: by rows */
     float imu_scale;            /* true rate for a measured one */
@@ -33,9 +34,8 @@ enum block {
     BLOCK_SCREEN,               /* item: enum screen_part in screen.h. Bytes for the screen, as its maker asks for them */
     BLOCK_CAMERA,               /* further registers of the camera, as its maker asks for them: address low, high, value */
 };
-bool unit_open(void);           /* false: there is no calibration, or it is broken */
+bool unit_open(void);           /* that of the place from which this program runs. False: there is none, or it is broken */
+size_t unit_fits(int place, uint32_t layout);           /* its bytes, if one of this layout lies there whole */
 const void *unit_block(enum block kind, unsigned item, size_t *bytes);
-
-uint32_t crc32(const void *bytes, size_t n);
 
 #endif

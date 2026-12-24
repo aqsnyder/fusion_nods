@@ -77,8 +77,8 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `bom/` | Programme parts and cost |
 | `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-adapter`, `display-board`, `battery-board`, `ui-board`), and `hw/lib/` |
 | `order/` | Parts and bare boards for one goggle, from every board's schematic, with each part's state, stock and temperature range. A new part number needs an entry in `catalog.json` and `climate.csv` |
-| `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The Efinity project is still missing |
-| `firmware/` | The microcontroller's program in C, with a simulated goggle and a simulated chip. After a change here or in `gateware/regs` and `gateware/model` run `sim/run.py`, then `check.py`. Commands from data sheets that may not be published go into `firmware/private/`, which git ignores |
+| `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The small first design, `rtl/first`, is simulated with the firmware instead. The Efinity project is still missing |
+| `firmware/` | The microcontroller's program and its loader in C, the update adapter's program and `tools/update.py` in Python, with a simulated goggle and a simulated chip. After a change here or in `gateware/regs`, `gateware/model` and `gateware/rtl/first` run `sim/run.py`, then `check.py`. The loader stays in a goggle for good, so a change to `loader/`, or to what it shares, only reaches new boards. Commands from data sheets that may not be published go into `firmware/private/`, which git ignores |
 | `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand |
 
 ## ECAD tools (KiCad sessions)

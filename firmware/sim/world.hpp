@@ -15,11 +15,14 @@
 #include <functional>
 #include <map>
 #include <random>
+#include <set>
+#include <span>
 #include <string>
 #include <vector>
 
 extern "C" {
 #include "../app/goggle.h"
+#include "../drivers/crc.h"
 #include "../drivers/fpga.h"
 #include "../port/port.h"
 }
@@ -58,6 +61,19 @@ struct Mat {
   Vec operator*(const Vec &v) const {
     return {m[0][0] * v.x + m[0][1] * v.y + m[0][2] * v.z, m[1][0] * v.x + m[1][1] * v.y + m[1][2] * v.z, m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z};
   }
+};
+
+// Memory that keeps what is in it, for a process that came out of this one, too (updates.hpp)
+class Lasting {
+  uint8_t *at;
+  size_t n;
+public:
+  explicit Lasting(size_t n);
+  Lasting(const Lasting &) = delete;
+  ~Lasting();
+  uint8_t *begin() const { return at; }
+  uint8_t &operator[](size_t i) const { return at[i]; }
+  size_t size() const { return n; }
 };
 
 // The head: right, down and turned clockwise, as Head and world() in gateware/sim/night.py. Axes: right, down, forward
@@ -188,20 +204,28 @@ struct Battery {
   double charge() const;                                // ampere-hours that are left
 };
 
-// The FPGA, either way
+// The FPGA, or its big design, either way
 struct Chip {
   virtual ~Chip() = default;
-  virtual void begin(bool reads) = 0;
+  virtual void begin(enum port_pace pace) = 0;
   virtual uint32_t word(uint32_t out) = 0;
   virtual void end() = 0;
   virtual double next() = 0;                            // when something happens by itself
   virtual void to(double t) = 0;                        // let it happen
   virtual void power(bool on) = 0;
   virtual bool configured() = 0;
+  virtual bool runs() { return configured(); }          // with the big design
+  virtual void lose() {}                                // its configuration
   virtual double lamp(int l) = 0;                       // share of the time that it lets a light shine
   virtual bool dark(int e) = 0;                         // nothing is drawn on this screen
   virtual void serial(uint8_t b) = 0;                   // from the microcontroller to the thermal core
 };
+
+// The way out of the firmware when nothing goes on after it: the chip begins anew, with the loader or a program; the plug is pulled; the test has seen enough
+struct Restart { int place; };
+struct Cut {};
+struct Enough {};
+struct Adapter;
 
 struct World {
   double t = 0;
@@ -209,6 +233,7 @@ struct World {
   static constexpr double SLOWEST = 0.971, FASTEST = 1.021;                     // at -40 and at 125 degrees, with the worst chip
   double slept = 0, cost = 25;                          // us in deep sleep, when its clock stands still; us of work for each turn of its loop
   Complaints complaints;
+  bool mute = false;                                    // what the program says isn't printed
   std::mt19937 random{1};
   double noise() { return std::normal_distribution<double>{}(random); }
 
@@ -228,14 +253,41 @@ struct World {
   Screen screen[2];
   Core core;
   Battery battery;
-  Chip *chip = nullptr;
+  Adapter *adapter = nullptr;                           // in the battery's place
+  double adapter_volts = 4.7;                           // USB's 5 V, less a diode
+  double steady_from = -NEVER;                          // until then the battery's voltage is still on its way up, because its plug bounces
+  Chip *chip = nullptr, *design = nullptr;              // the FPGA (titanium.hpp), and what it does once it has loaded all of itself
   float level[2] = {};                                  // current of the lights
   double lamp_watts() { return pin[ILLUM_ARM] && good() ? 2.8 * level[0] * chip->lamp(0) + 1.4 * level[1] * chip->lamp(1) : 0; }
 
-  std::vector<uint32_t> calibration;
-  std::vector<uint8_t> keep = std::vector<uint8_t>(PORT_KEEP_PAGES * PORT_PAGE, 0xff);
+  // The chip's own flash, 2 x 256 KB
+  struct Area { size_t at, pages; };
+  static constexpr Area AREAS[PORT_AREAS] = {{0x7f000, 2}, {0x4000, 60}, {0x22000, 60}, {0x40000, 63}, {0x5f800, 63}};       // as enum port_area
+  Lasting flash{0x80000};
+  std::span<uint8_t> keep{&flash[AREAS[AREA_KEEP].at], PORT_KEEP_PAGES * PORT_PAGE};
+  std::set<size_t> torn;                                // pieces of eight bytes that were being written when the supply went
   double flash_busy = -NEVER, erasing = 22 * MS;
   int erases = 0, writes = 0;
+  int place = 0;                                        // where the program that runs came from
+  void erase(size_t at);                                // the page there
+  void write(size_t at, const uint8_t eight[8]);
+
+  // The plug is pulled in the middle of one of the deeds. A deed is a page or a block erased, or a piece written, in this flash or, from OTHER on, in
+  // the FPGA's. `changed` of the bits that it was to change have changed by then
+  static constexpr size_t OTHER = 1 << 24;
+  std::vector<size_t> deeds;                            // where
+  size_t cut_at = ~(size_t)0;
+  double changed = 0.5;
+  bool last_deed(size_t at) { deeds.push_back(at); return deeds.size() - 1 == cut_at; }
+  uint8_t half_done(uint8_t was, uint8_t to) {
+    for (int i = 0; i < 8; i++) if ((was ^ to) >> i & 1 && random() < changed * 4294967296.0) was ^= (uint8_t)(1 << i);
+    return was;
+  }
+  [[noreturn]] void pull() { throw Cut{}; }
+
+  void stopped() { blocks = false; bus = BUS_IDLE; bus_done = NEVER; bus_to = nullptr; }             // no program runs any more, so nobody waits for the bus
+  bool blocks = false;                                  // the loader runs: it waits in loops of its own, so time goes on whenever it says that it is alive
+  std::function<bool()> enough = [] { return false; };
 
   std::function<void()> each_ms = [] {};                // what a test does on the side
   FILE *notes = nullptr;                                // everything that moved, to compare the FPGA's model with its real code
@@ -273,9 +325,11 @@ struct World {
 
   // The battery gauge's bus
   enum port_bus bus = BUS_IDLE;
-  double bus_done = NEVER;
+  double bus_done = NEVER, bus_byte = 90;               // us that a byte takes
+  bool bus_fails = false;
   std::vector<uint8_t> bus_answer;
   uint8_t *bus_to = nullptr;
-  std::vector<uint8_t> gauge(uint8_t device, uint8_t command, size_t bytes);    // what it answers, or nothing
+  bool bus_hears(uint8_t device);
+  std::vector<uint8_t> bus_says(uint8_t device, const std::vector<uint8_t> &out, size_t n);         // to a message, and then n bytes
   std::deque<uint8_t> heard;                            // from the thermal core
 };
