@@ -19,7 +19,7 @@ in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still 
 | Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
 | Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
 | Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |
-| Trial fab package (PCBWay, `fab-rules.toml`) | Every check passes, BOM included, with [kicad-fab-package PR 5](https://github.com/aqsnyder/kicad-fab-package/pull/5). v0.2.0 refuses the USB-C socket's slotted pads. Not committed |
+| Trial fab package (PCBWay, `fab-rules.toml`) | Every check passes, BOM included, since `kicad-fab-package` 0.3.0, which takes the USB-C socket's slotted pads. Not committed |
 
 The sheets, the board and the library parts are generated: see [`gen/README.md`](gen/README.md) before changing
 anything by hand.

@@ -15,8 +15,8 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
-| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts. The page size needs [this change](https://github.com/aqsnyder/kicad-assembly-kit/pull/2) to the tool |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1794 vias are listed as filled and capped. Not committed |
+| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1794 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).

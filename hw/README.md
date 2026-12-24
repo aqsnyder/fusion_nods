@@ -91,6 +91,10 @@ python3 hw/tools/boardphotos.py <board>                                        #
 
 Then the board goes into the 3D file of the whole goggle and into the master document: [CLAUDE.md](../CLAUDE.md#the-master-document).
 
+**When a tool has a new version,** move its pin in `requirements-tools.txt` or `requirements-spice.txt`, copy the template's scripts by its `update-repo`, and run every board through all of it again. `kicad-physics` and
+`kicad-spice` say themselves what has moved since the last record. If nothing has, the old records stay: `toolcheck.py` goes by the board and not by the tool. Last done on 2026-12-24, when the tools learnt KiCad 9 and 11: nothing
+moved on any of the ten boards.
+
 Records are committed together with the board that they were made from, without `report.html`. A maker's simulation
 model is not ours to pass on: keep it out of the repository, and the decks that contain it too. The board's README
 has a table with the result of each tool. What a passing package needs, learnt on the first boards:
@@ -100,6 +104,17 @@ has a table with the result of each tool. What a passing package needs, learnt o
 - Wire pads, test points and jumpers that are in the schematic must not be excluded from the position files.
 - Finish, solder mask and silkscreen colours are set in Board Setup or in `fab-rules.toml`.
 - Our own footprint has its origin in the middle of its pads. The package compares positions on such parts only.
+- Our own footprint has its name, `${REFERENCE}`, on `F.Fab`: from there the package's own assembly drawing takes it. With `kicad-fab-package[toml,pdf]` the trial looks for every name on that drawing. CI installs it without `pdf`, which only gives
+  a warning.
+
+**Left for the next change of these boards,** because it changes no copper and every record would have to be made again: that check still misses
+
+- the LEDs D1 to D3 of `led-boards`, the thermistors TH1 and TH2 of `battery-board`, and the test points of `battery-board` and `main-board`, because `OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm`, `Thermistor_Leads_P2.0mm` and
+  `TestPoint_Pad_D1.0mm_NoSilk` lack the text;
+- four solder jumpers, whose KiCad footprints have none: JP1 of `battery-board`, JP3 of `screen-adapter`, JP4 and JP5 of `thermal-adapter`;
+- J7 and J8 of `led-boards` and R51 of `main-board`, which run into the text beside them.
+
+The drawings that `kicad-assembly` makes show all of them.
 
 Two more things that the tools do not say by themselves:
 

@@ -148,7 +148,7 @@
   },
   "hw/main-board/README.md": {
    "on": "2026-12-24",
-   "version": "c187fa50c9303d69"
+   "version": "56e3ca00a8f21a6c"
   }
  },
  "05": {
@@ -204,7 +204,7 @@
   },
   "hw/thermal-adapter/README.md": {
    "on": "2026-12-24",
-   "version": "6396bd25653860a6"
+   "version": "b41a39623efd0e95"
   }
  },
  "07": {
@@ -250,7 +250,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-24",
-   "version": "954f8191a87c88a7"
+   "version": "b3becc10a04513ff"
   },
   "hw/camera-flex/README.md": {
    "on": "2026-12-24",
@@ -258,7 +258,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2026-12-24",
-   "version": "1c32f3265f421088"
+   "version": "0727c192b9d2a485"
   },
   "hw/led-boards/README.md": {
    "on": "2026-12-24",
@@ -270,19 +270,19 @@
   },
   "hw/main-board/README.md": {
    "on": "2026-12-24",
-   "version": "c187fa50c9303d69"
+   "version": "56e3ca00a8f21a6c"
   },
   "hw/screen-adapter/README.md": {
    "on": "2026-12-24",
-   "version": "754fe00d77badd8e"
+   "version": "d4a935f09f7a2981"
   },
   "hw/sensor-board/README.md": {
    "on": "2026-12-24",
-   "version": "30647dfca4118d9c"
+   "version": "6137d1e51883354f"
   },
   "hw/thermal-adapter/README.md": {
    "on": "2026-12-24",
-   "version": "6396bd25653860a6"
+   "version": "b41a39623efd0e95"
   },
   "hw/thermal-flex/README.md": {
    "on": "2026-12-24",
@@ -290,7 +290,7 @@
   },
   "hw/ui-board/README.md": {
    "on": "2026-12-24",
-   "version": "33f4f39bf372b843"
+   "version": "96ba1c168d7b3109"
   }
  },
  "08": {
@@ -390,15 +390,15 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-24",
-   "version": "954f8191a87c88a7"
+   "version": "b3becc10a04513ff"
   },
   "hw/main-board/README.md": {
    "on": "2026-12-24",
-   "version": "c187fa50c9303d69"
+   "version": "56e3ca00a8f21a6c"
   },
   "hw/ui-board/README.md": {
    "on": "2026-12-24",
-   "version": "33f4f39bf372b843"
+   "version": "96ba1c168d7b3109"
   },
   "mechanical/aiming/README.md": {
    "on": "2026-12-24",
@@ -436,7 +436,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-24",
-   "version": "954f8191a87c88a7"
+   "version": "b3becc10a04513ff"
   }
  },
  "13": {
@@ -459,6 +459,10 @@
   "docs/viewer/build-order.json": {
    "on": "2026-12-24",
    "version": "1156901d065a2934"
+  },
+  "hw/README.md#Every board goes through every tool": {
+   "on": "2026-12-24",
+   "version": "dddf75cf6d355a68"
   },
   "hw/main-board/README.md#Bring-up order": {
    "on": "2026-12-24",
@@ -542,7 +546,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-24",
-   "version": "954f8191a87c88a7"
+   "version": "b3becc10a04513ff"
   }
  },
  "16": {

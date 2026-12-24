@@ -16,7 +16,7 @@ MEC-6).
 | Checks (2026-12-23) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
-| Fab package (`kicad-fab-package` 0.2.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
+| Fab package (`kicad-fab-package` 0.3.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
 | Library (`kicad-part-importer --verify-3d`) | Every footprint's 3D model loads in KiCad |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).

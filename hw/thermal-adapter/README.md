@@ -21,7 +21,7 @@ before a Boson+ is connected (D-5, THM-4).
 | kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). With the core at 0.7 A the host's 5 V loses 44 mV on its way across the board, every other supply at most 6.2 mV. 0.42 W, 80 °C at U1 in air of 30 °C. USB pair 90 Ω |
 | kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 32 part numbers |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check. One warning stays: the ODB++ file also counts the two mounting slots |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1, J2 and U1 are our own drawings, compared with the makers' drawings and files ([list](../lib/CHECKED.md)) |
 
 The schematic PDF's cover, architecture and mechanical pages come from `frontpages.json`. The sheets, the board
