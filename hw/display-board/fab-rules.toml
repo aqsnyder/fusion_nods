@@ -27,3 +27,8 @@ no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01A
 
 [bom.dnp_why]
 TP = "Test point: bare pad"
+
+[notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (0, 16), (0, 28), (33.4, 12.4) and (33.4, 28.5) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm.",
+]

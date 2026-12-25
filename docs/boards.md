@@ -183,6 +183,27 @@ So the order sheets of boards A, B and D and of the screen adapter ask for its p
 All of it stands in one list, [`stackups.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/stackups.py). The boards are built from it, and `hw/toolcheck.py` says when one no longer agrees. Which fab gets an order is still
 Aaron's choice (Q-10). Another one means other numbers in that list, and the widths worked out again.
 
+## The frame that a board is held in
+
+An assembly line takes no board as small as ours. [JLCPCB's begins at 70 x 70 mm](https://jlcpcb.com/capabilities/pcb-assembly-capabilities), so the fab puts a frame round a board, joins the two by a few tabs, and
+[chooses itself](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service) how and where. That won't do here, for two reasons:
+
+- **There is no room for what is left of a tab.** The housing leaves 0.20 mm beside board B and 0.30 mm at the ends of board A. A stub there would push the board out of its place, and on board B the image sensor with it.
+  A V-cut won't do either: its edge may be [0.4 mm off](https://jlcpcb.com/capabilities/pcb-capabilities), a routed one 0.2 mm.
+- **Ceramic capacitors crack when their board is bent.** Breaking it off along a row of holes strains them [more than any other way](https://ele.kyocera.com/en/product/capacitor/ceramic/mlcc-handling/mounting-02). Four of them stand
+  0.5 mm from the left edge of board B.
+
+![The goggle's five boards from the front, with the places where a frame may hold them and the edges that have to stay clear](assets/img/boards/tabs.svg)
+
+So the order sheets name the places: at least *1.5 mm* from a ceramic capacitor, clear of the other parts, and where the housing leaves 0.5 mm or more. At most 0.3 mm of a tab may be left standing. The two bench boards have
+their places too. The LED boards need none: aluminium boards are made [from 5 x 5 mm](https://jlcpcb.com/help/article/pcb-dimensions), and each carries a single LED.
+
+The list is [`tabs.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/tabs.py). `hw/toolcheck.py` goes through it whenever a part or an outline has moved. How much room the housing leaves is measured in the model, by
+[`fit.py edges`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/fit.py).
+
+**Boards arrive [still in their frame](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order),** unless its removal was ordered. Then cut the tabs with flush cutters or a fine saw and file
+off what stands out. Don't break them off: that is the bending that capacitors don't survive.
+
 ## What the parts have to bear
 
 The chips were held against their data sheets one after the other (D-99 to D-113). On 2026-12-25 every other part followed: the highest voltage on it, the largest current through it, its own heat, and how warm the board

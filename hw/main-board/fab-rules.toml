@@ -26,4 +26,7 @@ approval_required = ["TPSM82903SISR"]
 TP = "Test point: bare pad"
 
 [notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (21, 0), (65.5, 0), (26, 24) and (66.3, 24) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.3 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm: J2 stands 1.0 mm out over the edge.",
+]
 remarks = "Please build to the Gerbers as sent. Vias in pads are filled and plated over. Tracks of 0.08 mm are only in the fan-out of the two BGAs, U1 and U2, and, 0.24 mm long each, at eight places between the contacts of J6 and J7."

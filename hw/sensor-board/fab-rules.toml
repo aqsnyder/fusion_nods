@@ -24,6 +24,9 @@ no_substitution = ["IMX585AAMJ1-C", "TPS62824ADMQR", "TPS7A2018PDQNR", "TPS7A203
 R2 = "Sync master strap: fitted instead of R1, never with it"
 
 [notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (18.5, 0), (4.9, 23.4) and (18.5, 23.4) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.2 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm.",
+]
 assembly = [
   "Two reflows: the bottom side first, then the top side, which holds only the image sensor U1.",
   "U1 (image sensor) sees one reflow, with its cover glass at 245 C at most: 60 to 120 s at 150 to 180 C, 10 to 30 s above 230 C, peak 240 C +-5 C. No wash after it is fitted.",

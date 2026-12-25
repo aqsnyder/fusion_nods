@@ -35,7 +35,7 @@ hw/
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
-  tools/                           front-page and title-block scripts from the template, and seven of our own:
+  tools/                           front-page and title-block scripts from the template, and nine of our own:
     boardphotos.py                 a picture of every board, for the documentation
     onlyvalues.py                  has more than values and part numbers, or more than copper, changed on a board? For --values of boardphotos.py and export.py, and
                                    its --copper
@@ -45,6 +45,8 @@ hw/
                                    It holds each part's warmth against order/climate.csv too
     membus.py                      whether a fast parallel bus works as routed, from <board>.membus.toml: the memory of the main board
     lanes.py                       whether the lanes of cameras and screens arrive together with their clocks, over all boards and cables on the way
+    stackups.py                    the layers of every board, as a fab lists them
+    tabs.py                        where a fab may hold each board in a frame while its parts go on, and the line about it for the order sheet
   lanes.toml, lanes.json           those ways, and the record. Run it again after new copper on board A, B, D or the camera flex: a minute
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
     CHECKED.md                     what each of our own footprints was checked against
@@ -107,6 +109,8 @@ has a table with the result of each tool. What a passing package needs, learnt o
 
 - Layers, copper weights and thickness come from [`tools/stackups.py`](tools/stackups.py), the list of what JLCPCB and PCBWay really build (D-116); `gen/layout.py` writes them into the board. Never set them in KiCad's Board Setup.
 - The order sheet takes the layers from the board and the rest from `[spec]` in `fab-rules.toml`: the stack-up's name, the copper inside, which nets want which impedance, and which test. Without the row `impedance` it says "Impedance control: None".
+- An assembly line takes boards from 70 x 70 mm only, so ours get a frame. Where it may hold them stands in [`tools/tabs.py`](tools/tabs.py); its line for each board goes into `[notes] fab` of `fab-rules.toml`.
+- KiCad's check of copper against the board's edge passes over pads of the kind "edge connector", and the pads round a screw hole are of that kind. Boards B, D and F look at them by a rule of their own in `.kicad_dru`.
 - A place that stays empty has no solder paste (`fn_passives:R_0402_1005Metric_NoPaste`).
 - Wire pads, test points and jumpers that are in the schematic must not be excluded from the position files.
 - Finish, solder mask and silkscreen colours are set in Board Setup or in `fab-rules.toml`.

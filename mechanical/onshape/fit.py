@@ -4,12 +4,14 @@
     python3 mechanical/onshape/fit.py check                       # every board that has a layout in hw/
     python3 mechanical/onshape/fit.py check path/to/ui-board.kicad_pcb
     python3 mechanical/onshape/fit.py place ui-board              # swap the simplified board for the real one in Onshape
+    python3 mechanical/onshape/fit.py edges                       # how much room there is beside each board's edges
 
 check compares each component's 3D model with every part of the goggle around it. The board is laid over the model's
 simplified one, so this also stops when the outline or the thickness differs. place brings the same board into Onshape as
 one numbered part in a tab "Board F from KiCad", and puts it into its unit instead of the simplified one; run it again
-after a change to the board. Both need Onshape access, manifold3d and numpy, and KiCad 10: kicad-cli, or the command in
-KICAD_CLI.
+after a change to the board. edges writes mechanical/ecad/edges.json, from which hw/tools/tabs.py knows where a fab may leave
+the stub of a frame. All need Onshape access, manifold3d and numpy; check and place also KiCad 10: kicad-cli, or the
+command in KICAD_CLI.
 """
 import fnmatch
 import json
@@ -30,6 +32,7 @@ import model
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SIDES = {"camera": ("camera", "head"), "head": ("head", "camera"), "pod": ("pod", "head"), "pack": ("pack",)}       # the units around a board, its own first
 KICAD = shlex.split(os.environ.get("KICAD_CLI", "kicad-cli"))
+REACH = 2.0                                                     # how far edges looks beyond a board's edge, mm
 # parts that the model draws better than the board does: they stay, the board's own block is left out
 KEPT = {"sensor-board": ["U1"], "main-board": [], "display-board": [], "battery-board": [], "ui-board": []}
 # contacts that are meant to be: component, part of the goggle, why
@@ -243,6 +246,60 @@ def check(*names):
     sys.exit(1 if bad else 0)
 
 
+def edges(*names):
+    """The room that the goggle leaves outside each straight edge of a board, felt in steps of 1 mm with a tongue as thick as the board and
+    REACH long. Places are counted from the outline's upper left corner, seen from the board's front."""
+    import manifold3d
+    import numpy as np
+    call = calls.session()
+    els = model.elements(call)
+    names = names or list(boards.BOARDS)
+    got = {k: model.solids(call, els, k) for k in {k for b in names for k in SIDES[boards.BOARDS[b][1]]}}
+    number = {k: {p["name"]: p.get("partNumber") for p in call("GET", f"/parts{model.BASE}/e/{els[model.STUDIOS[k][0]]}")} for k in {boards.BOARDS[b][1] for b in names}}
+    path = boards.OUT / "edges.json"
+    out = json.loads(path.read_text())["boards"] if path.exists() else {}
+    for name in names:
+        letter, key, title, own = boards.BOARDS[name][:4]
+        simple = next(s for n, s in got[key] if n == title)
+        p = Place(name, simple)
+        low, high = p.low, p.high
+        flat = simple.transform(np.c_[p.axes, -p.axes @ p.origin]).slice((low[2] + high[2]) / 2).simplify(0.002)
+        ring = max(flat.to_polygons(), key=lambda r: np.ptp(r, 0).prod())
+        following = np.roll(ring, -1, 0)
+        way = np.sign((ring[:, 0] * following[:, 1] - ring[:, 1] * following[:, 0]).sum())         # which way round it is given
+        near = [(n, s) for _, goggle in around(name, got) for n, s in goggle if number[key].get(n) != own]
+        rows = []
+        for a, b in zip(ring, following):
+            length = np.linalg.norm(b - a)
+            if length < 2:                                      # a piece of a round corner
+                continue
+            along, outward = (b - a) / length, np.array([(b - a)[1], (a - b)[0]]) / length * way
+            for i in range(steps := int(length)):
+                c = a + (b - a) * (i + 0.5) / steps
+                tongue = [[*(c + along * k + outward * r), z] for k in (-0.5, 0.5) for r in (0.02, REACH) for z in (low[2] + 0.05, high[2] - 0.05)]
+                feeler = manifold3d.Manifold.hull_points((p.origin + np.array(tongue) @ p.axes).astype(np.float32))
+                room, what, box = REACH, None, feeler.bounding_box()
+                for part, s in near:
+                    q = s.bounding_box()
+                    if any(q[k] > box[k + 3] or q[k + 3] < box[k] for k in range(3)) or (hit := feeler ^ s).volume() < 1e-4:
+                        continue
+                    there = (np.asarray(hit.to_mesh().vert_properties)[:, :3] - p.origin) @ p.axes.T
+                    if (first := ((there[:, :2] - c) @ outward).min()) < room:
+                        room, what = first, part
+                ends = [[round(float(x), 1) + 0.0 for x in (q[0] - low[0], high[1] - q[1])] for q in (c - along * length / steps / 2, c + along * length / steps / 2)]
+                if rows and rows[-1]["part"] == what and abs(rows[-1]["room"] - room) < 0.02 and rows[-1]["to"] == ends[0]:
+                    rows[-1]["to"] = ends[1]
+                else:
+                    rows.append({"from": ends[0], "to": ends[1], "room": round(float(room), 2), "part": what})
+        out[name] = {"version": p.iface["onshape"]["version"], "size": [round(float(x), 1) for x in (high - low)[:2]], "edges": rows}
+        print(f"\n{letter}  {name}")
+        for r in rows:
+            print(f"  {r['from'][0]:5.1f},{r['from'][1]:5.1f} to {r['to'][0]:5.1f},{r['to'][1]:5.1f}: " + (f"{r['room']:.2f} mm to {r['part']}" if r["part"] else f"more than {REACH:.0f} mm"))
+    lines = ",\n".join(f'  "{b}": {{"version": "{d["version"]}", "size": {d["size"]}, "edges": [\n    ' + ",\n    ".join(json.dumps(r) for r in d["edges"]) + "]}" for b, d in sorted(out.items()))
+    path.write_text('{"about": "Room outside each board\'s edges in the goggle, mm. Made by fit.py edges, for hw/tools/tabs.py", "reach": %.1f, "boards": {\n%s\n}}\n' % (REACH, lines), newline="\n")
+    print(f"\n{path.relative_to(ROOT)} written")
+
+
 def bring_in(call, name, path):
     """Upload a STEP or OBJ file, in millimetres, as a part studio of its own; returns the tab's id."""
     title = name + path.suffix
@@ -286,4 +343,4 @@ def place(*names):
 
 
 if __name__ == "__main__":
-    {"check": check, "place": place}[sys.argv[1]](*sys.argv[2:])
+    {"check": check, "place": place, "edges": edges}[sys.argv[1]](*sys.argv[2:])

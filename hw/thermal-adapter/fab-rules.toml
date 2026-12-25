@@ -27,3 +27,8 @@ no_substitution = ["TPS62826ADMQR", "TPS22918DBVR", "TPS25200DRVR", "TLV75518PDB
 TP = "Test point: bare pad"
 JP4 = "Closed solder bridge in the copper. Cut it to measure the core's current across JP3"
 JP5 = "Closed solder bridge in the copper. Cut it to turn the green LED off"
+
+[notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (6, 0), (25, 0), (4.3, 46) and (44, 46) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm.",
+]

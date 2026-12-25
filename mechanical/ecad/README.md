@@ -6,6 +6,7 @@ One pair of files per board, read out of the Onshape model by `mechanical/onshap
 |---|---|
 | `<board>_outline.dxf` | The exact outline (layer `Edge.Cuts`) and the screw holes (layer `Holes`), in millimetres |
 | `<board>_interface.json` | Which side it is seen from, origin, holes, height limits on each side, and the places that the model keeps for the large parts and connectors |
+| `edges.json` | How much room the goggle leaves outside each straight edge of every board, up to 2 mm. Written by `fit.py edges`; [`hw/tools/tabs.py`](../../hw/tools/tabs.py) goes by it when it says where a fab's frame may hold a board |
 
 | Board | Files | Outline | Holes |
 |---|---|---|---|
