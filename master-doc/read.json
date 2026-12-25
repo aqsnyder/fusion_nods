@@ -144,7 +144,7 @@
   },
   "docs/viewer/build-order.json": {
    "on": "2026-12-25",
-   "version": "84581864a59a6165"
+   "version": "168cfd61513df9d3"
   },
   "hw/main-board/README.md": {
    "on": "2026-12-25",
@@ -462,7 +462,7 @@
   },
   "docs/viewer/build-order.json": {
    "on": "2026-12-25",
-   "version": "84581864a59a6165"
+   "version": "168cfd61513df9d3"
   },
   "hw/README.md#Every board goes through every tool": {
    "on": "2026-12-25",

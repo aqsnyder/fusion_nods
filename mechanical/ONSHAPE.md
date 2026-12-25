@@ -121,6 +121,7 @@ node draw.mjs --sets                           # the printed goggle, docs/assets
 node draw.mjs --stands                         # the stand for the first camera, docs/assets/img/bench/
 node draw.mjs --films                          # the five films and the README's moving picture, docs/assets/video/, about 40 minutes on four cores
 node draw.mjs --films --same                   # does the change show in a film at all? Films that still look the same count as up to date
+node draw.mjs --films --mend                   # after another sentence or two: compares in the same way, then draws only the stretches that look different now, in a minute or two
 node draw.mjs --check                          # which pictures and films are older than what they are drawn from
 ```
 
@@ -136,7 +137,7 @@ node draw.mjs --check                          # which pictures and films are ol
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
 After a change to the model or a board: run `export.py` (`--values` or `--copper` where that is enough), `helmet.py --check`, `tryon.py`, `bambu.py try-on`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
-`draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example).
+`draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example, or `draw.mjs --films build --mend` when only a sentence in it has changed).
 
 ## Left for the next version
 
