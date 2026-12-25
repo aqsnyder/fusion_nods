@@ -23,12 +23,13 @@ thermal core, screens and memory keep the times of the real ones. No FPGA has ru
 | Which low-light lens does it have room for? | **For both that are planned for,** 8.45 and 5.1 mm, each to 5 % of what its data sheet says, and for most others from 5 to 8 mm. [More](#which-lens-fits) |
 | How many camera rows must it hold? | **Up to 63** in any column, where 35 were planned, because camera lens and eyepiece don't bend their rows alike, and a crooked camera tilts them. The simulated goggles need 33 to 63 % of the memory set aside for it |
 | Is the memory chip in the picture's way? | **No.** Low light and heat both do without it. Only noise reduction uses it. When the simulated memory stops, the picture goes on, only noisier, and it recovers by itself, so the goggle works even if the memory bus gives trouble (Q-58) |
+| Does it need an empty memory to start with? | **No.** The FPGA's own memory and the memory chip hold anything at all when the goggle is switched on ([Efinix](https://www.efinixinc.com/docs/an046-reset-guidelines-efinix-fpga-v1.1.pdf)). The simulation begins with random content, and every number is the same as with an empty one |
 | Does everything appear where it is? | **Within 0.15 mrad** on average (rms), a third of a screen pixel, in all three colours. At the left and right edge, where the longer lens bends the picture most, up to *1 mrad* |
 | Is the picture right? | It agrees with the exact calculation to *half a brightness step* of 255. No pixel is missing |
 | What if the thermal core stops? | Heat goes away and the low-light picture stays, bit for bit (SYS-4) |
 | What if the core's picture comes earlier or later than FLIR says? | **The goggle finds out and moves the core's sync** until it comes when it is wanted ([how](thermal.md#when-its-picture-comes), D-103). 0.1 ms too early or too late does no harm at any time |
 | What if a camera stops? | Its eye shows the heat alone, and the other eye loses nothing. The same while a camera starts: its first 8 pictures aren't steady yet, so they are not shown (D-99) |
-| Do cameras and screens start in the right order? | **Yes.** No line to a camera is ever above the camera's supply, whatever the microcontroller does (D-79) |
+| Do cameras and screens start in the right order? | **Yes.** No line to a camera is ever above the camera's supply, whatever the microcontroller does (D-79). Until the FPGA is loaded, resistors on the camera board see to that (D-105) |
 
 ## What the wearer would see
 

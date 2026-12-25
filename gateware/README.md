@@ -84,5 +84,6 @@ gateware/
 - Both eyes are always built together, so that a shortage on the Ti180 shows early (Q-15).
 - Everything is declared above the place where it is used. Verilator doesn't mind, Yosys refuses the rest.
 - Memories are written in one of the shapes of `rtl/common/ram.sv` and take two clocks from address to data, so that the block's own output register is used.
+  No reset clears them, and after loading they hold anything at all ([Efinix](https://www.efinixinc.com/docs/an046-reset-guidelines-efinix-fpga-v1.1.pdf)). So the simulation fills them, and the LPDDR4, with random bits at the start.
   A DSP block multiplies up to 19 x 18 bits, followed by a register.
 - On board A, set the memory's terminations and drive strengths in Efinity [as calculated](../hw/main-board/README.md#the-memory-lines-at-full-speed). The terminations start switched off.

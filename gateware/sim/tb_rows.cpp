@@ -32,6 +32,7 @@ struct Case {
 };
 
 static void play(const Case &c) {
+  Verilated::randSeed(3);                               // for what the memory blocks hold at first (rtl/common/ram.sv)
   Vrows_bench *top = new Vrows_bench;
   Link link{.rows = c.rows, .row = c.row, .half = c.half, .late = 20, .gap = c.gap};
   const int frame = c.whole * c.row, total = c.pictures.size();
