@@ -132,7 +132,7 @@
 #define FPGA_READ_SENT_LEFT 0x0000bu
 /* The same on the right */
 #define FPGA_READ_SENT_RIGHT 0x0000cu
-/* How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 4 for a window */
+/* How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 0x10 for all its pixels and 0x14 for a window */
 #define FPGA_READ_TAKEN_LEFT 0x0000du
 /* The same on the right */
 #define FPGA_READ_TAKEN_RIGHT 0x0000eu

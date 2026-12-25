@@ -191,8 +191,8 @@ The two lenses must also be alike, because both cameras read the same rows and b
   100*, even if they use up their maker's 5 % either way evenly.
 - **If they don't,** each screen could get rows and a pace of its own. That is a small change of the FPGA's code and the firmware, which isn't made.
 - **Tried in full** with a second goggle, whose lenses are of 5.1 mm and not quite alike: its cameras read 1,456 rows, and the picture agrees with the exact calculation as well as the first one's.
-- **What isn't sure:** whether the sensor can read only some of its rows. Sony's [flyer](https://www.framos.com/wp-content/uploads/IMX585-AAMJ1_Flyer.pdf) says so, but its registers for that are only known from
-  [its sister IMX678](https://kernelsources.org/source/xref/linux/drivers/media/i2c/imx678.c) (Q-98). Only the shorter lens needs it.
+- **What our own camera still has to show** is that it reads only some of its rows. [ZWO's camera](https://i.zwoastro.com/wp-content/uploads/2024/04/4543d17bc808768dd169040aa22ce839.pdf) with the same sensor does it, down to 240 of them, and a [public driver](https://github.com/will127534/imx585-v4l2-driver) says how the sensor
+  is told (Q-98). Only the shorter lens needs it.
 
 If neither lens is any good, others can take their place. "Shorter" is against a lens that keeps lines straight, 36° from the middle: 22 % for the 8.45 mm lens and 17 % for the 5.1 mm one.
 

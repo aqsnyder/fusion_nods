@@ -74,7 +74,7 @@ Registers and tables can only be written. When read, the lowest addresses hold w
 | `0x0000a` | `I2C_REFUSED` | Bytes that nobody acknowledged, 8 bits for each bus, the left camera's lowest |
 | `0x0000b` | `SENT_LEFT` | Bits 11 to 0: rows with pixels that the left camera sent between the last two syncs. An IMX585 sends 2180 by day and 1090 with 2 x 2 pixels added up, or as many as its window has, and none for a picture during which it exposes. Bits 31 to 12: the clock of the frame at which the first of them came, divided by 4 |
 | `0x0000c` | `SENT_RIGHT` | The same on the right |
-| `0x0000d` | `TAKEN_LEFT` | How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 4 for a window |
+| `0x0000d` | `TAKEN_LEFT` | How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 0x10 for all its pixels and 0x14 for a window |
 | `0x0000e` | `TAKEN_RIGHT` | The same on the right |
 | `0x0000f` | `CORE_SENT` | When the thermal core's newest picture came. Bits 31 to 12: the clock of the frame at which its first pixel did, divided by 4. Bits 11 to 0: rows of the picture before it, 512 or 256. A core with two more has its telemetry on |
 

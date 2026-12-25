@@ -53,7 +53,7 @@ struct RtlChip : Chip {
     c.sync((int)SIDE(e, every), SIDE(e, cam_every), SIDE(e, rows));
     fell[e] = c.sends() ? n : -1;
     word_at[e] = n + 20;
-    wire[e] = {.rows = c.get(0x3018, 1) == 4 ? c.get(0x3046, 2) - 4 : 2160, .row = SIDE(e, cam_every), .half = c.halved(), .late = 20, .gap = 0,
+    wire[e] = {.rows = c.window() ? c.get(0x3046, 2) - 4 : 2160, .row = SIDE(e, cam_every), .half = c.halved(), .late = 20, .gap = 0,
                .shr = (int)(c.taken & 0xfffff), .columns_round = bool(c.taken >> 20 & 1), .rows_round = bool(c.taken >> 21 & 1)};
   }
 

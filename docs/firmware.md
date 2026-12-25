@@ -136,7 +136,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | Question | Answer |
 |---|---|
 | How long until both eyes see? | *0.9 s* after the buttons are let go; heat *2.6 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
-| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.08 ms* before they are wanted |
+| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.09 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
 | How busy is the processor? | *29 to 38 %* of its time |
 | Does it fit? | 53 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
@@ -153,7 +153,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - With both infrared lights at full power and a nearly empty battery it asked the pack for *2.3 A*. The pack's limiter may hold back from 2.05 A on, and the wearer would have stood in the dark.
   Later FLIR's data sheet showed the same for the moment in which the thermal core's shutter moves, and with all white screens at their brightest.
 - Whatever stood at the USB-C socket was led to the thermal core's own USB pin. That takes 5.25 V, and a USB-C charger may give 5.5.
-- The thermal core's pictures were wanted at the very moment that its maker names, and he says *about*. One that came a few µs later would have left gaps in the heat. Now the goggle measures it.
+- The thermal core's pictures were wanted at the very moment that its maker names, and the data sheet says *about*. One that came a few µs later would have left gaps in the heat. Now the goggle measures it.
 - After a loose cable the heat could stay out of step until the next start: the core's answer to a question from before it stopped was taken for its answer to the new one.
 - The FPGA began to load while its supplies were still rising. Efinix wants them to stand for 4.5 ms first. The loader had the same fault, and that one stays in a goggle for good. Now both wait (D-106).
 - The thermal core was switched on only after the FPGA had loaded. Until then that pulls all of its lines up, and so into a core without supply. Now the core comes first (D-104).
@@ -168,6 +168,9 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
   been quicker than that. Now they are as slow as the slowest parts allow, the capacitor is smaller, and the program waits for longer (D-111).
 - At dusk and dawn the last step has to fall into the 0.3 ms after a picture's call. The program looked for them once in each round of its jobs, every 0.3 to 0.6 ms, and so it missed them now and then: the low light stayed
   away for up to *two pictures* longer. Now that step goes before all other jobs.
+- In the last light of dusk the program asked the cameras for less gain than they have in their quiet mode, [10.2 dB at least](https://github.com/will127534/imx585-v4l2-driver). Now it goes no lower, and the FPGA makes the picture darker behind them.
+- Behind the shorter lens the cameras are to read only some of their rows (D-93). The program asked for that with the number that a sister of the sensor wants. Its own one is [public by now](https://github.com/Kurokesu/imx585-rpi-driver), and the program and the simulated
+  camera go by it.
 - One wrong bit in what the goggle says of itself stopped an update for good.
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.

@@ -8,7 +8,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { CAMERA_PULSES = 25, CAMERA_GAIN_MOST = 240 };    /* pulses of the infrared lights in a picture, PULSES in gateware/model/goggle.py */
+enum { CAMERA_PULSES = 25,                      /* of the infrared lights in a picture, PULSES in gateware/model/goggle.py */
+       CAMERA_GAIN_MOST = 240,
+       CAMERA_GAIN_QUIET = 34 };                /* the least at night: with the high conversion gain and none beside it a pixel is full at 1,204 steps of 4,095,
+                                                 * by Sony's data sheet, and the driver for Linux goes no lower than this either */
 #define CAMERA_GAIN_STEP 0.3f                   /* dB */
 
 int camera_rows(void);                          /* of the picture that the FPGA keeps */

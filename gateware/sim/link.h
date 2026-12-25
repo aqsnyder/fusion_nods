@@ -24,7 +24,7 @@ struct Link {
   static uint32_t rubbish(int a, int b) { return uint32_t(a * 2654435761u ^ b * 2246822519u) * 3266489917u; }
   uint8_t about(int byte) const {
     switch (byte) {
-      case 1: return all() ? 0 : 4;
+      case 1: return all() ? 0x10 : 0x14;               // WINMODE
       case 3: return columns_round << 5;
       case 12: return rows_round << 5;
       case 16: return half << 1;

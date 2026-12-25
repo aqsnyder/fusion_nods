@@ -397,17 +397,18 @@ void Camera::sync(int clocks, int pitch, int rows) {
   int all = whole(), pace = get(0x302c, 2), wide = 3856, high = 2180;
   if (all * pitch != clocks || 2 * pace != pitch) c.say(world->t, "%s camera: reads %d rows of %d clocks, and the FPGA goes by %d of %d", name.c_str(), all, 2 * pace, clocks / pitch, pitch);
   if (all & 1 || pace < 550) c.say(world->t, "%s camera: an odd number of rows, or faster than it can", name.c_str());
-  if (reg[0x3018] == 4) {                               // a window, as its sister has them: at least 1040 x 956, and 70 rows of pause
+  if (window()) {                                       // its bounds as the public drivers state them, with 70 rows of pause
     int left = get(0x303c, 2), top = get(0x3044, 2);
     wide = get(0x303e, 2);
     high = get(0x3046, 2);
-    if (left % 4 || top % 4 || wide % 16 || high % 4 || wide < 1040 || high < 956 || left + wide > 3856 || top + high > 2180 || all < high + 70)
+    if (left < 2 || left % 2 || top < 4 || top % 4 || wide % 16 || high % 4 || wide < 64 || high < 240 || left + wide > 3856 || top + high > 2180 || all < high + 70)
       c.say(world->t, "%s camera: a window of %d x %d from %d, %d can't be", name.c_str(), wide, high, left, top);
-  }
+  } else if (reg[0x3018] != ALL) c.say(world->t, "%s camera: %02x in its register 3018 is neither all its pixels nor a window", name.c_str(), reg[0x3018]);
   if (wide < 3840 || high < rows + 4 || (rows < 2160 && high != rows + 4)) c.say(world->t, "%s camera: sends %d x %d, and the FPGA wants %d rows", name.c_str(), wide, high, rows);
   if (world->t - woken < 24 * MS) c.say(world->t, "%s camera: sync too soon after standby", name.c_str());
   int shr = get(0x3050, 3), gain = get(0x306c, 2);
   if (shr & 1 || shr < all / 25 || shr > all - 2 || gain > 240) c.say(world->t, "%s camera: exposure or gain out of range", name.c_str());
+  if (get(0x3030, 1) == 1 && gain < 34) c.say(world->t, "%s camera: a gain of %d x 0.3 dB, and with the high conversion gain it has none below 34", name.c_str(), gain);
   shown = stage[0];
   stage[0] = {all - shr, gain};
   syncs++;

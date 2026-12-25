@@ -111,6 +111,8 @@ fetch the motion sensor's readings. When nothing is due the processor rests.
 
 **The calibration** is made by [`tools/calibration.py`](tools/calibration.py) from what is measured on the bench ([`tools/goggle.toml`](tools/goggle.toml), for now all guesses), from what
 [photographs through the eyepieces](../calibration/) tell about the finished goggle (a second file of the same kind: what stands in the later one counts), from the [FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.
+The camera's are the tables `common_regs` and `common_normal_mode` of a [public driver](https://github.com/will127534/imx585-v4l2-driver), without those registers that `drivers/camera.c` sets itself. The tool names them if they are still in it: the whole tables would turn round
+the lines of the camera's sync, which the FPGA drives, and would silence what it says of each picture.
 Each of the screen's eight steps of brightness there has to be at least twice as bright as the one before: what a nearly empty battery allows is counted by that, in `app/battery.c`.
 The simulation takes invented ones from `sim/stand_in/` (D-87).
 
@@ -145,7 +147,7 @@ Held against calculations that were made before for the FPGA: every word of its 
 | Every picture, on the interrupt | The shifts of 2 x 135 tiles with the number of the coming picture (0.5 ms on the line), worked out as in `Night.shifts` of [`gateware/sim/night.py`](../gateware/sim/night.py): whole pixels, and what is left over counts for the next picture. The first row of tiles is wanted when the picture begins, the others a row at a time, 1.9 ms apart. Then the two light meters, and a new exposure as one message to both cameras, so that both change in the same picture. `SENT_LEFT` and `SENT_RIGHT` say how many rows came: the light meter only goes by an eye whose picture has come, and a camera that sends nothing for half a second is started afresh |
 | Every picture while the thermal core runs | `CORE_SENT` says when its newest picture has begun, and how many rows the one before it had. `app/core.c` holds that against `heat_due` in the calibration, which is another by day than at night, and moves `HEAT_AT` by at most 34 us a picture: FLIR allows the sync 60.0 +- 0.25 Hz (D-103). It goes by 32 pictures at once, of which the three furthest off at either end don't count |
 | Head still on a dark night | Longer exposures (D-82): `HOLD` with the number of the coming picture, on the interrupt of each picture that the cameras shall not send. One before each that they send gives an exposure of two pictures, three in a row one of four. What the head turns meanwhile has to stay under a pixel of the night picture: two below *1.4 degrees per second* by the gyro, four below *0.7*. The shifts go on for every picture and stand for the middle of its exposure. `NR_MOST` begins at 2 and goes up by one with each long exposure, to 16 for two pictures and 8 for four: under clouds that leaves *a fifth less noise* after three of them than if the old average kept its weight |
-| Dusk | Cameras to sleep, then to 2 x 2 pixels with about 16 steps to an electron; bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
+| Dusk | Cameras to sleep, then to 2 x 2 pixels with about 16 steps to an electron, or half as many again and again where it is lighter, but never less than the 10.2 dB of gain that the sensor has at least with its high conversion gain (`CAMERA_GAIN_QUIET`); bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
 | A new minute, or a button | The letters that change, and where the signs stand: `SIGN_A` to `SIGN_B_RIGHT` |
 
 **The gyro's zero has to be measured again and again.** The simulation of the noise reduction assumes that it is known to 0.1 degrees per second. Its maker allows
@@ -179,7 +181,7 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 
 | Assumed | Where it stands |
 |---|---|
-| The IMX585 reads a window of its rows as its sister IMX678 does, and each row more slowly (Q-98) | `shape` in `drivers/camera.c` |
+| The IMX585 reads fewer of its rows when its window is less high than the public drivers set it, and each row more slowly (Q-98) | `shape` in `drivers/camera.c` |
 | The motion sensor's X looks to the wearer's right, its Y forward; its readings are 1.5 ms old (Q-94) | `tools/goggle.toml` |
 | The second picture that a camera sends after a message is the first with the new exposure, as its data sheet says (Q-96) | `DELAY` in `app/light.c` |
 | The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |

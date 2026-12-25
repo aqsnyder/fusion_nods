@@ -142,6 +142,7 @@ struct Camera {
   double woken = NEVER, slept = -NEVER;                 // when it was let out of its standby, and when it was sent there
   double synced = -NEVER, row = 0, ends = -NEVER;       // its last XVS, a row in us, and when the last row of its last picture is out
   static constexpr int UNSTEADY = 8;                    // so many pictures after its start aren't fit to be seen
+  static constexpr int ALL = 0x10, WINDOW = 0x14;       // register 3018: it reads all its pixels, as when it gets power, or those within a frame
   int others = 0;                                       // registers written that drivers/camera.c doesn't name
   struct Shot { int rows = 0, gain = 0; } stage[2], shown;
   int syncs = 0;                                        // since it was woken
@@ -152,7 +153,7 @@ struct Camera {
     if (!now && in_order) leaves("its supplies go");
     on = now;
     noted(now ? "on" : "off");
-    reg = {{0x3000, 1}};
+    reg = {{0x3000, 1}, {0x3018, ALL}};
     woken = NEVER;
     slept = synced = ends = -NEVER;
     others = syncs = 0;
@@ -169,6 +170,7 @@ struct Camera {
   int whole() { return get(0x3028, 3); }                // rows in the time of a picture
   bool asleep() { return reg[0x3000] & 1; }
   bool halved() { return reg[0x301b] & 1; }
+  bool window() { return reg[0x3018] == WINDOW; }
 };
 
 // A screen with its board: a store of 440 uF, which has to fill while the 5 V rise, a sequencer behind POD_EN, and commands that start, stop and dim it. An

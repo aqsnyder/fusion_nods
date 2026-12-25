@@ -59,7 +59,7 @@ static void play(const Case &c) {
     is(where, "SENT, rows", top->sent & 0xfff, came);
     if (!own) is(where, "SENT, clock of the first row", int64_t(top->sent >> 12) * 4, Link::FIRST * c.row + link.late, 8);
     const bool goes = picture < int(c.pictures.size()) && c.pictures[picture] == OFF;       // it has been switched off already
-    if (!own && !goes) is(where, "TAKEN", top->taken, uint32_t((link.all() ? 0 : 4) << 24 | c.half << 22 | 3 << 20 | (1000 + picture)));
+    if (!own && !goes) is(where, "TAKEN", top->taken, uint32_t((link.all() ? 0x10 : 0x14) << 24 | c.half << 22 | 3 << 20 | (1000 + picture)));
     if (does == OFF || goes) is(where, "TAKEN", top->taken, 0);
   };
   for (int64_t t = -10; picture <= total; t++) {
