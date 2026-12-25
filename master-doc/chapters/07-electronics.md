@@ -44,7 +44,7 @@ Every logic signal between the main board and the cameras, the core and the scre
 
 A camera sends its picture over four lanes beside a clock. At 1,782 Mbit/s a bit lasts 561 ps, and the standard leaves the wiring a tenth of it: 56 ps, as long as a signal takes for 8 to 10 mm of track.
 
-No board can tell alone whether that is kept. So a program follows every line from chip to chip. It found the cameras' lanes up to 86 ps off. The five pairs then took other places on the flex, where a long way on one board meets a short one on the next, and 34 ps are left (D-114).
+No board can tell alone whether that is kept. So a program follows every line from chip to chip. It found the cameras' lanes up to 86 ps off. The five pairs then took other places on the flex, where a long way on one board meets a short one on the next, and at most 40 ps are left (D-114).
 
 </div>
 </div>
@@ -72,7 +72,7 @@ They fit because the board has 12 layers, with six for signals, each beside a gr
 
 The FPGA and the microcontroller each have a twin that fits the same pads, in case one can't be bought.
 
-{{ facts("main-board", ["Size", "Layers", "Lines", "Fab profile"]) }}
+{{ facts("main-board", ["Size", "Layers", "Lines", "Fab"]) }}
 
 </div>
 </div>
@@ -124,7 +124,7 @@ Battery and USB-C can both feed the board; a small switch takes the one that is 
 
 ### Open before it can be ordered
 
-The converters are out of stock until spring 2027 ([chapter 14](#c-14)). A fab has to confirm the finest holes (Q-56). The lines to the memory work by our own calculation, shown on the next page; it should be repeated with the chip makers' own models (Q-58).
+The converters are out of stock until spring 2027 ([chapter 14](#c-14)). Every board stands on layers that a fab lists (D-116). Its engineers still have to look at the deep, fine holes of this one (Q-56). The lines to the memory work by our own calculation, shown on the next page; it should be repeated with the chip makers' own models (Q-58).
 
 </div>
 </div>
@@ -145,7 +145,7 @@ To take out noise, the FPGA keeps the last pictures in a memory chip next to it.
 </div>
 <div>
 
-**It works by this calculation.** A bit lasts 400 ps. After everything the memory takes, 92 ps are left when writing and 72 ps when reading, where at least 60 ps were asked. Lines as wide as the maker asks for would leave 110 ps.
+**It works by this calculation.** A bit lasts 400 ps. After everything the memory takes, 92 ps are left when writing and 72 ps when reading, where at least 60 ps were asked. Lines as wide as the maker asks for would leave 108 ps.
 
 **One setting decides.** The memory has to end its lines in a resistor inside the chip. The FPGA's design tool starts with that switched off, and then writing can fail.
 
@@ -171,7 +171,7 @@ The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is swi
 
 Both sensors take their timing from the FPGA, so both eyes see the same instant.
 
-The board gives off 1.0 W, most of it in the sensor. The camera cell is its heat sink: in the goggle the sensor stands 5 °C above the housing. On the hottest day it comes to 84 °C at most, and 85 are allowed. It should never run bare for long.
+The board gives off 1.0 W, most of it in the sensor. The camera cell is its heat sink: in the goggle the sensor stands 5 °C above the housing. On the hottest day it comes to 83 °C at most, and 85 are allowed. It should never run bare for long.
 
 {{ plot("sensor-board", "1.8 V enable, typical thresholds", "The three supplies switched on and off, simulated.", inches=4.0, height=1.45) }}
 {{ results("sensor-board", ["spice"]) }}

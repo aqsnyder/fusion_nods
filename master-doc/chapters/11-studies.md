@@ -102,7 +102,7 @@ Eleven examples of what the studies and checks changed.
 <div class="split">
 <div>
 
-**The main board would have reached 114 °C** on the hottest day. The first housing touched only the FPGA, and the converters beside it stayed far too hot. Now it reaches down to five chips, and the warmest place is at 101 °C. A second look, at every part where it sits, found four small ones that are made for 85 °C and get up to 92. The next housing touches three more converters.
+**The main board would have reached 117 °C** on the hottest day. The first housing touched only the FPGA, and the converters beside it stayed far too hot. Now it reaches down to five chips, and the warmest place is at 103 °C. A second look, at every part where it sits, found four small ones that are made for 85 °C and get up to 92. The next housing touches three more converters.
 
 {{ plot("main-board", "Hottest day, a pad on the FPGA only", "Before: a pad on the FPGA only. The converters at the right stay hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 
@@ -125,7 +125,7 @@ Eleven examples of what the studies and checks changed.
 
 **The screens would have stayed dark.** Each screen's board holds it in reset until its supplies stand, as a rule for 130 ms. The program spoke to it after 125. That came out when the data sheet of every chip was read to its end. Now the board is quicker, and the program waits for longer.
 
-**The cameras' lanes did not arrive together.** Each board was right by itself. Added up from chip to chip, one lane came 86 ps after its clock, where the standard leaves 56. In other places on the flex it is 34 at most, and only the small camera board got new tracks.
+**The cameras' lanes did not arrive together.** Each board was right by itself. Added up from chip to chip, one lane came 86 ps after its clock, where the standard leaves 56. In other places on the flex it is 40 at most, and only the small camera board got new tracks.
 
 **The button board would overheat without a pad.** With both lights on it gives off about 1.0 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 

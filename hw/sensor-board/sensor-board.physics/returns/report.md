@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 35 layer changes need a return path (the nearest is 1.3 mm away at the median, 2.7 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-25 12:58 UTC (the board file has changed since).
+The same places are listed as in the record of 2026-12-25 20:40 UTC (the board file has changed since).
 
 ## F.Cu
 
@@ -40,25 +40,25 @@ The same places are listed as in the record of 2026-12-25 12:58 UTC (the board f
 
 | Layer | Net | Pieces | Area (mm²) |
 |---|---|---|---|
-| F.Cu | `GND` | 2 | 188 |
-| In1.Cu | `GND` | 1 | 474 |
-| In2.Cu | `+1V8` | 2 | 255 |
+| F.Cu | `GND` | 2 | 191 |
+| In1.Cu | `GND` | 1 | 478 |
+| In2.Cu | `+1V8` | 2 | 258 |
 | In2.Cu | `+3.3VA` | 1 | 71 |
 | In2.Cu | `GND` | 1 | 86 |
-| In3.Cu | `+1V1` | 1 | 239 |
+| In3.Cu | `+1V1` | 1 | 240 |
 | In3.Cu | `+3V8` | 1 | 56 |
-| In4.Cu | `GND` | 1 | 474 |
-| B.Cu | `GND` | 3 | 252 |
+| In4.Cu | `GND` | 1 | 478 |
+| B.Cu | `GND` | 3 | 255 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f` |
-| Board commit | `620a6a601a4806588c2efbff044f4f56b1a8e997`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics returns sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 13:05:00 UTC |
+| Run at | 2026-12-25 21:04:04 UTC |

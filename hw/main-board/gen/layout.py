@@ -35,15 +35,6 @@ L.FACE = {}
 L.ORIGIN = (150.0, 100.0)
 VIA, DRILL = 0.33, 0.15
 
-L.STACKUP = []
-_thick = {0: ('prepreg', 0.075), 1: ('core', 0.13), 2: ('prepreg', 0.14), 3: ('core', 0.13), 4: ('prepreg', 0.14),
-          5: ('core', 0.15), 6: ('prepreg', 0.14), 7: ('core', 0.13), 8: ('prepreg', 0.14), 9: ('core', 0.13), 10: ('prepreg', 0.075)}
-_names = ['F.Cu'] + ['In%d.Cu' % i for i in range(1, 11)] + ['B.Cu']
-for _i, _n in enumerate(_names):
-    L.STACKUP.append((_n, 'copper', 0.035 if _i in (0, 11) else 0.0152))
-    if _i < 11:
-        L.STACKUP.append(('dielectric %d' % (_i + 1),) + _thick[_i])
-
 # ---------------------------------------------------------------- places: ref -> x, y, rotation, side
 PLACE = {
     'U1': P.FPGA + (270, 'F'), 'U2': P.DRAM + (180, 'F'),
@@ -420,24 +411,11 @@ def fresh_board():
             for k in range(1, 11):
                 kind = 'signal' if CU[k] in SIG else 'power'
                 out.append('\t\t(%d "In%d.Cu" %s)' % (2 + 2 * k, k, kind))
-        elif ln.strip() == '(layer "F.Cu"':
-            while lines[i].strip() != '(layer "B.Mask"':
-                i += 1
-            for name, kind, t in L.STACKUP:
-                out.append('\t\t\t(layer "%s"' % name)
-                out.append('\t\t\t\t(type "%s")' % kind)
-                out.append('\t\t\t\t(thickness %s)' % t)
-                if kind != 'copper':
-                    out += ['\t\t\t\t(material "FR4 high Tg, mid loss")', '\t\t\t\t(epsilon_r 3.9)', '\t\t\t\t(loss_tangent 0.01)']
-                out.append('\t\t\t)')
-            continue
         else:
             out.append(ln)
         i += 1
     with open(L.PCB, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(out))
-
-
+        f.write(L.stackups.put('\n'.join(out), L.NAME))
 
 
 

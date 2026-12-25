@@ -25,6 +25,8 @@ import xml.etree.ElementTree as ET
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
+import stackups  # noqa: E402
 BOARD_DIR = os.path.normpath(os.path.join(HERE, '..'))
 NAME = 'ui-board'
 PCB = os.path.join(BOARD_DIR, NAME + '.kicad_pcb')
@@ -311,10 +313,6 @@ def place(fp, x, y, rot, side):
 
 # ---------------------------------------------------------------- build
 TEMPLATE = os.path.join(HERE, 'board-template.kicad_pcb')     # the board as kicad-project-template's new-board made it
-# nominal 4 layer, 1.0 mm, 1 oz. Confirm the fab's own stack at order.
-STACKUP = [('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.12), ('In1.Cu', 'copper', 0.035),
-           ('dielectric 2', 'core', 0.62), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.12),
-           ('B.Cu', 'copper', 0.035)]
 
 
 def drop_block(lines, head):
@@ -331,7 +329,7 @@ def drop_block(lines, head):
 
 
 def fresh_board():
-    """Write the board file anew from the template: four copper layers, the stackup, nothing drawn."""
+    """Write the board file anew from the template: four copper layers, the stack-up of hw/tools/stackups.py, nothing drawn."""
     lines = open(TEMPLATE, encoding='utf-8').read().split('\n')
     for head in ('gr_rect', 'gr_text'):
         lines = drop_block(lines, head)
@@ -340,22 +338,11 @@ def fresh_board():
         ln = lines[i]
         if ln.strip() == '(0 "F.Cu" signal)':
             out += [ln, '\t\t(4 "In1.Cu" mixed)', '\t\t(6 "In2.Cu" power)']
-        elif ln.strip() == '(layer "F.Cu"':                       # replace copper and dielectric down to B.Cu
-            while lines[i].strip() != '(layer "B.Mask"':
-                i += 1
-            for name, kind, t in STACKUP:
-                out.append('\t\t\t(layer "%s"' % name)
-                out.append('\t\t\t\t(type "%s")' % kind)
-                out.append('\t\t\t\t(thickness %s)' % t)
-                if kind != 'copper':
-                    out += ['\t\t\t\t(material "FR4")', '\t\t\t\t(epsilon_r 4.6)', '\t\t\t\t(loss_tangent 0.02)']
-                out.append('\t\t\t)')
-            continue
         else:
             out.append(ln)
         i += 1
     with open(PCB, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(out))
+        f.write(stackups.put('\n'.join(out), NAME))
 
 
 def outline(bd):

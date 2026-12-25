@@ -4,6 +4,8 @@
 
 The self-test checks the reader, not the board: every other check works from the copper the reader finds, so a net it sees in pieces would give wrong results. Pads, tracks, vias, pours and copper drawn as graphics are compared as exact shapes.
 
+The same nets read as one piece as in the record of 2026-12-22 13:25 UTC (the board file has changed since).
+
 ![All the copper the reader found, layer by layer](copper.png)
 
 *All the copper the reader found, layer by layer*
@@ -23,10 +25,10 @@ The self-test checks the reader, not the board: every other check works from the
 |  |  |
 |---|---|
 | Board file | `camera-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c` |
-| Board commit | `3a731e3703757f8807afc8f12517e0d3bd2a677a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `camera-flex.physics.toml` (SHA-256 `4e5337bda7766c89…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all camera-flex.kicad_pcb` |
-| Run at | 2026-12-22 13:25:57 UTC |
+| Command | `kicad-physics selftest camera-flex.kicad_pcb` |
+| Run at | 2026-12-25 20:42:10 UTC |

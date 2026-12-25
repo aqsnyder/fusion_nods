@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T09:56:39Z",
+ "generated": "2026-12-25T22:25:29Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "722711b2c178072500ae282f2dbe7b31517a113f0ed0b5549bbed73ac2f136b1",
+  "sha256": "9bef3a7fb483b049e61999af9183d48467ca447d1a1d079df8ef149deaef568e",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,8 +20,8 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
-   "dirty": false
+   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -31,7 +31,7 @@
  "models_sha256": "92e617d0d651d67062c6b4c73995a11c11af2e50276eade3150c35effafeee4f",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run --circuit 'Full brightness, all white' display-board.kicad_sch",
+ "command": "kicad-spice run display-board.kicad_sch",
  "circuit": "Full brightness, all white",
  "status": "ok",
  "passed": true,
@@ -261,7 +261,7 @@
      "value": 1.92009051e-13,
      "unit": "V",
      "passed": true,
-     "since": "-0.8 %"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -311,7 +311,7 @@
      "value": -4.47116219,
      "unit": "V",
      "passed": true,
-     "since": "+0.1 %"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -321,7 +321,7 @@
      "value": 2.14696472e-07,
      "unit": "V",
      "passed": true,
-     "since": "-4.6 %"
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -352,18 +352,16 @@
      "value": 1.46320153e-06,
      "unit": "V",
      "passed": true,
-     "since": "+13.2 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-25T09:30:47Z",
+  "record": "2026-12-25T20:56:56Z",
   "changed": [
-   "the schematic",
-   "the sidecar",
-   "the models"
+   "the schematic"
   ],
-  "moved": 4
+  "moved": 0
  }
 }

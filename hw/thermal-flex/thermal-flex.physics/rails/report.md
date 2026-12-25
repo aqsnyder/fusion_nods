@@ -7,12 +7,9 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
 | +3V3_CORE: the tail's five contacts to the core's four pins | `+3V3_CORE` | 1.03 | – | 34.2 | 35 | 85 | – | ok |
-| GND: the core's return to the tail | `GND` | 1.03 | 9.86 | 10.2 | 10 | 102 | 0.21 | ok |
+| GND: the core's return to the tail | `GND` | 1.03 | 9.87 | 10.2 | 10 | 102 | 0.21 | ok |
 
-Since the record of 2026-12-23 09:40 UTC (same board file):
-
-- +3V3_CORE: the tail's five contacts to the core's four pins: drop 34.2 mV, was 23.2 (+47 %)
-- GND: the core's return to the tail: drop 10.2 mV, was 6.9 (+47 %)
+No rail has moved since the record of 2026-12-25 20:44 UTC (the board file has changed since).
 
 ## +3V3_CORE: the tail's five contacts to the core's four pins
 
@@ -58,23 +55,23 @@ Since the record of 2026-12-23 09:40 UTC (same board file):
 | Net | `GND` |
 | Current in at | `J1:1`, `J1:10`, `J1:13`, `J1:19`, `J1:20`, `J1:29`, `J1:3`, `J1:30`, `J1:39`, `J1:40`, `J1:49`, `J1:5`, `J1:50`, `J1:59`, `J1:60`, `J1:69`, `J1:7`, `J1:70`, `J1:79` |
 | Current out at | `J2:1, J2:7, J2:10, J2:21, J2:31, J2:33, J2:39`, 1.03 A |
-| Resistance | 9.865 mΩ |
-| Drop | 10.16 mV |
+| Resistance | 9.870 mΩ |
+| Drop | 10.17 mV |
 | Heat in the copper | 10.5 mW |
 | Peak current density | 102 A/mm² on F.Cu near (143.2, 129.2) mm, averaged over 0.5 mm |
 | Vias | 26 carry 1 % of the current or more; the largest carries 0.21 A at (137.00, 129.60) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 10467 nodes; on a 0.5 mm grid the drop is 10.08 mV (-0.8 %) |
+| Grid | 0.25 mm, 10455 nodes; on a 0.5 mm grid the drop is 10.09 mV (-0.8 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
 | `J1:1` | 0.106 |
-| `J1:3` | 0.053 |
-| `J1:5` | 0.063 |
+| `J1:3` | 0.052 |
+| `J1:5` | 0.062 |
 | `J1:7` | 0.041 |
 | `J1:10` | 0.025 |
 | `J1:13` | 0.042 |
-| `J1:19` | 0.038 |
+| `J1:19` | 0.039 |
 | `J1:20` | 0.015 |
 | `J1:29` | 0.027 |
 | `J1:30` | 0.006 |
@@ -82,7 +79,7 @@ Since the record of 2026-12-23 09:40 UTC (same board file):
 | `J1:40` | 0.106 |
 | `J1:49` | 0.024 |
 | `J1:50` | 0.005 |
-| `J1:59` | 0.055 |
+| `J1:59` | 0.056 |
 | `J1:60` | 0.125 |
 | `J1:69` | 0.074 |
 | `J1:70` | 0.082 |
@@ -111,11 +108,11 @@ Since the record of 2026-12-23 09:40 UTC (same board file):
 |  |  |
 |---|---|
 | Board file | `thermal-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2` |
-| Board commit | `d576b3b66d1743f7a9d3354de950ac79ccbf0e2e` |
+| Board checksum (SHA-256) | `bf08ac805e6e00170f99fba1dcd7a0750d1bce4bc9e4326fe95f80aca67e0c27` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-flex.physics.toml` (SHA-256 `3479b2cbd666ddc7…`) |
+| Sidecar file | `thermal-flex.physics.toml` (SHA-256 `dcde88d508273e72…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics rails thermal-flex.kicad_pcb` |
-| Run at | 2026-12-25 00:35:16 UTC |
+| Run at | 2026-12-25 20:52:49 UTC |

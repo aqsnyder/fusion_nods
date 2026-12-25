@@ -37,9 +37,6 @@ L.PCB = os.path.join(L.BOARD_DIR, L.NAME + '.kicad_pcb')
 L.SCH = os.path.join(L.BOARD_DIR, L.NAME + '.kicad_sch')
 L.TEMPLATE = os.path.join(HERE, 'board-template.kicad_pcb')
 L.UUID_NS = uuid.UUID('3c0f3a55-1f0e-4c56-9a53-60a0a7a6d404')
-# nominal 4 layer, 0.8 mm, 1 oz. Confirm the fab's own stack at order.
-L.STACKUP = [('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.12), ('In1.Cu', 'copper', 0.035),
-             ('dielectric 2', 'core', 0.42), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.12), ('B.Cu', 'copper', 0.035)]
 F, B, IN1, IN2, MM, V, ORIGIN, rect = L.F, L.B, L.IN1, L.IN2, L.MM, L.V, L.ORIGIN, L.rect
 SUP, SCR, CTL = '/Supplies/', '/Screen/', '/Cable and sequencing/'
 

@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T00:25:30Z",
+ "generated": "2026-12-25T20:57:40Z",
  "schematic": {
   "file": "thermal-adapter.kicad_sch",
-  "sha256": "2cfa75b014933dcea1c22f75e4c312e73c843e91fc54af0a95ff830f56213d93",
+  "sha256": "27a68856a81131d8127bcecf1e8e76d6041c36996d4bf4bef024737197360e47",
   "files": [
    "thermal-adapter.kicad_sch",
    "host.kicad_sch",
@@ -19,8 +19,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -130,7 +130,7 @@
      "value": 0.0008239400000000785,
      "unit": "V",
      "passed": true,
-     "since": "+13.6 %"
+     "since": "same"
     },
     {
      "probe": "+3V3_BOSON",
@@ -140,7 +140,7 @@
      "value": 0.0015948999999997326,
      "unit": "V",
      "passed": true,
-     "since": "+45.9 %"
+     "since": "same"
     },
     {
      "probe": "+3V3_BOSON",
@@ -150,7 +150,7 @@
      "value": 3.27413559,
      "unit": "V",
      "passed": true,
-     "since": "+1.4 %"
+     "since": "same"
     },
     {
      "probe": "+3V3_BOSON",
@@ -159,17 +159,16 @@
      "value": 3.35830719,
      "unit": "V",
      "passed": true,
-     "since": "+2.0 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-24T11:09:01Z",
+  "record": "2026-12-25T00:25:30Z",
   "changed": [
-   "the schematic",
-   "the sidecar"
+   "the schematic"
   ],
-  "moved": 4
+  "moved": 0
  }
 }

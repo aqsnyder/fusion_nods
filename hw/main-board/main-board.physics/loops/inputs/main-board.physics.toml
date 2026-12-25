@@ -4,7 +4,7 @@
 #
 # All seven converters are TPSM82903 modules: the inductor and a small input capacitor are inside, so the loop outside is
 # the 10 uF input capacitor through the VIN and GND pads. The 3 nH limit is a guess for 0805 parts over a ground plane
-# 0.075 mm below. Measure the ripple on +0V95 and +0V85 first.
+# 0.1 mm below. Measure the ripple on +0V95 and +0V85 first.
 
 freq = 10e6
 mesh = 0.5
@@ -53,6 +53,13 @@ port = "U12:1-11"
 path = ["C80:2-1"]
 max_nH = 3
 
+# The pairs. This check takes a line as the rectangle that is drawn. Etched, its top is 0.018 mm narrower, and JLCPCB's calculator
+# counts that: between two planes it gives 4 to 6 % more. Lines of 0.0902 mm, 0.17 mm apart, are its 100 ohm and 96 here; the
+# 0.08 mm lines of the fan-outs, 0.09 mm apart, are 94 there and 89 here. So 12 % too low here is about 7 % there. Where the supply
+# layer beside a pair has a gap, 107 to 109 here are up to 114 there.
+[impedance]
+tolerance_pct = 12
+
 [[line]]
 name = "Camera L, clock"
 pair = ["CSI_L_CK_P", "CSI_L_CK_N"]
@@ -62,6 +69,7 @@ ohm = 100
 name = "Camera L, D0"
 pair = ["CSI_L_D0_P", "CSI_L_D0_N"]
 ohm = 100
+allow_mm = 6.5              # 4.4 mm of it run between this camera's clock line and the board's edge, where the two lines can't part
 
 [[line]]
 name = "Screen L port 1, pair 3"
@@ -114,16 +122,16 @@ pair = ["DSI_R2_1_P", "DSI_R2_1_N"]
 ohm = 100
 
 # Efinix asks for 40 ohm singles and 80 ohm pairs on the memory bus, in lines of 5 mil. There was no room for them: these three
-# say only what the board has. Whether that is good enough is Q-58.
+# say only what the board has. Whether that is good enough is worked out by main-board.membus.toml (Q-58).
 [[line]]
 name = "Memory clock (Efinix asks for 80 ohm, Q-58)"
 pair = ["DDR_CK_P", "DDR_CK_N"]
-ohm = 100
+ohm = 90
 
 [[line]]
 name = "Memory strobe 0 A (Efinix asks for 80 ohm, Q-58)"
 pair = ["DDR_DQS0_A_P", "DDR_DQS0_A_N"]
-ohm = 100
+ohm = 90
 
 [[line]]
 name = "Memory data (Efinix asks for 40 ohm, Q-58)"

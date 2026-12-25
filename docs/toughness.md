@@ -150,13 +150,13 @@ in still air of 49 °C. All are within what their makers allow, except [four on 
 
 | Board | Warmest place | Part nearest to its maker's limit |
 |---|---|---|
-| Main board | *101 °C*, a converter | The right camera's flex connector, *92 °C* where 85 are allowed |
-| The same with pads on three more converters | *86 °C*, a converter | The USB switch, *82* of 85 °C |
-| Camera board, at the highest currents that Sony gives | *90 °C*, the 3.3 V regulator | The image sensor, *84* of 85 °C |
+| Main board | *103 °C*, a converter | The right camera's flex connector, *92 °C* where 85 are allowed |
+| The same with pads on three more converters | *87 °C*, a converter | The USB switch, *82* of 85 °C |
+| Camera board, at the highest currents that Sony gives | *89 °C*, the 3.3 V regulator | The image sensor, *83* of 85 °C |
 | Screen board, a night picture | *85 °C*, the 1.8 V converter | The converter for -4.5 V, *77* of 85 °C |
-| Button board, both infrared lights on, held back by the program | *92 °C*, a light's driver | The drivers' capacitors, *84* of 85 °C |
-| Battery board, giving the most it can | *76 °C*, the current limiter | The red light, *67* of 85 °C |
-| Battery board, charging | *78 °C*, the charger | The charger, *77* of 85 °C |
+| Button board, both infrared lights on, held back by the program | *92 °C*, a light's driver | The drivers' capacitors, *84.5* of 85 °C |
+| Battery board, giving the most it can | *75 °C*, the current limiter | The red light, *67* of 85 °C |
+| Battery board, charging | *76 °C*, the charger | The charger, *75* of 85 °C |
 
 [`padheat.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/padheat.py) works that out from the finished boards, and `hw/toolcheck.py` asks for it again after every change of one.
 
@@ -172,7 +172,7 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 | **The battery socket at 20 m.** Its maker states [2 m for 24 hours](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf), with the plug in or out | Unknown. The AN/PVS-31A has a plug of the same series and is sold for 20 m | A pressure test of the bare socket before anything else. If it leaks, the chamber behind it is filled with silicone |
 | **The front of each eyepiece in an aircraft's hold.** The air in the pod pushes its two front lenses outwards with *93 N*, and only the silicone round their glass holds them. That is *1.1 MPa*, a sixth of what [tears it](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf). For hours *a tenth* is a careful limit, because silicone creeps | It could come loose on a long flight, and the pod would leak from then on. Under water it is pressed on | A ring screwed in front of the glass, 0.8 mm thick, in the model's next version. It bears *3.3 times* that push, and stops no light that the lens lets through |
 | **The focus of the low-light cameras** may drift by *6 to 15 µm* at either end of the climate, a blur of *one to two and a half pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
-| **Four small parts of the main board on the hottest day.** They are made for 85 °C. In still air of 49 °C a camera's flex connector comes to *92 °C*, the USB socket to *89*, the USB switch to *88*, and the FPGA's flash just to 85 | It begins in still air of *43 °C*, and a light breeze prevents it. They age faster; whether one fails is unknown | Soft pads on three more converters, in the model's next version. Then all of them stay at *82 °C* or below (Q-60) |
+| **Four small parts of the main board on the hottest day.** They are made for 85 °C. In still air of 49 °C a camera's flex connector comes to *92 °C*, the USB socket to *89*, the USB switch to *88*, and the FPGA's flash just to 85 | It begins in still air of *42 °C*, and a light breeze prevents it. They age faster; whether one fails is unknown | Soft pads on three more converters, in the model's next version. Then all of them stay at *82 °C* or below (Q-60) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
 | **A fall on concrete** without the case bends the pod carrier. Straight onto an eyepiece a short one is enough, and from *0.3 m* on the pod also strikes the housing behind it | The goggle needs a spare part. The blow on the rear cover isn't calculated | Accepted (ENV-9). A spare carrier goes into the case |

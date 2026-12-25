@@ -4,6 +4,8 @@
 [spec]
 layers = 4
 thickness = "1.0 mm"
+fab_stackup = "JLC04101H-3313 (from the fab's own impedance calculator, 2026-12-25)"
+copper = "1 oz outer, 0.5 oz inner"
 min_track_space = "0.15 / 0.15 mm"
 finish = "ENIG"
 solder_mask = "Green, both sides"
@@ -19,3 +21,8 @@ no_substitution = ["TPS92200D1DDCR", "ERJ-3BSFR11V", "0467003.NR", "78171-5006",
 
 [bom.dnp_why]
 TP = "Test point: bare pad"
+
+[notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (0, 9), (25.6, 8) and (21, 23.1) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.4 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm.",
+]

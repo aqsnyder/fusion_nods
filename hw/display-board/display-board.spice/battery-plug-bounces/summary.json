@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T09:57:18Z",
+ "generated": "2026-12-25T22:26:41Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "722711b2c178072500ae282f2dbe7b31517a113f0ed0b5549bbed73ac2f136b1",
+  "sha256": "9bef3a7fb483b049e61999af9183d48467ca447d1a1d079df8ef149deaef568e",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,8 +20,8 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
-   "dirty": false
+   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -31,7 +31,7 @@
  "models_sha256": "766ef1ac868c9617481a2d5ac7b6fff906b4092041834a554e06a45cb4d08ac5",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run --circuit bounces display-board.kicad_sch",
+ "command": "kicad-spice run display-board.kicad_sch",
  "circuit": "Battery plug bounces",
  "status": "ok",
  "passed": true,
@@ -270,7 +270,7 @@
      "value": 4.51644213,
      "unit": "V",
      "passed": true,
-     "since": "-0.3 %"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -299,7 +299,7 @@
      "value": 7.96646958e-06,
      "unit": "V",
      "passed": true,
-     "since": "+787.3 %"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -310,7 +310,7 @@
      "value": -0.00202100579,
      "unit": "V",
      "passed": true,
-     "since": "-0.6 %"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -321,7 +321,7 @@
      "value": 0.0101205692,
      "unit": "V",
      "passed": true,
-     "since": "+45.5 %"
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -361,18 +361,16 @@
      "value": 1.54755119,
      "unit": "V",
      "passed": true,
-     "since": "+1.5 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-25T09:30:35Z",
+  "record": "2026-12-25T20:59:29Z",
   "changed": [
-   "the schematic",
-   "the sidecar",
-   "the models"
+   "the schematic"
   ],
-  "moved": 5
+  "moved": 0
  }
 }

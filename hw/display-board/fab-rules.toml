@@ -4,11 +4,15 @@
 [spec]
 layers = 4
 thickness = "0.8 mm"
+fab_stackup = "JLC04081H-3313 (from the fab's own impedance calculator, 2026-12-25)"
+copper = "1 oz outer, 0.5 oz inner"
 min_track_space = "0.15 / 0.15 mm"
 finish = "ENIG"
 solder_mask = "Green, both sides"
 silkscreen = "White"
 min_hole = "0.2 mm finished"
+impedance = "100 ohm +-10 % differential, ten pairs (DSI_*: 0.15 mm tracks, 0.2 mm apart) on B.Cu over In2.Cu and on F.Cu over In1.Cu. The fab may adjust the width."
+impedance_test = "The precision test, for +-10 %. It costs extra; the free one only checks +-20 %"
 
 [bom]
 no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01ADRLR", "TLV61046ADBVR", "TLV76701DRVR", "LM27761DSGR", "ERA-2AEB6812X", "ERA-2AEB1072X", "NID5100GWH", "TPS3808EG01DBVR", "SSM6L36FE,LM", "T520B227M006ATE045", "GRM1555C1E103JE01D"]
@@ -23,3 +27,8 @@ no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01A
 
 [bom.dnp_why]
 TP = "Test point: bare pad"
+
+[notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (0, 16), (0, 28), (33.4, 12.4) and (33.4, 28.5) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm.",
+]

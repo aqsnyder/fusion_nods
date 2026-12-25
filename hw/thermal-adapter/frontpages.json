@@ -26,7 +26,9 @@
     "Buffers and host": "1.8 V buffers, series termination, Samtec QTE to the Ti180 kit"
   },
   "ordering": [
-    "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.6 mm, 1 oz outer, ENIG.",
+    "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.6 mm, ENIG.",
+    "Layers: JLCPCB's JLC04161H-7628, 1 oz outside, 0.5 oz inside.",
+    "Controlled impedance: 90 ohm differential, one pair (USB_D_P, USB_D_N) on the top layer over L2.",
     "Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}",
     "J1 (0.4 mm pitch) and U1 need a stencil; the rest is 0402 and larger.",
     "Not fitted by the fab: JP1 to JP3 (headers, by hand). JP4 and JP5 are copper bridges.",

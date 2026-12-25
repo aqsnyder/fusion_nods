@@ -34,10 +34,10 @@
     "Test pads and mounting": "test pads, holes, fiducials"
   },
   "ordering": [
-    "12 layers, 1.6 mm, ENIG. Vias 0.15 mm drilled, 0.33 mm pads, filled and plated over (IPC-4761 type VII): many are in BGA pads.",
-    "Controlled impedance: 100 ohm pairs (MIPI), 80 ohm pairs (memory strobes and clock), 90 ohm (USB). See the README.",
-    "Parts on both sides; two BGAs, so X-ray the first article.",
-    "Do not order without Aaron's go-ahead."
+    "12 layers, 1.6 mm, ENIG. Vias 0.15/0.33 mm, filled and plated over (IPC-4761 type VII), many in BGA pads.",
+    "Layers: JLCPCB's JLC12161H-2313, 1 oz outside, 0.5 oz inside.",
+    "Controlled impedance: 100 ohm differential, 30 pairs (CSI_*, DSI_*). Memory and USB as drawn.",
+    "Parts on both sides, two BGAs: X-ray the first article. Do not order without Aaron's go-ahead."
   ],
   "diagram": {
     "caption": "The six main sheets. Inputs, switched rails, configuration, supply balls and test pads are pages of their own.",

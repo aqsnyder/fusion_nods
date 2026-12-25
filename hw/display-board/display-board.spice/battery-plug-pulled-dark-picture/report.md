@@ -19,13 +19,13 @@ Placeholder models: C60 (T520B227M006ATE045): capacitor cstore with 45 mohm; C61
 | Order | highest at `AVEE` from 0.13 s to 0.1602 s | -4.49 V | at most -4.4 | same | ✓ |
 | Order | lowest at `AVEE` from 0.1613 s | -2 mV | at least -0.2 | same | ✓ |
 | Order | lowest at `AVDD` from 0.1 s to 0.1623 s | 5.89 V | at least 5.8 | same | ✓ |
-| Order | highest at `AVDD` from 0.1645 s | 13.8 mV | at most 0.2 | +45.2 % | ✓ |
+| Order | highest at `AVDD` from 0.1645 s | 13.8 mV | at most 0.2 | same | ✓ |
 | Order | lowest at `+1V8` from 0.1 s to 0.1642 s | 1.78 V | at least 1.74 | same | ✓ |
-| Order | lowest at `+5V` from 0.001 s to 0.1642 s | 4.07 V | at least 2.7 | -0.3 % | ✓ |
+| Order | lowest at `+5V` from 0.001 s to 0.1642 s | 4.07 V | at least 2.7 | same | ✓ |
 | Order | highest at `AVDD` | 5.89 V | at most 6.0 | same | ✓ |
-| Order | lowest at `AVEE` | -4.49 V | at least -5.5 | -0.1 % | ✓ |
+| Order | lowest at `AVEE` | -4.49 V | at least -5.5 | same | ✓ |
 
-3 results moved since the record of 2026-12-25 09:30 UTC (the schematic and the sidecar and the models changed since).
+Nothing has moved since the record of 2026-12-25 20:58 UTC (the schematic changed since).
 
 ## Order
 
@@ -142,14 +142,14 @@ A transient run from 0 to 180 ms.
 |  |  |
 |---|---|
 | Schematic | `display-board.kicad_sch` and 7 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `722711b2c1780725…` |
-| Schematic commit | `7cffd119a685` |
+| Schematic checksum (SHA-256, all sheets) | `9bef3a7fb483b049…` |
+| Schematic commit | `08d913dfeba8`, plus uncommitted changes |
 | Sidecar | `display-board.spice.toml` |
 | Models checksum | `766ef1ac868c9617…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 09:57 UTC |
-| Command | `kicad-spice run --circuit 'pulled, dark' display-board.kicad_sch` |
+| Run at | 2026-12-25 22:26 UTC |
+| Command | `kicad-spice run display-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

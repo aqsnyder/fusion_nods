@@ -181,7 +181,7 @@
 	)
 	(rectangle
 		(start 154.94 27.94)
-		(end 281.94 46.99)
+		(end 281.94 50.8)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -269,7 +269,7 @@
 	)
 	(text "HOLES AND CONNECTORS"
 		(exclude_from_sim no)
-		(at 154.94 119.38 0)
+		(at 154.94 123.19 0)
 		(effects
 			(font
 				(size 2 2)
@@ -293,7 +293,7 @@
 	)
 	(text "STACKUP"
 		(exclude_from_sim no)
-		(at 154.94 52.07 0)
+		(at 154.94 55.88 0)
 		(effects
 			(font
 				(size 2 2)
@@ -362,9 +362,9 @@
 		)
 		(uuid "f407a9e5-f21c-5cb4-90ea-ad735408d82c")
 	)
-	(text "Total 1.22 mm with the solder mask; copper finish None. Read from sensor-board.kicad_pcb (Board Setup, Physical Stackup)."
+	(text "Total 1.2565 mm with the solder mask; copper finish ENIG. Read from sensor-board.kicad_pcb (Board Setup, Physical Stackup)."
 		(exclude_from_sim no)
-		(at 154.94 111.76 0)
+		(at 154.94 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -376,7 +376,7 @@
 	)
 	(text_box "Outline and holes are mechanical/ecad/sensor-board_* (Onshape v0.3). J1 sits 0.5 mm lower than there."
 		(exclude_from_sim no)
-		(at 154.94 143.51 0)
+		(at 154.94 147.32 0)
 		(size 127 10.16)
 		(margins 0 0 0 0)
 		(stroke
@@ -395,10 +395,10 @@
 		)
 		(uuid "f407a9e5-218c-5b58-a742-f84cd24fb845")
 	)
-	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG, 100 ohm pairs.\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nParts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the\nglass, and no X-ray.\nDo not order without Aaron's go-ahead. Lay a sensor on a bare board before one is soldered."
+	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG.\nLayers: JLCPCB's JLC061211-2116, 1 oz outside, 1 oz inside.\nControlled impedance: 100 ohm differential, five pairs (CSI_*) on L4 between L3 and L5.\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nParts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the\nglass, and no X-ray.\nDo not order without Aaron's go-ahead. Lay a sensor on a bare board before one is soldered."
 		(exclude_from_sim no)
 		(at 156.94 33.94 0)
-		(size 123 12.05)
+		(size 123 15.86)
 		(margins 1 1 1 1)
 		(stroke
 			(width -0.0001)
@@ -660,7 +660,7 @@
 		(cells
 			(table_cell "Ref"
 				(exclude_from_sim no)
-				(at 154.94 123.19 0)
+				(at 154.94 127 0)
 				(size 11.43 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -678,7 +678,7 @@
 			)
 			(table_cell "Part"
 				(exclude_from_sim no)
-				(at 166.37 123.19 0)
+				(at 166.37 127 0)
 				(size 26.67 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -696,7 +696,7 @@
 			)
 			(table_cell "Side"
 				(exclude_from_sim no)
-				(at 193.04 123.19 0)
+				(at 193.04 127 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -714,7 +714,7 @@
 			)
 			(table_cell "X (mm)"
 				(exclude_from_sim no)
-				(at 205.74 123.19 0)
+				(at 205.74 127 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -732,7 +732,7 @@
 			)
 			(table_cell "Y (mm)"
 				(exclude_from_sim no)
-				(at 218.44 123.19 0)
+				(at 218.44 127 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -750,7 +750,7 @@
 			)
 			(table_cell "H1"
 				(exclude_from_sim no)
-				(at 154.94 126.365 0)
+				(at 154.94 130.175 0)
 				(size 11.43 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -767,7 +767,7 @@
 			)
 			(table_cell "M1.6, drill 1.70"
 				(exclude_from_sim no)
-				(at 166.37 126.365 0)
+				(at 166.37 130.175 0)
 				(size 26.67 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -784,7 +784,7 @@
 			)
 			(table_cell "through"
 				(exclude_from_sim no)
-				(at 193.04 126.365 0)
+				(at 193.04 130.175 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -801,7 +801,7 @@
 			)
 			(table_cell "1.80"
 				(exclude_from_sim no)
-				(at 205.74 126.365 0)
+				(at 205.74 130.175 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -818,7 +818,7 @@
 			)
 			(table_cell "21.60"
 				(exclude_from_sim no)
-				(at 218.44 126.365 0)
+				(at 218.44 130.175 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -835,7 +835,7 @@
 			)
 			(table_cell "H2"
 				(exclude_from_sim no)
-				(at 154.94 129.54 0)
+				(at 154.94 133.35 0)
 				(size 11.43 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -852,7 +852,7 @@
 			)
 			(table_cell "M1.6, drill 1.70"
 				(exclude_from_sim no)
-				(at 166.37 129.54 0)
+				(at 166.37 133.35 0)
 				(size 26.67 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -869,7 +869,7 @@
 			)
 			(table_cell "through"
 				(exclude_from_sim no)
-				(at 193.04 129.54 0)
+				(at 193.04 133.35 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -886,7 +886,7 @@
 			)
 			(table_cell "21.60"
 				(exclude_from_sim no)
-				(at 205.74 129.54 0)
+				(at 205.74 133.35 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -903,7 +903,7 @@
 			)
 			(table_cell "21.60"
 				(exclude_from_sim no)
-				(at 218.44 129.54 0)
+				(at 218.44 133.35 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -920,7 +920,7 @@
 			)
 			(table_cell "H3"
 				(exclude_from_sim no)
-				(at 154.94 132.715 0)
+				(at 154.94 136.525 0)
 				(size 11.43 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -937,7 +937,7 @@
 			)
 			(table_cell "M1.6, drill 1.70"
 				(exclude_from_sim no)
-				(at 166.37 132.715 0)
+				(at 166.37 136.525 0)
 				(size 26.67 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -954,7 +954,7 @@
 			)
 			(table_cell "through"
 				(exclude_from_sim no)
-				(at 193.04 132.715 0)
+				(at 193.04 136.525 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -971,7 +971,7 @@
 			)
 			(table_cell "1.80"
 				(exclude_from_sim no)
-				(at 205.74 132.715 0)
+				(at 205.74 136.525 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -988,7 +988,7 @@
 			)
 			(table_cell "1.80"
 				(exclude_from_sim no)
-				(at 218.44 132.715 0)
+				(at 218.44 136.525 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1005,7 +1005,7 @@
 			)
 			(table_cell "H4"
 				(exclude_from_sim no)
-				(at 154.94 135.89 0)
+				(at 154.94 139.7 0)
 				(size 11.43 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1022,7 +1022,7 @@
 			)
 			(table_cell "M1.6, drill 1.70"
 				(exclude_from_sim no)
-				(at 166.37 135.89 0)
+				(at 166.37 139.7 0)
 				(size 26.67 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1039,7 +1039,7 @@
 			)
 			(table_cell "through"
 				(exclude_from_sim no)
-				(at 193.04 135.89 0)
+				(at 193.04 139.7 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1056,7 +1056,7 @@
 			)
 			(table_cell "21.60"
 				(exclude_from_sim no)
-				(at 205.74 135.89 0)
+				(at 205.74 139.7 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1073,7 +1073,7 @@
 			)
 			(table_cell "1.80"
 				(exclude_from_sim no)
-				(at 218.44 135.89 0)
+				(at 218.44 139.7 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1090,7 +1090,7 @@
 			)
 			(table_cell "J1"
 				(exclude_from_sim no)
-				(at 154.94 139.065 0)
+				(at 154.94 142.875 0)
 				(size 11.43 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1107,7 +1107,7 @@
 			)
 			(table_cell "Flex to board A"
 				(exclude_from_sim no)
-				(at 166.37 139.065 0)
+				(at 166.37 142.875 0)
 				(size 26.67 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1124,7 +1124,7 @@
 			)
 			(table_cell "bottom"
 				(exclude_from_sim no)
-				(at 193.04 139.065 0)
+				(at 193.04 142.875 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1141,7 +1141,7 @@
 			)
 			(table_cell "11.70"
 				(exclude_from_sim no)
-				(at 205.74 139.065 0)
+				(at 205.74 142.875 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1158,7 +1158,7 @@
 			)
 			(table_cell "3.00"
 				(exclude_from_sim no)
-				(at 218.44 139.065 0)
+				(at 218.44 142.875 0)
 				(size 12.7 3.175)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1201,7 +1201,7 @@
 		(cells
 			(table_cell "Layer"
 				(exclude_from_sim no)
-				(at 154.94 57.15 0)
+				(at 154.94 60.96 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1219,7 +1219,7 @@
 			)
 			(table_cell "Type"
 				(exclude_from_sim no)
-				(at 185.42 57.15 0)
+				(at 185.42 60.96 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1237,7 +1237,7 @@
 			)
 			(table_cell "Thickness (mm)"
 				(exclude_from_sim no)
-				(at 215.9 57.15 0)
+				(at 215.9 60.96 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1255,7 +1255,7 @@
 			)
 			(table_cell "Material"
 				(exclude_from_sim no)
-				(at 246.38 57.15 0)
+				(at 246.38 60.96 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1273,7 +1273,7 @@
 			)
 			(table_cell "F.Mask"
 				(exclude_from_sim no)
-				(at 154.94 60.96 0)
+				(at 154.94 64.77 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1290,7 +1290,7 @@
 			)
 			(table_cell "solder mask"
 				(exclude_from_sim no)
-				(at 185.42 60.96 0)
+				(at 185.42 64.77 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1305,9 +1305,9 @@
 				)
 				(uuid "f407a9e5-942b-573b-8c6d-73717f49c62a")
 			)
-			(table_cell "0.01"
+			(table_cell "0.0152"
 				(exclude_from_sim no)
-				(at 215.9 60.96 0)
+				(at 215.9 64.77 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1322,9 +1322,9 @@
 				)
 				(uuid "f407a9e5-e4f7-5fe0-af0b-9fe405037806")
 			)
-			(table_cell "-"
+			(table_cell "Liquid Ink"
 				(exclude_from_sim no)
-				(at 246.38 60.96 0)
+				(at 246.38 64.77 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1341,7 +1341,7 @@
 			)
 			(table_cell "F.Cu"
 				(exclude_from_sim no)
-				(at 154.94 64.77 0)
+				(at 154.94 68.58 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1358,7 +1358,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 64.77 0)
+				(at 185.42 68.58 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1375,7 +1375,7 @@
 			)
 			(table_cell "0.035"
 				(exclude_from_sim no)
-				(at 215.9 64.77 0)
+				(at 215.9 68.58 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1392,7 +1392,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 64.77 0)
+				(at 246.38 68.58 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1409,7 +1409,7 @@
 			)
 			(table_cell "dielectric 1"
 				(exclude_from_sim no)
-				(at 154.94 68.58 0)
+				(at 154.94 72.39 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1426,7 +1426,7 @@
 			)
 			(table_cell "prepreg"
 				(exclude_from_sim no)
-				(at 185.42 68.58 0)
+				(at 185.42 72.39 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1441,9 +1441,9 @@
 				)
 				(uuid "f407a9e5-36ed-50e2-9e5b-87018892859a")
 			)
-			(table_cell "0.18"
+			(table_cell "0.109"
 				(exclude_from_sim no)
-				(at 215.9 68.58 0)
+				(at 215.9 72.39 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1458,9 +1458,9 @@
 				)
 				(uuid "f407a9e5-7ab8-5a43-b549-df9016db15d4")
 			)
-			(table_cell "FR4"
+			(table_cell "FR4 2116 (NP-155F)"
 				(exclude_from_sim no)
-				(at 246.38 68.58 0)
+				(at 246.38 72.39 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1477,7 +1477,7 @@
 			)
 			(table_cell "In1.Cu"
 				(exclude_from_sim no)
-				(at 154.94 72.39 0)
+				(at 154.94 76.2 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1494,7 +1494,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 72.39 0)
+				(at 185.42 76.2 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1509,9 +1509,9 @@
 				)
 				(uuid "f407a9e5-5a3e-59be-be06-062a6979c9b4")
 			)
-			(table_cell "0.035"
+			(table_cell "0.03"
 				(exclude_from_sim no)
-				(at 215.9 72.39 0)
+				(at 215.9 76.2 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1528,7 +1528,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 72.39 0)
+				(at 246.38 76.2 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1545,7 +1545,7 @@
 			)
 			(table_cell "dielectric 2"
 				(exclude_from_sim no)
-				(at 154.94 76.2 0)
+				(at 154.94 80.01 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1562,7 +1562,7 @@
 			)
 			(table_cell "core"
 				(exclude_from_sim no)
-				(at 185.42 76.2 0)
+				(at 185.42 80.01 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1577,9 +1577,9 @@
 				)
 				(uuid "f407a9e5-5c9a-5c4e-8f5e-787c66004ec7")
 			)
-			(table_cell "0.2"
+			(table_cell "0.3"
 				(exclude_from_sim no)
-				(at 215.9 76.2 0)
+				(at 215.9 80.01 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1594,9 +1594,9 @@
 				)
 				(uuid "f407a9e5-a4a5-5234-abb5-280dd47f99f8")
 			)
-			(table_cell "FR4"
+			(table_cell "FR4 (NP-155F)"
 				(exclude_from_sim no)
-				(at 246.38 76.2 0)
+				(at 246.38 80.01 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1613,7 +1613,7 @@
 			)
 			(table_cell "In2.Cu"
 				(exclude_from_sim no)
-				(at 154.94 80.01 0)
+				(at 154.94 83.82 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1630,7 +1630,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 80.01 0)
+				(at 185.42 83.82 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1645,9 +1645,9 @@
 				)
 				(uuid "f407a9e5-c4b8-54b6-b1dc-61e1a5ac0b86")
 			)
-			(table_cell "0.035"
+			(table_cell "0.03"
 				(exclude_from_sim no)
-				(at 215.9 80.01 0)
+				(at 215.9 83.82 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1664,7 +1664,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 80.01 0)
+				(at 246.38 83.82 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1681,7 +1681,7 @@
 			)
 			(table_cell "dielectric 3"
 				(exclude_from_sim no)
-				(at 154.94 83.82 0)
+				(at 154.94 87.63 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1698,7 +1698,7 @@
 			)
 			(table_cell "prepreg"
 				(exclude_from_sim no)
-				(at 185.42 83.82 0)
+				(at 185.42 87.63 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1713,9 +1713,9 @@
 				)
 				(uuid "f407a9e5-7255-5be1-a802-c230ddc5cc79")
 			)
-			(table_cell "0.23"
+			(table_cell "0.218"
 				(exclude_from_sim no)
-				(at 215.9 83.82 0)
+				(at 215.9 87.63 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1730,9 +1730,9 @@
 				)
 				(uuid "f407a9e5-450f-532d-a751-f8ac62769bf9")
 			)
-			(table_cell "FR4"
+			(table_cell "FR4 2116 (NP-155F)"
 				(exclude_from_sim no)
-				(at 246.38 83.82 0)
+				(at 246.38 87.63 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1749,7 +1749,7 @@
 			)
 			(table_cell "In3.Cu"
 				(exclude_from_sim no)
-				(at 154.94 87.63 0)
+				(at 154.94 91.44 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1766,7 +1766,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 87.63 0)
+				(at 185.42 91.44 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1781,9 +1781,9 @@
 				)
 				(uuid "f407a9e5-cc54-5927-933e-f6b8800304b3")
 			)
-			(table_cell "0.035"
+			(table_cell "0.03"
 				(exclude_from_sim no)
-				(at 215.9 87.63 0)
+				(at 215.9 91.44 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1800,7 +1800,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 87.63 0)
+				(at 246.38 91.44 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1817,7 +1817,7 @@
 			)
 			(table_cell "dielectric 4"
 				(exclude_from_sim no)
-				(at 154.94 91.44 0)
+				(at 154.94 95.25 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1834,7 +1834,7 @@
 			)
 			(table_cell "core"
 				(exclude_from_sim no)
-				(at 185.42 91.44 0)
+				(at 185.42 95.25 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1849,9 +1849,9 @@
 				)
 				(uuid "f407a9e5-d694-500e-b739-5d635b63ef41")
 			)
-			(table_cell "0.2"
+			(table_cell "0.3"
 				(exclude_from_sim no)
-				(at 215.9 91.44 0)
+				(at 215.9 95.25 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1866,9 +1866,9 @@
 				)
 				(uuid "f407a9e5-fe24-56fd-8d88-2f1386fd410f")
 			)
-			(table_cell "FR4"
+			(table_cell "FR4 (NP-155F)"
 				(exclude_from_sim no)
-				(at 246.38 91.44 0)
+				(at 246.38 95.25 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1885,7 +1885,7 @@
 			)
 			(table_cell "In4.Cu"
 				(exclude_from_sim no)
-				(at 154.94 95.25 0)
+				(at 154.94 99.06 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1902,7 +1902,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 95.25 0)
+				(at 185.42 99.06 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1917,9 +1917,9 @@
 				)
 				(uuid "f407a9e5-3e70-5284-ad62-5236fac276be")
 			)
-			(table_cell "0.035"
+			(table_cell "0.03"
 				(exclude_from_sim no)
-				(at 215.9 95.25 0)
+				(at 215.9 99.06 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1936,7 +1936,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 95.25 0)
+				(at 246.38 99.06 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1953,7 +1953,7 @@
 			)
 			(table_cell "dielectric 5"
 				(exclude_from_sim no)
-				(at 154.94 99.06 0)
+				(at 154.94 102.87 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1970,7 +1970,7 @@
 			)
 			(table_cell "prepreg"
 				(exclude_from_sim no)
-				(at 185.42 99.06 0)
+				(at 185.42 102.87 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -1985,9 +1985,9 @@
 				)
 				(uuid "f407a9e5-0dc0-5b42-aa4c-94e6ad35c622")
 			)
-			(table_cell "0.18"
+			(table_cell "0.109"
 				(exclude_from_sim no)
-				(at 215.9 99.06 0)
+				(at 215.9 102.87 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2002,9 +2002,9 @@
 				)
 				(uuid "f407a9e5-7c87-5ae3-b221-887f6c40c98c")
 			)
-			(table_cell "FR4"
+			(table_cell "FR4 2116 (NP-155F)"
 				(exclude_from_sim no)
-				(at 246.38 99.06 0)
+				(at 246.38 102.87 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2021,7 +2021,7 @@
 			)
 			(table_cell "B.Cu"
 				(exclude_from_sim no)
-				(at 154.94 102.87 0)
+				(at 154.94 106.68 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2038,7 +2038,7 @@
 			)
 			(table_cell "copper"
 				(exclude_from_sim no)
-				(at 185.42 102.87 0)
+				(at 185.42 106.68 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2055,7 +2055,7 @@
 			)
 			(table_cell "0.035"
 				(exclude_from_sim no)
-				(at 215.9 102.87 0)
+				(at 215.9 106.68 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2072,7 +2072,7 @@
 			)
 			(table_cell "-"
 				(exclude_from_sim no)
-				(at 246.38 102.87 0)
+				(at 246.38 106.68 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2089,7 +2089,7 @@
 			)
 			(table_cell "B.Mask"
 				(exclude_from_sim no)
-				(at 154.94 106.68 0)
+				(at 154.94 110.49 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2106,7 +2106,7 @@
 			)
 			(table_cell "solder mask"
 				(exclude_from_sim no)
-				(at 185.42 106.68 0)
+				(at 185.42 110.49 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2121,9 +2121,9 @@
 				)
 				(uuid "f407a9e5-7456-5139-b6d5-49da028c5072")
 			)
-			(table_cell "0.01"
+			(table_cell "0.0152"
 				(exclude_from_sim no)
-				(at 215.9 106.68 0)
+				(at 215.9 110.49 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -2138,9 +2138,9 @@
 				)
 				(uuid "f407a9e5-c9a0-5f2f-8163-2ef6f2abab05")
 			)
-			(table_cell "-"
+			(table_cell "Liquid Ink"
 				(exclude_from_sim no)
-				(at 246.38 106.68 0)
+				(at 246.38 110.49 0)
 				(size 30.48 3.81)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)

@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:16:46Z",
+ "generated": "2026-12-25T20:41:45Z",
  "board": {
   "file": "screen-adapter.kicad_pcb",
-  "sha256": "09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d",
+  "sha256": "1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -51,7 +51,7 @@
     "x": 123.25,
     "y": 85.75
    },
-   "via_max_A": 0.001,
+   "via_max_A": 0.002,
    "via_at": {
     "x": 120.8,
     "y": 87.54
@@ -62,13 +62,13 @@
      "x": 120.8,
      "y": 87.54,
      "hole_mm": 1.0,
-     "A": 0.001
+     "A": 0.002
     },
     {
      "x": 125.5,
      "y": 85.0,
      "hole_mm": 1.0,
-     "A": 0.001
+     "A": 0.002
     }
    ],
    "shares": {
@@ -123,7 +123,7 @@
     "x": 130.25,
     "y": 104.25
    },
-   "via_max_A": 0.001,
+   "via_max_A": 0.002,
    "via_at": {
     "x": 125.5,
     "y": 90.08
@@ -134,7 +134,7 @@
      "x": 125.5,
      "y": 90.08,
      "hole_mm": 1.0,
-     "A": 0.001
+     "A": 0.002
     }
    ],
    "shares": {
@@ -189,7 +189,7 @@
     "x": 128.75,
     "y": 94.25
    },
-   "via_max_A": 0.001,
+   "via_max_A": 0.002,
    "via_at": {
     "x": 125.5,
     "y": 87.54
@@ -200,7 +200,7 @@
      "x": 125.5,
      "y": 87.54,
      "hole_mm": 1.0,
-     "A": 0.001
+     "A": 0.002
     }
    ],
    "shares": {
@@ -307,59 +307,59 @@
    "sources": [
     "J2:MP"
    ],
-   "drop_mV": 0.144,
-   "loss_mW": 0.09,
+   "drop_mV": 0.216,
+   "loss_mW": 0.13,
    "nodes": 52208,
-   "R_mOhm": 0.2398,
+   "R_mOhm": 0.3608,
    "loads": [
     {
      "pads": "J3:1, J3:3",
      "A": 0.6,
-     "drop_mV": 0.144
+     "drop_mV": 0.216
     }
    ],
-   "peak_A_mm2": 2.3,
+   "peak_A_mm2": 3.5,
    "peak_at": {
     "layer": "F.Cu",
     "x": 121.25,
     "y": 84.25
    },
-   "via_max_A": 0.048,
+   "via_max_A": 0.047,
    "via_at": {
     "x": 130.85,
     "y": 88.5
    },
-   "vias_carrying": 26,
+   "vias_carrying": 30,
    "vias": [
     {
      "x": 130.85,
      "y": 88.5,
      "hole_mm": 0.2,
-     "A": 0.048
-    },
-    {
-     "x": 130.85,
-     "y": 87.8,
-     "hole_mm": 0.2,
-     "A": 0.044
+     "A": 0.047
     },
     {
      "x": 130.85,
      "y": 85.475,
      "hole_mm": 0.2,
-     "A": 0.044
+     "A": 0.043
     },
     {
-     "x": 133.45,
-     "y": 89.69,
+     "x": 130.85,
+     "y": 87.8,
      "hole_mm": 0.2,
-     "A": 0.043
+     "A": 0.042
     },
     {
      "x": 130.85,
      "y": 86.175,
      "hole_mm": 0.2,
-     "A": 0.042
+     "A": 0.041
+    },
+    {
+     "x": 133.45,
+     "y": 89.69,
+     "hole_mm": 0.2,
+     "A": 0.04
     }
    ],
    "shares": {
@@ -372,18 +372,18 @@
     "to": [
      {
       "pad": "J3:1",
-      "A": 0.212
+      "A": 0.2239
      },
      {
       "pad": "J3:3",
-      "A": 0.388
+      "A": 0.3761
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.142,
-    "moved_pct": -1.0
+    "drop_mV": 0.213,
+    "moved_pct": -1.5
    },
    "notes": [],
    "over": [],
@@ -401,15 +401,15 @@
    "sources": [
     "J1:1"
    ],
-   "drop_mV": 0.619,
+   "drop_mV": 0.618,
    "loss_mW": 0.01,
    "nodes": 371,
-   "R_mOhm": 30.9688,
+   "R_mOhm": 30.9197,
    "loads": [
     {
      "pads": "U2:1",
      "A": 0.02,
-     "drop_mV": 0.619
+     "drop_mV": 0.618
     }
    ],
    "peak_A_mm2": 1.9,
@@ -460,7 +460,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.615,
+    "drop_mV": 0.614,
     "moved_pct": -0.7
    },
    "notes": [],
@@ -470,7 +470,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T06:02:05Z",
+  "record": "2026-12-25T06:16:46Z",
   "board_changed": true,
   "rails": [
    {
@@ -499,7 +499,7 @@
    },
    {
     "name": "GND: the cable's shell back to the bench supply",
-    "change": "same",
+    "change": "moved",
     "was_drop_mV": 0.144,
     "was_status": "ok"
    },

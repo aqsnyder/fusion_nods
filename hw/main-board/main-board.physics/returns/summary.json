@@ -4,34 +4,34 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T11:20:52Z",
+ "generated": "2026-12-25T21:22:01Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "7b36741a2d7611da7c21e11dec86b40340847a47c42fbea42f4ac81a7af4c460",
+  "sha256": "ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3a0bc0a912a8ada45a2f152ba13cd93a3899ccde",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "ba5ad54bb088a59607da4cad222259e8aff419ce8030a0ce5bc9c7f7193ac0b5"
+  "sha256": "4a62d9acc4f73306a9f0e18acdc5f382905ad011118197c2baca843255553320"
  },
  "command": "kicad-physics returns main-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
   "status": "ok",
-  "track_mm": 4384.0,
-  "off_mm": 205.8,
+  "track_mm": 4374.6,
+  "off_mm": 206.0,
   "layers": [
    {
     "layer": "F.Cu",
     "planes": [
      "In1.Cu"
     ],
-    "track_mm": 503.0,
+    "track_mm": 502.2,
     "off_mm": 32.3
    },
    {
@@ -40,7 +40,7 @@
      "In1.Cu",
      "In3.Cu"
     ],
-    "track_mm": 758.7,
+    "track_mm": 757.1,
     "off_mm": 33.6
    },
    {
@@ -49,7 +49,7 @@
      "In3.Cu",
      "In5.Cu"
     ],
-    "track_mm": 892.0,
+    "track_mm": 889.8,
     "off_mm": 40.7
    },
    {
@@ -58,7 +58,7 @@
      "In6.Cu",
      "In8.Cu"
     ],
-    "track_mm": 910.6,
+    "track_mm": 908.5,
     "off_mm": 32.9
    },
    {
@@ -67,7 +67,7 @@
      "In8.Cu",
      "In10.Cu"
     ],
-    "track_mm": 695.9,
+    "track_mm": 694.7,
     "off_mm": 26.0
    },
    {
@@ -75,8 +75,8 @@
     "planes": [
      "In10.Cu"
     ],
-    "track_mm": 623.8,
-    "off_mm": 40.3
+    "track_mm": 622.3,
+    "off_mm": 40.5
    }
   ],
   "planes": [
@@ -84,7 +84,7 @@
     "layer": "F.Cu",
     "net": "GND",
     "pieces": 5,
-    "mm2": 691.8
+    "mm2": 690.5
    },
    {
     "layer": "In1.Cu",
@@ -186,7 +186,7 @@
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 2,
-    "mm2": 871.7
+    "mm2": 870.0
    }
   ],
   "findings": [],
@@ -221,7 +221,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T09:59:08Z",
+  "record": "2026-12-25T21:19:44Z",
   "board_changed": false,
   "new": [],
   "gone": [],

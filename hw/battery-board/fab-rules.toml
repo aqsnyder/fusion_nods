@@ -3,6 +3,8 @@
 [spec]
 quantity = 5
 thickness = "1.2 mm"
+fab_stackup = "JLC041211-3313 (from the fab's own impedance calculator, 2026-12-25)"
+copper = "1 oz outer, 1 oz inner"
 finish = "ENIG"
 solder_mask = "Green, both sides"
 silkscreen = "White"
@@ -19,4 +21,7 @@ no_substitution = ["BQ25886RGER", "BQ28Z610DRZR-R1", "TPS259571DSGR", "CSD17577Q
 TP = "Test point: bare pad"
 
 [notes]
+fab = [
+  "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (29.5, 0), (0, 7.7) and (56, 7.7) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.2 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm: J1 stands 1.4 mm out over the edge.",
+]
 remarks = "Please build to the Gerbers as sent."

@@ -16,7 +16,7 @@ Placeholder models: C60 (T520B227M006ATE045): capacitor cstore with 45 mohm; C61
 |---|---|---|---|---|---|
 | Order | highest at `+1V8` from start s to 0.039 s | 1.78e-27 V | at most 0.1 | same | ✓ |
 | Order | lowest at `+1V8` from 0.068 s to 0.339 s | 1.79 V | at least 1.74 | same | ✓ |
-| Order | highest at `AVDD` from start s to 0.069 s | 87.8 fV | at most 0.1 | +0.3 % | ✓ |
+| Order | highest at `AVDD` from start s to 0.069 s | 87.8 fV | at most 0.1 | same | ✓ |
 | Order | lowest at `AVDD` from 0.098 s to 0.309 s | 5.86 V | at least 5.8 | same | ✓ |
 | Order | highest at `AVDD` | 5.86 V | at most 6.0 | same | ✓ |
 | Order | lowest at `AVEE` from start s to 0.099 s | 215 nV | at least -0.1 | same | ✓ |
@@ -25,9 +25,9 @@ Placeholder models: C60 (T520B227M006ATE045): capacitor cstore with 45 mohm; C61
 | Order | lowest at `AVEE` from 0.309 s | 214 nV | at least -0.5 | same | ✓ |
 | Order | highest at `SCR_RESET` from start s to 0.113 s | 2.47e-16 V | at most 0.2 | same | ✓ |
 | Order | lowest at `SCR_RESET` from 0.159 s to 0.2499 s | 1.78 V | at least 1.6 | same | ✓ |
-| Order | highest at `SCR_RESET` from 0.251 s | 1.27 µV | at most 0.2 | -2.2 % | ✓ |
+| Order | highest at `SCR_RESET` from 0.251 s | 1.27 µV | at most 0.2 | same | ✓ |
 
-2 results moved since the record of 2026-12-25 09:30 UTC (the schematic and the sidecar and the models changed since).
+Nothing has moved since the record of 2026-12-25 20:57 UTC (the schematic changed since).
 
 ## Order
 
@@ -145,14 +145,14 @@ A transient run from 0 to 450 ms.
 |  |  |
 |---|---|
 | Schematic | `display-board.kicad_sch` and 7 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `722711b2c1780725…` |
-| Schematic commit | `7cffd119a685` |
+| Schematic checksum (SHA-256, all sheets) | `9bef3a7fb483b049…` |
+| Schematic commit | `08d913dfeba8`, plus uncommitted changes |
 | Sidecar | `display-board.spice.toml` |
 | Models checksum | `92e617d0d651d670…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 09:56 UTC |
-| Command | `kicad-spice run --circuit 'Full brightness, lowest' display-board.kicad_sch` |
+| Run at | 2026-12-25 22:25 UTC |
+| Command | `kicad-spice run display-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

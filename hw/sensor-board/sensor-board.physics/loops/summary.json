@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T13:04:52Z",
+ "generated": "2026-12-25T21:03:28Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
+  "sha256": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "620a6a601a4806588c2efbff044f4f56b1a8e997",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -45,16 +45,16 @@
    ],
    "margin_check": {
     "margin_mm": 7.5,
-    "L_nH": 0.99,
+    "L_nH": 0.81,
     "moved_pct": -1.9,
-    "area_mm2": 1.63,
-    "area_moved_pct": 6.7
+    "area_mm2": 1.41,
+    "area_moved_pct": 17.3
    },
-   "L_nH": 1.01,
-   "R_mOhm": 5.2,
-   "area_mm2": 1.53,
-   "area_flat_mm2": 0.53,
-   "area_standing_mm2": 1.43,
+   "L_nH": 0.83,
+   "R_mOhm": 5.5,
+   "area_mm2": 1.2,
+   "area_flat_mm2": 0.41,
+   "area_standing_mm2": 1.13,
    "over": [],
    "status": "ok",
    "plot": "loop1_1V1_buck__U2_VIN_GND__input_cap_C65__100n_0402.png",
@@ -82,16 +82,16 @@
    ],
    "margin_check": {
     "margin_mm": 7.5,
-    "L_nH": 1.04,
-    "moved_pct": -1.0,
-    "area_mm2": 5.71,
-    "area_moved_pct": 18.9
+    "L_nH": 0.85,
+    "moved_pct": -0.9,
+    "area_mm2": 4.78,
+    "area_moved_pct": 18.4
    },
-   "L_nH": 1.05,
-   "R_mOhm": 5.7,
-   "area_mm2": 4.8,
-   "area_flat_mm2": 4.42,
-   "area_standing_mm2": 1.88,
+   "L_nH": 0.85,
+   "R_mOhm": 5.8,
+   "area_mm2": 4.04,
+   "area_flat_mm2": 3.76,
+   "area_standing_mm2": 1.46,
    "over": [],
    "status": "ok",
    "plot": "loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.png",
@@ -99,19 +99,19 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-25T12:58:44Z",
+  "record": "2026-12-25T20:36:22Z",
   "board_changed": true,
   "loops": [
    {
     "name": "1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)",
-    "change": "same",
-    "was_L_nH": 1.01,
+    "change": "moved",
+    "was_L_nH": 1.07,
     "was_status": "ok"
    },
    {
     "name": "1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603)",
-    "change": "same",
-    "was_L_nH": 1.05,
+    "change": "moved",
+    "was_L_nH": 1.11,
     "was_status": "ok"
    }
   ],

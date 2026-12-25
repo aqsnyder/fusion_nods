@@ -11,13 +11,13 @@ adapter's buffers: board A has the supply, and the FPGA bank it reaches is fixed
 | | |
 |---|---|
 | Size | 19.6 x 41.0 mm flat. 19.6 mm wide at the core, 12.0 mm from there to the tail |
-| Build | 2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG: 0.14 mm |
+| Build | [PCBWay's flex build no. 4](../tools/stackups.py) (D-116): 2 copper layers, 18 um, on 25 um of polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um on both, ENIG: 0.156 mm |
 | Stiffeners, on the back | FR4 0.3 mm behind J1 and the small parts. Polyimide behind the contacts, for 0.20 mm +-0.03 in all |
 | Fab profile | `pcbway-flex` (0.1 mm track and gap, 0.4/0.2 mm vias) |
-| Impedance | *47 ohm* single, *91 ohm* for the USB pair, calculated for 0.10 mm lines at 0.30 mm pitch |
+| Impedance | *53 ohm* for a single 0.10 mm line, *92 ohm* for the USB pair, 0.12 mm lines at 0.30 mm pitch |
 | Parts | J1, three capacitors, four resistors, all with `MPN` and `Manufacturer`. J2 is copper only |
 | Checks (2026-12-25) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
-| kicad-physics, [records](thermal-flex.physics) | While the core's shutter moves (1.03 A) its supply loses 34 mV here and the return 10 mV, which [the sum on board A](../main-board/README.md#the-thermal-cores-33-v) allows for. 69 °C at most in air of 60 °C. USB pair 91 Ω, except 4.7 mm where it fans out |
+| kicad-physics, [records](thermal-flex.physics) | While the core's shutter moves (1.03 A) its supply loses 34 mV here and the return 10 mV, which [the sum on board A](../main-board/README.md#the-thermal-cores-33-v) allows for. 69 °C at most in air of 60 °C. USB pair 92 Ω, except 5 mm where it fans out and passes vias |
 | kicad-spice, [records](thermal-flex.spice) | The two pull-up dividers give 1.83 V, and 1.70 to 1.90 V over supply and resistor tolerance (1.98 V allowed) |
 | kicad-assembly, [drawings](assembly) | One drawing and the pick list: 8 parts, 5 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
@@ -49,7 +49,7 @@ Contact 1 is at the wearer's right. The order follows the core's own connector, 
 ## Bends
 
 Down behind the core, forward under it, down through the window in the housing's floor, forward into board A's connector: three bends
-of 90 degrees, 1.2 mm inside radius, 8.5 times the thickness (PCBWay asks for 7 to 10 on two layers). The zones are on the layer
+of 90 degrees, 1.2 mm inside radius, 7.7 times the thickness (PCBWay asks for 7 to 10 on two layers). The zones are on the layer
 `Bends`, the stiffeners on `Stiffener.Back`. The flex is 0.5 mm longer than its path, which the drop takes up by leaning.
 
 Form the bends over a 2.4 mm pin before fitting, so that the flex does not pull on the connectors. It is made to be bent once.
@@ -59,7 +59,7 @@ Form the bends over a 2.4 mm pin before fitting, so that the flex does not pull 
 - [ ] **Check J1 against a real core.** The pads follow the rear view in FLIR's datasheet, not a part in hand ([Q-28](../../docs/open-questions.md)). With no core
       fitted, power the flex and measure 3.3 V at pads 2, 4, 6, 8 and 0 V at 1, 3, 5, 7.
 - [ ] Fold a paper or bare polyimide copy into the printed housing: length, bend positions, room at board A's connector (Q-71).
-- [ ] Ask the fab for the stack-up it will really use, and for 90 to 100 ohm on the USB pair.
+- [ ] Have PCBWay confirm the build and 90 ohm on the USB pair. JLCPCB [doesn't control impedance on flexes](https://jlcpcb.com/capabilities/flex-pcb-capabilities).
 - [ ] Hirose advises against copper on both sides of the flex next to an FH26. The ground on the back therefore ends 3.0 mm before the
       tip, outside the connector. Ask Hirose, or try it, whether that is enough.
 - [ ] Order it assembled: a DF40 is hard to solder by hand on a flex.

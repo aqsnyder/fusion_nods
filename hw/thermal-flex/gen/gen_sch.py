@@ -108,8 +108,9 @@ def flex_sheet(page):
               '1, 3, 5, 7 at 0 V. On the core, pins 1, 3, 5, 7 are the ones with continuity to its frame. A used Boson 320 goes '
               'on first, the Boson+ only after it has run.', 8, 77, 67, 'critical')
     g.callout('LAYOUT: BUILD\n'
-              '2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG. L1: signals 0.10 mm wide '
-              '(46 ohm calculated). L2: ground, ends 3.0 mm before the tip. FR4 stiffener 0.3 mm behind all parts, polyimide '
+              '2 copper layers, 18 um, on 25 um polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um on both, ENIG: '
+              '0.156 mm. L1: signals 0.10 mm wide, 53 ohm, the USB pair 0.12 mm. L2: ground, ends 3.0 mm before the tip. '
+              'FR4 stiffener 0.3 mm behind all parts, polyimide '
               'stiffener behind the contacts for 0.20 mm +-0.03 in all. Three bends of 1.2 mm radius (layer Bends).', 77, 77, 69, 'layout')
     g.callout('ASSEMBLY\n'
               'Form the three bends over a 1.2 mm radius before fitting, so that the flex does not pull on the connectors. Press '
@@ -131,6 +132,7 @@ OVERVIEW = [
 ]
 ORDERING = [
     'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 2 layer flex, see the BUILD note on the Flex sheet.',
+    G.stackups.note('thermal-flex'),
     'Send the stiffener and bend drawing with the Gerbers (layers Stiffener.Back and Bends).',
     'Outline at the tail: 12.0 mm +-0.05 and 0.20 mm +-0.03 thick, as Hirose\'s drawing EDC3-323714-05 asks.',
     'J1 needs a stencil (0.4 mm pitch). Order it assembled: a hand-soldered DF40 on a flex is a gamble.',

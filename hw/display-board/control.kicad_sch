@@ -9323,7 +9323,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad"
+		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad2.5mm"
 			(at 238.76 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9480,7 +9480,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad"
+		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad2.5mm"
 			(at 259.08 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9637,7 +9637,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad"
+		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad2.5mm"
 			(at 279.4 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -9794,7 +9794,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad"
+		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad2.5mm"
 			(at 299.72 185.42 0)
 			(hide yes)
 			(show_name no)

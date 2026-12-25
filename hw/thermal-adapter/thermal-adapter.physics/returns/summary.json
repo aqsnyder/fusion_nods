@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T00:46:20Z",
+ "generated": "2026-12-25T20:52:39Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e",
+  "sha256": "70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "747efcc8d580813a6629667b46d17612187a9612",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "96888095346a7d3df5f768331df7eb145d56572077765144e386ea34717bbc72"
+  "sha256": "2e0a97f0683c897a1b90ca577efe9693fc7bc6b53969e8702d3b99fa3f4da042"
  },
  "command": "kicad-physics returns thermal-adapter.kicad_pcb",
  "check": "returns",
@@ -24,7 +24,7 @@
  "returns": {
   "status": "ok",
   "track_mm": 1079.8,
-  "off_mm": 85.7,
+  "off_mm": 86.1,
   "layers": [
    {
     "layer": "F.Cu",
@@ -40,7 +40,7 @@
      "In2.Cu"
     ],
     "track_mm": 352.5,
-    "off_mm": 43.8
+    "off_mm": 44.2
    }
   ],
   "planes": [
@@ -48,13 +48,13 @@
     "layer": "F.Cu",
     "net": "GND",
     "pieces": 4,
-    "mm2": 887.2
+    "mm2": 906.9
    },
    {
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 2182.4
+    "mm2": 2192.8
    },
    {
     "layer": "In2.Cu",
@@ -72,7 +72,7 @@
     "layer": "In2.Cu",
     "net": "+3V3_BOSON",
     "pieces": 1,
-    "mm2": 142.4
+    "mm2": 174.6
    },
    {
     "layer": "In2.Cu",
@@ -83,17 +83,29 @@
    {
     "layer": "In2.Cu",
     "net": "GND",
-    "pieces": 1,
-    "mm2": 1364.5
+    "pieces": 2,
+    "mm2": 1339.3
    },
    {
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 2,
-    "mm2": 1582.8
+    "mm2": 1591.6
    }
   ],
   "findings": [
+   {
+    "kind": "split",
+    "net": "+3V3_CORE",
+    "layer": "B.Cu",
+    "x": 165.903,
+    "y": 112.507,
+    "run_mm": 0.29,
+    "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 1,
+    "accepted": true
+   },
    {
     "kind": "split",
     "net": "CMOS_D11",
@@ -103,7 +115,7 @@
     "run_mm": 0.29,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 1,
+    "n": 2,
     "accepted": true
    },
    {
@@ -115,7 +127,7 @@
     "run_mm": 0.29,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 2,
+    "n": 3,
     "accepted": true
    },
    {
@@ -127,7 +139,7 @@
     "run_mm": 0.29,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 3,
+    "n": 4,
     "accepted": true
    },
    {
@@ -139,7 +151,31 @@
     "run_mm": 0.29,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 4,
+    "n": 5,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_PWR_EN",
+    "layer": "B.Cu",
+    "x": 165.568,
+    "y": 119.403,
+    "run_mm": 0.29,
+    "what": "from GND on In2.Cu to +3V3_BOSON on In2.Cu",
+    "other_net": true,
+    "n": 6,
+    "accepted": true
+   },
+   {
+    "kind": "split",
+    "net": "HOST_PWR_EN",
+    "layer": "B.Cu",
+    "x": 165.903,
+    "y": 119.068,
+    "run_mm": 0.29,
+    "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 7,
     "accepted": true
    },
    {
@@ -151,7 +187,7 @@
     "run_mm": 0.29,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 5,
+    "n": 8,
     "accepted": true
    },
    {
@@ -163,19 +199,7 @@
     "run_mm": 0.29,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 6,
-    "accepted": true
-   },
-   {
-    "kind": "split",
-    "net": "+3V3_CORE",
-    "layer": "B.Cu",
-    "x": 164.096,
-    "y": 110.7,
-    "run_mm": 0.27,
-    "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
-    "other_net": true,
-    "n": 7,
+    "n": 9,
     "accepted": true
    },
    {
@@ -183,11 +207,11 @@
     "net": "+5V_HOST",
     "layer": "B.Cu",
     "x": 153.668,
-    "y": 100.897,
+    "y": 100.297,
     "run_mm": 0.21,
     "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 8,
+    "n": 10,
     "accepted": true
    },
    {
@@ -199,7 +223,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +3V3_BOSON on In2.Cu",
     "other_net": true,
-    "n": 9,
+    "n": 11,
     "accepted": true
    },
    {
@@ -211,7 +235,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 10,
+    "n": 12,
     "accepted": true
    },
    {
@@ -223,7 +247,7 @@
     "run_mm": 0.21,
     "what": "from +3V3_BOSON on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 11,
+    "n": 13,
     "accepted": true
    },
    {
@@ -235,7 +259,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 12,
+    "n": 14,
     "accepted": true
    },
    {
@@ -247,7 +271,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 13,
+    "n": 15,
     "accepted": true
    },
    {
@@ -259,7 +283,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 14,
+    "n": 16,
     "accepted": true
    },
    {
@@ -271,7 +295,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 15,
+    "n": 17,
     "accepted": true
    },
    {
@@ -283,7 +307,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 16,
+    "n": 18,
     "accepted": true
    },
    {
@@ -295,7 +319,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 17,
+    "n": 19,
     "accepted": true
    },
    {
@@ -307,7 +331,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 18,
+    "n": 20,
     "accepted": true
    },
    {
@@ -319,7 +343,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 19,
+    "n": 21,
     "accepted": true
    },
    {
@@ -331,7 +355,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 20,
+    "n": 22,
     "accepted": true
    },
    {
@@ -343,7 +367,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 21,
+    "n": 23,
     "accepted": true
    },
    {
@@ -355,7 +379,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 22,
+    "n": 24,
     "accepted": true
    },
    {
@@ -367,7 +391,7 @@
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +1V8 on In2.Cu",
     "other_net": true,
-    "n": 23,
+    "n": 25,
     "accepted": true
    },
    {
@@ -379,7 +403,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 24,
+    "n": 26,
     "accepted": true
    },
    {
@@ -391,7 +415,7 @@
     "run_mm": 0.21,
     "what": "from +1V8 on In2.Cu to GND on In2.Cu",
     "other_net": true,
-    "n": 25,
+    "n": 27,
     "accepted": true
    },
    {
@@ -399,11 +423,11 @@
     "net": "VBUS",
     "layer": "B.Cu",
     "x": 152.158,
-    "y": 100.897,
+    "y": 100.297,
     "run_mm": 0.21,
     "what": "from GND on In2.Cu to +3V3_BOSON on In2.Cu",
     "other_net": true,
-    "n": 26,
+    "n": 28,
     "accepted": true
    },
    {
@@ -415,7 +439,7 @@
     "run_mm": 3.12,
     "what": "over a gap in +1V8 on In2.Cu",
     "way_mm": 12.7,
-    "n": 27,
+    "n": 29,
     "accepted": true
    },
    {
@@ -427,7 +451,7 @@
     "run_mm": 2.16,
     "what": "over a gap in GND on In1.Cu",
     "way_mm": 3.1,
-    "n": 28,
+    "n": 30,
     "accepted": true
    },
    {
@@ -439,7 +463,7 @@
     "run_mm": 0.04,
     "what": "over a gap in GND on In1.Cu",
     "way_mm": 2.9,
-    "n": 29,
+    "n": 31,
     "accepted": true
    },
    {
@@ -451,7 +475,7 @@
     "run_mm": 0.17,
     "what": "over a gap in GND on In1.Cu",
     "way_mm": 2.8,
-    "n": 30,
+    "n": 32,
     "accepted": true
    },
    {
@@ -463,7 +487,7 @@
     "run_mm": 2.18,
     "what": "over a gap in GND on In1.Cu",
     "way_mm": 2.5,
-    "n": 31,
+    "n": 33,
     "accepted": true
    },
    {
@@ -474,7 +498,7 @@
     "y": 122.278,
     "run_mm": 2.06,
     "what": "off the edge of GND on In2.Cu",
-    "n": 32,
+    "n": 34,
     "accepted": true
    },
    {
@@ -485,7 +509,7 @@
     "y": 118.1,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 8.6 mm away",
     "far_mm": 8.6,
-    "n": 33,
+    "n": 35,
     "accepted": true
    },
    {
@@ -496,7 +520,7 @@
     "y": 114.492,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C20, is 7.6 mm away",
     "far_mm": 7.6,
-    "n": 34,
+    "n": 36,
     "accepted": true
    },
    {
@@ -507,7 +531,7 @@
     "y": 118.074,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 6.4 mm away",
     "far_mm": 6.4,
-    "n": 35,
+    "n": 37,
     "accepted": true
    },
    {
@@ -518,7 +542,7 @@
     "y": 102.6,
     "what": "its planes are GND on one side and +3V3_BOSON on the other, and the nearest part between them, C15, is 6.3 mm away",
     "far_mm": 6.3,
-    "n": 36,
+    "n": 38,
     "accepted": true
    },
    {
@@ -529,7 +553,7 @@
     "y": 118.05,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 6.2 mm away",
     "far_mm": 6.2,
-    "n": 37,
+    "n": 39,
     "accepted": true
    },
    {
@@ -540,7 +564,7 @@
     "y": 118.1,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 6.2 mm away",
     "far_mm": 6.2,
-    "n": 38,
+    "n": 40,
     "accepted": true
    },
    {
@@ -551,7 +575,7 @@
     "y": 118.382,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 5.8 mm away",
     "far_mm": 5.8,
-    "n": 39,
+    "n": 41,
     "accepted": true
    },
    {
@@ -562,7 +586,7 @@
     "y": 127.923,
     "far_mm": 5.7,
     "what": "the nearest GND via is 5.7 mm away",
-    "n": 40,
+    "n": 42,
     "accepted": true
    },
    {
@@ -573,7 +597,7 @@
     "y": 118.1,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C27, is 5.4 mm away",
     "far_mm": 5.4,
-    "n": 41,
+    "n": 43,
     "accepted": true
    },
    {
@@ -584,7 +608,7 @@
     "y": 117.763,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C25, is 5.4 mm away",
     "far_mm": 5.4,
-    "n": 42,
+    "n": 44,
     "accepted": true
    },
    {
@@ -595,14 +619,14 @@
     "y": 107.586,
     "what": "its planes are GND on one side and +1V8 on the other, and the nearest part between them, C24, is 5.2 mm away",
     "far_mm": 5.2,
-    "n": 43,
+    "n": 45,
     "accepted": true
    }
   ],
   "listed": 0,
-  "accepted": 43,
+  "accepted": 45,
   "counts": {
-   "split": 26,
+   "split": 28,
    "gap": 5,
    "off": 1,
    "via": 11
@@ -626,10 +650,10 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T00:28:24Z",
+  "record": "2026-12-25T20:38:37Z",
   "board_changed": false,
   "new": [],
   "gone": [],
-  "was_listed": 0
+  "was_listed": 2
  }
 }

@@ -6,10 +6,12 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 
 | Line | Target (Ω) | Routed at (Ω) | Off by (%) | Length (mm) | Off target (mm) | Allowed (mm) | Result |
 |---|---|---|---|---|---|---|---|
-| USB pair (pair) | 90 | 90.6 | +0.7 | 37.5 | 4.7 | 5.0 | ok |
-| Pixel clock | – | 47.2 | – | 36.8 | – | – | no target |
+| USB pair (pair) | 90 | 91.5 | +1.6 | 37.5 | 5.1 | 5.5 | ok |
+| Pixel clock | – | 53.4 | – | 36.8 | – | – | no target |
 
-No line has moved since the record of 2026-12-23 09:40 UTC (same board file).
+Since the record of 2026-12-25 20:51 UTC (same board file):
+
+- USB pair: now ok, was over
 
 ## USB pair
 
@@ -21,19 +23,19 @@ No line has moved since the record of 2026-12-23 09:40 UTC (same board file).
 |---|---|
 | Nets | `USB_D_P`, `USB_D_N` |
 | Target | 90 Ω differential, within 10 % |
-| Off target | 4.7 mm of 37.5 mm; 5.0 mm are allowed |
-| Delay | 168 ps along the tracks |
+| Off target | 5.1 mm of 37.5 mm; 5.5 mm are allowed |
+| Delay | 171 ps along the tracks |
 | Length of each track | `USB_D_P` 37.52 mm, `USB_D_N` 37.57 mm: 0.04 mm apart, 0.2 ps |
 | Vias | 4, not in the numbers; nor are 2.8 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | F.Cu | B.Cu (`GND`) 0.05 mm below | 0.1 | 0.2 | – | 25.8 | 90.6 | +0.7 |
-| 2 | B.Cu | none | 0.1 | 0.18 | 0.125 | 3.5 | no plane | – |
-| 3 | F.Cu | B.Cu (`GND`) 0.05 mm below | 0.1 | 0.1 | – | 1.8 | 83.9 | -6.8 |
-| 4 | F.Cu | B.Cu (`GND`) 0.05 mm below | 0.1 | 0.3 | – | 0.9 | 92.5 | +2.8 |
-| 5 | F.Cu | B.Cu (`GND`) 0.05 mm below | 0.1 | 0.15 | – | 0.6 | 88.5 | -1.7 |
-|  | 10 shorter |  |  |  |  | 2.2 | 85 to 93 | 1.2 mm of them ✗ |
+| 1 | F.Cu | B.Cu (`GND`) 0.065 mm below | 0.12 | 0.18 | – | 25.7 | 91.5 | +1.6 |
+| 2 | B.Cu | none | 0.12 | 0.16 | 0.125 | 3.5 | no plane | – |
+| 3 | F.Cu | B.Cu (`GND`) 0.065 mm below | 0.1 | 0.1 | – | 2.0 | 91.0 | +1.1 |
+| 4 | F.Cu | B.Cu (`GND`) 0.065 mm below | 0.12 | 0.28 | – | 0.8 | 94.6 | +5.2 |
+| 5 | F.Cu | B.Cu (`GND`) 0.065 mm below | 0.1 | 0.15 | – | 0.6 | 97.5 | +8.3 |
+|  | 13 shorter |  |  |  |  | 2.1 | 92 to 104 | 1.6 mm of them ✗ |
 
 4.7 mm of it has no plane under or over it on any layer, away from its own vias and pads. A track like that has no impedance to speak of; the return-path screen shows where its return current goes.
 
@@ -47,12 +49,12 @@ No line has moved since the record of 2026-12-23 09:40 UTC (same board file).
 |---|---|
 | Nets | `CMOS_PCLK` |
 | Length | 36.8 mm |
-| Delay | 172 ps along the tracks |
+| Delay | 175 ps along the tracks |
 | Vias | 2, not in the numbers; nor are 2.1 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
 
 | # | Layer | Its plane | Width (mm) | Pour beside it (mm) | Length (mm) | Ω |
 |---|---|---|---|---|---|---|
-| 1 | F.Cu | B.Cu (`GND`) 0.05 mm below | 0.1 | – | 30.2 | 47.2 |
+| 1 | F.Cu | B.Cu (`GND`) 0.065 mm below | 0.1 | – | 30.2 | 53.4 |
 | 2 | B.Cu | none | 0.1 | 0.125 | 3.3 | no plane |
 | 3 | B.Cu | none | 0.1 | 0.125 and 0.925 | 0.7 | no plane |
 |  | 1 shorter |  |  |  | 0.5 | no plane |
@@ -64,11 +66,11 @@ No line has moved since the record of 2026-12-23 09:40 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `thermal-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2` |
-| Board commit | `d576b3b66d1743f7a9d3354de950ac79ccbf0e2e` |
+| Board checksum (SHA-256) | `bf08ac805e6e00170f99fba1dcd7a0750d1bce4bc9e4326fe95f80aca67e0c27` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-flex.physics.toml` (SHA-256 `3479b2cbd666ddc7…`) |
+| Sidecar file | `thermal-flex.physics.toml` (SHA-256 `dcde88d508273e72…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics impedance thermal-flex.kicad_pcb` |
-| Run at | 2026-12-25 00:35:16 UTC |
+| Run at | 2026-12-25 20:52:41 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

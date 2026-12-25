@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T09:57:19Z",
+ "generated": "2026-12-25T22:24:55Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a",
+  "sha256": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
    "dirty": true
   }
  },
@@ -45,15 +45,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 2,
@@ -65,14 +65,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -85,15 +85,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -105,14 +105,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -125,14 +125,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -145,14 +145,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -165,14 +165,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -185,14 +185,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -205,14 +205,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -225,14 +225,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -245,14 +245,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -265,14 +265,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -285,14 +285,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -305,14 +305,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -325,14 +325,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.49,
-     "ohm": 107.5,
-     "er_eff": 3.189,
-     "ps_mm": 5.956,
-     "off_pct": 7.5,
+     "ohm": 100.6,
+     "er_eff": 3.078,
+     "ps_mm": 5.852,
+     "off_pct": 0.6,
      "on_target": true
     },
     {
@@ -345,14 +345,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.36,
-     "ohm": 105.36,
-     "er_eff": 3.131,
-     "ps_mm": 5.903,
-     "off_pct": 5.4,
+     "ohm": 98.94,
+     "er_eff": 3.034,
+     "ps_mm": 5.81,
+     "off_pct": -1.1,
      "on_target": true
     },
     {
@@ -365,14 +365,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -385,14 +385,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.35,
-     "ohm": 105.12,
-     "er_eff": 3.126,
-     "ps_mm": 5.897,
-     "off_pct": 5.1,
+     "ohm": 98.75,
+     "er_eff": 3.03,
+     "ps_mm": 5.806,
+     "off_pct": -1.3,
      "on_target": true
     },
     {
@@ -405,14 +405,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -425,14 +425,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.38,
-     "ohm": 105.8,
-     "er_eff": 3.142,
-     "ps_mm": 5.913,
-     "off_pct": 5.8,
+     "ohm": 99.29,
+     "er_eff": 3.042,
+     "ps_mm": 5.818,
+     "off_pct": -0.7,
      "on_target": true
     },
     {
@@ -445,14 +445,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -465,33 +465,31 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.05,
-   "ohm": 110.93,
-   "delay_ps": 84.7,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 103.19,
+   "delay_ps": 83.2,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_A_D3_P": 15.13,
     "DSI_A_D3_N": 15.53
    },
    "skew_mm": 0.4,
    "skew_ps": 2.4,
-   "off_mm": 5.52,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line1_DSI_port_1__D3.png"
   },
@@ -517,15 +515,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 2,
@@ -537,15 +535,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 3,
@@ -557,14 +555,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -577,14 +575,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -597,14 +595,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -617,14 +615,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -637,14 +635,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -657,14 +655,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -677,14 +675,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -697,14 +695,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -717,14 +715,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -737,14 +735,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -757,14 +755,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.5,
-     "ohm": 107.61,
-     "er_eff": 3.192,
-     "ps_mm": 5.959,
-     "off_pct": 7.6,
+     "ohm": 100.68,
+     "er_eff": 3.08,
+     "ps_mm": 5.854,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -777,14 +775,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     },
     {
@@ -797,14 +795,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -817,14 +815,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -837,14 +835,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.43,
-     "ohm": 106.7,
-     "er_eff": 3.166,
-     "ps_mm": 5.935,
-     "off_pct": 6.7,
+     "ohm": 99.99,
+     "er_eff": 3.06,
+     "ps_mm": 5.835,
+     "off_pct": -0.0,
      "on_target": true
     },
     {
@@ -857,14 +855,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.34,
-     "ohm": 104.86,
-     "er_eff": 3.12,
-     "ps_mm": 5.892,
-     "off_pct": 4.9,
+     "ohm": 98.55,
+     "er_eff": 3.025,
+     "ps_mm": 5.802,
+     "off_pct": -1.5,
      "on_target": true
     },
     {
@@ -877,14 +875,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -897,14 +895,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -917,14 +915,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -937,14 +935,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -957,14 +955,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -977,14 +975,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -997,14 +995,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -1017,14 +1015,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 1.0,
-     "ohm": 109.92,
-     "er_eff": 3.273,
-     "ps_mm": 6.034,
-     "off_pct": 9.9,
+     "ohm": 102.44,
+     "er_eff": 3.14,
+     "ps_mm": 5.911,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -1037,33 +1035,31 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.02,
-   "ohm": 110.93,
-   "delay_ps": 84.6,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 103.19,
+   "delay_ps": 83.1,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_A_D0_P": 12.46,
     "DSI_A_D0_N": 18.09
    },
    "skew_mm": 5.63,
-   "skew_ps": 34.2,
-   "off_mm": 6.0,
+   "skew_ps": 33.4,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line2_DSI_port_1__D0.png"
   },
@@ -1089,15 +1085,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 2,
@@ -1109,14 +1105,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -1129,15 +1125,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -1149,14 +1145,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -1169,14 +1165,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -1189,14 +1185,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -1209,14 +1205,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -1229,14 +1225,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -1249,14 +1245,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.36,
-     "ohm": 105.36,
-     "er_eff": 3.131,
-     "ps_mm": 5.903,
-     "off_pct": 5.4,
+     "ohm": 98.94,
+     "er_eff": 3.034,
+     "ps_mm": 5.81,
+     "off_pct": -1.1,
      "on_target": true
     },
     {
@@ -1269,14 +1265,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -1289,14 +1285,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -1309,14 +1305,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.39,
-     "ohm": 106.01,
-     "er_eff": 3.147,
-     "ps_mm": 5.918,
-     "off_pct": 6.0,
+     "ohm": 99.44,
+     "er_eff": 3.046,
+     "ps_mm": 5.822,
+     "off_pct": -0.6,
      "on_target": true
     },
     {
@@ -1329,14 +1325,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -1349,14 +1345,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -1369,14 +1365,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -1389,14 +1385,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.49,
-     "ohm": 107.5,
-     "er_eff": 3.189,
-     "ps_mm": 5.956,
-     "off_pct": 7.5,
+     "ohm": 100.6,
+     "er_eff": 3.078,
+     "ps_mm": 5.852,
+     "off_pct": 0.6,
      "on_target": true
     },
     {
@@ -1409,14 +1405,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -1429,14 +1425,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -1449,14 +1445,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -1469,14 +1465,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.47,
-     "ohm": 107.26,
-     "er_eff": 3.182,
-     "ps_mm": 5.95,
-     "off_pct": 7.3,
+     "ohm": 100.41,
+     "er_eff": 3.072,
+     "ps_mm": 5.847,
+     "off_pct": 0.4,
      "on_target": true
     },
     {
@@ -1489,14 +1485,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -1509,14 +1505,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -1529,14 +1525,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     },
     {
@@ -1549,33 +1545,31 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.03,
-   "ohm": 110.93,
-   "delay_ps": 83.7,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 103.19,
+   "delay_ps": 82.3,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_A_CLK_P": 18.14,
     "DSI_A_CLK_N": 12.16
    },
    "skew_mm": 5.98,
-   "skew_ps": 36.3,
-   "off_mm": 5.38,
+   "skew_ps": 35.5,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line3_DSI_port_1__CLK.png"
   },
@@ -1601,15 +1595,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 2,
@@ -1621,14 +1615,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -1641,15 +1635,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -1661,14 +1655,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -1681,14 +1675,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -1701,14 +1695,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -1721,14 +1715,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -1741,14 +1735,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -1761,14 +1755,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 1.0,
-     "ohm": 109.92,
-     "er_eff": 3.273,
-     "ps_mm": 6.034,
-     "off_pct": 9.9,
+     "ohm": 102.44,
+     "er_eff": 3.14,
+     "ps_mm": 5.911,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -1781,14 +1775,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -1801,14 +1795,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -1821,14 +1815,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.39,
-     "ohm": 106.01,
-     "er_eff": 3.147,
-     "ps_mm": 5.918,
-     "off_pct": 6.0,
+     "ohm": 99.44,
+     "er_eff": 3.046,
+     "ps_mm": 5.822,
+     "off_pct": -0.6,
      "on_target": true
     },
     {
@@ -1841,14 +1835,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -1861,14 +1855,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -1881,14 +1875,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.44,
-     "ohm": 106.85,
-     "er_eff": 3.17,
-     "ps_mm": 5.939,
-     "off_pct": 6.9,
+     "ohm": 100.1,
+     "er_eff": 3.064,
+     "ps_mm": 5.838,
+     "off_pct": 0.1,
      "on_target": true
     },
     {
@@ -1901,14 +1895,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.34,
-     "ohm": 104.86,
-     "er_eff": 3.12,
-     "ps_mm": 5.892,
-     "off_pct": 4.9,
+     "ohm": 98.55,
+     "er_eff": 3.025,
+     "ps_mm": 5.802,
+     "off_pct": -1.5,
      "on_target": true
     },
     {
@@ -1921,14 +1915,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -1941,14 +1935,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -1961,14 +1955,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -1981,14 +1975,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -2001,14 +1995,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -2021,14 +2015,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -2041,14 +2035,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -2061,14 +2055,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -2081,14 +2075,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.36,
-     "ohm": 105.36,
-     "er_eff": 3.131,
-     "ps_mm": 5.903,
-     "off_pct": 5.4,
+     "ohm": 98.94,
+     "er_eff": 3.034,
+     "ps_mm": 5.81,
+     "off_pct": -1.1,
      "on_target": true
     },
     {
@@ -2101,33 +2095,31 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.47,
-     "ohm": 107.26,
-     "er_eff": 3.182,
-     "ps_mm": 5.95,
-     "off_pct": 7.3,
+     "ohm": 100.41,
+     "er_eff": 3.072,
+     "ps_mm": 5.847,
+     "off_pct": 0.4,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.02,
-   "ohm": 110.93,
-   "delay_ps": 83.1,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 103.19,
+   "delay_ps": 81.7,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_A_D1_P": 15.31,
     "DSI_A_D1_N": 14.73
    },
    "skew_mm": 0.59,
-   "skew_ps": 3.6,
-   "off_mm": 5.86,
+   "skew_ps": 3.5,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line4_DSI_port_1__D1.png"
   },
@@ -2153,14 +2145,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -2173,15 +2165,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 3,
@@ -2193,15 +2185,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -2213,14 +2205,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -2233,14 +2225,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -2253,14 +2245,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -2273,14 +2265,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -2293,14 +2285,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -2313,14 +2305,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.36,
-     "ohm": 105.36,
-     "er_eff": 3.131,
-     "ps_mm": 5.903,
-     "off_pct": 5.4,
+     "ohm": 98.94,
+     "er_eff": 3.034,
+     "ps_mm": 5.81,
+     "off_pct": -1.1,
      "on_target": true
     },
     {
@@ -2333,14 +2325,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -2353,14 +2345,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -2373,14 +2365,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -2393,14 +2385,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -2413,14 +2405,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -2433,14 +2425,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -2453,14 +2445,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.48,
-     "ohm": 107.38,
-     "er_eff": 3.185,
-     "ps_mm": 5.953,
-     "off_pct": 7.4,
+     "ohm": 100.51,
+     "er_eff": 3.075,
+     "ps_mm": 5.849,
+     "off_pct": 0.5,
      "on_target": true
     },
     {
@@ -2473,14 +2465,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -2493,14 +2485,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.38,
-     "ohm": 105.8,
-     "er_eff": 3.142,
-     "ps_mm": 5.913,
-     "off_pct": 5.8,
+     "ohm": 99.29,
+     "er_eff": 3.042,
+     "ps_mm": 5.818,
+     "off_pct": -0.7,
      "on_target": true
     },
     {
@@ -2513,14 +2505,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -2533,14 +2525,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.47,
-     "ohm": 107.26,
-     "er_eff": 3.182,
-     "ps_mm": 5.95,
-     "off_pct": 7.3,
+     "ohm": 100.41,
+     "er_eff": 3.072,
+     "ps_mm": 5.847,
+     "off_pct": 0.4,
      "on_target": true
     },
     {
@@ -2553,14 +2545,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -2573,33 +2565,31 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 0.99,
-   "ohm": 98.34,
-   "delay_ps": 81.9,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 93.22,
+   "delay_ps": 80.5,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_A_D2_P": 17.74,
     "DSI_A_D2_N": 11.91
    },
    "skew_mm": 5.83,
-   "skew_ps": 33.7,
-   "off_mm": 4.84,
+   "skew_ps": 33.4,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line5_DSI_port_1__D2.png"
   },
@@ -2625,14 +2615,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -2645,15 +2635,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 3,
@@ -2665,15 +2655,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -2685,14 +2675,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -2705,14 +2695,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -2725,14 +2715,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -2745,14 +2735,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -2765,14 +2755,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -2785,14 +2775,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -2805,14 +2795,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -2825,14 +2815,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -2845,14 +2835,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -2865,14 +2855,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.44,
-     "ohm": 106.85,
-     "er_eff": 3.17,
-     "ps_mm": 5.939,
-     "off_pct": 6.9,
+     "ohm": 100.1,
+     "er_eff": 3.064,
+     "ps_mm": 5.838,
+     "off_pct": 0.1,
      "on_target": true
     },
     {
@@ -2885,14 +2875,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.34,
-     "ohm": 104.86,
-     "er_eff": 3.12,
-     "ps_mm": 5.892,
-     "off_pct": 4.9,
+     "ohm": 98.55,
+     "er_eff": 3.025,
+     "ps_mm": 5.802,
+     "off_pct": -1.5,
      "on_target": true
     },
     {
@@ -2905,14 +2895,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -2925,14 +2915,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -2945,14 +2935,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     },
     {
@@ -2965,14 +2955,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -2985,14 +2975,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -3005,14 +2995,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -3025,14 +3015,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -3045,14 +3035,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.38,
-     "ohm": 105.8,
-     "er_eff": 3.142,
-     "ps_mm": 5.913,
-     "off_pct": 5.8,
+     "ohm": 99.29,
+     "er_eff": 3.042,
+     "ps_mm": 5.818,
+     "off_pct": -0.7,
      "on_target": true
     },
     {
@@ -3065,14 +3055,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.35,
-     "ohm": 105.12,
-     "er_eff": 3.126,
-     "ps_mm": 5.897,
-     "off_pct": 5.1,
+     "ohm": 98.75,
+     "er_eff": 3.03,
+     "ps_mm": 5.806,
+     "off_pct": -1.3,
      "on_target": true
     },
     {
@@ -3085,14 +3075,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -3105,14 +3095,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -3125,14 +3115,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -3145,33 +3135,31 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.07,
-   "ohm": 98.34,
-   "delay_ps": 78.9,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 93.22,
+   "delay_ps": 77.6,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_B_D3_P": 11.38,
     "DSI_B_D3_N": 17.31
    },
    "skew_mm": 5.93,
-   "skew_ps": 34.3,
-   "off_mm": 5.08,
+   "skew_ps": 33.9,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line6_DSI_port_2__D3.png"
   },
@@ -3197,14 +3185,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -3217,15 +3205,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 3,
@@ -3237,14 +3225,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -3257,15 +3245,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 5,
@@ -3277,14 +3265,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -3297,14 +3285,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -3317,14 +3305,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -3337,14 +3325,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -3357,14 +3345,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -3377,14 +3365,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -3397,14 +3385,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     },
     {
@@ -3417,14 +3405,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.5,
-     "ohm": 107.61,
-     "er_eff": 3.192,
-     "ps_mm": 5.959,
-     "off_pct": 7.6,
+     "ohm": 100.68,
+     "er_eff": 3.08,
+     "ps_mm": 5.854,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -3437,14 +3425,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -3457,14 +3445,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -3477,14 +3465,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -3497,14 +3485,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.35,
-     "ohm": 105.12,
-     "er_eff": 3.126,
-     "ps_mm": 5.897,
-     "off_pct": 5.1,
+     "ohm": 98.75,
+     "er_eff": 3.03,
+     "ps_mm": 5.806,
+     "off_pct": -1.3,
      "on_target": true
     },
     {
@@ -3517,14 +3505,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -3537,14 +3525,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -3557,14 +3545,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -3577,14 +3565,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -3597,14 +3585,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -3617,14 +3605,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -3637,14 +3625,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -3657,33 +3645,31 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.08,
-   "ohm": 98.34,
-   "delay_ps": 78.9,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 93.22,
+   "delay_ps": 77.5,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_B_D0_P": 17.18,
     "DSI_B_D0_N": 11.58
    },
    "skew_mm": 5.6,
-   "skew_ps": 32.4,
-   "off_mm": 4.72,
+   "skew_ps": 32.0,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line7_DSI_port_2__D0.png"
   },
@@ -3709,15 +3695,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 2,
@@ -3729,14 +3715,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -3749,15 +3735,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -3769,14 +3755,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -3789,14 +3775,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -3809,14 +3795,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -3829,14 +3815,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.34,
-     "ohm": 104.86,
-     "er_eff": 3.12,
-     "ps_mm": 5.892,
-     "off_pct": 4.9,
+     "ohm": 98.55,
+     "er_eff": 3.025,
+     "ps_mm": 5.802,
+     "off_pct": -1.5,
      "on_target": true
     },
     {
@@ -3849,14 +3835,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -3869,14 +3855,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -3889,14 +3875,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -3909,14 +3895,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -3929,14 +3915,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -3949,14 +3935,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.45,
-     "ohm": 107.0,
-     "er_eff": 3.174,
-     "ps_mm": 5.943,
-     "off_pct": 7.0,
+     "ohm": 100.21,
+     "er_eff": 3.067,
+     "ps_mm": 5.841,
+     "off_pct": 0.2,
      "on_target": true
     },
     {
@@ -3969,14 +3955,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -3989,14 +3975,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -4009,14 +3995,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -4029,14 +4015,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -4049,14 +4035,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -4069,14 +4055,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -4089,14 +4075,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -4109,14 +4095,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     },
     {
@@ -4129,14 +4115,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.26,
-     "ohm": 102.0,
-     "er_eff": 3.064,
-     "ps_mm": 5.839,
-     "off_pct": 2.0,
+     "ohm": 96.25,
+     "er_eff": 2.982,
+     "ps_mm": 5.76,
+     "off_pct": -3.7,
      "on_target": true
     },
     {
@@ -4149,14 +4135,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.24,
-     "ohm": 100.98,
-     "er_eff": 3.047,
-     "ps_mm": 5.822,
-     "off_pct": 1.0,
+     "ohm": 95.42,
+     "er_eff": 2.969,
+     "ps_mm": 5.748,
+     "off_pct": -4.6,
      "on_target": true
     },
     {
@@ -4169,14 +4155,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -4189,33 +4175,31 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.02,
-   "ohm": 110.93,
-   "delay_ps": 81.5,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 103.19,
+   "delay_ps": 80.1,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_B_CLK_P": 11.74,
     "DSI_B_CLK_N": 17.72
    },
    "skew_mm": 5.98,
-   "skew_ps": 36.3,
-   "off_mm": 5.66,
+   "skew_ps": 35.5,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line8_DSI_port_2__CLK.png"
   },
@@ -4241,14 +4225,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -4261,15 +4245,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 3,
@@ -4281,15 +4265,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -4301,14 +4285,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -4321,14 +4305,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -4341,14 +4325,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -4361,14 +4345,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -4381,14 +4365,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -4401,14 +4385,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -4421,14 +4405,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -4441,14 +4425,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.7,
-     "ohm": 109.03,
-     "er_eff": 3.239,
-     "ps_mm": 6.004,
-     "off_pct": 9.0,
+     "ohm": 101.77,
+     "er_eff": 3.116,
+     "ps_mm": 5.888,
+     "off_pct": 1.8,
      "on_target": true
     },
     {
@@ -4461,14 +4445,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.34,
-     "ohm": 104.86,
-     "er_eff": 3.12,
-     "ps_mm": 5.892,
-     "off_pct": 4.9,
+     "ohm": 98.55,
+     "er_eff": 3.025,
+     "ps_mm": 5.802,
+     "off_pct": -1.5,
      "on_target": true
     },
     {
@@ -4481,14 +4465,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -4501,14 +4485,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.9,
-     "ohm": 109.71,
-     "er_eff": 3.264,
-     "ps_mm": 6.027,
-     "off_pct": 9.7,
+     "ohm": 102.28,
+     "er_eff": 3.134,
+     "ps_mm": 5.905,
+     "off_pct": 2.3,
      "on_target": true
     },
     {
@@ -4521,14 +4505,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.5,
-     "ohm": 107.61,
-     "er_eff": 3.192,
-     "ps_mm": 5.959,
-     "off_pct": 7.6,
+     "ohm": 100.68,
+     "er_eff": 3.08,
+     "ps_mm": 5.854,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -4541,14 +4525,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.36,
-     "ohm": 105.36,
-     "er_eff": 3.131,
-     "ps_mm": 5.903,
-     "off_pct": 5.4,
+     "ohm": 98.94,
+     "er_eff": 3.034,
+     "ps_mm": 5.81,
+     "off_pct": -1.1,
      "on_target": true
     },
     {
@@ -4561,14 +4545,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -4581,14 +4565,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -4601,14 +4585,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.38,
-     "ohm": 105.8,
-     "er_eff": 3.142,
-     "ps_mm": 5.913,
-     "off_pct": 5.8,
+     "ohm": 99.29,
+     "er_eff": 3.042,
+     "ps_mm": 5.818,
+     "off_pct": -0.7,
      "on_target": true
     },
     {
@@ -4621,14 +4605,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     },
     {
@@ -4641,14 +4625,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.24,
-     "ohm": 100.98,
-     "er_eff": 3.047,
-     "ps_mm": 5.822,
-     "off_pct": 1.0,
+     "ohm": 95.42,
+     "er_eff": 2.969,
+     "ps_mm": 5.748,
+     "off_pct": -4.6,
      "on_target": true
     },
     {
@@ -4661,14 +4645,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -4681,14 +4665,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -4701,14 +4685,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.85,
-     "ohm": 109.58,
-     "er_eff": 3.26,
-     "ps_mm": 6.022,
-     "off_pct": 9.6,
+     "ohm": 102.18,
+     "er_eff": 3.13,
+     "ps_mm": 5.902,
+     "off_pct": 2.2,
      "on_target": true
     },
     {
@@ -4721,14 +4705,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -4741,14 +4725,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -4761,33 +4745,31 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 1.0,
-     "ohm": 109.92,
-     "er_eff": 3.273,
-     "ps_mm": 6.034,
-     "off_pct": 9.9,
+     "ohm": 102.44,
+     "er_eff": 3.14,
+     "ps_mm": 5.911,
+     "off_pct": 2.4,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 0.99,
-   "ohm": 98.34,
-   "delay_ps": 82.5,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 93.22,
+   "delay_ps": 81.1,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_B_D1_P": 14.58,
     "DSI_B_D1_N": 15.25
    },
    "skew_mm": 0.67,
    "skew_ps": 3.9,
-   "off_mm": 4.89,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line9_DSI_port_2__D1.png"
   },
@@ -4813,15 +4795,15 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 2,
@@ -4833,14 +4815,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 98.34,
-     "er_eff": 3.009,
-     "ps_mm": 5.786,
-     "off_pct": -1.7,
+     "ohm": 93.22,
+     "er_eff": 2.941,
+     "ps_mm": 5.721,
+     "off_pct": -6.8,
      "on_target": true
     },
     {
@@ -4853,15 +4835,15 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": null,
-     "ohm": 110.93,
-     "er_eff": 3.314,
-     "ps_mm": 6.072,
-     "off_pct": 10.9,
-     "on_target": false
+     "ohm": 103.19,
+     "er_eff": 3.169,
+     "ps_mm": 5.938,
+     "off_pct": 3.2,
+     "on_target": true
     },
     {
      "n": 4,
@@ -4873,14 +4855,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 104.59,
-     "er_eff": 3.114,
-     "ps_mm": 5.886,
-     "off_pct": 4.6,
+     "ohm": 98.33,
+     "er_eff": 3.021,
+     "ps_mm": 5.797,
+     "off_pct": -1.7,
      "on_target": true
     },
     {
@@ -4893,14 +4875,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.17,
-     "ohm": 95.66,
-     "er_eff": 2.976,
-     "ps_mm": 5.754,
-     "off_pct": -4.3,
+     "ohm": 90.93,
+     "er_eff": 2.918,
+     "ps_mm": 5.698,
+     "off_pct": -9.1,
      "on_target": true
     },
     {
@@ -4913,14 +4895,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.32,
-     "ohm": 104.29,
-     "er_eff": 3.107,
-     "ps_mm": 5.88,
-     "off_pct": 4.3,
+     "ohm": 98.09,
+     "er_eff": 3.016,
+     "ps_mm": 5.793,
+     "off_pct": -1.9,
      "on_target": true
     },
     {
@@ -4933,14 +4915,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.8,
-     "ohm": 109.43,
-     "er_eff": 3.254,
-     "ps_mm": 6.017,
-     "off_pct": 9.4,
+     "ohm": 102.07,
+     "er_eff": 3.126,
+     "ps_mm": 5.898,
+     "off_pct": 2.1,
      "on_target": true
     },
     {
@@ -4953,14 +4935,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.27,
-     "ohm": 102.46,
-     "er_eff": 3.072,
-     "ps_mm": 5.846,
-     "off_pct": 2.5,
+     "ohm": 96.62,
+     "er_eff": 2.988,
+     "ps_mm": 5.766,
+     "off_pct": -3.4,
      "on_target": true
     },
     {
@@ -4973,14 +4955,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.95,
-     "ohm": 109.82,
-     "er_eff": 3.269,
-     "ps_mm": 6.031,
-     "off_pct": 9.8,
+     "ohm": 102.37,
+     "er_eff": 3.137,
+     "ps_mm": 5.908,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -4993,14 +4975,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.75,
-     "ohm": 109.25,
-     "er_eff": 3.247,
-     "ps_mm": 6.011,
-     "off_pct": 9.2,
+     "ohm": 101.93,
+     "er_eff": 3.121,
+     "ps_mm": 5.893,
+     "off_pct": 1.9,
      "on_target": true
     },
     {
@@ -5013,14 +4995,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -5033,14 +5015,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.26,
-     "ohm": 102.0,
-     "er_eff": 3.064,
-     "ps_mm": 5.839,
-     "off_pct": 2.0,
+     "ohm": 96.25,
+     "er_eff": 2.982,
+     "ps_mm": 5.76,
+     "off_pct": -3.7,
      "on_target": true
     },
     {
@@ -5053,14 +5035,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.34,
-     "ohm": 104.86,
-     "er_eff": 3.12,
-     "ps_mm": 5.892,
-     "off_pct": 4.9,
+     "ohm": 98.55,
+     "er_eff": 3.025,
+     "ps_mm": 5.802,
+     "off_pct": -1.5,
      "on_target": true
     },
     {
@@ -5073,14 +5055,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.46,
-     "ohm": 107.13,
-     "er_eff": 3.178,
-     "ps_mm": 5.946,
-     "off_pct": 7.1,
+     "ohm": 100.32,
+     "er_eff": 3.07,
+     "ps_mm": 5.844,
+     "off_pct": 0.3,
      "on_target": true
     },
     {
@@ -5093,14 +5075,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 1.0,
-     "ohm": 109.92,
-     "er_eff": 3.273,
-     "ps_mm": 6.034,
-     "off_pct": 9.9,
+     "ohm": 102.44,
+     "er_eff": 3.14,
+     "ps_mm": 5.911,
+     "off_pct": 2.4,
      "on_target": true
     },
     {
@@ -5113,14 +5095,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.6,
-     "ohm": 108.47,
-     "er_eff": 3.22,
-     "ps_mm": 5.985,
-     "off_pct": 8.5,
+     "ohm": 101.34,
+     "er_eff": 3.101,
+     "ps_mm": 5.874,
+     "off_pct": 1.3,
      "on_target": true
     },
     {
@@ -5133,14 +5115,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.43,
-     "ohm": 106.7,
-     "er_eff": 3.166,
-     "ps_mm": 5.935,
-     "off_pct": 6.7,
+     "ohm": 99.99,
+     "er_eff": 3.06,
+     "ps_mm": 5.835,
+     "off_pct": -0.0,
      "on_target": true
     },
     {
@@ -5153,14 +5135,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.23,
-     "ohm": 100.4,
-     "er_eff": 3.038,
-     "ps_mm": 5.814,
-     "off_pct": 0.4,
+     "ohm": 94.94,
+     "er_eff": 2.963,
+     "ps_mm": 5.742,
+     "off_pct": -5.1,
      "on_target": true
     },
     {
@@ -5173,14 +5155,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.25,
-     "ohm": 101.51,
-     "er_eff": 3.055,
-     "ps_mm": 5.831,
-     "off_pct": 1.5,
+     "ohm": 95.85,
+     "er_eff": 2.976,
+     "ps_mm": 5.754,
+     "off_pct": -4.2,
      "on_target": true
     },
     {
@@ -5193,14 +5175,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.55,
-     "ohm": 108.09,
-     "er_eff": 3.207,
-     "ps_mm": 5.974,
-     "off_pct": 8.1,
+     "ohm": 101.05,
+     "er_eff": 3.092,
+     "ps_mm": 5.865,
+     "off_pct": 1.0,
      "on_target": true
     },
     {
@@ -5213,14 +5195,14 @@
        "layer": "In2.Cu",
        "net": "GND",
        "side": "above",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.65,
-     "ohm": 108.78,
-     "er_eff": 3.23,
-     "ps_mm": 5.995,
-     "off_pct": 8.8,
+     "ohm": 101.58,
+     "er_eff": 3.109,
+     "ps_mm": 5.881,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
@@ -5233,14 +5215,14 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.38,
-     "ohm": 105.8,
-     "er_eff": 3.142,
-     "ps_mm": 5.913,
-     "off_pct": 5.8,
+     "ohm": 99.29,
+     "er_eff": 3.042,
+     "ps_mm": 5.818,
+     "off_pct": -0.7,
      "on_target": true
     },
     {
@@ -5253,99 +5235,97 @@
        "layer": "In1.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.12
+       "mm": 0.0994
       }
      ],
      "gap_mm": 0.37,
-     "ohm": 105.59,
-     "er_eff": 3.137,
-     "ps_mm": 5.908,
-     "off_pct": 5.6,
+     "ohm": 99.12,
+     "er_eff": 3.038,
+     "ps_mm": 5.814,
+     "off_pct": -0.9,
      "on_target": true
     }
    ],
    "vias": 4,
-   "notes": [
-    "the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken"
-   ],
+   "notes": [],
    "at_holes_mm": 1.01,
-   "ohm": 110.93,
-   "delay_ps": 83.0,
-   "low_ohm": 95.66,
-   "high_ohm": 110.93,
+   "ohm": 103.19,
+   "delay_ps": 81.6,
+   "low_ohm": 90.93,
+   "high_ohm": 103.19,
    "net_mm": {
     "DSI_B_D2_P": 12.0,
     "DSI_B_D2_N": 17.9
    },
    "skew_mm": 5.9,
-   "skew_ps": 35.8,
-   "off_mm": 5.83,
+   "skew_ps": 35.0,
+   "off_mm": 0,
    "allowed_mm": 8.0,
    "plot": "line10_DSI_port_2__D2.png"
   }
  ],
  "impedance_since": {
-  "record": "2026-12-25T09:23:33Z",
+  "record": "2026-12-25T20:40:22Z",
   "board_changed": true,
   "impedance": [
    {
     "name": "DSI port 1, D3",
     "change": "same",
-    "was_ohm": 110.93,
+    "was_ohm": 103.19,
     "was_status": "ok"
    },
    {
     "name": "DSI port 1, D0",
     "change": "same",
-    "was_ohm": 110.93,
+    "was_ohm": 103.19,
     "was_status": "ok"
    },
    {
     "name": "DSI port 1, CLK",
     "change": "same",
-    "was_ohm": 110.93,
+    "was_ohm": 103.19,
     "was_status": "ok"
    },
    {
     "name": "DSI port 1, D1",
     "change": "same",
-    "was_ohm": 110.93,
+    "was_ohm": 103.19,
     "was_status": "ok"
    },
    {
     "name": "DSI port 1, D2",
     "change": "same",
-    "was_ohm": 98.34,
+    "was_ohm": 93.22,
     "was_status": "ok"
    },
    {
     "name": "DSI port 2, D3",
     "change": "same",
-    "was_ohm": 98.34,
+    "was_ohm": 93.22,
     "was_status": "ok"
    },
    {
     "name": "DSI port 2, D0",
     "change": "same",
-    "was_ohm": 98.34,
+    "was_ohm": 93.22,
     "was_status": "ok"
    },
    {
     "name": "DSI port 2, CLK",
     "change": "same",
-    "was_ohm": 110.93,
+    "was_ohm": 103.19,
     "was_status": "ok"
    },
    {
     "name": "DSI port 2, D1",
     "change": "same",
-    "was_ohm": 98.34,
+    "was_ohm": 93.22,
     "was_status": "ok"
    },
    {
     "name": "DSI port 2, D2",
     "change": "same",
-    "was_ohm": 110.93,
+    "was_ohm": 103.19,
     "was_status": "ok"
    }
   ],

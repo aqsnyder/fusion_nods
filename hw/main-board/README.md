@@ -9,15 +9,15 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 |---|---|
 | Size | 92.4 x 24.0 mm with chamfered ends, 1.6 mm, 12 layers, from `mechanical/ecad/main-board_*` (Onshape v0.4). Parts up to 2.4 mm on top, 2.0 mm below, 1.0 mm in the strip where the screen cables cross |
 | Layers | S1 G2 S3 G4 S5 **P6 P7** S8 G9 S10 G11 S12: six for signals, each beside a ground plane, two for supplies |
-| Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
-| Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
+| Lines | 0.09 mm singles, *51 ohm* inside and *62* outside, up to *66 ohm* over gaps in the supply layer. Pairs of 0.09 mm lines, 0.17 mm apart inside and 0.13 mm outside, *100 ohm* by JLCPCB's calculator. In the fan-outs of U1 and U2 their lines are 0.08 mm wide and 0.09 mm apart, *94 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
+| Fab | [JLCPCB's JLC12161H-2313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
 | Checks (2026-12-25) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *94 to 97 ohm*, *89* in the fan-outs; JLCPCB's calculator, which counts the etched shape of a line, gives 4 to 6 % more. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
 | `padheat.py`, [record](main-board.pads) | The board in the goggle on the hottest day, with its soft pads, each part against what its maker allows. Four parts stand up to *7 °C* above that until the housing touches three more converters: [further down](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Both screen boards' stores fill while +5V3 rises. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,803 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,803 vias are listed as filled and capped. One warning stays: no part has an LCSC number, which counts only if JLCPCB fits the parts too. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -151,7 +151,7 @@ so board B pulls these four and `CAM_x_EN` down with 2.2 kΩ (D-105).
 
 ## The memory lines at full speed
 
-Efinix asks for 40 ohm lines and 80 ohm pairs to the memory. Board A has room only for narrower ones: *56 to 67 ohm*, and pairs of *95 ohm*.
+Efinix asks for 40 ohm lines and 80 ohm pairs to the memory. Board A has room only for narrower ones: *51 to 66 ohm*, and pairs of *85 to 95 ohm*.
 [`membus.py`](../tools/membus.py) works out from the routed copper whether that does: every track, via and neighbour of the bus as one network, and for each
 line the worst picture that any pattern of bits can give ([settings, with their sources](main-board.membus.toml), [record](main-board.membus)).
 
@@ -159,28 +159,28 @@ line the worst picture that any pattern of bits can give ([settings, with their 
 
 | | Tightest line | Its worst eye | A whole byte at once | The memory takes | Left | Asked |
 |---|---|---|---|---|---|---|
-| Writing | `DQ9_A` | *288 ps, 271 mV* | *192 ps* | 100 ps, 140 mV | *92 ps* | 60 ps |
-| Reading | `DQ9_A` | *290 ps, 270 mV* | *192 ps* | 120 ps | *72 ps* | 60 ps |
-| Commands | `CA5` | *576 ps, 308 mV* | *486 ps* | 240 ps, 155 mV | *246 ps* | 120 ps |
+| Writing | `DMI1_B` | *286 ps, 308 mV* | *192 ps* | 100 ps, 140 mV | *92 ps* | 60 ps |
+| Reading | `DMI1_B` | *286 ps, 309 mV* | *192 ps* | 120 ps | *72 ps* | 60 ps |
+| Commands | `CA3` | *574 ps, 332 mV* | *468 ps* | 240 ps, 155 mV | *228 ps* | 120 ps |
 
 ![The tightest line with random bits on all lines, blue; the worst any bits can do, orange; what the memory takes, grey](main-board.membus/eyes.png)
 
 ![When each line is open in the worst case, writing. Grey: when the whole byte is](main-board.membus/windows.png)
 
 What is left is for the FPGA's own jitter and for the strobe's place in the eye. It is counted for a byte that is timed as a whole. Efinix's
-[debug tool](https://www.efinixinc.com/docs/an056-using-the-lpddr4-debug-tool-v2.3.pdf) finds a window for every single line; if its controller uses them, *188 ps* are left
-when writing and *170 ps* when reading. The strobes swing by *656 mV* and the clock by *535 mV*, where the memory asks for 340 and 360.
+[debug tool](https://www.efinixinc.com/docs/an056-using-the-lpddr4-debug-tool-v2.3.pdf) finds a window for every single line; if its controller uses them, *186 ps* are left
+when writing and *166 ps* when reading. The strobes swing by *651 mV* and the clock by *559 mV*, where the memory asks for 340 and 360.
 
-- **Wider lines wouldn't help much.** With 40 ohm lines three widths apart, as Efinix asks, *110 ps* would be left instead of 92.
-- **The memory's termination has to be on.** Efinity starts with it off, and then a write can fail (*-40 ps*). In its
+- **Wider lines wouldn't help much.** With 40 ohm lines three widths apart, as Efinix asks, *108 ps* would be left instead of 92.
+- **The memory's termination has to be on.** Efinity starts with it off, and then a write can fail (*-44 ps*). In its
   [memory settings](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf) (tables 39 and 40): the FPGA's DQ drive strength 40 ohm, up and
   down (it starts at 48); its DQ pull-down termination 48 ohm (starts at 60); the memory's DQ termination RZQ/5 and its CA termination
   RZQ/2 at both channels (both start at *Disable*); its pull-down drive strength RZQ/6 (as it starts).
-- **Slower leaves more:** *157 ps* at 2.0 Gbit/s, *274 ps* at 1.6. Noise reduction, all that uses the memory (D-75), needs a fraction of what the bus carries.
+- **Slower leaves more:** *157 ps* at 2.0 Gbit/s, *262 ps* at 1.6. Noise reduction, all that uses the memory (D-75), needs a fraction of what the bus carries.
   From the 27 MHz clock it runs at 2.484 Gbit/s, which leaves a few picoseconds more than the table.
 - **It is not the last word** (Q-58). What is inside the chips was taken from data sheets or guessed, and noise on the supplies is not in
-  it. The guess that matters most is the FPGA's pin capacitance, 2 pF at most: with 3 pF only *50 ps* would be left when writing. Slower
-  edges or a longer way inside its package change the result by 10 ps.
+  it. The guess that matters most is the FPGA's pin capacitance, 2 pF at most: with 3 pF only *52 ps* would be left when writing. Slower
+  edges or a longer way inside its package change the result by *6 to 12 ps*.
 
 ## Before it is ordered
 
@@ -190,12 +190,15 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
   2027 and 2,645 on 16 February 2028. `fab-rules.toml` allows it there and not at U7.
 - **The pod cable's wires are thin**, AWG 40. +5.3 V has had three contacts since 2026-12-23, 0.2 A each at most. [I-PEX](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) allows 0.3 A
   with just this wire. Measure how warm the cable gets on the first one (Q-59).
-- **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
+- **The fab's engineers should look at** the 0.15 mm holes in a 1.6 mm board and at the 0.08 mm lines (Q-56). JLCPCB's [limits](https://jlcpcb.com/capabilities/pcb-capabilities) name such holes for boards of many layers, but say nothing of how deep they may be. It makes such lines
+  [only in the fan-out of a BGA](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages), and that is where they are, but for eight places between the contacts of J6 and J7, 0.24 mm long each. The layers and copper weights are its own,
+  read from its calculator on 2026-12-25.
+- **Order the precision impedance test.** The free one [only checks ±20 %](https://jlcpcb.com/help/article/multi-layer-pcb-standard-laminated-structures), and the lines to the cameras, the screens and the memory need ±10 %.
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
-  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). On the hottest day the housing stands at 74 °C, and the board is warmer still: *101 °C* at U6, where we allow 105. Four parts that are made for
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). On the hottest day the housing stands at 74 °C, and the board is warmer still: *103 °C* at U6, where we allow 105. Four parts that are made for
   85 °C come out above that, J7 at *92 °C*, J2 at *89*, U20 at *88* and U3 by a hair. [`padheat.py`](../tools/padheat.py) works that out, with the heat flowing both ways through each padded chip. Pads on U6, U10
-  and U12 too bring the hottest place to *86 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). Nothing under those
+  and U12 too bring the hottest place to *87 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
   that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.

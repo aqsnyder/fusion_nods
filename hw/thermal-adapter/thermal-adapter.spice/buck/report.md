@@ -14,12 +14,12 @@ Placeholder models: FB1 (BLM18KG121TN1D): the bead as 0.3 uH beside 120 ohm, wit
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Ripple and load step | peak to peak at `+3V3_BOSON` from 3.5e-05 s to 4.9e-05 s | 824 µV | at most 0.06 | +13.6 % | ✓ |
-| Ripple and load step | peak to peak at `+3V3_BOSON` from 8.5e-05 s | 1.59 mV | at most 0.06 | +45.9 % | ✓ |
-| Ripple and load step | lowest at `+3V3_BOSON` from 3e-05 s | 3.27 V | at least 3.17 | +1.4 % | ✓ |
-| Ripple and load step | highest at `+3V3_BOSON` | 3.36 V | at most 3.46 | +2.0 % | ✓ |
+| Ripple and load step | peak to peak at `+3V3_BOSON` from 3.5e-05 s to 4.9e-05 s | 824 µV | at most 0.06 | same | ✓ |
+| Ripple and load step | peak to peak at `+3V3_BOSON` from 8.5e-05 s | 1.59 mV | at most 0.06 | same | ✓ |
+| Ripple and load step | lowest at `+3V3_BOSON` from 3e-05 s | 3.27 V | at least 3.17 | same | ✓ |
+| Ripple and load step | highest at `+3V3_BOSON` | 3.36 V | at most 3.46 | same | ✓ |
 
-4 results moved since the record of 2026-12-24 11:09 UTC (the schematic and the sidecar changed since).
+Nothing has moved since the record of 2026-12-25 00:25 UTC (the schematic changed since).
 
 ## Ripple and load step
 
@@ -78,14 +78,14 @@ A transient run from 0 to 100 µs.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `2cfa75b014933dce…` |
-| Schematic commit | `d576b3b66d17` |
+| Schematic checksum (SHA-256, all sheets) | `27a68856a81131d8…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `91f6bd16b5979e1d…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 00:25 UTC |
+| Run at | 2026-12-25 20:57 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

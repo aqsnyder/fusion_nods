@@ -172,7 +172,7 @@ def control_sheet(page):
     # ---- mechanical
     g.block(88, 66, 159, 78, 'MOUNTING AND FIDUCIALS', 'M1.6 screws through the pod cover into the display carrier')
     for i in (1, 2, 3, 4):
-        g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad', in_bom=False)
+        g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad2.5mm', in_bom=False)
         h = g.put('H%d' % i, 86 + 8 * i, 73, fields='above')
         g.gnd(g.pin(h, '1'))
     for i in (1, 2, 3):
@@ -580,8 +580,9 @@ OVERVIEW = [
     '- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 0.8 mm, 1 oz, ENIG.',
-    'Controlled impedance: 100 ohm differential on the bottom layer over L3.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 0.8 mm, ENIG.',
+    G.stackups.note('display-board'),
+    'Controlled impedance: 100 ohm differential, ten pairs (DSI_*) on the bottom layer over L3 and the top layer over L2.',
     'Parts on the top side only. Smallest passive 0402, finest pitch 0.4 mm in two rows (J2).',
     'Do not order without Aaron\'s go-ahead.',
 ]

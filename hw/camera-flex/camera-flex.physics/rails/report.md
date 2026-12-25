@@ -9,6 +9,8 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | VCAM: board A to board B, 3.8 V | `VCAM` | 0.3 | 27.43 | 8.2 | 2 | 21 | – | ok |
 | GND: board B's return | `GND` | 0.3 | 4.10 | 1.2 | 0 | 10 | 0.03 | ok |
 
+No rail has moved since the record of 2026-12-22 13:25 UTC (the board file has changed since).
+
 ## VCAM: board A to board B, 3.8 V
 
 ![VCAM: board A to board B, 3.8 V: current density and voltage drop in the copper of VCAM](rail1_VCAM__board_A_to_board_B__3_8_V.png)
@@ -52,7 +54,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Net | `GND` |
 | Current in at | `J1:1`, `J1:10`, `J1:13`, `J1:16`, `J1:18`, `J1:21`, `J1:26`, `J1:27`, `J1:32`, `J1:33`, `J1:34`, `J1:35`, `J1:36`, `J1:37`, `J1:38`, `J1:39`, `J1:4`, `J1:7` |
 | Current out at | `J2:39, J2:36, J2:33, J2:30, J2:27, J2:24, J2:22, J2:19, J2:14, J2:13, J2:8, J2:7, J2:6, J2:5, J2:4, J2:3, J2:2, J2:1`, 0.3 A |
-| Resistance | 4.098 mΩ |
+| Resistance | 4.099 mΩ |
 | Drop | 1.23 mV |
 | Heat in the copper | 0.4 mW |
 | Peak current density | 10 A/mm² on F.Cu near (141.2, 117.8) mm, averaged over 0.5 mm |
@@ -115,11 +117,11 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 |  |  |
 |---|---|
 | Board file | `camera-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c` |
-| Board commit | `3a731e3703757f8807afc8f12517e0d3bd2a677a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `camera-flex.physics.toml` (SHA-256 `4e5337bda7766c89…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics all camera-flex.kicad_pcb` |
-| Run at | 2026-12-22 13:25:57 UTC |
+| Command | `kicad-physics rails camera-flex.kicad_pcb` |
+| Run at | 2026-12-25 20:42:08 UTC |

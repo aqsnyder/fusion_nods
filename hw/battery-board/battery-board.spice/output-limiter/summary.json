@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T08:22:11Z",
+ "generated": "2026-12-25T20:57:48Z",
  "schematic": {
   "file": "battery-board.kicad_sch",
-  "sha256": "c176c2274584aef342116c71f857c286f438f5bc1baa8c40208411cdf90a937f",
+  "sha256": "93d529d42119b653bf421d0e2627ad38ab70f8b3ac97b51e3a79fa8363ce22bf",
   "files": [
    "battery-board.kicad_sch",
    "charger.kicad_sch",
@@ -18,7 +18,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -164,7 +164,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T08:00:19Z",
+  "record": "2026-12-25T08:22:11Z",
   "changed": [
    "the schematic"
   ],

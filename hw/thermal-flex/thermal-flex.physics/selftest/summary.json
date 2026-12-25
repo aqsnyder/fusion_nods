@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T00:35:20Z",
+ "generated": "2026-12-25T20:52:52Z",
  "board": {
   "file": "thermal-flex.kicad_pcb",
-  "sha256": "e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2",
+  "sha256": "bf08ac805e6e00170f99fba1dcd7a0750d1bce4bc9e4326fe95f80aca67e0c27",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-flex.physics.toml",
-  "sha256": "3479b2cbd666ddc7fddbd80154495fb5c83609aa28d0772cda62b50053729905"
+  "sha256": "dcde88d508273e7200e723eaa1645f7c8a129aeb87e7e7b80cb5f716c96c9396"
  },
  "command": "kicad-physics selftest thermal-flex.kicad_pcb",
  "check": "selftest",
@@ -29,8 +29,8 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-23T09:40:24Z",
-   "board_changed": false,
+   "record": "2026-12-25T20:44:58Z",
+   "board_changed": true,
    "newly_split": [],
    "no_longer_split": []
   },

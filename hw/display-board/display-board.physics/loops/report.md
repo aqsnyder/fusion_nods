@@ -6,12 +6,12 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 
 | Loop | L (nH) | Limit (nH) | R (mΩ) | Area (mm²) | Result |
 |---|---|---|---|---|---|
-| Boost: U3 VOUT-GND, output cap C21 (10u 0603) | 1.1 | 5 | 7 | 4.0 | ok |
+| Boost: U3 VOUT-GND, output cap C21 (10u 0603) | 1.0 | 5 | 8 | 3.8 | ok |
 | Buck: U2 VIN-GND, input cap C10 (10u 0603) | 0.4 | 3 | 3 | 0.9 | ok |
-| Inverter: U7 VIN-GND, input cap C22 (10u 0603) | 1.0 | 3 | 5 | 1.6 | ok |
-| Inverter: U7 CPOUT-GND, C24 (10u 0603) | 0.7 | 3 | 8 | 0.5 | ok |
+| Inverter: U7 VIN-GND, input cap C22 (10u 0603) | 0.9 | 3 | 7 | 1.3 | ok |
+| Inverter: U7 CPOUT-GND, C24 (10u 0603) | 0.7 | 3 | 9 | 0.5 | ok |
 
-No loop has moved since the record of 2026-12-25 09:23 UTC (the board file has changed since).
+No loop has moved since the record of 2026-12-25 20:36 UTC (the board file has changed since).
 
 ## Boost: U3 VOUT-GND, output cap C21 (10u 0603)
 
@@ -27,7 +27,7 @@ No loop has moved since the record of 2026-12-25 09:23 UTC (the board file has c
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 7.5 mm around the loop's pads (19.0 x 16.7 mm) |
 | Model | 2898 filaments, kept as `inputs/loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.inp` |
-| Area the current encloses | 4.0 mm² (flat on the board: the current goes round on its layers) |
+| Area the current encloses | 3.8 mm² (flat on the board: the current goes round on its layers) |
 
 - 9 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 17 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
@@ -65,8 +65,8 @@ No loop has moved since the record of 2026-12-25 09:23 UTC (the board file has c
 | Nets | `+5V`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (10.3 x 12.1 mm) |
-| Model | 1319 filaments, kept as `inputs/loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.inp` |
-| Area the current encloses | 1.6 mm² (1.3 flat on the board, 0.8 standing between the layers) |
+| Model | 1320 filaments, kept as `inputs/loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.inp` |
+| Area the current encloses | 1.3 mm² (1.1 flat on the board, 0.7 standing between the layers) |
 
 - 1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 4 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
@@ -96,11 +96,11 @@ No loop has moved since the record of 2026-12-25 09:23 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a` |
-| Board commit | `7cffd119a685e6a47fc1401638293c54989f3cf7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee` |
+| Board commit | `08d913dfeba8e0c1414170e35f214c04ae3adb7d`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics loops display-board.kicad_pcb` |
-| Run at | 2026-12-25 09:57:19 UTC |
+| Run at | 2026-12-25 22:24:49 UTC |

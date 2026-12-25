@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T00:35:16Z",
+ "generated": "2026-12-25T20:52:49Z",
  "board": {
   "file": "thermal-flex.kicad_pcb",
-  "sha256": "e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2",
+  "sha256": "bf08ac805e6e00170f99fba1dcd7a0750d1bce4bc9e4326fe95f80aca67e0c27",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-flex.physics.toml",
-  "sha256": "3479b2cbd666ddc7fddbd80154495fb5c83609aa28d0772cda62b50053729905"
+  "sha256": "dcde88d508273e7200e723eaa1645f7c8a129aeb87e7e7b80cb5f716c96c9396"
  },
  "command": "kicad-physics rails thermal-flex.kicad_pcb",
  "check": "rails",
@@ -176,15 +176,15 @@
     "J1:70",
     "J1:79"
    ],
-   "drop_mV": 10.161,
+   "drop_mV": 10.166,
    "loss_mW": 10.47,
-   "nodes": 10467,
-   "R_mOhm": 9.8646,
+   "nodes": 10455,
+   "R_mOhm": 9.8703,
    "loads": [
     {
      "pads": "J2:1, J2:7, J2:10, J2:21, J2:31, J2:33, J2:39",
      "A": 1.03,
-     "drop_mV": 10.161
+     "drop_mV": 10.166
     }
    ],
    "peak_A_mm2": 101.8,
@@ -239,15 +239,15 @@
      },
      {
       "pad": "J1:3",
-      "A": 0.0527
+      "A": 0.0525
      },
      {
       "pad": "J1:5",
-      "A": 0.0627
+      "A": 0.0625
      },
      {
       "pad": "J1:7",
-      "A": 0.0408
+      "A": 0.0407
      },
      {
       "pad": "J1:10",
@@ -255,69 +255,69 @@
      },
      {
       "pad": "J1:13",
-      "A": 0.0424
+      "A": 0.0423
      },
      {
       "pad": "J1:19",
-      "A": 0.0385
+      "A": 0.0386
      },
      {
       "pad": "J1:20",
-      "A": 0.0148
+      "A": 0.0149
      },
      {
       "pad": "J1:29",
-      "A": 0.027
+      "A": 0.0271
      },
      {
       "pad": "J1:30",
-      "A": 0.0063
+      "A": 0.0064
      },
      {
       "pad": "J1:39",
-      "A": 0.0248
+      "A": 0.0249
      },
      {
       "pad": "J1:40",
-      "A": 0.1065
+      "A": 0.1064
      },
      {
       "pad": "J1:49",
-      "A": 0.0236
+      "A": 0.0238
      },
      {
       "pad": "J1:50",
-      "A": 0.0049
+      "A": 0.005
      },
      {
       "pad": "J1:59",
-      "A": 0.0554
+      "A": 0.0555
      },
      {
       "pad": "J1:60",
-      "A": 0.1251
+      "A": 0.125
      },
      {
       "pad": "J1:69",
-      "A": 0.0744
+      "A": 0.0745
      },
      {
       "pad": "J1:70",
-      "A": 0.0819
+      "A": 0.0818
      },
      {
       "pad": "J1:79",
-      "A": 0.1165
+      "A": 0.1166
      }
     ],
     "to": [
      {
       "pad": "J2:1",
-      "A": 0.0582
+      "A": 0.0583
      },
      {
       "pad": "J2:7",
-      "A": 0.1423
+      "A": 0.1424
      },
      {
       "pad": "J2:10",
@@ -333,17 +333,17 @@
      },
      {
       "pad": "J2:33",
-      "A": 0.1529
+      "A": 0.153
      },
      {
       "pad": "J2:39",
-      "A": 0.0576
+      "A": 0.0577
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 10.083,
+    "drop_mV": 10.089,
     "moved_pct": -0.8
    },
    "notes": [],
@@ -353,19 +353,19 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-23T09:40:24Z",
-  "board_changed": false,
+  "record": "2026-12-25T20:44:49Z",
+  "board_changed": true,
   "rails": [
    {
     "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
-    "change": "moved",
-    "was_drop_mV": 23.23,
+    "change": "same",
+    "was_drop_mV": 34.181,
     "was_status": "ok"
    },
    {
     "name": "GND: the core's return to the tail",
-    "change": "moved",
-    "was_drop_mV": 6.905,
+    "change": "same",
+    "was_drop_mV": 10.166,
     "was_status": "ok"
    }
   ],

@@ -126,8 +126,8 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 ## Phase 3: custom electronics
 
 - [ ] Board A, main. Revision 0.1 is drawn and laid out; what is left before an order is Q-56 to Q-60.
-- [ ] Board B, sensor (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-51 to Q-54.
-- [ ] Board D, display (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-66 to Q-68.
+- [ ] Board B, sensor (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-51, Q-52 and Q-54.
+- [ ] Board D, display (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-66 and Q-67.
 - [ ] Boards E (battery) and F (UI). Revision 0.1 of both is drawn and laid out; what is left before an order is Q-40 to Q-49.
 - [ ] Monocular bring-up on own boards, then fit the Boson+, set it up with FLIR's app, calibrate it behind its window (D-101), and measure thermal latency with sync (LAT-2).
 - [ ] Populate the second eye.

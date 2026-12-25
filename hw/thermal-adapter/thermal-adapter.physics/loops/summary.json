@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T00:43:00Z",
+ "generated": "2026-12-25T20:52:09Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e",
+  "sha256": "70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "747efcc8d580813a6629667b46d17612187a9612",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "96888095346a7d3df5f768331df7eb145d56572077765144e386ea34717bbc72"
+  "sha256": "2e0a97f0683c897a1b90ca577efe9693fc7bc6b53969e8702d3b99fa3f4da042"
  },
  "command": "kicad-physics loops thermal-adapter.kicad_pcb",
  "check": "loops",
@@ -31,7 +31,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 5598,
+   "filaments": 5471,
    "nets": [
     "+5V",
     "GND"
@@ -39,22 +39,22 @@
    "margin_mm": 7.5,
    "mesh_mm": 0.5,
    "notes": [
-    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
-    "10 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "9 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
     "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 7.5 mm round the loop's pads: set margin = 7.5 on this loop to start there"
    ],
    "margin_check": {
     "margin_mm": 11.25,
-    "L_nH": 1.29,
+    "L_nH": 1.3,
     "moved_pct": -0.1,
-    "area_mm2": 3.45,
-    "area_moved_pct": -5.5
+    "area_mm2": 3.47,
+    "area_moved_pct": -4.9
    },
-   "L_nH": 1.29,
-   "R_mOhm": 7.6,
+   "L_nH": 1.3,
+   "R_mOhm": 8.9,
    "area_mm2": 3.65,
-   "area_flat_mm2": 2.9,
-   "area_standing_mm2": 2.22,
+   "area_flat_mm2": 2.88,
+   "area_standing_mm2": 2.23,
    "over": [],
    "status": "ok",
    "plot": "loop1_3V3_buck__U1_VIN_GND__input_cap_C4__10u_0603.png",
@@ -68,7 +68,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": null,
-   "filaments": 3339,
+   "filaments": 3255,
    "nets": [
     "+5V",
     "GND"
@@ -76,22 +76,22 @@
    "margin_mm": 4.5,
    "mesh_mm": 0.5,
    "notes": [
-    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
     "7 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
     "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
    ],
    "margin_check": {
     "margin_mm": 7.5,
-    "L_nH": 1.44,
+    "L_nH": 1.45,
     "moved_pct": -1.1,
-    "area_mm2": 3.44,
-    "area_moved_pct": 6.0
+    "area_mm2": 3.43,
+    "area_moved_pct": 5.9
    },
-   "L_nH": 1.46,
-   "R_mOhm": 8.4,
+   "L_nH": 1.47,
+   "R_mOhm": 9.9,
    "area_mm2": 3.24,
-   "area_flat_mm2": 2.29,
-   "area_standing_mm2": 2.3,
+   "area_flat_mm2": 2.26,
+   "area_standing_mm2": 2.32,
    "over": [],
    "status": "ok",
    "plot": "loop2_3V3_buck__U1_VIN_GND__bulk_input_cap_C5__22u_080.png",
@@ -99,19 +99,19 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-25T00:32:30Z",
+  "record": "2026-12-25T20:36:22Z",
   "board_changed": false,
   "loops": [
    {
     "name": "3V3 buck: U1 VIN-GND, input cap C4 (10u 0603)",
     "change": "same",
-    "was_L_nH": 1.29,
+    "was_L_nH": 1.3,
     "was_status": "ok"
    },
    {
     "name": "3V3 buck: U1 VIN-GND, bulk input cap C5 (22u 0805)",
     "change": "same",
-    "was_L_nH": 1.46,
+    "was_L_nH": 1.47,
     "was_status": "ok"
    }
   ],

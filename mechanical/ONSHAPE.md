@@ -65,6 +65,7 @@ python3 layout.py version "v0.14" "what changed"
 python3 boards.py v0.14                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
+python3 fit.py edges                           # the room beside each board's edges, in mechanical/ecad/edges.json; then hw/tools/tabs.py
 python3 machining.py                           # STEP files and drawings of the parts to make that have changed, in mechanical/parts/
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
 python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
@@ -86,7 +87,7 @@ is tried here, without a single call, and Onshape gets it when it has passed:
 cd mechanical/onshape
 python3 local.py                               # build it, and compare the made parts with those in mechanical/parts/, which came from Onshape
 python3 local.py model.py clash                # any script that only reads the model, with its arguments: model.py clash, walls and mass, seal.py,
-python3 local.py seal.py head 0.6              #   together.py, section.py, fit.py check, export.py
+python3 local.py seal.py head 0.6              #   together.py, section.py, fit.py check and edges, export.py
 python3 local.py ../heat/heat.py               #   and the calculations in strength/ and heat/
 python3 local.py --parts                       # its own files over those in mechanical/parts/, for a try with strength.py or a look at a drawing by machining.py --keep. Don't commit them
 ```

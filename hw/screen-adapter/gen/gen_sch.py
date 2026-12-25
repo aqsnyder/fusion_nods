@@ -277,8 +277,9 @@ OVERVIEW = [
     '- It is never part of a goggle. Notes: hw/screen-adapter/README.md and docs/bench.md. Q-35, D-95.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.6 mm, 1 oz outer, ENIG.',
-    'Controlled impedance: 100 ohm differential on both outer layers, over the ground planes below them.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.6 mm, ENIG.',
+    G.stackups.note('screen-adapter'),
+    'Controlled impedance: 100 ohm differential, ten pairs (DSI_*) on both outer layers, over the ground planes below them.',
     'Smallest passive 0402, finest pitch 0.4 mm (J2). J1 is on the bottom.',
     'Not fitted by the fab: J3, J4, J5, JP1, JP2 (headers, by hand). JP3 is a copper bridge.',
     'Do not order without Aaron\'s go-ahead.',

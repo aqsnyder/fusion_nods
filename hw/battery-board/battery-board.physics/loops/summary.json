@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:01:51Z",
+ "generated": "2026-12-25T20:38:43Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "ccfc748248f3fdcca89ec24011ed2c98e654cacb5ad649fa968b6aa186a15f69",
+  "sha256": "363cb69fd3934f74c3cc0fc2de6e70c86beadcba2e6116a1b4775a3e635431b7",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9bc8fa4a4ad00041738e79fbaf9682842fcdb75a",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -44,16 +44,16 @@
    ],
    "margin_check": {
     "margin_mm": 5.5,
-    "L_nH": 1.1,
-    "moved_pct": -3.0,
-    "area_mm2": 1.0,
-    "area_moved_pct": -6.4
+    "L_nH": 0.8,
+    "moved_pct": -2.5,
+    "area_mm2": 0.71,
+    "area_moved_pct": -35.6
    },
-   "L_nH": 1.13,
-   "R_mOhm": 5.9,
-   "area_mm2": 1.07,
-   "area_flat_mm2": 0.68,
-   "area_standing_mm2": 0.82,
+   "L_nH": 0.82,
+   "R_mOhm": 6.1,
+   "area_mm2": 1.11,
+   "area_flat_mm2": 1.02,
+   "area_standing_mm2": 0.44,
    "over": [],
    "status": "ok",
    "plot": "loop1_8_4_V_boost__U1_SYS_GND__output_cap_C6__100n_040.png",
@@ -80,16 +80,16 @@
    ],
    "margin_check": {
     "margin_mm": 5.5,
-    "L_nH": 1.27,
-    "moved_pct": -3.8,
-    "area_mm2": 1.95,
-    "area_moved_pct": -19.3
+    "L_nH": 1.03,
+    "moved_pct": -3.6,
+    "area_mm2": 1.17,
+    "area_moved_pct": -32.5
    },
-   "L_nH": 1.32,
-   "R_mOhm": 7.3,
-   "area_mm2": 2.41,
-   "area_flat_mm2": 2.08,
-   "area_standing_mm2": 1.23,
+   "L_nH": 1.07,
+   "R_mOhm": 7.9,
+   "area_mm2": 1.73,
+   "area_flat_mm2": 1.58,
+   "area_standing_mm2": 0.72,
    "over": [],
    "status": "ok",
    "plot": "loop2_8_4_V_boost__U1_SYS_GND__bulk_output_cap_C7__22u.png",
@@ -97,18 +97,18 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-25T05:38:27Z",
+  "record": "2026-12-25T06:01:51Z",
   "board_changed": true,
   "loops": [
    {
     "name": "8.4 V boost: U1 SYS-GND, output cap C6 (100n 0402)",
-    "change": "same",
+    "change": "moved",
     "was_L_nH": 1.13,
     "was_status": "ok"
    },
    {
     "name": "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 1206)",
-    "change": "same",
+    "change": "moved",
     "was_L_nH": 1.32,
     "was_status": "ok"
    }

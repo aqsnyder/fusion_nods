@@ -12,14 +12,14 @@
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Nominal | voltage at `R1.2` | 1.83 V | 1.78 to 1.88 | +1.2 % | ✓ |
-| Nominal | voltage at `R3.2` | 1.83 V | 1.78 to 1.88 | +1.2 % | ✓ |
+| Nominal | voltage at `R1.2` | 1.83 V | 1.78 to 1.88 | same | ✓ |
+| Nominal | voltage at `R3.2` | 1.83 V | 1.78 to 1.88 | same | ✓ |
 | Supply at 3.46 V, resistors 1 % off the wrong way | voltage at `R1.2` | 1.9 V | at most 1.98 | same | ✓ |
 | Supply at 3.46 V, resistors 1 % off the wrong way | voltage at `R3.2` | 1.9 V | at most 1.98 | same | ✓ |
 | Supply at 3.14 V, resistors 1 % off the other way | voltage at `R1.2` | 1.7 V | at least 1.62 | same | ✓ |
 | Supply at 3.14 V, resistors 1 % off the other way | voltage at `R3.2` | 1.7 V | at least 1.62 | same | ✓ |
 
-2 results moved since the record of 2026-12-24 11:08 UTC (the schematic and the sidecar changed since).
+Nothing has moved since the record of 2026-12-25 00:35 UTC (the schematic changed since).
 
 ## Nominal
 
@@ -85,14 +85,14 @@ The DC operating point: every capacitor open, every inductor shorted. Sources fo
 |  |  |
 |---|---|
 | Schematic | `thermal-flex.kicad_sch` and 4 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `d756d91e9c66b6f5…` |
-| Schematic commit | `d576b3b66d17` |
+| Schematic checksum (SHA-256, all sheets) | `4bc84416a0633994…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `thermal-flex.spice.toml` |
 | Models checksum | `e3b0c44298fc1c14…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 00:35 UTC |
+| Run at | 2026-12-25 20:58 UTC |
 | Command | `kicad-spice run thermal-flex.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

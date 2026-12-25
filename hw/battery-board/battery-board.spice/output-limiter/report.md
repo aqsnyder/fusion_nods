@@ -23,7 +23,7 @@ Placeholder models: J2 (78171-5006): the head unit: 0.1 ohm of cable, 200 uF, a 
 | Undervoltage | lowest at `+VOUT` from 0.05 s to 0.06 s | 5.63 V | at least 5.5 | same | ✓ |
 | Undervoltage | highest at `+VOUT` from 0.085 s | 117 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 08:00 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 08:22 UTC (the schematic changed since).
 
 ## Start and overload
 
@@ -82,14 +82,14 @@ A transient run from 0 to 100 ms. Parameters: `ton` = 1, `toff` = 2. Sources for
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `c176c2274584aef3…` |
-| Schematic commit | `7cffd119a685`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `93d529d42119b653…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `9c65d12f6d5348e0…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 08:22 UTC |
+| Run at | 2026-12-25 20:57 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

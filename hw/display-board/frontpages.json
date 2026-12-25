@@ -28,8 +28,9 @@
     "Screen": "the 81-way screen connector and its capacitors"
   },
   "ordering": [
-    "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 0.8 mm, 1 oz, ENIG.",
-    "Controlled impedance: 100 ohm differential on the bottom layer over L3.",
+    "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 0.8 mm, ENIG.",
+    "Layers: JLCPCB's JLC04081H-3313, 1 oz outside, 0.5 oz inside.",
+    "Controlled impedance: 100 ohm differential, ten pairs (DSI_*) on the bottom layer over L3 and the top layer over L2.",
     "Parts on the top side only. Smallest passive 0402, finest pitch 0.4 mm in two rows (J2).",
     "Do not order without Aaron's go-ahead."
   ],

@@ -333,7 +333,9 @@ OVERVIEW = [
     '- Requirements and open questions: LL-1, LL-5, docs/low-light.md, docs/boards.md, hw/sensor-board/README.md.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG, 100 ohm pairs.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG.',
+    G.stackups.note('sensor-board'),
+    'Controlled impedance: 100 ohm differential, five pairs (CSI_*) on L4 between L3 and L5.',
     'Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}',
     'Parts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the glass, and no X-ray.',
     'Do not order without Aaron\'s go-ahead. Lay a sensor on a bare board before one is soldered.',

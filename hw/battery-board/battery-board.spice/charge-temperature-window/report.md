@@ -18,7 +18,7 @@
 | Cell at 48 C | voltage at `TH2.1` | 425 mV | 0.34875 to 0.4425 | same | ✓ |
 | Cell at 63 C | voltage at `TH2.1` | 325 mV | at most 0.33875 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 08:00 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 08:22 UTC (the schematic changed since).
 
 ## Cell at -2 C
 
@@ -101,14 +101,14 @@ The DC operating point: every capacitor open, every inductor shorted. Parameters
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `c176c2274584aef3…` |
-| Schematic commit | `7cffd119a685`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `93d529d42119b653…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `505d6d9cee39ae9b…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 08:22 UTC |
+| Run at | 2026-12-25 20:58 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

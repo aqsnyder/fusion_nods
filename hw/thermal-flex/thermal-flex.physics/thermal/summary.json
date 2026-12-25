@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T00:35:16Z",
+ "generated": "2026-12-25T20:52:54Z",
  "board": {
   "file": "thermal-flex.kicad_pcb",
-  "sha256": "e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2",
+  "sha256": "bf08ac805e6e00170f99fba1dcd7a0750d1bce4bc9e4326fe95f80aca67e0c27",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-flex.physics.toml",
-  "sha256": "3479b2cbd666ddc7fddbd80154495fb5c83609aa28d0772cda62b50053729905"
+  "sha256": "dcde88d508273e7200e723eaa1645f7c8a129aeb87e7e7b80cb5f716c96c9396"
  },
  "command": "kicad-physics thermal thermal-flex.kicad_pcb",
  "check": "thermal",
@@ -31,11 +31,11 @@
    "h_top_W_m2K": 5.0,
    "h_bottom_W_m2K": 5.0,
    "mesh_mm": 0.25,
-   "nodes": 27202,
-   "heat_W": 0.04544,
+   "nodes": 27190,
+   "heat_W": 0.04545,
    "parts_W": 0,
-   "hottest_C": 69.39,
-   "rise_K": 9.39,
+   "hottest_C": 69.42,
+   "rise_K": 9.42,
    "hottest": {
     "layer": "F.Cu",
     "x": 136.0,
@@ -64,44 +64,44 @@
    "parts": [
     {
      "ref": "J2",
-     "C": 69.39
+     "C": 69.42
     },
     {
      "ref": "C2",
-     "C": 69.2
+     "C": 69.27
     },
     {
      "ref": "C1",
-     "C": 69.19
+     "C": 69.25
     },
     {
      "ref": "C3",
-     "C": 69.17
+     "C": 69.23
     },
     {
      "ref": "J1",
-     "C": 68.72
+     "C": 68.77
     },
     {
      "ref": "R3",
-     "C": 67.59
+     "C": 67.58
     },
     {
      "ref": "R4",
-     "C": 67.41
+     "C": 67.39
     },
     {
      "ref": "R1",
-     "C": 67.24
+     "C": 67.23
     },
     {
      "ref": "R2",
-     "C": 67.11
+     "C": 67.1
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.5,
-    "hottest_C": 69.35,
+    "hottest_C": 69.38,
     "moved_pct": -0.5
    },
    "notes": [],
@@ -109,16 +109,17 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-23T09:40:24Z",
-  "board_changed": false,
+  "record": "2026-12-25T20:44:54Z",
+  "board_changed": true,
   "heat": [
    {
     "name": "As if the shutter never stood still, air in the housing at 60 C",
-    "change": "new"
+    "change": "same",
+    "was_hottest_C": 69.39,
+    "was_rise_K": 9.39,
+    "was_status": "ok"
    }
   ],
-  "removed": [
-   "Core at 0.7 A, air in the housing at 60 C"
-  ]
+  "removed": []
  }
 }

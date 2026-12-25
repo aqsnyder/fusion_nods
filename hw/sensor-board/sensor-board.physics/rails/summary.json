@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T13:04:52Z",
+ "generated": "2026-12-25T21:03:28Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
+  "sha256": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "620a6a601a4806588c2efbff044f4f56b1a8e997",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -37,33 +37,33 @@
     "J1:30",
     "J1:31"
    ],
-   "drop_mV": 3.078,
-   "loss_mW": 0.71,
+   "drop_mV": 3.56,
+   "loss_mW": 0.82,
    "nodes": 1491,
    "loads": [
     {
      "pads": "U2:6",
      "A": 0.094,
-     "drop_mV": 3.078
+     "drop_mV": 3.56
     },
     {
      "pads": "FB1:1",
      "A": 0.176,
-     "drop_mV": 2.284
+     "drop_mV": 2.639
     },
     {
      "pads": "U3:4",
      "A": 0.006,
-     "drop_mV": 2.489
+     "drop_mV": 2.884
     }
    ],
-   "peak_A_mm2": 21.9,
+   "peak_A_mm2": 25.5,
    "peak_at": {
     "layer": "In3.Cu",
     "x": 130.25,
     "y": 101.75
    },
-   "via_max_A": 0.103,
+   "via_max_A": 0.1,
    "via_at": {
     "x": 128.85,
     "y": 96.832
@@ -74,7 +74,7 @@
      "x": 128.85,
      "y": 96.832,
      "hole_mm": 0.2,
-     "A": 0.103
+     "A": 0.1
     },
     {
      "x": 136.85,
@@ -86,38 +86,38 @@
      "x": 128.85,
      "y": 97.483,
      "hole_mm": 0.2,
-     "A": 0.073
+     "A": 0.076
     },
     {
      "x": 137.45,
      "y": 109.3,
      "hole_mm": 0.2,
-     "A": 0.071
+     "A": 0.07
     },
     {
      "x": 136.85,
      "y": 108.65,
      "hole_mm": 0.2,
-     "A": 0.064
+     "A": 0.065
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "J1:28",
-      "A": 0.036
+      "A": 0.0357
      },
      {
       "pad": "J1:29",
-      "A": 0.0891
+      "A": 0.0882
      },
      {
       "pad": "J1:30",
-      "A": 0.0404
+      "A": 0.0408
      },
      {
       "pad": "J1:31",
-      "A": 0.1105
+      "A": 0.1113
      }
     ],
     "to": [
@@ -137,8 +137,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 2.968,
-    "moved_pct": -3.6
+    "drop_mV": 3.438,
+    "moved_pct": -3.4
    },
    "notes": [],
    "over": [],
@@ -156,59 +156,59 @@
    "sources": [
     "L1:2"
    ],
-   "drop_mV": 0.542,
-   "loss_mW": 0.12,
-   "nodes": 5323,
+   "drop_mV": 0.597,
+   "loss_mW": 0.14,
+   "nodes": 5327,
    "loads": [
     {
      "pads": "U1:N6",
      "A": 0.06,
-     "drop_mV": 0.534
+     "drop_mV": 0.593
     },
     {
      "pads": "U1:L5",
      "A": 0.04,
-     "drop_mV": 0.485
+     "drop_mV": 0.542
     },
     {
      "pads": "U1:L6",
      "A": 0.04,
-     "drop_mV": 0.481
+     "drop_mV": 0.536
     },
     {
      "pads": "U1:L7",
      "A": 0.04,
-     "drop_mV": 0.465
+     "drop_mV": 0.518
     },
     {
      "pads": "U1:J1",
      "A": 0.03,
-     "drop_mV": 0.542
+     "drop_mV": 0.597
     },
     {
      "pads": "U1:J11",
      "A": 0.02,
-     "drop_mV": 0.356
+     "drop_mV": 0.397
     },
     {
      "pads": "U1:H11",
      "A": 0.02,
-     "drop_mV": 0.336
+     "drop_mV": 0.373
     },
     {
      "pads": "U1:C11",
      "A": 0.01,
-     "drop_mV": 0.11
+     "drop_mV": 0.115
     },
     {
      "pads": "U1:A4",
      "A": 0.01,
-     "drop_mV": 0.248
+     "drop_mV": 0.274
     },
     {
      "pads": "U1:A8",
      "A": 0.006,
-     "drop_mV": 0.215
+     "drop_mV": 0.236
     }
    ],
    "peak_A_mm2": 4.7,
@@ -217,7 +217,7 @@
     "x": 148.75,
     "y": 100.75
    },
-   "via_max_A": 0.105,
+   "via_max_A": 0.104,
    "via_at": {
     "x": 133.7,
     "y": 91.6
@@ -228,19 +228,19 @@
      "x": 133.7,
      "y": 91.6,
      "hole_mm": 0.2,
-     "A": 0.105
+     "A": 0.104
     },
     {
      "x": 133.7,
      "y": 92.2,
      "hole_mm": 0.2,
-     "A": 0.098
+     "A": 0.099
     },
     {
      "x": 133.38,
      "y": 93.2,
      "hole_mm": 0.2,
-     "A": 0.072
+     "A": 0.073
     },
     {
      "x": 148.25,
@@ -307,8 +307,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.572,
-    "moved_pct": 5.5
+    "drop_mV": 0.631,
+    "moved_pct": 5.6
    },
    "notes": [
     "the drop moves 6 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail"
@@ -328,54 +328,54 @@
    "sources": [
     "U4:1"
    ],
-   "drop_mV": 0.609,
-   "loss_mW": 0.1,
+   "drop_mV": 0.669,
+   "loss_mW": 0.11,
    "nodes": 2038,
    "loads": [
     {
      "pads": "U1:D4",
      "A": 0.03,
-     "drop_mV": 0.534
+     "drop_mV": 0.579
     },
     {
      "pads": "U1:E8",
      "A": 0.02,
-     "drop_mV": 0.548
+     "drop_mV": 0.598
     },
     {
      "pads": "U1:J4",
      "A": 0.02,
-     "drop_mV": 0.596
+     "drop_mV": 0.654
     },
     {
      "pads": "U1:J8",
      "A": 0.02,
-     "drop_mV": 0.604
+     "drop_mV": 0.663
     },
     {
      "pads": "U1:D8",
      "A": 0.02,
-     "drop_mV": 0.537
+     "drop_mV": 0.585
     },
     {
      "pads": "U1:K8",
      "A": 0.02,
-     "drop_mV": 0.609
+     "drop_mV": 0.669
     },
     {
      "pads": "U1:D7",
      "A": 0.02,
-     "drop_mV": 0.521
+     "drop_mV": 0.566
     },
     {
      "pads": "U1:D6",
      "A": 0.02,
-     "drop_mV": 0.514
+     "drop_mV": 0.558
     },
     {
      "pads": "U1:B6",
      "A": 0.006,
-     "drop_mV": 0.439
+     "drop_mV": 0.473
     }
    ],
    "peak_A_mm2": 17.2,
@@ -384,7 +384,7 @@
     "x": 130.25,
     "y": 100.75
    },
-   "via_max_A": 0.129,
+   "via_max_A": 0.128,
    "via_at": {
     "x": 130.56,
     "y": 100.75
@@ -395,13 +395,13 @@
      "x": 130.56,
      "y": 100.75,
      "hole_mm": 0.2,
-     "A": 0.129
+     "A": 0.128
     },
     {
      "x": 130.56,
      "y": 102.25,
      "hole_mm": 0.2,
-     "A": 0.047
+     "A": 0.048
     },
     {
      "x": 134.75,
@@ -470,37 +470,35 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.642,
-    "moved_pct": 5.4
+    "drop_mV": 0.7,
+    "moved_pct": 4.7
    },
-   "notes": [
-    "the drop moves 5 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail"
-   ],
+   "notes": [],
    "over": [],
    "status": "ok",
    "plot": "rail3_3_3VA__LDO_to_the_sensor.png"
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T12:58:44Z",
+  "record": "2026-12-25T20:40:03Z",
   "board_changed": true,
   "rails": [
    {
     "name": "+3V8: flex to the buck and both LDOs",
-    "change": "same",
-    "was_drop_mV": 3.078,
+    "change": "moved",
+    "was_drop_mV": 6.82,
     "was_status": "ok"
    },
    {
     "name": "+1V1: buck to the sensor's far corner",
-    "change": "same",
-    "was_drop_mV": 0.542,
+    "change": "moved",
+    "was_drop_mV": 0.965,
     "was_status": "ok"
    },
    {
     "name": "+3.3VA: LDO to the sensor",
-    "change": "same",
-    "was_drop_mV": 0.609,
+    "change": "moved",
+    "was_drop_mV": 1.062,
     "was_status": "ok"
    }
   ],

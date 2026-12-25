@@ -6,10 +6,13 @@ Steady state: the temperature of the board's copper once it has stopped changing
 
 | Case | Air (°C) | Heat (W) | Hottest (°C) | Rise (K) | Hottest at | Result |
 |---|---|---|---|---|---|---|
-| Highest currents, air at 40 C on both sides, no contact with the camera cell | 40 | 1.04 | 168.4 | 128.4 | U4 on B.Cu | no limit set |
-| Highest currents, board clamped to the camera cell at 45 C | 45 | 1.04 | 60.9 | 15.9 | U4 on B.Cu | ok |
+| Highest currents, air at 40 C on both sides, no contact with the camera cell | 40 | 1.04 | 167.6 | 127.6 | U4 on B.Cu | no limit set |
+| Highest currents, board clamped to the camera cell at 45 C | 45 | 1.04 | 59.2 | 14.2 | U4 on B.Cu | ok |
 
-No heat case has moved since the record of 2026-12-25 12:58 UTC (the board file has changed since).
+Since the record of 2026-12-25 20:39 UTC (the board file has changed since):
+
+- Highest currents, air at 40 C on both sides, no contact with the camera cell: hottest 167.6 °C, was 170.4
+- Highest currents, board clamped to the camera cell at 45 C: hottest 59.2 °C, was 62.6
 
 ## Highest currents, air at 40 C on both sides, no contact with the camera cell
 
@@ -21,26 +24,26 @@ No heat case has moved since the record of 2026-12-25 12:58 UTC (the board file 
 |---|---|
 | Heat into the board | 1.04 W |
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
-| Hottest copper | 168.4 °C, 128.4 K over the air, on B.Cu at (129.2, 100.8) mm, by `U4:4` |
+| Hottest copper | 167.6 °C, 127.6 K over the air, on B.Cu at (129.2, 101.2) mm, by `U4:3` |
 | Heat leaves by | the top face 0.521 W, the bottom face 0.519 W |
-| Grid | 0.4 mm, 41548 nodes; on a 0.8 mm grid the hottest point is at 168.2 °C (-0.2 % of the rise) |
+| Grid | 0.4 mm, 41578 nodes; on a 0.8 mm grid the hottest point is at 167.7 °C (+0.1 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
-| `U1` | 0.9 | 161.3 | 164.8 |
-| `U4` | 0.09 | 166.8 | 168.4 |
-| `U2` | 0.04 | 162.3 | 164.9 |
-| `L1` | 0.01 | 161.8 | 163.5 |
+| `U1` | 0.9 | 161.0 | 163.5 |
+| `U4` | 0.09 | 166.3 | 167.6 |
+| `U2` | 0.04 | 161.7 | 163.4 |
+| `L1` | 0.01 | 161.1 | 162.1 |
 
 | The ten hottest parts, by their pads | °C |
 |---|---|
-| `U4` | 168.3 |
-| `C69` | 165.7 |
-| `U1` | 164.8 |
-| `U2` | 164.7 |
-| `FB1` | 164.0 |
-| `L1` | 163.5 |
-| `C70` | 163.0 |
+| `U4` | 167.6 |
+| `C69` | 164.3 |
+| `U1` | 163.5 |
+| `U2` | 163.2 |
+| `FB1` | 162.8 |
+| `C70` | 162.5 |
+| `L1` | 162.1 |
 | `C1` | 161.0 |
 | `TP4` | 160.9 |
 | `C32` | 160.5 |
@@ -55,48 +58,48 @@ No heat case has moved since the record of 2026-12-25 12:58 UTC (the board file 
 |---|---|
 | Heat into the board | 1.04 W |
 | Air | 45 °C; the top face loses 300 W/(m² K) to it and the bottom face 8 |
-| Hottest copper | 60.9 °C, 15.9 K over the air, on B.Cu at (129.2, 100.8) mm, by `U4:4` |
-| Heat leaves by | the top face 1.01 W, the bottom face 0.0283 W |
-| Grid | 0.4 mm, 41548 nodes; on a 0.8 mm grid the hottest point is at 60.6 °C (-1.9 % of the rise) |
+| Hottest copper | 59.2 °C, 14.2 K over the air, on B.Cu at (129.2, 100.8) mm, by `U4:4` |
+| Heat leaves by | the top face 1.01 W, the bottom face 0.028 W |
+| Grid | 0.4 mm, 41578 nodes; on a 0.8 mm grid the hottest point is at 59.6 °C (+2.5 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
-| `U1` | 0.9 | 52.6 | 55.1 |
-| `U4` | 0.09 | 58.7 | 60.9 |
-| `U2` | 0.04 | 54.6 | 57.5 |
-| `L1` | 0.01 | 54.1 | 56.1 |
+| `U1` | 0.9 | 52.3 | 54.2 |
+| `U4` | 0.09 | 58.2 | 59.2 |
+| `U2` | 0.04 | 54.0 | 55.8 |
+| `L1` | 0.01 | 53.3 | 54.5 |
 
 | Part with a limit | At (°C) | Limit (°C) | Measured at |
 |---|---|---|---|
-| `U1` | 55.1 | 60 | its hottest pad |
+| `U1` | 54.2 | 60 | its hottest pad |
 
 | The ten hottest parts, by their pads | °C |
 |---|---|
-| `U4` | 60.8 |
-| `C69` | 58.2 |
-| `U2` | 57.3 |
-| `FB1` | 56.4 |
-| `L1` | 56.0 |
-| `U1` | 55.1 |
-| `C70` | 55.0 |
-| `R15` | 53.1 |
+| `U4` | 59.1 |
+| `C69` | 56.6 |
+| `U2` | 55.6 |
+| `FB1` | 55.0 |
+| `C70` | 54.5 |
+| `L1` | 54.5 |
+| `U1` | 54.2 |
 | `TP4` | 53.0 |
-| `C1` | 52.7 |
+| `C1` | 52.6 |
+| `R15` | 52.5 |
 
 ## The board as it was modelled
 
 | Layer |  | Thickness | Conductivity, W/(m K) |
 |---|---|---|---|
 | F.Cu | copper | 35 µm | 390 |
-| dielectric 1 | sheet | 0.18 mm | 0.3 |
-| In1.Cu | copper | 35 µm | 390 |
-| dielectric 2 | sheet | 0.2 mm | 0.3 |
-| In2.Cu | copper | 35 µm | 390 |
-| dielectric 3 | sheet | 0.23 mm | 0.3 |
-| In3.Cu | copper | 35 µm | 390 |
-| dielectric 4 | sheet | 0.2 mm | 0.3 |
-| In4.Cu | copper | 35 µm | 390 |
-| dielectric 5 | sheet | 0.18 mm | 0.3 |
+| dielectric 1 | sheet | 0.109 mm | 0.3 |
+| In1.Cu | copper | 30 µm | 390 |
+| dielectric 2 | sheet | 0.3 mm | 0.3 |
+| In2.Cu | copper | 30 µm | 390 |
+| dielectric 3 | sheet | 0.218 mm | 0.3 |
+| In3.Cu | copper | 30 µm | 390 |
+| dielectric 4 | sheet | 0.3 mm | 0.3 |
+| In4.Cu | copper | 30 µm | 390 |
+| dielectric 5 | sheet | 0.109 mm | 0.3 |
 | B.Cu | copper | 35 µm | 390 |
 
 ## Where this came from
@@ -104,11 +107,11 @@ No heat case has moved since the record of 2026-12-25 12:58 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f` |
-| Board commit | `620a6a601a4806588c2efbff044f4f56b1a8e997`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics thermal sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 13:04:52 UTC |
+| Run at | 2026-12-25 21:03:28 UTC |

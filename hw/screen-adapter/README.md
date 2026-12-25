@@ -12,9 +12,9 @@ One adapter carries one screen. The kit has room for two.
 |---|---|
 | Size | 42.0 x 23.1 mm, 4 layers, 1.6 mm |
 | Layers | Front: parts, one DSI port. L2 and L3 whole ground planes. Back: the kit's connector, the other DSI port, slow lines |
-| Fab profile | `jlcpcb-multilayer`. 100 ohm pairs, 0.15 mm wide and 0.2 mm apart, 0.127 mm for *1.2 mm* between the pads of J2's shell. Vias 0.45/0.2 mm |
+| Fab | [JLCPCB's JLC04161H-3313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`. 100 ohm pairs, 0.15 mm wide and 0.2 mm apart, 0.127 mm for *1.2 mm* between the pads of J2's shell. Vias 0.45/0.2 mm |
 | Checks (2026-12-25) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
-| kicad-physics, [records](screen-adapter.physics) | All pass. Pairs 97 to 98 ohm (target 100). The two halves of a pair differ by 0.1 mm at most. Ground under every track, a ground via beside every change of layer. The screen's 5.3 V loses 7 mV in the copper from J3 to the cable, 18 mV from the kit's pin. Warmest place 38 C in air at 30 C |
+| kicad-physics, [records](screen-adapter.physics) | All pass. Pairs 92 to 93 ohm (target 100). The two halves of a pair differ by 0.1 mm at most. Ground under every track, a ground via beside every change of layer. The screen's 5.3 V loses 7 mV in the copper from J3 to the cable, 18 mV from the kit's pin. Warmest place 38 C in air at 30 C |
 | kicad-spice, [records](screen-adapter.spice) | Every limit met: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 23 parts, one of them (J1) on the back |
 | kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
@@ -145,5 +145,4 @@ To switch off: `POD_EN` low, then JP2 or the supply. A pulled plug does no harm 
 
 - [ ] Print the outline at full size and hold it beside P3 with J1's place on the connector. The guide gives no drawing: that P3's odd pins look inwards, that 6 mm inwards are free
   and that the screw holes stand 29.65 mm apart was read off its photographs.
-- [ ] The fab's own stack for 100 ohm: the pairs are drawn for 0.12 mm between the outer layers and the planes.
 - [ ] The I-PEX connector against [the maker's drawing](https://www.i-pex.com/product/cabline-ca-ii), together with board D's.
