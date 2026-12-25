@@ -1,0 +1,30 @@
+# The screen board in the goggle, on the hottest day: still air of 49 C (ENV-1). Read by hw/tools/padheat.py.
+#
+# Three ribs of the screen's carrier press soft pads on the board's bare back: behind U7, behind U4, and behind U3 and L2 (t-Global TG-A6200,
+# 6.2 W/mK, 1 mm squeezed to 0.8 mm). By mechanical/heat screens and pods stand at 74 C then, with a night picture at full brightness. So warm the
+# program has long dimmed the screens, which takes heat away again: that is not counted here.
+
+[[case]]
+name = "Hottest day, a night picture, pod at 74 C"
+max_C = 105
+makers = true
+ambient_C = 74
+h_W_m2K = 8
+watts = { "U3" = 0.07, "L2" = 0.01, "U4" = 0.055, "U7" = 0.055, "U2" = 0.04, "L1" = 0.01, "U10" = 0.03 }
+pads = [
+  { side = "bottom", box = [11.2, -13.4, 16.5, -7.8], mm = 0.8, W_mK = 6.2 },
+  { side = "bottom", box = [-16.5, -13.4, -11.2, -7.8], mm = 0.8, W_mK = 6.2 },
+  { side = "bottom", box = [11.2, 1.2, 16.5, 7.4], mm = 0.8, W_mK = 6.2 },
+]
+
+# Why the program has to dim them: by mechanical/heat an all-white picture at full brightness takes screens and pods to 82 C
+[[case]]
+name = "The same all white and not dimmed, pod at 82 C"
+ambient_C = 82
+h_W_m2K = 8
+watts = { "U3" = 0.16, "L2" = 0.03, "U4" = 0.13, "U7" = 0.13, "U2" = 0.04, "L1" = 0.01, "U10" = 0.03 }
+pads = [
+  { side = "bottom", box = [11.2, -13.4, 16.5, -7.8], mm = 0.8, W_mK = 6.2 },
+  { side = "bottom", box = [-16.5, -13.4, -11.2, -7.8], mm = 0.8, W_mK = 6.2 },
+  { side = "bottom", box = [11.2, 1.2, 16.5, 7.4], mm = 0.8, W_mK = 6.2 },
+]

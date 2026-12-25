@@ -11,8 +11,30 @@ wall_C = 41
 h_W_m2K = 9
 pads = [{ side = "bottom", box = [-12.6, -3.6, -8.6, 0.5], mm = 0.8, W_mK = 6.2 }]
 
+# Still air of 49 C (ENV-1). The sun is not counted: it can make the pack so warm that its gauge switches it off (docs/toughness.md)
 [[case]]
-name = "The same without a pad"
+name = "The same on the hottest day, 49 °C outside"
+max_C = 85
+makers = true
+watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
+ambient_C = 55
+wall_C = 55
+h_W_m2K = 9
+pads = [{ side = "bottom", box = [-12.6, -3.6, -8.6, 0.5], mm = 0.8, W_mK = 6.2 }]
+
+# 2.24 A is the most that the board gives, with both infrared lights on: 2.8 times the losses of 8 W, which are in battery-board.physics.toml
+[[case]]
+name = "Hottest day, goggle at 2.24 A from the cells"
+max_C = 85
+makers = true
+watts = { "U1:25" = 0.14, "U3:9" = 0.20, "Q1:5" = 0.03, "Q2:5" = 0.03, "F1" = 0.07, "R24" = 0.017 }
+ambient_C = 55
+wall_C = 55
+h_W_m2K = 9
+pads = [{ side = "bottom", box = [-12.6, -3.6, -8.6, 0.5], mm = 0.8, W_mK = 6.2 }]
+
+[[case]]
+name = "Charging at 1.5 A in the pack without a pad, 35 °C outside"
 watts = { "U1:25" = 0.75, "L1" = 0.12, "F1" = 0.03, "R24" = 0.007 }
 ambient_C = 41
 h_W_m2K = 9

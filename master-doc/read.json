@@ -42,7 +42,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-25",
-   "version": "b0bdb71abc61e70d"
+   "version": "6cf36b822b508ee4"
   },
   "docs/processing.md": {
    "on": "2026-12-25",
@@ -54,13 +54,13 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-25",
-   "version": "88a1f3c10beda2ba"
+   "version": "2ccabe8e31fa35e2"
   }
  },
  "02": {
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "fd4dc21b228829a9"
+   "version": "ce06e7b5a0f21cc7"
   },
   "docs/calibration.md": {
    "on": "2026-12-25",
@@ -120,7 +120,7 @@
  "04": {
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "fd4dc21b228829a9"
+   "version": "ce06e7b5a0f21cc7"
   },
   "docs/display-optics.md": {
    "on": "2026-12-25",
@@ -140,7 +140,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-25",
-   "version": "b0bdb71abc61e70d"
+   "version": "6cf36b822b508ee4"
   },
   "docs/viewer/build-order.json": {
    "on": "2026-12-25",
@@ -214,7 +214,7 @@
   },
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "fd4dc21b228829a9"
+   "version": "ce06e7b5a0f21cc7"
   },
   "docs/calibration.md": {
    "on": "2026-12-25",
@@ -238,7 +238,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-25",
-   "version": "b0bdb71abc61e70d"
+   "version": "6cf36b822b508ee4"
   },
   "firmware/README.md": {
    "on": "2026-12-25",
@@ -250,7 +250,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-25",
-   "version": "b695e28af6847572"
+   "version": "61a350da7d8a253e"
   },
   "hw/camera-flex/README.md": {
    "on": "2026-12-25",
@@ -258,7 +258,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2026-12-25",
-   "version": "d265d00bd6c2cf95"
+   "version": "363304d4e73d0e2f"
   },
   "hw/led-boards/README.md": {
    "on": "2026-12-25",
@@ -278,7 +278,7 @@
   },
   "hw/sensor-board/README.md": {
    "on": "2026-12-25",
-   "version": "4779e712a741dbdf"
+   "version": "ab5e429b1e19d66b"
   },
   "hw/thermal-adapter/README.md": {
    "on": "2026-12-25",
@@ -290,7 +290,7 @@
   },
   "hw/ui-board/README.md": {
    "on": "2026-12-25",
-   "version": "d57502ff922adc9a"
+   "version": "757758c0a72bdf04"
   }
  },
  "08": {
@@ -300,11 +300,11 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-25",
-   "version": "88a1f3c10beda2ba"
+   "version": "2ccabe8e31fa35e2"
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-25",
-   "version": "6223cb2a4358ba94"
+   "version": "29103efba1a93286"
   },
   "mechanical/heat/results.json": {
    "on": "2026-12-25",
@@ -386,11 +386,11 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-25",
-   "version": "88a1f3c10beda2ba"
+   "version": "2ccabe8e31fa35e2"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-25",
-   "version": "b695e28af6847572"
+   "version": "61a350da7d8a253e"
   },
   "hw/main-board/README.md": {
    "on": "2026-12-25",
@@ -398,7 +398,7 @@
   },
   "hw/ui-board/README.md": {
    "on": "2026-12-25",
-   "version": "d57502ff922adc9a"
+   "version": "757758c0a72bdf04"
   },
   "mechanical/aiming/README.md": {
    "on": "2026-12-25",
@@ -406,7 +406,7 @@
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-25",
-   "version": "6223cb2a4358ba94"
+   "version": "29103efba1a93286"
   },
   "mechanical/optics/README.md": {
    "on": "2026-12-25",
@@ -424,7 +424,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-25",
-   "version": "b0bdb71abc61e70d"
+   "version": "6cf36b822b508ee4"
   },
   "docs/processing.md": {
    "on": "2026-12-25",
@@ -436,7 +436,7 @@
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-25",
-   "version": "b695e28af6847572"
+   "version": "61a350da7d8a253e"
   }
  },
  "13": {
@@ -534,7 +534,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-25",
-   "version": "b0bdb71abc61e70d"
+   "version": "6cf36b822b508ee4"
   },
   "docs/requirements.md#Compliance": {
    "on": "2026-12-25",
@@ -542,11 +542,11 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-25",
-   "version": "88a1f3c10beda2ba"
+   "version": "2ccabe8e31fa35e2"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-25",
-   "version": "b695e28af6847572"
+   "version": "61a350da7d8a253e"
   }
  },
  "16": {
@@ -581,7 +581,7 @@
  "H": {
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "fd4dc21b228829a9"
+   "version": "ce06e7b5a0f21cc7"
   },
   "docs/calibration.md": {
    "on": "2026-12-25",

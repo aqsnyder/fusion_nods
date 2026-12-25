@@ -138,17 +138,31 @@ What limits it are the parts, not the metal:
 |---|---|---|---|
 | [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *74 °C* in still air of 49 °C, so the firmware dims them there; 64 °C in a breeze. *-15 °C* in still air of -40 °C, *-25 °C* in a breeze |
 | [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *74 °C* at 49 °C. With both infrared lights at full power it would be 82 °C, but the firmware dims them [long before](firmware.md#what-it-does-by-itself) |
-| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *79 °C* at 49 °C: more noise. On a night of 20 °C it is 50 °C ([what that costs](low-light.md#what-to-expect-at-night)) |
+| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *79 °C* at 49 °C, its warmest solder joints *84*: more noise. On a night of 20 °C it is 50 °C ([what that costs](low-light.md#what-to-expect-at-night)) |
 | [FPGA](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), grade I3 (D-70) | -40 to 100 °C | | *81 °C* inside at 49 °C |
 | [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *73 °C* at 49 °C |
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
 The small parts hold the climate. All 149 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
-([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)). But the boards are warmer than the air, so each part was also looked at where it sits. All are within what their makers allow
-on the hottest day, except [four on the main board](#what-falls-short).
+([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)). But the boards are warmer than the air, so each part was also looked at where it sits,
+in still air of 49 °C. All are within what their makers allow, except [four on the main board](#what-falls-short):
 
-49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 67 to 57 °C.
+| Board | Warmest place | Part nearest to its maker's limit |
+|---|---|---|
+| Main board | *101 °C*, a converter | The right camera's flex connector, *92 °C* where 85 are allowed |
+| The same with pads on three more converters | *86 °C*, a converter | The USB switch, *82* of 85 °C |
+| Camera board, at the highest currents that Sony gives | *90 °C*, the 3.3 V regulator | The image sensor, *84* of 85 °C |
+| Screen board, a night picture | *85 °C*, the 1.8 V converter | The converter for -4.5 V, *77* of 85 °C |
+| Button board, both infrared lights on, held back by the program | *92 °C*, a light's driver | The drivers' capacitors, *84* of 85 °C |
+| Battery board, giving the most it can | *76 °C*, the current limiter | The red light, *67* of 85 °C |
+| Battery board, charging | *78 °C*, the charger | The charger, *77* of 85 °C |
+
+[`padheat.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/padheat.py) works that out from the finished boards, and `hw/toolcheck.py` asks for it again after every change of one.
+
+49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 67 to 57 °C. Both infrared lights
+warm the housing too, but the program holds them back: to *70 %* at 42 °C, so that it stays at *72 °C*, cooler than at noon. Switched on at noon they would come to about half their power
+and add *4 °C* to all that is said above. Then the image sensors, and the smallest parts of the main board even with three pads more, could pass their limits by *1 to 3 °C*.
 
 ## What falls short
 

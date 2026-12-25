@@ -1,0 +1,25 @@
+# The button board in the goggle, on the hottest day: still air of 49 C (ENV-1), both infrared lights on. Read by hw/tools/padheat.py.
+#
+# A soft pad (FN-115, t-Global TG-A3500, 3.5 W/mK, 2.4 mm) presses drivers and inductors against the housing, 18 x 13.4 mm. It is taken at half its
+# conductivity, for the air left round the parts, as in ui-board.physics.toml.
+#
+# The program goes by the thermistor beside the left flood light: from 70 C on it lowers the lights, at 85 C to a fifth (firmware/app/lamps.c). By mechanical/heat the lights at full power
+# add 8 C to a housing that stands at 74 C without them, and about 5 C more at the thermistor (estimate). So they come to rest at a little less than half
+# their power, with the housing at 78 C. The watts are half of those at full power: a little too many, since the losses in copper fall faster.
+
+[[case]]
+name = "Hottest day, both lights held back by the program, housing at 78 C"
+max_C = 105
+makers = true
+ambient_C = 78
+h_W_m2K = 8
+watts = { "U1" = 0.18, "U2" = 0.095, "L1" = 0.065, "L2" = 0.065, "R25" = 0.05, "R35" = 0.05 }
+pads = [{ side = "bottom", box = [-9.0, -11.3, 9.0, 2.1], mm = 2.4, W_mK = 1.75 }]
+
+# Why it has to hold them back
+[[case]]
+name = "The same at full power, housing at 82 C"
+ambient_C = 82
+h_W_m2K = 8
+watts = { "U1" = 0.36, "U2" = 0.19, "L1" = 0.13, "L2" = 0.13, "R25" = 0.10, "R35" = 0.10 }
+pads = [{ side = "bottom", box = [-9.0, -11.3, 9.0, 2.1], mm = 2.4, W_mK = 1.75 }]

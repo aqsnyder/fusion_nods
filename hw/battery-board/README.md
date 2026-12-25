@@ -128,7 +128,7 @@ Solder W1 to W3 with the cells' far ends insulated. The cells can deliver over 1
 
 ## Checks on the real copper
 
-Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are estimates, in 35 °C air.
+Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are estimates, in 35 °C air where nothing else is said.
 
 | Check | Result |
 |---|---|
@@ -137,7 +137,9 @@ Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are
 | R24 current reading | exact: both taps leave from its own pads |
 | Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 122 °C without its own protection. It lowers the current at 120 °C, so charging slows down* |
 | Charging at 1.5 A in the pack, soft pad to the tray | *64 °C at the hottest place, between U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
+| The same on the hottest day, 49 °C outside | *78 °C. U1 comes nearest to its maker's limit, 77 of 85 °C* |
 | Head unit at 8 W from the cells | *49 °C at U3* |
+| Head unit at 2.24 A, the most that the board gives, on the hottest day | *76 °C at U3, made for 125. D3 comes nearest to its maker's limit, 67 of 85 °C* |
 
 kicad-physics can't describe a soft pad, so [`hw/tools/padheat.py`](../tools/padheat.py) runs its solver with one put in, from
 `battery-board.pads.toml`: a 1 mm sheet squeezed to 0.8 mm, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under

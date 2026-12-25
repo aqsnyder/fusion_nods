@@ -14,6 +14,7 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
 | Checks (2026-12-25) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
+| `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84* of 85 °C: see Heat below |
 | kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the PCBWay package from the commit with no failed check |
@@ -90,6 +91,8 @@ how stable TI's own control loop is.
   2.4 mm soft pad (3.5 W/m.K, part FN-115) over the drivers and inductors, 18 x 13.4 mm. With it the hottest copper
   is *about 70 °C* against a 45 °C housing, and *about 77 °C* if the pad works half as well as assumed.
   **Fit the pad, or keep the light well below full time.**
+  On the hottest day, 49 °C in still air, the program holds both lights to [about half their power](../../docs/firmware.md#what-it-does-by-itself), and the housing stands at *78 °C*. U1 then comes to
+  *92 °C*, and the drivers' capacitors, made for 85, to *84* ([`padheat.py`](../tools/padheat.py)). At full power they would pass it.
 - **Eye safety.** The current limit is not an exposure limit. The IEC 62471 check needs the final LED and lens.
 
 ## Possible sources

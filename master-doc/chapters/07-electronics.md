@@ -154,9 +154,9 @@ The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is swi
 
 Both sensors take their timing from the FPGA, so both eyes see the same instant.
 
-The board gives off 1.0 W, most of it in the sensor. The camera cell is its heat sink: in the goggle the sensor stands 5 °C above the housing. It should never run bare on the bench for long.
+The board gives off 1.0 W, most of it in the sensor. The camera cell is its heat sink: in the goggle the sensor stands 5 °C above the housing. On the hottest day it comes to 84 °C at most, and 85 are allowed. It should never run bare for long.
 
-{{ plot("sensor-board", "1.8 V enable, typical thresholds", "The three supplies switched on and off, simulated.", inches=4.0, height=1.65) }}
+{{ plot("sensor-board", "1.8 V enable, typical thresholds", "The three supplies switched on and off, simulated.", inches=4.0, height=1.45) }}
 {{ results("sensor-board", ["spice"]) }}
 
 </div>
@@ -247,8 +247,8 @@ All ten simulated cases keep the order. In the tightest, a pod's cable pulled at
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/boards/battery-board.png", "Battery board, 56.0 x 15.2 mm, with USB-C and the plug of the cable to the front.", 5.6, height=2.9) }}
-{{ results("battery-board", ["loops", "rails"]) }}
+{{ fig("docs/assets/img/boards/battery-board.png", "Battery board, 56.0 x 15.2 mm, with USB-C and the plug of the cable to the front.", 5.6, height=2.6) }}
+{{ results("battery-board", ["loops", "rails", "spice"]) }}
 
 </div>
 <div>
@@ -263,7 +263,7 @@ It sits under the four 21700 cells in the pack and does four jobs.
 **Its protection chip first has to learn this pack.** As delivered it keeps the pack off, and would cut the goggle off below 0 °C. A Raspberry Pi writes its 78 settings in (D-109).
 
 {{ plot("battery-board", "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside", "Heat while charging in the closed pack, 35 °C outside, on the outer and the first inner copper layer. The hottest place: {result}. The table below shows what the pad is worth.", inches=4.0, crop=[0.035, 0.24, 0.5, 0.55]) }}
-{{ results("battery-board", ["thermal", "spice"]) }}
+{{ results("battery-board", ["thermal"]) }}
 
 </div>
 </div>
@@ -281,7 +281,7 @@ It sits under the four 21700 cells in the pack and does four jobs.
 </div>
 <div>
 
-Three buttons and two drivers for the infrared LEDs. Each driver holds the current at 0.90 A by a resistor, so no fault in the FPGA or firmware can raise it. A light is on only while the microcontroller **and** the FPGA both ask for it.
+Three buttons and two drivers for the infrared LEDs. Each driver holds the current at 0.90 A by a resistor, so no fault in the FPGA or firmware can raise it. A light is on only while the microcontroller **and** the FPGA both ask for it. When the housing gets warm, the program lowers them.
 
 {{ fig("docs/assets/img/boards/led-boards.png", "The infrared light boards: two floods and the round spot, on aluminium.", 4.0, height=2.2) }}
 {{ results("led-boards") }}

@@ -149,6 +149,8 @@ gets where it sits. Nothing had to be exchanged. These come nearest to what thei
 | The resistors that measure the lights' current, board F | *0.09 W* | [0.25 W](https://www.digikey.ch/en/products/detail/panasonic-industry/ERJ-3BSFR11V/5647481) |
 | The right camera's flex connector on board A, on the hottest day | *92 °C* | 85 °C. [Not solved yet](toughness.md#what-falls-short): three more soft pads in the model's next version |
 
+How warm the parts of every board get on the hottest day: [toughness](toughness.md#cold-and-heat).
+
 ## The bench prototype
 
 The development kit stands in for board A. Board C plugs onto the kit's FMC-to-QSE card (D-22), a bought IMX585 module onto its camera card, and the screen adapter

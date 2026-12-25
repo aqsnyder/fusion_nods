@@ -1,0 +1,19 @@
+# The camera board in the goggle, on the hottest day: still air of 49 C (ENV-1). Read by hw/tools/padheat.py.
+#
+# The camera cell bears on the board's front face round the sensor, through a polyimide film (FN-123): 0.1 mm of 0.6 W/mK, and 0.5 cm2K/W on each
+# of its faces, as in mechanical/heat. Together that is a film of 0.375 W/mK. The four strips are the frame that the cell leaves, without its screw holes.
+# By mechanical/heat the housing stands at 74 C then, and the cell a degree above it (estimate). The watts are the highest that Sony and TI state.
+
+[[case]]
+name = "Hottest day, highest currents, camera cell at 75 C"
+max_C = 105
+makers = true
+ambient_C = 75
+h_W_m2K = 8
+watts = { "U1" = 0.90, "U4" = 0.09, "U2" = 0.04, "L1" = 0.01 }
+pads = [
+  { side = "top", box = [-11.7, -11.7, 11.7, -8.7], mm = 0.1, W_mK = 0.375 },
+  { side = "top", box = [-11.7, 8.7, 11.7, 11.7], mm = 0.1, W_mK = 0.375 },
+  { side = "top", box = [-11.7, -8.7, -10.3, 8.7], mm = 0.1, W_mK = 0.375 },
+  { side = "top", box = [10.3, -8.7, 11.7, 8.7], mm = 0.1, W_mK = 0.375 },
+]

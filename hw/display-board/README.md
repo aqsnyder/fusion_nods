@@ -14,6 +14,7 @@ screen's supplies from 5 V. When a plug is pulled while the picture runs, it tak
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias), 100 ohm pairs on the back over L3 |
 | Checks (2026-12-25) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
 | kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.4 to 1.1 nH, supply drops 1 to 14 mV. Heat: see below |
+| `padheat.py`, [record](display-board.pads) | On the hottest day in the goggle, with a night picture, every part stays within what its maker allows. U7 comes nearest, *77* of 85 C: see [Heat](#heat) |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all ten cases, a pulled plug and a pulled cable among them; the store fills within its switch's limits, and an FPGA without its design can't start a screen, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 94 parts, all on the front |
 | kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check |
@@ -171,6 +172,9 @@ The converters lose about *0.5 W* on an all-white picture at full brightness, 0.
 
 The [calculation of the whole goggle](../../mechanical/heat/README.md) came later. It puts the pods *24 C* above still air with a night picture and *32 C* with an all-white one, so the
 last case would be *8 C* warmer. Before that the firmware dims the screens.
+
+On the hottest day, 49 C in still air, the pods stand at *74 C* with a night picture. Then U2 comes to *85 C*, and U7, the part nearest to its maker's limit, to *77* of 85 C. All white and not dimmed
+U7 would pass that limit, so the dimming keeps more than the screens from harm. [`padheat.py`](../tools/padheat.py) works that out, with the pads as they are, from `display-board.pads.toml`.
 
 The screen's aluminium carrier has three ribs that press soft pads (t-Global TG-A6200, 0.8 mm squeezed) on the bare back,
 behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.7 W/K*. The case takes a seventh of that,

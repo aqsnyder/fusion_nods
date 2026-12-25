@@ -90,7 +90,7 @@ dims the lights then, in the worst case to *half*, and does so before the therma
 
 Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
 of 56 x 15 mm. With nothing to touch, the charger would reach the 120 °C at which it slows itself down. So a soft pad under it leads the
-heat into the metal tray: *64 °C* in 35 °C air, simulated (D-72, Q-40). The charger stops after 12 h, so in the cold and at a weak supply it ends early: below 10 °C, with 0.3 A, after
+heat into the metal tray: *64 °C* in 35 °C air and *78 °C* on the hottest day, simulated (D-72, Q-40). The charger stops after 12 h, so in the cold and at a weak supply it ends early: below 10 °C, with 0.3 A, after
 *a third* of a charge, and at a computer's port of 500 mA, where the time counts half, at *70 %*. Unplugged and plugged in again it goes on.
 
 ### The battery cable and its plugs

@@ -15,6 +15,7 @@ MEC-6).
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
 | Checks (2026-12-25) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
+| `padheat.py`, [record](sensor-board.pads) | On the hottest day in the goggle, at Sony's highest currents, every part stays within what its maker allows. The sensor comes nearest, *84* of 85 °C: see [Heat](#heat) |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
 | Fab package (`kicad-fab-package` 0.3.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
 | Library (`kicad-part-importer --verify-3d`) | Every footprint's 3D model loads in KiCad |
@@ -24,7 +25,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 | Folder | What it holds |
 |---|---|
 | `assembly/` | From `kicad-assembly`: a drawing of each side, the pick list, and a page that marks a row's parts on the drawing |
-| `sensor-board.physics/`, `sensor-board.spice/` | The study records behind the figures below |
+| `sensor-board.physics/`, `sensor-board.pads/`, `sensor-board.spice/` | The study records behind the figures below |
 
 ## Circuit
 
@@ -100,6 +101,9 @@ The board gives off *1.0 W* at Sony's highest currents, and **it needs the camer
 
 The clamped case takes a guess for the joint. With the film and the gaps as drawn the [calculation of the whole goggle](../../mechanical/heat/README.md) puts the sensor
 only *5 °C* above the housing.
+
+On the hottest day, 49 °C in still air, the cell stands at *75 °C*. At Sony's highest currents the sensor's warmest land then comes to *84 °C*, and the sensor is made for 85. The flex connector
+comes to *80* of 85, U4 to *90* of 125 °C. [`padheat.py`](../tools/padheat.py) works that out from `sensor-board.pads.toml`.
 
 So never run it bare on the bench at full rate for long. In the goggle model the cell bears on the board's whole
 front face around the sensor, 189 mm2, through a 0.1 mm insulating thermal film. Don't leave the film out: there are live tracks under
