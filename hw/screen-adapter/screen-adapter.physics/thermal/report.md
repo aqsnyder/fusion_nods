@@ -8,7 +8,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |---|---|---|---|---|---|---|
 | White picture without end, on the bench at 30 C | 30 | 0.0866 | 38.1 | 8.1 | U2 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-24 09:42 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-24 09:58 UTC (the board file has changed since).
 
 ## White picture without end, on the bench at 30 C
 
@@ -22,7 +22,7 @@ No heat case has moved since the record of 2026-12-24 09:42 UTC (the board file 
 | Air | 30 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 38.1 °C, 8.1 K over the air, on F.Cu at (149.0, 98.5) mm, by `U2:4` |
 | Heat leaves by | the top face 0.0436 W, the bottom face 0.043 W |
-| Grid | 0.5 mm, 30209 nodes; on a 1 mm grid the hottest point is at 38.1 °C (-0.8 % of the rise) |
+| Grid | 0.5 mm, 29561 nodes; on a 1 mm grid the hottest point is at 38.1 °C (-0.8 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -47,7 +47,7 @@ No heat case has moved since the record of 2026-12-24 09:42 UTC (the board file 
 | `R1` | 36.9 |
 | `R5` | 36.8 |
 | `C3` | 36.5 |
-| `R2` | 36.2 |
+| `R2` | 36.3 |
 | `JP3` | 36.1 |
 | `C1` | 36.1 |
 | `C2` | 36.0 |
@@ -69,14 +69,14 @@ No heat case has moved since the record of 2026-12-24 09:42 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `8a578561db6d04083dbea4ed0d0aee350d689110dbbc7089d9c3e9b8accc7657` |
-| Board commit | `d5cd6ae85276da6a4d75884098ecffba31349039`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `30215b1a2079b8549c52ed22a7e897c3ba0477e9d0c537c76fe776db5fb6a945` |
+| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics all screen-adapter.kicad_pcb` |
-| Run at | 2026-12-24 09:58:05 UTC |
+| Command | `kicad-physics thermal screen-adapter.kicad_pcb` |
+| Run at | 2026-12-25 06:02:06 UTC |
 
 ## Reader notes
 

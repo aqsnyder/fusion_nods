@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T05:38:22Z",
+ "generated": "2026-12-25T06:01:51Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "c8f47fdb864428cb224c3249167bd5bbb5b2222388f42d4e3b14f29c2abb6492",
+  "sha256": "ccfc748248f3fdcca89ec24011ed2c98e654cacb5ad649fa968b6aa186a15f69",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "b8ff9b3860dace7e258145ea2514a4277fadf3b7",
+   "commit": "9bc8fa4a4ad00041738e79fbaf9682842fcdb75a",
    "dirty": true
   }
  },
@@ -244,7 +244,7 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-23T09:39:29Z",
+  "record": "2026-12-25T05:38:22Z",
   "board_changed": true,
   "heat": [
    {

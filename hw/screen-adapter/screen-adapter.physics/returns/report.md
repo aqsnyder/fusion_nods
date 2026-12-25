@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 35 layer changes need a return path (the nearest is 0.8 mm away at the median, 3.5 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-24 09:42 UTC (the board file has changed since).
+The same places are listed as in the record of 2026-12-24 09:58 UTC (the board file has changed since).
 
 ## F.Cu
 
@@ -43,13 +43,13 @@ The same places are listed as in the record of 2026-12-24 09:42 UTC (the board f
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `8a578561db6d04083dbea4ed0d0aee350d689110dbbc7089d9c3e9b8accc7657` |
-| Board commit | `d5cd6ae85276da6a4d75884098ecffba31349039`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `30215b1a2079b8549c52ed22a7e897c3ba0477e9d0c537c76fe776db5fb6a945` |
+| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all screen-adapter.kicad_pcb` |
-| Run at | 2026-12-24 09:58:05 UTC |
+| Command | `kicad-physics returns screen-adapter.kicad_pcb` |
+| Run at | 2026-12-25 06:02:08 UTC |
 
 ## Reader notes
 

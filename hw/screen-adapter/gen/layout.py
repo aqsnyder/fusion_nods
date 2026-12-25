@@ -266,7 +266,7 @@ def build(work):
         board.Add(fp)
         bd.fps[ref] = fp
         fp.Reference().SetVisible(False)
-        if ref.startswith('TP'):                         # this footprint has no reference on F.Fab, so move its own there
+        if ref.startswith('TP') or ref == 'JP3':         # these footprints have no reference on F.Fab, so move their own there
             fp.SetExcludedFromPosFiles(False)            # as its symbol says; kicad-fab-package lists it as not placed
             t = fp.Reference()
             t.SetLayer(pcbnew.F_Fab)
@@ -274,11 +274,11 @@ def build(work):
             t.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
             t.SetTextThickness(pcbnew.FromMM(0.08))
             t.SetVisible(True)
+        if ref.startswith('TP'):
             x, y = L.TESTPOINTS[c['value']] or spots.pop(0)
             L.place(fp, x, y, 0, 'F')
     missing = [r for r in bd.fps if r not in PLACE and not r.startswith('TP')]
     assert not missing, 'no place for %s' % ' '.join(missing)
-    bd.fps['JP3'].SetExcludedFromPosFiles(False)
     for ref, (x, y, rot, side) in PLACE.items():
         L.place(bd.fps[ref], x, y, rot, side)
     for ref in ('J1', 'J2'):                                  # grounds and shells: all the copper they can get

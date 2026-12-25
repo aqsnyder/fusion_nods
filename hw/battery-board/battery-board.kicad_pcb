@@ -4650,13 +4650,13 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, open")
 		(tags "solder jumper open")
 		(property "Reference" "JP1"
-			(at 2.350001 0.15 90)
-			(layer "F.SilkS")
+			(at 0 0 90)
+			(layer "F.Fab")
 			(uuid "26b4200d-cea4-515a-8bbb-05ee6c63a08d")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
@@ -9159,14 +9159,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "98c779a0-23c4-52c7-a550-80ca2b46d9a5")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -9242,14 +9241,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "ff305d68-0bdf-5747-bb32-d0c9fdb35313")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -9506,14 +9504,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "056ed793-c4a4-58a2-a243-cb4b0e0e58ba")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -12109,14 +12106,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "78617be0-b91d-52ca-8a53-4e7a2b86413a")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -12735,14 +12731,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP7"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "8ef67ca5-eff3-530a-af2f-ec27dd6e7126")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -15379,14 +15374,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP2"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "b225664a-800a-5d76-a29b-8f46d075eb6c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)
@@ -15462,14 +15456,13 @@
 		(descr "SMD test pad, 1.0 mm round, no silkscreen ring: KiCad's TestPoint_Pad_D1.0mm without the ring, so a net name fits beside it. No paste, no 3D body")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 1.4 180)
-			(layer "B.SilkS")
-			(hide yes)
+			(at 0 0 180)
+			(layer "B.Fab")
 			(uuid "bab47f33-f9e0-5c1c-9296-a6e225cb1ef1")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 				(justify mirror)
 			)

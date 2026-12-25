@@ -386,6 +386,13 @@ def build(work):
             fp.SetExcludedFromPosFiles(False)
         if fp.GetReference().startswith('W'):        # KiCad names a model for its wire pads and ships none
             fp.Models().clear()
+        if re.match(r'(JP|TP)\d', fp.GetReference()):        # and it wants to read each name on the drawing. These two have none on their Fab layer
+            t = fp.Reference()
+            t.SetLayer(pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab)
+            t.SetPosition(fp.GetPosition())
+            t.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
+            t.SetTextThickness(pcbnew.FromMM(0.08))
+            t.SetVisible(True)
     pcbnew.SaveBoard(L.PCB, board)
     print('%d footprints placed; board saved; DSN %s' % (len(bd.fps), 'written' if ok else 'FAILED'))
 
