@@ -60,7 +60,7 @@
  "02": {
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "f2f0f5b96770a16f"
+   "version": "7afde263b86ba203"
   },
   "docs/calibration.md": {
    "on": "2026-12-25",
@@ -120,7 +120,7 @@
  "04": {
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "f2f0f5b96770a16f"
+   "version": "7afde263b86ba203"
   },
   "docs/display-optics.md": {
    "on": "2026-12-25",
@@ -214,7 +214,7 @@
   },
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "f2f0f5b96770a16f"
+   "version": "7afde263b86ba203"
   },
   "docs/calibration.md": {
    "on": "2026-12-25",
@@ -258,7 +258,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2026-12-25",
-   "version": "74b64996dc36ce5a"
+   "version": "3a2bf1ae5b45022e"
   },
   "hw/led-boards/README.md": {
    "on": "2026-12-25",
@@ -266,7 +266,7 @@
   },
   "hw/lib/CHECKED.md": {
    "on": "2026-12-25",
-   "version": "81d162468fd5e787"
+   "version": "70aa0f9af00fe03d"
   },
   "hw/main-board/README.md": {
    "on": "2026-12-25",
@@ -444,6 +444,10 @@
   }
  },
  "13": {
+  "docs/boards.md#The frame that a board is held in": {
+   "on": "2026-12-25",
+   "version": "79ead3041219c9fd"
+  },
   "docs/mechanical.md": {
    "on": "2026-12-25",
    "version": "f0e16b9115288e15"
@@ -466,7 +470,7 @@
   },
   "hw/README.md#Every board goes through every tool": {
    "on": "2026-12-25",
-   "version": "9d9711078cca764a"
+   "version": "92fc0c558257c6d6"
   },
   "hw/main-board/README.md#Bring-up order": {
    "on": "2026-12-25",
@@ -585,7 +589,7 @@
  "H": {
   "docs/boards.md": {
    "on": "2026-12-25",
-   "version": "f2f0f5b96770a16f"
+   "version": "7afde263b86ba203"
   },
   "docs/calibration.md": {
    "on": "2026-12-25",

@@ -1,7 +1,7 @@
 +++
 title = "Making and building it"
 lead = "Twenty-eight parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
-reads = ["docs/mechanical.md", "docs/try-on.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/README.md#Every board goes through every tool", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)"]
+reads = ["docs/mechanical.md", "docs/try-on.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/README.md#Every board goes through every tool", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)", "docs/boards.md#The frame that a board is held in"]
 own_numbers = []
 +++
 ## The metal parts
@@ -134,6 +134,29 @@ Each board is powered alone first, with a limited current and without what it fe
 The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the two adapters for the bench, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Price, stock and state of every part were read on 23 December 2026. [Chapter 14](#c-14) says which parts are hard to get and which were swapped.
 
 Every board has an assembly drawing for each side and a pick list. A fab package was built from each as a trial, and every check of it passed.
+
+</div>
+</div>
+
+<div class="new"></div>
+
+<div class="split w57">
+<div>
+
+## The frame that the boards come in
+
+A fab's assembly line takes no board as small as these. It puts a frame round each one, joins the two by a few tabs, and cuts them apart at the end, or leaves that to whoever ordered.
+
+**Nothing may be left standing where the housing is close.** Beside the camera board there are 0.20 mm of room. A stub there would push the board out of its place, and the image sensor with it. So the order sheets name the places where a frame may hold each board.
+
+**The tabs are cut, not broken off.** Breaking bends the board, and ceramic capacitors crack from that. None stands nearer than 1.5 mm to a tab.
+
+A check looks at the places again whenever a part or an outline has moved.
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/boards/tabs.svg", "The goggle's five boards from the front, at one scale. Orange: where a frame may hold them. Red: edges that have to stay clear, with the room beside them in mm.", 5.6) }}
 
 </div>
 </div>
