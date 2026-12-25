@@ -295,16 +295,6 @@
    "stock": "203,130",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "ERJ-2RKF1102X": {
-   "checked": true,
-   "distributor": "DigiKey",
-   "distributor_pn": "P11.0KLCT-ND",
-   "price": {
-    "1": 0.031
-   },
-   "stock": "384,981",
-   "lifecycle": "Active, 19 weeks lead time"
-  },
   "ERJ-2RKF6042X": {
    "checked": true,
    "distributor": "DigiKey",
@@ -802,6 +792,16 @@
     "1": 0.27
    },
    "stock": "209,207",
+   "lifecycle": "Active, 24 weeks lead time"
+  },
+  "DFE252012F-2R2M=P2": {
+   "checked": true,
+   "distributor": "DigiKey",
+   "distributor_pn": "490-13055-1-ND",
+   "price": {
+    "1": 0.25
+   },
+   "stock": "102,060",
    "lifecycle": "Active, 24 weeks lead time"
   },
   "DFE252012F-4R7M=P2": {
