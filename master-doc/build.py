@@ -110,10 +110,10 @@ class Tools:
         self.figures, self.printing = 0, printing
         (OUT / "img").mkdir(parents=True, exist_ok=True)
 
-    def image(self, name, inches=9.7, crop=None):
+    def image(self, name, inches=9.7, crop=None, height=None):
         """Copy a picture for printing: no larger than it needs to be. Returns its address."""
         src = repo.path(name)
-        stamp = hashlib.sha256(src.read_bytes() + f"{inches:g} {crop}".encode()).hexdigest()[:10]
+        stamp = hashlib.sha256(src.read_bytes() + f"{inches:g} {crop} {height}".encode()).hexdigest()[:10]
         stem = f"{src.stem}-{stamp}"
         for kind in (".svg", ".png", ".jpg"):
             if (OUT / "img" / (stem + kind)).exists():
@@ -132,6 +132,8 @@ class Tools:
         im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im.convert("RGBA")).convert("RGB")
         if crop:
             im = im.crop([round(c * s) for c, s in zip(crop, im.size * 2)])
+        if height:
+            inches = min(inches, height * im.width / im.height)
         if im.width > inches * DPI:
             im = im.resize((round(inches * DPI), round(im.height * inches * DPI / im.width)), Image.LANCZOS)
         png, jpg = io.BytesIO(), io.BytesIO()
@@ -145,7 +147,8 @@ class Tools:
     def fig(self, name, caption="", inches=9.7, cls="", crop=None, height=None, link=None):
         self.figures += 1
         style = f' style="max-height:{height}in"' if height else ""
-        pic = f'<img src="{self.image(name, inches, crop)}" alt="{html.escape(re.sub("[*_`]", "", caption), quote=True)}"{style}>'
+        tall = height or (5.4 if "first" in cls else 6.55 if "page" in cls.split() else None)            # as style.css has it
+        pic = f'<img src="{self.image(name, inches, crop, tall)}" alt="{html.escape(re.sub("[*_`]", "", caption), quote=True)}"{style}>'
         if link:
             if link.startswith("assets/"):
                 repo.path(f"docs/{link}")
@@ -297,10 +300,10 @@ class Tools:
 
     def steps(self, unit, start=1, across=4):
         """The steps of building one unit, each with its picture."""
-        out = []
+        out, inches = [], (9.7 - 0.17 * (across - 1)) / across           # the page without the gaps between them, as style.css has it
         for i, s in enumerate(repo.build_steps(unit), start):
             still = f"docs/assets/img/steps/{unit}-{i:02d}.jpg"
-            pic = f'<img src="{self.image(still, 2.3)}" alt="">' if (ROOT / still).exists() else ""
+            pic = f'<img src="{self.image(still, inches)}" alt="">' if (ROOT / still).exists() else ""
             out.append(f'<li>{pic}<b>{i}. {html.escape(s["do"])}</b> {html.escape(s.get("say", ""))}</li>')
         return f'<ol class="steps" style="--across: {across}">{"".join(out)}</ol>'
 

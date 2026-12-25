@@ -204,7 +204,7 @@ Both flexes are made to be bent once. Before they are ordered, paper copies will
 
 One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9 V and minus 4.5 V.
 
-**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. A pulled plug doesn't break that order either: see the next page.
+**The screen can be damaged if they come in the wrong order.** A sequencer chip starts them in steps of 30 ms and takes them back in reverse, whatever the main board does. A pulled plug doesn't break that order either: see the next page. Until all three stand, the board holds the screen in reset, and the firmware speaks to it only after that (D-111).
 
 The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides. Three of them carry the supply (Q-59).
 
@@ -231,7 +231,7 @@ The battery plug can be taken off while the goggle runs, and a pod's own cable c
 - **2.7 ms later** the 5.9 V goes off.
 - **The 1.8 V stays about 5 ms longer** and goes last.
 
-Two capacitors on the board's two legs, 440 µF together, hold the charge for this. A switch keeps it from flowing back into the cable, and two small watch chips do the switching. No firmware takes part (D-71).
+Two capacitors on the board's two legs, 440 µF together, hold the charge for this. A switch keeps it from flowing back into the cable, and two small watch chips do the switching. No firmware takes part (D-71). At every start they fill gently, because the main board lets the 5.3 V rise slowly, in 15 ms (D-113).
 
 All ten simulated cases keep the order. In the tightest, a pod's cable pulled at the lowest voltage, the 1.8 V still stays 2.5 ms longer than the 5.9 V. What the screen draws in these milliseconds is stated nowhere: the simulation assumes 0.2 A.
 
@@ -260,7 +260,7 @@ It sits under the four 21700 cells in the pack and does four jobs.
 - **Charges** from any 5 V USB-C source at 1.5 A, which takes four cells about 8 h. A soft pad under the charger leads its heat into the metal case. The goggle can run meanwhile.
 - **Limits the cable** to 2.24 A, so a crushed cable on the helmet does no harm.
 
-A new board gives no output until its protection chip has been set up once with the maker's tool.
+**Its protection chip first has to learn this pack.** As delivered it keeps the pack off, and would cut the goggle off below 0 °C. A Raspberry Pi writes its 78 settings in (D-109).
 
 {{ plot("battery-board", "Charging at 1.5 A in the pack, soft pad to the tray, 35 °C outside", "Heat while charging in the closed pack, 35 °C outside, on the outer and the first inner copper layer. The hottest place: {result}. The table below shows what the pad is worth.", inches=4.0, crop=[0.035, 0.24, 0.5, 0.55]) }}
 {{ results("battery-board", ["thermal", "spice"]) }}
@@ -372,7 +372,7 @@ No part's footprint was taken on trust. Our own drawings of the unusual parts we
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/gateware/view-heat.jpg", "What the simulated chip sends to the left eye, seen through the eyepiece: heat in amber over low light. The scene is our own drawing: a boar at the fence, a deer at the edge of the wood, and in the middle, as a white point, the dot of a rifle's sight. Green: the signs for the wearer, all of them at once.", 6.2) }}
+{{ fig("docs/assets/img/gateware/view-heat.jpg", "What the simulated chip sends to the left eye, seen through the eyepiece: heat in amber over low light. The scene is our own drawing: a boar at the fence, a deer at the edge of the wood, and in the middle, as a white point, the dot of a rifle's sight. Green: the signs for the wearer, all of them at once.", 5.5) }}
 
 {{ fig("docs/assets/img/gateware/view-heat.jpg", "The signs, larger: battery with the hours left, the mode, what the heat is lined up for, and a warning that the goggle's own infrared light is on", 5.4, crop=(0.38, 0.868, 0.62, 0.912)) }}
 
@@ -474,7 +474,7 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/calibration/before-after.jpg", "What each eye sees of a made-up goggle, before and after it was corrected. Orange is the outline of the heat. The blue lines stand in the same place for both eyes.", 6.2) }}
+{{ fig("docs/assets/img/calibration/before-after.jpg", "What each eye sees of a made-up goggle, before and after it was corrected. Orange is the outline of the heat. The blue lines stand in the same place for both eyes.", 5.5) }}
 
 {{ page_table("docs/calibration.md", "What comes out", cls="tight") }}
 
@@ -584,32 +584,36 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 **Sixty times a second** it tells the FPGA how far each of 135 parts of each eye's night picture has moved, how long the cameras shall expose, and how bright the picture shall be. The buttons and all the rest wait for a pause in between.
 
-**The motion sensor's zero** wanders with its temperature. So the program learns it while the goggle is worn: what is left when all the wobbling of a head is averaged out must be the sensor's own.
-
 {{ page_table("docs/firmware.md", "How it was tried", nth=0, cls="tight") }}
 
 </div>
 <div>
 
+**The motion sensor's zero** wanders with its temperature. So the program learns it while the goggle is worn: what is left when all the wobbling of a head is averaged out must be the sensor's own.
+
 {{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
 
-### Sixteen mistakes came out, all corrected
+</div>
+</div>
 
+### The gravest of 24 mistakes that came out, all corrected
+
+<div class="two">
+
+- The screens would have stayed dark: the program spoke to them while their own boards still held them in reset.
 - The settings' flash would have been worn out after some 2,000 hours.
-- Erasing an old page of them held up everything for 22 ms.
 - One flash of light made the next picture ten times too dark.
 - Just after the start the battery's sign promised four times too many hours.
 - The cameras lost their supplies before they were asleep.
 - A nearly empty battery might have cut out. Now the lights dim in time.
 - The USB-C socket led any voltage to the thermal core, which takes 5.25 V.
 - The heat was wanted at a moment that FLIR gives only roughly.
-- The FPGA began to load before its supplies had stood for long enough.
-- The FPGA pushed a little current into the thermal core before that was on.
-- After a loose cable the heat could stay out of step for good.
-- In great cold its clock runs slow, and numbers for the picture came too late.
+- The FPGA began to load too early, and pushed a little current into the thermal core before that was on.
+- In great cold its clock runs slow, and numbers for the picture came too late. In the heat it would have run faster than it may.
+- A thermometer that may be 15 °C off would have darkened the screens on a warm night.
+- Two faults of the chip itself, on its maker's list, could have spoiled a start after a quick change of the battery.
 - Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a bouncing battery plug passed for the adapter.
 
-</div>
 </div>
 
 <div class="new"></div>
@@ -627,9 +631,7 @@ The commands that wake the screens, and most of the camera's, come from data she
 </div>
 <div>
 
-## Between the two chips
-
-The FPGA waits for the microcontroller at a few moments:
+## What the FPGA waits for
 
 {{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
 

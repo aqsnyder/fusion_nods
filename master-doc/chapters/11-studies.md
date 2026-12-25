@@ -93,7 +93,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Nine examples of what the studies and checks changed.
+Ten examples of what the studies and checks changed.
 
 <div class="split">
 <div>
@@ -108,10 +108,10 @@ Nine examples of what the studies and checks changed.
 
 **An early lens design was too good to be true.** Two of its elements overlapped by 1.9 mm half way to the rim. Every gap is now measured at four distances from the middle.
 
+**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
+
 </div>
 <div>
-
-**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
 
 **The lens could have touched the screen.** Turned all the way in, the first lens would have met the screen 0.2 mm before its stop. Now the stop comes first, with 0.19 mm of air left.
 
@@ -119,7 +119,9 @@ Nine examples of what the studies and checks changed.
 
 **The FPGA would have switched the cameras on by itself.** Until it is loaded, 0.4 s at every start, it pulls all of its lines up a little. That stands in its data sheet and in no simulation of ours. Now resistors on the camera boards hold against it, and the thermal core gets its supply first.
 
-**The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
+**The screens would have stayed dark.** Each screen's board holds it in reset until its supplies stand, as a rule for 130 ms. The program spoke to it after 125. That came out when the data sheet of every chip was read to its end. Now the board is quicker, and the program waits for longer.
+
+**The button board would overheat without a pad.** With both lights on it gives off about 1.0 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 
 {{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off: the current settles at 0.90 A and does not overshoot.", inches=4.7, height=1.8) }}
 
