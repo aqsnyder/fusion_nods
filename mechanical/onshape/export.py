@@ -4,6 +4,7 @@ KiCad boards with every component on them.
 
     python3 mechanical/onshape/export.py               # parts from Onshape, boards from hw/
     python3 mechanical/onshape/export.py --values      # after other values or part numbers on a board, and nothing else. No Onshape needed
+    python3 mechanical/onshape/export.py --copper      # the same after new tracks, when every part is where it was. Needs KiCad, no Onshape
     python3 mechanical/onshape/export.py --check       # is the file about the boards and the parts as they are now? No Onshape needed
 
 The viewer in docs/viewer/ and the exploded views and animations of mechanical/views/ are drawn from this file, so they need
@@ -12,9 +13,10 @@ picture of its real copper, solder mask and print, made by KiCad without the com
 picture of the flat flex laid along the fold.
 
 Another resistor or capacitor on the same pads can't be seen, only its value and its part number stand in the file. So --values writes those
-into the file as it is. It takes the board that the file was made from out of git's history, and stops when more than that has changed.
+into the file as it is. --copper also puts new pictures of the bare board on its faces. Both take the board that the file was made from out
+of git's history, and stop when more than that has changed.
 
-Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow; --values only git.
+Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow; --copper all but the first, --values only git.
 """
 import csv
 import hashlib
@@ -90,8 +92,8 @@ class Glb:
             self.known[key] = len(self.doc["materials"]) - 1
         return self.known[key]
 
-    def texture(self, jpeg):
-        self.doc.setdefault("images", []).append({"bufferView": self.view(jpeg), "mimeType": "image/jpeg"})
+    def texture(self, name, jpeg):
+        self.doc.setdefault("images", []).append({"name": name, "bufferView": self.view(jpeg), "mimeType": "image/jpeg"})
         self.doc.setdefault("samplers", [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}])
         self.doc.setdefault("textures", []).append({"source": len(self.doc["images"]) - 1, "sampler": 0})
         return len(self.doc["textures"]) - 1
@@ -152,6 +154,19 @@ def read(path):
     raw = path.read_bytes()
     n = struct.unpack("<I", raw[12:16])[0]
     return json.loads(raw[20:20 + n]), raw[28 + n:]
+
+
+def exchange(doc, data, new):
+    """The file's data with other bytes in some of its views. new: {number of the view: bytes}."""
+    out = bytearray()
+    for i, v in enumerate(doc["bufferViews"]):
+        raw = new.get(i, data[v["byteOffset"]:v["byteOffset"] + v["byteLength"]])
+        out += bytes(-len(out) % 4)
+        v["byteOffset"], v["byteLength"] = len(out), len(raw)
+        out += raw
+    out += bytes(-len(out) % 4)
+    doc["buffers"] = [{"byteLength": len(out)}]
+    return bytes(out)
 
 
 # ---------------------------------------------------------------- parts from Onshape
@@ -431,7 +446,7 @@ def main():
             body = np.vstack([p for ref, p, *_ in fit.pieces(tmp / b / f"{b}.glb") if ref == "board"])
             outline[b] = body.min(0)[:2], body.max(0)[:2]
     print("  drawn: " + ", ".join(f"{b} {len({r for r, *_ in s}) - 1} components" + (f" (no 3D model: {', '.join(missing[b])})" if missing[b] else "") for b, s in solid.items()))
-    texture = {q: glb.texture(j) for q, j in skins.items()}
+    texture = {q: glb.texture(" ".join(q), j) for q, j in skins.items()}
 
     def pads(name, ref, move):
         """Where the pads of a connector are in the sensor head, and the way from a flex in it to the board."""
@@ -555,17 +570,19 @@ def stale(doc):
     return [(p, then.get(p)) for p in sorted({*then, *now}) if then.get(p) != now.get(p)]
 
 
-def values_only():
+def renew(copper):
+    """--values and --copper: what is new on a board, into the file as it is."""
+    import tempfile
     sys.path.insert(0, str(ROOT / "hw/tools"))
     import onlyvalues
     doc, data = read(OUT)
-    changed = []
+    changed, pictures = [], {}
     for path, then in stale(doc):
         if not path.endswith(".kicad_pcb") or then is None or not (ROOT / path).exists():
             sys.exit(f"{path} has changed: run export.py")
-        why = onlyvalues.refused(path, lambda raw: digest(path, raw) == then)
+        why = onlyvalues.refused(path, lambda raw: digest(path, raw) == then, onlyvalues.shape if copper else onlyvalues.plain)
         if why:
-            sys.exit(f"{path}: {why}: run export.py")
+            sys.exit(f"{path}: {why}: run export.py" + ("" if copper else ", with --copper if every part is where it was"))
         name, count = path.split("/")[1], 0
         known = values(name)
         for node in doc["nodes"]:
@@ -575,12 +592,15 @@ def values_only():
                         new = dict(zip(("value", "mpn"), known[part["name"]]))
                         count += new != part["extras"]
                         part["extras"] = new
+        if copper:
+            with tempfile.TemporaryDirectory() as tmp:
+                pictures |= {next(im["bufferView"] for im in doc["images"] if im["name"] == f"{name} {side}"): skin(name, side, pathlib.Path(tmp)) for side in ("top", "bottom")}
         changed.append(f"{name} ({count})")
         for extras in (doc["extras"], doc["scenes"][0]["extras"]):
             extras["made_from"][path] = digest(path)
     if changed:
-        write(OUT, doc, data)
-    print(f"{OUT.relative_to(ROOT)}: " + (f"new values written: {', '.join(changed)}" if changed else "up to date"))
+        write(OUT, doc, exchange(doc, data, pictures))
+    print(f"{OUT.relative_to(ROOT)}: " + (f"new {'pictures and ' if copper else ''}values written: {', '.join(changed)}" if changed else "up to date"))
 
 
 def check():
@@ -590,4 +610,4 @@ def check():
 
 
 if __name__ == "__main__":
-    check() if "--check" in sys.argv else values_only() if "--values" in sys.argv else main()
+    check() if "--check" in sys.argv else renew("--copper" in sys.argv) if {"--copper", "--values"} & {*sys.argv} else main()

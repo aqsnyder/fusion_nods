@@ -31,7 +31,7 @@ Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought 
 is answered with `402`. How many are left stands in Onshape under My account, Developer. The count starts over with the account's own year, not with the calendar's
 ([Onshape's forum](https://forum.onshape.com/discussion/31371/api-request-count-reset-date)). Until then nothing here that reads or changes the model can run: `model.py`, `layout.py push`,
 `fit.py`, `boards.py`, `section.py`, `photo.py`, `worn.py`, `machining.py`, `export.py`, and `seal.py`, `strength/`, `heat/`. What works on the exported files goes on: `helmet.py`, `tryon.py`, `aim.py`, the pictures,
-`export.py --values` and every `--check`. Work in the browser isn't counted.
+`export.py --values`, `export.py --copper` and every `--check`. Work in the browser isn't counted.
 
 Since then the scripts ask through [`calls.py`](onshape/calls.py). What one of them has read of the model is kept for the others until somebody changes the model, `machining.py` fetches only the parts that have
 changed, and each script says at its end how many calls it took. That was tried on a made-up Onshape only, because the real one didn't answer any more.
@@ -87,6 +87,7 @@ stand for the first camera ([`camera-stand/`](camera-stand/README.md)). The 3D v
 ```bash
 python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
 python3 mechanical/onshape/export.py --values  # after other values or part numbers on a board and nothing else: writes them into the file as it is. Needs only git's history
+python3 mechanical/onshape/export.py --copper  # after new tracks, when every part is where it was: puts new pictures on the board's faces too. Needs KiCad
 python3 mechanical/onshape/export.py --check   # is it about the parts and boards as they are now? Needs neither
 cd mechanical/views && npm ci                  # once
 node draw.mjs                                  # exploded and cut views, docs/assets/img/exploded/, half a minute
@@ -110,7 +111,7 @@ node draw.mjs --check                          # which pictures and films are ol
 | `stage.js`, `labels.js` | How everything is drawn |
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
-After a change to the model or a board: run `export.py` (`--values` where that is enough), `helmet.py --check`, `tryon.py`, `bambu.py try-on`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
+After a change to the model or a board: run `export.py` (`--values` or `--copper` where that is enough), `helmet.py --check`, `tryon.py`, `bambu.py try-on`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
 `draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example).
 
 ## Left for the next version
