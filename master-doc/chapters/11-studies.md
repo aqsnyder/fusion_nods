@@ -53,7 +53,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
 - **Vibration:** the goggle first rings at 141 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
-- **Heat of the whole goggle:** 2.3 million cells. The screens stand 24.1 °C above still air, the image sensors 28.6 °C.
+- **Heat of the whole goggle:** 2.3 million cells. The screens stand 24.6 °C above still air, the image sensors 29.5 °C.
 
 ## Both eyes and the heat in line
 
@@ -68,15 +68,15 @@ The files of all studies are in the project's repository, next to the boards and
 
 - **Eyepiece:** four designs, traced in two programs that agree to 0.0004 µm.
 - **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
-- **Infrared light:** beam, range and eye safety worked out from the makers' figures.
+- **Infrared light:** beam, range and eye safety, from the makers' figures.
 - **Near things:** what is sharp at which distance, through the open window, the small hole and the near lens ([chapter 5](#c-05)).
-- **Light at night:** electrons in a pixel, of our camera, others and an image tube ([chapter 5](#c-05)), tried on what people could read through real goggles ([chapter 10](#c-10)).
+- **Light at night:** electrons in a pixel, of our camera, others and an image tube, tried on what people could read through real goggles ([chapter 10](#c-10)).
 
 ## Inside the FPGA
 
-- **Picture path:** both eyes, each kind of lens, by day and by starlight, against an exact calculation: no pixel missing, half a brightness step off.
+- **Picture path:** both eyes, each kind of lens and core, by day and by starlight, against an exact calculation: no pixel missing, half a brightness step off.
 - **Noise reduction and longer exposures:** bit for bit as calculated, also when the memory chip stops.
-- **What a camera sends,** row for row by Sony's data sheet, also when it stops, loses a row or is missing.
+- **What a camera sends,** row for row by Sony's data sheet, also when it stops, loses a row or is missing. And a thermal core that answers early or late.
 - **Slow lines:** cameras, screens and lights switched on and set up, with parts that don't answer.
 - **Size:** 66 % of the chip's logic, 80 % of its memory blocks ([chapter 7](#c-07)).
 
@@ -93,12 +93,12 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Seven examples of what the studies and checks changed.
+Eight examples of what the studies and checks changed.
 
 <div class="split">
 <div>
 
-**The core converter would have run at 114 °C.** The first housing touched only the FPGA. The heat study showed the converter beside it far too hot. The housing now reaches down to five chips, and the hottest place is at 85 °C.
+**The core converter would have run at 115 °C.** The first housing touched only the FPGA. The heat study showed the converter beside it far too hot. The housing now reaches down to five chips, and the hottest place is at 92 °C.
 
 {{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 
@@ -114,6 +114,8 @@ Seven examples of what the studies and checks changed.
 **The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
 
 **The lens could have touched the screen.** Turned all the way in, the first lens would have met the screen 0.2 mm before its stop. Now the stop comes first, with 0.19 mm of air left.
+
+**The thermal core would not have got its voltage.** While its shutter moves it takes 1.03 A. The main board was laid out for 0.7 A, and 3.08 V would have arrived where the core needs 3.14. Now 3.25 V do.
 
 **The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 

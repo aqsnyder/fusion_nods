@@ -10,7 +10,7 @@ own_numbers = ["2 °"]
 
 ## The way of a picture
 
-**1. Seeing.** Each low-light camera reads its sensor 60 times a second, row by row, as far as the screens show it. At night it adds four neighbouring pixels into one, which makes the picture calmer. On a dark night, while the head is still, it can also gather light for two or four times as long. The thermal core sends its picture at the same rhythm, because the chip gives all three the same starting signal.
+**1. Seeing.** Each low-light camera reads its sensor 60 times a second, row by row, as far as the screens show it. At night it adds four neighbouring pixels into one, which makes the picture calmer. On a dark night, while the head is still, it can also gather light for two or four times as long. The chip starts the thermal core at the same rhythm, and measures how long it takes to answer, so that the heat comes just in time.
 
 **2. Correcting and scaling.** As each row arrives, the chip takes out the sensor's flaws. At night it also averages the last pictures, each moved to where the head has turned since. Then it looks up where every pixel has to go on the screen. The lens in front of the eye stretches the picture a little, and this step undoes it. It also takes out what sits crooked in this one goggle, so that both eyes and the heat line up ([chapter 7](#c-07)). In the simulation no more than 63 rows are held back at any place, never a whole picture.
 
@@ -18,13 +18,13 @@ own_numbers = ["2 °"]
 
 **4. Showing.** The rows go straight to the two screens, which run in step with the cameras. [Chapter 7](#c-07) shows what comes out.
 
-If the thermal core is off, still starting or taking its reference picture, the low-light picture carries on without it. And if a low-light camera fails, both eyes still get the heat.
+If the thermal core is off, starting or taking its reference picture, low light carries on without it. If a low-light camera fails, both eyes still get the heat.
 
 A second, much smaller chip minds everything that is not a pixel: the buttons, the exposure, the battery, and switching off when the goggle is flipped up.
 
 ## Why no computer
 
-A small computer would collect a whole picture, work on it, and then wait for the screen's next refresh: 35-70 ms, or 25-30 ms with much care, at 5-10 W. Here the pixels never stop. That takes a programmable chip, an FPGA, and more work to design, but the delay drops to a fraction of a millisecond plus the screen's own.
+A small computer would collect a whole picture, work on it, and then wait for the screen's next refresh: 35-70 ms, or 25-30 ms with much care, at 5-10 W. Here the pixels never stop. That takes a programmable chip, an FPGA, and more work, but the delay drops to a fraction of a millisecond plus the screen's own.
 
 {{ draw("latency", "Delay from light in to light out. Design figures; a test rig with a flashing light and a light sensor will replace them with measurements.") }}
 

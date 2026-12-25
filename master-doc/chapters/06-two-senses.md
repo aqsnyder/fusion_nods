@@ -24,15 +24,13 @@ The price is sharpness by day: 20 pixels per degree instead of 37, and 3.5° at 
 
 ## Heat: Teledyne FLIR Boson+ 640
 
-A thermal camera of 36 g, lens included, that needs no cooling. It looks out through a window of germanium, which heat passes and water doesn't. It sends 640 x 512 pixels of heat 60 times a second, each about 8 ms old when it leaves the core. The older Boson needs 24-25 ms.
+A thermal camera of 36 g, lens included, that needs no cooling. It looks out through a window of germanium, which heat passes and water doesn't. It sends 640 x 512 pixels of heat 60 times a second.
 
 {{ page_table("docs/thermal.md", "Chosen parts", cls="tight") }}
 
-### Prove it on a cheap one first
+**A cheap one comes first.** The Boson+ has no spare. A used Boson 320 has the same connector and signals, so supply, signal levels and timing are measured on that. Its lens may be 13.8 mm long at most, or the FPGA can't hold enough of its rows (D-102).
 
-The Boson+ has no spare. Every core of the family has the same connector and signals, so the electronics are first tried on a used Boson 320 for $340-380. Only when its supply, its signal levels and its timing have been measured does the $5,580 core go near the boards.
-
-What the stand-in can't show is the short delay, and how well the two pictures line up at the edges, because its lens is narrow.
+**No core works with our FPGA as it leaves the factory.** FLIR's own app changes two settings, once, and calibrates it behind the goggle's window (D-101). When its picture comes FLIR says only roughly, so the goggle measures it (D-103).
 
 </div>
 </div>

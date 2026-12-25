@@ -74,7 +74,7 @@ The FPGA and the microcontroller each have a twin that fits the same pads, in ca
 
 The FPGA and the memory can be damaged if their supplies come in the wrong order. So each step waits for the one before in hardware, and the firmware only gives the start.
 
-Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off.
+Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off. While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
 
 {{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place: {result}. {limit} is allowed.", inches=4.7) }}
 
@@ -387,15 +387,15 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It is right.** Half a brightness step of 255 off, no pixel missing. Everything is within 0.15 mrad of its place on average, and at the left and right edge within 1.
 
-**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When a camera stops, its eye still gets the heat, and the other eye loses nothing (D-99). When the memory chip stops, the night picture is only noisier.
+**It holds up.** When the thermal core stops, the heat goes and the low-light picture stays as it was. When its picture comes too early or late, the goggle moves its start (D-103). When a camera stops, its eye still gets the heat, and the other eye loses nothing (D-99). When the memory chip stops, the night picture is only noisier.
 
 **Is the chip fast enough?** Only its maker's tool can say (Q-15).
 
 ### What it changed
 
-- **The main board's clock** is 27 MHz instead of 25. From 25 the FPGA can't make the cameras' 148.5 MHz in one step.
+- **The main board's clock** is 27 MHz instead of 25 ([chapter 11](#c-11)).
 - **The memory chip is out of the picture's way.** The FPGA holds up to 63 camera rows and 96 thermal rows itself.
-- **The screens have to be drawn slowly,** without long pauses between two pictures. That is the first thing to try on a real one (Q-86).
+- **The screens have to be drawn slowly,** without long pauses. That is the first thing to try on a real one (Q-86).
 - **The cameras have to sit straight,** to 1.5°. A camera that is turned needs more rows than the chip has room for.
 - **Cameras and screens keep step.** By the lens, the cameras read fewer rows (D-93) or the screens show fewer (D-98). So most lenses from 5 to 8 mm fit.
 
@@ -562,7 +562,7 @@ The goggle is sealed, so new software comes in through the battery's socket. The
 
 **A small first design in the FPGA** opens the way to its flash memory, which nothing else can reach, and then has it load the big design (D-90). It lies in a part of the memory that is locked while anything is written.
 
-**A program alone takes 3.4 seconds,** a new design for the FPGA 2.7 to 5.2 minutes, most of it on the socket's two data lines.
+**A program alone takes 3.5 seconds,** a new design for the FPGA 2.7 to 5.2 minutes, most of it on the socket's two data lines.
 
 **All of it is simulated,** with the real program of the loader, of the adapter and of the computer. Next it has to be tried on a development kit (Q-97).
 
@@ -593,23 +593,26 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 {{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
 
-### Eleven mistakes came out, all corrected
+### Fourteen mistakes came out, all corrected
 
-- The settings were written into the flash every six seconds. After some 2,000 hours that would have worn it out.
-- Erasing an old page of them held up everything for 22 ms, longer than a picture.
-- A single flash of light, such as a shot, made the next picture ten times too dark.
+- The settings were written into the flash every six seconds. That would have worn it out after some 2,000 hours.
+- Erasing an old page of them held up everything for 22 ms.
+- One flash of light made the next picture ten times too dark.
 - Just after the start the battery's sign promised four times too many hours.
-- The cameras lost their signals and supplies while they were awake, which Sony's data sheet rules out. Now they fall asleep first.
-- With both infrared lights on full and a nearly empty battery, the pack might have cut it off. Now they dim in time.
-- In great cold its clock runs slow, and the last numbers for each picture came too late. Now it keeps time by the FPGA's pictures.
-- Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a battery whose plug bounces could be taken for the adapter.
+- The cameras lost their supplies before they were asleep.
+- On a nearly empty battery the pack might have cut it off. Now the infrared lights dim in time.
+- The USB-C socket led any voltage to the thermal core, which takes 5.25 V.
+- The heat was wanted at a moment that FLIR gives only roughly.
+- After a loose cable the heat could stay out of step for good.
+- In great cold its clock runs slow, and numbers for the picture came too late.
+- Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a bouncing battery plug passed for the adapter.
 
 </div>
 </div>
 
 <div class="new"></div>
 
-<div class="split">
+<div class="split w48">
 <div>
 
 ## What still has to be written

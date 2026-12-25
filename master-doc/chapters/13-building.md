@@ -123,7 +123,7 @@ Each board is powered alone first, with a limited current and without what it fe
 
 The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the two adapters for the bench, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Price, stock and state of every part were read on 23 December 2026. [Chapter 14](#c-14) says which parts are hard to get and which were swapped.
 
-Every board has an assembly drawing for each side and a pick list. A fab package was built from each as a trial, and every check of it passed but an optional one: on the fab's own drawing of five boards the names of some parts are missing. That is mended with their next change.
+Every board has an assembly drawing for each side and a pick list. A fab package was built from each as a trial, and every check of it passed but an optional one: on the fab's own drawing of three boards the names of some parts are missing. That is mended with their next change.
 
 </div>
 </div>
