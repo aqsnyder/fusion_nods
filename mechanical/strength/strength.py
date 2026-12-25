@@ -22,6 +22,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "mechanical/onshape")]
+import calls                                                # noqa: E402
 import layout                                               # noqa: E402
 import seal                                                 # noqa: E402
 
@@ -54,7 +55,8 @@ def unit(key):
     solids = seal.parts(key)
     if key == "head":                                       # seal.parts puts the cameras at the end, left first
         n = sum(1 for name, _ in solids if name == "Camera cell")
-        per = sum(1 for name, _ in seal.model.solids(layout.session(), seal.model.elements(layout.session()), "camera"))
+        call = calls.session()
+        per = sum(1 for name, _ in seal.model.solids(call, seal.model.elements(call), "camera"))
         solids = solids[:-n * per] + [(f"{side} camera", s) for i, side in enumerate(("left", "right")) for _, s in solids[len(solids) - (2 - i) * per:len(solids) - (1 - i) * per]]
     solids = [(n, s) for n, s in solids if not n.startswith(BOLTED)]
     cells, lo = seal.fill(solids, exact=True)
@@ -290,7 +292,7 @@ def picture(part, path):
 # ---------------------------------------------------------------- knocks
 def weight(*keys):
     """Grams and centre of mass (x, ahead, up) of a unit, or of the whole goggle at the mount."""
-    call, v = layout.session(), layout.evaluate()
+    call, v = calls.session(), layout.evaluate()
     els, total, first = seal.model.elements(call), 0, np.zeros(3)
     for key in keys:
         name, _ = seal.model.STUDIOS[key]
@@ -305,7 +307,7 @@ def weight(*keys):
 def cells_of(names):
     """A few parts of the head unit in cells, for Beside."""
     seal.CELL = CELL
-    call = layout.session()
+    call = calls.session()
     solids = [(n, s) for n, s in seal.model.solids(call, seal.model.elements(call), "head") if n.startswith(names)]
     cells, lo = seal.fill(solids, exact=True)
     return cells, lo, [n for n, _ in solids], [s for _, s in solids]

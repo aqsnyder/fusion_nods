@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """What a shop needs for each part to make: mechanical/parts/FN-1xx.step, and for the metal ones a drawing beside it, FN-1xx.pdf.
 
-    python3 mechanical/onshape/machining.py            # all of them
-    python3 mechanical/onshape/machining.py FN-121     # one
-    python3 mechanical/onshape/machining.py --keep ... # draw again from the STEP files already there
+    python3 mechanical/onshape/machining.py            # those that have changed in Onshape since they were made last
+    python3 mechanical/onshape/machining.py FN-121     # this one, if it has changed
+    python3 mechanical/onshape/machining.py --all ...  # whether it has changed or not
+    python3 mechanical/onshape/machining.py --keep ... # draw again from the STEP files already there; no Onshape needed
 
 The STEP file is the geometry. The drawing carries what a STEP file can't: threads, fits, the sizes that matter with their
 tolerances, the finish and what to keep bare. Every hole on a drawing is found in the STEP file, and the run stops when a
 hole has no entry here, or an entry has no hole. Cast and printed parts get the STEP file alone. Needs Onshape access, OCP (pip install cadquery-ocp-novtk==7.9.3.1) and
 Chromium for the PDF: chromium, or the command in CHROMIUM.
 """
-import math
+import hashlib
+import json
 import os
 import pathlib
 import re
@@ -18,13 +20,14 @@ import shlex
 import subprocess
 import sys
 import tempfile
-import time
 from concurrent.futures import ThreadPoolExecutor
 
+import calls
 import layout
 import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
+MADE = OUT / "made-from.json"                       # which shape of each part in Onshape its STEP file and its drawing were made from
 REV, DATE, MODEL = "0.1", "2026-12-23", "v0.14"
 MATERIAL = {"6061": ("Aluminium 6061-T6", 2.70), "7075": ("Aluminium 7075-T651", 2.81)}
 FINISH = "Fine bead blast, black hard anodise (MIL-A-8625 type III, class 2), 0.025 thick"
@@ -681,29 +684,44 @@ PARTS = {  # number: (name, studio, how to draw it, sheet size, scale, and the m
 PLAIN = {"FN-105": "pod", "FN-109": "head", "FN-114": "head", "FN-140": "head", "FN-141": "head"}
 
 
-def fetch(numbers):
-    """The parts' STEP files, from Onshape."""
-    import requests
-    call = layout.session()
+def shape(part, body):
+    """A checksum of a part as Onshape describes it: its name, its material, and every face, edge and corner to 0.1 um. The numbers that Onshape gives to faces and edges are left out,
+    because they can change while the part doesn't."""
+    def plain(x):
+        if isinstance(x, dict):
+            return {k: plain(v) for k, v in sorted(x.items()) if k not in ("id", "loops", "vertices", "faceProperties", "appearancePropertyNodeId", "decalIdToDecal")}
+        return [plain(v) for v in x] if isinstance(x, list) else round(x, 7) + 0.0 if isinstance(x, float) else x
+    rows = sorted(json.dumps(plain(x)) for what in ("faces", "edges", "vertices") for x in body[what])
+    return hashlib.sha256("\n".join([part["name"], (part.get("material") or {}).get("displayName", ""), *rows]).encode()).hexdigest()
+
+
+def note(made, what, n, shape):
+    made[what][n] = shape
+    MADE.write_text(json.dumps({k: dict(sorted(v.items())) for k, v in made.items()}, indent=1) + "\n")
+
+
+def fetch(numbers, made, every=False):
+    """The STEP files of those parts that have changed since theirs was made, from Onshape."""
+    call = calls.session()
     els = model.elements(call)
-    studio = {n: PLAIN.get(n) or PARTS[n][1] for n in numbers}
-    ids = {key: {p.get("partNumber"): p["partId"] for p in call("GET", f"/parts{model.BASE}/e/{els[model.STUDIOS[key][0]]}")} for key in set(studio.values())}
-
-    def one(n):
-        eid = els[model.STUDIOS[studio[n]][0]]
-        t = call("POST", f"/partstudios{model.BASE}/e/{eid}/translations", {"formatName": "STEP", "partIds": ids[studio[n]][n], "storeInDocument": False, "stepVersionString": "AP242"})
-        while t["requestState"] == "ACTIVE":
-            time.sleep(1.5)
-            t = call("GET", f"/translations/{t['id']}")
-        r = requests.get(f"{layout.API}/documents/d/{layout.DOC}/externaldata/{t['resultExternalDataIds'][0]}", timeout=120, headers={"Accept": "application/octet-stream", "Authorization": "Basic x"})
-        r.raise_for_status()
-        stamp, path = re.compile(rb"time_stamp \*/ '[^']*'"), OUT / f"{n}.step"
-        if not path.exists() or stamp.sub(b"", path.read_bytes()) != stamp.sub(b"", r.content):      # leave an unchanged part's file alone
-            path.write_bytes(r.content)
-
+    now = {}
+    for key in sorted({PLAIN.get(n) or PARTS[n][1] for n in numbers}):
+        eid = els[model.STUDIOS[key][0]]
+        bodies = {b["id"]: b for b in call("GET", f"/partstudios{model.BASE}/e/{eid}/bodydetails")["bodies"]}
+        now |= {p["partNumber"]: (eid, p["partId"], shape(p, bodies[p["partId"]])) for p in call("GET", f"/parts{model.BASE}/e/{eid}") if p.get("partNumber") in numbers}
+    changed = [n for n in numbers if every or made["STEP file"].get(n) != now[n][2] or not (OUT / f"{n}.step").exists()]
+    with ThreadPoolExecutor(6) as pool:                         # first all the orders, because Onshape works on many at once
+        jobs = list(pool.map(lambda n: call("POST", f"/partstudios{model.BASE}/e/{now[n][0]}/translations",
+                                            {"formatName": "STEP", "partIds": now[n][1], "storeInDocument": False, "stepVersionString": "AP242"}), changed))
+        jobs = list(pool.map(call.finished, jobs))
     OUT.mkdir(exist_ok=True)
-    with ThreadPoolExecutor(6) as pool:
-        list(pool.map(one, numbers))
+    for n, job in zip(changed, jobs):
+        raw = call.content(f"/documents/d/{layout.DOC}/externaldata/{job['resultExternalDataIds'][0]}")
+        stamp, path = re.compile(rb"time_stamp \*/ '[^']*'"), OUT / f"{n}.step"
+        if not path.exists() or stamp.sub(b"", path.read_bytes()) != stamp.sub(b"", raw):       # leave an unchanged part's file alone
+            path.write_bytes(raw)
+        note(made, "STEP file", n, now[n][2])
+    print(f"{len(changed)} of {len(numbers)} parts have changed")
 
 
 def draw(n):
@@ -719,12 +737,16 @@ def draw(n):
 
 
 def main(*args):
-    keep = "--keep" in args
-    numbers = [a for a in args if a != "--keep"] or [*PARTS, *PLAIN]
-    if not keep:
-        fetch(numbers)
+    numbers = [a for a in args if not a.startswith("--")] or [*PARTS, *PLAIN]
+    made = json.loads(MADE.read_text()) if MADE.exists() else {"STEP file": {}, "drawing": {}}
+    if "--keep" not in args:
+        fetch(numbers, made, "--all" in args)
+        numbers = [n for n in numbers if "--all" in args or made["drawing"].get(n) != made["STEP file"][n]]       # also one whose drawing did not succeed last time
     for n in numbers:
-        print(draw(n), PARTS[n][0]) if n in PARTS else print(n, "STEP only")
+        if n in PARTS:
+            print(draw(n), PARTS[n][0])
+            if n in made["STEP file"]:
+                note(made, "drawing", n, made["STEP file"][n])
 
 
 if __name__ == "__main__":

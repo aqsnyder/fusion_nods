@@ -28,9 +28,13 @@ Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought 
 [`bom/goggle-parts.csv`](../bom/goggle-parts.csv). A bought part's density is set to give its catalogue mass.
 
 **Onshape counts what programs ask of it,** and allows [so many calls a year](https://onshape-public.github.io/docs/auth/limits). On 2026-12-25 the scripts here had used them up: since then every call for the document
-is answered with `402`. How many are left and when the count starts over stands in Onshape under My account, Developer. Until then nothing here that reads or changes the model can run: `model.py`, `layout.py push`,
+is answered with `402`. How many are left stands in Onshape under My account, Developer. The count starts over with the account's own year, not with the calendar's
+([Onshape's forum](https://forum.onshape.com/discussion/31371/api-request-count-reset-date)). Until then nothing here that reads or changes the model can run: `model.py`, `layout.py push`,
 `fit.py`, `boards.py`, `section.py`, `photo.py`, `worn.py`, `machining.py`, `export.py`, and `seal.py`, `strength/`, `heat/`. What works on the exported files goes on: `helmet.py`, `tryon.py`, `aim.py`, the pictures,
-`export.py --values` and every `--check`. Work in the browser isn't counted. Before the next version the scripts should keep what they have fetched, and count.
+`export.py --values` and every `--check`. Work in the browser isn't counted.
+
+Since then the scripts ask through [`calls.py`](onshape/calls.py). What one of them has read of the model is kept for the others until somebody changes the model, `machining.py` fetches only the parts that have
+changed, and each script says at its end how many calls it took. That was tried on a made-up Onshape only, because the real one didn't answer any more.
 
 ## Trying a change
 
@@ -55,17 +59,19 @@ python3 export.py                              # the 3D file, which the next two
 python3 ../helmet/helmet.py --check            # does it fit on the helmet? helmet/README.md
 python3 ../aiming/aim.py --check               # a rifle with a red dot in front of it: aiming/README.md
 python3 ../try-on/tryon.py                     # the printed goggle's files; then ../try-on/bambu.py: try-on/README.md
-python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
 python3 ../strength/strength.py                # does it hold? strength/README.md, seven minutes
 python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour
 python3 layout.py version "v0.14" "what changed"
 python3 boards.py v0.14                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
+python3 machining.py                           # STEP files and drawings of the parts to make that have changed, in mechanical/parts/
 python3 fit.py place ui-board                  # a KiCad board into the assembly; again after a change to it
-python3 machining.py                           # STEP files and drawings of the parts to make, in mechanical/parts/
+python3 worn.py                                # the assembly "Goggle on the helmet"; "worn.py flip 130" turns it up
 python3 photo.py                               # docs/assets/img/goggle-render.png, and goggle-open.png with the covers off
 ```
+
+`push`, `assemble`, `pose`, `fit.py place`, `worn.py` and `photo.py` change the model, if only for a picture. All that run between two of these share what they have read, so run the others in a row.
 
 `clash`, `walls`, `seal.py`, `together.py`, `section.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
 `fit.py` KiCad 10, `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium, and `photo.py` `Pillow` and the Liberation fonts. All but
