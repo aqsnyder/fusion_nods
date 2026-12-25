@@ -187,7 +187,9 @@ def studies(folder):
             add("Fast signals over an unbroken plane", f"{x['track_mm'] / 1000:.1f} m of track, {share:.0f} % without a plane, {x['listed']} faults", f"{x['max_listed']} faults" if x.get("max_listed") is not None else "", x["status"] == "ok", plots[0] if plots else None)
     pads = f"hw/{folder}/{folder}.pads"                      # heat with soft pads, by hw/tools/padheat.py
     for x in data(f"{pads}/summary.json")["heat"] if (ROOT / pads).is_dir() else []:
+        near = x["makers"][0]                                # the part that comes nearest to what its maker allows, or stands above it
         out.append({"kind": "thermal", "name": x["name"], "result": f"{x['hottest_C']:.0f} °C at {x['hottest']['near']}, {x['heat_W']:.1f} W",
+                    "also": f"{near['ref']} at {near['C']:.0f} °C, {near['max_C']:g} allowed",
                     "limit": f"{x['max_C']:g} °C" if x.get("max_C") else "", "passed": x["status"] == "ok", "plot": f"{pads}/{x['plot']}", "record": pads})
     bus = f"hw/{folder}/{folder}.membus"                     # the lines to a fast memory, by hw/tools/membus.py
     for x in data(f"{bus}/summary.json")["cases"] if (ROOT / bus).is_dir() else []:
@@ -207,11 +209,16 @@ def studies(folder):
 KINDS = {"loops": "Hot loops of the converters", "rails": "Voltage lost in the copper", "thermal": "Heat", "impedance": "Impedance of fast lines", "returns": "Return paths of fast signals", "membus": "Memory lines at full speed", "spice": "Circuit simulation"}
 
 
+def judged(s):
+    """Has this result a limit? Some have none, because they are only there to compare. A circuit's limits are counted in its result."""
+    return bool(s["limit"]) or s["kind"] == "spice"
+
+
 def study_totals():
-    """How many results there are, per board and kind, and how many of them pass."""
+    """How many results with a limit there are, per board and kind, and how many of them pass."""
     grid = {}
     for folder, *_ in BOARDS:
-        for s in studies(folder):
+        for s in filter(judged, studies(folder)):
             n = grid.setdefault(folder, {}).setdefault(s["kind"], [0, 0])
             n[0] += 1
             n[1] += bool(s["passed"])

@@ -98,7 +98,7 @@ The whole outside of the goggle gets rid of the heat. So many degrees above the 
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=0, cls="tight metal") }}
 
-What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor:
+What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor. Four of them, on the main board, would still get warmer than that on the hottest day: see the next page.
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
 

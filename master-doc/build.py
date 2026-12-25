@@ -200,8 +200,10 @@ class Tools:
             if s["kind"] != last:
                 last = s["kind"]
                 out.append(f'<tr class="kind"><th colspan="2">{repo.KINDS[last]}</th><th>Limit</th><th></th></tr>')
-            mark = "✓" if s["passed"] else "<b>not met</b>"
-            out.append(f'<tr><td>{inline(s["name"])}</td><td>{inline(s["result"])}</td><td>{inline(s["limit"]) or "none"}</td><td>{mark}</td></tr>')
+            mark = "" if not repo.judged(s) else "✓" if s["passed"] else "<b>not met</b>"
+            name = s["name"] + (f" ({s['also']})" if s.get("also") else "")
+            limit = inline(s["limit"]) or ("" if repo.judged(s) else "none")
+            out.append(f'<tr><td>{inline(name)}</td><td>{inline(s["result"])}</td><td>{limit}</td><td>{mark}</td></tr>')
         return "".join(out) + "</tbody></table>"
 
     def totals(self):
@@ -219,6 +221,10 @@ class Tools:
 
     def study_count(self, passed=False):
         return sum(n[1 if passed else 0] for g in repo.study_totals().values() for n in g.values())
+
+    def compared(self):
+        """How many results are only there to compare, without a limit."""
+        return sum(not repo.judged(s) for folder, *_ in repo.BOARDS for s in repo.studies(folder))
 
     def plot(self, folder, name, caption, **more):
         """The picture of one study, found by the study's name, so that a study run again brings its new picture. In the caption

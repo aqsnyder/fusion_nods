@@ -76,7 +76,7 @@ The FPGA and the memory can be damaged if their supplies come in the wrong order
 
 Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V before the FPGA has any supply. Until that is loaded, 0.4 s at every start, it pulls all of its lines up a little, and nothing should push into a core that is off (D-104). While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
 
-{{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place: {result}. {limit} is allowed.", inches=4.7) }}
+{{ plot("main-board", "Hottest day, the five pads of the model", "Heat, layer by layer, on the hottest day: the housing at 74 °C, soft pads on five hot parts. The warmest place: {result}. A camera's connector comes to 92 °C, where 85 are allowed. Pads on three more parts will cure that (Q-60).", inches=4.7) }}
 
 </div>
 </div>

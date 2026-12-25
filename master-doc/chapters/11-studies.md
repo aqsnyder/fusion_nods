@@ -30,6 +30,8 @@ own_numbers = []
 
 {{ totals() }}
 
+{{ compared() }} more have no limit. They are there to compare, such as a board without the soft pads that it gets.
+
 A study belongs to one version of a board. When the board changes, the project's checks report the study as out of date until it has been run again.
 
 These are estimates. They catch mistakes; they don't replace the measurements in each board's bring-up list. Where a chip's maker publishes no model, such as the charger's or the battery gauge's, its own behaviour is not simulated.
@@ -98,9 +100,9 @@ Ten examples of what the studies and checks changed.
 <div class="split">
 <div>
 
-**The core converter would have run at 115 °C.** The first housing touched only the FPGA. The heat study showed the converter beside it far too hot. The housing now reaches down to five chips, and the hottest place is at 92 °C.
+**The main board would have reached 114 °C** on the hottest day. The first housing touched only the FPGA, and the converters beside it stayed far too hot. Now it reaches down to five chips, and the warmest place is at 101 °C. A second look, at every part where it sits, found four small ones that are made for 85 °C and get up to 92. The next housing touches three more converters.
 
-{{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
+{{ plot("main-board", "Hottest day, a pad on the FPGA only", "Before: a pad on the FPGA only. The converters at the right stay hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 
 **The battery lid could not be unhooked** with the cells in place, the thermal lens's O-ring sat where the lens is too thin to touch it, and one flat cable had no slack to be plugged in. A check for overlaps can't see any of this. Taking the model apart step by step did.
 
