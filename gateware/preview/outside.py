@@ -31,7 +31,9 @@ import urllib.parse
 import numpy as np
 from PIL import Image
 
+import alike
 import preview
+from alike import HALF
 from preview import COLS, ROWS, tables
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -40,9 +42,8 @@ BIG = 3856, 2180                                        # every pixel of the sen
 SHUTTER = {1: 16500, 4: 66000}                          # µs, by for how many pictures' time the camera exposes: one while the head moves, four while it is still
 SECONDS = {1: 1.0, 4: 3.0}                              # that are recorded: 60 and 45 pictures, less the first few
 GAINS = 32, 16, 8, 4, 2, 1
+IN_LIGHT = tuple(2.0**-n for n in range(1, 11))         # below a gain of 1 it exposes for so much shorter, so that it can be tried in a lit room
 RIGHT, LESS = 211, 0.75                                 # steps above black that look right, and how far below them the gain goes up again: firmware/app/light.c
-FIVE = (0, 0), (0, -640), (0, 640), (-400, 0), (400, 0)         # rows and columns from the middle: where it looks how sharp the picture is
-HALF = 120                                              # pixels to every side of them
 SETTLED = {1: 20, 4: 12}                                # pictures until the noise reduction doesn't get any better
 FREE = 1.5e9                                            # bytes that stay free on the card
 
@@ -63,8 +64,8 @@ def keep(file, what):
 
 def words(size, over, gain, seconds, out, *more):
     """The call of rpicam-raw. It ends by its time only: it doesn't know --frames."""
-    return ["rpicam-raw", "-t", str(round(seconds * 1000)), "--mode", f"{size[0]}:{size[1]}:12:U", "--framerate", str(60 // over), "--shutter", str(SHUTTER[over]), "--gain", str(gain),
-            "-o", str(out), *map(str, more)]
+    return ["rpicam-raw", "-t", str(round(seconds * 1000)), "--mode", f"{size[0]}:{size[1]}:12:U", "--framerate", str(60 // over), "--shutter", str(round(SHUTTER[over] * min(gain, 1))),
+            "--gain", str(max(gain, 1)), "-o", str(out), *map(str, more)]
 
 
 def complaint(text):
@@ -87,14 +88,14 @@ def record(out, over, gain, seconds, size=(COLS, ROWS)):
     text = told.read_text() if told.exists() else ""
     told.unlink(missing_ok=True)
     of = lambda key: np.array([float(v) for v in re.findall(rf'"{key}": *(-?[\d.]+)', text)])
-    exposure, analogue, remarks = of("ExposureTime"), of("AnalogueGain"), []
+    exposure, analogue, wanted, remarks = of("ExposureTime"), of("AnalogueGain"), SHUTTER[over] * min(gain, 1), []
     lost = int(np.maximum(np.round(np.diff(of("SensorTimestamp")) * 60e-9 / over) - 1, 0).sum())
     if lost:
         remarks.append(f"{lost} lost on the way")
-    if len(exposure) and abs(np.median(exposure) / SHUTTER[over] - 1) > 0.03:
-        remarks.append(f"exposed for {np.median(exposure) / 1000:.1f} ms instead of {SHUTTER[over] / 1000:.1f}")
-    if len(analogue) and abs(np.median(analogue) / gain - 1) > 0.1:
-        remarks.append(f"gain {np.median(analogue):.1f} instead of {gain}")
+    if len(exposure) and abs(np.median(exposure) - wanted) > max(0.03 * wanted, 30):
+        remarks.append(f"exposed for {np.median(exposure) / 1000:.2f} ms instead of {wanted / 1000:.2f}")
+    if len(analogue) and abs(np.median(analogue) / max(gain, 1) - 1) > 0.1:
+        remarks.append(f"gain {np.median(analogue):.1f} instead of {max(gain, 1)}")
     warm = of("SensorTemperature")
     return {"remarks": remarks, "sensor": round(float(np.median(warm)), 1) if len(warm) else None}
 
@@ -117,11 +118,7 @@ def looks(light):
 def goggles_gain(light, now):
     """The gain that the goggle's program would set, from a picture taken with the gain `now`."""
     at = looks(light) / now
-    return next((gain for gain in GAINS if at * gain <= RIGHT * (LESS if gain > now else 1)), GAINS[-1])
-
-
-def edges(a):
-    return a[:-1, 1:] - a[:-1, :-1], a[1:, :-1] - a[:-1, :-1]
+    return next((gain for gain in GAINS + IN_LIGHT if at * gain <= RIGHT * (LESS if gain > now else 1)), IN_LIGHT[-1])
 
 
 class Evening:
@@ -153,7 +150,14 @@ class Evening:
             return json.loads((self.at / "dark" / "dark.json").read_text())
 
     def black(self, gain):
-        return (self.dark() or {}).get(str(gain), {}).get("black", 200.0)
+        return (self.dark() or {}).get(str(max(gain, 1)), {}).get("black", 200.0)
+
+    def pattern(self, gain):
+        """The camera's own, twice, from the pictures without light. None before there are any."""
+        with contextlib.suppress(OSError):
+            two = np.load(self.at / "dark" / "halves.npy").astype(np.float32) * (max(gain, 1) / GAINS[0])
+            side = (COLS - two.shape[2]) // 2
+            return np.pad(two, ((0, 0), (0, 0), (side, side)))
 
     def shots(self):
         found = []
@@ -176,8 +180,8 @@ class Live(threading.Thread):
         self.wanted.set()
 
     def again(self):
-        """The sharpness is compared with the best so far. A new lens starts afresh."""
-        self.best = np.zeros(len(FIVE))
+        """The sharpness is compared with the best so far. With a new lens it starts afresh, and with new pictures without light, because what they show is taken off."""
+        self.five, self.anew = alike.five(self.evening.set["lens"]), True
 
     def run(self):
         while True:
@@ -228,10 +232,11 @@ class Live(threading.Thread):
                 if (wide, high) != (COLS, ROWS) or stride < 2 * COLS:
                     raise Trouble(f"The camera sends {wide} x {high} pixels, {stride} bytes in a row, instead of {COLS} x {ROWS} with two bytes each. Is it the right driver?")
                 raw, black, self.count, self.trouble = np.empty((ROWS, stride // 2), "<u2"), self.evening.black(gain), 0, None
-                self.last, self.same, self.light, self.spread = None, *np.zeros((3, len(FIVE)))
+                self.pairs, self.same, self.spread, self.light, self.dark = 0, *np.zeros((2, 5)), 1, self.evening.pattern(gain)
+                self.bad = None if self.dark is None else alike.stuck(self.dark)
                 while self.wanted.is_set() and p.stdout.readinto(raw) == raw.nbytes:
                     x = raw[:, :COLS]
-                    self.take_in((x if (x[::97] & 15).any() else x >> 4).astype(np.float32) - black)          # the Pi 5 puts the 12 bits at the upper end of the 16
+                    self.take_in(x if (x[::97] & 15).any() else x >> 4, round(black))                         # the Pi 5 puts the 12 bits at the upper end of the 16
                     if self.count % 8 == 0:
                         self.lift = self.brighter()
                         self.gain = goggles_gain(self.mean[::4, ::4] / 4, gain)
@@ -243,35 +248,57 @@ class Live(threading.Thread):
                 self.process = None
                 p.terminate()
 
-    def take_in(self, x):
+    def take_in(self, x, black):
         """A new picture. The sharpness multiplies the edges of one picture with those of the next: noise is never twice the same, so it falls out."""
         self.count += 1
-        self.mean += (x - self.mean) * max(1 / self.count, 1 / 8)
-        now = [x[ROWS // 2 + r - HALF:ROWS // 2 + r + HALF, COLS // 2 + c - HALF:COLS // 2 + c + HALF] for r, c in FIVE]
+        self.mean += (x - np.float32(black) - self.mean) * max(1 / self.count, 1 / 8)
+        if self.count < 8:
+            return
+        if self.count % 8 == 0 or self.anew:
+            light = float(self.mean[::8, ::8].mean())
+            if self.anew or not 0.5 < light / self.light < 2:                                       # the cap is off, or somebody has switched on a lamp
+                self.pairs, self.same, self.spread, self.light = 0, *np.zeros((2, 5)), max(light, 1)
+            if self.anew:
+                self.best, self.anew = np.zeros(5), False
+            self.squares, self.last = [np.s_[..., ROWS // 2 + r - HALF:ROWS // 2 + r + HALF, COLS // 2 + c - HALF:COLS // 2 + c + HALF] for r, c in self.five], None
+            self.own = [0 if self.dark is None else alike.shared(*(self.square(self.dark, s) / alike.around(self.square(self.mean, s)))) for s in self.squares]
+        now = [self.square(x, s) - np.float32(black) for s in self.squares]
+        if np.mean(now) < 1:                                                                        # under the cap there is nothing to be sharp
+            self.last = None
+            return
+        now = [alike.flat(x, alike.around(x), 3 if self.gain < 1 else np.inf) for x in now]         # in the dark a lamp is the best to focus by, and longer exposures don't see it flicker
         if self.last:
-            k = max(1 / (self.count - 1), 1 / 15)
-            same = np.array([sum(float((p * q).sum()) for p, q in zip(edges(a), edges(b))) for a, b in zip(self.last, now)])
+            self.pairs += 1
+            k = max(1 / self.pairs, 1 / 15)
+            same = np.array([alike.shared(a, b) for a, b in zip(self.last, now)]) - self.own
             self.spread += ((same - self.same) ** 2 - self.spread) * k
             self.same += (same - self.same) * k
-            self.light += (np.array([float((a * b).sum()) for a, b in zip(self.last, now)]) - self.light) * k
         self.last = now
+
+    def square(self, x, s):
+        """One of the five places, without the pixels that are never black."""
+        return x[s] if self.bad is None else alike.healed(x[s].copy(), self.bad[s[1:]])
 
     def brighter(self):
         """As bright as the goggle would show it."""
         return preview.lift(self.mean, 0)
 
+    def glare(self):
+        """Is it too bright even for the shortest exposure?"""
+        return self.gain == IN_LIGHT[-1] and self.count >= 8 and looks(self.mean[::8, ::8] / 4) > 4 * RIGHT
+
     def sharp(self):
         """How sharp the middle is, the left, the right, the top and the bottom, in percent of the best so far. None where there is nothing to tell it by."""
-        if self.trouble or self.count < 8:
-            return [None] * len(FIVE)
-        sure = self.same > 5 * np.sqrt(self.spread / 30)                        # the mean of fifteen pictures, so weighted, is that uncertain
-        value = np.where(sure, self.same / np.maximum(self.light, 1), 0)
+        if self.trouble or self.anew or self.count < 8 or self.pairs < 5:
+            return [None] * 5
+        sure = self.same > 5 * np.sqrt(self.spread / min(self.pairs, 30))       # the mean of so many pictures is that uncertain. The weights of all those before the last fifteen fade
+        value = np.where(sure, self.same, 0)
         self.best = np.maximum(self.best, value)
         found = [round(100 * float(v / b)) if s else None for v, b, s in zip(value, self.best, sure)]
         return [found[i] for i in ((0, 2, 1, 4, 3) if self.evening.set["turned"] else range(5))]
 
     def electrons(self):
-        """In a pixel of the very middle and a picture's time."""
+        """In a pixel of the very middle and a sixtieth of a second."""
         r, c = ROWS // 2, COLS // 2
         return float(self.mean[r - 30:r + 30, c - 30:c + 30].mean()) / 4 / (self.evening.set["steps"] * self.gain / GAINS[0])
 
@@ -307,13 +334,16 @@ def without_light(evening, live, say):
             if n == 1 and first - black > 0.3 * evening.set["steps"]:
                 raise Trouble("Light gets in: with more gain it is brighter. Is the cap on, and is it dense?")
             found[str(gain) if over == 1 else f"{gain}x{over}"] = {"black": round(black, 1), "own": round(own, 2), "pattern": round(uneven, 2), "sensor": told["sensor"]}
+            if n == 0:
+                alike.keep(folder, pictures, black)
             if gain == GAINS[0]:
                 shutil.move(raw, folder / f"{over}.raw")
-    found["time"] = f"{evening.now():%H:%M:%S}"
-    keep(folder / "dark.json", found)
-    if last.exists():
-        last.rename(last.with_name("dark-" + evening.dark()["time"].replace(":", "")))
-    folder.rename(last)
+        found["time"] = f"{evening.now():%H:%M:%S}"
+        keep(folder / "dark.json", found)
+        if last.exists():
+            last.rename(last.with_name("dark-" + evening.dark()["time"].replace(":", "")))
+        folder.rename(last)
+        live.again()
 
 
 def shows_all(gain, small):
@@ -361,7 +391,8 @@ def take(evening, live, say):
     say("Onto the card")
     for over in SHUTTER:
         shutil.move(MEMORY / f"{over}.raw", folder / f"{over}.raw")
-    about = {k: s[k] for k in ("lens", "number", "place", "turned", "steps")} | {"gain": gain, "black": round(dark[str(gain)]["black"]), "own": dark[str(gain)]["own"], "time": f"{evening.now():%H:%M}",
+    empty = dark[str(max(gain, 1))]
+    about = {k: s[k] for k in ("lens", "number", "place", "turned", "steps")} | {"gain": gain, "black": round(empty["black"]), "own": empty["own"], "time": f"{evening.now():%H:%M}",
                                                                       "sensor": told["sensor"], "remarks": remarks}
     keep(folder / "about.json", about)
     return folder
@@ -371,12 +402,15 @@ def shown(folder, about, unit, over):
     """What the goggle would make of the pictures that were exposed for the time of 1 or 4: all of the view, and its middle."""
     pictures = preview.Pictures([folder / f"{over}.raw"], unit.rows // 2 + 2, about["turned"])
     mean, noise = preview.mean_and_noise(pictures)
+    if over == 1:
+        alike.keep(folder, pictures, about["black"])
+    gain = max(about["gain"], 1)
     try:
-        steps, own = preview.camera(mean, noise, about["black"])
-        measured = round(steps * GAINS[0] / about["gain"], 2), round(own, 2)
+        steps = preview.camera(mean, noise, about["black"])[0]
+        measured = round(steps * GAINS[0] / gain, 2), round(about["own"] / steps, 2)
     except SystemExit:                                                          # evenly bright: then as the last pictures said
-        steps, measured = about["steps"] * about["gain"] / GAINS[0], None
-        own = about["own"] / steps
+        steps, measured = about["steps"] * gain / GAINS[0], None
+    own = about["own"] / steps
     eye = preview.Goggle(unit, about["black"], steps, own, over)
     light = (mean - about["black"]) / over
     eye.meter(np.maximum(light + about["black"], 0))
@@ -384,7 +418,15 @@ def shown(folder, about, unit, over):
         last = eye.next(eye.mended(x))
     for name, view in (("all", (20, 1440, 980)), ("middle", (40, 1120, 760))):
         (folder / f"{over}-{name}.jpg").write_bytes(picture(eye.straight(last, *view)))
-    return {"light": round(float(np.median(light)) / steps, 2), "measured": measured}
+    return {"light": round(float(np.median(light)) / steps / min(about["gain"], 1), 2), "measured": measured}
+
+
+def against(folder, about):
+    """The first picture of this place through another lens of the same kind, and how this one looks beside it."""
+    for f in sorted(folder.parent.glob("[0-9][0-9]-*/about.json")):
+        first = json.loads(f.read_text())
+        if f.parent.name < folder.name and all(first[k] == about[k] for k in ("place", "lens")) and first["number"] != about["number"] and f.with_name("halves.npy").exists():
+            return {"number": first["number"]} | (alike.beside(f.parent, folder) or {"larger": None})
 
 
 def show(folder):
@@ -393,7 +435,7 @@ def show(folder):
     free = re.search(r"MemAvailable: *(\d+)", pathlib.Path("/proc/meminfo").read_text())
     with concurrent.futures.ProcessPoolExecutor(2 if free and int(free[1]) > 1.2e6 else 1) as pool:       # each takes 320 MB, and the next pictures 440
         moving, still = pool.map(shown, *zip(*((folder, about, unit, over) for over in SHUTTER)))
-    moving["measured"] = moving["measured"] or still["measured"]
+    moving |= {"measured": moving["measured"] or still["measured"], "against": against(folder, about)}
     keep(folder / "seen.json", moving)
 
 
@@ -470,9 +512,10 @@ class Page(http.server.BaseHTTPRequestHandler):
         dark = e.dark()
         told = {**{k: e.set[k] for k in ("lens", "number", "place", "turned", "whole")}, "camera": bool(live), "clock": e.ahead is not None, "shots": e.shots(), "dark": dark and dark["time"][:5], "evening": e.at.name}
         if live:
-            noise = next((s["measured"][1] for s in reversed(told["shots"]) if s.get("measured")), None)
+            noise = round(dark[str(GAINS[0])]["own"] / e.set["steps"], 2) if dark and any(s.get("measured") for s in told["shots"]) else None
             told |= {"trouble": work.told(), "busy": work.busy, "gain": live.gain, "electrons": live.electrons() if live.count else None, "sharp": live.sharp(),
-                     "showing": work.now_showing and work.now_showing.name, "waiting": work.showing.qsize(), "free": round(shutil.disk_usage(HERE).free / 1e9), "noise": noise}
+                     "five": [[round(50 + 100 * c / COLS, 1), round(50 + 100 * r / ROWS, 1)] for r, c in live.five],
+                     "showing": work.now_showing and work.now_showing.name, "waiting": work.showing.qsize(), "free": round(shutil.disk_usage(HERE).free / 1e9), "noise": noise, "glare": live.glare()}
         return told
 
     def do_GET(self):
@@ -504,9 +547,10 @@ class Page(http.server.BaseHTTPRequestHandler):
                 new["place"] = words["place"][:40]
             if "turned" in words:
                 new["turned"] = words["turned"] == "1"
-            if self.live and any(new.get(k, e.set[k]) != e.set[k] for k in ("lens", "number")):
-                self.live.again()
+            other = any(new.get(k, e.set[k]) != e.set[k] for k in ("lens", "number"))
             e.change(**new)
+            if self.live and other:
+                self.live.again()
         elif at.path == "/again" and self.live:
             self.live.again()
         elif at.path in ("/cap", "/take") and self.work:

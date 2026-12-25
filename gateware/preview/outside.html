@@ -36,7 +36,7 @@
 <body>
 <section id="live">
   <div class="picture"><img id="now" alt="What the camera sees now">
-    <b id="centre" style="left: 50%; top: 50%"></b><b style="left: 17%; top: 50%"></b><b style="left: 83%; top: 50%"></b><b style="left: 50%; top: 13%"></b><b style="left: 50%; top: 87%"></b></div>
+    <b></b><b></b><b></b><b></b><b></b></div>
   <p id="trouble" role="alert"></p>
   <p id="told" class="faint"></p>
   <div class="row"><button id="middle">Only the middle</button><button id="again">Sharpness anew</button><button id="turned">Upside down</button></div>
@@ -51,6 +51,7 @@
   <div id="places" class="row" style="flex-wrap: wrap"></div>
   <div id="lenses" class="row" style="flex-wrap: wrap"></div>
   <div class="picture"><img id="shot" alt="What the goggle would show"></div>
+  <p id="pair"></p>
   <p id="about" class="faint"></p>
   <div class="row"><button id="still"></button><button id="part"></button></div>
 </section>
@@ -81,9 +82,15 @@ function show(s) {
 function live(s) {
   $('trouble').textContent = s.trouble || (s.whole === false ? 'This mode shows only the middle of the sensor. The driver has to be changed: README.md' : '')
   const quiet = s.noise > 2.2 ? `. The camera's own noise is ${s.noise} electrons, it should be about 1.4: its quiet mode is off` : ''
-  $('told').textContent = s.busy || `The very middle gets ${s.electrons == null ? '?' : s.electrons < 10 ? s.electrons.toFixed(1) : Math.round(s.electrons)} electrons in a pixel, gain ${s.gain}, ${s.free} GB free${quiet}`
-  document.querySelectorAll('#live b').forEach((b, i) => { b.textContent = s.sharp[i] ?? ''; b.hidden = s.sharp[i] == null || (middle && i > 0) })
-  $('centre').style.top = middle ? '13%' : '50%'                    // so that it doesn't cover what is to get sharp
+  const how = s.gain < 1 ? `exposed for 1/${Math.round(60 / s.gain)} s${s.glare ? ', still too bright' : ''}` : `gain ${s.gain}`
+  $('told').textContent = s.busy || `The very middle gets ${s.electrons == null ? '?' : s.electrons < 10 ? s.electrons.toFixed(1) : Math.round(s.electrons)} electrons in a pixel, ${how}, ${s.free} GB free${quiet}`
+  document.querySelectorAll('#live b').forEach((b, i) => {
+    const [across, down] = s.five[i]
+    b.textContent = s.sharp[i] ?? ''
+    b.hidden = s.sharp[i] == null || (middle && i > 0)
+    b.style.left = across + '%'
+    b.style.top = middle ? '13%' : down + '%'                       // in the middle alone it doesn't cover what is to get sharp
+  })
   document.querySelectorAll('[data-lens]').forEach(b => b.classList.toggle('on', b.dataset.lens === s.lens))
   document.querySelectorAll('[data-number]').forEach(b => b.classList.toggle('on', +b.dataset.number === s.number))
   $('middle').classList.toggle('on', middle)
@@ -93,6 +100,24 @@ function live(s) {
   $('cap').lastChild.textContent = s.dark ? `taken at ${s.dark}` : 'first of all: put the cap on, then tap. Half a minute'
   $('take').disabled = !!s.busy || !s.dark
   $('take').lastChild.textContent = s.busy ? s.busy : s.dark ? 'ten seconds, nothing may move' : 'after the pictures without light'
+}
+
+// Of the lenses of one kind at one place: which two draw most alike? A goggle needs such a pair
+function pair(lens, shots) {
+  const first = shots.find(s => s.light != null), size = new Map(first && [[first.number, 0]])
+  shots.forEach(s => { if (s.against && s.against.number === first.number && s.against.larger != null) size.set(s.number, s.against.larger) })
+  const pairs = [...size].flatMap(([a, x], i) => [...size].slice(i + 1).map(([b, y]) => [Math.abs(x - y), a, b])).sort((p, q) => p[0] - q[0])
+  if (!pairs.length) return ''
+  const [off, a, b] = pairs[0], most = {long: 3, short: 8}[lens]
+  return `No. ${a} and no. ${b} draw alike to ${off.toFixed(1)} %, ${off <= most ? 'good enough' : 'too far apart'} for one goggle, which takes ${most} %.`
+}
+
+function beside(s) {
+  const a = s.against
+  if (!a) return ''
+  if (a.larger == null) return `It can't be compared with no. ${a.number}: too dark, or not the same place. `
+  const [mid, left, right, top, bottom] = a.sharp.map(v => v ?? '?')
+  return `It draws ${Math.abs(a.larger).toFixed(1)} % ${a.larger < 0 ? 'smaller' : 'larger'} than no. ${a.number}. Its sharpness in percent of that one's: middle ${mid}, left ${left}, right ${right}, top ${top}, bottom ${bottom}. `
 }
 
 function taken() {
@@ -107,8 +132,11 @@ function taken() {
   if (ready && $('shot').getAttribute('src') !== src) $('shot').src = src
   $('shot').hidden = !ready
   $('about').textContent = ready
-    ? `Half of the picture gets less than ${now.light} electrons in a pixel. ${here.length > 1 ? 'Tap the picture for the next one of this place. ' : ''}${now.remarks.join('. ')}`
+    ? `${beside(now)}Half of the picture gets less than ${now.light < 100 ? now.light : Math.round(now.light)} electrons in a pixel. `
+      + `${here.length > 1 ? 'Tap the picture for the next one of this place. ' : ''}${now.remarks.join('. ')}`
     : now.id === state.showing ? 'Being worked out: about a minute' : 'Waits until it is worked out'
+  $('pair').textContent = pair(now.lens, here.filter(s => s.lens === now.lens))
+  $('pair').hidden = !$('pair').textContent
   $('still').textContent = still ? 'The head is still' : 'The head moves'
   $('part').textContent = part ? 'Only the middle' : 'All of it'
 }
