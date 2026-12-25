@@ -160,7 +160,8 @@ The FPGA gets the same design, and the microcontroller nearly the same program: 
 | **FPGA's design** | From board A's flash | From a computer, each time the kit is switched on. The kit's flash is of another make, which our loader doesn't know |
 | **Camera's clock** | 37.125 MHz from the FPGA | The module has its own. That is one register, a line in `firmware/private/camera.csv` |
 | **Infrared lights** | On board F | The kit's lamps LED6 and LED7 blink in their place |
-| **Motion sensor** | On board A | On a small board that can lie any way round. Its axes go into a `goggle.toml` for the bench |
+| **Thermal core** | Boson+, 640 x 512 | [Boson 320](thermal.md#which-lens-the-stand-in-should-have), 320 x 256. One bit in the calibration tells the FPGA, and [`bench.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/tools/bench.toml) names the core and its lens |
+| **Motion sensor** | On board A | On a small board that can lie any way round. Its axes go into `bench.toml` too |
 
 ## The camera's module
 
@@ -240,12 +241,12 @@ None of our wires may be on it yet: the chip's own loader listens on other pins 
 
 ```bash
 python3 firmware/build.py
-python3 firmware/tools/calibration.py bench.bin --goggle firmware/tools/goggle.toml bench.toml
+python3 firmware/tools/calibration.py bench.bin --goggle firmware/tools/goggle.toml firmware/tools/bench.toml
 dfu-util -a 0 -s 0x08000000 -D firmware/build/bench/goggle.bin
 dfu-util -a 0 -s 0x08040000 -D bench.bin
 ```
 
-`bench.toml` holds only what is different from `goggle.toml`: how the motion sensor lies. A debugger on the board's four pins does the same, and it shows what the program says while it runs. A Raspberry Pi Pico with
+`bench.toml` holds only what is different from `goggle.toml`: the thermal core with its lens, and how the motion sensor lies. A debugger on the board's four pins does the same, and it shows what the program says while it runs. A Raspberry Pi Pico with
 [debugprobe](https://github.com/raspberrypi/debugprobe) is one.
 
 ## What it has to prove
@@ -257,7 +258,7 @@ dfu-util -a 0 -s 0x08040000 -D bench.bin
 | **Delay** (LAT-1, LAT-3, LAT-4, Q-14) | A light blinks before the camera and hot water before the core, and a photodiode stands where the eye would be: [the rig](processing.md#measuring-it) | Light takes less than 5 ms to come through, in no case 20. An hour later it is still the same |
 | **Life size and straight** (SYS-2, DSP-1) | [The board with dots](calibration.md#on-the-bench-with-one-eye), photographed through the eyepiece and without it | Everything is within *0.1°* of where it really is |
 | **Heat on its source** (REG-1, REG-2) | The same photographs. Then a chimney or a street lamp 100 m away, and heat moved onto it with the buttons (Q-99) | Within *0.1°*, and still there after switching off and on |
-| **Low light and heat together** (SYS-3, SYS-4, SYS-6, THM-2) | The rear button through all five modes. Then without a core, while a core starts, and while its shutter clicks | Low light never stops or blinks, and the signs can be read |
+| **Low light and heat together** (SYS-3, SYS-4, SYS-6, THM-2) | The rear button through all five modes. Then without a core, while a core starts, and while its shutter clicks | Low light never stops or blinks, and the signs can be read. The line says neither HEAT SYNC nor HEAT ROWS, and the FPGA's count of rows that came too late (`LATE`) stands still |
 | **The core's board** (THM-4) | [Board C's own list](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md#bring-up-in-this-order) | Every step passed with the Boson 320, before a Boson+ comes near it |
 | **Camera** (LL-1, Q-90, Q-96, Q-98) | All its rows, then only those that are shown, then longer and changed exposures | 60 whole pictures a second in all of it, 3,840 pixels wide |
 | **Lens** (LL-2, Q-34, Q-84) | Three of them: size and sharpness [from a window](evening.md#which-two-belong-together), a chart by 858 nm light, and the camera cold and hot | Sharp in both lights at one setting. Two of them draw alike [to 3 or 8 %](picture-path.md#which-lens-fits) |
@@ -281,7 +282,7 @@ a bulb a grey card shines for the camera about as [grass does under a quarter mo
 | Part | | |
 |---|---|---|
 | Development kit TI180J484C-DK | $825 | In its box: all grey cards, the camera's cable, the 12 V supply, standoffs and screws. The cheaper [Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) comes without the cards |
-| Used Boson 320, 60 Hz, bare core | $340 to $400 | |
+| Used Boson 320, 60 Hz, bare core | $340 to $400 | With its [6.3 or 4.3 mm lens](thermal.md#which-lens-the-stand-in-should-have), at most 13.8 mm |
 | Camera module with sync pads, mono | *$150 to $350* | The price of the one above has to be asked |
 | Two kinds of M16 lenses, 8.45 and 5.1 mm f/1.0, three of each | [$49 for all six](https://www.aliexpress.us/item/3256808493002556.html) | To choose between them at night, and to find two that draw alike (Q-34) |
 | Screen with a pancake lens, and one with its HDMI board | $569 to $595, $342 to $475 | |
@@ -302,7 +303,7 @@ Not everything at once. In this order each step answers questions that decide on
 |---|---|---|---|
 | **1** | The camera module with a [CS mount](#the-lens-on-the-camera), three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-2gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$340 to $540* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
 | **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | What such a lens looks like, and whether the custom pair is worth its price (Q-21) |
-| **3** | The used Boson 320 and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? |
+| **3** | The used Boson 320 [with a short lens](thermal.md#which-lens-the-stand-in-should-have) and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? Is the core's software new enough to follow a sync? |
 | **4** | The kit and all the rest | The rest of *$3,265 to $4,644* | Everything above |
 
 **The one part that may be gone by then is the kit.** DigiKey had 6 of them on 2026-12-24, and the next ones take 75 weeks. Its [sister with the Tz170](part-forecast.md#a-second-fpga-for-the-same-pads) then does it

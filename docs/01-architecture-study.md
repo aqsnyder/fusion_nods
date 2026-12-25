@@ -37,6 +37,7 @@ disagree with this table, the table and the pages it links to hold.
 | 6.2 | Only a few rows of delay in the FPGA | *45-65 rows, 0.3-0.5 ms*, because of the lens map ([Processing](processing.md)). Still far under 5 ms |
 | 8.1, 9.3, 10.3 | One rigid pod per eye with lens, sensor, screen and eyepiece in line | Cameras and thermal core fixed in one housing, level with the eyes. The pods behind it hold only screen and lens ([Mechanical](mechanical.md)) |
 | 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The cameras stand 84 mm ahead of the eyes, so near things look a little larger ([Display and optics](display-optics.md)) |
+| 9.1 | The prototype's Boson 320 with its common 13.8 or 18 mm lens, 16 or 12 degrees of the field | With one of 6.3 or 4.3 mm, 34 or 50 degrees, because the FPGA has little or no room for the longer ones ([Thermal channel](thermal.md#which-lens-the-stand-in-should-have)) |
 | 10.1 | 5.4-6.2 W, about 6 h on two cells | *6.2-8.7 W, 7.4-10.5 h* on four ([Power](power.md)) |
 | 10.2 | 580-610 g head unit | *445 g* as modelled, balanced 66 mm ahead of the eyes |
 | 10.3 | Splash level, no window before the thermal lens, target under 80 mm forward | 20 m of water, a window before every camera ([Toughness](toughness.md)) |

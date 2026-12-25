@@ -59,7 +59,7 @@ In [four steps](bench.md#what-to-buy-first), each of which answers questions for
 Aaron began with the first of them on 2026-12-24 (D-96).
 
 - [ ] Ti180 J484 development kit. DigiKey had 6 left on 2026-12-24, and the factory takes 75 weeks. The [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye too (D-88).
-- [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
+- [ ] Used Boson 320, 60 Hz, bare core with its connector intact and a [6.3 or 4.3 mm lens](thermal.md#which-lens-the-stand-in-should-have).
 - [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three each of the two f/1.0 M16 lenses, 8.45 and 5.1 mm (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - [ ] The small things: a board with the STM32G474, a motion sensor, two Raspberry Pi Picos, buttons and wires ([the list](bench.md#what-it-takes)).

@@ -68,7 +68,7 @@ reduction, it is about 0.09 ms longer. All this is with the [longer lens](low-li
 
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
-| Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | 24-25 ms |
+| Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | about 24 ms, *26* with its 44 empty rows |
 | Contrast, warp, lens map, blend, in simulation | 0.3-0.9 ms, 0.6 ms on average, behind the shorter lens up to 1.9 | about the same |
 | **Total** | **8-10 ms** | **25-27 ms** |
 
@@ -91,7 +91,7 @@ Worked out on 2026-12-24, not built yet.
 | **What blinks** | A white LED behind a piece of paper, a few millimetres before the camera's lens, so that it fills the picture | A closed mug of hot water, close before the core's lens. Between them a card with a hole of 3 mm, and a cardboard disc with a quarter cut out that turns on a PC fan at 5 V |
 | **How fast it comes** | At once. A pixel that it reaches is white in less than *0.1 ms* | At 600 turns a minute the disc's edge runs at *2.5 m/s*, 40 mm from the middle, and opens the hole in *1.2 ms*. The core's own pixels then take *8 to 12 ms* to warm up |
 | **Where the scope starts** | At the LED's voltage | At a second photodiode beside the hole, with an LED on the other side of the disc |
-| **What should come out** | *0.1 to 0.5 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *25 to 27 ms* with the Boson 320, *8 to 10* with the Boson+ |
+| **What should come out** | *0.1 to 0.5 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *27 to 31 ms* with the Boson 320, *8 to 10* with the Boson+ |
 
 **The photodiode** is a BPW34 in a box of black card on the eyepiece. With a 9 V battery in series and a plain lead, not a 10:1 probe, the scope's own 1 MΩ is all it needs. A white picture of *200 cd/m²* gives it *1.4 µA*, so 1.4 V. The camera
 reads row after row and the screen lights up the same way, so the voltage climbs by *80 mV* in every millisecond, beginning with the row that the camera was reading when the light came on. **The time from the LED
