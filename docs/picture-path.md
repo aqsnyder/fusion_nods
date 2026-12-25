@@ -6,7 +6,7 @@ nav_order: 7.5
 # Picture path simulation
 {: .no_toc }
 
-**The FPGA's picture path is written for both eyes and runs in simulation, at full size and in real time** (2026-12-24), by day and by starlight. The simulated cameras,
+**The FPGA's picture path is written for both eyes and runs in simulation, at full size and in real time** (2026-12-25), by day and by starlight. The simulated cameras,
 thermal core, screens and memory keep the times of the real ones. No FPGA has run it yet. The code, and how to run it:
 [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware).
 
@@ -26,6 +26,7 @@ thermal core, screens and memory keep the times of the real ones. No FPGA has ru
 | Does everything appear where it is? | **Within 0.15 mrad** on average (rms), a third of a screen pixel, in all three colours. At the left and right edge, where the longer lens bends the picture most, up to *1 mrad* |
 | Is the picture right? | It agrees with the exact calculation to *half a brightness step* of 255. No pixel is missing |
 | What if the thermal core stops? | Heat goes away and the low-light picture stays, bit for bit (SYS-4) |
+| What if the core's picture comes earlier or later than FLIR says? | **The goggle finds out and moves the core's sync** until it comes when it is wanted ([how](thermal.md#when-its-picture-comes), D-103). 0.1 ms too early or too late does no harm at any time |
 | What if a camera stops? | Its eye shows the heat alone, and the other eye loses nothing. The same while a camera starts: its first 8 pictures aren't steady yet, so they are not shown (D-99) |
 | Do cameras and screens start in the right order? | **Yes.** No line to a camera is ever above the camera's supply, whatever the microcontroller does (D-79) |
 
@@ -122,7 +123,7 @@ flowchart LR
   every 64 pixels, one table for each colour and eye. It also holds everything that is crooked in this one goggle, so the alignment of
   the two eyes (REG-1, DSP-6) costs nothing more.
 - **Heat is laid over the camera's pixels before** the lens correction, so both bend together and stay together. The FPGA holds 96 thermal rows for this,
-  not a whole picture.
+  or 204 of the [smaller core](thermal.md#which-lens-the-stand-in-should-have) on the bench, not a whole picture.
 - **Contrast**: the thermal picture is counted as it comes in, and the count sets how the next one is spread over the 255 steps. Every
   temperature between the coldest and the warmest gets at least a share, so a wood that fills half the picture doesn't take all the contrast.
 - **At night** the cameras add 2 x 2 pixels (LL-1), and the [noise reduction](#by-starlight) works. The FPGA measures the brightness of each picture, and the
@@ -134,12 +135,12 @@ flowchart LR
 
 1. **The screens must be drawn slowly,** in step with the cameras, because the FPGA keeps only the newest rows. Behind the [longer lens](low-light.md#the-lens) it draws 1,616 of a screen's 2,560 rows, all
    for which the cameras have something, and leaves 66 empty before the next picture. Behind the shorter one it draws 1,760 and leaves 24 empty. A screen that needs longer pauses shows a little less of the
-   height. How much of the memory for camera rows is used then, and how far up and down the picture reaches:
+   height. How full the FPGA's memory gets then, the one for camera rows or the one for thermal rows, whichever is fuller, and how far up and down the picture reaches:
 
    | Empty rows between two pictures, at least | 24 | 48 | 72 | 96 | 144 | 192 |
    |---|---|---|---|---|---|---|
    | 8.45 mm lens | 64 %, 22.7° | 64 %, 22.7° | 64 %, 22.7° | 81 %, 22.7° | 80 %, 22.0° | 80 %, 21.3° |
-   | 5.1 mm lens | 78 %, 25.0° | 78 %, 24.6° | 78 %, 24.4° | 64 %, 23.9° | 49 %, 23.2° | 49 %, 22.5° |
+   | 5.1 mm lens | 85 %, 25.0° | 85 %, 24.6° | 85 %, 24.4° | 72 %, 23.9° | 56 %, 23.2° | 56 %, 22.5° |
 
    There is no room for a screen that insists on drawing all its 2,560 rows. Whether this one goes along has to be the first thing tried on it (Q-86).
 
@@ -148,16 +149,16 @@ flowchart LR
    | Each camera turned by | 0° | 0.5° | 1° | 1.5° | 2° | 2.5° |
    |---|---|---|---|---|---|---|
    | 8.45 mm lens | 59 %, 22.7° | 68 %, 22.7° | 80 %, 22.7° | 96 %, 22.7° | no | no |
-   | 5.1 mm lens | 75 %, 25.0° | 77 %, 25.0° | 82 %, 25.0° | 70 %, 24.2° | 75 %, 24.2° | 79 %, 24.1° |
+   | 5.1 mm lens | 82 %, 25.0° | 84 %, 25.0° | 88 %, 25.0° | 77 %, 24.2° | 82 %, 24.2° | 88 %, 24.1° |
 
-   Pointing too low or to one side by 1° costs hardly anything, nor does it when one camera points 1° lower than the other. A dowel pin 14 mm from the lens's axis keeps each camera
+   Pointing too low or to one side by 1° costs hardly anything, nor does it when one camera points 1° lower than the other, though behind the shorter lens the memory is 95 % full then. A dowel pin 14 mm from the lens's axis keeps each camera
    from turning. With the sensor's place on its board, *about half a degree* is left, to be measured on every camera on the bench.
 3. **Board A gets a 27 MHz clock** instead of 25 (D-74). The FPGA's clock generator can't make 148.5 MHz from 25 MHz in one step.
 4. **All first rows must be the upper ones**, because without a whole picture in store the FPGA can't turn one upside down. The screens stand on their heads and are
    set to draw from the other end ([board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md)), the cameras can be read from either end, and
    the thermal core stands upright in the model, with its connector above the middle as its data sheet asks.
 5. **Heat is *8 to 10 ms* old, not 7 to 8.** The core sends a pixel about 8 ms after it has read it, by its data sheet: 6 ms of its own, and 88 empty rows
-   before the first of the picture. The FPGA adds 0.3 to 0.9 ms, depending on the row, and up to 1.9 behind the shorter lens. LAT-2 asks for less than 20.
+   before the first of the picture. The FPGA adds 0.4 to 1.0 ms, depending on the row, and up to 2.0 behind the shorter lens. 0.1 ms of that is what a late picture has to spare. LAT-2 asks for less than 20.
 6. **A dark rim** stays above and below: *0.1 to 0.3°* behind the longer lens, where the cameras' pictures end 22.6 to 22.9° from the middle and the screens' rows at 23°. Behind the shorter one it is *0.5 to 1.4°*.
 
 ## Which lens fits
@@ -170,20 +171,20 @@ itself:
 - **One that draws large** shows less of the view in height than the screens could. If the screens drew the dark rows above and below as well, they would have less time for the others, and it would be them that run ahead. So they
   leave them out and pause for longer (D-98): behind the 8.45 mm lens they draw 1,616 rows of 1,760.
 
-How many it is follows from the lenses as they were [measured in the goggle](calibration.md). The share of the FPGA's memory for camera rows that this takes in a goggle as crooked as the one above, and how far up
-and down its picture reaches:
+How many it is follows from the lenses as they were [measured in the goggle](calibration.md). How full the FPGA's memory gets with that, in a goggle as crooked as the one above, and how far up and down its picture
+reaches:
 
 | The lens draws, against its data sheet, | -5 % | -2.5 % | as large | +2.5 % | +5 % |
 |---|---|---|---|---|---|
 | 8.45 mm | 62 %, 24.1° | 65 %, 23.4° | 64 %, 22.7° | 66 %, 22.1° | 71 %, 21.5° |
-| 5.1 mm | 73 %, 24.6° | 76 %, 24.8° | 78 %, 25.0° | 87 %, 25.1° | 70 %, 24.5° |
+| 5.1 mm | 80 %, 24.6° | 83 %, 24.8° | 85 %, 25.0° | 90 %, 25.1° | 78 %, 24.5° |
 
 The two lenses must also be alike, because both cameras read the same rows and both screens draw them at the same pace:
 
 | One lens draws larger than the other by | 0 % | 1 % | 2 % | 3 % | 4 % | 5 % | 6 % | 7 % | 8 % |
 |---|---|---|---|---|---|---|---|---|---|
 | 8.45 mm | 64 %, 22.7° | 71 %, 22.7° | 81 %, 22.7° | 92 %, 22.8° | no | no | no | no | no |
-| 5.1 mm | 78 %, 25.0° | 82 %, 25.0° | 65 %, 24.2° | 68 %, 24.2° | 70 %, 24.2° | 72 %, 24.2° | 74 %, 24.2° | 77 %, 24.2° | 80 %, 24.2° |
+| 5.1 mm | 85 %, 25.0° | 86 %, 25.0° | 72 %, 24.2° | 75 %, 24.2° | 77 %, 24.2° | 80 %, 24.2° | 81 %, 24.2° | 84 %, 24.2° | 86 %, 24.2° |
 
 - **What to buy by** (Q-34): three of a kind, and use the two that draw most alike. For the 8.45 mm lens that has to be within 3 %, for the 5.1 mm lens within 8 %. Three longer ones hold such a pair *94 times in
   100*, even if they use up their maker's 5 % either way evenly.
@@ -196,15 +197,15 @@ If neither lens is any good, others can take their place. "Shorter" is against a
 
 | Focal length | Edge drawn 5 % shorter | 8 % | 11 % | 14 % | 17 % | 20 % | 23 % | 26 % |
 |---|---|---|---|---|---|---|---|---|
-| 5 mm | 86 %, 24.7° | 88 %, 25.0° | 92 %, 25.1° | 82 %, 25.0° | 73 %, 24.6° | 64 %, 24.1° | 60 %, 23.6° | 58 %, 22.7° |
-| 5.5 mm | no | 87 %, 24.9° | 94 %, 25.1° | 79 %, 25.0° | 71 %, 24.6° | 64 %, 24.2° | 62 %, 23.8° | 68 %, 23.3° |
-| 6 mm | no | 94 %, 25.0° | 99 %, 25.1° | 78 %, 25.1° | 70 %, 24.8° | 68 %, 24.3° | 71 %, 23.9° | 75 %, 22.7° |
-| 6.5 mm | no | no | 85 %, 24.7° | 82 %, 25.0° | 75 %, 24.8° | 79 %, 24.5° | 62 %, 23.5° | 78 %, 22.9° |
+| 5 mm | 91 %, 24.7° | 95 %, 25.0° | 99 %, 25.1° | 90 %, 25.0° | 80 %, 24.6° | 71 %, 24.1° | 68 %, 23.6° | 67 %, 22.7° |
+| 5.5 mm | no | 91 %, 24.9° | 95 %, 25.1° | 86 %, 25.0° | 79 %, 24.6° | 71 %, 24.2° | 70 %, 23.8° | 70 %, 23.3° |
+| 6 mm | no | 94 %, 25.0° | 99 %, 25.1° | 84 %, 25.1° | 77 %, 24.8° | 71 %, 24.3° | 71 %, 23.9° | 75 %, 22.7° |
+| 6.5 mm | no | no | 85 %, 24.7° | 83 %, 25.0° | 76 %, 24.8° | 79 %, 24.5° | 62 %, 23.5° | 78 %, 22.9° |
 | 7 mm | no | no | no | 85 %, 25.0° | 82 %, 24.8° | 90 %, 24.5° | 72 %, 23.6° | 92 %, 23.3° |
-| 7.5 mm | no | no | no | 79 %, 24.0° | 57 %, 24.4° | 59 %, 24.0° | 84 %, 23.7° | no |
+| 7.5 mm | no | no | no | 79 %, 24.0° | 65 %, 24.4° | 59 %, 24.0° | 84 %, 23.7° | no |
 | 8 mm | no | no | no | 84 %, 22.5° | 52 %, 22.8° | 62 %, 23.1° | 87 %, 23.4° | no |
 | 8.5 mm | no | no | no | 84 %, 21.2° | 54 %, 21.4° | 66 %, 21.7° | 93 %, 21.9° | no |
-| 9 mm | no | no | no | 86 %, 20.0° | 73 %, 20.2° | 69 %, 20.4° | 100 %, 20.5° | no |
+| 9 mm | no | no | no | no | 80 %, 20.2° | 69 %, 20.4° | 100 %, 20.5° | no |
 
 ## What it can't show yet
 

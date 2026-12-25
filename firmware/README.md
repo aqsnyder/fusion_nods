@@ -25,7 +25,7 @@ it, how an update goes in, and what came out of the simulation: [docs/firmware.m
 ```bash
 pip install -r firmware/requirements.txt      # and from the package manager: gcc-arm-none-eabi libnewlib-arm-none-eabi verilator
 python3 firmware/build.py                     # build/goggle.bin for a new board A, build/bench/goggle.bin for the bench, and what a debugger wants. Fetches ST's list of registers the first time
-python3 firmware/sim/run.py                   # all tests, three minutes once everything is compiled
+python3 firmware/sim/run.py                   # all tests, five minutes once everything is compiled
 python3 firmware/sim/run.py dusk chip:start   # only these
 python3 firmware/check.py                     # seconds: does everything that is made from something else still fit?
 python3 firmware/tools/calibration.py calibration.bin   # this one goggle's own data. After it was measured: --goggle firmware/tools/goggle.toml aligned.toml

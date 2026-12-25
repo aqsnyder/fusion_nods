@@ -126,8 +126,8 @@ allow, such as a supply taken away too early. For the cameras that is Sony's [da
 | Simulated goggle | What it is for |
 |---|---|
 | The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
-| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,425 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *2 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
-| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,425 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
+| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,559 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *2 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
+| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,559 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
 The version for the [bench](bench.md#what-is-different-from-the-goggle), where the chip sits on a bought board without a battery and with one eye, runs in the third: from its first start to an update.
@@ -137,8 +137,8 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
 | Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.1 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
-| How busy is the processor? | *27 to 36 %* of its time |
-| Does it fit? | 51 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
+| How busy is the processor? | *28 to 37 %* of its time |
+| Does it fit? | 52 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**

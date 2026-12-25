@@ -156,9 +156,10 @@ def warmth(unit):
     return np.fromfile(warm(unit), np.uint16).reshape(unit.core.rows, unit.core.cols)
 
 
-def tone(unit):
-    """The thermal picture from the core's pins to its 8 bits: how many pixels are not as calculated. Three pictures, the third turned upside down. It is
-    drawn as the second one was counted, and that over the range of the first, so these two are the same."""
+def tone(what):
+    """The thermal picture of a run from the core's pins to its 8 bits: how many pixels are not as calculated. Three pictures, the third turned upside down.
+    It is drawn as the second one was counted, and that over the range of the first, so these two are the same."""
+    unit = unit_of(what)
     px, c, f, wrong = warmth(unit), unit.core, WORK / f"tone{unit.core.cols}", 0
     turned = px[::-1, ::-1]
     np.stack([px, px, turned]).tofile(f.with_suffix(".raw"))
@@ -408,7 +409,7 @@ def main():
             runs["other"] = pool.submit(play, "other", "other", ["heat", "same", "same", "same"], 3, gone=5, unsteady=3, **SIGNED)
             runs["other-stars"] = pool.submit(play, "other-stars", "other-stars", ["low-light", "same"], 2, shifts=moved_2, **STARS)
             runs["bench"] = pool.submit(play, "bench", "other", ["heat", "same"], 5, shakes=SHAKES, **DAY)       # its core answers later
-            spread = {f"{u.core.cols} x {u.core.rows}": pool.submit(tone, u) for u in (UNIT, BENCH)}
+            spread = {f"{u.core.cols} x {u.core.rows}": pool.submit(tone, what) for what, u in (("night", UNIT), ("bench", BENCH))}
             by_itself = pool.submit(noise.alone, STARLIGHT, OTHER, {k: int(r["address"], 0) for k, r in tables.REGS.items()})
             cleaner = [pool.submit(noise.clean, level, head, UNIT, **more) for level, head, more in NIGHTS]
         about = {k: r.result() for k, r in runs.items()}

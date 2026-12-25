@@ -129,9 +129,10 @@ python3 firmware/tools/update.py send goggle.zip                                
 | Between the eyes, sideways | 0.263° TOO MUCH: 0.15° would be good | 0.017° good |
 | Signs, between the eyes | 0.881° TOO MUCH: 0.05° would be good | 0.013° good |
 | Left: heat from what is warm | 0.284° TOO MUCH: 0.1° would be good | 0.029° good |
-| Right: heat from what is warm | 0.478° TOO MUCH: 0.1° would be good | 0.030° good |
+| Right: heat from what is warm | 0.475° TOO MUCH: 0.1° would be good | 0.029° good |
 
 One round was enough for all six, of which four have the [longer lens](low-light.md#the-lens) and two the shorter one, and for a seventh whose data belonged to the other kind of lens, so that things appeared 9 degrees from where they are.
+An eighth had the bench's [Boson 320 behind its 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have), which sees 15 of the dots and not 50. Its heat still came out within 0.08° of what is warm (rms), 0.27 at most.
 
 ### What it refuses
 
@@ -148,7 +149,7 @@ It also says how crooked cameras and core sit, how far up and down the picture w
 
 ### On the bench, with one eye
 
-The prototype has one camera and one eyepiece. The left photographs alone do for it: things came out within 0.08 degrees at most of where they are, heat within 0.12.
+The prototype has one camera, one eyepiece and the Boson 320. The left photographs alone do for it: things came out within 0.07° of where they are and heat within 0.08° (rms), 0.16 and 0.25 at most.
 
 ## What only a real goggle can show
 

@@ -69,8 +69,8 @@ reduction, it is about 0.09 ms longer. All this is with the [longer lens](low-li
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
 | Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | about 24 ms, *26* with its 44 empty rows |
-| Contrast, warp, lens map, blend, in simulation | 0.3-0.9 ms, 0.6 ms on average, behind the shorter lens up to 1.9 | about the same |
-| **Total** | **8-10 ms** | **25-27 ms** |
+| Contrast, warp, lens map, blend, in simulation | 0.4-1.0 ms, 0.7 ms on average, behind the shorter lens up to 2.0 | *Up to 5 ms, 2.7 on average,* with [its 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have) |
+| **Total** | **8-10 ms** | **27-31 ms** |
 
 If the Boson+ cannot be slaved (Q-4), whole thermal pictures have to wait in the memory chip for the camera's: *8 to 27 ms*, 17 on average.
 
