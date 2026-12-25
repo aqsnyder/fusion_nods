@@ -25,7 +25,11 @@ extern "C" void port_set(enum port_out pin, bool on) {
   w.pin[pin] = on;
   w.pin_at[pin] = w.t;
   if (w.pin[USB_SEL] && !w.pin[CORE_EN]) w.complaints.say(w.t, "USB leads to the thermal core while that has no supply");
-  if (pin == POD_L_PWR || pin == POD_R_PWR) w.screen[pin == POD_R_PWR].supply(on && w.good());
+  if (pin == POD_L_PWR || pin == POD_R_PWR) {
+    Screen &s = w.screen[pin == POD_R_PWR];
+    if (on && w.good()) w.complaints.say(w.t, "%s screen: its store is filled all at once, by 5 V that stand already", s.name.c_str());
+    s.supply(on && w.good());
+  }
   if (pin == CORE_EN) w.core.enable(on);
   if ((pin == PWR_EN || pin == CRESET_N) && !on) w.chip->power(false);
 }
@@ -73,6 +77,8 @@ uint8_t World::Imu::exchange(bool first, uint8_t byte) {
   asked = (asked & 128) | ((a + 1) & 127);
   if (dead) return 0xff;
   if (reads) return a >= 0x20 && a < 0x2e ? out[a - 0x20] : a == 0x0f ? 0x70 : reg[a];
+  if (world->t < boots) { world->complaints.say(world->t, "motion sensor: register %02x written while it still boots", a); return 0; }
+  if (a == 0x11 && byte & 15 && !(reg[a] & 15)) settles = world->t + SETTLES;
   reg[a] = byte;
   double was = period;
   period = (reg[0x11] & 15) == 9 ? SECOND / 960 * 1.008 : reg[0x10] == 0x44 ? SECOND / 30 * 1.008 : 0;
@@ -105,7 +111,7 @@ extern "C" void port_bus(uint8_t device, const uint8_t *out, size_t n_out, uint8
   if (w.bus == BUS_BUSY) w.complaints.say(w.t, "battery's bus asked while it was busy");
   bool there = w.bus_hears(device);
   w.bus = BUS_BUSY;
-  w.bus_done = w.t + (there ? n_out + n_in + 3 : 1) * w.bus_byte;
+  w.bus_done = w.t + (there ? n_out + n_in + 3 : 1) * (w.bus_byte + w.battery.holds);
   w.bus_to = in;
   w.bus_fails = !there || n_out > 8 || n_in > 255;
   w.bus_answer = there ? w.bus_says(device, std::vector<uint8_t>(out, out + n_out), n_in) : std::vector<uint8_t>();
@@ -119,15 +125,19 @@ bool World::bus_hears(uint8_t device) {
 std::vector<uint8_t> World::bus_says(uint8_t device, const std::vector<uint8_t> &out, size_t bytes) {
   if (device == 0x4e) return adapter->talk(out, bytes);
   uint8_t command = out[0];
+  battery.heard = t;
   std::vector<uint8_t> answer;
   uint8_t map[256] = {};
   auto word = [&](int a, double v) { int i = (int)lround(v); map[a] = i & 255; map[a + 1] = i >> 8 & 255; };
   word(0x06, (battery.celsius + 273.15) * 10);
   word(0x08, battery.volts() * 1000);
   word(0x0c, -battery.watts / battery.volts() * 1000);
-  word(0x10, battery.charge() * 1000);
+  double share = battery.share(), believes = battery.told ? share : std::max(0.0, 2 * share - 1);        // taken for other cells, half full is empty
+  word(0x10, battery.charge() * believes / std::max(share, 0.01) * 1000);
   word(0x16, std::min(battery.charge() * battery.volts() / battery.mean * 60, 65534.0));      // TI: "average current value with a time constant of 15 s"
-  word(0x2c, battery.share() * 100);
+  word(0x2c, believes * 100);
+  if (command == 0x3e && out.size() == 3) { battery.asked = out[1] | out[2] << 8; battery.asked_at = t; }
+  if (t > battery.asked_at + 10000) { word(0x3e, battery.asked); word(0x40, battery.asked != 6 ? 0 : battery.told ? 0x4321 : 0x1210); }        // it needs a moment
   for (size_t i = 0; i < bytes; i++) answer.push_back(map[(command + i) & 255]);
   return answer;
 }
@@ -215,7 +225,7 @@ World::World() {
     camera[e].bus.powered = [this, e] { return camera[e].on && !camera[e].deaf; };
     camera[e].bus.told = [this, e](auto &m) { camera[e].told(m); };
     screen[e].bus.address = 0x4c;
-    screen[e].bus.powered = [this, e] { Screen &s = screen[e]; return s.vpod && s.en && !s.lost && t - s.en_at > 30 * MS; };
+    screen[e].bus.powered = [this, e] { return screen[e].up(); };                  // in reset it doesn't acknowledge
     screen[e].bus.told = [this, e](auto &m) { screen[e].told(m); };
   }
 }
@@ -279,6 +289,10 @@ void World::press(int which, double seconds) {
 void World::slow_things() {
   if (!good()) good_at = NEVER;
   else if (good_at == NEVER) good_at = t;
+  for (int e = 0; e < 2; e++) {
+    if (good()) screen[e].supply(pin[POD_L_PWR + e]);
+    else screen[e].fails();
+  }
   chip->power(fpga_may());
   bool runs = chip->runs();
   core.hold(!chip->configured());
@@ -291,6 +305,7 @@ void World::slow_things() {
   pulled = std::max(pulled, t - pulled_from);
   double dt = 0.001, lamps = lamp_watts();
   board += ((runs ? air + 24 : air) + 1.9 * lamps - board) * dt / 700;           // as mechanical/heat/results.json says
+  chips += ((runs ? 14 : 0) - chips) * dt / 180;        // that says 5 about board A, and kicad-physics 15
   pods += ((runs ? air + 24 : air) + 1.1 * lamps - pods) * dt / 1200;
   if (led > -273) led += (board + 12 * lamps - led) * dt / 40;
   core.celsius = board + 8;
@@ -306,17 +321,25 @@ void World::slow_things() {
 
 // ---- the parts ----
 
+void World::Imu::supplied() {
+  std::fill_n(reg, sizeof reg, 0);
+  next = NEVER;
+  period = 0;
+  boots = world->t + 10 * MS;
+}
+
 void World::Imu::sample() {
   World &w = *world;
   bool rates = reg[0x11] & 15;
   next += period;
-  double then = w.t - (rates ? late : 0), warm = w.board - 25;
+  double then = w.t - (rates ? late : 0), warm = w.board + w.chips - 25;
   Vec r = w.head.rate(then), g = w.head.up(w.t);
   double chip[2][3] = {{r.x, r.z, -r.y}, {g.x, g.z, -g.y}};              // its X looks right, its Y forward, its Z up
   int16_t raw[7];
-  raw[0] = (int16_t)lround(warm * 256);
+  raw[0] = (int16_t)lround((warm + thermometer) * 256);
+  double swings = w.t < settles ? 15 * exp((settles - SETTLES - w.t) / (25 * MS)) : 0;
   for (int k = 0; k < 3; k++) {
-    double dps = chip[0][k] * 180 / PI * scale + zero[k] + 0.006 * warm + 0.055 * loud * w.noise();
+    double dps = chip[0][k] * 180 / PI * scale + zero[k] + 0.006 * warm + 0.055 * loud * w.noise() + swings;
     raw[1 + k] = rates ? (int16_t)std::clamp(lround(dps / 0.035), -32768L, 32767L) : 0;
     raw[4 + k] = (int16_t)std::clamp(lround((chip[1][k] + 0.0015 * loud * w.noise()) / 0.000244), -32768L, 32767L);
   }
@@ -395,7 +418,7 @@ void Camera::sync(int clocks, int pitch, int rows) {
   noted("sync", shown.rows);
 }
 
-bool Screen::up() const { return vpod && en && run && !lost && world->t - en_at > 90 * MS; }
+bool Screen::up() const { return vpod && en && run && !lost && world->t > freed(); }
 
 void Screen::supply(bool on) {
   if (!on && vpod && (en || world->t - en_at < 480 * MS)) world->complaints.say(world->t, "%s screen: 5 V taken away too early", name.c_str());
@@ -403,6 +426,11 @@ void Screen::supply(bool on) {
   if (on != vpod) noted("supply", on);
   vpod = on;
   if (!on) started = lost = false;
+}
+
+void Screen::fails() {
+  if (vpod) noted("supply", 0);
+  vpod = started = lost = false;
 }
 
 void Screen::enable(bool on) {
@@ -418,14 +446,15 @@ void Screen::enable(bool on) {
 
 void Screen::release(bool on) {
   if (on && !run) run_at = world->t;
-  if (on && !run && world->t - en_at < 90 * MS) world->complaints.say(world->t, "%s screen: out of reset before its supplies are there", name.c_str());
+  if (on && !run && world->t - en_at < SUPPLIED) world->complaints.say(world->t, "%s screen: out of reset before its supplies are there", name.c_str());
+  else if (on && !run && world->t < en_at + LET_GO) world->complaints.say(world->t, "%s screen: its own board may still hold it in reset", name.c_str());
   if (on != run) noted("reset let go", on);
   run = on;
   if (!on) started = false;
 }
 
 void Screen::told(const std::vector<uint8_t> &m) {
-  if (!up() || world->t - run_at < 5 * MS) { world->complaints.say(world->t, "%s screen: spoken to while it is in reset", name.c_str()); return; }
+  if (!up() || world->t - freed() < DEAF) { world->complaints.say(world->t, "%s screen: spoken to before it can hear", name.c_str()); return; }
   noted("told", m[0] << 8 | m.back());
   if (m[0] == 0x29) { started = true; starts++; }
   else if (m[0] == 0x28) started = false;

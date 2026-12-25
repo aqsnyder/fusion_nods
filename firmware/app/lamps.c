@@ -40,6 +40,8 @@ static float thermistor(float volts) {
     return 1 / (1 / 298.15f + logf(volts / (RAIL - volts)) / 3380) - 273.15f;
 }
 
+float lamps_celsius(void) { return thermistor(port_volts(LIGHT_TEMP)); }
+
 /* Brighter screens and the core wait 40 ms until the lights have given way (GIVES_WAY), and these take back what is left over only at the next look */
 void lamps_poll(void) {
     int level = screens_level();
@@ -49,7 +51,7 @@ void lamps_poll(void) {
     float spare = battery_spare(level > bright ? level : bright, moves || shutter);
     bright = level;
     shutter = moves;
-    float celsius = thermistor(port_volts(LIGHT_TEMP));
+    float celsius = lamps_celsius();
     if (celsius > OFF) hot = true;
     else if (celsius < EASY) hot = false;
     float limit = hot ? 0 : celsius < -299 ? UNKNOWN : celsius < EASY ? 1 : fmaxf(LOWEST, 1 - (1 - LOWEST) * (celsius - EASY) / (HARD - EASY));

@@ -40,7 +40,8 @@ static bool empty(unsigned i) {
 
 void keep_open(void) {
     int newest = -1;
-    keep = (struct keep){.zero = {unit->imu_zero[0], unit->imu_zero[1], unit->imu_zero[2]}, .bright = 4, .near = 2, .power = 2, .night = 1, .layout = KEEP_LAYOUT};
+    keep = (struct keep){.zero = {unit->imu_zero[0], unit->imu_zero[1], unit->imu_zero[2]}, .bright = 4, .near = 2, .power = 2, .night = 1, .above = BOARD == BENCH ? 0 : 10,
+                         .layout = KEEP_LAYOUT};
     number = 0;
     for (unsigned i = 0; i < PLACES; i++) {
         const struct record *r = record(i);

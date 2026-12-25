@@ -6,6 +6,7 @@
 #include "cameras.h"
 #include "core.h"
 #include "fpga.h"
+#include "gauge.h"
 #include "imu.h"
 #include "keep.h"
 #include "keys.h"
@@ -26,10 +27,12 @@
 
 /* us */
 enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, SETTLE = 6 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
-       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250 };
+       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250, IMU_BOOTS = 12 * MS };
+enum { CALM = 180 };                            /* seconds: then the main board is as warm as it gets, and a light's warmth is gone from its thermistor */
 enum { EYES = BOARD == BENCH ? 1 : 3 };         /* that a new version has to give a picture: the bench begins with the left one */
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
+#define WARMS (BOARD == BENCH ? 0.0f : 10.0f)   /* about: degrees by which the main board gets warmer than the housing in its first minutes */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
 
 static enum phase { IS_OFF, SUPPLY, SETTLES, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
@@ -40,12 +43,16 @@ static bool pressed;                            /* it was switched on by the key
 static bool away, half;                         /* flipped up; tables half loaded */
 static bool asked;                              /* the FPGA's first design was told to load the big one */
 static uint32_t loading;                        /* it was still at it then */
+static uint32_t fed;                            /* the last of the main supplies had come then, and the screens' and cameras' began to rise */
 static bool lost;                               /* something went wrong, and the FPGA is held in reset until its supplies are gone */
 static bool proven;                             /* this program has given the EYES a picture for a while, now or before. Until then it is on trial (place.h) */
-static enum { STEADY, SLEEPS, FILLS } change;   /* between day and night: the cameras do, and then the tables are filled */
+static enum { STEADY, SLEEPS, FILLS, FILLED } change;   /* between day and night: the cameras do, and then the tables are filled */
 static bool night;
 static int failures;
+static bool booted;                             /* the motion sensor takes orders */
 static float pods;                              /* degrees C, about, at the screens */
+static float above;                             /* by how much the motion sensor shows more than the housing has, once the main board is warm */
+static int calm;                                /* seconds since the start or since the last light, CALM at most */
 static int gives;                               /* the brightest that a nearly empty battery still lets them be. It only gets less until the goggle is switched off */
 
 static void go(enum phase p) {
@@ -54,7 +61,7 @@ static void go(enum phase p) {
 }
 
 /* Without the FPGA nothing can be stopped in order. It is held in reset, so that it doesn't begin anew in the middle of all this. Then it pulls all of
- * its lines up a little. The cameras' boards pull theirs down harder, the lights need ILLUM_ARM as well, and the screens go off when their 5 V do */
+ * its lines up a little. The cameras' and the screens' boards pull theirs down harder, and the lights need ILLUM_ARM as well */
 static void fail(const char *what) {
     failures += failures < 6;
     port_say(what);
@@ -64,9 +71,14 @@ static void fail(const char *what) {
     go(STOPS);
 }
 
+static void learn(void) {                       /* what the motion sensor is wrong by */
+    motion_zero(keep.zero);
+    keep.above = (int8_t)lrintf(above);
+}
+
 static void stop(const char *why) {
     port_say(why);
-    motion_zero(keep.zero);
+    learn();
     go(STOPS);
 }
 
@@ -86,7 +98,7 @@ void goggle_start(void) {
     keep_open();
     on = keep.on;
     night = keep.night;
-    imu_start(IMU_OFF);
+    above = keep.above;
 }
 
 /* What it has to do takes less than a third of the processor's time. Asked while interrupts wait, so that none is missed */
@@ -96,6 +108,14 @@ static uint32_t rest(void) {
 }
 
 static void off(void) {
+    if (!booted) {                              /* it needs 10 ms after its supply has come, and this chip's own clock may be 3 % fast */
+        if (port_now() - since < IMU_BOOTS) {
+            port_rest(rest);
+            return;
+        }
+        imu_start(IMU_OFF);
+        booted = true;
+    }
     if (dozes) {
         motion_doze();
         if (!motion_flipped_up()) dozes = false;
@@ -112,13 +132,14 @@ static void off(void) {
         lost = false;
         port_set(CRESET_N, false);
         port_set(CORE_EN, true);                /* before the FPGA has its supplies: until that is loaded it pulls the core's lines up, and board A holds the core in reset */
+        screens_feed();
         port_set(PWR_EN, true);
         imu_start(IMU_RUNS);
         motion_start(keep.zero);
         if (pressed) motion_is_down(SHOWS);
         pressed = false;
         go(SUPPLY);
-    } else if (keep_done() && keys_quiet()) port_sleep();
+    } else if (keep_done() && keys_quiet() && port_bus_state() != BUS_BUSY) port_sleep();    /* else the battery's clock line would stay low all the while */
     else port_rest(rest);
 }
 
@@ -148,6 +169,16 @@ static void by_night(bool n) {
     fpga_change(FPGA_CTRL, CTRL_HALF | CTRL_CALM, n ? CTRL_HALF | CTRL_CALM : 0);
 }
 
+/* The thermistor beside the flood light is right within two degrees and sits in the housing's metal. But a light warms it too. Then the motion sensor has to
+ * tell. Its thermometer may be 15 degrees off, always by the same (ST's data sheet, table 6), and it lies on the main board, which gets warmer than the
+ * housing. So as long as nothing disturbs the thermistor, the other one is put right by it. cold: what the main board may still lack of its warmth */
+static float housing(float cold) {
+    float here = motion_celsius(), there = lamps_celsius();
+    if (there < -299) return here - above + cold;
+    if (calm == CALM) above = fmaxf(WARMS - 20, fminf(WARMS + 25, here - there));
+    return fminf(there, here - above + cold);   /* the metal beside a light is never colder than the rest */
+}
+
 static void loads(void) {
     if (!tables_go_on()) return;
     tables_registers();
@@ -165,10 +196,11 @@ static void loads(void) {
     core_start();
     fpga_change(FPGA_CTRL, 0, CTRL_RUN);
     cameras_start(night);
-    screens_start();
+    screens_start(fed);
     away = false;
     change = STEADY;
-    pods = motion_celsius();
+    calm = 0;
+    pods = housing(WARMS);
     gives = SCREEN_LEVELS - 1;
     second = port_now();
     for (int i = 0; i < 3; i++) on_since[i] = second;
@@ -176,16 +208,17 @@ static void loads(void) {
     go(RUNS);
 }
 
-/* The pods warm up and cool down slowly with the housing, in which the motion sensor lies. When it gets too hot for the screens they are dimmed
+/* The pods warm up and cool down slowly with the housing. When it gets too hot for the screens they are dimmed
  * step by step. In the cold they start at once: three minutes of waiting would make them less than a degree warmer */
 static void every_second(void) {
-    pods += (motion_celsius() + unit->warmer - pods) / SLOW;
+    calm = lamps_lit() ? 0 : calm < CALM ? calm + 1 : CALM;
+    pods += (housing(0) + unit->warmer - pods) / SLOW;     /* a cold main board makes too little of it at first. In so short a time that is nothing */
     float over = pods - (unit->screen_most - 10);
     int stands = over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f));
     while (gives > 0 && battery_spare(gives, true) < 0) gives--;
     menu_most_bright(stands < gives ? stands : gives);
     if (!motion_lives()) imu_start(IMU_RUNS);
-    if (motion_lay()) motion_zero(keep.zero);   /* it changes all the time, and the flash wears out */
+    if (motion_lay()) learn();                  /* it changes all the time, and the flash wears out */
 }
 
 static unsigned faults(void) {
@@ -221,13 +254,7 @@ static void mind(void) {
     } else if (change == SLEEPS && cameras_asleep()) {
         tables_begin(night ? TABLES_NIGHT : TABLES_DAY);
         change = FILLS;
-    } else if (change == FILLS && tables_go_on() && picture_fresh()) {           /* now none of the screens begins a picture */
-        tables_registers();
-        by_night(night);
-        cameras_go();
-        keep.night = night;
-        change = STEADY;
-    }
+    } else if (change == FILLS && tables_go_on()) change = FILLED;
     if (motion_flipped_up() && !away) hung = port_now();
     away = motion_flipped_up();
     menu_hidden(away);
@@ -248,13 +275,27 @@ static void hands(void) {
     if (menu_key(e)) switch_off("off");
 }
 
+/* Now it is day or night for the FPGA too. The screens begin their pictures at other moments then, so it may only happen while none of them is about to */
+static void turns(void) {
+    tables_registers();
+    by_night(night);
+    cameras_go();
+    keep.night = night;
+    change = STEADY;
+}
+
 /* One of them after every look at the picture. The last four read the calibration. That lies beside the settings, and while a page of these is
  * erased, 22 ms, whoever reads there would hold up everything */
 static void runs(void) {
     static void (*const jobs[])(void) = {hands, core_poll, menu_poll, lamps_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
     enum { JOBS = sizeof jobs / sizeof *jobs, READERS = 4 };
     static unsigned next;
-    if (next < JOBS - READERS || !port_flash_busy()) jobs[next]();
+    bool reads = !port_flash_busy();
+    if (change == FILLED && reads && picture_fresh()) {     /* a round of all jobs lasts longer than that moment, and would miss it now and then */
+        turns();
+        return;
+    }
+    if (next < JOBS - READERS || reads) jobs[next]();
     next = (next + 1) % JOBS;
     if (!next && change != FILLS) port_rest(rest);
 }
@@ -293,6 +334,7 @@ void goggle_poll(void) {
         return;
     }
     if (phase > IS_OFF && phase < FALLS) motion_poll();
+    if (phase > IS_OFF && phase < RUNS) gauge_poll();       /* so that its hours stand there with the first picture. Later battery_poll() asks it */
     uint32_t t = port_now() - since;
     switch (phase) {
     case IS_OFF:
@@ -300,8 +342,10 @@ void goggle_poll(void) {
         break;
     case SUPPLY:
         asked = false;
-        if (port_get(SYS_PG)) go(SETTLES);
-        else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
+        if (port_get(SYS_PG)) {
+            fed = port_now();
+            go(SETTLES);
+        } else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
         port_rest(rest);
         break;
     case SETTLES:                               /* Efinix wants 4.5 ms from its last supply to its loading, and that begins by itself */

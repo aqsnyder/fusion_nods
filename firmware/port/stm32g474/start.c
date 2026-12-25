@@ -19,10 +19,10 @@ __attribute__((used)) static _Noreturn void run(void) {
     restart();
 }
 
-/* The first write to a RAM after a reset may fail unless it was read before (ST's errata sheet ES0430, 2.2.6), so nothing may use the stack
- * until then. After that the FPU is switched on */
+/* The first write to a RAM after a reset may fail unless it was read before, and the chip has five of them (ST's errata sheet ES0430, 2.2.6). So nothing
+ * may use the stack until then. After that the FPU is switched on */
 __attribute__((naked)) static void begin(void) {
-    __asm volatile("ldr r0, =0x20000000\n\tldr r1, [r0]\n\tldr r0, =0x20014000\n\tldr r1, [r0]\n\tldr r0, =0x20018000\n\tldr r1, [r0]\n\t"
+    __asm volatile("mov r0, #0x20000000\n\tldr r1, [r0]\n\tadd r0, #0x8000\n\tldr r1, [r0]\n\tadd r0, #0x8000\n\tldr r1, [r0]\n\tadd r0, #0x4000\n\tldr r1, [r0]\n\tadd r0, #0x4000\n\tldr r1, [r0]\n\t"
                    "ldr r0, =0xe000ed88\n\tldr r1, [r0]\n\torr r1, r1, #0xf00000\n\tstr r1, [r0]\n\tdsb\n\tisb\n\tb run\n\t.ltorg");
 }
 

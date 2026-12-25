@@ -32,6 +32,7 @@ struct Micro {
     uint32_t &operator[](uint32_t a) { return v[a >> 28 == 0xe ? 0x10000 + (a >> 2 & 0x3ffff) : a >> 27 == 9 ? 0xe000 + (a >> 2 & 0xfff) : a >> 28 == 5 ? 0xf000 + (a >> 2 & 0xfff) : a >> 2 & 0xffff]; }
   } reg;
   uint32_t options = 0xffeff8aa;                        // as it comes from the factory
+  uint32_t backup = 0;                                  // RCC_BDCR, the only one of the registers that outlive a reset which this board could trip over
   int starts = 0, option_writes = 0, bites = 0, crashes = 0, spoiled = 0;       // the last one: pieces of the flash that were read and couldn't be
   bool is_bad = false;                                  // the program that runs may hang or crash
 
@@ -266,7 +267,8 @@ struct Micro {
     if (high(A, 4) || high(A, 5) || high(A, 7) || high(A, 9) || leads(A, 9, 7) || jtag_up()) bad("the FPGA is fed through its pins while it has no supply (%s)", when);
   }
 
-  // ---- clocks ----
+  // ---- clocks ---- Its own 16 MHz are up to 2 % faster in the heat (data sheet, table 43), and its limits count then too
+  static constexpr double HOT = World::FASTEST;
   uint32_t field(uint32_t r, uint32_t at, uint32_t bits) { return reg[r] >> at & ((1u << bits) - 1); }
   double pll_ready = NEVER;
   void clocks() {
@@ -274,7 +276,7 @@ struct Micro {
     double f = 16, from = mhz;
     if ((c & 3) == 3) {
       double in = 16.0 / ((p >> 4 & 15) + 1), vco = in * (p >> 8 & 127);
-      if ((p & 3) != 2 || in < 2.66 || in > 16 || vco < 96 || vco > 344 || !(p & RCC_PLLCFGR_PLLREN)) bad("the PLL is set to something that it can't do");
+      if ((p & 3) != 2 || in < 2.66 || in > 16 || vco < 96 || vco * HOT > 344 || !(p & RCC_PLLCFGR_PLLREN)) bad("the PLL is set to something that it can't do");
       if (now() < pll_ready) bad("the PLL is used before it is ready");
       f = vco / (2 * ((p >> 25 & 3) + 1));
     } else if ((c & 3) != 1) bad("a clock that this board doesn't have");
@@ -283,8 +285,8 @@ struct Micro {
     if (c >> 8 & 63) bad("the peripherals' clocks are divided, which this model doesn't know");
     bool boost = !(reg[REG(PWR, PWR, CR5)] & PWR_CR5_R1MODE);
     waits = (int)field(REG(FLASH, FLASH, ACR), 0, 4);
-    if (hclk > (boost ? 34 : 30) * (waits + 1) + 0.1) bad("the flash is too slow for %.0f MHz", hclk);
-    if (f > (boost ? 170 : 150) + 0.1) bad("%.0f MHz need more voltage inside", f);
+    if (hclk * HOT > (boost ? 34 : 30) * (waits + 1)) bad("the flash is too slow for %.0f MHz", hclk * HOT);
+    if (f * HOT > (boost ? 170 : 150)) bad("%.0f MHz in the heat are more than it can do", f * HOT);
     if (hclk > 80 && h < 8 && from < 80) bad("from %.0f to %.0f MHz without a stop between", from, hclk);
     if (hclk != mhz) speed(hclk);
     reg[REG(RCC, RCC, CFGR)] = (c & ~0xcu) | (c & 3) << 2;
@@ -443,7 +445,7 @@ struct Micro {
     i2c.begun = true;
     i2c.device = c >> 1 & 127;
     i2c.nobody = !w.bus_hears(i2c.device);
-    i2c.byte = 9000 / clock + (i2c.device == 0x4e ? 3 : 0);                     // the adapter holds the clock for a moment
+    i2c.byte = 9000 / clock + (i2c.device == 0x4e ? 3 : w.battery.holds);       // the adapter holds the clock for a moment
     i2c.in = i2c.reads && !i2c.nobody ? w.bus_says(i2c.device, i2c.out.empty() ? std::vector<uint8_t>{0} : i2c.out, i2c.left) : std::vector<uint8_t>();
     if (i2c.reads) i2c.out.clear();
     i2c.ready = now() + i2c.byte * 11 / 9;
@@ -492,7 +494,10 @@ struct Micro {
       int port = A, n = channel - 1;                    // PA0 to PA3 are its channels 1 to 4
       if (k == 0 && channel == 1) volts = w.volts(LIGHT_TEMP);
       else if (k == 0 && channel == 2) volts = w.volts(BATTERY) * 40.2 / 140.2;
-      else if (k == 0 && channel == 3) volts = port_get(CDONE) ? 1.8 : 0.02;
+      else if (k == 0 && channel == 3) {
+        volts = port_get(CDONE) ? 1.8 : 0.02;
+        if (backup & RCC_BDCR_LSCOEN) bad("a clock of 32 kHz stands at the FPGA's CDONE, ES0430 2.2.5");
+      }
       else if (k == 0 && channel == 4 && !w.bought) volts = w.volts(SOCKET) / 2;
       else if (k == 1 && channel == 10 && !w.bought) { volts = port_get(SYS_PG) ? 1.8 : 0.02; port = F; n = 1; }
       else bad("ADC%d measures at channel %d", k + 1, channel);
@@ -622,7 +627,10 @@ struct Micro {
       case REG(TIM2, TIM, CCR3): reg[REG(TIM2, TIM, SR)] &= ~TIM_SR_CC3IF; return v;
       case REG(TIM2, TIM, CCR4): reg[REG(TIM2, TIM, SR)] &= ~TIM_SR_CC4IF; return v;
       case REG(RCC, RCC, CR): if (v & RCC_CR_PLLON) { until(pll_ready); v |= RCC_CR_PLLRDY; } return v;
-      case REG(GPIOC, GPIO, IDR): return (uint32_t)(!w.keys[0] << 13 | !w.keys[1] << 14 | !w.keys[2] << 15);
+      case REG(GPIOC, GPIO, IDR):
+        v = (uint32_t)(!w.keys[0] << 13 | !w.keys[1] << 14 | !w.keys[2] << 15);
+        if (backup & RCC_BDCR_LSEON) { bad("the pins of two keys belong to a crystal, ES0430 2.2.5"); v &= 1u << 13; }
+        return v;
       case REG(GPIOF, GPIO, IDR): if (w.bought) bad("a pin is read that leads to the crystal"); return !w.on_usb;
       case REG(SPI1, SPI, SR): return spi_state(0);
       case REG(SPI2, SPI, SR): return spi_state(1);
@@ -675,6 +683,10 @@ struct Micro {
       case REG(RCC, RCC, CR): if (v & RCC_CR_PLLON && !(was & RCC_CR_PLLON)) pll_ready = now() + 40; break;
       case REG(RCC, RCC, CFGR): case REG(FLASH, FLASH, ACR): case REG(PWR, PWR, CR5): clocks(); if (v & FLASH_ACR_DCRST) data = Cache{32}; break;
       case REG(RCC, RCC, CSR): if (v & RCC_CSR_RMVF) reg[a] = v & 1; break;
+      case REG(RCC, RCC, BDCR):
+        if (!(reg[REG(PWR, PWR, CR1)] & PWR_CR1_DBP)) { bad("RCC_BDCR is locked"); v = was; }
+        backup = reg[a] = v & RCC_BDCR_BDRST ? RCC_BDCR_BDRST : v;
+        break;
       case REG(TIM2, TIM, EGR): scale = reg[REG(TIM2, TIM, PSC)] + 1; count_c = cycles; break;
       case REG(TIM2, TIM, CR1):
         if (fabs(mhz / scale - 1) > 0.001 || reg[REG(TIM2, TIM, ARR)] != ~0u) bad("TIM2 doesn't count microseconds in 32 bits");
@@ -764,6 +776,7 @@ struct Micro {
     reg[REG(PWR, PWR, CR5)] = PWR_CR5_R1MODE;
     reg[REG(FLASH, FLASH, ACR)] = 0x40600;
     reg[REG(FLASH, FLASH, OPTR)] = options;
+    reg[REG(RCC, RCC, BDCR)] = backup;
     for (uint32_t p = 0; p < 7; p++) reg[GPIOA_BASE + 0x400 * p] = p == 0 ? 0xabffffff : p == 1 ? 0xfffffebf : 0xffffffff;
     reg[REG(ADC1, ADC, CR)] = reg[REG(ADC2, ADC, CR)] = ADC_CR_DEEPPWD;
     reg[REG(TIM2, TIM, ARR)] = ~0u;
@@ -785,6 +798,8 @@ struct Micro {
     since_t = w.t;
     since_c = cycles;
     outputs();
+    looked_at = 0;
+    watch_ram(true);
     map(-1);
     set(UC_ARM_REG_IPSR, 0);
     set(UC_ARM_REG_PRIMASK, 0);
@@ -794,7 +809,30 @@ struct Micro {
     starts++;
   }
 
-  void supplied() { reset(RCC_CSR_BORRSTF); }           // its supply comes up
+  void supplied() {                                     // its supply comes up. After a short gap anything may stand in what outlives a reset (ES0430, 2.2.5)
+    backup = RCC_BDCR_LSEON | RCC_BDCR_LSCOEN | (uint32_t)w.random() << 8;
+    reset(RCC_CSR_BORRSTF);
+  }
+
+  // Of each of the five RAMs the first thing after a reset has to be read. What is written instead may be lost (ES0430, 2.2.6)
+  uint32_t looked_at = 0;
+  uc_hook looks = 0;
+  void watch_ram(bool on) {
+    if (on == (looks != 0)) return;
+    if (on) uc_hook_add(uc, &looks, UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, (void *)first_look, this, RAM_AT, RAM_AT + ram.size() - 1);
+    else { uc_hook_del(uc, looks); looks = 0; }
+    uc_ctl_flush_tb(uc);
+  }
+  static void first_look(uc_engine *, uc_mem_type how, uint64_t a, int, int64_t, void *me) {
+    auto m = (Micro *)me;
+    static constexpr uint32_t from[5] = {0, 0x8000, 0x10000, 0x14000, 0x18000};
+    uint32_t bit = 0;
+    for (int i = 0; i < 5; i++) if (a - RAM_AT >= from[i]) bit = 1u << i;
+    if (m->looked_at & bit) return;
+    if (how == UC_MEM_WRITE) m->bad("the RAM at %08x is written before it was read once, ES0430 2.2.6", RAM_AT + from[__builtin_ctz(bit)]);
+    m->looked_at |= bit;
+    if (m->looked_at == 31) m->look = true;
+  }
 
   void run(double when) {                               // until then, or until something needs attention
     follow_keys();
@@ -805,6 +843,7 @@ struct Micro {
       restarts = RCC_CSR_IWDGRSTF;
     }
     if (restarts) reset(restarts);
+    if (looked_at == 31) watch_ram(false);
     for (int p = 0; p < PLACES; p++) if (reg[0xe000ed08] == here(p) && running != p) map(p);
     bool waits_for = wants(TIM2_IRQn) || wants(EXTI15_10_IRQn);
     if (asleep && !waits_for && !deep()) {
@@ -818,6 +857,7 @@ struct Micro {
     if (asleep && !waits_for) {
       if ((reg[REG(PWR, PWR, CR1)] & PWR_CR1_LPMS) != PWR_CR1_LPMS_STOP1) bad("asleep, but not in Stop 1");
       if (options & FLASH_OPTR_IWDG_STOP && guarded) bad("the watchdog will wake it");
+      if (i2c.begun) bad("asleep in the middle of a message: the battery's clock line stays low, and 1.5 mA flow");
       double from = w.t;
       w.advance(std::max(0.0, std::min(when, w.next()) - w.t));
       w.slept += w.t - from;

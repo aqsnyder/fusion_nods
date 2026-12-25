@@ -4,13 +4,19 @@
 
 #include "port.h"
 
-/* Registers: ST's data sheet, https://cdn.sparkfun.com/assets/4/1/8/e/2/lsm6dsv16x.pdf */
+/* Registers: ST's data sheet, https://cdn.sparkfun.com/assets/4/1/8/e/2/lsm6dsv16x.pdf. How it behaves: ST's application note AN5763,
+ * https://cdn.sparkfun.com/assets/0/a/c/c/9/an5763-lsm6dsv16x-6axis-imu-with-embedded-sensor-fusion-ai-qvar-for-highend-applications-stmicroelectronics.pdf */
 enum { INT1_CTRL = 0x0d, WHO_AM_I = 0x0f, CTRL1 = 0x10, CTRL2, CTRL3, CTRL4, CTRL6 = 0x15, CTRL7, CTRL8, OUT_TEMP = 0x20 };
 enum { READ = 0x80, IT_IS = 0x70 };
 
 enum { WAITING = 64 };
 static struct imu_sample ring[WAITING];
 static atomic_uint in, out;
+
+/* The gyroscope needs 70 ms after it was switched on, and the next six samples are worth nothing either (AN5763, tables 23 and 24). It calls all the same */
+enum { SETTLES = 100000 };
+static uint32_t begun;
+static atomic_bool settled;
 
 static uint8_t get(uint8_t r) {
     uint8_t o[2] = {READ | r}, i[2];
@@ -33,6 +39,8 @@ bool imu_start(enum imu_mode mode) {
     put(CTRL7, 0);                              /* no further filter, it would only cost time */
     put(CTRL8, 2);                              /* +-8 g */
     atomic_store(&out, atomic_load(&in));
+    begun = port_now();
+    atomic_store(&settled, mode != IMU_RUNS);
     if (mode == IMU_RUNS) {
         put(CTRL1, 0x7);                        /* 240 times a second */
         put(CTRL2, 0x9);                        /* 960 times */
@@ -48,6 +56,10 @@ void imu_calls(uint32_t when) {
     uint8_t o[15] = {READ | OUT_TEMP}, i[15];
     unsigned n = atomic_load_explicit(&in, memory_order_relaxed);
     port_imu(o, i, sizeof o);
+    if (!settled) {
+        if ((int32_t)(when - begun) < SETTLES) return;
+        settled = true;
+    }
     if (n - atomic_load_explicit(&out, memory_order_acquire) == WAITING) return;           /* no room, so this one is lost */
     struct imu_sample *s = &ring[n % WAITING];
     s->when = when;

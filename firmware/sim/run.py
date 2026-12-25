@@ -261,22 +261,23 @@ def frames(out):
 def alike(notes, dumps, chip):
     """What happened in both: the same things, at the same times, and with the same tables in the end? The firmware looks at
     the keys every 5 ms and for answers every 2 ms, so the finished program may do things half a picture earlier or later than the source, no
-    more, and the thermal core's sync may begin and end with another picture; its times count from the first one on. With the FPGA's real code a message may go out a look or
-    two later, and a key be seen with the next look. The FPGA's own signals have to come at the same time."""
+    more, and the thermal core's sync may begin and end with another picture. It also takes longer to fill the FPGA's tables. So its times count from the first
+    picture on or from the supplies, by which the start of screens and cameras goes. With the FPGA's real code a message may go out a look or two later, and a
+    key be seen with the next look. The FPGA's own signals have to come at the same time."""
     seen = []
     for f in notes:
         what = collections.defaultdict(list)
         for t, k, v in (line.split("\t") for line in open(f)):
             what[k].append((float(t), v))
         seen.append(what)
-    apart = seen[1]["picture"][0][0] - seen[0]["picture"][0][0] if chip else 0
+    first, fed = (seen[1][k][0][0] - seen[0][k][0][0] if chip else 0 for k in ("picture", "left screen supply"))
     out = {"events": sum(map(len, seen[1].values())), "events_differ": 0, "fpga_ms_apart": 0.0, "messages_ms_apart": 0.0, "others_ms_apart": 0.0}
     for k in (seen[0].keys() | seen[1].keys()) - ({"core's sync"} if chip else set()):
         a, b = seen[0][k], seen[1][k]
         out["events_differ"] += abs(len(a) - len(b)) + sum(x[1] != y[1] for x, y in zip(a, b))
         own = k in ("picture", "interrupt", "core's sync") or k.endswith(" begins")
         w = "fpga_ms_apart" if own else "messages_ms_apart" if k.endswith("told") else "others_ms_apart"
-        out[w] = max([out[w], *(abs(x[0] + apart - y[0]) for x, y in zip(a, b))])
+        out[w] = max([out[w], *(min(abs(x[0] + first - y[0]), abs(x[0] + (first if own else fed) - y[0])) for x, y in zip(a, b))])
     model, real = (np.fromfile(f, "<u4")[REGISTERS:].reshape(8, 65536) for f in dumps)
     there = (model != 0xdeadbeef) & (np.arange(1, 9) != tables.TABLE["SHIFT"] >> 16)[:, None]
     return out | {"table_words": int(there.sum()), "table_words_wrong": int((model != real)[there].sum())}
@@ -444,6 +445,9 @@ def main():
         old = json.loads(RESULT.read_text())
         sys.exit(0 if old["firmware"] == stamp() else "firmware/docs/simulation.json is older than the firmware: run firmware/sim/run.py")
     todo = [t for t in TESTS if not a.tests or t in a.tests or t.split(":")[0] in a.tests]
+    unknown = [n for n in a.tests if not any(n in (t, t.split(":")[0]) for t in TESTS)]
+    if unknown:
+        p.error(f"no such test: {', '.join(unknown)}")
     build()
     if {"same", "other:same"} & set(todo):
         build_rtl()

@@ -115,7 +115,8 @@ typedef struct {
     volatile uint32_t APB1ENR1;
     volatile uint32_t APB1ENR2;
     volatile uint32_t APB2ENR;
-    uint32_t gap_64[12];
+    uint32_t gap_64[11];
+    volatile uint32_t BDCR;
     volatile uint32_t CSR;
     uint32_t gap_98[1];
     volatile uint32_t CCIPR2;
@@ -267,6 +268,7 @@ typedef struct {
 #define I2C_ISR_TC 0x00000040u
 #define I2C_ISR_TXE 0x00000001u
 #define I2C_ISR_TXIS 0x00000002u
+#define PWR_CR1_DBP 0x00000100u
 #define PWR_CR1_LPMS 0x00000007u
 #define PWR_CR1_LPMS_STOP1 0x00000001u
 #define PWR_CR3_UCPD_DBDIS 0x00004000u
@@ -286,6 +288,9 @@ typedef struct {
 #define RCC_APB2ENR_SPI1EN 0x00001000u
 #define RCC_APB2ENR_SYSCFGEN 0x00000001u
 #define RCC_APB2ENR_USART1EN 0x00004000u
+#define RCC_BDCR_BDRST 0x00010000u
+#define RCC_BDCR_LSCOEN 0x01000000u
+#define RCC_BDCR_LSEON 0x00000001u
 #define RCC_CCIPR2_I2C4SEL_1 0x00000002u
 #define RCC_CFGR_HPRE_DIV2 0x00000080u
 #define RCC_CFGR_SWS 0x0000000cu

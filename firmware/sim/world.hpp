@@ -171,16 +171,23 @@ struct Camera {
   bool halved() { return reg[0x301b] & 1; }
 };
 
-// A screen with its board: a store of 440 uF behind the 5 V, a sequencer behind POD_EN, and commands that start, stop and dim it
+// A screen with its board: a store of 440 uF, which has to fill while the 5 V rise, a sequencer behind POD_EN, and commands that start, stop and dim it. An
+// FPGA that isn't loaded can't start it, because the board holds POD_EN down (its README, "What board A must do"). Whatever the FPGA's line
+// says, the board holds the screen in reset until a capacitor behind the last supply is full. This one has the slowest parts that their makers allow.
+// After its reset a screen loads its own settings and hears nothing until that is done
 struct Screen {
+  static constexpr double SUPPLIED = 104 * MS, LET_GO = 149 * MS;                // after POD_EN
+  static constexpr double DEAF = 20 * MS;                                       // after its reset
   I2cDevice bus;
   std::string name;
   bool vpod = false, en = false, run = false, started = false, lost = false;    // lost: its 5 V fell for a moment, so its board has shut it down
   double vpod_at = -NEVER, en_at = -NEVER, run_at = -NEVER;
   int level = -1, starts = 0, first = -1, last = -1, pause = -1;                 // the rows it was told to show, and the empty ones after them
   bool up() const;
+  double freed() const { return std::max(run_at, en_at + LET_GO); }
   bool lit() const { return started && up(); }
   void supply(bool on);
+  void fails();                                         // its 5 V go by themselves. Then its board shuts it down in order, on its store
   void enable(bool on);
   void release(bool on);
   void told(const std::vector<uint8_t> &m);
@@ -226,7 +233,9 @@ struct Core {
 
 struct Battery {
   double full = 65 * 3600, energy = full, celsius = 20;                 // joules that can be used
-  bool plugged = true, gauge = true;
+  bool plugged = true, gauge = true, told = true;       // whether its gauge has been told which cells it has
+  int asked = 0;                                        // the last of the longer questions to the gauge, and when it came
+  double asked_at = 0, heard = -NEVER, holds = 0;       // when it was spoken to last; and so long it holds the clock after each byte, in us
   double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
   double greed = 1;                                     // 1.145 for a goggle that takes the most that docs/power.md allows
   double white = 0;                                     // of the picture on the screens: 1 is all white
@@ -355,12 +364,18 @@ struct World {
     uint8_t reg[128] = {};
     double next = NEVER, period = 0;
     double zero[3] = {0.7, -0.5, 0.4}, scale = 1.002, late = 1500, loud = 1;    // degrees per second that it shows at rest, chip's axes; us
+    // What its maker warns of: its thermometer may be 15 degrees off, for good. For 10 ms after its supply came it takes no orders. And its gyroscope needs 70 ms
+    // and six samples to settle, and calls meanwhile
+    double thermometer = 13, boots = 0, settles = 0;
+    static constexpr double SETTLES = 70 * MS + 6 * SECOND / 960;
     bool dead = false;
     uint8_t out[14] = {};
     int asked = -1;                                     // the first byte of a message, and then the register that is next
     uint8_t exchange(bool first, uint8_t byte);         // one byte each way
     void sample();
+    void supplied();                                    // its supply comes up, with the microcontroller's
   } imu;
+  double chips = 0;                                     // degrees by which it lies warmer than the housing, on the main board
   bool busy = false, imu_waits = false, irq_waits = false;                      // the main loop holds the motion sensor's line; interrupts wait
   uint32_t imu_when = 0, irq_when = 0;
   virtual void interrupts();
