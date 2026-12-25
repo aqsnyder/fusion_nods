@@ -13,6 +13,7 @@ import numpy as np
 import goggle as g
 import night
 import preview
+from alike import middle
 
 FIRMWARE = pathlib.Path(__file__).resolve().parents[2] / "firmware"
 sys.path.insert(0, str(FIRMWARE / "tools"))
@@ -23,11 +24,10 @@ PATTERN = 0.12                                          # electrons by which its
 FLICKER = 300                                           # pixels that are far too bright now and then
 LEVELS = {"quarter moon": 5.0, "starlight": 1.0}        # electrons from the ground
 PICTURES = 48 + preview.UNSTEADY
-ROW = 3904                                              # bytes: the Pi fills its rows up to a multiple of 64
 
 
 def write(d, rng, pattern):
-    """The files: with the lens covered, and of the same scene under the two nights."""
+    """The files: with the lens covered, and of the same scene under the two nights, one of them as the other driver sends it."""
     odd, sky = rng.integers(0, pattern.size, FLICKER), night.Night(1.0, "lying", g.Unit((0, 0), 0))
     r, c = (np.array(pattern.shape) - (sky.rows, night.calm.COLS)) // 2
     files = {name: open(d / f"{name}.raw", "wb") for name in ("dark", *LEVELS)}
@@ -38,8 +38,9 @@ def write(d, rng, pattern):
             if name in LEVELS:
                 e[r:r + sky.rows, c:c + night.calm.COLS] += rng.poisson(light * LEVELS[name])
             e.ravel()[odd[rng.random(FLICKER) < 0.3]] += 60
-            raw = np.full((preview.ROWS, ROW // 2), 0xabcd, np.uint16)                                  # what fills the rows up may be anything
-            raw[:, :preview.COLS] = np.clip(np.rint(e * STEPS + BLACK + max(27 - 3 * n, 0)), 0, 4095).astype(np.uint16) << 4         # at first the camera isn't steady
+            cols, rows = preview.SIZES[name == "starlight"]
+            raw = np.full((rows, -(-2 * cols // 64) * 32), 0xabcd, np.uint16)                           # a row is filled up to a multiple of 64 bytes, with anything
+            raw[:, :cols] = np.clip(np.rint(middle(e, rows, cols) * STEPS + BLACK + max(27 - 3 * n, 0)), 0, 4095).astype(np.uint16) << 4         # at first the camera isn't steady
             f.write(raw.tobytes())
     for f in files.values():
         f.close()
@@ -68,7 +69,7 @@ def main():
     with tempfile.TemporaryDirectory() as d, cf.ProcessPoolExecutor(3) as pool:
         d = night.WORK = pathlib.Path(d)
         night.Night.draw()
-        write(d, rng, rng.standard_normal((preview.ROWS, preview.COLS), np.float32) * PATTERN)
+        write(d, rng, rng.standard_normal(preview.SIZES[0][::-1], np.float32) * PATTERN)
         black, own, uneven, _ = judged([str(d / "dark.raw"), "--covered"])
         say(abs(black - BLACK) < 0.5 and abs(own / STEPS / NOISE - 1) < 0.03 and abs(uneven / STEPS / PATTERN - 1) < 0.1,
             f"lens covered: black {black:.1f} (is {BLACK}), noise {own / STEPS:.2f} electrons (is {NOISE}), pattern {uneven / STEPS:.3f} (is {PATTERN})")

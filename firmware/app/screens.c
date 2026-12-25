@@ -5,8 +5,11 @@
 #include "port.h"
 #include "screen.h"
 
-/* us. Each screen board fills a store of 440 uF, so the right one comes later. From POD_EN on a sequencer brings the screen's supplies up in 90 ms */
-enum { MS = 1000, APART = 10 * MS, FILLS = 500 * MS, RISES = 115 * MS, RESET = 10 * MS, EMPTIES = 500 * MS, LOOK = 2 * MS, ASK = 1000 * MS,
+/* us. Each screen board counts for 0.18 to 0.44 s from when its 5 V stand (its U8). From POD_EN on a sequencer brings the screen's supplies up in 90 ms, 104 at
+ * most. Then the board itself holds the screen in reset until a capacitor is full: 15 ms as a rule, 45 at most (hw/display-board/README.md, "When the reset
+ * goes"). RISES outlasts both, also when this chip's clock is 2 % fast. So our own line ends the reset, and RESET counts from there: a screen loads its own
+ * settings first and hears nothing meanwhile */
+enum { MS = 1000, FILLS = 500 * MS, RISES = 155 * MS, RESET = 25 * MS, EMPTIES = 500 * MS, LOOK = 2 * MS, ASK = 1000 * MS,
        BACK_AFTER = 500 * MS, GOOD_AFTER = 10000 * MS, GIVES_WAY = 40 * MS };
 enum state { OFF, FILLING, RISING, FREED, READY, STARTING, RUNS, FALLING, BROKEN };
 static struct {
@@ -55,16 +58,19 @@ static void broken(int e) {
     port_say(e ? "right screen broken" : "left screen broken");
 }
 
-void screens_start(void) {
+void screens_feed(void) {
+    for (int e = 0; e < 2; e++) port_set(supply[e], true);
+}
+
+void screens_start(uint32_t fed) {
     stops = said = false;
     job.is = REST;
     told = -1;
     for (int e = 0; e < 2; e++) {
         pod[e].failures = 0;
-        now(e, OFF);
+        pod[e].is = FILLING;
+        pod[e].since = fed;
     }
-    port_set(supply[0], true);
-    now(0, FILLING);
 }
 
 static void send(unsigned to, unsigned part) {
@@ -123,12 +129,6 @@ void screens_poll(void) {
     for (int e = 0; e < 2; e++) {
         uint32_t t = port_now() - pod[e].since;
         switch (pod[e].is) {
-        case OFF:
-            if (e == 1 && !stops && t > APART) {
-                port_set(supply[1], true);
-                now(1, FILLING);
-            }
-            break;
         case FILLING:
             if (t > FILLS && !stops) {
                 fpga_change(FPGA_LINES, 0, LINES_SCREEN << e);

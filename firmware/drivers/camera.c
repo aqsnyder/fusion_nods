@@ -42,17 +42,18 @@ void camera_begin(struct camera_setup *s, unsigned buses, bool night) {
     *s = (struct camera_setup){.buses = buses, .night = night};
 }
 
-/* Which way round it reads, how slowly, and how many rows. If that isn't all of them it reads a window. Sony's flyer says that it can, but the
- * driver above never does it, so this is how the one of its sister IMX678 goes about it (drivers/media/i2c/imx678.c in Linux). To be tried (Q-98):
- * if it is otherwise here, BLOCK_CAMERA comes afterwards and can say so. The FPGA takes a row above and one below the picture, at night two that
- * are twice as high, and a window's rows go by fours. So it has two more on either side, and by day the outermost ones have to be left out */
+/* Which way round it reads, how slowly, and how many rows. If that isn't all of them it reads a window. How that is said to it stands in the newer
+ * drivers https://github.com/will127534/imx585-v4l2-driver and https://github.com/Kurokesu/imx585-rpi-driver. Theirs holds all 2,160 rows, so one
+ * with fewer has still to be tried (Q-98): if something is otherwise, BLOCK_CAMERA comes afterwards and can say so. The FPGA takes a row above and
+ * one below the picture, at night two that are twice as high, and a window's rows go by fours. So it has two more on either side, and by day the
+ * outermost ones have to be left out */
 static bool shape(struct camera_setup *s) {
     int whole = camera_whole(), clocks = (int)fpga_is(FPGA_CAM_ROW) / 2, rows = camera_rows(), top = EDGE + (ALL_ROWS - rows) / 2;
     const struct { uint16_t reg; uint8_t bytes, b[4]; } part[] = {
         {0x3020, 2, {unit->cam_flips & 1, unit->cam_flips >> 1 & 1}},
         {0x3028, 3, {BYTES(whole), 0}},
         {0x302c, 2, {BYTES(clocks)}},           /* of 74.25 MHz in a row */
-        {0x3018, 1, {4}}, {0x303c, 4, {BYTES(EDGE), BYTES(ALL_COLS)}}, {0x3044, 4, {BYTES(top), BYTES(rows + 4)}},
+        {0x3018, 1, {0x14}}, {0x303c, 4, {BYTES(EDGE), BYTES(ALL_COLS)}}, {0x3044, 4, {BYTES(top), BYTES(rows + 4)}},
     };
     const unsigned n = rows < ALL_ROWS ? sizeof part / sizeof *part : 3;
     for (; s->shaped < n; s->shaped++)

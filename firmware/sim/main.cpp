@@ -103,6 +103,7 @@ struct Setup : World {
 #ifdef CHIP
   std::unique_ptr<Micro> micro;
   void start() {
+    imu.supplied();
     if (!micro) {
       micro = std::make_unique<Micro>(*this, given["symbols"], given["loader_symbols"]);
       micro->watches = given.count("profile");
@@ -140,6 +141,7 @@ struct Setup : World {
     return which;
   }
   void start() {
+    imu.supplied();
     place = loads();
     polled = 0;
     if (place >= 0) goggle_start();
@@ -214,6 +216,15 @@ struct Goggle : Setup {
     fpga.came.clear();
     return most;
   }
+  double zero_off() {                                   // how wrong the program is about what the motion sensor shows at rest, degrees per second
+    float z[3];
+    motion_zero(z);
+    double chip[3], worst = 0;
+    for (int k = 0; k < 3; k++) chip[k] = imu.zero[k] + 0.006 * (board + chips - 25);
+    double want[3] = {chip[0], -chip[2], chip[1]};
+    for (int k = 0; k < 3; k++) worst = std::max(worst, fabs(z[k] * 180 / PI - want[k]));
+    return worst;
+  }
   int finish() {
     expect(complaints.count.empty(), "nothing on the boards was treated wrongly (%zu kinds of complaint)", complaints.count.size());
     number("longest_turn_ms", longest / MS);
@@ -223,7 +234,7 @@ struct Goggle : Setup {
     number("option_bytes_written", micro->option_writes);
     number("works_share", micro->works());
     number("interrupts_share", micro->calls());
-    number("longest_interrupt_us", (double)micro->longest_call / 170);
+    number("longest_interrupt_us", (double)micro->longest_call / micro->mhz);
     number("stack_bytes", micro->stack_used());
     if (micro->watches) micro->tell();
 #endif
@@ -263,8 +274,16 @@ static int start() {
   w.run(1);
   expect(!w.pin[PWR_EN], "one key alone doesn't switch it on");
   w.press(3, 1.2);
-  double s = w.until([&] { return w.both(); }, 5);
-  expect(s > 0 && s < 2.5, "both eyes see %.2f s after the keys are let go", s);
+  double let_go = w.t;
+#ifndef CHIP
+  w.until([&] { return w.pin[PWR_EN]; }, 1);
+  w.run(0.15);
+  double turns = motion_turns() * 180 / PI, first = w.zero_off();
+  w.run(0.5);
+  expect(turns < 5 && w.zero_off() < first, "what the motion sensor says while it settles isn't believed: %.1f degrees per second, and its zero gets better, %.2f and %.2f off", turns, first, w.zero_off());
+#endif
+  double s = w.until([&] { return w.both(); }, 5) < 0 ? -1 : (w.t - let_go) / SECOND;
+  expect(s > 0 && s < 1.2, "both eyes see %.2f s after the keys are let go", s);
   number("on_s", s);
   int skip = w.r(FPGA_SCR_SKIP), shown = 1760 - 2 * skip, lines = w.r(FPGA_FRAME) / w.r(FPGA_SCR_ROW);
   for (Screen &c : w.screen)
@@ -284,7 +303,11 @@ static int start() {
   w.run(0.5);
   double off = w.heat_off();
   expect(off < 0.7 * w.SPARE, "its pictures come when they are due, within %.0f us", off);
-  w.press(3, 1.2);
+  w.battery.holds = 5000;                               // a slow gauge, and the keys are let go just when the goggle speaks with it
+  w.until([&] { return w.t - w.battery.heard > SECOND / 2; }, 3);
+  double before = w.battery.heard;
+  w.until([&] { return w.battery.heard > before; }, 3);
+  w.press(3, 1);
   s = w.until([&] { return !w.pin[PWR_EN]; }, 3);
   expect(s > 0 && s < 1.5, "off %.2f s after the keys are let go", s);
   number("off_s", s);
@@ -462,6 +485,19 @@ static int dusk() {
   expect(s >= 0 && s < 1.5, "from daylight into a dark room: after %.2f s", s);
   number("into_dark_s", s);
   w.run(2);
+  double least_away = 1e9, most_away = 0;               // over and over again, however fast the program's loop goes round: never a picture longer than it has to be
+  for (int i = 0; i < 12; i++) {
+    longest = 0;
+    w.cost = 18 + 1.7 * i;
+    w.light[0] = w.light[1] = i & 1 ? 3 : 3e5;
+    w.until([&] { return light_is_night() == (i & 1); }, 3);
+    w.run(0.4);
+    least_away = std::min(least_away, longest);
+    most_away = std::max(most_away, longest);
+  }
+  w.cost = 25;
+  expect(most_away < 225, "twelve more changes, and the program's loop slower each time: the low light away for %.0f to %.0f ms", least_away, most_away);
+  number("changeover_most_ms", most_away);
   w.light[0] = 3;                                       // a hand before one lens doesn't matter to the other eye
   w.light[1] = 0.01;
   w.run(3);
@@ -919,6 +955,15 @@ static int faults() {
   expect(w.both() && w.sign() == "###.." && battery.minutes < 0 && battery.share > 0.5, "battery's gauge silent: its voltage has to do [%s]", w.line().c_str());
   w.battery.gauge = true;
   w.run(3);
+  expect(battery.minutes > 0, "it answers again: the hours are back [%s]", w.line().c_str());
+  w.battery.told = false;                               // another pack, and nobody has told its gauge which cells it has
+  w.battery.asked = 0;
+  w.run(5);
+  expect(w.sign() == "###.." && battery.minutes < 0, "a gauge that takes its cells for others isn't believed: its voltage has to do [%s]", w.line().c_str());
+  w.battery.told = true;
+  w.battery.asked = 0;
+  w.run(3);
+  expect(battery.minutes > 0, "a pack that is set up again: the hours are back");
   w.fpga.lose();                                        // the FPGA's configuration
   s = w.until([&] { return !w.pin[PWR_EN]; }, 5);
   expect(s >= 0, "FPGA gone: all off after %.2f s", s);
@@ -932,8 +977,6 @@ static int faults() {
   w.supply_broken = false;
   s = w.until(eyes, 20);
   expect(s >= 0, "back after %.1f s", s);
-  w.complaints.count.erase("left screen: 5 V taken away too early");           // these supplies went by themselves
-  w.complaints.count.erase("right screen: 5 V taken away too early");
   return w.finish();
 }
 
@@ -957,7 +1000,7 @@ static int battery_runs_out() {
   w.run(0.2);
   w.press(3, 1.2);
   w.until([&] { return w.both(); }, 5);
-  w.run(4);                                             // until the thermal core runs, too
+  w.run(5);                                             // until the thermal core runs, too, and has moved its shutter
   watched("full,", 60, 2);
   number("minutes_when_full", battery.minutes);
   keep.power = 3;                                       // the flood light at its brightest
@@ -988,6 +1031,13 @@ static int battery_runs_out() {
   w.press(3, 1.2);
   s = w.until([&] { return w.both(); }, 5);
   expect(s >= 0, "with a new battery both keys switch it on: %.2f s", s);
+  int least = battery.minutes, most = least;
+  for (int i = 0; i < 100; i++) {
+    w.run(0.1);
+    least = std::min(least, battery.minutes);
+    most = std::max(most, battery.minutes);
+  }
+  expect(least > 0 && most - least <= 20, "and the hours stay as they are while the thermal core still starts: %d to %d minutes", least, most);
   return w.finish();
 }
 
@@ -1009,6 +1059,7 @@ static int pulled() {
 // With "used" the flash is almost full, as after many evenings, so a few changes are enough to see a page being erased
 static int again() {
   Goggle w;
+  w.wraps = 4294967296.0;                               // its clock begins at nothing, as the real chip's does
   w.light[0] = w.light[1] = 8;
   bool used = given.count("used");
   if (used) {
@@ -1034,6 +1085,7 @@ static int again() {
   w.start();
   double s = w.until([&] { return w.both(); }, 5);
   expect(s >= 0, "a new battery: it comes on by itself after %.2f s", s);
+  expect(battery.minutes > 0, "and its hours stand there with the first picture");
   expect(keep.mode == MODE_HOT, "with what was set before (mode %d)", keep.mode);
 #ifdef CHIP
   expect(!used || w.micro->spoiled > 0, "a spoiled piece of the flash is skipped, although the processor calls out each time it is read");
@@ -1071,18 +1123,50 @@ static int cold() {
 
 static int hot() {
   Goggle w;
-  w.air = 49;
-  w.board = w.pods = 60;
   w.fast = Goggle::FASTEST;
   w.light[0] = w.light[1] = 8;
+  auto is = [&](double housing, double chips) { w.air = housing - 24; w.board = w.pods = w.led = housing; w.chips = chips; };
+  auto on = [&] { w.press(3, 1.2); w.run(3); return w.both() ? w.screen[0].level : -1; };
+  auto off = [&] { w.press(3, 1.2); w.run(5); };
+  auto change = [&] { w.start(); w.run(0.2); };         // of the battery
+  int least = 9;
+  auto lit = [&](double seconds) { w.press(2, 1.2); least = 9; for (int i = 0; i < seconds / 5; i++) { w.wait(5); least = std::min(least, w.screen[0].level); } };
+  w.imu.thermometer = 15;                               // that much too high, the most that its maker allows
+  is(61, 0);                                            // a hot night
   w.begin();
   int before = w.screen[0].level;
-  w.wait(40);
-  w.board = w.pods = 71;
-  w.wait(2000);
-  expect(w.screen[0].level < before && w.both(), "in still air of 49 degrees the screens are dimmed from step %d to %d", before, w.screen[0].level);
+  keep.lamp = 2;                                        // both lights as strong as they get: then their thermistor tells of nothing but them
+  keep.power = 3;
+  w.wait(200);
+  off();
+  is(61, 0);                                            // an hour later
+  on();
+  lit(600);
+  expect(w.lamp_watts() > 0.5 && w.led > 70 && w.pods < 64 && least == before, "screens at %.0f degrees aren't dimmed because of the lights, which are at %.0f, step %d", w.pods, w.led, least);
+  off();
+  is(50, 14);
+  w.led = 75;
+  expect(!w.pin[PWR_EN], "off, and a new battery while the lights are still at %.0f degrees", w.led);
+  change();
+  on();
+  lit(300);
+  expect(w.lamp_watts() > 0.5 && w.both() && least >= before - 1 && w.screen[0].level == before, "with that one and the lights on again no lower than step %d, and %d after five minutes", least, w.screen[0].level);
+  w.press(2, 1.2);
+  off();
+  is(58, 14);
+  change();
+  int quick = on();
+  expect(quick == before, "a new battery in a warm goggle without the lights: step %d at once", quick);
+  w.imu.thermometer = -15;                              // as if it were another goggle
+  is(50, 14);
+  w.wait(200);
+  off();
+  is(70, 0);                                            // that lay in the sun for hours
+  int sun = on();
+  expect(sun >= 0 && sun < before, "on again at %.0f degrees: dimmed at once from step %d to %d", w.board, before, sun);
+  w.air = 51;
   w.board = 75;
-  w.wait(1500);
+  w.wait(600);
   expect(w.both() && w.screen[0].level == 0, "at %.0f degrees they are at their lowest", w.pods);
   return w.finish();
 }
@@ -1229,18 +1313,9 @@ static int gyro() {
   w.run(0.2);
   w.press(3, 1.2);
   double from = w.t;
-  auto off = [&] {
-    float z[3];
-    motion_zero(z);
-    double warm = w.board - 25, chip[3], worst = 0;
-    for (int k = 0; k < 3; k++) chip[k] = w.imu.zero[k] + 0.006 * warm;
-    double want[3] = {chip[0], -chip[2], chip[1]};
-    for (int k = 0; k < 3; k++) worst = std::max(worst, fabs(z[k] * 180 / PI - want[k]));
-    return worst;
-  };
   for (double s : {3.0, 5.0, 10.0, 20.0, 60.0, 300.0, 900.0}) {
     w.to(from + s * SECOND);
-    double o = off();
+    double o = w.zero_off();
     printf("    %4.0f s after the start: off by %.3f degrees per second\n", s, o);
     if (s == 10) { expect(o < 0.3, "after 10 s on a head: %.2f degrees per second", o); number("zero_off_10s", o); }
     if (s == 60) { expect(o < 0.15, "after a minute: %.2f", o); number("zero_off_60s", o); }
@@ -1354,7 +1429,7 @@ static int same() {
   picture();
   says("at night");
   w.fpga.dump(given["dump"].c_str());
-  w.press(3, 0.842);                                    // let go so that it is seen 3 to 8 ms after a picture's interrupt, whenever the keys are looked at
+  w.press(3, 0.840);                                    // let go so that it goes off 2 to 7 ms after a picture's interrupt, whenever the keys are looked at: the core's next sync comes after 8.6
   expect(w.drawing(0) && w.drawing(1), "both screens show something");
   s = w.until([&] { return !w.pin[PWR_EN]; }, 2);
   expect(s >= 0, "off after %.2f s", s);

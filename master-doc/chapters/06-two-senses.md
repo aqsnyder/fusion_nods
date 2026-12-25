@@ -1,6 +1,6 @@
 +++
 title = "The cameras: low light and heat"
-lead = "The low-light sensor is the best one a private buyer can get off the shelf. The thermal core costs $5,580 and has no spare, so nothing touches it until the electronics have been proven on a cheaper one."
+lead = "The low-light sensor is the best one a private buyer can get off the shelf. The thermal core costs $5,847 and has no spare, so nothing touches it until the electronics have been proven on a cheaper one."
 reads = ["docs/low-light.md", "docs/thermal.md", "docs/01-architecture-study.md#3.1 Candidates", "docs/01-architecture-study.md#4.1 Candidates", "docs/01-architecture-study.md#7. Processing platform", "hw/thermal-adapter/README.md", "docs/export-control.md"]
 own_numbers = []
 +++
@@ -24,13 +24,13 @@ The price is sharpness by day: 20 pixels per degree instead of 37, and 3.5° at 
 
 ## Heat: Teledyne FLIR Boson+ 640
 
-A thermal camera of 36 g, lens included, that needs no cooling. It looks out through a window of germanium, which heat passes and water doesn't. It sends 640 x 512 pixels of heat 60 times a second.
+An uncooled thermal camera of 36 g with its lens. Behind a window of germanium it takes 640 x 512 pixels of heat, 60 times a second.
 
 {{ page_table("docs/thermal.md", "Chosen parts", cls="tight") }}
 
 **A cheap one comes first.** The Boson+ has no spare. A used Boson 320 has the same connector and signals, so supply, signal levels and timing are measured on that. Its lens may be 13.8 mm long at most, or the FPGA can't hold enough of its rows (D-102).
 
-**No core works with our FPGA as it leaves the factory.** FLIR's own app changes two settings, once, and calibrates it behind the goggle's window (D-101). When its picture comes FLIR says only roughly, so the goggle measures it (D-103).
+**As delivered, no core works with our FPGA.** FLIR's own app changes two settings, once, and calibrates it behind the goggle's window (D-101). The goggle measures when its picture comes (D-103).
 
 </div>
 </div>

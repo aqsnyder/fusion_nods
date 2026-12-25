@@ -74,7 +74,7 @@ The screen shows 37 pixels per degree at the centre, about 20/32 vision. The cam
 <div class="split w57">
 <div>
 
-{{ fig("docs/assets/img/optics-near.png", "Where things are sharp. Dark: to one pixel of the night picture, light: to two. AN/PVS-31A: the goggle that chapter 10 compares with.", 5.6) }}
+{{ fig("docs/assets/img/optics-near.png", "Where things are sharp. Dark: to one pixel of the night picture, light: to two. AN/PVS-31A: the goggle that chapter 10 compares with.", 3.9) }}
 
 </div>
 <div>
@@ -99,7 +99,7 @@ An optician can make the lens from an ordinary one. Ready-made reading glasses, 
 <div class="split w57">
 <div>
 
-{{ fig("docs/assets/img/optics-night.png", "How far the picture stands above its own graininess, against the light on the ground. Both scales go up in steps of ten.", 5.6) }}
+{{ fig("docs/assets/img/optics-night.png", "How far the picture stands above its own graininess, against the light on the ground. Both scales go up in steps of ten.", 3.9) }}
 
 </div>
 <div>

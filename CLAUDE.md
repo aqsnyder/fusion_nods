@@ -12,7 +12,7 @@ Read this file, then the docs below, before changing anything.
 
 - Owner: Aaron (GitHub `aqsnyder`). Experienced hardware engineer: KiCad, board bring-up, contract fabs.
   Engineering depth is welcome; don't explain basics.
-- Goal: the most capable system (D-1). Cost is secondary to performance, but the $5,580 thermal core has no
+- Goal: the most capable system (D-1). Cost is secondary to performance, but the $5,847 thermal core has no
   spare, so nothing touches it until it is proven on cheaper hardware.
 - The repository is **public**.
 
@@ -70,7 +70,7 @@ python3 master-doc/build.py --changed     # what changed in their sources
 
 Correct those chapters, then `--read` them. A new subsystem, board, study or film needs its place in a chapter. After a change to the
 model or a board, the 3D file, the exploded views and the board's picture come first: `mechanical/ONSHAPE.md`, "One 3D file of
-everything", and `python3 hw/tools/boardphotos.py <board>`.
+everything", and `python3 hw/tools/boardphotos.py <board>`. Where only values or part numbers of a board changed, both take `--values` and are done in a second; so does `export.py` after a change of `bom/goggle-parts.csv`. After new tracks alone `export.py --copper` does without Onshape.
 
 ## Layout
 
@@ -79,12 +79,12 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `docs/` | Documentation site, <https://aqsnyder.github.io/fusion_nods/>, with the 3D viewer in `docs/viewer/` |
 | `master-doc/` | The master document: its text, and the scripts that build and check it |
 | `bom/` | Programme parts and cost |
-| `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-flex`, `display-board`, `battery-board`, `ui-board`, `camera-flex`, `led-boards`, and for the bench `thermal-adapter` and `screen-adapter`), and `hw/lib/` |
+| `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-flex`, `display-board`, `battery-board`, `ui-board`, `camera-flex`, `led-boards`, and for the bench `thermal-adapter` and `screen-adapter`), and `hw/lib/`. `battery-board/gauge/` holds the settings of the battery's gauge: after a change to them, or to a resistor they go by, run its `gauge.py` and `trial.py` |
 | `order/` | Parts and bare boards for one goggle, from every board's schematic, with each part's state, stock and temperature range. A new part number needs an entry in `catalog.json` and `climate.csv` |
 | `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The small first design, `rtl/first`, is simulated with the firmware instead. The Efinity project is still missing; the pins and clocks for it are lists in `boards/`. `preview/` takes a real camera's raw pictures and shows what the goggle would make of them |
 | `firmware/` | The microcontroller's program and its loader in C, the update adapter's program and `tools/update.py` in Python, with a simulated goggle and a simulated chip. After a change here or in `gateware/regs`, `gateware/model` and `gateware/rtl/first` run `sim/run.py`, then `check.py`. The loader stays in a goggle for good, so a change to `loader/`, or to what it shares, only reaches new boards. Commands from data sheets that may not be published go into `firmware/private/`, which git ignores |
 | `calibration/` | The program that measures a goggle by photographs, and its trial on made-up ones. After a change here, in `gateware/model`, `gateware/sim/scene.py` or `firmware/tools/calibration.py` run `sim.py`, six minutes, and correct the numbers on the page |
-| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand. `try-on/` makes the printed goggle from it: run it again after any change to a part that shows. `camera-stand/` stands for itself: printed parts for the first camera |
+| `mechanical/` | Exports from Onshape and the MCAD to ECAD interface files. The model is generated from scripts: read `mechanical/ONSHAPE.md` before changing it, and try a change with `onshape/local.py` first, which builds the model without a call to Onshape. `strength/`, `heat/` and `aiming/` calculate on it: run them again after a change to a metal part, to what gives off heat, or to where the cameras stand. `try-on/` makes the printed goggle from it: run it again after any change to a part that shows. `camera-stand/` stands for itself: printed parts for the first camera |
 
 ## ECAD tools (KiCad sessions)
 
@@ -101,7 +101,8 @@ they do.
 | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). Before that, a trial run of `kicad-macrofab-bom` and `kicad-fab-export` on the commit must pass every check. |
 
 **Every board goes through all of them** (Aaron, 2026-12-22). `python3 hw/toolcheck.py` says what is missing, failing
-or older than the board. Record the results in a table in the board's README. The versions are pinned in
+or older than the board. After new copper on board A, B, D or the camera flex run `python3 hw/tools/lanes.py` too: it adds up the
+lanes of cameras and screens over all boards. Record the results in a table in the board's README. The versions are pinned in
 `hw/requirements-tools.txt` and `hw/requirements-spice.txt`. How to run KiCad and the tools in a cloud session:
 `hw/README.md`.
 

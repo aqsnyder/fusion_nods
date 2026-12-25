@@ -2,7 +2,7 @@
 """Tries outside.py with a made-up camera before the simulation's night scene: programs rpicam-raw and v4l2-ctl that behave as the real ones do by their source and the
 driver's manual, a page that is worked as a thumb would, and a person who forgets the cap.
 
-    python3 outside_trial.py                        # three minutes
+    python3 outside_trial.py                        # four minutes
     python3 outside_trial.py --hold 8000            # leaves it running after that, to look at the page
 """
 import argparse
@@ -27,11 +27,15 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import alike  # noqa: E402
+
 STEPS, BLACK = 11.3, 203                                # of the made-up camera at the highest gain, steps for an electron, and its black level
 NOISE = {True: 1.7, False: 4.4}                         # electrons, with the quiet mode and without
+LEAST = {True: 10 ** (34 * 0.3 / 20), False: 1}         # gain, likewise: the driver goes no lower, whatever it is asked for
 PATTERN = 0.12
 LARGER = 1.023                                          # that the second lens of 8.45 mm draws. It sits a little off and turned, and is soft on the right
-ROWS, COLS, ROW = 1090, 1928, 3904
+ROWS, COLS = 1090, 1928
+OTHER = 1080, 1920                                      # with another driver
 START = 0.15                                            # s until the first picture
 APART = 512                                             # rows and columns by which two pictures' noise can be apart. With 64 the same noise comes back too often and looks like something in the picture
 
@@ -57,31 +61,33 @@ def camera():
     if now["gone"]:
         print("ERROR: *** no cameras available ***", file=sys.stderr)
         sys.exit(255)
-    wide, high, bits, packing = a.mode.split(":")
+    wish, _, bits, packing = a.mode.split(":")
     assert (bits, packing) == ("12", "U")
-    rate, over, gain = float(a.framerate), float(a.shutter) / 16500, float(a.gain)
+    rate, over, gain = float(a.framerate), float(a.shutter) / 16500, max(float(a.gain), LEAST[(at / "quiet").exists()])
     assert over * 16500 < 1e6 / rate, "the exposure doesn't fit into the time of a picture"
-    small = int(wide) == COLS
+    rows, cols = now["size"]
+    small = int(wish) < 1.5 * cols                                              # this mode, or the one with every pixel: rpicam-apps takes the one that comes nearest
+    high, wide = (rows, cols) if small else (2 * rows, 2 * cols)
 
     def falls():
         """Electrons in a picture, and what the noise adds to them: as if they came one by one, and the camera's own."""
         s = json.loads((at / "now.json").read_text())
         light = np.load(at / f"light-{s['lens']}{'-soft' if s['soft'] else ''}.npy") * (0 if s["cap"] else s["level"]) * over
-        light = light[::-1, ::-1] if s["turned"] else light
+        light = alike.middle(light[::-1, ::-1] if s["turned"] else light, rows, cols)
         own = NOISE[(at / "quiet").exists()]
         if not small:
             light, own = np.repeat(np.repeat(light, 2, 0), 2, 1) / 4, own / 2
         elif s["cropped"]:
-            light = np.repeat(np.repeat(light, 2, 0), 2, 1)[ROWS // 2:ROWS // 2 + ROWS, COLS // 2:COLS // 2 + COLS] / 4
-        return light + (np.load(at / "pattern.npy") if small else 0), np.sqrt(light + own**2)
+            light = alike.middle(np.repeat(np.repeat(light, 2, 0), 2, 1), rows, cols) / 4
+        return light + (alike.middle(np.load(at / "pattern.npy"), rows, cols) if small else 0), np.sqrt(light + own**2)
 
     seen, (light, noise) = (at / "now.json").stat().st_mtime_ns, falls()
-    row = -(-2 * int(wide) // 64) * 64
+    row = -(-2 * wide // 64) * 64
     print("[0:12:34.567890123] [1234]  INFO Camera camera_manager.cpp:340 libcamera v0.6.0\n"
-          f"Mode selection for {wide}:{high}:12:U\nRaw stream: {wide}x{high} stride {row} format R16", file=sys.stderr, flush=True)
+          f"Mode selection for {a.mode}\nRaw stream: {wide}x{high} stride {row} format R16", file=sys.stderr, flush=True)
     rng = np.random.default_rng()
     odd = np.random.default_rng(7).integers(0, light.size, 300)                 # pixels that flicker, always the same ones
-    pool = rng.standard_normal((int(high) + APART, int(wide) + APART), np.float32)          # each picture's noise is cut out of it at another place: drawing it anew takes five times as long
+    pool = rng.standard_normal((high + APART, wide + APART), np.float32)                    # each picture's noise is cut out of it at another place: drawing it anew takes five times as long
     out = sys.stdout.buffer if a.o == "-" else open(a.o, "wb")
     many = 10**9 if a.t == "0" else recorded(float(a.t) / 1000, rate)
     told, begun = [], time.time()
@@ -90,18 +96,18 @@ def camera():
             if a.o == "-" and (at / "now.json").stat().st_mtime_ns != seen:
                 seen, (light, noise) = (at / "now.json").stat().st_mtime_ns, falls()
             if now["lamps"]:
-                lit = light * flicker(n, int(high), float(a.shutter))
+                lit = light * flicker(n, high, float(a.shutter))
                 noise = np.sqrt(lit + 3)
             else:
                 lit = light
             r, c = rng.integers(0, APART, 2)
-            e = pool[r:r + int(high), c:c + int(wide)] * noise
+            e = pool[r:r + high, c:c + wide] * noise
             e += lit if n > 1 else lit / 2                                                                   # two pictures until gain and exposure hold
             e.ravel()[odd[rng.random(len(odd)) < 0.3]] += 60
             e *= np.float32(STEPS * gain / 32)
             e += np.float32(BLACK + 0.5 + max(24 - 3 * n, 0))                                                # Sony calls the first 8 not yet steady: here black sinks to where it belongs
-            raw = np.full((int(high), row // 2), 0xabc0, np.uint16)
-            raw[:, :int(wide)] = np.clip(e, 0, 4095).astype(np.uint16) << 4
+            raw = np.full((high, row // 2), 0xabc0, np.uint16)
+            raw[:, :wide] = np.clip(e, 0, 4095).astype(np.uint16) << 4
             out.write(raw.tobytes())
             told.append(f'{{\n "SensorTimestamp": {int(1e9 * (12 + (n + (now["loses"] and n > 20)) / rate))},\n "ExposureTime": {a.shutter},\n "AnalogueGain": {gain:.6f},\n "ColourGains": [ 1.000000, 1.000000 ],'
                         f'\n "SensorTemperature": 31.000000\n}}')
@@ -215,10 +221,10 @@ def main(hold, keep):
             (at / "next.json").replace(at / "now.json")
 
         now = {}
-        world(lens="long", cap=False, level=5.0, soft=False, cropped=False, turned=False, gone=False, loses=False, lamps=False)
+        world(size=[ROWS, COLS], lens="long", cap=False, level=5.0, soft=False, cropped=False, turned=False, gone=False, loses=False, lamps=False)
         outside.MEMORY = at
         small = np.load(at / "light-long.npy") * 5
-        crop = np.repeat(np.repeat(small, 2, 0), 2, 1)[ROWS // 2:ROWS // 2 + ROWS, COLS // 2:COLS // 2 + COLS] / 4
+        crop = alike.middle(np.repeat(np.repeat(small, 2, 0), 2, 1), ROWS, COLS) / 4
         say(outside.shows_all(32, small) is True and outside.shows_all(32, crop) is False, "it can tell a mode that shows everything from one that shows only the middle")
 
         phone = Phone(at)
@@ -300,12 +306,12 @@ def main(hold, keep):
         gain, want = settles("other", 4e4)
         phone.ask("/again", tap=True)
         sharp = [time.sleep(1.2) or phone.ask("/state")["sharp"] for _ in range(4)]
-        say(gain == want < 1 and all(s[0] > 85 for s in sharp), f"in a lit room it exposes {1 / gain:.0f} times shorter (should be {1 / want:.0f}), and while the lamps flicker the sharpness stays where it is: {sharp}")
+        say(gain == want < outside.LEAST and all(s[0] > 85 for s in sharp), f"in a lit room it exposes {1 / outside.split(gain)[1]:.0f} times shorter (should be {1 / outside.split(want)[1]:.0f}), and while the lamps flicker the sharpness stays where it is: {sharp}")
         s = phone.tap("/take")
         s = phone.until(lambda s: len(s["shots"]) == 3 and s["shots"][2].get("light") is not None, 120)
         third = s["shots"][2]
         # what flickers looks like 2 % more noise, and so like larger steps
-        lamps = np.mean([flicker(n, ROWS, outside.SHUTTER[1] * gain) for n in range(preview.UNSTEADY, recorded(outside.SECONDS[1], 60))], 0)
+        lamps = np.mean([flicker(n, ROWS, outside.SHUTTER[1] * outside.split(gain)[1]) for n in range(preview.UNSTEADY, recorded(outside.SECONDS[1], 60))], 0)
         beside, truth = third["against"], float(np.median((np.load(at / "light-other.npy") * lamps)[4:-4, 4:-4])) * 4e4
         say(not third["remarks"] and abs(third["measured"][0] / STEPS - 1) < 0.04 and abs(third["light"] / truth - 1) < 0.07 and s["noise"] < 2,
             f"taken there: an electron is {third['measured'][0]} steps, half of the picture below {third['light']:.0f} electrons (is {truth:.0f}), the camera's noise {s['noise']}")
@@ -341,11 +347,32 @@ def main(hold, keep):
         for lens, quick, other in zip(("long", "short"), seen, longer_way):
             off = np.abs(other.result() - quick).mean()
             say(off < 1.5, f"{lens} lens: the phone's picture is {off:.1f} of 255 from the one that goes over the screen's pixels")
+
+        # a short evening with a driver that sends other sizes
+        home.program.terminate()
+        (at / "other").mkdir()
+        world(size=OTHER, lens="long", cap=True, level=5.0, turned=False, loses=False, lamps=False)
+        phone = Phone(at / "other")
+        phone.ask("/clock?ms=1799368200000", tap=True)
+        phone.until(lambda s: not s["trouble"], 20)
+        s = phone.tap("/cap")
+        black, own = (float(json.loads((at / "other/evenings/2027-01-07/dark/dark.json").read_text())["32"][k]) for k in ("black", "own"))
+        say(not s["trouble"] and abs(black - BLACK) < 0.6 and abs(own / STEPS / NOISE[True] - 1) < 0.03, f"with a driver that sends {OTHER[1]} x {OTHER[0]}: black {black}, noise {own / STEPS:.2f} electrons, {s['trouble'] or 'no trouble'}")
+        for n, lens in enumerate(("long", "other"), 1):
+            world(cap=False, lens=lens)
+            phone.ask(f"/set?number={n}", tap=True)
+            s = phone.tap("/take")
+        s = phone.until(lambda s: len(s["shots"]) == 2 and all(shot.get("light") is not None for shot in s["shots"]), 240)
+        first, beside, folder = s["shots"][0], s["shots"][1]["against"], at / "other/evenings/2027-01-07" / s["shots"][0]["id"]
+        off = np.abs(np.array(Image.open(folder / "1-all.jpg")).astype(float) - seen[0]).mean()
+        say(preview.shape((folder / "1.raw").stat().st_size)[:2] == OTHER and s["whole"] is True and not first["remarks"] and off < 9, f"there the phone's picture is {off:.1f} of 255 from the one with the first driver")
+        say(abs(beside["larger"] - 100 * (LARGER - 1)) < 0.15 and abs(beside["turned"] + 0.4) < 0.1, f"and the other lens draws {beside['larger']} % larger, turned by {beside['turned']}, this sharp beside it: {beside['sharp']}")
+        phone.program.terminate()
         print(f"{bad} things are not right. {time.time() - begun:.0f} s", flush=True)
         if keep:
             shutil.copytree(at / "evenings", keep, dirs_exist_ok=True)
         if hold:
-            world(level=5.0, lens="long", turned=False, loses=False, lamps=False)
+            world(size=[ROWS, COLS], level=5.0, lens="long", turned=False, loses=False, lamps=False)
             os.chdir(at)
             subprocess.run([sys.executable, str(HERE / "outside.py"), "--port", str(hold)])
     return bad > 0

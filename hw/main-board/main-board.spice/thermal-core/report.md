@@ -20,7 +20,7 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 | On, the shutter, off | lowest at `+3V3` from 0.006 s | 3.39 V | at least 3.36 | same | ✓ |
 | On, the shutter, off | final value at `+3V3_CORE` | 79.4 µV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 05:36 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 09:54 UTC (the schematic and the sidecar changed since).
 
 ## On, the shutter, off
 
@@ -71,14 +71,14 @@ A transient run from 0 to 20 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `67313377378a87b4…` |
-| Schematic commit | `a048df5f5514`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `17e6b1c6b9ace456…` |
+| Schematic commit | `7cffd119a685` |
 | Sidecar | `main-board.spice.toml` |
-| Models checksum | `19b887c67c72c38f…` |
+| Models checksum | `d7c9d807baab12ae…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 05:51 UTC |
-| Command | `kicad-spice run main-board.kicad_sch` |
+| Run at | 2026-12-25 09:58 UTC |
+| Command | `kicad-spice run --circuit Thermal main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

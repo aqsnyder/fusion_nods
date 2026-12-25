@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T05:51:40Z",
+ "generated": "2026-12-25T09:58:35Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "67313377378a87b44c52b1620911668075b5d312a33fefb2f2eaf62331d2ce22",
+  "sha256": "17e6b1c6b9ace456f029887c911708fb53cf503c3aa5dc3dd0e50808be953771",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,18 +27,18 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "a048df5f551408d9882a4c9d3a3ded18c23a1c33",
-   "dirty": true
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "d2fe5fdba5ba6c614a727523f66e48b4cd1d9f50189e46253a4ba83f40f712b6"
+  "sha256": "948b1e5afc1ebcbd604cde7bfe2fc9178cfcf04c4c4b2d1088516de7de54b009"
  },
- "models_sha256": "038d4c2b81d3edf25fc1772f4f396acb77dcdcb60cc0c4dacd229d175673a091",
+ "models_sha256": "ddbfcf15e0a8a0cce39476fc2cf2b9cffb5aa3988fe0725df1e35f0163464cb9",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run main-board.kicad_sch",
+ "command": "kicad-spice run --circuit Typical main-board.kicad_sch",
  "circuit": "Typical delays",
  "status": "ok",
  "passed": true,
@@ -217,7 +217,7 @@
   "U10": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
   "U11": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
   "U12": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
-  "U14": "load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low"
+  "U14": "load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low"
  },
  "left_out": {},
  "boundary": [
@@ -290,7 +290,8 @@
   "FB_3V8": "n_FB_3V8",
   "unconnected-(U6-PG-Pad6)": "n_unconnected_U6_PG_Pad6",
   "unconnected-(U11-PG-Pad6)": "n_unconnected_U11_PG_Pad6",
-  "unconnected-(U12-PG-Pad6)": "n_unconnected_U12_PG_Pad6"
+  "unconnected-(U12-PG-Pad6)": "n_unconnected_U12_PG_Pad6",
+  "unconnected-(U14-NC-Pad4)": "n_unconnected_U14_NC_Pad4"
  },
  "analyses": [
   {
@@ -314,7 +315,7 @@
      "from": 0.00869,
      "to": 0.04,
      "min": 0.95,
-     "value": 0.962746597,
+     "value": 0.962375918,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -325,7 +326,7 @@
      "from": 0.00869,
      "to": 0.04,
      "min": 0.82,
-     "value": 0.859169393,
+     "value": 0.859169394,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -334,7 +335,7 @@
      "probe": "+0V95",
      "measure": "max",
      "max": 0.97,
-     "value": 0.964053026,
+     "value": 0.96408895,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -343,7 +344,7 @@
      "probe": "+1V1",
      "measure": "max",
      "max": 1.15,
-     "value": 1.11962417,
+     "value": 1.12489102,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -373,7 +374,7 @@
      "measure": "max",
      "to": 0.01089,
      "max": 0.1,
-     "value": 0.0203149567,
+     "value": 0.0203773192,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -384,7 +385,7 @@
      "from": 0.01089,
      "to": 0.04,
      "min": 1.74,
-     "value": 1.80868889,
+     "value": 1.79980538,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -395,7 +396,7 @@
      "from": 0.0154,
      "to": 0.04,
      "min": 1.06,
-     "value": 1.11959056,
+     "value": 1.12305044,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -403,10 +404,10 @@
     {
      "probe": "+5V3",
      "measure": "min",
-     "from": 0.0154,
+     "from": 0.0285,
      "to": 0.04,
      "min": 5.1,
-     "value": 5.32494364,
+     "value": 5.32025664,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -428,7 +429,7 @@
      "from": 0.04,
      "to": 0.0405,
      "min": 1.0,
-     "value": 1.1666017,
+     "value": 1.01140673,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -438,7 +439,7 @@
      "measure": "max",
      "from": 0.0405,
      "max": 0.9,
-     "value": 0.71022913,
+     "value": 0.526594492,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -448,7 +449,7 @@
      "measure": "max",
      "from": 0.055,
      "max": 0.1,
-     "value": 2.96045114e-06,
+     "value": 4.44967801e-08,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -457,9 +458,10 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T05:36:11Z",
+  "record": "2026-12-25T09:54:22Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar"
   ],
   "moved": 0
  }

@@ -52,3 +52,6 @@ order-sheet.xlsx
 
 # The master document is built, not committed (master-doc)
 master-doc/out/
+
+# What the scripts of mechanical/onshape have read of the model (calls.py)
+mechanical/onshape/kept/

@@ -8,8 +8,8 @@ CC34 n_BATT 0 1e-07
 CC35 n_Net_U2_BOOT n_Illuminator_drivers_SPOT_SW 1e-07
 CC36 n_Illuminator_drivers_SPOT_LED_A 0 1e-05
 XJ2 n_Illuminator_drivers_FLOOD_LED_A n_Illuminator_drivers_FLOOD_LED_K 0 n_LED_TEMP n_Illuminator_drivers_SPOT_LED_K n_Illuminator_drivers_SPOT_LED_A LIGHTS
-LL2 n_Illuminator_drivers_SPOT_SW L2_dcr 4.7e-06
-RL2_dcr L2_dcr n_Illuminator_drivers_SPOT_LED_A 0.19
+LL2 n_Illuminator_drivers_SPOT_SW L2_dcr 2.2e-06
+RL2_dcr L2_dcr n_Illuminator_drivers_SPOT_LED_A 0.082
 RR35 n_Illuminator_drivers_SPOT_LED_K 0 0.11
 XU2 n_Illuminator_drivers_SPOT_LED_K n_Illuminator_drivers_SPOT_DIM 0 n_BATT n_Illuminator_drivers_SPOT_SW n_Net_U2_BOOT TPS92200D1
 

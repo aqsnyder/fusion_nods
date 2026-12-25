@@ -33,7 +33,7 @@ off = [0.30, -0.25]
 distance = 100                  # metres for which heat and picture agree without the near setting
 
 [screens]
-warmer = 1.5                    # by which they end up warmer than the motion sensor (mechanical/heat)
+warmer = 1.5                    # by which they end up warmer than the housing (mechanical/heat)
 most = 70                       # that their maker allows them
 
 [signs]

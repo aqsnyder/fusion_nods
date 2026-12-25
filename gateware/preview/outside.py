@@ -33,16 +33,15 @@ from PIL import Image
 
 import alike
 import preview
-from alike import HALF
-from preview import COLS, ROWS, tables
+from alike import FULL, HALF, LEAST
+from preview import SIZES, tables
 
 HERE = pathlib.Path(__file__).resolve().parent
 MEMORY = pathlib.Path("/dev/shm/outside")               # a second of raw pictures is 250 MB, too quick for the card
-BIG = 3856, 2180                                        # every pixel of the sensor
 SHUTTER = {1: 16500, 4: 66000}                          # µs, by for how many pictures' time the camera exposes: one while the head moves, four while it is still
 SECONDS = {1: 1.2, 4: 3.6}                              # that are recorded: 72 and 54 pictures, less those until the camera has started and is steady
-GAINS = 32, 16, 8, 4, 2, 1
-IN_LIGHT = tuple(2.0**-n for n in range(1, 11))         # below a gain of 1 it exposes for so much shorter, so that it can be tried in a lit room
+GAINS = FULL, 16, 8, LEAST                              # with its quiet mode on the sensor has none below 3.2
+IN_LIGHT = tuple(LEAST * 2.0**-n for n in range(1, 11)) # below that it exposes for so much shorter, so that it can be tried in a lit room
 RIGHT, LESS = 211, 0.75                                 # steps above black that look right, and how far below them the gain goes up again: firmware/app/light.c
 SETTLED = {1: 20, 4: 12}                                # pictures until the noise reduction doesn't get any better
 FREE = 1.5e9                                            # bytes that stay free on the card
@@ -62,10 +61,16 @@ def keep(file, what):
     file.with_suffix(".new").replace(file)
 
 
+def split(gain):
+    """The camera's own gain, and for which share of the longest time it exposes."""
+    return max(gain, LEAST), min(gain / LEAST, 1)
+
+
 def words(size, over, gain, seconds, out, *more):
-    """The call of rpicam-raw. It ends by its time only: it doesn't know --frames."""
-    return ["rpicam-raw", "-t", str(round(seconds * 1000)), "--mode", f"{size[0]}:{size[1]}:12:U", "--framerate", str(60 // over), "--shutter", str(round(SHUTTER[over] * min(gain, 1))),
-            "--gain", str(max(gain, 1)), "-o", str(out), *map(str, more)]
+    """The call of rpicam-raw. It ends by its time only: it doesn't know --frames. Of the driver's sizes it takes the one that comes nearest."""
+    own, share = split(gain)
+    return ["rpicam-raw", "-t", str(round(seconds * 1000)), "--mode", f"{size[0]}:{size[1]}:12:U", "--framerate", str(60 // over), "--shutter", str(round(SHUTTER[over] * share)),
+            "--gain", str(own), "-o", str(out), *map(str, more)]
 
 
 def complaint(text):
@@ -73,7 +78,7 @@ def complaint(text):
     return Silent("The camera: " + (lines[-1] if lines else "rpicam-raw ended without a picture"))
 
 
-def record(out, over, gain, seconds, size=(COLS, ROWS)):
+def record(out, over, gain, seconds, size=SIZES[0]):
     """Some seconds of raw pictures. Returns what the camera says about them, with a remark for everything that isn't as it was asked for."""
     told = out.with_suffix(".json")
     out.parent.mkdir(exist_ok=True)
@@ -88,14 +93,15 @@ def record(out, over, gain, seconds, size=(COLS, ROWS)):
     text = told.read_text() if told.exists() else ""
     told.unlink(missing_ok=True)
     of = lambda key: np.array([float(v) for v in re.findall(rf'"{key}": *(-?[\d.]+)', text)])
-    exposure, analogue, wanted, remarks = of("ExposureTime"), of("AnalogueGain"), SHUTTER[over] * min(gain, 1), []
+    own, share = split(gain)
+    exposure, analogue, wanted, remarks = of("ExposureTime"), of("AnalogueGain"), SHUTTER[over] * share, []
     lost = int(np.maximum(np.round(np.diff(of("SensorTimestamp")) * 60e-9 / over) - 1, 0).sum())
     if lost:
         remarks.append(f"{lost} lost on the way")
     if len(exposure) and abs(np.median(exposure) - wanted) > max(0.03 * wanted, 30):
         remarks.append(f"exposed for {np.median(exposure) / 1000:.2f} ms instead of {wanted / 1000:.2f}")
-    if len(analogue) and abs(np.median(analogue) / max(gain, 1) - 1) > 0.1:
-        remarks.append(f"gain {np.median(analogue):.1f} instead of {max(gain, 1)}")
+    if len(analogue) and abs(np.median(analogue) / own - 1) > 0.1:
+        remarks.append(f"gain {np.median(analogue):.1f} instead of {own}")
     warm = of("SensorTemperature")
     return {"remarks": remarks, "sensor": round(float(np.median(warm)), 1) if len(warm) else None}
 
@@ -150,14 +156,12 @@ class Evening:
             return json.loads((self.at / "dark" / "dark.json").read_text())
 
     def black(self, gain):
-        return (self.dark() or {}).get(str(max(gain, 1)), {}).get("black", 200.0)
+        return (self.dark() or {}).get(str(split(gain)[0]), {}).get("black", 200.0)
 
-    def pattern(self, gain):
-        """The camera's own, twice, from the pictures without light. None before there are any."""
+    def pattern(self, gain, size):
+        """The camera's own, twice, from the pictures without light, with so many rows and columns. None before there are any."""
         with contextlib.suppress(OSError):
-            two = np.load(self.at / "dark" / "halves.npy").astype(np.float32) * (max(gain, 1) / GAINS[0])
-            side = (COLS - two.shape[2]) // 2
-            return np.pad(two, ((0, 0), (0, 0), (side, side)))
+            return alike.middle(np.load(self.at / "dark" / "halves.npy").astype(np.float32) * (split(gain)[0] / FULL), *size)
 
     def shots(self):
         found = []
@@ -175,7 +179,7 @@ class Live(threading.Thread):
         super().__init__(daemon=True)
         self.evening, self.camera, self.wanted = evening, threading.Lock(), threading.Event()
         self.process, self.trouble, self.gain, self.lift, self.count = None, "Waiting for the camera", GAINS[0], 1.0, 0
-        self.mean = np.zeros((ROWS, COLS), np.float32)
+        self.mean = np.zeros(SIZES[0][::-1], np.float32)
         self.again()
         self.wanted.set()
 
@@ -219,7 +223,7 @@ class Live(threading.Thread):
     def watch(self):
         """Until the gain has to change or something else wants the camera."""
         gain = self.gain
-        with tempfile.TemporaryFile() as err, subprocess.Popen(words((COLS, ROWS), 4, gain, 0, "-"), stdout=subprocess.PIPE, stderr=err, bufsize=1 << 20) as p:
+        with tempfile.TemporaryFile() as err, subprocess.Popen(words(SIZES[0], 4, gain, 0, "-"), stdout=subprocess.PIPE, stderr=err, bufsize=1 << 20) as p:
             self.process = p
             try:
                 first, text = p.stdout.peek(1), os.pread(err.fileno(), 1 << 16, 0).decode(errors="replace")
@@ -229,17 +233,19 @@ class Live(threading.Thread):
                 if not first or not shape:
                     raise complaint(text)
                 wide, high, stride = map(int, shape.groups())
-                if (wide, high) != (COLS, ROWS) or stride < 2 * COLS:
-                    raise Trouble(f"The camera sends {wide} x {high} pixels, {stride} bytes in a row, instead of {COLS} x {ROWS} with two bytes each. Is it the right driver?")
-                raw, black, self.count, self.trouble = np.empty((ROWS, stride // 2), "<u2"), self.evening.black(gain), 0, None
-                self.pairs, self.same, self.spread, self.light, self.dark = 0, *np.zeros((2, 5)), 1, self.evening.pattern(gain)
+                if (wide, high) not in SIZES or stride < 2 * wide:
+                    raise Trouble(f"The camera sends {wide} x {high} pixels, {stride} bytes in a row, instead of {preview.WANTED}. Is it the right driver?")
+                if self.mean.shape != (high, wide):
+                    self.mean = np.zeros((high, wide), np.float32)
+                raw, black, self.count, self.trouble = np.empty((high, stride // 2), "<u2"), self.evening.black(gain), 0, None
+                self.pairs, self.same, self.spread, self.light, self.dark = 0, *np.zeros((2, 5)), 1, self.evening.pattern(gain, (high, wide))
                 self.bad = None if self.dark is None else alike.stuck(self.dark)
                 unsteady = preview.UNSTEADY
                 while self.wanted.is_set() and p.stdout.readinto(raw) == raw.nbytes:
                     if unsteady:
                         unsteady -= 1
                         continue
-                    x = raw[:, :COLS]
+                    x = raw[:, :wide]
                     self.take_in(x if (x[::97] & 15).any() else x >> 4, round(black))                         # the Pi 5 puts the 12 bits at the upper end of the 16
                     if self.count % 8 == 0:
                         self.lift = self.brighter()
@@ -264,13 +270,14 @@ class Live(threading.Thread):
                 self.pairs, self.same, self.spread, self.light = 0, *np.zeros((2, 5)), max(light, 1)
             if self.anew:
                 self.best, self.anew = np.zeros(5), False
-            self.squares, self.last = [np.s_[..., ROWS // 2 + r - HALF:ROWS // 2 + r + HALF, COLS // 2 + c - HALF:COLS // 2 + c + HALF] for r, c in self.five], None
+            row, col = (n // 2 for n in self.mean.shape)
+            self.squares, self.last = [np.s_[..., row + r - HALF:row + r + HALF, col + c - HALF:col + c + HALF] for r, c in self.five], None
             self.own = [0 if self.dark is None else alike.shared(*(self.square(self.dark, s) / alike.around(self.square(self.mean, s)))) for s in self.squares]
         now = [self.square(x, s) - np.float32(black) for s in self.squares]
         if np.mean(now) < 1:                                                                        # under the cap there is nothing to be sharp
             self.last = None
             return
-        now = [alike.flat(x, alike.around(x), 3 if self.gain < 1 else np.inf) for x in now]         # in the dark a lamp is the best to focus by, and longer exposures don't see it flicker
+        now = [alike.flat(x, alike.around(x), 3 if self.gain < LEAST else np.inf) for x in now]         # in the dark a lamp is the best to focus by, and longer exposures don't see it flicker
         if self.last:
             self.pairs += 1
             k = max(1 / self.pairs, 1 / 15)
@@ -303,12 +310,11 @@ class Live(threading.Thread):
 
     def electrons(self):
         """In a pixel of the very middle and a sixtieth of a second."""
-        r, c = ROWS // 2, COLS // 2
-        return float(self.mean[r - 30:r + 30, c - 30:c + 30].mean()) / 4 / (self.evening.set["steps"] * self.gain / GAINS[0])
+        return float(alike.middle(self.mean, 60, 60).mean()) / 4 / (self.evening.set["steps"] * self.gain / GAINS[0])
 
     def jpeg(self, middle):
         x = self.mean
-        x = x[ROWS // 2 - 90:ROWS // 2 + 90, COLS // 2 - 160:COLS // 2 + 160] if middle else (x[::2, ::2] + x[1::2, 1::2]) / 2
+        x = alike.middle(x, 180, 320) if middle else (x[::2, ::2] + x[1::2, 1::2]) / 2
         way = -1 if self.evening.set["turned"] else 1
         return picture(np.round(tables.brightness(np.clip(x * self.lift, 0, 4095))).astype(np.uint8)[::way, ::way])
 
@@ -328,7 +334,7 @@ def without_light(evening, live, say):
         for n, (gain, over) in enumerate(steps):
             say(f"Leave the cap on: {n + 1} of {len(steps)}")
             told = record(raw, over, gain, SECONDS[over])
-            pictures = preview.Pictures([raw], ROWS)
+            pictures = preview.Pictures([raw])
             mean, noise = preview.mean_and_noise(pictures)
             black, own = float(np.median(mean)), preview.usual(noise, pictures) ** 0.5
             near = np.abs(mean - black) < 5 * own
@@ -351,25 +357,24 @@ def without_light(evening, live, say):
 
 
 def shows_all(gain, small):
-    """Does the mode of 1928 x 1090 show as much as the one with every pixel? One maker calls it "cropped". None if it is too dark to tell."""
-    raw = MEMORY / "big.raw"
-    record(raw, 4, gain, 1.4, BIG)
+    """Does the mode that adds 2 x 2 pixels show as much as the one with every pixel? One maker calls it "cropped". None if it is too dark to tell."""
+    raw, (rows, cols) = MEMORY / "big.raw", small.shape
+    record(raw, 4, gain, 1.4, (2 * cols, 2 * rows))
     size = raw.stat().st_size
-    wide = next((w for w in range(2 * BIG[0], 8193, 8) if size % (w * BIG[1]) == 0), None)         # bytes in a row: it is filled up
+    wide = next((w for w in range(4 * cols, 8193, 8) if size % (w * 2 * rows) == 0), None)         # bytes in a row: it is filled up
     if not wide:
+        raw.unlink()
         return None
-    many = min(size // (wide * BIG[1]), 8)                                                          # the last ones: at first the camera isn't steady
-    big = np.fromfile(raw, "<u2", many * BIG[1] * wide // 2, offset=size - many * BIG[1] * wide).reshape(many, BIG[1], -1)[:, :, :BIG[0]].mean(0, dtype=np.float32)
+    many = min(size // (wide * 2 * rows), 8)                                                        # the last ones: at first the camera isn't steady
+    big = np.fromfile(raw, "<u2", many * rows * wide, offset=size - many * 2 * rows * wide).reshape(many, 2 * rows, -1)[:, :, :2 * cols].mean(0, dtype=np.float32)
     raw.unlink()
 
     def rough(x):
         """Coarse, and only what changes from place to place."""
-        x = x[:ROWS // 10 * 10, :COLS // 10 * 10].reshape(ROWS // 10, 10, COLS // 10, 10).mean((1, 3))
+        x = alike.binned(x, 10)
         return np.diff(np.log(np.maximum(x - x.min() + 0.05 * np.ptp(x), 1e-3)), axis=1).ravel()
 
-    whole = big.reshape(ROWS, 2, COLS, 2).mean((1, 3))
-    middle = big[ROWS // 2:ROWS // 2 + ROWS, COLS // 2:COLS // 2 + COLS]
-    like = [float(np.corrcoef(rough(small), rough(x))[0, 1]) for x in (whole, middle)]
+    like = [float(np.corrcoef(rough(small), rough(x))[0, 1]) for x in (alike.binned(big, 2), alike.middle(big, rows, cols))]
     return None if max(like) < 0.3 else like[0] > like[1]
 
 
@@ -395,7 +400,7 @@ def take(evening, live, say):
     say("Onto the card")
     for over in SHUTTER:
         shutil.move(MEMORY / f"{over}.raw", folder / f"{over}.raw")
-    empty = dark[str(max(gain, 1))]
+    empty = dark[str(split(gain)[0])]
     about = {k: s[k] for k in ("lens", "number", "place", "turned", "steps")} | {"gain": gain, "black": round(empty["black"]), "own": empty["own"], "time": f"{evening.now():%H:%M}",
                                                                       "sensor": told["sensor"], "remarks": remarks}
     keep(folder / "about.json", about)
@@ -408,12 +413,12 @@ def shown(folder, about, unit, over):
     mean, noise = preview.mean_and_noise(pictures)
     if over == 1:
         alike.keep(folder, pictures, about["black"])
-    gain = max(about["gain"], 1)
+    gain, share = split(about["gain"])
     try:
         steps = preview.camera(mean, noise, about["black"])[0]
-        measured = round(steps * GAINS[0] / gain, 2), round(about["own"] / steps, 2)
+        measured = round(steps * FULL / gain, 2), round(about["own"] / steps, 2)
     except SystemExit:                                                          # evenly bright: then as the last pictures said
-        steps, measured = about["steps"] * gain / GAINS[0], None
+        steps, measured = about["steps"] * gain / FULL, None
     own = about["own"] / steps
     eye = preview.Goggle(unit, about["black"], steps, own, over)
     light = (mean - about["black"]) / over
@@ -422,7 +427,7 @@ def shown(folder, about, unit, over):
         last = eye.next(eye.mended(x))
     for name, view in (("all", (20, 1440, 980)), ("middle", (40, 1120, 760))):
         (folder / f"{over}-{name}.jpg").write_bytes(picture(eye.straight(last, *view)))
-    return {"light": round(float(np.median(light)) / steps / min(about["gain"], 1), 2), "measured": measured}
+    return {"light": round(float(np.median(light)) / steps / share, 2), "measured": measured}
 
 
 def against(folder, about):
@@ -516,9 +521,10 @@ class Page(http.server.BaseHTTPRequestHandler):
         dark = e.dark()
         told = {**{k: e.set[k] for k in ("lens", "number", "place", "turned", "whole")}, "camera": bool(live), "clock": e.ahead is not None, "shots": e.shots(), "dark": dark and dark["time"][:5], "evening": e.at.name}
         if live:
+            high, wide = live.mean.shape
             noise = round(dark[str(GAINS[0])]["own"] / e.set["steps"], 2) if dark and any(s.get("measured") for s in told["shots"]) else None
-            told |= {"trouble": work.told(), "busy": work.busy, "gain": live.gain, "electrons": live.electrons() if live.count else None, "sharp": live.sharp(),
-                     "five": [[round(50 + 100 * c / COLS, 1), round(50 + 100 * r / ROWS, 1)] for r, c in live.five],
+            told |= {"trouble": work.told(), "busy": work.busy, "gain": live.gain, "exposed": split(live.gain)[1], "electrons": live.electrons() if live.count else None, "sharp": live.sharp(),
+                     "five": [[round(50 + 100 * c / wide, 1), round(50 + 100 * r / high, 1)] for r, c in live.five],
                      "showing": work.now_showing and work.now_showing.name, "waiting": work.showing.qsize(), "free": round(shutil.disk_usage(HERE).free / 1e9), "noise": noise, "glare": live.glare()}
         return told
 

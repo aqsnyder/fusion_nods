@@ -41,7 +41,7 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 
 | Stage | What it is | What it is for |
 |---|---|---|
-| 1. Monocular bench prototype | One camera and one screen on the Ti180 development kit, with a used Boson 320 standing in for the Boson+ on the same connector and a ready-made pancake lens | Proves genlock, latency, screen bring-up, night performance, the Boson interface and the calibration method before the $5,580 core is bought |
+| 1. Monocular bench prototype | One camera and one screen on the Ti180 development kit, with a used Boson 320 standing in for the Boson+ on the same connector and a ready-made pancake lens | Proves genlock, latency, screen bring-up, night performance, the Boson interface and the calibration method before the $5,847 core is bought |
 | 2. Final binocular unit | Custom boards A to F, Boson+ 640, two eyes, one machined housing with sliding display pods | The goggle |
 
 ## Targets and where they stand

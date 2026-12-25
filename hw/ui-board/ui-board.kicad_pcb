@@ -6926,7 +6926,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 0 -2.05 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -6951,7 +6951,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "4.7 uH, 1.5 A rated, 2.1 A saturation, 0.19 ohm max, 2.5 x 2.0 x 1.2 mm"
+		(property "Description" "2.2 uH, 2.3 A rated, 3.3 A saturation, 82 mohm max, 2.5 x 2.0 x 1.2 mm"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -6976,7 +6976,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "DFE252012F-4R7M=P2"
+		(property "MPN" "DFE252012F-2R2M=P2"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -7288,7 +7288,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 0 -2.05 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -7313,7 +7313,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "4.7 uH, 1.5 A rated, 2.1 A saturation, 0.19 ohm max, 2.5 x 2.0 x 1.2 mm"
+		(property "Description" "2.2 uH, 2.3 A rated, 3.3 A saturation, 82 mohm max, 2.5 x 2.0 x 1.2 mm"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -7338,7 +7338,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "DFE252012F-4R7M=P2"
+		(property "MPN" "DFE252012F-2R2M=P2"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)

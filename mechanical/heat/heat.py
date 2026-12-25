@@ -20,6 +20,7 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[0] / "onshape")]
+import calls                                                # noqa: E402
 import layout                                               # noqa: E402
 import seal                                                 # noqa: E402
 
@@ -64,7 +65,7 @@ CASES = {"night picture, still air": (INSIDE | NIGHT, "still air"), "night pictu
 
 def goggle():
     """Every solid of the head unit, worn: x to the wearer's left, y backwards, z up."""
-    call, v = layout.session(), layout.evaluate()
+    call, v = calls.session(), layout.evaluate()
     out = seal.parts("head")
     pod = seal.model.solids(call, seal.model.elements(call), "pod")
     return out + [(n, s.translate((side * v["ipd"] / 2, 0, 0))) for side in (1, -1) for n, s in pod]

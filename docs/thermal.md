@@ -14,8 +14,8 @@ sections 3 and 6.3 of the [study](01-architecture-study.md). Requirements: THM-1
 |---|---|---|
 | Core | Teledyne FLIR Boson+ 640, 640x512, 12 um, 60 Hz | Used FLIR Boson 320, 320x256, 12 um, 60 Hz |
 | Lens | 9.2 mm f/1.01, catalogue 49.9 x 39.3 degrees (45.3 degrees horizontal paraxial), sharp from 7.5 m on | 6.3 mm, 34 x 28 degrees, or 4.3 mm, 50 x 40. [At most 13.8 mm](#which-lens-the-stand-in-should-have) |
-| Order code | 22640AS50, without a shutter 23640AS50 | 20320A034-6 and three letters, with the wider lens 20320A050-6 |
-| Price | $5,580 checked for the professional-grade 14 mm variant; the 50 degree price is on the open quote (Q-1) | $340-380 on eBay. One with the 6.3 mm lens stood there [at $301](https://www.ebay.com/itm/800426281430) on 2026-12-21 |
+| Order code | 22640AS50-6PAAX, professional grade, or -6IAAX, industrial (Q-2). Without a shutter 23640AS50 | 20320A034-6 and three letters, with the wider lens 20320A050-6 |
+| Price | [$5,847 or $6,961](https://www.oemcameras.com/products/22640as50-htm) by grade, seen on 2026-12-25 | $340-380 on eBay. One with the 6.3 mm lens stood there [at $301](https://www.ebay.com/itm/800426281430) on 2026-12-21 |
 | Mass, power | 36 g with its lens, 31 g without a shutter; 21 x 21 x 40 mm; *1.0 to 1.3 W*, and 1.8 W more while its shutter moves | 30-45 g with lens; 0.5-1.55 W |
 | Pipeline delay | About 6 ms, and *8 ms* until a pixel has left the core: 88 empty rows come before the first of its picture | About 24 ms, or *26 ms* until a pixel has left the core |
 

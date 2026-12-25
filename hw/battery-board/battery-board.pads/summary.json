@@ -3,7 +3,7 @@
  "files": {
   "battery-board.kicad_pcb": "ccfc748248f3fdcca89ec24011ed2c98e654cacb5ad649fa968b6aa186a15f69",
   "battery-board.physics.toml": "a90c44ea29c391f00f00f086168397fbcf7dfa445d07ad0027ef273f393dcdc8",
-  "battery-board.pads.toml": "3a4f2bd79881b189d31804297fc387669e2ccbf84f6619008b8d2c114c0e9803"
+  "battery-board.pads.toml": "132211b5ea31682375dd90519582e6d7a7bc4e67dfbad4a5cc814572fa204b8b"
  },
  "heat": [
   {
@@ -28,6 +28,7 @@
      "through_W": 0.714
     }
    ],
+   "through": [],
    "hottest_C": 63.8,
    "rise_K": 22.8,
    "hottest": {
@@ -79,10 +80,384 @@
     }
    ],
    "max_C": 85.0,
+   "makers": [
+    {
+     "ref": "U1",
+     "part": "BQ25886RGER",
+     "C": 62.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U2",
+     "part": "BQ28Z610DRZR-R1",
+     "C": 56.1,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J1",
+     "part": "USB4105-GF-A",
+     "C": 54.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "D3",
+     "part": "150060RS75000",
+     "C": 52.3,
+     "max_C": 85.0
+    },
+    {
+     "ref": "C7",
+     "part": "GRM31CC81E226KE11L",
+     "C": 56.5,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM31CC81E226KE11L",
+     "C": 56.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C8",
+     "part": "GRM31CC81E226KE11L",
+     "C": 56.2,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C9",
+     "part": "GRM31CC81E226KE11L",
+     "C": 56.2,
+     "max_C": 105.0
+    },
+    {
+     "ref": "J2",
+     "part": "78171-5006",
+     "C": 51.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "TH1",
+     "part": "103AT-2",
+     "C": 56.1,
+     "max_C": 110.0
+    },
+    {
+     "ref": "TH2",
+     "part": "103AT-2",
+     "C": 52.9,
+     "max_C": 110.0
+    },
+    {
+     "ref": "L1",
+     "part": "XAL4020-102MEC",
+     "C": 63.5,
+     "max_C": 125.0
+    }
+   ],
    "plot": "heat1_Charging_at_1_5_A_in_the_pack_soft_pad_to_the_tr.png"
   },
   {
-   "name": "The same without a pad",
+   "name": "The same on the hottest day, 49 °C outside",
+   "status": "ok",
+   "ambient_C": 55.0,
+   "wall_C": 55.0,
+   "h_W_m2K": 9.0,
+   "mesh_mm": 0.5,
+   "heat_W": 0.907,
+   "pads": [
+    {
+     "side": "bottom",
+     "box": [
+      -12.6,
+      -3.6,
+      -8.6,
+      0.5
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.714
+    }
+   ],
+   "through": [],
+   "hottest_C": 77.8,
+   "rise_K": 22.8,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 128.5,
+    "y": 97.5,
+    "near": "U1"
+   },
+   "parts": [
+    {
+     "ref": "L1",
+     "C": 77.5
+    },
+    {
+     "ref": "U1",
+     "C": 76.5
+    },
+    {
+     "ref": "C2",
+     "C": 72.4
+    },
+    {
+     "ref": "C3",
+     "C": 71.5
+    },
+    {
+     "ref": "R3",
+     "C": 71.3
+    },
+    {
+     "ref": "R4",
+     "C": 71.1
+    },
+    {
+     "ref": "F1",
+     "C": 71.1
+    },
+    {
+     "ref": "Q1",
+     "C": 70.8
+    },
+    {
+     "ref": "C6",
+     "C": 70.8
+    },
+    {
+     "ref": "W1",
+     "C": 70.6
+    }
+   ],
+   "max_C": 85.0,
+   "makers": [
+    {
+     "ref": "U1",
+     "part": "BQ25886RGER",
+     "C": 76.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U2",
+     "part": "BQ28Z610DRZR-R1",
+     "C": 70.1,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J1",
+     "part": "USB4105-GF-A",
+     "C": 68.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "D3",
+     "part": "150060RS75000",
+     "C": 66.3,
+     "max_C": 85.0
+    },
+    {
+     "ref": "C7",
+     "part": "GRM31CC81E226KE11L",
+     "C": 70.5,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM31CC81E226KE11L",
+     "C": 70.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C8",
+     "part": "GRM31CC81E226KE11L",
+     "C": 70.2,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C9",
+     "part": "GRM31CC81E226KE11L",
+     "C": 70.2,
+     "max_C": 105.0
+    },
+    {
+     "ref": "J2",
+     "part": "78171-5006",
+     "C": 65.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "TH1",
+     "part": "103AT-2",
+     "C": 70.1,
+     "max_C": 110.0
+    },
+    {
+     "ref": "TH2",
+     "part": "103AT-2",
+     "C": 66.9,
+     "max_C": 110.0
+    },
+    {
+     "ref": "L1",
+     "part": "XAL4020-102MEC",
+     "C": 77.5,
+     "max_C": 125.0
+    }
+   ],
+   "plot": "heat2_The_same_on_the_hottest_day_49_C_outside.png"
+  },
+  {
+   "name": "Hottest day, goggle at 2.24 A from the cells",
+   "status": "ok",
+   "ambient_C": 55.0,
+   "wall_C": 55.0,
+   "h_W_m2K": 9.0,
+   "mesh_mm": 0.5,
+   "heat_W": 0.487,
+   "pads": [
+    {
+     "side": "bottom",
+     "box": [
+      -12.6,
+      -3.6,
+      -8.6,
+      0.5
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.321
+    }
+   ],
+   "through": [],
+   "hottest_C": 76.3,
+   "rise_K": 21.3,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 151.0,
+    "y": 95.0,
+    "near": "U3"
+   },
+   "parts": [
+    {
+     "ref": "U3",
+     "C": 76.1
+    },
+    {
+     "ref": "C12",
+     "C": 74.5
+    },
+    {
+     "ref": "R10",
+     "C": 70.6
+    },
+    {
+     "ref": "R8",
+     "C": 69.7
+    },
+    {
+     "ref": "R9",
+     "C": 69.7
+    },
+    {
+     "ref": "C13",
+     "C": 68.9
+    },
+    {
+     "ref": "D2",
+     "C": 68.8
+    },
+    {
+     "ref": "TP2",
+     "C": 68.7
+    },
+    {
+     "ref": "C11",
+     "C": 68.6
+    },
+    {
+     "ref": "TP3",
+     "C": 68.3
+    }
+   ],
+   "max_C": 85.0,
+   "makers": [
+    {
+     "ref": "D3",
+     "part": "150060RS75000",
+     "C": 67.1,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J1",
+     "part": "USB4105-GF-A",
+     "C": 66.4,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U1",
+     "part": "BQ25886RGER",
+     "C": 64.3,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U2",
+     "part": "BQ28Z610DRZR-R1",
+     "C": 64.0,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J2",
+     "part": "78171-5006",
+     "C": 68.0,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM31CC81E226KE11L",
+     "C": 64.7,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C9",
+     "part": "GRM31CC81E226KE11L",
+     "C": 64.1,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C8",
+     "part": "GRM31CC81E226KE11L",
+     "C": 64.0,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C7",
+     "part": "GRM31CC81E226KE11L",
+     "C": 63.7,
+     "max_C": 105.0
+    },
+    {
+     "ref": "TH2",
+     "part": "103AT-2",
+     "C": 67.1,
+     "max_C": 110.0
+    },
+    {
+     "ref": "TH1",
+     "part": "103AT-2",
+     "C": 63.8,
+     "max_C": 110.0
+    },
+    {
+     "ref": "U3",
+     "part": "TPS259571DSGR",
+     "C": 76.1,
+     "max_C": 125.0
+    }
+   ],
+   "plot": "heat3_Hottest_day_goggle_at_2_24_A_from_the_cells.png"
+  },
+  {
+   "name": "Charging at 1.5 A in the pack without a pad, 35 °C outside",
    "status": "ok",
    "ambient_C": 41.0,
    "wall_C": 41.0,
@@ -90,6 +465,7 @@
    "mesh_mm": 0.5,
    "heat_W": 0.907,
    "pads": [],
+   "through": [],
    "hottest_C": 127.5,
    "rise_K": 86.5,
    "hottest": {
@@ -140,7 +516,81 @@
      "C": 113.5
     }
    ],
-   "plot": "heat2_The_same_without_a_pad.png"
+   "makers": [
+    {
+     "ref": "U1",
+     "part": "BQ25886RGER",
+     "C": 126.3,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U2",
+     "part": "BQ28Z610DRZR-R1",
+     "C": 111.8,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J1",
+     "part": "USB4105-GF-A",
+     "C": 104.1,
+     "max_C": 85.0
+    },
+    {
+     "ref": "D3",
+     "part": "150060RS75000",
+     "C": 94.3,
+     "max_C": 85.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM31CC81E226KE11L",
+     "C": 113.7,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C7",
+     "part": "GRM31CC81E226KE11L",
+     "C": 112.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C8",
+     "part": "GRM31CC81E226KE11L",
+     "C": 111.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C9",
+     "part": "GRM31CC81E226KE11L",
+     "C": 110.7,
+     "max_C": 105.0
+    },
+    {
+     "ref": "TH1",
+     "part": "103AT-2",
+     "C": 109.0,
+     "max_C": 110.0
+    },
+    {
+     "ref": "L1",
+     "part": "XAL4020-102MEC",
+     "C": 119.3,
+     "max_C": 125.0
+    },
+    {
+     "ref": "C4",
+     "part": "C0402C473K3RACTU",
+     "C": 117.5,
+     "max_C": 125.0
+    },
+    {
+     "ref": "C5",
+     "part": "GRM188Z71A475KE15D",
+     "C": 115.5,
+     "max_C": 125.0
+    }
+   ],
+   "plot": "heat4_Charging_at_1_5_A_in_the_pack_without_a_pad_35_C.png"
   }
  ]
 }

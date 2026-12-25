@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T05:36:08Z",
+ "generated": "2026-12-25T11:21:37Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "025a76ca4da3d9a8e6b0e5a3d3515bd67b33a1f0a8cb0fa30952a7ffaebd3d84",
+  "sha256": "7b36741a2d7611da7c21e11dec86b40340847a47c42fbea42f4ac81a7af4c460",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "b8ff9b3860dace7e258145ea2514a4277fadf3b7",
-   "dirty": true
+   "commit": "3a0bc0a912a8ada45a2f152ba13cd93a3899ccde",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "61ade17276336e71b67895030c3729687eb62409dd3c8628e53b52953ea3fb9f"
+  "sha256": "ba5ad54bb088a59607da4cad222259e8aff419ce8030a0ce5bc9c7f7193ac0b5"
  },
  "command": "kicad-physics thermal main-board.kicad_pcb",
  "check": "thermal",
@@ -323,413 +323,17 @@
    },
    "notes": [],
    "plot": "heat2_On_the_bench_at_full_load__small_fan__air_at_25_.png"
-  },
-  {
-   "name": "In the goggle, pad on the FPGA only, walls at 57 C",
-   "status": "ok",
-   "ambient_C": 57.0,
-   "h_top_W_m2K": 15.0,
-   "h_bottom_W_m2K": 15.0,
-   "mesh_mm": 0.5,
-   "nodes": 231982,
-   "heat_W": 2.18,
-   "parts_W": 2.18,
-   "hottest_C": 115.13,
-   "rise_K": 58.13,
-   "hottest": {
-    "layer": "F.Cu",
-    "x": 162.0,
-    "y": 98.5,
-    "near": "U7",
-    "pad": "U7:7"
-   },
-   "out_top_W": 1.09362,
-   "out_bottom_W": 1.08638,
-   "sources": [
-    {
-     "name": "U1",
-     "W": 0.4,
-     "pads": 484,
-     "C": 94.5,
-     "hottest_C": 99.48
-    },
-    {
-     "name": "U2",
-     "W": 0.35,
-     "pads": 200,
-     "C": 89.76,
-     "hottest_C": 94.43
-    },
-    {
-     "name": "U4",
-     "W": 0.15,
-     "pads": 49,
-     "C": 85.3,
-     "hottest_C": 86.36
-    },
-    {
-     "name": "U6",
-     "W": 0.2,
-     "pads": 11,
-     "C": 104.61,
-     "hottest_C": 110.79
-    },
-    {
-     "name": "U7",
-     "W": 0.4,
-     "pads": 11,
-     "C": 105.64,
-     "hottest_C": 115.13
-    },
-    {
-     "name": "U8",
-     "W": 0.08,
-     "pads": 11,
-     "C": 99.95,
-     "hottest_C": 101.7
-    },
-    {
-     "name": "U9",
-     "W": 0.08,
-     "pads": 11,
-     "C": 100.66,
-     "hottest_C": 102.79
-    },
-    {
-     "name": "U10",
-     "W": 0.12,
-     "pads": 11,
-     "C": 102.11,
-     "hottest_C": 104.93
-    },
-    {
-     "name": "U11",
-     "W": 0.2,
-     "pads": 11,
-     "C": 103.72,
-     "hottest_C": 110.0
-    },
-    {
-     "name": "U12",
-     "W": 0.1,
-     "pads": 11,
-     "C": 102.14,
-     "hottest_C": 105.42
-    },
-    {
-     "name": "U13",
-     "W": 0.1,
-     "pads": 12,
-     "C": 101.93,
-     "hottest_C": 103.57
-    }
-   ],
-   "parts": [
-    {
-     "ref": "U7",
-     "C": 115.13
-    },
-    {
-     "ref": "U6",
-     "C": 110.79
-    },
-    {
-     "ref": "U11",
-     "C": 109.99
-    },
-    {
-     "ref": "U12",
-     "C": 105.42
-    },
-    {
-     "ref": "U10",
-     "C": 104.93
-    },
-    {
-     "ref": "R30",
-     "C": 104.41
-    },
-    {
-     "ref": "C23",
-     "C": 104.12
-    },
-    {
-     "ref": "U13",
-     "C": 103.57
-    },
-    {
-     "ref": "R20",
-     "C": 103.42
-    },
-    {
-     "ref": "C33",
-     "C": 103.14
-    }
-   ],
-   "mesh_check": {
-    "mesh_mm": 1.0,
-    "hottest_C": 113.51,
-    "moved_pct": -2.8
-   },
-   "notes": [],
-   "plot": "heat3_In_the_goggle__pad_on_the_FPGA_only__walls_at_57.png"
-  },
-  {
-   "name": "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C",
-   "max_C": 105,
-   "status": "ok",
-   "ambient_C": 57.0,
-   "h_top_W_m2K": 15.0,
-   "h_bottom_W_m2K": 15.0,
-   "mesh_mm": 0.5,
-   "nodes": 231982,
-   "heat_W": 1.15,
-   "parts_W": 1.15,
-   "hottest_C": 92.22,
-   "rise_K": 35.22,
-   "hottest": {
-    "layer": "F.Cu",
-    "x": 188.0,
-    "y": 109.0,
-    "near": "U6",
-    "pad": "U6:6"
-   },
-   "out_top_W": 0.57701,
-   "out_bottom_W": 0.57299,
-   "sources": [
-    {
-     "name": "U1",
-     "W": 0.4,
-     "pads": 484,
-     "C": 77.11,
-     "hottest_C": 80.18
-    },
-    {
-     "name": "U4",
-     "W": 0.15,
-     "pads": 49,
-     "C": 72.11,
-     "hottest_C": 72.39
-    },
-    {
-     "name": "U6",
-     "W": 0.2,
-     "pads": 11,
-     "C": 85.91,
-     "hottest_C": 92.22
-    },
-    {
-     "name": "U8",
-     "W": 0.08,
-     "pads": 11,
-     "C": 80.12,
-     "hottest_C": 82.04
-    },
-    {
-     "name": "U10",
-     "W": 0.12,
-     "pads": 11,
-     "C": 82.36,
-     "hottest_C": 85.16
-    },
-    {
-     "name": "U12",
-     "W": 0.1,
-     "pads": 11,
-     "C": 83.39,
-     "hottest_C": 86.8
-    },
-    {
-     "name": "U13",
-     "W": 0.1,
-     "pads": 12,
-     "C": 82.29,
-     "hottest_C": 83.86
-    }
-   ],
-   "parts": [
-    {
-     "ref": "U6",
-     "C": 92.22
-    },
-    {
-     "ref": "U12",
-     "C": 86.8
-    },
-    {
-     "ref": "C23",
-     "C": 85.56
-    },
-    {
-     "ref": "U10",
-     "C": 85.16
-    },
-    {
-     "ref": "R20",
-     "C": 84.8
-    },
-    {
-     "ref": "R21",
-     "C": 84.13
-    },
-    {
-     "ref": "U13",
-     "C": 83.86
-    },
-    {
-     "ref": "C21",
-     "C": 83.36
-    },
-    {
-     "ref": "FID2",
-     "C": 83.35
-    },
-    {
-     "ref": "J7",
-     "C": 83.1
-    }
-   ],
-   "mesh_check": {
-    "mesh_mm": 1.0,
-    "hottest_C": 90.7,
-    "moved_pct": -4.3
-   },
-   "notes": [],
-   "plot": "heat4_In_the_goggle__pads_on_U1__U2__U7__U9_and_U11__w.png"
-  },
-  {
-   "name": "The same with both infrared lights at full power, walls at 68 C",
-   "max_C": 105,
-   "status": "ok",
-   "ambient_C": 68.0,
-   "h_top_W_m2K": 15.0,
-   "h_bottom_W_m2K": 15.0,
-   "mesh_mm": 0.5,
-   "nodes": 231982,
-   "heat_W": 1.15,
-   "parts_W": 1.15,
-   "hottest_C": 103.22,
-   "rise_K": 35.22,
-   "hottest": {
-    "layer": "F.Cu",
-    "x": 188.0,
-    "y": 109.0,
-    "near": "U6",
-    "pad": "U6:6"
-   },
-   "out_top_W": 0.57701,
-   "out_bottom_W": 0.57299,
-   "sources": [
-    {
-     "name": "U1",
-     "W": 0.4,
-     "pads": 484,
-     "C": 88.11,
-     "hottest_C": 91.18
-    },
-    {
-     "name": "U4",
-     "W": 0.15,
-     "pads": 49,
-     "C": 83.11,
-     "hottest_C": 83.39
-    },
-    {
-     "name": "U6",
-     "W": 0.2,
-     "pads": 11,
-     "C": 96.91,
-     "hottest_C": 103.22
-    },
-    {
-     "name": "U8",
-     "W": 0.08,
-     "pads": 11,
-     "C": 91.12,
-     "hottest_C": 93.04
-    },
-    {
-     "name": "U10",
-     "W": 0.12,
-     "pads": 11,
-     "C": 93.36,
-     "hottest_C": 96.16
-    },
-    {
-     "name": "U12",
-     "W": 0.1,
-     "pads": 11,
-     "C": 94.39,
-     "hottest_C": 97.8
-    },
-    {
-     "name": "U13",
-     "W": 0.1,
-     "pads": 12,
-     "C": 93.29,
-     "hottest_C": 94.86
-    }
-   ],
-   "parts": [
-    {
-     "ref": "U6",
-     "C": 103.22
-    },
-    {
-     "ref": "U12",
-     "C": 97.8
-    },
-    {
-     "ref": "C23",
-     "C": 96.56
-    },
-    {
-     "ref": "U10",
-     "C": 96.16
-    },
-    {
-     "ref": "R20",
-     "C": 95.8
-    },
-    {
-     "ref": "R21",
-     "C": 95.13
-    },
-    {
-     "ref": "U13",
-     "C": 94.86
-    },
-    {
-     "ref": "C21",
-     "C": 94.36
-    },
-    {
-     "ref": "FID2",
-     "C": 94.35
-    },
-    {
-     "ref": "J7",
-     "C": 94.1
-    }
-   ],
-   "mesh_check": {
-    "mesh_mm": 1.0,
-    "hottest_C": 101.7,
-    "moved_pct": -4.3
-   },
-   "notes": [],
-   "plot": "heat5_The_same_with_both_infrared_lights_at_full_power.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T00:46:39Z",
-  "board_changed": true,
+  "record": "2026-12-25T09:58:41Z",
+  "board_changed": false,
   "heat": [
    {
     "name": "On the bench at full load, still air at 25 C, no fan",
     "change": "same",
-    "was_hottest_C": 143.98,
-    "was_rise_K": 118.98,
+    "was_hottest_C": 144.0,
+    "was_rise_K": 119.0,
     "was_status": "ok"
    },
    {
@@ -738,29 +342,12 @@
     "was_hottest_C": 82.45,
     "was_rise_K": 57.45,
     "was_status": "ok"
-   },
-   {
-    "name": "In the goggle, pad on the FPGA only, walls at 57 C",
-    "change": "same",
-    "was_hottest_C": 115.13,
-    "was_rise_K": 58.13,
-    "was_status": "ok"
-   },
-   {
-    "name": "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C",
-    "change": "same",
-    "was_hottest_C": 92.21,
-    "was_rise_K": 35.21,
-    "was_status": "ok"
-   },
-   {
-    "name": "The same with both infrared lights at full power, walls at 68 C",
-    "change": "same",
-    "was_hottest_C": 103.21,
-    "was_rise_K": 35.21,
-    "was_status": "ok"
    }
   ],
-  "removed": []
+  "removed": [
+   "In the goggle, pad on the FPGA only, walls at 57 C",
+   "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C",
+   "The same with both infrared lights at full power, walls at 68 C"
+  ]
  }
 }

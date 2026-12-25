@@ -16,6 +16,7 @@ import pathlib
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+import calls
 import layout
 import model
 
@@ -98,7 +99,7 @@ def driver(screw, way, radius, length=70):
 
 
 def main(*units):
-    call = layout.session()
+    call = calls.session()
     els, v = model.elements(call), layout.evaluate()
     with ThreadPoolExecutor(4) as pool:
         got = dict(zip(model.STUDIOS, pool.map(lambda k: model.solids(call, els, k), model.STUDIOS)))

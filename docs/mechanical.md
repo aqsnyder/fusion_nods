@@ -44,7 +44,7 @@ part numbers, or who can make it:
 | Mount bridge | 7075. It carries the mount shoe forward and up, its middle 99 mm ahead of the eyes and 50 mm above them. Its neck and head are hollow: the battery socket sits in the head, its wires run down the neck |
 | Camera module, two alike | Board B screwed to the rear of a machined cell, the M16 lens threaded into its front. Focused at 12 m and squared on the bench as one unit (MEC-6), then slid into the housing from behind and held by one nut from the front. Its sapphire window sits in a cap of its own |
 | Thermal core | Slides in from behind. An O-ring closes round its lens, behind the germanium window. Two pillars on the rear cover press on the lower half of its rear face through 0.5 mm pads and carry its heat out; the flex to board A plugs into the upper half |
-| Display pod, two alike | Machined body and cover. The screen is bonded to a carrier. The three lenses sit in a cell that turns in an M37 x 0.75 thread to focus, with an O-ring behind it. A set screw on a nylon pellet gives the slide its drag |
+| Display pod, two alike | Machined body and cover. The screen sits on a carrier, in heat paste. The three lenses sit in a cell that turns in an M37 x 0.75 thread to focus, with an O-ring behind it. A set screw on a nylon pellet gives the slide its drag |
 | Covers | Rear, bottom and pods 1.2 mm, buttons 1.8 mm. Each plugs into its opening with a rim that carries an O-ring; the screws stand outside the ring |
 | Lens flaps | Nylon, one before each camera: the right one with a 1.5 mm hole for [iron sights](aiming.md#iron-sights-and-the-flaps), the left one with a [near lens](low-light.md#close-work) for hands and maps (D-83). Either fits either side. They turn on shoulder screws, a spring holds them where they are put, and open they lie flat over the housing's front |
 | Battery pack | Tray and lid milled from 6061, bent along the helmet. Four 21700 cells, board E, a USB-C socket under a screw cap, a valve that lets gas out. Hook and loop holds it on the helmet |
@@ -175,7 +175,7 @@ reverse of the same order and reports every part and every screwdriver that is i
 **Every screw** gets a drop of low-strength threadlocker, [Loctite 222](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html) or its like, so that [vibration](toughness.md#vibration) can't
 turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and none near the plastic lenses: it [can crack them](https://docs.rs-online.com/dd60/0900766b801e03b5.pdf).
 
-**Each camera module.** Film FN-123 and board B on the rear of the cell, lens from the front. Focus it on the bench at 12 m and square it, then a drop of adhesive on the thread.
+**Each camera module.** Film FN-123 and board B on the rear of the cell, lens from the front. Focus it on the bench at 12 m and square it, then [three dots of glue](#glue-sealant-and-grease) beside the lens's head.
 
 **Each pod.**
 
@@ -187,13 +187,13 @@ turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and
 **The head unit.**
 
 1. Hang both pods on the carrier first: each from below, then its two pins from the side.
-2. Windows, light boards and the spot light are bonded into the empty housing.
+2. Windows, light boards and the spot light are bonded into the empty housing, a week before anything else goes in.
 3. Grease the core's O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first through its slot.
 4. Slide the camera modules in from behind, flexes plugged in. Their nuts come from the front.
 5. Solder the six wires to the battery socket on the bench. It goes into the bridge's head from the front, wires first; its ring nut comes from behind, then the cap.
 6. Hold board A below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
 7. Fill both ends of each pod cable's boot with silicone and let it cure. Screw the boots to the housing from behind while the pods lie beside it, then lower the carrier with both pods onto the housing.
-8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of adhesive over each connector, a bag of drying agent beside them.
+8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a bag of drying agent beside them.
 9. Leak test and dry nitrogen through the port in the bottom cover ([how](toughness.md#how-it-will-be-tested)).
 
 To get at the core later, both pods come off first with their carrier, by four screws; the dowels put it back in the same place. The battery plug has to be out for that.
@@ -202,13 +202,39 @@ To get at the core later, both pods come off first with their carrier, by four s
 
 **The battery pack.** Slide board E down until its USB socket is in the wall, then its two screws. The cells go in welded together. The lid's eight screws draw it onto its O-ring.
 
+## Glue, sealant and grease
+
+{: .guess }
+Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been tried on a part of this goggle.
+
+| Joint | What goes in | Why this one |
+|---|---|---|
+| **All that has to be tight:** windows, the glass in front of each eyepiece, the spot light with its lens and its wires' hole, both ends of the pod cables' boots | [DOWSIL 3145](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf), a grey silicone from a tube | Sticks to clean metal, glass and silicone without a primer, gives off no acid, gives way to 670 % before it tears. Made for -45 to 200 °C |
+| **What only has to stay where it is:** near lens, the ring behind each field lens, the valve's cover, two edges of each screen and of each light board, every closed connector | The same, in dots or a bead | Can be cut free again |
+| Behind each screen and under the three light boards | [THERM-A-GAP GEL 30](https://datasheet.chipsfind.com/65-00-GEL30-0010-582823.pdf), a paste that conducts heat, 0.1 mm thick | It never hardens, so a screen can be changed. It holds nothing: the silicone at the edges does. Silicone alone would take weeks to cure behind a screen 21 mm wide, and make it *2 to 3 °C* warmer, a light board *9 °C* |
+| Each camera's lens, once it is sharp | Three dots of [Norland NOA 61](https://shop.amstechnologies.com/media/17/ee/71/1720711611/NOA-61-TDS-Datasheet.pdf) between the lens's head and its cell | An ultraviolet lamp sets it while the test picture is still watched. Aged for a week, it bears -150 to 125 °C |
+| The four eye-spacing pins in the pod carrier | [Loctite 641](https://www.silmid.com/Documents/Brochures/Loctite%20Retaining%20Compounds%202022%20(1).pdf) | Made for parts that come out again: *about 300 N* push a pin out |
+| Every screw but the drag screw | Loctite 222, as [above](#putting-it-together) | A screwdriver still opens it |
+| O-rings, and the threads of the eyepieces | [Krytox GPL 203](https://cdn.shopify.com/s/files/1/0519/4733/9937/files/Chemours_Krytox_Typical_Properties_Greases.pdf), a PFPE grease | Soft down to -60 °C. The usual GPL 205 only to -36 |
+
+- **Grease comes last.** What it has touched takes no glue any more.
+- **Bonded parts lie for a week, the last day in a warm place, before they go in.** What silicone gives off while it cures would settle on the lenses.
+- **No glue on the plastic lenses of an eyepiece.** Heat makes them grow more than the metal round them, and pressure on them shows in polarised light. Only the glass in front of them is sealed, at its rim.
+- **The wires of the pod cables are the weak place.** Wires this thin mostly have [a jacket of PFA](https://www.digikey.com/en/products/detail/alpha-wire/9440-WH033/6003381), and nothing sticks to PFA unless it is [etched](https://wiringharnessnews.com/?p=2486). I-PEX doesn't say what theirs is made of. If it is PFA, the filling only
+  lies against the wires, and slows water down more than it stops it.
+- **Colder than -45 °C,** the goal of ENV-1 and ENV-5, the silicone's maker asks for a test. Both this and the wires can be tried on two small samples, before a real part is bonded (Q-103).
+
+All of it together costs *about $270*.
+
 ## How warm it gets
 
 The whole outside is the heat sink. In still air the housing and the screens stand *25 °C* above the air around them with a night picture, *15 °C* in a light breeze. The whole table, with
 what each part allows, is on [Toughness](toughness.md#cold-and-heat). It comes from a [calculation of the whole head unit](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)
 in 2.3 million cells; a 9.3 W heater in the machined housing and a few thermocouples will replace it.
 
-- **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. Without the pads the converter for the FPGA's core was simulated at *115 °C*; 105 °C is allowed (Q-60).
+- **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. On the hottest day, with the housing at 74 °C, the board's warmest place is then at *101 °C*; with
+  a pad on the FPGA alone it would be *114 °C*. Four small parts made for 85 °C still come out up to *7 °C* above that, so the model's next version presses three more converters on the ceiling. Then the warmest place is at *86 °C* and every part within
+  what its maker allows (Q-60).
 - **The cameras** give off about 1 W each, and their sensors stand *5 °C* above the housing. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
 - **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).

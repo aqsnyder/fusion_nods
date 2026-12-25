@@ -42,12 +42,12 @@ Two lenses fit, and both are bought and tried on the same nights (Q-34). They co
 | Its maker's picture ends, from the middle | *35°*, ours at 36° | 45° |
 | Price with a holder, 2026-12-24 | $8.59 | $7.65 |
 
-**The longer one is planned for** (D-97). It halves the distance to the AN/PVS-31A at night, and by day it is as sharp as the screen. It costs 4 to 5 degrees of the height that Aaron chose (SYS-2), so
-the last word is his, after [a night outside](evening.md) with both. No f/1.0 lens between the two was to be found on sale.
+**The longer one is planned for** (D-97). It halves the distance to the AN/PVS-31A at night, and by day it is as sharp as the screen. It costs 4 to 5 degrees of the height that was chosen (SYS-2), so
+the last word is Aaron's, after [a night outside](evening.md) with both. No f/1.0 lens between the two was to be found on sale.
 
 - **The FPGA takes either** (D-98). The goggle's data say which lenses it has, and from that follows how many rows the cameras read and the screens show ([picture path](picture-path.md#which-lens-fits)).
 - **Three of each,** to find [the two that draw most alike](evening.md#which-two-belong-together). The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
-- **The goggle grows round it.** Both are 30 mm long, as modelled, but their heads are 20 mm wide instead of 18. The cell, the window and its cap get about 2 mm wider in the next model, once a lens has been measured.
+- **The goggle grows round it.** Both are 30 mm long, as modelled, but their heads are 20 mm wide instead of 18. The cell and the window's cap get 2 mm wider in the next model, once a lens has been measured. There is room for that.
 - **The picture gets darker towards its left and right edge,** and nothing evens that out yet (Q-100).
 
 Heat and cold move the focus, because the metal round a lens [grows more than its glass](https://www.edmundoptics.co.uk/resources/application-notes/optics/an-introduction-to-passive-athermalization/).
@@ -179,8 +179,8 @@ reduction is needed from the first build (Q-13). In clear starlight it is worth 
 
 **A warm camera sees a little less.** In a warm sensor electrons come up without any light. ZWO has [measured](https://www.zwoastro.com/product/asi585mc-mm-pro/) 0.12 a second in a pixel of this one at 20 °C, and 0.51 at 30 °C.
 *On a night of 20 °C our sensor is at 50 °C. That adds 0.4 electrons to the 1.0 of clear starlight, and 7 % to the noise. On a night of 35 °C it is at 64 °C, and they are 2.3, more than twice as many as the
-starlight brings, with 34 % more noise.* Noise reduction averages that away too, but not what differs from one pixel to the next (Q-87). A frame of soft pad between the sensor's rim and
-the metal before it would keep the sensor *3 °C* cooler and take away a quarter of these electrons. The model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) can have it.
+starlight brings, with 34 % more noise.* Noise reduction averages that away too, but not what differs from one pixel to the next (Q-87). A soft pad between the
+sensor's cover glass and the metal before it would take away only a fifth of these electrons, and [press the sensor out of focus](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version).
 
 It is not an image tube, which makes better use of the night the darker it is: [how much, against the AN/PVS-31A](pvs-31a.md#in-the-dark).
 

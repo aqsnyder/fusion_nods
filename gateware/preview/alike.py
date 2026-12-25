@@ -19,7 +19,7 @@ import goggle as g      # noqa: E402
 
 HALF = 120                                                      # pixels of the 2 x 2 picture to every side of the places where the sharpness is looked at
 MOST = 0.12                                                     # share by which two lenses may differ to be compared
-FULL = 32                                                       # the gain at which the pictures without light are kept
+FULL, LEAST = 32, 4                                             # the camera's gain at which the pictures without light are kept, and the least one: where it is lighter it exposes for shorter
 
 
 def out(lens, angle):
@@ -47,6 +47,15 @@ def keep(folder, pictures, black):
 def binned(x, n):
     h, w = x.shape[0] // n * n, x.shape[1] // n * n
     return x[:h, :w].reshape(h // n, n, w // n, n).mean((1, 3))
+
+
+def middle(x, rows, cols):
+    """So many rows and columns from the middle of a picture, or of several. Where it has fewer, its edge goes on."""
+    more = [(max(n - have, 0) + 1) // 2 for n, have in zip((rows, cols), x.shape[-2:])]
+    if any(more):
+        x = np.pad(x, [(0, 0)] * (x.ndim - 2) + [(n, n) for n in more], "edge")
+    r, c = (x.shape[-2] - rows) // 2, (x.shape[-1] - cols) // 2
+    return x[..., r:r + rows, c:c + cols]
 
 
 def structure(x):
@@ -213,8 +222,7 @@ def beside(first, other):
     without = None
     if dark.exists():
         dark = np.load(dark).astype(np.float32)
-        off = (dark.shape[1] - a.shape[1]) // 2
-        without = [dark[:, ::way, ::way][:, off:off + a.shape[1]] * (max(t["gain"], 1) / FULL) for t in told for way in [-1 if t["turned"] else 1]]
+        without = [middle(dark[:, ::way, ::way], *a.shape[1:]) * (max(t["gain"], LEAST) / FULL) for t in told for way in [-1 if t["turned"] else 1]]
     return compare(a, b, told[1]["lens"], without)
 
 

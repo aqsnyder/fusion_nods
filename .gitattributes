@@ -1,0 +1,14 @@
+# Text files end their lines with LF, in the repository and in every checkout, as in the KiCad tools' own repositories. The records of
+# those tools and of our own checks go by a file's exact bytes: in a checkout with CR LF, as Git makes it on Windows, all would be out of date.
+* text=auto eol=lf
+*.3mf binary
+*.glb binary
+*.jpg binary
+*.mp4 binary
+*.pdf binary
+*.png binary
+*.stl binary
+*.webp binary
+*.woff2 binary
+# a licence, kept as it came
+master-doc/fonts/LICENSE.txt -text

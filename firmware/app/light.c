@@ -34,9 +34,9 @@ static float steps_for(float base, int gain) {
     return base * powf(10, gain * CAMERA_GAIN_STEP / 20);
 }
 
-static int gain_for(float times) {
+static int gain_for(float times, int least) {
     int g = times > 1 ? (int)lrintf(20 * log10f(times) / CAMERA_GAIN_STEP) : 0;
-    return g < CAMERA_GAIN_MOST ? g : CAMERA_GAIN_MOST;
+    return g < least ? least : g < CAMERA_GAIN_MOST ? g : CAMERA_GAIN_MOST;
 }
 
 static float brighter(void) {                   /* the eye that sees more: the other one may have a flap or a hand before it */
@@ -46,14 +46,15 @@ static float brighter(void) {                   /* the eye that sees more: the o
 }
 
 /* At night the exposure stays as long as it can be, and the camera's gain moves in steps of two, seldom: every such step makes the noise
- * reduction start afresh. What is between the FPGA does behind it. By day each camera goes its own way, without any lift */
+ * reduction start afresh. What is between the FPGA does behind it, and what is beyond the camera's least gain. By day each camera goes its own way,
+ * without any lift */
 static struct look wanted(void) {
     struct look w = now;
     int most = camera_most();
     if (night) {
-        float light = exp2f(brighter()), steps = FULL_STEPS;
-        while (steps > 1 && light * steps > RIGHT * (now.steps[0] < 0.75f * steps ? 0.75f : 1)) steps /= 2;
-        int g = gain_for(steps / unit->night_steps);
+        float light = exp2f(brighter()), steps = FULL_STEPS, least = steps_for(unit->night_steps, CAMERA_GAIN_QUIET);
+        while (steps > 1 && steps / 2 >= least && light * steps > RIGHT * (now.steps[0] < 0.75f * steps ? 0.75f : 1)) steps /= 2;
+        int g = gain_for(steps / unit->night_steps, CAMERA_GAIN_QUIET);
         for (int e = 0; e < 2; e++) {
             w.rows[e] = most;
             w.gain[e] = g;
@@ -64,7 +65,7 @@ static struct look wanted(void) {
         int rows = most, unit_rows = pulsed ? camera_pulse() : 2;
         if (times < 1) rows = (int)lrintf(times * most / unit_rows) * unit_rows;
         w.rows[e] = rows < unit_rows ? unit_rows : rows;
-        w.gain[e] = gain_for(times * most / w.rows[e]);
+        w.gain[e] = gain_for(times * most / w.rows[e], 0);
         w.steps[e] = steps_for(unit->day_steps, w.gain[e]);
     }
     return w;

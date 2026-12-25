@@ -4407,7 +4407,7 @@
 		)
 		(uuid "b93ce5cd-992e-5437-aad6-3249c61b4035")
 	)
-	(text_box "CHARGE SETTINGS\nR3: 3810 ohm per ampere, so 5.76 k is 1.5 A: four cells in about 8 h, with U1 cooled by the soft pad under the board. JP1\nopen: 8.40 V. JP1 bridged: 8.20 V, about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less\nwhen D+ and D- show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.2 A below 10 C, 8.0 V above 45 C."
+	(text_box "CHARGE SETTINGS\nR3: 3810 ohm per ampere, so 5.76 k is 1.5 A: four cells in about 8 h, with U1 cooled by the soft pad under the board. JP1\nopen: 8.40 V. JP1 bridged: 8.20 V, about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less\nwhen D+ and D- show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.3 A below 10 C, 8.0 V above 45 C."
 		(exclude_from_sim no)
 		(at 20.32 162.56 0)
 		(size 127 10.83)

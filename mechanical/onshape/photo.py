@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageDraw, ImageFont
 
-import layout
+import calls
 import model
 
 IMG = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img"
@@ -115,7 +115,7 @@ def sheet(shots, name, columns=2, gap=10):
 
 
 def main(*which):
-    call = layout.session()
+    call = calls.session()
     els = model.elements(call)
     take = lambda views: [(p, *v) for p, v in zip(pool.map(lambda v: v[0].take(call, els), views), views)]
     with ThreadPoolExecutor(4) as pool:

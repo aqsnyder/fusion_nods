@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/boards.md#Do the lanes arrive together?", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -19,6 +19,8 @@ own_numbers = []
 
 **Return paths.** Every fast signal needs an unbroken plane beside it. Gaps are found and listed.
 
+**Lanes.** The picture of a camera crosses two boards, the flex between them and two plugs. Do its four lanes arrive together with their clock?
+
 **Memory lines.** The bus to the memory as a whole, with the worst bits on every line: does each bit still arrive?
 
 **Circuit.** Supplies, switches and their order, simulated from the schematic, with the makers' models where they exist and our own simple ones where not.
@@ -29,6 +31,8 @@ own_numbers = []
 ## {{ study_count(True) }} of {{ study_count() }} results are inside their limits
 
 {{ totals() }}
+
+{{ compared() }} more have no limit. They are there to compare, such as a board without the soft pads that it gets.
 
 A study belongs to one version of a board. When the board changes, the project's checks report the study as out of date until it has been run again.
 
@@ -93,14 +97,14 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Nine examples of what the studies and checks changed.
+Eleven examples of what the studies and checks changed.
 
 <div class="split">
 <div>
 
-**The core converter would have run at 115 °C.** The first housing touched only the FPGA. The heat study showed the converter beside it far too hot. The housing now reaches down to five chips, and the hottest place is at 92 °C.
+**The main board would have reached 114 °C** on the hottest day. The first housing touched only the FPGA, and the converters beside it stayed far too hot. Now it reaches down to five chips, and the warmest place is at 101 °C. A second look, at every part where it sits, found four small ones that are made for 85 °C and get up to 92. The next housing touches three more converters.
 
-{{ plot("main-board", "In the goggle, pad on the FPGA only, walls at 57 C", "Before: a pad on the FPGA only. The converter U7 at the right stays hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
+{{ plot("main-board", "Hottest day, a pad on the FPGA only", "Before: a pad on the FPGA only. The converters at the right stay hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 
 **The battery lid could not be unhooked** with the cells in place, the thermal lens's O-ring sat where the lens is too thin to touch it, and one flat cable had no slack to be plugged in. A check for overlaps can't see any of this. Taking the model apart step by step did.
 
@@ -108,10 +112,10 @@ Nine examples of what the studies and checks changed.
 
 **An early lens design was too good to be true.** Two of its elements overlapped by 1.9 mm half way to the rim. Every gap is now measured at four distances from the middle.
 
+**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
+
 </div>
 <div>
-
-**The goggle could not have been worn.** A head, a helmet and its mount in 3D showed the housing inside the helmet's brim, and further back than the mount can reach. It moved 20 mm forward. When that left the brow nothing to give, the cameras came down to the eyes, below the brim, where a rifle's sight works too.
 
 **The lens could have touched the screen.** Turned all the way in, the first lens would have met the screen 0.2 mm before its stop. Now the stop comes first, with 0.19 mm of air left.
 
@@ -119,9 +123,13 @@ Nine examples of what the studies and checks changed.
 
 **The FPGA would have switched the cameras on by itself.** Until it is loaded, 0.4 s at every start, it pulls all of its lines up a little. That stands in its data sheet and in no simulation of ours. Now resistors on the camera boards hold against it, and the thermal core gets its supply first.
 
-**The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
+**The screens would have stayed dark.** Each screen's board holds it in reset until its supplies stand, as a rule for 130 ms. The program spoke to it after 125. That came out when the data sheet of every chip was read to its end. Now the board is quicker, and the program waits for longer.
 
-{{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off: the current settles at 0.90 A and does not overshoot.", inches=4.7, height=1.8) }}
+**The cameras' lanes did not arrive together.** Each board was right by itself. Added up from chip to chip, one lane came 86 ps after its clock, where the standard leaves 56. In other places on the flex it is 34 at most, and only the small camera board got new tracks.
+
+**The button board would overheat without a pad.** With both lights on it gives off about 1.0 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
+
+{{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off within 2 ms, seen as the voltage at the resistor that measures its current: it settles at 0.90 A and does not overshoot.", inches=4.7, crop=[0, 0.15, 1, 0.5]) }}
 
 </div>
 </div>

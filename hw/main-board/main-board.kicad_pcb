@@ -4911,7 +4911,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -4957,7 +4957,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -4968,7 +4968,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5943,7 +5943,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5989,7 +5989,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6000,7 +6000,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11316,7 +11316,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 0 1.17 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11362,7 +11362,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1003X"
+		(property "MPN" "ERJ-2RKF1002X"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -14049,7 +14049,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14095,7 +14095,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14106,7 +14106,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18691,7 +18691,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18737,7 +18737,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18748,7 +18748,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26121,7 +26121,7 @@
 				)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26167,7 +26167,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -31737,7 +31737,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -31787,7 +31787,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -31799,7 +31799,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -40996,7 +40996,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -41046,7 +41046,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -41058,7 +41058,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -43078,7 +43078,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -43128,7 +43128,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -43140,7 +43140,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -43259,7 +43259,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 0 -1.17 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -43309,7 +43309,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -48954,7 +48954,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -49004,7 +49004,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -49016,7 +49016,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50209,7 +50209,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50259,7 +50259,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50271,7 +50271,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50472,7 +50472,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "47n"
 			(at 0 -1.16 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -50522,7 +50522,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155R71H472KA01D"
+		(property "MPN" "C0402C473K3RACTU"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -50534,7 +50534,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -53210,7 +53210,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -53260,7 +53260,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -53272,7 +53272,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -54998,7 +54998,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u"
+		(property "Value" "10u 25V"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55048,7 +55048,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM21BC81C226ME44L"
+		(property "MPN" "GRM21BZ71E106KE15L"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55442,7 +55442,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 0 -1.17 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -55492,7 +55492,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58056,7 +58056,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 0 -1.43 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58106,7 +58106,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58118,7 +58118,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -58856,7 +58856,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 0 -1.17 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -58906,7 +58906,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)

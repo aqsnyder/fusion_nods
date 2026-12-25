@@ -37,7 +37,7 @@ So there will be no clip-on thermal sight and no aiming laser of our own: either
 - **Infrared light:** LEDs only, no lasers. The flood is in the exempt group of IEC 62471. The spot is in risk group 1 and exempt beyond 0.27 m. Don't look into it from less than an arm's length. It goes on only by a long press, and off by itself when the goggle is flipped up.
 - **Battery:** each cell is protected against too much and too little voltage, and the cable to the head is limited to 2.24 A. While the pack is built, the cells can deliver over 100 A into a slip.
 - **Battery plug:** better switch the goggle off before pulling it: front and rear button together for a second. If it is torn out while the goggle runs, each screen board takes its screen down in the right order by itself (D-71).
-- **Charging:** only above 0 °C, and in a dry place. Take the battery pack out of a car that stands in the sun: its cells are made for 60 °C at most.
+- **Charging:** only above 0 °C, and in a dry place. Take the battery pack out of a car that stands in the sun: its cells are made for 60 °C at most. On the hottest days keep it out of the sun altogether: black as it is, it gets up to 40 °C warmer than the air, and at 75 °C it switches itself off.
 - **Walking:** the picture is at life size and starts 84 mm ahead of the eyes. It still hides the ground at your feet. Try it on level ground first.
 - **Hunting:** state laws on night vision and thermal devices differ. Check them first.
 

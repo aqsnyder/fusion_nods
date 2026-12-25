@@ -11,6 +11,7 @@
 //   node draw.mjs --films build cut    only these
 //   node draw.mjs --films --same       after a change that the films may not show, such as another part number: compares one picture in every
 //                                      two seconds with the film's own. A film that still looks the same counts as up to date
+//   node draw.mjs --films --mend       after a change of a few words: compares in the same way and draws only the stretches that look different now
 //   node draw.mjs --moving             the README's moving picture, cut out of the film "apart" (goes with that film by itself)
 //   node draw.mjs --check              says what is older than the model, its layout or its labels (no browser needed)
 //
@@ -129,35 +130,44 @@ async function view({ id, title }) {
 }
 
 // A browser draws on one core. So several of them draw a film side by side, two seconds each at a time, and ffmpeg gets the pictures in order.
+const RATE = 24, EVERY = 2 * RATE, LIMIT = 24;
 const crew = kind === 'film' && list.length ? [page, ...await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) - 1 }, open))] : [];
+const since = (began) => Math.round((Date.now() - began) / 1000);
 
-async function film({ id, title }) {
-  const [width, height, rate] = [1920, 1080, 24], piece = 2 * rate, file = path.join(out, `${id}.${ending}`), began = Date.now();
-  const since = () => Math.round((Date.now() - began) / 1000);
+const run = (program, ...options) => new Promise((yes, no) => {
+  const said = [], p = spawn(program, options, { stdio: ['ignore', 'pipe', 'inherit'] });
+  p.stdout.on('data', (c) => said.push(c));
+  p.on('close', (c) => (c ? no(new Error(`${program} ended with ${c}`)) : yes(Buffer.concat(said).toString())));
+});
+
+async function load(id) { // in every browser; gives the film's length in seconds
   let seconds;
   for (const p of crew) {
-    await p.setViewportSize({ width, height });
-    seconds = await p.evaluate(([k, w, h]) => window.film(k, w, h), [id, width, height]);
+    await p.setViewportSize({ width: 1920, height: 1080 });
+    seconds = await p.evaluate(([k, w, h]) => window.film(k, w, h), [id, 1920, 1080]);
   }
-  const count = Math.round(seconds * rate);
-  const pack = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(rate), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+  return seconds;
+}
+
+async function draw(id, file, from, to) { // the film's pictures from one number up to another
+  const began = Date.now(), waiting = new Map();
+  const pack = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(RATE), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const over = new Promise((yes, no) => { pack.on('close', (c) => (c ? no(new Error(`ffmpeg ended with ${c}`)) : yes())); });
-  const waiting = new Map();
-  let taken = 0, written = 0, writing = Promise.resolve();
+  let taken = from, written = from, writing = Promise.resolve();
   async function write() {
-    for (; waiting.has(written); written += piece) {
+    for (; waiting.has(written); written += EVERY) {
       for (const shot of waiting.get(written)) if (!pack.stdin.write(shot)) await new Promise((r) => pack.stdin.once('drain', r));
       waiting.delete(written);
-      if (written % (rate * 10) === 0) console.log(`  ${id}: ${written / rate} of ${Math.round(seconds)} s after ${since()} s`);
+      if ((written - from) % (RATE * 10) === 0) console.log(`  ${id}: ${Math.round(written / RATE)} of ${Math.round(to / RATE)} s after ${since(began)} s`);
     }
   }
   await Promise.all(crew.map(async (p) => {
-    while (taken < count) {
+    while (taken < to) {
       const first = taken, shots = [];
-      taken += piece;
+      taken += EVERY;
       let shot = null, said = '';
-      for (let i = first; i < Math.min(first + piece, count); i++) {
-        const { drawn, words } = await p.evaluate(([k, t]) => window.moment(k, t), [id, i / rate]);
+      for (let i = first; i < Math.min(first + EVERY, to); i++) {
+        const { drawn, words } = await p.evaluate(([k, t]) => window.moment(k, t), [id, i / RATE]);
         // the bar at the bottom moves on all the time: four times a second is enough while nothing else does
         if (!shot || drawn || words !== said || i % 6 === 0) shot = await p.screenshot({ type: 'jpeg', quality: 96 });
         said = words;
@@ -169,48 +179,88 @@ async function film({ id, title }) {
   }));
   pack.stdin.end();
   await over;
+}
+
+async function finish({ id, title }, seconds, how) {
   // the picture shown before it plays
   const poster = await page.evaluate((k) => window.poster(k), id);
   await sharp(await page.screenshot()).resize(1280).jpeg({ quality: 84 }).toFile(path.join(out, `${id}.jpg`));
-  console.log(`  ${id}.mp4: ${Math.round(seconds)} s, ${(fs.statSync(file).size / 1e6).toFixed(1)} MB, poster at ${poster.toFixed(1)} s, drawn in ${since()} s`);
+  console.log(`  ${id}.mp4: ${Math.round(seconds)} s, ${(fs.statSync(path.join(out, `${id}.${ending}`)).size / 1e6).toFixed(1)} MB, poster at ${poster.toFixed(1)} s, ${how}`);
   keep(kind, id, { title, seconds: Math.round(seconds) });
   if (id === 'apart') await moving();
 }
 
-// Does a film still show what it would show now? Both pictures at a quarter of their size, compared in squares of 8 pixels. The film's
-// compression changes the colour of a square by up to 16 steps of 255 where something moves; another sentence changes it by about 40.
-async function same({ id, title }) {
-  const [W, H, SQUARE, LIMIT, rate, every] = [480, 270, 8, 24, 24, 48], file = path.join(out, `${id}.${ending}`), chunks = [], began = Date.now();
-  if (!fs.existsSync(file)) { console.log(`  ${id}: there is none`); bad++; return; }
-  const read = spawn('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `select=not(mod(n\\,${every})),scale=${W}:${H}:flags=area`, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
+async function film(q) {
+  const began = Date.now(), seconds = await load(q.id);
+  await draw(q.id, path.join(out, `${q.id}.${ending}`), 0, Math.round(seconds * RATE));
+  await finish(q, seconds, `drawn in ${since(began)} s`);
+}
+
+// Does a film still show what it would show now? One picture in every two seconds, at a quarter of its size, compared in squares of 8 pixels. The
+// film's compression changes the colour of a square by up to 16 steps of 255 where something moves; another sentence changes it by about 40.
+async function compare(id, file) {
+  const [W, H, SQUARE] = [480, 270, 8], chunks = [];
+  const read = spawn('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `select=not(mod(n\\,${EVERY})),scale=${W}:${H}:flags=area`, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
   read.stdout.on('data', (c) => chunks.push(c));
   await new Promise((r) => read.on('close', r));
-  const film = Buffer.concat(chunks), size = W * H * 3, count = film.length / size;
-  let seconds, taken = 0, most = 0, where = 0;
-  for (const p of crew) {
-    await p.setViewportSize({ width: 1920, height: 1080 });
-    seconds = await p.evaluate(([k, w, h]) => window.film(k, w, h), [id, 1920, 1080]);
-  }
+  const film = Buffer.concat(chunks), size = W * H * 3, seconds = await load(id), apart = Array(film.length / size).fill(0);
+  let taken = 0;
   await Promise.all(crew.map(async (p) => {
-    while (taken < count) {
+    while (taken < apart.length) {
       const i = taken++;
-      await p.evaluate(([k, t]) => window.moment(k, t), [id, i * every / rate]);
+      await p.evaluate(([k, t]) => window.moment(k, t), [id, i * EVERY / RATE]);
       const shot = await sharp(await p.screenshot({ type: 'jpeg', quality: 96 })).removeAlpha().raw().toBuffer(), now = new Float32Array(size), then = film.subarray(i * size, (i + 1) * size);
       for (let y = 0; y < 4 * H; y++) for (let x = 0; x < 4 * W; x++) for (let c = 0; c < 3; c++) now[3 * ((y >> 2) * W + (x >> 2)) + c] += shot[3 * (y * 4 * W + x) + c] / 16;
       for (let y = 0; y + SQUARE <= H; y += SQUARE) for (let x = 0; x + SQUARE <= W; x += SQUARE) {
         let d = 0;
         for (let r = y; r < y + SQUARE; r++) for (let c = 3 * (r * W + x); c < 3 * (r * W + x + SQUARE); c++) d += Math.abs(now[c] - then[c]);
-        d /= 3 * SQUARE * SQUARE;
-        if (d > most) [most, where] = [d, i * every / rate];
+        apart[i] = Math.max(apart[i], d / (3 * SQUARE * SQUARE));
       }
     }
   }));
-  const ok = most <= LIMIT && Math.ceil(Math.round(seconds * rate) / every) === count;
-  console.log(`  ${id}: ${ok ? 'still the same' : 'DRAW IT AGAIN'}, ${count} pictures compared, at most ${most.toFixed(1)} apart, at ${where} s, in ${Math.round((Date.now() - began) / 1000)} s`);
+  const has = +(await run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', file));
+  return { seconds, apart, fits: has === Math.round(seconds * RATE) };       // a scene lasts as long as its words take to read
+}
+
+async function same({ id, title }) {
+  const file = path.join(out, `${id}.${ending}`), began = Date.now();
+  if (!fs.existsSync(file)) { console.log(`  ${id}: there is none`); bad++; return; }
+  const { apart, fits } = await compare(id, file), most = Math.max(...apart), ok = fits && most <= LIMIT;
+  console.log(`  ${id}: ${ok ? 'still the same' : 'DRAW IT AGAIN'}${fits ? '' : ', it would be longer or shorter now'}, ${apart.length} pictures compared, at most ${most.toFixed(1)} apart, at ${apart.indexOf(most) * EVERY / RATE} s, in ${since(began)} s`);
   if (ok) keep(kind, id, { ...recorded(kind).made[id], title }); else bad++;
 }
 
-const compare = kind === 'film' && process.argv.includes('--same');
-for (const q of list) await (compare ? same : { film, step, still, set: still, stand: still, view }[kind])(q);
+// After a change of a few words most of a film is as good as before. Only the stretches that show something else now are drawn again, each from
+// one key picture of the film to another, and put between the others, which are copied as they are.
+async function mend(q) {
+  const { id, title } = q, file = path.join(out, `${id}.${ending}`), began = Date.now();
+  if (!fs.existsSync(file)) return film(q);
+  const { seconds, apart, fits } = await compare(id, file), count = Math.round(seconds * RATE);
+  if (!fits) { console.log(`  ${id}: longer or shorter than before, so drawn whole`); return film(q); }
+  const keys = (await run('ffprobe', '-v', 'error', '-select_streams', 'v', '-skip_frame', 'nokey', '-show_entries', 'frame=pts_time', '-of', 'csv=p=0', file)).split('\n').filter(Boolean).map((t) => Math.round(parseFloat(t) * RATE));
+  const again = [];
+  apart.forEach((d, i) => {
+    if (d <= LIMIT) return;
+    const from = keys.findLast((k) => k <= Math.max(0, i - 1) * EVERY), to = keys.find((k) => k >= (i + 1) * EVERY) ?? count, last = again.at(-1);
+    if (last && from <= last.to) last.to = to; else again.push({ from, to });
+  });
+  if (!again.length) { console.log(`  ${id}: still the same`); keep(kind, id, { ...recorded(kind).made[id], title }); return; }
+  console.log(`  ${id}: to be drawn again: ${again.map(({ from, to }) => `${(from / RATE).toFixed(1)} to ${(to / RATE).toFixed(1)} s`).join(', ')}`);
+  const cuts = [...new Set(again.flatMap(({ from, to }) => [from, to]))].filter((k) => k > 0 && k < count), edges = [0, ...cuts, count];
+  if (!cuts.length) return film(q);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'film-')), at = (name) => path.join(dir, name), parts = edges.slice(1).map((_, i) => `${String(i).padStart(3, '0')}.mp4`);
+  await run('ffmpeg', '-loglevel', 'error', '-i', file, '-c', 'copy', '-f', 'segment', '-segment_frames', cuts.join(','), '-reset_timestamps', '1', at('%03d.mp4'));
+  for (const [i, part] of parts.entries()) if (again.some(({ from, to }) => from <= edges[i] && edges[i] < to)) await draw(id, at(part), edges[i], edges[i + 1]);
+  fs.writeFileSync(at('list'), parts.map((part, i) => `file '${part}'\nduration ${(edges[i + 1] - edges[i]) / RATE}\n`).join(''));
+  await run('ffmpeg', '-loglevel', 'error', '-f', 'concat', '-i', at('list'), '-c', 'copy', '-movflags', '+faststart', at('whole.mp4'));
+  const after = await compare(id, at('whole.mp4')), most = Math.max(...after.apart), good = after.fits && most <= LIMIT;
+  if (good) fs.copyFileSync(at('whole.mp4'), file);
+  fs.rmSync(dir, { recursive: true });
+  if (!good) { console.log(`  ${id}: MENDING FAILED (${most.toFixed(1)} apart, ${after.apart.length} pictures), the film is as it was: draw it whole`); bad++; return; }
+  await finish(q, seconds, `mended in ${since(began)} s`);
+}
+
+const way = kind !== 'film' ? { step, still, set: still, stand: still, view }[kind] : process.argv.includes('--same') ? same : process.argv.includes('--mend') ? mend : film;
+for (const q of list) await way(q);
 await Promise.all(browsers.map((b) => b.close())); server.close();
 process.exit(bad ? 1 : 0);

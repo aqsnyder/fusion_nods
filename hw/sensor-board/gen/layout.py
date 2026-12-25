@@ -29,7 +29,7 @@ XL, XR, YT, YB = L.XL, L.XR, L.YT, L.YB = -11.7, 11.7, -11.7, 11.7
 L.RADIUS = 2.1
 VIA, DRILL = 0.5, 0.2
 CLR = 0.15
-SOLID = ('C69.2', 'C37.2', 'J1.1', 'J1.4', 'J1.10', 'J1.MP', 'U1.C1', 'U1.G2')       # no room for two thermal spokes
+SOLID = ('C69.2', 'C37.2', 'J1.1', 'J1.4', 'J1.10', 'J1.MP', 'U1.C1', 'U1.G2', 'U1.H2')       # no room for two thermal spokes
 HOLE = 9.9
 SHEET = '/Regulators/'
 
@@ -73,7 +73,7 @@ CAPS = {
     'C13': ((2.25, 2.25), (2.73, 3)), 'C14': ((2.25, -2.25), (1.77, -3)), 'C17': ((3.75, -2.25), (4.23, -3)),
     'C32': ((-8.25, 2.25), (-7.77, 3)), 'C33': ((-8.25, -2.25), (-7.77, -3)), 'C30': ((-8.25, -2.25), (-7.77, -1.5)),
     'C34': ((-5.25, -6.75), (-4.77, -6)), 'C35': ((2.25, -6.75), (1.77, -6)), 'C36': ((3.75, -6.75), (4.23, -6)),
-    'C37': ((3.75, 5.1), (4.23, 4.3)), 'C38': ((5.25, 0.75), (5.73, 1.5)), 'C39': ((5.25, -0.75), (5.73, 0)),
+    'C37': (None, (4.23, 4.3)), 'C38': ((5.25, 0.75), (5.73, 1.5)), 'C39': ((5.25, -0.75), (5.73, 0)),
     'C40': ((5.25, -2.25), (5.73, -1.5)), 'C41': ((8.25, 0.75), (8.73, 0)), 'C31': ((8.25, 0.75), (8.73, 1.5)),
     'C51': ((-8.25, 3.75), (-7.77, 4.5)), 'C50': ((-8.25, 3.75), (-8.0, 5.8)), 'C52': ((-8.25, -3.75), (-7.77, -4.5)),
     'C53': ((0.75, 5.25), (2.1, 5.8)), 'C55': ((6.75, -3.75), (7.23, -4.5)), 'C54': ((6.75, -3.75), (7.23, -3)),
@@ -84,7 +84,7 @@ CAPS = {
 LANDS = {'D4': (-5.25, 2.25), 'D6': (-5.25, 0.75), 'D7': (-5.25, -0.75), 'D8': (-5.25, -2.25), 'E8': (-3.75, -3.75),
          'B6': (-6.75, 0.75), 'J4': (2.25, 2.25), 'J8': (2.25, -2.25), 'K8': (3.75, -2.25),
          'A4': (-8.25, 2.25), 'A8': (-8.25, -2.25), 'C11': (-5.25, -6.75), 'H11': (2.25, -6.75), 'J11': (3.75, -6.75),
-         'J1': (3.75, 5.1), 'L5': (5.25, 0.75), 'L6': (5.25, -0.75), 'L7': (5.25, -2.25), 'N6': (8.25, 0.75),
+         'J1': (2.25, 5.1), 'L5': (5.25, 0.75), 'L6': (5.25, -0.75), 'L7': (5.25, -2.25), 'N6': (8.25, 0.75),
          'A3': (-8.25, 3.75), 'C3': (-5.25, 3.75), 'A9': (-8.25, -3.75), 'H1': (0.75, 5.25), 'L8': (6.75, -3.75),
          'A7': (-8.25, -0.75), 'D5': (-3.75, 0.75), 'E4': (-2.25, 2.25), 'F4': (-0.75, 2.25)}
 for _ref, (_via, (_x, _y)) in CAPS.items():
@@ -96,13 +96,13 @@ L.FACE.update({'C63': ('1', 's'), 'C64': ('1', 'e'), 'C65': ('1', 'w'), 'L1': ('
                'R16': ('1', 'w'), 'R17': ('1', 'e'), 'R18': ('1', 'e')})
 
 # planes. In1 and In4 are ground. In2 carries 3.3 V under the pixel array and 1.8 V around it, In3 carries 1.1 V and,
-# round the left edge, the 3.8 V input. Lower right, both give way to ground: three camera pairs run there on In3.
+# round the left edge, the 3.8 V input. Lower right, both give way to ground: the camera pairs run there on In3.
 EDGE = 0.25
 XA, XB, YA, YZ = XL + EDGE, XR - EDGE, YT + EDGE, YB - EDGE
 P33 = [(-7.6, -4.3), (4.9, -4.3), (4.9, 0.9), (3.75, 0.9), (3.75, 2.9), (-7.6, 2.9), (-7.6, 2.7), (-9.95, 2.7), (-9.95, 0.3),
        (-7.6, 0.3)]
 GND2 = [(3.9, 1.1), (XB, 1.1), (XB, YZ), (1.15, YZ), (1.15, 4.3), (3.9, 4.3)]
-GND3 = [(4.0, 1.15), (XB, 1.15), (XB, YZ), (0.9, YZ), (0.9, 5.55), (4.0, 5.55)]
+GND3 = [(6.0, 1.15), (XB, 1.15), (XB, YZ), (0.9, YZ), (0.9, 5.55), (3.0, 5.55), (3.0, 4.7), (6.0, 4.7)]
 P38 = [(XA, -8.2), (-9.0, -8.3), (-8.3, -9.0), (-8.2, YA), (-1.8, YA), (-1.8, -9.7), (-7.2, -9.9), (-7.4, -8.2), (-8.4, -7.2),
        (-9.6, -7.0), (-9.6, 6.9), (-8.2, 7.6), (-1.9, 7.6), (-1.9, 10.4), (-7.6, 10.4), (-8.0, 8.6), (XA, 7.9)]
 WHOLE = L.rect(XL, YT, XR, YB)
@@ -158,58 +158,73 @@ def straps(bd):
         bd.track(net, [v, (x, v[1] + abs(x - v[0])) if abs(x - v[0]) < 0.4 else (x, v[1]), (x, y)], 0.15, B)
 
 
-# the pairs on In3: (net, y of the sensor's vias, y of N's way round P's via, columns N and P, bands N and P, exit column)
+# The five camera pairs, all on In3 between two grounds. Each has the place on the connector that makes its whole way to the
+# FPGA about as long as the clock's (hw/tools/lanes.py adds it up). Clock, D0 and D2 come to it from above, D1 and D3 round
+# the right side. Of each pair: the lands of P and N, their vias, the middle of the stretch where both run side by side, seen
+# from the sensor P to the right of it, and each line's own way before and after it.
 W3, PITCH = 0.15, 0.4
-BURIED = (('CSI_CLK', 5.1, 4.425, 6.25, 7.425, 3.55), ('CSI_D1', 3.75, 3.0, 5.25, 6.625, 2.55), ('CSI_D3', 2.25, 1.5, 4.25, 5.825, 1.55))
-TOP_PAIRS = (('CSI_D0', 'L', 5.75), ('CSI_D2', 'K', 4.55))
-UP, LOW = 8.4, 9.2                                     # the two rows of vias between J1's rows of pads
-PV, NV = 6.75, 8.25
+UP, LOW = 8.65, 9.3                                    # the two rows of vias between J1's rows of pads
 
 
-def chamfer(pts, c=0.3):
-    out = [pts[0]]
-    for a, b, d in zip(pts, pts[1:], pts[2:]):
-        la, lb = math.dist(a, b), math.dist(b, d)
-        k = min(c, la / 2, lb / 2)
-        out += [(b[0] + (a[0] - b[0]) * k / la, b[1] + (a[1] - b[1]) * k / la),
-                (b[0] + (d[0] - b[0]) * k / lb, b[1] + (d[1] - b[1]) * k / lb)]
-    return out + [pts[-1]]
+def from_above(x, p, n):
+    """The last stretch of a pair that comes from the right above the connector's vias, P at height p and N at n below it:
+    P straight into the upper via, N past it into the lower one."""
+    return ([(x + 0.4, p), (x, p + 0.4), (x, UP)],
+            [(x + 0.8, n), (x + 0.475, n + 0.325), (x + 0.475, LOW - 0.4), (x + 0.075, LOW), (x, LOW)])
+
+
+LINES = {
+    'CSI_CLK': (('M3', 'N3'), ((6.75, 5.1), (8.25, 5.1)), ([], []),
+                [(7.5, 5.65), (7.5, 7.375), (6.9, 7.975), (4.4, 7.975)], from_above(3.55, 7.775, 8.175)),
+    'CSI_D0': (('L2', 'L1'), ((5.25, 5.25), (5.25, 6.5)), ([(4.775, 5.725), (4.775, 6.5)], [(5.25, 6.9)]),
+               [(4.3, 7.095), (3.4, 7.095)], from_above(2.55, 6.895, 7.295)),
+    'CSI_D2': (('K2', 'K1'), ((3.75, 5.25), (3.75, 6.42)), ([], []),
+               [(2.98, 6.22), (2.4, 6.22)], from_above(1.55, 6.02, 6.42)),
+    'CSI_D1': (('M4', 'N4'), ((6.75, 3.75), (8.25, 3.75)), ([(7.225, 4.225), (8.45, 4.225)], [(8.75, 3.75)]),
+               [(9.0, 4.55), (9.0, 7.05), (7.2, 8.85), (6.4, 8.85)], ([(5.75, UP)], [(6.3, 9.05), (6.05, LOW), (5.75, LOW)])),
+    'CSI_D3': (('M5', 'N5'), ((6.75, 2.25), (8.25, 2.25)), ([(7.225, 2.725), (9.3, 2.725)], [(9.6, 2.25)]),
+               [(9.85, 3.05), (9.85, 7.41), (7.285, 9.975), (5.6, 9.975)],
+               ([(5.425, 9.775), (5.025, 9.375), (5.025, 9.075), (4.6, UP), (4.55, UP)], [(5.0, 10.175), (4.55, 9.725), (4.55, LOW)])),
+}
+
+
+def beside(line, d):
+    """The line that runs d to the right of another one, seen along it (y points down)."""
+    ways = [((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)) for a, b in zip(line, line[1:])]
+    out = []
+    for (x, y), a, b in zip(line, ways[:1] + ways, ways + ways[-1:]):
+        k = d / (1 + a[0] * b[0] + a[1] * b[1])
+        out.append((x - k * (a[1] + b[1]), y + k * (a[0] + b[0])))
+    return out
 
 
 def pairs(bd):
     pin = {bd.pad('J1.%d' % n).GetNetname(): 'J1.%d' % n for n in range(1, 40) if X.FLEX[n].startswith('CSI')}
+    for name, (lands, vias, starts, middle, ends) in LINES.items():
+        for half, land, (vx, vy), start, side, end in zip('PN', lands, vias, starts, (1, -1), ends):
+            net, (x, y) = name + '_' + half, bd.pad_at('U1.' + land)
+            assert bd.pad('U1.' + land).GetNetname() == net
+            step = abs(vx - x)                          # from the land into the pocket beside it, then straight to the via
+            bd.track(net, [(x, y), (vx, y + math.copysign(min(step, abs(vy - y)), vy - y)), (vx, vy)], 0.2)
+            bd.track(net, [(vx, vy)] + start + beside(middle, side * PITCH / 2) + end, W3, IN3)
+            (x, y), (px, py) = end[-1], bd.pad_at(pin[net])
+            for at in ((vx, vy), (x, y)):
+                bd.via(net, at[0], at[1], VIA, DRILL)
+            s, c = 1 if py > y else -1, min(0.25, abs(px - x))         # on the bottom to the connector's pad
+            bd.track(net, [(x, y), (px + math.copysign(c, x - px), y), (px, y + s * c), (px, py)], 0.2, B)
 
-    def flex(net, x, y):                               # via to the connector's pad, on the bottom
-        px, py = bd.pad_at(pin[net])
-        s, c = 1 if py > y else -1, min(0.25, abs(px - x))
-        bd.track(net, [(x, y), (px + math.copysign(c, x - px), y), (px, y + s * c), (px, py)], 0.2, B)
 
-    for net, land, x in TOP_PAIRS:                     # on top all the way: N straight, P round the outside
-        n, p = bd.pad_at('U1.' + land + '1'), bd.pad_at('U1.' + land + '2')
-        assert bd.pad('U1.' + land + '1').GetNetname() == net + '_N'
-        bd.track(net + '_N', [n, (n[0], UP - abs(n[0] - x)), (x, UP)], 0.2)
-        out = n[0] + 0.75
-        bd.track(net + '_P', [p, (out, p[1] + 0.75), (out, LOW - (out - x)), (x, LOW)], 0.2)
-        for end, y in (('_N', UP), ('_P', LOW)):
-            bd.via(net + end, x, y, VIA, DRILL)
-            flex(net + end, x, y)
-    for (net, yv, yn, col, band, x), row in zip(BURIED, ('3', '4', '5')):
-        for end, letter, xv in (('_P', 'M', PV), ('_N', 'N', NV)):
-            land = bd.pad_at('U1.' + letter + row)
-            assert bd.pad('U1.' + letter + row).GetNetname() == net + end
-            bd.via(net + end, xv, yv, VIA, DRILL)
-            bd.track(net + end, [land, (xv, land[1] + abs(land[0] - xv)) if yv - land[1] > 0.75 else (xv, yv), (xv, yv)], 0.2)
-        n = [(NV, yv), (NV - (yv - yn), yn), (col, yn), (col, band), (x, band), (x, UP)]
-        if net == 'CSI_CLK':
-            p = [(PV, yv), (col + PITCH, yv + (PV - col - PITCH)), (col + PITCH, band + PITCH), (x + 0.5, band + PITCH)]
-        else:
-            p = [(PV, yv), (col + PITCH, yv), (col + PITCH, band + PITCH), (x + 0.5, band + PITCH)]
-        p += [(x + 0.5, LOW - 0.5)]
-        bd.track(net + '_N', chamfer(n), W3, IN3)
-        bd.track(net + '_P', chamfer(p) + [(x, LOW)], W3, IN3)
-        for end, y in (('_N', UP), ('_P', LOW)):
-            bd.via(net + end, x, y, VIA, DRILL)
-            flex(net + end, x, y)
+def clock(bd):
+    """The sensor's own clock from the flex to its land and on to R16: the router would take it three times round the pairs."""
+    net, flex, land, r = bd.pad('J1.17').GetNetname(), bd.pad_at('J1.17'), bd.pad_at('U1.G1'), bd.pad_at('R16.1')
+    low, mid, top = (0.25, 8.45), (1.05, 3.75), (0.8, 2.25)
+    for at in (low, mid, top):
+        bd.via(net, at[0], at[1], VIA, DRILL)
+    bd.track(net, [flex, (flex[0], 9.1), low], 0.15, B)
+    bd.track(net, [land, (low[0], land[1] + low[0]), low], 0.15)
+    bd.track(net, [low, (low[0], 4.55), mid], 0.15, IN3)
+    bd.track(net, [mid, (mid[0], 3.55), (top[0], 3.3), top], 0.15)      # over SDA, which crosses on In3
+    bd.track(net, [top, (r[0] - 0.2, 1.55), r], 0.15, B)
 
 
 def supplies(bd):
@@ -572,6 +587,7 @@ def build(work):
     lands(bd)
     straps(bd)
     pairs(bd)
+    clock(bd)
     supplies(bd)
     bd.track('+1V8', [bd.pad_at('R6.1'), (1.3, 4.7), LANDS['H1']], 0.2, B)
     bd.text('BOARD B  REV ${REVISION}', 0, -11.0, pcbnew.F_SilkS)

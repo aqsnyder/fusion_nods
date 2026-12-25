@@ -73,7 +73,7 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 | 22 | Ground | |
 | 23, 24 | DSI port 2, D2 | |
 | 25 | Screen reset | 1.8 V, from A |
-| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V |
+| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V. They come up in 15 ms, to fill its store gently (D-113) |
 | 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The third supply contact had the screen's own frame signal (tearing effect) until 2026-12-23. The FPGA times every picture itself, so
@@ -90,7 +90,7 @@ Pin n on board B is pin 40 - n on board A (D-44).
 
 | Pins on B | Pins on A | Signal | Notes |
 |---|---|---|---|
-| 2/3, 5/6, 8/9, 11/12, 14/15 | 38/37, 35/34, 32/31, 29/28, 26/25 | CSI-2 D0, D2, clock, D1, D3 | 100 ohm pairs, P on the odd pin at both ends, a ground between all pairs. 3840 x 2160 at 60 Hz and 12 bits is 1.5 Gbit/s per lane plus blanking |
+| 2/3, 6/5, 8/9, 12/11, 14/15 | 38/37, 34/35, 32/31, 28/29, 26/25 | CSI-2 D1, D3, clock, D0, D2, each as P/N | 100 ohm pairs, P on the even pin at both ends, a ground between all pairs. 3840 x 2160 at 60 Hz and 12 bits is 1.5 Gbit/s per lane plus blanking: the sensor is set to 1,782 Mbit/s. [Why in this order](#do-the-lanes-arrive-together) |
 | 17 | 23 | `INCK` | The sensor's clock. It comes from board A, so both sensors run from the same one |
 | 19, 20 | 21, 20 | `XVS`, `XHS` | Frame and line sync, driven by A (LL-5) |
 | 22 | 18 | `XCLR` | Sensor reset. 2.2 kΩ to ground on B, as on `INCK`, `XVS`, `XHS` and `EN` |
@@ -134,6 +134,41 @@ most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 The plug is a Fischer UltiMate with 5.5 A per contact, under the helmet mount (D-58, D-65). Contacts that carry voltage are always the hidden, female ones, so nothing live stands
 out when it is open. Compare the numbers beside the contacts with the maker's drawing before the first cable is soldered (Q-72).
 
+## Do the lanes arrive together?
+
+A camera sends its picture over four lanes beside a clock, and each of a screen's two ports takes its own the same way. At the camera's 1,782 Mbit/s a bit lasts 561 ps, and above 1 Gbit/s
+[the standard](https://www.slideshare.net/slideshow/mipi-devcon-2016-mipi-dphy-physical-layer-test-measurement-challenges/66404878) leaves the wiring a tenth of it:
+no lane may come more than 56 ps before or after its clock. A signal takes that long for 8 to 10 mm of track.
+
+No board can tell alone whether that is kept, because a lane that is late on one may be early on the next. So [`lanes.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/lanes.py) follows
+every line from chip to chip. It adds up the tracks, at the speed that their cross-section gives them, the vias, the plugs, the flex and the cable. `hw/toolcheck.py` asks for it again after
+every change of a board on the way.
+
+![For each camera and each port of a screen, when its four lanes arrive before or after the clock, and how much the wiring may take. All stay inside](assets/img/boards/lanes.svg)
+
+Until 2026-12-25 nobody had added them up. The left camera's D2 came *79 ps* before its clock and the right one's D3 *86 ps* after it. Now each pair has the place on the flex where a long way on
+board B meets a short one on board A, as far as one order can do that for both cameras, and *34 ps* are left (D-114). The FPGA is told which lane lies where:
+[`lanes.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/boards/lanes.csv).
+
+P and N of one pair arrive within *11 ps* of each other at the cameras, and within *38 ps*, 3 % of a bit, at the screens. What lies inside the chips is not in all this. They have their own shares of the bit.
+
+## What the parts have to bear
+
+The chips were held against their data sheets one after the other (D-99 to D-113). On 2026-12-25 every other part followed: the highest voltage on it, the largest current through it, its own heat, and how warm the board
+gets where it sits. Nothing had to be exchanged. These come nearest to what their makers allow:
+
+| Part | Gets at most | Allowed |
+|---|---|---|
+| Two 220 µF polymer capacitors on each screen board | 5.5 V | 5.7 V, which is [90%](https://mfgdatasheets.nlight.net/Kemet%20T520%20Series%20Polymer%20Tantalum.pdf) of the 6.3 V printed on them. Ceramic ones get *63%* at most |
+| The thermal core's supply on board A, five contacts of a flex connector | 0.21 A each while the core's shutter moves, else *0.08 A* | [0.2 A](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf) |
+| The same at the core, on the four contacts that FLIR gives it | 0.26 A, as briefly | [0.3 A](https://cdn-shop.adafruit.com/product-files/2227/ed_DF40_20140305-337786.pdf) |
+| The pod cable's 5.3 V, three contacts | 0.2 A | [0.3 A](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) with its thin wire |
+| Battery connectors on boards A and E, two contacts | 1.12 A | [1.5 A](https://www.cable-tester.com/references/wire-to-board-connectors/molex-cable-connectors/molex-pico-ezmate/molex-pico-ezmate-1_2mm.pdf), with wires of AWG 28. With AWG 30 it would be 1.0 A |
+| The resistors that measure the lights' current, board F | *0.09 W* | [0.25 W](https://www.digikey.ch/en/products/detail/panasonic-industry/ERJ-3BSFR11V/5647481) |
+| The right camera's flex connector on board A, on the hottest day | *92 °C* | 85 °C. [Not solved yet](toughness.md#what-falls-short): three more soft pads in the model's next version |
+
+How warm the parts of every board get on the hottest day: [toughness](toughness.md#cold-and-heat).
+
 ## The bench prototype
 
 The development kit stands in for board A. Board C plugs onto the kit's FMC-to-QSE card (D-22), a bought IMX585 module onto its camera card, and the screen adapter
@@ -147,7 +182,7 @@ onto its connector P4 (D-95). A bought board carries the microcontroller. What g
 | Symbols, footprints and 3D models in `hw/lib` | [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer); our own drawings are compared with the makers' files by `hw/vendorcheck.py` |
 | Hot loops, rail drops, heat, return paths, impedance | [kicad-physics](https://github.com/aqsnyder/kicad-physics), the former kicad-loop-inductance. The FPGA core rail and the screen's supplies matter most |
 | Supplies, switches and sequencing, simulated from the schematic | [kicad-spice](https://github.com/aqsnyder/kicad-spice) |
-| What these two can't describe: soft pads against metal, and the main board's memory lines | Our own [`padheat.py` and `membus.py`](https://github.com/aqsnyder/fusion_nods/tree/main/hw/tools) |
+| What these two can't describe: soft pads against metal, the main board's memory lines, and fast lines over several boards | Our own [`padheat.py`, `membus.py` and `lanes.py`](https://github.com/aqsnyder/fusion_nods/tree/main/hw/tools) |
 | Assembly drawings, pick list, order sheet for hand builds | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) |
 | Fab package at a git tag | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) |
 

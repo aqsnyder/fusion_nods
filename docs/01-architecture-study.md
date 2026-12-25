@@ -23,7 +23,7 @@ SiOnyx core's lead in starlight grows to *2.5 to 3.4 times*. The choices stay as
 
 **Revision E, 2026-12-22, changed the goggle's layout.** After the eyepieces were ray traced, Aaron chose one wide unit: 1.03" screens
 behind pancake lenses close to the eyes, with both cameras and the thermal core on the brow
-([D-29](decisions.md)). On 2026-12-23 he moved the cameras down to eye height, in front of the screens ([D-59](decisions.md)), and asked for a
+([D-29](decisions.md)). On 2026-12-23 Aaron moved the cameras down to eye height, in front of the screens ([D-59](decisions.md)), and asked for a
 goggle that can be aimed with, that survives any climate, and that meets or beats the AN/PVS-31A. The sections below still reason about the two-tube layout and are kept as the record. Where they
 disagree with this table, the table and the pages it links to hold.
 
@@ -151,7 +151,7 @@ wants a 17.0 mm eyepiece for exactly 1.00x.
 
 Chosen: Boson+ 640, 9.2 mm compact 50 degree lens, 60 Hz. FLIR lists that lens in standard, shutterless and
 radiometric variants [V]; take the exact part number from the distributor. The price checked was $5,580 for the
-professional-grade 14 mm variant (22640A032-6PAAX) at OEMCameras [V]; confirm the 50 degree price on the quote,
+professional-grade 14 mm variant (22640A032-6PAAX) at OEMCameras [V]; the 50 degree one costs [$5,847](https://www.oemcameras.com/products/22640as50-htm) (2026-12-25, Q-1),
 and ask what the industrial grade ($6,696 [V] for the 14 mm) buys in NETD, since "most capable" may justify it. GroupGets and OEMCameras
 both sell to individuals with a US shipping address; expect an end-use statement.
 
@@ -422,7 +422,7 @@ XRB-PDK's MIPI output if its connector matches; check against the ICD before des
   or submodule and the public repository keeps only the generic interface. Read the NDA for that, for any clause
   restricting publication of performance comparisons (the night test results here), for its term, and for
   residuals.
-- Aaron would sign as an individual. This study does not recommend signing or not signing; that is his call.
+- Aaron would sign as an individual. This study does not recommend signing or not signing; that is Aaron's call.
 
 #### Recommendation
 

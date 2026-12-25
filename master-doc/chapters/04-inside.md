@@ -11,7 +11,7 @@ own_numbers = []
 <div class="split w92">
 <div>
 
-{{ fig("docs/assets/img/exploded/head.png", "The sensor head, every part, with its part number.") }}
+{{ fig("docs/assets/img/exploded/head.png", "The sensor head, every part, with its part number.", 7.1) }}
 
 </div>
 <div>
@@ -61,7 +61,7 @@ Sensor board, lens and cell are one unit. It is focused and squared on the bench
 
 ## The display pod
 
-The screen is bonded to an aluminium carrier. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye. A ring of rubber behind the thread keeps the water out while it turns.
+The screen sits on an aluminium carrier, in a paste that leads its heat into the metal. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye. A ring of rubber behind the thread keeps the water out while it turns.
 
 {{ fig("docs/assets/img/exploded/pod.png", "The display pod, the same part for the left and the right eye.") }}
 
@@ -97,7 +97,7 @@ The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that U
 
 ## Cut open: the electronics bay
 
-{{ fig("docs/assets/img/exploded/cut-bay.png", "A cut across the main board. The housing reaches down to the hot chips, the FPGA, the memory and three converters, and touches them through soft pads. With them the hottest part of the board stays at 92 °C in the simulation, without them it would reach 115 °C.", height=5.9) }}
+{{ fig("docs/assets/img/exploded/cut-bay.png", "A cut across the main board. The housing reaches down to the hot chips, the FPGA, the memory and three converters, and touches them through soft pads. On the hottest day the board's warmest place is then at 101 °C in the simulation; with a pad on the FPGA alone it would be 114 °C.", height=5.9) }}
 
 <div class="new"></div>
 
@@ -109,8 +109,8 @@ Click a picture to play the film. They are on the project's public website, so n
 
 {{ fig("docs/assets/video/worn.jpg", "**On the helmet**: worn, plugged in, flipped up, and cut through the eye.", 4.6, link="assets/video/worn.mp4") }}
 {{ fig("docs/assets/video/build.jpg", "**Building the goggle**, all steps in order, with every screw.", 4.6, link="assets/video/build.mp4") }}
-{{ fig("docs/assets/video/apart.jpg", "**Taken apart and put back**, all parts at once.", 4.6, link="assets/video/apart.mp4") }}
-{{ fig("docs/assets/video/cut.jpg", "**Cut open**: through one eye, the thermal core and the electronics bay.", 4.6, link="assets/video/cut.mp4") }}
-{{ fig("docs/assets/video/signals.jpg", "**The electronics at work**: pictures, power, heat and light.", 4.6, link="assets/video/signals.mp4") }}
+{{ fig("docs/assets/video/apart.jpg", "**Taken apart and put back**, all parts at once.", 3.05, link="assets/video/apart.mp4") }}
+{{ fig("docs/assets/video/cut.jpg", "**Cut open**: through one eye, the thermal core and the electronics bay.", 3.05, link="assets/video/cut.mp4") }}
+{{ fig("docs/assets/video/signals.jpg", "**The electronics at work**: pictures, power, heat and light.", 3.05, link="assets/video/signals.mp4") }}
 
 </div>

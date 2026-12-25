@@ -14,6 +14,7 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
 | Checks (2026-12-25) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
+| `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84* of 85 °C: see Heat below |
 | kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the PCBWay package from the commit with no failed check |
@@ -26,6 +27,9 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 - **Supply.** 2S battery (6.0-8.4 V) through a 3 A fuse. 3.4 V from board A for the logic.
 - **Drivers.** One TPS92200D1 buck per channel. It holds 99 mV across a 0.11 ohm resistor, so 0.90 A, and 0.94 A
   at most, whatever the FPGA or firmware does.
+- **Inductors.** 2.2 uH. For a steady loop TI wants the inductor's current to [swing by more than 300 mA](https://www.ti.com/lit/ds/symlink/tps92200.pdf)
+  (section 8.2.1.2.1). With the 4.7 uH of the first drawing it was *0.22 to 0.42 A*, too little for the spot light. Now it is
+  *0.46 to 0.95 A*, 1.4 A at the peak, where the part bears 2.3 A for good and 3.3 A before it saturates (D-112).
 - **Lights.** ams OSRAM SFH 4715B, 1.55 V typical and 1.85 V at most at 1 A. The flood is two in series, 3.7 V at
   most, so both channels stay regulated down to an empty pack.
 - **Arm and strobe.** An LED is on only while `ILLUM_ARM` (microcontroller) and its strobe (FPGA) are both high.
@@ -82,11 +86,13 @@ how stable TI's own control loop is.
   do. So the FPGA dims the light by 25 pulses in every picture, 1.5 kHz, and the exposure is a whole number of them.
   Every row then gets the same light, and the picture shows no bands (D-79).
 - **Never plug an LED in live.** With no LED the output sits at the battery voltage.
-- **Heat.** With both channels on without a pause the board gives off *about 1.1 W*, most of it in U1. In still air
+- **Heat.** With both channels on without a pause the board gives off *about 1.0 W*, most of it in U1. In still air
   that is far too hot (*over 150 K rise*). The housing model has a
   2.4 mm soft pad (3.5 W/m.K, part FN-115) over the drivers and inductors, 18 x 13.4 mm. With it the hottest copper
   is *about 70 °C* against a 45 °C housing, and *about 77 °C* if the pad works half as well as assumed.
   **Fit the pad, or keep the light well below full time.**
+  On the hottest day, 49 °C in still air, the program holds both lights to [about half their power](../../docs/firmware.md#what-it-does-by-itself), and the housing stands at *78 °C*. U1 then comes to
+  *92 °C*, and the drivers' capacitors, made for 85, to *84* ([`padheat.py`](../tools/padheat.py)). At full power they would pass it.
 - **Eye safety.** The current limit is not an exposure limit. The IEC 62471 check needs the final LED and lens.
 
 ## Possible sources
@@ -98,7 +104,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | U1, U2 | TPS92200D1DDCR | Texas Instruments | ti.com, DigiKey, Mouser |
 | U3, U4 | SN74LV1T08DCKR | Texas Instruments | ti.com, DigiKey, Mouser, LCSC |
 | U5, U6 | SN74LVC1G3157DCKR | Texas Instruments | ti.com, DigiKey, Mouser, LCSC |
-| L1, L2 | DFE252012F-4R7M=P2 | Murata | DigiKey, Mouser |
+| L1, L2 | DFE252012F-2R2M=P2 | Murata | DigiKey, Mouser |
 | J1 | FH12-20S-0.5SH(55) | Hirose | DigiKey, Mouser, LCSC |
 | J2 | 78171-5006 | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
 | SW1-SW3 | SKQGAFE010 | Alps Alpine | Mouser, RS, LCSC |

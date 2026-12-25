@@ -13,8 +13,9 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
 | Checks (2026-12-25) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
+| `padheat.py`, [record](main-board.pads) | The board in the goggle on the hottest day, with its soft pads, each part against what its maker allows. Four parts stand up to *7 °C* above that until the housing touches three more converters: [further down](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
-| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Our own stand-in models, not TI's |
+| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Both screen boards' stores fill while +5V3 rises. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,803 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
@@ -52,6 +53,26 @@ The battery plug can be pulled and its two data contacts touched (D-57), so U23 
 
 All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 mm with the inductor inside. Each step waits for the one
 before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
+
+**+5V3 comes up slowly,** in *15 ms*, by its soft-start capacitor C73. All the others take 1.5. On its way it fills the 440 uF of both screen boards, whose switches U15 and
+U16 the firmware closes before it raises `PWR_EN` ([connectors](#connectors)).
+
+**All seven run at 2.5 MHz.** The resistor at a module's `S-CONF` pin sets that, and with it which voltages and how much capacitance TI allows
+([data sheet](https://www.ti.com/lit/ds/symlink/tpsm82903.pdf), sections 6.3 and 7.3.1): 0.4 to 5.5 V, and 10 to 100 uF behind the module. At a low voltage it
+slows down by itself, to *1.0 to 1.3 MHz* for the three lowest here, so the core supplies lose no more than at 1 MHz.
+
+| | Supply | At `S-CONF` | Voltage set by | Capacitors behind it, by their names |
+|---|---|---|---|---|
+| U6 | +3V3 | 0 ohm | two resistors | 51 uF |
+| U7 | +0V95 | 0 ohm | two resistors | 94 uF |
+| U8 | +0V85 | 0 ohm | two resistors | 94 uF |
+| U9 | +1V8 | 26.1 k | the module's own table, 21 k | 88 uF |
+| U10 | +1V1 | 0 ohm | two resistors | 90 uF |
+| U11 | +5V3 | 0 ohm | two resistors | 44 uF. *About half* of it is left at 5.3 V, 14 uF at worst |
+| U12 | +3V8 | 26.1 k | the module's own table, 61.9 k | 64 uF |
+
+What lies behind a switch or a bead doesn't count, because TI allows more behind 10 milliohm. Until 2026-12-25 U7, U8, U10 and U11 were set to 1 MHz. That is only allowed
+up to 2.0 V, so U11 was outside with its 5.3 V, and only with 50 uF. Behind U7, U9 and U10 stood 124 to 150 uF (D-110).
 
 Four set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
 to 0.98 V), +0V85 is 0.859 V (0.82 to 0.88 V), +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V), and +3V3 is 3.398 V.
@@ -97,8 +118,12 @@ only after it has measured the socket's voltage.
 | J6, J7 | Cameras, left and right | Hirose FH26W-39S-0.3SHW(60) | [B to A](../../docs/boards.md#b-to-a-one-flex-per-camera) |
 | J8 | Thermal core | Hirose FH26W-39S-0.3SHW(60) | [Thermal core to A](../../docs/boards.md#thermal-core-to-a) |
 
-`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Switch `VPOD_L` and `VPOD_R` on one after the other,
-because each screen board fills its store with *1.5 A for 2 ms*; raise `POD_x_EN` 0.5 s later, and keep `VPOD` on for 0.5 s after it goes
+The nets from J6 and J7 are called `CSI_L_D0` to `D3` and `CSI_R_D0` to `D3` after their places on the plug. Board B puts the sensor's lanes on them in another order, each pair with P and N exchanged
+(D-114): [`lanes.csv`](../../gateware/boards/lanes.csv) says what arrives at which of the FPGA's pins.
+
+`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Raise `POD_L_PWR` and `POD_R_PWR` **before** `PWR_EN`. Then the 5.3 V fill the
+store of each screen board while they rise, with *0.2 A* and at first *up to 1.5 A for half a millisecond*. Raised later, they would find the full 5.3 V, and up to *2.9 A* would flow, more than
+a part on board D bears ([its page](../display-board/README.md#the-switch-before-the-store)). Raise `POD_x_EN` 0.5 s after `SYS_PG`, and keep `VPOD` on for 0.5 s after it goes
 low. A plug pulled in between is board D's to survive ([its page](../display-board/README.md#circuit)).
 
 Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on. Before it is loaded the FPGA can't do that,
@@ -163,12 +188,14 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
   Only U7 (core, *2.5 A*) needs 3 A. The [TPSM82902](https://www.ti.com/product/TPSM82902) for 2 A has the same pads and does at the
   other six places: [DigiKey](https://www.digikey.ca/en/products/detail/texas-instruments/TPSM82902SISR/17394943) expects 355 on 4 March
   2027 and 2,645 on 16 February 2028. `fab-rules.toml` allows it there and not at U7.
-- **The pod cable's wires are thin**, AWG 40. +5.3 V has had three contacts since 2026-12-23, *0.18 A each* where I-PEX allows 0.3 A
-  with a thicker wire. Measure how warm the cable gets on the first one (Q-59).
+- **The pod cable's wires are thin**, AWG 40. +5.3 V has had three contacts since 2026-12-23, 0.2 A each at most. [I-PEX](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) allows 0.3 A
+  with just this wire. Measure how warm the cable gets on the first one (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
-  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *92 °C* with the housing at 57 °C; without them U7 would reach *115 °C* (Q-60). Nothing under those
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). On the hottest day the housing stands at 74 °C, and the board is warmer still: *101 °C* at U6, where we allow 105. Four parts that are made for
+  85 °C come out above that, J7 at *92 °C*, J2 at *89*, U20 at *88* and U3 by a hair. [`padheat.py`](../tools/padheat.py) works that out, with the heat flowing both ways through each padded chip. Pads on U6, U10
+  and U12 too bring the hottest place to *86 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
   that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.

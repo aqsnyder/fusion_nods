@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+import calls
 import layout
 import model
 
@@ -25,7 +26,7 @@ INSIDE = {"head": ((-40, 40), (V["rear"] + 20, V["rear"] + 38), (V["chin_z"] + 3
 
 def parts(key):
     """The unit's solids in its own frame, with the parts of other units that close its openings."""
-    call = layout.session()
+    call = calls.session()
     els, v = model.elements(call), layout.evaluate()
     out = model.solids(call, els, key)
     if key == "head":

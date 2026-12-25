@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 338" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="287.8" y="66" width="224.4" height="22" rx="4" fill="#dfe8f2"/>
+<rect x="287.8" y="104" width="224.4" height="22" rx="4" fill="#dfe8f2"/>
+<rect x="177.8" y="142" width="444.4" height="22" rx="4" fill="#dfe8f2"/>
+<rect x="177.8" y="180" width="444.4" height="22" rx="4" fill="#dfe8f2"/>
+<rect x="177.8" y="218" width="444.4" height="22" rx="4" fill="#dfe8f2"/>
+<rect x="177.8" y="256" width="444.4" height="22" rx="4" fill="#dfe8f2"/>
+<path d="M200 58V286" stroke="#dddddd"/>
+<text x="200" y="305" fill="#666666" text-anchor="middle">-100 ps</text>
+<path d="M300 58V286" stroke="#dddddd"/>
+<text x="300" y="305" fill="#666666" text-anchor="middle">-50 ps</text>
+<path d="M400 58V286" stroke="#666666"/>
+<text x="400" y="305" fill="#666666" text-anchor="middle">clock</text>
+<path d="M500 58V286" stroke="#dddddd"/>
+<text x="500" y="305" fill="#666666" text-anchor="middle">+50 ps</text>
+<path d="M600 58V286" stroke="#dddddd"/>
+<text x="600" y="305" fill="#666666" text-anchor="middle">+100 ps</text>
+<text x="150" y="326" fill="#666666" text-anchor="start">before the clock</text>
+<text x="650" y="326" fill="#666666" text-anchor="end">after it</text>
+<rect x="110.0" y="13" width="26.0" height="22" rx="4" fill="#dfe8f2"/>
+<text x="144" y="29" fill="#666666" text-anchor="start">the wiring's share, a tenth of a bit</text>
+<circle cx="460.0" cy="24" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="473" y="29" fill="#666666" text-anchor="start">one lane, the middle of its P and N</text>
+<circle cx="386.0" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="430.4" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="368.2" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="343.8" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="333" y="82" fill="#191919" text-anchor="end">D0</text>
+<text x="12" y="82" fill="#191919" text-anchor="start">Left camera</text>
+<text x="690" y="82" fill="#191919" text-anchor="start">28 of 56 ps</text>
+<circle cx="393.0" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="379.8" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="434.4" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="467.6" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="479" y="120" fill="#191919" text-anchor="start">D2</text>
+<text x="12" y="120" fill="#191919" text-anchor="start">Right camera</text>
+<text x="690" y="120" fill="#191919" text-anchor="start">34 of 56 ps</text>
+<circle cx="349.8" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.4" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="300.8" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="527.0" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="538" y="158" fill="#191919" text-anchor="start">D2</text>
+<text x="12" y="158" fill="#191919" text-anchor="start">Left screen, port 1</text>
+<text x="690" y="158" fill="#191919" text-anchor="start">64 of 111 ps</text>
+<circle cx="398.8" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="375.6" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="273.6" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="248.8" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="238" y="196" fill="#191919" text-anchor="end">D3</text>
+<text x="12" y="196" fill="#191919" text-anchor="start">Left screen, port 2</text>
+<text x="690" y="196" fill="#191919" text-anchor="start">76 of 111 ps</text>
+<circle cx="397.8" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="397.0" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="432.4" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="535.8" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="547" y="234" fill="#191919" text-anchor="start">D3</text>
+<text x="12" y="234" fill="#191919" text-anchor="start">Right screen, port 1</text>
+<text x="690" y="234" fill="#191919" text-anchor="start">68 of 111 ps</text>
+<circle cx="409.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="370.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="459.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="485.2" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="496" y="272" fill="#191919" text-anchor="start">D3</text>
+<text x="12" y="272" fill="#191919" text-anchor="start">Right screen, port 2</text>
+<text x="690" y="272" fill="#191919" text-anchor="start">43 of 111 ps</text>
+</svg>

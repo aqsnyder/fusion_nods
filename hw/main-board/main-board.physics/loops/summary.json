@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T05:36:08Z",
+ "generated": "2026-12-25T11:20:52Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "025a76ca4da3d9a8e6b0e5a3d3515bd67b33a1f0a8cb0fa30952a7ffaebd3d84",
+  "sha256": "7b36741a2d7611da7c21e11dec86b40340847a47c42fbea42f4ac81a7af4c460",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "b8ff9b3860dace7e258145ea2514a4277fadf3b7",
-   "dirty": true
+   "commit": "3a0bc0a912a8ada45a2f152ba13cd93a3899ccde",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "61ade17276336e71b67895030c3729687eb62409dd3c8628e53b52953ea3fb9f"
+  "sha256": "ba5ad54bb088a59607da4cad222259e8aff419ce8030a0ce5bc9c7f7193ac0b5"
  },
  "command": "kicad-physics loops main-board.kicad_pcb",
  "check": "loops",
@@ -227,8 +227,8 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-25T00:43:03Z",
-  "board_changed": true,
+  "record": "2026-12-25T09:58:41Z",
+  "board_changed": false,
   "loops": [
    {
     "name": "3V3: U6 VIN-GND, input cap C20 (10u 0805)",

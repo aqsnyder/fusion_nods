@@ -37,41 +37,42 @@ from = ["U4:1"]
 loads = { "U1:D4" = 0.03, "U1:E8" = 0.02, "U1:J4" = 0.02, "U1:J8" = 0.02, "U1:D8" = 0.02, "U1:K8" = 0.02, "U1:D7" = 0.02, "U1:D6" = 0.02, "U1:B6" = 0.006 }
 max_drop_mV = 20
 
-# 100 ohm pairs. 90 ohm would do for MIPI's receivers too (80 to 125 ohm), so the tolerance is wide.
+# 100 ohm pairs, all five inside the board. 90 ohm would do for MIPI's receivers too (80 to 125 ohm), so the tolerance is wide. When
+# their lanes arrive against the clock, over all boards: hw/tools/lanes.py.
 [[line]]
 name = "Camera clock"
 pair = ["CSI_CLK_P", "CSI_CLK_N"]
 ohm = 100
 tolerance_pct = 15
-allow_mm = 6
+allow_mm = 3
 
 [[line]]
 name = "Camera lane 0"
 pair = ["CSI_D0_P", "CSI_D0_N"]
 ohm = 100
 tolerance_pct = 15
-allow_mm = 6
+allow_mm = 3
 
 [[line]]
 name = "Camera lane 1"
 pair = ["CSI_D1_P", "CSI_D1_N"]
 ohm = 100
 tolerance_pct = 15
-allow_mm = 6
+allow_mm = 3
 
 [[line]]
 name = "Camera lane 2"
 pair = ["CSI_D2_P", "CSI_D2_N"]
 ohm = 100
 tolerance_pct = 15
-allow_mm = 6
+allow_mm = 3
 
 [[line]]
 name = "Camera lane 3"
 pair = ["CSI_D3_P", "CSI_D3_N"]
 ohm = 100
 tolerance_pct = 15
-allow_mm = 6
+allow_mm = 3
 
 [thermal]
 mesh = 0.4

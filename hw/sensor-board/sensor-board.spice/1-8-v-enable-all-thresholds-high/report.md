@@ -23,7 +23,7 @@ Placeholder models: D1 (BAT54XV2T1G): Schottky diode fitted to 0.24 V at 0.1 mA 
 | Order | highest at `+1V8` from 0.345 s | 4.57e-32 V | at most 0.18 | same | ✓ |
 | Order | highest at `+1V1` from 0.501 s | 3.54e-30 V | at most 0.11 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 05:36 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 12:59 UTC (the schematic changed since).
 
 ## Order
 
@@ -118,14 +118,14 @@ A transient run from 0 to 600 ms.
 |  |  |
 |---|---|
 | Schematic | `sensor-board.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `af6a4d2665c8ba70…` |
-| Schematic commit | `a048df5f5514`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `6240cce75d37bda1…` |
+| Schematic commit | `620a6a601a48`, plus uncommitted changes |
 | Sidecar | `sensor-board.spice.toml` |
 | Models checksum | `1e88e1eea3456600…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 05:51 UTC |
+| Run at | 2026-12-25 13:05 UTC |
 | Command | `kicad-spice run sensor-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

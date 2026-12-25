@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:08:46Z",
+ "generated": "2026-12-25T09:56:39Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "ba4ebfd54cb712e29f2f4e2eb4ba4b38b0bfa73bebe9be2f01cfb343cc8e92ca",
+  "sha256": "722711b2c178072500ae282f2dbe7b31517a113f0ed0b5549bbed73ac2f136b1",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,18 +20,18 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "display-board.spice.toml",
-  "sha256": "382ce1138a5447e097a0e50ac2bca938fcb248b349ade3627ff165aff2ee283a"
+  "sha256": "8795f09b09dfc81f6c8573fd351227ff8658383485c11c9034dcfec707f9efcd"
  },
- "models_sha256": "6bc38c35213529122368389f11e200a650675431396623f0f86421eac4de196f",
+ "models_sha256": "92e617d0d651d67062c6b4c73995a11c11af2e50276eade3150c35effafeee4f",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run display-board.kicad_sch",
+ "command": "kicad-spice run --circuit 'Dark screen' display-board.kicad_sch",
  "circuit": "Dark screen",
  "status": "ok",
  "passed": true,
@@ -147,7 +147,7 @@
   "U7": "behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm; its own discharge, 0.1 mA, is left out",
   "U8": "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high",
   "U9": "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high",
-  "U10": "behavioural: ron ohm, lets go 5 us after the voltage across it falls under 31 mV; body diode"
+  "U10": "behavioural: ron ohm, and at a low voltage 0.31 V/A for each volt over 0.6 (from the maker's curves), closed 0.2 ms after 1.2 V come in, lets go 5 us after the voltage across it falls under 31 mV; body diode. Tells its current at pin 5, 1 V for 1 A"
  },
  "left_out": {},
  "boundary": [
@@ -224,7 +224,8 @@
   "/Supplies/FB_NEG": "n_Supplies_FB_NEG",
   "Net-(U8-CT)": "n_Net_U8_CT",
   "/Cable and sequencing/RAILS_UP": "n_Cable_and_sequencing_RAILS_UP",
-  "unconnected-(U9-CT-Pad4)": "n_unconnected_U9_CT_Pad4"
+  "unconnected-(U9-CT-Pad4)": "n_unconnected_U9_CT_Pad4",
+  "unconnected-(U10-ST-Pad5)": "n_unconnected_U10_ST_Pad5"
  },
  "analyses": [
   {
@@ -257,7 +258,7 @@
      "measure": "max",
      "to": 0.069,
      "max": 0.1,
-     "value": 8.22942293e-12,
+     "value": 7.45164513e-12,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -277,7 +278,7 @@
      "probe": "AVDD",
      "measure": "max",
      "max": 6.0,
-     "value": 5.93105754,
+     "value": 5.93855197,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -287,7 +288,7 @@
      "measure": "min",
      "to": 0.099,
      "min": -0.1,
-     "value": 5.49774415e-06,
+     "value": 5.49783915e-06,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -295,10 +296,10 @@
     {
      "probe": "AVEE",
      "measure": "max",
-     "from": 0.11,
+     "from": 0.103,
      "to": 0.279,
      "max": -4.0,
-     "value": -4.48613015,
+     "value": -4.48612978,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -307,7 +308,7 @@
      "probe": "AVEE",
      "measure": "min",
      "min": -5.5,
-     "value": -4.49204604,
+     "value": -4.50710704,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -317,7 +318,7 @@
      "measure": "min",
      "from": 0.309,
      "min": -0.5,
-     "value": -0.100787773,
+     "value": -0.100787774,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -325,7 +326,7 @@
     {
      "probe": "SCR_RESET",
      "measure": "max",
-     "to": 0.105,
+     "to": 0.113,
      "max": 0.2,
      "value": 2.43631588e-16,
      "unit": "V",
@@ -335,10 +336,10 @@
     {
      "probe": "SCR_RESET",
      "measure": "min",
-     "from": 0.19,
+     "from": 0.159,
      "to": 0.2499,
      "min": 1.6,
-     "value": 1.7983329,
+     "value": 1.79833288,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -348,7 +349,7 @@
      "measure": "max",
      "from": 0.251,
      "max": 0.2,
-     "value": 1.46127241e-06,
+     "value": 1.25336648e-06,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -357,9 +358,10 @@
   }
  ],
  "since": {
-  "record": "2026-12-24T11:03:31Z",
+  "record": "2026-12-25T09:54:43Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar"
   ],
   "moved": 0
  }

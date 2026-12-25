@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:09:24Z",
+ "generated": "2026-12-25T09:57:03Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "ba4ebfd54cb712e29f2f4e2eb4ba4b38b0bfa73bebe9be2f01cfb343cc8e92ca",
+  "sha256": "722711b2c178072500ae282f2dbe7b31517a113f0ed0b5549bbed73ac2f136b1",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,18 +20,18 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "display-board.spice.toml",
-  "sha256": "382ce1138a5447e097a0e50ac2bca938fcb248b349ade3627ff165aff2ee283a"
+  "sha256": "8795f09b09dfc81f6c8573fd351227ff8658383485c11c9034dcfec707f9efcd"
  },
- "models_sha256": "4b92b29aa2e0c88b2d9e6384a34421a69a39666b4cdad78c0b93e3a311b7b097",
+ "models_sha256": "766ef1ac868c9617481a2d5ac7b6fff906b4092041834a554e06a45cb4d08ac5",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run display-board.kicad_sch",
+ "command": "kicad-spice run --circuit 'pulled, dark' display-board.kicad_sch",
  "circuit": "Battery plug pulled, dark picture",
  "status": "ok",
  "passed": true,
@@ -137,7 +137,7 @@
   "C61": "capacitor cstore with 45 mohm",
   "D1": "a diode with the data sheet's forward voltage",
   "D2": "a diode with the data sheet's forward voltage",
-  "J1": "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm",
+  "J1": "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm. The 5.3 V begin at v0 volts",
   "J2": "three resistors. The real screen's current when it is dark or held in reset is not known",
   "Q3": "ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances",
   "Q4": "ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances",
@@ -150,7 +150,7 @@
   "U7": "behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm; its own discharge, 0.1 mA, is left out",
   "U8": "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high",
   "U9": "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high",
-  "U10": "behavioural: ron ohm, lets go 5 us after the voltage across it falls under 31 mV; body diode"
+  "U10": "behavioural: ron ohm, and at a low voltage 0.31 V/A for each volt over 0.6 (from the maker's curves), closed 0.2 ms after 1.2 V come in, lets go 5 us after the voltage across it falls under 31 mV; body diode. Tells its current at pin 5, 1 V for 1 A"
  },
  "left_out": {},
  "boundary": [
@@ -209,7 +209,8 @@
   "/Supplies/FB_NEG": "n_Supplies_FB_NEG",
   "Net-(U8-CT)": "n_Net_U8_CT",
   "/Cable and sequencing/RAILS_UP": "n_Cable_and_sequencing_RAILS_UP",
-  "unconnected-(U9-CT-Pad4)": "n_unconnected_U9_CT_Pad4"
+  "unconnected-(U9-CT-Pad4)": "n_unconnected_U9_CT_Pad4",
+  "unconnected-(U10-ST-Pad5)": "n_unconnected_U10_ST_Pad5"
  },
  "analyses": [
   {
@@ -222,7 +223,7 @@
      "from": 0.15,
      "to": 0.1601,
      "min": 1.6,
-     "value": 1.79822937,
+     "value": 1.79827872,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -232,7 +233,7 @@
      "measure": "max",
      "from": 0.1603,
      "max": 0.2,
-     "value": 0.000179324787,
+     "value": 0.000179221196,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -243,7 +244,7 @@
      "from": 0.13,
      "to": 0.1602,
      "max": -4.4,
-     "value": -4.47014971,
+     "value": -4.48613055,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -253,7 +254,7 @@
      "measure": "min",
      "from": 0.1613,
      "min": -0.2,
-     "value": -0.00216999574,
+     "value": -0.00200160393,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -274,10 +275,10 @@
      "measure": "max",
      "from": 0.1645,
      "max": 0.2,
-     "value": 0.00913949739,
+     "value": 0.0138333737,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+45.2 %"
     },
     {
      "probe": "+1V8",
@@ -285,7 +286,7 @@
      "from": 0.1,
      "to": 0.1642,
      "min": 1.74,
-     "value": 1.78391354,
+     "value": 1.78391353,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -296,16 +297,16 @@
      "from": 0.001,
      "to": 0.1642,
      "min": 2.7,
-     "value": 4.09378443,
+     "value": 4.07194372,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.3 %"
     },
     {
      "probe": "AVDD",
      "measure": "max",
      "max": 6.0,
-     "value": 5.89098512,
+     "value": 5.89098106,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -314,19 +315,21 @@
      "probe": "AVEE",
      "measure": "min",
      "min": -5.5,
-     "value": -4.49045706,
+     "value": -4.49041344,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.1 %"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-24T11:04:14Z",
+  "record": "2026-12-25T09:30:31Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar",
+   "the models"
   ],
-  "moved": 0
+  "moved": 3
  }
 }

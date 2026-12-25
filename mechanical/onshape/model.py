@@ -16,6 +16,7 @@ import pathlib
 import sys
 import urllib.parse
 
+import calls
 import layout
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -59,7 +60,7 @@ def source():
 
 
 def push(*only):
-    call = layout.session()
+    call = calls.session()
     els = elements(call)
     fs = f"/featurestudios{BASE}/e/" + ensure(call, "featurestudios", FS_TAB, els)
     cur, src = call("GET", fs), source()
@@ -163,7 +164,7 @@ def unit(call, els, name):
 
 
 def assemble():
-    call = layout.session()
+    call = calls.session()
     els = elements(call)
     units = {key: unit(call, els, name) for key, (name, _) in STUDIOS.items()}
     top = ensure(call, "assemblies", TOP, els)
@@ -194,7 +195,7 @@ def assemble():
 
 def pose(ipd=64, call=None):
     """Slide the pods to an eye spacing in mm through their mates, and put the battery pack behind the head."""
-    call = call or layout.session()
+    call = call or calls.session()
     top = elements(call)[TOP]
     path = f"/assemblies{BASE}/e/{top}"
     half = float(ipd) / 2000
@@ -211,7 +212,7 @@ def pose(ipd=64, call=None):
 
 def mass():
     """Every part's mass, and how far ahead of the eyes the head unit's centre of mass lies: that is what pulls at the neck (MEC-3)."""
-    call, v = layout.session(), layout.evaluate()
+    call, v = calls.session(), layout.evaluate()
     els = elements(call)
     total = {}
     for key, (name, _) in STUDIOS.items():
@@ -262,7 +263,7 @@ def clash(limit=0.02):
     import re
     from concurrent.futures import ThreadPoolExecutor
     import manifold3d
-    call = layout.session()
+    call = calls.session()
     els = elements(call)
     with ThreadPoolExecutor(len(STUDIOS)) as pool:
         unit_solids = dict(zip(STUDIOS, pool.map(lambda k: solids(call, els, k), STUDIOS)))
@@ -317,7 +318,7 @@ def walls(limit=0.6):
     import numpy as np
     from concurrent.futures import ThreadPoolExecutor
     limit = float(limit)
-    call = layout.session()
+    call = calls.session()
     els = elements(call)
     made = {n for n in (f"FN-{i}" for i in range(101, 160)) if n not in SOFT}
     rng = np.random.default_rng(1)

@@ -30,7 +30,7 @@ The rows are sorted for kitting and for finding a part. The outer side comes fir
 | 13 | SN74LV1T08DCKR | 74LV1T08 | SOT-353_SC-70-5 | Inner | U3, U4 | 2 |  |
 | 14 | SN74LVC1G3157DCKR | 74LVC1G3157 | SOT-363_SC-70-6 | Inner | U5, U6 | 2 |  |
 | 15 | TPS92200D1DDCR | TPS92200D1 | SOT-23-6 | Inner | U1, U2 | 2 |  |
-| 16 | DFE252012F-4R7M=P2 | 4u7 | L_1008_2520Metric | Inner | L1, L2 | 2 |  |
+| 16 | DFE252012F-2R2M=P2 | 2u2 | L_1008_2520Metric | Inner | L1, L2 | 2 |  |
 | 17 | 78171-5006 | LEDS | Molex_Pico-EZmate_78171-0006 | Inner | J2 | 1 | The footprint is KiCad's 5-way made one pitch wider. Check it against Molex's drawing before you order boards. |
 | 18 | FH12-20S-0.5SH(55) | TO BOARD A | Hirose_FH12-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal | Inner | J1 | 1 | The flat cable goes in from the lower edge. |
 

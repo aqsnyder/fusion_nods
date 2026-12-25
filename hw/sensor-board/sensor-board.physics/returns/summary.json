@@ -4,35 +4,35 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:16:13Z",
+ "generated": "2026-12-25T13:05:00Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f",
+  "sha256": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "commit": "620a6a601a4806588c2efbff044f4f56b1a8e997",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "sensor-board.physics.toml",
-  "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
+  "sha256": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd"
  },
  "command": "kicad-physics returns sensor-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
   "status": "ok",
-  "track_mm": 265.8,
-  "off_mm": 41.6,
+  "track_mm": 282.4,
+  "off_mm": 44.2,
   "layers": [
    {
     "layer": "F.Cu",
     "planes": [
      "In1.Cu"
     ],
-    "track_mm": 71.9,
-    "off_mm": 16.3
+    "track_mm": 62.8,
+    "off_mm": 15.5
    },
    {
     "layer": "In3.Cu",
@@ -40,16 +40,16 @@
      "In2.Cu",
      "In4.Cu"
     ],
-    "track_mm": 91.4,
-    "off_mm": 8.9
+    "track_mm": 115.4,
+    "off_mm": 12.2
    },
    {
     "layer": "B.Cu",
     "planes": [
      "In4.Cu"
     ],
-    "track_mm": 102.5,
-    "off_mm": 16.4
+    "track_mm": 104.2,
+    "off_mm": 16.5
    }
   ],
   "planes": [
@@ -57,37 +57,37 @@
     "layer": "F.Cu",
     "net": "GND",
     "pieces": 2,
-    "mm2": 142.1
+    "mm2": 187.8
    },
    {
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 475.5
+    "mm2": 473.8
    },
    {
     "layer": "In2.Cu",
     "net": "+1V8",
     "pieces": 2,
-    "mm2": 255.0
+    "mm2": 255.2
    },
    {
     "layer": "In2.Cu",
     "net": "+3.3VA",
     "pieces": 1,
-    "mm2": 71.0
+    "mm2": 71.1
    },
    {
     "layer": "In2.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 88.2
+    "mm2": 86.4
    },
    {
     "layer": "In3.Cu",
     "net": "+1V1",
     "pieces": 1,
-    "mm2": 234.5
+    "mm2": 238.9
    },
    {
     "layer": "In3.Cu",
@@ -96,22 +96,16 @@
     "mm2": 56.0
    },
    {
-    "layer": "In3.Cu",
-    "net": "GND",
-    "pieces": 1,
-    "mm2": 52.7
-   },
-   {
     "layer": "In4.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 475.5
+    "mm2": 473.8
    },
    {
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 3,
-    "mm2": 254.4
+    "mm2": 251.6
    }
   ],
   "findings": [],
@@ -124,9 +118,9 @@
    "via": 0
   },
   "layer_changes": {
-   "judged": 37,
+   "judged": 35,
    "median_mm": 1.3,
-   "worst_mm": 3.1
+   "worst_mm": 2.7
   },
   "max_listed": 0,
   "settings": {
@@ -143,7 +137,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T05:38:02Z",
+  "record": "2026-12-25T12:58:44Z",
   "board_changed": true,
   "new": [],
   "gone": [],

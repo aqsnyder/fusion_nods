@@ -1,4 +1,4 @@
-/* The port on board A: ST's STM32G474CEU6 at 170 MHz. Names of registers and bits are those of its reference manual RM0440,
+/* The port on board A: ST's STM32G474CEU6 at 166 MHz. Names of registers and bits are those of its reference manual RM0440,
  * https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf, and "ES" is its
  * errata sheet ES0430, https://www.st.com/resource/en/errata_sheet/es0430-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf.
  * The pins are in hw/main-board/README.md, "Microcontroller pins" */
@@ -10,7 +10,7 @@
 #include "core.h"
 #include "port.h"
 
-enum { MHZ = 170, IMU_CS = 12, FPGA_CS = 4 };
+enum { MHZ = 166, IMU_CS = 12, FPGA_CS = 4 };
 enum mode { IN, OUT, OTHER, ANALOG };
 enum pull { NO, UP, DOWN };
 struct pin { GPIO_TypeDef *port; uint8_t n; };
@@ -30,13 +30,14 @@ static bool is_high(GPIO_TypeDef *g, int n) { return g->IDR >> n & 1; }
 
 /* ---- clocks ---- */
 
-/* 170 MHz from the chip's own 16 MHz. After deep sleep it runs from those again. RM0440, 6.1.5: over 150 MHz it needs more voltage inside, and
+/* 166 MHz from the chip's own 16 MHz. In the heat those may be 2 % fast (its data sheet, table 43), and more than 170 it isn't made for.
+ * After deep sleep it runs from the 16 again. RM0440, 6.1.5: over 150 MHz it needs more voltage inside, and
  * the way up has a stop at half the speed */
 static void clocks(void) {
     PWR->CR5 &= ~PWR_CR5_R1MODE;
     FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | 4 << FLASH_ACR_LATENCY_Pos | FLASH_ACR_PRFTEN;     /* it begins with both caches on */
     while ((FLASH->ACR & FLASH_ACR_LATENCY) != 4 << FLASH_ACR_LATENCY_Pos) {}
-    RCC->PLLCFGR = RCC_PLLCFGR_PLLSRC_HSI | 3 << RCC_PLLCFGR_PLLM_Pos | 85 << RCC_PLLCFGR_PLLN_Pos | RCC_PLLCFGR_PLLREN;       /* 16 / 4 x 85 / 2 */
+    RCC->PLLCFGR = RCC_PLLCFGR_PLLSRC_HSI | 3 << RCC_PLLCFGR_PLLM_Pos | MHZ / 2 << RCC_PLLCFGR_PLLN_Pos | RCC_PLLCFGR_PLLREN;       /* 16 / 4 x 83 / 2 */
     RCC->CR |= RCC_CR_PLLON;
     while (!(RCC->CR & RCC_CR_PLLRDY)) {}
     RCC->CFGR = RCC_CFGR_HPRE_DIV2 | RCC_CFGR_SW_PLL;
@@ -170,7 +171,7 @@ void port_fpga_begin(enum port_pace pace) {
         lines_to_fpga(true);
         wait(1);
     }
-    SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | (2u + pace) << SPI_CR1_BR_Pos;             /* 21.25, 10.6 or 5.3 MHz */
+    SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI | (2u + pace) << SPI_CR1_BR_Pos;             /* 20.8, 10.4 or 5.2 MHz */
     SPI1->CR1 |= SPI_CR1_SPE;
     level(GPIOA, FPGA_CS, false);
 }
@@ -189,7 +190,7 @@ void port_fpga_end(void) {
     level(GPIOA, FPGA_CS, true);
 }
 
-/* ---- the motion sensor, SPI2 at 5.3 MHz ---- */
+/* ---- the motion sensor, SPI2 at 5.2 MHz ---- */
 
 void port_imu(const uint8_t *out, uint8_t *in, size_t n) {
     bool loop = !in_interrupt();
@@ -464,6 +465,13 @@ void board_start(void) {
     RCC->APB1ENR1 |= RCC_APB1ENR1_PWREN;
     (void)RCC->APB1ENR1;
     PWR->CR3 |= PWR_CR3_UCPD_DBDIS;             /* or else 5 kOhm hold CORE_EN down */
+    /* What outlives a restart in this chip begins empty. After a short gap in its supply anything may stand there: a crystal at the pins of two keys, or a clock at
+     * CDONE's (ES 2.2.5) */
+    PWR->CR1 |= PWR_CR1_DBP;
+    while (!(PWR->CR1 & PWR_CR1_DBP)) {}
+    RCC->BDCR = RCC_BDCR_BDRST;
+    (void)RCC->BDCR;
+    RCC->BDCR = 0;
     clocks();
     RCC->CSR |= RCC_CSR_LSION;
     RCC->CCIPR2 = RCC_CCIPR2_I2C4SEL_1;         /* I2C4 from the 16 MHz */
@@ -507,13 +515,13 @@ void board_start(void) {
     pin(GPIOF, 0, IN, 0, NO);
     jtag_rests(false);                          /* after a reset two of them are this chip's own debug pins and pulled up */
 
-    TIM3->ARR = 2000 - 1;                       /* 85 kHz */
+    TIM3->ARR = 2000 - 1;                       /* 83 kHz */
     TIM3->CCMR2 = 6 << TIM_CCMR2_OC3M_Pos | 6 << TIM_CCMR2_OC4M_Pos | TIM_CCMR2_OC3PE | TIM_CCMR2_OC4PE;
     TIM3->CCER = TIM_CCER_CC3E | TIM_CCER_CC4E;
     TIM3->EGR = TIM_EGR_UG;
     TIM3->CR1 = TIM_CR1_CEN;
 
-    ADC12_COMMON->CCR = 3 << ADC_CCR_CKMODE_Pos;                                /* 42.5 MHz */
+    ADC12_COMMON->CCR = 3 << ADC_CCR_CKMODE_Pos;                                /* 41.5 MHz */
     ADC1->SMPR1 = 6 << ADC_SMPR1_SMP1_Pos | 6 << ADC_SMPR1_SMP2_Pos | 5 << ADC_SMPR1_SMP3_Pos | 6 << ADC_SMPR1_SMP4_Pos;      /* 6 us for the voltages, */
     ADC2->SMPR2 = 5 << ADC_SMPR2_SMP10_Pos;     /* and 2 for SYS_PG and CDONE */
 

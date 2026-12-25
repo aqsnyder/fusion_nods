@@ -3,7 +3,7 @@
     python3 lens.py                 # prints the table
 
 Both open to f/1.0, have an M16 x 0.5 thread and are sold under many names. They are not what those names say. The maker, YTOT, gives 8.45 mm
-for the one that the shops call 6 mm (his number YT10153), and 5.1 mm for the one that they call 4 mm (YT10093), each to 5 %. His sheets are among the
+for the one that the shops call 6 mm (its number YT10153), and 5.1 mm for the one that they call 4 mm (YT10093), each to 5 %. Its sheets are among the
 pictures of the offer https://www.aliexpress.us/item/3256808493002556.html, read on 2026-12-24. More angles for the short one are at
 https://aico-lens.com/product/f1-0-m16-mount-super-starlight-cctv-lens-acof10093/, and for a twin of the long one, 8.42 mm, at
 https://ja.vehviscam.com/1-1-8-8-42mm-8mp-4k-f1-0-ultra-starlight-m16-lens_p138.html. Nothing is measured yet.

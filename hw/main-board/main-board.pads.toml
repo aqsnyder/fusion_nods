@@ -1,0 +1,52 @@
+# The main board in the goggle, on the hottest day: still air of 49 C (ENV-1). Read by hw/tools/padheat.py.
+#
+# Soft pads press some of the chips against the housing's ceiling (docs/mechanical.md). By mechanical/heat the housing then stands at 74 C, and so it does in the
+# night after that day, at 42 C with both infrared lights on. In still air of 32 C it is 57 C, and everything here is 17 C cooler.
+#
+# What the chips give off is from docs/power.md, the converters at 85 to 88 %; U6 feeds the thermal core, 1.3 W when it is warm. K/W from inside a chip down to the
+# board and up to its case:
+#   U1            6.5 and 3.9     Efinix, packaging user guide, table 11, J484
+#   U2            10 and 4.1      a guess, and ISSI's data sheet, table 6.5
+#   U6 to U12     26.9 and 34.5   TI, data sheet of the TPSM82903, 6.4
+# On top comes the pad, t-Global TG-A6200 of 6.2 W/mK with its two faces: 0.7 mm on U1 and on 1 cm2 of U2, 0.75 mm on the 3 x 2.8 mm of a converter.
+#
+# The board's faces look at the housing's walls across 2 to 3 mm of air: 0.027 W/mK over 2.6 mm is 10 W/m2K, and radiation adds about 5.
+
+[[case]]
+name = "Hottest day, a pad on the FPGA only"
+ambient_C = 74
+h_W_m2K = 15
+watts = { U2 = 0.35, U4 = 0.15, U6 = 0.20, U7 = 0.40, U8 = 0.08, U9 = 0.08, U10 = 0.12, U11 = 0.20, U12 = 0.10, U13 = 0.10 }
+[case.through]
+U1 = { W = 1.6, board_K_W = 6.5, wall_K_W = 4.4 }
+
+# The model v0.14 has these five. Four parts then stand above the 85 C that their makers allow (Q-60).
+[[case]]
+name = "Hottest day, the five pads of the model"
+ambient_C = 74
+h_W_m2K = 15
+watts = { U4 = 0.15, U6 = 0.20, U8 = 0.08, U10 = 0.12, U12 = 0.10, U13 = 0.10 }
+[case.through]
+U1 = { W = 1.6, board_K_W = 6.5, wall_K_W = 4.4 }
+U2 = { W = 0.35, board_K_W = 10, wall_K_W = 5.5 }
+U7 = { W = 0.40, board_K_W = 26.9, wall_K_W = 51 }
+U9 = { W = 0.08, board_K_W = 26.9, wall_K_W = 51 }
+U11 = { W = 0.20, board_K_W = 26.9, wall_K_W = 51 }
+
+# Three more for its next version (mechanical/ONSHAPE.md)
+[[case]]
+name = "Hottest day, pads on U6, U10 and U12 too"
+max_C = 105
+makers = true
+ambient_C = 74
+h_W_m2K = 15
+watts = { U4 = 0.15, U8 = 0.08, U13 = 0.10 }
+[case.through]
+U1 = { W = 1.6, board_K_W = 6.5, wall_K_W = 4.4 }
+U2 = { W = 0.35, board_K_W = 10, wall_K_W = 5.5 }
+U6 = { W = 0.20, board_K_W = 26.9, wall_K_W = 51 }
+U7 = { W = 0.40, board_K_W = 26.9, wall_K_W = 51 }
+U9 = { W = 0.08, board_K_W = 26.9, wall_K_W = 51 }
+U10 = { W = 0.12, board_K_W = 26.9, wall_K_W = 51 }
+U11 = { W = 0.20, board_K_W = 26.9, wall_K_W = 51 }
+U12 = { W = 0.10, board_K_W = 26.9, wall_K_W = 51 }

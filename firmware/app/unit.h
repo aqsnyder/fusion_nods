@@ -24,7 +24,7 @@ struct unit {
     float heat_distance;        /* metres for which the tables are right */
     uint32_t heat_due[2];       /* clock of the frame at which the thermal core's first pixel has to come, by day and at night */
     uint32_t heat_takes;        /* clocks from its sync until then, as FLIR says: only about */
-    float warmer;               /* degrees C by which the screens end up warmer than the motion sensor */
+    float warmer;               /* degrees C by which the screens end up warmer than the housing */
     float screen_most;          /* degrees C that the screens may have */
     float bright[2];            /* what each screen's picture is dimmed to, so that the two are alike */
 };

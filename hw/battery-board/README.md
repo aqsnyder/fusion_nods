@@ -44,14 +44,54 @@ anything by hand.
 | Charge current | 1.5 A | R3, 5.76 kΩ. 3.83 kΩ gives 1.0 A. *More would not help: 1.5 A at 8.4 V already takes the 2.5 A that USB-C gives at 5 V* |
 | Charge voltage | 8.4 V; 8.2 V with JP1 bridged, for longer cell life | JP1 |
 | USB input limit | 2.5 A, less if the source says so over D+/D− (500 mA from a computer) | R4, 442 Ω |
-| Charging by cell temperature | None below 0 °C or above 60 °C; 0.2 A below 10 °C; 8.0 V above 45 °C | R5, R6, TH2 |
-| Charge timer | 12 h | U1 |
+| Charging by cell temperature | None below 0 °C or above 60 °C; 0.3 A below 10 °C; 8.0 V above 45 °C | R5, R6, TH2 |
+| Charge timer | 12 h. It runs at half speed while the USB input limit or the chip's own heat holds the charge back | U1 |
 | Output current limit | 2.24 A, 13 W at 6 V | R10, 909 Ω |
 | Output on / off | 5.8 V rising / 5.3 V falling | R8, R9 |
-| Cell limits | 4.25 V over, 2.6 V under, 4 A discharge, 2.5 A charge | U2's data flash, written once |
+| Cell limits | 4.25 V over, 2.6 V under, 4 A out, 2.5 A in, 75 °C, and four faster ones for short circuits | U2's own memory: [see below](#the-gauges-settings) |
 
 *A full charge of the four cells takes about 8 h at 1.5 A. At the 1.0 A of the first drawing it would have been 11 to 12 h, and
-the timer ends a charge after 12 h.*
+the timer ends a charge after 12 h. It does so below 10 °C, with about a third of a charge in the cells, and at a computer's port of 500 mA
+after 24 h, at about 70 %. Pull the USB plug and put it back to go on.*
+
+## The gauge's settings
+
+As TI delivers U2 it doesn't fit this pack. [`gauge/settings.csv`](gauge/settings.csv) lists the 78 of its settings that matter here, each with
+TI's value, ours and the reason (D-109). 47 are changed:
+
+| | As TI delivers it | With our list |
+|---|---|---|
+| Output | Off | On |
+| Cells below 0 °C | Switches the pack off | Only stops charging, at -5 °C |
+| Cells too hot | Reports it from 60 °C on, but opens nothing | Opens at 75 °C. The cells' maker stops at 80 |
+| The temperature that counts | The cells' or its own, whichever is higher. It lies beside the charger | The cells' |
+| Current | Reads three times too much, so a goggle on a nearly empty battery would pass for an overload | Right: R24 has 3 mΩ, not 1 |
+| Short circuit | Opens after 0.43 ms. The fuse would melt first, in a closed pack | After 0.06 ms |
+| A pack that lies on its own | Takes no charge while U2 sleeps | Takes one |
+| A charge at 45 to 60 °C, which ends at 8.0 V | Passes for a full one | Doesn't |
+| What flows in and out | Isn't counted | Is |
+
+[`gauge/gauge.py`](gauge/gauge.py) brings the list into the chip from a Raspberry Pi, over three wires: pin 3 to TP6 (`SDA`), pin 5 to TP5 (`SCL`),
+pin 6 to TP7 (`GND`). It reads everything back, and only then switches the pack on.
+
+```bash
+python3 hw/battery-board/gauge/gauge.py            # no chip needed: does the list fit this board's resistors, its fuse and the cells?
+python3 hw/battery-board/gauge/trial.py            # and the program, on a simulated chip with bad wires?
+python3 hw/battery-board/gauge/gauge.py write
+python3 hw/battery-board/gauge/gauge.py calibrate --volts 3.712 3.709 --celsius 21.5
+python3 hw/battery-board/gauge/gauge.py show       # what the chip measures, and what it says about itself
+```
+
+Run the first two after a change to the list, or to R3, R8 to R10, R20, R21, R24 or F1. GitHub does too.
+
+What no list can do:
+
+- **Calibrate it.** TI gives the divider for the cells' voltage to 1 % and the reference to 0.4 %, so U2 may read a cell *60 mV* wrong, and the charger ends only
+  30 mV below the voltage at which U2 opens. So every board is set once by a meter: `gauge.py calibrate`.
+- **Tell it which cells it has.** U2 takes them for lithium cobalt oxide, and such cells are *nearly empty* at the voltage at which ours are half full. Its limits work without that, but
+  its per cent and hours don't. Only TI's bqStudio can tell it, on Windows, with the adapter EV2400
+  ([$264](https://www.digikey.com/en/products/detail/texas-instruments/EV2400/2749408) on 2026-12-25), and whether TI has measured the P50B at all is open (Q-43).
+  The goggle asks U2 for it. As long as it hasn't been told, the goggle goes by the battery's voltage and shows no hours.
 
 ## Cable to the head unit (J2)
 
@@ -71,24 +111,24 @@ The gauge bus is I2C with 100 Ω in series and ESD protection here. **Its pull-u
 
 ## First power-up
 
-The gauge leaves the factory with its transistors off, so **a new board gives no output until it is configured.**
-That needs TI's bqStudio and an EV2400 adapter on TP5 (SCL), TP6 (SDA) and TP7 (GND).
+**A new board gives no output until U2 has its settings.** That takes a Raspberry Pi and three wires ([above](#the-gauges-settings)). U2 also sleeps until it has seen a
+charger, now and again after the cells are soldered.
 
 1. Without cells, 5 V on USB-C from a supply limited to 0.5 A. Check `REGN` (TP4) and `+SYS` (TP2).
-2. A 7.4 V supply limited to 0.2 A in place of the cells, with a resistor divider for W2. Read both cell voltages
-   from the gauge.
-3. Configure the gauge: two cells in series, 10,000 mAh, 3 mΩ, the cell limits above, balancing on, SMBus-style broadcasts off. Turn on
-   `FET_EN` last. Calibrate voltage and current.
-4. `+PACK` (TP1) then `+VOUT` (TP3) come up. Load the output to 1.5 A, then past 2.24 A to see U3 limit.
-5. Lower the supply to check that U3 opens at 5.3 V and the gauge at 2.6 V per cell.
-6. Only then solder cells: W3, W2, W1 in that order. Watch the first charge and measure U1's temperature (Q-40). Without the
-   pad to the tray U1 throttles itself at 120 °C, which does no harm.
+2. A supply of 8.0 V, limited to 0.2 A, in place of the cells: plus to W1, minus to W3, and W2 to the middle of two equal resistors of 1 kΩ between them.
+   TH1 and TH2 are fitted. Put 5 V into the USB-C socket for a moment to wake U2.
+3. `gauge.py write`. Then `gauge.py calibrate` with what a meter shows from W3 to W2 and from W2 to W1, and with the temperature of the air beside TH1.
+4. `+PACK` (TP1), then `+VOUT` (TP3) have come up. Let the supply give 3 A, and load the output with 1.5 A: the current in `gauge.py show` should be within
+   3 % of a meter's between the supply and W1. Then load it past 2.24 A to see U3 limit.
+5. Lower the supply to check that U3 opens at 5.3 V and U2 at 5.2 V.
+6. Only then solder cells: W3, W2, W1 in that order. Wake U2 with 5 V once more: it has kept its settings, and `gauge.py show` should name no fault. Watch the first
+   charge and measure U1's temperature (Q-40). Without the pad to the tray U1 throttles itself at 120 °C, which does no harm.
 
 Solder W1 to W3 with the cells' far ends insulated. The cells can deliver over 100 A into a slip on the unfused side.
 
 ## Checks on the real copper
 
-Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are estimates, in 35 °C air.
+Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are estimates, in 35 °C air where nothing else is said.
 
 | Check | Result |
 |---|---|
@@ -97,7 +137,9 @@ Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are
 | R24 current reading | exact: both taps leave from its own pads |
 | Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 122 °C without its own protection. It lowers the current at 120 °C, so charging slows down* |
 | Charging at 1.5 A in the pack, soft pad to the tray | *64 °C at the hottest place, between U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
+| The same on the hottest day, 49 °C outside | *78 °C. U1 comes nearest to its maker's limit, 77 of 85 °C* |
 | Head unit at 8 W from the cells | *49 °C at U3* |
+| Head unit at 2.24 A, the most that the board gives, on the hottest day | *76 °C at U3, made for 125. D3 comes nearest to its maker's limit, 67 of 85 °C* |
 
 kicad-physics can't describe a soft pad, so [`hw/tools/padheat.py`](../tools/padheat.py) runs its solver with one put in, from
 `battery-board.pads.toml`: a 1 mm sheet squeezed to 0.8 mm, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under
@@ -108,7 +150,7 @@ After a layout change: `kicad-physics all battery-board.kicad_pcb`, then `python
 
 ## Circuit simulation
 
-Simulated from the schematic with kicad-spice on 2026-12-23, with TI's own models of U3 and the cell transistors.
+Simulated from the schematic with kicad-spice on 2026-12-25, with TI's own models of U3 and the cell transistors.
 The head unit, the cell path and the short are simple stand-ins, so the figures are estimates.
 
 | Case | Result |
@@ -116,11 +158,12 @@ The head unit, the cell path and the short are simple stand-ins, so the figures 
 | Start into the head unit | *1.77 A peak* |
 | Overload | *Held at 2.22 A, and the output comes back by itself* |
 | Low battery | U3 opens and closes again within its limits |
-| Short circuit, opened by the gauge | *17.3 V peak across the transistors (rated 30 V); open about 30 µs after the command; 15.9 V gate to source (rated 20 V)* |
+| Short circuit, opened by the gauge 70 µs after it began | *17.4 V peak across the transistors (rated 30 V); open about 30 µs after the command; 15.9 V gate to source (rated 20 V). F1 has had about 1.8 A²s of the 5.6 that melt it* |
 | Charge temperature window, five temperatures | Each lands in the charger's right zone |
 
-TI publishes no model of the charger (U1) or the gauge (U2) that this can use, so the charger's control loop and the
-gauge's own timing are not simulated. TI's model files are not in this repository:
+TI publishes no model of the charger (U1) or the gauge (U2) that this can use, so the charger's control loop is not simulated, and the
+gauge's delay is put in by hand, from its settings and its data sheet. By those the short circuit lasts 0.26 ms at the very worst, and brings F1 5.0 A²s.
+TI's model files are not in this repository:
 [`spice-models/models.toml`](spice-models/models.toml) says where to get them. `kicad-spice status` checks the
 committed records without them.
 

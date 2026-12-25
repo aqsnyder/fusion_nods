@@ -20,7 +20,7 @@ Bpd en gnd I = V(on,gnd) > 0.5 ? 0 : V(en,gnd)/500k
 * the delay before the first switching pulse: a ramp of 1 V in tdly
 Cd d gnd 1u
 Bd gnd d I = V(on,gnd) > 0.5 ? (V(d,gnd) < 1.05 ? 1u*1000/{tdly} : 0) : -V(d,gnd)*0.1
-* the two setting resistors, read with 10 uA: 11.0k at S-CONF is the outside divider, 26.1k the VSET table
+* the two setting resistors, read with 10 uA: 0 ohm at S-CONF is the outside divider, 26.1k the VSET table
 Bc gnd cfg I = 10u
 Bs gnd fb I = V(cfg,gnd) > 0.18 ? 10u : 0
 Bset set gnd V = V(cfg,gnd) > 0.18 ? (V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))) : 1
@@ -38,17 +38,19 @@ Bpg pg gnd I = (V(d,gnd) > 1) && (V(frac,gnd) > 0.96) && (V(on,gnd) > 0.5) ? 0 :
 [models."TPS22919DCKR"]
 kind = "subckt"
 name = "TPS22919"
-pins = [1, 2, 3, 5, 6]                      # IN GND ON QOD OUT
-placeholder = "load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low"
+pins = [1, 2, 3, 4, 5, 6]                   # IN GND ON, a pin without a use, QOD OUT
+placeholder = "load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low"
 spice = '''
-.subckt TPS22919 in gnd on qod out
+.subckt TPS22919 in gnd on shows qod out
 Rin in gnd 1meg
 Bpd on gnd I = V(on,gnd) > 0.7 ? 0 : V(on,gnd)/530k
 Cs s gnd 1u
-Bs gnd s I = V(on,gnd) > 0.7 ? (V(s,gnd) < V(in,gnd) + 0.1 ? 2.7m : 0) : -(V(s,gnd) + 1.755)*0.1
+Bs gnd s I = V(on,gnd) > 0.7 ? (V(in,gnd) > 1.6 && V(s,gnd) < V(in,gnd) + 0.1 ? (V(s,gnd) < 0 ? 2.7m : 1.1m + 0.42m*V(in,gnd)) : 0) : -(V(s,gnd) + 1.755)*0.1
 Vs0 s0 gnd -1.755
 Rs s s0 100meg
-Bout in out I = V(on,gnd) > 0.7 ? max(min(V(s,gnd), V(in,gnd)) - V(out,gnd), 0)/0.09 : 0
+Vs in a 0
+Bout a out I = V(on,gnd) > 0.7 ? max(min(V(s,gnd), V(in,gnd)) - V(out,gnd), 0)/0.09 : 0
+Bshows shows gnd V = I(Vs)
 Bq qod gnd I = V(on,gnd) > 0.7 ? 0 : V(qod,gnd)/24
 .ends
 '''

@@ -111,6 +111,8 @@ fetch the motion sensor's readings. When nothing is due the processor rests.
 
 **The calibration** is made by [`tools/calibration.py`](tools/calibration.py) from what is measured on the bench ([`tools/goggle.toml`](tools/goggle.toml), for now all guesses), from what
 [photographs through the eyepieces](../calibration/) tell about the finished goggle (a second file of the same kind: what stands in the later one counts), from the [FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.
+The camera's are the tables `common_regs` and `common_normal_mode` of a [public driver](https://github.com/will127534/imx585-v4l2-driver), without those registers that `drivers/camera.c` sets itself. The tool names them if they are still in it: the whole tables would turn round
+the lines of the camera's sync, which the FPGA drives, and would silence what it says of each picture.
 Each of the screen's eight steps of brightness there has to be at least twice as bright as the one before: what a nearly empty battery allows is counted by that, in `app/battery.c`.
 The simulation takes invented ones from `sim/stand_in/` (D-87).
 
@@ -138,19 +140,19 @@ Held against calculations that were made before for the FPGA: every word of its 
 
 | When | What |
 |---|---|
-| Before it loads | The thermal core's supply, because the FPGA pulls all of its lines up until it is loaded (D-104). Then its own, by `PWR_EN`, with `CRESET_N` low. 6 ms after `SYS_PG` `CRESET_N` goes high, and the loading begins by itself: Efinix's [data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf) wants 4.5 ms from the last supply (`SETTLES` in [`app/goggle.c`](app/goggle.c), `store_opens` in [`loader/store.c`](loader/store.c)). After `CDONE` a millisecond of silence, where 25 us are asked for. To stop, `CRESET_N` goes low before `PWR_EN`, so that the FPGA lets go of the LPDDR4 first (D-106) |
+| Before it loads | The thermal core's supply, because the FPGA pulls all of its lines up until it is loaded (D-104). The screens' switches too, `POD_L_PWR` and `POD_R_PWR`: their stores fill while the 5.3 V rise (D-113). Then its own supplies, by `PWR_EN`, with `CRESET_N` low. 6 ms after `SYS_PG` `CRESET_N` goes high, and the loading begins by itself: Efinix's [data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf) wants 4.5 ms from the last supply (`SETTLES` in [`app/goggle.c`](app/goggle.c), `store_opens` in [`loader/store.c`](loader/store.c)). After `CDONE` a millisecond of silence, where 25 us are asked for. To stop, `CRESET_N` goes low before `PWR_EN`, so that the FPGA lets go of the LPDDR4 first (D-106) |
 | Once, after the bitstream | The tables of this goggle, the lists of bad pixels, the small picture with the signs ([`gateware/model/signs.py`](../gateware/model/signs.py) draws the same) |
 | A camera goes on | Bit 0 or 1 of `LINES`. The FPGA gives it supplies, reset and clock in the order that it needs and says after *110 ms*, in bit 16 or 17 of `I2C_WAITING`, that its lines may be used. Then the setup through the queue `I2C`, the end of standby, and 24 ms later bit 4 or 5 of `CTRL`, which starts its sync lines. The FPGA keeps its first 8 pictures to itself (`CAM_SKIP`) |
 | A camera goes off, or changes between all pixels and 2 x 2 | First the message that puts it to sleep. When that has left the queue, the picture that it is sending needs up to 17 ms to go out. Only then bit 4 or 5 of `CTRL`, and to switch it off bit 0 or 1 of `LINES` after that (`TIRED`, `HEARS` and `DOZES` in [`app/cameras.c`](app/cameras.c)) |
 | Every picture, on the interrupt | The shifts of 2 x 135 tiles with the number of the coming picture (0.5 ms on the line), worked out as in `Night.shifts` of [`gateware/sim/night.py`](../gateware/sim/night.py): whole pixels, and what is left over counts for the next picture. The first row of tiles is wanted when the picture begins, the others a row at a time, 1.9 ms apart. Then the two light meters, and a new exposure as one message to both cameras, so that both change in the same picture. `SENT_LEFT` and `SENT_RIGHT` say how many rows came: the light meter only goes by an eye whose picture has come, and a camera that sends nothing for half a second is started afresh |
 | Every picture while the thermal core runs | `CORE_SENT` says when its newest picture has begun, and how many rows the one before it had. `app/core.c` holds that against `heat_due` in the calibration, which is another by day than at night, and moves `HEAT_AT` by at most 34 us a picture: FLIR allows the sync 60.0 +- 0.25 Hz (D-103). It goes by 32 pictures at once, of which the three furthest off at either end don't count |
 | Head still on a dark night | Longer exposures (D-82): `HOLD` with the number of the coming picture, on the interrupt of each picture that the cameras shall not send. One before each that they send gives an exposure of two pictures, three in a row one of four. What the head turns meanwhile has to stay under a pixel of the night picture: two below *1.4 degrees per second* by the gyro, four below *0.7*. The shifts go on for every picture and stand for the middle of its exposure. `NR_MOST` begins at 2 and goes up by one with each long exposure, to 16 for two pictures and 8 for four: under clouds that leaves *a fifth less noise* after three of them than if the old average kept its weight |
-| Dusk | Cameras to sleep, then to 2 x 2 pixels with about 16 steps to an electron; bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
+| Dusk | Cameras to sleep, then to 2 x 2 pixels with about 16 steps to an electron, or half as many again and again where it is lighter, but never less than the 10.2 dB of gain that the sensor has at least with its high conversion gain (`CAMERA_GAIN_QUIET`); bits 7 and 8 of `CTRL`; the list of bad pixels and the tone table for these pixels; `HOT` 160. `NR_LIFT` 2 in starlight, 1 or 0 as it gets brighter. At dawn all of it back. The registers change while neither screen begins a picture |
 | A new minute, or a button | The letters that change, and where the signs stand: `SIGN_A` to `SIGN_B_RIGHT` |
 
 **The gyro's zero has to be measured again and again.** The simulation of the noise reduction assumes that it is known to 0.1 degrees per second. Its maker allows
 [1 as delivered, and 0.006 more for each degree of warming](https://cdn.sparkfun.com/assets/4/1/8/e/2/lsm6dsv16x.pdf). With 1 the average is still nearly as quiet, but
-what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion.c` learns it while the goggle is worn: in the simulation it is known to *0.06* after ten seconds and to *0.03* after a minute.
+what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion.c` learns it while the goggle is worn: in the simulation it is known to *0.05* after ten seconds and to *0.01* after a quarter of an hour.
 
 ## Traps
 
@@ -159,22 +161,32 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 - **`SYS_PG` and `CDONE` come at 1.8 V,** too little for an input of this chip to be sure of a high level. Both are measured with a converter instead.
 - **The FPGA's JTAG lines** (PA15, PB3, PB4, PB5) each want a weak pull-up while it works, and board A has none. `jtag_rests` in `port/stm32g474/board.c` takes the chip's own, and lets go of the lines as long as the FPGA is off.
 - **The settings lie beside the calibration,** in the second half of the flash. While a page of the settings is erased, 22 ms, reading the calibration would stop the processor. So whatever reads it waits.
+- **What the motion sensor says of the temperature** may be [15 °C off](https://cdn.sparkfun.com/assets/4/1/8/e/2/lsm6dsv16x.pdf), always by the same, and it lies on the warm main board. `housing()` in `app/goggle.c` goes by the thermistor beside
+  the flood light, in the housing's metal. A light warms that too, for three minutes longer than it is on. Meanwhile the motion sensor has to tell, put right by what it was wrong by before (D-107).
+- **The gyroscope's first 76 ms are worth nothing** ([application note](https://cdn.sparkfun.com/assets/0/a/c/c/9/an5763-lsm6dsv16x-6axis-imu-with-embedded-sensor-fusion-ai-qvar-for-highend-applications-stmicroelectronics.pdf), tables 23 and 24), and for 10 ms after its supply has come the motion sensor takes no orders. `drivers/imu.c` and `app/goggle.c` wait, a little
+  longer than that because of this chip's own clock.
 - **The chip has no crystal.** By itself its clock may be [0.75 % slow or 0.5 % fast, and 1 % more either way between 0 and 85 °C](https://community.st.com/stm32-mcus-products-25/stm32g431-hsi16-are-fhsi16-at30-0c-and-dtemp-hsi16-additive-ds12589-rev-2-table-44-168177);
-  for -40 °C the simulation takes *3 % slow*. The FPGA has a crystal. So `app/picture.c` counts how long a picture lasts and goes by that, or the last shifts of each picture would come too late.
+  at -40 °C 3 % slow, at 125 °C 2 % fast. So it is set to 166 MHz and not to the 170 that it can do (D-108). The FPGA has a crystal. So `app/picture.c` counts how long a picture lasts and goes by that, or the last shifts of each picture would come too late.
+- **The gauge knows other cells than ours until it has been told.** `drivers/gauge.c` asks it for its chemistry, and while that is still TI's own `app/battery.c` goes by the voltage ([the battery board's page](../hw/battery-board/README.md#the-gauges-settings)).
+- **No sleep in the middle of a message to the gauge.** The chip would hold `GAUGE_SCL` low as long as the goggle is off. `off()` in `app/goggle.c` waits for the end.
 - **The gauge's own time to empty** goes by [its mean current over 15 s](https://www.ti.com/lit/ug/sluuc81/sluuc81.pdf), which begins at nothing: a few seconds after the start it is four times too long. So
   `app/battery.c` works the time out from the charge that is left, and from what the goggle takes with a picture on.
-- **The chip's own faults** that matter here are in ST's [errata sheet](https://www.st.com/resource/en/errata_sheet/es0430-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf); `port/stm32g474/board.c` says where it goes round one.
+- **A screen hears nothing at first.** Its own board holds it in reset for up to 148 ms after `POD_EN` ([when the reset goes](../hw/display-board/README.md#when-the-reset-goes)), and then it loads its own settings. `RISES` and `RESET` in
+  `app/screens.c` outlast both, also when this chip's clock is fast. What is said sooner is lost, and the screen stays dark (D-111).
+- **The chip's own faults** that matter here are in ST's [errata sheet](https://www.st.com/resource/en/errata_sheet/es0430-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf); `port/stm32g474/board.c` and `start.c` say where they go round one. All entries of revision 10, of 2 November 2026, were
+  gone through. Two concern every start: after a short gap in the supply the backup circuits may wake in any state, with a crystal at two buttons' pins or 32 kHz at `CDONE` (2.2.5), and the first number written to each of five
+  parts of the memory may be lost unless that part was read before (2.2.6).
 
 ## What real parts have to show
 
 | Assumed | Where it stands |
 |---|---|
-| The IMX585 reads a window of its rows as its sister IMX678 does, and each row more slowly (Q-98) | `shape` in `drivers/camera.c` |
+| The IMX585 reads fewer of its rows when its window is less high than the public drivers set it, and each row more slowly (Q-98) | `shape` in `drivers/camera.c` |
 | The motion sensor's X looks to the wearer's right, its Y forward; its readings are 1.5 ms old (Q-94) | `tools/goggle.toml` |
 | The second picture that a camera sends after a message is the first with the new exposure, as its data sheet says (Q-96) | `DELAY` in `app/light.c` |
 | The buttons' times, 0.8 and 4 s; flipped up means 110° (Q-95) | `app/keys.c`, `app/motion.c` |
 | The screen starts at -40 °C (Q-77) and bears one picture that is about 0.1 ms longer or shorter at dusk and dawn (Q-86) | |
 | The FPGA loads its first design in *0.15 s* and a big one in *0.25 s*, the thermal core sends its first picture *3 s* after its supply | `sim/titanium.hpp`, `sim/world.cpp` |
 | The core's pictures follow our sync evenly, to *40 us* either way: FLIR says only that it varies. The tables leave 100, and 85 were tried as well | `shakes` in `sim/world.hpp`, `SPARE` in `../gateware/model/tables.py` |
-| The FPGA goes from its first design to a big one as its maker describes it, and its flash answers at 5.3 MHz through it (Q-97) | `sim/titanium.hpp`, `sim/store.hpp` |
+| The FPGA goes from its first design to a big one as its maker describes it, and its flash answers at 5.2 MHz through it (Q-97) | `sim/titanium.hpp`, `sim/store.hpp` |
 | The Pico answers at 360 kHz over the battery cable, and hands on 100 KB a second (Q-97) | `sim/adapter.hpp` |

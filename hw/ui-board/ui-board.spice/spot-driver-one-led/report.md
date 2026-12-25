@@ -15,11 +15,11 @@ Placeholder models: J2 (78171-5006): the LEDs on the cable, fitted to 1.55 V typ
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
 | Start and stop, full pack 8.4 V | mean at `U2.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Start and stop, full pack 8.4 V | peak to peak at `U2.1` from 0.0012 s to 0.0015 s | 2.68 mV | at most 0.02 | same | ✓ |
-| Start and stop, full pack 8.4 V | highest at `U2.1` | 100 mV | at most 0.14 | same | ✓ |
-| Start and stop, full pack 8.4 V | highest at `U2.1` from 0.0016 s to 0.002 s | 800 µV | at most 0.005 | same | ✓ |
+| Start and stop, full pack 8.4 V | peak to peak at `U2.1` from 0.0012 s to 0.0015 s | 6.77 mV | at most 0.02 | +152.3 % | ✓ |
+| Start and stop, full pack 8.4 V | highest at `U2.1` | 101 mV | at most 0.14 | +1.1 % | ✓ |
+| Start and stop, full pack 8.4 V | highest at `U2.1` from 0.0016 s to 0.002 s | 794 µV | at most 0.005 | -0.7 % | ✓ |
 
-Nothing has moved since the record of 2026-12-23 09:53 UTC (the schematic changed since).
+3 results moved since the record of 2026-12-24 11:05 UTC (the schematic and the models changed since).
 
 ## Start and stop, full pack 8.4 V
 
@@ -32,9 +32,9 @@ A transient run from 0 to 2 ms.
 | Measure | Result | Limit |  |
 |---|---|---|---|
 | mean at `U2.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | ✓ |
-| peak to peak at `U2.1` from 0.0012 s to 0.0015 s | 2.68 mV | at most 0.02 | ✓ |
-| highest at `U2.1` | 100 mV | at most 0.14 | ✓ |
-| highest at `U2.1` from 0.0016 s to 0.002 s | 800 µV | at most 0.005 | ✓ |
+| peak to peak at `U2.1` from 0.0012 s to 0.0015 s | 6.77 mV | at most 0.02 | ✓ |
+| highest at `U2.1` | 101 mV | at most 0.14 | ✓ |
+| highest at `U2.1` from 0.0016 s to 0.002 s | 794 µV | at most 0.005 | ✓ |
 
 ## The circuit
 
@@ -53,7 +53,7 @@ A transient run from 0 to 2 ms.
 | C35 | 100n 50V | CC0402KRX7R9BB104 | built in | simulated |
 | C36 | 10u 25V | GRM188R61E106MA73D | built in | simulated |
 | J2 | LEDS | 78171-5006 | `LIGHTS` from `inline`; PLACEHOLDER: the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess | simulated |
-| L2 | 4u7 | DFE252012F-4R7M=P2 | inductor (henry 4.7e-06, ohm 0.19) | simulated |
+| L2 | 2u2 | DFE252012F-2R2M=P2 | inductor (henry 2.2e-06, ohm 0.082) | simulated |
 | R35 | 0R11 | ERJ-3BSFR11V | built in | simulated |
 | U2 | TPS92200D1 | TPS92200D1DDCR | `TPS92200D1` from `tps92200d1.lib`; PLACEHOLDER: TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses | simulated |
 
@@ -62,14 +62,14 @@ A transient run from 0 to 2 ms.
 |  |  |
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `f5a41790a8de2e9c…` |
-| Schematic commit | `9a7930035a2c` |
+| Schematic checksum (SHA-256, all sheets) | `c1b5a989f68b5335…` |
+| Schematic commit | `7cffd119a685` |
 | Sidecar | `ui-board.spice.toml` |
-| Models checksum | `d457318761c049f6…` |
+| Models checksum | `5963232e19acc9e1…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 11:05 UTC |
+| Run at | 2026-12-25 09:04 UTC |
 | Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

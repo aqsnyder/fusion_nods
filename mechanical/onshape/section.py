@@ -6,6 +6,7 @@
 import pathlib
 from concurrent.futures import ThreadPoolExecutor
 
+import calls
 import layout
 import model
 
@@ -25,7 +26,7 @@ COLOURS = [("O-ring", RUBBER), ("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("w
 NOTES = {
     "eye": [("eyecup", (15, -19.3), (4, -31)), ("pancake lens", (24, -14), (17, -35)), ("lens cell, turns to focus", (33, -17.4), (36, -30)), ("screen", (39.3, -7), (47, -36)),
             ("eye-spacing pins", (34.5, 22.8), (20, 31)), ("board D", (45.4, 8.4), (37, 36)), ("pod carrier", (55.8, 18.5), (49, 29)), ("board B with the IMX585", (58.4, 10.8), (65, 35)),
-            ("flap with the near lens, open", (80, 14.9), (92, 28)), ("window, sapphire", (91.2, 6), (112, 9)), ("6 mm f/1.0 lens", (84, -4), (112, 1)), ("camera cell", (76, -9.6), (112, -7)), ("board A", (91, -17.9), (112, -15)),
+            ("flap with the near lens, open", (80, 14.9), (92, 28)), ("window, sapphire", (91.2, 6), (112, 9)), ("8.45 mm f/1.0 lens", (84, -4), (112, 1)), ("camera cell", (76, -9.6), (112, -7)), ("board A", (91, -17.9), (112, -15)),
             ("housing", (95.6, -21.5), (112, -23)), ("bottom cover", (89, -25.2), (98, -33)), ("camera flex", (67.6, -16.5), (76, -35)), ("pod cable in its boot", (57, -16.9), (59, -31))],
     "core": [("dovetail shoe", (100, 56), (80, 62)), ("battery plug", (70, 45), (58, 56)), ("its socket", (98, 38), (78, 31)), ("cap with an O-ring", (111.2, 34.5), (114, 26)), ("mount bridge, hollow", (76, 21), (57, 32)),
              ("pod carrier", (57, 17), (45, 24)), ("core connector", (57.6, 3), (44, 11)), ("board C, a flex", (56.2, -2), (44.5, 3)), ("rear cover", (53.3, -8), (43, -6)), ("Boson+ 640", (78, -1), (78, -2)),
@@ -50,7 +51,7 @@ def cut(parts, x):
 
 
 def main():
-    call = layout.session()
+    call = calls.session()
     els = model.elements(call)
     v = layout.evaluate()
     keys = ("pod", "camera", "head")

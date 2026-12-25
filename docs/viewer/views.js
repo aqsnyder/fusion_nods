@@ -40,7 +40,7 @@ export const STILLS = [
     id: 'camera', title: 'Camera module, one ahead of each eye', size: [2600, 1080], layout: 'rows',
     set(s) { const p = only(s, units(s, 'camera:left')); apart(s, 'camera'); s.thread(p.filter((q) => fasteners.test(q.name))); s.frame(p, 62, 16, [0.06, 0.17, 0.95, 0.83]); },
     labels: [
-      ['camera/Camera window cap', 'Window cap', 'comes off by hand'], ['camera/Camera window, *', 'Camera window', 'sapphire, 1 mm'], ['camera/O-ring 18*', 'O-ring 18 x 1', 'seals the window'], ['camera/Camera nut', 'Camera nut', 'from the front of the housing'], ['camera/Low-light lens*', 'Low-light lens', '6 mm f/1.0'],
+      ['camera/Camera window cap', 'Window cap', 'comes off by hand'], ['camera/Camera window, *', 'Camera window', 'sapphire, 1 mm'], ['camera/O-ring 18*', 'O-ring 18 x 1', 'seals the window'], ['camera/Camera nut', 'Camera nut', 'from the front of the housing'], ['camera/Low-light lens*', 'Low-light lens', '8.45 mm f/1.0'],
       ['camera/O-ring 19*', 'O-ring 19 x 1', 'seals the module in the housing'], ['camera/Dowel pin*', 'Dowel pin 1.5 x 4', 'keeps it from turning'], ['camera/Camera cell', 'Camera cell'], ['camera/Insul*', 'Insulating film', '0.1 mm, keeps the cell off the board'], ['camera/Image sensor*', 'Image sensor', 'Sony IMX585'],
       ['camera/Board B*', 'Board B'], ['camera/Screw*', 'Screw M1.6 x 4'],
     ],
@@ -153,7 +153,7 @@ export const STILLS = [
       s.frame(p.filter((q) => !/^Battery (cable|plug)/.test(q.name)), 90, 0, [0.17, 0.05, 0.83, 0.95], 4);
     },
     labels: [
-      ['camera/Camera window, *:left', 'Camera window', 'sapphire', 'left'], ['camera/Camera window cap:left', 'Window cap', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '6 mm f/1.0', 'left'], ['camera/O-ring 19*:left', 'O-ring', '', 'left'], ['camera/Camera cell:left', 'Camera cell', '', 'right'], ['camera/Image sensor*:left', 'Image sensor', '', 'right'], ['camera/Board B*:left', 'Board B', '', 'right'], ['head/Camera flex:left', 'Camera flex', '', 'right'],
+      ['camera/Camera window, *:left', 'Camera window', 'sapphire', 'left'], ['camera/Camera window cap:left', 'Window cap', '', 'left'], ['camera/Low-light lens*:left', 'Low-light lens', '8.45 mm f/1.0', 'left'], ['camera/O-ring 19*:left', 'O-ring', '', 'left'], ['camera/Camera cell:left', 'Camera cell', '', 'right'], ['camera/Image sensor*:left', 'Image sensor', '', 'right'], ['camera/Board B*:left', 'Board B', '', 'right'], ['head/Camera flex:left', 'Camera flex', '', 'right'],
       ['head/Lens flap*:left', 'Lens flap', 'open', 'left'], ['head/Near lens*', 'Near lens', 'in the open flap', 'right'], ['head/Board A, main', 'Board A', '', 'left'], ['head/Sensor housing', 'Sensor housing', '', 'left'], ['head/Rear cover', 'Rear cover', '', 'right'], ['head/Bottom cover', 'Bottom cover', '', 'left'], ['head/Pod cable boot:left', 'Cable boot', 'silicone', 'left'], ['pod/Pod cover', 'Pod cover', '', 'left'], ['pod/Board D*', 'Board D', '', 'left'], ['pod/Display carrier', 'Display carrier', '', 'left'],
       ['pod/Screen, 1.03*', 'Screen', '', 'left'], ['pod/Lens 3*', 'Lens 3', '', 'right'], ['pod/Lens 2*', 'Lens 2', '', 'right'], ['pod/Lens 1*', 'Lens 1', '', 'right'], ['pod/Cover glass*', 'Cover glass', '', 'right'], ['pod/O-ring 33*', 'O-ring', '', 'right'], ['pod/Lens cell', 'Lens cell', '', 'right'], ['pod/Eyecup', 'Eyecup', '', 'right'],
     ],

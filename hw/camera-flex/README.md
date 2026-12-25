@@ -23,7 +23,8 @@ ground plane, no parts.
 
 Contacts are on the same face at both ends, for Hirose FH26W-39S-0.3SHW(60) on both boards. **Contact n at board B is contact 40 - n at
 board A.** The signals are listed in [`docs/boards.md`](../../docs/boards.md#b-to-a-one-flex-per-camera). Every pair has a ground
-conductor on both sides, and no pair crosses another.
+conductor on both sides, and no pair crosses another. The nets are called `D0` to `D3` after the places on board A's plugs: which of the sensor's lanes lies on them is
+board B's choice.
 
 ## Bends
 

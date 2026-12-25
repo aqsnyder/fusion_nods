@@ -9,13 +9,15 @@ the same kind. What stands in a later file counts. The folder of private files h
     screen.toml     start, stop: lists of messages, each the device's address and its bytes; a number alone is a pause in ms.
                     levels: eight such lists, from the darkest to the brightest. How many rows the screen shows hangs on the lenses, so in place of a
                     byte a message may say "rows high", "rows low", and in the same way "first ...", "last ..." and "pause ...": see filled()
-    camera.csv      register, value: what Sony recommends beside the registers that drivers/camera.c knows
+    camera.csv      register, value: what Sony recommends. A public driver for Linux has it in its tables common_regs and common_normal_mode. What
+                    drivers/camera.c sets by itself doesn't belong in it: see recommended()
 The FPGA's tables come from gateware/model/tables.py. How the image is built up is said in app/unit.h and app/unit.c.
 """
 import argparse
 import csv
 import json
 import pathlib
+import re
 import struct
 import sys
 import tomllib
@@ -138,6 +140,17 @@ def played(messages):
     return out + bytes(2)
 
 
+def recommended(file):
+    """The camera's further registers. The program writes them after its own ones and so would undo those: with the whole tables of a driver the camera
+    would drive the lines of its sync, against the FPGA. And 0x303a would silence what it says of each picture, which the FPGA hands on. Only the clock
+    may be another one, as on the bench."""
+    rows = [[int(x, 0) for x in r] for r in csv.reader(open(file, newline="")) if r and r[0].strip()[0] in "0123456789"]
+    own = re.search(r"ours\[\] = \{(.*?)\n\};", (HERE.parent / "drivers/camera.c").read_text(), re.S)[1]
+    wrong = {a for a, _ in rows} & ({int(a, 16) for a in re.findall(r"\b0x3\w{3}\b", own)} - {0x3014} | {0x3000, 0x303a})
+    assert not wrong, f"take out of {file.name}: {', '.join(f'{a:#x}' for a in sorted(wrong))}"
+    return b"".join(struct.pack("<HB", a, v) for a, v in rows)
+
+
 def image(files, private):
     t = read(files)
     goggle = optics(t)
@@ -151,8 +164,7 @@ def image(files, private):
         assert len(s["levels"]) == 8
         blocks += [(SCREEN, i, played(filled(m, goggle))) for i, m in enumerate([s["start"], s["stop"], *s["levels"]])]
     if camera.exists():
-        rows = [[int(x, 0) for x in r] for r in csv.reader(open(camera, newline="")) if r and r[0].strip()[0] in "0123456789"]
-        blocks.append((CAMERA, 0, b"".join(struct.pack("<HB", a, v) for a, v in rows)))
+        blocks.append((CAMERA, 0, recommended(camera)))
     body = b"".join(struct.pack("<HHI", kind, item, len(b)) + b + bytes(-len(b) % 4) for kind, item, b in blocks) + bytes(8)
     return MAGIC + struct.pack("<III", LAYOUT, len(body), zlib.crc32(body)) + body, [n.name for n in (screen, camera) if not n.exists()]
 

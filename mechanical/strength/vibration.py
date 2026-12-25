@@ -19,7 +19,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 import strength
-from strength import HERE, ROOT, layout, seal
+from strength import HERE, ROOT, calls, layout, seal
 
 Q = 25, 10                  # guess: at its resonance a bolted metal part swings 25 to 10 times as far as it is shaken. The results are for the first
 SPECTRA = {                 # (Hz, g2/Hz), straight lines between them on a log-log chart: MIL-STD-810H, method 514.8
@@ -118,7 +118,7 @@ def tensors(part, U):
 # ---------------------------------------------------------------- the bodies
 def bodies():
     """(mass in t, centre in mm, inertia in t mm2) of the sensor head with both cameras, and of the two pods."""
-    call, out = layout.session(), []
+    call, out = calls.session(), []
     els, known = seal.model.elements(call), {}
     for units in ((("head", 0), ("camera", HALF), ("camera", -HALF)), (("pod", HALF),), (("pod", -HALF),)):
         rows = []

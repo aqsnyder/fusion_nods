@@ -11,7 +11,7 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | Inverter: U7 VIN-GND, input cap C22 (10u 0603) | 1.0 | 3 | 5 | 1.6 | ok |
 | Inverter: U7 CPOUT-GND, C24 (10u 0603) | 0.7 | 3 | 8 | 0.5 | ok |
 
-No loop has moved since the record of 2026-12-23 09:09 UTC (the board file has changed since).
+No loop has moved since the record of 2026-12-25 09:23 UTC (the board file has changed since).
 
 ## Boost: U3 VOUT-GND, output cap C21 (10u 0603)
 
@@ -96,11 +96,11 @@ No loop has moved since the record of 2026-12-23 09:09 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `faab023f88e25ad1ee6da8425d73582d36c798459be0546c85b52ef9e4647002` |
-| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a` |
+| Board commit | `7cffd119a685e6a47fc1401638293c54989f3cf7`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics loops display-board.kicad_pcb` |
-| Run at | 2026-12-25 06:16:23 UTC |
+| Run at | 2026-12-25 09:57:19 UTC |

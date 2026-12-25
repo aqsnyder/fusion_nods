@@ -41,13 +41,13 @@ params = { rbase = "7", rover = "1.5", ton = "20m", toff = "24m" }
     { probe = "+VOUT", measure = "max", from = 0.085, max = 0.3 },               # 5.0 V: off
   ]
 
-# --- Cell FETs: a dead short on +PACK, and the gauge opens both FETs 30 us later --------------------------
+# --- Cell FETs: a dead short on +PACK, and the gauge opens both FETs 70 us later: 61 by gauge/settings.csv, and some to notice ---
 
 [[circuit]]
 name = "Cell FETs"
 refs = ["F1", "U2", "Q1", "Q2", "R15", "R16", "R17", "R18", "R19", "C10", "TP1", "C14", "C15", "C16", "C17", "R20", "R21", "C20", "C22", "C23"]
 sources = { "+CELL" = 8.4, "CELL_NEG" = 0, "CELL_MID" = 4.2 }
-params = { toff = "380u", tshort = "350u" }
+params = { toff = "420u", tshort = "350u" }
 
   [[circuit.analysis]]
   name = "Short circuit"
@@ -77,7 +77,7 @@ params = { rth = "10k" }
   checks = [{ probe = "TH2.1", measure = "v", min = 0.7375 }]
 
   [[circuit.analysis]]
-  name = "Cell at 3 C"                                   # 0.2 A: between 68.75 % and 72.75 %
+  name = "Cell at 3 C"                                   # 0.3 A: between 68.75 % and 72.75 %
   type = "op"
   params = { rth = "23900" }
   probes = ["TH2.1"]

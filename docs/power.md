@@ -71,9 +71,17 @@ cells. Nothing is ordered.
 
 | Function | Part | Setting |
 |---|---|---|
-| Protection, balancing, fuel gauge | TI BQ28Z610-R1, two CSD17577Q3A, 5 A fuse (D-36) | 4.25 V and 2.6 V per cell, 4 A discharge |
+| Protection, balancing, fuel gauge | TI BQ28Z610-R1, two CSD17577Q3A, 5 A fuse (D-36) | 4.25 V and 2.6 V per cell, 4 A discharge, 75 °C |
 | Charging from 5 V USB-C | TI BQ25886 (D-35, D-72) | 1.5 A to 8.4 V, or 8.2 V by a solder bridge |
 | Output to the head unit | TI TPS259571 (D-37) | 2.24 A limit, off below 5.3 V |
+
+**The gauge first has to learn which pack it sits in.** As TI delivers it, it keeps the pack off. Switched on, it would cut the goggle off below 0 °C, do nothing about cells that are too hot,
+read three times the current, and in a short circuit let the fuse melt, in a closed pack. So its 78 settings stand in the repository, [each with its reason](https://github.com/aqsnyder/fusion_nods/blob/main/hw/battery-board/README.md#the-gauges-settings),
+and a program checks them against the board and writes them in from a Raspberry Pi (D-109). Every pack is also set once by a meter: its voltages may read *60 mV* wrong for a cell, and the charger
+ends only 30 mV below its limit. Which cells it has can only be told by TI's own adapter (Q-43). Until then the goggle goes by the battery's voltage and shows no hours.
+
+**Switched off,** goggle and pack take *about 1 mA* together, by the data sheets of their parts, so a full battery lasts *about a year*. The goggle's half goes into the switch at its input, its
+dividers, and the microcontroller that waits for the buttons. A pack on its own takes *0.3 mA*.
 
 The limit leaves room for a head unit of 8.7 W, which draws 1.5 A at 6 V. With both infrared lights at full power it takes 13.4 W, and that is too much for a nearly empty
 battery: *2.3 A*, where [TI](https://www.ti.com/lit/ds/symlink/tps2595.pdf) lets the limiter hold back from 2.05 A on, and the whole goggle would go dark. So the firmware
@@ -82,7 +90,8 @@ dims the lights then, in the worst case to *half*, and does so before the therma
 
 Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
 of 56 x 15 mm. With nothing to touch, the charger would reach the 120 °C at which it slows itself down. So a soft pad under it leads the
-heat into the metal tray: *64 °C* in 35 °C air, simulated (D-72, Q-40). The capacity to set in the gauge is twice one cell's (Q-43).
+heat into the metal tray: *64 °C* in 35 °C air and *78 °C* on the hottest day, simulated (D-72, Q-40). The charger stops after 12 h, so in the cold and at a weak supply it ends early: below 10 °C, with 0.3 A, after
+*a third* of a charge, and at a computer's port of 500 mA, where the time counts half, at *70 %*. Unplugged and plugged in again it goes on.
 
 ### The battery cable and its plugs
 
@@ -111,7 +120,7 @@ In the [mechanical model](mechanical.md) the four cells stand side by side acros
 |---|---|---|
 | Battery, 5.3-8.4 V | Everything | From board E by cable and plug, limited to 2.24 A. Board A passes it on to board F |
 | 0.95 V, 0.85 V, 1.8 V, 1.1 V, 3.3 V | Ti180, LPDDR4, flash, microcontroller | On board A, one TPSM82903 module each, 3 A at most, started in order by hardware (D-46, [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#supplies)). The core's current is not known yet (Q-57) |
-| 5.3 V, 0.6 A at most per eye | Board D | On board A (`VPOD`, D-53). Stays on for 0.5 s after `POD_EN` goes low |
+| 5.3 V, 0.6 A at most per eye | Board D | On board A (`VPOD`, D-53). Comes up in 15 ms, so that the store of each screen board fills gently (D-113), and stays on for 0.5 s after `POD_EN` goes low |
 | 3.8 V, *0.3 A* per eye | Board B's regulators | On board A (`VCAM`). Stays on for 0.2 s after the camera's enable goes low |
 | 3.4 V clean, *0.4 A*, 1.03 A while the shutter moves | Thermal core | On board A in the goggle (`3V3_CORE`), on board C on the bench. 3.14 V have to arrive (D-100) |
 | 1.8 V | Every link's logic; the bank that reaches the thermal core | On board A |

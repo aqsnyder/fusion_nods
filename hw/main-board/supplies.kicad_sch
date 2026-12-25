@@ -16136,7 +16136,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 325.882 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16180,7 +16180,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 322.58 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16191,7 +16191,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 322.58 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16318,7 +16318,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 339.852 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16362,7 +16362,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 336.55 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16373,7 +16373,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 336.55 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16500,7 +16500,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 353.822 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16544,7 +16544,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 350.52 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16555,7 +16555,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 350.52 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16682,7 +16682,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 367.792 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16726,7 +16726,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 364.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -16737,7 +16737,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 364.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -20686,7 +20686,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 297.942 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20730,7 +20730,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 294.64 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20741,7 +20741,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 294.64 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20868,7 +20868,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 311.912 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20912,7 +20912,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 308.61 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -20923,7 +20923,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 308.61 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -22870,7 +22870,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 325.882 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22914,7 +22914,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 322.58 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -22925,7 +22925,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 322.58 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -23052,7 +23052,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 339.852 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23096,7 +23096,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 336.55 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -23107,7 +23107,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 336.55 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -26874,7 +26874,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 325.882 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26918,7 +26918,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 322.58 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -26929,7 +26929,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 322.58 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -27056,7 +27056,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 339.852 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27100,7 +27100,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 336.55 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -27111,7 +27111,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 336.55 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -27966,7 +27966,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 6V3"
+		(property "Value" "10u"
 			(at 242.062 219.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28010,7 +28010,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10X226MQ8QRWC"
+		(property "MPN" "GRM188C81C106MA73D"
 			(at 238.76 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -28021,7 +28021,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung"
+		(property "Manufacturer" "Murata"
 			(at 238.76 218.44 0)
 			(hide yes)
 			(show_name no)

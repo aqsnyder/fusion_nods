@@ -8,8 +8,8 @@ CC24 n_BATT 0 1e-07
 CC25 n_Net_U1_BOOT n_Illuminator_drivers_FLOOD_SW 1e-07
 CC26 n_Illuminator_drivers_FLOOD_LED_A 0 1e-05
 XJ2 n_Illuminator_drivers_FLOOD_LED_A n_Illuminator_drivers_FLOOD_LED_K 0 n_LED_TEMP n_Illuminator_drivers_SPOT_LED_K n_Illuminator_drivers_SPOT_LED_A LIGHTS
-LL1 n_Illuminator_drivers_FLOOD_SW L1_dcr 4.7e-06
-RL1_dcr L1_dcr n_Illuminator_drivers_FLOOD_LED_A 0.19
+LL1 n_Illuminator_drivers_FLOOD_SW L1_dcr 2.2e-06
+RL1_dcr L1_dcr n_Illuminator_drivers_FLOOD_LED_A 0.082
 RR25 n_Illuminator_drivers_FLOOD_LED_K 0 0.11
 XU1 n_Illuminator_drivers_FLOOD_LED_K n_Illuminator_drivers_FLOOD_DIM 0 n_BATT n_Illuminator_drivers_FLOOD_SW n_Net_U1_BOOT TPS92200D1
 

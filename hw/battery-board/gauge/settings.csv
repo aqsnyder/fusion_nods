@@ -1,0 +1,79 @@
+address,type,name,unit,ti,ours,start_only,why
+0x4000,I2,Calibration: Cell Gain,,12101,12101,yes,"A cell may read 60 mV wrong: TI gives the divider to 1 % and the reference to 0.4 %. The charger ends only 30 mV below this chip's limit, so 'gauge.py calibrate' sets it by a meter"
+0x4006,F4,Calibration: CC Gain,mA per count,3.58422,1.19474,yes,"R24 has 3 mOhm, TI's value is for 1: every current would read three times too high, and a goggle that takes 1.4 A would pass for 4.2 A and be switched off"
+0x400A,F4,Calibration: Capacity Gain,,1069035,356345,yes,"298261.6178 times the line above. TI's manual has lost the last digit of its own value"
+0x4015,I1,Calibration: External1 Temp Offset,0.1 C,0,0,yes,"The thermistor may read 5 C wrong at room temperature: TI gives its pull-up resistor to 20 %. 'gauge.py calibrate' sets it as well"
+0x43C0,H2,Settings: Manufacturing: Mfg Status Init,bits,0x0000,0x0078,,"Written last. Bit 3 counts the charge, 4 lets the chip switch the transistors, 5 keeps the highest and lowest values it has seen, 6 allows the two faults for good. As delivered all four are off, and so is the pack"
+0x4600,H1,Settings: Configuration: FET Options,bits,0x20,0x44,,"Bit 2: cells that are too hot open the transistors; as delivered they don't. Bit 6: the pack can be charged while it sleeps; as delivered a pack that lies alone takes no charge. Bit 5 off: a full pack stays connected, or the charger takes it for missing"
+0x4602,H1,Settings: Configuration: I2C Configuration,bits,0x01,0x00,,"The goggle alone speaks first on these two lines. The chip must not send to a charger of its own accord"
+0x4604,H1,Settings: Configuration: Power Config,bits,0x00,0x00,,"Bit 0 would switch off a pack that has lain for a day"
+0x469A,H1,Settings: Configuration: Temperature Enable,bits,0x03,0x02,,"Only the thermistor on the cells counts. The chip's own temperature is the board's, beside the charger, and the higher of the two would pass for the cells'"
+0x469B,H1,Settings: Configuration: DA Configuration,bits,0x11,0x11,,"Two cells in series; it may sleep"
+0x470A,H1,Settings: Configuration: Balancing Configuration,bits,0x01,0x01,,"Balances while it charges"
+0x469D,H1,Settings: AFE: AFE Protection Control,bits,0x70,0x70,,"Halves the steps of the four fast limits, AOLD to ASCD"
+0x46AE,H1,Settings: Protection: Protection Configuration,bits,0x00,0x00,,"An empty pack comes back when its cells have recovered, not only on a charger: in the cold it can be warmed up and used on"
+0x46AF,H1,Settings: Protection: Enabled Protections A,bits,0x57,0x57,,"Cell voltage too low or too high, current too high in or out"
+0x46B0,H1,Settings: Protection: Enabled Protections B,bits,0x35,0x35,,"Too hot, charging or not"
+0x46B1,H1,Settings: Protection: Enabled Protections C,bits,0x14,0x14,,"Its timers for a charge begin at 2 A, which never flows here: the charger has its own of 12 h"
+0x46B2,H1,Settings: Protection: Enabled Protections D,bits,0x0C,0x04,,"Too cold counts only while it charges. As delivered the pack switches off at 0 C. Nor may a broken wire to the thermistor, which reads as deep cold, darken the goggle"
+0x46FC,H1,Settings: Permanent Failure: Enabled PF A,bits,0x00,0x02,,"A cell above 4.5 V keeps the pack off for good"
+0x46FD,H1,Settings: Permanent Failure: Enabled PF B,bits,0x00,0x08,,"So do two pairs that differ by 0.5 V at rest: one of them is failing"
+0x46FE,H1,Settings: Permanent Failure: Enabled PF C,bits,0x00,0x00,,"Its test for a failed transistor counts 5 mA, which a small error of the measurement would reach"
+0x4700,I2,Permanent Fail: SOV: Threshold,mV,4500,4500,,"Such a cell is damaged"
+0x4702,U1,Permanent Fail: SOV: Delay,s,5,5,,
+0x4717,I2,Permanent Fail: VIMR: Delta Threshold,mV,500,500,,
+0x46B3,I2,Protections: CUV: Threshold,mV,2500,2600,,"The cells may go to 2.5 V. Before that U3 opens, at 2.65"
+0x46B5,U1,Protections: CUV: Delay,s,2,2,,
+0x46B6,I2,Protections: CUV: Recovery,mV,3000,3000,,
+0x46B8,I2,Protections: COV: Threshold Low Temp,mV,4300,4250,,"The charger ends at 4.20 V, 4.22 with its tolerance"
+0x46BA,I2,Protections: COV: Threshold Standard Temp,mV,4300,4250,,
+0x46BC,I2,Protections: COV: Threshold High Temp,mV,4300,4250,,
+0x46BE,I2,Protections: COV: Threshold Rec Temp,mV,4300,4250,,
+0x46C0,U1,Protections: COV: Delay,s,2,2,,
+0x46C1,I2,Protections: COV: Recovery Low Temp,mV,3900,4100,,"A little use is enough to charge again"
+0x46C3,I2,Protections: COV: Recovery Standard Temp,mV,3900,4100,,
+0x46C5,I2,Protections: COV: Recovery High Temp,mV,3900,4100,,
+0x46C7,I2,Protections: COV: Recovery Rec Temp,mV,3900,4100,,
+0x46C9,I2,Protections: OCC: Threshold,mA,6000,2500,,"The charger gives 1.5 A"
+0x46CB,U1,Protections: OCC: Delay,s,6,6,,
+0x46CF,I2,Protections: OCD: Threshold,mA,-6000,-4000,,"U3 lets 2.24 A through, F1 melts above 5"
+0x46D1,U1,Protections: OCD: Delay,s,6,6,,
+0x46D2,I2,Protections: OCD: Recovery Threshold,mA,200,200,,"Comes back on a charger only: with U3 behind it, such a current means that something on this board has failed"
+0x469E,H1,Protections: AOLD: Threshold,bits,0xF4,0x44,,"6.5 A for 9 ms. TI's 31 ms would be too late for the fuse, and it can't be changed in a closed pack"
+0x469F,H1,Protections: ASCC: Threshold,bits,0x77,0x77,,"33 A into the cells for 0.43 ms, which nothing here can give"
+0x46A0,H1,Protections: ASCD: Threshold 1,bits,0x77,0x73,,"18 A for 0.43 ms"
+0x46A1,H1,Protections: ASCD: Threshold 2,bits,0xE7,0x27,,"33 A for 0.06 ms, before a short circuit melts the fuse. TI's 0.43 ms would be too late"
+0x46D8,I2,Protections: OTC: Threshold,0.1 C,550,650,,"The charger stops by its own thermistor at 60 C. The cells' maker stops at 70"
+0x46DA,U1,Protections: OTC: Delay,s,2,2,,
+0x46DB,I2,Protections: OTC: Recovery,0.1 C,500,550,,
+0x46DD,I2,Protections: OTD: Threshold,0.1 C,600,750,,"The cells' maker stops at 80 C. 60 is soon reached by a black pack in the sun"
+0x46DF,U1,Protections: OTD: Delay,s,2,2,,
+0x46E0,I2,Protections: OTD: Recovery,0.1 C,550,700,,
+0x46E2,I2,Protections: UTC: Threshold,0.1 C,0,-50,,"The charger stops by its own thermistor at 0 C, and the cells may be charged down to -20"
+0x46E4,U1,Protections: UTC: Delay,s,2,2,,
+0x46E5,I2,Protections: UTC: Recovery,0.1 C,50,0,,
+0x46E7,I2,Protections: UTD: Threshold,0.1 C,0,-400,,"Switched off above; this is for whoever switches it on"
+0x46EA,I2,Protections: UTD: Recovery,0.1 C,50,-350,,
+0x4664,I1,Advanced Charging Algorithms: T4 Temp,C,55,60,,"Up to here the charger charges. Above T4 the chip's own wish is 0 V, and then any small current could pass for the end of a charge"
+0x4666,I2,Advanced Charging Algorithms: Low Temp Charging: Voltage,mV,4000,4200,,"Full means 4.2 V a cell at any temperature. With TI's values a charge at 45 to 60 C, which our charger ends at 4.0 V, would pass for full. With JP1 bridged all four are 4100"
+0x466E,I2,Advanced Charging Algorithms: Standard Temp Charging: Voltage,mV,4200,4200,,
+0x4676,I2,Advanced Charging Algorithms: High Temp Charging: Voltage,mV,4000,4200,,
+0x467E,I2,Advanced Charging Algorithms: Rec Temp Charging: Voltage,mV,4100,4200,,
+0x4693,I2,Advanced Charging Algorithms: Charge Term Taper Current,mA,250,250,,"Full is a current below this. The charger itself ends at 150 mA"
+0x4697,I2,Advanced Charging Algorithms: Charge Term Voltage,mV,75,50,,"And a cell above 4.15 V"
+0x470B,U2,Advanced Charging Algorithms: Bal Time/mAh Cell 1,s per mAh,354,354,,"For 100 ohm in the wire to the middle of the cells, R21"
+0x470D,U2,Advanced Charging Algorithms: Bal Time/mAh Cell 2,s per mAh,361,361,,"For 5 ohm more, R20"
+0x462A,I2,Gas Gauging: Design Capacity mAh,mAh,4400,10000,,"Two cells of 5 Ah side by side"
+0x462C,I2,Gas Gauging: Design Capacity cWh,0.01 Wh,6336,7200,,"72 Wh"
+0x462E,I2,Gas Gauging: Design Voltage,mV,7200,7200,,
+0x45BE,I2,Gas Gauging: Term Voltage,mV,6000,6100,,"Empty: the goggle stops by itself at 5.8 V on its own board, and 1.3 A lose 0.3 V on the way there"
+0x4652,U1,Gas Gauging: Load Mode,,0,1,,"The goggle takes the same power from a full and an empty battery, not the same current"
+0x4206,I2,Gas Gauging: Qmax Cell 1,mAh,4400,10000,yes,"Where it starts from. It learns the true one"
+0x4208,I2,Gas Gauging: Qmax Cell 2,mAh,4400,10000,yes,
+0x420A,I2,Gas Gauging: Qmax Pack,mAh,4400,10000,yes,
+0x4215,I2,Gas Gauging: Avg I Last Run,mA,-2000,-1100,yes,"The goggle's 7.5 to 8 W. TI's value would be 30"
+0x4217,I2,Gas Gauging: Avg P Last Run,0.01 W,-3022,-800,yes,
+0x421F,I2,Gas Gauging: Max Avg I Last Run,mA,-2000,-1100,yes,
+0x4221,I2,Gas Gauging: Max Avg P Last Run,0.01 W,-3022,-800,yes,
+0x460C,I2,Power: Shutdown Voltage,mV,2300,2300,,"Below this for 10 s the chip switches itself off as well. Then, as after the cells are first connected, only a charger wakes it"
+0x4611,I2,Power: Sleep Current,mA,10,10,,

@@ -37,7 +37,7 @@ def signal_sheet(page):
     g = Page('Image sensor and flex', 'sensor.kicad_sch', page, (
         'IMX585 signals, slave address and sync straps,', 'the 39 way flex to board A.'))
     # ---- J1
-    g.block(8, TOP, 54, 68, 'CAMERA FLEX TO BOARD A', 'Pin n here is pin 40 - n on board A. Of every pair, P is the odd pin')
+    g.block(8, TOP, 54, 68, 'CAMERA FLEX TO BOARD A', 'Pin n here is pin 40 - n on board A. Of every pair, P is the even pin')
     g.add('J1', 'Connector_Generic_MountingPin:Conn_01x39_MountingPin', 'TO BOARD A',
           'Connector_FFC-FPC:Hirose_FH26-39S-0.3SHW_2Rows-39Pins-1MP_P0.60mm_Horizontal', 'FH26W-39S-0.3SHW(60)', 'Hirose',
           fields={'Description': '39 way 0.3 mm flex connector, front flip, bottom contact, 1.0 mm high, 0.2 A per contact',

@@ -1,0 +1,230 @@
+* The FPGA has no design yet: 74 parts from display-board.kicad_sch
+
+.param td=25.5
+.param r18=180
+.param rpos=1180
+.param rneg=900
+.param r18r=180
+.param rposr=1180
+.param rnegr=900
+.param vldo=0.8
+.param ron=0.1
+.param cstore=176u
+.param tsup=180
+.param vtp=0.80
+.param vtm=0.35
+.param leak=-5u
+
+* parts
+CC1 n_5V 0 2.2e-05
+CC2 n_5V 0 1e-07
+CC3 n_Net_C3_Pad1 0 4.7e-07
+CC4 n_1V8 0 1e-07
+CC5 n_1V8 0 1e-07
+CC6 n_5V_IN 0 1e-06
+CC7 n_5V 0 1e-07
+CC8 n_5V 0 1e-07
+CC9 n_Shutdown_AVDD_TIMER 0 1e-08
+CC10 n_5V 0 1e-05
+CC11 n_1V8 0 1e-05
+CC12 n_1V8 0 1e-05
+CC13 n_VPOS 0 1e-06
+CC14 n_AVDD 0 1e-05
+CC20 n_5V 0 1e-05
+CC21 n_VPOS 0 1e-05
+CC22 n_5V 0 1e-05
+CC23 n_Supplies_CFLY_P n_Supplies_CFLY_N 1e-06
+CC24 n_Supplies_CPOUT 0 1e-05
+CC25 n_AVEE 0 1e-05
+CC40 n_1V8 0 2.2e-06
+CC41 n_1V8 0 2.2e-06
+CC42 n_AVDD 0 1e-06
+CC43 n_AVDD 0 1e-06
+CC44 n_AVEE 0 1e-06
+CC45 n_AVEE 0 1e-06
+XC60 n_5V 0 STORE
+XC61 n_5V 0 STORE
+XD1 n_Shutdown_CABLE_OK n_EN_AVEE RB521
+XD2 n_Shutdown_CABLE_OK n_RUN RB521
+XJ2 n_1V8 n_AVDD n_AVEE n_SCR_RESET SCREENLOAD
+LL1 n_Supplies_SW_1V8 n_1V8 1e-06
+LL2 n_5V n_Supplies_SW_POS 4.7e-06
+XQ3 n_AVEE n_Net_Q3A_GN n_Net_Q3B_DP n_5V n_Shutdown_CABLE_OK n_Net_Q3A_DN NPPAIR
+XQ4 0 n_Net_Q4A_GN n_Net_Q4A_GN n_5V n_EN_AVDD n_Net_Q4A_DN NPPAIR
+RR1 n_RUN 0 12000
+RR2 n_5V n_EN_VDDI 100000
+RR3 n_5V n_EN_AVDD 100000
+RR4 n_5V n_EN_AVEE 100000
+RR5 n_EN_AVEE n_Net_C3_Pad1 47000
+RR6 n_POD_RESET 0 100000
+RR7 n_SCR_RESET 0 100000
+RR8 n_1V8 n_SCR_SCL 4700
+RR9 n_1V8 n_SCR_SDA 4700
+RR10 n_1V8 n_Net_U2_FB 200000
+RR11 n_Net_U2_FB 0 100000
+RR12 n_5V_IN n_Net_U8_SENSE 97600
+RR13 n_Net_U8_SENSE 0 10000
+RR14 n_5V n_Shutdown_CABLE_OK 100000
+RR15 n_Shutdown_CABLE_OK n_Shutdown_AVDD_TIMER 100000
+RR16 n_POD_EN n_RUN 2200
+RR17 n_Net_Q3B_DP n_Net_Q3A_GN 47000
+RR18 n_Net_Q3A_GN n_AVEE 47000
+RR19 n_Net_Q4A_GN 0 100000
+RR20 n_AVDD n_Net_U4_FB 68100
+RR21 n_Net_U4_FB 0 10700
+RR22 n_VPOS n_Supplies_FB_POS 73200
+RR23 n_Supplies_FB_POS 0 10000
+RR24 n_AVEE n_Supplies_FB_NEG 324000
+RR25 n_Supplies_FB_NEG 0 121000
+RR26 n_AVEE 0 2200
+RR27 0 n_Net_Q3A_DN 22
+RR28 n_AVDD n_Net_Q4A_DN 22
+RR29 n_5V n_Net_U8_CT 100000
+XU1 n_5V 0 n_RUN n_EN_AVEE n_EN_AVDD n_EN_VDDI SEQ3880
+XU2 0 n_Supplies_SW_1V8 n_5V n_EN_VDDI n_Net_U2_FB BUCKAVG
+XU3 n_Supplies_SW_POS 0 n_Supplies_FB_POS n_EN_AVDD n_VPOS n_5V BOOSTAVG
+XU4 n_AVDD n_Net_U4_FB 0 n_EN_AVDD n_VPOS LDOPOS
+XU5 n_RUN 0 n_POD_RESET n_SCR_RESET n_1V8 n_Cable_and_sequencing_RAILS_UP AND3
+XU6 n_Net_C3_Pad1 0 n_Cable_and_sequencing_RAILS_UP n_1V8 SCHMITT
+XU7 n_5V 0 n_Supplies_CPOUT n_AVEE n_Supplies_FB_NEG n_EN_AVEE n_Supplies_CFLY_N n_Supplies_CFLY_P INVREG
+XU8 n_Shutdown_CABLE_OK 0 n_5V n_Net_U8_CT n_Net_U8_SENSE n_5V SUP3808
+XU9 n_EN_AVDD 0 n_5V n_unconnected_U9_CT_Pad4 n_Shutdown_AVDD_TIMER n_5V SUP3808
+XU10 n_5V_IN 0 0 n_unconnected_U10_ST_Pad5 n_5V IDEALDIODE
+
+* sources
+V_n_5V_IN n_5V_IN 0 DC 5.5
+V_n_POD_RESET n_POD_RESET 0 DC 1.8
+
+* models
+.subckt STORE p n
+C1 p c {cstore}
+R1 c n 45m
+.ends
+.subckt RB521 k a
+D1 a k DS
+.model DS D(is=5e-7 rs=5 n=1.03)
+.ends
+.subckt SCREENLOAD v18 avdd avee rst
+.func s(x) {0.5*(1+tanh(x))}
+B1 v18 0 I = V(v18)*(1/{r18r} + (1/{r18}-1/{r18r})*s((V(rst)-0.9)/0.05))
+B2 avdd 0 I = V(avdd)*(1/{rposr} + (1/{rpos}-1/{rposr})*s((V(rst)-0.9)/0.05))
+B3 avee 0 I = V(avee)*(1/{rnegr} + (1/{rneg}-1/{rnegr})*s((V(rst)-0.9)/0.05))
+.ends
+.subckt NPPAIR sn gn dp sp gp dn
+MN dn gn sn NM
+MP dp gp sp PM
+.model NM VDMOS(nchan vto=0.75 kp=1.6 rd=0.2 rs=0.05 cgs=40p cgdmax=20p cgdmin=7p a=1 cjo=11p is=1e-12)
+.model PM VDMOS(pchan vto=-0.75 kp=0.8 rd=0.4 rs=0.1 cgs=36p cgdmax=18p cgdmin=6p a=1 cjo=10p is=1e-12)
+.ends
+.subckt SEQ3880 vcc gnd en f3 f2 f1
+.func s(x) {0.5*(1+tanh(x))}
+* up and dn count milliseconds since the enable went high or low
+Bon on 0 V = s((V(en,gnd)-1.25)/0.02)
+Bu 0 up I = 1m*V(on) - 10m*V(up)*(1-V(on))
+Cu up 0 1u
+Ru up 0 1e9
+Bd 0 dn I = 1m*(1-V(on)) - 10m*V(dn)*V(on)
+Cd dn 0 1u
+Rd dn 0 1e9
+B1 f1 gnd I = V(f1,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-{td})/0.02) - (1-V(on))*s((3*{td}-V(dn))/0.02)))
+B2 f2 gnd I = V(f2,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-2*{td})/0.02) - (1-V(on))*s((2*{td}-V(dn))/0.02)))
+B3 f3 gnd I = V(f3,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-3*{td})/0.02) - (1-V(on))*s(({td}-V(dn))/0.02)))
+Ien vcc en 7u
+Rv vcc gnd 200k
+.ends
+.subckt BUCKAVG gnd sw vin en fb
+.func s(x) {0.5*(1+tanh(x))}
+Bon on 0 V = s((V(en,gnd)-0.8)/0.05)*s((V(vin,gnd)-2.4)/0.02)
+Bs 0 ss I = 3.4m*(0.62-V(ss))*V(on) - 0.1*V(ss)*(1-V(on))
+Cs ss 0 1u
+Rs ss 0 1e9
+Vs s sw 0
+Bo gnd s I = V(on)*max(0, min(1, 40*(min(V(ss),0.6)-V(fb,gnd))))
+Bi vin gnd I = max(0, i(Vs))*V(sw,gnd)/0.88/max(V(vin,gnd), 1)
+.ends
+.subckt BOOSTAVG sw gnd fb en vout vin
+.func s(x) {0.5*(1+tanh(x))}
+Bon on 0 V = s((V(en,gnd)-0.8)/0.05)*s((V(vin,gnd)-1.7)/0.02)
+Bs 0 ss I = 1.8m*(0.82-V(ss))*V(on) - 0.1*V(ss)*(1-V(on))
+Cs ss 0 1u
+Rs ss 0 1e9
+Rsw sw gnd 1e6
+Vs s vout 0
+Bo gnd s I = V(on)*max(0, min(0.5, 20*(min(V(ss),0.795)-V(fb,gnd))))
+Bi vin gnd I = max(0, i(Vs))*V(vout,gnd)/0.86/max(V(vin,gnd), 1)
+.ends
+.subckt LDOPOS out fb gnd en in
+.func s(x) {0.5*(1+tanh(x))}
+Bo in out I = s((V(en,gnd)-0.8)/0.05)*max(0, min(min(1, V(in,out)/1.0), 40*({vldo}-V(fb,gnd))))
+Rq in gnd 100k
+.ends
+.subckt AND3 a gnd b y vcc c
+.func s(x) {0.5*(1+tanh(x))}
+B1 y1 0 V = V(vcc,gnd)*s((V(a,gnd)-V(vcc,gnd)/2)/0.02)*s((V(b,gnd)-V(vcc,gnd)/2)/0.02)*s((V(c,gnd)-V(vcc,gnd)/2)/0.02)*s((V(vcc,gnd)-0.8)/0.05)
+R1 y1 y 50
+C1 y gnd 10p
+.ends
+.subckt SCHMITT a gnd y vcc
+.func s(x) {0.5*(1+tanh(x))}
+By y0 0 V = V(vcc,gnd)*s((V(a,gnd)-{vtp}+({vtp}-{vtm})*V(m))/0.02)
+Bm m0 0 V = s((V(a,gnd)-{vtp}+({vtp}-{vtm})*V(m))/0.02)
+Ia a gnd {leak}
+Rm m0 m 1k
+Cm m 0 1n
+Ry y0 y 50
+Cy y gnd 10p
+.ends
+.subckt INVREG vin gnd cpout vout fb en cn cp
+.func s(x) {0.5*(1+tanh(x))}
+Rn cn gnd 1e6
+Rl cpout gnd 1e6
+Rp cp gnd 1e6
+Bon on 0 V = s((V(en,gnd)-0.8)/0.05)*s((V(vin,gnd)-2.4)/0.02)
+Vs cpout s 0
+Bp s gnd I = V(on)*max(0, min(0.5, (V(vin,gnd)+V(cpout,gnd))/1.7))
+Bo vout cpout I = V(on)*max(0, min(min(0.5, V(vout,cpout)/0.8), 40*(1.22+V(fb,gnd))))
+Bi vin gnd I = max(0, i(Vs))
+.ends
+.subckt SUP3808 rst gnd mr ct sense vdd
+.func s(x) {0.5*(1+tanh(x))}
+Rmr mr gnd 1e9
+Rct ct gnd 1e7
+Bok ok0 0 V = s((V(sense,gnd)-0.405*(1.01-0.01*V(ok)))/0.5m)*s((V(vdd,gnd)-1)/0.05)
+Rok ok0 ok 1k
+Cok ok 0 43n
+* t climbs towards 1.2 V, passes 1 V after the delay time and falls at once
+Bt 0 t I = 1.79u*(1.2-V(t))*s((V(ok)-0.5)/0.02)*(1000/{tsup}+(50-1000/{tsup})*s((0.5*V(vdd,gnd)-V(ct,gnd))/0.1)) - 0.1*V(t)*s((0.5-V(ok))/0.02)
+Ct t 0 1u
+Rt t 0 1e9
+Bout rst gnd I = V(rst,gnd)*(1e-9 + 1e-2*s((1-V(t))/0.002))
+Rq vdd gnd 1e7
+.ends
+.subckt IDEALDIODE in gnd en st out
+.func s(x) {0.5*(1+tanh(x))}
+Bon on 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))*s((V(in,gnd)-1.2)/0.05)
+Ron on 0 1e6
+Bg 0 g I = 1u*(V(on)*(1.05-V(g))/70 - (1-V(on))*V(g)/1.7)
+Cg g 0 1p
+Rg g 0 1e12
+Vs in a 0
+Bd a out I = V(a,out)*V(g)/max({ron}, 0.31/max(V(in,gnd)-0.6, 0.1))
+Dbody a out DBODY
+* the board leaves this pin open: here it shows the current
+Bst st gnd V = I(Vs)
+Ren en gnd 1e9
+.model DBODY D(is=1e-9 rs=0.3 n=1.2)
+.ends
+* 0.6 s without a design, then the design holds POD_EN low, and at 0.7 s it drives it high, at 1.71 V
+Vbank bank 0 PWL(0 1.89 600m 1.89 600.01m 0 700m 0 700.01m 1.71)
+Bline bank n_POD_EN I = V(bank,n_POD_EN) / (time < 0.6001 ? 18000 : 50)
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 0.0001 0.85
+wrdata start.tran v(n_POD_EN) v(n_RUN) v(n_1V8) v(n_AVDD) v(n_AVEE) v(n_SCR_RESET) v(n_5V)
+quit
+.endc
+.end

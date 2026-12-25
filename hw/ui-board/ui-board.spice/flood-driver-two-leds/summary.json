@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:05:06Z",
+ "generated": "2026-12-25T09:04:50Z",
  "schematic": {
   "file": "ui-board.kicad_sch",
-  "sha256": "f5a41790a8de2e9c73167972a2bb385c7dc2b84d6070f60823fa35df75f24ae9",
+  "sha256": "c1b5a989f68b53358d06e3fb09391108f3d0de6d45e8eeb29c71ded159bbd3b1",
   "files": [
    "ui-board.kicad_sch",
    "interface.kicad_sch",
@@ -18,7 +18,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
    "dirty": false
   }
  },
@@ -26,7 +26,7 @@
   "file": "ui-board.spice.toml",
   "sha256": "c4c5caefd1693c7413cbd5616f10705cc39c016fbe51b13f09c6045e829af395"
  },
- "models_sha256": "d457318761c049f65daa9199014871aca51cd45e8e78cf0817aa62287d522b9a",
+ "models_sha256": "5963232e19acc9e198eb65a8138ae6463b616dd8db32a6172c886f7412f5fdda",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
  "command": "kicad-spice run ui-board.kicad_sch",
@@ -45,7 +45,7 @@
  ],
  "models": {
   "J2": "78171-5006",
-  "L1": "DFE252012F-4R7M=P2",
+  "L1": "DFE252012F-2R2M=P2",
   "U1": "TPS92200D1DDCR"
  },
  "placeholders": {
@@ -81,7 +81,7 @@
      "to": 0.0015,
      "min": 0.096,
      "max": 0.102,
-     "value": 0.09900610173188652,
+     "value": 0.09900469666623737,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -92,19 +92,19 @@
      "from": 0.0012,
      "to": 0.0015,
      "max": 0.02,
-     "value": 0.001961588200000003,
+     "value": 0.004895284599999994,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+149.6 %"
     },
     {
      "probe": "U1.1",
      "measure": "max",
      "max": 0.14,
-     "value": 0.0999037483,
+     "value": 0.101604553,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.7 %"
     },
     {
      "probe": "U1.1",
@@ -112,10 +112,10 @@
      "from": 0.0016,
      "to": 0.002,
      "max": 0.005,
-     "value": 0.00164045055,
+     "value": 0.00163502301,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.3 %"
     }
    ]
   },
@@ -130,7 +130,7 @@
      "to": 0.0015,
      "min": 0.096,
      "max": 0.102,
-     "value": 0.09900212140515408,
+     "value": 0.09902354591237786,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -139,10 +139,10 @@
      "probe": "U1.1",
      "measure": "max",
      "max": 0.14,
-     "value": 0.0997226712,
+     "value": 0.100673525,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.0 %"
     }
    ]
   },
@@ -157,7 +157,7 @@
      "to": 0.0015,
      "min": 0.096,
      "max": 0.102,
-     "value": 0.09901990153965355,
+     "value": 0.09901421563708715,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -166,19 +166,20 @@
      "probe": "U1.1",
      "measure": "max",
      "max": 0.14,
-     "value": 0.100249899,
+     "value": 0.1014243,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.2 %"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-23T09:53:10Z",
+  "record": "2026-12-24T11:05:06Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the models"
   ],
-  "moved": 0
+  "moved": 5
  }
 }

@@ -15,15 +15,15 @@ Placeholder models: J2 (78171-5006): the LEDs on the cable, fitted to 1.55 V typ
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
 | Start and stop, 7.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 1.96 mV | at most 0.02 | same | ✓ |
-| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 99.9 mV | at most 0.14 | same | ✓ |
-| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | same | ✓ |
+| Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 4.9 mV | at most 0.02 | +149.6 % | ✓ |
+| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 102 mV | at most 0.14 | +1.7 % | ✓ |
+| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | -0.3 % | ✓ |
 | Empty pack 6.0 V, highest LED voltage | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 99.7 mV | at most 0.14 | same | ✓ |
+| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 101 mV | at most 0.14 | +1.0 % | ✓ |
 | Full pack 8.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Full pack 8.4 V, typical LEDs | highest at `U1.1` | 100 mV | at most 0.14 | same | ✓ |
+| Full pack 8.4 V, typical LEDs | highest at `U1.1` | 101 mV | at most 0.14 | +1.2 % | ✓ |
 
-Nothing has moved since the record of 2026-12-23 09:53 UTC (the schematic changed since).
+5 results moved since the record of 2026-12-24 11:05 UTC (the schematic and the models changed since).
 
 ## Start and stop, 7.4 V, typical LEDs
 
@@ -36,8 +36,8 @@ A transient run from 0 to 2 ms.
 | Measure | Result | Limit |  |
 |---|---|---|---|
 | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | ✓ |
-| peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 1.96 mV | at most 0.02 | ✓ |
-| highest at `U1.1` | 99.9 mV | at most 0.14 | ✓ |
+| peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 4.9 mV | at most 0.02 | ✓ |
+| highest at `U1.1` | 102 mV | at most 0.14 | ✓ |
 | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | ✓ |
 
 ## Empty pack 6.0 V, highest LED voltage
@@ -51,7 +51,7 @@ A transient run from 0 to 1.5 ms. Parameters: `vf_more` = 0.3. Sources for this 
 | Measure | Result | Limit |  |
 |---|---|---|---|
 | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | ✓ |
-| highest at `U1.1` | 99.7 mV | at most 0.14 | ✓ |
+| highest at `U1.1` | 101 mV | at most 0.14 | ✓ |
 
 ## Full pack 8.4 V, typical LEDs
 
@@ -64,7 +64,7 @@ A transient run from 0 to 1.5 ms. Sources for this run: `+BATT` = 8.4.
 | Measure | Result | Limit |  |
 |---|---|---|---|
 | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | ✓ |
-| highest at `U1.1` | 100 mV | at most 0.14 | ✓ |
+| highest at `U1.1` | 101 mV | at most 0.14 | ✓ |
 
 ## The circuit
 
@@ -83,7 +83,7 @@ A transient run from 0 to 1.5 ms. Sources for this run: `+BATT` = 8.4.
 | C25 | 100n 50V | CC0402KRX7R9BB104 | built in | simulated |
 | C26 | 10u 25V | GRM188R61E106MA73D | built in | simulated |
 | J2 | LEDS | 78171-5006 | `LIGHTS` from `inline`; PLACEHOLDER: the LEDs on the cable, fitted to 1.55 V typical and 1.85 V at most at 1 A. The shape of the curve is a guess | simulated |
-| L1 | 4u7 | DFE252012F-4R7M=P2 | inductor (henry 4.7e-06, ohm 0.19) | simulated |
+| L1 | 2u2 | DFE252012F-2R2M=P2 | inductor (henry 2.2e-06, ohm 0.082) | simulated |
 | R25 | 0R11 | ERJ-3BSFR11V | built in | simulated |
 | U1 | TPS92200D1 | TPS92200D1DDCR | `TPS92200D1` from `tps92200d1.lib`; PLACEHOLDER: TI has none: made from data sheet SLVSER4B. The speed of its error amplifier and what it does with it while DIM is low are guesses | simulated |
 
@@ -92,14 +92,14 @@ A transient run from 0 to 1.5 ms. Sources for this run: `+BATT` = 8.4.
 |  |  |
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `f5a41790a8de2e9c…` |
-| Schematic commit | `9a7930035a2c` |
+| Schematic checksum (SHA-256, all sheets) | `c1b5a989f68b5335…` |
+| Schematic commit | `7cffd119a685` |
 | Sidecar | `ui-board.spice.toml` |
-| Models checksum | `d457318761c049f6…` |
+| Models checksum | `5963232e19acc9e1…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 11:05 UTC |
+| Run at | 2026-12-25 09:04 UTC |
 | Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

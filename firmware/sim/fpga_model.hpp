@@ -280,7 +280,7 @@ struct FpgaModel : Chip {
     for (int e = 0; e < 2; e++) {
       Eye &i = eye[e];
       Camera &c = w.camera[e];
-      i.sent = i.comes ? (uint32_t)(38 * reg[6] / 4) << 12 | (uint32_t)(c.get(0x3018, 1) == 4 ? c.get(0x3046, 2) : 2180) >> half() : 0;
+      i.sent = i.comes ? (uint32_t)(38 * reg[6] / 4) << 12 | (uint32_t)(c.window() ? c.get(0x3046, 2) : 2180) >> half() : 0;
       i.good = i.safe;
       if (!line(e)) i.seen = 0;
       if (sends && line(e)) {
@@ -299,7 +299,7 @@ struct FpgaModel : Chip {
   }
   // The rows and groups of four columns that are cut away have to be those that the camera sends round its picture: pages 36 and 38 of its data sheet
   void margins(int e) {
-    bool all = w.camera[e].get(0x3018, 1) != 4;
+    bool all = !w.camera[e].window();
     int above = all ? half() ? 5 : 11 : half() ? 0 : 1, beside = all ? half() ? 1 : 2 : 0;
     if ((int)(reg[0x30] & 63) != (beside << 4 | above)) w.complaints.say(w.t, "%s camera: the FPGA cuts its picture out at the wrong place", w.camera[e].name.c_str());
   }

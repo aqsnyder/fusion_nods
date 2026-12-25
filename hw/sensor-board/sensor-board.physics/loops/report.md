@@ -9,7 +9,7 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402) | 1.0 | 3 | 5 | 1.5 | ok |
 | 1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603) | 1.1 | – | 6 | 4.8 | measured |
 
-No loop has moved since the record of 2026-12-25 05:37 UTC (the board file has changed since).
+No loop has moved since the record of 2026-12-25 12:58 UTC (the board file has changed since).
 
 ## 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)
 
@@ -56,11 +56,11 @@ No loop has moved since the record of 2026-12-25 05:37 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f` |
-| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f` |
+| Board commit | `620a6a601a4806588c2efbff044f4f56b1a8e997`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
+| Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics loops sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 06:16:17 UTC |
+| Run at | 2026-12-25 13:04:52 UTC |

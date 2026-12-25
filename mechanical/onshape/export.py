@@ -3,6 +3,9 @@
 KiCad boards with every component on them.
 
     python3 mechanical/onshape/export.py               # parts from Onshape, boards from hw/
+    python3 mechanical/onshape/export.py --values      # after other values or part numbers on a board, or another row in bom/goggle-parts.csv,
+                                                       # and nothing else. No Onshape needed
+    python3 mechanical/onshape/export.py --copper      # the same after new tracks, when every part is where it was. Needs KiCad, no Onshape
     python3 mechanical/onshape/export.py --check       # is the file about the boards and the parts as they are now? No Onshape needed
 
 The viewer in docs/viewer/ and the exploded views and animations of mechanical/views/ are drawn from this file, so they need
@@ -10,7 +13,11 @@ neither Onshape nor KiCad. The boards are placed by fit.py, which stops when an 
 picture of its real copper, solder mask and print, made by KiCad without the components. Flexes are drawn folded, with the
 picture of the flat flex laid along the fold.
 
-Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow.
+Another resistor or capacitor on the same pads can't be seen, only its value and its part number stand in the file. So --values writes those
+into the file as it is, and who sells a part, the only thing it takes from the shopping list. --copper also puts new pictures of the bare board on its faces. Both take the board that the file was made from out
+of git's history, and stop when more than that has changed.
+
+Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow; --copper all but the first, --values only git.
 """
 import csv
 import hashlib
@@ -27,12 +34,13 @@ import model
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/viewer/goggle.glb"
 CHORD, ANGLE = 0.015, 0.12                          # mm and rad: how closely the triangles follow a curved face
-SOURCES = ["mechanical/onshape/goggle.fs", "mechanical/onshape/layout.py", "bom/goggle-parts.csv"]
+SHOP = "bom/goggle-parts.csv"
+SOURCES = ["mechanical/onshape/goggle.fs", "mechanical/onshape/layout.py", SHOP]
 BESIDES = ["camera-flex", "thermal-flex", "led-boards"]        # drawn by the model, with pictures of their copper from KiCad
 
 
-def digest(path):
-    return hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+def digest(path, raw=None):
+    return hashlib.sha256((raw or (ROOT / path).read_bytes()).replace(b"\r\n", b"\n")).hexdigest()
 
 
 def sources():
@@ -43,6 +51,11 @@ def sources():
             found.add(pcb.relative_to(ROOT).as_posix())
             found |= {f"hw/lib/3d_models/{m}" for m in re.findall(r'/lib/3d_models/([^"]+)"', pcb.read_text(encoding="utf-8"))}
     return {p: digest(p) for p in sorted(found)}
+
+
+def sellers():
+    """Who sells each part number, by the shopping list. Nothing else of that list stands in the file, neither prices nor links."""
+    return {r["part"]: r["from"] for r in csv.DictReader((ROOT / SHOP).open(encoding="utf-8"))}
 
 
 # ---------------------------------------------------------------- glTF
@@ -86,8 +99,8 @@ class Glb:
             self.known[key] = len(self.doc["materials"]) - 1
         return self.known[key]
 
-    def texture(self, jpeg):
-        self.doc.setdefault("images", []).append({"bufferView": self.view(jpeg), "mimeType": "image/jpeg"})
+    def texture(self, name, jpeg):
+        self.doc.setdefault("images", []).append({"name": name, "bufferView": self.view(jpeg), "mimeType": "image/jpeg"})
         self.doc.setdefault("samplers", [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}])
         self.doc.setdefault("textures", []).append({"source": len(self.doc["images"]) - 1, "sampler": 0})
         return len(self.doc["textures"]) - 1
@@ -134,9 +147,33 @@ class Glb:
         while len(self.data) % 4:
             self.data.append(0)
         self.doc["buffers"] = [{"byteLength": len(self.data)}]
-        doc = json.dumps(self.doc, ensure_ascii=False, separators=(",", ":")).encode()
-        doc += b" " * (-len(doc) % 4)
-        path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(doc) + len(self.data)) + struct.pack("<I4s", len(doc), b"JSON") + doc + struct.pack("<I4s", len(self.data), b"BIN\0") + bytes(self.data))
+        write(path, self.doc, bytes(self.data))
+
+
+def write(path, doc, data):
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(data)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(data), b"BIN\0") + data)
+
+
+def read(path):
+    """What write() wrote: (doc, data)."""
+    raw = path.read_bytes()
+    n = struct.unpack("<I", raw[12:16])[0]
+    return json.loads(raw[20:20 + n]), raw[28 + n:]
+
+
+def exchange(doc, data, new):
+    """The file's data with other bytes in some of its views. new: {number of the view: bytes}."""
+    out = bytearray()
+    for i, v in enumerate(doc["bufferViews"]):
+        raw = new.get(i, data[v["byteOffset"]:v["byteOffset"] + v["byteLength"]])
+        out += bytes(-len(out) % 4)
+        v["byteOffset"], v["byteLength"] = len(out), len(raw)
+        out += raw
+    out += bytes(-len(out) % 4)
+    doc["buffers"] = [{"byteLength": len(out)}]
+    return bytes(out)
 
 
 # ---------------------------------------------------------------- parts from Onshape
@@ -175,7 +212,7 @@ def unroll(pts, nor):
     n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     area = np.linalg.norm(n, axis=1)
     n /= np.maximum(area, 1e-12)[:, None]
-    ids = np.unique(np.round(pts / 1e-3).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3)
+    ids = np.unique(np.round(pts / 1e-3 + 0.25).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3)     # the quarter: the model has steps of half a micrometre
     edges = {}
     for t, (a, b, c) in enumerate(ids):
         for i, j in ((a, b), (b, c), (c, a)):
@@ -353,7 +390,7 @@ def flex_uv(board, pts, nor, size, ends):
     normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None]
     best = None
     for sx, sv, top in itertools.product((1, -1), (1, -1), (0, 1)):
-        uv, ok = np.full((len(tri), 3, 2), np.nan), True
+        uv = np.full((len(tri), 3, 2), np.nan)
         for k in (0, 1):
             here = face == k
             x, v = tri[here][..., 0], flat[here][..., 1]
@@ -416,7 +453,7 @@ def main():
             body = np.vstack([p for ref, p, *_ in fit.pieces(tmp / b / f"{b}.glb") if ref == "board"])
             outline[b] = body.min(0)[:2], body.max(0)[:2]
     print("  drawn: " + ", ".join(f"{b} {len({r for r, *_ in s}) - 1} components" + (f" (no 3D model: {', '.join(missing[b])})" if missing[b] else "") for b, s in solid.items()))
-    texture = {q: glb.texture(j) for q, j in skins.items()}
+    texture = {q: glb.texture(" ".join(q), j) for q, j in skins.items()}
 
     def pads(name, ref, move):
         """Where the pads of a connector are in the sensor head, and the way from a flex in it to the board."""
@@ -490,7 +527,7 @@ def main():
             glb.node(ref, parent, glb.mesh(f"{name} {ref}", groups[ref]), {"value": known.get(ref, [""])[0], "mpn": known.get(ref, ["", ""])[1]})
         return first
 
-    shop = {r["part"]: r["from"] for r in csv.DictReader((ROOT / "bom/goggle-parts.csv").open(encoding="utf-8"))}
+    shop = sellers()
     real = {boards.BOARDS[b][3]: b for b in files}
     known, shared, count = {}, {}, 0
 
@@ -534,14 +571,61 @@ def main():
     print(f"  {OUT.relative_to(ROOT)}: {count} parts, {len(glb.doc['nodes'])} nodes, {tri:,} triangles, {OUT.stat().st_size / 1e6:.1f} MB")
 
 
-def check():
-    raw = OUT.read_bytes()
-    doc = json.loads(raw[20:20 + struct.unpack("<I", raw[12:16])[0]])
+def stale(doc):
+    """[(path, its checksum in the file)] of all that has changed since the file was made."""
     then, now = doc["extras"]["made_from"], sources()
-    old = [p for p in sorted({*then, *now}) if then.get(p) != now.get(p)]
+    return [(p, then.get(p)) for p in sorted({*then, *now}) if then.get(p) != now.get(p)]
+
+
+def renew(copper):
+    """--values and --copper: what is new on a board, into the file as it is."""
+    import tempfile
+    sys.path.insert(0, str(ROOT / "hw/tools"))
+    import onlyvalues
+    doc, data = read(OUT)
+    changed, pictures = [], {}
+    for path, then in stale(doc):
+        if path == SHOP:
+            shop, count = sellers(), 0
+            for extras in (node["extras"] for node in doc["nodes"] if "from" in node.get("extras", {})):
+                count += extras["from"] != shop.get(extras["number"], "")
+                extras["from"] = shop.get(extras["number"], "")
+            changed.append(f"{path} ({count})")
+            for extras in (doc["extras"], doc["scenes"][0]["extras"]):
+                extras["made_from"][path] = digest(path)
+            continue
+        if not path.endswith(".kicad_pcb") or then is None or not (ROOT / path).exists():
+            sys.exit(f"{path} has changed: run export.py")
+        why = onlyvalues.refused(path, lambda raw: digest(path, raw) == then, onlyvalues.shape if copper else onlyvalues.plain)
+        if why:
+            sys.exit(f"{path}: {why}: run export.py" + ("" if copper else ", with --copper if every part is where it was"))
+        name, count = path.split("/")[1], 0
+        known = values(name)
+        for node in doc["nodes"]:
+            if node.get("extras", {}).get("board") == name:
+                for part in (doc["nodes"][i] for i in node["children"]):
+                    if part["name"] in known and "value" in part.get("extras", {}):
+                        new = dict(zip(("value", "mpn"), known[part["name"]]))
+                        count += new != part["extras"]
+                        part["extras"] = new
+        if copper:
+            with tempfile.TemporaryDirectory() as tmp:
+                pictures |= {next(im["bufferView"] for im in doc["images"] if im["name"] == f"{name} {side}"): skin(name, side, pathlib.Path(tmp)) for side in ("top", "bottom")}
+        changed.append(f"{name} ({count})")
+        for extras in (doc["extras"], doc["scenes"][0]["extras"]):
+            extras["made_from"][path] = digest(path)
+    if changed:
+        write(OUT, doc, exchange(doc, data, pictures))
+    print(f"{OUT.relative_to(ROOT)}: " + (f"new {'pictures and ' if copper else ''}values written: {', '.join(changed)}" if changed else "up to date"))
+
+
+def check():
+    old = [p for p, _ in stale(read(OUT)[0])]
     print(f"{OUT.relative_to(ROOT)}: " + (f"older than {', '.join(old)}: run export.py" if old else "up to date"))
     sys.exit(1 if old else 0)
 
 
 if __name__ == "__main__":
-    check() if "--check" in sys.argv else main()
+    if {*sys.argv[1:]} - {"--values", "--copper", "--check"}:
+        sys.exit(__doc__)
+    check() if "--check" in sys.argv else renew("--copper" in sys.argv) if {"--copper", "--values"} & {*sys.argv} else main()

@@ -55,4 +55,6 @@ Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outsi
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
 - **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.6 °C of warming make a screen of 74 °C.
 - **It leaves out** the sun, which can add *10 to 20 °C* to anything black, and the helmet mount, which takes a little heat away.
+- **The boards go by it.** Their own calculations, `hw/<board>/<board>.pads.toml` with [`padheat.py`](../../hw/tools/padheat.py), start from the warmth of housing, pods and camera cells found here and look
+  at every part: the image sensor's warmest solder joints come to *84 °C* there, where this one has *79 °C* for the sensor as a whole. After a change here, change those files and run them again.
 - **A heater in the machined housing replaces it:** 9.3 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).

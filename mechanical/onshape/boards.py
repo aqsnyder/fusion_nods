@@ -10,6 +10,7 @@ import json
 import pathlib
 import sys
 
+import calls
 import layout
 import model
 
@@ -120,7 +121,7 @@ def dxf(shapes):
 
 
 def main(version):
-    call = layout.session()
+    call = calls.session()
     els = model.elements(call)
     vid = next((x["id"] for x in call("GET", f"/documents/d/{layout.DOC}/versions") if x["name"].startswith(version)), "")
     studios = {k: els[model.STUDIOS[k][0]] for k in {b[1] for b in BOARDS.values()}}

@@ -272,7 +272,7 @@ def charger_sheet(page):
     g.callout('CHARGE SETTINGS\n'
               'R3: 3810 ohm per ampere, so 5.76 k is 1.5 A: four cells in about 8 h, with U1 cooled by the soft pad under the board. JP1 open: 8.40 V. '
               'JP1 bridged: 8.20 V, about 10 % less run time and a longer cell life. R4: 1110 / 442 = 2.51 A from USB, less when D+ and D- '
-              'show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.2 A below 10 C, 8.0 V above 45 C.',
+              'show a 500 mA port. TH2: no charge below 0 C or above 60 C, 0.3 A below 10 C, 8.0 V above 45 C.',
               8, 64, 50, 'info')
     g.callout('OUTPUT SETTINGS\n'
               'R10: 2000 / 909 + 0.04 = 2.24 A. R8, R9: on above 5.8 V, off below 5.3 V (2.65 V per cell). C12: 4.2 V/ms, so '
@@ -430,9 +430,9 @@ def cells_sheet(page):
               'then W1 (CELL +). Take them off in the reverse order. The cells can deliver over 200 A into a slip of the iron: '
               'tape the open tabs.', 122, 46, 37, 'critical')
     g.callout('BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\n'
-              'Use a two-channel supply in place of the cells first. Over J2 or the test pads, with TI\'s bqStudio and an '
-              'EV2400, load: two cells in series, 10000 mAh, R24 = 3 mOhm, cell limits 4.25 V and 2.6 V, 4 A discharge, 2.5 A charge, balancing on, '
-              'BROADCAST off. Then set FET_EN. The settings table is in hw/battery-board/README.md.', 122, 62, 37, 'bringup')
+              'TI\'s own limits don\'t fit these cells. Begin with a supply in place of the cells. Put 5 V into J1 once to '
+              'wake U2, connect a Raspberry Pi to TP5, TP6 and TP7, and run gauge/gauge.py write, then calibrate. The settings with their reasons are in '
+              'gauge/settings.csv, the steps in hw/battery-board/README.md.', 122, 62, 37, 'bringup')
     return g
 
 

@@ -17,6 +17,7 @@ import urllib.parse
 
 import numpy as np
 
+import calls
 import fit
 import layout
 import model
@@ -56,7 +57,7 @@ def flip(call, top, degrees=0.0):
 
 def main():
     import helmet
-    call = layout.session()
+    call = calls.session()
     els = model.elements(call)
     about, parts = helmet.read_glb(helmet.OUT)
     paint = colours(helmet.OUT)
@@ -121,7 +122,7 @@ def main():
 
 if __name__ == "__main__":
     if "flip" in sys.argv:
-        session = layout.session()
-        flip(session, model.elements(session)[TOP], sys.argv[-1])
+        call = calls.session()
+        flip(call, model.elements(call)[TOP], sys.argv[-1])
     else:
         main()

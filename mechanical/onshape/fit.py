@@ -21,9 +21,9 @@ import struct
 import subprocess
 import sys
 import tempfile
-import time
 
 import boards
+import calls
 import layout
 import model
 
@@ -189,7 +189,7 @@ def load(names, folder=None):
     """What the commands need: the session, the tabs, the boards' meshes, the goggle's solids and where each board goes.
     KiCad's 3D files stay in folder as <board>/<board>.glb, if one is given."""
     from concurrent.futures import ThreadPoolExecutor
-    call = layout.session()
+    call = calls.session()
     files = layouts(names)
     els = model.elements(call)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(8) as pool:
@@ -245,22 +245,12 @@ def check(*names):
 
 def bring_in(call, name, path):
     """Upload a STEP or OBJ file, in millimetres, as a part studio of its own; returns the tab's id."""
-    import requests
     title = name + path.suffix
     form = {"formatName": "", "encodedFilename": title, "unit": "millimeter", "translate": "true", "flattenAssemblies": "true", "storeInDocument": "true", "yAxisIsUp": "false",
             "importAppearances": "true", "allowFaultyParts": "true", "splitAssembliesIntoMultipleDocuments": "false"}
     with path.open("rb") as f:
-        r = requests.post(f"{layout.API}/translations{model.BASE}", data=form, files={"file": (title, f, "application/octet-stream")}, timeout=300,
-                          headers={"Accept": "application/json;charset=UTF-8; qs=0.09", "Authorization": "Basic x"})
-    if r.status_code >= 300:
-        sys.exit(f"{name}: {r.status_code} {r.text[:600]}")
-    t = r.json()
-    while t["requestState"] == "ACTIVE":
-        time.sleep(3)
-        t = call("GET", f"/translations/{t['id']}")
-    if t["requestState"] != "DONE":
-        sys.exit(f"{name}: {t.get('failureReason')}")
-    return t["resultElementIds"][0]
+        job = call.send(f"/translations{model.BASE}", form, {"file": (title, f, "application/octet-stream")})
+    return call.finished(job)["resultElementIds"][0]
 
 
 def place(*names):

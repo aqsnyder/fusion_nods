@@ -19,30 +19,30 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 2 | GRM155R71C104KA88D | 100n | 0402 | Top, Bottom | C1, C7, C13, C17-C19, C90-C92, C96-C98 | 12 |  |
 | 3 | GRM155R71E103KA01D | 10n | 0402 | Top | C2 | 1 |  |
 | 4 | GRM155Z71A105KE01D | 1u | 0402 | Top, Bottom | C9, C11, C12, C14, C94, C95 | 6 |  |
-| 5 | GRM155R71H472KA01D | 4n7 | 0402 | Top, Bottom | C23, C33, C43, C53, C63, C73, C83 | 7 |  |
+| 5 | GRM155R71H472KA01D | 4n7 | 0402 | Top, Bottom | C23, C33, C43, C53, C63, C83 | 6 |  |
 | 6 | BLM15PG100SN1D | 10R 1A | 0402 | Top, Bottom | FB2-FB4 | 3 |  |
 | 7 | ERJ-2RKF5101X | 5k1 | 0402 | Top | R1, R2 | 2 |  |
-| 8 | ERJ-2RKF1003X | 100k | 0402 | Top, Bottom | R3, R5, R7, R8, R10-R14, R16-R18, R31, R41, R61 | 15 |  |
-| 9 | ERJ-2RKF4022X | 40k2 | 0402 | Top | R9 | 1 |  |
-| 10 | ERJ-2RKF1002X | 10k | 0402 | Top, Bottom | R15, R71, R100-R104, R107-R116, R120 | 18 |  |
-| 11 | ERJ-2GE0R00X | 0R | 0402 | Top | R20 | 1 |  |
+| 8 | ERJ-2RKF1003X | 100k | 0402 | Top, Bottom | R3, R5, R8, R10-R14, R16-R18, R31, R41, R61 | 14 |  |
+| 9 | ERJ-2RKF1002X | 10k | 0402 | Top, Bottom | R7, R15, R71, R100-R104, R107-R116, R120 | 19 |  |
+| 10 | ERJ-2RKF4022X | 40k2 | 0402 | Top | R9 | 1 |  |
+| 11 | ERJ-2GE0R00X | 0R | 0402 | Top, Bottom | R20, R30, R40, R60, R70 | 5 |  |
 | 12 | ERA-2AEB1072X | 10k7 0.1% | 0402 | Top | R21 | 1 | 0.1 %: they set the thermal core's supply to 3.398 V. No 1 % part in their place. |
-| 13 | ERJ-2RKF1102X | 11k | 0402 | Top, Bottom | R30, R40, R60, R70 | 4 |  |
-| 14 | ERJ-2RKF6042X | 60k4 | 0402 | Top | R32 | 1 |  |
-| 15 | ERJ-2RKF4322X | 43k2 | 0402 | Top | R42 | 1 |  |
-| 16 | ERJ-2RKF2612X | 26k1 | 0402 | Top | R50, R80 | 2 |  |
-| 17 | ERJ-2RKF2102X | 21k | 0402 | Top | R51 | 1 |  |
-| 18 | ERJ-2RKF8662X | 86k6 | 0402 | Top | R62 | 1 |  |
-| 19 | ERJ-2RKF7872X | 78k7 | 0402 | Top | R72 | 1 |  |
-| 20 | ERJ-2RKF33R0X | 33R | 0402 | Top, Bottom | R118, R119 | 2 |  |
-| 21 | ERJ-2RKF2201X | 2k2 | 0402 | Top, Bottom | R121-R126 | 6 |  |
-| 22 | ERJ-2RKF1000X | 100R | 0402 | Top | R127, R128 | 2 |  |
-| 23 | BAT54XV2T1G | BAT54XV2 | D_SOD-523 | Top | D2 | 1 |  |
-| 24 | C0603C105K3RACTU | 1u 25V | 0603 | Top, Bottom | C3, C4 | 2 |  |
-| 25 | CL10X226MQ8QRWC | 22u 6V3 | 0603 | Top, Bottom | C110-C113, C124, C125, C135, C136, C147, C148, C153, C158, C169, C170, C175 | 15 |  |
+| 13 | ERJ-2RKF6042X | 60k4 | 0402 | Top | R32 | 1 |  |
+| 14 | ERJ-2RKF4322X | 43k2 | 0402 | Top | R42 | 1 |  |
+| 15 | ERJ-2RKF2612X | 26k1 | 0402 | Top | R50, R80 | 2 |  |
+| 16 | ERJ-2RKF2102X | 21k | 0402 | Top | R51 | 1 |  |
+| 17 | ERJ-2RKF8662X | 86k6 | 0402 | Top | R62 | 1 |  |
+| 18 | ERJ-2RKF7872X | 78k7 | 0402 | Top | R72 | 1 |  |
+| 19 | ERJ-2RKF33R0X | 33R | 0402 | Top, Bottom | R118, R119 | 2 |  |
+| 20 | ERJ-2RKF2201X | 2k2 | 0402 | Top, Bottom | R121-R126 | 6 |  |
+| 21 | ERJ-2RKF1000X | 100R | 0402 | Top | R127, R128 | 2 |  |
+| 22 | BAT54XV2T1G | BAT54XV2 | D_SOD-523 | Top | D2 | 1 |  |
+| 23 | C0603C105K3RACTU | 1u 25V | 0603 | Top, Bottom | C3, C4 | 2 |  |
+| 24 | GRM188C81C106MA73D | 10u | 0603 | Top, Bottom | C15, C16, C110-C113, C135, C136, C147, C148, C169, C170, C175 | 13 |  |
+| 25 | CL10X226MQ8QRWC | 22u 6V3 | 0603 | Top, Bottom | C124, C125, C153, C158 | 4 |  |
 | 26 | BLM18KG260TN1D | 26R 6A | 0603 | Top | FB1 | 1 |  |
-| 27 | GRM21BZ71E106KE15L | 10u 25V | 0805 | Top, Bottom | C5, C6, C20, C30, C40, C50, C60, C70, C80 | 9 |  |
-| 28 | GRM21BC81C226ME44L | 22u | 0805 | Top, Bottom | C10, C21, C22, C31, C32, C41, C42, C51, C52, C61, C62, C71, C72, C81, C82 | 15 |  |
+| 27 | GRM21BZ71E106KE15L | 10u 25V | 0805 | Top, Bottom | C5, C6, C20, C30, C40, C50, C60, C62, C70, C80 | 10 |  |
+| 28 | GRM21BC81C226ME44L | 22u | 0805 | Top, Bottom | C10, C21, C22, C31, C32, C41, C42, C51, C52, C61, C71, C72, C81, C82 | 14 |  |
 | 29 | TPS22919DCKR | TPS22919 | SOT-363_SC-70-6 | Top, Bottom | U14-U16, U18 | 4 |  |
 | 30 | TS3USB30ERSWR | TS3USB30E | Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm | Top | U20 | 1 |  |
 | 31 | TPS22918DBVR | TPS22918 | SOT-23-6 | Top | U17 | 1 |  |
@@ -57,12 +57,12 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 40 | IS43LQ32256B-053BLI | IS43LQ32256B | BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad | Top | U2 | 1 | Turned half round: ball A1 at the rear, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
 | 41 | TI180J484I3 | TI180J484I3 | LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad | Top | U1 | 1 | Ball A1 at the front edge, wearer's right (black pad). BGA: reflow only, X-ray afterwards. |
 | 42 | GRM1555C1H221JA01D | 220p | 0402 | Bottom | C8 | 1 |  |
-| 43 | ERJ-2RKF3903X | 390k | 0402 | Bottom | R4 | 1 |  |
-| 44 | ERJ-2RKF4422X | 44k2 | 0402 | Bottom | R6 | 1 |  |
-| 45 | RG1005P-4992-B-T5 | 49k9 0.1% | 0402 | Bottom | R22 | 1 | 0.1 %: they set the thermal core's supply to 3.398 V. No 1 % part in their place. |
-| 46 | ERJ-2RKF6192X | 61k9 | 0402 | Bottom | R81 | 1 |  |
-| 47 | ERJ-2RKF2400X | 240R | 0402 | Bottom | R105, R106 | 2 |  |
-| 48 | GRM188C81C106MA73D | 10u | 0603 | Bottom | C15, C16 | 2 |  |
+| 43 | C0402C473K3RACTU | 47n | 0402 | Bottom | C73 | 1 |  |
+| 44 | ERJ-2RKF3903X | 390k | 0402 | Bottom | R4 | 1 |  |
+| 45 | ERJ-2RKF4422X | 44k2 | 0402 | Bottom | R6 | 1 |  |
+| 46 | RG1005P-4992-B-T5 | 49k9 0.1% | 0402 | Bottom | R22 | 1 | 0.1 %: they set the thermal core's supply to 3.398 V. No 1 % part in their place. |
+| 47 | ERJ-2RKF6192X | 61k9 | 0402 | Bottom | R81 | 1 |  |
+| 48 | ERJ-2RKF2400X | 240R | 0402 | Bottom | R105, R106 | 2 |  |
 | 49 | GRM188Z71A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
 | 50 | TPD2E2U06DRLR | TPD2E2U06 | SOT-553 | Bottom | U23 | 1 |  |
 | 51 | SN74LV1T125DCKR | SN74LV1T125 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |

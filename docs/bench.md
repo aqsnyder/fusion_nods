@@ -173,6 +173,8 @@ so that was asked on 2026-12-24. The [StarlightEye](https://shop.willwhang.dev/s
 
 For the [first step](#what-to-buy-first), on a Raspberry Pi, no sync is needed, and InnoMaker's [CAM-IMX585-Mono](https://github.com/INNO-MAKER/CAM-IMX585) would do as well: a board of 38 x 38 mm with a CS mount, made for the Raspberry Pi 5.
 Its [manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/CAM-IMX585-Mono-Color-User-Manual.pdf) says nothing of sync pads, nor of the module's clock, so for the FPGA it would have to be asked, or another module bought.
+On 2026-12-25 only one other shop had a mono one for a Raspberry Pi: [Camera Hacks](https://camerahacksbymalcolmjay.com/products/imx585-monochrome-sensor) in Winnipeg, CAD 459. It comes with a C mount, for which the ring would have to
+be drawn anew.
 
 ## The lens on the camera
 
@@ -328,4 +330,4 @@ through either lens.
 | **Whether it takes the start of each row from outside** | The module has a clock of its own. Between two StarlightEye boards, each with its own clock too, [it works](https://github.com/will127534/StarlightEye/wiki/IMX585-Camera-Clock-Synchronization-Guide): led by both lines, their pictures were nearly the same. If this module only takes the start of each picture, its rows drift by up to *1.7 µs* until the next one, and the FPGA reads a row 1.0 µs after its last pixel has come. Then that wait has to grow: `MARGIN` in [`tables.py`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/model/tables.py) |
 | **The screen's lanes** | Whether *0.9 Gbit/s* on each arrives clean through three plugs and a cable. On paper the adapter's copper is right: 97 to 98 ohm |
 | **The SPI over a header and 10 cm of wire** | Whether it runs at 21 MHz. If not, the program can halve that |
-| **The camera's rows** | Whether it reads only those that are shown (Q-98), and in which row such a picture begins. The FPGA counts them, and which it takes is a number in the calibration (`CAM_SKIP`) |
+| **The camera's rows** | In which row a picture begins when it reads only those that are shown (Q-98). The FPGA counts them, and which it takes is a number in the calibration (`CAM_SKIP`) |

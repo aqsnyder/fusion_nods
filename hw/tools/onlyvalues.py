@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+"""onlyvalues.py: has more than the values and part numbers of its components changed on a board? Or at least nothing but its copper?
+
+Another resistor or capacitor on the same pads can't be seen. A picture or a 3D file of the board then stays as it is, and only has to
+note the board's new state. boardphotos.py --values and mechanical/onshape/export.py --values ask here. After new tracks every part
+still stands where it did, so the 3D file only needs new pictures of the bare board: export.py --copper asks for that. The board that
+they were made from comes out of git's history.
+"""
+import pathlib
+import re
+import subprocess
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+def plain(raw):
+    """A board file without the values, part numbers and descriptions of its components: all that its shape and its picture are made from.
+    What stands in the board's print stays."""
+    def bare_of(m):
+        layer = re.search(r'\(layer "([^"]+)"', m[3])
+        seen = '(hide yes)' not in m[3] and (layer is None or layer[1].endswith('SilkS'))
+        return m[0] if m[1] == 'Reference' or seen else '\n\t\t(property "%s" ""%s\n\t\t)' % (m[1], m[3])
+    return re.sub(r'\n\t\t\(property "([^"]+)" "((?:[^"\\]|\\.)*)"(.*?)\n\t\t\)', bare_of, raw.decode().replace('\r\n', '\n'), flags=re.S)
+
+
+def shape(raw):
+    """All that a board's 3D model is made from: its thickness and outline, and each component with its place, its pads and holes and its
+    3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane."""
+    of_a_pad = r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+) [^\n]*\)(?=\n)'
+    blocks = re.split(r'\n\t(?=\()', plain(raw))
+    return sorted(re.sub(of_a_pad, '', b) for b in blocks
+                  if b.startswith(('(general', '(footprint')) or (b.startswith('(gr_') and '(layer "Edge.Cuts")' in b))
+
+
+def git(*what):
+    return subprocess.run(['git', *what], cwd=ROOT, capture_output=True, check=True).stdout
+
+
+def refused(path, made_from, same=plain):
+    """Why the old picture won't do for the board file path (from the repository's top), or None when it does.
+    made_from(raw): was it made from this version of the file? same: plain, or shape when only the copper may be new"""
+    versions = (git('show', '%s:%s' % (commit, path)) for commit in git('rev-list', 'HEAD', '--', path).decode().split())
+    old = next((raw for raw in versions if made_from(raw)), None)
+    if old is None:
+        return "the board it was made from isn't in git's history"
+    if same(old) != same((ROOT / path).read_bytes()):
+        return 'more than %s has changed' % ('values and part numbers' if same is plain else 'copper, print, values and part numbers')
+    return None

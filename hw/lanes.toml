@@ -1,0 +1,58 @@
+# The fast links between two chips, for hw/tools/lanes.py: which boards, plugs and cables each one crosses.
+
+# How much earlier or later than its clock a lane may come because of the wiring, as a share of a bit. Above 1 Gbit/s MIPI's D-PHY
+# gives half a bit away: 0.2 to the sender, 0.1 to the wiring, and 0.2 that the receiver wants before and after the clock's edge.
+# https://www.slideshare.net/slideshow/mipi-devcon-2016-mipi-dphy-physical-layer-test-measurement-challenges/66404878, slide 6
+# The screens' links are slower. They are held to the same tenth.
+allowed = 0.1
+
+# From a contact's solder tail to where it touches the flex: mm of metal, by our reading of Hirose's drawing, and an estimate of how
+# long a signal takes for one. The odd contacts have their tail in front, where the flex comes in, the even ones behind.
+[plug.FH26W]
+odd_mm = 1.0
+even_mm = 2.8
+ps_mm = 5.5
+
+# 100 mm of micro coax between two I-PEX CABLINE-CA II, all wires taken as equally long. Contact n is 31 - n at the other end.
+[cable.pod]
+mm = 100
+ps_mm = 4.8
+contacts = 31
+
+# lines: what the lines are called on the first board, with the lane and the half of its pair in brackets.
+# way: from one chip to the other. "board:FROM-TO" are the parts at which a line comes onto a board and leaves it.
+[[link]]
+name = "Left camera"
+Mbps = 1782                     # firmware/drivers/camera.c, register 0x3015
+lines = 'CSI_(CLK|D\d)_([PN])'
+way = ["sensor-board:U1-J1", "plug:FH26W", "camera-flex:J1-J2", "plug:FH26W", "main-board:J6-U1"]
+
+[[link]]
+name = "Right camera"
+Mbps = 1782
+lines = 'CSI_(CLK|D\d)_([PN])'
+way = ["sensor-board:U1-J1", "plug:FH26W", "camera-flex:J1-J2", "plug:FH26W", "main-board:J7-U1"]
+
+[[link]]
+name = "Left screen, port 1"
+Mbps = 900                      # 2560 x 1760 at 60 Hz and 24 bits over eight lanes, and the pauses between rows and pictures
+lines = 'DSI_A_(CLK|D\d)_([PN])'
+way = ["display-board:J2-J1", "cable:pod", "main-board:J4-U1"]
+
+[[link]]
+name = "Left screen, port 2"
+Mbps = 900
+lines = 'DSI_B_(CLK|D\d)_([PN])'
+way = ["display-board:J2-J1", "cable:pod", "main-board:J4-U1"]
+
+[[link]]
+name = "Right screen, port 1"
+Mbps = 900
+lines = 'DSI_A_(CLK|D\d)_([PN])'
+way = ["display-board:J2-J1", "cable:pod", "main-board:J5-U1"]
+
+[[link]]
+name = "Right screen, port 2"
+Mbps = 900
+lines = 'DSI_B_(CLK|D\d)_([PN])'
+way = ["display-board:J2-J1", "cable:pod", "main-board:J5-U1"]

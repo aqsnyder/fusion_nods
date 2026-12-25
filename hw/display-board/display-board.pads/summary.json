@@ -1,0 +1,357 @@
+{
+ "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
+ "files": {
+  "display-board.kicad_pcb": "0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a",
+  "display-board.physics.toml": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429",
+  "display-board.pads.toml": "34039d81aaca721f1cde584d76d6d2c6a2acb77a86ab951834ac870737579b0b"
+ },
+ "heat": [
+  {
+   "name": "Hottest day, a night picture, pod at 74 C",
+   "status": "ok",
+   "ambient_C": 74.0,
+   "wall_C": 74.0,
+   "h_W_m2K": 8.0,
+   "mesh_mm": 0.5,
+   "heat_W": 0.27,
+   "pads": [
+    {
+     "side": "bottom",
+     "box": [
+      11.2,
+      -13.4,
+      16.5,
+      -7.8
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.064
+    },
+    {
+     "side": "bottom",
+     "box": [
+      -16.5,
+      -13.4,
+      -11.2,
+      -7.8
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.064
+    },
+    {
+     "side": "bottom",
+     "box": [
+      11.2,
+      1.2,
+      16.5,
+      7.4
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.121
+    }
+   ],
+   "through": [],
+   "hottest_C": 85.2,
+   "rise_K": 11.2,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 147.0,
+    "y": 114.0,
+    "near": "U2"
+   },
+   "parts": [
+    {
+     "ref": "U2",
+     "C": 85.2
+    },
+    {
+     "ref": "U10",
+     "C": 80.8
+    },
+    {
+     "ref": "U3",
+     "C": 79.3
+    },
+    {
+     "ref": "L1",
+     "C": 78.1
+    },
+    {
+     "ref": "R11",
+     "C": 77.8
+    },
+    {
+     "ref": "R23",
+     "C": 77.8
+    },
+    {
+     "ref": "R10",
+     "C": 77.7
+    },
+    {
+     "ref": "U4",
+     "C": 77.3
+    },
+    {
+     "ref": "R22",
+     "C": 77.1
+    },
+    {
+     "ref": "L2",
+     "C": 76.8
+    }
+   ],
+   "max_C": 105.0,
+   "makers": [
+    {
+     "ref": "U7",
+     "part": "LM27761DSGR",
+     "C": 76.8,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J2",
+     "part": "FF0881SA1",
+     "C": 75.3,
+     "max_C": 85.0
+    },
+    {
+     "ref": "C21",
+     "part": "GRM188C81C106MA73D",
+     "C": 76.6,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM188C81C106MA73D",
+     "C": 76.5,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C1",
+     "part": "GRM21BC81C226ME44L",
+     "C": 76.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "J1",
+     "part": "20682-030E-02",
+     "C": 76.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C11",
+     "part": "GRM188C81C106MA73D",
+     "C": 76.1,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C60",
+     "part": "T520B227M006ATE045",
+     "C": 76.1,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C12",
+     "part": "GRM188C81C106MA73D",
+     "C": 76.0,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C61",
+     "part": "T520B227M006ATE045",
+     "C": 76.0,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C24",
+     "part": "GRM188C81C106MA73D",
+     "C": 75.7,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C14",
+     "part": "GRM188C81C106MA73D",
+     "C": 75.5,
+     "max_C": 105.0
+    }
+   ],
+   "plot": "heat1_Hottest_day_a_night_picture_pod_at_74_C.png"
+  },
+  {
+   "name": "The same all white and not dimmed, pod at 82 C",
+   "status": "ok",
+   "ambient_C": 82.0,
+   "wall_C": 82.0,
+   "h_W_m2K": 8.0,
+   "mesh_mm": 0.5,
+   "heat_W": 0.53,
+   "pads": [
+    {
+     "side": "bottom",
+     "box": [
+      11.2,
+      -13.4,
+      16.5,
+      -7.8
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.141
+    },
+    {
+     "side": "bottom",
+     "box": [
+      -16.5,
+      -13.4,
+      -11.2,
+      -7.8
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.136
+    },
+    {
+     "side": "bottom",
+     "box": [
+      11.2,
+      1.2,
+      16.5,
+      7.4
+     ],
+     "mm": 0.8,
+     "W_mK": 6.2,
+     "through_W": 0.217
+    }
+   ],
+   "through": [],
+   "hottest_C": 94.3,
+   "rise_K": 12.3,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 147.0,
+    "y": 114.0,
+    "near": "U2"
+   },
+   "parts": [
+    {
+     "ref": "U2",
+     "C": 94.3
+    },
+    {
+     "ref": "U3",
+     "C": 93.2
+    },
+    {
+     "ref": "U10",
+     "C": 89.9
+    },
+    {
+     "ref": "U4",
+     "C": 89.7
+    },
+    {
+     "ref": "R23",
+     "C": 89.6
+    },
+    {
+     "ref": "U7",
+     "C": 88.5
+    },
+    {
+     "ref": "L2",
+     "C": 88.2
+    },
+    {
+     "ref": "R22",
+     "C": 88.1
+    },
+    {
+     "ref": "C23",
+     "C": 87.9
+    },
+    {
+     "ref": "C21",
+     "C": 87.3
+    }
+   ],
+   "makers": [
+    {
+     "ref": "U7",
+     "part": "LM27761DSGR",
+     "C": 88.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J2",
+     "part": "FF0881SA1",
+     "C": 84.2,
+     "max_C": 85.0
+    },
+    {
+     "ref": "C21",
+     "part": "GRM188C81C106MA73D",
+     "C": 87.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C24",
+     "part": "GRM188C81C106MA73D",
+     "C": 85.8,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM188C81C106MA73D",
+     "C": 85.6,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C14",
+     "part": "GRM188C81C106MA73D",
+     "C": 85.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C1",
+     "part": "GRM21BC81C226ME44L",
+     "C": 85.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C11",
+     "part": "GRM188C81C106MA73D",
+     "C": 85.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "J1",
+     "part": "20682-030E-02",
+     "C": 85.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C60",
+     "part": "T520B227M006ATE045",
+     "C": 85.1,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C12",
+     "part": "GRM188C81C106MA73D",
+     "C": 85.0,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C61",
+     "part": "T520B227M006ATE045",
+     "C": 84.9,
+     "max_C": 105.0
+    }
+   ],
+   "plot": "heat2_The_same_all_white_and_not_dimmed_pod_at_82_C.png"
+  }
+ ]
+}

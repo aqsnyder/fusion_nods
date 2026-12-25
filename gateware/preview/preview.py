@@ -9,7 +9,7 @@
     python3 preview.py --trial                                  # tries itself out on made-up pictures of which everything is known
 
 The camera stands still, and nothing much moves before it. It adds 2 x 2 pixels, 60 pictures a second, and there are at least 30 of them, in one file or
-many: rows of 1928 pixels, 1090 of them, two bytes for each pixel, no header. How they are taken: README.md.
+many: 1928 x 1090 or 1920 x 1080 pixels, by the camera's driver, two bytes for each, no header. How they are taken: README.md.
 """
 import argparse
 import functools
@@ -27,9 +27,11 @@ import goggle as g  # noqa: E402
 import mend  # noqa: E402
 import path  # noqa: E402
 import tables  # noqa: E402
+from alike import middle  # noqa: E402
 from noise import MOST  # noqa: E402  (pictures averaged at most, by how many the camera exposes for)
 
-COLS, ROWS = 1928, 1090             # that the sensor sends when it adds 2 x 2 pixels
+SIZES = (1928, 1090), (1920, 1080)  # that the camera sends when it adds 2 x 2 pixels: with InnoMaker's driver, and with Kurokesu's
+WANTED = " or ".join(f"{cols} x {rows}" for cols, rows in SIZES) + " pixels with two bytes each"
 # What the goggle does at night, by firmware/app/light.c and firmware/tools/calibration.py. trial.py compares them
 MIDDLE, MOST_LIFT = 90, 24          # brightness, out of 255, to which it brings the mean of a picture, and how far it goes for that
 STEPS_MOST = 16                     # of the camera for an electron
@@ -40,17 +42,27 @@ LIGHT = (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 1000)
 MIDDLE_VIEW = 40, 14, 10            # points to a degree, more than the screen has, and degrees to the side and up
 
 
-class Pictures:
-    """The raw pictures of all files, one after the other, cut to the rows and columns that the goggle reads. turned: the camera stood on its head."""
+def shape(size):
+    """Rows, columns and bytes in a row of the pictures in a file of so many bytes. The Raspberry Pi 5 fills its rows up to a multiple of 64."""
+    for k in (64, 32, 16, 256, 128, 2):
+        for cols, rows in SIZES:
+            wide = -(-2 * cols // k) * k
+            if size and size % (rows * wide) == 0:
+                return rows, cols, wide
 
-    def __init__(self, files, rows, turned=False):
+
+class Pictures:
+    """The raw pictures of all files, one after the other, cut to the rows and columns that the goggle reads, or with all their rows. turned: the camera stood on its head."""
+
+    def __init__(self, files, rows=None, turned=False):
         self.at, self.rows, self.way = [], rows, -1 if turned else 1
         for f in files:
             size = pathlib.Path(f).stat().st_size
-            wide = next((w for w in (-(-2 * COLS // k) * k for k in (64, 32, 16, 256, 128, 2)) if size and size % (w * ROWS) == 0), None)       # a row may be filled up
-            if not wide:
-                raise SystemExit(f"{f} doesn't hold whole pictures of {COLS} x {ROWS} pixels with two bytes each. Was it taken with --mode {COLS}:{ROWS}:12:U?")
-            self.at += [(f, n * wide * ROWS, wide // 2) for n in range(UNSTEADY, size // (wide * ROWS))]
+            has = shape(size)
+            if not has:
+                raise SystemExit(f"{f} doesn't hold whole pictures of {WANTED}. Was it taken with --mode {SIZES[0][0]}:{SIZES[0][1]}:12:U?")
+            one = has[0] * has[2]
+            self.at += [(f, n * one, has) for n in range(UNSTEADY, size // one)]
         if len(self.at) < 30:
             raise SystemExit(f"{len(self.at)} pictures are too few, at least 30 are needed. The first {UNSTEADY} of each file don't count: the camera isn't steady yet")
         self.up = not any((self._whole(n) & 15).any() for n in (0, len(self) // 2, len(self) - 1))       # the Pi 5 puts the 12 bits at the upper end of the 16
@@ -58,16 +70,16 @@ class Pictures:
         self.at = self.at[max((n + 1 for n, x in enumerate(first) if abs(x / usual - 1) > 0.02), default=0):]       # those before the camera had its exposure and gain
 
     def _whole(self, n):
-        f, start, wide = self.at[n]
-        return np.fromfile(f, "<u2", wide * ROWS, offset=start).reshape(ROWS, wide)[::self.way, :COLS][:, ::self.way]
+        f, start, (rows, cols, wide) = self.at[n]
+        return np.fromfile(f, "<u2", rows * wide // 2, offset=start).reshape(rows, -1)[::self.way, :cols][:, ::self.way]
 
     def __len__(self):
         return len(self.at)
 
     def __iter__(self):
-        r, c = (ROWS - self.rows) // 2, (COLS - calm.COLS) // 2
         for n in range(len(self)):
-            x = self._whole(n)[r:r + self.rows, c:c + calm.COLS]
+            x = self._whole(n)
+            x = middle(x, self.rows or len(x), calm.COLS)
             yield x >> 4 if self.up else x
 
 

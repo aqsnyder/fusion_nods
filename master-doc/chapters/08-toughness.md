@@ -22,7 +22,7 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 
 **Every camera has a window.** Sapphire before the two low-light lenses, germanium before the thermal lens, because ordinary glass blocks heat. When a stone hits, the window is changed and not the camera.
 
-**Each display pod is a room of its own.** Its cable runs through a silicone boot, and the gaps between the 30 wires are filled with silicone at both ends. A leak in one room doesn't reach the next.
+**Each display pod is a room of its own.** Its cable runs through a silicone boot, and the gaps between the 30 wires are filled with silicone at both ends. So a leak in one room shouldn't reach the next. Two small samples will show whether silicone seals round such thin wires, before a real cable is filled (Q-103).
 
 **A small port** in the bottom cover lets the closed goggle be pumped out, watched for leaks and filled with dry nitrogen, so that nothing fogs up inside when it goes from the warmth into the cold.
 
@@ -98,7 +98,7 @@ The whole outside of the goggle gets rid of the heat. So many degrees above the 
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=0, cls="tight metal") }}
 
-What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor:
+What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor. Four of them, on the main board, would still get warmer than that on the hottest day. The next two pages say more.
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
 
@@ -107,6 +107,12 @@ What limits the goggle are its large parts, not the metal. All 149 part numbers 
 ## What still falls short
 
 {{ page_table("docs/toughness.md", "What falls short", cls="tight") }}
+
+<div class="new"></div>
+
+### Board by board, on the hottest day: still air of 49 °C
+
+{{ page_table("docs/toughness.md", "Cold and heat", nth=2, cls="tight") }}
 
 <div class="keep">
 

@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:16:38Z",
+ "generated": "2026-12-25T09:04:33Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "53d2cbe9238b0636f4b8211fca811fd1bcebf2cd7ffb3dcff422f2e97c6c0de6",
+  "sha256": "2c5353dff7c2bc2a7ce705ad7fdac3c4d23992db244db7ad94a8d68a5a172ee9",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "ui-board.physics.toml",
-  "sha256": "9b6f2da4be491c9a6fe285ac6048b72349817302a03cfa0ae4450370f8d4b838"
+  "sha256": "0131e94514bb77aef0b06bff960df41058e9c17fa54ce598cc4e32f654c38e24"
  },
- "command": "kicad-physics thermal ui-board.kicad_pcb",
+ "command": "kicad-physics all ui-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -31,10 +31,10 @@
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.25,
    "nodes": 60354,
-   "heat_W": 1.12083,
-   "parts_W": 1.09,
-   "hottest_C": 193.49,
-   "rise_K": 153.49,
+   "heat_W": 1.04083,
+   "parts_W": 1.01,
+   "hottest_C": 184.29,
+   "rise_K": 144.29,
    "hottest": {
     "layer": "B.Cu",
     "x": 141.5,
@@ -42,8 +42,8 @@
     "near": "U1",
     "pad": "U1:2"
    },
-   "out_top_W": 0.55744,
-   "out_bottom_W": 0.56339,
+   "out_top_W": 0.51773,
+   "out_bottom_W": 0.5231,
    "copper_W": 0.03083,
    "rails": [
     {
@@ -76,94 +76,94 @@
      "name": "U1",
      "W": 0.36,
      "pads": 6,
-     "C": 183.55,
-     "hottest_C": 193.49
+     "C": 174.03,
+     "hottest_C": 184.29
     },
     {
      "name": "U2",
      "W": 0.19,
      "pads": 6,
-     "C": 172.78,
-     "hottest_C": 178.57
+     "C": 163.69,
+     "hottest_C": 168.1
     },
     {
      "name": "L1",
-     "W": 0.17,
+     "W": 0.13,
      "pads": 2,
-     "C": 178.57,
-     "hottest_C": 181.47
+     "C": 167.17,
+     "hottest_C": 170.38
     },
     {
      "name": "L2",
-     "W": 0.17,
+     "W": 0.13,
      "pads": 2,
-     "C": 178.18,
-     "hottest_C": 178.78
+     "C": 166.92,
+     "hottest_C": 167.48
     },
     {
      "name": "R25",
      "W": 0.1,
      "pads": 2,
-     "C": 176.39,
-     "hottest_C": 179.09
+     "C": 167.24,
+     "hottest_C": 169.93
     },
     {
      "name": "R35",
      "W": 0.1,
      "pads": 2,
-     "C": 170.38,
-     "hottest_C": 174.75
+     "C": 161.68,
+     "hottest_C": 165.9
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 193.39
+     "C": 184.19
     },
     {
      "ref": "C25",
-     "C": 181.77
+     "C": 172.39
     },
     {
      "ref": "L1",
-     "C": 180.66
-    },
-    {
-     "ref": "L2",
-     "C": 178.58
-    },
-    {
-     "ref": "U2",
-     "C": 178.45
+     "C": 169.3
     },
     {
      "ref": "R25",
-     "C": 178.23
+     "C": 169.07
+    },
+    {
+     "ref": "U2",
+     "C": 167.94
+    },
+    {
+     "ref": "L2",
+     "C": 167.36
     },
     {
      "ref": "C35",
-     "C": 176.78
+     "C": 165.9
     },
     {
      "ref": "R35",
-     "C": 174.45
+     "C": 165.6
     },
     {
      "ref": "C36",
-     "C": 174.37
+     "C": 163.87
     },
     {
-     "ref": "C26",
-     "C": 172.42
+     "ref": "C24",
+     "C": 162.95
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.5,
-    "hottest_C": 190.28,
-    "moved_pct": -2.1
+    "hottest_C": 181.09,
+    "moved_pct": -2.2
    },
    "notes": [
-    "the rails were solved with their copper at 25 °C; where it is at the 193 °C found here, copper has 65 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the rails were solved with their copper at 25 °C; where it is at the 184 °C found here, copper has 61 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat1_Both_channels_without_a_pause__still_air_at_40_C.png"
   },
@@ -176,10 +176,10 @@
    "h_bottom_W_m2K": 600.0,
    "mesh_mm": 0.25,
    "nodes": 60354,
-   "heat_W": 1.12083,
-   "parts_W": 1.09,
-   "hottest_C": 70.83,
-   "rise_K": 25.83,
+   "heat_W": 1.04083,
+   "parts_W": 1.01,
+   "hottest_C": 70.47,
+   "rise_K": 25.47,
    "hottest": {
     "layer": "B.Cu",
     "x": 141.5,
@@ -187,8 +187,8 @@
     "near": "U1",
     "pad": "U1:2"
    },
-   "out_top_W": 0.01512,
-   "out_bottom_W": 1.1057,
+   "out_top_W": 0.01416,
+   "out_bottom_W": 1.02667,
    "copper_W": 0.03083,
    "rails": [
     {
@@ -221,115 +221,115 @@
      "name": "U1",
      "W": 0.36,
      "pads": 6,
-     "C": 63.14,
-     "hottest_C": 70.83
+     "C": 62.56,
+     "hottest_C": 70.47
     },
     {
      "name": "U2",
      "W": 0.19,
      "pads": 6,
-     "C": 55.9,
-     "hottest_C": 59.06
+     "C": 55.43,
+     "hottest_C": 58.84
     },
     {
      "name": "L1",
-     "W": 0.17,
+     "W": 0.13,
      "pads": 2,
-     "C": 58.5,
-     "hottest_C": 60.71
+     "C": 56.45,
+     "hottest_C": 58.92
     },
     {
      "name": "L2",
-     "W": 0.17,
+     "W": 0.13,
      "pads": 2,
-     "C": 58.23,
-     "hottest_C": 58.94
+     "C": 56.18,
+     "hottest_C": 56.82
     },
     {
      "name": "R25",
      "W": 0.1,
      "pads": 2,
-     "C": 58.1,
-     "hottest_C": 59.83
+     "C": 57.74,
+     "hottest_C": 59.49
     },
     {
      "name": "R35",
      "W": 0.1,
      "pads": 2,
-     "C": 54.88,
-     "hottest_C": 57.65
+     "C": 54.64,
+     "hottest_C": 57.37
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 70.74
+     "C": 70.38
     },
     {
      "ref": "C25",
-     "C": 60.73
-    },
-    {
-     "ref": "L1",
-     "C": 60.06
+     "C": 60.29
     },
     {
      "ref": "R25",
-     "C": 59.26
+     "C": 58.93
     },
     {
      "ref": "U2",
-     "C": 58.98
+     "C": 58.76
     },
     {
-     "ref": "L2",
-     "C": 58.79
+     "ref": "L1",
+     "C": 58.03
     },
     {
      "ref": "R35",
-     "C": 57.35
+     "C": 57.07
+    },
+    {
+     "ref": "L2",
+     "C": 56.74
     },
     {
      "ref": "C35",
-     "C": 57.16
-    },
-    {
-     "ref": "C36",
-     "C": 54.58
+     "C": 55.43
     },
     {
      "ref": "C24",
-     "C": 54.34
+     "C": 53.91
+    },
+    {
+     "ref": "C36",
+     "C": 53.26
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.5,
-    "hottest_C": 68.29,
-    "moved_pct": -9.9
+    "hottest_C": 67.92,
+    "moved_pct": -10.0
    },
    "notes": [
     "the hottest point's rise moves 10 % between a 0.5 mm and a 0.25 mm grid, so this grid has not settled it. Set mesh = 0.125",
-    "the rails were solved with their copper at 25 °C; where it is at the 71 °C found here, copper has 18 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the rails were solved with their copper at 25 °C; where it is at the 70 °C found here, copper has 18 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat2_Both_channels_without_a_pause__soft_pad_to_the_h.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-23T09:51:42Z",
-  "board_changed": true,
+  "record": "2026-12-25T09:03:43Z",
+  "board_changed": false,
   "heat": [
    {
     "name": "Both channels without a pause, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 193.49,
-    "was_rise_K": 153.49,
+    "was_hottest_C": 184.29,
+    "was_rise_K": 144.29,
     "was_status": "ok"
    },
    {
     "name": "Both channels without a pause, soft pad to the housing at 45 C",
     "change": "same",
-    "was_hottest_C": 70.83,
-    "was_rise_K": 25.83,
+    "was_hottest_C": 70.47,
+    "was_rise_K": 25.47,
     "was_status": "ok"
    }
   ],

@@ -107,7 +107,17 @@ Every screw but the drag screw of the eyepiece gets a drop of low-strength threa
 
 {{ steps("pack", across=5) }}
 
-<div class="split keep">
+<div class="keep">
+
+## What glues, seals and greases it
+
+Chosen from the makers' data sheets, not tried yet. Bonded parts lie for a week before they go in: what silicone gives off while it hardens would settle on the lenses.
+
+{{ page_table("docs/mechanical.md", "Glue, sealant and grease", cls="tight snug glues") }}
+
+</div>
+
+<div class="split w75 keep">
 <div>
 
 ## Switching it on for the first time
