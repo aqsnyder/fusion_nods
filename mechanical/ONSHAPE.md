@@ -124,8 +124,9 @@ After a change to the model or a board: run `export.py` (`--values` where that i
   `lens_front` in `layout.py` assumes 1.5, so the lens stands 0.6 mm further back. Board B's stand-in in `hw/tools/standins.py` gets the same height.
 - **A soft pad on the image sensor's rim:** a frame of 0.5 mm on the ceramic round the cover glass, 95 mm², against the floor of the same room. The heat then leaves the sensor straight into its cell and not only through board B: it would stand
   *2 °C* above the housing instead of 5, calculated as in `heat/`. On a warm night that takes away a quarter of the electrons that the warmth adds (Q-87). It has to be a pad without silicone oil, because the glass lies beside it.
-- **A sixth soft pad on board A,** for the converter U6 at x -37.0, 58.9 mm ahead, which makes the 3.3 V, and perhaps for U12 beside it at x -31.8. It wants a boss like the one of U11. On the hottest day U6 comes to *109 °C* on the board, more than the
-  105 °C that we allow, if less than its maker's 125 °C. With the pad the board's hottest place is at *95 °C* (Q-60).
+- **Three more soft pads on board A,** for the converters U6 (3.3 V) at x -37.0 and U12 (3.8 V) at x -31.8, both 58.9 mm ahead, and U10 (1.1 V) at x -26.9, 75.4 mm ahead, as `goggle.fs` draws them. They want bosses like the one of U11. Without them
+  four small parts of the board stand up to *7 °C* above their makers' 85 °C on the hottest day, with them all are at *82 °C* or below (Q-60). There is room for all three (looked up in the 3D file), but the wires from the battery's socket pass
+  0.1 mm ahead of the first two pads, as high as their bosses: lay them 1 mm further ahead.
 - **The thermal core's frame** isn't joined to the housing: it touches anodised faces, soft pads and an O-ring. FLIR wants its magnesium on the chassis, against radio (section 4.2 of its
   [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)). A ring of wire under one of its four rear screws would do, to a spot of bare metal on the rear cover (Q-85).
 

@@ -139,13 +139,14 @@ What limits it are the parts, not the metal:
 | [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *74 °C* in still air of 49 °C, so the firmware dims them there; 64 °C in a breeze. *-15 °C* in still air of -40 °C, *-25 °C* in a breeze |
 | [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *74 °C* at 49 °C. With both infrared lights at full power it would be 82 °C, but the firmware dims them [long before](firmware.md#what-it-does-by-itself) |
 | [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *79 °C* at 49 °C: more noise. On a night of 20 °C it is 50 °C ([what that costs](low-light.md#what-to-expect-at-night)) |
-| [FPGA](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), grade I3 (D-70) | -40 to 100 °C | | |
+| [FPGA](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), grade I3 (D-70) | -40 to 100 °C | | *81 °C* inside at 49 °C |
 | [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *73 °C* at 49 °C |
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
-The small parts don't limit it. All 149 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
-([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)).
+The small parts hold the climate. All 149 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
+([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)). But the boards are warmer than the air, so each part was also looked at where it sits. All are within what their makers allow
+on the hottest day, except [four on the main board](#what-falls-short).
 
 49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 67 to 57 °C.
 
@@ -156,6 +157,7 @@ The small parts don't limit it. All 149 part numbers on the boards were looked u
 | **The screens at -40 °C.** Their makers allow -20 °C, one seller [-30](https://www.panoxdisplay.com/micro-display/1inch-microoled2560x2560.html). Switched on cold, they gain less than 1 °C in the first three minutes | Decides how far below -20 °C the goggle can be switched on | A cold test of the first bought screen (Q-77). Until then: switch it on under a jacket, and it keeps itself warm enough in still air |
 | **The battery socket at 20 m.** Its maker states [2 m for 24 hours](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf), with the plug in or out | Unknown. The AN/PVS-31A has a plug of the same series and is sold for 20 m | A pressure test of the bare socket before anything else. If it leaks, the chamber behind it is filled with silicone |
 | **The focus of the low-light cameras** may drift by *6 to 15 µm* at either end of the climate, a blur of *one to two and a half pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
+| **Four small parts of the main board on the hottest day.** They are made for 85 °C. In still air of 49 °C a camera's flex connector comes to *92 °C*, the USB socket to *89*, the USB switch to *88*, and the FPGA's flash just to 85 | It begins in still air of *43 °C*, and a light breeze prevents it. They age faster; whether one fails is unknown | Soft pads on three more converters, in the model's next version. Then all of them stay at *82 °C* or below (Q-60) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
 | **A fall on concrete** without the case bends the pod carrier. Straight onto an eyepiece a short one is enough, and from *0.3 m* on the pod also strikes the housing behind it | The goggle needs a spare part. The blow on the rear cover isn't calculated | Accepted (ENV-9). A spare carrier goes into the case |

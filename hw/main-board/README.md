@@ -13,6 +13,7 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
 | Checks (2026-12-25) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
+| `padheat.py`, [record](main-board.pads) | The board in the goggle on the hottest day, with its soft pads, each part against what its maker allows. Four parts stand up to *7 °C* above that until the housing touches three more converters: [further down](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Both screen boards' stores fill while +5V3 rises. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
@@ -184,12 +185,14 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
   Only U7 (core, *2.5 A*) needs 3 A. The [TPSM82902](https://www.ti.com/product/TPSM82902) for 2 A has the same pads and does at the
   other six places: [DigiKey](https://www.digikey.ca/en/products/detail/texas-instruments/TPSM82902SISR/17394943) expects 355 on 4 March
   2027 and 2,645 on 16 February 2028. `fab-rules.toml` allows it there and not at U7.
-- **The pod cable's wires are thin**, AWG 40. +5.3 V has had three contacts since 2026-12-23, *0.18 A each* where I-PEX allows 0.3 A
-  with a thicker wire. Measure how warm the cable gets on the first one (Q-59).
+- **The pod cable's wires are thin**, AWG 40. +5.3 V has had three contacts since 2026-12-23, 0.2 A each at most. [I-PEX](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) allows 0.3 A
+  with just this wire. Measure how warm the cable gets on the first one (Q-59).
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
-  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *92 °C* with the housing at 57 °C; without them U7 would reach *115 °C* (Q-60). Nothing under those
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). On the hottest day the housing stands at 74 °C, and the board is warmer still: *101 °C* at U6, where we allow 105. Four parts that are made for
+  85 °C come out above that, J7 at *92 °C*, J2 at *89*, U20 at *88* and U3 by a hair. [`padheat.py`](../tools/padheat.py) works that out, with the heat flowing both ways through each padded chip. Pads on U6, U10
+  and U12 too bring the hottest place to *86 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
   that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.

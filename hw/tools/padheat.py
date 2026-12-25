@@ -13,7 +13,18 @@ to the air, as in the tool. Each [[case]] of that file is a [[heat]] table of <b
                                       box: x0, y0, x1, y1 in mm from the board's middle, x to the right and y down, seen from the top
 
 A pad's two contact faces are taken as perfect, so allow a few kelvin.
+
+Where the pad lies on a chip and not on the board, the heat goes through the chip, both ways: its own into the wall and the
+board, and the board's into the wall. Such chips stand in a table of their own instead of in watts:
+
+    [case.through]
+    U7 = { W = 0.40, board_K_W = 26.9, wall_K_W = 51.4 }
+                                      what it gives off, and the K/W from inside the chip down to the board and, with the
+                                      pad, up to the wall
+
+    makers = true                     no part's pads may get warmer than its maker allows, by order/climate.csv
 """
+import csv
 import hashlib
 import json
 import os
@@ -46,8 +57,24 @@ def state(folder):
     return ('failing', 'too hot: ' + '; '.join(over)) if over else ('ok', '')
 
 
-def solve(b, copper, cfg, case, cache):
-    """One case in the shape of kicad-physics's own heat results, and what its picture needs."""
+def allowed(board):
+    """{ref: (part number, the highest temperature its maker allows)} of every part with a number in the board file."""
+    with open(os.path.join(os.path.dirname(__file__), '..', '..', 'order', 'climate.csv'), encoding='utf-8') as f:
+        rows = [(re.compile(row['Part numbers']), float(row['To (°C)'])) for row in csv.DictReader(f)]
+    out, ref = {}, None
+    for key, value in re.findall(r'\(property "(Reference|MPN)" "([^"]*)"', open(board, encoding='utf-8').read()):
+        if key == 'Reference':
+            ref = value
+        elif value:
+            top = [top for part, top in rows if part.fullmatch(value)]
+            if not top:
+                raise SystemExit(f'{value} is not in order/climate.csv')
+            out[ref] = value, top[0]
+    return out
+
+
+def solve(b, copper, cfg, case, cache, makers=None):
+    """One case in the shape of kicad-physics's own heat results, and what its picture needs. makers is what allowed() returns."""
     import numpy as np
     from kicad_physics.checks import thermal
     from kicad_physics.solvers import heat
@@ -73,6 +100,14 @@ def solve(b, copper, cfg, case, cache):
     load, _, _ = thermal._load(model, sources, [])
     for node, w in load:
         q[node] += w
+    chips = {}
+    for ref, t in case.get('through', {}).items():      # a chip between the board and the wall is a source with a resistance
+        down, up = float(t['board_K_W']), float(t['wall_K_W'])
+        chips[ref] = thermal._load(model, [(ref, thermal._pads(b, ref), 1.0)], [])[0], float(t['W']), down, up
+        sources.append((ref, thermal._pads(b, ref), float(t['W'])))
+        for node, share in chips[ref][0]:
+            extra[node] += share / (down + up)
+            q[node] += share * (float(t['W']) * up + wall) / (down + up)
     a = (lap + diags(extra, format='csr')).tocsr()
     d = a.diagonal()
     live = d > 0
@@ -87,11 +122,22 @@ def solve(b, copper, cfg, case, cache):
     result = {'name': case['name'], 'status': 'ok' if amb + top <= float(case.get('max_C', 1e9)) else 'over', 'ambient_C': amb,
               'wall_C': amb + wall, 'h_W_m2K': h, 'mesh_mm': model.mesh, 'heat_W': round(sum(w for _, _, w in sources), 4),
               'pads': [{**p, 'through_W': round(float((g * (rise[mine] - wall)).sum()), 3)} for p, mine, g in into],
+              'through': [],
               'hottest_C': round(amb + top, 1), 'rise_K': round(top, 1),
               'hottest': {'layer': layer, 'x': round(float(x), 2), 'y': round(float(y), 2), 'near': near.ref},
               'parts': [{'ref': ref, 'C': round(amb + r, 1)} for r, ref in parts[:10]]}
+    for ref, (nodes, w, down, up) in chips.items():
+        under = sum(rise[node] * share for node, share in nodes)
+        chip = (under / down + wall / up + w) / (1 / down + 1 / up)
+        result['through'].append({'ref': ref, 'W': w, 'board_K_W': down, 'wall_K_W': up, 'through_W': round(float((chip - wall) / up), 3),
+                                  'chip_C': round(float(amb + chip), 1)})
     if 'max_C' in case:
         result['max_C'] = float(case['max_C'])
+    if makers:
+        tight = sorted((makers[ref][1] - amb - r, ref) for r, ref in parts if ref in makers)
+        result['makers'] = [{'ref': ref, 'part': makers[ref][0], 'C': round(makers[ref][1] - left, 1), 'max_C': makers[ref][1]} for left, ref in tight[:12]]
+        if case.get('makers') and tight[0][0] < 0:
+            result['status'] = 'over'
     return result, thermal.Solved(model=model, rise=rise, ambient=amb, sources=sources, hottest=(layer, float(x), float(y)), rails=[])
 
 
@@ -106,15 +152,16 @@ def main(folder):
     os.makedirs(out, exist_ok=True)
     for old in os.listdir(out):
         os.remove(os.path.join(out, old))
-    cache, results = {}, []
-    print('| Case | Heat (W) | Through the pads (W) | Hottest parts (°C) |\n|---|---|---|---|')
+    cache, results, makers = {}, [], allowed(paths['.kicad_pcb'])
+    print('| Case | Heat (W) | Through the pads (W) | Hottest parts (°C) | Nearest to what their makers allow (°C) |\n|---|---|---|---|---|')
     for i, case in enumerate(pads['case'], 1):
-        r, solved = solve(b, copper, cfg, case, cache)
+        r, solved = solve(b, copper, cfg, case, cache, makers)
         r['plot'] = f"heat{i}_{re.sub(r'[^A-Za-z0-9]+', '_', r['name'])[:48].strip('_')}.png"
         plot.heat(b, solved, r, os.path.join(out, r['plot']))
         results.append(r)
-        print('| %s | %.2f | %s | %s |' % (r['name'], r['heat_W'], ', '.join('%.2f' % p['through_W'] for p in r['pads']) or '–',
-                                           ', '.join('%s %.1f' % (p['ref'], p['C']) for p in r['parts'][:4])))
+        print('| %s | %.2f | %s | %s | %s |' % (r['name'], r['heat_W'], ', '.join('%.2f' % p['through_W'] for p in r['pads'] + r['through']) or '–',
+                                                ', '.join('%s %.1f' % (p['ref'], p['C']) for p in r['parts'][:4]),
+                                                ', '.join('%s %.1f of %g' % (p['ref'], p['C'], p['max_C']) for p in r['makers'][:6])))
     with open(os.path.join(out, 'summary.json'), 'w', encoding='utf-8') as f:
         json.dump({'made_by': "hw/tools/padheat.py, on kicad-physics's solver", 'files': digests(paths), 'heat': results}, f, indent=1, ensure_ascii=False)
         f.write('\n')

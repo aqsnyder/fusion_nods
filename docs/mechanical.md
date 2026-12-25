@@ -208,7 +208,9 @@ The whole outside is the heat sink. In still air the housing and the screens sta
 what each part allows, is on [Toughness](toughness.md#cold-and-heat). It comes from a [calculation of the whole head unit](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)
 in 2.3 million cells; a 9.3 W heater in the machined housing and a few thermocouples will replace it.
 
-- **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. Without the pads the converter for the FPGA's core was simulated at *115 °C*; 105 °C is allowed (Q-60).
+- **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. On the hottest day, with the housing at 74 °C, the board's warmest place is then at *101 °C*; with
+  a pad on the FPGA alone it would be *114 °C*. Four small parts made for 85 °C still come out up to *7 °C* above that, so the model's next version presses three more converters on the ceiling. Then the warmest place is at *86 °C* and every part within
+  what its maker allows (Q-60).
 - **The cameras** give off about 1 W each, and their sensors stand *5 °C* above the housing. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
 - **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).

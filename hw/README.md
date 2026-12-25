@@ -40,7 +40,8 @@ hw/
     onlyvalues.py                  has more than values and part numbers changed on a board? For --values of boardphotos.py and export.py
     standins.py                    our own 3D models of parts whose maker's model may not be passed on
     partfields.py                  copies part numbers from the schematic onto a finished board, after a swap that fits the same pads
-    padheat.py                     a board's heat with soft pads against metal, from <board>.pads.toml: kicad-physics can't describe them
+    padheat.py                     a board's heat with soft pads against metal, from <board>.pads.toml: kicad-physics can't describe them.
+                                   It holds each part's warmth against order/climate.csv too
     membus.py                      whether a fast parallel bus works as routed, from <board>.membus.toml: the memory of the main board
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
     CHECKED.md                     what each of our own footprints was checked against

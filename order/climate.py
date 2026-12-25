@@ -5,8 +5,9 @@
   python3 order/climate.py --check    only what is missing or too narrow; exit code 1 then
 
 climate.csv holds the range that the maker or a shop states for each part number of parts.csv. Its first column is a pattern, so that a
-new value of a series is covered. A part has to reach from -40 to +85 °C: the air goes from -40 to +49 °C (ENV-1), where the hottest
-parts of the boards stand at about 80 °C (docs/toughness.md). One with a reason in the last column may fall short.
+new value of a series is covered. A part has to reach from -40 to +85 °C: the air goes from -40 to +49 °C (ENV-1), and the housing then stands
+at 74 °C (docs/toughness.md). How much warmer than that a part gets on its board is not looked at here: for the main board and the battery's
+hw/tools/padheat.py does that. One with a reason in the last column may fall short.
 """
 
 import csv

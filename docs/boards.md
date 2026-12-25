@@ -134,6 +134,21 @@ most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 The plug is a Fischer UltiMate with 5.5 A per contact, under the helmet mount (D-58, D-65). Contacts that carry voltage are always the hidden, female ones, so nothing live stands
 out when it is open. Compare the numbers beside the contacts with the maker's drawing before the first cable is soldered (Q-72).
 
+## What the parts have to bear
+
+The chips were held against their data sheets one after the other (D-99 to D-113). On 2026-12-25 every other part followed: the highest voltage on it, the largest current through it, its own heat, and how warm the board
+gets where it sits. Nothing had to be exchanged. These come nearest to what their makers allow:
+
+| Part | Gets at most | Allowed |
+|---|---|---|
+| Two 220 µF polymer capacitors on each screen board | 5.5 V | 5.7 V, which is [90%](https://mfgdatasheets.nlight.net/Kemet%20T520%20Series%20Polymer%20Tantalum.pdf) of the 6.3 V printed on them. Ceramic ones get *63%* at most |
+| The thermal core's supply on board A, five contacts of a flex connector | 0.21 A each while the core's shutter moves, else *0.08 A* | [0.2 A](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf) |
+| The same at the core, on the four contacts that FLIR gives it | 0.26 A, as briefly | [0.3 A](https://cdn-shop.adafruit.com/product-files/2227/ed_DF40_20140305-337786.pdf) |
+| The pod cable's 5.3 V, three contacts | 0.2 A | [0.3 A](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) with its thin wire |
+| Battery connectors on boards A and E, two contacts | 1.12 A | [1.5 A](https://www.cable-tester.com/references/wire-to-board-connectors/molex-cable-connectors/molex-pico-ezmate/molex-pico-ezmate-1_2mm.pdf), with wires of AWG 28. With AWG 30 it would be 1.0 A |
+| The resistors that measure the lights' current, board F | *0.09 W* | [0.25 W](https://www.digikey.ch/en/products/detail/panasonic-industry/ERJ-3BSFR11V/5647481) |
+| The right camera's flex connector on board A, on the hottest day | *92 °C* | 85 °C. [Not solved yet](toughness.md#what-falls-short): three more soft pads in the model's next version |
+
 ## The bench prototype
 
 The development kit stands in for board A. Board C plugs onto the kit's FMC-to-QSE card (D-22), a bought IMX585 module onto its camera card, and the screen adapter
