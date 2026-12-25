@@ -58,7 +58,7 @@ Rt ntc gnd 10k
 .ends LIGHTS
 """
 
-[models."DFE252012F-4R7M=P2"]
+[models."DFE252012F-2R2M=P2"]
 kind = "ind"
-henry = 4.7e-6
-ohm = 0.19
+henry = 2.2e-6
+ohm = 0.082

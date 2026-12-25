@@ -2,7 +2,7 @@
 
 **✓ 1 analysis run; all 15 limits met**
 
-Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table; U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
+Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table; U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
 
 150 parts of `main-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
 
@@ -15,22 +15,22 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
 | Order | lowest at `+3V3` from 0.0055 s | 3.4 V | 3.36 to 3.44 | same | ✓ |
-| Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | same | ✓ |
+| Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 962 mV | at least 0.95 | same | ✓ |
 | Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 859 mV | at least 0.82 | same | ✓ |
 | Order | highest at `+0V95` | 964 mV | at most 0.97 | same | ✓ |
-| Order | highest at `+1V1` | 1.12 V | at most 1.15 | same | ✓ |
+| Order | highest at `+1V1` | 1.13 V | at most 1.15 | same | ✓ |
 | Order | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | same | ✓ |
 | Order | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | same | ✓ |
 | Order | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | same | ✓ |
-| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.81 V | at least 1.74 | same | ✓ |
-| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.12 V | at least 1.06 | same | ✓ |
-| Order | lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | same | ✓ |
+| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.8 V | at least 1.74 | same | ✓ |
+| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.13 V | at least 1.06 | same | ✓ |
+| Order | lowest at `+5V3` from 0.0335 s to 0.04 s | 5.32 V | at least 5.1 | same | ✓ |
 | Order | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | same | ✓ |
-| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.17 V | at least 1.0 | same | ✓ |
-| Order | highest at `+1V1` from 0.0405 s | 711 mV | at most 0.9 | same | ✓ |
-| Order | highest at `+1V8` from 0.055 s | 2.96 µV | at most 0.1 | same | ✓ |
+| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.01 V | at least 1.0 | same | ✓ |
+| Order | highest at `+1V1` from 0.0405 s | 527 mV | at most 0.9 | same | ✓ |
+| Order | highest at `+1V8` from 0.055 s | 44.5 nV | at most 0.1 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 05:36 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 09:54 UTC (the schematic and the sidecar changed since).
 
 ## Order
 
@@ -43,20 +43,20 @@ A transient run from 0 to 60 ms.
 | Measure | Result | Limit |  |
 |---|---|---|---|
 | lowest at `+3V3` from 0.0055 s | 3.4 V | 3.36 to 3.44 | ✓ |
-| lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | ✓ |
+| lowest at `+0V95` from 0.01079 s to 0.04 s | 962 mV | at least 0.95 | ✓ |
 | lowest at `+0V85` from 0.01079 s to 0.04 s | 859 mV | at least 0.82 | ✓ |
 | highest at `+0V95` | 964 mV | at most 0.97 | ✓ |
-| highest at `+1V1` | 1.12 V | at most 1.15 | ✓ |
+| highest at `+1V1` | 1.13 V | at most 1.15 | ✓ |
 | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | ✓ |
 | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | ✓ |
 | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | ✓ |
-| lowest at `+1V8` from 0.01419 s to 0.04 s | 1.81 V | at least 1.74 | ✓ |
-| lowest at `+1V1` from 0.0202 s to 0.04 s | 1.12 V | at least 1.06 | ✓ |
-| lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | ✓ |
+| lowest at `+1V8` from 0.01419 s to 0.04 s | 1.8 V | at least 1.74 | ✓ |
+| lowest at `+1V1` from 0.0202 s to 0.04 s | 1.13 V | at least 1.06 | ✓ |
+| lowest at `+5V3` from 0.0335 s to 0.04 s | 5.32 V | at least 5.1 | ✓ |
 | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | ✓ |
-| lowest at `+1V8` from 0.04 s to 0.0405 s | 1.17 V | at least 1.0 | ✓ |
-| highest at `+1V1` from 0.0405 s | 711 mV | at most 0.9 | ✓ |
-| highest at `+1V8` from 0.055 s | 2.96 µV | at most 0.1 | ✓ |
+| lowest at `+1V8` from 0.04 s to 0.0405 s | 1.01 V | at least 1.0 | ✓ |
+| highest at `+1V1` from 0.0405 s | 527 mV | at most 0.9 | ✓ |
+| highest at `+1V8` from 0.055 s | 44.5 nV | at most 0.1 | ✓ |
 
 ## The circuit
 
@@ -96,12 +96,12 @@ A transient run from 0 to 60 ms.
 | C53 | 4n7 | GRM155R71H472KA01D | built in | simulated |
 | C60 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
 | C61 | 22u | GRM21BC81C226ME44L | built in | simulated |
-| C62 | 22u | GRM21BC81C226ME44L | built in | simulated |
+| C62 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
 | C63 | 4n7 | GRM155R71H472KA01D | built in | simulated |
 | C70 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
 | C71 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C72 | 22u | GRM21BC81C226ME44L | built in | simulated |
-| C73 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C73 | 47n | C0402C473K3RACTU | built in | simulated |
 | C80 | 10u 25V | GRM21BZ71E106KE15L | built in | simulated |
 | C81 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C82 | 22u | GRM21BC81C226ME44L | built in | simulated |
@@ -116,10 +116,10 @@ A transient run from 0 to 60 ms.
 | C107 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C108 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C109 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
-| C110 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| C111 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| C112 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| C113 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C110 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C111 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C112 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C113 | 10u | GRM188C81C106MA73D | built in | simulated |
 | C114 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C115 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C116 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
@@ -141,8 +141,8 @@ A transient run from 0 to 60 ms.
 | C132 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C133 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C134 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
-| C135 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| C136 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C135 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C136 | 10u | GRM188C81C106MA73D | built in | simulated |
 | C137 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C138 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C139 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
@@ -153,8 +153,8 @@ A transient run from 0 to 60 ms.
 | C144 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C145 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C146 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
-| C147 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| C148 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C147 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C148 | 10u | GRM188C81C106MA73D | built in | simulated |
 | C149 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C150 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C151 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
@@ -175,13 +175,13 @@ A transient run from 0 to 60 ms.
 | C166 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C167 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C168 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
-| C169 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| C170 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C169 | 10u | GRM188C81C106MA73D | built in | simulated |
+| C170 | 10u | GRM188C81C106MA73D | built in | simulated |
 | C171 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C172 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C173 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C174 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
-| C175 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
+| C175 | 10u | GRM188C81C106MA73D | built in | simulated |
 | FB1 | 26R 6A | BLM18KG260TN1D | `BEAD` from `inline`; PLACEHOLDER: the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table | simulated |
 | FB2 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
 | FB3 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
@@ -196,18 +196,18 @@ A transient run from 0 to 60 ms.
 | R20 | 0R | ERJ-2GE0R00X | built in | simulated |
 | R21 | 10k7 0.1% | ERA-2AEB1072X | built in | simulated |
 | R22 | 49k9 0.1% | RG1005P-4992-B-T5 | built in | simulated |
-| R30 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R30 | 0R | ERJ-2GE0R00X | built in | simulated |
 | R31 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R32 | 60k4 | ERJ-2RKF6042X | built in | simulated |
-| R40 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R40 | 0R | ERJ-2GE0R00X | built in | simulated |
 | R41 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R42 | 43k2 | ERJ-2RKF4322X | built in | simulated |
 | R50 | 26k1 | ERJ-2RKF2612X | built in | simulated |
 | R51 | 21k | ERJ-2RKF2102X | built in | simulated |
-| R60 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R60 | 0R | ERJ-2GE0R00X | built in | simulated |
 | R61 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R62 | 86k6 | ERJ-2RKF8662X | built in | simulated |
-| R70 | 11k | ERJ-2RKF1102X | built in | simulated |
+| R70 | 0R | ERJ-2GE0R00X | built in | simulated |
 | R71 | 10k | ERJ-2RKF1002X | built in | simulated |
 | R72 | 78k7 | ERJ-2RKF7872X | built in | simulated |
 | R80 | 26k1 | ERJ-2RKF2612X | built in | simulated |
@@ -219,21 +219,21 @@ A transient run from 0 to 60 ms.
 | U10 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
 | U11 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
 | U12 | TPSM82903 | TPSM82903SISR | `TPSM82903` from `inline`; PLACEHOLDER: averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors | simulated |
-| U14 | TPS22919 | TPS22919DCKR | `TPS22919` from `inline`; PLACEHOLDER: load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low | simulated |
+| U14 | TPS22919 | TPS22919DCKR | `TPS22919` from `inline`; PLACEHOLDER: load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low | simulated |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `67313377378a87b4…` |
-| Schematic commit | `a048df5f5514`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `17e6b1c6b9ace456…` |
+| Schematic commit | `7cffd119a685` |
 | Sidecar | `main-board.spice.toml` |
-| Models checksum | `038d4c2b81d3edf2…` |
+| Models checksum | `ddbfcf15e0a8a0cc…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 05:51 UTC |
-| Command | `kicad-spice run main-board.kicad_sch` |
+| Run at | 2026-12-25 09:58 UTC |
+| Command | `kicad-spice run --circuit Longest main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

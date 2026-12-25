@@ -35,7 +35,7 @@ G.R_MPN.update({'33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '2k2': 'ERJ-2RK
                 '324k': 'ERJ-2RKF3243X', '68k1 0.1%': 'ERA-2AEB6812X', '10k7 0.1%': 'ERA-2AEB1072X', '22R': 'ERJ-2RKF22R0X',
                 '97k6': 'ERJ-2RKF9762X'})
 G.C_PART.update({
-    '1u': (FP_C, 'GRM155Z71A105KE01D'), '2u2': (FP_C, 'GRM155C81C225KE11D'), '4u7': (FP_C, 'GRM155C80J475MEAAD'),
+    '1u': (FP_C, 'GRM155Z71A105KE01D'), '470n': (FP_C, 'GRM155R71C474KE01D'), '2u2': (FP_C, 'GRM155C81C225KE11D'), '4u7': (FP_C, 'GRM155C80J475MEAAD'),
     '10n C0G': (FP_C, 'GRM1555C1E103JE01D'), '10u': (FP_C6, 'GRM188C81C106MA73D'), '22u': (FP_C8, 'GRM21BC81C226ME44L')})
 
 
@@ -80,8 +80,8 @@ def control_sheet(page):
     g.block(56, TOP, 108, 62, 'POWER-UP SEQUENCER',
             'U1 releases 1, 2, 3 at 30 ms steps when RUN rises and takes them back 3, 2, 1')
     g.add('U1', 'Power_Supervisor:LM3880', 'LM3880-1AB', 'Package_TO_SOT_SMD:SOT-23-6', 'LM3880MF-1AB/NOPB', TI, fields=ds('lm3880'))
-    g.res('R1', '47k')
-    g.res('R16', '4k7')
+    g.res('R1', '12k')
+    g.res('R16', '2k2')
     g.cap('C2', '100n')
     for r in ('R2', 'R3', 'R4'):
         g.res(r, '100k')
@@ -105,7 +105,8 @@ def control_sheet(page):
         g.w(e, (x, f[1]))
         g.w(f, (97, f[1]))
         g.gl(net, (97, f[1]), 'right', 'output')
-    g.note('R1 beats the 7 uA pull-up inside U1: an open cable leaves the screen off (0.33 V at EN, threshold 1.0 V).\n'
+    g.note('R1 holds EN low while the cable is open, against 7 uA from inside U1, and while the FPGA is not loaded yet and\n'
+           'pulls POD_EN up by 18 k or more: 0.76 V at most, threshold 1.0 to 1.4 V. POD_EN driven high makes 1.5 V there.\n'
            'Order: 1.8 V, then +5.9 V, then -4.5 V, then reset is released. Off: reset first, then the reverse order.\n'
            'RUN is POD_EN behind R16, so that the Shutdown sheet can take it low while board A still holds POD_EN high.\n'
            'Board A keeps the 5 V up for 0.5 s after it takes POD_EN low. If the 5 V goes first, the Shutdown sheet takes over.', 58, 54)
@@ -114,10 +115,10 @@ def control_sheet(page):
     g.block(112, TOP, 159, 62, 'RESET GATE', 'Reset leaves low only when RUN is high, all rails are up and board A releases it')
     g.add('U6', '74xGxx:74LVC1G17', '74LVC1G17', 'Package_TO_SOT_SMD:SOT-353_SC-70-5', 'SN74LVC1G17DCKR', TI, fields=ds('sn74lvc1g17'))
     g.add('U5', '74xGxx:74LVC1G11', '74LVC1G11', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'SN74LVC1G11DCKR', TI, fields=ds('sn74lvc1g11'))
-    g.res('R5', '100k')
+    g.res('R5', '47k')
     g.res('R6', '100k')
     g.res('R7', '100k')
-    g.cap('C3', '1u')
+    g.cap('C3', '470n')
     g.cap('C4', '100n')
     g.cap('C5', '100n')
     s = g.put('U6', 134, 26, fields='br')
@@ -147,7 +148,8 @@ def control_sheet(page):
     for c, x in (('C4', 150), ('C5', 154)):
         g.shunt(c, x, 23)
         g.pwr('+1V8', (x, 23))
-    g.note('R5 and C3 wait about 25 ms after the -4.5 V supply starts.\nU5 and U6 accept their inputs while they have no supply.', 114, 57)
+    g.note('R4, R5 and C3 wait 15 ms after EN_AVEE, 5 to 45 ms by all limits, and are empty again 50 to 100 ms after it.\n'
+           'README, "When the reset goes". U5 and U6 accept their inputs while they have no supply.', 114, 57)
 
     # ---- I2C
     g.block(8, 66, 84, 96, 'I2C ISOLATION', 'Q1, Q2 pass the bus only while the screen has its 1.8 V, so board A may keep its pull-ups on')

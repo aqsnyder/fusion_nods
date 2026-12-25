@@ -1,0 +1,222 @@
+* The screens' stores: 152 parts from main-board.kicad_sch
+
+.param tdly=0.65
+
+* parts
+CC8 n_CORE_CT 0 2.2e-10
+CC9 n_3V3_CORE_SW 0 1e-06
+CC10 n_3V3_CORE 0 2.2e-05
+CC11 n_VPOD_L 0 1e-06
+CC12 n_VPOD_R 0 1e-06
+CC13 n_3V3 0 1e-07
+CC15 n_3V8 0 1e-05
+CC16 n_3V8 0 1e-05
+CC20 n_VIN_SYS 0 1e-05
+CC21 n_3V3 0 2.2e-05
+CC22 n_3V3 0 2.2e-05
+CC23 n_SS_3V3 0 4.7e-09
+CC30 n_VIN_SYS 0 1e-05
+CC31 n_0V95 0 2.2e-05
+CC32 n_0V95 0 2.2e-05
+CC33 n_SS_0V95 0 4.7e-09
+CC40 n_VIN_SYS 0 1e-05
+CC41 n_0V85 0 2.2e-05
+CC42 n_0V85 0 2.2e-05
+CC43 n_SS_0V85 0 4.7e-09
+CC50 n_VIN_SYS 0 1e-05
+CC51 n_1V8 0 2.2e-05
+CC52 n_1V8 0 2.2e-05
+CC53 n_SS_1V8 0 4.7e-09
+CC60 n_VIN_SYS 0 1e-05
+CC61 n_1V1 0 2.2e-05
+CC62 n_1V1 0 1e-05
+CC63 n_SS_1V1 0 4.7e-09
+CC70 n_VIN_SYS 0 1e-05
+CC71 n_5V3 0 2.2e-05
+CC72 n_5V3 0 2.2e-05
+CC73 n_SS_5V3 0 4.7e-08
+CC80 n_VIN_SYS 0 1e-05
+CC81 n_3V8 0 2.2e-05
+CC82 n_3V8 0 2.2e-05
+CC83 n_SS_3V8 0 4.7e-09
+CC100 n_0V95 0 1.0201e-06
+CC101 n_0V95 0 1.0201e-06
+CC102 n_0V95 0 1.0201e-06
+CC103 n_0V95 0 1.0201e-06
+CC104 n_0V95 0 1.0201e-06
+CC105 n_0V95 0 1.0201e-06
+CC106 n_0V95 0 1.0201e-06
+CC107 n_0V95 0 1.0201e-06
+CC108 n_0V95 0 1.0201e-06
+CC109 n_0V95 0 1.0201e-06
+CC110 n_0V95 0 1e-05
+CC111 n_0V95 0 1e-05
+CC112 n_0V95 0 1e-05
+CC113 n_0V95 0 1e-05
+CC114 n_0V95_A 0 1.0201e-06
+CC115 n_0V95_A 0 1.0201e-06
+CC116 n_0V95_A 0 1.0201e-06
+CC117 n_0V95_A 0 1.0201e-06
+CC118 n_0V85 0 1.0201e-06
+CC119 n_0V85 0 1.0201e-06
+CC120 n_0V85 0 1.0201e-06
+CC121 n_0V85 0 1.0201e-06
+CC122 n_0V85 0 1.0201e-06
+CC123 n_0V85 0 1.0201e-06
+CC124 n_0V85 0 2.2e-05
+CC125 n_0V85 0 2.2e-05
+CC126 n_0V85_PLL 0 1.0201e-06
+CC127 n_1V1 0 1.0201e-06
+CC128 n_1V1 0 1.0201e-06
+CC129 n_1V1 0 1.0201e-06
+CC130 n_1V1 0 1.0201e-06
+CC131 n_1V1 0 1.0201e-06
+CC132 n_1V1 0 1.0201e-06
+CC133 n_1V1 0 1.0201e-06
+CC134 n_1V1 0 1.0201e-06
+CC135 n_1V1 0 1e-05
+CC136 n_1V1 0 1e-05
+CC137 n_1V8 0 1.0201e-06
+CC138 n_1V8 0 1.0201e-06
+CC139 n_1V8 0 1.0201e-06
+CC140 n_1V8 0 1.0201e-06
+CC141 n_1V8 0 1.0201e-06
+CC142 n_1V8 0 1.0201e-06
+CC143 n_1V8 0 1.0201e-06
+CC144 n_1V8 0 1.0201e-06
+CC145 n_1V8 0 1.0201e-06
+CC146 n_1V8 0 1.0201e-06
+CC147 n_1V8 0 1e-05
+CC148 n_1V8 0 1e-05
+CC149 n_1V8_MIPI 0 1.0201e-06
+CC150 n_1V8_MIPI 0 1.0201e-06
+CC151 n_1V8_MIPI 0 1.0201e-06
+CC152 n_1V8_MIPI 0 1.0201e-06
+CC153 n_1V8_MIPI 0 2.2e-05
+CC154 n_3V3_FPGA 0 1.0201e-06
+CC155 n_3V3_FPGA 0 1.0201e-06
+CC156 n_3V3_FPGA 0 1.0201e-06
+CC157 n_3V3_FPGA 0 1.0201e-06
+CC158 n_3V3_FPGA 0 2.2e-05
+CC159 n_1V1 0 1.0201e-06
+CC160 n_1V1 0 1.0201e-06
+CC161 n_1V1 0 1.0201e-06
+CC162 n_1V1 0 1.0201e-06
+CC163 n_1V1 0 1.0201e-06
+CC164 n_1V1 0 1.0201e-06
+CC165 n_1V1 0 1.0201e-06
+CC166 n_1V1 0 1.0201e-06
+CC167 n_1V1 0 1.0201e-06
+CC168 n_1V1 0 1.0201e-06
+CC169 n_1V1 0 1e-05
+CC170 n_1V1 0 1e-05
+CC171 n_1V8 0 1.0201e-06
+CC172 n_1V8 0 1.0201e-06
+CC173 n_1V8 0 1.0201e-06
+CC174 n_1V8 0 1.0201e-06
+CC175 n_1V8 0 1e-05
+XFB1 n_3V3_CORE_SW n_3V3_CORE BEAD
+RFB2 n_0V95 n_0V95_A 0.025
+RFB3 n_0V85 n_0V85_PLL 0.025
+RFB4 n_1V8 n_1V8_MIPI 0.025
+RR12 n_PWR_EN 0 100000
+RR13 n_3V3 n_PG_CORE 100000
+RR14 n_3V3 n_PG_1V8 100000
+RR15 n_1V8 n_SYS_PG 10000
+RR16 n_CORE_EN 0 100000
+RR17 n_POD_L_PWR 0 100000
+RR18 n_POD_R_PWR 0 100000
+RR20 n_CFG_3V3 0 0.0001
+RR21 n_FB_3V3 0 10700
+RR22 n_3V3 n_FB_3V3 49900
+RR30 n_CFG_0V95 0 0.0001
+RR31 n_FB_0V95 0 100000
+RR32 n_0V95 n_FB_0V95 60400
+RR40 n_CFG_0V85 0 0.0001
+RR41 n_FB_0V85 0 100000
+RR42 n_0V85 n_FB_0V85 43200
+RR50 n_CFG_1V8 0 26100
+RR51 n_FB_1V8 0 21000
+RR60 n_CFG_1V1 0 0.0001
+RR61 n_FB_1V1 0 100000
+RR62 n_1V1 n_FB_1V1 86600
+RR70 n_CFG_5V3 0 0.0001
+RR71 n_FB_5V3 0 10000
+RR72 n_5V3 n_FB_5V3 78700
+RR80 n_CFG_3V8 0 26100
+RR81 n_FB_3V8 0 61900
+XU6 n_VIN_SYS n_VIN_SYS n_VIN_SYS n_CFG_3V3 n_SS_3V3 n_unconnected_U6_PG_Pad6 n_FB_3V3 n_3V3 n_3V3 0 TPSM82903
+XU7 n_VIN_SYS n_VIN_SYS n_PWR_EN n_CFG_0V95 n_SS_0V95 n_PG_CORE n_FB_0V95 n_0V95 n_0V95 0 TPSM82903
+XU8 n_VIN_SYS n_VIN_SYS n_PWR_EN n_CFG_0V85 n_SS_0V85 n_PG_CORE n_FB_0V85 n_0V85 n_0V85 0 TPSM82903
+XU9 n_VIN_SYS n_VIN_SYS n_PG_CORE n_CFG_1V8 n_SS_1V8 n_PG_1V8 n_FB_1V8 n_1V8 n_1V8 0 TPSM82903
+XU10 n_VIN_SYS n_VIN_SYS n_PG_1V8 n_CFG_1V1 n_SS_1V1 n_SYS_PG n_FB_1V1 n_1V1 n_1V1 0 TPSM82903
+XU11 n_VIN_SYS n_VIN_SYS n_SYS_PG n_CFG_5V3 n_SS_5V3 n_unconnected_U11_PG_Pad6 n_FB_5V3 n_5V3 n_5V3 0 TPSM82903
+XU12 n_VIN_SYS n_VIN_SYS n_SYS_PG n_CFG_3V8 n_SS_3V8 n_unconnected_U12_PG_Pad6 n_FB_3V8 n_3V8 n_3V8 0 TPSM82903
+XU14 n_3V3 0 n_PG_CORE n_unconnected_U14_NC_Pad4 n_3V3_FPGA n_3V3_FPGA TPS22919
+XU15 n_5V3 0 n_POD_L_PWR n_unconnected_U15_NC_Pad4 n_VPOD_L n_VPOD_L TPS22919
+XU16 n_5V3 0 n_POD_R_PWR n_unconnected_U16_NC_Pad4 n_VPOD_R n_VPOD_R TPS22919
+
+* sources
+V_n_VIN_SYS n_VIN_SYS 0 PULSE(0 7.2 0 200u 200u 1 2)
+V_n_PWR_EN n_PWR_EN 0 PULSE(0 3.3 6m 1u 1u 1 2)
+V_n_POD_L_PWR n_POD_L_PWR 0 DC 3.3
+V_n_POD_R_PWR n_POD_R_PWR 0 DC 3.3
+
+* models
+.subckt BEAD a b
+R1 a c 7m
+L1 c b 0.04u
+R2 c b 26
+.ends
+.subckt TPSM82903 vin vinb en cfg ss pg fb out outb gnd
+Rv vin vinb 1m
+Ro out outb 1m
+Rvin vin gnd 1meg
+* enable with its hysteresis, and the 500k pull-down while it is low
+Ben e gnd V = (V(en,gnd) > (V(on,gnd) > 0.5 ? 0.9 : 1.0)) && (V(vin,gnd) > 2.925) ? 1 : 0
+Ron e on 1k
+Con on gnd 1n
+Bpd en gnd I = V(on,gnd) > 0.5 ? 0 : V(en,gnd)/500k
+* the delay before the first switching pulse: a ramp of 1 V in tdly
+Cd d gnd 1u
+Bd gnd d I = V(on,gnd) > 0.5 ? (V(d,gnd) < 1.05 ? 1u*1000/{tdly} : 0) : -V(d,gnd)*0.1
+* the two setting resistors, read with 10 uA: 0 ohm at S-CONF is the outside divider, 26.1k the VSET table
+Bc gnd cfg I = 10u
+Bs gnd fb I = V(cfg,gnd) > 0.18 ? 10u : 0
+Bset set gnd V = V(cfg,gnd) > 0.18 ? (V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))) : 1
+* soft start
+Bss gnd ss I = V(d,gnd) > 1 ? (V(ss,gnd) < 1.2 ? 2.5u : 0) : -V(ss,gnd)*1m
+Bref ref gnd V = min(0.75*V(ss,gnd), 0.6)/0.6
+Bfrac frac gnd V = V(cfg,gnd) > 0.18 ? V(out,gnd)/V(set,gnd) : V(fb,gnd)/0.6
+* the power stage and the discharge
+Bout gnd out I = V(d,gnd) > 1 ? 4*max(0, min(1, (V(ref,gnd) - V(frac,gnd))*200)) : -V(out,gnd)/7.5*(1 - V(on,gnd))
+Rpg pg gnd 1g
+Bpg pg gnd I = (V(d,gnd) > 1) && (V(frac,gnd) > 0.96) && (V(on,gnd) > 0.5) ? 0 : V(pg,gnd)/50
+.ends
+.subckt TPS22919 in gnd on shows qod out
+Rin in gnd 1meg
+Bpd on gnd I = V(on,gnd) > 0.7 ? 0 : V(on,gnd)/530k
+Cs s gnd 1u
+Bs gnd s I = V(on,gnd) > 0.7 ? (V(in,gnd) > 1.6 && V(s,gnd) < V(in,gnd) + 0.1 ? (V(s,gnd) < 0 ? 2.7m : 1.1m + 0.42m*V(in,gnd)) : 0) : -(V(s,gnd) + 1.755)*0.1
+Vs0 s0 gnd -1.755
+Rs s s0 100meg
+Vs in a 0
+Bout a out I = V(on,gnd) > 0.7 ? max(min(V(s,gnd), V(in,gnd)) - V(out,gnd), 0)/0.09 : 0
+Bshows shows gnd V = I(Vs)
+Bq qod gnd I = V(on,gnd) > 0.7 ? 0 : V(qod,gnd)/24
+.ends
+Bl n_VPOD_L sl I = max(0, V(n_VPOD_L,sl) - 0.03)/0.45
+Cl sl 0 440u
+Br n_VPOD_R sr I = max(0, V(n_VPOD_R,sr) - 0.03)/0.45
+Cr sr 0 440u
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 2e-05 0.045
+wrdata start.tran v(n_3V3) v(n_5V3) v(n_VPOD_L) v(n_VPOD_R) v(n_unconnected_U15_NC_Pad4) v(n_unconnected_U16_NC_Pad4)
+quit
+.endc
+.end

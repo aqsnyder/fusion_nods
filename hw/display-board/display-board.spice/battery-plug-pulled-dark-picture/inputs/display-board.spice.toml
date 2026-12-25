@@ -4,8 +4,11 @@
 #
 # In the first five circuits POD_EN goes high at 10 ms and low at 250 ms while the 5.3 V from the cable stays. On the way up
 # a supply may not start before the one ahead of it stands. On the way down each must stand until the one after it has been
-# switched off. The LM3880's 30 ms has a tolerance; the slow and fast cases take 15 % either way.
-# In the last five a plug is pulled while the screen runs: see the note there.
+# switched off. The LM3880's 30 ms has a tolerance; the slow and fast cases take 15 % either way, and in them the parts
+# that hold the reset back (R4, R5, C3, U6) are as slow and as fast as their makers allow, all at once. The firmware lets the
+# reset go 155 ms after POD_EN and relies on it that nothing here holds it any longer than 149.
+# In the next five a plug is pulled while the screen runs: see the note there. The last two look at the start: how the store fills, and that an
+# FPGA without its design can't switch the screen on.
 
 libraries = ["spice-models"]
 
@@ -15,7 +18,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -30,11 +33,11 @@ params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "
     { probe = "AVDD", measure = "min", from = 0.0980, to = 0.3090, min = 5.80 },   # stands before AVEE starts, until AVEE is off
     { probe = "AVDD", measure = "max", max = 6.00 },
     { probe = "AVEE", measure = "min", to = 0.0990, min = -0.1 },
-    { probe = "AVEE", measure = "max", from = 0.1100, to = 0.2790, max = -4.0 },
+    { probe = "AVEE", measure = "max", from = 0.1030, to = 0.2790, max = -4.0 },
     { probe = "AVEE", measure = "min", min = -5.5 },
     { probe = "AVEE", measure = "min", from = 0.3090, min = -0.5 },   # gone before AVDD falls
-    { probe = "SCR_RESET", measure = "max", to = 0.1050, max = 0.2 },
-    { probe = "SCR_RESET", measure = "min", from = 0.1900, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", to = 0.1130, max = 0.2 },          # AVEE stands for 1 ms and more before the reset goes
+    { probe = "SCR_RESET", measure = "min", from = 0.1590, to = 0.2499, min = 1.6 },   # by then the firmware relies on it
     { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
   ]
 
@@ -44,7 +47,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 4.75, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -59,11 +62,11 @@ params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "
     { probe = "AVDD", measure = "min", from = 0.0980, to = 0.3090, min = 5.80 },   # stands before AVEE starts, until AVEE is off
     { probe = "AVDD", measure = "max", max = 6.00 },
     { probe = "AVEE", measure = "min", to = 0.0990, min = -0.1 },
-    { probe = "AVEE", measure = "max", from = 0.1100, to = 0.2790, max = -4.0 },
+    { probe = "AVEE", measure = "max", from = 0.1030, to = 0.2790, max = -4.0 },
     { probe = "AVEE", measure = "min", min = -5.5 },
     { probe = "AVEE", measure = "min", from = 0.3090, min = -0.5 },   # gone before AVDD falls
-    { probe = "SCR_RESET", measure = "max", to = 0.1050, max = 0.2 },
-    { probe = "SCR_RESET", measure = "min", from = 0.1900, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", to = 0.1130, max = 0.2 },          # AVEE stands for 1 ms and more before the reset goes
+    { probe = "SCR_RESET", measure = "min", from = 0.1590, to = 0.2499, min = 1.6 },   # by then the firmware relies on it
     { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
   ]
 
@@ -73,7 +76,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u" }
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -88,11 +91,11 @@ params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rp
     { probe = "AVDD", measure = "min", from = 0.0980, to = 0.3090, min = 5.80 },   # stands before AVEE starts, until AVEE is off
     { probe = "AVDD", measure = "max", max = 6.00 },
     { probe = "AVEE", measure = "min", to = 0.0990, min = -0.1 },
-    { probe = "AVEE", measure = "max", from = 0.1100, to = 0.2790, max = -4.0 },
+    { probe = "AVEE", measure = "max", from = 0.1030, to = 0.2790, max = -4.0 },
     { probe = "AVEE", measure = "min", min = -5.5 },
     { probe = "AVEE", measure = "min", from = 0.3090, min = -0.5 },   # gone before AVDD falls
-    { probe = "SCR_RESET", measure = "max", to = 0.1050, max = 0.2 },
-    { probe = "SCR_RESET", measure = "min", from = 0.1900, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", to = 0.1130, max = 0.2 },          # AVEE stands for 1 ms and more before the reset goes
+    { probe = "SCR_RESET", measure = "min", from = 0.1590, to = 0.2499, min = 1.6 },   # by then the firmware relies on it
     { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
   ]
 
@@ -102,7 +105,8 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.5, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u" }
+values = { R4 = "99k", R5 = "46.5k", C3 = "360n" }
+params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "0.80", vtm = "0.35", leak = "-5u" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -117,11 +121,11 @@ params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", 
     { probe = "AVDD", measure = "min", from = 0.0845, to = 0.3000, min = 5.80 },   # stands before AVEE starts, until AVEE is off
     { probe = "AVDD", measure = "max", max = 6.00 },
     { probe = "AVEE", measure = "min", to = 0.0855, min = -0.1 },
-    { probe = "AVEE", measure = "max", from = 0.0965, to = 0.2745, max = -4.0 },
+    { probe = "AVEE", measure = "max", from = 0.0880, to = 0.2745, max = -4.0 },
     { probe = "AVEE", measure = "min", min = -5.5 },
     { probe = "AVEE", measure = "min", from = 0.3000, min = -0.5 },   # gone before AVDD falls
-    { probe = "SCR_RESET", measure = "max", to = 0.0915, max = 0.2 },
-    { probe = "SCR_RESET", measure = "min", from = 0.1765, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", to = 0.0910, max = 0.2 },          # AVEE stands for 1 ms and more before the reset goes
+    { probe = "SCR_RESET", measure = "min", from = 0.1590, to = 0.2499, min = 1.6 },   # by then the firmware relies on it
     { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
   ]
 
@@ -130,8 +134,9 @@ name = "Full brightness, sequencer 15 % slow"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
-sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u" }
+sources = { "+5V_IN" = 4.75, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
+values = { R4 = "101k", R5 = "47.5k", C3 = "595n" }
+params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.25", vtm = "0.6", leak = "5u" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -146,11 +151,11 @@ params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr =
     { probe = "AVDD", measure = "min", from = 0.1115, to = 0.3180, min = 5.80 },   # stands before AVEE starts, until AVEE is off
     { probe = "AVDD", measure = "max", max = 6.00 },
     { probe = "AVEE", measure = "min", to = 0.1125, min = -0.1 },
-    { probe = "AVEE", measure = "max", from = 0.1235, to = 0.2835, max = -4.0 },
+    { probe = "AVEE", measure = "max", from = 0.1165, to = 0.2835, max = -4.0 },
     { probe = "AVEE", measure = "min", min = -5.5 },
     { probe = "AVEE", measure = "min", from = 0.3180, min = -0.5 },   # gone before AVDD falls
-    { probe = "SCR_RESET", measure = "max", to = 0.1185, max = 0.2 },
-    { probe = "SCR_RESET", measure = "min", from = 0.2035, to = 0.2499, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", to = 0.1175, max = 0.2 },          # AVEE stands for 1 ms and more before the reset goes
+    { probe = "SCR_RESET", measure = "min", from = 0.1590, to = 0.2499, min = 1.6 },   # by then the firmware relies on it
     { probe = "SCR_RESET", measure = "max", from = 0.2510, max = 0.2 },          # low before AVEE falls
   ]
 
@@ -165,7 +170,7 @@ name = "Battery plug pulled, white picture"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -191,7 +196,7 @@ name = "Battery plug pulled, dark picture"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "4", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10" }
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "4", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -217,7 +222,7 @@ name = "Battery plug pulled, battery nearly empty"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "6.0", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "6.0", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -243,7 +248,7 @@ name = "Pod cable pulled, lowest cable voltage"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "5.0", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "160m" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "5.0", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "160m", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -264,31 +269,87 @@ params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "
     { probe = "AVEE", measure = "min", min = -5.5 },
   ]
 
-[[circuit]]
+[[circuit]]                                                       # after half a second, so that C3 is full; U8 as quick and the gate as slow as their makers allow
 name = "Battery plug bounces"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "160m", t2 = "160.3m", t3 = "161m", t4 = "163.5m", t5 = "10" }
+values = { R4 = "101k", R5 = "47.5k", C3 = "595n" }
+params = { td = "25.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "500m", t2 = "500.3m", t3 = "501m", t4 = "503.5m", t5 = "10", tsup = "180", vtp = "0.80", vtm = "0.35", leak = "-5u", v0 = "5.3" }
 
   [[circuit.analysis]]
   name = "Order"
   type = "tran"
   step = 2e-5
-  stop = 0.65
-  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN"]
+  stop = 0.85
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN", "U10.5"]
   checks = [
-    { probe = "SCR_RESET", measure = "min", from = 0.1500, to = 0.1600, min = 1.6 },   # the screen runs
-    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.1601, max = -4.4 },   # AVEE stands until then
-    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.1623, min = 5.8 },   # AVDD stands until then
-    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.1641, min = 1.74 },   # 1.8 V stands longer still
-    { probe = "+5V", measure = "min", from = 0.0010, to = 0.1641, min = 2.7 },   # the lowest voltage U1 may work at
+    { probe = "SCR_RESET", measure = "min", from = 0.1700, to = 0.5000, min = 1.6 },   # the screen runs
+    { probe = "AVEE", measure = "max", from = 0.1300, to = 0.5001, max = -4.4 },   # AVEE stands until then
+    { probe = "AVDD", measure = "min", from = 0.1000, to = 0.5023, min = 5.8 },   # AVDD stands until then
+    { probe = "+1V8", measure = "min", from = 0.1000, to = 0.5041, min = 1.74 },   # 1.8 V stands longer still
+    { probe = "+5V", measure = "min", from = 0.0010, to = 0.5041, min = 2.7 },   # the lowest voltage U1 may work at
     { probe = "AVDD", measure = "max", max = 6.0 },
     { probe = "AVEE", measure = "min", min = -5.5 },
-    { probe = "SCR_RESET", measure = "max", from = 0.1603, to = 0.5500, max = 0.2 },   # it stays down until the 5 V has been good for 0.18 s and more
-    { probe = "AVEE", measure = "min", from = 0.1612, to = 0.5400, min = -0.2 },
-    { probe = "AVDD", measure = "max", from = 0.1645, to = 0.5000, max = 0.2 },
-    { probe = "+1V8", measure = "max", from = 0.2600, to = 0.4600, max = 0.1 },   # U1 has run through its own order before the new start
-    { probe = "AVEE", measure = "max", from = 0.6200, max = -4.4 },   # then the screen starts again
-    { probe = "SCR_RESET", measure = "min", from = 0.6450, min = 1.6 },
+    { probe = "SCR_RESET", measure = "max", from = 0.5003, to = 0.7650, max = 0.2 },   # low from the pull until AVEE stands again
+    { probe = "AVEE", measure = "min", from = 0.5012, to = 0.6830, min = -0.2 },   # down until the 5 V has been good for 0.18 s
+    { probe = "AVDD", measure = "max", from = 0.5045, to = 0.6830, max = 0.2 },
+    { probe = "+1V8", measure = "max", from = 0.6000, to = 0.6830, max = 0.1 },   # U1 has run through its own order before the new start
+    { probe = "AVEE", measure = "max", from = 0.7640, max = -4.4 },   # then the screen starts again
+    { probe = "SCR_RESET", measure = "min", from = 0.8100, min = 1.6 },
+    { probe = "U10.5", measure = "max", max = 2.5 },   # the current through U10 when the 5 V come back, 1 V for 1 A
+  ]
+
+# The start of the 5 V. Board A's converter takes 15 ms to bring them up, 12.5 at least, and its load switch was closed before. So most of the
+# store, here 20 % over its nominal value, fills with a quarter of an ampere. Only the first two volts come faster: the load switch works from
+# 1.6 V on and then has to catch up. Until U10 has closed, its body diode carries the current. U10's maker allows 2.5 A for up to 120 ms.
+[[circuit]]
+name = "The store fills"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "264u", vb = "7.2", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "0" }
+
+  [[circuit.analysis]]
+  name = "Start"
+  type = "tran"
+  step = 5e-6
+  stop = 0.016
+  probes = ["U10.5", "+5V", "+5V_IN", "+1V8"]
+  checks = [
+    { probe = "U10.5", measure = "max", max = 2.5 },   # the current through U10, 1 V for 1 A
+    { probe = "U10.5", measure = "max", from = 0.0080, max = 0.4 },
+    { probe = "+5V", measure = "min", from = 0.0140, min = 5.1 },
+    { probe = "+1V8", measure = "max", max = 0.1 },   # nothing starts: U8 begins to count here
+  ]
+
+# The 5 V stand from now on while the FPGA still loads its design, 0.4 s at every start. Until then it pulls all its lines up by itself, at worst
+# with 18 k at 1.89 V. U1 begins at 1.0 to 1.4 V. R1 and R16 have to keep EN (RUN) under the one and to bring it over the other.
+[[circuit]]
+name = "The FPGA has no design yet"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
+sources = { "+5V_IN" = 5.5, "POD_RESET" = 1.8 }
+params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "176u", tsup = "180", vtp = "0.80", vtm = "0.35", leak = "-5u" }
+spice = """
+* 0.6 s without a design, then the design holds POD_EN low, and at 0.7 s it drives it high, at 1.71 V
+Vbank bank 0 PWL(0 1.89 600m 1.89 600.01m 0 700m 0 700.01m 1.71)
+Bline bank n_POD_EN I = V(bank,n_POD_EN) / (time < 0.6001 ? 18000 : 50)
+"""
+
+  [[circuit.analysis]]
+  name = "Start"
+  type = "tran"
+  step = 1e-4
+  stop = 0.85
+  probes = ["POD_EN", "RUN", "+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V"]
+  checks = [
+    { probe = "RUN", measure = "max", to = 0.6000, max = 0.95 },              # U1 may begin at 1.0 V
+    { probe = "RUN", measure = "min", from = 0.7002, min = 1.42 },              # and at the latest at 1.4
+    { probe = "+1V8", measure = "max", to = 0.7000, max = 0.1 },
+    { probe = "AVDD", measure = "max", to = 0.7000, max = 0.1 },
+    { probe = "AVEE", measure = "min", to = 0.7000, min = -0.1 },
+    { probe = "SCR_RESET", measure = "max", to = 0.7000, max = 0.2 },
+    { probe = "SCR_RESET", measure = "min", from = 0.8490, min = 1.6 },         # then the screen starts as ever
   ]

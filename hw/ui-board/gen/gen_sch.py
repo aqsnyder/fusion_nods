@@ -326,8 +326,8 @@ def channel(g, y0, pre, title, n):
               unit=unit, fields={'Datasheet': 'https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf'})
     g.add(drv, 'Driver_LED:TPS92200D1DDC', 'TPS92200D1', 'Package_TO_SOT_SMD:TSOT-23-6', 'TPS92200D1DDCR', TI,
           fields={'Datasheet': 'https://www.ti.com/lit/ds/symlink/tps92200.pdf'})
-    g.add('L%d' % (1 + n), 'Device:L', '4u7', 'Inductor_SMD:L_1008_2520Metric', 'DFE252012F-4R7M=P2', MURATA,
-          fields={'Description': '4.7 uH, 1.5 A rated, 2.1 A saturation, 0.19 ohm max, 2.5 x 2.0 x 1.2 mm'})
+    g.add('L%d' % (1 + n), 'Device:L', '2u2', 'Inductor_SMD:L_1008_2520Metric', 'DFE252012F-2R2M=P2', MURATA,
+          fields={'Description': '2.2 uH, 2.3 A rated, 3.3 A saturation, 82 mohm max, 2.5 x 2.0 x 1.2 mm'})
     g.res(r(1), '100k')
     g.res(r(2), '12k')
     g.res(r(3), '10k')

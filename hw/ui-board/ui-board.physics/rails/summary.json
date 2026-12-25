@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:16:33Z",
+ "generated": "2026-12-25T09:04:33Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "53d2cbe9238b0636f4b8211fca811fd1bcebf2cd7ffb3dcff422f2e97c6c0de6",
+  "sha256": "2c5353dff7c2bc2a7ce705ad7fdac3c4d23992db244db7ad94a8d68a5a172ee9",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "ui-board.physics.toml",
-  "sha256": "9b6f2da4be491c9a6fe285ac6048b72349817302a03cfa0ae4450370f8d4b838"
+  "sha256": "0131e94514bb77aef0b06bff960df41058e9c17fa54ce598cc4e32f654c38e24"
  },
- "command": "kicad-physics rails ui-board.kicad_pcb",
+ "command": "kicad-physics all ui-board.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -346,8 +346,8 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-23T09:51:42Z",
-  "board_changed": true,
+  "record": "2026-12-25T09:03:43Z",
+  "board_changed": false,
   "rails": [
    {
     "name": "VBAT_IN: J1 to the fuse",

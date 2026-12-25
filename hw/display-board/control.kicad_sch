@@ -3441,7 +3441,7 @@
 		)
 		(uuid "8e656dec-e141-5646-8aaa-201ad22fcca2")
 	)
-	(text "R1 beats the 7 uA pull-up inside U1: an open cable leaves the screen off (0.33 V at EN, threshold 1.0 V).\nOrder: 1.8 V, then +5.9 V, then -4.5 V, then reset is released. Off: reset first, then the reverse order.\nRUN is POD_EN behind R16, so that the Shutdown sheet can take it low while board A still holds POD_EN high.\nBoard A keeps the 5 V up for 0.5 s after it takes POD_EN low. If the 5 V goes first, the Shutdown sheet takes over."
+	(text "R1 holds EN low while the cable is open, against 7 uA from inside U1, and while the FPGA is not loaded yet and\npulls POD_EN up by 18 k or more: 0.76 V at most, threshold 1.0 to 1.4 V. POD_EN driven high makes 1.5 V there.\nOrder: 1.8 V, then +5.9 V, then -4.5 V, then reset is released. Off: reset first, then the reverse order.\nRUN is POD_EN behind R16, so that the Shutdown sheet can take it low while board A still holds POD_EN high.\nBoard A keeps the 5 V up for 0.5 s after it takes POD_EN low. If the 5 V goes first, the Shutdown sheet takes over."
 		(exclude_from_sim no)
 		(at 147.32 137.16 0)
 		(effects
@@ -3450,7 +3450,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3afcc2a8-81d9-5808-ac9b-2423a3faf74d")
+		(uuid "168c0a86-2ff2-5fcb-9ef8-80c70f82b58a")
 	)
 	(text "RESET GATE"
 		(exclude_from_sim no)
@@ -3477,7 +3477,7 @@
 		)
 		(uuid "06050cc0-0f4e-58dd-9240-d343a48b9ce4")
 	)
-	(text "R5 and C3 wait about 25 ms after the -4.5 V supply starts.\nU5 and U6 accept their inputs while they have no supply."
+	(text "R4, R5 and C3 wait 15 ms after EN_AVEE, 5 to 45 ms by all limits, and are empty again 50 to 100 ms after it.\nREADME, \"When the reset goes\". U5 and U6 accept their inputs while they have no supply."
 		(exclude_from_sim no)
 		(at 289.56 144.78 0)
 		(effects
@@ -3486,7 +3486,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "566946d5-4882-5423-be0d-6a3bc0468bb0")
+		(uuid "9b9b5bce-b1e6-5684-909b-50b616201ac5")
 	)
 	(text "I2C ISOLATION"
 		(exclude_from_sim no)
@@ -6432,7 +6432,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "2k2"
 			(at 161.29 94.604 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6476,7 +6476,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF4701X"
+		(property "MPN" "ERJ-2RKF2201X"
 			(at 161.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6535,7 +6535,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47k"
+		(property "Value" "12k"
 			(at 172.466 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6579,7 +6579,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF4702X"
+		(property "MPN" "ERJ-2RKF1202X"
 			(at 170.18 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -7138,7 +7138,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "47k"
 			(at 308.61 64.124 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7182,7 +7182,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1003X"
+		(property "MPN" "ERJ-2RKF4702X"
 			(at 308.61 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7241,7 +7241,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "470n"
 			(at 323.342 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7285,7 +7285,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A105KE01D"
+		(property "MPN" "GRM155R71C474KE01D"
 			(at 320.04 71.12 0)
 			(hide yes)
 			(show_name no)

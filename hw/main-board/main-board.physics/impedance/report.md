@@ -24,7 +24,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
-No line has moved since the record of 2026-12-25 00:43 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-25 09:24 UTC (the board file has changed since).
 
 ## Camera L, clock
 
@@ -376,11 +376,11 @@ No line has moved since the record of 2026-12-25 00:43 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `025a76ca4da3d9a8e6b0e5a3d3515bd67b33a1f0a8cb0fa30952a7ffaebd3d84` |
-| Board commit | `b8ff9b3860dace7e258145ea2514a4277fadf3b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `7b36741a2d7611da7c21e11dec86b40340847a47c42fbea42f4ac81a7af4c460` |
+| Board commit | `7cffd119a685e6a47fc1401638293c54989f3cf7`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `main-board.physics.toml` (SHA-256 `61ade17276336e71…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics impedance main-board.kicad_pcb` |
-| Run at | 2026-12-25 05:36:09 UTC |
+| Run at | 2026-12-25 09:58:41 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

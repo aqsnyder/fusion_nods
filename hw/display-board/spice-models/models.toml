@@ -21,6 +21,7 @@ Rd dn 0 1e9
 B1 f1 gnd I = V(f1,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-{td})/0.02) - (1-V(on))*s((3*{td}-V(dn))/0.02)))
 B2 f2 gnd I = V(f2,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-2*{td})/0.02) - (1-V(on))*s((2*{td}-V(dn))/0.02)))
 B3 f3 gnd I = V(f3,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-3*{td})/0.02) - (1-V(on))*s(({td}-V(dn))/0.02)))
+Ien vcc en 7u
 Rv vcc gnd 200k
 .ends
 '''
@@ -94,25 +95,30 @@ Bi vin gnd I = max(0, i(Vs))
 .ends
 '''
 
-[models."NID5100GWH"]                        # 31 mV across itself at a light load, 0.1 ohm at a heavy one, nothing backwards
+[models."NID5100GWH"]                        # 31 mV across itself at a light load, 0.1 ohm at a heavy one, more under 3.7 V, nothing backwards
 kind = "subckt"
 name = "IDEALDIODE"
-pins = [1, 2, 3, 6]
-placeholder = "behavioural: ron ohm, lets go 5 us after the voltage across it falls under 31 mV; body diode"
+pins = [1, 2, 3, 5, 6]
+placeholder = "behavioural: ron ohm, and at a low voltage 0.31 V/A for each volt over 0.6 (from the maker's curves), closed 0.2 ms after 1.2 V come in, lets go 5 us after the voltage across it falls under 31 mV; body diode. Tells its current at pin 5, 1 V for 1 A"
 spice = '''
-.subckt IDEALDIODE in gnd en out
+.subckt IDEALDIODE in gnd en st out
 .func s(x) {0.5*(1+tanh(x))}
-Bg g0 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))
-Rg g0 g 1k
-Cg g 0 5n
-Bd in out I = V(in,out)/{ron}*V(g)
-Dbody in out DBODY
+Bon on 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))*s((V(in,gnd)-1.2)/0.05)
+Ron on 0 1e6
+Bg 0 g I = 1u*(V(on)*(1.05-V(g))/70 - (1-V(on))*V(g)/1.7)
+Cg g 0 1p
+Rg g 0 1e12
+Vs in a 0
+Bd a out I = V(a,out)*V(g)/max({ron}, 0.31/max(V(in,gnd)-0.6, 0.1))
+Dbody a out DBODY
+* the board leaves this pin open: here it shows the current
+Bst st gnd V = I(Vs)
 Ren en gnd 1e9
 .model DBODY D(is=1e-9 rs=0.3 n=1.2)
 .ends
 '''
 
-[models."TPS3808EG01DBVR"]                   # 0.405 V, 30 us down; up again after 300 ms with CT at VDD, 20 ms with CT open
+[models."TPS3808EG01DBVR"]                   # 0.405 V, 30 us down; up again after 180 to 420 ms with CT at VDD, 20 ms with CT open
 kind = "subckt"
 name = "SUP3808"
 pins = [1, 2, 3, 4, 5, 6]
@@ -126,7 +132,7 @@ Bok ok0 0 V = s((V(sense,gnd)-0.405*(1.01-0.01*V(ok)))/0.5m)*s((V(vdd,gnd)-1)/0.
 Rok ok0 ok 1k
 Cok ok 0 43n
 * t climbs towards 1.2 V, passes 1 V after the delay time and falls at once
-Bt 0 t I = 1.79u*(1.2-V(t))*s((V(ok)-0.5)/0.02)*(3.33+46.7*s((0.5*V(vdd,gnd)-V(ct,gnd))/0.1)) - 0.1*V(t)*s((0.5-V(ok))/0.02)
+Bt 0 t I = 1.79u*(1.2-V(t))*s((V(ok)-0.5)/0.02)*(1000/{tsup}+(50-1000/{tsup})*s((0.5*V(vdd,gnd)-V(ct,gnd))/0.1)) - 0.1*V(t)*s((0.5-V(ok))/0.02)
 Ct t 0 1u
 Rt t 0 1e9
 Bout rst gnd I = V(rst,gnd)*(1e-9 + 1e-2*s((1-V(t))/0.002))
@@ -172,7 +178,7 @@ R1 c n 45m
 .ends
 '''
 
-[models."SN74LVC1G17DCKR"]                   # Schmitt buffer at 1.8 V: 1.0 V rising, 0.6 V falling
+[models."SN74LVC1G17DCKR"]                   # Schmitt buffer at 1.8 V: goes at 0.80 to 1.25 V rising and 0.35 to 0.66 V falling, up to 5 uA at its input
 kind = "subckt"
 name = "SCHMITT"
 pins = [2, 3, 4, 5]
@@ -180,8 +186,9 @@ placeholder = "behavioural"
 spice = '''
 .subckt SCHMITT a gnd y vcc
 .func s(x) {0.5*(1+tanh(x))}
-By y0 0 V = V(vcc,gnd)*s((V(a,gnd)-1.0+0.4*V(m))/0.02)
-Bm m0 0 V = s((V(a,gnd)-1.0+0.4*V(m))/0.02)
+By y0 0 V = V(vcc,gnd)*s((V(a,gnd)-{vtp}+({vtp}-{vtm})*V(m))/0.02)
+Bm m0 0 V = s((V(a,gnd)-{vtp}+({vtp}-{vtm})*V(m))/0.02)
+Ia a gnd {leak}
 Rm m0 m 1k
 Cm m 0 1n
 Ry y0 y 50
@@ -221,7 +228,7 @@ B3 avee 0 I = V(avee)*(1/{rnegr} + (1/{rneg}-1/{rnegr})*s((V(rst)-0.9)/0.05))
 kind = "subckt"
 name = "BOARDA"
 pins = [3, 6, 30]
-placeholder = "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm"
+placeholder = "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm. The 5.3 V begin at v0 volts"
 spice = '''
 .subckt BOARDA v5 rst en
 .func s(x) {0.5*(1+tanh(x))}
@@ -231,12 +238,16 @@ Vp plug 0 PWL(0 1 {t1} 1 {t1+1u} 0 {t2} 0 {t2+1u} 1 {t3} 1 {t3+1u} 0 {t4} 0 {t4+
 Bp bat vin I = V(bat,vin)*(1e-9 + 10*s((V(plug)-0.5)/0.05))
 Cin vin 0 50u
 Br vin 0 I = {prest}/max(V(vin),1)*s((V(vin)-2.8)/0.05)
-* the converter: 5.3 V, 3 A at most; under 5.5 V its upper switch stays on and lets current back
+* the converter: 5.3 V, 3 A at most; under 5.5 V its upper switch stays on and lets current back. It takes 12.5 ms at least to come up.
+* The load switch was closed ahead of it. It works from 1.6 V on, waits another 0.6 ms and then follows by 2.5 V in a millisecond, 30 %
+* faster than it does as a rule
 Bc 0 vpod I = V(c)
-Bk c 0 V = s((V(vin)-3)/0.05)*max(0, min(3, 60*(min(5.3, V(vin)*0.97)-V(vpod))))
+Vt ramp 0 PWL(0 {v0} 4.87m {v0} 5.77m {max(v0,2.23)} 13m 5.3 100 5.3)
+Bk c 0 V = s((V(vin)-3)/0.05)*max(0, min(3, 60*(min(V(ramp), V(vin)*0.97)-V(vpod))))
 Bi vin 0 I = V(c)*V(vpod)/0.92/max(V(vin),1)
 Bb vpod vin I = max(0, V(vpod)-V(vin)-0.02)/0.06*s((V(vin)-2.8)/0.05)
 Co vpod 0 24u
+Rz vpod 0 100k
 Vc cab 0 PWL(0 1 {t5} 1 {t5+1u} 0)
 Bw vpod v5 I = V(vpod,v5)*(1e-9 + 5*V(cab))
 Ve en0 0 PULSE(0 1.8 1m 10u 10u 100 200)

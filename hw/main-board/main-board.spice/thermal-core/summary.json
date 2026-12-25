@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T05:51:54Z",
+ "generated": "2026-12-25T09:58:32Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "67313377378a87b44c52b1620911668075b5d312a33fefb2f2eaf62331d2ce22",
+  "sha256": "17e6b1c6b9ace456f029887c911708fb53cf503c3aa5dc3dd0e50808be953771",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,18 +27,18 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "a048df5f551408d9882a4c9d3a3ded18c23a1c33",
-   "dirty": true
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "d2fe5fdba5ba6c614a727523f66e48b4cd1d9f50189e46253a4ba83f40f712b6"
+  "sha256": "948b1e5afc1ebcbd604cde7bfe2fc9178cfcf04c4c4b2d1088516de7de54b009"
  },
- "models_sha256": "19b887c67c72c38f636f8c59f2a2eda1a50852eb0e4b982307bbc827c5567281",
+ "models_sha256": "d7c9d807baab12ae09c2de438120193f9d2880752fc3fd1f614b572a74057279",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run main-board.kicad_sch",
+ "command": "kicad-spice run --circuit Thermal main-board.kicad_sch",
  "circuit": "Thermal core",
  "status": "ok",
  "passed": true,
@@ -146,9 +146,10 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T05:36:40Z",
+  "record": "2026-12-25T09:54:17Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar"
   ],
   "moved": 0
  }

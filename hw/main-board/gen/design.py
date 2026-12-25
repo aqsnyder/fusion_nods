@@ -18,7 +18,7 @@ FP_R2 = 'Resistor_SMD:R_0201_0603Metric'
 FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
 # Panasonic where no maker is named: their 49.9 kohm of 0.1 % is sold out until April 2027
 R_MPN = {'0R': 'ERJ-2GE0R00X', '33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
-         '10k': 'ERJ-2RKF1002X', '11k': 'ERJ-2RKF1102X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
+         '10k': 'ERJ-2RKF1002X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
          '40k2': 'ERJ-2RKF4022X', '43k2': 'ERJ-2RKF4322X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
          '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '390k': 'ERJ-2RKF3903X',
          '10k7 0.1%': 'ERA-2AEB1072X', '49k9 0.1%': ('RG1005P-4992-B-T5', 'Susumu')}
@@ -26,7 +26,7 @@ R_MPN = {'0R': 'ERJ-2GE0R00X', '33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', 
 # maker is named
 C_PART = {'220p': (FP_C, 'GRM1555C1H221JA01D'), '4n7': (FP_C, 'GRM155R71H472KA01D'),
           '10n': (FP_C, 'GRM155R71E103KA01D'), '100n': (FP_C, 'GRM155R71C104KA88D'),
-          '1u': (FP_C, 'GRM155Z71A105KE01D'), '4u7': (FP_C6, 'GRM188Z71A475KE15D'),
+          '47n': (FP_C, 'C0402C473K3RACTU', 'KEMET'), '1u': (FP_C, 'GRM155Z71A105KE01D'), '4u7': (FP_C6, 'GRM188Z71A475KE15D'),
           '1u 25V': (FP_C6, 'C0603C105K3RACTU', 'KEMET'), '10u': (FP_C6, 'GRM188C81C106MA73D'),
           '10u 25V': (FP_C8, 'GRM21BZ71E106KE15L'), '22u': (FP_C8, 'GRM21BC81C226ME44L'),
           '1u 0201': ('Capacitor_SMD:C_0201_0603Metric', 'GRM033C81A105ME05D'),
@@ -166,10 +166,16 @@ RAILS = (
     ('U11', '+5V3', 'SYS_PG', None, '10k', '78k7'),
     ('U12', '+3V8', 'SYS_PG', None, '61k9', None),
 )
-# The resistor at S-CONF: 11 k for an outside divider and 1 MHz, 26.1 k for a voltage from the table and 2.5 MHz. U6 has the divider and 2.5 MHz
-CONFIG = {'U6': '0R'}
+# All seven run at 2.5 MHz, set by the resistor at S-CONF: 0 ohm with an outside divider, 26.1 k with a voltage from the table. The setting for
+# 1 MHz, 11 k, is only allowed for 0.4 to 2.0 V and 50 uF. At 2.5 MHz a module may have 100 uF behind it, so none has more by the names of its
+# capacitors (README.md, "Supplies"): U10's second one is smaller, and BIG goes by the net
+SECOND = {'U10': '10u 25V'}                                         # 22 uF elsewhere
+# Soft start: 1.5 ms elsewhere. +5V3 takes 15 ms. The firmware closes the screens' switches U15 and U16 ahead of it, so on its way it fills the
+# 440 uF of both screen boards (hw/display-board/README.md, "The switch before the store")
+SOFT = {'U11': '47n'}
 
-# decoupling under and round the chips: net -> (count of 1 uF 0201, count of 22 uF 0603), by owner
+# decoupling under and round the chips: net -> (count of 1 uF 0201, count of big ones in 0603), by owner
+BIG = {'+0V95': '10u', '+1V1': '10u', '+1V8': '10u'}                # 22 uF elsewhere
 DECOUPLE = (
     ('U1', '+0V95', 10, 4), ('U1', '+0V95_A', 4, 0), ('U1', '+0V85', 6, 2), ('U1', '+0V85_PLL', 1, 0),
     ('U1', '+1V1', 8, 2), ('U1', '+1V8', 10, 2), ('U1', '+1V8_MIPI', 4, 1), ('U1', '+3V3_FPGA', 4, 1),
@@ -243,7 +249,7 @@ def parts():
     r('R5', '100k', 'MUX_PR1')
     r('R6', '44k2', 'MUX_ILIM')
     c('C2', '10n', 'MUX_SS')
-    r('R7', '100k', '+3V3', 'MUX_ST')
+    r('R7', '10k', '+3V3', 'MUX_ST')
     c('C3', '1u 25V', 'VBAT')
     c('C4', '1u 25V', 'VBUS')
     c('C5', '10u 25V', 'VIN_SYS')
@@ -261,14 +267,14 @@ def parts():
         fb, cfg, ss = 'FB_' + name, 'CFG_' + name, 'SS_' + name
         add(ref, 'fn_power_management:TPSM82903', 'TPSM82903', None, 'TPSM82903SISR', TI,
             {1: 'VIN_SYS', 2: 'VIN_SYS', 3: en, 4: cfg, 5: ss, 6: pg, 7: fb, 8: None, 9: out, 10: out, 11: 'GND'})
-        r('R%d' % n, CONFIG.get(ref, '11k' if hi else '26k1'), cfg)
+        r('R%d' % n, '0R' if hi else '26k1', cfg)
         r('R%d' % (n + 1), lo, fb)
         if hi:
             r('R%d' % (n + 2), hi, out, fb)
         c('C%d' % n, '10u 25V', 'VIN_SYS')
         c('C%d' % (n + 1), '22u', out)
-        c('C%d' % (n + 2), '22u', out)
-        c('C%d' % (n + 3), '4n7', ss)
+        c('C%d' % (n + 2), SECOND.get(ref, '22u'), out)
+        c('C%d' % (n + 3), SOFT.get(ref, '4n7'), ss)
     r('R12', '100k', 'PWR_EN')
     r('R13', '100k', '+3V3', 'PG_CORE')
     r('R14', '100k', '+3V3', 'PG_1V8')
@@ -362,7 +368,7 @@ def parts():
     # ---- decoupling
     n = 100
     for owner, net, small, big in DECOUPLE:
-        for v, count in (('1u 0201', small), ('22u 6V3', big)):
+        for v, count in (('1u 0201', small), (BIG.get(net, '22u 6V3'), big)):
             for _ in range(count):
                 c('C%d' % n, v, net)
                 n += 1

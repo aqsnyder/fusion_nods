@@ -10,11 +10,15 @@
 .param vldo=0.8
 .param ron=0.1
 .param cstore=220u
+.param tsup=300
+.param vtp=1.0
+.param vtm=0.6
+.param leak=0
 
 * parts
 CC1 n_5V 0 2.2e-05
 CC2 n_5V 0 1e-07
-CC3 n_Net_C3_Pad1 0 1e-06
+CC3 n_Net_C3_Pad1 0 4.7e-07
 CC4 n_1V8 0 1e-07
 CC5 n_1V8 0 1e-07
 CC6 n_5V_IN 0 1e-06
@@ -47,11 +51,11 @@ LL1 n_Supplies_SW_1V8 n_1V8 1e-06
 LL2 n_5V n_Supplies_SW_POS 4.7e-06
 XQ3 n_AVEE n_Net_Q3A_GN n_Net_Q3B_DP n_5V n_Shutdown_CABLE_OK n_Net_Q3A_DN NPPAIR
 XQ4 0 n_Net_Q4A_GN n_Net_Q4A_GN n_5V n_EN_AVDD n_Net_Q4A_DN NPPAIR
-RR1 n_RUN 0 47000
+RR1 n_RUN 0 12000
 RR2 n_5V n_EN_VDDI 100000
 RR3 n_5V n_EN_AVDD 100000
 RR4 n_5V n_EN_AVEE 100000
-RR5 n_EN_AVEE n_Net_C3_Pad1 100000
+RR5 n_EN_AVEE n_Net_C3_Pad1 47000
 RR6 n_POD_RESET 0 100000
 RR7 n_SCR_RESET 0 100000
 RR8 n_1V8 n_SCR_SCL 4700
@@ -62,7 +66,7 @@ RR12 n_5V_IN n_Net_U8_SENSE 97600
 RR13 n_Net_U8_SENSE 0 10000
 RR14 n_5V n_Shutdown_CABLE_OK 100000
 RR15 n_Shutdown_CABLE_OK n_Shutdown_AVDD_TIMER 100000
-RR16 n_POD_EN n_RUN 4700
+RR16 n_POD_EN n_RUN 2200
 RR17 n_Net_Q3B_DP n_Net_Q3A_GN 47000
 RR18 n_Net_Q3A_GN n_AVEE 47000
 RR19 n_Net_Q4A_GN 0 100000
@@ -85,7 +89,7 @@ XU6 n_Net_C3_Pad1 0 n_Cable_and_sequencing_RAILS_UP n_1V8 SCHMITT
 XU7 n_5V 0 n_Supplies_CPOUT n_AVEE n_Supplies_FB_NEG n_EN_AVEE n_Supplies_CFLY_N n_Supplies_CFLY_P INVREG
 XU8 n_Shutdown_CABLE_OK 0 n_5V n_Net_U8_CT n_Net_U8_SENSE n_5V SUP3808
 XU9 n_EN_AVDD 0 n_5V n_unconnected_U9_CT_Pad4 n_Shutdown_AVDD_TIMER n_5V SUP3808
-XU10 n_5V_IN 0 0 n_5V IDEALDIODE
+XU10 n_5V_IN 0 0 n_unconnected_U10_ST_Pad5 n_5V IDEALDIODE
 
 * sources
 V_n_5V_IN n_5V_IN 0 DC 5.3
@@ -126,6 +130,7 @@ Rd dn 0 1e9
 B1 f1 gnd I = V(f1,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-{td})/0.02) - (1-V(on))*s((3*{td}-V(dn))/0.02)))
 B2 f2 gnd I = V(f2,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-2*{td})/0.02) - (1-V(on))*s((2*{td}-V(dn))/0.02)))
 B3 f3 gnd I = V(f3,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-3*{td})/0.02) - (1-V(on))*s(({td}-V(dn))/0.02)))
+Ien vcc en 7u
 Rv vcc gnd 200k
 .ends
 .subckt BUCKAVG gnd sw vin en fb
@@ -162,8 +167,9 @@ C1 y gnd 10p
 .ends
 .subckt SCHMITT a gnd y vcc
 .func s(x) {0.5*(1+tanh(x))}
-By y0 0 V = V(vcc,gnd)*s((V(a,gnd)-1.0+0.4*V(m))/0.02)
-Bm m0 0 V = s((V(a,gnd)-1.0+0.4*V(m))/0.02)
+By y0 0 V = V(vcc,gnd)*s((V(a,gnd)-{vtp}+({vtp}-{vtm})*V(m))/0.02)
+Bm m0 0 V = s((V(a,gnd)-{vtp}+({vtp}-{vtm})*V(m))/0.02)
+Ia a gnd {leak}
 Rm m0 m 1k
 Cm m 0 1n
 Ry y0 y 50
@@ -188,19 +194,24 @@ Bok ok0 0 V = s((V(sense,gnd)-0.405*(1.01-0.01*V(ok)))/0.5m)*s((V(vdd,gnd)-1)/0.
 Rok ok0 ok 1k
 Cok ok 0 43n
 * t climbs towards 1.2 V, passes 1 V after the delay time and falls at once
-Bt 0 t I = 1.79u*(1.2-V(t))*s((V(ok)-0.5)/0.02)*(3.33+46.7*s((0.5*V(vdd,gnd)-V(ct,gnd))/0.1)) - 0.1*V(t)*s((0.5-V(ok))/0.02)
+Bt 0 t I = 1.79u*(1.2-V(t))*s((V(ok)-0.5)/0.02)*(1000/{tsup}+(50-1000/{tsup})*s((0.5*V(vdd,gnd)-V(ct,gnd))/0.1)) - 0.1*V(t)*s((0.5-V(ok))/0.02)
 Ct t 0 1u
 Rt t 0 1e9
 Bout rst gnd I = V(rst,gnd)*(1e-9 + 1e-2*s((1-V(t))/0.002))
 Rq vdd gnd 1e7
 .ends
-.subckt IDEALDIODE in gnd en out
+.subckt IDEALDIODE in gnd en st out
 .func s(x) {0.5*(1+tanh(x))}
-Bg g0 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))
-Rg g0 g 1k
-Cg g 0 5n
-Bd in out I = V(in,out)/{ron}*V(g)
-Dbody in out DBODY
+Bon on 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))*s((V(in,gnd)-1.2)/0.05)
+Ron on 0 1e6
+Bg 0 g I = 1u*(V(on)*(1.05-V(g))/70 - (1-V(on))*V(g)/1.7)
+Cg g 0 1p
+Rg g 0 1e12
+Vs in a 0
+Bd a out I = V(a,out)*V(g)/max({ron}, 0.31/max(V(in,gnd)-0.6, 0.1))
+Dbody a out DBODY
+* the board leaves this pin open: here it shows the current
+Bst st gnd V = I(Vs)
 Ren en gnd 1e9
 .model DBODY D(is=1e-9 rs=0.3 n=1.2)
 .ends

@@ -45,7 +45,7 @@ Bpd en gnd I = V(on,gnd) > 0.5 ? 0 : V(en,gnd)/500k
 * the delay before the first switching pulse: a ramp of 1 V in tdly
 Cd d gnd 1u
 Bd gnd d I = V(on,gnd) > 0.5 ? (V(d,gnd) < 1.05 ? 1u*1000/{tdly} : 0) : -V(d,gnd)*0.1
-* the two setting resistors, read with 10 uA: 11.0k at S-CONF is the outside divider, 26.1k the VSET table
+* the two setting resistors, read with 10 uA: 0 ohm at S-CONF is the outside divider, 26.1k the VSET table
 Bc gnd cfg I = 10u
 Bs gnd fb I = V(cfg,gnd) > 0.18 ? 10u : 0
 Bset set gnd V = V(cfg,gnd) > 0.18 ? (V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))) : 1

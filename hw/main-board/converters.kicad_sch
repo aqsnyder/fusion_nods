@@ -6304,7 +6304,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 163.83 88.276 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6348,7 +6348,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 163.83 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -7708,7 +7708,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 260.35 88.276 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7752,7 +7752,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 260.35 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10413,7 +10413,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 67.31 189.876 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10457,7 +10457,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 67.31 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -11244,7 +11244,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u"
+		(property "Value" "10u 25V"
 			(at 89.662 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11288,7 +11288,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BC81C226ME44L"
+		(property "MPN" "GRM21BZ71E106KE15L"
 			(at 86.36 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -11817,7 +11817,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "11k"
+		(property "Value" "0R"
 			(at 163.83 189.876 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11861,7 +11861,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1102X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 163.83 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12830,7 +12830,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4n7"
+		(property "Value" "47n"
 			(at 198.882 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12874,7 +12874,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H472KA01D"
+		(property "MPN" "C0402C473K3RACTU"
 			(at 195.58 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -12885,7 +12885,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "KEMET"
 			(at 195.58 198.12 0)
 			(hide yes)
 			(show_name no)

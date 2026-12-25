@@ -14,7 +14,7 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Checks (2026-12-25) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
-| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Our own stand-in models, not TI's |
+| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Both screen boards' stores fill while +5V3 rises. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,803 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
@@ -52,6 +52,26 @@ The battery plug can be pulled and its two data contacts touched (D-57), so U23 
 
 All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 mm with the inductor inside. Each step waits for the one
 before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
+
+**+5V3 comes up slowly,** in *15 ms*, by its soft-start capacitor C73. All the others take 1.5. On its way it fills the 440 uF of both screen boards, whose switches U15 and
+U16 the firmware closes before it raises `PWR_EN` ([connectors](#connectors)).
+
+**All seven run at 2.5 MHz.** The resistor at a module's `S-CONF` pin sets that, and with it which voltages and how much capacitance TI allows
+([data sheet](https://www.ti.com/lit/ds/symlink/tpsm82903.pdf), sections 6.3 and 7.3.1): 0.4 to 5.5 V, and 10 to 100 uF behind the module. At a low voltage it
+slows down by itself, to *1.0 to 1.3 MHz* for the three lowest here, so the core supplies lose no more than at 1 MHz.
+
+| | Supply | At `S-CONF` | Voltage set by | Capacitors behind it, by their names |
+|---|---|---|---|---|
+| U6 | +3V3 | 0 ohm | two resistors | 51 uF |
+| U7 | +0V95 | 0 ohm | two resistors | 94 uF |
+| U8 | +0V85 | 0 ohm | two resistors | 94 uF |
+| U9 | +1V8 | 26.1 k | the module's own table, 21 k | 88 uF |
+| U10 | +1V1 | 0 ohm | two resistors | 90 uF |
+| U11 | +5V3 | 0 ohm | two resistors | 44 uF. *About half* of it is left at 5.3 V, 14 uF at worst |
+| U12 | +3V8 | 26.1 k | the module's own table, 61.9 k | 64 uF |
+
+What lies behind a switch or a bead doesn't count, because TI allows more behind 10 milliohm. Until 2026-12-25 U7, U8, U10 and U11 were set to 1 MHz. That is only allowed
+up to 2.0 V, so U11 was outside with its 5.3 V, and only with 50 uF. Behind U7, U9 and U10 stood 124 to 150 uF (D-110).
 
 Four set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
 to 0.98 V), +0V85 is 0.859 V (0.82 to 0.88 V), +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V), and +3V3 is 3.398 V.
@@ -97,8 +117,9 @@ only after it has measured the socket's voltage.
 | J6, J7 | Cameras, left and right | Hirose FH26W-39S-0.3SHW(60) | [B to A](../../docs/boards.md#b-to-a-one-flex-per-camera) |
 | J8 | Thermal core | Hirose FH26W-39S-0.3SHW(60) | [Thermal core to A](../../docs/boards.md#thermal-core-to-a) |
 
-`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Switch `VPOD_L` and `VPOD_R` on one after the other,
-because each screen board fills its store with *1.5 A for 2 ms*; raise `POD_x_EN` 0.5 s later, and keep `VPOD` on for 0.5 s after it goes
+`POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Raise `POD_L_PWR` and `POD_R_PWR` **before** `PWR_EN`. Then the 5.3 V fill the
+store of each screen board while they rise, with *0.2 A* and at first *up to 1.5 A for half a millisecond*. Raised later, they would find the full 5.3 V, and up to *2.9 A* would flow, more than
+a part on board D bears ([its page](../display-board/README.md#the-switch-before-the-store)). Raise `POD_x_EN` 0.5 s after `SYS_PG`, and keep `VPOD` on for 0.5 s after it goes
 low. A plug pulled in between is board D's to survive ([its page](../display-board/README.md#circuit)).
 
 Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on. Before it is loaded the FPGA can't do that,

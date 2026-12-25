@@ -3,7 +3,8 @@
 # The memory asks for +1V8 above +1V1 from the start of the rise to the end of the fall, and for the rise within 20 ms.
 # The battery comes at 0, the microcontroller raises PWR_EN at 6 ms and lowers it at 40 ms.
 # The converters and switches are our own behavioural models (spice-models/models.toml). No load but the capacitors, at
-# their full value: the real ones hold less under voltage, so the real supplies rise and fall faster.
+# their full value: the real ones hold less under voltage, so the real supplies rise and fall faster. +5V3 takes 15 ms by its own
+# soft-start capacitor (C73): the third circuit shows why.
 
 libraries = ["spice-models"]
 
@@ -31,7 +32,7 @@ params = { tdly = "0.65" }
     { probe = "+1V1", measure = "max", to = 0.01089, max = 0.10 },                  # +1V8 up before +1V1 starts
     { probe = "+1V8", measure = "min", from = 0.01089, to = 0.040, min = 1.74 },
     { probe = "+1V1", measure = "min", from = 0.01540, to = 0.040, min = 1.06 },
-    { probe = "+5V3", measure = "min", from = 0.01540, to = 0.040, min = 5.1 },
+    { probe = "+5V3", measure = "min", from = 0.02850, to = 0.040, min = 5.1 },
     { probe = "+3V8", measure = "min", from = 0.01540, to = 0.040, min = 3.7 },
     { probe = "+1V8", measure = "min", from = 0.040, to = 0.0405, min = 1.0 },           # on the way down +1V8 stays above +1V1
     { probe = "+1V1", measure = "max", from = 0.0405, max = 0.9 },
@@ -62,11 +63,44 @@ params = { tdly = "1.85" }
     { probe = "+1V1", measure = "max", to = 0.01419, max = 0.10 },                  # +1V8 up before +1V1 starts
     { probe = "+1V8", measure = "min", from = 0.01419, to = 0.040, min = 1.74 },
     { probe = "+1V1", measure = "min", from = 0.02020, to = 0.040, min = 1.06 },
-    { probe = "+5V3", measure = "min", from = 0.02020, to = 0.040, min = 5.1 },
+    { probe = "+5V3", measure = "min", from = 0.03350, to = 0.040, min = 5.1 },
     { probe = "+3V8", measure = "min", from = 0.02020, to = 0.040, min = 3.7 },
     { probe = "+1V8", measure = "min", from = 0.040, to = 0.0405, min = 1.0 },           # on the way down +1V8 stays above +1V1
     { probe = "+1V1", measure = "max", from = 0.0405, max = 0.9 },
     { probe = "+1V8", measure = "max", from = 0.055, max = 0.1 },
+  ]
+
+# The 5.3 V of the screens. Each screen board keeps 440 uF behind a switch that lets nothing back out (hw/display-board/README.md, "The switch
+# before the store"), here as 0.25 ohm behind 0.2 ohm of cable. The firmware closes U15 and U16 before it raises PWR_EN, so both stores fill
+# while +5V3 rises, and not all at once when it stands. Pin 4 of the two switches, which the board leaves open, shows their currents, 1 V for 1 A.
+[[circuit]]
+name = "The screens' stores"
+sheets = ["/Converters/", "/Switched rails/", "/FPGA and memory supplies/"]
+exclude = ["U17", "U19", "TP*"]
+sources = { "VIN_SYS" = "PULSE(0 7.2 0 200u 200u 1 2)", "PWR_EN" = "PULSE(0 3.3 6m 1u 1u 1 2)", "POD_L_PWR" = 3.3, "POD_R_PWR" = 3.3 }
+params = { tdly = "0.65" }
+spice = """
+Bl n_VPOD_L sl I = max(0, V(n_VPOD_L,sl) - 0.03)/0.45
+Cl sl 0 440u
+Br n_VPOD_R sr I = max(0, V(n_VPOD_R,sr) - 0.03)/0.45
+Cr sr 0 440u
+"""
+
+  [[circuit.analysis]]
+  name = "Start"
+  type = "tran"
+  step = 2e-5
+  stop = 0.045
+  probes = ["+3V3", "+5V3", "VPOD_L", "VPOD_R", "U15.4", "U16.4"]
+  checks = [
+    { probe = "U15.4", measure = "max", max = 1.0 },                                          # while the load switch catches up with +5V3
+    { probe = "U16.4", measure = "max", max = 1.0 },
+    { probe = "U15.4", measure = "max", from = 0.0215, max = 0.2 },                           # and from there to the end
+    { probe = "+5V3", measure = "min", from = 0.0290, min = 5.1 },
+    { probe = "VPOD_L", measure = "min", from = 0.0290, min = 5.1 },
+    { probe = "VPOD_R", measure = "min", from = 0.0290, min = 5.1 },
+    { probe = "+5V3", measure = "max", max = 5.5 },
+    { probe = "+3V3", measure = "min", from = 0.0055, min = 3.36 },                       # nothing of it is felt there
   ]
 
 # The thermal core's supply: U6, the switch U17 and the bead, up to the connector J8. The core takes 0.48 A as a rule and 1.03 A while its

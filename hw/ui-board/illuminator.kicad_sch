@@ -6335,7 +6335,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 222.25 77.2077 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6368,7 +6368,7 @@
 				)
 			)
 		)
-		(property "Description" "4.7 uH, 1.5 A rated, 2.1 A saturation, 0.19 ohm max, 2.5 x 2.0 x 1.2 mm"
+		(property "Description" "2.2 uH, 2.3 A rated, 3.3 A saturation, 82 mohm max, 2.5 x 2.0 x 1.2 mm"
 			(at 222.25 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6379,7 +6379,7 @@
 				)
 			)
 		)
-		(property "MPN" "DFE252012F-4R7M=P2"
+		(property "MPN" "DFE252012F-2R2M=P2"
 			(at 222.25 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -9429,7 +9429,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "2u2"
 			(at 222.25 173.7277 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9462,7 +9462,7 @@
 				)
 			)
 		)
-		(property "Description" "4.7 uH, 1.5 A rated, 2.1 A saturation, 0.19 ohm max, 2.5 x 2.0 x 1.2 mm"
+		(property "Description" "2.2 uH, 2.3 A rated, 3.3 A saturation, 82 mohm max, 2.5 x 2.0 x 1.2 mm"
 			(at 222.25 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9473,7 +9473,7 @@
 				)
 			)
 		)
-		(property "MPN" "DFE252012F-4R7M=P2"
+		(property "MPN" "DFE252012F-2R2M=P2"
 			(at 222.25 175.26 0)
 			(hide yes)
 			(show_name no)
