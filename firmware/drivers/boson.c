@@ -110,3 +110,7 @@ enum boson_state boson_poll(void) {
 uint32_t boson_number(void) {
     return answer;
 }
+
+void boson_forget(void) {
+    state = BOSON_IDLE;
+}

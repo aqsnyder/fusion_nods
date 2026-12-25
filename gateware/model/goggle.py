@@ -22,13 +22,8 @@ CAM_UNSTEADY = 8                # pictures after a camera's start that aren't st
 SCR_COLS, SCR_ROWS = 2560, 1760 # of the screen's 2560 x 2560, at most
 SCR_PAUSE = 24                  # empty rows between two of its pictures, at least
 SCR_LINES = SCR_ROWS + SCR_PAUSE        # rows in a frame with the empty ones, at most: the links are reckoned for that
-THM_COLS, THM_ROWS = 640, 512
-THM_LINE = 750 / 27e6           # s, a row of the thermal core: 750 clocks of 27 MHz (Boson+ data sheet, revision 114)
-THM_BLANK = 88                  # rows between its pictures
 PITCH, MM_PER_DEG = 0.0029, 0.1278      # the camera's pixels, and the even scale from which it is counted how its lens draws
 CAM_K = MM_PER_DEG / PITCH      # camera pixels per degree on that scale, 44.07
-THM_K = np.radians(9.2 / 0.012) # thermal pixels per degree in the middle: a lens of 9.2 mm, pixels of 12 um
-THM_SHORT = 0.103               # by so much it draws shorter at 24.95 degrees than a lens that keeps lines straight. It then shows 49.9 x 39.3 degrees, as FLIR lists it
 FIELD = 36.0                    # degrees from the axis that the eyepiece shows
 STRAIGHT = np.zeros((2, 10))    # a lens that draws by that scale
 COLOURS = ("red", "green", "blue")
@@ -47,7 +42,26 @@ def _curve(column):
 
 
 CURVE = {c: _curve(i + 1) for i, c in enumerate(COLOURS)}
-THM_CURVE = np.degrees(np.tan(np.radians(_fine))) * THM_K * (1 - THM_SHORT * (_fine / 24.95)**2)
+
+class Core:
+    """A thermal core with its lens, by FLIR's data sheets. line: clocks of 27 MHz in a row. blank: empty rows between two pictures, and wait: seconds
+    from its sync until these begin. focal: millimetres of the lens. across: degrees that it shows from side to side. That is more than a lens would
+    show that keeps lines straight, because it draws shorter towards the edge."""
+
+    def __init__(self, cols, rows, line, blank, wait, focal, across):
+        self.cols, self.rows, self.blank, self.wait, self.focal, self.across = cols, rows, blank, wait, focal, across
+        self.line = line / 27e6                                                 # s
+        self.first = wait + blank * self.line                                   # s from its sync to its first pixel
+        self.k = np.radians(focal / 0.012)                                      # pixels per degree in the middle: they are 12 um wide
+        straight = np.degrees(np.tan(np.radians(_fine))) * self.k
+        shorter = 1 - cols / 2 / np.interp(across / 2, _fine, straight)         # at the left and right edge
+        self.curve = straight * (1 - shorter * (_fine / (across / 2))**2)       # pixels from the axis for each angle
+        assert abs(shorter) < 0.2 and (np.diff(self.curve) > 0).all(), f"a lens of {focal} mm doesn't show {across} degrees"
+
+
+# What each of them has with any lens. The goggle's own, its smaller sister, and the older one that stands in for it on the bench
+CORES = {"Boson+ 640": (640, 512, 750, 88, 0.006), "Boson+ 320": (320, 256, 1500, 44, 0.006), "Boson 320": (320, 256, 1500, 44, 0.024)}
+CORE = Core(*CORES["Boson+ 640"], 9.2, 49.9)
 
 
 def angle_of(radius, colour):
@@ -93,11 +107,13 @@ class Unit:
     show at the pace at which they show it. With a lens that draws small that is fewer rows, each of them read more slowly.
 
     skip: how many rows the screens leave out above, and as many below, a multiple of 8. A lens that draws large shows less of the view than the
-    screens can, and then these would run ahead of the cameras. pause: how many empty rows they have between two pictures."""
+    screens can, and then these would run ahead of the cameras. pause: how many empty rows they have between two pictures.
+
+    core: the thermal core and its lens."""
 
     def __init__(self, cam_turn=(0.4, -0.3), cam_off=((0.15, -0.10), (-0.20, 0.12)), thm_turn=0.6, thm_off=(0.30, -0.25), distance=100.0,
-                 cam_bend=lens(*LENSES["long"]), thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE, skip=72, pause=66):
-        self.distance = distance
+                 cam_bend=lens(*LENSES["long"]), thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE, skip=72, pause=66, core=CORE):
+        self.distance, self.core = distance, core
         self.read(whole, skip, pause)
         self.cam_turn, self.thm_turn, self.bright = (np.broadcast_to(np.asarray(v, float), 2) for v in (cam_turn, thm_turn, bright))
         self.cam_off, self.thm_off = (np.broadcast_to(np.asarray(v, float), (2, 2)) for v in (cam_off, thm_off))
@@ -163,13 +179,13 @@ class Unit:
         """Thermal column and row of what an eye's camera sees in a direction."""
         x, y = self._drawn(ax - self.near(eye, distance), ay, self.thm_off[eye], self.thm_turn[eye], self.thm_bend[eye])
         a = np.hypot(x, y)
-        k = np.divide(np.interp(a, _fine, THM_CURVE), a, out=np.full(np.shape(a), THM_K), where=a > 1e-6)
-        return k * x + (THM_COLS - 1) / 2, k * y + (THM_ROWS - 1) / 2
+        k = np.divide(np.interp(a, _fine, self.core.curve), a, out=np.full(np.shape(a), self.core.k), where=a > 1e-6)
+        return k * x + (self.core.cols - 1) / 2, k * y + (self.core.rows - 1) / 2
 
     def thermal_sees(self, u, v, eye=0):
-        x, y = u - (THM_COLS - 1) / 2, v - (THM_ROWS - 1) / 2
+        x, y = u - (self.core.cols - 1) / 2, v - (self.core.rows - 1) / 2
         r = np.hypot(x, y)
-        k = np.divide(np.interp(r, THM_CURVE, _fine), r, out=np.full(np.shape(r), 1 / THM_K), where=r > 1e-6)
+        k = np.divide(np.interp(r, self.core.curve, _fine), r, out=np.full(np.shape(r), 1 / self.core.k), where=r > 1e-6)
         return self._seen(x * k, y * k, self.thm_off[eye], self.thm_turn[eye], self.thm_bend[eye])
 
     def screen_sees(self, eye, x, y, colour):
@@ -187,6 +203,9 @@ class Unit:
 OTHER = Unit((-0.5, 0.35), ((-0.20, 0.15), (0.10, -0.20)), -0.4, (-0.25, 0.30), 100.0,
              (lens(5.14, -0.165, 0.0015) + np.reshape([0, 0, 0.1, 0, 0.1, *[0] * 8, 0.1, *[0] * 6], (2, 10)), lens(5.07, -0.18, 0.0015)), np.eye(2, 10) * 0.36,
              bright=(1, 0.93), whole=1550, skip=0, pause=SCR_PAUSE)
+# The bench's core behind the same cameras, with a lens so long, and turned so, that this takes every row that the FPGA can keep
+BENCH = Unit(OTHER.cam_turn, OTHER.cam_off, -1, (0.6, -0.8), OTHER.distance, OTHER.cam_bend, bright=OTHER.bright, whole=OTHER.whole, skip=OTHER.skip, pause=OTHER.pause,
+             core=Core(*CORES["Boson 320"], 17, 12.9))
 
 
 def screen_sees(x, y, colour):

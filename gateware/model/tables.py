@@ -28,9 +28,9 @@ START = {k: int(r["default"], 0) for k, r in REGS.items()}
 TABLE = {t["name"]: int(t["block"]) << 16 for t in csv.DictReader(open(HERE.parent / "regs/tables.csv", newline=""))}
 MODES = ("heat", "highlight", "outline", "heat-only", "low-light")
 AMBER = np.array([255, 140, 16])
-WARM_UP = 0.006 * g.CLOCK + g.THM_BLANK * g.THM_LINE * g.CLOCK     # clocks from the thermal core's sync to its first pixel
-THERMAL_KEPT = 96               # rows, ROWS in rtl/thermal/heat_layer.sv
+THERMAL_KEPT = {640: 96, 320: 204}              # rows that rtl/thermal/heat_layer.sv keeps of a thermal core with so many columns
 MARGIN = 150                    # clocks between the last camera pixel and the first use of its row
+SPARE = round(1e-4 * g.CLOCK)   # clocks by which a thermal picture may come too early or too late, 0.1 ms: FLIR's core doesn't answer every sync after quite the same time
 CALM = 9, 10                    # rows by which noise reduction holds the picture back, at least and at most: 9.8 were measured
 
 
@@ -133,28 +133,30 @@ def store_table(rows):
 
 
 def heat_schedule(unit, nodes, half=False, held=(0, 0)):
-    """Latest start of the thermal picture at which no row comes too late, and how many rows are kept then."""
+    """When the first pixel of the thermal picture is wanted, in clocks after cam_at, and how many rows have to be kept then. That is SPARE before a row would
+    come too late, and the rows are enough for one that comes as much earlier. Infinitely many if the core would begin its next picture before the last row of
+    this one has been used."""
     k = np.arange(unit.rows // 2)
     at = (unit.first(half) + half + held[0] + 2 * k[:, None]) * unit.row + 12 + np.arange(0, g.CAM_COLS // 2, 8) * 1.06       # after cam_at: when a sample is worked out, at the earliest
-    line = g.THM_LINE * g.CLOCK
+    core, line = unit.core, unit.core.line * g.CLOCK
     start, rows = 1e18, 0
     for step in (0, 1):
         for nu, nv in nodes:
             u, v, du, dv, _ = (np.repeat(q, 8, axis=-1)[:, :WORDS] for q in stretches(nu, nv, k))
             j = np.tile(np.arange(8), WORDS // 8)
             col, row = (((u << 5) + du * 8 * j) >> 16) - BIAS, (((v << 5) + dv * 8 * j) >> 16) - BIAS
-            use = (col > 0) & (col < g.THM_COLS - 2) & (row > 0) & (row < g.THM_ROWS - 2)
+            use = (col > 0) & (col < core.cols - 2) & (row > 0) & (row < core.rows - 2)
             if step == 0:
-                start = min(start, (at - (row + 3) * line)[use].min() - MARGIN)
+                start = min(start, (at - (row + 3) * line)[use].min() - MARGIN - SPARE)
             else:
-                now = np.minimum(np.floor((at + (half + held[1] - held[0]) * unit.row - start) / line), g.THM_ROWS - 1)
-                rows = max(rows, int((now + 2 - (row - 1))[use].max()))
+                now = np.floor((at + (half + held[1] - held[0]) * unit.row - start + SPARE) / line)
+                rows = max(rows, (np.minimum(now, core.rows - 1) + 2 - (row - 1))[use].max()) if now[use].max() < core.rows + core.blank else np.inf
     return start, rows
 
 
 def views(unit):
     """What needs() has to know of a goggle, however many rows its screens leave out: the tables of both lenses, and the share of the memory for the heat."""
-    return [lens_nodes(unit, e) for e in (0, 1)], heat_schedule(unit, [heat_nodes(unit, e) for e in (0, 1)], True, CALM)[1] / THERMAL_KEPT
+    return [lens_nodes(unit, e) for e in (0, 1)], heat_schedule(unit, [heat_nodes(unit, e) for e in (0, 1)], True, CALM)[1] / THERMAL_KEPT[unit.core.cols]
 
 
 def needs(unit, lenses, heat):
@@ -263,10 +265,11 @@ def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=S
     assert min(left) > 0, "a screen would still be drawn when the next picture comes in"
     heat = [heat_nodes(unit, e) for e in (0, 1)]
     first, kept = heat_schedule(unit, heat, half, held)
-    assert kept <= THERMAL_KEPT, f"{kept} thermal rows would have to be kept"
+    assert kept <= THERMAL_KEPT[unit.core.cols], f"{kept} thermal rows would have to be kept"
     cam_at = max(0, -min(start) + 100)                                               # so that nothing begins before the frame does
     reg = {"CTRL": 0x71 | half << 7 | bool(noise) << 8 | (mode != "low-light") << 1 | (mode == "outline") << 2, "FRAME": unit.frame, "CAM_AT": cam_at,
-           "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - WARM_UP) % unit.frame, "CAM_ROW": unit.row,
+           "SCR_LEFT": cam_at + start[0], "SCR_RIGHT": cam_at + start[1], "HEAT_AT": int(cam_at + first - unit.core.first * g.CLOCK) % unit.frame,
+           "CORE_320": unit.core.cols == 320, "CAM_ROW": unit.row,
            "CAM_ROWS": unit.rows, "CAM_SKIP": unsteady << 6 | beside << 4 | above, "LAMP_EVERY": unit.frame // g.PULSES, "SCR_ROW": scr_row, "SCR_SKIP": unit.skip, "HOT": hot, "SMOOTH": smooth, "GAIN": gain, "AGC_LO": coldest, "AGC_SHIFT": 0} | (noise or {})
     reg |= {f"REACH_{c.upper()}": reach(c) for c in g.COLOURS}
     if sign:
@@ -286,7 +289,7 @@ def make(unit, mode="heat", smooth=0, gain=256, half=False, coldest=20000, hot=S
                                         "memory_used": round(float(depths(rows[e])[1]), 3), "screen_after_camera_us": round(start[e] / g.CLOCK * 1e6, 1)}
     words += [(int(REGS[k]["address"], 0), v) for k, v in reg.items() if k != "CTRL"]
     words += [(int(REGS["CTRL"]["address"], 0), reg["CTRL"])]                   # last: it starts the picture
-    report |= {"registers": {k: int(v) for k, v in reg.items()}, "thermal_rows": kept}
+    report |= {"registers": {k: int(v) for k, v in reg.items()}, "thermal_rows": int(kept), "heat_due": int(cam_at + first) % unit.frame}
     return np.array(words, np.uint32), report
 
 

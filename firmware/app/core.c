@@ -4,10 +4,11 @@
 #include "fpga.h"
 #include "picture.h"
 #include "port.h"
+#include "unit.h"
 
 /* us */
 enum { MS = 1000, SUPPLY = 20 * MS, BOOT_AT_MOST = 8000 * MS, GONE = 2000 * MS, EMPTIES = 300 * MS, BACK_AFTER = 1000 * MS,
-       EVERY = 2000 * MS, AGAIN = 100 * MS, FLATTENS = 700 * MS, SHUTTER = 1500 * MS, GIVES_WAY = 40 * MS, PLUGGED = 100 * MS };
+       EVERY = 2000 * MS, AGAIN = 100 * MS, FLATTENS = 700 * MS, SHUTTER = 1500 * MS, GIVES_WAY = 40 * MS, PLUGGED = 100 * MS, FOLLOWS = 3000 * MS };
 static enum { OFF, RISES, BOOTS, RUNS, FALLS, BROKEN } state;
 static uint32_t since, seen, asked, flat;       /* when its last picture was, it was asked last, and its last flat field began */
 static int failures;
@@ -25,6 +26,59 @@ static const struct { uint32_t function; bool numbered; uint32_t number; } asks[
     {BOSON_SET_SYNC, true, 2}, {BOSON_SET_CORRECT_MODE, true, 0}, {BOSON_WANTS_CORRECT, false, 0}, {BOSON_WANTS_TABLE, false, 0},
     {BOSON_TABLE, false, 0}, {BOSON_CORRECT, false, 0}};
 
+/* From its sync to its first pixel the core takes a time that FLIR only gives as "about", and that varies a little. But each of its rows is wanted at a
+ * certain moment, and the FPGA keeps none for long. So the FPGA notes when that pixel comes, and the sync is moved until it comes when it is due. What follows is
+ * in clocks of the FPGA, 148.5 to a microsecond */
+enum { STEP = 5000,                             /* that it is moved in one picture: 34 us. FLIR wants 60.0 +- 0.25 Hz, and gets that even when two steps fall into one */
+       FINE = 3000,                             /* so far off is good enough: 20 us of the 100 that the tables leave */
+       ASTRAY = 7500,                           /* 50 us: that isn't found in a core that follows and has been measured before */
+       ROUND = 32,                              /* pictures without a step that are looked at together */
+       STRAYS = 3,                              /* so many of them at either end don't count: the first still belong to syncs from before the last step, and one may come at quite another time */
+       SURE = 3 };                              /* rounds in a row, and it is told to the wearer */
+static uint32_t takes;                          /* what is known of that time. It stays while the goggle is off, so the next start begins with it */
+static uint32_t looked;                         /* the last picture in which this was done */
+static int pictures;                            /* of this round so far */
+static int32_t came[ROUND];                     /* how far from when they were due the core's came in them, the earliest first */
+static bool odd;                                /* one of them had another number of rows than it should */
+static int astray, torn;                        /* rounds in a row with pictures at a wrong time, and with such odd ones */
+
+bool core_in_step(void) { return astray < SURE; }
+bool core_whole(void) { return torn < SURE; }
+
+static int32_t apart(uint32_t a, uint32_t b) {  /* from b to a, the shorter way round the frame */
+    int32_t frame = (int32_t)fpga_is(FPGA_FRAME), d = (int32_t)(a - b);
+    return d > frame / 2 ? d - frame : d < -frame / 2 ? d + frame : d;
+}
+
+static uint32_t moved(uint32_t place, int32_t by) {             /* less than a frame */
+    uint32_t frame = fpga_is(FPGA_FRAME);
+    return (place + frame + (uint32_t)by) % frame;
+}
+
+static uint32_t due(void) { return unit->heat_due[(fpga_is(FPGA_CTRL) & CTRL_HALF) != 0]; }
+
+static void keep_step(bool measures) {
+    const struct fpga_status *s = picture_status();
+    if (s->picture == looked) return;
+    looked = s->picture;
+    int32_t way = apart(moved(due(), -(int32_t)takes), fpga_is(FPGA_HEAT_AT));
+    if (way) fpga_set(FPGA_HEAT_AT, moved(fpga_is(FPGA_HEAT_AT), way > STEP ? STEP : way < -STEP ? -STEP : way));
+    if (way || !measures) pictures = 0;
+    else {
+        int32_t late = apart((s->core >> 12) * 4, due());
+        int i = pictures++;
+        odd = (odd && i) || (s->core & 4095) != (fpga_is(FPGA_CORE_320) ? 256 : 512);
+        for (; i && came[i - 1] > late; i--) came[i] = came[i - 1];
+        came[i] = late;
+    }
+    if (pictures < ROUND) return;
+    int32_t off = (came[STRAYS] + came[ROUND - 1 - STRAYS]) / 2;
+    if (off > FINE || off < -FINE) takes = moved(takes, off);
+    astray = off < ASTRAY && off > -ASTRAY ? 0 : astray < SURE ? astray + 1 : SURE;
+    torn = !odd ? 0 : torn < SURE ? torn + 1 : SURE;
+    pictures = 0;
+}
+
 static void now(int s) {
     state = s;
     since = port_now();
@@ -33,6 +87,8 @@ static void now(int s) {
 void core_start(void) {
     failures = 0;
     stops = wished = false;
+    if (!takes) takes = moved(unit->heat_takes, 0);
+    fpga_set(FPGA_HEAT_AT, moved(due(), -(int32_t)takes));
     port_set(CORE_EN, true);
     now(RISES);
 }
@@ -42,6 +98,7 @@ static void down(void) {                        /* its lines first, then its sup
     port_set(USB_SEL, leads = false);
     port_set(CORE_EN, false);
     flattens = shutter = false;
+    astray = torn = 0;
     now(FALLS);
 }
 
@@ -113,10 +170,12 @@ void core_poll(void) {
     if (flattens && port_now() - flat > FLATTENS) flattens = false;
     if (shutter && state == RUNS && port_now() - moves > SHUTTER) shutter = false;
     if (state == BOOTS || state == RUNS) socket();
+    keep_step(state == RUNS && alive && !flattens && (question >= WANTS_FLAT || t > FOLLOWS));          /* one that only doesn't answer may follow all the same */
     switch (state) {
     case RISES:
         if (t > SUPPLY) {
             fpga_change(FPGA_CTRL, 0, CTRL_CORE);
+            boson_forget();                     /* or an answer to what it was asked before it stopped would do for this question */
             question = SYNC;
             wants_flat = wants_table = fits = false;
             shutter = true;                     /* by itself, once it has booted */

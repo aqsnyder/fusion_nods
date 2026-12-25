@@ -23,7 +23,7 @@ python3 check.py             # seconds: lint, register map, and whether the resu
 python3 sim/run.py           # ten minutes on four cores: every mode against the exact calculation -> docs/simulation.json and the pictures
 python3 sim/run.py --quick   # two minutes: one scene and the grid, writes nothing
 python3 synth/count.py       # four minutes, with Yosys: what it takes of the Ti180 -> docs/size.json
-python3 model/limits.py      # two minutes: how long the screens may pause, how crooked a camera may sit, and which lenses fit
+python3 model/limits.py      # three minutes: how long the screens may pause, how crooked a camera may sit, and which lenses fit. With "heat" only those of a thermal core, half a minute
 python3 regs/make.py         # after a change to regs/*.csv: RTL package, firmware header and docs/registers.md
 python3 preview/preview.py night.raw       # what the goggle would show of a real camera's night, before there is an FPGA: preview/README.md
 python3 preview/outside.py                 # on the Raspberry Pi behind that camera: takes the pictures, worked from a phone
@@ -41,7 +41,7 @@ gateware/
     correct/        bad pixels, black level, hot pixels, night filter, gain, tone table, light meter; 2 x 2 pixels at night
     calm/           noise reduction at night: fetches the average of the last pictures from where the head has moved it, adds the new one, smooths
     lens_map/       store of the newest camera rows, and the lens correction for each eye and colour
-    thermal/        capture of the core's pixels, contrast, laying heat over the camera's pixels, outline
+    thermal/        capture of the core's pixels and when they come, contrast, laying heat over the camera's pixels, outline
     fusion/         mixing low light and heat by a table for each mode, round field of view, signs for the wearer
     genlock/        the frame counter that starts cameras, thermal core and screens
     control/        the slow lines: the order in which a camera comes up, I2C and when a camera may hear it, the lights' pulses
@@ -66,11 +66,16 @@ gateware/
 - **One clock, 148.5 MHz**, for everything between the receivers and the transmitters. It comes from the same oscillator as the cameras' clock (D-74).
 - **The first row of every picture is its uppermost.** Cameras and screens are set to it, because nothing here can turn a picture over.
 - **What belongs to one goggle stands in the tables**, not in the code: how each camera points, how the lens bends, where each eye's picture lies. [`calibration/`](../calibration/) finds it out by photographs through
-  the eyepieces. The simulation runs a second goggle beside the first, with two unequal lenses and one brighter screen, so that nothing holds for the first one only.
+  the eyepieces. The simulation runs a second goggle beside the first, with two unequal lenses and one brighter screen, so that nothing holds for the first one only. A third has the smaller thermal core of the
+  [bench](../docs/bench.md), behind a lens so long that every row counts that the FPGA can keep of it.
 - **Cameras and screens go down the view at the same pace,** because the FPGA keeps only the newest rows. With a lens that draws small the cameras read fewer rows (`CAM_ROWS`, D-93). With one that draws large the
   screens leave out some above and below (`SCR_SKIP`) and pause for longer between two pictures (`SCR_ROW`, D-98). `choose` in `model/tables.py` finds all three for each goggle.
 - **The FPGA goes by its own start signal, never by a camera's** (D-99). `csi_rx/` counts a camera's rows from there and knows them by their kind, as Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf)
   lays them out (page 36 for all pixels, page 38 for 2 x 2). What it cuts away stands in `CAM_SKIP`. When a row doesn't come in time, a dark one takes its place, so that the heat and the other eye go on.
+- **The thermal core's sync has no fixed place** (D-103). `thermal/arrival.sv` notes when its picture comes, and the firmware moves `HEAT_AT` until that is when the tables want it. Their schedule leaves 0.1 ms to spare either way
+  (`SPARE` in `model/tables.py`). `genlock/` takes over a new place only between two syncs, so that none is lost or doubled.
+- **A core with 320 columns** needs only `CORE_320` (D-102). Its rows take twice as long, and the memory that holds 96 rows of 640 pixels holds 204 of them. The simulation sends the core's picture once more by itself and compares
+  every pixel's contrast with the exact calculation, for both sizes.
 - **By day the FPGA wants one camera row more above and one below,** because each pixel is corrected by its neighbours. A camera that sends all its rows has a margin round its picture for that. One that sends a window can only
   choose its rows four at a time, so it sends two more on either side, and `csi_rx/` leaves out the first and the last.
 - **A picture of a camera that has just started isn't shown,** the first 8 by Sony's data sheet, and the noise reduction doesn't go back to one. Only the light meter goes by them, so that the exposure is right by the time that the wearer sees the first one.

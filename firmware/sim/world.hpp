@@ -187,7 +187,8 @@ struct Screen {
   void noted(const char *what, int v = 0);
 };
 
-// The thermal core's serial line. Written after flirpy's description of the frames, and not after drivers/boson.c
+// The thermal core: its serial line, written after flirpy's description of the frames and not after drivers/boson.c, and when its pictures begin.
+// FLIR says only about how long it takes from a sync to its first pixel (docs/thermal.md). So this one takes its own time, and never quite the same
 struct Core {
   bool power = false, lines = false, dead = false, mute = false;
   double on_at = NEVER, freezes = -NEVER, last_flat = 0, line_free = 0;
@@ -195,7 +196,21 @@ struct Core {
   std::deque<std::pair<double, uint8_t>> out;
   int sync_mode = 0, flat_mode = 1, flats = 0, switches = 0, table = 0, garbled = 0;
   double celsius = 20, stirred = -NEVER;                // it was told to move its shutter
+  double spoken = 0;                                    // when it was spoken to last, whether it hears it or not
   bool stirs() const;                                   // it moves: 2 W more
+  double boots = 3 * SECOND, takes = 9300, shakes = 40; // us. The calibration says 8444
+  int stumbles = 0, last = 0;                           // one picture in so many comes 1.5 ms late,
+  double frozen = 0;                                    // and so much later come those that it repeats while it corrects its flat field
+  int rows = 512;                                       // of its pictures: two more with its telemetry on
+  bool one_shot = true;                                 // as FLIR's app has to set it. If not, its pictures go by its own clock, even when it has been told to follow
+  bool old = false;                                     // its software doesn't know yet how to follow
+  double synced = -NEVER, own = NEVER;                  // its last sync; and the next picture by its own clock, which is 30 millionths slow
+  std::deque<double> begins;                            // the pictures that belong to the last syncs
+  std::mt19937 dice{7};
+  bool follows() const { return sync_mode == 2 && one_shot; }
+  void sync(double t);
+  double next() const { return power ? std::min(own, begins.empty() ? NEVER : begins.front()) : NEVER; }
+  bool begins_one();                                    // it is time for that: does a picture come?
   std::vector<double> flat_times;
   void enable(bool on);
   bool alive() const;
@@ -233,6 +248,7 @@ struct Chip {
   virtual double lamp(int l) = 0;                       // share of the time that it lets a light shine
   virtual bool dark(int e) = 0;                         // nothing is drawn on this screen
   virtual void serial(uint8_t b) = 0;                   // from the microcontroller to the thermal core
+  virtual void heat(int rows) = 0;                      // the thermal core's first pixel comes, and so many rows
 };
 
 // The way out of the firmware when nothing goes on after it: the chip begins anew, with the loader or a program; the plug is pulled; the test has seen enough

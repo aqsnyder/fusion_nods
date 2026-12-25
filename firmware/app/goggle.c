@@ -155,9 +155,9 @@ static void loads(void) {
     shifts_start();
     menu_start();
     picture_start();
+    core_start();
     fpga_change(FPGA_CTRL, 0, CTRL_RUN);
     cameras_start(night);
-    core_start();
     screens_start();
     away = false;
     change = STEADY;
@@ -188,7 +188,8 @@ static unsigned faults(void) {
     if (cameras_see() & 2 || change != STEADY) on_since[1] = now;
     if (core_runs()) on_since[2] = now;
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
-           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
+           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (core_in_step() ? 0 : FAULT_SYNC) | (core_whole() ? 0 : FAULT_ROWS) |
+           (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
 }
 
 static void mind(void) {

@@ -1,6 +1,7 @@
 // Fits the thermal core's 16 bits into 8. It spreads the values of one picture by how often each occurs, and uses the result for
 // the next picture. No value counts more than `plateau` times, or a wide sky would take most of the 8 bits; and every value within
-// the picture's range counts `even` times whether it occurs or not, or a small warm animal would get too few of them.
+// the picture's range counts `even` times whether it occurs or not, or a small warm animal would get too few of them. In a small picture
+// each pixel counts four times, so that both numbers mean the same.
 module agc
   import goggle_pkg::*;
 (
@@ -11,6 +12,7 @@ module agc
   input  logic [15:0] lo,                   // the very first picture is counted that way too
   input  logic [2:0]  shift,
   input  logic        alive,                // the core sends pictures
+  input  logic        is_320,               // of 320 x 256 pixels
   output logic        ready,                // there is a table: one picture has been counted
   input  logic        i_valid, i_first, i_row,      // at most every fourth clock
   input  logic [15:0] i_px,
@@ -54,11 +56,12 @@ module agc
   end
   delay #(.W(3), .N(5)) hold (.clk, .d({i_valid, i_first, i_row}), .q({o_valid, o_first, o_row}));
 
-  // Count. When no pixel has come for 28 us the picture is over, whole or not; then the table is made: once through for the sum,
-  // a division, once more for the table. It begins with a run for the table, because the memories may hold anything at first
+  // Count. When no pixel has come for 55 us the picture is over, whole or not: a small one pauses for 44 us after every row. Then the table
+  // is made: once through for the sum, a division, once more for the table. It begins with a run for the table, because the memories may hold
+  // anything at first
   typedef enum logic [1:0] {COUNT, SUM, DIVIDE, TABLE} step_t;
   step_t       step;
-  logic [11:0] quiet;
+  logic [12:0] quiet;
   logic        some;
   logic [10:0] i;
   logic [6:1][9:0] at;                      // where the values in the stages belong
@@ -80,7 +83,7 @@ module agc
   ram #(.W(19), .D(1024)) counts (.wclk(clk), .we, .wa, .wd, .rclk(clk), .re(1'b1), .ra, .rd(h));
   always_comb begin
     if (step == TABLE) {we, wa, wd} = {w[2], at[2], 19'd0};
-    else               {we, wa, wd} = {v4 && step == COUNT, bin4, h + 19'd1};
+    else               {we, wa, wd} = {v4 && step == COUNT, bin4, h + (is_320 ? 19'd4 : 19'd1)};
   end
   always_ff @(posedge clk) begin
     at      <= {at[5:1], i[9:0]};
@@ -105,7 +108,7 @@ module agc
       case (step)
         COUNT: begin
           if (i_valid) some <= 1'b1;
-          quiet <= i_valid ? 12'd0 : quiet + 12'd1;
+          quiet <= i_valid ? 13'd0 : quiet + 13'd1;
           if (some && &quiet) begin
             step <= SUM;
             some <= 1'b0;

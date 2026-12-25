@@ -36,6 +36,12 @@ struct FpgaModel : Chip {
   } eye[2];
   uint32_t gain = 0, lift = 0;                          // GAIN and NR_LIFT as they are for this picture
 
+  double core_at = NEVER, core_began = 0, core_over = NEVER;            // the thermal core's next sync, the last one, and when that is over
+  double heat_at = -NEVER;                              // its newest picture's first pixel
+  int heat_rows = 0;
+  uint32_t core_sent = 0;
+  std::vector<double> came;                             // for the tests: the clock of the frame at which each of its pictures has begun
+
   bool cam_en[2] = {}, cam_ready[2] = {};
   double cam_since[2] = {};
   std::deque<uint16_t> queue;
@@ -81,6 +87,9 @@ struct FpgaModel : Chip {
     events.clear();
     event = 0;
     w.core.lines = false;
+    core_at = core_over = NEVER;
+    heat_at = -NEVER;
+    core_sent = heat_rows = 0;
     for (int e = 0; e < 2; e++) {
       cam_en[e] = cam_ready[e] = false;
       cam_since[e] = w.t;
@@ -110,7 +119,8 @@ struct FpgaModel : Chip {
     switch (a & 15) {
       case 0: return frames;
       case 1: return 0;
-      case 2: return w.core.alive();
+      case 2: return w.t - heat_at < (1 << 22) / CLOCK;
+      case 3: return 0x464e4f44;
       case 4: case 5: return light[a & 1];
       case 6: return pictures;
       case 7: return (uint32_t)(eye[1].good << 31 | eye[0].good << 30 | sends << 29 | over << 27);
@@ -119,7 +129,7 @@ struct FpgaModel : Chip {
       case 10: return (uint32_t)refused[3] << 24 | refused[2] << 16 | refused[1] << 8 | refused[0];
       case 11: case 12: return eye[(a & 15) - 11].sent;
       case 13: case 14: return line((a & 15) - 13) ? w.camera[(a & 15) - 13].taken : 0;
-      default: return 0x464e4f44;
+      default: return core_sent;
     }
   }
   const Register *which(uint32_t a) {
@@ -149,8 +159,8 @@ struct FpgaModel : Chip {
     }
     reg[a] = now;
     if (a == 0) {
-      if (now & 1 && !(was & 1)) { run_at = w.t; frame = -1; }
-      if (!(now & 1)) { run_at = NEVER; events.clear(); }
+      if (now & 1 && !(was & 1)) { run_at = w.t; frame = -1; core_at = clock_is(run_at, reg[3]); }
+      if (!(now & 1)) { run_at = core_at = core_over = NEVER; events.clear(); core_sent = heat_rows = 0; }
       if (w.core.lines != (now >> 6 & 1)) w.note("core's lines\t%d", now >> 6 & 1);
       w.core.lines = now >> 6 & 1;
       for (int e = 0; e < 2; e++) if (was & ~now & 16u << e && cam_ready[e]) w.camera[e].leaves("its sync stops");
@@ -182,6 +192,7 @@ struct FpgaModel : Chip {
     if (!cam_en[e]) return reg[0x26] >> e & 1 ? std::max(cam_since[e] + wait, w.t) : NEVER;
     return cam_ready[e] ? NEVER : cam_since[e] + wait + 55;
   }
+  double clock_is(double from, double c) const { return run_at + (std::ceil(((from - run_at) * CLOCK - c) / reg[1] - 1e-9) * reg[1] + c) / CLOCK; }               // for the first time from then on
   double irq_at() const { return run_at + ((double)frame * reg[1] + reg[0x28]) / CLOCK; }                // in this frame
   // No message to a camera that runs begins from the interrupt until eight rows after the sync: gateware/rtl/control/lines.sv
   double word_begins() const {
@@ -192,7 +203,7 @@ struct FpgaModel : Chip {
   }
   double next() override {
     if (!on) return NEVER;
-    double n = std::min({word_done == NEVER ? word_begins() : word_done, cam_next(0), cam_next(1)});
+    double n = std::min({word_done == NEVER ? word_begins() : word_done, cam_next(0), cam_next(1), core_at, core_over});
     if (run_at == NEVER) return n;
     return std::min(n, event < events.size() ? events[event].t : run_at + (double)(frame + 1) * reg[1] / CLOCK);
   }
@@ -209,6 +220,16 @@ struct FpgaModel : Chip {
       else cam_ready[e] = true;
     }
     if (run_at == NEVER) return;
+    if (core_at <= t) {                                 // gateware/rtl/genlock/genlock.sv: the next one's place is taken over when this one is over, and none comes for half a frame
+      if (w.core.lines) { w.note("core's sync\t0"); w.core.sync(core_at); }
+      core_began = core_at;
+      core_over = core_at + 255 / CLOCK;
+      core_at = NEVER;
+    }
+    if (core_over <= t) {
+      core_at = clock_is(core_began + reg[1] / 2 / CLOCK, reg[3]);
+      core_over = NEVER;
+    }
     if (event >= events.size() && run_at + (double)(frame + 1) * reg[1] / CLOCK <= t) begin_frame();
     while (event < events.size() && events[event].t <= t) happens(events[event++]);
   }
@@ -346,6 +367,14 @@ struct FpgaModel : Chip {
   double lamp(int l) override { return running() ? std::min(1.0, (double)reg[0x2a + l] / reg[0x29]) : 0; }
   bool dark(int) override { return !running() || !(reg[0x15] || reg[0x16] || reg[0x17]); }
   void serial(uint8_t b) override { if (reg[0] >> 6 & 1) w.core.put(b); }
+  void heat(int rows) override {                        // gateware/rtl/thermal/arrival.sv
+    heat_at = w.t;
+    if (run_at == NEVER) return;
+    double c = fmod((w.t - run_at) * CLOCK, reg[1]);
+    came.push_back(c);
+    core_sent = (uint32_t)c / 4 << 12 | (uint32_t)heat_rows;
+    heat_rows = rows;
+  }
 
   void dump(const char *file) {
     FILE *f = fopen(file, "wb");

@@ -10,6 +10,11 @@ module genlock (
   output logic [11:0] y, n,                 // rows since the cameras began, and clock of the row
   output logic        heat_sync             // sync to the thermal core, high for 1.7 us
 );
+  // The microcontroller moves the core's sync a little from picture to picture, until the core's rows come when they are wanted. It may do so at any
+  // moment: a new place is taken over when the next sync is over, and for half a frame after each there is no other, so none is left out and none comes twice
+  logic [21:0] heat_next, since;            // where the next one is, and clocks since the last one, up to half a frame
+  logic        rested;
+  assign rested = since == {1'b0, frame[21:1]};
   assign soon = !rst && t == cam_at;
   always_ff @(posedge clk) begin
     if (rst) begin
@@ -23,7 +28,11 @@ module genlock (
     end
     cam_vs    <= !rst && t >= cam_at && t < cam_at + 22'd256;
     cam_hs    <= !rst && n >= 12'd4 && n < 12'd68;        // an IMX585 wants it after cam_vs, never before
-    heat_sync <= !rst && t >= heat_at && t < heat_at + 22'd256;
+    if (rst) since <= {1'b0, frame[21:1]};
+    else if (rested && t == heat_next) since <= '0;
+    else if (!rested) since <= since + 22'd1;
+    if (rst || since == 22'd255) heat_next <= heat_at;
+    heat_sync <= !rst && since < 22'd256;
   end
 endmodule
 

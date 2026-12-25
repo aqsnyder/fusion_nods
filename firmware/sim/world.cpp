@@ -236,7 +236,7 @@ void World::interrupts() {
   if (imu_waits && !busy) { imu_waits = false; woke = true; imu_calls(imu_when); }
 }
 
-double World::next() { return std::min({imu.next, chip->next(), next_ms, bus_done, adapter ? adapter->due : NEVER, core.out.empty() ? NEVER : core.out.front().first}); }
+double World::next() { return std::min({imu.next, chip->next(), next_ms, bus_done, core.next(), adapter ? adapter->due : NEVER, core.out.empty() ? NEVER : core.out.front().first}); }
 
 void World::advance(double us) {
   double end = t + us;
@@ -250,7 +250,8 @@ void World::advance(double us) {
       bus_done = NEVER;
       bus = bus_fails ? BUS_FAILED : BUS_DONE;
       std::copy(bus_answer.begin(), bus_answer.end(), bus_to);
-    } else if (adapter && n == adapter->due) adapter->answers();
+    } else if (n == core.next()) { if (core.begins_one()) chip->heat(core.rows); }
+    else if (adapter && n == adapter->due) adapter->answers();
     else if (!core.out.empty() && n == core.out.front().first) {
       if (heard.size() < 256) heard.push_back(core.out.front().second);
       core.out.pop_front();
@@ -427,14 +428,37 @@ void Core::enable(bool on) {
   power = on;
   sync_mode = 0;
   flat_mode = 1;
+  synced = -NEVER;
+  own = on ? world->t + boots : NEVER;
+  begins.clear();
   if (!on) out.clear();
 }
 
-bool Core::alive() const { return power && lines && !dead && world->t - on_at > 3 * SECOND; }
+bool Core::alive() const { return power && lines && !dead && world->t - on_at >= boots; }
+
+// Pages 82 and 83 of its data sheet
+void Core::sync(double t) {
+  if (!power || sync_mode != 2) return;
+  double since = t - synced;
+  if (since < 16.56 * MS) { world->complaints.say(t, "thermal core: a sync so soon after the last one that it doesn't count"); return; }
+  if (synced > 0 && (since < SECOND / 60.25 || since > SECOND / 59.75)) world->complaints.say(t, "thermal core: its sync isn't within 60.0 +- 0.25 Hz");
+  synced = t;
+  if (alive() && one_shot) begins.push_back(t + takes + shakes * std::uniform_real_distribution<double>(-1, 1)(dice) + (stumbles && !(++last % stumbles) ? 1.5 * MS : 0) + (t < freezes ? frozen : 0));
+}
+
+bool Core::begins_one() {
+  if (!begins.empty() && begins.front() <= own) begins.pop_front();
+  else {
+    own += SECOND / 60 * (1 + 30e-6);
+    if (follows()) return false;
+  }
+  return alive();
+}
+
 // While its shutter moves. By itself it does so once, after its start
 bool Core::stirs() const {
   double on = world->t - on_at;
-  return power && (world->t < stirred + 500 * MS || (on > 2.9 * SECOND && on < 3.6 * SECOND));
+  return power && (world->t < stirred + 500 * MS || (on > boots - 0.1 * SECOND && on < boots + 0.6 * SECOND));
 }
 bool Core::wants_flat() const { return world->t - last_flat > 300 * SECOND || last_flat < on_at; }
 
@@ -448,7 +472,8 @@ static uint16_t crc16(const uint8_t *b, size_t n) {
 }
 
 void Core::put(uint8_t b) {
-  if (!power || world->t - on_at < 1.5 * SECOND || mute) return;
+  spoken = world->t;
+  if (!power || world->t - on_at < boots / 2 || mute) return;
   if (b == 0x8e) in.clear();
   in.push_back(b);
   if (b == 0xae) frame();
@@ -463,7 +488,7 @@ void Core::frame() {
   uint32_t function = big(5), value = f.size() >= 19 ? big(13) : 0, status = 0;
   std::vector<uint8_t> data;
   switch (function) {
-    case 0x00050098: sync_mode = (int)value; break;
+    case 0x00050098: if (old) status = 0x0161; else if (sync_mode != (int)value) { sync_mode = (int)value; synced = -NEVER; } break;
     case 0x00050012: flat_mode = (int)value; break;
     case 0x00050007: stirred = last_flat = world->t; freezes = world->t + 400 * MS; flats++; flat_times.push_back(world->t); break;
     case 0x00050055: data = {0, 0, 0, wants_flat()}; break;

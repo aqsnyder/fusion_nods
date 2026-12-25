@@ -65,8 +65,17 @@ module capture (
   output logic [15:0] o_px,
   output logic        alive
 );
-  logic comes /*verilator public_flat_rw*/;
-  assign {o_valid, o_first, o_row, o_px, alive} = {19'd0, comes};
+  logic [11:0] rows /*verilator public_flat_rw*/;       // rtl.hpp: a picture with so many begins now. They follow each other without a pause
+  logic [11:0] left;
+  logic [21:0] quiet;
+  always_ff @(posedge clk) begin
+    o_first <= rows != 0;
+    o_valid <= rows != 0 || left != 0;
+    rows    <= '0;
+    left    <= rst ? '0 : rows != 0 ? rows - 12'd1 : left - 12'(left != 0);
+    quiet   <= rst ? '1 : rows != 0 ? '0 : quiet + 22'(!(&quiet));
+  end
+  assign {o_row, o_px, alive} = {o_valid, 16'd0, !(&quiet)};
 endmodule
 
 module agc (
@@ -76,7 +85,7 @@ module agc (
   input  logic        fixed,
   input  logic [15:0] lo,
   input  logic [2:0]  shift,
-  input  logic        alive,
+  input  logic        alive, is_320,
   output logic        ready,
   input  logic        i_valid, i_first, i_row,
   input  logic [15:0] i_px,
@@ -87,7 +96,7 @@ module agc (
 endmodule
 
 module fade (
-  input  logic       clk, rst,
+  input  logic       clk, rst, is_320,
   input  logic       i_valid, i_first, i_row,
   input  logic [7:0] i_px,
   output logic       o_valid, o_first, o_row,
@@ -104,7 +113,7 @@ module heat_layer
   input  logic [9:0]    tab_a,
   input  logic [19:0]   tab_d,
   input  logic signed [1:0][15:0] trim_u, trim_v,
-  input  logic          on, outline,
+  input  logic          on, is_320, outline,
   input  logic [7:0]    limit,
   input  logic          i_valid, i_first, i_row,
   input  logic [7:0]    i_px,

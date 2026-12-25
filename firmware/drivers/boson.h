@@ -19,6 +19,7 @@ void boson_ask(uint32_t function, const uint8_t *data, size_t n);       /* at mo
 void boson_ask_number(uint32_t function, uint32_t value);
 enum boson_state boson_poll(void);              /* an answer, a refusal or silence is told once, and then it is idle */
 uint32_t boson_number(void);                    /* the answer's first four bytes, or fewer */
+void boson_forget(void);                        /* the core starts anew: nobody waits for an answer any more, nor takes one that came meanwhile */
 
 size_t boson_pack(uint8_t *out, uint32_t sequence, uint32_t function, const uint8_t *data, size_t n);  /* the bytes on the line, at most 2 n + 34 */
 

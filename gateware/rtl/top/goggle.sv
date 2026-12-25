@@ -81,14 +81,16 @@ module goggle
   logic [1:0][11:0] heat_at;
   logic [1:0][7:0]  heat_word;
   logic [1:0][31:0] heat;
+  logic [31:0]      core_sent;
   capture core (.pclk(heat_clk), .vsync(heat_vsync), .valid(heat_valid), .data(heat_data), .clk, .rst,
     .o_valid(c_valid), .o_first(c_first), .o_row(c_row), .o_px(c_px), .alive);
-  agc spread (.clk, .rst, .plateau(r.plateau), .even(r.even), .fixed(r.ctrl[3]), .lo(r.agc_lo), .shift(r.agc_shift), .alive, .ready,
+  arrival came (.clk, .rst(still), .t, .i_valid(c_valid), .i_first(c_first), .i_row(c_row), .sent(core_sent));
+  agc spread (.clk, .rst, .plateau(r.plateau), .even(r.even), .fixed(r.ctrl[3]), .lo(r.agc_lo), .shift(r.agc_shift), .alive, .is_320(r.core_320), .ready,
     .i_valid(c_valid), .i_first(c_first), .i_row(c_row), .i_px(c_px), .o_valid(g_valid), .o_first(g_first), .o_row(g_row), .o_px(g_px));
-  fade edges (.clk, .rst, .i_valid(g_valid), .i_first(g_first), .i_row(g_row), .i_px(g_px), .o_valid(h_valid), .o_first(h_first), .o_row(h_row), .o_px(h_px));
+  fade edges (.clk, .rst, .is_320(r.core_320), .i_valid(g_valid), .i_first(g_first), .i_row(g_row), .i_px(g_px), .o_valid(h_valid), .o_first(h_first), .o_row(h_row), .o_px(h_px));
   heat_layer layer (.clk, .rst, .tab_u(we && a[19:16] == T_HEAT && !a[0]), .tab_v(we && a[19:16] == T_HEAT && a[0]), .tab_a(a[10:1]), .tab_d(d[19:0]),
     .trim_u({r.heat_right[15:0], r.heat_left[15:0]}), .trim_v({r.heat_right[31:16], r.heat_left[31:16]}),
-    .on(r.ctrl[1] && ready), .outline(r.ctrl[2]), .limit(r.limit),
+    .on(r.ctrl[1] && ready), .is_320(r.core_320), .outline(r.ctrl[2]), .limit(r.limit),
     .i_valid(h_valid), .i_first(h_first), .i_row(h_row), .i_px(h_px),
     .cam_rows(r.cam_rows), .cam_frame(row_frame[0] && row_begins[0]), .cam_row(row_begins[0]), .r_at(heat_at), .r_word(heat_word), .r_heat(heat), .late);
 
@@ -144,6 +146,7 @@ module goggle
       4'(S_SENT_RIGHT):  q <= sent[1];
       4'(S_TAKEN_LEFT):  q <= taken[0];
       4'(S_TAKEN_RIGHT): q <= taken[1];
+      4'(S_CORE_SENT):   q <= core_sent;
       default: q <= 32'h464e4f44;           // "FNOD"
     endcase
   end

@@ -6,7 +6,7 @@ package goggle_pkg;
   localparam int CAM_FIRST = 38;            // rows from the cameras' sync to their first one with pixels, by day and at night: data sheet of the IMX585
   localparam int SCR_COLS = 2560;
   localparam int SCR_ROWS = 1760;           // of the screen's 2560, at most: the register SCR_SKIP leaves some of them out
-  localparam int THM_COLS = 640;
+  localparam int THM_COLS = 640;            // of the thermal core. Half of both when the register CORE_320 says so
   localparam int THM_ROWS = 512;
   localparam int NIGHT_COLS = 1920;         // what a camera sends at night, when it adds 2 x 2 pixels
 

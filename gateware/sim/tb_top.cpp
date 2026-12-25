@@ -2,6 +2,7 @@
 // screens on their I2C, the thermal core, the lights. It watches the FPGA's pins all the time.
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <vector>
 
 #include "Vtop.h"
@@ -147,7 +148,7 @@ static void is(const char *what, int64_t got, int64_t want, int64_t give = 0) {
   printf("\n");
 }
 
-enum { CTRL = 0x00, FRAME = 0x01, LINE_SWITCHES = 0x26, CAM_WAIT = 0x27, IRQ_AT = 0x28, I2C = 0x90000 };
+enum { CTRL = 0x00, FRAME = 0x01, HEAT_AT = 0x03, LINE_SWITCHES = 0x26, CAM_WAIT = 0x27, IRQ_AT = 0x28, I2C = 0x90000 };
 enum { START = 1 << 11, STOP = 1 << 10, READ = 1 << 9, LAST = 1 << 8, LEFT = 1 << 12, RIGHT = 2 << 12, LEFT_SCREEN = 4 << 12, RIGHT_SCREEN = 8 << 12 };
 static int64_t message(const std::vector<uint32_t> &w) {                        // clocks until the queue is empty
   int64_t from = t;
@@ -268,6 +269,23 @@ int main() {
   clocks(4 * F);
   is("core's sync high for", line[CORE].high_for, 256);
   is("core's sync every", line[CORE].period, F);
+  auto moved = [&](const char *what, int64_t wait, int from, int to) {          // so long after a sync its place is changed. The next one comes where it was, the others there
+    int64_t period[3], n = line[CORE].rises;
+    while (line[CORE].rises == n) clocks(1);
+    clocks(wait);
+    put(HEAT_AT, {uint32_t(to)});
+    for (int64_t &p : period) {
+      for (n = line[CORE].rises; line[CORE].rises == n;) clocks(1);
+      p = line[CORE].period;
+    }
+    printf("   %s: %lld, %lld, %lld\n", what, (long long)period[0], (long long)period[1], (long long)period[2]);
+    is("  off by", std::abs(period[0] - F) + std::abs(period[1] - (F + (to - from + F * 3 / 2) % F - F / 2)) + std::abs(period[2] - F), 0);
+  };
+  moved("core's sync moved ahead, between the new place and the old one", F - 1400, 5000, 3000);
+  moved("moved back just after a sync, before the new place", 300, 3000, 6000);
+  moved("moved ahead over the frame's beginning", 9000, 6000, F - 1000);
+  moved("moved back over it", 300, F - 1000, 2000);
+  is("core's sync high for", line[CORE].high_for, 256);
   is("both cameras begin together", line[XVS].last_fall - line[XVS + 1].last_fall, 0);
   uint32_t a = get(0);
   clocks(2 * F);

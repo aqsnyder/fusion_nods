@@ -24,7 +24,8 @@ def spread(px, last, plateau=tables.START["PLATEAU"], even=tables.START["EVEN"])
     lo, span = int(last.min()), int(last.max()) - int(last.min())
     sh = next(s for s in range(7) if span >> s < 1024)
     bins = lambda p: np.minimum(np.maximum(p.astype(np.int64) - lo, 0) >> sh, 1023)
-    count = np.minimum(np.bincount(bins(last).ravel(), minlength=1024), plateau) + even * (np.arange(1024) <= span >> sh)
+    each = g.CORE.cols * g.CORE.rows // last.size                               # of a small picture every pixel counts four times
+    count = np.minimum(np.bincount(bins(last).ravel(), minlength=1024) * each, plateau) + even * (np.arange(1024) <= span >> sh)
     table = np.minimum((np.cumsum(count) >> 3) * ((255 << 17) // (count.sum() >> 3)) >> 17, 255)
     r, c = np.ogrid[0:px.shape[0], 0:px.shape[1]]
     f = np.minimum(np.minimum(np.minimum(r, px.shape[0] - 1 - r), np.minimum(c, px.shape[1] - 1 - c)) + 1, 8)
@@ -73,7 +74,7 @@ def heat_layer(unit, eye, thermal, outline=False, limit=tables.START["LIMIT"]):
     """The thermal picture, spread to 8 bits, laid over a camera's."""
     u, v = heat_places(unit, eye)
     iu, iv = np.floor(u), np.floor(v)
-    inside = (iu > 0) & (iu < g.THM_COLS - 2) & (iv > 0) & (iv < g.THM_ROWS - 2)
+    inside = (iu > 0) & (iu < unit.core.cols - 2) & (iv > 0) & (iv < unit.core.rows - 2)
     layer = np.where(inside, np.clip(cubic(thermal, u, v), 0, 255), 0).astype(np.float32)
     if outline:
         hot = np.round(layer) >= limit

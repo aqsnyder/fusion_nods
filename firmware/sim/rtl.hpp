@@ -107,7 +107,7 @@ struct RtlChip : Chip {
     for (auto &b : up) b[0] = b[1] = 1000;
     v->rst = 1;
     for (int e = 0; e < 2; e++) SIDE(e, bright) = 0, SIDE(e, whole) = 0;
-    inside().top__DOT__path__DOT__core__DOT__comes = 0;
+    inside().top__DOT__path__DOT__core__DOT__rows = 0;
     for (int i = 0; i < 10; i++) { v->clk = 1; v->eval(); v->clk = 0; v->eval(); }
     v->rst = 0;
     began = w.t;
@@ -120,8 +120,8 @@ struct RtlChip : Chip {
     sum[0] = sum[1] = 0;
   }
 
-  // What each line does when it moves: cameras' supplies and sync, screens, thermal core, interrupt, the screens' first rows
-  enum { ON = 0, XVS = 2, POD = 4, RUN = 6, CORE = 8, IRQ = 9, BEGINS = 10 };
+  // What each line does when it moves: cameras' supplies and sync, screens, thermal core, interrupt, the screens' first rows, the core's sync
+  enum { ON = 0, XVS = 2, POD = 4, RUN = 6, CORE = 8, IRQ = 9, BEGINS = 10, SYNC = 12 };
   void lines(uint32_t is) {
     uint32_t up = is & ~was, down = ~is & was;
     was = is;
@@ -137,6 +137,7 @@ struct RtlChip : Chip {
       if (up >> (BEGINS + e) & 1) w.note("%s screen begins\t0", w.screen[e].name.c_str());
     }
     if ((up | down) >> CORE & 1) { w.core.lines = is >> CORE & 1; w.note("core's lines\t%d", is >> CORE & 1); }
+    if (up >> SYNC & 1) { w.note("core's sync\t0"); w.core.sync(now()); }
     if (up >> IRQ & 1) {
       w.irq_waits = true;
       w.irq_when = w.clock(std::min(now(), t));         // not in the future, when the FPGA is ahead
@@ -163,14 +164,13 @@ struct RtlChip : Chip {
     v->clk = 1; v->eval();
     v->clk = 0; v->eval();
     n++;
-    uint32_t is = v->cam_en | v->cam_xvs << XVS | v->pod_en << POD | v->pod_rst_n << RUN | v->core_on << CORE | v->irq << IRQ | v->scr_vs << BEGINS;
+    uint32_t is = v->cam_en | v->cam_xvs << XVS | v->pod_en << POD | v->pod_rst_n << RUN | v->core_on << CORE | v->irq << IRQ | v->scr_vs << BEGINS | v->core_sync << SYNC;
     if (is != was) lines(is);
     highs[0] += v->flood;
     highs[1] += v->spot;
     if (++frame >= (int64_t)SIDE(0, every)) {
       for (int l = 0; l < 2; l++) share[l] = (double)highs[l] / (double)frame, highs[l] = 0;
       frame = 0;
-      inside().top__DOT__path__DOT__core__DOT__comes = w.core.alive();
     }
     uint32_t p = inside().top__DOT__path__DOT__picture;
     if (p != pictures) { pictures = p; picture(); }
@@ -235,6 +235,11 @@ struct RtlChip : Chip {
   double lamp(int l) override { return on ? share[l] : 0; }
   bool dark(int e) override { return !on || !(SIDE(e, ctrl) & 1) || !SIDE(e, lit); }
   void serial(uint8_t b) override { if (on && v->core_on) w.core.put(b); }
+  void heat(int rows) override {
+    if (!on) return;
+    to(w.t);
+    inside().top__DOT__path__DOT__core__DOT__rows = (uint32_t)rows;
+  }
 
   void dump(const char *file) {                         // registers and tables 1 to 8 as the model has them, but without registers and shifts
     std::vector<uint32_t> t(8 * 65536, 0xdeadbeef);

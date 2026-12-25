@@ -8,7 +8,7 @@
 #define FPGA_FRAME 0x00001u
 /* Clock of the frame at which the cameras begin. 22 bits, starts as 0 */
 #define FPGA_CAM_AT 0x00002u
-/* Clock at which the thermal core's sync rises. 22 bits, starts as 0 */
+/* Clock at which the thermal core's sync rises. It may be changed at any moment: a new value is taken over when the next sync is over, and for half a frame after each there is no other. 22 bits, starts as 0 */
 #define FPGA_HEAT_AT 0x00003u
 /* Clock at which the left screen's frame begins. 22 bits, starts as 0 */
 #define FPGA_SCR_LEFT 0x00004u
@@ -44,6 +44,8 @@
 #define FPGA_AGC_SHIFT 0x0000fu
 /* The outline goes round what is as hot as this. 8 bits, starts as 200 */
 #define FPGA_LIMIT 0x00010u
+/* 1: the thermal core sends 320 x 256 pixels, as the one that stands in on the bench does, and not 640 x 512. Of these smaller rows the FPGA keeps the newest 204 instead of 96, and each pixel counts four times for PLATEAU and EVEN, so that both can stay as they are. 1 bits, starts as 0 */
+#define FPGA_CORE_320 0x00031u
 /* Radius of the round field in red, in screen pixels. Outside it the screen stays dark: nothing there reaches the eye but stray light. 11 bits, starts as 1250 */
 #define FPGA_REACH_RED 0x00015u
 /* The same in green. 11 bits, starts as 1240 */
@@ -101,7 +103,7 @@
 /* Longer exposures at night while the head holds still. Bit 4, and the lower 4 bits of a picture's number: the cameras get no sync for this picture and go on exposing, and the noise reduction shows what it knows already. One such picture before each that the cameras send makes them expose for two pictures, three in a row for four. The FPGA takes the length into account by itself, so brightness and the other registers stay as they are. It sends the sync all the same while there is nothing to show, and after three pictures without. 5 bits, starts as 0 */
 #define FPGA_HOLD 0x0002du
 /* All of their addresses are below this */
-#define FPGA_REGISTERS 0x00031u
+#define FPGA_REGISTERS 0x00032u
 
 /* When read, the same addresses hold something else */
 /* Frames drawn on the left screen */
@@ -134,6 +136,8 @@
 #define FPGA_READ_TAKEN_LEFT 0x0000du
 /* The same on the right */
 #define FPGA_READ_TAKEN_RIGHT 0x0000eu
+/* When the thermal core's newest picture came. Bits 31 to 12: the clock of the frame at which its first pixel did, divided by 4. Bits 11 to 0: rows of the picture before it, 512 or 256. A core with two more has its telemetry on */
+#define FPGA_READ_CORE_SENT 0x0000fu
 
 /* Table of each eyepiece: bit 13 is the eye, bits 12 to 1 the point (red, green, blue; 29 rows of 41 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
 #define FPGA_LENS 0x10000u

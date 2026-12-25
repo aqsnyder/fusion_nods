@@ -124,4 +124,5 @@ struct Titanium : Chip {
   double lamp(int l) override { return is == RUNS ? w.design->lamp(l) : 0; }
   bool dark(int e) override { return is != RUNS || w.design->dark(e); }
   void serial(uint8_t b) override { if (is == RUNS) w.design->serial(b); }
+  void heat(int rows) override { if (is == RUNS) w.design->heat(rows); }
 };

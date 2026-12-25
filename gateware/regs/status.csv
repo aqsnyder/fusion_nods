@@ -14,3 +14,4 @@ SENT_LEFT,0x0b,"Bits 11 to 0: rows with pixels that the left camera sent between
 SENT_RIGHT,0x0c,"The same on the right"
 TAKEN_LEFT,0x0d,"How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 4 for a window"
 TAKEN_RIGHT,0x0e,"The same on the right"
+CORE_SENT,0x0f,"When the thermal core's newest picture came. Bits 31 to 12: the clock of the frame at which its first pixel did, divided by 4. Bits 11 to 0: rows of the picture before it, 512 or 256. A core with two more has its telemetry on"

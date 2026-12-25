@@ -595,6 +595,8 @@ static int kit() {
   Connected w;
   w.light[0] = w.light[1] = 8;
   w.battery.plugged = false;
+  w.core.rows = 256;                                    // a used Boson 320, which takes three times as long. The calibration says 26444 us
+  w.core.takes = 27100;
   w.camera[1].deaf = true;
   w.screen[1].bus.powered = [] { return false; };
   auto left = [&] { return w.drawing(0) && w.fpga.shows(0); };
@@ -605,6 +607,10 @@ static int kit() {
   expect(s > 0 && s < 1.5, "a bought board and the development kit: the left eye sees after %.2f s", s);
   w.run(6);
   std::string line = w.Goggle::line();
+  w.heat_off();
+  w.run(0.5);
+  double off = w.heat_off();
+  expect(w.r(FPGA_CORE_320) && off < 0.7 * w.SPARE, "the FPGA has been told that the thermal core sends 320 columns, and its pictures come when they are due, within %.0f us", off);
   expect(left() && w.core.alive() && line.find("RIGHT OUT") != line.npos && line.find("USB") != line.npos, "heat is there too, and the line says how things are [%s]", line.c_str());
   w.press(3, 1.2);
   s = w.until([&] { return !w.pin[PWR_EN]; }, 3);

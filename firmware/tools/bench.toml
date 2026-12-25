@@ -1,0 +1,11 @@
+# What is different on the bench (docs/bench.md). It goes to calibration.py behind goggle.toml, and what stands here counts.
+
+[thermal]
+core = "Boson 320"              # the used one that stands in for the goggle's
+lens = [6.3, 34.1]              # mm, and degrees that it shows from side to side, by FLIR's list. Others: 4.3 and 50.0, 9.1 and 24.1, 13.8 and 16.0, 18 and 12.2
+turn = 0
+off = [0, 0]                    # it stands on the table and can be turned
+
+# The small board with the motion sensor can lie any way round. How it does belongs here, as goggle.toml explains it:
+# [imu]
+# axes = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]

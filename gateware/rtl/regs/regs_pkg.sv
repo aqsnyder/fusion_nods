@@ -22,6 +22,7 @@ package regs_pkg;
     logic [15:0] agc_lo;
     logic [2:0] agc_shift;
     logic [7:0] limit;
+    logic [0:0] core_320;
     logic [10:0] reach_red;
     logic [10:0] reach_green;
     logic [10:0] reach_blue;
@@ -74,6 +75,7 @@ package regs_pkg;
     agc_lo: 16'd0,
     agc_shift: 3'd2,
     limit: 8'd200,
+    core_320: 1'd0,
     reach_red: 11'd1250,
     reach_green: 11'd1240,
     reach_blue: 11'd1230,
@@ -125,6 +127,7 @@ package regs_pkg;
   localparam logic [15:0] A_AGC_LO = 16'h0e;
   localparam logic [15:0] A_AGC_SHIFT = 16'h0f;
   localparam logic [15:0] A_LIMIT = 16'h10;
+  localparam logic [15:0] A_CORE_320 = 16'h31;
   localparam logic [15:0] A_REACH_RED = 16'h15;
   localparam logic [15:0] A_REACH_GREEN = 16'h16;
   localparam logic [15:0] A_REACH_BLUE = 16'h17;
@@ -169,6 +172,7 @@ package regs_pkg;
   localparam logic [15:0] S_SENT_RIGHT = 16'h0c;
   localparam logic [15:0] S_TAKEN_LEFT = 16'h0d;
   localparam logic [15:0] S_TAKEN_RIGHT = 16'h0e;
+  localparam logic [15:0] S_CORE_SENT = 16'h0f;
 
   localparam logic [3:0] T_LENS = 4'd1;
   localparam logic [3:0] T_STORE = 4'd2;
@@ -204,6 +208,7 @@ package regs_pkg;
       A_AGC_LO: put.agc_lo = d[15:0];
       A_AGC_SHIFT: put.agc_shift = d[2:0];
       A_LIMIT: put.limit = d[7:0];
+      A_CORE_320: put.core_320 = d[0:0];
       A_REACH_RED: put.reach_red = d[10:0];
       A_REACH_GREEN: put.reach_green = d[10:0];
       A_REACH_BLUE: put.reach_blue = d[10:0];

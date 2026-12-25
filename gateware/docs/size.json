@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "d14a0ac2cbdf0a8d",
+ "design": "e0f714d2a2b8d4de",
  "blocks": {
   "row_in": {
    "name": "Cutting the picture out of what a camera sends",
@@ -187,22 +187,22 @@
   "agc": {
    "name": "Thermal contrast",
    "times": 1,
-   "cells": 968,
-   "lut": 516,
-   "add": 271,
-   "ff": 401,
+   "cells": 974,
+   "lut": 521,
+   "add": 272,
+   "ff": 402,
    "shift": 3,
    "memories": 3,
    "multiplications": 1,
    "dsp": 1,
-   "levels": 6.4
+   "levels": 7.0
   },
   "fade": {
    "name": "Fading at the edge",
    "times": 1,
-   "cells": 241,
-   "lut": 102,
-   "add": 100,
+   "cells": 243,
+   "lut": 103,
+   "add": 101,
    "ff": 56,
    "shift": 3,
    "memories": 0,
@@ -213,11 +213,11 @@
   "heat_layer": {
    "name": "Laying the heat over both pictures",
    "times": 1,
-   "cells": 5498,
-   "lut": 3281,
-   "add": 1443,
-   "ff": 2800,
-   "shift": 64,
+   "cells": 5662,
+   "lut": 3352,
+   "add": 1485,
+   "ff": 2923,
+   "shift": 66,
    "memories": 81,
    "multiplications": 42,
    "dsp": 42,
@@ -226,15 +226,15 @@
   "genlock": {
    "name": "Frame clock",
    "times": 1,
-   "cells": 376,
-   "lut": 141,
-   "add": 235,
-   "ff": 49,
+   "cells": 390,
+   "lut": 157,
+   "add": 211,
+   "ff": 93,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
    "dsp": 0,
-   "levels": 5.6
+   "levels": 5.5
   },
   "spi": {
    "name": "Control from the microcontroller",
@@ -289,15 +289,15 @@
   }
  },
  "all_blocks_together": {
-  "cells": 96074,
-  "lut": 62009,
-  "add": 18482,
-  "ff": 45381,
-  "shift": 1600,
+  "cells": 96292,
+  "lut": 62089,
+  "add": 18515,
+  "ff": 45594,
+  "shift": 1602,
   "memories": 869,
   "multiplications": 341,
   "dsp": 341,
-  "levels": 7.4
+  "levels": 8.3
  },
  "first_design": {
   "cells": 197,
@@ -311,8 +311,8 @@
   "levels": 3.0
  },
  "total": {
-  "cells": 114366,
-  "shift": 1600,
+  "cells": 114584,
+  "shift": 1602,
   "memories": 1023,
   "dsp": 341
  },
@@ -323,7 +323,7 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 66.2,
+  "cells": 66.3,
   "shift": 5.0,
   "memories": 79.9,
   "dsp": 53.3

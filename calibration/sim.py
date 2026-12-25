@@ -141,16 +141,16 @@ class Eyepiece:
 
 class Built:
     """A goggle as it was really built, in its stand before the board. Tolerances are those of docs/calibration.md, taken as one standard deviation.
-    warmer: degrees by which the board is warmer than the room, at least and at most. size: columns and rows of the photographs."""
+    warmer: degrees by which the board is warmer than the room, at least and at most. size: columns and rows of the photographs. core: its thermal core."""
 
-    def __init__(self, seed, lens="long", warmer=(3, 4), size=FULL):
+    def __init__(self, seed, lens="long", warmer=(3, 4), size=FULL, core=g.CORE):
         self.size, (focal, square, fourth) = size, g.LENSES[lens]
         rng = np.random.default_rng(seed)
         n = lambda size, *shape: rng.normal(0, size, shape or None)
         focal, square = focal * (1 + n(0.015)), square + n(0.01)                # two lenses that are more alike than any two of their kind
         lens = lambda: g.lens(focal * (1 + n(0.007)), square + n(0.004), fourth) + self._off_centre(rng, 0.06)
-        core = np.eye(2, 10) * g.FIELD * n(0.01) + np.array([[*[0] * 5, 1, 0, 1, 0, 0], [*[0] * 6, 1, 0, 1, 0]]) * n(0.3) + self._off_centre(rng, 0.03)
-        self.optics = g.Unit(n(0.3, 2), n(0.3, 2, 2), n(0.3), n(0.3, 2), 100.0, [lens(), lens()], core)
+        bent = np.eye(2, 10) * g.FIELD * n(0.01) + np.array([[*[0] * 5, 1, 0, 1, 0, 0], [*[0] * 6, 1, 0, 1, 0]]) * n(0.3) + self._off_centre(rng, 0.03)
+        self.optics = g.Unit(n(0.3, 2), n(0.3, 2, 2), n(0.3), n(0.3, 2), 100.0, [lens(), lens()], bent, core=core)
         self.blur = focal ** 2 / (BOARD["distance"] - 74) / g.PITCH / 4         # pixels, as a standard deviation: at f/1.0 a point so near becomes a disc
         self.eyepieces = [Eyepiece(n(0.1, 2) * PER_MM, n(0.3), n(0.007) + n(0.0007, 3), n(0.003) + n(0.001, 3), b) for b in (1, rng.uniform(0.7, 1.4))]
         self.board, self.seed, self.alone = Board(seed + 1000, warmer), seed, {}
@@ -189,7 +189,7 @@ class Built:
             u, v = self.optics.thermal(e, x, y)
             ax, ay = data.thermal_sees(u, v, e)
             beside = shown(ax + data.near(e), ay) - np.stack([x, y], -1) - light[e]
-            heat.append(beside[(u > 20) & (u < g.THM_COLS - 20) & (v > 20) & (v < g.THM_ROWS - 20)])
+            heat.append(beside[(u > 20) & (u < data.core.cols - 20) & (v > 20) & (v < data.core.rows - 20)])
         line = float(g.radius_of(signs.DOWN + 0.4, "green"))
         seen = [[self.eyepieces[e].sees(g.SCR_COLS / 2 + x, g.SCR_ROWS / 2 + down + y) for e, (x, y) in enumerate(o)] for o, down in zip(off, (0, line))]
         return light, heat, np.array([np.subtract(right, left) for left, right in seen])
@@ -224,7 +224,7 @@ class Built:
         return np.clip(np.rint(light + grain(rng, light.shape) * np.sqrt(light / 9 + 4) + 200), 0, 4095)
 
     def warm(self, rng):
-        u, v = np.meshgrid(np.arange(g.THM_COLS), np.arange(g.THM_ROWS))
+        u, v = np.meshgrid(np.arange(self.optics.core.cols), np.arange(self.optics.core.rows))
         t = ndimage.gaussian_filter(self.board.warmth(*self._from("core", *self.optics.thermal_sees(u, v))), 1.3)
         return np.rint(t + rng.normal(0, 1.5, t.shape)).astype(np.uint16)
 
@@ -280,8 +280,8 @@ class Built:
         u, v = np.arange(-g.CAM_SIDE, g.CAM_COLS + g.CAM_SIDE), np.arange(-1, data.rows + 1)
         light = scene.light(*smoothly(lambda u, v: self.optics.camera_sees(eye, u, v), u, v)) * 6
         raw = np.clip(np.rint(light + grain(np.random.default_rng(eye), light.shape) * np.sqrt(light + 20) + 200), 0, 4095)
-        warm = scene.heat(*self.optics.thermal_sees(*np.meshgrid(np.arange(g.THM_COLS), np.arange(g.THM_ROWS)))) + np.random.default_rng(1).normal(0, 1.5, (g.THM_ROWS, g.THM_COLS))
-        warm = np.round(warm).astype(np.uint16)
+        warm = scene.heat(*self.optics.thermal_sees(*np.meshgrid(np.arange(data.core.cols), np.arange(data.core.rows))))
+        warm = np.round(warm + np.random.default_rng(1).normal(0, 1.5, warm.shape)).astype(np.uint16)
         screen = path.draw(path.places(data, eye), path.corrected(raw), path.heat_layer(data, eye, path.spread(warm, warm), mode == "outline"), mode, eye, None, data.bright[eye], data.skip)
         px = [self.eyepieces[eye].pixel(x, y, c) for c in g.COLOURS]
         return np.stack([ndimage.map_coordinates(screen[..., c], [q, p], order=1) for c, (p, q) in enumerate(px)], -1) * self.eyepieces[eye].bright ** (1 / 2.2)
@@ -311,12 +311,13 @@ def errors(built, data, off):
             "signs": two(seen)}
 
 
-def unmeasured(folder, lens):
-    """The data files of a goggle that nobody has measured yet: all sits straight, both lenses are as this one's data sheet says, and the signs stand in the middle."""
+def unmeasured(folder, lens, *more):
+    """The data files of a goggle that nobody has measured yet: all sits straight, both lenses are as this one's data sheet says, and the signs stand in the middle.
+    more: names of files that hold what else is different."""
     folder.mkdir(parents=True, exist_ok=True)
     first = folder / "data-0.toml"
     first.write_text(calibration.written(g.Unit(0, (0, 0), 0, (0, 0), 100.0, g.lens(*g.LENSES[lens]))) + "\n[signs]\noff = [[0, 0], [0, 0]]\nline_off = [[0, 0], [0, 0]]\n")
-    return [ROOT / "firmware/tools/goggle.toml", first]
+    return [ROOT / "firmware/tools" / f for f in ("goggle.toml", *more)] + [first]
 
 
 def in_it(files):
@@ -333,11 +334,12 @@ def corrected(folder, files):
     return [*files, out], said.getvalue().splitlines()[:-1], good
 
 
-def rounds(name, seed, lens, first, times, warmer, size):
+def rounds(name, seed, lens, first, times, warmer, size, *more):
     """Photographs of one goggle, its data corrected by them, and again."""
     folder = WORK / name.replace(" ", "-")
-    built, files = Built(seed, lens, warmer, size), unmeasured(folder, first)
+    files = unmeasured(folder, first, *more)
     data, off = in_it(files)
+    built = Built(seed, lens, warmer, size, data.core)
     rows = lambda data: {"read": data.rows, "shown": len(data.shown)}
     out, kept = {"lens": lens, "rows": [rows(data)], "off": [errors(built, data, off)], "photographs": []}, [data]
     for e in (0, 1):
@@ -362,12 +364,12 @@ def rounds(name, seed, lens, first, times, warmer, size):
 def one_eye(name):
     """A goggle for one eye, from the left eye's photographs of a goggle that was corrected once: how far things and heat are off then."""
     folder = WORK / "one-eye"
-    seed, lens, first, *_ = GOGGLES[name]
-    files = unmeasured(folder, first)
-    for f in (WORK / name).glob("left-*.jpg"):
+    seed, lens, first, _, warmer, size, *more = GOGGLES[name]
+    files = unmeasured(folder, first, *more)
+    for f in (WORK / name.replace(" ", "-")).glob("left-*.jpg"):
         (folder / f.name).unlink(missing_ok=True)
         (folder / f.name).symlink_to(f)
-    light, heat, _ = Built(seed, lens).errors(*in_it(corrected(folder, files)[0]))
+    light, heat, _ = Built(seed, lens, warmer, size, in_it(files)[0].core).errors(*in_it(corrected(folder, files)[0]))
     return {"things": two(np.hypot(*light[0].T)), "heat": two(np.hypot(*heat[0].T))}
 
 
@@ -435,10 +437,10 @@ def stamp():
 
 
 # For each: its seed, its lenses, those that its first data are for, how often it is corrected, by how many degrees its board is warmer than the room
-# (evenly, by a hair dryer, hardly, colder), and how large its photographs are
+# (evenly, by a hair dryer, hardly, colder), how large its photographs are, and where it says what else is different
 GOGGLES = {"1": (1, "long", "long", 2, (3, 4), HALF), "2": (2, "long", "long", 1, (3, 20), FULL), "3": (3, "long", "long", 1, (1, 1), HALF),
            "4": (4, "short", "short", 1, (-2, -2), HALF), "5": (5, "short", "short", 1, (3, 4), HALF), "6": (6, "long", "long", 1, (3, 4), HALF),
-           "data for the other lens": (7, "short", "long", 2, (3, 4), HALF)}
+           "data for the other lens": (7, "short", "long", 2, (3, 4), HALF), "the bench's core": (8, "long", "long", 1, (3, 4), HALF, "bench.toml")}
 
 
 def main():
@@ -453,8 +455,8 @@ def main():
         jobs["1"].result()
         wrong = {k: pool.submit(refused, n, k) for n, k in enumerate(WRONG)}
         drawn = pool.submit(pictures, Built(*GOGGLES["3"][:2]), *jobs["3"].result()[1][:2])
-        jobs["2"].result()
-        alone = pool.submit(one_eye, "2")
+        jobs["the bench's core"].result()
+        alone = pool.submit(one_eye, "the bench's core")
         result["goggles"] = {k: jobs[k].result()[0] for k in GOGGLES}
         result["wrong_photographs"] = {k: j.result() for k, j in wrong.items()}
         result["goggle_for_one_eye"] = alone.result()
