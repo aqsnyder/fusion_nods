@@ -49,7 +49,9 @@ From the Ti180's [data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8
 | The PLLs' reset | Low for 10 ns or more, and let go only when the oscillator runs | |
 | `rst` of the big design | Let go 25 µs after the chip is loaded, and not before the PLLs are locked | Efinix's time from `CDONE` until a chip is surely ready. The microcontroller waits a millisecond before it says anything |
 | The MIPI blocks | `RESET` and `RST0_N` let go together, and the first data 350 µs later at the earliest | They come later by themselves: the tables have to be filled first, *47 ms* |
+| The MIPI blocks of the screens | In reset until this eye's `pod_en` has been high for eight pictures, 117 to 133 ms, and again as soon as it falls | Their lanes rest at 1.2 V, and a screen without its supplies shall not get that. The supplies are up 104 ms after `pod_en` at the latest, and the screen's reset ends after 155 (D-111) |
 | Loading from the flash | The clock divider that the flash and the traces bear | At DIV1 it runs at 52 to 100 MHz, at DIV2 at 26 to 52 |
+| The memory: 4 Gbit for each of its two channels, 32 lines, LPDDR4 | Its times as Efinity begins with them; the drive strengths and terminations as [board A needs them](../../hw/main-board/README.md#the-memory-lines-at-full-speed) | ISSI's data sheet for the IS43LQ32256B, revision 0D. Longer times are only wanted above 95 °C, which this grade isn't made for |
 
 The kit's 74.25 MHz give the same 1,188 MHz as board A's 27, so nothing behind the generator is different. On the left side of the chip Efinity allows eight global clocks. With the four that the transmitters want, one of these goes on a
 regional one.

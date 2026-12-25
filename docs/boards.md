@@ -73,7 +73,7 @@ Numbers are the pins on board A. On board D count from the other end: 31 minus t
 | 22 | Ground | |
 | 23, 24 | DSI port 2, D2 | |
 | 25 | Screen reset | 1.8 V, from A |
-| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V |
+| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V. They come up in 15 ms, to fill its store gently (D-113) |
 | 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The third supply contact had the screen's own frame signal (tearing effect) until 2026-12-23. The FPGA times every picture itself, so

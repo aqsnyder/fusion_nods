@@ -31,20 +31,21 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.14, 2026-12-23 ([Mechanical](mechanical.md)).
 - [x] Head, FAST SF helmet and G24 mount in the model, and the goggle moved clear of the brim to where the mount reaches it, 2026-12-22 ([on the helmet](mechanical.md#on-the-helmet), D-56).
 - [x] Cameras moved from the brow to eye height, so that a red dot on a rifle works through the goggle, 2026-12-23 (D-59, [Aiming with a gun](aiming.md)).
-- [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold, knocks at the mount and vibration, calculated part by part, with a list of what still falls short, 2026-12-23 ([Toughness](toughness.md)).
+- [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold, knocks at the mount and vibration, calculated part by part, 2026-12-23 ([Toughness](toughness.md)).
 - [x] Battery pack for four cells in a metal case, and its cable under the helmet mount, 2026-12-23 (D-60, D-65, D-67).
 - [x] Stock, price and state of every board part read, and the discontinued and ending ones swapped, 2026-12-23 ([Part forecast](part-forecast.md)).
-- [x] An FPGA for the cold on board A, a connector for the cold and 1.5 A of charging current for four cells on board E, a third supply contact to each screen, 2026-12-23 (Q-40, Q-59, D-72).
+- [x] An FPGA for the cold on board A, a connector for the cold and 1.5 A of charging on board E, a third supply contact to each screen, 2026-12-23 (Q-40, Q-59, D-72).
 - [x] Pod body: the lens cell stops before a lens can touch the screen, 2026-12-23 ([Mechanical](mechanical.md#what-is-still-a-guess)).
 - [x] A near lens in one of the two flaps for hands and maps, ray traced and drawn, 2026-12-23 (D-83, [close work](low-light.md#close-work)). Left: which strength (Q-92).
 - [ ] Mount shoe measured (Q-32). **Done when** its holes and height in the model are real dimensions.
 - [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57) and in the model, 2026-12-22, under the mount since 2026-12-23 (D-65). Left before an order: the maker's drawings and a quote (Q-72, Q-73).
 - [x] Board D: a circuit that takes the screen's supplies down in the right order when the battery plug or the screen's own cable is pulled, simulated in ten circuits, 2026-12-23 (Q-75, D-71). Left before an order: a measurement on the first board.
-- [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22. ERC and DRC are clean, every KiCad tool has been run on each, and each board's README says what is open before an order.
+- [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22, and run through every KiCad tool. Each board's README says what is open.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
 - [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 28 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
-- [x] Data sheets of image sensor, thermal core and FPGA read to their end and held against our design, 2026-12-25 (D-99 to D-106). Left: memory, motion sensor, microcontroller.
+- [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113). Left: to measure how the screen board's store fills (Q-102).
+- [x] The settings of the battery's gauge, and a program that writes them from a Raspberry Pi, 2026-12-25 (D-109). Left: its cells' chemistry (Q-43).
 - [x] A [printed goggle to try on](try-on.md): twelve files with the real outside, weight and balance, 2026-12-24 (D-92).
 - [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [eight questions](try-on.md#what-to-find-out) are answered.
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
