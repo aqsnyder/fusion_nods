@@ -44,6 +44,7 @@ Outside, the page and its pictures are dim red, so that your eyes stay used to t
 
 3. **Install the camera's driver** by [its manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/raspberry_pi_driver/UserManual.md): the ready-made one, then the runtime package, because the system's own camera programs don't know this
    sensor. For the mono camera the line in `config.txt` is `dtoverlay=imx585,mono`. After a new start `rpicam-hello --list-cameras` has to name it, with 1928 x 1090 among its modes.
+   For a camera from Kurokesu it is [their driver](https://github.com/Kurokesu/imx585-rpi-driver) instead, which comes as a package together with the camera programs. That one has 1920 x 1080, and our program takes either.
 4. **Get our program.** It is about 1 MB, without the rest of this project. Everything that it needs is in that system already:
 
    ```bash

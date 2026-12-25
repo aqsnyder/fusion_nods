@@ -82,7 +82,7 @@ function show(s) {
 function live(s) {
   $('trouble').textContent = s.trouble || (s.whole === false ? 'This mode shows only the middle of the sensor. The driver has to be changed: README.md' : '')
   const quiet = s.noise > 2.2 ? `. The camera's own noise is ${s.noise} electrons, it should be about 1.4: its quiet mode is off` : ''
-  const how = s.gain < 1 ? `exposed for 1/${Math.round(60 / s.gain)} s${s.glare ? ', still too bright' : ''}` : `gain ${s.gain}`
+  const how = s.exposed < 1 ? `exposed for 1/${Math.round(60 / s.exposed)} s${s.glare ? ', still too bright' : ''}` : `gain ${s.gain}`
   $('told').textContent = s.busy || `The very middle gets ${s.electrons == null ? '?' : s.electrons < 10 ? s.electrons.toFixed(1) : Math.round(s.electrons)} electrons in a pixel, ${how}, ${s.free} GB free${quiet}`
   document.querySelectorAll('#live b').forEach((b, i) => {
     const [across, down] = s.five[i]

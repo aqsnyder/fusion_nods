@@ -14,16 +14,18 @@ It also finds out, by day, which two of several lenses draw alike enough for one
 ```bash
 python3 outside.py                                      # then http://<address of the Raspberry Pi>:8000 on a phone in the same network
 python3 outside.py --look evenings/2027-01-07           # at home, on any computer: only what was taken that evening
-python3 outside_trial.py                                # its trial, three minutes
+python3 outside_trial.py                                # its trial, four minutes
 ```
 
-It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driver will do that this program can use and that adds 2 x 2 pixels. The one in Raspberry Pi's kernel 6.18 doesn't:
+It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driver will do that this program can use and that adds 2 x 2 pixels. InnoMaker's sends 1928 x 1090 of them,
+[Kurokesu's](https://github.com/Kurokesu/imx585-rpi-driver) and [StarlightEye's](https://github.com/will127534/imx585-v4l2-driver) 1920 x 1080, and it takes either. The one in Raspberry Pi's kernel 6.18 adds none:
 [which system to take](https://aqsnyder.github.io/fusion_nods/evening.html#at-home-before). By itself it looks
 
 - for the driver's [switch for the high conversion gain](https://patchew.org/linux/20250810220921.14307-1-will@willwhang.com/20250810220921.14307-5-will@willwhang.com), which is off at first, and turns it on. Without it the camera's own noise is much
   higher than the 0.7 electrons in each of the four pixels that the goggle is laid out for. If the driver has no such switch, the noise that it measures from the first pictures says which it is
 - whether the mode with 2 x 2 pixels added shows as much as the one with every pixel. InnoMaker's [manual](https://github.com/INNO-MAKER/CAM-IMX585) calls it "cropped", the driver that it comes from adds pixels
-- which gain the goggle's program would set in that light, by the same rule as [`light.c`](../../firmware/app/light.c). Where that would be less than 1 it exposes for so much shorter
+- which gain the goggle's program would set in that light, by the same rule as [`light.c`](../../firmware/app/light.c). Where that would be less than 4 it exposes for so much shorter instead:
+  in its quiet mode the sensor has no gain below 3.2, and the driver would give that without a word
 - whether it is dark under the cap: more gain must not make those pictures brighter
 
 | In `evenings/2027-01-07/` | |
@@ -46,7 +48,7 @@ and while lamps flickered with the mains. The sharpness was right to 10 % by day
 
 `outside_trial.py` puts a made-up `rpicam-raw` in place of the real one. It behaves as [its source](https://github.com/raspberrypi/rpicam-apps/blob/main/apps/rpicam_raw.cpp) says and as cameras do: too dark at the start and black not yet where it belongs, now and then a
 picture lost, pixels that flicker, once unplugged. For the lit room its lamps flicker 120 times a second. The trial then does what a thumb would, also in the wrong order and with the cap forgotten, and compares every number on the page
-with what is known. The workflow `gateware` runs it.
+with what is known. After that it does the same once more in short, with a camera that sends 1920 x 1080 pixels. The workflow `gateware` runs it.
 
 ## Taking pictures by hand
 
@@ -59,6 +61,8 @@ rpicam-raw -t 1000 --mode 1928:1090:12:U --framerate 60 --shutter 16500 --gain 3
 ```
 
 That is the sensor's mode with 2 x 2 pixels added, as in the goggle at night, 12 bits unpacked, and a gain at which an electron should give *about 16* steps. `preview.py` measures how many it gives.
+Where the driver has 1920 x 1080 instead, `rpicam-raw` takes that by itself, being the nearest, and `preview.py` tells by the file's length which it is. The goggle reads 1082 rows, one more at the top and at the bottom than the eye sees.
+In place of the two that are missing then, those beside them count twice.
 It leaves out the first 8 pictures of each file, because by Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 44) the sensor isn't steady before.
 
 ## `preview.py`, on any computer
@@ -94,4 +98,4 @@ is still: `--exposed-for 4`.
 ## Its trial
 
 `python3 preview.py --trial` makes such files itself, in a minute and a half: a quarter moon and starlight over the simulation's night scene, from a camera whose gain, noise and black level aren't what the goggle is laid out for, with
-pixels that differ and some that flicker. `preview.py` has to find gain and noise within 3 and 5 %, and it does within 1. The workflow `gateware` runs it.
+pixels that differ and some that flicker. The quarter moon comes with 1928 x 1090 pixels, the starlight with 1920 x 1080. `preview.py` has to find gain and noise within 3 and 5 %, and it does within 1. The workflow `gateware` runs it.
