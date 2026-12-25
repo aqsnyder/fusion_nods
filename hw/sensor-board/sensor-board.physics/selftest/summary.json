@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:17:00Z",
+ "generated": "2026-12-25T13:05:04Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f",
+  "sha256": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "commit": "620a6a601a4806588c2efbff044f4f56b1a8e997",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "sensor-board.physics.toml",
-  "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
+  "sha256": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd"
  },
  "command": "kicad-physics selftest sensor-board.kicad_pcb",
  "check": "selftest",
@@ -29,7 +29,7 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-25T05:38:06Z",
+   "record": "2026-12-25T13:02:15Z",
    "board_changed": true,
    "newly_split": [],
    "no_longer_split": []

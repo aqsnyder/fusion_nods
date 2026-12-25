@@ -118,6 +118,9 @@ only after it has measured the socket's voltage.
 | J6, J7 | Cameras, left and right | Hirose FH26W-39S-0.3SHW(60) | [B to A](../../docs/boards.md#b-to-a-one-flex-per-camera) |
 | J8 | Thermal core | Hirose FH26W-39S-0.3SHW(60) | [Thermal core to A](../../docs/boards.md#thermal-core-to-a) |
 
+The nets from J6 and J7 are called `CSI_L_D0` to `D3` and `CSI_R_D0` to `D3` after their places on the plug. Board B puts the sensor's lanes on them in another order, each pair with P and N exchanged
+(D-114): [`lanes.csv`](../../gateware/boards/lanes.csv) says what arrives at which of the FPGA's pins.
+
 `POD_x_EN` (pin 1 to each screen) starts and stops the screen's supplies on board D. Raise `POD_L_PWR` and `POD_R_PWR` **before** `PWR_EN`. Then the 5.3 V fill the
 store of each screen board while they rise, with *0.2 A* and at first *up to 1.5 A for half a millisecond*. Raised later, they would find the full 5.3 V, and up to *2.9 A* would flow, more than
 a part on board D bears ([its page](../display-board/README.md#the-switch-before-the-store)). Raise `POD_x_EN` 0.5 s after `SYS_PG`, and keep `VPOD` on for 0.5 s after it goes

@@ -146,8 +146,10 @@ def clocks(fpga):
 
 
 def lanes(fpga):
-    """From the FPGA's ball through connector, cable and screen board: what is on each lane, and is it turned over?"""
+    """From the FPGA's ball through connector and cable to the screen or camera board: what is on each lane, and is it turned over?"""
     screen, adapter, out = pads("display-board", "J1"), pads("screen-adapter", "J1"), pads("screen-adapter", "J2")
+    camera, flex = pads("sensor-board", "J1"), [pads("camera-flex", j) for j in ("J1", "J2")]
+    ok(all(net == flex[1][str(40 - int(n))] for n, net in flex[0].items() if n.isdigit()), "the camera flex does not lead from contact n to 40 - n")
     links = sorted(f"{eye} {what}" for eye in ("left", "right") for what in ("camera", "screen A", "screen B"))
     for board in LISTS:
         ok(sorted(r["link"] for r in LANES if r["board"] == board) == links, board, "lacks a link or has one twice")
@@ -168,14 +170,12 @@ def lanes(fpga):
             else:
                 net = fpga[ball]
                 contacts = [n for n, x in pads("main-board", r["leads_to"]).items() if x == net]
-                if way == "RX":
-                    ok(net.replace("CK", "CLK") == f"CSI_{r['link'][0].upper()}_{wanted}", where, "is", net)
-                    ok(contacts, where, "is not on", r["leads_to"])
-                    continue
             ok(len(contacts) == 1, where, "is on contacts", contacts)
-            port = r["link"][-1]
-            for n in contacts:                                      # the cable's contact n is 31 - n on the screen board
-                ok(screen[str(31 - int(n))] == f"DSI_{port}_{wanted}", where, "reaches the screen's", screen[str(31 - int(n))])
+            # Contact n of the flex is 40 - n on the camera board, that of the cable 31 - n on the screen board
+            there, most, name = (camera, 40, "CSI") if way == "RX" else (screen, 31, f"DSI_{r['link'][-1]}")
+            for n in contacts:
+                net = there[str(most - int(n))]
+                ok(net == f"{name}_{wanted}", where, "reaches", net)
 
 
 def core():

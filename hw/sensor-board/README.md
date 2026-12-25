@@ -11,7 +11,7 @@ MEC-6).
 | | |
 |---|---|
 | Size | 23.4 x 23.4 mm, 6 layers, 1.2 mm, four M1.6 holes, from `mechanical/ecad/sensor-board_*` (Onshape v0.4) |
-| Layers | Front: the sensor, lanes D0 and D2. L2 ground. L3 3.3 V and 1.8 V. L4 1.1 V, 3.8 V, and the clock, D1 and D3. L5 ground. Back: everything else |
+| Layers | Front: the sensor. L2 ground. L3 3.3 V, 1.8 V, and ground over the camera pairs. L4 the camera pairs, 1.1 V and 3.8 V. L5 ground. Back: everything else |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
 | Checks (2026-12-25) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
@@ -50,15 +50,15 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ## Camera flex (J1, Hirose FH26W-39S-0.3SHW(60), 39 way, 0.3 mm)
 
-Pin n here is pin 40 - n on board A. Of every pair, P is the odd pin, on both boards.
+Pin n here is pin 40 - n on board A. Of every pair, P is the even pin, on both boards.
 
 | Pin | Net | Pin | Net |
 |---|---|---|---|
-| 2, 3 | `CSI_D0` N, P | 19, 20 | `CAM_XVS`, `CAM_XHS` |
-| 5, 6 | `CSI_D2` P, N | 22 | `CAM_XCLR` |
-| 8, 9 | `CSI_CLK` N, P | 23, 24 | `CAM_SCL`, `CAM_SDA`, 2.2 k pull-ups to 1.8 V here |
-| 11, 12 | `CSI_D1` P, N | 25 | `CAM_EN`, 1.8 V or 3.3 V |
-| 14, 15 | `CSI_D3` N, P | 28 to 31 | `+3V8`, 0.3 A at most |
+| 2, 3 | `CSI_D1` P, N | 19, 20 | `CAM_XVS`, `CAM_XHS` |
+| 5, 6 | `CSI_D3` N, P | 22 | `CAM_XCLR` |
+| 8, 9 | `CSI_CLK` P, N | 23, 24 | `CAM_SCL`, `CAM_SDA`, 2.2 k pull-ups to 1.8 V here |
+| 11, 12 | `CSI_D0` N, P | 25 | `CAM_EN`, 1.8 V or 3.3 V |
+| 14, 15 | `CSI_D2` P, N | 28 to 31 | `+3V8`, 0.3 A at most |
 | 17 | `CAM_INCK` | all others | GND |
 
 The flex enters at the lower edge, on the actuator side, contacts toward the board. J1's centre is 8.7 mm below the board's centre, 0.5 mm
@@ -82,13 +82,16 @@ the 3.3 V overlaps the start of the 1.8 V fall. The regulator models are our own
 
 ## Camera pairs
 
-| Pair | Layer | *Impedance* | Length on this board |
-|---|---|---|---|
-| D0, D2 | Front | *115 ohm* | 3.9 and 3.5 mm |
-| Clock, D1, D3 | L4 | *89 ohm* | 9.5, 12.0 and 14.5 mm |
+All five run on L4 between two ground planes, *89 ohm* by a nominal stack-up. They need the fab's own before an order (Q-53). A via at the sensor and one at the plug join each to its contacts.
+On the front, under the metal of the camera cell, only those at the plug are left.
 
-These use a nominal stack-up. The two layers need the fab's own stack-up before an order (Q-53). The lanes are not length matched: 11 mm between
-the shortest and the longest is *about 75 ps, a ninth of a bit* at 1.5 Gbit/s. Board A can take it out on its side.
+| Pair | Length on this board, through both vias |
+|---|---|
+| D0, D2 | 8.6 and 8.4 mm |
+| Clock, D1, D3 | 10.7, 12.1 and 17.5 mm |
+
+They differ on purpose. Each lane has the place on the flex where its way here and its way on board A come out most like the clock's, for the left camera and for the right one: at most *34 ps* of the 56 that
+[the standard leaves the wiring](../../docs/boards.md#do-the-lanes-arrive-together) (D-114). So a new track for one of them concerns the whole way: run [`lanes.py`](../tools/lanes.py) after it.
 
 ## Heat
 

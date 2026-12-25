@@ -5,8 +5,8 @@ kit,left screen A,MIPI2_TX,P4,D2,D1,CLK,D0,D3,yes
 kit,left screen B,MIPI3_TX,P4,D2,D1,CLK,D0,D3,yes
 kit,right screen A,MIPI0_TX,P3,D2,D1,CLK,D0,D3,yes
 kit,right screen B,MIPI1_TX,P3,D2,D1,CLK,D0,D3,yes
-board-a,left camera,MIPI3_RX,J6,D0,D3,D1,CLK,D2,no
-board-a,right camera,MIPI2_RX,J7,D3,D2,D0,CLK,D1,no
+board-a,left camera,MIPI3_RX,J6,D1,D2,D0,CLK,D3,yes
+board-a,right camera,MIPI2_RX,J7,D2,D3,D1,CLK,D0,yes
 board-a,left screen A,MIPI2_TX,J4,D1,D2,CLK,D0,D3,no
 board-a,left screen B,MIPI3_TX,J4,D3,CLK,D1,D2,D0,no
 board-a,right screen A,MIPI0_TX,J5,CLK,D2,D3,D1,D0,no

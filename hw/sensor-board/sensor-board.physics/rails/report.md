@@ -7,10 +7,10 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
 | +3V8: flex to the buck and both LDOs | `+3V8` | 0.276 | – | 3.1 | 1 | 22 | 0.10 | ok |
-| +1V1: buck to the sensor's far corner | `+1V1` | 0.276 | – | 0.6 | 0 | 5 | 0.10 | ok |
+| +1V1: buck to the sensor's far corner | `+1V1` | 0.276 | – | 0.5 | 0 | 5 | 0.10 | ok |
 | +3.3VA: LDO to the sensor | `+3.3VA` | 0.176 | – | 0.6 | 0 | 17 | 0.13 | ok |
 
-No rail has moved since the record of 2026-12-25 05:37 UTC (the board file has changed since).
+No rail has moved since the record of 2026-12-25 12:58 UTC (the board file has changed since).
 
 ## +3V8: flex to the buck and both LDOs
 
@@ -28,28 +28,28 @@ No rail has moved since the record of 2026-12-25 05:37 UTC (the board file has c
 | Peak current density | 22 A/mm² on In3.Cu near (130.2, 101.8) mm, averaged over 0.5 mm |
 | Vias | 9 carry 1 % of the current or more; the largest carries 0.10 A at (128.85, 96.83) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 1492 nodes; on a 0.5 mm grid the drop is 3.01 mV (-2.4 %) |
+| Grid | 0.25 mm, 1491 nodes; on a 0.5 mm grid the drop is 2.97 mV (-3.6 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
 | `U2:6` | 0.094 | 3.08 |
-| `FB1:1` | 0.176 | 2.29 |
+| `FB1:1` | 0.176 | 2.28 |
 | `U3:4` | 0.006 | 2.49 |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
-| `J1:28` | 0.047 |
-| `J1:29` | 0.080 |
-| `J1:30` | 0.052 |
-| `J1:31` | 0.097 |
+| `J1:28` | 0.036 |
+| `J1:29` | 0.089 |
+| `J1:30` | 0.040 |
+| `J1:31` | 0.111 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
 | (128.85, 96.83) | 0.2 | 0.10 |
-| (136.85, 109.20) | 0.2 | 0.09 |
+| (136.85, 109.30) | 0.2 | 0.09 |
 | (128.85, 97.48) | 0.2 | 0.07 |
-| (137.45, 109.20) | 0.2 | 0.07 |
-| (136.85, 108.40) | 0.2 | 0.06 |
+| (137.45, 109.30) | 0.2 | 0.07 |
+| (136.85, 108.65) | 0.2 | 0.06 |
 
 ## +1V1: buck to the sensor's far corner
 
@@ -62,20 +62,20 @@ No rail has moved since the record of 2026-12-25 05:37 UTC (the board file has c
 | Net | `+1V1` |
 | Current in at | `L1:2` |
 | Loads | 10, 0.276 A together |
-| Largest drop | 0.55 mV |
+| Largest drop | 0.54 mV |
 | Heat in the copper | 0.1 mW |
 | Peak current density | 5 A/mm² on F.Cu near (148.8, 100.8) mm, averaged over 0.5 mm |
 | Vias | 13 carry 1 % of the current or more; the largest carries 0.10 A at (133.70, 91.60) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 5220 nodes; on a 0.5 mm grid the drop is 0.59 mV (+7.0 %) |
+| Grid | 0.25 mm, 5323 nodes; on a 0.5 mm grid the drop is 0.57 mV (+5.5 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `U1:N6` | 0.06 | 0.55 |
-| `U1:L5` | 0.04 | 0.51 |
-| `U1:L6` | 0.04 | 0.50 |
-| `U1:L7` | 0.04 | 0.48 |
-| `U1:J1` | 0.03 | 0.50 |
+| `U1:N6` | 0.06 | 0.53 |
+| `U1:L5` | 0.04 | 0.48 |
+| `U1:L6` | 0.04 | 0.48 |
+| `U1:L7` | 0.04 | 0.47 |
+| `U1:J1` | 0.03 | 0.54 |
 | `U1:J11` | 0.02 | 0.36 |
 | `U1:H11` | 0.02 | 0.34 |
 | `U1:C11` | 0.01 | 0.11 |
@@ -90,7 +90,7 @@ No rail has moved since the record of 2026-12-25 05:37 UTC (the board file has c
 | (148.25, 100.75) | 0.2 | 0.06 |
 | (145.25, 97.75) | 0.2 | 0.04 |
 
-- the drop moves 7 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail
+- the drop moves 6 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail
 
 ## +3.3VA: LDO to the sensor
 
@@ -108,7 +108,7 @@ No rail has moved since the record of 2026-12-25 05:37 UTC (the board file has c
 | Peak current density | 17 A/mm² on B.Cu near (130.2, 100.8) mm, averaged over 0.5 mm |
 | Vias | 11 carry 1 % of the current or more; the largest carries 0.13 A at (130.56, 100.75) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 2037 nodes; on a 0.5 mm grid the drop is 0.64 mV (+5.4 %) |
+| Grid | 0.25 mm, 2038 nodes; on a 0.5 mm grid the drop is 0.64 mV (+5.4 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
@@ -137,11 +137,11 @@ No rail has moved since the record of 2026-12-25 05:37 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f` |
-| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f` |
+| Board commit | `620a6a601a4806588c2efbff044f4f56b1a8e997`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
+| Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics rails sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 06:16:03 UTC |
+| Run at | 2026-12-25 13:04:52 UTC |

@@ -56,17 +56,19 @@ def supply(symbol):
 
 # Sony's lane numbers from 1, CSI-2's from 0
 LANES = {'D0': 'DMO1', 'D1': 'DMO2', 'D2': 'DMO3', 'D3': 'DMO4', 'CLK': 'DCK1'}
-# J1, pin by pin on this board. On board A it is 40 minus the number. Of every pair P is the odd pin.
+# J1, pin by pin on this board. On board A it is 40 minus the number. Which lane goes to which contact is chosen for the
+# length of the whole way to the FPGA (layout.py, LINES); there and on the flex D0 to D3 are only names of the contacts.
+# Of every pair P is the even pin, whose way through the connector is the longer one.
 FLEX = {i: 'GND' for i in range(1, 40)}
-FLEX.update({2: 'CSI_D0_N', 3: 'CSI_D0_P', 5: 'CSI_D2_P', 6: 'CSI_D2_N', 8: 'CSI_CLK_N', 9: 'CSI_CLK_P',
-             11: 'CSI_D1_P', 12: 'CSI_D1_N', 14: 'CSI_D3_N', 15: 'CSI_D3_P',
+FLEX.update({2: 'CSI_D1_P', 3: 'CSI_D1_N', 5: 'CSI_D3_N', 6: 'CSI_D3_P', 8: 'CSI_CLK_P', 9: 'CSI_CLK_N',
+             11: 'CSI_D0_N', 12: 'CSI_D0_P', 14: 'CSI_D2_P', 15: 'CSI_D2_N',
              17: 'CAM_INCK', 19: 'CAM_XVS', 20: 'CAM_XHS', 22: 'CAM_XCLR', 23: 'CAM_SCL', 24: 'CAM_SDA', 25: 'CAM_EN',
              28: '+3V8', 29: '+3V8', 30: '+3V8', 31: '+3V8'})
 
 
 def check():
     assert len(PIN) == 122, len(PIN)
-    assert all(FLEX[n][-1] == ('P' if n % 2 else 'N') for n in FLEX if FLEX[n].startswith('CSI_'))
+    assert all(FLEX[n][-1] == ('N' if n % 2 else 'P') for n in FLEX if FLEX[n].startswith('CSI_'))
     count = {}
     for s in PIN.values():
         count[supply(s) or 'other'] = count.get(supply(s) or 'other', 0) + 1

@@ -1,8 +1,8 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "sensor-board.kicad_pcb": "54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f",
-  "sensor-board.physics.toml": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7",
+  "sensor-board.kicad_pcb": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
+  "sensor-board.physics.toml": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd",
   "sensor-board.pads.toml": "0bb75dce9ce0b64fe31f0bc1764f51281f1cb15fb9d68b3299dceaf5984defb8"
  },
  "heat": [
@@ -37,7 +37,7 @@
      ],
      "mm": 0.1,
      "W_mK": 0.375,
-     "through_W": 0.341
+     "through_W": 0.345
     },
     {
      "side": "top",
@@ -61,7 +61,7 @@
      ],
      "mm": 0.1,
      "W_mK": 0.375,
-     "through_W": 0.171
+     "through_W": 0.167
     }
    ],
    "through": [],
@@ -80,7 +80,7 @@
     },
     {
      "ref": "C69",
-     "C": 85.9
+     "C": 85.8
     },
     {
      "ref": "U2",
@@ -100,7 +100,7 @@
     },
     {
      "ref": "C70",
-     "C": 82.8
+     "C": 82.7
     },
     {
      "ref": "R15",
@@ -126,13 +126,13 @@
     {
      "ref": "J1",
      "part": "FH26W-39S-0.3SHW(60)",
-     "C": 79.7,
+     "C": 79.8,
      "max_C": 85.0
     },
     {
      "ref": "C69",
      "part": "GRM155C80J106ME11D",
-     "C": 85.9,
+     "C": 85.8,
      "max_C": 105.0
     },
     {

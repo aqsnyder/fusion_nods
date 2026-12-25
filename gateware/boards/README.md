@@ -20,7 +20,7 @@ python3 gateware/boards/pins.py --check    # the same without writing. gateware/
 - Every port of `rtl/top` and `rtl/first` is there once, on a pin that Efinix's table knows and that nothing else takes, with the voltage of its bank. A clock is on a pin for clocks.
 - On board A the net of that ball in the board's file has the name that the list says.
 - On the kit the connector's pin leads to that ball, and the 0 ohm resistor on the way is fitted.
-- Every lane of a screen, from the FPGA's ball through the adapter's copper and the cable to the contact on board D: does the right lane arrive, and the right half of it? The camera's lanes on board A the same way.
+- Every lane of a screen, from the FPGA's ball through the adapter's copper and the cable to the contact on board D: does the right lane arrive, and the right half of it? The cameras' lanes of board A the same way, through the flex to board B.
 - The thermal core's lines through board C.
 - Every wire has the same signal at both ends, in the firmware's pin list, on our boards and in the update adapter's program. None lacks and none is there twice, and 3.3 V meet a 1.8 V pin only behind a divider.
 
