@@ -118,8 +118,18 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
 
 - **Pod carrier FN-125:** the rooms for the heads of the two rear screws, at x ±15, break through the beam's front face by 0.15 mm and leave a knife edge there. Open them to the front, or make the beam a millimetre deeper.
   Found while the carrier was made ready for printing (2026-12-24).
-- **Low-light lens FN-303:** the head is 18 mm wide here and 20 mm on both lenses that are bought (D-97). The camera cell FN-121, its nut FN-122, the window with its cap FN-129 and the O-rings FN-318 and FN-347 have to
-  grow by about 2 mm, once a lens has been measured (Q-34). It is also still called "6 mm f/1.0" in `goggle.fs`, `section.py`, `bom/goggle-parts.csv`, `docs/viewer/views.js` and `docs/viewer/build-order.json`.
+- **Low-light lens FN-303:** the head is 18 mm wide here and 20 mm on both lenses that are bought (D-97). The camera cell FN-121, its nut FN-122, the window's cap FN-129 and the O-rings FN-318 and FN-347 have to
+  grow by about 2 mm, once a lens has been measured (Q-34). There is room for it, tried on the 3D file with the head as its maker draws it (2026-12-25). All radii in mm:
+  - The cell's bore gets 10.15, its tube 11.2 in the bay and 11.7 in the front wall, the thread M23 x 0.5, nut and cap 12.5. Its shoulder needs a round part of 12.1 behind the wall, because the bore takes away most of what it
+    rests on, and each bay a channel of 12.3 for that. 1.6 mm of wall are left round the bore, and 0.9 mm of the web beside the bay.
+  - The spot light stands in the way of the left camera's cap: `SPOT` = [14.7, 42.7] gets it out. The nose of the thermal lens then hides 7 % of its beam instead of 2.
+  - The left nut meets the edge of the button frame at x 43.2. Take 0.3 mm off there.
+  - The lens flaps get discs of 12.5. They swing and lie as they do now.
+  - O-rings 20 x 1 and 21 x 1. Coated sapphire is sold with 20 and [25 mm](https://www.edmundoptics.com/p/25mm-dia-1mm-thick-vis-nir-ar-coated-sapphire-window/47483/), not with 22. So the window stays as it is and is bonded into its cap, from the front
+    onto a ledge 0.5 mm thick, where water only presses it on. The ledge's opening of 8.9 leaves the picture's corners as free as the cap does now, but hold it against the front glass of the lens in hand. Outdoors the cap is
+    changed with its window.
+
+  The lens is also still called "6 mm f/1.0" in `goggle.fs`, `section.py`, `bom/goggle-parts.csv`, `docs/viewer/views.js` and `docs/viewer/build-order.json`.
 - **Image sensor on board B:** by the package drawing in Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 54, read 2026-12-24) it is 2.62 ±0.2 mm high, here 2.0. The camera cell's
   room for it ends 2.6 mm above the board, so the cell would stand on the cover glass. Make it 3.2 mm: 0.8 mm of the cell's rear plate are left behind the lens. The picture falls 0.92 ±0.1 mm above the board, where
   `lens_front` in `layout.py` assumes 1.5, so the lens stands 0.6 mm further back. Board B's stand-in in `hw/tools/standins.py` gets the same height.

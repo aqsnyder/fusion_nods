@@ -23,7 +23,7 @@ SiOnyx core's lead in starlight grows to *2.5 to 3.4 times*. The choices stay as
 
 **Revision E, 2026-12-22, changed the goggle's layout.** After the eyepieces were ray traced, Aaron chose one wide unit: 1.03" screens
 behind pancake lenses close to the eyes, with both cameras and the thermal core on the brow
-([D-29](decisions.md)). On 2026-12-23 he moved the cameras down to eye height, in front of the screens ([D-59](decisions.md)), and asked for a
+([D-29](decisions.md)). On 2026-12-23 Aaron moved the cameras down to eye height, in front of the screens ([D-59](decisions.md)), and asked for a
 goggle that can be aimed with, that survives any climate, and that meets or beats the AN/PVS-31A. The sections below still reason about the two-tube layout and are kept as the record. Where they
 disagree with this table, the table and the pages it links to hold.
 
@@ -422,7 +422,7 @@ XRB-PDK's MIPI output if its connector matches; check against the ICD before des
   or submodule and the public repository keeps only the generic interface. Read the NDA for that, for any clause
   restricting publication of performance comparisons (the night test results here), for its term, and for
   residuals.
-- Aaron would sign as an individual. This study does not recommend signing or not signing; that is his call.
+- Aaron would sign as an individual. This study does not recommend signing or not signing; that is Aaron's call.
 
 #### Recommendation
 

@@ -613,7 +613,7 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 </div>
 </div>
 
-### The gravest of 24 mistakes that came out, all corrected
+### The gravest mistakes that came out, all corrected
 
 <div class="two">
 

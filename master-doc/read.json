@@ -14,7 +14,7 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-25",
-   "version": "4f7b59e331ba5384"
+   "version": "2c65fc7e337b7cfb"
   },
   "docs/index.md": {
    "on": "2026-12-25",
@@ -38,7 +38,7 @@
   },
   "docs/picture-path.md": {
    "on": "2026-12-25",
-   "version": "a915a8e67b0625ad"
+   "version": "1fc0bece57e1490f"
   },
   "docs/power.md": {
    "on": "2026-12-25",
@@ -72,7 +72,7 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-25",
-   "version": "4f7b59e331ba5384"
+   "version": "2c65fc7e337b7cfb"
   },
   "docs/index.md": {
    "on": "2026-12-25",
@@ -80,11 +80,11 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-25",
-   "version": "fa29df2419f7d790"
+   "version": "93d4116c0e74024e"
   },
   "docs/picture-path.md": {
    "on": "2026-12-25",
-   "version": "a915a8e67b0625ad"
+   "version": "1fc0bece57e1490f"
   },
   "docs/processing.md": {
    "on": "2026-12-25",
@@ -162,11 +162,11 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-25",
-   "version": "fa29df2419f7d790"
+   "version": "93d4116c0e74024e"
   },
   "docs/picture-path.md#Which lens fits": {
    "on": "2026-12-25",
-   "version": "c5ee90faabadb6fc"
+   "version": "59b313f3c9298d33"
   },
   "docs/requirements.md#Display and eyepiece": {
    "on": "2026-12-25",
@@ -196,7 +196,7 @@
   },
   "docs/low-light.md": {
    "on": "2026-12-25",
-   "version": "fa29df2419f7d790"
+   "version": "93d4116c0e74024e"
   },
   "docs/thermal.md": {
    "on": "2026-12-25",
@@ -210,7 +210,7 @@
  "07": {
   "docs/bench.md": {
    "on": "2026-12-25",
-   "version": "2339084456bf7603"
+   "version": "f3e3e2971bdef0f3"
   },
   "docs/boards.md": {
    "on": "2026-12-25",
@@ -222,11 +222,11 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-25",
-   "version": "e1577b82a2c7fcc9"
+   "version": "47ccfdb425214e74"
   },
   "docs/firmware.md": {
    "on": "2026-12-25",
-   "version": "4f7b59e331ba5384"
+   "version": "2c65fc7e337b7cfb"
   },
   "docs/low-light.md#Board B": {
    "on": "2026-12-25",
@@ -234,7 +234,7 @@
   },
   "docs/picture-path.md": {
    "on": "2026-12-25",
-   "version": "a915a8e67b0625ad"
+   "version": "1fc0bece57e1490f"
   },
   "docs/power.md": {
    "on": "2026-12-25",
@@ -242,7 +242,7 @@
   },
   "firmware/README.md": {
    "on": "2026-12-25",
-   "version": "fb69b6f4b58254ba"
+   "version": "d11c9fe767eaca58"
   },
   "gateware/README.md": {
    "on": "2026-12-25",
@@ -340,7 +340,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-25",
-   "version": "e1577b82a2c7fcc9"
+   "version": "47ccfdb425214e74"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-25",
@@ -374,7 +374,7 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-25",
-   "version": "4f7b59e331ba5384"
+   "version": "2c65fc7e337b7cfb"
   },
   "docs/mechanical.md": {
    "on": "2026-12-25",
@@ -382,7 +382,7 @@
   },
   "docs/picture-path.md": {
    "on": "2026-12-25",
-   "version": "a915a8e67b0625ad"
+   "version": "1fc0bece57e1490f"
   },
   "docs/requirements.md#Power": {
    "on": "2026-12-25",
@@ -496,7 +496,7 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2026-12-25",
-   "version": "be648e4c2c148fbc"
+   "version": "6a8d40787e003b91"
   },
   "docs/part-forecast.md": {
    "on": "2026-12-25",
@@ -556,19 +556,19 @@
  "16": {
   "docs/bench.md": {
    "on": "2026-12-25",
-   "version": "2339084456bf7603"
+   "version": "f3e3e2971bdef0f3"
   },
   "docs/decisions.md": {
    "on": "2026-12-25",
-   "version": "e1577b82a2c7fcc9"
+   "version": "47ccfdb425214e74"
   },
   "docs/evening.md": {
    "on": "2026-12-25",
-   "version": "ecc89bd31732bd85"
+   "version": "3a7b402ed2e39fa0"
   },
   "docs/open-questions.md": {
    "on": "2026-12-25",
-   "version": "4d01bcf9805a8ff4"
+   "version": "309139c64ca26f5d"
   },
   "docs/roadmap.md": {
    "on": "2026-12-25",
@@ -601,11 +601,11 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-25",
-   "version": "4f7b59e331ba5384"
+   "version": "2c65fc7e337b7cfb"
   },
   "docs/low-light.md": {
    "on": "2026-12-25",
-   "version": "fa29df2419f7d790"
+   "version": "93d4116c0e74024e"
   },
   "docs/mechanical.md": {
    "on": "2026-12-25",
