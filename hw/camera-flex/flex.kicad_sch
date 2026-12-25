@@ -899,7 +899,7 @@
 		)
 		(uuid "11528739-5036-581c-8e4d-d54553e19dee")
 	)
-	(text_box "LAYOUT: PAIRS\nMIPI CSI-2: D0 to D3 and CLK, 100 ohm nominal. 0.10 mm wide at 0.30 mm pitch over the ground on L2 is 90 ohm calculated; D-PHY allows 80 to\n125. Ground on both sides of every pair, no vias, no crossings: the order of the pairs is the sensor's own."
+	(text_box "LAYOUT: PAIRS\nMIPI CSI-2: D0 to D3 and CLK, 100 ohm nominal. 0.10 mm wide at 0.30 mm pitch over the ground on L2 is 100 ohm calculated; D-PHY allows 80 to\n125. Ground on both sides of every pair, no vias, no crossings: the order of the pairs is the sensor's own."
 		(exclude_from_sim no)
 		(at 20.32 195.58 0)
 		(size 152.4 8.77)
@@ -922,7 +922,7 @@
 		)
 		(uuid "432b9a91-da55-5246-ac63-529a0b215952")
 	)
-	(text_box "LAYOUT: BUILD\n2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG. L2 is ground and ends 3.0 mm before each tip. Polyimide\nstiffener behind both rows of contacts, 0.20 mm +-0.03 in all. Three bends of 1.2 mm radius (layer Bends)."
+	(text_box "LAYOUT: BUILD\n2 copper layers, 18 um, on 25 um polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um on both, ENIG: 0.156 mm. L2 is ground and\nends 3.0 mm before each tip. Polyimide stiffener behind both rows of contacts, 0.20 mm +-0.03 in all. Three bends of 1.2 mm radius (layer Bends)."
 		(exclude_from_sim no)
 		(at 177.8 195.58 0)
 		(size 152.4 8.77)

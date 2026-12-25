@@ -6,8 +6,12 @@ Its 39 columns lie 0.3 mm apart, column 1 at x = -5.7: that is contact 1 of a ta
 import json
 import math
 import os
+import sys
 
 import pcbnew
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+import stackups  # noqa: E402
 
 WAYS, PITCH, WIDTH = 39, 0.3, 12.0
 W_SIG, W_WIDE = 0.10, 0.20                  # signal tracks; ground tracks away from vias
@@ -18,8 +22,8 @@ F, B = pcbnew.F_Cu, pcbnew.B_Cu
 CONTACT = 2.5                               # bare contacts, from the tip
 TAIL_STIFF = 3.2                            # polyimide stiffener behind them (Hirose: 3.0 at least, 0.5 past the coverlay)
 GROUND_END = 3.0                            # the ground on the back stops this far from the tip
-BEND_R = 1.2                                # inside; 8.5 times the thickness, PCBWay asks for 7 to 10 on two layers
-THICK = 0.141                               # copper, core and both coverlays
+BEND_R = 1.2                                # inside; 7.7 times the thickness, PCBWay asks for 7 to 10 on two layers
+THICK = stackups.nominal('thermal-flex')    # copper, core and both coverlays; the camera flex has the same build
 SLACK = 0.5                                 # longer than the path: +-0.2 in each connector, +-0.3 mm in a bend's radius
 
 
@@ -45,34 +49,8 @@ def fresh_board(L):
     lines = open(L.TEMPLATE, encoding='utf-8').read().split('\n')
     for head in ('gr_rect', 'gr_text'):
         lines = L.drop_block(lines, head)
-    out, i = [], 0
-    while i < len(lines):
-        ln = lines[i]
-        s = ln.strip()
-        if s == '(layer "F.Mask"' and lines[i + 1].strip().startswith('(type'):
-            out += [ln, '\t\t\t\t(type "Top Solder Mask")', '\t\t\t\t(color "Yellow")', '\t\t\t\t(thickness 0.0275)',
-                    '\t\t\t\t(material "Polyimide coverlay")', '\t\t\t\t(epsilon_r 3.2)', '\t\t\t\t(loss_tangent 0.02)', '\t\t\t)']
-            while lines[i].strip() != ')':
-                i += 1
-        elif s == '(layer "B.Mask"' and lines[i + 1].strip().startswith('(type'):
-            out += [ln, '\t\t\t\t(type "Bottom Solder Mask")', '\t\t\t\t(color "Yellow")', '\t\t\t\t(thickness 0.0275)',
-                    '\t\t\t\t(material "Polyimide coverlay")', '\t\t\t\t(epsilon_r 3.2)', '\t\t\t\t(loss_tangent 0.02)', '\t\t\t)']
-            while lines[i].strip() != ')':
-                i += 1
-        elif s == '(layer "F.Cu"':
-            while lines[i].strip() != '(layer "B.Mask"':
-                i += 1
-            for name, kind, t in (('F.Cu', 'copper', 0.018), ('dielectric 1', 'core', 0.05), ('B.Cu', 'copper', 0.018)):
-                out += ['\t\t\t(layer "%s"' % name, '\t\t\t\t(type "%s")' % kind, '\t\t\t\t(thickness %s)' % t]
-                if kind != 'copper':
-                    out += ['\t\t\t\t(material "Polyimide")', '\t\t\t\t(epsilon_r 3.3)', '\t\t\t\t(loss_tangent 0.01)']
-                out.append('\t\t\t)')
-            continue
-        else:
-            out.append(ln)
-        i += 1
     with open(L.PCB, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(out))
+        f.write(stackups.put('\n'.join(lines), L.NAME))
     board = pcbnew.LoadBoard(L.PCB)
     ls = board.GetEnabledLayers()
     for layer, name in ((STIFF, 'Stiffener.Back'), (BENDS, 'Bends')):
@@ -80,7 +58,6 @@ def fresh_board(L):
     board.SetEnabledLayers(ls)
     board.SetLayerName(STIFF, 'Stiffener.Back')
     board.SetLayerName(BENDS, 'Bends')
-    board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(0.141))
     return board
 
 
@@ -145,7 +122,7 @@ def bends(bd, zones):
 
 
 def fab_notes(bd, y):
-    for i, t in enumerate(('2 LAYER FLEX: 18 um COPPER, 50 um POLYIMIDE CORE,', 'COVERLAY 12.5 + 15 um ON BOTH FACES, ENIG',
+    for i, t in enumerate(('2 LAYER FLEX, 0.156 mm: 18 um COPPER ON 25 um POLYIMIDE', 'WITH 20 um OF GLUE ON EACH FACE, COVERLAY 12.5 + 15 um, ENIG',
                            'TAIL 12.0 mm +-0.05 WIDE, LASER CUT', 'SEEN ON THE FACE WITH THE CONTACTS')):
         bd.text(t, 8.0, y + 1.4 * i, pcbnew.Dwgs_User, size=0.8, thick=0.12, justify='left')
 

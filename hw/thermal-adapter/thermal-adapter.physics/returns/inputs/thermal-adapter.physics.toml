@@ -125,7 +125,7 @@ nets = ["HOST_PCLK"]
 # USB pairs are left out on purpose, so a later layout that breaks one of their planes fails.
 [returns]
 accept = ["CMOS_D*", "HOST_D*", "HOST_HSYNC", "HOST_VSYNC", "HOST_VALID", "HOST_EXT_SYNC", "HOST_SYNC_DIR", "HOST_UART_?X",
-          "BOSON_UART_SIN", "BOSON_RESET_N", "CORE_EN", "VBUS", "+5V_HOST", "+3V3_CORE"]
+          "BOSON_UART_SIN", "BOSON_RESET_N", "CORE_EN", "HOST_PWR_EN", "VBUS", "+5V_HOST", "+3V3_CORE"]
 max_listed = 0
 
 [thermal]

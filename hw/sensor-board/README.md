@@ -12,12 +12,12 @@ MEC-6).
 |---|---|
 | Size | 23.4 x 23.4 mm, 6 layers, 1.2 mm, four M1.6 holes, from `mechanical/ecad/sensor-board_*` (Onshape v0.4) |
 | Layers | Front: the sensor. L2 ground. L3 3.3 V, 1.8 V, and ground over the camera pairs. L4 the camera pairs, 1.1 V and 3.8 V. L5 ground. Back: everything else |
-| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
+| Fab | [JLCPCB's JLC061211-2116](../tools/stackups.py), 1 oz of copper outside **and inside** (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard` |
 | Checks (2026-12-25) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
-| `padheat.py`, [record](sensor-board.pads) | On the hottest day in the goggle, at Sony's highest currents, every part stays within what its maker allows. The sensor comes nearest, *84* of 85 °C: see [Heat](#heat) |
+| Physics (`sensor-board.physics.toml`) | Buck input loop 1.1 nH. At most 3.6 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
+| `padheat.py`, [record](sensor-board.pads) | On the hottest day in the goggle, at Sony's highest currents, every part stays within what its maker allows. The sensor comes nearest, *83* of 85 °C: see [Heat](#heat) |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
-| Fab package (`kicad-fab-package` 0.3.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
+| Fab package (`kicad-fab-package` 0.3.0, trial run) | Every check passes for JLCPCB. One warning stays: no part has an LCSC number. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
 | Library (`kicad-part-importer --verify-3d`) | Every footprint's 3D model loads in KiCad |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -82,7 +82,7 @@ the 3.3 V overlaps the start of the 1.8 V fall. The regulator models are our own
 
 ## Camera pairs
 
-All five run on L4 between two ground planes, *89 to 93 ohm* by a nominal stack-up. They need the fab's own before an order (Q-53). A via at the sensor and one at the plug join each to its contacts.
+All five run on L4 between two ground planes, *99 to 103 ohm* on the layers that JLCPCB lists. A via at the sensor and one at the plug join each to its contacts.
 On the front, under the metal of the camera cell, only those at the plug are left.
 
 | Pair | Length on this board, through both vias |
@@ -90,7 +90,7 @@ On the front, under the metal of the camera cell, only those at the plug are lef
 | D0, D2 | 8.6 and 8.4 mm |
 | Clock, D1, D3 | 10.7, 12.1 and 17.5 mm |
 
-They differ on purpose. Each lane has the place on the flex where its way here and its way on board A come out most like the clock's, for the left camera and for the right one: at most *34 ps* of the 56 that
+They differ on purpose. Each lane has the place on the flex where its way here and its way on board A come out most like the clock's, for the left camera and for the right one: at most *40 ps* of the 56 that
 [the standard leaves the wiring](../../docs/boards.md#do-the-lanes-arrive-together) (D-114). So a new track for one of them concerns the whole way: run [`lanes.py`](../tools/lanes.py) after it.
 
 ## Heat
@@ -99,14 +99,15 @@ The board gives off *1.0 W* at Sony's highest currents, and **it needs the camer
 
 | Case | Sensor | Hottest copper |
 |---|---|---|
-| Hanging in 40 °C still air | *164 °C* | *168 °C* |
-| Front clamped to a cell at 45 °C | *55 °C* | *61 °C* |
+| Hanging in 40 °C still air | *163 °C* | *168 °C* |
+| Front clamped to a cell at 45 °C | *54 °C* | *59 °C* |
 
 The clamped case takes a guess for the joint. With the film and the gaps as drawn the [calculation of the whole goggle](../../mechanical/heat/README.md) puts the sensor
 only *5 °C* above the housing.
 
-On the hottest day, 49 °C in still air, the cell stands at *75 °C*. At Sony's highest currents the sensor's warmest land then comes to *84 °C*, and the sensor is made for 85. The flex connector
-comes to *80* of 85, U4 to *90* of 125 °C. [`padheat.py`](../tools/padheat.py) works that out from `sensor-board.pads.toml`.
+On the hottest day, 49 °C in still air, the cell stands at *75 °C*. At Sony's highest currents the sensor's warmest land then comes to *83 °C*, and the sensor is made for 85. The flex connector
+comes to *79* of 85, U4 to *89* of 125 °C. [`padheat.py`](../tools/padheat.py) works that out from `sensor-board.pads.toml`.
+**The order has to ask for 1 oz of copper inside:** with the usual 0.5 oz the sensor would come to *86 °C*.
 
 So never run it bare on the bench at full rate for long. In the goggle model the cell bears on the board's whole
 front face around the sensor, 189 mm2, through a 0.1 mm insulating thermal film. Don't leave the film out: there are live tracks under
@@ -132,8 +133,9 @@ its dark current doubles every 5 °C ([what that costs at night](https://aqsnyde
 
 - [x] Land pattern and pin 1 against Sony's package drawing: they agree, 2026-12-24 (Q-50).
 - [ ] One sensor laid on a bare board, before one is soldered.
-- [ ] The fab's six-layer stack-up, and the two pair widths from it (Q-53).
-- [ ] Prices and stock. None were checked, and nothing was ordered. Where to buy the bare sensor is open (Q-54).
+- [x] A six-layer stack-up that a fab lists, and the pairs' width on it: they stay as drawn, 2026-12-25 (Q-53).
+- [ ] A quote for the bare sensor. [RESTAR FRAMOS](https://www.restarframos.com/amer-en/product/image-sensors-and-vision-components/image-sensors/sony-starvis-2-imx585aamj1-c/) has it in stock, 2026-12-25 (Q-54). What the other parts
+  cost and how many there are stands in [the order list](../../order/README.md).
 - [ ] U3 and U4 against TI's own CAD file. U2 was compared on 2026-12-22 and matches in pads and pins. TI's files may not be
   published, so the footprints here stay our own drawings; the results of all boards go into `hw/lib/CHECKED.md`.
 - [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights. U1's is 2.0 mm high and the real sensor 2.62 ±0.2 mm, so the camera cell needs a deeper room for it

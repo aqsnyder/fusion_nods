@@ -45,12 +45,12 @@ def flex_sheet(page):
     g.note('Contact 1 is at the\nwearer\'s right, for\nboth cameras.', 109, 60)
 
     g.callout('LAYOUT: PAIRS\n'
-              'MIPI CSI-2: D0 to D3 and CLK, 100 ohm nominal. 0.10 mm wide at 0.30 mm pitch over the ground on L2 is 90 ohm '
+              'MIPI CSI-2: D0 to D3 and CLK, 100 ohm nominal. 0.10 mm wide at 0.30 mm pitch over the ground on L2 is 100 ohm '
               'calculated; D-PHY allows 80 to 125. Ground on both sides of every pair, no vias, no crossings: the order of the '
               'pairs is the sensor\'s own.', 8, 77, 60, 'layout')
     g.callout('LAYOUT: BUILD\n'
-              '2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG. L2 is ground and ends 3.0 mm '
-              'before each tip. Polyimide stiffener behind both rows of contacts, 0.20 mm +-0.03 in all. Three bends of 1.2 mm '
+              '2 copper layers, 18 um, on 25 um polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um on both, ENIG: '
+              '0.156 mm. L2 is ground and ends 3.0 mm before each tip. Polyimide stiffener behind both rows of contacts, 0.20 mm +-0.03 in all. Three bends of 1.2 mm '
               'radius (layer Bends).', 70, 77, 60, 'layout')
     g.callout('ASSEMBLY\n'
               'Both flexes are the same part. Form the three bends over a 1.2 mm radius before fitting. The end marked BOARD B goes '
@@ -70,8 +70,9 @@ OVERVIEW = [
 ]
 ORDERING = [
     'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 2 layer flex, see the BUILD note on the Flex sheet.',
+    G.stackups.note('camera-flex'),
     'Send the stiffener and bend drawing with the Gerbers (layers Stiffener.Back and Bends).',
-    'Ask for 90 to 100 ohm differential on the five pairs, 0.10 mm lines at 0.30 mm pitch on L1 over L2.',
+    'Controlled impedance: 100 ohm differential, five pairs (D0 to D3, CLK) on L1 over L2, 0.10 mm lines at 0.30 mm pitch.',
     'Outline at both tails: 12.0 mm +-0.05 and 0.20 mm +-0.03 thick, as Hirose\'s drawing EDC3-323714-05 asks.',
     'Do not order without Aaron\'s go-ahead.',
 ]

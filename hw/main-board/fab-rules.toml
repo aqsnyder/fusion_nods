@@ -6,7 +6,11 @@ thickness = "1.6 mm"
 finish = "ENIG"
 solder_mask = "Green, both sides"
 silkscreen = "White"
-min_track_space = "0.08 / 0.09 mm (3.1 / 3.5 mil)"
+fab_stackup = "JLC12161H-2313 (from the fab's own impedance calculator, 2026-12-25)"
+copper = "1 oz outer, 0.5 oz inner"
+impedance = "100 ohm +-10 % differential, 30 pairs (CSI_*, DSI_*): 0.09 mm tracks, 0.17 mm apart on In2, In4, In7 and In9, 0.13 mm apart on F.Cu and B.Cu. The fab may adjust the gap."
+impedance_test = "The precision test, for +-10 %. It costs extra; the free one only checks +-20 %"
+min_track_space = "0.09 / 0.09 mm (3.5 / 3.5 mil); 0.08 mm tracks in the fan-out of U1 and U2"
 
 [bom]
 no_substitution = ["TI180J484I3", "IS43LQ32256B-053BLI", "W25Q128JWPIQ", "STM32G474CEU6", "TPSM82903SISR", "TPS2121RUXR", "20682-030E-02", "FH26W-39S-0.3SHW(60)", "SG-210STF 27.0000ML3", "RG1005P-4992-B-T5", "ERA-2AEB1072X", "BLM18KG260TN1D"]
@@ -22,4 +26,4 @@ approval_required = ["TPSM82903SISR"]
 TP = "Test point: bare pad"
 
 [notes]
-remarks = "Please build to the Gerbers as sent. Vias in pads are filled and plated over. 100 ohm pairs: 0.08 mm lines, 0.09 mm gap on the signal layers."
+remarks = "Please build to the Gerbers as sent. Vias in pads are filled and plated over. Tracks of 0.08 mm are only in the fan-out of the two BGAs, U1 and U2, and, 0.24 mm long each, at eight places between the contacts of J6 and J7."

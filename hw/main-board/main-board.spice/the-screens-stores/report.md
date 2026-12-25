@@ -23,7 +23,7 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 | Start | highest at `+5V3` | 5.32 V | at most 5.5 | same | ✓ |
 | Start | lowest at `+3V3` from 0.0055 s | 3.4 V | at least 3.36 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 09:55 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 21:08 UTC (the schematic changed since).
 
 ## Start
 
@@ -214,14 +214,14 @@ A transient run from 0 to 45 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `17e6b1c6b9ace456…` |
-| Schematic commit | `7cffd119a685` |
+| Schematic checksum (SHA-256, all sheets) | `1374c0c5967f3a9d…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `ddbfcf15e0a8a0cc…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 09:58 UTC |
-| Command | `kicad-spice run --circuit stores main-board.kicad_sch` |
+| Run at | 2026-12-25 21:26 UTC |
+| Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

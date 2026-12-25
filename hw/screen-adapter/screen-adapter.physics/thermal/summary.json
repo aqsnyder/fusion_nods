@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:16:47Z",
+ "generated": "2026-12-25T20:41:35Z",
  "board": {
   "file": "screen-adapter.kicad_pcb",
-  "sha256": "09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d",
+  "sha256": "1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -32,10 +32,10 @@
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.5,
    "nodes": 29561,
-   "heat_W": 0.08661,
+   "heat_W": 0.08665,
    "parts_W": 0.075,
-   "hottest_C": 38.13,
-   "rise_K": 8.13,
+   "hottest_C": 37.95,
+   "rise_K": 7.95,
    "hottest": {
     "layer": "F.Cu",
     "x": 149.0,
@@ -43,9 +43,9 @@
     "near": "U2",
     "pad": "U2:4"
    },
-   "out_top_W": 0.04357,
-   "out_bottom_W": 0.04304,
-   "copper_W": 0.0116,
+   "out_top_W": 0.04358,
+   "out_bottom_W": 0.04307,
+   "copper_W": 0.01164,
    "rails": [
     {
      "name": "VEXT: header of the bench supply to the source jumper",
@@ -73,7 +73,7 @@
     },
     {
      "name": "GND: the cable's shell back to the bench supply",
-     "W": 9e-05,
+     "W": 0.00013,
      "current_A": 0.6,
      "copper_at_C": 45.0
     },
@@ -89,40 +89,40 @@
      "name": "U1",
      "W": 0.035,
      "pads": 7,
-     "C": 36.53,
-     "hottest_C": 37.34
+     "C": 36.8,
+     "hottest_C": 37.45
     },
     {
      "name": "U2",
      "W": 0.03,
      "pads": 5,
-     "C": 37.25,
-     "hottest_C": 38.13
+     "C": 37.22,
+     "hottest_C": 37.95
     },
     {
      "name": "D1",
      "W": 0.01,
      "pads": 2,
-     "C": 37.23,
-     "hottest_C": 37.34
+     "C": 37.21,
+     "hottest_C": 37.31
     }
    ],
    "parts": [
     {
      "ref": "U2",
-     "C": 38.13
+     "C": 37.95
     },
     {
      "ref": "U1",
-     "C": 37.33
+     "C": 37.44
     },
     {
      "ref": "D1",
-     "C": 37.32
+     "C": 37.3
     },
     {
      "ref": "R1",
-     "C": 36.93
+     "C": 37.04
     },
     {
      "ref": "R5",
@@ -130,41 +130,41 @@
     },
     {
      "ref": "C3",
-     "C": 36.48
+     "C": 36.51
     },
     {
      "ref": "R2",
-     "C": 36.26
-    },
-    {
-     "ref": "JP3",
-     "C": 36.14
+     "C": 36.4
     },
     {
      "ref": "C1",
-     "C": 36.12
+     "C": 36.27
     },
     {
      "ref": "C2",
-     "C": 36.03
+     "C": 36.2
+    },
+    {
+     "ref": "JP3",
+     "C": 36.17
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 38.07,
-    "moved_pct": -0.8
+    "hottest_C": 37.92,
+    "moved_pct": -0.4
    },
    "notes": [],
    "plot": "heat1_White_picture_without_end__on_the_bench_at_30_C.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T06:02:06Z",
+  "record": "2026-12-25T06:16:47Z",
   "board_changed": true,
   "heat": [
    {
     "name": "White picture without end, on the bench at 30 C",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 38.13,
     "was_rise_K": 8.13,
     "was_status": "ok"

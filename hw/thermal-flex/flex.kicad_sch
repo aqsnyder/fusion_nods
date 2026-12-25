@@ -3078,10 +3078,10 @@
 		)
 		(uuid "2ad5b52d-1af6-556c-9ebb-170d808283c9")
 	)
-	(text_box "LAYOUT: BUILD\n2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG. L1: signals 0.10 mm wide (46 ohm calculated). L2: ground, ends 3.0 mm before\nthe tip. FR4 stiffener 0.3 mm behind all parts, polyimide stiffener behind the contacts for 0.20 mm +-0.03 in all. Three bends of 1.2 mm radius (layer Bends)."
+	(text_box "LAYOUT: BUILD\n2 copper layers, 18 um, on 25 um polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um on both, ENIG: 0.156 mm. L1: signals 0.10 mm wide, 53 ohm, the USB\npair 0.12 mm. L2: ground, ends 3.0 mm before the tip. FR4 stiffener 0.3 mm behind all parts, polyimide stiffener behind the contacts for 0.20 mm +-0.03 in all. Three\nbends of 1.2 mm radius (layer Bends)."
 		(exclude_from_sim no)
 		(at 195.58 195.58 0)
-		(size 175.26 8.77)
+		(size 175.26 10.83)
 		(margins 1 1 1 1)
 		(stroke
 			(width 0.9)

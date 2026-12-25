@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T13:25:57Z",
+ "generated": "2026-12-25T20:42:09Z",
  "board": {
   "file": "camera-flex.kicad_pcb",
-  "sha256": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "sha256": "99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "camera-flex.physics.toml",
   "sha256": "4e5337bda7766c89a49d603b10714b87359527c1e34709130417ac053691e65a"
  },
- "command": "kicad-physics all camera-flex.kicad_pcb",
+ "command": "kicad-physics returns camera-flex.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
@@ -66,5 +66,12 @@
   "plots": [
    "returns_F_Cu.png"
   ]
+ },
+ "returns_since": {
+  "record": "2026-12-22T13:25:57Z",
+  "board_changed": true,
+  "new": [],
+  "gone": [],
+  "was_listed": 0
  }
 }

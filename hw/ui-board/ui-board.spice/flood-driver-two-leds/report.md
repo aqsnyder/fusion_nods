@@ -15,15 +15,15 @@ Placeholder models: J2 (78171-5006): the LEDs on the cable, fitted to 1.55 V typ
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
 | Start and stop, 7.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 4.9 mV | at most 0.02 | +149.6 % | ✓ |
-| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 102 mV | at most 0.14 | +1.7 % | ✓ |
-| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | -0.3 % | ✓ |
+| Start and stop, 7.4 V, typical LEDs | peak to peak at `U1.1` from 0.0012 s to 0.0015 s | 4.9 mV | at most 0.02 | same | ✓ |
+| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` | 102 mV | at most 0.14 | same | ✓ |
+| Start and stop, 7.4 V, typical LEDs | highest at `U1.1` from 0.0016 s to 0.002 s | 1.64 mV | at most 0.005 | same | ✓ |
 | Empty pack 6.0 V, highest LED voltage | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 101 mV | at most 0.14 | +1.0 % | ✓ |
+| Empty pack 6.0 V, highest LED voltage | highest at `U1.1` | 101 mV | at most 0.14 | same | ✓ |
 | Full pack 8.4 V, typical LEDs | mean at `U1.1` from 0.0012 s to 0.0015 s | 99 mV | 0.096 to 0.102 | same | ✓ |
-| Full pack 8.4 V, typical LEDs | highest at `U1.1` | 101 mV | at most 0.14 | +1.2 % | ✓ |
+| Full pack 8.4 V, typical LEDs | highest at `U1.1` | 101 mV | at most 0.14 | same | ✓ |
 
-5 results moved since the record of 2026-12-24 11:05 UTC (the schematic and the models changed since).
+Nothing has moved since the record of 2026-12-25 09:04 UTC (the schematic changed since).
 
 ## Start and stop, 7.4 V, typical LEDs
 
@@ -92,14 +92,14 @@ A transient run from 0 to 1.5 ms. Sources for this run: `+BATT` = 8.4.
 |  |  |
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `c1b5a989f68b5335…` |
-| Schematic commit | `7cffd119a685` |
+| Schematic checksum (SHA-256, all sheets) | `ac7f1ffbf84ccb1d…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `5963232e19acc9e1…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 09:04 UTC |
+| Run at | 2026-12-25 20:58 UTC |
 | Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

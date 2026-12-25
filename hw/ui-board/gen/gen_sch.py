@@ -24,6 +24,7 @@ HW = os.path.normpath(os.path.join(BOARD, '..'))
 sys.path.insert(0, os.path.join(HW, 'tools'))
 import frontpages as F  # noqa: E402
 import schdraw as D  # noqa: E402
+import stackups  # noqa: E402
 
 PROJECT = 'ui-board'
 LIB = os.path.join(HW, 'lib', 'lib_sym')
@@ -488,7 +489,8 @@ OVERVIEW = [
     '- Requirements and open questions: LL-6 and MEC, docs/low-light.md, docs/boards.md, hw/ui-board/README.md.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.0 mm, 1 oz, ENIG.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.0 mm, ENIG.',
+    stackups.note(PROJECT),
     'Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}',
     'Parts on both sides. Smallest passive 0402, finest pitch 0.5 mm (J1).',
     'Do not order without Aaron\'s go-ahead.',

@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(HW, 'tools'))
 sys.path.insert(0, HERE)
 import frontpages as F  # noqa: E402
 import schdraw as D  # noqa: E402
+import stackups  # noqa: E402
 import design as X  # noqa: E402
 
 PROJECT = 'thermal-adapter'
@@ -484,7 +485,9 @@ OVERVIEW = [
     '- Requirements, decisions and open questions: docs/thermal.md, docs/boards.md, hw/thermal-adapter/README.md.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.6 mm, 1 oz outer, ENIG.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.6 mm, ENIG.',
+    stackups.note(PROJECT),
+    'Controlled impedance: 90 ohm differential, one pair (USB_D_P, USB_D_N) on the top layer over L2.',
     'Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}',
     'J1 (0.4 mm pitch) and U1 need a stencil; the rest is 0402 and larger.',
     'Not fitted by the fab: JP1 to JP3 (headers, by hand). JP4 and JP5 are copper bridges.',

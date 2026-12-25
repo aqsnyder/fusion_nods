@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T13:05:00Z",
+ "generated": "2026-12-25T21:04:04Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
+  "sha256": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "620a6a601a4806588c2efbff044f4f56b1a8e997",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -57,19 +57,19 @@
     "layer": "F.Cu",
     "net": "GND",
     "pieces": 2,
-    "mm2": 187.8
+    "mm2": 190.7
    },
    {
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 473.8
+    "mm2": 478.1
    },
    {
     "layer": "In2.Cu",
     "net": "+1V8",
     "pieces": 2,
-    "mm2": 255.2
+    "mm2": 258.4
    },
    {
     "layer": "In2.Cu",
@@ -81,13 +81,13 @@
     "layer": "In2.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 86.4
+    "mm2": 86.5
    },
    {
     "layer": "In3.Cu",
     "net": "+1V1",
     "pieces": 1,
-    "mm2": 238.9
+    "mm2": 240.1
    },
    {
     "layer": "In3.Cu",
@@ -99,13 +99,13 @@
     "layer": "In4.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 473.8
+    "mm2": 478.1
    },
    {
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 3,
-    "mm2": 251.6
+    "mm2": 254.7
    }
   ],
   "findings": [],
@@ -137,7 +137,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T12:58:44Z",
+  "record": "2026-12-25T20:40:18Z",
   "board_changed": true,
   "new": [],
   "gone": [],

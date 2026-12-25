@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T09:57:12Z",
+ "generated": "2026-12-25T20:59:11Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "722711b2c178072500ae282f2dbe7b31517a113f0ed0b5549bbed73ac2f136b1",
+  "sha256": "4b288f08aebb11b42d7a8f67951d7da9dec1132b6dd344de5ffa5c73bec3bdee",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,8 +20,8 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -31,7 +31,7 @@
  "models_sha256": "766ef1ac868c9617481a2d5ac7b6fff906b4092041834a554e06a45cb4d08ac5",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run --circuit 'Pod cable pulled' display-board.kicad_sch",
+ "command": "kicad-spice run display-board.kicad_sch",
  "circuit": "Pod cable pulled, lowest cable voltage",
  "status": "ok",
  "passed": true,
@@ -226,7 +226,7 @@
      "value": 1.78221049,
      "unit": "V",
      "passed": true,
-     "since": "-0.1 %"
+     "since": "same"
     },
     {
      "probe": "SCR_RESET",
@@ -236,7 +236,7 @@
      "value": 1.90565709e-12,
      "unit": "V",
      "passed": true,
-     "since": "-100.0 %"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -247,7 +247,7 @@
      "value": -4.04004247,
      "unit": "V",
      "passed": true,
-     "since": "+0.1 %"
+     "since": "same"
     },
     {
      "probe": "AVEE",
@@ -257,7 +257,7 @@
      "value": -0.004117632,
      "unit": "V",
      "passed": true,
-     "since": "+0.4 %"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -300,7 +300,7 @@
      "value": 2.88875033,
      "unit": "V",
      "passed": true,
-     "since": "-0.1 %"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -324,12 +324,10 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T09:30:31Z",
+  "record": "2026-12-25T09:57:12Z",
   "changed": [
-   "the schematic",
-   "the sidecar",
-   "the models"
+   "the schematic"
   ],
-  "moved": 5
+  "moved": 0
  }
 }

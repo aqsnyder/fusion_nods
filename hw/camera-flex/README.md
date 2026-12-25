@@ -10,12 +10,12 @@ ground plane, no parts.
 | | |
 |---|---|
 | Size | 12.0 x 25.1 mm flat |
-| Build | 2 copper layers, 18 um, on 50 um polyimide, coverlay 12.5 + 15 um on both faces, ENIG: 0.14 mm |
+| Build | [PCBWay's flex build no. 4](../tools/stackups.py) (D-116): 2 copper layers, 18 um, on 25 um of polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um on both, ENIG: 0.156 mm |
 | Stiffeners, on the back | Polyimide behind both rows of contacts, for 0.20 mm +-0.03 in all |
 | Fab profile | `pcbway-flex` (0.1 mm track and gap, 0.4/0.2 mm vias) |
-| Impedance | *91 ohm* for the five pairs, calculated for 0.10 mm lines at 0.30 mm pitch. MIPI D-PHY allows 80 to 125 |
+| Impedance | *101 ohm* for the five pairs, 0.10 mm lines at 0.30 mm pitch. MIPI D-PHY allows 80 to 125 |
 | Checks (2026-12-22) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
-| kicad-physics, [records](camera-flex.physics) | 8 mV lost in the camera's supply at 0.3 A and 1 mV in its return. 61 °C at most in air of 60 °C. The five pairs are 91 Ω over 19 of 20 mm |
+| kicad-physics, [records](camera-flex.physics) | 8 mV lost in the camera's supply at 0.3 A and 1 mV in its return. 61 °C at most in air of 60 °C. The five pairs are 101 Ω over 19 of 20 mm |
 | kicad-spice | Not needed: it carries no parts, only copper from one connector to the other |
 | kicad-assembly, [drawing](assembly) | One drawing with the contacts and where they go. No part is fitted |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
@@ -36,7 +36,7 @@ starts right at the end of the stiffener, so form it over a 2.4 mm pin before fi
 ## Before an order
 
 - [ ] Fold a paper or bare polyimide copy into the printed housing: length, bend positions, room at both connectors (Q-71).
-- [ ] Ask the fab for the stack-up it will really use, and for 90 to 100 ohm on the five pairs.
+- [ ] Have PCBWay confirm the build and 100 ohm on the five pairs. JLCPCB [doesn't control impedance on flexes](https://jlcpcb.com/capabilities/flex-pcb-capabilities).
 - [ ] Hirose advises against copper on both sides of the flex next to an FH26. The ground on the back therefore ends 3.0 mm before each
       tip. Ask Hirose, or try it, whether that is enough.
 

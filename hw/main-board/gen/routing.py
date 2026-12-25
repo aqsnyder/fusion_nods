@@ -10,6 +10,7 @@ import pcbnew
 
 import design
 import place as P
+import widen
 
 Y = sys.modules['__main__']                                 # layout.py, which runs this ('import layout' finds board C's)
 
@@ -575,7 +576,7 @@ def answer(work):
         if (n, round(x, 2), round(y, 2)) not in seen:
             seen.add((n, round(x, 2), round(y, 2)))
             once.append((n, x, y))
-    return once, tracks, left
+    return once, widen.wider(tracks, fixed['pads'], once), left
 
 
 POWER_LAYERS = 2
@@ -585,6 +586,7 @@ def power(work):
     """The router's second task: join the vias of each supply on the two middle layers, before the planes are cut."""
     vias, tracks, left = answer(work)
     vias, tracks = needed(work, *eased(work, vias, tracks))
+    tracks = widen.spread(tracks, vias, json.load(open(os.path.join(work, 'fixed.json')))['pads'], Y.outline_poly(), len(SIG))
     with open(os.path.join(work, 'final.json'), 'w') as f:
         json.dump([vias, tracks, left], f)
     lines = ['area -46.5 -12.2 46.5 12.2 %g' % GRID, 'layers 2 1 1']
@@ -765,7 +767,7 @@ def report(tracks):
     for p, n in pairs().values():
         if p.startswith('CSI_') and p in length:                 # the rear contact's track passes under the connector; on the flex its
             length[p] -= 1.4 + 1.475                             # line is shorter by as much
-    ps = 6.6                                                     # per millimetre at a dielectric constant of 3.9
+    ps = 7.0                                                     # per millimetre at a dielectric constant of 4.4
     rows = []
     worst = max((abs(length[p] - length[n]), k) for k, (p, n) in pairs().items() if p in length and n in length)
     rows.append('largest difference inside a pair: %.2f mm, %.1f ps (%s)' % (worst[0], worst[0] * ps, worst[1]))

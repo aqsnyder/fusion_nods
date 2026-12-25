@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(general
-		(thickness 0.141)
+		(thickness 0.156)
 		(legacy_teardrops no)
 	)
 	(paper "A4")
@@ -50,7 +50,7 @@
 				(color "Yellow")
 				(thickness 0.0275)
 				(material "Polyimide coverlay")
-				(epsilon_r 3.2)
+				(epsilon_r 3.5)
 				(loss_tangent 0.02)
 			)
 			(layer "F.Cu"
@@ -59,10 +59,10 @@
 			)
 			(layer "dielectric 1"
 				(type "core")
-				(thickness 0.05)
-				(material "Polyimide")
-				(epsilon_r 3.3)
-				(loss_tangent 0.01)
+				(thickness 0.065)
+				(material "Polyimide 25 um, 20 um of glue on both faces")
+				(epsilon_r 3.5)
+				(loss_tangent 0.02)
 			)
 			(layer "B.Cu"
 				(type "copper")
@@ -73,7 +73,7 @@
 				(color "Yellow")
 				(thickness 0.0275)
 				(material "Polyimide coverlay")
-				(epsilon_r 3.2)
+				(epsilon_r 3.5)
 				(loss_tangent 0.02)
 			)
 			(layer "B.Paste"
@@ -82,8 +82,8 @@
 			(layer "B.SilkS"
 				(type "Bottom Silk Screen")
 			)
-			(copper_finish "None")
-			(dielectric_constraints no)
+			(copper_finish "ENIG")
+			(dielectric_constraints yes)
 		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
@@ -2362,14 +2362,14 @@
 		(uuid "71b821e0-10cb-5a88-af17-148b46ce19c4")
 	)
 	(gr_line
-		(start 132.5 113.68)
-		(end 147.5 113.68)
+		(start 132.5 113.67)
+		(end 147.5 113.67)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "User.2")
-		(uuid "8069868c-1011-5c6e-9fe4-a33db59eca53")
+		(uuid "7f0de7a7-8b76-5543-a178-43c62167def9")
 	)
 	(gr_line
 		(start 132.5 115.68)
@@ -2382,14 +2382,14 @@
 		(uuid "124c91e6-bd2f-53b2-a614-995108b6deaa")
 	)
 	(gr_line
-		(start 132.5 119.66)
-		(end 147.5 119.66)
+		(start 132.5 119.65)
+		(end 147.5 119.65)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(layer "User.2")
-		(uuid "4a2f2389-3e31-5bd2-955c-85ed1996366c")
+		(uuid "b5933a31-21c1-55ea-8fb6-fd104200c86a")
 	)
 	(gr_line
 		(start 132.5 121.66)
@@ -2500,10 +2500,10 @@
 			)
 		)
 	)
-	(gr_text "2 LAYER FLEX: 18 um COPPER, 50 um POLYIMIDE CORE,"
+	(gr_text "2 LAYER FLEX, 0.156 mm: 18 um COPPER ON 25 um POLYIMIDE"
 		(at 148 107 0)
 		(layer "Dwgs.User")
-		(uuid "f3754588-2d7f-59a1-baf8-af385597ff0f")
+		(uuid "282d0199-e68d-573d-9e1f-e9b79847f3a6")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -2512,10 +2512,10 @@
 			(justify left)
 		)
 	)
-	(gr_text "COVERLAY 12.5 + 15 um ON BOTH FACES, ENIG"
+	(gr_text "WITH 20 um OF GLUE ON EACH FACE, COVERLAY 12.5 + 15 um, ENIG"
 		(at 148 108.4 0)
 		(layer "Dwgs.User")
-		(uuid "d4d0eeb0-a76a-58e7-bc26-88e12fb20872")
+		(uuid "ebb7ce76-a491-5b2d-8e5e-739df56ea8a4")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -2585,9 +2585,9 @@
 		)
 	)
 	(gr_text "BEND 2: 90 deg away from this face, R 1.2 mm"
-		(at 148 114.68 0)
+		(at 148 114.675 0)
 		(layer "User.2")
-		(uuid "e84bd5b2-8deb-5f7e-935d-b980b46d2af4")
+		(uuid "b7802320-6ba9-5cec-bbf0-e452d2cea37d")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -2597,9 +2597,9 @@
 		)
 	)
 	(gr_text "BEND 3: 90 deg toward this face, R 1.2 mm"
-		(at 148 120.66 0)
+		(at 148 120.655 0)
 		(layer "User.2")
-		(uuid "c36d00f0-0380-5b05-9e63-6a0c4f359b61")
+		(uuid "76424761-417f-509b-a896-a6475d451899")
 		(effects
 			(font
 				(size 0.8 0.8)

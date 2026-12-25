@@ -3,13 +3,14 @@
 
 [spec]
 layers = 2
-thickness = "0.14 mm flexible, 0.20 mm +-0.03 at the contacts, 0.3 mm FR4 stiffener behind J1 (layers Stiffener.Back and Bends)"
+thickness = "0.156 mm flexible, 0.20 mm +-0.03 at the contacts, 0.3 mm FR4 stiffener behind J1 (layers Stiffener.Back and Bends)"
+fab_stackup = "FPC 2 layers, no. 4 (the fab's own list, 2026-12-25): 18 um copper on 25 um polyimide with 20 um of glue on each face, coverlay 12.5 + 15 um"
 min_track_space = "0.10 / 0.10 mm"
 finish = "ENIG"
 solder_mask = "Yellow polyimide coverlay, both sides"
 silkscreen = "White, front only"
 min_hole = "0.2 mm finished"
-impedance = "90 ohm differential on F.Cu over B.Cu, one pair (USB_D_P, USB_D_N: 0.10 mm tracks, 0.30 mm pitch). The fab may adjust the width."
+impedance = "90 ohm differential on F.Cu over B.Cu, one pair (USB_D_P, USB_D_N: 0.12 mm tracks, 0.30 mm pitch). The fab may adjust the width."
 
 [bom]
 no_substitution = ["DF40C-80DS-0.4V(51)"]

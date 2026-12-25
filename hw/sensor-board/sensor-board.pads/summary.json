@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "sensor-board.kicad_pcb": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
+  "sensor-board.kicad_pcb": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
   "sensor-board.physics.toml": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd",
   "sensor-board.pads.toml": "0bb75dce9ce0b64fe31f0bc1764f51281f1cb15fb9d68b3299dceaf5984defb8"
  },
@@ -25,7 +25,7 @@
      ],
      "mm": 0.1,
      "W_mK": 0.375,
-     "through_W": 0.321
+     "through_W": 0.324
     },
     {
      "side": "top",
@@ -37,7 +37,7 @@
      ],
      "mm": 0.1,
      "W_mK": 0.375,
-     "through_W": 0.345
+     "through_W": 0.336
     },
     {
      "side": "top",
@@ -49,7 +49,7 @@
      ],
      "mm": 0.1,
      "W_mK": 0.375,
-     "through_W": 0.17
+     "through_W": 0.176
     },
     {
      "side": "top",
@@ -61,12 +61,12 @@
      ],
      "mm": 0.1,
      "W_mK": 0.375,
-     "through_W": 0.167
+     "through_W": 0.169
     }
    ],
    "through": [],
-   "hottest_C": 90.3,
-   "rise_K": 15.3,
+   "hottest_C": 89.3,
+   "rise_K": 14.3,
    "hottest": {
     "layer": "B.Cu",
     "x": 129.5,
@@ -76,43 +76,43 @@
    "parts": [
     {
      "ref": "U4",
-     "C": 89.9
+     "C": 88.9
     },
     {
      "ref": "C69",
-     "C": 85.8
-    },
-    {
-     "ref": "U2",
-     "C": 84.8
-    },
-    {
-     "ref": "U1",
-     "C": 84.3
-    },
-    {
-     "ref": "FB1",
      "C": 84.2
     },
     {
-     "ref": "L1",
-     "C": 83.6
+     "ref": "U2",
+     "C": 83.1
     },
     {
-     "ref": "C70",
+     "ref": "FB1",
      "C": 82.7
     },
     {
-     "ref": "R15",
-     "C": 81.1
+     "ref": "U1",
+     "C": 82.6
+    },
+    {
+     "ref": "C70",
+     "C": 82.1
+    },
+    {
+     "ref": "L1",
+     "C": 82.0
     },
     {
      "ref": "C1",
-     "C": 80.8
+     "C": 80.6
+    },
+    {
+     "ref": "C22",
+     "C": 80.6
     },
     {
      "ref": "C2",
-     "C": 80.8
+     "C": 80.6
     }
    ],
    "max_C": 105.0,
@@ -120,73 +120,73 @@
     {
      "ref": "U1",
      "part": "IMX585AAMJ1-C",
-     "C": 84.3,
+     "C": 82.6,
      "max_C": 85.0
     },
     {
      "ref": "J1",
      "part": "FH26W-39S-0.3SHW(60)",
-     "C": 79.8,
+     "C": 79.4,
      "max_C": 85.0
     },
     {
      "ref": "C69",
      "part": "GRM155C80J106ME11D",
-     "C": 85.8,
+     "C": 84.2,
      "max_C": 105.0
     },
     {
      "ref": "C22",
      "part": "GRM155C80J106ME11D",
-     "C": 80.7,
-     "max_C": 105.0
-    },
-    {
-     "ref": "C4",
-     "part": "GRM155C80J475MEAAD",
-     "C": 80.7,
+     "C": 80.6,
      "max_C": 105.0
     },
     {
      "ref": "C18",
      "part": "GRM155C80J106ME11D",
-     "C": 80.7,
+     "C": 80.6,
      "max_C": 105.0
     },
     {
      "ref": "C20",
      "part": "GRM155C80J106ME11D",
-     "C": 80.6,
+     "C": 80.5,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C4",
+     "part": "GRM155C80J475MEAAD",
+     "C": 80.5,
      "max_C": 105.0
     },
     {
      "ref": "C15",
      "part": "GRM155C80J106ME11D",
-     "C": 80.5,
-     "max_C": 105.0
-    },
-    {
-     "ref": "C10",
-     "part": "GRM155C80J106ME11D",
-     "C": 80.5,
+     "C": 80.4,
      "max_C": 105.0
     },
     {
      "ref": "C30",
      "part": "GRM155C80J106ME11D",
-     "C": 80.5,
+     "C": 80.4,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C10",
+     "part": "GRM155C80J106ME11D",
+     "C": 80.3,
      "max_C": 105.0
     },
     {
      "ref": "C63",
      "part": "CL10X226MQ8QRWC",
-     "C": 79.8,
+     "C": 79.5,
      "max_C": 105.0
     },
     {
      "ref": "C64",
      "part": "GRM188C81C106MA73D",
-     "C": 79.6,
+     "C": 79.4,
      "max_C": 105.0
     }
    ],

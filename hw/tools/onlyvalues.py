@@ -24,12 +24,19 @@ def plain(raw):
 
 
 def shape(raw):
-    """All that a board's 3D model is made from: its thickness and outline, and each component with its place, its pads and holes and its
-    3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane."""
+    """All that a board's 3D model is made from, but for its thickness: the outline, and each component with its place, its pads and
+    holes and its 3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane."""
     of_a_pad = r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+) [^\n]*\)(?=\n)'
     blocks = re.split(r'\n\t(?=\()', plain(raw))
     return sorted(re.sub(of_a_pad, '', b) for b in blocks
-                  if b.startswith(('(general', '(footprint')) or (b.startswith('(gr_') and '(layer "Edge.Cuts")' in b))
+                  if b.startswith('(footprint') or (b.startswith('(gr_') and '(layer "Edge.Cuts")' in b))
+
+
+def thickness(raw):
+    """What a board's layers add up to, mm: KiCad draws it as thick as that."""
+    text = raw.decode()
+    layers = re.search(r'\n\t\t\(stackup(.*?)\n\t\t\)', text, re.S)
+    return sum(float(t) for t in re.findall(r'\(thickness ([\d.]+)', layers[1] if layers else text))
 
 
 def git(*what):
@@ -43,6 +50,9 @@ def refused(path, made_from, same=plain):
     old = next((raw for raw in versions if made_from(raw)), None)
     if old is None:
         return "the board it was made from isn't in git's history"
-    if same(old) != same((ROOT / path).read_bytes()):
+    new = (ROOT / path).read_bytes()
+    if same(old) != same(new):
         return 'more than %s has changed' % ('values and part numbers' if same is plain else 'copper, print, values and part numbers')
+    if abs(thickness(old) - thickness(new)) > 0.1:              # less than that no picture shows
+        return 'it is %.2f mm thick now, not %.2f' % (thickness(new), thickness(old))
     return None

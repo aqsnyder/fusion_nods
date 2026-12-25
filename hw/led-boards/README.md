@@ -17,7 +17,7 @@ spot board behind a 10 mm lens (LL-6, D-34). Board F drives them. One KiCad file
 | kicad-physics, [records](led-boards.physics) | 0.9 mV at most lost in any track at 0.94 A. Temperature: see Heat below |
 | kicad-spice | Not needed: the three LEDs and the thermistor are part of [board F's simulation](../ui-board/README.md#simulation) |
 | kicad-assembly, [drawings](assembly) | One drawing, 8 times enlarged, and the pick list: three LEDs and one thermistor |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the JLCPCB package from the commit with no failed check. One warning stays: no LCSC numbers for the four parts, so JLCPCB would need them consigned |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number, which counts only if JLCPCB fits the parts too |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: the LED's maker offers no KiCad file |
 
 ## Wires

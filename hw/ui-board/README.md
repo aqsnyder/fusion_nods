@@ -11,13 +11,13 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 |---|---|
 | Size | 25.6 x 23.1 mm, 4 layers, 1.0 mm, from `mechanical/ecad/ui-board_*` (Onshape v0.3) |
 | Layers | Outer side: buttons, their filters, fuse, bulk capacitors. L2 battery plane with a few signals, L3 solid ground. Inner side: drivers, logic, J1, J2 |
-| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
+| Fab | [JLCPCB's JLC04101H-3313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard` |
 | Checks (2026-12-25) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
-| `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84* of 85 °C: see Heat below |
+| `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84.5* of 85 °C: see Heat below |
 | kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the PCBWay package from the commit with no failed check |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: only J2 is not in KiCad's own library, and no vendor file for its 6-way version was found |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -92,7 +92,7 @@ how stable TI's own control loop is.
   is *about 70 °C* against a 45 °C housing, and *about 77 °C* if the pad works half as well as assumed.
   **Fit the pad, or keep the light well below full time.**
   On the hottest day, 49 °C in still air, the program holds both lights to [about half their power](../../docs/firmware.md#what-it-does-by-itself), and the housing stands at *78 °C*. U1 then comes to
-  *92 °C*, and the drivers' capacitors, made for 85, to *84* ([`padheat.py`](../tools/padheat.py)). At full power they would pass it.
+  *92 °C*, and the drivers' capacitors, made for 85, to *84.5* ([`padheat.py`](../tools/padheat.py)). At full power they would pass it.
 - **Eye safety.** The current limit is not an exposure limit. The IEC 62471 check needs the final LED and lens.
 
 ## Possible sources

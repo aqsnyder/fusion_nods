@@ -22,46 +22,46 @@
 <text x="144" y="29" fill="#666666" text-anchor="start">the wiring's share, a tenth of a bit</text>
 <circle cx="460.0" cy="24" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="473" y="29" fill="#666666" text-anchor="start">one lane, the middle of its P and N</text>
-<circle cx="386.0" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="430.4" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="368.2" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="343.8" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="387.2" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="373.4" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="427.6" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="344.4" cy="77" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="333" y="82" fill="#191919" text-anchor="end">D0</text>
 <text x="12" y="82" fill="#191919" text-anchor="start">Left camera</text>
 <text x="690" y="82" fill="#191919" text-anchor="start">28 of 56 ps</text>
-<circle cx="393.0" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="379.8" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="434.4" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="467.6" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="479" y="120" fill="#191919" text-anchor="start">D2</text>
+<circle cx="399.0" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="378.8" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="430.2" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="479.0" cy="115" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="490" y="120" fill="#191919" text-anchor="start">D2</text>
 <text x="12" y="120" fill="#191919" text-anchor="start">Right camera</text>
-<text x="690" y="120" fill="#191919" text-anchor="start">34 of 56 ps</text>
-<circle cx="349.8" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="323.4" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="300.8" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="527.0" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="538" y="158" fill="#191919" text-anchor="start">D2</text>
+<text x="690" y="120" fill="#191919" text-anchor="start">40 of 56 ps</text>
+<circle cx="348.4" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.8" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="300.6" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="538.2" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="549" y="158" fill="#191919" text-anchor="start">D2</text>
 <text x="12" y="158" fill="#191919" text-anchor="start">Left screen, port 1</text>
-<text x="690" y="158" fill="#191919" text-anchor="start">64 of 111 ps</text>
-<circle cx="398.8" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="375.6" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="273.6" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="248.8" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="238" y="196" fill="#191919" text-anchor="end">D3</text>
+<text x="690" y="158" fill="#191919" text-anchor="start">69 of 111 ps</text>
+<circle cx="395.8" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="373.2" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="264.6" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="240.4" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="229" y="196" fill="#191919" text-anchor="end">D3</text>
 <text x="12" y="196" fill="#191919" text-anchor="start">Left screen, port 2</text>
-<text x="690" y="196" fill="#191919" text-anchor="start">76 of 111 ps</text>
-<circle cx="397.8" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="397.0" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="432.4" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="535.8" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="547" y="234" fill="#191919" text-anchor="start">D3</text>
+<text x="690" y="196" fill="#191919" text-anchor="start">80 of 111 ps</text>
+<circle cx="398.0" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="394.4" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="432.6" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="543.6" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="555" y="234" fill="#191919" text-anchor="start">D3</text>
 <text x="12" y="234" fill="#191919" text-anchor="start">Right screen, port 1</text>
-<text x="690" y="234" fill="#191919" text-anchor="start">68 of 111 ps</text>
-<circle cx="409.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="370.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="459.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="485.2" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="496" y="272" fill="#191919" text-anchor="start">D3</text>
+<text x="690" y="234" fill="#191919" text-anchor="start">72 of 111 ps</text>
+<circle cx="410.0" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="370.8" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="463.4" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="489.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="501" y="272" fill="#191919" text-anchor="start">D3</text>
 <text x="12" y="272" fill="#191919" text-anchor="start">Right screen, port 2</text>
-<text x="690" y="272" fill="#191919" text-anchor="start">43 of 111 ps</text>
+<text x="690" y="272" fill="#191919" text-anchor="start">45 of 111 ps</text>
 </svg>

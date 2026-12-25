@@ -446,7 +446,8 @@ OVERVIEW = [
     '- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md.',
 ]
 ORDERING = [
-    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.2 mm, 1 oz, ENIG.',
+    'Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.2 mm, ENIG.',
+    G.stackups.note('battery-board'),
     'Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}',
     'Parts on both sides. U1 to U3, Q1 and Q2 have pads under the body: stencil and hot air or an oven.',
     'By hand after assembly: cell wires W1 to W3, thermistors TH1 and TH2.',

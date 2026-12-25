@@ -21,12 +21,13 @@ current_A = 1.03
 max_drop_mV = 12
 
 # 90 ohm all the way down the flex. Off the target are the 4.7 mm at the core's connector, where the two lines come from the odd
-# row on the back and are not yet beside each other: too short to matter at 480 Mbit/s.
+# row on the back and are not yet beside each other, and some tenths of a millimetre beside vias, where both are narrower: too
+# short to matter at 480 Mbit/s.
 [[line]]
 name = "USB pair"
 pair = ["USB_D_P", "USB_D_N"]
 ohm = 90
-allow_mm = 5.0
+allow_mm = 5.5
 
 [[line]]
 name = "Pixel clock"

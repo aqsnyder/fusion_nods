@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T00:35:16Z",
+ "generated": "2026-12-25T20:58:22Z",
  "schematic": {
   "file": "thermal-flex.kicad_sch",
-  "sha256": "d756d91e9c66b6f53c7634102b87fb602fe0e41973a3dc8cdf69a7247d1cc2c8",
+  "sha256": "4bc84416a0633994df498e2d4091faaf0c0feb7f2971ca2f93ff3617241d7902",
   "files": [
    "thermal-flex.kicad_sch",
    "flex.kicad_sch",
@@ -17,8 +17,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -66,7 +66,7 @@
      "value": 1.83272727,
      "unit": "V",
      "passed": true,
-     "since": "+1.2 %"
+     "since": "same"
     },
     {
      "probe": "R3.2",
@@ -76,7 +76,7 @@
      "value": 1.83272727,
      "unit": "V",
      "passed": true,
-     "since": "+1.2 %"
+     "since": "same"
     }
    ],
    "voltages": {
@@ -142,11 +142,10 @@
   }
  ],
  "since": {
-  "record": "2026-12-24T11:08:19Z",
+  "record": "2026-12-25T00:35:16Z",
   "changed": [
-   "the schematic",
-   "the sidecar"
+   "the schematic"
   ],
-  "moved": 2
+  "moved": 0
  }
 }

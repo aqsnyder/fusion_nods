@@ -6,10 +6,10 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 
 | Loop | L (nH) | Limit (nH) | R (mΩ) | Area (mm²) | Result |
 |---|---|---|---|---|---|
-| 3V3 buck: U1 VIN-GND, input cap C4 (10u 0603) | 1.3 | 3 | 8 | 3.6 | ok |
-| 3V3 buck: U1 VIN-GND, bulk input cap C5 (22u 0805) | 1.5 | – | 8 | 3.2 | measured |
+| 3V3 buck: U1 VIN-GND, input cap C4 (10u 0603) | 1.3 | 3 | 9 | 3.6 | ok |
+| 3V3 buck: U1 VIN-GND, bulk input cap C5 (22u 0805) | 1.5 | – | 10 | 3.2 | measured |
 
-No loop has moved since the record of 2026-12-25 00:32 UTC (same board file).
+No loop has moved since the record of 2026-12-25 20:36 UTC (same board file).
 
 ## 3V3 buck: U1 VIN-GND, input cap C4 (10u 0603)
 
@@ -24,11 +24,11 @@ No loop has moved since the record of 2026-12-25 00:32 UTC (same board file).
 | Nets | `+5V`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 7.5 mm around the loop's pads (18.2 x 16.6 mm) |
-| Model | 5598 filaments, kept as `inputs/loop1_3V3_buck__U1_VIN_GND__input_cap_C4__10u_0603.inp` |
+| Model | 5471 filaments, kept as `inputs/loop1_3V3_buck__U1_VIN_GND__input_cap_C4__10u_0603.inp` |
 | Area the current encloses | 3.6 mm² (2.9 flat on the board, 2.2 standing between the layers) |
 
-- 2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
-- 10 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
+- 3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
+- 9 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 - the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 7.5 mm round the loop's pads: set margin = 7.5 on this loop to start there
 
 ## 3V3 buck: U1 VIN-GND, bulk input cap C5 (22u 0805)
@@ -44,10 +44,10 @@ No loop has moved since the record of 2026-12-25 00:32 UTC (same board file).
 | Nets | `+5V`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (12.6 x 12.5 mm) |
-| Model | 3339 filaments, kept as `inputs/loop2_3V3_buck__U1_VIN_GND__bulk_input_cap_C5__22u_080.inp` |
+| Model | 3255 filaments, kept as `inputs/loop2_3V3_buck__U1_VIN_GND__bulk_input_cap_C5__22u_080.inp` |
 | Area the current encloses | 3.2 mm² (2.3 flat on the board, 2.3 standing between the layers) |
 
-- 2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
+- 3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 7 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 - the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there
 
@@ -56,14 +56,14 @@ No loop has moved since the record of 2026-12-25 00:32 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e` |
-| Board commit | `747efcc8d580813a6629667b46d17612187a9612` |
+| Board checksum (SHA-256) | `70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `96888095346a7d3d…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `2e0a97f0683c897a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics loops thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-25 00:43:00 UTC |
+| Run at | 2026-12-25 20:52:09 UTC |
 
 ## Reader notes
 

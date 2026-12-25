@@ -11,15 +11,15 @@ in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still 
 
 | | |
 |---|---|
-| Size | 56.0 × 15.2 mm, 4 layers, 1.2 mm, 1 oz; two holes at x = ±25 mm, from `mechanical/ecad/battery-board_*` |
+| Size | 56.0 × 15.2 mm, 4 layers, 1.2 mm; two holes at x = ±25 mm, from `mechanical/ecad/battery-board_*` |
 | Layers | L1 charger, output and connectors, L2 solid ground, L3 supply planes and the gauge bus, L4 cell wires, fuse, protection |
-| Fab profile | `pcbway-standard`. Also passes `jlcpcb-multilayer` |
+| Fab | [JLCPCB's JLC041211-3313](../tools/stackups.py), 1 oz of copper outside **and inside** (D-116). Rules `jlcpcb-multilayer`. Also passes `pcbway-standard` |
 | Parts | 63 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the two leaded thermistors, TH1 and TH2 |
 | Checks (2026-12-25) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass |
 | Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
 | Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
 | Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |
-| Trial fab package (PCBWay, `fab-rules.toml`) | Every check passes, BOM included, since `kicad-fab-package` 0.3.0, which takes the USB-C socket's slotted pads. Not committed |
+| Trial fab package (JLCPCB, `fab-rules.toml`) | Every check passes, BOM included, since `kicad-fab-package` 0.3.0, which takes the USB-C socket's slotted pads. Two warnings stay: no part has an LCSC number, and the cells' two thermistors have no 3D model. Not committed |
 
 The sheets, the board and the library parts are generated: see [`gen/README.md`](gen/README.md) before changing
 anything by hand.
@@ -132,14 +132,14 @@ Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are
 
 | Check | Result |
 |---|---|
-| Boost hot loop (PWR-4), U1 with C6 / C7 | 1.1 nH / 1.3 nH, limits 3 and 5 nH |
+| Boost hot loop (PWR-4), U1 with C6 / C7 | 0.8 nH / 1.1 nH, limits 3 and 5 nH |
 | Cell + to cable at 2.24 A, copper only | about 40 mV; the ground return adds 4 mV |
 | R24 current reading | exact: both taps leave from its own pads |
-| Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 122 °C without its own protection. It lowers the current at 120 °C, so charging slows down* |
-| Charging at 1.5 A in the pack, soft pad to the tray | *64 °C at the hottest place, between U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
-| The same on the hottest day, 49 °C outside | *78 °C. U1 comes nearest to its maker's limit, 77 of 85 °C* |
+| Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 120 °C or more without its own protection. It lowers the current at 120 °C, so charging slows down* |
+| Charging at 1.5 A in the pack, soft pad to the tray | *62 °C at the hottest place, between U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
+| The same on the hottest day, 49 °C outside | *76 °C. U1 comes nearest to its maker's limit, 75 of 85 °C* |
 | Head unit at 8 W from the cells | *49 °C at U3* |
-| Head unit at 2.24 A, the most that the board gives, on the hottest day | *76 °C at U3, made for 125. D3 comes nearest to its maker's limit, 67 of 85 °C* |
+| Head unit at 2.24 A, the most that the board gives, on the hottest day | *75 °C at U3, made for 125. D3 comes nearest to its maker's limit, 67 of 85 °C* |
 
 kicad-physics can't describe a soft pad, so [`hw/tools/padheat.py`](../tools/padheat.py) runs its solver with one put in, from
 `battery-board.pads.toml`: a 1 mm sheet squeezed to 0.8 mm, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under

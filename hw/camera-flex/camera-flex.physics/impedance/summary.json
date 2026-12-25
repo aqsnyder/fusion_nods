@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-22T13:25:57Z",
+ "generated": "2026-12-25T20:42:06Z",
  "board": {
   "file": "camera-flex.kicad_pcb",
-  "sha256": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "sha256": "99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3a731e3703757f8807afc8f12517e0d3bd2a677a",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "camera-flex.physics.toml",
   "sha256": "4e5337bda7766c89a49d603b10714b87359527c1e34709130417ac053691e65a"
  },
- "command": "kicad-physics all camera-flex.kicad_pcb",
+ "command": "kicad-physics impedance camera-flex.kicad_pcb",
  "check": "impedance",
  "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
  "status": "ok",
@@ -45,14 +45,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 90.61,
-     "er_eff": 2.82,
-     "ps_mm": 5.601,
-     "off_pct": -9.4,
+     "ohm": 100.73,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -65,14 +65,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.1,
-     "ohm": 83.89,
-     "er_eff": 2.807,
-     "ps_mm": 5.589,
-     "off_pct": -16.1,
+     "ohm": 91.03,
+     "er_eff": 2.924,
+     "ps_mm": 5.704,
+     "off_pct": -9.0,
      "on_target": true
     },
     {
@@ -97,14 +97,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.15,
-     "ohm": 88.45,
-     "er_eff": 2.806,
-     "ps_mm": 5.588,
-     "off_pct": -11.6,
+     "ohm": 97.47,
+     "er_eff": 2.91,
+     "ps_mm": 5.69,
+     "off_pct": -2.5,
      "on_target": true
     },
     {
@@ -117,14 +117,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.11,
-     "ohm": 85.13,
-     "er_eff": 2.804,
-     "ps_mm": 5.586,
-     "off_pct": -14.9,
+     "ohm": 92.74,
+     "er_eff": 2.917,
+     "ps_mm": 5.697,
+     "off_pct": -7.3,
      "on_target": true
     },
     {
@@ -137,23 +137,23 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.12,
-     "ohm": 86.17,
-     "er_eff": 2.803,
-     "ps_mm": 5.585,
-     "off_pct": -13.8,
+     "ohm": 94.19,
+     "er_eff": 2.913,
+     "ps_mm": 5.693,
+     "off_pct": -5.8,
      "on_target": true
     }
    ],
    "vias": 0,
    "notes": [],
-   "ohm": 90.61,
-   "delay_ps": 107.3,
-   "low_ohm": 83.89,
-   "high_ohm": 90.61,
+   "ohm": 100.73,
+   "delay_ps": 109.3,
+   "low_ohm": 91.03,
+   "high_ohm": 100.73,
    "no_plane_mm": 0.97,
    "net_mm": {
     "CLK_P": 20.15,
@@ -187,14 +187,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 90.61,
-     "er_eff": 2.82,
-     "ps_mm": 5.601,
-     "off_pct": -9.4,
+     "ohm": 100.73,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -207,14 +207,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.1,
-     "ohm": 83.89,
-     "er_eff": 2.807,
-     "ps_mm": 5.589,
-     "off_pct": -16.1,
+     "ohm": 91.03,
+     "er_eff": 2.924,
+     "ps_mm": 5.704,
+     "off_pct": -9.0,
      "on_target": true
     },
     {
@@ -239,14 +239,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.15,
-     "ohm": 88.45,
-     "er_eff": 2.806,
-     "ps_mm": 5.588,
-     "off_pct": -11.6,
+     "ohm": 97.47,
+     "er_eff": 2.91,
+     "ps_mm": 5.69,
+     "off_pct": -2.5,
      "on_target": true
     },
     {
@@ -259,14 +259,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.11,
-     "ohm": 85.13,
-     "er_eff": 2.804,
-     "ps_mm": 5.586,
-     "off_pct": -14.9,
+     "ohm": 92.74,
+     "er_eff": 2.917,
+     "ps_mm": 5.697,
+     "off_pct": -7.3,
      "on_target": true
     },
     {
@@ -279,23 +279,23 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.12,
-     "ohm": 86.17,
-     "er_eff": 2.803,
-     "ps_mm": 5.585,
-     "off_pct": -13.8,
+     "ohm": 94.19,
+     "er_eff": 2.913,
+     "ps_mm": 5.693,
+     "off_pct": -5.8,
      "on_target": true
     }
    ],
    "vias": 0,
    "notes": [],
-   "ohm": 90.61,
-   "delay_ps": 107.3,
-   "low_ohm": 83.89,
-   "high_ohm": 90.61,
+   "ohm": 100.73,
+   "delay_ps": 109.3,
+   "low_ohm": 91.03,
+   "high_ohm": 100.73,
    "no_plane_mm": 0.97,
    "net_mm": {
     "D0_P": 20.15,
@@ -329,14 +329,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 90.61,
-     "er_eff": 2.82,
-     "ps_mm": 5.601,
-     "off_pct": -9.4,
+     "ohm": 100.73,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -349,14 +349,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.1,
-     "ohm": 83.89,
-     "er_eff": 2.807,
-     "ps_mm": 5.589,
-     "off_pct": -16.1,
+     "ohm": 91.03,
+     "er_eff": 2.924,
+     "ps_mm": 5.704,
+     "off_pct": -9.0,
      "on_target": true
     },
     {
@@ -381,14 +381,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.15,
-     "ohm": 88.45,
-     "er_eff": 2.806,
-     "ps_mm": 5.588,
-     "off_pct": -11.6,
+     "ohm": 97.47,
+     "er_eff": 2.91,
+     "ps_mm": 5.69,
+     "off_pct": -2.5,
      "on_target": true
     },
     {
@@ -401,14 +401,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.11,
-     "ohm": 85.13,
-     "er_eff": 2.804,
-     "ps_mm": 5.586,
-     "off_pct": -14.9,
+     "ohm": 92.74,
+     "er_eff": 2.917,
+     "ps_mm": 5.697,
+     "off_pct": -7.3,
      "on_target": true
     },
     {
@@ -421,23 +421,23 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.12,
-     "ohm": 86.17,
-     "er_eff": 2.803,
-     "ps_mm": 5.585,
-     "off_pct": -13.8,
+     "ohm": 94.19,
+     "er_eff": 2.913,
+     "ps_mm": 5.693,
+     "off_pct": -5.8,
      "on_target": true
     }
    ],
    "vias": 0,
    "notes": [],
-   "ohm": 90.61,
-   "delay_ps": 107.3,
-   "low_ohm": 83.89,
-   "high_ohm": 90.61,
+   "ohm": 100.73,
+   "delay_ps": 109.3,
+   "low_ohm": 91.03,
+   "high_ohm": 100.73,
    "no_plane_mm": 0.97,
    "net_mm": {
     "D1_P": 20.15,
@@ -471,14 +471,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 90.61,
-     "er_eff": 2.82,
-     "ps_mm": 5.601,
-     "off_pct": -9.4,
+     "ohm": 100.73,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -491,14 +491,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.1,
-     "ohm": 83.89,
-     "er_eff": 2.807,
-     "ps_mm": 5.589,
-     "off_pct": -16.1,
+     "ohm": 91.03,
+     "er_eff": 2.924,
+     "ps_mm": 5.704,
+     "off_pct": -9.0,
      "on_target": true
     },
     {
@@ -523,14 +523,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.15,
-     "ohm": 88.45,
-     "er_eff": 2.806,
-     "ps_mm": 5.588,
-     "off_pct": -11.6,
+     "ohm": 97.47,
+     "er_eff": 2.91,
+     "ps_mm": 5.69,
+     "off_pct": -2.5,
      "on_target": true
     },
     {
@@ -543,14 +543,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.11,
-     "ohm": 85.13,
-     "er_eff": 2.804,
-     "ps_mm": 5.586,
-     "off_pct": -14.9,
+     "ohm": 92.74,
+     "er_eff": 2.917,
+     "ps_mm": 5.697,
+     "off_pct": -7.3,
      "on_target": true
     },
     {
@@ -563,23 +563,23 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.12,
-     "ohm": 86.17,
-     "er_eff": 2.803,
-     "ps_mm": 5.585,
-     "off_pct": -13.8,
+     "ohm": 94.19,
+     "er_eff": 2.913,
+     "ps_mm": 5.693,
+     "off_pct": -5.8,
      "on_target": true
     }
    ],
    "vias": 0,
    "notes": [],
-   "ohm": 90.61,
-   "delay_ps": 107.3,
-   "low_ohm": 83.89,
-   "high_ohm": 90.61,
+   "ohm": 100.73,
+   "delay_ps": 109.3,
+   "low_ohm": 91.03,
+   "high_ohm": 100.73,
    "no_plane_mm": 0.97,
    "net_mm": {
     "D2_P": 20.15,
@@ -613,14 +613,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.2,
-     "ohm": 90.61,
-     "er_eff": 2.82,
-     "ps_mm": 5.601,
-     "off_pct": -9.4,
+     "ohm": 100.73,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 0.7,
      "on_target": true
     },
     {
@@ -633,14 +633,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.1,
-     "ohm": 83.89,
-     "er_eff": 2.807,
-     "ps_mm": 5.589,
-     "off_pct": -16.1,
+     "ohm": 91.03,
+     "er_eff": 2.924,
+     "ps_mm": 5.704,
+     "off_pct": -9.0,
      "on_target": true
     },
     {
@@ -665,14 +665,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.15,
-     "ohm": 88.45,
-     "er_eff": 2.806,
-     "ps_mm": 5.588,
-     "off_pct": -11.6,
+     "ohm": 97.47,
+     "er_eff": 2.91,
+     "ps_mm": 5.69,
+     "off_pct": -2.5,
      "on_target": true
     },
     {
@@ -685,14 +685,14 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.11,
-     "ohm": 85.13,
-     "er_eff": 2.804,
-     "ps_mm": 5.586,
-     "off_pct": -14.9,
+     "ohm": 92.74,
+     "er_eff": 2.917,
+     "ps_mm": 5.697,
+     "off_pct": -7.3,
      "on_target": true
     },
     {
@@ -705,23 +705,23 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.12,
-     "ohm": 86.17,
-     "er_eff": 2.803,
-     "ps_mm": 5.585,
-     "off_pct": -13.8,
+     "ohm": 94.19,
+     "er_eff": 2.913,
+     "ps_mm": 5.693,
+     "off_pct": -5.8,
      "on_target": true
     }
    ],
    "vias": 0,
    "notes": [],
-   "ohm": 90.61,
-   "delay_ps": 107.3,
-   "low_ohm": 83.89,
-   "high_ohm": 90.61,
+   "ohm": 100.73,
+   "delay_ps": 109.3,
+   "low_ohm": 91.03,
+   "high_ohm": 100.73,
    "no_plane_mm": 0.97,
    "net_mm": {
     "D3_P": 20.15,
@@ -733,5 +733,42 @@
    "allowed_mm": 2.01,
    "plot": "line5_MIPI_data_3.png"
   }
- ]
+ ],
+ "impedance_since": {
+  "record": "2026-12-22T13:25:57Z",
+  "board_changed": true,
+  "impedance": [
+   {
+    "name": "MIPI clock",
+    "change": "moved",
+    "was_ohm": 90.61,
+    "was_status": "ok"
+   },
+   {
+    "name": "MIPI data 0",
+    "change": "moved",
+    "was_ohm": 90.61,
+    "was_status": "ok"
+   },
+   {
+    "name": "MIPI data 1",
+    "change": "moved",
+    "was_ohm": 90.61,
+    "was_status": "ok"
+   },
+   {
+    "name": "MIPI data 2",
+    "change": "moved",
+    "was_ohm": 90.61,
+    "was_status": "ok"
+   },
+   {
+    "name": "MIPI data 3",
+    "change": "moved",
+    "was_ohm": 90.61,
+    "was_status": "ok"
+   }
+  ],
+  "removed": []
+ }
 }

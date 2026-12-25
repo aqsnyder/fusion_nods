@@ -16,6 +16,7 @@ scripts and run them again; a change made in KiCad's editors is overwritten by t
 | `routing.py` | The router's input, and the copper made from its answer |
 | `route.cpp` | The router: negotiated congestion on a 0.05 mm grid, pairs as one fat line |
 | `relax.py` | Moves the routed lines apart where they are a few hundredths of a millimetre too close |
+| `widen.py` | After the router: the pairs' lines, 0.08 mm wide as the router draws them, become 0.09 mm wide outside the ball fields of U1 and U2, and the two lines of a pair move apart to 0.17 mm inside and 0.13 mm outside where there is room (100 ohm on the layers of [`stackups.py`](../../tools/stackups.py)) |
 | `planes.py` | Ground planes, supply planes, copper round the converters |
 | `shared.py` | Loads the drawing and layout helpers of `hw/thermal-adapter/gen` and points them at this board |
 

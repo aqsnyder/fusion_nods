@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T09:57:19Z",
+ "generated": "2026-12-25T20:40:54Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a",
+  "sha256": "f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -30,11 +30,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 80395,
-   "heat_W": 0.53892,
+   "nodes": 80906,
+   "heat_W": 0.54052,
    "parts_W": 0.53,
-   "hottest_C": 86.27,
-   "rise_K": 46.27,
+   "hottest_C": 87.91,
+   "rise_K": 47.91,
    "hottest": {
     "layer": "F.Cu",
     "x": 154.5,
@@ -42,9 +42,9 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.27037,
-   "out_bottom_W": 0.26854,
-   "copper_W": 0.00891,
+   "out_top_W": 0.27123,
+   "out_bottom_W": 0.26929,
+   "copper_W": 0.01051,
    "rails": [
     {
      "name": "+5V_IN: J1's three contacts to U10",
@@ -54,13 +54,13 @@
     },
     {
      "name": "+5V: U10 to the three converters",
-     "W": 0.00045,
+     "W": 0.00076,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
     {
      "name": "+5V: the store to the three converters, after a plug is pulled",
-     "W": 0.00037,
+     "W": 0.00074,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
@@ -84,7 +84,7 @@
     },
     {
      "name": "+1V8: L1 to the screen connector",
-     "W": 0.00266,
+     "W": 0.00358,
      "current_A": 0.2,
      "copper_at_C": 25.0
     }
@@ -94,101 +94,101 @@
      "name": "U3",
      "W": 0.16,
      "pads": 6,
-     "C": 82.84,
-     "hottest_C": 86.27
+     "C": 85.0,
+     "hottest_C": 87.91
     },
     {
      "name": "L2",
      "W": 0.03,
      "pads": 2,
-     "C": 79.48,
-     "hottest_C": 81.01
+     "C": 81.69,
+     "hottest_C": 83.09
     },
     {
      "name": "U4",
      "W": 0.13,
      "pads": 7,
-     "C": 78.64,
-     "hottest_C": 79.95
+     "C": 79.45,
+     "hottest_C": 80.81
     },
     {
      "name": "U7",
      "W": 0.13,
      "pads": 9,
-     "C": 81.08,
-     "hottest_C": 83.45
+     "C": 84.43,
+     "hottest_C": 86.58
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 79.79,
-     "hottest_C": 85.78
+     "C": 81.21,
+     "hottest_C": 86.21
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 78.07,
-     "hottest_C": 78.71
+     "C": 79.76,
+     "hottest_C": 80.25
     },
     {
      "name": "U10",
      "W": 0.03,
      "pads": 6,
-     "C": 77.22,
-     "hottest_C": 80.25
+     "C": 78.07,
+     "hottest_C": 81.0
     }
    ],
    "parts": [
     {
      "ref": "U3",
-     "C": 86.05
-    },
-    {
-     "ref": "U2",
-     "C": 85.77
+     "C": 87.7
     },
     {
      "ref": "U7",
-     "C": 83.37
+     "C": 86.5
+    },
+    {
+     "ref": "U2",
+     "C": 86.21
     },
     {
      "ref": "C23",
-     "C": 82.43
+     "C": 85.56
     },
     {
      "ref": "R23",
-     "C": 81.64
-    },
-    {
-     "ref": "C21",
-     "C": 80.94
+     "C": 83.35
     },
     {
      "ref": "R24",
-     "C": 80.54
+     "C": 83.34
+    },
+    {
+     "ref": "C21",
+     "C": 83.17
+    },
+    {
+     "ref": "R25",
+     "C": 82.62
     },
     {
      "ref": "L2",
-     "C": 80.45
+     "C": 82.46
     },
     {
-     "ref": "R22",
-     "C": 80.38
-    },
-    {
-     "ref": "U10",
-     "C": 80.25
+     "ref": "C24",
+     "C": 82.37
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 85.84,
-    "moved_pct": -0.9
+    "hottest_C": 87.32,
+    "moved_pct": -1.2
    },
    "notes": [
-    "the rails were solved with their copper at 25 °C; where it is at the 86 °C found here, copper has 24 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the rails were solved with their copper at 25 °C; where it is at the 88 °C found here, copper has 24 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat1_All_white_picture_at_full_brightness_without_end.png"
   },
@@ -200,11 +200,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 80395,
+   "nodes": 80906,
    "heat_W": 0.27,
    "parts_W": 0.27,
-   "hottest_C": 68.61,
-   "rise_K": 28.61,
+   "hottest_C": 68.77,
+   "rise_K": 28.77,
    "hottest": {
     "layer": "F.Cu",
     "x": 147.0,
@@ -212,105 +212,105 @@
     "near": "U2",
     "pad": "U2:6"
    },
-   "out_top_W": 0.13546,
-   "out_bottom_W": 0.13454,
+   "out_top_W": 0.13548,
+   "out_bottom_W": 0.13452,
    "sources": [
     {
      "name": "U3",
      "W": 0.07,
      "pads": 6,
-     "C": 61.32,
-     "hottest_C": 62.94
+     "C": 62.51,
+     "hottest_C": 63.95
     },
     {
      "name": "L2",
      "W": 0.01,
      "pads": 2,
-     "C": 59.63,
-     "hottest_C": 60.28
+     "C": 60.75,
+     "hottest_C": 61.36
     },
     {
      "name": "U4",
      "W": 0.055,
      "pads": 7,
-     "C": 58.58,
-     "hottest_C": 59.14
+     "C": 58.63,
+     "hottest_C": 59.21
     },
     {
      "name": "U7",
      "W": 0.055,
      "pads": 9,
-     "C": 59.89,
-     "hottest_C": 60.88
+     "C": 61.16,
+     "hottest_C": 62.07
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 62.47,
-     "hottest_C": 68.61
+     "C": 63.54,
+     "hottest_C": 68.77
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 60.3,
-     "hottest_C": 61.06
+     "C": 61.4,
+     "hottest_C": 62.08
     },
     {
      "name": "U10",
      "W": 0.03,
      "pads": 6,
-     "C": 60.31,
-     "hottest_C": 63.33
+     "C": 61.07,
+     "hottest_C": 63.94
     }
    ],
    "parts": [
     {
      "ref": "U2",
-     "C": 68.61
+     "C": 68.77
     },
     {
      "ref": "U10",
-     "C": 63.33
+     "C": 63.93
     },
     {
      "ref": "U3",
-     "C": 62.84
+     "C": 63.86
     },
     {
      "ref": "L1",
-     "C": 61.06
-    },
-    {
-     "ref": "R23",
-     "C": 60.89
+     "C": 62.08
     },
     {
      "ref": "U7",
-     "C": 60.85
+     "C": 62.03
+    },
+    {
+     "ref": "R23",
+     "C": 61.93
     },
     {
      "ref": "C21",
-     "C": 60.53
+     "C": 61.75
     },
     {
      "ref": "C23",
-     "C": 60.45
+     "C": 61.63
     },
     {
      "ref": "R22",
-     "C": 60.33
+     "C": 61.38
     },
     {
      "ref": "R11",
-     "C": 60.25
+     "C": 61.34
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 66.76,
-    "moved_pct": -6.5
+    "hottest_C": 66.95,
+    "moved_pct": -6.3
    },
    "notes": [
     "the hottest point's rise moves 6 % between a 0.6 mm and a 0.3 mm grid, so this grid has not settled it. Set mesh = 0.15"
@@ -325,11 +325,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 100.0,
    "mesh_mm": 0.3,
-   "nodes": 80395,
-   "heat_W": 0.53892,
+   "nodes": 80906,
+   "heat_W": 0.54052,
    "parts_W": 0.53,
-   "hottest_C": 80.87,
-   "rise_K": 16.87,
+   "hottest_C": 81.41,
+   "rise_K": 17.41,
    "hottest": {
     "layer": "F.Cu",
     "x": 154.5,
@@ -337,9 +337,9 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.0433,
-   "out_bottom_W": 0.49562,
-   "copper_W": 0.00891,
+   "out_top_W": 0.04355,
+   "out_bottom_W": 0.49697,
+   "copper_W": 0.01051,
    "rails": [
     {
      "name": "+5V_IN: J1's three contacts to U10",
@@ -349,13 +349,13 @@
     },
     {
      "name": "+5V: U10 to the three converters",
-     "W": 0.00045,
+     "W": 0.00076,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
     {
      "name": "+5V: the store to the three converters, after a plug is pulled",
-     "W": 0.00037,
+     "W": 0.00074,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
@@ -379,7 +379,7 @@
     },
     {
      "name": "+1V8: L1 to the screen connector",
-     "W": 0.00266,
+     "W": 0.00358,
      "current_A": 0.2,
      "copper_at_C": 25.0
     }
@@ -389,98 +389,98 @@
      "name": "U3",
      "W": 0.16,
      "pads": 6,
-     "C": 77.42,
-     "hottest_C": 80.87
+     "C": 78.49,
+     "hottest_C": 81.41
     },
     {
      "name": "L2",
      "W": 0.03,
      "pads": 2,
-     "C": 74.04,
-     "hottest_C": 75.69
+     "C": 75.15,
+     "hottest_C": 76.73
     },
     {
      "name": "U4",
      "W": 0.13,
      "pads": 7,
-     "C": 74.65,
-     "hottest_C": 75.97
+     "C": 75.81,
+     "hottest_C": 77.16
     },
     {
      "name": "U7",
      "W": 0.13,
      "pads": 9,
-     "C": 75.21,
-     "hottest_C": 77.61
+     "C": 76.8,
+     "hottest_C": 78.94
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 74.5,
-     "hottest_C": 80.61
+     "C": 75.03,
+     "hottest_C": 80.19
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 72.67,
-     "hottest_C": 73.37
+     "C": 73.33,
+     "hottest_C": 73.9
     },
     {
      "name": "U10",
      "W": 0.03,
      "pads": 6,
-     "C": 72.23,
-     "hottest_C": 75.27
+     "C": 72.48,
+     "hottest_C": 75.34
     }
    ],
    "parts": [
     {
      "ref": "U3",
-     "C": 80.65
+     "C": 81.21
     },
     {
      "ref": "U2",
-     "C": 80.6
+     "C": 80.19
     },
     {
      "ref": "U7",
-     "C": 77.53
+     "C": 78.86
     },
     {
      "ref": "C23",
-     "C": 76.59
-    },
-    {
-     "ref": "R23",
-     "C": 76.34
+     "C": 77.92
     },
     {
      "ref": "U4",
-     "C": 75.87
+     "C": 77.08
+    },
+    {
+     "ref": "R23",
+     "C": 77.06
     },
     {
      "ref": "C21",
-     "C": 75.47
-    },
-    {
-     "ref": "U10",
-     "C": 75.26
+     "C": 76.57
     },
     {
      "ref": "L2",
-     "C": 75.14
+     "C": 76.11
+    },
+    {
+     "ref": "R24",
+     "C": 75.91
     },
     {
      "ref": "R22",
-     "C": 75.09
+     "C": 75.87
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 80.48,
-    "moved_pct": -2.3
+    "hottest_C": 80.94,
+    "moved_pct": -2.7
    },
    "notes": [
     "the rails were solved with their copper at 25 °C; where it is at the 81 °C found here, copper has 22 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
@@ -489,12 +489,12 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T09:23:33Z",
+  "record": "2026-12-25T09:57:19Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All-white picture at full brightness without end, still air at 40 C, no pad",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 86.27,
     "was_rise_K": 46.27,
     "was_status": "ok"
@@ -508,7 +508,7 @@
    },
    {
     "name": "All-white picture without end, soft pads on the back to a pod at 64 C",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 80.87,
     "was_rise_K": 16.87,
     "was_status": "ok"

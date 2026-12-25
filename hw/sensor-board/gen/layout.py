@@ -33,12 +33,6 @@ SOLID = ('C69.2', 'C37.2', 'J1.1', 'J1.4', 'J1.10', 'J1.MP', 'U1.C1', 'U1.G2', '
 HOLE = 9.9
 SHEET = '/Regulators/'
 
-# nominal 6 layer, 1.2 mm, 1 oz. Confirm the fab's own stack, and the pair widths with it, at order.
-L.STACKUP = [('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.18), ('In1.Cu', 'copper', 0.035),
-             ('dielectric 2', 'core', 0.2), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.23),
-             ('In3.Cu', 'copper', 0.035), ('dielectric 4', 'core', 0.2), ('In4.Cu', 'copper', 0.035),
-             ('dielectric 5', 'prepreg', 0.18), ('B.Cu', 'copper', 0.035)]
-
 # ref: (x, y, rotation, side). Rotation is KiCad's (counter-clockwise on screen).
 PLACE = L.PLACE = {
     'U1': (0, 0, 180, 'F'), 'J1': (0, 8.7, 90, 'B'),
@@ -517,7 +511,7 @@ def write_route_input(bd, work):
 
 # ---------------------------------------------------------------- build and finish
 def fresh_board():
-    L.fresh_board()                                        # board C's: four layers' names, our stackup
+    L.fresh_board()                                        # board C's: the names of four layers, this board's stack-up
     text = open(L.PCB, encoding='utf-8').read()
     old = '\t\t(4 "In1.Cu" power)\n\t\t(6 "In2.Cu" power)\n'
     assert old in text
@@ -553,7 +547,6 @@ def build(work):
     fresh_board()
     board = pcbnew.LoadBoard(L.PCB)
     assert board.GetCopperLayerCount() == 6
-    board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(sum(s[2] for s in L.STACKUP)))   # not the template's 1.6 mm
     bd = L.Board(board)
     for ref, c in sorted(comps.items()):
         if c['board'] and c['footprint']:

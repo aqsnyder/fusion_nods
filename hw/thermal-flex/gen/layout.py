@@ -37,6 +37,7 @@ STIFF_END = 9.0                             # end of the FR4 stiffener
 HEAD = 9.8                                  # half width at the connector
 STITCH = (28.9, 29.6)                       # vias between bends 2 and 3
 END = TIP - 2.6                             # where the tracks meet the contacts
+W_USB = 0.12                                # the core's USB pair, 0.18 mm between the two: 90 ohm on the build in hw/tools/stackups.py
 OUTLINE = [(-HEAD, -3.7, .5), (HEAD, -3.7, .5), (HEAD, 3.1, .5), (8.2, 3.1, 1), (6, 5.3, 1), (6, TIP, .2), (-6, TIP, .2),
            (-6, 5.3, 1), (-8.2, 3.1, 1), (-HEAD, 3.1, .5)]
 
@@ -69,7 +70,31 @@ def slant(x0, y0, x1):
     return [(x0, y0), (x1, y1)] if abs(x1 - x0) > 1e-6 else [(x0, y0)], y1
 
 
+def usb(bd, net, pts, layer=F):
+    """One line of the USB pair, columns 8 and 9. Where one of them makes way for a via, both are as narrow as the others: it comes
+    within 0.2 mm of its neighbour there, from middle to middle."""
+    necks = [(y - 0.3, y + 0.3) for n, y in VIAS if 7 <= n <= 10]
+    runs = []
+    for a, b in zip(pts, pts[1:]):
+        t = sorted({(v - a[1]) / (b[1] - a[1]) for k in necks for v in k if min(a[1], b[1]) + 1e-6 < v < max(a[1], b[1]) - 1e-6})
+        way = [a] + [(a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q) for q in t] + [b]
+        for p, q in zip(way, way[1:]):
+            w = Q.W_SIG if any(y0 < (p[1] + q[1]) / 2 < y1 for y0, y1 in necks) else W_USB
+            if runs and runs[-1][0] == w:
+                runs[-1][1].append(q)
+            else:
+                runs.append((w, [p, q]))
+    for w, way in runs:
+        bd.track(net, way, w, layer)
+
+
 def signals(bd):
+    def line(net, pts, layer=F):
+        if '/USB_D_' in '/' + net:
+            usb(bd, net, pts, layer)
+        else:
+            bd.track(net, pts, Q.W_SIG, layer)
+
     for n, s in X.TAIL.items():
         if s not in X.CORE:
             continue
@@ -79,15 +104,15 @@ def signals(bd):
         x, y = core(pin)
         if pin % 2 == 0:                                                    # even row: on the front all the way
             pts, ya = slant(x, 2.0, col(n))
-            bd.track(net, [(x, y)] + pts + Q.column_track(n, ya, END, VIAS)[1:], Q.W_SIG)
+            line(net, [(x, y)] + pts + Q.column_track(n, ya, END, VIAS)[1:])
             continue
         yv = -0.55 if (pin // 2) % 2 else 0.10                              # odd row: down, under the even row, up
-        bd.track(net, [(x, y), (x, yv)], Q.W_SIG)
+        line(net, [(x, y), (x, yv)])
         Q.via(bd, net, x, yv)
         pts, ya = slant(x, 1.0, col(n))
-        bd.track(net, [(x, yv)] + pts + Q.column_track(n, ya, UP[n], VIAS)[1:], Q.W_SIG, B)
+        line(net, [(x, yv)] + pts + Q.column_track(n, ya, UP[n], VIAS)[1:], B)
         Q.via(bd, net, col(n), UP[n])
-        bd.track(net, Q.column_track(n, UP[n], END, VIAS), Q.W_SIG)
+        line(net, Q.column_track(n, UP[n], END, VIAS))
 
 
 def ground(bd):

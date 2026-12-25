@@ -11,13 +11,13 @@ screen's supplies from 5 V. When a plug is pulled while the picture runs, it tak
 |---|---|
 | Size | 33.4 x 34.1 mm, with a notch above for the screen's tail and one below for the pod cable, 4 layers, 0.8 mm |
 | Layers | Front: all parts. L2 ground. L3 ground under the DSI pairs, +5 V beside and below them. Back: DSI pairs and signals, no parts |
-| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias), 100 ohm pairs on the back over L3 |
+| Fab | [JLCPCB's JLC04081H-3313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard`. 100 ohm pairs on the back over L3 and on the front over L2 |
 | Checks (2026-12-25) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
-| kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.4 to 1.1 nH, supply drops 1 to 14 mV. Heat: see below |
+| kicad-physics, [records](display-board.physics) | All pass. Pairs 91 to 98 ohm where their halves run side by side, 103 ohm where they part to reach a connector (target 100). Ground under them all the way. Converter loops 0.4 to 1.0 nH, supply drops 1 to 18 mV. Heat: see below |
 | `padheat.py`, [record](display-board.pads) | On the hottest day in the goggle, with a night picture, every part stays within what its maker allows. U7 comes nearest, *77* of 85 C: see [Heat](#heat) |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all ten cases, a pulled plug and a pulled cable among them; the store fills within its switch's limits, and an FPGA without its design can't start a screen, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 94 parts, all on the front |
-| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check |
+| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: I-PEX offers a 3D model of J1 but no KiCad footprint, so its pads are drawn from the maker's drawing |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -167,7 +167,7 @@ The converters lose about *0.5 W* on an all-white picture at full brightness, 0.
 | Case | Hottest |
 |---|---|
 | 40 % average picture, still air at 40 C | 69 C |
-| All white without end, still air at 40 C | 86 C |
+| All white without end, still air at 40 C | 88 C |
 | All white without end, soft pads on the back to a pod at 64 C (24 C above still air, *estimate*) | 81 C |
 
 The [calculation of the whole goggle](../../mechanical/heat/README.md) came later. It puts the pods *24 C* above still air with a night picture and *32 C* with an all-white one, so the
@@ -200,5 +200,5 @@ Aaron confirmed all of them on 2026-12-23.
 | ~~Q-65~~ | ~~J1's footprint~~ | **Answered 2026-12-22:** drawn from I-PEX drawing 20682, revision 20, and checked against I-PEX's 3D model |
 | Q-66 | Is -4.5 V enough for full brightness? The sellers allow -4 to -5.5 V. An older data sheet suggests this value | Measure brightness against AVEE on the first screen |
 | Q-67 | Which pad carries the frame signal? The general purpose pin is the likely one. It ends at the test point `GPIO`; no board needs it | Initialisation code from the seller, or a scope |
-| Q-68 | The pairs' impedance is an estimate for 0.12 mm between back and L3 | The fab's own stack, at order |
+| ~~Q-68~~ | ~~The pairs' impedance is an estimate for 0.12 mm between back and L3~~ | **Answered 2026-12-25:** the board is drawn on a stack-up that JLCPCB lists, and the pairs stay as they were |
 | ~~Q-69~~ | ~~J2's opening and its numbering~~ | **Answered 2026-12-22** from JAE's sheet MB-0202-2: both were the wrong way round in the first layout and are corrected. A real tail is still to be tried in a real connector before boards are ordered |

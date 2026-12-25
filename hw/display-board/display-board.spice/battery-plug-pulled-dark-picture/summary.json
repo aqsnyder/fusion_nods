@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T09:57:03Z",
+ "generated": "2026-12-25T20:58:35Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "722711b2c178072500ae282f2dbe7b31517a113f0ed0b5549bbed73ac2f136b1",
+  "sha256": "4b288f08aebb11b42d7a8f67951d7da9dec1132b6dd344de5ffa5c73bec3bdee",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,8 +20,8 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -31,7 +31,7 @@
  "models_sha256": "766ef1ac868c9617481a2d5ac7b6fff906b4092041834a554e06a45cb4d08ac5",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
- "command": "kicad-spice run --circuit 'pulled, dark' display-board.kicad_sch",
+ "command": "kicad-spice run display-board.kicad_sch",
  "circuit": "Battery plug pulled, dark picture",
  "status": "ok",
  "passed": true,
@@ -278,7 +278,7 @@
      "value": 0.0138333737,
      "unit": "V",
      "passed": true,
-     "since": "+45.2 %"
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -300,7 +300,7 @@
      "value": 4.07194372,
      "unit": "V",
      "passed": true,
-     "since": "-0.3 %"
+     "since": "same"
     },
     {
      "probe": "AVDD",
@@ -318,18 +318,16 @@
      "value": -4.49041344,
      "unit": "V",
      "passed": true,
-     "since": "-0.1 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-25T09:30:31Z",
+  "record": "2026-12-25T09:57:03Z",
   "changed": [
-   "the schematic",
-   "the sidecar",
-   "the models"
+   "the schematic"
   ],
-  "moved": 3
+  "moved": 0
  }
 }

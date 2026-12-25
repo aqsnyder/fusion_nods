@@ -6,10 +6,13 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 
 | Loop | L (nH) | Limit (nH) | R (mΩ) | Area (mm²) | Result |
 |---|---|---|---|---|---|
-| 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402) | 1.0 | 3 | 5 | 1.5 | ok |
-| 1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603) | 1.1 | – | 6 | 4.8 | measured |
+| 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402) | 0.8 | 3 | 6 | 1.2 | ok |
+| 1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603) | 0.8 | – | 6 | 4.0 | measured |
 
-No loop has moved since the record of 2026-12-25 12:58 UTC (the board file has changed since).
+Since the record of 2026-12-25 20:36 UTC (the board file has changed since):
+
+- 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402): 0.8 nH, was 1.1 (-22 %)
+- 1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603): 0.8 nH, was 1.1 (-23 %)
 
 ## 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)
 
@@ -25,7 +28,7 @@ No loop has moved since the record of 2026-12-25 12:58 UTC (the board file has c
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (10.0 x 11.0 mm) |
 | Model | 1702 filaments, kept as `inputs/loop1_1V1_buck__U2_VIN_GND__input_cap_C65__100n_0402.inp` |
-| Area the current encloses | 1.5 mm² (0.5 flat on the board, 1.4 standing between the layers) |
+| Area the current encloses | 1.2 mm² (0.4 flat on the board, 1.1 standing between the layers) |
 
 - 7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 18 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
@@ -45,7 +48,7 @@ No loop has moved since the record of 2026-12-25 12:58 UTC (the board file has c
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (11.8 x 11.4 mm) |
 | Model | 2078 filaments, kept as `inputs/loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.inp` |
-| Area the current encloses | 4.8 mm² (4.4 flat on the board, 1.9 standing between the layers) |
+| Area the current encloses | 4.0 mm² (3.8 flat on the board, 1.5 standing between the layers) |
 
 - 7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 13 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
@@ -56,11 +59,11 @@ No loop has moved since the record of 2026-12-25 12:58 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f` |
-| Board commit | `620a6a601a4806588c2efbff044f4f56b1a8e997`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics loops sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 13:04:52 UTC |
+| Run at | 2026-12-25 21:03:28 UTC |

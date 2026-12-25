@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T13:04:52Z",
+ "generated": "2026-12-25T21:03:28Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f",
+  "sha256": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "620a6a601a4806588c2efbff044f4f56b1a8e997",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -30,96 +30,96 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.4,
-   "nodes": 41548,
+   "nodes": 41578,
    "heat_W": 1.04,
    "parts_W": 1.04,
-   "hottest_C": 168.45,
-   "rise_K": 128.45,
+   "hottest_C": 167.61,
+   "rise_K": 127.61,
    "hottest": {
     "layer": "B.Cu",
     "x": 129.2,
-    "y": 100.8,
+    "y": 101.2,
     "near": "U4",
-    "pad": "U4:4"
+    "pad": "U4:3"
    },
-   "out_top_W": 0.52132,
-   "out_bottom_W": 0.51868,
+   "out_top_W": 0.52127,
+   "out_bottom_W": 0.51873,
    "sources": [
     {
      "name": "U1",
      "W": 0.9,
      "pads": 122,
-     "C": 161.27,
-     "hottest_C": 164.82
+     "C": 160.96,
+     "hottest_C": 163.49
     },
     {
      "name": "U4",
      "W": 0.09,
      "pads": 5,
-     "C": 166.8,
-     "hottest_C": 168.45
+     "C": 166.28,
+     "hottest_C": 167.61
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 162.28,
-     "hottest_C": 164.9
+     "C": 161.71,
+     "hottest_C": 163.41
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 161.77,
-     "hottest_C": 163.51
+     "C": 161.07,
+     "hottest_C": 162.11
     }
    ],
    "parts": [
     {
      "ref": "U4",
-     "C": 168.32
+     "C": 167.61
     },
     {
      "ref": "C69",
-     "C": 165.7
+     "C": 164.34
     },
     {
      "ref": "U1",
-     "C": 164.82
+     "C": 163.49
     },
     {
      "ref": "U2",
-     "C": 164.73
+     "C": 163.25
     },
     {
      "ref": "FB1",
-     "C": 163.98
-    },
-    {
-     "ref": "L1",
-     "C": 163.46
+     "C": 162.76
     },
     {
      "ref": "C70",
-     "C": 162.98
+     "C": 162.53
+    },
+    {
+     "ref": "L1",
+     "C": 162.07
     },
     {
      "ref": "C1",
-     "C": 161.04
+     "C": 160.97
     },
     {
      "ref": "TP4",
-     "C": 160.86
+     "C": 160.93
     },
     {
      "ref": "C32",
-     "C": 160.48
+     "C": 160.53
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.8,
-    "hottest_C": 168.25,
-    "moved_pct": -0.2
+    "hottest_C": 167.68,
+    "moved_pct": 0.1
    },
    "notes": [],
    "plot": "heat1_Highest_currents__air_at_40_C_on_both_sides__no_.png"
@@ -135,11 +135,11 @@
    "h_top_W_m2K": 300.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.4,
-   "nodes": 41548,
+   "nodes": 41578,
    "heat_W": 1.04,
    "parts_W": 1.04,
-   "hottest_C": 60.91,
-   "rise_K": 15.91,
+   "hottest_C": 59.23,
+   "rise_K": 14.23,
    "hottest": {
     "layer": "B.Cu",
     "x": 129.2,
@@ -147,113 +147,113 @@
     "near": "U4",
     "pad": "U4:4"
    },
-   "out_top_W": 1.01173,
-   "out_bottom_W": 0.02827,
+   "out_top_W": 1.01196,
+   "out_bottom_W": 0.02804,
    "sources": [
     {
      "name": "U1",
      "W": 0.9,
      "pads": 122,
-     "C": 52.56,
-     "hottest_C": 55.14
+     "C": 52.28,
+     "hottest_C": 54.19
     },
     {
      "name": "U4",
      "W": 0.09,
      "pads": 5,
-     "C": 58.73,
-     "hottest_C": 60.91
+     "C": 58.16,
+     "hottest_C": 59.23
     },
     {
      "name": "U2",
      "W": 0.04,
      "pads": 6,
-     "C": 54.6,
-     "hottest_C": 57.48
+     "C": 53.95,
+     "hottest_C": 55.82
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 54.09,
-     "hottest_C": 56.08
+     "C": 53.28,
+     "hottest_C": 54.52
     }
    ],
    "parts": [
     {
      "ref": "U4",
-     "C": 60.77
+     "C": 59.12
     },
     {
      "ref": "C69",
-     "C": 58.16
+     "C": 56.6
     },
     {
      "ref": "U2",
-     "C": 57.3
+     "C": 55.65
     },
     {
      "ref": "FB1",
-     "C": 56.44
-    },
-    {
-     "ref": "L1",
-     "C": 56.04
-    },
-    {
-     "ref": "U1",
-     "C": 55.14
+     "C": 55.02
     },
     {
      "ref": "C70",
-     "C": 55.01
+     "C": 54.55
     },
     {
-     "ref": "R15",
-     "C": 53.07
+     "ref": "L1",
+     "C": 54.48
+    },
+    {
+     "ref": "U1",
+     "C": 54.19
     },
     {
      "ref": "TP4",
-     "C": 52.97
+     "C": 53.0
     },
     {
      "ref": "C1",
-     "C": 52.69
+     "C": 52.63
+    },
+    {
+     "ref": "R15",
+     "C": 52.46
     }
    ],
    "part_limits": [
     {
      "ref": "U1",
-     "C": 55.14,
+     "C": 54.19,
      "limit_C": 60.0,
      "of": "pads"
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.8,
-    "hottest_C": 60.6,
-    "moved_pct": -1.9
+    "hottest_C": 59.59,
+    "moved_pct": 2.5
    },
    "notes": [],
    "plot": "heat2_Highest_currents__board_clamped_to_the_camera_ce.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T12:58:44Z",
+  "record": "2026-12-25T20:39:46Z",
   "board_changed": true,
   "heat": [
    {
     "name": "Highest currents, air at 40 C on both sides, no contact with the camera cell",
-    "change": "same",
-    "was_hottest_C": 168.45,
-    "was_rise_K": 128.45,
+    "change": "moved",
+    "was_hottest_C": 170.37,
+    "was_rise_K": 130.37,
     "was_status": "ok"
    },
    {
     "name": "Highest currents, board clamped to the camera cell at 45 C",
-    "change": "same",
-    "was_hottest_C": 60.91,
-    "was_rise_K": 15.91,
+    "change": "moved",
+    "was_hottest_C": 62.65,
+    "was_rise_K": 17.65,
     "was_status": "ok"
    }
   ],

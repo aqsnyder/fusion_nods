@@ -99,14 +99,10 @@ TESTPADS = {
     '+PACK': (7.0, -4.2, 'PACK'), '+SYS': (13.4, -4.2, 'SYS'), '+VOUT': (16.6, -4.2, 'VOUT'), 'REGN': (20.8, -4.2, 'REGN'),
     'GAUGE_SCL': (8.0, -0.8, 'SCL'), 'GAUGE_SDA': (12.0, -0.8, 'SDA'), 'GND': (16.6, -0.8, 'GND'),
 }
-# 4 layers, 1.2 mm: 0.2 mm prepreg under each outer layer, as board C. Confirm at order.
-L.STACKUP = [('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.2), ('In1.Cu', 'copper', 0.035),
-             ('dielectric 2', 'core', 0.64), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.2),
-             ('B.Cu', 'copper', 0.035)]
 
 # areas on In2.Cu (the rest of In2 and all of In1 are ground): one outline per net
 PLANES = L.PLANES = {
-    '+SYS': [(-22.3, -3.05), (-13.55, -3.05), (-13.55, 0.0), (-9.2, 0.0), (-8.4, -0.8), (-8.4, -2.95), (7.4, -2.95),
+    '+SYS': [(-22.3, -3.05), (-13.55, -3.05), (-13.55, -0.55), (-9.2, -0.55), (-8.4, -1.35), (-8.4, -2.95), (7.4, -2.95),
              (7.4, -5.1), (10.35, -5.1), (10.35, -0.3), (-3.6, -0.3), (-3.6, 1.95), (-16.9, 1.95), (-16.9, -0.1),
              (-22.3, -0.1)],
     '+PACK': [(-17.4, -7.2), (-5.4, -7.2), (-5.4, -3.25), (-17.4, -3.25)],
@@ -344,9 +340,6 @@ def build(work):
     comps = L.read_netlist()
     libs = L.lib_table()
     L.fresh_board()
-    text = open(L.PCB, encoding='utf-8').read()
-    with open(L.PCB, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text.replace('(thickness 1.6)', '(thickness 1.2)', 1))
     board = pcbnew.LoadBoard(L.PCB)
     assert board.GetCopperLayerCount() == 4
     bd = L.Board(board)

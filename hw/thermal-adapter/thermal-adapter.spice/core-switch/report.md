@@ -14,15 +14,15 @@ Placeholder models: D1 (150060GS75000): a green LED, about 3.0 V at 5 mA; FB1 (B
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| On, a load step, off | highest at `+3V3_BOSON` from start s to 0.00115 s | 78 mV | at most 0.33 | +4.2 % | ✓ |
-| On, a load step, off | lowest at `+3V3_BOSON` from 0.0021 s to 0.0099 s | 3.29 V | at least 3.17 | +1.4 % | ✓ |
-| On, a load step, off | highest at `+3V3_BOSON` | 3.38 V | at most 3.46 | +2.1 % | ✓ |
+| On, a load step, off | highest at `+3V3_BOSON` from start s to 0.00115 s | 78 mV | at most 0.33 | same | ✓ |
+| On, a load step, off | lowest at `+3V3_BOSON` from 0.0021 s to 0.0099 s | 3.29 V | at least 3.17 | same | ✓ |
+| On, a load step, off | highest at `+3V3_BOSON` | 3.38 V | at most 3.46 | same | ✓ |
 | On, a load step, off | lowest at `+1V8` from 0.0021 s to 0.0099 s | 1.83 V | at least 1.71 | same | ✓ |
-| On, a load step, off | highest at `+1V8` | 1.9 V | at most 1.98 | -0.1 % | ✓ |
-| On, a load step, off | final value at `+3V3_BOSON` | 4 µV | at most 0.3 | -13.3 % | ✓ |
+| On, a load step, off | highest at `+1V8` | 1.9 V | at most 1.98 | same | ✓ |
+| On, a load step, off | final value at `+3V3_BOSON` | 4 µV | at most 0.3 | same | ✓ |
 | On, a load step, off | final value at `+1V8` | 1.37 nV | at most 0.3 | same | ✓ |
 
-5 results moved since the record of 2026-12-24 11:08 UTC (the schematic and the sidecar changed since).
+Nothing has moved since the record of 2026-12-25 00:24 UTC (the schematic changed since).
 
 ## On, a load step, off
 
@@ -91,14 +91,14 @@ A transient run from 0 to 20 ms.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `2cfa75b014933dce…` |
-| Schematic commit | `d576b3b66d17` |
+| Schematic checksum (SHA-256, all sheets) | `27a68856a81131d8…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `e33266b804cc9aa4…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 00:24 UTC |
+| Run at | 2026-12-25 20:57 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

@@ -15,7 +15,7 @@
 | Strongest pull-ups, highest 1.8 V | voltage at `POD_EN` | 387 mV | at most 0.45 | same | ✓ |
 | Strongest pull-ups, highest 1.8 V | voltage at `POD_RST_N` | 387 mV | at most 0.45 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-24 10:56 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-24 10:57 UTC (the schematic changed since).
 
 ## Strongest pull-ups, highest 1.8 V
 
@@ -50,14 +50,14 @@ The DC operating point: every capacitor open, every inductor shorted.
 |  |  |
 |---|---|
 | Schematic | `screen-adapter.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `9eb98b8e8c9c8ab4…` |
-| Schematic commit | `be0e067a6fd0` |
+| Schematic checksum (SHA-256, all sheets) | `8485f72d0226c8ef…` |
+| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
 | Sidecar | `screen-adapter.spice.toml` |
 | Models checksum | `e3b0c44298fc1c14…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 10:57 UTC |
+| Run at | 2026-12-25 20:58 UTC |
 | Command | `kicad-spice run screen-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

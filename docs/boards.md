@@ -147,10 +147,41 @@ every change of a board on the way.
 ![For each camera and each port of a screen, when its four lanes arrive before or after the clock, and how much the wiring may take. All stay inside](assets/img/boards/lanes.svg)
 
 Until 2026-12-25 nobody had added them up. The left camera's D2 came *79 ps* before its clock and the right one's D3 *86 ps* after it. Now each pair has the place on the flex where a long way on
-board B meets a short one on board A, as far as one order can do that for both cameras, and *34 ps* are left (D-114). The FPGA is told which lane lies where:
+board B meets a short one on board A, as far as one order can do that for both cameras, and at most *40 ps* are left (D-114). The FPGA is told which lane lies where:
 [`lanes.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/boards/lanes.csv).
 
-P and N of one pair arrive within *11 ps* of each other at the cameras, and within *38 ps*, 3 % of a bit, at the screens. What lies inside the chips is not in all this. They have their own shares of the bit.
+P and N of one pair arrive within *12 ps* of each other at the cameras, and within *37 ps*, 3 % of a bit, at the screens. What lies inside the chips is not in all this. They have their own shares of the bit.
+
+## The layers a fab really makes
+
+A fab builds its boards from a short list of stack-ups. An impedance, a voltage drop or a temperature is only worth something on one of them. Until 2026-12-25 our boards stood on layers of our own guess, all but
+board A with 1 oz of copper inside. Now each stands on one from JLCPCB's [calculator](https://jlcpcb.com/pcb-impedance-calculator), and the flexes on one from PCBWay's [list](https://pcbway.com/pcb_prototype/Stack_up_for_FPC.html) (D-116).
+All were built again and went through every check:
+
+| Board | Stack-up | Thickness | Copper outside and inside | Its fast pairs |
+|---|---|---|---|---|
+| A, main | JLC12161H-2313, 12 layers | 1.61 mm | 1 oz, 0.5 oz | 100 ohm by JLCPCB's calculator, *94 ohm* in the fan-outs of the two BGAs |
+| B, camera | JLC061211-2116, 6 layers | 1.23 mm | 1 oz, **1 oz** | *99 to 103 ohm* |
+| C, bench board of the thermal core | JLC04161H-7628, 4 layers | 1.59 mm | 1 oz, 0.5 oz | USB *92 ohm*, 90 wanted |
+| D, screen | JLC04081H-3313, 4 layers | 0.80 mm | 1 oz, 0.5 oz | *91 to 98 ohm*, 103 where they part to reach a connector |
+| E, battery | JLC041211-3313, 4 layers | 1.14 mm | 1 oz, **1 oz** | |
+| F, buttons | JLC04101H-3313, 4 layers | 1.00 mm | 1 oz, 0.5 oz | |
+| Screen adapter for the bench | JLC04161H-3313, 4 layers | 1.56 mm | 1 oz, 0.5 oz | *92 to 93 ohm* |
+| Both flexes | PCBWay's no. 4, 2 layers | 0.156 mm | 0.5 oz | cameras *101 ohm*, the core's USB *92 ohm* |
+
+**The usual copper inside is 0.5 oz, half of what we had counted on for every rigid board but A.** Boards C, D and F and the screen adapter do with it too. On board B the image sensor would have come to *86 °C* on the hottest day, where Sony allows 85, and board E would
+have lost *47 mV* in its supply, where we allow 25. So an order for these two has to ask for 1 oz inside. The order sheets say so.
+
+**Board A had 1.6 m of lines 0.08 mm wide** outside its two BGAs. JLCPCB promises [0.09 mm](https://jlcpcb.com/capabilities/pcb-capabilities), and thinner ones
+[only in the fan-out of a BGA](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages). So they are 0.09 mm wide now, and the two lines of each pair lie up to 0.17 mm apart instead of 0.09,
+which brings them back to 100 ohm. There was room for that on *93 %* of their way.
+
+**How closely an impedance is kept has to be ordered too.** Efinix asks for [100 ohm ±10 %](https://www.efinixinc.com/docs/pcb-guidelines-mipi-ti-ug-v1.1.pdf) on the lines of cameras and screens, and our calculation of the memory
+bus counts on no more than that either. JLCPCB [names the same figure](https://jlcpcb.com/capabilities/pcb-capabilities), but its free test [only checks ±20 %](https://jlcpcb.com/help/article/multi-layer-pcb-standard-laminated-structures).
+So the order sheets of boards A, B and D and of the screen adapter ask for its precision test, which costs extra.
+
+All of it stands in one list, [`stackups.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/stackups.py). The boards are built from it, and `hw/toolcheck.py` says when one no longer agrees. Which fab gets an order is still
+Aaron's choice (Q-10). Another one means other numbers in that list, and the widths worked out again.
 
 ## What the parts have to bear
 
@@ -188,8 +219,7 @@ onto its connector P4 (D-95). A bought board carries the microcontroller. What g
 
 Every board goes through every tool; `hw/toolcheck.py` lists what is missing or older than the board.
 
-Fab choice per board is open (Q-10). kicad-fab-package is being extended beyond MacroFab output for the fabs
-Aaron has used before.
+Which fab builds which board is open (Q-10). kicad-fab-package makes the package for JLCPCB, PCBWay, Fumax or MacroFab, with an order sheet that names the stack-up, the copper and the impedances.
 
 ## Rules that hold for every board
 

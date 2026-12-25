@@ -4,6 +4,8 @@
 [spec]
 layers = 4
 thickness = "1.0 mm"
+fab_stackup = "JLC04101H-3313 (from the fab's own impedance calculator, 2026-12-25)"
+copper = "1 oz outer, 0.5 oz inner"
 min_track_space = "0.15 / 0.15 mm"
 finish = "ENIG"
 solder_mask = "Green, both sides"

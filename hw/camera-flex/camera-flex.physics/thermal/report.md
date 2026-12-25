@@ -8,6 +8,8 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |---|---|---|---|---|---|---|
 | Camera at 0.3 A, air in the housing at 60 C | 60 | 0.00284 | 61.0 | 1.0 | J2 on F.Cu | ok |
 
+No heat case has moved since the record of 2026-12-22 13:25 UTC (the board file has changed since).
+
 ## Camera at 0.3 A, air in the housing at 60 C
 
 ![Camera at 0.3 A, air in the housing at 60 C: the temperature of the copper, layer by layer](heat1_Camera_at_0_3_A__air_in_the_housing_at_60_C.png)
@@ -37,7 +39,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Layer |  | Thickness | Conductivity, W/(m K) |
 |---|---|---|---|
 | F.Cu | copper | 18 µm | 390 |
-| dielectric 1 | sheet | 0.05 mm | 0.3 |
+| dielectric 1 | sheet | 0.065 mm | 0.3 |
 | B.Cu | copper | 18 µm | 390 |
 
 ## Where this came from
@@ -45,11 +47,11 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |  |  |
 |---|---|
 | Board file | `camera-flex.kicad_pcb` |
-| Board checksum (SHA-256) | `05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c` |
-| Board commit | `3a731e3703757f8807afc8f12517e0d3bd2a677a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `camera-flex.physics.toml` (SHA-256 `4e5337bda7766c89…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics all camera-flex.kicad_pcb` |
-| Run at | 2026-12-22 13:25:57 UTC |
+| Command | `kicad-physics thermal camera-flex.kicad_pcb` |
+| Run at | 2026-12-25 20:42:10 UTC |

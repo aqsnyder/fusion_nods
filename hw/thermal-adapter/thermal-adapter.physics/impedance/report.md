@@ -6,14 +6,12 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 
 | Line | Target (Ω) | Routed at (Ω) | Off by (%) | Length (mm) | Off target (mm) | Allowed (mm) | Result |
 |---|---|---|---|---|---|---|---|
-| USB: connector to the protection (pair) | 90 | 127.1 | +41.2 | 4.6 | 4.6 | 5.0 | ok |
-| USB: protection to the core (pair) | 90 | 90.1 | +0.1 | 29.7 | 3.7 | 4.0 | ok |
-| Pixel clock, core side | – | 71.3 | – | 8.0 | – | – | no target |
-| Pixel clock, host side | – | 71.3 | – | 12.6 | – | – | no target |
+| USB: connector to the protection (pair) | 90 | 131.0 | +45.6 | 4.6 | 4.6 | 5.0 | ok |
+| USB: protection to the core (pair) | 90 | 91.8 | +2.0 | 29.7 | 3.7 | 4.0 | ok |
+| Pixel clock, core side | – | 73.2 | – | 8.0 | – | – | no target |
+| Pixel clock, host side | – | 73.2 | – | 12.6 | – | – | no target |
 
-- the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
-
-No line has moved since the record of 2026-12-25 00:27 UTC (same board file).
+No line has moved since the record of 2026-12-25 20:37 UTC (same board file).
 
 ## USB: connector to the protection
 
@@ -31,10 +29,10 @@ No line has moved since the record of 2026-12-25 00:27 UTC (same board file).
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.2 | apart | – | 1.1 | 127.1 | +41.2 ✗ |
-| 2 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.2 | 0.3 | – | 0.7 | 112.0 | +24.5 ✗ |
-| 3 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.2 | 0.55 | – | 0.3 | 120.6 | +34.0 ✗ |
-|  | 16 shorter |  |  |  |  | 2.5 | 113 to 125 | 2.5 mm of them ✗ |
+| 1 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.2 | apart | – | 1.1 | 131.0 | +45.6 ✗ |
+| 2 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.2 | 0.3 | – | 0.7 | 114.1 | +26.8 ✗ |
+| 3 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.2 | 0.55 | – | 0.3 | 123.7 | +37.4 ✗ |
+|  | 16 shorter |  |  |  |  | 2.5 | 115 to 128 | 2.5 mm of them ✗ |
 
 ## USB: protection to the core
 
@@ -47,18 +45,18 @@ No line has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Nets | `USB_D_P`, `USB_D_N` |
 | Target | 90 Ω differential, within 10 % |
 | Off target | 3.7 mm of 29.7 mm; 4.0 mm are allowed |
-| Delay | 166 ps along the tracks |
-| Length of each track | `USB_D_P` 30.61 mm, `USB_D_N` 28.74 mm: 1.87 mm apart, 10.8 ps |
+| Delay | 165 ps along the tracks |
+| Length of each track | `USB_D_P` 30.61 mm, `USB_D_N` 28.74 mm: 1.87 mm apart, 10.7 ps |
 | Vias | 2, not in the numbers; nor are 0.9 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.28 | 0.2 | – | 22.0 | 90.1 | +0.1 |
-| 2 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.28 | 0.21 | – | 1.3 | 91.0 | +1.1 |
-| 3 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.28 | 0.2 | 0.5 | 1.3 | 89.9 | -0.1 |
-| 4 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | 0.25 | – | 1.0 | 120.9 | +34.4 ✗ |
-| 5 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.28 | apart | – | 0.9 | 108.8 | +20.9 ✗ |
-|  | 18 shorter |  |  |  |  | 2.2 | 90 to 124 | 1.8 mm of them ✗ |
+| 1 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.28 | 0.2 | – | 22.0 | 91.8 | +2.0 |
+| 2 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.28 | 0.21 | – | 1.3 | 92.8 | +3.1 |
+| 3 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.28 | 0.2 | 0.5 | 1.3 | 91.6 | +1.8 |
+| 4 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.15 | 0.25 | – | 1.0 | 122.2 | +35.8 ✗ |
+| 5 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.28 | apart | – | 0.9 | 112.8 | +25.3 ✗ |
+|  | 18 shorter |  |  |  |  | 2.2 | 92 to 126 | 1.8 mm of them ✗ |
 
 ## Pixel clock, core side
 
@@ -70,14 +68,14 @@ No line has moved since the record of 2026-12-25 00:27 UTC (same board file).
 |---|---|
 | Nets | `CMOS_PCLK` |
 | Length | 8.0 mm |
-| Delay | 48 ps along the tracks |
+| Delay | 47 ps along the tracks |
 
 | # | Layer | Its plane | Width (mm) | Pour beside it (mm) | Length (mm) | Ω |
 |---|---|---|---|---|---|---|
-| 1 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | – | 5.1 | 71.3 |
-| 2 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | 0.5 on one side | 2.1 | 71.0 |
-| 3 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | 0.625 on one side | 0.5 | 71.1 |
-|  | 1 shorter |  |  |  | 0.2 | 71 to 71 |
+| 1 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.15 | – | 5.1 | 73.2 |
+| 2 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.15 | 0.5 on one side | 2.1 | 72.8 |
+| 3 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.15 | 0.625 on one side | 0.5 | 73.0 |
+|  | 1 shorter |  |  |  | 0.2 | 73 to 73 |
 
 ## Pixel clock, host side
 
@@ -94,21 +92,23 @@ No line has moved since the record of 2026-12-25 00:27 UTC (same board file).
 
 | # | Layer | Its plane | Width (mm) | Pour beside it (mm) | Length (mm) | Ω |
 |---|---|---|---|---|---|---|
-| 1 | F.Cu | In1.Cu (`GND`) 0.2 mm below | 0.15 | – | 10.4 | 71.3 |
-| 2 | B.Cu | In2.Cu (`GND`) 0.2 mm above | 0.15 | – | 0.7 | 71.3 |
+| 1 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.15 | – | 9.1 | 73.2 |
+| 2 | F.Cu | In1.Cu (`GND`) 0.2104 mm below | 0.15 | 0.5 on one side | 0.9 | 72.8 |
+| 3 | B.Cu | In2.Cu (`GND`) 0.2104 mm above | 0.15 | – | 0.7 | 73.2 |
+|  | 2 shorter |  |  |  | 0.4 | 73 to 73 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e` |
-| Board commit | `747efcc8d580813a6629667b46d17612187a9612` |
+| Board checksum (SHA-256) | `70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `96888095346a7d3d…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `2e0a97f0683c897a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics impedance thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-25 00:46:17 UTC |
+| Run at | 2026-12-25 20:52:09 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |
 
 ## Reader notes

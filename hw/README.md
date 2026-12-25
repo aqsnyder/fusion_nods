@@ -105,7 +105,8 @@ Records are committed together with the board that they were made from, without 
 model is not ours to pass on: keep it out of the repository, and the decks that contain it too. The board's README
 has a table with the result of each tool. What a passing package needs, learnt on the first boards:
 
-- The thickness in Board Setup must be the stack-up's. The template's 1.6 mm shows up only in the fab's order sheet.
+- Layers, copper weights and thickness come from [`tools/stackups.py`](tools/stackups.py), the list of what JLCPCB and PCBWay really build (D-116); `gen/layout.py` writes them into the board. Never set them in KiCad's Board Setup.
+- The order sheet takes the layers from the board and the rest from `[spec]` in `fab-rules.toml`: the stack-up's name, the copper inside, which nets want which impedance, and which test. Without the row `impedance` it says "Impedance control: None".
 - A place that stays empty has no solder paste (`fn_passives:R_0402_1005Metric_NoPaste`).
 - Wire pads, test points and jumpers that are in the schematic must not be excluded from the position files.
 - Finish, solder mask and silkscreen colours are set in Board Setup or in `fab-rules.toml`.

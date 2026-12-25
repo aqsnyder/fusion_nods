@@ -7,17 +7,17 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
 | VBUS: USB-C to the source jumper | `VBUS` | 0.8 | 4.67 | 3.7 | 3 | 49 | 0.06 | ok |
-| +5V_HOST: Efinix's card to the source jumper | `+5V_HOST` | 0.8 | 79.72 | 63.8 | 51 | 78 | 0.61 | ok |
+| +5V_HOST: Efinix's card to the source jumper | `+5V_HOST` | 0.8 | 85.02 | 68.0 | 54 | 108 | 0.61 | ok |
 | 5 V in: source jumper to the eFuse | `/Power/VIN_5V` | 0.8 | 11.29 | 9.0 | 7 | 46 | – | ok |
-| +5V: eFuse to the buck | `+5V` | 0.8 | 8.09 | 6.5 | 5 | 85 | 0.42 | ok |
-| +3V3: inductor to the core switch | `+3V3` | 1.06 | 7.02 | 7.4 | 8 | 88 | 1.06 | ok |
+| +5V: eFuse to the buck | `+5V` | 0.8 | 10.03 | 8.0 | 6 | 85 | 0.42 | ok |
+| +3V3: inductor to the core switch | `+3V3` | 1.06 | 8.12 | 8.6 | 9 | 63 | 0.62 | ok |
 | +3V3_CORE: core switch to the current jumper and the 1.8 V regulator | `+3V3_CORE` | 1.06 | – | 0.5 | 0 | 19 | – | ok |
 | Current jumper to the ferrite bead | `Net-(JP3-B)` | 1.03 | 1.28 | 1.3 | 1 | 31 | – | ok |
-| +3V3_BOSON: ferrite bead to the core's four supply pins | `+3V3_BOSON` | 1.03 | – | 8.2 | 8 | 43 | 0.41 | ok |
-| GND: the core's return to the buck | `GND` | 1.03 | 2.84 | 2.9 | 3 | 94 | 0.80 | ok |
-| +1V8: regulator to the buffers | `+1V8` | 0.03 | – | 0.1 | 0 | 2 | 0.03 | ok |
+| +3V3_BOSON: ferrite bead to the core's four supply pins | `+3V3_BOSON` | 1.03 | – | 12.4 | 13 | 49 | 0.44 | ok |
+| GND: the core's return to the buck | `GND` | 1.03 | 3.36 | 3.5 | 4 | 94 | 0.76 | ok |
+| +1V8: regulator to the buffers | `+1V8` | 0.03 | – | 0.2 | 0 | 2 | 0.03 | ok |
 
-No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
+No rail has moved since the record of 2026-12-25 20:38 UTC (same board file).
 
 ## VBUS: USB-C to the source jumper
 
@@ -59,19 +59,19 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Net | `+5V_HOST` |
 | Current in at | `J2:3` |
 | Current out at | `JP1:3`, 0.8 A |
-| Resistance | 79.722 mΩ |
-| Drop | 63.78 mV |
-| Heat in the copper | 51.0 mW |
-| Peak current density | 78 A/mm² on B.Cu near (147.2, 114.2) mm, averaged over 0.5 mm |
+| Resistance | 85.017 mΩ |
+| Drop | 68.01 mV |
+| Heat in the copper | 54.4 mW |
+| Peak current density | 108 A/mm² on In2.Cu near (127.2, 119.2) mm, averaged over 0.5 mm |
 | Vias | 4 carry 1 % of the current or more; the largest carries 0.61 A at (126.50, 116.50) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 936 nodes; on a 0.5 mm grid the drop is 63.51 mV (-0.4 %) |
+| Grid | 0.25 mm, 936 nodes; on a 0.5 mm grid the drop is 67.67 mV (-0.5 %) |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
 | (126.50, 116.50) | 0.3 | 0.61 |
-| (129.85, 122.10) | 0.3 | 0.53 |
-| (129.85, 121.25) | 0.3 | 0.28 |
+| (129.85, 122.10) | 0.3 | 0.43 |
+| (129.85, 121.25) | 0.3 | 0.37 |
 | (125.90, 115.90) | 0.3 | 0.19 |
 
 ## 5 V in: source jumper to the eFuse
@@ -104,20 +104,20 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Net | `+5V` |
 | Current in at | `U4:1` |
 | Current out at | `U1:6`, 0.8 A |
-| Resistance | 8.089 mΩ |
-| Drop | 6.47 mV |
-| Heat in the copper | 5.2 mW |
+| Resistance | 10.031 mΩ |
+| Drop | 8.03 mV |
+| Heat in the copper | 6.4 mW |
 | Peak current density | 85 A/mm² on F.Cu near (164.8, 99.2) mm, averaged over 0.5 mm |
-| Vias | 4 carry 1 % of the current or more; the largest carries 0.42 A at (154.75, 97.80) mm |
+| Vias | 4 carry 1 % of the current or more; the largest carries 0.42 A at (163.60, 95.25) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.125 mm, 4602 nodes; on a 0.25 mm grid the drop is 6.38 mV (-1.3 %) |
+| Grid | 0.125 mm, 4602 nodes; on a 0.25 mm grid the drop is 7.92 mV (-1.3 %) |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (154.75, 97.80) | 0.3 | 0.42 |
-| (163.60, 95.25) | 0.3 | 0.41 |
-| (164.25, 95.25) | 0.3 | 0.39 |
-| (155.72, 99.00) | 0.3 | 0.38 |
+| (163.60, 95.25) | 0.3 | 0.42 |
+| (154.75, 97.80) | 0.3 | 0.41 |
+| (155.72, 99.00) | 0.3 | 0.39 |
+| (164.25, 95.25) | 0.3 | 0.38 |
 
 ## +3V3: inductor to the core switch
 
@@ -130,19 +130,20 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Net | `+3V3` |
 | Current in at | `L1:2` |
 | Current out at | `U2:1`, 1.06 A |
-| Resistance | 7.018 mΩ |
-| Drop | 7.44 mV |
-| Heat in the copper | 7.9 mW |
-| Peak current density | 88 A/mm² on F.Cu near (170.8, 107.8) mm, averaged over 0.5 mm |
-| Vias | 3 carry 1 % of the current or more; the largest carries 1.06 A at (171.00, 108.45) mm |
+| Resistance | 8.119 mΩ |
+| Drop | 8.61 mV |
+| Heat in the copper | 9.1 mW |
+| Peak current density | 63 A/mm² on F.Cu near (170.2, 107.8) mm, averaged over 0.5 mm |
+| Vias | 4 carry 1 % of the current or more; the largest carries 0.62 A at (168.50, 96.40) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 1615 nodes; on a 0.5 mm grid the drop is 7.80 mV (+4.8 %) |
+| Grid | 0.25 mm, 1632 nodes; on a 0.5 mm grid the drop is 8.54 mV (-0.8 %) |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (171.00, 108.45) | 0.3 | 1.06 |
 | (168.50, 96.40) | 0.3 | 0.62 |
-| (170.65, 96.40) | 0.3 | 0.44 |
+| (171.00, 108.45) | 0.3 | 0.54 |
+| (170.30, 108.45) | 0.3 | 0.52 |
+| (170.65, 96.40) | 0.3 | 0.43 |
 
 ## +3V3_CORE: core switch to the current jumper and the 1.8 V regulator
 
@@ -197,27 +198,27 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Net | `+3V3_BOSON` |
 | Current in at | `FB1:2` |
 | Loads | 4, 1.03 A together |
-| Largest drop | 8.17 mV |
-| Heat in the copper | 8.4 mW |
-| Peak current density | 43 A/mm² on F.Cu near (148.2, 97.8) mm, averaged over 0.5 mm |
-| Vias | 7 carry 1 % of the current or more; the largest carries 0.41 A at (164.75, 115.95) mm |
+| Largest drop | 12.39 mV |
+| Heat in the copper | 12.7 mW |
+| Peak current density | 49 A/mm² on In2.Cu near (151.2, 100.2) mm, averaged over 0.5 mm |
+| Vias | 7 carry 1 % of the current or more; the largest carries 0.44 A at (164.75, 115.95) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 3083 nodes; on a 0.5 mm grid the drop is 8.22 mV (+0.6 %) |
+| Grid | 0.25 mm, 3568 nodes; on a 0.5 mm grid the drop is 12.47 mV (+0.6 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `J1:2` | 0.2575 | 8.06 |
-| `J1:4` | 0.2575 | 8.17 |
-| `J1:6` | 0.2575 | 8.14 |
-| `J1:8` | 0.2575 | 8.16 |
+| `J1:2` | 0.2575 | 12.28 |
+| `J1:4` | 0.2575 | 12.39 |
+| `J1:6` | 0.2575 | 12.36 |
+| `J1:8` | 0.2575 | 12.38 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (164.75, 115.95) | 0.3 | 0.41 |
-| (164.75, 116.85) | 0.3 | 0.34 |
+| (164.75, 115.95) | 0.3 | 0.44 |
+| (164.75, 116.85) | 0.3 | 0.33 |
 | (147.00, 97.15) | 0.2 | 0.28 |
-| (164.62, 118.40) | 0.3 | 0.28 |
 | (147.70, 97.15) | 0.2 | 0.27 |
+| (164.62, 118.40) | 0.3 | 0.26 |
 
 ## GND: the core's return to the buck
 
@@ -230,28 +231,28 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Net | `GND` |
 | Current in at | `J1:1`, `J1:3`, `J1:5`, `J1:7` |
 | Current out at | `U1:4`, 1.03 A |
-| Resistance | 2.835 mΩ |
-| Drop | 2.92 mV |
-| Heat in the copper | 3.0 mW |
+| Resistance | 3.359 mΩ |
+| Drop | 3.46 mV |
+| Heat in the copper | 3.6 mW |
 | Peak current density | 94 A/mm² on F.Cu near (165.8, 99.8) mm, averaged over 0.5 mm |
-| Vias | 26 carry 1 % of the current or more; the largest carries 0.80 A at (166.65, 100.40) mm |
+| Vias | 40 carry 1 % of the current or more; the largest carries 0.76 A at (166.65, 100.40) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.125 mm, 418702 nodes; on a 0.25 mm grid the drop is 2.96 mV (+1.2 %) |
+| Grid | 0.125 mm, 418011 nodes; on a 0.25 mm grid the drop is 3.49 mV (+0.8 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
-| `J1:1` | 0.251 |
-| `J1:3` | 0.248 |
+| `J1:1` | 0.248 |
+| `J1:3` | 0.246 |
 | `J1:5` | 0.252 |
-| `J1:7` | 0.280 |
+| `J1:7` | 0.283 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (166.65, 100.40) | 0.3 | 0.80 |
-| (147.60, 100.00) | 0.2 | 0.49 |
-| (146.40, 100.00) | 0.2 | 0.31 |
-| (169.55, 100.85) | 0.3 | 0.14 |
-| (145.40, 100.00) | 0.2 | 0.13 |
+| (166.65, 100.40) | 0.3 | 0.76 |
+| (147.60, 100.00) | 0.2 | 0.46 |
+| (146.40, 100.00) | 0.2 | 0.29 |
+| (169.55, 100.85) | 0.3 | 0.16 |
+| (145.40, 100.00) | 0.2 | 0.14 |
 
 ## +1V8: regulator to the buffers
 
@@ -264,21 +265,21 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 | Net | `+1V8` |
 | Current in at | `U3:5` |
 | Loads | 6, 0.03 A together |
-| Largest drop | 0.14 mV |
+| Largest drop | 0.18 mV |
 | Heat in the copper | 0.0 mW |
 | Peak current density | 2 A/mm² on F.Cu near (155.8, 105.2) mm, averaged over 0.5 mm |
 | Vias | 7 carry 1 % of the current or more; the largest carries 0.03 A at (155.45, 105.60) mm |
 | Copper taken at | 60 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 9047 nodes; on a 0.5 mm grid the drop is 0.13 mV (-2.3 %) |
+| Grid | 0.25 mm, 9047 nodes; on a 0.5 mm grid the drop is 0.17 mV (-1.6 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `U6:1` | 0.008 | 0.14 |
-| `U7:1` | 0.008 | 0.13 |
-| `U8:1` | 0.008 | 0.12 |
-| `U9:1` | 0.002 | 0.11 |
-| `U10:1` | 0.002 | 0.09 |
-| `U11:5` | 0.002 | 0.09 |
+| `U6:1` | 0.008 | 0.18 |
+| `U7:1` | 0.008 | 0.17 |
+| `U8:1` | 0.008 | 0.14 |
+| `U9:1` | 0.002 | 0.15 |
+| `U10:1` | 0.002 | 0.11 |
+| `U11:5` | 0.002 | 0.12 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
@@ -293,14 +294,14 @@ No rail has moved since the record of 2026-12-25 00:27 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e` |
-| Board commit | `747efcc8d580813a6629667b46d17612187a9612` |
+| Board checksum (SHA-256) | `70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `96888095346a7d3d…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `2e0a97f0683c897a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics rails thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-25 00:45:24 UTC |
+| Run at | 2026-12-25 20:52:12 UTC |
 
 ## Reader notes
 

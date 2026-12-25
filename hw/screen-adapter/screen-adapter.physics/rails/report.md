@@ -10,10 +10,12 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | +5V_KIT: the kit's pin 3 to the source jumper | `+5V_KIT` | 0.6 | 20.85 | 12.5 | 8 | 42 | – | ok |
 | VIN: source jumper to the electronic fuse | `VIN` | 0.6 | 4.14 | 2.5 | 1 | 28 | – | ok |
 | VPOD: electronic fuse to the cable's three contacts | `VPOD` | 0.6 | – | 2.6 | 2 | 44 | – | ok |
-| GND: the cable's shell back to the bench supply | `GND` | 0.6 | 0.24 | 0.1 | 0 | 2 | 0.05 | ok |
-| +3V3: the kit's pin 1 to the 1.8 V regulator | `+3V3` | 0.02 | 30.97 | 0.6 | 0 | 2 | 0.02 | ok |
+| GND: the cable's shell back to the bench supply | `GND` | 0.6 | 0.36 | 0.2 | 0 | 4 | 0.05 | ok |
+| +3V3: the kit's pin 1 to the 1.8 V regulator | `+3V3` | 0.02 | 30.92 | 0.6 | 0 | 2 | 0.02 | ok |
 
-No rail has moved since the record of 2026-12-25 06:02 UTC (the board file has changed since).
+Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
+
+- GND: the cable's shell back to the bench supply: drop 0.2 mV, was 0.1 (+50 %)
 
 ## VEXT: header of the bench supply to the source jumper
 
@@ -106,26 +108,26 @@ No rail has moved since the record of 2026-12-25 06:02 UTC (the board file has c
 | Net | `GND` |
 | Current in at | `J2:MP` |
 | Current out at | `J3:1, J3:3`, 0.6 A |
-| Resistance | 0.240 mΩ |
-| Drop | 0.14 mV |
+| Resistance | 0.361 mΩ |
+| Drop | 0.22 mV |
 | Heat in the copper | 0.1 mW |
-| Peak current density | 2 A/mm² on F.Cu near (121.2, 84.2) mm, averaged over 0.5 mm |
-| Vias | 26 carry 1 % of the current or more; the largest carries 0.05 A at (130.85, 88.50) mm |
+| Peak current density | 4 A/mm² on F.Cu near (121.2, 84.2) mm, averaged over 0.5 mm |
+| Vias | 30 carry 1 % of the current or more; the largest carries 0.05 A at (130.85, 88.50) mm |
 | Copper taken at | 45 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 52208 nodes; on a 0.5 mm grid the drop is 0.14 mV (-1.0 %) |
+| Grid | 0.25 mm, 52208 nodes; on a 0.5 mm grid the drop is 0.21 mV (-1.5 %) |
 
 | How the current divides between the pads it leaves at | A |
 |---|---|
-| `J3:1` | 0.212 |
-| `J3:3` | 0.388 |
+| `J3:1` | 0.224 |
+| `J3:3` | 0.376 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
 | (130.85, 88.50) | 0.2 | 0.05 |
-| (130.85, 87.80) | 0.2 | 0.04 |
 | (130.85, 85.47) | 0.2 | 0.04 |
-| (133.45, 89.69) | 0.2 | 0.04 |
+| (130.85, 87.80) | 0.2 | 0.04 |
 | (130.85, 86.17) | 0.2 | 0.04 |
+| (133.45, 89.69) | 0.2 | 0.04 |
 
 ## +3V3: the kit's pin 1 to the 1.8 V regulator
 
@@ -138,7 +140,7 @@ No rail has moved since the record of 2026-12-25 06:02 UTC (the board file has c
 | Net | `+3V3` |
 | Current in at | `J1:1` |
 | Current out at | `U2:1`, 0.02 A |
-| Resistance | 30.969 mΩ |
+| Resistance | 30.920 mΩ |
 | Drop | 0.62 mV |
 | Heat in the copper | 0.0 mW |
 | Peak current density | 2 A/mm² on F.Cu near (132.2, 102.2) mm, averaged over 0.5 mm |
@@ -155,14 +157,14 @@ No rail has moved since the record of 2026-12-25 06:02 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d` |
-| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9` |
+| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics rails screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 06:16:46 UTC |
+| Run at | 2026-12-25 20:41:45 UTC |
 
 ## Reader notes
 

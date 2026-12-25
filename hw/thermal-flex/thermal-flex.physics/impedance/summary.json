@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T00:35:16Z",
+ "generated": "2026-12-25T20:52:41Z",
  "board": {
   "file": "thermal-flex.kicad_pcb",
-  "sha256": "e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2",
+  "sha256": "bf08ac805e6e00170f99fba1dcd7a0750d1bce4bc9e4326fe95f80aca67e0c27",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
-   "dirty": false
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-flex.physics.toml",
-  "sha256": "3479b2cbd666ddc7fddbd80154495fb5c83609aa28d0772cda62b50053729905"
+  "sha256": "dcde88d508273e7200e723eaa1645f7c8a129aeb87e7e7b80cb5f716c96c9396"
  },
  "command": "kicad-physics impedance thermal-flex.kicad_pcb",
  "check": "impedance",
@@ -38,30 +38,30 @@
     {
      "n": 1,
      "layer": "F.Cu",
-     "width_mm": 0.1,
-     "length_mm": 25.76,
+     "width_mm": 0.12,
+     "length_mm": 25.7,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "gap_mm": 0.2,
-     "ohm": 90.61,
-     "er_eff": 2.82,
-     "ps_mm": 5.601,
-     "off_pct": 0.7,
+     "gap_mm": 0.18,
+     "ohm": 91.47,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 1.6,
      "on_target": true
     },
     {
      "n": 2,
      "layer": "B.Cu",
-     "width_mm": 0.1,
+     "width_mm": 0.12,
      "length_mm": 3.48,
      "planes": [],
-     "gap_mm": 0.18,
+     "gap_mm": 0.16,
      "pour_mm": [
       0.125
      ],
@@ -74,40 +74,40 @@
      "n": 3,
      "layer": "F.Cu",
      "width_mm": 0.1,
-     "length_mm": 1.79,
+     "length_mm": 2.0,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.1,
-     "ohm": 83.89,
-     "er_eff": 2.807,
-     "ps_mm": 5.589,
-     "off_pct": -6.8,
+     "ohm": 91.03,
+     "er_eff": 2.924,
+     "ps_mm": 5.704,
+     "off_pct": 1.1,
      "on_target": true
     },
     {
      "n": 4,
      "layer": "F.Cu",
-     "width_mm": 0.1,
-     "length_mm": 0.94,
+     "width_mm": 0.12,
+     "length_mm": 0.84,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "gap_mm": 0.3,
-     "ohm": 92.48,
-     "er_eff": 2.846,
-     "ps_mm": 5.627,
-     "off_pct": 2.8,
+     "gap_mm": 0.28,
+     "ohm": 94.64,
+     "er_eff": 2.948,
+     "ps_mm": 5.727,
+     "off_pct": 5.2,
      "on_target": true
     },
     {
@@ -120,26 +120,23 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.15,
-     "ohm": 88.45,
-     "er_eff": 2.806,
-     "ps_mm": 5.588,
-     "off_pct": -1.7,
+     "ohm": 97.47,
+     "er_eff": 2.91,
+     "ps_mm": 5.69,
+     "off_pct": 8.3,
      "on_target": true
     },
     {
      "n": 6,
-     "layer": "B.Cu",
-     "width_mm": 0.1,
-     "length_mm": 0.49,
+     "layer": "F.Cu",
+     "width_mm": 0.12,
+     "length_mm": 0.48,
      "planes": [],
-     "gap_mm": 0.2,
-     "pour_mm": [
-      0.125
-     ],
+     "gap_mm": 0.18,
      "ohm": null,
      "why": "no plane on either side of the track",
      "off_pct": null,
@@ -147,11 +144,14 @@
     },
     {
      "n": 7,
-     "layer": "F.Cu",
-     "width_mm": 0.1,
+     "layer": "B.Cu",
+     "width_mm": 0.12,
      "length_mm": 0.48,
      "planes": [],
-     "gap_mm": 0.2,
+     "gap_mm": 0.18,
+     "pour_mm": [
+      0.125
+     ],
      "ohm": null,
      "why": "no plane on either side of the track",
      "off_pct": null,
@@ -160,50 +160,30 @@
     {
      "n": 8,
      "layer": "F.Cu",
-     "width_mm": 0.1,
-     "length_mm": 0.37,
+     "width_mm": 0.11,
+     "length_mm": 0.2,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "gap_mm": 0.11,
-     "ohm": 85.13,
-     "er_eff": 2.804,
-     "ps_mm": 5.586,
-     "off_pct": -5.4,
+     "gap_mm": 0.14,
+     "ohm": 92.46,
+     "er_eff": 2.911,
+     "ps_mm": 5.691,
+     "off_pct": 2.7,
      "on_target": true
     },
     {
      "n": 9,
-     "layer": "F.Cu",
-     "width_mm": 0.1,
-     "length_mm": 0.22,
-     "planes": [
-      {
-       "layer": "B.Cu",
-       "net": "GND",
-       "side": "below",
-       "mm": 0.05
-      }
-     ],
-     "gap_mm": 0.31,
-     "ohm": 92.59,
-     "er_eff": 2.848,
-     "ps_mm": 5.629,
-     "off_pct": 2.9,
-     "on_target": true
-    },
-    {
-     "n": 10,
      "layer": "B.Cu",
-     "width_mm": 0.1,
+     "width_mm": 0.12,
      "length_mm": 0.12,
      "planes": [],
-     "gap_mm": 0.23,
+     "gap_mm": 0.21,
      "pour_mm": [
       0.125
      ],
@@ -213,52 +193,72 @@
      "on_target": false
     },
     {
-     "n": 11,
+     "n": 10,
      "layer": "F.Cu",
-     "width_mm": 0.1,
+     "width_mm": 0.11,
      "length_mm": 0.12,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "gap_mm": 0.12,
-     "ohm": 86.17,
-     "er_eff": 2.803,
-     "ps_mm": 5.585,
-     "off_pct": -4.3,
+     "gap_mm": 0.19,
+     "ohm": 95.9,
+     "er_eff": 2.919,
+     "ps_mm": 5.699,
+     "off_pct": 6.6,
+     "on_target": true
+    },
+    {
+     "n": 11,
+     "layer": "F.Cu",
+     "width_mm": 0.12,
+     "length_mm": 0.12,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.065
+      }
+     ],
+     "gap_mm": 0.29,
+     "ohm": 94.82,
+     "er_eff": 2.95,
+     "ps_mm": 5.73,
+     "off_pct": 5.4,
      "on_target": true
     },
     {
      "n": 12,
      "layer": "F.Cu",
-     "width_mm": 0.1,
+     "width_mm": 0.12,
      "length_mm": 0.12,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "gap_mm": 0.4,
-     "ohm": 93.25,
-     "er_eff": 2.863,
-     "ps_mm": 5.644,
-     "off_pct": 3.6,
+     "gap_mm": 0.38,
+     "ohm": 95.91,
+     "er_eff": 2.971,
+     "ps_mm": 5.75,
+     "off_pct": 6.6,
      "on_target": true
     },
     {
      "n": 13,
      "layer": "B.Cu",
-     "width_mm": 0.1,
+     "width_mm": 0.12,
      "length_mm": 0.11,
      "planes": [],
-     "gap_mm": 0.26,
+     "gap_mm": 0.24,
      "pour_mm": [
       0.125
      ],
@@ -271,24 +271,44 @@
      "n": 14,
      "layer": "F.Cu",
      "width_mm": 0.1,
-     "length_mm": 0.07,
+     "length_mm": 0.1,
      "planes": [
       {
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "gap_mm": 0.25,
-     "ohm": 91.78,
-     "er_eff": 2.834,
-     "ps_mm": 5.615,
-     "off_pct": 2.0,
-     "on_target": true
+     "gap_mm": 0.31,
+     "ohm": 103.84,
+     "er_eff": 2.95,
+     "ps_mm": 5.729,
+     "off_pct": 15.4,
+     "on_target": false
     },
     {
      "n": 15,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.1,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.065
+      }
+     ],
+     "gap_mm": 0.3,
+     "ohm": 103.67,
+     "er_eff": 2.947,
+     "ps_mm": 5.727,
+     "off_pct": 15.2,
+     "on_target": false
+    },
+    {
+     "n": 16,
      "layer": "F.Cu",
      "width_mm": 0.1,
      "length_mm": 0.07,
@@ -297,33 +317,73 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
+      }
+     ],
+     "gap_mm": 0.25,
+     "ohm": 102.56,
+     "er_eff": 2.934,
+     "ps_mm": 5.713,
+     "off_pct": 14.0,
+     "on_target": false
+    },
+    {
+     "n": 17,
+     "layer": "F.Cu",
+     "width_mm": 0.1,
+     "length_mm": 0.07,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.065
       }
      ],
      "gap_mm": 0.33,
-     "ohm": 92.78,
-     "er_eff": 2.852,
-     "ps_mm": 5.633,
-     "off_pct": 3.1,
-     "on_target": true
+     "ohm": 104.14,
+     "er_eff": 2.955,
+     "ps_mm": 5.734,
+     "off_pct": 15.7,
+     "on_target": false
+    },
+    {
+     "n": 18,
+     "layer": "F.Cu",
+     "width_mm": 0.11,
+     "length_mm": 0.05,
+     "planes": [
+      {
+       "layer": "B.Cu",
+       "net": "GND",
+       "side": "below",
+       "mm": 0.065
+      }
+     ],
+     "gap_mm": 0.35,
+     "ohm": 99.8,
+     "er_eff": 2.962,
+     "ps_mm": 5.741,
+     "off_pct": 10.9,
+     "on_target": false
     }
    ],
    "vias": 4,
    "notes": [],
-   "at_holes_mm": 2.83,
-   "ohm": 90.61,
-   "delay_ps": 168.2,
-   "low_ohm": 83.89,
-   "high_ohm": 93.25,
-   "no_plane_mm": 4.68,
+   "at_holes_mm": 2.82,
+   "ohm": 91.47,
+   "delay_ps": 171.4,
+   "low_ohm": 91.03,
+   "high_ohm": 104.14,
+   "no_plane_mm": 4.67,
    "net_mm": {
     "USB_D_P": 37.52,
     "USB_D_N": 37.57
    },
    "skew_mm": 0.04,
    "skew_ps": 0.2,
-   "off_mm": 4.68,
-   "allowed_mm": 5.0,
+   "off_mm": 5.06,
+   "allowed_mm": 5.5,
    "plot": "line1_USB_pair.png"
   },
   {
@@ -347,12 +407,12 @@
        "layer": "B.Cu",
        "net": "GND",
        "side": "below",
-       "mm": 0.05
+       "mm": 0.065
       }
      ],
-     "ohm": 47.22,
-     "er_eff": 2.898,
-     "ps_mm": 5.679
+     "ohm": 53.38,
+     "er_eff": 3.021,
+     "ps_mm": 5.797
     },
     {
      "n": 2,
@@ -393,28 +453,28 @@
    "vias": 2,
    "notes": [],
    "at_holes_mm": 2.12,
-   "ohm": 47.22,
-   "delay_ps": 171.7,
-   "low_ohm": 47.22,
-   "high_ohm": 47.22,
+   "ohm": 53.38,
+   "delay_ps": 175.3,
+   "low_ohm": 53.38,
+   "high_ohm": 53.38,
    "no_plane_mm": 4.45,
    "plot": "line2_Pixel_clock.png"
   }
  ],
  "impedance_since": {
-  "record": "2026-12-23T09:40:24Z",
+  "record": "2026-12-25T20:51:31Z",
   "board_changed": false,
   "impedance": [
    {
     "name": "USB pair",
-    "change": "same",
-    "was_ohm": 90.61,
-    "was_status": "ok"
+    "change": "moved",
+    "was_ohm": 91.47,
+    "was_status": "over"
    },
    {
     "name": "Pixel clock",
     "change": "same",
-    "was_ohm": 47.22,
+    "was_ohm": 53.38,
     "was_status": "ok"
    }
   ],

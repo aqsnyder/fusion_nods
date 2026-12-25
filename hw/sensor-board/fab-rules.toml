@@ -3,11 +3,15 @@
 
 [spec]
 quantity = "To be decided"
+thickness = "1.2 mm"
+fab_stackup = "JLC061211-2116 (from the fab's own impedance calculator, 2026-12-25)"
+copper = "1 oz outer, 1 oz inner: it carries the image sensor's heat away"
 finish = "ENIG"                         # flat pads for the 122-land sensor and the 0.3 mm flex connector
 solder_mask = "Black, matte, both sides"  # less stray light behind the lens
 silkscreen = "White"
 min_track_space = "0.15 / 0.15 mm (6 / 6 mil)"
-impedance = "100 ohm differential on F.Cu and In3.Cu, camera pairs only: the fab may adjust their width and gap"
+impedance = "100 ohm +-10 % differential, five pairs (CSI_*: 0.15 mm tracks, 0.25 mm apart) on In3.Cu between In2.Cu and In4.Cu. The fab may adjust the width."
+impedance_test = "The precision test, for +-10 %. It costs extra; the free one only checks +-20 %"
 "Via process" = "Tented"
 
 [bom]
@@ -25,7 +29,4 @@ assembly = [
   "U1 (image sensor) sees one reflow, with its cover glass at 245 C at most: 60 to 120 s at 150 to 180 C, 10 to 30 s above 230 C, peak 240 C +-5 C. No wash after it is fitted.",
   "No X-ray inspection of U1, or of a board that carries it: Sony warns that it can damage the sensor.",
   "U1 is soldered within 72 hours of opening its bag. After that it is baked first, once only, 24 hours at 125 C.",
-]
-questions = [
-  "What is your 6-layer, 1.2 mm stack-up, and which track width and gap give 100 ohm differential on the outer layer and on layer 4?",
 ]

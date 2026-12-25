@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:01:51Z",
+ "generated": "2026-12-25T20:38:56Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "ccfc748248f3fdcca89ec24011ed2c98e654cacb5ad649fa968b6aa186a15f69",
+  "sha256": "363cb69fd3934f74c3cc0fc2de6e70c86beadcba2e6116a1b4775a3e635431b7",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9bc8fa4a4ad00041738e79fbaf9682842fcdb75a",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -30,11 +30,11 @@
    "h_top_W_m2K": 9.0,
    "h_bottom_W_m2K": 9.0,
    "mesh_mm": 0.5,
-   "nodes": 25900,
+   "nodes": 26143,
    "heat_W": 0.907,
    "parts_W": 0.907,
-   "hottest_C": 121.5,
-   "rise_K": 86.5,
+   "hottest_C": 120.16,
+   "rise_K": 85.16,
    "hottest": {
     "layer": "F.Cu",
     "x": 128.5,
@@ -42,86 +42,86 @@
     "near": "U1",
     "pad": "U1:25"
    },
-   "out_top_W": 0.45556,
-   "out_bottom_W": 0.45144,
+   "out_top_W": 0.45548,
+   "out_bottom_W": 0.45152,
    "sources": [
     {
      "name": "U1:25",
      "W": 0.75,
      "pads": 1,
-     "C": 120.27,
-     "hottest_C": 121.5,
+     "C": 118.92,
+     "hottest_C": 120.16,
      "junction_K_W": 3.0,
-     "junction_C": 122.52
+     "junction_C": 121.17
     },
     {
      "name": "L1",
      "W": 0.12,
      "pads": 2,
-     "C": 111.03,
-     "hottest_C": 113.32
+     "C": 109.25,
+     "hottest_C": 110.77
     },
     {
      "name": "F1",
      "W": 0.03,
      "pads": 2,
-     "C": 105.1,
-     "hottest_C": 106.6
+     "C": 105.12,
+     "hottest_C": 106.56
     },
     {
      "name": "R24",
      "W": 0.007,
      "pads": 2,
-     "C": 102.29,
-     "hottest_C": 102.7
+     "C": 102.44,
+     "hottest_C": 102.84
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 120.33
-    },
-    {
-     "ref": "L1",
-     "C": 113.32
+     "C": 119.13
     },
     {
      "ref": "R3",
-     "C": 111.57
-    },
-    {
-     "ref": "C4",
-     "C": 111.47
+     "C": 111.75
     },
     {
      "ref": "R4",
-     "C": 111.02
+     "C": 111.2
+    },
+    {
+     "ref": "C4",
+     "C": 111.09
+    },
+    {
+     "ref": "L1",
+     "C": 110.62
     },
     {
      "ref": "C5",
-     "C": 109.5
+     "C": 109.74
     },
     {
      "ref": "R5",
-     "C": 108.04
+     "C": 108.91
+    },
+    {
+     "ref": "C6",
+     "C": 108.08
     },
     {
      "ref": "C10",
-     "C": 107.7
-    },
-    {
-     "ref": "Q2",
-     "C": 107.49
+     "C": 107.8
     },
     {
      "ref": "Q1",
-     "C": 107.49
+     "C": 107.74
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 119.51,
-    "moved_pct": -2.3
+    "hottest_C": 118.29,
+    "moved_pct": -2.2
    },
    "notes": [],
    "plot": "heat1_Charging_at_1_5_A_on_the_bench__no_pad_under_U1_.png"
@@ -134,11 +134,11 @@
    "h_top_W_m2K": 9.0,
    "h_bottom_W_m2K": 9.0,
    "mesh_mm": 0.5,
-   "nodes": 25900,
+   "nodes": 26143,
    "heat_W": 0.171,
    "parts_W": 0.171,
-   "hottest_C": 48.83,
-   "rise_K": 13.83,
+   "hottest_C": 48.52,
+   "rise_K": 13.52,
    "hottest": {
     "layer": "F.Cu",
     "x": 151.0,
@@ -146,105 +146,105 @@
     "near": "U3",
     "pad": "U3:2"
    },
-   "out_top_W": 0.08551,
-   "out_bottom_W": 0.08549,
+   "out_top_W": 0.08556,
+   "out_bottom_W": 0.08544,
    "sources": [
     {
      "name": "U1:25",
      "W": 0.05,
      "pads": 1,
-     "C": 47.79,
-     "hottest_C": 47.88
+     "C": 47.69,
+     "hottest_C": 47.79
     },
     {
      "name": "U3:9",
      "W": 0.07,
      "pads": 1,
-     "C": 48.45,
-     "hottest_C": 48.83
+     "C": 48.16,
+     "hottest_C": 48.52
     },
     {
      "name": "Q1:5",
      "W": 0.01,
      "pads": 1,
-     "C": 48.53,
-     "hottest_C": 48.55
+     "C": 48.07,
+     "hottest_C": 48.09
     },
     {
      "name": "Q2:5",
      "W": 0.01,
      "pads": 1,
-     "C": 48.46,
-     "hottest_C": 48.47
+     "C": 47.97,
+     "hottest_C": 47.98
     },
     {
      "name": "F1",
      "W": 0.025,
      "pads": 2,
-     "C": 47.84,
-     "hottest_C": 48.13
+     "C": 47.59,
+     "hottest_C": 47.82
     },
     {
      "name": "R24",
      "W": 0.006,
      "pads": 2,
      "C": 46.57,
-     "hottest_C": 46.61
+     "hottest_C": 46.6
     }
    ],
    "parts": [
     {
      "ref": "U3",
-     "C": 48.75
+     "C": 48.45
     },
     {
      "ref": "Q1",
-     "C": 48.55
+     "C": 48.08
     },
     {
      "ref": "Q2",
-     "C": 48.46
-    },
-    {
-     "ref": "C12",
-     "C": 48.17
+     "C": 47.98
     },
     {
      "ref": "F1",
-     "C": 48.11
+     "C": 47.81
+    },
+    {
+     "ref": "C12",
+     "C": 47.77
     },
     {
      "ref": "U1",
-     "C": 47.79
-    },
-    {
-     "ref": "R15",
-     "C": 47.59
+     "C": 47.71
     },
     {
      "ref": "C4",
-     "C": 47.5
+     "C": 47.45
     },
     {
      "ref": "C15",
-     "C": 47.5
+     "C": 47.36
     },
     {
      "ref": "C10",
-     "C": 47.48
+     "C": 47.36
+    },
+    {
+     "ref": "R3",
+     "C": 47.33
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 49.15,
-    "moved_pct": 2.3
+    "hottest_C": 48.69,
+    "moved_pct": 1.3
    },
    "notes": [],
    "plot": "heat2_Head_unit_at_8_W_from_the_cells__inside_of_the_c.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T05:38:22Z",
+  "record": "2026-12-25T06:01:51Z",
   "board_changed": true,
   "heat": [
    {
@@ -256,7 +256,7 @@
    },
    {
     "name": "Head unit at 8 W from the cells, inside of the case at 35 C",
-    "change": "same",
+    "change": "moved",
     "was_hottest_C": 48.83,
     "was_rise_K": 13.83,
     "was_status": "ok"

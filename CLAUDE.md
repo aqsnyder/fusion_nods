@@ -103,8 +103,8 @@ they do.
 **Every board goes through all of them** (Aaron, 2026-12-22). `python3 hw/toolcheck.py` says what is missing, failing
 or older than the board. After new copper on board A, B, D or the camera flex run `python3 hw/tools/lanes.py` too: it adds up the
 lanes of cameras and screens over all boards. Record the results in a table in the board's README. The versions are pinned in
-`hw/requirements-tools.txt` and `hw/requirements-spice.txt`. How to run KiCad and the tools in a cloud session:
-`hw/README.md`.
+`hw/requirements-tools.txt` and `hw/requirements-spice.txt`. Layers and copper weights come from `hw/tools/stackups.py`, never
+from KiCad's Board Setup (D-116). How to run KiCad and the tools in a cloud session: `hw/README.md`.
 
 Mechanics are in Onshape (link in `mechanical/README.md`). Board outlines and connector positions come from
 there through `mechanical/ecad/`, and each board's STEP goes back for a fit check.

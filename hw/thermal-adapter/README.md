@@ -13,15 +13,15 @@ before a Boson+ is connected (D-5, THM-4).
 
 | | |
 |---|---|
-| Size | 51.5 × 46.0 mm, 4 layers, 1.6 mm, 1 oz |
+| Size | 51.5 × 46.0 mm, 4 layers, 1.6 mm |
 | Layers | L1 parts and signals, L2 solid ground, L3 supply planes in ground, L4 signals, J2 and the core's decoupling |
-| Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere). Also passes `jlcpcb-multilayer` |
+| Fab | [JLCPCB's JLC04161H-7628](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere. Also passes `pcbway-standard` |
 | Parts | 104, all with `MPN` and `Manufacturer`; 0402 passives, one 0.4 mm pitch connector (J1), one 1.5 mm DFN (U1) |
 | Checks (2026-12-25) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
-| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). While the core's shutter moves (1.03 A) the host's 5 V loses 64 mV on its way across the board, every other supply at most 9 mV. 0.47 W, 81 °C at U1 in air of 30 °C. USB pair 90 Ω |
+| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). While the core's shutter moves (1.03 A) the host's 5 V loses 68 mV on its way across the board, the core's 3.3 V 12 mV behind its ferrite bead, every other supply at most 9 mV. 0.48 W, 85 °C at U1 in air of 30 °C. USB pair 92 Ω |
 | kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 32 part numbers |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1, J2 and U1 are our own drawings, compared with the makers' drawings and files ([list](../lib/CHECKED.md)) |
 
 The schematic PDF's cover, architecture and mechanical pages come from `frontpages.json`. The sheets, the board
@@ -145,8 +145,8 @@ a problem.
   such connector are 29.65 mm apart, measured by the 0.8 mm pitch of its pins, and the numbers printed there show
   the even pins at the card's outer edge. J2 is turned accordingly since 2026-12-24: J1 lies 16 mm outside the card's edge.
   Before that the board would have lain over the card. Compare with the card in hand before ordering.
-- **Stack-up.** The board file holds a nominal 0.2 mm prepreg stack, and the USB pair is drawn for 90 Ω on it. Take the
-  fab's real one at order (Q-10).
+- **Stack-up.** The USB pair is drawn for 90 Ω on the layers that JLCPCB lists. Another fab means other layers in
+  [`stackups.py`](../tools/stackups.py) and the pair's width worked out again (Q-10).
 - **3D models.** J1 and J2 are stand-in blocks of the right size; J3 and the rest are KiCad's.
 - **Signal tracks.** An autorouter's list, corrected by hand and not length matched. 43 places where a track crosses from
   ground to a supply plane, or changes layer away from a capacitor, are accepted: 1.8 V signals of 27 MHz or less, with

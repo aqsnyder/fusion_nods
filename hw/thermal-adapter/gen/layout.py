@@ -33,6 +33,8 @@ import xml.etree.ElementTree as ET
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
+import stackups  # noqa: E402
 BOARD_DIR = os.path.normpath(os.path.join(HERE, '..'))
 NAME = 'thermal-adapter'
 PCB = os.path.join(BOARD_DIR, NAME + '.kicad_pcb')
@@ -125,8 +127,7 @@ GND_TESTPOINTS = [(-15.4, -16.0, 'below'), (-17.9, 27.2, 'right'), (21.5, 27.0, 
 # planes on In2.Cu (the rest of In2 and all of In1 are ground): one outline per net
 PLANES = {
     '+1V8': [(-19.0, 6.4), (11.5, 6.4), (11.5, 5.0), (19.4, 5.0), (19.4, 19.6), (-19.0, 19.6)],
-    '+3V3_BOSON': [(5.4, -3.6), (10.9, -3.6), (10.9, 1.0), (24.0, 1.0), (24.0, 12.8), (25.4, 12.8), (25.4, 19.3),
-                   (19.9, 19.3), (19.9, 4.2), (5.4, 4.2)],
+    '+3V3_BOSON': [(5.4, -3.6), (10.9, -3.6), (10.9, 0.4), (25.8, 0.4), (25.8, 19.3), (19.9, 19.3), (19.9, 4.2), (5.4, 4.2)],
     '+5V': [(14.3, -5.4), (18.2, -5.4), (18.2, -6.9), (22.2, -6.9), (22.2, -5.4), (25.2, -5.4), (25.2, -0.4),
             (14.3, -0.4)],
     '+3V3': [(26.4, -4.4), (31.5, -4.4), (31.5, 9.2), (26.4, 9.2)],
@@ -153,7 +154,8 @@ POURS = [
 PAD_VIAS = [
     # supplies
     ('C3.1', -1.07, 0.0), ('C3.1', -0.1, 1.2), ('C5.1', 0.3, -1.25), ('C5.1', -0.35, -1.25),
-    ('C7.1', 0.0, -1.25), ('C8.1', 0.0, -1.25), ('C9.1', 0.0, 1.07), ('R6.1', -0.16, -0.75),
+    ('C7.1', 0.0, -1.25), ('C8.1', 0.0, -1.25), ('C9.1', 0.0, 1.07), ('C9.1', -0.7, 1.07),
+    ('R6.1', -0.16, -0.75),
     ('C11.1', 1.2, -0.45), ('C11.1', 1.2, 0.45), ('C12.1', 1.25, 0.2),
     ('U3.5', -1.01, 1.05),
     ('C24.1', 0.0, -1.07), ('C25.1', 0.0, 1.07), ('C26.1', 0.0, -1.07), ('C27.1', 0.0, 1.07),
@@ -448,10 +450,6 @@ def place(fp, x, y, rot, side):
 
 # ---------------------------------------------------------------- build
 TEMPLATE = os.path.join(HERE, 'board-template.kicad_pcb')     # the board as kicad-project-template's new-board made it
-# nominal PCBWay 4 layer, 1.6 mm: 1 oz everywhere, 0.2 mm prepreg (7628) under each outer layer. Confirm at order.
-STACKUP = [('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.2), ('In1.Cu', 'copper', 0.035),
-           ('dielectric 2', 'core', 1.065), ('In2.Cu', 'copper', 0.035), ('dielectric 3', 'prepreg', 0.2),
-           ('B.Cu', 'copper', 0.035)]
 
 
 def drop_block(lines, head):
@@ -468,7 +466,7 @@ def drop_block(lines, head):
 
 
 def fresh_board():
-    """Write the board file anew from the template: four copper layers, the stackup, nothing drawn."""
+    """Write the board file anew from the template: four copper layers, the stack-up of hw/tools/stackups.py, nothing drawn."""
     lines = open(TEMPLATE, encoding='utf-8').read().split('\n')
     for head in ('gr_rect', 'gr_text'):
         lines = drop_block(lines, head)
@@ -477,22 +475,11 @@ def fresh_board():
         ln = lines[i]
         if ln.strip() == '(0 "F.Cu" signal)':
             out += [ln, '\t\t(4 "In1.Cu" power)', '\t\t(6 "In2.Cu" power)']
-        elif ln.strip() == '(layer "F.Cu"':                       # replace copper and dielectric down to B.Cu
-            while lines[i].strip() != '(layer "B.Mask"':
-                i += 1
-            for name, kind, t in STACKUP:
-                out.append('\t\t\t(layer "%s"' % name)
-                out.append('\t\t\t\t(type "%s")' % kind)
-                out.append('\t\t\t\t(thickness %s)' % t)
-                if kind != 'copper':
-                    out += ['\t\t\t\t(material "FR4")', '\t\t\t\t(epsilon_r 4.6)', '\t\t\t\t(loss_tangent 0.02)']
-                out.append('\t\t\t)')
-            continue
         else:
             out.append(ln)
         i += 1
     with open(PCB, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(out))
+        f.write(stackups.put('\n'.join(out), NAME))
 
 
 def outline(bd):

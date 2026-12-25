@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T09:04:33Z",
+ "generated": "2026-12-25T20:41:59Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "2c5353dff7c2bc2a7ce705ad7fdac3c4d23992db244db7ad94a8d68a5a172ee9",
+  "sha256": "4c013ebf247c86ad27b519287f2b03afb2fefdbbe573f541a5d9c995100aa27c",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "ui-board.physics.toml",
   "sha256": "0131e94514bb77aef0b06bff960df41058e9c17fa54ce598cc4e32f654c38e24"
  },
- "command": "kicad-physics all ui-board.kicad_pcb",
+ "command": "kicad-physics rails ui-board.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -40,7 +40,7 @@
    "drop_mV": 2.655,
    "loss_mW": 2.87,
    "nodes": 284,
-   "R_mOhm": 2.4586,
+   "R_mOhm": 2.4582,
    "loads": [
     {
      "pads": "F1:1",
@@ -121,63 +121,63 @@
    "sources": [
     "F1:2"
    ],
-   "drop_mV": 3.31,
-   "loss_mW": 3.37,
-   "nodes": 7392,
+   "drop_mV": 6.171,
+   "loss_mW": 6.3,
+   "nodes": 7398,
    "loads": [
     {
      "pads": "U1:4",
      "A": 0.7,
-     "drop_mV": 3.31
+     "drop_mV": 6.171
     },
     {
      "pads": "U2:4",
      "A": 0.38,
-     "drop_mV": 2.774
+     "drop_mV": 5.22
     }
    ],
-   "peak_A_mm2": 25.7,
+   "peak_A_mm2": 47.6,
    "peak_at": {
-    "layer": "F.Cu",
-    "x": 133.25,
-    "y": 107.25
+    "layer": "In1.Cu",
+    "x": 143.25,
+    "y": 102.75
    },
-   "via_max_A": 0.357,
+   "via_max_A": 0.332,
    "via_at": {
-    "x": 133.7,
-    "y": 108.6
+    "x": 144.55,
+    "y": 91.1
    },
    "vias_carrying": 15,
    "vias": [
     {
-     "x": 133.7,
-     "y": 108.6,
-     "hole_mm": 0.2,
-     "A": 0.357
-    },
-    {
      "x": 144.55,
      "y": 91.1,
      "hole_mm": 0.2,
-     "A": 0.307
+     "A": 0.332
+    },
+    {
+     "x": 133.7,
+     "y": 108.6,
+     "hole_mm": 0.2,
+     "A": 0.326
     },
     {
      "x": 144.55,
      "y": 90.45,
      "hole_mm": 0.2,
-     "A": 0.193
+     "A": 0.198
     },
     {
      "x": 131.817,
      "y": 108.745,
      "hole_mm": 0.2,
-     "A": 0.178
+     "A": 0.183
     },
     {
      "x": 135.95,
      "y": 91.1,
      "hole_mm": 0.2,
-     "A": 0.168
+     "A": 0.182
     }
    ],
    "shares": {
@@ -200,8 +200,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 3.304,
-    "moved_pct": -0.2
+    "drop_mV": 6.148,
+    "moved_pct": -0.4
    },
    "notes": [],
    "over": [],
@@ -222,7 +222,7 @@
    "drop_mV": 14.201,
    "loss_mW": 13.35,
    "nodes": 373,
-   "R_mOhm": 15.108,
+   "R_mOhm": 15.1073,
    "loads": [
     {
      "pads": "J2:6",
@@ -284,7 +284,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 13.853,
+    "drop_mV": 13.852,
     "moved_pct": -2.5
    },
    "notes": [],
@@ -346,8 +346,8 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T09:03:43Z",
-  "board_changed": false,
+  "record": "2026-12-25T09:04:33Z",
+  "board_changed": true,
   "rails": [
    {
     "name": "VBAT_IN: J1 to the fuse",
@@ -357,7 +357,7 @@
    },
    {
     "name": "+BATT: fuse to both drivers",
-    "change": "same",
+    "change": "moved",
     "was_drop_mV": 3.31,
     "was_status": "ok"
    },

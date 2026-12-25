@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T09:57:19Z",
+ "generated": "2026-12-25T20:36:22Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a",
+  "sha256": "f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
    "dirty": true
   }
  },
@@ -45,16 +45,16 @@
    ],
    "margin_check": {
     "margin_mm": 11.25,
-    "L_nH": 1.07,
+    "L_nH": 0.98,
     "moved_pct": -0.5,
-    "area_mm2": 4.96,
-    "area_moved_pct": 24.2
+    "area_mm2": 4.77,
+    "area_moved_pct": 24.0
    },
-   "L_nH": 1.07,
-   "R_mOhm": 6.6,
-   "area_mm2": 3.99,
-   "area_flat_mm2": 3.92,
-   "area_standing_mm2": 0.76,
+   "L_nH": 0.99,
+   "R_mOhm": 8.5,
+   "area_mm2": 3.85,
+   "area_flat_mm2": 3.79,
+   "area_standing_mm2": 0.69,
    "over": [],
    "status": "ok",
    "plot": "loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.png",
@@ -81,15 +81,15 @@
    ],
    "margin_check": {
     "margin_mm": 4.5,
-    "L_nH": 0.42,
-    "moved_pct": -1.4,
-    "area_mm2": 1.04,
-    "area_moved_pct": 8.6
+    "L_nH": 0.4,
+    "moved_pct": -1.5,
+    "area_mm2": 1.02,
+    "area_moved_pct": 12.6
    },
-   "L_nH": 0.43,
-   "R_mOhm": 2.7,
-   "area_mm2": 0.95,
-   "area_flat_mm2": 0.95,
+   "L_nH": 0.4,
+   "R_mOhm": 3.4,
+   "area_mm2": 0.91,
+   "area_flat_mm2": 0.91,
    "area_standing_mm2": 0.04,
    "over": [],
    "status": "ok",
@@ -104,30 +104,28 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 1319,
+   "filaments": 469,
    "nets": [
     "+5V",
     "GND"
    ],
-   "margin_mm": 4.5,
+   "margin_mm": 1.5,
    "mesh_mm": 0.5,
    "notes": [
-    "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
-    "4 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each",
-    "the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there"
+    "6 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
    "margin_check": {
-    "margin_mm": 7.5,
-    "L_nH": 0.99,
-    "moved_pct": -0.4,
-    "area_mm2": 0.96,
-    "area_moved_pct": -38.7
+    "margin_mm": 4.5,
+    "L_nH": 0.92,
+    "moved_pct": -4.8,
+    "area_mm2": 1.34,
+    "area_moved_pct": 61.0
    },
-   "L_nH": 0.99,
-   "R_mOhm": 5.2,
-   "area_mm2": 1.57,
-   "area_flat_mm2": 1.33,
-   "area_standing_mm2": 0.84,
+   "L_nH": 0.96,
+   "R_mOhm": 7.9,
+   "area_mm2": 0.83,
+   "area_flat_mm2": 0.22,
+   "area_standing_mm2": 0.8,
    "over": [],
    "status": "ok",
    "plot": "loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.png",
@@ -154,15 +152,15 @@
    ],
    "margin_check": {
     "margin_mm": 4.5,
-    "L_nH": 0.74,
+    "L_nH": 0.71,
     "moved_pct": -0.2,
-    "area_mm2": 0.36,
-    "area_moved_pct": -29.2
+    "area_mm2": 0.32,
+    "area_moved_pct": -30.9
    },
-   "L_nH": 0.74,
-   "R_mOhm": 7.8,
-   "area_mm2": 0.51,
-   "area_flat_mm2": 0.51,
+   "L_nH": 0.71,
+   "R_mOhm": 8.8,
+   "area_mm2": 0.47,
+   "area_flat_mm2": 0.47,
    "area_standing_mm2": 0.01,
    "over": [],
    "status": "ok",
@@ -171,12 +169,12 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-25T09:23:33Z",
+  "record": "2026-12-25T09:57:19Z",
   "board_changed": true,
   "loops": [
    {
     "name": "Boost: U3 VOUT-GND, output cap C21 (10u 0603)",
-    "change": "same",
+    "change": "moved",
     "was_L_nH": 1.07,
     "was_status": "ok"
    },
