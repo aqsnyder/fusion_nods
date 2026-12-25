@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:09:18Z",
+ "generated": "2026-12-25T00:32:56Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "158247f3dda1500f3131b7738de8ae5b67ac7db434f4550566cbbb8128814628",
+  "sha256": "c921cb2e8258d6fd78837030d6cff342b33642fd28c494c9563ab458c6d5f7d1",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,15 +27,15 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
-   "dirty": false
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "c8966939359fd010841ac498c38adcec2a5387286c738b5175039cc61a758f19"
+  "sha256": "392f1bcffb6bfcfcb1f162609d4a9e7df680f0aa591728aa1d391271498e5b9f"
  },
- "models_sha256": "933738fd989fdc2abcac7a2bba3c1e092eff10dd8731fadd82de2761fd4b3d0d",
+ "models_sha256": "038d4c2b81d3edf25fc1772f4f396acb77dcdcb60cc0c4dacd229d175673a091",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
  "command": "kicad-spice run main-board.kicad_sch",
@@ -155,6 +155,7 @@
   "C173",
   "C174",
   "C175",
+  "FB1",
   "FB2",
   "FB3",
   "FB4",
@@ -167,6 +168,7 @@
   "R18",
   "R20",
   "R21",
+  "R22",
   "R30",
   "R31",
   "R32",
@@ -193,6 +195,7 @@
   "U14"
  ],
  "models": {
+  "FB1": "BLM18KG260TN1D",
   "FB2": "BLM15PG100SN1D",
   "FB3": "BLM15PG100SN1D",
   "FB4": "BLM15PG100SN1D",
@@ -206,6 +209,7 @@
   "U14": "TPS22919DCKR"
  },
  "placeholders": {
+  "FB1": "the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table",
   "U6": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
   "U7": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
   "U8": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
@@ -215,9 +219,7 @@
   "U12": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
   "U14": "load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low"
  },
- "left_out": {
-  "FB1": "no model"
- },
+ "left_out": {},
  "boundary": [
   "+0V85",
   "+0V85_PLL",
@@ -299,8 +301,9 @@
      "probe": "+3V3",
      "measure": "min",
      "from": 0.0055,
-     "min": 3.2,
-     "value": 3.29969486,
+     "min": 3.36,
+     "max": 3.44,
+     "value": 3.3975031,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -311,7 +314,7 @@
      "from": 0.01079,
      "to": 0.04,
      "min": 0.95,
-     "value": 0.962795727,
+     "value": 0.962796169,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -322,7 +325,7 @@
      "from": 0.01079,
      "to": 0.04,
      "min": 0.82,
-     "value": 0.853169353,
+     "value": 0.85316936,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -340,10 +343,10 @@
      "probe": "+1V1",
      "measure": "max",
      "max": 1.15,
-     "value": 1.12669008,
+     "value": 1.12251886,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.4 %"
     },
     {
      "probe": "+1V8",
@@ -381,10 +384,10 @@
      "from": 0.01419,
      "to": 0.04,
      "min": 1.74,
-     "value": 1.7999988,
+     "value": 1.80726891,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+0.4 %"
     },
     {
      "probe": "+1V1",
@@ -392,10 +395,10 @@
      "from": 0.0202,
      "to": 0.04,
      "min": 1.06,
-     "value": 1.12572634,
+     "value": 1.12155841,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.4 %"
     },
     {
      "probe": "+5V3",
@@ -425,39 +428,40 @@
      "from": 0.04,
      "to": 0.0405,
      "min": 1.0,
-     "value": 1.1607527,
+     "value": 1.16551968,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+0.4 %"
     },
     {
      "probe": "+1V1",
      "measure": "max",
      "from": 0.0405,
      "max": 0.9,
-     "value": 0.713964666,
+     "value": 0.711369498,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.4 %"
     },
     {
      "probe": "+1V8",
      "measure": "max",
      "from": 0.055,
      "max": 0.1,
-     "value": 2.9456083e-06,
+     "value": 2.95770534e-06,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+0.4 %"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-24T11:06:11Z",
+  "record": "2026-12-25T00:19:19Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the models"
   ],
-  "moved": 0
+  "moved": 6
  }
 }

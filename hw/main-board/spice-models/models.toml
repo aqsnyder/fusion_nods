@@ -1,5 +1,5 @@
 # Behavioural models of the main board's converters and load switches, for kicad-spice. Written by hand from the data
-# sheets for one question only: in which order and how fast the supplies rise and fall. They have no switching ripple, no
+# sheets for one question only: in which order and how fast the supplies rise and fall, and what is left of 3.3 V at the thermal core's connector. They have no switching ripple, no
 # control loop to speak of and no thermal limit. Parameters: tdly (ms) is the converters' start-up delay after EN.
 
 [models."TPSM82903SISR"]
@@ -23,13 +23,14 @@ Bd gnd d I = V(on,gnd) > 0.5 ? (V(d,gnd) < 1.05 ? 1u*1000/{tdly} : 0) : -V(d,gnd
 * the two setting resistors, read with 10 uA: 11.0k at S-CONF is the outside divider, 26.1k the VSET table
 Bc gnd cfg I = 10u
 Bs gnd fb I = V(cfg,gnd) > 0.18 ? 10u : 0
-Bset set gnd V = V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))
+Bset set gnd V = V(cfg,gnd) > 0.18 ? (V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))) : 1
 * soft start
 Bss gnd ss I = V(d,gnd) > 1 ? (V(ss,gnd) < 1.2 ? 2.5u : 0) : -V(ss,gnd)*1m
 Bref ref gnd V = min(0.75*V(ss,gnd), 0.6)/0.6
 Bfrac frac gnd V = V(cfg,gnd) > 0.18 ? V(out,gnd)/V(set,gnd) : V(fb,gnd)/0.6
 * the power stage and the discharge
 Bout gnd out I = V(d,gnd) > 1 ? 4*max(0, min(1, (V(ref,gnd) - V(frac,gnd))*200)) : -V(out,gnd)/7.5*(1 - V(on,gnd))
+Rpg pg gnd 1g
 Bpg pg gnd I = (V(d,gnd) > 1) && (V(frac,gnd) > 0.96) && (V(on,gnd) > 0.5) ? 0 : V(pg,gnd)/50
 .ends
 '''
@@ -49,6 +50,35 @@ Vs0 s0 gnd -1.755
 Rs s s0 100meg
 Bout in out I = V(on,gnd) > 0.7 ? max(min(V(s,gnd), V(in,gnd)) - V(out,gnd), 0)/0.09 : 0
 Bq qod gnd I = V(on,gnd) > 0.7 ? 0 : V(qod,gnd)/24
+.ends
+'''
+
+[models."TPS22918DBVR"]
+kind = "subckt"
+name = "TPS22918"
+pins = [1, 2, 3, 4, 5, 6]                   # IN GND ON CT QOD OUT
+placeholder = "load switch from its data sheet: ON 1.0 V, 53 mohm, 25 ohm discharge, and the rise that table 2 gives for 3.3 V: 0.60 us/V for each pF at CT and 41 us/V besides"
+spice = '''
+.subckt TPS22918 in gnd on ct qod out
+Rin in gnd 1meg
+Ci ct gnd 67.8p
+Bc gnd ct I = V(on,gnd) > 1 ? (V(ct,gnd) < V(in,gnd) + 0.5 ? 1.67u : 0) : -V(ct,gnd)*1m
+Bout in out I = V(on,gnd) > 1 ? max(min(V(ct,gnd), V(in,gnd)) - V(out,gnd), 0)/0.053 : 0
+Bq qod gnd I = V(on,gnd) > 1 ? 0 : V(qod,gnd)/25
+.ends
+'''
+
+# 26 ohm at 100 MHz are 0.04 uH
+[models."BLM18KG260TN1D"]
+kind = "subckt"
+name = "BEAD"
+pins = [1, 2]
+placeholder = "the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table"
+spice = '''
+.subckt BEAD a b
+R1 a c 7m
+L1 c b 0.04u
+R2 c b 26
 .ends
 '''
 

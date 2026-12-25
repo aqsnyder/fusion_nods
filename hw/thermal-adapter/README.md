@@ -17,8 +17,8 @@ before a Boson+ is connected (D-5, THM-4).
 | Layers | L1 parts and signals, L2 solid ground, L3 supply planes in ground, L4 signals, J2 and the core's decoupling |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere). Also passes `jlcpcb-multilayer` |
 | Parts | 104, all with `MPN` and `Manufacturer`; 0402 passives, one 0.4 mm pitch connector (J1), one 1.5 mm DFN (U1) |
-| Checks (2026-12-24) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
-| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). With the core at 0.7 A the host's 5 V loses 44 mV on its way across the board, every other supply at most 6.2 mV. 0.42 W, 80 °C at U1 in air of 30 °C. USB pair 90 Ω |
+| Checks (2026-12-25) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
+| kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). While the core's shutter moves (1.03 A) the host's 5 V loses 64 mV on its way across the board, every other supply at most 9 mV. 0.47 W, 81 °C at U1 in air of 30 °C. USB pair 90 Ω |
 | kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 32 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
@@ -30,7 +30,7 @@ and the library parts are generated: see [`gen/README.md`](gen/README.md) before
 ## What is on it
 
 - **Supply.** 5 V from USB-C (J3) or from the host connector, chosen by JP1. A TPS25200 eFuse (U4) limits the
-  input to about 1.7 A and clamps it. A TPS62826A buck (U1) makes 3.32 V. A TPS22918 load switch (U2) turns the
+  input to about 1.7 A and clamps it. A TPS62826A buck (U1) makes 3.40 V, as on [board A](../main-board/README.md#the-thermal-cores-33-v). A TPS22918 load switch (U2) turns the
   core's rail on in about 0.5 ms (FLIR asks for 1 ms or less), then a ferrite bead and 32 µF, and four more
   capacitors under J1. A TLV75518 (U3) makes 1.8 V for the buffers from the switched rail, so the I/O is never
   powered while the core is off.
@@ -45,8 +45,8 @@ and the library parts are generated: see [`gen/README.md`](gen/README.md) before
   `HOST_SYNC_DIR` high (its default, pulled up) drives the host from the core, which is how a Boson that is the
   sync master works. Low drives the core from the host, for a core slaved to the display (Q-4).
 - **USB.** The core's USB 2.0 goes to J3 through a USBLC6-2, so FLIR's own software can talk to the core on
-  the bench with no FPGA.
-
+  the bench with no FPGA. Its sense pin takes 5.25 V at most, so give this board a computer's port, not a charger, which may
+  bring 5.5 V.
 ## Simulation
 
 [`thermal-adapter.spice.toml`](thermal-adapter.spice.toml) names three circuits. They run on TI's own models, which are
@@ -54,9 +54,10 @@ not ours to pass on: [`spice-models/models.toml`](spice-models/models.toml) says
 
 - **Input eFuse (U4).** 5 V passes. With 12 V on the 5 V input by mistake, `+5V` rises to 5.4 V (U1 stands 6 V) and then
   U4 switches off.
-- **Core switch (U2).** The core's supply is up in 0.43 ms (FLIR asks for 1 ms or less) and dips to 3.25 V when the core
-  steps from 0.3 A to 0.7 A. `+1V8` peaks at 1.91 V (1.98 V allowed). Both are at 0 V after switching off.
-- **Buck (U1).** *0.7 to 1.1 mV* peak to peak of ripple at the core (60 mV allowed). Capacitors at their value under
+- **Core switch (U2).** The core's supply is up in *0.5 ms* (FLIR asks for 1 ms or less) and dips to 3.29 V when the core's
+  shutter moves and it takes 1.03 A instead of 0.48 A. With every part at its worst *3.20 V* are left at its pins (3.14 V
+  asked). `+1V8` peaks at 1.90 V (1.98 V allowed). Both are at 0 V after switching off.
+- **Buck (U1).** *0.8 to 1.6 mV* peak to peak of ripple at the core (60 mV allowed). Capacitors at their value under
   voltage are estimates.
 
 ## Jumpers and test points
@@ -121,9 +122,9 @@ a problem.
    `79` at J1, 3.3 V on pads 2, 4, 6 and 8 (the corner marked `2`), ground on pad 1. The footprint's numbering
    follows figure 5 of FLIR's datasheet, not a measured part. A connector turned by 180° puts 3.3 V on signal
    pins.
-2. No core, JP2 open, 5 V on USB-C: `+3V3` reads 3.3 V, `FAULT` is high, `+3V3_BOSON` and `+1V8` read 0 V.
-3. JP2 at `ON`: `+3V3_BOSON` 3.14 to 3.46 V and `+1V8` 1.8 V. With a 3.3 Ω load on `+3V3_BOSON`, measure the
-   rise time (1 ms or less) and the ripple (60 mVpp or less) there.
+2. No core, JP2 open, 5 V on USB-C: `+3V3` reads 3.36 to 3.44 V, `FAULT` is high, `+3V3_BOSON` and `+1V8` read 0 V.
+3. JP2 at `ON`: `+3V3_BOSON` 3.36 to 3.44 V and `+1V8` 1.8 V. With a 3.3 Ω load on `+3V3_BOSON`, as much as the core's shutter
+   takes, measure the voltage (3.25 V or more), the rise time (1 ms or less) and the ripple (60 mVpp or less) there.
 4. On the kit, before this board is plugged on: jumper off PT10, as Efinix's
    [guide](https://www.efinixinc.com/docs/ti180j484-devkit-ug-v1.5.pdf) asks before the first power-up; bank jumpers J10
    to J13 at 1.8 V, which is how they come. **Erase the kit's flash:** the example design in it starts by itself and drives

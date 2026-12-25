@@ -3,7 +3,7 @@ GRM155R71C104KA88D,90,"A main: C1, C7, C13, C17-C19, C90-C92..."
 GRM155R71E103KA01D,10,A main: C2; E battery: C12
 C0603C105K3RACTU,15,"A main: C3, C4; E battery: C1, C11, C13..."
 GRM21BZ71E106KE15L,20,"A main: C5, C6, C20, C30, C40, C50, C60..."
-GRM1555C1H471JA01D,10,A main: C8
+GRM1555C1H221JA01D,10,A main: C8; Bench adapter: C10
 GRM155Z71A105KE01D,80,"A main: C9, C11, C12, C14, C94, C95..."
 GRM21BC81C226ME44L,30,"A main: C10, C21, C22, C31, C32, C41, C42..."
 GRM188C81C106MA73D,35,"A main: C15, C16; B camera sensor: C64..."
@@ -13,7 +13,7 @@ GRM033C81A105ME05D,61,"A main: C100-C109, C114-C123, C126-C134..."
 CL10X226MQ8QRWC,25,"A main: C110-C113, C124, C125, C135, C136..."
 SMF9.0A,2,A main: D1
 BAT54XV2T1G,8,"A main: D2; B camera sensor: D1, D2"
-BLM18KG121TN1D,10,A main: FB1; B camera sensor: FB1...
+BLM18KG260TN1D,10,A main: FB1
 BLM15PG100SN1D,10,A main: FB2-FB4
 78171-5006,4,A main: J1; E battery: J2...
 USB4105-GF-A,4,A main: J2; E battery: J1; Bench adapter: J3
@@ -26,11 +26,13 @@ ERJ-2RKF3903X,10,A main: R4
 ERJ-2RKF4422X,10,A main: R6
 ERJ-2RKF4022X,10,A main: R9
 ERJ-2RKF1002X,55,"A main: R15, R71, R100-R104, R107-R117..."
-ERJ-2RKF2612X,10,"A main: R20, R50, R80"
-ERJ-2RKF2493X,10,A main: R21
+ERJ-2GE0R00X,10,A main: R20; Bench adapter: R24
+ERA-2AEB1072X,10,A main: R21; D screen: R21; Bench adapter: R8
+RG1005P-4992-B-T5,10,A main: R22; Bench adapter: R7
 ERJ-2RKF1102X,10,"A main: R30, R40, R60, R70"
 ERJ-2RKF6042X,10,A main: R32
 ERJ-2RKF4222X,10,A main: R42
+ERJ-2RKF2612X,10,"A main: R50, R80"
 ERJ-2RKF2102X,10,A main: R51
 ERJ-2RKF8662X,10,A main: R62
 ERJ-2RKF7872X,10,A main: R72
@@ -59,7 +61,8 @@ GRM155C80J106ME11D,35,"B camera sensor: C10, C15, C18, C20, C22, C30..."
 GRM155R71H103KA88D,45,"B camera sensor: C11-C14, C16, C17, C19..."
 GRM155R71C474KE01D,10,B camera sensor: C61
 GRM155R71A224KE01D,10,B camera sensor: C62
-GRM1555C1H121JA01D,10,B camera sensor: C66; Bench adapter: C6
+GRM1555C1H121JA01D,10,B camera sensor: C66
+BLM18KG121TN1D,10,B camera sensor: FB1; Bench adapter: FB1
 DFE201610E-R47M=P2,6,B camera sensor: L1; Bench adapter: L1
 ERJ-2RKF8202X,10,B camera sensor: R11
 ERJ-2RKF4702X,15,"B camera sensor: R12; D screen: R1, R17, R18"
@@ -84,7 +87,6 @@ ERJ-2RKF4701X,15,"D screen: R8, R9, R16"
 ERJ-2RKF2003X,10,D screen: R10
 ERJ-2RKF9762X,10,D screen: R12
 ERA-2AEB6812X,10,D screen: R20
-ERA-2AEB1072X,10,D screen: R21
 ERJ-2RKF7322X,10,D screen: R22
 ERJ-2RKF3243X,10,D screen: R24
 ERJ-2RKF1213X,10,D screen: R25
@@ -131,15 +133,13 @@ TPS92200D1DDCR,3,"F buttons and light drivers: U1, U2"
 SN74LVC1G3157DCKR,3,"F buttons and light drivers: U5, U6"
 Q65115A4813,4,Light boards: D1-D3
 NCU15XH103F60RC,2,Light boards: RT1; Light boards: RT2 (DNP)
-GRM1555C1H221JA01D,10,Bench adapter: C10
+GRM1555C1H102JA01D,10,Bench adapter: C6
 150060GS75000,3,Bench adapter: D1; Screen adapter: D1
 DF40HC(4.0)-80DS-0.4V(51),2,Bench adapter: J1
 QTE-020-01-F-D-A,3,Bench adapter: J2; Screen adapter: J1
 61300311121,8,Bench adapter: JP1; Bench adapter: JP2...
 61300211121,2,Bench adapter: JP3
 ERJ-2RKF5602X,10,Bench adapter: R5; Screen adapter: R1
-ERJ-2RKF4533X,10,Bench adapter: R7
-ERJ-2GE0R00X,10,Bench adapter: R24
 EXB-28V330JX,7,Bench adapter: RN1-RN6
 TPS62826ADMQR,2,Bench adapter: U1
 TLV75518PDBVR,3,Bench adapter: U3; Screen adapter: U2

@@ -1259,7 +1259,7 @@
 		)
 		(uuid "fc6610f6-e384-5f56-b634-f547c41703d6")
 	)
-	(text "3.3 V, up in under 1 ms, only when the MCU asks and the FPGA is configured, so no pin is driven into a dead core"
+	(text "Up to 1.03 A, up in 0.5 ms (FLIR wants 1 ms), only when the MCU asks and the FPGA is configured, so no pin is driven into a dead core"
 		(exclude_from_sim no)
 		(at 22.32 121.84 0)
 		(effects
@@ -1269,7 +1269,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0f8f028f-71b4-5119-8d8f-6179eb73f872")
+		(uuid "c4fdf755-8db7-522a-9dcb-80d3e9071040")
 	)
 	(text "DEFAULTS"
 		(exclude_from_sim no)
@@ -4199,7 +4199,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "120R 3A"
+		(property "Value" "26R 6A"
 			(at 245.0592 145.9086 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4243,7 +4243,7 @@
 				)
 			)
 		)
-		(property "MPN" "BLM18KG121TN1D"
+		(property "MPN" "BLM18KG260TN1D"
 			(at 245.11 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -4302,7 +4302,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "470p"
+		(property "Value" "220p"
 			(at 245.11 162.952 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4346,7 +4346,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H471JA01D"
+		(property "MPN" "GRM1555C1H221JA01D"
 			(at 245.11 160.02 0)
 			(hide yes)
 			(show_name no)

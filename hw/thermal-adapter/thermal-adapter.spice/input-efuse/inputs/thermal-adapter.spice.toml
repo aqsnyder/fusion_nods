@@ -42,11 +42,12 @@ sources = { "VBUS" = "PWL(0 0 1m 0 1.1m 5)" }
 name = "Core switch"
 refs = ["U2", "C9", "C10", "R24", "C13", "JP4", "FB1", "C11", "C12", "C15", "C16", "C17", "C18", "J1",
         "U3", "C14", "C19", "C20", "C24", "C25", "C26", "C27", "C28", "C29", "C30", "R13", "R12", "D1", "JP5"]
-sources = { "+3V3" = 3.32, "CORE_EN" = "PULSE(0 3 1m 1u 1u 9m 100m)" }
-params = { iload = "0.3", istep = "0.4", tstep = "6m", tlen = "1m" }
+sources = { "+3V3" = 3.398, "CORE_EN" = "PULSE(0 3 1m 1u 1u 9m 100m)" }
+params = { iload = "0.48", istep = "0.55", tstep = "6m", tlen = "1m" }
 values = { C9 = "0.7u", C11 = "15u", C12 = "6u", C13 = "0.7u", C14 = "0.8u", C15 = "6u", C16 = "0.7u" }
 
-  # On at 1 ms, off at 10 ms. In between the core goes from 0.3 A to 0.7 A for 1 ms.
+  # On at 1 ms, off at 10 ms. In between the core goes from 0.48 A to 1.03 A for 1 ms, as when its shutter moves (FLIR's table 21).
+  # At J1, so before its contacts: these and those of the ground take up to 30 mV more.
   [[circuit.analysis]]
   name = "On, a load step, off"
   type = "tran"
@@ -56,7 +57,7 @@ values = { C9 = "0.7u", C11 = "15u", C12 = "6u", C13 = "0.7u", C14 = "0.8u", C15
   probes = ["CORE_EN", "+3V3_BOSON", "+1V8"]
   checks = [
     { probe = "+3V3_BOSON", measure = "max", to = 1.15e-3, max = 0.33 },                 # from under 10 %
-    { probe = "+3V3_BOSON", measure = "min", from = 2.1e-3, to = 9.9e-3, min = 3.14 },   # to in its range in under 1 ms
+    { probe = "+3V3_BOSON", measure = "min", from = 2.1e-3, to = 9.9e-3, min = 3.17 },   # to in its range in under 1 ms
     { probe = "+3V3_BOSON", measure = "max", max = 3.46 },
     { probe = "+1V8", measure = "min", from = 2.1e-3, to = 9.9e-3, min = 1.71 },
     { probe = "+1V8", measure = "max", max = 1.98 },                                     # the most a core pin may see
@@ -74,15 +75,15 @@ name = "Buck"
 refs = ["U1", "C3", "C4", "C5", "L1", "C6", "C7", "C8", "C9", "R7", "R8", "C13", "JP4", "FB1", "C11", "C12", "C15", "C16",
         "C17", "C18", "J1"]
 sources = { "+5V" = 5.0 }
-params = { iload = "0.3", istep = "0.4", tstep = "50u", tlen = "1" }
+params = { iload = "0.48", istep = "0.55", tstep = "50u", tlen = "1" }
 values = { C3 = "4u", C4 = "4u", C5 = "10u", C7 = "15u", C8 = "15u", C9 = "0.7u", C11 = "15u", C12 = "6u", C13 = "0.7u", C15 = "6u", C16 = "0.7u" }
 parasitic = [{ pin = "C7.2", henry = 0.6e-9, ohm = 0.003 }, { pin = "C8.2", henry = 0.6e-9, ohm = 0.003 }]
 spice = """
 Rsw n_3V3 n_3V3_CORE 0.053
-.ic v(n_3V3)=3.32 v(n_3V3_CORE)=3.30 v(n_3V3_BOSON)=3.29 v(n_Net_U1_FB)=0.6 v(xu1.n14556534)=1 v(xu1.ss_tr)=1.2
+.ic v(n_3V3)=3.398 v(n_3V3_CORE)=3.373 v(n_3V3_BOSON)=3.358 v(n_Net_U1_FB)=0.6 v(xu1.n14556534)=1 v(xu1.ss_tr)=1.2
 """
 
-  # The core goes from 0.3 A to 0.7 A at 50 us.
+  # The core goes from 0.48 A to 1.03 A at 50 us.
   [[circuit.analysis]]
   name = "Ripple and load step"
   type = "tran"
@@ -92,6 +93,6 @@ Rsw n_3V3 n_3V3_CORE 0.053
   checks = [
     { probe = "+3V3_BOSON", measure = "pp", from = 3.5e-5, to = 4.9e-5, max = 0.060 },   # FLIR's limit
     { probe = "+3V3_BOSON", measure = "pp", from = 8.5e-5, max = 0.060 },
-    { probe = "+3V3_BOSON", measure = "min", from = 3e-5, min = 3.14 },
+    { probe = "+3V3_BOSON", measure = "min", from = 3e-5, min = 3.17 },
     { probe = "+3V3_BOSON", measure = "max", max = 3.46 },
   ]

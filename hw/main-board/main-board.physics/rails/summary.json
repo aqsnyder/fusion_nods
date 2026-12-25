@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T14:17:41Z",
+ "generated": "2026-12-25T00:43:04Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "7314b9704248a8b58d5aad09cf3a13ced899701ac308bfc0b23d027da2a06268",
+  "sha256": "da7692812dbbeaccc90f9033cf994dc1bd8c0f7ea9961e5ce63e294d8d5acac5",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "ae41169d7074924dce0b7ce9366424c397e4a867",
-   "dirty": true
+   "commit": "747efcc8d580813a6629667b46d17612187a9612",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "661a2b099170fcced409f105f730946798c25bdea6b1ddb85205fb97e749d8de"
+  "sha256": "d911acb1c3218f8b4ac6286e0aa4cd722a8f1f8f89e8a2d852026e0174d4ca64"
  },
- "command": "kicad-physics rails hw/main-board/main-board.kicad_pcb",
+ "command": "kicad-physics rails main-board.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -28,25 +28,25 @@
    "max_drop_mV": 32.0,
    "net": "+0V95",
    "current_A": 2.5,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U7:10",
     "U7:9"
    ],
-   "drop_mV": 12.247,
-   "loss_mW": 30.62,
-   "nodes": 6329,
-   "R_mOhm": 4.8987,
+   "drop_mV": 13.665,
+   "loss_mW": 34.16,
+   "nodes": 6234,
+   "R_mOhm": 5.466,
    "loads": [
     {
      "pads": "U1:H11, U1:H13, U1:J8, U1:J10, U1:J12, U1:J14, U1:K9, U1:K11, U1:K13, U1:K15, U1:L8, U1:L10, U1:L12, U1:L14, U1:M9, U1:M11, U1:M13, U1:M15, U1:R8, U1:R15, U1:R16, U1:T8, U1:T16, U1:U7, U1:U8, U1:U16",
      "A": 2.5,
-     "drop_mV": 12.247
+     "drop_mV": 13.665
     }
    ],
-   "peak_A_mm2": 147.6,
+   "peak_A_mm2": 146.8,
    "peak_at": {
     "layer": "In6.Cu",
     "x": 153.75,
@@ -69,13 +69,13 @@
      "x": 153.2,
      "y": 99.0,
      "hole_mm": 0.15,
-     "A": 0.444
+     "A": 0.442
     },
     {
      "x": 161.1,
      "y": 101.85,
      "hole_mm": 0.15,
-     "A": 0.367
+     "A": 0.37
     },
     {
      "x": 151.6,
@@ -87,32 +87,32 @@
      "x": 161.1,
      "y": 101.25,
      "hole_mm": 0.15,
-     "A": 0.258
+     "A": 0.274
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "U7:9",
-      "A": 0.4768
+      "A": 0.4731
      },
      {
       "pad": "U7:10",
-      "A": 2.0232
+      "A": 2.0269
      }
     ],
     "to": [
      {
       "pad": "U1:H11",
-      "A": 0.0926
+      "A": 0.0924
      },
      {
       "pad": "U1:H13",
-      "A": 0.4435
+      "A": 0.4424
      },
      {
       "pad": "U1:J8",
-      "A": 0.0136
+      "A": 0.0138
      },
      {
       "pad": "U1:J10",
@@ -120,7 +120,7 @@
      },
      {
       "pad": "U1:J12",
-      "A": 0.161
+      "A": 0.1608
      },
      {
       "pad": "U1:J14",
@@ -128,7 +128,7 @@
      },
      {
       "pad": "U1:K9",
-      "A": 0.0312
+      "A": 0.0311
      },
      {
       "pad": "U1:K11",
@@ -136,19 +136,19 @@
      },
      {
       "pad": "U1:K13",
-      "A": 0.1648
+      "A": 0.1647
      },
      {
       "pad": "U1:K15",
-      "A": 0.3369
+      "A": 0.3375
      },
      {
       "pad": "U1:L8",
-      "A": 0.0239
+      "A": 0.0238
      },
      {
       "pad": "U1:L10",
-      "A": 0.0402
+      "A": 0.0401
      },
      {
       "pad": "U1:L12",
@@ -156,11 +156,11 @@
      },
      {
       "pad": "U1:L14",
-      "A": 0.1515
+      "A": 0.1517
      },
      {
       "pad": "U1:M9",
-      "A": 0.0262
+      "A": 0.0261
      },
      {
       "pad": "U1:M11",
@@ -168,11 +168,11 @@
      },
      {
       "pad": "U1:M13",
-      "A": 0.0879
+      "A": 0.088
      },
      {
       "pad": "U1:M15",
-      "A": 0.1645
+      "A": 0.1649
      },
      {
       "pad": "U1:R8",
@@ -180,11 +180,11 @@
      },
      {
       "pad": "U1:R15",
-      "A": 0.0483
+      "A": 0.0484
      },
      {
       "pad": "U1:R16",
-      "A": 0.051
+      "A": 0.0512
      },
      {
       "pad": "U1:T8",
@@ -192,7 +192,7 @@
      },
      {
       "pad": "U1:T16",
-      "A": 0.0279
+      "A": 0.028
      },
      {
       "pad": "U1:U7",
@@ -204,14 +204,14 @@
      },
      {
       "pad": "U1:U16",
-      "A": 0.0217
+      "A": 0.0218
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 12.052,
-    "moved_pct": -1.6
+    "drop_mV": 13.287,
+    "moved_pct": -2.8
    },
    "notes": [],
    "over": [],
@@ -223,22 +223,22 @@
    "max_drop_mV": 24.0,
    "net": "+0V85",
    "current_A": 0.5,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U8:10",
     "U8:9"
    ],
-   "drop_mV": 17.823,
-   "loss_mW": 8.91,
-   "nodes": 2988,
-   "R_mOhm": 35.6467,
+   "drop_mV": 20.228,
+   "loss_mW": 10.11,
+   "nodes": 2995,
+   "R_mOhm": 40.4554,
    "loads": [
     {
      "pads": "U1:N9, U1:N10, U1:N12, U1:N14, U1:P9, U1:P10, U1:P11, U1:P12, U1:P13, U1:P14, U1:R10, U1:R11, U1:R13, U1:T10, U1:T13",
      "A": 0.5,
-     "drop_mV": 17.823
+     "drop_mV": 20.228
     }
    ],
    "peak_A_mm2": 138.6,
@@ -361,7 +361,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 16.859,
+    "drop_mV": 19.133,
     "moved_pct": -5.4
    },
    "notes": [
@@ -376,22 +376,22 @@
    "max_drop_mV": 40.0,
    "net": "+1V1",
    "current_A": 0.8,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U10:10",
     "U10:9"
    ],
-   "drop_mV": 25.269,
-   "loss_mW": 20.21,
-   "nodes": 10550,
-   "R_mOhm": 31.5858,
+   "drop_mV": 28.677,
+   "loss_mW": 22.94,
+   "nodes": 10648,
+   "R_mOhm": 35.8467,
    "loads": [
     {
      "pads": "U2:A4, U2:A9, U2:B3, U2:B5, U2:B8, U2:B10, U2:D1, U2:D5, U2:D8, U2:D12, U2:F3, U2:F5, U2:F8, U2:F10, U2:H1, U2:H5, U2:H8, U2:H12, U2:K1, U2:K3, U2:K10, U2:K12, U2:N1, U2:N3, U2:N10, U2:N12, U2:R1, U2:R5, U2:R8, U2:R12, U2:U3, U2:U5, U2:U8, U2:U10, U2:W1, U2:W5, U2:W8, U2:W12, U2:AA3, U2:AA5, U2:AA8, U2:AA10, U2:AB4, U2:AB9",
      "A": 0.8,
-     "drop_mV": 25.269
+     "drop_mV": 28.677
     }
    ],
    "peak_A_mm2": 111.9,
@@ -442,11 +442,11 @@
     "from": [
      {
       "pad": "U10:9",
-      "A": 0.1952
+      "A": 0.1951
      },
      {
       "pad": "U10:10",
-      "A": 0.6048
+      "A": 0.6049
      }
     ],
     "to": [
@@ -630,7 +630,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 24.283,
+    "drop_mV": 27.559,
     "moved_pct": -3.9
    },
    "notes": [],
@@ -643,156 +643,158 @@
    "max_drop_mV": 30.0,
    "net": "+1V8",
    "current_A": 0.5,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U9:10",
     "U9:9"
    ],
-   "drop_mV": 11.377,
-   "loss_mW": 5.69,
-   "nodes": 13366,
-   "R_mOhm": 22.753,
+   "drop_mV": 10.931,
+   "loss_mW": 5.47,
+   "nodes": 13199,
+   "R_mOhm": 21.8611,
    "loads": [
     {
      "pads": "U1:B4, U1:D1, U1:D7, U1:D9, U1:D11, U1:D13, U1:D15, U1:D17, U1:D19, U1:D21, U1:F4, U1:H1, U1:H9, U1:H14, U1:H21, U1:N8, U1:N15",
      "A": 0.5,
-     "drop_mV": 11.377
+     "drop_mV": 10.931
     }
    ],
-   "peak_A_mm2": 81.3,
+   "peak_A_mm2": 91.7,
    "peak_at": {
-    "layer": "In6.Cu",
-    "x": 162.25,
-    "y": 104.25
+    "layer": "In5.Cu",
+    "x": 164.25,
+    "y": 98.75
    },
-   "via_max_A": 0.5,
+   "via_max_A": 0.104,
    "via_at": {
-    "x": 168.6,
-    "y": 106.71
+    "x": 156.4,
+    "y": 94.2
    },
-   "vias_carrying": 21,
+   "vias_carrying": 24,
    "vias": [
     {
-     "x": 168.6,
-     "y": 106.71,
+     "x": 156.4,
+     "y": 94.2,
      "hole_mm": 0.15,
-     "A": 0.5
+     "A": 0.104
     },
     {
-     "x": 167.4,
-     "y": 106.71,
+     "x": 156.4,
+     "y": 95.8,
      "hole_mm": 0.15,
-     "A": 0.5
+     "A": 0.099
     },
     {
-     "x": 160.4,
-     "y": 103.845,
+     "x": 158.0,
+     "y": 91.8,
      "hole_mm": 0.15,
-     "A": 0.5
+     "A": 0.095
     },
     {
-     "x": 171.2,
-     "y": 104.05,
+     "x": 169.525,
+     "y": 99.3,
      "hole_mm": 0.15,
-     "A": 0.169
+     "A": 0.093
     },
     {
-     "x": 171.2,
-     "y": 103.45,
+     "x": 169.225,
+     "y": 99.631,
      "hole_mm": 0.15,
-     "A": 0.136
+     "A": 0.087
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "U9:9",
-      "A": 0.0231
+      "A": 0.0954
      },
      {
       "pad": "U9:10",
-      "A": 0.4769
+      "A": 0.4046
      }
     ],
     "to": [
      {
       "pad": "U1:B4",
-      "A": 0.0002
+      "A": 0.0948
      },
      {
       "pad": "U1:D1",
-      "A": 0.0001
+      "A": 0.0566
      },
      {
       "pad": "U1:D7",
-      "A": 0.0004
+      "A": 0.1037
      },
      {
       "pad": "U1:D9",
-      "A": 0.0008
+      "A": 0.0987
      },
      {
       "pad": "U1:D11",
-      "A": 0.0043
+      "A": 0.0573
      },
      {
       "pad": "U1:D13",
-      "A": 0.0197
+      "A": 0.0131
      },
      {
       "pad": "U1:D15",
-      "A": 0.0744
+      "A": 0.0027
      },
      {
       "pad": "U1:D17",
-      "A": 0.1262
+      "A": 0.0009
      },
      {
       "pad": "U1:D19",
-      "A": 0.1326
+      "A": 0.0004
      },
      {
       "pad": "U1:D21",
-      "A": 0.1111
+      "A": 0.0002
      },
      {
       "pad": "U1:F4",
-      "A": 0.0001
+      "A": 0.0469
      },
      {
       "pad": "U1:H1",
-      "A": 0.0
+      "A": 0.0138
      },
      {
       "pad": "U1:H9",
-      "A": 0.0001
+      "A": 0.0092
      },
      {
       "pad": "U1:H14",
-      "A": 0.0
+      "A": 0.0007
      },
      {
       "pad": "U1:H21",
-      "A": 0.03
+      "A": 0.0001
      },
      {
       "pad": "U1:N8",
-      "A": 0.0
+      "A": 0.0009
      },
      {
       "pad": "U1:N15",
-      "A": 0.0
+      "A": 0.0001
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 11.281,
-    "moved_pct": -0.8
+    "drop_mV": 10.253,
+    "moved_pct": -6.2
    },
-   "notes": [],
+   "notes": [
+    "the drop moves 6 % between a 0.5 mm and a 0.25 mm grid: the copper has detail that grid does not settle. Set mesh = 0.125 for this rail"
+   ],
    "over": [],
    "status": "ok",
    "plot": "rail4_1_8_V_to_the_FPGA.png"
@@ -802,22 +804,22 @@
    "max_drop_mV": 40.0,
    "net": "VBAT",
    "current_A": 2.2,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "J1:1",
     "J1:2"
    ],
-   "drop_mV": 9.864,
-   "loss_mW": 21.7,
-   "nodes": 9445,
-   "R_mOhm": 4.4836,
+   "drop_mV": 11.194,
+   "loss_mW": 24.63,
+   "nodes": 9737,
+   "R_mOhm": 5.088,
    "loads": [
     {
      "pads": "U13:7",
      "A": 2.2,
-     "drop_mV": 9.864
+     "drop_mV": 11.194
     }
    ],
    "peak_A_mm2": 327.3,
@@ -861,18 +863,18 @@
      "x": 180.7,
      "y": 98.425,
      "hole_mm": 0.15,
-     "A": 0.446
+     "A": 0.445
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "J1:1",
-      "A": 1.4215
+      "A": 1.4205
      },
      {
       "pad": "J1:2",
-      "A": 0.7785
+      "A": 0.7795
      }
     ],
     "to": [
@@ -884,7 +886,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 9.305,
+    "drop_mV": 10.559,
     "moved_pct": -5.7
    },
    "notes": [
@@ -899,22 +901,22 @@
    "max_drop_mV": 40.0,
    "net": "VIN_SYS",
    "current_A": 0.5,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U13:1",
     "U13:8"
    ],
-   "drop_mV": 7.055,
-   "loss_mW": 3.53,
-   "nodes": 7367,
-   "R_mOhm": 14.1104,
+   "drop_mV": 8.028,
+   "loss_mW": 4.01,
+   "nodes": 7070,
+   "R_mOhm": 16.056,
    "loads": [
     {
      "pads": "U7:1, U7:2",
      "A": 0.5,
-     "drop_mV": 7.055
+     "drop_mV": 8.028
     }
    ],
    "peak_A_mm2": 82.3,
@@ -940,19 +942,19 @@
      "x": 166.2,
      "y": 99.95,
      "hole_mm": 0.15,
-     "A": 0.256
+     "A": 0.249
+    },
+    {
+     "x": 166.2,
+     "y": 100.55,
+     "hole_mm": 0.15,
+     "A": 0.165
     },
     {
      "x": 171.675,
      "y": 99.3,
      "hole_mm": 0.15,
      "A": 0.165
-    },
-    {
-     "x": 166.2,
-     "y": 100.55,
-     "hole_mm": 0.15,
-     "A": 0.163
     },
     {
      "x": 175.85,
@@ -975,17 +977,17 @@
     "to": [
      {
       "pad": "U7:1",
-      "A": 0.3258
+      "A": 0.3321
      },
      {
       "pad": "U7:2",
-      "A": 0.1742
+      "A": 0.1679
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 7.04,
+    "drop_mV": 8.014,
     "moved_pct": -0.2
    },
    "notes": [],
@@ -994,90 +996,411 @@
    "plot": "rail6_Input_to_the_core_converter.png"
   },
   {
-   "name": "3.3 V to the thermal core",
-   "max_drop_mV": 20.0,
+   "name": "3.3 V to the thermal core's switch",
+   "max_drop_mV": 18.0,
+   "net": "+3V3",
+   "current_A": 1.03,
+   "temp_C": 60.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "U6:10",
+    "U6:9"
+   ],
+   "drop_mV": 16.741,
+   "loss_mW": 17.24,
+   "nodes": 12993,
+   "R_mOhm": 16.2536,
+   "loads": [
+    {
+     "pads": "U17:1",
+     "A": 1.03,
+     "drop_mV": 16.741
+    }
+   ],
+   "peak_A_mm2": 68.9,
+   "peak_at": {
+    "layer": "In6.Cu",
+    "x": 169.25,
+    "y": 110.75
+   },
+   "via_max_A": 0.347,
+   "via_at": {
+    "x": 162.263,
+    "y": 108.85
+   },
+   "vias_carrying": 20,
+   "vias": [
+    {
+     "x": 162.263,
+     "y": 108.85,
+     "hole_mm": 0.15,
+     "A": 0.347
+    },
+    {
+     "x": 166.15,
+     "y": 109.012,
+     "hole_mm": 0.15,
+     "A": 0.276
+    },
+    {
+     "x": 167.2,
+     "y": 104.61,
+     "hole_mm": 0.15,
+     "A": 0.276
+    },
+    {
+     "x": 161.963,
+     "y": 108.55,
+     "hole_mm": 0.15,
+     "A": 0.269
+    },
+    {
+     "x": 161.463,
+     "y": 108.6,
+     "hole_mm": 0.15,
+     "A": 0.218
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "U6:9",
+      "A": 0.245
+     },
+     {
+      "pad": "U6:10",
+      "A": 0.785
+     }
+    ],
+    "to": [
+     {
+      "pad": "U17:1",
+      "A": 1.03
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 16.311,
+    "moved_pct": -2.6
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail7_3_3_V_to_the_thermal_core_s_switch.png"
+  },
+  {
+   "name": "The switch to the bead",
+   "max_drop_mV": 6.0,
    "net": "3V3_CORE_SW",
-   "current_A": 0.5,
-   "temp_C": 25.0,
+   "current_A": 1.03,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U17:5",
     "U17:6"
    ],
-   "drop_mV": 3.96,
-   "loss_mW": 1.98,
-   "nodes": 114,
-   "R_mOhm": 7.9204,
+   "drop_mV": 4.881,
+   "loss_mW": 5.03,
+   "nodes": 126,
+   "R_mOhm": 4.7384,
    "loads": [
     {
      "pads": "FB1:1",
-     "A": 0.5,
-     "drop_mV": 3.96
+     "A": 1.03,
+     "drop_mV": 4.881
     }
    ],
-   "peak_A_mm2": 84.9,
+   "peak_A_mm2": 74.9,
    "peak_at": {
     "layer": "F.Cu",
-    "x": 162.75,
+    "x": 162.25,
     "y": 108.25
    },
    "shares": {
     "from": [
      {
       "pad": "U17:5",
-      "A": 0.0005
+      "A": 0.0015
      },
      {
       "pad": "U17:6",
-      "A": 0.4995
+      "A": 1.0285
      }
     ],
     "to": [
      {
       "pad": "FB1:1",
-      "A": 0.5
+      "A": 1.03
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 4.116,
-    "moved_pct": 3.9
+    "drop_mV": 4.898,
+    "moved_pct": 0.4
    },
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail7_3_3_V_to_the_thermal_core.png"
+   "plot": "rail8_The_switch_to_the_bead.png"
+  },
+  {
+   "name": "The bead to the thermal core's connector",
+   "max_drop_mV": 6.0,
+   "net": "+3V3_CORE",
+   "current_A": 1.03,
+   "temp_C": 60.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "FB1:2"
+   ],
+   "drop_mV": 4.07,
+   "loss_mW": 4.19,
+   "nodes": 1406,
+   "R_mOhm": 3.9518,
+   "loads": [
+    {
+     "pads": "J8:2, J8:3, J8:4, J8:5, J8:6",
+     "A": 1.03,
+     "drop_mV": 4.07
+    }
+   ],
+   "peak_A_mm2": 99.2,
+   "peak_at": {
+    "layer": "In5.Cu",
+    "x": 156.25,
+    "y": 108.25
+   },
+   "via_max_A": 0.526,
+   "via_at": {
+    "x": 157.912,
+    "y": 108.4
+   },
+   "vias_carrying": 8,
+   "vias": [
+    {
+     "x": 157.912,
+     "y": 108.4,
+     "hole_mm": 0.15,
+     "A": 0.526
+    },
+    {
+     "x": 157.912,
+     "y": 107.8,
+     "hole_mm": 0.15,
+     "A": 0.504
+    },
+    {
+     "x": 155.1,
+     "y": 110.8,
+     "hole_mm": 0.15,
+     "A": 0.342
+    },
+    {
+     "x": 155.4,
+     "y": 107.175,
+     "hole_mm": 0.15,
+     "A": 0.234
+    },
+    {
+     "x": 154.35,
+     "y": 110.75,
+     "hole_mm": 0.15,
+     "A": 0.21
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "FB1:2",
+      "A": 1.03
+     }
+    ],
+    "to": [
+     {
+      "pad": "J8:2",
+      "A": 0.2339
+     },
+     {
+      "pad": "J8:3",
+      "A": 0.3419
+     },
+     {
+      "pad": "J8:4",
+      "A": 0.1406
+     },
+     {
+      "pad": "J8:5",
+      "A": 0.2102
+     },
+     {
+      "pad": "J8:6",
+      "A": 0.1033
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 4.07,
+    "moved_pct": -0.0
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail9_The_bead_to_the_thermal_core_s_connector.png"
+  },
+  {
+   "name": "Ground from the thermal core's connector",
+   "max_drop_mV": 2.0,
+   "net": "GND",
+   "current_A": 1.03,
+   "temp_C": 60.0,
+   "plating_um": 20.0,
+   "mesh_mm": 0.25,
+   "sources": [
+    "J8:1",
+    "J8:10",
+    "J8:21",
+    "J8:31",
+    "J8:33",
+    "J8:39",
+    "J8:7"
+   ],
+   "drop_mV": 0.934,
+   "loss_mW": 0.96,
+   "nodes": 179663,
+   "R_mOhm": 0.907,
+   "loads": [
+    {
+     "pads": "U6:11",
+     "A": 1.03,
+     "drop_mV": 0.934
+    }
+   ],
+   "peak_A_mm2": 7.5,
+   "peak_at": {
+    "layer": "In1.Cu",
+    "x": 187.25,
+    "y": 106.25
+   },
+   "via_max_A": 0.192,
+   "via_at": {
+    "x": 187.0,
+    "y": 106.5
+   },
+   "vias_carrying": 105,
+   "vias": [
+    {
+     "x": 187.0,
+     "y": 106.5,
+     "hole_mm": 0.15,
+     "A": 0.192
+    },
+    {
+     "x": 187.0,
+     "y": 108.9,
+     "hole_mm": 0.15,
+     "A": 0.151
+    },
+    {
+     "x": 186.5,
+     "y": 107.425,
+     "hole_mm": 0.15,
+     "A": 0.141
+    },
+    {
+     "x": 153.0,
+     "y": 107.175,
+     "hole_mm": 0.15,
+     "A": 0.134
+    },
+    {
+     "x": 155.85,
+     "y": 110.3,
+     "hole_mm": 0.15,
+     "A": 0.132
+    }
+   ],
+   "shares": {
+    "from": [
+     {
+      "pad": "J8:1",
+      "A": 0.3718
+     },
+     {
+      "pad": "J8:7",
+      "A": 0.1126
+     },
+     {
+      "pad": "J8:10",
+      "A": 0.1511
+     },
+     {
+      "pad": "J8:21",
+      "A": 0.0933
+     },
+     {
+      "pad": "J8:31",
+      "A": 0.0942
+     },
+     {
+      "pad": "J8:33",
+      "A": 0.05
+     },
+     {
+      "pad": "J8:39",
+      "A": 0.1571
+     }
+    ],
+    "to": [
+     {
+      "pad": "U6:11",
+      "A": 1.03
+     }
+    ]
+   },
+   "mesh_check": {
+    "mesh_mm": 0.5,
+    "drop_mV": 0.943,
+    "moved_pct": 0.9
+   },
+   "notes": [],
+   "over": [],
+   "status": "ok",
+   "plot": "rail10_Ground_from_the_thermal_core_s_connector.png"
   },
   {
    "name": "Battery to board F, both lights on",
    "max_drop_mV": 150.0,
    "net": "VBAT",
    "current_A": 0.8,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "J1:1",
     "J1:2"
    ],
-   "drop_mV": 74.638,
-   "loss_mW": 59.71,
-   "nodes": 9445,
-   "R_mOhm": 93.298,
+   "drop_mV": 76.182,
+   "loss_mW": 60.95,
+   "nodes": 9737,
+   "R_mOhm": 95.228,
    "loads": [
     {
      "pads": "J3:3, J3:4, J3:17, J3:18",
      "A": 0.8,
-     "drop_mV": 74.638
+     "drop_mV": 76.182
     }
    ],
-   "peak_A_mm2": 214.0,
+   "peak_A_mm2": 224.7,
    "peak_at": {
-    "layer": "In5.Cu",
-    "x": 179.25,
-    "y": 101.75
+    "layer": "In6.Cu",
+    "x": 166.25,
+    "y": 109.25
    },
    "via_max_A": 0.351,
    "via_at": {
@@ -1096,13 +1419,13 @@
      "x": 116.25,
      "y": 100.55,
      "hole_mm": 0.15,
-     "A": 0.346
+     "A": 0.348
     },
     {
      "x": 116.25,
      "y": 100.05,
      "hole_mm": 0.15,
-     "A": 0.32
+     "A": 0.322
     },
     {
      "x": 178.4,
@@ -1121,25 +1444,25 @@
     "from": [
      {
       "pad": "J1:1",
-      "A": 0.4986
+      "A": 0.4985
      },
      {
       "pad": "J1:2",
-      "A": 0.3014
+      "A": 0.3015
      }
     ],
     "to": [
      {
       "pad": "J3:3",
-      "A": 0.3203
+      "A": 0.3218
      },
      {
       "pad": "J3:4",
-      "A": 0.3305
+      "A": 0.3321
      },
      {
       "pad": "J3:17",
-      "A": 0.1492
+      "A": 0.1461
      },
      {
       "pad": "J3:18",
@@ -1149,35 +1472,35 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 73.49,
-    "moved_pct": -1.5
+    "drop_mV": 74.366,
+    "moved_pct": -2.4
    },
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail8_Battery_to_board_F__both_lights_on.png"
+   "plot": "rail11_Battery_to_board_F__both_lights_on.png"
   },
   {
    "name": "5.3 V to the switch of the left screen",
    "max_drop_mV": 80.0,
    "net": "+5V3",
    "current_A": 0.55,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U11:10",
     "U11:9"
    ],
-   "drop_mV": 64.464,
-   "loss_mW": 35.46,
-   "nodes": 5570,
-   "R_mOhm": 117.2074,
+   "drop_mV": 74.932,
+   "loss_mW": 41.21,
+   "nodes": 5474,
+   "R_mOhm": 136.2398,
    "loads": [
     {
      "pads": "U15:1",
      "A": 0.55,
-     "drop_mV": 64.464
+     "drop_mV": 74.932
     }
    ],
    "peak_A_mm2": 142.1,
@@ -1228,11 +1551,11 @@
     "from": [
      {
       "pad": "U11:9",
-      "A": 0.2462
+      "A": 0.2463
      },
      {
       "pad": "U11:10",
-      "A": 0.3038
+      "A": 0.3037
      }
     ],
     "to": [
@@ -1244,35 +1567,35 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 62.891,
-    "moved_pct": -2.4
+    "drop_mV": 72.852,
+    "moved_pct": -2.8
    },
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail9_5_3_V_to_the_switch_of_the_left_screen.png"
+   "plot": "rail12_5_3_V_to_the_switch_of_the_left_screen.png"
   },
   {
    "name": "5.3 V to the left screen",
    "max_drop_mV": 40.0,
    "net": "VPOD_L",
    "current_A": 0.55,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U15:5",
     "U15:6"
    ],
-   "drop_mV": 4.401,
-   "loss_mW": 2.42,
+   "drop_mV": 4.995,
+   "loss_mW": 2.75,
    "nodes": 1174,
-   "R_mOhm": 8.0022,
+   "R_mOhm": 9.0817,
    "loads": [
     {
      "pads": "J4:26, J4:27, J4:28",
      "A": 0.55,
-     "drop_mV": 4.401
+     "drop_mV": 4.995
     }
    ],
    "peak_A_mm2": 91.9,
@@ -1347,35 +1670,35 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 4.31,
+    "drop_mV": 4.891,
     "moved_pct": -2.1
    },
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail10_5_3_V_to_the_left_screen.png"
+   "plot": "rail13_5_3_V_to_the_left_screen.png"
   },
   {
    "name": "5.3 V to the right screen",
    "max_drop_mV": 40.0,
    "net": "VPOD_R",
    "current_A": 0.55,
-   "temp_C": 25.0,
+   "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U16:5",
     "U16:6"
    ],
-   "drop_mV": 7.13,
-   "loss_mW": 3.92,
-   "nodes": 735,
-   "R_mOhm": 12.9636,
+   "drop_mV": 8.112,
+   "loss_mW": 4.46,
+   "nodes": 666,
+   "R_mOhm": 14.7484,
    "loads": [
     {
      "pads": "J5:26, J5:27, J5:28",
      "A": 0.55,
-     "drop_mV": 7.13
+     "drop_mV": 8.112
     }
    ],
    "peak_A_mm2": 76.4,
@@ -1401,13 +1724,13 @@
      "x": 164.6,
      "y": 98.05,
      "hole_mm": 0.15,
-     "A": 0.23
+     "A": 0.243
     },
     {
      "x": 163.7,
      "y": 97.05,
      "hole_mm": 0.15,
-     "A": 0.21
+     "A": 0.204
     },
     {
      "x": 167.962,
@@ -1419,7 +1742,7 @@
      "x": 163.35,
      "y": 96.85,
      "hole_mm": 0.15,
-     "A": 0.11
+     "A": 0.103
     }
    ],
    "shares": {
@@ -1436,7 +1759,7 @@
     "to": [
      {
       "pad": "J5:26",
-      "A": 0.2303
+      "A": 0.2427
      },
      {
       "pad": "J5:27",
@@ -1444,89 +1767,107 @@
      },
      {
       "pad": "J5:28",
-      "A": 0.3197
+      "A": 0.3072
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 7.038,
-    "moved_pct": -1.3
+    "drop_mV": 8.011,
+    "moved_pct": -1.2
    },
    "notes": [],
    "over": [],
    "status": "ok",
-   "plot": "rail11_5_3_V_to_the_right_screen.png"
+   "plot": "rail14_5_3_V_to_the_right_screen.png"
   }
  ],
  "rails_since": {
-  "record": "2026-12-23T09:42:56Z",
-  "board_changed": true,
+  "record": "2026-12-25T00:32:32Z",
+  "board_changed": false,
   "rails": [
    {
     "name": "0.95 V core to the FPGA",
     "change": "same",
-    "was_drop_mV": 12.247,
+    "was_drop_mV": 13.665,
     "was_status": "ok"
    },
    {
     "name": "0.85 V to the FPGA",
     "change": "same",
-    "was_drop_mV": 17.823,
+    "was_drop_mV": 20.228,
     "was_status": "ok"
    },
    {
     "name": "1.1 V to the memory",
     "change": "same",
-    "was_drop_mV": 25.269,
+    "was_drop_mV": 28.677,
     "was_status": "ok"
    },
    {
     "name": "1.8 V to the FPGA",
     "change": "same",
-    "was_drop_mV": 11.377,
+    "was_drop_mV": 10.931,
     "was_status": "ok"
    },
    {
     "name": "Battery to the multiplexer",
     "change": "same",
-    "was_drop_mV": 9.864,
+    "was_drop_mV": 11.194,
     "was_status": "ok"
    },
    {
     "name": "Input to the core converter",
     "change": "same",
-    "was_drop_mV": 7.055,
+    "was_drop_mV": 8.028,
     "was_status": "ok"
    },
    {
-    "name": "3.3 V to the thermal core",
+    "name": "3.3 V to the thermal core's switch",
     "change": "same",
-    "was_drop_mV": 3.96,
+    "was_drop_mV": 16.741,
+    "was_status": "ok"
+   },
+   {
+    "name": "The switch to the bead",
+    "change": "same",
+    "was_drop_mV": 4.881,
+    "was_status": "ok"
+   },
+   {
+    "name": "The bead to the thermal core's connector",
+    "change": "same",
+    "was_drop_mV": 4.07,
+    "was_status": "ok"
+   },
+   {
+    "name": "Ground from the thermal core's connector",
+    "change": "same",
+    "was_drop_mV": 0.934,
     "was_status": "ok"
    },
    {
     "name": "Battery to board F, both lights on",
     "change": "same",
-    "was_drop_mV": 74.638,
+    "was_drop_mV": 76.182,
     "was_status": "ok"
    },
    {
     "name": "5.3 V to the switch of the left screen",
     "change": "same",
-    "was_drop_mV": 64.464,
+    "was_drop_mV": 74.932,
     "was_status": "ok"
    },
    {
     "name": "5.3 V to the left screen",
     "change": "same",
-    "was_drop_mV": 4.401,
+    "was_drop_mV": 4.995,
     "was_status": "ok"
    },
    {
     "name": "5.3 V to the right screen",
     "change": "same",
-    "was_drop_mV": 7.13,
+    "was_drop_mV": 8.112,
     "was_status": "ok"
    }
   ],

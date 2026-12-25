@@ -216,8 +216,12 @@ def connector_end(bd, sp, name, ref, pins):
 
 # copper kept for the FPGA's core supply on the lower supply layer, from its converter to its balls. The notch lets +1V8 reach
 # a ball in the middle.
-BAND = (('+0V95', 1, 6.9, -1.9, 14.6, 2.2), ('+0V95', 1, -0.4, 0.25, 6.9, 2.2), ('+0V95', 1, -0.4, -1.9, 2.7, 0.25))
+# And for +3V3 along the board's rear edge, from its converter to the thermal core's switch, which carries 1.03 A.
+BAND = (('+0V95', 1, 6.9, -1.9, 14.6, 2.2), ('+0V95', 1, -0.4, 0.25, 6.9, 2.2), ('+0V95', 1, -0.4, -1.9, 2.7, 0.25),
+        ('+3V3', 1, 10.6, 9.7, 40.5, 11.6), ('+3V3', 1, 10.6, 8.2, 13.6, 9.7), ('+3V3', 1, 37.2, 5.8, 40.5, 9.7))
 EXTRA = {'U7': 8, 'U10': 5}                                 # more vias at the output pins of the converters, 3 unless named here
+# drawn by hand, as short and wide as there is room: from the thermal core's switch to its bead. (net, layer, points, width, pads that it joins)
+WIRES = (('3V3_CORE_SW', 0, ((9.55, 8.1), (9.95, 7.98), (12.65, 7.98), (13.25, 8.6)), 0.4, ('FB1.1', 'U17.6')),)
 NO_VIA = ((31.2, 7.4, 31.95, 9.6),)                           # U12's pad: two slow lines pass between J7's rows here
 
 
@@ -292,6 +296,8 @@ def build(work):
                 return True
         return False
 
+    for net, k, pts, w, _ in WIRES:
+        line(net, k, list(pts), w)
     escaped = {}
     closed = tuple((at[0] - 3.7, at[1] - 4.2, at[0] + 5.7, at[1] - 1.9) for at in (P.POD_L, P.POD_R))     # the way out of J4 and J5
     for ref, num, net, mask, box, rnd, hole in pads:            # pins that the supply vias would wall in
@@ -384,7 +390,7 @@ def build(work):
                         break
             if not done:
                 bare.append((net, ref, num))
-    crowded = [('U%d' % u, ('9', '10')) for u in range(6, 13)] + [('U13', (n,)) for n in ('7', '1', '8')] + [('J1', (n,)) for n in '1234']
+    crowded = [('U%d' % u, ('9', '10')) for u in range(6, 13)] + [('U13', (n,)) for n in ('7', '1', '8')] + [('J1', (n,)) for n in '1234'] + [('U17', ('1',))]
     for ref, nums in crowded:                                     # more vias where the current is, as near as they fit
         pins = [(num, net, mask, box) for r, num, net, mask, box, _, _ in pads if r == ref and num in nums]
         done, cy = 0, sum(q[3][1] + q[3][3] for q in pins) / 2 / len(pins)
@@ -407,7 +413,10 @@ def build(work):
         if net in PLANES or net in net_pair or len(got) < 2:
             continue
         lines.append('net %s %d 1' % (net, net in WIDES))
-        for g, (ref, num, mask, box, rnd, hole) in enumerate(got):
+        by_hand = {pad: joined[0] for n, _, _, _, joined in WIRES if n == net for pad in joined}
+        ends_of = [by_hand.get('%s.%s' % q[:2], '%s.%s' % q[:2]) for q in got]
+        whole = list(dict.fromkeys(ends_of))                     # pads with one number are joined already
+        for g, (ref, num, mask, box, rnd, hole) in ((whole.index(e), q) for e, q in zip(ends_of, got)):
             x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
             if rnd or (box[2] - box[0] < 0.3 and box[3] - box[1] < 0.3):
                 b = (grid(x), grid(y)) * 2
@@ -655,7 +664,17 @@ def needed(work, vias, tracks):
 
 
 def names(bd):
-    """Puts each reference on the silkscreen where it is clear of pads, lines and other names; one without room goes."""
+    """Puts each reference on the silkscreen where it is clear of pads, lines and other names; one without room goes.
+    On F.Fab and B.Fab, from which the fab package draws for the assembler, the names stand alone: the values would cover them."""
+    for fp in bd.b.GetFootprints():
+        fp.Value().SetVisible(False)
+        if fp.GetReference().startswith('TP'):                   # this footprint has no name there, so its own goes there
+            t = fp.Reference()
+            t.SetLayer(pcbnew.B_Fab if fp.GetLayer() == B else pcbnew.F_Fab)
+            t.SetPosition(fp.GetPosition())
+            t.SetTextSize(pcbnew.VECTOR2I_MM(0.4, 0.4))
+            t.SetTextThickness(pcbnew.FromMM(0.06))
+            t.SetVisible(True)
     taken = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}
     texts = []
     for fp in bd.b.GetFootprints():

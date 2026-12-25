@@ -3008,7 +3008,7 @@
 		)
 		(uuid "05bd12be-0a03-52f0-9166-42a95857c4e4")
 	)
-	(text "FLIR asks for a pull-up of 4.7 k to 10 k to 1.8 V on both.\nEach divider is 1.80 V behind 5.5 k (1.89 V at 3.46 V in),\nand is only live when the core is."
+	(text "FLIR asks for a pull-up of 4.7 k to 10 k to 1.8 V on both.\nEach divider is 1.85 V behind 5.5 k (1.89 V at 3.46 V in),\nand is only live when the core is."
 		(exclude_from_sim no)
 		(at 25.4 162.56 0)
 		(effects

@@ -11,12 +11,12 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | Layers | S1 G2 S3 G4 S5 **P6 P7** S8 G9 S10 G11 S12: six for signals, each beside a ground plane, two for supplies |
 | Lines | 0.09 mm singles, *56 ohm*, up to *67 ohm* over gaps in the supply layer. 0.08 mm pairs with a 0.09 mm gap, *95 to 99 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
 | Fab profile | `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
-| Checks (2026-12-23) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
-| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. The FPGA's core supply loses 12 mV at 2.5 A, the memory's 1.1 V loses 25 mV, all eleven supplies are inside their limits. Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
+| Checks (2026-12-25) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge), nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
-| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. Our own stand-in models, not TI's |
-| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1794 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
+| kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Our own stand-in models, not TI's |
+| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 236 parts |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1800 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -53,11 +53,36 @@ The battery plug can be pulled and its two data contacts touched (D-57), so U23 
 All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 mm with the inductor inside. Each step waits for the one
 before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
 
-Three set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
-to 0.98 V), +0V85 is 0.853 V (0.82 to 0.88 V) and +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V).
+Four set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
+to 0.98 V), +0V85 is 0.853 V (0.82 to 0.88 V), +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V), and +3V3 is 3.398 V.
 
 `3V3_CORE` for the thermal core comes from +3V3 through U17 and a bead. U17 turns on only when the microcontroller asks **and** the
 FPGA has finished configuring, so that nothing drives the core's 1.8 V pins while it is off (THM-4).
+
+### The thermal core's 3.3 V
+
+At its pins a Boson+ wants 3.14 to 3.46 V, at most 60 mV of ripple, and the voltage up within 1 ms ([data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), table 21).
+It takes *0.35 to 0.4 A*, and **1.03 A while its shutter moves**. So +3V3 stands at 3.398 V, set by two resistors of 0.1 %: 3.355 to 3.441 V with every tolerance.
+The FPGA's 3.3 V pins take 3.465 V, the microcontroller 3.6 V. This is what the way to the core and back takes from it:
+
+| | Milliohm as a rule | With every part at its worst |
+|---|---|---|
+| Copper of this board | 26 | 26 |
+| Switch U17 | 53 | 71 |
+| Bead FB1 | 7 | 7 |
+| J8: five contacts there, seven back | *10* | 34 |
+| Copper of the [flex](../thermal-flex/README.md) | 43 | 43 |
+| The core's connector: four contacts there, 19 back | *9* | 27 |
+| **Together** | ***148*** | **208** |
+| **At the core while its shutter moves** | ***3.25 V*** | **3.14 V** |
+
+The contacts are counted as they are allowed to be when new ([FH26](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf),
+[DF40](https://cdn-shop.adafruit.com/product-files/2227/ed_DF40_20140305-337786.pdf)). Until 2026-12-25 this supply was laid out for 0.7 A, and *3.08 V* would have come out:
+the piece of +3V3 from U6 to the switch alone took 65 mV and stood in no list. Now it lies on its own copper on the supply layers, the bead has 7 milliohm, and the way from
+the switch to the bead is one short line on top.
+
+`CORE_VBUS` only tells the core that a computer is there. FLIR allows 5.25 V on that pin, and a USB-C charger may give 5.5 V, so the firmware raises `USB_SEL`, which switches U18 on too,
+only after it has measured the socket's voltage.
 
 ## Connectors
 
@@ -93,7 +118,7 @@ Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camer
 
 - **`SYS_PG` and `CDONE` stand at 1.8 V when they are high.** An input at 3.3 V needs [at least 1.9 V](https://community.st.com/stm32-mcus-products-25/stm32g4-i-o-input-high-level-voltage-129545) for that. PF1 and PA2
   can measure voltages too, so [the firmware](../../firmware/README.md#traps) does that instead of reading them (2026-12-23). Nothing on the board changes.
-- **`USB_SEL`** leads the USB-C socket to the thermal core while the goggle runs, for FLIR's own software, and to the microcontroller while it is off.
+- **`USB_SEL`** leads the USB-C socket to the thermal core while the goggle runs and 4.4 to 5.1 V stand at the socket, for FLIR's own software, and to the microcontroller otherwise.
 
 ## The memory lines at full speed
 
@@ -139,21 +164,22 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
 - **The fab must confirm** 0.15 mm holes in a 1.6 mm board, 0.08 mm lines, and the stack-up with its impedances (Q-56).
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
-  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *85 °C* with the housing at 57 °C; without them U7 would reach *114 °C* (Q-60). Nothing under those
+  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). With them the hottest part is U6, *92 °C* with the housing at 57 °C; without them U7 would reach *115 °C* (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
   that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.
 
 ## Bring-up order
 
-1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only. Program U4 on TP11 to TP14 ([how](../../firmware/README.md#build-it-try-it-load-it)).
+1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only, at 3.36 to 3.44 V. Program U4 on TP11 to TP14 ([how](../../firmware/README.md#build-it-try-it-load-it)).
    Not 5 V: anything between 3.5 and 5.5 V at J1 looks like the update adapter, and the loader waits for a computer (D-91).
 2. Raise `PWR_EN`. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
 3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3: the first design at its beginning, before the housing is closed.
 4. LPDDR4 with Efinix's memory test, first at half speed, with the terminations [as calculated](#the-memory-lines-at-full-speed). Then its
    debug tool at full speed: the window of every line belongs next to the calculated one.
 5. A screen, then a camera, each with its supply measured before the cable goes in. The thermal core comes last, and not before
-   board C's bench tests have passed.
+   board C's bench tests have passed. First put 3.3 ohm across C1 on the flex for
+   a moment, as much as the core takes while its shutter moves: at least 3.18 V must be left there.
 
 ## Possible sources
 
@@ -172,7 +198,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | J3, J6-J8 | FH12-20S-0.5SH(55), FH26W-39S-0.3SHW(60) | Hirose | DigiKey, Mouser |
 | J4, J5 | 20682-030E-02 | I-PEX | DigiKey, Mouser |
 | X1 | SG-210STF 27.0000ML3 | Epson | DigiKey, Mouser |
-| Passives | ERJ-2RKF, GRM and BLM series | Panasonic, Murata | DigiKey, Mouser, LCSC |
+| Passives | ERJ-2RKF, ERA-2A, RG1005, GRM and BLM series | Panasonic, Susumu, Murata | DigiKey, Mouser, LCSC |
 
 Every symbol carries its `MPN` and `Manufacturer`.
 

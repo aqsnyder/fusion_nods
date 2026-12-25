@@ -4,27 +4,27 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:40:24Z",
+ "generated": "2026-12-25T00:35:16Z",
  "board": {
   "file": "thermal-flex.kicad_pcb",
   "sha256": "e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
-   "dirty": true
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "thermal-flex.physics.toml",
-  "sha256": "96727b7c49a721c05c9184165c6f4c4ccd7b5ba08b2c377177ec8aabc120403c"
+  "sha256": "3479b2cbd666ddc7fddbd80154495fb5c83609aa28d0772cda62b50053729905"
  },
- "command": "kicad-physics all thermal-flex.kicad_pcb",
+ "command": "kicad-physics thermal thermal-flex.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
  "heat": [
   {
-   "name": "Core at 0.7 A, air in the housing at 60 C",
+   "name": "As if the shutter never stood still, air in the housing at 60 C",
    "max_C": 70,
    "status": "ok",
    "ambient_C": 60.0,
@@ -32,10 +32,10 @@
    "h_bottom_W_m2K": 5.0,
    "mesh_mm": 0.25,
    "nodes": 27202,
-   "heat_W": 0.02099,
+   "heat_W": 0.04544,
    "parts_W": 0,
-   "hottest_C": 64.34,
-   "rise_K": 4.34,
+   "hottest_C": 69.39,
+   "rise_K": 9.39,
    "hottest": {
     "layer": "F.Cu",
     "x": 136.0,
@@ -43,20 +43,20 @@
     "near": "J2",
     "pad": "J2:6"
    },
-   "out_top_W": 0.0105,
-   "out_bottom_W": 0.01049,
-   "copper_W": 0.02098,
+   "out_top_W": 0.02273,
+   "out_bottom_W": 0.02271,
+   "copper_W": 0.04545,
    "rails": [
     {
      "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
-     "W": 0.01615,
-     "current_A": 0.7,
+     "W": 0.03498,
+     "current_A": 1.03,
      "copper_at_C": 60.0
     },
     {
      "name": "GND: the core's return to the tail",
-     "W": 0.00483,
-     "current_A": 0.7,
+     "W": 0.01047,
+     "current_A": 1.03,
      "copper_at_C": 60.0
     }
    ],
@@ -64,62 +64,61 @@
    "parts": [
     {
      "ref": "J2",
-     "C": 64.34
+     "C": 69.39
     },
     {
      "ref": "C2",
-     "C": 64.25
+     "C": 69.2
     },
     {
      "ref": "C1",
-     "C": 64.24
+     "C": 69.19
     },
     {
      "ref": "C3",
-     "C": 64.23
+     "C": 69.17
     },
     {
      "ref": "J1",
-     "C": 64.03
+     "C": 68.72
     },
     {
      "ref": "R3",
-     "C": 63.51
+     "C": 67.59
     },
     {
      "ref": "R4",
-     "C": 63.42
+     "C": 67.41
     },
     {
      "ref": "R1",
-     "C": 63.34
+     "C": 67.24
     },
     {
      "ref": "R2",
-     "C": 63.28
+     "C": 67.11
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.5,
-    "hottest_C": 64.32,
+    "hottest_C": 69.35,
     "moved_pct": -0.5
    },
    "notes": [],
-   "plot": "heat1_Core_at_0_7_A__air_in_the_housing_at_60_C.png"
+   "plot": "heat1_As_if_the_shutter_never_stood_still__air_in_the_.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-22T13:54:48Z",
-  "board_changed": true,
+  "record": "2026-12-23T09:40:24Z",
+  "board_changed": false,
   "heat": [
    {
-    "name": "Core at 0.7 A, air in the housing at 60 C",
-    "change": "same",
-    "was_hottest_C": 64.34,
-    "was_rise_K": 4.34,
-    "was_status": "ok"
+    "name": "As if the shutter never stood still, air in the housing at 60 C",
+    "change": "new"
    }
   ],
-  "removed": []
+  "removed": [
+   "Core at 0.7 A, air in the housing at 60 C"
+  ]
  }
 }

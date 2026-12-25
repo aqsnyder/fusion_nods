@@ -1,9 +1,9 @@
-* Longest delays: 148 parts from main-board.kicad_sch
+* Longest delays: 150 parts from main-board.kicad_sch
 
 .param tdly=1.85
 
 * parts
-CC8 n_CORE_CT 0 4.7e-10
+CC8 n_CORE_CT 0 2.2e-10
 CC9 n_3V3_CORE_SW 0 1e-06
 CC10 n_3V3_CORE 0 2.2e-05
 CC11 n_VPOD_L 0 1e-06
@@ -115,6 +115,7 @@ CC172 n_1V8 0 1.0201e-06
 CC173 n_1V8 0 1.0201e-06
 CC174 n_1V8 0 1.0201e-06
 CC175 n_1V8 0 2.2e-05
+XFB1 n_3V3_CORE_SW n_3V3_CORE BEAD
 RFB2 n_0V95 n_0V95_A 0.025
 RFB3 n_0V85 n_0V85_PLL 0.025
 RFB4 n_1V8 n_1V8_MIPI 0.025
@@ -125,8 +126,9 @@ RR15 n_1V8 n_SYS_PG 10000
 RR16 n_CORE_EN 0 100000
 RR17 n_POD_L_PWR 0 100000
 RR18 n_POD_R_PWR 0 100000
-RR20 n_CFG_3V3 0 26100
-RR21 n_FB_3V3 0 249000
+RR20 n_CFG_3V3 0 0.0001
+RR21 n_FB_3V3 0 10700
+RR22 n_3V3 n_FB_3V3 49900
 RR30 n_CFG_0V95 0 11000
 RR31 n_FB_0V95 0 100000
 RR32 n_0V95 n_FB_0V95 60400
@@ -157,6 +159,11 @@ V_n_VIN_SYS n_VIN_SYS 0 PULSE(0 7.2 0 200u 200u 1 2)
 V_n_PWR_EN n_PWR_EN 0 PULSE(0 3.3 6m 1u 1u 34m 1)
 
 * models
+.subckt BEAD a b
+R1 a c 7m
+L1 c b 0.04u
+R2 c b 26
+.ends
 .subckt TPSM82903 vin vinb en cfg ss pg fb out outb gnd
 Rv vin vinb 1m
 Ro out outb 1m
@@ -172,13 +179,14 @@ Bd gnd d I = V(on,gnd) > 0.5 ? (V(d,gnd) < 1.05 ? 1u*1000/{tdly} : 0) : -V(d,gnd
 * the two setting resistors, read with 10 uA: 11.0k at S-CONF is the outside divider, 26.1k the VSET table
 Bc gnd cfg I = 10u
 Bs gnd fb I = V(cfg,gnd) > 0.18 ? 10u : 0
-Bset set gnd V = V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))
+Bset set gnd V = V(cfg,gnd) > 0.18 ? (V(fb,gnd) > 1.5 ? 3.3 : (V(fb,gnd) > 0.5 ? 3.8 : (V(fb,gnd) > 0.16 ? 1.8 : 1.1))) : 1
 * soft start
 Bss gnd ss I = V(d,gnd) > 1 ? (V(ss,gnd) < 1.2 ? 2.5u : 0) : -V(ss,gnd)*1m
 Bref ref gnd V = min(0.75*V(ss,gnd), 0.6)/0.6
 Bfrac frac gnd V = V(cfg,gnd) > 0.18 ? V(out,gnd)/V(set,gnd) : V(fb,gnd)/0.6
 * the power stage and the discharge
 Bout gnd out I = V(d,gnd) > 1 ? 4*max(0, min(1, (V(ref,gnd) - V(frac,gnd))*200)) : -V(out,gnd)/7.5*(1 - V(on,gnd))
+Rpg pg gnd 1g
 Bpg pg gnd I = (V(d,gnd) > 1) && (V(frac,gnd) > 0.96) && (V(on,gnd) > 0.5) ? 0 : V(pg,gnd)/50
 .ends
 .subckt TPS22919 in gnd on qod out

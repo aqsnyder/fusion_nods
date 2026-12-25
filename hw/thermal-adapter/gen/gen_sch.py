@@ -41,11 +41,12 @@ FP_R, FP_C = 'Resistor_SMD:R_0402_1005Metric', 'Capacitor_SMD:C_0402_1005Metric'
 FP_C6, FP_C8 = 'Capacitor_SMD:C_0603_1608Metric', 'Capacitor_SMD:C_0805_2012Metric'
 FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
 FP_SJ = 'Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm'
+# Panasonic where no maker is named: their 49.9 kohm of 0.1 % is sold out until April 2027
 R_MPN = {'0R': 'ERJ-2GE0R00X', '33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '1k': 'ERJ-2RKF1001X',
          '5k1': 'ERJ-2RKF5101X', '10k': 'ERJ-2RKF1002X', '56k': 'ERJ-2RKF5602X', '100k': 'ERJ-2RKF1003X',
-         '453k': 'ERJ-2RKF4533X'}
+         '10k7 0.1%': 'ERA-2AEB1072X', '49k9 0.1%': ('RG1005P-4992-B-T5', 'Susumu')}
 C_PART = {                                      # value -> (footprint, part), and its maker if that isn't Murata
-    '120p': (FP_C, 'GRM1555C1H121JA01D'), '220p': (FP_C, 'GRM1555C1H221JA01D'),
+    '120p': (FP_C, 'GRM1555C1H121JA01D'), '220p': (FP_C, 'GRM1555C1H221JA01D'), '1n': (FP_C, 'GRM1555C1H102JA01D'),
     '100n': (FP_C, 'GRM155R71C104KA88D'), '1u': (FP_C, 'GRM155Z71A105KE01D'),
     '1u 25V': (FP_C6, 'C0603C105K3RACTU', 'KEMET'), '10u': (FP_C6, 'GRM188C81C106MA73D'),
     '22u': (FP_C8, 'GRM21BC81C226ME44L'),
@@ -89,7 +90,8 @@ class Page:
         return self.sh.place(ref, m(x), m(y), rot, mirror, **kw)
 
     def res(self, ref, value, **kw):
-        self.add(ref, 'Device:R', value, FP_R, R_MPN[value], PANA, **kw)
+        mpn = R_MPN[value]
+        self.add(ref, 'Device:R', value, FP_R, *(mpn if isinstance(mpn, tuple) else (mpn, PANA)), **kw)
 
     def cap(self, ref, value, **kw):
         fp, mpn, maker = (C_PART[value] + (MURATA,))[:3]
@@ -212,9 +214,9 @@ def power_sheet(page):
     g.cap('C4', '10u')
     g.cap('C5', '22u')
     g.add('L1', 'Device:L', '470n', 'Inductor_SMD:L_Murata_DFE201610P', 'DFE201610E-R47M=P2', MURATA)
-    g.res('R7', '453k')
-    g.res('R8', '100k')
-    g.cap('C6', '120p')
+    g.res('R7', '49k9 0.1%')
+    g.res('R8', '10k7 0.1%')
+    g.cap('C6', '1n')
     g.cap('C7', '22u')
     g.cap('C8', '22u')
     g.add('JP2', 'Jumper:Jumper_3_Open', 'CORE: ON / HOST', 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical',
@@ -318,7 +320,7 @@ def power_sheet(page):
            'TP1 low: the eFuse is limiting, clamping or too hot.', 54, 42)
 
     # ---- buck
-    g.block(106, Y0, 158, 48, '3.3 V BUCK', 'U1: 2.2 MHz forced PWM, 3 A. Out = 0.6 V x (1 + R7 / R8) = 3.32 V')
+    g.block(106, Y0, 158, 48, '3.3 V BUCK', 'U1: 2.2 MHz forced PWM, 3 A. Out = 0.6 V x (1 + R7 / R8) = 3.398 V, as on board A, for 3.14 V at the core with 1.03 A')
     u1 = g.put('U1', 120, 32)
     vin, en, sw, fb, pg = (g.pin(u1, k) for k in ('VIN', 'EN', 'SW', 'FB', 'PG'))
     g.w((109, vin[1]), vin)

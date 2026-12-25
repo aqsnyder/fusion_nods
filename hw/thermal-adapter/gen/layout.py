@@ -897,6 +897,10 @@ def fixed():
         t.SetTextAngleDegrees(at[2] if len(at) > 2 else 0)
         t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
         t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+    for fp in bd.fps.values():
+        fp.Value().SetVisible(False)                     # on the assembler's drawing (F.Fab) the values would cover the names
+    for ref in ('JP4', 'JP5'):                           # KiCad's solder jumpers have no name there
+        bd.text(ref, *PLACE[ref][:2], pcbnew.F_Fab, size=0.5, thick=0.08)
     testpoints(bd, comps)
     outline(bd)
     j1_ground_spine(bd)

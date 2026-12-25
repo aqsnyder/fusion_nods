@@ -4747,7 +4747,7 @@
 		)
 		(uuid "afec7fa6-8bc4-5c8e-9731-d7d03e4f51ce")
 	)
-	(text "U1: 2.2 MHz forced PWM, 3 A. Out = 0.6 V x (1 + R7 / R8) = 3.32 V"
+	(text "U1: 2.2 MHz forced PWM, 3 A. Out = 0.6 V x (1 + R7 / R8) = 3.398 V, as on board A, for 3.14 V at the core with 1.03 A"
 		(exclude_from_sim no)
 		(at 271.24 43.1 0)
 		(effects
@@ -10116,7 +10116,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "453k"
+		(property "Value" "49k9 0.1%"
 			(at 340.106 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10160,7 +10160,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF4533X"
+		(property "MPN" "RG1005P-4992-B-T5"
 			(at 337.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10171,7 +10171,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Susumu"
 			(at 337.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10219,7 +10219,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k7 0.1%"
 			(at 340.106 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10263,7 +10263,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1003X"
+		(property "MPN" "ERA-2AEB1072X"
 			(at 337.82 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -10401,7 +10401,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120p"
+		(property "Value" "1n"
 			(at 351.282 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10445,7 +10445,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H121JA01D"
+		(property "MPN" "GRM1555C1H102JA01D"
 			(at 347.98 83.82 0)
 			(hide yes)
 			(show_name no)

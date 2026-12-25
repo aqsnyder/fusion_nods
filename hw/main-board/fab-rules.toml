@@ -9,11 +9,13 @@ silkscreen = "White"
 min_track_space = "0.08 / 0.09 mm (3.1 / 3.5 mil)"
 
 [bom]
-no_substitution = ["TI180J484I3", "IS43LQ32256B-053BLI", "W25Q128JWPIQ", "STM32G474CEU6", "TPSM82903SISR", "TPS2121RUXR", "20682-030E-02", "FH26W-39S-0.3SHW(60)", "SG-210STF 27.0000ML3"]
+no_substitution = ["TI180J484I3", "IS43LQ32256B-053BLI", "W25Q128JWPIQ", "STM32G474CEU6", "TPSM82903SISR", "TPS2121RUXR", "20682-030E-02", "FH26W-39S-0.3SHW(60)", "SG-210STF 27.0000ML3", "RG1005P-4992-B-T5", "ERA-2AEB1072X", "BLM18KG260TN1D"]
 approval_required = ["TPSM82903SISR"]
 
 [bom.notes]
 "TPSM82903SISR" = "Out of stock at DigiKey on 2026-12-23, 842 due on 6 May 2027. TPSM82902SISR (2 A) has the same pads and will do for all but U7; ask first."
+"RG1005P-4992-B-T5" = "0.1 %. With ERA-2AEB1072X it sets +3V3 to 3.398 V: the thermal core needs 3.14 V at the end of a long way, the FPGA takes 3.465 V at most."
+"BLM18KG260TN1D" = "7 mOhm. The thermal core's 1.03 A runs through it."
 "TI180J484I3" = "Industrial grade, -40 to 100 C. The C grades start at 0 C and are not a substitute."
 
 [bom.dnp_why]

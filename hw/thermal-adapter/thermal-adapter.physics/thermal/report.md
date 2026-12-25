@@ -6,9 +6,12 @@ Steady state: the temperature of the board's copper once it has stopped changing
 
 | Case | Air (°C) | Heat (W) | Hottest (°C) | Rise (K) | Hottest at | Result |
 |---|---|---|---|---|---|---|
-| Core at 0.7 A, on the bench at 30 C | 30 | 0.421 | 79.5 | 49.5 | U1 on F.Cu | ok |
+| Core at 0.7 A, on the bench at 30 C | 30 | 0.467 | 80.7 | 50.7 | U1 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-24 08:45 UTC (same board file).
+Since the record of 2026-12-25 00:32 UTC (same board file):
+
+- Core at 0.7 A, on the bench at 30 C: new, not in that record
+- Core at 1.03 A all the time, on the bench at 30 C: in that record, not in the sidecar file now
 
 ## Core at 0.7 A, on the bench at 30 C
 
@@ -18,45 +21,47 @@ No heat case has moved since the record of 2026-12-24 08:45 UTC (same board file
 
 |  |  |
 |---|---|
-| Heat into the board | 0.421 W: 0.38 W from the parts and 41.4 mW made in the rails' copper |
+| Heat into the board | 0.467 W: 0.38 W from the parts and 87.4 mW made in the rails' copper |
 | Air | 30 °C; the top face loses 10 W/(m² K) to it and the bottom face 10 |
-| Hottest copper | 79.5 °C, 49.5 K over the air, on F.Cu at (165.0, 101.5) mm, by `U1:2` |
-| Heat leaves by | the top face 0.213 W, the bottom face 0.209 W |
-| Grid | 0.5 mm, 68190 nodes; on a 1 mm grid the hottest point is at 79.8 °C (+0.6 % of the rise) |
+| Hottest copper | 80.7 °C, 50.7 K over the air, on F.Cu at (165.0, 101.5) mm, by `U1:2` |
+| Heat leaves by | the top face 0.235 W, the bottom face 0.232 W |
+| Grid | 0.5 mm, 67510 nodes; on a 1 mm grid the hottest point is at 81.0 °C (+0.6 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
-| `U1` | 0.25 | 67.4 | 79.5 |
-| `L1` | 0.03 | 55.0 | 66.0 |
-| `U4` | 0.02 | 42.5 | 43.0 |
-| `U2` | 0.03 | 44.5 | 45.7 |
-| `U3` | 0.05 | 44.9 | 47.7 |
+| `U1` | 0.25 | 68.5 | 80.7 |
+| `L1` | 0.03 | 56.1 | 67.1 |
+| `U4` | 0.02 | 43.5 | 44.0 |
+| `U2` | 0.03 | 45.6 | 46.8 |
+| `U3` | 0.05 | 45.9 | 48.8 |
 
 | Rail whose copper loss is in the case | A | mW |
 |---|---|---|
-| VBUS: USB-C to the source jumper | 0.55 | 1.4 |
-| +5V_HOST: Efinix's card to the source jumper | 0.55 | 24.1 |
-| 5 V in: source jumper to the eFuse | 0.55 | 3.4 |
-| +5V: eFuse to the buck | 0.55 | 2.4 |
-| +3V3: inductor to the core switch | 0.75 | 4.0 |
-| +3V3_CORE: core switch to the current jumper and the 1.8 V regulator | 0.73 | 0.2 |
-| Current jumper to the ferrite bead | 0.7 | 0.6 |
-| +3V3_BOSON: ferrite bead to the core's four supply pins | 0.7 | 3.9 |
-| GND: the core's return to the buck | 0.7 | 1.4 |
+| VBUS: USB-C to the source jumper | 0.8 | 3.0 |
+| +5V_HOST: Efinix's card to the source jumper | 0.8 | 51.0 |
+| 5 V in: source jumper to the eFuse | 0.8 | 7.2 |
+| +5V: eFuse to the buck | 0.8 | 5.2 |
+| +3V3: inductor to the core switch | 1.06 | 7.9 |
+| +3V3_CORE: core switch to the current jumper and the 1.8 V regulator | 1.06 | 0.4 |
+| Current jumper to the ferrite bead | 1.03 | 1.4 |
+| +3V3_BOSON: ferrite bead to the core's four supply pins | 1.03 | 8.4 |
+| GND: the core's return to the buck | 1.03 | 3.0 |
 | +1V8: regulator to the buffers | 0.03 | 0.0 |
 
 | The ten hottest parts, by their pads | °C |
 |---|---|
-| `U1` | 78.4 |
-| `L1` | 64.8 |
-| `R8` | 54.2 |
-| `R7` | 53.8 |
-| `C6` | 52.2 |
-| `C4` | 50.6 |
-| `U3` | 47.7 |
-| `C5` | 46.9 |
-| `U2` | 45.7 |
-| `C10` | 45.2 |
+| `U1` | 79.5 |
+| `L1` | 65.9 |
+| `R8` | 55.2 |
+| `R7` | 54.9 |
+| `C6` | 53.2 |
+| `C4` | 51.8 |
+| `U3` | 48.8 |
+| `C5` | 48.0 |
+| `U2` | 46.7 |
+| `C10` | 46.3 |
+
+- the rails were solved with their copper at 60 °C; where it is at the 81 °C found here, copper has 7 % more resistance and makes that much more heat. Set temp_C for the rails and run again
 
 ## The board as it was modelled
 
@@ -75,14 +80,14 @@ No heat case has moved since the record of 2026-12-24 08:45 UTC (same board file
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b` |
-| Board commit | `b60011d9838ddaa9ac24fe09452dec0a3391048a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e` |
+| Board commit | `d576b3b66d1743f7a9d3354de950ac79ccbf0e2e`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `ac09dbbb631a53fc…`) |
+| Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `96888095346a7d3d…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics all thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-24 08:55:16 UTC |
+| Command | `kicad-physics thermal thermal-adapter.kicad_pcb` |
+| Run at | 2026-12-25 00:34:35 UTC |
 
 ## Reader notes
 

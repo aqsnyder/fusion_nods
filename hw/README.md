@@ -109,10 +109,13 @@ has a table with the result of each tool. What a passing package needs, learnt o
 
 **Left for the next change of these boards,** because it changes no copper and every record would have to be made again: that check still misses
 
-- the LEDs D1 to D3 of `led-boards`, the thermistors TH1 and TH2 of `battery-board`, and the test points of `battery-board` and `main-board`, because `OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm`, `Thermistor_Leads_P2.0mm` and
+- the LEDs D1 to D3 of `led-boards`, and the thermistors TH1 and TH2 and the test points of `battery-board`, because `OSRAM_OSLON-Black_SFH4715B_3.75x3.75mm`, `Thermistor_Leads_P2.0mm` and
   `TestPoint_Pad_D1.0mm_NoSilk` lack the text;
-- four solder jumpers, whose KiCad footprints have none: JP1 of `battery-board`, JP3 of `screen-adapter`, JP4 and JP5 of `thermal-adapter`;
-- J7 and J8 of `led-boards` and R51 of `main-board`, which run into the text beside them.
+- two solder jumpers, whose KiCad footprints have none: JP1 of `battery-board` and JP3 of `screen-adapter`;
+- J7 and J8 of `led-boards`, which run into the text beside them.
+
+On `main-board` and `thermal-adapter` it finds all of them since 2026-12-25. There the values are hidden on `F.Fab` too, because they covered the names: do the same on the others (`gen/layout.py`
+of `thermal-adapter`, "on the assembler's drawing").
 
 The drawings that `kicad-assembly` makes show all of them.
 

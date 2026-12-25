@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:08:19Z",
+ "generated": "2026-12-25T00:35:16Z",
  "schematic": {
   "file": "thermal-flex.kicad_sch",
-  "sha256": "959a98b9bc2254626415b73d9779a155ef3fd4f73be7bf5b843a8db97331866a",
+  "sha256": "d756d91e9c66b6f53c7634102b87fb602fe0e41973a3dc8cdf69a7247d1cc2c8",
   "files": [
    "thermal-flex.kicad_sch",
    "flex.kicad_sch",
@@ -17,13 +17,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "thermal-flex.spice.toml",
-  "sha256": "41d9c157e3fc516ec465d78f1e27bd01f674aae9002c43dee1dfce3dddbc6f68"
+  "sha256": "b85b489313d5d5773887e378465be9f45a6a4902ad1cda64ddc6644e94f6d623"
  },
  "models_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
  "simulator": "ngspice 42",
@@ -61,27 +61,27 @@
     {
      "probe": "R1.2",
      "measure": "v",
-     "min": 1.76,
-     "max": 1.86,
-     "value": 1.81090909,
+     "min": 1.78,
+     "max": 1.88,
+     "value": 1.83272727,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.2 %"
     },
     {
      "probe": "R3.2",
      "measure": "v",
-     "min": 1.76,
-     "max": 1.86,
-     "value": 1.81090909,
+     "min": 1.78,
+     "max": 1.88,
+     "value": 1.83272727,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.2 %"
     }
    ],
    "voltages": {
-    "R1.2": 1.81090909,
-    "R3.2": 1.81090909
+    "R1.2": 1.83272727,
+    "R3.2": 1.83272727
    }
   },
   {
@@ -142,10 +142,11 @@
   }
  ],
  "since": {
-  "record": "2026-12-24T11:05:25Z",
+  "record": "2026-12-24T11:08:19Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar"
   ],
-  "moved": 0
+  "moved": 2
  }
 }

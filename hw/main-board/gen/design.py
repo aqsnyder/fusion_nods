@@ -16,14 +16,15 @@ FP_R, FP_C = 'Resistor_SMD:R_0402_1005Metric', 'Capacitor_SMD:C_0402_1005Metric'
 FP_C6, FP_C8 = 'Capacitor_SMD:C_0603_1608Metric', 'Capacitor_SMD:C_0805_2012Metric'
 FP_R2 = 'Resistor_SMD:R_0201_0603Metric'
 FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
-R_MPN = {'33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
+# Panasonic where no maker is named: their 49.9 kohm of 0.1 % is sold out until April 2027
+R_MPN = {'0R': 'ERJ-2GE0R00X', '33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
          '10k': 'ERJ-2RKF1002X', '11k': 'ERJ-2RKF1102X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
          '40k2': 'ERJ-2RKF4022X', '42k2': 'ERJ-2RKF4222X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
-         '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '249k': 'ERJ-2RKF2493X',
-         '390k': 'ERJ-2RKF3903X'}
+         '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '390k': 'ERJ-2RKF3903X',
+         '10k7 0.1%': 'ERA-2AEB1072X', '49k9 0.1%': ('RG1005P-4992-B-T5', 'Susumu')}
 # Series that are made for new designs and stand 125 C (X7S, X7R) or 105 C (X6S), hw/lib/CHECKED.md and docs/part-forecast.md. Murata where no
 # maker is named
-C_PART = {'470p': (FP_C, 'GRM1555C1H471JA01D'), '4n7': (FP_C, 'GRM155R71H472KA01D'),
+C_PART = {'220p': (FP_C, 'GRM1555C1H221JA01D'), '4n7': (FP_C, 'GRM155R71H472KA01D'),
           '10n': (FP_C, 'GRM155R71E103KA01D'), '100n': (FP_C, 'GRM155R71C104KA88D'),
           '1u': (FP_C, 'GRM155Z71A105KE01D'), '4u7': (FP_C6, 'GRM188Z71A475KE15D'),
           '1u 25V': (FP_C6, 'C0603C105K3RACTU', 'KEMET'), '10u': (FP_C6, 'GRM188C81C106MA73D'),
@@ -154,8 +155,10 @@ MCU_PINS = ('VBAT PC13 PC14 PC15 PF0 PF1 PG10 PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 PC
 # the seven converters: ref, output, enable, power-good net, how the output is set, first number of its parts
 # +0V95 is set to 0.962 V, +0V85 to 0.853 V and +1V1 to 1.120 V, all within the chips' limits without load: 3 to 20 mV more than the name
 # says, for what the copper takes under load.
+# +3V3 is set to 3.398 V. The thermal core draws up to 1.03 A while its shutter moves, and FLIR wants 3.14 to 3.46 V at its pins even then,
+# behind a switch, a bead, a flex and two connectors (README.md, "The thermal core's 3.3 V"). The FPGA's banks stand 3.465 V.
 RAILS = (
-    ('U6', '+3V3', 'VIN_SYS', None, '249k', None),
+    ('U6', '+3V3', 'VIN_SYS', None, '10k7 0.1%', '49k9 0.1%'),
     ('U7', '+0V95', 'PWR_EN', 'PG_CORE', '100k', '60k4'),
     ('U8', '+0V85', 'PWR_EN', 'PG_CORE', '100k', '42k2'),
     ('U9', '+1V8', 'PG_CORE', 'PG_1V8', '21k', None),
@@ -163,6 +166,8 @@ RAILS = (
     ('U11', '+5V3', 'SYS_PG', None, '10k', '78k7'),
     ('U12', '+3V8', 'SYS_PG', None, '61k9', None),
 )
+# The resistor at S-CONF: 11 k for an outside divider and 1 MHz, 26.1 k for a voltage from the table and 2.5 MHz. U6 has the divider and 2.5 MHz
+CONFIG = {'U6': '0R'}
 
 # decoupling under and round the chips: net -> (count of 1 uF 0201, count of 22 uF 0603), by owner
 DECOUPLE = (
@@ -180,7 +185,8 @@ def parts():
         p[ref] = Part(lib, value, fp, mpn, mfr, {str(k): v for k, v in nets.items()}, fields)
 
     def r(ref, value, a, b='GND'):
-        add(ref, 'Device:R', value, FP_R, R_MPN[value], PANA, {1: a, 2: b})
+        mpn = R_MPN[value]
+        add(ref, 'Device:R', value, FP_R, *(mpn if isinstance(mpn, tuple) else (mpn, PANA)), {1: a, 2: b})
 
     def c(ref, value, a, b='GND'):
         fp, mpn, mfr = (C_PART[value] + (MURATA,))[:3]
@@ -255,7 +261,7 @@ def parts():
         fb, cfg, ss = 'FB_' + name, 'CFG_' + name, 'SS_' + name
         add(ref, 'fn_power_management:TPSM82903', 'TPSM82903', None, 'TPSM82903SISR', TI,
             {1: 'VIN_SYS', 2: 'VIN_SYS', 3: en, 4: cfg, 5: ss, 6: pg, 7: fb, 8: None, 9: out, 10: out, 11: 'GND'})
-        r('R%d' % n, '11k' if hi else '26k1', cfg)
+        r('R%d' % n, CONFIG.get(ref, '11k' if hi else '26k1'), cfg)
         r('R%d' % (n + 1), lo, fb)
         if hi:
             r('R%d' % (n + 2), hi, out, fb)
@@ -287,9 +293,9 @@ def parts():
     r('R16', '100k', 'CORE_EN')
     r('R17', '100k', 'POD_L_PWR')
     r('R18', '100k', 'POD_R_PWR')
-    c('C8', '470p', 'CORE_CT')
+    c('C8', '220p', 'CORE_CT')
     c('C9', '1u', '3V3_CORE_SW')
-    add('FB1', 'Device:FerriteBead', '120R 3A', 'Inductor_SMD:L_0603_1608Metric', 'BLM18KG121TN1D', MURATA,
+    add('FB1', 'Device:FerriteBead', '26R 6A', 'Inductor_SMD:L_0603_1608Metric', 'BLM18KG260TN1D', MURATA,
         {1: '3V3_CORE_SW', 2: '+3V3_CORE'})
     c('C10', '22u', '+3V3_CORE')
     c('C11', '1u', 'VPOD_L')

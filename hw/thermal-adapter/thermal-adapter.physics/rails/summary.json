@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-24T08:55:16Z",
+ "generated": "2026-12-25T00:45:24Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b",
+  "sha256": "d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "b60011d9838ddaa9ac24fe09452dec0a3391048a",
-   "dirty": true
+   "commit": "747efcc8d580813a6629667b46d17612187a9612",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "ac09dbbb631a53fc7e193c8ad1e518e72838160eceab4c7ff0b73cc7442dd38b"
+  "sha256": "96888095346a7d3df5f768331df7eb145d56572077765144e386ea34717bbc72"
  },
- "command": "kicad-physics all thermal-adapter.kicad_pcb",
+ "command": "kicad-physics rails thermal-adapter.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -27,7 +27,7 @@
    "name": "VBUS: USB-C to the source jumper",
    "max_drop_mV": 15.0,
    "net": "VBUS",
-   "current_A": 0.55,
+   "current_A": 0.8,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
@@ -37,24 +37,24 @@
     "J3:B4",
     "J3:B9"
    ],
-   "drop_mV": 2.57,
-   "loss_mW": 1.41,
+   "drop_mV": 3.739,
+   "loss_mW": 2.99,
    "nodes": 1224,
    "R_mOhm": 4.6733,
    "loads": [
     {
      "pads": "JP1:1",
-     "A": 0.55,
-     "drop_mV": 2.57
+     "A": 0.8,
+     "drop_mV": 3.739
     }
    ],
-   "peak_A_mm2": 34.0,
+   "peak_A_mm2": 49.4,
    "peak_at": {
     "layer": "F.Cu",
     "x": 161.75,
     "y": 85.25
    },
-   "via_max_A": 0.038,
+   "via_max_A": 0.055,
    "via_at": {
     "x": 163.3,
     "y": 86.6
@@ -65,13 +65,13 @@
      "x": 163.3,
      "y": 86.6,
      "hole_mm": 0.3,
-     "A": 0.038
+     "A": 0.055
     },
     {
      "x": 163.3,
      "y": 91.4,
      "hole_mm": 0.3,
-     "A": 0.038
+     "A": 0.055
     },
     {
      "x": 153.6,
@@ -96,23 +96,23 @@
     "from": [
      {
       "pad": "J3:B9",
-      "A": 0.0377
+      "A": 0.0548
      },
      {
       "pad": "J3:B4",
-      "A": 0.5123
+      "A": 0.7452
      }
     ],
     "to": [
      {
       "pad": "JP1:1",
-      "A": 0.55
+      "A": 0.8
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 2.544,
+    "drop_mV": 3.701,
     "moved_pct": -1.0
    },
    "notes": [],
@@ -122,33 +122,33 @@
   },
   {
    "name": "+5V_HOST: Efinix's card to the source jumper",
-   "max_drop_mV": 60.0,
+   "max_drop_mV": 80.0,
    "net": "+5V_HOST",
-   "current_A": 0.55,
+   "current_A": 0.8,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "J2:3"
    ],
-   "drop_mV": 43.847,
-   "loss_mW": 24.12,
+   "drop_mV": 63.777,
+   "loss_mW": 51.02,
    "nodes": 936,
    "R_mOhm": 79.7215,
    "loads": [
     {
      "pads": "JP1:3",
-     "A": 0.55,
-     "drop_mV": 43.847
+     "A": 0.8,
+     "drop_mV": 63.777
     }
    ],
-   "peak_A_mm2": 53.4,
+   "peak_A_mm2": 77.6,
    "peak_at": {
     "layer": "B.Cu",
     "x": 147.25,
     "y": 114.25
    },
-   "via_max_A": 0.422,
+   "via_max_A": 0.613,
    "via_at": {
     "x": 126.5,
     "y": 116.5
@@ -159,25 +159,25 @@
      "x": 126.5,
      "y": 116.5,
      "hole_mm": 0.3,
-     "A": 0.422
+     "A": 0.613
     },
     {
      "x": 129.85,
      "y": 122.1,
      "hole_mm": 0.3,
-     "A": 0.361
+     "A": 0.525
     },
     {
      "x": 129.85,
      "y": 121.25,
      "hole_mm": 0.3,
-     "A": 0.189
+     "A": 0.275
     },
     {
      "x": 125.9,
      "y": 115.9,
      "hole_mm": 0.3,
-     "A": 0.128
+     "A": 0.187
     },
     {
      "x": 153.6,
@@ -190,19 +190,19 @@
     "from": [
      {
       "pad": "J2:3",
-      "A": 0.55
+      "A": 0.8
      }
     ],
     "to": [
      {
       "pad": "JP1:3",
-      "A": 0.55
+      "A": 0.8
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 43.661,
+    "drop_mV": 63.507,
     "moved_pct": -0.4
    },
    "notes": [],
@@ -214,25 +214,25 @@
    "name": "5 V in: source jumper to the eFuse",
    "max_drop_mV": 15.0,
    "net": "/Power/VIN_5V",
-   "current_A": 0.55,
+   "current_A": 0.8,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "JP1:2"
    ],
-   "drop_mV": 6.207,
-   "loss_mW": 3.41,
+   "drop_mV": 9.029,
+   "loss_mW": 7.22,
    "nodes": 345,
    "R_mOhm": 11.2859,
    "loads": [
     {
      "pads": "U4:6",
-     "A": 0.55,
-     "drop_mV": 6.207
+     "A": 0.8,
+     "drop_mV": 9.029
     }
    ],
-   "peak_A_mm2": 31.6,
+   "peak_A_mm2": 46.0,
    "peak_at": {
     "layer": "F.Cu",
     "x": 152.25,
@@ -256,19 +256,19 @@
     "from": [
      {
       "pad": "JP1:2",
-      "A": 0.55
+      "A": 0.8
      }
     ],
     "to": [
      {
       "pad": "U4:6",
-      "A": 0.55
+      "A": 0.8
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 6.06,
+    "drop_mV": 8.814,
     "moved_pct": -2.4
    },
    "notes": [],
@@ -280,31 +280,31 @@
    "name": "+5V: eFuse to the buck",
    "max_drop_mV": 10.0,
    "net": "+5V",
-   "current_A": 0.55,
+   "current_A": 0.8,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.125,
    "sources": [
     "U4:1"
    ],
-   "drop_mV": 4.449,
-   "loss_mW": 2.45,
+   "drop_mV": 6.471,
+   "loss_mW": 5.18,
    "nodes": 4602,
    "R_mOhm": 8.0888,
    "loads": [
     {
      "pads": "U1:6",
-     "A": 0.55,
-     "drop_mV": 4.449
+     "A": 0.8,
+     "drop_mV": 6.471
     }
    ],
-   "peak_A_mm2": 58.1,
+   "peak_A_mm2": 84.6,
    "peak_at": {
     "layer": "F.Cu",
     "x": 164.75,
     "y": 99.25
    },
-   "via_max_A": 0.288,
+   "via_max_A": 0.419,
    "via_at": {
     "x": 154.755,
     "y": 97.8
@@ -315,25 +315,25 @@
      "x": 154.755,
      "y": 97.8,
      "hole_mm": 0.3,
-     "A": 0.288
+     "A": 0.419
     },
     {
      "x": 163.6,
      "y": 95.25,
      "hole_mm": 0.3,
-     "A": 0.28
+     "A": 0.407
     },
     {
      "x": 164.25,
      "y": 95.25,
      "hole_mm": 0.3,
-     "A": 0.27
+     "A": 0.393
     },
     {
      "x": 155.725,
      "y": 99.0,
      "hole_mm": 0.3,
-     "A": 0.262
+     "A": 0.381
     },
     {
      "x": 158.75,
@@ -346,19 +346,19 @@
     "from": [
      {
       "pad": "U4:1",
-      "A": 0.55
+      "A": 0.8
      }
     ],
     "to": [
      {
       "pad": "U1:6",
-      "A": 0.55
+      "A": 0.8
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.25,
-    "drop_mV": 4.389,
+    "drop_mV": 6.384,
     "moved_pct": -1.3
    },
    "notes": [],
@@ -370,31 +370,31 @@
    "name": "+3V3: inductor to the core switch",
    "max_drop_mV": 10.0,
    "net": "+3V3",
-   "current_A": 0.75,
+   "current_A": 1.06,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "L1:2"
    ],
-   "drop_mV": 5.263,
-   "loss_mW": 3.95,
+   "drop_mV": 7.439,
+   "loss_mW": 7.88,
    "nodes": 1615,
    "R_mOhm": 7.0175,
    "loads": [
     {
      "pads": "U2:1",
-     "A": 0.75,
-     "drop_mV": 5.263
+     "A": 1.06,
+     "drop_mV": 7.439
     }
    ],
-   "peak_A_mm2": 62.4,
+   "peak_A_mm2": 88.2,
    "peak_at": {
     "layer": "F.Cu",
     "x": 170.75,
     "y": 107.75
    },
-   "via_max_A": 0.75,
+   "via_max_A": 1.06,
    "via_at": {
     "x": 171.0,
     "y": 108.45
@@ -405,19 +405,19 @@
      "x": 171.0,
      "y": 108.45,
      "hole_mm": 0.3,
-     "A": 0.75
+     "A": 1.06
     },
     {
      "x": 168.5,
      "y": 96.4,
      "hole_mm": 0.3,
-     "A": 0.442
+     "A": 0.624
     },
     {
      "x": 170.65,
      "y": 96.4,
      "hole_mm": 0.3,
-     "A": 0.308
+     "A": 0.436
     },
     {
      "x": 169.983,
@@ -436,19 +436,19 @@
     "from": [
      {
       "pad": "L1:2",
-      "A": 0.75
+      "A": 1.06
      }
     ],
     "to": [
      {
       "pad": "U2:1",
-      "A": 0.75
+      "A": 1.06
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 5.517,
+    "drop_mV": 7.797,
     "moved_pct": 4.8
    },
    "notes": [],
@@ -460,29 +460,29 @@
    "name": "+3V3_CORE: core switch to the current jumper and the 1.8 V regulator",
    "max_drop_mV": 10.0,
    "net": "+3V3_CORE",
-   "current_A": 0.73,
+   "current_A": 1.06,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "U2:6"
    ],
-   "drop_mV": 0.38,
-   "loss_mW": 0.18,
+   "drop_mV": 0.47,
+   "loss_mW": 0.38,
    "nodes": 687,
    "loads": [
     {
      "pads": "JP4:1",
-     "A": 0.7,
-     "drop_mV": 0.246
+     "A": 1.03,
+     "drop_mV": 0.358
     },
     {
      "pads": "U3:1",
      "A": 0.03,
-     "drop_mV": 0.38
+     "drop_mV": 0.47
     }
    ],
-   "peak_A_mm2": 13.1,
+   "peak_A_mm2": 19.0,
    "peak_at": {
     "layer": "F.Cu",
     "x": 166.75,
@@ -512,13 +512,13 @@
     "from": [
      {
       "pad": "U2:6",
-      "A": 0.73
+      "A": 1.06
      }
     ],
     "to": [
      {
       "pad": "JP4:1",
-      "A": 0.7
+      "A": 1.03
      },
      {
       "pad": "U3:1",
@@ -528,8 +528,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.379,
-    "moved_pct": -0.2
+    "drop_mV": 0.467,
+    "moved_pct": -0.7
    },
    "notes": [],
    "over": [],
@@ -540,25 +540,25 @@
    "name": "Current jumper to the ferrite bead",
    "max_drop_mV": 10.0,
    "net": "Net-(JP3-B)",
-   "current_A": 0.7,
+   "current_A": 1.03,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "JP4:2"
    ],
-   "drop_mV": 0.893,
-   "loss_mW": 0.62,
+   "drop_mV": 1.314,
+   "loss_mW": 1.35,
    "nodes": 264,
    "R_mOhm": 1.2754,
    "loads": [
     {
      "pads": "FB1:1",
-     "A": 0.7,
-     "drop_mV": 0.893
+     "A": 1.03,
+     "drop_mV": 1.314
     }
    ],
-   "peak_A_mm2": 21.0,
+   "peak_A_mm2": 30.9,
    "peak_at": {
     "layer": "F.Cu",
     "x": 165.25,
@@ -582,19 +582,19 @@
     "from": [
      {
       "pad": "JP4:2",
-      "A": 0.7
+      "A": 1.03
      }
     ],
     "to": [
      {
       "pad": "FB1:1",
-      "A": 0.7
+      "A": 1.03
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.884,
+    "drop_mV": 1.301,
     "moved_pct": -0.9
    },
    "notes": [],
@@ -606,45 +606,45 @@
    "name": "+3V3_BOSON: ferrite bead to the core's four supply pins",
    "max_drop_mV": 15.0,
    "net": "+3V3_BOSON",
-   "current_A": 0.7,
+   "current_A": 1.03,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
    "sources": [
     "FB1:2"
    ],
-   "drop_mV": 5.551,
-   "loss_mW": 3.87,
+   "drop_mV": 8.168,
+   "loss_mW": 8.38,
    "nodes": 3083,
    "loads": [
     {
      "pads": "J1:2",
-     "A": 0.175,
-     "drop_mV": 5.48
+     "A": 0.2575,
+     "drop_mV": 8.063
     },
     {
      "pads": "J1:4",
-     "A": 0.175,
-     "drop_mV": 5.551
+     "A": 0.2575,
+     "drop_mV": 8.168
     },
     {
      "pads": "J1:6",
-     "A": 0.175,
-     "drop_mV": 5.529
+     "A": 0.2575,
+     "drop_mV": 8.136
     },
     {
      "pads": "J1:8",
-     "A": 0.175,
-     "drop_mV": 5.545
+     "A": 0.2575,
+     "drop_mV": 8.159
     }
    ],
-   "peak_A_mm2": 29.1,
+   "peak_A_mm2": 42.8,
    "peak_at": {
     "layer": "F.Cu",
     "x": 148.25,
     "y": 97.75
    },
-   "via_max_A": 0.279,
+   "via_max_A": 0.41,
    "via_at": {
     "x": 164.75,
     "y": 115.95
@@ -655,62 +655,62 @@
      "x": 164.75,
      "y": 115.95,
      "hole_mm": 0.3,
-     "A": 0.279
+     "A": 0.41
     },
     {
      "x": 164.75,
      "y": 116.85,
      "hole_mm": 0.3,
-     "A": 0.231
+     "A": 0.34
     },
     {
      "x": 147.0,
      "y": 97.15,
      "hole_mm": 0.2,
-     "A": 0.191
+     "A": 0.281
     },
     {
      "x": 164.625,
      "y": 118.4,
      "hole_mm": 0.3,
-     "A": 0.191
+     "A": 0.28
     },
     {
      "x": 147.7,
      "y": 97.15,
      "hole_mm": 0.2,
-     "A": 0.181
+     "A": 0.266
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "FB1:2",
-      "A": 0.7
+      "A": 1.03
      }
     ],
     "to": [
      {
       "pad": "J1:2",
-      "A": 0.175
+      "A": 0.2575
      },
      {
       "pad": "J1:4",
-      "A": 0.175
+      "A": 0.2575
      },
      {
       "pad": "J1:6",
-      "A": 0.175
+      "A": 0.2575
      },
      {
       "pad": "J1:8",
-      "A": 0.175
+      "A": 0.2575
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 5.585,
+    "drop_mV": 8.218,
     "moved_pct": 0.6
    },
    "notes": [],
@@ -722,7 +722,7 @@
    "name": "GND: the core's return to the buck",
    "max_drop_mV": 10.0,
    "net": "GND",
-   "current_A": 0.7,
+   "current_A": 1.03,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.125,
@@ -732,24 +732,24 @@
     "J1:5",
     "J1:7"
    ],
-   "drop_mV": 1.985,
-   "loss_mW": 1.39,
+   "drop_mV": 2.92,
+   "loss_mW": 3.01,
    "nodes": 418702,
    "R_mOhm": 2.8353,
    "loads": [
     {
      "pads": "U1:4",
-     "A": 0.7,
-     "drop_mV": 1.985
+     "A": 1.03,
+     "drop_mV": 2.92
     }
    ],
-   "peak_A_mm2": 64.0,
+   "peak_A_mm2": 94.2,
    "peak_at": {
     "layer": "F.Cu",
     "x": 165.75,
     "y": 99.75
    },
-   "via_max_A": 0.543,
+   "via_max_A": 0.799,
    "via_at": {
     "x": 166.65,
     "y": 100.4
@@ -760,62 +760,62 @@
      "x": 166.65,
      "y": 100.4,
      "hole_mm": 0.3,
-     "A": 0.543
+     "A": 0.799
     },
     {
      "x": 147.6,
      "y": 100.0,
      "hole_mm": 0.2,
-     "A": 0.33
+     "A": 0.486
     },
     {
      "x": 146.4,
      "y": 100.0,
      "hole_mm": 0.2,
-     "A": 0.213
+     "A": 0.313
     },
     {
      "x": 169.55,
      "y": 100.85,
      "hole_mm": 0.3,
-     "A": 0.096
+     "A": 0.141
     },
     {
      "x": 145.4,
      "y": 100.0,
      "hole_mm": 0.2,
-     "A": 0.088
+     "A": 0.129
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "J1:1",
-      "A": 0.1705
+      "A": 0.2508
      },
      {
       "pad": "J1:3",
-      "A": 0.1684
+      "A": 0.2479
      },
      {
       "pad": "J1:5",
-      "A": 0.1709
+      "A": 0.2515
      },
      {
       "pad": "J1:7",
-      "A": 0.1902
+      "A": 0.2799
      }
     ],
     "to": [
      {
       "pad": "U1:4",
-      "A": 0.7
+      "A": 1.03
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.25,
-    "drop_mV": 2.008,
+    "drop_mV": 2.955,
     "moved_pct": 1.2
    },
    "notes": [],
@@ -959,61 +959,61 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-24T08:45:53Z",
+  "record": "2026-12-25T00:27:16Z",
   "board_changed": false,
   "rails": [
    {
     "name": "VBUS: USB-C to the source jumper",
     "change": "same",
-    "was_drop_mV": 2.57,
+    "was_drop_mV": 3.739,
     "was_status": "ok"
    },
    {
     "name": "+5V_HOST: Efinix's card to the source jumper",
     "change": "same",
-    "was_drop_mV": 43.847,
+    "was_drop_mV": 63.777,
     "was_status": "ok"
    },
    {
     "name": "5 V in: source jumper to the eFuse",
     "change": "same",
-    "was_drop_mV": 6.207,
+    "was_drop_mV": 9.029,
     "was_status": "ok"
    },
    {
     "name": "+5V: eFuse to the buck",
     "change": "same",
-    "was_drop_mV": 4.449,
+    "was_drop_mV": 6.471,
     "was_status": "ok"
    },
    {
     "name": "+3V3: inductor to the core switch",
     "change": "same",
-    "was_drop_mV": 5.263,
+    "was_drop_mV": 7.439,
     "was_status": "ok"
    },
    {
     "name": "+3V3_CORE: core switch to the current jumper and the 1.8 V regulator",
     "change": "same",
-    "was_drop_mV": 0.38,
+    "was_drop_mV": 0.47,
     "was_status": "ok"
    },
    {
     "name": "Current jumper to the ferrite bead",
     "change": "same",
-    "was_drop_mV": 0.893,
+    "was_drop_mV": 1.314,
     "was_status": "ok"
    },
    {
     "name": "+3V3_BOSON: ferrite bead to the core's four supply pins",
     "change": "same",
-    "was_drop_mV": 5.551,
+    "was_drop_mV": 8.168,
     "was_status": "ok"
    },
    {
     "name": "GND: the core's return to the buck",
     "change": "same",
-    "was_drop_mV": 1.985,
+    "was_drop_mV": 2.92,
     "was_status": "ok"
    },
    {

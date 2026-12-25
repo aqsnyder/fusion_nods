@@ -156,7 +156,7 @@ def input_sheet(page):
 
 def converters_sheet(page):
     g = Page('Converters', 'converters.kicad_sch', page, ('Seven TPSM82903 modules from VIN_SYS,', 'started in the order the Ti180 asks for.'))
-    text = {'U6': 'Always on: MCU, sensor, board F', 'U7': 'FPGA core, 0.954 V', 'U8': 'Memory PHY, 0.847 V',
+    text = {'U6': 'Always on, 3.398 V for the core', 'U7': 'FPGA core, 0.962 V', 'U8': 'Memory PHY, 0.853 V',
             'U9': 'FPGA I/O, flash, LPDDR4 VDD1', 'U10': 'LPDDR4 and its PHY', 'U11': 'Screens', 'U12': 'Cameras'}
     for k, rail in enumerate(design.RAILS):
         ref, out = rail[0], rail[1]
@@ -184,7 +184,7 @@ def switches_sheet(page):
         g.chip(ref, x, 25, fields='tl')
         if cap:
             g.bank([cap], x + 2, 34)
-    g.block(8, 46, 160, 76, 'THERMAL CORE SUPPLY', '3.3 V, up in under 1 ms, only when the MCU asks and the FPGA is configured, so no pin is driven into a dead core')
+    g.block(8, 46, 160, 76, 'THERMAL CORE SUPPLY', 'Up to 1.03 A, up in 0.5 ms (FLIR wants 1 ms), only when the MCU asks and the FPGA is configured, so no pin is driven into a dead core')
     g.chip('U19', 25, 58, fields='br')
     g.chip('U17', 65, 58, fields='tl')
     g.row('FB1', 95, 56)

@@ -14,12 +14,12 @@ Placeholder models: FB1 (BLM18KG121TN1D): the bead as 0.3 uH beside 120 ohm, wit
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Ripple and load step | peak to peak at `+3V3_BOSON` from 3.5e-05 s to 4.9e-05 s | 725 µV | at most 0.06 | same | ✓ |
-| Ripple and load step | peak to peak at `+3V3_BOSON` from 8.5e-05 s | 1.09 mV | at most 0.06 | same | ✓ |
-| Ripple and load step | lowest at `+3V3_BOSON` from 3e-05 s | 3.23 V | at least 3.14 | same | ✓ |
-| Ripple and load step | highest at `+3V3_BOSON` | 3.29 V | at most 3.46 | same | ✓ |
+| Ripple and load step | peak to peak at `+3V3_BOSON` from 3.5e-05 s to 4.9e-05 s | 824 µV | at most 0.06 | +13.6 % | ✓ |
+| Ripple and load step | peak to peak at `+3V3_BOSON` from 8.5e-05 s | 1.59 mV | at most 0.06 | +45.9 % | ✓ |
+| Ripple and load step | lowest at `+3V3_BOSON` from 3e-05 s | 3.27 V | at least 3.17 | +1.4 % | ✓ |
+| Ripple and load step | highest at `+3V3_BOSON` | 3.36 V | at most 3.46 | +2.0 % | ✓ |
 
-Nothing has moved since the record of 2026-12-24 11:03 UTC (the schematic changed since).
+4 results moved since the record of 2026-12-24 11:09 UTC (the schematic and the sidecar changed since).
 
 ## Ripple and load step
 
@@ -31,10 +31,10 @@ A transient run from 0 to 100 µs.
 
 | Measure | Result | Limit |  |
 |---|---|---|---|
-| peak to peak at `+3V3_BOSON` from 3.5e-05 s to 4.9e-05 s | 725 µV | at most 0.06 | ✓ |
-| peak to peak at `+3V3_BOSON` from 8.5e-05 s | 1.09 mV | at most 0.06 | ✓ |
-| lowest at `+3V3_BOSON` from 3e-05 s | 3.23 V | at least 3.14 | ✓ |
-| highest at `+3V3_BOSON` | 3.29 V | at most 3.46 | ✓ |
+| peak to peak at `+3V3_BOSON` from 3.5e-05 s to 4.9e-05 s | 824 µV | at most 0.06 | ✓ |
+| peak to peak at `+3V3_BOSON` from 8.5e-05 s | 1.59 mV | at most 0.06 | ✓ |
+| lowest at `+3V3_BOSON` from 3e-05 s | 3.27 V | at least 3.17 | ✓ |
+| highest at `+3V3_BOSON` | 3.36 V | at most 3.46 | ✓ |
 
 ## The circuit
 
@@ -54,7 +54,7 @@ A transient run from 0 to 100 µs.
 | C3 | 10u | GRM188C81C106MA73D | built in | simulated |
 | C4 | 10u | GRM188C81C106MA73D | built in | simulated |
 | C5 | 22u | GRM21BC81C226ME44L | built in | simulated |
-| C6 | 120p | GRM1555C1H121JA01D | built in | simulated |
+| C6 | 1n | GRM1555C1H102JA01D | built in | simulated |
 | C7 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C8 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C9 | 1u | GRM155Z71A105KE01D | built in | simulated |
@@ -69,8 +69,8 @@ A transient run from 0 to 100 µs.
 | J1 | Boson / Boson+ | DF40HC(4.0)-80DS-0.4V(51) | `BOSON` from `inline`; PLACEHOLDER: the thermal core: a constant current above 2 V, and a step on top of it. FLIR gives no input capacitance | simulated |
 | JP4 | cut to measure | – | short | simulated |
 | L1 | 470n | DFE201610E-R47M=P2 | built in | simulated |
-| R7 | 453k | ERJ-2RKF4533X | built in | simulated |
-| R8 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R7 | 49k9 0.1% | RG1005P-4992-B-T5 | built in | simulated |
+| R8 | 10k7 0.1% | ERA-2AEB1072X | built in | simulated |
 | U1 | TPS62826A | TPS62826ADMQR | `TPS62826A_TRANS` from `ti/TPS62826A_TRANS.lib` (PSpice) | simulated |
 
 ## Where this came from
@@ -78,14 +78,14 @@ A transient run from 0 to 100 µs.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `f60eb8ae62975da3…` |
-| Schematic commit | `9a7930035a2c` |
+| Schematic checksum (SHA-256, all sheets) | `2cfa75b014933dce…` |
+| Schematic commit | `d576b3b66d17` |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `91f6bd16b5979e1d…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 11:09 UTC |
+| Run at | 2026-12-25 00:25 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

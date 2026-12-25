@@ -120,7 +120,10 @@ def order(left):
     for i, (x, y, s) in enumerate(((-44.5, 5.5, 'F'), (40.0, 10.5, 'F'), (31.0, -10.8, 'F'), (-44.5, 5.5, 'B'), (40.0, 10.5, 'B'), (-31.0, -10.8, 'B')), 1):
         out.append(('FID%d' % i, {'1': (x, y)}, s))
     for i in range(1, len(design.TESTPADS) + 1):
-        out.append(('TP%d' % i, {'1': (-42.5, 1.0) if i > 10 else (43.0, -5.5)}, 'B'))
+        here = (-42.5, 1.0) if i > 10 else (43.0, -5.5)
+        if design.TESTPADS[i - 1] == '+3V3_CORE':               # beside its bead: a pad at the far end would keep copper that +3V3 needs
+            here = (9.0, 9.5)
+        out.append(('TP%d' % i, {'1': here}, 'B'))
     return out
 
 

@@ -131,6 +131,9 @@ nets = ["DDR_DQ0_A", "DDR_DQ8_B", "DDR_CA0"]
 ohm = 56                    # what 0.09 mm comes to on this stack-up, up to 67 where the supply layer below has a gap
 tolerance_pct = 20
 
+[rails]
+temp_C = 60                 # inside the housing
+
 [[rail]]
 name = "0.95 V core to the FPGA"
 from = ["U7:9", "U7:10"]
@@ -173,12 +176,35 @@ to = ["U7:1", "U7:2"]
 current_A = 0.5
 max_drop_mV = 40
 
+# The thermal core takes up to 1.03 A while its shutter moves (FLIR's data sheet, table 21) and wants at least 3.14 V at its pins then. These
+# four are the board's part of the way there and back; README.md, "The thermal core's 3.3 V", adds up all of it.
 [[rail]]
-name = "3.3 V to the thermal core"
+name = "3.3 V to the thermal core's switch"
+from = ["U6:9", "U6:10"]
+to = ["U17:1"]
+current_A = 1.03
+max_drop_mV = 18
+
+[[rail]]
+name = "The switch to the bead"
 from = ["U17:5", "U17:6"]
 to = ["FB1:1"]
-current_A = 0.5
-max_drop_mV = 20
+current_A = 1.03
+max_drop_mV = 6
+
+[[rail]]
+name = "The bead to the thermal core's connector"
+from = ["FB1:2"]
+to = ["J8:2", "J8:3", "J8:4", "J8:5", "J8:6"]
+current_A = 1.03
+max_drop_mV = 6
+
+[[rail]]
+name = "Ground from the thermal core's connector"
+from = ["J8:1", "J8:7", "J8:10", "J8:21", "J8:31", "J8:33", "J8:39"]
+to = ["U6:11"]
+current_A = 1.03
+max_drop_mV = 2
 
 [[rail]]
 name = "Battery to board F, both lights on"
@@ -214,17 +240,18 @@ max_drop_mV = 40
 nets = ["CSI_*", "DSI_*", "DDR_*", "CMOS_*", "USB_*", "REFCLK_*", "CAM_?_INCK", "CFG_*", "FPGA_*", "IMU_*"]
 max_listed = 0
 
-# Watts from docs/power.md, the converters at 85 to 88 %. First with nothing done about the heat, and no limit: it shows
-# that the board must not run at full load on the bench without a fan.
+# Watts from docs/power.md, the converters at 85 to 88 %. U6 feeds the thermal core, 1.3 W when it is warm (FLIR's data sheet,
+# figure 72). First with nothing done about the heat, and no limit: it shows that the board must not run at full load on the
+# bench without a fan.
 [[heat]]
 name = "On the bench at full load, still air at 25 C, no fan"
-watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.20, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 25
 h_W_m2K = 9
 
 [[heat]]
 name = "On the bench at full load, small fan, air at 25 C"
-watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+watts = { "U1" = 1.6, "U2" = 0.35, "U4" = 0.15, "U6" = 0.20, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 25
 h_W_m2K = 25
 max_C = 105
@@ -236,7 +263,7 @@ max_C = 105
 # has no limit.
 [[heat]]
 name = "In the goggle, pad on the FPGA only, walls at 57 C"
-watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.12, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
+watts = { "U1" = 0.4, "U2" = 0.35, "U4" = 0.15, "U6" = 0.20, "U7" = 0.40, "U8" = 0.08, "U9" = 0.08, "U10" = 0.12, "U11" = 0.20, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 57
 h_W_m2K = 15
 
@@ -245,14 +272,14 @@ h_W_m2K = 15
 # board here, which is on the warm side.
 [[heat]]
 name = "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C"
-watts = { "U1" = 0.4, "U4" = 0.15, "U6" = 0.12, "U8" = 0.08, "U10" = 0.12, "U12" = 0.10, "U13" = 0.10 }
+watts = { "U1" = 0.4, "U4" = 0.15, "U6" = 0.20, "U8" = 0.08, "U10" = 0.12, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 57
 h_W_m2K = 15
 max_C = 105
 
 [[heat]]
 name = "The same with both infrared lights at full power, walls at 68 C"
-watts = { "U1" = 0.4, "U4" = 0.15, "U6" = 0.12, "U8" = 0.08, "U10" = 0.12, "U12" = 0.10, "U13" = 0.10 }
+watts = { "U1" = 0.4, "U4" = 0.15, "U6" = 0.20, "U8" = 0.08, "U10" = 0.12, "U12" = 0.10, "U13" = 0.10 }
 ambient_C = 68
 h_W_m2K = 15
 max_C = 105
