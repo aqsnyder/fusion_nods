@@ -226,7 +226,7 @@ const SIGNALS = scenes('signals', 'The electronics at work', 0.17, (stage) => {
   ];
 });
 
-const WORN = scenes('worn', 'On the helmet', 0.66, (stage) => {
+const WORN = scenes('worn', 'On the helmet', 0.72, (stage) => {
   const own = goggle(stage), all = [...own, ...stage.parts.filter((p) => p.unit === 'pack'), ...helmet(stage)], plug = stage.pick('head/Battery plug*', 'head/Battery cable, *'), loose = helmet(stage, ['cable']);
   const X = P(1, 0, 0), eye = 31.6, solid = all.filter((p) => !/^Eye-spacing pin/.test(p.name)), head = stage.pick('wearer/*');
   const off = (s, share, cable = 0) => { alone(s, all); s.fade([...plug, ...loose], cable); s.move(own, P(0, 74 * share, 0)); };

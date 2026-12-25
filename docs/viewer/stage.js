@@ -613,8 +613,9 @@ export class Stage {
         c.matrixAutoUpdate = false; c.matrix.copy(m.matrixWorld); c.frustumCulled = false; c.renderOrder = 2 * i;
         this.caps.add(c);
       }
+      // all faces lie in one plane: if one left its depth behind, the next one would only win over it at every other pixel
       const part = list[0].userData.part;
-      const cap = new THREE.Mesh(this.square ??= new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: G_VERTEX, fragmentShader: CAP_FRAGMENT, stencilWrite: true, stencilRef: 0,
+      const cap = new THREE.Mesh(this.square ??= new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: G_VERTEX, fragmentShader: CAP_FRAGMENT, depthWrite: false, stencilWrite: true, stencilRef: 0,
         stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ZeroStencilOp, stencilZFail: THREE.ZeroStencilOp, stencilZPass: THREE.ZeroStencilOp,
         uniforms: { ...this.shared, uNumbers: this.capNumbers, uColour: { value: this.innerColour(list) }, uId: { value: part.id } } }));
       cap.position.set((box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, w).applyQuaternion(flat);
