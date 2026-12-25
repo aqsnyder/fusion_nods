@@ -546,6 +546,7 @@ def build(work):
             board.Add(fp)
             bd.fps[ref] = fp
             fp.Reference().SetVisible(False)               # no room: the assembly drawing (F.Fab, B.Fab) shows them
+            fp.Value().SetVisible(False)                   # there the values would cover the names
     missing = [r for r in bd.fps if r not in PLACE and not r.startswith('TP')]
     assert not missing, 'no place for %s' % ' '.join(missing)
     for ref, (x, y, rot, side) in PLACE.items():

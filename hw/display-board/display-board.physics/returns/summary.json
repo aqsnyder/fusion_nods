@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:09:50Z",
+ "generated": "2026-12-25T06:16:15Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8",
+  "sha256": "faab023f88e25ad1ee6da8425d73582d36c798459be0546c85b52ef9e4647002",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "display-board.physics.toml",
   "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics all hw/display-board/display-board.kicad_pcb",
+ "command": "kicad-physics returns display-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
@@ -103,7 +103,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-22T14:27:16Z",
+  "record": "2026-12-23T09:09:50Z",
   "board_changed": true,
   "new": [],
   "gone": [],

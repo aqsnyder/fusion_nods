@@ -8,7 +8,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |---|---|---|---|---|---|---|
 | White picture without end, on the bench at 30 C | 30 | 0.0866 | 38.1 | 8.1 | U2 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-24 09:58 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-25 06:02 UTC (the board file has changed since).
 
 ## White picture without end, on the bench at 30 C
 
@@ -69,14 +69,14 @@ No heat case has moved since the record of 2026-12-24 09:58 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `30215b1a2079b8549c52ed22a7e897c3ba0477e9d0c537c76fe776db5fb6a945` |
-| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics thermal screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 06:02:06 UTC |
+| Run at | 2026-12-25 06:16:47 UTC |
 
 ## Reader notes
 

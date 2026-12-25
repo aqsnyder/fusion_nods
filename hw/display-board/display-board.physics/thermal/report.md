@@ -10,11 +10,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Picture at 40 % average, full brightness, still air at 40 C, no pad | 40 | 0.27 | 68.6 | 28.6 | U2 on F.Cu | ok |
 | All-white picture without end, soft pads on the back to a pod at 64 C | 64 | 0.539 | 80.9 | 16.9 | U3 on F.Cu | ok |
 
-Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
-
-- All-white picture at full brightness without end, still air at 40 C, no pad: hottest 86.3 °C, was 93.1
-- Picture at 40 % average, full brightness, still air at 40 C, no pad: hottest 68.6 °C, was 70.6
-- All-white picture without end, soft pads on the back to a pod at 64 C: hottest 80.9 °C, was 82.7
+No heat case has moved since the record of 2026-12-23 09:09 UTC (the board file has changed since).
 
 ## All-white picture at full brightness without end, still air at 40 C, no pad
 
@@ -28,7 +24,7 @@ Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 86.3 °C, 46.3 K over the air, on F.Cu at (154.5, 110.1) mm, by `U3:4` |
 | Heat leaves by | the top face 0.27 W, the bottom face 0.269 W |
-| Grid | 0.3 mm, 80763 nodes; on a 0.6 mm grid the hottest point is at 85.8 °C (-0.9 % of the rise) |
+| Grid | 0.3 mm, 80395 nodes; on a 0.6 mm grid the hottest point is at 85.8 °C (-0.9 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -77,7 +73,7 @@ Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 68.6 °C, 28.6 K over the air, on F.Cu at (147.0, 114.0) mm, by `U2:6` |
 | Heat leaves by | the top face 0.135 W, the bottom face 0.135 W |
-| Grid | 0.3 mm, 80763 nodes; on a 0.6 mm grid the hottest point is at 66.8 °C (-6.5 % of the rise) |
+| Grid | 0.3 mm, 80395 nodes; on a 0.6 mm grid the hottest point is at 66.8 °C (-6.5 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -116,7 +112,7 @@ Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
 | Air | 64 °C; the top face loses 8 W/(m² K) to it and the bottom face 100 |
 | Hottest copper | 80.9 °C, 16.9 K over the air, on F.Cu at (154.5, 110.1) mm, by `U3:4` |
 | Heat leaves by | the top face 0.0433 W, the bottom face 0.496 W |
-| Grid | 0.3 mm, 80763 nodes; on a 0.6 mm grid the hottest point is at 80.5 °C (-2.3 % of the rise) |
+| Grid | 0.3 mm, 80395 nodes; on a 0.6 mm grid the hottest point is at 80.5 °C (-2.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -170,11 +166,11 @@ Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `faab023f88e25ad1ee6da8425d73582d36c798459be0546c85b52ef9e4647002` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics all hw/display-board/display-board.kicad_pcb` |
-| Run at | 2026-12-23 09:09:50 UTC |
+| Command | `kicad-physics thermal display-board.kicad_pcb` |
+| Run at | 2026-12-25 06:16:03 UTC |

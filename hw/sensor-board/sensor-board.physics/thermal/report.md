@@ -9,7 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Highest currents, air at 40 C on both sides, no contact with the camera cell | 40 | 1.04 | 168.4 | 128.4 | U4 on B.Cu | no limit set |
 | Highest currents, board clamped to the camera cell at 45 C | 45 | 1.04 | 60.9 | 15.9 | U4 on B.Cu | ok |
 
-No heat case has moved since the record of 2026-12-23 09:50 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-25 05:37 UTC (the board file has changed since).
 
 ## Highest currents, air at 40 C on both sides, no contact with the camera cell
 
@@ -104,11 +104,11 @@ No heat case has moved since the record of 2026-12-23 09:50 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `d4b46a5b0871ed06d7419e8d568d4bbf91a25ec5378271ad4dabe710b22675a5` |
-| Board commit | `b8ff9b3860dace7e258145ea2514a4277fadf3b7`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics thermal sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 05:37:36 UTC |
+| Run at | 2026-12-25 06:16:03 UTC |

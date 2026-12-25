@@ -13,7 +13,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | GND: the cable's shell back to the bench supply | `GND` | 0.6 | 0.24 | 0.1 | 0 | 2 | 0.05 | ok |
 | +3V3: the kit's pin 1 to the 1.8 V regulator | `+3V3` | 0.02 | 30.97 | 0.6 | 0 | 2 | 0.02 | ok |
 
-No rail has moved since the record of 2026-12-24 09:58 UTC (the board file has changed since).
+No rail has moved since the record of 2026-12-25 06:02 UTC (the board file has changed since).
 
 ## VEXT: header of the bench supply to the source jumper
 
@@ -155,14 +155,14 @@ No rail has moved since the record of 2026-12-24 09:58 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `30215b1a2079b8549c52ed22a7e897c3ba0477e9d0c537c76fe776db5fb6a945` |
-| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics rails screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 06:02:05 UTC |
+| Run at | 2026-12-25 06:16:46 UTC |
 
 ## Reader notes
 

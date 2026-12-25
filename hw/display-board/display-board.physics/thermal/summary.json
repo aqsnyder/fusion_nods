@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:09:50Z",
+ "generated": "2026-12-25T06:16:03Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8",
+  "sha256": "faab023f88e25ad1ee6da8425d73582d36c798459be0546c85b52ef9e4647002",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "display-board.physics.toml",
   "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics all hw/display-board/display-board.kicad_pcb",
+ "command": "kicad-physics thermal display-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -30,7 +30,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 80763,
+   "nodes": 80395,
    "heat_W": 0.53892,
    "parts_W": 0.53,
    "hottest_C": 86.27,
@@ -200,7 +200,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 80763,
+   "nodes": 80395,
    "heat_W": 0.27,
    "parts_W": 0.27,
    "hottest_C": 68.61,
@@ -325,7 +325,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 100.0,
    "mesh_mm": 0.3,
-   "nodes": 80763,
+   "nodes": 80395,
    "heat_W": 0.53892,
    "parts_W": 0.53,
    "hottest_C": 80.87,
@@ -337,7 +337,7 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.04329,
+   "out_top_W": 0.0433,
    "out_bottom_W": 0.49562,
    "copper_W": 0.00891,
    "rails": [
@@ -489,28 +489,28 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-22T14:27:16Z",
+  "record": "2026-12-23T09:09:50Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All-white picture at full brightness without end, still air at 40 C, no pad",
-    "change": "moved",
-    "was_hottest_C": 93.12,
-    "was_rise_K": 53.12,
+    "change": "same",
+    "was_hottest_C": 86.27,
+    "was_rise_K": 46.27,
     "was_status": "ok"
    },
    {
     "name": "Picture at 40 % average, full brightness, still air at 40 C, no pad",
-    "change": "moved",
-    "was_hottest_C": 70.56,
-    "was_rise_K": 30.56,
+    "change": "same",
+    "was_hottest_C": 68.61,
+    "was_rise_K": 28.61,
     "was_status": "ok"
    },
    {
     "name": "All-white picture without end, soft pads on the back to a pod at 64 C",
-    "change": "moved",
-    "was_hottest_C": 82.7,
-    "was_rise_K": 18.7,
+    "change": "same",
+    "was_hottest_C": 80.87,
+    "was_rise_K": 16.87,
     "was_status": "ok"
    }
   ],

@@ -13,7 +13,7 @@ One adapter carries one screen. The kit has room for two.
 | Size | 42.0 x 23.1 mm, 4 layers, 1.6 mm |
 | Layers | Front: parts, one DSI port. L2 and L3 whole ground planes. Back: the kit's connector, the other DSI port, slow lines |
 | Fab profile | `jlcpcb-multilayer`. 100 ohm pairs, 0.15 mm wide and 0.2 mm apart, 0.127 mm for *1.2 mm* between the pads of J2's shell. Vias 0.45/0.2 mm |
-| Checks (2026-12-24) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
+| Checks (2026-12-25) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
 | kicad-physics, [records](screen-adapter.physics) | All pass. Pairs 97 to 98 ohm (target 100). The two halves of a pair differ by 0.1 mm at most. Ground under every track, a ground via beside every change of layer. The screen's 5.3 V loses 7 mV in the copper from J3 to the cable, 18 mV from the kit's pin. Warmest place 38 C in air at 30 C |
 | kicad-spice, [records](screen-adapter.spice) | Every limit met: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 23 parts, one of them (J1) on the back |

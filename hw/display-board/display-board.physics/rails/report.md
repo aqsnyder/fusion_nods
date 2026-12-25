@@ -14,16 +14,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | AVEE: U7 to the screen connector | `AVEE` | 0.18 | – | 5.9 | 1 | 30 | 0.07 | ok |
 | +1V8: L1 to the screen connector | `+1V8` | 0.2 | – | 13.5 | 3 | 20 | 0.13 | ok |
 
-Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
-
-- +5V_IN: J1's three contacts to U10: new, not in that record
-- +5V: U10 to the three converters: new, not in that record
-- +5V: the store to the three converters, after a plug is pulled: new, not in that record
-- VPOS: U3 to the 5.9 V regulator: drop 12.1 mV, was 11.7 (+3 %)
-- AVDD: U4 to the screen connector: drop 12.3 mV, was 11.5 (+7 %)
-- AVEE: U7 to the screen connector: drop 5.9 mV, was 5.8 (+1 %)
-- +1V8: L1 to the screen connector: drop 13.5 mV, was 10.4 (+30 %)
-- +5V: J1 to the three converters: in that record, not in the sidecar file now
+No rail has moved since the record of 2026-12-23 09:09 UTC (the board file has changed since).
 
 ## +5V_IN: J1's three contacts to U10
 
@@ -250,11 +241,11 @@ Since the record of 2026-12-22 14:27 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `4ff7aeca606ae4d4dce7c35c06a18e1bea9c2742a8ec15dd7a52d4fcc607c4d8` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `faab023f88e25ad1ee6da8425d73582d36c798459be0546c85b52ef9e4647002` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics all hw/display-board/display-board.kicad_pcb` |
-| Run at | 2026-12-23 09:09:50 UTC |
+| Command | `kicad-physics rails display-board.kicad_pcb` |
+| Run at | 2026-12-25 06:16:03 UTC |
