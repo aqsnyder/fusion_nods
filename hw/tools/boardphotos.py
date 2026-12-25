@@ -5,6 +5,8 @@
     python3 hw/tools/boardphotos.py                 docs/assets/img/boards/<board>.png for every board, and all.png with
                                                     all of them at one scale
     python3 hw/tools/boardphotos.py main-board      only this board, and all.png
+    python3 hw/tools/boardphotos.py --values        no drawing: after other values or part numbers on a board and nothing else, its
+                                                    picture stays and only notes the board's new state
     python3 hw/tools/boardphotos.py --check         no drawing: names the boards whose picture is missing or was drawn
                                                     from another state of the board file, and exits with 1
 
@@ -44,8 +46,8 @@ def board_file(name):
     return ROOT / 'hw' / name / (name + '.kicad_pcb')
 
 
-def state(name):
-    text = board_file(name).read_bytes().replace(b'\r\n', b'\n')
+def state(name, raw=None):
+    text = (raw or board_file(name).read_bytes()).replace(b'\r\n', b'\n')
     sha = hashlib.sha256(text)
     for model in sorted(set(re.findall(rb'/lib/3d_models/([^"]+)"', text))):
         sha.update((ROOT / 'hw' / 'lib' / '3d_models' / model.decode()).read_bytes().replace(b'\r\n', b'\n'))
@@ -175,8 +177,24 @@ def save(image, path, **text):
     for key, value in text.items():
         info.add_text(key, value)
     path.parent.mkdir(parents=True, exist_ok=True)
-    image.quantize(256).save(path, pnginfo=info)
+    (image if image.mode == 'P' else image.quantize(256)).save(path, pnginfo=info)
     print('%s  %d x %d, %d KB' % (path.relative_to(ROOT), *image.size, path.stat().st_size // 1024))
+
+
+def new_values():
+    import onlyvalues
+    from PIL import Image
+    for name in BOARDS:
+        was, path = drawn_from(name), OUT / (name + '.png')
+        if was == state(name):
+            continue
+        why = 'it has no picture' if was is None else onlyvalues.refused(board_file(name).relative_to(ROOT).as_posix(), lambda raw: state(name, raw) == was)
+        if why:
+            raise SystemExit('%s: %s, so it has to be drawn' % (name, why))
+        with Image.open(path) as im:
+            im.load()
+        save(im, path, board=state(name))
+    return 0
 
 
 def main(argv):
@@ -185,6 +203,8 @@ def main(argv):
         for n in old:
             print('%s: its picture is missing or older than the board or its 3D models' % n)
         return 1 if old else 0
+    if '--values' in argv:
+        return new_values()
     wanted = [a for a in argv if not a.startswith('-')] or list(BOARDS)
     for n in wanted:
         if n not in BOARDS:

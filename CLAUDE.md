@@ -70,7 +70,7 @@ python3 master-doc/build.py --changed     # what changed in their sources
 
 Correct those chapters, then `--read` them. A new subsystem, board, study or film needs its place in a chapter. After a change to the
 model or a board, the 3D file, the exploded views and the board's picture come first: `mechanical/ONSHAPE.md`, "One 3D file of
-everything", and `python3 hw/tools/boardphotos.py <board>`.
+everything", and `python3 hw/tools/boardphotos.py <board>`. Where only values or part numbers of a board changed, both take `--values` and are done in a second.
 
 ## Layout
 
@@ -79,7 +79,7 @@ everything", and `python3 hw/tools/boardphotos.py <board>`.
 | `docs/` | Documentation site, <https://aqsnyder.github.io/fusion_nods/>, with the 3D viewer in `docs/viewer/` |
 | `master-doc/` | The master document: its text, and the scripts that build and check it |
 | `bom/` | Programme parts and cost |
-| `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-flex`, `display-board`, `battery-board`, `ui-board`, `camera-flex`, `led-boards`, and for the bench `thermal-adapter` and `screen-adapter`), and `hw/lib/` |
+| `hw/` | KiCad 10 boards, one folder each (`main-board`, `sensor-board`, `thermal-flex`, `display-board`, `battery-board`, `ui-board`, `camera-flex`, `led-boards`, and for the bench `thermal-adapter` and `screen-adapter`), and `hw/lib/`. `battery-board/gauge/` holds the settings of the battery's gauge: after a change to them, or to a resistor they go by, run its `gauge.py` and `trial.py` |
 | `order/` | Parts and bare boards for one goggle, from every board's schematic, with each part's state, stock and temperature range. A new part number needs an entry in `catalog.json` and `climate.csv` |
 | `gateware/` | RTL for the Ti180, its simulation and the count of what it takes. After a change run `sim/run.py` and `synth/count.py`, then `check.py`. The small first design, `rtl/first`, is simulated with the firmware instead. The Efinity project is still missing; the pins and clocks for it are lists in `boards/`. `preview/` takes a real camera's raw pictures and shows what the goggle would make of them |
 | `firmware/` | The microcontroller's program and its loader in C, the update adapter's program and `tools/update.py` in Python, with a simulated goggle and a simulated chip. After a change here or in `gateware/regs`, `gateware/model` and `gateware/rtl/first` run `sim/run.py`, then `check.py`. The loader stays in a goggle for good, so a change to `loader/`, or to what it shares, only reaches new boards. Commands from data sheets that may not be published go into `firmware/private/`, which git ignores |

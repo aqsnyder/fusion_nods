@@ -35,8 +35,9 @@ hw/
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
-  tools/                           front-page and title-block scripts from the template, and five of our own:
+  tools/                           front-page and title-block scripts from the template, and six of our own:
     boardphotos.py                 a picture of every board, for the documentation
+    onlyvalues.py                  has more than values and part numbers changed on a board? For --values of boardphotos.py and export.py
     standins.py                    our own 3D models of parts whose maker's model may not be passed on
     partfields.py                  copies part numbers from the schematic onto a finished board, after a swap that fits the same pads
     padheat.py                     a board's heat with soft pads against metal, from <board>.pads.toml: kicad-physics can't describe them
@@ -86,7 +87,7 @@ git commit ...                                                                 #
 kicad-macrofab-bom HEAD --project-dir hw/<board> --out ../fab/<board>/bom
 kicad-fab-export   HEAD --project-dir hw/<board> --out ../fab/<board>          # a trial: every check passes, not committed
 python3 hw/toolcheck.py                                                        # what is missing or older than its board
-python3 hw/tools/boardphotos.py <board>                                        # its picture in docs/assets/img/boards/
+python3 hw/tools/boardphotos.py <board>                                        # its picture in docs/assets/img/boards/; --values when only values or part numbers changed
 ```
 
 Then the board goes into the 3D file of the whole goggle and into the master document: [CLAUDE.md](../CLAUDE.md#the-master-document).

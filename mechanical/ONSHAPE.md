@@ -27,6 +27,11 @@ eyes. The display pod and the camera module are drawn on their own axis and serv
 Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought parts. *Vendor* and *Description* come from
 [`bom/goggle-parts.csv`](../bom/goggle-parts.csv). A bought part's density is set to give its catalogue mass.
 
+**Onshape counts what programs ask of it,** and allows [so many calls a year](https://onshape-public.github.io/docs/auth/limits). On 2026-12-25 the scripts here had used them up: since then every call for the document
+is answered with `402`. How many are left and when the count starts over stands in Onshape under My account, Developer. Until then nothing here that reads or changes the model can run: `model.py`, `layout.py push`,
+`fit.py`, `boards.py`, `section.py`, `photo.py`, `worn.py`, `machining.py`, `export.py`, and `seal.py`, `strength/`, `heat/`. What works on the exported files goes on: `helmet.py`, `tryon.py`, `aim.py`, the pictures,
+`export.py --values` and every `--check`. Work in the browser isn't counted. Before the next version the scripts should keep what they have fetched, and count.
+
 ## Trying a change
 
 - **Eye spacing:** drag a pod in *Goggle*, or run `model.py pose 58`.
@@ -75,6 +80,7 @@ stand for the first camera ([`camera-stand/`](camera-stand/README.md)). The 3D v
 
 ```bash
 python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
+python3 mechanical/onshape/export.py --values  # after other values or part numbers on a board and nothing else: writes them into the file as it is. Needs only git's history
 python3 mechanical/onshape/export.py --check   # is it about the parts and boards as they are now? Needs neither
 cd mechanical/views && npm ci                  # once
 node draw.mjs                                  # exploded and cut views, docs/assets/img/exploded/, half a minute
@@ -98,7 +104,7 @@ node draw.mjs --check                          # which pictures and films are ol
 | `stage.js`, `labels.js` | How everything is drawn |
 | `index.html`, `viewer.js`, `viewer.css` | The viewer page |
 
-After a change to the model or a board: run `export.py`, `helmet.py --check`, `tryon.py`, `bambu.py try-on`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
+After a change to the model or a board: run `export.py` (`--values` where that is enough), `helmet.py --check`, `tryon.py`, `bambu.py try-on`, `draw.mjs`, `draw.mjs --steps` and `draw.mjs --sets`, and look at the result. For the films
 `draw.mjs --films --same` first: it names those that have to be drawn again (`draw.mjs --films signals`, for example).
 
 ## Left for the next version

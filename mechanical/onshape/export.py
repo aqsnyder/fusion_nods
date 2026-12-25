@@ -3,6 +3,7 @@
 KiCad boards with every component on them.
 
     python3 mechanical/onshape/export.py               # parts from Onshape, boards from hw/
+    python3 mechanical/onshape/export.py --values      # after other values or part numbers on a board, and nothing else. No Onshape needed
     python3 mechanical/onshape/export.py --check       # is the file about the boards and the parts as they are now? No Onshape needed
 
 The viewer in docs/viewer/ and the exploded views and animations of mechanical/views/ are drawn from this file, so they need
@@ -10,7 +11,10 @@ neither Onshape nor KiCad. The boards are placed by fit.py, which stops when an 
 picture of its real copper, solder mask and print, made by KiCad without the components. Flexes are drawn folded, with the
 picture of the flat flex laid along the fold.
 
-Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow.
+Another resistor or capacitor on the same pads can't be seen, only its value and its part number stand in the file. So --values writes those
+into the file as it is. It takes the board that the file was made from out of git's history, and stops when more than that has changed.
+
+Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow; --values only git.
 """
 import csv
 import hashlib
@@ -31,8 +35,8 @@ SOURCES = ["mechanical/onshape/goggle.fs", "mechanical/onshape/layout.py", "bom/
 BESIDES = ["camera-flex", "thermal-flex", "led-boards"]        # drawn by the model, with pictures of their copper from KiCad
 
 
-def digest(path):
-    return hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+def digest(path, raw=None):
+    return hashlib.sha256((raw or (ROOT / path).read_bytes()).replace(b"\r\n", b"\n")).hexdigest()
 
 
 def sources():
@@ -134,9 +138,20 @@ class Glb:
         while len(self.data) % 4:
             self.data.append(0)
         self.doc["buffers"] = [{"byteLength": len(self.data)}]
-        doc = json.dumps(self.doc, ensure_ascii=False, separators=(",", ":")).encode()
-        doc += b" " * (-len(doc) % 4)
-        path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(doc) + len(self.data)) + struct.pack("<I4s", len(doc), b"JSON") + doc + struct.pack("<I4s", len(self.data), b"BIN\0") + bytes(self.data))
+        write(path, self.doc, bytes(self.data))
+
+
+def write(path, doc, data):
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(data)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(data), b"BIN\0") + data)
+
+
+def read(path):
+    """What write() wrote: (doc, data)."""
+    raw = path.read_bytes()
+    n = struct.unpack("<I", raw[12:16])[0]
+    return json.loads(raw[20:20 + n]), raw[28 + n:]
 
 
 # ---------------------------------------------------------------- parts from Onshape
@@ -353,7 +368,7 @@ def flex_uv(board, pts, nor, size, ends):
     normal /= np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None]
     best = None
     for sx, sv, top in itertools.product((1, -1), (1, -1), (0, 1)):
-        uv, ok = np.full((len(tri), 3, 2), np.nan), True
+        uv = np.full((len(tri), 3, 2), np.nan)
         for k in (0, 1):
             here = face == k
             x, v = tri[here][..., 0], flat[here][..., 1]
@@ -534,14 +549,45 @@ def main():
     print(f"  {OUT.relative_to(ROOT)}: {count} parts, {len(glb.doc['nodes'])} nodes, {tri:,} triangles, {OUT.stat().st_size / 1e6:.1f} MB")
 
 
-def check():
-    raw = OUT.read_bytes()
-    doc = json.loads(raw[20:20 + struct.unpack("<I", raw[12:16])[0]])
+def stale(doc):
+    """[(path, its checksum in the file)] of all that has changed since the file was made."""
     then, now = doc["extras"]["made_from"], sources()
-    old = [p for p in sorted({*then, *now}) if then.get(p) != now.get(p)]
+    return [(p, then.get(p)) for p in sorted({*then, *now}) if then.get(p) != now.get(p)]
+
+
+def values_only():
+    sys.path.insert(0, str(ROOT / "hw/tools"))
+    import onlyvalues
+    doc, data = read(OUT)
+    changed = []
+    for path, then in stale(doc):
+        if not path.endswith(".kicad_pcb") or then is None or not (ROOT / path).exists():
+            sys.exit(f"{path} has changed: run export.py")
+        why = onlyvalues.refused(path, lambda raw: digest(path, raw) == then)
+        if why:
+            sys.exit(f"{path}: {why}: run export.py")
+        name, count = path.split("/")[1], 0
+        known = values(name)
+        for node in doc["nodes"]:
+            if node.get("extras", {}).get("board") == name:
+                for part in (doc["nodes"][i] for i in node["children"]):
+                    if part["name"] in known and "value" in part.get("extras", {}):
+                        new = dict(zip(("value", "mpn"), known[part["name"]]))
+                        count += new != part["extras"]
+                        part["extras"] = new
+        changed.append(f"{name} ({count})")
+        for extras in (doc["extras"], doc["scenes"][0]["extras"]):
+            extras["made_from"][path] = digest(path)
+    if changed:
+        write(OUT, doc, data)
+    print(f"{OUT.relative_to(ROOT)}: " + (f"new values written: {', '.join(changed)}" if changed else "up to date"))
+
+
+def check():
+    old = [p for p, _ in stale(read(OUT)[0])]
     print(f"{OUT.relative_to(ROOT)}: " + (f"older than {', '.join(old)}: run export.py" if old else "up to date"))
     sys.exit(1 if old else 0)
 
 
 if __name__ == "__main__":
-    check() if "--check" in sys.argv else main()
+    check() if "--check" in sys.argv else values_only() if "--values" in sys.argv else main()
