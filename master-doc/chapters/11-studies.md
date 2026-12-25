@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/boards.md#Do the lanes arrive together?", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -18,6 +18,8 @@ own_numbers = []
 **Impedance.** The lines that carry pictures work only if their width and distance to the ground plane fit each other.
 
 **Return paths.** Every fast signal needs an unbroken plane beside it. Gaps are found and listed.
+
+**Lanes.** The picture of a camera crosses two boards, the flex between them and two plugs. Do its four lanes arrive together with their clock?
 
 **Memory lines.** The bus to the memory as a whole, with the worst bits on every line: does each bit still arrive?
 
@@ -95,7 +97,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Ten examples of what the studies and checks changed.
+Eleven examples of what the studies and checks changed.
 
 <div class="split">
 <div>
@@ -123,9 +125,11 @@ Ten examples of what the studies and checks changed.
 
 **The screens would have stayed dark.** Each screen's board holds it in reset until its supplies stand, as a rule for 130 ms. The program spoke to it after 125. That came out when the data sheet of every chip was read to its end. Now the board is quicker, and the program waits for longer.
 
+**The cameras' lanes did not arrive together.** Each board was right by itself. Added up from chip to chip, one lane came 86 ps after its clock, where the standard leaves 56. In other places on the flex it is 34 at most, and only the small camera board got new tracks.
+
 **The button board would overheat without a pad.** With both lights on it gives off about 1.0 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 
-{{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off: the current settles at 0.90 A and does not overshoot.", inches=4.7, height=1.8) }}
+{{ plot("ui-board", "start-and-stop-7-4-v-typical-leds.png", "The flood driver switched on and off within 2 ms, seen as the voltage at the resistor that measures its current: it settles at 0.90 A and does not overshoot.", inches=4.7, crop=[0, 0.15, 1, 0.5]) }}
 
 </div>
 </div>

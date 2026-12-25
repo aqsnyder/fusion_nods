@@ -45,7 +45,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
 - [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 28 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
 - [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113). Left: to measure how the screen board's store fills (Q-102).
-- [x] The lanes of cameras and screens added up from chip to chip, over all boards and cables, 2026-12-25. The cameras' were too far from their clock: new tracks on the camera board (D-114).
+- [x] Lanes of cameras and screens added up from chip to chip, 2026-12-25 (D-114).
 - [x] The settings of the battery's gauge, and a program that writes them from a Raspberry Pi, 2026-12-25 (D-109). Left: its cells' chemistry (Q-43).
 - [x] A [printed goggle to try on](try-on.md): twelve files with the real outside, weight and balance, 2026-12-24 (D-92).
 - [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [eight questions](try-on.md#what-to-find-out) are answered.

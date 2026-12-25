@@ -32,6 +32,23 @@ One main board does the thinking. Around it sit small boards at the places they 
 
 Every logic signal between the main board and the cameras, the core and the screens is 1.8 V. The complete pin lists are on the project's [electronics page](boards.md).
 
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/boards/lanes.svg", "When the four lanes of each camera and of each port of a screen arrive, against their clock. Calculated from the copper of all boards on the way, their vias, plugs and cables.", 5.6) }}
+
+</div>
+<div>
+
+### Do the lanes arrive together?
+
+A camera sends its picture over four lanes beside a clock. At 1,782 Mbit/s a bit lasts 561 ps, and the standard leaves the wiring a tenth of it: 56 ps, as long as a signal takes for 8 to 10 mm of track.
+
+No board can tell alone whether that is kept. So a program follows every line from chip to chip. It found the cameras' lanes up to 86 ps off. The five pairs then took other places on the flex, where a long way on one board meets a short one on the next, and 34 ps are left (D-114).
+
+</div>
+</div>
+
 <div class="new"></div>
 
 ## A. Main board

@@ -48,7 +48,7 @@ own_numbers = []
 
 **Micro-OLED.** A very small screen on a silicon chip whose pixels make their own light.
 
-**MIPI CSI-2 and DSI.** The usual fast connections for cameras (CSI-2) and screens (DSI).
+**MIPI CSI-2 and DSI.** The usual fast connections for cameras (CSI-2) and screens (DSI). Several lanes, each a pair of wires, run beside one that carries their clock.
 
 **MIL-STD-810H.** The US military's handbook of tests for heat, cold, water, dust, knocks and more.
 
@@ -63,6 +63,8 @@ own_numbers = []
 **Pancake lens.** A thin eyepiece that folds the light with a half mirror and polarisers.
 
 **Parallax.** Two cameras at different places see a near object in different directions.
+
+**ps, picosecond.** A millionth of a millionth of a second. Light gets 0.3 mm far in it.
 
 **Rail.** One supply voltage of a circuit.
 
