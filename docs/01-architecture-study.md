@@ -151,7 +151,7 @@ wants a 17.0 mm eyepiece for exactly 1.00x.
 
 Chosen: Boson+ 640, 9.2 mm compact 50 degree lens, 60 Hz. FLIR lists that lens in standard, shutterless and
 radiometric variants [V]; take the exact part number from the distributor. The price checked was $5,580 for the
-professional-grade 14 mm variant (22640A032-6PAAX) at OEMCameras [V]; confirm the 50 degree price on the quote,
+professional-grade 14 mm variant (22640A032-6PAAX) at OEMCameras [V]; the 50 degree one costs [$5,847](https://www.oemcameras.com/products/22640as50-htm) (2026-12-25, Q-1),
 and ask what the industrial grade ($6,696 [V] for the 14 mm) buys in NETD, since "most capable" may justify it. GroupGets and OEMCameras
 both sell to individuals with a US shipping address; expect an end-use statement.
 

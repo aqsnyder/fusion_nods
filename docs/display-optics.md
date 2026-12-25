@@ -33,7 +33,7 @@ At night the screen runs at a few cd/m2. False colour, brightness and overlay co
 ## Board D
 
 One per eye, 33.4 x 34.1 mm, behind the screen. It holds the screen's connector, its two supplies and their sequencing, and the pod
-cable's connector ([pin list](boards.md#a-to-d-one-cable-per-eye)). The screen is bonded to a machined carrier, upside down, so its tail
+cable's connector ([pin list](boards.md#a-to-d-one-cable-per-eye)). The screen sits on a machined carrier, in [heat paste](mechanical.md#glue-sealant-and-grease), upside down, so its tail
 leaves at the top, folds back behind the carrier and enters board D's connector from the top edge. The screen turns the picture back by
 its scan direction setting. Revision 0.1 is drawn and laid out, and it [fits the model](mechanical.md#mcad-and-ecad-stay-in-step).
 What it does, its settings and its first power-up are in the [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md). The screen's pin list is in its schematic

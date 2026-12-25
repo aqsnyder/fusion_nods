@@ -24,7 +24,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 |---|---|---|---|---|
 | Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Battery socket: [open](#what-falls-short) |
 | Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
-| Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: 3.2 times or more |
+| Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.2 times or more. The front of each eyepiece [falls short](#what-falls-short) |
 | Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
 | Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Fluorosilicone seals, parts for -40 °C | The screens are [open](#what-falls-short) |
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
@@ -47,7 +47,7 @@ An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cd
   its magnesium case doesn't like salt. The small sapphire windows of the lights are bonded in, and so is the strengthened glass in front of each eyepiece.
 - **Two barriers at the thermal window.** Behind it a second O-ring closes round the core's lens, so a cracked window doesn't flood the housing.
 - **Pods and housing are separate rooms.** The 30 wires of each pod's cable run through a silicone boot, and the gaps between the wires are filled with silicone at both ends. A leak in one
-  doesn't reach the other.
+  shouldn't reach the other, as far as the silicone [seals on the wires](mechanical.md#glue-sealant-and-grease) (Q-103).
 - **The port.** A small sealing screw in the bottom cover opens into the housing. Through it the closed housing, with the mount bridge and the back of the battery socket, is pumped out, watched for
   leaks, and filled with dry nitrogen. It holds *51 cm³* of air. The pods have no port: each, with *10 cm³*, is tested through the seat of its cable boot before the boot goes on (Q-81).
 - **The battery pack has a valve,** a silicone umbrella that opens outwards at a few millibars. A failing cell's gas gets out, and water presses the valve shut.
@@ -117,7 +117,7 @@ The core allows [4.3 g rms](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Pro
 - **The general test is too much for the core,** whatever holds it: 7.7 g rms is more than it allows to begin with. The metal would stand it. So a dummy goes on the shaker in the core's place, and the goggle
   travels in its case and is never screwed to a vehicle.
 - **Screws work loose long before metal breaks.** Each gets a drop of low-strength threadlocker, [made for small screws in aluminium](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html),
-  -55 to 150 °C. A screwdriver still opens them. Every closed flex connector gets a drop of adhesive.
+  -55 to 150 °C. A screwdriver still opens them. Every closed flex connector gets a drop of silicone.
 
 ## Cold and heat
 
@@ -170,6 +170,7 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 |---|---|---|
 | **The screens at -40 °C.** Their makers allow -20 °C, one seller [-30](https://www.panoxdisplay.com/micro-display/1inch-microoled2560x2560.html). Switched on cold, they gain less than 1 °C in the first three minutes | Decides how far below -20 °C the goggle can be switched on | A cold test of the first bought screen (Q-77). Until then: switch it on under a jacket, and it keeps itself warm enough in still air |
 | **The battery socket at 20 m.** Its maker states [2 m for 24 hours](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf), with the plug in or out | Unknown. The AN/PVS-31A has a plug of the same series and is sold for 20 m | A pressure test of the bare socket before anything else. If it leaks, the chamber behind it is filled with silicone |
+| **The front of each eyepiece in an aircraft's hold.** The air in the pod pushes its two front lenses outwards with *93 N*, and only the silicone round their glass holds them. That is *1.1 MPa*, a sixth of what [tears it](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf). For hours *a tenth* is a careful limit, because silicone creeps | It could come loose on a long flight, and the pod would leak from then on. Under water it is pressed on | A ring screwed in front of the glass, 0.8 mm thick, in the model's next version. It bears *3.3 times* that push, and stops no light that the lens lets through |
 | **The focus of the low-light cameras** may drift by *6 to 15 µm* at either end of the climate, a blur of *one to two and a half pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
 | **Four small parts of the main board on the hottest day.** They are made for 85 °C. In still air of 49 °C a camera's flex connector comes to *92 °C*, the USB socket to *89*, the USB switch to *88*, and the FPGA's flash just to 85 | It begins in still air of *43 °C*, and a light breeze prevents it. They age faster; whether one fails is unknown | Soft pads on three more converters, in the model's next version. Then all of them stay at *82 °C* or below (Q-60) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
@@ -196,7 +197,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 ## Care
 
 - After salt water: rinse the closed goggle in fresh water, plug in, then let it dry before opening anything.
-- Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease on the ring, none on the windows.
+- Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with a fresh drying agent, test it through the port, fill it with dry nitrogen.
 - The cap on the pack's charging socket has to be screwed down before the pack gets wet.
 - In the cold: warm hands and the goggle's own heat, never a stove. In the heat: out of the sun when it is off.

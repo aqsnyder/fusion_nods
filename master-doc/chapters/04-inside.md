@@ -61,7 +61,7 @@ Sensor board, lens and cell are one unit. It is focused and squared on the bench
 
 ## The display pod
 
-The screen is bonded to an aluminium carrier. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye. A ring of rubber behind the thread keeps the water out while it turns.
+The screen sits on an aluminium carrier, in a paste that leads its heat into the metal. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye. A ring of rubber behind the thread keeps the water out while it turns.
 
 {{ fig("docs/assets/img/exploded/pod.png", "The display pod, the same part for the left and the right eye.") }}
 

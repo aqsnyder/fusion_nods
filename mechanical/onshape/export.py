@@ -3,7 +3,8 @@
 KiCad boards with every component on them.
 
     python3 mechanical/onshape/export.py               # parts from Onshape, boards from hw/
-    python3 mechanical/onshape/export.py --values      # after other values or part numbers on a board, and nothing else. No Onshape needed
+    python3 mechanical/onshape/export.py --values      # after other values or part numbers on a board, or another row in bom/goggle-parts.csv,
+                                                       # and nothing else. No Onshape needed
     python3 mechanical/onshape/export.py --copper      # the same after new tracks, when every part is where it was. Needs KiCad, no Onshape
     python3 mechanical/onshape/export.py --check       # is the file about the boards and the parts as they are now? No Onshape needed
 
@@ -13,7 +14,7 @@ picture of its real copper, solder mask and print, made by KiCad without the com
 picture of the flat flex laid along the fold.
 
 Another resistor or capacitor on the same pads can't be seen, only its value and its part number stand in the file. So --values writes those
-into the file as it is. --copper also puts new pictures of the bare board on its faces. Both take the board that the file was made from out
+into the file as it is, and who sells a part, the only thing it takes from the shopping list. --copper also puts new pictures of the bare board on its faces. Both take the board that the file was made from out
 of git's history, and stop when more than that has changed.
 
 Needs Onshape access, KiCad 10 (kicad-cli, or the command in KICAD_CLI), manifold3d, numpy and Pillow; --copper all but the first, --values only git.
@@ -33,7 +34,8 @@ import model
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/viewer/goggle.glb"
 CHORD, ANGLE = 0.015, 0.12                          # mm and rad: how closely the triangles follow a curved face
-SOURCES = ["mechanical/onshape/goggle.fs", "mechanical/onshape/layout.py", "bom/goggle-parts.csv"]
+SHOP = "bom/goggle-parts.csv"
+SOURCES = ["mechanical/onshape/goggle.fs", "mechanical/onshape/layout.py", SHOP]
 BESIDES = ["camera-flex", "thermal-flex", "led-boards"]        # drawn by the model, with pictures of their copper from KiCad
 
 
@@ -49,6 +51,11 @@ def sources():
             found.add(pcb.relative_to(ROOT).as_posix())
             found |= {f"hw/lib/3d_models/{m}" for m in re.findall(r'/lib/3d_models/([^"]+)"', pcb.read_text(encoding="utf-8"))}
     return {p: digest(p) for p in sorted(found)}
+
+
+def sellers():
+    """Who sells each part number, by the shopping list. Nothing else of that list stands in the file, neither prices nor links."""
+    return {r["part"]: r["from"] for r in csv.DictReader((ROOT / SHOP).open(encoding="utf-8"))}
 
 
 # ---------------------------------------------------------------- glTF
@@ -520,7 +527,7 @@ def main():
             glb.node(ref, parent, glb.mesh(f"{name} {ref}", groups[ref]), {"value": known.get(ref, [""])[0], "mpn": known.get(ref, ["", ""])[1]})
         return first
 
-    shop = {r["part"]: r["from"] for r in csv.DictReader((ROOT / "bom/goggle-parts.csv").open(encoding="utf-8"))}
+    shop = sellers()
     real = {boards.BOARDS[b][3]: b for b in files}
     known, shared, count = {}, {}, 0
 
@@ -578,6 +585,15 @@ def renew(copper):
     doc, data = read(OUT)
     changed, pictures = [], {}
     for path, then in stale(doc):
+        if path == SHOP:
+            shop, count = sellers(), 0
+            for extras in (node["extras"] for node in doc["nodes"] if "from" in node.get("extras", {})):
+                count += extras["from"] != shop.get(extras["number"], "")
+                extras["from"] = shop.get(extras["number"], "")
+            changed.append(f"{path} ({count})")
+            for extras in (doc["extras"], doc["scenes"][0]["extras"]):
+                extras["made_from"][path] = digest(path)
+            continue
         if not path.endswith(".kicad_pcb") or then is None or not (ROOT / path).exists():
             sys.exit(f"{path} has changed: run export.py")
         why = onlyvalues.refused(path, lambda raw: digest(path, raw) == then, onlyvalues.shape if copper else onlyvalues.plain)
@@ -610,4 +626,6 @@ def check():
 
 
 if __name__ == "__main__":
+    if {*sys.argv[1:]} - {"--values", "--copper", "--check"}:
+        sys.exit(__doc__)
     check() if "--check" in sys.argv else renew("--copper" in sys.argv) if {"--copper", "--values"} & {*sys.argv} else main()

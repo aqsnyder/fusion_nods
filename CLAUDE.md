@@ -12,7 +12,7 @@ Read this file, then the docs below, before changing anything.
 
 - Owner: Aaron (GitHub `aqsnyder`). Experienced hardware engineer: KiCad, board bring-up, contract fabs.
   Engineering depth is welcome; don't explain basics.
-- Goal: the most capable system (D-1). Cost is secondary to performance, but the $5,580 thermal core has no
+- Goal: the most capable system (D-1). Cost is secondary to performance, but the $5,847 thermal core has no
   spare, so nothing touches it until it is proven on cheaper hardware.
 - The repository is **public**.
 
@@ -70,7 +70,7 @@ python3 master-doc/build.py --changed     # what changed in their sources
 
 Correct those chapters, then `--read` them. A new subsystem, board, study or film needs its place in a chapter. After a change to the
 model or a board, the 3D file, the exploded views and the board's picture come first: `mechanical/ONSHAPE.md`, "One 3D file of
-everything", and `python3 hw/tools/boardphotos.py <board>`. Where only values or part numbers of a board changed, both take `--values` and are done in a second. After new tracks alone `export.py --copper` does without Onshape.
+everything", and `python3 hw/tools/boardphotos.py <board>`. Where only values or part numbers of a board changed, both take `--values` and are done in a second; so does `export.py` after a change of `bom/goggle-parts.csv`. After new tracks alone `export.py --copper` does without Onshape.
 
 ## Layout
 

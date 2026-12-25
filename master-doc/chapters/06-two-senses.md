@@ -1,6 +1,6 @@
 +++
 title = "The cameras: low light and heat"
-lead = "The low-light sensor is the best one a private buyer can get off the shelf. The thermal core costs $5,580 and has no spare, so nothing touches it until the electronics have been proven on a cheaper one."
+lead = "The low-light sensor is the best one a private buyer can get off the shelf. The thermal core costs $5,847 and has no spare, so nothing touches it until the electronics have been proven on a cheaper one."
 reads = ["docs/low-light.md", "docs/thermal.md", "docs/01-architecture-study.md#3.1 Candidates", "docs/01-architecture-study.md#4.1 Candidates", "docs/01-architecture-study.md#7. Processing platform", "hw/thermal-adapter/README.md", "docs/export-control.md"]
 own_numbers = []
 +++

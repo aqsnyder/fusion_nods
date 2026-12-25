@@ -110,7 +110,7 @@ stand for the first camera ([`camera-stand/`](camera-stand/README.md)). The 3D v
 
 ```bash
 python3 mechanical/onshape/export.py           # the 3D file, from the Onshape model and the KiCad boards (KICAD_CLI as for fit.py)
-python3 mechanical/onshape/export.py --values  # after other values or part numbers on a board and nothing else: writes them into the file as it is. Needs only git's history
+python3 mechanical/onshape/export.py --values  # after other values or part numbers on a board, or another row in bom/goggle-parts.csv, and nothing else: writes them into the file as it is. Needs only git's history
 python3 mechanical/onshape/export.py --copper  # after new tracks, when every part is where it was: puts new pictures on the board's faces too. Needs KiCad
 python3 mechanical/onshape/export.py --check   # is it about the parts and boards as they are now? Needs neither
 cd mechanical/views && npm ci                  # once
@@ -157,6 +157,11 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
 - **Image sensor on board B:** by the package drawing in Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 54, read 2026-12-24) it is 2.62 ±0.2 mm high, here 2.0. The camera cell's
   room for it ends 2.6 mm above the board, so the cell would stand on the cover glass. Make it 3.2 mm: 0.8 mm of the cell's rear plate are left behind the lens. The picture falls 0.92 ±0.1 mm above the board, where
   `lens_front` in `layout.py` assumes 1.5, so the lens stands 0.6 mm further back. Board B's stand-in in `hw/tools/standins.py` gets the same height.
+- **A ring in front of each eyepiece's glass,** FN-142, because in an aircraft's hold without pressure the air in the pod pushes the front pair of lenses outwards with 93 N, and nothing but the silicone round the glass holds it. 7075, thread
+  M39 x 0.5, 0.8 mm thick, hole 36.2 mm, two notches for a spanner, on 0.25 mm of silicone. The lens cell and the eyecup's root come 0.8 mm nearer to the eye for it, the cell's front edge gets 0.3 x 45°: *0.2 mm* less room beside the
+  model head's nose. The front pair lies loose in the cell.
+- **Round each camera window 0.25 mm of silicone,** so that heat and cold neither squeeze nor tear it: with a seat of 20.5 mm for the 20 mm window.
+- **0.1 mm of heat paste behind each screen** (D-115) isn't drawn. Put it in together with the screen's measured thickness: `seat` in the display pod, the length 10.34 on the drawing of the pod body, and the carrier's faces in `machining.py`.
 - **No soft pad on the image sensor,** which this list asked for until 2026-12-25. By the same drawing the cover glass is 19.4 x 16.2 mm on a package of 20.0 x 16.8, so there is no bare rim beside it: the pad would have to press on the glass.
   Calculated as in `heat/`, a frame of 122 mm² there makes the sensor *1.7 °C* cooler. That takes away a fifth of the electrons that the warmth adds (Q-87), and *4 %* of the noise on a night of 35 °C. For that it would push on
   the sensor with about *10 N*, which bends board B by some *thousandths of a millimetre*, and let go a little every month. At f/1.0 that is as much as the focus bears.

@@ -28,7 +28,7 @@ paid. Low and High are for the whole line.
 | Printed housing, latency rig, things for the trials | 1 | 200 | 400 | Prototype | [E] |
 | Calibration kit: two small cameras, Raspberry Pi 5, board, stand | 1 | 230 | 310 | Prototype | [E] |
 | **Prototype subtotal** | | **3,265** | **4,644** | | |
-| Teledyne FLIR Boson+ 640, 50 degree lens | 1 | 5,580 | 6,700 | Final | [V] |
+| Teledyne FLIR Boson+ 640, 50 degree lens | 1 | 5,847 | 6,961 | Final | [V] |
 | Second IMX585 module | 1 | 150 | 350 | Final | [E] |
 | Second low-light lens | 1 | 0 | 300 | Final | [E] |
 | Second screen with a pancake lens on it | 1 | 569 | 595 | Final | [V] |
@@ -36,11 +36,12 @@ paid. Low and High are for the whole line.
 | Machined metal parts, printed set, cast silicone, one set | 1 | 2,700 | 6,300 | Final | [E] |
 | Windows: thermal lens, two cameras (sapphire), two lights | 1 | 564 | 2,075 | Final | [V] |
 | Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
+| Silicone, heat paste, glues and grease, a small pack of each | 1 | 270 | 330 | Final | [V] |
 | Update adapter: Raspberry Pi Pico 2, a diode, one more battery socket | 1 | 60 | 110 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
-| **Final subtotal** | | **11,469** | **19,738** | | |
-| Contingency, 15% of everything except the Boson+ | | 1,373 | 2,652 | | |
-| **Programme total** | | **16,107** | **27,034** | | |
+| **Final subtotal** | | **12,006** | **20,329** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,414 | 2,702 | | |
+| **Programme total** | | **16,685** | **27,675** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
 professional-grade core is **$17-21k**, of which about **$3.8-5.3k** (with contingency) is spent before the Boson+ has to

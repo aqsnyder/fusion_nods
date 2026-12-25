@@ -56,7 +56,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
 - The 28 parts to make have files for a shop, 23 also have drawings.
 - All 149 parts on the boards are still made, and each chip's data sheet was held against the design.
-- Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,580 core is bought when that works.
+- Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,847 core is bought when that works.
 
 </div>
 <div>

@@ -196,20 +196,28 @@ def pairs():
         yield file, name, f, 1000 * them["mass"][0], more, off
 
 
+def new():
+    """The made parts that have no STEP file from Onshape yet: the file, our name and file for it."""
+    import machining
+    return [(PARTS / f"{n}.step", *made()[n][-1]) for n in sorted({**machining.PARTS, **machining.PLAIN}) if n in made() and not (PARTS / f"{n}.step").exists()]
+
+
 def compare():
     """Every made part against Onshape's: volume, and how far the centre of mass has moved."""
     rows = []
     for file, name, _, v, more, off in pairs():
         rows.append((abs(more) / v, v, more))
         print(f"{file.stem} {name:32} {v:9.1f} mm3 by Onshape, here {more:+7.2f}   its middle {off:.4f} mm off")
+    for file, name, f in new():
+        print(f"{file.stem} {name:32} new, {1000 * mass_of([(ours(f), 1)])['mass'][0]:.1f} mm3 here")
     print(f"{len(rows)} made parts, {sum(r[1] for r in rows):.0f} mm3 by Onshape, here {sum(r[2] for r in rows):+.1f}; the largest difference in one is {100 * max(rows)[0]:.2f} %")
 
 
 def write_parts():
-    """Our own STEP files instead of Onshape's. For a try only: git shows them as changed until machining.py fetches the real ones."""
+    """Our own STEP files instead of Onshape's, and one for every new part. For a try only: git shows them until machining.py fetches the real ones."""
     from OCP.Interface import Interface_Static
     from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
-    for file, _, f, *_ in list(pairs()):
+    for file, _, f, *_ in [*pairs(), *new()]:
         w = STEPControl_Writer()
         Interface_Static.SetCVal_s("write.step.unit", "MM")
         w.Transfer(ours(f), STEPControl_AsIs)

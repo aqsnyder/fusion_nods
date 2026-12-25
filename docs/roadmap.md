@@ -16,7 +16,7 @@ can run in parallel. Phases follow section 15 of the [study](01-architecture-stu
 
 - [x] Architecture and component study. Revision D adds the SiOnyx comparison (4.4), revision E the wide layout, revision F the light there is at night (4.2), revision G SiOnyx's camera with a lens (4.4), revision H the lenses that can be bought (4.1, 4.2).
 - [x] Repository laid out: requirements, decisions, open questions, subsystem pages.
-- [ ] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). **Done when** the answers are in [Thermal](thermal.md) and section 3.2 of the study.
+- [x] Distributor answers on the Boson+ ([Q-1 to Q-4](open-questions.md)). Answered 2026-12-25 from FLIR's data sheet and a shop's pages: [Thermal](thermal.md). Which grade to buy is still open (Q-2).
 - [x] SiOnyx quote requested (Q-5). Answered 2026-12-15; comparison in study 4.4, proposal D-21.
 - [ ] SiOnyx NDA read and, if acceptable, the interface document read (Q-25, Q-26). **Done when** Aaron has
   decided whether to buy one XRB-1350-S65 for the prototype (D-81).
@@ -153,7 +153,7 @@ From section 14 of the study, brought up to the wide layout.
 
 | # | Risk | What is done about it |
 |---|---|---|
-| 1 | The Boson+ is a single $5,580 part with no spare, and distributor stock is thin | Board C and the gateware are proven on a Boson 320 first (THM-4) |
+| 1 | The Boson+ is a single $5,847 part with no spare, and distributor stock is thin | Board C and the gateware are proven on a Boson 320 first (THM-4) |
 | 2 | The custom pancake lens costs more than the thermal core, and ghosts and film flatness are not in the ray trace | Start with ready-made pancake lenses; ask for a quote and one sample before a pair (Q-21) |
 | 3 | The f/1.0 board lenses may be soft wide open, or focus infrared elsewhere | Samples of both on a bought module before anything depends on them (Q-34). An 8 mm f/1.4 is the fallback, with a longer housing |
 | 4 | Ti180 factory lead time is 75 weeks | Buy the kit and loose devices early. The Topaz Tz170 fits the same pads, and its kit does for the bench (D-88) |

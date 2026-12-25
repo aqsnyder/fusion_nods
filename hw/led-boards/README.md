@@ -42,7 +42,8 @@ Order the LED by its code, Q65115A4813. The same LED under Q65113A9877 is ending
 ## Heat
 
 Each LED takes 1.46 W at 0.94 A, the most that board F lets through. 68 % of it leaves as light (datasheet), so *0.5 W* stays as heat.
-Simulated with kicad-physics, bonded to the housing with 0.1 mm of thermal epoxy of which half is voids:
+Simulated with kicad-physics, on the housing with 0.1 mm between them that conducts 1 W/m·K, half of it voids. The
+[paste chosen since](../../docs/mechanical.md#glue-sealant-and-grease) conducts 3.5 W/m·K, so the boards stay a little cooler:
 
 | All three on without a pause, housing at 45 °C | Hottest copper | Limit |
 |---|---|---|
