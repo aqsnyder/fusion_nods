@@ -481,15 +481,16 @@ struct Micro {
       static const double sampled[8] = {2.5, 6.5, 12.5, 24.5, 47.5, 92.5, 247.5, 640.5};
       uint32_t s = channel < 10 ? reg[base + offsetof(ADC_TypeDef, SMPR1)] >> 3 * channel : reg[base + offsetof(ADC_TypeDef, SMPR2)] >> 3 * (channel - 10);
       double volts = 0;
-      int port = A, n = channel - 1;                    // PA0 to PA2 are its channels 1 to 3
-      if (k == 0 && channel == 1) volts = port_volts(LIGHT_TEMP);
-      else if (k == 0 && channel == 2) volts = port_volts(BATTERY) * 40.2 / 140.2;
+      int port = A, n = channel - 1;                    // PA0 to PA3 are its channels 1 to 4
+      if (k == 0 && channel == 1) volts = w.volts(LIGHT_TEMP);
+      else if (k == 0 && channel == 2) volts = w.volts(BATTERY) * 40.2 / 140.2;
       else if (k == 0 && channel == 3) volts = port_get(CDONE) ? 1.8 : 0.02;
+      else if (k == 0 && channel == 4 && !w.bought) volts = w.volts(SOCKET) / 2;
       else if (k == 1 && channel == 10 && !w.bought) { volts = port_get(SYS_PG) ? 1.8 : 0.02; port = F; n = 1; }
       else bad("ADC%d measures at channel %d", k + 1, channel);
       if (mode(port, n) != 3) bad("ADC%d measures a pin that isn't set to it", k + 1);
       a.done = now() + (sampled[s & 7] + 12.5) / f;
-      a.value = (uint32_t)std::clamp(lround(volts / 3.3 * 4095 + w.noise()), 0L, 4095L);
+      a.value = (uint32_t)std::clamp(lround(volts / w.rail * 4095 + w.noise()), 0L, 4095L);
       if (a.done - a.last > 1000) a.value = 4095 - a.value;                     // ES0430, 2.7.9: after a pause it can't be trusted
       a.last = a.done;
     }
@@ -678,8 +679,8 @@ struct Micro {
         if (mhz * 1000 / whole / (reg[REG(TIM3, TIM, PSC)] + 1) < 50 || (m >> 4 & 7) != 6 || !(reg[REG(TIM3, TIM, CCER)] & (l ? TIM_CCER_CC4E : TIM_CCER_CC3E)) ||
             !(reg[TIM3_BASE] & 1) || !leads(B, l, 2)) bad("TIM3 doesn't dim light %d", l);
         sync();
-        double share = 0.05 + ((double)v / whole - 0.46) / 0.385 * 0.95;                                    // hw/ui-board/README.md
-        port_level(l, (float)(fabs(share - 1) < 0.005 ? 1 : share));
+        double share = 0.05 + ((double)v / whole * w.rail / 3.3 - 0.46) / 0.385 * 0.95;                     // hw/ui-board/README.md
+        port_level(l, (float)(share > 0.995 && share < 1.04 ? 1 : share));                                  // the driver itself allows no more
         break;
       }
       case REG(SPI1, SPI, DR): spi_put(0, v, size); break;

@@ -30,7 +30,7 @@ cameras use two receivers, two screens use all four transmitters. Efinix has a
 
 ```mermaid
 flowchart LR
-  S[IMX585<br/>CSI-2 RX] --> C1[bad pixels, noise reduction,<br/>night filter, gain, tone LUT]
+  S[IMX585<br/>CSI-2 RX] --> C1[picture cut out, bad pixels, noise reduction,<br/>night filter, gain, tone LUT]
   C1 --> R[(up to 63<br/>camera rows)] --> W[scale and lens map<br/>per colour]
   W --> F[blend, round field<br/>and symbols] --> L[2 x DSI TX] --> P[1.03 inch screen]
   C1 -. "average of the last night pictures, beside the path" .- M[(LPDDR4)]
@@ -68,9 +68,9 @@ reduction, it is about 0.09 ms longer. All this is with the [longer lens](low-li
 
 | Thermal stage | Boson+ | Boson 320 (prototype) |
 |---|---|---|
-| Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | 24-25 ms |
-| Contrast, warp, lens map, blend, in simulation | 0.3-0.9 ms, 0.6 ms on average, behind the shorter lens up to 1.9 | about the same |
-| **Total** | **8-10 ms** | **25-27 ms** |
+| Core, from reading a pixel to sending it | about 8 ms: 6 ms of its own and 88 empty rows before the first of its picture | about 24 ms, *26* with its 44 empty rows |
+| Contrast, warp, lens map, blend, in simulation | 0.4-1.0 ms, 0.7 ms on average, behind the shorter lens up to 2.0 | *Up to 5 ms, 2.7 on average,* with [its 6.3 mm lens](thermal.md#which-lens-the-stand-in-should-have) |
+| **Total** | **8-10 ms** | **27-31 ms** |
 
 If the Boson+ cannot be slaved (Q-4), whole thermal pictures have to wait in the memory chip for the camera's: *8 to 27 ms*, 17 on average.
 
@@ -91,7 +91,7 @@ Worked out on 2026-12-24, not built yet.
 | **What blinks** | A white LED behind a piece of paper, a few millimetres before the camera's lens, so that it fills the picture | A closed mug of hot water, close before the core's lens. Between them a card with a hole of 3 mm, and a cardboard disc with a quarter cut out that turns on a PC fan at 5 V |
 | **How fast it comes** | At once. A pixel that it reaches is white in less than *0.1 ms* | At 600 turns a minute the disc's edge runs at *2.5 m/s*, 40 mm from the middle, and opens the hole in *1.2 ms*. The core's own pixels then take *8 to 12 ms* to warm up |
 | **Where the scope starts** | At the LED's voltage | At a second photodiode beside the hole, with an LED on the other side of the disc |
-| **What should come out** | *0.1 to 0.5 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *25 to 27 ms* with the Boson 320, *8 to 10* with the Boson+ |
+| **What should come out** | *0.1 to 0.5 ms*, and what the screen adds (Q-14): *17 ms* more if it keeps a whole picture | *27 to 31 ms* with the Boson 320, *8 to 10* with the Boson+ |
 
 **The photodiode** is a BPW34 in a box of black card on the eyepiece. With a 9 V battery in series and a plain lead, not a 10:1 probe, the scope's own 1 MΩ is all it needs. A white picture of *200 cd/m²* gives it *1.4 µA*, so 1.4 V. The camera
 reads row after row and the screen lights up the same way, so the voltage climbs by *80 mV* in every millisecond, beginning with the row that the camera was reading when the light came on. **The time from the LED
@@ -113,7 +113,7 @@ the time. The FPGA holds 90 rows, so the camera's have to come over *15 ms* or m
 ## Gateware function list
 
 Written, in [`gateware/`](https://github.com/aqsnyder/fusion_nods/tree/main/gateware), and [simulated](picture-path.md): one frame counter for cameras, core and
-screens; a list of bad pixels, black level, hot pixels, noise reduction over several night pictures with the LPDDR4, night filter, gain and tone; thermal capture, contrast
+screens; the picture cut out of all that a camera sends (D-99); a list of bad pixels, black level, hot pixels, noise reduction over several night pictures with the LPDDR4, night filter, gain and tone; thermal capture, contrast
 on 16-bit data, bicubic upscale and warp; scale and lens map per colour; the fusion modes (alpha blend, thermal threshold highlight, edge outline, thermal only, low light
 only); signs for the wearer; a light meter for the exposure; the microcontroller's way in over SPI; the slow 1.8 V lines that board A leads through the FPGA.
 
@@ -122,6 +122,7 @@ shows a pattern of its own (Q-87).
 
 **The slow lines** (D-79). The FPGA itself keeps the order in which a camera's supplies, reset, clock and data lines come up and go down, because no input of the sensor
 may stand above its supply. It has one I2C master with four buses and a queue: one message can go to both cameras, so a new exposure starts in the same picture on both sides.
+A message to a camera waits while that takes over its settings, in the first rows after its start signal (page 27 of Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf)).
 The lights are dimmed by 25 pulses in every picture. The cameras expose one row after the other, and when the exposure is a whole number of pulses, every row gets the
 same light and there are no bands.
 

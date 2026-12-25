@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:08:35Z",
+ "generated": "2026-12-25T00:24:55Z",
  "schematic": {
   "file": "thermal-adapter.kicad_sch",
-  "sha256": "f60eb8ae62975da346d511bb3ae755971417e1d21a3011ae4ba20f4c782f6d92",
+  "sha256": "2cfa75b014933dcea1c22f75e4c312e73c843e91fc54af0a95ff830f56213d93",
   "files": [
    "thermal-adapter.kicad_sch",
    "host.kicad_sch",
@@ -19,13 +19,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "thermal-adapter.spice.toml",
-  "sha256": "e82dfcec9125dbbe8e7f055856d7c00499308e2650350a4500f34c03cfe6a0d2"
+  "sha256": "50b1848cdbfc9bb9aaa01408da2e2db5997787cab57e4f7aeb0427941e773fbf"
  },
  "models_sha256": "e33266b804cc9aa42acf5f1ae636f1794f315e357eea30ea81b017656750e03b",
  "simulator": "ngspice 42",
@@ -136,30 +136,30 @@
      "measure": "max",
      "to": 0.00115,
      "max": 0.33,
-     "value": 0.0749074127,
+     "value": 0.0780387914,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+4.2 %"
     },
     {
      "probe": "+3V3_BOSON",
      "measure": "min",
      "from": 0.0021,
      "to": 0.0099,
-     "min": 3.14,
-     "value": 3.24628245,
+     "min": 3.17,
+     "value": 3.29092197,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.4 %"
     },
     {
      "probe": "+3V3_BOSON",
      "measure": "max",
      "max": 3.46,
-     "value": 3.30989111,
+     "value": 3.37858361,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+2.1 %"
     },
     {
      "probe": "+1V8",
@@ -167,7 +167,7 @@
      "from": 0.0021,
      "to": 0.0099,
      "min": 1.71,
-     "value": 1.83282614,
+     "value": 1.83314516,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -176,19 +176,19 @@
      "probe": "+1V8",
      "measure": "max",
      "max": 1.98,
-     "value": 1.90698368,
+     "value": 1.90459987,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.1 %"
     },
     {
      "probe": "+3V3_BOSON",
      "measure": "final",
      "max": 0.3,
-     "value": 4.60657209e-06,
+     "value": 3.99531427e-06,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-13.3 %"
     },
     {
      "probe": "+1V8",
@@ -203,10 +203,11 @@
   }
  ],
  "since": {
-  "record": "2026-12-24T11:03:20Z",
+  "record": "2026-12-24T11:08:35Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar"
   ],
-  "moved": 0
+  "moved": 5
  }
 }

@@ -20,6 +20,7 @@ import binascii
 import collections
 import concurrent.futures as cf
 import csv
+import functools
 import hashlib
 import json
 import os
@@ -66,9 +67,11 @@ STANDS = 20                     # seconds that the wearer stands still before se
 MEASURED = 8                    # ... those that are held against the exact calculation
 WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electrons in the longest exposure of one picture
 LARGEST = 6_262_080             # bytes of a bitstream for the Ti180, by its data sheet
-UNITS = {"calibration.bin": g.Unit(), "other.bin": g.OTHER}             # what the calibrations are of
-TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash",
-         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+REGISTERS = max(int(r["address"], 0) for r in tables.REGS.values()) + 1
+BENCH = [ROOT / "tools" / f for f in ("goggle.toml", "bench.toml")]
+UNITS = {"calibration.bin": g.Unit(), "other.bin": g.OTHER, "bench.bin": calibration.optics(calibration.read(BENCH))}           # what the calibrations are of
+TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash", "chip:volts",
+         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "step", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "volts", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
@@ -189,7 +192,7 @@ def shifts(kind, log, unit):
 
     def looks(n, straight):                             # turned back by a common angle, because world() can't look behind
         exposed = (1 << over[n] if sends[n] else 1) * period - period / g.PULSES
-        when = at[n] + (g.CAM_FIRST + 2 * r) * row - exposed / 2
+        when = at[n] + (unit.first(True) + 2 * r) * row - exposed / 2
         return np.stack([np.interp(when, t, path[:, k]) - straight * (k == 0) for k in range(3)], -1)
 
     off = np.zeros_like(moved)
@@ -219,7 +222,7 @@ def shifts(kind, log, unit):
 def in_the_fpga(dump, said, unit):
     """Everything that stands in the FPGA after the start, against the tables' own calculation."""
     a = np.fromfile(dump, "<u4")
-    reg, table = a[:0x30], a[0x30:].reshape(8, 65536)
+    reg, table = a[:REGISTERS], a[REGISTERS:].reshape(8, 65536)
     want, _ = tables.make(unit, half=True, hot=160, smooth=64, noise=calm.settings(), sign=(signs.picture(), signs.registers(light=60)))
     differ = 0
     for address, v in ((int(x), int(y)) for x, y in want):
@@ -237,6 +240,12 @@ def in_the_fpga(dump, said, unit):
     return {"table_words": sum(int(x) >= 0x10000 for x, _ in want), "table_words_wrong": differ, "registers_wrong": wrong, "sign_words_wrong": drawn}
 
 
+@functools.cache
+def due(own):
+    """The clock of the frame at which the thermal core's first pixel has to come, by day and at night."""
+    return {f"due_{name}": tables.make(UNITS[own], half=half, noise=calm.settings() if half else None)[1]["heat_due"] for name, half in (("day", False), ("night", True))}
+
+
 def frames(out):
     """How many of the frames and checks differ from what Python's own functions make of the same."""
     bad = 0
@@ -252,7 +261,7 @@ def frames(out):
 def alike(notes, dumps, chip):
     """What happened in both: the same things, at the same times, and with the same tables in the end? The firmware looks at
     the keys every 5 ms and for answers every 2 ms, so the finished program may do things half a picture earlier or later than the source, no
-    more; its times count from the first picture on."""
+    more, and the thermal core's sync may begin and end with another picture; its times count from the first one on. With the FPGA's real code a message may go out a look or two later."""
     seen = []
     for f in notes:
         what = collections.defaultdict(list)
@@ -261,12 +270,12 @@ def alike(notes, dumps, chip):
         seen.append(what)
     apart = seen[1]["picture"][0][0] - seen[0]["picture"][0][0] if chip else 0
     out = {"events": sum(map(len, seen[1].values())), "events_differ": 0, "messages_ms_apart": 0.0, "others_ms_apart": 0.0}
-    for k in seen[0].keys() | seen[1].keys():
+    for k in (seen[0].keys() | seen[1].keys()) - ({"core's sync"} if chip else set()):
         a, b = seen[0][k], seen[1][k]
         out["events_differ"] += abs(len(a) - len(b)) + sum(x[1] != y[1] for x, y in zip(a, b))
         w = "messages_ms_apart" if k.endswith("told") else "others_ms_apart"
         out[w] = max([out[w], *(abs(x[0] + apart - y[0]) for x, y in zip(a, b))])
-    model, real = (np.fromfile(f, "<u4")[0x30:].reshape(8, 65536) for f in dumps)
+    model, real = (np.fromfile(f, "<u4")[REGISTERS:].reshape(8, 65536) for f in dumps)
     there = (model != 0xdeadbeef) & (np.arange(1, 9) != tables.TABLE["SHIFT"] >> 16)[:, None]
     return out | {"table_words": int(there.sum()), "table_words_wrong": int((model != real)[there].sum())}
 
@@ -290,13 +299,13 @@ def drawing(file):
 def one(test):
     chip, other = test.startswith("chip:"), test.startswith("other:")
     name, _, way = test.removeprefix("chip:").removeprefix("other:").partition(":")
-    where, own = WORK / ("chip" if chip else "other" if other else ""), "other.bin" if other else "calibration.bin"
+    where, own = WORK / ("chip" if chip else "other" if other else ""), "other.bin" if other else "bench.bin" if name == "kit" else "calibration.bin"
     where.mkdir(exist_ok=True)
     if name == "same":
         return both_ways(where if chip else WORK / "rtl", where, own)
     if name == "wire":
         return wired()
-    args = CHIP if chip else {}
+    args = (CHIP if chip else {}) | due(own)
     if name == "frames":
         args = args | {"out": where / "frames.txt"}
     if name == "start":
@@ -362,7 +371,7 @@ def both_ways(second, where, own):
     f = alike(notes, dumps, chip) if good else {}
     text = f"  -- the source, with the FPGA's model --\n{said[0]}  -- {'the finished program' if chip else 'with its real code'} ({time.time() - began:.0f} s) --\n{said[1]}"
     if f:
-        good = not f["events_differ"] and max(f["messages_ms_apart"], f["others_ms_apart"]) < (8 if chip else 1) and not f["table_words_wrong"]
+        good = not f["events_differ"] and f["messages_ms_apart"] < (8 if chip else 5) and f["others_ms_apart"] < (8 if chip else 1) and not f["table_words_wrong"]
         text += f"  {'ok ' if good else 'NOT'} {f['events']:,} events, {f['events_differ']} of them different; messages at most {f['messages_ms_apart']:.1f} ms apart, " \
                 f"the others {f['others_ms_apart']:.2f}; {f['table_words_wrong']} of {f['table_words']:,} words in the tables differ\n"
     return f, text, good
@@ -440,7 +449,7 @@ def main():
         build_chip()
     second = WORK / "other.toml"
     second.write_text(calibration.written(g.OTHER))
-    for name, files in (("calibration.bin", ()), ("other.bin", (second,))):
+    for name, files in (("calibration.bin", ()), ("other.bin", (second,)), ("bench.bin", BENCH[1:])):
         image, _ = calibration.image([ROOT / "tools/goggle.toml", *files], HERE / "stand_in")
         (WORK / name).write_bytes(image)
     result, bad = {}, []

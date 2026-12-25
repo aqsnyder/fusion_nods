@@ -106,11 +106,15 @@ static float measure(ADC_TypeDef *a, int channel) {
         while (!(a->ISR & ADC_ISR_EOC)) {}
         v = a->DR;
     }
-    return (float)v * (3.3f / 4095);
+    return (float)v * (RAIL / 4095);
 }
 
 float port_volts(enum port_volts what) {
-    return what == BATTERY ? measure(ADC1, 2) * (140.2f / 40.2f) : measure(ADC1, 1);
+    switch (what) {
+    case BATTERY: return measure(ADC1, 2) * (140.2f / 40.2f);
+    case LIGHT_TEMP: return measure(ADC1, 1);
+    default: return BOARD == BENCH ? 0 : measure(ADC1, 4) * 2;                  /* no wire leads there on the bench */
+    }
 }
 
 /* ---- pins ---- */
@@ -144,9 +148,9 @@ bool port_get(enum port_in what) {
     }
 }
 
-/* Board F makes 5 to 100 % of the current from 46 to 84.5 % of the time (hw/ui-board/README.md) */
+/* Board F makes 5 to 100 % of the current from 46 to 84.5 % of the time if the pulses are 3.3 V high (hw/ui-board/README.md) */
 void port_level(int light, float share) {
-    uint32_t on = (uint32_t)((0.46f + (share - 0.05f) * (0.845f - 0.46f) / 0.95f) * (float)(TIM3->ARR + 1));
+    uint32_t on = (uint32_t)((0.46f + (share - 0.05f) * (0.845f - 0.46f) / 0.95f) * (3.3f / RAIL) * (float)(TIM3->ARR + 1));
     if (light) TIM3->CCR4 = on;
     else TIM3->CCR3 = on;
 }
@@ -503,7 +507,7 @@ void board_start(void) {
     TIM3->CR1 = TIM_CR1_CEN;
 
     ADC12_COMMON->CCR = 3 << ADC_CCR_CKMODE_Pos;                                /* 42.5 MHz */
-    ADC1->SMPR1 = 6 << ADC_SMPR1_SMP1_Pos | 6 << ADC_SMPR1_SMP2_Pos | 5 << ADC_SMPR1_SMP3_Pos;        /* 6 us for the voltages, */
+    ADC1->SMPR1 = 6 << ADC_SMPR1_SMP1_Pos | 6 << ADC_SMPR1_SMP2_Pos | 5 << ADC_SMPR1_SMP3_Pos | 6 << ADC_SMPR1_SMP4_Pos;      /* 6 us for the voltages, */
     ADC2->SMPR2 = 5 << ADC_SMPR2_SMP10_Pos;     /* and 2 for SYS_PG and CDONE */
 
     SPI1->CR2 = 15 << SPI_CR2_DS_Pos;

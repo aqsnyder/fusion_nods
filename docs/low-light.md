@@ -51,8 +51,8 @@ the last word is his, after [a night outside](evening.md) with both. No f/1.0 le
 - **The picture gets darker towards its left and right edge,** and nothing evens that out yet (Q-100).
 
 Heat and cold move the focus, because the metal round a lens [grows more than its glass](https://www.edmundoptics.co.uk/resources/application-notes/optics/an-introduction-to-passive-athermalization/).
-Between a goggle in the snow and one in the desert the cameras go from *-19 to 70 °C*. At either end the sensor would stand *6 to 14 µm* from where it
-belongs. In the heat the cameras would focus at *3.5 to 6 m* instead of 12 m, and blur far things over *one to two and a half pixels* of the night picture, with the shorter lens over two thirds of that. Lenses for outdoor
+Between a goggle in the snow and one in the desert the cameras go from *-15 to 74 °C*. At either end the sensor would stand *6 to 15 µm* from where it
+belongs. In the heat the cameras would focus at *3.4 to 6 m* instead of 12 m, and blur far things over *one to two and a half pixels* of the night picture, with the shorter lens over two thirds of that. Lenses for outdoor
 cameras are often built to cancel this; whether these are, their maker doesn't say. The first samples have to show it (Q-84).
 
 The wide view costs light. Against the old 12 mm f/1.4 lens a square degree of the scene lands on half the sensor area behind the longer one, and on less than a fifth behind the shorter.
@@ -103,7 +103,7 @@ sync available, interface documents under NDA only. The full comparison is in se
 | Resolution on the display | 36 px/deg | 30.6 px/deg |
 | Display fit | 1:1 | 1.226x scaler into the same 1440x1080 window |
 | Lens mass, each | 75 g (Kowa LM12JCM) | 140-150 g (Kowa LM16HC) |
-| Power | *0.5 W* | 1.1 W |
+| Power | 0.7 to 0.9 W ([Sony](power.md#budget)) | 1.1 W |
 | Price each | $100-280 | Quoted, not published here |
 
 Proposed (D-21): read the NDA and the interface document, then buy one core and test both sensors side by side
@@ -131,7 +131,7 @@ the **XRB-1350-S65**, and that one is as large and as heavy as our camera:
 | From the back of the board to the front of the lens | 32.7 mm | *Under 32 mm*: with a housing round it, it is 32.0 |
 | Board | 23.4 mm square | 23.75 mm square |
 | Weight | *29 g* with its cell and window | Under 31 g with a housing round it |
-| Power | *0.5 W* | 1.1 W |
+| Power | 0.7 to 0.9 W ([Sony](power.md#budget)) | 1.1 W |
 | Made for | -30 to 85 °C | -40 to 65 °C; the cheaper grade -20 to 55 °C |
 
 In clear starlight the tubes of an AN/PVS-31A make use of *2 to 3 times* as much light as this camera does, instead of *4 times* as much as ours, and *11 times* with our shorter lens ([every kind of
@@ -145,7 +145,7 @@ What it would change in the goggle:
   3.8 V that is there. It draws *0.33 A* of that, a little more than the 0.3 A that board A plans for.
 - **FPGA.** Its 1280 x 1024 pixels are fewer than the night picture that is taken already, so numbers and tables change and the path doesn't. Open is how fast its rows come: the
   FPGA holds 90, so they have to come over nearly the whole time between two pictures, or wait in the LPDDR4 (Q-26).
-- **Heat.** In the desert our cameras get *70 °C* warm, 5 °C more than this one is made for.
+- **Heat.** In the desert our housing gets *74 °C* warm, 9 °C more than this one is made for.
 
 So this is the one to test (D-81), beside the IMX585, on the same night (Q-27). It needs no other lens for that, and with SiOnyx's development kit no FPGA either. Nothing in the
 goggle has to be drawn again before that test has shown the difference.
@@ -177,6 +177,11 @@ noise in clear starlight, and *1.4* instead of *0.6* times under clouds: trees a
 **This page and the study used to be too hopeful.** They expected a few tens of electrons at a quarter moon and a few in starlight. It is about 5 and 1, so noise
 reduction is needed from the first build (Q-13). In clear starlight it is worth *8 times* the light, and *20 times* with longer exposures while the head is still.
 
+**A warm camera sees a little less.** In a warm sensor electrons come up without any light. ZWO has [measured](https://www.zwoastro.com/product/asi585mc-mm-pro/) 0.12 a second in a pixel of this one at 20 °C, and 0.51 at 30 °C.
+*On a night of 20 °C our sensor is at 50 °C. That adds 0.4 electrons to the 1.0 of clear starlight, and 7 % to the noise. On a night of 35 °C it is at 64 °C, and they are 2.3, more than twice as many as the
+starlight brings, with 34 % more noise.* Noise reduction averages that away too, but not what differs from one pixel to the next (Q-87). A frame of soft pad between the sensor's rim and
+the metal before it would keep the sensor *3 °C* cooler and take away a quarter of these electrons. The model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) can have it.
+
 It is not an image tube, which makes better use of the night the darker it is: [how much, against the AN/PVS-31A](pvs-31a.md#in-the-dark).
 
 **At night the cameras add 2 x 2 pixels, and nothing moves.** The FPGA lays each of these larger pixels over the four places it stands for, so the tables that put
@@ -186,7 +191,8 @@ turned meanwhile (D-77), and this adds 0.09 ms. It also adds up the brightness o
 ## Two sensors (final unit)
 
 Both sensors run from one sync source so both eyes see the same instant (LL-5, Q-7). In the goggle that source is the FPGA: it drives
-`XVS` and `XHS` of both sensors, and times the displays and the thermal core from the same counter (D-44).
+`XVS` and `XHS` of both sensors, and times the displays and the thermal core from the same counter (D-44). A camera's first 8 pictures aren't
+steady yet, so they are not shown, and when one camera sends nothing, the heat goes on in both eyes (D-99).
 
 ## Board B
 
@@ -197,7 +203,8 @@ to the sensor on the bench, once, and the two stay together as one camera module
 
 ![Board B, front and back](assets/img/boards/sensor-board.png)
 
-- The IMX585's pin list is public, so Sony's non-disclosure agreement is not needed for the board (D-42).
+- Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) for the colour version is public, so its non-disclosure agreement is not needed for the board (D-42). Lands,
+  supplies and their order agree with it. Only the list of all registers is missing there.
 - One small buck and two LDOs make its three supplies, and parts on the board, not firmware, keep Sony's order (D-43).
 - Both sensors are sync slaves of the FPGA (D-44).
 - It gives off *1.0 W* at full rate and needs the camera cell as its heat sink: *55 °C* at the sensor when clamped to a cell at 45 °C,
@@ -249,12 +256,13 @@ It is a calculation, not a measurement: don't look into the spot from less than 
 
 The lens, the night picture and what warmth does to them can be tried on a Raspberry Pi 5 before the FPGA's kit is bought ([in what order](bench.md#what-to-buy-first), [and how](evening.md)).
 
-- [ ] Module streams over CSI-2 into the dev kit at the crop and binning above.
+- [ ] Module streams over CSI-2 into the dev kit at the crop and binning above. The FPGA counts the rows of every picture and reads out of it which exposure and mode it was taken with
+  ([bench](bench.md#the-first-time-on)).
 - [ ] Black level and bad pixels characterised, and the sensor's own pattern when it is 55 °C warm (Q-87).
 - [ ] The camera's rows timed by the FPGA's 148.5 MHz (D-74): all of them at 60 Hz, then only those that are shown, each read more slowly (D-93, Q-98).
 - [ ] Both lenses measured: how large they draw, how sharp they are, by daylight and by the illuminator's, and how wide their heads are (Q-34).
 - [ ] An evenly lit wall through each: how dark do the edges get, and does the picture reach 36° (Q-100)?
-- [ ] Both on a far chart with the camera at -20, 25 and 70 °C: do they stay in focus (Q-84)?
+- [ ] Both on a far chart with the camera at -20, 25 and 75 °C: do they stay in focus (Q-84)?
 - [ ] Signal to noise measured at 10 mlux and 1 mlux scene illumination (Q-12), [with a bulb](bench.md#what-it-has-to-prove).
 - [ ] Noise reduction tried standing and walking: is the near ground still clear (Q-88)?
 - [ ] One, then three pulses on `XVS` left out: is the picture 2.0 and 4.1 times as bright, and does it come once (Q-90)?

@@ -16,9 +16,9 @@ adapter's buffers: board A has the supply, and the FPGA bank it reaches is fixed
 | Fab profile | `pcbway-flex` (0.1 mm track and gap, 0.4/0.2 mm vias) |
 | Impedance | *47 ohm* single, *91 ohm* for the USB pair, calculated for 0.10 mm lines at 0.30 mm pitch |
 | Parts | J1, three capacitors, four resistors, all with `MPN` and `Manufacturer`. J2 is copper only |
-| Checks (2026-12-23) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
-| kicad-physics, [records](thermal-flex.physics) | 23 mV lost in the core's supply at 0.7 A (limit 30) and 7 mV in its return. 64 °C at most in air of 60 °C. USB pair 91 Ω, except 4.7 mm where it fans out |
-| kicad-spice, [records](thermal-flex.spice) | The two pull-up dividers give 1.81 V, and 1.70 to 1.90 V over supply and resistor tolerance (1.98 V allowed) |
+| Checks (2026-12-25) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
+| kicad-physics, [records](thermal-flex.physics) | While the core's shutter moves (1.03 A) its supply loses 34 mV here and the return 10 mV, which [the sum on board A](../main-board/README.md#the-thermal-cores-33-v) allows for. 69 °C at most in air of 60 °C. USB pair 91 Ω, except 4.7 mm where it fans out |
+| kicad-spice, [records](thermal-flex.spice) | The two pull-up dividers give 1.83 V, and 1.70 to 1.90 V over supply and resistor tolerance (1.98 V allowed) |
 | kicad-assembly, [drawings](assembly) | One drawing and the pick list: 8 parts, 5 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1's land and the tail follow Hirose's drawings ([list](../lib/CHECKED.md)) |
@@ -42,7 +42,7 @@ Contact 1 is at the wearer's right. The order follows the core's own connector, 
 
 - **Every signal is 1.8 V**, 1.98 V at most. Nothing on this flex protects the core from a wrong level.
 - **Pull-ups.** FLIR asks for 4.7 k to 10 k to 1.8 V on `uart_apb_sin` and on pin 58. The flex has only 3.3 V, so each is a divider,
-  10 k over 12 k: 1.80 V behind 5.5 k, 1.89 V with the supply at its upper limit. They are live only while the core is, so nothing
+  10 k over 12 k: 1.83 V behind 5.5 k, 1.89 V with the supply at its upper limit. They are live only while the core is, so nothing
   feeds a core that is off. Board A fits no pull-up of its own and keeps its driver off while the core is.
 - **Reset** has no pull-up. FLIR wants it to float while the core starts.
 
@@ -77,5 +77,5 @@ python3 hw/thermal-flex/gen/layout.py
 `pins.py` holds the pin table. `flexlib.py` (stack-up, bends, tails) and `shared.py` also serve the
 [camera flex](../camera-flex/README.md) and the [light boards](../led-boards/README.md).
 
-Sources: [Boson+ datasheet, revision 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), Hirose FH26 drawing EDC3-323714-05 on the
+Sources: [Boson+ datasheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) (release 117 since the autumn of 2026, whatever the file's name says), Hirose FH26 drawing EDC3-323714-05 on the
 [part's page](https://www.hirose.com/en/product/p/CL0580-2412-8-60), [PCBWay flex capability](https://pcbway.com/FPC-Rigid-Flex-PCB.html).

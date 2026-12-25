@@ -854,7 +854,7 @@
 		)
 		(uuid "8c9d4d24-e1d8-598a-90af-ff77af01dd1a")
 	)
-	(text "+3V3  Always on: MCU, sensor, board F"
+	(text "+3V3  Always on, 3.398 V for the core"
 		(exclude_from_sim no)
 		(at 22.32 39.7 0)
 		(effects
@@ -865,9 +865,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "364f5156-9e93-5b0d-9821-979dec85314c")
+		(uuid "c7388416-6b89-52ed-ade1-5aae728e8978")
 	)
-	(text "+0V95  FPGA core, 0.954 V"
+	(text "+0V95  FPGA core, 0.962 V"
 		(exclude_from_sim no)
 		(at 118.84 39.7 0)
 		(effects
@@ -878,9 +878,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "87c109ca-11de-5659-90d7-bf419fa74326")
+		(uuid "d6e206db-02f3-5cce-a675-4c6ed7c5e445")
 	)
-	(text "+0V85  Memory PHY, 0.847 V"
+	(text "+0V85  Memory PHY, 0.853 V"
 		(exclude_from_sim no)
 		(at 215.36 39.7 0)
 		(effects
@@ -891,7 +891,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "13dc5b84-49ca-51c1-9968-ba76a3bc17ac")
+		(uuid "acea4891-793b-5d0d-b535-853b2ba754c9")
 	)
 	(text "+1V8  FPGA I/O, flash, LPDDR4 VDD1"
 		(exclude_from_sim no)
@@ -1108,6 +1108,16 @@
 	)
 	(wire
 		(pts
+			(xy 60.96 106.68) (xy 63.5 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4078f3e-9545-5d51-9e1f-19164cbd13db")
+	)
+	(wire
+		(pts
 			(xy 60.96 187.96) (xy 63.5 187.96)
 		)
 		(stroke
@@ -1195,6 +1205,16 @@
 			(type default)
 		)
 		(uuid "274cfbb0-f744-5890-be23-bae7360ec6d4")
+	)
+	(wire
+		(pts
+			(xy 71.12 106.68) (xy 73.66 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09751fe2-bda3-5b70-9a96-2e44e8b2b949")
 	)
 	(wire
 		(pts
@@ -2737,6 +2757,52 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "+3V3"
+		(shape bidirectional)
+		(at 60.96 106.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4b5d8b48-3a73-5bce-b02e-3e204294b006")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 106.68 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "FB_3V3"
+		(shape bidirectional)
+		(at 73.66 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fa5001fa-0425-5d3c-be37-ccf5e55c9a47")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 73.66 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -4834,7 +4900,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "26k1"
+		(property "Value" "0R"
 			(at 67.31 88.276 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4878,7 +4944,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2612X"
+		(property "MPN" "ERJ-2GE0R00X"
 			(at 67.31 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -5016,7 +5082,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "249k"
+		(property "Value" "10k7 0.1%"
 			(at 67.31 98.436 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5060,7 +5126,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2493X"
+		(property "MPN" "ERA-2AEB1072X"
 			(at 67.31 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5171,6 +5237,109 @@
 			(project "main-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/6d5f9f01-555f-588e-98da-8cb2cb7bbaaa"
 					(reference "#PWR4003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 67.31 106.68 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "65cefdbe-0a9a-5db4-bdaa-6d96949c432f")
+		(property "Reference" "R22"
+			(at 67.31 104.764 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Value" "49k9 0.1%"
+			(at 67.31 108.596 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 67.31 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.31 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 67.31 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RG1005P-4992-B-T5"
+			(at 67.31 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Susumu"
+			(at 67.31 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b045205b-bf86-5436-907b-2c89fde179eb")
+		)
+		(pin "2"
+			(uuid "2b104676-5ab4-5a5f-90ea-097e038084e1")
+		)
+		(instances
+			(project "main-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/6d5f9f01-555f-588e-98da-8cb2cb7bbaaa"
+					(reference "R22")
 					(unit 1)
 				)
 			)

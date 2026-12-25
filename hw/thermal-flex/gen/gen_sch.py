@@ -82,7 +82,7 @@ def flex_sheet(page):
         g.gnd(g.vert(b, x, mid[1] + 1))
         g.w((x, mid[1] + 0.5), (x + 2, mid[1] + 0.5))
         (g.lab if use == 'lab' else g.gl)(name, (x + 2, mid[1] + 0.5))
-    g.note('FLIR asks for a pull-up of 4.7 k to 10 k to 1.8 V on both.\nEach divider is 1.80 V behind 5.5 k (1.89 V at 3.46 V in),\nand is only live when the core is.', 10, 64)
+    g.note('FLIR asks for a pull-up of 4.7 k to 10 k to 1.8 V on both.\nEach divider is 1.85 V behind 5.5 k (1.89 V at 3.46 V in),\nand is only live when the core is.', 10, 64)
 
     # ---- the tail
     g.block(104, TOP, 146, 74, 'TAIL TO BOARD A',
@@ -125,7 +125,7 @@ OVERVIEW = [
     'the FPGA bank it reaches is fixed at 1.8 V.',
     '- Video: 16 bit parallel CMOS, pixel clock with a ground on each side, syncs.',
     '- Control: UART, reset, EXT_SYNC, USB 2.0 for FLIR\'s own software.',
-    '- Supply: five contacts and four core pins for 3.3 V, 0.7 A.',
+    '- Supply: five contacts and four core pins for 3.3 V, up to 1.03 A while the core\'s shutter moves.',
     '- The bench adapter (hw/thermal-adapter) does the same job on the development kit, with buffers on every signal.',
     '- Requirements, decisions and open questions: docs/thermal.md, docs/boards.md, hw/thermal-flex/README.md.',
 ]

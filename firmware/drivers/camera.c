@@ -3,10 +3,11 @@
 #include "fpga.h"
 #include "unit.h"
 
-/* Sony gives its register list only under an agreement. These registers and what they mean are public in the driver for Linux,
- * https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com. It writes about 240 more,
- * values that Sony recommends without saying why. Those come from the calibration (BLOCK_CAMERA), because they aren't ours to publish */
-enum { DEVICE = 0x1a, STANDBY = 0x3000, SHR = 0x3050, GAIN = 0x306c, ALL_COLS = 3840, ALL_ROWS = 2160, EDGE = 8 };         /* pixels beyond the picture on each side */
+/* Sony's data sheet is public (hw/sensor-board/README.md has the link), but its list of registers isn't. These ones and what they mean are public in
+ * the driver for Linux, https://patchew.org/linux/20250816055432.131912-1-will@willwhang.com/20250816055432.131912-3-will@willwhang.com. It writes
+ * about 240 more, values that Sony recommends without saying why. Those come from the calibration (BLOCK_CAMERA), because they aren't ours to publish */
+enum { DEVICE = 0x1a, STANDBY = 0x3000, SHR = 0x3050, GAIN = 0x306c, ALL_COLS = 3840, ALL_ROWS = 2160, EDGE = 8,           /* pixels beyond the picture on each side */
+       PIECE = 16 };                            /* messages, 0.1 ms on the line to the FPGA: the other camera's picture doesn't wait for this one */
 #define BYTES(v) (uint8_t)((v) & 255), (uint8_t)((v) >> 8)
 #define SAME(v) ((v) | (v) << 8)                /* the value by day in the lower eight bits, and at night in the upper ones */
 static const struct { uint16_t reg, value; } ours[] = {
@@ -61,22 +62,29 @@ static bool shape(struct camera_setup *s) {
 
 bool camera_go_on(struct camera_setup *s) {
     const unsigned n = sizeof ours / sizeof *ours;
-    for (; s->next < n; s->next++) {
-        uint8_t v = s->night ? ours[s->next].value >> 8 : ours[s->next].value & 255;
-        if (!put(s->buses, ours[s->next].reg, &v, 1)) return false;
+    if (s->next < n) {
+        for (; s->next < n; s->next++) {
+            uint8_t v = s->night ? ours[s->next].value >> 8 : ours[s->next].value & 255;
+            if (!put(s->buses, ours[s->next].reg, &v, 1)) return false;
+        }
+        return false;
     }
     if (!shape(s)) return false;
     size_t bytes;
     const uint8_t *b = unit_block(BLOCK_CAMERA, 0, &bytes);
-    for (; s->further + 3 <= bytes; s->further += 3) {
+    for (int i = 0; s->further + 3 <= bytes; s->further += 3) {
         const uint8_t *p = b + s->further;
-        if (!put(s->buses, (uint16_t)(p[0] | p[1] << 8), p + 2, 1)) return false;
+        if (i++ == PIECE || !put(s->buses, (uint16_t)(p[0] | p[1] << 8), p + 2, 1)) return false;
     }
     return true;
 }
 
 bool camera_wake(unsigned buses) {
     return put(buses, STANDBY, (uint8_t[]){0}, 1);
+}
+
+bool camera_sleep(unsigned buses) {
+    return put(buses, STANDBY, (uint8_t[]){1}, 1);
 }
 
 bool camera_expose(unsigned buses, int rows, int gain) {

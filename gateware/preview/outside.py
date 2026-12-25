@@ -40,7 +40,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 MEMORY = pathlib.Path("/dev/shm/outside")               # a second of raw pictures is 250 MB, too quick for the card
 BIG = 3856, 2180                                        # every pixel of the sensor
 SHUTTER = {1: 16500, 4: 66000}                          # µs, by for how many pictures' time the camera exposes: one while the head moves, four while it is still
-SECONDS = {1: 1.0, 4: 3.0}                              # that are recorded: 60 and 45 pictures, less the first few
+SECONDS = {1: 1.2, 4: 3.6}                              # that are recorded: 72 and 54 pictures, less those until the camera has started and is steady
 GAINS = 32, 16, 8, 4, 2, 1
 IN_LIGHT = tuple(2.0**-n for n in range(1, 11))         # below a gain of 1 it exposes for so much shorter, so that it can be tried in a lit room
 RIGHT, LESS = 211, 0.75                                 # steps above black that look right, and how far below them the gain goes up again: firmware/app/light.c
@@ -234,7 +234,11 @@ class Live(threading.Thread):
                 raw, black, self.count, self.trouble = np.empty((ROWS, stride // 2), "<u2"), self.evening.black(gain), 0, None
                 self.pairs, self.same, self.spread, self.light, self.dark = 0, *np.zeros((2, 5)), 1, self.evening.pattern(gain)
                 self.bad = None if self.dark is None else alike.stuck(self.dark)
+                unsteady = preview.UNSTEADY
                 while self.wanted.is_set() and p.stdout.readinto(raw) == raw.nbytes:
+                    if unsteady:
+                        unsteady -= 1
+                        continue
                     x = raw[:, :COLS]
                     self.take_in(x if (x[::97] & 15).any() else x >> 4, round(black))                         # the Pi 5 puts the 12 bits at the upper end of the 16
                     if self.count % 8 == 0:
@@ -349,13 +353,13 @@ def without_light(evening, live, say):
 def shows_all(gain, small):
     """Does the mode of 1928 x 1090 show as much as the one with every pixel? One maker calls it "cropped". None if it is too dark to tell."""
     raw = MEMORY / "big.raw"
-    record(raw, 4, gain, 0.8, BIG)
+    record(raw, 4, gain, 1.4, BIG)
     size = raw.stat().st_size
     wide = next((w for w in range(2 * BIG[0], 8193, 8) if size % (w * BIG[1]) == 0), None)         # bytes in a row: it is filled up
     if not wide:
         return None
-    many = min(size // (wide * BIG[1]), 8)
-    big = np.fromfile(raw, "<u2", many * BIG[1] * wide // 2).reshape(many, BIG[1], -1)[:, :, :BIG[0]].mean(0, dtype=np.float32)
+    many = min(size // (wide * BIG[1]), 8)                                                          # the last ones: at first the camera isn't steady
+    big = np.fromfile(raw, "<u2", many * BIG[1] * wide // 2, offset=size - many * BIG[1] * wide).reshape(many, BIG[1], -1)[:, :, :BIG[0]].mean(0, dtype=np.float32)
     raw.unlink()
 
     def rough(x):
@@ -383,7 +387,7 @@ def take(evening, live, say):
             say("Looking whether the small mode shows everything")
             evening.change(whole=shows_all(gain, live.mean))
         for over in SHUTTER:
-            say("Hold still, a second" if over == 1 else "Hold still, three seconds")
+            say("Hold still, a second" if over == 1 else "Hold still, four seconds")
             told = record(MEMORY / f"{over}.raw", over, gain, SECONDS[over])
             remarks += [f"{over} x: {r}" for r in told["remarks"]]
     folder = evening.at / f"{number:02d}-{re.sub(r'[^A-Za-z0-9]+', '-', s['place']).strip('-') or 'place'}-{s['lens']}-{s['number']}"

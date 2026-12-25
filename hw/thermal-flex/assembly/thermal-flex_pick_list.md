@@ -17,8 +17,8 @@ The rows are sorted for kitting and for finding a part. The parts side comes fir
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | GRM155C80J106ME11D | 10u | 0402 | Parts | C1, C2 | 2 |  |
 | 2 | GRM155R71C104KA88D | 100n | 0402 | Parts | C3 | 1 |  |
-| 3 | ERJ-2RKF1002X | 10k | 0402 | Parts | R1, R3 | 2 | Two dividers that hold UART_SIN and pin 58 at 1.80 V. Never change one alone: no core pin may see more than 1.98 V. |
-| 4 | ERJ-2RKF1202X | 12k | 0402 | Parts | R2, R4 | 2 | Two dividers that hold UART_SIN and pin 58 at 1.80 V. Never change one alone: no core pin may see more than 1.98 V. |
+| 3 | ERJ-2RKF1002X | 10k | 0402 | Parts | R1, R3 | 2 | Two dividers that hold UART_SIN and pin 58 at 1.85 V. Never change one alone: no core pin may see more than 1.98 V. |
+| 4 | ERJ-2RKF1202X | 12k | 0402 | Parts | R2, R4 | 2 | Two dividers that hold UART_SIN and pin 58 at 1.85 V. Never change one alone: no core pin may see more than 1.98 V. |
 | 5 | DF40C-80DS-0.4V(51) | Boson+ / Boson | Hirose_DF40C-80DS-0.4V_Boson | Parts | J1 | 1 | Check pin 1 against a real core before you fit it: 3.3 V belongs on pads 2, 4, 6 and 8. |
 
 No part goes on: 1 other footprint.

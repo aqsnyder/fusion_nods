@@ -204,12 +204,12 @@ To get at the core later, both pods come off first with their carrier, by four s
 
 ## How warm it gets
 
-The whole outside is the heat sink. In still air the housing stands *21 °C* and the screens *22 °C* above the air around them with a night picture, *13 and 14 °C* in a light breeze. The whole table, with
+The whole outside is the heat sink. In still air the housing and the screens stand *25 °C* above the air around them with a night picture, *15 °C* in a light breeze. The whole table, with
 what each part allows, is on [Toughness](toughness.md#cold-and-heat). It comes from a [calculation of the whole head unit](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md)
-in 2.3 million cells; a 7.8 W heater in the machined housing and a few thermocouples will replace it.
+in 2.3 million cells; a 9.3 W heater in the machined housing and a few thermocouples will replace it.
 
-- **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. Without the pads the converter for the FPGA's core was simulated at *114 °C*; 105 °C is allowed (Q-60).
-- **The cameras** give off about 1 W each. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
+- **The main board** presses five parts on the housing's ceiling through soft pads: the FPGA, the memory and three converters. Without the pads the converter for the FPGA's core was simulated at *115 °C*; 105 °C is allowed (Q-60).
+- **The cameras** give off about 1 W each, and their sensors stand *5 °C* above the housing. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
 - **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).
 
@@ -224,6 +224,7 @@ Largest effect first.
 | Clearance to helmet, mount and face | *13 mm to the brim, 2.6 mm to the nose*, from a modelled helmet on one medium head | The [printed goggle](try-on.md) on the real helmet (Q-32) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Low-light lens | 18 mm head, 30 mm from the image to its front rim, 13 g, from the maker's drawing of a shorter lens in the same series. The [two that are bought](low-light.md#the-lens) are as long, but their heads are 20 mm wide | The lens in hand (Q-34) |
+| Image sensor | 2.0 mm high, its picture 1.5 mm above the board. Sony's drawing, read since, says 2.62 ±0.2 and 0.92 ±0.1, so the camera cell gets a deeper room for it (Q-50) | The [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) |
 | Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
 | Battery socket and plug | Lengths and masses by the maker's tables, whose letters no public page explains | The maker's drawings, before the bridge and the battery tray are cut (Q-72) |
 | Temperatures | Calculated | A heater and thermocouples in the machined housing |

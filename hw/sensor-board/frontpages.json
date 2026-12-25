@@ -28,8 +28,8 @@
   "ordering": [
     "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 6 layers, 1.2 mm, ENIG, 100 ohm pairs.",
     "Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}",
-    "Parts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the glass.",
-    "Do not order without Aaron's go-ahead. Check the sensor's land pattern against Sony's package drawing first."
+    "Parts on both sides, only the sensor on top. Solder the bottom first: the sensor allows one reflow, 245 C at the glass, and no X-ray.",
+    "Do not order without Aaron's go-ahead. Lay a sensor on a bare board before one is soldered."
   ],
   "labels": {
     "J1": [

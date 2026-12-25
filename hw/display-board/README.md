@@ -16,7 +16,7 @@ screen's supplies from 5 V. When a plug is pulled while the picture runs, it tak
 | kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.4 to 1.1 nH, supply drops 1 to 14 mV. Heat: see below |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all ten cases, a pulled plug and a pulled cable among them, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 94 parts, all on the front |
-| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check. Two warnings stay: the ODB++ file also counts holes, fiducials and test points, and no interactive BOM page is made |
+| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the PCBWay package from the commit with no failed check |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: I-PEX offers a 3D model of J1 but no KiCad footprint, so its pads are drawn from the maker's drawing |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -125,6 +125,9 @@ The converters lose about *0.5 W* on an all-white picture at full brightness, 0.
 | 40 % average picture, still air at 40 C | 69 C |
 | All white without end, still air at 40 C | 86 C |
 | All white without end, soft pads on the back to a pod at 64 C (24 C above still air, *estimate*) | 81 C |
+
+The [calculation of the whole goggle](../../mechanical/heat/README.md) came later. It puts the pods *24 C* above still air with a night picture and *32 C* with an all-white one, so the
+last case would be *8 C* warmer. Before that the firmware dims the screens.
 
 The screen's aluminium carrier has three ribs that press soft pads (t-Global TG-A6200, 0.8 mm squeezed) on the bare back,
 behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.7 W/K*. The case takes a seventh of that,

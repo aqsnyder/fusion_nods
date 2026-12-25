@@ -8,7 +8,7 @@
 #define FPGA_FRAME 0x00001u
 /* Clock of the frame at which the cameras begin. 22 bits, starts as 0 */
 #define FPGA_CAM_AT 0x00002u
-/* Clock at which the thermal core's sync rises. 22 bits, starts as 0 */
+/* Clock at which the thermal core's sync rises. It may be changed at any moment: a new value is taken over when the next sync is over, and for half a frame after each there is no other. 22 bits, starts as 0 */
 #define FPGA_HEAT_AT 0x00003u
 /* Clock at which the left screen's frame begins. 22 bits, starts as 0 */
 #define FPGA_SCR_LEFT 0x00004u
@@ -18,6 +18,8 @@
 #define FPGA_CAM_ROW 0x00006u
 /* Rows of the cameras' pictures that are kept: a multiple of 16, at most 2160. By day the cameras send one more above and below, and at night, when they add 2 x 2 pixels, half as many and two more. 12 bits, starts as 2160 */
 #define FPGA_CAM_ROWS 0x0002eu
+/* What is left out of the cameras' pictures. An IMX585 sends a margin round its picture: by day 12 rows above and 8 columns on the left, with 2 x 2 pixels added up 6 and 4, and less with a window of its rows. Bits 3 to 0: rows before the one above the picture. Bits 5 and 4: groups of four columns. The margins below and on the right are left out by themselves. Bits 9 to 6: pictures after the start of a camera, 14 at most, that only the light meter sees, because they aren't steady yet. 10 bits, starts as 0x22b */
+#define FPGA_CAM_SKIP 0x00030u
 /* Clocks in a screen row. 12 bits, starts as 1387 */
 #define FPGA_SCR_ROW 0x00007u
 /* Rows that the screens leave out above, and as many below: a multiple of 8. They show 1760 less twice as many. A camera lens that draws large shows less of the view, and then fewer rows, each of them drawn more slowly, keep step with the camera. 8 bits, starts as 0 */
@@ -42,6 +44,8 @@
 #define FPGA_AGC_SHIFT 0x0000fu
 /* The outline goes round what is as hot as this. 8 bits, starts as 200 */
 #define FPGA_LIMIT 0x00010u
+/* 1: the thermal core sends 320 x 256 pixels, as the one that stands in on the bench does, and not 640 x 512. Of these smaller rows the FPGA keeps the newest 204 instead of 96, and each pixel counts four times for PLATEAU and EVEN, so that both can stay as they are. 1 bits, starts as 0 */
+#define FPGA_CORE_320 0x00031u
 /* Radius of the round field in red, in screen pixels. Outside it the screen stays dark: nothing there reaches the eye but stray light. 11 bits, starts as 1250 */
 #define FPGA_REACH_RED 0x00015u
 /* The same in green. 11 bits, starts as 1240 */
@@ -98,6 +102,8 @@
 #define FPGA_I2C_QUARTER 0x0002cu
 /* Longer exposures at night while the head holds still. Bit 4, and the lower 4 bits of a picture's number: the cameras get no sync for this picture and go on exposing, and the noise reduction shows what it knows already. One such picture before each that the cameras send makes them expose for two pictures, three in a row for four. The FPGA takes the length into account by itself, so brightness and the other registers stay as they are. It sends the sync all the same while there is nothing to show, and after three pictures without. 5 bits, starts as 0 */
 #define FPGA_HOLD 0x0002du
+/* All of their addresses are below this */
+#define FPGA_REGISTERS 0x00032u
 
 /* When read, the same addresses hold something else */
 /* Frames drawn on the left screen */
@@ -122,6 +128,16 @@
 #define FPGA_READ_I2C_READ 0x00009u
 /* Bytes that nobody acknowledged, 8 bits for each bus, the left camera's lowest */
 #define FPGA_READ_I2C_REFUSED 0x0000au
+/* Bits 11 to 0: rows with pixels that the left camera sent between the last two syncs. An IMX585 sends 2180 by day and 1090 with 2 x 2 pixels added up, or as many as its window has, and none for a picture during which it exposes. Bits 31 to 12: the clock of the frame at which the first of them came, divided by 4 */
+#define FPGA_READ_SENT_LEFT 0x0000bu
+/* The same on the right */
+#define FPGA_READ_SENT_RIGHT 0x0000cu
+/* How the left camera says that it took its newest picture, in the row that it sends before it. Bits 19 to 0: its register SHR0, the rows of the frame in which it didn't expose. Bits 20 and 21: it read the columns and the rows the other way round. Bits 23 and 22: ADDMODE, 1 for 2 x 2 pixels. Bits 28 to 24: WINMODE, 4 for a window */
+#define FPGA_READ_TAKEN_LEFT 0x0000du
+/* The same on the right */
+#define FPGA_READ_TAKEN_RIGHT 0x0000eu
+/* When the thermal core's newest picture came. Bits 31 to 12: the clock of the frame at which its first pixel did, divided by 4. Bits 11 to 0: rows of the picture before it, 512 or 256. A core with two more has its telemetry on */
+#define FPGA_READ_CORE_SENT 0x0000fu
 
 /* Table of each eyepiece: bit 13 is the eye, bits 12 to 1 the point (red, green, blue; 29 rows of 41 points), bit 0 is 0 for the column and 1 for the row. 12.8, counted from 256. 20 bits */
 #define FPGA_LENS 0x10000u
@@ -142,7 +158,8 @@
 /* Queue for the I2C lines; every word written here goes to its end. Bits 15 to 12 are the buses it goes to (right screen, left screen, right camera, left camera), 11 begins with a start, 10 ends with a stop, 9 reads a byte, 8 declines more of them (for the last one that is read), 7 to 0 the byte to send. 16 bits */
 #define FPGA_I2C 0x90000u
 
-/* Columns that it keeps of a camera's 3840, as in gateware/rtl/common/goggle_pkg.sv */
+/* As in gateware/rtl/common/goggle_pkg.sv: columns that it keeps of a camera's 3840, and rows from the cameras' sync to the first one that they send */
 #define FPGA_CAM_COLS 3456u
+#define FPGA_CAM_FIRST 38u
 
 #endif

@@ -14,15 +14,15 @@ Placeholder models: D1 (150060GS75000): a green LED, about 3.0 V at 5 mA; FB1 (B
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| On, a load step, off | highest at `+3V3_BOSON` from start s to 0.00115 s | 74.9 mV | at most 0.33 | same | ✓ |
-| On, a load step, off | lowest at `+3V3_BOSON` from 0.0021 s to 0.0099 s | 3.25 V | at least 3.14 | same | ✓ |
-| On, a load step, off | highest at `+3V3_BOSON` | 3.31 V | at most 3.46 | same | ✓ |
+| On, a load step, off | highest at `+3V3_BOSON` from start s to 0.00115 s | 78 mV | at most 0.33 | +4.2 % | ✓ |
+| On, a load step, off | lowest at `+3V3_BOSON` from 0.0021 s to 0.0099 s | 3.29 V | at least 3.17 | +1.4 % | ✓ |
+| On, a load step, off | highest at `+3V3_BOSON` | 3.38 V | at most 3.46 | +2.1 % | ✓ |
 | On, a load step, off | lowest at `+1V8` from 0.0021 s to 0.0099 s | 1.83 V | at least 1.71 | same | ✓ |
-| On, a load step, off | highest at `+1V8` | 1.91 V | at most 1.98 | same | ✓ |
-| On, a load step, off | final value at `+3V3_BOSON` | 4.61 µV | at most 0.3 | same | ✓ |
+| On, a load step, off | highest at `+1V8` | 1.9 V | at most 1.98 | -0.1 % | ✓ |
+| On, a load step, off | final value at `+3V3_BOSON` | 4 µV | at most 0.3 | -13.3 % | ✓ |
 | On, a load step, off | final value at `+1V8` | 1.37 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-24 11:03 UTC (the schematic changed since).
+5 results moved since the record of 2026-12-24 11:08 UTC (the schematic and the sidecar changed since).
 
 ## On, a load step, off
 
@@ -34,12 +34,12 @@ A transient run from 0 to 20 ms.
 
 | Measure | Result | Limit |  |
 |---|---|---|---|
-| highest at `+3V3_BOSON` from start s to 0.00115 s | 74.9 mV | at most 0.33 | ✓ |
-| lowest at `+3V3_BOSON` from 0.0021 s to 0.0099 s | 3.25 V | at least 3.14 | ✓ |
-| highest at `+3V3_BOSON` | 3.31 V | at most 3.46 | ✓ |
+| highest at `+3V3_BOSON` from start s to 0.00115 s | 78 mV | at most 0.33 | ✓ |
+| lowest at `+3V3_BOSON` from 0.0021 s to 0.0099 s | 3.29 V | at least 3.17 | ✓ |
+| highest at `+3V3_BOSON` | 3.38 V | at most 3.46 | ✓ |
 | lowest at `+1V8` from 0.0021 s to 0.0099 s | 1.83 V | at least 1.71 | ✓ |
-| highest at `+1V8` | 1.91 V | at most 1.98 | ✓ |
-| final value at `+3V3_BOSON` | 4.61 µV | at most 0.3 | ✓ |
+| highest at `+1V8` | 1.9 V | at most 1.98 | ✓ |
+| final value at `+3V3_BOSON` | 4 µV | at most 0.3 | ✓ |
 | final value at `+1V8` | 1.37 nV | at most 0.3 | ✓ |
 
 ## The circuit
@@ -49,7 +49,7 @@ A transient run from 0 to 20 ms.
 | Parts simulated | 29 |
 | Left out | none |
 | Sheets | – |
-| Nets held by sources | `+3V3` = 3.32, `CORE_EN` = PULSE(0 3 1m 1u 1u 9m 100m) |
+| Nets held by sources | `+3V3` = 3.398, `CORE_EN` = PULSE(0 3 1m 1u 1u 9m 100m) |
 | Nets shared with parts outside, left open | `+1V8`, `+3V3_CORE`, `/Boson core/BOSON_GPIO2`, `BOSON_EXT_SYNC`, `BOSON_RESET_N`, `BOSON_UART_SIN`, `BOSON_UART_SOUT`, `CMOS_D0`, `CMOS_D1`, `CMOS_D10`, `CMOS_D11`, `CMOS_D12`, `CMOS_D13`, `CMOS_D14`, `CMOS_D15`, `CMOS_D2`, `CMOS_D3`, `CMOS_D4`, `CMOS_D5`, `CMOS_D6`, `CMOS_D7`, `CMOS_D8`, `CMOS_D9`, `CMOS_HSYNC`, `CMOS_PCLK`, `CMOS_VALID`, `CMOS_VSYNC`, `Net-(J1A-USB_VBUS)`, `Net-(JP3-B)`, `USB_D_N`, `USB_D_P` |
 | Values changed | C9 = 0.7u, C11 = 15u, C12 = 6u, C13 = 0.7u, C14 = 0.8u, C15 = 6u, C16 = 0.7u |
 | ngspice mode | `ngbehavior=psa`, for vendor models written for PSpice |
@@ -91,14 +91,14 @@ A transient run from 0 to 20 ms.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `f60eb8ae62975da3…` |
-| Schematic commit | `9a7930035a2c` |
+| Schematic checksum (SHA-256, all sheets) | `2cfa75b014933dce…` |
+| Schematic commit | `d576b3b66d17` |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `e33266b804cc9aa4…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 11:08 UTC |
+| Run at | 2026-12-25 00:24 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

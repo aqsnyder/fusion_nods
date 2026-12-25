@@ -38,7 +38,7 @@ NIGHT_FILTER = 64                                       # softens the steps betw
 SCREEN_ROWS = 2560                                      # that a screen has. It shows the middle ones
 MESSAGE = 32                                            # bytes in one to the screen, at most: fpga_say in drivers/fpga.c takes 38
 # The firmware sets these by itself
-OURS = {"CTRL", "GAIN", "HEAT_LEFT", "HEAT_RIGHT", "SIGN_A", "SIGN_B", "LINES", "IRQ_AT", "FLOOD_ON", "SPOT_ON", "HOLD",
+OURS = {"CTRL", "HEAT_AT", "GAIN", "HEAT_LEFT", "HEAT_RIGHT", "SIGN_A", "SIGN_B", "LINES", "IRQ_AT", "FLOOD_ON", "SPOT_ON", "HOLD",
         "NR_MOST", "NR_TIME_SHOT", "NR_TIME_READ", "NR_SPACE_SHOT", "NR_SPACE_READ", "NR_LIFT"}
 
 
@@ -54,9 +54,9 @@ def read(files):
 def optics(t):
     """The goggle as gateware/model/goggle.py knows it."""
     cams, thermal, eyes = [t["camera_left"], t["camera_right"]], t["thermal"], t.get("eyepieces", {})
-    by_its_sheet = g.lens(*g.LENSES[t["cameras"]["lens"]])
+    by_its_sheet, core = g.lens(*g.LENSES[t["cameras"]["lens"]]), g.Core(*g.CORES[thermal["core"]], *thermal["lens"])
     made = g.Unit([c["turn"] for c in cams], [c["off"] for c in cams], thermal["turn"], thermal["off"], thermal["distance"], [c.get("bend", by_its_sheet) for c in cams],
-                  thermal.get("bend", g.STRAIGHT), eyes.get("fringe", ((0, 0), (0, 0))), eyes.get("bright", (1, 1)))
+                  thermal.get("bend", g.STRAIGHT), eyes.get("fringe", ((0, 0), (0, 0))), eyes.get("bright", (1, 1)), core=core)
     tables.choose(made)
     return made
 
@@ -77,14 +77,14 @@ bright = {n(goggle.bright)}
 """
 
 
-def unit(t, goggle):
-    """struct unit in app/unit.h."""
+def unit(t, goggle, due):
+    """struct unit in app/unit.h. due: when the thermal core's first pixel is, by day and at night."""
     rad = np.radians
-    near = g.THM_K * np.degrees(0.031)                  # the core stands 31 mm from each camera
-    return struct.pack("<9ff f3f f2f4f40f I2ff 2f 2f 2f".replace(" ", ""), *np.ravel(t["imu"]["axes"]), t["imu"]["scale"], t["imu"]["late_us"], *rad(t["imu"]["zero"]),
+    near = goggle.core.k * np.degrees(0.031)            # the core stands 31 mm from each camera
+    return struct.pack("<9ff f3f f2f4f40f I2ff 2f3I 2f 2f".replace(" ", ""), *np.ravel(t["imu"]["axes"]), t["imu"]["scale"], t["imu"]["late_us"], *rad(t["imu"]["zero"]),
                        np.degrees(g.CAM_K), *rad(goggle.cam_turn), *rad(goggle.cam_off).ravel(), *rad(goggle.cam_bend).ravel(),
                        t["cameras"]["turn_columns_round"] | t["cameras"]["turn_rows_round"] << 1, t["cameras"]["day_steps"], t["cameras"]["night_steps"],
-                       t["cameras"]["night_noise"], near, goggle.distance, t["screens"]["warmer"], t["screens"]["most"], *goggle.bright)
+                       t["cameras"]["night_noise"], near, goggle.distance, *due, round(goggle.core.first * g.CLOCK), t["screens"]["warmer"], t["screens"]["most"], *goggle.bright)
 
 
 def runs(words):
@@ -100,18 +100,19 @@ def runs(words):
 
 
 def fpga(t, goggle):
-    """What day and night have in common, what is only right by day, and at night."""
+    """What day and night have in common, what is only right by day, and at night. And when the thermal core's first pixel is due by day and at night."""
     sign = signs.picture(), signs.registers(t["signs"]["off"], t["signs"]["line_off"], light=t["signs"]["light"])
     keep = {int(r["address"], 0): n for n, r in tables.REGS.items() if n not in OURS}
-    made = []
+    made, due = [], []
     for half in (False, True):
-        words, _ = tables.make(goggle, half=half, smooth=NIGHT_FILTER * half, noise=calm.settings() if half else None, sign=sign)
+        words, about = tables.make(goggle, half=half, smooth=NIGHT_FILTER * half, noise=calm.settings() if half else None, sign=sign)
+        due.append(about["heat_due"])
         w = {a: tables.START[n] for a, n in keep.items()} | {int(a): int(v) for a, v in words}
         made.append({a: v for a, v in w.items() if a in keep or (a >= 0x10000 and a >> 16 not in (tables.TABLE["FUSION"] >> 16, tables.TABLE["SIGNS"] >> 16))})
     hot = int(tables.REGS["HOT"]["address"], 0)             # at night the firmware sets it by itself, and has to get the day's back
     del made[1][hot]
     both = {a: v for a, v in made[0].items() if made[1].get(a) == v}
-    return [both] + [{a: v for a, v in m.items() if a not in both} for m in made]
+    return [both] + [{a: v for a, v in m.items() if a not in both} for m in made], due
 
 
 def filled(messages, goggle):
@@ -140,8 +141,9 @@ def played(messages):
 def image(files, private):
     t = read(files)
     goggle = optics(t)
-    blocks = [(UNIT, 0, unit(t, goggle))]
-    blocks += [(WORDS, i, runs(w.items())) for i, w in zip((COMMON, DAY, NIGHT), fpga(t, goggle))]
+    words, due = fpga(t, goggle)
+    blocks = [(UNIT, 0, unit(t, goggle, due))]
+    blocks += [(WORDS, i, runs(w.items())) for i, w in zip((COMMON, DAY, NIGHT), words)]
     blocks += [(FUSION, i, tables.fusion_table(m).astype("<u2").tobytes()) for i, m in enumerate(tables.MODES)]
     screen, camera = private / "screen.toml", private / "camera.csv"
     if screen.exists():

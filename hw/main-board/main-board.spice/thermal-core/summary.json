@@ -1,0 +1,156 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2026-12-25T00:33:03Z",
+ "schematic": {
+  "file": "main-board.kicad_sch",
+  "sha256": "c921cb2e8258d6fd78837030d6cff342b33642fd28c494c9563ab458c6d5f7d1",
+  "files": [
+   "main-board.kicad_sch",
+   "banks.kicad_sch",
+   "memory.kicad_sch",
+   "mipi.kicad_sch",
+   "config.kicad_sch",
+   "converters.kicad_sch",
+   "control.kicad_sch",
+   "switches.kicad_sch",
+   "input.kicad_sch",
+   "testpads.kicad_sch",
+   "supplies.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch",
+   "cables.kicad_sch"
+  ],
+  "git": {
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "main-board.spice.toml",
+  "sha256": "392f1bcffb6bfcfcb1f162609d4a9e7df680f0aa591728aa1d391271498e5b9f"
+ },
+ "models_sha256": "19b887c67c72c38f636f8c59f2a2eda1a50852eb0e4b982307bbc827c5567281",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run main-board.kicad_sch",
+ "circuit": "Thermal core",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C8",
+  "C9",
+  "C10",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "FB1",
+  "R20",
+  "R21",
+  "R22",
+  "U6",
+  "U17"
+ ],
+ "models": {
+  "FB1": "BLM18KG260TN1D",
+  "U6": "TPSM82903SISR",
+  "U17": "TPS22918DBVR"
+ },
+ "placeholders": {
+  "FB1": "the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table",
+  "U6": "averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors",
+  "U17": "load switch from its data sheet: ON 1.0 V, 53 mohm, 25 ohm discharge, and the rise that table 2 gives for 3.3 V: 0.60 us/V for each pF at CT and 41 us/V besides"
+ },
+ "left_out": {},
+ "boundary": [
+  "+3V3",
+  "+3V3_CORE"
+ ],
+ "nodes": {
+  "CORE_CT": "n_CORE_CT",
+  "3V3_CORE_SW": "n_3V3_CORE_SW",
+  "+3V3_CORE": "n_3V3_CORE",
+  "VIN_SYS": "n_VIN_SYS",
+  "+3V3": "n_3V3",
+  "SS_3V3": "n_SS_3V3",
+  "FB1_1_layout": "n_FB1_1_layout",
+  "FB1_1_layout_r": "n_FB1_1_layout_r",
+  "CFG_3V3": "n_CFG_3V3",
+  "FB_3V3": "n_FB_3V3",
+  "unconnected-(U6-PG-Pad6)": "n_unconnected_U6_PG_Pad6",
+  "U17_1_layout": "n_U17_1_layout",
+  "U17_1_layout_r": "n_U17_1_layout_r",
+  "CORE_ON": "n_CORE_ON"
+ },
+ "analyses": [
+  {
+   "name": "On, the shutter, off",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "+3V3_CORE",
+     "measure": "max",
+     "to": 0.00602,
+     "max": 0.33,
+     "value": 0.079752828,
+     "unit": "V",
+     "passed": true,
+     "since": "changed"
+    },
+    {
+     "probe": "+3V3_CORE",
+     "measure": "min",
+     "from": 0.00702,
+     "to": 0.0159,
+     "min": 3.25,
+     "value": 3.30969783,
+     "unit": "V",
+     "passed": true,
+     "since": "changed"
+    },
+    {
+     "probe": "+3V3_CORE",
+     "measure": "max",
+     "max": 3.46,
+     "value": 3.35968518,
+     "unit": "V",
+     "passed": true,
+     "since": "changed"
+    },
+    {
+     "probe": "+3V3",
+     "measure": "min",
+     "from": 0.006,
+     "min": 3.36,
+     "value": 3.39372689,
+     "unit": "V",
+     "passed": true,
+     "since": "changed"
+    },
+    {
+     "probe": "+3V3_CORE",
+     "measure": "final",
+     "max": 0.3,
+     "value": 7.93689312e-05,
+     "unit": "V",
+     "passed": true,
+     "since": "changed"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2026-12-25T00:19:26Z",
+  "changed": [
+   "the schematic",
+   "the models"
+  ],
+  "moved": 5
+ }
+}

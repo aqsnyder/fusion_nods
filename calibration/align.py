@@ -442,12 +442,12 @@ class Photographs:
         self.fringe[e] = {n: [self._appears(e, p + apart[n][c] - own[n][c])[0] for c in (0, 1)] for n, p in good.items()}
 
     def _warmth(self, e, found):
-        lies, rim = self._lies(e, "core"), 10 + SETUP["board"]["dot"] / SETUP["board"]["distance"] * 9.2 / 0.012 / 2          # the core's picture fades out towards its edges
+        lies, rim = self._lies(e, "core"), 10 + SETUP["board"]["dot"] / SETUP["board"]["distance"] * self.unit.core.focal / 0.012 / 2       # the core's picture fades out towards its edges
         self.heat[e] = {}
         for n, p in found.items():
             a = self._appears(e, p)[0]
             u, v = self.unit.thermal(e, *a - self.screens[e])
-            if n in lies and self._whole(e, a) and rim < u < g.THM_COLS - rim and rim < v < g.THM_ROWS - rim:
+            if n in lies and self._whole(e, a) and rim < u < self.unit.core.cols - rim and rim < v < self.unit.core.rows - rim:
                 self.heat[e][n] = lies[n] + [self.unit.near(e), 0], a                # as if it were as far away as the goggle is set to
 
     def errors(self):
@@ -459,11 +459,11 @@ class Photographs:
 
 def aligned(unit, photos):
     """The goggle's data as the photographs say that they should be."""
-    new = g.Unit(unit.cam_turn, unit.cam_off, unit.thm_turn, unit.thm_off, unit.distance, unit.cam_bend, unit.thm_bend, unit.fringe, unit.bright)
+    new = g.Unit(unit.cam_turn, unit.cam_off, unit.thm_turn, unit.thm_off, unit.distance, unit.cam_bend, unit.thm_bend, unit.fringe, unit.bright, core=unit.core)
     parts = "cam_turn", "cam_off", "cam_bend", "thm_turn", "thm_off", "thm_bend", "fringe", "bright"
     for name in parts:
         setattr(new, name, getattr(new, name).copy())
-    straight = g.Unit(0, (0, 0), 0, (0, 0), cam_bend=g.STRAIGHT, whole=unit.whole, skip=unit.skip, pause=unit.pause)
+    straight = g.Unit(0, (0, 0), 0, (0, 0), cam_bend=g.STRAIGHT, whole=unit.whole, skip=unit.skip, pause=unit.pause, core=unit.core)
     for e in photos.eyes:
         middle = photos.screens[e]                                              # all directions in the goggle's data are counted from there
         true, seen = (np.array([d[i] for d in photos.light[e].values()]) - middle for i in (0, 1))

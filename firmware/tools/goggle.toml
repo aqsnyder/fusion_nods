@@ -26,6 +26,8 @@ turn = -0.3
 off = [-0.20, 0.12]
 
 [thermal]
+core = "Boson+ 640"             # one of CORES in gateware/model/goggle.py
+lens = [9.2, 49.9]              # mm, and degrees that it shows from side to side, both as FLIR lists them
 turn = 0.6
 off = [0.30, -0.25]
 distance = 100                  # metres for which heat and picture agree without the near setting

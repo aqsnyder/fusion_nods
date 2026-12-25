@@ -15,7 +15,7 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 
 | Row | Part number | Value | Package | Side | References | Quantity | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | IMX585AAMJ1-C | IMX585-AAMJ1 | Sony_LGA-122_20x16.8mm_P1.5mm | Top | U1 | 1 | One reflow only, cover glass 245 °C at most. Leave the tape on the glass. |
+| 1 | IMX585AAMJ1-C | IMX585-AAMJ1 | Sony_LGA-122_20x16.8mm_P1.5mm | Top | U1 | 1 | One reflow only, within 72 hours of opening its bag: peak 240 ±5 °C, 10 to 30 s above 230 °C. No X-ray, it can damage the sensor. Leave the tape on the glass. |
 | 2 | GRM155Z71A105KE01D | 1u | 0402 | Bottom | C1-C3, C50, C54, C60, C67, C68, C70 | 9 |  |
 | 3 | GRM155C80J475MEAAD | 4u7 | 0402 | Bottom | C4 | 1 |  |
 | 4 | GRM155C80J106ME11D | 10u 6.3V | 0402 | Bottom | C10, C15, C18, C20, C22, C30, C31, C69 | 8 |  |

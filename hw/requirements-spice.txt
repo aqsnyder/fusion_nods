@@ -3,5 +3,5 @@
 #   pip install -r hw/requirements-tools.txt
 #   pip install --no-deps -r hw/requirements-spice.txt
 # It also needs ngspice (apt install ngspice).
-kicad-spice @ git+https://github.com/aqsnyder/kicad-spice@ba59f1aef679c807eaef1bef42a42f7f2dbaa518
+kicad-spice @ git+https://github.com/aqsnyder/kicad-spice@4daf7fee07ca58d43d23eb42534f424b6ecf752a
 pypdfium2==5.16.0

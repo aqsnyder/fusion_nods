@@ -19,38 +19,38 @@ port = "U1:6-4"
 path = ["C5:2-1"]
 
 [rails]
-temp_C = 60                                        # copper near the buck with the core at 0.7 A (heat case below)
+temp_C = 60                                        # copper near the buck (heat case below)
 
-# Currents. The core takes about 0.3 A at 3.3 V; 0.7 A is the figure every board of the goggle is built for, its shutter
-# included. The 1.8 V rail: *30 mA* for the buffers at 27 MHz into the host's inputs. Together 0.75 A at 3.3 V, which is
-# 0.55 A at 5 V with the buck at 90 %.
+# Currents. The core takes 0.48 A at the most, and 1.03 A while its shutter moves (FLIR's data sheet, table 21). The 1.8 V
+# rail: *30 mA* for the buffers at 27 MHz into the host's inputs. Together 1.06 A at 3.4 V, which is 0.80 A at 5 V with the
+# buck at 90 %.
 
 [[rail]]
 name = "VBUS: USB-C to the source jumper"
 from = ["J3:A4", "J3:A9", "J3:B4", "J3:B9"]
 to = ["JP1:1"]
-current_A = 0.55
+current_A = 0.80
 max_drop_mV = 15
 
 [[rail]]
 name = "+5V_HOST: Efinix's card to the source jumper"        # the long way: J2's pin 3 is at the other end of the board
 from = ["J2:3"]
 to = ["JP1:3"]
-current_A = 0.55
-max_drop_mV = 60
+current_A = 0.80
+max_drop_mV = 80
 
 [[rail]]
 name = "5 V in: source jumper to the eFuse"
 from = ["JP1:2"]
 to = ["U4:6"]
-current_A = 0.55
+current_A = 0.80
 max_drop_mV = 15
 
 [[rail]]
 name = "+5V: eFuse to the buck"
 from = ["U4:1"]
 to = ["U1:6"]
-current_A = 0.55
+current_A = 0.80
 max_drop_mV = 10
 mesh = 0.125
 
@@ -58,33 +58,33 @@ mesh = 0.125
 name = "+3V3: inductor to the core switch"
 from = ["L1:2"]
 to = ["U2:1"]
-current_A = 0.75
+current_A = 1.06
 max_drop_mV = 10
 
 [[rail]]
 name = "+3V3_CORE: core switch to the current jumper and the 1.8 V regulator"
 from = ["U2:6"]
-loads = { "JP4:1" = 0.7, "U3:1" = 0.03 }
+loads = { "JP4:1" = 1.03, "U3:1" = 0.03 }
 max_drop_mV = 10
 
 [[rail]]
 name = "Current jumper to the ferrite bead"
 from = ["JP4:2"]
 to = ["FB1:1"]
-current_A = 0.7
+current_A = 1.03
 max_drop_mV = 10
 
 [[rail]]
 name = "+3V3_BOSON: ferrite bead to the core's four supply pins"
 from = ["FB1:2"]
-loads = { "J1:2" = 0.175, "J1:4" = 0.175, "J1:6" = 0.175, "J1:8" = 0.175 }
+loads = { "J1:2" = 0.2575, "J1:4" = 0.2575, "J1:6" = 0.2575, "J1:8" = 0.2575 }
 max_drop_mV = 15
 
 [[rail]]
 name = "GND: the core's return to the buck"
 from = ["J1:1", "J1:3", "J1:5", "J1:7"]
 to = ["U1:4"]
-current_A = 0.7
+current_A = 1.03
 max_drop_mV = 10
 mesh = 0.125
 
@@ -131,6 +131,8 @@ max_listed = 0
 [thermal]
 mesh = 0.5
 
+# All the time, and so more than there will be: a hot core takes 0.45 A on average. The copper's own heat is counted at the
+# currents above, with the shutter moving
 [[heat]]
 name = "Core at 0.7 A, on the bench at 30 C"
 watts = { "U1" = 0.25, "L1" = 0.03, "U4" = 0.02, "U2" = 0.03, "U3" = 0.05 }

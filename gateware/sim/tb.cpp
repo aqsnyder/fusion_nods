@@ -2,14 +2,18 @@
 // to the second for the FPGA and 27 million for the thermal core.
 //
 //   tb --cfg words.bin --left camera.raw --right camera.raw --heat thermal.raw --frames 3 --out screens.raw --log log.txt
-//      [--then words.bin]... [--lost 5] [--half 1] [--shifts words.bin [--hold 4]...] [--rows 2160 --row 1100 --frame 2475000] [--skip 0]
+//      [--then words.bin]... [--lost 5] [--gone 5] [--half 1] [--shifts words.bin [--hold 4]...] [--rows 2160 --row 1100 --frame 2475000] [--skip 0]
+//      [--core 640,512,750,88,162000 [--shakes 2430]]
 //
-// A camera answers the sync with 2162 rows of 3840 pixels, the first and the last of them beyond the picture, or with as many as --rows
-// says and two more; --row and --frame are the clocks of a row and of a frame. The screens show 1760 rows, or as many less above and below
-// as --skip says. The thermal core answers
-// with 512 rows of 640, delayed as in its data sheet; from frame `lost` on it no longer does. Frame number `frames` is written out,
-// and when each row went in and came out. For each `then` the words are written during the pause after a frame, as when the wearer
-// chooses another picture, and the frame after it is written out as well. With --half the cameras add 2 x 2 pixels: 1082 rows of 1920.
+// A camera answers the sync as an IMX585 does, with all that it sends besides the picture (link.h). Its file holds 2162 rows of 3840 pixels, the
+// first and the last of them beyond the picture, or as many as --rows says and two more; --row and --frame are the clocks of a row and of a frame.
+// The left one's link pauses for a clock after every ten groups, the right one's never. In picture `gone` the left camera doesn't answer.
+// The screens show 1760 rows, or as many less above and below as --skip says. The thermal core answers with 512 rows of 640, delayed as in its
+// data sheet; from frame `lost` on it no longer does. --core describes another one: columns, rows, clocks in a row, empty rows between two
+// pictures, and clocks from the sync to the first of these, all of 27 MHz. With --shakes its pictures come by turns so many clocks too early and too late.
+// Frame number `frames` is written out, and when each row went in and came out. For each
+// `then` the words are written during the pause after a frame, as when the wearer chooses another picture, and the frame after it is written
+// out as well. With --half the cameras add 2 x 2 pixels: 1082 rows of 1920.
 // A camera's file may hold several pictures, which come one after the other; the last one stays. --shifts holds 2 x 135 words for each
 // picture that is shown, how far every tile has moved, and they are written shortly before the picture begins. --hold is the number of a
 // picture for which the cameras are to get no sync, so that they go on exposing: that is written with them.
@@ -23,12 +27,12 @@
 
 #include "../../firmware/include/fpga_regs.h"
 #include "Vgoggle.h"
+#include "link.h"
 #include "memory.h"
 #include "verilated.h"
 
-static const int CAM_COLS = 3840, CAM_FIRST = 24;
-static const int THM_COLS = 640, THM_ROWS = 512, THM_LINE = 750, THM_BLANK = 88;
-static const int THM_DELAY = 162000;                    // clocks of 27 MHz, 6 ms, from the sync to the start of its picture
+static const int CAM_COLS = 3840;
+struct Core { int cols = 640, rows = 512, line = 750, blank = 88, wait = 162000; };
 static const int SCR_COLS = 2560, SCR_ROWS = 1760;
 
 template <class T> static std::vector<T> load(const char *name, size_t want) {
@@ -63,7 +67,8 @@ struct Rows {
 struct Camera {
   std::vector<uint16_t> px;
   int pictures = 0, now = -1;                           // in the file, and which one of them comes
-  int64_t start = -1;                                   // clock of its first row
+  int64_t start = -1;                                   // the clock in which its sync fell
+  Link link;
   Rows in{0};
 };
 
@@ -71,27 +76,33 @@ int main(int argc, char **argv) {
   std::string name[2], hot, out, log, moved;
   std::vector<std::string> cfg;
   std::vector<int> holds;
-  int frames = 3, lost = 1 << 30, half = 0, cam_rows = 2160, cam_row = 1100, frame = 2475000, skip = 0;
+  Core core;
+  int frames = 3, lost = 1 << 30, gone = 1 << 30, half = 0, shakes = 0, cam_rows = 2160, cam_row = 1100, frame = 2475000, skip = 0;
   for (int i = 1; i + 1 < argc; i += 2) {
     std::string k = argv[i], v = argv[i + 1];
     if (k == "--cfg" || k == "--then") cfg.push_back(v); else if (k == "--left") name[0] = v; else if (k == "--right") name[1] = v;
     else if (k == "--heat") hot = v; else if (k == "--frames") frames = atoi(v.c_str()); else if (k == "--out") out = v;
     else if (k == "--log") log = v; else if (k == "--lost") lost = atoi(v.c_str());
+    else if (k == "--gone") gone = atoi(v.c_str());
     else if (k == "--half") half = atoi(v.c_str()); else if (k == "--shifts") moved = v; else if (k == "--hold") holds.push_back(atoi(v.c_str()));
     else if (k == "--rows") cam_rows = atoi(v.c_str()); else if (k == "--row") cam_row = atoi(v.c_str()); else if (k == "--frame") frame = atoi(v.c_str());
-    else if (k == "--skip") skip = atoi(v.c_str());
+    else if (k == "--skip") skip = atoi(v.c_str()); else if (k == "--shakes") shakes = atoi(v.c_str());
+    else if (k == "--core") {
+      if (sscanf(v.c_str(), "%d,%d,%d,%d,%d", &core.cols, &core.rows, &core.line, &core.blank, &core.wait) != 5) return 1;
+    }
     else { fprintf(stderr, "what is %s?\n", k.c_str()); return 1; }
   }
   std::vector<std::vector<uint32_t>> words;
   for (auto &c : cfg) words.push_back(load<uint32_t>(c.c_str(), 0));
   const int last = frames + int(cfg.size()) - 1, below = SCR_ROWS - skip;       // the first row that the screens don't show any more
   Camera cam[2];
-  const int cols = half ? CAM_COLS / 2 : CAM_COLS, rows = half ? cam_rows / 2 + 2 : cam_rows + 2, clocks = half ? 2 * cam_row : cam_row;
+  const int cols = half ? CAM_COLS / 2 : CAM_COLS, rows = half ? cam_rows / 2 + 2 : cam_rows + 2;
   for (int e = 0; e < 2; e++) {
     cam[e].px = load<uint16_t>(name[e].c_str(), 0);
     cam[e].pictures = cam[e].px.size() / (size_t(cols) * rows);
     if (!cam[e].pictures) { fprintf(stderr, "%s is too small\n", name[e].c_str()); return 1; }
     cam[e].in.rows = rows;
+    cam[e].link = {.rows = cam_rows, .row = cam_row, .half = bool(half), .late = 20, .gap = e ? 0 : 10, .shr = 1000 + e};
   }
   std::vector<uint32_t> shifts;
   if (!moved.empty()) shifts = load<uint32_t>(moved.c_str(), 0);
@@ -99,7 +110,7 @@ int main(int argc, char **argv) {
   int64_t began = -1;                                   // when the last picture began, how many have, and how many of them the cameras were told to send
   int pictures = 0, sent = 0;
   Memory mem[2];
-  auto heat = load<uint16_t>(hot.c_str(), size_t(THM_COLS) * THM_ROWS);
+  auto heat = load<uint16_t>(hot.c_str(), size_t(core.cols) * core.rows);
   std::vector<uint8_t> screen[2], ok[2];                // a picture of each, and which groups of it had all they needed
   std::deque<std::vector<uint8_t>> whole[2], good[2];   // those that are ready. One screen may begin its next picture before the other ends its last
   for (int e = 0; e < 2; e++) { screen[e].resize(size_t(SCR_ROWS) * SCR_COLS * 3); ok[e].resize(size_t(SCR_ROWS) * 960); }
@@ -114,7 +125,7 @@ int main(int argc, char **argv) {
   top->heat_clk = 0;
   int64_t t = 0, thm_tick = 0;
   std::deque<int64_t> thm;                              // when the core begins its next pictures: one is still being read out when the next is asked for
-  Rows thm_in{size_t(THM_ROWS)};
+  Rows thm_in{size_t(core.rows)};
   int gap = 0, shown[2] = {0, 0}, y[2] = {-1, -1}, x[2] = {0, 0}, gy[2] = {-1, -1}, gx[2] = {0, 0};
   bool vs = false, sync = false;
   size_t w = 0, set = 0;
@@ -124,14 +135,14 @@ int main(int argc, char **argv) {
     if (t > 20) {
       bool told = top->cam_vs && !vs;
       if (told) {
-        for (int e = 0; e < 2; e++) { cam[e].start = t + int64_t(CAM_FIRST) * cam_row + 7 * e; cam[e].now = std::min(sent, cam[e].pictures - 1); }
-        sent++;
+        for (int e = 0; e < 2; e++) { cam[e].start = t + 7 * e; cam[e].now = std::min(sent, cam[e].pictures - 1); }
+        if (++sent == gone) cam[0].start = -1;
       }
       if (told || (began >= 0 && t - began == frame)) {
         began = t;
         pictures++;
       }
-      if (top->heat_sync && !sync && ++asked < lost) thm.push_back(thm_tick + THM_DELAY + int64_t(THM_BLANK) * THM_LINE);
+      if (top->heat_sync && !sync && ++asked < lost) thm.push_back(thm_tick + core.wait + int64_t(core.blank) * core.line + (asked % 2 ? shakes : -shakes));
       vs = top->cam_vs;
       sync = top->heat_sync;
     }
@@ -199,26 +210,20 @@ int main(int argc, char **argv) {
       top->a = FPGA_HOLD;
       top->d = 16 | ((pictures + 1) & 15);
     }
+    top->cam_valid = 0;
     for (int e = 0; e < 2; e++) {
-      int f = top->cam_frame & ~(1 << e), r = top->cam_row & ~(1 << e), v = top->cam_valid & ~(1 << e);
-      int64_t n = cam[e].start < 0 ? -1 : t - cam[e].start;
-      if (n >= 0 && n < int64_t(rows) * clocks) {
-        int row = n / clocks, c = n % clocks;
-        if (c == 0) { r |= 1 << e; if (row == 0) f |= 1 << e; }
-        int b = c - 20;                                 // four pixels in ten of eleven clocks
-        if (b >= 0 && b % 11 != 10 && b / 11 * 10 + b % 11 < cols / 4) {
-          int beat = b / 11 * 10 + b % 11;
-          const uint16_t *p = &cam[e].px[(size_t(cam[e].now) * rows + row) * cols + beat * 4];
-          uint64_t d = uint64_t(p[0]) | uint64_t(p[1]) << 12 | uint64_t(p[2]) << 24 | uint64_t(p[3]) << 36;
-          v |= 1 << e;
-          if (e == 0) { top->cam_px[0] = uint32_t(d); top->cam_px[1] = (top->cam_px[1] & 0xffff0000u) | uint32_t(d >> 32); }
-          else { top->cam_px[1] = (top->cam_px[1] & 0xffffu) | uint32_t(d << 16); top->cam_px[2] = uint32_t(d >> 16); }
-          if (beat == cols / 4 - 1) cam[e].in.put(row, t);
-        }
+      if (cam[e].start < 0) continue;
+      Link::Word w = cam[e].link.at(t - cam[e].start);
+      if (!w.valid) continue;
+      if (w.y >= 0) {
+        const uint16_t *p = &cam[e].px[(size_t(cam[e].now) * rows + w.y) * cols + w.x * 4];
+        w.data = uint64_t(p[0]) | uint64_t(p[1]) << 12 | uint64_t(p[2]) << 24 | uint64_t(p[3]) << 36 | w.data << 48;
+        if (w.x == cols / 4 - 1) cam[e].in.put(w.y, t);
       }
-      top->cam_frame = f;
-      top->cam_row = r;
-      top->cam_valid = v;
+      top->cam_valid |= 1 << e;
+      top->cam_type = (top->cam_type & ~(63 << 6 * e)) | w.type << 6 * e;
+      top->cam_data[2 * e] = uint32_t(w.data);
+      top->cam_data[2 * e + 1] = uint32_t(w.data >> 32);
     }
     top->clk = 0;
     if ((gap += 4) >= 11) {                             // 27 of 148.5 MHz: 4 edges in 11 clocks
@@ -226,20 +231,20 @@ int main(int argc, char **argv) {
       top->heat_clk = !top->heat_clk;
       if (!top->heat_clk) {
         thm_tick++;
-        if (!thm.empty() && thm_tick - thm.front() >= int64_t(THM_ROWS) * THM_LINE) thm.pop_front();
+        if (!thm.empty() && thm_tick - thm.front() >= int64_t(core.rows) * core.line) thm.pop_front();
         int64_t n = thm.empty() ? -1 : thm_tick - thm.front();
         bool in = n >= 0;
         top->heat_vsync = in;
-        top->heat_valid = in && n % THM_LINE < THM_COLS;
-        if (top->heat_valid) top->heat_data = heat[(n / THM_LINE) * THM_COLS + n % THM_LINE];
-        if (in && n % THM_LINE == THM_COLS - 1) thm_in.put(n / THM_LINE, t);
+        top->heat_valid = in && n % core.line < core.cols;
+        if (top->heat_valid) top->heat_data = heat[(n / core.line) * core.cols + n % core.line];
+        if (in && n % core.line == core.cols - 1) thm_in.put(n / core.line, t);
       }
     }
     top->eval();
     t++;
   }
-  uint32_t status[8];                                   // regs/status.csv
-  for (int a = 0; a < 8; a++) {
+  uint32_t status[16];                                  // regs/status.csv
+  for (int a = 0; a < 16; a++) {
     top->a = a;
     for (int i = 0; i < 2; i++) { top->clk = 1; top->eval(); top->clk = 0; top->eval(); }
     status[a] = top->q;
@@ -249,6 +254,8 @@ int main(int argc, char **argv) {
   f = fopen(log.c_str(), "w");
   fprintf(f, "clocks %lld\nlate %u\nlight0 %u\nlight1 %u\npictures %u\npast_late %u\naverages %u\n", (long long)t, status[1], status[4], status[5], status[6],
           status[7] & 0xffffff, status[7] >> 30);
+  for (int e = 0; e < 2; e++) fprintf(f, "sent%d %u\ntaken%d %u\n", e, status[11 + e], e, status[13 + e]);
+  fprintf(f, "core %u\n", status[15]);
   fprintf(f, "memory %lld\n", (long long)(mem[0].read_words + mem[0].written_words + mem[1].read_words + mem[1].written_words));
   thm_in.print(f, "heat", went[0][SCR_ROWS / 2]);
   for (int e = 0; e < 2; e++) {

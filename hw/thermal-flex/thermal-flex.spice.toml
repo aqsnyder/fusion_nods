@@ -4,15 +4,15 @@
 [[circuit]]
 name = "Pull-ups"
 refs = ["R1", "R2", "R3", "R4", "C1", "C2", "C3"]
-sources = { "+3V3_CORE" = 3.32 }
+sources = { "+3V3_CORE" = 3.36 }
 
   [[circuit.analysis]]
   name = "Nominal"
   type = "op"
   probes = ["R1.2", "R3.2"]
   checks = [
-    { probe = "R1.2", measure = "v", min = 1.76, max = 1.86 },
-    { probe = "R3.2", measure = "v", min = 1.76, max = 1.86 },
+    { probe = "R1.2", measure = "v", min = 1.78, max = 1.88 },
+    { probe = "R3.2", measure = "v", min = 1.78, max = 1.88 },
   ]
 
   [[circuit.analysis]]

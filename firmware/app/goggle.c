@@ -40,10 +40,11 @@ static bool pressed;                            /* it was switched on by the key
 static bool away, half;                         /* flipped up; tables half loaded */
 static bool asked;                              /* the FPGA's first design was told to load the big one */
 static bool proven;                             /* this program has given the EYES a picture for a while, now or before. Until then it is on trial (place.h) */
-static enum { STEADY, FILLS } change;           /* between day and night */
+static enum { STEADY, SLEEPS, FILLS } change;   /* between day and night: the cameras do, and then the tables are filled */
 static bool night;
 static int failures;
 static float pods;                              /* degrees C, about, at the screens */
+static int gives;                               /* the brightest that a nearly empty battery still lets them be. It only gets less until the goggle is switched off */
 
 static void go(enum phase p) {
     phase = p;
@@ -154,13 +155,14 @@ static void loads(void) {
     shifts_start();
     menu_start();
     picture_start();
+    core_start();
     fpga_change(FPGA_CTRL, 0, CTRL_RUN);
     cameras_start(night);
-    core_start();
     screens_start();
     away = false;
     change = STEADY;
     pods = motion_celsius();
+    gives = SCREEN_LEVELS - 1;
     second = port_now();
     for (int i = 0; i < 3; i++) on_since[i] = second;
     keep.on = true;
@@ -172,7 +174,9 @@ static void loads(void) {
 static void every_second(void) {
     pods += (motion_celsius() + unit->warmer - pods) / SLOW;
     float over = pods - (unit->screen_most - 10);
-    menu_most_bright(over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f)));
+    int stands = over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f));
+    while (gives > 0 && battery_spare(gives, true) < 0) gives--;
+    menu_most_bright(stands < gives ? stands : gives);
     if (!motion_lives()) imu_start(IMU_RUNS);
     if (motion_lay()) motion_zero(keep.zero);   /* it changes all the time, and the flash wears out */
 }
@@ -184,7 +188,8 @@ static unsigned faults(void) {
     if (cameras_see() & 2 || change != STEADY) on_since[1] = now;
     if (core_runs()) on_since[2] = now;
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
-           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
+           (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (core_in_step() ? 0 : FAULT_SYNC) | (core_whole() ? 0 : FAULT_ROWS) |
+           (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
 }
 
 static void mind(void) {
@@ -205,6 +210,8 @@ static void mind(void) {
     if (change == STEADY && light_should_change()) {
         night = !night;
         cameras_change(night);
+        change = SLEEPS;
+    } else if (change == SLEEPS && cameras_asleep()) {
         tables_begin(night ? TABLES_NIGHT : TABLES_DAY);
         change = FILLS;
     } else if (change == FILLS && tables_go_on() && picture_fresh()) {           /* now none of the screens begins a picture */
@@ -237,7 +244,7 @@ static void hands(void) {
 /* One of them after every look at the picture. The last four read the calibration. That lies beside the settings, and while a page of these is
  * erased, 22 ms, whoever reads there would hold up everything */
 static void runs(void) {
-    static void (*const jobs[])(void) = {hands, core_poll, lamps_poll, menu_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
+    static void (*const jobs[])(void) = {hands, core_poll, menu_poll, lamps_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
     enum { JOBS = sizeof jobs / sizeof *jobs, READERS = 4 };
     static unsigned next;
     if (next < JOBS - READERS || !port_flash_busy()) jobs[next]();

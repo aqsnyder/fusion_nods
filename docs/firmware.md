@@ -55,16 +55,19 @@ What is set stays, also when the battery is taken out.
 | **Down again after that** | It goes on by itself. The infrared light stays off | A picture after *1.8 s* |
 | **Left on a table for ten minutes** | It goes off, unless it runs on USB | After 598 s |
 | **The battery is changed** while it was on | It goes on by itself with the next one, as it was set | A picture after *1.2 s* |
-| **Dusk and dawn** | The cameras begin or stop adding 2 x 2 pixels (D-76), once each way | Dark for *73 ms* |
-| **Out of daylight into a dark room** | Exposure, gain and the FPGA's brightness follow together | Right again after *0.64 s* |
+| **Dusk and dawn** | The cameras begin or stop adding 2 x 2 pixels (D-76), once each way. For that they have to fall asleep, and after waking their first 8 pictures aren't steady (D-99) | The low light is away for *0.22 s*, the heat stays |
+| **Out of daylight into a dark room** | Exposure, gain and the FPGA's brightness follow together | Right again after *0.8 s* |
 | **A shot, or another flash** | One bright picture alone doesn't count, so those after it are no darker | Eight flashes, each a thousand times as bright as the scene: no change |
 | **The head holds still in the dark** | Exposures of two or four pictures (D-82), and back as soon as it moves | Four pictures all the time at rest, one all the time when the head moves |
 | **In aim mode** | The thermal core has to wait with its own corrections, which freeze the heat for a moment (THM-6) | |
+| **The thermal core is slower or faster** than its maker says | The FPGA notes when its pictures come, and the program moves its sync until they come [when they are due](thermal.md#when-its-picture-comes) (D-103). What it has found it keeps until the battery is taken out | In step *1.8 s* after the first picture of a core that takes 2.4 ms longer, at once from the next start on |
 | **The infrared light goes on** | The hours left change in one step to what they are with it, and back when it goes off | After 5 s, within *3 %* of the truth |
 | **Half an hour of battery left** | The battery's sign blinks | At 30 minutes |
+| **A nearly empty battery** | The pack [lets no more than 2.05 A through for certain](power.md#board-e). So both infrared lights at full power are dimmed, and always *40 ms* before the thermal core's shutter moves or the screens get brighter. At last the two brightest steps of the screens go as well | The lights down to *half* in the worst case. Never more than *2.01 A*, also with an all white picture |
+| **A computer at board A's USB-C socket,** behind the bottom cover | It reaches the thermal core, for [FLIR's own app](thermal.md#what-has-to-be-set-once), as long as the goggle runs and 4.4 to 5.1 V stand there. The core takes 5.25 V at most, a USB-C charger may give 5.5 | 4.5, 5.0 and 5.1 V are let through, 4.1, 5.3 and 5.5 V not |
 | **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
 | **Too hot** | The infrared lights dim by their own sensor from 70 °C on, the screens step by step from 10 °C below their limit | In air of 30 °C both lights settle at *79 °C* and half their power |
-| **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION | A screen is back after *2 to 3 s*, the whole goggle after a fault of the FPGA in *2 s* |
+| **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION. HEAT SYNC and HEAT ROWS mean that the thermal core isn't [set as it should be](thermal.md#what-has-to-be-set-once). Without a camera both eyes still get the heat | A screen is back after *2 to 3 s*, the whole goggle after a fault of the FPGA in *2 s* |
 
 Switched on by hand it shows a picture for ten seconds even if it hangs flipped up, because whoever presses the buttons wants to see something.
 
@@ -88,14 +91,14 @@ nothing is in use. It counts when all of it has arrived, and is on trial until b
 
 | What goes wrong | What happens | In the simulation |
 |---|---|---|
-| **The plug is pulled,** or the computer stops | The version before starts with the next battery. The update can be sent again at any time | Pulled at 234 moments of an update |
+| **The plug is pulled,** or the computer stops | The version before starts with the next battery. The update can be sent again at any time | Pulled at 235 moments of an update |
 | **Something arrives garbled** | Each piece of 4 KB carries a check, and is asked for once more | With one bad message in a hundred it takes half as long again |
 | **The file doesn't fit:** another board, damaged, a part missing | The goggle refuses it, and the computer says why | 16 kinds |
 | **The new program hangs or crashes** | After five starts the version before is back, by itself | *2.6 s* later |
 | **The new FPGA design doesn't work** | The same | A picture *12 s* after the buttons were pressed |
 | **The version before was better** | `update.py back` | |
 
-**How long it takes:** a program alone *3.4 s*. A new design for the FPGA *2.7 to 5.2 minutes*, depending on how much smaller it gets when it is compressed. More than half of that is the two data lines of the socket.
+**How long it takes:** a program alone *3.5 s*. A new design for the FPGA *2.7 to 5.2 minutes*, depending on how much smaller it gets when it is compressed. More than half of that is the two data lines of the socket.
 A design that the goggle has already isn't sent again.
 
 **The FPGA's flash can only be reached through the FPGA.** So that one always loads a small design of ours first (D-90), from a quarter of the flash that is locked while anything is written. It leads the
@@ -118,13 +121,13 @@ turning when all the wobbling of a head is averaged out must be the sensor's own
 ## How it was tried
 
 There are three simulated goggles, each with its cameras, screens, thermal core, lights, battery, motion sensor and a wearer's head. They complain when something is done to a part that its maker doesn't
-allow, such as a supply taken away too early.
+allow, such as a supply taken away too early. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf).
 
 | Simulated goggle | What it is for |
 |---|---|
 | The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
-| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,337 things happen, within *0.01 ms*, and all 24,226 words of the FPGA's tables agree |
-| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,337 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
+| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,559 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *2 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
+| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,559 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
 The version for the [bench](bench.md#what-is-different-from-the-goggle), where the chip sits on a bought board without a battery and with one eye, runs in the third: from its first start to an update.
@@ -132,10 +135,10 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | Question | Answer |
 |---|---|
 | How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
-| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.17 ms* before they are wanted |
+| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.1 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
-| How busy is the processor? | *25 to 33 %* of its time |
-| Does it fit? | 49 of the 116 KB in each of its two places, and 83 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
+| How busy is the processor? | *28 to 37 %* of its time |
+| Does it fit? | 52 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**
@@ -145,6 +148,12 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - A single flash of light made the next picture ten times too dark.
 - Just after the start the sign promised four times too many hours, because the pack's gauge begins its average with the current of a goggle that is off.
 - The microcontroller has no crystal, and at -40 °C its clock may be *3 % slow*. Then one in nine of the shifts for the noise reduction came too late. Now it keeps time by the pictures of the FPGA, which has a crystal.
+- The cameras lost their signals and supplies while they were awake. Sony wants them to fall asleep first and to finish their picture. That came out when its data sheet turned up (D-99).
+- With both infrared lights at full power and a nearly empty battery it asked the pack for *2.3 A*. The pack's limiter may hold back from 2.05 A on, and the wearer would have stood in the dark.
+  Later FLIR's data sheet showed the same for the moment in which the thermal core's shutter moves, and with all white screens at their brightest.
+- Whatever stood at the USB-C socket was led to the thermal core's own USB pin. That takes 5.25 V, and a USB-C charger may give 5.5.
+- The thermal core's pictures were wanted at the very moment that its maker names, and he says *about*. One that came a few µs later would have left gaps in the heat. Now the goggle measures it.
+- After a loose cable the heat could stay out of step until the next start: the core's answer to a question from before it stopped was taken for its answer to the new one.
 - One wrong bit in what the goggle says of itself stopped an update for good.
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.
@@ -161,5 +170,5 @@ All of this is a simulation, and its parts behave as their makers describe them,
   with [the bench's program and wires](bench.md).
 - **The screens' start-up commands and most of the camera's** come from data sheets that may not be passed on. They stay out of the repository and are added when the calibration of a goggle is made (D-87).
   The simulation uses stand-ins.
-- How the motion sensor lies on the board (Q-94), whether the buttons' times and the angle of the flip suit a wearer (Q-95), and from which picture on a camera uses a new exposure (Q-96).
+- How the motion sensor lies on the board (Q-94), whether the buttons' times and the angle of the flip suit a wearer (Q-95), and whether a camera uses a new exposure from the picture on that its data sheet names (Q-96).
 - **The shift from the eye spacing** (REG-4) needs no firmware. The cameras stay where they are when the pods are moved, and heat is laid over their picture before it goes to the screens.

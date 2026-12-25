@@ -6,7 +6,8 @@
 Light: the brightness of a dark sky in six colours, as measured for the Rubin telescope (https://smtn-002.lsst.io/), taken to be the same all
 over the sky. Moonlight as a glowing body of 4,100 K. Camera: peak response and noise of an astronomy camera with the same sensor
 (https://us.zwoastro.com/products/asi585mc-mm), lens and exposure as in illuminator.py. What the noise reduction adds comes from the
-simulation of the FPGA, gateware/docs/simulation.json. The camera's lens is the longer of the two in lens.py.
+simulation of the FPGA, gateware/docs/simulation.json. The camera's lens is the longer of the two in lens.py. What a warm sensor adds by itself:
+the same maker's measurement (https://www.zwoastro.com/product/asi585mc-mm-pro/), at the temperatures that ../heat/heat.py works out.
 
 For comparison an image tube, by the way its signal to noise ratio is measured: a spot of 0.2 mm, 0.108 mlx of light of 2,856 K, noise
 within 10 Hz (https://wydawnictwo.pan.pl/index.php/mms/article/download/1035/848/4096). 33 is what the tubes of an AN/PVS-31A are said
@@ -39,6 +40,7 @@ TUBE_SNR = 33.0
 TUBE_F, TUBE_N, TUBE_T = 26.0, 1.2, 0.85        # mm, f-number, [E] transmission
 LENS_F = lens.LONG.focal                # mm, of the camera
 EYE = 0.1                               # s over which the eye itself averages [E]
+DARK = {20: .1245, 30: .512}            # electrons per s that come up in one pixel without any light, by its temperature in °C
 
 NIGHTS = (("full moon, high up", 100.0), ("quarter moon", 10.0), ("clear, no moon", 1.0), ("clouds, no moon", 0.2))      # mlx
 
@@ -76,6 +78,12 @@ def natural(mlx):
 def electrons(mlx, ground):
     """In a pixel of 2 x 2 and one picture, in the middle of the picture."""
     return np.sum(natural(mlx) * curve(ground) * curve(SENSOR)) * I.LENS_T / (4 * I.F_NUMBER ** 2) * I.PIXEL ** 2 * EXPOSURE
+
+
+def warmth(celsius):
+    """Electrons that come up without any light, in a pixel of 2 x 2 and one picture. Above 30 °C nothing is published: it goes on rising as from 20 to 30 [E]."""
+    (cool, few), (warm, more) = [(1 / (t + 273.15), n) for t, n in DARK.items()]
+    return 4 * EXPOSURE * more * (more / few) ** ((warm - 1 / (celsius + 273.15)) / (cool - warm))
 
 
 def through_tube(photons, snr=TUBE_SNR):
@@ -133,12 +141,14 @@ def table():
               + (f", {with_noise_reduction(s).min():.1f} to {with_noise_reduction(s).max():.1f} with noise reduction" if s.max() <= simulated()[0].max() else ""))
     s = electrons(1, GRASS)
     print(f"in clear starlight noise reduction is worth {as_if(with_noise_reduction(s)) / s:.1f} times the light, the eye's own averaging {as_if(I.clarity(s) * np.sqrt(EYE / I.PICTURE)) / s:.1f}")
+    above = json.load(open(os.path.join(HERE, "..", "heat", "results.json")))["K above the air"]["night picture, still air"]["image sensors"]
+    for air in (0, 20, 35):
+        d = warmth(air + above)
+        print(f"  on a night of {air:2} °C the sensor is at {air + above:.0f} °C and adds {d:.2f} electrons to those {s:.1f}, with {100 * (np.sqrt(1 + d / (s + I.READ ** 2)) - 1):.0f} % more noise")
     for name, mlx in NIGHTS[1:]:
         t = [tube(mlx, g) for g in (GRASS, EARTH)]
         still = steady(electrons(mlx, GRASS))
         print(f"  {name:20} an image tube makes use of {min(t):.1f} to {max(t):.1f} times the light, {min(t) / still:.1f} to {max(t) / still:.1f} times for things that hold still")
-
-
     for name, i in (("flood", I.flood(0)), ("spot", I.spot(0))):
         d = np.geomspace(20, 2000, 20000)
         print(f"our own light, {name}: clear to {I.reach(i, 5):.0f} m in one picture, to {d[with_noise_reduction(I.electrons(i, d)) >= 5].max():.0f} m with noise reduction")

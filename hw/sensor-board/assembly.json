@@ -4,7 +4,7 @@
     "U1 goes on last, by reflow with a profile for its glass. It cannot be soldered by hand."
   ],
   "notes": {
-    "U1": "One reflow only, cover glass 245 °C at most. Leave the tape on the glass.",
+    "U1": "One reflow only, within 72 hours of opening its bag: peak 240 ±5 °C, 10 to 30 s above 230 °C. No X-ray, it can damage the sensor. Leave the tape on the glass.",
     "R2": "Sync master strap. Fit it instead of R1, never with it.",
     "R1": "Sync slave strap.",
     "J1": "The flex enters from the board's edge, contacts toward the board."

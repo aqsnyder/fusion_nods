@@ -4,6 +4,7 @@
 #pragma once
 #include <memory>
 
+#include "../../gateware/sim/link.h"
 #include "Vtop.h"
 #include "Vtop___024root.h"
 #include "fpga_model.hpp"
@@ -23,7 +24,38 @@ struct RtlChip : Chip {
   double share[2] = {};
   uint32_t sum[2] = {};
   uint32_t pictures = 0;
-  bool whole = false;                                   // the picture before lies whole in the FPGA's memory
+  bool gone = false;                                    // it loses its configuration, and all lines fall at once
+  int64_t taken = 0;                                    // the clock in which it has taken over what belongs to this picture
+
+  auto &inside() { return *v->rootp; }
+#define SIDE(e, what) (e ? inside().top__DOT__path__DOT__side__BRA__1__KET____DOT__path__DOT__##what : inside().top__DOT__path__DOT__side__BRA__0__KET____DOT__path__DOT__##what)
+
+  // The cameras' links, as thin as its code lets them be: of a row with pixels the first word, and of the row that says how the picture was taken
+  // all that somebody looks at
+  Link wire[2];
+  int64_t fell[2] = {-1, -1}, word_at[2] = {};          // the clock of the sync that a camera answers, and when to look at its link again
+  void links() {
+    v->cam_valid = 0;
+    for (int e = 0; e < 2; e++) {
+      if (fell[e] < 0 || n < word_at[e]) continue;
+      int c = (int)((n - fell[e] - wire[e].late) % wire[e].row);
+      word_at[e] = c < 8 ? n + 1 : n + wire[e].row - c;
+      Link::Word x = wire[e].at(n - fell[e]);
+      if (!x.valid || (c && x.type != Link::ABOUT)) continue;
+      v->cam_valid |= 1 << e;
+      v->cam_type = (v->cam_type & ~(63 << 6 * e)) | x.type << 6 * e;
+      v->cam_data[2 * e] = (uint32_t)x.data;
+      v->cam_data[2 * e + 1] = (uint32_t)(x.data >> 32);
+    }
+  }
+  void answers(int e) {                                 // XVS has fallen
+    Camera &c = w.camera[e];
+    c.sync((int)SIDE(e, every), SIDE(e, cam_every), SIDE(e, rows));
+    fell[e] = c.sends() ? n : -1;
+    word_at[e] = n + 20;
+    wire[e] = {.rows = c.get(0x3018, 1) == 4 ? c.get(0x3046, 2) - 4 : 2160, .row = SIDE(e, cam_every), .half = c.halved(), .late = 20, .gap = 0,
+               .shr = (int)(c.taken & 0xfffff), .columns_round = bool(c.taken >> 20 & 1), .rows_round = bool(c.taken >> 21 & 1)};
+  }
 
   // A device on two wires. It hears what I2cDevice wants to know
   struct Slave {
@@ -34,7 +66,7 @@ struct RtlChip : Chip {
     uint8_t byte = 0;
     void see(bool scl, bool sda) {
       if (!there()) listens = low = false;
-      else if (scl && was_scl && was_sda && !sda) { listens = first = true; bit = 0; low = false; }
+      else if (scl && was_scl && was_sda && !sda) { listens = first = true; bit = 0; low = false; device->began = world->t; }
       else if (scl && was_scl && !was_sda && sda) { if (listens) device->stop(); listens = low = false; }
       else if (listens && scl && !was_scl) { if (bit < 8) byte = (uint8_t)(byte << 1 | sda); bit++; }
       else if (listens && !scl && was_scl && bit == 8) {
@@ -57,15 +89,13 @@ struct RtlChip : Chip {
     }
   }
 
-  auto &inside() { return *v->rootp; }
-#define SIDE(e, what) (e ? inside().top__DOT__path__DOT__side__BRA__1__KET____DOT__path__DOT__##what : inside().top__DOT__path__DOT__side__BRA__0__KET____DOT__path__DOT__##what)
-
   double now() const { return began + (double)n / CLOCK; }
   bool configured() override { return on; }
 
   void power(bool to) override {
     if (to == on) return;
     on = to;
+    gone = !on;
     if (on) wake();
     else { lines(0); v.reset(); }
   }
@@ -77,7 +107,7 @@ struct RtlChip : Chip {
     for (auto &b : up) b[0] = b[1] = 1000;
     v->rst = 1;
     for (int e = 0; e < 2; e++) SIDE(e, bright) = 0, SIDE(e, whole) = 0;
-    inside().top__DOT__path__DOT__core__DOT__comes = 0;
+    inside().top__DOT__path__DOT__core__DOT__rows = 0;
     for (int i = 0; i < 10; i++) { v->clk = 1; v->eval(); v->clk = 0; v->eval(); }
     v->rst = 0;
     began = w.t;
@@ -85,24 +115,29 @@ struct RtlChip : Chip {
     edge = 0;
     was = 0;
     pictures = 0;
-    whole = false;
+    taken = -1;
+    fell[0] = fell[1] = -1;
     sum[0] = sum[1] = 0;
   }
 
-  // What each line does when it moves: cameras' supplies and sync, screens, thermal core, interrupt, the screens' first rows
-  enum { ON = 0, XVS = 2, POD = 4, RUN = 6, CORE = 8, IRQ = 9, BEGINS = 10 };
+  // What each line does when it moves: cameras' supplies and sync, screens, thermal core, interrupt, the screens' first rows, the core's sync
+  enum { ON = 0, XVS = 2, POD = 4, RUN = 6, CORE = 8, IRQ = 9, BEGINS = 10, SYNC = 12 };
   void lines(uint32_t is) {
     uint32_t up = is & ~was, down = ~is & was;
     was = is;
     double t = w.t;
     for (int e = 0; e < 2; e++) {
-      if ((up | down) >> (ON + e) & 1) w.camera[e].power(is >> (ON + e) & 1);
-      if (down >> (XVS + e) & 1 && SIDE(e, ctrl) >> (4 + e) & 1) w.camera[e].sync((int)SIDE(e, every), SIDE(e, cam_every), SIDE(e, rows));       // it also falls when it is switched off
+      if (down >> (XVS + e) & 1 && is >> (ON + e) & 1) {
+        if (SIDE(e, ctrl) >> (4 + e) & 1) answers(e);
+        else w.camera[e].leaves("its sync stops");
+      }
+      if ((up | down) >> (ON + e) & 1) w.camera[e].power(is >> (ON + e) & 1, !gone);
       if (down >> (RUN + e) & 1 || up >> (RUN + e) & 1) w.screen[e].release(is >> (RUN + e) & 1);
       if ((up | down) >> (POD + e) & 1) w.screen[e].enable(is >> (POD + e) & 1);
       if (up >> (BEGINS + e) & 1) w.note("%s screen begins\t0", w.screen[e].name.c_str());
     }
     if ((up | down) >> CORE & 1) { w.core.lines = is >> CORE & 1; w.note("core's lines\t%d", is >> CORE & 1); }
+    if (up >> SYNC & 1) { w.note("core's sync\t0"); w.core.sync(now()); }
     if (up >> IRQ & 1) {
       w.irq_waits = true;
       w.irq_when = w.clock(std::min(now(), t));         // not in the future, when the FPGA is ahead
@@ -125,34 +160,38 @@ struct RtlChip : Chip {
       v->sda = sda;
       busy = v->scl_low || v->sda_low || scl != 15 || sda != 15 ? 100 : busy - 1;
     } else if (v->scl_low || v->sda_low) busy = 100;
+    links();
     v->clk = 1; v->eval();
     v->clk = 0; v->eval();
     n++;
-    uint32_t is = v->cam_en | v->cam_xvs << XVS | v->pod_en << POD | v->pod_rst_n << RUN | v->core_on << CORE | v->irq << IRQ | v->scr_vs << BEGINS;
+    uint32_t is = v->cam_en | v->cam_xvs << XVS | v->pod_en << POD | v->pod_rst_n << RUN | v->core_on << CORE | v->irq << IRQ | v->scr_vs << BEGINS | v->core_sync << SYNC;
     if (is != was) lines(is);
     highs[0] += v->flood;
     highs[1] += v->spot;
     if (++frame >= (int64_t)SIDE(0, every)) {
       for (int l = 0; l < 2; l++) share[l] = (double)highs[l] / (double)frame, highs[l] = 0;
       frame = 0;
-      inside().top__DOT__path__DOT__core__DOT__comes = w.core.alive();
     }
     uint32_t p = inside().top__DOT__path__DOT__picture;
     if (p != pictures) { pictures = p; picture(); }
+    if (n == taken) rows_come();
   }
 
-  bool sending(int e) { return SIDE(e, ctrl) >> (4 + e) & 1 && v->cam_xclr >> e & 1 && !w.camera[e].broken; }
-  // A picture begins. What the path of each eye would find out in it stands there at once: nobody asks for it before the first rows are in
+  // A picture begins. Its own rows are enough for the noise reduction to have written all of it
   void picture() {
-    bool night = SIDE(0, ctrl) >> 7 & 1, sends = SIDE(0, sent), calm = (SIDE(0, ctrl) & 0x180) == 0x180;
-    whole = calm && (sends ? sending(0) && sending(1) : whole);
+    for (int e = 0; e < 2; e++) SIDE(e, whole) = (SIDE(0, ctrl) & 0x180) == 0x180;
+    taken = n + 34 * SIDE(0, cam_every);
+    w.note("picture\t%d %d", (int)SIDE(0, sent), (int)SIDE(0, exposed));
+  }
+  // The first rows are about to come. What the path of each eye would find out in them stands there at once: nobody asks for it before
+  void rows_come() {
+    bool night = SIDE(0, ctrl) >> 7 & 1;
     for (int e = 0; e < 2; e++) {
-      SIDE(e, whole) = whole;
-      if (!sending(e)) continue;
       SIDE(e, bright) = sum[e];
-      sum[e] = FpgaModel::brightness(w, e, night, night ? 1 << SIDE(e, lift) : 1, SIDE(e, exposed), SIDE(e, gain), (int)SIDE(e, every) / SIDE(e, cam_every), SIDE(e, rows));
+      bool line = SIDE(e, ctrl) >> (4 + e) & 1 && v->cam_xclr >> e & 1, comes = fell[e] >= 0 && n - fell[e] < 36 * SIDE(0, cam_every);
+      sum[e] = !line || (SIDE(0, sent) && !comes) ? 0 : FpgaModel::brightness(w, e, night, night ? 1 << SIDE(e, lift) : 1, SIDE(e, exposed), SIDE(e, gain),
+                                                                             (int)SIDE(e, every) / SIDE(e, cam_every), SIDE(e, rows));
     }
-    w.note("picture\t%d %d", (int)sends, (int)SIDE(0, exposed));
   }
 
   double next() override { return on ? std::max(now() + 10, w.t) : NEVER; }
@@ -196,6 +235,11 @@ struct RtlChip : Chip {
   double lamp(int l) override { return on ? share[l] : 0; }
   bool dark(int e) override { return !on || !(SIDE(e, ctrl) & 1) || !SIDE(e, lit); }
   void serial(uint8_t b) override { if (on && v->core_on) w.core.put(b); }
+  void heat(int rows) override {
+    if (!on) return;
+    to(w.t);
+    inside().top__DOT__path__DOT__core__DOT__rows = (uint32_t)rows;
+  }
 
   void dump(const char *file) {                         // registers and tables 1 to 8 as the model has them, but without registers and shifts
     std::vector<uint32_t> t(8 * 65536, 0xdeadbeef);
@@ -208,7 +252,7 @@ struct RtlChip : Chip {
           t[(block[i] - 1) * 65536 + (e << bits[i] | a)] = SIDE(e, kept)[block[i] << 13 | (block[i] == 1 ? 0 : e << bits[i]) | a];
         }
     for (int a = 0; a < 2048; a++) t[4 * 65536 + a] = inside().top__DOT__path__DOT__layer__DOT__kept[a];
-    f.write((const char *)t.data(), 0x30 * 4);
+    f.write((const char *)t.data(), FPGA_REGISTERS * 4);
     f.write((const char *)t.data(), (std::streamsize)t.size() * 4);
   }
 };

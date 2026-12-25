@@ -4,30 +4,30 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:40:24Z",
+ "generated": "2026-12-25T00:35:16Z",
  "board": {
   "file": "thermal-flex.kicad_pcb",
   "sha256": "e4db77fc22f91ad718cbe19b9f2f7fd46c9feb6182ad1c4daa56441dcf1ce2f2",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
-   "dirty": true
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "thermal-flex.physics.toml",
-  "sha256": "96727b7c49a721c05c9184165c6f4c4ccd7b5ba08b2c377177ec8aabc120403c"
+  "sha256": "3479b2cbd666ddc7fddbd80154495fb5c83609aa28d0772cda62b50053729905"
  },
- "command": "kicad-physics all thermal-flex.kicad_pcb",
+ "command": "kicad-physics rails thermal-flex.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
  "rails": [
   {
    "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
-   "max_drop_mV": 30.0,
+   "max_drop_mV": 36.0,
    "net": "+3V3_CORE",
-   "current_A": 0.7,
+   "current_A": 1.03,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
@@ -38,32 +38,32 @@
     "J2:5",
     "J2:6"
    ],
-   "drop_mV": 23.23,
-   "loss_mW": 16.15,
+   "drop_mV": 34.181,
+   "loss_mW": 34.98,
    "nodes": 1067,
    "loads": [
     {
      "pads": "J1:2",
-     "A": 0.175,
-     "drop_mV": 23.23
+     "A": 0.2575,
+     "drop_mV": 34.181
     },
     {
      "pads": "J1:4",
-     "A": 0.175,
-     "drop_mV": 23.163
+     "A": 0.2575,
+     "drop_mV": 34.082
     },
     {
      "pads": "J1:6",
-     "A": 0.175,
-     "drop_mV": 22.993
+     "A": 0.2575,
+     "drop_mV": 33.833
     },
     {
      "pads": "J1:8",
-     "A": 0.175,
-     "drop_mV": 22.926
+     "A": 0.2575,
+     "drop_mV": 33.733
     }
    ],
-   "peak_A_mm2": 57.8,
+   "peak_A_mm2": 85.1,
    "peak_at": {
     "layer": "F.Cu",
     "x": 133.75,
@@ -99,47 +99,47 @@
     "from": [
      {
       "pad": "J2:2",
-      "A": 0.0746
+      "A": 0.1098
      },
      {
       "pad": "J2:3",
-      "A": 0.0062
+      "A": 0.0092
      },
      {
       "pad": "J2:4",
-      "A": 0.3446
+      "A": 0.5071
      },
      {
       "pad": "J2:5",
-      "A": 0.1632
+      "A": 0.2401
      },
      {
       "pad": "J2:6",
-      "A": 0.1113
+      "A": 0.1638
      }
     ],
     "to": [
      {
       "pad": "J1:2",
-      "A": 0.175
+      "A": 0.2575
      },
      {
       "pad": "J1:4",
-      "A": 0.175
+      "A": 0.2575
      },
      {
       "pad": "J1:6",
-      "A": 0.175
+      "A": 0.2575
      },
      {
       "pad": "J1:8",
-      "A": 0.175
+      "A": 0.2575
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 23.048,
+    "drop_mV": 33.914,
     "moved_pct": -0.8
    },
    "notes": [],
@@ -149,9 +149,9 @@
   },
   {
    "name": "GND: the core's return to the tail",
-   "max_drop_mV": 10.0,
+   "max_drop_mV": 12.0,
    "net": "GND",
-   "current_A": 0.7,
+   "current_A": 1.03,
    "temp_C": 60.0,
    "plating_um": 20.0,
    "mesh_mm": 0.25,
@@ -176,24 +176,24 @@
     "J1:70",
     "J1:79"
    ],
-   "drop_mV": 6.905,
-   "loss_mW": 4.83,
+   "drop_mV": 10.161,
+   "loss_mW": 10.47,
    "nodes": 10467,
    "R_mOhm": 9.8646,
    "loads": [
     {
      "pads": "J2:1, J2:7, J2:10, J2:21, J2:31, J2:33, J2:39",
-     "A": 0.7,
-     "drop_mV": 6.905
+     "A": 1.03,
+     "drop_mV": 10.161
     }
    ],
-   "peak_A_mm2": 69.2,
+   "peak_A_mm2": 101.8,
    "peak_at": {
     "layer": "F.Cu",
     "x": 143.25,
     "y": 129.25
    },
-   "via_max_A": 0.146,
+   "via_max_A": 0.215,
    "via_at": {
     "x": 137.0,
     "y": 129.6
@@ -204,146 +204,146 @@
      "x": 137.0,
      "y": 129.6,
      "hole_mm": 0.2,
-     "A": 0.146
+     "A": 0.215
     },
     {
      "x": 140.3,
      "y": 128.9,
      "hole_mm": 0.2,
-     "A": 0.13
+     "A": 0.192
     },
     {
      "x": 143.3,
      "y": 128.9,
      "hole_mm": 0.2,
-     "A": 0.114
+     "A": 0.168
     },
     {
      "x": 143.9,
      "y": 129.6,
      "hole_mm": 0.2,
-     "A": 0.094
+     "A": 0.138
     },
     {
      "x": 136.1,
      "y": 128.9,
      "hole_mm": 0.2,
-     "A": 0.087
+     "A": 0.127
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "J1:1",
-      "A": 0.0724
+      "A": 0.1065
      },
      {
       "pad": "J1:3",
-      "A": 0.0358
+      "A": 0.0527
      },
      {
       "pad": "J1:5",
-      "A": 0.0426
+      "A": 0.0627
      },
      {
       "pad": "J1:7",
-      "A": 0.0277
+      "A": 0.0408
      },
      {
       "pad": "J1:10",
-      "A": 0.017
+      "A": 0.025
      },
      {
       "pad": "J1:13",
-      "A": 0.0288
+      "A": 0.0424
      },
      {
       "pad": "J1:19",
-      "A": 0.0262
+      "A": 0.0385
      },
      {
       "pad": "J1:20",
-      "A": 0.0101
+      "A": 0.0148
      },
      {
       "pad": "J1:29",
-      "A": 0.0184
+      "A": 0.027
      },
      {
       "pad": "J1:30",
-      "A": 0.0043
+      "A": 0.0063
      },
      {
       "pad": "J1:39",
-      "A": 0.0168
+      "A": 0.0248
      },
      {
       "pad": "J1:40",
-      "A": 0.0724
+      "A": 0.1065
      },
      {
       "pad": "J1:49",
-      "A": 0.0161
+      "A": 0.0236
      },
      {
       "pad": "J1:50",
-      "A": 0.0034
+      "A": 0.0049
      },
      {
       "pad": "J1:59",
-      "A": 0.0377
+      "A": 0.0554
      },
      {
       "pad": "J1:60",
-      "A": 0.085
+      "A": 0.1251
      },
      {
       "pad": "J1:69",
-      "A": 0.0506
+      "A": 0.0744
      },
      {
       "pad": "J1:70",
-      "A": 0.0557
+      "A": 0.0819
      },
      {
       "pad": "J1:79",
-      "A": 0.0792
+      "A": 0.1165
      }
     ],
     "to": [
      {
       "pad": "J2:1",
-      "A": 0.0396
+      "A": 0.0582
      },
      {
       "pad": "J2:7",
-      "A": 0.0967
+      "A": 0.1423
      },
      {
       "pad": "J2:10",
-      "A": 0.1559
+      "A": 0.2293
      },
      {
       "pad": "J2:21",
-      "A": 0.1402
+      "A": 0.2063
      },
      {
       "pad": "J2:31",
-      "A": 0.1245
+      "A": 0.1832
      },
      {
       "pad": "J2:33",
-      "A": 0.1039
+      "A": 0.1529
      },
      {
       "pad": "J2:39",
-      "A": 0.0392
+      "A": 0.0576
      }
     ]
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 6.853,
+    "drop_mV": 10.083,
     "moved_pct": -0.8
    },
    "notes": [],
@@ -353,18 +353,18 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-22T13:54:48Z",
-  "board_changed": true,
+  "record": "2026-12-23T09:40:24Z",
+  "board_changed": false,
   "rails": [
    {
     "name": "+3V3_CORE: the tail's five contacts to the core's four pins",
-    "change": "same",
+    "change": "moved",
     "was_drop_mV": 23.23,
     "was_status": "ok"
    },
    {
     "name": "GND: the core's return to the tail",
-    "change": "same",
+    "change": "moved",
     "was_drop_mV": 6.905,
     "was_status": "ok"
    }

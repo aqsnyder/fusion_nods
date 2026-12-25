@@ -226,6 +226,7 @@ typedef struct {
 #define ADC_SMPR1_SMP1_Pos 3
 #define ADC_SMPR1_SMP2_Pos 6
 #define ADC_SMPR1_SMP3_Pos 9
+#define ADC_SMPR1_SMP4_Pos 12
 #define ADC_SMPR2_SMP10_Pos 0
 #define ADC_SQR1_SQ1_Pos 6
 #define DBGMCU_APB1FZR1_DBG_IWDG_STOP 0x00001000u

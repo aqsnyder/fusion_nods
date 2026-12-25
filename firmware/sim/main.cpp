@@ -27,6 +27,7 @@ extern "C" {
 #include "../app/keep.h"
 #include "../app/letters.h"
 #include "../app/light.h"
+#include "../app/core.h"
 #include "../app/menu.h"
 #include "../app/motion.h"
 #include "../app/unit.h"
@@ -79,6 +80,7 @@ struct Setup : World {
   }
   Setup() {
     bought = given.count("bought");
+    if (bought) rail = 3.3;
     bool bench = given.count("bench");                  // as it is put on a new board: one image, and no first design, so the FPGA loads the big one by itself
     auto first = bitstream(bench ? BIG_DESIGN : FIRST_DESIGN, LITTLE, 1), whole = bench ? file(given["bench"]) : std::vector<uint8_t>();
     std::copy(first.begin(), first.end(), store.bytes.begin());
@@ -168,7 +170,7 @@ struct Setup : World {
 
 struct Goggle : Setup {
   FpgaModel fpga{*this};
-  bool both() { return drawing(0) && drawing(1) && fpga.sending(0) && fpga.sending(1); }
+  bool both() { return drawing(0) && drawing(1) && fpga.shows(0) && fpga.shows(1); }
   uint32_t r(int a) { return fpga.reg[a]; }
   std::string sign() {                                  // is anything painted there: battery, time, mode, near, light
     std::string s;
@@ -204,6 +206,14 @@ struct Goggle : Setup {
     return s;
   }
   std::string line() { return text(66) + "|" + text(170) + "|" + text(312) + "|" + text(468); }          // the columns of app/menu.c
+  // How far from when they were due the thermal core's pictures have come since the last call: the furthest, us. The tables leave 100 (SPARE in gateware/model/tables.py)
+  static constexpr double SPARE = 100;
+  double heat_off() {
+    double most = 0, all = r(FPGA_FRAME), due = atof(given[fpga.half() ? "due_night" : "due_day"].c_str());
+    for (double c : fpga.came) most = std::max(most, fabs(c - due - all * std::round((c - due) / all)) / CLOCK);
+    fpga.came.clear();
+    return most;
+  }
   int finish() {
     expect(complaints.count.empty(), "nothing on the boards was treated wrongly (%zu kinds of complaint)", complaints.count.size());
     number("longest_turn_ms", longest / MS);
@@ -270,6 +280,10 @@ static int start() {
   expect(w.core.sync_mode == 2 && w.core.flat_mode == 0, "the thermal core follows our sync and waits to be told about its flat field");
   expect(w.core.flats == 1 && w.core.switches == 1, "its flat field was corrected once, after the table for its temperature");
   expect(w.sign() == "###..", "signs: battery, hours and mode [%s]", w.line().c_str());
+  w.heat_off();
+  w.run(0.5);
+  double off = w.heat_off();
+  expect(off < 0.7 * w.SPARE, "its pictures come when they are due, within %.0f us", off);
   w.press(3, 1.2);
   s = w.until([&] { return !w.pin[PWR_EN]; }, 3);
   expect(s > 0 && s < 1.5, "off %.2f s after the keys are let go", s);
@@ -373,16 +387,24 @@ static int dusk() {
   w.light[0] = w.light[1] = 1e6;
   int changes = 0;
   bool was = false;
-  double least = 255, most = 0, jump = 0, last[2] = {}, dark = 0, longest_dark = 0, changed = 0;
+  double least = 255, most = 0, jump = 0, last[2] = {}, away = 0, longest = 0, changed = 0;
   uint32_t picture = 0;
+  bool heat = true;                                     // it stays on both screens all the time
+  double off = 0;                                       // and its pictures are never much too late or too early for the others
+  int strays = 0;
   w.begin();
   expect(!light_is_night(), "by day it has found out by itself");
   was = light_is_night();
+  w.heat_off();
   auto watch = [&] {
     if (light_is_night() != was) { was = !was; changes++; changed = w.t; printf("    %.1f s: %s at %.3g electrons\n", w.t / SECOND, was ? "night" : "day", w.light[0]); }
-    bool sees = w.fpga.sending(0) && w.fpga.sending(1);
-    dark = sees ? 0 : dark + 1;
-    longest_dark = std::max(longest_dark, dark);
+    bool sees = w.fpga.shows(0) && w.fpga.shows(1);
+    away = sees ? 0 : away + 1;
+    longest = std::max(longest, away);
+    heat &= w.drawing(0) && w.drawing(1) && w.core.alive() && (w.r(FPGA_CTRL) & CTRL_HEAT);
+    double o = w.heat_off();
+    off = std::max(off, o);
+    strays += o > w.SPARE;
     if (w.fpga.pictures == picture) return;
     picture = w.fpga.pictures;
     for (int e = 0; e < 2; e++) {
@@ -408,21 +430,22 @@ static int dusk() {
   expect(changes == 1, "from day to night it changed over %d times", changes);
   expect(least > 60 && most < 130, "mean brightness on the screens stayed between %.0f and %.0f of 255", least, most);
   expect(jump < 12, "and never jumped by more than %.0f from one picture to the next", jump);
-  expect(longest_dark < 200, "dark for %.0f ms while it changed over", longest_dark);
-  number("changeover_ms", longest_dark);
+  expect(longest < 250 && heat, "the low light was away for %.0f ms while it changed over, and the heat stayed", longest);
+  number("changeover_ms", longest);
   number("brightness_least", least);
   number("brightness_most", most);
-  double d = longest_dark;
-  least = 255, most = jump = 0, longest_dark = 0;
+  least = 255, most = jump = 0, longest = 0;
   sweep(0.7, 1e6, 60);
   w.run(3);
   expect(changes == 2, "and back once");
-  expect(least > 60 && most < 140 && jump < 15 && longest_dark < 200, "brightness %.0f to %.0f, jumps of at most %.0f, dark for %.0f ms", least, most, jump, longest_dark);
-  number("changeover_back_ms", longest_dark);
-  (void)d;
+  expect(least > 60 && most < 140 && jump < 15 && longest < 250 && heat, "brightness %.0f to %.0f, jumps of at most %.0f, the low light away for %.0f ms", least, most, jump, longest);
+  number("changeover_back_ms", longest);
+  expect(off < 180 && strays < 10, "the thermal core's pictures came %.0f us beside their moment at the most, and %d of them by more than the %.0f that the tables leave", off, strays, w.SPARE);
+  number("heat_off_us", off);
+  number("heat_strays", strays);
   w.light[0] = w.light[1] = 3e5;                        // out of a dark house into the light, and back: how long until it sees?
   w.run(5);
-  auto right = [&] { return w.fpga.sending(0) && w.fpga.shown(0) > 60 && w.fpga.shown(0) < 130; };
+  auto right = [&] { return w.fpga.shown(0) > 60 && w.fpga.shown(0) < 130; };
   w.light[0] = w.light[1] = 3e3;
   w.run(0.05);
   double s = w.until(right, 5);
@@ -452,6 +475,98 @@ static int dusk() {
 
 // How far the heat has to move at so many metres, in 256ths of the core's pixels: tables for 100 m, 31 mm between it and a camera, its lens of 9.2 mm, pixels of 12 um
 static int closer(double metres) { return (int)lrint(256 * 0.031 * 9.2e-3 / 12e-6 * (1 / metres - 0.01)); }
+
+// FLIR says only about how long the thermal core takes from a sync to its first pixel. The goggle has to find out, and a core that can't keep to its sync gets a sign
+static int step() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  double from = 0, last = 0, moved = 0;                 // when its pictures began, when one last came at a wrong time, and when its sync was moved last
+  uint32_t place = 0;
+  int wrong = 0;
+  w.each_ms = [&] {
+    if (w.heat_off() > 0.7 * w.SPARE) { last = w.t; wrong++; }
+    if (w.r(FPGA_HEAT_AT) != place) { place = w.r(FPGA_HEAT_AT); moved = w.t; }
+  };
+  auto on = [&](bool knows, double deaf = 0) {          // seconds until they come when they are due
+    w.press(3, 1.2);
+    w.core.mute = deaf > 0;
+    w.until([&] { return w.core.alive(); }, 10);
+    if (deaf > 0) { w.run(deaf); w.core.mute = false; }
+    if (knows) { w.until([&] { return w.core.sync_mode == 2; }, 2); w.run(0.1); }               // until then it goes by its own clock
+    from = last = w.t;
+    w.run(7);
+    return (last - from) / SECOND;
+  };
+  auto off = [&] { w.press(3, 1.2); w.run(3); };
+  auto says = [&](const char *what, double at_most) { return w.until([&] { return w.text(312) == what; }, at_most); };
+  w.start();
+  w.run(0.2);
+  w.core.takes = 8444 + 2400;
+  double s = on(false);
+  expect(s < 3 && w.text(312).empty(), "a core that takes 2.4 ms longer than its data sheet says: %.1f s after its first picture they come when they are due [%s]", s, w.line().c_str());
+  number("in_step_s", s);
+  expect(moved < last + 0.2 * SECOND, "and from then on its sync stays where it is (%.2f s later it was moved last)", (moved - last) / SECOND);
+  off();
+  s = on(true);
+  expect(s == 0, "the next start knows that from the beginning (%.1f s)", s);
+  off();
+  s = on(true, 1);
+  expect(s == 0, "nor is it forgotten when the core only begins to answer a second after its first picture (%.1f s)", s);
+  w.core.stumbles = 40;
+  wrong = 0;
+  w.run(10);
+  expect(wrong >= 14 && wrong <= 16, "one in 40 of its pictures comes 1.5 ms late: only those are in a wrong place, %d in 10 s", wrong);
+  w.core.stumbles = 0;
+  off();
+  w.core.frozen = 1500;
+  on(true);
+  s = (last - w.core.last_flat) / SECOND;
+  w.core.frozen = 0;
+  expect(s > 0.3 && s < 0.45, "should they come late while it corrects its flat field, they come when they are due right after it (%.2f s after it began)", s);
+  off();
+  w.core.takes = 8444 - 2900 + 2 * SECOND / 60;
+  s = on(false);
+  expect(s < 4 && moved < last + 0.2 * SECOND, "another one that takes 2.9 ms less and two whole pictures more, for the older Boson is so slow: after %.1f s, and then its sync stays where it is", s);
+  w.core.shakes = 85;
+  last = 0;
+  w.run(30);
+  expect(w.text(312).empty(), "one that varies by almost all that the tables leave isn't said to be out of step");
+  w.core.shakes = 40;
+  w.core.one_shot = false;
+  s = says("HEAT SYNC", 30);
+  expect(s >= 0 && w.both() && w.r(FPGA_CTRL) & CTRL_HEAT, "its output isn't set to one-shot: after %.1f s the line says so [%s]", s, w.line().c_str());
+  number("astray_s", s);
+  w.core.one_shot = true;
+  s = says("", 30);
+  expect(s >= 0, "and no longer %.1f s after it has been set", s);
+  w.run(3);
+  last = 0;
+  w.run(2);
+  expect(!last, "then its pictures come when they are due");
+  w.core.rows = 514;
+  s = says("HEAT ROWS", 10);
+  expect(s >= 0, "its telemetry is on: after %.1f s the line says so [%s]", s, w.line().c_str());
+  number("torn_s", s);
+  w.core.rows = 512;
+  s = says("", 10);
+  expect(s >= 0, "and no longer %.1f s after it is off", s);
+  off();
+  w.core.old = true;
+  on(false);
+  s = says("HEAT SYNC", 30);
+  expect(s >= 0 && w.core.flat_mode == 1 && w.core.alive(), "one that is too old to follow: its pictures stay, it cares for its flat field by itself, and the line says it [%s]", w.line().c_str());
+  off();
+  w.core.old = false;
+  w.press(3, 1.2);
+  w.until([&] { return w.both(); }, 5);
+  bool silent = true;
+  w.each_ms = [&] { silent &= w.text(312).empty(); };
+  w.run(6);
+  w.heat_off();
+  w.run(2);
+  expect(silent && w.heat_off() < 0.7 * w.SPARE, "with a newer one in its place the line says nothing of that any more, from the start");
+  return w.finish();
+}
 
 static int keys() {
   Goggle w;
@@ -736,7 +851,7 @@ static int faults() {
   s = w.until([&] { return !w.camera[0].on; }, 5);
   expect(s >= 0 && s < 2, "left camera sends nothing: switched off after %.2f s", s);
   w.run(4);
-  expect(w.fpga.sending(1) && w.drawing(1) && w.text(312) == "LEFT OUT", "the right eye goes on, and the line says what is missing [%s]", w.line().c_str());
+  expect(w.fpga.shows(1) && w.drawing(1) && w.text(312) == "LEFT OUT", "the right eye goes on, and the line says what is missing [%s]", w.line().c_str());
   w.camera[0].broken = false;
   s = w.until(eyes, 20);
   expect(s >= 0, "it comes back after %.1f s", s);
@@ -771,7 +886,16 @@ static int faults() {
   w.run(5);
   expect(w.core.power && w.core.alive(), "a core that only doesn't answer is left alone");
   w.core.mute = false;
-  w.run(3);
+  w.run(8);
+  w.core.mute = true;                                   // a loose cable: it doesn't answer, and is gone while a question still waits
+  double last = w.core.spoken;
+  w.until([&] { return w.core.spoken > last + SECOND; }, 5);
+  w.run(0.9);                                           // it takes two more seconds until that is noticed, and by then the next one waits
+  w.core.dead = true;
+  s = w.until([&] { return !w.core.power; }, 5);
+  w.core.dead = w.core.mute = false;
+  expect(s >= 0 && w.until([&] { return w.core.power && w.core.sync_mode == 2 && w.core.flat_mode == 0; }, 20) >= 0, "a core that stopped before it had answered is told everything again");
+  w.run(2);
   w.imu.dead = true;
   w.run(3);
   expect(w.both() && w.text(312) == "MOTION", "motion sensor dead: the picture goes on [%s]", w.line().c_str());
@@ -827,7 +951,7 @@ static int battery_runs_out() {
   w.run(4);                                             // until the thermal core runs, too
   watched("full,", 60, 2);
   number("minutes_when_full", battery.minutes);
-  keep.power = 3;                                       // the flood light at its brightest: half the time
+  keep.power = 3;                                       // the flood light at its brightest
   w.press(2, 1.2);
   w.run(5);
   watched("with the flood light", 40, 2);
@@ -985,11 +1109,96 @@ static int lamps() {
     w.run(0.3);
     expect(fabs(w.lamp_watts() / 4.2 / share[i] - 1) < 0.02, "%.0f %%: %.3f W, current at %.0f %%, on for %.0f %% of the time", 100 * share[i], w.lamp_watts(), 100 * w.level[0], 100 * w.fpga.lamp(0));
   }
+  w.battery.greed = 1.145;                              // a hungry goggle with both lights, down to the last drop: the pack's limiter must never cut it off
+  w.rail = 3.36;                                        // and its chip measures too much
+  double amperes = 0, dimmest = 9;
+  w.each_ms = [&] { amperes = std::max(amperes, w.battery.watts / w.battery.volts()); };
+  for (double left = 0.1; left > 0.005; left -= 0.005) {
+    w.battery.energy = w.battery.full * left;
+    w.run(1);
+    if (w.both()) dimmest = std::min(dimmest, w.lamp_watts());
+  }
+  expect(amperes < Battery::LIMIT && dimmest > 1.8 && dimmest < 3.5, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W at last", amperes, dimmest);
+  number("most_amperes", amperes);
+  w.battery.white = 1;                                  // now with all white screens too, that get brighter and darker while the thermal core's shutter moves
+  w.air = 0;
+  w.board = w.pods = 20;                                // and that aren't dimmed because they are hot
+  w.battery.energy = w.battery.full * 0.3;
+  w.press(3, 1.2);                                      // off and on again, as with another battery
+  w.run(3);
+  w.press(3, 1.2);
+  w.run(8);
+  w.press(2, 1.2);
+  amperes = 0;
+  int flats = w.core.flats, asked = 0, brightest = 0, last = 0;
+  static const int wish[] = {7, 3, 6, 7, 5, 7, 0, 7};
+  for (double left = 0.3; left > 0.005; left -= 0.005) {
+    keep.bright = (uint8_t)wish[asked % 8];
+    w.battery.energy = w.battery.full * left;
+    w.run(asked % 3 ? 0.4 : 0.01);
+    core_flat();
+    asked++;
+    w.run(1.6);
+    if (wish[(asked - 1) % 8] == 7) brightest = std::max(brightest, last = w.screen[0].level);
+  }
+  expect(amperes < Battery::LIMIT, "all white screens, step after step, and %d flat fields: no more than %.2f A", w.core.flats - flats, amperes);
+  expect(w.core.flats - flats == asked, "none of the %d flat fields was left out", asked);
+  expect(brightest == 7 && last < 7 && last > 3, "of the steps 0 to 7 there is %d as long as the battery isn't nearly empty, and %d at last", brightest, last);
+  number("most_amperes_white", amperes);
+  w.battery.greed = 1;
+  w.battery.white = 0;
+  w.rail = 3.398;
+  keep.bright = 4;
+  w.battery.energy = w.battery.full;
+  w.each_ms = [] {};
+  w.run(5);
   w.light[0] = w.light[1] = 3e4;                        // by day the exposure must be a whole number of pulses while they are dimmed
   keep.power = 0;
   w.run(4);
   int pulse = w.camera[0].whole() / 25;
   expect(!light_is_night() && w.camera[0].shown.rows % pulse == 0, "exposure of %d rows with pulsed lights, one every %d", w.camera[0].shown.rows, pulse);
+  return w.finish();
+}
+
+// The chip measures by its own supply, and its pulses are as high, but on board A that isn't 3.3 V. And FLIR's own software reaches the thermal core through the
+// USB-C socket, but only while no more stands there than FLIR allows
+static int volts() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  w.begin();
+  w.battery.gauge = false;
+  w.press(2, 1.2);
+  for (double rail : {3.36, 3.44}) {
+    w.rail = rail;
+    w.battery.energy = w.battery.full * 0.55;
+    w.run(8);
+    w.led = 84;                                         // then the light may take little more than a quarter of its current
+    w.run(0.3);
+    double v = w.battery.volts(), share = 0.5 + 0.25 * (v - 7.4) / 0.4, light = 1 - 0.8 * (w.led - 70) / 15;                    // app/battery.c when the gauge is silent, and app/lamps.c
+    expect(fabs(battery.share - share) < 0.08, "supply of %.2f V: battery of %.2f V taken for %.0f %% full, it should be %.0f", rail, v, 100 * battery.share, 100 * share);
+    expect(fabs(w.level[0] - light) < 0.025, "and light of %.0f degrees dimmed to %.3f, it should be %.3f", w.led, w.level[0], light);
+  }
+  w.battery.gauge = true;
+  w.press(2, 1.2);
+  expect(!w.pin[USB_SEL], "nothing in the USB-C socket: it leads to the microcontroller");
+  for (auto [there, leads] : {std::pair{5.0, true}, {5.5, false}, {4.5, true}, {5.3, false}, {5.1, true}, {4.1, false}}) {
+    bool early = false;
+    for (double v = 0; v < there; v += 0.1) {           // it rises within half a tenth of a second, through what would suit
+      w.socket = v;
+      w.run(0.001);
+      early |= w.pin[USB_SEL];
+    }
+    w.socket = there;
+    w.run(0.4);
+    expect(w.pin[USB_SEL] == leads && !early, "%.1f V there: it leads to the %s%s", there, w.pin[USB_SEL] ? "thermal core" : "microcontroller", early ? ", and did before that stood still" : "");
+    w.socket = 0;
+    w.run(0.1);
+  }
+  w.socket = 5;
+  w.run(0.4);
+  w.press(3, 1.2);
+  w.run(3);
+  expect(!w.pin[USB_SEL] && !w.pin[CORE_EN], "switched off: back to the microcontroller");
   return w.finish();
 }
 
@@ -1085,6 +1294,22 @@ static int same() {
     w.until([&] { return w.irq_when != last; }, 3);
     w.to(w.t - (uint32_t)(w.clock() - w.irq_when) + 0.008 * SECOND);
   };
+  auto says = [&](const char *when) {                   // exposure, 2 x 2 pixels and the way round, out of the row that each camera sends before its picture
+#ifndef CHIP                                            // whose program may be speaking to the FPGA just now
+    bool right = true;
+    for (int e = 0; e < 2; e++) {
+      w.fpga.begin(READS);
+      w.fpga.word(1u << 31 | (FPGA_READ_TAKEN_LEFT + (uint32_t)e));
+      uint32_t taken = w.fpga.word(0);
+      w.fpga.end();
+      right &= taken && taken == w.camera[e].taken;
+    }
+    expect(right, "%s the FPGA can tell how each camera has taken its picture", when);
+#else
+    (void)when;
+#endif
+  };
+  w.core.boots = 0.4 * SECOND;                          // so that the thermal core's pictures get into step meanwhile
   w.notes = fopen(given["notes"].c_str(), "w");
   w.light[0] = w.light[1] = 1e4;
   w.head.wobble = w.imu.loud = 0;                       // nothing by chance, and nothing close to where the firmware decides one way or the other
@@ -1098,7 +1323,9 @@ static int same() {
   w.press(1, 0.1);
   double s = w.until([&] { return !keep.night; }, 1);
   expect(s >= 0, "it has found out that it is day");
+  w.run(0.25);                                          // until both cameras send again
   picture();
+  says("by day");
   w.light[0] = w.light[1] = 1;                          // it gets dark, and the head holds still
   s = w.until([&] { return keep.night; }, 1);
   expect(s >= 0, "and that it is night");
@@ -1106,6 +1333,8 @@ static int same() {
   w.run(0.2);
   w.imu.zero[0] = 0.2;                                  // and now of four
   w.run(0.3);
+  picture();
+  says("at night");
   w.fpga.dump(given["dump"].c_str());
   w.press(3, 0.85);
   expect(w.drawing(0) && w.drawing(1), "both screens show something");
@@ -1120,8 +1349,8 @@ static int same() {
 #include "updates.hpp"
 
 int main(int n, char **a) {
-  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"keys", keys}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
+  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"signs", signs}, {"stow", stow},
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
     {"doze", doze}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else

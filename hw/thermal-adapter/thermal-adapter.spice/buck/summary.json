@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:09:01Z",
+ "generated": "2026-12-25T00:25:30Z",
  "schematic": {
   "file": "thermal-adapter.kicad_sch",
-  "sha256": "f60eb8ae62975da346d511bb3ae755971417e1d21a3011ae4ba20f4c782f6d92",
+  "sha256": "2cfa75b014933dcea1c22f75e4c312e73c843e91fc54af0a95ff830f56213d93",
   "files": [
    "thermal-adapter.kicad_sch",
    "host.kicad_sch",
@@ -19,13 +19,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "thermal-adapter.spice.toml",
-  "sha256": "e82dfcec9125dbbe8e7f055856d7c00499308e2650350a4500f34c03cfe6a0d2"
+  "sha256": "50b1848cdbfc9bb9aaa01408da2e2db5997787cab57e4f7aeb0427941e773fbf"
  },
  "models_sha256": "91f6bd16b5979e1d0163f5946002c7121a2d7fbc0577a510a6de15340085411e",
  "simulator": "ngspice 42",
@@ -127,48 +127,49 @@
      "from": 3.5e-05,
      "to": 4.9e-05,
      "max": 0.06,
-     "value": 0.0007253299999998575,
+     "value": 0.0008239400000000785,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+13.6 %"
     },
     {
      "probe": "+3V3_BOSON",
      "measure": "pp",
      "from": 8.5e-05,
      "max": 0.06,
-     "value": 0.0010934699999998188,
+     "value": 0.0015948999999997326,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+45.9 %"
     },
     {
      "probe": "+3V3_BOSON",
      "measure": "min",
      "from": 3e-05,
-     "min": 3.14,
-     "value": 3.22993829,
+     "min": 3.17,
+     "value": 3.27413559,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+1.4 %"
     },
     {
      "probe": "+3V3_BOSON",
      "measure": "max",
      "max": 3.46,
-     "value": 3.29126915,
+     "value": 3.35830719,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "+2.0 %"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-24T11:03:49Z",
+  "record": "2026-12-24T11:09:01Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the sidecar"
   ],
-  "moved": 0
+  "moved": 4
  }
 }

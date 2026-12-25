@@ -1,28 +1,30 @@
 {
  "about": "Results of gateware/sim/run.py",
- "design": "12579fce219b3054",
+ "design": "b7223304160cebbf",
  "made_with": {
   "left": {
    "rows_most": 54,
    "rows_mean": 44.8,
    "memory_used": 0.627,
-   "screen_after_camera_us": 401.3
+   "screen_after_camera_us": 586.5
   },
   "right": {
    "rows_most": 51,
    "rows_mean": 43.1,
    "memory_used": 0.601,
-   "screen_after_camera_us": 314.1
+   "screen_after_camera_us": 499.2
   },
   "registers": {
    "CTRL": 115,
    "FRAME": 2475000,
    "CAM_AT": 0,
-   "SCR_LEFT": 59599,
-   "SCR_RIGHT": 46637,
-   "HEAT_AT": 1310004,
+   "SCR_LEFT": 87099,
+   "SCR_RIGHT": 74137,
+   "HEAT_AT": 1322387,
+   "CORE_320": 0,
    "CAM_ROW": 1100,
    "CAM_ROWS": 2160,
+   "CAM_SKIP": 43,
    "LAMP_EVERY": 99000,
    "SCR_ROW": 1471,
    "SCR_SKIP": 72,
@@ -42,9 +44,11 @@
    "SIGN_B_LEFT": 56624366,
    "SIGN_B_RIGHT": 56755443
   },
-  "thermal_rows": 25
+  "thermal_rows": 33,
+  "heat_due": 101386
  },
  "control_works": true,
+ "rows_cut_out_as_they_should": true,
  "against_the_exact_calculation": {
   "heat": {
    "left": {
@@ -52,6 +56,7 @@
     "rms": 0.432,
     "99.9_percent_within": 1.38,
     "most": 10.6,
+    "99.9_percent_of_the_heat_within": 1.42,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
@@ -60,6 +65,7 @@
     "rms": 0.432,
     "99.9_percent_within": 1.38,
     "most": 6.1,
+    "99.9_percent_of_the_heat_within": 1.41,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -69,7 +75,7 @@
     "mean": -0.007,
     "rms": 0.383,
     "99.9_percent_within": 1.06,
-    "most": 10.6,
+    "most": 11.4,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
@@ -77,7 +83,7 @@
     "mean": -0.007,
     "rms": 0.382,
     "99.9_percent_within": 1.06,
-    "most": 9.9,
+    "most": 10.0,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -85,15 +91,15 @@
   "outline": {
    "left": {
     "mean": -0.008,
-    "rms": 0.54,
+    "rms": 0.479,
     "99.9_percent_within": 1.05,
-    "most": 198.8,
+    "most": 191.0,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.008,
-    "rms": 0.518,
+    "rms": 0.53,
     "99.9_percent_within": 1.05,
     "most": 214.3,
     "groups_missing": 0,
@@ -103,17 +109,17 @@
   "heat-only": {
    "left": {
     "mean": -0.339,
-    "rms": 0.477,
+    "rms": 0.467,
     "99.9_percent_within": 1.2,
-    "most": 34.6,
+    "most": 33.8,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
    "right": {
     "mean": -0.339,
-    "rms": 0.469,
+    "rms": 0.465,
     "99.9_percent_within": 1.2,
-    "most": 36.6,
+    "most": 35.8,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -196,6 +202,7 @@
     "rms": 0.423,
     "99.9_percent_within": 1.4,
     "most": 4.0,
+    "99.9_percent_of_the_heat_within": 1.43,
     "groups_missing": 0,
     "light_outside_the_field": 0
    },
@@ -204,6 +211,47 @@
     "rms": 0.455,
     "99.9_percent_within": 1.35,
     "most": 3.3,
+    "99.9_percent_of_the_heat_within": 1.37,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "another goggle, its cameras not steady yet": {
+   "left": {
+    "mean": 0.002,
+    "rms": 0.119,
+    "99.9_percent_within": 0.85,
+    "most": 4.3,
+    "99.9_percent_of_the_heat_within": 0.96,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": 0.002,
+    "rms": 0.113,
+    "99.9_percent_within": 0.82,
+    "most": 3.7,
+    "99.9_percent_of_the_heat_within": 0.91,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "another goggle, its left camera missing": {
+   "left": {
+    "mean": 0.002,
+    "rms": 0.119,
+    "99.9_percent_within": 0.85,
+    "most": 4.3,
+    "99.9_percent_of_the_heat_within": 0.96,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.009,
+    "rms": 0.455,
+    "99.9_percent_within": 1.35,
+    "most": 3.3,
+    "99.9_percent_of_the_heat_within": 1.37,
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
@@ -225,45 +273,89 @@
     "groups_missing": 0,
     "light_outside_the_field": 0
    }
+  },
+  "a thermal core of 320 x 256": {
+   "left": {
+    "mean": -0.006,
+    "rms": 0.38,
+    "99.9_percent_within": 1.27,
+    "most": 3.7,
+    "99.9_percent_of_the_heat_within": 1.85,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.016,
+    "rms": 0.458,
+    "99.9_percent_within": 1.35,
+    "most": 4.8,
+    "99.9_percent_of_the_heat_within": 1.83,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
+  },
+  "a thermal core of 320 x 256, its next picture": {
+   "left": {
+    "mean": -0.006,
+    "rms": 0.38,
+    "99.9_percent_within": 1.27,
+    "most": 3.7,
+    "99.9_percent_of_the_heat_within": 1.85,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   },
+   "right": {
+    "mean": -0.016,
+    "rms": 0.458,
+    "99.9_percent_within": 1.35,
+    "most": 4.8,
+    "99.9_percent_of_the_heat_within": 1.83,
+    "groups_missing": 0,
+    "light_outside_the_field": 0
+   }
   }
  },
  "delay_us_least_mean_most": {
   "left": {
    "camera_to_screen_link": [
-    53.7,
+    53.6,
     200.9,
-    347.3
+    347.2
    ],
    "thermal_to_screen_link": [
-    356.4,
-    624.7,
-    895.0
+    458.0,
+    726.5,
+    996.9
    ],
    "camera_to_screen_link_by_starlight": [
-    138.6,
+    138.5,
     287.9,
     437.0
    ]
   },
   "right": {
    "camera_to_screen_link": [
-    47.4,
-    189.3,
-    329.4
+    47.7,
+    189.6,
+    329.7
    ],
    "thermal_to_screen_link": [
-    269.1,
-    537.5,
-    807.7
+    370.8,
+    639.2,
+    909.6
    ],
    "camera_to_screen_link_by_starlight": [
-    130.6,
-    276.3,
-    418.5
+    130.8,
+    276.4,
+    418.6
    ]
   }
  },
  "thermal_rows_late": 0,
+ "the_fpga_says_of_the_core": {
+  "rows": 512,
+  "late_us": 0.1
+ },
  "grid_off_mrad": {
   "left": {
    "red": {
@@ -334,7 +426,7 @@
     "1400, 0 left out": 1.31,
     "1450, 0 left out": 1.0,
     "1500, 0 left out": 0.68,
-    "1550, 0 left out": 0.7,
+    "1550, 0 left out": 0.77,
     "1600, 0 left out": null
    }
   }
@@ -345,23 +437,25 @@
     "rows_most": 45,
     "rows_mean": 30.9,
     "memory_used": 0.327,
-    "screen_after_camera_us": 36.1
+    "screen_after_camera_us": 197.5
    },
    "right": {
     "rows_most": 61,
     "rows_mean": 52.4,
     "memory_used": 0.498,
-    "screen_after_camera_us": 266.0
+    "screen_after_camera_us": 427.4
    },
    "registers": {
     "CTRL": 115,
     "FRAME": 2476900,
     "CAM_AT": 0,
-    "SCR_LEFT": 5362,
-    "SCR_RIGHT": 39506,
-    "HEAT_AT": 1255999,
+    "SCR_LEFT": 29332,
+    "SCR_RIGHT": 63476,
+    "HEAT_AT": 1265102,
+    "CORE_320": 0,
     "CAM_ROW": 1598,
     "CAM_ROWS": 1456,
+    "CAM_SKIP": 193,
     "LAMP_EVERY": 99076,
     "SCR_ROW": 1388,
     "SCR_SKIP": 0,
@@ -381,25 +475,26 @@
     "SIGN_B_LEFT": 56624366,
     "SIGN_B_RIGHT": 56755443
    },
-   "thermal_rows": 66
+   "thermal_rows": 74,
+   "heat_due": 42201
   },
   "by_starlight": {
    "left": {
     "rows_most": 47,
     "rows_mean": 32.9,
     "memory_used": 0.352,
-    "screen_after_camera_us": 165.2
+    "screen_after_camera_us": 315.9
    },
    "right": {
     "rows_most": 63,
     "rows_mean": 54.4,
     "memory_used": 0.503,
-    "screen_after_camera_us": 395.2
+    "screen_after_camera_us": 545.8
    }
   },
   "tables_off_mrad": {
    "lens": 0.253,
-   "heat": 0.74
+   "heat": 0.735
   },
   "delay_us_least_mean_most": {
    "left": {
@@ -409,25 +504,107 @@
      379.8
     ],
     "thermal_to_screen_link": [
-     352.5,
-     1043.0,
-     1714.6
+     452.6,
+     1143.1,
+     1814.8
     ]
    },
    "right": {
     "camera_to_screen_link": [
-     75.9,
-     340.2,
-     614.5
+     76.3,
+     340.5,
+     614.7
     ],
     "thermal_to_screen_link": [
-     582.5,
-     1273.0,
-     1944.5
+     682.5,
+     1373.1,
+     2044.7
     ]
    }
   },
   "rows_late": 0
+ },
+ "core_of_320_x_256": {
+  "made_with": {
+   "left": {
+    "rows_most": 45,
+    "rows_mean": 30.9,
+    "memory_used": 0.327,
+    "screen_after_camera_us": 197.5
+   },
+   "right": {
+    "rows_most": 61,
+    "rows_mean": 52.4,
+    "memory_used": 0.498,
+    "screen_after_camera_us": 427.4
+   },
+   "registers": {
+    "CTRL": 115,
+    "FRAME": 2476900,
+    "CAM_AT": 0,
+    "SCR_LEFT": 29332,
+    "SCR_RIGHT": 63476,
+    "HEAT_AT": 324462,
+    "CORE_320": 1,
+    "CAM_ROW": 1598,
+    "CAM_ROWS": 1456,
+    "CAM_SKIP": 1,
+    "LAMP_EVERY": 99076,
+    "SCR_ROW": 1388,
+    "SCR_SKIP": 0,
+    "HOT": 64,
+    "SMOOTH": 0,
+    "GAIN": 256,
+    "AGC_LO": 20114,
+    "AGC_SHIFT": 0,
+    "REACH_RED": 1238,
+    "REACH_GREEN": 1230,
+    "REACH_BLUE": 1221
+   },
+   "thermal_rows": 204,
+   "heat_due": 1774562
+  },
+  "lens": "17 mm",
+  "tables_off_mrad": {
+   "lens": 0.253,
+   "heat": 0.215
+  },
+  "delay_us_least_mean_most": {
+   "left": {
+    "camera_to_screen_link": [
+     105.8,
+     224.1,
+     379.8
+    ],
+    "thermal_to_screen_link": [
+     609.6,
+     5877.6,
+     11210.5
+    ]
+   },
+   "right": {
+    "camera_to_screen_link": [
+     76.3,
+     340.5,
+     614.7
+    ],
+    "thermal_to_screen_link": [
+     839.5,
+     6106.5,
+     11440.4
+    ]
+   }
+  },
+  "rows_late": 0,
+  "too_early_and_too_late_by_us": 90,
+  "the_fpga_says_of_it": {
+   "rows": 256,
+   "late_us": 90.1
+  }
+ },
+ "thermal_pixels_not_as_calculated": {
+  "640 x 512": 0,
+  "320 x 256": 0
  },
  "width_mrad": {
   "left": {
@@ -449,7 +626,7 @@
  },
  "heat_off_mrad_right_and_down": {
   "left": [
-   0.43,
+   0.44,
    -0.02
   ],
   "right": [

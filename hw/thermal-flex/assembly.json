@@ -11,7 +11,7 @@
   "notes": {
     "J1": "Check pin 1 against a real core before you fit it: 3.3 V belongs on pads 2, 4, 6 and 8.",
     "J2": "The contacts of the tail, no part. They go into Hirose FH26W-39S on the main board.",
-    "R1, R2, R3, R4": "Two dividers that hold UART_SIN and pin 58 at 1.80 V. Never change one alone: no core pin may see more than 1.98 V."
+    "R1, R2, R3, R4": "Two dividers that hold UART_SIN and pin 58 at 1.85 V. Never change one alone: no core pin may see more than 1.98 V."
   },
   "no_part": {
     "FID": "fiducial"

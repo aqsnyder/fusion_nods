@@ -13,6 +13,7 @@
     "J2": "Goes onto QSE1 of Efinix's FMC to QSE card. Do not fit it before the card has been measured.",
     "JP1, JP2, JP3": "Headers, soldered by hand after reflow. Shunts: JP1 at USB, JP2 off for the first test, JP3 open.",
     "C10": "220 pF: it sets the rise of the core's supply. A higher value makes it slower than the 1 ms FLIR allows.",
+    "R7, R8": "0.1 %: they set the core's supply to 3.398 V. No 1 % part in their place.",
     "D1": "Green: the core's supply is on.",
     "JP4, JP5": "Closed solder bridges in the copper, nothing to fit. Cut JP4 to measure the core's current across JP3, JP5 to turn the LED off."
   },

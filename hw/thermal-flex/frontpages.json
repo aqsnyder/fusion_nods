@@ -17,7 +17,7 @@
     "Board C of the fusion goggle in its goggle form: a flex that carries the mate of a Teledyne FLIR Boson+ or Boson (80 pin Hirose DF40) and plugs into board A with a 39 way, 0.3 mm tail. There are no chips on it: board A has the supply, and the FPGA bank it reaches is fixed at 1.8 V.",
     "- Video: 16 bit parallel CMOS, pixel clock with a ground on each side, syncs.",
     "- Control: UART, reset, EXT_SYNC, USB 2.0 for FLIR's own software.",
-    "- Supply: five contacts and four core pins for 3.3 V, 0.7 A.",
+    "- Supply: five contacts and four core pins for 3.3 V, up to 1.03 A while the core's shutter moves.",
     "- The bench adapter (hw/thermal-adapter) does the same job on the development kit, with buffers on every signal.",
     "- Requirements, decisions and open questions: docs/thermal.md, docs/boards.md, hw/thermal-flex/README.md."
   ],

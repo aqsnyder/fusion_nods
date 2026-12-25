@@ -8,6 +8,8 @@ module lines
   input  regs_t       r,
   input  logic        running,              // the frame's clock runs
   input  logic [21:0] t,                    // and stands there
+  input  logic [11:0] cam_y,                // rows since the cameras' last sync
+  output logic [1:0]  hush,                 // no message to this camera may begin now
   output logic [1:0]  cam_en, cam_xclr, cam_inck,   // left, right: supplies on, out of reset, clock of 37.125 MHz
   output logic [1:0]  cam_ready,            // the other lines may be used
   output logic [1:0]  scr_en, scr_run,      // supplies on, out of reset
@@ -35,6 +37,14 @@ module lines
       cam_ready[e] <= !rst && cam_en[e] && r.lines[e] && &after;        // 55 us later
     end
   end
+
+  // A camera that runs takes over what it was told from the third to the fifth row after its sync, and may not be spoken to then. So no
+  // message to it begins from the interrupt before the sync until eight rows after it
+  logic soon;
+  assign hush = {2{soon}} & r.ctrl[5:4];
+  always_ff @(posedge clk)
+    if (!running || cam_y == 12'd8) soon <= 1'b0;
+    else if (t == r.irq_at) soon <= 1'b1;
 
   logic [21:0] n;
   always_ff @(posedge clk) begin

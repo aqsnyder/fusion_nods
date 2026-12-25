@@ -21,7 +21,7 @@ params = { tdly = "0.65" }
   stop = 0.06
   probes = ["+3V3", "+0V95", "+0V85", "+1V8", "+3V3_FPGA", "+1V1", "+5V3", "+3V8"]
   checks = [
-    { probe = "+3V3", measure = "min", from = 0.0055, min = 3.2 },
+    { probe = "+3V3", measure = "min", from = 0.0055, min = 3.36, max = 3.44 },
     { probe = "+0V95", measure = "min", from = 0.00869, to = 0.040, min = 0.95 },   # core up ...
     { probe = "+0V85", measure = "min", from = 0.00869, to = 0.040, min = 0.82 },
     { probe = "+0V95", measure = "max", max = 0.97 },
@@ -52,7 +52,7 @@ params = { tdly = "1.85" }
   stop = 0.06
   probes = ["+3V3", "+0V95", "+0V85", "+1V8", "+3V3_FPGA", "+1V1", "+5V3", "+3V8"]
   checks = [
-    { probe = "+3V3", measure = "min", from = 0.0055, min = 3.2 },
+    { probe = "+3V3", measure = "min", from = 0.0055, min = 3.36, max = 3.44 },
     { probe = "+0V95", measure = "min", from = 0.01079, to = 0.040, min = 0.95 },   # core up ...
     { probe = "+0V85", measure = "min", from = 0.01079, to = 0.040, min = 0.82 },
     { probe = "+0V95", measure = "max", max = 0.97 },
@@ -67,4 +67,35 @@ params = { tdly = "1.85" }
     { probe = "+1V8", measure = "min", from = 0.040, to = 0.0405, min = 1.0 },           # on the way down +1V8 stays above +1V1
     { probe = "+1V1", measure = "max", from = 0.0405, max = 0.9 },
     { probe = "+1V8", measure = "max", from = 0.055, max = 0.1 },
+  ]
+
+# The thermal core's supply: U6, the switch U17 and the bead, up to the connector J8. The core takes 0.48 A as a rule and 1.03 A while its
+# shutter moves (FLIR's data sheet, table 21), here for 1 ms. Two connectors and the flex behind J8 take up to 104 mV more (README.md, "The
+# thermal core's 3.3 V"), and the core wants 3.14 V at its pins: so 3.25 V have to be left at J8. FLIR also wants it up within 1 ms.
+# Ceramics at their capacitance under 3.4 V, *estimated*: 22 uF 0805 15, 1 uF 0.7. The copper is kicad-physics's.
+[[circuit]]
+name = "Thermal core"
+refs = ["U6", "C20", "C21", "C22", "C23", "R20", "R21", "R22", "U17", "C8", "C9", "FB1", "C10"]
+sources = { "VIN_SYS" = "PULSE(0 7.2 0 200u 200u 1 2)", "CORE_ON" = "PULSE(0 3.3 6m 1u 1u 10m 1)" }
+params = { tdly = "0.65" }
+values = { C9 = "0.7u", C10 = "15u", C21 = "15u", C22 = "15u" }
+parasitic = [{ pin = "U17.1", henry = 5e-10, ohm = 0.0163 }, { pin = "FB1.1", henry = 3e-9, ohm = 0.0047 }]
+spice = """
+Vcore core_t 0 PULSE(0.48 1.03 10m 5u 5u 1m 1)
+Bcore n_3V3_CORE 0 I = V(core_t) * (0.5 + 0.5*tanh((V(n_3V3_CORE)-2)*10))
+"""
+
+  [[circuit.analysis]]
+  name = "On, the shutter, off"
+  type = "tran"
+  step = 5e-6
+  stop = 0.02
+  max_step = 5e-6
+  probes = ["CORE_ON", "+3V3", "+3V3_CORE"]
+  checks = [
+    { probe = "+3V3_CORE", measure = "max", to = 6.02e-3, max = 0.33 },                   # from under 10 %
+    { probe = "+3V3_CORE", measure = "min", from = 7.02e-3, to = 15.9e-3, min = 3.25 },   # to in its range within 1 ms, and there with the shutter
+    { probe = "+3V3_CORE", measure = "max", max = 3.46 },
+    { probe = "+3V3", measure = "min", from = 6e-3, min = 3.36 },                         # nothing else on it may notice
+    { probe = "+3V3_CORE", measure = "final", max = 0.3 },
   ]

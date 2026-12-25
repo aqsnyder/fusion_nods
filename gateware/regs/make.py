@@ -20,7 +20,8 @@ def rows(name):
 
 
 REGISTERS, STATUS, TABLES = rows("registers.csv"), rows("status.csv"), rows("tables.csv")
-CAM_COLS = re.search(r"CAM_COLS *= (\d+)", (ROOT / "gateware/rtl/common/goggle_pkg.sv").read_text())[1]
+SIZES = (ROOT / "gateware/rtl/common/goggle_pkg.sv").read_text()
+CAM_COLS, CAM_FIRST = (re.search(rf"{name} *= (\d+)", SIZES)[1] for name in ("CAM_COLS", "CAM_FIRST"))
 
 
 def package():
@@ -42,13 +43,15 @@ def header():
     out = [f"/* {NOTE} */", "#ifndef FPGA_REGS_H", "#define FPGA_REGS_H", ""]
     for r in REGISTERS:
         out += [f"/* {r['meaning']}. {r['bits']} bits, starts as {r['default']} */", f"#define FPGA_{r['name']} 0x{int(r['address'], 0):05x}u"]
+    out += ["/* All of their addresses are below this */", f"#define FPGA_REGISTERS 0x{max(int(r['address'], 0) for r in REGISTERS) + 1:05x}u"]
     out += ["", "/* When read, the same addresses hold something else */"]
     for r in STATUS:
         out += [f"/* {r['meaning']} */", f"#define FPGA_READ_{r['name']} 0x{int(r['address'], 0):05x}u"]
     out += [""]
     for t in TABLES:
         out += [f"/* {t['meaning']}. {t['bits']} bits */", f"#define FPGA_{t['name']} 0x{int(t['block']) << 16:05x}u"]
-    out += ["", "/* Columns that it keeps of a camera's 3840, as in gateware/rtl/common/goggle_pkg.sv */", f"#define FPGA_CAM_COLS {CAM_COLS}u"]
+    out += ["", "/* As in gateware/rtl/common/goggle_pkg.sv: columns that it keeps of a camera's 3840, and rows from the cameras' sync to the first one that they send */",
+            f"#define FPGA_CAM_COLS {CAM_COLS}u", f"#define FPGA_CAM_FIRST {CAM_FIRST}u"]
     return "\n".join(out + ["", "#endif", ""])
 
 

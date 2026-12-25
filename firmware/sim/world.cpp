@@ -39,17 +39,22 @@ extern "C" bool port_get(enum port_in pin) {
   }
 }
 
-extern "C" float port_volts(enum port_volts what) {
-  World &w = *world;
-  if (what == BATTERY) return (float)(w.adapter ? w.adapter_volts : !w.battery.plugged ? 0 : w.t < w.steady_from ? 4.9 : w.battery.volts());
-  if (w.led < -273) return 3.3f;                        // the cable to the light's board is open
-  double r = 1e4 * exp(3380 * (1 / (w.led + 273.15) - 1 / 298.15));
-  return (float)(3.3 * r / (r + 1e4));
+double World::volts(enum port_volts what) {
+  if (what == BATTERY) return adapter ? adapter_volts : !battery.plugged ? 0 : t < steady_from ? 4.9 : battery.volts();
+  if (what == SOCKET) return socket;
+  if (led < -273) return rail;                          // the cable to the light's board is open
+  double r = 1e4 * exp(3380 * (1 / (led + 273.15) - 1 / 298.15));
+  return rail * r / (r + 1e4);
 }
+extern "C" float port_volts(enum port_volts what) { return (float)(world->volts(what) * (double)RAIL / world->rail); }         // the chip measures by its own supply
 
 extern "C" void port_level(int light, float share) {
   if (share < 0.05f || share > 1) world->complaints.say(world->t, "light's level out of range");
-  world->level[light] = share;
+  World &w = *world;
+  if (share == w.level[light]) return;
+  w.level_was[light] = (float)w.glow(light);
+  w.level_at[light] = w.t;
+  w.level[light] = share;
 }
 
 static enum port_pace pace;
@@ -231,7 +236,7 @@ void World::interrupts() {
   if (imu_waits && !busy) { imu_waits = false; woke = true; imu_calls(imu_when); }
 }
 
-double World::next() { return std::min({imu.next, chip->next(), next_ms, bus_done, adapter ? adapter->due : NEVER, core.out.empty() ? NEVER : core.out.front().first}); }
+double World::next() { return std::min({imu.next, chip->next(), next_ms, bus_done, core.next(), adapter ? adapter->due : NEVER, core.out.empty() ? NEVER : core.out.front().first}); }
 
 void World::advance(double us) {
   double end = t + us;
@@ -245,7 +250,8 @@ void World::advance(double us) {
       bus_done = NEVER;
       bus = bus_fails ? BUS_FAILED : BUS_DONE;
       std::copy(bus_answer.begin(), bus_answer.end(), bus_to);
-    } else if (adapter && n == adapter->due) adapter->answers();
+    } else if (n == core.next()) { if (core.begins_one()) chip->heat(core.rows); }
+    else if (adapter && n == adapter->due) adapter->answers();
     else if (!core.out.empty() && n == core.out.front().first) {
       if (heard.size() < 256) heard.push_back(core.out.front().second);
       core.out.pop_front();
@@ -273,11 +279,15 @@ void World::slow_things() {
   chip->power(fpga_may());
   bool runs = chip->runs();
   double dt = 0.001, lamps = lamp_watts();
-  board += ((runs ? air + 21 : air) + 1.6 * lamps - board) * dt / 700;
-  pods += ((runs ? air + 22 : air) + 1.2 * lamps - pods) * dt / 1200;
+  board += ((runs ? air + 24 : air) + 1.9 * lamps - board) * dt / 700;           // as mechanical/heat/results.json says
+  pods += ((runs ? air + 24 : air) + 1.1 * lamps - pods) * dt / 1200;
   if (led > -273) led += (board + 12 * lamps - led) * dt / 40;
   core.celsius = board + 8;
-  battery.watts = 0.01 + (runs ? 4.0 + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1 : 0) + 1.1 * lamps : 0);
+  double cameras = 0.85 * (camera[0].sends() + camera[1].sends()), shine = 0;
+  for (int e = 0; e < 2; e++) if (drawing(e)) shine += battery.white * 0.95 * exp2(screen[e].level - 7);
+  battery.watts = 0.01 + (runs ? battery.greed * (3.0 + cameras + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1.3 : 0)) + shine + 2.0 * core.stirs() + 1.12 * lamps : 0);
+  if (battery.plugged && battery.watts > Battery::LIMIT * battery.volts()) complaints.say(t, "the pack's limiter cuts the goggle off");
+  if (pin[USB_SEL] && socket > 5.25) complaints.say(t, "more on the thermal core's USB pin than FLIR allows");
   battery.mean += (battery.watts - battery.mean) * dt / 15;
   battery.energy -= battery.watts * dt;
   each_ms();
@@ -312,12 +322,22 @@ void Camera::told(const std::vector<uint8_t> &m) {
   Complaints &c = world->complaints;
   if (m.size() < 3) { c.say(world->t, "%s camera: message of %zu bytes", name.c_str(), m.size()); return; }
   int at = m[0] << 8 | m[1];
-  bool live = at >= 0x3050 && at < 0x3070;
-  if (!asleep() && !live && at != 0x3000 && !bus.missed) c.say(world->t, "%s camera: register %04x written while it runs", name.c_str(), at);
+  bool live = at >= 0x3050 && at < 0x3070, sleeps = asleep();
+  if (!bus.missed && at != 0x3000) {
+    if (!sleeps && !live) c.say(world->t, "%s camera: register %04x written while it runs", name.c_str(), at);
+    if (sleeps && world->t < ends) c.say(world->t, "%s camera: register %04x written before its last picture is out", name.c_str(), at);
+  }
+  if (!sleeps && syncs && bus.began < synced + 5 * row && world->t > synced + 2 * row)                    // page 27: not from the 3rd to the 5th XHS
+    c.say(world->t, "%s camera: spoken to while it takes over its registers", name.c_str());
   for (size_t i = 2; i < m.size(); i++) reg[at + (int)i - 2] = m[i];
   others += at >= 0x4000;
   if (at != 0x3000) return;
-  if (m[2]) { woken = NEVER; others = syncs = 0; return; }
+  if (m[2]) {
+    if (!sleeps) slept = world->t;
+    woken = NEVER;
+    others = syncs = 0;
+    return;
+  }
   woken = world->t;
   if (bus.missed) return;
   static const std::map<int, std::pair<int, int>> must = {{0x3014, {1, 1}}, {0x3015, {2, 2}}, {0x301a, {0, 0}}, {0x3040, {3, 3}}, {0x30a4, {0, 0}}, {0x30a6, {15, 15}},
@@ -327,10 +347,21 @@ void Camera::told(const std::vector<uint8_t> &m) {
   if (others != 239) c.say(world->t, "%s camera: woken after %d of its 239 further registers", name.c_str(), others);
 }
 
-void Camera::sync(int clocks, int row, int rows) {
+// Pages 42 to 44: it is sent into its standby first, finishes the picture that it is sending, and only then its sync may stop and its supplies go
+void Camera::leaves(const char *what) {
+  if (broken || deaf || bus.missed) return;
+  if (!asleep()) world->complaints.say(world->t, "%s camera: %s while it runs", name.c_str(), what);
+  else if (world->t < ends) world->complaints.say(world->t, "%s camera: %s before its last picture is out", name.c_str(), what);
+}
+
+void Camera::sync(int clocks, int pitch, int rows) {
   Complaints &c = world->complaints;
+  if (asleep()) {                                       // it may get it for a moment, but not for nothing
+    if (world->t - slept > 60 * MS) c.say(world->t, "%s camera: sync while it is in standby", name.c_str());
+    return;
+  }
   int all = whole(), pace = get(0x302c, 2), wide = 3856, high = 2180;
-  if (all * row != clocks || 2 * pace != row) c.say(world->t, "%s camera: reads %d rows of %d clocks, and the FPGA goes by %d of %d", name.c_str(), all, 2 * pace, clocks / row, row);
+  if (all * pitch != clocks || 2 * pace != pitch) c.say(world->t, "%s camera: reads %d rows of %d clocks, and the FPGA goes by %d of %d", name.c_str(), all, 2 * pace, clocks / pitch, pitch);
   if (all & 1 || pace < 550) c.say(world->t, "%s camera: an odd number of rows, or faster than it can", name.c_str());
   if (reg[0x3018] == 4) {                               // a window, as its sister has them: at least 1040 x 956, and 70 rows of pause
     int left = get(0x303c, 2), top = get(0x3044, 2);
@@ -340,13 +371,16 @@ void Camera::sync(int clocks, int row, int rows) {
       c.say(world->t, "%s camera: a window of %d x %d from %d, %d can't be", name.c_str(), wide, high, left, top);
   }
   if (wide < 3840 || high < rows + 4 || (rows < 2160 && high != rows + 4)) c.say(world->t, "%s camera: sends %d x %d, and the FPGA wants %d rows", name.c_str(), wide, high, rows);
-  if (asleep()) c.say(world->t, "%s camera: sync while it is in standby", name.c_str());
-  else if (world->t - woken < 24 * MS) c.say(world->t, "%s camera: sync too soon after standby", name.c_str());
+  if (world->t - woken < 24 * MS) c.say(world->t, "%s camera: sync too soon after standby", name.c_str());
   int shr = get(0x3050, 3), gain = get(0x306c, 2);
   if (shr & 1 || shr < all / 25 || shr > all - 2 || gain > 240) c.say(world->t, "%s camera: exposure or gain out of range", name.c_str());
   shown = stage[0];
   stage[0] = {all - shr, gain};
   syncs++;
+  synced = world->t;
+  row = pitch / CLOCK;
+  ends = synced + (38 + high + 2) * row;                // pages 36 and 38: 38 rows until the first one with pixels, and two after the last
+  taken = (uint32_t)(shr | get(0x3020, 1) << 20 | get(0x3021, 1) << 21 | get(0x301b, 1) << 22 | get(0x3018, 1) << 24);
   noted("sync", shown.rows);
 }
 
@@ -394,10 +428,38 @@ void Core::enable(bool on) {
   power = on;
   sync_mode = 0;
   flat_mode = 1;
+  synced = -NEVER;
+  own = on ? world->t + boots : NEVER;
+  begins.clear();
   if (!on) out.clear();
 }
 
-bool Core::alive() const { return power && lines && !dead && world->t - on_at > 3 * SECOND; }
+bool Core::alive() const { return power && lines && !dead && world->t - on_at >= boots; }
+
+// Pages 82 and 83 of its data sheet
+void Core::sync(double t) {
+  if (!power || sync_mode != 2) return;
+  double since = t - synced;
+  if (since < 16.56 * MS) { world->complaints.say(t, "thermal core: a sync so soon after the last one that it doesn't count"); return; }
+  if (synced > 0 && (since < SECOND / 60.25 || since > SECOND / 59.75)) world->complaints.say(t, "thermal core: its sync isn't within 60.0 +- 0.25 Hz");
+  synced = t;
+  if (alive() && one_shot) begins.push_back(t + takes + shakes * std::uniform_real_distribution<double>(-1, 1)(dice) + (stumbles && !(++last % stumbles) ? 1.5 * MS : 0) + (t < freezes ? frozen : 0));
+}
+
+bool Core::begins_one() {
+  if (!begins.empty() && begins.front() <= own) begins.pop_front();
+  else {
+    own += SECOND / 60 * (1 + 30e-6);
+    if (follows()) return false;
+  }
+  return alive();
+}
+
+// While its shutter moves. By itself it does so once, after its start
+bool Core::stirs() const {
+  double on = world->t - on_at;
+  return power && (world->t < stirred + 500 * MS || (on > boots - 0.1 * SECOND && on < boots + 0.6 * SECOND));
+}
 bool Core::wants_flat() const { return world->t - last_flat > 300 * SECOND || last_flat < on_at; }
 
 static uint16_t crc16(const uint8_t *b, size_t n) {
@@ -410,7 +472,8 @@ static uint16_t crc16(const uint8_t *b, size_t n) {
 }
 
 void Core::put(uint8_t b) {
-  if (!power || world->t - on_at < 1.5 * SECOND || mute) return;
+  spoken = world->t;
+  if (!power || world->t - on_at < boots / 2 || mute) return;
   if (b == 0x8e) in.clear();
   in.push_back(b);
   if (b == 0xae) frame();
@@ -425,12 +488,12 @@ void Core::frame() {
   uint32_t function = big(5), value = f.size() >= 19 ? big(13) : 0, status = 0;
   std::vector<uint8_t> data;
   switch (function) {
-    case 0x00050098: sync_mode = (int)value; break;
+    case 0x00050098: if (old) status = 0x0161; else if (sync_mode != (int)value) { sync_mode = (int)value; synced = -NEVER; } break;
     case 0x00050012: flat_mode = (int)value; break;
-    case 0x00050007: last_flat = world->t; freezes = world->t + 400 * MS; flats++; flat_times.push_back(world->t); break;
+    case 0x00050007: stirred = last_flat = world->t; freezes = world->t + 400 * MS; flats++; flat_times.push_back(world->t); break;
     case 0x00050055: data = {0, 0, 0, wants_flat()}; break;
     case 0x0005005f: data = {0, wants_table()}; break;
-    case 0x00050050: table = (int)floor((celsius + 40) / 30); switches++; break;
+    case 0x00050050: stirred = world->t; table = (int)floor((celsius + 40) / 30); switches++; break;
     case 0x00050030: { int v = (int)lround(celsius * 10); data = {(uint8_t)(v >> 8), (uint8_t)v}; break; }
     default: status = 0x0161;
   }

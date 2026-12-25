@@ -14,7 +14,7 @@ enum { BUS_CAMERA = 1 << 0, BUS_SCREEN = 1 << 2 };      /* the right one is a bi
 
 /* What it says of itself, read in one go */
 struct fpga_status {
-    uint32_t frames, late, alive, name, light[2], picture, state, waiting, got, refused;
+    uint32_t frames, late, alive, name, light[2], picture, state, waiting, got, refused, sent[2], taken[2], core;
 };
 enum { FPGA_NAME = 0x464e4f44, STATE_SENDS = 1 << 29 };
 

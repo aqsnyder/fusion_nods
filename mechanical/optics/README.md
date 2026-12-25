@@ -32,7 +32,7 @@ cd mechanical/optics
 | `tolerance.py` | Off-centre, tilted, wedged, too thick, wrong radius, wrong glass: 400 builds, refocused each time |
 | `lens.py` | The two lenses on sale that are tried in the low-light cameras, by their maker's data sheets. `night.py`, `sensors.py`, `near.py` and `figures.py` take them from here |
 | `illuminator.py` | The three infrared LEDs: light on the scene against the camera's picture, range, IEC 62471 eye safety |
-| `night.py` | How clean the low-light picture is under a moon, stars and clouds: the sky's measured colours and brightness, the sensor's data, and the gain of the noise reduction from `gateware/docs/simulation.json`. The same for an image tube |
+| `night.py` | How clean the low-light picture is under a moon, stars and clouds: the sky's measured colours and brightness, the sensor's data, and the gain of the noise reduction from `gateware/docs/simulation.json`. The same for an image tube. And what a warm sensor adds, by the temperatures in `../heat/results.json` |
 | `sensors.py` | Our camera, SiOnyx's with its own lens, and Fairchild's sensor, against the same tube. The sum is tried on sharpness that the US Air Force measured through real goggles |
 | `near.py` | Blur at every distance through each flap, over the picture and by colour, for three strengths of the near lens. Draws `optics-near.png` |
 | `figures.py` | The other pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |

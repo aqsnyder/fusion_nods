@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-24T08:55:16Z",
+ "generated": "2026-12-25T00:34:35Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "3caad65e28541946527f38db7ec88b0cbd6156e67f5522eb8931dd3451374a9b",
+  "sha256": "d7bce53b5c43bfd7a6f7be6ca54745b021ac3ba2976a60381489ff987eda954e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "b60011d9838ddaa9ac24fe09452dec0a3391048a",
+   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "thermal-adapter.physics.toml",
-  "sha256": "ac09dbbb631a53fc7e193c8ad1e518e72838160eceab4c7ff0b73cc7442dd38b"
+  "sha256": "96888095346a7d3df5f768331df7eb145d56572077765144e386ea34717bbc72"
  },
- "command": "kicad-physics all thermal-adapter.kicad_pcb",
+ "command": "kicad-physics thermal thermal-adapter.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -31,11 +31,11 @@
    "h_top_W_m2K": 10.0,
    "h_bottom_W_m2K": 10.0,
    "mesh_mm": 0.5,
-   "nodes": 68190,
-   "heat_W": 0.42141,
+   "nodes": 67510,
+   "heat_W": 0.46742,
    "parts_W": 0.38,
-   "hottest_C": 79.52,
-   "rise_K": 49.52,
+   "hottest_C": 80.68,
+   "rise_K": 50.68,
    "hottest": {
     "layer": "F.Cu",
     "x": 165.0,
@@ -43,62 +43,62 @@
     "near": "U1",
     "pad": "U1:2"
    },
-   "out_top_W": 0.21256,
-   "out_bottom_W": 0.20884,
-   "copper_W": 0.0414,
+   "out_top_W": 0.23539,
+   "out_bottom_W": 0.23203,
+   "copper_W": 0.08741,
    "rails": [
     {
      "name": "VBUS: USB-C to the source jumper",
-     "W": 0.00141,
-     "current_A": 0.55,
+     "W": 0.00299,
+     "current_A": 0.8,
      "copper_at_C": 60.0
     },
     {
      "name": "+5V_HOST: Efinix's card to the source jumper",
-     "W": 0.02412,
-     "current_A": 0.55,
+     "W": 0.05102,
+     "current_A": 0.8,
      "copper_at_C": 60.0
     },
     {
      "name": "5 V in: source jumper to the eFuse",
-     "W": 0.00341,
-     "current_A": 0.55,
+     "W": 0.00722,
+     "current_A": 0.8,
      "copper_at_C": 60.0
     },
     {
      "name": "+5V: eFuse to the buck",
-     "W": 0.00245,
-     "current_A": 0.55,
+     "W": 0.00518,
+     "current_A": 0.8,
      "copper_at_C": 60.0
     },
     {
      "name": "+3V3: inductor to the core switch",
-     "W": 0.00395,
-     "current_A": 0.75,
+     "W": 0.00788,
+     "current_A": 1.06,
      "copper_at_C": 60.0
     },
     {
      "name": "+3V3_CORE: core switch to the current jumper and the 1.8 V regulator",
-     "W": 0.00018,
-     "current_A": 0.73,
+     "W": 0.00038,
+     "current_A": 1.06,
      "copper_at_C": 60.0
     },
     {
      "name": "Current jumper to the ferrite bead",
-     "W": 0.00062,
-     "current_A": 0.7,
+     "W": 0.00135,
+     "current_A": 1.03,
      "copper_at_C": 60.0
     },
     {
      "name": "+3V3_BOSON: ferrite bead to the core's four supply pins",
-     "W": 0.00387,
-     "current_A": 0.7,
+     "W": 0.00838,
+     "current_A": 1.03,
      "copper_at_C": 60.0
     },
     {
      "name": "GND: the core's return to the buck",
-     "W": 0.00139,
-     "current_A": 0.7,
+     "W": 0.00301,
+     "current_A": 1.03,
      "copper_at_C": 60.0
     },
     {
@@ -113,101 +113,102 @@
      "name": "U1",
      "W": 0.25,
      "pads": 6,
-     "C": 67.42,
-     "hottest_C": 79.52
+     "C": 68.52,
+     "hottest_C": 80.68
     },
     {
      "name": "L1",
      "W": 0.03,
      "pads": 2,
-     "C": 55.05,
-     "hottest_C": 66.03
+     "C": 56.11,
+     "hottest_C": 67.09
     },
     {
      "name": "U4",
      "W": 0.02,
      "pads": 7,
-     "C": 42.47,
-     "hottest_C": 42.99
+     "C": 43.53,
+     "hottest_C": 44.03
     },
     {
      "name": "U2",
      "W": 0.03,
      "pads": 6,
-     "C": 44.53,
-     "hottest_C": 45.73
+     "C": 45.61,
+     "hottest_C": 46.77
     },
     {
      "name": "U3",
      "W": 0.05,
      "pads": 5,
-     "C": 44.9,
-     "hottest_C": 47.73
+     "C": 45.93,
+     "hottest_C": 48.76
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 78.39
+     "C": 79.55
     },
     {
      "ref": "L1",
-     "C": 64.81
+     "C": 65.87
     },
     {
      "ref": "R8",
-     "C": 54.19
+     "C": 55.23
     },
     {
      "ref": "R7",
-     "C": 53.82
+     "C": 54.86
     },
     {
      "ref": "C6",
-     "C": 52.19
+     "C": 53.24
     },
     {
      "ref": "C4",
-     "C": 50.6
+     "C": 51.75
     },
     {
      "ref": "U3",
-     "C": 47.73
+     "C": 48.76
     },
     {
      "ref": "C5",
-     "C": 46.85
+     "C": 47.97
     },
     {
      "ref": "U2",
-     "C": 45.69
+     "C": 46.73
     },
     {
      "ref": "C10",
-     "C": 45.24
+     "C": 46.27
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 79.82,
+    "hottest_C": 80.97,
     "moved_pct": 0.6
    },
-   "notes": [],
+   "notes": [
+    "the rails were solved with their copper at 60 °C; where it is at the 81 °C found here, copper has 7 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+   ],
    "plot": "heat1_Core_at_0_7_A__on_the_bench_at_30_C.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-24T08:45:53Z",
+  "record": "2026-12-25T00:32:30Z",
   "board_changed": false,
   "heat": [
    {
     "name": "Core at 0.7 A, on the bench at 30 C",
-    "change": "same",
-    "was_hottest_C": 79.52,
-    "was_rise_K": 49.52,
-    "was_status": "ok"
+    "change": "new"
    }
   ],
-  "removed": []
+  "removed": [
+   "Core at 1.03 A all the time, on the bench at 30 C"
+  ]
  }
 }

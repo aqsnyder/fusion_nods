@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:04:33Z",
+ "generated": "2026-12-24T22:26:58Z",
  "schematic": {
   "file": "sensor-board.kicad_sch",
-  "sha256": "fac6fea1c438ff407e9aabf7fe866f9ed5eccbe3d685be244938c526addc98b0",
+  "sha256": "7f11c9314a40f512ee123c4d2bb7a34e7c25161605df9fd8bbd7550550a8b316",
   "files": [
    "sensor-board.kicad_sch",
    "supplies.kicad_sch",
@@ -19,7 +19,7 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
+   "commit": "b936e04bcacf6e80eccbf97b8328b6cbf3e48ac1",
    "dirty": false
   }
  },
@@ -218,7 +218,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-23T09:51:31Z",
+  "record": "2026-12-24T11:04:33Z",
   "changed": [
    "the schematic"
   ],

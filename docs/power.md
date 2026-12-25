@@ -10,18 +10,20 @@ Reasoning is in section 10.1 of the [study](01-architecture-study.md). Requireme
 ## Budget
 
 {: .guess }
-Estimates. The FPGA figure comes from the Efinity power tool once a design exists, and everything is measured
-on the prototype (Q-18).
+Estimates, except the cameras and the thermal core. The FPGA figure comes from the Efinity power tool once a design exists, and everything is measured
+on the prototype (Q-18). The cameras' figure is from Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf), page 15:
+0.71 W each as a rule, 0.89 W at the highest currents, with all pixels 60 times a second. Until 2026-12-24 *0.5 W* stood here.
+The core's is from FLIR's [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), figure 72: 1.0 W for a Boson+ 640 that is itself at 20 °C, 1.3 W at 75 °C, where it gets on the hottest day.
 
 | Load | Monocular prototype | Final binocular |
 |---|---|---|
-| Thermal core | 0.5-1.0 W | 1.0 W |
-| IMX585 | 0.5 W | 1.0 W |
+| Thermal core | 0.5-1.0 W | 1.0-1.3 W |
+| IMX585 | 0.7-0.9 W | 1.4-1.8 W |
 | FPGA and LPDDR4 | 1.5-2.0 W | 1.8-2.3 W |
 | Screens at night brightness | 0.5-1.0 W | 1.0-2.0 W |
 | MCU, IMU, clocks | 0.15 W | 0.15 W |
-| Converter losses at 85-88% | 0.5-0.7 W | 0.7-1.0 W |
-| **Total** | **3.7-5.3 W** | **5.7-7.5 W** |
+| Converter losses at 85-88% | 0.5-0.8 W | 0.8-1.1 W |
+| **Total** | **3.9-5.8 W** | **6.2-8.7 W** |
 | Flood light at full power | +3.1 W | +3.1 W |
 | Spot light at full power | +1.6 W | +1.6 W |
 
@@ -29,7 +31,12 @@ The screen's seller gives 1.6 W each for a white picture at 1800 cd/m2. How much
 measured. The lights are 2.8 W and 1.4 W in the LEDs ([figures](low-light.md#illuminator)) plus their drivers' loss. At a tenth of
 its power the flood still reaches 14 m and costs 0.3 W.
 
-If SiOnyx's camera replaces the IMX585 (D-21, D-81), add about 0.6 W per eye: 1.1 W each against about 0.5 W. The runtime falls to *7.5 to 9.4 h*, and at the lower end PWR-1 is missed.
+While the thermal core's shutter moves, for a moment every few minutes, it takes 1.8 W more. For the running time that is nothing, but the pack has to give it (below).
+
+If SiOnyx's camera replaces the IMX585 (D-21, D-81), add 0.2 to 0.4 W per eye: 1.1 W each against 0.7 to 0.9 W. The runtime falls to *7.1 to 9.1 h*.
+
+**With the heat alone in the picture the cameras could sleep,** for *1.7 W* less. The FPGA makes dark rows for a camera that sends nothing (D-99), so only the firmware
+would have to change. It isn't done, because the low light would then come back *0.2 s* late, and the goggle measures the light of the scene with its cameras.
 
 | Measured | Prototype | Binocular | Date |
 |---|---|---|---|
@@ -42,12 +49,16 @@ Aaron chose four on 2026-12-23 (D-60), because an AN/PVS-31A runs at least 8 hou
 
 | Pack | Energy | Cells alone | Runtime, binocular | With illuminator on |
 |---|---|---|---|---|
-| **4 x 21700 (2S2P), chosen** | 72 Wh | 280 g | *8.6 to 11.4 h* | *6.1 to 7.4 h* with the flood at full power |
-| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *4.3 to 5.7 h* | *3.1 to 3.7 h* |
+| **4 x 21700 (2S2P), chosen** | 72 Wh | 280 g | *7.4 to 10.5 h* | *5.5 to 7.0 h* with the flood at full power |
+| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *3.7 to 5.2 h* | *2.7 to 3.5 h* |
 
 The hours use nine tenths of the cells' energy, at room temperature. In the cold less comes out: the [Molicel
 P50B](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) is made to work down to -40 °C, but how much it gives there at our low
 current is not known yet. It hangs on the helmet in the wind, so it gets as cold as the air.
+
+**More hours from the same case,** for whoever stays above -20 °C: cells of 5.8 Ah instead of 5.0, such as [LG's M58T](https://www.dnkpower.com/lg-inr21700m58t-5800mah/), are up to
+1 mm longer and 3 g heavier, and would give *8.6 to 12.1 h*. LG makes them for -20 °C at the lowest, so they can't be the goggle's only cells (ENV-1). The gauge needs their capacity,
+and they may be charged up to 50 °C only, where board E stops at 60 °C.
 
 **The case** is machined from aluminium (D-67): 107 x 108 x 37 mm, curved to the helmet, *419 g* with cells, board E, plug and caps. It is as tight as
 the goggle, 20 m for 2 hours ([toughness](toughness.md)). A one-way valve lets out the gas of a failing cell and lets no water in. The USB-C socket
@@ -64,7 +75,10 @@ cells. Nothing is ordered.
 | Charging from 5 V USB-C | TI BQ25886 (D-35, D-72) | 1.5 A to 8.4 V, or 8.2 V by a solder bridge |
 | Output to the head unit | TI TPS259571 (D-37) | 2.24 A limit, off below 5.3 V |
 
-The limit leaves room for an 8 W head unit, which draws 1.33 A at 6 V and would run *about 8 h* on nine tenths of the four cells' energy.
+The limit leaves room for a head unit of 8.7 W, which draws 1.5 A at 6 V. With both infrared lights at full power it takes 13.4 W, and that is too much for a nearly empty
+battery: *2.3 A*, where [TI](https://www.ti.com/lit/ds/symlink/tps2595.pdf) lets the limiter hold back from 2.05 A on, and the whole goggle would go dark. So the firmware
+dims the lights then, in the worst case to *half*, and does so before the thermal core's shutter moves. At last it holds back the brightest two of the screens' eight steps too
+([simulated](firmware.md#what-it-does-by-itself)).
 
 Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
 of 56 x 15 mm. With nothing to touch, the charger would reach the 120 °C at which it slows itself down. So a soft pad under it leads the
@@ -99,7 +113,7 @@ In the [mechanical model](mechanical.md) the four cells stand side by side acros
 | 0.95 V, 0.85 V, 1.8 V, 1.1 V, 3.3 V | Ti180, LPDDR4, flash, microcontroller | On board A, one TPSM82903 module each, 3 A at most, started in order by hardware (D-46, [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#supplies)). The core's current is not known yet (Q-57) |
 | 5.3 V, 0.6 A at most per eye | Board D | On board A (`VPOD`, D-53). Stays on for 0.5 s after `POD_EN` goes low |
 | 3.8 V, *0.3 A* per eye | Board B's regulators | On board A (`VCAM`). Stays on for 0.2 s after the camera's enable goes low |
-| 3.3 V clean, *0.5 A* at start | Thermal core | On board A in the goggle (`3V3_CORE`), on board C on the bench |
+| 3.4 V clean, *0.4 A*, 1.03 A while the shutter moves | Thermal core | On board A in the goggle (`3V3_CORE`), on board C on the bench. 3.14 V have to arrive (D-100) |
 | 1.8 V | Every link's logic; the bank that reaches the thermal core | On board A |
 | 1.8 V, 5.8-6.0 V, -4 to -5.5 V | Screen | On board D, sequenced in hardware (PWR-3). The other hot loop that matters most |
 | Sensor rails per the Sony datasheet | IMX585 | On the module, in the goggle on board B: 1.1 V from a buck, 1.8 V and 3.3 V from LDOs, ordered in hardware (D-43) |

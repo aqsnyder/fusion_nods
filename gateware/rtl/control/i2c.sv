@@ -10,6 +10,7 @@ module i2c (
   input  logic            put,
   input  logic [15:0]     word,
   input  logic [3:0]      on,               // buses whose other end has power. The others are left alone
+  input  logic [3:0]      hush,             // buses on which no message may begin just now. One that has begun goes on
   input  logic [3:0]      scl, sda,         // how the lines stand
   output logic [3:0]      scl_low, sda_low, // pull them down
   output logic [9:0]      waiting,          // words that are not done yet
@@ -60,7 +61,7 @@ module i2c (
       if (take != done) waiting <= take ? waiting + 10'd1 : waiting - 10'd1;
       if (busy || waiting == 0) settled <= '0;
       else if (settled != 2'd3) settled <= settled + 2'd1;
-      else begin
+      else if (mid || (q[15:12] & hush) == 0) begin
         busy <= 1'b1;
         n    <= {3'd0, !q[11]};
         p    <= '0;

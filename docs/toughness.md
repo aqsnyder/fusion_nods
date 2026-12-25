@@ -127,27 +127,27 @@ The whole head unit in 2.3 million cells ([how](https://github.com/aqsnyder/fusi
 
 | | Heat inside | Screens | Housing | Image sensors | FPGA | Converters |
 |---|---|---|---|---|---|---|
-| Night picture, still air | 7.8 W | *22.4 °C* | *20.8 °C* | *21.3 °C* | *22.0 °C* | *25.1 °C* |
-| Night picture, 1 m/s of wind | 7.8 W | *14.0 °C* | *12.8 °C* | *13.2 °C* | *13.9 °C* | *17.0 °C* |
-| All white picture, still air | 9.7 W | *30.6 °C* | *23.6 °C* | *24.1 °C* | *24.7 °C* | *27.8 °C* |
-| Night picture, both infrared lights on, still air | 11.1 W | *27.1 °C* | *29.0 °C* | *29.4 °C* | *30.1 °C* | *33.4 °C* |
+| Night picture, still air | 9.3 W | *24.6 °C* | *24.6 °C* | *29.5 °C* | *25.9 °C* | *29.1 °C* |
+| Night picture, 1 m/s of wind | 9.3 W | *15.4 °C* | *15.5 °C* | *20.4 °C* | *16.8 °C* | *20.0 °C* |
+| All white picture, still air | 11.1 W | *32.7 °C* | *27.2 °C* | *32.2 °C* | *28.5 °C* | *31.8 °C* |
+| Night picture, both infrared lights on, still air | 12.5 W | *29.2 °C* | *32.6 °C* | *37.4 °C* | *33.9 °C* | *37.2 °C* |
 
 What limits it are the parts, not the metal:
 
 | Part | Works at | Stored at | In the goggle |
 |---|---|---|---|
-| [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *71 °C* in still air of 49 °C, so the firmware dims them there; 63 °C in a breeze. *-18 °C* in still air of -40 °C, *-26 °C* in a breeze |
-| [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *70 °C* at 49 °C, 78 °C with both lights on |
-| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *70 °C* at 49 °C: more noise |
+| [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *74 °C* in still air of 49 °C, so the firmware dims them there; 64 °C in a breeze. *-15 °C* in still air of -40 °C, *-25 °C* in a breeze |
+| [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *74 °C* at 49 °C. With both infrared lights at full power it would be 82 °C, but the firmware dims them [long before](firmware.md#what-it-does-by-itself) |
+| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *79 °C* at 49 °C: more noise. On a night of 20 °C it is 50 °C ([what that costs](low-light.md#what-to-expect-at-night)) |
 | [FPGA](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), grade I3 (D-70) | -40 to 100 °C | | |
-| [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *71 °C* at 49 °C |
+| [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *73 °C* at 49 °C |
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
 The small parts don't limit it. All 148 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
 ([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)).
 
-49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 64 to 54 °C.
+49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 67 to 57 °C.
 
 ## What falls short
 
@@ -155,7 +155,7 @@ The small parts don't limit it. All 148 part numbers on the boards were looked u
 |---|---|---|
 | **The screens at -40 °C.** Their makers allow -20 °C, one seller [-30](https://www.panoxdisplay.com/micro-display/1inch-microoled2560x2560.html). Switched on cold, they gain less than 1 °C in the first three minutes | Decides how far below -20 °C the goggle can be switched on | A cold test of the first bought screen (Q-77). Until then: switch it on under a jacket, and it keeps itself warm enough in still air |
 | **The battery socket at 20 m.** Its maker states [2 m for 24 hours](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf), with the plug in or out | Unknown. The AN/PVS-31A has a plug of the same series and is sold for 20 m | A pressure test of the bare socket before anything else. If it leaks, the chamber behind it is filled with silicone |
-| **The focus of the low-light cameras** may drift from one end of the climate to the other: *4 to 10 µm*, a blur of *one to two pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
+| **The focus of the low-light cameras** may drift by *6 to 15 µm* at either end of the climate, a blur of *one to two and a half pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **A fall on concrete** without the case bends the pod carrier. Straight onto an eyepiece a short one is enough, and from *0.3 m* on the pod also strikes the housing behind it | The goggle needs a spare part. The blow on the rear cover isn't calculated | Accepted (ENV-9). A spare carrier goes into the case |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
@@ -169,7 +169,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 1. **Leak test of the empty metal,** and later at every closing: pump the housing through its port to 200 mbar and watch it for 15 minutes. *A rise of 1 mbar, at the same temperature, stands for about a drop of water in
    2 hours at 20 m.*
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
-3. **Cold and hot chamber** with a 7.8 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
+3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
 4. **Falls** with a steel dummy in place of the thermal core: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again.
 5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
 6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.

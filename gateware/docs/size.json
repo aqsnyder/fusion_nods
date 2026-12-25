@@ -1,7 +1,20 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "39f87422a2400aaf",
+ "design": "9ec5597b037e6d3b",
  "blocks": {
+  "row_in": {
+   "name": "Cutting the picture out of what a camera sends",
+   "times": 2,
+   "cells": 459,
+   "lut": 127,
+   "add": 123,
+   "ff": 279,
+   "shift": 0,
+   "memories": 0,
+   "multiplications": 0,
+   "dsp": 0,
+   "levels": 5.3
+  },
   "mend": {
    "name": "Bad pixels",
    "times": 2,
@@ -174,22 +187,22 @@
   "agc": {
    "name": "Thermal contrast",
    "times": 1,
-   "cells": 968,
-   "lut": 516,
-   "add": 271,
-   "ff": 401,
+   "cells": 974,
+   "lut": 521,
+   "add": 272,
+   "ff": 402,
    "shift": 3,
    "memories": 3,
    "multiplications": 1,
    "dsp": 1,
-   "levels": 6.4
+   "levels": 7.0
   },
   "fade": {
    "name": "Fading at the edge",
    "times": 1,
-   "cells": 241,
-   "lut": 102,
-   "add": 100,
+   "cells": 243,
+   "lut": 103,
+   "add": 101,
    "ff": 56,
    "shift": 3,
    "memories": 0,
@@ -200,11 +213,11 @@
   "heat_layer": {
    "name": "Laying the heat over both pictures",
    "times": 1,
-   "cells": 5498,
-   "lut": 3281,
-   "add": 1443,
-   "ff": 2800,
-   "shift": 64,
+   "cells": 5662,
+   "lut": 3352,
+   "add": 1485,
+   "ff": 2923,
+   "shift": 66,
    "memories": 81,
    "multiplications": 42,
    "dsp": 42,
@@ -213,10 +226,10 @@
   "genlock": {
    "name": "Frame clock",
    "times": 1,
-   "cells": 355,
-   "lut": 149,
-   "add": 206,
-   "ff": 37,
+   "cells": 390,
+   "lut": 157,
+   "add": 211,
+   "ff": 93,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
@@ -239,21 +252,21 @@
   "lines": {
    "name": "Switching lines and lights",
    "times": 1,
-   "cells": 625,
-   "lut": 309,
+   "cells": 634,
+   "lut": 317,
    "add": 292,
-   "ff": 116,
+   "ff": 117,
    "shift": 0,
    "memories": 0,
    "multiplications": 0,
    "dsp": 0,
-   "levels": 5.5
+   "levels": 5.4
   },
   "i2c": {
    "name": "I2C to cameras and screens",
    "times": 1,
-   "cells": 291,
-   "lut": 118,
+   "cells": 292,
+   "lut": 119,
    "add": 117,
    "ff": 167,
    "shift": 0,
@@ -276,15 +289,15 @@
   }
  },
  "all_blocks_together": {
-  "cells": 94917,
-  "lut": 61623,
-  "add": 18238,
-  "ff": 44712,
-  "shift": 1600,
+  "cells": 96292,
+  "lut": 62089,
+  "add": 18515,
+  "ff": 45594,
+  "shift": 1602,
   "memories": 869,
   "multiplications": 341,
   "dsp": 341,
-  "levels": 7.4
+  "levels": 8.3
  },
  "first_design": {
   "cells": 197,
@@ -298,8 +311,8 @@
   "levels": 3.0
  },
  "total": {
-  "cells": 113209,
-  "shift": 1600,
+  "cells": 114584,
+  "shift": 1602,
   "memories": 1023,
   "dsp": 341
  },
@@ -310,7 +323,7 @@
   "dsp": 640
  },
  "share_percent": {
-  "cells": 65.5,
+  "cells": 66.3,
   "shift": 5.0,
   "memories": 79.9,
   "dsp": 53.3

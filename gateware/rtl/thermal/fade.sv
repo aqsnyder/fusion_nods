@@ -4,6 +4,7 @@ module fade
   import goggle_pkg::*;
 (
   input  logic       clk, rst,
+  input  logic       is_320,                        // the picture has 320 x 256 pixels
   input  logic       i_valid, i_first, i_row,
   input  logic [7:0] i_px,
   output logic       o_valid, o_first, o_row,       // three clocks later
@@ -25,8 +26,8 @@ module fade
       row <= r;
       col <= c;
     end
-    fr   <= part(r, 10'(THM_ROWS - 1));
-    fc   <= part(c, 10'(THM_COLS - 1));
+    fr   <= part(r, is_320 ? 10'(THM_ROWS / 2 - 1) : 10'(THM_ROWS - 1));
+    fc   <= part(c, is_320 ? 10'(THM_COLS / 2 - 1) : 10'(THM_COLS - 1));
     f    <= fr < fc ? fr : fc;
     px1  <= i_px;
     px2  <= px1;

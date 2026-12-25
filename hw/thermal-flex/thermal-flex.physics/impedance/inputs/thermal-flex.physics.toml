@@ -4,20 +4,21 @@
 [rails]
 temp_C = 60                                        # inside the housing
 
-# 0.7 A at the core, its shutter included: the figure every board of the goggle is built for.
+# The core takes 1.03 A while its shutter moves (FLIR's data sheet, table 21). What the flex may lose of its 3.3 V then is part of a sum:
+# hw/main-board/README.md, "The thermal core's 3.3 V".
 [[rail]]
 name = "+3V3_CORE: the tail's five contacts to the core's four pins"
 from = ["J2:2", "J2:3", "J2:4", "J2:5", "J2:6"]
-loads = { "J1:2" = 0.175, "J1:4" = 0.175, "J1:6" = 0.175, "J1:8" = 0.175 }
-max_drop_mV = 30
+loads = { "J1:2" = 0.2575, "J1:4" = 0.2575, "J1:6" = 0.2575, "J1:8" = 0.2575 }
+max_drop_mV = 36
 
 [[rail]]
 name = "GND: the core's return to the tail"
 from = ["J1:1", "J1:3", "J1:5", "J1:7", "J1:10", "J1:13", "J1:19", "J1:20", "J1:29", "J1:30", "J1:39", "J1:40", "J1:49",
         "J1:50", "J1:59", "J1:60", "J1:69", "J1:70", "J1:79"]
 to = ["J2:1", "J2:7", "J2:10", "J2:21", "J2:31", "J2:33", "J2:39"]
-current_A = 0.7
-max_drop_mV = 10
+current_A = 1.03
+max_drop_mV = 12
 
 # 90 ohm all the way down the flex. Off the target are the 4.7 mm at the core's connector, where the two lines come from the odd
 # row on the back and are not yet beside each other: too short to matter at 480 Mbit/s.
@@ -42,7 +43,7 @@ max_listed = 0
 mesh = 0.25
 
 [[heat]]
-name = "Core at 0.7 A, air in the housing at 60 C"
+name = "As if the shutter never stood still, air in the housing at 60 C"
 rails = true
 ambient_C = 60
 h_W_m2K = 5

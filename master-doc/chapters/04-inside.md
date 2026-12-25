@@ -97,7 +97,7 @@ The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that U
 
 ## Cut open: the electronics bay
 
-{{ fig("docs/assets/img/exploded/cut-bay.png", "A cut across the main board. The housing reaches down to the hot chips, the FPGA, the memory and three converters, and touches them through soft pads. With them the hottest part of the board stays at 85 °C in the simulation, without them it would reach 114 °C.", height=5.9) }}
+{{ fig("docs/assets/img/exploded/cut-bay.png", "A cut across the main board. The housing reaches down to the hot chips, the FPGA, the memory and three converters, and touches them through soft pads. With them the hottest part of the board stays at 92 °C in the simulation, without them it would reach 115 °C.", height=5.9) }}
 
 <div class="new"></div>
 

@@ -112,6 +112,8 @@ So the chip averages several pictures ([chapter 7](#c-07)). In clear starlight t
 
 Under thick cloud without a moon next to nothing is left, or, while the head is still, the outlines of trees and fences. There the goggle has its heat picture and its own infrared light.
 
+A warm camera adds electrons of its own: few on a night of 20 °C, twice as many as starlight brings on one of 35 °C.
+
 </div>
 </div>
 

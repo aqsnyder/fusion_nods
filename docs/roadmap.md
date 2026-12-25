@@ -59,7 +59,7 @@ In [four steps](bench.md#what-to-buy-first), each of which answers questions for
 Aaron began with the first of them on 2026-12-24 (D-96).
 
 - [ ] Ti180 J484 development kit. DigiKey had 6 left on 2026-12-24, and the factory takes 75 weeks. The [Topaz Tz170 kit](part-forecast.md#a-second-fpga-for-the-same-pads) does for one eye too (D-88).
-- [ ] Used Boson 320, 60 Hz, bare core with its connector intact.
+- [ ] Used Boson 320, 60 Hz, bare core with its connector intact and a [6.3 or 4.3 mm lens](thermal.md#which-lens-the-stand-in-should-have).
 - [ ] IMX585 mono MIPI module [with its sync pins on pads](bench.md#the-cameras-module) (Q-7), and three each of the two f/1.0 M16 lenses, 8.45 and 5.1 mm (Q-34).
 - [ ] One 1.03" screen with a ready-made pancake lens on it, and the same screen with its HDMI driver board, which is also the spare.
 - [ ] The small things: a board with the STM32G474, a motion sensor, two Raspberry Pi Picos, buttons and wires ([the list](bench.md#what-it-takes)).
@@ -75,6 +75,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [x] Layout, DRC, fab check, loop-inductance check on any converter. **Done when** the `hardware` workflow passes. Revision 0.1, 2026-12-15: the workflow passes. Its connector to the kit was the wrong way round and was turned on 2026-12-24 (Q-29). Q-28 is open before an order.
 - [ ] Fab package released on an `hw-v*` tag and boards ordered (Aaron places the order).
 - [ ] Bring-up on the Boson 320. **Done when** rails, levels and sync are measured and raw video reaches the FPGA (THM-4).
+- [ ] An hour with FLIR's app: the core's [settings](thermal.md#what-has-to-be-set-once), and its own calibration tried behind a piece of germanium (D-101).
 
 ### 1C: gateware on the development kit
 
@@ -122,10 +123,10 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 ## Phase 3: custom electronics
 
 - [ ] Board A, main. Revision 0.1 is drawn and laid out; what is left before an order is Q-56 to Q-60.
-- [ ] Board B, sensor (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-50 to Q-54.
+- [ ] Board B, sensor (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-51 to Q-54.
 - [ ] Board D, display (two). Revision 0.1 is drawn and laid out; what is left before an order is Q-66 to Q-68.
 - [ ] Boards E (battery) and F (UI). Revision 0.1 of both is drawn and laid out; what is left before an order is Q-40 to Q-49.
-- [ ] Monocular bring-up on own boards, then fit the Boson+ and measure thermal latency with sync (LAT-2).
+- [ ] Monocular bring-up on own boards, then fit the Boson+, set it up with FLIR's app, calibrate it behind its window (D-101), and measure thermal latency with sync (LAT-2).
 - [ ] Populate the second eye.
 
 ## Phase 4: optics and housing

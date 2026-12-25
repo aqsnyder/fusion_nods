@@ -128,33 +128,42 @@ struct I2cDevice {
   std::function<void(const std::vector<uint8_t> &)> told = [](auto &) {};       // a whole message
   std::vector<uint8_t> message;
   bool mine = false, missed = false;                    // missed: it was deaf when somebody spoke to it, so nobody can blame the others
+  double began = 0;                                     // the last message on its bus
   bool start(uint8_t byte) { message.clear(); mine = powered() && byte >> 1 == address; missed |= !mine; return mine; }
   bool byte(uint8_t b) { if (mine && powered()) message.push_back(b); else { mine = false; missed = true; } return mine; }
   void stop() { if (mine && !message.empty()) told(message); mine = false; }
 };
 
-// A low-light camera, as far as its registers and its clocks go
+// A low-light camera, as far as its registers and its clocks go, by Sony's data sheet of the IMX585, which hw/sensor-board/README.md links to
 struct Camera {
   I2cDevice bus;
   bool on = false, broken = false, deaf = false;        // has power and a clock; sends no picture; doesn't answer
   std::map<int, int> reg;
-  double woken = NEVER;
+  double woken = NEVER, slept = -NEVER;                 // when it was let out of its standby, and when it was sent there
+  double synced = -NEVER, row = 0, ends = -NEVER;       // its last XVS, a row in us, and when the last row of its last picture is out
+  static constexpr int UNSTEADY = 8;                    // so many pictures after its start aren't fit to be seen
   int others = 0;                                       // registers written that drivers/camera.c doesn't name
   struct Shot { int rows = 0, gain = 0; } stage[2], shown;
-  int syncs = 0;
+  int syncs = 0;                                        // since it was woken
+  uint32_t taken = 0;                                   // what it says of its newest picture, as TAKEN_LEFT in gateware/regs/status.csv
   std::string name;
-  void power(bool now) {
+  void power(bool now, bool in_order = true) {
     if (now == on) return;
+    if (!now && in_order) leaves("its supplies go");
     on = now;
     noted(now ? "on" : "off");
     reg = {{0x3000, 1}};
     woken = NEVER;
+    slept = synced = ends = -NEVER;
     others = syncs = 0;
+    taken = 0;
     bus.missed = false;
     stage[0] = stage[1] = shown = {};
   }
   void told(const std::vector<uint8_t> &m);
   void sync(int clocks, int row, int rows);             // XVS: a picture is read out, and the next exposure begins. And what the FPGA goes by: clocks from one to the next, for a row, and rows
+  void leaves(const char *what);                        // something is taken away from it that it still may need
+  bool sends() { return on && !broken && !asleep(); }
   void noted(const char *what, int v = 0);
   int get(int r, int bytes) { int v = 0; for (int i = 0; i < bytes; i++) v |= reg[r + i] << 8 * i; return v; }
   int whole() { return get(0x3028, 3); }                // rows in the time of a picture
@@ -178,14 +187,30 @@ struct Screen {
   void noted(const char *what, int v = 0);
 };
 
-// The thermal core's serial line. Written after flirpy's description of the frames, and not after drivers/boson.c
+// The thermal core: its serial line, written after flirpy's description of the frames and not after drivers/boson.c, and when its pictures begin.
+// FLIR says only about how long it takes from a sync to its first pixel (docs/thermal.md). So this one takes its own time, and never quite the same
 struct Core {
   bool power = false, lines = false, dead = false, mute = false;
   double on_at = NEVER, freezes = -NEVER, last_flat = 0, line_free = 0;
   std::vector<uint8_t> in;
   std::deque<std::pair<double, uint8_t>> out;
   int sync_mode = 0, flat_mode = 1, flats = 0, switches = 0, table = 0, garbled = 0;
-  double celsius = 20;
+  double celsius = 20, stirred = -NEVER;                // it was told to move its shutter
+  double spoken = 0;                                    // when it was spoken to last, whether it hears it or not
+  bool stirs() const;                                   // it moves: 2 W more
+  double boots = 3 * SECOND, takes = 9300, shakes = 40; // us. The calibration says 8444
+  int stumbles = 0, last = 0;                           // one picture in so many comes 1.5 ms late,
+  double frozen = 0;                                    // and so much later come those that it repeats while it corrects its flat field
+  int rows = 512;                                       // of its pictures: two more with its telemetry on
+  bool one_shot = true;                                 // as FLIR's app has to set it. If not, its pictures go by its own clock, even when it has been told to follow
+  bool old = false;                                     // its software doesn't know yet how to follow
+  double synced = -NEVER, own = NEVER;                  // its last sync; and the next picture by its own clock, which is 30 millionths slow
+  std::deque<double> begins;                            // the pictures that belong to the last syncs
+  std::mt19937 dice{7};
+  bool follows() const { return sync_mode == 2 && one_shot; }
+  void sync(double t);
+  double next() const { return power ? std::min(own, begins.empty() ? NEVER : begins.front()) : NEVER; }
+  bool begins_one();                                    // it is time for that: does a picture come?
   std::vector<double> flat_times;
   void enable(bool on);
   bool alive() const;
@@ -199,6 +224,9 @@ struct Battery {
   double full = 65 * 3600, energy = full, celsius = 20;                 // joules that can be used
   bool plugged = true, gauge = true;
   double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
+  double greed = 1;                                     // 1.145 for a goggle that takes the most that docs/power.md allows
+  double white = 0;                                     // of the picture on the screens: 1 is all white
+  static constexpr double LIMIT = 2.05;                 // amperes: board E's limiter by its tolerance
   double share() const { return std::max(0.0, energy / full); }
   double rest(double share) const;                      // volts without a load
   double volts() const { return rest(share()) - watts / rest(share()) * 0.06; }
@@ -220,6 +248,7 @@ struct Chip {
   virtual double lamp(int l) = 0;                       // share of the time that it lets a light shine
   virtual bool dark(int e) = 0;                         // nothing is drawn on this screen
   virtual void serial(uint8_t b) = 0;                   // from the microcontroller to the thermal core
+  virtual void heat(int rows) = 0;                      // the thermal core's first pixel comes, and so many rows
 };
 
 // The way out of the firmware when nothing goes on after it: the chip begins anew, with the loader or a program; the plug is pulled; the test has seen enough
@@ -243,6 +272,9 @@ struct World {
   double air = 20, board = 20, pods = 20, led = 20;     // degrees
   bool keys[3] = {};
   bool on_usb = false;
+  double socket = 0;                                    // volts at the USB-C socket
+  double rail = 3.398;                                  // and of the chip's own supply: 3.36 to 3.44 on board A, by the tolerances in hw/main-board/README.md
+  double volts(enum port_volts what);                   // as they are, and not as the chip measures them
   bool bought = false;                                  // the bench: a bought board, whose crystal hangs on PF0 and PF1, and an FPGA that already holds its design
 
   bool pin[PORT_OUTS] = {};
@@ -259,8 +291,11 @@ struct World {
   double adapter_volts = 4.7;                           // USB's 5 V, less a diode
   double steady_from = -NEVER;                          // until then the battery's voltage is still on its way up, because its plug bounces
   Chip *chip = nullptr, *design = nullptr;              // the FPGA (titanium.hpp), and what it does once it has loaded all of itself
-  float level[2] = {};                                  // current of the lights
-  double lamp_watts() { return pin[ILLUM_ARM] && good() ? 2.8 * level[0] * chip->lamp(0) + 1.4 * level[1] * chip->lamp(1) : 0; }
+  float level[2] = {};                                  // current of the lights, as they are told
+  float level_was[2] = {};                              // that settles in 2.5 ms (hw/ui-board/README.md), and nobody knows how: until then it counts as the higher one
+  double level_at[2] = {-NEVER, -NEVER};
+  double glow(int l) { return t - level_at[l] < 2.5 * MS ? std::max(level_was[l], level[l]) : level[l]; }
+  double lamp_watts() { return pin[ILLUM_ARM] && good() ? 2.8 * glow(0) * chip->lamp(0) + 1.4 * glow(1) * chip->lamp(1) : 0; }
 
   // The chip's own flash, 2 x 256 KB
   struct Area { size_t at, pages; };

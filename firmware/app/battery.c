@@ -5,13 +5,21 @@
 #include "gauge.h"
 #include "motion.h"
 #include "port.h"
+#include "screen.h"
 
 enum { EVERY = 100000, SURE = 30,               /* us; readings in a row */
        WARN = 30 };                             /* minutes */
 #define NONE 4.0f                               /* volts: less than that is no battery */
 #define EMPTY 5.8f                              /* two cells in series, under load. The pack's own protection waits below */
 #define AT_LAST 6.2f                            /* volts, when there is little left */
-#define USUAL 6.6f                              /* watts, with a picture and without infrared light */
+#define USUAL 7.5f                              /* watts, with a picture and without infrared light */
+/* The pack's limiter lets 2.05 A through for certain, and above that the whole goggle would go dark. Without infrared light it takes 8.7 W from the battery
+ * at the most (docs/power.md). Both screens all white at their brightest take 1.9 W more, one step darker half of that, and so on. And the thermal core's
+ * shutter takes 0.55 A at 3.3 V for a moment (table 21 of FLIR's data sheet) */
+#define AMPERES 1.95f
+#define MOST 8.7f
+#define WHITE 1.9f
+#define SHUTTER 2.0f
 struct battery battery = {.share = 1, .minutes = -1};
 static uint32_t since;
 static float volts, takes = USUAL;
@@ -24,6 +32,12 @@ static float by_volts(float v) {
     for (int i = 1; i < 6; i++)
         if (v < at[i][0]) return at[i - 1][1] + (at[i][1] - at[i - 1][1]) * (v - at[i - 1][0]) / (at[i][0] - at[i - 1][0]);
     return 1;
+}
+
+float battery_spare(int bright, bool shutter) {
+    float v = port_volts(BATTERY);
+    if (v < NONE) return INFINITY;              /* it runs from USB */
+    return AMPERES * v - MOST - ldexpf(WHITE, bright - (SCREEN_LEVELS - 1)) - (shutter ? SHUTTER : 0);
 }
 
 /* How long the battery lasts. The gauge has a word for that, but it goes by its mean current over 15 s, which begins at nothing: just after the

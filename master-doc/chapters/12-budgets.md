@@ -11,7 +11,7 @@ own_numbers = []
 
 {{ draw("power", "Where the battery's power goes, finished goggle. Dark: at least; pale: at most.") }}
 
-The goggle takes 5.7-7.5 W with the infrared lights off. Four 21700 cells hold 72 Wh. That is 8.6 to 11.4 h, with 8 h required. With the flood light at full power it is 6.1 to 7.4 h. In the cold less comes out of the cells; how much less has to be measured. A full charge from a USB-C charger takes about 8 h.
+The goggle takes 6.2-8.7 W with the infrared lights off. Four 21700 cells hold 72 Wh. That is 7.4 to 10.5 h, with 8 h required, so it falls a little short if every load comes out at its highest. With the flood light at full power it is 5.5 to 7.0 h. In the cold less comes out of the cells; how much less has to be measured. A full charge from a USB-C charger takes about 8 h.
 
 {{ page_table("docs/power.md", "Battery", cls="tight") }}
 

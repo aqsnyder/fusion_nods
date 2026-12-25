@@ -17,7 +17,7 @@ One adapter carries one screen. The kit has room for two.
 | kicad-physics, [records](screen-adapter.physics) | All pass. Pairs 97 to 98 ohm (target 100). The two halves of a pair differ by 0.1 mm at most. Ground under every track, a ground via beside every change of layer. The screen's 5.3 V loses 7 mV in the copper from J3 to the cable, 18 mV from the kit's pin. Warmest place 38 C in air at 30 C |
 | kicad-spice, [records](screen-adapter.spice) | Every limit met: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 23 parts, one of them (J1) on the back |
-| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. Three warnings stay: the ODB++ file also counts the two screw slots, no interactive BOM page is made, and no part has an LCSC number |
+| kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: all of them were on other boards already |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).

@@ -2,9 +2,9 @@
 
 **✓ 1 analysis run; all 15 limits met**
 
-Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
+Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table; U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: ON 0.7 V, 0.65 ms delay, 2.7 V/ms, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
 
-148 parts of `main-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
+150 parts of `main-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
 
 ![The schematic sheets the circuit was cut from, plotted by kicad-cli](schematic.png)
 
@@ -14,23 +14,23 @@ Placeholder models: U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Order | lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | same | ✓ |
+| Order | lowest at `+3V3` from 0.0055 s | 3.4 V | 3.36 to 3.44 | same | ✓ |
 | Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | same | ✓ |
 | Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | same | ✓ |
 | Order | highest at `+0V95` | 964 mV | at most 0.97 | same | ✓ |
-| Order | highest at `+1V1` | 1.13 V | at most 1.15 | same | ✓ |
+| Order | highest at `+1V1` | 1.12 V | at most 1.15 | -0.4 % | ✓ |
 | Order | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | same | ✓ |
 | Order | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | same | ✓ |
 | Order | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | same | ✓ |
-| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.8 V | at least 1.74 | same | ✓ |
-| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.13 V | at least 1.06 | same | ✓ |
+| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.81 V | at least 1.74 | +0.4 % | ✓ |
+| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.12 V | at least 1.06 | -0.4 % | ✓ |
 | Order | lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | same | ✓ |
 | Order | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | same | ✓ |
-| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.16 V | at least 1.0 | same | ✓ |
-| Order | highest at `+1V1` from 0.0405 s | 714 mV | at most 0.9 | same | ✓ |
-| Order | highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | same | ✓ |
+| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.17 V | at least 1.0 | +0.4 % | ✓ |
+| Order | highest at `+1V1` from 0.0405 s | 711 mV | at most 0.9 | -0.4 % | ✓ |
+| Order | highest at `+1V8` from 0.055 s | 2.96 µV | at most 0.1 | +0.4 % | ✓ |
 
-Nothing has moved since the record of 2026-12-24 11:06 UTC (the schematic changed since).
+6 results moved since the record of 2026-12-25 00:19 UTC (the schematic and the models changed since).
 
 ## Order
 
@@ -42,35 +42,35 @@ A transient run from 0 to 60 ms.
 
 | Measure | Result | Limit |  |
 |---|---|---|---|
-| lowest at `+3V3` from 0.0055 s | 3.3 V | at least 3.2 | ✓ |
+| lowest at `+3V3` from 0.0055 s | 3.4 V | 3.36 to 3.44 | ✓ |
 | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | ✓ |
 | lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | ✓ |
 | highest at `+0V95` | 964 mV | at most 0.97 | ✓ |
-| highest at `+1V1` | 1.13 V | at most 1.15 | ✓ |
+| highest at `+1V1` | 1.12 V | at most 1.15 | ✓ |
 | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | ✓ |
 | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | ✓ |
 | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | ✓ |
-| lowest at `+1V8` from 0.01419 s to 0.04 s | 1.8 V | at least 1.74 | ✓ |
-| lowest at `+1V1` from 0.0202 s to 0.04 s | 1.13 V | at least 1.06 | ✓ |
+| lowest at `+1V8` from 0.01419 s to 0.04 s | 1.81 V | at least 1.74 | ✓ |
+| lowest at `+1V1` from 0.0202 s to 0.04 s | 1.12 V | at least 1.06 | ✓ |
 | lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | ✓ |
 | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | ✓ |
-| lowest at `+1V8` from 0.04 s to 0.0405 s | 1.16 V | at least 1.0 | ✓ |
-| highest at `+1V1` from 0.0405 s | 714 mV | at most 0.9 | ✓ |
-| highest at `+1V8` from 0.055 s | 2.95 µV | at most 0.1 | ✓ |
+| lowest at `+1V8` from 0.04 s to 0.0405 s | 1.17 V | at least 1.0 | ✓ |
+| highest at `+1V1` from 0.0405 s | 711 mV | at most 0.9 | ✓ |
+| highest at `+1V8` from 0.055 s | 2.96 µV | at most 0.1 | ✓ |
 
 ## The circuit
 
 |  |  |
 |---|---|
-| Parts simulated | 148 |
-| Left out | FB1 (no model) |
+| Parts simulated | 150 |
+| Left out | none |
 | Sheets | `/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/` |
 | Nets held by sources | `VIN_SYS` = PULSE(0 7.2 0 200u 200u 1 2), `PWR_EN` = PULSE(0 3.3 6m 1u 1u 34m 1) |
 | Nets shared with parts outside, left open | `+0V85`, `+0V85_PLL`, `+0V95`, `+0V95_A`, `+1V1`, `+1V8`, `+1V8_MIPI`, `+3V3`, `+3V3_CORE`, `+3V3_FPGA`, `+3V8`, `+5V3`, `3V3_CORE_SW`, `CORE_CT`, `CORE_EN`, `POD_L_PWR`, `POD_R_PWR`, `SYS_PG`, `VPOD_L`, `VPOD_R` |
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C8 | 470p | GRM1555C1H471JA01D | built in | simulated |
+| C8 | 220p | GRM1555C1H221JA01D | built in | simulated |
 | C9 | 1u | GRM155Z71A105KE01D | built in | simulated |
 | C10 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C11 | 1u | GRM155Z71A105KE01D | built in | simulated |
@@ -182,7 +182,7 @@ A transient run from 0 to 60 ms.
 | C173 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C174 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C175 | 22u 6V3 | CL10X226MQ8QRWC | built in | simulated |
-| FB1 | 120R 3A | BLM18KG121TN1D | none | no model |
+| FB1 | 26R 6A | BLM18KG260TN1D | `BEAD` from `inline`; PLACEHOLDER: the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table | simulated |
 | FB2 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
 | FB3 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
 | FB4 | 10R 1A | BLM15PG100SN1D | resistor (ohm 0.025) | simulated |
@@ -193,8 +193,9 @@ A transient run from 0 to 60 ms.
 | R16 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R17 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R18 | 100k | ERJ-2RKF1003X | built in | simulated |
-| R20 | 26k1 | ERJ-2RKF2612X | built in | simulated |
-| R21 | 249k | ERJ-2RKF2493X | built in | simulated |
+| R20 | 0R | ERJ-2GE0R00X | built in | simulated |
+| R21 | 10k7 0.1% | ERA-2AEB1072X | built in | simulated |
+| R22 | 49k9 0.1% | RG1005P-4992-B-T5 | built in | simulated |
 | R30 | 11k | ERJ-2RKF1102X | built in | simulated |
 | R31 | 100k | ERJ-2RKF1003X | built in | simulated |
 | R32 | 60k4 | ERJ-2RKF6042X | built in | simulated |
@@ -225,14 +226,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `158247f3dda1500f…` |
-| Schematic commit | `9a7930035a2c` |
+| Schematic checksum (SHA-256, all sheets) | `c921cb2e8258d6fd…` |
+| Schematic commit | `d576b3b66d17`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
-| Models checksum | `933738fd989fdc2a…` |
+| Models checksum | `038d4c2b81d3edf2…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 11:09 UTC |
+| Run at | 2026-12-25 00:32 UTC |
 | Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

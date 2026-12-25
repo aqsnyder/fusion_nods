@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Which goggles the FPGA has room for: how long the screens may pause between two pictures, how crooked a camera may sit, with which lenses it fits, and
-how different the two of a goggle may be. Prints the tables of docs/picture-path.md: the share of the memory for camera rows that is used, and how far up
-and down the picture then reaches.
+how different the two of a goggle may be. Prints the tables of docs/picture-path.md: how full the memory for camera rows or the one for thermal rows gets,
+whichever gets fuller, and how far up and down the picture then reaches. The first table is about the thermal core, for docs/thermal.md: how full the memory
+for its rows gets, and how long its heat waits there.
 
-    python3 limits.py       # a minute and a half on four cores
+    python3 limits.py       # two to three minutes on four cores
+    python3 limits.py heat  # only the thermal core, a quarter of a minute
 """
 import concurrent.futures as cf
+import sys
+
+import numpy as np
 
 import goggle as g
 import tables
@@ -16,6 +21,8 @@ FOCAL = (5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0)           # mm
 SHORT = (0.05, 0.08, 0.11, 0.14, 0.17, 0.20, 0.23, 0.26)        # by which a lens draws shorter at 36 degrees than one that keeps straight lines straight
 SIZE = (0.95, 0.975, 1, 1.025, 1.05)                            # of what a lens draws, against its data sheet
 APART = range(9)                                                # percent by which one lens draws larger than the other
+CORES = [("Boson 320", *lens) for lens in ((4.3, 50.0), (6.3, 34.1), (9.1, 24.1), (13.8, 16.0), (18, 12.2), (25, 8.8))] + [("Boson+ 640", 9.2, 49.9)]     # mm, and
+#                                                                 degrees that the lens shows from side to side, by FLIR's lists
 
 
 def fits(focal, *bent, apart=0, pause=g.SCR_PAUSE, **crooked):
@@ -26,9 +33,22 @@ def fits(focal, *bent, apart=0, pause=g.SCR_PAUSE, **crooked):
     return tried[unit.whole, unit.skip], tables.shows(unit)
 
 
+def heat(core, *lens):
+    """What a thermal core needs at night of the memory for its rows, beside such cameras' lenses, and how many milliseconds its pixels wait by day until the
+    camera's come over which they are laid, on average and at most."""
+    unit = g.Unit(cam_bend=g.lens(*lens), core=core)
+    tables.choose(unit)
+    share, start = tables.views(unit)[1], tables.heat_schedule(unit, [tables.heat_nodes(unit, e) for e in (0, 1)])[0]
+    x, y = np.meshgrid(np.linspace(-36, 36, 145), np.linspace(-25, 25, 101))
+    (u, v), (_, row) = unit.thermal(0, x, y), unit.camera(0, x, y)
+    seen = (np.hypot(x, y) < g.FIELD) & (row > 0) & (row < unit.rows - 1) & (u > 1) & (u < core.cols - 2) & (v > 1) & (v < core.rows - 2)
+    waits = 1e3 * (((unit.first() + row) * unit.row - start) / g.CLOCK - v * core.line)[seen]
+    return share, waits.mean(), waits.max()
+
+
 def cell(at):
-    share, degrees = at.result()
-    return "no" if share > 1 else f"{100 * share:.0f} %, {degrees:.1f}°"
+    share, *more = at.result()
+    return "no" if share > 1 else f"{100 * share:.0f} %, {more[0]:.1f}°" if len(more) == 1 else f"{100 * share:.0f} %, {more[0]:.1f} to {more[1]:.1f} ms"
 
 
 def table(title, heads, rows):
@@ -40,6 +60,11 @@ def table(title, heads, rows):
 if __name__ == "__main__":
     with cf.ProcessPoolExecutor(4) as pool:
         lenses = [(f"{v[0]} mm", v) for v in g.LENSES.values()]
+        cores = [(name, g.Core(*g.CORES[name], *lens)) for name, *lens in CORES]
+        cores = [(f"{name}, {c.focal:g} mm, {c.across:.0f} x {2 * np.interp(c.rows / 2, c.curve, g._fine):.0f}°", [pool.submit(heat, c, *v) for _, v in lenses]) for name, c in cores]
+        table("Thermal core and its lens", [f"beside a low-light lens of {name}" for name, _ in lenses], cores)
+        if "heat" in sys.argv:
+            sys.exit()
         pause = [(name, [pool.submit(fits, *v, pause=p) for p in PAUSES]) for name, v in lenses]
         turned = [(name, [pool.submit(fits, *v, cam_turn=(t, -t), cam_off=(0, 0)) for t in TURNS]) for name, v in lenses]
         beside = [(name, [pool.submit(fits, *v, cam_turn=0, cam_off=off) for off in ((0, 0), (1, 0), (0, 1), ((0, 0.5), (0, -0.5)))]) for name, v in lenses]
