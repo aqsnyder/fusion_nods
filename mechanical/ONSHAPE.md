@@ -29,9 +29,9 @@ Part numbers: FN-1xx are parts to make, FN-2xx boards and cables, FN-3xx bought 
 
 **Onshape counts what programs ask of it,** and allows [so many calls a year](https://onshape-public.github.io/docs/auth/limits). On 2026-12-25 the scripts here had used them up: since then every call for the document
 is answered with `402`. How many are left stands in Onshape under My account, Developer. The count starts over with the account's own year, not with the calendar's
-([Onshape's forum](https://forum.onshape.com/discussion/31371/api-request-count-reset-date)). Until then nothing here that reads or changes the model can run: `model.py`, `layout.py push`,
-`fit.py`, `boards.py`, `section.py`, `photo.py`, `worn.py`, `machining.py`, `export.py`, and `seal.py`, `strength/`, `heat/`. What works on the exported files goes on: `helmet.py`, `tryon.py`, `aim.py`, the pictures,
-`export.py --values`, `export.py --copper` and every `--check`. Work in the browser isn't counted.
+([Onshape's forum](https://forum.onshape.com/discussion/31371/api-request-count-reset-date)). Until then nothing can be changed in Onshape or fetched from there. Everything that only reads the model can go by a
+copy that is built [without Onshape](#without-onshape), and what works on the exported files goes on as before: `helmet.py`, `tryon.py`, `aim.py`, the pictures, `export.py --values`, `export.py --copper` and every
+`--check`. Work in the browser isn't counted.
 
 Since then the scripts ask through [`calls.py`](onshape/calls.py). What one of them has read of the model is kept for the others until somebody changes the model, `machining.py` fetches only the parts that have
 changed, and each script says at its end how many calls it took. That was tried on a made-up Onshape only, because the real one didn't answer any more.
@@ -42,8 +42,8 @@ changed, and each script says at its end how many calls it took. That was tried 
 - **A size:** edit the value in *Layout variables*, and the parts follow. Thirteen changes of 1 to 2 mm were tried on v0.6 and twelve
   rebuilt cleanly; moving the cameras (`cam_x`) can break the housing, which then shows as an empty *Sensor head*. `layout.py set`
   on its own puts every value back.
-- **To keep it:** put the change into the table in `onshape/layout.py` or the part in `onshape/goggle.fs`, then run the steps
-  below. A push writes the repository's version over the variables and features of the same name. It touches no other tab.
+- **To keep it:** put the change into the table in `onshape/layout.py` or the part in `onshape/goggle.fs`, try it [without Onshape](#without-onshape),
+  which takes none of the counted calls, then run the steps below. A push writes the repository's version over the variables and features of the same name. It touches no other tab.
 
 ```bash
 cd mechanical/onshape
@@ -76,6 +76,30 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 `clash`, `walls`, `seal.py`, `together.py`, `section.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
 `fit.py` KiCad 10, `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium, and `photo.py` `Pillow` and the Liberation fonts. All but
 `layout.py` on its own needs Onshape access: a cloud session with Onshape connected adds the credentials.
+
+## Without Onshape
+
+[`local.py`](onshape/local.py) builds the four part studios from `goggle.fs` and `layout.py` on your own machine, in about a minute, and gives Onshape's answers to the scripts that only read the model. So a change
+is tried here, without a single call, and Onshape gets it when it has passed:
+
+```bash
+cd mechanical/onshape
+python3 local.py                               # build it, and compare the made parts with those in mechanical/parts/, which came from Onshape
+python3 local.py model.py clash                # any script that only reads the model, with its arguments: model.py clash, walls and mass, seal.py,
+python3 local.py seal.py head 0.6              #   together.py, section.py, fit.py check, export.py
+python3 local.py ../heat/heat.py               #   and the calculations in strength/ and heat/
+python3 local.py --parts                       # its own files over those in mechanical/parts/, for a try with strength.py or a look at a drawing by machining.py --keep. Don't commit them
+```
+
+[`featurescript.py`](onshape/featurescript.py) turns as much of Onshape's language as `goggle.fs` uses into Python, and [`kernel.py`](onshape/kernel.py) does with Open CASCADE what Onshape's own library does there. When
+`goggle.fs` calls a function that is new to it, that has to be added in `kernel.py`. It needs what `machining.py` needs, except Chromium.
+
+**How far to trust it:** v0.14 was built both ways (2026-12-25). 16 of its 28 made parts have the same volume to 0.005 mm³, the others differ by 0.09 % at most, all together by 12 of 112,968 mm³. Most of that are ten inner corners that
+stay sharp here, where Onshape gives them their radius of 1.5 mm (seven in the housing, two in the pod body, one in the button lid). Both units weigh the same. `clash`, `walls`, `seal.py`, `together.py` and `fit.py check`
+find the same, the section drawing is the same to the pixel, and the 258 bodies of the 3D file have the same outlines to 0.005 mm. The temperatures agree to 0.1 °C, the frequencies at which the goggle rings to 1 %.
+
+**What it can't do:** assemblies and their pictures (`model.py assemble`, `worn.py`, `photo.py`), boards from KiCad as parts (`fit.py place`), and the drawings and outlines, which want to know every hole (`machining.py` without
+`--keep`, `boards.py`). So a version of the model is still made in Onshape, and its files come from there.
 
 ## One 3D file of everything
 
@@ -133,8 +157,9 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
 - **Image sensor on board B:** by the package drawing in Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) (page 54, read 2026-12-24) it is 2.62 ±0.2 mm high, here 2.0. The camera cell's
   room for it ends 2.6 mm above the board, so the cell would stand on the cover glass. Make it 3.2 mm: 0.8 mm of the cell's rear plate are left behind the lens. The picture falls 0.92 ±0.1 mm above the board, where
   `lens_front` in `layout.py` assumes 1.5, so the lens stands 0.6 mm further back. Board B's stand-in in `hw/tools/standins.py` gets the same height.
-- **A soft pad on the image sensor's rim:** a frame of 0.5 mm on the ceramic round the cover glass, 95 mm², against the floor of the same room. The heat then leaves the sensor straight into its cell and not only through board B: it would stand
-  *2 °C* above the housing instead of 5, calculated as in `heat/`. On a warm night that takes away a quarter of the electrons that the warmth adds (Q-87). It has to be a pad without silicone oil, because the glass lies beside it.
+- **No soft pad on the image sensor,** which this list asked for until 2026-12-25. By the same drawing the cover glass is 19.4 x 16.2 mm on a package of 20.0 x 16.8, so there is no bare rim beside it: the pad would have to press on the glass.
+  Calculated as in `heat/`, a frame of 122 mm² there makes the sensor *1.7 °C* cooler. That takes away a fifth of the electrons that the warmth adds (Q-87), and *4 %* of the noise on a night of 35 °C. For that it would push on
+  the sensor with about *10 N*, which bends board B by some *thousandths of a millimetre*, and let go a little every month. At f/1.0 that is as much as the focus bears.
 - **Three more soft pads on board A,** for the converters U6 (3.3 V) at x -37.0 and U12 (3.8 V) at x -31.8, both 58.9 mm ahead, and U10 (1.1 V) at x -26.9, 75.4 mm ahead, as `goggle.fs` draws them. They want bosses like the one of U11. Without them
   four small parts of the board stand up to *7 °C* above their makers' 85 °C on the hottest day, with them all are at *82 °C* or below (Q-60). There is room for all three (looked up in the 3D file), but the wires from the battery's socket pass
   0.1 mm ahead of the first two pads, as high as their bosses: lay them 1 mm further ahead.

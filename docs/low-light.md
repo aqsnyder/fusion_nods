@@ -179,8 +179,8 @@ reduction is needed from the first build (Q-13). In clear starlight it is worth 
 
 **A warm camera sees a little less.** In a warm sensor electrons come up without any light. ZWO has [measured](https://www.zwoastro.com/product/asi585mc-mm-pro/) 0.12 a second in a pixel of this one at 20 °C, and 0.51 at 30 °C.
 *On a night of 20 °C our sensor is at 50 °C. That adds 0.4 electrons to the 1.0 of clear starlight, and 7 % to the noise. On a night of 35 °C it is at 64 °C, and they are 2.3, more than twice as many as the
-starlight brings, with 34 % more noise.* Noise reduction averages that away too, but not what differs from one pixel to the next (Q-87). A frame of soft pad between the sensor's rim and
-the metal before it would keep the sensor *3 °C* cooler and take away a quarter of these electrons. The model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) can have it.
+starlight brings, with 34 % more noise.* Noise reduction averages that away too, but not what differs from one pixel to the next (Q-87). A soft pad between the
+sensor's cover glass and the metal before it would take away only a fifth of these electrons, and [press the sensor out of focus](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version).
 
 It is not an image tube, which makes better use of the night the darker it is: [how much, against the AN/PVS-31A](pvs-31a.md#in-the-dark).
 

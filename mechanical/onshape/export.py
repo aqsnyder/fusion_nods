@@ -205,7 +205,7 @@ def unroll(pts, nor):
     n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     area = np.linalg.norm(n, axis=1)
     n /= np.maximum(area, 1e-12)[:, None]
-    ids = np.unique(np.round(pts / 1e-3).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3)
+    ids = np.unique(np.round(pts / 1e-3 + 0.25).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3)     # the quarter: the model has steps of half a micrometre
     edges = {}
     for t, (a, b, c) in enumerate(ids):
         for i, j in ((a, b), (b, c), (c, a)):

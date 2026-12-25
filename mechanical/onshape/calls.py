@@ -15,7 +15,7 @@ When the calls are used up, a script that only reads can go by a state that was 
 
     ONSHAPE_KEPT=mechanical/onshape/kept/<number> python3 mechanical/onshape/export.py
 
-kept/ isn't in git, and only the three newest states stay.
+kept/ isn't in git, and only the three newest states stay. local.py builds the model without Onshape and lays its answers down in kept/here.
 """
 import atexit
 import functools
@@ -36,6 +36,22 @@ STATES = 3
 MODEL = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
+def place(folder, path):
+    """The file for the answer to a question."""
+    return folder / f"{hashlib.sha256(path.encode()).hexdigest()[:20]}.json.gz"
+
+
+def keep(folder, path, answer):
+    file = place(folder, path)
+    half = file.with_name(f"{file.name}.{threading.get_ident()}")
+    half.write_bytes(gzip.compress(json.dumps(answer).encode(), 5))
+    half.replace(file)
+
+
+def kept(folder, path):
+    return json.loads(gzip.decompress(place(folder, path).read_bytes()))
+
+
 class Session:
     def __init__(self):
         self.ask, self.lock = layout.session(), threading.RLock()
@@ -54,15 +70,13 @@ class Session:
         return self.count(f"{method} {path}", lambda: self.ask(method, path, body))
 
     def read(self, path):
-        file = self.state() / f"{hashlib.sha256(path.encode()).hexdigest()[:20]}.json.gz"
-        if file.exists():
+        folder = self.state()
+        if place(folder, path).exists():
             with self.lock:
                 self.known += 1
-            return json.loads(gzip.decompress(file.read_bytes()))
+            return kept(folder, path)
         answer = self.count(f"GET {path}", lambda: self.ask("GET", path))
-        half = file.with_name(f"{file.name}.{threading.get_ident()}")
-        half.write_bytes(gzip.compress(json.dumps(answer).encode(), 5))
-        half.replace(file)
+        keep(folder, path, answer)
         return answer
 
     def state(self):
@@ -73,7 +87,7 @@ class Session:
                 self.folder = KEPT / self.count(f"GET {path}", lambda: self.ask("GET", path))["microversion"]
                 self.folder.mkdir(parents=True, exist_ok=True)
                 self.folder.touch()
-                for old in sorted((p for p in KEPT.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)[:-STATES]:
+                for old in sorted((p for p in KEPT.iterdir() if p.is_dir() and p.name != "here"), key=lambda p: p.stat().st_mtime)[:-STATES]:
                     shutil.rmtree(old)
             return self.folder
 
