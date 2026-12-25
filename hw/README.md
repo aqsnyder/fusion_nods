@@ -35,14 +35,17 @@ hw/
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
-  tools/                           front-page and title-block scripts from the template, and six of our own:
+  tools/                           front-page and title-block scripts from the template, and seven of our own:
     boardphotos.py                 a picture of every board, for the documentation
-    onlyvalues.py                  has more than values and part numbers changed on a board? For --values of boardphotos.py and export.py
+    onlyvalues.py                  has more than values and part numbers, or more than copper, changed on a board? For --values of boardphotos.py and export.py, and
+                                   its --copper
     standins.py                    our own 3D models of parts whose maker's model may not be passed on
     partfields.py                  copies part numbers from the schematic onto a finished board, after a swap that fits the same pads
     padheat.py                     a board's heat with soft pads against metal, from <board>.pads.toml: kicad-physics can't describe them.
                                    It holds each part's warmth against order/climate.csv too
     membus.py                      whether a fast parallel bus works as routed, from <board>.membus.toml: the memory of the main board
+    lanes.py                       whether the lanes of cameras and screens arrive together with their clocks, over all boards and cables on the way
+  lanes.toml, lanes.json           those ways, and the record. Run it again after new copper on board A, B, D or the camera flex: a minute
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
     CHECKED.md                     what each of our own footprints was checked against
   <board>/                         one KiCad project per board
@@ -87,6 +90,7 @@ kicad-order-sheet                                                              #
 git commit ...                                                                 # the next two read the commit
 kicad-macrofab-bom HEAD --project-dir hw/<board> --out ../fab/<board>/bom
 kicad-fab-export   HEAD --project-dir hw/<board> --out ../fab/<board>          # a trial: every check passes, not committed
+python3 hw/tools/lanes.py                                                      # if a camera's or a screen's lanes cross the board: hw/lanes.json
 python3 hw/toolcheck.py                                                        # what is missing or older than its board
 python3 hw/tools/boardphotos.py <board>                                        # its picture in docs/assets/img/boards/; --values when only values or part numbers changed
 ```

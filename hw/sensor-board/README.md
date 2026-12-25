@@ -82,7 +82,7 @@ the 3.3 V overlaps the start of the 1.8 V fall. The regulator models are our own
 
 ## Camera pairs
 
-All five run on L4 between two ground planes, *89 ohm* by a nominal stack-up. They need the fab's own before an order (Q-53). A via at the sensor and one at the plug join each to its contacts.
+All five run on L4 between two ground planes, *89 to 93 ohm* by a nominal stack-up. They need the fab's own before an order (Q-53). A via at the sensor and one at the plug join each to its contacts.
 On the front, under the metal of the camera cell, only those at the plug are left.
 
 | Pair | Length on this board, through both vias |

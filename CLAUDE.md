@@ -70,7 +70,7 @@ python3 master-doc/build.py --changed     # what changed in their sources
 
 Correct those chapters, then `--read` them. A new subsystem, board, study or film needs its place in a chapter. After a change to the
 model or a board, the 3D file, the exploded views and the board's picture come first: `mechanical/ONSHAPE.md`, "One 3D file of
-everything", and `python3 hw/tools/boardphotos.py <board>`. Where only values or part numbers of a board changed, both take `--values` and are done in a second.
+everything", and `python3 hw/tools/boardphotos.py <board>`. Where only values or part numbers of a board changed, both take `--values` and are done in a second. After new tracks alone `export.py --copper` does without Onshape.
 
 ## Layout
 
@@ -101,7 +101,8 @@ they do.
 | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). Before that, a trial run of `kicad-macrofab-bom` and `kicad-fab-export` on the commit must pass every check. |
 
 **Every board goes through all of them** (Aaron, 2026-12-22). `python3 hw/toolcheck.py` says what is missing, failing
-or older than the board. Record the results in a table in the board's README. The versions are pinned in
+or older than the board. After new copper on board A, B, D or the camera flex run `python3 hw/tools/lanes.py` too: it adds up the
+lanes of cameras and screens over all boards. Record the results in a table in the board's README. The versions are pinned in
 `hw/requirements-tools.txt` and `hw/requirements-spice.txt`. How to run KiCad and the tools in a cloud session:
 `hw/README.md`.
 
