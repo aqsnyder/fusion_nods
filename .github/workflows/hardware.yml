@@ -39,6 +39,10 @@ jobs:
       # kicad-project-template. This fails when one of them was edited here: change it in the template, then run
       # its kicad_template.py update-repo on this repository.
       - run: python3 hw/tools/check_copies.py
+      # The settings of the chip that protects the battery's cells: do they fit the board, and does the program that
+      # writes them work on a simulated chip?
+      - run: python3 hw/battery-board/gauge/gauge.py
+      - run: python3 hw/battery-board/gauge/trial.py
       # Every board goes through every tool, and its records must be about the board as it is now. A warning, not a
       # failure: a board in the middle of a change may be pushed before its studies are run again.
       - name: Records of the KiCad tools

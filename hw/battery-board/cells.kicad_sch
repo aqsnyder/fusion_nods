@@ -2259,7 +2259,7 @@
 		)
 		(uuid "e886dbe2-886b-5c76-87b8-35b0a250bd60")
 	)
-	(text_box "BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\nUse a two-channel supply in place of the cells first. Over J2 or the test pads, with TI's\nbqStudio and an EV2400, load: two cells in series, 10000 mAh, R24 = 3 mOhm, cell limits\n4.25 V and 2.6 V, 4 A discharge, 2.5 A charge, balancing on, BROADCAST off. Then set\nFET_EN. The settings table is in hw/battery-board/README.md."
+	(text_box "BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\nTI's own limits don't fit these cells. Begin with a supply in place of the cells. Put 5 V into\nJ1 once to wake U2, connect a Raspberry Pi to TP5, TP6 and TP7, and run gauge/gauge.py\nwrite, then calibrate. The settings with their reasons are in gauge/settings.csv, the steps in\nhw/battery-board/README.md."
 		(exclude_from_sim no)
 		(at 309.88 157.48 0)
 		(size 93.98 12.89)

@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T11:08:22Z",
+ "generated": "2026-12-25T08:22:18Z",
  "schematic": {
   "file": "battery-board.kicad_sch",
-  "sha256": "73e3a35ca41caa28c8a005870d8a2bca2936678cbddccffa3a7c42b299554784",
+  "sha256": "c176c2274584aef342116c71f857c286f438f5bc1baa8c40208411cdf90a937f",
   "files": [
    "battery-board.kicad_sch",
    "charger.kicad_sch",
@@ -18,13 +18,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "9a7930035a2c4dc021039acb802ad22248cac345",
-   "dirty": false
+   "commit": "7cffd119a685e6a47fc1401638293c54989f3cf7",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "battery-board.spice.toml",
-  "sha256": "e7a62c9913670f237fbb694b0028c4f145f8b12c49e78fde0a24484b04404dee"
+  "sha256": "e28cdf59fdff6b5375fd34a511a9e7a9a7d1a947c5cf34597cf524e0697b1fc0"
  },
  "models_sha256": "508355bba8f1b426a6c699cba48a21cde6216362d040c09404c538de74289c51",
  "simulator": "ngspice 44.2",
@@ -108,34 +108,36 @@
      "value": 8.37886041,
      "unit": "V",
      "passed": true,
-     "since": "new"
+     "since": "same"
     },
     {
      "probe": "/Cells and protection/+FUSED",
      "measure": "max",
      "from": 0.00035,
      "max": 24,
-     "value": 17.312844,
+     "value": 17.4050264,
      "unit": "V",
      "passed": true,
-     "since": "new"
+     "since": "same"
     },
     {
      "probe": "+PACK",
      "measure": "max",
      "from": 0.00058,
      "max": 0.1,
-     "value": 1.5324594e-11,
+     "value": 1.27782594e-11,
      "unit": "V",
      "passed": true,
-     "since": "new"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-24T11:07:27Z",
-  "changed": [],
+  "record": "2026-12-25T08:00:26Z",
+  "changed": [
+   "the schematic"
+  ],
   "moved": 0
  }
 }
