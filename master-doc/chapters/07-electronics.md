@@ -650,7 +650,7 @@ The commands that wake the screens, and most of the camera's, come from data she
 
 ## What the FPGA waits for
 
-{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight") }}
+{{ page_table("firmware/README.md", "What the FPGA wants, and when", cls="tight snug") }}
 
 </div>
 </div>
