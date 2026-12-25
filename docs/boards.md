@@ -107,7 +107,7 @@ Pin 1 is at the wearer's right.
 
 | Pins on A | Signal (core pin) |
 |---|---|
-| 2-6 | `3V3_CORE` (2, 4, 6, 8), five contacts, 0.7 A |
+| 2-6 | `3V3_CORE` (2, 4, 6, 8), five contacts, *0.4 A*, and 1.03 A while the core's shutter moves |
 | 8, 9 | `USB_D_N` (9), `USB_D_P` (11), 90 ohm |
 | 11 | `USB_VBUS` (15) |
 | 12-20 | `D14` (21), `RESET` (24), `D8` (25), `D5` (28), `D4` (27), `D6` (32), `D7` (31), `UART_SIN` (33), `D15` (38) |
@@ -116,8 +116,8 @@ Pin 1 is at the wearer's right.
 | 34-38 | `D1` (62), `EXT_SYNC` (72), `HSYNC` (73), `D0` (77), `VALID` (78) |
 | 1, 7, 10, 21, 31, 33, 39 | Ground |
 
-The order follows the core's own connector, so no conductor crosses another. Board A makes `3V3_CORE` (3.14 to 3.46 V, 60 mV of
-ripple, up in 1 ms or less) and must not drive `UART_SIN`, `RESET` or `EXT_SYNC` while it is off. `RESET` is pulled low by an open
+The order follows the core's own connector, so no conductor crosses another. Board A makes `3V3_CORE` (3.40 V, so that the core
+gets its 3.14 V even with every part on the way at its worst; at most 60 mV of ripple, up in 1 ms or less) and must not drive `UART_SIN`, `RESET` or `EXT_SYNC` while it is off. `RESET` is pulled low by an open
 drain and never pulled up. The pull-up FLIR asks for on `UART_SIN` is on the flex; A fits none. The core's pins stand 1.98 V at
 most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 

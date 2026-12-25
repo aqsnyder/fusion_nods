@@ -16,10 +16,10 @@ It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
 
 | Heat | W | From |
 |---|---|---|
-| Thermal core | 1.0 | Maker |
+| Thermal core | 1.3 | Figure 72 of FLIR's [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), for a core that is itself at 60 °C or more |
 | Both image sensors, their regulators | 1.8, 0.3 | Their highest currents, page 15 of Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf) |
 | FPGA, memory, microcontroller | 1.9, 0.4, 0.15 | [Power budget](../../docs/power.md), upper end, *estimate* |
-| Seven converters | 1.0 | The same |
+| Seven converters | 1.05 | The same |
 | Both screens, a night picture; all white | 2.0; 3.2 | The same |
 | Their supplies, a night picture; all white | 0.4; 1.0 | Simulated in `hw/display-board` |
 | Three infrared LEDs, their drivers | 2.7, 0.5 | 4.2 W go in, a third leaves as light |
@@ -53,6 +53,6 @@ Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outsi
   that stands less than 0.5 mm from another needs a line there, if heat goes that way.
 - **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.5 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
-- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.1 °C of warming make a screen of 73 °C.
+- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.6 °C of warming make a screen of 74 °C.
 - **It leaves out** the sun, which can add *10 to 20 °C* to anything black, and the helmet mount, which takes a little heat away.
-- **A heater in the machined housing replaces it:** 8.9 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).
+- **A heater in the machined housing replaces it:** 9.3 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).

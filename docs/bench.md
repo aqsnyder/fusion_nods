@@ -231,7 +231,8 @@ Never plug or unplug anything while the kit or a supply is on. One step works be
    picture, then the signs.
 6. **The camera.** Its sync pads are measured before their wires go on. First all its rows, then only those that are shown (Q-98). The FPGA says at once whether the camera does what it was told. It counts the rows
    of every picture, 2,180 by day and 1,090 with 2 x 2 pixels, and reads out of it the exposure, the way round and the mode with which it was taken. A debugger shows them as `sent` and `taken` in `status`, in `app/picture.c`.
-7. **The thermal core,** by the [list of board C](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md#bring-up-in-this-order): the empty board, the board on the kit, the core last.
+7. **The thermal core,** by the [list of board C](https://github.com/aqsnyder/fusion_nods/blob/main/hw/thermal-adapter/README.md#bring-up-in-this-order): the empty board, the board on the kit, the core last. Before the FPGA
+   gets its picture, [two of its settings](thermal.md#what-has-to-be-set-once) have to be made with FLIR's app.
 8. **An update** of the program, with a Pico as the adapter and table 7 (Q-97).
 
 **The microcontroller's first program** goes in over the board's USB-C socket. Its BOOT0 key is held while it is plugged in, and [dfu-util](https://dfu-util.sourceforge.net/) does the rest.

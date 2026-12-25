@@ -42,7 +42,7 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Display | 2 x SeeYA 1.03" micro-OLED, 2560x2560 | 1 (plus a spare) |
 | Eyepiece | Pancake lens: custom, 72 degrees and 20 mm eye relief, or ready made, 90 degrees and 12 mm | Ready made, on its screen |
 | Processing | 1 x Efinix Titanium Ti180 FPGA with LPDDR4 on a custom main board, plus a small MCU and IMU | Ti180 J484 development kit |
-| Power | Rear 2S Li-ion pack, about 6.2-8.4 W, 7.7-10.5 h on four 21700 cells | Bench supply or the same pack, 3.9-5.8 W |
+| Power | Rear 2S Li-ion pack, about 6.2-8.7 W, 7.4-10.5 h on four 21700 cells | Bench supply or the same pack, 3.9-5.8 W |
 | Field of view | 72 x 45 degrees at 1.00x, or 72 x 50 with the shorter lens; thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 12 to 16 degrees |
 | Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [less than 0.4 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 25-27 ms (older core) |
 | Head-unit mass | 445 g as modelled, 446-456 g with coating and adhesive | Bench rig |

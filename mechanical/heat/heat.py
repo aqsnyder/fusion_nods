@@ -55,8 +55,8 @@ def gap(mm):
 # Between parts whose names start so, where cells of 0.5 mm would let them touch: the gaps as they are drawn, and a film that is clamped dry holds back on both faces, too
 JOINTS = [("Image sensor", ("Camera cell", "Insulating thermal film"), gap(0.3)), ("Board B", "Sensor housing", gap(0.2)), ("Board D", "Pod body", gap(0.5)), ("Thermal core", "Sensor housing", gap(0.1)),
           ("Insulating thermal film", ("Board B", "Camera cell"), 0.5e-4), ("Board B", "Camera cell", 0.1e-3 / 0.6 + 1e-4)]
-# W in the parts whose names start so, shared by their volume: the upper end of the budget in docs/power.md, and for the cameras Sony's highest currents
-INSIDE = {"Thermal core": 1.0, "Image sensor IMX585": 1.8, "Sensor regulator": 0.3, "Ti180 FPGA": 1.9, "LPDDR4": 0.4, "Microcontroller": 0.15, "Converter": 1.0}
+# W in the parts whose names start so, shared by their volume: the upper end of the budget in docs/power.md. For the cameras Sony's highest currents, for the thermal core what FLIR gives for a hot one
+INSIDE = {"Thermal core": 1.3, "Image sensor IMX585": 1.8, "Sensor regulator": 0.3, "Ti180 FPGA": 1.9, "LPDDR4": 0.4, "Microcontroller": 0.15, "Converter": 1.05}
 NIGHT, WHITE = {"Screen, 1.03": 2.0, "Screen supply converter": 0.24, "Supply inductor": 0.16}, {"Screen, 1.03": 3.2, "Screen supply converter": 0.6, "Supply inductor": 0.4}
 LIGHTS = {"Infrared LED": 2.7, "Light driver": 0.35, "Driver inductor": 0.15}       # 4.2 W go in, a third leaves as light
 CASES = {"night picture, still air": (INSIDE | NIGHT, "still air"), "night picture, 1 m/s": (INSIDE | NIGHT, "air at 1 m/s"), "all white, still air": (INSIDE | WHITE, "still air"), "night picture and both lights, still air": (INSIDE | NIGHT | LIGHTS, "still air")}

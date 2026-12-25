@@ -127,27 +127,27 @@ The whole head unit in 2.3 million cells ([how](https://github.com/aqsnyder/fusi
 
 | | Heat inside | Screens | Housing | Image sensors | FPGA | Converters |
 |---|---|---|---|---|---|---|
-| Night picture, still air | 8.9 W | *24.1 °C* | *23.7 °C* | *28.6 °C* | *24.9 °C* | *28.0 °C* |
-| Night picture, 1 m/s of wind | 8.9 W | *15.1 °C* | *14.8 °C* | *19.7 °C* | *16.1 °C* | *19.2 °C* |
-| All white picture, still air | 10.8 W | *32.2 °C* | *26.4 °C* | *31.3 °C* | *27.6 °C* | *30.7 °C* |
-| Night picture, both infrared lights on, still air | 12.2 W | *28.7 °C* | *31.7 °C* | *36.5 °C* | *33.0 °C* | *36.2 °C* |
+| Night picture, still air | 9.3 W | *24.6 °C* | *24.6 °C* | *29.5 °C* | *25.9 °C* | *29.1 °C* |
+| Night picture, 1 m/s of wind | 9.3 W | *15.4 °C* | *15.5 °C* | *20.4 °C* | *16.8 °C* | *20.0 °C* |
+| All white picture, still air | 11.1 W | *32.7 °C* | *27.2 °C* | *32.2 °C* | *28.5 °C* | *31.8 °C* |
+| Night picture, both infrared lights on, still air | 12.5 W | *29.2 °C* | *32.6 °C* | *37.4 °C* | *33.9 °C* | *37.2 °C* |
 
 What limits it are the parts, not the metal:
 
 | Part | Works at | Stored at | In the goggle |
 |---|---|---|---|
-| [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *73 °C* in still air of 49 °C, so the firmware dims them there; 64 °C in a breeze. *-16 °C* in still air of -40 °C, *-25 °C* in a breeze |
-| [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *73 °C* at 49 °C. With both infrared lights at full power it would be 81 °C, but the firmware dims them [long before](firmware.md#what-it-does-by-itself) |
-| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *78 °C* at 49 °C: more noise. On a night of 20 °C it is 49 °C ([what that costs](low-light.md#what-to-expect-at-night)) |
+| [Screens](https://displaymodule.com/products/1-03-2560x2560-rgb-micro-oled) | -20 to 70 °C | -40 to 80 °C | *74 °C* in still air of 49 °C, so the firmware dims them there; 64 °C in a breeze. *-15 °C* in still air of -40 °C, *-25 °C* in a breeze |
+| [Thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) | -40 to 80 °C | -50 to 85 °C | *74 °C* at 49 °C. With both infrared lights at full power it would be 82 °C, but the firmware dims them [long before](firmware.md#what-it-does-by-itself) |
+| [Image sensors](https://mouser.com/datasheet/2/1051/FSM_IMX585_Datasheet-3367767.pdf) | -30 to 85 °C, best picture from -10 to 60 °C | -40 to 85 °C | *79 °C* at 49 °C: more noise. On a night of 20 °C it is 50 °C ([what that costs](low-light.md#what-to-expect-at-night)) |
 | [FPGA](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), grade I3 (D-70) | -40 to 100 °C | | |
-| [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *72 °C* at 49 °C |
+| [Pod cables](https://www.i-pex.com/sites/default/files/downloads/pdf/2D_CABLINE-CA_II_30P_HARNESS_82287.pdf) | up to 80 °C | | *73 °C* at 49 °C |
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
 The small parts don't limit it. All 148 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
 ([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)).
 
-49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 66 to 56 °C.
+49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 67 to 57 °C.
 
 ## What falls short
 
@@ -169,7 +169,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 1. **Leak test of the empty metal,** and later at every closing: pump the housing through its port to 200 mbar and watch it for 15 minutes. *A rise of 1 mbar, at the same temperature, stands for about a drop of water in
    2 hours at 20 m.*
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
-3. **Cold and hot chamber** with an 8.9 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
+3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
 4. **Falls** with a steel dummy in place of the thermal core: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again.
 5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
 6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.

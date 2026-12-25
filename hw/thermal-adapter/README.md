@@ -131,8 +131,9 @@ a problem.
    these very pins, where Efinix's HDMI card sits. The kit's `FMC_VADJ`, 3.3 V, doesn't reach the card as the kit is sold;
    if R140 to R143 are fitted, turn it down to 1.8 V with VR1 first, measured at J8. Then check that no signal pin of
    QSE1 sits above *2 V*.
-5. Fit the Boson 320. Measure the core's current across JP3. Talk to it over USB with FLIR's software, then
-   over the UART from the FPGA, then look at `PCLK`, `VSYNC` and `VALID` on the test points.
+5. Fit the Boson 320. Measure the core's current across JP3. Talk to it over USB with FLIR's software and
+   make [its settings](../../docs/thermal.md#what-has-to-be-set-once), then talk to it over the UART from the FPGA, then look at `PCLK`,
+   `VSYNC` and `VALID` on the test points.
 
 ## Open before an order
 

@@ -80,6 +80,8 @@ These sizes are in [`calibration/board.toml`](https://github.com/aqsnyder/fusion
 
 ## How it goes
 
+First comes the thermal core's [own calibration](thermal.md#its-own-calibration-behind-the-window), once, behind its window: it makes the heat even. What follows here puts it in its place.
+
 ### Five photographs for each eye
 
 ![Four of the photographs for the left eye: the board alone, through the goggle in low light, its heat alone, and the cross with the lenses covered](assets/img/calibration/photographs.jpg)
