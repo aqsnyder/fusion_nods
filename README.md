@@ -16,10 +16,13 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
 </p>
 
-**Status (2026-12-23):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
-and all ten boards are drawn and routed in KiCad, those of the goggle fitted to the model. Water, cold, heat, falls and vibration are
+**Status (2026-12-25):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
+and all ten boards are drawn and routed in KiCad, those of the goggle fitted to the model. The programs of the
+[FPGA](https://aqsnyder.github.io/fusion_nods/picture-path.html) and the [microcontroller](https://aqsnyder.github.io/fusion_nods/firmware.html) are written and run in
+simulation, and the data sheet of every chip was read to its end and held against boards and programs. Water, cold, heat, falls and vibration are
 [calculated](https://aqsnyder.github.io/fusion_nods/toughness.html), and so is
-[aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built, ordered or measured yet.
+[aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built or measured yet. First comes a camera with two kinds of lenses,
+for [an evening outside](https://aqsnyder.github.io/fusion_nods/evening.html).
 
 **The whole project in one PDF:** [fusion-nods.pdf](https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf),
 for anyone, no account needed. It is rebuilt from this repository after every change ([how](master-doc/README.md)).
