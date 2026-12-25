@@ -11,7 +11,7 @@ nav_order: 8.6
 eyes see there.
 
 {: .guess }
-Written on 2026-12-24 and tried with a made-up camera only. No camera has been bought.
+Written on 2026-12-24 and tried with a made-up camera only. No camera has been bought. System and driver as they were on 2026-12-25.
 
 1. TOC
 {:toc}
@@ -31,21 +31,31 @@ Outside, the page and its pictures are dim red, so that your eyes stay used to t
 ## At home, before
 
 1. **Print and put together** [ring, stand and cap](bench.md#the-lens-on-the-camera). Print the ring that fits once for each lens, so that every one stays in a ring of its own. Then changing the lens takes a minute, also with cold fingers.
-2. **Install the camera's driver** by [its manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/raspberry_pi_driver/UserManual.md). For the mono camera the line in `config.txt` is `dtoverlay=imx585,mono`. After a new start
-   `rpicam-hello --list-cameras` has to name it, with 1928 x 1090 among its modes.
-3. **Get our program.** It is about 1 MB, without the rest of this project:
+2. **Put an older system on the memory card:** [Raspberry Pi OS of December 4, 2025](https://downloads.raspberrypi.com/raspios_arm64/images/raspios_arm64-2025-12-04/), the file that ends in `.img.xz`, as a custom image in Raspberry Pi
+   Imager. InnoMaker's driver [comes ready-made for one kernel only](https://github.com/INNO-MAKER/CAM-IMX585), 6.12.47, and this is [the last system that has it](https://downloads.raspberrypi.com/raspios_arm64/release_notes.txt). The newest
+   one has kernel 6.18, with [a driver of its own](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/drivers/media/i2c/sony-starvis2.c) that reaches for this camera too, but can't add 2 x 2 pixels as the goggle does.
+   [The Imager sets no name and no Wi-Fi](https://github.com/raspberrypi/rpi-imager/issues/1389) in such an image, so the first start wants a monitor and a keyboard. **It also offers to update the software: skip that,** and tell the system to
+   stay with its kernel:
 
    ```bash
-   sudo apt install -y git python3-numpy python3-pil v4l-utils dnsmasq-base
+   sudo apt-mark hold linux-image-rpi-2712 linux-image-rpi-v8
+   uname -r                                                # has to say 6.12.47+rpt-rpi-2712
+   ```
+
+3. **Install the camera's driver** by [its manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/raspberry_pi_driver/UserManual.md): the ready-made one, then the runtime package, because the system's own camera programs don't know this
+   sensor. For the mono camera the line in `config.txt` is `dtoverlay=imx585,mono`. After a new start `rpicam-hello --list-cameras` has to name it, with 1928 x 1090 among its modes.
+4. **Get our program.** It is about 1 MB, without the rest of this project. Everything that it needs is in that system already:
+
+   ```bash
    git clone --depth 1 --filter=blob:none --sparse https://github.com/aqsnyder/fusion_nods
    cd fusion_nods && git sparse-checkout set gateware && cd gateware/preview
    python3 outside.py
    ```
 
-4. **Try all of it in a room.** A phone in the same Wi-Fi opens `http://raspberrypi.local:8000`, or whatever name the Raspberry Pi has. Then as outside, from step 2 on. Where it is light the program exposes for a shorter time, down to 1/60,000 of a
+5. **Try all of it in a room.** A phone in the same Wi-Fi opens `http://raspberrypi.local:8000`, or whatever name the Raspberry Pi has. Then as outside, from step 2 on. Where it is light the program exposes for a shorter time, down to 1/60,000 of a
    second. Dim the lamps until you hardly see anything, and it shows what it is for.
    The program looks after three things by itself and says so on the page if they aren't right: that the camera's quiet mode is on, that its small pictures show as much as the large ones, and that it is dark under the cap.
-5. **Give it a network of its own,** because there is none in the field, and let the program start by itself:
+6. **Give it a network of its own,** because there is none in the field, and let the program start by itself:
 
    ```bash
    cd ~/fusion_nods/gateware/preview
@@ -56,10 +66,10 @@ Outside, the page and its pictures are dim red, so that your eyes stay used to t
    ```
 
    From then on the Raspberry Pi leaves the Wi-Fi at home alone. The phone joins the network `goggle`, stays in it although it has no internet, and opens <http://10.42.0.1:8000>,
-   [the address that it always has there](https://fedoramagazine.org/internet-connection-sharing-networkmanager/). Don't leave out `pmf 1`: without it [the network doesn't come up](https://github.com/raspberrypi/trixie-feedback/issues/29) on the present
-   Raspberry Pi OS, Trixie.
+   [the address that it always has there](https://fedoramagazine.org/internet-connection-sharing-networkmanager/). Don't leave out `pmf 1`: without it [the network doesn't come up](https://github.com/raspberrypi/trixie-feedback/issues/29) on Raspberry Pi
+   OS Trixie, which this system is.
    `sudo nmcli connection modify goggle connection.autoconnect no` and a new start bring the Wi-Fi at home back.
-6. **Once from the power bank,** for half an hour. If the Raspberry Pi starts anew by itself, the bank is too weak.
+7. **Once from the power bank,** for half an hour. If the Raspberry Pi starts anew by itself, the bank is too weak.
 
 ## Which two belong together
 

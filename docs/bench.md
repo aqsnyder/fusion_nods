@@ -173,6 +173,8 @@ so that was asked on 2026-12-24. The [StarlightEye](https://shop.willwhang.dev/s
 
 For the [first step](#what-to-buy-first), on a Raspberry Pi, no sync is needed, and InnoMaker's [CAM-IMX585-Mono](https://github.com/INNO-MAKER/CAM-IMX585) would do as well: a board of 38 x 38 mm with a CS mount, made for the Raspberry Pi 5.
 Its [manual](https://github.com/INNO-MAKER/CAM-IMX585/blob/main/CAM-IMX585-Mono-Color-User-Manual.pdf) says nothing of sync pads, nor of the module's clock, so for the FPGA it would have to be asked, or another module bought.
+On 2026-12-25 only one other shop had a mono one for a Raspberry Pi: [Camera Hacks](https://camerahacksbymalcolmjay.com/products/imx585-monochrome-sensor) in Winnipeg, CAD 459. It comes with a C mount, for which the ring would have to
+be drawn anew.
 
 ## The lens on the camera
 

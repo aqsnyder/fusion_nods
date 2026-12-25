@@ -17,7 +17,8 @@ python3 outside.py --look evenings/2027-01-07           # at home, on any comput
 python3 outside_trial.py                                # its trial, three minutes
 ```
 
-It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driver will do that this program can use. By itself it looks
+It needs `numpy` and `Pillow`, and works the camera by `rpicam-raw`, so any driver will do that this program can use and that adds 2 x 2 pixels. The one in Raspberry Pi's kernel 6.18 doesn't:
+[which system to take](https://aqsnyder.github.io/fusion_nods/evening.html#at-home-before). By itself it looks
 
 - for the driver's [switch for the high conversion gain](https://patchew.org/linux/20250810220921.14307-1-will@willwhang.com/20250810220921.14307-5-will@willwhang.com), which is off at first, and turns it on. Without it the camera's own noise is much
   higher than the 0.7 electrons in each of the four pixels that the goggle is laid out for. If the driver has no such switch, the noise that it measures from the first pictures says which it is
