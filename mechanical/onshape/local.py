@@ -180,19 +180,26 @@ def theirs(file):
     return r.OneShape()
 
 
-def compare():
-    """Every made part against the STEP file that Onshape gave us: volume, and how far the centre of mass has moved."""
+def pairs():
+    """Every STEP file that Onshape gave us, with the body here of the same number that stands where it does: the file, our name and file for it, volume, how much more it is here, how far apart they are."""
     import numpy as np
-    rows = []
     for file in sorted(PARTS.glob("FN-*.step")):
         them = mass_of([(theirs(file), 1)])
-        at = lambda m: 1000 * np.array(m["centroid"])
-        here = [(mass_of([(ours(f), 1)]), name) for name, f in made().get(file.stem, [])]
+        here = []
+        for name, f in made().get(file.stem, []):
+            us = mass_of([(ours(f), 1)])
+            here.append((1000 * float(np.linalg.norm(np.subtract(us["centroid"], them["centroid"]))), 1000 * (us["mass"][0] - them["mass"][0]), name, f))
         if not here:
             print(f"{file.stem} isn't in the model any more")
             continue
-        us, name = min(here, key=lambda h: np.linalg.norm(at(h[0]) - at(them)))
-        v, more, off = 1000 * them["mass"][0], 1000 * (us["mass"][0] - them["mass"][0]), np.linalg.norm(at(us) - at(them))
+        off, more, name, f = min(here)
+        yield file, name, f, 1000 * them["mass"][0], more, off
+
+
+def compare():
+    """Every made part against Onshape's: volume, and how far the centre of mass has moved."""
+    rows = []
+    for file, name, _, v, more, off in pairs():
         rows.append((abs(more) / v, v, more))
         print(f"{file.stem} {name:32} {v:9.1f} mm3 by Onshape, here {more:+7.2f}   its middle {off:.4f} mm off")
     print(f"{len(rows)} made parts, {sum(r[1] for r in rows):.0f} mm3 by Onshape, here {sum(r[2] for r in rows):+.1f}; the largest difference in one is {100 * max(rows)[0]:.2f} %")
@@ -202,10 +209,10 @@ def write_parts():
     """Our own STEP files instead of Onshape's. For a try only: git shows them as changed until machining.py fetches the real ones."""
     from OCP.Interface import Interface_Static
     from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
-    for file in sorted(PARTS.glob("FN-*.step")):
+    for file, _, f, *_ in list(pairs()):
         w = STEPControl_Writer()
         Interface_Static.SetCVal_s("write.step.unit", "MM")
-        w.Transfer(ours(made()[file.stem][0][1]), STEPControl_AsIs)
+        w.Transfer(ours(f), STEPControl_AsIs)
         w.Write(str(file))
     print("our own STEP files are in mechanical/parts: don't commit them")
 
