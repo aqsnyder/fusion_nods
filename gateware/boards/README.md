@@ -37,5 +37,19 @@ The big design is the same on both. On the kit a small module around it, still t
 | `core_sync_dir` | Out. Low while `core_on` is high: only then board C hands the FPGA's sync on to the core |
 | `cam_inck` | Open. A bought camera module has a clock of its own |
 
+## What to set in Efinity
+
+From the Ti180's [data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), version 3.8, and Efinix's [guide to resets](https://www.efinixinc.com/docs/an046-reset-guidelines-efinix-fpga-v1.1.pdf), held against board A on 2026-12-25:
+
+| What | Set to | Why |
+|---|---|---|
+| Pins that a design doesn't use, in the big one and in the first | Pulled down. Efinity pulls them up by itself | The first design leaves the lines to cameras, screens and thermal core alone |
+| `core_reset` | Open drain, no pull at all | It has to float while the core starts |
+| `clk`, 148.5 MHz, on board A | Any output of the PLL but CLKOUT0 | That one reaches four times the reference at most, here 108 MHz |
+| The PLLs' reset | Low for 10 ns or more, and let go only when the oscillator runs | |
+| `rst` of the big design | Let go 25 µs after the chip is loaded, and not before the PLLs are locked | Efinix's time from `CDONE` until a chip is surely ready. The microcontroller waits a millisecond before it says anything |
+| The MIPI blocks | `RESET` and `RST0_N` let go together, and the first data 350 µs later at the earliest | They come later by themselves: the tables have to be filled first, *47 ms* |
+| Loading from the flash | The clock divider that the flash and the traces bear | At DIV1 it runs at 52 to 100 MHz, at DIV2 at 26 to 52 |
+
 The kit's 74.25 MHz give the same 1,188 MHz as board A's 27, so nothing behind the generator is different. On the left side of the chip Efinity allows eight global clocks. With the four that the transmitters want, one of these goes on a
 regional one.

@@ -40,7 +40,7 @@ Buttons and what the microcontroller measures,LED_TEMP,microcontroller PA0,micro
 "For updates of the microcontroller, later",GND,microcontroller GND,adapter GND,0,
 "For updates of the microcontroller, later",GAUGE_SDA,microcontroller PB7,adapter GP4,3.3,2.2 kΩ to 3.3 V
 "For updates of the microcontroller, later",GAUGE_SCL,microcontroller PC6,adapter GP5,3.3,2.2 kΩ to 3.3 V. The board's own lamp hangs on this pin and does no harm
-Once the design lies in the kit's flash,CRESET_N,microcontroller PA8,kit J9.8,1.8,"instead of pin 13: the program restarts the FPGA with it, which would wipe a design loaded over JTAG"
+Once the design lies in the kit's flash,CRESET_N,microcontroller PA8,kit J9.8,1.8,"instead of pin 13: the program restarts the FPGA with it whenever it goes on, which would wipe a design loaded over JTAG"
 For the second eye,CAM_R_EN,expansion card 9,right camera XMASTER,1.8,
 For the second eye,CAM_R_XVS,expansion card 14,right camera XVS,1.8,
 For the second eye,CAM_R_XHS,expansion card 16,right camera XHS,1.8,
