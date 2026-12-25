@@ -399,7 +399,7 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
     import fit
     import numpy as np
-    v = layout.evaluate()
+    v, before = layout.evaluate(), sources()
     glb = Glb()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
@@ -526,7 +526,9 @@ def main():
     unit("Battery pack", "pack", "", model.PACK_AT, True)
     glb.doc["extras"] = glb.doc["scenes"][0]["extras"] = {
         "what": "Fusion goggle, every part and every component. Units: metres; y up, the wearer's left is +x, forward is +z.",
-        "made_from": sources()}
+        "made_from": before}
+    if sources() != before:
+        sys.exit("a board or a script has changed while its picture was taken: run export.py again")
     glb.save(OUT)
     tri = sum(glb.doc["accessors"][p["indices"]]["count"] for m in glb.doc["meshes"] for p in m["primitives"]) // 3
     print(f"  {OUT.relative_to(ROOT)}: {count} parts, {len(glb.doc['nodes'])} nodes, {tri:,} triangles, {OUT.stat().st_size / 1e6:.1f} MB")
