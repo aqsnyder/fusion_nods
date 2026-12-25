@@ -144,7 +144,7 @@ What limits it are the parts, not the metal:
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
-The small parts don't limit it. All 148 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
+The small parts don't limit it. All 149 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
 ([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)).
 
 49 °C is the hottest hour of the hot dry day in method 501.7. In the dark hours of that day it is 42 to 32 °C, and the screens stand at 67 to 57 °C.
