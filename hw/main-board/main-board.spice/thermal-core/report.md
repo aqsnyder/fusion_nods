@@ -14,13 +14,13 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| On, the shutter, off | highest at `+3V3_CORE` from start s to 0.00602 s | 79.8 mV | at most 0.33 | changed | ✓ |
-| On, the shutter, off | lowest at `+3V3_CORE` from 0.00702 s to 0.0159 s | 3.31 V | at least 3.25 | changed | ✓ |
-| On, the shutter, off | highest at `+3V3_CORE` | 3.36 V | at most 3.46 | changed | ✓ |
-| On, the shutter, off | lowest at `+3V3` from 0.006 s | 3.39 V | at least 3.36 | changed | ✓ |
-| On, the shutter, off | final value at `+3V3_CORE` | 79.4 µV | at most 0.3 | changed | ✓ |
+| On, the shutter, off | highest at `+3V3_CORE` from start s to 0.00602 s | 79.8 mV | at most 0.33 | same | ✓ |
+| On, the shutter, off | lowest at `+3V3_CORE` from 0.00702 s to 0.0159 s | 3.31 V | at least 3.25 | same | ✓ |
+| On, the shutter, off | highest at `+3V3_CORE` | 3.36 V | at most 3.46 | same | ✓ |
+| On, the shutter, off | lowest at `+3V3` from 0.006 s | 3.39 V | at least 3.36 | same | ✓ |
+| On, the shutter, off | final value at `+3V3_CORE` | 79.4 µV | at most 0.3 | same | ✓ |
 
-5 results moved since the record of 2026-12-25 00:19 UTC (the schematic and the models changed since).
+Nothing has moved since the record of 2026-12-25 05:36 UTC (the schematic changed since).
 
 ## On, the shutter, off
 
@@ -45,7 +45,7 @@ A transient run from 0 to 20 ms.
 | Parts simulated | 13 |
 | Left out | none |
 | Sheets | – |
-| Nets held by sources | `VIN_SYS` = PULSE(0 7.2 0 200u 200u 1 2), `CORE_ON` = PULSE(0 3.3 6m 1u 1u 10m 1) |
+| Nets held by sources | `VIN_SYS` = PULSE(0 7.2 0 200u 200u 1 2), `CORE_EN` = PULSE(0 3.3 6m 1u 1u 10m 1) |
 | Nets shared with parts outside, left open | `+3V3`, `+3V3_CORE` |
 | Values changed | C9 = 0.7u, C10 = 15u, C21 = 15u, C22 = 15u |
 | Layout parasitics in series with | `U17.1`, `FB1.1` |
@@ -71,14 +71,14 @@ A transient run from 0 to 20 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `c921cb2e8258d6fd…` |
-| Schematic commit | `d576b3b66d17`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `67313377378a87b4…` |
+| Schematic commit | `a048df5f5514`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `19b887c67c72c38f…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 00:33 UTC |
+| Run at | 2026-12-25 05:51 UTC |
 | Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

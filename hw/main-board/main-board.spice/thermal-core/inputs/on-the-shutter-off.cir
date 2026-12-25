@@ -21,11 +21,11 @@ XU6 n_VIN_SYS n_VIN_SYS n_VIN_SYS n_CFG_3V3 n_SS_3V3 n_unconnected_U6_PG_Pad6 n_
 * layout in series with U17.1: given in the sidecar
 Lpar_U17_1 n_U17_1_layout n_U17_1_layout_r 5e-10
 Rpar_U17_1 n_U17_1_layout_r n_3V3 0.0163
-XU17 n_U17_1_layout 0 n_CORE_ON n_CORE_CT n_3V3_CORE_SW n_3V3_CORE_SW TPS22918
+XU17 n_U17_1_layout 0 n_CORE_EN n_CORE_CT n_3V3_CORE_SW n_3V3_CORE_SW TPS22918
 
 * sources
 V_n_VIN_SYS n_VIN_SYS 0 PULSE(0 7.2 0 200u 200u 1 2)
-V_n_CORE_ON n_CORE_ON 0 PULSE(0 3.3 6m 1u 1u 10m 1)
+V_n_CORE_EN n_CORE_EN 0 PULSE(0 3.3 6m 1u 1u 10m 1)
 
 * models
 .subckt BEAD a b
@@ -74,7 +74,7 @@ set wr_singlescale
 set wr_vecnames
 set noaskquit
 tran 5e-06 0.02 0 5e-06
-wrdata on-the-shutter-off.tran v(n_CORE_ON) v(n_3V3) v(n_3V3_CORE)
+wrdata on-the-shutter-off.tran v(n_CORE_EN) v(n_3V3) v(n_3V3_CORE)
 quit
 .endc
 .end

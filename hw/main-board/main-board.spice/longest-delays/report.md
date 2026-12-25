@@ -16,21 +16,21 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 |---|---|---|---|---|---|
 | Order | lowest at `+3V3` from 0.0055 s | 3.4 V | 3.36 to 3.44 | same | ✓ |
 | Order | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | same | ✓ |
-| Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | same | ✓ |
+| Order | lowest at `+0V85` from 0.01079 s to 0.04 s | 859 mV | at least 0.82 | same | ✓ |
 | Order | highest at `+0V95` | 964 mV | at most 0.97 | same | ✓ |
-| Order | highest at `+1V1` | 1.12 V | at most 1.15 | -0.4 % | ✓ |
+| Order | highest at `+1V1` | 1.12 V | at most 1.15 | same | ✓ |
 | Order | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | same | ✓ |
 | Order | highest at `+3V3_FPGA` from start s to 0.00985 s | 0 V | at most 0.1 | same | ✓ |
 | Order | highest at `+1V1` from start s to 0.01419 s | 0 V | at most 0.1 | same | ✓ |
-| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.81 V | at least 1.74 | +0.4 % | ✓ |
-| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.12 V | at least 1.06 | -0.4 % | ✓ |
+| Order | lowest at `+1V8` from 0.01419 s to 0.04 s | 1.81 V | at least 1.74 | same | ✓ |
+| Order | lowest at `+1V1` from 0.0202 s to 0.04 s | 1.12 V | at least 1.06 | same | ✓ |
 | Order | lowest at `+5V3` from 0.0202 s to 0.04 s | 5.32 V | at least 5.1 | same | ✓ |
 | Order | lowest at `+3V8` from 0.0202 s to 0.04 s | 3.81 V | at least 3.7 | same | ✓ |
-| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.17 V | at least 1.0 | +0.4 % | ✓ |
-| Order | highest at `+1V1` from 0.0405 s | 711 mV | at most 0.9 | -0.4 % | ✓ |
-| Order | highest at `+1V8` from 0.055 s | 2.96 µV | at most 0.1 | +0.4 % | ✓ |
+| Order | lowest at `+1V8` from 0.04 s to 0.0405 s | 1.17 V | at least 1.0 | same | ✓ |
+| Order | highest at `+1V1` from 0.0405 s | 711 mV | at most 0.9 | same | ✓ |
+| Order | highest at `+1V8` from 0.055 s | 2.96 µV | at most 0.1 | same | ✓ |
 
-6 results moved since the record of 2026-12-25 00:19 UTC (the schematic and the models changed since).
+Nothing has moved since the record of 2026-12-25 05:36 UTC (the schematic changed since).
 
 ## Order
 
@@ -44,7 +44,7 @@ A transient run from 0 to 60 ms.
 |---|---|---|---|
 | lowest at `+3V3` from 0.0055 s | 3.4 V | 3.36 to 3.44 | ✓ |
 | lowest at `+0V95` from 0.01079 s to 0.04 s | 963 mV | at least 0.95 | ✓ |
-| lowest at `+0V85` from 0.01079 s to 0.04 s | 853 mV | at least 0.82 | ✓ |
+| lowest at `+0V85` from 0.01079 s to 0.04 s | 859 mV | at least 0.82 | ✓ |
 | highest at `+0V95` | 964 mV | at most 0.97 | ✓ |
 | highest at `+1V1` | 1.12 V | at most 1.15 | ✓ |
 | highest at `+1V8` from start s to 0.01079 s | 0 V | at most 0.1 | ✓ |
@@ -201,7 +201,7 @@ A transient run from 0 to 60 ms.
 | R32 | 60k4 | ERJ-2RKF6042X | built in | simulated |
 | R40 | 11k | ERJ-2RKF1102X | built in | simulated |
 | R41 | 100k | ERJ-2RKF1003X | built in | simulated |
-| R42 | 42k2 | ERJ-2RKF4222X | built in | simulated |
+| R42 | 43k2 | ERJ-2RKF4322X | built in | simulated |
 | R50 | 26k1 | ERJ-2RKF2612X | built in | simulated |
 | R51 | 21k | ERJ-2RKF2102X | built in | simulated |
 | R60 | 11k | ERJ-2RKF1102X | built in | simulated |
@@ -226,14 +226,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `c921cb2e8258d6fd…` |
-| Schematic commit | `d576b3b66d17`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `67313377378a87b4…` |
+| Schematic commit | `a048df5f5514`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `038d4c2b81d3edf2…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 00:32 UTC |
+| Run at | 2026-12-25 05:51 UTC |
 | Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

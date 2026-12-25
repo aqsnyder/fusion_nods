@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/membus.py, on kicad-physics's field solver",
  "files": {
-  "main-board.kicad_pcb": "da7692812dbbeaccc90f9033cf994dc1bd8c0f7ea9961e5ce63e294d8d5acac5",
+  "main-board.kicad_pcb": "025a76ca4da3d9a8e6b0e5a3d3515bd67b33a1f0a8cb0fa30952a7ffaebd3d84",
   "main-board.membus.toml": "f0ff30b913ca68f00869a11077d08876f2e6c380c946d63a281e30f8ddfec6e9"
  },
  "gbit_s": 2.5,
@@ -231,7 +231,7 @@
      694.0
     ],
     "DDR_DQ8_B": [
-     366.0,
+     368.0,
      684.0
     ],
     "DDR_DQ9_A": [

@@ -2,7 +2,7 @@
 
 Written by `kicad-assembly` from the board, the schematic and `assembly.json`. Do not edit it: change those and run the tool again. The drawings are `main-board_top.svg` and `main-board_bottom.svg`. `main-board_assembly.html` shows them beside this list.
 
-- The board takes 236 parts.
+- The board takes 235 parts.
 - Bottom side first (connectors, flash, small parts), then the top side with the two BGAs, so that the BGAs see the last reflow.
 - The vias in the pads are filled and plated over. Refuse boards with open ones: they would drain the solder from the balls.
 - The microcontroller, the flash and the FPGA are blank. See the bring-up order in the README before any power is applied.
@@ -24,12 +24,12 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 7 | ERJ-2RKF5101X | 5k1 | 0402 | Top | R1, R2 | 2 |  |
 | 8 | ERJ-2RKF1003X | 100k | 0402 | Top, Bottom | R3, R5, R7, R8, R10-R14, R16-R18, R31, R41, R61 | 15 |  |
 | 9 | ERJ-2RKF4022X | 40k2 | 0402 | Top | R9 | 1 |  |
-| 10 | ERJ-2RKF1002X | 10k | 0402 | Top, Bottom | R15, R71, R100-R104, R107-R117, R120 | 19 |  |
+| 10 | ERJ-2RKF1002X | 10k | 0402 | Top, Bottom | R15, R71, R100-R104, R107-R116, R120 | 18 |  |
 | 11 | ERJ-2GE0R00X | 0R | 0402 | Top | R20 | 1 |  |
 | 12 | ERA-2AEB1072X | 10k7 0.1% | 0402 | Top | R21 | 1 | 0.1 %: they set the thermal core's supply to 3.398 V. No 1 % part in their place. |
 | 13 | ERJ-2RKF1102X | 11k | 0402 | Top, Bottom | R30, R40, R60, R70 | 4 |  |
 | 14 | ERJ-2RKF6042X | 60k4 | 0402 | Top | R32 | 1 |  |
-| 15 | ERJ-2RKF4222X | 42k2 | 0402 | Top | R42 | 1 |  |
+| 15 | ERJ-2RKF4322X | 43k2 | 0402 | Top | R42 | 1 |  |
 | 16 | ERJ-2RKF2612X | 26k1 | 0402 | Top | R50, R80 | 2 |  |
 | 17 | ERJ-2RKF2102X | 21k | 0402 | Top | R51 | 1 |  |
 | 18 | ERJ-2RKF8662X | 86k6 | 0402 | Top | R62 | 1 |  |
@@ -65,7 +65,7 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 48 | GRM188C81C106MA73D | 10u | 0603 | Bottom | C15, C16 | 2 |  |
 | 49 | GRM188Z71A475KE15D | 4u7 | 0603 | Bottom | C93 | 1 |  |
 | 50 | TPD2E2U06DRLR | TPD2E2U06 | SOT-553 | Bottom | U23 | 1 |  |
-| 51 | SN74LV1T08DCKR | SN74LV1T08 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |
+| 51 | SN74LV1T125DCKR | SN74LV1T125 | SOT-353_SC-70-5 | Bottom | U19 | 1 |  |
 | 52 | SG-210STF 27.0000ML3 | 27 MHz | Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm | Bottom | X1 | 1 |  |
 | 53 | SMF9.0A | SMF9.0A | D_SMF | Bottom | D1 | 1 |  |
 | 54 | W25Q128JWPIQ | W25Q128JW | WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm | Bottom | U3 | 1 | 1.8 V flash. A 3.3 V part of the same shape will not work. |

@@ -1,5 +1,5 @@
 # Supply order of the main board, for kicad-spice. The Ti180 asks for its core supplies (+0V95, +0V85) before all others,
-# with 10 us or more between, and a rise between 0.1 x V and 10 V per ms (data sheet v3.5, Power Sequence and Table 63).
+# with 10 us or more between, and a rise between 0.1 x V and 10 V per ms (data sheet v3.8, Power Sequence and Table 63).
 # The memory asks for +1V8 above +1V1 from the start of the rise to the end of the fall, and for the rise within 20 ms.
 # The battery comes at 0, the microcontroller raises PWR_EN at 6 ms and lowers it at 40 ms.
 # The converters and switches are our own behavioural models (spice-models/models.toml). No load but the capacitors, at
@@ -76,7 +76,7 @@ params = { tdly = "1.85" }
 [[circuit]]
 name = "Thermal core"
 refs = ["U6", "C20", "C21", "C22", "C23", "R20", "R21", "R22", "U17", "C8", "C9", "FB1", "C10"]
-sources = { "VIN_SYS" = "PULSE(0 7.2 0 200u 200u 1 2)", "CORE_ON" = "PULSE(0 3.3 6m 1u 1u 10m 1)" }
+sources = { "VIN_SYS" = "PULSE(0 7.2 0 200u 200u 1 2)", "CORE_EN" = "PULSE(0 3.3 6m 1u 1u 10m 1)" }
 params = { tdly = "0.65" }
 values = { C9 = "0.7u", C10 = "15u", C21 = "15u", C22 = "15u" }
 parasitic = [{ pin = "U17.1", henry = 5e-10, ohm = 0.0163 }, { pin = "FB1.1", henry = 3e-9, ohm = 0.0047 }]
@@ -91,7 +91,7 @@ Bcore n_3V3_CORE 0 I = V(core_t) * (0.5 + 0.5*tanh((V(n_3V3_CORE)-2)*10))
   step = 5e-6
   stop = 0.02
   max_step = 5e-6
-  probes = ["CORE_ON", "+3V3", "+3V3_CORE"]
+  probes = ["CORE_EN", "+3V3", "+3V3_CORE"]
   checks = [
     { probe = "+3V3_CORE", measure = "max", to = 6.02e-3, max = 0.33 },                   # from under 10 %
     { probe = "+3V3_CORE", measure = "min", from = 7.02e-3, to = 15.9e-3, min = 3.25 },   # to in its range within 1 ms, and there with the shutter
