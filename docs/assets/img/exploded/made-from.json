@@ -2,91 +2,91 @@
  "made": {
   "cover": {
    "title": "The goggle taken apart, without names",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "goggle": {
    "title": "The whole goggle apart",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "camera": {
    "title": "Camera module, one ahead of each eye",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "head": {
    "title": "Sensor head, every part",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "pod": {
    "title": "Display pod, one for each eye",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "electronics": {
    "title": "The electronics in place",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "cables": {
    "title": "The same from below, housing taken away: what plugs in where",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "connections": {
    "title": "Boards and cables pulled apart",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "cut-eye": {
    "title": "Cut through the left camera and the left eye",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "cut-core": {
    "title": "Cut through the middle: thermal core, its flex and the main board",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "cut-bay": {
    "title": "Cut across the main board: every hot chip presses on the housing through a soft pad",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "pack": {
    "title": "Battery pack, on the back of the helmet",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "worn": {
    "title": "The goggle as it is worn",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "worn-up": {
    "title": "Flipped up, out of the wearer's sight",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "cut-worn": {
    "title": "Cut through the left eye: where it sits, and the room to the helmet",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "wearing": {
    "title": "The goggle on its wearer, without names",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "plug": {
    "title": "The battery plug, and its socket inside the mount bridge",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "aim": {
    "title": "Behind a red dot sight, cut through the right eye",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "aiming": {
    "title": "Aiming a rifle through a red dot sight",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "cut-cable": {
    "title": "Where a pod cable leaves the housing: a silicone boot, closed at both ends",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "seals": {
    "title": "What keeps the water out: every O-ring, window and cable seal",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   },
   "flaps": {
    "title": "Both lens flaps closed: the small hole for iron sights, the near lens for hands and maps",
-   "from": "81896e55e8604c25"
+   "from": "b03cf84c1b965039"
   }
  },
  "about": "What these were drawn from (mechanical/views/draw.mjs)"
