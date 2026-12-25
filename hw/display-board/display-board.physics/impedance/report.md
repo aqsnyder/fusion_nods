@@ -17,18 +17,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | DSI port 2, D1 (pair) | 100 | 93.2 | -6.8 | 14.9 | 0.0 | 8.0 | ok |
 | DSI port 2, D2 (pair) | 100 | 103.2 | +3.2 | 14.9 | 0.0 | 8.0 | ok |
 
-Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
-
-- DSI port 1, D3: 103.2 Ω, was 110.9
-- DSI port 1, D0: 103.2 Ω, was 110.9
-- DSI port 1, CLK: 103.2 Ω, was 110.9
-- DSI port 1, D1: 103.2 Ω, was 110.9
-- DSI port 1, D2: 93.2 Ω, was 98.3
-- DSI port 2, D3: 93.2 Ω, was 98.3
-- DSI port 2, D0: 93.2 Ω, was 98.3
-- DSI port 2, CLK: 103.2 Ω, was 110.9
-- DSI port 2, D1: 93.2 Ω, was 98.3
-- DSI port 2, D2: 103.2 Ω, was 110.9
+No line has moved since the record of 2026-12-25 20:40 UTC (the board file has changed since).
 
 ## DSI port 1, D3
 
@@ -279,11 +268,11 @@ Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee` |
+| Board commit | `08d913dfeba8e0c1414170e35f214c04ae3adb7d`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics impedance display-board.kicad_pcb` |
-| Run at | 2026-12-25 20:40:22 UTC |
+| Run at | 2026-12-25 22:24:55 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

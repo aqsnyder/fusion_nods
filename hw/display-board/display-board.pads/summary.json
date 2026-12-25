@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "display-board.kicad_pcb": "f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2",
+  "display-board.kicad_pcb": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
   "display-board.physics.toml": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429",
   "display-board.pads.toml": "34039d81aaca721f1cde584d76d6d2c6a2acb77a86ab951834ac870737579b0b"
  },
@@ -72,7 +72,7 @@
     },
     {
      "ref": "U3",
-     "C": 79.1
+     "C": 79.2
     },
     {
      "ref": "R11",
@@ -257,11 +257,11 @@
      "C": 89.6
     },
     {
-     "ref": "U7",
+     "ref": "L2",
      "C": 88.3
     },
     {
-     "ref": "L2",
+     "ref": "U7",
      "C": 88.3
     },
     {
@@ -274,7 +274,7 @@
     },
     {
      "ref": "L1",
-     "C": 87.4
+     "C": 87.5
     }
    ],
    "makers": [
@@ -305,7 +305,7 @@
     {
      "ref": "C1",
      "part": "GRM21BC81C226ME44L",
-     "C": 85.9,
+     "C": 85.8,
      "max_C": 105.0
     },
     {

@@ -56,3 +56,9 @@
 (rule "Board B: sensor beside the screw holes"
 	(constraint courtyard_clearance (min -2mm))
 	(condition "A.Reference == 'U1' && B.Reference == 'H*'"))
+
+# KiCad's check of copper against the board's edge passes over pads of the kind "edge connector", and the pads round a
+# screw hole are of that kind. So they are looked at here. It counts from the rim of the edge's 0.1 mm line: 0.15 is 0.2 mm.
+(rule "Board B: screw pads to the edge"
+	(constraint physical_clearance (min 0.15mm))
+	(condition "A.Pad_Type == 'Edge connector' && B.Layer == 'Edge.Cuts'"))

@@ -50,3 +50,9 @@
 # ==== Board rules ====
 # This board's own rules go below. hw/fab.py keeps them when you switch fabs. When a rule here and a
 # fab rule above match the same objects, the rule here wins (KiCad: later rules take precedence).
+
+# KiCad's check of copper against the board's edge passes over pads of the kind "edge connector", and the pads round a
+# screw hole are of that kind. So they are looked at here. It counts from the rim of the edge's 0.1 mm line: 0.15 is 0.2 mm.
+(rule "Board D: screw pads to the edge"
+	(constraint physical_clearance (min 0.15mm))
+	(condition "A.Pad_Type == 'Edge connector' && B.Layer == 'Edge.Cuts'"))

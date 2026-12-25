@@ -3,7 +3,7 @@
  "files": {
   "lanes.toml": "7f9e9198d7abe453f71a50bb7df9395ce4ca7fda58fe2f6d11a1aa0b80eca76e",
   "camera-flex.kicad_pcb": "99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7",
-  "display-board.kicad_pcb": "f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2",
+  "display-board.kicad_pcb": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
   "main-board.kicad_pcb": "ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9",
   "sensor-board.kicad_pcb": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff"
  },

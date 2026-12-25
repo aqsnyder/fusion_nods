@@ -25,11 +25,21 @@ def plain(raw):
 
 def shape(raw):
     """All that a board's 3D model is made from, but for its thickness: the outline, and each component with its place, its pads and
-    holes and its 3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane."""
-    of_a_pad = r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+) [^\n]*\)(?=\n)'
+    holes and its 3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane, nor how large
+    a pad without a hole is, nor the name and the notes of the footprint that it comes from."""
+    left_out = (r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+) [^\n]*\)(?=\n)',
+                r'(?<=^\(footprint) "[^"]*"',
+                r'\n\t\t\((?:descr|tags) "(?:[^"\\]|\\.)*"\)',
+                r'\n\t\t\(fp_\w+\n(?:\t\t\t(?!\(layer)[^\n]*\n)*\t\t\t\(layer "Cmts\.User"\)\n(?:\t\t\t[^\n]*\n)*\t\t\)')
+    flat = r'(\n\t\t\(pad "[^"]*" (?:smd|connect) \w+\n\t\t\t\(at [^\n]*\))\n\t\t\t\(size [^\n]*\)'
+
+    def body(block):
+        for what in left_out:
+            block = re.sub(what, '', block)
+        return re.sub(flat, r'\1', block)
+
     blocks = re.split(r'\n\t(?=\()', plain(raw))
-    return sorted(re.sub(of_a_pad, '', b) for b in blocks
-                  if b.startswith('(footprint') or (b.startswith('(gr_') and '(layer "Edge.Cuts")' in b))
+    return sorted(body(b) for b in blocks if b.startswith('(footprint') or (b.startswith('(gr_') and '(layer "Edge.Cuts")' in b))
 
 
 def thickness(raw):

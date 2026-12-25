@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:41:19Z",
+ "generated": "2026-12-25T22:24:49Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2",
+  "sha256": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
    "dirty": true
   }
  },
@@ -98,19 +98,19 @@
    "sources": [
     "U10:6"
    ],
-   "drop_mV": 2.143,
+   "drop_mV": 2.142,
    "loss_mW": 0.76,
-   "nodes": 8619,
+   "nodes": 8617,
    "loads": [
     {
      "pads": "L2:1",
      "A": 0.29,
-     "drop_mV": 1.131
+     "drop_mV": 1.13
     },
     {
      "pads": "U7:1",
      "A": 0.18,
-     "drop_mV": 2.143
+     "drop_mV": 2.142
     },
     {
      "pads": "U2:3",
@@ -129,7 +129,7 @@
     "x": 145.688,
     "y": 111.965
    },
-   "vias_carrying": 16,
+   "vias_carrying": 18,
    "vias": [
     {
      "x": 145.688,
@@ -186,7 +186,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 2.146,
+    "drop_mV": 2.145,
     "moved_pct": 0.2
    },
    "notes": [],
@@ -206,30 +206,30 @@
     "C60:1",
     "C61:1"
    ],
-   "drop_mV": 2.101,
-   "loss_mW": 0.74,
-   "nodes": 8619,
+   "drop_mV": 2.074,
+   "loss_mW": 0.73,
+   "nodes": 8617,
    "loads": [
     {
      "pads": "L2:1",
      "A": 0.29,
-     "drop_mV": 1.08
+     "drop_mV": 1.053
     },
     {
      "pads": "U7:1",
      "A": 0.18,
-     "drop_mV": 2.101
+     "drop_mV": 2.074
     },
     {
      "pads": "U2:3",
      "A": 0.09,
-     "drop_mV": 0.58
+     "drop_mV": 0.558
     }
    ],
    "peak_A_mm2": 10.8,
    "peak_at": {
     "layer": "In2.Cu",
-    "x": 146.75,
+    "x": 154.25,
     "y": 113.25
    },
    "via_max_A": 0.112,
@@ -246,10 +246,10 @@
      "A": 0.112
     },
     {
-     "x": 152.49,
-     "y": 106.2,
+     "x": 153.485,
+     "y": 115.007,
      "hole_mm": 0.2,
-     "A": 0.082
+     "A": 0.096
     },
     {
      "x": 152.93,
@@ -258,27 +258,27 @@
      "A": 0.082
     },
     {
+     "x": 152.49,
+     "y": 106.2,
+     "hole_mm": 0.2,
+     "A": 0.082
+    },
+    {
      "x": 152.005,
      "y": 116.01,
      "hole_mm": 0.2,
-     "A": 0.081
-    },
-    {
-     "x": 148.4,
-     "y": 116.3,
-     "hole_mm": 0.2,
-     "A": 0.057
+     "A": 0.069
     }
    ],
    "shares": {
     "from": [
      {
       "pad": "C60:1",
-      "A": 0.3544
+      "A": 0.3235
      },
      {
       "pad": "C61:1",
-      "A": 0.2056
+      "A": 0.2365
      }
     ],
     "to": [
@@ -298,8 +298,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 2.099,
-    "moved_pct": -0.1
+    "drop_mV": 2.074,
+    "moved_pct": -0.0
    },
    "notes": [],
    "over": [],
@@ -764,7 +764,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T09:57:19Z",
+  "record": "2026-12-25T20:41:19Z",
   "board_changed": true,
   "rails": [
    {
@@ -775,26 +775,26 @@
    },
    {
     "name": "+5V: U10 to the three converters",
-    "change": "moved",
-    "was_drop_mV": 1.166,
+    "change": "same",
+    "was_drop_mV": 2.143,
     "was_status": "ok"
    },
    {
     "name": "+5V: the store to the three converters, after a plug is pulled",
     "change": "moved",
-    "was_drop_mV": 1.013,
+    "was_drop_mV": 2.101,
     "was_status": "ok"
    },
    {
     "name": "VPOS: U3 to the 5.9 V regulator",
     "change": "same",
-    "was_drop_mV": 12.07,
+    "was_drop_mV": 12.069,
     "was_status": "ok"
    },
    {
     "name": "AVDD: U4 to the screen connector",
     "change": "same",
-    "was_drop_mV": 12.292,
+    "was_drop_mV": 12.291,
     "was_status": "ok"
    },
    {
@@ -805,8 +805,8 @@
    },
    {
     "name": "+1V8: L1 to the screen connector",
-    "change": "moved",
-    "was_drop_mV": 13.507,
+    "change": "same",
+    "was_drop_mV": 18.15,
     "was_status": "ok"
    }
   ],

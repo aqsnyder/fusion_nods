@@ -6,14 +6,11 @@ Steady state: the temperature of the board's copper once it has stopped changing
 
 | Case | Air (°C) | Heat (W) | Hottest (°C) | Rise (K) | Hottest at | Result |
 |---|---|---|---|---|---|---|
-| All-white picture at full brightness without end, still air at 40 C, no pad | 40 | 0.541 | 87.9 | 47.9 | U3 on F.Cu | no limit set |
+| All-white picture at full brightness without end, still air at 40 C, no pad | 40 | 0.54 | 87.9 | 47.9 | U3 on F.Cu | no limit set |
 | Picture at 40 % average, full brightness, still air at 40 C, no pad | 40 | 0.27 | 68.8 | 28.8 | U2 on F.Cu | ok |
-| All-white picture without end, soft pads on the back to a pod at 64 C | 64 | 0.541 | 81.4 | 17.4 | U3 on F.Cu | ok |
+| All-white picture without end, soft pads on the back to a pod at 64 C | 64 | 0.54 | 81.4 | 17.4 | U3 on F.Cu | ok |
 
-Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
-
-- All-white picture at full brightness without end, still air at 40 C, no pad: hottest 87.9 °C, was 86.3
-- All-white picture without end, soft pads on the back to a pod at 64 C: hottest 81.4 °C, was 80.9
+No heat case has moved since the record of 2026-12-25 20:40 UTC (the board file has changed since).
 
 ## All-white picture at full brightness without end, still air at 40 C, no pad
 
@@ -23,11 +20,11 @@ Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
 
 |  |  |
 |---|---|
-| Heat into the board | 0.541 W: 0.53 W from the parts and 10.5 mW made in the rails' copper |
+| Heat into the board | 0.54 W: 0.53 W from the parts and 10.5 mW made in the rails' copper |
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 87.9 °C, 47.9 K over the air, on F.Cu at (154.5, 110.1) mm, by `U3:4` |
 | Heat leaves by | the top face 0.271 W, the bottom face 0.269 W |
-| Grid | 0.3 mm, 80906 nodes; on a 0.6 mm grid the hottest point is at 87.3 °C (-1.2 % of the rise) |
+| Grid | 0.3 mm, 80890 nodes; on a 0.6 mm grid the hottest point is at 87.3 °C (-1.2 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -76,7 +73,7 @@ Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 68.8 °C, 28.8 K over the air, on F.Cu at (147.0, 114.0) mm, by `U2:6` |
 | Heat leaves by | the top face 0.135 W, the bottom face 0.135 W |
-| Grid | 0.3 mm, 80906 nodes; on a 0.6 mm grid the hottest point is at 67.0 °C (-6.3 % of the rise) |
+| Grid | 0.3 mm, 80890 nodes; on a 0.6 mm grid the hottest point is at 67.0 °C (-6.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -111,11 +108,11 @@ Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
 
 |  |  |
 |---|---|
-| Heat into the board | 0.541 W: 0.53 W from the parts and 10.5 mW made in the rails' copper |
+| Heat into the board | 0.54 W: 0.53 W from the parts and 10.5 mW made in the rails' copper |
 | Air | 64 °C; the top face loses 8 W/(m² K) to it and the bottom face 100 |
 | Hottest copper | 81.4 °C, 17.4 K over the air, on F.Cu at (154.5, 110.1) mm, by `U3:4` |
 | Heat leaves by | the top face 0.0435 W, the bottom face 0.497 W |
-| Grid | 0.3 mm, 80906 nodes; on a 0.6 mm grid the hottest point is at 80.9 °C (-2.7 % of the rise) |
+| Grid | 0.3 mm, 80890 nodes; on a 0.6 mm grid the hottest point is at 80.9 °C (-2.7 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -169,11 +166,11 @@ Since the record of 2026-12-25 09:57 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee` |
+| Board commit | `08d913dfeba8e0c1414170e35f214c04ae3adb7d`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics thermal display-board.kicad_pcb` |
-| Run at | 2026-12-25 20:40:54 UTC |
+| Run at | 2026-12-25 22:24:49 UTC |

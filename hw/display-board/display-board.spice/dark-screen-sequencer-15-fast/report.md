@@ -27,7 +27,7 @@ Placeholder models: C60 (T520B227M006ATE045): capacitor cstore with 45 mohm; C61
 | Order | lowest at `SCR_RESET` from 0.159 s to 0.2499 s | 1.8 V | at least 1.6 | same | ✓ |
 | Order | highest at `SCR_RESET` from 0.251 s | 1.47 µV | at most 0.2 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 09:56 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 20:57 UTC (the schematic changed since).
 
 ## Order
 
@@ -146,14 +146,14 @@ A transient run from 0 to 450 ms.
 |  |  |
 |---|---|
 | Schematic | `display-board.kicad_sch` and 7 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `4b288f08aebb11b4…` |
-| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `9bef3a7fb483b049…` |
+| Schematic commit | `08d913dfeba8`, plus uncommitted changes |
 | Sidecar | `display-board.spice.toml` |
 | Models checksum | `92e617d0d651d670…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 20:57 UTC |
+| Run at | 2026-12-25 22:25 UTC |
 | Command | `kicad-spice run display-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

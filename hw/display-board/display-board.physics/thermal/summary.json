@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:40:54Z",
+ "generated": "2026-12-25T22:24:49Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "f8ce6a5d4e13867e4f7f379941f6aa3ba2c9a4c51a1495b5fa63bd9fc1ff23d2",
+  "sha256": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
    "dirty": true
   }
  },
@@ -30,11 +30,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 80906,
-   "heat_W": 0.54052,
+   "nodes": 80890,
+   "heat_W": 0.5405,
    "parts_W": 0.53,
-   "hottest_C": 87.91,
-   "rise_K": 47.91,
+   "hottest_C": 87.9,
+   "rise_K": 47.9,
    "hottest": {
     "layer": "F.Cu",
     "x": 154.5,
@@ -42,9 +42,9 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.27123,
-   "out_bottom_W": 0.26929,
-   "copper_W": 0.01051,
+   "out_top_W": 0.27122,
+   "out_bottom_W": 0.26928,
+   "copper_W": 0.0105,
    "rails": [
     {
      "name": "+5V_IN: J1's three contacts to U10",
@@ -60,7 +60,7 @@
     },
     {
      "name": "+5V: the store to the three converters, after a plug is pulled",
-     "W": 0.00074,
+     "W": 0.00073,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
@@ -95,13 +95,13 @@
      "W": 0.16,
      "pads": 6,
      "C": 85.0,
-     "hottest_C": 87.91
+     "hottest_C": 87.9
     },
     {
      "name": "L2",
      "W": 0.03,
      "pads": 2,
-     "C": 81.69,
+     "C": 81.68,
      "hottest_C": 83.09
     },
     {
@@ -129,21 +129,21 @@
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 79.76,
+     "C": 79.77,
      "hottest_C": 80.25
     },
     {
      "name": "U10",
      "W": 0.03,
      "pads": 6,
-     "C": 78.07,
+     "C": 78.08,
      "hottest_C": 81.0
     }
    ],
    "parts": [
     {
      "ref": "U3",
-     "C": 87.7
+     "C": 87.69
     },
     {
      "ref": "U7",
@@ -179,12 +179,12 @@
     },
     {
      "ref": "C24",
-     "C": 82.37
+     "C": 82.36
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 87.32,
+    "hottest_C": 87.31,
     "moved_pct": -1.2
    },
    "notes": [
@@ -200,11 +200,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 80906,
+   "nodes": 80890,
    "heat_W": 0.27,
    "parts_W": 0.27,
-   "hottest_C": 68.77,
-   "rise_K": 28.77,
+   "hottest_C": 68.78,
+   "rise_K": 28.78,
    "hottest": {
     "layer": "F.Cu",
     "x": 147.0,
@@ -248,14 +248,14 @@
      "W": 0.04,
      "pads": 6,
      "C": 63.54,
-     "hottest_C": 68.77
+     "hottest_C": 68.78
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 61.4,
-     "hottest_C": 62.08
+     "C": 61.41,
+     "hottest_C": 62.09
     },
     {
      "name": "U10",
@@ -280,7 +280,7 @@
     },
     {
      "ref": "L1",
-     "C": 62.08
+     "C": 62.09
     },
     {
      "ref": "U7",
@@ -325,11 +325,11 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 100.0,
    "mesh_mm": 0.3,
-   "nodes": 80906,
-   "heat_W": 0.54052,
+   "nodes": 80890,
+   "heat_W": 0.5405,
    "parts_W": 0.53,
-   "hottest_C": 81.41,
-   "rise_K": 17.41,
+   "hottest_C": 81.4,
+   "rise_K": 17.4,
    "hottest": {
     "layer": "F.Cu",
     "x": 154.5,
@@ -338,8 +338,8 @@
     "pad": "U3:4"
    },
    "out_top_W": 0.04355,
-   "out_bottom_W": 0.49697,
-   "copper_W": 0.01051,
+   "out_bottom_W": 0.49695,
+   "copper_W": 0.0105,
    "rails": [
     {
      "name": "+5V_IN: J1's three contacts to U10",
@@ -355,7 +355,7 @@
     },
     {
      "name": "+5V: the store to the three converters, after a plug is pulled",
-     "W": 0.00074,
+     "W": 0.00073,
      "current_A": 0.56,
      "copper_at_C": 25.0
     },
@@ -389,8 +389,8 @@
      "name": "U3",
      "W": 0.16,
      "pads": 6,
-     "C": 78.49,
-     "hottest_C": 81.41
+     "C": 78.48,
+     "hottest_C": 81.4
     },
     {
      "name": "L2",
@@ -424,8 +424,8 @@
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 73.33,
-     "hottest_C": 73.9
+     "C": 73.34,
+     "hottest_C": 73.91
     },
     {
      "name": "U10",
@@ -438,7 +438,7 @@
    "parts": [
     {
      "ref": "U3",
-     "C": 81.21
+     "C": 81.2
     },
     {
      "ref": "U2",
@@ -462,11 +462,11 @@
     },
     {
      "ref": "C21",
-     "C": 76.57
+     "C": 76.56
     },
     {
      "ref": "L2",
-     "C": 76.11
+     "C": 76.1
     },
     {
      "ref": "R24",
@@ -479,7 +479,7 @@
    ],
    "mesh_check": {
     "mesh_mm": 0.6,
-    "hottest_C": 80.94,
+    "hottest_C": 80.93,
     "moved_pct": -2.7
    },
    "notes": [
@@ -489,28 +489,28 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T09:57:19Z",
+  "record": "2026-12-25T20:40:54Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All-white picture at full brightness without end, still air at 40 C, no pad",
-    "change": "moved",
-    "was_hottest_C": 86.27,
-    "was_rise_K": 46.27,
+    "change": "same",
+    "was_hottest_C": 87.91,
+    "was_rise_K": 47.91,
     "was_status": "ok"
    },
    {
     "name": "Picture at 40 % average, full brightness, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 68.61,
-    "was_rise_K": 28.61,
+    "was_hottest_C": 68.77,
+    "was_rise_K": 28.77,
     "was_status": "ok"
    },
    {
     "name": "All-white picture without end, soft pads on the back to a pod at 64 C",
-    "change": "moved",
-    "was_hottest_C": 80.87,
-    "was_rise_K": 16.87,
+    "change": "same",
+    "was_hottest_C": 81.41,
+    "was_rise_K": 17.41,
     "was_status": "ok"
    }
   ],

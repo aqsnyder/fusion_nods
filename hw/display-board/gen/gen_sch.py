@@ -172,7 +172,7 @@ def control_sheet(page):
     # ---- mechanical
     g.block(88, 66, 159, 78, 'MOUNTING AND FIDUCIALS', 'M1.6 screws through the pod cover into the display carrier')
     for i in (1, 2, 3, 4):
-        g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad', in_bom=False)
+        g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad2.5mm', in_bom=False)
         h = g.put('H%d' % i, 86 + 8 * i, 73, fields='above')
         g.gnd(g.pin(h, '1'))
     for i in (1, 2, 3):
