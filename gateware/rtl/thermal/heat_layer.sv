@@ -242,7 +242,7 @@ module heat_layer
       r5 <= r4;
       w5 <= c4[1:0];
       for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++)
-        a6[r][c] <= (2'(r) >= r5 ? s5 : t5) + PA'(2'(c) >= w5 ? c5 : d5);
+        a6[r][c] <= (2'(r) >= r5 ? s5 : t5) + PA'({2'(c) >= w5 ? c5 : d5});
     end
     if (e == 0) begin : first
       assign a = a6;
