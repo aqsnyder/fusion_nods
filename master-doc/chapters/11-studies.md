@@ -93,7 +93,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Eight examples of what the studies and checks changed.
+Nine examples of what the studies and checks changed.
 
 <div class="split">
 <div>
@@ -115,7 +115,9 @@ Eight examples of what the studies and checks changed.
 
 **The lens could have touched the screen.** Turned all the way in, the first lens would have met the screen 0.2 mm before its stop. Now the stop comes first, with 0.19 mm of air left.
 
-**The thermal core would not have got its voltage.** While its shutter moves it takes 1.03 A. The main board was laid out for 0.7 A, and 3.08 V would have arrived where the core needs 3.14. Now 3.25 V do.
+**The thermal core would not have got its voltage.** While its shutter moves it takes 1.03 A. The main board was laid out for 0.7 A, and 3.08 V would have arrived where the core needs 3.14. Now 3.24 V do.
+
+**The FPGA would have switched the cameras on by itself.** Until it is loaded, 0.4 s at every start, it pulls all of its lines up a little. That stands in its data sheet and in no simulation of ours. Now resistors on the camera boards hold against it, and the thermal core gets its supply first.
 
 **The button board would overheat without a pad.** With both lights on it gives off about 1.1 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 

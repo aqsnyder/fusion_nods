@@ -33,7 +33,7 @@ The high column stacks every worst case, including the industrial grade of the t
 
 ## Can the parts still be bought?
 
-Nothing that its maker has ended goes into the goggle. All 148 part numbers on the boards were looked up on 23 December 2026, the scarce ones again a day later.
+Nothing that its maker has ended goes into the goggle. All 149 part numbers on the boards were looked up from 23 to 25 December 2026, the scarce ones twice.
 
 <div class="split w57">
 <div>
