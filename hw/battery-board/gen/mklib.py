@@ -104,6 +104,7 @@ def thermistor_footprint():
                      '\t\t(uuid "%s")\n\t)' % (n, x, f._u()))
     f.rect(-1.85, -0.85, 1.85, 0.85, 'F.CrtYd')
     f.rect(-1.65, -0.65, 1.65, 0.65, 'F.Fab')
+    f.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.6, thickness=0.1)
     f.out.append('\t(embedded_fonts no)')
     f.save()
 

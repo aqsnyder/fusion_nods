@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:53:19Z",
+ "generated": "2026-12-25T05:38:38Z",
  "board": {
   "file": "led-boards.kicad_pcb",
-  "sha256": "ec8c5716b034dfc34d9eb4a13e9b7cdabf8d4268c665acb69ab5b71372b323d3",
+  "sha256": "b95821aa32fe180fc78d1951541e3fa951710f879dc23f0a462f0d2dc643db3d",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
-   "dirty": false
+   "commit": "b8ff9b3860dace7e258145ea2514a4277fadf3b7",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "led-boards.physics.toml",
   "sha256": "eee665d3d48deaf084519c16d81f4821193cc1ee5a487423bab046b91865cfe2"
  },
- "command": "kicad-physics all led-boards.kicad_pcb",
+ "command": "kicad-physics selftest led-boards.kicad_pcb",
  "check": "selftest",
  "status": "ok",
  "selftest": {
@@ -29,8 +29,8 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-23T09:41:52Z",
-   "board_changed": false,
+   "record": "2026-12-23T09:53:19Z",
+   "board_changed": true,
    "newly_split": [],
    "no_longer_split": []
   },

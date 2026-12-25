@@ -43,6 +43,7 @@ def main():
     f.circle(0, 0, 1.38, 'F.Fab', 0.1)
     for x, y, w, h in MARKS:
         f.rect(x - w / 2, y - h / 2, x + w / 2, y + h / 2, 'F.Fab')
+    f.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.8, thickness=0.12)
     f.rect(-1.975, -1.975, 1.975, 1.975, 'F.CrtYd')
     f.model('OSLON_Black_standin.step')
     f.save()

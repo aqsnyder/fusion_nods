@@ -15,7 +15,7 @@ in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still 
 | Layers | L1 charger, output and connectors, L2 solid ground, L3 supply planes and the gauge bus, L4 cell wires, fuse, protection |
 | Fab profile | `pcbway-standard`. Also passes `jlcpcb-multilayer` |
 | Parts | 63 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the two leaded thermistors, TH1 and TH2 |
-| Checks (2026-12-23) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass |
+| Checks (2026-12-25) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass |
 | Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
 | Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
 | Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |
@@ -88,7 +88,7 @@ Solder W1 to W3 with the cells' far ends insulated. The cells can deliver over 1
 
 ## Checks on the real copper
 
-Simulated from the board file with kicad-physics on 2026-12-23. Temperatures are estimates, in 35 °C air.
+Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are estimates, in 35 °C air.
 
 | Check | Result |
 |---|---|
