@@ -65,6 +65,31 @@ On concrete, without its case, the carrier of the pods starts to bend in a fall 
 
 <div class="new"></div>
 
+## When it falls
+
+{{ fig("docs/assets/img/fall.png", "How far the faces of three circuit boards stretch when the goggle falls from 1.5 m onto concrete, without its case. On the left as drawn today, on the right with one more screw, or two soft strips.", height=3.3) }}
+
+<div class="split w57">
+<div>
+
+The housing stops within a millisecond. What is inside swings on. Three things aren't held well enough for that yet, and the next version of the model holds them better.
+
+**The battery's cells** have 2 mm of air at either end. In a hard fall they would strike the battery board. A wall in the case will carry them, and foam press them onto it.
+
+**The thermal core** gets up to 3.4 times what its maker tests it with. A lanyard and the hard case are its protection. Four screws into its back will keep it in its place.
+
+</div>
+<div>
+
+**The circuit boards** bend between their screws, and the solder joints have to follow. Chips bear that a few dozen times: boards as large as a phone's have been dropped on purpose to find out. Long ceramic capacitors crack sooner. The battery board has four of them, and shorter ones take their place.
+
+{{ page_table("docs/toughness.md", "A fall, and what is inside", cols=[0, 2, 3, 4], cls="tight") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
 ## Shaken
 
 {{ fig("docs/assets/img/vibration.png", "How much harder the thermal core is shaken than the goggle's mount, at each frequency.", height=3.7) }}
@@ -72,7 +97,7 @@ On concrete, without its case, the carrier of the pods starts to bend in a fall 
 <div class="split">
 <div>
 
-Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 141 Hz, 141 times a second. Its circuit boards ring from 1,140 Hz up.
+Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 140 Hz, 140 times a second. Its circuit boards ring from 1,080 Hz up.
 
 **On the head** it moves as one solid piece. A body follows its seat most strongly at about 5 Hz, far below.
 

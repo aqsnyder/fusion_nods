@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
-Finite elements on every machined part that keeps water out or carries a load, and a formula for the windows. Results and what they mean for the
-goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4, ENV-8 and ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, and what a fall does to the circuit boards inside. Results and what they mean for the
+goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -10,10 +10,12 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/strength.py                     # everything, about seven minutes: results.json and docs/assets/img/strength.png
 ~/fem/bin/python mechanical/strength/strength.py housing "pod body"  # some of them, printed only
 ~/fem/bin/python mechanical/strength/vibration.py                    # what rings, and how hard it is shaken: "Vibration" below
+~/fem/bin/python mechanical/strength/fall.py                         # how far the boards bend when the goggle falls: "A fall, for what is inside" below
 ```
 
-It reads the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`. gmsh needs `libGLU.so.1` (`libglu1-mesa`).
-It works on two parts at a time; four need more than 16 GB of memory.
+The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
+[model built without it](../ONSHAPE.md#without-onshape). `fall.py` needs only what is in the repository. gmsh needs `libGLU.so.1` (`libglu1-mesa`).
+`strength.py` works on two parts at a time; four need more than 16 GB of memory.
 
 ## The loads
 
@@ -49,7 +51,7 @@ the battery lid, 4.8 times, both in an aircraft's hold. The mount bridge starts 
 |---|---|
 | Bodies | The sensor head with both cameras, 328 g, and two pods, 58.5 g each. Mass, centre and inertia from Onshape. Bridge and mount shoe count as if they moved along, which makes the frequencies a little too low |
 | Springs | The mount bridge, held at its shoe. The pod carrier, held at its screws and pressed on the housing. The housing where the bridge stands on it. Each loaded with 1 N and 1 N mm in every direction |
-| Boards | Plates of *22 GPa* with *2.5 mg/mm²* of components, held flat for 2 mm round each screw. Outline and screws from `mechanical/ecad`. Soft pads would only help and are left out |
+| Boards | Plates of *22 GPa* with *2.5 mg/mm²* of components, held flat for 2 mm round each screw. Outline and screws from `mechanical/ecad`, thickness from `hw/tools/stackups.py`. Soft pads would only help and are left out |
 | Truck | 0.015 g²/Hz from 10 to 40 Hz, falling to 0.00015 at 500 Hz, 1.04 g rms: method 514.8, category 4, US highway truck, up and down. Used for all three directions. The bends of the curve are from memory; the total agrees with [a test report](https://www.EAC.gov/sites/default/files/voting_system/files/TR-PR075783-02_Environmental_Testing_Report.pdf) |
 | Shaker | 0.04 g²/Hz from 20 to 1000 Hz, then 6 dB less per octave up to 2000 Hz, 7.7 g rms: category 24, [general minimum integrity](https://www.desolutions.com/?p=2651), the bends from memory too |
 | Night sights | 5 to 55 Hz with 0.381 mm to each side: [MIL-PRF-49064](https://NightVisionEquipmentEmittedReflec.emilspec.com/MIL-PRF-49064/page5.html), for the AN/TVS-5 |
@@ -57,11 +59,54 @@ the battery lid, 4.8 times, both in an aircraft's hold. The mount bridge starts 
 
 The helmet mount and the helmet are left out, both far softer than the goggle; so are the play of the pods on their pins, and that the bodies bend a little themselves, above some 1000 Hz.
 
+## A fall, for what is inside
+
+`fall.py`, a quarter of a minute, asks how far the circuit boards bend when the goggle falls from 1.5 m onto concrete without its case (ENV-9), what would hold them better (D-117), and how such a fall
+compares with what the thermal core is tested with. It writes `fall.json` and `docs/assets/img/fall.png`.
+
+| | |
+|---|---|
+| The stop | The goggle arrives at 5.4 m/s and *bounces back with 30 %* of that. Nobody knows how it will land, so there are three stops, each half a sine wave: *0.3 ms* flat on a face or an edge, *0.8 ms* on a corner, *0.5 ms* between the two. That makes 3,760, 1,410 and 2,260 g. By hand, with *400 MPa* where metal and concrete meet, a corner of the housing gives way by *2.7 mm* and an edge of 40 mm by *0.6 mm* |
+| The boards | Plates as above. Each is followed in its 20 slowest shapes through the stop and until it has rung out, with *3 %* of the critical damping |
+| What counts | How far a board's face stretches under a part, in millionths, because solder joints and capacitors have to follow. A part longer than 7 mm counts by the worst of its corners, a ceramic capacitor by the stretch along its length |
+| What is added | A screw holds the board flat like the others. A soft strip is a bed of *5 N/mm³*: *a millimetre of silicone rubber that can't get out of the way so quickly*. Here it pulls too, while a real one only pushes. Followed that way by hand, with *2 to 3 N/mm³*, it still takes *60 to 70 %* away when the goggle falls on its front. On its back the soft eyecups land first |
+| The thermal core | Whatever rings inside it between 100 and 5,000 Hz is followed through our three stops, and through the jolts that [its maker](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) tests it with: 250 g for 1.5 ms, 500 g for 0.8 ms, 1,500 g for 0.5 ms |
+
+Two boards that others have dropped and measured go through the same calculation. By the second one its stretch may come out a third too high:
+
+| | Jolt | Rings at | Its middle stretches by |
+|---|---|---|---|
+| The standard's test board, 132 x 77 x 1 mm | 1,500 g, 0.5 ms | *198 Hz*, [measured](https://www.lamar.edu/engineering/_files/documents/mechanical/dr.-fan-publications/2009/Fan_2009_6_Routal%20Drop%20ICEPT%202009%20GP-25%20Final.pdf) 230 | *2,860 millionths* |
+| One as large as a phone's, 100 x 48 x 1.65 mm | 4,200 g, 0.4 ms | *559 Hz*, [measured](https://core.ac.uk/download/48632523.pdf) 450 | *5,310 millionths*, measured 4,000 |
+
+Our boards, with one number for each stop, from flat to corner:
+
+| Board | Rings at | Swings by, mm | Worst chip or connector, millionths | Worst ceramic capacitor, millionths |
+|---|---|---|---|---|
+| Main board | *1,490 Hz* | *1.08, 0.77, 0.45* | U5, motion sensor: *4,350, 3,030, 1,760* | C92, 0402: *4,010, 2,850, 1,690* |
+| with a seventh screw | *2,720 Hz* | *0.28, 0.15, 0.07* | U19, beside a screw: *3,750, 2,020, 980* | C9, 0402: *3,780, 2,040, 980* |
+| Battery board | *1,080 Hz* | *1.21, 1.00, 0.68* | U5, beside the cable's plug: *5,160, 4,330, 2,950* | C21, 0402: *7,060, 5,990, 4,130* |
+| with a third screw | *2,410 Hz* | *0.52, 0.28, 0.14* | L1, charger's coil: *2,350, 1,310, 630* | C21: *3,180, 1,850, 930* |
+| Screen board | *1,580 Hz* | *0.83, 0.57, 0.33* | Q2, beside a screw: *7,650, 5,390, 3,120* | C11, 0603: *6,180, 4,070, 2,340* |
+| with two soft strips | *2,920 Hz* | *0.30, 0.15, 0.07* | L1, beside a screw: *3,060, 1,580, 740* | C8, 0402: *2,220, 1,140, 530* |
+| Camera board | *6,090 Hz* | *0.05, 0.03, 0.02* | U1, image sensor: *1,420, 740, 440* | C66, 0402: *770, 400, 240* |
+| Button board | *3,980 Hz* | *0.16, 0.08, 0.04* | J1, flat cable: *2,660, 1,260, 710* | C4, 0402: *1,620, 740, 420* |
+
+The screen boards hang in the pods, and the pods' carrier gives way at 1,300 g ahead and back. So the last of the three numbers comes nearest to theirs.
+
+What others found when they bent and dropped boards:
+
+- **Chips.** On that phone-sized board none to two of ten chips had lost a joint after 20 falls, in the worst batch four. Of chips of 12 mm with balls 0.5 mm apart [eight had failed after seven](https://smtnet.com/library/files/upload/Drop-Impact-Reliability.pdf) at
+  2,900 g; with glue along their edges the first one went after 36. In [another test](https://core.ac.uk/download/19159986.pdf) such glue raised 3 to 11 falls to 33 to 292.
+- **Ceramic capacitors.** Bent as fast as in a fall, by 500 to 1,000 millionths, [92 to 202 of 296](https://drum.lib.umd.edu/handle/1903/8861) of size 1206 lost more than a tenth of their capacitance, of size 0402 two to six, of size 0603 none. The same size 1206 with flexible
+  ends, which are made for boards that bend slowly, did worse: 286 of 296.
+- **Factories** keep their boards below [500 millionths](https://pcbsync.com/ipc-jedec-9704/) while they screw, plug and test them. That is a careful limit for many times and not for one fall.
+
 ## What it leaves out
 
 - **O-rings, screws and glue.** That the rings stay squeezed is judged from how far the covers bow: at most 0.2 mm, along the wall that the ring presses on, not away from it.
 - **Fatigue, corrosion and faults in the metal.** Each load comes once.
-- **A real fall.** 500 g is a steady push, not a blow. How far the goggle may fall is worked out from it by hand: until its metal yields the carrier takes up *0.34 to 0.87 J*, depending on the direction, and that much both pods bring along after
+- **A real fall, for the metal.** 500 g is a steady push, not a blow. How far the goggle may fall is worked out from it by hand: until its metal yields the carrier takes up *0.34 to 0.87 J*, depending on the direction, and that much both pods bring along after
   0.3 to 0.75 m. Straight onto an eyepiece it is everything but that pod that has to be stopped, 386 g, and by one side of the carrier: *0.4 J* or 0.1 m. From 0.3 m on the pod then closes its gap of 2 mm and strikes the rear cover.
   That blow is not calculated.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.

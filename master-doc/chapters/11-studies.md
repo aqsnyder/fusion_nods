@@ -56,7 +56,8 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
 - **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
-- **Vibration:** the goggle first rings at 141 Hz, its boards from 1,140 Hz up. In a truck the thermal core gets less than a third of what it allows.
+- **Vibration:** the goggle first rings at 140 Hz, its boards from 1,080 Hz up. In a truck the thermal core gets less than a third of what it allows.
+- **A fall from 1.5 m onto concrete:** how far the circuit boards bend. Two need one more screw each, and the screens' boards a soft stop ([chapter 8](#c-08)).
 - **Heat of the whole goggle:** 2.3 million cells. The screens stand 24.6 °C above still air, the image sensors 29.5 °C.
 
 ## Both eyes and the heat in line
