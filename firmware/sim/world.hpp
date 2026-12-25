@@ -194,7 +194,8 @@ struct Core {
   std::vector<uint8_t> in;
   std::deque<std::pair<double, uint8_t>> out;
   int sync_mode = 0, flat_mode = 1, flats = 0, switches = 0, table = 0, garbled = 0;
-  double celsius = 20;
+  double celsius = 20, stirred = -NEVER;                // it was told to move its shutter
+  bool stirs() const;                                   // it moves: 2 W more
   std::vector<double> flat_times;
   void enable(bool on);
   bool alive() const;
@@ -208,7 +209,8 @@ struct Battery {
   double full = 65 * 3600, energy = full, celsius = 20;                 // joules that can be used
   bool plugged = true, gauge = true;
   double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
-  double greed = 1;                                     // 1.15 for a goggle that takes the most that docs/power.md allows
+  double greed = 1;                                     // 1.145 for a goggle that takes the most that docs/power.md allows
+  double white = 0;                                     // of the picture on the screens: 1 is all white
   static constexpr double LIMIT = 2.05;                 // amperes: board E's limiter by its tolerance
   double share() const { return std::max(0.0, energy / full); }
   double rest(double share) const;                      // volts without a load
@@ -254,6 +256,9 @@ struct World {
   double air = 20, board = 20, pods = 20, led = 20;     // degrees
   bool keys[3] = {};
   bool on_usb = false;
+  double socket = 0;                                    // volts at the USB-C socket
+  double rail = 3.398;                                  // and of the chip's own supply: 3.36 to 3.44 on board A, by the tolerances in hw/main-board/README.md
+  double volts(enum port_volts what);                   // as they are, and not as the chip measures them
   bool bought = false;                                  // the bench: a bought board, whose crystal hangs on PF0 and PF1, and an FPGA that already holds its design
 
   bool pin[PORT_OUTS] = {};
@@ -270,8 +275,11 @@ struct World {
   double adapter_volts = 4.7;                           // USB's 5 V, less a diode
   double steady_from = -NEVER;                          // until then the battery's voltage is still on its way up, because its plug bounces
   Chip *chip = nullptr, *design = nullptr;              // the FPGA (titanium.hpp), and what it does once it has loaded all of itself
-  float level[2] = {};                                  // current of the lights
-  double lamp_watts() { return pin[ILLUM_ARM] && good() ? 2.8 * level[0] * chip->lamp(0) + 1.4 * level[1] * chip->lamp(1) : 0; }
+  float level[2] = {};                                  // current of the lights, as they are told
+  float level_was[2] = {};                              // that settles in 2.5 ms (hw/ui-board/README.md), and nobody knows how: until then it counts as the higher one
+  double level_at[2] = {-NEVER, -NEVER};
+  double glow(int l) { return t - level_at[l] < 2.5 * MS ? std::max(level_was[l], level[l]) : level[l]; }
+  double lamp_watts() { return pin[ILLUM_ARM] && good() ? 2.8 * glow(0) * chip->lamp(0) + 1.4 * glow(1) * chip->lamp(1) : 0; }
 
   // The chip's own flash, 2 x 256 KB
   struct Area { size_t at, pages; };

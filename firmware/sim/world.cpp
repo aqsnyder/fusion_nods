@@ -39,17 +39,22 @@ extern "C" bool port_get(enum port_in pin) {
   }
 }
 
-extern "C" float port_volts(enum port_volts what) {
-  World &w = *world;
-  if (what == BATTERY) return (float)(w.adapter ? w.adapter_volts : !w.battery.plugged ? 0 : w.t < w.steady_from ? 4.9 : w.battery.volts());
-  if (w.led < -273) return 3.3f;                        // the cable to the light's board is open
-  double r = 1e4 * exp(3380 * (1 / (w.led + 273.15) - 1 / 298.15));
-  return (float)(3.3 * r / (r + 1e4));
+double World::volts(enum port_volts what) {
+  if (what == BATTERY) return adapter ? adapter_volts : !battery.plugged ? 0 : t < steady_from ? 4.9 : battery.volts();
+  if (what == SOCKET) return socket;
+  if (led < -273) return rail;                          // the cable to the light's board is open
+  double r = 1e4 * exp(3380 * (1 / (led + 273.15) - 1 / 298.15));
+  return rail * r / (r + 1e4);
 }
+extern "C" float port_volts(enum port_volts what) { return (float)(world->volts(what) * (double)RAIL / world->rail); }         // the chip measures by its own supply
 
 extern "C" void port_level(int light, float share) {
   if (share < 0.05f || share > 1) world->complaints.say(world->t, "light's level out of range");
-  world->level[light] = share;
+  World &w = *world;
+  if (share == w.level[light]) return;
+  w.level_was[light] = (float)w.glow(light);
+  w.level_at[light] = w.t;
+  w.level[light] = share;
 }
 
 static enum port_pace pace;
@@ -277,9 +282,11 @@ void World::slow_things() {
   pods += ((runs ? air + 24 : air) + 1.1 * lamps - pods) * dt / 1200;
   if (led > -273) led += (board + 12 * lamps - led) * dt / 40;
   core.celsius = board + 8;
-  double cameras = 0.85 * (camera[0].sends() + camera[1].sends());
-  battery.watts = 0.01 + (runs ? battery.greed * (3.0 + cameras + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1 : 0)) + 1.12 * lamps : 0);
+  double cameras = 0.85 * (camera[0].sends() + camera[1].sends()), shine = 0;
+  for (int e = 0; e < 2; e++) if (drawing(e)) shine += battery.white * 0.95 * exp2(screen[e].level - 7);
+  battery.watts = 0.01 + (runs ? battery.greed * (3.0 + cameras + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1.3 : 0)) + shine + 2.0 * core.stirs() + 1.12 * lamps : 0);
   if (battery.plugged && battery.watts > Battery::LIMIT * battery.volts()) complaints.say(t, "the pack's limiter cuts the goggle off");
+  if (pin[USB_SEL] && socket > 5.25) complaints.say(t, "more on the thermal core's USB pin than FLIR allows");
   battery.mean += (battery.watts - battery.mean) * dt / 15;
   battery.energy -= battery.watts * dt;
   each_ms();
@@ -424,6 +431,11 @@ void Core::enable(bool on) {
 }
 
 bool Core::alive() const { return power && lines && !dead && world->t - on_at > 3 * SECOND; }
+// While its shutter moves. By itself it does so once, after its start
+bool Core::stirs() const {
+  double on = world->t - on_at;
+  return power && (world->t < stirred + 500 * MS || (on > 2.9 * SECOND && on < 3.6 * SECOND));
+}
 bool Core::wants_flat() const { return world->t - last_flat > 300 * SECOND || last_flat < on_at; }
 
 static uint16_t crc16(const uint8_t *b, size_t n) {
@@ -453,10 +465,10 @@ void Core::frame() {
   switch (function) {
     case 0x00050098: sync_mode = (int)value; break;
     case 0x00050012: flat_mode = (int)value; break;
-    case 0x00050007: last_flat = world->t; freezes = world->t + 400 * MS; flats++; flat_times.push_back(world->t); break;
+    case 0x00050007: stirred = last_flat = world->t; freezes = world->t + 400 * MS; flats++; flat_times.push_back(world->t); break;
     case 0x00050055: data = {0, 0, 0, wants_flat()}; break;
     case 0x0005005f: data = {0, wants_table()}; break;
-    case 0x00050050: table = (int)floor((celsius + 40) / 30); switches++; break;
+    case 0x00050050: stirred = world->t; table = (int)floor((celsius + 40) / 30); switches++; break;
     case 0x00050030: { int v = (int)lround(celsius * 10); data = {(uint8_t)(v >> 8), (uint8_t)v}; break; }
     default: status = 0x0161;
   }

@@ -62,7 +62,8 @@ What is set stays, also when the battery is taken out.
 | **In aim mode** | The thermal core has to wait with its own corrections, which freeze the heat for a moment (THM-6) | |
 | **The infrared light goes on** | The hours left change in one step to what they are with it, and back when it goes off | After 5 s, within *3 %* of the truth |
 | **Half an hour of battery left** | The battery's sign blinks | At 30 minutes |
-| **Both infrared lights at full power on a nearly empty battery** | They are dimmed, because the pack [lets no more than 2.05 A through for certain](power.md#board-e) | Down to *half* in the worst case, at *2.0 A* |
+| **A nearly empty battery** | The pack [lets no more than 2.05 A through for certain](power.md#board-e). So both infrared lights at full power are dimmed, and always *40 ms* before the thermal core's shutter moves or the screens get brighter. At last the two brightest steps of the screens go as well | The lights down to *half* in the worst case. Never more than *2.01 A*, also with an all white picture |
+| **A computer at board A's USB-C socket,** behind the bottom cover | It reaches the thermal core, for [FLIR's own app](thermal.md#what-has-to-be-set-once), as long as the goggle runs and 4.4 to 5.1 V stand there. The core takes 5.25 V at most, a USB-C charger may give 5.5 | 4.5, 5.0 and 5.1 V are let through, 4.1, 5.3 and 5.5 V not |
 | **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
 | **Too hot** | The infrared lights dim by their own sensor from 70 °C on, the screens step by step from 10 °C below their limit | In air of 30 °C both lights settle at *79 °C* and half their power |
 | **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION. Without a camera both eyes still get the heat | A screen is back after *2 to 3 s*, the whole goggle after a fault of the FPGA in *2 s* |
@@ -96,7 +97,7 @@ nothing is in use. It counts when all of it has arrived, and is on trial until b
 | **The new FPGA design doesn't work** | The same | A picture *12 s* after the buttons were pressed |
 | **The version before was better** | `update.py back` | |
 
-**How long it takes:** a program alone *3.4 s*. A new design for the FPGA *2.7 to 5.2 minutes*, depending on how much smaller it gets when it is compressed. More than half of that is the two data lines of the socket.
+**How long it takes:** a program alone *3.5 s*. A new design for the FPGA *2.7 to 5.2 minutes*, depending on how much smaller it gets when it is compressed. More than half of that is the two data lines of the socket.
 A design that the goggle has already isn't sent again.
 
 **The FPGA's flash can only be reached through the FPGA.** So that one always loads a small design of ours first (D-90), from a quarter of the flash that is locked while anything is written. It leads the
@@ -133,10 +134,10 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | Question | Answer |
 |---|---|
 | How long until both eyes see? | *1.2 s* after the buttons are let go; heat *2.2 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
-| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.16 ms* before they are wanted |
+| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.1 ms* before they are wanted |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
-| How busy is the processor? | *26 to 34 %* of its time |
-| Does it fit? | 50 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
+| How busy is the processor? | *27 to 36 %* of its time |
+| Does it fit? | 51 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
 **What went wrong first, and is corrected:**
@@ -148,6 +149,8 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - The microcontroller has no crystal, and at -40 °C its clock may be *3 % slow*. Then one in nine of the shifts for the noise reduction came too late. Now it keeps time by the pictures of the FPGA, which has a crystal.
 - The cameras lost their signals and supplies while they were awake. Sony wants them to fall asleep first and to finish their picture. That came out when its data sheet turned up (D-99).
 - With both infrared lights at full power and a nearly empty battery it asked the pack for *2.3 A*. The pack's limiter may hold back from 2.05 A on, and the wearer would have stood in the dark.
+  Later FLIR's data sheet showed the same for the moment in which the thermal core's shutter moves, and with all white screens at their brightest.
+- Whatever stood at the USB-C socket was led to the thermal core's own USB pin. That takes 5.25 V, and a USB-C charger may give 5.5.
 - One wrong bit in what the goggle says of itself stopped an update for good.
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.

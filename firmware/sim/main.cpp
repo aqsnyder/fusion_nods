@@ -27,6 +27,7 @@ extern "C" {
 #include "../app/keep.h"
 #include "../app/letters.h"
 #include "../app/light.h"
+#include "../app/core.h"
 #include "../app/menu.h"
 #include "../app/motion.h"
 #include "../app/unit.h"
@@ -79,6 +80,7 @@ struct Setup : World {
   }
   Setup() {
     bought = given.count("bought");
+    if (bought) rail = 3.3;
     bool bench = given.count("bench");                  // as it is put on a new board: one image, and no first design, so the FPGA loads the big one by itself
     auto first = bitstream(bench ? BIG_DESIGN : FIRST_DESIGN, LITTLE, 1), whole = bench ? file(given["bench"]) : std::vector<uint8_t>();
     std::copy(first.begin(), first.end(), store.bytes.begin());
@@ -985,7 +987,8 @@ static int lamps() {
     w.run(0.3);
     expect(fabs(w.lamp_watts() / 4.2 / share[i] - 1) < 0.02, "%.0f %%: %.3f W, current at %.0f %%, on for %.0f %% of the time", 100 * share[i], w.lamp_watts(), 100 * w.level[0], 100 * w.fpga.lamp(0));
   }
-  w.battery.greed = 1.15;                               // a hungry goggle with both lights, down to the last drop: the pack's limiter must never cut it off
+  w.battery.greed = 1.145;                              // a hungry goggle with both lights, down to the last drop: the pack's limiter must never cut it off
+  w.rail = 3.36;                                        // and its chip measures too much
   double amperes = 0, dimmest = 9;
   w.each_ms = [&] { amperes = std::max(amperes, w.battery.watts / w.battery.volts()); };
   for (double left = 0.1; left > 0.005; left -= 0.005) {
@@ -993,9 +996,37 @@ static int lamps() {
     w.run(1);
     if (w.both()) dimmest = std::min(dimmest, w.lamp_watts());
   }
-  expect(amperes < Battery::LIMIT && dimmest > 2 && dimmest < 4, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W at last", amperes, dimmest);
+  expect(amperes < Battery::LIMIT && dimmest > 1.8 && dimmest < 3.5, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W at last", amperes, dimmest);
   number("most_amperes", amperes);
+  w.battery.white = 1;                                  // now with all white screens too, that get brighter and darker while the thermal core's shutter moves
+  w.air = 0;
+  w.board = w.pods = 20;                                // and that aren't dimmed because they are hot
+  w.battery.energy = w.battery.full * 0.3;
+  w.press(3, 1.2);                                      // off and on again, as with another battery
+  w.run(3);
+  w.press(3, 1.2);
+  w.run(8);
+  w.press(2, 1.2);
+  amperes = 0;
+  int flats = w.core.flats, asked = 0, brightest = 0, last = 0;
+  static const int wish[] = {7, 3, 6, 7, 5, 7, 0, 7};
+  for (double left = 0.3; left > 0.005; left -= 0.005) {
+    keep.bright = (uint8_t)wish[asked % 8];
+    w.battery.energy = w.battery.full * left;
+    w.run(asked % 3 ? 0.4 : 0.01);
+    core_flat();
+    asked++;
+    w.run(1.6);
+    if (wish[(asked - 1) % 8] == 7) brightest = std::max(brightest, last = w.screen[0].level);
+  }
+  expect(amperes < Battery::LIMIT, "all white screens, step after step, and %d flat fields: no more than %.2f A", w.core.flats - flats, amperes);
+  expect(w.core.flats - flats == asked, "none of the %d flat fields was left out", asked);
+  expect(brightest == 7 && last < 7 && last > 3, "of the steps 0 to 7 there is %d as long as the battery isn't nearly empty, and %d at last", brightest, last);
+  number("most_amperes_white", amperes);
   w.battery.greed = 1;
+  w.battery.white = 0;
+  w.rail = 3.398;
+  keep.bright = 4;
   w.battery.energy = w.battery.full;
   w.each_ms = [] {};
   w.run(5);
@@ -1004,6 +1035,48 @@ static int lamps() {
   w.run(4);
   int pulse = w.camera[0].whole() / 25;
   expect(!light_is_night() && w.camera[0].shown.rows % pulse == 0, "exposure of %d rows with pulsed lights, one every %d", w.camera[0].shown.rows, pulse);
+  return w.finish();
+}
+
+// The chip measures by its own supply, and its pulses are as high, but on board A that isn't 3.3 V. And FLIR's own software reaches the thermal core through the
+// USB-C socket, but only while no more stands there than FLIR allows
+static int volts() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  w.begin();
+  w.battery.gauge = false;
+  w.press(2, 1.2);
+  for (double rail : {3.36, 3.44}) {
+    w.rail = rail;
+    w.battery.energy = w.battery.full * 0.55;
+    w.run(8);
+    w.led = 84;                                         // then the light may take little more than a quarter of its current
+    w.run(0.3);
+    double v = w.battery.volts(), share = 0.5 + 0.25 * (v - 7.4) / 0.4, light = 1 - 0.8 * (w.led - 70) / 15;                    // app/battery.c when the gauge is silent, and app/lamps.c
+    expect(fabs(battery.share - share) < 0.08, "supply of %.2f V: battery of %.2f V taken for %.0f %% full, it should be %.0f", rail, v, 100 * battery.share, 100 * share);
+    expect(fabs(w.level[0] - light) < 0.025, "and light of %.0f degrees dimmed to %.3f, it should be %.3f", w.led, w.level[0], light);
+  }
+  w.battery.gauge = true;
+  w.press(2, 1.2);
+  expect(!w.pin[USB_SEL], "nothing in the USB-C socket: it leads to the microcontroller");
+  for (auto [there, leads] : {std::pair{5.0, true}, {5.5, false}, {4.5, true}, {5.3, false}, {5.1, true}, {4.1, false}}) {
+    bool early = false;
+    for (double v = 0; v < there; v += 0.1) {           // it rises within half a tenth of a second, through what would suit
+      w.socket = v;
+      w.run(0.001);
+      early |= w.pin[USB_SEL];
+    }
+    w.socket = there;
+    w.run(0.4);
+    expect(w.pin[USB_SEL] == leads && !early, "%.1f V there: it leads to the %s%s", there, w.pin[USB_SEL] ? "thermal core" : "microcontroller", early ? ", and did before that stood still" : "");
+    w.socket = 0;
+    w.run(0.1);
+  }
+  w.socket = 5;
+  w.run(0.4);
+  w.press(3, 1.2);
+  w.run(3);
+  expect(!w.pin[USB_SEL] && !w.pin[CORE_EN], "switched off: back to the microcontroller");
   return w.finish();
 }
 
@@ -1154,7 +1227,7 @@ static int same() {
 
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"keys", keys}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
     {"doze", doze}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else

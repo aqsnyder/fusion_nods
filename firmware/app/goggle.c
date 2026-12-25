@@ -44,6 +44,7 @@ static enum { STEADY, SLEEPS, FILLS } change;   /* between day and night: the ca
 static bool night;
 static int failures;
 static float pods;                              /* degrees C, about, at the screens */
+static int gives;                               /* the brightest that a nearly empty battery still lets them be. It only gets less until the goggle is switched off */
 
 static void go(enum phase p) {
     phase = p;
@@ -161,6 +162,7 @@ static void loads(void) {
     away = false;
     change = STEADY;
     pods = motion_celsius();
+    gives = SCREEN_LEVELS - 1;
     second = port_now();
     for (int i = 0; i < 3; i++) on_since[i] = second;
     keep.on = true;
@@ -172,7 +174,9 @@ static void loads(void) {
 static void every_second(void) {
     pods += (motion_celsius() + unit->warmer - pods) / SLOW;
     float over = pods - (unit->screen_most - 10);
-    menu_most_bright(over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f)));
+    int stands = over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f));
+    while (gives > 0 && battery_spare(gives, true) < 0) gives--;
+    menu_most_bright(stands < gives ? stands : gives);
     if (!motion_lives()) imu_start(IMU_RUNS);
     if (motion_lay()) motion_zero(keep.zero);   /* it changes all the time, and the flash wears out */
 }
@@ -239,7 +243,7 @@ static void hands(void) {
 /* One of them after every look at the picture. The last four read the calibration. That lies beside the settings, and while a page of these is
  * erased, 22 ms, whoever reads there would hold up everything */
 static void runs(void) {
-    static void (*const jobs[])(void) = {hands, core_poll, lamps_poll, menu_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
+    static void (*const jobs[])(void) = {hands, core_poll, menu_poll, lamps_poll, signs_poll, battery_poll, keep_poll, mind, cameras_poll, screens_poll, view_poll};
     enum { JOBS = sizeof jobs / sizeof *jobs, READERS = 4 };
     static unsigned next;
     if (next < JOBS - READERS || !port_flash_busy()) jobs[next]();

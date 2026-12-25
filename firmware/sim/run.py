@@ -68,8 +68,8 @@ WALKS = {"standing": 1.0, "walking": 12.0, "turning": 5.0}              # electr
 LARGEST = 6_262_080             # bytes of a bitstream for the Ti180, by its data sheet
 REGISTERS = max(int(r["address"], 0) for r in tables.REGS.values()) + 1
 UNITS = {"calibration.bin": g.Unit(), "other.bin": g.OTHER}             # what the calibrations are of
-TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash",
-         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash", "chip:volts",
+         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "volts", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():

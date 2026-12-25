@@ -7,7 +7,7 @@
 
 /* us. Each screen board fills a store of 440 uF, so the right one comes later. From POD_EN on a sequencer brings the screen's supplies up in 90 ms */
 enum { MS = 1000, APART = 10 * MS, FILLS = 500 * MS, RISES = 115 * MS, RESET = 10 * MS, EMPTIES = 500 * MS, LOOK = 2 * MS, ASK = 1000 * MS,
-       BACK_AFTER = 500 * MS, GOOD_AFTER = 10000 * MS };
+       BACK_AFTER = 500 * MS, GOOD_AFTER = 10000 * MS, GIVES_WAY = 40 * MS };
 enum state { OFF, FILLING, RISING, FREED, READY, STARTING, RUNS, FALLING, BROKEN };
 static struct {
     enum state is;
@@ -25,6 +25,7 @@ static struct {                                 /* what is being sent, to whom, 
 static struct fpga_status seen;
 static uint32_t looked, asked;
 static int level, told;                         /* brightness wished, and sent */
+static uint32_t wished;                         /* when. On a nearly empty battery the infrared lights give way first (lamps.c), and that takes a few ms */
 static bool stops, said;                        /* going off; and the screens' maker's last command has been sent */
 
 static uint8_t refused(int e) { return seen.refused >> (16 + 8 * e) & 255; }
@@ -35,7 +36,13 @@ static void now(int e, enum state s) {
 }
 
 unsigned screens_run(void) { return (pod[0].is == RUNS) | (pod[1].is == RUNS) << 1; }
-void screens_bright(int l) { level = l; }
+int screens_level(void) { return level > told ? level : told; }
+
+void screens_bright(int l) {
+    if (l == level) return;
+    level = l;
+    wished = port_now();
+}
 
 static void down(int e) {                       /* the sequencer takes its supplies back in order; its 5 V has to stay meanwhile */
     fpga_change(FPGA_LINES, (LINES_SCREEN | LINES_SCREEN_RUNS) << e, 0);
@@ -99,9 +106,10 @@ static void talk(void) {
             for (int e = 0; e < 2; e++)
                 if (ready >> e & 1) now(e, STARTING);
             send(ready, SCREEN_START);
-        } else if (run && (level != told || port_now() - asked > ASK)) {        /* again and again: a screen that lost its supply won't answer */
-            told = level;
-            send(run, SCREEN_LEVEL + (unsigned)level);
+        } else if (run) {
+            bool changes = told < 0 || (level != told && port_now() - wished > GIVES_WAY);
+            if (changes) told = level;
+            if (changes || port_now() - asked > ASK) send(run, SCREEN_LEVEL + (unsigned)told);          /* again and again: a screen that lost its supply won't answer */
         }
     }
     if (job.is != REST && port_now() - looked > LOOK) {

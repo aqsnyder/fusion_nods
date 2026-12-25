@@ -23,17 +23,18 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ## Circuit
 
-- **Supply.** 2S battery (6.0-8.4 V) through a 3 A fuse. 3.3 V from board A for the logic.
+- **Supply.** 2S battery (6.0-8.4 V) through a 3 A fuse. 3.4 V from board A for the logic.
 - **Drivers.** One TPS92200D1 buck per channel. It holds 99 mV across a 0.11 ohm resistor, so 0.90 A, and 0.94 A
   at most, whatever the FPGA or firmware does.
 - **Lights.** ams OSRAM SFH 4715B, 1.55 V typical and 1.85 V at most at 1 A. The flood is two in series, 3.7 V at
   most, so both channels stay regulated down to an empty pack.
 - **Arm and strobe.** An LED is on only while `ILLUM_ARM` (microcontroller) and its strobe (FPGA) are both high.
   Both are pulled low. They accept 1.8 V or 3.3 V logic.
-- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current. Stay above 10 %: the
+- **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current. Board A's pulses are
+  3.4 V high, and its program makes them shorter in return. Stay above 10 %: the
   LED's datasheet allows a dimming range of 10 at most. For less light, shorten the strobe.
 - **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower.
-- **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads 3.3 V: treat it as a fault.
+- **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads as much as the microcontroller's own supply: treat it as a fault.
 
 ## Cable to board A (J1, Hirose FH12-20S-0.5SH, 20 way, 0.5 mm)
 

@@ -16,7 +16,10 @@ enum { BENCH = 0, BOARD_A = 1 };                        /* BENCH: a bought board
 
 enum port_out { PWR_EN, POD_L_PWR, POD_R_PWR, CORE_EN, CRESET_N, ILLUM_ARM, USB_SEL, PORT_OUTS };
 enum port_in { KEY_FRONT, KEY_REAR, KEY_LOWER, SYS_PG, CDONE, ON_USB, PORT_INS };       /* a pressed key is true */
-enum port_volts { BATTERY, LIGHT_TEMP };
+enum port_volts { BATTERY, LIGHT_TEMP, SOCKET };        /* SOCKET: what stands at the USB-C socket */
+/* The chip's own supply. It measures by it, its pulses are as high, and the lights' thermistor hangs on it. On board A it stands a little higher than
+ * its name, for the thermal core (hw/main-board/README.md) */
+#define RAIL (BOARD == BENCH ? 3.3f : 3.398f)
 enum port_bus { BUS_IDLE, BUS_BUSY, BUS_DONE, BUS_FAILED };
 
 uint32_t port_now(void);                                /* microseconds since the start; begins anew after 71 minutes */

@@ -12,5 +12,8 @@ struct battery {
 };
 extern struct battery battery;
 void battery_poll(void);
+/* Watts that the pack can surely give beyond what the goggle takes without infrared light: with the screens as bright as that, and while the thermal
+ * core's shutter moves or not */
+float battery_spare(int bright, bool shutter);
 
 #endif

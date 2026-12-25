@@ -2,9 +2,12 @@
 
 #include <math.h>
 
+#include "battery.h"
+#include "core.h"
 #include "fpga.h"
 #include "light.h"
 #include "port.h"
+#include "screens.h"
 
 /* A light's driver can lower its current to a twentieth, but by then it is far from exact. So below a fifth the current stays there, and the
  * FPGA switches it on and off 25 times a picture */
@@ -14,16 +17,13 @@
 #define HARD 85.0f
 #define OFF 95.0f
 #define UNKNOWN 0.3f                            /* without a thermistor no more than this */
-/* The pack's limiter lets 2.05 A through for certain, and above that the whole goggle would go dark. Without lights it takes 8.4 W from the battery at
- * the most (docs/power.md), and with each of them this much more. So a nearly empty battery gives both together a little less than they ask for */
-#define AMPERES 1.95f
-#define OTHERS 8.4f
-static const float takes[2] = {3.1f, 1.6f};
+static const float takes[2] = {3.1f, 1.6f};     /* watts from the battery. A nearly empty one gives both together less than they ask for */
 enum { EVERY = 100000 };
 
 static float wished[2], given[2];
 static uint32_t since;
-static bool hot;
+static bool hot, shutter;
+static int bright;                              /* the screens and the thermal core's shutter, at the last look */
 
 void lamps_set(float flood, float spot) {
     if (flood == wished[0] && spot == wished[1]) return;
@@ -34,21 +34,27 @@ void lamps_set(float flood, float spot) {
 
 bool lamps_lit(void) { return given[0] > 0 || given[1] > 0; }
 
-/* A thermistor of 10 kOhm at 25 degrees with B = 3380 K (Murata NCU15XH103) against 10 kOhm to 3.3 V */
+/* A thermistor of 10 kOhm at 25 degrees with B = 3380 K (Murata NCU15XH103) against 10 kOhm to the chip's own supply */
 static float thermistor(float volts) {
-    if (volts > 3.2f || volts < 0.1f) return -300;
-    return 1 / (1 / 298.15f + logf(volts / (3.3f - volts)) / 3380) - 273.15f;
+    if (volts > 0.97f * RAIL || volts < 0.1f) return -300;
+    return 1 / (1 / 298.15f + logf(volts / (RAIL - volts)) / 3380) - 273.15f;
 }
 
+/* Brighter screens and the core wait 40 ms until the lights have given way (GIVES_WAY), and these take back what is left over only at the next look */
 void lamps_poll(void) {
-    if (port_now() - since < EVERY) return;
+    int level = screens_level();
+    bool moves = core_shutter();
+    if (level <= bright && moves <= shutter && port_now() - since < EVERY) return;
     since = port_now();
+    float spare = battery_spare(level > bright ? level : bright, moves || shutter);
+    bright = level;
+    shutter = moves;
     float celsius = thermistor(port_volts(LIGHT_TEMP));
     if (celsius > OFF) hot = true;
     else if (celsius < EASY) hot = false;
     float limit = hot ? 0 : celsius < -299 ? UNKNOWN : celsius < EASY ? 1 : fmaxf(LOWEST, 1 - (1 - LOWEST) * (celsius - EASY) / (HARD - EASY));
-    float volts = port_volts(BATTERY), all = takes[0] * (wished[0] > 0) + takes[1] * (wished[1] > 0);
-    if (volts > 4 && all > 0) limit = fminf(limit, fmaxf(0, AMPERES * volts - OTHERS) / all);           /* less than 4 V is no battery */
+    float all = takes[0] * (wished[0] > 0) + takes[1] * (wished[1] > 0);
+    if (all > 0) limit = fminf(limit, fmaxf(0, spare) / all);
     static const uint8_t on_for[2] = {FPGA_FLOOD_ON, FPGA_SPOT_ON};
     uint32_t every = fpga_is(FPGA_LAMP_EVERY);
     bool pulsed = false, lit = false;

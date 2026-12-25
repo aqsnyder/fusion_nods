@@ -23,6 +23,6 @@ bool menu_aims(void);
 /* What goggle.c knows and the wearer should */
 enum menu_fault { FAULT_LEFT = 1, FAULT_RIGHT = 2, FAULT_HEAT = 4, FAULT_MOTION = 8, FAULT_HOT = 16 };
 void menu_faults(unsigned faults);
-void menu_most_bright(int level);               /* the screens are too hot for more */
+void menu_most_bright(int level);               /* the screens are too hot for more, or the battery is nearly empty */
 
 #endif
