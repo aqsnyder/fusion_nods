@@ -182,6 +182,7 @@
 		(property "Value" "100k"
 			(at 0 1.17 180)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "f886514a-043d-58e1-8683-4482ba3c6991")
 			(effects
 				(font
@@ -354,6 +355,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "84f99c24-8d28-51d2-afac-8a40625e5005")
 			(effects
 				(font
@@ -466,6 +468,7 @@
 		(property "Value" "10u"
 			(at 0 1.43 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "b60ce38b-1c55-5ae0-8453-b7d87960155a")
 			(effects
 				(font
@@ -638,6 +641,7 @@
 		(property "Value" "1k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "fa0a7356-3b72-59f6-bb4e-36a5248aaa32")
 			(effects
 				(font
@@ -810,6 +814,7 @@
 		(property "Value" "2k2"
 			(at 0 1.17 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "f1bfe581-d50d-5b91-a50d-6f8548946f46")
 			(effects
 				(font
@@ -982,6 +987,7 @@
 		(property "Value" "1k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "0e961b0a-0032-53af-9960-6a4fc2fbed24")
 			(effects
 				(font
@@ -1153,6 +1159,7 @@
 		(property "Value" "1V8"
 			(at 0 1.4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "4cef7f3b-0c4f-5d5e-8091-c61112665f19")
 			(effects
 				(font
@@ -1231,6 +1238,7 @@
 		(property "Value" "TPS25200"
 			(at 0 1.95 180)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "5aaf14f0-39c7-5c9e-b217-d200ffb421d7")
 			(effects
 				(font
@@ -1566,20 +1574,20 @@
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP3"
-			(at 0 -1.8 0)
-			(layer "F.SilkS")
-			(hide yes)
+			(at 0 0 0)
+			(layer "F.Fab")
 			(uuid "fe8ef85b-df6e-5765-af3f-647c7c04e391")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
+					(size 0.5 0.5)
+					(thickness 0.08)
 				)
 			)
 		)
 		(property "Value" "cut: LED off"
 			(at 0 1.9 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "f970c206-8fc8-51a0-8888-ab5ebbdc26c8")
 			(effects
 				(font
@@ -1859,6 +1867,7 @@
 		(property "Value" "BENCH SUPPLY"
 			(at 0 7.46 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "b9898722-6a07-59b6-9e31-2161973795d4")
 			(effects
 				(font
@@ -2121,6 +2130,7 @@
 		(property "Value" "M3 slot"
 			(at 0 -4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "a1162e89-65d1-51ef-9bd9-d1d2237061e8")
 			(effects
 				(font
@@ -2268,6 +2278,7 @@
 		(property "Value" "1k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "4f0f91ab-3e54-51ad-ad40-3e156b9e7384")
 			(effects
 				(font
@@ -2440,6 +2451,7 @@
 		(property "Value" "EXT / KIT"
 			(at 0 7.46 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "6f491cb6-2d36-546b-8e5b-4e6212441855")
 			(effects
 				(font
@@ -2702,6 +2714,7 @@
 		(property "Value" "green"
 			(at 0 1.43 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "4dd56631-da4b-584f-82f5-311efe256bba")
 			(effects
 				(font
@@ -2922,6 +2935,7 @@
 		(property "Value" "VPOD"
 			(at 0 1.4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "eed806aa-dc96-566c-b3a1-792313ef8cfd")
 			(effects
 				(font
@@ -2999,6 +3013,7 @@
 		(property "Value" "GND"
 			(at 0 1.4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "4b344130-1f34-51e8-8204-b3741e39657e")
 			(effects
 				(font
@@ -3077,6 +3092,7 @@
 		(property "Value" "SCREEN CABLE"
 			(at 0 5.3 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "25f3a4eb-19d4-5ade-9351-44a7d0897038")
 			(effects
 				(font
@@ -3745,6 +3761,7 @@
 		(property "Value" "GND"
 			(at 0 1.4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "7832cb59-d205-5dc7-8647-7af43ca16939")
 			(effects
 				(font
@@ -3823,6 +3840,7 @@
 		(property "Value" "EN - RST"
 			(at 0 7.46 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "be29eaaf-bd7b-574c-b12b-ad1f954879f4")
 			(effects
 				(font
@@ -4085,6 +4103,7 @@
 		(property "Value" "1u"
 			(at 0 1.16 180)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "251e5bbe-73b8-500e-bc43-d4d9853fd88e")
 			(effects
 				(font
@@ -4257,6 +4276,7 @@
 		(property "Value" "10k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "43887566-0cef-591a-8611-1b7aa4628924")
 			(effects
 				(font
@@ -4429,6 +4449,7 @@
 		(property "Value" "SDA - SCL"
 			(at 0 7.46 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "e021d542-5e37-5841-afa1-b456c0fe9c55")
 			(effects
 				(font
@@ -4691,6 +4712,7 @@
 		(property "Value" "56k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "653d5432-f3e3-5410-a1b0-50cd960c80f3")
 			(effects
 				(font
@@ -4863,6 +4885,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "f1dea63a-c98f-5ab3-81e2-279a495ca6a8")
 			(effects
 				(font
@@ -4975,6 +4998,7 @@
 		(property "Value" "2k2"
 			(at 0 1.17 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "471d1028-9787-50bf-98eb-17fa3d948c55")
 			(effects
 				(font
@@ -5147,6 +5171,7 @@
 		(property "Value" "1u 25V"
 			(at 0 1.43 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "28cfbd6b-d8f3-587a-bcf9-0c39acd2abca")
 			(effects
 				(font
@@ -5319,6 +5344,7 @@
 		(property "Value" "TLV75518"
 			(at 0 2.4 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "afc5fce0-7ff6-53ea-901f-f3950b7ab382")
 			(effects
 				(font
@@ -5728,6 +5754,7 @@
 		(property "Value" "M3 slot"
 			(at 0 -4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "149fb155-9e4d-5a4f-88b3-038b1f5adfdb")
 			(effects
 				(font
@@ -5874,6 +5901,7 @@
 		(property "Value" "FAULT"
 			(at 0 1.4 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "ec4f1c1c-9f41-5c6a-a084-043cf93e1f6d")
 			(effects
 				(font
@@ -5952,6 +5980,7 @@
 		(property "Value" "100k"
 			(at 0 1.17 180)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "e1d8aa32-5093-5eda-b92a-63525e3837f7")
 			(effects
 				(font
@@ -6124,6 +6153,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "7544f03c-bfab-5057-9a73-01950cb0813d")
 			(effects
 				(font
@@ -6236,6 +6266,7 @@
 		(property "Value" "ON / OFF"
 			(at 0 7.46 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "a053a7c4-8034-5f76-992f-f8528c872623")
 			(effects
 				(font
@@ -6498,6 +6529,7 @@
 		(property "Value" "1u"
 			(at 0 1.16 0)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "d1fbc509-2024-5049-a00f-9366b97ce7a9")
 			(effects
 				(font
@@ -6671,6 +6703,7 @@
 		(property "Value" "QTE-020-01-F-D-A"
 			(at 0 -5.3 180)
 			(layer "B.Fab")
+			(hide yes)
 			(uuid "73e66f20-82c2-52cd-ac8e-e4e537050aaf")
 			(effects
 				(font

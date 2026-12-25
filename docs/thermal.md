@@ -41,9 +41,10 @@ From FLIR's [data sheet of the Boson+](https://www.acalbfi.com/nl/file/16133/Bos
 
 | FLIR asks for | Here |
 |---|---|
-| 3.14 to 3.46 V at the core's pins with at most 60 mV of ripple, up within 1 ms, and 1.03 A at most, while its shutter moves | 3.40 V on boards A and C. *3.25 V* arrive even then, and 3.14 V with every part on the way at its worst ([board A](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#the-thermal-cores-33-v)) |
+| 3.14 to 3.46 V at the core's pins with at most 60 mV of ripple, up within 1 ms, and 1.03 A at most, while its shutter moves | 3.40 V on boards A and C. *3.24 V* arrive even then, and 3.14 V with every part on the way at its worst ([board A](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#the-thermal-cores-33-v)) |
 | Never more than 1.98 V on a signal | Board A's bank for the core is fixed at 1.8 V, board C has buffers in between |
 | `RESET` pulled low or left alone, never driven high | An open drain, without a pull-up |
+| Nothing about signals at a core that has no supply | It gets its supply first, before the FPGA, which pulls all of its lines up until it is loaded. A buffer on board A holds it in reset meanwhile (D-104) |
 | 4.4 to 5.25 V on the pin that tells it of a computer | The microcontroller measures the USB-C socket first and lets 4.4 to 5.1 V through ([firmware](firmware.md#what-it-does-by-itself)) |
 | Sync pulses longer than 90 ns, at 60.0 ±0.25 Hz and without gaps | 1.7 µs, 60.000 times a second, and 60.0 ±0.12 while the goggle [moves them](#when-its-picture-comes) |
 | No commands before it has started, which takes 2.5 to 3 s | The microcontroller waits for its first picture |

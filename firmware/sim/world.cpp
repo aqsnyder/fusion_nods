@@ -21,6 +21,7 @@ extern "C" void port_set(enum port_out pin, bool on) {
   World &w = *world;
   if (w.pin[pin] == on) return;
   if (pin == PWR_EN && !on && (w.pin[POD_L_PWR] || w.pin[POD_R_PWR] || w.pin[CORE_EN])) w.complaints.say(w.t, "main supplies off before the ones that hang on them");
+  if (pin == PWR_EN && !on && w.pin[CRESET_N]) w.complaints.say(w.t, "main supplies off while the FPGA still runs the LPDDR4");        // that one wants its CKE low first
   w.pin[pin] = on;
   w.pin_at[pin] = w.t;
   if (w.pin[USB_SEL] && !w.pin[CORE_EN]) w.complaints.say(w.t, "USB leads to the thermal core while that has no supply");
@@ -276,8 +277,18 @@ void World::press(int which, double seconds) {
 }
 
 void World::slow_things() {
+  if (!good()) good_at = NEVER;
+  else if (good_at == NEVER) good_at = t;
   chip->power(fpga_may());
   bool runs = chip->runs();
+  core.hold(!chip->configured());
+  // As long as it isn't loaded the FPGA pulls all of its pins up (its data sheet, table 116), so the core has its supply before and until after. Only if the FPGA fails
+  // just while the core has a fault of its own, and is off or about to be, it can't be helped until the goggle has switched itself off. The loader leaves the core
+  // alone: what feeds an update may not be enough for it as well, and there it is over after 0.2 s. On the bench board C stands in between
+  if (!pin[PWR_EN] || chip->configured()) core_failed = runs && !core.alive();
+  if (!pin[PWR_EN] || t - pin_at[PWR_EN] < MS || chip->configured() || core.power || blocks || by_loader || bought) pulled_from = t;
+  else if (t - pulled_from > (core_failed ? SECOND : 2 * MS)) complaints.say(t, "thermal core: its lines are pulled up while it has no supply");
+  pulled = std::max(pulled, t - pulled_from);
   double dt = 0.001, lamps = lamp_watts();
   board += ((runs ? air + 24 : air) + 1.9 * lamps - board) * dt / 700;           // as mechanical/heat/results.json says
   pods += ((runs ? air + 24 : air) + 1.1 * lamps - pods) * dt / 1200;
@@ -424,14 +435,24 @@ void Screen::told(const std::vector<uint8_t> &m) {
 
 void Core::enable(bool on) {
   if (!on && lines) world->complaints.say(world->t, "thermal core: its supply off while its lines are driven");
-  if (on && !power) on_at = world->t;
+  if (on == power) return;
   power = on;
+  afresh();
+}
+void Core::hold(bool on) {
+  if (on == held) return;
+  held = on;
+  if (power) afresh();
+}
+void Core::afresh() {
+  bool boot = power && !held;
+  on_at = boot ? world->t : NEVER;
+  own = boot ? world->t + boots : NEVER;
   sync_mode = 0;
   flat_mode = 1;
   synced = -NEVER;
-  own = on ? world->t + boots : NEVER;
   begins.clear();
-  if (!on) out.clear();
+  out.clear();
 }
 
 bool Core::alive() const { return power && lines && !dead && world->t - on_at >= boots; }

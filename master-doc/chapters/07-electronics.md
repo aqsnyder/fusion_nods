@@ -74,7 +74,7 @@ The FPGA and the microcontroller each have a twin that fits the same pads, in ca
 
 The FPGA and the memory can be damaged if their supplies come in the wrong order. So each step waits for the one before in hardware, and the firmware only gives the start.
 
-Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V only when the microcontroller asks for it **and** the FPGA is ready, so that nothing drives the core's pins while it is off. While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
+Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V before the FPGA has any supply. Until that is loaded, 0.4 s at every start, it pulls all of its lines up a little, and nothing should push into a core that is off (D-104). While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
 
 {{ plot("main-board", "In the goggle, pads on U1, U2, U7, U9 and U11, walls at 57 C", "Heat, layer by layer, with the housing at 57 °C and soft pads on the five hot parts. The hottest place: {result}. {limit} is allowed.", inches=4.7) }}
 
@@ -150,7 +150,7 @@ To take out noise, the FPGA keeps the last pictures in a memory chip next to it.
 
 One behind each low-light lens. The front carries only the image sensor. Its back has three quiet supplies and the plug for the camera flex. Lands and supplies agree with Sony's data sheet (Q-50).
 
-The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is switched off. Resistors, capacitors and two diodes do it, so no firmware can get it wrong.
+The sensor wants 1.1, 1.8 and 3.3 V in this order and the reverse when it is switched off. Resistors, capacitors and two diodes do it, so no firmware can get it wrong. Five more resistors hold its inputs down until the FPGA is loaded (D-105).
 
 Both sensors take their timing from the FPGA, so both eyes see the same instant.
 
@@ -593,16 +593,18 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 
 {{ page_table("docs/firmware.md", "How it was tried", nth=1, cls="tight") }}
 
-### Fourteen mistakes came out, all corrected
+### Sixteen mistakes came out, all corrected
 
-- The settings were written into the flash every six seconds. That would have worn it out after some 2,000 hours.
+- The settings' flash would have been worn out after some 2,000 hours.
 - Erasing an old page of them held up everything for 22 ms.
 - One flash of light made the next picture ten times too dark.
 - Just after the start the battery's sign promised four times too many hours.
 - The cameras lost their supplies before they were asleep.
-- On a nearly empty battery the pack might have cut it off. Now the infrared lights dim in time.
+- A nearly empty battery might have cut out. Now the lights dim in time.
 - The USB-C socket led any voltage to the thermal core, which takes 5.25 V.
 - The heat was wanted at a moment that FLIR gives only roughly.
+- The FPGA began to load before its supplies had stood for long enough.
+- The FPGA pushed a little current into the thermal core before that was on.
 - After a loose cable the heat could stay out of step for good.
 - In great cold its clock runs slow, and numbers for the picture came too late.
 - Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a bouncing battery plug passed for the adapter.

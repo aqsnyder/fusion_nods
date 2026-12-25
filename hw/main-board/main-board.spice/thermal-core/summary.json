@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T00:33:03Z",
+ "generated": "2026-12-25T05:51:54Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "c921cb2e8258d6fd78837030d6cff342b33642fd28c494c9563ab458c6d5f7d1",
+  "sha256": "67313377378a87b44c52b1620911668075b5d312a33fefb2f2eaf62331d2ce22",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,13 +27,13 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
+   "commit": "a048df5f551408d9882a4c9d3a3ded18c23a1c33",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "392f1bcffb6bfcfcb1f162609d4a9e7df680f0aa591728aa1d391271498e5b9f"
+  "sha256": "d2fe5fdba5ba6c614a727523f66e48b4cd1d9f50189e46253a4ba83f40f712b6"
  },
  "models_sha256": "19b887c67c72c38f636f8c59f2a2eda1a50852eb0e4b982307bbc827c5567281",
  "simulator": "ngspice 42",
@@ -86,7 +86,7 @@
   "unconnected-(U6-PG-Pad6)": "n_unconnected_U6_PG_Pad6",
   "U17_1_layout": "n_U17_1_layout",
   "U17_1_layout_r": "n_U17_1_layout_r",
-  "CORE_ON": "n_CORE_ON"
+  "CORE_EN": "n_CORE_EN"
  },
  "analyses": [
   {
@@ -101,7 +101,7 @@
      "value": 0.079752828,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "+3V3_CORE",
@@ -112,7 +112,7 @@
      "value": 3.30969783,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "+3V3_CORE",
@@ -121,7 +121,7 @@
      "value": 3.35968518,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "+3V3",
@@ -131,7 +131,7 @@
      "value": 3.39372689,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     },
     {
      "probe": "+3V3_CORE",
@@ -140,17 +140,16 @@
      "value": 7.93689312e-05,
      "unit": "V",
      "passed": true,
-     "since": "changed"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-25T00:19:26Z",
+  "record": "2026-12-25T05:36:40Z",
   "changed": [
-   "the schematic",
-   "the models"
+   "the schematic"
   ],
-  "moved": 5
+  "moved": 0
  }
 }

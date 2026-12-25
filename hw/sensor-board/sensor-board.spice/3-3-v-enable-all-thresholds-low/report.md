@@ -23,7 +23,7 @@ Placeholder models: D1 (BAT54XV2T1G): Schottky diode fitted to 0.24 V at 0.1 mA 
 | Order | highest at `+1V8` from 0.345 s | 1.24 µV | at most 0.18 | same | ✓ |
 | Order | highest at `+1V1` from 0.501 s | 201 fV | at most 0.11 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-24 11:04 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 05:36 UTC (the schematic changed since).
 
 ## Order
 
@@ -103,7 +103,7 @@ A transient run from 0 to 600 ms.
 | D2 | BAT54XV2 | BAT54XV2T1G | `BAT54` from `inline`; PLACEHOLDER: Schottky diode fitted to 0.24 V at 0.1 mA and 0.32 V at 1 mA | simulated |
 | FB1 | 120R 3A | BLM18KG121TN1D | resistor (ohm 0.03) | simulated |
 | L1 | 470n | DFE201610E-R47M=P2 | built in | simulated |
-| R10 | 100k | ERJ-2RKF1003X | built in | simulated |
+| R10 | 2k2 | ERJ-2RKF2201X | built in | simulated |
 | R11 | 82k | ERJ-2RKF8202X | built in | simulated |
 | R12 | 47k | ERJ-2RKF4702X | built in | simulated |
 | R13 | 100k | ERJ-2RKF1003X | built in | simulated |
@@ -118,14 +118,14 @@ A transient run from 0 to 600 ms.
 |  |  |
 |---|---|
 | Schematic | `sensor-board.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `7f11c9314a40f512…` |
-| Schematic commit | `b936e04bcacf` |
+| Schematic checksum (SHA-256, all sheets) | `af6a4d2665c8ba70…` |
+| Schematic commit | `a048df5f5514`, plus uncommitted changes |
 | Sidecar | `sensor-board.spice.toml` |
 | Models checksum | `1e88e1eea3456600…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-24 22:26 UTC |
+| Run at | 2026-12-25 05:51 UTC |
 | Command | `kicad-spice run sensor-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

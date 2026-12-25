@@ -55,6 +55,10 @@ struct Titanium : Chip {
   double ready = NEVER;
   int slot = 0, loaded = 0;                             // which one is on its way; how often a big design has begun
   static constexpr double FIRST_TAKES = 150 * MS, BIG_TAKES = 250 * MS, GIVES_UP = 41 * SECOND;      // AN 010: six tries, "up to 41 seconds"
+  static constexpr double SETTLES = 4.5 * MS;           // from its supplies to its loading, at least: its data sheet, "Power-Up Sequence"
+  static constexpr double WAKES = 25;                   // from CDONE until it may be spoken to, at least: the same, "tUSER"
+  double done = 0;                                      // when it had loaded
+  bool early = false;
   enum port_pace pace = WRITES;
   int words = 0;
   uint32_t address = 0;
@@ -70,6 +74,11 @@ struct Titanium : Chip {
     is = on ? LOADS_FIRST : OFF;
     slot = 0;
     ready = on ? w.t + (w.bought ? 0 : kind(0) == BIG_DESIGN ? BIG_TAKES : FIRST_TAKES) : NEVER;
+    if (on && !w.bought && w.t - w.good_at < SETTLES) {                         // the kit's has its supplies long since
+      w.complaints.say(w.t, "FPGA: let go %.1f ms after its supplies, and it wants %.1f", (w.t - w.good_at) / MS, SETTLES / MS);
+      is = LOST;
+      ready = NEVER;
+    }
   }
   void lose() override {                                // its configuration is gone: all that it held up falls
     if (is == RUNS) w.design->power(false);
@@ -80,6 +89,7 @@ struct Titanium : Chip {
   uint32_t kind(int slot) { return bitstream_kind(&store.bytes[Store::SLOTS[slot]], slot ? 0x600000 : 0x400000); }
   void loads() {
     uint32_t k = kind(slot);
+    done = ready;
     ready = NEVER;
     store.asleep = true;                                // the FPGA may send it to sleep when it has loaded itself
     if (k == FIRST_DESIGN || (is == LOADS && !k)) {
@@ -95,10 +105,14 @@ struct Titanium : Chip {
   void begin(enum port_pace p) override {
     pace = p;
     words = 0;
+    early = configured() && !w.bought && w.t - done < WAKES;
+    if (early) w.complaints.say(w.t, "FPGA: spoken to %.0f us after it has loaded, and it wants %.0f", w.t - done, WAKES);
+    if (early) return;
     if (is == FIRST) first->begin();
     if (is == RUNS) w.design->begin(p);
   }
   uint32_t word(uint32_t d) override {
+    if (early) return ~0u;
     if (is == RUNS) return w.design->word(d);
     if (is != FIRST) return is == STRANGE ? 0 : ~0u;
     if (words++ == 0) address = d;
@@ -106,6 +120,7 @@ struct Titanium : Chip {
     return first->word(d);
   }
   void end() override {
+    if (early) { early = false; return; }
     if (is == RUNS) w.design->end();
     if (is != FIRST) return;
     first->end();

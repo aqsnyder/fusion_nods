@@ -191,7 +191,9 @@ struct Screen {
 // FLIR says only about how long it takes from a sync to its first pixel (docs/thermal.md). So this one takes its own time, and never quite the same
 struct Core {
   bool power = false, lines = false, dead = false, mute = false;
-  double on_at = NEVER, freezes = -NEVER, last_flat = 0, line_free = 0;
+  bool held = true;                                     // in reset: board A's U19 does that while the FPGA isn't loaded
+  double on_at = NEVER;                                 // when it had its supply and wasn't held any more: then it boots
+  double freezes = -NEVER, last_flat = 0, line_free = 0;
   std::vector<uint8_t> in;
   std::deque<std::pair<double, uint8_t>> out;
   int sync_mode = 0, flat_mode = 1, flats = 0, switches = 0, table = 0, garbled = 0;
@@ -213,6 +215,8 @@ struct Core {
   bool begins_one();                                    // it is time for that: does a picture come?
   std::vector<double> flat_times;
   void enable(bool on);
+  void hold(bool on);
+  void afresh();
   bool alive() const;
   bool wants_table() const { return table != (int)floor((celsius + 40) / 30); }
   bool wants_flat() const;
@@ -282,6 +286,7 @@ struct World {
   double pin_at[PORT_OUTS] = {};
   bool supply_broken = false;
   bool good() const { return pin[PWR_EN] && !supply_broken && t - pin_at[PWR_EN] > 12 * MS; }
+  double good_at = NEVER;                               // since then, on the millisecond
 
   Camera camera[2];
   Screen screen[2];
@@ -324,6 +329,9 @@ struct World {
 
   void stopped() { blocks = false; bus = BUS_IDLE; bus_done = NEVER; bus_to = nullptr; }             // no program runs any more, so nobody waits for the bus
   bool blocks = false;                                  // the loader runs: it waits in loops of its own, so time goes on whenever it says that it is alive
+  bool by_loader = false;                               // the same with the finished program, where time goes on by itself: the loader has switched the supplies on
+  bool core_failed = false;                             // when the FPGA was last seen to run
+  double pulled_from = 0, pulled = 0;                   // since then it has pulled at the lines of a thermal core without supply; the longest that this has lasted
   std::function<bool()> enough = [] { return false; };
 
   std::function<void()> each_ms = [] {};                // what a test does on the side

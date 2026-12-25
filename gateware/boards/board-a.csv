@@ -32,7 +32,7 @@ pod_en[1],POD_R_EN,GPIOB_N_28_CDI20,A9,4A,1.8,
 pod_rst_n[1],POD_R_RST_N,GPIOB_P_28_CDI21,A10,4A,1.8,
 scl[3],POD_R_SCL,GPIOB_P_32_CDI28,A11,4A,1.8,
 sda[3],POD_R_SDA,GPIOB_N_32_CDI29,A12,4A,1.8,
-core_on,,,,,,not led out: CORE_EN and CDONE switch the core
+core_on,,,,,,"not led out: the microcontroller switches the core, before the FPGA has any supply"
 core_sync,CORE_EXT_SYNC,GPIOR_N_43,E18,3A,1.8,
 core_sin,CORE_UART_SIN,GPIOR_P_45_PLLIN0,C20,3A,1.8,
 core_sout,CORE_UART_SOUT,GPIOR_N_45,D20,3A,1.8,

@@ -564,6 +564,7 @@ def build(work):
         board.Add(fp)
         bd.fps[ref] = fp
         fp.Reference().SetVisible(False)                 # no room: the assembly drawing (F.Fab) shows them
+        fp.Value().SetVisible(False)                     # there the values would cover the names
         if ref.startswith('TP'):                         # this footprint has no reference on F.Fab, so move its own there
             fp.SetExcludedFromPosFiles(False)            # as its symbol says; kicad-fab-package lists it as not placed
             t = fp.Reference()

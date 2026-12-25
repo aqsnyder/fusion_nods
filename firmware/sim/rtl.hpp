@@ -83,6 +83,7 @@ struct RtlChip : Chip {
 
   explicit RtlChip(World &w) : w(w) {
     w.design = this;
+    context.randSeed(3);                                // for what its memory blocks hold when it has loaded (gateware/rtl/common/ram.sv)
     for (int b = 0; b < 4; b++) {
       slave[b].device = b < 2 ? &w.camera[b].bus : &w.screen[b - 2].bus;
       slave[b].there = [this, b] { return b < 2 ? v->cam_xclr >> b & 1 : v->pod_en >> (b - 2) & 1; };

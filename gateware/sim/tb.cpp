@@ -119,6 +119,7 @@ int main(int argc, char **argv) {
   went[0].assign(SCR_ROWS, -1);
   went[1].assign(SCR_ROWS, -1);
 
+  Verilated::randSeed(3);                               // for what the memory blocks hold at first (rtl/common/ram.sv)
   Vgoggle *top = new Vgoggle;
   top->clk = 0;
   top->rst = 1;

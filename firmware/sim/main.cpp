@@ -561,10 +561,19 @@ static int step() {
   w.until([&] { return w.both(); }, 5);
   bool silent = true;
   w.each_ms = [&] { silent &= w.text(312).empty(); };
-  w.run(6);
+  w.run(8);                                             // the old one's came at any time, so at the worst its sync is half a picture off. That takes 4 s
   w.heat_off();
   w.run(2);
   expect(silent && w.heat_off() < 0.7 * w.SPARE, "with a newer one in its place the line says nothing of that any more, from the start");
+  w.core.one_shot = false;
+  s = says("HEAT SYNC", 30);
+  w.core.one_shot = true;
+  w.chip->lose();
+  w.run(0.5);
+  w.until([&] { return w.both(); }, 5);
+  silent = true;
+  w.run(8);
+  expect(s >= 0 && silent && w.core.alive(), "nor does it when the FPGA has failed while it said so, and the goggle starts anew by itself");
   return w.finish();
 }
 
@@ -1199,6 +1208,14 @@ static int volts() {
   w.press(3, 1.2);
   w.run(3);
   expect(!w.pin[USB_SEL] && !w.pin[CORE_EN], "switched off: back to the microcontroller");
+  w.press(3, 1.2);
+  w.run(8);
+  bool led = w.pin[USB_SEL];
+  w.fpga.lose();
+  w.run(0.1);
+  w.socket = 5.5;
+  w.until([&] { return !w.pin[PWR_EN]; }, 5);
+  expect(led && w.complaints.count.empty(), "the FPGA fails, and a charger is plugged in while everything is being switched off: that doesn't reach the core");
   return w.finish();
 }
 
@@ -1278,6 +1295,7 @@ static int chance() {
   expect(!lost, "after 40 storms of keys, flips, light and faults everything came back, %.1f s after the quiet at the latest; %d times it had been switched off", worst + 3, seen_off);
   expect(shone < 1500, "the infrared lights shone for %.0f ms at most while both eyepieces were dark", shone);
   number("back_after_a_storm_s", worst + 3);
+  number("core_pulled_up_s", w.pulled / SECOND);
   return w.finish();
 }
 
@@ -1336,7 +1354,7 @@ static int same() {
   picture();
   says("at night");
   w.fpga.dump(given["dump"].c_str());
-  w.press(3, 0.85);
+  w.press(3, 0.842);                                    // let go so that it is seen 3 to 8 ms after a picture's interrupt, whenever the keys are looked at
   expect(w.drawing(0) && w.drawing(1), "both screens show something");
   s = w.until([&] { return !w.pin[PWR_EN]; }, 2);
   expect(s >= 0, "off after %.2f s", s);

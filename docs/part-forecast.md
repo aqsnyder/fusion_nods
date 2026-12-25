@@ -8,13 +8,13 @@ nav_order: 15.5
 Can every part still be bought, and for how long? Nothing that its maker has ended goes into the goggle (D-62). Aaron, 2026-12-23:
 "I would rather not order something that is discontinued. we should be mindful of or component forecasting."
 
-All 148 part numbers on the boards were read on 2026-12-23, for the quantities of one goggle and the bench adapter: at DigiKey, and most
+All 149 part numbers on the boards were read on 2026-12-23, those that came later when they came, for the quantities of one goggle and the bench adapter: at DigiKey, and most
 capacitors at LCSC. Stock, price, lead time and state of each one are in
 [`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv). Nothing was ordered. The screen adapter for the bench, drawn the day after, needs no other part numbers.
 
 | On that day | Part numbers |
 |---|---|
-| Made, and on the shelf | 126 |
+| Made, and on the shelf | 127 |
 | Made, not on the shelf that was read, but there is a way round it | 21 |
 | Called obsolete by one shop, not by its maker: the screen's connector | 1 |
 | Discontinued, or its maker names an end | 0 |
@@ -52,6 +52,9 @@ which LCSC has [4,898](https://www.lcsc.com/product-detail/C529356.html), is out
 | Memory, ISSI IS43LQ32256B | 74 at DigiKey, 136 at Mouser, then 99 weeks | Buy it early |
 | FPGA, Efinix Ti180 | 252 of the wide temperature grade, then 75 weeks | Its sister, the Topaz Tz170: [90 at DigiKey](https://www.digikey.com/en/products/detail/efinix-inc/TZ170J484I3/26079992), then 71 weeks. [It fits the same pads](#a-second-fpga-for-the-same-pads) |
 | The FPGA's [development kit](https://www.digikey.com/en/products/detail/efinix-inc/TI180J484C-DK/20524929), TI180J484C-DK | 31 at DigiKey on 28 September 2026, 10 on 14 December, 6 on 24 December, then 75 weeks | The sister's kit: [22 at DigiKey](https://www.digikey.com/en/products/detail/efinix-inc/TZ170J484C-DK/25973135), about $400 |
+
+**The FPGA's package gets another base material,** as nearly all of Efinix's do, because the old one runs short ([notice](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=PCN-2605-001) of 18 December 2026). Ours follows
+once it is tested; the report is due by the end of July 2027. Size, connections and function stay the same.
 
 ### A second FPGA for the same pads
 

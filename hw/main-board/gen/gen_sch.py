@@ -156,7 +156,7 @@ def input_sheet(page):
 
 def converters_sheet(page):
     g = Page('Converters', 'converters.kicad_sch', page, ('Seven TPSM82903 modules from VIN_SYS,', 'started in the order the Ti180 asks for.'))
-    text = {'U6': 'Always on, 3.398 V for the core', 'U7': 'FPGA core, 0.962 V', 'U8': 'Memory PHY, 0.853 V',
+    text = {'U6': 'Always on, 3.398 V for the core', 'U7': 'FPGA core, 0.962 V', 'U8': 'Memory PHY, 0.859 V',
             'U9': 'FPGA I/O, flash, LPDDR4 VDD1', 'U10': 'LPDDR4 and its PHY', 'U11': 'Screens', 'U12': 'Cameras'}
     for k, rail in enumerate(design.RAILS):
         ref, out = rail[0], rail[1]
@@ -184,8 +184,8 @@ def switches_sheet(page):
         g.chip(ref, x, 25, fields='tl')
         if cap:
             g.bank([cap], x + 2, 34)
-    g.block(8, 46, 160, 76, 'THERMAL CORE SUPPLY', 'Up to 1.03 A, up in 0.5 ms (FLIR wants 1 ms), only when the MCU asks and the FPGA is configured, so no pin is driven into a dead core')
-    g.chip('U19', 25, 58, fields='br')
+    g.block(8, 46, 160, 76, 'THERMAL CORE SUPPLY', 'Up to 1.03 A, up in 0.5 ms (FLIR wants 1 ms), before the FPGA has its own. U19 holds the core in reset until the FPGA is loaded, then lets go')
+    g.chip('U19', 25, 58, ref_at=(G.m(25), G.m(61)), val_at=(G.m(25), G.m(62)))
     g.chip('U17', 65, 58, fields='tl')
     g.row('FB1', 95, 56)
     g.row('C8', 95, 63)
@@ -221,14 +221,14 @@ def config_sheet(page):
     g = Page('FPGA configuration', 'config.kicad_sch', page, ('Flash, clocks, JTAG and the serial links', 'between the Ti180 and the microcontroller.'))
     g.block(8, TOP, 80, 48, 'BANK 4C: CONFIGURATION', 'Active serial x4 from U3 at 1.8 V')
     g.chip('U1', 40, 30, unit=8)
-    g.block(82, TOP, 160, 48, 'BANKS BL, BR, TL, TR: 3.3 V', 'The MCU holds JTAG, a SPI port and a UART')
+    g.block(82, TOP, 160, 48, 'BANKS BL, BR, TL, TR: 3.3 V', 'The MCU holds JTAG and pulls it up, a SPI port and a UART')
     g.chip('U1', 119, 32, unit=9)
     g.block(8, 50, 80, 104, 'FLASH AND CONFIGURATION PULLS')
     g.chip('U3', 32, 63, fields='br')
     g.column(['R109', 'R110', 'R111', 'R112', 'R113'], 28, 78, 5)
-    g.column(['R114', 'R115', 'R116', 'R117', 'D2'], 60, 78, 5)
+    g.column(['R114', 'R115', 'R116', 'D2'], 60, 78, 5)
     g.bank(['C17'], 62, 62)
-    g.block(82, 50, 160, 82, '25 MHZ', 'One oscillator for all the PLLs, two branches: front MIPI blocks, rear MIPI blocks and memory')
+    g.block(82, 50, 160, 82, '27 MHZ', 'One oscillator for all the PLLs, two branches: front MIPI blocks, rear MIPI blocks and memory')
     g.chip('X1', 97, 64, fields='br')
     g.chip('U22', 127, 64, fields='bl')
     g.column(['R118', 'R119'], 140, 74, 4)
@@ -257,10 +257,10 @@ def cable_sheet(page):
         x = 8 + 51 * i
         g.block(x, TOP, x + 50, 68, t, s)
         g.chip(ref, x + 26, 43)
-    g.callout('CRITICAL: THERMAL CORE\nCORE_UART_SIN, CORE_EXT_SYNC and CORE_RESET_N must be undriven while +3V3_CORE is off. CORE_RESET_N is '
-              'open drain, never pulled up. Its pins stand 1.98 V at most.', 8, 71, 72, 'critical')
-    g.callout('CAMERAS\nKeep INCK, XVS, XHS, XCLR, SCL and SDA low or undriven while EN is low. After EN falls keep +3V8 on for 0.2 s: '
-              'board B takes its rails down in order. The pull-ups of SCL and SDA are on board B.', 84, 71, 72, 'info')
+    g.callout('CRITICAL: THERMAL CORE\nIts supply comes before the FPGA\'s, because that pulls all of its lines up until it is loaded. U19 holds CORE_RESET_N low until '
+              'then. Later the FPGA may pull it low, but never up. The core\'s pins stand 1.98 V at most.', 8, 71, 72, 'critical')
+    g.callout('CAMERAS\nKeep INCK, XVS, XHS, XCLR, SCL and SDA low or undriven while EN is low. Board B pulls EN and the first four down, against the '
+              'FPGA\'s own pull-ups while it loads, and SCL and SDA up. After EN falls keep +3V8 on for 0.2 s: board B takes its rails down in order.', 84, 71, 72, 'info')
     return g
 
 

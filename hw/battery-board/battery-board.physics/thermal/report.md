@@ -9,9 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Charging at 1.5 A on the bench, no pad under U1, air at 35 C | 35 | 0.907 | 121.5 | 86.5 | U1 on F.Cu | no limit set |
 | Head unit at 8 W from the cells, inside of the case at 35 C | 35 | 0.171 | 48.8 | 13.8 | U3 on F.Cu | ok |
 
-Since the record of 2026-12-23 09:31 UTC (same board file):
-
-- Charging at 1.5 A in the pack, soft pad from U1 to the tray, 35 C outside: in that record, not in the sidecar file now
+No heat case has moved since the record of 2026-12-25 05:38 UTC (the board file has changed since).
 
 ## Charging at 1.5 A on the bench, no pad under U1, air at 35 C
 
@@ -25,7 +23,7 @@ Since the record of 2026-12-23 09:31 UTC (same board file):
 | Air | 35 °C; the top face loses 9 W/(m² K) to it and the bottom face 9 |
 | Hottest copper | 121.5 °C, 86.5 K over the air, on F.Cu at (128.5, 97.5) mm, by `U1:25` |
 | Heat leaves by | the top face 0.456 W, the bottom face 0.451 W |
-| Grid | 0.5 mm, 26132 nodes; on a 1 mm grid the hottest point is at 119.5 °C (-2.3 % of the rise) |
+| Grid | 0.5 mm, 25900 nodes; on a 1 mm grid the hottest point is at 119.5 °C (-2.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) | Junction (°C) |
 |---|---|---|---|---|
@@ -59,7 +57,7 @@ Since the record of 2026-12-23 09:31 UTC (same board file):
 | Air | 35 °C; the top face loses 9 W/(m² K) to it and the bottom face 9 |
 | Hottest copper | 48.8 °C, 13.8 K over the air, on F.Cu at (151.0, 95.0) mm, by `U3:2` |
 | Heat leaves by | the top face 0.0855 W, the bottom face 0.0855 W |
-| Grid | 0.5 mm, 26132 nodes; on a 1 mm grid the hottest point is at 49.1 °C (+2.3 % of the rise) |
+| Grid | 0.5 mm, 25900 nodes; on a 1 mm grid the hottest point is at 49.1 °C (+2.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -100,11 +98,11 @@ Since the record of 2026-12-23 09:31 UTC (same board file):
 |  |  |
 |---|---|
 | Board file | `battery-board.kicad_pcb` |
-| Board checksum (SHA-256) | `3bf38289456a2873ec013877adc3b4951514f254689e305b82521f89a6f4ae24` |
-| Board commit | `bcab241ebb16deeb955ce63b41c47a6f5fa021a4`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `ccfc748248f3fdcca89ec24011ed2c98e654cacb5ad649fa968b6aa186a15f69` |
+| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `battery-board.physics.toml` (SHA-256 `a90c44ea29c391f0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics all battery-board.kicad_pcb` |
-| Run at | 2026-12-23 09:39:29 UTC |
+| Command | `kicad-physics thermal battery-board.kicad_pcb` |
+| Run at | 2026-12-25 06:01:51 UTC |

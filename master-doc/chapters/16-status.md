@@ -1,6 +1,6 @@
 +++
 title = "Status and plan"
-lead = "The front end is nearly done: layout, model, boards, and the programs of both chips, run in simulation. The next stage is a bench prototype with one camera, one screen and a used thermal core. It is worked out down to every wire."
+lead = "The front end is nearly done: layout, model, boards, and the programs of both chips, run in simulation. The next stage is a bench prototype with one camera, one screen and a used thermal core."
 reads = ["docs/roadmap.md", "docs/bench.md", "docs/evening.md", "docs/open-questions.md", "docs/decisions.md"]
 own_numbers = []
 +++

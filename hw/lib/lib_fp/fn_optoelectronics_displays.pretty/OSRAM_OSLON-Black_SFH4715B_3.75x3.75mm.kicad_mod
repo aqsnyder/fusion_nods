@@ -231,6 +231,17 @@
 		(layer "F.Fab")
 		(uuid "c84d56a5-ac15-58bb-9d08-c646d151a3d5")
 	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "29ccb0e2-d7fe-5247-addb-2e920007b04b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(fp_line
 		(start -1.975 -1.975)
 		(end 1.975 -1.975)
@@ -239,7 +250,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "29ccb0e2-d7fe-5247-addb-2e920007b04b")
+		(uuid "0576d540-2d96-5726-8cb0-b79af7d50971")
 	)
 	(fp_line
 		(start 1.975 -1.975)
@@ -249,7 +260,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "0576d540-2d96-5726-8cb0-b79af7d50971")
+		(uuid "ef7ebf68-f1e0-5dc8-ad09-7118409400ed")
 	)
 	(fp_line
 		(start 1.975 1.975)
@@ -259,7 +270,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "ef7ebf68-f1e0-5dc8-ad09-7118409400ed")
+		(uuid "fd6abf0e-5126-597a-bafa-dd15b0427281")
 	)
 	(fp_line
 		(start -1.975 1.975)
@@ -269,7 +280,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "fd6abf0e-5126-597a-bafa-dd15b0427281")
+		(uuid "3fcb739b-6b52-5f96-9b1c-0eb4aa1010ad")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../lib/3d_models/OSLON_Black_standin.step"

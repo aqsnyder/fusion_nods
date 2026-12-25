@@ -315,14 +315,15 @@
    "stock": "451,873",
    "lifecycle": "Active, 19 weeks lead time"
   },
-  "ERJ-2RKF4222X": {
+  "ERJ-2RKF4322X": {
    "checked": true,
+   "checked_on": "2026-12-25",
    "distributor": "DigiKey",
-   "distributor_pn": "P42.2KLCT-ND",
+   "distributor_pn": "P43.2KLCT-ND",
    "price": {
     "1": 0.031
    },
-   "stock": "143,491",
+   "stock": "220,822",
    "lifecycle": "Active, 19 weeks lead time"
   },
   "ERJ-2RKF2102X": {
@@ -509,6 +510,17 @@
    "stock": "0",
    "lifecycle": "Active",
    "note": "Hundreds of thousands at Mouser, 22,525 at LCSC."
+  },
+  "SN74LV1T125DCKR": {
+   "checked": true,
+   "checked_on": "2026-12-25",
+   "distributor": "DigiKey",
+   "distributor_pn": "296-37173-1-ND",
+   "price": {
+    "1": 0.43
+   },
+   "stock": "144,860",
+   "lifecycle": "Active, 26 weeks lead time"
   },
   "TS3USB30ERSWR": {
    "checked": true,

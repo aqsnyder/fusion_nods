@@ -76,6 +76,10 @@ def flood(bd, comps, libs, ox, oy, led, rt, j):
     put(bd, comps, libs, rt, ox, oy + 2.5, 0)
     for ref, dx in zip(j, (-2.7, 2.7, -0.9, 0.9)):
         put(bd, comps, libs, ref, ox + dx, oy + 4.25)
+        for t in bd.fps[ref].GraphicalItems():                      # the names of two neighbours would run into one
+            if isinstance(t, pcbnew.PCB_TEXT) and t.GetLayer() == pcbnew.F_Fab:
+                t.SetTextSize(pcbnew.VECTOR2I_MM(0.6, 0.6))
+                t.SetTextThickness(pcbnew.FromMM(0.1))
     e = 0.35                                                        # copper to the edge
     a, k, t1, t2 = (bd.pad(r + '.1').GetNetname() for r in j)
     copper(bd, a, [(x0 + e, y0 + e), (ox + GAP[0], y0 + e), (ox + GAP[0], oy + 1.95), (ox - 1.0, oy + 1.95), (ox - 1.9, oy + 2.5),

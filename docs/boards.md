@@ -93,13 +93,14 @@ Pin n on board B is pin 40 - n on board A (D-44).
 | 2/3, 5/6, 8/9, 11/12, 14/15 | 38/37, 35/34, 32/31, 29/28, 26/25 | CSI-2 D0, D2, clock, D1, D3 | 100 ohm pairs, P on the odd pin at both ends, a ground between all pairs. 3840 x 2160 at 60 Hz and 12 bits is 1.5 Gbit/s per lane plus blanking |
 | 17 | 23 | `INCK` | The sensor's clock. It comes from board A, so both sensors run from the same one |
 | 19, 20 | 21, 20 | `XVS`, `XHS` | Frame and line sync, driven by A (LL-5) |
-| 22 | 18 | `XCLR` | Sensor reset |
+| 22 | 18 | `XCLR` | Sensor reset. 2.2 kΩ to ground on B, as on `INCK`, `XVS`, `XHS` and `EN` |
 | 23, 24 | 17, 16 | `SCL`, `SDA` | One bus per camera, 1.8 V, pulled up on B |
 | 25 | 15 | `EN` | Turns on the regulators on B, in order. Keep `VCAM` on for 0.2 s after it goes low |
 | 28-31 | 12-9 | `VCAM`, 3.8 V, 0.3 A at most | 0.2 A per contact, 0.14 A when all carry. The net is `+3V8` on B |
 | 1, 4, 7, 10, 13, 16, 18, 21, 26, 27, 32-39 | 39, 36, 33, 30, 27, 24, 22, 19, 14, 13, 8-1 | Ground | |
 
-A holds `INCK`, `XVS`, `XHS` and `XCLR` low until B is on: no input of the sensor may stand above its own 1.8 V supply.
+A holds `INCK`, `XVS`, `XHS` and `XCLR` low until B is on: no input of the sensor may stand above its own 1.8 V supply. Until it is loaded the FPGA can't do that, and pulls all of its lines up a little instead. The 2.2 kΩ on B
+are there for that (D-105).
 
 ### Thermal core to A
 
@@ -117,8 +118,8 @@ Pin 1 is at the wearer's right.
 | 1, 7, 10, 21, 31, 33, 39 | Ground |
 
 The order follows the core's own connector, so no conductor crosses another. Board A makes `3V3_CORE` (3.40 V, so that the core
-gets its 3.14 V even with every part on the way at its worst; at most 60 mV of ripple, up in 1 ms or less) and must not drive `UART_SIN`, `RESET` or `EXT_SYNC` while it is off. `RESET` is pulled low by an open
-drain and never pulled up. The pull-up FLIR asks for on `UART_SIN` is on the flex; A fits none. The core's pins stand 1.98 V at
+gets its 3.14 V even with every part on the way at its worst; at most 60 mV of ripple, up in 1 ms or less) before the FPGA has any supply, because that pulls all of its lines up until it is loaded, and the core shall have
+its own supply by then (D-104). Meanwhile a buffer holds `RESET` low. Later the FPGA may pull it low, and nobody ever pulls it up. The pull-up FLIR asks for on `UART_SIN` is on the flex; A fits none. The core's pins stand 1.98 V at
 most, so the bank they reach is fixed at 1.8 V on the board, not by a jumper.
 
 ### Battery to A

@@ -116,15 +116,18 @@ def signal_sheet(page):
         e = g.vert(ref, x, 58)
         g.w(e, (x + 1, e[1]))
         g.gl(net, (x + 1, e[1]), 'right', 'bidirectional')
-    g.res('R7', '10k')
-    g.gl('CAM_XCLR', (115, 58), 'left', 'input')
-    g.w((115, 58), (117, 58))
-    g.shunt('R7', 117, 58)
     # ---- notes
     g.callout('INPUTS ONLY WHILE THE BOARD IS ON\n'
               'No input of the sensor may stand more than 0.3 V above its own 1.8 V rail. Board A holds INCK, XVS, XHS, XCLR, '
               'SCL and SDA low, or lets them float, from the moment it takes CAM_EN low until 1.8 V is up again.',
               127, TOP, 31, 'caution')
+    # ---- held low
+    g.block(84, 72, 124, 92, 'HELD LOW WHILE THE FPGA LOADS', 'Until then it pulls each line up, 18 to 47 k: 0.21 V at most here. R10 is for CAM_EN')
+    for ref, net, x, y in (('R7', 'CAM_XCLR', 95, 78), ('R16', 'CAM_INCK', 113, 78), ('R17', 'SEN_XVS', 95, 85), ('R18', 'SEN_XHS', 113, 85)):
+        g.res(ref, '2k2')
+        (g.gl(net, (x, y), 'left', 'input') if net.startswith('CAM') else g.lab(net, (x - 4, y)))
+        g.w((x if net.startswith('CAM') else x - 4, y), (x + 2, y))
+        g.shunt(ref, x + 2, y)
     g.callout('START\n1. CAM_EN high, XCLR low, clock off.\n2. Wait 100 ms: the three rails come up in order.\n'
               '3. XCLR high.\n4. 1 us later the clock, 20 us later I2C (address 0x1A).\n'
               '5. Leave standby, wait 24 ms, then XVS and XHS.', 127, TOP + 14, 31, 'info')
@@ -132,14 +135,14 @@ def signal_sheet(page):
               'instant (LL-5). Never fit R1 and R2 together. With R2 the sensor drives XVS and XHS: board A must not.',
               127, TOP + 26, 31, 'info')
     # ---- mechanical
-    g.block(8, 72, 124, 92, 'MOUNTING AND FIDUCIALS', 'M1.6 screws into the camera cell. The pads tie ground to the metal')
+    g.block(8, 72, 80, 92, 'MOUNTING AND FIDUCIALS', 'M1.6 screws into the camera cell. The pads tie ground to the metal')
     for i in (1, 2, 3, 4):
         g.add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6_Pad', in_bom=False)
         h = g.put('H%d' % i, 6 + 8 * i, 82, fields='above')
         g.gnd(g.pin(h, '1'))
     for i in (1, 2, 3, 4):
         g.add('FID%d' % i, 'Mechanical:Fiducial', 'Fiducial', 'Fiducial:Fiducial_0.5mm_Mask1mm', in_bom=False)
-        g.put('FID%d' % i, 46 + 10 * i, 82, fields='above')
+        g.put('FID%d' % i, 44 + 7 * i, 82, fields='above')
     return g
 
 
@@ -206,7 +209,7 @@ def power_sheet(page):
     Y = 25
     g.gl('CAM_EN', (18, Y), 'left', 'input')
     g.w((18, Y), (114, Y))
-    g.res('R10', '100k')
+    g.res('R10', '2k2')                                     # as strong as R7 and R16 to R18, for the same reason
     g.shunt('R10', 20, Y)
     # 1.1 V: on at once through D1, off late through R11
     D_MPN = dict(mpn='BAT54XV2T1G', mfr='onsemi', fields={'Description': 'Schottky diode, 30 V, 200 mA, SOD-523'})

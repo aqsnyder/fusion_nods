@@ -55,7 +55,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height. A [plastic goggle](#c-13) to try that on a real head is ready to print.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
 - The 28 parts to make have files for a shop, 23 also have drawings.
-- None of the 148 different parts on the boards is discontinued. The few out of stock have a way round.
+- None of the 149 different parts on the boards is discontinued. The few out of stock have a way round.
 - Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,580 core is bought when that works.
 
 </div>

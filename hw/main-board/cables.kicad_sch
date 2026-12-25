@@ -1513,10 +1513,10 @@
 		)
 		(uuid "24ca6af0-88ed-59a3-8b15-c819113ca4d6")
 	)
-	(text_box "CRITICAL: THERMAL CORE\nCORE_UART_SIN, CORE_EXT_SYNC and CORE_RESET_N must be undriven while +3V3_CORE is off. CORE_RESET_N is open drain, never pulled up. Its pins stand 1.98 V at most."
+	(text_box "CRITICAL: THERMAL CORE\nIts supply comes before the FPGA's, because that pulls all of its lines up until it is loaded. U19 holds CORE_RESET_N low until then. Later the FPGA may pull it low, but never up.\nThe core's pins stand 1.98 V at most."
 		(exclude_from_sim no)
 		(at 20.32 180.34 0)
-		(size 182.88 6.71)
+		(size 182.88 8.77)
 		(margins 1 1 1 1)
 		(stroke
 			(width 0.9)
@@ -1534,9 +1534,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "ef48012e-2cb7-5222-8008-5b8172a418ca")
+		(uuid "7d2d120b-2ea6-5672-b9b7-44913ef23285")
 	)
-	(text_box "CAMERAS\nKeep INCK, XVS, XHS, XCLR, SCL and SDA low or undriven while EN is low. After EN falls keep +3V8 on for 0.2 s: board B takes its rails down in order. The pull-ups of SCL and SDA\nare on board B."
+	(text_box "CAMERAS\nKeep INCK, XVS, XHS, XCLR, SCL and SDA low or undriven while EN is low. Board B pulls EN and the first four down, against the FPGA's own pull-ups while it loads, and SCL and\nSDA up. After EN falls keep +3V8 on for 0.2 s: board B takes its rails down in order."
 		(exclude_from_sim no)
 		(at 213.36 180.34 0)
 		(size 182.88 8.77)

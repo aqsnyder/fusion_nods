@@ -366,6 +366,8 @@ def build(work):
         t.SetTextAngleDegrees(at[2] if len(at) > 2 else 0)
         t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
         t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+    for fp in bd.fps.values():
+        fp.Value().SetVisible(False)                 # on the assembler's drawing (F.Fab) the values would cover the names
     testpads(bd, comps)
     L.outline(bd)
     fixed_copper(bd)
@@ -384,6 +386,13 @@ def build(work):
             fp.SetExcludedFromPosFiles(False)
         if fp.GetReference().startswith('W'):        # KiCad names a model for its wire pads and ships none
             fp.Models().clear()
+        if re.match(r'(JP|TP)\d', fp.GetReference()):        # and it wants to read each name on the drawing. These two have none on their Fab layer
+            t = fp.Reference()
+            t.SetLayer(pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab)
+            t.SetPosition(fp.GetPosition())
+            t.SetTextSize(pcbnew.VECTOR2I_MM(0.5, 0.5))
+            t.SetTextThickness(pcbnew.FromMM(0.08))
+            t.SetVisible(True)
     pcbnew.SaveBoard(L.PCB, board)
     print('%d footprints placed; board saved; DSN %s' % (len(bd.fps), 'written' if ok else 'FAILED'))
 

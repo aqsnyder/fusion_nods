@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-24T09:58:05Z",
+ "generated": "2026-12-25T06:16:47Z",
  "board": {
   "file": "screen-adapter.kicad_pcb",
-  "sha256": "8a578561db6d04083dbea4ed0d0aee350d689110dbbc7089d9c3e9b8accc7657",
+  "sha256": "09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d5cd6ae85276da6a4d75884098ecffba31349039",
+   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "screen-adapter.physics.toml",
   "sha256": "ae78d138ea3c23b1ac20e36b24c88865f658cd2ea3fc25d26e5652c886f0616b"
  },
- "command": "kicad-physics all screen-adapter.kicad_pcb",
+ "command": "kicad-physics thermal screen-adapter.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -31,7 +31,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.5,
-   "nodes": 30209,
+   "nodes": 29561,
    "heat_W": 0.08661,
    "parts_W": 0.075,
    "hottest_C": 38.13,
@@ -103,8 +103,8 @@
      "name": "D1",
      "W": 0.01,
      "pads": 2,
-     "C": 37.22,
-     "hottest_C": 37.33
+     "C": 37.23,
+     "hottest_C": 37.34
     }
    ],
    "parts": [
@@ -114,7 +114,7 @@
     },
     {
      "ref": "U1",
-     "C": 37.32
+     "C": 37.33
     },
     {
      "ref": "D1",
@@ -126,7 +126,7 @@
     },
     {
      "ref": "R5",
-     "C": 36.81
+     "C": 36.82
     },
     {
      "ref": "C3",
@@ -134,11 +134,11 @@
     },
     {
      "ref": "R2",
-     "C": 36.25
+     "C": 36.26
     },
     {
      "ref": "JP3",
-     "C": 36.13
+     "C": 36.14
     },
     {
      "ref": "C1",
@@ -151,7 +151,7 @@
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 38.06,
+    "hottest_C": 38.07,
     "moved_pct": -0.8
    },
    "notes": [],
@@ -159,14 +159,14 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-24T09:42:45Z",
+  "record": "2026-12-25T06:02:06Z",
   "board_changed": true,
   "heat": [
    {
     "name": "White picture without end, on the bench at 30 C",
     "change": "same",
-    "was_hottest_C": 38.17,
-    "was_rise_K": 8.17,
+    "was_hottest_C": 38.13,
+    "was_rise_K": 8.13,
     "was_status": "ok"
    }
   ],

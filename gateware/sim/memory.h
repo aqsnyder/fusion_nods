@@ -1,10 +1,11 @@
 // The LPDDR4 behind one port of the Ti180's memory controller: AXI4 with 512 bits, whole words. It answers in order and late, takes
-// nothing while it refreshes, and can be switched off to see what the picture does without it.
+// nothing while it refreshes, and can be switched off to see what the picture does without it. When its supplies come it holds anything at all.
 #pragma once
 #include <array>
 #include <cstdint>
 #include <cstring>
 #include <deque>
+#include <random>
 #include <vector>
 
 struct Memory {
@@ -19,6 +20,11 @@ struct Memory {
   bool dead = false;
   int64_t read_words = 0, written_words = 0;
   uint32_t dice = 1;
+
+  Memory() {
+    std::mt19937 any(5);
+    for (size_t i = 0; i < data.size(); i += 4) { uint32_t v = any(); memcpy(&data[i], &v, 4); }
+  }
 
   bool open(int64_t t) {                                // does it take something in this clock?
     dice = dice * 1664525 + 1013904223;

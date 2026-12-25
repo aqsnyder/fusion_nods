@@ -9,7 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Highest currents, air at 40 C on both sides, no contact with the camera cell | 40 | 1.04 | 168.4 | 128.4 | U4 on B.Cu | no limit set |
 | Highest currents, board clamped to the camera cell at 45 C | 45 | 1.04 | 60.9 | 15.9 | U4 on B.Cu | ok |
 
-No heat case has moved since the record of 2026-12-23 09:32 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-25 05:37 UTC (the board file has changed since).
 
 ## Highest currents, air at 40 C on both sides, no contact with the camera cell
 
@@ -23,7 +23,7 @@ No heat case has moved since the record of 2026-12-23 09:32 UTC (the board file 
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 168.4 °C, 128.4 K over the air, on B.Cu at (129.2, 100.8) mm, by `U4:4` |
 | Heat leaves by | the top face 0.521 W, the bottom face 0.519 W |
-| Grid | 0.4 mm, 41414 nodes; on a 0.8 mm grid the hottest point is at 168.2 °C (-0.2 % of the rise) |
+| Grid | 0.4 mm, 41444 nodes; on a 0.8 mm grid the hottest point is at 168.2 °C (-0.2 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -42,7 +42,7 @@ No heat case has moved since the record of 2026-12-23 09:32 UTC (the board file 
 | `L1` | 163.4 |
 | `C70` | 163.0 |
 | `C1` | 161.0 |
-| `TP4` | 160.8 |
+| `TP4` | 160.9 |
 | `C32` | 160.5 |
 
 ## Highest currents, board clamped to the camera cell at 45 C
@@ -57,7 +57,7 @@ No heat case has moved since the record of 2026-12-23 09:32 UTC (the board file 
 | Air | 45 °C; the top face loses 300 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 60.9 °C, 15.9 K over the air, on B.Cu at (129.2, 100.8) mm, by `U4:4` |
 | Heat leaves by | the top face 1.01 W, the bottom face 0.0283 W |
-| Grid | 0.4 mm, 41414 nodes; on a 0.8 mm grid the hottest point is at 60.6 °C (-1.9 % of the rise) |
+| Grid | 0.4 mm, 41444 nodes; on a 0.8 mm grid the hottest point is at 60.6 °C (-1.9 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -79,8 +79,8 @@ No heat case has moved since the record of 2026-12-23 09:32 UTC (the board file 
 | `L1` | 56.0 |
 | `U1` | 55.1 |
 | `C70` | 55.0 |
+| `R15` | 53.1 |
 | `TP4` | 53.0 |
-| `R15` | 52.9 |
 | `C1` | 52.7 |
 
 ## The board as it was modelled
@@ -104,11 +104,11 @@ No heat case has moved since the record of 2026-12-23 09:32 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036` |
-| Board commit | `d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca` |
+| Board checksum (SHA-256) | `54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics all sensor-board.kicad_pcb` |
-| Run at | 2026-12-23 09:50:46 UTC |
+| Command | `kicad-physics thermal sensor-board.kicad_pcb` |
+| Run at | 2026-12-25 06:16:03 UTC |

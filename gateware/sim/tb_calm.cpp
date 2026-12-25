@@ -43,6 +43,7 @@ int main(int argc, char **argv) {
   auto words = load<uint32_t>(cfg), shifts = load<uint32_t>(sh), holds = ho.empty() ? std::vector<uint32_t>(frames) : load<uint32_t>(ho);
   auto pixels = load<uint16_t>(px);
   FILE *fo = fopen(out.c_str(), "wb"), *fk = fopen(kept.c_str(), "wb");
+  Verilated::randSeed(3);                               // for what the memory blocks hold at first (rtl/common/ram.sv)
   auto *top = new Vcalm_bench;
   Memory mem;
   std::vector<uint16_t> shown(size_t(COLS) * ROWS);

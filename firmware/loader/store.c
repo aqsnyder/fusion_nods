@@ -4,7 +4,7 @@
 #include "fpga.h"
 #include "port.h"
 
-enum { MS = 1000, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MOST = 1500 * MS, ERASE_AT_MOST = 3000 * MS, WRITE_AT_MOST = 10 * MS };
+enum { MS = 1000, SUPPLY_AT_MOST = 500 * MS, SETTLE = 6 * MS, CONFIGURE_AT_MOST = 1500 * MS, ERASE_AT_MOST = 3000 * MS, WRITE_AT_MOST = 10 * MS };
 enum { THROUGH = 0x40000, FIRST_SLOT = 0x400000, PAGE = 256, BLOCK = 0x10000 };
 
 /* Commands of the data sheet, https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q128JW */
@@ -38,27 +38,37 @@ static bool waits_for(enum port_in pin, uint32_t at_most) {
     return true;
 }
 
+static void pass(uint32_t time) {
+    for (uint32_t from = port_now(); port_now() - from < time;) port_alive();
+}
+
 static uint32_t begin(int slot) { return FIRST_SLOT + (uint32_t)(slot - 1) * SLOT; }
 
 enum result store_opens(void) {
     struct fpga_status s;
-    port_set(CRESET_N, true);
+    port_set(CRESET_N, false);
     port_set(PWR_EN, true);
     if (!waits_for(SYS_PG, SUPPLY_AT_MOST)) return FPGA_SILENT;
-    for (uint32_t from = port_now(); port_now() - from < 5 * MS;) port_alive();
+    pass(SETTLE);                               /* Efinix wants 4.5 ms from its last supply to its loading, and that begins by itself */
+    port_set(CRESET_N, true);
+    pass(5 * MS);
     if (!waits_for(CDONE, CONFIGURE_AT_MOST)) return FPGA_SILENT;
+    pass(MS);                                   /* and 25 us from there until it is spoken to */
     fpga_look(&s);
     if (s.name == FPGA_NAME) return NO_FIRST_DESIGN;
     if (s.name != FPGA_FIRST) return FPGA_SILENT;
     command(WAKE, 1);                           /* the FPGA may have sent it to sleep after loading */
-    for (uint32_t from = port_now(); port_now() - from < MS;) port_alive();
+    pass(MS);
     if ((command((uint32_t)WHO << 24, 4) & 0xff00ff) != 0xef0018) return STORE_SILENT;       /* Winbond, 16 MB */
     command(VOLATILE, 1);                       /* a lock that lasts until the supply goes, and wears nothing out */
     command(WRITE_STATUS << 8 | LOCKED, 2);
     return (status() & ALL_LOCKS) == LOCKED ? DONE : STORE_FAILS;
 }
 
-void store_closes(void) { port_set(PWR_EN, false); }
+void store_closes(void) {
+    port_set(CRESET_N, false);
+    port_set(PWR_EN, false);
+}
 
 uint32_t store_check(int slot, uint32_t bytes) {
     uint32_t sum = 0, words[64];

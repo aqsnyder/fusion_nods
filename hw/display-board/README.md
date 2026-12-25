@@ -12,7 +12,7 @@ screen's supplies from 5 V. When a plug is pulled while the picture runs, it tak
 | Size | 33.4 x 34.1 mm, with a notch above for the screen's tail and one below for the pod cable, 4 layers, 0.8 mm |
 | Layers | Front: all parts. L2 ground. L3 ground under the DSI pairs, +5 V beside and below them. Back: DSI pairs and signals, no parts |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias), 100 ohm pairs on the back over L3 |
-| Checks (2026-12-23) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
+| Checks (2026-12-25) | ERC and DRC: no errors, every net connected, layout matches schematic. `fab.py verify` and `check` pass |
 | kicad-physics, [records](display-board.physics) | All pass. Pairs 98 ohm along the board and 111 ohm for the last *5 mm*, where their halves part to reach J1 (target 100). Ground under them all the way. Converter loops 0.4 to 1.1 nH, supply drops 1 to 14 mV. Heat: see below |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all ten cases, a pulled plug and a pulled cable among them, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 94 parts, all on the front |

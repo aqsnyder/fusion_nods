@@ -25,20 +25,22 @@
 #include "view.h"
 
 /* us */
-enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
+enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, SETTLE = 6 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
        BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250 };
 enum { EYES = BOARD == BENCH ? 1 : 3 };         /* that a new version has to give a picture: the bench begins with the left one */
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
 
-static enum phase { IS_OFF, SUPPLY, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
+static enum phase { IS_OFF, SUPPLY, SETTLES, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
 static uint32_t since, second, hung, on_since[3];       /* when this phase began; the last full second; it was flipped up; left, right and heat were last there */
 static bool on;                                 /* the wearer wants it on */
 static bool dozes;                              /* it is off only because it was flipped up for a while: the motion sensor watches */
 static bool pressed;                            /* it was switched on by the keys, and not by itself */
 static bool away, half;                         /* flipped up; tables half loaded */
 static bool asked;                              /* the FPGA's first design was told to load the big one */
+static uint32_t loading;                        /* it was still at it then */
+static bool lost;                               /* something went wrong, and the FPGA is held in reset until its supplies are gone */
 static bool proven;                             /* this program has given the EYES a picture for a while, now or before. Until then it is on trial (place.h) */
 static enum { STEADY, SLEEPS, FILLS } change;   /* between day and night: the cameras do, and then the tables are filled */
 static bool night;
@@ -51,12 +53,14 @@ static void go(enum phase p) {
     since = port_now();
 }
 
-/* Without the FPGA nothing can be stopped in order. It is held in reset, so that it doesn't begin anew in the middle of all this: then the
- * boards themselves pull all of its lines down */
+/* Without the FPGA nothing can be stopped in order. It is held in reset, so that it doesn't begin anew in the middle of all this. Then it pulls all of
+ * its lines up a little. The cameras' boards pull theirs down harder, the lights need ILLUM_ARM as well, and the screens go off when their 5 V do */
 static void fail(const char *what) {
     failures += failures < 6;
     port_say(what);
     port_set(CRESET_N, false);
+    port_set(USB_SEL, false);                   /* from here on nobody looks at what stands in the socket */
+    lost = true;
     go(STOPS);
 }
 
@@ -105,7 +109,9 @@ static void off(void) {
     if (on && !dozes) {
         if (port_now() - since < (uint32_t)BACK_AFTER << failures && failures) return;
         port_say("on");
-        port_set(CRESET_N, true);
+        lost = false;
+        port_set(CRESET_N, false);
+        port_set(CORE_EN, true);                /* before the FPGA has its supplies: until that is loaded it pulls the core's lines up, and board A holds the core in reset */
         port_set(PWR_EN, true);
         imu_start(IMU_RUNS);
         motion_start(keep.zero);
@@ -118,8 +124,9 @@ static void off(void) {
 
 static void configures(void) {
     struct fpga_status s;
-    uint32_t t = port_now() - since;
-    if (port_get(CDONE) && t > 5 * MS) {
+    uint32_t now = port_now();
+    if (!port_get(CDONE)) loading = now;
+    else if (now - loading > MS) {              /* Efinix wants 25 us from there until it is spoken to */
         fpga_look(&s);
         if (s.name == FPGA_NAME) {
             fpga_forget();
@@ -134,7 +141,7 @@ static void configures(void) {
             asked = true;
         }
     }
-    if (t > CONFIGURE_AT_MOST) fail("the FPGA doesn't start");
+    if (now - since > CONFIGURE_AT_MOST) fail("the FPGA doesn't start");
 }
 
 static void by_night(bool n) {
@@ -252,16 +259,22 @@ static void runs(void) {
     if (!next && change != FILLS) port_rest(rest);
 }
 
+static bool core_goes(void) {                   /* without the FPGA it can't be stopped in order. It keeps its supply until the FPGA loses its own */
+    if (lost) return true;
+    core_poll();
+    return core_stop();
+}
+
 static void stops(void) {
     uint32_t t = port_now() - since;
     lamps_set(0, 0);
     lamps_poll();
     if (port_flash_busy()) return;
     screens_poll();
-    core_poll();
-    bool screens = screens_stop(), cameras = cameras_stop(), core = core_stop();
+    bool screens = screens_stop(), cameras = cameras_stop(), core = core_goes();
     if (!(screens && cameras && core) && t < STOP_AT_MOST) return;
-    static const enum port_out all[] = {ILLUM_ARM, POD_L_PWR, POD_R_PWR, USB_SEL, CORE_EN, PWR_EN};    /* even if the FPGA hasn't done as told */
+    /* Even if the FPGA hasn't done as told. It lets go of the LPDDR4 before the supplies fall */
+    static const enum port_out all[] = {ILLUM_ARM, POD_L_PWR, POD_R_PWR, USB_SEL, CORE_EN, CRESET_N, PWR_EN};
     for (unsigned i = 0; i < sizeof all / sizeof *all; i++) port_set(all[i], false);
     imu_start(dozes ? IMU_WATCHES : IMU_OFF);
     go(FALLS);
@@ -287,8 +300,16 @@ void goggle_poll(void) {
         break;
     case SUPPLY:
         asked = false;
-        if (port_get(SYS_PG)) go(CONFIGURES);
+        if (port_get(SYS_PG)) go(SETTLES);
         else if (t > SUPPLY_AT_MOST) fail("the supplies don't come up");
+        port_rest(rest);
+        break;
+    case SETTLES:                               /* Efinix wants 4.5 ms from its last supply to its loading, and that begins by itself */
+        if (t > SETTLE) {
+            port_set(CRESET_N, true);
+            loading = port_now();
+            go(CONFIGURES);
+        }
         port_rest(rest);
         break;
     case CONFIGURES:

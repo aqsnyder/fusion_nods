@@ -1,6 +1,6 @@
 {
  "about": "Results of gateware/synth/count.py",
- "design": "9ec5597b037e6d3b",
+ "design": "7db8a6ebb9b1bcca",
  "blocks": {
   "row_in": {
    "name": "Cutting the picture out of what a camera sends",

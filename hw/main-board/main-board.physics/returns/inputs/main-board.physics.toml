@@ -146,7 +146,7 @@ name = "0.85 V to the FPGA"
 from = ["U8:9", "U8:10"]
 to = ["U1:N9", "U1:N10", "U1:N12", "U1:N14", "U1:P9", "U1:P10", "U1:P11", "U1:P12", "U1:P13", "U1:P14", "U1:R10", "U1:R11", "U1:R13", "U1:T10", "U1:T13"]
 current_A = 0.5
-max_drop_mV = 24            # 0.853 V set, less 1 %, leaves 24 mV above the FPGA's 0.82 V
+max_drop_mV = 30            # 0.859 V set, less 1 %, leaves 30 mV above the FPGA's 0.82 V
 
 [[rail]]
 name = "1.1 V to the memory"
@@ -160,7 +160,7 @@ name = "1.8 V to the FPGA"
 from = ["U9:9", "U9:10"]
 to = ["U1:B4", "U1:D1", "U1:D7", "U1:D9", "U1:D11", "U1:D13", "U1:D15", "U1:D17", "U1:D19", "U1:D21", "U1:F4", "U1:H1", "U1:H9", "U1:H14", "U1:H21", "U1:N8", "U1:N15"]
 current_A = 0.5
-max_drop_mV = 30
+max_drop_mV = 25            # 1.8 V set, less 1 % and what the drop takes, has to leave 1.75 V for the FPGA's VCCAUX
 
 [[rail]]
 name = "Battery to the multiplexer"

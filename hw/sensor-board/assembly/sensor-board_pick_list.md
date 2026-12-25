@@ -2,7 +2,7 @@
 
 Written by `kicad-assembly` from the board, the schematic and `assembly.json`. Do not edit it: change those and run the tool again. The drawings are `sensor-board_top.svg` and `sensor-board_bottom.svg`. `sensor-board_assembly.html` shows them beside this list.
 
-- The board takes 68 parts.
+- The board takes 71 parts.
 - 1 place stays empty on every board (DNP).
 - Solder the bottom side first and test it without U1: see Bring-up in the board's README.
 - U1 goes on last, by reflow with a profile for its glass. It cannot be soldered by hand.
@@ -24,12 +24,12 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 7 | GRM155R71C474KE01D | 470n | 0402 | Bottom | C61 | 1 |  |
 | 8 | GRM155R71A224KE01D | 220n | 0402 | Bottom | C62 | 1 |  |
 | 9 | GRM1555C1H121JA01D | 120p | 0402 | Bottom | C66 | 1 |  |
-| 10 | ERJ-2RKF1002X | 10k | 0402 | Bottom | R1, R7 | 2 | R1: Sync slave strap. |
+| 10 | ERJ-2RKF1002X | 10k | 0402 | Bottom | R1 | 1 | Sync slave strap. |
 | 11 | ERJ-2RKF33R0X | 33R | 0402 | Bottom | R3, R4 | 2 |  |
-| 12 | ERJ-2RKF2201X | 2k2 | 0402 | Bottom | R5, R6 | 2 |  |
-| 13 | ERJ-2RKF1003X | 100k | 0402 | Bottom | R10, R13, R15 | 3 |  |
-| 14 | ERJ-2RKF8202X | 82k | 0402 | Bottom | R11 | 1 |  |
-| 15 | ERJ-2RKF4702X | 47k | 0402 | Bottom | R12 | 1 |  |
+| 12 | ERJ-2RKF2201X | 2k2 | 0402 | Bottom | R5-R7, R10, R16-R18 | 7 |  |
+| 13 | ERJ-2RKF8202X | 82k | 0402 | Bottom | R11 | 1 |  |
+| 14 | ERJ-2RKF4702X | 47k | 0402 | Bottom | R12 | 1 |  |
+| 15 | ERJ-2RKF1003X | 100k | 0402 | Bottom | R13, R15 | 2 |  |
 | 16 | ERJ-2RKF8252X | 82k5 | 0402 | Bottom | R14 | 1 |  |
 | 17 | TPS7A2018PDQNR | TPS7A2018 | Texas_DQN0004A_X2SON-4_1x1mm | Bottom | U3 | 1 |  |
 | 18 | TPS7A2033PDQNR | TPS7A2033 | Texas_DQN0004A_X2SON-4_1x1mm | Bottom | U4 | 1 |  |

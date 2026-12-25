@@ -15,8 +15,8 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *95 to 99 ohm*. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Our own stand-in models, not TI's |
-| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 236 parts |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1800 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
+| kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,803 vias are listed as filled and capped. One warning stays: the parts have no LCSC number, so JLCPCB would need them consigned. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -29,7 +29,7 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 |---|---|---|
 | FPGA | U1 Efinix TI180J484I3 | Two CSI-2 inputs, four DSI outputs, 16-bit thermal video in a 1.8 V bank, light strobes. The industrial grade, for a die of -40 to 100 °C. Its memory port stops at 2.5 Gbit/s per pin (the commercial C4 reaches 3.0), its MIPI blocks at the same 2.5. The Topaz TZ170J484I3 fits the same pads ([part forecast](../../docs/part-forecast.md#a-second-fpga-for-the-same-pads), D-88) |
 | Memory | U2 ISSI IS43LQ32256B, LPDDR4 x32, 8 Gbit | Both channels share the address bus, as the FPGA's controller wants. The clock passes channel A's balls, then B's |
-| Configuration | U3 W25Q128JW, 1.8 V quad flash | In the closed goggle the microcontroller writes this flash through a small first design in the FPGA (D-90, [updates](../../firmware/README.md#updates)). The FPGA's JTAG lines lead to it as well, unused so far |
+| Configuration | U3 W25Q128JW, 1.8 V quad flash | In the closed goggle the microcontroller writes this flash through a small first design in the FPGA (D-90, [updates](../../firmware/README.md#updates)). The FPGA's JTAG lines lead to it as well. So far it only pulls them up, as Efinix asks (D-106) |
 | Control | U4 STM32G474CEU6 | Buttons, light levels, battery gauge, supplies, USB. SPI, UART and an interrupt to the FPGA. The STM32G473CEU6 is the same chip without a timer that isn't used, and can be bought (D-88) |
 | Motion | U5 LSM6DSV16X | SPI to U4 |
 | Clock | X1 27 MHz, U22 LMK1C1102 | One copy to the PLLs at the FPGA's front edge, one to those at the rear. 27 MHz since 2026-12-23: the cameras' timing needs 148.5 MHz, which the FPGA can't make from 25 in one step (D-74, [clocks](../../docs/processing.md#clocks)) |
@@ -54,10 +54,12 @@ All seven converters are TPSM82903 modules, 3 V to 17 V in, 3 A, 3 x 2.8 x 1.6 m
 before in hardware; the firmware only raises `PWR_EN`. The battery goes on to board F unswitched.
 
 Four set points are a little above the name, to make up for what the copper takes under load: +0V95 is 0.962 V (the FPGA allows 0.92
-to 0.98 V), +0V85 is 0.853 V (0.82 to 0.88 V), +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V), and +3V3 is 3.398 V.
+to 0.98 V), +0V85 is 0.859 V (0.82 to 0.88 V), +1V1 is 1.120 V (the memory allows 1.06 to 1.17 V), and +3V3 is 3.398 V.
 
-`3V3_CORE` for the thermal core comes from +3V3 through U17 and a bead. U17 turns on only when the microcontroller asks **and** the
-FPGA has finished configuring, so that nothing drives the core's 1.8 V pins while it is off (THM-4).
+`3V3_CORE` for the thermal core comes from +3V3 through U17 and a bead. The microcontroller switches it on **before** it raises `PWR_EN`. Until it is
+loaded the FPGA pulls all of its lines up by itself ([data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), table 116), 24 of them into the core, and that shall have its own
+supply by then (THM-4, D-104): it is up after 0.55 ms, and +1V8, from which the FPGA pulls, only begins *2.7 ms* after `PWR_EN`. U19, a buffer that is on as long as `CDONE` is low, holds
+the core in reset until the FPGA is loaded. Then it lets go of that line, which FLIR wants to float while the core starts.
 
 ### The thermal core's 3.3 V
 
@@ -67,14 +69,14 @@ The FPGA's 3.3 V pins take 3.465 V, the microcontroller 3.6 V. This is what the 
 
 | | Milliohm as a rule | With every part at its worst |
 |---|---|---|
-| Copper of this board | 26 | 26 |
+| Copper of this board | 27 | 27 |
 | Switch U17 | 53 | 71 |
 | Bead FB1 | 7 | 7 |
 | J8: five contacts there, seven back | *10* | 34 |
 | Copper of the [flex](../thermal-flex/README.md) | 43 | 43 |
 | The core's connector: four contacts there, 19 back | *9* | 27 |
-| **Together** | ***148*** | **208** |
-| **At the core while its shutter moves** | ***3.25 V*** | **3.14 V** |
+| **Together** | ***149*** | **209** |
+| **At the core while its shutter moves** | ***3.24 V*** | **3.14 V** |
 
 The contacts are counted as they are allowed to be when new ([FH26](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf),
 [DF40](https://cdn-shop.adafruit.com/product-files/2227/ed_DF40_20140305-337786.pdf)). Until 2026-12-25 this supply was laid out for 0.7 A, and *3.08 V* would have come out:
@@ -99,7 +101,8 @@ only after it has measured the socket's voltage.
 because each screen board fills its store with *1.5 A for 2 ms*; raise `POD_x_EN` 0.5 s later, and keep `VPOD` on for 0.5 s after it goes
 low. A plug pulled in between is board D's to survive ([its page](../display-board/README.md#circuit)).
 
-Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on.
+Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camera's `INCK`, `XVS`, `XHS`, `XCLR` low until it is on. Before it is loaded the FPGA can't do that,
+so board B pulls these four and `CAM_x_EN` down with 2.2 kΩ (D-105).
 
 ### Microcontroller pins
 
@@ -111,13 +114,14 @@ Keep the cameras' 3.8 V on for 0.2 s after `CAM_x_EN` goes low, and hold a camer
 | Battery and USB voltage | PA1 (100k over 40k2), PA3 (100k over 100k) |
 | Screen supplies left, right; thermal core; USB select | PC10, PC11; PB6; PB9 |
 | FPGA: `CRESET_N` (open drain), `CDONE`, SPI, interrupt, UART | PA8, PA2, PA4-PA7, PB10, PA9 and PA10 |
-| FPGA JTAG: TMS, TCK, TDO, TDI | PA15, PB3, PB4, PB5 |
+| FPGA JTAG: TMS, TCK, TDO, TDI, each with the chip's own pull-up while the FPGA works | PA15, PB3, PB4, PB5 |
 | Motion sensor: SPI, interrupt | PB12-PB15, PB11 |
 | Battery gauge `SCL`, `SDA` | PC6, PB7 |
 | USB; debug | PA11, PA12; PA13, PA14, PG10, PB8 on test pads |
 
 - **`SYS_PG` and `CDONE` stand at 1.8 V when they are high.** An input at 3.3 V needs [at least 1.9 V](https://community.st.com/stm32-mcus-products-25/stm32g4-i-o-input-high-level-voltage-129545) for that. PF1 and PA2
   can measure voltages too, so [the firmware](../../firmware/README.md#traps) does that instead of reading them (2026-12-23). Nothing on the board changes.
+- **`CRESET_N`** stays low until 6 ms after `SYS_PG`, because Efinix wants 4.5 ms from the FPGA's last supply to its loading. It goes low again before `PWR_EN` does (D-106).
 - **`USB_SEL`** leads the USB-C socket to the thermal core while the goggle runs and 4.4 to 5.1 V stand at the socket, for FLIR's own software, and to the microcontroller otherwise.
 
 ## The memory lines at full speed
@@ -173,8 +177,8 @@ when writing and *170 ps* when reading. The strobes swing by *656 mV* and the cl
 
 1. No cables fitted. 8 V, current limited to 0.1 A, at J1: +3V3 only, at 3.36 to 3.44 V. Program U4 on TP11 to TP14 ([how](../../firmware/README.md#build-it-try-it-load-it)).
    Not 5 V: anything between 3.5 and 5.5 V at J1 looks like the update adapter, and the loader waits for a computer (D-91).
-2. Raise `PWR_EN`. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
-3. FPGA over JTAG (TP15 to TP18): read its ID, load a design that blinks, then write U3: the first design at its beginning, before the housing is closed.
+2. Raise `PWR_EN`, with `CRESET_N` low. Check +0V95, +0V85, +1V8, +3V3_FPGA, +1V1, then +5V3 and +3V8, in that order, on TP3 to TP9.
+3. `CRESET_N` high. FPGA over JTAG (TP15 to TP18), whose lines U4 pulls up meanwhile: read its ID, load a design that blinks, then write U3: the first design at its beginning, before the housing is closed.
 4. LPDDR4 with Efinix's memory test, first at half speed, with the terminations [as calculated](#the-memory-lines-at-full-speed). Then its
    debug tool at full speed: the window of every line belongs next to the calculated one.
 5. A screen, then a camera, each with its supply measured before the cable goes in. The thermal core comes last, and not before
@@ -192,7 +196,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | U3 | W25Q128JWPIQ | Winbond | DigiKey, Mouser, LCSC |
 | U4, U5, U21 | STM32G474CEU6, LSM6DSV16XTR, USBLC6-2SC6 | STMicroelectronics | st.com, DigiKey, Mouser |
 | U6-U12 | TPSM82903SISR | Texas Instruments | ti.com, DigiKey, Mouser |
-| U13-U20, U22, U23 | TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, SN74LV1T08DCKR, TS3USB30ERSWR, LMK1C1102PWR, TPD2E2U06DRLR | Texas Instruments | ti.com, DigiKey, Mouser |
+| U13-U20, U22, U23 | TPS2121RUXR, TPS22919DCKR, TPS22918DBVR, SN74LV1T125DCKR, TS3USB30ERSWR, LMK1C1102PWR, TPD2E2U06DRLR | Texas Instruments | ti.com, DigiKey, Mouser |
 | J1 | 78171-5006 | Molex | DigiKey, Mouser |
 | J2 | USB4105-GF-A | GCT | DigiKey, Mouser |
 | J3, J6-J8 | FH12-20S-0.5SH(55), FH26W-39S-0.3SHW(60) | Hirose | DigiKey, Mouser |

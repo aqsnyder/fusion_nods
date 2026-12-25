@@ -158,6 +158,7 @@ static int64_t message(const std::vector<uint32_t> &w) {                        
 }
 
 int main() {
+  Verilated::randSeed(3);                               // for what the memory blocks hold at first (rtl/common/ram.sv)
   top = new Vtop;
   top->cs_n = 1;
   top->uart_rx = top->core_sout = 1;

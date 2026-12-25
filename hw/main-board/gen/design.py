@@ -19,7 +19,7 @@ FP_TP = 'fn_mechanicals_misc:TestPoint_Pad_D1.0mm_NoSilk'
 # Panasonic where no maker is named: their 49.9 kohm of 0.1 % is sold out until April 2027
 R_MPN = {'0R': 'ERJ-2GE0R00X', '33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '240R': 'ERJ-2RKF2400X', '2k2': 'ERJ-2RKF2201X', '5k1': 'ERJ-2RKF5101X',
          '10k': 'ERJ-2RKF1002X', '11k': 'ERJ-2RKF1102X', '21k': 'ERJ-2RKF2102X', '26k1': 'ERJ-2RKF2612X',
-         '40k2': 'ERJ-2RKF4022X', '42k2': 'ERJ-2RKF4222X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
+         '40k2': 'ERJ-2RKF4022X', '43k2': 'ERJ-2RKF4322X', '44k2': 'ERJ-2RKF4422X', '60k4': 'ERJ-2RKF6042X', '86k6': 'ERJ-2RKF8662X',
          '61k9': 'ERJ-2RKF6192X', '78k7': 'ERJ-2RKF7872X', '100k': 'ERJ-2RKF1003X', '390k': 'ERJ-2RKF3903X',
          '10k7 0.1%': 'ERA-2AEB1072X', '49k9 0.1%': ('RG1005P-4992-B-T5', 'Susumu')}
 # Series that are made for new designs and stand 125 C (X7S, X7R) or 105 C (X6S), hw/lib/CHECKED.md and docs/part-forecast.md. Murata where no
@@ -153,14 +153,14 @@ MCU_PINS = ('VBAT PC13 PC14 PC15 PF0 PF1 PG10 PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 PC
             'PB9 VDD VSS').split()
 
 # the seven converters: ref, output, enable, power-good net, how the output is set, first number of its parts
-# +0V95 is set to 0.962 V, +0V85 to 0.853 V and +1V1 to 1.120 V, all within the chips' limits without load: 3 to 20 mV more than the name
+# +0V95 is set to 0.962 V, +0V85 to 0.859 V and +1V1 to 1.120 V, all within the chips' limits without load: 9 to 20 mV more than the name
 # says, for what the copper takes under load.
 # +3V3 is set to 3.398 V. The thermal core draws up to 1.03 A while its shutter moves, and FLIR wants 3.14 to 3.46 V at its pins even then,
 # behind a switch, a bead, a flex and two connectors (README.md, "The thermal core's 3.3 V"). The FPGA's banks stand 3.465 V.
 RAILS = (
     ('U6', '+3V3', 'VIN_SYS', None, '10k7 0.1%', '49k9 0.1%'),
     ('U7', '+0V95', 'PWR_EN', 'PG_CORE', '100k', '60k4'),
-    ('U8', '+0V85', 'PWR_EN', 'PG_CORE', '100k', '42k2'),
+    ('U8', '+0V85', 'PWR_EN', 'PG_CORE', '100k', '43k2'),
     ('U9', '+1V8', 'PG_CORE', 'PG_1V8', '21k', None),
     ('U10', '+1V1', 'PG_1V8', 'SYS_PG', '100k', '86k6'),
     ('U11', '+5V3', 'SYS_PG', None, '10k', '78k7'),
@@ -283,13 +283,15 @@ def parts():
     switch('U16', '+5V3', 'POD_R_PWR', 'VPOD_R', '5.5 V, 1.5 A load switch: 5.3 V of the right screen')
     switch('U18', 'VBUS', 'USB_SEL', 'CORE_VBUS', '5.5 V, 1.5 A load switch: USB supply sense of the thermal core')
     add('U17', 'fn_power_management:TPS22918DBV', 'TPS22918', 'Package_TO_SOT_SMD:SOT-23-6', 'TPS22918DBVR', TI,
-        {1: '+3V3', 2: 'GND', 3: 'CORE_ON', 4: 'CORE_CT', 5: '3V3_CORE_SW', 6: '3V3_CORE_SW'},
+        {1: '+3V3', 2: 'GND', 3: 'CORE_EN', 4: 'CORE_CT', 5: '3V3_CORE_SW', 6: '3V3_CORE_SW'},
         Datasheet='https://www.ti.com/lit/ds/symlink/tps22918.pdf',
         Description='5.5 V, 2 A, 52 mOhm load switch, rise time set at CT, quick output discharge through QOD')
-    add('U19', '74xGxx:74LVC1G08', 'SN74LV1T08', 'Package_TO_SOT_SMD:SOT-353_SC-70-5', 'SN74LV1T08DCKR', TI,
-        {1: 'CORE_EN', 2: 'CDONE', 3: 'GND', 4: 'CORE_ON', 5: '+3V3'},
-        Datasheet='https://www.ti.com/lit/ds/symlink/sn74lv1t08.pdf',
-        Description='2-input AND with 1.8 V compatible inputs at a 3.3 V supply')
+    # Until it is loaded the FPGA pulls the core's lines up by itself. So the core gets its supply first, and U19 holds it in reset until CDONE
+    # says that the FPGA is loaded. Then the line floats, as FLIR wants it while the core starts
+    add('U19', '74xGxx:74LVC1G125', 'SN74LV1T125', 'Package_TO_SOT_SMD:SOT-353_SC-70-5', 'SN74LV1T125DCKR', TI,
+        {1: 'CDONE', 2: 'GND', 3: 'GND', 4: 'CORE_RESET_N', 5: '+3V3'},
+        Datasheet='https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf',
+        Description='Buffer with a three-state output, on while /OE is low, with 1.8 V compatible inputs at a 3.3 V supply')
     r('R16', '100k', 'CORE_EN')
     r('R17', '100k', 'POD_L_PWR')
     r('R18', '100k', 'POD_R_PWR')
@@ -320,7 +322,6 @@ def parts():
         r('R%d' % (109 + i), '10k', '+1V8', net)
     r('R115', '10k', 'CFG_CBSEL0')
     r('R116', '10k', 'CFG_CBSEL1')
-    r('R117', '10k', 'JTAG_TCK')
     add('D2', 'Device:D_Schottky', 'BAT54XV2', 'Diode_SMD:D_SOD-523', 'BAT54XV2T1G', 'onsemi', {1: 'SYS_PG', 2: 'CRESET_N'})
     c('C17', '100n', '+1V8')
     # 27 MHz: one PLL of the FPGA makes 148.5 MHz, twice the cameras' clock, from it. 25 MHz would take two in a row

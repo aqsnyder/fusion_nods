@@ -13,7 +13,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Spot: wire to anode | `/Lights/SP_A` | 0.94 | 0.32 | 0.3 | 0 | 17 | – | ok |
 | Spot: cathode to wire | `/Lights/SP_K` | 0.94 | 0.32 | 0.3 | 0 | 22 | – | ok |
 
-No rail has moved since the record of 2026-12-23 09:41 UTC (same board file).
+No rail has moved since the record of 2026-12-25 05:38 UTC (the board file has changed since).
 
 ## Flood left: wire to anode
 
@@ -132,11 +132,11 @@ No rail has moved since the record of 2026-12-23 09:41 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `led-boards.kicad_pcb` |
-| Board checksum (SHA-256) | `ec8c5716b034dfc34d9eb4a13e9b7cdabf8d4268c665acb69ab5b71372b323d3` |
-| Board commit | `d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca` |
+| Board checksum (SHA-256) | `4480a1f25e994e25cf3746221db08062d55cb7d8314b41b0759fe60831a1db19` |
+| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `led-boards.physics.toml` (SHA-256 `eee665d3d48deaf0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics all led-boards.kicad_pcb` |
-| Run at | 2026-12-23 09:53:19 UTC |
+| Command | `kicad-physics rails led-boards.kicad_pcb` |
+| Run at | 2026-12-25 06:01:57 UTC |

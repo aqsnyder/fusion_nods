@@ -13,7 +13,7 @@ MEC-6).
 | Size | 23.4 x 23.4 mm, 6 layers, 1.2 mm, four M1.6 holes, from `mechanical/ecad/sensor-board_*` (Onshape v0.4) |
 | Layers | Front: the sensor, lanes D0 and D2. L2 ground. L3 3.3 V and 1.8 V. L4 1.1 V, 3.8 V, and the clock, D1 and D3. L5 ground. Back: everything else |
 | Fab profile | `pcbway-standard` (0.15 mm track and gap, 0.5/0.2 mm vias). Also passes `jlcpcb-multilayer` |
-| Checks (2026-12-23) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| Checks (2026-12-25) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.0 nH. At most 3.1 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
 | Fab package (`kicad-fab-package` 0.3.0, trial run) | Every check passes for PCBWay, JLCPCB and MacroFab. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
@@ -66,7 +66,9 @@ lower than in model v0.4, because the vias of the camera pairs need the room abo
 ## What board A must do
 
 1. Hold `INCK`, `XVS`, `XHS`, `XCLR`, `SCL` and `SDA` low or floating while the board is off. No input may stand more than
-   0.3 V above the sensor's own 1.8 V.
+   0.3 V above the sensor's own 1.8 V. Before it is loaded the FPGA can't do that: it pulls all of its lines up by itself then, through 18 to 47 kΩ
+   ([data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf), tables 76 and 116). R7, R10 and R16 to R18, 2.2 kΩ to ground, keep `XCLR`, `EN`, `INCK`, `XVS` and `XHS` under *0.21 V*
+   meanwhile (D-105).
 2. Raise `CAM_EN`, wait 100 ms, release `XCLR`. The clock may start 1 us later, I2C 20 us after that.
 3. Leave standby, wait 24 ms, then send `XVS` and `XHS`. `XHS` falls together with `XVS` or a moment after it, never before, and each stays low for 0.11 us or more. The first 8 pictures
    aren't steady.

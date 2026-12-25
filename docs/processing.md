@@ -121,7 +121,7 @@ Still to come: Efinix's CSI-2 receivers, DSI transmitters and memory controller 
 shows a pattern of its own (Q-87).
 
 **The slow lines** (D-79). The FPGA itself keeps the order in which a camera's supplies, reset, clock and data lines come up and go down, because no input of the sensor
-may stand above its supply. It has one I2C master with four buses and a queue: one message can go to both cameras, so a new exposure starts in the same picture on both sides.
+may stand above its supply. Until it is loaded it can't: as all of its family it pulls its lines up a little then, and the boards hold against that (D-104, D-105). It has one I2C master with four buses and a queue: one message can go to both cameras, so a new exposure starts in the same picture on both sides.
 A message to a camera waits while that takes over its settings, in the first rows after its start signal (page 27 of Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf)).
 The lights are dimmed by 25 pulses in every picture. The cameras expose one row after the other, and when the exposure is a whole number of pulses, every row gets the
 same light and there are no bands.

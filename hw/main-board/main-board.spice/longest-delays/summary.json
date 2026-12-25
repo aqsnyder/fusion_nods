@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T00:32:56Z",
+ "generated": "2026-12-25T05:51:48Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "c921cb2e8258d6fd78837030d6cff342b33642fd28c494c9563ab458c6d5f7d1",
+  "sha256": "67313377378a87b44c52b1620911668075b5d312a33fefb2f2eaf62331d2ce22",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,13 +27,13 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "d576b3b66d1743f7a9d3354de950ac79ccbf0e2e",
+   "commit": "a048df5f551408d9882a4c9d3a3ded18c23a1c33",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "392f1bcffb6bfcfcb1f162609d4a9e7df680f0aa591728aa1d391271498e5b9f"
+  "sha256": "d2fe5fdba5ba6c614a727523f66e48b4cd1d9f50189e46253a4ba83f40f712b6"
  },
  "models_sha256": "038d4c2b81d3edf25fc1772f4f396acb77dcdcb60cc0c4dacd229d175673a091",
  "simulator": "ngspice 42",
@@ -325,7 +325,7 @@
      "from": 0.01079,
      "to": 0.04,
      "min": 0.82,
-     "value": 0.85316936,
+     "value": 0.859169593,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -346,7 +346,7 @@
      "value": 1.12251886,
      "unit": "V",
      "passed": true,
-     "since": "-0.4 %"
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -387,7 +387,7 @@
      "value": 1.80726891,
      "unit": "V",
      "passed": true,
-     "since": "+0.4 %"
+     "since": "same"
     },
     {
      "probe": "+1V1",
@@ -398,7 +398,7 @@
      "value": 1.12155841,
      "unit": "V",
      "passed": true,
-     "since": "-0.4 %"
+     "since": "same"
     },
     {
      "probe": "+5V3",
@@ -431,7 +431,7 @@
      "value": 1.16551968,
      "unit": "V",
      "passed": true,
-     "since": "+0.4 %"
+     "since": "same"
     },
     {
      "probe": "+1V1",
@@ -441,7 +441,7 @@
      "value": 0.711369498,
      "unit": "V",
      "passed": true,
-     "since": "-0.4 %"
+     "since": "same"
     },
     {
      "probe": "+1V8",
@@ -451,17 +451,16 @@
      "value": 2.95770534e-06,
      "unit": "V",
      "passed": true,
-     "since": "+0.4 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-25T00:19:19Z",
+  "record": "2026-12-25T05:36:29Z",
   "changed": [
-   "the schematic",
-   "the models"
+   "the schematic"
   ],
-  "moved": 6
+  "moved": 0
  }
 }

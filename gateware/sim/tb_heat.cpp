@@ -28,6 +28,7 @@ int main(int argc, char **argv) {
   FILE *f = fopen(px.c_str(), "rb");
   if (!f || fread(heat.data(), 2, heat.size(), f) != heat.size()) { fprintf(stderr, "can't read %s\n", px.c_str()); return 1; }
   fclose(f);
+  Verilated::randSeed(3);                               // for what the memory blocks hold at first (rtl/common/ram.sv)
   auto *top = new Vheat_bench;
   top->is_320 = cols == 320;
   top->plateau = plateau;

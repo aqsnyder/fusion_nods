@@ -122,7 +122,7 @@ words may stand in place of those bytes, such as `"rows high"`: `calibration.py`
 ## The simulated goggle
 
 `sim/world.*` holds the parts around the program: both cameras, screens, thermal core, lights, battery with its gauge, motion sensor, the wearer's head. Each keeps the times of the real one as far as its maker
-states them, and complains when it is treated wrongly. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf). `sim/main.cpp` holds the tests. The FPGA in the middle is either
+states them, and complains when it is treated wrongly. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf), for the FPGA's start [Efinix's](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf). `sim/main.cpp` holds the tests. The FPGA in the middle is either
 a model, `sim/fpga_model.hpp`, or its real code (`sim/rtl.hpp`), all but the picture: of that the simulated cameras send only the beginning of each row, and what they write into every picture about themselves.
 
 `sim/chip.hpp` is an STM32G474 as far as this program uses it. [Unicorn](https://www.unicorn-engine.org/) runs the instructions. The rest is ours, after ST's
@@ -138,6 +138,7 @@ Held against calculations that were made before for the FPGA: every word of its 
 
 | When | What |
 |---|---|
+| Before it loads | The thermal core's supply, because the FPGA pulls all of its lines up until it is loaded (D-104). Then its own, by `PWR_EN`, with `CRESET_N` low. 6 ms after `SYS_PG` `CRESET_N` goes high, and the loading begins by itself: Efinix's [data sheet](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf) wants 4.5 ms from the last supply (`SETTLES` in [`app/goggle.c`](app/goggle.c), `store_opens` in [`loader/store.c`](loader/store.c)). After `CDONE` a millisecond of silence, where 25 us are asked for. To stop, `CRESET_N` goes low before `PWR_EN`, so that the FPGA lets go of the LPDDR4 first (D-106) |
 | Once, after the bitstream | The tables of this goggle, the lists of bad pixels, the small picture with the signs ([`gateware/model/signs.py`](../gateware/model/signs.py) draws the same) |
 | A camera goes on | Bit 0 or 1 of `LINES`. The FPGA gives it supplies, reset and clock in the order that it needs and says after *110 ms*, in bit 16 or 17 of `I2C_WAITING`, that its lines may be used. Then the setup through the queue `I2C`, the end of standby, and 24 ms later bit 4 or 5 of `CTRL`, which starts its sync lines. The FPGA keeps its first 8 pictures to itself (`CAM_SKIP`) |
 | A camera goes off, or changes between all pixels and 2 x 2 | First the message that puts it to sleep. When that has left the queue, the picture that it is sending needs up to 17 ms to go out. Only then bit 4 or 5 of `CTRL`, and to switch it off bit 0 or 1 of `LINES` after that (`TIRED`, `HEARS` and `DOZES` in [`app/cameras.c`](app/cameras.c)) |
@@ -156,6 +157,7 @@ what holds still smears over *5 to 6 pixels*, a quarter of a degree. `app/motion
 - **Set `UCPD1_DBDIS` in `PWR_CR3` first of all.** PB6 (`CORE_EN`) and PB4 (`JTAG_TDO`) are the microcontroller's USB-C pins as well, and it pulls them down
   [while PA9 and PA10 are high](https://community.st.com/t5/stm32-mcus-products/disabling-the-pull-down-on-pb6-ucpd1-cc1-via-pa9/m-p/57998), which on board A is the serial line to the FPGA at rest.
 - **`SYS_PG` and `CDONE` come at 1.8 V,** too little for an input of this chip to be sure of a high level. Both are measured with a converter instead.
+- **The FPGA's JTAG lines** (PA15, PB3, PB4, PB5) each want a weak pull-up while it works, and board A has none. `jtag_rests` in `port/stm32g474/board.c` takes the chip's own, and lets go of the lines as long as the FPGA is off.
 - **The settings lie beside the calibration,** in the second half of the flash. While a page of the settings is erased, 22 ms, reading the calibration would stop the processor. So whatever reads it waits.
 - **The chip has no crystal.** By itself its clock may be [0.75 % slow or 0.5 % fast, and 1 % more either way between 0 and 85 °C](https://community.st.com/stm32-mcus-products-25/stm32g431-hsi16-are-fhsi16-at30-0c-and-dtemp-hsi16-additive-ds12589-rev-2-table-44-168177);
   for -40 °C the simulation takes *3 % slow*. The FPGA has a crystal. So `app/picture.c` counts how long a picture lasts and goes by that, or the last shifts of each picture would come too late.

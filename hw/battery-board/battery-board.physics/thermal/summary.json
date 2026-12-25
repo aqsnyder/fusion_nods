@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:39:29Z",
+ "generated": "2026-12-25T06:01:51Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "3bf38289456a2873ec013877adc3b4951514f254689e305b82521f89a6f4ae24",
+  "sha256": "ccfc748248f3fdcca89ec24011ed2c98e654cacb5ad649fa968b6aa186a15f69",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "bcab241ebb16deeb955ce63b41c47a6f5fa021a4",
+   "commit": "9bc8fa4a4ad00041738e79fbaf9682842fcdb75a",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "battery-board.physics.toml",
   "sha256": "a90c44ea29c391f00f00f086168397fbcf7dfa445d07ad0027ef273f393dcdc8"
  },
- "command": "kicad-physics all battery-board.kicad_pcb",
+ "command": "kicad-physics thermal battery-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -30,7 +30,7 @@
    "h_top_W_m2K": 9.0,
    "h_bottom_W_m2K": 9.0,
    "mesh_mm": 0.5,
-   "nodes": 26132,
+   "nodes": 25900,
    "heat_W": 0.907,
    "parts_W": 0.907,
    "hottest_C": 121.5,
@@ -49,16 +49,16 @@
      "name": "U1:25",
      "W": 0.75,
      "pads": 1,
-     "C": 120.26,
+     "C": 120.27,
      "hottest_C": 121.5,
      "junction_K_W": 3.0,
-     "junction_C": 122.51
+     "junction_C": 122.52
     },
     {
      "name": "L1",
      "W": 0.12,
      "pads": 2,
-     "C": 111.02,
+     "C": 111.03,
      "hottest_C": 113.32
     },
     {
@@ -99,7 +99,7 @@
     },
     {
      "ref": "C5",
-     "C": 109.49
+     "C": 109.5
     },
     {
      "ref": "R5",
@@ -120,7 +120,7 @@
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 119.5,
+    "hottest_C": 119.51,
     "moved_pct": -2.3
    },
    "notes": [],
@@ -134,7 +134,7 @@
    "h_top_W_m2K": 9.0,
    "h_bottom_W_m2K": 9.0,
    "mesh_mm": 0.5,
-   "nodes": 26132,
+   "nodes": 25900,
    "heat_W": 0.171,
    "parts_W": 0.171,
    "hottest_C": 48.83,
@@ -153,7 +153,7 @@
      "name": "U1:25",
      "W": 0.05,
      "pads": 1,
-     "C": 47.78,
+     "C": 47.79,
      "hottest_C": 47.88
     },
     {
@@ -244,8 +244,8 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-23T09:31:33Z",
-  "board_changed": false,
+  "record": "2026-12-25T05:38:22Z",
+  "board_changed": true,
   "heat": [
    {
     "name": "Charging at 1.5 A on the bench, no pad under U1, air at 35 C",
@@ -262,8 +262,6 @@
     "was_status": "ok"
    }
   ],
-  "removed": [
-   "Charging at 1.5 A in the pack, soft pad from U1 to the tray, 35 C outside"
-  ]
+  "removed": []
  }
 }

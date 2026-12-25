@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:50:46Z",
+ "generated": "2026-12-25T06:16:17Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036",
+  "sha256": "54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
-   "dirty": false
+   "commit": "12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "sensor-board.physics.toml",
   "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
  },
- "command": "kicad-physics all sensor-board.kicad_pcb",
+ "command": "kicad-physics loops sensor-board.kicad_pcb",
  "check": "loops",
  "solver": "FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
  "status": "ok",
@@ -99,7 +99,7 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-23T09:32:09Z",
+  "record": "2026-12-25T05:37:59Z",
   "board_changed": true,
   "loops": [
    {

@@ -51,10 +51,11 @@ def clean(level, head, unit, drift=0.1, pictures=24, over=1):
 
 def alone(level, unit, registers):
     """Nineteen pictures through the RTL. First ten that the camera sends one by one: of a night from a walking head, one of random numbers,
-    two with tiles that jump, one during which the memory is gone. Then longer exposures: of two pictures, of four although a fourth picture
-    without rows is asked for, and one with the memory gone in the middle. Everything shown and kept has to be what the model says."""
+    two with tiles that jump, one during which the memory is gone, one for which the shifts of the lower tiles come too late. Then longer
+    exposures: of two pictures, of four although a fourth picture without rows is asked for, and one with the memory gone in the middle.
+    Everything shown and kept has to be what the model says."""
     exposed = [1] * 10 + [0, 2, 0, 0, 0, 4, 0, 2, 1]                                # for how many pictures; 0: the camera sends nothing
-    asked, dead, jumps, noise = (10, 12, 13, 14, 15, 16, 17), (6, 16), (3, 5, 10), 4
+    asked, dead, jumps, noise, late, in_time = (10, 12, 13, 14, 15, 16, 17), (6, 16), (3, 5, 10), 4, 9, 3
     sky, rng, total = night.Night(level, "walking", unit, plan=lambda n: exposed[n - 1]), np.random.default_rng(7), len(exposed)
     pictures, shifts = [], []
     for n in range(total):
@@ -64,10 +65,13 @@ def alone(level, unit, registers):
             s = rng.integers(-127, 128, s.shape)
             s[rng.random(calm.TILES) < 0.1, 0] = calm.NOWHERE
         shifts.append(s)
+    table = [table_words(n + 1, s) for n, s in enumerate(shifts)]
+    table[late][in_time * calm.TILES[1]:] = table[late - 1][in_time * calm.TILES[1]:]     # the picture's before still stand there
+    shifts[late][in_time:, :, 0] = calm.NOWHERE
     f = {k: str(WORK / f"alone.{k}") for k in ("cfg", "px", "shifts", "holds", "out", "kept")}
     np.array([[registers[k], v] for k, v in {**REG, "CTRL": 0x181, "CAM_ROWS": unit.rows}.items()], np.uint32).tofile(f["cfg"])
     np.stack(pictures).tofile(f["px"])
-    np.concatenate([table_words(n + 1, s) for n, s in enumerate(shifts)]).astype(np.uint32).tofile(f["shifts"])
+    np.concatenate(table).astype(np.uint32).tofile(f["shifts"])
     np.array([(16 | (n + 1) & 15) * (n in asked) for n in range(total)], np.uint32).tofile(f["holds"])
     r = subprocess.run([str(WORK / "calm_bench/tb"), "--frames", str(total), "--rows", str(sky.rows), *(a for k, v in f.items() for a in (f"--{k}", v)), *(a for d in dead for a in ("--dead", str(d)))],
                        capture_output=True, text=True, check=True)

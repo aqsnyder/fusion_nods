@@ -19,7 +19,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
-No line has moved since the record of 2026-12-24 09:42 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-25 06:02 UTC (the board file has changed since).
 
 ## DSI port 1, D3
 
@@ -247,13 +247,13 @@ No line has moved since the record of 2026-12-24 09:42 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `8a578561db6d04083dbea4ed0d0aee350d689110dbbc7089d9c3e9b8accc7657` |
-| Board commit | `d5cd6ae85276da6a4d75884098ecffba31349039`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `09112fae8417464dd970b010c1734d8df35a8324fe3400033a797f889d8cd04d` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all screen-adapter.kicad_pcb` |
-| Run at | 2026-12-24 09:58:05 UTC |
+| Command | `kicad-physics impedance screen-adapter.kicad_pcb` |
+| Run at | 2026-12-25 06:16:58 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |
 
 ## Reader notes

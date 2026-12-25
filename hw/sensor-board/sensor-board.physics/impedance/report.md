@@ -7,14 +7,14 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | Line | Target (Ω) | Routed at (Ω) | Off by (%) | Length (mm) | Off target (mm) | Allowed (mm) | Result |
 |---|---|---|---|---|---|---|---|
 | Camera clock (pair) | 100 | 89.2 | -10.8 | 9.5 | 1.1 | 6.0 | ok |
-| Camera lane 0 (pair) | 100 | 115.2 | +15.2 | 3.9 | 2.5 | 6.0 | ok |
+| Camera lane 0 (pair) | 100 | 115.2 | +15.2 | 3.9 | 2.3 | 6.0 | ok |
 | Camera lane 1 (pair) | 100 | 89.2 | -10.8 | 12.0 | 1.3 | 6.0 | ok |
 | Camera lane 2 (pair) | 100 | 115.2 | +15.2 | 3.5 | 2.2 | 6.0 | ok |
 | Camera lane 3 (pair) | 100 | 89.2 | -10.8 | 14.5 | 1.3 | 6.0 | ok |
 
 - the stack-up gives the solder mask's thickness and not its permittivity: 3.3 was taken
 
-No line has moved since the record of 2026-12-23 09:32 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-25 05:37 UTC (the board file has changed since).
 
 ## Camera clock
 
@@ -35,8 +35,8 @@ No line has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 |---|---|---|---|---|---|---|---|---|
 | 1 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.25 | – | 2.4 | 89.2 | -10.8 |
 | 2 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.25 | 0.25 | 0.9 | 88.4 | -11.6 |
-| 3 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | – | 0.6 | 120.5 | +20.5 ✗ |
-|  | 28 shorter |  |  |  |  | 3.9 | 89 to 120 | 0.6 mm of them ✗ |
+| 3 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.55 | – | 0.2 | 96.9 | -3.1 |
+|  | 30 shorter |  |  |  |  | 4.2 | 89 to 120 | 1.1 mm of them ✗ |
 
 ## Camera lane 0
 
@@ -48,7 +48,7 @@ No line has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 |---|---|
 | Nets | `CSI_D0_P`, `CSI_D0_N` |
 | Target | 100 Ω differential, within 15 % |
-| Off target | 2.5 mm of 3.9 mm; 6.0 mm are allowed |
+| Off target | 2.3 mm of 3.9 mm; 6.0 mm are allowed |
 | Delay | 18 ps along the tracks |
 | Length of each track | `CSI_D0_P` 5.33 mm, `CSI_D0_N` 2.38 mm: 2.95 mm apart, 17.4 ps |
 | Vias | 2, not in the numbers; nor are 0.8 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
@@ -56,9 +56,9 @@ No line has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | F.Cu | In1.Cu (`GND`) 0.18 mm below | 0.2 | 0.55 | – | 0.7 | 115.2 | +15.2 ✗ |
-| 2 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | – | 0.7 | 120.5 | +20.5 ✗ |
-| 3 | F.Cu | In1.Cu (`GND`) 0.18 mm below | 0.2 | 0.37 | – | 0.2 | 111.0 | +11.0 |
-|  | 12 shorter |  |  |  |  | 1.4 | 111 to 120 | 1.1 mm of them ✗ |
+| 2 | F.Cu | In1.Cu (`GND`) 0.18 mm below | 0.2 | 0.37 | 0.2 | 0.2 | 108.0 | +8.0 |
+| 3 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | 0.25 | 0.2 | 115.3 | +15.3 ✗ |
+|  | 15 shorter |  |  |  |  | 1.9 | 108 to 120 | 1.4 mm of them ✗ |
 
 ## Camera lane 1
 
@@ -81,8 +81,7 @@ No line has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | 2 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.35 | – | 0.9 | 93.6 | -6.4 |
 | 3 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.6 | – | 0.9 | 97.3 | -2.7 |
 | 4 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.42 | – | 0.7 | 95.3 | -4.7 |
-| 5 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | – | 0.7 | 120.5 | +20.5 ✗ |
-|  | 21 shorter |  |  |  |  | 3.0 | 91 to 120 | 0.7 mm of them ✗ |
+|  | 24 shorter |  |  |  |  | 3.7 | 91 to 120 | 1.3 mm of them ✗ |
 
 ## Camera lane 2
 
@@ -102,9 +101,9 @@ No line has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | F.Cu | In1.Cu (`GND`) 0.18 mm below | 0.2 | 0.55 | – | 0.7 | 115.2 | +15.2 ✗ |
-| 2 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | – | 0.7 | 120.5 | +20.5 ✗ |
-| 3 | F.Cu | In1.Cu (`GND`) 0.18 mm below | 0.2 | apart | – | 0.2 | 120.5 | +20.5 ✗ |
-|  | 8 shorter |  |  |  |  | 0.9 | 111 to 119 | 0.6 mm of them ✗ |
+| 2 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | 0.25 on one side | 0.2 | 117.8 | +17.8 ✗ |
+| 3 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | – | 0.2 | 120.5 | +20.5 ✗ |
+|  | 11 shorter |  |  |  |  | 1.4 | 110 to 120 | 1.0 mm of them ✗ |
 
 ## Camera lane 3
 
@@ -128,19 +127,18 @@ No line has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | 3 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.35 | – | 1.8 | 93.6 | -6.4 |
 | 4 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.6 | – | 0.9 | 97.3 | -2.7 |
 | 5 | In3.Cu | In2.Cu (`GND`) 0.23 mm above, In4.Cu (`GND`) 0.2 mm below | 0.15 | 0.6 | 0.15 | 0.7 | 93.2 | -6.8 |
-| 6 | B.Cu | In4.Cu (`GND`) 0.18 mm above | 0.2 | apart | – | 0.6 | 120.5 | +20.5 ✗ |
-|  | 31 shorter |  |  |  |  | 4.2 | 87 to 120 | 0.8 mm of them ✗ |
+|  | 33 shorter |  |  |  |  | 4.8 | 87 to 120 | 1.3 mm of them ✗ |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036` |
-| Board commit | `d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca` |
+| Board checksum (SHA-256) | `54cd6822a97129a3f68a062fbf09d06547109c5ec2305d5639ba3bd5c547395f` |
+| Board commit | `12c74c7ae2c99db3e5b232e314e78cd6b6c4a2a2`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics all sensor-board.kicad_pcb` |
-| Run at | 2026-12-23 09:50:46 UTC |
+| Command | `kicad-physics impedance sensor-board.kicad_pcb` |
+| Run at | 2026-12-25 06:16:08 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

@@ -9,6 +9,13 @@ module ram #(parameter int W = 20, parameter int D = 512, parameter int A = $clo
 );
   logic [W-1:0] mem [0:D-1];
   logic [W-1:0] q;
+`ifdef VERILATOR
+  // What a memory block holds when the chip has loaded is anything at all, and no reset clears it (Efinix's guide to resets, AN 046)
+  initial begin
+    for (int i = 0; i < D; i++) for (int b = 0; b < W; b++) mem[i][b] = 1'($urandom);
+    {q, rd} = {mem[0], mem[D-1]};
+  end
+`endif
   always_ff @(posedge wclk) if (we) mem[wa] <= wd;
   always_ff @(posedge rclk) if (re) begin
     q  <= mem[ra];
@@ -25,6 +32,13 @@ module ram2 #(parameter int W = 8, parameter int D = 2048, parameter int A = $cl
 );
   logic [W-1:0] mem [0:D-1];
   logic [W-1:0] ma, mb;
+`ifdef VERILATOR
+  // What a memory block holds when the chip has loaded is anything at all, and no reset clears it (Efinix's guide to resets, AN 046)
+  initial begin
+    for (int i = 0; i < D; i++) for (int b = 0; b < W; b++) mem[i][b] = 1'($urandom);
+    {ma, mb, qa, qb} = {mem[0], mem[1], mem[D-2], mem[D-1]};
+  end
+`endif
   always_ff @(posedge clk) if (we) mem[a] <= wd; else if (ce) ma <= mem[a];
   always_ff @(posedge clk) if (ce) mb <= mem[b];
   always_ff @(posedge clk) if (ce) begin qa <= ma; qb <= mb; end

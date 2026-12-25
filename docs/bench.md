@@ -126,7 +126,7 @@ Most of the FPGA's pins here work at 1.8 V and stand no more, but the microcontr
 
 | Signal | From | To | Volts | |
 |---|---|---|---|---|
-| `CRESET_N` | microcontroller PA8 | kit J9.8 | 1.8 | instead of pin 13: the program restarts the FPGA with it, which would wipe a design loaded over JTAG |
+| `CRESET_N` | microcontroller PA8 | kit J9.8 | 1.8 | instead of pin 13: the program restarts the FPGA with it whenever it goes on, which would wipe a design loaded over JTAG |
 
 **9. For the second eye**
 

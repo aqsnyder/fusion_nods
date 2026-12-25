@@ -880,7 +880,7 @@
 		)
 		(uuid "d6e206db-02f3-5cce-a675-4c6ed7c5e445")
 	)
-	(text "+0V85  Memory PHY, 0.853 V"
+	(text "+0V85  Memory PHY, 0.859 V"
 		(exclude_from_sim no)
 		(at 215.36 39.7 0)
 		(effects
@@ -891,7 +891,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "acea4891-793b-5d0d-b535-853b2ba754c9")
+		(uuid "d258401c-f563-5dcb-8e0a-d722e5bc995f")
 	)
 	(text "+1V8  FPGA I/O, flash, LPDDR4 VDD1"
 		(exclude_from_sim no)
@@ -8072,7 +8072,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "42k2"
+		(property "Value" "43k2"
 			(at 260.35 108.596 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8116,7 +8116,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF4222X"
+		(property "MPN" "ERJ-2RKF4322X"
 			(at 260.35 106.68 0)
 			(hide yes)
 			(show_name no)

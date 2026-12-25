@@ -121,13 +121,13 @@ turning when all the wobbling of a head is averaged out must be the sensor's own
 ## How it was tried
 
 There are three simulated goggles, each with its cameras, screens, thermal core, lights, battery, motion sensor and a wearer's head. They complain when something is done to a part that its maker doesn't
-allow, such as a supply taken away too early. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf).
+allow, such as a supply taken away too early. For the cameras that is Sony's [data sheet](https://dl.khadas.com/products/add-ons/cameras/imx585/datasheet/imx585-datasheet.pdf), for the FPGA [Efinix's](https://www.efinixinc.com/docs/titanium180-ds-v3.8.pdf).
 
 | Simulated goggle | What it is for |
 |---|---|
 | The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
-| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,559 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *2 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
-| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,559 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
+| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,554 things happen. Signals agree within *0.01 ms*, messages to cameras and screens within *1 ms*, and so do all 24,402 words of the FPGA's tables. From the pictures the FPGA reads that the cameras do what they were told |
+| The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,554 things happen, never more than *6 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
 The version for the [bench](bench.md#what-is-different-from-the-goggle), where the chip sits on a bought board without a battery and with one eye, runs in the third: from its first start to an update.
@@ -154,6 +154,8 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - Whatever stood at the USB-C socket was led to the thermal core's own USB pin. That takes 5.25 V, and a USB-C charger may give 5.5.
 - The thermal core's pictures were wanted at the very moment that its maker names, and he says *about*. One that came a few µs later would have left gaps in the heat. Now the goggle measures it.
 - After a loose cable the heat could stay out of step until the next start: the core's answer to a question from before it stopped was taken for its answer to the new one.
+- The FPGA began to load while its supplies were still rising. Efinix wants them to stand for 4.5 ms first. The loader had the same fault, and that one stays in a goggle for good. Now both wait (D-106).
+- The thermal core was switched on only after the FPGA had loaded. Until then that pulls all of its lines up, and so into a core without supply. Now the core comes first (D-104).
 - One wrong bit in what the goggle says of itself stopped an update for good.
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.
