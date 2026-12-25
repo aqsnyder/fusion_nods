@@ -231,6 +231,11 @@ struct Micro {
     return mode(port, n) == 2 && (gpio(port, (uint32_t)offsetof(GPIO_TypeDef, AFR) + (n > 7 ? 4 : 0)) >> n % 8 * 4 & 15) == function;
   }
   bool open_drain(int port, int n) { return gpio(port, offsetof(GPIO_TypeDef, OTYPER)) >> n & 1; }
+  int jtag_up() {                                       // how many of the four lines to the FPGA's JTAG are pulled up
+    int up = 0;
+    for (auto [port, n] : std::initializer_list<std::pair<int, int>>{{A, 15}, {B, 3}, {B, 4}, {B, 5}}) up += mode(port, n) == 0 && (gpio(port, offsetof(GPIO_TypeDef, PUPDR)) >> 2 * n & 3) == 1;
+    return up;
+  }
   bool fpga_selected = false, imu_selected = false, imu_first = false;
   void outputs() {
     static const int outs[PORT_OUTS][2] = {{C, 4}, {C, 10}, {C, 11}, {B, 6}, {A, 8}, {B, 2}, {B, 9}};       // as enum port_out
@@ -240,7 +245,9 @@ struct Micro {
       if (i == CRESET_N && mode(port, n) == 1 && !open_drain(port, n)) bad("CRESET_N is driven high, and its line knows only 1.8 V");
       if (on == w.pin[i]) continue;
       if (i == PWR_EN && !on) fed("PWR_EN falls");
+      if (i == CRESET_N && on && w.good() && jtag_up() != 4) bad("the FPGA is let go, and not all of its JTAG lines are pulled up");
       port_set((enum port_out)i, on);
+      if (i == PWR_EN) w.by_loader = reg[0xe000ed08] <= FLASH_AT;                    // no program has taken over yet
       plan();
     }
     if (!w.good()) fed("a pin changed");
@@ -255,7 +262,8 @@ struct Micro {
     imu_selected = m;
   }
   void fed(const char *when) {
-    if (high(A, 4) || high(A, 5) || high(A, 7) || high(A, 9) || leads(A, 9, 7)) bad("the FPGA is fed through its pins while it has no supply (%s)", when);
+    if (w.bought) return;                               // the kit has supplies of its own
+    if (high(A, 4) || high(A, 5) || high(A, 7) || high(A, 9) || leads(A, 9, 7) || jtag_up()) bad("the FPGA is fed through its pins while it has no supply (%s)", when);
   }
 
   // ---- clocks ----

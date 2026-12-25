@@ -130,8 +130,16 @@ static void lines_to_fpga(bool on) {
     pin(GPIOA, 9, on ? OTHER : OUT, 7, NO);
 }
 
+/* Efinix wants the four lines of its JTAG pulled up from outside (data sheet v3.8, table 111). On board A nothing else hangs on them, so the 25 to 55 kohm in
+ * this chip do it, as long as the FPGA may work. TMS is high like that, and the FPGA's test logic rests. An analogue pin has no such resistor */
+static void jtag_rests(bool on) {
+    pin(GPIOA, 15, on ? IN : ANALOG, 0, on ? UP : NO);
+    for (int n = 3; n < 6; n++) pin(GPIOB, n, on ? IN : ANALOG, 0, on ? UP : NO);
+}
+
 void port_set(enum port_out what, bool on) {
     if (what == PWR_EN && !on) lines_to_fpga(false);
+    if (what == CRESET_N) jtag_rests(on);
     level(outs[what].port, outs[what].n, on);
 }
 
@@ -470,14 +478,14 @@ void board_start(void) {
     say_begins();
     time_begins();
 
-    /* What isn't named here stays as it is after a reset, an analogue input: also the four lines to the FPGA's JTAG, once they are set free */
+    /* What isn't named here stays as it is after a reset, an analogue input */
     GPIOA->OTYPER |= 1 << 8;
     GPIOB->OTYPER |= 1 << 7;
     GPIOC->OTYPER |= 1 << 6;
     GPIOA->OSPEEDR |= 2 << 2 * 5 | 2 << 2 * 7;
     GPIOB->OSPEEDR |= 1 << 2 * 13 | 1 << 2 * 15;
     for (int i = 0; i < PORT_OUTS; i++) {
-        level(outs[i].port, outs[i].n, i == CRESET_N);
+        level(outs[i].port, outs[i].n, false);
         pin(outs[i].port, outs[i].n, OUT, 0, NO);
     }
     lines_to_fpga(false);
@@ -497,8 +505,7 @@ void board_start(void) {
     pin(GPIOC, 6, OTHER, 8, NO);
     for (int n = 13; n < 16; n++) pin(GPIOC, n, IN, 0, UP);
     pin(GPIOF, 0, IN, 0, NO);
-    pin(GPIOA, 15, ANALOG, 0, NO);
-    for (int n = 3; n < 6; n++) pin(GPIOB, n, ANALOG, 0, NO);
+    jtag_rests(false);                          /* after a reset two of them are this chip's own debug pins and pulled up */
 
     TIM3->ARR = 2000 - 1;                       /* 85 kHz */
     TIM3->CCMR2 = 6 << TIM_CCMR2_OC3M_Pos | 6 << TIM_CCMR2_OC4M_Pos | TIM_CCMR2_OC3PE | TIM_CCMR2_OC4PE;

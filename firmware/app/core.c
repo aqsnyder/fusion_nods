@@ -84,9 +84,15 @@ static void now(int s) {
     since = port_now();
 }
 
+static void forget(void) {                      /* what belongs to the time before it was switched off */
+    flattens = shutter = leads = false;
+    astray = torn = 0;
+}
+
 void core_start(void) {
     failures = 0;
     stops = wished = false;
+    forget();
     if (!takes) takes = moved(unit->heat_takes, 0);
     fpga_set(FPGA_HEAT_AT, moved(due(), -(int32_t)takes));
     port_set(CORE_EN, true);
@@ -95,10 +101,9 @@ void core_start(void) {
 
 static void down(void) {                        /* its lines first, then its supply */
     fpga_change(FPGA_CTRL, CTRL_CORE, 0);
-    port_set(USB_SEL, leads = false);
+    port_set(USB_SEL, false);
     port_set(CORE_EN, false);
-    flattens = shutter = false;
-    astray = torn = 0;
+    forget();
     now(FALLS);
 }
 

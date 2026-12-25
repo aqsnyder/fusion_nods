@@ -4,7 +4,7 @@
 
 #include <stdbool.h>
 
-void core_start(void);                          /* before the picture's clock runs, so that the core's sync is in its place at once */
+void core_start(void);                          /* before the picture's clock runs, so that the core's sync is in its place at once. Its supply is on by then (goggle.c) */
 void core_poll(void);
 void core_flat(void);                           /* the wearer asks for a flat field now */
 void core_may_freeze(bool may);                 /* false while aiming: it waits until later */
