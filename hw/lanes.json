@@ -1,0 +1,258 @@
+{
+ "made_by": "hw/tools/lanes.py, on kicad-physics's field solver",
+ "files": {
+  "lanes.toml": "7f9e9198d7abe453f71a50bb7df9395ce4ca7fda58fe2f6d11a1aa0b80eca76e",
+  "camera-flex.kicad_pcb": "05b07dde121e2ff4a40eb3bf2e97bf50618da7bbc46f02be3a0e0341a53af67c",
+  "display-board.kicad_pcb": "0e35ff594445f8fa88a1898225ff4f03cb10f1e32c099e8d782c79b2cb5fb17a",
+  "main-board.kicad_pcb": "7b36741a2d7611da7c21e11dec86b40340847a47c42fbea42f4ac81a7af4c460",
+  "sensor-board.kicad_pcb": "8d1f588fda0107d4901ae8170fa54ed860e4f6ffa813a562b1c0db5e91830b1f"
+ },
+ "links": [
+  {
+   "name": "Left camera",
+   "status": "ok",
+   "Mbps": 1782,
+   "bit_ps": 561.2,
+   "limit_ps": 56.1,
+   "worst_ps": 28.1,
+   "worst_p_to_n_ps": 2.9,
+   "lanes": [
+    {
+     "lane": "CLK",
+     "to_clock_ps": 0.0,
+     "p_to_n_ps": -2.9,
+     "mm_on_boards": 78.0
+    },
+    {
+     "lane": "D0",
+     "to_clock_ps": -28.1,
+     "p_to_n_ps": 1.7,
+     "mm_on_boards": 74.1
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": -7.0,
+     "p_to_n_ps": 0.2,
+     "mm_on_boards": 77.9
+    },
+    {
+     "lane": "D2",
+     "to_clock_ps": -15.9,
+     "p_to_n_ps": -0.2,
+     "mm_on_boards": 78.2
+    },
+    {
+     "lane": "D3",
+     "to_clock_ps": 15.2,
+     "p_to_n_ps": -1.0,
+     "mm_on_boards": 87.8
+    }
+   ]
+  },
+  {
+   "name": "Right camera",
+   "status": "ok",
+   "Mbps": 1782,
+   "bit_ps": 561.2,
+   "limit_ps": 56.1,
+   "worst_ps": 33.8,
+   "worst_p_to_n_ps": 10.6,
+   "lanes": [
+    {
+     "lane": "CLK",
+     "to_clock_ps": 0.0,
+     "p_to_n_ps": -10.6,
+     "mm_on_boards": 73.6
+    },
+    {
+     "lane": "D0",
+     "to_clock_ps": -3.5,
+     "p_to_n_ps": -2.2,
+     "mm_on_boards": 73.4
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": -10.1,
+     "p_to_n_ps": -5.3,
+     "mm_on_boards": 72.0
+    },
+    {
+     "lane": "D2",
+     "to_clock_ps": 33.8,
+     "p_to_n_ps": -4.6,
+     "mm_on_boards": 79.0
+    },
+    {
+     "lane": "D3",
+     "to_clock_ps": 17.2,
+     "p_to_n_ps": 4.2,
+     "mm_on_boards": 75.7
+    }
+   ]
+  },
+  {
+   "name": "Left screen, port 1",
+   "status": "ok",
+   "Mbps": 900,
+   "bit_ps": 1111.1,
+   "limit_ps": 111.1,
+   "worst_ps": 63.5,
+   "worst_p_to_n_ps": 34.4,
+   "lanes": [
+    {
+     "lane": "CLK",
+     "to_clock_ps": 0.0,
+     "p_to_n_ps": 33.0,
+     "mm_on_boards": 60.6
+    },
+    {
+     "lane": "D0",
+     "to_clock_ps": -25.1,
+     "p_to_n_ps": -34.4,
+     "mm_on_boards": 56.7
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": -49.6,
+     "p_to_n_ps": -0.6,
+     "mm_on_boards": 60.8
+    },
+    {
+     "lane": "D2",
+     "to_clock_ps": 63.5,
+     "p_to_n_ps": 27.1,
+     "mm_on_boards": 73.1
+    },
+    {
+     "lane": "D3",
+     "to_clock_ps": -38.3,
+     "p_to_n_ps": -4.5,
+     "mm_on_boards": 54.7
+    }
+   ]
+  },
+  {
+   "name": "Left screen, port 2",
+   "status": "ok",
+   "Mbps": 900,
+   "bit_ps": 1111.1,
+   "limit_ps": 111.1,
+   "worst_ps": 75.6,
+   "worst_p_to_n_ps": 37.6,
+   "lanes": [
+    {
+     "lane": "CLK",
+     "to_clock_ps": 0.0,
+     "p_to_n_ps": -27.3,
+     "mm_on_boards": 65.8
+    },
+    {
+     "lane": "D0",
+     "to_clock_ps": -63.2,
+     "p_to_n_ps": 30.9,
+     "mm_on_boards": 56.2
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": -0.6,
+     "p_to_n_ps": -4.1,
+     "mm_on_boards": 65.9
+    },
+    {
+     "lane": "D2",
+     "to_clock_ps": -12.2,
+     "p_to_n_ps": -37.6,
+     "mm_on_boards": 72.3
+    },
+    {
+     "lane": "D3",
+     "to_clock_ps": -75.6,
+     "p_to_n_ps": -32.8,
+     "mm_on_boards": 54.3
+    }
+   ]
+  },
+  {
+   "name": "Right screen, port 1",
+   "status": "ok",
+   "Mbps": 900,
+   "bit_ps": 1111.1,
+   "limit_ps": 111.1,
+   "worst_ps": 67.9,
+   "worst_p_to_n_ps": 33.2,
+   "lanes": [
+    {
+     "lane": "CLK",
+     "to_clock_ps": 0.0,
+     "p_to_n_ps": 33.2,
+     "mm_on_boards": 54.8
+    },
+    {
+     "lane": "D0",
+     "to_clock_ps": 16.2,
+     "p_to_n_ps": -27.2,
+     "mm_on_boards": 50.7
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": -1.1,
+     "p_to_n_ps": 3.9,
+     "mm_on_boards": 48.1
+    },
+    {
+     "lane": "D2",
+     "to_clock_ps": -1.5,
+     "p_to_n_ps": 32.3,
+     "mm_on_boards": 48.0
+    },
+    {
+     "lane": "D3",
+     "to_clock_ps": 67.9,
+     "p_to_n_ps": -2.6,
+     "mm_on_boards": 58.5
+    }
+   ]
+  },
+  {
+   "name": "Right screen, port 2",
+   "status": "ok",
+   "Mbps": 900,
+   "bit_ps": 1111.1,
+   "limit_ps": 111.1,
+   "worst_ps": 42.6,
+   "worst_p_to_n_ps": 34.8,
+   "lanes": [
+    {
+     "lane": "CLK",
+     "to_clock_ps": 0.0,
+     "p_to_n_ps": -34.7,
+     "mm_on_boards": 44.0
+    },
+    {
+     "lane": "D0",
+     "to_clock_ps": 29.8,
+     "p_to_n_ps": 34.5,
+     "mm_on_boards": 48.5
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": 4.8,
+     "p_to_n_ps": 1.5,
+     "mm_on_boards": 44.8
+    },
+    {
+     "lane": "D2",
+     "to_clock_ps": -14.7,
+     "p_to_n_ps": -32.3,
+     "mm_on_boards": 41.6
+    },
+    {
+     "lane": "D3",
+     "to_clock_ps": 42.6,
+     "p_to_n_ps": -34.8,
+     "mm_on_boards": 50.4
+    }
+   ]
+  }
+ ]
+}
