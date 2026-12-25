@@ -52,7 +52,7 @@ XD1 n_CAM_EN n_Regulators_EN_1V1 BAT54
 XD2 n_Regulators_EN_3V3 n_CAM_EN BAT54
 RFB1 n_3V8 n_Regulators_VIN_3V3A 0.03
 LL1 n_Regulators_SW_1V1 n_1V1 4.7e-07
-RR10 n_CAM_EN 0 100000
+RR10 n_CAM_EN 0 2200
 RR11 n_CAM_EN n_Regulators_EN_1V1 82000
 RR12 n_CAM_EN n_Regulators_EN_1V8 47000
 RR13 n_Regulators_EN_1V8 n_Regulators_EN_3V3 100000

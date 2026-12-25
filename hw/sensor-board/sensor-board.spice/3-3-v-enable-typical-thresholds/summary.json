@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-24T22:26:40Z",
+ "generated": "2026-12-25T05:51:03Z",
  "schematic": {
   "file": "sensor-board.kicad_sch",
-  "sha256": "7f11c9314a40f512ee123c4d2bb7a34e7c25161605df9fd8bbd7550550a8b316",
+  "sha256": "af6a4d2665c8ba70a75deedeccb6f1d4bb9de553ead2e1188e47411a24a0c04e",
   "files": [
    "sensor-board.kicad_sch",
    "supplies.kicad_sch",
@@ -19,8 +19,8 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "b936e04bcacf6e80eccbf97b8328b6cbf3e48ac1",
-   "dirty": false
+   "commit": "a048df5f551408d9882a4c9d3a3ded18c23a1c33",
+   "dirty": true
   }
  },
  "sidecar": {
@@ -137,7 +137,7 @@
      "from": 0.0035,
      "to": 0.34,
      "min": 1.04,
-     "value": 1.09399832,
+     "value": 1.0939981,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -189,7 +189,7 @@
      "measure": "max",
      "from": 0.322,
      "max": 0.33,
-     "value": 0.213483868,
+     "value": 0.211314815,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -199,7 +199,7 @@
      "measure": "max",
      "from": 0.345,
      "max": 0.18,
-     "value": 3.01492486e-17,
+     "value": 2.41908991e-17,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -209,7 +209,7 @@
      "measure": "max",
      "from": 0.501,
      "max": 0.11,
-     "value": 1.12302507e-17,
+     "value": 1.1235262e-17,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -218,7 +218,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-24T11:04:09Z",
+  "record": "2026-12-25T05:36:15Z",
   "changed": [
    "the schematic"
   ],

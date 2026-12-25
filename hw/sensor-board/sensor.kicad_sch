@@ -4927,7 +4927,7 @@
 		(uuid "005a7d2d-53d8-5f1e-a826-e2fde1eb8a6d")
 	)
 	(rectangle
-		(start 20.32 182.88)
+		(start 213.36 182.88)
 		(end 314.96 233.68)
 		(stroke
 			(width 0.2)
@@ -4937,7 +4937,20 @@
 		(fill
 			(type none)
 		)
-		(uuid "ab3941d8-a156-52d1-bd16-c50473a82e84")
+		(uuid "8b74378e-1758-590f-9b18-065082c307a4")
+	)
+	(rectangle
+		(start 20.32 182.88)
+		(end 203.2 233.68)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "0ea02887-727e-5740-a4d1-7c304ec8cac9")
 	)
 	(text "CAMERA FLEX TO BOARD A"
 		(exclude_from_sim no)
@@ -5024,6 +5037,31 @@
 			(justify left top)
 		)
 		(uuid "fc5b30bf-4349-5ee0-bf63-03545138a784")
+	)
+	(text "HELD LOW WHILE THE FPGA LOADS"
+		(exclude_from_sim no)
+		(at 215.36 184.48 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "89d5d892-f303-5a67-a429-cb217724ee9a")
+	)
+	(text "Until then it pulls each line up, 18 to 47 k: 0.21 V at most here. R10 is for CAM_EN"
+		(exclude_from_sim no)
+		(at 215.36 187.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 96 96 96 1)
+			)
+			(justify left top)
+		)
+		(uuid "80aecf65-c971-51ef-85c4-c67a597752fb")
 	)
 	(text "MOUNTING AND FIDUCIALS"
 		(exclude_from_sim no)
@@ -5915,6 +5953,26 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 215.9) (xy 246.38 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e43b733a-7bbc-5282-b5af-699088114736")
+	)
+	(wire
+		(pts
+			(xy 241.3 198.12) (xy 246.38 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63b479cd-221c-5034-96b2-82b66685e679")
+	)
+	(wire
+		(pts
 			(xy 243.84 144.78) (xy 243.84 147.32)
 		)
 		(stroke
@@ -5932,6 +5990,26 @@
 			(type default)
 		)
 		(uuid "6d799572-61f5-55dc-a404-973679566f87")
+	)
+	(wire
+		(pts
+			(xy 246.38 198.12) (xy 246.38 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad6c8cf9-7b17-5277-a31b-09ba54c7df0a")
+	)
+	(wire
+		(pts
+			(xy 246.38 215.9) (xy 246.38 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9c6db02-3ad5-51df-a772-df4997dd8061")
 	)
 	(wire
 		(pts
@@ -6055,23 +6133,43 @@
 	)
 	(wire
 		(pts
-			(xy 292.1 147.32) (xy 297.18 147.32)
+			(xy 276.86 215.9) (xy 292.1 215.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1d3d0a17-9a14-5901-81ea-c2a96d6119e5")
+		(uuid "c49836ae-f729-5cb7-a4bb-9c87917493a6")
 	)
 	(wire
 		(pts
-			(xy 297.18 147.32) (xy 297.18 148.59)
+			(xy 287.02 198.12) (xy 292.1 198.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "def46a77-b959-5856-9f69-20fc11a0aaca")
+		(uuid "e726d89e-0c49-5edb-bde7-b636292b523c")
+	)
+	(wire
+		(pts
+			(xy 292.1 198.12) (xy 292.1 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c5b9277-f8f7-5add-82aa-8c07a467f709")
+	)
+	(wire
+		(pts
+			(xy 292.1 215.9) (xy 292.1 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe5e0599-6009-5557-9369-1876d03b8ae1")
 	)
 	(label "SEN_XVS"
 		(at 205.74 71.12 180)
@@ -6132,6 +6230,26 @@
 			(justify left bottom)
 		)
 		(uuid "70484f9a-7d4c-56db-a29b-de50a1b06fcf")
+	)
+	(label "SEN_XVS"
+		(at 231.14 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "36e7b573-485c-5e3c-895a-a4e4905f3542")
+	)
+	(label "SEN_XHS"
+		(at 276.86 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a9434d9-b0aa-51d7-8b96-c6c28b179da6")
 	)
 	(global_label "CSI_D0_N"
 		(shape input)
@@ -6940,16 +7058,39 @@
 	)
 	(global_label "CAM_XCLR"
 		(shape input)
-		(at 292.1 147.32 180)
+		(at 241.3 198.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "83602e5b-21dc-5d48-924c-199413b18320")
+		(uuid "013d1aed-bc79-58e1-af91-6baf432654f9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 147.32 180)
+			(at 241.3 198.12 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "CAM_INCK"
+		(shape input)
+		(at 287.02 198.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7d9d7179-ae1b-5129-b338-c5ef243bfd6c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 287.02 198.12 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10192,7 +10333,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 297.18 152.4 0)
+		(at 246.38 203.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10202,7 +10343,7 @@
 		(dnp no)
 		(uuid "fee969e6-6abc-5d72-9a8d-1753e80cbda9")
 		(property "Reference" "R7"
-			(at 299.466 151.13 0)
+			(at 248.666 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10212,8 +10353,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 299.466 153.67 0)
+		(property "Value" "2k2"
+			(at 248.666 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10224,7 +10365,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 297.18 152.4 0)
+			(at 246.38 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10235,7 +10376,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 152.4 0)
+			(at 246.38 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10246,7 +10387,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 297.18 152.4 0)
+			(at 246.38 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10256,8 +10397,8 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF1002X"
-			(at 297.18 152.4 0)
+		(property "MPN" "ERJ-2RKF2201X"
+			(at 246.38 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10268,7 +10409,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 297.18 152.4 0)
+			(at 246.38 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10295,7 +10436,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 297.18 156.21 0)
+		(at 246.38 207.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10305,7 +10446,7 @@
 		(dnp no)
 		(uuid "429553a6-40c3-5258-8938-7ecfac499a46")
 		(property "Reference" "#PWR3022"
-			(at 297.18 156.21 0)
+			(at 246.38 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10316,7 +10457,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 297.18 159.35 0)
+			(at 246.38 210.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10328,7 +10469,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 297.18 156.21 0)
+			(at 246.38 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10339,7 +10480,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 156.21 0)
+			(at 246.38 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10350,7 +10491,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 297.18 156.21 0)
+			(at 246.38 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10367,6 +10508,552 @@
 			(project "sensor-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
 					(reference "#PWR3022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 292.1 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8cf566d3-c712-5d03-ab4d-37bdedeb8845")
+		(property "Reference" "R16"
+			(at 294.386 201.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 294.386 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 292.1 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 292.1 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-2RKF2201X"
+			(at 292.1 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 292.1 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a63965e4-adcb-5b05-92f6-f6b08667e210")
+		)
+		(pin "2"
+			(uuid "9e7d9e59-7c56-5b55-b2f7-032592fbde67")
+		)
+		(instances
+			(project "sensor-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 207.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "56b5f234-37bd-5385-a5e5-5b2d9014b1f2")
+		(property "Reference" "#PWR3023"
+			(at 292.1 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 210.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 292.1 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "03849f89-1e0e-50e6-aa53-96b76ce9bb03")
+		)
+		(instances
+			(project "sensor-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
+					(reference "#PWR3023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 246.38 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f5396100-16ca-5554-819b-8eb6e71c6599")
+		(property "Reference" "R17"
+			(at 248.666 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 248.666 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 246.38 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 246.38 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-2RKF2201X"
+			(at 246.38 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 246.38 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c5d4dd9-7224-53ed-b178-abb3b1fa881b")
+		)
+		(pin "2"
+			(uuid "52b0962d-e200-569f-9323-f24ab5a54808")
+		)
+		(instances
+			(project "sensor-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 246.38 224.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bbdb73e8-acfd-518c-9edf-200ba54dc5d5")
+		(property "Reference" "#PWR3024"
+			(at 246.38 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 246.38 227.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 246.38 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c46f6f0-ce81-581c-b40e-2abe1a6f77f0")
+		)
+		(instances
+			(project "sensor-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
+					(reference "#PWR3024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 292.1 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1a85e008-4a54-51eb-af63-ae377e80ddfb")
+		(property "Reference" "R18"
+			(at 294.386 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 294.386 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 292.1 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 292.1 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ERJ-2RKF2201X"
+			(at 292.1 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 292.1 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8bcc6430-a73d-503a-acaf-9fa1b13621a3")
+		)
+		(pin "2"
+			(uuid "2127b2b7-e24c-5c1f-94c3-28645b5c496d")
+		)
+		(instances
+			(project "sensor-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 224.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "65e8061d-8461-5457-8132-7ef75a853745")
+		(property "Reference" "#PWR3025"
+			(at 292.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 227.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 292.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "743cf28d-741d-5c0e-ac74-e575790fbd5a")
+		)
+		(instances
+			(project "sensor-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
+					(reference "#PWR3025")
 					(unit 1)
 				)
 			)
@@ -10460,8 +11147,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "56b5f234-37bd-5385-a5e5-5b2d9014b1f2")
-		(property "Reference" "#PWR3023"
+		(uuid "bc28dd52-ece2-5f52-9d74-f10be5b2c995")
+		(property "Reference" "#PWR3026"
 			(at 35.56 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -10518,12 +11205,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "03849f89-1e0e-50e6-aa53-96b76ce9bb03")
+			(uuid "0d5842d3-da0f-5cde-9352-02872199cb57")
 		)
 		(instances
 			(project "sensor-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
-					(reference "#PWR3023")
+					(reference "#PWR3026")
 					(unit 1)
 				)
 			)
@@ -10617,8 +11304,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bbdb73e8-acfd-518c-9edf-200ba54dc5d5")
-		(property "Reference" "#PWR3024"
+		(uuid "bd401dfa-8c5d-5262-93b8-da7db6222dc6")
+		(property "Reference" "#PWR3027"
 			(at 55.88 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -10675,12 +11362,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c46f6f0-ce81-581c-b40e-2abe1a6f77f0")
+			(uuid "6798081c-b719-5906-8287-32e2f1790b28")
 		)
 		(instances
 			(project "sensor-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
-					(reference "#PWR3024")
+					(reference "#PWR3027")
 					(unit 1)
 				)
 			)
@@ -10774,8 +11461,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "65e8061d-8461-5457-8132-7ef75a853745")
-		(property "Reference" "#PWR3025"
+		(uuid "d3e7f8ca-37be-565d-9c69-e8c30830db1d")
+		(property "Reference" "#PWR3028"
 			(at 76.2 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -10832,12 +11519,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "743cf28d-741d-5c0e-ac74-e575790fbd5a")
+			(uuid "6b9b4edb-c421-56cc-9264-0d5f22326037")
 		)
 		(instances
 			(project "sensor-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
-					(reference "#PWR3025")
+					(reference "#PWR3028")
 					(unit 1)
 				)
 			)
@@ -10931,8 +11618,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bc28dd52-ece2-5f52-9d74-f10be5b2c995")
-		(property "Reference" "#PWR3026"
+		(uuid "34c7c041-010a-5525-bd03-8b7e249bb6b2")
+		(property "Reference" "#PWR3029"
 			(at 96.52 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -10989,12 +11676,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d5842d3-da0f-5cde-9352-02872199cb57")
+			(uuid "619f603f-6556-5cf0-9c88-44e10cf7a911")
 		)
 		(instances
 			(project "sensor-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/b4c9f96a-b26f-56b4-a133-cf03ecd424a5"
-					(reference "#PWR3026")
+					(reference "#PWR3029")
 					(unit 1)
 				)
 			)
@@ -11002,7 +11689,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 142.24 208.28 0)
+		(at 129.54 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11012,7 +11699,7 @@
 		(dnp no)
 		(uuid "f038e935-b19b-5823-9161-f8d98d0b96b4")
 		(property "Reference" "FID1"
-			(at 142.24 203.81 0)
+			(at 129.54 203.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11023,7 +11710,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 142.24 206.11 0)
+			(at 129.54 206.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11034,7 +11721,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.5mm_Mask1mm"
-			(at 142.24 208.28 0)
+			(at 129.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11045,7 +11732,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 208.28 0)
+			(at 129.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11056,7 +11743,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 142.24 208.28 0)
+			(at 129.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11077,7 +11764,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 167.64 208.28 0)
+		(at 147.32 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11087,7 +11774,7 @@
 		(dnp no)
 		(uuid "377d7571-7c1e-5276-bc39-92068d72b86b")
 		(property "Reference" "FID2"
-			(at 167.64 203.81 0)
+			(at 147.32 203.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11098,7 +11785,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 167.64 206.11 0)
+			(at 147.32 206.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11109,7 +11796,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.5mm_Mask1mm"
-			(at 167.64 208.28 0)
+			(at 147.32 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11120,7 +11807,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 208.28 0)
+			(at 147.32 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11131,7 +11818,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 167.64 208.28 0)
+			(at 147.32 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11152,7 +11839,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 193.04 208.28 0)
+		(at 165.1 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11162,7 +11849,7 @@
 		(dnp no)
 		(uuid "011d4de3-4595-506b-909a-519e56873dbc")
 		(property "Reference" "FID3"
-			(at 193.04 203.81 0)
+			(at 165.1 203.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11173,7 +11860,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 193.04 206.11 0)
+			(at 165.1 206.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11184,7 +11871,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.5mm_Mask1mm"
-			(at 193.04 208.28 0)
+			(at 165.1 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11195,7 +11882,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 208.28 0)
+			(at 165.1 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11206,7 +11893,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 193.04 208.28 0)
+			(at 165.1 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11227,7 +11914,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 218.44 208.28 0)
+		(at 182.88 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11237,7 +11924,7 @@
 		(dnp no)
 		(uuid "746b94ef-342a-5c46-904c-81b44d9ded6b")
 		(property "Reference" "FID4"
-			(at 218.44 203.81 0)
+			(at 182.88 203.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11248,7 +11935,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 218.44 206.11 0)
+			(at 182.88 206.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11259,7 +11946,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.5mm_Mask1mm"
-			(at 218.44 208.28 0)
+			(at 182.88 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11270,7 +11957,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 208.28 0)
+			(at 182.88 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11281,7 +11968,7 @@
 			)
 		)
 		(property "Description" "Fiducial Marker"
-			(at 218.44 208.28 0)
+			(at 182.88 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-23T09:50:46Z",
+ "generated": "2026-12-25T05:37:29Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036",
+  "sha256": "d4b46a5b0871ed06d7419e8d568d4bbf91a25ec5378271ad4dabe710b22675a5",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca",
-   "dirty": false
+   "commit": "b8ff9b3860dace7e258145ea2514a4277fadf3b7",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "sensor-board.physics.toml",
   "sha256": "6104a41b1046ebd7b6bc761ed0ade187b9b151c121b17e7f3f990060f0db88a7"
  },
- "command": "kicad-physics all sensor-board.kicad_pcb",
+ "command": "kicad-physics rails sensor-board.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -156,19 +156,19 @@
    "sources": [
     "L1:2"
    ],
-   "drop_mV": 0.55,
+   "drop_mV": 0.551,
    "loss_mW": 0.13,
-   "nodes": 5414,
+   "nodes": 5220,
    "loads": [
     {
      "pads": "U1:N6",
      "A": 0.06,
-     "drop_mV": 0.55
+     "drop_mV": 0.551
     },
     {
      "pads": "U1:L5",
      "A": 0.04,
-     "drop_mV": 0.511
+     "drop_mV": 0.512
     },
     {
      "pads": "U1:L6",
@@ -183,12 +183,12 @@
     {
      "pads": "U1:J1",
      "A": 0.03,
-     "drop_mV": 0.484
+     "drop_mV": 0.502
     },
     {
      "pads": "U1:J11",
      "A": 0.02,
-     "drop_mV": 0.362
+     "drop_mV": 0.363
     },
     {
      "pads": "U1:H11",
@@ -307,7 +307,7 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 0.589,
+    "drop_mV": 0.59,
     "moved_pct": 7.0
    },
    "notes": [
@@ -330,7 +330,7 @@
    ],
    "drop_mV": 0.609,
    "loss_mW": 0.1,
-   "nodes": 2029,
+   "nodes": 2037,
    "loads": [
     {
      "pads": "U1:D4",
@@ -345,7 +345,7 @@
     {
      "pads": "U1:J4",
      "A": 0.02,
-     "drop_mV": 0.597
+     "drop_mV": 0.596
     },
     {
      "pads": "U1:J8",
@@ -482,7 +482,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-23T09:32:09Z",
+  "record": "2026-12-23T09:50:46Z",
   "board_changed": true,
   "rails": [
    {

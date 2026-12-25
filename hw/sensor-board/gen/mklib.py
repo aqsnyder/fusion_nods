@@ -81,9 +81,9 @@ def symbol():
 def footprint():
     f = M.Fp('fn_sensors', FP,
              'Sony IMX585 LGA, 122 lands, 20.0 x 16.8 mm, 1.5 mm grid. Lands 0.9 mm round and four of 2.4 mm at the corners, '
-             'as on StarlightEye (MIT licence, Will Whang, https://github.com/will127534/StarlightEye), which is built and sold. '
-             'CHECK AGAINST SONY\'S PACKAGE DRAWING BEFORE AN ORDER. The optical centre is the package centre within 0.075 mm. '
-             '3D model: a 20 x 16.8 x 2.0 mm box, a stand-in', 'Sony IMX585 image sensor LGA 122')
+             'as on StarlightEye (MIT licence, Will Whang, https://github.com/will127534/StarlightEye), which is built and sold, '
+             'and in the package drawing of Sony\'s data sheet (page 54, compared 2026-12-24). The optical centre is the package centre '
+             'within 0.075 mm. 3D model: a 20 x 16.8 x 2.0 mm box, a stand-in. The real sensor is 2.62 +-0.2 mm high', 'Sony IMX585 image sensor LGA 122')
     f.header(-9.6, 9.6, DS)
     f.out[7] = f.out[7].replace('(layer "F.SilkS")', '(layer "F.SilkS")\n\t\t(hide yes)')
     for p in X.PIN:

@@ -10,7 +10,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | +1V1: buck to the sensor's far corner | `+1V1` | 0.276 | – | 0.6 | 0 | 5 | 0.10 | ok |
 | +3.3VA: LDO to the sensor | `+3.3VA` | 0.176 | – | 0.6 | 0 | 17 | 0.13 | ok |
 
-No rail has moved since the record of 2026-12-23 09:32 UTC (the board file has changed since).
+No rail has moved since the record of 2026-12-23 09:50 UTC (the board file has changed since).
 
 ## +3V8: flex to the buck and both LDOs
 
@@ -67,7 +67,7 @@ No rail has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | Peak current density | 5 A/mm² on F.Cu near (148.8, 100.8) mm, averaged over 0.5 mm |
 | Vias | 13 carry 1 % of the current or more; the largest carries 0.10 A at (133.70, 91.60) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 5414 nodes; on a 0.5 mm grid the drop is 0.59 mV (+7.0 %) |
+| Grid | 0.25 mm, 5220 nodes; on a 0.5 mm grid the drop is 0.59 mV (+7.0 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
@@ -75,7 +75,7 @@ No rail has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | `U1:L5` | 0.04 | 0.51 |
 | `U1:L6` | 0.04 | 0.50 |
 | `U1:L7` | 0.04 | 0.48 |
-| `U1:J1` | 0.03 | 0.48 |
+| `U1:J1` | 0.03 | 0.50 |
 | `U1:J11` | 0.02 | 0.36 |
 | `U1:H11` | 0.02 | 0.34 |
 | `U1:C11` | 0.01 | 0.11 |
@@ -108,7 +108,7 @@ No rail has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 | Peak current density | 17 A/mm² on B.Cu near (130.2, 100.8) mm, averaged over 0.5 mm |
 | Vias | 11 carry 1 % of the current or more; the largest carries 0.13 A at (130.56, 100.75) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 2029 nodes; on a 0.5 mm grid the drop is 0.64 mV (+5.4 %) |
+| Grid | 0.25 mm, 2037 nodes; on a 0.5 mm grid the drop is 0.64 mV (+5.4 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
@@ -137,11 +137,11 @@ No rail has moved since the record of 2026-12-23 09:32 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `2db4c471ad941cb4d9b1b48897f6c83b57cd0935a2149e5d6290cf41525be036` |
-| Board commit | `d1dfba15d9682defbc3a4ffadb33633ae7d8e6ca` |
+| Board checksum (SHA-256) | `d4b46a5b0871ed06d7419e8d568d4bbf91a25ec5378271ad4dabe710b22675a5` |
+| Board commit | `b8ff9b3860dace7e258145ea2514a4277fadf3b7`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `6104a41b1046ebd7…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics all sensor-board.kicad_pcb` |
-| Run at | 2026-12-23 09:50:46 UTC |
+| Command | `kicad-physics rails sensor-board.kicad_pcb` |
+| Run at | 2026-12-25 05:37:29 UTC |
