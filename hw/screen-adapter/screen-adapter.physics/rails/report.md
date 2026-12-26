@@ -13,9 +13,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | GND: the cable's shell back to the bench supply | `GND` | 0.6 | 0.36 | 0.2 | 0 | 4 | 0.05 | ok |
 | +3V3: the kit's pin 1 to the 1.8 V regulator | `+3V3` | 0.02 | 30.92 | 0.6 | 0 | 2 | 0.02 | ok |
 
-Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
-
-- GND: the cable's shell back to the bench supply: drop 0.2 mV, was 0.1 (+50 %)
+No rail has moved since the record of 2026-12-26 08:55 UTC (the board file has changed since).
 
 ## VEXT: header of the bench supply to the source jumper
 
@@ -112,9 +110,9 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 | Drop | 0.22 mV |
 | Heat in the copper | 0.1 mW |
 | Peak current density | 4 A/mm² on F.Cu near (121.2, 84.2) mm, averaged over 0.5 mm |
-| Vias | 30 carry 1 % of the current or more; the largest carries 0.05 A at (130.85, 88.50) mm |
+| Vias | 28 carry 1 % of the current or more; the largest carries 0.05 A at (130.85, 88.50) mm |
 | Copper taken at | 45 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 52208 nodes; on a 0.5 mm grid the drop is 0.21 mV (-1.5 %) |
+| Grid | 0.25 mm, 52230 nodes; on a 0.5 mm grid the drop is 0.21 mV (-1.5 %) |
 
 | How the current divides between the pads it leaves at | A |
 |---|---|
@@ -146,7 +144,7 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 | Peak current density | 2 A/mm² on F.Cu near (132.2, 102.2) mm, averaged over 0.5 mm |
 | Vias | 1 carries 1 % of the current or more; the largest carries 0.02 A at (131.85, 102.10) mm |
 | Copper taken at | 45 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 371 nodes; on a 0.5 mm grid the drop is 0.61 mV (-0.7 %) |
+| Grid | 0.25 mm, 347 nodes; on a 0.5 mm grid the drop is 0.61 mV (-0.7 %) |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
@@ -157,14 +155,14 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d13fe00b6627ddf84bb0bb7946c6b244bab29a4e2c6914fa112f0d3ae9d6756c` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics rails screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 20:41:45 UTC |
+| Command | `kicad-physics all screen-adapter.kicad_pcb` |
+| Run at | 2026-12-26 10:20:32 UTC |
 
 ## Reader notes
 

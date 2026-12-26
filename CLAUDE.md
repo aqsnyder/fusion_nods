@@ -105,7 +105,8 @@ or older than the board. After new copper on board A, B, D or the camera flex ru
 lanes of cameras and screens over all boards. Record the results in a table in the board's README. The versions are pinned in
 `hw/requirements-tools.txt` and `hw/requirements-spice.txt`. Layers and copper weights come from `hw/tools/stackups.py`, never
 from KiCad's Board Setup (D-116). Where a fab's frame may hold a board stands in `hw/tools/tabs.py`; toolcheck says when a part or
-an outline has come in its way. What screws and posts touch stands in `hw/tools/screws.py` (D-118). How to run
+an outline has come in its way. What screws and posts touch stands in `hw/tools/screws.py` (D-118).
+Labels large enough for the fab, and no open via hole in a soldered pad: `hw/tools/labels.py`, `holes.py`; toolcheck asks all three. How to run
 KiCad and the tools in a cloud session: `hw/README.md`.
 
 Mechanics are in Onshape (link in `mechanical/README.md`). Board outlines and connector positions come from

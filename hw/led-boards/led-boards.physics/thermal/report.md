@@ -9,7 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | All three on without a pause, housing at 45 C | 45 | 1.5 | 55.4 | 10.4 | D1 on F.Cu | ok |
 | All the power as heat, housing at 45 C | 45 | 4.38 | 75.3 | 30.4 | D1 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-25 05:38 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-25 06:02 UTC (the board file has changed since).
 
 ## All three on without a pause, housing at 45 C
 
@@ -109,11 +109,11 @@ No heat case has moved since the record of 2026-12-25 05:38 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `led-boards.kicad_pcb` |
-| Board checksum (SHA-256) | `4480a1f25e994e25cf3746221db08062d55cb7d8314b41b0759fe60831a1db19` |
-| Board commit | `9bc8fa4a4ad00041738e79fbaf9682842fcdb75a`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `6b311e3978c618b6a615969794df0e770d43e757109c51d13c19e452b6350889` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `led-boards.physics.toml` (SHA-256 `eee665d3d48deaf0…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics thermal led-boards.kicad_pcb` |
-| Run at | 2026-12-25 06:02:03 UTC |
+| Command | `kicad-physics all led-boards.kicad_pcb` |
+| Run at | 2026-12-26 08:59:47 UTC |

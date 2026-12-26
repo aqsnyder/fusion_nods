@@ -12,7 +12,7 @@ spot board behind a 10 mm lens (LL-6, D-34). Board F drives them. One KiCad file
 | Size | Flood 7.4 x 7.9 mm, two needed. Spot 9.0 mm round with a 2.0 mm notch for its wires, one needed |
 | Build | One copper layer, 35 um, on a 1.0 mm aluminium core, black mask, lead-free HASL |
 | Fab profile | `jlcpcb-aluminium` (0.2 mm track and gap, 0.3 mm to the edge, no holes) |
-| Checks (2026-12-25) | ERC 0. DRC 0 with schematic parity. `fab.py verify` passes |
+| Checks (2026-12-26) | ERC 0. DRC 0 with schematic parity, no warnings. The signs at the wires are 1.0 mm high, as JLCPCB asks. `fab.py verify` passes |
 | LED pads | Pads, solder mask and paste after the drawing on page 12 of the [datasheet](https://look.ams-osram.com/m/1205c28e2c06128c/original/SFH-4715B.pdf), version 1.3. The middle pad is the anode |
 | kicad-physics, [records](led-boards.physics) | 0.9 mV at most lost in any track at 0.94 A. Temperature: see Heat below |
 | kicad-spice | Not needed: the three LEDs and the thermistor are part of [board F's simulation](../ui-board/README.md#simulation) |

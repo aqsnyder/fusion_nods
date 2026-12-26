@@ -26,24 +26,30 @@ python3 hw/tools/frontpages.py hw/display-board                   # the cover's 
 kicad-physics all hw/display-board/display-board.kicad_pcb
 ```
 
-`routes.txt` is the router's result and one more track of `+1V8`. The router joins a net once, as a tree, and so fed J2 the long way
-round, with 33 mV lost. The second way, from the via beside R30 to contact 56, brings that to 14 mV. As long as no part or hand-drawn track moves, it fits. After such a move, route again:
+`routes.txt` is the router's result and one more track of `+1V8`. The router joins a net once, as a tree, and so would feed J2 the long
+way round, with 33 mV lost. The second way, from the via that R30's track ends on to contact 56, brings that to 13 mV. As long as no part or
+hand-drawn track moves, it fits. After such a move, route again:
 
 ```bash
 g++ -O3 -march=native -o /tmp/work/route hw/display-board/gen/route.cpp
-/tmp/work/route 20 1.3 30 < /tmp/work/route.in > /tmp/work/route.out     # 4 minutes, must end with "0 open, 0 clashes"
+/tmp/work/route 30 1.3 30 < /tmp/work/route.in > /tmp/work/route.out     # 3 minutes, must end with "0 open, 0 clashes"
 ```
 
-For the second way of `+1V8`, then take out the router's own first via and start its track at the one beside R30, at 6.75, 2.85, because
-the two holes would be too close:
+Then the second way of `+1V8`:
 
 ```bash
-python3 hw/display-board/gen/add_track.py /tmp/work +1V8 0.2 3.0,-3.675 7.0,3.04 > /tmp/work/extra.in
+python3 hw/display-board/gen/add_track.py /tmp/work +1V8 0.2 3.0,-3.675 9.5,2.6 > /tmp/work/extra.in
 /tmp/work/route < /tmp/work/extra.in >> /tmp/work/route.out
 ```
 
 The router's result depends on its three settings (grudge, growth, ceiling). After a change that leaves clashes, try
-others, several at once.
+others, several at once; every tenth round it names the nets that still touch. Once nothing touches, it looks four times for a shorter
+way for each net. Together with a rule that keeps two holes of one net apart, that brought 1,261 pieces of track down to 752 here, and
+153 vias to 140.
+
+No via stands in a pad or beside one, where its hole would draw the solder in: `no_via_in_pads` keeps the router's away, and
+[`tools/holes.py`](../../tools/holes.py) looks at every one. On L3 the 5 V has to get from the right half of the board to the left by a
+way 0.6 mm wide. What must not cross it stands at the end of `write_route_input`; the rule check would find the net open.
 
 `finish` also tidies up. `one_hole` drops one of two holes of a net that stand closer than 0.28 mm, where the router changed layer twice,
 and joins their tracks. `idle_vias` takes out hand-drawn vias that the routes left with copper on one layer only.

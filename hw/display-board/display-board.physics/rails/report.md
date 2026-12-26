@@ -7,14 +7,20 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
 | +5V_IN: J1's three contacts to U10 | `+5V_IN` | 0.56 | 2.27 | 1.3 | 1 | 37 | – | ok |
-| +5V: U10 to the three converters | `+5V` | 0.56 | – | 2.1 | 1 | 21 | 0.18 | ok |
-| +5V: the store to the three converters, after a plug is pulled | `+5V` | 0.56 | – | 2.1 | 1 | 11 | 0.11 | ok |
-| VPOS: U3 to the 5.9 V regulator | `VPOS` | 0.18 | 67.05 | 12.1 | 2 | 19 | 0.18 | ok |
-| AVDD: U4 to the screen connector | `AVDD` | 0.18 | – | 12.3 | 2 | 33 | 0.18 | ok |
-| AVEE: U7 to the screen connector | `AVEE` | 0.18 | – | 5.9 | 1 | 30 | 0.07 | ok |
-| +1V8: L1 to the screen connector | `+1V8` | 0.2 | – | 18.1 | 4 | 40 | 0.11 | ok |
+| +5V: U10 to the three converters | `+5V` | 0.56 | – | 1.9 | 1 | 21 | 0.19 | ok |
+| +5V: the store to the three converters, after a plug is pulled | `+5V` | 0.56 | – | 1.9 | 1 | 10 | 0.11 | ok |
+| VPOS: U3 to the 5.9 V regulator | `VPOS` | 0.18 | 66.57 | 12.0 | 2 | 22 | 0.18 | ok |
+| AVDD: U4 to the screen connector | `AVDD` | 0.18 | – | 11.5 | 2 | 33 | 0.18 | ok |
+| AVEE: U7 to the screen connector | `AVEE` | 0.18 | – | 5.7 | 1 | 30 | – | ok |
+| +1V8: L1 to the screen connector | `+1V8` | 0.2 | – | 13.4 | 3 | 49 | 0.12 | ok |
 
-No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has changed since).
+Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
+
+- +5V: U10 to the three converters: drop 1.9 mV, was 2.1 (-10 %)
+- +5V: the store to the three converters, after a plug is pulled: drop 1.9 mV, was 2.1 (-11 %)
+- AVDD: U4 to the screen connector: drop 11.5 mV, was 12.3 (-7 %)
+- AVEE: U7 to the screen connector: drop 5.7 mV, was 5.9 (-3 %)
+- +1V8: L1 to the screen connector: drop 13.4 mV, was 18.2 (-26 %)
 
 ## +5V_IN: J1's three contacts to U10
 
@@ -32,7 +38,7 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Heat in the copper | 0.7 mW |
 | Peak current density | 37 A/mm² on F.Cu near (145.2, 110.2) mm, averaged over 0.5 mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 164 nodes; on a 0.5 mm grid the drop is 1.15 mV (-9.8 %) |
+| Grid | 0.25 mm, 182 nodes; on a 0.5 mm grid the drop is 1.15 mV (-9.8 %) |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
@@ -53,24 +59,24 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Net | `+5V` |
 | Current in at | `U10:6` |
 | Loads | 3, 0.56 A together |
-| Largest drop | 2.14 mV |
-| Heat in the copper | 0.8 mW |
+| Largest drop | 1.94 mV |
+| Heat in the copper | 0.7 mW |
 | Peak current density | 21 A/mm² on F.Cu near (146.2, 112.2) mm, averaged over 0.5 mm |
-| Vias | 18 carry 1 % of the current or more; the largest carries 0.18 A at (145.69, 111.97) mm |
+| Vias | 19 carry 1 % of the current or more; the largest carries 0.19 A at (145.69, 111.97) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 8617 nodes; on a 0.5 mm grid the drop is 2.15 mV (+0.2 %) |
+| Grid | 0.25 mm, 9305 nodes; on a 0.5 mm grid the drop is 1.93 mV (-0.4 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
 | `L2:1` | 0.29 | 1.13 |
-| `U7:1` | 0.18 | 2.14 |
-| `U2:3` | 0.09 | 0.47 |
+| `U7:1` | 0.18 | 1.94 |
+| `U2:3` | 0.09 | 0.45 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (145.69, 111.97) | 0.2 | 0.18 |
-| (153.76, 107.77) | 0.2 | 0.10 |
-| (146.60, 111.90) | 0.2 | 0.10 |
+| (145.69, 111.97) | 0.2 | 0.19 |
+| (153.76, 107.77) | 0.2 | 0.11 |
+| (146.60, 111.90) | 0.2 | 0.11 |
 | (152.49, 106.20) | 0.2 | 0.09 |
 | (152.93, 92.17) | 0.2 | 0.08 |
 
@@ -85,30 +91,30 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Net | `+5V` |
 | Current in at | `C60:1`, `C61:1` |
 | Loads | 3, 0.56 A together |
-| Largest drop | 2.07 mV |
+| Largest drop | 1.86 mV |
 | Heat in the copper | 0.7 mW |
-| Peak current density | 11 A/mm² on In2.Cu near (154.2, 113.2) mm, averaged over 0.5 mm |
-| Vias | 25 carry 1 % of the current or more; the largest carries 0.11 A at (153.76, 107.77) mm |
+| Peak current density | 10 A/mm² on In2.Cu near (154.2, 113.2) mm, averaged over 0.5 mm |
+| Vias | 26 carry 1 % of the current or more; the largest carries 0.11 A at (153.76, 107.77) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 8617 nodes; on a 0.5 mm grid the drop is 2.07 mV (-0.0 %) |
+| Grid | 0.25 mm, 9305 nodes; on a 0.5 mm grid the drop is 1.85 mV (-0.3 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
 | `L2:1` | 0.29 | 1.05 |
-| `U7:1` | 0.18 | 2.07 |
-| `U2:3` | 0.09 | 0.56 |
+| `U7:1` | 0.18 | 1.86 |
+| `U2:3` | 0.09 | 0.54 |
 
 | How the current divides between the pads it enters at | A |
 |---|---|
-| `C60:1` | 0.324 |
-| `C61:1` | 0.236 |
+| `C60:1` | 0.327 |
+| `C61:1` | 0.233 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
 | (153.76, 107.77) | 0.2 | 0.11 |
-| (153.49, 115.01) | 0.2 | 0.10 |
+| (153.49, 115.01) | 0.2 | 0.09 |
+| (152.49, 106.20) | 0.2 | 0.09 |
 | (152.93, 92.17) | 0.2 | 0.08 |
-| (152.49, 106.20) | 0.2 | 0.08 |
 | (152.00, 116.01) | 0.2 | 0.07 |
 
 ## VPOS: U3 to the 5.9 V regulator
@@ -122,21 +128,20 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Net | `VPOS` |
 | Current in at | `U3:5` |
 | Current out at | `U4:6`, 0.18 A |
-| Resistance | 67.048 mΩ |
-| Drop | 12.07 mV |
+| Resistance | 66.573 mΩ |
+| Drop | 11.98 mV |
 | Heat in the copper | 2.2 mW |
-| Peak current density | 19 A/mm² on B.Cu near (148.8, 95.8) mm, averaged over 0.5 mm |
-| Vias | 6 carry 1 % of the current or more; the largest carries 0.18 A at (143.10, 93.10) mm |
+| Peak current density | 22 A/mm² on B.Cu near (149.2, 102.8) mm, averaged over 0.5 mm |
+| Vias | 4 carry 1 % of the current or more; the largest carries 0.18 A at (150.55, 107.70) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 509 nodes; on a 0.5 mm grid the drop is 12.40 mV (+2.8 %) |
+| Grid | 0.25 mm, 473 nodes; on a 0.5 mm grid the drop is 12.12 mV (+1.1 %) |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (143.10, 93.10) | 0.2 | 0.18 |
-| (150.55, 108.40) | 0.2 | 0.18 |
-| (152.85, 108.65) | 0.2 | 0.18 |
+| (150.55, 107.70) | 0.2 | 0.18 |
 | (150.05, 105.00) | 0.2 | 0.18 |
-| (148.85, 96.75) | 0.2 | 0.18 |
+| (152.85, 108.65) | 0.2 | 0.18 |
+| (148.40, 95.75) | 0.2 | 0.18 |
 
 ## AVDD: U4 to the screen connector
 
@@ -149,28 +154,27 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Net | `AVDD` |
 | Current in at | `U4:1` |
 | Loads | 5, 0.18 A together |
-| Largest drop | 12.29 mV |
-| Heat in the copper | 1.9 mW |
+| Largest drop | 11.48 mV |
+| Heat in the copper | 1.8 mW |
 | Peak current density | 33 A/mm² on F.Cu near (124.8, 93.2) mm, averaged over 0.5 mm |
-| Vias | 6 carry 1 % of the current or more; the largest carries 0.18 A at (124.80, 95.65) mm |
+| Vias | 4 carry 1 % of the current or more; the largest carries 0.18 A at (127.80, 96.80) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 574 nodes; on a 0.5 mm grid the drop is 12.37 mV (+0.6 %) |
+| Grid | 0.25 mm, 520 nodes; on a 0.5 mm grid the drop is 11.77 mV (+2.5 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `J2:76` | 0.036 | 12.13 |
-| `J2:75` | 0.036 | 12.29 |
-| `J2:74` | 0.036 | 12.12 |
-| `J2:11` | 0.036 | 8.50 |
-| `J2:10` | 0.036 | 8.31 |
+| `J2:76` | 0.036 | 11.31 |
+| `J2:75` | 0.036 | 11.48 |
+| `J2:74` | 0.036 | 11.30 |
+| `J2:11` | 0.036 | 7.67 |
+| `J2:10` | 0.036 | 7.49 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (124.80, 95.65) | 0.2 | 0.18 |
-| (126.20, 95.65) | 0.2 | 0.18 |
-| (127.15, 98.35) | 0.2 | 0.18 |
+| (127.80, 96.80) | 0.2 | 0.18 |
+| (124.00, 95.65) | 0.2 | 0.18 |
+| (127.00, 96.00) | 0.2 | 0.18 |
 | (133.80, 95.15) | 0.2 | 0.18 |
-| (143.85, 93.95) | 0.2 | 0.11 |
 
 ## AVEE: U7 to the screen connector
 
@@ -183,25 +187,20 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Net | `AVEE` |
 | Current in at | `U7:4` |
 | Loads | 5, 0.18 A together |
-| Largest drop | 5.85 mV |
+| Largest drop | 5.68 mV |
 | Heat in the copper | 0.6 mW |
 | Peak current density | 30 A/mm² on F.Cu near (150.8, 96.2) mm, averaged over 0.5 mm |
-| Vias | 2 carry 1 % of the current or more; the largest carries 0.07 A at (136.55, 93.65) mm |
+| Vias | None carries 1 % of the current or more |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 613 nodes; on a 0.5 mm grid the drop is 5.86 mV (+0.1 %) |
+| Grid | 0.25 mm, 609 nodes; on a 0.5 mm grid the drop is 5.51 mV (-3.0 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `J2:80` | 0.036 | 1.98 |
-| `J2:79` | 0.036 | 2.17 |
-| `J2:78` | 0.036 | 2.04 |
-| `J2:3` | 0.036 | 5.85 |
-| `J2:2` | 0.036 | 5.44 |
-
-| Via or plated hole at (mm) | Hole (mm) | Current (A) |
-|---|---|---|
-| (136.55, 93.65) | 0.2 | 0.07 |
-| (139.40, 93.75) | 0.2 | 0.07 |
+| `J2:80` | 0.036 | 1.97 |
+| `J2:79` | 0.036 | 2.16 |
+| `J2:78` | 0.036 | 2.02 |
+| `J2:3` | 0.036 | 5.68 |
+| `J2:2` | 0.036 | 5.33 |
 
 ## +1V8: L1 to the screen connector
 
@@ -214,38 +213,38 @@ No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Net | `+1V8` |
 | Current in at | `L1:2` |
 | Loads | 4, 0.2 A together |
-| Largest drop | 18.15 mV |
-| Heat in the copper | 3.6 mW |
-| Peak current density | 40 A/mm² on In2.Cu near (147.2, 102.2) mm, averaged over 0.5 mm |
-| Vias | 23 carry 1 % of the current or more; the largest carries 0.11 A at (146.65, 91.55) mm |
+| Largest drop | 13.44 mV |
+| Heat in the copper | 2.7 mW |
+| Peak current density | 49 A/mm² on In2.Cu near (142.2, 92.2) mm, averaged over 0.5 mm |
+| Vias | 19 carry 1 % of the current or more; the largest carries 0.12 A at (154.95, 104.80) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 1616 nodes; on a 0.5 mm grid the drop is 18.41 mV (+1.5 %) |
+| Grid | 0.25 mm, 1531 nodes; on a 0.5 mm grid the drop is 13.94 mV (+3.7 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `J2:56` | 0.05 | 17.89 |
-| `J2:55` | 0.05 | 18.15 |
-| `J2:18` | 0.05 | 17.65 |
-| `J2:17` | 0.05 | 17.97 |
+| `J2:56` | 0.05 | 13.15 |
+| `J2:55` | 0.05 | 13.40 |
+| `J2:18` | 0.05 | 13.12 |
+| `J2:17` | 0.05 | 13.44 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (146.65, 91.55) | 0.2 | 0.11 |
-| (141.45, 94.80) | 0.2 | 0.11 |
-| (150.85, 93.80) | 0.2 | 0.11 |
-| (146.75, 102.85) | 0.2 | 0.11 |
-| (145.50, 105.15) | 0.2 | 0.11 |
+| (154.95, 104.80) | 0.2 | 0.12 |
+| (152.45, 105.45) | 0.2 | 0.12 |
+| (153.45, 111.20) | 0.2 | 0.12 |
+| (144.95, 92.05) | 0.2 | 0.12 |
+| (141.90, 94.35) | 0.2 | 0.12 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122` |
-| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics rails display-board.kicad_pcb` |
-| Run at | 2026-12-26 01:39:06 UTC |
+| Command | `kicad-physics all display-board.kicad_pcb` |
+| Run at | 2026-12-26 10:37:29 UTC |

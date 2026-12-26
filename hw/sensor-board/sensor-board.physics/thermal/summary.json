@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:35:54Z",
+ "generated": "2026-12-26T10:22:11Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a",
+  "sha256": "d1f33faafc7b8a31c01e206688807b90f70e135c075c93babbf560757ce45392",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "sensor-board.physics.toml",
   "sha256": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd"
  },
- "command": "kicad-physics thermal sensor-board.kicad_pcb",
+ "command": "kicad-physics all sensor-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -30,7 +30,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.4,
-   "nodes": 41578,
+   "nodes": 41572,
    "heat_W": 1.04,
    "parts_W": 1.04,
    "hottest_C": 167.61,
@@ -50,7 +50,7 @@
      "W": 0.9,
      "pads": 122,
      "C": 160.96,
-     "hottest_C": 163.49
+     "hottest_C": 163.5
     },
     {
      "name": "U4",
@@ -70,7 +70,7 @@
      "name": "L1",
      "W": 0.01,
      "pads": 2,
-     "C": 161.07,
+     "C": 161.06,
      "hottest_C": 162.11
     }
    ],
@@ -85,7 +85,7 @@
     },
     {
      "ref": "U1",
-     "C": 163.49
+     "C": 163.5
     },
     {
      "ref": "U2",
@@ -93,7 +93,7 @@
     },
     {
      "ref": "FB1",
-     "C": 162.76
+     "C": 162.77
     },
     {
      "ref": "C70",
@@ -105,7 +105,7 @@
     },
     {
      "ref": "C1",
-     "C": 160.97
+     "C": 160.98
     },
     {
      "ref": "TP4",
@@ -135,7 +135,7 @@
    "h_top_W_m2K": 300.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.4,
-   "nodes": 41578,
+   "nodes": 41572,
    "heat_W": 1.04,
    "parts_W": 1.04,
    "hottest_C": 59.23,
@@ -169,20 +169,20 @@
      "W": 0.04,
      "pads": 6,
      "C": 53.95,
-     "hottest_C": 55.82
+     "hottest_C": 55.81
     },
     {
      "name": "L1",
      "W": 0.01,
      "pads": 2,
      "C": 53.28,
-     "hottest_C": 54.52
+     "hottest_C": 54.51
     }
    ],
    "parts": [
     {
      "ref": "U4",
-     "C": 59.12
+     "C": 59.13
     },
     {
      "ref": "C69",
@@ -194,15 +194,15 @@
     },
     {
      "ref": "FB1",
-     "C": 55.02
+     "C": 55.03
     },
     {
      "ref": "C70",
-     "C": 54.55
+     "C": 54.56
     },
     {
      "ref": "L1",
-     "C": 54.48
+     "C": 54.47
     },
     {
      "ref": "U1",
@@ -214,7 +214,7 @@
     },
     {
      "ref": "C1",
-     "C": 52.63
+     "C": 52.64
     },
     {
      "ref": "R15",
@@ -239,7 +239,7 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T21:03:28Z",
+  "record": "2026-12-26T08:56:30Z",
   "board_changed": true,
   "heat": [
    {

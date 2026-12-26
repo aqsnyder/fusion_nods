@@ -12,10 +12,10 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | Size | 25.6 x 23.1 mm, 4 layers, 1.0 mm, from `mechanical/ecad/ui-board_*` (Onshape v0.3) |
 | Layers | Outer side: buttons, their filters, fuse, bulk capacitors. L2 battery plane with a few signals, L3 solid ground. Inner side: drivers, logic, J1, J2 |
 | Fab | [JLCPCB's JLC04101H-3313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard` |
-| Ground to the housing | By the heads of the four screws, 3.2 mm wide, on pads of 2.7 mm. The solder mask is open to 3.4 mm round them, else the heads would rest on it (D-118) |
-| Checks (2026-12-26) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| Ground to the housing | By the heads of the four screws, 3.2 mm wide, on pads of 2.7 mm. The solder mask is open to 3.4 mm round them, else the heads would rest on it (D-118). Off centre a head gets to 1.77 mm from a hole's middle and a post of the housing to 1.92. The next other line lies at 1.95 |
+| Checks (2026-12-26) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings since its three labels are 1.0 mm high, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad: until this day 14 did, and would have drained the solder, so its logic lines were routed anew ([`holes.py`](../tools/holes.py)) |
 | kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
-| `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84.5* of 85 °C: see Heat below |
+| `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84.4* of 85 °C: see Heat below |
 | kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
@@ -93,7 +93,7 @@ how stable TI's own control loop is.
   is *about 70 °C* against a 45 °C housing, and *about 77 °C* if the pad works half as well as assumed.
   **Fit the pad, or keep the light well below full time.**
   On the hottest day, 49 °C in still air, the program holds both lights to [about half their power](../../docs/firmware.md#what-it-does-by-itself), and the housing stands at *78 °C*. U1 then comes to
-  *92 °C*, and the drivers' capacitors, made for 85, to *84.5* ([`padheat.py`](../tools/padheat.py)). At full power they would pass it.
+  *91 °C*, and the drivers' capacitors, made for 85, to *84.4* ([`padheat.py`](../tools/padheat.py)). At full power they would pass it.
 - **Eye safety.** The current limit is not an exposure limit. The IEC 62471 check needs the final LED and lens.
 
 ## Possible sources

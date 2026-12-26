@@ -19,7 +19,7 @@
 # board-setup: min_hole_clearance 0.3
 # board-setup: min_hole_to_hole 0.5
 # board-setup: min_copper_edge_clearance 0.3
-# board-setup: min_text_height 0.8
+# board-setup: min_text_height 1
 # board-setup: min_text_thickness 0.15
 #
 # Notes:

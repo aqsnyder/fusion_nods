@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:52:39Z",
+ "generated": "2026-12-26T08:44:22Z",
  "board": {
   "file": "thermal-adapter.kicad_pcb",
-  "sha256": "70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e",
+  "sha256": "19f4d0aa413e43b40f2b97db575b83d298ab5f815fcf92bfc387b8556faf4258",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "thermal-adapter.physics.toml",
   "sha256": "2e0a97f0683c897a1b90ca577efe9693fc7bc6b53969e8702d3b99fa3f4da042"
  },
- "command": "kicad-physics returns thermal-adapter.kicad_pcb",
+ "command": "kicad-physics all thermal-adapter.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
@@ -650,10 +650,10 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T20:38:37Z",
-  "board_changed": false,
+  "record": "2026-12-25T20:52:39Z",
+  "board_changed": true,
   "new": [],
   "gone": [],
-  "was_listed": 2
+  "was_listed": 0
  }
 }

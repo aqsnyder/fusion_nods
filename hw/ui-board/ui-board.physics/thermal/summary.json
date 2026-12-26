@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:35:54Z",
+ "generated": "2026-12-26T10:21:36Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "d955dabb7f0c0fbf6d8f701da836405ad68dfa000e9f729823caf99c052b0af7",
+  "sha256": "99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "ui-board.physics.toml",
   "sha256": "0131e94514bb77aef0b06bff960df41058e9c17fa54ce598cc4e32f654c38e24"
  },
- "command": "kicad-physics thermal ui-board.kicad_pcb",
+ "command": "kicad-physics all ui-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -30,21 +30,21 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.25,
-   "nodes": 60372,
-   "heat_W": 1.04376,
+   "nodes": 60345,
+   "heat_W": 1.04602,
    "parts_W": 1.01,
-   "hottest_C": 190.38,
-   "rise_K": 150.38,
+   "hottest_C": 188.25,
+   "rise_K": 148.25,
    "hottest": {
     "layer": "B.Cu",
-    "x": 141.75,
+    "x": 141.5,
     "y": 93.0,
     "near": "U1",
     "pad": "U1:2"
    },
-   "out_top_W": 0.51907,
-   "out_bottom_W": 0.52469,
-   "copper_W": 0.03376,
+   "out_top_W": 0.52037,
+   "out_bottom_W": 0.52565,
+   "copper_W": 0.03603,
    "rails": [
     {
      "name": "VBAT_IN: J1 to the fuse",
@@ -54,7 +54,7 @@
     },
     {
      "name": "+BATT: fuse to both drivers",
-     "W": 0.0063,
+     "W": 0.0086,
      "current_A": 1.08,
      "copper_at_C": 25.0
     },
@@ -66,7 +66,7 @@
     },
     {
      "name": "Flood LED anode: L1 to J2",
-     "W": 0.01124,
+     "W": 0.01121,
      "current_A": 0.94,
      "copper_at_C": 25.0
     }
@@ -76,94 +76,94 @@
      "name": "U1",
      "W": 0.36,
      "pads": 6,
-     "C": 180.64,
-     "hottest_C": 190.38
+     "C": 180.66,
+     "hottest_C": 188.25
     },
     {
      "name": "U2",
      "W": 0.19,
      "pads": 6,
-     "C": 167.84,
-     "hottest_C": 173.92
+     "C": 168.16,
+     "hottest_C": 173.27
     },
     {
      "name": "L1",
      "W": 0.13,
      "pads": 2,
-     "C": 172.92,
-     "hottest_C": 176.64
+     "C": 173.73,
+     "hottest_C": 177.49
     },
     {
      "name": "L2",
      "W": 0.13,
      "pads": 2,
-     "C": 173.34,
-     "hottest_C": 173.64
+     "C": 173.08,
+     "hottest_C": 173.55
     },
     {
      "name": "R25",
      "W": 0.1,
      "pads": 2,
-     "C": 173.37,
-     "hottest_C": 175.28
+     "C": 174.01,
+     "hottest_C": 176.06
     },
     {
      "name": "R35",
      "W": 0.1,
      "pads": 2,
-     "C": 164.79,
-     "hottest_C": 169.56
+     "C": 164.96,
+     "hottest_C": 169.28
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 190.32
+     "C": 188.08
     },
     {
      "ref": "C25",
-     "C": 178.03
+     "C": 178.86
     },
     {
      "ref": "L1",
-     "C": 175.3
+     "C": 176.16
     },
     {
      "ref": "R25",
-     "C": 174.29
-    },
-    {
-     "ref": "U2",
-     "C": 173.78
+     "C": 175.1
     },
     {
      "ref": "L2",
-     "C": 173.43
+     "C": 173.21
+    },
+    {
+     "ref": "U2",
+     "C": 173.19
     },
     {
      "ref": "C35",
-     "C": 171.8
+     "C": 171.39
     },
     {
      "ref": "C24",
-     "C": 170.97
+     "C": 171.28
     },
     {
      "ref": "C36",
-     "C": 170.69
+     "C": 170.64
     },
     {
      "ref": "C23",
-     "C": 169.79
+     "C": 170.15
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.5,
-    "hottest_C": 186.99,
-    "moved_pct": -2.3
+    "hottest_C": 186.34,
+    "moved_pct": -1.3
    },
    "notes": [
-    "the rails were solved with their copper at 25 °C; where it is at the 190 °C found here, copper has 64 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the rails were solved with their copper at 25 °C; where it is at the 188 °C found here, copper has 63 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat1_Both_channels_without_a_pause__still_air_at_40_C.png"
   },
@@ -175,21 +175,21 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 600.0,
    "mesh_mm": 0.25,
-   "nodes": 60372,
-   "heat_W": 1.04376,
+   "nodes": 60345,
+   "heat_W": 1.04602,
    "parts_W": 1.01,
-   "hottest_C": 70.83,
-   "rise_K": 25.83,
+   "hottest_C": 68.87,
+   "rise_K": 23.87,
    "hottest": {
     "layer": "B.Cu",
-    "x": 141.75,
+    "x": 141.5,
     "y": 93.0,
     "near": "U1",
     "pad": "U1:2"
    },
-   "out_top_W": 0.01407,
-   "out_bottom_W": 1.02969,
-   "copper_W": 0.03376,
+   "out_top_W": 0.0141,
+   "out_bottom_W": 1.03193,
+   "copper_W": 0.03603,
    "rails": [
     {
      "name": "VBAT_IN: J1 to the fuse",
@@ -199,7 +199,7 @@
     },
     {
      "name": "+BATT: fuse to both drivers",
-     "W": 0.0063,
+     "W": 0.0086,
      "current_A": 1.08,
      "copper_at_C": 25.0
     },
@@ -211,7 +211,7 @@
     },
     {
      "name": "Flood LED anode: L1 to J2",
-     "W": 0.01124,
+     "W": 0.01121,
      "current_A": 0.94,
      "copper_at_C": 25.0
     }
@@ -221,115 +221,115 @@
      "name": "U1",
      "W": 0.36,
      "pads": 6,
-     "C": 63.35,
-     "hottest_C": 70.83
+     "C": 62.96,
+     "hottest_C": 68.87
     },
     {
      "name": "U2",
      "W": 0.19,
      "pads": 6,
-     "C": 55.72,
-     "hottest_C": 58.66
+     "C": 55.85,
+     "hottest_C": 58.4
     },
     {
      "name": "L1",
      "W": 0.13,
      "pads": 2,
-     "C": 56.97,
-     "hottest_C": 59.71
+     "C": 57.04,
+     "hottest_C": 59.8
     },
     {
      "name": "L2",
      "W": 0.13,
      "pads": 2,
-     "C": 56.83,
-     "hottest_C": 57.49
+     "C": 56.71,
+     "hottest_C": 57.33
     },
     {
      "name": "R25",
      "W": 0.1,
      "pads": 2,
-     "C": 58.76,
-     "hottest_C": 59.95
+     "C": 58.8,
+     "hottest_C": 60.02
     },
     {
      "name": "R35",
      "W": 0.1,
      "pads": 2,
-     "C": 54.83,
-     "hottest_C": 57.43
+     "C": 54.78,
+     "hottest_C": 57.24
     }
    ],
    "parts": [
     {
      "ref": "U1",
-     "C": 70.77
+     "C": 68.72
     },
     {
      "ref": "C25",
-     "C": 60.65
+     "C": 60.74
     },
     {
      "ref": "R25",
-     "C": 59.38
+     "C": 59.45
     },
     {
      "ref": "L1",
-     "C": 58.7
+     "C": 58.78
     },
     {
      "ref": "U2",
-     "C": 58.54
+     "C": 58.31
     },
     {
      "ref": "L2",
-     "C": 57.42
+     "C": 57.25
     },
     {
      "ref": "R35",
-     "C": 57.15
+     "C": 56.96
     },
     {
      "ref": "C35",
-     "C": 56.04
+     "C": 55.88
     },
     {
      "ref": "C24",
-     "C": 55.41
+     "C": 55.19
     },
     {
      "ref": "C23",
-     "C": 54.3
+     "C": 54.13
     }
    ],
    "mesh_check": {
     "mesh_mm": 0.5,
-    "hottest_C": 68.23,
-    "moved_pct": -10.1
+    "hottest_C": 67.43,
+    "moved_pct": -6.0
    },
    "notes": [
-    "the hottest point's rise moves 10 % between a 0.5 mm and a 0.25 mm grid, so this grid has not settled it. Set mesh = 0.125",
-    "the rails were solved with their copper at 25 °C; where it is at the 71 °C found here, copper has 18 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
+    "the hottest point's rise moves 6 % between a 0.5 mm and a 0.25 mm grid, so this grid has not settled it. Set mesh = 0.125",
+    "the rails were solved with their copper at 25 °C; where it is at the 69 °C found here, copper has 17 % more resistance and makes that much more heat. Set temp_C for the rails and run again"
    ],
    "plot": "heat2_Both_channels_without_a_pause__soft_pad_to_the_h.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T20:41:55Z",
+  "record": "2026-12-26T09:29:36Z",
   "board_changed": true,
   "heat": [
    {
     "name": "Both channels without a pause, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 190.38,
-    "was_rise_K": 150.38,
+    "was_hottest_C": 190.14,
+    "was_rise_K": 150.14,
     "was_status": "ok"
    },
    {
     "name": "Both channels without a pause, soft pad to the housing at 45 C",
-    "change": "same",
-    "was_hottest_C": 70.83,
-    "was_rise_K": 25.83,
+    "change": "moved",
+    "was_hottest_C": 70.82,
+    "was_rise_K": 25.82,
     "was_status": "ok"
    }
   ],

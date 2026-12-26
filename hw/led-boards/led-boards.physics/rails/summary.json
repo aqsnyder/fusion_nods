@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T06:01:57Z",
+ "generated": "2026-12-26T08:59:47Z",
  "board": {
   "file": "led-boards.kicad_pcb",
-  "sha256": "4480a1f25e994e25cf3746221db08062d55cb7d8314b41b0759fe60831a1db19",
+  "sha256": "6b311e3978c618b6a615969794df0e770d43e757109c51d13c19e452b6350889",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9bc8fa4a4ad00041738e79fbaf9682842fcdb75a",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "led-boards.physics.toml",
   "sha256": "eee665d3d48deaf084519c16d81f4821193cc1ee5a487423bab046b91865cfe2"
  },
- "command": "kicad-physics rails led-boards.kicad_pcb",
+ "command": "kicad-physics all led-boards.kicad_pcb",
  "check": "rails",
  "solver": "built in: the copper as a resistor network, solved directly (SciPy)",
  "status": "ok",
@@ -341,7 +341,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T05:38:35Z",
+  "record": "2026-12-25T06:01:57Z",
   "board_changed": true,
   "rails": [
    {

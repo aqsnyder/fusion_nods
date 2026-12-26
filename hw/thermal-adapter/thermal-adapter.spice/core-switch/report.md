@@ -22,7 +22,7 @@ Placeholder models: D1 (150060GS75000): a green LED, about 3.0 V at 5 mA; FB1 (B
 | On, a load step, off | final value at `+3V3_BOSON` | 4 µV | at most 0.3 | same | ✓ |
 | On, a load step, off | final value at `+1V8` | 1.37 nV | at most 0.3 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 00:24 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 20:57 UTC (the schematic changed since).
 
 ## On, a load step, off
 
@@ -91,14 +91,14 @@ A transient run from 0 to 20 ms.
 |  |  |
 |---|---|
 | Schematic | `thermal-adapter.kicad_sch` and 6 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `27a68856a81131d8…` |
-| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `f510c29e0e8a4358…` |
+| Schematic commit | `9dec3443f7b1`, plus uncommitted changes |
 | Sidecar | `thermal-adapter.spice.toml` |
 | Models checksum | `e33266b804cc9aa4…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 20:57 UTC |
+| Run at | 2026-12-26 08:44 UTC |
 | Command | `kicad-spice run thermal-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

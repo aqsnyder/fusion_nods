@@ -6,12 +6,12 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 
 | Loop | L (nH) | Limit (nH) | R (mΩ) | Area (mm²) | Result |
 |---|---|---|---|---|---|
-| Boost: U3 VOUT-GND, output cap C21 (10u 0603) | 1.0 | 5 | 8 | 3.8 | ok |
-| Buck: U2 VIN-GND, input cap C10 (10u 0603) | 0.4 | 3 | 3 | 0.9 | ok |
-| Inverter: U7 VIN-GND, input cap C22 (10u 0603) | 0.9 | 3 | 7 | 1.3 | ok |
+| Boost: U3 VOUT-GND, output cap C21 (10u 0603) | 1.0 | 5 | 9 | 4.5 | ok |
+| Buck: U2 VIN-GND, input cap C10 (10u 0603) | 0.4 | 3 | 3 | 1.1 | ok |
+| Inverter: U7 VIN-GND, input cap C22 (10u 0603) | 1.0 | 3 | 8 | 0.8 | ok |
 | Inverter: U7 CPOUT-GND, C24 (10u 0603) | 0.7 | 3 | 9 | 0.5 | ok |
 
-No loop has moved since the record of 2026-12-25 22:24 UTC (the board file has changed since).
+No loop has moved since the record of 2026-12-26 09:29 UTC (the board file has changed since).
 
 ## Boost: U3 VOUT-GND, output cap C21 (10u 0603)
 
@@ -26,10 +26,10 @@ No loop has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Nets | `GND`, `VPOS` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 7.5 mm around the loop's pads (19.0 x 16.7 mm) |
-| Model | 2898 filaments, kept as `inputs/loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.inp` |
-| Area the current encloses | 3.8 mm² (flat on the board: the current goes round on its layers) |
+| Model | 2743 filaments, kept as `inputs/loop1_Boost__U3_VOUT_GND__output_cap_C21__10u_0603.inp` |
+| Area the current encloses | 4.5 mm² (flat on the board: the current goes round on its layers) |
 
-- 9 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
+- 8 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 17 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 - the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 7.5 mm round the loop's pads: set margin = 7.5 on this loop to start there
 
@@ -47,9 +47,9 @@ No loop has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 1.5 mm around the loop's pads (4.3 x 4.6 mm) |
 | Model | 319 filaments, kept as `inputs/loop2_Buck__U2_VIN_GND__input_cap_C10__10u_0603.inp` |
-| Area the current encloses | 0.9 mm² (flat on the board: the current goes round on its layers) |
+| Area the current encloses | 1.1 mm² (flat on the board: the current goes round on its layers) |
 
-- 4 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
+- 3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
 - 3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 
 ## Inverter: U7 VIN-GND, input cap C22 (10u 0603)
@@ -64,13 +64,11 @@ No loop has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Path (parts shorted pad to pad) | `C22:2-1` |
 | Nets | `+5V`, `GND` |
 | Solved at | 10 MHz |
-| Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (10.3 x 12.1 mm) |
-| Model | 1320 filaments, kept as `inputs/loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.inp` |
-| Area the current encloses | 1.3 mm² (1.1 flat on the board, 0.7 standing between the layers) |
+| Pours meshed | on a 0.5 mm grid, in a box 1.5 mm around the loop's pads (4.3 x 6.1 mm) |
+| Model | 487 filaments, kept as `inputs/loop3_Inverter__U7_VIN_GND__input_cap_C22__10u_0603.inp` |
+| Area the current encloses | 0.8 mm² (standing between the layers: out on one and back on another) |
 
-- 1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
-- 4 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
-- the result moved when the box the pours are meshed in was widened, so the box was taken out from 1.5 to 4.5 mm round the loop's pads: set margin = 4.5 on this loop to start there
+- 6 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 
 ## Inverter: U7 CPOUT-GND, C24 (10u 0603)
 
@@ -85,7 +83,7 @@ No loop has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 | Nets | `/Supplies/CPOUT`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 1.5 mm around the loop's pads (4.3 x 4.6 mm) |
-| Model | 207 filaments, kept as `inputs/loop4_Inverter__U7_CPOUT_GND__C24__10u_0603.inp` |
+| Model | 222 filaments, kept as `inputs/loop4_Inverter__U7_CPOUT_GND__C24__10u_0603.inp` |
 | Area the current encloses | 0.5 mm² (flat on the board: the current goes round on its layers) |
 
 - 1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
@@ -96,11 +94,11 @@ No loop has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122` |
-| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
-| Command | `kicad-physics loops display-board.kicad_pcb` |
-| Run at | 2026-12-26 01:39:06 UTC |
+| Command | `kicad-physics all display-board.kicad_pcb` |
+| Run at | 2026-12-26 10:37:29 UTC |

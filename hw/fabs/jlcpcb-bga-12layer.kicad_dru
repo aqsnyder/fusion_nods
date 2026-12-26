@@ -25,6 +25,8 @@
 # - 0.09 mm track and space; 3 mil (0.076 mm) is accepted in BGA fan-outs. Tracks of 0.08 mm need that exception.
 # - Inner copper stays 0.2 mm from via holes, 0.3 mm from component holes (rule below).
 # - Epoxy-filled and capped vias are the default from 6 layers up.
+# - Labels under 1.0 mm need JLCPCB's high-precision printing, which takes 0.8 mm and strokes of 0.1 mm
+#   (https://jlcpcb.com/blog/character-design-specifications). The order has to ask for it.
 
 (rule "JLCPCB BGA: pad hole to hole"
 	(constraint hole_to_hole (min 0.45mm))

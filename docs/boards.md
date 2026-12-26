@@ -217,6 +217,8 @@ joined to the metal that it is screwed to, bare on bare, at every screw (D-118):
 | Thermal core | Not yet, FLIR wants it (Q-85) |
 
 [`screws.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/screws.py) looks under every head and every post in the board files, and `hw/toolcheck.py` with it: is there bare ground all round, no solder mask on copper, and no other line or supply?
+It reckons with a screw that sits as far off centre as its hole lets it, 0.17 mm for M1.6. Until 2026-12-26 it put every screw in the middle, and so it had passed four lines on boards D and F that a head or a
+post could have got to, the 1.8 V supply and the flood light's supply among them. They run further away now.
 
 With a board screwed in, an ohmmeter from its ground to the housing should show less than *0.1 ohm*. Between the pack's minus pole and its case there must be no connection.
 
@@ -265,3 +267,10 @@ Which fab builds which board is open (Q-10). kicad-fab-package makes the package
 - Every part has a 3D model, because each board's STEP goes back into Onshape for the fit check.
 - Outline, mounting holes and connector positions come from the Onshape model through `mechanical/ecad/`.
 - Parts that touch the Boson+ or a screen get their rails and sequence measured with the load absent first.
+- What is printed on a board is at least 1.0 mm high, with lines of 0.15 mm. JLCPCB calls smaller letters [unidentifiable](https://jlcpcb.com/capabilities/pcb-capabilities). On the main board eight of 26 labels
+  have no room for that, so its order asks for the [finer printing](https://jlcpcb.com/blog/character-design-specifications), which takes 0.8 mm. The battery board gets larger ones with its next layout.
+  [`labels.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/labels.py) reads them all, and `hw/toolcheck.py` with it.
+- The hole of a via stays 0.1 mm off every pad that gets solder paste. An open one draws the joint's solder in: one of 0.2 mm through a board of 0.8 mm takes *0.025 mm³*, and a pad of size 0402 only gets *0.017*. JLCPCB can fill
+  and cap such holes, [for nothing from six layers up, for a charge on four](https://jlcpcb.com/blog/five-via-finishes), and does so on the main board. Until 2026-12-26 the screen board had 39 of them, the button board 14,
+  and camera board and screen adapter three. Now they have none, so any fab can make them without a special step. The battery board loses its four with its next layout. Under a chip's heat pad holes are wanted, and lacquer
+  closes them on the far face. [`holes.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/holes.py) looks at all of them, and `hw/toolcheck.py` with it.

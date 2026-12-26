@@ -78,6 +78,19 @@
    "screw_N": 1040.0,
    "count": 4
   },
+  "Main board": {
+   "screw": "Screw M2 x 5, pan head",
+   "holds_in": "Sensor housing",
+   "drawn": 0.49,
+   "behind": 0.6,
+   "grip": 3.4,
+   "usual": 0.09,
+   "worst": -0.41,
+   "least_grip": 3.0,
+   "thread_N": 2730.0,
+   "screw_N": 1040.0,
+   "count": 2
+  },
   "Pod covers": {
    "screw": "Screw M1.6 x 4, countersunk, pod cover",
    "holds_in": "Pod body",
@@ -91,19 +104,6 @@
    "screw_N": 640.0,
    "count": 8
   },
-  "Main board": {
-   "screw": "Screw M2 x 5, pan head",
-   "holds_in": "Sensor housing",
-   "drawn": 0.49,
-   "behind": 0.6,
-   "grip": 3.4,
-   "usual": 0.09,
-   "worst": -0.3,
-   "least_grip": 3.1,
-   "thread_N": 2830.0,
-   "screw_N": 1040.0,
-   "count": 2
-  },
   "Screens and their boards": {
    "screw": "Screw M1.6 x 8, pan head",
    "holds_in": "Pod body",
@@ -111,9 +111,9 @@
    "behind": 0.6,
    "grip": 2.1,
    "usual": 0.17,
-   "worst": -0.27,
-   "least_grip": 1.8,
-   "thread_N": 1280.0,
+   "worst": -0.32,
+   "least_grip": 1.7,
+   "thread_N": 1250.0,
    "screw_N": 640.0,
    "count": 8
   },
@@ -150,9 +150,9 @@
    "behind": 0.6,
    "grip": 2.0,
    "usual": 0.64,
-   "worst": 0.29,
-   "least_grip": 1.8,
-   "thread_N": 1270.0,
+   "worst": 0.24,
+   "least_grip": 1.7,
+   "thread_N": 1240.0,
    "screw_N": 640.0,
    "count": 4
   },
@@ -176,9 +176,9 @@
    "behind": 1.22,
    "grip": 3.8,
    "usual": 0.99,
-   "worst": 0.6,
-   "least_grip": 3.5,
-   "thread_N": 3200.0,
+   "worst": 0.53,
+   "least_grip": 3.4,
+   "thread_N": 3130.0,
    "screw_N": 1040.0,
    "count": 2
   },
@@ -189,9 +189,9 @@
    "behind": null,
    "grip": 2.7,
    "usual": 1.24,
-   "worst": 0.85,
-   "least_grip": 2.4,
-   "thread_N": 1760.0,
+   "worst": 0.78,
+   "least_grip": 2.3,
+   "thread_N": 1700.0,
    "screw_N": 640.0,
    "count": 8
   },
@@ -243,19 +243,6 @@
    "screw_N": 640.0,
    "count": 3
   },
-  "Battery board": {
-   "screw": "Screw M1.6 x 4, pan head",
-   "holds_in": "Battery tray",
-   "drawn": 0.8,
-   "behind": 1.22,
-   "grip": 2.8,
-   "usual": 0.45,
-   "worst": 0.06,
-   "least_grip": 2.5,
-   "thread_N": 2290.0,
-   "screw_N": 1040.0,
-   "count": 3
-  },
   "Screens and their boards": {
    "screw": "Screw M1.6 x 8, pan head",
    "holds_in": "Pod body",
@@ -263,9 +250,9 @@
    "behind": 0.6,
    "grip": 2.1,
    "usual": 0.51,
-   "worst": 0.07,
-   "least_grip": 1.8,
-   "thread_N": 1280.0,
+   "worst": 0.02,
+   "least_grip": 1.7,
+   "thread_N": 1250.0,
    "screw_N": 640.0,
    "count": 8
   },
@@ -281,6 +268,19 @@
    "thread_N": 2190.0,
    "screw_N": 1040.0,
    "count": 2
+  },
+  "Battery board": {
+   "screw": "Screw M1.6 x 4, pan head",
+   "holds_in": "Battery tray",
+   "drawn": 1.0,
+   "behind": 1.22,
+   "grip": 2.8,
+   "usual": 0.65,
+   "worst": 0.19,
+   "least_grip": 2.4,
+   "thread_N": 2220.0,
+   "screw_N": 1040.0,
+   "count": 3
   },
   "Pod carrier": {
    "screw": "Screw M2.5 x 8, countersunk",
@@ -302,9 +302,9 @@
    "behind": 0.6,
    "grip": 2.0,
    "usual": 0.64,
-   "worst": 0.29,
-   "least_grip": 1.8,
-   "thread_N": 1270.0,
+   "worst": 0.24,
+   "least_grip": 1.7,
+   "thread_N": 1240.0,
    "screw_N": 640.0,
    "count": 4
   },
@@ -360,6 +360,19 @@
    "screw_N": 640.0,
    "count": 4
   },
+  "Main board": {
+   "screw": "Screw M2 x 4, pan head",
+   "holds_in": "Sensor housing",
+   "drawn": 1.49,
+   "behind": 0.6,
+   "grip": 2.4,
+   "usual": 1.09,
+   "worst": 0.59,
+   "least_grip": 2.0,
+   "thread_N": 1820.0,
+   "screw_N": 1040.0,
+   "count": 3
+  },
   "Pod covers": {
    "screw": "Screw M1.6 x 3, countersunk, pod cover",
    "holds_in": "Pod body",
@@ -373,19 +386,6 @@
    "screw_N": 640.0,
    "count": 8
   },
-  "Main board": {
-   "screw": "Screw M2 x 4, pan head",
-   "holds_in": "Sensor housing",
-   "drawn": 1.49,
-   "behind": 0.6,
-   "grip": 2.4,
-   "usual": 1.09,
-   "worst": 0.7,
-   "least_grip": 2.1,
-   "thread_N": 1920.0,
-   "screw_N": 1040.0,
-   "count": 3
-  },
   "Camera boards": {
    "screw": "Screw M1.6 x 4, pan head",
    "holds_in": "Camera cell",
@@ -393,9 +393,9 @@
    "behind": null,
    "grip": 2.7,
    "usual": 1.24,
-   "worst": 0.85,
-   "least_grip": 2.4,
-   "thread_N": 1760.0,
+   "worst": 0.78,
+   "least_grip": 2.3,
+   "thread_N": 1700.0,
    "screw_N": 640.0,
    "count": 8
   },

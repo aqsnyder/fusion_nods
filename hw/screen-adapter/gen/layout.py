@@ -235,17 +235,17 @@ def planes(bd):
 
 
 def silkscreen(bd):
-    front = lambda s, x, y: bd.text(s, x, y, pcbnew.F_SilkS, size=1.0)                       # noqa: E731
-    back = lambda s, x, y: bd.text(s, x, y, pcbnew.B_SilkS, size=1.0)                        # noqa: E731
-    for s, x, y in (('EXT', -11.3, -15.0), ('KIT', -11.3, -9.9), ('-', -16.85, -15.0), ('+', -16.85, -12.46), ('-', -16.85, -9.92), ('5.3 V', -18.2, -7.4),
+    front = lambda s, x, y: bd.text(s, x, y, pcbnew.F_SilkS)                                 # noqa: E731
+    back = lambda s, x, y: bd.text(s, x, y, pcbnew.B_SilkS)                                  # noqa: E731
+    for s, x, y in (('EXT', -11.3, -15.0), ('KIT', -11.3, -9.9), ('-', -16.85, -15.0), ('+', -16.85, -12.46), ('-', -16.85, -9.92), ('5.3 V', -18.6, -7.5),
                     ('ON', 11.0, -15.2), ('OFF', 11.1, -10.2), ('EN', 16.65, -15.0), ('-', 16.65, -12.46), ('RST', 16.65, -9.92),
                     ('SDA', 13.4, -7.3), ('-', 15.94, -7.3), ('SCL', 18.48, -7.3),
-                    ('FAULT', -15.3, -6.15), ('VPOD', -9.9, -2.2), ('1V8', 9.8, -4.45), ('GND', -14.0, 4.6), ('GND', 15.6, 4.6),
+                    ('FAULT', -15.3, -6.15), ('VPOD', -9.9, -2.1), ('1V8', 9.8, -4.4), ('GND', -14.0, 4.6), ('GND', 15.6, 4.6),
                     ('${BOARD_NAME} REV ${REVISION}', 0, 4.5)):
         front(s, x, y)
     back('${BOARD_NAME} REV ${REVISION}', 0, -16.2)
-    back('${RELEASE_DATE}', 0, -14.8)
-    back('TO P3 OR P4', 0, 5.0)
+    back('${RELEASE_DATE}', 0, -14.5)
+    back('TO P3 OR P4', 0, 4.9)
 
 
 # ---------------------------------------------------------------- build
@@ -361,7 +361,7 @@ def finish(work):
     board = pcbnew.LoadBoard(L.PCB)
     bd = L.Board(board)
     left = []
-    for k in D.one_hole([[w.replace('~', ' ') for w in ln.split()] for ln in open(os.path.join(work, 'route.out'), encoding='utf-8')]):
+    for k in L.one_hole([[w.replace('~', ' ') for w in ln.split()] for ln in open(os.path.join(work, 'route.out'), encoding='utf-8')]):
         if k[0] == 'track':
             x0, y0, x1, y1 = map(float, k[4:8])
             bd.track(k[1], [(x0, y0), (x1, y1)], float(k[3]), (F, B)[int(k[2])], locked=False)
@@ -369,6 +369,7 @@ def finish(work):
             bd.via(k[1], float(k[2]), float(k[3]), float(k[4]), 0.2, locked=False)
         else:
             left.append(k[1])
+    L.into_test_points(board, bd)
     n = L.plane_vias(board, {'GND': None})
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     more, bare = D.island_vias(board, bd)

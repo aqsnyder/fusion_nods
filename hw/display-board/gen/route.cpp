@@ -1,7 +1,7 @@
-// route: the autorouter for board D's supplies and logic. A grid maze router with rip-up: every net is routed as if it
-// were alone but pays for copper it would touch, the price rises each round, and it stops when nothing touches.
-// Board F's (hw/ui-board/gen/route.cpp) with two changes: nets may have different widths, and after the first round
-// only nets that touch another are routed again.
+// route: the autorouter for the supplies and the logic of boards D and F and the screen adapter. A grid maze router with
+// rip-up: every net is routed as if it were alone but pays for copper it would touch, the price rises each round, and it
+// stops when nothing touches. Nets may have different widths, and after the first round only nets that touch another are
+// routed again. At the end every net looks once more for a shorter way past the others, because high prices leave detours behind.
 //
 //   g++ -O2 -o route route.cpp && ./route [GRUDGE GROWTH CEILING] < WORK/route.in > WORK/route.out
 //
@@ -124,6 +124,7 @@ int main(int argc, char **argv) {
     vector<vector<vector<Step>>> routes(N);               // per net: its paths, ends included
     vector<vector<int>> vias(N);
     const double D = 0.5, K = 0.15;                       // every via, every clearance between routed nets
+    const double HOLES = 0.28 + 0.2;                      // the middles of two holes of a net: the fab wants 0.28 mm between them
     vector<int> mark(C, 0);
     int tick = 0;
     auto stamp = [&](int n, int sign) {
@@ -145,73 +146,83 @@ int main(int argc, char **argv) {
     };
     const int DX[] = {1, 1, 0, -1, -1, -1, 0, 1}, DY[] = {0, 1, 1, 1, 0, -1, -1, -1};
     vector<char> open(N, 0), again(N, 1);
-    const int ROUNDS = 300;
     double price = 0.5;
+    // the best way for one net past everything that is there
+    auto lead = [&](int n) {
+        Net &t = nets[n];
+        routes[n].clear();
+        vias[n].clear();
+        open[n] = 0;
+        vector<char> joined(t.groups, 0);
+        vector<vector<int>> label(L, vector<int>(C, -1));         // which group's copper a cell lies on
+        for (auto &b : t.terms)
+            around(b.x0, b.y0, b.x1, b.y1, 0, [&](int c) {
+                if (dist(b, px(c), py(c)) > 1e-6) return;
+                for (int l = 0; l < L; l++)
+                    if (b.mask >> l & 1) label[l][c] = b.group;
+            });
+        vector<char> crowded(C, 0);                               // too close to a hole that the net has already
+        auto hole = [&](double x, double y) {
+            around(x, y, x, y, HOLES, [&](int c) { if (hypot(px(c) - x, py(c) - y) < HOLES - 1e-6) crowded[c] = 1; });
+        };
+        for (auto &b : blocks)
+            if (b.net == n && b.seg && b.x0 == b.x1 && b.y0 == b.y1 && b.mask == (1 << L) - 1) hole(b.x0, b.y0);
+        joined[0] = 1;
+        for (int k = 1; k < t.groups; k++) {
+            vector<float> best(C * L, 1e18f);
+            vector<int> from(C * L, -1);
+            priority_queue<pair<float, int>, vector<pair<float, int>>, greater<>> q;
+            auto seed = [&](int l, int c) { if (best[l * C + c] > 0) { best[l * C + c] = 0; q.push({0, l * C + c}); } };
+            for (int l = 0; l < L; l++)
+                for (int c = 0; c < C; c++)
+                    if (label[l][c] >= 0 && joined[label[l][c]]) seed(l, c);
+            for (auto &p : routes[n]) for (auto &s : p) seed(s.layer, s.cell);
+            for (int c : vias[n]) for (int l = 0; l < L; l++) seed(l, c);
+            int end = -1;
+            while (!q.empty()) {
+                auto [d, u] = q.top();
+                q.pop();
+                if (d > best[u]) continue;
+                int l = u / C, c = u % C;
+                if (label[l][c] >= 0 && !joined[label[l][c]]) { end = u; break; }
+                int i = c % W, j = c / W;
+                for (int m = 0; m < 8; m++) {
+                    int a = i + DX[m], b = j + DY[m];
+                    if (a < 0 || b < 0 || a >= W || b >= H) continue;
+                    int e = b * W + a;
+                    if (fixedMap[n][e] >> l & 1) continue;
+                    float len = m % 2 ? 1.414f : 1.0f;
+                    int pu = from[u];                               // a small charge for every bend
+                    float bend = pu >= 0 && pu / C == l && (c - pu % C) != (e - c) ? 0.6f : 0;
+                    float w = d + len * (layerCost[l] + histT[l][e] + price * occT[l * Q + kind[n]][e]) + bend;
+                    if (w < best[l * C + e]) { best[l * C + e] = w; from[l * C + e] = u; q.push({w, l * C + e}); }
+                }
+                if (!(fixedMap[n][c] & 128) && !crowded[c])
+                    for (int o = 0; o < L; o++) {
+                        if (o == l) continue;
+                        float w = d + 14 + 8 * (histV[c] + price * occV[c]);
+                        if (w < best[o * C + c]) { best[o * C + c] = w; from[o * C + c] = u; q.push({w, o * C + c}); }
+                    }
+            }
+            if (end < 0) { open[n] = 1; break; }
+            joined[label[end / C][end % C]] = 1;
+            vector<Step> path;
+            for (int u = end; u >= 0; u = from[u]) {
+                path.push_back({u / C, u % C});
+                if (from[u] >= 0 && from[u] / C != u / C) { vias[n].push_back(u % C); hole(px(u % C), py(u % C)); }
+            }
+            routes[n].push_back(path);
+        }
+        stamp(n, 1);
+    };
+    const int ROUNDS = 300;
     int round = 0, clashes = 1;
     for (; round < ROUNDS && clashes; round++, price = min(price * growth, ceiling)) {
         for (int k = 0; k < N; k++) {
             const int n = round % 2 ? N - 1 - k : k;              // back and forth, so that no net always chooses last
-            Net &t = nets[n];
             if (!again[n] && round % 12) continue;                // now and then everybody, so that settled nets make room
             if (round) stamp(n, -1);
-            routes[n].clear();
-            vias[n].clear();
-            open[n] = 0;
-            vector<char> joined(t.groups, 0);
-            vector<vector<int>> label(L, vector<int>(C, -1));     // which group's copper a cell lies on
-            for (auto &b : t.terms)
-                around(b.x0, b.y0, b.x1, b.y1, 0, [&](int c) {
-                    if (dist(b, px(c), py(c)) > 1e-6) return;
-                    for (int l = 0; l < L; l++)
-                        if (b.mask >> l & 1) label[l][c] = b.group;
-                });
-            joined[0] = 1;
-            for (int k = 1; k < t.groups; k++) {
-                vector<float> best(C * L, 1e18f);
-                vector<int> from(C * L, -1);
-                priority_queue<pair<float, int>, vector<pair<float, int>>, greater<>> q;
-                auto seed = [&](int l, int c) { if (best[l * C + c] > 0) { best[l * C + c] = 0; q.push({0, l * C + c}); } };
-                for (int l = 0; l < L; l++)
-                    for (int c = 0; c < C; c++)
-                        if (label[l][c] >= 0 && joined[label[l][c]]) seed(l, c);
-                for (auto &p : routes[n]) for (auto &s : p) seed(s.layer, s.cell);
-                for (int c : vias[n]) for (int l = 0; l < L; l++) seed(l, c);
-                int end = -1;
-                while (!q.empty()) {
-                    auto [d, u] = q.top();
-                    q.pop();
-                    if (d > best[u]) continue;
-                    int l = u / C, c = u % C;
-                    if (label[l][c] >= 0 && !joined[label[l][c]]) { end = u; break; }
-                    int i = c % W, j = c / W;
-                    for (int m = 0; m < 8; m++) {
-                        int a = i + DX[m], b = j + DY[m];
-                        if (a < 0 || b < 0 || a >= W || b >= H) continue;
-                        int e = b * W + a;
-                        if (fixedMap[n][e] >> l & 1) continue;
-                        float len = m % 2 ? 1.414f : 1.0f;
-                        int pu = from[u];                               // a small charge for every bend
-                        float bend = pu >= 0 && pu / C == l && (c - pu % C) != (e - c) ? 0.6f : 0;
-                        float w = d + len * (layerCost[l] + histT[l][e] + price * occT[l * Q + kind[n]][e]) + bend;
-                        if (w < best[l * C + e]) { best[l * C + e] = w; from[l * C + e] = u; q.push({w, l * C + e}); }
-                    }
-                    if (!(fixedMap[n][c] & 128))
-                        for (int o = 0; o < L; o++) {
-                            if (o == l) continue;
-                            float w = d + 14 + 8 * (histV[c] + price * occV[c]);
-                            if (w < best[o * C + c]) { best[o * C + c] = w; from[o * C + c] = u; q.push({w, o * C + c}); }
-                        }
-                }
-                if (end < 0) { open[n] = 1; break; }
-                joined[label[end / C][end % C]] = 1;
-                vector<Step> path;
-                for (int u = end; u >= 0; u = from[u]) {
-                    path.push_back({u / C, u % C});
-                    if (from[u] >= 0 && from[u] / C != u / C) vias[n].push_back(u % C);
-                }
-                routes[n].push_back(path);
-            }
-            stamp(n, 1);
+            lead(n);
         }
         // a clash: a cell of a net's own route that another net's stamp covers
         clashes = 0;
@@ -230,7 +241,34 @@ int main(int argc, char **argv) {
                         if (occT[s.layer * Q + kind[n]][s.cell]) { fprintf(stderr, "stuck: %s layer %d at %.2f %.2f\n", nets[n].name.c_str(), s.layer, px(s.cell), py(s.cell)); break; }
             stamp(n, 1);
         }
-        if (round % 10 == 9 || !clashes) fprintf(stderr, "round %d: %d clashes\n", round + 1, clashes);
+        if (round % 10 == 9 || !clashes) {
+            string names;
+            for (int n = 0; n < N; n++) if (again[n]) names += ' ' + nets[n].name;
+            fprintf(stderr, "round %d: %d clashes%s\n", round + 1, clashes, names.c_str());
+        }
+    }
+    // tidy up: what was dear once is free now, what another net holds is out of the question, and its old way stays open to every net
+    auto touches = [&](int n) {
+        for (auto &p : routes[n]) for (auto &s : p) if (occT[s.layer * Q + kind[n]][s.cell]) return true;
+        for (int c : vias[n]) if (occV[c]) return true;
+        return false;
+    };
+    if (!clashes) {
+        for (auto &h : histT) fill(h.begin(), h.end(), 0.0f);
+        fill(histV.begin(), histV.end(), 0.0f);
+        price = 1e6;
+        for (int turn = 0; turn < 4; turn++)
+            for (int k = 0; k < N; k++) {
+                const int n = turn % 2 ? N - 1 - k : k;
+                if (open[n]) continue;
+                auto way = routes[n];
+                auto its = vias[n];
+                stamp(n, -1);
+                lead(n);
+                stamp(n, -1);
+                if (open[n] || touches(n)) { routes[n] = way; vias[n] = its; open[n] = 0; }
+                stamp(n, 1);
+            }
     }
     int bad = 0;
     for (int n = 0; n < N; n++) {

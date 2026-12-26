@@ -14,7 +14,7 @@ MEC-6).
 | Layers | Front: the sensor. L2 ground. L3 3.3 V, 1.8 V, and ground over the camera pairs. L4 the camera pairs, 1.1 V and 3.8 V. L5 ground. Back: everything else |
 | Fab | [JLCPCB's JLC061211-2116](../tools/stackups.py), 1 oz of copper outside **and inside** (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard` |
 | Ground to the housing | By the heads of the four screws, 3.2 mm wide, on pads of 2.7 mm. The solder mask is open to 3.4 mm round them, else the heads would rest on it (D-118) |
-| Checks (2026-12-26) | ERC 0 errors, 0 warnings. DRC 0 violations, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass |
+| Checks (2026-12-26) | ERC 0 errors, 0 warnings. DRC 0 errors, 0 warnings since its two labels are 1.0 mm high, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad since two were moved ([`holes.py`](../tools/holes.py)) |
 | Physics (`sensor-board.physics.toml`) | Buck input loop 1.1 nH. At most 3.6 mV lost in any supply. Every camera pair has a ground plane and a return path at each layer change. Pairs and heat: see below |
 | `padheat.py`, [record](sensor-board.pads) | On the hottest day in the goggle, at Sony's highest currents, every part stays within what its maker allows. The sensor comes nearest, *83* of 85 °C: see [Heat](#heat) |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |

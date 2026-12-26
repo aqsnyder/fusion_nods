@@ -5,7 +5,7 @@ quantity = 5
 thickness = "1.6 mm"
 finish = "ENIG"
 solder_mask = "Green, both sides"
-silkscreen = "White"
+silkscreen = "White, with the high-precision process: 26 labels are only 0.8 mm high, their lines 0.15 mm wide"
 fab_stackup = "JLC12161H-2313 (from the fab's own impedance calculator, 2026-12-25)"
 copper = "1 oz outer, 0.5 oz inner"
 impedance = "100 ohm +-10 % differential, 30 pairs (CSI_*, DSI_*): 0.09 mm tracks, 0.17 mm apart on In2, In4, In7 and In9, 0.13 mm apart on F.Cu and B.Cu. The fab may adjust the gap."
@@ -28,5 +28,8 @@ TP = "Test point: bare pad"
 [notes]
 fab = [
   "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (21, 0), (65.5, 0), (26, 24) and (66.3, 24) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.3 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm: J2 stands 1.0 mm out over the edge.",
+]
+assembly = [
+  "Solder paste stencil: 0.10 mm, not thicker, because the memory's pads are 0.30 mm wide, those of J4 and J5 0.20 mm.",
 ]
 remarks = "Please build to the Gerbers as sent. Vias in pads are filled and plated over. Tracks of 0.08 mm are only in the fan-out of the two BGAs, U1 and U2, and, 0.24 mm long each, at eight places between the contacts of J6 and J7."

@@ -44,6 +44,7 @@ def layout():
     L.HERE = HERE
     L.BOARD_DIR = BOARD
     L.NAME = NAME
+    L.LETTERS = 0.8, 0.8                                   # enough for its own fab profile
     L.PCB = os.path.join(BOARD, NAME + '.kicad_pcb')
     L.SCH = os.path.join(BOARD, NAME + '.kicad_sch')
     L.TEMPLATE = os.path.join(HERE, 'board-template.kicad_pcb')

@@ -35,7 +35,7 @@ hw/
   drawing-sheet.kicad_wks          the repository's drawing sheet
   fab.py, fabs/                    fab profiles and the script that switches and checks them
   theme.py, themes/                KiCad colour themes
-  tools/                           front-page and title-block scripts from the template, and nine of our own:
+  tools/                           front-page and title-block scripts from the template, and ten of our own:
     boardphotos.py                 a picture of every board, for the documentation
     onlyvalues.py                  has more than values and part numbers, or more than copper, changed on a board? For --values of boardphotos.py and export.py, and
                                    its --copper
@@ -48,6 +48,8 @@ hw/
     stackups.py                    the layers of every board, as a fab lists them
     tabs.py                        where a fab may hold each board in a frame while its parts go on, and the line about it for the order sheet
     screws.py                      what the heads of the screws and the posts under them touch on each board: bare ground, or no copper at all
+    labels.py                      whether every label on the boards is large enough for the fab to print it
+    holes.py                       whether the open hole of a via could draw the solder out of a pad
   lanes.toml, lanes.json           those ways, and the record. Run it again after new copper on board A, B, D or the camera flex: a minute
   lib/                             part library (kicad-part-importer), reached as ${KIPRJMOD}/../lib
     CHECKED.md                     what each of our own footprints was checked against
@@ -86,6 +88,7 @@ sudo apt install ngspice                                                       #
 B=hw/<board>/<board>
 kicad-part-importer --library hw/lib --check-3d --verify-3d                    # every footprint's 3D model loads
 python3 hw/vendorcheck.py ~/Downloads/<part>.zip                               # our footprint against the maker's
+kicad-cli pcb drc --severity-error --severity-warning --schematic-parity $B.kicad_pcb    # nothing may be left but lib_footprint_issues, see below
 kicad-spice run   $B.kicad_sch                                                 # writes $B.spice/
 kicad-physics all $B.kicad_pcb                                                 # writes $B.physics/
 kicad-assembly    hw/<board>                                                   # writes hw/<board>/assembly/
@@ -112,7 +115,24 @@ has a table with the result of each tool. What a passing package needs, learnt o
 - The order sheet takes the layers from the board and the rest from `[spec]` in `fab-rules.toml`: the stack-up's name, the copper inside, which nets want which impedance, and which test. Without the row `impedance` it says "Impedance control: None".
 - An assembly line takes boards from 70 x 70 mm only, so ours get a frame. Where it may hold them stands in [`tools/tabs.py`](tools/tabs.py); its line for each board goes into `[notes] fab` of `fab-rules.toml`.
 - KiCad's check of copper against the board's edge passes over pads of the kind "edge connector", and the pads round a screw hole are of that kind. Boards B, D and F look at them by a rule of their own in `.kicad_dru`.
-- To KiCad a screw has no width: whether its head meets the pad under it, or rests on the solder mask round it, is for [`tools/screws.py`](tools/screws.py) (D-118). A hole of another size, a wider head or a new post needs its list `BOARDS`.
+- To KiCad a screw has no width: whether its head meets the pad under it, rests on the solder mask round it, or gets to another line when it sits off centre, by up to 0.17 mm in a hole for M1.6, is for [`tools/screws.py`](tools/screws.py) (D-118). A hole of another size, a wider head or a new post needs its list `BOARDS`.
+- Read the rule check's warnings too. CI and the fab package only stop at errors, and so labels of 0.8 mm had passed on seven boards, though JLCPCB prints from 1.0 mm on. `lib_footprint_issues` is harmless: it means that the machine has
+  no list of KiCad's own libraries.
+- Labels are 0.8 mm wide and 1.0 high (`LETTERS` in the generators), with lines of 0.15: legible, and no wider than the 0.8 mm letters were. [`tools/labels.py`](tools/labels.py) finds what is smaller. Where there is no room, as on
+  `main-board`, the order asks for JLCPCB's finer printing by the row `silkscreen` in `fab-rules.toml`.
+- To KiCad two pieces of copper are joined as soon as they overlap by a corner. On `ui-board` and `display-board` a line hung on the rim of a test point by 0.07 mm. The layout scripts now lead such
+  a line on to the middle (`into_test_points`), and a rule in the `.kicad_dru` of these two and of `sensor-board`, `thermal-adapter`, `screen-adapter` and `battery-board` refuses every joint under
+  0.09 mm, the thinnest line of their fab's profile. All other boards were looked at once by program (2026-12-26): the narrowest joint there, 0.067 mm in the memory clock's
+  line of 0.08 mm on `main-board`, does no harm.
+- JLCPCB asks for 0.09 mm between an opening in the solder mask and other copper. KiCad only looks at that where `solder_mask_to_copper_clearance` in the `.kicad_pro` says so, as it now does on the boards with
+  this fab's profile for 4 and 6 layers. `main-board` is left out: beside one contact of J6 a line keeps just these 0.09 mm, and KiCad's rounding calls that too little.
+- JLCPCB picks the thickness of the paste stencil by a program, unless the order names one. Paste only comes out of an opening whose area is
+  [about 0.66 times that of its walls](https://jlcpcb.com/blog/stencil-aperture-design-geometry-area-ratio-tips), or more. At 0.10 mm every opening on every board is that large, but for the pads of U3 and U4 on
+  `sensor-board`, 0.61, which TI draws so for a stencil of 0.10. At 0.12 mm the contacts of the screen's connector only have 0.56. So the orders of `main-board`, `sensor-board`, `display-board` and
+  `battery-board` ask for 0.10, under `assembly` in `fab-rules.toml`.
+- To KiCad a via may stand in a pad of its own net. Its open hole there takes the joint's solder: by reckoning 0.025 mm³ go into one of 0.2 mm through a board of 0.8, and a pad of size 0402 only gets 0.017. The layout scripts keep
+  every via's hole 0.1 mm off every pad with solder paste (`no_via_in_pads` for the router, `plane_vias` for the ground), and [`tools/holes.py`](tools/holes.py) looks at all of them. The vias of `main-board` are filled and
+  capped, which JLCPCB does [for nothing from six layers up, for a charge on four](https://jlcpcb.com/blog/five-via-finishes). Under a chip's heat pad holes stay, closed by the solder mask on the far face.
 - A place that stays empty has no solder paste (`fn_passives:R_0402_1005Metric_NoPaste`).
 - Wire pads, test points and jumpers that are in the schematic must not be excluded from the position files.
 - Finish, solder mask and silkscreen colours are set in Board Setup or in `fab-rules.toml`.

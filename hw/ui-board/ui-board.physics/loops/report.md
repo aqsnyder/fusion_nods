@@ -6,10 +6,12 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 
 | Loop | L (nH) | Limit (nH) | R (mΩ) | Area (mm²) | Result |
 |---|---|---|---|---|---|
-| Flood: U1 VIN-GND, input cap C24 (100n 0402) | 0.6 | 3 | 3 | 2.8 | ok |
-| Spot: U2 VIN-GND, input cap C34 (100n 0402) | 0.6 | 3 | 4 | 2.5 | ok |
+| Flood: U1 VIN-GND, input cap C24 (100n 0402) | 0.6 | 3 | 3 | 2.9 | ok |
+| Spot: U2 VIN-GND, input cap C34 (100n 0402) | 0.6 | 3 | 4 | 2.3 | ok |
 
-No loop has moved since the record of 2026-12-25 20:41 UTC (the board file has changed since).
+Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
+
+- Spot: U2 VIN-GND, input cap C34 (100n 0402): 0.6 nH, was 0.6 (-10 %)
 
 ## Flood: U1 VIN-GND, input cap C24 (100n 0402)
 
@@ -24,11 +26,11 @@ No loop has moved since the record of 2026-12-25 20:41 UTC (the board file has c
 | Nets | `+BATT`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.4 mm grid, in a box 1.5 mm around the loop's pads (5.3 x 4.2 mm) |
-| Model | 575 filaments, kept as `inputs/loop1_Flood__U1_VIN_GND__input_cap_C24__100n_0402.inp` |
-| Area the current encloses | 2.8 mm² (flat on the board: the current goes round on its layers) |
+| Model | 572 filaments, kept as `inputs/loop1_Flood__U1_VIN_GND__input_cap_C24__100n_0402.inp` |
+| Area the current encloses | 2.9 mm² (flat on the board: the current goes round on its layers) |
 
-- 6 neck(s) in the pours are narrower than the 0.4 mm grid and were bridged with a single bar; a finer mesh models them better
-- 3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
+- 5 neck(s) in the pours are narrower than the 0.4 mm grid and were bridged with a single bar; a finer mesh models them better
+- 1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 
 ## Spot: U2 VIN-GND, input cap C34 (100n 0402)
 
@@ -43,22 +45,21 @@ No loop has moved since the record of 2026-12-25 20:41 UTC (the board file has c
 | Nets | `+BATT`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.4 mm grid, in a box 1.5 mm around the loop's pads (5.3 x 4.2 mm) |
-| Model | 606 filaments, kept as `inputs/loop2_Spot__U2_VIN_GND__input_cap_C34__100n_0402.inp` |
-| Area the current encloses | 2.5 mm² (flat on the board: the current goes round on its layers) |
+| Model | 630 filaments, kept as `inputs/loop2_Spot__U2_VIN_GND__input_cap_C34__100n_0402.inp` |
+| Area the current encloses | 2.3 mm² (flat on the board: the current goes round on its layers) |
 
-- 2 neck(s) in the pours are narrower than the 0.4 mm grid and were bridged with a single bar; a finer mesh models them better
-- 1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
+- 2 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `d955dabb7f0c0fbf6d8f701da836405ad68dfa000e9f729823caf99c052b0af7` |
-| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
-| Command | `kicad-physics loops ui-board.kicad_pcb` |
-| Run at | 2026-12-26 01:35:54 UTC |
+| Command | `kicad-physics all ui-board.kicad_pcb` |
+| Run at | 2026-12-26 10:21:36 UTC |

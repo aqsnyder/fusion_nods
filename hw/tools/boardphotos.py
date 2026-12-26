@@ -4,7 +4,8 @@
 
     python3 hw/tools/boardphotos.py                 docs/assets/img/boards/<board>.png for every board, and all.png with
                                                     all of them at one scale
-    python3 hw/tools/boardphotos.py main-board      only this board, and all.png
+    python3 hw/tools/boardphotos.py main-board      only this board, and all.png, which is put together from the boards' own pictures:
+                                                    a minute for two boards instead of four
     python3 hw/tools/boardphotos.py --values        no drawing: after other values or part numbers on a board and nothing else, its
                                                     picture stays and only notes the board's new state
     python3 hw/tools/boardphotos.py --check         no drawing: names the boards whose picture is missing or was drawn
@@ -140,6 +141,22 @@ def compose(name, top, bottom):
     return sheet
 
 
+def front(name):
+    """The front out of a board's own finished picture: it begins at (28, 44) and ends where a white strip follows."""
+    from PIL import Image
+    path = OUT / (name + '.png')
+    if drawn_from(name) != state(name):
+        print('%s: all.png shows an older state of it' % name)
+    with Image.open(path) as im:
+        im = im.convert('RGB').crop((28, 44) + im.size)
+    along = im.transpose(Image.TRANSPOSE) if wide(name) else im             # the back stands below a wide board, else beside it
+    ink = along.convert('L').point(lambda v: 255 if v < 250 else 0)
+    columns = ''.join('1' if v else '0' for v in ink.getprojection()[0]) + '0' * 30
+    ink = ink.crop((0, 0, columns.find('0' * 30), ink.height))
+    along = along.crop((0, 0) + ink.getbbox()[2:])
+    return along.transpose(Image.TRANSPOSE) if wide(name) else along
+
+
 def together(parts):
     """All fronts at one scale, in rows."""
     from PIL import Image, ImageDraw
@@ -210,12 +227,12 @@ def main(argv):
         if n not in BOARDS:
             raise SystemExit('no board called %s; there are %s' % (n, ', '.join(BOARDS)))
     with tempfile.TemporaryDirectory(dir=os.environ.get('BOARDPHOTOS_TMP')) as folder:
-        jobs = [(n, side) for n in BOARDS for side in ('top', 'bottom') if n in wanted or side == 'top']
+        jobs = [(n, side) for n in wanted for side in ('top', 'bottom')]
         with concurrent.futures.ThreadPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
             done = dict(zip(jobs, pool.map(lambda j: cut(render(*j, folder)), jobs)))
     for n in wanted:
         save(compose(n, done[n, 'top'], done[n, 'bottom']), OUT / (n + '.png'), board=state(n))
-    save(together([(n, done[n, 'top'], outline(n)) for n in BOARDS]), OUT / 'all.png')
+    save(together([(n, front(n), outline(n)) for n in BOARDS]), OUT / 'all.png')
     return 0
 
 

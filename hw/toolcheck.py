@@ -13,11 +13,12 @@ What is asked of a board, in the order of the columns:
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
   parts       every footprint from hw/lib on the board is in hw/lib/CHECKED.md with what it was checked against, none open
 
-A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table five things that no
+A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table seven things that no
 board can tell alone: is every part made for the goggle's climate (order/climate.py), do the lanes of cameras and screens arrive
 together with their clocks (tools/lanes.py), is every board drawn, and ordered, on layers that a fab really lists (tools/stackups.py),
-does the order sheet name places for the assembly frame that are clear of parts and of the housing (tools/tabs.py), and do the heads
-of the screws and the posts under them touch what they are meant to (tools/screws.py)?
+does the order sheet name places for the assembly frame that are clear of parts and of the housing (tools/tabs.py), do the heads
+of the screws and the posts under them touch what they are meant to (tools/screws.py), can the fab print every label
+(tools/labels.py), and does no open hole draw the solder out of a pad (tools/holes.py)?
 Exit code 1 when anything is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then
 requirements-spice.txt (see there). KiCad is not needed.
 """
@@ -35,6 +36,8 @@ from pathlib import Path
 HW = Path(__file__).resolve().parent
 sys.path[:0] = [str(HW / "tools"), str(HW.parent / "order")]
 import climate                                        # noqa: E402
+import holes                                          # noqa: E402
+import labels                                         # noqa: E402
 import lanes                                          # noqa: E402
 import membus                                         # noqa: E402
 import padheat                                        # noqa: E402
@@ -185,7 +188,11 @@ def main():
         print("Tabs: " + where + "\n")
         bolted, touch = screws.state()
         print("Screws: " + touch + "\n")
-        bad = bad or bool(faults) or {word, built, held, bolted} != {"ok"}
+        printed, letters = labels.state()
+        print("Labels: " + letters + "\n")
+        dry, solder = holes.state()
+        print("Holes: " + solder + "\n")
+        bad = bad or bool(faults) or {word, built, held, bolted, printed, dry} != {"ok"}
     if args.boards or args.markdown:
         for entry in details:
             print(entry if not args.markdown else "- " + " ".join(entry.splitlines()[0].split()))

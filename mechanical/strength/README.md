@@ -118,7 +118,7 @@ What others found when they bent and dropped boards:
 | Heights | The FPGA's by Efinix's [drawing](https://www.efinixinc.com/docs/titanium-packaging-ug-v6.5.pdf) (figure 50), *0.05 mm* less once it is soldered. For the memory and the converters only the greatest height is known; the lowest is taken *0.2* and *0.15 mm* below it, as chips of their size vary elsewhere |
 | The sheets | By their maker's curves: TG-A6200 gives way by 21 % under 10 psi and by 38 % under 30 ([t-Global](https://hkjdwchip.com/image//files/tglobaltechnology-tga6200552-datasheets-7261.pdf)), TG-A3500 by 30 and 42 % ([t-Global](https://www.farnell.com/datasheets/2877878.pdf)). Between and beyond, an exponential through both points |
 | On a solder ball | [Intel](https://www.intel.com/content/www/us/en/support/programmable/articles/000077198.html) allows 12 g for years on each ball of tin, silver and copper 0.8 mm apart, like the FPGA's, and 7 g at 0.5 mm. The memory's stand 0.65 mm apart: *9.5 g* |
-| The boards | The plates of `fall.py`. The pads give way as the board bends, turn by turn until it rests |
+| The boards | The plates of `fall.py`. The pads give way as the board bends, turn by turn until it rests. How thick a board comes, ±10 %, doesn't matter to a pad: each lies on the face that rests on the posts |
 | The thermal core | 36 g between its seat in front and its two pads. A knock is half a sine wave, and nothing brakes the core, so a real one moves less |
 
 At its tightest, as usual, and at its widest:
@@ -187,7 +187,7 @@ At the tightest the groove is full, today as in the next version. Then the ring 
 | Room | From the 3D file: along the axis of each screw from its tip to the next metal, and the metal behind that |
 | Countersunk heads | Really [2.7 to 3.0 mm](https://cdn.standards.iteh.ai/samples/57373/eec1f81ca47845038a18aa4c66b91e22/ISO-7046-1-2011.pdf) wide with M1.6 and 4.4 to 4.7 with M2.5, in countersinks of 3.5 and 5.4 mm. So the screw goes *0.25 to 0.5 mm* farther in than drawn |
 | Length | *±0.20 mm* at 3 mm, *±0.24* at 4 to 6, *±0.29* at 8 and 10, by the same standard. The next version's sealing screws are shortened by hand, +0/-0.3 |
-| Hole | The last thread before the bottom isn't there: taps leave [1.5 to 2](https://fr.abrams-industries.com/tools/specifications/) uncut, and the pointed end of a screw takes up to one of them back. The hole may be 0.1 mm too shallow, the clamped part 0.05 too thin |
+| Hole | The last thread before the bottom isn't there: taps leave [1.5 to 2](https://fr.abrams-industries.com/tools/specifications/) uncut, and the pointed end of a screw takes up to one of them back. The hole may be 0.1 mm too shallow, the clamped part 0.05 too thin, a circuit board [a tenth of its thickness](https://jlcpcb.com/capabilities/pcb-capabilities), at least 0.1 |
 | Thread | Counted every tenth of a millimetre where metal lies round the screw. Aluminium 6061-T6 shears off at 207 MPa, over *0.7* of the cylinder round the thread. The screws count as class 50, which most of them exceed |
 
 Room left as usual and at the worst, mm; below nothing the screw stands on the bottom first:
