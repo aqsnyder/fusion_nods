@@ -1,0 +1,728 @@
+{
+ "today": {
+  "switch": "SKQGAFE010",
+  "force": 0.98,
+  "shore": 40,
+  "recess": 0.4,
+  "stands_out": 0.6,
+  "parts": {
+   "The opening's frame above the posts of board F": [
+    4.7,
+    4.55,
+    4.85
+   ],
+   "Board F": [
+    -1.0,
+    -1.1,
+    -0.9
+   ],
+   "Solder under the switch": [
+    0.0,
+    -0.05,
+    0.0
+   ],
+   "Switch": [
+    -1.5,
+    -1.7,
+    -1.4
+   ],
+   "The key's plunger": [
+    -2.16,
+    -2.31,
+    -2.01
+   ]
+  },
+  "drawn": 0.04,
+  "tightest": -0.61,
+  "widest": 0.54,
+  "keys": [
+   {
+    "gap": -0.61,
+    "rest": 0.626,
+    "winter_at_rest": 1.597,
+    "night": 1.224,
+    "winter": 1.373,
+    "finger": 0.773,
+    "finger_in": -0.119,
+    "mountain": 2.583,
+    "mountain_in": -0.016,
+    "alone": 1.916,
+    "deep_plate": 4.6,
+    "deep": 4.001
+   },
+   {
+    "gap": -0.5,
+    "rest": 0.482,
+    "winter_at_rest": 1.429,
+    "night": 1.078,
+    "winter": 1.234,
+    "finger": 0.895,
+    "finger_in": -0.004,
+    "mountain": 2.703,
+    "mountain_in": 0.099,
+    "alone": 2.221,
+    "deep_plate": 4.977,
+    "deep": 3.652
+   },
+   {
+    "gap": -0.4,
+    "rest": 0.364,
+    "winter_at_rest": 1.295,
+    "night": 0.962,
+    "winter": 1.122,
+    "finger": 0.984,
+    "finger_in": 0.1,
+    "mountain": 2.787,
+    "mountain_in": 0.203,
+    "alone": 2.448,
+    "deep_plate": 5.348,
+    "deep": 3.308
+   },
+   {
+    "gap": -0.3,
+    "rest": 0.257,
+    "winter_at_rest": 1.176,
+    "night": 0.857,
+    "winter": 1.021,
+    "finger": 1.061,
+    "finger_in": 0.204,
+    "mountain": 2.858,
+    "mountain_in": 0.307,
+    "alone": 2.649,
+    "deep_plate": 5.65,
+    "deep": 3.027
+   },
+   {
+    "gap": -0.2,
+    "rest": 0.162,
+    "winter_at_rest": 1.07,
+    "night": 0.758,
+    "winter": 0.925,
+    "finger": 1.135,
+    "finger_in": 0.308,
+    "mountain": 2.927,
+    "mountain_in": 0.41,
+    "alone": 2.845,
+    "deep_plate": 6.035,
+    "deep": 2.671
+   },
+   {
+    "gap": -0.1,
+    "rest": 0.077,
+    "winter_at_rest": 0.972,
+    "night": 0.661,
+    "winter": 0.827,
+    "finger": 1.215,
+    "finger_in": 0.412,
+    "mountain": 3.004,
+    "mountain_in": 0.514,
+    "alone": 3.058,
+    "deep_plate": 6.291,
+    "deep": 2.431
+   },
+   {
+    "gap": 0.0,
+    "rest": 0.0,
+    "winter_at_rest": 0.876,
+    "night": 0.559,
+    "winter": 0.723,
+    "finger": 1.31,
+    "finger_in": 0.49,
+    "mountain": 3.097,
+    "mountain_in": 0.594,
+    "alone": 3.306,
+    "deep_plate": 6.819,
+    "deep": 1.944
+   },
+   {
+    "gap": 0.04,
+    "rest": 0.0,
+    "winter_at_rest": 0.837,
+    "night": 0.516,
+    "winter": 0.678,
+    "finger": 1.359,
+    "finger_in": 0.505,
+    "mountain": 3.146,
+    "mountain_in": 0.609,
+    "alone": 3.467,
+    "deep_plate": 6.978,
+    "deep": 1.796
+   },
+   {
+    "gap": 0.1,
+    "rest": 0.0,
+    "winter_at_rest": 0.776,
+    "night": 0.447,
+    "winter": 0.607,
+    "finger": 2.359,
+    "finger_in": 0.606,
+    "mountain": 4.103,
+    "mountain_in": 0.706,
+    "alone": 6.205,
+    "deep_plate": 7.216,
+    "deep": 1.575
+   },
+   {
+    "gap": 0.2,
+    "rest": 0.0,
+    "winter_at_rest": 0.667,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 4.389,
+    "finger_in": 0.791,
+    "mountain": 6.144,
+    "mountain_in": 0.89,
+    "alone": 11.472,
+    "deep_plate": 7.615,
+    "deep": 1.205
+   },
+   {
+    "gap": 0.3,
+    "rest": 0.0,
+    "winter_at_rest": 0.544,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 6.607,
+    "finger_in": 0.981,
+    "mountain": 8.392,
+    "mountain_in": 1.081,
+    "alone": 16.792,
+    "deep_plate": 8.012,
+    "deep": 0.836
+   },
+   {
+    "gap": 0.4,
+    "rest": 0.0,
+    "winter_at_rest": 0.194,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 8.92,
+    "finger_in": 1.178,
+    "mountain": 10.716,
+    "mountain_in": 1.28,
+    "alone": null,
+    "deep_plate": 8.405,
+    "deep": 0.472
+   },
+   {
+    "gap": 0.5,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 11.111,
+    "finger_in": 1.384,
+    "mountain": null,
+    "mountain_in": null,
+    "alone": null,
+    "deep_plate": 8.79,
+    "deep": 0.116
+   },
+   {
+    "gap": 0.54,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 11.869,
+    "finger_in": 1.471,
+    "mountain": null,
+    "mountain_in": null,
+    "alone": null,
+    "deep_plate": 8.914,
+    "deep": 0.0
+   }
+  ],
+  "others": {
+   "softer rubber, tightest": {
+    "gap": -0.61,
+    "rest": 0.518,
+    "winter_at_rest": 1.452,
+    "night": 1.124,
+    "winter": 1.276,
+    "finger": 0.862,
+    "finger_in": -0.063,
+    "mountain": 2.671,
+    "mountain_in": 0.062,
+    "alone": 2.135,
+    "deep_plate": 5.777,
+    "deep": 3.201
+   },
+   "softer rubber, widest": {
+    "gap": 0.54,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 10.546,
+    "finger_in": 1.591,
+    "mountain": 11.756,
+    "mountain_in": 2.311,
+    "alone": null,
+    "deep_plate": 9.011,
+    "deep": 0.217
+   },
+   "harder rubber, tightest": {
+    "gap": -0.61,
+    "rest": 0.755,
+    "winter_at_rest": 1.77,
+    "night": 1.344,
+    "winter": 1.491,
+    "finger": 0.661,
+    "finger_in": -0.166,
+    "mountain": 2.47,
+    "mountain_in": -0.08,
+    "alone": 1.639,
+    "deep_plate": 3.96,
+    "deep": 4.348
+   },
+   "harder rubber, widest": {
+    "gap": 0.54,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": null,
+    "finger_in": null,
+    "mountain": null,
+    "mountain_in": null,
+    "alone": null,
+    "deep_plate": 8.618,
+    "deep": 0.0
+   },
+   "lighter switch, tightest": {
+    "gap": -0.61,
+    "rest": 0.783,
+    "winter_at_rest": 1.996,
+    "night": 1.53,
+    "winter": 1.717,
+    "finger": 0.508,
+    "finger_in": -0.174,
+    "mountain": 2.316,
+    "mountain_in": -0.07,
+    "alone": 1.26,
+    "deep_plate": 4.6,
+    "deep": 4.001
+   },
+   "lighter switch, widest": {
+    "gap": 0.54,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 11.073,
+    "finger_in": 1.393,
+    "mountain": null,
+    "mountain_in": null,
+    "alone": null,
+    "deep_plate": 8.914,
+    "deep": 0.0
+   },
+   "heavier switch, tightest": {
+    "gap": -0.61,
+    "rest": 0.522,
+    "winter_at_rest": 1.331,
+    "night": 1.02,
+    "winter": 1.144,
+    "finger": 1.03,
+    "finger_in": -0.065,
+    "mountain": 2.84,
+    "mountain_in": 0.038,
+    "alone": 2.552,
+    "deep_plate": 4.6,
+    "deep": 4.001
+   },
+   "heavier switch, widest": {
+    "gap": 0.54,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": null,
+    "finger_in": null,
+    "mountain": null,
+    "mountain_in": null,
+    "alone": null,
+    "deep_plate": 8.914,
+    "deep": 0.0
+   }
+  },
+  "chance": {
+   "gap": [
+    -0.3,
+    -0.04,
+    0.23
+   ],
+   "presses_itself_night": [
+    0.004,
+    0.013
+   ],
+   "presses_itself_winter": [
+    0.068,
+    0.166
+   ],
+   "finger_too_light": [
+    0.827,
+    0.973
+   ],
+   "finger_too_heavy": [
+    0.0,
+    0.0
+   ],
+   "mountain_too_light": [
+    0.014,
+    0.037
+   ],
+   "mountain_too_heavy": [
+    0.001,
+    0.002
+   ]
+  },
+  "hold": {
+   "out": 1.181,
+   "stretch": 2.006
+  }
+ },
+ "next": {
+  "switch": "SKQGADE010",
+  "force": 2.55,
+  "shore": 50,
+  "recess": 1.0,
+  "stands_out": 1.4,
+  "parts": {
+   "The opening's frame above the posts of board F": [
+    4.7,
+    4.65,
+    4.75
+   ],
+   "Board F": [
+    -1.0,
+    -1.1,
+    -0.9
+   ],
+   "Solder under the switch": [
+    0.0,
+    -0.05,
+    0.0
+   ],
+   "Switch": [
+    -1.5,
+    -1.7,
+    -1.4
+   ],
+   "The key's plunger": [
+    -2.06,
+    -2.16,
+    -1.96
+   ]
+  },
+  "drawn": 0.14,
+  "tightest": -0.36,
+  "widest": 0.49,
+  "keys": [
+   {
+    "gap": -0.36,
+    "rest": 0.177,
+    "winter_at_rest": 0.554,
+    "night": 0.393,
+    "winter": 0.455,
+    "finger": 2.779,
+    "finger_in": 0.378,
+    "mountain": 4.572,
+    "mountain_in": 0.467,
+    "alone": 6.961,
+    "deep_plate": 0.0,
+    "deep": 6.463
+   },
+   {
+    "gap": -0.3,
+    "rest": 0.143,
+    "winter_at_rest": 0.512,
+    "night": 0.357,
+    "winter": 0.42,
+    "finger": 2.84,
+    "finger_in": 0.44,
+    "mountain": 4.63,
+    "mountain_in": 0.529,
+    "alone": 7.136,
+    "deep_plate": 0.0,
+    "deep": 5.759
+   },
+   {
+    "gap": -0.2,
+    "rest": 0.09,
+    "winter_at_rest": 0.449,
+    "night": 0.301,
+    "winter": 0.364,
+    "finger": 2.957,
+    "finger_in": 0.545,
+    "mountain": 4.744,
+    "mountain_in": 0.633,
+    "alone": 7.464,
+    "deep_plate": 0.0,
+    "deep": 5.683
+   },
+   {
+    "gap": -0.1,
+    "rest": 0.042,
+    "winter_at_rest": 0.392,
+    "night": 0.246,
+    "winter": 0.31,
+    "finger": 3.105,
+    "finger_in": 0.651,
+    "mountain": 4.891,
+    "mountain_in": 0.739,
+    "alone": 7.861,
+    "deep_plate": 0.118,
+    "deep": 5.397
+   },
+   {
+    "gap": 0.0,
+    "rest": 0.0,
+    "winter_at_rest": 0.337,
+    "night": 0.19,
+    "winter": 0.253,
+    "finger": 3.292,
+    "finger_in": 0.759,
+    "mountain": 5.081,
+    "mountain_in": 0.847,
+    "alone": 8.345,
+    "deep_plate": 0.185,
+    "deep": 5.316
+   },
+   {
+    "gap": 0.1,
+    "rest": 0.0,
+    "winter_at_rest": 0.282,
+    "night": 0.103,
+    "winter": 0.192,
+    "finger": 3.523,
+    "finger_in": 0.869,
+    "mountain": 5.319,
+    "mountain_in": 0.958,
+    "alone": 8.928,
+    "deep_plate": 0.632,
+    "deep": 4.846
+   },
+   {
+    "gap": 0.14,
+    "rest": 0.0,
+    "winter_at_rest": 0.259,
+    "night": 0.054,
+    "winter": 0.154,
+    "finger": 3.629,
+    "finger_in": 0.914,
+    "mountain": 5.428,
+    "mountain_in": 1.003,
+    "alone": 9.19,
+    "deep_plate": 0.818,
+    "deep": 4.652
+   },
+   {
+    "gap": 0.2,
+    "rest": 0.0,
+    "winter_at_rest": 0.223,
+    "night": 0.0,
+    "winter": 0.075,
+    "finger": 3.802,
+    "finger_in": 0.983,
+    "mountain": 5.606,
+    "mountain_in": 1.072,
+    "alone": 9.616,
+    "deep_plate": 1.016,
+    "deep": 4.443
+   },
+   {
+    "gap": 0.3,
+    "rest": 0.0,
+    "winter_at_rest": 0.158,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 4.129,
+    "finger_in": 1.098,
+    "mountain": 5.942,
+    "mountain_in": 1.188,
+    "alone": 10.411,
+    "deep_plate": 1.496,
+    "deep": 3.946
+   },
+   {
+    "gap": 0.4,
+    "rest": 0.0,
+    "winter_at_rest": 0.085,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 4.501,
+    "finger_in": 1.217,
+    "mountain": 6.323,
+    "mountain_in": 1.306,
+    "alone": 11.308,
+    "deep_plate": 1.989,
+    "deep": 3.437
+   },
+   {
+    "gap": 0.49,
+    "rest": 0.0,
+    "winter_at_rest": 0.012,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 4.87,
+    "finger_in": 1.323,
+    "mountain": 6.7,
+    "mountain_in": 1.414,
+    "alone": 12.195,
+    "deep_plate": 2.453,
+    "deep": 2.969
+   }
+  ],
+  "others": {
+   "softer rubber, tightest": {
+    "gap": -0.36,
+    "rest": 0.147,
+    "winter_at_rest": 0.514,
+    "night": 0.372,
+    "winter": 0.434,
+    "finger": 2.803,
+    "finger_in": 0.479,
+    "mountain": 4.59,
+    "mountain_in": 0.585,
+    "alone": 7.054,
+    "deep_plate": 0.347,
+    "deep": 5.6
+   },
+   "softer rubber, widest": {
+    "gap": 0.49,
+    "rest": 0.0,
+    "winter_at_rest": 0.062,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 5.057,
+    "finger_in": 1.412,
+    "mountain": 6.905,
+    "mountain_in": 1.52,
+    "alone": 12.64,
+    "deep_plate": 3.191,
+    "deep": 2.737
+   },
+   "harder rubber, tightest": {
+    "gap": -0.36,
+    "rest": 0.214,
+    "winter_at_rest": 0.603,
+    "night": 0.419,
+    "winter": 0.481,
+    "finger": 2.748,
+    "finger_in": 0.294,
+    "mountain": 4.547,
+    "mountain_in": 0.368,
+    "alone": 6.86,
+    "deep_plate": 0.0,
+    "deep": 6.444
+   },
+   "harder rubber, widest": {
+    "gap": 0.49,
+    "rest": 0.0,
+    "winter_at_rest": 0.0,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 5.048,
+    "finger_in": 1.231,
+    "mountain": 6.87,
+    "mountain_in": 1.305,
+    "alone": 12.657,
+    "deep_plate": 1.656,
+    "deep": 3.222
+   },
+   "lighter switch, tightest": {
+    "gap": -0.36,
+    "rest": 0.222,
+    "winter_at_rest": 0.692,
+    "night": 0.492,
+    "winter": 0.569,
+    "finger": 2.192,
+    "finger_in": 0.279,
+    "mountain": 3.992,
+    "mountain_in": 0.368,
+    "alone": 5.468,
+    "deep_plate": 0.0,
+    "deep": 6.463
+   },
+   "lighter switch, widest": {
+    "gap": 0.49,
+    "rest": 0.0,
+    "winter_at_rest": 0.015,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 4.063,
+    "finger_in": 1.214,
+    "mountain": 5.886,
+    "mountain_in": 1.304,
+    "alone": 10.191,
+    "deep_plate": 2.453,
+    "deep": 2.969
+   },
+   "heavier switch, tightest": {
+    "gap": -0.36,
+    "rest": 0.148,
+    "winter_at_rest": 0.461,
+    "night": 0.328,
+    "winter": 0.379,
+    "finger": 3.364,
+    "finger_in": 0.478,
+    "mountain": 5.152,
+    "mountain_in": 0.566,
+    "alone": 8.467,
+    "deep_plate": 0.0,
+    "deep": 6.463
+   },
+   "heavier switch, widest": {
+    "gap": 0.49,
+    "rest": 0.0,
+    "winter_at_rest": 0.01,
+    "night": 0.0,
+    "winter": 0.0,
+    "finger": 6.064,
+    "finger_in": 1.411,
+    "mountain": 7.909,
+    "mountain_in": 1.5,
+    "alone": 15.158,
+    "deep_plate": 2.453,
+    "deep": 2.969
+   }
+  },
+  "chance": {
+   "gap": [
+    -0.14,
+    0.06,
+    0.27
+   ],
+   "presses_itself_night": [
+    0.0,
+    0.0
+   ],
+   "presses_itself_winter": [
+    0.0,
+    0.0
+   ],
+   "finger_too_light": [
+    0.0,
+    0.0
+   ],
+   "finger_too_heavy": [
+    0.0,
+    0.0
+   ],
+   "mountain_too_light": [
+    0.0,
+    0.0
+   ],
+   "mountain_too_heavy": [
+    0.0,
+    0.0
+   ]
+  },
+  "hold": {
+   "out": 0.94,
+   "stretch": 1.731
+  }
+ }
+}

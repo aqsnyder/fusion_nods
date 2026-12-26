@@ -139,7 +139,7 @@ static void off(void) {
         if (pressed) motion_is_down(SHOWS);
         pressed = false;
         go(SUPPLY);
-    } else if (keep_done() && keys_quiet() && port_bus_state() != BUS_BUSY) port_sleep();    /* else the battery's clock line would stay low all the while */
+    } else if (keep_done() && keys_quiet() && port_bus_state() != BUS_BUSY) port_sleep(keys_quiet);      /* else the battery's clock line would stay low all the while */
     else port_rest(rest);
 }
 
@@ -229,7 +229,8 @@ static unsigned faults(void) {
     if (core_runs()) on_since[2] = now;
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
            (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (core_in_step() ? 0 : FAULT_SYNC) | (core_whole() ? 0 : FAULT_ROWS) |
-           (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0);
+           (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0) |
+           (keys_stuck() && keys_stuck() != (FRONT | REAR | LOWER) ? FAULT_KEY : 0);
 }
 
 static void mind(void) {
@@ -330,11 +331,12 @@ static void give_up(void) {
 void goggle_poll(void) {
     port_alive();
     if (!unit) {
-        port_sleep();
+        port_sleep(keys_quiet);
         return;
     }
     if (phase > IS_OFF && phase < FALLS) motion_poll();
     if (phase > IS_OFF && phase < RUNS) gauge_poll();       /* so that its hours stand there with the first picture. Later battery_poll() asks it */
+    if (phase > SUPPLY && phase < RUNS && !port_get(SYS_PG)) fail("a supply is gone");      /* or else the FPGA would begin anew together with it */
     uint32_t t = port_now() - since;
     switch (phase) {
     case IS_OFF:

@@ -195,6 +195,11 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - Housing FN-111: the thermal camera's nose stands on the chin, with a foot as wide as itself that begins at the front wall and is 11.4 long.
   - Bosses, posts and ears reach the wall beside them: on the camera cell FN-121 the boss of its pin, on the covers FN-102 and FN-113 the bosses of the screws, on the battery tray FN-131 posts, saddles and ears, on the lid FN-132 ears and the vent's seat.
   - Then the cap goes straight in, `OTHER_WAYS` in `together.py` can go, and `THREADS` there needs a row for every pair whose threads are drawn as before they are cut.
+- **Keys that click** (D-124, [why](../docs/mechanical.md#do-the-buttons-click)). All sizes in mm:
+  - Key plate FN-137: the three recesses 1.00 ±0.03 deep in place of 0.40, so 0.59 of the plate stay under the keys.
+  - Keys FN-114: silicone 50A, the plunger ends 2.06 ±0.10 below the flange in place of 2.16 ±0.15, the cap stands 1.4 out of the lid's pad in place of 0.6.
+  - Housing FN-111: the frame round the keys' opening 4.70 ±0.05 above the posts of board F, measured from them.
+  - Board F: SKQGADE010 in place of SKQGAFE010 for SW1 to SW3, on the same footprint. It belongs to the new plate, so it comes with this version and not before.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

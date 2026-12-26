@@ -110,7 +110,7 @@ The numbers are those of the first picture. Helmet and mount in the model are kn
 | 5 | The plug | Pull it with two fingers from the side, bare and with gloves | *3 mm* between bridge and mount, 6.5 mm to pull |
 | 6 | Flipping it up | Slowly, all the way: does anything touch, does the cord follow | *5 mm* at the start, *16 mm* at the top |
 | 7 | Weight | Half an hour with the pack, half an hour without it | A fifth less pull than an AN/PVS-31A |
-| 8 | Buttons | Find all three blind and with gloves, press each for a second. Does the goggle move? | Q-95 |
+| 8 | Buttons | Find all three blind and with gloves, press each for a second. Does the goggle move? Do you ever touch two at once? | 12 mm apart, their caps 6.2 mm wide (Q-95) |
 
 Try it with your glasses on too: there are *20 mm* between eye and lens.
 

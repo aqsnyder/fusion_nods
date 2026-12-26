@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, whether every threaded ring reaches its stop, and whether a cutter gets to every face. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -16,6 +16,7 @@ python3 mechanical/strength/squeeze.py                               # how hard 
 python3 mechanical/strength/reach.py                                 # does every screw clamp before it stands on the bottom of its hole: "The screws" below
 python3 mechanical/strength/rings.py                                 # does every threaded ring, nut and cap reach its stop: "The rings" below
 ~/fem/bin/python mechanical/strength/cutters.py                      # do drills, mills and taps get to every face and thread of the metal parts: "The cutters" below
+~/fem/bin/python mechanical/strength/keys.py                         # do the three buttons click at every size of their parts, in the cold and under water: "The buttons" below
 ```
 
 The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
@@ -265,6 +266,31 @@ Every tap gets in, 61 in one of each part, and every large thread can be cut all
 
 A worker process once hung for good inside manifold3d, which starts threads of its own. So the parts are laid into cells by numpy, and manifold3d is only asked outside the workers.
 
+## The buttons
+
+`keys.py`, a good minute, presses a button at every size that drawings and makers allow (D-124): by a finger, after a cold night, on a mountain and under water. It writes `keys.json`, and with `--next OTHER.glb`, the 3D file of the next version, also
+`docs/assets/img/keys.svg`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-the-buttons-click). `--test` holds the calculation against two cases with a known answer: it meets a cylinder that is squeezed without
+friction to 0.1 %, and a flat round stem in a thick block to 1 %.
+
+| | |
+|---|---|
+| The shapes | Key, key plate and the lid's hole, from the 3D file, cut along the key's axis |
+| The rubber | Moves far and keeps its volume, the same all round its axis: a neo-Hookean solid in triangles of 0.1 to 0.35 mm. Its stiffness follows from its hardness by *Gent's formula*. The flange is held fast from 4.25 mm off the axis on |
+| In the cold | *1.4 times* as stiff, as [silicone is](https://www.electronics.org/system/files/technical_resource/E14&S05-04.pdf) below about -35 °C |
+| The switch | Its stem, 2 mm wide, goes down by 0.25 mm. The dome under it gives way after *0.15 mm* and then pushes back with *0.6* of its force |
+| Plate and stem | Don't give way, and the rubber slides on them |
+| The air | 101.3 kPa at 20 °C when the housing was closed. Outside 101.3 at -40 °C, 104 at -46, 57.2 at 4,572 m, 18.8 in an aircraft's hold |
+| Room between key and switch | The frame 4.70 ±0.15 mm above the posts of board F, in the next version ±0.05. Board F 1.00 ±0.10. Up to *0.05* of solder. The switch [1.5 +0.2/-0.1](https://www.lcsc.com/product-detail/C202424.html). The key's plunger ±0.15, class M2 of ISO 3302-1 for [moulded rubber](https://www.martins-rubber.co.uk/wp-content/uploads/2021/08/standard-tolerance-guide-sheet.pdf), in the next version ±0.10, M1 |
+| How often | 200,000 goggles, every size evenly spread between its limits. *A good shop keeps closer to the middle* |
+
+| What a finger needs, N | Today | In the next version |
+|---|---|---|
+| From the tightest room to the widest | *0.8 to 12* | *2.8 to 4.9* |
+| With rubber 5 points softer or harder | *0.7 to more than 12* | *2.7 to 5.1* |
+| With a switch a fifth lighter or heavier | *0.5 to more than 12* | *2.2 to 6.1* |
+
+In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* in the next version, and stretches its web to *2.0* and *1.7* times its length. Silicone tears at *four times* and more.
+
 ## What it leaves out
 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
@@ -276,4 +302,5 @@ A worker process once hung for good inside manifold3d, which starts threads of i
   That blow is not calculated.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.
 - **What else a shop has to think of:** how a part is clamped, the raw metal that is still in the way at the start, thin walls that chatter, and how fine a face gets. `cutters.py` knows no lathe, and doesn't count circuit boards among the parts that could stand in the metal that stays.
+- **Ice and dirt round a button,** and what years do to its rubber. The switch's maker gives neither a tolerance for its force nor a load that it bears at rest.
 - **Any test.** Nothing has been built.

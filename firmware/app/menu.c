@@ -21,7 +21,7 @@ static const struct { float share; const char *text; } powers[] = {{0.03f, "3 %"
 static const struct { bool on[2]; const char *text; } lights[] = {{{true, false}, "FLOOD"}, {{false, true}, "SPOT"}, {{true, true}, "BOTH"}};
 static const struct { unsigned fault; const char *text; } outs[] = {
     {FAULT_LEFT, "LEFT OUT"}, {FAULT_RIGHT, "RIGHT OUT"}, {FAULT_HEAT, "HEAT OUT"}, {FAULT_SYNC, "HEAT SYNC"}, {FAULT_ROWS, "HEAT ROWS"},
-    {FAULT_MOTION, "MOTION"}, {FAULT_HOT, "TOO HOT"}};
+    {FAULT_MOTION, "MOTION"}, {FAULT_HOT, "TOO HOT"}, {FAULT_KEY, "KEY STUCK"}};
 #define COUNT(a) ((int)(sizeof(a) / sizeof *(a)))
 
 static enum { CLOSED, LIGHT, POWER, ACROSS, UP_DOWN, FLAT, NEAR, ITEMS } item;  /* of the set-up line */
@@ -186,6 +186,7 @@ static void compose(struct line *l) {
 void menu_poll(void) {
     if (item && port_now() - touched > CLOSES) item = CLOSED;
     if (tells && port_now() - brightened > TELLS) tells = false;
+    if (keys_stuck() & FRONT) aims = false;     /* it counted when it went down, and nobody can take that back */
     enum mode m = aims ? MODE_OUTLINE : keep.mode;
     view_mode(m, core_flattens() && m != MODE_ONLY_HEAT);      /* a frozen picture of the heat wouldn't turn with the head */
     view_place(keep.heat, near ? nears[keep.near].metres : 0);
@@ -202,5 +203,5 @@ void menu_poll(void) {
     drawn = l;
     signs_clear();
     if (l.battery) signs_battery((float)(l.battery - 1) / 37);
-    for (int i = 0; i < COUNT(l.part); i++) signs_text(l.part[i].at, l.part[i].text);
+    for (int i = 0; i < COUNT(drawn.part); i++) signs_text(drawn.part[i].at, drawn.part[i].text);
 }

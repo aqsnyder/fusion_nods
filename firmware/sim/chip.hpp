@@ -341,7 +341,7 @@ struct Micro {
   bool keys[3] = {};
   void follow_keys() {                                  // the tests move them when they like
     for (int i = 0; i < 3; i++) {
-      if (w.keys[i] && !keys[i] && reg[REG(EXTI, EXTI, FTSR1)] >> (13 + i) & 1 && field(REG(SYSCFG, SYSCFG, EXTICR) + 12, 4 + 4 * (uint32_t)i, 4) == 2) edge(13 + i);
+      if (w.keys[i] != keys[i] && reg[w.keys[i] ? REG(EXTI, EXTI, FTSR1) : REG(EXTI, EXTI, RTSR1)] >> (13 + i) & 1 && field(REG(SYSCFG, SYSCFG, EXTICR) + 12, 4 + 4 * (uint32_t)i, 4) == 2) edge(13 + i);
       keys[i] = w.keys[i];
     }
   }

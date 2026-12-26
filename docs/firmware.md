@@ -68,6 +68,7 @@ What is set stays, also when the battery is taken out.
 | **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
 | **A new battery's gauge** | Its maker sets it for other cells, by which ours pass for empty when they are half full. Until it has been told ours (Q-43), the goggle goes by the battery's voltage and shows no hours | A gauge that hasn't been told isn't believed. The hours of one that has stand there with the first picture |
 | **Too hot** | The infrared lights dim by their own sensor from 70 °C on. It sits in the housing's metal, so it also tells how warm the screens are (D-107): they dim step by step from 10 °C below their limit | In air of 30 °C both lights settle at *79 °C* and half their power. On a night of 26 °C no screen is dimmed for nothing |
+| **A button stays down:** dirt beside it, a strap over it, a broken switch | After ten seconds without another press the others work without it, and the line says KEY STUCK (D-125). Front and rear held still switch the goggle off and on: whoever presses both presses the one that sticks as well | Each of the three, also after a dive. Switched off the goggle sleeps as usual. Awake all the time it would empty a full battery in *two months* |
 | **Something fails** | It is switched off and tried again, each time a little later. The rest goes on, and the line says what is missing: LEFT OUT, RIGHT OUT, HEAT OUT, MOTION. HEAT SYNC and HEAT ROWS mean that the thermal core isn't [set as it should be](thermal.md#what-has-to-be-set-once). Without a camera both eyes still get the heat | A screen is back after *3 s*, the whole goggle after a fault of the FPGA in *1.3 s* |
 
 Switched on by hand it shows a picture for ten seconds even if it hangs flipped up, because whoever presses the buttons wants to see something.
@@ -126,8 +127,8 @@ allow, such as a supply taken away too early. For the cameras that is Sony's [da
 
 | Simulated goggle | What it is for |
 |---|---|
-| The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, half with the slowest and half with the fastest clock that the chip may have |
-| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,554 things happen. Signals and messages agree within *0.01 ms*, and all 24,402 words of the FPGA's tables are the same. From the pictures the FPGA reads that the cameras do what they were told |
+| The program's source on a computer, with a model of the FPGA | All that is in the tables above, and 160 storms of random buttons, flips, light and broken parts, a button that sticks among them, half with the slowest and half with the fastest clock that the chip may have |
+| The same with [the FPGA's real code](picture-path.md) | Do the two understand each other? In three seconds of start, day, night and stop the same 2,554 things happen. The FPGA's signals agree within *0.01 ms*, messages within *0.02*, and going off, for which the program looks at the buttons every 5 ms, within *1.5*. All 24,402 words of the FPGA's tables are the same. From the pictures the FPGA reads that the cameras do what they were told |
 | The finished program, instruction by instruction, in a simulated STM32G474 | Does it still work on the chip, and in time? The same 2,554 things happen, never more than *5 ms* apart, because the buttons are looked at every 5 ms |
 
 The FPGA's small first design is its real code in all three. The updates run in the first and the third, and once more with the adapter's own program and the computer's own at the other end of the line.
@@ -136,8 +137,8 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | Question | Answer |
 |---|---|
 | How long until both eyes see? | *0.9 s* after the buttons are let go; heat *2.6 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
-| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.09 ms* before they are wanted |
-| Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), 2 at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
+| Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.08 ms* before they are wanted, also when the line in the picture changes just then |
+| Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), *2.4* at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
 | How busy is the processor? | *29 to 38 %* of its time |
 | Does it fit? | 53 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
@@ -175,6 +176,10 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - Called back twice in a row, the goggle went back to the version that had just been given up.
 - The values that ST lists for 400 kHz count on slow edges. With quick ones the socket's data lines ran at 444. Now it is 360 at most.
 - A battery whose plug bounces could be taken for the adapter, and the goggle would have stayed dark until it was plugged in again.
+- A button that stayed down took the other two with it. By hand the goggle could no longer be switched on or off, and switched off it never slept (D-125).
+- When the line in the picture changed just before a picture began, painting all of it at once took *0.3 ms*, and the first shifts for the noise reduction came only *0.04 ms* before they were wanted. Now it is painted a few letters
+  at a time.
+- When a supply gave way for a moment during the start, the FPGA began to load as soon as it was back, where Efinix wants 4.5 ms first. Now the start begins anew, and the picture comes *1.3 s* later.
 
 {: .guess }
 All of this is a simulation, and its parts behave as their makers describe them, or as we guess where they don't say. What only real parts can show stands below.

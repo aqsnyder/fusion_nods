@@ -7,10 +7,14 @@
 #include "letters.h"
 
 enum { ROWS = 64, COLS = 512, WIDE = COLS / 32, WORDS = COLS / 8,
-       LINE = 32, CROSS = 31, RIM = 2 };        /* rows of the line, and of the cross below it; everything has a dark rim */
+       LINE = 32, CROSS = 31, RIM = 2,          /* rows of the line, and of the cross below it; everything has a dark rim */
+       TEXTS = 4,
+       AT_ONCE = 4 };                           /* letters in a turn. A whole line at once takes 0.3 ms, and the shifts for the noise reduction would wait for it */
 static uint32_t bright[ROWS][WIDE], half[ROWS][WIDE];           /* a bit for a pixel, the leftmost lowest */
 static uint16_t sent[ROWS][WORDS];
 static uint64_t to_send;                        /* rows */
+static struct { int col; const char *rest; } texts[TEXTS];
+static int unpainted;                           /* so many of them */
 
 static void paint(int row, int col, uint32_t full, uint32_t part) {
     if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return;
@@ -32,6 +36,7 @@ static void box(int row, int col, int rows, int cols) {
 void signs_clear(void) {
     memset(bright, 0, LINE * sizeof *bright);
     memset(half, 0, LINE * sizeof *half);
+    unpainted = 0;
     to_send |= (1ull << (LINE + RIM)) - 1;
 }
 
@@ -53,14 +58,22 @@ void signs_battery(float full) {                /* a frame with round corners, i
     box(10, 10, 13, (int)lrintf(37 * fmaxf(0, fminf(1, full))) + 1);
 }
 
-int signs_text(int col, const char *text) {
-    for (; *text; text++) {
+void signs_text(int col, const char *text) {
+    if (unpainted == TEXTS) return;
+    texts[unpainted].col = col;
+    texts[unpainted++].rest = text;
+}
+
+static void paint_letters(void) {
+    int t = unpainted - 1;
+    for (int n = 0; n < AT_ONCE && *texts[t].rest; n++) {
         const struct letter *l = letters;
-        while (l->c && l->c != *text) l++;
-        for (int r = 0; r < l->rows; r++) paint(l->first + r, col + l->left, letter_ink[l->ink + r][0], letter_ink[l->ink + r][1]);
-        col += l->step;
+        while (l->c && l->c != *texts[t].rest) l++;
+        for (int r = 0; r < l->rows; r++) paint(l->first + r, texts[t].col + l->left, letter_ink[l->ink + r][0], letter_ink[l->ink + r][1]);
+        texts[t].col += l->step;
+        texts[t].rest++;
     }
-    return col;
+    if (!*texts[t].rest) unpainted = t;
 }
 
 static uint16_t spread(uint32_t eight) {        /* a zero after each bit */
@@ -70,6 +83,10 @@ static uint16_t spread(uint32_t eight) {        /* a zero after each bit */
 }
 
 void signs_poll(void) {
+    if (unpainted) {                            /* nothing goes out before the line is whole */
+        paint_letters();
+        return;
+    }
     if (!to_send) return;
     int row = 0;
     while (!(to_send >> row & 1)) row++;

@@ -21,7 +21,7 @@ void menu_hidden(bool hidden);                  /* nobody looks: no light leaves
 bool menu_aims(void);
 
 /* What goggle.c knows and the wearer should */
-enum menu_fault { FAULT_LEFT = 1, FAULT_RIGHT = 2, FAULT_HEAT = 4, FAULT_MOTION = 8, FAULT_HOT = 16, FAULT_SYNC = 32, FAULT_ROWS = 64 };         /* the last two: core.h */
+enum menu_fault { FAULT_LEFT = 1, FAULT_RIGHT = 2, FAULT_HEAT = 4, FAULT_MOTION = 8, FAULT_HOT = 16, FAULT_SYNC = 32, FAULT_ROWS = 64, FAULT_KEY = 128 };        /* SYNC and ROWS: core.h */
 void menu_faults(unsigned faults);
 void menu_most_bright(int level);               /* the screens are too hot for more, or the battery is nearly empty */
 

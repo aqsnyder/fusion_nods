@@ -64,7 +64,7 @@ void port_restart(int place) __attribute__((noreturn));
 
 void port_alive(void);                                  /* or else the watchdog starts everything anew after half a second */
 void port_rest(uint32_t (*most)(void));                 /* until an interrupt comes, or for so many microseconds. Asked while interrupts wait */
-void port_sleep(void);                                  /* until a key is touched or the motion sensor calls */
+void port_sleep(bool (*quiet)(void));                   /* until a key goes down or up or the motion sensor calls. Asked while interrupts wait */
 void port_say(const char *text);                        /* for the bench, read out over the debug lines */
 
 /* What the interrupts call, with the time at which the line rose */

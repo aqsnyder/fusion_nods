@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 408" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="12" y="20" fill="#191919" font-weight="bold">What a finger needs, N</text>
+<rect x="46" y="220.3" width="410" height="53.7" fill="#fdeee6"/>
+<rect x="46" y="44.0" width="410" height="19.2" fill="#fdeee6"/>
+<path d="M46 274.0h410" stroke="#dddddd"/>
+<text x="38" y="279" fill="#666666" text-anchor="end">0</text>
+<path d="M46 235.7h410" stroke="#dddddd"/>
+<text x="38" y="241" fill="#666666" text-anchor="end">2</text>
+<path d="M46 197.3h410" stroke="#dddddd"/>
+<text x="38" y="202" fill="#666666" text-anchor="end">4</text>
+<path d="M46 159.0h410" stroke="#dddddd"/>
+<text x="38" y="164" fill="#666666" text-anchor="end">6</text>
+<path d="M46 120.7h410" stroke="#dddddd"/>
+<text x="38" y="126" fill="#666666" text-anchor="end">8</text>
+<path d="M46 82.3h410" stroke="#dddddd"/>
+<text x="38" y="87" fill="#666666" text-anchor="end">10</text>
+<path d="M46 44.0h410" stroke="#dddddd"/>
+<text x="38" y="49" fill="#666666" text-anchor="end">12</text>
+<path d="M46 220.3h410" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="52" y="234" fill="#666666">2.8 N, the least that is asked for</text>
+<path d="M46 63.2h410" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="52" y="57" fill="#666666">11 N, the most</text>
+<path d="M74.4 259.2L109.1 256.8L140.6 255.1L172.2 253.7L203.7 252.2L235.2 250.7L266.8 248.9L279.4 248.0L298.3 228.8L329.8 189.9L361.4 147.4L392.9 103.0L424.5 61.0L437.1 46.5" fill="none" stroke="#9a9a9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="279.4" cy="248.0" r="5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<path d="M153.2 220.7L172.2 219.6L203.7 217.3L235.2 214.5L266.8 210.9L298.3 206.5L310.9 204.4L329.8 201.1L361.4 194.9L392.9 187.7L421.3 180.7" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="310.9" cy="204.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="78" y="294" fill="#666666" text-anchor="middle">-0.6</text>
+<text x="141" y="294" fill="#666666" text-anchor="middle">-0.4</text>
+<text x="204" y="294" fill="#666666" text-anchor="middle">-0.2</text>
+<text x="267" y="294" fill="#666666" text-anchor="middle">0</text>
+<text x="330" y="294" fill="#666666" text-anchor="middle">0.2</text>
+<text x="393" y="294" fill="#666666" text-anchor="middle">0.4</text>
+<text x="456" y="294" fill="#666666" text-anchor="middle">0.6</text>
+<path d="M74.4 312H437.1" stroke="#9a9a9a" stroke-width="2"/><path d="M172.2 312H339.3" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/>
+<path d="M153.2 332H421.3" stroke="#257de0" stroke-width="2"/><path d="M222.6 332H351.9" stroke="#257de0" stroke-width="8" stroke-linecap="round"/>
+<text x="12" y="372" fill="#666666">mm between key and switch; below 0 the key stands on it</text>
+<text x="371" y="117" fill="#191919" text-anchor="end">today</text>
+<text x="450" y="213" fill="#191919" text-anchor="end">next version</text>
+<text x="498" y="20" fill="#191919" font-weight="bold">How far a night at -46 °C closes the switch by itself, %</text>
+<rect x="532" y="44.0" width="410" height="76.7" fill="#fdeee6"/>
+<path d="M532 274.0h410" stroke="#dddddd"/>
+<text x="524" y="279" fill="#666666" text-anchor="end">0</text>
+<path d="M532 235.7h410" stroke="#dddddd"/>
+<text x="524" y="241" fill="#666666" text-anchor="end">25</text>
+<path d="M532 197.3h410" stroke="#dddddd"/>
+<text x="524" y="202" fill="#666666" text-anchor="end">50</text>
+<path d="M532 159.0h410" stroke="#dddddd"/>
+<text x="524" y="164" fill="#666666" text-anchor="end">75</text>
+<path d="M532 120.7h410" stroke="#dddddd"/>
+<text x="524" y="126" fill="#666666" text-anchor="end">100</text>
+<path d="M532 82.3h410" stroke="#dddddd"/>
+<text x="524" y="87" fill="#666666" text-anchor="end">125</text>
+<path d="M532 44.0h410" stroke="#dddddd"/>
+<text x="524" y="49" fill="#666666" text-anchor="end">150</text>
+<path d="M532 120.7h410" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="677" y="115" fill="#666666">from here on the key presses itself</text>
+<path d="M560.4 63.5L595.1 84.8L626.6 102.0L658.2 117.4L689.7 132.2L721.2 147.2L752.8 163.1L765.4 170.0L784.3 180.9L815.8 274.0L847.4 274.0L878.9 274.0L910.5 274.0L923.1 274.0" fill="none" stroke="#9a9a9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="765.4" cy="170.0" r="5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<path d="M639.2 204.2L658.2 209.6L689.7 218.2L721.2 226.5L752.8 235.2L784.3 244.6L796.9 250.4L815.8 262.5L847.4 274.0L878.9 274.0L907.3 274.0" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="796.9" cy="250.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="564" y="294" fill="#666666" text-anchor="middle">-0.6</text>
+<text x="627" y="294" fill="#666666" text-anchor="middle">-0.4</text>
+<text x="690" y="294" fill="#666666" text-anchor="middle">-0.2</text>
+<text x="753" y="294" fill="#666666" text-anchor="middle">0</text>
+<text x="816" y="294" fill="#666666" text-anchor="middle">0.2</text>
+<text x="879" y="294" fill="#666666" text-anchor="middle">0.4</text>
+<text x="942" y="294" fill="#666666" text-anchor="middle">0.6</text>
+<path d="M560.4 312H923.1" stroke="#9a9a9a" stroke-width="2"/><path d="M658.2 312H825.3" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/>
+<path d="M639.2 332H907.3" stroke="#257de0" stroke-width="2"/><path d="M708.6 332H837.9" stroke="#257de0" stroke-width="8" stroke-linecap="round"/>
+<text x="498" y="372" fill="#666666">mm between key and switch; below 0 the key stands on it</text>
+<text x="740" y="148" fill="#191919">today</text>
+<text x="639" y="251" fill="#191919">next version</text>
+<text x="12" y="396" fill="#666666">The dot is the key as drawn. Under each scale: the room that keys can have, thick where nine of ten have it.</text>
+</svg>

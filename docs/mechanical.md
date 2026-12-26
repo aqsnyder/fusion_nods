@@ -322,6 +322,35 @@ A tap gets into every threaded hole, and every large thread can be cut all round
 **The cap of that chamber doesn't go straight in either,** as the [film](inside.md) shows it: the plate's front edge stands in its way too. Today it has to come from below, between edge and chamber, with *0.8 mm* to spare on both sides. The check of the assembly had not seen it,
 because it left out all that happens between two parts which screw into each other. Now it leaves out their threads alone.
 
+## Do the buttons click?
+
+Between a finger and the click lie a rubber key, which keeps the water out as well, and five parts whose thicknesses add up: the housing's frame, the circuit board, its solder, the switch and the key's own plunger.
+A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-buttons) presses such a key at every size that drawings and makers allow, by a finger, in the cold, on a mountain and under water. *Calculated on 2026-12-26:*
+
+| | As drawn today | In the model's next version (D-124) |
+|---|---|---|
+| Room between key and switch | 0.04 mm as drawn, *-0.61 to 0.54* | 0.14 mm as drawn, *-0.36 to 0.49* |
+| What a finger needs | *1.4 N* as drawn, *0.8 to 12* | *3.6 N* as drawn, *2.8 to 4.9* |
+| The same at 4,572 m | *2.6 N to more than 12* | *4.6 to 6.7 N* |
+| After a night at -46 °C | in *one goggle in six* a key presses itself | none does |
+| Under water, a key presses itself from | *1.9 m* on, or never | *7 to 12 m* on |
+| At 20 m the switch carries | up to *4.0 N*, the plate under the key *4.6 to 8.9* | *3.0 to 6.5 N*, the plate up to *2.5* |
+
+![How hard a finger has to press at every room between key and switch, and how near the cold comes to closing the switch, today and in the next version](assets/img/keys.svg)
+
+**What is asked for.** The US military's standard for controls, MIL-STD-1472G, wants [2.8 to 11 N](https://hfcc.dot.gov/publications/docs/GeneralGuidance/zz_FAA_GeneralGuidanceDoc_Chapter_06_Section_04.html) on a button for one finger. Five in six of today's keys take less, and in the widest room one takes more.
+
+**Why the cold presses them.** The housing is closed for good (D-66). At -46 °C the nitrogen in it is down to *79 kPa*, and outside the air of a winter's high has up to *104*. That difference pushes the keys in like 2.6 m of water.
+On a mountain it is the other way round: they bulge outwards, and a finger has to press against that too.
+
+**Why today's force spreads so far.** The key comes to rest on its plate after 0.4 mm. Where the parts are thick the switch has closed before that. Where they are thin a finger has to squeeze the rubber against the plate until the key's middle gets there.
+
+**The cure** is a recess in the plate that is 1.0 mm deep, so that the key rests only after the switch has closed, a switch of the same size that takes 2.55 N in place of 0.98, slightly harder silicone, and a frame milled to ±0.05 mm.
+That switch belongs to the new plate. Behind today's one a finger would need *10 N* with it, and up to *14*.
+
+**What only a hand can say:** whether one finds them blind and hits one at a time. The caps are 6.2 mm wide and 12 mm apart, where [guidance for cockpits](https://hfcc.dot.gov/publications/docs/GeneralGuidance/zz_FAA_GeneralGuidanceDoc_Chapter_06_Section_04.html) asks for 9.5 mm, and for 16 to 19 from middle to middle.
+The [printed goggle](try-on.md) has them where the real one will (Q-95).
+
 ## What is still a guess
 
 {: .guess }
