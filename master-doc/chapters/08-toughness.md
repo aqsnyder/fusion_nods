@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#Do the rings reach their stops?", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -67,6 +67,22 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 **A screw that stands on the bottom of its hole** feels tight and clamps nothing. In the model every screw has room before its tip. A real one sits deeper, may be longer than it is called, and finds no thread right at the bottom.
 
 **At 6 of 16 places** today's screws would usually stand on the bottom before they clamp, or just as they do. In the next version of the model none does: most of them are shorter there, and some of the holes deeper.
+
+</div>
+
+<div class="new"></div>
+
+## Do the rings and caps reach their stops?
+
+{{ fig("docs/assets/img/eyepiece-stop.svg", "The upper edge of an eyepiece cut through, the eye on the left. Today the pod's thread runs out before the step, and the lens cell jams there. In the next version it ends in a free groove, and in that lies a nylon line.", height=2.9) }}
+
+{{ page_table("docs/mechanical.md", "Do the rings reach their stops?", cls="tight") }}
+
+<div class="two">
+
+**No tool cuts a full thread right up to a shoulder.** In its last shallow turns whatever is screwed on jams, before it touches its stop. As the goggle is drawn today that happens to all six kinds of rings and caps. Three of them are there to press a seal.
+
+**An eyepiece needs a stop at both ends.** Today it could be turned out of its seal, and after three turns out of the pod. In the next version the nylon line stops it. Pulled out through a small window, the line lets the lenses go again.
 
 </div>
 

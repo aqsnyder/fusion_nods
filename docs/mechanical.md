@@ -265,7 +265,7 @@ and the height of the chips hardly matters any more. The thick sheets spread as 
 
 A screw that stands on the bottom of its hole feels tight and clamps nothing: its part sits loose, and the seal under it may not be pressed. In the model every screw has room before its tip. A real one has less. A countersunk head is
 [smaller than its countersink](https://cdn.standards.iteh.ai/samples/57373/eec1f81ca47845038a18aa4c66b91e22/ISO-7046-1-2011.pdf) and sits deeper, a screw may be 0.2 to 0.3 mm longer than it is called, and no tap cuts to the
-[bottom of a hole](https://fr.abrams-industries.com/tools/specifications/). A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-screws) finds all 74 in the 3D file and counts that in. *Calculated on 2026-12-26:*
+[bottom of a hole](https://fr.abrams-industries.com/tools/specifications/). A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-screws) finds 74 of the 82 in the 3D file and counts that in; the other eight, in the mount shoe, the flaps and the pods' slides, have no bottom to reach. *Calculated on 2026-12-26:*
 
 ![Room left before the tip of each kind of screw, from the worst case to what the model draws](assets/img/reach.svg)
 
@@ -275,6 +275,30 @@ A screw that stands on the bottom of its hole feels tight and clamps nothing: it
 - **The thread left** is short, *0.9 mm* at the least, at the boots' frames. Even there it holds as much as the screw itself, about *640 N*.
 - **Behind most holes** stands only *0.6 to 1.4 mm* of metal, and a drill's point goes *0.2 to 0.4 mm* deeper than the depth on a drawing. The next version's drawings say how far it may.
 - **The ring nut of each camera** has the same fault: it can come to rest on the end of the camera's own tube, which lies level with the housing's wall, in place of the wall. The next version's nut is hollow there.
+
+## Do the rings reach their stops?
+
+Rings, nuts and caps that are screwed on have a fault of their own. No tool cuts a full thread right up to a shoulder. The last [1.25 to 2.5 turns](https://saolamfg.com/guides/thread-relief-groove) get shallower and shallower, and what is
+screwed on [jams there](https://www.ekinsun.com/custom-fasteners/thread-undercut/) before it touches its stop. A free groove between thread and shoulder cures that. A
+[small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-rings) measures in the 3D file where each of these threads ends. *Calculated on 2026-12-26:*
+
+| Screwed on | Jams before its stop by | So today | Free groove in the model's next version (D-122) |
+|---|---|---|---|
+| Caps over the camera windows | *0.3 to 0.9 mm* | nothing presses the window's O-ring | 0.55 mm on the tube, 0.61 in the cap |
+| Ring over the thermal window | *0.1 to 0.7 mm* | the same | 0.80 mm |
+| Cap over the pack's charging socket | *0.35 to 1.6 mm* | the same | 1.00 mm on the spout, 1.10 in the cap |
+| Nuts of the cameras | *0.3 to 0.9 mm* | the camera modules sit loose in the housing | the one on the tube, 0.55 mm |
+| Eyepieces | *0.4 to 1.35 mm* | they focus to *-2 dioptres* at best, and with a thread that runs out as usual not even for good eyes (DSP-5) | 0.70 mm at the grip, 1.40 in the pod |
+| Caps of the battery sockets | *0.3 to 0.9 mm* | they stand out by that much, and their O-rings seal all the same | 0.80 mm |
+
+![The edge of an eyepiece cut through, today and in the next version: thread, free groove, nylon line and O-ring](assets/img/eyepiece-stop.svg)
+
+**At its other end nothing stops an eyepiece today.** A little more than a turn past +2 dioptres its O-ring has left its bore, and after three it comes off in the wearer's hand. In the next version a nylon line, 1.28 mm thick, lies in the
+free groove, much like the [spline that locks a pipe joint](https://www.westlakepipe.com/en-ca/technical-faqs/what-westlake-pipe-fittings-certa-lokr). Once the cell is in, it is pushed in from below through a window in the pod body, and a drop of
+silicone closes that. The cell's edge meets it *0.14 ±0.13 mm* behind +2 dioptres. It weighs *0.2 g*, and pulled out it lets the cell go.
+
+**The files a shop gets** show most threads as the part is before they are cut. Five don't, and the drawings of three of these don't say so: the camera window's cap FN-129 is drawn as wide inside as its finished thread, the thermal window's ring FN-130 and the
+socket cap FN-136 as thin as the root of theirs. A shop that goes by the file would bore the one too wide and turn the others too small. The next version draws every thread the same way, and every drawing says so. **No metal is cut before it.**
 
 ## What is still a guess
 

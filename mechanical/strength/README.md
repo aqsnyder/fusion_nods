@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, and whether every screw clamps. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, and whether every threaded ring reaches its stop. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -14,6 +14,7 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
 python3 mechanical/strength/squeeze.py                               # how hard every seal is squeezed at the worst sizes: "The seals" below
 python3 mechanical/strength/reach.py                                 # does every screw clamp before it stands on the bottom of its hole: "The screws" below
+python3 mechanical/strength/rings.py                                 # does every threaded ring, nut and cap reach its stop: "The rings" below
 ```
 
 The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
@@ -147,7 +148,7 @@ goggle: [docs/toughness.md](../../docs/toughness.md#how-hard-the-seals-are-squee
 | | |
 |---|---|
 | Sizes | Written in the program as they stand on the drawings in `mechanical/parts`, and looked up there at each run. It stops when a drawing says something else |
-| Three states | Tightest: the thickest ring in the shallowest groove, at the side to which the cover is pushed. Usual: every size in the middle, the cover too. Only the lens cells lie at one side then, because the pellets that give the focus its drag push them there. Widest: the thinnest ring in the deepest groove, at the far side |
+| Three states | Tightest: the thickest ring in the shallowest groove, at the side to which the cover is pushed. Usual: every size in the middle, the cover too. Only the lens cells lie at one side then: they turn in their threads with play, and the face pushes on them through the eyecup. Widest: the thinnest ring in the deepest groove, at the far side |
 | Rings | 1 mm, *±0.08* by [ISO 3601-1](https://www.polymax.co.uk/o-ring-tolerance-guide). Stretched round their grooves by up to 5 % they get up to 3 % thinner ([Trelleborg](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf)) |
 | Walls | A ring of 70 Shore pushes with *0.3 to 1.2 N* on each millimetre as usual, and up to *3.4*, by *Lindley's formula*. How far a thin wall gives way to that comes from the finite elements of `strength.py` (`--walls`, two minutes): *0.07 mm* for 1 N/mm at the battery tray, held by its lid's eight screws, and *0.02 mm* or less elsewhere |
 | Cold | Fluorosilicone shrinks by [0.0002 a degree](https://parker.com/promotionsite/oring-ehandbook/us/en/ehome/Coefficient-of-Thermal-Expansion). The metal holds a ring lengthwise, so all of it goes into its thickness: *0.02 mm* from 20 to -46 °C |
@@ -207,6 +208,31 @@ Room left as usual and at the worst, mm; below nothing the screw stands on the b
 The button board, the mount bridge, the camera boards and the purge port have *0.3 mm* or more at the worst in both.
 
 `--next OTHER.glb` takes the numbers of the next version from its own 3D file, which isn't in the repository yet, and keeps them in `reach.json`.
+
+## The rings
+
+`rings.py`, a second, asks of every ring, nut and cap that is screwed on, and of the eyepieces, whether it comes to its stop before its thread runs out (D-122). It writes `rings.json`, and with `--next OTHER.glb`, the 3D file of the next version,
+also `docs/assets/img/eyepiece-stop.svg`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-the-rings-reach-their-stops).
+
+| | |
+|---|---|
+| Where a thread ends | From the 3D file, which draws threads plain. A thin sleeve pushed along the thread from its middle finds the first metal that stands in the way. Where there is none, a second one, as deep as the cutting tool goes, finds how wide the free groove is |
+| Run-out | *1.25 pitches* where a shop keeps it short, *2.5* as usual, by [ISO 3508](https://saolamfg.com/guides/thread-relief-groove) |
+| The other part | Its first full turn stands *0.6 of a pitch* back from its end, because its edge is broken as deep as the thread |
+| Free grooves | A groove needs at least the width of the tool's own profile, *0.87 of a pitch* inside and *0.83* outside. ISO 4755 asks for 1.6 to 3 pitches. In the next version those of the thermal window, the socket chambers and the pod's body have that, the others *0.93 to 1.4*, because there is no more room. So the threads are milled, or cut from the groove outwards, and the drawings say it |
+| Eyepiece | From where the model shows it, it moves 0.70 mm towards the eye for +2 dioptres and 0.68 away for -4. The O-ring counts as lying at the rear end of its groove. The stop line touches the edge of the pod's thread and the edge of the cell |
+
+| Thread | Room at the stop today | Turns that hold today | In the next version | Free groove there |
+|---|---|---|---|---|
+| Camera nuts | 0.00 mm | 3.2 | 1.8 | 0.55 mm |
+| Caps over the camera windows | 0.05 mm | 3.9 | 2.0 | 0.55 mm |
+| Ring over the thermal window | 0.22 mm | 3.6 | 3.6 | 0.80 mm |
+| Caps of the battery sockets | 0.02 mm | 8.0 | 6.5 | 0.80 mm |
+| Cap over the charging socket | 0.30 mm | 5.7 | 2.1 | 1.00 mm |
+| Eyepieces | 0.07 mm | 2.9 | 2.9 | 0.70 mm |
+| Rings before the eyepieces | | | 1.6 | 0.70 mm |
+
+A turn and a half is little, but even the ring before the eyepiece, on 1.6 turns of M39 x 0.5, would let go at *several thousand newtons*. The air in the pod pushes on it with 93.
 
 ## What it leaves out
 
