@@ -96,17 +96,21 @@ def thread(solid, k, at, wide, pitch, near):
     return *ends, behind
 
 
+def threads(parts, which):
+    """Every place with its axis, its width and pitch, and where the threads of the part that stays and of the part that is turned end."""
+    for place in PLACES:
+        _, stays, turned, axis, names, _ = place
+        if names[which]:
+            (wide, pitch), k = (float(q) for q in names[which][1:].split(" x ")), "xfz".index(axis)
+            box = np.array(parts[turned].bounding_box()).reshape(2, 3)
+            at = np.delete(box.mean(0), k).round(2)
+            a = thread(parts[stays], k, at, wide, pitch, box[:, k])
+            yield place, k, at, wide, pitch, a, thread(parts[turned], k, at, wide, pitch, a[:2])
+
+
 def look(parts, which):
     rows = {}
-    for what, stays, turned, axis, names, travel in PLACES:
-        if not names[which]:
-            continue
-        (wide, pitch), k = (float(q) for q in names[which][1:].split(" x ")), "xfz".index(axis)
-        one, other = parts[stays], parts[turned]
-        box = np.array(other.bounding_box()).reshape(2, 3)
-        at = np.delete(box.mean(0), k).round(2)
-        a0, a1, a = thread(one, k, at, wide, pitch, box[:, k])
-        b0, b1, b = thread(other, k, at, wide, pitch, (a0, a1))
+    for (what, _, _, _, names, travel), _, _, _, pitch, (a0, a1, a), (b0, b1, b) in threads(parts, which):
         rooms = [room for move in travel for free, room in ((a[0], b0 + move - a0), (a[1], a1 - b1 - move), (b[0], a0 - b0 - move), (b[1], b1 + move - a1)) if free == 0]
         rows[what] = {"thread": names[which], "turns": round(min(min(a1, b1 + move) - max(a0, b0 + move) for move in travel) / pitch, 1),
                       "room": round(min(rooms), 2) if rooms else None, "groove": min((q for q in a + b if q), default=None),

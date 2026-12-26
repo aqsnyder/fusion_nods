@@ -1,0 +1,1106 @@
+{
+ "threads": {
+  "next": {
+   "tapped": 63,
+   "no_tap": {},
+   "large": {
+    "M23 x 0.5, Camera cell": 100.0,
+    "M23 x 0.5, Camera nut": 100.0,
+    "M23 x 0.5, Camera window cap": 100.0,
+    "M26 x 0.5, Sensor housing": 100.0,
+    "M26 x 0.5, Thermal window ring": 100.0,
+    "M15 x 0.5, Mount bridge": 100.0,
+    "M15 x 0.5, Socket chamber cap": 100.0,
+    "M16 x 1, Battery tray": 100.0,
+    "M16 x 1, Charging cap, battery pack": 100.0,
+    "M37 x 0.75, Pod body": 100.0,
+    "M37 x 0.75, Lens cell": 100.0,
+    "M39 x 0.5, Lens cell": 100.0,
+    "M39 x 0.5, Eyepiece front ring": 100.0
+   }
+  },
+  "today": {
+   "tapped": 61,
+   "no_tap": {},
+   "large": {
+    "M21 x 0.5, Camera cell": 100.0,
+    "M21 x 0.5, Camera nut": 100.0,
+    "M21 x 0.5, Camera window cap": 100.0,
+    "M26 x 0.5, Sensor housing": 100.0,
+    "M26 x 0.5, Thermal window ring": 100.0,
+    "M15 x 0.5, Mount bridge": 100.0,
+    "M15 x 0.5, Socket chamber cap": 100.0,
+    "M16 x 1, Battery tray": 100.0,
+    "M16 x 1, Charging cap, battery pack": 100.0,
+    "M37 x 0.75, Pod body": 100.0,
+    "M37 x 0.75, Lens cell": 100.0
+   }
+  }
+ },
+ "next": {
+  "FN-101": {
+   "name": "Pod body",
+   "cm2": 80.1,
+   "usual": 95.2,
+   "drill": 1.61,
+   "tilted": 2.17,
+   "long": 0.51,
+   "very_long": 0.19,
+   "groove": 0.25,
+   "nothing": 0.07,
+   "stays": []
+  },
+  "FN-102": {
+   "name": "Pod cover",
+   "cm2": 40.0,
+   "usual": 99.92,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.06,
+   "nothing": 0.03,
+   "stays": []
+  },
+  "FN-103": {
+   "name": "Lens cell",
+   "cm2": 58.5,
+   "usual": 96.81,
+   "drill": 0.0,
+   "tilted": 2.35,
+   "long": 0.13,
+   "very_long": 0.08,
+   "groove": 0.6,
+   "nothing": 0.02,
+   "stays": []
+  },
+  "FN-106": {
+   "name": "Display carrier",
+   "cm2": 23.9,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-107": {
+   "name": "Field lens retaining ring",
+   "cm2": 4.7,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-111": {
+   "name": "Sensor housing",
+   "cm2": 331.9,
+   "usual": 93.01,
+   "drill": 0.12,
+   "tilted": 0.68,
+   "long": 5.32,
+   "very_long": 0.41,
+   "groove": 0.37,
+   "nothing": 0.08,
+   "stays": [
+    {
+     "at": [
+      45.7,
+      84.1,
+      -13.4
+     ],
+     "mm3": 0.81,
+     "touches": []
+    },
+    {
+     "at": [
+      -40.8,
+      66.6,
+      -18.8
+     ],
+     "mm3": 0.17,
+     "touches": []
+    },
+    {
+     "at": [
+      40.8,
+      66.6,
+      -18.8
+     ],
+     "mm3": 0.17,
+     "touches": []
+    }
+   ]
+  },
+  "FN-112": {
+   "name": "Rear cover",
+   "cm2": 67.7,
+   "usual": 99.4,
+   "drill": 0.0,
+   "tilted": 0.29,
+   "long": 0.01,
+   "very_long": 0.0,
+   "groove": 0.1,
+   "nothing": 0.2,
+   "stays": [
+    {
+     "at": [
+      -10.2,
+      54.7,
+      -8.4
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      10.2,
+      54.7,
+      -8.4
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      -10.2,
+      54.6,
+      -5.9
+     ],
+     "mm3": 0.26,
+     "touches": []
+    },
+    {
+     "at": [
+      10.2,
+      54.6,
+      -5.9
+     ],
+     "mm3": 0.26,
+     "touches": []
+    }
+   ]
+  },
+  "FN-113": {
+   "name": "Bottom cover",
+   "cm2": 82.0,
+   "usual": 99.69,
+   "drill": 0.0,
+   "tilted": 0.14,
+   "long": 0.03,
+   "very_long": 0.0,
+   "groove": 0.04,
+   "nothing": 0.1,
+   "stays": []
+  },
+  "FN-116": {
+   "name": "Spot light barrel",
+   "cm2": 7.7,
+   "usual": 99.99,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.01,
+   "stays": []
+  },
+  "FN-118": {
+   "name": "Button lid",
+   "cm2": 24.4,
+   "usual": 99.77,
+   "drill": 0.0,
+   "tilted": 0.1,
+   "long": 0.08,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.04,
+   "stays": []
+  },
+  "FN-121": {
+   "name": "Camera cell",
+   "cm2": 52.8,
+   "usual": 99.8,
+   "drill": 0.0,
+   "tilted": 0.15,
+   "long": 0.02,
+   "very_long": 0.0,
+   "groove": 0.01,
+   "nothing": 0.03,
+   "stays": []
+  },
+  "FN-122": {
+   "name": "Camera nut",
+   "cm2": 4.3,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-125": {
+   "name": "Pod carrier",
+   "cm2": 58.1,
+   "usual": 90.55,
+   "drill": 9.07,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.33,
+   "groove": 0.03,
+   "nothing": 0.02,
+   "stays": []
+  },
+  "FN-126": {
+   "name": "Mount bridge",
+   "cm2": 76.1,
+   "usual": 84.39,
+   "drill": 0.0,
+   "tilted": 6.44,
+   "long": 8.82,
+   "very_long": 0.04,
+   "groove": 0.15,
+   "nothing": 0.16,
+   "stays": [
+    {
+     "at": [
+      -0.1,
+      93.3,
+      33.2
+     ],
+     "mm3": 0.58,
+     "touches": []
+    }
+   ]
+  },
+  "FN-128": {
+   "name": "Pod cable frame",
+   "cm2": 3.4,
+   "usual": 99.99,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.01,
+   "stays": []
+  },
+  "FN-129": {
+   "name": "Camera window cap",
+   "cm2": 12.1,
+   "usual": 92.1,
+   "drill": 0.0,
+   "tilted": 5.19,
+   "long": 0.35,
+   "very_long": 0.0,
+   "groove": 2.36,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-130": {
+   "name": "Thermal window ring",
+   "cm2": 6.9,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-131": {
+   "name": "Battery tray",
+   "cm2": 357.3,
+   "usual": 95.18,
+   "drill": 0.2,
+   "tilted": 1.88,
+   "long": 2.42,
+   "very_long": 0.14,
+   "groove": 0.06,
+   "nothing": 0.13,
+   "stays": [
+    {
+     "at": [
+      -37.7,
+      -210.0,
+      5.7
+     ],
+     "mm3": 1.26,
+     "touches": []
+    },
+    {
+     "at": [
+      37.7,
+      -210.0,
+      5.7
+     ],
+     "mm3": 1.26,
+     "touches": []
+    },
+    {
+     "at": [
+      35.8,
+      -209.6,
+      -4.3
+     ],
+     "mm3": 0.26,
+     "touches": []
+    },
+    {
+     "at": [
+      -40.1,
+      -210.8,
+      -5.1
+     ],
+     "mm3": 0.12,
+     "touches": []
+    },
+    {
+     "at": [
+      16.2,
+      -213.6,
+      -4.6
+     ],
+     "mm3": 0.08,
+     "touches": []
+    }
+   ]
+  },
+  "FN-132": {
+   "name": "Battery lid",
+   "cm2": 254.4,
+   "usual": 99.37,
+   "drill": 0.0,
+   "tilted": 0.28,
+   "long": 0.21,
+   "very_long": 0.06,
+   "groove": 0.01,
+   "nothing": 0.07,
+   "stays": [
+    {
+     "at": [
+      -7.1,
+      -234.4,
+      11.5
+     ],
+     "mm3": 0.14,
+     "touches": []
+    },
+    {
+     "at": [
+      7.1,
+      -234.4,
+      11.5
+     ],
+     "mm3": 0.14,
+     "touches": []
+    }
+   ]
+  },
+  "FN-135": {
+   "name": "Charging cap, battery pack",
+   "cm2": 14.8,
+   "usual": 91.54,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 4.46,
+   "very_long": 0.05,
+   "groove": 3.96,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-136": {
+   "name": "Socket chamber cap",
+   "cm2": 9.0,
+   "usual": 99.97,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.03,
+   "stays": []
+  },
+  "FN-137": {
+   "name": "Key plate",
+   "cm2": 11.6,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-138": {
+   "name": "Vent cover",
+   "cm2": 4.7,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-142": {
+   "name": "Eyepiece front ring",
+   "cm2": 5.2,
+   "usual": 99.98,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.02,
+   "stays": []
+  }
+ },
+ "today": {
+  "FN-101": {
+   "name": "Pod body",
+   "cm2": 79.4,
+   "usual": 98.35,
+   "drill": 1.51,
+   "tilted": 0.05,
+   "long": 0.03,
+   "very_long": 0.0,
+   "groove": 0.01,
+   "nothing": 0.05,
+   "stays": []
+  },
+  "FN-102": {
+   "name": "Pod cover",
+   "cm2": 38.6,
+   "usual": 99.78,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.01,
+   "very_long": 0.0,
+   "groove": 0.07,
+   "nothing": 0.14,
+   "stays": [
+    {
+     "at": [
+      24.0,
+      48.8,
+      -20.3
+     ],
+     "mm3": 0.08,
+     "touches": []
+    },
+    {
+     "at": [
+      39.9,
+      48.8,
+      -20.3
+     ],
+     "mm3": 0.08,
+     "touches": []
+    },
+    {
+     "at": [
+      26.4,
+      48.8,
+      -20.3
+     ],
+     "mm3": 0.05,
+     "touches": []
+    },
+    {
+     "at": [
+      37.6,
+      48.8,
+      -20.3
+     ],
+     "mm3": 0.05,
+     "touches": []
+    }
+   ]
+  },
+  "FN-103": {
+   "name": "Lens cell",
+   "cm2": 52.6,
+   "usual": 99.98,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.02,
+   "stays": []
+  },
+  "FN-106": {
+   "name": "Display carrier",
+   "cm2": 23.9,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-107": {
+   "name": "Field lens retaining ring",
+   "cm2": 4.7,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-111": {
+   "name": "Sensor housing",
+   "cm2": 337.8,
+   "usual": 91.98,
+   "drill": 0.12,
+   "tilted": 0.88,
+   "long": 5.79,
+   "very_long": 0.53,
+   "groove": 0.39,
+   "nothing": 0.32,
+   "stays": [
+    {
+     "at": [
+      5.9,
+      92.5,
+      -12.2
+     ],
+     "mm3": 8.7,
+     "touches": []
+    },
+    {
+     "at": [
+      -5.9,
+      92.4,
+      -12.2
+     ],
+     "mm3": 8.36,
+     "touches": []
+    },
+    {
+     "at": [
+      -40.6,
+      66.6,
+      -18.8
+     ],
+     "mm3": 0.17,
+     "touches": []
+    },
+    {
+     "at": [
+      40.6,
+      66.6,
+      -18.8
+     ],
+     "mm3": 0.17,
+     "touches": []
+    },
+    {
+     "at": [
+      9.8,
+      86.3,
+      -11.8
+     ],
+     "mm3": 0.06,
+     "touches": []
+    },
+    {
+     "at": [
+      -9.9,
+      86.4,
+      -11.1
+     ],
+     "mm3": 0.06,
+     "touches": []
+    }
+   ]
+  },
+  "FN-112": {
+   "name": "Rear cover",
+   "cm2": 67.5,
+   "usual": 99.54,
+   "drill": 0.0,
+   "tilted": 0.14,
+   "long": 0.02,
+   "very_long": 0.0,
+   "groove": 0.12,
+   "nothing": 0.17,
+   "stays": [
+    {
+     "at": [
+      -10.2,
+      54.7,
+      -8.4
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      10.2,
+      54.7,
+      -8.4
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      -10.2,
+      54.6,
+      -5.9
+     ],
+     "mm3": 0.26,
+     "touches": []
+    },
+    {
+     "at": [
+      10.2,
+      54.6,
+      -5.9
+     ],
+     "mm3": 0.26,
+     "touches": []
+    }
+   ]
+  },
+  "FN-113": {
+   "name": "Bottom cover",
+   "cm2": 82.2,
+   "usual": 99.29,
+   "drill": 0.0,
+   "tilted": 0.21,
+   "long": 0.04,
+   "very_long": 0.0,
+   "groove": 0.06,
+   "nothing": 0.39,
+   "stays": [
+    {
+     "at": [
+      -20.4,
+      68.0,
+      -23.7
+     ],
+     "mm3": 0.3,
+     "touches": []
+    },
+    {
+     "at": [
+      -18.4,
+      68.0,
+      -23.7
+     ],
+     "mm3": 0.3,
+     "touches": []
+    },
+    {
+     "at": [
+      18.4,
+      68.0,
+      -23.7
+     ],
+     "mm3": 0.3,
+     "touches": []
+    },
+    {
+     "at": [
+      20.4,
+      68.0,
+      -23.7
+     ],
+     "mm3": 0.3,
+     "touches": []
+    }
+   ]
+  },
+  "FN-116": {
+   "name": "Spot light barrel",
+   "cm2": 7.7,
+   "usual": 99.95,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.03,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.02,
+   "stays": []
+  },
+  "FN-118": {
+   "name": "Button lid",
+   "cm2": 24.2,
+   "usual": 99.67,
+   "drill": 0.0,
+   "tilted": 0.24,
+   "long": 0.01,
+   "very_long": 0.0,
+   "groove": 0.03,
+   "nothing": 0.05,
+   "stays": []
+  },
+  "FN-121": {
+   "name": "Camera cell",
+   "cm2": 51.2,
+   "usual": 99.61,
+   "drill": 0.0,
+   "tilted": 0.16,
+   "long": 0.19,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.05,
+   "stays": []
+  },
+  "FN-122": {
+   "name": "Camera nut",
+   "cm2": 3.5,
+   "usual": 99.99,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.01,
+   "stays": []
+  },
+  "FN-125": {
+   "name": "Pod carrier",
+   "cm2": 57.9,
+   "usual": 90.44,
+   "drill": 9.09,
+   "tilted": 0.01,
+   "long": 0.02,
+   "very_long": 0.33,
+   "groove": 0.06,
+   "nothing": 0.04,
+   "stays": []
+  },
+  "FN-126": {
+   "name": "Mount bridge",
+   "cm2": 78.0,
+   "usual": 82.64,
+   "drill": 0.0,
+   "tilted": 6.94,
+   "long": 8.74,
+   "very_long": 0.51,
+   "groove": 0.73,
+   "nothing": 0.45,
+   "stays": [
+    {
+     "at": [
+      -5.5,
+      106.2,
+      35.4
+     ],
+     "mm3": 4.0,
+     "touches": []
+    },
+    {
+     "at": [
+      5.5,
+      106.2,
+      35.4
+     ],
+     "mm3": 3.85,
+     "touches": []
+    },
+    {
+     "at": [
+      1.9,
+      93.1,
+      33.0
+     ],
+     "mm3": 0.32,
+     "touches": []
+    },
+    {
+     "at": [
+      -3.7,
+      93.8,
+      33.6
+     ],
+     "mm3": 0.18,
+     "touches": []
+    },
+    {
+     "at": [
+      -4.4,
+      97.8,
+      34.7
+     ],
+     "mm3": 0.06,
+     "touches": []
+    }
+   ]
+  },
+  "FN-128": {
+   "name": "Pod cable frame",
+   "cm2": 2.9,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-129": {
+   "name": "Camera window cap",
+   "cm2": 8.7,
+   "usual": 99.97,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.03,
+   "stays": []
+  },
+  "FN-130": {
+   "name": "Thermal window ring",
+   "cm2": 6.4,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-131": {
+   "name": "Battery tray",
+   "cm2": 342.2,
+   "usual": 96.53,
+   "drill": 0.13,
+   "tilted": 1.47,
+   "long": 1.2,
+   "very_long": 0.07,
+   "groove": 0.35,
+   "nothing": 0.25,
+   "stays": [
+    {
+     "at": [
+      -18.7,
+      -212.6,
+      3.8
+     ],
+     "mm3": 0.42,
+     "touches": []
+    },
+    {
+     "at": [
+      -23.7,
+      -225.2,
+      -6.1
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      -20.3,
+      -225.2,
+      -6.1
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      31.3,
+      -225.2,
+      -6.1
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      34.7,
+      -225.2,
+      -6.1
+     ],
+     "mm3": 0.28,
+     "touches": []
+    },
+    {
+     "at": [
+      35.1,
+      -209.4,
+      3.7
+     ],
+     "mm3": 0.26,
+     "touches": []
+    },
+    {
+     "at": [
+      15.9,
+      -213.3,
+      -4.5
+     ],
+     "mm3": 0.25,
+     "touches": []
+    },
+    {
+     "at": [
+      36.3,
+      -209.2,
+      -4.5
+     ],
+     "mm3": 0.12,
+     "touches": []
+    },
+    {
+     "at": [
+      -40.0,
+      -210.6,
+      -5.0
+     ],
+     "mm3": 0.06,
+     "touches": []
+    }
+   ]
+  },
+  "FN-132": {
+   "name": "Battery lid",
+   "cm2": 244.3,
+   "usual": 98.74,
+   "drill": 0.0,
+   "tilted": 0.47,
+   "long": 0.39,
+   "very_long": 0.03,
+   "groove": 0.1,
+   "nothing": 0.27,
+   "stays": [
+    {
+     "at": [
+      -0.0,
+      -234.1,
+      14.7
+     ],
+     "mm3": 0.62,
+     "touches": []
+    },
+    {
+     "at": [
+      -5.4,
+      -234.1,
+      -3.0
+     ],
+     "mm3": 0.48,
+     "touches": []
+    },
+    {
+     "at": [
+      5.4,
+      -234.1,
+      -3.0
+     ],
+     "mm3": 0.48,
+     "touches": []
+    },
+    {
+     "at": [
+      -43.5,
+      -231.0,
+      25.1
+     ],
+     "mm3": 0.22,
+     "touches": []
+    },
+    {
+     "at": [
+      43.5,
+      -231.0,
+      25.1
+     ],
+     "mm3": 0.22,
+     "touches": []
+    },
+    {
+     "at": [
+      -43.5,
+      -231.0,
+      79.0
+     ],
+     "mm3": 0.22,
+     "touches": []
+    },
+    {
+     "at": [
+      43.5,
+      -231.0,
+      79.0
+     ],
+     "mm3": 0.22,
+     "touches": []
+    }
+   ]
+  },
+  "FN-135": {
+   "name": "Charging cap, battery pack",
+   "cm2": 13.8,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-136": {
+   "name": "Socket chamber cap",
+   "cm2": 8.7,
+   "usual": 99.95,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.05,
+   "stays": []
+  },
+  "FN-137": {
+   "name": "Key plate",
+   "cm2": 10.6,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  },
+  "FN-138": {
+   "name": "Vent cover",
+   "cm2": 4.7,
+   "usual": 100.0,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.0,
+   "stays": []
+  }
+ }
+}

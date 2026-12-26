@@ -53,8 +53,9 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
 - **Water:** no way in wider than 0.6 mm into housing, pod or battery.
 - **Assembly:** every part gets in, every screw can be reached.
-- **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
-- **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
+- **Cutters:** whether drills, mills and taps of real length get to every face of the 23 metal parts ([chapter 13](#c-13)).
+- **On the helmet:** 13 mm free to the brim, every camera sees past the mount.
+- **Behind a rifle:** a red dot lines up at four heights, with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
 - **Vibration:** the goggle first rings at 140 Hz, its boards from 1,080 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **A fall from 1.5 m onto concrete:** how far the circuit boards bend. Two need one more screw each, and the screens' boards a soft stop ([chapter 8](#c-08)).

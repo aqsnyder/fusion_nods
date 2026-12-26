@@ -135,4 +135,4 @@ The battery pack hangs about 224 mm behind the eyes and pulls the other way. Its
 
 {{ page_table("docs/mechanical.md", "The model", nth=2, head=["Check", "Result"]) }}
 
-**Two parts are larger than drawn:** the low-light lenses' heads are 20 mm, not 18, and the image sensor is 2.62 mm high, not 2.0. The next version of the model makes room for both. It also cools three more chips of the main board, squeezes every soft pad and every seal as it should be, lets every screw and every threaded ring clamp, and holds the circuit boards and the battery's cells better for a hard fall. Water, cold, heat and knocks have a chapter of their own: [chapter 8](#c-08).
+**Two parts are larger than drawn:** the low-light lenses' heads are 20 mm, not 18, and the image sensor is 2.62 mm high, not 2.0. The next version makes room for both. It also cools three more chips, lets pads, seals, screws and rings do their work, and holds boards and battery cells better in a hard fall ([chapter 8](#c-08)).

@@ -26,18 +26,41 @@ Three more are cut from 7075, a harder aluminium, because they carry the load:
 
 ## Who can make them
 
-A mill and a lathe can cut all 23 metal parts. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon. An optician cuts the near lens for one of them.
+A mill and a lathe can cut all 23 metal parts, but for a few slits that do no harm: the next page. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon. An optician cuts the near lens for one of them.
 
 The drawings of all metal parts are in [appendix F](#c-F).
 
 ## Before any metal is cut
 
-The model's next version has to be finished, with other grooves for the seals, shorter screws, and threads on which rings and caps reach their stops ([chapter 8](#c-08)). A goggle of plastic is tried on: the next two pages. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+The model's next version has to be finished, with other grooves for the seals, shorter screws, and threads on which rings and caps reach their stops ([chapter 8](#c-08)). A goggle of plastic is tried on, as the two pages after the next one show. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
 
 {{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
 
 </div>
 </div>
+
+<div class="new"></div>
+
+## Can a cutter get everywhere?
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/cutters.png", "Mount bridge and housing, each spot in the colour of the tool that gets to it. Orange is what none gets to.", height=4.1) }}
+
+</div>
+<div>
+
+**A model can have a shape that no tool can cut,** and nothing in it says so. So a program lets drills and mills of real length down on every metal part, from all sides, and looks what they leave standing. Usual tools get to *97 %* of the metal, long ones to *2 %* more, and a tap gets into every threaded hole.
+
+**What it found does no harm,** but a shop would ask about each of these places, or charge for a special cutter. In the next version most of them are gone.
+
+**One cap doesn't go straight in today.** It closes the round chamber of the battery socket, and the front edge of the plate above stands in its way as it does in the cutter's. It has to come from below. The check of the assembly had overlooked that, because it left out all that happens between two parts which screw into each other. Now it leaves out their threads alone.
+
+</div>
+</div>
+
+{{ page_table("docs/mechanical.md", "Can a cutter get everywhere?", cls="tight") }}
 
 <div class="new"></div>
 
