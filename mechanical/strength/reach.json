@@ -286,7 +286,7 @@
    "screw": "Screw M1.6 x 4, pan head",
    "holds_in": "Battery tray",
    "drawn": 1.0,
-   "behind": 1.22,
+   "behind": 1.13,
    "grip": 2.8,
    "usual": 0.65,
    "worst": 0.19,
@@ -413,7 +413,7 @@
    "count": 8
   },
   "Battery lid": {
-   "screw": "Screw M2 x 6, pan head",
+   "screw": "Screw M2 x 6, cylinder head",
    "holds_in": "Battery tray",
    "drawn": 2.59,
    "behind": 1.2,
@@ -422,8 +422,8 @@
    "worst": 1.8,
    "least_grip": 3.3,
    "thread_N": 3010.0,
-   "screw_N": 1040.0,
-   "count": 8
+   "screw_N": 1850.0,
+   "count": 7
   },
   "Purge port": {
    "screw": "Sealing screw M2 x 4, purge port",
@@ -441,7 +441,7 @@
  },
  "next_in_all": {
   "places": 17,
-  "screws": 76,
+  "screws": 75,
   "on_the_bottom_as_usual": 0,
   "and_at_the_worst": 2,
   "worst_mm": -0.06

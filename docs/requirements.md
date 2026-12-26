@@ -95,6 +95,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 | PWR-2 | Must | | 2S Li-ion pack (6.0-8.4 V) at the rear of the helmet, with protection, fuel gauge and USB-C charging. |
 | PWR-3 | Must | yes | Rail sequencing for the screens and the Boson follows their datasheets and is enforced in hardware, not only firmware. |
 | PWR-4 | Must | | Every switching converter's hot loop is checked with kicad-physics (called kicad-loop-inductance until 2026-12). |
+| PWR-5 | Must | | When a cell of the pack [fails](power.md#if-a-cell-fails), the case doesn't burst, the gas gets out upwards, away from the neck, and no other cell follows before the helmet is off, *10 s*. |
 
 ## Mechanical
 

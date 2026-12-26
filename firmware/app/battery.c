@@ -9,6 +9,11 @@
 
 enum { EVERY = 100000, SURE = 30,               /* us; readings in a row */
        WARN = 30 };                             /* minutes */
+/* Degrees C. The cells are made to work up to 60, and the gauge switches the whole pack off at 75. Sun and rooms warm it by less than 2 K a minute, so it stays
+ * within 2 K of its own mean of the last minute. A cell that fails warms itself and its neighbours without such a limit */
+#define HOT 60
+#define COOL 57
+#define SUDDEN 5
 #define NONE 4.0f                               /* volts: less than that is no battery */
 #define EMPTY 5.8f                              /* two cells in series, under load. The pack's own protection waits below */
 #define AT_LAST 6.2f                            /* volts, when there is little left */
@@ -22,7 +27,8 @@ enum { EVERY = 100000, SURE = 30,               /* us; readings in a row */
 #define SHUTTER 2.0f
 struct battery battery = {.share = 1, .minutes = -1};
 static uint32_t since;
-static float volts, takes = USUAL;
+static float volts, takes = USUAL, lately;
+static bool felt;
 static int empties, others;
 
 /* Two lithium cells in series without much load. Only a guess for when the gauge is silent */
@@ -52,6 +58,14 @@ static int time_left(void) {
     return takes > 1 ? (int)(gauge.left * (gauge.volts + AT_LAST) / 2 / takes * 60) : -1;                /* on USB it takes nothing */
 }
 
+static bool too_hot(void) {
+    if (!gauge.there) return felt = false;      /* unplugged, or it doesn't answer */
+    if (!felt) lately = gauge.celsius;
+    felt = true;
+    lately += (gauge.celsius - lately) / (60e6f / EVERY);
+    return gauge.celsius > (battery.hot ? COOL : HOT) || gauge.celsius - lately > SUDDEN;
+}
+
 /* A number that moves all the time catches the eye. So above an hour it goes in steps of ten minutes */
 static int in_steps(int shown, int m) {
     int step = m > 60 ? 10 : 1;
@@ -73,4 +87,5 @@ void battery_poll(void) {
     battery.low = !battery.usb && (battery.minutes >= 0 ? battery.minutes <= WARN : battery.share < (battery.low ? 0.08f : 0.06f));
     empties = !battery.usb && v < EMPTY ? empties + 1 : 0;
     battery.empty = empties > SURE;
+    battery.hot = too_hot();
 }

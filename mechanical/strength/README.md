@@ -243,10 +243,10 @@ means for the goggle: [docs/toughness.md](../../docs/toughness.md#do-the-rings-t
 
 | | Today | The next version |
 |---|---|---|
-| Rings that touch on their whole length | 16 of 18. The rear cover's on 85 %, up to 0.42 mm from its wall. The one behind the battery socket in the mount bridge on 80 %, 0.75 mm | 18 of 18 |
+| Rings that touch on their whole length | 16 of 18. The rear cover's on 85 %, up to 0.42 mm from its wall. The one behind the battery socket in the mount bridge on 80 %, 0.75 mm | 20 of 20 |
 | Sensor head | Wet, along the rear cover | Dry |
 | Eyepieces, battery pack | Dry | Dry |
-| What it reaches outside the seals | | 54 screws and pins, and for each eyepiece *490 mm²* of thread |
+| What it reaches outside the seals | | 53 screws and pins, and for each eyepiece *490 mm²* of thread |
 
 Before the cures the next version failed too, in the same places. The areas in `water.json` are counted by cells: on slopes and round shapes *up to a third* too much.
 
@@ -313,13 +313,15 @@ The button board, the mount bridge, the camera boards and the purge port have *0
 | Pod carrier, front screws, next version | 2 x M2.5, titanium | 500 g, ahead, 60° down | *535, 138* | *2,807, 2,427* | *4.1, 4.1* |
 | Mount bridge, next version | 4 x M2.5, titanium | 75 g, sideways | *181, 122* | *2,807, 2,427* | *8.7, 8.7* |
 | Mount shoe, next version | 4 x No. 4-40, A286 | 75 g, sideways | *510, 381* | *2,554, 4,302* | *3.1, 5.2* |
+| Battery lid, next version | 7 x M2, titanium | A cell fails, 3.5 bar | *1,090, 327* | *1,714, 1,853* | *1.4, 1.5* |
 
-Pull and push across are taken together, a push across counting 1.7 times. The covers' screws stay as they are in the next version.
+Pull and push across are taken together, a push across counting 1.7 times. The other covers' screws stay as they are in the next version.
 
 | Screw | Torque | Clamps with | Uses at most, of what stretches it |
 |---|---|---|---|
 | M1.6, stainless, countersunk | 0.06 N·m | *70 to 179 N* | *79 %* |
 | M2, stainless, pan head | 0.12 N·m | *138 to 349 N* | *93 %* |
+| M2, titanium, cylinder head | 0.12 N·m | *138 to 349 N* | *24 %* |
 | M2.5, stainless, countersunk | 0.24 N·m | *182 to 472 N* | *76 %* |
 | M2.5, stainless, pan head | 0.24 N·m | *224 to 570 N* | *92 %* |
 | No. 4-40, stainless, cylinder head | 0.30 N·m | *251 to 624 N* | *90 %* |
@@ -374,7 +376,7 @@ A turn and a half is little, but even the ring before the eyepiece, on 1.6 turns
 | FN-111 Sensor housing | 338 cm² | 6.3 % | 5.7 % | 17.5 mm³ in 6 spots | 1.2 mm³ in 3 spots |
 | FN-126 Mount bridge | 78 cm² | 9.2 % | 8.9 % | 8.4 mm³ in 5 spots | 0.6 mm³ in 1 spot |
 | FN-132 Battery lid | 244 cm² | 0.4 % | 0.3 % | 2.5 mm³ in 7 spots | 0.3 mm³ in 2 spots |
-| FN-131 Battery tray | 342 cm² | 1.3 % | 2.6 % | 2.2 mm³ in 9 spots | 3.0 mm³ in 5 spots |
+| FN-131 Battery tray | 342 cm² | 1.3 % | 2.9 % | 2.2 mm³ in 9 spots | 1.3 mm³ in 5 spots |
 | FN-113 Bottom cover | 82 cm² | 0.0 % | 0.0 % | 1.2 mm³ in 4 spots | none |
 | FN-112 Rear cover | 68 cm² | 0.0 % | 0.0 % | 1.1 mm³ in 4 spots | 1.1 mm³ in 4 spots |
 | FN-102 Pod cover | 39 cm² | 0.0 % | 0.0 % | 0.3 mm³ in 4 spots | none |

@@ -50,10 +50,11 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - All ten boards are drawn and routed. {{ study_count(True) }} of {{ study_count() }} study results on them are inside their limits.
 - The FPGA's picture path is written for both eyes and simulated at full size: it fits the chip and delays low light by less than a millisecond. Its noise reduction is worth 8 times the light in clear starlight, and 20 times while the head is still.
 - The microcontroller's program is written too, and runs on a simulated chip in a simulated goggle. New software for both chips goes in through the battery's socket, without opening the goggle.
-- A finished goggle is measured by photographs through its eyepieces, so that both eyes and the heat line up.
+- A finished goggle is measured by photographs through its eyepieces, so that all pictures line up.
 - The eyepiece lens is ray traced in two independent programs.
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height. A [plastic goggle](#c-13) to try that on a real head is ready to print.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
+- The battery's case would burst if a cell failed. The next version lets the gas out ([chapter 8](#c-08)).
 - The 28 parts to make have files for a shop, 23 also have drawings.
 - All 149 parts on the boards are still made, and each chip's data sheet was held against the design.
 - Nothing has been ordered. A bench prototype with a used thermal core comes first. The $5,847 core is bought when that works.

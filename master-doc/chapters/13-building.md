@@ -128,6 +128,8 @@ Every screw but the drag screw of the eyepiece gets a drop of low-strength threa
 
 ## Step by step: the battery pack
 
+As the case is drawn today, no cell goes into it. It first gets a way out for the gas of one that fails, in the model's next version ([chapter 8](#c-08)).
+
 {{ steps("pack", across=5) }}
 
 <div class="keep">
