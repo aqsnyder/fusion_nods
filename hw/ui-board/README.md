@@ -38,7 +38,8 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 - **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current. Board A's pulses are
   3.4 V high, and its program makes them shorter in return. Stay above 10 %: the
   LED's datasheet allows a dimming range of 10 at most. For less light, shorten the strobe.
-- **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower.
+- **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower. With the model's next version they become SKQGADE010, of the same size but 2.55 N in place of 0.98
+  ([D-124](../../docs/decisions.md)). That one belongs to the deeper key plate, so it isn't fitted before.
 - **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads as much as the microcontroller's own supply: treat it as a fault.
 
 ## Cable to board A (J1, Hirose FH12-20S-0.5SH, 20 way, 0.5 mm)

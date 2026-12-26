@@ -52,7 +52,8 @@ An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cd
 - **The port.** A small sealing screw in the bottom cover opens into the housing. Through it the closed housing, with the mount bridge and the back of the battery socket, is pumped out, watched for
   leaks, and filled with dry nitrogen. It holds *51 cm³* of air. The pods have no port: each, with *10 cm³*, is tested through the seat of its cable boot before the boot goes on (Q-81).
 - **The battery pack has a valve,** a silicone umbrella that opens outwards at a few millibars. A failing cell's gas gets out, and water presses the valve shut.
-- **The buttons** are three silicone keys on a plate. At 20 m the water presses each with *11 N*: it stops on the plate after 0.4 mm, and the firmware ignores all three pressed at once.
+- **The buttons** are three silicone keys on a plate. At 20 m the water presses each with *11 N*: plate and switch carry that between them, and the firmware ignores all three pressed at once. One that stays down, from dirt or a broken switch, is left out after ten
+  seconds (D-125). In the cold the closed housing pulls the keys in: today *one goggle in six* would press a button itself after a night at -46 °C, in the model's next version [none does](mechanical.md#do-the-buttons-click) (D-124).
 
 ![Cut through the pod's cable boot, between housing and pod](assets/img/exploded/cut-cable.png)
 

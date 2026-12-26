@@ -199,10 +199,9 @@ extern "C" void port_rest(uint32_t (*most)(void)) {
   for (woke = false; !woke && w.t < end;) w.advance(std::min(end, w.next()) - w.t);
 }
 
-extern "C" void port_sleep(void) {
+extern "C" void port_sleep(bool (*quiet)(void)) {
   World &w = *world;
-  bool any = w.keys[0] || w.keys[1] || w.keys[2];
-  if (any) return;                                      // its edge has just woken it
+  if (!quiet()) return;                                 // the edge of a key has just woken it
   woke = false;
   while (!woke && w.t < stop_at) {
     double from = w.t;

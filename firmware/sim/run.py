@@ -70,8 +70,8 @@ LARGEST = 6_262_080             # bytes of a bitstream for the Ti180, by its dat
 REGISTERS = max(int(r["address"], 0) for r in tables.REGS.values()) + 1
 BENCH = [ROOT / "tools" / f for f in ("goggle.toml", "bench.toml")]
 UNITS = {"calibration.bin": g.Unit(), "other.bin": g.OTHER, "bench.bin": calibration.optics(calibration.read(BENCH))}           # what the calibrations are of
-TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:update", "chip:crash", "chip:volts",
-         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "step", "keys", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "volts", "gyro", *(f"chance:{i}" for i in range(1, 5))]
+TESTS = ["same", "chip:same", "other:same", "other:start", "other:night:walking", "other:still", "other:dusk", "other:lamps", "speed:largest", "speed:usual", "chip:start", "chip:bench", "chip:kit", "chip:night:turning", "chip:still", "chip:pulled", "chip:doze", "chip:stuck", "chip:paints", "chip:update", "chip:crash", "chip:volts",
+         "wire", "update", "line", "refusals", "choice", "trial", *(f"cuts:{i}" for i in range(4)), "frames", "start", *(f"night:{h}" for h in WALKS), "still", "shot", "dusk", "step", "keys", "stuck", "signs", "stow", "alone", "faults", "battery", "pulled", "cold", "hot", "lamps", "volts", "gyro", *(f"chance:{i}" for i in range(1, 5))]
 
 
 def stamp():
