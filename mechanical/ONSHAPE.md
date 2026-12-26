@@ -205,6 +205,15 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - In front: two M2.5 x 8 countersunk of titanium, FN-339, at x ±12.6, 64.2 ahead. The feet are 4.2 thick, and where they meet the beam goes a round of R1.0: a sharp corner there would tear in a fall.
   - Mount bridge: FN-341 with a low head, of titanium. Mount shoe: FN-329 of A286 steel, once the shoe shows what fits it (Q-32).
 - **Threads that a hand turns** (D-128): the focus thread M37 x 0.75 of FN-101 and FN-103, and the charging cap's M16 x 1 of FN-131 and FN-135, are hard anodised on both parts. Nothing changes in the model, only the notes on four drawings and three rows of the parts list.
+- **Seals with a whole wall, and no bare metal in the sea** (D-129, [why](../docs/toughness.md#do-the-rings-touch-all-the-way-round)). All sizes in mm:
+  - Housing FN-111: the rear opening's corners R3.2 in place of 3.5, so that the cameras' boards still pass, and the outer corners of the two camera bays the same in place of 2.5. The corner reliefs of the thermal core and the channel under it go no deeper
+    than the opening's lower wall. The groove of FN-112 follows with R2.5 at its floor.
+  - Mount bridge FN-126: the slot for the wires ends 1.6 lower, so that it opens the chamber's bore 0.9 behind the groove of the cap's O-ring.
+  - Ground: FN-126 is bare only inside its O-ring's groove. There the housing's top has a groove 1.6 wide, 13 long and 0.4 deep, 69.95 to 71.55 ahead, for FN-372, a strip of desoldering braid without flux that is pressed flat until it stands out by 0.05 to 0.1.
+    The pocket beside it begins at 72.35. In the chambers of FN-126 and FN-131 only the floor round the socket is bare, not what lies under the ring nut outside.
+  - Pod carrier FN-125: its dowel holes 2.010 +0.008/0, for pins that are glued in. The plate that it is cut from lies flat, its thickness up and down, and so does that of FN-126.
+  - Drawings: the hard coat is sealed after dyeing.
+  - Parts list: FN-326, FN-333 and FN-342 of A4 steel, and no black oxide on any screw.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

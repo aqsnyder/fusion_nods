@@ -51,7 +51,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
 - **Boards against metal:** 508 components, each checked against every part around it. The closest is 0.14 mm from the metal.
 - **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
-- **Water:** no way in wider than 0.6 mm into housing, pod or battery.
+- **Water:** no way in wider than 0.6 mm, but two rings without a whole wall ([chapter 8](#c-08)).
 - **Assembly:** every part gets in, every screw can be reached.
 - **Cutters:** whether drills, mills and taps of real length get to every face of the 23 metal parts ([chapter 13](#c-13)).
 - **On the helmet:** 13 mm free to the brim, every camera sees past the mount.

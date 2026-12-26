@@ -317,7 +317,7 @@
   "Rear cover": {
    "ring": "FN-348",
    "count": 1,
-   "stretch_percent": 2.8,
+   "stretch_percent": 3.1,
    "room_mm": [
     0.635,
     0.72,
@@ -325,21 +325,21 @@
    ],
    "squeezed_percent": [
     36.4,
-    24.9,
-    8.1
+    24.8,
+    7.9
    ],
    "push_N_mm": [
-    2.28,
-    0.9,
+    2.26,
+    0.89,
     0.14
    ],
    "filled_percent": [
-    99,
+    98,
     72,
     51
    ],
-   "later_mm": 0.033,
-   "measured_percent": 10.8
+   "later_mm": 0.032,
+   "measured_percent": 10.7
   },
   "Bottom cover": {
    "ring": "FN-349",
