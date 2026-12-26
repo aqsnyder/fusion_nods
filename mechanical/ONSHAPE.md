@@ -190,6 +190,11 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - The eyepiece's stop: the pod body's thread ends in a groove of 37.04 x 1.40, with a window of 10 mm from below, and a cone of 45° leads on into the bore. The lens cell has 34.20 x 2.73 ahead of its thread, and the far wall of that comes to the
     line. FN-370 is two pieces of nylon line, 1.28 thick and 107 long.
   - Threads outside at the full diameter, inside at the tap drill, so `model.py clash` has to allow each pair the ring of its thread and nothing else.
+- **Metal that a cutter gets to** (D-123, [why](../docs/mechanical.md#can-a-cutter-get-everywhere)). All sizes in mm:
+  - Mount bridge FN-126: the pocket under the shoe, ahead of the chamber, goes on through the plate's front edge, 18.8 wide. The slot for the wires ends square to the way it leans.
+  - Housing FN-111: the thermal camera's nose stands on the chin, with a foot as wide as itself that begins at the front wall and is 11.4 long.
+  - Bosses, posts and ears reach the wall beside them: on the camera cell FN-121 the boss of its pin, on the covers FN-102 and FN-113 the bosses of the screws, on the battery tray FN-131 posts, saddles and ears, on the lid FN-132 ears and the vent's seat.
+  - Then the cap goes straight in, `OTHER_WAYS` in `together.py` can go, and `THREADS` there needs a row for every pair whose threads are drawn as before they are cut.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

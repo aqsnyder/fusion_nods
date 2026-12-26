@@ -66,6 +66,7 @@ part numbers, or who can make it:
 | Thinnest walls | 0.40 mm in two small places: at the front end of the camera cells and under the wire groove of the spot light. The rest is 0.55 mm or more |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together, step by step, with a straight screwdriver for every screw | Every part gets in, and all three covers come off again with the pods in place |
+| Cutters of real length at every face of the 23 metal parts | They get everywhere but to 39 small spots, and none of these is in another part's way ([more](#can-a-cutter-get-everywhere)) |
 | 20 m of water, an aircraft's hold, knocks at the mount | [Every part holds](toughness.md#strength), the battery case with the least to spare, 2.4 times |
 
 ## The shape
@@ -192,7 +193,8 @@ turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and
 2. Windows, light boards and the spot light are bonded into the empty housing, a week before anything else goes in.
 3. Grease the core's O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first through its slot.
 4. Slide the camera modules in from behind, flexes plugged in. Their nuts come from the front.
-5. Solder the six wires to the battery socket on the bench. It goes into the bridge's head from the front, wires first; its ring nut comes from behind, then the cap.
+5. Solder the six wires to the battery socket on the bench. It goes into the bridge's head from the front, wires first; its ring nut comes from behind, then the cap. Socket and cap have to come
+   from below, past the [front edge of the bridge's plate](#can-a-cutter-get-everywhere).
 6. Measure how high the FPGA, the memory and the converters stand on board A, and cut their soft pads by it ([why](#how-the-soft-pads-are-squeezed)). Hold the board below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
 7. Fill both ends of each pod cable's boot with silicone and let it cure. Screw the boots to the housing from behind while the pods lie beside it, then lower the carrier with both pods onto the housing.
 8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a bag of drying agent beside them.
@@ -299,6 +301,26 @@ silicone closes that. The cell's edge meets it *0.14 ±0.13 mm* behind +2 dioptr
 
 **The files a shop gets** show most threads as the part is before they are cut. Five don't, and the drawings of three of these don't say so: the camera window's cap FN-129 is drawn as wide inside as its finished thread, the thermal window's ring FN-130 and the
 socket cap FN-136 as thin as the root of theirs. A shop that goes by the file would bore the one too wide and turn the others too small. The next version draws every thread the same way, and every drawing says so. **No metal is cut before it.**
+
+## Can a cutter get everywhere?
+
+A model can have a shape that no tool can cut, and nothing in it says so. So a [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-cutters) lets drills, mills and side cutters of real length down on each of the 23 metal
+parts, from six sides and from those between, and looks what they leave standing. *Calculated on 2026-12-26:*
+
+*97 %* of the metal's surface is in reach of usual tools. Another *2 %*, most of it deep in the housing and in the mount bridge, needs mills that stand out 8 to 12 times their diameter: from 6 on a shop takes [special ones](https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/).
+A tap gets into every threaded hole, and every large thread can be cut all round. In 39 spots a little metal stays. None of them is in another part's way, but a shop would ask about them:
+
+| Where | As drawn today | In the model's next version (D-123) |
+|---|---|---|
+| Housing FN-111, between the thermal camera's nose and the chin under it | *17 mm³* stay, in a wedge that dirt and salt water get into too | the nose stands on the chin |
+| Mount bridge FN-126, end of the slot for the wires | *8 mm³* | square to the way it leans, as a mill leaves it |
+| Beside bosses, posts and ears of the housing, its covers, the battery's tray and its lid | *30 slits, 0.05 to 0.6 mm³ each* | most of them grow out of the wall beside them, *14 slits* are left, *0.1 to 1.3 mm³* |
+| Mount bridge, upper half of the battery socket's round chamber | nothing stays, but no usual mill gets there. A side cutter of 10 mm on a neck of 5 just passes under the front edge of the plate that carries the mount shoe: *0.7 mm* to spare, and none at the cap's thread | the plate is open ahead of the chamber |
+
+![Mount bridge and housing, each spot in the colour of the tool that gets to it, today and in the next version](assets/img/cutters.png)
+
+**The cap of that chamber doesn't go straight in either,** as the [film](inside.md) shows it: the plate's front edge stands in its way too. Today it has to come from below, between edge and chamber, with *0.8 mm* to spare on both sides. The check of the assembly had not seen it,
+because it left out all that happens between two parts which screw into each other. Now it leaves out their threads alone.
 
 ## What is still a guess
 

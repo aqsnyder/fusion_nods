@@ -52,8 +52,8 @@ All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 
 | FN-126 Mount bridge | 1 | [PDF](FN-126.pdf), A2 | [STEP](FN-126.step) | 19.6 g | The mount shoe's four threads: measure the bought shoe first (Q-32). The socket's chamber |
 | FN-128 Pod cable frame | 4 | [PDF](FN-128.pdf) | [STEP](FN-128.step) | 0.3 g | The face on the boot, flat within 0.03 mm |
 
-A mill and a lathe can cut every one of them. The few inside corners that no cutter reaches are on
-outside faces, where a radius up to 1.5 mm does no harm, and the drawings say so. O-ring grooves are 1.30 mm wide and 0.76 mm deep, with Ra 0.8 where the ring runs.
+Drills, mills and a lathe [get to nearly every face](../../docs/mechanical.md#can-a-cutter-get-everywhere) of them. What they leave standing today is in no other part's way, and most of it is gone in the next version (D-123).
+In the few inside corners that are drawn sharp a radius up to 1.5 mm does no harm, and the drawings say so. O-ring grooves are 1.30 mm wide and 0.76 mm deep, with Ra 0.8 where the ring runs.
 The model's next version makes them shallower, and the screws of the covers shorter ([D-120, D-121](../../docs/decisions.md)): wait for it before any metal is cut.
 It also gives the threads of rings, nuts and caps a [free groove](../../docs/mechanical.md#do-the-rings-reach-their-stops), without which they jam before their stops (D-122). In today's STEP files threads stand as the part is before they are cut,
 outside at the full diameter and inside at the tap drill, but for five: FN-122, FN-129 and FN-135 are as wide inside as the finished thread, FN-130 and FN-136 as thin outside as its root.

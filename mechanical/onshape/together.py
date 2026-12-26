@@ -6,8 +6,8 @@
 
 The order of building is in docs/viewer/build-order.json, which the exploded views and the animations show too. For each step the
 parts that go in together are moved back out along the given way, past the parts that are already there at that point, and
-nothing may touch. A straight screwdriver must reach every screw. Cables, flexes, seals and pads bend, so they are left out, and
-so are threads that turn into each other.
+nothing may touch but two threads that turn into each other. A straight screwdriver must reach every screw. Cables, flexes, seals
+and pads bend, so they are left out.
 Needs Onshape access, manifold3d and numpy.
 """
 import fnmatch
@@ -20,9 +20,8 @@ import calls
 import layout
 import model
 
-THREADS = [("Lens cell", "Pod body"), ("Low-light lens*", "Camera cell"), ("Camera nut", "Camera cell"), ("Camera window cap", "Camera cell"), ("Thermal window ring", "Sensor housing"),
-           ("Ring nut*", "Battery socket*"), ("Socket chamber cap", "Mount bridge"), ("Socket chamber cap", "Battery tray"), ("Charging cap*", "Battery tray"), ("Set screw*", "*"), ("Screw*", "*"), ("Shoe screw*", "*"), ("Shoulder screw*", "*"), ("Sealing screw*", "*"),
-           ("Pod cable frame screw*", "*")]
+THREADS = {frozenset(("Lens cell", "Pod body")): (18.1, 18.45)}        # drawn overlapping: the smaller and the larger radius round the moving part's axis
+OTHER_WAYS = {("head", "Cap of the socket's chamber"): [[0, 8.1, 0], [0, 0, -16]]}      # the film shows it going straight on, but the front edge of the bridge's plate is in that way until the model's next version (D-123)
 WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
 CARRIER = ("Pod carrier", "Dowel pin 2", "Eye-spacing pin")            # with the two pods on it, one unit on top of the housing
 STEPS = json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/viewer/build-order.json").read_text(encoding="utf-8"))["units"]
@@ -33,9 +32,14 @@ def shift(solid, move):
     return solid.translate((move[0], -move[1], move[2]))
 
 
-def middle(solid):
+def box(solid):
+    """From where to where it reaches: x, ahead, up."""
     b = solid.bounding_box()
-    return (b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, (b[2] + b[5]) / 2
+    return (b[0], -b[4], b[2]), (b[3], -b[1], b[5])
+
+
+def middle(solid):
+    return tuple((a + b) / 2 for a, b in zip(*box(solid)))
 
 
 def pick(parts, patterns):
@@ -51,12 +55,28 @@ def pick(parts, patterns):
     return got
 
 
-def threaded(a, b):
-    return any(fnmatch.fnmatch(p, x) and fnmatch.fnmatch(q, y) for x, y in THREADS for p, q in ((a, b), (b, a)))
+def thread(part, move, small, large):
+    """A sleeve round the axis of a part that is screwed in along that move: its thread may meet the other's there."""
+    import manifold3d
+    long_ = max(range(3), key=lambda i: abs(move[i]))
+    tube = manifold3d.Manifold.cylinder(200, large + 0.02, large + 0.02, 360, True) - manifold3d.Manifold.cylinder(200, small - 0.05, small - 0.05, 360, True)
+    x, f, z = middle(part)
+    return tube.rotate(((0, 90, 0), (90, 0, 0), (0, 0, 0))[long_]).translate((x, -f, z))
 
 
 def near(a, b):
     return all(a[i] < b[i + 3] and b[i] < a[i + 3] for i in range(3))
+
+
+def onward(moving, still, moves):
+    """The moves, and on along the last one until the part has left all others behind: the film stops sooner."""
+    if not moves or not still:
+        return moves
+    k = max(range(3), key=lambda i: abs(moves[-1][i]))
+    way, gone = (1 if moves[-1][k] > 0 else -1), sum(m[k] for m in moves)
+    ahead = max(way * box(p[2])[way > 0][k] for p in still)                              # as far as the others reach that way
+    behind = min(way * (box(p[2])[way < 0][k] + gone) for p in moving)                   # and what of the part comes last
+    return moves + [[c * (ahead - behind) / abs(moves[-1][k]) for c in moves[-1]]] if ahead > behind else moves
 
 
 def hits(moving, still, moves, limit):
@@ -73,8 +93,11 @@ def hits(moving, still, moves, limit):
             here = shift(a, place)
             box = here.bounding_box()
             for _, nb, b in still:
-                if near(box, b.bounding_box()) and not threaded(na, nb):
-                    v = (here ^ b).volume()
+                if near(box, b.bounding_box()):
+                    both = here ^ b
+                    if both.volume() > limit and frozenset((na, nb)) in THREADS:
+                        both -= thread(here, moves[0], *THREADS[frozenset((na, nb))])
+                    v = both.volume()
                     if v > limit and v > worst.get((na, nb), (0, 0))[0]:
                         worst[na, nb] = (v, way)
     return worst
@@ -116,13 +139,14 @@ def main(*units):
         there, seen = [], set()
         print(unit)
         for step in STEPS[unit]:
-            title, names, moves = step["do"], step["parts"], step.get("out", [])
+            title, names = step["do"], step["parts"]
+            moves = OTHER_WAYS.get((unit, title), step.get("out", []))
             moving = pick(parts[unit], names)
             if names and not moving:
                 sys.exit(f"{title}: no such part")
             later = step.get("later", False)
             still = [p for p in there if p not in moving and not (later and p[1].startswith(("Screw", "Shoe", "Sealing", "Pod cable frame")))]
-            found = [f"{a} / {b}: {vol:.2f} mm3, {way:.1f} mm from its place" for (a, b), (vol, way) in hits(moving, still, moves, 0.05).items()]
+            found = [f"{a} / {b}: {vol:.2f} mm3, {way:.1f} mm from its place" for (a, b), (vol, way) in hits(moving, still, onward(moving, still, moves), 0.05).items()]
             there += [p for p in moving if p not in there]
             seen |= {id(p) for p in moving}
             for name, way, radius in step.get("screws", []):

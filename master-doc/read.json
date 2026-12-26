@@ -30,7 +30,7 @@
   },
   "docs/mechanical.md#The model": {
    "on": "2026-12-26",
-   "version": "2cacee4965874144"
+   "version": "14f5089b41311926"
   },
   "docs/part-forecast.md": {
    "on": "2026-12-26",
@@ -110,7 +110,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "97211e8f7c15287c"
+   "version": "b77f8d3775eeb99c"
   },
   "docs/requirements.md#Mechanical": {
    "on": "2026-12-26",
@@ -136,7 +136,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "97211e8f7c15287c"
+   "version": "b77f8d3775eeb99c"
   },
   "docs/power.md": {
    "on": "2026-12-26",
@@ -222,7 +222,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-26",
-   "version": "fc63618e48a194a2"
+   "version": "60e4400b378c509e"
   },
   "docs/firmware.md": {
    "on": "2026-12-26",
@@ -320,7 +320,7 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-26",
-   "version": "2e04ef14ae99fae1"
+   "version": "28a2683ba7c4848b"
   },
   "mechanical/strength/results.json": {
    "on": "2026-12-26",
@@ -348,7 +348,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-26",
-   "version": "fc63618e48a194a2"
+   "version": "60e4400b378c509e"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-26",
@@ -386,7 +386,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "97211e8f7c15287c"
+   "version": "b77f8d3775eeb99c"
   },
   "docs/picture-path.md": {
    "on": "2026-12-26",
@@ -426,13 +426,13 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-26",
-   "version": "2e04ef14ae99fae1"
+   "version": "28a2683ba7c4848b"
   }
  },
  "12": {
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "97211e8f7c15287c"
+   "version": "b77f8d3775eeb99c"
   },
   "docs/power.md": {
    "on": "2026-12-26",
@@ -458,11 +458,11 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "97211e8f7c15287c"
+   "version": "b77f8d3775eeb99c"
   },
   "docs/roadmap.md": {
    "on": "2026-12-26",
-   "version": "0393fbed035126e1"
+   "version": "1eeb2714bdfe5a98"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-26",
@@ -486,7 +486,7 @@
   },
   "mechanical/parts/README.md": {
    "on": "2026-12-26",
-   "version": "550685fe0842539c"
+   "version": "6979424441aae4db"
   },
   "order/README.md": {
    "on": "2026-12-26",
@@ -516,7 +516,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-26",
-   "version": "0393fbed035126e1"
+   "version": "1eeb2714bdfe5a98"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-26",
@@ -572,7 +572,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-26",
-   "version": "fc63618e48a194a2"
+   "version": "60e4400b378c509e"
   },
   "docs/evening.md": {
    "on": "2026-12-26",
@@ -584,7 +584,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-26",
-   "version": "0393fbed035126e1"
+   "version": "1eeb2714bdfe5a98"
   }
  },
  "A": {},
@@ -621,7 +621,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "97211e8f7c15287c"
+   "version": "b77f8d3775eeb99c"
   },
   "docs/processing.md": {
    "on": "2026-12-26",

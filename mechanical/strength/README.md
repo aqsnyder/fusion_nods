@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, and whether every threaded ring reaches its stop. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, whether every threaded ring reaches its stop, and whether a cutter gets to every face. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -15,6 +15,7 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 python3 mechanical/strength/squeeze.py                               # how hard every seal is squeezed at the worst sizes: "The seals" below
 python3 mechanical/strength/reach.py                                 # does every screw clamp before it stands on the bottom of its hole: "The screws" below
 python3 mechanical/strength/rings.py                                 # does every threaded ring, nut and cap reach its stop: "The rings" below
+~/fem/bin/python mechanical/strength/cutters.py                      # do drills, mills and taps get to every face and thread of the metal parts: "The cutters" below
 ```
 
 The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
@@ -234,6 +235,36 @@ also `docs/assets/img/eyepiece-stop.svg`. What it means for the goggle: [docs/me
 
 A turn and a half is little, but even the ring before the eyepiece, on 1.6 turns of M39 x 0.5, would let go at *several thousand newtons*. The air in the pod pushes on it with 93.
 
+## The cutters
+
+`cutters.py`, four minutes, asks of every metal part whether drills, mills and taps of real length get to all of it, and how much metal stays where they don't (D-123). It writes `cutters.json`, and with `--next OTHER.glb`, the 3D file of the next version, also
+`docs/assets/img/cutters.png`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#can-a-cutter-get-everywhere).
+
+| | |
+|---|---|
+| The part | From the 3D file, laid into cells of 0.12 to 0.2 mm |
+| End mills | 10, 6, 4, 3, 2, 1.5, 1, 0.8 and 0.5 mm. As usual one stands out of its holder by 4 of its diameters, a long one by 8, a very long one by 12, none by more than 70 mm. Those under 3 mm have a shank of 3 mm, which begins behind 4, 8 or 12 of their own diameters. The holder is 20 mm wide. Shops call a pocket deep [from 6 diameters on](https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/) |
+| Where a mill may stand | Wherever cutter, shank and holder clear all metal above them, as it is in the finished part: from each of the six sides, from the twelve halfway between two of them, and with the mount bridge also along its leaning arm |
+| Drills | Round holes up to 7 mm, 12 diameters deep |
+| Side cutters | 2 to 16 mm wide, 0.3 to 0.5 mm thick, on a neck half as wide, 5 to 40 mm out of the holder. They come down beside the metal and move in at one height. They stand for thread mills and for the groove tool of a lathe too |
+| Taps | M1.6, M2 and M2.5 with the usual sizes of [DIN 371](https://voelkel.com/en/machine-tap-din-371-form-b-hsse-6g-m-2.5-x-0.45/32522): thin over 8 or 9 mm, then a shank of 2.5 or 2.8, 22 to 32 mm out of the holder |
+| Large threads | Those of `rings.py`, by a side cutter that stands along their axis |
+| What stays | Where all of them fail, cell by cell: how many mm³, and whether another part of the goggle would stand in it. Spots of less than 0.05 mm³ aren't listed |
+
+| Part | Surface | In reach of long mills only, today | In the next version | Metal that stays today | In the next version |
+|---|---|---|---|---|---|
+| FN-111 Sensor housing | 338 cm² | 6.3 % | 5.7 % | 17.5 mm³ in 6 spots | 1.2 mm³ in 3 spots |
+| FN-126 Mount bridge | 78 cm² | 9.2 % | 8.9 % | 8.4 mm³ in 5 spots | 0.6 mm³ in 1 spot |
+| FN-132 Battery lid | 244 cm² | 0.4 % | 0.3 % | 2.5 mm³ in 7 spots | 0.3 mm³ in 2 spots |
+| FN-131 Battery tray | 342 cm² | 1.3 % | 2.6 % | 2.2 mm³ in 9 spots | 3.0 mm³ in 5 spots |
+| FN-113 Bottom cover | 82 cm² | 0.0 % | 0.0 % | 1.2 mm³ in 4 spots | none |
+| FN-112 Rear cover | 68 cm² | 0.0 % | 0.0 % | 1.1 mm³ in 4 spots | 1.1 mm³ in 4 spots |
+| FN-102 Pod cover | 39 cm² | 0.0 % | 0.0 % | 0.3 mm³ in 4 spots | none |
+
+Every tap gets in, 61 in one of each part, and every large thread can be cut all round, today and in the next version. A mill at any other angle, as five axes allow, would reach half of the metal that stays under the housing's nose and next to nothing of the rest: tried once, in steps of 15°.
+
+A worker process once hung for good inside manifold3d, which starts threads of its own. So the parts are laid into cells by numpy, and manifold3d is only asked outside the workers.
+
 ## What it leaves out
 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
@@ -244,4 +275,5 @@ A turn and a half is little, but even the ring before the eyepiece, on 1.6 turns
   0.3 to 0.75 m. Straight onto an eyepiece it is everything but that pod that has to be stopped, 386 g, and by one side of the carrier: *0.4 J* or 0.1 m. From 0.3 m on the pod then closes its gap of 2 mm and strikes the rear cover.
   That blow is not calculated.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.
+- **What else a shop has to think of:** how a part is clamped, the raw metal that is still in the way at the start, thin walls that chatter, and how fine a face gets. `cutters.py` knows no lathe, and doesn't count circuit boards among the parts that could stand in the metal that stays.
 - **Any test.** Nothing has been built.
