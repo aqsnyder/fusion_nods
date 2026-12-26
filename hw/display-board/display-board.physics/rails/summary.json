@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T22:24:49Z",
+ "generated": "2026-12-26T01:39:06Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
+  "sha256": "6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -764,7 +764,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T20:41:19Z",
+  "record": "2026-12-25T22:24:49Z",
   "board_changed": true,
   "rails": [
    {
@@ -776,13 +776,13 @@
    {
     "name": "+5V: U10 to the three converters",
     "change": "same",
-    "was_drop_mV": 2.143,
+    "was_drop_mV": 2.142,
     "was_status": "ok"
    },
    {
     "name": "+5V: the store to the three converters, after a plug is pulled",
-    "change": "moved",
-    "was_drop_mV": 2.101,
+    "change": "same",
+    "was_drop_mV": 2.074,
     "was_status": "ok"
    },
    {

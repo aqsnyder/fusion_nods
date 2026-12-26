@@ -22,7 +22,7 @@ only. So this public repository keeps the comparison, not the files:
 | `LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad` | TI180J484I3: main-board U1 | Efinix's packaging guide 6.5 and pin table 2.6, the same for every speed and temperature grade | KiCad's, with vias in the pads. Body, pitch, 0.35 mm pads and ball names as in the guide and the table, 2026-12-22 |
 | `Littelfuse_NANO2_451_453` | 0451005.MRL: battery-board F1 | pad layout in Littelfuse's 451/453 data sheet, page 4 | the same: 6.86 mm outside, 2.95 mm inside, 3.15 mm high, 2026-12-22 |
 | `Molex_Pico-EZmate_78171-0006` | 78171-5006: ui-board J2, main-board J1, battery-board J2 | SnapMagic's file for 0781715006 | the same places, sizes within 0.06 mm, both anchor pads too (Q-48), 2026-12-22 |
-| `MountingHole_1.7mm_M1.6_Pad` | hole for an M1.6 screw: sensor- and ui-board | ISO 273, fine fit for M1.6: 1.7 mm | no part to compare |
+| `MountingHole_1.7mm_M1.6_Pad` | hole for an M1.6 screw: sensor- and ui-board | ISO 273, fine fit for M1.6: 1.7 mm. The solder mask is open to 3.4 mm, for a head of 3.2 mm | no part to compare |
 | `MountingHole_1.7mm_M1.6_Pad2.5mm` | the same: display-board | the same; its holes are 1.5 mm from the edge, and a fab wants 0.2 mm between copper and a routed edge | no part to compare |
 | `MountingHole_2.2mm_M2_Post4.4mm` | hole for an M2 screw on a 4.4 mm post: main-board | ISO 273, fine fit for M2: 2.2 mm | no part to compare |
 | `MountingSlot_M3_3.2x5.2mm` | slot for an M3 screw: thermal-adapter, screen-adapter | ISO 273, fine fit for M3: 3.2 mm | no part to compare |

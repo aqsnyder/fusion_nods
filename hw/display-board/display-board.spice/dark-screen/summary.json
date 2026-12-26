@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T22:25:42Z",
+ "generated": "2026-12-26T01:40:58Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "9bef3a7fb483b049e61999af9183d48467ca447d1a1d079df8ef149deaef568e",
+  "sha256": "3f67e729e172d93ead21072c3ba401b269357573926095042633a5b282656f95",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,7 +20,7 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -358,7 +358,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T20:57:30Z",
+  "record": "2026-12-25T22:25:42Z",
   "changed": [
    "the schematic"
   ],

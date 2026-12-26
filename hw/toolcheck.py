@@ -13,10 +13,11 @@ What is asked of a board, in the order of the columns:
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
   parts       every footprint from hw/lib on the board is in hw/lib/CHECKED.md with what it was checked against, none open
 
-A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table four things that no
+A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table five things that no
 board can tell alone: is every part made for the goggle's climate (order/climate.py), do the lanes of cameras and screens arrive
 together with their clocks (tools/lanes.py), is every board drawn, and ordered, on layers that a fab really lists (tools/stackups.py),
-and does the order sheet name places for the assembly frame that are clear of parts and of the housing (tools/tabs.py)?
+does the order sheet name places for the assembly frame that are clear of parts and of the housing (tools/tabs.py), and do the heads
+of the screws and the posts under them touch what they are meant to (tools/screws.py)?
 Exit code 1 when anything is missing, stale or failing. The tools: pip install -r hw/requirements-tools.txt, then
 requirements-spice.txt (see there). KiCad is not needed.
 """
@@ -37,6 +38,7 @@ import climate                                        # noqa: E402
 import lanes                                          # noqa: E402
 import membus                                         # noqa: E402
 import padheat                                        # noqa: E402
+import screws                                         # noqa: E402
 import stackups                                       # noqa: E402
 import tabs                                           # noqa: E402
 COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
@@ -181,7 +183,9 @@ def main():
         print("Stack-ups: " + layers + "\n")
         held, where = tabs.state()
         print("Tabs: " + where + "\n")
-        bad = bad or bool(faults) or {word, built, held} != {"ok"}
+        bolted, touch = screws.state()
+        print("Screws: " + touch + "\n")
+        bad = bad or bool(faults) or {word, built, held, bolted} != {"ok"}
     if args.boards or args.markdown:
         for entry in details:
             print(entry if not args.markdown else "- " + " ".join(entry.splitlines()[0].split()))

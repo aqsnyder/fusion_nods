@@ -14,9 +14,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | AVEE: U7 to the screen connector | `AVEE` | 0.18 | – | 5.9 | 1 | 30 | 0.07 | ok |
 | +1V8: L1 to the screen connector | `+1V8` | 0.2 | – | 18.1 | 4 | 40 | 0.11 | ok |
 
-Since the record of 2026-12-25 20:41 UTC (the board file has changed since):
-
-- +5V: the store to the three converters, after a plug is pulled: drop 2.1 mV, was 2.1 (-1 %)
+No rail has moved since the record of 2026-12-25 22:24 UTC (the board file has changed since).
 
 ## +5V_IN: J1's three contacts to U10
 
@@ -243,11 +241,11 @@ Since the record of 2026-12-25 20:41 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee` |
-| Board commit | `08d913dfeba8e0c1414170e35f214c04ae3adb7d`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122` |
+| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics rails display-board.kicad_pcb` |
-| Run at | 2026-12-25 22:24:49 UTC |
+| Run at | 2026-12-26 01:39:06 UTC |

@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T21:03:28Z",
+ "generated": "2026-12-26T01:35:54Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
+  "sha256": "9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -239,21 +239,21 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T20:39:46Z",
+  "record": "2026-12-25T21:03:28Z",
   "board_changed": true,
   "heat": [
    {
     "name": "Highest currents, air at 40 C on both sides, no contact with the camera cell",
-    "change": "moved",
-    "was_hottest_C": 170.37,
-    "was_rise_K": 130.37,
+    "change": "same",
+    "was_hottest_C": 167.61,
+    "was_rise_K": 127.61,
     "was_status": "ok"
    },
    {
     "name": "Highest currents, board clamped to the camera cell at 45 C",
-    "change": "moved",
-    "was_hottest_C": 62.65,
-    "was_rise_K": 17.65,
+    "change": "same",
+    "was_hottest_C": 59.23,
+    "was_rise_K": 14.23,
     "was_status": "ok"
    }
   ],

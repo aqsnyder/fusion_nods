@@ -10,7 +10,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Picture at 40 % average, full brightness, still air at 40 C, no pad | 40 | 0.27 | 68.8 | 28.8 | U2 on F.Cu | ok |
 | All-white picture without end, soft pads on the back to a pod at 64 C | 64 | 0.54 | 81.4 | 17.4 | U3 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-25 20:40 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-25 22:24 UTC (the board file has changed since).
 
 ## All-white picture at full brightness without end, still air at 40 C, no pad
 
@@ -166,11 +166,11 @@ No heat case has moved since the record of 2026-12-25 20:40 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee` |
-| Board commit | `08d913dfeba8e0c1414170e35f214c04ae3adb7d`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122` |
+| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics thermal display-board.kicad_pcb` |
-| Run at | 2026-12-25 22:24:49 UTC |
+| Run at | 2026-12-26 01:39:06 UTC |

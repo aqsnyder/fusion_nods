@@ -74,7 +74,7 @@ On concrete, without its case, the carrier of the pods starts to bend in a fall 
 
 The housing stops within a millisecond. What is inside swings on. Three things aren't held well enough for that yet, and the next version of the model holds them better.
 
-**The battery's cells** have 2 mm of air at either end. In a hard fall they would strike the battery board. A wall in the case will carry them, and foam press them onto it.
+**The battery's cells** have 2 mm of air at either end. In a hard fall they would strike the battery board. Ledges in the case will carry them, and foam press them onto the lower ones.
 
 **The thermal core** gets up to 3.4 times what its maker tests it with. A lanyard and the hard case are its protection. Four screws into its back will keep it in its place.
 

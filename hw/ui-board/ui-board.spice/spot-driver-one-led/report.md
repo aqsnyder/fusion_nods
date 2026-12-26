@@ -19,7 +19,7 @@ Placeholder models: J2 (78171-5006): the LEDs on the cable, fitted to 1.55 V typ
 | Start and stop, full pack 8.4 V | highest at `U2.1` | 101 mV | at most 0.14 | same | ✓ |
 | Start and stop, full pack 8.4 V | highest at `U2.1` from 0.0016 s to 0.002 s | 794 µV | at most 0.005 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 09:04 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 20:58 UTC (the schematic changed since).
 
 ## Start and stop, full pack 8.4 V
 
@@ -62,14 +62,14 @@ A transient run from 0 to 2 ms.
 |  |  |
 |---|---|
 | Schematic | `ui-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `ac7f1ffbf84ccb1d…` |
-| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `79d1343fbb801302…` |
+| Schematic commit | `a67b08b26c3e`, plus uncommitted changes |
 | Sidecar | `ui-board.spice.toml` |
 | Models checksum | `5963232e19acc9e1…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 20:58 UTC |
+| Run at | 2026-12-26 01:37 UTC |
 | Command | `kicad-spice run ui-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

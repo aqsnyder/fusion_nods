@@ -9,9 +9,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Both channels without a pause, still air at 40 C, no pad | 40 | 1.04 | 190.4 | 150.4 | U1 on B.Cu | no limit set |
 | Both channels without a pause, soft pad to the housing at 45 C | 45 | 1.04 | 70.8 | 25.8 | U1 on B.Cu | ok |
 
-Since the record of 2026-12-25 09:04 UTC (the board file has changed since):
-
-- Both channels without a pause, still air at 40 C, no pad: hottest 190.4 °C, was 184.3
+No heat case has moved since the record of 2026-12-25 20:41 UTC (the board file has changed since).
 
 ## Both channels without a pause, still air at 40 C, no pad
 
@@ -121,11 +119,11 @@ Since the record of 2026-12-25 09:04 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `4c013ebf247c86ad27b519287f2b03afb2fefdbbe573f541a5d9c995100aa27c` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d955dabb7f0c0fbf6d8f701da836405ad68dfa000e9f729823caf99c052b0af7` |
+| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics thermal ui-board.kicad_pcb` |
-| Run at | 2026-12-25 20:41:55 UTC |
+| Run at | 2026-12-26 01:35:54 UTC |
