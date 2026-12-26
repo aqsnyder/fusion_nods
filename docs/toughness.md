@@ -24,12 +24,12 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 |---|---|---|---|---|
 | Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Seals calculated: [good in the next version](#how-hard-the-seals-are-squeezed). Battery socket: [open](#what-falls-short) |
 | Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
-| Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.2 times or more. The front of each eyepiece [falls short](#what-falls-short) |
+| Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.1 times or more. The front of each eyepiece [falls short](#what-falls-short) |
 | Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
 | Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Fluorosilicone seals, parts for -40 °C | The screens are [open](#what-falls-short) |
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
 | Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, A4 screws, brass plugs; the core's magnesium case is behind a window | Not simulated |
-| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [the metal](#strength) holds. [What is inside](#a-fall-and-what-is-inside) falls short |
+| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [the metal](#strength) holds. [Its screws](#what-gives-in-a-fall) and [what is inside](#a-fall-and-what-is-inside) fall short |
 | Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
 
 An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
@@ -89,34 +89,43 @@ Finite elements on every machined part that keeps water out or carries a load, f
 
 | Part | 20 m of water | Moves | Aircraft's hold | Moves |
 |---|---|---|---|---|
-| Sensor housing | *15.8 times* | 0.02 mm | *38 times* | 0.01 mm |
-| Rear cover | *15 times* | 0.03 mm | *5.9 times* | 0.11 mm |
-| Bottom cover | *6.6 times* | 0.08 mm | *3.2 times* | 0.19 mm |
+| Sensor housing | *16 times* | 0.02 mm | *38 times* | 0.01 mm |
+| Rear cover | *13 times* | 0.03 mm | *5.9 times* | 0.11 mm |
+| Bottom cover | *6.3 times* | 0.08 mm | *3.1 times* | 0.20 mm |
 | Button cover | *20 times* | 0.01 mm | *19 times* | 0.01 mm |
 | Mount bridge, hollow | *116 times* | 0.00 mm | *179 times* | 0.00 mm |
 | Pod body | *16 times* | 0.02 mm | *39 times* | 0.01 mm |
-| Pod cover | *8.9 times* | 0.08 mm | *5.8 times* | 0.07 mm |
+| Pod cover | *7.6 times* | 0.08 mm | *4.7 times* | 0.07 mm |
 | Battery case | *2.4 times* | 0.47 mm | *5.8 times* | 0.20 mm |
-| Battery lid | *5.1 times* | 0.20 mm | *4.8 times* | 0.10 mm |
+| Battery lid | *5.2 times* | 0.20 mm | *4.2 times* | 0.10 mm |
 | Thermal window, germanium | *7.0 times* | 0.001 mm | | |
 | Low-light window, sapphire | *4.4 times* | 0.004 mm | | |
 
 The battery case is the weakest, because it is large, flat and follows the helmet's curve. It is calculated without the help of its lid, and without the valve in the aircraft's hold, so it is better than this.
 
-**Knocks.** On a mount that is stopped dead, the bridge is the part that gives first:
+**Knocks.** On a mount that is stopped dead the metal bears far more than is asked for. Its screws don't, as long as they are the ordinary ones of today's parts list ([how tight each is turned](mechanical.md#how-tight-is-each-screw-turned), D-126):
 
-| Load | Holds up to | Wanted |
-|---|---|---|
-| Whole goggle, 445 g, on its mount: down | *360 g* | 75 g (ENV-8) |
-| Ahead or back | *424 g* | 75 g |
-| Sideways | *540 g* | 75 g |
-| Both pods on their carrier: down, up, ahead, back | *1,180, 1,060, 1,300, 1,280 g* | 500 g for a fall |
-| The same in its weakest direction, back and up | *900 g* | 500 g |
+| Load | The metal yields at | Today's screws stretch at | In the model's next version | Wanted |
+|---|---|---|---|---|
+| Whole goggle, 445 g, on its mount: down | *360 g* | *84 g* | *260 g* | 75 g (ENV-8) |
+| Ahead or back | *424 g* | *88 g* | *270 g* | 75 g |
+| Sideways | *540 g* | *75 g* | *230 g* | 75 g |
+| Both pods on their carrier: down, up, ahead, back | *1,180, 860, 1,250, 1,240 g* | *680, 250, 800, 470 g* | *2,640, 1,620, 3,040, 3,170 g* | 500 g for a fall |
+| The same in its weakest direction | *800 g* | *230 g* | *1,490 g* | 500 g |
 
-{: .guess }
-What that means for a fall without the case, by hand. On earth that gives way by a centimetre a fall of 1 m brings some *200 g*, and nothing bends. On concrete, with the housing stopped dead, the pods' carrier reaches its
-yield stress from *0.3 to 0.75 m* on, depending on the direction; straight onto one eyepiece from *0.1 m*, onto both from *0.25 m*, the soft eyecups not counted. After 1.5 m (ENV-9) it stays bent by *up to a millimetre*, or by
-*two* where the pod is pushed onto the housing. It is then changed, four screws, and the FPGA lines the pictures up again. That is why the carrier and not the housing is the part that gives. A lanyard and a hard case are part of the outfit.
+### What gives in a fall
+
+On earth that gives way by a centimetre a fall of 1 m brings some *200 g*, and nothing gives. On concrete the housing is stopped dead and both eyepieces want to go on. From 1.5 m (ENV-9) they bring *1.7 J* with them, and what holds them has to take that up.
+[Calculated](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#a-fall-for-the-metal), in seven directions:
+
+![What each rear screw of the bracket has to hold, by the height of the fall](assets/img/bend.svg)
+
+- **As drawn today the screws go first.** Each of the two rear ones would have to hold up to *3,600 N* until the fall is over, and the head of an ordinary one tears off at *1,360*. In the worst direction that is so from *0.2 m* on.
+  Where the carrier is pulled up, its metal would crack at a sharp corner before 1.5 m as well.
+- **In the next version the carrier gives, as it should** (D-126). Its two M3 of titanium have to hold *3,300 N* at most and stretch at *4,160*. Its own metal stretches by *5 %* in its worst corner, and bears 11.
+  Up to *0.3 mm* of that stay. Then it is changed, with its four screws, and the FPGA lines the pictures up again. Pins, lugs and housing hold.
+- **If the pods land first, all the rest hangs on them,** 2.8 times as much, and on one alone 6.6 times. In the next version the carrier bears that from at least *0.8 m* onto both and *0.3 m* onto one. The soft eyecups, which make it gentler, aren't counted.
+- **A pod pushed ahead strikes the housing** behind it: when the housing lands from *0.8 m* on, when both pods do from *0.2*, one alone from *0.1*. That blow isn't calculated. A lanyard and a hard case are part of the outfit.
 
 ## A fall, and what is inside
 
@@ -134,7 +143,7 @@ The housing stops within a millisecond, and what is in it swings on. From 1.5 m 
 | Screen boards | Four screws at their corners | *0.6 mm* | *5,400* | Soft strips between their plugs and the pod's cover: *0.2 mm*, *1,600* |
 | Camera boards, button board | Four screws each | *0.1 mm* at most | *1,300* at most | As they are |
 
-Flat on a face it is up to twice as much, but not for the screen boards: the carrier of their pods gives way at 1,300 g.
+Flat on a face it is up to twice as much, but not for the screen boards: the carrier of their pods gives way at 1,250 g.
 
 - **Chips bear that a few dozen times.** A board as large as a phone's stretched by 4,000 millionths when it was [dropped on purpose](https://core.ac.uk/download/48632523.pdf). After 20 falls none to two of ten chips had
   lost a joint, in the worst batch four. Glue along the edges of the two largest chips makes [about ten times as many falls](https://core.ac.uk/download/19159986.pdf) of it. It goes on once the main board has proven itself.
@@ -231,7 +240,7 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 | **A soft pad that doesn't touch.** A chip may come *0.26 mm* lower than the model draws it and the sheet *0.1 mm* thinner, but the main board's pads are squeezed by only 0.3 mm | At the worst the board's warmest place would reach *118 °C* on the hottest day | Softer, thicker pads with more room, in the next version ([how they are squeezed](mechanical.md#how-the-soft-pads-are-squeezed), D-119) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
-| **A fall on concrete** without the case bends the pod carrier. Straight onto an eyepiece a short one is enough, and from *0.3 m* on the pod also strikes the housing behind it | The goggle needs a spare part. The blow on the rear cover isn't calculated | Accepted (ENV-9). A spare carrier goes into the case |
+| **A fall on concrete** without the case tears off the screws under the pod carrier, in the worst direction from *0.2 m* on. In the next version [the carrier bends instead](#what-gives-in-a-fall) | The goggle loses its eyepieces, or needs a spare part | Stronger screws in the next version (D-126), and a spare carrier in the case (ENV-9) |
 | **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | Ledges, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
 | **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and the case. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing would have to be *6 mm* thick to help |
 | **Three boards bend far in a hard fall,** and the battery board carries four large ceramic capacitors | The chips bear it a few dozen times, those capacitors perhaps not once | More screws, soft strips and shorter capacitors (D-117), in the next version |

@@ -33,6 +33,7 @@ STUFF = {"6061-T6": (68900, 0.33, 276), "7075-T6": (71700, 0.33, 503)}      # mo
 BOLTED = "Pod carrier", "Dovetail", "Shoe screw", "Lens flap", "Near lens", "Shoulder screw", "Spring, holds"      # outside the seals: water gets between them and the housing
 CELL, BALL = 0.3, 0.45      # mm: the cells the unit is drawn in, and the ball's radius
 TOUCH = 0.02                # mm: what stands closer than this touches
+WRONG = 0.005               # a calculation has settled when no more than this share of the force between two parts stands on faces that turn out not to touch
 PARTS = {   # number, unit, name, material, size of the elements; neighbours that lean on it, in groups; neighbours it rests on
     "housing": ("FN-111", "head", "Sensor housing", "6061-T6", 1.8, [["Rear cover"], ["Bottom cover"], ["Button lid", "Key*"], ["Mount bridge", "Battery socket*", "Ring nut*", "Battery plug*", "Socket chamber cap"], ["Thermal window*", "O-ring 21*"],
                 ["left camera"], ["right camera"], ["Spot*"], ["Flood light window*"], ["Pod cable*"]], []),
@@ -154,22 +155,25 @@ class Part:
         self.at = self.basis.doflocs
 
     def load(self, traction):
-        """Nodal forces of a load on the faces, N/mm2 as (faces, 3)."""
-        f = np.zeros(self.K.shape[0])
+        """Nodal forces of a load on the faces, N/mm2 as (faces, 3), or of its own for each edge of a face, (3, faces, 3)."""
+        f, each = np.zeros(self.K.shape[0]), np.broadcast_to(traction, (3, len(self.area), 3))
         for c in range(3):
-            np.add.at(f, self.dofs[c].ravel(), np.tile(traction[:, c] * self.area / 3, 3))
+            np.add.at(f, self.dofs[c].ravel(), (each[..., c] * self.area / 3).ravel())
         return f
 
     def springs(self, faces, stiff, normal=True):
-        """Springs on faces, N/mm3: along their normals, or in every direction."""
+        """Springs on faces, N/mm3: along their normals, or in every direction. stiff: of each face, or of its own for each of its edges, (3, faces)."""
         import scipy.sparse as sp
-        d, k = self.dofs[:, :, faces], stiff[faces] * self.area[faces] / 3
+        d, k = self.dofs[:, :, faces], np.broadcast_to(stiff, (3, len(self.area)))[:, faces] * self.area[faces] / 3
         rows, cols, vals = [], [], []
-        for a in range(3):
-            for b in range(3):
-                w = self.normal[faces, a] * self.normal[faces, b] if normal else np.full(len(k), float(a == b))
-                rows.append(d[a].ravel()), cols.append(d[b].ravel()), vals.append(np.tile(k * w, 3))
+        for a, b in ((a, b) for a in range(3) for b in range(3) if normal or a == b):
+            w = self.normal[faces, a] * self.normal[faces, b] if normal else 1
+            rows.append(d[a].ravel()), cols.append(d[b].ravel()), vals.append((k * w).ravel())
         return sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=self.K.shape)
+
+    def deep(self, u, faces, gap):
+        """How far these faces have been pushed into a neighbour that stands so far from each, mm: at the middle of each edge, (3, faces)."""
+        return np.einsum("cef,fc->ef", u[self.dofs[:, :, faces]], self.normal[faces]) - gap[faces]
 
     def solve(self, f, support=None, gap=None, hold=None, free=False, lifts=True):
         """Displacements. support: faces that lean on a neighbour, each with its gap, and may lift off it if
@@ -193,23 +197,20 @@ class Part:
         if support is None:
             u = spsolve(K.tocsr(), f)
         else:
-            stiff, gap = np.full(len(self.area), 2e4), np.zeros(len(self.area)) if gap is None else gap
-            touch = np.zeros(len(self.area))                    # 1 where it touches, 0 where it doesn't
-            touch[support] = gap[support] == 0
-            for k in range(24 if lifts else 1):
-                on = np.flatnonzero(touch)
-                push = np.zeros((len(self.area), 3))
-                push[on] = (stiff[on] * touch[on] * gap[on])[:, None] * self.normal[on]
-                grip = self.springs(on, stiff * touch * 0.02, normal=False)    # a little friction, so that it doesn't slide away
-                u = spsolve((K + grip + self.springs(on, stiff * touch)).tocsr(), f + self.load(push))
-                move = np.einsum("cef,fc->f", u[self.dofs], self.normal) / 3 - gap
-                turn = (move[support] > 0) - touch[support]
-                if self.area[support[abs(turn) > 0.5]].sum() < 0.02 * self.area[support].sum():
+            gap = np.zeros(len(self.area)) if gap is None else gap
+            touch, k = np.broadcast_to(gap[support] == 0, (3, len(support))), np.zeros((3, len(self.area)))
+            for _ in range(40 if lifts else 1):                 # each edge of a face touches or doesn't
+                k[:, support] = 2e4 * touch
+                push = (k * np.where(k > 0, gap, 0))[..., None] * self.normal
+                grip = self.springs(support, 0.02 * k, normal=False)           # a little friction, so that it doesn't slide away
+                u = spsolve((K + grip + self.springs(support, k)).tocsr(), f + self.load(push))
+                deep = self.deep(u, support, gap)
+                force, before, touch = 2e4 * self.area[support] / 3 * abs(deep), touch, deep > 0
+                if force[touch != before].sum() <= WRONG * force[touch].sum():
                     break
-                touch[support] += turn * (1 if k < 8 else 0.5)  # faces that keep going to and fro only just touch: half of it from the ninth round on
             else:
                 if lifts:
-                    print("    the faces that touch still change after 24 rounds", flush=True)
+                    print("    the faces that touch still change after 40 rounds", flush=True)
         if free:
             u = u - Q @ (Q.T @ u)
         return u
@@ -244,9 +245,10 @@ def summary(part, u, name, load):
     return {"case": name, "load": load, "stress": round(float(top), 1), "yield": part.limit, "times": round(part.limit / float(top), 1), "moves": round(float(move), 3)}
 
 
-def pressed(name, space, save=None):
-    number, _, called, stuff, size, leans, rests = PARTS[name]
-    part = Part(number, stuff, size)
+def under_water(name, space, size=None):
+    """A part of PARTS, who is beside it, and what 1 MPa of water does to its faces, N/mm2: by itself, and by what its neighbours hand on."""
+    number, _, _, stuff, usual, leans, _ = PARTS[name]
+    part = Part(number, stuff, size or usual)
     water = wet(space, part.middle, part.normal)
     beside = Beside(part, space)
     one = np.where(water[:, None], -part.normal, 0.0)       # MPa on each face for 1 MPa of water
@@ -264,14 +266,26 @@ def pressed(name, space, save=None):
             one -= part.normal * (push * size_ / (push ** 2 * part.area).sum())[:, None] * 1.0
         else:                                               # a thread or a glued joint: along the faces
             one += np.outer(faces / part.area[faces].sum(), F)
+    return part, beside, one
+
+
+def reaching(beside, space, neighbour):
+    """The faces under the heads of the screws that reach into a neighbour."""
+    under = [s for n, s in zip(space[2], space[-1]) if n == neighbour]
+    near = beside.near("Screw*", "Sealing screw*")
+    screws = [j for j in np.unique(beside.number[near]) if any(space[-1][j - 1].min_gap(s, 0.1) < 0.05 for s in under)]        # drawn 0.025 mm thinner than their threads
+    return np.flatnonzero(near & np.isin(beside.number, screws))
+
+
+def pressed(name, space, save=None):
+    number, _, called, stuff, _, _, rests = PARTS[name]
+    part, beside, one = under_water(name, space)
     f = part.load(one)
     lost = np.array([f[part.basis.edge_dofs[c]].sum() for c in range(3)])
     support = gap = hold = None
     if rests:
         support, gap = beside.rest(*rests)
-        under = [s for n, s in zip(space[2], space[-1]) if n == rests[0]]
-        screws = [j for j in np.unique(beside.number[beside.near("Screw*", "Sealing screw*")]) if any(space[-1][j - 1].min_gap(s, 0.1) < 0.05 for s in under)]       # drawn 0.025 mm thinner than their threads
-        hold = np.flatnonzero(beside.near("Screw*", "Sealing screw*") & np.isin(beside.number, screws))          # the screws that reach into what it rests on
+        hold = reaching(beside, space, rests[0])
     out = []
     for load, p in ((f"{WATER * 100:.0f} m under water", WATER), ("aircraft hold", HOLD)):
         u = part.solve(p * f, support=support, gap=gap, hold=hold if p < 0 else None, free=not rests)            # from inside: it hangs on its screws
@@ -313,34 +327,49 @@ def cells_of(names):
     return cells, lo, [n for n, _ in solids], [s for _, s in solids]
 
 
-def bracket(stuff="7075-T6", save=None):
-    """The pod carrier when the goggle is stopped dead and the pods want to go on."""
-    part, v = Part("FN-125", stuff, 1.3), layout.evaluate()
-    beside = Beside(part, cells_of(("Sensor housing", "Screw M2.5 x 8", "Pod carrier")))
-    hold, (support, gap) = np.flatnonzero(beside.near("Screw M2.5*")), beside.rest("Sensor housing")
-    g, middle = weight("pod")                               # both
+def ways():
+    """Twelve directions in the goggle's plane of symmetry: degrees, and what to call them."""
+    return [(a, {0: "ahead", 90: "up", 180: "back", 270: "down"}.get(a, f"{a} degrees from ahead over up")) for a in range(0, 360, 30)]
+
+
+def pins_take(a):
+    """The two pins of a pod when the goggle is stopped dead and both pods want to go on, a degrees from ahead over up, with KNOCK: where they are, and the force on each, N; ahead, up."""
+    v, (g, middle) = layout.evaluate(), weight("pod")
     pins = np.array([[v["pin1_f"], v["pin1_z"]], [v["pin2_f"], v["pin2_z"]]])
     c, e, span = pins.mean(0), (pins[1] - pins[0]) / np.linalg.norm(pins[1] - pins[0]), np.linalg.norm(pins[1] - pins[0])
     across = np.array([-e[1], e[0]])
+    F = KNOCK * G * g / 2 * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
+    r = middle[1:] - c
+    turn = (r[0] * F[1] - r[1] * F[0]) / span
+    return pins, [F @ e / 2 * e + (F @ across / 2 - turn) * across, F @ e / 2 * e + (F @ across / 2 + turn) * across]
+
+
+def on_the_pins(part, a):
+    """What the pins do to the faces of the pod carrier then, N/mm2, and the force on each."""
+    pins, on = pins_take(a)
     at = np.stack([part.middle[:, 0], -part.middle[:, 1], part.middle[:, 2]], 1)                # x, ahead, up
     n = np.stack([part.normal[:, 0], -part.normal[:, 1], part.normal[:, 2]], 1)
+    t = np.zeros((len(part.area), 3))
+    for (pf, pz), force_ in zip(pins, on):
+        size = np.linalg.norm(force_)
+        for side in (1, -1):
+            for low, high, share in ((12.5, 17.5, 0.49), (46.5, 50.5, 0.51)):                   # inner and outer lug, by their distance from the pod
+                x = side * at[:, 0]
+                bore = (np.hypot(at[:, 1] - pf, at[:, 2] - pz) < 1.56) & (x > low) & (x < high) & (abs(n[:, 0]) < 0.2)
+                push = np.maximum(0, -n[:, 1:] @ (force_ / size)) * bore
+                q = push * size * share / (push * np.maximum(0, -n[:, 1:] @ (force_ / size)) * part.area).sum()
+                t += -n * q[:, None] * [1, -1, 1]
+    return t, on
+
+
+def bracket(stuff="7075-T6", save=None):
+    """The pod carrier when the goggle is stopped dead and the pods want to go on."""
+    part = Part("FN-125", stuff, 1.3)
+    beside = Beside(part, cells_of(("Sensor housing", "Screw M2.5 x 8", "Screw M3 x 8", "Pod carrier")))
+    hold, (support, gap) = np.flatnonzero(beside.near("Screw M*")), beside.rest("Sensor housing")
     out = []
-    for a in range(0, 360, 30):                             # it isn't weakest straight down or ahead
-        way = {0: "ahead", 90: "up", 180: "back", 270: "down"}.get(a, f"{a} degrees from ahead over up")
-        F = KNOCK * G * g / 2 * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
-        r = middle[1:] - c
-        turn = (r[0] * F[1] - r[1] * F[0]) / span
-        on = [F @ e / 2 * e + (F @ across / 2 - turn) * across, F @ e / 2 * e + (F @ across / 2 + turn) * across]
-        t = np.zeros((len(part.area), 3))
-        for (pf, pz), force_ in zip(pins, on):
-            size = np.linalg.norm(force_)
-            for side in (1, -1):
-                for low, high, share in ((12.5, 17.5, 0.49), (46.5, 50.5, 0.51)):               # inner and outer lug, by their distance from the pod
-                    x = side * at[:, 0]
-                    bore = (np.hypot(at[:, 1] - pf, at[:, 2] - pz) < 1.56) & (x > low) & (x < high) & (abs(n[:, 0]) < 0.2)
-                    push = np.maximum(0, -n[:, 1:] @ (force_ / size)) * bore
-                    q = push * size * share / (push * np.maximum(0, -n[:, 1:] @ (force_ / size)) * part.area).sum()
-                    t += -n * q[:, None] * [1, -1, 1]
+    for a, way in ways():                                   # it isn't weakest straight down or ahead
+        t, on = on_the_pins(part, a)
         f = part.load(t)
         u = part.solve(f, support=support, gap=gap, hold=hold)
         o = summary(part, u, "Pod carrier", f"{KNOCK} g on the pods, {way}") | {"part": "FN-125", "stuff": stuff, "on the pins": [round(float(np.linalg.norm(q))) for q in on]}
@@ -353,24 +382,31 @@ def bracket(stuff="7075-T6", save=None):
     return out
 
 
+def handed(part, faces, F, middle):
+    """What a force F in that place (both x, ahead, up) does to these faces of a part when a stiff neighbour hands it on, N/mm2."""
+    at, a = part.middle[faces] * [1, -1, 1], part.area[faces]
+    c = (at * a[:, None]).sum(0) / a.sum()
+    r = at - c
+    inertia = np.einsum("k,kij->ij", a, np.einsum("ki,ki->k", r, r)[:, None, None] * np.eye(3) - r[:, :, None] * r[:, None, :])
+    t = np.zeros((len(part.area), 3))
+    t[faces] = (F / a.sum() + np.cross(np.linalg.solve(inertia, np.cross(middle - c, F)), r)) * [1, -1, 1]
+    return t
+
+
+def handed_on(part, faces, way):
+    """What the whole goggle does to these faces of the mount bridge when it goes on that way (x, ahead, up) with CRASH, N/mm2."""
+    g, middle = weight("pod", "camera", "head")
+    return handed(part, faces, CRASH * G * g * np.array(way, float), middle)
+
+
 def bridge(stuff="7075-T6", save=None):
     """The mount bridge when helmet and mount stop and the whole goggle wants to go on."""
     part = Part("FN-126", stuff, 1.4)
     beside = Beside(part, cells_of(("Sensor housing", "Screw M2.5 x 6", "Mount bridge", "Dovetail", "Shoe screw")))
     hold, foot = np.flatnonzero(beside.near("Dovetail*", "Shoe screw*")), np.flatnonzero(beside.near("Sensor housing", "Screw M2.5*"))
-    g, middle = weight("pod", "camera", "head")
-    at = part.middle[foot] * [1, -1, 1]
-    a = part.area[foot]
-    c = (at * a[:, None]).sum(0) / a.sum()
-    r = at - c
-    inertia = np.einsum("k,kij->ij", a, np.einsum("ki,ki->k", r, r)[:, None, None] * np.eye(3) - r[:, :, None] * r[:, None, :])
     out = []
     for way, d in {"down": (0, 0, -1), "ahead": (0, 1, 0), "back": (0, -1, 0), "sideways": (1, 0, 0)}.items():
-        F = CRASH * G * g * np.array(d, float)
-        q = F / a.sum() + np.cross(np.linalg.solve(inertia, np.cross(middle - c, F)), r)        # as a stiff housing hands it on
-        t = np.zeros((len(part.area), 3))
-        t[foot] = q * [1, -1, 1]
-        u = part.solve(part.load(t), hold=hold)
+        u = part.solve(part.load(handed_on(part, foot, d)), hold=hold)
         o = summary(part, u, "Mount bridge", f"{CRASH} g on the goggle, {way}") | {"part": "FN-126", "stuff": stuff}
         o["holds"] = round(CRASH * part.limit / o["stress"])
         out.append(o)

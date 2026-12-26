@@ -36,12 +36,12 @@ paid. Low and High are for the whole line.
 | Machined metal parts, printed set, cast silicone, one set | 1 | 2,700 | 6,300 | Final | [E] |
 | Windows: thermal lens, two cameras (sapphire), two lights | 1 | 564 | 2,075 | Final | [V] |
 | Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
-| Silicone, heat paste, glues and grease, a small pack of each | 1 | 270 | 330 | Final | [V] |
+| Silicone, heat paste, glues and grease, a small pack of each | 1 | 295 | 355 | Final | [V] |
 | Update adapter: Raspberry Pi Pico 2, a diode, one more battery socket | 1 | 60 | 110 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
-| **Final subtotal** | | **12,006** | **20,329** | | |
-| Contingency, 15% of everything except the Boson+ | | 1,414 | 2,702 | | |
-| **Programme total** | | **16,685** | **27,675** | | |
+| **Final subtotal** | | **12,031** | **20,354** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,417 | 2,706 | | |
+| **Programme total** | | **16,713** | **27,704** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
 professional-grade core is **$17-21k**, of which about **$3.8-5.3k** (with contingency) is spent before the Boson+ has to
@@ -79,6 +79,7 @@ machined aluminium instead of printed (D-41), and flexes and light boards were a
 | Two bare screens for the custom lenses | $399 each | [V] [DisplayModule](https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi) | Not needed if the ready-made modules' lenses come off their screens |
 | SiOnyx XRB-1350-S65, the core with a 65° lens | To be quoted | Asked 2026-12-23 (Q-89) | The one to test (D-81). -40 to +65 °C |
 | SiOnyx XRB-1350 and XRB-1350S, the bare cores | Not published here | Quoted by SiOnyx 2026-12-15 | Sold direct, EAR99. -40 to +65 and -20 to +55 °C. Each would need a C-mount lens, EUR 419 list, that is too heavy for the goggle |
+| Torque screwdriver, 0.04 to 0.46 N·m | £157 | [V] [RS](https://uk.rs-online.com/web/p/torque-screwdrivers/2805868) | A tool, needed before the first goggle is put together ([why](mechanical.md#how-tight-is-each-screw-turned)). Three settings: any other that reaches 0.06, 0.12 and 0.45 does as well |
 | SiOnyx XRB-PDK development kit | Not published here | Quoted by SiOnyx 2026-12-15 | USB-C to a PC at 60 fps; MIPI breakout |
 
 An option moves into `bom/parts.csv` when Aaron decides to buy it. SiOnyx's camera is D-21 and D-81.

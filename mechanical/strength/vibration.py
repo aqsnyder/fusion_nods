@@ -90,7 +90,7 @@ def under_bridge():
 def carrier():
     """Three directions at each of the eight holes for the eye-spacing pins, which are short and stiff themselves."""
     part, v = strength.Part("FN-125", "7075-T6", 1.3), layout.evaluate()
-    beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 8", "Pod carrier")))
+    beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 8", "Screw M3 x 8", "Pod carrier")))
     loads, at = [], []
     for side in (1, -1):
         for f, z in ((v["pin1_f"], v["pin1_z"]), (v["pin2_f"], v["pin2_z"])):
@@ -103,7 +103,7 @@ def carrier():
                     t[bore, k] = 1 / part.area[bore].sum()
                     loads.append(part.load(t))
     F = np.array(loads).T
-    U = give(part, F, hold=np.flatnonzero(beside.near("Screw M2.5*")), rest=np.flatnonzero(beside.near("Sensor housing")))
+    U = give(part, F, hold=np.flatnonzero(beside.near("Screw M*")), rest=np.flatnonzero(beside.near("Sensor housing")))
     return {"give": F.T @ U, "at": np.array(at), "stress": tensors(part, U)}
 
 

@@ -35,7 +35,7 @@ SHANK = 3                                                   # a smaller mill has
 HOLDER = 10                                                 # radius of the holder or the chuck
 LONGEST = 70                                                # no mill stands out farther
 MILLS = [(d, d * n, max(d, SHANK) * n, n) for n in FREE for d in SIZES if max(d, SHANK) * n <= LONGEST]
-TAPS = {1.25: (0.8, 8, 1.25, 22), 1.6: (1, 8, 1.4, 27), 2.05: (1.25, 9, 1.4, 32)}      # M1.6, M2, M2.5 by their drills: a tap's radius, how long its thin front is, its shank's radius, how far it stands out (DIN 371)
+TAPS = {1.25: (0.8, 8, 1.25, 22), 1.6: (1, 8, 1.4, 27), 2.05: (1.25, 9, 1.4, 32), 2.5: (1.5, 11, 1.75, 38)}      # M1.6 to M3 by their drills: a tap's radius, how long its thin front is, its shank's radius, how far it stands out (DIN 371)
 DRILLED = 3.5                                               # round holes up to this radius are drilled, 12 diameters deep, then comes the shank
 SIDE = (16, 8, 0.5, 40), (10, 5, 0.5, 30), (6, 3, 0.5, 18), (3, 1.5, 0.4, 9), (2, 1, 0.3, 5)       # side cutters: diameter, neck, width, how far they stand out
 

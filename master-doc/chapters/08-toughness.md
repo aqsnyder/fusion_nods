@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#Do the rings reach their stops?", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -102,14 +102,37 @@ The numbers say how many times the load could grow before the metal stays bent. 
 </div>
 <div>
 
-**Knocks.** When the helmet mount is stopped dead, the bridge gives first. 1 g is the pull of the goggle's own weight.
+**Knocks.** 1 g is the pull of the goggle's own weight. The metal bears far more than is asked for. Its screws don't, as long as they are ordinary ones: the next page.
 
 {{ page_table("docs/toughness.md", "Strength", nth=1, cls="tight") }}
 
-On concrete, without its case, the carrier of the pods starts to bend in a fall from 0.3 to 0.75 m, depending on the direction, and from 0.1 m if the goggle lands straight on one eyepiece. On earth it stays straight. That it is the carrier that gives is on purpose: it is a cheap part with four screws, and the chip lines the pictures up again after it was changed.
+On earth nothing bends in a fall. On concrete the carrier of the pods has to give way.
 
 </div>
 </div>
+
+<div class="new"></div>
+
+## Do the screws hold?
+
+<div class="split w57">
+<div>
+
+**Both eyepieces hang on four screws,** and the whole goggle on four others. Ordinary ones of stainless steel are the weakest link. In a hard knock those under the eyepieces stretch long before the bracket that they hold gives way, and those in the shoe of the helmet mount have nothing to spare.
+
+**In a fall on concrete** they tear. That is the wrong order: a bracket that bends still holds the eyepieces, a screw without its head doesn't. So the next version of the model has screws of titanium and of a harder steel there, two of them thicker. Then the bracket bends. It is a cheap part, and once it is changed the chip lines the pictures up again.
+
+**Every screw gets its torque.** No drawing gave one, and the smallest breaks at 0.15 N·m, less than a hand easily turns. One small torque screwdriver does them all.
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/bend.svg", "What each of the two rear screws of the bracket has to hold until it has taken up a fall. Calculated, not measured.") }}
+
+</div>
+</div>
+
+{{ page_table("docs/mechanical.md", "How tight is each screw turned?", cls="tight") }}
 
 <div class="new"></div>
 

@@ -26,13 +26,14 @@ sys.path[:0] = [str(ROOT / "mechanical/helmet"), str(ROOT / "hw/tools")]
 import helmet  # noqa: E402
 import stackups  # noqa: E402
 
-PITCH = {1.6: 0.35, 2.0: 0.4, 2.5: 0.45}
-CORE = {1.6: 1.27, 2.0: 2.07, 2.5: 3.39}                    # mm2: what tears when a screw breaks (ISO 898-1)
+PITCH = {1.6: 0.35, 2.0: 0.4, 2.5: 0.45, 3.0: 0.5}
+CORE = {1.6: 1.27, 2.0: 2.07, 2.5: 3.39, 3.0: 5.03}         # mm2: what tears when a screw breaks (ISO 898-1)
 HEAD = {1.6: (3.5, 2.7, 3.0), 2.5: (5.4, 4.4, 4.7)}         # countersunk: the countersink on our drawings, and the head at least and at most (ISO 7046-1), diameters
 LONG = (3, 0.20), (6, 0.24), (10, 0.29)                     # up to this nominal length a screw may be so much longer or shorter (ISO 7045 and 7046-1)
 DRILL, PLATE = 0.1, 0.05                                    # how much shallower a hole, and how much thinner the clamped part may be: our drawings
 BOARDS = {"Main board": "main-board", "Screens and their boards": "display-board", "Button board": "ui-board", "Battery board": "battery-board", "Camera boards": "sensor-board"}
-STEEL, SHEAR = 500, 207                                     # MPa: stainless steel of class 50 tears, aluminium 6061-T6 shears off
+STEEL, TITANIUM, SHEAR = 500, 895, 207                      # MPa: stainless steel of class 50 and titanium of grade 5 tear, aluminium 6061-T6 shears off
+STRONG = "Pod carrier", "Pod carrier, rear screws", "Mount bridge"       # of titanium in the model's next version (tight.py)
 AHEAD = 6.0                                                 # mm: farther than this a tip is in the open
 FAR = 3.0                                                   # mm: with more room than this a row isn't worth its place in the picture
 
@@ -47,13 +48,14 @@ PLACES = (
     ("*, pod cover", "*", "Pod covers"),
     ("Screw M1.6 x 3, countersunk*", "Button lid", "Key plate"),
     ("Screw M2.5 x 8, countersunk", "*", "Pod carrier"),
-    ("Screw M2.5 x 6, pan head", "*", "Mount bridge"),
+    ("Screw M3 x 8, cylinder head", "*", "Pod carrier, rear screws"),
+    ("Screw M2.5 x 6, *", "*", "Mount bridge"),
     ("Screw M1.6 x 8, pan head", "Pod body", "Screens and their boards"),
     ("Screw M1.6 x 3, pan head", "Sensor housing", "Button board"),
-    ("Screw M2 x ?, pan head", "Sensor housing", "Main board"),
+    ("Screw M2 x ?, *", "Sensor housing", "Main board"),
     ("Screw M1.6 x 4, pan head", "Camera cell", "Camera boards"),
     ("Screw M2 x [68], pan head", "Battery tray", "Battery lid"),
-    ("Screw M* x [45], pan head", "Battery tray", "Battery board"),
+    ("Screw M* x [45], *", "Battery tray", "Battery board"),
 )
 
 
@@ -135,22 +137,22 @@ def off(place):
     return max(0.1, stackups.nominal(BOARDS[place]) / 10) if place in BOARDS else PLATE
 
 
-def judge(one, exact):
+def judge(one, later):
     """Room left before the bottom when the part is clamped, as usual and at the worst; below nothing the screw stands there first. The thread that then holds it at the
-    least, and what thread and screw carry. exact: the sealing screws are cut to length, not longer."""
+    least, and what thread and screw carry. later: the next version, whose sealing screws are cut to length and never longer, and some of whose screws are titanium."""
     d, length, sunk = middle(one["screw"])
     lower = (0, 0, 0)                                       # how much farther in than drawn a countersunk head sits: a large one, a usual one, a small one
     if sunk:
         sink, least, most = HEAD[d]
         lower = (sink - most) / 2, (sink - (least + most) / 2) / 2, (sink - least) / 2
     shorter = next(more for n, more in LONG if length <= n)
-    longer = 0 if exact and one["screw"].startswith("Sealing") else shorter
+    longer = 0 if later and one["screw"].startswith("Sealing") else shorter
     usual = worst = None
     if one["drawn"] is not None:                            # and the last thread of a blind hole isn't cut
         usual = round(one["drawn"] - lower[1] - PITCH[d], 2)
         worst = round(one["drawn"] - lower[2] - longer - DRILL - off(one["place"]) - PITCH[d], 2)
     least = one["grip"] + lower[0] - shorter - off(one["place"])
-    return one | {"usual": usual, "worst": worst, "least_grip": round(least, 1), "thread_N": round(0.7 * math.pi * d * least * SHEAR, -1), "screw_N": round(CORE[d] * STEEL, -1)}
+    return one | {"usual": usual, "worst": worst, "least_grip": round(least, 1), "thread_N": round(0.7 * math.pi * d * least * SHEAR, -1), "screw_N": round(CORE[d] * (TITANIUM if later and one["place"] in STRONG else STEEL), -1)}
 
 
 def place(screws):
@@ -177,8 +179,9 @@ def draw(found):
     """One row for each place, today's over the next version's: from the worst on the left to what the model draws on the right, a dot as usual."""
     INK, SOFTER, LINE, METAL, TODAY, LATER = "#191919", "#666666", "#dddddd", "#fdeee6", "#9a9a9a", "#257de0"
     zero, px, top, high = 385, 150, 64, 44                  # px for one millimetre
-    rows = [name for name in found["today"] if any(found[k][name]["worst"] is not None and found[k][name]["drawn"] < FAR for k in ("today", "next") if name in found[k])]
-    rows.sort(key=lambda name: found["today"][name]["worst"])
+    here = lambda name: [found[k][name] for k in ("today", "next") if name in found[k]]
+    rows = [name for name in found["today"] | found["next"] if any(q["worst"] is not None and q["drawn"] < FAR for q in here(name))]
+    rows.sort(key=lambda name: here(name)[0]["worst"])
     bottom, right, out = top + high * len(rows), zero + FAR * px, []
 
     def text(x, y, words, ink=INK, anchor="start"):

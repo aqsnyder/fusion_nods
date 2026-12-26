@@ -256,6 +256,19 @@
    "screw_N": 640.0,
    "count": 8
   },
+  "Pod carrier, rear screws": {
+   "screw": "Screw M3 x 8, cylinder head",
+   "holds_in": "Sensor housing",
+   "drawn": 0.99,
+   "behind": 0.8,
+   "grip": 4.4,
+   "usual": 0.49,
+   "worst": 0.05,
+   "least_grip": 4.1,
+   "thread_N": 5540.0,
+   "screw_N": 4500.0,
+   "count": 2
+  },
   "Rear cover, sealing screws": {
    "screw": "Sealing screw M2 x 4, rear cover",
    "holds_in": "Sensor housing",
@@ -286,14 +299,14 @@
    "screw": "Screw M2.5 x 8, countersunk",
    "holds_in": "Sensor housing",
    "drawn": 1.6,
-   "behind": 0.8,
+   "behind": 1.8,
    "grip": 3.8,
    "usual": 0.73,
    "worst": 0.21,
    "least_grip": 3.8,
    "thread_N": 4340.0,
-   "screw_N": 1700.0,
-   "count": 4
+   "screw_N": 3030.0,
+   "count": 2
   },
   "Button board": {
    "screw": "Screw M1.6 x 3, pan head",
@@ -322,7 +335,7 @@
    "count": 4
   },
   "Mount bridge": {
-   "screw": "Screw M2.5 x 6, pan head",
+   "screw": "Screw M2.5 x 6, low head",
    "holds_in": "Sensor housing",
    "drawn": 1.2,
    "behind": 1.37,
@@ -331,7 +344,7 @@
    "worst": 0.36,
    "least_grip": 3.5,
    "thread_N": 3990.0,
-   "screw_N": 1700.0,
+   "screw_N": 3030.0,
    "count": 4
   },
   "Rear cover": {
@@ -361,7 +374,7 @@
    "count": 4
   },
   "Main board": {
-   "screw": "Screw M2 x 4, pan head",
+   "screw": "Screw M2 x 4, low Torx head",
    "holds_in": "Sensor housing",
    "drawn": 1.49,
    "behind": 0.6,
@@ -427,7 +440,7 @@
   }
  },
  "next_in_all": {
-  "places": 16,
+  "places": 17,
   "screws": 76,
   "on_the_bottom_as_usual": 0,
   "and_at_the_worst": 2,

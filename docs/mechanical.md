@@ -67,7 +67,7 @@ part numbers, or who can make it:
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together, step by step, with a straight screwdriver for every screw | Every part gets in, and all three covers come off again with the pods in place |
 | Cutters of real length at every face of the 23 metal parts | They get everywhere but to 39 small spots, and none of these is in another part's way ([more](#can-a-cutter-get-everywhere)) |
-| 20 m of water, an aircraft's hold, knocks at the mount | [Every part holds](toughness.md#strength), the battery case with the least to spare, 2.4 times |
+| 20 m of water, an aircraft's hold, knocks at the mount | [Every part holds](toughness.md#strength), the battery case with the least to spare, 2.4 times. [Some screws](#how-tight-is-each-screw-turned) have nothing to spare |
 
 ## The shape
 
@@ -174,7 +174,7 @@ Every part is pulled out the way it is put in. All 48 steps with a picture each,
 reverse of the same order and reports every part and every screwdriver that is in the way. It finds none. What the pictures don't show:
 
 **Every screw** gets a drop of low-strength threadlocker, [Loctite 222](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html) or its like, so that [vibration](toughness.md#vibration) can't
-turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and none near the plastic lenses: it [can crack them](https://docs.rs-online.com/dd60/0900766b801e03b5.pdf).
+turn it out. A screwdriver still can. It needs an activator, and every screw has [its torque](#how-tight-is-each-screw-turned). Not the set screw on its nylon pellet, and none near the plastic lenses: it [can crack them](https://docs.rs-online.com/dd60/0900766b801e03b5.pdf).
 
 **Every O-ring** is measured before it goes in: one that is thinner than 0.95 mm is put aside ([why](toughness.md#how-hard-the-seals-are-squeezed)). It gets a little [grease](#glue-sealant-and-grease).
 
@@ -218,7 +218,7 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 | Behind each screen and under the three light boards | [THERM-A-GAP GEL 30](https://datasheet.chipsfind.com/65-00-GEL30-0010-582823.pdf), a paste that conducts heat, 0.1 mm thick | It never hardens, so a screen can be changed. It holds nothing: the silicone at the edges does. Silicone alone would take weeks to cure behind a screen 21 mm wide, and make it *2 to 3 °C* warmer, a light board *9 °C* |
 | Each camera's lens, once it is sharp | Three dots of [Norland NOA 61](https://shop.amstechnologies.com/media/17/ee/71/1720711611/NOA-61-TDS-Datasheet.pdf) between the lens's head and its cell | An ultraviolet lamp sets it while the test picture is still watched. Aged for a week, it bears -150 to 125 °C |
 | The four eye-spacing pins in the pod carrier | [Loctite 641](https://www.silmid.com/Documents/Brochures/Loctite%20Retaining%20Compounds%202022%20(1).pdf) | Made for parts that come out again: *about 300 N* push a pin out |
-| Every screw but the drag screw | Loctite 222, as [above](#putting-it-together) | A screwdriver still opens it |
+| Every screw but the drag screw | Loctite 222 on a screw wiped with its activator, SF 7649 or 7240, as described [below](#how-tight-is-each-screw-turned) | A screwdriver still opens it. Without the activator it sets slowly on stainless steel, titanium and chem-filmed aluminium |
 | O-rings, and the threads of the eyepieces | [Krytox GPL 203](https://cdn.shopify.com/s/files/1/0519/4733/9937/files/Chemours_Krytox_Typical_Properties_Greases.pdf), a PFPE grease | Soft down to -60 °C. The usual GPL 205 only to -36 |
 | The battery's cells, from the model's next version on (D-117) | DOWSIL 3145 again, a bead along each cell in its saddle, and [silicone foam](https://www.stockwell.com/data-sheets/ht-800.pdf) 3.2 mm thick, squeezed to 2.1, between their upper ends and the case | Until then nothing holds them lengthwise. The foam bears -55 to 200 °C and doesn't feed a fire (UL 94 V-0) |
 | The FPGA and the memory, once the main board has proven itself | [Zymet UA-2605](https://www.ibselectronics.biz/datasheet/UA-2605.pdf) along their edges, cured at 130 °C | Makes a chip bear [about ten times as many falls](https://core.ac.uk/download/19159986.pdf). It stays hard up to 134 °C: a glue that softens at 30 °C [shortens the joints' life](https://nepp.nasa.gov/files/23820/12_139_JPL_Ghaffarian_BOK%20Underfill%20Optimization%20for%20FPGA%20Package%20Assembly%20jpl%20pub%2012_13%20rec%209_29_12.pdf) in heat and cold. A chip still comes off at 130 to 180 °C |
@@ -230,7 +230,7 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
   lies against the wires, and slows water down more than it stops it.
 - **Colder than -45 °C,** the goal of ENV-1 and ENV-5, the silicone's maker asks for a test. Both this and the wires can be tried on two small samples, before a real part is bonded (Q-103).
 
-All of it together costs *about $270*, without the last two rows.
+All of it together costs *about $295*, without the last two rows.
 
 ## How warm it gets
 
@@ -244,6 +244,8 @@ in 2.3 million cells; a 9.3 W heater in the machined housing and a few thermocou
 - **The cameras** give off about 1 W each, and their sensors stand *5 °C* above the housing. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
 - **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).
+- **To the touch.** [US guidance](https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch12_Personnel_safety.pdf) lets a bare hand hold metal of up to 49 °C, and touch 60 °C for a moment. With a night picture the housing gets there when still air has
+  *24* and *35 °C*, or a light breeze *33* and *44 °C*. On such nights, and in frost, the goggle is handled with gloves. What touches the face is soft rubber.
 
 ## How the soft pads are squeezed
 
@@ -277,6 +279,29 @@ A screw that stands on the bottom of its hole feels tight and clamps nothing: it
 - **The thread left** is short, *0.9 mm* at the least, at the boots' frames. Even there it holds as much as the screw itself, about *640 N*.
 - **Behind most holes** stands only *0.6 to 1.4 mm* of metal, and a drill's point goes *0.2 to 0.4 mm* deeper than the depth on a drawing. The next version's drawings say how far it may.
 - **The ring nut of each camera** has the same fault: it can come to rest on the end of the camera's own tube, which lies level with the housing's wall, in place of the wall. The next version's nut is hollow there.
+
+## How tight is each screw turned?
+
+No drawing and no page said so. And these screws are small: an ordinary M1.6 one [breaks at 0.15 N·m](https://www.trfastenings.com/knowledge-base/metric-screws/stainless-steel-mechanical-properties), *which a hand reaches without noticing*. Some of them carry both eyepieces, or the whole goggle.
+A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-screws-under-load) asks of nine joints what their screws have to bear, what they can bear, and how hard they clamp at a given torque. *Calculated on 2026-12-26:*
+
+| Joint | Its screws, as the parts list has them | The most that one has to bear | It stretches for good at | In the model's next version (D-126) |
+|---|---|---|---|---|
+| Pod carrier, both eyepieces hang on it | Four M2.5, countersunk | *1,540 N*, in a knock of 500 g back and up | *710 N*. Its head tears off at *1,360* | Titanium. Behind two M3: *1,400 of 4,160 N*. In front two M2.5: *590 of 2,430* |
+| Mount shoe, the whole goggle hangs on it | Four No. 4-40, which come with it | *810 N*, the mount stopped dead, 75 g sideways | *820 N* | A286 steel, *2,550 N* |
+| Mount bridge | Four M2.5 | *300 N*, the same | *710 N* | Titanium, *2,430 N* |
+| Battery lid | Eight M2 | *330 N*, in an aircraft's hold, if the pack's valve doesn't open | *440 N* | The same |
+| Rear cover | Four M1.6, and two M2 that seal by themselves | *110 N* on an M2, the same | *440 N* | The same |
+| Bottom cover, button lid, pod covers | M1.6 and M2 | *95 N* at most, the same | *270 N* or more | The same |
+
+- **The metal is stronger than what holds it.** Under the pod carrier an ordinary screw stretches at *230 g* and tears at *440*, in the worst direction, where the carrier itself holds *800*. In a fall it should be the other way round
+  ([what gives](toughness.md#what-gives-in-a-fall)). Those of the shoe have nothing to spare.
+- **Three torques do for all of them:** M1.6 *0.06 N·m*, M2 *0.12*, the twelve screws of carrier, bridge and shoe *0.45*, or with today's ordinary ones 0.24 and in the shoe 0.3. One small [torque screwdriver](https://uk.rs-online.com/web/p/torque-screwdrivers/2805868), 0.04 to 0.46 N·m, does that.
+  Go crosswise in two rounds, then once more all round, because a cover's O-ring gives way while the last ones are turned.
+- **Their clamp is not counted on.** Tight, screws as short as these are only *1 to 12 µm* longer than before, and the [faces settle](https://www.boltscience.com/pages/embedding.htm) by as much. The thread locker is what keeps them.
+- **The locker needs help.** The metal of the thread sets it, and stainless steel, titanium and chem-filmed aluminium do that [only slowly](https://dm.henkel-dam.com/is/content/henkel/LOCTITE-Threadlocker-Manual). So the screw is wiped with an activator first,
+  [Loctite SF 7649](https://www.zoro.com/loctite-primer-175-oz-light-green-7649tm-primertm-135286/i/G6123896) or 7240. The locker goes in drops into the bottom third of the hole, what comes out is wiped off, and it cures before the housing is closed.
+- **Titanium doesn't take the black oxide** of the other screws. A dab of matt black paint on each head, once it is tight, hides it. If the paint has cracked, the screw has turned.
 
 ## Do the rings reach their stops?
 
