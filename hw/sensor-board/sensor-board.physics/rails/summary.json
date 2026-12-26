@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T21:03:28Z",
+ "generated": "2026-12-26T01:35:54Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
+  "sha256": "9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -480,25 +480,25 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-25T20:40:03Z",
+  "record": "2026-12-25T21:03:28Z",
   "board_changed": true,
   "rails": [
    {
     "name": "+3V8: flex to the buck and both LDOs",
-    "change": "moved",
-    "was_drop_mV": 6.82,
+    "change": "same",
+    "was_drop_mV": 3.56,
     "was_status": "ok"
    },
    {
     "name": "+1V1: buck to the sensor's far corner",
-    "change": "moved",
-    "was_drop_mV": 0.965,
+    "change": "same",
+    "was_drop_mV": 0.597,
     "was_status": "ok"
    },
    {
     "name": "+3.3VA: LDO to the sensor",
-    "change": "moved",
-    "was_drop_mV": 1.062,
+    "change": "same",
+    "was_drop_mV": 0.669,
     "was_status": "ok"
    }
   ],

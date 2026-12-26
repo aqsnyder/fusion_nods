@@ -12,13 +12,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | Camera lane 2 (pair) | 100 | 103.3 | +3.3 | 7.2 | 0.0 | 3.0 | ok |
 | Camera lane 3 (pair) | 100 | 98.9 | -1.1 | 16.4 | 0.0 | 3.0 | ok |
 
-Since the record of 2026-12-25 20:39 UTC (the board file has changed since):
-
-- Camera clock: 98.9 Ω, was 96.9
-- Camera lane 0: 103.3 Ω, was 99.7
-- Camera lane 1: 98.9 Ω, was 96.9
-- Camera lane 2: 103.3 Ω, was 99.7
-- Camera lane 3: 98.9 Ω, was 96.9
+No line has moved since the record of 2026-12-25 21:03 UTC (the board file has changed since).
 
 ## Camera clock
 
@@ -135,11 +129,11 @@ Since the record of 2026-12-25 20:39 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a` |
+| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics impedance sensor-board.kicad_pcb` |
-| Run at | 2026-12-25 21:03:36 UTC |
+| Run at | 2026-12-26 01:36:08 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

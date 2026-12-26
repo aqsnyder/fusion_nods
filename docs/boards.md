@@ -204,6 +204,22 @@ The list is [`tabs.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/too
 **Boards arrive [still in their frame](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order),** unless its removal was ordered. Then cut the tabs with flush cutters or a fine saw and file
 off what stands out. Don't break them off: that is the bending that capacitors don't survive.
 
+## Where the boards' ground meets the housing
+
+A spark on the housing, or the waves of a radio beside it, should run off through the metal and not along the lines of cameras and screens (ENV-12, [Q-85](open-questions.md)). So the ground of each board is
+joined to the metal that it is screwed to, bare on bare, at every screw (D-118):
+
+| Board | Joined to the housing |
+|---|---|
+| B, D and F: camera, screen, buttons | By the heads of the four screws, 3.2 mm wide, on ground pads of 2.7 mm, on board D 2.5. The solder mask is open to 3.4 mm round them. Until 2026-12-26 it ended with the pads, so the heads would have rested on the mask |
+| A, main board | Not yet: its holes have no bare copper, and the posts of housing and bottom cover would press on solder mask, at two holes with the 1.8 V supply right under it. In the model's next version a bare ring on both faces lies round each hole, with ground vias beside it, and only the ends of the posts, 3.8 mm wide, touch the board there |
+| E, battery board | On purpose nowhere: else part of the goggle's current would return through the case and the cable's braid. In the next version its copper keeps away from the screws' heads and the posts altogether |
+| Thermal core | Not yet, FLIR wants it (Q-85) |
+
+[`screws.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/screws.py) looks under every head and every post in the board files, and `hw/toolcheck.py` with it: is there bare ground all round, no solder mask on copper, and no other line or supply?
+
+With a board screwed in, an ohmmeter from its ground to the housing should show less than *0.1 ohm*. Between the pack's minus pole and its case there must be no connection.
+
 ## What the parts have to bear
 
 The chips were held against their data sheets one after the other (D-99 to D-113). On 2026-12-25 every other part followed: the highest voltage on it, the largest current through it, its own heat, and how warm the board

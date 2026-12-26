@@ -6,7 +6,8 @@
   fn_connectors  Molex_Pico-EZmate_78171-0006: KiCad stops at 5 circuits, so this is its 5-way footprint made one
                  1.2 mm pitch wider, with a stand-in 3D model (a box for the mated pair, 1.65 mm high)
   fn_mechanicals_misc  MountingHole_1.7mm_M1.6_Pad: KiCad's M2 pad footprint cut down to the pads the housing posts allow; and
-                 MountingHole_1.7mm_M1.6_Pad2.5mm for board D, whose holes are 1.5 mm from its edge
+                 MountingHole_1.7mm_M1.6_Pad2.5mm for board D, whose holes are 1.5 mm from its edge. The solder mask is open to 3.4 mm: the
+                 screws' heads are 3.2 mm wide and would else rest on the mask beside the pad, not on the pad
 """
 import math
 import os
@@ -66,7 +67,8 @@ def mounting_hole(name='MountingHole_1.7mm_M1.6_Pad', pad=2.7):
                                        'Mounting hole 1.7 mm for M1.6, %.1f mm pads. KiCad\'s M2 footprint, made smaller' % pad)
     t = t.replace('mountinghole M2', 'mountinghole M1.6')
     for a, b in (('(size 2.6 2.6)', '(size 2.1 2.1)'), ('(drill 2.2)', '(drill 1.7)'), ('(size 4.4 4.4)', '(size %g %g)' % (pad, pad)),
-                 ('(end 2.2 0)', '(end %g 0)' % (pad / 2)), ('(end 2.45 0)', '(end 1.6 0)')):
+                 ('(end 2.2 0)', '(end %g 0)' % (pad / 2)), ('(end 2.45 0)', '(end 1.6 0)'),
+                 ('.Mask")\n\t\t(zone_connect 2)', '.Mask")\n\t\t(solder_mask_margin %g)\n\t\t(zone_connect 2)' % ((3.4 - pad) / 2))):
         assert a in t, a
         t = t.replace(a, b)
     with open(os.path.join(M.LIB, 'lib_fp', 'fn_mechanicals_misc.pretty', name + '.kicad_mod'), 'w', encoding='utf-8', newline='\n') as f:

@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T22:24:49Z",
+ "generated": "2026-12-26T01:39:06Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "f61799199d66382ee345a9917002ad93438386c687563b238ba97c8bf874ffee",
+  "sha256": "6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "08d913dfeba8e0c1414170e35f214c04ae3adb7d",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -489,28 +489,28 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T20:40:54Z",
+  "record": "2026-12-25T22:24:49Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All-white picture at full brightness without end, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 87.91,
-    "was_rise_K": 47.91,
+    "was_hottest_C": 87.9,
+    "was_rise_K": 47.9,
     "was_status": "ok"
    },
    {
     "name": "Picture at 40 % average, full brightness, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 68.77,
-    "was_rise_K": 28.77,
+    "was_hottest_C": 68.78,
+    "was_rise_K": 28.78,
     "was_status": "ok"
    },
    {
     "name": "All-white picture without end, soft pads on the back to a pod at 64 C",
     "change": "same",
-    "was_hottest_C": 81.41,
-    "was_rise_K": 17.41,
+    "was_hottest_C": 81.4,
+    "was_rise_K": 17.4,
     "was_status": "ok"
    }
   ],

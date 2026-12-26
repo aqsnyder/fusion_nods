@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "sensor-board.kicad_pcb": "faa1102ec506667716cc7cbb0a5a3c9c26cfe6d1f5a872dee5e3766d834ce8ff",
+  "sensor-board.kicad_pcb": "9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a",
   "sensor-board.physics.toml": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd",
   "sensor-board.pads.toml": "0bb75dce9ce0b64fe31f0bc1764f51281f1cb15fb9d68b3299dceaf5984defb8"
  },

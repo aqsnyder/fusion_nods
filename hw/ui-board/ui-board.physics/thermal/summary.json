@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:41:55Z",
+ "generated": "2026-12-26T01:35:54Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "4c013ebf247c86ad27b519287f2b03afb2fefdbbe573f541a5d9c995100aa27c",
+  "sha256": "d955dabb7f0c0fbf6d8f701da836405ad68dfa000e9f729823caf99c052b0af7",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -315,21 +315,21 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T09:04:33Z",
+  "record": "2026-12-25T20:41:55Z",
   "board_changed": true,
   "heat": [
    {
     "name": "Both channels without a pause, still air at 40 C, no pad",
-    "change": "moved",
-    "was_hottest_C": 184.29,
-    "was_rise_K": 144.29,
+    "change": "same",
+    "was_hottest_C": 190.38,
+    "was_rise_K": 150.38,
     "was_status": "ok"
    },
    {
     "name": "Both channels without a pause, soft pad to the housing at 45 C",
     "change": "same",
-    "was_hottest_C": 70.47,
-    "was_rise_K": 25.47,
+    "was_hottest_C": 70.83,
+    "was_rise_K": 25.83,
     "was_status": "ok"
    }
   ],
