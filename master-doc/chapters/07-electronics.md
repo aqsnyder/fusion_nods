@@ -42,9 +42,13 @@ Every logic signal between the main board and the cameras, the core and the scre
 
 ### Do the lanes arrive together?
 
-A camera sends its picture over four lanes beside a clock. At 1,782 Mbit/s a bit lasts 561 ps, and the standard leaves the wiring a tenth of it: 56 ps, as long as a signal takes for 8 to 10 mm of track.
+A camera sends its picture over four lanes beside a clock. At 1,782 Mbit/s a bit lasts 561 ps, and the standard leaves the wiring a tenth: 56 ps, as long as a signal takes for 8 to 10 mm of track.
 
 No board can tell alone whether that is kept. So a program follows every line from chip to chip. It found the cameras' lanes up to 86 ps off. The five pairs then took other places on the flex, where a long way on one board meets a short one on the next, and at most 40 ps are left (D-114).
+
+### Where does their ground meet the housing?
+
+At every screw of the camera, screen and button boards: its head presses on bare ground. A spark, or a radio's waves, runs off into the metal there and not along the cameras' lines. The battery board is kept apart on purpose. The main board gets bare rings with the model's next version (D-118).
 
 </div>
 </div>

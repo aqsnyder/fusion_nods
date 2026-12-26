@@ -26,8 +26,8 @@ def plain(raw):
 def shape(raw):
     """All that a board's 3D model is made from, but for its thickness: the outline, and each component with its place, its pads and
     holes and its 3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane, nor how large
-    a pad without a hole is, nor the name and the notes of the footprint that it comes from."""
-    left_out = (r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+) [^\n]*\)(?=\n)',
+    a pad without a hole is, nor how far the solder mask is open round a pad, nor the name and the notes of the footprint that it comes from."""
+    left_out = (r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+|solder_mask_margin) [^\n]*\)(?=\n)',
                 r'(?<=^\(footprint) "[^"]*"',
                 r'\n\t\t\((?:descr|tags) "(?:[^"\\]|\\.)*"\)',
                 r'\n\t\t\(fp_\w+\n(?:\t\t\t(?!\(layer)[^\n]*\n)*\t\t\t\(layer "Cmts\.User"\)\n(?:\t\t\t[^\n]*\n)*\t\t\)')
