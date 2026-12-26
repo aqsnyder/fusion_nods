@@ -200,7 +200,8 @@ when writing and *166 ps* when reading. The strobes swing by *651 mV* and the cl
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
   soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). On the hottest day the housing stands at 74 °C, and the board is warmer still: *103 °C* at U6, where we allow 105. Four parts that are made for
   85 °C come out above that, J7 at *92 °C*, J2 at *89*, U20 at *88* and U3 by a hair. [`padheat.py`](../tools/padheat.py) works that out, with the heat flowing both ways through each padded chip. Pads on U6, U10
-  and U12 too bring the hottest place to *87 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). Nothing under those
+  and U12 too bring the hottest place to *87 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). It also gets thicker, softer ones on U1 and U2:
+  a chip that its maker delivers low might [not touch today's](../../docs/mechanical.md#how-the-soft-pads-are-squeezed), and with all of them low U6 would come to *118 °C* (D-119). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
   that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.
@@ -216,6 +217,7 @@ when writing and *166 ps* when reading. The strobes swing by *651 mV* and the cl
 5. A screen, then a camera, each with its supply measured before the cable goes in. The thermal core comes last, and not before
    board C's bench tests have passed. First put 3.3 ohm across C1 on the flex for
    a moment, as much as the core takes while its shutter moves: at least 3.18 V must be left there.
+6. Before the board goes into the housing, measure how high U1, U2, U6, U7 and U9 to U12 stand above it, and cut their pads by that.
 
 ## Possible sources
 

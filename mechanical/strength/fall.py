@@ -43,31 +43,42 @@ DROPPED = {                 # boards of others: mm; the screws' distances; t/mm2
 
 
 # ---------------------------------------------------------------- a plate and how it swings
-def rings(edges, thick, screws, parts=vibration.BOARD["parts"], strips=(), size=0.6):
-    """The slowest shapes of a plate that its screws hold flat: their frequencies, what a jolt gives each, and how each moves and bends every triangle."""
+def plate(edges, thick, screws, strips=(), size=0.6):
+    """A plate that its screws hold flat: its triangles, how hard it is to bend, and what is free to move."""
     import skfem
-    from scipy.sparse.linalg import eigsh
     from skfem.helpers import dd, ddot, eye, trace
     b = vibration.BOARD
     mesh = vibration.plate(edges, size)
     basis = skfem.Basis(mesh, skfem.ElementTriMorley(), intorder=4)
     corner = mesh.p[:, mesh.t]
     middle = corner.mean(1)
-    stiff, heavy = b["E"] * thick ** 3 / 12 / (1 - b["nu"] ** 2), b["plate"] * thick + parts
+    stiff = b["E"] * thick ** 3 / 12 / (1 - b["nu"] ** 2)
     K = skfem.BilinearForm(lambda u, v, w: stiff * ddot((1 - b["nu"]) * dd(u) + b["nu"] * eye(trace(dd(u)), 2), dd(v))).assemble(basis)
     for box in strips:
         under = skfem.Basis(mesh, skfem.ElementTriMorley(), intorder=4, elements=inside(middle, box))
         K = K + skfem.BilinearForm(lambda u, v, w: STRIP * u * v).assemble(under)
-    M = skfem.BilinearForm(lambda u, v, w: heavy * u * v).assemble(basis)
     x, y = basis.doflocs
-    free = np.flatnonzero(np.all([np.hypot(x - q[0], y - q[1]) >= b["held"] for q in screws], 0))
-    w2, found = eigsh(K[free][:, free], k=SHAPES, M=M[free][:, free], sigma=0)
+    a, c = corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0]
+    return {"mesh": mesh, "basis": basis, "middle": middle, "area": abs(a[0] * c[1] - a[1] * c[0]) / 2, "K": K, "thick": thick,
+            "free": np.flatnonzero(np.all([np.hypot(x - q[0], y - q[1]) >= b["held"] for q in screws], 0))}
+
+
+def rings(p, parts=vibration.BOARD["parts"]):
+    """The slowest shapes of a plate: their frequencies, what a jolt gives each, and how each moves and bends every triangle."""
+    import skfem
+    from scipy.sparse.linalg import eigsh
+    basis, free, heavy = p["basis"], p["free"], vibration.BOARD["plate"] * p["thick"] + parts
+    M = skfem.BilinearForm(lambda u, v, w: heavy * u * v).assemble(basis)
+    w2, found = eigsh(p["K"][free][:, free], k=SHAPES, M=M[free][:, free], sigma=0)
     shape = np.zeros((basis.N, SHAPES))
     shape[free] = found
-    field = [basis.interpolate(shape[:, i]) for i in range(SHAPES)]
-    a, c = corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0]
-    return {"w": np.sqrt(w2), "push": skfem.LinearForm(lambda v, w: heavy * v).assemble(basis) @ shape, "middle": middle, "area": abs(a[0] * c[1] - a[1] * c[0]) / 2, "mesh": mesh,
-            "moves": np.stack([np.asarray(f).mean(-1) for f in field], -1), "bends": thick / 2 * np.stack([np.asarray(f.hess).mean(-1) for f in field], -1)}
+    return p | {"w": np.sqrt(w2), "push": skfem.LinearForm(lambda v, w: heavy * v).assemble(basis) @ shape} | bent(p, shape)
+
+
+def bent(p, shapes):
+    """How each of these shapes moves the triangles of a plate, and how it stretches their faces."""
+    field = [p["basis"].interpolate(shape) for shape in shapes.T]
+    return {"moves": np.stack([np.asarray(f).mean(-1) for f in field], -1), "bends": p["thick"] / 2 * np.stack([np.asarray(f.hess).mean(-1) for f in field], -1)}
 
 
 def inside(middle, box, reach=0.0):
@@ -101,9 +112,8 @@ def stretch(p, swing, where, along=None):
 
 
 # ---------------------------------------------------------------- our boards
-def board(name, more=None):
+def board(name, more):
     """A board of the goggle as a plate, and what sits on it: {reference: (box, size of a ceramic capacitor or None)}."""
-    more = more or {}
     here = json.loads((ROOT / f"mechanical/ecad/{name}_interface.json").read_text(encoding="utf-8"))
     edges = vibration.outline(ROOT / "mechanical/ecad" / here["outline"]["file"])
     ends = np.array([q[:2] for e in edges for q in e[:2]])
@@ -111,22 +121,31 @@ def board(name, more=None):
     text = (ROOT / f"hw/{name}/{name}.kicad_pcb").read_text(encoding="utf-8")
     size = {ref: lib for lib, ref in re.findall(r'\n\t\(footprint "[^"]*:C_(\d{4})_[^"]*"[\s\S]*?\(property "Reference" "([^"]+)"', text)}
     parts = {ref: ((left + b[0], top - b[3], left + b[2], top - b[1]), size.get(ref) if ceramic else None) for ref, _, b, ceramic, _ in tabs.read(name)[2]}
-    p = rings(edges, sum(layer[2] for layer in stackups.layers(name)), [(q["x"], q["y"]) for q in here["holes"]] + more.get("screws", []), strips=more.get("strips", ()))
-    return p | {"edges": edges, "screws": [(q["x"], q["y"]) for q in here["holes"]], "more": more}, parts
+    screws = [(q["x"], q["y"]) for q in here["holes"]]
+    p = plate(edges, sum(layer[2] for layer in stackups.layers(name)), screws + more.get("screws", []), more.get("strips", ()))
+    return p | {"edges": edges, "screws": screws, "more": more}, parts
+
+
+def each(p, swing, parts):
+    """Each part's stretch. A large chip counts by the worst of its corners, a ceramic capacitor by the stretch along its length."""
+    out = {}
+    for ref, (box, ceramic) in parts.items():
+        x0, y0, x1, y1 = box
+        large = max(x1 - x0, y1 - y0) > 7
+        places = [(x, y, x + 2, y + 2) for x in (x0, x1 - 2) for y in (y0, y1 - 2)] if large else [box]
+        along = int(y1 - y0 > x1 - x0) if ceramic else None
+        out[ref] = max(stretch(p, swing, w, along) for q in places if len(w := inside(p["middle"], q, 0.2)))
+    return out
 
 
 def fall(p, parts):
-    """Each part's stretch in every stop. A large chip counts by the worst of its corners, a ceramic capacitor by the stretch along its length."""
+    """Each part's stretch in every stop, and how far the board swings."""
     out, moved = {}, []
     for ms in STOPS:
         swing = follow(p["w"], p["push"], ms, 1000 * SPEED)
         moved.append(round(float(abs(p["moves"] @ swing).max()), 2))
-        for ref, (box, ceramic) in parts.items():
-            x0, y0, x1, y1 = box
-            large = max(x1 - x0, y1 - y0) > 7
-            places = [(x, y, x + 2, y + 2) for x in (x0, x1 - 2) for y in (y0, y1 - 2)] if large else [box]
-            along = int(y1 - y0 > x1 - x0) if ceramic else None
-            out.setdefault(ref, []).append(max(stretch(p, swing, w, along) for q in places if len(w := inside(p["middle"], q, 0.2))))
+        for ref, most in each(p, swing, parts).items():
+            out.setdefault(ref, []).append(most)
     return out, moved
 
 
@@ -147,7 +166,7 @@ def dropped():
     for name, d in DROPPED.items():
         (w, h, thick), (a, b), (g, ms) = d["size"], d["screws"], d["jolt"]
         c = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
-        p = rings([(*pair, None) for pair in zip(c, c[1:] + c[:1])], thick, [(x * a / 2, y * b / 2) for x in (1, -1) for y in (1, -1)], d["parts"], size=2.0)
+        p = rings(plate([(*pair, None) for pair in zip(c, c[1:] + c[:1])], thick, [(x * a / 2, y * b / 2) for x in (1, -1) for y in (1, -1)], size=2.0), d["parts"])
         swing = follow(p["w"], p["push"], ms, 2 * g * 9810 * ms / 1000 / math.pi)
         out[name] = {"Hz": round(float(p["w"][0]) / 2 / math.pi), "measured_Hz": d["Hz"], "stretch": int(round(stretch(p, swing, inside(p["middle"], (-3, -3, 3, 3))), -1))}
         out[name] |= {"measured": d["stretch"]} if "stretch" in d else {}
@@ -226,10 +245,11 @@ def main():
     print("speed", out["speed_m_s"], "m/s, stops", out["stops"], "\nboards of others", out["dropped"], "\ncore", out["core"])
     maps = {}
     for name in ("main-board", "sensor-board", "display-board", "battery-board", "ui-board"):
-        for key, more in (("today", None), ("next", MORE.get(name))):
-            if key == "next" and not more:
+        for key, more in (("today", {}), ("next", MORE.get(name))):
+            if more is None:
                 continue
             p, parts = board(name, more)
+            p = rings(p)
             found, moved = fall(p, parts)
             out[key][name] = {"Hz": int(round(float(p["w"][0]) / 2 / math.pi, -1)), "moves_mm": moved} | worst(found, parts)
             print(name, key, out[key][name])

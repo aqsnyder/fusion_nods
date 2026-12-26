@@ -191,7 +191,7 @@ turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and
 3. Grease the core's O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first through its slot.
 4. Slide the camera modules in from behind, flexes plugged in. Their nuts come from the front.
 5. Solder the six wires to the battery socket on the bench. It goes into the bridge's head from the front, wires first; its ring nut comes from behind, then the cap.
-6. Hold board A below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
+6. Measure how high the FPGA, the memory and the converters stand on board A, and cut their soft pads by it ([why](#how-the-soft-pads-are-squeezed)). Hold the board below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
 7. Fill both ends of each pod cable's boot with silicone and let it cure. Screw the boots to the housing from behind while the pods lie beside it, then lower the carrier with both pods onto the housing.
 8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a bag of drying agent beside them.
 9. Leak test and dry nitrogen through the port in the bottom cover ([how](toughness.md#how-it-will-be-tested)).
@@ -240,6 +240,24 @@ in 2.3 million cells; a 9.3 W heater in the machined housing and a few thermocou
 - **The cameras** give off about 1 W each, and their sensors stand *5 °C* above the housing. The camera cell bears on the whole front face of board B round the sensor, 189 mm², through a thin polyimide film that keeps the board's live tracks off the metal (FN-123).
 - **The screens' supplies** give off *up to 0.5 W* in each pod. Three pads behind them carry it to the display carrier.
 - **The infrared lights** add *5 °C* at the screens and *8 °C* in the housing, in still air. The firmware dims them by the thermistor beside the left flood light when the air is hot (ENV-1).
+
+## How the soft pads are squeezed
+
+A soft pad has to touch its chip, and it must not press on it too hard. But chips don't come in one height: Efinix lets the FPGA be [1.19 to 1.40 mm](https://www.efinixinc.com/docs/titanium-packaging-ug-v6.5.pdf) high (figure 50), and for the memory and the converters only the greatest
+height is known. A sheet is *10 %* thicker or thinner than it is called, and the metal is milled to 0.05 mm. A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-soft-pads) takes every pad at
+its tightest, as usual, and at its widest, by the curves of the pads' maker. *Calculated on 2026-12-26, nothing has been squeezed yet:*
+
+![How far each soft pad is squeezed, from the widest room to the tightest, and how hard it presses](assets/img/pads.svg)
+
+| Pads | As drawn today | In the model's next version (D-119) |
+|---|---|---|
+| FPGA, memory | A 1 mm sheet in 0.7 mm. Over a low chip *0.1 mm* of air is left. A high FPGA gets *68 N*, *14 g* on each of its balls, where Intel allows [12 g](https://www.intel.com/content/www/us/en/support/programmable/articles/000077198.html) for years | The softer 2.5 mm sheet of the button board in 1.7 mm: no boss over the FPGA, a lower one over the memory. It touches the lowest chip, and a high FPGA gets *51 N*, *11 g* a ball |
+| Converters | A 1 mm sheet in 0.75 mm. Over a low one *0.07 mm* of air is left | The same in 0.6 mm: always squeezed, with *4 N* at most |
+| Thermal core | A 0.5 mm sheet in 0.5 mm, not squeezed at all. The core may sit loose by *up to 0.17 mm*, and tilt by as much: *six* of its pixels | A 1 mm sheet in 0.7 mm. It holds the core against its seat with *7 N* |
+| Light drivers, screens' supplies, battery charger | Always squeezed, with *6 N* at most | As they are |
+
+If all chips of a main board came out low and its sheet thin, its warmest place would reach *118 °C* on the hottest day instead of 103, and the inside of the FPGA *99* of its 100 °C. With the new pads the warmest place is at *87 °C* and the FPGA at *82*,
+and the height of the chips hardly matters any more. The thick sheets spread as they are squeezed, so they are cut smaller than the chips: 16 x 16 mm for the FPGA, 8.5 x 9 mm for the memory.
 
 ## What is still a guess
 
