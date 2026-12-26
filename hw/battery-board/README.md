@@ -176,6 +176,8 @@ again after a layout change.
 
 ## Before ordering
 
+- **Not with C7 to C10 as they are.** These four, 22 µF, are the only ceramic capacitors in the goggle that are 3.2 mm long. Boards bent as fast as in a fall [cracked a third to two thirds](../../docs/toughness.md#a-fall-and-what-is-inside)
+  of such capacitors, and behind these stands the battery. With the model's next version the board gets a third screw at (4.4, 6.0) and shorter capacitors (D-117).
 - R24 is a Vishay WSLP12063L000FEA: 11,985 at DigiKey on 2026-12-23. The first drawing's Stackpole part had none until June 2027.
 - The footprints of U2, U3 and F1 were compared with the makers' files on 2026-12-22, see
   [`hw/lib/CHECKED.md`](../lib/CHECKED.md). U2's copper and paste are TI's own examples (data sheet, drawing

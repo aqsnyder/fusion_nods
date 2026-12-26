@@ -6,7 +6,7 @@
 The sensor housing with all that is in it counts as one stiff body, each pod as another. Two springs hold them: the mount bridge on the helmet
 mount and the pod carrier on the housing. Their stiffness comes from the finite elements of strength.py, and so does the little that the housing
 gives under the bridge. Three bodies have 18 ways to ring. Then the mount is shaken, one axis after the other, and every ring adds its share.
-Each circuit board is a plate that its screws hold flat, with the outline and the screws of mechanical/ecad.
+Each circuit board is a plate that its screws hold flat, with the outline and the screws of mechanical/ecad and the layers of hw/tools/stackups.py.
 
 Not in it: the helmet mount and the helmet, which are far softer than the goggle, and any test. The damping is a guess, see Q.
 Needs what strength.py needs.
@@ -14,12 +14,16 @@ Needs what strength.py needs.
 import json
 import math
 import multiprocessing
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 import strength
 from strength import HERE, ROOT, calls, layout, seal
+
+sys.path.insert(0, str(ROOT / "hw/tools"))
+import stackups  # noqa: E402
 
 Q = 25, 10                  # guess: at its resonance a bolted metal part swings 25 to 10 times as far as it is shaken. The results are for the first
 SPECTRA = {                 # (Hz, g2/Hz), straight lines between them on a log-log chart: MIL-STD-810H, method 514.8
@@ -242,16 +246,16 @@ def boards():
     from skfem.helpers import dd, ddot, eye, trace
     out, b = {}, BOARD
     for path in sorted((ROOT / "mechanical/ecad").glob("*_interface.json")):
-        d = json.loads(path.read_text(encoding="utf-8"))
-        h = d["outline"]["thickness"]
-        basis = skfem.Basis(plate(outline(path.parent / d["outline"]["file"]), 0.7), skfem.ElementTriMorley(), intorder=4)
+        d, name = json.loads(path.read_text(encoding="utf-8")), path.name.removesuffix("_interface.json")
+        h = sum(layer[2] for layer in stackups.layers(name))
+        basis = skfem.Basis(plate(outline(path.parent / d["outline"]["file"]), 0.6), skfem.ElementTriMorley(), intorder=4)
         stiff, heavy = b["E"] * h ** 3 / 12 / (1 - b["nu"] ** 2), b["plate"] * h + b["parts"]
         K = skfem.BilinearForm(lambda u, v, w: stiff * ddot((1 - b["nu"]) * dd(u) + b["nu"] * eye(trace(dd(u)), 2), dd(v))).assemble(basis)
         M = skfem.BilinearForm(lambda u, v, w: heavy * u * v).assemble(basis)
         x, y = basis.doflocs
         free = np.flatnonzero(np.all([np.hypot(x - q["x"], y - q["y"]) >= b["held"] for q in d["holes"]], 0))
         w2 = eigsh(K[free][:, free], k=2, M=M[free][:, free], sigma=0, return_eigenvectors=False)
-        out[path.name.removesuffix("_interface.json")] = {"board": d["board"], "Hz": round(math.sqrt(min(w2)) / 2 / math.pi, -1)}
+        out[name] = {"board": d["board"], "Hz": round(math.sqrt(min(w2)) / 2 / math.pi, -1)}
     return out
 
 

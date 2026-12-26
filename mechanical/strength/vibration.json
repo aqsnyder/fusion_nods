@@ -1,22 +1,22 @@
 {
  "about": "Written by vibration.py. g is rms, over all three directions at the place named; MPa is three times the rms stress. A guess: every resonance rises to 25 times, or to 10 for core_g_at_least.",
  "rings_Hz": [
-  141,
-  195,
+  140,
+  194,
   216,
   508,
-  553,
-  590,
+  552,
+  589,
   715,
-  841,
+  840,
   984
  ],
  "boards_Hz": {
-  "battery-board": 1140.0,
-  "display-board": 1570.0,
-  "main-board": 1470.0,
-  "sensor-board": 5930.0,
-  "ui-board": 3920.0
+  "battery-board": 1080.0,
+  "display-board": 1580.0,
+  "main-board": 1490.0,
+  "sensor-board": 6090.0,
+  "ui-board": 3980.0
  },
  "shaken": [
   {
@@ -64,18 +64,18 @@
    "g": 7.69,
    "axis": "ahead and back",
    "core_g": 28.4,
-   "pod_g": 32.2,
+   "pod_g": 32.3,
    "core_g_at_least": 18.3,
-   "bridge_MPa": 54,
+   "bridge_MPa": 53,
    "carrier_MPa": 38
   },
   {
    "by": "shaker",
    "g": 7.69,
    "axis": "up and down",
-   "core_g": 27.6,
-   "pod_g": 28.0,
-   "core_g_at_least": 17.7,
+   "core_g": 27.7,
+   "pod_g": 28.1,
+   "core_g_at_least": 17.8,
    "bridge_MPa": 61,
    "carrier_MPa": 37
   }

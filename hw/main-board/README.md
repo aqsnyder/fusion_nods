@@ -193,6 +193,8 @@ when writing and *166 ps* when reading. The strobes swing by *651 mV* and the cl
 - **The fab's engineers should look at** the 0.15 mm holes in a 1.6 mm board and at the 0.08 mm lines (Q-56). JLCPCB's [limits](https://jlcpcb.com/capabilities/pcb-capabilities) name such holes for boards of many layers, but say nothing of how deep they may be. It makes such lines
   [only in the fan-out of a BGA](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages), and that is where they are, but for eight places between the contacts of J6 and J7, 0.24 mm long each. The layers and copper weights are its own,
   read from its calculator on 2026-12-25.
+- **A seventh screw** at (-43.4, 5.0) will hold the left end, which stands free and [bends far in a fall](../../docs/toughness.md#a-fall-and-what-is-inside) (D-117). It comes with the model's next version; no track, via or part stands within
+  3.2 mm of the place.
 - **Order the precision impedance test.** The free one [only checks ±20 %](https://jlcpcb.com/help/article/multi-layer-pcb-standard-laminated-structures), and the lines to the cameras, the screens and the memory need ±10 %.
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
 - **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with

@@ -29,7 +29,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Fluorosilicone seals, parts for -40 °C | The screens are [open](#what-falls-short) |
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
 | Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, A4 screws, brass plugs; the core's magnesium case is behind a window | Not simulated |
-| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [below](#strength) |
+| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [the metal](#strength) holds. [What is inside](#a-fall-and-what-is-inside) falls short |
 | Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
 
 An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
@@ -95,11 +95,41 @@ What that means for a fall without the case, by hand. On earth that gives way by
 yield stress from *0.3 to 0.75 m* on, depending on the direction; straight onto one eyepiece from *0.1 m*, onto both from *0.25 m*, the soft eyecups not counted. After 1.5 m (ENV-9) it stays bent by *up to a millimetre*, or by
 *two* where the pod is pushed onto the housing. It is then changed, four screws, and the FPGA lines the pictures up again. That is why the carrier and not the housing is the part that gives. A lanyard and a hard case are part of the outfit.
 
+## A fall, and what is inside
+
+The housing stops within a millisecond, and what is in it swings on. From 1.5 m onto concrete, without the case (ENV-9), that is *1,400 g* on a corner, which gives way, and up to *3,800 g* flat on a face
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#a-fall-for-what-is-inside)). Three things inside aren't held well enough for that.
+
+![Three circuit boards, coloured by how far their faces stretch in a fall: on the left as drawn today, on the right with one more screw or two soft strips](assets/img/fall.png)
+
+**The circuit boards** bend between their screws, and the solder joints have to follow. In a stop between those two, at *2,300 g*:
+
+| Board | Held by | Swings by | Its worst chip stretches by | With the model's next version (D-117) |
+|---|---|---|---|---|
+| Main board | Six screws, but its left end stands free | *0.8 mm* | *3,000 millionths* | One more screw at the free end: *0.2 mm*, *2,000 millionths* |
+| Battery board | Two screws, 50 mm apart | *1.0 mm* | *4,300* | A third screw: *0.3 mm*, *1,300* |
+| Screen boards | Four screws at their corners | *0.6 mm* | *5,400* | Soft strips between their plugs and the pod's cover: *0.2 mm*, *1,600* |
+| Camera boards, button board | Four screws each | *0.1 mm* at most | *1,300* at most | As they are |
+
+Flat on a face it is up to twice as much, but not for the screen boards: the carrier of their pods gives way at 1,300 g.
+
+- **Chips bear that a few dozen times.** A board as large as a phone's stretched by 4,000 millionths when it was [dropped on purpose](https://core.ac.uk/download/48632523.pdf). After 20 falls none to two of ten chips had
+  lost a joint, in the worst batch four. Glue along the edges of the two largest chips makes [about ten times as many falls](https://core.ac.uk/download/19159986.pdf) of it. It goes on once the main board has proven itself.
+- **Large ceramic capacitors crack early.** A [test](https://drum.lib.umd.edu/handle/1903/8861) bent boards as fast as a fall does, by 500 to 1,000 millionths. A third to two thirds of the capacitors 3.2 mm long were damaged, and one in
+  fifty at most of those 1.6 and 1 mm long. The goggle has four of the long ones, all on the battery board, which stretches by *700 to 2,200* there. A cracked one can short the battery. Shorter ones take their place.
+
+**The battery's cells.** Saddles hold the four of them, 284 g, sideways. Lengthwise nothing does: there are *2 mm* of air at either end. A fall would drive them against the edge of the battery board with *several kilonewtons*, and on
+a rough road they could rattle and work at their wires. In the model's next version they stand on a wall of the case, silicone foam presses them onto it, and a bead of silicone holds each in its saddle.
+
+**The thermal core.** Its maker tests it with [1,500 g for 0.5 ms](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) at most. What is inside it gets *1.5 to 3.4 times* as much when the goggle lands flat, and *0.7 to
+1.5 times* on a corner. A fall from *0.66 m* would equal that test. Behind it there are only two soft pads of 53 mm² together. The knocks of ENV-8 move it by *0.06 mm* at most, but a hard fall on the goggle's back presses the pads
+flat, and afterwards the core may sit loose by *up to 0.4 mm*.
+
 ## Vibration
 
 Everything has frequencies at which it rings, and shaken there it swings many times as far as what shakes it. Worked out from the stiffness of the mount bridge and the pod carrier
-([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *141 Hz*, tilts at *195 Hz* and turns at *216 Hz*. The circuit boards ring
-from *1,140 Hz* up.
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *140 Hz*, tilts at *194 Hz* and turns at *216 Hz*. The circuit boards ring
+from *1,080 Hz* up.
 
 ![How much harder the thermal core is shaken than the goggle's mount, by frequency](assets/img/vibration.png)
 
@@ -176,6 +206,9 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
 | **A fall on concrete** without the case bends the pod carrier. Straight onto an eyepiece a short one is enough, and from *0.3 m* on the pod also strikes the housing behind it | The goggle needs a spare part. The blow on the rear cover isn't calculated | Accepted (ENV-9). A spare carrier goes into the case |
+| **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | A wall, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
+| **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and the case. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing would have to be *6 mm* thick to help |
+| **Three boards bend far in a hard fall,** and the battery board carries four large ceramic capacitors | The chips bear it a few dozen times, those capacitors perhaps not once | More screws, soft strips and shorter capacitors (D-117), in the next version |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
 | **A radio beside the goggle** (ENV-12) | Unknown. By hand, *5 to 15 V/m* of a 5 W radio 0.3 m away may get in through the longest joint. Industrial electronics is tested with [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html) | A braid round the battery cable, which would be the better antenna. Then a try with a real radio (Q-85) |
@@ -188,7 +221,8 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
    2 hours at 20 m.*
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
 3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
-4. **Falls** with a steel dummy in place of the thermal core: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again.
+4. **Falls** with a steel dummy in place of the thermal core, and dead boards: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
+   really is, and after each one the largest capacitors of every board are measured.
 5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
 6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
 7. **The finished goggle with the Boson 320** through steps 1 to 3.
