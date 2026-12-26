@@ -55,6 +55,8 @@ All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 
 A mill and a lathe can cut every one of them. The few inside corners that no cutter reaches are on
 outside faces, where a radius up to 1.5 mm does no harm, and the drawings say so. O-ring grooves are 1.30 mm wide and 0.76 mm deep, with Ra 0.8 where the ring runs.
 The model's next version makes them shallower, and the screws of the covers shorter ([D-120, D-121](../../docs/decisions.md)): wait for it before any metal is cut.
+It also gives the threads of rings, nuts and caps a [free groove](../../docs/mechanical.md#do-the-rings-reach-their-stops), without which they jam before their stops (D-122). In today's STEP files threads stand as the part is before they are cut,
+outside at the full diameter and inside at the tap drill, but for five: FN-122, FN-129 and FN-135 are as wide inside as the finished thread, FN-130 and FN-136 as thin outside as its root.
 
 ## Cast in black silicone
 

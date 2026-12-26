@@ -19,7 +19,7 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 | Field of view | 72 x 45 degrees of low light, or 72 x 50 with the shorter lens, and 50 x 40 degrees of thermal in the middle |
 | Angular resolution | 37 pixels per degree at the centre, 1.6 arcminutes per pixel, about 20/32. The camera gives *42 to 51* ([which lens](low-light.md#the-lens)), and half of that when binned at night |
 | Magnification | 1.00x, made by the FPGA: it stretches the camera picture so that each degree of the scene is a degree at the eye |
-| Focus | -4 to +2 dioptres, by turning the lens cell in its M37 x 0.75 thread: 0.23 mm per dioptre |
+| Focus | -4 to +2 dioptres, by turning the lens cell in its M37 x 0.75 thread: 0.23 mm per dioptre. [What stops it](mechanical.md#do-the-rings-reach-their-stops) at both ends |
 | Link | MIPI DSI, two ports of four lanes. 2560 x 1760 pixels at 60 Hz and 24 bits is 6.5 Gbit/s |
 | Supplies | 1.8 V, 5.8 to 6.0 V and -4 to -5.5 V. 1.6 W at 1800 cd/m2, much less at night |
 

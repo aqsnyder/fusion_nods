@@ -1,0 +1,125 @@
+{
+ "today": {
+  "Camera nuts": {
+   "thread": "M21 x 0.5",
+   "turns": 3.2,
+   "room": 0.0,
+   "groove": null,
+   "short": [
+    0.32,
+    0.95
+   ]
+  },
+  "Caps over the camera windows": {
+   "thread": "M21 x 0.5",
+   "turns": 3.9,
+   "room": 0.05,
+   "groove": null,
+   "short": [
+    0.27,
+    0.9
+   ]
+  },
+  "Ring over the thermal window": {
+   "thread": "M26 x 0.5",
+   "turns": 3.6,
+   "room": 0.22,
+   "groove": null,
+   "short": [
+    0.1,
+    0.73
+   ]
+  },
+  "Caps of the battery sockets": {
+   "thread": "M15 x 0.5",
+   "turns": 8.0,
+   "room": 0.02,
+   "groove": null,
+   "short": [
+    0.31,
+    0.93
+   ]
+  },
+  "Cap over the charging socket": {
+   "thread": "M16 x 1",
+   "turns": 5.7,
+   "room": 0.3,
+   "groove": null,
+   "short": [
+    0.35,
+    1.6
+   ]
+  },
+  "Eyepieces, turned to focus": {
+   "thread": "M37 x 0.75",
+   "turns": 2.9,
+   "room": 0.07,
+   "groove": null,
+   "short": [
+    0.42,
+    1.35
+   ]
+  }
+ },
+ "next": {
+  "Camera nuts": {
+   "thread": "M23 x 0.5",
+   "turns": 1.8,
+   "room": null,
+   "groove": 0.55,
+   "short": null
+  },
+  "Caps over the camera windows": {
+   "thread": "M23 x 0.5",
+   "turns": 2.0,
+   "room": null,
+   "groove": 0.55,
+   "short": null
+  },
+  "Ring over the thermal window": {
+   "thread": "M26 x 0.5",
+   "turns": 3.6,
+   "room": null,
+   "groove": 0.8,
+   "short": null
+  },
+  "Caps of the battery sockets": {
+   "thread": "M15 x 0.5",
+   "turns": 6.5,
+   "room": null,
+   "groove": 0.8,
+   "short": null
+  },
+  "Cap over the charging socket": {
+   "thread": "M16 x 1",
+   "turns": 2.1,
+   "room": null,
+   "groove": 1.0,
+   "short": null
+  },
+  "Eyepieces, turned to focus": {
+   "thread": "M37 x 0.75",
+   "turns": 2.9,
+   "room": null,
+   "groove": 0.7,
+   "short": null
+  },
+  "Rings before the eyepieces": {
+   "thread": "M39 x 0.5",
+   "turns": 1.6,
+   "room": null,
+   "groove": 0.7,
+   "short": null
+  }
+ },
+ "today_eyepiece": {
+  "seal_out": 1.2,
+  "off": 2.9,
+  "stop": null
+ },
+ "next_eyepiece": {
+  "seal_out": 0.5,
+  "off": 2.9,
+  "stop": 0.84
+ }
+}

@@ -71,7 +71,7 @@ NEXT_FACES = {
     "Key": ("FN-114", 3, 0.80, 0.10, "0.60 \u00b10.03", (0, 0, 0)),                                                # a round bead on its flange, class M1
     "Cable boot": ("FN-109", 4, 0.90, 0.10, "0.65 \u00b10.03", (0, 0.02, 0.05)),
 }
-ASIDE = "Lens cell"         # always lies to one side: the pellets that give the focus its drag push it there
+ASIDE = "Lens cell"         # counts as lying to one side: it turns in its thread with play, and the face pushes on it through the eyecup
 
 # Where the wall behind a ring is thin: part, size of an element in mm, the axis along which its opening goes in, the opening from and to across and up, its corners' radius,
 # the face it opens in and the way in; and the middles of the cover's screws, where the wall is weak enough to need them

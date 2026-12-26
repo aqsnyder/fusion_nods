@@ -184,6 +184,12 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
 - **Screws that clamp** (D-121, [why](../docs/mechanical.md#does-every-screw-clamp)). M1.6 x 3 countersunk in all covers, the key plate and the frames of the boots, M2 x 6 in the battery lid, M2 x 4 on boards A and E, sealing screws of 9.5 and
   4 mm, +0/-0.3. Threads 5.4 deep for the pod carrier, whose front feet get as thick as the rear ones, 2.95 for the screens, 2.5 for the key plate. The cameras' nut FN-122 is hollow where it would touch the camera's tube.
   The drawings say how far a drill's point may go below a blind hole.
+- **Rings that reach their stops** (D-122, [why](../docs/mechanical.md#do-the-rings-reach-their-stops)). All sizes in mm, a groove's diameter first, then its width:
+  - A free groove beside every thread that something is turned on: camera cell FN-121 22.30 x 0.55, cap FN-129 23.20 x 0.61, housing FN-111 at the thermal window 26.20 x 0.80, both socket chambers 15.20 x 0.80, charging spout on FN-131
+    14.70 x 1.00, cap FN-135 16.30 x 1.10, lens cell FN-103 35.90 x 0.70 beside its grip and 39.20 x 0.70 behind the ring FN-142. The spout gets 7.0 long.
+  - The eyepiece's stop: the pod body's thread ends in a groove of 37.04 x 1.40, with a window of 10 mm from below, and a cone of 45° leads on into the bore. The lens cell has 34.20 x 2.73 ahead of its thread, and the far wall of that comes to the
+    line. FN-370 is two pieces of nylon line, 1.28 thick and 107 long.
+  - Threads outside at the full diameter, inside at the tap drill, so `model.py clash` has to allow each pair the ring of its thread and nothing else.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.
