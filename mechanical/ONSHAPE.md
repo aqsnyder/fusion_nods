@@ -170,6 +170,9 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
 - **Three more soft pads on board A,** for the converters U6 (3.3 V) at x -37.0 and U12 (3.8 V) at x -31.8, both 58.9 mm ahead, and U10 (1.1 V) at x -26.9, 75.4 mm ahead, as `goggle.fs` draws them. They want bosses like the one of U11. Without them
   four small parts of the board stand up to *7 °C* above their makers' 85 °C on the hottest day, with them all are at *82 °C* or below (Q-60). There is room for all three (looked up in the 3D file), but the wires from the battery's socket pass
   0.1 mm ahead of the first two pads, as high as their bosses: lay them 1 mm further ahead.
+- **Pads that touch every chip** (D-119, [why](../docs/mechanical.md#how-the-soft-pads-are-squeezed)). The boss over the FPGA goes (`fpga[3]` = 0), which leaves 1.7 mm over the highest one. The memory's boss gets 0.3 mm high in place of 1.3, and those of the
+  converters 0.9 in place of 0.75. The pillars of the rear cover FN-112 end 0.7 mm behind the core in place of 0.5, 3.3 mm high on its drawing. FN-115: TG-A3500 of 2.5 mm for FPGA and memory, 16 x 16 and 8.5 x 9 mm, from the same sheet as the button
+  board's, and TG-A6200 of 1 mm for the core. Then bring the lists at the top of `strength/pads.py` up to date, and give the two pads 3.5 W/mK in `heat/heat.py`.
 - **Posts that touch board A only on bare rings** (D-118, [why](../docs/boards.md#where-the-boards-ground-meets-the-housing)): the posts of the housing and the bosses of the bottom cover end 3.8 mm wide for the last 0.3 mm, and the
   webs that tie the posts to the walls end there too. The shoulder of each camera cell and the face of the housing that it rests on stay bare, like the posts.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:

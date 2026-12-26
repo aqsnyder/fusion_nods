@@ -118,8 +118,8 @@ Board C has two forms, because the bench and the goggle ask for different things
 Nothing has been ordered. Open before an order of the bench adapter: the connector's pad numbering against a real core and the
 core's mounting holes (Q-28), and a look at Efinix's card, which so far is known from photographs only (Q-29).
 
-In the goggle two pillars of the rear cover press through soft pads on the lower half of the core's rear face and carry its heat out. The upper half belongs to the flex and its
-connector. [Calculated for the whole goggle](toughness.md#cold-and-heat) the core stands *1 °C* above the housing. But FLIR wants no temperature difference across it either (section 9.4), and one-sided cooling,
+In the goggle two pillars of the rear cover carry the core's heat out from the lower half of its rear face, through soft pads. As drawn today these only touch; the model's next version [squeezes them](mechanical.md#how-the-soft-pads-are-squeezed).
+The upper half belongs to the flex and its connector. [Calculated for the whole goggle](toughness.md#cold-and-heat) the core stands *1 °C* above the housing. But FLIR wants no temperature difference across it either (section 9.4), and one-sided cooling,
 with the FPGA warming the housing below, can shade the picture between two flat-field corrections. The bench test below shows whether it does.
 
 ## Which lens the stand-in should have

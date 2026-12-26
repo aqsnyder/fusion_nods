@@ -20,7 +20,7 @@ mechanical/
   try-on/         a goggle to print and try on before any metal is cut: STL files, a project for the printer
   camera-stand/   printed parts that hold the first camera, its lens and a Raspberry Pi for the trial at night
   optics/         eyepiece designs, the ray-trace scripts, the illuminator's beam, and the results
-  strength/       finite elements: water, an aircraft's hold, knocks
+  strength/       finite elements: water, an aircraft's hold, knocks, falls, vibration, and how the soft heat pads are squeezed
   heat/           how warm everything gets, in cells of 0.5 mm
   aiming/         a rifle with a red dot sight in front of the goggle, and the check of posture and room
   views/          draws the exploded views, the pictures of the building steps and the films from docs/viewer/goggle.glb

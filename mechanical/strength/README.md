@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
-Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, and what a fall does to the circuit boards inside. Results and what they mean for the
-goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, and how hard the
+soft heat pads press on their chips. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -11,10 +11,11 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/strength.py housing "pod body"  # some of them, printed only
 ~/fem/bin/python mechanical/strength/vibration.py                    # what rings, and how hard it is shaken: "Vibration" below
 ~/fem/bin/python mechanical/strength/fall.py                         # how far the boards bend when the goggle falls: "A fall, for what is inside" below
+~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
 ```
 
 The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
-[model built without it](../ONSHAPE.md#without-onshape). `fall.py` needs only what is in the repository. gmsh needs `libGLU.so.1` (`libglu1-mesa`).
+[model built without it](../ONSHAPE.md#without-onshape). `fall.py` and `pads.py` need only what is in the repository. gmsh needs `libGLU.so.1` (`libglu1-mesa`).
 `strength.py` works on two parts at a time; four need more than 16 GB of memory.
 
 ## The loads
@@ -102,8 +103,43 @@ What others found when they bent and dropped boards:
   ends, which are made for boards that bend slowly, did worse: 286 of 296.
 - **Factories** keep their boards below [500 millionths](https://pcbsync.com/ipc-jedec-9704/) while they screw, plug and test them. That is a careful limit for many times and not for one fall.
 
+## The soft pads
+
+`pads.py`, ten seconds, asks of every soft heat pad whether it touches its chip, how hard it presses on it, and how far the pads bend their board (D-119). It writes `pads.json` and `docs/assets/img/pads.svg`. What it means for the goggle:
+[docs/mechanical.md](../../docs/mechanical.md#how-the-soft-pads-are-squeezed).
+
+| | |
+|---|---|
+| Three states | Tightest: the chip as high as its maker allows, the sheet *10 %* thicker than it is called, as [Parker](https://www.parker.com/content/dam/Parker-com/Literature/Chomerics/datasheets/Parker-Chomerics-THERM-A-GAP-HCS10-Datasheet-CHODS1148.pdf) says of its own, the room *0.05 to 0.12 mm* smaller than drawn. Widest: the other way round. Usual: all of it as it is called |
+| Heights | The FPGA's by Efinix's [drawing](https://www.efinixinc.com/docs/titanium-packaging-ug-v6.5.pdf) (figure 50), *0.05 mm* less once it is soldered. For the memory and the converters only the greatest height is known; the lowest is taken *0.2* and *0.15 mm* below it, as chips of their size vary elsewhere |
+| The sheets | By their maker's curves: TG-A6200 gives way by 21 % under 10 psi and by 38 % under 30 ([t-Global](https://hkjdwchip.com/image//files/tglobaltechnology-tga6200552-datasheets-7261.pdf)), TG-A3500 by 30 and 42 % ([t-Global](https://www.farnell.com/datasheets/2877878.pdf)). Between and beyond, an exponential through both points |
+| On a solder ball | [Intel](https://www.intel.com/content/www/us/en/support/programmable/articles/000077198.html) allows 12 g for years on each ball of tin, silver and copper 0.8 mm apart, like the FPGA's, and 7 g at 0.5 mm. The memory's stand 0.65 mm apart: *9.5 g* |
+| The boards | The plates of `fall.py`. The pads give way as the board bends, turn by turn until it rests |
+| The thermal core | 36 g between its seat in front and its two pads. A knock is half a sine wave, and nothing brakes the core, so a real one moves less |
+
+At its tightest, as usual, and at its widest:
+
+| Pad | Squeezed by, % | Presses with, N | On one ball, g |
+|---|---|---|---|
+| FPGA | *38, 12, none* | *68, 10, 0* | *14, 2, 0* |
+| in the next version | *39, 25, 10* | *51, 14, 2* | *11, 3, 0.5* |
+| Memory | *39, 16, none* | *21, 4, 0* | *11, 2, 0* |
+| in the next version | *39, 26, 11* | *16, 5, 1* | *8, 2, 0.4* |
+| Each converter | *38, 17, none* | *1.8, 0.4, 0* | |
+| in the next version | *52, 32, 9* | *3.7, 1.2, 0.2* | |
+| Each of the core's two | *31, 0, none* | *3.6, 0, 0* | |
+| in the next version | *47, 30, 9* | *9.2, 3.4, 0.6* | |
+| Each light driver, 2.5 mm | *55, 44, 30* | *5.5, 2.0, 0.6* | |
+| Each of a screen's three | *32, 20, 6* | *4.3, 1.9, 0.4* | |
+| Battery charger | *32, 20, 6* | *2.3, 1.0, 0.2* | |
+
+Under them the main board bends by *0.07 mm* at the tightest, today as in the next version, and stretches by *1,000 to 1,100 millionths* at one resistor; as usual by *200 to 300*. The screen board bends by *0.02 mm*.
+
+Up to *19 g* the next version's pads hold the core against its seat, today's not at all. Then a knock of 40 g for 11 ms drives it *0.18 mm* into them, today *0.28*, and one of 75 g for 6 ms *0.37 mm* in both.
+
 ## What it leaves out
 
+- **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
 - **O-rings, screws and glue.** That the rings stay squeezed is judged from how far the covers bow: at most 0.2 mm, along the wall that the ring presses on, not away from it.
 - **Fatigue, corrosion and faults in the metal.** Each load comes once.
 - **A real fall, for the metal.** 500 g is a steady push, not a blow. How far the goggle may fall is worked out from it by hand: until its metal yields the carrier takes up *0.34 to 0.87 J*, depending on the direction, and that much both pods bring along after

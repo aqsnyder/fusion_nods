@@ -101,6 +101,25 @@ The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that U
 
 <div class="new"></div>
 
+## The soft pads between chips and metal
+
+<div class="split">
+<div>
+
+A hot chip leans on the metal through a soft pad, because bare metal would touch it at a few points only. The pad has to touch the lowest chip that a maker may deliver, and it must not press the highest one harder than its solder balls bear for years. The FPGA alone comes anywhere between 1.19 and 1.40 mm high.
+
+</div>
+<div>
+
+A small program works that out for every pad. Today's two large ones are too thin: over a low chip a tenth of a millimetre of air would be left. If all chips came out low, the main board would reach 118 °C on the hottest day. The model's next version gets thicker, softer ones, 87 °C at the warmest place, and pads that hold the thermal core against its seat (D-119).
+
+</div>
+</div>
+
+{{ fig("docs/assets/img/pads.svg", "How far each pad is squeezed, from the widest room on the left to the tightest on the right. The dot is where it will usually be. In the orange zone the pad doesn't touch. Calculated from the pad maker's curves, not measured yet.", height=4.1) }}
+
+<div class="new"></div>
+
 ## Five films
 
 Click a picture to play the film. They are on the project's public website, so no account is needed. On the same site the goggle can be [turned, taken apart, cut open, put on a helmet and held behind a rifle](viewer/index.html) in the browser.

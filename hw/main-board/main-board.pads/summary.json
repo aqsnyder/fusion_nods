@@ -3,7 +3,7 @@
  "files": {
   "main-board.kicad_pcb": "ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9",
   "main-board.physics.toml": "4a62d9acc4f73306a9f0e18acdc5f382905ad011118197c2baca843255553320",
-  "main-board.pads.toml": "3b9df62980581860565420493336e6e37b99797d56ec7b8d7e3c41b54393c4a8"
+  "main-board.pads.toml": "11a2612e15df60afd6ccbe4ea131fb2ef8216ab418a2a2ad3f33ec6a0c283683"
  },
  "heat": [
   {
@@ -342,69 +342,69 @@
      "ref": "U1",
      "W": 1.6,
      "board_K_W": 6.5,
-     "wall_K_W": 4.4,
-     "through_W": 1.529,
-     "chip_C": 80.7
+     "wall_K_W": 5.7,
+     "through_W": 1.477,
+     "chip_C": 82.4
     },
     {
      "ref": "U2",
      "W": 0.35,
      "board_K_W": 10.0,
-     "wall_K_W": 5.5,
-     "through_W": 0.486,
-     "chip_C": 76.7
+     "wall_K_W": 9.9,
+     "through_W": 0.453,
+     "chip_C": 78.5
     },
     {
      "ref": "U6",
      "W": 0.2,
      "board_K_W": 26.9,
-     "wall_K_W": 51.0,
-     "through_W": 0.17,
+     "wall_K_W": 50.0,
+     "through_W": 0.174,
      "chip_C": 82.7
     },
     {
      "ref": "U7",
      "W": 0.4,
      "board_K_W": 26.9,
-     "wall_K_W": 51.0,
-     "through_W": 0.268,
-     "chip_C": 87.7
+     "wall_K_W": 50.0,
+     "through_W": 0.278,
+     "chip_C": 87.9
     },
     {
      "ref": "U9",
      "W": 0.08,
      "board_K_W": 26.9,
-     "wall_K_W": 51.0,
-     "through_W": 0.119,
-     "chip_C": 80.1
+     "wall_K_W": 50.0,
+     "through_W": 0.125,
+     "chip_C": 80.3
     },
     {
      "ref": "U10",
      "W": 0.12,
      "board_K_W": 26.9,
-     "wall_K_W": 51.0,
-     "through_W": 0.136,
-     "chip_C": 80.9
+     "wall_K_W": 50.0,
+     "through_W": 0.14,
+     "chip_C": 81.0
     },
     {
      "ref": "U11",
      "W": 0.2,
      "board_K_W": 26.9,
-     "wall_K_W": 51.0,
-     "through_W": 0.172,
+     "wall_K_W": 50.0,
+     "through_W": 0.176,
      "chip_C": 82.8
     },
     {
      "ref": "U12",
      "W": 0.1,
      "board_K_W": 26.9,
-     "wall_K_W": 51.0,
-     "through_W": 0.123,
+     "wall_K_W": 50.0,
+     "through_W": 0.126,
      "chip_C": 80.3
     }
    ],
-   "hottest_C": 87.0,
-   "rise_K": 13.0,
+   "hottest_C": 87.3,
+   "rise_K": 13.3,
    "hottest": {
     "layer": "F.Cu",
     "x": 162.0,
@@ -414,43 +414,43 @@
    "parts": [
     {
      "ref": "U7",
-     "C": 87.0
+     "C": 87.3
     },
     {
      "ref": "U8",
-     "C": 86.0
+     "C": 86.8
     },
     {
      "ref": "U13",
-     "C": 85.7
+     "C": 86.0
     },
     {
      "ref": "R30",
-     "C": 83.8
+     "C": 84.2
     },
     {
      "ref": "C33",
-     "C": 83.3
-    },
-    {
-     "ref": "U11",
-     "C": 82.7
+     "C": 83.7
     },
     {
      "ref": "R103",
-     "C": 82.7
+     "C": 83.4
     },
     {
-     "ref": "U6",
-     "C": 82.6
-    },
-    {
-     "ref": "R40",
-     "C": 82.6
+     "ref": "R41",
+     "C": 83.4
     },
     {
      "ref": "C41",
-     "C": 82.6
+     "C": 83.3
+    },
+    {
+     "ref": "C143",
+     "C": 83.3
+    },
+    {
+     "ref": "R40",
+     "C": 83.3
     }
    ],
    "max_C": 105.0,
@@ -458,77 +458,254 @@
     {
      "ref": "U20",
      "part": "TS3USB30ERSWR",
-     "C": 82.0,
+     "C": 82.3,
      "max_C": 85.0
     },
     {
      "ref": "J2",
      "part": "USB4105-GF-A",
-     "C": 81.8,
+     "C": 82.1,
      "max_C": 85.0
     },
     {
      "ref": "U3",
      "part": "W25Q128JWPIQ",
-     "C": 81.5,
+     "C": 82.0,
      "max_C": 85.0
     },
     {
      "ref": "J7",
      "part": "FH26W-39S-0.3SHW(60)",
-     "C": 81.5,
+     "C": 81.6,
      "max_C": 85.0
     },
     {
      "ref": "J8",
      "part": "FH26W-39S-0.3SHW(60)",
-     "C": 80.4,
+     "C": 81.4,
      "max_C": 85.0
     },
     {
      "ref": "U4",
      "part": "STM32G474CEU6",
-     "C": 80.2,
+     "C": 81.3,
      "max_C": 85.0
     },
     {
      "ref": "J6",
      "part": "FH26W-39S-0.3SHW(60)",
-     "C": 79.2,
+     "C": 80.3,
      "max_C": 85.0
     },
     {
      "ref": "J3",
      "part": "FH12-20S-0.5SH(55)",
-     "C": 79.0,
-     "max_C": 85.0
-    },
-    {
-     "ref": "U5",
-     "part": "LSM6DSV16XTR",
-     "C": 78.7,
+     "C": 80.1,
      "max_C": 85.0
     },
     {
      "ref": "X1",
      "part": "SG-210STF 27.0000ML3",
-     "C": 78.6,
+     "C": 79.9,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U5",
+     "part": "LSM6DSV16XTR",
+     "C": 79.7,
      "max_C": 85.0
     },
     {
      "ref": "U2",
      "part": "IS43LQ32256B-053BLI",
-     "C": 78.6,
+     "C": 80.1,
      "max_C": 95.0
     },
     {
      "ref": "U1",
      "part": "TI180J484I3",
-     "C": 81.8,
+     "C": 82.9,
      "max_C": 100.0
     }
    ],
    "plot": "heat3_Hottest_day_pads_on_U6_U10_and_U12_too.png"
+  },
+  {
+   "name": "Hottest day, the five pads of the model, every chip as low as it may be",
+   "status": "ok",
+   "ambient_C": 74.0,
+   "wall_C": 74.0,
+   "h_W_m2K": 15.0,
+   "mesh_mm": 0.5,
+   "heat_W": 3.38,
+   "pads": [],
+   "through": [
+    {
+     "ref": "U1",
+     "W": 1.6,
+     "board_K_W": 6.5,
+     "wall_K_W": 18.8,
+     "through_W": 1.326,
+     "chip_C": 98.9
+    },
+    {
+     "ref": "U2",
+     "W": 0.35,
+     "board_K_W": 10.0,
+     "wall_K_W": 45.0,
+     "through_W": 0.377,
+     "chip_C": 91.0
+    },
+    {
+     "ref": "U7",
+     "W": 0.4,
+     "board_K_W": 26.9,
+     "wall_K_W": 350.0,
+     "through_W": 0.116,
+     "chip_C": 114.5
+    },
+    {
+     "ref": "U9",
+     "W": 0.08,
+     "board_K_W": 26.9,
+     "wall_K_W": 350.0,
+     "through_W": 0.082,
+     "chip_C": 102.8
+    },
+    {
+     "ref": "U11",
+     "W": 0.2,
+     "board_K_W": 26.9,
+     "wall_K_W": 350.0,
+     "through_W": 0.1,
+     "chip_C": 109.0
+    }
+   ],
+   "hottest_C": 117.8,
+   "rise_K": 43.8,
+   "hottest": {
+    "layer": "F.Cu",
+    "x": 188.0,
+    "y": 109.0,
+    "near": "U6"
+   },
+   "parts": [
+    {
+     "ref": "U6",
+     "C": 117.8
+    },
+    {
+     "ref": "U7",
+     "C": 114.9
+    },
+    {
+     "ref": "U12",
+     "C": 111.2
+    },
+    {
+     "ref": "U11",
+     "C": 109.9
+    },
+    {
+     "ref": "U10",
+     "C": 109.8
+    },
+    {
+     "ref": "C23",
+     "C": 109.7
+    },
+    {
+     "ref": "R20",
+     "C": 108.7
+    },
+    {
+     "ref": "U13",
+     "C": 108.1
+    },
+    {
+     "ref": "R21",
+     "C": 107.7
+    },
+    {
+     "ref": "C21",
+     "C": 106.9
+    }
+   ],
+   "makers": [
+    {
+     "ref": "J7",
+     "part": "FH26W-39S-0.3SHW(60)",
+     "C": 106.6,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J2",
+     "part": "USB4105-GF-A",
+     "C": 104.9,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U20",
+     "part": "TS3USB30ERSWR",
+     "C": 103.8,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U3",
+     "part": "W25Q128JWPIQ",
+     "C": 101.7,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J8",
+     "part": "FH26W-39S-0.3SHW(60)",
+     "C": 97.7,
+     "max_C": 85.0
+    },
+    {
+     "ref": "X1",
+     "part": "SG-210STF 27.0000ML3",
+     "C": 91.1,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U4",
+     "part": "STM32G474CEU6",
+     "C": 90.6,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J6",
+     "part": "FH26W-39S-0.3SHW(60)",
+     "C": 89.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "J3",
+     "part": "FH12-20S-0.5SH(55)",
+     "C": 88.5,
+     "max_C": 85.0
+    },
+    {
+     "ref": "U5",
+     "part": "LSM6DSV16XTR",
+     "C": 88.4,
+     "max_C": 85.0
+    },
+    {
+     "ref": "C21",
+     "part": "GRM21BC81C226ME44L",
+     "C": 106.9,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C22",
+     "part": "GRM21BC81C226ME44L",
+     "C": 106.6,
+     "max_C": 105.0
+    }
+   ],
+   "plot": "heat4_Hottest_day_the_five_pads_of_the_model_every_chi.png"
   }
  ]
 }
