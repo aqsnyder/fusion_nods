@@ -51,13 +51,15 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
 - **Boards against metal:** 508 components, each checked against every part around it. The closest is 0.14 mm from the metal.
 - **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
-- **Water:** no way in wider than 0.6 mm into the housing, a pod or the battery pack.
-- **Assembly:** every part gets in, and a straight screwdriver reaches every screw.
+- **Water:** no way in wider than 0.6 mm into housing, pod or battery.
+- **Assembly:** every part gets in, every screw can be reached.
 - **On the helmet:** 13 mm free to the brim, and all three cameras see past the mount.
 - **Behind a rifle:** a red dot sight lines up at four heights, each with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
 - **Vibration:** the goggle first rings at 140 Hz, its boards from 1,080 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **A fall from 1.5 m onto concrete:** how far the circuit boards bend. Two need one more screw each, and the screens' boards a soft stop ([chapter 8](#c-08)).
+- **Seals:** how hard each is squeezed at the worst sizes that the drawings allow ([chapter 8](#c-08)).
+- **Screws:** whether each of the 74 clamps before it stands on the bottom of its hole ([chapter 8](#c-08)).
 - **Heat of the whole goggle:** 2.3 million cells. The screens stand 24.6 °C above still air, the image sensors 29.5 °C.
 
 ## Both eyes and the heat in line

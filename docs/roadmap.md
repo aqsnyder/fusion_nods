@@ -135,7 +135,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 ## Phase 4: optics and housing
 
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
-- [ ] The machined set, after the [printed one](try-on.md) has been on the helmet (0B).
+- [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-121), after the [printed one](try-on.md) has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).

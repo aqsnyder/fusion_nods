@@ -22,7 +22,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 
 | What | Level | Source | What the design does | State |
 |---|---|---|---|---|
-| Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Battery socket: [open](#what-falls-short) |
+| Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Seals calculated: [good in the next version](#how-hard-the-seals-are-squeezed). Battery socket: [open](#what-falls-short) |
 | Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
 | Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.2 times or more. The front of each eyepiece [falls short](#what-falls-short) |
 | Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
@@ -39,9 +39,10 @@ An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cd
 
 ![The head unit as a ghost, with every seal and window named](assets/img/exploded/seals.png)
 
-- **Every joint has an O-ring that can be changed.** All are fluorosilicone, [soft from -73 to 177 °C](https://www.canyoncomponents.com/product/fs70bu00-or-1x9), 1 mm thick in a groove 0.76 mm deep.
+- **Every joint has an O-ring that can be changed.** All are fluorosilicone, [soft from -73 to 177 °C](https://www.canyoncomponents.com/product/fs70bu00-or-1x9), 1 mm thick in a groove 0.76 mm deep,
+  0.70 in the [next version](#how-hard-the-seals-are-squeezed).
 - **The ring sits in a groove round the cover's rim and seals against the wall of the opening,** 1 mm inside. A cover may bulge by a few tenths of a millimetre, as they do under water and in an
-  aircraft, and the ring stays squeezed. The cover screws stand outside the ring. Where one has to pass inside it, it is a sealing screw with a ring of its own.
+  aircraft: the ring slides along the wall and stays as squeezed as it was. The cover screws stand outside the ring. Where one has to pass inside it, it is a sealing screw with a ring of its own.
 - **A window takes the outside.** Sapphire, 1 mm, before each low-light lens, held by a cap that a gloved hand can change. Germanium, 3 mm, before the thermal lens, coated with
   diamond-like carbon. FLIR [recommends germanium](https://flir.eu/support-center/oem/for-protection-is-a-special-window-needed-in-front-of-my-flir-camera-that-wont-interfere-with-the-thermal-imaging). The core's own lens is only rated for 1 m of water, and
   its magnesium case doesn't like salt. The small sapphire windows of the lights are bonded in, and so is the strengthened glass in front of each eyepiece.
@@ -56,6 +57,25 @@ An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cd
 ![Cut through the pod's cable boot, between housing and pod](assets/img/exploded/cut-cable.png)
 
 A search through the model with a ball of 0.6 mm (`seal.py`) finds no way in, neither to the housing, nor to a pod, nor to the pack.
+
+## How hard the seals are squeezed
+
+An O-ring seals only as long as it is squeezed, and 1 mm of rubber forgives little. The ring itself may be [0.08 mm](https://www.polymax.co.uk/o-ring-tolerance-guide) thicker or thinner, groove and opening leave the mill a few
+hundredths larger or smaller, a cover can lie to one side, and in the cold rubber shrinks more than metal. A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-seals) reads the tolerances from
+the shop drawings and takes every seal at its tightest, as usual, and at its widest. *Calculated on 2026-12-26, nothing has been squeezed yet:*
+
+![How hard each seal is squeezed, from the widest groove to the tightest](assets/img/squeeze.svg)
+
+| Seals | As drawn today | In the model's next version (D-120) |
+|---|---|---|
+| Covers, lens and camera cells, caps of the battery sockets | As usual squeezed by *11 to 21 %*. Rings between walls want [10 to 35 %](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf). With every size at its worst a ring misses its wall by up to *0.04 mm* | Grooves 0.70 mm deep in place of 0.76, covers that fit closer, finer tolerances: *22 to 27 %* as usual, *7 to 10 %* at the worst |
+| Windows, mount bridge | Between two faces, *10 %* or more at the worst | *8 %* or more |
+| The three keys | Their rims are 0.58 mm thick, in a recess of 0.60: nothing presses on them, and there is no second seal behind | A round bead on each rim. *25 %*, and *10 %* at the worst |
+| The boots of the pod cables | The frame that should press the boot has no stop, and its screws reach the bottom of their holes first. The silicone round the wires is a second barrier | A frame that stands on the metal with both ends, and a bead in the slot under it. *26 %*, and *9 %* at the worst |
+| The cap over the pack's charging socket | Its ring lies half on the end of the spout's thread, where it can't seal | The ring sits in a groove at the root of the spout and seals on the side of the cap. *28 %*, and *10 %* at the worst |
+
+All sizes at their worst at once is rare. Of 200,000 goggles made up by chance *1 %* would have a ring today that misses its wall at one side, and *35 %* one that is squeezed there by less than 5 %. In the next version none has one below 10 %, and at
+the worst, at -46 °C and after years, *0.03 mm* of squeeze are left. Rings that measure less than 0.95 mm are put aside when the goggle is [put together](mechanical.md#putting-it-together): then the worst is *10 %* too.
 
 ## Strength
 
@@ -205,13 +225,14 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 | **The front of each eyepiece in an aircraft's hold.** The air in the pod pushes its two front lenses outwards with *93 N*, and only the silicone round their glass holds them. That is *1.1 MPa*, a sixth of what [tears it](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf). For hours *a tenth* is a careful limit, because silicone creeps | It could come loose on a long flight, and the pod would leak from then on. Under water it is pressed on | A ring screwed in front of the glass, 0.8 mm thick, in the model's next version. It bears *3.3 times* that push, and stops no light that the lens lets through |
 | **The focus of the low-light cameras** may drift by *6 to 15 µm* at either end of the climate, a blur of *one to two and a half pixels* of the night picture | Far things look softer, nothing breaks | The first lens is tried cold and hot (Q-84). If it drifts, a plastic sleeve of *1 to 3 mm* between lens and metal cancels it |
 | **Four small parts of the main board on the hottest day.** They are made for 85 °C. In still air of 49 °C a camera's flex connector comes to *92 °C*, the USB socket to *89*, the USB switch to *88*, and the FPGA's flash just to 85 | It begins in still air of *42 °C*, and a light breeze prevents it. They age faster; whether one fails is unknown | Soft pads on three more converters, in the model's next version. Then all of them stay at *82 °C* or below (Q-60) |
-| **A soft pad that doesn't touch.** A chip may come *0.26 mm* lower than the model draws it and the sheet *0.1 mm* thinner, but the main board's pads are squeezed by only 0.3 mm | If all of its chips came out that low, the board's warmest place would reach *118 °C* on the hottest day | Softer, thicker pads with more room, in the next version ([how they are squeezed](mechanical.md#how-the-soft-pads-are-squeezed), D-119) |
+| **A soft pad that doesn't touch.** A chip may come *0.26 mm* lower than the model draws it and the sheet *0.1 mm* thinner, but the main board's pads are squeezed by only 0.3 mm | At the worst the board's warmest place would reach *118 °C* on the hottest day | Softer, thicker pads with more room, in the next version ([how they are squeezed](mechanical.md#how-the-soft-pads-are-squeezed), D-119) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
 | **A fall on concrete** without the case bends the pod carrier. Straight onto an eyepiece a short one is enough, and from *0.3 m* on the pod also strikes the housing behind it | The goggle needs a spare part. The blow on the rear cover isn't calculated | Accepted (ENV-9). A spare carrier goes into the case |
 | **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | Ledges, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
 | **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and the case. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing would have to be *6 mm* thick to help |
 | **Three boards bend far in a hard fall,** and the battery board carries four large ceramic capacitors | The chips bear it a few dozen times, those capacitors perhaps not once | More screws, soft strips and shorter capacitors (D-117), in the next version |
+| **Seals that may not seal.** The three keys, the cable boots, the cap over the pack's charging socket, and any O-ring when all sizes come out at their worst | As drawn today the goggle would hardly pass its leak test | New grooves, covers, beads and cap in the next version ([how hard they are squeezed](#how-hard-the-seals-are-squeezed), D-120). No metal is cut before |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
 | **A radio beside the goggle** (ENV-12) | Unknown. By hand, *5 to 15 V/m* of a 5 W radio 0.3 m away may get in through the longest joint. Industrial electronics is tested with [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html) | A braid round the battery cable, which would be the better antenna, and the ground of the boards joined to the metal [at their screws](boards.md#where-the-boards-ground-meets-the-housing) (D-118). Then a try with a real radio (Q-85) |

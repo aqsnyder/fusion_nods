@@ -1,0 +1,625 @@
+{
+ "today": {
+  "Pod cover": {
+   "ring": "FN-344",
+   "count": 2,
+   "stretch_percent": 1.9,
+   "room_mm": [
+    0.665,
+    0.788,
+    0.935
+   ],
+   "squeezed_percent": [
+    34.1,
+    18.9,
+    -3.4
+   ],
+   "push_N_mm": [
+    1.92,
+    0.57,
+    0.0
+   ],
+   "filled_percent": [
+    102,
+    71,
+    49
+   ],
+   "later_mm": -0.039,
+   "measured_percent": -0.1
+  },
+  "Rear cover": {
+   "ring": "FN-348",
+   "count": 1,
+   "stretch_percent": 2.6,
+   "room_mm": [
+    0.665,
+    0.787,
+    0.935
+   ],
+   "squeezed_percent": [
+    34.2,
+    18.6,
+    -3.8
+   ],
+   "push_N_mm": [
+    1.92,
+    0.55,
+    0.0
+   ],
+   "filled_percent": [
+    102,
+    71,
+    49
+   ],
+   "later_mm": -0.042,
+   "measured_percent": -0.5
+  },
+  "Bottom cover": {
+   "ring": "FN-349",
+   "count": 1,
+   "stretch_percent": 1.7,
+   "room_mm": [
+    0.665,
+    0.787,
+    0.935
+   ],
+   "squeezed_percent": [
+    33.8,
+    18.9,
+    -3.2
+   ],
+   "push_N_mm": [
+    1.87,
+    0.57,
+    0.0
+   ],
+   "filled_percent": [
+    103,
+    72,
+    49
+   ],
+   "later_mm": -0.038,
+   "measured_percent": 0.1
+  },
+  "Button lid": {
+   "ring": "FN-350",
+   "count": 1,
+   "stretch_percent": 3.7,
+   "room_mm": [
+    0.665,
+    0.787,
+    0.935
+   ],
+   "squeezed_percent": [
+    35.2,
+    18.6,
+    -4.4
+   ],
+   "push_N_mm": [
+    2.06,
+    0.55,
+    0.0
+   ],
+   "filled_percent": [
+    100,
+    70,
+    48
+   ],
+   "later_mm": -0.045,
+   "measured_percent": -1.1
+  },
+  "Battery lid": {
+   "ring": "FN-360",
+   "count": 1,
+   "stretch_percent": 3.3,
+   "room_mm": [
+    0.665,
+    0.787,
+    0.935
+   ],
+   "squeezed_percent": [
+    28.8,
+    16.3,
+    -4.2
+   ],
+   "push_N_mm": [
+    1.29,
+    0.45,
+    0.0
+   ],
+   "filled_percent": [
+    101,
+    70,
+    48
+   ],
+   "later_mm": -0.044,
+   "measured_percent": -0.9
+  },
+  "Lens cell": {
+   "ring": "FN-345",
+   "count": 2,
+   "stretch_percent": 2.4,
+   "room_mm": [
+    0.63,
+    0.872,
+    0.935
+   ],
+   "squeezed_percent": [
+    40.5,
+    11.0,
+    -3.7
+   ],
+   "push_N_mm": [
+    3.16,
+    0.25,
+    0.0
+   ],
+   "filled_percent": [
+    103,
+    62,
+    47
+   ],
+   "later_mm": -0.041,
+   "measured_percent": -0.4
+  },
+  "Camera cell": {
+   "ring": "FN-347",
+   "count": 2,
+   "stretch_percent": 4.7,
+   "room_mm": [
+    0.715,
+    0.79,
+    0.88
+   ],
+   "squeezed_percent": [
+    31.6,
+    18.3,
+    1.1
+   ],
+   "push_N_mm": [
+    1.56,
+    0.53,
+    0.01
+   ],
+   "filled_percent": [
+    100,
+    74,
+    54
+   ],
+   "later_mm": -0.011,
+   "measured_percent": 4.3
+  },
+  "Battery socket's cap": {
+   "ring": "FN-366",
+   "count": 2,
+   "stretch_percent": 0.7,
+   "room_mm": [
+    0.67,
+    0.785,
+    0.925
+   ],
+   "squeezed_percent": [
+    37.5,
+    21.0,
+    -1.2
+   ],
+   "push_N_mm": [
+    2.52,
+    0.68,
+    0.0
+   ],
+   "filled_percent": [
+    104,
+    73,
+    51
+   ],
+   "later_mm": -0.026,
+   "measured_percent": 2.0
+  },
+  "Camera window": {
+   "ring": "FN-318",
+   "count": 2,
+   "room_mm": [
+    0.63,
+    0.71,
+    0.79
+   ],
+   "squeezed_percent": [
+    41.7,
+    29.0,
+    14.1
+   ],
+   "later_mm": 0.073,
+   "measured_percent": 16.8
+  },
+  "Thermal window": {
+   "ring": "FN-351",
+   "count": 1,
+   "room_mm": [
+    0.72,
+    0.77,
+    0.83
+   ],
+   "squeezed_percent": [
+    33.3,
+    23.0,
+    9.8
+   ],
+   "later_mm": 0.045,
+   "measured_percent": 12.6
+  },
+  "Mount bridge": {
+   "ring": "FN-347",
+   "count": 1,
+   "room_mm": [
+    0.73,
+    0.77,
+    0.82
+   ],
+   "squeezed_percent": [
+    32.4,
+    23.0,
+    10.9
+   ],
+   "later_mm": 0.052,
+   "measured_percent": 13.7
+  },
+  "Key": {
+   "ring": "FN-114",
+   "count": 3,
+   "room_mm": [
+    0.57,
+    0.6,
+    0.63
+   ],
+   "squeezed_percent": [
+    21.9,
+    -3.4,
+    -46.5
+   ],
+   "later_mm": -0.149
+  }
+ },
+ "today_by_chance": {
+  "no_touch_percent": 1.15,
+  "under_5_percent": 34.7,
+  "under_10_percent": 90.9,
+  "median_percent": 6.2
+ },
+ "next": {
+  "Pod cover": {
+   "ring": "FN-344",
+   "count": 2,
+   "stretch_percent": 2.2,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    36.3,
+    25.0,
+    8.3
+   ],
+   "push_N_mm": [
+    2.25,
+    0.91,
+    0.15
+   ],
+   "filled_percent": [
+    99,
+    72,
+    52
+   ],
+   "later_mm": 0.035,
+   "measured_percent": 11.1
+  },
+  "Rear cover": {
+   "ring": "FN-348",
+   "count": 1,
+   "stretch_percent": 2.8,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    36.4,
+    24.9,
+    8.1
+   ],
+   "push_N_mm": [
+    2.28,
+    0.9,
+    0.14
+   ],
+   "filled_percent": [
+    99,
+    72,
+    51
+   ],
+   "later_mm": 0.033,
+   "measured_percent": 10.8
+  },
+  "Bottom cover": {
+   "ring": "FN-349",
+   "count": 1,
+   "stretch_percent": 1.8,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    35.9,
+    24.9,
+    8.5
+   ],
+   "push_N_mm": [
+    2.2,
+    0.9,
+    0.15
+   ],
+   "filled_percent": [
+    100,
+    73,
+    52
+   ],
+   "later_mm": 0.036,
+   "measured_percent": 11.2
+  },
+  "Button lid": {
+   "ring": "FN-350",
+   "count": 1,
+   "stretch_percent": 4.1,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    37.6,
+    25.1,
+    7.5
+   ],
+   "push_N_mm": [
+    2.47,
+    0.91,
+    0.13
+   ],
+   "filled_percent": [
+    97,
+    71,
+    51
+   ],
+   "later_mm": 0.029,
+   "measured_percent": 10.4
+  },
+  "Battery lid": {
+   "ring": "FN-360",
+   "count": 1,
+   "stretch_percent": 3.4,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    30.6,
+    21.5,
+    7.2
+   ],
+   "push_N_mm": [
+    1.46,
+    0.69,
+    0.12
+   ],
+   "filled_percent": [
+    98,
+    72,
+    51
+   ],
+   "later_mm": 0.027,
+   "measured_percent": 9.6
+  },
+  "Lens cell": {
+   "ring": "FN-345",
+   "count": 2,
+   "stretch_percent": 2.7,
+   "room_mm": [
+    0.635,
+    0.762,
+    0.815
+   ],
+   "squeezed_percent": [
+    39.9,
+    22.1,
+    9.5
+   ],
+   "push_N_mm": [
+    3.01,
+    0.73,
+    0.18
+   ],
+   "filled_percent": [
+    99,
+    68,
+    52
+   ],
+   "later_mm": 0.042,
+   "measured_percent": 12.3
+  },
+  "Camera cell": {
+   "ring": "FN-351",
+   "count": 2,
+   "stretch_percent": 5.0,
+   "room_mm": [
+    0.645,
+    0.718,
+    0.805
+   ],
+   "squeezed_percent": [
+    38.2,
+    25.7,
+    9.4
+   ],
+   "push_N_mm": [
+    2.58,
+    0.95,
+    0.18
+   ],
+   "filled_percent": [
+    98,
+    74,
+    55
+   ],
+   "later_mm": 0.041,
+   "measured_percent": 12.3
+  },
+  "Battery socket's cap": {
+   "ring": "FN-366",
+   "count": 2,
+   "stretch_percent": 1.7,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    40.3,
+    26.9,
+    9.0
+   ],
+   "push_N_mm": [
+    3.13,
+    1.05,
+    0.17
+   ],
+   "filled_percent": [
+    100,
+    73,
+    52
+   ],
+   "later_mm": 0.039,
+   "measured_percent": 11.8
+  },
+  "Charging cap": {
+   "ring": "FN-361",
+   "count": 1,
+   "stretch_percent": 0.0,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    41.2,
+    28.0,
+    10.3
+   ],
+   "push_N_mm": [
+    3.42,
+    1.15,
+    0.21
+   ],
+   "filled_percent": [
+    103,
+    75,
+    54
+   ],
+   "later_mm": 0.048,
+   "measured_percent": 13.1
+  },
+  "Camera window": {
+   "ring": "FN-318",
+   "count": 2,
+   "room_mm": [
+    0.76,
+    0.8,
+    0.85
+   ],
+   "squeezed_percent": [
+    29.6,
+    20.0,
+    7.6
+   ],
+   "later_mm": 0.031,
+   "measured_percent": 10.5
+  },
+  "Thermal window": {
+   "ring": "FN-351",
+   "count": 1,
+   "room_mm": [
+    0.69,
+    0.74,
+    0.8
+   ],
+   "squeezed_percent": [
+    36.1,
+    26.0,
+    13.0
+   ],
+   "later_mm": 0.066,
+   "measured_percent": 15.8
+  },
+  "Mount bridge": {
+   "ring": "FN-347",
+   "count": 1,
+   "room_mm": [
+    0.69,
+    0.73,
+    0.78
+   ],
+   "squeezed_percent": [
+    36.1,
+    27.0,
+    15.2
+   ],
+   "later_mm": 0.08,
+   "measured_percent": 17.9
+  },
+  "Key": {
+   "ring": "FN-114",
+   "count": 3,
+   "room_mm": [
+    0.57,
+    0.6,
+    0.63
+   ],
+   "squeezed_percent": [
+    36.7,
+    25.0,
+    10.0
+   ],
+   "later_mm": 0.035
+  },
+  "Cable boot": {
+   "ring": "FN-109",
+   "count": 4,
+   "room_mm": [
+    0.62,
+    0.67,
+    0.73
+   ],
+   "squeezed_percent": [
+    38.0,
+    25.6,
+    8.7
+   ],
+   "later_mm": 0.033
+  }
+ },
+ "next_by_chance": {
+  "no_touch_percent": 0.0,
+  "under_5_percent": 0.0,
+  "under_10_percent": 0.0,
+  "median_percent": 16.1
+ },
+ "wall_mm_for_1_N_mm": {
+  "Pod cover": 0.018,
+  "Rear cover": 0.016,
+  "Bottom cover": 0.021,
+  "Button lid": 0.008,
+  "Battery lid": 0.066
+ }
+}

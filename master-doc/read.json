@@ -22,7 +22,7 @@
   },
   "docs/mechanical.md#Making the parts": {
    "on": "2026-12-26",
-   "version": "3b4e1a8fb0317832"
+   "version": "23f402f1785200fa"
   },
   "docs/mechanical.md#On the helmet": {
    "on": "2026-12-26",
@@ -54,7 +54,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-26",
-   "version": "62f668e453c520d8"
+   "version": "03d6a04c851ab12a"
   }
  },
  "02": {
@@ -110,7 +110,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "2ee1319f4a51870f"
+   "version": "4a628a453ecf33b2"
   },
   "docs/requirements.md#Mechanical": {
    "on": "2026-12-26",
@@ -136,7 +136,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "2ee1319f4a51870f"
+   "version": "4a628a453ecf33b2"
   },
   "docs/power.md": {
    "on": "2026-12-26",
@@ -222,7 +222,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-26",
-   "version": "e1bf97f3738c2570"
+   "version": "4d1162c7b2ae94c1"
   },
   "docs/firmware.md": {
    "on": "2026-12-26",
@@ -294,13 +294,17 @@
   }
  },
  "08": {
+  "docs/mechanical.md#Does every screw clamp?": {
+   "on": "2026-12-26",
+   "version": "75b355e6ce99a50c"
+  },
   "docs/requirements.md#Toughness": {
    "on": "2026-12-26",
    "version": "d65573ec82e4e4ff"
   },
   "docs/toughness.md": {
    "on": "2026-12-26",
-   "version": "62f668e453c520d8"
+   "version": "03d6a04c851ab12a"
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-26",
@@ -312,7 +316,7 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-26",
-   "version": "0a967b2ccc6fa521"
+   "version": "56cf45145584db79"
   },
   "mechanical/strength/results.json": {
    "on": "2026-12-26",
@@ -340,7 +344,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-26",
-   "version": "e1bf97f3738c2570"
+   "version": "4d1162c7b2ae94c1"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-26",
@@ -378,7 +382,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "2ee1319f4a51870f"
+   "version": "4a628a453ecf33b2"
   },
   "docs/picture-path.md": {
    "on": "2026-12-26",
@@ -390,7 +394,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-26",
-   "version": "62f668e453c520d8"
+   "version": "03d6a04c851ab12a"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-26",
@@ -418,13 +422,13 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-26",
-   "version": "0a967b2ccc6fa521"
+   "version": "56cf45145584db79"
   }
  },
  "12": {
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "2ee1319f4a51870f"
+   "version": "4a628a453ecf33b2"
   },
   "docs/power.md": {
    "on": "2026-12-26",
@@ -450,11 +454,11 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "2ee1319f4a51870f"
+   "version": "4a628a453ecf33b2"
   },
   "docs/roadmap.md": {
    "on": "2026-12-26",
-   "version": "60f7304791509c16"
+   "version": "4db0a24a6598ed87"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-26",
@@ -478,7 +482,7 @@
   },
   "mechanical/parts/README.md": {
    "on": "2026-12-26",
-   "version": "1b1f127a0bf58ddf"
+   "version": "a47732ec524610a6"
   },
   "order/README.md": {
    "on": "2026-12-26",
@@ -508,7 +512,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-26",
-   "version": "60f7304791509c16"
+   "version": "4db0a24a6598ed87"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-26",
@@ -550,7 +554,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-26",
-   "version": "62f668e453c520d8"
+   "version": "03d6a04c851ab12a"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-26",
@@ -564,7 +568,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-26",
-   "version": "e1bf97f3738c2570"
+   "version": "4d1162c7b2ae94c1"
   },
   "docs/evening.md": {
    "on": "2026-12-26",
@@ -576,7 +580,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-26",
-   "version": "60f7304791509c16"
+   "version": "4db0a24a6598ed87"
   }
  },
  "A": {},
@@ -613,7 +617,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-26",
-   "version": "2ee1319f4a51870f"
+   "version": "4a628a453ecf33b2"
   },
   "docs/processing.md": {
    "on": "2026-12-26",

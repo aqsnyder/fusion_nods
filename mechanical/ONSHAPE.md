@@ -175,6 +175,15 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   board's, and TG-A6200 of 1 mm for the core. Then bring the lists at the top of `strength/pads.py` up to date, and give the two pads 3.5 W/mK in `heat/heat.py`.
 - **Posts that touch board A only on bare rings** (D-118, [why](../docs/boards.md#where-the-boards-ground-meets-the-housing)): the posts of the housing and the bosses of the bottom cover end 3.8 mm wide for the last 0.3 mm, and the
   webs that tie the posts to the walls end there too. The shoulder of each camera cell and the face of the housing that it rests on stay bare, like the posts.
+- **Seals that stay squeezed** (D-120, [why](../docs/toughness.md#how-hard-the-seals-are-squeezed)). All sizes in mm:
+  - Every groove round a cover or a round nose 0.70 deep below the wall that its ring seals on, and 1.40 wide, the metal beside it 0.03 below that wall. On the drawings: openings +0.04/0, floors of the grooves 0/-0.04, the metal beside them
+    0/-0.03. Between two faces 0.72 deep, at the cameras' windows 0.79. The edge over which a ring goes in is rounded by 0.5.
+  - Keys FN-114: rim 0.45 thick, with a round bead 0.35 high, in the recess of 0.60. Boots FN-109: flange 0.50, bead 0.40. Their frames FN-128, 2.1 thick, stand on the metal with both ends and hold the flange in a slot 0.65 deep.
+  - Charging cap FN-135: 19 wide. It closes over a groove of 16.0 at the root of the spout, with a ring 16 x 1, and stops on the spout's end.
+  - Then `NEXT_PLUGS` and `NEXT_FACES` in `strength/squeeze.py` take the place of `PLUGS` and `FACES`, with the drawings' numbers in front.
+- **Screws that clamp** (D-121, [why](../docs/mechanical.md#does-every-screw-clamp)). M1.6 x 3 countersunk in all covers, the key plate and the frames of the boots, M2 x 6 in the battery lid, M2 x 4 on boards A and E, sealing screws of 9.5 and
+  4 mm, +0/-0.3. Threads 5.4 deep for the pod carrier, whose front feet get as thick as the rear ones, 2.95 for the screens, 2.5 for the key plate. The cameras' nut FN-122 is hollow where it would touch the camera's tube.
+  The drawings say how far a drill's point may go below a blind hole.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.
