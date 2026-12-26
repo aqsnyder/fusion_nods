@@ -174,8 +174,8 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.
   - Two low ribs inside each pod's cover FN-102, over the connectors J1 and J2 of board D, and a strip of silicone rubber, 1 mm thick, on each. The strips also keep the plugs from coming out.
-  - A wall in the battery tray FN-131 under the cells. Between their insulating board, z -27.35, and board E, z -29.6, there is room for 1.7 mm. That alone bends under 284 g of cells, so it needs ribs beside the board. Above
-    the cells a sheet of silicone foam, 3.2 mm squeezed to 1.85.
+  - Ledges along the floor of the battery tray FN-131 and the roof of its lid FN-132, at both ends of the cells, 3.6 mm high: they bear the rim of each cell and stay off its plus pole. The thin floor alone would bend, so
+    the lower ones stand on ribs to the end wall, past the fuse and the transistors on board E's back. Between the cells and the upper end wall a strip of silicone foam, 3.2 mm squeezed to 2.1.
   - Four screws M1.6 x 0.35 from the rear cover FN-112 into the core's back, once FLIR's drawing shows where (Q-28).
 - **The thermal core's frame** isn't joined to the housing: it touches anodised faces, soft pads and an O-ring. FLIR wants its magnesium on the chassis, against radio (section 4.2 of its
   [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)). A ring of wire under one of its four rear screws would do, to a spot of bare metal on the rear cover (Q-85).
