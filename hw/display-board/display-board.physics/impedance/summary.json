@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:39:22Z",
+ "generated": "2026-12-26T10:37:29Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122",
+  "sha256": "a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "display-board.physics.toml",
   "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics impedance display-board.kicad_pcb",
+ "command": "kicad-physics all display-board.kicad_pcb",
  "check": "impedance",
  "solver": "kicad-physics 2D field solver (finite differences on three grids, carried to the limit)",
  "status": "ok",
@@ -5265,7 +5265,7 @@
   }
  ],
  "impedance_since": {
-  "record": "2026-12-25T22:24:55Z",
+  "record": "2026-12-26T09:29:36Z",
   "board_changed": true,
   "impedance": [
    {

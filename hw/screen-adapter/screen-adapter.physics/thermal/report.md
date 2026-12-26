@@ -8,9 +8,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 |---|---|---|---|---|---|---|
 | White picture without end, on the bench at 30 C | 30 | 0.0867 | 38.0 | 8.0 | U2 on F.Cu | ok |
 
-Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
-
-- White picture without end, on the bench at 30 C: hottest 38.0 °C, was 38.1
+No heat case has moved since the record of 2026-12-26 08:55 UTC (the board file has changed since).
 
 ## White picture without end, on the bench at 30 C
 
@@ -24,7 +22,7 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 | Air | 30 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 38.0 °C, 8.0 K over the air, on F.Cu at (149.0, 98.5) mm, by `U2:4` |
 | Heat leaves by | the top face 0.0436 W, the bottom face 0.0431 W |
-| Grid | 0.5 mm, 29561 nodes; on a 1 mm grid the hottest point is at 37.9 °C (-0.4 % of the rise) |
+| Grid | 0.5 mm, 29608 nodes; on a 1 mm grid the hottest point is at 37.9 °C (-0.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -71,14 +69,14 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d13fe00b6627ddf84bb0bb7946c6b244bab29a4e2c6914fa112f0d3ae9d6756c` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
-| Command | `kicad-physics thermal screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 20:41:35 UTC |
+| Command | `kicad-physics all screen-adapter.kicad_pcb` |
+| Run at | 2026-12-26 10:20:32 UTC |
 
 ## Reader notes
 

@@ -362,8 +362,8 @@ def converters(bd):
     # buck: U2 with C10 across pins 3 and 1, L1 beyond
     bd.track(n('U2.2'), [at('U2.2'), (10.6, 13.5), at('L1.1')], 0.3)
     pour(bd, 'GND', [(8.3, 13.83), (10.42, 13.83), (10.42, 14.85), (8.6, 14.85), (8.3, 14.4)], 'buck ground')
-    vias('GND', (9.0, 14.6), (9.7, 14.6))
-    pour(bd, '+1V8', [(12.5, 14.7), (12.5, 11.4), (13.5, 11.4), (13.5, 13.6), (13.1, 14.7)], 'buck output')
+    vias('GND', (8.68, 14.5), (9.22, 14.56), (9.22, 14.06))                                 # beside the pads of U2 and C10, not in them
+    pour(bd, '+1V8', [(12.5, 14.7), (12.5, 11.4), (13.5, 11.4), (13.5, 12.6), (13.3, 13.0), (13.3, 13.7), (13.1, 14.7)], 'buck output')    # 1.88 mm from H4's middle
     # inverter: U7 with its three capacitors in a column, each beside its pin
     x3 = at('U7.3')[0]
     x4 = x3 + 0.2
@@ -390,6 +390,12 @@ def converters(bd):
         bd.track('+5V', [(x, y), at(key)], 0.25)
         vias('+5V', (x, y))
     bd.track('GND', [at('U4.5'), at('U4.7')], 0.3)
+    # the strap R30 stands between two capacitors, with no room for a via beside its pads: its 1.8 V leaves above them
+    x, y = at('R30.1')
+    bd.track('+1V8', [(x, y), (x, 2.5), (9.4, 2.5), (9.5, 2.6)], 0.2)
+    vias('+1V8', (9.5, 2.6))
+    bd.track('GND', [at('C43.2'), (10.2, 2.57)], 0.25)
+    vias('GND', (10.2, 2.57))
 
 
 # right of the DSI pairs, stepping back beside J1, where the last lane runs furthest right, with the right leg; then a narrow way below J1 to
@@ -595,6 +601,7 @@ def write_route_input(bd, work, poly):
     name = lambda n: n.replace(' ', '~') or '-'                                             # noqa: E731
     for layers, box, net, _ in cu.pads:
         rows.append('block %s %d 0.15 %.4f %.4f %.4f %.4f' % ((name(net), 7 if len(layers) > 2 else mask(layers)) + box))
+    rows += L.no_via_in_pads(board)
     for Ly, ax, ay, bx, by, hw, net in cu.tracks:
         rows.append('seg %s %d 0.15 %.4f %.4f %.4f %.4f %.4f' % (name(net), MASK[Ly], ax, ay, bx, by, hw))
     for vx, vy, vr, net in cu.vias:
@@ -606,10 +613,11 @@ def write_route_input(bd, work, poly):
     rows += ['block - 7 0.3 %.4f %.4f %.4f %.4f' % b for b in strips(poly, False)]
     for x1, y0, y1 in ((3.7, -3.8, 3.0), (4.0, 3.0, 12.2)):                                 # nothing cuts the ground under the pairs
         rows.append('block - 2 0 -7.2 %g %g %g' % (y0, x1, y1))
-    rows.append('block - 2 0 -7.7 12.5 4.3 13.2')                                           # nor the way of +5V to the left leg
+    rows.append('block - 2 0 -11 12.5 4.3 13.2')                                            # nor the way of +5V to the left leg and into it,
+    rows.append('block - 2 0 4.0 11.7 6.0 13.2')                                            # nor what joins that to a via in the right one
     for ref in ('H1', 'H2', 'H3', 'H4'):                                                    # screw heads and posts
         x, y = PLACE[ref][:2]
-        rows.append('seg GND 5 -1 %g %g %g %g 1.75' % (x, y, x, y))
+        rows.append('seg GND 5 -1 %g %g %g %g 1.85' % (x, y, x, y))                         # as far as a screw off centre takes them
     with open(os.path.join(work, 'route.in'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out + rows) + '\n')
 
@@ -642,45 +650,6 @@ def island_vias(board, bd):
     return made, left
 
 
-def one_hole(rows):
-    """The router's answer, with one hole where it changed layer twice within a few tenths of a millimetre: the fab wants 0.28 mm between two holes,
-    and a hole reaches every layer anyway. The short way between the two moves to the layer that the dropped one led to."""
-    at = lambda k, i: (round(float(k[i]), 3), round(float(k[i + 1]), 3))                     # noqa: E731
-    ends = lambda k: (at(k, 4), at(k, 6))                                                   # noqa: E731
-
-    def hop(a):
-        """The tracks from this via to one that stands too close, all on one layer."""
-        here, net = at(a, 2), [k for k in rows if k[1] == a[1]]
-        holes = {at(k, 2) for k in net if k[0] == 'via'} - {here}
-        for layer in '012':
-            line, p = [], here
-            while len(line) < 8:
-                step = [k for k in net if k[0] == 'track' and k[2] == layer and k not in line and p in ends(k)]
-                if len(step) != 1:
-                    break
-                line += step
-                p = next(q for q in ends(step[0]) if q != p)
-                if p in holes:
-                    if math.dist(p, here) < 0.28 + HOLE:
-                        return line
-                    break
-        return []
-
-    again = True
-    while again:
-        again = False
-        for a in [k for k in rows if k[0] == 'via']:
-            line = hop(a)
-            rest = {k[2] for k in rows if k[0] == 'track' and k[1] == a[1] and at(a, 2) in ends(k) and k not in line}
-            if line and len(rest) == 1:
-                for k in line:
-                    k[2] = min(rest)
-                rows.remove(a)
-                again = True
-                break
-    return rows
-
-
 def idle_vias(board):
     """Takes out the vias drawn by hand for a line that the router then led on the layer it was on."""
     for v in [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() not in PLANES]:
@@ -701,7 +670,7 @@ def finish(work):
     bd = L.Board(board)
     outline(bd, draw=False)
     left = []
-    for k in one_hole([[w.replace('~', ' ') for w in ln.split()] for ln in open(os.path.join(work, 'route.out'), encoding='utf-8')]):
+    for k in L.one_hole([[w.replace('~', ' ') for w in ln.split()] for ln in open(os.path.join(work, 'route.out'), encoding='utf-8')]):
         if k[0] == 'track':
             x0, y0, x1, y1 = map(float, k[4:8])
             bd.track(k[1], [(x0, y0), (x1, y1)], float(k[3]), LAYERS[int(k[2])], locked=False)
@@ -710,6 +679,7 @@ def finish(work):
         else:
             left.append(k[1])
     idle_vias(board)
+    L.into_test_points(board, bd)
     n = L.plane_vias(board, PLANES)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     more, bare = island_vias(board, bd)

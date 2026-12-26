@@ -4,7 +4,7 @@
 
 The self-test checks the reader, not the board: every other check works from the copper the reader finds, so a net it sees in pieces would give wrong results. Pads, tracks, vias, pours and copper drawn as graphics are compared as exact shapes.
 
-The same nets read as one piece as in the record of 2026-12-25 06:17 UTC (the board file has changed since).
+The same nets read as one piece as in the record of 2026-12-26 08:55 UTC (the board file has changed since).
 
 ![All the copper the reader found, layer by layer](copper.png)
 
@@ -13,9 +13,9 @@ The same nets read as one piece as in the record of 2026-12-25 06:17 UTC (the bo
 |  |  |
 |---|---|
 | Pads | 162 |
-| Track segments | 459 |
-| Vias | 95 |
-| Filled pour outlines | 26 |
+| Track segments | 440 |
+| Vias | 97 |
+| Filled pour outlines | 24 |
 | Copper shapes drawn as graphics | 0 |
 | Pieces of copper with no pad on them | 0 |
 | Compared with KiCad's DRC report | no |
@@ -29,10 +29,10 @@ The same nets read as one piece as in the record of 2026-12-25 06:17 UTC (the bo
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d13fe00b6627ddf84bb0bb7946c6b244bab29a4e2c6914fa112f0d3ae9d6756c` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics selftest screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 20:41:53 UTC |
+| Command | `kicad-physics all screen-adapter.kicad_pcb` |
+| Run at | 2026-12-26 10:20:32 UTC |

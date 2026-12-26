@@ -17,7 +17,7 @@ before a Boson+ is connected (D-5, THM-4).
 | Layers | L1 parts and signals, L2 solid ground, L3 supply planes in ground, L4 signals, J2 and the core's decoupling |
 | Fab | [JLCPCB's JLC04161H-7628](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias at J1, 0.6/0.3 mm elsewhere. Also passes `pcbway-standard` |
 | Parts | 104, all with `MPN` and `Manufacturer`; 0402 passives, one 0.4 mm pitch connector (J1), one 1.5 mm DFN (U1) |
-| Checks (2026-12-25) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. `fab.py verify` and `check` pass |
+| Checks (2026-12-26) | ERC 0. DRC 0 errors and 0 warnings with schematic parity. 58 of its 61 labels were 0.8 mm high, too small for JLCPCB; now they are 1.0. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad ([`holes.py`](../tools/holes.py)) |
 | kicad-physics, [records](thermal-adapter.physics) | Buck hot loops 1.3 and 1.5 nH (limit 3). While the core's shutter moves (1.03 A) the host's 5 V loses 68 mV on its way across the board, the core's 3.3 V 12 mV behind its ferrite bead, every other supply at most 9 mV. 0.48 W, 85 °C at U1 in air of 30 °C. USB pair 92 Ω |
 | kicad-spice, [records](thermal-adapter.spice) | Every limit met on TI's own models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 78 parts, 32 part numbers |

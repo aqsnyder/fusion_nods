@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:41:35Z",
+ "generated": "2026-12-26T10:20:32Z",
  "board": {
   "file": "screen-adapter.kicad_pcb",
-  "sha256": "1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9",
+  "sha256": "d13fe00b6627ddf84bb0bb7946c6b244bab29a4e2c6914fa112f0d3ae9d6756c",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "screen-adapter.physics.toml",
   "sha256": "ae78d138ea3c23b1ac20e36b24c88865f658cd2ea3fc25d26e5652c886f0616b"
  },
- "command": "kicad-physics thermal screen-adapter.kicad_pcb",
+ "command": "kicad-physics all screen-adapter.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -31,7 +31,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.5,
-   "nodes": 29561,
+   "nodes": 29608,
    "heat_W": 0.08665,
    "parts_W": 0.075,
    "hottest_C": 37.95,
@@ -43,8 +43,8 @@
     "near": "U2",
     "pad": "U2:4"
    },
-   "out_top_W": 0.04358,
-   "out_bottom_W": 0.04307,
+   "out_top_W": 0.04357,
+   "out_bottom_W": 0.04308,
    "copper_W": 0.01164,
    "rails": [
     {
@@ -152,21 +152,21 @@
    "mesh_check": {
     "mesh_mm": 1.0,
     "hottest_C": 37.92,
-    "moved_pct": -0.4
+    "moved_pct": -0.3
    },
    "notes": [],
    "plot": "heat1_White_picture_without_end__on_the_bench_at_30_C.png"
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T06:16:47Z",
+  "record": "2026-12-26T08:55:46Z",
   "board_changed": true,
   "heat": [
    {
     "name": "White picture without end, on the bench at 30 C",
-    "change": "moved",
-    "was_hottest_C": 38.13,
-    "was_rise_K": 8.13,
+    "change": "same",
+    "was_hottest_C": 37.95,
+    "was_rise_K": 7.95,
     "was_status": "ok"
    }
   ],

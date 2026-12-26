@@ -7,8 +7,10 @@ usage, from the repository root:
 
 A head or a post bears on the highest thing under it. Solder mask on a pour stands some 20 um above a bare pad beside it. So a head
 that is wider than its pad's opening in the mask rests on lacquer and grounds nothing; and where a supply runs under it, that lacquer
-is all that keeps the supply off the housing. No rule check asks for either: to KiCad a screw has no width. It does keep parts away,
-by the courtyards of the holes.
+is all that keeps the supply off the housing. No rule check asks for either: to KiCad a screw has no width. Nor does a screw sit in
+the middle of its hole: the thinnest one in the widest hole may stand 0.17 mm off (M1.6, plated), and no other net may lie where a head
+or a post gets to with that. Left out is that the fab may set the hole itself 0.075 mm beside its place. By that about one screw in 4,000
+would bring a post over the next line on board F, and one in 60,000 a head to the next pad on board D, by a few hundredths of a millimetre.
 
 BOARDS says what is meant (D-118, docs/boards.md, "Where the boards' ground meets the housing"):
   ground   joined to the housing: bare ground all round the hole, no mask on copper under the head, no other net under any metal
@@ -28,6 +30,9 @@ import boardgeom  # noqa: E402
 import schdraw  # noqa: E402
 
 HEAD = {1.7: 1.6, 2.2: 2.0, 3.2: 2.8}      # radius of a pan head by the width of its hole: M1.6, M2, M3 (ISO 7045)
+THIN = {1.7: 1.496, 2.2: 1.886, 3.2: 2.874}   # the thinnest of these screws (ISO 965, 6g)
+WIDER = {'thru_hole': 0.13, 'np_thru_hole': 0.2}   # mm, how much wider JLCPCB may make a plated and a plain hole (of plain ones its page names only slots)
+BESIDE = 0.09                              # mm, what JLCPCB asks for between an opening in the mask and other copper
 FACES = {'front': 'F', 'back': 'B'}
 # what is meant, and where a post is wider than the head: its radius by the width of the hole, from the model
 BOARDS = {
@@ -39,7 +44,7 @@ BOARDS = {
     'thermal-adapter': ('clear', {}),
     'screen-adapter': ('clear', {}),
 }
-STEP, FURTHER = 0.1, 1.0                   # the grid that is looked at, and how far beyond the metal the nearest other net is looked for, mm
+STEP = 0.1                                 # mm, the grid of points that is looked at under a head
 
 
 def number(node, key, default=0.0):
@@ -60,6 +65,7 @@ class Hole:
             ring = (0.0, min(size) / 2)
             if drill:
                 self.width = min(drill)
+                self.play = (self.width + WIDER[pad[2]] - THIN[self.width]) / 2       # how far off its middle a screw may stand
                 if len(drill) > 1:                             # a slot: from its middle to the middle of its round end
                     end = part.place(((drill[0] - min(drill)) / 2, (drill[1] - min(drill)) / 2))
                     self.reach = (end[0] - part.x, end[1] - part.y)
@@ -87,6 +93,16 @@ class Hole:
         return math.hypot(px - t * rx, py - t * ry)
 
 
+def pad_outline(part, pad):
+    """A pad as the rectangle between the middles of its rounded corners, and the radius of those."""
+    at, (w, h) = [float(v) for v in schdraw.first(pad, 'at')[1:]], (float(v) for v in schdraw.first(pad, 'size')[1:3])
+    r = min(w, h) * {'circle': 0.5, 'oval': 0.5, 'roundrect': number(pad, 'roundrect_rratio')}.get(str(pad[3]), 0.0)
+    x, y = part.place(at[:2])
+    turn = math.radians(at[2] if len(at) > 2 else 0.0)
+    corners = [(a * (w / 2 - r), b * (h / 2 - r)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    return [(x + a * math.cos(turn) + b * math.sin(turn), y - a * math.sin(turn) + b * math.cos(turn)) for a, b in corners], r
+
+
 def stretches(outline, rows):
     """{row: [(x, x)]}: what of each level row lies inside an outline. Holes that KiCad joins to the rim by a slit cancel out."""
     out, low, high = {}, rows[0], rows[-1]
@@ -100,18 +116,27 @@ def stretches(outline, rows):
 
 
 def read(board):
-    """(holes, {face: [(net, outline)]} of the pours, {face: [(net, from, to, width)]} of tracks and vias)."""
+    """(holes, {face: [(net, outline, 0)]} of the pours, {face: [(net, from, to, width)]} of tracks and vias, {face: [(net, outline, how far the
+    copper goes beyond it)]} of the other parts' pads)."""
     text = (HW / board / (board + '.kicad_pcb')).read_text(encoding='utf-8')
     margin = float((re.search(r'\(pad_to_mask_clearance ([-\d.]+)\)', text) or ['', '0'])[1])
-    holes, pours, lines = [], {f: [] for f in FACES}, {f: [] for f in FACES}
+    holes, pours, lines, pads = [], {f: [] for f in FACES}, {f: [] for f in FACES}, {f: [] for f in FACES}
     for block in re.split(r'\n\t(?=\()', text):
         if block.startswith('(footprint') and re.search(r'"Reference" "H\d+"', block):
             holes.append(Hole(schdraw.parse(block), margin))
+        elif block.startswith('(footprint'):
+            node = schdraw.parse(block)
+            part = boardgeom.Footprint(node)
+            for pad in schdraw.find(node, 'pad'):
+                net, layers = schdraw.first(pad, 'net'), {str(v) for v in schdraw.first(pad, 'layers')[1:]}
+                for face, letter in FACES.items():
+                    if net and {'*.Cu', letter + '.Cu'} & layers:
+                        pads[face].append((net[-1], *pad_outline(part, pad)))
         elif block.startswith('(zone'):
             net = re.search(r'\(net "([^"]*)"\)', block)
             for face, letter in FACES.items():
                 for fill in re.findall(r'\(filled_polygon\s*\(layer "%s\.Cu"\)(.*?)\n\t\t\)' % letter, block, re.S):
-                    pours[face].append((net[1], [(float(x), float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', fill)]))
+                    pours[face].append((net[1], [(float(x), float(y)) for x, y in re.findall(r'\(xy ([-\d.]+) ([-\d.]+)\)', fill)], 0.0))
         elif block.startswith(('(segment', '(arc', '(via')):
             node = schdraw.parse(block)
             net = schdraw.first(node, 'net')[-1]
@@ -123,7 +148,7 @@ def read(board):
                     points = [tuple(float(v) for v in schdraw.first(node, k)[1:3]) for k in ('start', 'mid', 'end') if schdraw.first(node, k)]
                     points = boardgeom.arc_points(*points) if len(points) == 3 else points
                     lines[face] += [(net, a, b, number(node, 'width')) for a, b in zip(points, points[1:])]
-    return sorted(holes, key=lambda h: int(h.ref[1:])), pours, lines
+    return sorted(holes, key=lambda h: int(h.ref[1:])), pours, lines, pads
 
 
 def beside(p, a, b):
@@ -133,12 +158,21 @@ def beside(p, a, b):
     return math.dist(p, (a[0] + t * dx, a[1] + t * dy))
 
 
+def others(hole, pours, lines, pads):
+    """[(distance from the hole's middle, net)] of all copper on a face that isn't ground, the nearest first."""
+    ends = [tuple(a + k * b for a, b in zip(hole.at, hole.reach)) for k in (-1, 1)]
+    gap = lambda a, b: min(beside(ends[0], a, b), beside(ends[1], a, b), beside(a, *ends), beside(b, *ends))       # noqa: E731
+    out = [(gap(a, b) - w / 2, net) for net, a, b, w in lines if net != 'GND']
+    out += [(min(gap(a, b) for a, b in zip(outline, outline[1:] + outline[:1])) - r, net) for net, outline, r in pours + pads if net != 'GND']
+    return sorted(out)
+
+
 def round_a_hole(hole, face, pours, lines, wide):
     """What lies round a hole on one face, as far as wide, at the points of a grid: [(distance from the hole's middle, direction,
     net or None, bare?)]."""
     count = math.ceil((wide + math.hypot(*hole.reach)) / STEP)
     rows = [round(hole.at[1] + (k + 0.5) * STEP, 4) for k in range(-count, count)]
-    fills = [(net, inside) for net, outline in pours if (inside := stretches(outline, rows))]
+    fills = [(net, inside) for net, outline, _ in pours if (inside := stretches(outline, rows))]
     ways = [(net, a, b, w / 2) for net, a, b, w in lines if beside(hole.at, a, b) < count * STEP * 1.5 + w / 2]
     out = []
     for y in rows:
@@ -154,26 +188,31 @@ def round_a_hole(hole, face, pours, lines, wide):
 
 
 def look(board):
-    """[(hole's name, face, radius of the metal, nearest other net as (distance, name) or None, [what isn't as meant])]."""
+    """[(hole's name, face, how far from its middle metal can get, nearest other net as (distance, name), [what isn't as meant])]."""
     meant, posts = BOARDS[board]
-    holes, pours, lines = read(board)
+    holes, pours, lines, pads = read(board)
     out = []
     for hole in holes:
         head = HEAD[hole.width]
         for face in FACES:
-            metal = max(head, posts.get(face, {}).get(hole.width, 0.0))
-            found = round_a_hole(hole, face, pours[face], lines[face], metal + FURTHER)
-            others = sorted((d, n) for d, _, n, _ in found if n and n != 'GND')
-            wrong = ['%s under the metal' % ' and '.join(sorted({n for d, n in others if d <= metal}))] if others and others[0][0] <= metal else []
-            if meant == 'free' and any(d <= metal and n == 'GND' for d, _, n, _ in found):
-                wrong.append('ground under the metal')
+            metal = max(head, posts.get(face, {}).get(hole.width, 0.0)) + hole.play
+            found = round_a_hole(hole, face, pours[face], lines[face], metal)
+            near = others(hole, pours[face], lines[face], pads[face])
+            opening = max((high for _, high in hole.open[face]), default=0.0)
+            wrong = []
+            if near[0][0] < metal:
+                wrong.append('%s where metal can get to' % ' and '.join(sorted({n for d, n in near if d < metal})))
+            elif near[0][0] < opening + BESIDE:
+                wrong.append('%s %.2f mm beside the opening in the mask' % (near[0][1], near[0][0] - opening))
+            if meant == 'free' and any(n == 'GND' for _, _, n, _ in found):
+                wrong.append('ground where metal can get to')
             if meant == 'ground':
                 mask = [d for d, _, n, bare in found if d <= head and n and not bare]
                 if mask:
                     wrong.append('the head rests on solder mask from %.1f mm on' % min(mask))
                 if len({int(18 * (way / math.pi + 1)) % 36 for d, way, n, bare in found if d <= head and n == 'GND' and bare}) < 36:
                     wrong.append('no bare ground all round')
-            out.append((hole.ref, face, metal, others[0] if others else None, wrong))
+            out.append((hole.ref, face, metal, near[0], wrong))
     return out
 
 
@@ -197,7 +236,7 @@ def main():
     for board, (meant, _) in BOARDS.items():
         print('%s, meant: %s' % (board, meant))
         for ref, face, metal, other, wrong in look(board):
-            print('  %s %-5s  metal out to %.2f mm, %s%s' % (ref, face, metal, 'next other net %s at %.2f' % other[::-1] if other else 'no other net near', ''.join('  ! ' + w for w in wrong)))
+            print('  %s %-5s  metal out to %.2f mm, next other net %s at %.2f%s' % (ref, face, metal, *other[::-1], ''.join('  ! ' + w for w in wrong)))
             bad = bad or bool(wrong) and meant != 'later'
     return bad
 

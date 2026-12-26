@@ -4,11 +4,11 @@
 
 usage (from the repository root, inside the KiCad 10 container or any machine with pcbnew; see README.md):
     python3 hw/ui-board/gen/layout.py build  WORK     # footprints, outline, planes, power copper; WORK/route.in
-    g++ -O2 -o WORK/route hw/ui-board/gen/route.cpp && WORK/route < WORK/route.in > WORK/route.out
+    g++ -O2 -o WORK/route hw/display-board/gen/route.cpp && WORK/route 8 1.2 20 < WORK/route.in > WORK/route.out
     python3 hw/ui-board/gen/layout.py finish WORK     # read WORK/route.out, fill, save
 
 Drawn here: the outline, every placement, the planes, the battery path, both converters and the LED paths. The
-router (route.cpp) draws the logic. Change a table here and run all three steps again; do not move parts in the board
+router (board D's route.cpp) draws the logic. Change a table here and run all three steps again; do not move parts in the board
 editor, the next run would put them back.
 
 Frame: millimetres, seen from the wearer's left, which is the button side (F.Cu). x to the right (the rear of the
@@ -36,6 +36,7 @@ UUID_NS = uuid.UUID('b8b1a3f0-91d5-4c0b-8f0e-2f5f0f0c6d11')
 MM = pcbnew.FromMM
 ORIGIN = (140.0, 100.0)
 F, B, IN1, IN2 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu
+LETTERS = 0.8, 1.0                                 # mm, how wide and how high a label is printed: JLCPCB asks for 1.0 and a stroke of 0.15
 
 # ---------------------------------------------------------------- the board (mechanical/ecad/ui-board_*)
 XL, XR, YT, YB = -12.8, 12.8, -11.55, 11.55
@@ -218,12 +219,12 @@ class Board:
         s.SetWidth(MM(width))
         self.b.Add(s)
 
-    def text(self, s, x, y, layer=pcbnew.F_SilkS, size=0.8, thick=0.15, rot=0, justify='center'):
+    def text(self, s, x, y, layer=pcbnew.F_SilkS, size=None, thick=0.15, rot=0, justify='center'):
         t = pcbnew.PCB_TEXT(self.b)
         t.SetText(s)
         t.SetPosition(V(x, y))
         t.SetLayer(layer)
-        t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+        t.SetTextSize(pcbnew.VECTOR2I(*(MM(q) for q in ((size, size) if size else LETTERS))))
         t.SetTextThickness(MM(thick))
         t.SetTextAngleDegrees(rot)
         if layer in (pcbnew.B_SilkS, pcbnew.B_Fab, pcbnew.B_Cu):
@@ -285,7 +286,7 @@ def make_footprint(bd, comp, libs):
         if n:
             p.SetNet(bd.net(n))
     ref = fp.Reference()
-    ref.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
+    ref.SetTextSize(pcbnew.VECTOR2I(*map(MM, LETTERS)))
     ref.SetTextThickness(MM(0.15))
     prefix = re.match(r'[A-Z]+', comp['ref']).group(0)
     if prefix not in SHOW_REF:
@@ -394,10 +395,10 @@ def converter(bd, d, u, cin, cinhf, cboot, cout, rs, l, pre):
     vin, sw, boot = at(u + '.4'), at(u + '.5'), at(u + '.6')
     gnd, fb = at(u + '.3'), at(u + '.1')
     # hot loop: input capacitors across VIN and GND, both beside the driver
-    box('+BATT', 10.62, -3.65, 11.85, vin[1] + 0.3, pre + ' supply in')
+    box('+BATT', 10.62, -3.65, 11.97, vin[1] + 0.3, pre + ' supply in')
     box('GND', 7.6, -3.65, 10.08, gnd[1] + 0.3, pre + ' input ground')
     for y in (-3.35, -2.7, -2.05, -1.4):
-        via('+BATT', 11.55, y, 0.5, 0.2)
+        via('+BATT', 11.68, y, 0.5, 0.2)                 # 0.1 mm beside the capacitor's pad, so that no solder runs into them
     for y in (-3.3, -2.5, -1.9, -1.3, -0.7):
         via('GND', 7.95, y, 0.5, 0.2)
     # switch node to the inductor and the bootstrap capacitor
@@ -420,7 +421,7 @@ def led_paths(bd, flood, spot):
     n = lambda k: '/Illuminator drivers/' + k                                        # noqa: E731
     fa, fk, sk, sa = (bd.pad_at('J2.%d' % i) for i in (1, 2, 5, 6))
     (ax, ay), (kx, ky) = flood
-    bd.track(n('FLOOD_LED_A'), [(ax, ay), (8.7, ay), (9.1, ay + 0.4), (9.1, -7.2), (fa[0], -5.4), fa], 0.6, B)
+    bd.track(n('FLOOD_LED_A'), [(ax, ay), (8.55, ay), (8.95, ay + 0.4), (8.95, -7.2), (fa[0], -5.4), fa], 0.6, B)    # 1.95 mm from H2's middle
     bd.track(n('FLOOD_LED_K'), [(kx, ky), (9.0, ky), (fk[0], ky + 0.7), fk], 0.6, B)
     (ax, ay), (kx, ky) = spot
     bd.track(n('SPOT_LED_A'), [(ax, ay), (-0.5, ay), (-0.05, ay + 0.4), (-0.05, -6.4)], 0.6, B)
@@ -567,8 +568,10 @@ def build(work):
     for ref in ('H1', 'H2', 'H3', 'H4'):                             # solid copper: the screws carry the drivers' heat away
         for p in bd.fps[ref].Pads():
             p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
-    for key in ('C21.2', 'R33.2', 'U4.3'):                     # too hemmed in for two thermal spokes
-        bd.pad(key).SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    for key in ('C21.2', 'R31.2', 'R33.2', 'U4.3', 'J2.3', 'SW3.1'):    # too hemmed in for two thermal spokes
+        ref, num = key.split('.')
+        for p in [p for p in bd.fps[ref].Pads() if p.GetNumber() == num]:    # a switch has two pads of a name
+            p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     testpoints(bd, comps)
     outline(bd)
     battery(bd)
@@ -735,8 +738,8 @@ def plane_vias(board, nets):
                     d = edge + 0.36
                     while d < edge + 2.4:
                         vx, vy = px + ux * d, py + uy * d
-                        ok = cu.free(vx, vy, 0.25, (F, IN1, B), net, own=key)
-                        if ok and plane:
+                        ok = _box_dist(vx, vy, (px - hx, py - hy, px + hx, py + hy)) > 0.2 and cu.free(vx, vy, 0.25, (F, IN1, B), net, own=key)
+                        if ok and plane:                          # its hole stays 0.1 mm off the pad, or it would draw the solder in
                             ok = all(_inside(vx + ex, vy + ey, plane)
                                      for ex, ey in ((0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)))
                         if ok:                                    # and the track from the pad to it
@@ -772,6 +775,18 @@ def plane_vias(board, nets):
     return made
 
 
+def no_via_in_pads(board):
+    """Rows for the router that keep its vias out of every pad that gets solder paste, those of its own net too. An open hole there drains the joint,
+    and lacquer can't close it; JLCPCB fills holes on boards of 4 layers for a charge only. The hole stays 0.1 mm away from the pad, as wide as the
+    narrowest web of lacquer. A block with no layer and no clearance holds off a via's ring, 0.25 mm from its middle."""
+    mm, m, rows = pcbnew.ToMM, 0.25 - (0.1 + 0.1), []
+    for p in [p for fp in board.GetFootprints() for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Paste) or p.IsOnLayer(pcbnew.B_Paste)]:
+        bb = p.GetBoundingBox()
+        rows.append('block - 0 -1 %.4f %.4f %.4f %.4f' % (mm(bb.GetLeft()) - ORIGIN[0] + m, mm(bb.GetTop()) - ORIGIN[1] + m,
+                                                          mm(bb.GetRight()) - ORIGIN[0] - m, mm(bb.GetBottom()) - ORIGIN[1] - m))
+    return rows
+
+
 BLIND = ('GND', '+BATT', 'VBAT_IN')                    # drawn above, or on a plane
 MASK = {F: 1, IN1: 2, B: 4}
 LAYERS = (F, IN1, B)              # In1 is the +BATT plane: the router pays three times the price there
@@ -799,15 +814,16 @@ def write_route_input(bd, work):
     name = lambda net: net or '-'                                                    # noqa: E731
     for layers, box, net, _ in cu.pads:
         rows.append('block %s %d %g %.4f %.4f %.4f %.4f' % ((name(net), sum(MASK[L] for L in layers), clr(net)) + box))
+    rows += no_via_in_pads(board)
     for L, ax, ay, bx, by, hw, net in cu.tracks:
         rows.append('seg %s %d %g %.4f %.4f %.4f %.4f %.4f' % (name(net), MASK[L], clr(net), ax, ay, bx, by, hw))
     for vx, vy, vr, net in cu.vias:
         rows.append('seg %s 7 %g %.4f %.4f %.4f %.4f %.4f' % (name(net), clr(net), vx, vy, vx, vy, vr))
     for box, layers in zip(cu.keepouts, cu.keepout_layers):
         rows.append('block - %d -1 %.4f %.4f %.4f %.4f' % ((sum(MASK[L] for L in layers),) + box))
-    for ref in ('H1', 'H2', 'H3', 'H4'):                   # no logic under the posts: 4.4 mm on top, 3.5 mm below
+    for ref in ('H1', 'H2', 'H3', 'H4'):                   # no logic under the posts, 4.4 mm wide on top and 3.5 mm below, nor where a screw off centre takes them
         x, y = PLACE[ref][:2]
-        rows += ['seg GND %d -1 %g %g %g %g %g' % (MASK[L], x, y, x, y, h) for L, h in ((F, 2.2), (B, 1.75))]
+        rows += ['seg GND %d -1 %g %g %g %g %g' % (MASK[L], x, y, x, y, h) for L, h in ((F, 2.2), (B, 1.93))]
     for i in range(board.GetAreaCount()):                  # the supply pours; the ground fills give way
         z = board.GetArea(i)
         if z.GetIsRuleArea() or z.GetLayer() not in MASK or z.GetAssignedPriority() == 0:
@@ -822,12 +838,66 @@ def write_route_input(bd, work):
         f.write('\n'.join(out + rows).replace('/Illuminator drivers/', '/Illuminator~drivers/') + '\n')
 
 
+def into_test_points(board, bd):
+    """The router stops as soon as a line meets its pad. At a round test point that can be by a corner of 0.07 mm, and on some of them the line goes
+    on from the other side: lead every such end on to the middle."""
+    n = 0
+    for fp in board.GetFootprints():
+        for pad in fp.Pads() if fp.GetReference().startswith('TP') else ():
+            c, net = pad.GetPosition(), pad.GetNetname()
+            for t in [t for t in board.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == net and pad.IsOnLayer(t.GetLayer())]:
+                for end in (t.GetStart(), t.GetEnd()):
+                    off, r, w = (end - c).EuclideanNorm(), pad.GetSize().x / 2, t.GetWidth() / 2
+                    if r - w < off < r + w:
+                        bd.track(net, [tuple(pcbnew.ToMM(v) - o for v, o in zip((q.x, q.y), ORIGIN)) for q in (end, c)], pcbnew.ToMM(t.GetWidth()), t.GetLayer(), locked=False)
+                        n += 1
+    return n
+
+
+def one_hole(rows):
+    """The router's answer, with one hole where it changed layer twice within a few tenths of a millimetre: the fab wants 0.28 mm between two holes,
+    and a hole reaches every layer anyway. The short way between the two moves to the layer that the dropped one led to."""
+    at = lambda k, i: (round(float(k[i]), 3), round(float(k[i + 1]), 3))                     # noqa: E731
+    ends = lambda k: (at(k, 4), at(k, 6))                                                   # noqa: E731
+
+    def hop(a):
+        """The tracks from this via to one that stands too close, all on one layer."""
+        here, net = at(a, 2), [k for k in rows if k[1] == a[1]]
+        holes = {at(k, 2) for k in net if k[0] == 'via'} - {here}
+        for layer in '012':
+            line, p = [], here
+            while len(line) < 8:
+                step = [k for k in net if k[0] == 'track' and k[2] == layer and k not in line and p in ends(k)]
+                if len(step) != 1:
+                    break
+                line += step
+                p = next(q for q in ends(step[0]) if q != p)
+                if p in holes:
+                    if math.dist(p, here) < 0.28 + 0.2:
+                        return line
+                    break
+        return []
+
+    again = True
+    while again:
+        again = False
+        for a in [k for k in rows if k[0] == 'via']:
+            line = hop(a)
+            rest = {k[2] for k in rows if k[0] == 'track' and k[1] == a[1] and at(a, 2) in ends(k) and k not in line}
+            if line and len(rest) == 1:
+                for k in line:
+                    k[2] = min(rest)
+                rows.remove(a)
+                again = True
+                break
+    return rows
+
+
 def finish(work):
     board = pcbnew.LoadBoard(PCB)
     bd = Board(board)
     left = []
-    for ln in open(os.path.join(work, 'route.out'), encoding='utf-8'):
-        k = [w.replace('~', ' ') for w in ln.split()]      # a sheet name has a space in it
+    for k in one_hole([[w.replace('~', ' ') for w in ln.split()] for ln in open(os.path.join(work, 'route.out'), encoding='utf-8')]):    # a sheet name has a space in it
         if k[0] == 'track':
             x0, y0, x1, y1 = map(float, k[4:8])
             bd.track(k[1], [(x0, y0), (x1, y1)], float(k[3]), LAYERS[int(k[2])], locked=False)
@@ -835,6 +905,7 @@ def finish(work):
             bd.via(k[1], float(k[2]), float(k[3]), float(k[4]), 0.2, locked=False)
         else:
             left.append(k[1])
+    into_test_points(board, bd)
     n = plane_vias(board, {'GND': None, '+BATT': None})
     name_uuids(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

@@ -24,4 +24,7 @@ TP = "Test point: bare pad"
 fab = [
   "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (29.5, 0), (0, 7.7) and (56, 7.7) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.2 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm: J1 stands 1.4 mm out over the edge.",
 ]
+assembly = [
+  "Solder paste stencil: 0.10 mm, not thicker, because the pads of U2 are 0.20 mm wide.",
+]
 remarks = "Please build to the Gerbers as sent."

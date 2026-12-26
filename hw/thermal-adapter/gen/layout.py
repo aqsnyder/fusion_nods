@@ -105,22 +105,23 @@ PLACE = {
 FACE = {'C15': ('1', 's'), 'C16': ('1', 's'), 'C17': ('1', 's'), 'C18': ('1', 's'), 'C13': ('1', 's'),
         'C14': ('1', 'n'), 'C24': ('1', 'n'), 'C25': ('1', 's'), 'C26': ('1', 'n'), 'C27': ('1', 's'),
         'C28': ('1', 'n'), 'C29': ('1', 's'), 'C9': ('1', 's'), 'C2': ('1', 's')}
+LETTERS = 0.8, 1.0                                         # mm, how wide and how high a label is printed: JLCPCB asks for 1.0 and a stroke of 0.15
 # where the reference of a part is printed: (x, y) or (x, y, angle). Only U, J, JP, D, L and FB show one.
 REFS = {
-    'J1': (-11.0, 0.0, 90), 'J2': (0.0, YQ - 7.6), 'J3': (27.3, -16.85), 'JP1': (13.6, -16.75),
-    'JP2': (27.2, 18.95), 'JP3': (23.0, 6.5), 'JP4': (28.7, 9.2), 'JP5': (27.6, 23.4), 'D1': (31.25, 24.0, 90),
-    'L1': (25.6, -3.7), 'FB1': (27.3, 13.75), 'U1': (23.2, 0.5), 'U2': (28.2, 4.1), 'U3': (17.6, 1.3),
-    'U4': (19.0, -3.4), 'U5': (18.3, -11.9), 'U6': (-9.6, 7.1), 'U7': (0.0, 7.1), 'U8': (9.6, 7.1),
-    'U9': (-16.6, 4.9), 'U10': (20.3, 8.8), 'U11': (20.2, 13.3),
+    'J1': (-11.0, 0.0, 90), 'J2': (0.0, YQ - 7.75), 'J3': (27.3, -16.55), 'JP1': (13.6, -16.55),
+    'JP2': (27.2, 18.95), 'JP3': (23.0, 6.5), 'JP4': (28.7, 9.2), 'JP5': (27.6, 23.4), 'D1': (29.8, 26.35),
+    'L1': (25.6, -3.9), 'FB1': (27.2, 13.75), 'U1': (23.2, 0.5), 'U2': (28.2, 4.1), 'U3': (17.6, 1.3),
+    'U4': (18.5, -3.3), 'U5': (18.3, -11.9), 'U6': (-9.6, 7.1), 'U7': (0.0, 7.1), 'U8': (9.6, 7.1),
+    'U9': (-16.6, 4.7), 'U10': (20.3, 8.8), 'U11': (20.2, 13.3),
 }
-# test points: schematic value (the name printed beside the pad) -> (x, y, where the name goes)
+# test points: schematic value (the name printed beside the pad) -> (x, y, where the name goes, and how far aside)
 TESTPOINTS = {
-    'FAULT': (22.2, -5.9, 'above'), '+3V3': (30.6, -4.8, 'left'), 'CORE_EN': (20.0, 23.5, 'right'),
+    'FAULT': (22.2, -5.9, 'above', -0.15), '+3V3': (30.6, -4.8, 'left'), 'CORE_EN': (20.0, 23.5, 'right'),
     '+3V3_BOSON': (20.0, 21.6, 'right'), '+1V8': (14.7, 4.2, 'left'),
     'RESET_N': (20.0, 19.7, 'right'), 'OE_N': (5.4, 16.6, 'below'),
     'EXT_SYNC': (-7.7, 27.1, 'up'), 'VALID': (-5.5, 27.1, 'up'), 'D0': (-3.3, 27.1, 'up'),
     'HSYNC': (-1.1, 27.1, 'up'), 'PCLK': (1.1, 27.1, 'up'), 'VSYNC': (3.3, 27.1, 'up'),
-    'UART_TX': (5.5, 27.1, 'up'), 'UART_RX': (7.7, 27.1, 'up'), '+3V3_HOST': (-10.25, 27.1, 'up'),
+    'UART_TX': (5.5, 27.1, 'up'), 'UART_RX': (7.7, 27.1, 'up'), '+3V3_HOST': (-10.25, 27.1, 'up', -0.3),
 }
 GND_TESTPOINTS = [(-15.4, -16.0, 'below'), (-17.9, 27.2, 'right'), (21.5, 27.0, 'right')]
 
@@ -356,12 +357,12 @@ class Board:
         s.SetWidth(MM(width))
         self.b.Add(s)
 
-    def text(self, s, x, y, layer=pcbnew.F_SilkS, size=0.8, thick=0.15, rot=0, justify='center'):
+    def text(self, s, x, y, layer=pcbnew.F_SilkS, size=None, thick=0.15, rot=0, justify='center'):
         t = pcbnew.PCB_TEXT(self.b)
         t.SetText(s)
         t.SetPosition(V(x, y))
         t.SetLayer(layer)
-        t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+        t.SetTextSize(pcbnew.VECTOR2I(*(MM(q) for q in ((size, size) if size else LETTERS))))
         t.SetTextThickness(MM(thick))
         t.SetTextAngleDegrees(rot)
         if layer in (pcbnew.B_SilkS, pcbnew.B_Fab, pcbnew.B_Cu):
@@ -423,7 +424,7 @@ def make_footprint(bd, comp, libs):
         if n:
             p.SetNet(bd.net(n))
     ref = fp.Reference()
-    ref.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
+    ref.SetTextSize(pcbnew.VECTOR2I(*map(MM, LETTERS)))
     ref.SetTextThickness(MM(0.15))
     prefix = re.match(r'[A-Z]+', comp['ref']).group(0)
     if prefix not in SHOW_REF:
@@ -501,19 +502,20 @@ def testpoints(bd, comps):
         if not ref.startswith('TP'):
             continue
         fp = bd.fps[ref]
-        x, y, where = gnd.pop(0) if c['value'] == 'GND' else TESTPOINTS[c['value']]
+        x, y, where, *aside = gnd.pop(0) if c['value'] == 'GND' else TESTPOINTS[c['value']]
         place(fp, x, y, 0, 'F')
         fab_name(fp)
         bd.tp[c['value']] = (x, y)
+        x += sum(aside)
         name = c['value']
         if where == 'above':
-            bd.text(name, x, y - 1.35)
+            bd.text(name, x, y - 1.25)
         elif where == 'below':
-            bd.text(name, x, y + 1.35)
+            bd.text(name, x, y + 1.6)
         elif where == 'right':
-            bd.text(name, x + 0.9, y, justify='left')
+            bd.text(name, x + 0.8, y, justify='left')
         elif where == 'left':
-            bd.text(name, x - 0.9, y, justify='right')
+            bd.text(name, x - 0.8, y, justify='right')
         else:                                            # 'up': reads upward from the pad
             bd.text(name, x, y - 0.9, rot=90, justify='left')
     assert not gnd
@@ -777,28 +779,28 @@ def silkscreen(bd):
         bd.line(cx, cy, cx + 2.5 * sx, cy, S)
         bd.line(cx, cy, cx, cy + 2.5 * sy, S)
     bd.text('BOSON', 0, -11.0, size=1.2, thick=0.2)
-    bd.text('TOP OF IMAGE THIS SIDE', 0, 4.6, size=0.8)
-    bd.text('CHECK J1 PINOUT AGAINST', 0, -8.6, size=0.8)
-    bd.text('THE CORE BEFORE FITTING', 0, -7.3, size=0.8)
-    bd.text('1', 8.9, 2.3)
+    bd.text('TOP OF IMAGE THIS SIDE', 0, 4.6)
+    bd.text('CHECK J1 PINOUT AGAINST', 0, -8.7)
+    bd.text('THE CORE BEFORE FITTING', 0, -7.3)
+    bd.text('1', 8.9, 2.4)
     bd.text('2', 8.9, -2.3)
-    bd.text('79', -9.1, 2.3)
+    bd.text('79', -9.1, 2.4)
     # the board's name reads upward along the left edge, beside the core
     bd.text('${BOARD_NAME}', -18.3, 3.0, size=1.0, thick=0.18, rot=90, justify='left')
-    bd.text('REV ${REVISION}  ${RELEASE_DATE}', -16.7, 3.0, size=0.8, rot=90, justify='left')
-    bd.text('fusion_nods', -15.3, 3.0, size=0.8, rot=90, justify='left')
+    bd.text('REV ${REVISION}  ${RELEASE_DATE}', -16.6, 3.0, rot=90, justify='left')
+    bd.text('fusion_nods', -15.2, 3.0, rot=90, justify='left')
     # jumpers
     x, y = PLACE['JP1'][:2]
     bd.text('USB', x + 1.9, y, justify='left')
     bd.text('5V', x + 1.9, y + 2.54, justify='left')
     bd.text('HOST', x + 1.9, y + 5.08, justify='left')
     x, y = PLACE['JP2'][:2]
-    bd.text('ON', x, y - 3.6 + 1.3)
-    bd.text('HOST', x, y + 5.08 + 2.35)
-    bd.text('1V8 I/O ONLY', -1.5, 18.2, size=0.8)
+    bd.text('ON', x + 0.8, y - 3.6 + 1.2)
+    bd.text('HOST', x, y + 5.08 + 2.25)
+    bd.text('1V8 I/O ONLY', -1.5, 18.2)
     # bottom
-    bd.text('J2: QSE1 OF THE FMC-QSE CARD', 0, YQ - 6.3, pcbnew.B_SilkS)
-    bd.text('BANKS AND VADJ AT 1.8 V', 0, YQ - 5.0, pcbnew.B_SilkS)
+    bd.text('J2: QSE1 OF THE FMC-QSE CARD', 0, YQ - 6.35, pcbnew.B_SilkS)
+    bd.text('BANKS AND VADJ AT 1.8 V', 0, YQ - 4.9, pcbnew.B_SilkS)
     bd.text('${BOARD_NAME} REV ${REVISION}', 0, -12.0, pcbnew.B_SilkS, size=1.0, thick=0.18)
     bd.text('${RELEASE_DATE}', 0, -10.2, pcbnew.B_SilkS)
 
@@ -1148,8 +1150,8 @@ def plane_vias(board, nets):
                     d = edge + 0.42
                     while d < edge + 2.4:
                         vx, vy = px + ux * d, py + uy * d
-                        ok = cu.free(vx, vy, 0.3, (F, B), net, own=key)
-                        if ok and plane:
+                        ok = _box_dist(vx, vy, (px - hx, py - hy, px + hx, py + hy)) > 0.25 and cu.free(vx, vy, 0.3, (F, B), net, own=key)
+                        if ok and plane:                          # its hole stays 0.1 mm off the pad, or it would draw the solder in
                             ok = all(_inside(vx + ex, vy + ey, plane)
                                      for ex, ey in ((0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)))
                         if ok:                                    # and the track from the pad to it

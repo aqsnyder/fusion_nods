@@ -17,18 +17,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | DSI port 2, D1 (pair) | 100 | 93.2 | -6.8 | 9.3 | 0.1 | 5.0 | ok |
 | DSI port 2, D2 (pair) | 100 | 93.2 | -6.8 | 9.8 | 0.3 | 5.0 | ok |
 
-Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
-
-- DSI port 1, D3: 93.2 Ω, was 98.3
-- DSI port 1, D0: 93.2 Ω, was 98.3
-- DSI port 1, CLK: 93.2 Ω, was 98.3
-- DSI port 1, D1: 93.2 Ω, was 98.3
-- DSI port 1, D2: 93.2 Ω, was 98.3
-- DSI port 2, D3: 92.4 Ω, was 97.2
-- DSI port 2, D0: 92.4 Ω, was 97.2
-- DSI port 2, CLK: 93.2 Ω, was 98.3
-- DSI port 2, D1: 93.2 Ω, was 98.3
-- DSI port 2, D2: 93.2 Ω, was 98.3
+No line has moved since the record of 2026-12-26 08:55 UTC (the board file has changed since).
 
 ## DSI port 1, D3
 
@@ -47,10 +36,10 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | 0.2 | – | 11.1 | 93.2 | -6.8 |
+| 1 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | 0.2 | – | 11.8 | 93.2 | -6.8 |
 | 2 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.65 | 0.35 | 0.7 | 101.3 | +1.3 |
-| 3 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | 0.2 | 0.2 | 0.6 | 92.4 | -7.6 |
-|  | 8 shorter |  |  |  |  | 1.1 | 93 to 101 |  |
+| 3 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.65 | 0.275 | 0.2 | 101.1 | +1.1 |
+|  | 5 shorter |  |  |  |  | 0.7 | 94 to 100 |  |
 
 ## DSI port 1, D0
 
@@ -256,13 +245,13 @@ Since the record of 2026-12-25 06:16 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `screen-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d13fe00b6627ddf84bb0bb7946c6b244bab29a4e2c6914fa112f0d3ae9d6756c` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `screen-adapter.physics.toml` (SHA-256 `ae78d138ea3c23b1…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics impedance screen-adapter.kicad_pcb` |
-| Run at | 2026-12-25 20:41:35 UTC |
+| Command | `kicad-physics all screen-adapter.kicad_pcb` |
+| Run at | 2026-12-26 10:20:32 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |
 
 ## Reader notes

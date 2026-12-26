@@ -9,7 +9,7 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402) | 0.8 | 3 | 6 | 1.2 | ok |
 | 1V1 buck: U2 VIN-GND, bulk input cap C64 (10u 0603) | 0.8 | – | 6 | 4.0 | measured |
 
-No loop has moved since the record of 2026-12-25 21:03 UTC (the board file has changed since).
+No loop has moved since the record of 2026-12-26 08:56 UTC (the board file has changed since).
 
 ## 1V1 buck: U2 VIN-GND, input cap C65 (100n 0402)
 
@@ -24,7 +24,7 @@ No loop has moved since the record of 2026-12-25 21:03 UTC (the board file has c
 | Nets | `+3V8`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (10.0 x 11.0 mm) |
-| Model | 1702 filaments, kept as `inputs/loop1_1V1_buck__U2_VIN_GND__input_cap_C65__100n_0402.inp` |
+| Model | 1706 filaments, kept as `inputs/loop1_1V1_buck__U2_VIN_GND__input_cap_C65__100n_0402.inp` |
 | Area the current encloses | 1.2 mm² (0.4 flat on the board, 1.1 standing between the layers) |
 
 - 7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
@@ -44,7 +44,7 @@ No loop has moved since the record of 2026-12-25 21:03 UTC (the board file has c
 | Nets | `+3V8`, `GND` |
 | Solved at | 10 MHz |
 | Pours meshed | on a 0.5 mm grid, in a box 4.5 mm around the loop's pads (11.8 x 11.4 mm) |
-| Model | 2078 filaments, kept as `inputs/loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.inp` |
+| Model | 2082 filaments, kept as `inputs/loop2_1V1_buck__U2_VIN_GND__bulk_input_cap_C64__10u_06.inp` |
 | Area the current encloses | 4.0 mm² (3.8 flat on the board, 1.5 standing between the layers) |
 
 - 7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better
@@ -56,11 +56,11 @@ No loop has moved since the record of 2026-12-25 21:03 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `sensor-board.kicad_pcb` |
-| Board checksum (SHA-256) | `9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a` |
-| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d1f33faafc7b8a31c01e206688807b90f70e135c075c93babbf560757ce45392` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `sensor-board.physics.toml` (SHA-256 `7080a243868bef85…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
-| Command | `kicad-physics loops sensor-board.kicad_pcb` |
-| Run at | 2026-12-26 01:35:54 UTC |
+| Command | `kicad-physics all sensor-board.kicad_pcb` |
+| Run at | 2026-12-26 10:22:11 UTC |

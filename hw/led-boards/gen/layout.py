@@ -91,8 +91,8 @@ def flood(bd, comps, libs, ox, oy, led, rt, j):
         end = (pcbnew.ToMM(end.x) - L.ORIGIN[0], pcbnew.ToMM(end.y) - L.ORIGIN[1])
         bd.track(net, [end, (ox + s * 0.9, oy + 2.92), (ox + s * 0.9, oy + 4.25)], 0.3)
     Q.closed(bd, L, [(x0, y0, .5), (x1, y0, .5), (x1, y1, .5), (x0, y1, .5)], pcbnew.Edge_Cuts)
-    for text, dx in (('+', -2.7), ('-', 2.7), ('T', 0)):
-        bd.text(text, ox + dx, y1 - 0.5 if text == 'T' else oy + 2.45, S, size=0.8)
+    for text, dx, dy in (('+', -2.7, 2.35), ('-', 2.7, 2.35), ('T', 1.45, 2.53)):
+        bd.text(text, ox + dx, oy + dy, S, size=1.0)
 
 
 def spot(bd, comps, libs, ox, oy, led, j):
@@ -129,7 +129,7 @@ def spot(bd, comps, libs, ox, oy, led, j):
     s.SetWidth(pcbnew.FromMM(0.1))
     bd.b.Add(s)
     for text, dx in (('+', -3.25), ('-', 3.25)):
-        bd.text(text, ox + dx, oy - 0.2, S, size=0.8)
+        bd.text(text, ox + dx, oy - 0.2, S, size=1.0)
 
 
 def main():

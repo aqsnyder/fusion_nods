@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:41:54Z",
+ "generated": "2026-12-26T10:20:32Z",
  "board": {
   "file": "screen-adapter.kicad_pcb",
-  "sha256": "1602d2e9994047e3dc0585c7a9b1674a08c5d33f2b04af9a655504d6ad0be9e9",
+  "sha256": "d13fe00b6627ddf84bb0bb7946c6b244bab29a4e2c6914fa112f0d3ae9d6756c",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,29 +18,29 @@
   "file": "screen-adapter.physics.toml",
   "sha256": "ae78d138ea3c23b1ac20e36b24c88865f658cd2ea3fc25d26e5652c886f0616b"
  },
- "command": "kicad-physics returns screen-adapter.kicad_pcb",
+ "command": "kicad-physics all screen-adapter.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
   "status": "ok",
-  "track_mm": 507.3,
-  "off_mm": 40.5,
+  "track_mm": 502.3,
+  "off_mm": 42.4,
   "layers": [
    {
     "layer": "F.Cu",
     "planes": [
      "In1.Cu"
     ],
-    "track_mm": 315.6,
-    "off_mm": 22.2
+    "track_mm": 312.0,
+    "off_mm": 23.2
    },
    {
     "layer": "B.Cu",
     "planes": [
      "In2.Cu"
     ],
-    "track_mm": 191.7,
-    "off_mm": 18.3
+    "track_mm": 190.3,
+    "off_mm": 19.2
    }
   ],
   "planes": [
@@ -48,25 +48,25 @@
     "layer": "F.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 536.6
+    "mm2": 539.9
    },
    {
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 846.1
+    "mm2": 845.0
    },
    {
     "layer": "In2.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 846.1
+    "mm2": 845.0
    },
    {
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 692.1
+    "mm2": 695.7
    }
   ],
   "findings": [],
@@ -79,9 +79,9 @@
    "via": 0
   },
   "layer_changes": {
-   "judged": 35,
+   "judged": 37,
    "median_mm": 0.8,
-   "worst_mm": 3.5
+   "worst_mm": 3.2
   },
   "max_listed": 0,
   "settings": {
@@ -97,7 +97,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T06:16:58Z",
+  "record": "2026-12-26T08:55:46Z",
   "board_changed": true,
   "new": [],
   "gone": [],

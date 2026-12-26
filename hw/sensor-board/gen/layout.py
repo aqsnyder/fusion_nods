@@ -240,7 +240,7 @@ def supplies(bd):
     bd.track(net, [sw, (-3.62, sw[1])], 0.2, B)
     bd.track(net, [(-3.62, sw[1]), l1], 0.5, B)
     bd.zone('+1V1', B, [(-7.7, -8.5), (-6.2, -8.5), (-6.1, -9.5), (-5.4, -9.5), (-5.4, -7.45), (-5.6, -6.7), (-7.7, -6.7)], 2, 'buck out', clearance=0.2)
-    for x, y in ((-6.3, -8.4), (-6.3, -7.8), (-6.62, -6.8)):
+    for x, y in ((-6.3, -8.4), (-6.64, -7.28), (-6.62, -6.8)):      # the middle one beside the sensor's land C11, not in it
         bd.via('+1V1', x, y, VIA, DRILL)
     g = at('U2.4')
     for x in (-3.75, -2.25):                           # in the pockets between the sensor's lands
@@ -375,6 +375,8 @@ def plane_vias(bd):
                         if best and d >= best[0]:
                             break
                         vx, vy = px + ux * d, py + uy * d
+                        if L._box_dist(vx, vy, box) < DRILL / 2 + 0.1:                      # an open hole beside the pad would draw its solder in
+                            continue
                         if not (in_plane(net, vx, vy) and cu.free(vx, vy, VIA / 2, (F, IN3, B), net, own=key)):
                             continue
                         n = int(d / 0.05)
@@ -583,8 +585,8 @@ def build(work):
     clock(bd)
     supplies(bd)
     bd.track('+1V8', [bd.pad_at('R6.1'), (1.3, 4.7), LANDS['H1']], 0.2, B)
-    bd.text('BOARD B  REV ${REVISION}', 0, -11.0, pcbnew.F_SilkS)
-    bd.text('BOARD B', 7.4, 5.7, pcbnew.B_SilkS)
+    bd.text('BOARD B  REV ${REVISION}', 0, -10.7, pcbnew.F_SilkS)
+    bd.text('BOARD B', 7.3, 5.7, pcbnew.B_SilkS)
     n, stuck = plane_vias(bd)
     os.makedirs(work, exist_ok=True)
     write_route_input(bd, work)

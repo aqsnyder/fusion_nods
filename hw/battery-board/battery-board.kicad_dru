@@ -70,3 +70,8 @@
 (rule "battery-board: pads of one SOT-553 or NexFET"
 	(constraint clearance (min 0.13mm))
 	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('U4') && B.memberOfFootprint('U4')) || (A.memberOfFootprint('U5') && B.memberOfFootprint('U5')) || (A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1')) || (A.memberOfFootprint('Q2') && B.memberOfFootprint('Q2')))"))
+
+# To KiCad two pieces of copper that overlap by a corner are joined, however narrow the joint is. 0.09 mm is the profile's thinnest line.
+(rule "battery-board: no joint narrower than a line"
+	(severity error)
+	(constraint connection_width (min 0.09mm)))

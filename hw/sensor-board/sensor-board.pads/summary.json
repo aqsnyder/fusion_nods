@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "sensor-board.kicad_pcb": "9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a",
+  "sensor-board.kicad_pcb": "d1f33faafc7b8a31c01e206688807b90f70e135c075c93babbf560757ce45392",
   "sensor-board.physics.toml": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd",
   "sensor-board.pads.toml": "0bb75dce9ce0b64fe31f0bc1764f51281f1cb15fb9d68b3299dceaf5984defb8"
  },
@@ -180,7 +180,7 @@
     {
      "ref": "C63",
      "part": "CL10X226MQ8QRWC",
-     "C": 79.5,
+     "C": 79.6,
      "max_C": 105.0
     },
     {

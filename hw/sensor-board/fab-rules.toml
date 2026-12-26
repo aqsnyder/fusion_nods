@@ -28,6 +28,7 @@ fab = [
   "Frame for assembly: hold the board only by breakaway tabs of 5 mm with their middle at (18.5, 0), (4.9, 23.4) and (18.5, 23.4) mm from the upper left corner of the outline, seen from the front. No V-cut and no tab anywhere else: the housing leaves as little as 0.2 mm beside this board. The small holes of a tab lie outside the outline, and at most 0.3 mm may be left standing out over it. Mill or cut the tabs, never break them. The gap to the frame is 2 mm.",
 ]
 assembly = [
+  "Solder paste stencil: 0.10 mm, not thicker, because the pads of U3 and U4 are 0.21 mm wide.",
   "Two reflows: the bottom side first, then the top side, which holds only the image sensor U1.",
   "U1 (image sensor) sees one reflow, with its cover glass at 245 C at most: 60 to 120 s at 150 to 180 C, 10 to 30 s above 230 C, peak 240 C +-5 C. No wash after it is fitted.",
   "No X-ray inspection of U1, or of a board that carries it: Sony warns that it can damage the sensor.",

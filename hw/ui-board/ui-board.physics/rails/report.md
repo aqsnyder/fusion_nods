@@ -7,11 +7,13 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | Rail | Net | I (A) | R (mΩ) | Drop (mV) | Loss (mW) | Peak (A/mm²) | Largest via (A) | Result |
 |---|---|---|---|---|---|---|---|---|
 | VBAT_IN: J1 to the fuse | `VBAT_IN` | 1.08 | 2.46 | 2.7 | 3 | 43 | 0.60 | ok |
-| +BATT: fuse to both drivers | `+BATT` | 1.08 | – | 6.2 | 6 | 48 | 0.33 | ok |
+| +BATT: fuse to both drivers | `+BATT` | 1.08 | – | 8.7 | 9 | 58 | 0.33 | ok |
 | Spot LED anode: L2 to J2 | `/Illuminator drivers/SPOT_LED_A` | 0.94 | 15.11 | 14.2 | 13 | 55 | 0.49 | ok |
-| Flood LED anode: L1 to J2 | `/Illuminator drivers/FLOOD_LED_A` | 0.94 | 12.72 | 12.0 | 11 | 54 | – | ok |
+| Flood LED anode: L1 to J2 | `/Illuminator drivers/FLOOD_LED_A` | 0.94 | 12.69 | 11.9 | 11 | 52 | – | ok |
 
-No rail has moved since the record of 2026-12-25 20:41 UTC (the board file has changed since).
+Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
+
+- +BATT: fuse to both drivers: drop 8.7 mV, was 6.1 (+44 %)
 
 ## VBAT_IN: J1 to the fuse
 
@@ -55,25 +57,25 @@ No rail has moved since the record of 2026-12-25 20:41 UTC (the board file has c
 | Net | `+BATT` |
 | Current in at | `F1:2` |
 | Loads | 2, 1.08 A together |
-| Largest drop | 6.17 mV |
-| Heat in the copper | 6.3 mW |
-| Peak current density | 48 A/mm² on In1.Cu near (143.2, 102.8) mm, averaged over 0.5 mm |
-| Vias | 15 carry 1 % of the current or more; the largest carries 0.33 A at (144.55, 91.10) mm |
+| Largest drop | 8.75 mV |
+| Heat in the copper | 8.6 mW |
+| Peak current density | 58 A/mm² on In1.Cu near (141.8, 103.2) mm, averaged over 0.5 mm |
+| Vias | 15 carry 1 % of the current or more; the largest carries 0.33 A at (144.68, 91.10) mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 7398 nodes; on a 0.5 mm grid the drop is 6.15 mV (-0.4 %) |
+| Grid | 0.25 mm, 7273 nodes; on a 0.5 mm grid the drop is 8.70 mV (-0.6 %) |
 
 | Load | Current (A) | Drop (mV) |
 |---|---|---|
-| `U1:4` | 0.7 | 6.17 |
-| `U2:4` | 0.38 | 5.22 |
+| `U1:4` | 0.7 | 8.75 |
+| `U2:4` | 0.38 | 6.50 |
 
 | Via or plated hole at (mm) | Hole (mm) | Current (A) |
 |---|---|---|
-| (144.55, 91.10) | 0.2 | 0.33 |
+| (144.68, 91.10) | 0.2 | 0.33 |
 | (133.70, 108.60) | 0.2 | 0.33 |
-| (144.55, 90.45) | 0.2 | 0.20 |
-| (131.82, 108.75) | 0.2 | 0.18 |
-| (135.95, 91.10) | 0.2 | 0.18 |
+| (144.68, 90.45) | 0.2 | 0.20 |
+| (131.82, 108.75) | 0.2 | 0.19 |
+| (136.08, 91.10) | 0.2 | 0.18 |
 
 ## Spot LED anode: L2 to J2
 
@@ -112,23 +114,23 @@ No rail has moved since the record of 2026-12-25 20:41 UTC (the board file has c
 | Net | `/Illuminator drivers/FLOOD_LED_A` |
 | Current in at | `L1:2` |
 | Current out at | `J2:1`, 0.94 A |
-| Resistance | 12.722 mΩ |
-| Drop | 11.96 mV |
+| Resistance | 12.689 mΩ |
+| Drop | 11.93 mV |
 | Heat in the copper | 11.2 mW |
-| Peak current density | 54 A/mm² on B.Cu near (148.8, 90.2) mm, averaged over 0.5 mm |
+| Peak current density | 52 A/mm² on B.Cu near (148.2, 89.8) mm, averaged over 0.5 mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 290 nodes; on a 0.5 mm grid the drop is 12.18 mV (+1.8 %) |
+| Grid | 0.25 mm, 283 nodes; on a 0.5 mm grid the drop is 12.14 mV (+1.8 %) |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `d955dabb7f0c0fbf6d8f701da836405ad68dfa000e9f729823caf99c052b0af7` |
-| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics rails ui-board.kicad_pcb` |
-| Run at | 2026-12-26 01:35:54 UTC |
+| Command | `kicad-physics all ui-board.kicad_pcb` |
+| Run at | 2026-12-26 10:21:36 UTC |

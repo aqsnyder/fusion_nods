@@ -180,7 +180,7 @@
 			(uuid "f0514887-01ad-5ffe-889c-b0cf7f5c8dff")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -431,7 +431,7 @@
 			(uuid "d696f005-4b4e-5c27-9fc2-4c230f2affaa")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -604,7 +604,7 @@
 			(uuid "c4451ea3-0bee-51fe-bae8-c95d1b0db0ea")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -777,7 +777,7 @@
 			(uuid "38c575ec-7ced-51f3-b112-793abcff670f")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -890,7 +890,7 @@
 			(uuid "17c490cf-6328-5cdd-ad4b-b9da3c862053")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -1141,7 +1141,7 @@
 			(uuid "55a4beb9-6a01-5163-8ab4-55d293d19e77")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -1313,7 +1313,7 @@
 			(uuid "7fae6a31-cc79-551e-b984-d0dfe27c62fc")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -1567,7 +1567,7 @@
 			(uuid "2a022c9d-43d5-5e37-a58c-2320fdcf807e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -1907,7 +1907,7 @@
 			(uuid "b0356468-54f3-5917-a306-990182540e29")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -2180,7 +2180,7 @@
 			(uuid "85758264-7193-5e80-bf4c-acc474b46a54")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -2651,7 +2651,7 @@
 			(uuid "0a881829-8103-5c81-8d21-cbcc158b3659")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -2824,7 +2824,7 @@
 			(uuid "49ac9e3e-7a79-5ed4-b284-afcf32d86193")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -2997,7 +2997,7 @@
 			(uuid "ad627f33-4333-5264-8d40-26a712b02e90")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -3242,12 +3242,12 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U9"
-			(at 0 -4.6 0)
+			(at 0 -4.8 0)
 			(layer "F.SilkS")
 			(uuid "cc27ed4b-9fa4-52ed-b0f2-c490b8d7f62b")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -3614,7 +3614,7 @@
 			(uuid "23001a2c-dfa4-5bdc-941f-90ac5c4b0722")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -3864,7 +3864,7 @@
 			(uuid "72b34512-81be-5e31-ad0e-adf21e427f2a")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -4231,7 +4231,7 @@
 			(uuid "9bc927e4-8c08-5801-b974-cc5e78ed535b")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -4494,7 +4494,7 @@
 			(uuid "49a2d11b-dd82-5774-bdbf-de87891fbd43")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -4667,7 +4667,7 @@
 			(uuid "fec4e4df-d136-5e69-bedb-a438eaf6f957")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -5008,7 +5008,7 @@
 			(uuid "6a850f12-3dbc-5bb4-a4a9-fb3cb8b576a8")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -5181,7 +5181,7 @@
 			(uuid "9ffaad37-0483-5c85-b6f2-28d1c70aa100")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -5353,7 +5353,7 @@
 			(uuid "f13a5bab-f817-5c6d-93aa-9ddbf8d3d5ee")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -5761,7 +5761,7 @@
 			(uuid "83c11cc4-1baa-510c-87e5-8d6d6e80712f")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6041,7 +6041,7 @@
 			(uuid "0957cc4d-4bed-56d7-8c1c-1871da27a15f")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6213,7 +6213,7 @@
 			(uuid "5d1b1326-2d53-5d14-adf6-93b2d92cbce4")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6493,7 +6493,7 @@
 			(uuid "aaf15909-3ec4-547a-813c-5ad065f0ae94")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6822,7 +6822,7 @@
 			(uuid "0e2a9341-7a86-5833-bb4b-9b8b59714c5e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6995,7 +6995,7 @@
 			(uuid "a7016423-d10c-5c7b-b184-43ab16cb22a7")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -7246,7 +7246,7 @@
 			(uuid "f246058f-7024-5ad3-a434-e23882b8ffae")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -7419,7 +7419,7 @@
 			(uuid "4a0cc507-4a33-5b26-a8c5-4d0ab0583179")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -7670,7 +7670,7 @@
 			(uuid "bce52983-26dc-5cf5-9491-1f632e0afee3")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -7843,7 +7843,7 @@
 			(uuid "cc862a94-d17b-58ed-a310-dff28b2c7763")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -8016,7 +8016,7 @@
 			(uuid "d05ded08-8d8e-5839-8b70-ffca1e306127")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -8267,7 +8267,7 @@
 			(uuid "f24b33a1-59b3-5890-9a89-25c9834d1673")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -8440,7 +8440,7 @@
 			(uuid "00a9910d-141b-577f-aed1-e4cee201ad5b")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -8607,12 +8607,12 @@
 		(descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "inductor")
 		(property "Reference" "FB1"
-			(at -2.9 0.55 0)
+			(at -2.8 0.55 0)
 			(layer "F.SilkS")
 			(uuid "3bd16174-9dcb-5219-814c-85a2fe3cf535")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -8779,12 +8779,12 @@
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
 		(property "Reference" "JP1"
-			(at 0 -2.35 0)
+			(at 0 -2.15 0)
 			(layer "F.SilkS")
 			(uuid "e8b18b11-9052-5cae-bc6e-d92a6a69871f")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9041,12 +9041,12 @@
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D1"
-			(at 0 1.45 90)
+			(at -2.35 0 0)
 			(layer "F.SilkS")
 			(uuid "e80632d9-53e2-5c42-8001-ca3176ea1453")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9345,7 +9345,7 @@
 			(uuid "60d2befb-4e47-5d68-8863-10f8eac7c7d5")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9815,7 +9815,7 @@
 			(uuid "38c4d3df-6349-53c5-a7d7-5ee6c5fdbf99")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -10156,7 +10156,7 @@
 			(uuid "32d36e1b-2d4d-545a-b9e9-548fc74779ff")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -10323,12 +10323,12 @@
 		(descr "Inductor, Murata, DFE201610P, 2.0x1.6x1.0mm, (https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201610p.ashx)")
 		(tags "power chip flatwire")
 		(property "Reference" "L1"
-			(at -0.5 -1.6 0)
+			(at -0.5 -1.8 0)
 			(layer "F.SilkS")
 			(uuid "d6382487-2463-5805-9b19-b05ca53d7ebf")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -10579,7 +10579,7 @@
 			(uuid "a1b735a6-8e45-5c9a-a1e6-b19864109c1e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -10752,7 +10752,7 @@
 			(uuid "828242fc-e9b8-5824-89db-e8bc544b2047")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -10925,7 +10925,7 @@
 			(uuid "5f89c094-2a09-5046-beb9-116909a192ad")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -11098,7 +11098,7 @@
 			(uuid "079ae9ae-0aa2-5332-897b-1bfa79073b0b")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -11270,7 +11270,7 @@
 			(uuid "16a60c6f-a993-55ae-a909-58c0381d58d6")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -11740,7 +11740,7 @@
 			(uuid "29e09453-1e98-506b-ba13-77914730c66b")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -12107,7 +12107,7 @@
 			(uuid "2b88f55e-a657-56b9-8166-dd84732dd40f")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -12280,7 +12280,7 @@
 			(uuid "6adbd567-8faa-582b-b039-2ca6f4505443")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -12543,7 +12543,7 @@
 			(uuid "89b3c366-fbe9-5284-b8fa-4ad37e8ffe8e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -12716,7 +12716,7 @@
 			(uuid "bac39ea1-6824-5dea-bec0-829778eab56a")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -12889,7 +12889,7 @@
 			(uuid "4a6dc30f-09df-51a4-8f57-0899f796c655")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13062,7 +13062,7 @@
 			(uuid "4c587789-72c4-506c-aec1-29191ed37bdd")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13235,7 +13235,7 @@
 			(uuid "eb7bc3ba-2014-54f7-a484-17fe3e294739")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13407,7 +13407,7 @@
 			(uuid "6db431f5-a915-5636-901b-1e31fae27ff5")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13816,7 +13816,7 @@
 			(uuid "f83f15b6-4cb6-5382-b100-edae874b6db0")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13988,7 +13988,7 @@
 			(uuid "a54222c4-54c8-5484-a22f-1354b73cca46")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -14355,7 +14355,7 @@
 			(uuid "94b2d7f0-e805-518c-9708-26cfbb6a554c")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -14606,7 +14606,7 @@
 			(uuid "1cc920aa-fea5-5165-8690-8386460fdaad")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -14779,7 +14779,7 @@
 			(uuid "44a27304-41d3-5147-b266-2d397b91fd49")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -14970,7 +14970,7 @@
 			(uuid "3972b2a6-8ef7-553d-a7aa-305b33b79b3e")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -15143,7 +15143,7 @@
 			(uuid "18df4975-7d8b-5cc5-a740-66a5265ca325")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -15316,7 +15316,7 @@
 			(uuid "d32d1bdc-e8af-5303-8708-eacad7e7e122")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -15489,7 +15489,7 @@
 			(uuid "5dead4fe-0cba-50f7-9eb5-fd76e75e0c1c")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -15662,7 +15662,7 @@
 			(uuid "0ed8e314-d541-56de-b6e3-3fbdba89576c")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -15835,7 +15835,7 @@
 			(uuid "a7a6aabc-14c5-568b-bc82-c0623c937c30")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -16098,7 +16098,7 @@
 			(uuid "816e596c-85ec-50fc-ba8b-dc7cf494f286")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -16271,7 +16271,7 @@
 			(uuid "237cc9ac-394a-5103-bfdc-2bfdaf13d4e2")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -16419,7 +16419,7 @@
 			(uuid "c25a8aa6-a49c-5d9c-a905-b1afc2d73a42")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -16676,12 +16676,12 @@
 		(descr "WSON, 6 Pin (http://www.ti.com/lit/ds/symlink/tps61040.pdf#page=35)")
 		(tags "WSON NoLead")
 		(property "Reference" "U4"
-			(at -3.5 -1.2 0)
+			(at -3 -1.3 0)
 			(layer "F.SilkS")
 			(uuid "b7a6b51f-eea7-53a3-a7d2-83cbea711426")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -17031,7 +17031,7 @@
 			(uuid "a66a1f87-dbc2-5246-98b6-a633a3062091")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -17173,13 +17173,13 @@
 		(descr "USB 2.0 Type C Receptacle, GCT, 16P, top mounted, horizontal, 5A: https://gct.co/files/drawings/usb4105.pdf")
 		(tags "USB C Type-C Receptacle SMD USB 2.0 16P 16C USB4105-15-A USB4105-15-A-060 USB4105-15-A-120 USB4105-GF-A USB4105-GF-A-060 USB4105-GF-A-120")
 		(property "Reference" "J3"
-			(at 5.85 -1.025 0)
+			(at 5.55 -1.025 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "7ef47421-80e5-5993-9889-d875bdfb7022")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -17612,7 +17612,7 @@
 			(uuid "3babc79f-ba2b-5932-9dea-ef55dccd6a27")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -17803,7 +17803,7 @@
 			(uuid "1881916a-6e6e-5cfa-a2a6-0c0c06320386")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -17975,7 +17975,7 @@
 			(uuid "dae40f04-8d2f-5746-b4ba-b4bf30044316")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -19015,7 +19015,7 @@
 			(uuid "877f9458-2438-532c-a67a-45d5f61e096d")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -19188,7 +19188,7 @@
 			(uuid "c742ed9d-6860-5ee7-b3cf-879fd25db442")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -19361,7 +19361,7 @@
 			(uuid "717bfaba-d80b-5fc8-b89a-35d815d33917")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -19534,7 +19534,7 @@
 			(uuid "fce38111-fe8a-561d-af4e-1fd27782fb8c")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -19785,7 +19785,7 @@
 			(uuid "45b52beb-dace-5665-b894-e187562ae174")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -19966,7 +19966,7 @@
 			(uuid "711fffe9-3b58-54a1-9c08-89581ed41932")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -20141,12 +20141,12 @@
 		(descr "Samtec QTE-020-01-x-D-A, 0.8 mm Q Strip terminal, 2 x 20 and a centre ground blade, alignment pins. Land from Samtec's footprint print rev E: signal pads 0.46 x 1.45 mm at 0.80 mm pitch, rows 6.17 mm apart; ground pads 0.64 mm wide, two of 2.54 mm at +/-8.445 and two of 4.70 mm at +/-3.175; two 1.02 mm unplated holes at +/-9.24, 1.05 mm inside the odd row. Odd pins on the hole side. Mates QSE-020-01 at 5.00 mm, pin n to pin n. 3D model: a 20.0 x 5.97 x 4.27 mm box, a stand-in")
 		(tags "Samtec QTE Q-Strip 0.8mm mezzanine terminal 40")
 		(property "Reference" "J2"
-			(at 0 -7.6 0)
+			(at 0 -7.75 0)
 			(layer "B.SilkS")
 			(uuid "84b7182f-b584-5f69-81b5-9c22fd813e80")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -20785,7 +20785,7 @@
 			(uuid "c6a84346-cd06-5dcc-997c-710036900bf5")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -20966,7 +20966,7 @@
 			(uuid "d6896108-2897-5bbc-9374-bf5216121cd1")
 			(effects
 				(font
-					(size 0.8 0.8)
+					(size 1 0.8)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -21299,12 +21299,12 @@
 		(uuid "de570d6b-c520-5661-a885-187a9ef39dd8")
 	)
 	(gr_text "GND"
-		(at 123 127.2 0)
+		(at 122.9 127.2 0)
 		(layer "F.SilkS")
-		(uuid "f63637e0-2081-5222-9922-fe86e0135353")
+		(uuid "fecc3295-71a9-5c45-9055-5d206d4d0690")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21316,7 +21316,7 @@
 		(uuid "3b59cfd8-c94c-56b2-813c-08f102c6fa73")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21328,7 +21328,7 @@
 		(uuid "4a8c83d6-24c2-548c-84ec-84a9b7bfcbc6")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21340,78 +21340,78 @@
 		(uuid "f7f5e5df-6e8d-5d6b-a614-d8101fb0143f")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "RESET_N"
-		(at 160.9 119.7 0)
+		(at 160.8 119.7 0)
 		(layer "F.SilkS")
-		(uuid "8391298e-38d2-5b0c-866c-15831305dce8")
+		(uuid "d0ef5b74-928c-5f48-b9ea-c7a8ff107647")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "+3V3_BOSON"
-		(at 160.9 121.6 0)
+		(at 160.8 121.6 0)
 		(layer "F.SilkS")
-		(uuid "ae103f1f-e7f4-55d3-aa06-4590969633b9")
+		(uuid "ab3701c3-a5a8-58b4-b21c-9935ba07aa8b")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "CORE_EN"
-		(at 160.9 123.5 0)
+		(at 160.8 123.5 0)
 		(layer "F.SilkS")
-		(uuid "da652a04-c8bc-5819-925f-549afb5572f7")
+		(uuid "72b1c2af-14db-54f3-a8cd-abe8b8a65b20")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "GND"
-		(at 162.4 127 0)
+		(at 162.3 127 0)
 		(layer "F.SilkS")
-		(uuid "6d8ec405-becb-5fdf-acd6-d8117be564f2")
+		(uuid "f516705d-ef9b-5040-9e3a-fcb51e41b4bb")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "GND"
-		(at 124.6 85.35 0)
+		(at 124.6 85.6 0)
 		(layer "F.SilkS")
-		(uuid "aa1a22db-4590-5e20-93c7-91adc8b4358b")
+		(uuid "a1021358-5633-5a24-b37d-a4d148b4ccb8")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "79"
-		(at 130.9 102.3 0)
+		(at 130.9 102.4 0)
 		(layer "F.SilkS")
-		(uuid "e99d9169-f1ef-551a-aba2-fc5fc3fafb6c")
+		(uuid "b4346d8d-ccc6-5874-b372-ad8e616f5766")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -21422,18 +21422,18 @@
 		(uuid "70405f1c-7a9c-5744-9836-2a579971024d")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "CHECK J1 PINOUT AGAINST"
-		(at 140 91.4 0)
+		(at 140 91.3 0)
 		(layer "F.SilkS")
-		(uuid "c76400c4-d9c4-5b7c-833a-5037497d6d9e")
+		(uuid "54b09c6a-28f9-5e1f-9b81-313f6a7c9b47")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -21444,7 +21444,7 @@
 		(uuid "5b9496a8-1fea-510f-8d05-4c1cafce8b25")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -21455,18 +21455,18 @@
 		(uuid "9119d831-bbb5-5383-831a-d232da56b348")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "OE_N"
-		(at 145.4 117.95 0)
+		(at 145.4 118.2 0)
 		(layer "F.SilkS")
-		(uuid "88082bca-1e4c-524d-900b-57b4e42c09d5")
+		(uuid "95717723-d501-5e9d-8c56-4a8516a00f4e")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -21477,110 +21477,110 @@
 		(uuid "fab466c8-6c4b-55e4-90a2-a18cbb0906b7")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "1"
-		(at 148.9 102.3 0)
+		(at 148.9 102.4 0)
 		(layer "F.SilkS")
-		(uuid "1858a086-42da-507b-9652-908a62649241")
+		(uuid "5f61c2a1-2e18-563f-964d-e0e36ec3bde4")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "FAULT"
-		(at 162.2 92.75 0)
+		(at 162.05 92.85 0)
 		(layer "F.SilkS")
-		(uuid "3d4cd3b4-6065-501e-ad19-237edbee1dca")
+		(uuid "ead56696-f787-5f85-bd06-b5e9a616e84a")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "ON"
-		(at 169.9 110.2 0)
-		(layer "F.SilkS")
-		(uuid "99f4f168-ba72-5264-8e7d-1c84902865d1")
-		(effects
-			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "HOST"
-		(at 169.9 119.93 0)
+		(at 169.9 119.83 0)
 		(layer "F.SilkS")
-		(uuid "00af0239-0e1a-57f7-86dc-caef59e64caa")
+		(uuid "2e443d24-4064-5638-8e49-c6e6ddb3032e")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "ON"
+		(at 170.7 110.1 0)
+		(layer "F.SilkS")
+		(uuid "e9d2c547-596b-5d51-8f56-345375a5ae13")
+		(effects
+			(font
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "+1V8"
-		(at 153.8 104.2 0)
+		(at 153.9 104.2 0)
 		(layer "F.SilkS")
-		(uuid "e095c606-ccca-57e4-baeb-242a99a4a0e0")
+		(uuid "9110027f-8ff3-5fe8-bb95-fce54cb58aaf")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify right)
 		)
 	)
 	(gr_text "+3V3"
-		(at 169.7 95.2 0)
+		(at 169.8 95.2 0)
 		(layer "F.SilkS")
-		(uuid "44e01b97-bdaf-5510-9f14-65a3ca11fc39")
+		(uuid "831bfb1f-bf2b-51dc-9ccf-f99f4537a40d")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify right)
 		)
 	)
 	(gr_text "REV ${REVISION}  ${RELEASE_DATE}"
-		(at 123.3 103 90)
+		(at 123.4 103 90)
 		(layer "F.SilkS")
-		(uuid "e8e9b4e4-552d-5e64-b318-6904cabb7790")
+		(uuid "fb017c3b-ff47-56c2-a746-c6d1037da4a8")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "fusion_nods"
-		(at 124.7 103 90)
+		(at 124.8 103 90)
 		(layer "F.SilkS")
-		(uuid "74fd21c5-a153-5e3f-8eda-90ef74293d23")
+		(uuid "ad0b0ca1-3100-5393-99f6-4d45c4bdb4a7")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
 	(gr_text "+3V3_HOST"
-		(at 129.75 126.2 90)
+		(at 129.449999 126.2 90)
 		(layer "F.SilkS")
-		(uuid "ef5b8afe-8dd5-5429-be2e-61dc9caa7a6f")
+		(uuid "986558ef-a1fb-5d57-8cf4-6e03615e9d6d")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21592,7 +21592,7 @@
 		(uuid "5ef44985-1031-50d1-af6d-7d5b778efc76")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21604,7 +21604,7 @@
 		(uuid "f334f914-e1fa-5a6f-aa68-77df6fc9dddd")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21616,7 +21616,7 @@
 		(uuid "1d6aa888-4c7e-50e1-8f5c-91192121d330")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21628,7 +21628,7 @@
 		(uuid "84b2d084-14bf-5e67-b72c-836ae1895ede")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21640,7 +21640,7 @@
 		(uuid "96e9ea62-3ce8-5263-8d60-aef3ba3e1086")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21652,7 +21652,7 @@
 		(uuid "0acfb5cb-62b9-559b-8c33-d3731198b658")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21664,7 +21664,7 @@
 		(uuid "8be67a18-5786-52fb-90a7-b89b06c0eb5d")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21676,7 +21676,7 @@
 		(uuid "dde4430c-e45f-529c-b43f-12796d1b9516")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
@@ -21711,31 +21711,31 @@
 		(uuid "3686126b-6f56-50e7-a29a-36c808f865b5")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "J2: QSE1 OF THE FMC-QSE CARD"
-		(at 140 116.7 0)
+		(at 140 116.65 0)
 		(layer "B.SilkS")
-		(uuid "c89832af-b84a-5d19-ba00-7b3fce28eb7d")
+		(uuid "631eee68-5d7a-5e11-a36a-1fa4373441da")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "BANKS AND VADJ AT 1.8 V"
-		(at 140 118 0)
+		(at 140 118.1 0)
 		(layer "B.SilkS")
-		(uuid "d25bf7a3-a85c-5bb7-804f-d46d2bf20ca9")
+		(uuid "e7e8677e-85ef-5782-9e75-c2ad4e8f123d")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 0.8)
 				(thickness 0.15)
 			)
 			(justify mirror)

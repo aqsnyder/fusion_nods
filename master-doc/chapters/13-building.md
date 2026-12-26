@@ -176,6 +176,12 @@ A fab's assembly line takes no board as small as these. It puts a frame round ea
 
 A check looks at the places again whenever a part or an outline has moved.
 
+**Every label has to be legible.** The fab prints letters from 1.0 mm of height on. On the main board there is only room for 0.8 mm at some places, so its order asks for a finer printing. The battery board's labels are still that small, and grow with its next layout.
+
+**A screw may sit off centre.** In the widest hole that the fab may drill it stands up to 0.17 mm beside the middle. On two boards its head, or the post under it, could then have got to a supply line, with only lacquer between them. Those lines run further away now, and a check watches it.
+
+**No open hole in a pad.** Where a hole from one side of the board to the other opens in a pad, it draws the solder of the joint in. Four boards had 56 of them. They have none now, and the battery board follows. A check watches that, too.
+
 </div>
 <div>
 

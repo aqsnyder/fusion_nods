@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:37:01Z",
+ "generated": "2026-12-26T10:22:11Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "9a171624e3ab9e229f570fff8c395e667d63728272ace0ddb990d87aa46add8a",
+  "sha256": "d1f33faafc7b8a31c01e206688807b90f70e135c075c93babbf560757ce45392",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "sensor-board.physics.toml",
   "sha256": "7080a243868bef855b2f37c52949b8701ef2b2c4e1d0b2931b4cf883071fedbd"
  },
- "command": "kicad-physics returns sensor-board.kicad_pcb",
+ "command": "kicad-physics all sensor-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
@@ -69,7 +69,7 @@
     "layer": "In2.Cu",
     "net": "+1V8",
     "pieces": 2,
-    "mm2": 258.4
+    "mm2": 258.5
    },
    {
     "layer": "In2.Cu",
@@ -137,7 +137,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T21:04:04Z",
+  "record": "2026-12-26T08:56:30Z",
   "board_changed": true,
   "new": [],
   "gone": [],

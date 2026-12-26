@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:39:45Z",
+ "generated": "2026-12-26T10:37:29Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122",
+  "sha256": "a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
    "dirty": true
   }
  },
@@ -18,7 +18,7 @@
   "file": "display-board.physics.toml",
   "sha256": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429"
  },
- "command": "kicad-physics returns display-board.kicad_pcb",
+ "command": "kicad-physics all display-board.kicad_pcb",
  "check": "returns",
  "status": "ok",
  "returns": {
@@ -47,32 +47,32 @@
    {
     "layer": "F.Cu",
     "net": "GND",
-    "pieces": 2,
-    "mm2": 107.2
+    "pieces": 1,
+    "mm2": 50.2
    },
    {
     "layer": "In1.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 837.6
+    "mm2": 844.0
    },
    {
     "layer": "In2.Cu",
     "net": "+5V",
     "pieces": 1,
-    "mm2": 398.5
+    "mm2": 438.4
    },
    {
     "layer": "In2.Cu",
     "net": "GND",
     "pieces": 1,
-    "mm2": 345.3
+    "mm2": 323.4
    },
    {
     "layer": "B.Cu",
     "net": "GND",
     "pieces": 3,
-    "mm2": 369.7
+    "mm2": 340.9
    }
   ],
   "findings": [],
@@ -103,7 +103,7 @@
   ]
  },
  "returns_since": {
-  "record": "2026-12-25T22:25:07Z",
+  "record": "2026-12-26T09:29:36Z",
   "board_changed": true,
   "new": [],
   "gone": [],

@@ -26,7 +26,8 @@ def plain(raw):
 def shape(raw):
     """All that a board's 3D model is made from, but for its thickness: the outline, and each component with its place, its pads and
     holes and its 3D model. Not the copper between them, nor which net a pad belongs to and how it is joined to a plane, nor how large
-    a pad without a hole is, nor how far the solder mask is open round a pad, nor the name and the notes of the footprint that it comes from."""
+    a pad without a hole is, nor how far the solder mask is open round a pad, nor where its name is printed and how large, nor the name and
+    the notes of the footprint that it comes from."""
     left_out = (r'\n\t+\((?:net|uuid|pinfunction|pintype|zone_connect|thermal_\w+|solder_mask_margin) [^\n]*\)(?=\n)',
                 r'(?<=^\(footprint) "[^"]*"',
                 r'\n\t\t\((?:descr|tags) "(?:[^"\\]|\\.)*"\)',
@@ -36,6 +37,7 @@ def shape(raw):
     def body(block):
         for what in left_out:
             block = re.sub(what, '', block)
+        block = re.sub(r'(\n\t\t\(property "[^"]+" "(?:[^"\\]|\\.)*").*?\n\t\t\)', r'\1)', block, flags=re.S)
         return re.sub(flat, r'\1', block)
 
     blocks = re.split(r'\n\t(?=\()', plain(raw))

@@ -208,7 +208,7 @@ in still air of 49 °C. All are within what their makers allow, except [four on 
 | The same with pads on three more converters | *87 °C*, a converter | The USB switch, *82* of 85 °C |
 | Camera board, at the highest currents that Sony gives | *89 °C*, the 3.3 V regulator | The image sensor, *83* of 85 °C |
 | Screen board, a night picture | *85 °C*, the 1.8 V converter | The converter for -4.5 V, *77* of 85 °C |
-| Button board, both infrared lights on, held back by the program | *92 °C*, a light's driver | The drivers' capacitors, *84.5* of 85 °C |
+| Button board, both infrared lights on, held back by the program | *91 °C*, a light's driver | The drivers' capacitors, *84.4* of 85 °C |
 | Battery board, giving the most it can | *75 °C*, the current limiter | The red light, *67* of 85 °C |
 | Battery board, charging | *76 °C*, the charger | The charger, *75* of 85 °C |
 

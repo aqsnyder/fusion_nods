@@ -17,7 +17,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | DSI port 2, D1 (pair) | 100 | 93.2 | -6.8 | 14.9 | 0.0 | 8.0 | ok |
 | DSI port 2, D2 (pair) | 100 | 103.2 | +3.2 | 14.9 | 0.0 | 8.0 | ok |
 
-No line has moved since the record of 2026-12-25 22:24 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-26 09:29 UTC (the board file has changed since).
 
 ## DSI port 1, D3
 
@@ -268,11 +268,11 @@ No line has moved since the record of 2026-12-25 22:24 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `6898703659e972273dbf8684892104cb468322e2a72f047875c81b2e638e0122` |
-| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
-| Command | `kicad-physics impedance display-board.kicad_pcb` |
-| Run at | 2026-12-26 01:39:22 UTC |
+| Command | `kicad-physics all display-board.kicad_pcb` |
+| Run at | 2026-12-26 10:37:29 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

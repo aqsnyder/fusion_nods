@@ -22,14 +22,16 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "mechanical/helmet"))
+sys.path[:0] = [str(ROOT / "mechanical/helmet"), str(ROOT / "hw/tools")]
 import helmet  # noqa: E402
+import stackups  # noqa: E402
 
 PITCH = {1.6: 0.35, 2.0: 0.4, 2.5: 0.45}
 CORE = {1.6: 1.27, 2.0: 2.07, 2.5: 3.39}                    # mm2: what tears when a screw breaks (ISO 898-1)
 HEAD = {1.6: (3.5, 2.7, 3.0), 2.5: (5.4, 4.4, 4.7)}         # countersunk: the countersink on our drawings, and the head at least and at most (ISO 7046-1), diameters
 LONG = (3, 0.20), (6, 0.24), (10, 0.29)                     # up to this nominal length a screw may be so much longer or shorter (ISO 7045 and 7046-1)
 DRILL, PLATE = 0.1, 0.05                                    # how much shallower a hole, and how much thinner the clamped part may be: our drawings
+BOARDS = {"Main board": "main-board", "Screens and their boards": "display-board", "Button board": "ui-board", "Battery board": "battery-board", "Camera boards": "sensor-board"}
 STEEL, SHEAR = 500, 207                                     # MPa: stainless steel of class 50 tears, aluminium 6061-T6 shears off
 AHEAD = 6.0                                                 # mm: farther than this a tip is in the open
 FAR = 3.0                                                   # mm: with more room than this a row isn't worth its place in the picture
@@ -128,6 +130,11 @@ def look(path):
 
 
 # ---------------------------------------------------------------- what that means with real screws
+def off(place):
+    """How much thinner or thicker than drawn the clamped part of a place may be: a circuit board by a tenth, at least 0.1 mm (jlcpcb.com/capabilities/pcb-capabilities)."""
+    return max(0.1, stackups.nominal(BOARDS[place]) / 10) if place in BOARDS else PLATE
+
+
 def judge(one, exact):
     """Room left before the bottom when the part is clamped, as usual and at the worst; below nothing the screw stands there first. The thread that then holds it at the
     least, and what thread and screw carry. exact: the sealing screws are cut to length, not longer."""
@@ -141,8 +148,8 @@ def judge(one, exact):
     usual = worst = None
     if one["drawn"] is not None:                            # and the last thread of a blind hole isn't cut
         usual = round(one["drawn"] - lower[1] - PITCH[d], 2)
-        worst = round(one["drawn"] - lower[2] - longer - DRILL - PLATE - PITCH[d], 2)
-    least = one["grip"] + lower[0] - shorter - PLATE
+        worst = round(one["drawn"] - lower[2] - longer - DRILL - off(one["place"]) - PITCH[d], 2)
+    least = one["grip"] + lower[0] - shorter - off(one["place"])
     return one | {"usual": usual, "worst": worst, "least_grip": round(least, 1), "thread_N": round(0.7 * math.pi * d * least * SHEAR, -1), "screw_N": round(CORE[d] * STEEL, -1)}
 
 

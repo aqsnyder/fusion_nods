@@ -9,7 +9,7 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | 3V3 buck: U1 VIN-GND, input cap C4 (10u 0603) | 1.3 | 3 | 9 | 3.6 | ok |
 | 3V3 buck: U1 VIN-GND, bulk input cap C5 (22u 0805) | 1.5 | – | 10 | 3.2 | measured |
 
-No loop has moved since the record of 2026-12-25 20:36 UTC (same board file).
+No loop has moved since the record of 2026-12-25 20:52 UTC (the board file has changed since).
 
 ## 3V3 buck: U1 VIN-GND, input cap C4 (10u 0603)
 
@@ -56,14 +56,14 @@ No loop has moved since the record of 2026-12-25 20:36 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `19f4d0aa413e43b40f2b97db575b83d298ab5f815fcf92bfc387b8556faf4258` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `2e0a97f0683c897a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
-| Command | `kicad-physics loops thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-25 20:52:09 UTC |
+| Command | `kicad-physics all thermal-adapter.kicad_pcb` |
+| Run at | 2026-12-26 08:44:22 UTC |
 
 ## Reader notes
 

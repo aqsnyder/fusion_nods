@@ -15,7 +15,7 @@ in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still 
 | Layers | L1 charger, output and connectors, L2 solid ground, L3 supply planes and the gauge bus, L4 cell wires, fuse, protection |
 | Fab | [JLCPCB's JLC041211-3313](../tools/stackups.py), 1 oz of copper outside **and inside** (D-116). Rules `jlcpcb-multilayer`. Also passes `pcbway-standard` |
 | Parts | 63 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the two leaded thermistors, TH1 and TH2 |
-| Checks (2026-12-25) | ERC 0; DRC 0 errors and 0 warnings with schematic parity; `fab.py verify` and `check` pass |
+| Checks (2026-12-26) | ERC 0; DRC 0 errors with schematic parity. It warns that the 28 labels are only 0.8 and 0.9 mm high, those of the cells' wires too, and JLCPCB prints from 1.0 on: they grow with the board's next layout. With it four vias leave the pads of C10 and C11, where their open holes would draw the solder in ([`holes.py`](../tools/holes.py)). `fab.py verify` and `check` pass |
 | Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
 | Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
 | Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |

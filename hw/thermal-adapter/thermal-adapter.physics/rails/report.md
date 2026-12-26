@@ -17,7 +17,7 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | GND: the core's return to the buck | `GND` | 1.03 | 3.36 | 3.5 | 4 | 94 | 0.76 | ok |
 | +1V8: regulator to the buffers | `+1V8` | 0.03 | – | 0.2 | 0 | 2 | 0.03 | ok |
 
-No rail has moved since the record of 2026-12-25 20:38 UTC (same board file).
+No rail has moved since the record of 2026-12-25 20:52 UTC (the board file has changed since).
 
 ## VBUS: USB-C to the source jumper
 
@@ -294,14 +294,14 @@ No rail has moved since the record of 2026-12-25 20:38 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `thermal-adapter.kicad_pcb` |
-| Board checksum (SHA-256) | `70e8ba15daac0e053fccea040e18fe9632fc8aa2fb6559c5fc18a19ed521c43e` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `19f4d0aa413e43b40f2b97db575b83d298ab5f815fcf92bfc387b8556faf4258` |
+| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `thermal-adapter.physics.toml` (SHA-256 `2e0a97f0683c897a…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
-| Command | `kicad-physics rails thermal-adapter.kicad_pcb` |
-| Run at | 2026-12-25 20:52:12 UTC |
+| Command | `kicad-physics all thermal-adapter.kicad_pcb` |
+| Run at | 2026-12-26 08:44:22 UTC |
 
 ## Reader notes
 
