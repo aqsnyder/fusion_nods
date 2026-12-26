@@ -159,7 +159,7 @@ The fits that decide whether the goggle works:
 | Lens bores to the focus thread | Coaxial within 0.05 mm | So that the picture does not wander while focusing |
 | Focus stop | Pod body: 10.34 ±0.03 mm from the display carrier's seat to its rear end. Lens cell: 5.20 ±0.03 mm from its grip to the seat of the field lens | The lens cell stops *0.19 mm* before its glass would reach the screen |
 | Pod carrier on the housing | Two 2 mm dowel pins, pressed into the carrier, loose by 0.04 to 0.07 mm in the housing; flat faces, screwed together | It comes off and goes back without force, and turns by no more than *7 arcminutes*. That moves both eyes' pictures alike, by 4 pixels at most |
-| O-rings of the covers | Groove 1.30 wide and 0.76 mm deep for a 1 mm ring, Ra 0.8 | Squeezed by a quarter, with room to swell |
+| O-rings of the covers | Groove 1.30 wide and 0.76 mm deep for a 1 mm ring, Ra 0.8. In the next version 1.40 and 0.70, and finer tolerances | Squeezed by a quarter then, with room to swell, and still squeezed when every size is at its worst ([why](toughness.md#how-hard-the-seals-are-squeezed)) |
 
 Two things to do first: try the [printed goggle](try-on.md) on the helmet, and measure the bought parts in the table below. The mount shoe comes
 first of these: the bridge's four threads follow its holes.
@@ -174,6 +174,8 @@ reverse of the same order and reports every part and every screwdriver that is i
 
 **Every screw** gets a drop of low-strength threadlocker, [Loctite 222](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html) or its like, so that [vibration](toughness.md#vibration) can't
 turn it out. A screwdriver still can. Not the set screw on its nylon pellet, and none near the plastic lenses: it [can crack them](https://docs.rs-online.com/dd60/0900766b801e03b5.pdf).
+
+**Every O-ring** is measured before it goes in: one that is thinner than 0.95 mm is put aside ([why](toughness.md#how-hard-the-seals-are-squeezed)). It gets a little [grease](#glue-sealant-and-grease).
 
 **Each camera module.** Film FN-123 and board B on the rear of the cell, lens from the front. Focus it on the bench at 12 m and square it, then [three dots of glue](#glue-sealant-and-grease) beside the lens's head.
 
@@ -258,6 +260,21 @@ its tightest, as usual, and at its widest, by the curves of the pads' maker. *Ca
 
 If all chips of a main board came out low and its sheet thin, its warmest place would reach *118 °C* on the hottest day instead of 103, and the inside of the FPGA *99* of its 100 °C. With the new pads the warmest place is at *87 °C* and the FPGA at *82*,
 and the height of the chips hardly matters any more. The thick sheets spread as they are squeezed, so they are cut smaller than the chips: 16 x 16 mm for the FPGA, 8.5 x 9 mm for the memory.
+
+## Does every screw clamp?
+
+A screw that stands on the bottom of its hole feels tight and clamps nothing: its part sits loose, and the seal under it may not be pressed. In the model every screw has room before its tip. A real one has less. A countersunk head is
+[smaller than its countersink](https://cdn.standards.iteh.ai/samples/57373/eec1f81ca47845038a18aa4c66b91e22/ISO-7046-1-2011.pdf) and sits deeper, a screw may be 0.2 to 0.3 mm longer than it is called, and no tap cuts to the
+[bottom of a hole](https://fr.abrams-industries.com/tools/specifications/). A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-screws) finds all 74 in the 3D file and counts that in. *Calculated on 2026-12-26:*
+
+![Room left before the tip of each kind of screw, from the worst case to what the model draws](assets/img/reach.svg)
+
+- **Today,** as usual, they reach the bottom before they clamp, or just as they do, at *6* of 16 places, and with every size at its worst at *5* more. The pod carrier and the frames of the cable boots are *0.4 to 0.5 mm* short of clamping.
+- **In the model's next version** (D-121) every screw clamps as usual. At the very worst those of the boots' frames and the key plate touch the bottom, by *less than 0.1 mm*. The covers' screws are 3 mm long in place of 4, the battery lid's
+  6 in place of 8, and the holes for pod carrier, key plate and screens go deeper.
+- **The thread left** is short, *0.9 mm* at the least, at the boots' frames. Even there it holds as much as the screw itself, about *640 N*.
+- **Behind most holes** stands only *0.6 to 1.4 mm* of metal, and a drill's point goes *0.2 to 0.4 mm* deeper than the depth on a drawing. The next version's drawings say how far it may.
+- **The ring nut of each camera** has the same fault: it can come to rest on the end of the camera's own tube, which lies level with the housing's wall, in place of the wall. The next version's nut is hollow there.
 
 ## What is still a guess
 

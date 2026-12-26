@@ -398,7 +398,7 @@ def fn_118(p):
     p.size("Holes for the silicone keys FN-114, a 45\u00b0 cone to \u230010.2 outside", f"3 x {p.dia(8.4)} \u00b10.05", (out, P(54.7, 60.7, 3.5), (25, 3)))
     p.size("Recesses for the keys' flanges, which are the seal: floor flat 0.02, Ra 0.8", f"3 x {p.dia(10.3)} \u00b10.05 x {p.apart('x', 51.6, 52.2)} \u00b10.03", (inside, P(51.6, 76.9, 8.5), (8, -26)))
     p.hole("a", 1.8, "x", "\u23001.8 through, countersunk 90\u00b0 to \u23003.5", "screws FN-336", out)
-    p.hole("b", 1.25, "x", M16 + ", drill 1.25 x {L} deep, bottoming tap. Blind: water would come in here", "key plate, screws FN-336", inside)
+    p.hole("b", 1.25, "x", M16 + ", drill 1.25 x {L} deep, bottoming tap. Blind: water would come in here", "key plate, screws FN-357", inside)
     p.take(8.4, "x")                                            # nos. 5 and 6
     p.take(10.3, "x")
     return p.done(232, 14)
@@ -515,7 +515,7 @@ def fn_128(p):
     front.overall(14)
     front.cutting(side, P(-42.6, 64, -20.1), P(-22.4, 64, -20.1), "A")
     p.size("Thickness; the face on the boot flat 0.03, its edges broken 0.2", f"{p.apart('f', 62.5, 64)} \u00b10.05", (side, P(-24.5, 63.3, -20.1), (12, 9)))
-    p.size("Opening for the boot FN-109, edges rounded R0.2", "10.2 x 6.0", (front, P(-32.5, 62.5, -17.1), (8, 9)))
+    p.size("Opening for the boot FN-109, edges rounded R0.2", "9.8 x 6.0", (front, P(-32.5, 62.5, -17.1), (8, 9)))
     p.hole("a", 1.8, "y", "\u23001.8 through, countersunk 90\u00b0 to \u23003.5", "screws FN-336", front)
     return p.done(232, 14, notes=["Four for a goggle, all the same: two on the housing, two on the pods."])
 
@@ -652,7 +652,7 @@ def fn_137(p):
     p.size("Thickness, flat 0.05: it squeezes the keys' flanges in the lid FN-118", f"{p.apart('x', 50.6, 51.59)} \u00b10.03", (side, P(51.1, 60.5, 3.5), (12, 8)))
     p.size("Recesses the keys come to rest in, 0.4 on, when water presses on them", f"3 x {p.dia(8.6)} \u00b10.05 x {p.apart('x', 51.59, 51.19)} \u00b10.03", (out, P(51.59, 76.9, 7.8), (-27, -4)))
     p.size("Holes for the keys' plungers", f"3 x {p.dia(5.2)} \u00b10.05", (inside, P(50.6, 76.9, 6.1), (22, -20)))
-    p.hole("a", 1.8, "x", "\u23001.8 through, countersunk 90\u00b0 to \u23003.5", "screws FN-336, heads just below the face", inside)
+    p.hole("a", 1.8, "x", "\u23001.8 through, countersunk 90\u00b0 to \u23003.5", "screws FN-357, heads just below the face", inside)
     p.take(8.6, "x")                                            # nos. 2 and 3
     p.take(5.2, "x")
     return p.done(232, 14)

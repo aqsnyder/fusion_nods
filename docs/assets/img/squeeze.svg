@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 933 732" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="204" y="64" width="126" height="616" fill="#fdeee6"/>
+<rect x="420" y="64" width="225" height="616" fill="#eef4fd"/>
+<path d="M330 64V680" stroke="#666666"/>
+<text x="330" y="699" fill="#666666" text-anchor="middle">0</text>
+<path d="M420 64V680" stroke="#dddddd"/>
+<text x="420" y="699" fill="#666666" text-anchor="middle">10 %</text>
+<path d="M510 64V680" stroke="#dddddd"/>
+<text x="510" y="699" fill="#666666" text-anchor="middle">20 %</text>
+<path d="M600 64V680" stroke="#dddddd"/>
+<text x="600" y="699" fill="#666666" text-anchor="middle">30 %</text>
+<path d="M690 64V680" stroke="#dddddd"/>
+<text x="690" y="699" fill="#666666" text-anchor="middle">40 %</text>
+<text x="267" y="699" fill="#666666" text-anchor="middle">doesn't touch</text>
+<text x="532" y="720" fill="#666666" text-anchor="middle">squeezed by; tinted: what the rings' makers ask for</text>
+<path d="M330.0 22.0H356.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="343.0" cy="22.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="368" y="27" fill="#666666" text-anchor="start">today</text>
+<path d="M430.0 22.0H456.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="443.0" cy="22.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="468" y="27" fill="#666666" text-anchor="start">the model's next version</text>
+<text x="735" y="54" fill="#666666" text-anchor="start">left at -46 °C, after years</text>
+<text x="12" y="91" fill="#191919" text-anchor="start">Pod cover</text>
+<path d="M299.4 77.0H636.9" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="500.1" cy="77.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="82" fill="#666666" text-anchor="start">nothing</text>
+<path d="M404.7 95.0H656.7" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="555.0" cy="95.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="100" fill="#191919" text-anchor="start">0.04 mm</text>
+<path d="M12 108H924" stroke="#dddddd"/>
+<text x="12" y="135" fill="#191919" text-anchor="start">Rear cover</text>
+<path d="M295.8 121.0H637.8" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="497.4" cy="121.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="126" fill="#666666" text-anchor="start">nothing</text>
+<path d="M402.9 139.0H657.6" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="554.1" cy="139.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="144" fill="#191919" text-anchor="start">0.03 mm</text>
+<path d="M12 152H924" stroke="#dddddd"/>
+<text x="12" y="179" fill="#191919" text-anchor="start">Bottom cover</text>
+<path d="M301.2 165.0H634.2" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="500.1" cy="165.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="170" fill="#666666" text-anchor="start">nothing</text>
+<path d="M406.5 183.0H653.1" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="554.1" cy="183.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="188" fill="#191919" text-anchor="start">0.04 mm</text>
+<path d="M12 196H924" stroke="#dddddd"/>
+<text x="12" y="223" fill="#191919" text-anchor="start">Button lid</text>
+<path d="M290.4 209.0H646.8" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="497.4" cy="209.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="214" fill="#666666" text-anchor="start">nothing</text>
+<path d="M397.5 227.0H668.4" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="555.9" cy="227.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="232" fill="#191919" text-anchor="start">0.03 mm</text>
+<path d="M12 240H924" stroke="#dddddd"/>
+<text x="12" y="267" fill="#191919" text-anchor="start">Battery lid</text>
+<path d="M292.2 253.0H589.2" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="476.7" cy="253.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="258" fill="#666666" text-anchor="start">nothing</text>
+<path d="M394.8 271.0H605.4" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="523.5" cy="271.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="276" fill="#191919" text-anchor="start">0.03 mm</text>
+<path d="M12 284H924" stroke="#dddddd"/>
+<text x="12" y="311" fill="#191919" text-anchor="start">Lens cell</text>
+<path d="M296.7 297.0H694.5" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="429.0" cy="297.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="302" fill="#666666" text-anchor="start">nothing</text>
+<path d="M415.5 315.0H689.1" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="528.9" cy="315.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="320" fill="#191919" text-anchor="start">0.04 mm</text>
+<path d="M12 328H924" stroke="#dddddd"/>
+<text x="12" y="355" fill="#191919" text-anchor="start">Camera cell</text>
+<path d="M339.9 341.0H614.4" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="494.7" cy="341.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="346" fill="#666666" text-anchor="start">nothing</text>
+<path d="M414.6 359.0H673.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="561.3" cy="359.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="364" fill="#191919" text-anchor="start">0.04 mm</text>
+<path d="M12 372H924" stroke="#dddddd"/>
+<text x="12" y="399" fill="#191919" text-anchor="start">Battery socket's cap</text>
+<path d="M319.2 385.0H667.5" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="519.0" cy="385.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="390" fill="#666666" text-anchor="start">nothing</text>
+<path d="M411.0 403.0H692.7" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="572.1" cy="403.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="408" fill="#191919" text-anchor="start">0.04 mm</text>
+<path d="M12 416H924" stroke="#dddddd"/>
+<text x="12" y="443" fill="#191919" text-anchor="start">Camera window</text>
+<path d="M456.9 429.0H705.3" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="591.0" cy="429.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="434" fill="#666666" text-anchor="start">0.07 mm</text>
+<path d="M398.4 447.0H596.4" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="510.0" cy="447.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="452" fill="#191919" text-anchor="start">0.03 mm</text>
+<path d="M12 460H924" stroke="#dddddd"/>
+<text x="12" y="487" fill="#191919" text-anchor="start">Thermal window</text>
+<path d="M418.2 473.0H629.7" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="537.0" cy="473.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="478" fill="#666666" text-anchor="start">0.04 mm</text>
+<path d="M447.0 491.0H654.9" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="564.0" cy="491.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="496" fill="#191919" text-anchor="start">0.07 mm</text>
+<path d="M12 504H924" stroke="#dddddd"/>
+<text x="12" y="531" fill="#191919" text-anchor="start">Mount bridge</text>
+<path d="M428.1 517.0H621.6" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="537.0" cy="517.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="522" fill="#666666" text-anchor="start">0.05 mm</text>
+<path d="M466.8 535.0H654.9" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="573.0" cy="535.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="540" fill="#191919" text-anchor="start">0.08 mm</text>
+<path d="M12 548H924" stroke="#dddddd"/>
+<text x="12" y="575" fill="#191919" text-anchor="start">Key</text>
+<path d="M210.3 561.0H527.1" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="299.4" cy="561.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="566" fill="#666666" text-anchor="start">nothing</text>
+<path d="M420.0 579.0H660.3" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="555.0" cy="579.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="584" fill="#191919" text-anchor="start">0.04 mm</text>
+<path d="M12 592H924" stroke="#dddddd"/>
+<text x="12" y="619" fill="#191919" text-anchor="start">Charging cap</text>
+<path d="M422.7 614.0H700.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="582.0" cy="614.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="619" fill="#191919" text-anchor="start">0.05 mm</text>
+<path d="M12 636H924" stroke="#dddddd"/>
+<text x="12" y="663" fill="#191919" text-anchor="start">Cable boot</text>
+<path d="M408.3 658.0H672.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="560.4" cy="658.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="663" fill="#191919" text-anchor="start">0.03 mm</text>
+</svg>

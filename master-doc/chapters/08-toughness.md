@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -37,6 +37,38 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 {{ fig("docs/assets/img/exploded/cut-cable.png", "Cut through the silicone boot between the housing, left, and a display pod, right. It bends when the pod slides to fit the wearer's eyes.", height=4.6) }}
 
 A search through the CAD model with a ball of 0.6 mm finds no way in, neither to the housing, nor to a pod, nor to the battery case.
+
+<div class="new"></div>
+
+## How hard the seals are squeezed
+
+{{ fig("docs/assets/img/squeeze.svg", "How hard each seal is squeezed, from the widest groove on the left to the tightest on the right. The dot is where it will usually be. In the orange zone the seal doesn't touch its wall. Calculated from the shop drawings, not measured.", height=4.55) }}
+
+<div class="two">
+
+**A rubber ring seals only while it is squeezed.** Ours are 1 mm thick, and ring, groove and wall may each come out a few hundredths of a millimetre off. As drawn today a ring is usually squeezed by a fifth. With every size at its worst it would miss its wall by up to 0.04 mm.
+
+**Three kinds of seal couldn't work at all.** Nothing presses on the rims of the three keys, the screws that should press the cable boots stand on the bottom of their holes first, and the ring in the battery's charging cap lies half on a thread.
+
+**The model's next version** has shallower grooves, closer covers, a round bead on keys and boots, and a new cap. Even at the worst every seal keeps 7 % or more, and some of that at -46 °C and after years.
+
+**Every ring is measured** before it goes in, and every closed goggle is tested for leaks.
+
+</div>
+
+<div class="new"></div>
+
+## Does every screw clamp?
+
+{{ fig("docs/assets/img/reach.svg", "The room left before the tip of each kind of screw when it clamps its part, from the worst case on the left to what the model draws on the right. The dot is what is usual. In the orange zone the screw stands on the bottom of its hole first.", height=4.7) }}
+
+<div class="two">
+
+**A screw that stands on the bottom of its hole** feels tight and clamps nothing. In the model every screw has room before its tip. A real one sits deeper, may be longer than it is called, and finds no thread right at the bottom.
+
+**At 6 of 16 places** today's screws would usually stand on the bottom before they clamp, or just as they do. In the next version of the model none does: most of them are shorter there, and some of the holes deeper.
+
+</div>
 
 <div class="new"></div>
 

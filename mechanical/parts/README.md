@@ -54,6 +54,7 @@ All get a fine bead blast and black hard anodise, MIL-A-8625 type III, class 2, 
 
 A mill and a lathe can cut every one of them. The few inside corners that no cutter reaches are on
 outside faces, where a radius up to 1.5 mm does no harm, and the drawings say so. O-ring grooves are 1.30 mm wide and 0.76 mm deep, with Ra 0.8 where the ring runs.
+The model's next version makes them shallower, and the screws of the covers shorter ([D-120, D-121](../../docs/decisions.md)): wait for it before any metal is cut.
 
 ## Cast in black silicone
 

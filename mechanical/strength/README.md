@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
-Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, and how hard the
-soft heat pads press on their chips. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
+soft heat pads press on their chips, how hard every seal is squeezed, and whether every screw clamps. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -12,10 +12,12 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/vibration.py                    # what rings, and how hard it is shaken: "Vibration" below
 ~/fem/bin/python mechanical/strength/fall.py                         # how far the boards bend when the goggle falls: "A fall, for what is inside" below
 ~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
+python3 mechanical/strength/squeeze.py                               # how hard every seal is squeezed at the worst sizes: "The seals" below
+python3 mechanical/strength/reach.py                                 # does every screw clamp before it stands on the bottom of its hole: "The screws" below
 ```
 
 The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
-[model built without it](../ONSHAPE.md#without-onshape). `fall.py` and `pads.py` need only what is in the repository. gmsh needs `libGLU.so.1` (`libglu1-mesa`).
+[model built without it](../ONSHAPE.md#without-onshape). The others need only what is in the repository; `squeeze.py` reads the drawings with pdftotext (`poppler-utils`). gmsh needs `libGLU.so.1` (`libglu1-mesa`).
 `strength.py` works on two parts at a time; four need more than 16 GB of memory.
 
 ## The loads
@@ -137,10 +139,80 @@ Under them the main board bends by *0.07 mm* at the tightest, today as in the ne
 
 Up to *19 g* the next version's pads hold the core against its seat, today's not at all. Then a knock of 40 g for 11 ms drives it *0.18 mm* into them, today *0.28*, and one of 75 g for 6 ms *0.37 mm* in both.
 
+## The seals
+
+`squeeze.py`, a second, asks of every seal how hard it is squeezed when ring, groove and wall all come out at the worst that the shop drawings allow (D-120). It writes `squeeze.json` and `docs/assets/img/squeeze.svg`. What it means for the
+goggle: [docs/toughness.md](../../docs/toughness.md#how-hard-the-seals-are-squeezed).
+
+| | |
+|---|---|
+| Sizes | Written in the program as they stand on the drawings in `mechanical/parts`, and looked up there at each run. It stops when a drawing says something else |
+| Three states | Tightest: the thickest ring in the shallowest groove, at the side to which the cover is pushed. Usual: every size in the middle, the cover too. Only the lens cells lie at one side then, because the pellets that give the focus its drag push them there. Widest: the thinnest ring in the deepest groove, at the far side |
+| Rings | 1 mm, *±0.08* by [ISO 3601-1](https://www.polymax.co.uk/o-ring-tolerance-guide). Stretched round their grooves by up to 5 % they get up to 3 % thinner ([Trelleborg](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf)) |
+| Walls | A ring of 70 Shore pushes with *0.3 to 1.2 N* on each millimetre as usual, and up to *3.4*, by *Lindley's formula*. How far a thin wall gives way to that comes from the finite elements of `strength.py` (`--walls`, two minutes): *0.07 mm* for 1 N/mm at the battery tray, held by its lid's eight screws, and *0.02 mm* or less elsewhere |
+| Cold | Fluorosilicone shrinks by [0.0002 a degree](https://parker.com/promotionsite/oring-ehandbook/us/en/ehome/Coefficient-of-Thermal-Expansion). The metal holds a ring lengthwise, so all of it goes into its thickness: *0.02 mm* from 20 to -46 °C |
+| Years | A ring doesn't spring back from *30 %* of its squeeze any more. Fluorosilicone takes [decades](https://www.sandia.gov/research/publications/details/predicting-the-lifetime-of-fluorosilicone-o-rings-2008-11-01/) to get there at room temperature |
+| By chance | 200,000 goggles, every size anywhere between its limits with the same likelihood, the rings of one kind from one bag |
+
+At its tightest, as usual, and at its widest, in percent of the ring's thickness:
+
+| Seal | Today | In the next version |
+|---|---|---|
+| Covers of pods, housing and buttons | *34, 19, none* | *36, 25, 8* |
+| Battery lid | *29, 16, none* | *31, 22, 7* |
+| Lens cells | *40, 11, none* | *40, 22, 10* |
+| Camera cells | *32, 18, 1* | *38, 26, 9* |
+| Caps of the battery sockets | *38, 21, none* | *40, 27, 9* |
+| Charging cap | on a thread | *41, 28, 10* |
+| Camera windows, between two faces | *42, 29, 14* | *30, 20, 8* |
+| Thermal window, mount bridge, between two faces | *33, 23, 10* | *36, 26, 13* |
+| Keys | *22, none, none* | *37, 25, 10* |
+| Cable boots | nothing presses on them | *38, 26, 9* |
+
+Of the goggles made up by chance *1.2 %* have a ring today that misses its wall at one side, *35 %* one squeezed there by less than 5 %, *91 %* one below 10 %. In the next version none is below 10 %. Its makers ask for
+[10 to 35 %](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf) between walls that don't move, and by an old rule for [0.18 mm](https://o-ring.info/en/o-ring/Technical%20Handbook/07%20-%20ERIKS%20nv%20-%20O-ring%20Technical%20handbook%20-%20Designing%20with%20Rubber%20-%20New%20-%20.pdf)
+with any ring. As usual it is *0.20 to 0.28 mm* in the next version, at the widest *0.06 to 0.14*. That is why every ring is measured before it goes in, and every closed goggle tested for leaks.
+
+At the tightest the groove is full, today as in the next version. Then the ring itself keeps its cover from going all the way to that side.
+
+## The screws
+
+`reach.py`, ten seconds, asks of every screw whether it clamps its part before it stands on the bottom of its hole (D-121). It writes `reach.json` and `docs/assets/img/reach.svg`. What it means for the goggle:
+[docs/mechanical.md](../../docs/mechanical.md#does-every-screw-clamp).
+
+| | |
+|---|---|
+| Room | From the 3D file: along the axis of each screw from its tip to the next metal, and the metal behind that |
+| Countersunk heads | Really [2.7 to 3.0 mm](https://cdn.standards.iteh.ai/samples/57373/eec1f81ca47845038a18aa4c66b91e22/ISO-7046-1-2011.pdf) wide with M1.6 and 4.4 to 4.7 with M2.5, in countersinks of 3.5 and 5.4 mm. So the screw goes *0.25 to 0.5 mm* farther in than drawn |
+| Length | *±0.20 mm* at 3 mm, *±0.24* at 4 to 6, *±0.29* at 8 and 10, by the same standard. The next version's sealing screws are shortened by hand, +0/-0.3 |
+| Hole | The last thread before the bottom isn't there: taps leave [1.5 to 2](https://fr.abrams-industries.com/tools/specifications/) uncut, and the pointed end of a screw takes up to one of them back. The hole may be 0.1 mm too shallow, the clamped part 0.05 too thin |
+| Thread | Counted every tenth of a millimetre where metal lies round the screw. Aluminium 6061-T6 shears off at 207 MPa, over *0.7* of the cylinder round the thread. The screws count as class 50, which most of them exceed |
+
+Room left as usual and at the worst, mm; below nothing the screw stands on the bottom first:
+
+| Place | Today | In the next version |
+|---|---|---|
+| Pod carrier | *-0.47, -0.99* | *0.73, 0.21* |
+| Frames of the cable boots | *-0.43, -0.90* | *0.37, -0.06* |
+| Key plate | *-0.37, -0.80* | *0.42, -0.01* |
+| Rear cover, button lid | *-0.08, -0.55* | *0.92, 0.49* |
+| Bottom cover, sealing screws | *-0.01, -0.45* | *0.49, 0.34* |
+| Pod covers | *0.12, -0.35* | *1.12, 0.69* |
+| Main board | *0.09, -0.30* | *1.09, 0.70* |
+| Screens and their boards | *0.17, -0.27* | *0.51, 0.07* |
+| Battery lid | *0.19, -0.25* | *2.19, 1.80* |
+| Rear cover, sealing screws | *0.29, -0.10* | *0.29, 0.14* |
+| Battery board | *0.99, 0.60* | *0.45, 0.06* |
+
+The button board, the mount bridge, the camera boards and the purge port have *0.3 mm* or more at the worst in both.
+
+`--next OTHER.glb` takes the numbers of the next version from its own 3D file, which isn't in the repository yet, and keeps them in `reach.json`.
+
 ## What it leaves out
 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
-- **O-rings, screws and glue.** That the rings stay squeezed is judged from how far the covers bow: at most 0.2 mm, along the wall that the ring presses on, not away from it.
+- **Glue,** and the bow of a cover: at most 0.2 mm, along the wall that its ring presses on, not away from it.
+- **The rings that come with bought parts,** under the heads of the sealing screws, in the battery sockets and at the pack's valve, and the second ring round the thermal core's lens, whose size waits for FLIR's drawing (Q-28).
 - **Fatigue, corrosion and faults in the metal.** Each load comes once.
 - **A real fall, for the metal.** 500 g is a steady push, not a blow. How far the goggle may fall is worked out from it by hand: until its metal yields the carrier takes up *0.34 to 0.87 J*, depending on the direction, and that much both pods bring along after
   0.3 to 0.75 m. Straight onto an eyepiece it is everything but that pod that has to be stopped, 386 g, and by one side of the carrier: *0.4 J* or 0.1 m. From 0.3 m on the pod then closes its gap of 2 mm and strikes the rear cover.
