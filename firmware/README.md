@@ -108,6 +108,7 @@ firmware/
 
 There is one endless loop. Between any two of its other jobs it looks whether something for the picture is due, and a look comes at least every *0.4 ms*. Interrupts only note when a picture begins and
 fetch the motion sensor's readings. When nothing is due the processor rests.
+No job may take longer than *0.3 ms*: the first shifts for the noise reduction are wanted 0.47 ms after a picture's interrupt, and working them out takes *0.2*. The longest one now is a message to a camera that wakes, *0.27 ms*.
 
 **The calibration** is made by [`tools/calibration.py`](tools/calibration.py) from what is measured on the bench ([`tools/goggle.toml`](tools/goggle.toml), for now all guesses), from what
 [photographs through the eyepieces](../calibration/) tell about the finished goggle (a second file of the same kind: what stands in the later one counts), from the [FPGA's tables](../gateware/model/tables.py), and from two files that must not be published: the screen's commands and the register values that Sony recommends. They belong into `firmware/private/`, which git ignores.

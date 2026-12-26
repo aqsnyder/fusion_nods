@@ -98,7 +98,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 
 ### 1D: firmware
 
-- [x] The microcontroller's program written for board A: start, stop and what to do when a part fails; setup of cameras, screens and thermal core; exposure; buttons, settings (REG-2), signs; infrared lights; battery; calibration in the flash. 2026-12-23 (D-84 to D-87): [what it does, and what came out](firmware.md).
+- [x] The microcontroller's program written for board A: start, stop and what to do when a part fails; setup of cameras, screens and thermal core; exposure; buttons, settings (REG-2), signs; infrared lights; battery; calibration in the flash. 2026-12-23 (D-84 to D-87): [what it does, and what came out](firmware.md). A button that sticks doesn't take the others with it any more, 2026-12-26 (D-125).
 - [x] For every picture: how far the head has turned, from the motion sensor ([what the FPGA wants, and when](https://github.com/aqsnyder/fusion_nods/blob/main/firmware/README.md#what-the-fpga-wants-and-when)). In time in the simulation, where the finished program runs instruction by instruction on a simulated chip.
 - [x] The program in a version for the bench, where the chip sits on a bought board without a battery and with one eye. In the simulation since 2026-12-24.
 - [ ] The program on a real STM32G474, [wired to the development kit](bench.md#every-wire). **Done when** a camera, a screen and a Boson run through it, and its times are measured.
@@ -135,7 +135,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 ## Phase 4: optics and housing
 
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
-- [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-123), after the [printed one](try-on.md) has been on the helmet (0B).
+- [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-124), after the [printed one](try-on.md) has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).

@@ -60,7 +60,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Vibration:** the goggle first rings at 140 Hz, its boards from 1,080 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **A fall from 1.5 m onto concrete:** how far the circuit boards bend. Two need one more screw each, and the screens' boards a soft stop ([chapter 8](#c-08)).
 - **Seals:** how hard each is squeezed at the worst sizes that the drawings allow ([chapter 8](#c-08)).
-- **Screws and rings:** whether each of 74 screws clamps, and each threaded ring reaches its stop ([chapter 8](#c-08)).
+- **Screws, rings, buttons:** whether each of 74 screws clamps, each threaded ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
 - **Heat of the whole goggle:** 2.3 million cells. The screens stand 24.6 °C above still air, the image sensors 29.5 °C.
 
 ## Both eyes and the heat in line

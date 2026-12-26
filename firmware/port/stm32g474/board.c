@@ -393,11 +393,11 @@ void port_rest(uint32_t (*most)(void)) {
 enum { MOTION = 1 << 11, KEYS = 1 << 13 | 1 << 14 | 1 << 15 };                  /* lines of EXTI, named after their pins */
 
 /* Stop 1: all clocks stand still, RAM and pins stay. TIM2 can't take the time of a call then, so the motion sensor is read here */
-void port_sleep(void) {
+void port_sleep(bool (*quiet)(void)) {
     interrupts_off();                           /* they still wake it */
     EXTI->PR1 = KEYS | MOTION;
     irq_forget(EXTI15_10_IRQn);
-    if (!port_get(KEY_FRONT) && !port_get(KEY_REAR) && !port_get(KEY_LOWER)) {
+    if (quiet()) {
         if (measures) {
             adc_ends(ADC1);
             adc_ends(ADC2);
@@ -533,7 +533,7 @@ void board_start(void) {
 
     SYSCFG->EXTICR[2] = 1 << SYSCFG_EXTICR3_EXTI11_Pos;                         /* line 11 is PB11, 13 to 15 are port C's */
     SYSCFG->EXTICR[3] = 2 << SYSCFG_EXTICR4_EXTI13_Pos | 2 << SYSCFG_EXTICR4_EXTI14_Pos | 2 << SYSCFG_EXTICR4_EXTI15_Pos;
-    EXTI->RTSR1 |= MOTION;
+    EXTI->RTSR1 |= MOTION | KEYS;               /* those that a dive has pressed, or that were stuck, come up while it sleeps as well */
     EXTI->FTSR1 |= KEYS;
     EXTI->IMR1 |= MOTION | KEYS;
 

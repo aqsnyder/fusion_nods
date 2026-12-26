@@ -666,6 +666,12 @@ static int keys() {
   w.run(0.3);
   expect(w.screen[0].level == 0, "lower and rear: darker, down to %d", w.screen[0].level);
   expect(w.r(FPGA_HEAT_LEFT) == 0, "and letting go of the lower key does nothing else");
+  w.keys[2] = true;
+  w.run(0.2);
+  for (int k : {0, 0, 1}) { w.keys[k] = true; w.run(0.15); w.keys[k] = false; w.run(0.15); }
+  w.keys[2] = false;
+  w.run(0.3);
+  expect(w.screen[0].level == 1, "lower held, twice front and once rear: two steps brighter and one back, to %d", w.screen[0].level);
 
   tap(4, 1.2);                                          // the set-up line: light, power, across, down, flat field, near
   expect(w.text(66) == "LIGHT: FLOOD", "lower key held: the set-up line [%s]", w.text(66).c_str());
@@ -707,10 +713,132 @@ static int keys() {
     w.run(6);
     for (int k : o[order]) { w.keys[k] = false; w.run(0.4); }
     w.run(2.5);
-    expect(w.pin[PWR_EN] && !w.pin[ILLUM_ARM] && keep.mode == mode && w.r(FPGA_HEAT_LEFT) == (256u << 16 | 0xfe80), "water presses %d, %d, %d: on, no light, nothing lost",
+    expect(w.pin[PWR_EN] && !w.pin[ILLUM_ARM] && keep.mode == mode && !menu_aims() && w.r(FPGA_HEAT_LEFT) == (256u << 16 | 0xfe80), "water presses %d, %d, %d: on, no aim mode, no light, nothing lost",
            o[order][0], o[order][1], o[order][2]);
-    if (menu_aims()) tap(1);
   }
+  for (auto [a, b, c] : {std::array{1, 2, 0}, {2, 0, 1}, {0, 1, 2}}) {                      // the same on a slow way down and up again
+    int mode = keep.mode;
+    for (int k : {a, b, c}) { w.keys[k] = true; w.run(12); }
+    w.run(20);
+    for (int k : {c, b, a}) { w.keys[k] = false; w.run(12); }
+    expect(w.pin[PWR_EN] && !w.pin[ILLUM_ARM] && keep.mode == mode && !menu_aims() && w.r(FPGA_HEAT_LEFT) == (256u << 16 | 0xfe80), "and slowly %d, %d, %d: the same", a, b, c);
+  }
+  return w.finish();
+}
+
+// One key stays down: dirt beside it, a strap over it, a broken switch. After ten seconds the other two work without it, and so do on and off
+static int stuck() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  w.begin();
+  auto hold = [&](int bits, bool down) { for (int i = 0; i < 3; i++) if (bits >> i & 1) w.keys[i] = down; };             // w.press() would let go of that one too
+  auto with = [&](int bits, double s) { hold(bits, true); w.run(s); hold(bits, false); w.run(0.3); };
+  auto on = [&] { return w.until([&] { return w.both(); }, 5) >= 0; };
+  static const char *const names[3] = {"front", "rear", "lower"};
+#ifdef CHIP
+  enum { FROM = 0, TO = 1 };                            // what the program decides is the same there, and it takes longer
+#else
+  enum { FROM = 0, TO = 3 };
+#endif
+  for (int k = FROM; k < TO; k++) {
+    hold(k ? 7 : 1, true);                              // from the start, or after a dive that pressed all three
+    w.run(5);
+    hold(7 & ~(1 << k), false);
+    w.run(11);
+    int mode = keep.mode, level = w.screen[0].level;
+    uint32_t far = w.r(FPGA_HEAT_LEFT);
+    expect(w.text(170) != "AIM" && !w.pin[ILLUM_ARM], "the %s key stays down: no aim mode, no light [%s]", names[k], w.line().c_str());
+    expect(w.text(312) == "KEY STUCK", "and the line says so [%s]", w.text(312).c_str());
+    if (k != 0) {
+      with(1, 0.15);
+      expect(w.text(170) == "AIM", "the front key: aim mode [%s]", w.text(170).c_str());
+      with(1, 0.15);
+      expect(w.text(170) != "AIM", "and back");
+    }
+    if (k != 1) {
+      with(2, 0.15);
+      expect(keep.mode == (mode + 1) % 5, "the rear key: mode %d", keep.mode);
+    }
+    if (k != 2) {
+      with(4, 0.15);
+      expect(w.r(FPGA_HEAT_LEFT) != far, "the lower key: near");
+      with(4, 0.15);
+      expect(w.r(FPGA_HEAT_LEFT) == far, "and back");
+      hold(4, true);
+      w.run(0.2);
+      with(k ? 1 : 2, 0.15);
+      hold(4, false);
+      w.run(0.3);
+      expect(w.screen[0].level == level + (k ? 1 : -1), "and with the other one %s", k ? "brighter" : "darker");
+    } else {
+      with(2, 1.2);
+      expect(w.pin[ILLUM_ARM] && w.lamp_watts() > 0, "the rear key held: infrared light on");
+      with(2, 1.2);
+      expect(!w.pin[ILLUM_ARM] && w.lamp_watts() == 0, "and off");
+    }
+    int both = 3 & ~(1 << k);                           // whoever holds front and rear presses the one that is down already, too
+    hold(both, true);
+    w.run(1.2);
+    expect(w.text(66) == "LET GO: OFF" && !w.pin[ILLUM_ARM], "front and rear held: [%s]", w.text(66).c_str());
+    hold(both, false);
+    w.run(2);
+    expect(!w.pin[PWR_EN] && w.lamp_watts() == 0, "let go: off, and no light");
+    double slept = w.slept, at = w.t;
+    w.run(5);
+    expect((w.slept - slept) / (w.t - at) > 0.95, "asleep %.0f %% of the time although the %s key is down", 100 * (w.slept - slept) / (w.t - at), names[k]);
+    with(both, 1.2);
+    expect(on(), "and on again in the same way");
+    w.run(1);
+    for (int first = 0; first < 2 && k < 2; first++) {  // whoever presses both may free it by that
+      hold(both, true);
+      w.run(1.2);
+      if (first) hold(1 << k, false);
+      if (first) w.run(0.05);
+      hold(3, false);
+      w.run(2);
+      expect(!w.pin[PWR_EN] && !w.pin[ILLUM_ARM], "the %s key comes loose, %s: off, and no light", names[k], first ? "just before the other one is let go" : "together with the other one");
+      with(3, 1.2);
+      expect(on(), "on again");
+      hold(1 << k, true);
+      w.run(12);
+    }
+    mode = keep.mode;
+    hold(1 << k, false);
+    w.run(1);
+    expect(w.pin[PWR_EN] && keep.mode == mode && w.text(170) != "AIM" && w.r(FPGA_HEAT_LEFT) == far && w.text(312) == "", "the %s key comes up at last: nothing else happens [%s]", names[k], w.line().c_str());
+    with(1 << k, 0.15);
+    expect(k == 0 ? w.text(170) == "AIM" : k == 1 ? keep.mode == (mode + 1) % 5 : w.r(FPGA_HEAT_LEFT) != far, "and it does again what it did");
+    if (k != 1) with(1 << k, 0.15);
+  }
+  with(3, 1.2);
+  w.run(3);
+  expect(!w.pin[PWR_EN], "off");
+  hold(1, true);                                        // in a bag
+  w.run(12);
+  double slept = w.slept, at = w.t;
+  w.run(20);
+  expect((w.slept - slept) / (w.t - at) > 0.95, "a key that goes down while it is off keeps it awake for ten seconds: then asleep %.0f %% of the time", 100 * (w.slept - slept) / (w.t - at));
+  hold(1, false);
+  w.run(2);
+  with(1, 0.15);
+  with(1, 1.2);
+  w.run(1);
+  expect(!w.pin[PWR_EN], "it comes up while it sleeps. Pressed again alone it is an ordinary front key");
+  with(3, 1.2);
+  expect(on(), "and with the rear one it switches on");
+  w.run(1);
+  with(3, 1.2);
+  w.run(3);
+  hold(7, true);                                        // it falls into the water
+  w.run(12);
+  slept = w.slept, at = w.t;
+  w.run(20);
+  expect((w.slept - slept) / (w.t - at) > 0.95 && !w.pin[PWR_EN], "off and under water: asleep %.0f %% of the time", 100 * (w.slept - slept) / (w.t - at));
+  hold(7, false);
+  w.run(2);
+  with(3, 1.2);
+  expect(on(), "out of the water the first press counts");
+  w.run(1);
   return w.finish();
 }
 
@@ -866,6 +994,34 @@ static int doze() {
   w.run(2);
   return w.finish();
 }
+
+// The line in the picture changes again and again, at any moment of a picture. Painting it may not hold up the shifts for the noise reduction
+static int paints() {
+  Goggle w;
+  std::mt19937 dice(1);
+  w.light[0] = w.light[1] = 8;
+  w.begin();
+  w.press(4, 0.15);
+  w.run(0.3);
+  w.press(2, 1);
+  w.run(1);
+  expect(w.text(312) == "NEAR 2 m" && w.text(468) == "IR", "a long line [%s]", w.line().c_str());
+  w.keys[2] = true;                                     // held, the other two change the brightness
+  w.run(0.3);
+  int changes = 0;
+  for (int i = 0; i < 300; i++) {
+    std::string before = w.text(170);
+    w.keys[i / 5 % 2] = true;
+    w.run(0.04 + 0.017 * (dice() % 1000) / 1000);
+    w.keys[0] = w.keys[1] = false;
+    w.run(0.04);
+    changes += w.text(170) != before;
+  }
+  w.keys[2] = false;
+  expect(changes > 200, "%d times another brightness, and the line said so", changes);
+  expect(!w.fpga.rows_wrong && w.fpga.slack > 100, "every row of shifts came in time, the closest %.0f us before it was wanted", w.fpga.slack);
+  return w.finish();
+}
 #endif
 
 static int alone() {
@@ -977,6 +1133,19 @@ static int faults() {
   w.supply_broken = false;
   s = w.until(eyes, 20);
   expect(s >= 0, "back after %.1f s", s);
+  for (bool late : {false, true}) {
+    w.run(11);
+    w.press(3, 1.2);
+    w.run(3);
+    w.press(3, 1.2);
+    w.until([&] { return late ? w.pin[CRESET_N] : w.good(); }, 3);
+    w.run(late ? 0.05 : 0.003);
+    w.supply_broken = true;
+    w.run(0.001);
+    w.supply_broken = false;
+    s = w.until(eyes, 20);
+    expect(s >= 0 && s < 3, "a supply gives way for a millisecond %s: a picture after %.1f s", late ? "while the FPGA loads" : "just before the FPGA is let go", s);
+  }
   return w.finish();
 }
 
@@ -1325,7 +1494,7 @@ static int gyro() {
   return w.finish();
 }
 
-// Keys, flips, light and faults as they come. In the quiet after each storm everything has to be there again
+// Keys, flips, light and faults as they come. In the quiet after each storm everything has to be there again, now and then with a key that stays down
 static int chance() {
   Goggle w;
   int seed = atoi(given["seed"].c_str());
@@ -1336,7 +1505,7 @@ static int chance() {
   w.fast = seed % 2 ? Goggle::SLOWEST : Goggle::FASTEST;
   w.light[0] = w.light[1] = 8;
   w.begin();
-  int lost = 0, seen_off = 0;
+  int lost = 0, seen_off = 0, stuck = 0;
   double worst = 0;
   double shines = 0, shone = 0;
   w.each_ms = [&] { shone = std::max(shone, shines = w.lamp_watts() > 0 && !w.drawing(0) && !w.drawing(1) ? shines + 1 : 0); };
@@ -1358,16 +1527,27 @@ static int chance() {
     for (int e = 0; e < 2; e++) w.camera[e].broken = w.camera[e].deaf = false;             // but a screen stays lost until it is started anew
     w.core.dead = w.core.mute = w.imu.dead = w.supply_broken = false;
     w.battery.gauge = true;
-    for (bool &k : w.keys) k = false;
+    int sticks = roll(12);
+    for (int k = 0; k < 3; k++) w.keys[k] = k == sticks;
+    stuck += sticks < 3;
     w.head.flip(w.t, 0, 0.5);
-    w.run(3);
-    if (!w.pin[PWR_EN] && !keep.on) { seen_off++; w.press(3, 1.2); }
-    double s = w.until([&] { return w.both() && w.core.alive() && w.sign().substr(0, 3) == "###" && (w.text(312).empty() || w.text(312).substr(0, 4) == "NEAR"); }, 60);
+    w.run(sticks < 3 ? 13 : 3);
+    if (!w.pin[PWR_EN] && !keep.on) {
+      seen_off++;
+      for (int k = 0; k < 2; k++) w.keys[k] = true;
+      w.run(1.2);
+      for (int k = 0; k < 2; k++) w.keys[k] = k == sticks;
+      w.run(0.3);
+    }
+    auto says = [&](const char *what) { return w.text(312) == what || w.text(312).substr(0, 4) == "NEAR"; };
+    double s = w.until([&] { return w.both() && w.core.alive() && w.sign().substr(0, 3) == "###" && says(sticks < 3 ? "KEY STUCK" : ""); }, 60);
     worst = std::max(worst, s);
     if (s < 0) { lost++; printf("    storm %d:%s: it doesn't come back [%s]\n", storm, what.c_str(), w.line().c_str()); }
+    for (bool &k : w.keys) k = false;
+    w.run(0.3);
     if (menu_aims()) { w.press(1, 0.15); w.run(0.3); }
   }
-  expect(!lost, "after 40 storms of keys, flips, light and faults everything came back, %.1f s after the quiet at the latest; %d times it had been switched off", worst + 3, seen_off);
+  expect(!lost, "after 40 storms of keys, flips, light and faults everything came back, %.1f s after the quiet at the latest; %d times it had been switched off, and %d times a key stayed down", worst + 3, seen_off, stuck);
   expect(shone < 1500, "the infrared lights shone for %.0f ms at most while both eyepieces were dark", shone);
   number("back_after_a_storm_s", worst + 3);
   number("core_pulled_up_s", w.pulled / SECOND);
@@ -1442,10 +1622,10 @@ static int same() {
 #include "updates.hpp"
 
 int main(int n, char **a) {
-  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"signs", signs}, {"stow", stow},
+  static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"stuck", stuck}, {"signs", signs}, {"stow", stow},
     {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
-    {"doze", doze}, {"crash", crash}, {"bench", bench}, {"kit", kit},
+    {"doze", doze}, {"paints", paints}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else
     {"speed", speed}, {"cuts", cuts}, {"line", line}, {"refusals", refusals}, {"choice", choice}, {"trial", trial}, {"wire", wire},
 #endif

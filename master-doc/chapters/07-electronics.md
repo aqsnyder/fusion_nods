@@ -1,7 +1,7 @@
 +++
 title = "The electronics"
 lead = "Ten circuit board designs, all drawn in KiCad for this project. Those of the goggle are fitted to its CAD model. Each has been through the same set of studies on its real copper."
-reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "hw/screen-adapter/README.md", "docs/bench.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/calibration.md", "docs/firmware.md", "firmware/README.md"]
+reads = ["docs/boards.md", "hw/main-board/README.md", "hw/sensor-board/README.md", "hw/thermal-flex/README.md", "hw/display-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md", "hw/camera-flex/README.md", "hw/led-boards/README.md", "hw/thermal-adapter/README.md", "hw/screen-adapter/README.md", "docs/bench.md", "docs/power.md", "docs/low-light.md#Board B", "docs/decisions.md", "hw/lib/CHECKED.md", "docs/picture-path.md", "gateware/README.md", "docs/calibration.md", "docs/firmware.md", "firmware/README.md", "docs/mechanical.md#Do the buttons click?"]
 own_numbers = []
 +++
 <div class="split w75">
@@ -563,9 +563,31 @@ They come one after the other in the same line. The lower button goes on to the 
 
 <div class="new"></div>
 
+## Do the buttons click?
+
+{{ fig("docs/assets/img/keys.svg", "Left, how hard a finger has to press, right, how far a cold night closes the switch by itself, for every room that may be left between key and switch. Calculated, not measured.", height=3.95) }}
+
+<div class="three small">
+
+**Between a finger and the click** lie a rubber key, which keeps the water out as well, and five parts whose thicknesses add up. A program presses such a key at every size that drawings and makers allow.
+
+**Today's take 0.8 to 12 N,** depending on the parts. The US military's standard asks for 2.8 to 11, and five in six of the keys take less.
+
+**The cold presses them.** The housing is closed for good. At -46 °C the nitrogen in it is down to 79 kPa, and the winter's air outside pushes the keys in like 2.6 m of water. In one goggle in six a key would press itself.
+
+**The model's next version cures both** (D-124): a deeper recess in the plate, a stiffer switch of the same size, slightly harder silicone. A finger then needs 2.8 to 4.9 N, and no key presses itself.
+
+**One that stays down,** by dirt, a strap or a broken switch, took the others with it. After ten seconds it is now left out, on and off still work, and the line says KEY STUCK (D-125).
+
+**What only a hand can say:** whether one finds them blind and hits one at a time. They are 12 mm apart, closer than in a cockpit. The printed goggle will show it (Q-95).
+
+</div>
+
+<div class="new"></div>
+
 ## What it does by itself
 
-{{ page_table("docs/firmware.md", "What it does by itself", cls="tight") }}
+{{ page_table("docs/firmware.md", "What it does by itself", cls="tight snug") }}
 
 <div class="new"></div>
 
