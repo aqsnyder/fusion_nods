@@ -1,14 +1,16 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
 ```bash
 python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifold3d numpy scipy matplotlib pillow requests
-~/fem/bin/python mechanical/strength/strength.py                     # everything, about seven minutes: results.json and docs/assets/img/strength.png
+~/fem/bin/python mechanical/strength/strength.py                     # everything, about fifteen minutes: results.json and docs/assets/img/strength.png
 ~/fem/bin/python mechanical/strength/strength.py housing "pod body"  # some of them, printed only
+~/fem/bin/python mechanical/strength/tight.py                        # how tight every screw is turned, and whether it holds what hangs on it: "The screws under load" below
+~/fem/bin/python mechanical/strength/bend.py                         # what gives when the goggle falls, the metal or a screw: "A fall, for the metal" below
 ~/fem/bin/python mechanical/strength/vibration.py                    # what rings, and how hard it is shaken: "Vibration" below
 ~/fem/bin/python mechanical/strength/fall.py                         # how far the boards bend when the goggle falls: "A fall, for what is inside" below
 ~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
@@ -19,7 +21,7 @@ python3 mechanical/strength/rings.py                                 # does ever
 ~/fem/bin/python mechanical/strength/keys.py                         # do the three buttons click at every size of their parts, in the cold and under water: "The buttons" below
 ```
 
-The first two read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
+`strength.py`, `tight.py`, `bend.py` and `vibration.py` read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
 [model built without it](../ONSHAPE.md#without-onshape). The others need only what is in the repository; `squeeze.py` reads the drawings with pdftotext (`poppler-utils`). gmsh needs `libGLU.so.1` (`libglu1-mesa`).
 `strength.py` works on two parts at a time; four need more than 16 GB of memory.
 
@@ -29,8 +31,8 @@ The first two read the shapes from `mechanical/parts/*.step` and the units aroun
 |---|---|---|
 | 20 m of water | 0.2 MPa from outside on everything it reaches | ENV-2 |
 | Aircraft's hold | 0.0825 MPa from inside: 18.8 kPa outside at 12,192 m, and the 101.3 kPa the goggle was closed with inside | ENV-4 |
-| A fall | 500 g on the mass of both pods, 117 g, from twelve directions, with the pod carrier's screws held | *Estimate* for a stop within a millimetre or two |
-| Mount stopped dead | 75 g on the whole goggle, 445 g, with the mount shoe held | ENV-8 |
+| A fall | 500 g on the mass of both pods, 117 g, in twelve directions. Here the metal is asked: the screws' heads hold it as stiffly as a neighbour would. What the screws bear is asked [below](#the-screws-under-load) | *Estimate* for a stop within a millimetre or two |
+| Mount stopped dead | 75 g on the whole goggle, 445 g, held at its mount shoe | ENV-8 |
 
 ## How it works
 
@@ -39,6 +41,7 @@ The first two read the shapes from `mechanical/parts/*.step` and the units aroun
 - **Neighbours hand on what they catch.** The water on a window, a plug or a cover pushes the part it leans on, where the two touch.
 - **Only what touches carries.** How far each face stands from its neighbour is measured in the model. A cover's rim stands 0.05 mm from the wall and leans on it only once it has moved that far.
 - **Faces may lift off.** A cover rests on the housing's edge without being glued to it: where it would be pulled, it lets go. In an aircraft's hold it hangs on its screws, and its edges press on the housing.
+  Each edge of each small face touches or doesn't, and that is looked for until no more than one part in 200 of the force stands on edges that turn out not to touch. Until 2026-12-26 the search ended sooner, and in one of twelve directions the pod carrier came out *1.6 times* as strong as it is, in its weakest *1.1 times*.
 - **Quadratic tetrahedra** from gmsh, 1 to 1.8 mm, finer at fillets, solved by scikit-fem.
 - **The stress in the tables** leaves out the highest thousandth of the metal. A sharp inner edge has no highest stress in this kind of sum: the finer the mesh, the higher it gets.
 - **"Times"** is the yield stress divided by that stress: 276 MPa for 6061-T6, 503 MPa for 7075-T6. For the windows it is the stress glass may carry for good: 25 MPa for germanium, 100 MPa for sapphire, *a third to
@@ -46,8 +49,8 @@ The first two read the shapes from `mechanical/parts/*.step` and the units aroun
 
 ## Results, model v0.14
 
-`results.json` holds all of them, with the place of the highest stress printed on the way. The weakest is the battery tray, 2.4 times, calculated without the help of its lid. Next are the bottom cover, 3.2 times, and
-the battery lid, 4.8 times, both in an aircraft's hold. The mount bridge starts to bend at 360 g downwards.
+`results.json` holds all of them, with the place of the highest stress printed on the way. The weakest is the battery tray, 2.4 times, calculated without the help of its lid. Next are the bottom cover, 3.1 times, and
+the battery lid, 4.2 times, both in an aircraft's hold. The mount bridge starts to bend at 360 g downwards.
 
 ## Vibration
 
@@ -98,7 +101,7 @@ Our boards, with one number for each stop, from flat to corner:
 | Camera board | *6,090 Hz* | *0.05, 0.03, 0.02* | U1, image sensor: *1,420, 740, 440* | C66, 0402: *770, 400, 240* |
 | Button board | *3,980 Hz* | *0.16, 0.08, 0.04* | J1, flat cable: *2,660, 1,260, 710* | C4, 0402: *1,620, 740, 420* |
 
-The screen boards hang in the pods, and the pods' carrier gives way at 1,300 g ahead and back. So the last of the three numbers comes nearest to theirs.
+The screen boards hang in the pods, and the pods' carrier gives way at 1,250 g ahead and back. So the last of the three numbers comes nearest to theirs.
 
 What others found when they bent and dropped boards:
 
@@ -107,6 +110,45 @@ What others found when they bent and dropped boards:
 - **Ceramic capacitors.** Bent as fast as in a fall, by 500 to 1,000 millionths, [92 to 202 of 296](https://drum.lib.umd.edu/handle/1903/8861) of size 1206 lost more than a tenth of their capacitance, of size 0402 two to six, of size 0603 none. The same size 1206 with flexible
   ends, which are made for boards that bend slowly, did worse: 286 of 296.
 - **Factories** keep their boards below [500 millionths](https://pcbsync.com/ipc-jedec-9704/) while they screw, plug and test them. That is a careful limit for many times and not for one fall.
+
+## A fall, for the metal
+
+`bend.py`, half an hour, follows a fall from 1.5 m without the case until it is used up, and asks what it bends and whether a screw tears before (D-126). It writes `bend.json` and `docs/assets/img/bend.svg`. What it means for the goggle:
+[docs/toughness.md](../../docs/toughness.md#what-gives-in-a-fall).
+
+| | |
+|---|---|
+| The chain | The housing is stopped dead and both eyepieces want to go on: 117 g, *1.72 J*. They hang on their pins, the pins in the lugs of the pod carrier, the carrier on its four screws, those in the housing. All of them feel the same knock, so for every knock the work that they take up is added. Where it comes to that of the fall, the fall is over |
+| Carrier and pods | Loaded in steps of 300 g past their yield stress, by von Mises. From there on they harden evenly up to their tensile strength: 7075-T6 from 503 to 572 MPa, over [11 %](https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma7075t6) of stretch, 6061-T6 from 276 to 310 over *12 %*, where [a shop](https://www.protolabs.com/media/h54d0gnp/2026-026-cnc-material-data-sheet_aluminum-6061-t651_t6.pdf) gives 17 |
+| Pins | Beams of 440C, 56 HRC, which [yield at 1,740 MPa](https://www.azom.com/article.aspx?ArticleID=1024), in lugs that give way a little. The eye spacing that is hardest on them counts |
+| Screws | As in `tight.py`. They stay elastic here, so their numbers say what they'd have to hold until the fall is over |
+| Housing | With the pull of the carrier's rear screws at their threads, and the toes of the carrier's feet on it, at the end of the hardest fall |
+| Left out | What the pods rub on their pins, the give of the housing, and of the floor. All of it makes the knock softer |
+| Check | `--test`: a hollow ball that yields under pressure up to seven tenths of its radius. Its skin moves *0.5 %* less than by Hill's formula for a metal that doesn't harden |
+
+Today's bracket on ordinary screws, if these held, one row for each direction in which the goggle is stopped:
+
+| The pods want to go | The fall is over at | Taken up by the carrier, the pods and their pins, J | Metal of the carrier, of the pods stretched by at most | Pull and push across on the worst screw, N | An eyepiece moves by, and stays bent by, mm | Pins, MPa |
+|---|---|---|---|---|---|---|
+| ahead | *1,272 g* | *0.96, 0.23, 0.54* | *1.2, 1.4 %* | *852, 434* | *2.7, 0.0* | *1,699* |
+| ahead, 60° up | more than *1,500 g* | | | | |
+| up | *1,257 g* | *1.62, 0.03, 0.06* | *13.4, 0.0 %* | *3,324, 748* | *4.1, 0.3* | *738* |
+| back, 60° up | *1,041 g* | *1.44, 0.08, 0.20* | *7.0, 0.1 %* | *2,996, 668* | *3.9, 0.1* | *1,092* |
+| back, 30° up | *1,032 g* | *1.23, 0.14, 0.35* | *2.7, 0.7 %* | *2,492, 547* | *3.5, 0.1* | *1,269* |
+| back | *1,261 g* | *0.96, 0.23, 0.53* | *1.5, 1.4 %* | *1,772, 397* | *3.0, 0.0* | *1,683* |
+| ahead, 60° down | *1,179 g* | *1.37, 0.10, 0.25* | *3.6, 0.2 %* | *1,251, 492* | *3.0, 0.0* | *1,237* |
+
+The model's next version, front and rear screws:
+
+| The pods want to go | The fall is over at | Taken up by the carrier, the pods and their pins, J | Metal of the carrier, of the pods stretched by at most | Pull and push across on the worst screw, N | An eyepiece moves by, and stays bent by, mm | Pins, MPa |
+|---|---|---|---|---|---|---|
+| ahead | *1,255 g* | *0.96, 0.25, 0.54* | *0.8, 2.1 %* | *776, 366* and *762, 183* | *2.8, 0.1* | *1,701* |
+| ahead, 60° up | *1,771 g* | *1.51, 0.09, 0.14* | *4.6, 0.3 %* | *1, 262* and *3,019, 434* | *4.0, 0.3* | *1,130* |
+| up | *1,266 g* | *1.64, 0.04, 0.07* | *4.3, 0.0 %* | *0, 92* and *3,153, 510* | *4.1, 0.2* | *747* |
+| back, 60° up | *1,023 g* | *1.46, 0.09, 0.20* | *3.1, 0.3 %* | *0, 73* and *2,762, 453* | *3.9, 0.1* | *1,084* |
+| back, 30° up | *1,022 g* | *1.23, 0.16, 0.35* | *1.9, 1.1 %* | *0, 132* and *2,257, 366* | *3.5, 0.1* | *1,274* |
+| back | *1,247 g* | *0.96, 0.25, 0.53* | *1.0, 2.1 %* | *0, 197* and *1,580, 259* | *3.1, 0.0* | *1,690* |
+| ahead, 60° down | *1,183 g* | *1.36, 0.12, 0.26* | *2.2, 0.6 %* | *1,253, 334* and *1,178, 344* | *3.0, 0.0* | *1,254* |
 
 ## The soft pads
 
@@ -196,20 +238,65 @@ Room left as usual and at the worst, mm; below nothing the screw stands on the b
 | Place | Today | In the next version |
 |---|---|---|
 | Pod carrier | *-0.47, -0.99* | *0.73, 0.21* |
+| Pod carrier, rear screws | the same | *0.49, 0.05* |
 | Frames of the cable boots | *-0.43, -0.90* | *0.37, -0.06* |
 | Key plate | *-0.37, -0.80* | *0.42, -0.01* |
 | Rear cover, button lid | *-0.08, -0.55* | *0.92, 0.49* |
 | Bottom cover, sealing screws | *-0.01, -0.45* | *0.49, 0.34* |
 | Pod covers | *0.12, -0.35* | *1.12, 0.69* |
-| Main board | *0.09, -0.30* | *1.09, 0.70* |
-| Screens and their boards | *0.17, -0.27* | *0.51, 0.07* |
+| Main board | *0.09, -0.41* | *1.09, 0.59* |
+| Screens and their boards | *0.17, -0.32* | *0.51, 0.02* |
 | Battery lid | *0.19, -0.25* | *2.19, 1.80* |
 | Rear cover, sealing screws | *0.29, -0.10* | *0.29, 0.14* |
-| Battery board | *0.99, 0.60* | *0.45, 0.06* |
+| Battery board | *0.99, 0.53* | *0.65, 0.19* |
 
-The button board, the mount bridge, the camera boards and the purge port have *0.3 mm* or more at the worst in both.
+The button board, the mount bridge, the camera boards and the purge port have *0.2 mm* or more at the worst in both.
 
 `--next OTHER.glb` takes the numbers of the next version from its own 3D file, which isn't in the repository yet, and keeps them in `reach.json`.
+
+## The screws under load
+
+`tight.py`, five minutes, asks of the nine joints that something pulls at whether their screws bear it, and how tight they are turned (D-126). It writes `tight.json`. What it means for the goggle:
+[docs/mechanical.md](../../docs/mechanical.md#how-tight-is-each-screw-turned).
+
+| | |
+|---|---|
+| A screw | A spring as stiff as a shank twice as long as it is thick. It pulls on the faces under its head and can't push; sideways it holds *a third* as stiffly. So every screw gets its own share. A head taken as a stiff plate on a shank that bends gets *5 to 8 %* more |
+| Its clamp | Isn't counted on. An M1.6 screw turned tight is only *1 to 2 µm* longer than before, one of M3 titanium *3 to 8*, and [faces settle](https://www.boltscience.com/pages/embedding.htm) by 1 to 7. So the numbers are what a screw has to hold alone |
+| The part | The shop's own file in quadratic tetrahedra of 2 mm. It leans on its neighbour where the two touch and may lift off. What it rubs isn't counted: all that goes sideways goes to screws and dowels |
+| The loads | 500 g on both pods in twelve directions, 75 g on the whole goggle in five, and on every cover the air that stays inside in an aircraft's hold |
+| What a screw bears | Where it stretches for good and where it tears, at the least. Stainless steel of [class 50](https://www.trfastenings.com/knowledge-base/metric-screws/stainless-steel-mechanical-properties) 210 and 500 MPa: a shop that names no class doesn't promise more. [Titanium, grade 5](https://www.smithmetal.com/pdf/titanium/ti-6al-4v-grade-5.pdf), 828 and 895. [A286](https://aircraftmaterials.com/data/alstst/A286.html) 655 and 1,103. A countersunk or low head [tears off at four fifths](https://cdn.hobson.com.au/documents/article-reduced-loadability-screws-220222.pdf) of that |
+| The torque | By VDI 2230, with *0.12 to 0.30* of friction in the thread and under the head, wet with thread locker, and a driver that turns 6 % too much or too little. However little it rubs, no screw gets more than 95 % of what stretches it. [Bossard's table](https://bossard.com.cn/-/media/bossard-group/website/documents/technical-resources/en/f-047-en.pdf) comes out *0 to 7 %* lower |
+
+| Joint | Screws | Its hardest load | Pull, push across, N | Stretches for good, tears at, N | So many times the load |
+|---|---|---|---|---|---|
+| Pod carrier | 4 x M2.5, stainless | 500 g, back, 60° up | *1,444, 302* | *712, 1,356* | *0.5, 0.9* |
+| Mount bridge | 4 x M2.5, stainless | 75 g, sideways | *189, 134* | *712, 1,695* | *2.4, 5.7* |
+| Mount shoe | 4 x No. 4-40, stainless | 75 g, sideways | *504, 369* | *819, 1,950* | *1.0, 2.4* |
+| Rear cover | 4 x M1.6, stainless | aircraft's hold | *43, 9* | *267, 508* | *5.8, 11.1* |
+| Rear cover, sealing screws | 2 x M2, stainless | aircraft's hold | *109, 17* | *435, 1,035* | *3.9, 9.2* |
+| Bottom cover, sealing screws | 4 x M2, stainless | aircraft's hold | *94, 9* | *435, 1,035* | *4.6, 10.9* |
+| Button lid | 4 x M1.6, stainless | aircraft's hold | *26, 3* | *267, 508* | *10.1, 19.2* |
+| Pod covers | 8 x M1.6, stainless | aircraft's hold | *49, 12* | *267, 508* | *5.0, 9.5* |
+| Battery lid | 8 x M2, stainless | aircraft's hold | *292, 87* | *435, 1,035* | *1.3, 3.1* |
+| Pod carrier, rear screws, next version | 2 x M3, titanium | 500 g, back, 60° up | *1,351, 209* | *4,165, 4,502* | *3.0, 3.2* |
+| Pod carrier, front screws, next version | 2 x M2.5, titanium | 500 g, ahead, 60° down | *535, 138* | *2,807, 2,427* | *4.1, 4.1* |
+| Mount bridge, next version | 4 x M2.5, titanium | 75 g, sideways | *181, 122* | *2,807, 2,427* | *8.7, 8.7* |
+| Mount shoe, next version | 4 x No. 4-40, A286 | 75 g, sideways | *510, 381* | *2,554, 4,302* | *3.1, 5.2* |
+
+Pull and push across are taken together, a push across counting 1.7 times. The covers' screws stay as they are in the next version.
+
+| Screw | Torque | Clamps with | Uses at most, of what stretches it |
+|---|---|---|---|
+| M1.6, stainless, countersunk | 0.06 N·m | *70 to 179 N* | *79 %* |
+| M2, stainless, pan head | 0.12 N·m | *138 to 349 N* | *93 %* |
+| M2.5, stainless, countersunk | 0.24 N·m | *182 to 472 N* | *76 %* |
+| M2.5, stainless, pan head | 0.24 N·m | *224 to 570 N* | *92 %* |
+| No. 4-40, stainless, cylinder head | 0.30 N·m | *251 to 624 N* | *90 %* |
+| M2.5, titanium, countersunk | 0.45 N·m | *341 to 886 N* | *36 %* |
+| M2.5, titanium, low head | 0.45 N·m | *419 to 1,068 N* | *44 %* |
+| M3, titanium, cylinder head | 0.45 N·m | *354 to 907 N* | *25 %* |
+| No. 4-40, A286, cylinder head | 0.45 N·m | *377 to 936 N* | *43 %* |
 
 ## The rings
 
@@ -297,9 +384,8 @@ In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* 
 - **Glue,** and the bow of a cover: at most 0.2 mm, along the wall that its ring presses on, not away from it.
 - **The rings that come with bought parts,** under the heads of the sealing screws, in the battery sockets and at the pack's valve, and the second ring round the thermal core's lens, whose size waits for FLIR's drawing (Q-28).
 - **Fatigue, corrosion and faults in the metal.** Each load comes once.
-- **A real fall, for the metal.** 500 g is a steady push, not a blow. How far the goggle may fall is worked out from it by hand: until its metal yields the carrier takes up *0.34 to 0.87 J*, depending on the direction, and that much both pods bring along after
-  0.3 to 0.75 m. Straight onto an eyepiece it is everything but that pod that has to be stopped, 386 g, and by one side of the carrier: *0.4 J* or 0.1 m. From 0.3 m on the pod then closes its gap of 2 mm and strikes the rear cover.
-  That blow is not calculated.
+- **How a fall goes on in time.** `bend.py` only adds up work, and what lands is the housing. If both pods land first, all the rest hangs on them, 328 g in place of 117, and everything in its tables comes from *2.8 times* less height. Straight onto one eyepiece it is 386 g on one
+  side of the carrier: *6.6 times* less. The soft eyecups aren't counted. From *0.12 m* on the pod then closes its gap of 2 mm and strikes the rear cover, both together from *0.25 m*. That blow is not calculated, nor one onto the shoe of the mount.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.
 - **What else a shop has to think of:** how a part is clamped, the raw metal that is still in the way at the start, thin walls that chatter, and how fine a face gets. `cutters.py` knows no lathe, and doesn't count circuit boards among the parts that could stand in the metal that stays.
 - **Ice and dirt round a button,** and what years do to its rubber. The switch's maker gives neither a tolerance for its force nor a load that it bears at rest.

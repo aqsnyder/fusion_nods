@@ -1,0 +1,685 @@
+{
+ "today": {
+  "joints": {
+   "Pod carrier": {
+    "screws": 4,
+    "thread": "M2.5",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.24,
+    "clamps_N": [
+     182,
+     472
+    ],
+    "full": 0.76,
+    "when": "120 degrees from ahead over up",
+    "pull_N": 1444,
+    "across_N": 302,
+    "stretches_N": 712,
+    "tears_N": 1356,
+    "times": 0.46,
+    "torn_at": 0.88
+   },
+   "Mount bridge": {
+    "screws": 4,
+    "thread": "M2.5",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.24,
+    "clamps_N": [
+     224,
+     570
+    ],
+    "full": 0.92,
+    "when": "sideways",
+    "pull_N": 189,
+    "across_N": 134,
+    "stretches_N": 712,
+    "tears_N": 1695,
+    "times": 2.38,
+    "torn_at": 5.66
+   },
+   "Mount shoe": {
+    "screws": 4,
+    "thread": "No. 4-40",
+    "head": "socket",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.3,
+    "clamps_N": [
+     251,
+     624
+    ],
+    "full": 0.9,
+    "when": "sideways",
+    "pull_N": 504,
+    "across_N": 369,
+    "stretches_N": 819,
+    "tears_N": 1950,
+    "times": 1.01,
+    "torn_at": 2.4
+   },
+   "Rear cover": {
+    "screws": 4,
+    "thread": "M1.6",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.06,
+    "clamps_N": [
+     70,
+     179
+    ],
+    "full": 0.79,
+    "when": "aircraft hold",
+    "pull_N": 43,
+    "across_N": 9,
+    "stretches_N": 267,
+    "tears_N": 508,
+    "times": 5.83,
+    "torn_at": 11.11
+   },
+   "Rear cover, sealing screws": {
+    "screws": 2,
+    "thread": "M2",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.12,
+    "clamps_N": [
+     138,
+     349
+    ],
+    "full": 0.93,
+    "when": "aircraft hold",
+    "pull_N": 109,
+    "across_N": 17,
+    "stretches_N": 435,
+    "tears_N": 1035,
+    "times": 3.85,
+    "torn_at": 9.17
+   },
+   "Bottom cover, sealing screws": {
+    "screws": 4,
+    "thread": "M2",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.12,
+    "clamps_N": [
+     138,
+     349
+    ],
+    "full": 0.93,
+    "when": "aircraft hold",
+    "pull_N": 94,
+    "across_N": 9,
+    "stretches_N": 435,
+    "tears_N": 1035,
+    "times": 4.56,
+    "torn_at": 10.86
+   },
+   "Button lid": {
+    "screws": 4,
+    "thread": "M1.6",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.06,
+    "clamps_N": [
+     70,
+     179
+    ],
+    "full": 0.79,
+    "when": "aircraft hold",
+    "pull_N": 26,
+    "across_N": 3,
+    "stretches_N": 267,
+    "tears_N": 508,
+    "times": 10.06,
+    "torn_at": 19.16
+   },
+   "Pod covers": {
+    "screws": 8,
+    "thread": "M1.6",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.06,
+    "clamps_N": [
+     70,
+     179
+    ],
+    "full": 0.79,
+    "when": "aircraft hold",
+    "pull_N": 49,
+    "across_N": 12,
+    "stretches_N": 267,
+    "tears_N": 508,
+    "times": 5.01,
+    "torn_at": 9.54
+   },
+   "Battery lid": {
+    "screws": 8,
+    "thread": "M2",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.12,
+    "clamps_N": [
+     138,
+     349
+    ],
+    "full": 0.93,
+    "when": "aircraft hold",
+    "pull_N": 292,
+    "across_N": 87,
+    "stretches_N": 435,
+    "tears_N": 1035,
+    "times": 1.32,
+    "torn_at": 3.15
+   }
+  },
+  "loads": {
+   "Battery lid": {
+    "aircraft hold": [
+     292,
+     87
+    ]
+   },
+   "Pod carrier": {
+    "ahead": [
+     337,
+     169
+    ],
+    "120 degrees from ahead over up": [
+     1444,
+     302
+    ],
+    "240 degrees from ahead over up": [
+     214,
+     116
+    ],
+    "30 degrees from ahead over up": [
+     395,
+     41
+    ],
+    "150 degrees from ahead over up": [
+     1207,
+     256
+    ],
+    "down": [
+     419,
+     178
+    ],
+    "60 degrees from ahead over up": [
+     903,
+     161
+    ],
+    "back": [
+     701,
+     156
+    ],
+    "300 degrees from ahead over up": [
+     577,
+     144
+    ],
+    "up": [
+     1334,
+     269
+    ],
+    "210 degrees from ahead over up": [
+     13,
+     110
+    ],
+    "330 degrees from ahead over up": [
+     526,
+     178
+    ]
+   },
+   "Mount bridge": {
+    "down": [
+     254,
+     18
+    ],
+    "up": [
+     160,
+     44
+    ],
+    "ahead": [
+     128,
+     93
+    ],
+    "back": [
+     217,
+     94
+    ],
+    "sideways": [
+     189,
+     134
+    ]
+   },
+   "Mount shoe": {
+    "down": [
+     716,
+     86
+    ],
+    "up": [
+     261,
+     42
+    ],
+    "ahead": [
+     683,
+     85
+    ],
+    "back": [
+     365,
+     127
+    ],
+    "sideways": [
+     504,
+     369
+    ]
+   },
+   "Rear cover": {
+    "aircraft hold": [
+     43,
+     9
+    ]
+   },
+   "Rear cover, sealing screws": {
+    "aircraft hold": [
+     109,
+     17
+    ]
+   },
+   "Button lid": {
+    "aircraft hold": [
+     26,
+     3
+    ]
+   },
+   "Bottom cover, sealing screws": {
+    "aircraft hold": [
+     94,
+     9
+    ]
+   },
+   "Pod covers": {
+    "aircraft hold": [
+     49,
+     12
+    ]
+   }
+  }
+ },
+ "next": {
+  "joints": {
+   "Pod carrier, rear screws": {
+    "screws": 2,
+    "thread": "M3",
+    "head": "socket",
+    "metal": "titanium, grade 5",
+    "Nm": 0.45,
+    "clamps_N": [
+     354,
+     907
+    ],
+    "full": 0.25,
+    "when": "120 degrees from ahead over up",
+    "pull_N": 1351,
+    "across_N": 209,
+    "stretches_N": 4165,
+    "tears_N": 4502,
+    "times": 2.98,
+    "torn_at": 3.22
+   },
+   "Pod carrier, front screws": {
+    "screws": 2,
+    "thread": "M2.5",
+    "head": "countersunk",
+    "metal": "titanium, grade 5",
+    "Nm": 0.45,
+    "clamps_N": [
+     341,
+     886
+    ],
+    "full": 0.36,
+    "when": "300 degrees from ahead over up",
+    "pull_N": 535,
+    "across_N": 138,
+    "stretches_N": 2807,
+    "tears_N": 2427,
+    "times": 4.14,
+    "torn_at": 4.14
+   },
+   "Mount bridge": {
+    "screws": 4,
+    "thread": "M2.5",
+    "head": "low",
+    "metal": "titanium, grade 5",
+    "Nm": 0.45,
+    "clamps_N": [
+     419,
+     1068
+    ],
+    "full": 0.44,
+    "when": "sideways",
+    "pull_N": 181,
+    "across_N": 122,
+    "stretches_N": 2807,
+    "tears_N": 2427,
+    "times": 8.72,
+    "torn_at": 8.72
+   },
+   "Mount shoe": {
+    "screws": 4,
+    "thread": "No. 4-40",
+    "head": "socket",
+    "metal": "A286 steel",
+    "Nm": 0.45,
+    "clamps_N": [
+     377,
+     936
+    ],
+    "full": 0.43,
+    "when": "sideways",
+    "pull_N": 510,
+    "across_N": 381,
+    "stretches_N": 2554,
+    "tears_N": 4302,
+    "times": 3.06,
+    "torn_at": 5.16
+   },
+   "Rear cover": {
+    "screws": 4,
+    "thread": "M1.6",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.06,
+    "clamps_N": [
+     70,
+     179
+    ],
+    "full": 0.79,
+    "when": "aircraft hold",
+    "pull_N": 43,
+    "across_N": 10,
+    "stretches_N": 267,
+    "tears_N": 508,
+    "times": 5.75,
+    "torn_at": 10.96
+   },
+   "Rear cover, sealing screws": {
+    "screws": 2,
+    "thread": "M2",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.12,
+    "clamps_N": [
+     138,
+     349
+    ],
+    "full": 0.93,
+    "when": "aircraft hold",
+    "pull_N": 107,
+    "across_N": 18,
+    "stretches_N": 435,
+    "tears_N": 1035,
+    "times": 3.9,
+    "torn_at": 9.29
+   },
+   "Bottom cover, sealing screws": {
+    "screws": 4,
+    "thread": "M2",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.12,
+    "clamps_N": [
+     138,
+     349
+    ],
+    "full": 0.93,
+    "when": "aircraft hold",
+    "pull_N": 94,
+    "across_N": 11,
+    "stretches_N": 435,
+    "tears_N": 1035,
+    "times": 4.53,
+    "torn_at": 10.79
+   },
+   "Button lid": {
+    "screws": 4,
+    "thread": "M1.6",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.06,
+    "clamps_N": [
+     70,
+     179
+    ],
+    "full": 0.79,
+    "when": "aircraft hold",
+    "pull_N": 26,
+    "across_N": 3,
+    "stretches_N": 267,
+    "tears_N": 508,
+    "times": 10.06,
+    "torn_at": 19.16
+   },
+   "Pod covers": {
+    "screws": 8,
+    "thread": "M1.6",
+    "head": "countersunk",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.06,
+    "clamps_N": [
+     70,
+     179
+    ],
+    "full": 0.79,
+    "when": "aircraft hold",
+    "pull_N": 44,
+    "across_N": 11,
+    "stretches_N": 267,
+    "tears_N": 508,
+    "times": 5.56,
+    "torn_at": 10.59
+   },
+   "Battery lid": {
+    "screws": 8,
+    "thread": "M2",
+    "head": "pan",
+    "metal": "stainless steel, class 50",
+    "Nm": 0.12,
+    "clamps_N": [
+     138,
+     349
+    ],
+    "full": 0.93,
+    "when": "aircraft hold",
+    "pull_N": 272,
+    "across_N": 82,
+    "stretches_N": 435,
+    "tears_N": 1035,
+    "times": 1.42,
+    "torn_at": 3.37
+   }
+  },
+  "loads": {
+   "Battery lid": {
+    "aircraft hold": [
+     272,
+     82
+    ]
+   },
+   "Pod carrier, front screws": {
+    "ahead": [
+     311,
+     144
+    ],
+    "120 degrees from ahead over up": [
+     0,
+     29
+    ],
+    "240 degrees from ahead over up": [
+     228,
+     7
+    ],
+    "30 degrees from ahead over up": [
+     53,
+     123
+    ],
+    "150 degrees from ahead over up": [
+     0,
+     63
+    ],
+    "down": [
+     440,
+     78
+    ],
+    "60 degrees from ahead over up": [
+     0,
+     75
+    ],
+    "back": [
+     0,
+     78
+    ],
+    "300 degrees from ahead over up": [
+     535,
+     138
+    ],
+    "up": [
+     0,
+     32
+    ],
+    "210 degrees from ahead over up": [
+     13,
+     71
+    ],
+    "330 degrees from ahead over up": [
+     489,
+     163
+    ]
+   },
+   "Pod carrier, rear screws": {
+    "ahead": [
+     300,
+     73
+    ],
+    "120 degrees from ahead over up": [
+     1351,
+     209
+    ],
+    "240 degrees from ahead over up": [
+     196,
+     81
+    ],
+    "30 degrees from ahead over up": [
+     366,
+     32
+    ],
+    "150 degrees from ahead over up": [
+     1102,
+     174
+    ],
+    "down": [
+     393,
+     127
+    ],
+    "60 degrees from ahead over up": [
+     856,
+     111
+    ],
+    "back": [
+     632,
+     104
+    ],
+    "300 degrees from ahead over up": [
+     489,
+     141
+    ],
+    "up": [
+     1249,
+     184
+    ],
+    "210 degrees from ahead over up": [
+     13,
+     43
+    ],
+    "330 degrees from ahead over up": [
+     456,
+     121
+    ]
+   },
+   "Mount bridge": {
+    "down": [
+     252,
+     15
+    ],
+    "up": [
+     147,
+     31
+    ],
+    "ahead": [
+     131,
+     95
+    ],
+    "back": [
+     210,
+     89
+    ],
+    "sideways": [
+     181,
+     122
+    ]
+   },
+   "Mount shoe": {
+    "down": [
+     725,
+     92
+    ],
+    "up": [
+     267,
+     43
+    ],
+    "ahead": [
+     695,
+     90
+    ],
+    "back": [
+     427,
+     69
+    ],
+    "sideways": [
+     510,
+     381
+    ]
+   },
+   "Rear cover": {
+    "aircraft hold": [
+     43,
+     10
+    ]
+   },
+   "Rear cover, sealing screws": {
+    "aircraft hold": [
+     107,
+     18
+    ]
+   },
+   "Button lid": {
+    "aircraft hold": [
+     26,
+     3
+    ]
+   },
+   "Bottom cover, sealing screws": {
+    "aircraft hold": [
+     94,
+     11
+    ]
+   },
+   "Pod covers": {
+    "aircraft hold": [
+     44,
+     11
+    ]
+   }
+  }
+ }
+}

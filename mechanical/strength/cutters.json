@@ -100,7 +100,7 @@
   },
   "FN-111": {
    "name": "Sensor housing",
-   "cm2": 331.9,
+   "cm2": 332.0,
    "usual": 93.01,
    "drill": 0.12,
    "tilted": 0.68,
@@ -249,14 +249,14 @@
   },
   "FN-125": {
    "name": "Pod carrier",
-   "cm2": 58.1,
-   "usual": 90.55,
-   "drill": 9.07,
+   "cm2": 58.2,
+   "usual": 90.58,
+   "drill": 9.04,
    "tilted": 0.0,
    "long": 0.0,
    "very_long": 0.33,
-   "groove": 0.03,
-   "nothing": 0.02,
+   "groove": 0.02,
+   "nothing": 0.03,
    "stays": []
   },
   "FN-126": {
