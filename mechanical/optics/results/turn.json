@@ -1,0 +1,58 @@
+{
+ "focal": 15.4,
+ "moves": {
+  "pair": 0.84,
+  "field lens": 0.16
+ },
+ "degrees for 0.01 mm of the pair": 0.031,
+ "degrees when leaning by 0.1": {
+  "pair": -0.007,
+  "field lens": 0.02
+ },
+ "turn": {
+  "as drawn": {
+   "circle, degrees": [
+    0.172,
+    0.291,
+    0.67
+   ],
+   "1 dioptres, up and down between the eyes": [
+    0.223,
+    0.53,
+    2.2
+   ],
+   "2 dioptres, up and down between the eyes": [
+    0.253,
+    0.601,
+    2.512
+   ],
+   "3 dioptres, up and down between the eyes": [
+    0.067,
+    0.16,
+    0.666
+   ]
+  },
+  "pushed to its place": {
+   "circle, degrees": [
+    0.022,
+    0.03,
+    0.031
+   ],
+   "1 dioptres, up and down between the eyes": [
+    0.026,
+    0.06,
+    0.103
+   ],
+   "2 dioptres, up and down between the eyes": [
+    0.03,
+    0.069,
+    0.117
+   ],
+   "3 dioptres, up and down between the eyes": [
+    0.008,
+    0.018,
+    0.031
+   ]
+  }
+ }
+}

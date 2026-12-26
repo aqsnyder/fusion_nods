@@ -508,6 +508,10 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It works on goggles that exist only in the computer.** The table holds six of them, in degrees. How crooked their parts sit is a guess. A real goggle may be off in ways that nobody thought of (Q-99).
 
+**First each eyepiece's lenses go to the middle of the ring that turns them** (D-127). They turn with it when the wearer makes the picture sharp, and never sit quite in its middle, so the picture wanders, for each eye another way. As drawn, one goggle in ten would be 0.5° off between the eyes after a single dioptre, and its calibration spent in vain. Five photographs of a cross, the ring turned a little further for each, tell a program how far to push the lenses and which way. Only then is their glass sealed.
+
+{{ page_table("docs/calibration.md", "First: the lenses in the middle of their eyepiece", cls="tight") }}
+
 </div>
 </div>
 
@@ -529,7 +533,7 @@ The way of the picture is written, for both eyes. It was simulated at full size 
 
 **It refuses wrong photographs** and says why: upside down, left and right mixed up, a small camera that was knocked by a tenth of a degree.
 
-**All it takes** is two camera modules, a Raspberry Pi, foil-faced insulation board, round labels and black paint: about $250.
+**All it takes** is two camera modules, a Raspberry Pi, foil-faced insulation board, round labels, black paint and thin plastic films: about $290.
 
 </div>
 </div>

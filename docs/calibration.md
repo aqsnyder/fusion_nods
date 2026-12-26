@@ -51,9 +51,10 @@ Both screens come out equally bright as well. In the made-up goggles one was up 
 | Raspberry Pi 5 with 2 GB, card, supply, two 22-to-15-pin cables | [$77.50](https://www.omgubuntu.co.uk/2026/10/raspberry-pi-2gb-costs-how-much-now/amp) and *$30* | It has two camera sockets |
 | Insulation board with [aluminium foil on one side](https://www.lowes.com/pd/Johns-Manville-R-6-1-in-x-4-ft-x-8-ft-AP-Foil-Faced-Polyisocyanurate-Foam-Board-Insulation/5013061199), 1 in x 4 x 8 ft | *$25 to 40* | Or [sheet aluminium](https://www.zoro.com/zoro-select-aluminum-sheet-8-ft-l-4-ft-w-ash3003032-48x96/i/G414561583/): $226, flatter, stays warm longer |
 | 132 round removable labels of 1.5 in and three of 2.5 in, a can of matt black paint | *$20 to 25* | |
+| Polyester film, seven sheets of 0.013 to 0.127 mm | [$36.65](https://www.zoro.com/precision-brand-shim-stock-assortment-5-x-20-pk14-44905/i/G0396654/) | Strips of it [push an eyepiece's lenses to the middle](#first-the-lenses-in-the-middle-of-their-eyepiece) |
 | A stand for goggle and cameras | printed | To be drawn when there is a goggle to stand in it |
 
-About *$250* in all. Any other two small cameras do as well that show 100 degrees and hold their focus.
+About *$290* in all. Any other two small cameras do as well that show 100 degrees and hold their focus.
 
 ### The board
 
@@ -77,6 +78,32 @@ and all did as well as the others. At 0.3 °C the program doesn't find the dots 
 | 1.3 m to the board | *3 mm* | Hardly matters |
 
 These sizes are in [`calibration/board.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/calibration/board.toml). Set the eyepieces 64 mm apart and sharp for your eyes, and take the eyecups off. Afterwards you can slide them to the width of your eyes: that changes nothing in the picture.
+
+## First: the lenses in the middle of their eyepiece
+
+Turn an eyepiece to make it sharp, and its lenses turn with it. They never sit quite in the middle of what they turn in, so the picture runs on a small circle, for each eye on another one. And a calibration holds only for the place at which both eyepieces stood.
+[Worked out](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/README.md#when-an-eyepiece-is-turned) from the sizes on the drawings, for 100,000 goggles:
+
+| Up and down between the eyes, when both eyepieces were turned by | As drawn: half of all goggles, nine in ten | With the lenses pushed to their place |
+|---|---|---|
+| 1 dioptre, a third of a turn | *0.22, 0.53°* | *0.03, 0.06°* |
+| 2 dioptres | *0.25, 0.60°* | *0.03, 0.07°* |
+| 3 dioptres, nearly a whole turn | *0.07, 0.16°* | *0.01, 0.02°* |
+
+For goggles in aircraft [the limit is 0.3°](https://inframet.com/Data_sheets/NCER.pdf), for this one 0.1 (DSP-6). What counts is the front pair of lenses, five times as much as the one behind it, and it lies in a bore that is up to 0.18 mm wider than its edge.
+Those who mount lenses [do this about it](https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/08/26-Mounting-of-lenses-1.pdf): turn, see how far the picture wanders, push, turn again, and only then glue (D-127).
+
+1. The goggle is together and runs. Only the front pair of each eyepiece, with the glass that lies on it in optical gel, has no silicone round it yet. Three strips of
+   [polyester film](https://www.zoro.com/precision-brand-shim-stock-assortment-5-x-20-pk14-44905/i/G0396654/), as thick as just go in, hold it at its rim, a third of the circle from one to the next: *0.05 to 0.09 mm*.
+2. Lay the goggle on its front, so that the eyepieces look up, on a thick cloth that covers its lenses. A small camera looks into the eyepiece from above, as in the stand. The setting HEAT ACROSS shows the cross.
+3. Screw the eyepiece in as far as it goes and photograph the cross: `left-0.jpg`. Turn it anticlockwise by 6 of the 30 grooves of its grip: `left-6.jpg`, and so on to `left-24.jpg`. Neither goggle nor camera may move meanwhile.
+4. `python3 calibration/centre.py PHOTOS` says, of the first made-up eyepiece: *left: the lenses sit 0.128 mm off, and the picture moves by up to 0.78°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:20, as you look into the eyepiece*.
+5. Set the three strips so that one of them lies right across from there. That one gets thicker by so much, the other two thinner by half of it. Then once more from 3, until the program says good:
+   0.015 mm or less.
+6. Silicone round the glass, between the strips. When it has set, the strips come out, their three places are filled, and the eyepiece is unscrewed again and lies for a week, like
+   [everything that is bonded](mechanical.md#glue-sealant-and-grease). No silicone on the plastic lenses themselves: in the heat they grow more than the cell.
+
+In the trial six made-up eyepieces sat *0.04 to 0.14 mm* off. One push, as far and to where the program says, leaves *0.003 to 0.007 mm*.
 
 ## How it goes
 

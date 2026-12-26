@@ -21,6 +21,7 @@ cd mechanical/optics
 ~/optics/bin/python night.py --check                # electrons and noise from full moon to clouds, against an image tube
 ~/optics/bin/python sensors.py                      # how much more light an AN/PVS-31A makes use of than each camera
 ~/optics/bin/python near.py                         # what is sharp through the open flap, the small hole and the near lens
+~/optics/bin/python turn.py                         # how far the picture wanders when an eyepiece is turned
 ```
 
 | File | What it does |
@@ -35,6 +36,7 @@ cd mechanical/optics
 | `night.py` | How clean the low-light picture is under a moon, stars and clouds: the sky's measured colours and brightness, the sensor's data, and the gain of the noise reduction from `gateware/docs/simulation.json`. The same for an image tube. And what a warm sensor adds, by the temperatures in `../heat/results.json` |
 | `sensors.py` | Our camera, SiOnyx's with its own lens, and Fairchild's sensor, against the same tube. The sum is tried on sharpness that the US Air Force measured through real goggles |
 | `near.py` | Blur at every distance through each flap, over the picture and by colour, for three strengths of the near lens. Draws `optics-near.png` |
+| `turn.py` | How far the picture wanders when an eyepiece is turned, by the sizes on the drawings of its parts |
 | `figures.py` | The other pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |
 
 ## How it works
@@ -71,6 +73,25 @@ half way to the rim. The search now measures every gap at four radii, not only a
 
 The build columns leave blue out and refocus every build, so they can come out a little below the plain trace.
 Fine: lenses within 0.02 mm and 0.05°. Ordinary: 0.05 mm and 0.10°. The full limits are at the top of `tolerance.py`.
+
+## When an eyepiece is turned
+
+To focus, the lens cell FN-103 turns in its pod, and the lenses turn with it. `turn.py` traces `pancake-20` with one piece of it after the other a little aside, and puts together 100,000 goggles from the
+sizes on the drawings: the bore in the cell to its thread, the lens in its bore, the thread to the lands beside the O-ring that the cell turns about, and each lens's own middle to its rim. *0.05 mm* are left
+to whoever makes the lenses' rims.
+
+| *Calculated* | Half of all | Nine in ten | At most | Front pair pushed to its place: half | Nine in ten | At most |
+|---|---|---|---|---|---|---|
+| One eye's picture runs on a circle with a radius of | 0.17° | 0.29° | 0.67° | 0.02° | 0.03° | 0.03° |
+| Up and down between the eyes, once both were turned by 1 dioptre | 0.22° | 0.53° | 2.20° | 0.03° | 0.06° | 0.10° |
+| The same after 2 dioptres | 0.25° | 0.60° | 2.51° | 0.03° | 0.07° | 0.12° |
+| The same after 3 dioptres, nearly a whole turn | 0.07° | 0.16° | 0.67° | 0.01° | 0.02° | 0.03° |
+
+- **Only the front pair counts.** 31 thousandths of a degree for each 0.01 mm that it sits aside, five times as much as for the field lens. The picture goes the other way than the lens.
+- **Leaning hardly matters:** 0.1° makes 0.02° at most.
+- **At most** means that every size stands at its limit, all towards the same side in one eye and to the other in the other. Nobody will ever build that one.
+
+The pair is pushed to its place within 0.01 mm by photographs: [`calibration/centre.py`](../../calibration/README.md) (D-127).
 
 ## What it does not cover yet
 

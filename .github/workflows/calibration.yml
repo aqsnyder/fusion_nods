@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r calibration/requirements.txt
       - run: python3 calibration/sim.py --check
+      - run: python3 calibration/centre.py --trial --check
+      - run: python3 calibration/centre.py --trial
       - run: python3 calibration/sim.py
       - uses: actions/upload-artifact@v7
         with:
