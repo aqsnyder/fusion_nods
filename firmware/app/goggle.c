@@ -33,6 +33,8 @@ enum { EYES = BOARD == BENCH ? 1 : 3 };         /* that a new version has to giv
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
 #define WARMS (BOARD == BENCH ? 0.0f : 10.0f)   /* about: degrees by which the main board gets warmer than the housing in its first minutes */
+#define SUN 5.0f                                /* about: degrees by which the pods may be warmer by day than this program thinks, from the sun on them and from bright pictures */
+#define COOKS 6.0f                              /* degrees between the words TOO HOT and the end */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
 
 static enum phase { IS_OFF, SUPPLY, SETTLES, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
@@ -52,6 +54,7 @@ static int failures;
 static bool booted;                             /* the motion sensor takes orders */
 static float pods;                              /* degrees C, about, at the screens */
 static float above;                             /* by how much the motion sensor shows more than the housing has, once the main board is warm */
+static bool guessed;                            /* that is only what a new goggle begins with */
 static int calm;                                /* seconds since the start or since the last light, CALM at most */
 static int gives;                               /* the brightest that a nearly empty battery still lets them be. It only gets less until the goggle is switched off */
 
@@ -99,6 +102,7 @@ void goggle_start(void) {
     on = keep.on;
     night = keep.night;
     above = keep.above;
+    guessed = keep.above == (int)WARMS;
 }
 
 /* What it has to do takes less than a third of the processor's time. Asked while interrupts wait, so that none is missed */
@@ -208,10 +212,20 @@ static void loads(void) {
     go(RUNS);
 }
 
+/* From here on it is too hot for the screens */
+static float pods_most(void) {
+    return unit->screen_most - (night ? 0 : SUN);
+}
+
 /* The pods warm up and cool down slowly with the housing. When it gets too hot for the screens they are dimmed
  * step by step. In the cold they start at once: three minutes of waiting would make them less than a degree warmer */
 static void every_second(void) {
+    float thought = housing(0);
     calm = lamps_lit() ? 0 : calm < CALM ? calm + 1 : CALM;
+    if (guessed && calm == CALM) {
+        pods += housing(0) - thought;           /* what it had wrong of the housing, it has had wrong of the pods since the start */
+        guessed = false;
+    }
     pods += (housing(0) + unit->warmer - pods) / SLOW;     /* a cold main board makes too little of it at first. In so short a time that is nothing */
     float over = pods - (unit->screen_most - 10);
     int stands = over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f));
@@ -229,7 +243,7 @@ static unsigned faults(void) {
     if (core_runs()) on_since[2] = now;
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
            (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (core_in_step() ? 0 : FAULT_SYNC) | (core_whole() ? 0 : FAULT_ROWS) |
-           (motion_lives() ? 0 : FAULT_MOTION) | (pods > unit->screen_most ? FAULT_HOT : 0) |
+           (motion_lives() ? 0 : FAULT_MOTION) | (pods > pods_most() ? FAULT_HOT : 0) |
            (keys_stuck() && keys_stuck() != (FRONT | REAR | LOWER) ? FAULT_KEY : 0);
 }
 
@@ -265,6 +279,7 @@ static void mind(void) {
         stop("stowed");
     } else if (motion_lies() > LEFT_ALONE && !port_get(ON_USB)) switch_off("left alone");
     else if (battery.empty) switch_off("battery empty");
+    else if (t > GOOD_AFTER && pods > pods_most() + COOKS) switch_off("too hot");             /* even its darkest picture keeps the goggle warm, and the parts in it bear 80 to 85 */
 }
 
 static void hands(void) {

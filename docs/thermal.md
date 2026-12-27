@@ -167,6 +167,8 @@ Both wait for the Boson+.
 
 - The microbolometer's thermal time constant is about 8-12 ms, so fast head turns smear the thermal image.
 - LWIR does not pass through glass or polycarbonate. The window before the thermal lens is germanium (Q-76).
+- It may look at the sun. FLIR [doesn't recommend it](https://oem.flir.com/support/support-center/knowledge-base/can-boson-tau2-quark2-cameras-be-pointed-at-the-sun/), but no lasting harm comes of it. A spot stays in the picture for a while, the longer it
+  looked the longer, and the shutter's correction helps.
 
 ## Fallbacks
 

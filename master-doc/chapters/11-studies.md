@@ -61,7 +61,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **A fall from 1.5 m onto concrete:** how far the circuit boards bend. Two need one more screw each, and the screens' boards a soft stop ([chapter 8](#c-08)).
 - **Seals:** how hard each is squeezed at the worst sizes ([chapter 8](#c-08)).
 - **Screws, rings, buttons:** whether each of 74 screws clamps and holds what hangs on it, each threaded ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
-- **Heat:** screens 24.6 °C above still air, image sensors 29.5 °C.
+- **Heat:** screens 24.6 °C above still air, in full sun 43.
 - **A battery cell that fails:** pressure and heat in its case ([chapter 8](#c-08)).
 
 ## Both eyes and the heat in line
@@ -78,8 +78,9 @@ The files of all studies are in the project's repository, next to the boards and
 - **Eyepiece:** four designs, traced in two programs that agree to 0.0004 µm.
 - **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
 - **Turned to focus,** it moves its picture: between the eyes one goggle in ten is 0.53° off after a dioptre, 0.06° with its lenses in the middle ([chapter 7](#c-07)).
+- **The sun in an eyepiece:** how warm its screen gets ([chapter 8](#c-08)).
 - **Infrared light:** beam, range and eye safety, from the makers' figures.
-- **Near things:** what is sharp at which distance, through the open window, the small hole and the near lens ([chapter 5](#c-05)).
+- **Near things:** what is sharp at which distance, by which lens ([chapter 5](#c-05)).
 - **Light at night:** electrons in a pixel, of our camera, others and an image tube, tried on what people could read through real goggles ([chapter 10](#c-10)).
 
 ## Inside the FPGA

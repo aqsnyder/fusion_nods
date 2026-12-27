@@ -46,6 +46,8 @@ The right-hand curves show a limit of every design here: when the eye turns more
 
 Two things are not in the ray trace: ghost images of bright lamps, which every pancake lens has to some degree, and the flatness of its polariser film, which must be about 0.3 arcminutes.
 
+An eyepiece works backwards too. What the sun does to the screen behind it stands in [chapter 8](#c-08).
+
 </div>
 </div>
 

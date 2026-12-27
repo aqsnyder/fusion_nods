@@ -26,6 +26,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
 | Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.1 times or more. The front of each eyepiece [falls short](#what-falls-short) |
 | Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
+| Sun (ENV-14) | 1,120 W/m² at 47 °C | Method 505.7, climate A1 ([how](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf)) | The metal spreads the heat, caps close the eyepieces, and what gets too hot goes dark by itself | Simulated: [below](#in-the-sun) |
 | Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Fluorosilicone seals, parts for -40 °C | The screens are [open](#what-falls-short) |
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
 | Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, screws of A4 steel and titanium in filled threads, brass plugs; the core's magnesium case is behind a window | Calculated: [where salt water gets to](#where-salt-water-gets-to). What it does there is only read up |
@@ -263,6 +264,24 @@ in still air of 49 °C. All are within what their makers allow, except [four on 
 warm the housing too, but the program holds them back: to *70 %* at 42 °C, so that it stays at *72 °C*, cooler than at noon. Switched on at noon they would come to about half their power
 and add *4 °C* to all that is said above. Then the image sensors, and the smallest parts of the main board even with three pads more, could pass their limits by *1 to 3 °C*.
 
+### In the sun
+
+At noon of that day the sun sends 1,120 W/m², and the air has 47 °C ([the US Army's test procedure](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf), section 4.2). Black metal takes up nine tenths of it. For the whole head unit that makes *8.6 W*,
+nearly as much as its own electronics give off. Degrees above the air, once everything is warm:
+
+| In full sun | Screens | Housing | Thermal core | Image sensors | Converters |
+|---|---|---|---|---|---|
+| Switched off, still air | *23 °C* | *19 °C* | *19 °C* | *19 °C* | *19 °C* |
+| Switched off, 1 m/s of wind | *14 °C* | *11 °C* | *11 °C* | *11 °C* | *11 °C* |
+| Night picture, still air | *43 °C* | *39 °C* | *40 °C* | *44 °C* | *43 °C* |
+| All white picture, still air | *51 °C* | *41 °C* | *42 °C* | *46 °C* | *46 °C* |
+| All white picture, 1 m/s of wind | *36 °C* | *27 °C* | *28 °C* | *32 °C* | *32 °C* |
+
+- **Switched off it bears that day.** The screens come to *70 °C* and may be stored at 80, everything else stays cooler. Its metal has *66 °C* then: take hold of it with gloves.
+- **Switched on it would get too hot,** the screens *90 °C* in still air. So the program [goes dark by itself](firmware.md#what-it-does-by-itself) before that (D-134), in the simulated sun when they have *80 °C*.
+- **The light alone** harms neither the [cameras](low-light.md#the-lens) nor the [thermal core](thermal.md#things-that-do-not-change-with-electronics). In an eyepiece it doesn't burn the screen either, but it
+  [ages it](display-optics.md#the-sun-in-an-eyepiece). So by day two caps belong on the eyecups (D-133).
+
 ## What falls short
 
 | Gap | How bad | What is planned |
@@ -275,6 +294,7 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 | **A soft pad that doesn't touch.** A chip may come *0.26 mm* lower than the model draws it and the sheet *0.1 mm* thinner, but the main board's pads are squeezed by only 0.3 mm | At the worst the board's warmest place would reach *118 °C* on the hottest day | Softer, thicker pads with more room, in the next version ([how they are squeezed](mechanical.md#how-the-soft-pads-are-squeezed), D-119) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The line warns from 60 °C on, BATTERY HOT. Then the goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
+| **The sun in an open eyepiece** ages the screen: after some days with the sun on them [a line stays in the picture](display-optics.md#the-sun-in-an-eyepiece) | It gets no worse at night, and nothing breaks | Two soft caps for the day, drawn with the model's next version (D-133). Until then the goggle lies with its eyepieces down |
 | **A fall on concrete** without the case tears off the screws under the pod carrier, in the worst direction from *0.2 m* on. In the next version [the carrier bends instead](#what-gives-in-a-fall) | The goggle loses its eyepieces, or needs a spare part | Stronger screws in the next version (D-126), and a spare carrier in the case (ENV-9) |
 | **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | Ledges, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
 | **A battery cell that fails.** Its gas would tear the lid off today's case, and the cell beside it would get too hot | The lid flies off behind the head, and the pack burns. Rare, but nothing else here is as dangerous | Plates that blow out, paper between the cells and necks in their strips in the next version, then a pack that is made to fail (D-131, Q-104). [What to do then](power.md#if-a-cell-fails). No pack is built before |
@@ -295,6 +315,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out. Then 24 hours of salt fog and 24 of drying, twice (ENV-7). After that every screw, cap and ring
    has to come out with hand tools.
 3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
+   And a clear summer noon in the open, heater off and on, against the [table for the sun](#in-the-sun).
 4. **Falls** with a steel dummy in place of the thermal core, and dead boards: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
    really is, and after each one the largest capacitors of every board are measured.
 5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
@@ -309,4 +330,4 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 - Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with a fresh drying agent, test it through the port, fill it with dry nitrogen.
 - The cap on the pack's charging socket has to be screwed down before the pack gets wet.
-- In the cold: warm hands and the goggle's own heat, never a stove. In the heat: out of the sun when it is off.
+- In the cold: warm hands and the goggle's own heat, never a stove. By day: caps on both eyecups, or the eyepieces turned down, never to the sky.

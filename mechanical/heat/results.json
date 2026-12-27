@@ -80,5 +80,91 @@
    "270 s": 3.58,
    "300 s": 3.83
   }
+ },
+ "in the sun, K above the air": {
+  "dark, still air": {
+   "heat, W": 0,
+   "from the sun, W": 8.6,
+   "given off, W/m2K": 10.5,
+   "screens": 23.0,
+   "board D": 22.9,
+   "pods": 22.9,
+   "housing": 18.6,
+   "thermal core": 18.6,
+   "image sensors": 18.8,
+   "FPGA": 18.5,
+   "memory": 18.6,
+   "converters": 18.5
+  },
+  "dark, 1 m/s": {
+   "heat, W": 0,
+   "from the sun, W": 8.6,
+   "given off, W/m2K": 17.5,
+   "screens": 14.4,
+   "board D": 14.4,
+   "pods": 14.4,
+   "housing": 10.7,
+   "thermal core": 10.7,
+   "image sensors": 10.8,
+   "FPGA": 10.6,
+   "memory": 10.6,
+   "converters": 10.5
+  },
+  "dark and flipped up, still air": {
+   "heat, W": 0,
+   "from the sun, W": 8.4,
+   "given off, W/m2K": 10.4,
+   "screens": 20.0,
+   "board D": 20.0,
+   "pods": 20.0,
+   "housing": 21.6,
+   "thermal core": 21.7,
+   "image sensors": 21.5,
+   "FPGA": 21.8,
+   "memory": 21.8,
+   "converters": 21.8
+  },
+  "night picture in the sun, still air": {
+   "heat, W": 9.3,
+   "from the sun, W": 8.6,
+   "given off, W/m2K": 11.7,
+   "screens": 43.1,
+   "board D": 42.9,
+   "pods": 42.4,
+   "housing": 38.9,
+   "thermal core": 39.7,
+   "image sensors": 43.9,
+   "FPGA": 40.1,
+   "memory": 39.8,
+   "converters": 43.3
+  },
+  "all white in the sun, still air": {
+   "heat, W": 11.1,
+   "from the sun, W": 8.6,
+   "given off, W/m2K": 11.9,
+   "screens": 50.7,
+   "board D": 50.5,
+   "pods": 49.5,
+   "housing": 41.2,
+   "thermal core": 41.9,
+   "image sensors": 46.3,
+   "FPGA": 42.3,
+   "memory": 42.0,
+   "converters": 45.5
+  },
+  "all white in the sun, 1 m/s": {
+   "heat, W": 11.1,
+   "from the sun, W": 8.6,
+   "given off, W/m2K": 17.9,
+   "screens": 35.5,
+   "board D": 35.4,
+   "pods": 34.4,
+   "housing": 27.3,
+   "thermal core": 28.0,
+   "image sensors": 32.4,
+   "FPGA": 28.4,
+   "memory": 28.1,
+   "converters": 31.6
+  }
  }
 }

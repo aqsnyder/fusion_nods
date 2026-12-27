@@ -1378,6 +1378,45 @@ static int hot() {
   return w.finish();
 }
 
+static int sun() {
+  Goggle w;
+  w.fast = Goggle::FASTEST;
+  w.light[0] = w.light[1] = 1e6;
+  w.imu.thermometer = -15;                              // that much too low, and it has never run, so it doesn't know that yet
+  w.air = 47;                                           // the hottest hour of the hot dry day, and it lay in the sun, dark
+  w.sun = 1;
+  w.board = w.led = w.air + 19;
+  w.pods = w.air + 23;
+  auto runs = [&](double at_most) {                     // seconds until it goes dark by itself, or -1
+    double from = w.t;
+    while (w.t - from < at_most * SECOND) if (w.wait(5); !w.both()) return (w.t - from) / SECOND;
+    return -1.0;
+  };
+  auto on = [&] { w.press(3, 1.2); w.run(3); return w.both(); };
+  w.start();
+  w.run(0.2);
+  bool lit = on();
+  expect(lit && !light_is_night(), "on by day, in the sun and %.0f degrees, the screens at %.0f", w.air, w.pods);
+  double from = w.t, warned = -1;
+  while (warned < 0 && w.both() && w.t - from < 900 * SECOND) if (w.wait(5); w.both() && w.text(312) == "TOO HOT") warned = (w.t - from) / SECOND;
+  int step = w.screen[0].level;
+  double dark = runs(1800);
+  expect(warned >= 0 && dark > 60 && w.pods < 80.5, "TOO HOT after %.0f s, the screens at step %d. %.0f s later it goes dark by itself, at %.1f degrees", warned, step, dark, w.pods);
+  w.run(1);
+  lit = on();
+  expect(lit && w.text(312) == "TOO HOT", "a press of the keys brings it back, to tell why");
+  dark = runs(60);
+  expect(dark > 4 && dark < 20 && w.pods < 80.5, "and dark again after %.0f s, at %.1f degrees", dark, w.pods);
+  w.sun = 0;                                            // the night after it, as hot as it ever has to work in
+  w.light[0] = w.light[1] = 8;
+  w.air = 49;
+  w.wait(1200);
+  lit = on();
+  dark = runs(3600);
+  expect(lit && dark < 0 && light_is_night() && w.text(312) == "TOO HOT", "by night it stays on in %.0f degrees, the screens at %.0f and step %d", w.air, w.pods, w.screen[0].level);
+  return w.finish();
+}
+
 static int lamps() {
   Goggle w;
   w.air = 30;
@@ -1661,7 +1700,7 @@ static int same() {
 
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"stuck", stuck}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"sun", sun}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
     {"doze", doze}, {"paints", paints}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else

@@ -130,6 +130,7 @@ Where each comes from, what the design does about it and how it will be tested: 
 | ENV-11 | Must | | A window before a low-light lens, an eyecup and the battery cable can be changed outdoors by hand. |
 | ENV-12 | Should | | A 5 W hand-held radio 0.3 m away does not disturb the picture, and the goggle does not disturb the radio (RS103 and RE102 of MIL-STD-461G as a guide). |
 | ENV-13 | Could | | Jets of water at 80 °C and 100 bar (IPX9), with the lens flaps closed and the plug in. |
+| ENV-14 | Must | | Full sun, 1,120 W/m² at 47 °C (method 505.7, [as the US Army tests it](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf)), does no harm to a goggle that is switched off and has its eyepieces covered. One that runs there goes dark before a part gets warmer than it may be stored. |
 
 ## Aiming
 

@@ -1,0 +1,162 @@
+{
+ "eyepiece": {
+  "times plain sunlight before the films, by dioptres, 0 to 40 degrees off the axis": {
+   "-4": [
+    1558,
+    2004,
+    1955,
+    1644,
+    1516
+   ],
+   "-3": [
+    4525,
+    3169,
+    2842,
+    2156,
+    2491
+   ],
+   "-2": [
+    16532,
+    6259,
+    4968,
+    3702,
+    2918
+   ],
+   "-1": [
+    13269,
+    17054,
+    11935,
+    7907,
+    3380
+   ],
+   "+0": [
+    7254,
+    7043,
+    8580,
+    10152,
+    4477
+   ],
+   "+1": [
+    2627,
+    2374,
+    3045,
+    4037,
+    1995
+   ],
+   "+2": [
+    1205,
+    1008,
+    1015,
+    1447,
+    618
+   ]
+  },
+  "worst": {
+   "dioptres": -1,
+   "degrees off the axis": 10,
+   "sun on the front lens, W": 1.09,
+   "of that on the screen, W": 0.08,
+   "times plain sunlight": 1925,
+   "colour filters, K": 12.8,
+   "light-giving layers, K": 3.8,
+   "colour filters if infrared light gets through as well, K": 16.9,
+   "it wanders on after, minutes": 2.5,
+   "hours of sunshine in that time": 79
+  }
+ },
+ "a pancake like those on sale": {
+  "times plain sunlight before the films, by dioptres, 0 to 40 degrees off the axis": {
+   "-4": [
+    1799,
+    1626,
+    1507,
+    1307,
+    1337
+   ],
+   "-3": [
+    3039,
+    3086,
+    2558,
+    2142,
+    1802
+   ],
+   "-2": [
+    4926,
+    4772,
+    4350,
+    3513,
+    2622
+   ],
+   "-1": [
+    9650,
+    9583,
+    10107,
+    7908,
+    5503
+   ],
+   "+0": [
+    7453,
+    7386,
+    6757,
+    7056,
+    6313
+   ],
+   "+1": [
+    2588,
+    2522,
+    2438,
+    2008,
+    1833
+   ],
+   "+2": [
+    984,
+    949,
+    956,
+    776,
+    599
+   ]
+  },
+  "worst": {
+   "dioptres": -1,
+   "degrees off the axis": 20,
+   "sun on the front lens, W": 0.65,
+   "of that on the screen, W": 0.04,
+   "times plain sunlight": 1130,
+   "colour filters, K": 7.3,
+   "light-giving layers, K": 2.1,
+   "colour filters if infrared light gets through as well, K": 9.6,
+   "it wanders on after, minutes": 2.7,
+   "hours of sunshine in that time": 50
+  }
+ },
+ "cameras": {
+  "8.45 mm, sold as \"6 mm\"": {
+   "sun's picture, mm": 0.079,
+   "times plain sunlight": 9822,
+   "mW": 48,
+   "silicon, K": 21
+  },
+  "5.1 mm, sold as \"4 mm\"": {
+   "sun's picture, mm": 0.047,
+   "times plain sunlight": 9822,
+   "mW": 17,
+   "silicon, K": 11
+  }
+ },
+ "known to burn": {
+  "a camera's viewfinder, screen on silicon": {
+   "times plain sunlight": 7114,
+   "colour filters, K": 53.9,
+   "light-giving layers, K": 15.9,
+   "colour filters if infrared light gets through as well, K": 70.1,
+   "it wanders on after, minutes": 2.1,
+   "hours of sunshine in that time": 252
+  },
+  "a headset with a plain lens, screen on glass": {
+   "times plain sunlight": 1964,
+   "polariser, K": 508,
+   "it wanders on after, minutes": 2.1,
+   "hours of sunshine in that time": 70
+  }
+ }
+}
