@@ -47,7 +47,7 @@ MINUTES = 60 * math.degrees(1)
 SIZES = {
     "today": {"front": "FN-101: \u23003.010 +0.008 / 0, 2 x 4.5", "rear": "FN-101: \u23003.06 \u00b10.02, 2 x 5.1", "apart": "FN-101: 9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
               "parallel": "FN-101: 0.02 over 18", "lug": "FN-125: 8 x \u23003.010 +0.008 / 0", "lugs apart": "FN-125: 9.50 \u00b10.02 back, 4.60 \u00b10.02 up", "lugs parallel": "FN-125: 0.02 over 36"},
-    "next": {"front": "\u23003.012 +0.015 / 0, 2 x 5.5", "rear": "3.025 \u00b10.010 wide, 3.30 \u00b10.05 long, 2 x 5.1", "apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
+    "next": {"front": "\u23003.012 +0.015 / 0, 2 x 5.5", "rear": "3.025 \u00b10.010 wide, 3.30 \u00b10.05 long, 2 x 4.5", "apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
              "parallel": "0.01 over 18", "lug": "8 x \u23003.010 +0.008 / 0", "lugs apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up", "lugs parallel": "0.02 over 36"},
 }
 WIDE = {"today": (18, 18), "next": (20, 18)}            # mm: the pod's front and rear lug; each bears on its pin near both ends

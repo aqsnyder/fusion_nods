@@ -29,6 +29,7 @@ import seal                                                 # noqa: E402
 WATER, HOLD = 0.2, -0.0825  # MPa on the outside: 20 m of sea water; and 18.8 kPa in an aircraft's hold at 12,192 m, with 101.3 kPa left inside
 G = 9.81e-3                 # N, the weight of a gram
 KNOCK, CRASH = 500, 75      # g on a pod's own mass in a fall; and on the whole goggle at the mount (MIL-STD-810H, 516.8, crash hazard)
+SLOT = False                # whether a pod's rear pin lies in a slot along the line to the front pin (D-137), as in the model's next version
 STUFF = {"6061-T6": (68900, 0.33, 276), "7075-T6": (71700, 0.33, 503)}      # modulus, Poisson's ratio, yield stress, MPa
 BOLTED = "Pod carrier", "Dovetail", "Shoe screw", "Lens flap", "Near lens", "Shoulder screw", "Spring, holds"      # outside the seals: water gets between them and the housing
 CELL, BALL = 0.3, 0.45      # mm: the cells the unit is drawn in, and the ball's radius
@@ -332,8 +333,9 @@ def ways():
     return [(a, {0: "ahead", 90: "up", 180: "back", 270: "down"}.get(a, f"{a} degrees from ahead over up")) for a in range(0, 360, 30)]
 
 
-def pins_take(a):
-    """The two pins of a pod when the goggle is stopped dead and both pods want to go on, a degrees from ahead over up, with KNOCK: where they are, and the force on each, N; ahead, up."""
+def pins_take(a, slot=SLOT):
+    """The two pins of a pod when the goggle is stopped dead and both pods want to go on, a degrees from ahead over up, with KNOCK: where they are, and the force on each, N; ahead, up.
+    Along the line between them they share it, but a pin in a slot takes nothing there."""
     v, (g, middle) = layout.evaluate(), weight("pod")
     pins = np.array([[v["pin1_f"], v["pin1_z"]], [v["pin2_f"], v["pin2_z"]]])
     c, e, span = pins.mean(0), (pins[1] - pins[0]) / np.linalg.norm(pins[1] - pins[0]), np.linalg.norm(pins[1] - pins[0])
@@ -341,7 +343,8 @@ def pins_take(a):
     F = KNOCK * G * g / 2 * np.array([np.cos(np.radians(a)), np.sin(np.radians(a))])
     r = middle[1:] - c
     turn = (r[0] * F[1] - r[1] * F[0]) / span
-    return pins, [F @ e / 2 * e + (F @ across / 2 - turn) * across, F @ e / 2 * e + (F @ across / 2 + turn) * across]
+    rear = 0 if slot else 0.5
+    return pins, [rear * (F @ e) * e + (F @ across / 2 - turn) * across, (1 - rear) * (F @ e) * e + (F @ across / 2 + turn) * across]
 
 
 def on_the_pins(part, a):

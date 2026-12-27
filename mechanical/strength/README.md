@@ -122,7 +122,7 @@ What others found when they bent and dropped boards:
 
 | | |
 |---|---|
-| The chain | The housing is stopped dead and both eyepieces want to go on: 117 g, *1.72 J*. They hang on their pins, the pins in the lugs of the pod carrier, the carrier on its four screws, those in the housing. All of them feel the same knock, so for every knock the work that they take up is added. Where it comes to that of the fall, the fall is over |
+| The chain | The housing is stopped dead and both eyepieces want to go on: 117 g, *1.72 J*. They hang on their pins, the pins in the lugs of the pod carrier, the carrier on its four screws, those in the housing. In the next version the rear pin lies in a slot (D-137), so the front one alone bears what goes along the line between the two. All of them feel the same knock, so for every knock the work that they take up is added. Where it comes to that of the fall, the fall is over |
 | Carrier and pods | Loaded in steps of 300 g past their yield stress, by von Mises. From there on they harden evenly up to their tensile strength: 7075-T6 from 503 to 572 MPa, over [11 %](https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma7075t6) of stretch, 6061-T6 from 276 to 310 over *12 %*, where [a shop](https://www.protolabs.com/media/h54d0gnp/2026-026-cnc-material-data-sheet_aluminum-6061-t651_t6.pdf) gives 17 |
 | Pins | Beams of 440C, 56 HRC, which [yield at 1,740 MPa](https://www.azom.com/article.aspx?ArticleID=1024), in lugs that give way a little. The eye spacing that is hardest on them counts |
 | Screws | As in `tight.py`. They stay elastic here, so their numbers say what they'd have to hold until the fall is over |
@@ -146,13 +146,13 @@ The model's next version, front and rear screws:
 
 | The pods want to go | The fall is over at | Taken up by the carrier, the pods and their pins, J | Metal of the carrier, of the pods stretched by at most | Pull and push across on the worst screw, N | An eyepiece moves by, and stays bent by, mm | Pins, MPa |
 |---|---|---|---|---|---|---|
-| ahead | *1,255 g* | *0.96, 0.25, 0.54* | *0.8, 2.1 %* | *776, 366* and *762, 183* | *2.8, 0.1* | *1,701* |
-| ahead, 60° up | *1,771 g* | *1.51, 0.09, 0.14* | *4.6, 0.3 %* | *1, 262* and *3,019, 434* | *4.0, 0.3* | *1,130* |
-| up | *1,266 g* | *1.64, 0.04, 0.07* | *4.3, 0.0 %* | *0, 92* and *3,153, 510* | *4.1, 0.2* | *747* |
-| back, 60° up | *1,023 g* | *1.46, 0.09, 0.20* | *3.1, 0.3 %* | *0, 73* and *2,762, 453* | *3.9, 0.1* | *1,084* |
-| back, 30° up | *1,022 g* | *1.23, 0.16, 0.35* | *1.9, 1.1 %* | *0, 132* and *2,257, 366* | *3.5, 0.1* | *1,274* |
-| back | *1,247 g* | *0.96, 0.25, 0.53* | *1.0, 2.1 %* | *0, 197* and *1,580, 259* | *3.1, 0.0* | *1,690* |
-| ahead, 60° down | *1,183 g* | *1.36, 0.12, 0.26* | *2.2, 0.6 %* | *1,253, 334* and *1,178, 344* | *3.0, 0.0* | *1,254* |
+| ahead | *1,283 g* | *0.96, 0.28, 0.52* | *0.8, 1.7 %* | *788, 369* and *777, 189* | *2.8, 0.0* | *1,712* |
+| ahead, 60° up | *1,781 g* | *1.56, 0.08, 0.12* | *4.9, 0.3 %* | *1, 264* and *3,055, 440* | *4.0, 0.3* | *1,066* |
+| up | *1,262 g* | *1.63, 0.06, 0.07* | *4.2, 0.0 %* | *0, 92* and *3,151, 508* | *4.1, 0.2* | *725* |
+| back, 60° up | *1,020 g* | *1.45, 0.12, 0.19* | *3.0, 0.3 %* | *0, 71* and *2,763, 450* | *4.0, 0.1* | *1,053* |
+| back, 30° up | *1,012 g* | *1.25, 0.18, 0.33* | *1.9, 0.7 %* | *0, 134* and *2,274, 370* | *3.6, 0.1* | *1,234* |
+| back | *1,245 g* | *1.00, 0.27, 0.49* | *1.0, 1.6 %* | *0, 205* and *1,616, 268* | *3.1, 0.0* | *1,662* |
+| ahead, 60° down | *1,170 g* | *1.35, 0.16, 0.25* | *2.1, 0.5 %* | *1,244, 334* and *1,171, 344* | *3.1, 0.0* | *1,208* |
 
 ## The case
 
@@ -390,8 +390,8 @@ The button board, the mount bridge, the camera boards and the purge port have *0
 | Button lid | 4 x M1.6, stainless | aircraft's hold | *26, 3* | *267, 508* | *10.1, 19.2* |
 | Pod covers | 8 x M1.6, stainless | aircraft's hold | *49, 12* | *267, 508* | *5.0, 9.5* |
 | Battery lid | 8 x M2, stainless | aircraft's hold | *292, 87* | *435, 1,035* | *1.3, 3.1* |
-| Pod carrier, rear screws, next version | 2 x M3, titanium | 500 g, back, 60° up | *1,351, 209* | *4,165, 4,502* | *3.0, 3.2* |
-| Pod carrier, front screws, next version | 2 x M2.5, titanium | 500 g, ahead, 60° down | *535, 138* | *2,807, 2,427* | *4.1, 4.1* |
+| Pod carrier, rear screws, next version | 2 x M3, titanium | 500 g, back, 60° up | *1,355, 208* | *4,165, 4,502* | *3.0, 3.2* |
+| Pod carrier, front screws, next version | 2 x M2.5, titanium | 500 g, ahead, 60° down | *538, 139* | *2,807, 2,427* | *4.1, 4.1* |
 | Mount bridge, next version | 4 x M2.5, titanium | 75 g, sideways | *181, 122* | *2,807, 2,427* | *8.7, 8.7* |
 | Mount shoe, next version | 4 x No. 4-40, A286 | 75 g, sideways | *510, 381* | *2,554, 4,302* | *3.1, 5.2* |
 | Battery lid, next version | 7 x M2, titanium | A cell fails, 3.5 bar | *1,090, 327* | *1,714, 1,853* | *1.4, 1.5* |
@@ -510,7 +510,7 @@ Half of the eyepieces stay below the first number, nine of ten below the second,
 | | Today | Every size at a limit | In the next version | Every size at a limit |
 |---|---|---|---|---|
 | Don't go on their pins, or jam on the way | *2 %* | *19 %* | none | none |
-| The picture tilts up or down on the way | *0.9, 2.3, 4.5* | *1.3, 3.3, 9.1* | *0.5, 1.1, 2.8* | *0.9, 1.6, 3.1* |
+| The picture tilts up or down on the way | *0.9, 2.3, 4.5* | *1.3, 3.3, 9.1* | *0.5, 1.1, 2.8* | *0.8, 1.6, 3.1* |
 | It leans to one side | *0.4, 1.0, 2.7* | *0.8, 1.4, 2.6* | *0.3, 0.9, 1.7* | *0.7, 1.3, 1.8* |
 | It turns to one side | *0.3, 0.9, 1.9* | *0.8, 1.3, 2.7* | *0.3, 0.9, 1.8* | *0.8, 1.4, 1.8* |
 | Friction holds it off its height by another | *0.9, 2.8, 7.3* | *0.8, 2.9, 8.8* | *0.8, 0.9, 1.2* | *0.8, 1.1, 1.5* |

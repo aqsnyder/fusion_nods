@@ -40,11 +40,11 @@
  "next": {
   "FN-101": {
    "name": "Pod body",
-   "cm2": 80.1,
-   "usual": 95.2,
-   "drill": 1.61,
-   "tilted": 2.17,
-   "long": 0.51,
+   "cm2": 80.5,
+   "usual": 94.96,
+   "drill": 1.45,
+   "tilted": 2.23,
+   "long": 0.86,
    "very_long": 0.19,
    "groove": 0.25,
    "nothing": 0.07,

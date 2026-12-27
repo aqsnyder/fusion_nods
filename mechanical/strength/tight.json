@@ -320,12 +320,12 @@
     ],
     "full": 0.25,
     "when": "120 degrees from ahead over up",
-    "pull_N": 1351,
-    "across_N": 209,
+    "pull_N": 1355,
+    "across_N": 208,
     "stretches_N": 4165,
     "tears_N": 4502,
-    "times": 2.98,
-    "torn_at": 3.22
+    "times": 2.97,
+    "torn_at": 3.21
    },
    "Pod carrier, front screws": {
     "screws": 2,
@@ -339,12 +339,12 @@
     ],
     "full": 0.36,
     "when": "300 degrees from ahead over up",
-    "pull_N": 535,
-    "across_N": 138,
+    "pull_N": 538,
+    "across_N": 139,
     "stretches_N": 2807,
     "tears_N": 2427,
-    "times": 4.14,
-    "torn_at": 4.14
+    "times": 4.12,
+    "torn_at": 4.12
    },
    "Mount bridge": {
     "screws": 4,
@@ -512,16 +512,16 @@
    },
    "Pod carrier, front screws": {
     "ahead": [
-     311,
-     144
+     310,
+     142
     ],
     "120 degrees from ahead over up": [
      0,
-     29
+     28
     ],
     "240 degrees from ahead over up": [
-     228,
-     7
+     229,
+     8
     ],
     "30 degrees from ahead over up": [
      53,
@@ -529,23 +529,23 @@
     ],
     "150 degrees from ahead over up": [
      0,
-     63
+     64
     ],
     "down": [
-     440,
+     441,
      78
     ],
     "60 degrees from ahead over up": [
      0,
-     75
+     76
     ],
     "back": [
      0,
-     78
+     82
     ],
     "300 degrees from ahead over up": [
-     535,
-     138
+     538,
+     139
     ],
     "up": [
      0,
@@ -553,60 +553,60 @@
     ],
     "210 degrees from ahead over up": [
      13,
-     71
+     73
     ],
     "330 degrees from ahead over up": [
      489,
-     163
+     161
     ]
    },
    "Pod carrier, rear screws": {
     "ahead": [
-     300,
+     299,
      73
     ],
     "120 degrees from ahead over up": [
-     1351,
-     209
+     1355,
+     208
     ],
     "240 degrees from ahead over up": [
      196,
-     81
+     82
     ],
     "30 degrees from ahead over up": [
-     366,
-     32
+     372,
+     34
     ],
     "150 degrees from ahead over up": [
-     1102,
-     174
+     1121,
+     178
     ],
     "down": [
-     393,
+     395,
      127
     ],
     "60 degrees from ahead over up": [
-     856,
-     111
+     862,
+     112
     ],
     "back": [
-     632,
-     104
+     647,
+     108
     ],
     "300 degrees from ahead over up": [
-     489,
-     141
+     492,
+     142
     ],
     "up": [
-     1249,
+     1253,
      184
     ],
     "210 degrees from ahead over up": [
-     13,
-     43
+     14,
+     44
     ],
     "330 degrees from ahead over up": [
-     456,
+     455,
      121
     ]
    },
