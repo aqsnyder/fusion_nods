@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/mechanical.md#The case it travels in", "docs/requirements.md#Toughness", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/radio/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/mechanical.md#The case it travels in", "docs/requirements.md#Toughness", "docs/power.md#In the cold", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/radio/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -325,6 +325,26 @@ So many degrees above the air, once everything is warm:
 {{ page_table("docs/toughness.md", "In the sun", cls="tight metal") }}
 
 </div>
+</div>
+
+<div class="new"></div>
+
+## The battery in the cold
+
+{{ fig("docs/assets/img/cold.svg", "Left: how long one charge lasts, for the least, the usual and the most that the goggle takes. In the bands lie nine in ten of the laws that agree with what was measured on such cells. Right: the voltage that arrives at the goggle. Calculated, not measured.", height=3.9) }}
+
+<div class="two">
+
+**What a cold cell gives depends on the current.** The maker of ours shows 87 % of the charge at -40 °C, but at a current eight times the goggle's. There a cell warms itself by 30 °C. In our pack it stays cold, and at so low a current no maker shows anything. A cell made for endurance gives next to nothing then.
+
+**So a program looked for the law behind the curves.** In the cold the liquid between a cell's layers gets thick, and the lithium passes more slowly through the skin of the grains, in and out. Many laws agree with 18 measured curves of three such cells. The goggle was run on 400 of them.
+
+**It runs 7.4 hours at -20 °C and 5.7 at -40,** where a warm room gives 8.2. What the frost keeps back isn't lost: taken into a room, the pack that went dark at -40 °C gives almost two hours more.
+
+**The infrared light would have ended it early.** It pulls the voltage of a cold battery down. Switched on in the last 51 minutes at -40 °C, it would have made everything dark. Now it fades in time, and the goggle goes on (D-140).
+
+**What helps is foam,** 10 mm of it round the pack: half an hour more at -40 °C. A heater would take more than the goggle does. One cell, a resistor and a freezer will tell which law is the right one (Q-109).
+
 </div>
 
 <div class="new"></div>

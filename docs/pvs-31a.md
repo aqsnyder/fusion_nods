@@ -23,8 +23,8 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Weight on the helmet in all | The same, plus a battery pack if one is worn | *419 g* more: the battery pack at the back, which balances the goggle | Heavier |
 | Pull on the neck | *84 mm* ahead of the eyes, read off photographs | *66 mm*, with about the same weight | **Better,** a fifth less |
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
-| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *7.4 to 10.5 h*, the least if every load is at its highest | **Met,** but not the average |
-| Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *7.4 to 10.5 h* | Not met |
+| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *6.9 to 10.0 h*, the least if every load is at its highest | **Met** up to *7.6 W*, not the average |
+| Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *6.9 to 10.0 h* | Not met |
 | Field of view | 40°, round | *72 x 45°*, or 72 x 50° with the [shorter lens](low-light.md#the-lens) | **Better,** 2.4 to 2.6 times |
 | Magnification | 1x | 1.00x | **Met** |
 | Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 21 to 25 on a dark night* | [Not met](#sharpness) |

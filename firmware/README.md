@@ -15,7 +15,7 @@ it, how an update goes in, and what came out of the simulation: [docs/firmware.m
 | Screens | Start-up and brightness over I2C, turned by 180 degrees; both supplies in turn. The screen boards keep the order of the supplies themselves (D-50) |
 | Thermal core | FLIR's serial commands: outer sync, flat field, the table for its temperature. Its output format is set [once, with FLIR's own app](../docs/thermal.md#what-has-to-be-set-once), over the USB-C socket. That leads to the core while the goggle runs and 4.4 to 5.1 V stand there |
 | Wearer | Three buttons, the line with the signs, five ways to show heat, near setting, trim, brightness (D-84) |
-| Infrared lights | Current and pulses for each, dimmed by the thermistor beside the flood light, and on a nearly empty battery by what the pack can still give (`battery_spare()`) |
+| Infrared lights | Current and pulses for each, dimmed by the thermistor beside the flood light, and on a nearly empty battery by what the pack can still give: its limiter's current (`battery_spare()`) and its voltage (`battery_slack()`) |
 | Battery | The pack's gauge over I2C, its voltage if the gauge is silent, warning at 30 minutes, orderly stop |
 | Settings | Kept in two pages of the flash, written a few seconds after a change. A battery that is pulled in the middle costs only the last one |
 | Update | Of both chips, through the battery's socket: [below](#updates). On the open bench also over the debug pads or the USB-C socket |

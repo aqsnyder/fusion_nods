@@ -14,11 +14,11 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
-   "version": "188d1338957570b5"
+   "version": "0a5162ee9c07374d"
   },
   "docs/index.md": {
    "on": "2026-12-27",
-   "version": "ce237e5f618093e3"
+   "version": "0e9bbefffa251c13"
   },
   "docs/mechanical.md#Making the parts": {
    "on": "2026-12-27",
@@ -42,7 +42,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-27",
-   "version": "6e8446348d243305"
+   "version": "0a4075ff359f752c"
   },
   "docs/processing.md": {
    "on": "2026-12-27",
@@ -54,7 +54,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "b19038c9611e037e"
+   "version": "fb9b33c94ddfae18"
   }
  },
  "02": {
@@ -72,11 +72,11 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
-   "version": "188d1338957570b5"
+   "version": "0a5162ee9c07374d"
   },
   "docs/index.md": {
    "on": "2026-12-27",
-   "version": "ce237e5f618093e3"
+   "version": "0e9bbefffa251c13"
   },
   "docs/low-light.md": {
    "on": "2026-12-27",
@@ -140,7 +140,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-27",
-   "version": "6e8446348d243305"
+   "version": "0a4075ff359f752c"
   },
   "docs/viewer/build-order.json": {
    "on": "2026-12-27",
@@ -222,11 +222,11 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-27",
-   "version": "ce0f3dae2e4697f2"
+   "version": "2169b45fc66dced1"
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
-   "version": "188d1338957570b5"
+   "version": "0a5162ee9c07374d"
   },
   "docs/low-light.md#Board B": {
    "on": "2026-12-27",
@@ -242,11 +242,11 @@
   },
   "docs/power.md": {
    "on": "2026-12-27",
-   "version": "6e8446348d243305"
+   "version": "0a4075ff359f752c"
   },
   "firmware/README.md": {
    "on": "2026-12-27",
-   "version": "e7102834da441a53"
+   "version": "ace6b9d091f829dc"
   },
   "gateware/README.md": {
    "on": "2026-12-27",
@@ -318,17 +318,21 @@
    "on": "2026-12-27",
    "version": "d758bdbc11580564"
   },
+  "docs/power.md#In the cold": {
+   "on": "2026-12-27",
+   "version": "fd7f685e8dc9b06e"
+  },
   "docs/requirements.md#Toughness": {
    "on": "2026-12-27",
    "version": "f578126416f48ef8"
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "b19038c9611e037e"
+   "version": "fb9b33c94ddfae18"
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-27",
-   "version": "d9bdc0bc9479be6b"
+   "version": "2aeb3adb189e923d"
   },
   "mechanical/heat/results.json": {
    "on": "2026-12-27",
@@ -368,7 +372,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-27",
-   "version": "ce0f3dae2e4697f2"
+   "version": "2169b45fc66dced1"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-27",
@@ -376,7 +380,7 @@
   },
   "docs/pvs-31a.md": {
    "on": "2026-12-27",
-   "version": "03233a11b49e7ecf"
+   "version": "4aea1e84696d9c8f"
   }
  },
  "11": {
@@ -402,7 +406,7 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
-   "version": "188d1338957570b5"
+   "version": "0a5162ee9c07374d"
   },
   "docs/mechanical.md": {
    "on": "2026-12-27",
@@ -414,11 +418,11 @@
   },
   "docs/requirements.md#Power": {
    "on": "2026-12-27",
-   "version": "55917265995c4253"
+   "version": "36a02f6a6ec9582a"
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "b19038c9611e037e"
+   "version": "fb9b33c94ddfae18"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-27",
@@ -438,7 +442,7 @@
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-27",
-   "version": "d9bdc0bc9479be6b"
+   "version": "2aeb3adb189e923d"
   },
   "mechanical/optics/README.md": {
    "on": "2026-12-27",
@@ -460,7 +464,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-27",
-   "version": "6e8446348d243305"
+   "version": "0a4075ff359f752c"
   },
   "docs/processing.md": {
    "on": "2026-12-27",
@@ -468,7 +472,7 @@
   },
   "docs/requirements.md": {
    "on": "2026-12-27",
-   "version": "ff0d72aa3fadaf91"
+   "version": "3b2bea2944fee87e"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-27",
@@ -486,7 +490,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-27",
-   "version": "89e6695265a0ee42"
+   "version": "8e5e1e3434cfd185"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-27",
@@ -532,7 +536,7 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2026-12-27",
-   "version": "bf2f1ffbcd5b5544"
+   "version": "5e0b44eb86ad21ff"
   },
   "docs/part-forecast.md": {
    "on": "2026-12-27",
@@ -540,7 +544,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-27",
-   "version": "89e6695265a0ee42"
+   "version": "8e5e1e3434cfd185"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-27",
@@ -550,7 +554,7 @@
  "15": {
   "README.md": {
    "on": "2026-12-27",
-   "version": "c2604d9731cfb41e"
+   "version": "ee1fcc86f2b9b757"
   },
   "docs/display-optics.md#Layout and parallax": {
    "on": "2026-12-27",
@@ -566,7 +570,7 @@
   },
   "docs/firmware.md#What it does by itself": {
    "on": "2026-12-27",
-   "version": "ccf9b7a988334d0a"
+   "version": "38228adf50a1f6a1"
   },
   "docs/low-light.md#Eye safety": {
    "on": "2026-12-27",
@@ -574,7 +578,7 @@
   },
   "docs/power.md": {
    "on": "2026-12-27",
-   "version": "6e8446348d243305"
+   "version": "0a4075ff359f752c"
   },
   "docs/requirements.md#Compliance": {
    "on": "2026-12-27",
@@ -582,7 +586,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "b19038c9611e037e"
+   "version": "fb9b33c94ddfae18"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-27",
@@ -596,7 +600,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-27",
-   "version": "ce0f3dae2e4697f2"
+   "version": "2169b45fc66dced1"
   },
   "docs/evening.md": {
    "on": "2026-12-27",
@@ -604,11 +608,11 @@
   },
   "docs/open-questions.md": {
    "on": "2026-12-27",
-   "version": "d2979e238c32408f"
+   "version": "d11a59425caf412d"
   },
   "docs/roadmap.md": {
    "on": "2026-12-27",
-   "version": "89e6695265a0ee42"
+   "version": "8e5e1e3434cfd185"
   }
  },
  "A": {},
@@ -637,7 +641,7 @@
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
-   "version": "188d1338957570b5"
+   "version": "0a5162ee9c07374d"
   },
   "docs/low-light.md": {
    "on": "2026-12-27",

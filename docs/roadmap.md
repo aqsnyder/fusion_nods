@@ -138,7 +138,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
 - [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-124, D-126, D-128, D-129, D-131, D-135, D-137 to D-139), after the [printed one](try-on.md) has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
-- [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132).
+- [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132). One good cell in a freezer (Q-109).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The two [caps for the day](try-on.md#what-to-print) tried on with the printed goggle (D-133), and the lens of the first bought module held into the sun (Q-105).
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).

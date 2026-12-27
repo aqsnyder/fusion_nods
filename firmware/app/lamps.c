@@ -42,13 +42,16 @@ static float thermistor(float volts) {
 
 float lamps_celsius(void) { return thermistor(port_volts(LIGHT_TEMP)); }
 
-/* Brighter screens and the core wait 40 ms until the lights have given way (GIVES_WAY), and these take back what is left over only at the next look */
+/* Brighter screens and the core wait 40 ms until the lights have given way (GIVES_WAY), and these take back what is left over only at the next look. What they
+ * take pulls the battery's voltage down, in the frost by half a volt and more. So of what is still free they take no more than half at a time */
 void lamps_poll(void) {
     int level = screens_level();
     bool moves = core_shutter();
     if (level <= bright && moves <= shutter && port_now() - since < EVERY) return;
     since = port_now();
-    float spare = battery_spare(level > bright ? level : bright, moves || shutter);
+    float has = takes[0] * given[0] + takes[1] * given[1];
+    float spare = fminf(battery_spare(level > bright ? level : bright, moves || shutter), has + battery_slack());
+    if (spare > has) spare -= (spare - has) / 2;
     bright = level;
     shutter = moves;
     float celsius = lamps_celsius();

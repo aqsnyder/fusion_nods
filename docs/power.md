@@ -33,7 +33,7 @@ its power the flood still reaches 14 m and costs 0.3 W.
 
 While the thermal core's shutter moves, for a moment every few minutes, it takes 1.8 W more. For the running time that is nothing, but the pack has to give it (below).
 
-If SiOnyx's camera replaces the IMX585 (D-21, D-81), add 0.2 to 0.4 W per eye: 1.1 W each against 0.7 to 0.9 W. The runtime falls to *7.1 to 9.1 h*.
+If SiOnyx's camera replaces the IMX585 (D-21, D-81), add 0.2 to 0.4 W per eye: 1.1 W each against 0.7 to 0.9 W. The runtime falls to *6.5 to 8.7 h*.
 
 **With the heat alone in the picture the cameras could sleep,** for *1.7 W* less. The FPGA makes dark rows for a camera that sends nothing (D-99), so only the firmware
 would have to change. It isn't done, because the low light would then come back *0.2 s* late, and the goggle measures the light of the scene with its cameras.
@@ -49,20 +49,47 @@ Aaron chose four on 2026-12-23 (D-60), because an AN/PVS-31A runs at least 8 hou
 
 | Pack | Energy | Cells alone | Runtime, binocular | With illuminator on |
 |---|---|---|---|---|
-| **4 x 21700 (2S2P), chosen** | 72 Wh | 280 g | *7.4 to 10.5 h* | *5.5 to 7.0 h* with the flood at full power |
-| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *3.7 to 5.2 h* | *2.7 to 3.5 h* |
+| **4 x 21700 (2S2P), chosen** | 72 Wh | 280 g | *6.9 to 10.0 h* | *5.1 to 6.7 h* with the flood at full power |
+| 2 x 21700 (2S1P) | about 36 Wh | 140 g | *3.4 to 5.0 h* | *2.5 to 3.3 h* |
 
-The hours use nine tenths of the cells' energy, at room temperature. In the cold less comes out: the [Molicel
-P50B](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) is made to work down to -40 °C, but how much it gives there at our low
-current is not known yet. It hangs on the helmet in the wind, so it gets as cold as the air.
+The hours are those of [Molicel's P50B](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) in a warm room, worked out with its own voltage: at 5.8 V the goggle goes dark, and a seventh of the charge is still in the cells then.
+[In the cold](#in-the-cold) it is more.
 
 **More hours from the same case,** for whoever stays above -20 °C: cells of 5.8 Ah instead of 5.0, such as [LG's M58T](https://www.dnkpower.com/lg-inr21700m58t-5800mah/), are up to
-1 mm longer and 3 g heavier, and would give *8.6 to 12.1 h*. LG makes them for -20 °C at the lowest, so they can't be the goggle's only cells (ENV-1). The gauge needs their capacity,
+1 mm longer and 3 g heavier, and would give *8.3 to 12.2 h*. LG makes them for -20 °C at the lowest, so they can't be the goggle's only cells (ENV-1). The gauge needs their capacity,
 and they may be charged up to 50 °C only, where board E stops at 60 °C.
 
 **The case** is machined from aluminium (D-67): 107 x 108 x 37 mm, curved to the helmet, *419 g* with cells, board E, plug and caps. It is as tight as
 the goggle, 20 m for 2 hours ([toughness](toughness.md)). A small one-way valve lets air out, high up or in the heat, and no water in. The USB-C socket
 sits under a screw cap, so charging needs a dry place.
+
+### In the cold
+
+The pack hangs on the helmet in the wind, so it gets nearly as cold as the air. What it gives then depends on the current, and for one as low as ours, *0.6 A* a cell, its maker shows nothing. At -40 °C a [cell made for endurance](https://cdn.shopify.com/s/files/1/1820/0269/files/INR18650M35A-V3-80096.pdf) gives next to
+nothing at that current. [Ours](https://cdn.shopify.com/s/files/1/0481/9678/0183/files/Product-Data-Sheet-of-INR-21700-P50B-80122.pdf?v=1792395711), made for high ones, gives 87 % at 5 A, because it warms itself by *30 K*. In our pack it stays cold. So [`cold.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md#the-battery-in-the-cold) looks for a law of the voltage that agrees with 18 curves of three
+such cells. Many laws do. It lets the goggle run on 400 of them:
+
+| Air | Runtime at 7.5 W | Nine in ten laws say between | Of that in a warm room | With 10 mm of foam round the pack |
+|---|---|---|---|---|
+| 23 °C | *8.2 h* | *8.1 and 8.2* |  | *8.2 h* |
+| 0 °C | *8.0 h* | *7.9 and 8.0* | *98 %* | *8.0 h* |
+| -20 °C | *7.4 h* | *7.2 and 7.6* | *91 %* | *7.5 h* |
+| -30 °C | *6.8 h* | *6.3 and 7.2* | *83 %* | *7.0 h* |
+| -40 °C | *5.7 h* | *4.8 and 6.2* | *70 %* | *6.2 h* |
+| -46 °C | *4.7 h* | *3.6 and 5.3* | *57 %* | *5.5 h* |
+
+![Two diagrams. Left the hours against the temperature of the air, for 6.2, 7.5 and 8.7 W: 10, 8.2 and 6.9 in a warm room, 7.3, 5.7 and 4.7 at -40 °C, each with a band that gets wider in the cold. Right the battery's voltage over the hours at 23, -20 and -40 °C down to 5.8 V, where the goggle goes dark, and at -40 °C with the flood light on, which gets there most of an hour earlier](assets/img/cold.svg)
+
+- **Eight hours** (PWR-1) the pack gives in a warm room as long as the goggle takes no more than *7.6 W*, at -20 °C no more than *7.0*, at -40 °C *5.7*.
+- **The infrared lights give way before the goggle does** (D-140). They pull a cold battery's voltage down. Switched on near the end, the flood light would have made everything dark: in the last *12 minutes* in a warm room, in the last
+  *51* at -40 °C. Now it fades. Alight all the time, it leaves *5.8 h* in a warm room, *5.3* at -20 °C and *4.1* at -40, and fades in the last *24 to 48 minutes* of them.
+- **What the frost keeps back isn't lost.** When the goggle goes dark at -40 °C, a third of the charge is still in the pack. Warmed again, it gives *1.8 h* more in a room, or *0.8 h* out in the frost.
+- **No heater:** in a wind of -40 °C it would take *11 W* to hold the pack at 0 °C, more than the goggle does. Foam helps more. It has to leave the upper end free, where a [failing cell](#if-a-cell-fails) lets its gas out. A pack that comes from a warm
+  room gains nothing: within an hour it is nearly as cold as the air.
+
+At -46 °C, the goal of ENV-1, the cells are at first colder than the -40 °C that their maker allows. Their own warmth brings them just up to it.
+
+None of this is measured. One cell and a freezer tell which of the laws is the right one (Q-109).
 
 ### If a cell fails
 
@@ -104,7 +131,7 @@ not, even with cells that did. Nor should anybody wear ours before one like it h
 |---|---|---|
 | Voltage | Two lithium-ion cells in series, as in our pack. The goggle takes it as it is | *6 to 7 V* at work, 9 when new. Four cells would give *5.6*, and at 5.8 the goggle stops |
 | Weight | 194 g | 75 g, and a case |
-| The goggle runs | *4.0 to 5.6 h* on 38 Wh | *2 to 3 h*, then five new ones |
+| The goggle runs | *3.5 to 5.2 h* on 38 Wh | *2 to 3 h*, then five new ones |
 | In the cold | Made for -10 °C and warmer | They give little at so high a current, *0.9 to 1.5 A*. In trials it was [7 to 46 %](https://patents.justia.com/patent/7722988) of their charge at -40 °C and 0.2 A, by their electrolyte, and [a quarter at most](https://patents.google.com/patent/US20060046153A1/en) at -20 °C and 1 A |
 | On an airliner | Up to 100 Wh each. Spare ones in the cabin, their contacts covered | Up to 2 g of lithium in each, and the same |
 
@@ -132,7 +159,7 @@ dividers, and the microcontroller that waits for the buttons. A pack on its own 
 
 The limit leaves room for a head unit of 8.7 W, which draws 1.5 A at 6 V. With both infrared lights at full power it takes 13.4 W, and that is too much for a nearly empty
 battery: *2.3 A*, where [TI](https://www.ti.com/lit/ds/symlink/tps2595.pdf) lets the limiter hold back from 2.05 A on, and the whole goggle would go dark. So the firmware
-dims the lights then, in the worst case to *half*, and does so before the thermal core's shutter moves. At last it holds back the brightest two of the screens' eight steps too
+dims the lights then, at last [to nothing](#in-the-cold), and does so before the thermal core's shutter moves. In the end it holds back the brightest two of the screens' eight steps too
 ([simulated](firmware.md#what-it-does-by-itself)).
 
 Four cells take *about 8 h* to charge at 1.5 A, which is all that a USB-C supply of 5 V and 2.5 A gives. That leaves 0.9 W of heat on a board
