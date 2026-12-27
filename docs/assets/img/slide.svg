@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 646" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="24" fill="#191919" text-anchor="start" font-weight="bold">Today: two round holes</text>
+<path d="M48.5 185.9L48.5 90.9L96.0 90.9L96.0 185.9Z" fill="#eeeeee" stroke="#191919"/>
+<path d="M59.9 255.2L59.9 223.9L96.0 223.9L96.0 108.0A28.5 28.5 0 0 1 124.5 79.5L185.3 79.5A28.5 28.5 0 0 1 213.8 108.0L213.8 241.0L242.3 241.0L242.3 275.2L280.3 275.2L280.3 208.7A22.8 22.8 0 0 1 303.1 185.9L367.7 185.9A22.8 22.8 0 0 1 390.5 208.7L390.5 275.2L439.9 275.2L439.9 298.0L257.5 298.0L257.5 301.8L225.2 301.8L225.2 263.8L132.1 263.8L132.1 255.2Z" fill="#c7ccd3" stroke="#191919"/>
+<path d="M348.0 199.8L348.0 199.8A28.9 28.9 0 0 1 322.8 251.8L322.8 251.8A28.9 28.9 0 0 1 348.0 199.8Z" fill="#ffffff" stroke="#191919"/>
+<path d="M167.9 111.6L167.9 111.6A29.7 29.7 0 0 1 141.9 165.2L141.9 165.2A29.7 29.7 0 0 1 167.9 111.6Z" fill="#ffffff" stroke="#191919"/>
+<path d="M49.6 162.1L49.6 114.6L106.6 114.6L106.6 162.1Z" fill="#8b929c" stroke="#191919"/>
+<path d="M106.6 157.0L106.6 119.8L128.7 119.8L128.7 157.0Z" fill="#ffffff" stroke="#191919"/>
+<path d="M347.8 200.1L347.8 200.1A28.5 28.5 0 0 1 323.0 251.5L323.0 251.5A28.5 28.5 0 0 1 347.8 200.1Z" fill="#8b929c" stroke="#191919"/>
+<path d="M167.3 112.7L167.3 112.7A28.5 28.5 0 0 1 142.5 164.1L142.5 164.1A28.5 28.5 0 0 1 167.3 112.7Z" fill="#8b929c" stroke="#191919"/>
+<path d="M113.9 118.5L376.4 245.7" stroke="#191919" stroke-dasharray="7 3 2 3" fill="none"/>
+<text x="20" y="58" fill="#666666" text-anchor="start" font-weight="normal">screw on nylon</text>
+<text x="223" y="97" fill="#666666" text-anchor="start" font-weight="normal">rear pin:</text>
+<text x="223" y="115" fill="#666666" text-anchor="start" font-weight="normal">0.06 mm of play in every direction</text>
+<text x="290" y="174" fill="#666666" text-anchor="start" font-weight="normal">front pin</text>
+<text x="450" y="24" fill="#191919" text-anchor="start" font-weight="bold">Next version: a round hole in front, a slot behind</text>
+<path d="M478.5 185.9L478.5 90.9L526.0 90.9L526.0 185.9Z" fill="#eeeeee" stroke="#191919"/>
+<path d="M489.9 255.2L489.9 223.9L526.0 223.9L526.0 108.0A28.5 28.5 0 0 1 554.5 79.5L615.3 79.5A28.5 28.5 0 0 1 643.8 108.0L643.8 241.0L672.3 241.0L672.3 275.2L710.3 275.2L710.3 208.7A22.8 22.8 0 0 1 733.1 185.9L797.7 185.9A22.8 22.8 0 0 1 820.5 208.7L820.5 275.2L869.9 275.2L869.9 298.0L687.5 298.0L687.5 301.8L655.2 301.8L655.2 263.8L562.1 263.8L562.1 255.2Z" fill="#c7ccd3" stroke="#191919"/>
+<path d="M778.0 199.7L778.0 199.7A29.0 29.0 0 0 1 752.8 251.9L752.8 251.9A29.0 29.0 0 0 1 778.0 199.7Z" fill="#ffffff" stroke="#191919"/>
+<path d="M592.9 110.0L602.3 114.5A29.1 29.1 0 0 1 576.9 166.8L567.5 162.3A29.1 29.1 0 0 1 592.9 110.0Z" fill="#ffffff" stroke="#191919"/>
+<path d="M461.8 162.1L461.8 114.6L518.8 114.6L518.8 162.1Z" fill="#8b929c" stroke="#191919"/>
+<path d="M518.8 156.4L518.8 120.4L536.6 120.4L536.6 156.4Z" fill="#f47230" stroke="#191919"/>
+<path d="M536.6 157.0L536.6 119.8L558.7 119.8L558.7 157.0Z" fill="#ffffff" stroke="#191919"/>
+<path d="M777.8 200.1L777.8 200.1A28.5 28.5 0 0 1 753.0 251.5L753.0 251.5A28.5 28.5 0 0 1 777.8 200.1Z" fill="#8b929c" stroke="#191919"/>
+<path d="M597.3 112.7L597.3 112.7A28.5 28.5 0 0 1 572.5 164.1L572.5 164.1A28.5 28.5 0 0 1 597.3 112.7Z" fill="#8b929c" stroke="#191919"/>
+<path d="M543.9 118.5L806.4 245.7" stroke="#191919" stroke-dasharray="7 3 2 3" fill="none"/>
+<text x="450" y="58" fill="#666666" text-anchor="start" font-weight="normal">screw, rubber, nylon</text>
+<text x="653" y="97" fill="#666666" text-anchor="start" font-weight="normal">rear pin:</text>
+<text x="653" y="115" fill="#666666" text-anchor="start" font-weight="normal">held above and below,</text>
+<text x="653" y="133" fill="#666666" text-anchor="start" font-weight="normal">free towards the front pin</text>
+<text x="720" y="174" fill="#666666" text-anchor="start" font-weight="normal">front pin</text>
+<text x="20" y="322" fill="#666666" text-anchor="start" font-weight="normal">The play is drawn twice as large.</text>
+<path d="M70 590H806" stroke="#666666"/>
+<text x="62" y="595" fill="#666666" text-anchor="end" font-weight="normal">0 %</text>
+<path d="M70 542H806" stroke="#dddddd"/>
+<text x="62" y="548" fill="#666666" text-anchor="end" font-weight="normal">25 %</text>
+<path d="M70 495H806" stroke="#dddddd"/>
+<text x="62" y="500" fill="#666666" text-anchor="end" font-weight="normal">50 %</text>
+<path d="M70 448H806" stroke="#dddddd"/>
+<text x="62" y="452" fill="#666666" text-anchor="end" font-weight="normal">75 %</text>
+<path d="M70 400H806" stroke="#dddddd"/>
+<text x="62" y="405" fill="#666666" text-anchor="end" font-weight="normal">100 %</text>
+<text x="70" y="610" fill="#666666" text-anchor="middle" font-weight="normal">0</text>
+<text x="162" y="610" fill="#666666" text-anchor="middle" font-weight="normal">1</text>
+<text x="254" y="610" fill="#666666" text-anchor="middle" font-weight="normal">2</text>
+<text x="346" y="610" fill="#666666" text-anchor="middle" font-weight="normal">3</text>
+<text x="438" y="610" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<text x="530" y="610" fill="#666666" text-anchor="middle" font-weight="normal">5</text>
+<text x="622" y="610" fill="#666666" text-anchor="middle" font-weight="normal">6</text>
+<text x="714" y="610" fill="#666666" text-anchor="middle" font-weight="normal">7</text>
+<text x="806" y="610" fill="#666666" text-anchor="middle" font-weight="normal">8</text>
+<text x="438" y="632" fill="#666666" text-anchor="middle" font-weight="normal">arcminutes by which an eyepiece's picture tilts up or down between 58 and 72 mm</text>
+<text x="70" y="384" fill="#666666" text-anchor="start" font-weight="normal">Of all eyepieces that the drawings allow, so many stay within</text>
+<path d="M346 394V590" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="354" y="578" fill="#666666" text-anchor="start" font-weight="normal">the goal, MEC-2</text>
+<path d="M70.0 590.0L79.2 582.0L88.4 565.3L97.6 554.9L106.8 542.5L116.0 534.5L125.2 521.2L134.4 512.1L143.6 500.7L152.8 495.0L162.0 486.4L171.2 476.0L180.4 467.4L189.6 461.8L198.8 457.0L208.0 451.3L217.2 444.6L226.4 440.9L235.6 436.5L244.8 433.8L254.0 430.0L263.2 428.9L272.4 425.6L281.6 422.8L290.8 419.4L300.0 419.0L309.2 417.5L318.4 415.6L327.6 414.8L336.8 413.7L346.0 412.9L355.2 411.4L364.4 410.5L373.6 410.5L382.8 409.9L392.0 408.6L401.2 407.6L410.4 407.6L419.6 406.6L428.8 405.3L438.0 405.3L447.2 405.3L456.4 405.3L465.6 405.3L474.8 405.3L484.0 404.2L493.2 403.8L502.4 403.8L511.6 403.8L520.8 403.8L530.0 403.8L539.2 403.8L548.4 403.8L557.6 403.8L566.8 403.8L576.0 403.8L585.2 403.8L594.4 403.8L603.6 403.8L612.8 403.8L622.0 403.8L631.2 403.8L640.4 403.8L649.6 403.8L658.8 403.8L668.0 403.8L677.2 403.8L686.4 403.8L695.6 403.8L704.8 403.8L714.0 403.8L723.2 403.8L732.4 403.8L741.6 403.8L750.8 403.8L760.0 403.8L769.2 403.8L778.4 403.8L787.6 403.8L796.8 403.8L806.0 403.8" fill="none" stroke="#9a9a9a" stroke-width="2"/>
+<path d="M70.0 590.0L79.2 577.1L88.4 557.7L97.6 539.1L106.8 520.6L116.0 499.8L125.2 481.7L134.4 469.9L143.6 450.4L152.8 438.9L162.0 428.9L171.2 422.4L180.4 413.7L189.6 410.5L198.8 409.1L208.0 406.6L217.2 405.3L226.4 404.8L235.6 403.4L244.8 402.9L254.0 402.3L263.2 401.9L272.4 401.9L281.6 401.5L290.8 401.5L300.0 400.9L309.2 400.9L318.4 400.4L327.6 400.0L336.8 400.0L346.0 400.0L355.2 400.0L364.4 400.0L373.6 400.0L382.8 400.0L392.0 400.0L401.2 400.0L410.4 400.0L419.6 400.0L428.8 400.0L438.0 400.0L447.2 400.0L456.4 400.0L465.6 400.0L474.8 400.0L484.0 400.0L493.2 400.0L502.4 400.0L511.6 400.0L520.8 400.0L530.0 400.0L539.2 400.0L548.4 400.0L557.6 400.0L566.8 400.0L576.0 400.0L585.2 400.0L594.4 400.0L603.6 400.0L612.8 400.0L622.0 400.0L631.2 400.0L640.4 400.0L649.6 400.0L658.8 400.0L668.0 400.0L677.2 400.0L686.4 400.0L695.6 400.0L704.8 400.0L714.0 400.0L723.2 400.0L732.4 400.0L741.6 400.0L750.8 400.0L760.0 400.0L769.2 400.0L778.4 400.0L787.6 400.0L796.8 400.0L806.0 400.0" fill="none" stroke="#257de0" stroke-width="2"/>
+<text x="806" y="426" fill="#191919" text-anchor="end" font-weight="normal">today: 2 of 100 jam or don't go on</text>
+<text x="806" y="392" fill="#191919" text-anchor="end" font-weight="normal">next version: every one goes on</text>
+</svg>

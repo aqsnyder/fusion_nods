@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, what goggle and pack feel when they fall in their case, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, how much damp goes through the rubber, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, how much damp goes through the rubber, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, whether the buttons click, and how the eyepieces slide. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -22,6 +22,7 @@ python3 mechanical/strength/reach.py                                 # does ever
 python3 mechanical/strength/rings.py                                 # does every threaded ring, nut and cap reach its stop: "The rings" below
 ~/fem/bin/python mechanical/strength/cutters.py                      # do drills, mills and taps get to every face and thread of the metal parts: "The cutters" below
 ~/fem/bin/python mechanical/strength/keys.py                         # do the three buttons click at every size of their parts, in the cold and under water: "The buttons" below
+~/fem/bin/python mechanical/strength/slide.py                        # do the eyepieces slide on their pins, and how far does the picture tilt on the way: "The slide" below
 ```
 
 `strength.py`, `tight.py`, `bend.py` and `vibration.py` read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
@@ -490,6 +491,43 @@ friction to 0.1 %, and a flat round stem in a thick block to 1 %.
 
 In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* in the next version, and stretches its web to *2.0* and *1.7* times its length. Silicone tears at *four times* and more.
 
+## The slide
+
+`slide.py`, a minute, asks whether an eyepiece goes on its two pins and slides on them at every size that the drawings allow, and how far its picture tilts on the way (MEC-2, D-137). It writes `slide.json` and `docs/assets/img/slide.svg`. `--test` holds it against ten sums by hand.
+What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-the-eyepieces-slide).
+
+| | |
+|---|---|
+| Sizes | Written in the program as they stand on the drawings in `mechanical/parts`, and looked up there at each run. It stops when a drawing says something else. Those of the next version stand there without a drawing's number until it is released |
+| The pins | [2.992 to 2.998 mm](https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_003.pdf), bowed by up to *0.009*: their maker lets a [longer shaft](https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page430.html) of 3 mm be 0.05 off a straight line for each 100. They lie in the carrier's lugs as their glue has set. Today that is against the wall of each hole, on whichever side chance leaves them, if only the eyepiece goes on. In the next version the drag screw draws both pins together while it sets |
+| The eyepiece | Stiff. It touches each pin at four edges, the ends of two short bearings. Weight and screw push it as far as these let it: a linear programme with five unknowns, at five places of its way |
+| Friction | *0.15* between hard coat and greased chrome, *0.17* for nylon, which has [0.17 to 0.43](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf) on dry steel. After a push from any side it holds the eyepiece a little off its place |
+| The drag screw | Under load nylon has [six tenths](https://quickparts.com/wp-content/uploads/2023/04/zytel®-101l-nc010-gb.pdf) of its stiffness left after a thousand hours, and it gets [0.6 %](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf) shorter from ordinary to dry air. The rubber is counted by *Gent's formula*, and after years as *30 %* set |
+| By chance | 400 eyepieces, every size anywhere between its limits with the same likelihood, and 400 more with each size at one of its limits |
+
+Half of the eyepieces stay below the first number, nine of ten below the second, all below the third, in arcminutes:
+
+| | Today | Every size at a limit | In the next version | Every size at a limit |
+|---|---|---|---|---|
+| Don't go on their pins, or jam on the way | *2 %* | *19 %* | none | none |
+| The picture tilts up or down on the way | *0.9, 2.3, 4.5* | *1.3, 3.3, 9.1* | *0.5, 1.1, 2.8* | *0.9, 1.6, 3.1* |
+| It leans to one side | *0.4, 1.0, 2.7* | *0.8, 1.4, 2.6* | *0.3, 0.9, 1.7* | *0.7, 1.3, 1.8* |
+| It turns to one side | *0.3, 0.9, 1.9* | *0.8, 1.3, 2.7* | *0.3, 0.9, 1.8* | *0.8, 1.4, 1.8* |
+| Friction holds it off its height by another | *0.9, 2.8, 7.3* | *0.8, 2.9, 8.8* | *0.8, 0.9, 1.2* | *0.8, 1.1, 1.5* |
+| Up or down by 3 arcminutes at most, without and with friction | *93, 73 %* | *71, 50 %* | *100, 99 %* | *99, 96 %* |
+| It tips when the screw doesn't press | *21, 28, 33* | *18, 30, 35* | *16, 20, 23* | *15, 22, 25* |
+
+| | Today | In the next version |
+|---|---|---|
+| The screw presses with, when new, after years, then at -40 °C, and in dry air too | *8.0, 4.7, 0.5, 0 N* | *7.1, 5.0, 4.8, 4.7 N* |
+| So the eyepiece keeps its place up to a knock of, at first and in the end | *3.5 and 0.5 g* | *3.1 and 2.2 g* |
+| And up to a push from below at its eyecup of | *1.3 and 0.2 N* | *1.1 and 0.8 N* |
+| To slide it, a finger at its side needs | *2.5 to 7.9 N* | *2.1 to 6.5 N* |
+| However hard one pushes, it jams from a friction of, at its side and at the eyecup | *0.42 and 0.23* | *0.46 and 0.26* |
+
+Tried and dropped: finer sizes alone. With every one of them within 0.01 mm *9 of 400* eyepieces still jam on two round holes. A slot for the front pin in place of the rear one: then neither the weight nor the screw keeps the picture level. And with round holes the screw must not be tightened while
+the glue sets: *77 of 400* eyepieces would be stuck, because it draws the pins together by more than the play in the rear hole.
+
 ## What it leaves out
 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
@@ -503,4 +541,5 @@ In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* 
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.
 - **What else a shop has to think of:** how a part is clamped, the raw metal that is still in the way at the start, thin walls that chatter, and how fine a face gets. `cutters.py` knows no lathe, and doesn't count circuit boards among the parts that could stand in the metal that stays.
 - **Ice and dirt round a button,** and what years do to its rubber. The switch's maker gives neither a tolerance for its force nor a load that it bears at rest.
+- **On the slide:** dirt, wear, the film of grease, and what eyepiece, pins and carrier give way by themselves.
 - **Any test.** Nothing has been built.

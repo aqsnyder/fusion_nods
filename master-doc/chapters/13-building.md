@@ -32,7 +32,7 @@ The drawings of all metal parts are in [appendix F](#c-F).
 
 ## Before any metal is cut
 
-The model's next version has to be finished, with other grooves, another rubber and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), and buttons that click at every size ([chapter 7](#c-07)). A goggle of plastic is tried on, as the two pages after the next one show. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+The model's next version has to be finished, with other grooves, another rubber and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), buttons that click at every size ([chapter 7](#c-07)), and eyepieces that slide without jamming, two pages on. A goggle of plastic is tried on, as shown after that. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
 
 {{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
 
@@ -61,6 +61,31 @@ The model's next version has to be finished, with other grooves, another rubber 
 </div>
 
 {{ page_table("docs/mechanical.md", "Can a cutter get everywhere?", cls="tight") }}
+
+<div class="new"></div>
+
+## Do the eyepieces slide?
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/slide.svg", "Both pins of an eyepiece, cut across, and how many eyepieces keep their picture within how many arcminutes. Calculated, not measured.", height=4.05) }}
+
+</div>
+<div>
+
+**Each eyepiece hangs on two pins** and slides on them to the width of the wearer's eyes. On the way its picture may tilt by 3 arcminutes at most, about two pixels. A program puts 400 of them together, every size somewhere between the limits that the drawings allow, and slides them.
+
+**As drawn today some jam.** The distance between the pins is fixed twice, by the holes in the carrier and by those in the eyepiece. Each may be a little off, and only the play of the rear pin makes up for it.
+
+**The cure is a slot** for that pin, in the model's next version. It points at the front one. So the distance no longer matters, and the slot's width can be made close.
+
+**The screw that keeps an eyepiece in its place** presses on nylon today, which is so hard that one cold night takes away its force. With a slice of rubber behind the nylon it keeps it.
+
+</div>
+</div>
+
+{{ page_table("docs/mechanical.md", "Do the eyepieces slide?", nth=0, cls="tight") }}
 
 <div class="new"></div>
 

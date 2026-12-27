@@ -53,7 +53,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
 - **Water:** no way in over 0.6 mm, but two rings lack a wall ([chapter 8](#c-08)).
 - **Assembly:** every part gets in, every screw can be reached.
-- **Cutters:** whether drills, mills and taps of real length get to every face of the 23 metal parts ([chapter 13](#c-13)).
+- **Cutters, slides:** whether tools of real length get to every face of the 23 metal parts, and the eyepieces slide without jamming ([chapter 13](#c-13)).
 - **On the helmet:** 13 mm free to the brim, every camera sees past the mount.
 - **Behind a rifle:** a red dot lines up at four heights, with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
