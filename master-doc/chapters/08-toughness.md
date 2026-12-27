@@ -36,7 +36,7 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 
 {{ fig("docs/assets/img/exploded/cut-cable.png", "Cut through the silicone boot between the housing, left, and a display pod, right. It bends when the pod slides to fit the wearer's eyes.", height=4.6) }}
 
-A search through the CAD model with a ball of 0.6 mm finds no way in, neither to the housing, nor to a pod, nor to the battery case.
+A search through the CAD model with a ball of 0.6 mm finds no way in, neither to the housing, nor to a pod, nor to the battery case. A finer one found two narrow ones: the page after next.
 
 <div class="new"></div>
 
@@ -53,6 +53,24 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 **The model's next version** has shallower grooves, closer covers, a round bead on keys and boots, and a new cap. Even at the worst every seal keeps 7 % or more, and some of that at -46 °C and after years.
 
 **Every ring is measured** before it goes in, and every closed goggle is tested for leaks.
+
+</div>
+
+<div class="new"></div>
+
+## Do the rings touch all the way round?
+
+{{ fig("docs/assets/img/rings-all-round.svg", "Two of the goggle's 18 rings, cut through along the ring: today on the left, the model's next version on the right. In orange, where a ring has no wall to press on. Calculated from the CAD model.", height=4.3) }}
+
+<div class="two">
+
+**A ring seals only if it presses on metal all the way round.** A new program follows each of the 18 rings in the CAD model. Two of them have no wall in some places, because a room or a slot beside them cuts into it. Today's goggle would let water in there. In the next version all 18 touch on their whole length.
+
+**The drawing looked right.** It asks for the proper corner, but a machine shop cuts by the 3D file. And the older search only looked for gaps wider than 0.6 mm.
+
+**Where there is no ring, salt water creeps in:** along each thread, under each screw's head. The next version stays dry inside even so. Outside, the water reaches 54 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
+
+**So nothing stays empty out there.** Screws are set in glue up to their heads, threads that are opened again are filled with grease, and bare metal lies only behind a seal.
 
 </div>
 
@@ -203,8 +221,6 @@ What limits the goggle are its large parts, not the metal. All 149 part numbers 
 ## What still falls short
 
 {{ page_table("docs/toughness.md", "What falls short", cls="tight") }}
-
-<div class="new"></div>
 
 ### Board by board, on the hottest day: still air of 49 °C
 

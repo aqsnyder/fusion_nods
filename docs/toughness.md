@@ -22,13 +22,13 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 
 | What | Level | Source | What the design does | State |
 |---|---|---|---|---|
-| Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Seals calculated: [good in the next version](#how-hard-the-seals-are-squeezed). Battery socket: [open](#what-falls-short) |
+| Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Seals calculated: [good in the next version](#how-hard-the-seals-are-squeezed). Battery socket, and its contacts in salt water: [open](#what-falls-short) |
 | Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
 | Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.1 times or more. The front of each eyepiece [falls short](#what-falls-short) |
 | Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
 | Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Fluorosilicone seals, parts for -40 °C | The screens are [open](#what-falls-short) |
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Dry nitrogen inside, a drying agent, every window loose in its O-ring | Estimated |
-| Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, A4 screws, brass plugs; the core's magnesium case is behind a window | Not simulated |
+| Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, screws of A4 steel and titanium in filled threads, brass plugs; the core's magnesium case is behind a window | Calculated: [where salt water gets to](#where-salt-water-gets-to). What it does there is only read up |
 | Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [the metal](#strength) holds. [Its screws](#what-gives-in-a-fall) and [what is inside](#a-fall-and-what-is-inside) fall short |
 | Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
 
@@ -57,7 +57,7 @@ An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cd
 
 ![Cut through the pod's cable boot, between housing and pod](assets/img/exploded/cut-cable.png)
 
-A search through the model with a ball of 0.6 mm (`seal.py`) finds no way in, neither to the housing, nor to a pod, nor to the pack.
+A search through the model with a ball of 0.6 mm (`seal.py`) finds no way in, neither to the housing, nor to a pod, nor to the pack. A finer one [found two](#do-the-rings-touch-all-the-way-round).
 
 ## How hard the seals are squeezed
 
@@ -79,6 +79,41 @@ All sizes at their worst at once is rare. Of 200,000 goggles made up by chance *
 the worst, at -46 °C and after years, *0.03 mm* of squeeze are left. Rings that measure less than 0.95 mm are put aside when the goggle is [put together](mechanical.md#putting-it-together): then the worst is *10 %* too.
 
 All of this counts on caps and rings that reach their stops. As drawn today those over the camera windows, the thermal window and the charging socket [jam on their threads before that](mechanical.md#do-the-rings-reach-their-stops) and press nothing.
+
+## Do the rings touch all the way round?
+
+And it takes for granted that there is metal to press on. A [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-water) goes once round each of the 18 O-rings in the 3D file and measures how far the
+metal stands from it. *Found on 2026-12-26: as drawn today two of them have no wall in some places, and the goggle would let water in there.*
+
+![The two rings, cut through along the ring, today and in the next version](assets/img/rings-all-round.svg)
+
+| Ring | Where its wall is missing | In the model's next version (D-129) |
+|---|---|---|
+| Rear cover, 66 x 1 mm | At all four corners, *0.4 mm*: the rooms for the two cameras have sharper corners than the opening and cut into its wall. At three places of the lower side, *0.1 to 0.2 mm*: the room for the thermal core. It touches on *85 %* of its length | The same corner, R3.2, for the opening and the rooms. Nothing cuts its wall any more |
+| Cap behind the battery socket in the mount bridge, 12 x 1 mm | Below, *0.7 mm*: the slot for the battery's wires comes up right under the ring. It touches on *80 %* | The slot ends 0.9 mm behind the ring |
+
+In the next version all 18 touch on their whole length. No older check could see it. The search for ways in rolls a ball of 0.6 mm through the model, and the squeeze was worked out for straight walls. The shop drawing even asks for the right corner, R3.5.
+But a shop cuts by the STEP file, and that has R2.5.
+
+## Where salt water gets to
+
+An O-ring keeps water out of the goggle, not away from the metal outside it. Two parts that are screwed together are no seal: water creeps along the thread, under the screw's head and between the faces. The same program lets it creep through every
+joint that has neither rubber nor glue. *Even so the next version stays dry inside: sensor head, eyepieces and battery pack.* Outside the seals the water reaches 54 screws and pins, the threads of the eyepieces and of nearly every cap and ring nut,
+and the face under the mount bridge.
+
+Threads and fitted holes are masked when the metal is anodised. So bare aluminium lies there on steel or titanium, which in salt water is a battery that uses the aluminium up. Others have measured it. A coated plate of 7075 with screws of 316 steel had
+pits [almost 0.5 mm deep](https://apps.dtic.mil/sti/pdfs/AD1036803.pdf) after three weeks of salt spray; with epoxy between screw and hole the current was a thousandth. Titanium draws
+[about a thousandth](https://www.sto.nato.int/publications/STO%20Meeting%20Proceedings/STO-MP-AVT-373/MP-AVT-373-09.pdf) of what A286 steel does. *So the two days of salt fog in ENV-7 should do no harm that a screwdriver notices, but years by the sea would
+seize the screws.* What keeps it off, in the next version (D-129):
+
+| Where | What is done |
+|---|---|
+| 46 screws that stay in | Thread locker over the whole thread and under the head. Once hard it [fills the thread](https://next.henkel-adhesives.com/at/en/applications/threadlockers.html). What wells out all round the head shows that it is full |
+| What is opened or turned again: the eyepieces, the caps over the windows and behind the battery sockets, the cameras' ring nuts, the thermal window's ring, the pins on which the eyepieces slide, their two drag screws, the dowels | Grease, enough to fill it, and new grease after the sea. The eyepieces' threads aren't bare any more either (D-128). The pins stay of 440C, because nothing softer bears a fall, and that steel [rusts within a week of salt spray](https://blog.misumiusa.com/low-temperature-black-chrome-plating/) |
+| Bare places for the ground of boards and cable | Only inside a seal. The mount bridge, which carries the cable's braid, was to lie on the housing with its whole face bare. Now both are anodised there, and inside the O-ring a strip of copper braid joins them. Faces that are only kept bare would stay *0.025 mm* apart, because the coat round them [grows by half its thickness](https://fiveflute.com/guide/how-to-design-and-manufacture-anodized-aluminum-parts). An ohmmeter has to show less than 0.1 Ω from the battery socket's shell to the housing |
+| The hard coat itself | Sealed after dyeing. A hard coat is [left open unless the order says so](https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MIL_A_8625F.pdf), and a sealed one [stands salt far better](https://www.finishing.com/459/53.shtml) |
+| Screws, dowels, drag screws | A4 or A286 steel, or titanium. Eight on the battery lid, two dowels and both drag screws were ordinary stainless steel |
+| The pod carrier, of 7075 | Its dowels are glued in like its pins, not pressed. Under a steady pull across the thickness of its plate this metal [cracks in sea water](https://ntrs.nasa.gov/api/citations/19770019328/downloads/19770019328.pdf), so its drawing and that of the mount bridge say which way the plate lies |
 
 ## Strength
 
@@ -244,7 +279,8 @@ and add *4 °C* to all that is said above. Then the image sensors, and the small
 | **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | Ledges, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
 | **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and the case. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing would have to be *6 mm* thick to help |
 | **Three boards bend far in a hard fall,** and the battery board carries four large ceramic capacitors | The chips bear it a few dozen times, those capacitors perhaps not once | More screws, soft strips and shorter capacitors (D-117), in the next version |
-| **Seals that may not seal.** Keys, cable boots, the caps over the windows and the charging socket, and any O-ring with all sizes at their worst | As drawn today the goggle would hardly pass its leak test | New grooves, beads, caps and threads before any metal is cut ([how hard they are squeezed](#how-hard-the-seals-are-squeezed), D-120, D-122) |
+| **Seals that may not seal.** Keys, cable boots, the caps over the windows and the charging socket, two O-rings [without a whole wall](#do-the-rings-touch-all-the-way-round), and any O-ring with all sizes at their worst | As drawn today the goggle would not pass its leak test | New grooves, walls, beads, caps and threads before any metal is cut ([how hard they are squeezed](#how-hard-the-seals-are-squeezed), D-120, D-122, D-129) |
+| **The battery pack's contacts in salt water.** With the plug out, 8.4 V stand open to the water: in the pack's socket, or at the loose end of the cable | *3 to 15 mA* flow through sea water from contact to contact. *Within minutes* that takes the gold off the plus contact, and within the two hours of ENV-2 a good part of its brass. In fresh water it is a hundredth | A [soft cap](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) on a cord for each open end, by the plug's own maker (D-130). They are tight at 2 m, not at 20, but behind them only a film of water is left. They have to be on before it gets wet |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
 | **A radio beside the goggle** (ENV-12) | Unknown. By hand, *5 to 15 V/m* of a 5 W radio 0.3 m away may get in through the longest joint. Industrial electronics is tested with [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html) | A braid round the battery cable, which would be the better antenna, and the ground of the boards joined to the metal [at their screws](boards.md#where-the-boards-ground-meets-the-housing) (D-118). Then a try with a real radio (Q-85) |
@@ -255,7 +291,8 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 
 1. **Leak test of the empty metal,** and later at every closing: pump the housing through its port to 200 mbar and watch it for 15 minutes. *A rise of 1 mbar, at the same temperature, stands for about a drop of water in
    2 hours at 20 m.*
-2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out.
+2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out. Then 24 hours of salt fog and 24 of drying, twice (ENV-7). After that every screw, cap and ring
+   has to come out with hand tools.
 3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, looking for fog on the windows.
 4. **Falls** with a steel dummy in place of the thermal core, and dead boards: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
    really is, and after each one the largest capacitors of every board are measured.
@@ -266,7 +303,8 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 
 ## Care
 
-- After salt water: rinse the closed goggle in fresh water, plug in, then let it dry before opening anything.
+- After salt water: rinse the closed goggle in fresh water, plug in, then let it dry before opening anything. An open battery plug without its cap comes first, because [it is live](#what-falls-short). Once dry, wipe the eyepieces' threads and the pins on which they slide, and
+  grease them anew.
 - Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with a fresh drying agent, test it through the port, fill it with dry nitrogen.
 - The cap on the pack's charging socket has to be screwed down before the pack gets wet.

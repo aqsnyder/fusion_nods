@@ -104,7 +104,7 @@ Where it runs: [mechanical](mechanical.md#the-battery-cable).
 - **The goggle's open socket** has no voltage of its own, because U13 blocks the way back. Its two data pins can be touched, so U23 leads static discharge to
   ground and 100 ohm in each line keep what is left away from the microcontroller.
 - **The pack's open socket carries the voltage,** up to 8.4 V, limited to 2.24 A. So its contacts are the hidden, female ones, and the pins stand in the cable's
-  end, which is dead once it is pulled out.
+  end, which is dead once it is pulled out. That keeps fingers and keys off them, but not salt water: it [eats the plus contact](toughness.md#what-falls-short). So a cap goes on before an open end gets wet (D-130).
 - **A braid round the cable** ends on the shells of both plugs. Without it the cable would be a good antenna, for a radio nearby and for the goggle's own
   converters (ENV-12, Q-85).
 - **Pulling the plug with the goggle running** does the screens no harm. Without a circuit against it their 1.8 V would go first, in under a millisecond on

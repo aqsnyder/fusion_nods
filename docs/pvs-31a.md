@@ -33,7 +33,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Focus | 45 cm to infinity, turned by hand | *6 m* to infinity without a hand; *42 to 45 cm* through the near lens in the left flap | [**Met** at both ends](#near-and-far), not between |
 | Setting for the wearer's eyes | -0.5, or +2 to -2 with extra lenses | -4 to +2, turned by hand | **Better** |
 | Water | 20 m for 2 hours | The same, as designed | **Open** until it is [tested](toughness.md#how-it-will-be-tested) |
-| Finish | Matte black, corrosion resistant | Hard anodised black, blackened screws, sapphire windows | **Met** |
+| Finish | Matte black, corrosion resistant | Hard anodised black, the screws' heads too are black, sapphire windows | **Met** |
 | Off when stowed, back on when flipped down | By itself | By itself: dark *0.7 s* after the flip up begins, a picture *0.24 s* after the flip down does ([how](firmware.md#what-it-does-by-itself)) | **Met** |
 | Low battery warning | A light, at least 10 minutes before | Hours left, always in the picture below the middle, from the pack's gauge. For the last 30 minutes the battery's sign blinks | **Met** |
 | Used with one eye | One side turns out of the way | No: both pods stay down | Not met |

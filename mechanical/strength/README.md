@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -15,6 +15,7 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/fall.py                         # how far the boards bend when the goggle falls: "A fall, for what is inside" below
 ~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
 python3 mechanical/strength/squeeze.py                               # how hard every seal is squeezed at the worst sizes: "The seals" below
+~/fem/bin/python mechanical/strength/water.py                        # does every O-ring touch metal all the way round, and where does water creep to: "The water" below
 python3 mechanical/strength/reach.py                                 # does every screw clamp before it stands on the bottom of its hole: "The screws" below
 python3 mechanical/strength/rings.py                                 # does every threaded ring, nut and cap reach its stop: "The rings" below
 ~/fem/bin/python mechanical/strength/cutters.py                      # do drills, mills and taps get to every face and thread of the metal parts: "The cutters" below
@@ -220,6 +221,35 @@ with any ring. As usual it is *0.20 to 0.28 mm* in the next version, at the wide
 
 At the tightest the groove is full, today as in the next version. Then the ring itself keeps its cover from going all the way to that side.
 
+## The water
+
+`water.py`, a minute and 3 GB of memory, asks two things of the 3D file that no other check here does (D-129). `--next OTHER.glb` does the same for the next version's own file. It writes `water.json` and `docs/assets/img/rings-all-round.svg`. What it
+means for the goggle: [docs/toughness.md](../../docs/toughness.md#do-the-rings-touch-all-the-way-round).
+
+**Does every O-ring touch metal all the way round?** `squeeze.py` takes the walls as straight and whole. Here each ring is followed at steps of 0.1 mm, and at each it has to touch one part on one side and *another* part on the other.
+
+| | |
+|---|---|
+| Between two walls | The ring and all that lies beside it are cut through in the ring's middle plane. The model draws rings squeezed, so more than 0.06 mm to the nearest metal is a gap |
+| Between two faces | 0.06 mm before and behind the ring, on its middle line, there has to be metal |
+
+**Where does water creep to?** Each unit is drawn into cells of 0.15 mm, 260 million for the sensor head. Water goes from outside through air and along every joint, however tight the model draws it.
+
+| | |
+|---|---|
+| What holds it | Rubber and glue, by their names at the top of the program. Rubber swells by 0.3 mm into the room beside it, glue fills what is nearer than 0.45 mm to both of its parts, a sealing screw has a ring of its own under its head |
+| What doesn't | Any two parts that only touch, so every thread too, though there is locker or grease in it |
+| Dry | A place between the electronics isn't joined to the outside. If it is, the way in is printed, joint by joint |
+
+| | Today | The next version |
+|---|---|---|
+| Rings that touch on their whole length | 16 of 18. The rear cover's on 85 %, up to 0.42 mm from its wall. The one behind the battery socket in the mount bridge on 80 %, 0.75 mm | 18 of 18 |
+| Sensor head | Wet, along the rear cover | Dry |
+| Eyepieces, battery pack | Dry | Dry |
+| What it reaches outside the seals | | 54 screws and pins, and for each eyepiece *490 mm²* of thread |
+
+Before the cures the next version failed too, in the same places. The areas in `water.json` are counted by cells: on slopes and round shapes *up to a third* too much.
+
 ## The screws
 
 `reach.py`, ten seconds, asks of every screw whether it clamps its part before it stands on the bottom of its hole (D-121). It writes `reach.json` and `docs/assets/img/reach.svg`. What it means for the goggle:
@@ -383,7 +413,7 @@ In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
 - **Glue,** and the bow of a cover: at most 0.2 mm, along the wall that its ring presses on, not away from it.
 - **The rings that come with bought parts,** under the heads of the sealing screws, in the battery sockets and at the pack's valve, and the second ring round the thermal core's lens, whose size waits for FLIR's drawing (Q-28).
-- **Fatigue, corrosion and faults in the metal.** Each load comes once.
+- **Fatigue, corrosion and faults in the metal.** Each load comes once. `water.py` says where salt water gets to, not how fast, nor what it does there.
 - **How a fall goes on in time.** `bend.py` only adds up work, and what lands is the housing. If both pods land first, all the rest hangs on them, 328 g in place of 117, and everything in its tables comes from *2.8 times* less height. Straight onto one eyepiece it is 386 g on one
   side of the carrier: *6.6 times* less. The soft eyecups aren't counted. From *0.12 m* on the pod then closes its gap of 2 mm and strikes the rear cover, both together from *0.25 m*. That blow is not calculated, nor one onto the shoe of the mount.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.
