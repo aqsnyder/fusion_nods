@@ -14,7 +14,7 @@
     "chin.stl",
     "pod.stl"
    ],
-   "minutes": 304,
+   "minutes": 305,
    "g": 187.5,
    "of": "PLA"
   },
@@ -43,12 +43,13 @@
    "of": "PLA"
   },
   {
-   "name": "Eyecups, soft",
+   "name": "Eyecups and their caps, soft",
    "files": [
-    "eyecup.stl"
+    "eyecup.stl",
+    "day-cap.stl"
    ],
-   "minutes": 24,
-   "g": 7.4,
+   "minutes": 46,
+   "g": 19.1,
    "of": "TPU"
   }
  ],
@@ -58,6 +59,7 @@
   "camera-ring.stl": "71187dd9fd742741e38dc2990afea07f3ec3cf00f37641955c329f0468084d44",
   "carrier.stl": "2e1e04374aae56f9100dcc9fb33b07398159bfa1a81bcea075659e4f3ebf0408",
   "chin.stl": "fb8b7eb25b7f9d74c5626425c1710408c54bd6eebdf5efc05de3b8edf09de21e",
+  "day-cap.stl": "4c223d53e84c7c7b9ba586bf6118733c120b6d955e6bb6b85f21ea19501a7625",
   "eyecup.stl": "302cf94ff8712b1fa58dcf867c5af0a06a60852eec08835802abc31ebe48ecd7",
   "flap-hole.stl": "92bfde0fd16668178c46b28adfbb8604def489f365954e93f9bf120c856213aa",
   "flap-near.stl": "1e9cd8a7a219dbb0bc728c4d08dd2546136244fd9536622ab3421a2750f0dec6",
@@ -67,5 +69,5 @@
   "pod.stl": "04d0010e84c63b120241d15eace6915dc2b38d8f4bc1b68d3e72a1f6a7d4b6eb",
   "shoe.stl": "ef6d6c6c3671d9eea3d0611fa48c1bc3206f8238e78b93e0644358c7878ea7c6"
  },
- "project": "0550e017762ad5aa63fb3842165994bb72e3fdc0d45341d878ab836f4b1c1769"
+ "project": "6471413faa0e946268b6986f3e3a9c4279195d5d781003988b0ab076953d8a9d"
 }

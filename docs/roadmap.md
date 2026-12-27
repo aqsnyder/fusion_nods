@@ -47,7 +47,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113). Left: to measure how the screen board's store fills (Q-102).
 - [x] Lanes of cameras and screens added up from chip to chip, 2026-12-25 (D-114).
 - [x] The settings of the battery's gauge, and a program that writes them from a Raspberry Pi, 2026-12-25 (D-109). Left: its cells' chemistry (Q-43).
-- [x] A [printed goggle to try on](try-on.md): twelve files with the real outside, weight and balance, 2026-12-24 (D-92).
+- [x] A [printed goggle to try on](try-on.md): thirteen files with the real outside, weight and balance, 2026-12-24 (D-92).
 - [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [eight questions](try-on.md#what-to-find-out) are answered.
 - [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
 
@@ -140,7 +140,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
-- [ ] Two caps for the eyecups, printed of TPU, with the model's next version (D-133), and the lens of the first bought module held into the sun (Q-105).
+- [ ] The two [caps for the day](try-on.md#what-to-print) tried on with the printed goggle (D-133), and the lens of the first bought module held into the sun (Q-105).
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
 - [ ] The empty metal, closed, two weeks in damp air with weighed bags of drying agent inside (ENV-6, Q-106).
 - [ ] The first pod's metal and the button lid in play sand, before the lenses go in (ENV-3, Q-108).

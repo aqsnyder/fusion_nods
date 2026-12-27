@@ -133,7 +133,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ENV-11 | Drawn | Windows sit in caps that turn, eyecups are pushed on, the cable has a plug ([water](toughness.md#how-the-water-stays-out)) | With gloves, on the [printed goggle](try-on.md) |
 | ENV-12 | Open | *5 to 15 V/m* may get in [through the longest joint](toughness.md#what-falls-short), by hand (Q-85) | A radio beside the first boards in their housing |
 | ENV-13 | Open | Nothing has been worked out | A pressure washer, last of all, on the empty housing |
-| ENV-14 | Simulated | It says TOO HOT and [goes dark in time](toughness.md#in-the-sun) (D-134). Switched off its screens come to *70 °C* and may be stored at 80 | The two caps for the eyecups are still to be drawn. A clear summer noon |
+| ENV-14 | Simulated | It says TOO HOT and [goes dark in time](toughness.md#in-the-sun) (D-134). Switched off its screens come to *70 °C* and may be stored at 80 | The two [caps](try-on.md#what-to-print) tried on. A clear summer noon |
 
 ## Aiming
 

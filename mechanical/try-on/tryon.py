@@ -42,6 +42,7 @@ HOLLOW = 61.0                               # g, the pack with 15% infill as a s
 HEADS = {(2.5, False): (5.0, 2.1), (3, False): (5.6, 2.4), (2.5, True): (4.7, 1.5)}       # {(thread, countersunk): how wide and high a screw's head is} [V, ISO 7045 and 7046]
 RIM = 0.4                                   # the straight edge of a countersunk head
 BITE = {2.5: 1.1, 3: 1.3}                   # a screw cuts its own thread into a hole of that radius
+HOOKS, GAP, VENT = 0.4, 0.15, 0.7           # the day cap's bead reaches that far behind the eyecup's widest ring; it leaves that much round it, and more in four grooves for the air [E]
 
 m = None                                    # manifold3d, once it is needed
 
@@ -141,6 +142,30 @@ def whole(solid):
 
 
 # ---------------------------------------------------------------- the pieces
+def ring_of(cup):
+    """An eyecup's outline: where it begins, how wide its rim is there, and its widest ring: radius, from, to."""
+    points = np.asarray(cup.to_mesh().vert_properties)[:, :3].astype(float)
+    f, r = points[:, 1], np.hypot(points[:, 0] - EYES, points[:, 2])
+    wide = f[r > r.max() - 0.01]
+    return f.min(), r[f < f.min() + 0.01].max(), r.max(), wide.min(), wide.max()
+
+
+def day_cap(cup):
+    """By day it closes an eyepiece, whose lenses would draw the sun on the screen (D-133). Drawn round the eyecup's own outline: a bead snaps in behind its widest
+    ring. Four grooves let the air out and in, else it would push the cap off again, or pull the eyecup off with it. The tab is for a gloved hand, its hole for a cord."""
+    start, rim, ring, a, b = ring_of(cup)
+    wall, bottom, inside, slope = 1.6, start - 2.1, start - 0.5, np.tan(np.radians(30))
+    bead = b + 0.1 + (HOOKS + GAP) / slope                                       # as steep as that it comes off again, and it prints without supports
+    end = bead + 0.4 + HOOKS + 0.4
+    out = [ahead(EYES, 0, rim + 0.5 + wall / 2, bottom, a, ring + GAP + wall), ahead(EYES, 0, ring + GAP + wall, a, end)]
+    low = -ring - 8
+    tab = m.Manifold.batch_hull([ahead(EYES, z, 7, bottom, bottom + 1.8) for z in (-12, low)]) + fuse([across(bottom + 1.8, low + d, 0.8, EYES - 6, EYES + 6) for d in (-1, 2)])
+    room = [ahead(EYES, 0, rim + 0.5, inside, a, ring + GAP), ahead(EYES, 0, ring + GAP, a - 0.01, b + 0.1), ahead(EYES, 0, ring + GAP, b + 0.09, bead, ring - HOOKS),
+            ahead(EYES, 0, ring - HOOKS, bead - 0.01, bead + 0.4), ahead(EYES, 0, ring - HOOKS, bead + 0.39, end + 0.01, ring + 0.4)]
+    air = [ahead(EYES + (ring + GAP - VENT) * np.cos(w), (ring + GAP - VENT) * np.sin(w), 2 * VENT, a - 2, end + 1) for w in np.radians((45, 135, 225, 315))]
+    return fuse(out + [tab]) - fuse(room + air + [ahead(EYES, low - 4, 1.6, bottom - 1, bottom + 5)])
+
+
 class Piece:
     """solid: in its place in the goggle. lie: how it lies on the printer's bed. coins: [(middle, axis)] of the nickels that go into it. rods: (f, z) of
     those through it. screws: those that hold it."""
@@ -274,6 +299,7 @@ def pieces(parts=None):
                        coins=[c for z, _ in slots for c in stack(3, (EYES, 39.4, z + 0.15 + 1.5 * THICK), 2)], rods=rods,
                        screws=[Screw(2.5, 6, (EYES, rear[0] - ROD / 2 - 6 - HEADS[2.5, False][1], (drag[2] + drag[5]) / 2), (0, 1, 0), "pod")])       # its tip presses on the rod
     out["eyecup"] = Piece(pick("left pod", "Eyecup")[0], "front down", 2, SOFT)
+    out["day-cap"] = Piece(day_cap(out["eyecup"].solid), "rear down", 2, SOFT)
 
     # both flaps are printed parts of the real goggle too. Here their barrel reaches to the bridge, where the spring would be, and its bore is for an
     # M3 screw instead of a shoulder screw. They lie on the disc
@@ -309,7 +335,7 @@ def pieces(parts=None):
 # ---------------------------------------------------------------- weight, balance and what one sees
 REAL = {"g": 445, "ahead": 66, "up": 5, "pack": 419}        # the goggle with the plug in it: model.py mass, docs/mechanical.md
 SCREWS = 10.0, (0.0, 80.0, 12.0)                            # all of them, and about where [E]
-APART = "pack", "camera-ring"                               # they don't hang in front of the eyes
+APART = "pack", "camera-ring", "day-cap"                    # they don't hang in front of the eyes
 
 
 def corners(solid):
@@ -404,7 +430,7 @@ def reach(solid):
 
 
 # ---------------------------------------------------------------- the files
-NAMES = {"head": "Sensor head", "chin": "Chin, below the head", "carrier": "Pod carrier", "bridge": "Mount bridge", "shoe": "Mount shoe", "plug": "Battery plug", "pod": "Pod", "eyecup": "Eyecup",
+NAMES = {"head": "Sensor head", "chin": "Chin, below the head", "carrier": "Pod carrier", "bridge": "Mount bridge", "shoe": "Mount shoe", "plug": "Battery plug", "pod": "Pod", "eyecup": "Eyecup", "day-cap": "Cap for an eyepiece by day",
          "flap-hole": "Flap with the 1.5 mm hole", "flap-near": "Flap of the near lens", "pack": "Battery pack", "camera-ring": "Ring for an endoscope"}
 
 
@@ -532,9 +558,9 @@ def check():
     say(PAGE.exists() and table(found) in PAGE.read_text(), f"docs/{PAGE.name} has the table of these files")
 
     # together, for narrow and wide eyes
-    still = [(n, all_[n].solid) for n in all_ if n not in ("pod", "eyecup", "pack")] + [("rods", fuse(rods(all_)))]
+    still = [(n, all_[n].solid) for n in all_ if n not in ("pod", "eyecup", "day-cap", "pack")] + [("rods", fuse(rods(all_)))]
     for wide in SPACINGS:
-        sides = [(f"{side} {n}", all_[n].solid.translate((s * wide / 2 - EYES, 0, 0))) for s, side in ((1, "left"), (-1, "right")) for n in ("pod", "eyecup")]
+        sides = [(f"{side} {n}", all_[n].solid.translate((s * wide / 2 - EYES, 0, 0))) for s, side in ((1, "left"), (-1, "right")) for n in ("pod", "eyecup", "day-cap")]
         crowd = still + sides
         hits = [(a, b, (p ^ q).volume()) for i, (a, p) in enumerate(crowd) for b, q in crowd[i + 1:]]
         hits = [f"{a} and {b} share {v:.1f} mm3" for a, b, v in hits if v > 0.5]
@@ -552,6 +578,14 @@ def check():
             free = [max((s.bar(max(s.wide, DRIVER) / 2, -80, 0) ^ built).volume(), (s.bar(0.4 * s.thread, s.high, s.tip + SHORT) ^ built).volume()) for s in p.screws]
             holds = [(s.bar(s.thread / 2, s.high, s.tip) ^ all_[s.into].solid).volume() / np.pi / ((s.thread / 2) ** 2 - BITE[s.thread] ** 2) for s in p.screws]
             say(max(free) < 0.1 and min(holds) >= HOLDS, f"    {len(p.screws) * p.copies} x {p.screws[0].name}: {'free' if max(free) < 0.1 else 'NO'} way for screw and screwdriver, held over {min(holds):.1f} mm in {p.screws[0].into}.stl")
+    # does a day cap hold on its eyecup, and does the air get out while it goes on?
+    _, _, ring, _, b = ring_of(all_["eyecup"].solid)
+    over = all_["day-cap"].solid
+    at = np.asarray(over.to_mesh().vert_properties)[:, :3].astype(float)
+    r = np.where(at[:, 1] > b, np.hypot(at[:, 0] - EYES, at[:, 2]), np.inf)
+    bead, f = r.min(), at[r < r.min() + 0.01, 1].mean()
+    air = (ahead(EYES, 0, ring + 1.2, f, f + 0.1) - ahead(EYES, 0, ring, f - 1, f + 1) - over).volume() / 0.1
+    say(ring - bead > HOOKS - 0.05 and air > 4, f"day-cap.stl snaps in {ring - bead:.2f} mm behind the eyecup's widest ring, and {air:.1f} mm2 stay open for the air")
     names = [s.name for p in all_.values() for s in p.screws * p.copies]
     lost = [n for n in sorted(set(names)) if f"| {n} | {names.count(n)} |" not in PAGE.read_text()]
     say(not lost, f"docs/{PAGE.name} names all {len(names)} screws" + "".join(f", but not {names.count(n)} x {n}" for n in lost))
@@ -562,7 +596,7 @@ def check():
 
     # its outline against the goggle's
     goggle = [(n, b) for u, n, b in helmet.read_glb(GOGGLE)[1] if not b.is_empty()]
-    worn = [b for unit, _, look, b in in_place(all_) if look in ("plastic", "soft") and unit not in APART] + [ahead(s * EYES, 0, SEE[2][1] + 1, 60, 61) for s in (1, -1)]       # the holes closed
+    worn = [b for unit, _, look, b in in_place(all_) if look in ("plastic", "soft") and unit.split()[-1] not in APART] + [ahead(s * EYES, 0, SEE[2][1] + 1, 60, 61) for s in (1, -1)]       # the holes closed
     for way, name in enumerate(("the side", "the front", "above")):
         mine, real, shown = outline(worn, way), outline([b for _, b in goggle], way), outline([b for n, b in goggle if not n.startswith(LEFT_OUT)], way)
         more, less = mine - real.offset(0.5, m.JoinType.Round), shown - mine.offset(0.5, m.JoinType.Round)

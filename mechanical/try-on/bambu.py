@@ -46,7 +46,7 @@ class Set:
 
 
 SETS = {"try-on": ("try-on.md", ("Head, chin and pods", ("head", "chin", "pod"), SOLID), ("Small pieces", ("carrier", "bridge", "shoe", "plug", "flap-hole", "flap-near", "camera-ring"), SOLID),
-                   ("Battery pack", ("pack",), {}), ("Eyecups, soft", ("eyecup",), SOLID)),
+                   ("Battery pack", ("pack",), {}), ("Eyecups and their caps, soft", ("eyecup", "day-cap"), SOLID)),
         "camera-stand": ("bench.md", ("Rings and cap", ("ring-1", "ring-2", "ring-3", "cap"), SOLID | FINE), ("Stand", ("stand",), {"wall_loops": "3"}))}
 
 

@@ -5,7 +5,7 @@ nav_order: 10.75
 
 # A printed goggle to try on
 
-Twelve files for a 3D printer make a goggle with the real one's outside, weight and balance, and nothing inside. It answers what no
+Thirteen files for a 3D printer make a goggle with the real one's outside, weight and balance, and nothing inside. It answers what no
 calculation can, before any metal is cut (Q-32): does it fit your face, your helmet and your mount, and do you get behind a red dot
 sight with it?
 
@@ -19,18 +19,18 @@ Two things differ from the real goggle. **A hole runs along each low-light camer
 
 ## What to print
 
-[`try-on.3mf`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/try-on/try-on.3mf) is a project for Bambu Studio, laid out for a Bambu Lab X1 Carbon with a 0.4 mm nozzle: four plates, ten hours and 300 g of plastic in all.
+[`try-on.3mf`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/try-on/try-on.3mf) is a project for Bambu Studio, laid out for a Bambu Lab X1 Carbon with a 0.4 mm nozzle: four plates, ten hours and 310 g of plastic in all.
 Every piece has its settings in it. Choose your build plate and your filaments, slice, and print.
 
 | Plate | What is on it | Time | Plastic |
 |---|---|---|---|
-| 1. Head, chin and pods | `head.stl`, `chin.stl`, `pod.stl` twice | 5 h 04 min | 188 g of PLA |
+| 1. Head, chin and pods | `head.stl`, `chin.stl`, `pod.stl` twice | 5 h 05 min | 188 g of PLA |
 | 2. Small pieces | `carrier.stl`, `bridge.stl`, `shoe.stl`, `plug.stl`, `flap-hole.stl`, `flap-near.stl`, `camera-ring.stl` | 1 h 47 min | 41 g of PLA |
 | 3. Battery pack | `pack.stl` | 2 h 45 min | 62 g of PLA |
-| 4. Eyecups, soft | `eyecup.stl` twice | 0 h 24 min | 7 g of TPU |
+| 4. Eyecups and their caps, soft | `eyecup.stl` twice, `day-cap.stl` twice | 0 h 46 min | 19 g of TPU |
 
 - **Begin with plate 2.** It shows whether shoe, screws and rods fit, before the long one runs.
-- **PLA does for all but the eyecups.** It goes soft in a hot car.
+- **PLA does for all but the eyecups and their caps.** It goes soft in a hot car.
 - **Plate 4 needs TPU of hardness 95A or 85A,** from the [spool holder behind the printer](https://wiki.bambulab.com/en/x1/manual/switch-from-ams-to-spool-holder): the AMS [takes only harder kinds](https://wiki.bambulab.com/en/knowledge-sharing/tpu-printing-guide). Without soft eyecups
   the pods' hard rims stand 19 mm before your eyes.
 - **The goggle's pieces are solid,** at 100% infill. Then 39 nickels are enough. With less infill it takes more of them: there is room for 53. The battery pack may be as hollow as you like, it has room for 150.
@@ -47,12 +47,13 @@ For any other printer with a 0.4 mm nozzle and 180 mm of bed, the same pieces ar
 | `plug.stl` | Battery plug | 1 | 26 x 18 x 31 | 4 | yes |
 | `pod.stl` | Pod | 2 | 44 x 49 x 32 | 40 each | no |
 | `eyecup.stl` | Eyecup, of TPU | 2 | 44 x 44 x 15 | 4 each | no |
+| `day-cap.stl` | Cap for an eyepiece by day, of TPU | 2 | 48 x 61 x 13 | 6 each | no |
 | `flap-hole.stl` | Flap with the 1.5 mm hole | 1 | 26 x 32 x 8 | 1 | yes |
 | `flap-near.stl` | Flap of the near lens | 1 | 26 x 32 x 9 | 1 | yes |
 | `pack.stl` | Battery pack | 1 | 107 x 37 x 99 | 116 | yes |
 | `camera-ring.stl` | Ring for an endoscope | 1 | 19 x 19 x 10 | 2 | no |
 
-![All twelve files as they lie on the printer's bed, beside a nickel](assets/img/try-on/bed.png)
+![All thirteen files as they lie on the printer's bed, beside a nickel](assets/img/try-on/bed.png)
 
 What else it takes:
 
@@ -96,10 +97,11 @@ The screws cut their own thread into the plastic. Turn them in slowly, and stop 
 9. **Weigh it.** 445 g with the plug. A nickel more or less is 5 g; the pods have slots for twelve more. Laid across a ruler's edge it should balance 14 mm ahead of the head's flat rear side, which is 67 mm ahead of your eyes. The real one: 66.
 10. **Pack:** 18 nickels into each of its four tubes, with crumpled paper below and above, so that they sit in the middle, and tape over the top. It should weigh 419 g. Hook and loop go on its hollow side.
 11. **Lanyard** through the eye beside the shoe and to the helmet. The printed dovetail carries the weight; it is not made for a fall.
+12. **Caps** on the eyecups, tied to each other by a cord through their tabs. The real goggle needs the same ones by day, because its eyepieces would draw [the sun on the screens](display-optics.md#the-sun-in-an-eyepiece). If an eyecup sits loose, a drop of superglue holds it.
 
 ## What to find out
 
-The numbers are those of the first picture. Helmet and mount in the model are known to *2 or 3 mm*, and the head is one medium head ([how](mechanical.md#on-the-helmet)).
+Numbers 1 to 8 are those of the first picture. Helmet and mount in the model are known to *2 or 3 mm*, and the head is one medium head ([how](mechanical.md#on-the-helmet)).
 
 | | What | How | The model says |
 |---|---|---|---|
@@ -111,6 +113,7 @@ The numbers are those of the first picture. Helmet and mount in the model are kn
 | 6 | Flipping it up | Slowly, all the way: does anything touch, does the cord follow | *5 mm* at the start, *16 mm* at the top |
 | 7 | Weight | Half an hour with the pack, half an hour without it | A fifth less pull than an AN/PVS-31A |
 | 8 | Buttons | Find all three blind and with gloves, press each for a second. Does the goggle move? Do you ever touch two at once? | 12 mm apart, their caps 6.2 mm wide (Q-95) |
+| 9 | Caps by day | Press both on and pull them off by their tabs, with gloves and without looking. Do they stay on when you run? | *6 to 16 N* pull one off here, *3 to 7 N* from the real eyecups, which are softer |
 
 Try it with your glasses on too: there are *20 mm* between eye and lens.
 
@@ -142,6 +145,7 @@ Try it with your glasses on too: there are *20 mm* between eye and lens.
 | The shoe's holes and height | `shoe_pitch`, `shoe_depth` and `shoe_screws` in [`layout.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/layout.py) (Q-32) |
 | Brim, mount and the room between | [`helmet.py` and `mount.py`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/helmet), then their check again. A few millimetres are taken up by the bridge, a small part |
 | Buttons and flip | Q-95 and D-84 |
+| Caps too tight or too loose | `HOOKS` in [`tryon.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/try-on/tryon.py): how far their bead reaches behind the eyecup's widest ring, now 0.4 mm |
 | Sight, height, cheek | [What is still a guess](aiming.md#what-is-still-a-guess) about aiming |
 
 After a change to the model, [`tryon.py` and `bambu.py`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/try-on) make the files again. Their checks compare them with the model on every pull request: closed, printable, no layer in the

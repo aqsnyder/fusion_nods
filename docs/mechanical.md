@@ -265,7 +265,7 @@ Goggle and pack have to bear 26 falls in their closed case (ENV-8), and what the
 ![The nine sheets of foam side by side, each with its holes, the lid turned over](assets/img/case/sheets.png)
 
 - **Cutting:** along a ruler, with a long sharp blade. The first piece is fitted into the case before the others are cut, because a real case is rounded in its corners. Stacked, all nine have to fill its 229 mm. Contact glue or spray glue holds them, [hot glue](https://www.gluegun.com/blogs/tips-tutorials/polyethylene-foam-adhesives) only if it isn't too hot for the foam.
-- **Packing:** the goggle stands on its eyepieces, flaps closed, its mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. The cable is unplugged, the caps are on battery and cable. The pocket at the front takes a spare carrier for the pods, beside it a
+- **Packing:** the goggle stands on its eyepieces, flaps closed, its mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. The cable is unplugged, the caps are on battery and cable. Those for the day come off, or the eyepieces don't go into their holes. The pocket at the front takes a spare carrier for the pods, beside it a
   [canister of silica gel](https://www.luckygunner.com/silica-gel-aluminum-canister-40-gram-1), $12.50, that turns green when it wants to be baked again, and on top of both the cable, rolled up. In a dry case the goggle's own bags last longer.
 - **All together** it weighs *2.9 kg*.
 

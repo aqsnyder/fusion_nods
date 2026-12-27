@@ -94,7 +94,7 @@ The model's next version has to be finished, with other grooves, another rubber 
 <div class="split">
 <div>
 
-Twelve files for a 3D printer make a goggle with the real one's outside and nothing inside. It answers what no calculation can: does it fit this wearer's face, helmet and mount, and does the wearer get behind a red dot sight with it?
+Thirteen files for a 3D printer make a goggle with the real one's outside and nothing inside. It answers what no calculation can: does it fit this wearer's face, helmet and mount, and does the wearer get behind a red dot sight with it?
 
 </div>
 <div>
@@ -104,7 +104,7 @@ Twelve files for a 3D printer make a goggle with the real one's outside and noth
 </div>
 </div>
 
-{{ fig("docs/assets/img/try-on/worn.png", "The printed goggle on a head with helmet and mount. The numbers are the eight things to find out, on the next page.", 9.7, height=4.75) }}
+{{ fig("docs/assets/img/try-on/worn.png", "The printed goggle on a head with helmet and mount. The numbers are the first eight things to find out, on the next page.", 9.7, height=4.75) }}
 
 <div class="new"></div>
 
@@ -113,7 +113,7 @@ Twelve files for a 3D printer make a goggle with the real one's outside and noth
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/try-on/apart.png", "Taken apart: the printed pieces, their screws, two steel rods and 39 nickels.", 5.6) }}
+{{ fig("docs/assets/img/try-on/apart.png", "Taken apart: the printed pieces, their screws, two steel rods and 39 nickels.", 5.6, height=3.85) }}
 
 </div>
 <div>
@@ -124,7 +124,7 @@ A script makes the files from the 3D model and compares them with it after every
 
 {{ page_table("docs/try-on.md", "What to print", nth=0, cols=[0, 2, 3], cls="tight") }}
 
-It is about ten hours of printing and 300 g of plastic. Nobody has printed it yet.
+It is about ten hours of printing and 310 g of plastic. Nobody has printed it yet.
 
 </div>
 </div>
