@@ -419,7 +419,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 ## Care
 
 - After salt water: rinse the closed goggle in fresh water, plug in, then let it dry before opening anything. An open battery plug without its cap comes first, because [it is live](#what-falls-short). Once dry, wipe the eyepieces' threads and the pins on which they slide, and
-  grease them anew.
+  grease them anew. From the next version on pull the soft eyecups off before you rinse: their lip keeps sand out, but it also holds back salt water that has crept in behind it.
 - After dust and sand: rinse first, wipe after. A dry cloth drags the grains over the windows. Then wipe the pins on which the eyepieces slide and grease them anew. Open caps, battery and covers only when all of it is clean, because one grain under an O-ring is a leak.
 - Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with fresh bags of drying agent and test it through the port. Bags are changed [every two months](#does-it-fog-inside), in the tropics every three weeks.
