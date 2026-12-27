@@ -30,7 +30,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | Cold (ENV-1, 5) | Works and is stored at -40 °C; goals -46 and -51 | [Method 502.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-502.7-Low-Temperature.pdf), C2 and C3 | Seals that stay soft, parts for -40 °C | The screens are [open](#what-falls-short) |
 | Hot to cold (ENV-6) | Within a minute, three times, no fog | [Method 503.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-503.7-Temperature-Shock.pdf) | Rubber that lets little damp through, bags of drying agent that are changed, every window loose in its O-ring | Calculated: [below](#does-it-fog-inside) |
 | Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, screws of A4 steel and titanium in filled threads, brass plugs; the core's magnesium case is behind a window | Calculated: [where salt water gets to](#where-salt-water-gets-to). What it does there is only read up |
-| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins | Simulated: [the metal](#strength) holds. [Its screws](#what-gives-in-a-fall) and [what is inside](#a-fall-and-what-is-inside) fall short |
+| Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins, a hard case with foam cut for it | Simulated: [the metal](#strength) holds, and [in its case](#in-its-case) all of it bears the 26 falls. On bare concrete [its screws](#what-gives-in-a-fall) and [what is inside](#a-fall-and-what-is-inside) fall short |
 | Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
 
 An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
@@ -197,7 +197,7 @@ On earth that gives way by a centimetre a fall of 1 m brings some *200 g*, and n
 - **In the next version the carrier gives, as it should** (D-126). Its two M3 of titanium have to hold *3,300 N* at most and stretch at *4,160*. Its own metal stretches by *5 %* in its worst corner, and bears 11.
   Up to *0.3 mm* of that stay. Then it is changed, with its four screws, and the FPGA lines the pictures up again. Pins, lugs and housing hold.
 - **If the pods land first, all the rest hangs on them,** 2.8 times as much, and on one alone 6.6 times. In the next version the carrier bears that from at least *0.8 m* onto both and *0.3 m* onto one. The soft eyecups, which make it gentler, aren't counted.
-- **A pod pushed ahead strikes the housing** behind it: when the housing lands from *0.8 m* on, when both pods do from *0.2*, one alone from *0.1*. That blow isn't calculated. A lanyard and a hard case are part of the outfit.
+- **A pod pushed ahead strikes the housing** behind it: when the housing lands from *0.8 m* on, when both pods do from *0.2*, one alone from *0.1*. That blow isn't calculated. A lanyard and a [hard case](#in-its-case) are part of the outfit.
 
 ## A fall, and what is inside
 
@@ -230,6 +230,33 @@ saddle. *Calculated by finite elements, the ledges bear them up to the hardest o
 1.5 times* on a corner. A fall from *0.66 m* would equal that test. Behind it there are only two soft pads of 53 mm² together, and as drawn they [aren't squeezed at all](mechanical.md#how-the-soft-pads-are-squeezed): the knocks of ENV-8 drive the core
 *0.3 to 0.55 mm* into them. Thicker pads in the model's next version press it against its seat with *7 N* (D-119), but the harder knock still moves it by *0.4 mm*, and a hard fall on the goggle's back presses any pad flat. Only screws into the
 four threads in its back hold it still, once FLIR's drawing shows where they are (Q-28).
+
+## In its case
+
+ENV-8 lets the closed case fall 26 times from 1.22 m, once onto each of its faces, edges and corners, on [steel over concrete](https://ruggedpcreview.com/wp/?p=518). The case stops. Goggle and battery pack go on into the foam, and how that is cut decides what they feel.
+
+*Found on 2026-12-27: no case had been chosen, and foam that fits all round, as it is usually cut, would stop the goggle in the cold with over 400 g.* So a [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-case) let both fall in a small hard case, in all 26 directions, until the foam had the right shape (D-136, [how it is cut and packed](mechanical.md#the-case-it-travels-in)):
+
+![The case cut open from above and from the front, and what goggle and battery pack feel in each of the 26 falls](assets/img/case.svg)
+
+| The hardest of the 26 falls | At -40 °C | At 23 °C | At 60 °C |
+|---|---|---|---|
+| Goggle | *130 to 170 g* | *105 to 150 g* | *100 to 160 g* |
+| Battery pack | *160 to 200 g* | *110 to 170 g* | *115 to 190 g* |
+| Pods on their carrier as drawn today, of what stretches its screws | *64 to 78 %* | *44 to 62 %* | *41 to 58 %* |
+| The same in the next version, of what bends the carrier for good | *19 to 23 %* | *13 to 18 %* | *12 to 16 %* |
+| Thermal core, of the shocks that its maker tests it with | *73 to 82 %* | *42 to 64 %* | *43 to 68 %* |
+| Battery cells, of the [United Nations' shock test](https://www.tuvsud.com/-/jssmedia/regions/us/pdf-files/infographics/tuvsud-un-dot-38-3-tests-infographic.pdf) for lithium batteries | *150 %* | *80 to 120 %* | *80 to 135 %* |
+
+The lower number holds if the case stops dead, the higher one if it springs back from the floor with *three tenths* of its speed while what lies in it still goes down. How a real case springs back is not known.
+
+- **The goggle bears all of that.** Its circuit boards bend less than *a tenth* as far as [on bare concrete](#a-fall-and-what-is-inside).
+- **The battery's cells** get half as much again in the cold as the 150 g of that test. But bare cells are also [dropped from 1 m onto concrete or metal](https://www.batterydesign.net/testing/drop-test/), and if their steel gives way by a millimetre, that is *1,000 g*.
+- **Pads, not a nest.** This foam is at its stiffest in the cold. So it touches goggle and pack only where a push does no harm, and stands 20 mm back everywhere else.
+- **The pack stands level with what stops it.** An inch higher, and in the heat it turned over in its place.
+- **It forgives sloppy cutting.** With foam a fifth harder or softer, with holes 2 mm too wide or too narrow, or with 2 mm of play, the goggle gets at most *180 g* and the pack *240*, and at least *2 mm* are left between them and the wall.
+
+A trial with the [printed goggle](try-on.md) and a $25 sensor will show how far that is right, long before any metal lies in the case (Q-107).
 
 ## Vibration
 
@@ -334,7 +361,7 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 | **A fall on concrete** without the case tears off the screws under the pod carrier, in the worst direction from *0.2 m* on. In the next version [the carrier bends instead](#what-gives-in-a-fall) | The goggle loses its eyepieces, or needs a spare part | Stronger screws in the next version (D-126), and a spare carrier in the case (ENV-9) |
 | **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | Ledges, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
 | **A battery cell that fails.** Its gas would tear the lid off today's case, and the cell beside it would get too hot | The lid flies off behind the head, and the pack burns. Rare, but nothing else here is as dangerous | Plates that blow out, paper between the cells and necks in their strips in the next version, then a pack that is made to fail (D-131, Q-104). [What to do then](power.md#if-a-cell-fails). No pack is built before |
-| **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and the case. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing would have to be *6 mm* thick to help |
+| **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and [the case](#in-its-case), in which it stays within its maker's tests. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing would have to be *6 mm* thick to help |
 | **Three boards bend far in a hard fall,** and the battery board carries four large ceramic capacitors | The chips bear it a few dozen times, those capacitors perhaps not once | More screws, soft strips and shorter capacitors (D-117), in the next version |
 | **Seals that may not seal.** Keys, cable boots, the caps over the windows and the charging socket, two O-rings [without a whole wall](#do-the-rings-touch-all-the-way-round), and any O-ring with all sizes at their worst | As drawn today the goggle would not pass its leak test | New grooves, walls, beads, caps and threads before any metal is cut ([how hard they are squeezed](#how-hard-the-seals-are-squeezed), D-120, D-122, D-129) |
 | **The battery pack's contacts in salt water.** With the plug out, 8.4 V stand open to the water: in the pack's socket, or at the loose end of the cable | *3 to 15 mA* flow through sea water from contact to contact. *Within minutes* that takes the gold off the plus contact, and within the two hours of ENV-2 a good part of its brass. In fresh water it is a hundredth | A [soft cap](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) on a cord for each open end, by the plug's own maker (D-130). They are tight at 2 m, not at 20, but behind them only a film of water is left. They have to be on before it gets wet |
@@ -353,7 +380,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
    has to come out with hand tools.
 3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, with fresh bags of drying agent, looking for fog on the windows.
    And a clear summer noon in the open, heater off and on, against the [table for the sun](#in-the-sun).
-4. **Falls** with a steel dummy in place of the thermal core, and dead boards: 26 from 1.22 m in the case, then from 1.5 m without it, then the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
+4. **Falls.** First the [printed goggle](try-on.md) in the case, 26 from 1.22 m, with a shock sensor in it (Q-107). Then the metal one, with a steel dummy in place of the thermal core and dead boards: the same 26, some from 1.5 m without the case, and the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
    really is, and after each one the largest capacitors of every board are measured.
 5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
 6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
@@ -368,4 +395,5 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 - Close it with fresh bags of drying agent and test it through the port. Bags are changed [every two months](#does-it-fog-inside), in the tropics every three weeks.
 - Wipe gun oil and fuel off at once. From the next version on its rings are of a rubber that swells in them.
 - The cap on the pack's charging socket has to be screwed down before the pack gets wet.
+- On the way: in [its case](mechanical.md#the-case-it-travels-in), eyepieces down, flaps closed, the cable unplugged, the caps on battery and cable.
 - In the cold: warm hands and the goggle's own heat, never a stove. By day: caps on both eyecups, or the eyepieces turned down, never to the sky.

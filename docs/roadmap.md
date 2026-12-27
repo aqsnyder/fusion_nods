@@ -143,6 +143,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] Two caps for the eyecups, printed of TPU, with the model's next version (D-133), and the lens of the first bought module held into the sun (Q-105).
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
 - [ ] The empty metal, closed, two weeks in damp air with weighed bags of drying agent inside (ENV-6, Q-106).
+- [ ] The hard case with its foam (D-136), and the [printed goggle](try-on.md) let fall in it 26 times with a shock sensor (ENV-8, Q-107), before any metal goes into it.
 - [ ] A printed stand that holds the goggle before two small cameras, the eyepieces' lenses [pushed to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) (D-127), and then the goggle [calibrated](calibration.md) in it (DSP-6, REG-1, Q-99).
 - **Exit:** a wearable binocular unit.
 

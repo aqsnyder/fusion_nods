@@ -1,6 +1,6 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
-Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
+Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, what goggle and pack feel when they fall in their case, how hard the
 soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, how much damp goes through the rubber, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
@@ -13,6 +13,7 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/bend.py                         # what gives when the goggle falls, the metal or a screw: "A fall, for the metal" below
 ~/fem/bin/python mechanical/strength/vibration.py                    # what rings, and how hard it is shaken: "Vibration" below
 ~/fem/bin/python mechanical/strength/fall.py                         # how far the boards bend when the goggle falls: "A fall, for what is inside" below
+~/fem/bin/python mechanical/strength/case.py                         # what goggle and pack feel when their case falls, and how its foam is cut: "The case" below
 ~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
 python3 mechanical/strength/squeeze.py                               # how hard every seal is squeezed at the worst sizes: "The seals" below
 ~/fem/bin/python mechanical/strength/water.py                        # does every O-ring touch metal all the way round, and where does water creep to: "The water" below
@@ -151,6 +152,55 @@ The model's next version, front and rear screws:
 | back, 30° up | *1,022 g* | *1.23, 0.16, 0.35* | *1.9, 1.1 %* | *0, 132* and *2,257, 366* | *3.5, 0.1* | *1,274* |
 | back | *1,247 g* | *0.96, 0.25, 0.53* | *1.0, 2.1 %* | *0, 197* and *1,580, 259* | *3.1, 0.0* | *1,690* |
 | ahead, 60° down | *1,183 g* | *1.36, 0.12, 0.26* | *2.2, 0.6 %* | *1,253, 334* and *1,178, 344* | *3.0, 0.0* | *1,254* |
+
+## The case
+
+`case.py`, half a minute, lets the closed case fall from 1.22 m onto each face, edge and corner, 26 times in all (ENV-8), and follows what lies in it (D-136). It writes `case.json`, `docs/assets/img/case.svg`, [`case-foam.pdf`](case-foam.pdf), the sheets of foam at their true size, and `docs/viewer/case-foam.glb` for the
+[pictures](../ONSHAPE.md#one-3d-file-of-everything) that `draw.mjs --case` makes. `--next OTHER.glb` does the same sum for the next version's own file, `--test` holds it against what others measured and what can be worked out by hand. What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#in-its-case).
+
+| | |
+|---|---|
+| The case | It arrives at 4.9 m/s and either stops dead or springs back within *3 ms*, with *0.3* of that speed. How a real one does is not known. An [army report](https://apps.dtic.mil/sti/pdfs/AD0668838.pdf) saw boxes spring back only after their load had felt the most, which speaks for the first |
+| Goggle and pack | Two stiff bodies, in cells of 1 mm from the 3D file, with the weights and centres that `strength.py` finds. Each can move and turn |
+| The foam | From every 4 mm of their surface a column reaches in each of the case's six directions to its wall, or to the other body. It pushes once the air in it is used up, so a wall of foam with air behind it counts for nothing until it has crossed that air |
+| How hard it pushes | Closed-cell polyethylene of 32 kg/m³. Its stress goes by the energy that each volume of it has taken up, as the US Air Force [measured](https://www.aflcmc.af.mil/Portals/79/Documents/AFPTEF/PE-temperature-curves-Type1.pdf) at -40, 23 and 60 °C with blocks of 2 and 4 inches. On the way back it pushes with *35 %* of that |
+| What they bear | The pods' carrier in its weakest direction and the mount's screws in each, from `tight.json`. For thermal core and cells, whatever rings inside them between 100 and 5,000 Hz is followed through the falls and through the jolts of their tests, as in `fall.py` |
+
+| Held against | Measured or worked out | Here |
+|---|---|---|
+| The Air Force's falls from 36 inches on 2 inches of foam, at -40, 23, 60 °C | 83, 64, 70 g | 86, 71, 72 |
+| On 4 inches | 47, 36, 36 g | 47, 37, 36 |
+| On 6 inches, which the foam's law was not fitted to | 33, 26, 27 g | 29, 25, 25 |
+| A cube of 449 g on 12 cm² of foam 50 mm thick, by the energy that the foam has to take up | 113 g | 111 |
+| The same hit 20 mm beside its middle, so that it turns: pushes like a cube of 270 g | 58 g | 56 |
+| Half a wave of 100 g for 8.1 ms, on a part that rings at 100 Hz | 171 g | 170 |
+
+Today's model. The first number holds if the case stops dead, the second if it springs back. The next version comes within 6 g, 1 mm and 1° of all this:
+
+| | -40 °C | 23 °C | 60 °C |
+|---|---|---|---|
+| Goggle, the hardest of the 26 falls, g | *129, 170* | *106, 149* | *102, 160* |
+| Half of its falls stay below, g | *106, 122* | *60, 76* | *58, 78* |
+| Pack, the hardest, g | *160, 196* | *112, 173* | *115, 193* |
+| Half of its falls stay below, g | *130, 149* | *62, 80* | *57, 82* |
+| Room that is left between them and the wall, mm | *12, 11* | *8, 8* | *6, 4* |
+| Goggle and pack lean by at most, degrees | *15, 27* and *17, 27* | *24, 35* and *27, 38* | *28, 39* and *36, 39* |
+
+What the numbers turn on, at any temperature and with both ways to stop, today's model and the next version:
+
+| | Goggle, g | Pack, g | Room, mm |
+|---|---|---|---|
+| As it should be | *170, 166* | *196, 202* | *4.1, 4.6* |
+| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 162* | *197, 202* | *4.0, 4.0* |
+| Foam a fifth harder | *175, 172* | *210, 212* | *5.6, 6.0* |
+| A fifth softer | *178, 173* | *218, 226* | *2.5, 2.7* |
+| 2 mm of play all round | *171, 168* | *199, 204* | *2.1, 2.6* |
+| Every hole cut 2 mm wider | *176, 172* | *234, 243* | *2.1, 2.7* |
+| Every hole cut 2 mm narrower | *180, 177* | *196, 198* | *5.1, 5.4* |
+| Foam all round, against both everywhere | *417, 416* | *427, 426* | *9.7, 8.8* |
+
+When goggle or pack change their shape, the holes are drawn again by three rules. Where foam is to hold, the cut lies up to 3 mm inside the outline, everywhere else 20 mm away. What stops a body stands at the height of its centre of mass, or it turns over: with the pack one sheet higher it leant by *72°* in the heat. And
+the foam that holds is 30 mm thick or more, because a thinner wall is squeezed flat.
 
 ## The soft pads
 
@@ -448,6 +498,8 @@ In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* 
 - **Fatigue, corrosion and faults in the metal.** Each load comes once. `water.py` says where salt water gets to, not how fast, nor what it does there.
 - **How a fall goes on in time.** `bend.py` only adds up work, and what lands is the housing. If both pods land first, all the rest hangs on them, 328 g in place of 117, and everything in its tables comes from *2.8 times* less height. Straight onto one eyepiece it is 386 g on one
   side of the carrier: *6.6 times* less. The soft eyecups aren't counted. From *0.12 m* on the pod then closes its gap of 2 mm and strikes the rear cover, both together from *0.25 m*. That blow is not calculated, nor one onto the shoe of the mount.
+- **In the case:** foam that rubs and shears along a body, sheets that slide on each other, what goggle and pack give way by themselves, what lies in the pocket, and foam that has been squeezed 25 times before. Angles count as small, so what comes after the hardest jolt is only good to a few
+  millimetres: until then goggle and pack lean by less than *26°*, later by up to 39.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.
 - **What else a shop has to think of:** how a part is clamped, the raw metal that is still in the way at the start, thin walls that chatter, and how fine a face gets. `cutters.py` knows no lathe, and doesn't count circuit boards among the parts that could stand in the metal that stays.
 - **Ice and dirt round a button,** and what years do to its rubber. The switch's maker gives neither a tolerance for its force nor a load that it bears at rest.

@@ -165,6 +165,31 @@ Every board has an assembly drawing for each side and a pick list. A fab package
 
 <div class="new"></div>
 
+## The case it travels in
+
+<div class="split">
+<div>
+
+{{ fig("docs/assets/img/case/packed.png", "Goggle and battery pack in the foam, seen from the front and above, without the lid.") }}
+
+**A Nanuk T20,** 274 x 180 x 229 mm inside, holds goggle and pack through 26 falls ([chapter 8](#c-08)). It is watertight, and a valve lets its air out on a mountain.
+
+**To pack it,** close the flaps and stand the goggle on its eyepieces, the mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. A spare carrier for the pods, a canister of silica gel and on top of them the unplugged cable go into the pocket. All together weighs 2.9 kg.
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/case/sheets.png", "The foam sheet by sheet, counted from the floor.") }}
+
+**The foam** is closed-cell polyethylene an inch thick, nine pieces out of two sheets for $33. It touches goggle and pack only where a push does no harm.
+
+**The pattern is in the repository,** seven pages to print at true size and to cut after, along a ruler with a long sharp blade. The first piece is fitted before the others are cut, because the case is rounded in its corners. Contact glue holds them together.
+
+</div>
+</div>
+
+<div class="new"></div>
+
 <div class="split w57">
 <div>
 
