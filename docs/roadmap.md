@@ -112,6 +112,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] Printed bench mount: the screen module straight behind one camera, and the Boson 31 mm beside it, as in the goggle (D-59).
 - [ ] Look through the ready-made pancake lens, with and without glasses, and decide on the custom pair (Q-21).
 - [x] How a goggle is calibrated: a board with dots that low light and heat both see, photographs through the eyepieces, and the program that works out the goggle's data from them. Written and tried on made-up goggles 2026-12-24 (D-94): [how it goes, and what came out](calibration.md).
+- [x] How the lenses of an eyepiece get to the middle of the ring that turns them, so that the picture stays put when the wearer makes it sharp. Five photographs say which way to push. Tried on made-up eyepieces 2026-12-26 (D-127): [how it goes](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece).
 - [ ] The calibration on the bench: the board with dots made, one small camera behind the lens (REG-1, Q-99). **Done when** the program calls the second round good.
 - [x] How each requirement is tried on the bench, and what counts as good. 2026-12-24: [the list](bench.md#what-it-has-to-prove).
 - [ ] Night tests [at known illuminance](bench.md#what-it-has-to-prove) (Q-12), with the 8.45 mm lens and the 5.1 mm one side by side: is a picture that is less high but sharper and brighter worth it (Q-34), and would a still narrower one be (Q-78)?
@@ -139,7 +140,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
-- [ ] A printed stand that holds the goggle before two small cameras, and the goggle [calibrated](calibration.md) in it (DSP-6, REG-1, Q-99).
+- [ ] A printed stand that holds the goggle before two small cameras, the eyepieces' lenses [pushed to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) (D-127), and then the goggle [calibrated](calibration.md) in it (DSP-6, REG-1, Q-99).
 - **Exit:** a wearable binocular unit.
 
 ## Phase 5: refinement

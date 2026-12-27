@@ -204,6 +204,7 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - Pod carrier FN-125, behind: two M3 x 8 cylinder heads of titanium, FN-371, at x ±15, 58.6 ahead, holes of 3.2, rooms of 5.8 for their heads, open to the front above the foot. Under each head 3.6 of metal. Housing: M3, drill 2.5, 5.4 deep.
   - In front: two M2.5 x 8 countersunk of titanium, FN-339, at x ±12.6, 64.2 ahead. The feet are 4.2 thick, and where they meet the beam goes a round of R1.0: a sharp corner there would tear in a fall.
   - Mount bridge: FN-341 with a low head, of titanium. Mount shoe: FN-329 of A286 steel, once the shoe shows what fits it (Q-32).
+- **Threads that a hand turns** (D-128): the focus thread M37 x 0.75 of FN-101 and FN-103, and the charging cap's M16 x 1 of FN-131 and FN-135, are hard anodised on both parts. Nothing changes in the model, only the notes on four drawings and three rows of the parts list.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

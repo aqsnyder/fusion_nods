@@ -76,6 +76,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 - **Eyepiece:** four designs, traced in two programs that agree to 0.0004 µm.
 - **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
+- **Turned to focus,** it moves its picture: between the eyes one goggle in ten is 0.53° off after a dioptre, 0.06° with its lenses in the middle ([chapter 7](#c-07)).
 - **Infrared light:** beam, range and eye safety, from the makers' figures.
 - **Near things:** what is sharp at which distance, through the open window, the small hole and the near lens ([chapter 5](#c-05)).
 - **Light at night:** electrons in a pixel, of our camera, others and an image tube, tried on what people could read through real goggles ([chapter 10](#c-10)).
