@@ -37,9 +37,9 @@ code { font: 0.88em PlexMono; }
 .cover .about b { display: block; color: var(--ink); } .cover .about a { color: var(--low); overflow-wrap: anywhere; }
 .contents { page: contents; break-after: page; }
 .contents h1 { font-size: 25pt; letter-spacing: -0.015em; margin: 0 0 0.16in; }
-.contents .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3in; margin: 0 0 0.2in; padding-bottom: 0.14in; border-bottom: 1px solid var(--line); }
+.contents .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3in; margin: 0 0 0.16in; padding-bottom: 0.11in; border-bottom: 1px solid var(--line); }
 .contents .how p { margin: 0; }
-.contents ol { columns: 4; column-gap: 0.28in; list-style: none; margin: 0; padding: 0; font: 7.3pt/1.22 PlexNarrow; }
+.contents ol { columns: 4; column-gap: 0.28in; list-style: none; margin: 0; padding: 0; font: 7.3pt/1.2 PlexNarrow; }
 .contents li { margin: 0 0 0.05in; } .contents li > a { break-after: avoid; }
 .contents li a { display: grid; grid-template-columns: 1fr auto; gap: 0.1in; }
 .contents li > a { font: 600 8.2pt/1.28 Plex; } .contents li div a { color: var(--soft); }
@@ -86,7 +86,7 @@ table.tight td, table.tight th { padding-top: 0.02in; padding-bottom: 0.02in; } 
 table.results { font-size: 7.5pt; line-height: 1.3; } table.results td { padding: 0.02in 0.1in 0.02in 0; } table.results td:nth-child(n+2) { white-space: nowrap; }
 table.results .kind th { padding-top: 0.08in; font-size: 7.9pt; } table.results tr:first-child th { padding-top: 0; } table.results .kind { break-after: avoid; }
 table.results td:last-child { color: var(--low); font-weight: 600; text-align: right; }
-table.parts td:first-child, table td .id { white-space: nowrap; }
+table.parts td:first-child, table.verdict td:last-child, table td .id { white-space: nowrap; }
 table.metal th, table.metal td:nth-child(-n+3) { white-space: nowrap; }
 table.glues th:nth-child(1) { width: 43%; } table.glues th:nth-child(2) { width: 18%; }
 table.cost td:nth-child(n+2):nth-child(-n+4), table.cost th:nth-child(n+2):nth-child(-n+4) { text-align: right; }

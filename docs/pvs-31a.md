@@ -19,24 +19,25 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 
 | | AN/PVS-31A | Ours, model v0.14 | |
 |---|---|---|---|
-| Weight before the eyes | Under 450 g, with its AA cell | *445 g* as modelled, with its cable's plug; *446 to 456 g* with coating and solder | **Met,** just |
+| Weight before the eyes | Under 450 g, with its AA cell | *445 g* as modelled, *446 to 456 g* with coating and solder | **Met,** just |
 | Weight on the helmet in all | The same, plus a battery pack if one is worn | *419 g* more: the battery pack at the back, which balances the goggle | Heavier |
-| Pull on the neck, weight times distance | *84 mm* ahead of the eyes, read off photographs | *66 mm* | **Better,** about a fifth less |
+| Pull on the neck | *84 mm* ahead of the eyes, read off photographs | *66 mm*, with about the same weight | **Better,** a fifth less |
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
-| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *7.4 to 10.5 h* | The least is **met,** unless every load comes out at its highest. The average not |
+| Time on a battery | At least 8 h, 16 h on average, from one AA cell | *7.4 to 10.5 h*, the least if every load is at its highest | **Met,** but not the average |
 | Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *7.4 to 10.5 h* | Not met |
-| Field of view | 40°, round | *72 x 45°*, or 72 x 50° with the [shorter lens](low-light.md#the-lens) | **Better,** 2.4 to 2.6 times the area |
+| Field of view | 40°, round | *72 x 45°*, or 72 x 50° with the [shorter lens](low-light.md#the-lens) | **Better,** 2.4 to 2.6 times |
 | Magnification | 1x | 1.00x | **Met** |
 | Sharpness | [64 line pairs/mm behind a 26 mm lens](https://www.flir.com/products/pvs-14/), about *58 pixels per degree* | *37, or 21 to 25 on a dark night* | [Not met](#sharpness) |
 | Seeing in the dark | *A picture in starlight, even under clouds* | *Clean at a quarter moon and grainy in clear starlight, both with noise reduction,* below that heat and its own infrared light | [Not met](#in-the-dark) |
 | Seeing heat | No | 640 x 512, 60 Hz, 50 x 40° | **Better** |
-| Focus | 45 cm to infinity, turned by hand | *6 m* to infinity without a hand; *42 to 45 cm* through the near lens in the left flap | [**Met** at both ends](#near-and-far), not between |
+| Focus | 45 cm to infinity, turned by hand | *6 m* to infinity without a hand; *42 to 45 cm* through the left flap's lens | [**Met** at both ends](#near-and-far), not between |
 | Setting for the wearer's eyes | -0.5, or +2 to -2 with extra lenses | -4 to +2, turned by hand | **Better** |
 | Water | 20 m for 2 hours | The same, as designed | **Open** until it is [tested](toughness.md#how-it-will-be-tested) |
-| Finish | Matte black, corrosion resistant | Hard anodised black, the screws' heads too are black, sapphire windows | **Met** |
-| Off when stowed, back on when flipped down | By itself | By itself: dark *0.7 s* after the flip up begins, a picture *0.24 s* after the flip down does ([how](firmware.md#what-it-does-by-itself)) | **Met** |
+| Finish | Matte black, corrosion resistant | Hard anodised black, black screws, sapphire windows | **Met** |
+| Off when stowed, on again | By itself | By itself, within *0.7 s* and *0.24 s* ([how](firmware.md#what-it-does-by-itself)) | **Met** |
 | Low battery warning | A light, at least 10 minutes before | Hours left, always in the picture below the middle, from the pack's gauge. For the last 30 minutes the battery's sign blinks | **Met** |
-| A battery cell that fails | AA cells, for which the US Navy asks [no test](https://railroads.dot.gov/sites/fra.dot.gov/files/2023-06/Safety%20Testing%20of%20Lithium-Ion%20Batteries%20for%20Military%20Applications.pdf) | Four large cells at the back of the head. The [next version's case](power.md#if-a-cell-fails) is made for it | Not met until tested (Q-104) |
+| A battery cell that fails | AA cells, for which the US Navy asks [no test](https://railroads.dot.gov/sites/fra.dot.gov/files/2023-06/Safety%20Testing%20of%20Lithium-Ion%20Batteries%20for%20Military%20Applications.pdf) | Four large cells, the [next version's case](power.md#if-a-cell-fails) made for it | Not met until tested (Q-104) |
+| By day | Its tubes want their caps on. An older goggle of the US Army [switches itself off](https://ia601500.us.archive.org/28/items/MManuals/UsArmyTm11-5855-262-10-2NightVisionGoggles2000.pdf) after about 70 seconds of daylight | A picture by day as well. The sun harms neither its [cameras](low-light.md#the-lens) nor its thermal core, but its eyepieces want [two caps](display-optics.md#the-sun-in-an-eyepiece) when it is off | **Better** |
 | Used with one eye | One side turns out of the way | No: both pods stay down | Not met |
 | Helmet mount | Dovetail | The same dovetail, for the Wilcox G24 | **Met** |
 | Delay of the picture | None | *Under 5 ms*, heat *8 to 10 ms* | Not met; too short to notice |

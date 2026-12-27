@@ -22,6 +22,7 @@ cd mechanical/optics
 ~/optics/bin/python sensors.py                      # how much more light an AN/PVS-31A makes use of than each camera
 ~/optics/bin/python near.py                         # what is sharp through the open flap, the small hole and the near lens
 ~/optics/bin/python turn.py                         # how far the picture wanders when an eyepiece is turned
+~/optics/bin/python sun.py                          # what the sun does to a screen, and to an image sensor
 ```
 
 | File | What it does |
@@ -37,6 +38,7 @@ cd mechanical/optics
 | `sensors.py` | Our camera, SiOnyx's with its own lens, and Fairchild's sensor, against the same tube. The sum is tried on sharpness that the US Air Force measured through real goggles |
 | `near.py` | Blur at every distance through each flap, over the picture and by colour, for three strengths of the near lens. Draws `optics-near.png` |
 | `turn.py` | How far the picture wanders when an eyepiece is turned, by the sizes on the drawings of its parts |
+| `sun.py` | The sun's rays through an eyepiece onto the screen, and through a camera's lens onto the sensor: how hot the spot gets, and how much light one place gets. Draws `optics-sun.png` |
 | `figures.py` | The other pictures in `docs/assets/img/optics-*.png`. Every ray is traced in Optiland |
 
 ## How it works
@@ -92,6 +94,25 @@ to whoever makes the lenses' rims.
 - **At most** means that every size stands at its limit, all towards the same side in one eye and to the other in the other. Nobody will ever build that one.
 
 The pair is pushed to its place within 0.01 mm by photographs: [`calibration/centre.py`](../../calibration/README.md) (D-127).
+
+## When the sun looks in
+
+`sun.py` sends the rays of the sun's disc through `pancake-20` from the eye's side, the way they are traced here anyway, and counts what lands in each square of 0.01 mm of the screen: for seven places of the focus and for the sun up to 40° off the
+axis. The light goes into the screen's layers, and they hand the heat down to the silicon. What comes of it:
+[docs/display-optics.md](../../docs/display-optics.md#the-sun-in-an-eyepiece).
+
+| What goes in | | From |
+|---|---|---|
+| The sun on a face that looks at it, a clear day | 1,000 W/m², *43 %* of it visible, *45 %* infrared; a disc of 0.53° that wanders 15° in an hour | Handbook |
+| What a folded lens lets through | An eighth, less *a fifth* for its films | [Measured against the limit](https://www.eurekalert.org/news-releases/1033555), *estimate* |
+| Colour filters over the light-giving layers of a screen on silicon | About 2 µm, on 1 µm of [sealing layers](https://patents.google.com/patent/US11950486); [the light-giving layers](https://ksp.etri.re.kr/ksp/article/file/63875.pdf) themselves 0.3 µm | Papers and patents on such screens. *Conductivities estimated*, 0.15 to 0.2 W/mK |
+| Below them | 6 µm of wiring, 0.5 mm of silicon | *Estimate* |
+
+- **All visible light is taken up in the colour filters.** That is the worst place for it: the light-giving layers below them get only *4 °C* warmer.
+- **Held against what is known to burn** (`--test`). A camera's viewfinder, a screen on silicon behind a lens of 18.8 mm, comes out four times as warm as ours, and one with a plain lens and a screen on glass, as in older headsets,
+  *500 °C*. Users of the first kind write of a [dark patch or line](https://www.xdcam-user.com/tag/viewfinder/page/2) after seconds.
+- **A pancake like those on sale** (`pancake-12`) has a narrower front: *1,100 times* sunlight in place of 1,900, and *7 °C* in place of 13.
+- **The cameras.** At f/1.0 the sun's picture is as bright with either lens, and the smaller it is, the better silicon spreads its heat.
 
 ## What it does not cover yet
 

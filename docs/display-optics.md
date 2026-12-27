@@ -98,6 +98,31 @@ So the goggle should start with bought modules: the same 1.03" screen with a 90 
 instead of 20, which leaves no room for glasses, and they are sharp over a smaller middle. Look through one before paying for
 the custom pair (Q-21). The pods in the model are drawn for the custom lens; a pod for the bought module needs its drawing.
 
+### The sun in an eyepiece
+
+An eyepiece also works backwards. When the sun stands within *36 to 40°* of its axis, the lenses draw a small, bright picture of it on the screen. That is how cameras lose their
+[viewfinders](https://www.xdcam-user.com/tag/viewfinder/page/2) and VR headsets [their screens](https://meta.com/help/quest/articles/headsets-and-accessories/product-care-and-best-practices/avoiding-sunlight-damage), in less than a minute.
+
+![The sun's rays go through the folded lens onto the screen, and what lands there](assets/img/optics-sun.png)
+
+**Ours doesn't burn, but it ages.** Each at its worst, [calculated](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/README.md#when-the-sun-looks-in):
+
+| | The custom pancake | A pancake like those on sale | A camera's viewfinder | A headset with a plain lens |
+|---|---|---|---|---|
+| The brightest spot, times plain sunlight | *1,900* | *1,100* | *7,100* | *2,000* |
+| What takes up the light gets warmer by | *13 °C* | *7 °C* | *54 °C* | *500 °C* |
+| While the sun wanders over it, one place gets as much light as in | *80 hours* of sunshine | *50 hours* | *250 hours* | *70 hours* |
+
+- **A folded lens lets only a tenth through.** [An eighth](https://www.eurekalert.org/news-releases/1033555) of the sun's light can pass at most, and the films take a part of that. Behind it lies silicon, which spreads the heat. A headset's
+  screen lies on glass under plastic films, and those melt.
+- **What is left is the light itself.** Behind window glass and under a lamp like the sun, [OLEDs](https://pubs.rsc.org/en/content/articlehtml/2019/ra/c9ra09730a) showed almost no change after 150 hours and clear damage after 300. So a minute does no
+  harm. But a goggle that lies on the same windowsill for some days gets a line across its screens, and it stays.
+- **On the helmet little gets in.** Flipped up, the eyepieces look ahead and 50° down. Only a low sun finds them, when the head is raised.
+- **By day two caps close them** (D-133), as [others](https://skdtac.com/rtk-nv-cover-ocular) are pressed onto an AN/PVS-31A.
+
+{: .guess }
+How much infrared light, nearly half of what the sun sends, gets to the screen isn't known, because the films aren't made for it. If it is as large a share as of the visible light, the spot gets *17 °C* warmer instead of 13 (Q-105).
+
 ## Which layout
 
 Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind it, with the wide goggle as modelled since (v0.14).

@@ -303,9 +303,9 @@ void World::slow_things() {
   else if (t - pulled_from > (core_failed ? SECOND : 2 * MS)) complaints.say(t, "thermal core: its lines are pulled up while it has no supply");
   pulled = std::max(pulled, t - pulled_from);
   double dt = 0.001, lamps = lamp_watts();
-  board += ((runs ? air + 24 : air) + 1.9 * lamps - board) * dt / 700;           // as mechanical/heat/results.json says
+  board += ((runs ? air + 24 : air) + 1.9 * lamps + sun * (runs ? 14 : 19) - board) * dt / 700;          // as mechanical/heat/results.json says
   chips += ((runs ? 14 : 0) - chips) * dt / 180;        // that says 5 about board A, and kicad-physics 15
-  pods += ((runs ? air + 24 : air) + 1.1 * lamps - pods) * dt / 1200;
+  pods += ((runs ? air + 24 : air) + 1.1 * lamps + sun * (runs ? 19 : 23) - pods) * dt / 1200;
   if (led > -273) led += (board + 12 * lamps - led) * dt / 40;
   core.celsius = board + 8;
   double cameras = 0.85 * (camera[0].sends() + camera[1].sends()), shine = 0;

@@ -285,6 +285,7 @@ struct World {
   Head head;
   double light[2] = {5, 5};                             // of the scene for each eye: electrons in four pixels in the longest exposure of one picture
   double air = 20, board = 20, pods = 20, led = 20;     // degrees
+  double sun = 0;                                       // 1: as strong as it gets, on the whole goggle, and no wind
   bool keys[3] = {};
   bool on_usb = false;
   double socket = 0;                                    // volts at the USB-C socket

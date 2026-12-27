@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """How warm does the goggle get? The whole head unit in cells of 0.5 mm: heat where the parts make it, conduction through what is there, and air.
 
-    python3 mechanical/heat/heat.py            # every case: results.json beside this file, and docs/assets/img/heat.png; about ten minutes on four cores
+    python3 mechanical/heat/heat.py            # every case: results.json beside this file, and docs/assets/img/heat.png; about a quarter of an hour on four cores
+    python3 mechanical/heat/heat.py --sun      # only the cases in the sun, four minutes
 
 The parts come from Onshape as they are drawn. Each cell gets the conductivity of its part. Where a ball of 2.5 mm radius gets to from outside,
 air and radiation carry the heat off; the narrow gaps between, such as the one between the pods and the housing, hold still air. JOINTS are the gaps that
@@ -28,6 +29,9 @@ CELL, BALL = 0.5, 2.5       # mm. With 0.8 mm some gaps close, and one pod came 
 STILL = 0.05                # W/mK of still air in a gap of a few mm, with the radiation across it
 BREEZE = {"still air": 5.0, "air at 1 m/s": 12.0}           # W/m2K by the air alone
 SHINE = 0.9 * 4 * 5.67e-8   # W/m2K for each K^3: black anodised metal and rubber
+SUN = 1120 * 0.9            # W/m2: the strongest sun in method 505.7 of MIL-STD-810H, and how much of it black takes up
+# Where it stands: to the wearer's left, backwards, up. Of nine directions the first lights the largest face. In the second it stands overhead, and the goggle hangs flipped up by 130 degrees
+WORN, FLIPPED = (0, 1, 1), (0, -0.766, -0.643)
 # W/mK, in every direction or along x (left), ahead and up; and J/cm3K. By the beginning of a part's name
 ALU, HARD, STEEL, BRASS = (167, 2.43), (130, 2.70), (16, 4.0), (110, 3.2)
 RUBBER, PLASTIC, GLASS, WIRES = (0.2, 1.5), (0.2, 1.4), (1.0, 2.1), (5.0, 2.0)
@@ -132,6 +136,21 @@ class Cells:
             q[on] += w / on.sum()
         return q[self.inside]
 
+    def lit(self, sun):
+        """W of the sun in every cell: what a net of lines, 1 mm apart, meets first when it comes from there."""
+        sun = np.array(sun, float) / np.linalg.norm(sun)
+        across = np.cross(sun, (1, 0, 0) if abs(sun[0]) < 0.9 else (0, 1, 0))
+        across /= np.linalg.norm(across)
+        where = np.nonzero(self.inside & (self.skin > 0))
+        p = np.stack(where[::-1], 1) * CELL
+        u, v = (np.floor(p @ q).astype(int) for q in (across, np.cross(sun, across)))
+        line = (u - u.min()) * (np.ptp(v) + 1) + v - v.min()
+        order = np.lexsort((-(p @ sun), line))
+        first = order[np.r_[True, np.diff(line[order]) > 0]]
+        q = np.zeros(self.cells.shape)
+        np.add.at(q, tuple(w[first] for w in where), 1e-6 * SUN)
+        return q[self.inside]
+
     def between(self):
         """W/K from cell to cell."""
         import scipy.sparse as sp
@@ -161,11 +180,11 @@ class Cells:
         out[self.inside] = t
         return out
 
-    def steady(self, heat, air):
+    def steady(self, heat, air, sun=None):
         """How much warmer than the air every cell gets, K, and what a square metre gives off, W/m2K."""
         import pyamg
         import scipy.sparse as sp
-        q, skin = self.watts(heat), self.skin[self.inside] * 1e-6
+        q, skin = self.watts(heat) + (self.lit(sun) if sun else 0), self.skin[self.inside] * 1e-6
         t = np.full(len(q), 20.0)
         for _ in range(3):                                  # the warmer, the more the air and the radiation take
             mean = (t * skin).sum() / skin.sum()
@@ -251,6 +270,9 @@ SHOW = {"screens": "Screen, 1.03", "board D": "Board D", "pods": ("Pod body", "P
         "FPGA": "Ti180", "memory": "LPDDR4", "converters": "Converter"}
 
 
+SUNNY = {"dark, still air": ({}, "still air", WORN), "dark, 1 m/s": ({}, "air at 1 m/s", WORN), "dark and flipped up, still air": ({}, "still air", FLIPPED),
+         "night picture in the sun, still air": (INSIDE | NIGHT, "still air", WORN), "all white in the sun, still air": (INSIDE | WHITE, "still air", WORN),
+         "all white in the sun, 1 m/s": (INSIDE | WHITE, "air at 1 m/s", WORN)}
 COLD = {"screens, from the electronics alone": INSIDE, "screens, for each watt on each screen's carrier": {"Display carrier": 2.0}}      # any heater is a sum of the two
 
 
@@ -259,9 +281,9 @@ def case(name):
     if name in COLD:
         out = {f"{s} s": round(c.of(t, "Screen, 1.03"), 2) for s, t in c.start(COLD[name], -40, 300)}
     else:
-        heat, air = CASES[name]
-        t, h = c.steady(heat, air)
-        out = {"heat, W": round(sum(heat.values()), 1), "given off, W/m2K": round(h, 1)} | {n: round(c.of(t, *([k] if isinstance(k, str) else k)), 1) for n, k in SHOW.items()}
+        heat, air, *sun = (CASES | SUNNY)[name]
+        t, h = c.steady(heat, air, *sun)
+        out = {"heat, W": round(sum(heat.values()), 1)} | ({"from the sun, W": round(float(c.lit(*sun).sum()), 1)} if sun else {}) | {"given off, W/m2K": round(h, 1)} | {n: round(c.of(t, *([k] if isinstance(k, str) else k)), 1) for n, k in SHOW.items()}
         if name == next(iter(CASES)):
             sheet(c, t, sum(heat.values()), HERE.parents[1] / "docs/assets/img/heat.png")
     print(name, out, flush=True)
@@ -270,13 +292,17 @@ def case(name):
 
 def main():
     global GOGGLE
+    names, kept = [*SUNNY] if "--sun" in sys.argv else [*CASES, *COLD, *SUNNY], HERE / "results.json"
     c = GOGGLE = Cells(goggle())
-    out = {"cells, million": round(float(c.inside.sum()) / 1e6, 2), "air reaches, cm2": round(float(c.skin.sum()) / 100)}
+    out = json.loads(kept.read_text()) if "--sun" in sys.argv else {}
+    out |= {"cells, million": round(float(c.inside.sum()) / 1e6, 2), "air reaches, cm2": round(float(c.skin.sum()) / 100)}
     print(out, flush=True)
     with cf.ProcessPoolExecutor(4, multiprocessing.get_context("fork")) as pool:        # each takes up to 3 GB
-        found = dict(zip([*CASES, *COLD], pool.map(case, [*CASES, *COLD])))
-    out |= {"K above the air": {n: found[n] for n in CASES}, "cold start, K above the first moment": {n: found[n] for n in COLD}}
-    (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n")
+        found = dict(zip(names, pool.map(case, names)))
+    for title, cases in (("K above the air", CASES), ("cold start, K above the first moment", COLD), ("in the sun, K above the air", SUNNY)):
+        if set(cases) <= set(found):
+            out[title] = {n: found[n] for n in cases}
+    kept.write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

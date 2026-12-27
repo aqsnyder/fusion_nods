@@ -7,7 +7,8 @@ The whole head unit in 2.3 million cells of 0.5 mm: heat where the parts make it
 
 ```bash
 python3 -m venv ~/heat && ~/heat/bin/pip install manifold3d numpy scipy pyamg matplotlib pillow requests
-~/heat/bin/python mechanical/heat/heat.py       # about ten minutes on four cores: results.json and docs/assets/img/heat.png
+~/heat/bin/python mechanical/heat/heat.py         # about a quarter of an hour on four cores: results.json and docs/assets/img/heat.png
+~/heat/bin/python mechanical/heat/heat.py --sun   # only the cases in the sun, four minutes
 ```
 
 It takes the shapes from Onshape, with the same access as `mechanical/onshape/`. Four calculations run side by side and take up to 3 GB of memory each.
@@ -43,6 +44,7 @@ It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
 | A breeze of 1 m/s | 12 W/m²K | The same |
 | Radiation | 0.9 of a black body | Handbook: hard anodised metal, rubber |
 | Behind the eyecups | Nothing | The wearer's face is there, and it is warm |
+| The sun, in six more cases | 1,120 W/m², of which black takes up 0.9 | Method 505.7 of MIL-STD-810H, noon of the hot dry day, as [the US Army's TOP 01-2-826](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf) gives it; handbook |
 
 Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outside. Narrower gaps, such as the one between pods and housing, hold still air.
 
@@ -54,7 +56,9 @@ Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outsi
 - **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.5 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
 - **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.6 °C of warming make a screen of 74 °C.
-- **It leaves out** the sun, which can add *10 to 20 °C* to anything black, and the helmet mount, which takes a little heat away.
+- **The sun** stands above and behind the wearer, where it lights the largest face, *85 cm²*, and puts *8.6 W* into the goggle: that adds *11 to 14 °C* in a light wind and *14 to 23* in still air. Flipped up under a sun overhead it is as much. The
+  sky's own light and what the ground throws back are in those 1,120 W/m². [What it means](../../docs/toughness.md#in-the-sun).
+- **It leaves out** the helmet mount, which takes a little heat away.
 - **The boards go by it.** Their own calculations, `hw/<board>/<board>.pads.toml` with [`padheat.py`](../../hw/tools/padheat.py), start from the warmth of housing, pods and camera cells found here and look
   at every part: the image sensor's warmest solder joints come to *84 °C* there, where this one has *79 °C* for the sensor as a whole. After a change here, change those files and run them again.
 - **A heater in the machined housing replaces it:** 9.3 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).

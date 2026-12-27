@@ -218,6 +218,37 @@ What limits the goggle are its large parts, not the metal. All 149 part numbers 
 
 <div class="new"></div>
 
+## In the sun
+
+<div class="split w57">
+<div>
+
+At noon of a desert's hottest day the sun puts 8.6 W into the black goggle, nearly as much as its own electronics do.
+
+**Switched off it bears that,** with screens of 70 °C. Switched on they would come to 90, and they may not even be stored above 80. So it says TOO HOT and goes dark by itself before that (D-134). By night it works on in air of 49 °C.
+
+**The cameras may look into the sun,** and so may the thermal core.
+
+**An eyepiece may not.** It works backwards too, and draws a small, bright picture of the sun on its screen. That is how cameras lose their viewfinders, and VR headsets their screens, in less than a minute.
+
+Ours doesn't burn. A folded lens lets only a tenth of the light through, and the silicon under the screen spreads the heat. But light ages such a screen: after some days with the sun on it a line stays in the picture.
+
+**So by day two soft caps close the eyepieces** (D-133), as is done on an AN/PVS-31A, or the goggle lies with them turned down.
+
+</div>
+<div>
+
+{{ fig("docs/assets/img/optics-sun.png", "The sun's rays go through the folded lens onto the screen, and what lands there. Calculated with the custom lens at its worst place.", 5.6) }}
+
+So many degrees above the air, once everything is warm:
+
+{{ page_table("docs/toughness.md", "In the sun", cls="tight metal") }}
+
+</div>
+</div>
+
+<div class="new"></div>
+
 ## When a battery cell fails
 
 {{ fig("docs/assets/img/cell-fails.svg", "How high the pressure in the battery's case gets when a cell fails, and how hot the cell beside it. Today's case in grey, the next version's in blue. Calculated from what others have measured with such cells, not tested.", height=2.75) }}

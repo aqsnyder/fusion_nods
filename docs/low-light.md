@@ -48,6 +48,8 @@ the last word is Aaron's, after [a night outside](evening.md) with both. No f/1.
 - **The FPGA takes either** (D-98). The goggle's data say which lenses it has, and from that follows how many rows the cameras read and the screens show ([picture path](picture-path.md#which-lens-fits)).
 - **Three of each,** to find [the two that draw most alike](evening.md#which-two-belong-together). The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
 - **The goggle grows round it.** Both are 30 mm long, as modelled, but their heads are 20 mm wide instead of 18. The cell and the window's cap get 2 mm wider in the next model, once a lens has been measured. There is room for that.
+- **It may look into the sun.** The sun's picture on the sensor is *0.08 mm* wide and *10,000 times* as bright as plain sunlight. But that is no more than *48 mW*, and silicon spreads them: *21 °C* warmer at the spot, *11* with the shorter
+  lens ([calculated](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/README.md#when-the-sun-looks-in)). A black and white sensor has no colour filters that could bleach.
 - **The picture gets darker towards its left and right edge,** and nothing evens that out yet (Q-100).
 
 Heat and cold move the focus, because the metal round a lens [grows more than its glass](https://www.edmundoptics.co.uk/resources/application-notes/optics/an-introduction-to-passive-athermalization/).
