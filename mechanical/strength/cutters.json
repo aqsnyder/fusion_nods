@@ -319,72 +319,72 @@
   },
   "FN-131": {
    "name": "Battery tray",
-   "cm2": 357.3,
-   "usual": 95.18,
-   "drill": 0.2,
-   "tilted": 1.88,
-   "long": 2.42,
-   "very_long": 0.14,
-   "groove": 0.06,
-   "nothing": 0.13,
+   "cm2": 361.6,
+   "usual": 94.7,
+   "drill": 0.19,
+   "tilted": 2.02,
+   "long": 2.78,
+   "very_long": 0.13,
+   "groove": 0.07,
+   "nothing": 0.1,
    "stays": [
     {
      "at": [
-      -37.7,
-      -210.0,
-      5.7
+      34.0,
+      -209.9,
+      -4.4
      ],
-     "mm3": 1.26,
+     "mm3": 0.38,
      "touches": []
     },
     {
      "at": [
-      37.7,
-      -210.0,
-      5.7
+      30.9,
+      -212.1,
+      2.5
      ],
-     "mm3": 1.26,
+     "mm3": 0.3,
      "touches": []
     },
     {
      "at": [
-      35.8,
-      -209.6,
-      -4.3
+      -34.2,
+      -209.7,
+      10.0
      ],
-     "mm3": 0.26,
+     "mm3": 0.3,
      "touches": []
     },
     {
      "at": [
-      -40.1,
+      30.9,
+      -212.1,
+      5.2
+     ],
+     "mm3": 0.15,
+     "touches": []
+    },
+    {
+     "at": [
+      -40.9,
       -210.8,
       -5.1
      ],
      "mm3": 0.12,
-     "touches": []
-    },
-    {
-     "at": [
-      16.2,
-      -213.6,
-      -4.6
-     ],
-     "mm3": 0.08,
      "touches": []
     }
    ]
   },
   "FN-132": {
    "name": "Battery lid",
-   "cm2": 254.4,
-   "usual": 99.37,
+   "cm2": 257.3,
+   "usual": 99.29,
    "drill": 0.0,
-   "tilted": 0.28,
-   "long": 0.21,
-   "very_long": 0.06,
+   "tilted": 0.34,
+   "long": 0.24,
+   "very_long": 0.05,
    "groove": 0.01,
-   "nothing": 0.07,
+   "nothing": 0.06,
    "stays": [
     {
      "at": [
@@ -464,6 +464,18 @@
    "very_long": 0.0,
    "groove": 0.0,
    "nothing": 0.02,
+   "stays": []
+  },
+  "FN-144": {
+   "name": "Blow-out plate",
+   "cm2": 12.1,
+   "usual": 99.99,
+   "drill": 0.0,
+   "tilted": 0.0,
+   "long": 0.0,
+   "very_long": 0.0,
+   "groove": 0.0,
+   "nothing": 0.01,
    "stays": []
   }
  },

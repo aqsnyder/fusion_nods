@@ -41,7 +41,7 @@ SIZE = 2.0                  # mm: the elements. The pulls change by 2 % with fin
 
 # How tight: N m
 TURN = {("M1.6", ORDINARY): 0.06, ("M2", ORDINARY): 0.12, ("M2.5", ORDINARY): 0.24, ("No. 4-40", ORDINARY): 0.3,
-        ("M2.5", TITANIUM): 0.45, ("M3", TITANIUM): 0.45, ("No. 4-40", A286): 0.45}
+        ("M2", TITANIUM): 0.12, ("M2.5", TITANIUM): 0.45, ("M3", TITANIUM): 0.45, ("No. 4-40", A286): 0.45}
 
 # What is held: thread, head, metal, how many screws. Today's parts list asks for ordinary screws everywhere
 TODAY = {
@@ -60,7 +60,9 @@ NEXT = {
     "Pod carrier, front screws": ("M2.5", "countersunk", TITANIUM, 2),
     "Mount bridge": ("M2.5", "low", TITANIUM, 4),
     "Mount shoe": ("No. 4-40", "socket", A286, 4),
+    "Battery lid": ("M2", "socket", TITANIUM, 7),
 }
+GAS = {"next": 0.35}        # MPa in the battery's case while a cell fails, by ../heat/cell.py. Today's lid flies off whatever holds it
 JOINTS = {"today": TODAY, "next": NEXT | {name: q for name, q in TODAY.items() if name not in NEXT and name != "Pod carrier"}}
 COVERS = {"rear cover": (0, -1, 0), "bottom cover": (0, 0, 1), "button lid": (-1, 0, 0), "pod cover": (0, 1, 0), "battery lid": (0, 1, 0)}       # how their screws pull them: x left, back, up
 
@@ -214,7 +216,7 @@ def mount(when, *ways):
 
 
 def covers(when, *names):
-    """What the air inside does to the covers' screws in an aircraft's hold."""
+    """What the air inside does to the covers' screws in an aircraft's hold, and the gas of a failing cell to those of the battery's lid."""
     out = {}
     for name in names:
         space = strength.unit(strength.PARTS[name][1])
@@ -222,14 +224,15 @@ def covers(when, *names):
         rests, reach = strength.PARTS[name][-1], strength.reaching(beside, space, strength.PARTS[name][-1][0])
         screws = [reach[beside.number[reach] == n] for n in np.unique(beside.number[reach])]
         joints = [next(k for k in JOINTS[when] if k.lower().startswith(name) and k.endswith("sealing screws") == beside.name[s[0]].startswith("Sealing")) for s in screws]
-        pull, across = carry(Held(part, beside.rest(*rests), screws, COVERS[name], [shank(JOINTS[when][j]) for j in joints]), part.load(HOLD * one))
-        for joint in sorted(set(joints)):
-            thread, head, metal, _ = JOINTS[when][joint]
-            pick = [j == joint for j in joints]
-            if head != "countersunk":       # what goes across comes from the cover's bending alone, so a flat head slides instead of passing on more than it rubs
-                across = np.minimum(across, RUBS[1] * np.maximum(pull, clamps(thread, head, TURN[thread, metal] * (1 - DRIVER), RUBS[1])[0]))
-            out[joint] = {"aircraft hold": worst(pull[pick], across[pick])}
-            print(f"    {joint}, in an aircraft's hold: {out[joint]['aircraft hold']} N", flush=True)
+        for case, inside in [("aircraft hold", -HOLD)] + [("failing cell", GAS[when])] * (name == "battery lid" and when in GAS):
+            pull, across = carry(Held(part, beside.rest(*rests), screws, COVERS[name], [shank(JOINTS[when][j]) for j in joints]), part.load(-inside * one))
+            for joint in sorted(set(joints)):
+                thread, head, metal, _ = JOINTS[when][joint]
+                pick = [j == joint for j in joints]
+                if head != "countersunk":       # what goes across comes from the cover's bending alone, so a flat head slides instead of passing on more than it rubs
+                    across = np.minimum(across, RUBS[1] * np.maximum(pull, clamps(thread, head, TURN[thread, metal] * (1 - DRIVER), RUBS[1])[0]))
+                out.setdefault(joint, {})[case] = worst(pull[pick], across[pick])
+                print(f"    {joint}, {case}: {out[joint][case]} N", flush=True)
     return out
 
 

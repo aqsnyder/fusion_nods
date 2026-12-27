@@ -480,30 +480,34 @@
     "torn_at": 10.59
    },
    "Battery lid": {
-    "screws": 8,
+    "screws": 7,
     "thread": "M2",
-    "head": "pan",
-    "metal": "stainless steel, class 50",
+    "head": "socket",
+    "metal": "titanium, grade 5",
     "Nm": 0.12,
     "clamps_N": [
      138,
      349
     ],
-    "full": 0.93,
-    "when": "aircraft hold",
-    "pull_N": 272,
-    "across_N": 82,
-    "stretches_N": 435,
-    "tears_N": 1035,
-    "times": 1.42,
-    "torn_at": 3.37
+    "full": 0.24,
+    "when": "failing cell",
+    "pull_N": 1090,
+    "across_N": 327,
+    "stretches_N": 1714,
+    "tears_N": 1853,
+    "times": 1.4,
+    "torn_at": 1.51
    }
   },
   "loads": {
    "Battery lid": {
     "aircraft hold": [
-     272,
-     82
+     257,
+     77
+    ],
+    "failing cell": [
+     1090,
+     327
     ]
    },
    "Pod carrier, front screws": {

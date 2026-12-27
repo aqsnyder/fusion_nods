@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/requirements.md#Toughness", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/requirements.md#Toughness", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -26,7 +26,7 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 
 **A small port** in the bottom cover lets the closed goggle be pumped out, watched for leaks and filled with dry nitrogen, so that nothing fogs up inside when it goes from the warmth into the cold.
 
-**The battery case has a valve** that lets the gas of a failing cell out and no water in.
+**The battery case has a valve** that lets air out, high up or in the heat, and no water in.
 
 </div>
 
@@ -68,7 +68,7 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 **The drawing looked right.** It asks for the proper corner, but a machine shop cuts by the 3D file. And the older search only looked for gaps wider than 0.6 mm.
 
-**Where there is no ring, salt water creeps in:** along each thread, under each screw's head. The next version stays dry inside even so. Outside, the water reaches 54 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
+**Where there is no ring, salt water creeps in:** along each thread, under each screw's head. The next version stays dry inside even so. Outside, the water reaches 53 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
 
 **So nothing stays empty out there.** Screws are set in glue up to their heads, threads that are opened again are filled with grease, and bare metal lies only behind a seal.
 
@@ -215,6 +215,37 @@ The whole outside of the goggle gets rid of the heat. So many degrees above the 
 What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor. Four of them, on the main board, would still get warmer than that on the hottest day. The next two pages say more.
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
+
+<div class="new"></div>
+
+## When a battery cell fails
+
+{{ fig("docs/assets/img/cell-fails.svg", "How high the pressure in the battery's case gets when a cell fails, and how hot the cell beside it. Today's case in grey, the next version's in blue. Calculated from what others have measured with such cells, not tested.", height=2.75) }}
+
+<div class="split">
+<div>
+
+Any lithium-ion cell can fail by itself. With good ones that happens to fewer than one in ten million, but these four hang at the back of the head. A full one lets out 12 l of burning gas within a fifth of a second and throws out half its weight as glowing dust.
+
+**Today's case would burst.** Its small valve is made for air. The lid's screws would tear after a hundredth of a second, and the lid would fly off backwards. The cell beside the failed one would get hotter than good cells have borne in NASA's trials.
+
+**The next version lets the gas out.** It pushes two light plates out of the case's upper end, away from the neck, and the case stays whole. Fibre paper between the cells holds back the heat. A narrow neck in the strip to each cell melts like a fuse.
+
+NASA came to much the same with the battery of its spacesuits' helmet lights. In the first one all 45 cells went, one after the other.
+
+</div>
+<div>
+
+**What no case can do:** on the hottest day, at the worst, a second cell still follows after ten seconds. So when the battery hisses, smells or smokes, or when the picture says BATTERY HOT and no sun explains it:
+
+- **Helmet off, at once,** and away from it. Not the pack by hand: within seconds its case is too hot to hold.
+- **Don't breathe the gas.** There is carbon monoxide in it, and hydrogen fluoride. Get out of the car or the room.
+- **Then water on it, a lot.** No blanket and no ice, and nobody touches it for a quarter of an hour.
+
+It charges where nothing round it burns, and not where somebody sleeps. No pack is worn before one like it has been made to fail in a trial (Q-104). Until then a camera battery from a shop runs the goggle (D-132).
+
+</div>
+</div>
 
 <div class="new"></div>
 

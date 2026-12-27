@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 933 732" font-family="sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 933 776" font-family="sans-serif" font-size="14">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="204" y="64" width="126" height="616" fill="#fdeee6"/>
-<rect x="420" y="64" width="225" height="616" fill="#eef4fd"/>
-<path d="M330 64V680" stroke="#666666"/>
-<text x="330" y="699" fill="#666666" text-anchor="middle">0</text>
-<path d="M420 64V680" stroke="#dddddd"/>
-<text x="420" y="699" fill="#666666" text-anchor="middle">10 %</text>
-<path d="M510 64V680" stroke="#dddddd"/>
-<text x="510" y="699" fill="#666666" text-anchor="middle">20 %</text>
-<path d="M600 64V680" stroke="#dddddd"/>
-<text x="600" y="699" fill="#666666" text-anchor="middle">30 %</text>
-<path d="M690 64V680" stroke="#dddddd"/>
-<text x="690" y="699" fill="#666666" text-anchor="middle">40 %</text>
-<text x="267" y="699" fill="#666666" text-anchor="middle">doesn't touch</text>
-<text x="532" y="720" fill="#666666" text-anchor="middle">squeezed by; tinted: what the rings' makers ask for</text>
+<rect x="204" y="64" width="126" height="660" fill="#fdeee6"/>
+<rect x="420" y="64" width="225" height="660" fill="#eef4fd"/>
+<path d="M330 64V724" stroke="#666666"/>
+<text x="330" y="743" fill="#666666" text-anchor="middle">0</text>
+<path d="M420 64V724" stroke="#dddddd"/>
+<text x="420" y="743" fill="#666666" text-anchor="middle">10 %</text>
+<path d="M510 64V724" stroke="#dddddd"/>
+<text x="510" y="743" fill="#666666" text-anchor="middle">20 %</text>
+<path d="M600 64V724" stroke="#dddddd"/>
+<text x="600" y="743" fill="#666666" text-anchor="middle">30 %</text>
+<path d="M690 64V724" stroke="#dddddd"/>
+<text x="690" y="743" fill="#666666" text-anchor="middle">40 %</text>
+<text x="267" y="743" fill="#666666" text-anchor="middle">doesn't touch</text>
+<text x="532" y="764" fill="#666666" text-anchor="middle">squeezed by; tinted: what the rings' makers ask for</text>
 <path d="M330.0 22.0H356.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
 <circle cx="343.0" cy="22.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
 <text x="368" y="27" fill="#666666" text-anchor="start">today</text>
@@ -117,13 +117,18 @@
 <circle cx="555.0" cy="579.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="584" fill="#191919" text-anchor="start">0.04 mm</text>
 <path d="M12 592H924" stroke="#dddddd"/>
-<text x="12" y="619" fill="#191919" text-anchor="start">Charging cap</text>
-<path d="M422.7 614.0H700.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="582.0" cy="614.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="735" y="619" fill="#191919" text-anchor="start">0.05 mm</text>
+<text x="12" y="619" fill="#191919" text-anchor="start">Blow-out plate</text>
+<path d="M409.2 614.0H691.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="571.2" cy="614.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="619" fill="#191919" text-anchor="start">0.04 mm</text>
 <path d="M12 636H924" stroke="#dddddd"/>
-<text x="12" y="663" fill="#191919" text-anchor="start">Cable boot</text>
-<path d="M408.3 658.0H672.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="560.4" cy="658.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="735" y="663" fill="#191919" text-anchor="start">0.03 mm</text>
+<text x="12" y="663" fill="#191919" text-anchor="start">Charging cap</text>
+<path d="M422.7 658.0H700.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="582.0" cy="658.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="663" fill="#191919" text-anchor="start">0.05 mm</text>
+<path d="M12 680H924" stroke="#dddddd"/>
+<text x="12" y="707" fill="#191919" text-anchor="start">Cable boot</text>
+<path d="M408.3 702.0H672.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="560.4" cy="702.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735" y="707" fill="#191919" text-anchor="start">0.03 mm</text>
 </svg>

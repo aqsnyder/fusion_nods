@@ -80,6 +80,7 @@ machined aluminium instead of printed (D-41), and flexes and light boards were a
 | SiOnyx XRB-1350-S65, the core with a 65° lens | To be quoted | Asked 2026-12-23 (Q-89) | The one to test (D-81). -40 to +65 °C |
 | SiOnyx XRB-1350 and XRB-1350S, the bare cores | Not published here | Quoted by SiOnyx 2026-12-15 | Sold direct, EAR99. -40 to +65 and -20 to +55 °C. Each would need a C-mount lens, EUR 419 list, that is too heavy for the goggle |
 | Torque screwdriver, 0.04 to 0.46 N·m | £157 | [V] [RS](https://uk.rs-online.com/web/p/torque-screwdrivers/2805868) | A tool, needed before the first goggle is put together ([why](mechanical.md#how-tight-is-each-screw-turned)). Three settings: any other that reaches 0.06, 0.12 and 0.45 does as well |
+| A second battery pack, to make it fail | *$350-850* | [E]: tray and lid cut together with the first ones, four cells at $9.99, a heating wire, thermocouples | Before anyone wears a pack ([why](power.md#if-a-cell-fails), Q-104). What a test house asks for doing it is not known |
 | SiOnyx XRB-PDK development kit | Not published here | Quoted by SiOnyx 2026-12-15 | USB-C to a PC at 60 fps; MIPI breakout |
 
 An option moves into `bom/parts.csv` when Aaron decides to buy it. SiOnyx's camera is D-21 and D-81.

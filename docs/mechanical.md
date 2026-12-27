@@ -47,7 +47,7 @@ part numbers, or who can make it:
 | Display pod, two alike | Machined body and cover. The screen sits on a carrier, in heat paste. The three lenses sit in a cell that turns in an M37 x 0.75 thread to focus, with an O-ring behind it. A set screw on a nylon pellet gives the slide its drag |
 | Covers | Rear, bottom and pods 1.2 mm, buttons 1.8 mm. Each plugs into its opening with a rim that carries an O-ring; the screws stand outside the ring |
 | Lens flaps | Nylon, one before each camera: the right one with a 1.5 mm hole for [iron sights](aiming.md#iron-sights-and-the-flaps), the left one with a [near lens](low-light.md#close-work) for hands and maps (D-83). Either fits either side. They turn on shoulder screws, a spring holds them where they are put, and open they lie flat over the housing's front |
-| Battery pack | Tray and lid milled from 6061, bent along the helmet. Four 21700 cells, board E, a USB-C socket under a screw cap, a valve that lets gas out. Hook and loop holds it on the helmet |
+| Battery pack | Tray and lid milled from 6061, bent along the helmet. Four 21700 cells, board E, a USB-C socket under a screw cap, a valve that lets air out. Hook and loop holds it on the helmet |
 | Helmet mount | Wilcox G24 on an Ops-Core FAST SF, size L (D-27), through a bought dovetail shoe on the bridge |
 
 | Result | |
@@ -220,7 +220,7 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 | The four eye-spacing pins and the two dowels, in the pod carrier | [Loctite 641](https://www.silmid.com/Documents/Brochures/Loctite%20Retaining%20Compounds%202022%20(1).pdf) | Made for parts that come out again: *about 300 N* push a pin out |
 | Every screw but the drag screw | Loctite 222 on a screw wiped with its activator, SF 7649 or 7240, as described [below](#how-tight-is-each-screw-turned) | A screwdriver still opens it. Without the activator it sets slowly on stainless steel, titanium and chem-filmed aluminium. It fills the whole thread, and [keeps salt water out of it](toughness.md#where-salt-water-gets-to) (D-129) |
 | O-rings, and every thread that is opened again: eyepieces, caps, the cameras' ring nuts, the thermal window's ring. The pins in the pods, the dowels in the housing | [Krytox GPL 203](https://cdn.shopify.com/s/files/1/0519/4733/9937/files/Chemours_Krytox_Typical_Properties_Greases.pdf), a PFPE grease | Soft down to -60 °C. The usual GPL 205 only to -36 |
-| The battery's cells, from the model's next version on (D-117) | DOWSIL 3145 again, a bead along each cell in its saddle, and [silicone foam](https://www.stockwell.com/data-sheets/ht-800.pdf) 3.2 mm thick, squeezed to 2.1, between their upper ends and the case | Until then nothing holds them lengthwise. The foam bears -55 to 200 °C and doesn't feed a fire (UL 94 V-0) |
+| The battery's cells, from the model's next version on (D-117) | DOWSIL 3145 again, a bead along each cell in its saddle, and three short pieces of firm [silicone foam](https://rogerscorp.com/elastomeric-material-solutions/bisco-silicones/bisco-ht-820-firm-silicone-foam), 3.2 mm thick, squeezed to 2, between their upper ends and the case, beside the way out for a [failing cell's gas](power.md#if-a-cell-fails) | Until then nothing holds them lengthwise. The foam bears -55 to 200 °C and doesn't feed a fire (UL 94 V-0) |
 | The FPGA and the memory, once the main board has proven itself | [Zymet UA-2605](https://www.ibselectronics.biz/datasheet/UA-2605.pdf) along their edges, cured at 130 °C | Makes a chip bear [about ten times as many falls](https://core.ac.uk/download/19159986.pdf). It stays hard up to 134 °C: a glue that softens at 30 °C [shortens the joints' life](https://nepp.nasa.gov/files/23820/12_139_JPL_Ghaffarian_BOK%20Underfill%20Optimization%20for%20FPGA%20Package%20Assembly%20jpl%20pub%2012_13%20rec%209_29_12.pdf) in heat and cold. A chip still comes off at 130 to 180 °C |
 
 - **Grease comes last.** What it has touched takes no glue any more.
@@ -292,7 +292,7 @@ A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/s
 | Pod carrier, both eyepieces hang on it | Four M2.5, countersunk | *1,540 N*, in a knock of 500 g back and up | *710 N*. Its head tears off at *1,360* | Titanium. Behind two M3: *1,400 of 4,160 N*. In front two M2.5: *590 of 2,430* |
 | Mount shoe, the whole goggle hangs on it | Four No. 4-40, which come with it | *810 N*, the mount stopped dead, 75 g sideways | *820 N* | A286 steel, *2,550 N* |
 | Mount bridge | Four M2.5 | *300 N*, the same | *710 N* | Titanium, *2,430 N* |
-| Battery lid | Eight M2 | *330 N*, in an aircraft's hold, if the pack's valve doesn't open | *440 N* | The same |
+| Battery lid | Eight M2 | *330 N*, in an aircraft's hold, if the pack's valve doesn't open | *440 N* | Seven, titanium: *1,200 of 1,710 N*, while [a cell fails](power.md#if-a-cell-fails) (D-131) |
 | Rear cover | Four M1.6, and two M2 that seal by themselves | *110 N* on an M2, the same | *440 N* | The same |
 | Bottom cover, button lid, pod covers | M1.6 and M2 | *95 N* at most, the same | *270 N* or more | The same |
 

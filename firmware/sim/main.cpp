@@ -1290,6 +1290,44 @@ static int cold() {
   return w.finish();
 }
 
+static int pack() {
+  Goggle w;
+  w.light[0] = w.light[1] = 8;
+  auto seen = [&] {                                     // of 40 looks in four seconds
+    int n = 0;
+    for (int i = 0; i < 40; i++) w.run(0.1), n += w.text(312) == "BATTERY HOT";
+    return n;
+  };
+  auto to = [&](double celsius, double seconds) { for (double from = w.battery.celsius, i = 1; i <= seconds; i++) w.battery.celsius = from + (celsius - from) * i / seconds, w.run(1); };
+  w.battery.celsius = -30;
+  w.begin();
+  w.run(3);
+  expect(!seen(), "a battery at -30 degrees: no warning [%s]", w.line().c_str());
+  to(-15, 450);                                         // brought into a warm room: 2 K a minute
+  expect(!battery.hot, "warmer by 15 K in 450 s: none");
+  w.battery.celsius = 40;
+  w.run(3);
+  int n = seen();
+  expect(n > 10 && n < 30, "warmer by 55 K at once: it warns, seen in %d of 40 looks", n);
+  w.run(240);
+  expect(!seen(), "four minutes later at the same 40 degrees: no more");
+  to(59.5, 700);
+  expect(!seen(), "a hot day, slowly to 59.5 degrees: none");
+  w.battery.celsius = 61;
+  w.run(3);
+  expect(seen() > 10, "at 61 degrees it warns");
+  w.press(4, 1.2);                                      // into the settings
+  w.run(0.2);
+  expect(w.text(66) == "LIGHT: FLOOD" && seen() > 10, "in the settings, too [%s]", w.line().c_str());
+  w.battery.celsius = 58;
+  w.run(8);
+  expect(seen() > 10, "at 58 still");
+  w.battery.celsius = 56;
+  w.run(3);
+  expect(!seen(), "at 56 no longer");
+  return w.finish();
+}
+
 static int hot() {
   Goggle w;
   w.fast = Goggle::FASTEST;
@@ -1623,7 +1661,7 @@ static int same() {
 
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"stuck", stuck}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
     {"doze", doze}, {"paints", paints}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else

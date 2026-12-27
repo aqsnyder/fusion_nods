@@ -5,7 +5,7 @@ nav_order: 9
 
 # Power and battery
 
-Reasoning is in section 10.1 of the [study](01-architecture-study.md). Requirements: PWR-1 to PWR-4.
+Reasoning is in section 10.1 of the [study](01-architecture-study.md). Requirements: PWR-1 to PWR-5.
 
 ## Budget
 
@@ -61,8 +61,55 @@ current is not known yet. It hangs on the helmet in the wind, so it gets as cold
 and they may be charged up to 50 °C only, where board E stops at 60 °C.
 
 **The case** is machined from aluminium (D-67): 107 x 108 x 37 mm, curved to the helmet, *419 g* with cells, board E, plug and caps. It is as tight as
-the goggle, 20 m for 2 hours ([toughness](toughness.md)). A one-way valve lets out the gas of a failing cell and lets no water in. The USB-C socket
+the goggle, 20 m for 2 hours ([toughness](toughness.md)). A small one-way valve lets air out, high up or in the heat, and no water in. The USB-C socket
 sits under a screw cap, so charging needs a dry place.
+
+### If a cell fails
+
+Any lithium-ion cell can fail by itself, from a fault in its making, a blow, or a charge in the frost. With good ones that is rare, [fewer than one in ten
+million](https://www.electrochem.org/dl/interface/sum/sum12/sum12_p037_044.pdf). But ours hang at the back of the head, in a closed case. A full one lets out *12 l* of burning gas within *a fifth of a second*,
+throws out half of its weight as glowing dust, and stays hot for minutes. [`cell.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md#when-a-cell-of-the-battery-fails) follows the gas and the heat through the
+pack. It is worked out from what others have measured with such cells. Nobody has tried ours (Q-104). NASA [met the same](https://ntrs.nasa.gov/api/citations/20150003488/downloads/20150003488.pdf) with the battery
+of its spacesuits' helmet lights: as first built, all 45 cells went within half an hour, one after the other, until each got a way out for its gas, more room, and mica round it.
+
+| | Today's model | Its next version |
+|---|---|---|
+| Way out for the gas | The small valve, *15 mm²* | Two light plates above the cells, *490 mm²* (D-131) |
+| Pressure in the case | At *10 bar*, after *a hundredth of a second*, the lid's screws tear. The lid flies off backwards at *45 m/s* | *3.0 to 3.5 bar*, and the case keeps its shape. *8* if both plates stick: then the lid bends for good, but stays on |
+| The cell beside it, at its hottest place | *155 °C*. Good cells have [borne 133](https://ntrs.nasa.gov/api/citations/20180004170/downloads/20180004170.pdf) | *123 °C* |
+| The same at the worst: on the hottest day, with a cell that keeps as much of its heat as any that was measured | *281 °C* | *227 °C*. From [172](https://www.wichita.edu/industry_and_defense/NIAR/Documents/KART-Battery-Thermal-Runaway-and-Safety-Dataset.pdf) on such cells go by themselves, so a second one follows after *ten seconds* |
+
+![Two diagrams. Left the highest pressure in the pack's case against the size of its opening: 40 to 120 bar with today's small valve, 3 to 3.5 with the plates of the next version. Right how hot the cell beside the failed one gets in a quarter of an hour, today and in the next version, as a rule and at the worst](assets/img/cell-fails.svg)
+
+{: .important }
+**No cell goes into a case like today's.** What the next version of the model has instead: all four cells stand with their vents up, and right above them two plates of 1.4 g close the case's upper end. A push of *2 bar* lets them go, upwards
+and away from the neck. In each gap between the cells, 1.1 mm wide, lies a strip of fibre paper. Mica paper round each can keeps one that has torn from touching the case. And the nickel strip to each cell has a neck of 0.5 x 0.2 mm: the
+cell that shares a strip with the failed one would feed its short circuit with *160 A* and go as well after *26 s*, but the neck melts after *a hundredth of a second*.
+
+**What no case can do.** At the worst the heat of one cell brings all four to *160 °C*, whatever lies between them. Then the others go too, a little later. So when the pack hisses, smells or smokes, or when the line in the
+picture says [BATTERY HOT](firmware.md#what-it-does-by-itself) and no sun explains it (its sensor sits on one of the four cells, so nose and ears may be quicker):
+
+- **Helmet off, at once, and away from it.** Not the pack by hand: after five seconds its case has *80 °C*, at the worst *170*.
+- **Don't breathe the gas.** One cell gives *2 l* of carbon monoxide and [*0.4 to 3.6 g*](https://pmc.ncbi.nlm.nih.gov/articles/PMC5577247) of hydrogen fluoride. In a closed car that is many times what endangers life. Get out and leave its doors open.
+- **Then water on it, a lot,** and into the openings. Only that cools the other cells enough, [as the FAA tells aircraft crews](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-80B.pdf). No blanket, no ice, and nobody touches it for a quarter of an hour.
+
+While it charges, its upper end stays free, and it lies on something that doesn't burn, not where somebody sleeps. No cover of cloth goes over that end.
+
+### A battery from a shop
+
+**Our own pack stays at home when its wearer flies.** Each lithium battery that a passenger carries has to be of a type that [passed the tests of the United Nations](https://www.law.cornell.edu/cfr/text/49/175.10), and a pack made at home has
+not, even with cells that did. Nor should anybody wear ours before one like it has been made to fail (Q-104). Until then, and for the journey, the goggle runs on a camera battery (D-132):
+
+| | Camera battery, [NP-F750](https://www.nitecore.com/product/np-f750) | Five lithium AA cells |
+|---|---|---|
+| Voltage | Two lithium-ion cells in series, as in our pack. The goggle takes it as it is | *6 to 7 V* at work, 9 when new. Four cells would give *5.6*, and at 5.8 the goggle stops |
+| Weight | 194 g | 75 g, and a case |
+| The goggle runs | *4.0 to 5.6 h* on 38 Wh | *2 to 3 h*, then five new ones |
+| In the cold | Made for -10 °C and warmer | They give little at so high a current, *0.9 to 1.5 A*. In trials it was [7 to 46 %](https://patents.justia.com/patent/7722988) of their charge at -40 °C and 0.2 A, by their electrolyte, and [a quarter at most](https://patents.google.com/patent/US20060046153A1/en) at -20 °C and 1 A |
+| On an airliner | Up to 100 Wh each. Spare ones in the cabin, their contacts covered | Up to 2 g of lithium in each, and the same |
+
+An AN/PVS-31A does run on such AA cells in the frost, because it needs only *0.3 W*. The camera battery slides onto a plate behind the helmet, with the pack's socket and a fuse of 3 A. Rain and frost are not for it. It has no gauge, so the goggle
+guesses the charge from its voltage and shows no hours.
 
 ### Board E
 

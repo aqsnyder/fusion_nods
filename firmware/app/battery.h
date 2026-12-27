@@ -8,6 +8,7 @@ struct battery {
     float share;                                /* 0 to 1 */
     int minutes;                                /* that it lasts if the goggle goes on as it does now; -1: not known */
     bool low, empty;                            /* time to warn; time to switch off */
+    bool hot;                                   /* its cells are too hot, or get warmer faster than use, sun or a warm room make them: one of them may be failing */
     bool usb;                                   /* there is none, it runs from USB on the bench */
 };
 extern struct battery battery;

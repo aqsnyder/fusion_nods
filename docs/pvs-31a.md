@@ -36,6 +36,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Finish | Matte black, corrosion resistant | Hard anodised black, the screws' heads too are black, sapphire windows | **Met** |
 | Off when stowed, back on when flipped down | By itself | By itself: dark *0.7 s* after the flip up begins, a picture *0.24 s* after the flip down does ([how](firmware.md#what-it-does-by-itself)) | **Met** |
 | Low battery warning | A light, at least 10 minutes before | Hours left, always in the picture below the middle, from the pack's gauge. For the last 30 minutes the battery's sign blinks | **Met** |
+| A battery cell that fails | AA cells, for which the US Navy asks [no test](https://railroads.dot.gov/sites/fra.dot.gov/files/2023-06/Safety%20Testing%20of%20Lithium-Ion%20Batteries%20for%20Military%20Applications.pdf) | Four large cells at the back of the head. The [next version's case](power.md#if-a-cell-fails) is made for it | Not met until tested (Q-104) |
 | Used with one eye | One side turns out of the way | No: both pods stay down | Not met |
 | Helmet mount | Dovetail | The same dovetail, for the Wilcox G24 | **Met** |
 | Delay of the picture | None | *Under 5 ms*, heat *8 to 10 ms* | Not met; too short to notice |

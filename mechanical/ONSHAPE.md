@@ -213,7 +213,15 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
     The pocket beside it begins at 72.35. In the chambers of FN-126 and FN-131 only the floor round the socket is bare, not what lies under the ring nut outside.
   - Pod carrier FN-125: its dowel holes 2.010 +0.008/0, for pins that are glued in. The plate that it is cut from lies flat, its thickness up and down, and so does that of FN-126.
   - Drawings: the hard coat is sealed after dyeing.
-  - Parts list: FN-326, FN-333 and FN-342 of A4 steel, and no black oxide on any screw.
+  - Parts list: FN-326 and FN-342 of A4 steel, and no black oxide on any screw.
+- **A way out for the gas of a failing cell** (D-131, [why](../docs/power.md#if-a-cell-fails)). All sizes in mm, in the pack's own frame, x to the wearer's right:
+  - All four cells stand with their vents up, at x ±11.35 and ±33.6, so that 1.1 is left between the largest of them. The case gets 1.6 wider for it, the lid's O-ring FN-360 108 x 1. Seven screws hold the lid,
+    FN-333, M2 x 6 with cylinder heads, of titanium: the gas pulls on them with up to 1,200 N, and ordinary ones stretch at 440.
+  - Above the cells the tray's end wall has two openings of 36.9 x 10.5 with corners of R4.2, from 4.3 to 41.2 on either side of the middle, each closed by a plate FN-144 of 36.84 x 10.44, 2.65 thick and hollowed to 0.9 from inside. It carries an O-ring
+    26 x 1, FN-373, and rests on a frame with two windows of 15.5 and 16.0 x 8.1, a bar of 3 between them. Two drops of DOWSIL 3145 keep it from rattling out. Nothing may stand before it.
+  - FN-375, fibre paper of 1 mm, 13.4 x 69, in each of the three gaps. FN-374, mica paper of 0.1 round each cell and a disc over its vent, cut crosswise so that it can't lie on a window. FN-365 of mica in place of fish paper.
+    The strips FN-317 above the cells have a neck of 0.5 x 0.2 on the way to each.
+  - Then [`cell.py`](heat/cell.py) runs again. At its top stand the sizes that it can't read from the 3D file: valve, neck, the lid with its screws, and the pressure at which the metal stays bent.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

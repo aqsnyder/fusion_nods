@@ -33,7 +33,7 @@ LONG = (3, 0.20), (6, 0.24), (10, 0.29)                     # up to this nominal
 DRILL, PLATE = 0.1, 0.05                                    # how much shallower a hole, and how much thinner the clamped part may be: our drawings
 BOARDS = {"Main board": "main-board", "Screens and their boards": "display-board", "Button board": "ui-board", "Battery board": "battery-board", "Camera boards": "sensor-board"}
 STEEL, TITANIUM, SHEAR = 500, 895, 207                      # MPa: stainless steel of class 50 and titanium of grade 5 tear, aluminium 6061-T6 shears off
-STRONG = "Pod carrier", "Pod carrier, rear screws", "Mount bridge"       # of titanium in the model's next version (tight.py)
+STRONG = "Pod carrier", "Pod carrier, rear screws", "Mount bridge", "Battery lid"       # of titanium in the model's next version (tight.py)
 AHEAD = 6.0                                                 # mm: farther than this a tip is in the open
 FAR = 3.0                                                   # mm: with more room than this a row isn't worth its place in the picture
 
@@ -54,7 +54,7 @@ PLACES = (
     ("Screw M1.6 x 3, pan head", "Sensor housing", "Button board"),
     ("Screw M2 x ?, *", "Sensor housing", "Main board"),
     ("Screw M1.6 x 4, pan head", "Camera cell", "Camera boards"),
-    ("Screw M2 x [68], pan head", "Battery tray", "Battery lid"),
+    ("Screw M2 x [68], *", "Battery tray", "Battery lid"),
     ("Screw M* x [45], *", "Battery tray", "Battery board"),
 )
 

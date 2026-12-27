@@ -422,6 +422,33 @@
    "later_mm": 0.027,
    "measured_percent": 9.6
   },
+  "Blow-out plate": {
+   "ring": "FN-373",
+   "count": 2,
+   "stretch_percent": 1.8,
+   "room_mm": [
+    0.635,
+    0.72,
+    0.825
+   ],
+   "squeezed_percent": [
+    40.2,
+    26.8,
+    8.8
+   ],
+   "push_N_mm": [
+    3.1,
+    1.04,
+    0.16
+   ],
+   "filled_percent": [
+    100,
+    73,
+    52
+   ],
+   "later_mm": 0.038,
+   "measured_percent": 11.7
+  },
   "Lens cell": {
    "ring": "FN-345",
    "count": 2,
@@ -613,7 +640,7 @@
   "no_touch_percent": 0.0,
   "under_5_percent": 0.0,
   "under_10_percent": 0.0,
-  "median_percent": 16.1
+  "median_percent": 15.9
  },
  "wall_mm_for_1_N_mm": {
   "Pod cover": 0.018,

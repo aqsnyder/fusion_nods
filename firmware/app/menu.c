@@ -179,8 +179,9 @@ static void compose(struct line *l) {
         if (l->battery) add_time(l->part[0].text);
         if (tells) add_number(add(l->part[1].text, "BRIGHT "), within(keep.bright, 0, most) + 1);
         else add(l->part[1].text, aims ? "AIM" : mode_text[keep.mode]);
-        add_warning(l->part[2].text);
+        if (!battery.hot) add_warning(l->part[2].text);
     }
+    if (battery.hot && port_now() >> 19 & 1) add(l->part[2].text, "BATTERY HOT");          /* before all others, and while something is set, too */
 }
 
 void menu_poll(void) {

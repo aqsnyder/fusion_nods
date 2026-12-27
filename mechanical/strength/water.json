@@ -1352,12 +1352,12 @@
    },
    {
     "unit": "pack",
-    "ring": "O-ring 107 x 1, battery lid",
+    "ring": "O-ring 108 x 1, battery lid",
     "between": "walls",
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     40.7,
+     41.5,
      -228.0,
      86.0
     ]
@@ -1376,12 +1376,36 @@
    },
    {
     "unit": "pack",
+    "ring": "O-ring 26 x 1, blow-out plate",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     -6.6,
+     -217.9,
+     89.5
+    ]
+   },
+   {
+    "unit": "pack",
+    "ring": "O-ring 26 x 1, blow-out plate",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     6.6,
+     -217.9,
+     89.5
+    ]
+   },
+   {
+    "unit": "pack",
     "ring": "O-ring 12 x 1, socket chamber",
     "between": "walls",
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     -53.3,
+     -54.1,
      -205.3,
      -0.0
     ]
@@ -2050,22 +2074,23 @@
   "Battery pack": {
    "dry": true,
    "washes": {
-    "Battery tray": 19750,
-    "Battery lid": 11837,
+    "Battery tray": 19656,
+    "Battery lid": 11956,
     "Battery plug, moulded sleeve": 1249,
-    "Charging cap, battery pack": 1023,
+    "Charging cap, battery pack": 1026,
     "Battery plug": 856,
-    "Vent cover": 456,
+    "Vent cover": 454,
+    "Blow-out plate": 784,
     "Ring nut of the battery socket": 378,
     "Socket chamber cap": 308,
     "Battery socket of the pack, 4 female contacts": 203,
-    "Screw M2 x 6, pan head": 495
+    "Screw M2 x 6, cylinder head": 460
    },
    "creeps between": [
     [
      "Battery tray",
      "Battery lid",
-     503
+     472
     ],
     [
      "Battery tray",
@@ -2090,46 +2115,51 @@
     [
      "Battery lid",
      "Vent cover",
-     52
+     54
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Blow-out plate",
+     34
+    ],
+    [
+     "Battery tray",
+     "Blow-out plate",
+     34
+    ],
+    [
+     "Battery tray",
+     "Screw M2 x 6, cylinder head",
      22
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Screw M2 x 6, cylinder head",
      21
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Screw M2 x 6, cylinder head",
      21
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Screw M2 x 6, cylinder head",
      15
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Screw M2 x 6, cylinder head",
      15
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Screw M2 x 6, cylinder head",
      15
     ],
     [
      "Battery tray",
-     "Screw M2 x 6, pan head",
-     15
-    ],
-    [
-     "Battery tray",
-     "Screw M2 x 6, pan head",
+     "Screw M2 x 6, cylinder head",
      15
     ],
     [
@@ -2139,43 +2169,38 @@
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     8
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     8
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     8
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     7
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     7
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     7
     ],
     [
      "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
-    ],
-    [
-     "Battery lid",
-     "Screw M2 x 6, pan head",
-     9
+     "Screw M2 x 6, cylinder head",
+     7
     ],
     [
      "Battery tray",
@@ -2183,7 +2208,7 @@
      2
     ]
    ],
-   "screws and pins": 8
+   "screws and pins": 7
   }
  }
 }
