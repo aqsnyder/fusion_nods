@@ -177,6 +177,39 @@ In the next version (D-138) the soft eyecup is the ring that one turns. It reach
 **While sand blows,** a piece of a freezer bag goes over the thermal nose, pulled flat and held by a rubber band. Polyethylene of 0.06 mm lets [79 %](https://www.mdpi.com/1996-1073/15/22/8340) of the heat's light through, and the test's largest grain brings *a tenth to a fifth* of the work that tears it.
 The lens flaps lie back, because the near lens in one of them is of plastic. The US Army does the same: in dust and sand its older goggles get a [window that may be scratched](https://ia601500.us.archive.org/28/items/MManuals/UsArmyTm11-5855-262-10-2NightVisionGoggles2000.pdf) before the lens, and nobody holds them into the wind.
 
+## In a radio's waves
+
+A 5 W hand-held radio 0.3 m away may not disturb the picture, nor the goggle the radio (ENV-12). At that distance it makes about 50 V/m, as much as the Army's test RS103 brings onto [equipment on the ground](https://apps.dtic.mil/sti/pdfs/AD1065509.pdf). A
+[program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/radio/README.md) lets such waves run against the goggle on its helmet, with battery cable, pack and head, from 30 to 960 MHz and from 26 directions.
+
+*Found on 2026-12-27: the metal keeps the waves out well, but each eyepiece closes a ring that resonates.* It hangs on its pins, and hard coats lie between them and the housing: under the pod carrier, and from the next version on in the pins' holes too. To radio waves a coat is a capacitor. The
+other way from eyepiece to housing leads along the thirty shields of the screen's cable. Together they are a tuned circuit. To which frequency it is tuned depends on hundredths of a millimetre, and the Army's radios, aircraft and radio amateurs send in that range. The battery cable makes it worse:
+with the pack at its other end the goggle is an antenna that is tuned to about *100 MHz* itself. The head damps it, the more, the nearer the goggle sits to the face. On a table the next version's ring gets *3 times* as much as on the head.
+
+![Current on the shields of a screen's cable in waves of 50 V/m, over their frequency, with and without the foil](assets/img/radio.svg)
+
+| In waves of 50 V/m, the worst direction | Today | Next version | Next version, with the foil |
+|---|---|---|---|
+| The ring resonates at | *50 to 113 MHz* | *70 to 148 MHz* | no more |
+| Current along the cable's shields | *up to 1.6 A* | *up to 1.5 A* | *up to 45 mA* |
+| What it brings to the screens' inputs, of [what they bear](https://www.ti.com/lit/pdf/sllseo9) | *0.2 to 4.4 times* | *0.2 to 4.3 times* | *at most 0.2 times* |
+| The same on a table | *0.2 to 2.6 times* | *0.2 to 15.3 times* | *at most 0.3 times* |
+
+Today's model may be spared by chance, where a screw of the carrier bites through its coat. Otherwise the picture may flicker or tear while somebody close by talks on the wrong channel. The cure is part of the next version (D-139): **magnetic foil round three cables,** 0.1 mm thick and wound three times. It turns the swing into a little warmth, like the
+lump on a monitor's cable. Two strips, 7 mm wide, go round each screen's cable where it lies on the bottom cover, and one of 60 mm round the battery cable between its first two clips on the helmet, under [self-fusing silicone tape](https://www.zoro.com/i/G8512095/). All come from [one sheet for $24](https://www.digikey.com/en/products/detail/tdk/IFF08-100ND300X200/9490983). Those in the goggle weigh 0.3 g. Without the third
+strip *0.6 times* what the inputs bear would be left on a table, too close for a calculation with guesses in it.
+
+- **What gets inside.** Of the 50 V/m *at most 6* are left at the main board and at the boards behind screens and cameras, but *14 to 63* at the faces of the screens: the lenses before them are no obstacle. What a screen bears there, no maker says. Industrial electronics is tested with
+  [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html).
+- **The battery cable** still carries *up to 320 mA* on a table. Its braid lets *at most 55 mV* of that through to the six wires together, which harms nothing.
+- **What the goggle sends.** The ring works the other way round too. A good radio 0.3 m away would hear the edges of the screens' signals *up to 34 dB* above the faintest voice that it still understands, so it would lose stations far away on some channels. With the foil *4 dB* are left. What the
+  Army allows (RE102) lies *4 dB* above the first and *35 dB* above the second. On a table the goggle without foil would send *6 dB* more than the Army allows. The screens' clock near 445 MHz stays *7 to 9 dB* below that, a single line that a
+  radio only meets if it listens just there.
+- **One clock needs an eye:** the ninth harmonic of 27 MHz, on which the thermal core sends its picture, is 243.0 MHz, the distress channel of military aircraft. Its lines run inside the closed housing, and *no more than -114 dBm* get to a radio 0.3 m away.
+
+How it is tried (Q-85): the ring shows on a small [network analyser for $100](https://www.nooelec.com/store/test-equipment/analyzers.html?mode=list) as soon as the first pod hangs on its pins, and with the foil it has to be gone. Then a radio is held beside the finished goggle, once on the head and once on a table. One of 2 W
+[without a licence](https://www.fcc.gov/wireless/bureau-divisions/mobility-division/multi-use-radio-service-murs), such as [this one for $65](https://baofengtech.com/product/murs-v2/), makes the same 50 V/m 0.19 m away.
+
 ## Strength
 
 Finite elements on every machined part that keeps water out or carries a load, from the same files the shop gets
@@ -396,7 +429,7 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 | **Damp creeps in through the rubber.** With today's rings the goggle would fog inside in the cold, one to two weeks after it was closed | Nothing breaks, but it can't be used in the cold until it has been opened | Rings of EPDM, a bead at the buttons and bags of drying agent in the next version ([above](#does-it-fog-inside), D-135) |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
-| **A radio beside the goggle** (ENV-12) | Unknown. By hand, *5 to 15 V/m* of a 5 W radio 0.3 m away may get in through the longest joint. Industrial electronics is tested with [10](https://onlinedocs.microchip.com/g/GUID-52972CAB-8C1D-44E1-99A1-4899C2769960-en-US-2/GUID-ED784367-354B-44A3-AE44-96EF6A22FAB9.html) | A braid round the battery cable, which would be the better antenna, and the ground of the boards joined to the metal [at their screws](boards.md#where-the-boards-ground-meets-the-housing) (D-118). Then a try with a real radio (Q-85) |
+| **A radio beside the goggle.** Each eyepiece's pins and cable are a ring that resonates somewhere between *50 and 150 MHz* | On the wrong channel it brings up to *4.4 times* what the screens' inputs bear: the picture may flicker or tear while somebody close by talks | Magnetic foil round the screens' cables and the battery cable in the next version ([above](#in-a-radios-waves), D-139), a braid round the battery cable, the boards' ground joined to the metal [at their screws](boards.md#where-the-boards-ground-meets-the-housing) (D-118). Then a try with a real radio (Q-85) |
 
 ## How it will be tested
 
@@ -413,7 +446,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
    really is, and after each one the largest capacitors of every board are measured.
 6. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
 7. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
-8. **The finished goggle with the Boson 320** through steps 1, 2 and 4.
+8. **The finished goggle with the Boson 320** through steps 1, 2 and 4, then a [radio beside it](#in-a-radios-waves) (Q-85).
 9. Only then the Boson+.
 
 ## Care

@@ -235,6 +235,11 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - FN-101: a flat under the boss of the drag screw, 4.95 ±0.05 below the top of the lug. The lip turns through under it.
   - FN-378: a disc of wire cloth 15 across, 150 mesh, behind the vent cover FN-138 of the pack.
   - `THREADS` in `model.py` allows the two places where the rubber lies stretched on metal. Then [`sand.py`](strength/sand.py) runs again.
+- **No ring for a radio's waves** (D-139, [why](../docs/toughness.md#in-a-radios-waves)), drawn on 2026-12-27. All sizes in mm:
+  - The loops of both pod cables FN-203 lie 1.6 above the bottom cover in place of 1.25, and each has two straight stretches of 7.2 to 7.6.
+  - Round each stretch goes FN-379, a strip of magnetic foil of 7 x 25, three turns of 0.10 with 0.03 of adhesive each.
+  - A strip of 60 x 49 goes round the battery cable FN-314 between its first two clips on the helmet, under self-fusing silicone tape. `helmet.py` draws it, and the cable lies 1.1 higher there.
+  - Then [`radio.py`](radio/radio.py) runs again, with `--face` and `--inside` too. The holes at its top, `HOLES`, are those of the drawing of FN-101.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

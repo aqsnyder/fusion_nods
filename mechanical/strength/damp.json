@@ -59,7 +59,7 @@
  },
  "next": {
   "Sensor head": {
-   "air, cm3": 57.5,
+   "air, cm3": 57.4,
    "bag, g": 1.0,
    "fluorosilicone": {
     "ways": {
@@ -148,7 +148,7 @@
      "a jungle": 2.44,
      "ENV-7": 8.09
     },
-    "hours without a bag": 17.1,
+    "hours without a bag": 17.0,
     "days with a bag": {
      "a room": 96,
      "a jungle": 33,

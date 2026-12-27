@@ -59,7 +59,8 @@ levels and the battery gauge are 3.3 V and go to the microcontroller; the two li
 
 ### A to D, one cable per eye
 
-Numbers are the pins on board A. On board D count from the other end: 31 minus the number.
+Numbers are the pins on board A. On board D count from the other end: 31 minus the number. In the next version two strips of magnetic foil go round each cable, against [what a radio's waves](toughness.md#in-a-radios-waves) drive
+along its shields (D-139).
 
 | Pins on A | Signal | Notes |
 |---|---|---|

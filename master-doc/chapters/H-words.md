@@ -14,6 +14,8 @@ own_numbers = []
 
 **Calibration.** What is special about one single goggle: how its cameras point, how its lenses bend, which pixels are bad. And finding that out, by photographs through its eyepieces.
 
+**dB, decibel.** A ratio, told in steps. 10 dB less is a tenth of the power, 20 dB less a hundredth.
+
 **Dioptre.** The unit of a lens's strength. The focus range of -4 to +2 replaces most glasses.
 
 **Dowel pin.** A ground steel pin that brings two parts together in the same place every time.
