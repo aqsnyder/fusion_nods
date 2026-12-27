@@ -120,6 +120,7 @@ node draw.mjs --steps                          # one picture for each step of bu
 node draw.mjs --views                          # what the wearer sees through a red dot sight, docs/assets/img/views/
 node draw.mjs --sets                           # the printed goggle, docs/assets/img/try-on/
 node draw.mjs --stands                         # the stand for the first camera, docs/assets/img/bench/
+node draw.mjs --case                           # goggle and battery pack in their case, docs/assets/img/case/. Its foam comes from mechanical/strength/case.py
 node draw.mjs --films                          # the five films and the README's moving picture, docs/assets/video/, about 40 minutes on four cores
 node draw.mjs --films --same                   # does the change show in a film at all? Films that still look the same count as up to date
 node draw.mjs --films --mend                   # after another sentence or two: compares in the same way, then draws only the stretches that look different now, in a minute or two

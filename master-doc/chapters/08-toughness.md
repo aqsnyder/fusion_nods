@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/requirements.md#Toughness", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/mechanical.md#The case it travels in", "docs/requirements.md#Toughness", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -183,7 +183,7 @@ The housing stops within a millisecond. What is inside swings on. Three things a
 
 **The battery's cells** have 2 mm of air at either end. In a hard fall they would strike the battery board. Ledges in the case will carry them, and foam press them onto the lower ones.
 
-**The thermal core** gets up to 3.4 times what its maker tests it with. A lanyard and the hard case are its protection. Four screws into its back will keep it in its place.
+**The thermal core** gets up to 3.4 times what its maker tests it with. A lanyard and the hard case of the next page are its protection. Four screws into its back will keep it in its place.
 
 </div>
 <div>
@@ -194,6 +194,32 @@ The housing stops within a millisecond. What is inside swings on. Three things a
 
 </div>
 </div>
+
+<div class="new"></div>
+
+## In its case
+
+<div class="split w75">
+<div>
+
+{{ fig("docs/assets/img/case.svg", "The case cut open, and what goggle and battery pack feel in each of its 26 falls. Calculated, not measured.") }}
+
+</div>
+<div>
+
+**The standard lets the closed case fall 26 times** from 1.22 m, once onto each face, edge and corner, on steel over concrete. The case stops at once, and what lies in it goes on into the foam.
+
+**So the foam decides.** Usually it is cut to fit all round. In the cold, when it is stiffest, that would stop the goggle with over 400 g. Here it touches only where a push does no harm, and stands 20 mm back everywhere else.
+
+**A small hard case is enough,** for $70 to 100, with foam cut from two sheets ([chapter 13](#c-13)). The hardest fall brings the goggle 130 to 170 g. The weakest screws of today's model stretch at 230.
+
+**The battery pack stands level with what stops it.** An inch higher, and in the heat it would have turned over in its place.
+
+**A cheap trial comes first:** the printed goggle, made as heavy as the real one with coins, falls 26 times with a sensor in it.
+</div>
+</div>
+
+{{ page_table("docs/toughness.md", "In its case", cls="tight") }}
 
 <div class="new"></div>
 

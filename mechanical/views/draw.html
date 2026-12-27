@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>Drawing board for draw.mjs</title>
 <style>body { margin: 0; background: #fff; } canvas, svg { position: absolute; left: 0; top: 0; }</style>
-<canvas id="canvas"></canvas><canvas id="set" hidden></canvas><canvas id="stand" hidden></canvas><svg id="labels"></svg><div id="words"></div>
+<canvas id="canvas"></canvas><canvas id="set" hidden></canvas><canvas id="stand" hidden></canvas><canvas id="case" hidden></canvas><svg id="labels"></svg><div id="words"></div>
 <script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
 <script type="module">
 import { Stage } from '/viewer/stage.js';
@@ -14,6 +14,7 @@ import { FILMS, CAPTION_STYLE, caption, prepareBuild, showStep } from '/viewer/f
 import { throughSight } from './sight.js';
 import { SETS, drawSet } from './tryon.js';
 import { STANDS, drawStand } from './stand.js';
+import { CASES, drawCase } from './case.js';
 const canvas = document.getElementById('canvas'), svg = document.getElementById('labels'), words = document.getElementById('words');
 document.head.append(Object.assign(document.createElement('style'), { textContent: CAPTION_STYLE }));
 const stage = window.stage = new Stage(canvas, { over: 1.5 });
@@ -41,6 +42,9 @@ window.set = (id) => { const own = document.getElementById('set'); canvas.hidden
 // what holds the first camera, likewise
 window.stands = STANDS.map(({ id, title, size }) => ({ id, title, size }));
 window.stand = (id) => { const own = document.getElementById('stand'); canvas.hidden = true; own.hidden = false; words.replaceChildren(); return drawStand(id, own, svg); };
+// goggle and pack in their case, likewise
+window.cases = CASES.map(({ id, title, size }) => ({ id, title, size }));
+window.case = (id) => { const own = document.getElementById('case'); canvas.hidden = true; own.hidden = false; words.replaceChildren(); return drawCase(id, own, svg); };
 // one picture for every step of building
 window.steps = [];
 window.prepareSteps = async (w, h) => {

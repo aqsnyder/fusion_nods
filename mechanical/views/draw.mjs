@@ -7,6 +7,7 @@
 //   node draw.mjs --views              what the wearer sees through a red dot sight, into docs/assets/img/views/
 //   node draw.mjs --sets               the printed goggle to try on, into docs/assets/img/try-on/
 //   node draw.mjs --stands             the printed stand of the first camera, into docs/assets/img/bench/
+//   node draw.mjs --case               goggle and battery pack in the foam of their case, into docs/assets/img/case/
 //   node draw.mjs --films              every animation, into docs/assets/video/ (a few minutes each: several browsers draw side by side)
 //   node draw.mjs --films build cut    only these
 //   node draw.mjs --films --same       after a change that the films may not show, such as another part number: compares one picture in every
@@ -34,6 +35,7 @@ const KINDS = {
   view: { out: path.join(REPO, 'docs/assets/img/views'), ending: 'jpg', sources: ['rifle.glb', '../../mechanical/views/sight.js'] },
   set: { out: path.join(REPO, 'docs/assets/img/try-on'), ending: 'png', sources: ['try-on.glb', 'helmet.glb', 'stage.js', 'labels.js', 'worn.js', '../../mechanical/views/tryon.js'] },
   stand: { out: path.join(REPO, 'docs/assets/img/bench'), ending: 'png', sources: ['camera-stand.glb', 'stage.js', 'labels.js', '../../mechanical/views/stand.js'] },
+  case: { out: path.join(REPO, 'docs/assets/img/case'), ending: 'png', sources: ['case-foam.glb', 'goggle.glb', 'stage.js', 'labels.js', '../../mechanical/views/case.js'] },
   film: { out: path.join(REPO, 'docs/assets/video'), ending: 'mp4', sources: ['goggle.glb', 'helmet.glb', 'stage.js', 'moves.js', 'worn.js', 'films.js', 'build-order.json'] },
 };
 const hash = (kind) => {
@@ -50,7 +52,7 @@ const keep = (kind, id, about) => {
   fs.writeFileSync(record(kind), JSON.stringify(all, null, 1) + '\n');
 };
 
-const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : process.argv.includes('--views') ? 'view' : process.argv.includes('--sets') ? 'set' : process.argv.includes('--stands') ? 'stand' : 'still';
+const names = process.argv.slice(2).filter((a) => !a.startsWith('--')), kind = process.argv.includes('--films') ? 'film' : process.argv.includes('--steps') ? 'step' : process.argv.includes('--views') ? 'view' : process.argv.includes('--sets') ? 'set' : process.argv.includes('--stands') ? 'stand' : process.argv.includes('--case') ? 'case' : 'still';
 if (process.argv.includes('--check')) {
   let bad = 0;
   for (const k of Object.keys(KINDS)) {
@@ -260,7 +262,7 @@ async function mend(q) {
   await finish(q, seconds, `mended in ${since(began)} s`);
 }
 
-const way = kind !== 'film' ? { step, still, set: still, stand: still, view }[kind] : process.argv.includes('--same') ? same : process.argv.includes('--mend') ? mend : film;
+const way = kind !== 'film' ? { step, still, set: still, stand: still, case: still, view }[kind] : process.argv.includes('--same') ? same : process.argv.includes('--mend') ? mend : film;
 for (const q of list) await way(q);
 await Promise.all(browsers.map((b) => b.close())); server.close();
 process.exit(bad ? 1 : 0);

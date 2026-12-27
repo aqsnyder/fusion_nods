@@ -252,6 +252,23 @@ From the model's next version on, a bag of molecular sieve lies in every closed 
 - **The bead round the buttons' cable** belongs to it. It goes into its slot from below, before board A comes in, and after the empty housing has passed its leak test with the button lid on. From then on the pump at the port no longer reaches the buttons' chamber, so the lid stays closed.
   Board F gets its two coats of silicone varnish by brush before it goes in.
 
+## The case it travels in
+
+Goggle and pack have to bear 26 falls in their closed case (ENV-8), and what they feel hangs on [how its foam is cut](toughness.md#in-its-case). So case and foam belong to the goggle like any other part (D-136).
+
+![Goggle and battery pack standing in the foam of their case, seen from the front and above, without the lid](assets/img/case/packed.png)
+
+- **The case:** [Nanuk T20](https://nanuk.com/products/nanuk-t20), opened at the top, 274 x 180 x 229 mm inside, 1.7 kg, watertight with a valve for the air, made for -55 to +70 °C. It costs $70 to 100 [without foam](https://www.bhphotovideo.com/c/product/1822699-REG/nanuk_t20s_000bk_0a0_t20_top_loader_hard.html/overview).
+- **The foam:** closed-cell polyethylene of 2.2 lb per cubic foot, an inch thick. A [sheet of 24 x 27 inches](https://www.zoro.com/zoro-select-foamsheet-220-poly-bluecharcoal-1x24x27-5gda2/i/G0848057/), $16.39, gives six pieces of 274 x 180 mm. Nine are needed, so two sheets do.
+- **The pattern:** [case-foam.pdf](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/case-foam.pdf), seven pages to print at 100 % on letter paper. The piece on the floor stays whole, the six above it get holes. Two lie glued together in the lid, and two small ones under them.
+
+![The nine sheets of foam side by side, each with its holes, the lid turned over](assets/img/case/sheets.png)
+
+- **Cutting:** along a ruler, with a long sharp blade. The first piece is fitted into the case before the others are cut, because a real case is rounded in its corners. Stacked, all nine have to fill its 229 mm. Contact glue or spray glue holds them, [hot glue](https://www.gluegun.com/blogs/tips-tutorials/polyethylene-foam-adhesives) only if it isn't too hot for the foam.
+- **Packing:** the goggle stands on its eyepieces, flaps closed, its mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. The cable is unplugged, the caps are on battery and cable. The pocket at the front takes a spare carrier for the pods, beside it a
+  [canister of silica gel](https://www.luckygunner.com/silica-gel-aluminum-canister-40-gram-1), $12.50, that turns green when it wants to be baked again, and on top of both the cable, rolled up. In a dry case the goggle's own bags last longer.
+- **All together** it weighs *2.9 kg*.
+
 ## How warm it gets
 
 The whole outside is the heat sink. In still air the housing and the screens stand *25 °C* above the air around them with a night picture, *15 °C* in a light breeze. The whole table, with

@@ -124,7 +124,7 @@ Where each comes from, what the design does about it and how it will be tested: 
 | ENV-5 | Must | | Survives storage from -40 to +71 °C (501.7, 502.7). Goal: -51 °C. |
 | ENV-6 | Must | | From -40 to +49 °C and back within a minute, three times: no leak, and no fog on any inner surface (503.7). |
 | ENV-7 | Must | | Rain driven by wind, ten days at up to 60 °C and 95% humidity, salt fog (506.6, 507.6, 509.7): stays tight, and every screw, seal and contact still works. |
-| ENV-8 | Must | | Knocks (516.8): works through 40 g for 11 ms in any direction, stays in one piece at 75 g for 6 ms on its mount, and works after 26 falls from 1.22 m in its case. |
+| ENV-8 | Must | | Knocks (516.8): works through 40 g for 11 ms in any direction, stays in one piece at 75 g for 6 ms on its mount, and works after 26 falls from 1.22 m [in its case](toughness.md#in-its-case). |
 | ENV-9 | Should | | After a fall from 1.5 m onto a hard floor without its case, in any position, it is still tight and still shows a picture. A bent pod carrier may be exchanged. *The inside [isn't held well enough](toughness.md#a-fall-and-what-is-inside) for it yet, and [the screws under the pods](toughness.md#what-gives-in-a-fall) aren't strong enough.* |
 | ENV-10 | Should | | Vibration of vehicles, boats and helicopters (514.8), kept below the 4.3 g rms its thermal core is rated for. |
 | ENV-11 | Must | | A window before a low-light lens, an eyecup and the battery cable can be changed outdoors by hand. |
