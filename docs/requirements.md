@@ -14,6 +14,8 @@ monocular prototype also has to meet. Numbers in *italics* are estimates from th
 any climate and to match the AN/PVS-31A, all three asked for by Aaron: SYS-6, SYS-7, PWR-1, MEC-1, MEC-5, and the two new sections [Toughness](#toughness) and [Aiming](#aiming).
 The same day the figures of LAT-1 and LAT-2 were replaced by those of the [simulated picture path](picture-path.md), and LAT-3 names the FPGA's counter as the master (D-44).
 
+What speaks for each of them today, and what is still to be shown, is on a page of its own: [Where each requirement stands](proof.md).
+
 1. TOC
 {:toc}
 

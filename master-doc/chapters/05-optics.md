@@ -15,6 +15,7 @@ Four lenses were designed and traced in two independent programs, which agree to
 
 - It is sharp to the pixel out to about 22 degrees either side and still usable at 36.
 - It leaves 20 mm of room, enough for eye protection.
+- It lets a tenth of the screen's light through: at the eye 180 cd/m2 at the brightest of eight steps, 1.4 at the darkest.
 - It can be made: out of 400 paper builds with ordinary machining, nine in ten stay at or under 1.0 pixel of blur at 20 degrees.
 
 **It is expensive to start with.** By one lens house's rule of thumb a first pair costs $10,000 to $18,000. So the goggle starts with ready-made screens that have a pancake lens on them, at $569 to $595 each. They show 90 degrees but want the eye at 12 mm, which leaves no room for glasses.

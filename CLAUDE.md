@@ -27,7 +27,8 @@ non-disclosure restriction; link to the vendor instead.
 | File | What it gives you |
 |---|---|
 | `docs/01-architecture-study.md` | The study (revision H): candidates, trade-offs, budgets, sources. Other documents cite its section numbers, so don't renumber sections. |
-| `docs/requirements.md` | Numbered requirements (SYS-, LAT-, THM-, LL-, DSP-, REG-, PWR-, MEC-, EXP-). Cite IDs in commits, schematics and tests. |
+| `docs/requirements.md` | Numbered requirements (SYS-, LAT-, THM-, LL-, DSP-, REG-, PWR-, MEC-, ENV-, AIM-, EXP-). Cite IDs in commits, schematics and tests. |
+| `docs/proof.md` | Where each requirement stands: what speaks for it, what is still to be shown. A new finding, study or measurement changes its row; then `python3 master-doc/build.py --states` |
 | `docs/decisions.md` | D-1 onward. Confirmed means Aaron said so. Don't silently contradict one; add a superseding entry. |
 | `docs/open-questions.md` | Q-1 onward. If a task depends on one, ask Aaron or make the most reversible choice and note it. |
 | `docs/roadmap.md` | Phased tasks with done-when lines. **Start here for what to do next.** |

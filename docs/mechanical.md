@@ -8,7 +8,7 @@ nav_order: 10
 The model lives in [Onshape](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805),
 which is the source of truth for geometry. Exports and the board interface files go in
 [`mechanical/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical). Requirements: MEC-1 to MEC-7, DSP-3 to
-DSP-5, ENV-1 to ENV-13. What it has to survive is on its own page, [Toughness](toughness.md). Sections 8.1 and 10 of the
+DSP-5, ENV-1 to ENV-14. What it has to survive is on its own page, [Toughness](toughness.md). Sections 8.1 and 10 of the
 [study](01-architecture-study.md) reason about the earlier two-tube layout.
 
 ## Architecture
@@ -423,6 +423,7 @@ somewhere between the limits that the drawings allow, lets the pins' glue set an
 | Jam on their way | *2 of 100*, and *19* if every size is at one of its limits | none, not at the limits either |
 | The picture tilts up or down by | *0.9 arcminutes* in half of them, up to *2.3* in nine of ten, *4.5* at most | *0.5*, *1.1*, *2.8* |
 | Friction may hold it off by another | *0.9*, *2.8*, *7.3* | *0.8*, *0.9*, *1.2* |
+| Stay within the 3 arcminutes, friction counted | *73 of 100* | *99 of 100* |
 | What keeps it there | A screw on a disc of nylon. When new, a knock of *3.5 g* or a push of *1.3 N* from below at the eyecup lifts the eyepiece out of its place | The same with a slice of rubber behind the nylon: *3.1 g* or *1.1 N* |
 | The same after years, in the cold and dry air | Nothing. Look up by more than 29°, and the picture tips by *21 arcminutes* | *2.2 g* or *0.8 N* |
 
@@ -499,6 +500,9 @@ Model v0.14: volume times density for made parts, catalogue masses for bought on
 | Mount shoe with its screws | 16 g |
 | Housing screws and dowels | 7 g |
 | **Total** | **445 g as modelled; 446 to 456 g with coating, adhesive, solder and grease** |
+
+What one turns to focus, lenses, glass, cell, rings and eyecup, weighs *30 g* for each eye (DSP-7 allows 40). The [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) of the model comes to *449 g* before coating,
+most of the 4 g more in the pods.
 
 The battery pack: four cells 284 g, tray 62 g, lid 39 g, socket and plug 20 g, the rest 14 g.
 

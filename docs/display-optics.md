@@ -28,7 +28,8 @@ Screen figures are from three sellers' pages, read 2026-12-22: [DisplayModule](h
 [OLED-Info](https://marketplace.oled-info.com/view/196/SEY103-25602560). The screen can also stretch a 1280 x 1280 or 1920 x 1920
 picture to its full size by itself, which would need only one port.
 
-At night the screen runs at a few cd/m2. False colour, brightness and overlay colour are lookup tables in the FPGA.
+The wearer sets the brightness in eight steps, each half as bright as the one before ([buttons](firmware.md#the-three-buttons)). 1800 cd/m2 at the brightest leave *14 cd/m2* at the darkest, and the lens [lets a tenth through](#the-sun-in-an-eyepiece): at the
+eye *180* down to *1.4 cd/m2* (DSP-2). False colour, contrast and overlay colour are lookup tables in the FPGA.
 
 ## Board D
 
@@ -76,7 +77,7 @@ What it shows:
 - **The custom pancake is sharp to the pixel out to about 22 degrees either side**, and is still usable at 36. It is the best of
   the four.
 - **Looking around works to about 18 degrees.** When the eye turns further, its pupil leaves the sharp zone in every design here,
-  so beyond that you turn your head, as with any night vision goggle.
+  so beyond that you turn your head, as with any night vision goggle. Up to there a pupil 5 mm wide wanders over *11 mm* of light (DSP-4 asks for 8).
 - **The custom pancake can be made.** Out of 400 paper builds with ordinary machining (0.05 mm off centre, 0.1 degree tilt), nine
   in ten stay at or under 1.0 pixel at 20 degrees.
 - **The bought module can sit further away.** At 20 mm instead of 12 mm the stand-in still shows about 75 degrees, but is only sharp

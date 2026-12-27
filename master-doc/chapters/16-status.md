@@ -43,7 +43,7 @@ own_numbers = []
 
 ## What the bench prototype has to prove
 
-Thirty of the [requirements](#c-A) hold for the prototype too. This is how each of them is tried, and what counts as good. The other six are rules for what is bought and built.
+Thirty of the requirements hold for the prototype too. This is how each of them is tried, and what counts as good. The other six are rules for what is bought and built. What speaks for every one of them today, before anything is built, stands in [appendix A](#c-A).
 
 {{ page_table("docs/bench.md", "What it has to prove", cls="tight") }}
 
