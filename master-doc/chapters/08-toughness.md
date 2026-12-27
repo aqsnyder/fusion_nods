@@ -24,7 +24,7 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 
 **Each display pod is a room of its own.** Its cable runs through a silicone boot, and the gaps between the 30 wires are filled with silicone at both ends. So a leak in one room shouldn't reach the next. Two small samples will show whether silicone seals round such thin wires, before a real cable is filled (Q-103).
 
-**A small port** in the bottom cover lets the closed goggle be pumped out, watched for leaks and filled with dry nitrogen, so that nothing fogs up inside when it goes from the warmth into the cold.
+**A small port** in the bottom cover lets the closed goggle be pumped out and watched for leaks.
 
 **The battery case has a valve** that lets air out, high up or in the heat, and no water in.
 
@@ -71,6 +71,24 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 **Where there is no ring, salt water creeps in:** along each thread, under each screw's head. The next version stays dry inside even so. Outside, the water reaches 53 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
 
 **So nothing stays empty out there.** Screws are set in glue up to their heads, threads that are opened again are filled with grease, and bare metal lies only behind a seal.
+
+</div>
+
+<div class="new"></div>
+
+## Does it fog inside?
+
+{{ fig("docs/assets/img/damp.svg", "Below which temperature the sensor head fogs inside, over the days that it lies in a room. In grey what was planned so far, in blue the model's next version. Calculated from the CAD model, not measured.", height=4.6) }}
+
+<div class="two">
+
+**Rubber keeps water out, but not its vapour.** Behind the rings planned so far the air is as damp as the room after a few hours, whatever it was filled with. Carried from the warmth into the cold, such a goggle fogs on the inside of its glass, where nobody can wipe it.
+
+**Another rubber helps most.** The next version's rings are of EPDM, which lets only a 36th as much vapour through. A bead of silicone shuts off the chamber behind the three soft buttons, because they let in more than everything else.
+
+**Small bags of drying agent take up the rest:** 1 g in the housing, 0.3 g behind each screen, 0.8 g in the battery pack. They are changed every two months, in the tropics every three weeks. Each is weighed when it comes out, and that shows whether the sum was right.
+
+**One small room had been forgotten.** The air between each camera's window and its lens was shut off from the rest, so no bag could dry it. Three nicks in the lens's rim open it.
 
 </div>
 

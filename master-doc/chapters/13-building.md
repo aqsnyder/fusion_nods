@@ -32,7 +32,7 @@ The drawings of all metal parts are in [appendix F](#c-F).
 
 ## Before any metal is cut
 
-The model's next version has to be finished, with other grooves and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), and buttons that click at every size ([chapter 7](#c-07)). A goggle of plastic is tried on, as the two pages after the next one show. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+The model's next version has to be finished, with other grooves, another rubber and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), and buttons that click at every size ([chapter 7](#c-07)). A goggle of plastic is tried on, as the two pages after the next one show. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
 
 {{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
 
@@ -136,7 +136,7 @@ As the case is drawn today, no cell goes into it. It first gets a way out for th
 
 ## What glues, seals and greases it
 
-Chosen from the makers' data sheets, not tried yet. Bonded parts lie for a week before they go in: what silicone gives off while it hardens would settle on the lenses.
+Chosen from the makers' data sheets, not tried yet. Bonded parts lie for a week before they go in: what silicone gives off while it hardens would settle on the lenses. A bag of drying agent is closed in with every room, because damp goes through the rubber ([chapter 8](#c-08)).
 
 {{ page_table("docs/mechanical.md", "Glue, sealant and grease", cls="tight snug glues") }}
 

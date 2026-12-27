@@ -36,7 +36,7 @@ RUBBER = ("O-ring", "Pod cable boot", "Pod cable seal", "Umbrella valve", "Key",
 NOT_RUBBER = ("Key plate",)
 # Pairs of parts with glue or sealant between them; "" stands for whatever is beside the first. A sealing screw brings its own ring under its head
 GLUED = (("Cover glass", "Lens cell"), ("Cover glass", "Eyepiece front ring"), ("Flood light window", "Sensor housing"), ("Spot lens", "Spot light barrel"), ("Spot lens", "Sensor housing"),
-         ("Spot light barrel", "Sensor housing"), ("Battery socket", "Mount bridge"), ("Battery socket", "Battery tray"), ("Sealing screw", ""), ("Low-light lens", ""))
+         ("Spot light barrel", "Sensor housing"), ("Battery socket", "Mount bridge"), ("Battery socket", "Battery tray"), ("Sealing screw", ""))
 GLUED_NEXT = (("Camera window, ", "Camera window cap"), ("Thermal window, ", "Thermal window ring"))
 # Left out: wires and flat cables, which the 3D file only shows coarsely
 COARSE = ("Screen, lit", "Battery cable", "Light wires", "Battery wire", "Camera flex", "Flat cable", "Board C")
@@ -129,11 +129,11 @@ def middles(loops, wide, high):
     return np.cumsum(ends, 1)[:, :-1] % 2 == 1
 
 
-def fill(solids):
-    """The box round these parts in cells [z, f, x]: each has the number of the part that its middle lies in, 0 for air. Of two the later one counts. And the box's corner."""
+def fill(solids, round_it=4):
+    """The box round these parts in cells [z, f, x], and some of them round it: each has the number of the part that its middle lies in, 0 for air. Of two the later one counts. And the box's corner."""
     box = np.array([s.bounding_box() for _, s in solids])
-    low = box[:, :3].min(0) - 4 * CELL
-    wide, deep, high = np.ceil((box[:, 3:].max(0) + 4 * CELL - low) / CELL).astype(int)
+    low = box[:, :3].min(0) - round_it * CELL
+    wide, deep, high = np.ceil((box[:, 3:].max(0) + round_it * CELL - low) / CELL).astype(int)
     cells = np.zeros((high, deep, wide), np.uint8)
     for i, (_, s) in enumerate(solids):
         for k in range(int((box[i, 2] - low[2]) / CELL), int((box[i, 5] - low[2]) / CELL) + 1):
@@ -144,8 +144,8 @@ def fill(solids):
 
 
 def pairs(glued, solids):
-    """The numbers of the parts that have glue between them."""
-    return [(i, j) for a, b in glued for i, (p, _) in enumerate(solids, 1) for j, (q, _) in enumerate(solids, 1) if i != j and p.startswith(a) and q.startswith(b)]
+    """The numbers of the parts that have glue between them, and how far from both of them it reaches."""
+    return [(i, j, reach[0] if reach else GLUE) for a, b, *reach in glued for i, (p, _) in enumerate(solids, 1) for j, (q, _) in enumerate(solids, 1) if i != j and p.startswith(a) and q.startswith(b)]
 
 
 def halves(axis):
@@ -180,29 +180,37 @@ def way_in(wet, start):
     return []
 
 
-def creep(path, unit, glued):
-    """Lets water into one unit. Says whether the electronics stay dry, else the way in, and which parts and joints it has reached, in mm2."""
-    mine, inside = UNITS[unit]
-    parts = [q for q in helmet.read_glb(path, pack=True)[1] if not q[2].is_empty() and mine(q[0], q[1], q[2].bounding_box()) and not q[1].startswith(COARSE)]
-    parts.sort(key=lambda q: q[1].startswith(RUBBER) and not q[1].startswith(NOT_RUBBER))                     # rubber last: where it overlaps metal it gives way, and touches
+def flood(path, unit, glued, swells=SWELLS, without=COARSE, sides=True, rubber=RUBBER):
+    """One unit in cells, and where in it water gets on by itself: through air and along every joint without rubber or glue. Its parts, the names by number, the cells and
+    their corner, which numbers are rubber or glue, between which parts water gets, and where it does. Without sides, rubber only swells to fill what lies between it and a wall."""
+    mine, _ = UNITS[unit]
+    parts = [q for q in helmet.read_glb(path, pack=True)[1] if not q[2].is_empty() and mine(q[0], q[1], q[2].bounding_box()) and not q[1].startswith(without)]
+    parts.sort(key=lambda q: q[1].startswith(rubber) and not q[1].startswith(NOT_RUBBER))                     # rubber last: where it overlaps metal it gives way, and touches
     solids = [(name, s) for _, name, s in parts]
     names = ["air"] + [name for name, _ in solids] + ["glue"]
     N = len(names)
     assert N < 256
-    cells, low = fill(solids)
-    for i, j in pairs(glued, solids):                                                   # glue in the air between two parts
+    cells, low = fill(solids, max([4] + [round(q[2] / CELL) + 3 for q in glued if len(q) > 2]))        # glue may not close the box itself
+    for i, j, reach in pairs(glued, solids):                                            # glue in the air between two parts
         a, b = (np.array(solids[k - 1][1].bounding_box()) for k in (i, j))
-        lo, hi = np.maximum(a[:3], b[:3]) - 2 * GLUE, np.minimum(a[3:], b[3:]) + 2 * GLUE
+        lo, hi = np.maximum(a[:3], b[:3]) - 2 * reach, np.minimum(a[3:], b[3:]) + 2 * reach
         if (hi > lo).all():
             u, v = np.maximum((lo - low) / CELL, 0).astype(int), ((hi - low) / CELL).astype(int)
             part = cells[u[2]:v[2], u[1]:v[1], u[0]:v[0]]
             if (part == i).any() and (part == j).any():
-                part[(part == 0) & (ndimage.distance_transform_edt(part != i) * CELL < GLUE) & (ndimage.distance_transform_edt(part != j) * CELL < GLUE)] = N - 1
-    holds = np.array([n.startswith(RUBBER + ("glue",)) and not n.startswith(NOT_RUBBER) for n in names])
-    cells[ndimage.binary_dilation(holds[cells], iterations=round(SWELLS / CELL)) & (cells == 0)] = N - 1
+                part[(part == 0) & (ndimage.distance_transform_edt(part != i) * CELL < reach) & (ndimage.distance_transform_edt(part != j) * CELL < reach)] = N - 1
+    holds = np.array([n.startswith(rubber + ("glue",)) and not n.startswith(NOT_RUBBER) for n in names])
+    near = round(swells / CELL)
+    for i in np.flatnonzero(holds[1:-1]) + 1:                                           # rubber gives way into the room beside it
+        box = np.array(solids[i - 1][1].bounding_box()).reshape(2, 3)[:, ::-1] - low[::-1]
+        part = cells[tuple(slice(max(int(a / CELL) - near - 1, 0), int(b / CELL) + near + 2) for a, b in box.T)]
+        more = ndimage.binary_dilation(part == i, iterations=near) & (part == 0)
+        part[more if sides else more & ndimage.binary_dilation((part != 0) & (part != i), iterations=near)] = i
+    if sides:
+        cells[ndimage.binary_dilation(cells == N - 1, iterations=near) & (cells == 0)] = N - 1
     leaks = ~np.eye(N, dtype=bool)                                                      # between which parts water gets
     leaks[holds], leaks[:, holds] = False, False
-    for i, j in pairs(glued, solids):
+    for i, j, _ in pairs(glued, solids):
         leaks[i, j] = leaks[j, i] = False
     joint = leaks.copy()
     joint[0], joint[:, 0] = False, False
@@ -212,6 +220,13 @@ def creep(path, unit, glued):
         m = joint[cells[a], cells[b]]
         wet[a] |= m
         wet[b] |= m
+    return parts, names, cells, low, holds, leaks, wet
+
+
+def creep(path, unit, glued):
+    """Lets water into one unit. Says whether the electronics stay dry, else the way in, and which parts and joints it has reached, in mm2."""
+    parts, names, cells, low, holds, leaks, wet = flood(path, unit, glued)
+    N, inside = len(names), UNITS[unit][1]
     rooms = ndimage.label(wet)[0]
     outside = rooms[0, 0, 0]
     u, v = (((np.array(q)[::-1] - low[::-1]) / CELL).astype(int) for q in zip(*inside))

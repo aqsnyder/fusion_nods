@@ -37,11 +37,12 @@ paid. Low and High are for the whole line.
 | Windows: thermal lens, two cameras (sapphire), two lights | 1 | 564 | 2,075 | Final | [V] |
 | Battery plugs, sockets and cable, O-rings, sealing screws, valve | 1 | 400 | 900 | Final | [E] |
 | Silicone, heat paste, glues and grease, a small pack of each | 1 | 295 | 355 | Final | [V] |
+| Drying agent for the bags in the goggle, and varnish for the button board | 1 | 80 | 86 | Final | [V] |
 | Update adapter: Raspberry Pi Pico 2, a diode, one more battery socket | 1 | 60 | 110 | Final | [E] |
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
-| **Final subtotal** | | **12,031** | **20,354** | | |
-| Contingency, 15% of everything except the Boson+ | | 1,417 | 2,706 | | |
-| **Programme total** | | **16,713** | **27,704** | | |
+| **Final subtotal** | | **12,111** | **20,440** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,429 | 2,718 | | |
+| **Programme total** | | **16,805** | **27,802** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
 professional-grade core is **$17-21k**, of which about **$3.8-5.3k** (with contingency) is spent before the Boson+ has to

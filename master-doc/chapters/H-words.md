@@ -18,7 +18,11 @@ own_numbers = []
 
 **Dowel pin.** A ground steel pin that brings two parts together in the same place every time.
 
+**Drying agent.** Beads of molecular sieve, a mineral full of holes as small as a molecule of water. They take up a tenth of their weight even in very dry air.
+
 **ECCN, EAR.** The US export control list and rules. EAR99 means that a part is on no special list.
+
+**EPDM.** A rubber that lets little of water's vapour through and stays soft in the cold. Oil makes it swell.
 
 **Eye relief.** The distance from the last lens to the eye at which the whole picture is seen.
 

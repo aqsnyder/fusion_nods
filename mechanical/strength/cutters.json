@@ -100,12 +100,12 @@
   },
   "FN-111": {
    "name": "Sensor housing",
-   "cm2": 332.0,
-   "usual": 93.01,
+   "cm2": 331.6,
+   "usual": 93.06,
    "drill": 0.12,
-   "tilted": 0.68,
-   "long": 5.32,
-   "very_long": 0.41,
+   "tilted": 0.66,
+   "long": 5.31,
+   "very_long": 0.39,
    "groove": 0.37,
    "nothing": 0.08,
    "stays": [
@@ -116,7 +116,9 @@
       -13.4
      ],
      "mm3": 0.81,
-     "touches": []
+     "touches": [
+      "Silicone bead, buttons' cable"
+     ]
     },
     {
      "at": [
@@ -456,7 +458,7 @@
   },
   "FN-142": {
    "name": "Eyepiece front ring",
-   "cm2": 5.2,
+   "cm2": 5.5,
    "usual": 99.98,
    "drill": 0.0,
    "tilted": 0.0,
