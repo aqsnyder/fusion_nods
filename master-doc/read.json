@@ -10,7 +10,7 @@
   },
   "docs/cost.md": {
    "on": "2026-12-27",
-   "version": "4141242a158b4146"
+   "version": "8c3c8b0bdb28bbef"
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
@@ -54,7 +54,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "9faa6190af99170b"
+   "version": "329ef725902d5739"
   }
  },
  "02": {
@@ -110,7 +110,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-27",
-   "version": "2932a49078c7c308"
+   "version": "ec6353a7feece762"
   },
   "docs/requirements.md#Mechanical": {
    "on": "2026-12-27",
@@ -136,7 +136,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-27",
-   "version": "2932a49078c7c308"
+   "version": "ec6353a7feece762"
   },
   "docs/power.md": {
    "on": "2026-12-27",
@@ -154,7 +154,7 @@
  "05": {
   "docs/cost.md": {
    "on": "2026-12-27",
-   "version": "4141242a158b4146"
+   "version": "8c3c8b0bdb28bbef"
   },
   "docs/display-optics.md": {
    "on": "2026-12-27",
@@ -222,7 +222,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-27",
-   "version": "0e7fb64b9e390dfa"
+   "version": "893987482f52784f"
   },
   "docs/firmware.md": {
    "on": "2026-12-27",
@@ -234,7 +234,7 @@
   },
   "docs/mechanical.md#Do the buttons click?": {
    "on": "2026-12-27",
-   "version": "04504700233729c2"
+   "version": "e2dda478b1eae978"
   },
   "docs/picture-path.md": {
    "on": "2026-12-27",
@@ -320,7 +320,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "9faa6190af99170b"
+   "version": "329ef725902d5739"
   },
   "mechanical/heat/README.md": {
    "on": "2026-12-27",
@@ -332,7 +332,7 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-27",
-   "version": "54cacf46281fc873"
+   "version": "1d0d464387782776"
   },
   "mechanical/strength/results.json": {
    "on": "2026-12-27",
@@ -360,7 +360,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2026-12-27",
-   "version": "0e7fb64b9e390dfa"
+   "version": "893987482f52784f"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2026-12-27",
@@ -398,7 +398,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-27",
-   "version": "2932a49078c7c308"
+   "version": "ec6353a7feece762"
   },
   "docs/picture-path.md": {
    "on": "2026-12-27",
@@ -410,7 +410,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "9faa6190af99170b"
+   "version": "329ef725902d5739"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-27",
@@ -438,13 +438,13 @@
   },
   "mechanical/strength/README.md": {
    "on": "2026-12-27",
-   "version": "54cacf46281fc873"
+   "version": "1d0d464387782776"
   }
  },
  "12": {
   "docs/mechanical.md": {
    "on": "2026-12-27",
-   "version": "2932a49078c7c308"
+   "version": "ec6353a7feece762"
   },
   "docs/power.md": {
    "on": "2026-12-27",
@@ -470,11 +470,11 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-27",
-   "version": "2932a49078c7c308"
+   "version": "ec6353a7feece762"
   },
   "docs/roadmap.md": {
    "on": "2026-12-27",
-   "version": "2ba58d1a7ad739dc"
+   "version": "d7744c300bf0999e"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2026-12-27",
@@ -512,7 +512,7 @@
   },
   "docs/cost.md": {
    "on": "2026-12-27",
-   "version": "4141242a158b4146"
+   "version": "8c3c8b0bdb28bbef"
   },
   "docs/display-optics.md#What the custom lens costs": {
    "on": "2026-12-27",
@@ -520,7 +520,7 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2026-12-27",
-   "version": "641c2f1116b303cd"
+   "version": "1c3e814f93c5fb62"
   },
   "docs/part-forecast.md": {
    "on": "2026-12-27",
@@ -528,7 +528,7 @@
   },
   "docs/roadmap.md": {
    "on": "2026-12-27",
-   "version": "2ba58d1a7ad739dc"
+   "version": "d7744c300bf0999e"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2026-12-27",
@@ -570,7 +570,7 @@
   },
   "docs/toughness.md": {
    "on": "2026-12-27",
-   "version": "9faa6190af99170b"
+   "version": "329ef725902d5739"
   },
   "hw/battery-board/README.md": {
    "on": "2026-12-27",
@@ -584,7 +584,7 @@
   },
   "docs/decisions.md": {
    "on": "2026-12-27",
-   "version": "0e7fb64b9e390dfa"
+   "version": "893987482f52784f"
   },
   "docs/evening.md": {
    "on": "2026-12-27",
@@ -592,11 +592,11 @@
   },
   "docs/open-questions.md": {
    "on": "2026-12-27",
-   "version": "2939bed22cb5a590"
+   "version": "1a917b61cf645957"
   },
   "docs/roadmap.md": {
    "on": "2026-12-27",
-   "version": "2ba58d1a7ad739dc"
+   "version": "d7744c300bf0999e"
   }
  },
  "A": {},
@@ -633,7 +633,7 @@
   },
   "docs/mechanical.md": {
    "on": "2026-12-27",
-   "version": "2932a49078c7c308"
+   "version": "ec6353a7feece762"
   },
   "docs/processing.md": {
    "on": "2026-12-27",

@@ -197,8 +197,8 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
    from below, past the [front edge of the bridge's plate](#can-a-cutter-get-everywhere).
 6. Measure how high the FPGA, the memory and the converters stand on board A, and cut their soft pads by it ([why](#how-the-soft-pads-are-squeezed)). Hold the board below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
 7. Fill both ends of each pod cable's boot with silicone and let it cure. Screw the boots to the housing from behind while the pods lie beside it, then lower the carrier with both pods onto the housing.
-8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a bag of drying agent beside them.
-9. Leak test and dry nitrogen through the port in the bottom cover ([how](toughness.md#how-it-will-be-tested)).
+8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a [bag of drying agent](#bags-of-drying-agent) beside them.
+9. Leak test through the port in the bottom cover ([how](toughness.md#how-it-will-be-tested)).
 
 To get at the core later, both pods come off first with their carrier, by four screws; the dowels put it back in the same place. The battery plug has to be out for that.
 
@@ -216,7 +216,7 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 | **All that has to be tight:** windows, the glass in front of each eyepiece, the spot light with its lens and its wires' hole, both ends of the pod cables' boots | [DOWSIL 3145](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf), a grey silicone from a tube | Sticks to clean metal, glass and silicone without a primer, gives off no acid, gives way to 670 % before it tears. Made for -45 to 200 °C |
 | **What only has to stay where it is:** near lens, the ring behind each field lens, the valve's cover, two edges of each screen and of each light board, every closed connector | The same, in dots or a bead | Can be cut free again |
 | Behind each screen and under the three light boards | [THERM-A-GAP GEL 30](https://datasheet.chipsfind.com/65-00-GEL30-0010-582823.pdf), a paste that conducts heat, 0.1 mm thick | It never hardens, so a screen can be changed. It holds nothing: the silicone at the edges does. Silicone alone would take weeks to cure behind a screen 21 mm wide, and make it *2 to 3 °C* warmer, a light board *9 °C* |
-| Each camera's lens, once it is sharp | Three dots of [Norland NOA 61](https://shop.amstechnologies.com/media/17/ee/71/1720711611/NOA-61-TDS-Datasheet.pdf) between the lens's head and its cell | An ultraviolet lamp sets it while the test picture is still watched. Aged for a week, it bears -150 to 125 °C |
+| Each camera's lens, once it is sharp | Three dots of [Norland NOA 61](https://shop.amstechnologies.com/media/17/ee/71/1720711611/NOA-61-TDS-Datasheet.pdf) between the lens's head and its cell | An ultraviolet lamp sets it while the test picture is still watched. Aged for a week, it bears -150 to 125 °C. From the next version on three nicks are filed into the rim of that head first, 1 mm wide and 0.4 deep, with its glass covered, so that the room behind the window [dries](toughness.md#does-it-fog-inside) |
 | The four eye-spacing pins and the two dowels, in the pod carrier | [Loctite 641](https://www.silmid.com/Documents/Brochures/Loctite%20Retaining%20Compounds%202022%20(1).pdf) | Made for parts that come out again: *about 300 N* push a pin out |
 | Every screw but the drag screw | Loctite 222 on a screw wiped with its activator, SF 7649 or 7240, as described [below](#how-tight-is-each-screw-turned) | A screwdriver still opens it. Without the activator it sets slowly on stainless steel, titanium and chem-filmed aluminium. It fills the whole thread, and [keeps salt water out of it](toughness.md#where-salt-water-gets-to) (D-129) |
 | O-rings, and every thread that is opened again: eyepieces, caps, the cameras' ring nuts, the thermal window's ring. The pins in the pods, the dowels in the housing | [Krytox GPL 203](https://cdn.shopify.com/s/files/1/0519/4733/9937/files/Chemours_Krytox_Typical_Properties_Greases.pdf), a PFPE grease | Soft down to -60 °C. The usual GPL 205 only to -36 |
@@ -233,6 +233,24 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 - **Colder than -45 °C,** the goal of ENV-1 and ENV-5, the silicone's maker asks for a test. Both this and the wires can be tried on two small samples, before a real part is bonded (Q-103).
 
 All of it together costs *about $295*, without the last two rows.
+
+## Bags of drying agent
+
+From the model's next version on, a bag of molecular sieve lies in every closed room, or it would [fog inside](toughness.md#does-it-fog-inside) (D-135). Bags this small are only sold by the thousand, so they are made by hand.
+
+| Where | Beads in it | Size of the bag |
+|---|---|---|
+| On the bottom cover, under the main board | 1 g | 27 x 13.5 x 4 mm |
+| In each pod, behind the screen's board, above the upper rib of the cover | 0.3 g | 23 x 8.5 x 3 mm |
+| In the battery pack, in the hollow between the two inner cells and the tray | 0.8 g | 40 x 13 x 3 mm |
+
+- **What is in them:** [molecular sieve 3A](https://www.thermofisher.com/order/catalog/product/L05335.30), beads of 1 to 2 mm, $51 for 250 g. That is enough for *a hundred* changes.
+- **The bag:** two pieces cut from a Tyvek envelope, three sides sewn or sealed with a hot iron, filled, then the fourth. Vapour goes through it, dust doesn't.
+- **Bake the beads first,** spread flat, three hours at 250 °C, and let them cool in a closed jar. They take water out of the room's air at once, so a bag goes from the jar into the goggle *within ten minutes*. Its weight is written on it.
+- **Dry what goes in with them.** Boards and flexes take up [0.1 to 0.9 %](https://jlcpcb.com/blog/pcb-moisture-absorption-guide) of their weight in water: finished ones lie *a day at 60 °C*. The eyepieces' lenses, plastic too, lie *a week* in a closed jar with drying agent.
+- **After two weeks** the first bags are changed, because what boards and lenses still held is in them. After that every two months. Old beads are baked again, without the bag.
+- **The bead round the buttons' cable** belongs to it. It goes into its slot from below, before board A comes in, and after the empty housing has passed its leak test with the button lid on. From then on the pump at the port no longer reaches the buttons' chamber, so the lid stays closed.
+  Board F gets its two coats of silicone varnish by brush before it goes in.
 
 ## How warm it gets
 
@@ -367,7 +385,7 @@ A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/s
 
 **What is asked for.** The US military's standard for controls, MIL-STD-1472G, wants [2.8 to 11 N](https://hfcc.dot.gov/publications/docs/GeneralGuidance/zz_FAA_GeneralGuidanceDoc_Chapter_06_Section_04.html) on a button for one finger. Five in six of today's keys take less, and in the widest room one takes more.
 
-**Why the cold presses them.** The housing is closed for good (D-66). At -46 °C the nitrogen in it is down to *79 kPa*, and outside the air of a winter's high has up to *104*. That difference pushes the keys in like 2.6 m of water.
+**Why the cold presses them.** The housing is closed for good (D-66). At -46 °C the air in it is down to *79 kPa*, and outside the air of a winter's high has up to *104*. That difference pushes the keys in like 2.6 m of water.
 On a mountain it is the other way round: they bulge outwards, and a finger has to press against that too.
 
 **Why today's force spreads so far.** The key comes to rest on its plate after 0.4 mm. Where the parts are thick the switch has closed before that. Where they are thin a finger has to squeeze the rubber against the plate until the key's middle gets there.

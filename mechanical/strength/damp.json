@@ -1,0 +1,264 @@
+{
+ "today": {
+  "Sensor head": "not tight",
+  "Eyepiece": {
+   "air, cm3": 12.9,
+   "bag, g": 0.3,
+   "fluorosilicone": {
+    "ways": {
+     "O-ring 41 x 1": 1.49e-05,
+     "O-ring 33 x 1": 1.21e-05,
+     "Sealant round windows and sockets": 4.21e-06,
+     "Pod cable seal": 1.98e-06
+    },
+    "all": 3.31e-05,
+    "rooms": [
+     [
+      223,
+      0.963
+     ]
+    ],
+    "mg a day": {
+     "a room": 2.28,
+     "a jungle": 6.35,
+     "ENV-7": 17.62
+    },
+    "hours without a bag": 1.4,
+    "days with a bag": {
+     "a room": 11,
+     "a jungle": 4,
+     "ENV-7": 1
+    }
+   }
+  },
+  "Battery pack": {
+   "air, cm3": 64.6,
+   "bag, g": 0.8,
+   "fluorosilicone": {
+    "ways": {
+     "O-ring 107 x 1": 3.83e-05,
+     "Umbrella valve 12.5 mm": 5.42e-06,
+     "O-ring 14 x 1": 5.32e-06,
+     "O-ring 12 x 1": 4.61e-06
+    },
+    "all": 5.36e-05,
+    "rooms": [],
+    "mg a day": {
+     "a room": 3.68,
+     "a jungle": 10.28,
+     "ENV-7": 28.4
+    },
+    "hours without a bag": 4.4,
+    "days with a bag": {
+     "a room": 17,
+     "a jungle": 6,
+     "ENV-7": 2
+    }
+   }
+  }
+ },
+ "next": {
+  "Sensor head": {
+   "air, cm3": 57.5,
+   "bag, g": 1.0,
+   "fluorosilicone": {
+    "ways": {
+     "Silicone bead": 5.66e-05,
+     "O-ring 72 x 1": 2.59e-05,
+     "O-ring 66 x 1": 2.37e-05,
+     "O-ring 21 x 1": 1.56e-05,
+     "O-ring 20 x 1": 1.49e-05,
+     "O-ring 19 x 1": 7.09e-06,
+     "Sealing screw M2 x 9.5": 5.37e-06,
+     "O-ring 12 x 1": 4.61e-06,
+     "Sealing screw M2 x 4": 4.02e-06,
+     "O-ring 20 x 1.5": 3.85e-06,
+     "Pod cable seal": 2.45e-06,
+     "Sealant round windows and sockets": 1.71e-06
+    },
+    "all": 0.000166,
+    "rooms": [
+     [
+      233,
+      0.802
+     ],
+     [
+      233,
+      0.802
+     ],
+     [
+      3653,
+      0.014
+     ],
+     [
+      1005,
+      0.506
+     ]
+    ],
+    "mg a day": {
+     "a room": 11.4,
+     "a jungle": 31.81,
+     "ENV-7": 88.03
+    },
+    "hours without a bag": 1.3,
+    "days with a bag": {
+     "a room": 7,
+     "a jungle": 3,
+     "ENV-7": 1
+    }
+   },
+   "EPDM": {
+    "ways": {
+     "Pod cable seal": 3.66e-06,
+     "Silicone bead": 2.63e-06,
+     "Sealant round windows and sockets": 2.43e-06,
+     "O-ring 72 x 1": 7.23e-07,
+     "O-ring 66 x 1": 6.64e-07,
+     "O-ring 21 x 1": 4.36e-07,
+     "O-ring 20 x 1": 4.16e-07,
+     "Spot lens": 3.46e-07,
+     "Light wires": 2.78e-07,
+     "O-ring 20 x 1.5": 2.12e-07,
+     "O-ring 19 x 1": 1.98e-07,
+     "O-ring 12 x 1": 1.29e-07,
+     "Sealing screw M2 x 9.5": 1.15e-07,
+     "Sealing screw M2 x 4": 8.61e-08
+    },
+    "all": 1.23e-05,
+    "rooms": [
+     [
+      233,
+      0.967
+     ],
+     [
+      233,
+      0.967
+     ],
+     [
+      3653,
+      0.941
+     ],
+     [
+      1005,
+      0.028
+     ]
+    ],
+    "mg a day": {
+     "a room": 0.83,
+     "a jungle": 2.44,
+     "ENV-7": 8.09
+    },
+    "hours without a bag": 17.1,
+    "days with a bag": {
+     "a room": 96,
+     "a jungle": 33,
+     "ENV-7": 10
+    }
+   }
+  },
+  "Eyepiece": {
+   "air, cm3": 12.5,
+   "bag, g": 0.3,
+   "fluorosilicone": {
+    "ways": {
+     "O-ring 41 x 1": 1.49e-05,
+     "O-ring 33 x 1": 1.21e-05,
+     "Sealant round windows and sockets": 2.92e-06,
+     "Pod cable seal": 2.07e-06
+    },
+    "all": 3.19e-05,
+    "rooms": [
+     [
+      231,
+      0.962
+     ]
+    ],
+    "mg a day": {
+     "a room": 2.19,
+     "a jungle": 6.13,
+     "ENV-7": 16.98
+    },
+    "hours without a bag": 1.4,
+    "days with a bag": {
+     "a room": 11,
+     "a jungle": 4,
+     "ENV-7": 1
+    }
+   },
+   "EPDM": {
+    "ways": {
+     "Sealant round windows and sockets": 2.92e-06,
+     "Pod cable seal": 2.07e-06,
+     "O-ring 41 x 1": 4.16e-07,
+     "O-ring 33 x 1": 3.37e-07
+    },
+    "all": 5.75e-06,
+    "rooms": [
+     [
+      231,
+      0.962
+     ]
+    ],
+    "mg a day": {
+     "a room": 0.39,
+     "a jungle": 1.12,
+     "ENV-7": 3.48
+    },
+    "hours without a bag": 7.9,
+    "days with a bag": {
+     "a room": 61,
+     "a jungle": 21,
+     "ENV-7": 7
+    }
+   }
+  },
+  "Battery pack": {
+   "air, cm3": 61.8,
+   "bag, g": 0.8,
+   "fluorosilicone": {
+    "ways": {
+     "O-ring 108 x 1": 3.86e-05,
+     "O-ring 26 x 1": 1.91e-05,
+     "O-ring 16 x 1": 6.03e-06,
+     "Umbrella valve 12.5 mm": 5.4e-06,
+     "O-ring 12 x 1": 4.61e-06
+    },
+    "all": 7.38e-05,
+    "rooms": [],
+    "mg a day": {
+     "a room": 5.07,
+     "a jungle": 14.15,
+     "ENV-7": 39.14
+    },
+    "hours without a bag": 3.1,
+    "days with a bag": {
+     "a room": 13,
+     "a jungle": 5,
+     "ENV-7": 2
+    }
+   },
+   "EPDM": {
+    "ways": {
+     "Umbrella valve 12.5 mm": 5.4e-06,
+     "O-ring 108 x 1": 1.08e-06,
+     "O-ring 26 x 1": 5.35e-07,
+     "O-ring 16 x 1": 1.68e-07,
+     "O-ring 12 x 1": 1.29e-07
+    },
+    "all": 7.31e-06,
+    "rooms": [],
+    "mg a day": {
+     "a room": 0.49,
+     "a jungle": 1.45,
+     "ENV-7": 4.83
+    },
+    "hours without a bag": 30.9,
+    "days with a bag": {
+     "a room": 130,
+     "a jungle": 44,
+     "ENV-7": 13
+    }
+   }
+  }
+ }
+}

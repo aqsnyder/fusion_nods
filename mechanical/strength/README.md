@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, how much damp goes through the rubber, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, and whether the buttons click. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -16,6 +16,7 @@ python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifol
 ~/fem/bin/python mechanical/strength/pads.py                         # how far the soft pads are squeezed, and bend their boards: "The soft pads" below
 python3 mechanical/strength/squeeze.py                               # how hard every seal is squeezed at the worst sizes: "The seals" below
 ~/fem/bin/python mechanical/strength/water.py                        # does every O-ring touch metal all the way round, and where does water creep to: "The water" below
+~/fem/bin/python mechanical/strength/damp.py                         # how much damp goes through the seals, and how long a bag of drying agent lasts: "The damp" below
 python3 mechanical/strength/reach.py                                 # does every screw clamp before it stands on the bottom of its hole: "The screws" below
 python3 mechanical/strength/rings.py                                 # does every threaded ring, nut and cap reach its stop: "The rings" below
 ~/fem/bin/python mechanical/strength/cutters.py                      # do drills, mills and taps get to every face and thread of the metal parts: "The cutters" below
@@ -250,6 +251,35 @@ means for the goggle: [docs/toughness.md](../../docs/toughness.md#do-the-rings-t
 
 Before the cures the next version failed too, in the same places. The areas in `water.json` are counted by cells: on slopes and round shapes *up to a third* too much.
 
+## The damp
+
+`damp.py`, a minute and 4 GB of memory, asks what goes through a seal that is tight: rubber lets water's vapour through (D-135). It writes `damp.json`. `--next OTHER.glb` does the same for the next version's own file and draws `docs/assets/img/damp.svg`, `--test` holds it
+against what can be worked out by hand. What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#does-it-fog-inside).
+
+| | |
+|---|---|
+| What lets how much through | At 25 °C, in millionths of a cm³ of vapour that a second drives through a cube of 1 cm for each cm of mercury: 1.37 for fluorosilicone, 0.038 for EPDM and 1.8 for silicone, the means of what [Sandia measured](https://www.osti.gov/servlets/purl/6884480). DOWSIL 3145 counts like another [silicone with 30 % of silica](https://av.cmd2.avantorsciences.com/pub/rq/ddl?ddl_k=moisture_permeability_of_silicone_systems_part_1), 2.1, the spot light's lens like [polycarbonate](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-26070.pdf), 0.14. In the heat EPDM lets more through, 5 kcal/mol, the others hardly |
+| Keys, boots, valve, beads, glued joints | Cells of 0.15 mm, as in `water.py`. The vapour spreads through the soft ones from room to room, and the rooms between two seals settle where as much goes in as out |
+| O-rings | Their length, times 0.82 for a round cord squeezed by 28 %. That number comes from a plane picture of the cord. A sealing screw counts as a ring 9.1 mm round, *a guess*, because its maker gives no size |
+| Wires and flat cables | Left out, but for the two that go through the bead of the buttons' chamber. What creeps along between the strands inside six wires, *about a tenth* of the rest, is left out too |
+| The drying agent | Molecular sieve 3A by the [formula of a laboratory of the Department of Energy](https://www.osti.gov/servlets/purl/1179788). A bag is full when at 49 °C it gives off as much vapour as ice at -40 °C. It then holds 11 % of its weight, and 3 % were in it from the start, because it was baked in ordinary air |
+| The air outside | A room of 22 °C and 50 %. A jungle of 29.8 °C and 88 %, the mean of cycle B2 in MIL-STD-810H. The chamber of its method 507.6, every day from 30 to 60 °C and back at 95 % |
+
+| Held against | Worked out or measured | Here |
+|---|---|---|
+| Two plugs round a pin with a room between them, by hand, in the same millionths | 1.48 | 1.48 |
+| A flat ring, from its rim to its hole, by hand | 1.46 | 1.48 |
+| 1 cm of an O-ring squeezed by 20 %, by [Parker's rule of thumb](https://engineersedge.com/fluid_flow/oring_leak_rate_13605.htm), good to a half | 0.98 | 1.09 |
+| Molecular sieve at 30 °C under air with a frost point of -40 °C, measured | 14.6 % | 15.1 % |
+
+| What gets in, millionths of a cm³ a second for each cm of mercury | Today | The next version, were its rings of fluorosilicone and without the bead | The next version |
+|---|---|---|---|
+| Sensor head | Two rings without a whole wall, nothing to calculate | 166 | 12.3: fillings of the pod cables 30 %, rings 24 %, bead 21 %, glued windows 20 % |
+| Eyepiece | 33 | 32 | 5.8: silicone round the glass 51 %, filling of the cable 36 %, two rings 13 % |
+| Battery pack | 54 | 74 | 7.3: valve 74 %, rings 26 %. With a valve of EPDM *2* |
+
+The leaks of a goggle that has passed its test for leaks don't count beside that. In a missile's housing [Raytheon reckoned](https://core.ac.uk/download/357338036.pdf) with 4.6 g through the rubber and 0.09 g through leaks in 15 years, and found such sums right to a factor of two or three.
+
 ## The screws
 
 `reach.py`, ten seconds, asks of every screw whether it clamps its part before it stands on the bottom of its hole (D-121). It writes `reach.json` and `docs/assets/img/reach.svg`. What it means for the goggle:
@@ -351,9 +381,9 @@ also `docs/assets/img/eyepiece-stop.svg`. What it means for the goggle: [docs/me
 | Caps of the battery sockets | 0.02 mm | 8.0 | 6.5 | 0.80 mm |
 | Cap over the charging socket | 0.30 mm | 5.7 | 2.1 | 1.00 mm |
 | Eyepieces | 0.07 mm | 2.9 | 2.9 | 0.70 mm |
-| Rings before the eyepieces | | | 1.6 | 0.70 mm |
+| Rings before the eyepieces | | | 1.9 | 0.70 mm |
 
-A turn and a half is little, but even the ring before the eyepiece, on 1.6 turns of M39 x 0.5, would let go at *several thousand newtons*. The air in the pod pushes on it with 93.
+Two turns are little, but even the ring before the eyepiece, on 1.9 turns of M39 x 0.5, would let go at *several thousand newtons*. The air in the pod pushes on it with 93.
 
 ## The cutters
 

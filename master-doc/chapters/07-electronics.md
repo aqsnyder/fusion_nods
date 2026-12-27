@@ -577,7 +577,7 @@ They come one after the other in the same line. The lower button goes on to the 
 
 **Today's take 0.8 to 12 N,** depending on the parts. The US military's standard asks for 2.8 to 11, and five in six of the keys take less.
 
-**The cold presses them.** The housing is closed for good. At -46 °C the nitrogen in it is down to 79 kPa, and the winter's air outside pushes the keys in like 2.6 m of water. In one goggle in six a key would press itself.
+**The cold presses them.** The housing is closed for good. At -46 °C the air in it is down to 79 kPa, and the winter's air outside pushes the keys in like 2.6 m of water. In one goggle in six a key would press itself.
 
 **The model's next version cures both** (D-124): a deeper recess in the plate, a stiffer switch of the same size, slightly harder silicone. A finger then needs 2.8 to 4.9 N, and no key presses itself.
 

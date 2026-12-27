@@ -136,12 +136,13 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 ## Phase 4: optics and housing
 
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
-- [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-124, D-126, D-128, D-129, D-131), after the [printed one](try-on.md) has been on the helmet (0B).
+- [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-124, D-126, D-128, D-129, D-131, D-135), after the [printed one](try-on.md) has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] Two caps for the eyecups, printed of TPU, with the model's next version (D-133), and the lens of the first bought module held into the sun (Q-105).
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
+- [ ] The empty metal, closed, two weeks in damp air with weighed bags of drying agent inside (ENV-6, Q-106).
 - [ ] A printed stand that holds the goggle before two small cameras, the eyepieces' lenses [pushed to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) (D-127), and then the goggle [calibrated](calibration.md) in it (DSP-6, REG-1, Q-99).
 - **Exit:** a wearable binocular unit.
 
