@@ -94,6 +94,24 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 <div class="new"></div>
 
+## In dust and sand
+
+{{ fig("docs/assets/img/sand.svg", "The slit behind an eyepiece's focus ring, cut through, with sand of the military test in its true size: today on the left, the model's next version on the right. Drawn from the CAD model.", height=4.4) }}
+
+<div class="two">
+
+**What keeps water out keeps dust out too.** But sand also gets to what moves outside the seals. A gap that stays narrower than a grain never sees one, and a wide one lets it fall out again. What jams is a gap that opens, takes a grain in and closes.
+
+**Today's focus rings do just that.** A program moved each part of the CAD model along its way and looked for the thickest grain that gets in beside it. One grain of 0.3 mm behind the ring bears more than a hand usually presses. In the next version the soft eyecup is the ring that one turns, wide enough for gloves, and its lip closes the slit at every setting.
+
+**Sapphire is harder than sand, germanium is not.** Sapphire stands before the cameras, germanium before the thermal core. Under a helicopter a minute of blowing sand takes 1 to 3 % of its light. So while sand blows, a piece of a freezer bag goes over it, which lets four fifths of the heat's light through.
+
+**Afterwards: rinse first, wipe then.** A dry cloth drags the grains over the glass. And one grain under a ring is a leak, so nothing is opened before all is clean.
+
+</div>
+
+<div class="new"></div>
+
 ## Does every screw clamp?
 
 {{ fig("docs/assets/img/reach.svg", "The room left before the tip of each kind of screw when it clamps its part, from the worst case on the left to what the model draws on the right. The dot is what is usual. In the orange zone the screw stands on the bottom of its hole first.", height=4.7) }}

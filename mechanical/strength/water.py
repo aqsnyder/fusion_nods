@@ -32,14 +32,14 @@ CELL = 0.15                             # mm
 NEAR = 0.06                             # mm: an O-ring is drawn squeezed, a hair off what it is pressed on. Farther away it doesn't touch
 SWELLS = 0.3                            # mm that rubber gives way into the room beside it: the model draws it squeezed and with square corners
 GLUE = 0.45                             # mm: what lies this near to both of two glued parts is full of glue
-RUBBER = ("O-ring", "Pod cable boot", "Pod cable seal", "Umbrella valve", "Key", "Silicone", "Thermal pad", "Eyecup")
+RUBBER = ("O-ring", "Pod cable boot", "Pod cable seal", "Umbrella valve", "Key", "Silicone", "Thermal pad")               # the eyecup is no seal: its lip only keeps sand out
 NOT_RUBBER = ("Key plate",)
 # Pairs of parts with glue or sealant between them; "" stands for whatever is beside the first. A sealing screw brings its own ring under its head
 GLUED = (("Cover glass", "Lens cell"), ("Cover glass", "Eyepiece front ring"), ("Flood light window", "Sensor housing"), ("Spot lens", "Spot light barrel"), ("Spot lens", "Sensor housing"),
          ("Spot light barrel", "Sensor housing"), ("Battery socket", "Mount bridge"), ("Battery socket", "Battery tray"), ("Sealing screw", ""))
 GLUED_NEXT = (("Camera window, ", "Camera window cap"), ("Thermal window, ", "Thermal window ring"))
-# Left out: wires and flat cables, which the 3D file only shows coarsely
-COARSE = ("Screen, lit", "Battery cable", "Light wires", "Battery wire", "Camera flex", "Flat cable", "Board C")
+# Left out: wires and flat cables, which the 3D file only shows coarsely, and a wire cloth, which it shows as a closed sheet
+COARSE = ("Screen, lit", "Battery cable", "Light wires", "Battery wire", "Camera flex", "Flat cable", "Board C", "Wire cloth")
 # What is filled at one time, and a box in it where the electronics are: does the water get there?
 UNITS = {
     "Sensor head": (lambda unit, name, box: unit in ("head", "left camera", "right camera"), ((-40, 40), (72, 88), (-21, -19))),

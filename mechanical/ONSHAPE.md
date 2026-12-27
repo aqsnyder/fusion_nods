@@ -229,6 +229,12 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - Behind the nylon disc FN-337 lies FN-377, 1.5 of the cord of a second O-ring FN-315, squeezed to 0.94. The drag screw FN-326 stands that much further back and gets a dot of silicone over its end.
   - The glue of the pins sets with each pod in the middle of its way and its drag screw a turn and a quarter in from where it touches.
   - Then the sizes at the top of [`slide.py`](strength/slide.py) get the drawings' numbers in front. Along the line between the pins the front one bears a pod alone from then on: `SLOT` in `strength/strength.py` becomes `True`, `POD` in `strength/bend.py` has the new lugs under `next` already.
+- **The eyecup as focus ring, and sand kept out** (D-138, [why](../docs/toughness.md#in-dust-and-sand)), drawn on 2026-12-27:
+  - FN-105: its root is 43.6 across, so that a hex key still gets past it to the drag screw. Behind it a sleeve of 41.9 with 20 grooves for the fingers, 40.0 inside. That is 0.2 narrower all round than the knurled grip of FN-103, on which it sits with ten ribs in the grip's grooves. Behind the grip
+    0.9 of rubber, then the lip, 38.4 inside and 40.0 outside, 0.4 narrower all round than the pod's collar. It opens towards its end, so that it finds back on the collar. At -1 dioptre it ends 30.5 ahead of the eyes. At -4 it stays 0.2 clear of the pod's rear lug, at +2 it still lies 0.3 on the collar.
+  - FN-101: a flat under the boss of the drag screw, 4.95 ±0.05 below the top of the lug. The lip turns through under it.
+  - FN-378: a disc of wire cloth 15 across, 150 mesh, behind the vent cover FN-138 of the pack.
+  - `THREADS` in `model.py` allows the two places where the rubber lies stretched on metal. Then [`sand.py`](strength/sand.py) runs again.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.

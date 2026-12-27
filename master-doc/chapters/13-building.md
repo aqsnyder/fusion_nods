@@ -32,7 +32,7 @@ The drawings of all metal parts are in [appendix F](#c-F).
 
 ## Before any metal is cut
 
-The model's next version has to be finished, with other grooves, another rubber and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), buttons that click at every size ([chapter 7](#c-07)), and eyepieces that slide without jamming, two pages on. A goggle of plastic is tried on, as shown after that. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+The model's next version has to be finished, with other grooves, another rubber and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), buttons that click at every size ([chapter 7](#c-07)), eyepieces that slide without jamming, two pages on, and focus rings that sand can't stop ([chapter 8](#c-08)). A goggle of plastic is tried on, as shown after that. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
 
 {{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
 
