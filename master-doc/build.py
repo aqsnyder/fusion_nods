@@ -5,6 +5,7 @@
     python3 master-doc/build.py --check      is everything in it, and does it still agree with the repository?
     python3 master-doc/build.py --changed    what changed in the sources of each chapter since it was last read
     python3 master-doc/build.py --read 05    note that chapter 05 was read again and agrees with its sources
+    python3 master-doc/build.py --states     write the list at the top of docs/proof.md anew from its rows
 
 Tables, pictures, study results and lists come out of the repository at every build. The text in chapters/ is
 written by hand; README.md says how the checks keep it true. Needs the packages in requirements.txt and Chromium.
@@ -42,6 +43,8 @@ SITE = "https://aqsnyder.github.io/fusion_nods/"
 HUB = "https://github.com/aqsnyder/fusion_nods/blob/main/"
 NEWEST = "https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf"
 READ = HERE / "read.json"
+PROOF = ROOT / "docs/proof.md"
+STATES = "Drawn", "Calculated", "Simulated", "Next version", "Falls short", "Open", "Rule"
 TITLES = {}           # headings by their place in the document
 DPI = 230
 COVER = ("docs/assets/img/exploded/cover.png", "width: 8.3in; right: -0.3in; top: 0.5in")
@@ -180,6 +183,13 @@ class Tools:
         keep = cols if cols is not None else range(len(h))
         rows = [[r[i] if i < len(r) else "" for i in keep] for r in rows if not (skip and skip(r))]
         return self.table(head or [h[i] for i in keep], rows, cls, os.path.dirname(name) + "/", anchor)
+
+    def stand(self, part):
+        """The requirements of one part, and beside each what docs/proof.md says of it."""
+        head, rows = repo.table("docs/requirements.md", part)
+        more, says = repo.table("docs/proof.md", part)
+        says = {r[0]: r[1:] for r in says}
+        return self.table(head + more[1:], [r + says[r[0]] for r in rows], "tight stand", anchor=0)
 
     def page_text(self, name, heading):
         text = re.sub(r"^\{: .*?\}\n", "", repo.section(name, heading), flags=re.M)
@@ -484,15 +494,13 @@ def numbers(text):
     return [(n, u) for n, u, *_ in found]
 
 
-def unsourced(c):
-    """Numbers in a chapter's text that none of its sources holds."""
-    known = set()
-    for s in c.reads:
-        known.update(numbers(repo.source_text(s)))
+def unsourced(text, sources, own=()):
+    """Numbers in a text that none of these sources holds."""
+    known = {n for s in sources for n in numbers(s)}
     bare = {n for n, _ in known}
     out = []
-    for n, u in numbers(c.lead + "\n" + c.text):
-        if (not u and float(n) < 13) or f"{n} {u}".strip() in c.own:
+    for n, u in numbers(text):
+        if (not u and float(n) < 13) or f"{n} {u}".strip() in own:
             continue
         if (n, u) in known or (n, "") in known or (not u and n in bare):
             continue
@@ -508,6 +516,52 @@ def inventory():
                     "mechanical/parts/*.pdf", "bom/*.csv", "order/*.csv", "gateware/README.md", "firmware/README.md", "hw/lib/CHECKED.md"):
         names += [str(p.relative_to(ROOT)) for p in ROOT.glob(pattern)]
     return sorted(set(names))
+
+
+def led_to(text):
+    """What the links of a text on a page of docs/ lead to in this repository: whole pages, or the sections that they name."""
+    out = []
+    for name, at in re.findall(r"\]\(([^)#]*)#?([^)]*)\)", text):
+        if "://" in name and not name.startswith(HUB):
+            continue
+        file = ROOT / (name[len(HUB):] if "://" in name else f"docs/{name}")
+        page = file.read_text(encoding="utf-8") if file.is_file() else ""
+        names = {re.sub(r"[^\w -]", "", h.replace("_", "").lower()).replace(" ", "-"): h for h in re.findall(r"^#+[ \t]+(.*?)[ \t]*$", page, re.M)}
+        if not page or at and at not in names:
+            raise KeyError(f"{name}#{at}")
+        out.append(repo.section_of(page, names[at]) if at else page)
+    return out
+
+
+def stands():
+    """docs/proof.md: {state: the requirements that stand there by its rows}, and what is wrong with the rows."""
+    asked = {m[1]: m[0] for m in re.finditer(r"^\| ([A-Z]+-\d+) \|.*", (ROOT / "docs/requirements.md").read_text(encoding="utf-8"), re.M)}
+    rows = [[c.strip() for c in m[1].split("|")] for m in re.finditer(r"^\|( [A-Z]+-\d+ \|.*)\|$", PROOF.read_text(encoding="utf-8"), re.M)]
+    wrong, found = [], {state: [] for state in STATES}
+    for name, state, why, rest in rows:
+        if state in found:
+            found[state].append(name)
+        else:
+            wrong.append(f"docs/proof.md says of {name} that it is \"{state}\". It knows {', '.join(STATES)}.")
+        try:
+            led_to(rest)
+            if miss := unsourced(why, [asked.get(name, ""), *led_to(why)]):
+                wrong.append(f"docs/proof.md, {name}: {', '.join(miss)} can't be found where its links lead.")
+        except KeyError as e:
+            wrong.append(f"docs/proof.md, {name}: {e.args[0]} doesn't exist.")
+    if [name for name, *_ in rows] != list(asked):
+        odd = sorted(set(asked) ^ {name for name, *_ in rows})
+        wrong.append(f"docs/proof.md needs one row for each requirement, in their order{': see ' + ', '.join(odd) if odd else ''}.")
+    return found, wrong
+
+
+def listed(text, found):
+    """docs/proof.md with the list at its top as its rows have it."""
+    for state, names in found.items():
+        text, n = re.subn(rf"^(\| \*\*{state}\*\* \| .* \|)[^|]*\|$", lambda m: f"{m[1]} {len(names)}: {', '.join(names)} |", text, flags=re.M)
+        if n != 1:
+            sys.exit(f"docs/proof.md has no line for \"{state}\" in the list at its top.")
+    return text
 
 
 def check():
@@ -531,8 +585,12 @@ def check():
     for key, late in stale().items():
         wrong.append(f"Chapter {key} was written from another version of {', '.join(late)}. See --changed, correct the text, then --read {key}.")
     for c in chapters():
-        if miss := unsourced(c):
+        if miss := unsourced(c.lead + "\n" + c.text, [repo.source_text(s) for s in c.reads], c.own):
             wrong.append(f"Chapter {c.key} has numbers that none of its sources holds: {', '.join(miss)}.")
+    found, odd = stands()
+    wrong += odd
+    if listed(text := PROOF.read_text(encoding="utf-8"), found) != text:
+        wrong.append("The list at the top of docs/proof.md doesn't fit its rows: --states writes it.")
     # the README is the front door on GitHub: it leads to every page and shows the model as it is now
     front = (ROOT / "README.md").read_text(encoding="utf-8")
     wrong += [f"README.md doesn't lead to docs/{p.name}." for p in sorted((ROOT / "docs").glob("*.md")) if f"(docs/{p.name})" not in front]
@@ -575,12 +633,18 @@ def main():
     ap.add_argument("--check", action="store_true", help="is everything in it, and does it agree with the repository?")
     ap.add_argument("--changed", action="store_true", help="what changed in the sources since each chapter was read")
     ap.add_argument("--read", nargs="+", metavar="CHAPTER", help="note that these chapters agree with their sources, or 'all'")
+    ap.add_argument("--states", action="store_true", help="write the list at the top of docs/proof.md anew")
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     if args.read:
         return note_read(args.read)
     if args.changed:
         return changed()
+    if args.states:
+        found, wrong = stands()
+        PROOF.write_text(listed(PROOF.read_text(encoding="utf-8"), found), encoding="utf-8")
+        print("\n".join([*wrong, *(f"{state}: {len(names)}" for state, names in found.items())]))
+        sys.exit(bool(wrong))
     if args.check:
         wrong = check()
         print("\n".join(wrong) or "The master document covers the repository and agrees with it.")

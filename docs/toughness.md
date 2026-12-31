@@ -7,7 +7,7 @@ nav_order: 10.6
 {: .no_toc }
 
 What the goggle has to survive, where each level comes from, what the design does about it, and what still falls short. Aaron, 2026-12-22: "it
-needs to survive the most austere environments in any temperature and climate". Requirements: [ENV-1 to ENV-13](requirements.md#toughness).
+needs to survive the most austere environments in any temperature and climate". Requirements: [ENV-1 to ENV-14](requirements.md#toughness).
 
 {: .guess }
 **Nothing here has been tested.** The goggle exists on paper. *Simulated* means calculated on the drawn parts, *estimated* a hand calculation.
@@ -110,7 +110,7 @@ seize the screws.* What keeps it off, in the next version (D-129):
 | Where | What is done |
 |---|---|
 | 46 screws that stay in | Thread locker over the whole thread and under the head. Once hard it [fills the thread](https://next.henkel-adhesives.com/at/en/applications/threadlockers.html). What wells out all round the head shows that it is full |
-| What is opened or turned again: the eyepieces, the caps over the windows and behind the battery sockets, the cameras' ring nuts, the thermal window's ring, the pins on which the eyepieces slide, their two drag screws, the dowels | Grease, enough to fill it, and new grease after the sea. The eyepieces' threads aren't bare any more either (D-128). The pins stay of 440C, because nothing softer bears a fall, and that steel [rusts within a week of salt spray](https://blog.misumiusa.com/low-temperature-black-chrome-plating/) |
+| What is opened or turned again: the eyepieces, the caps over the windows and behind the battery sockets, the cameras' ring nuts, the thermal window's ring, the pins on which the eyepieces slide, their two drag screws, the dowels | Grease, enough to fill it, and new grease after the sea. The eyepieces' threads (D-128) and the holes that run on the pins (D-137) aren't bare any more either. The pins stay of 440C, because nothing softer bears a fall, and that steel [rusts within a week of salt spray](https://blog.misumiusa.com/low-temperature-black-chrome-plating/) |
 | Bare places for the ground of boards and cable | Only inside a seal. The mount bridge, which carries the cable's braid, was to lie on the housing with its whole face bare. Now both are anodised there, and inside the O-ring a strip of copper braid joins them. Faces that are only kept bare would stay *0.025 mm* apart, because the coat round them [grows by half its thickness](https://fiveflute.com/guide/how-to-design-and-manufacture-anodized-aluminum-parts). An ohmmeter has to show less than 0.1 Ω from the battery socket's shell to the housing |
 | The hard coat itself | Sealed after dyeing. A hard coat is [left open unless the order says so](https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MIL_A_8625F.pdf), and a sealed one [stands salt far better](https://www.finishing.com/459/53.shtml) |
 | Screws, dowels, drag screws | A4 or A286 steel, or titanium. Eight on the battery lid, two dowels and both drag screws were ordinary stainless steel |
@@ -195,7 +195,8 @@ On earth that gives way by a centimetre a fall of 1 m brings some *200 g*, and n
 - **As drawn today the screws go first.** Each of the two rear ones would have to hold up to *3,600 N* until the fall is over, and the head of an ordinary one tears off at *1,360*. In the worst direction that is so from *0.2 m* on.
   Where the carrier is pulled up, its metal would crack at a sharp corner before 1.5 m as well.
 - **In the next version the carrier gives, as it should** (D-126). Its two M3 of titanium have to hold *3,300 N* at most and stretch at *4,160*. Its own metal stretches by *5 %* in its worst corner, and bears 11.
-  Up to *0.3 mm* of that stay. Then it is changed, with its four screws, and the FPGA lines the pictures up again. Pins, lugs and housing hold.
+  Up to *0.3 mm* of that stay. Then it is changed, with its four screws, and the FPGA lines the pictures up again. Pins, lugs and housing hold, although an eyepiece's front pin alone then bears what goes ahead, because the rear one
+  [runs in a slot](mechanical.md#do-the-eyepieces-slide) (D-137).
 - **If the pods land first, all the rest hangs on them,** 2.8 times as much, and on one alone 6.6 times. In the next version the carrier bears that from at least *0.8 m* onto both and *0.3 m* onto one. The soft eyecups, which make it gentler, aren't counted.
 - **A pod pushed ahead strikes the housing** behind it: when the housing lands from *0.8 m* on, when both pods do from *0.2*, one alone from *0.1*. That blow isn't calculated. A lanyard and a [hard case](#in-its-case) are part of the outfit.
 

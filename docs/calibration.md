@@ -77,7 +77,7 @@ and all did as well as the others. At 0.3 °C the program doesn't find the dots 
 | The stand level with the board | *half a degree* | That puts 0.03° between your eyes, up and down |
 | 1.3 m to the board | *3 mm* | Hardly matters |
 
-These sizes are in [`calibration/board.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/calibration/board.toml). Set the eyepieces 64 mm apart and sharp for your eyes, and take the eyecups off. Afterwards you can slide them to the width of your eyes: that changes nothing in the picture.
+These sizes are in [`calibration/board.toml`](https://github.com/aqsnyder/fusion_nods/blob/main/calibration/board.toml). Set the eyepieces 64 mm apart and sharp for your eyes, and take the eyecups off. Afterwards you can slide them to the width of your eyes: that [tilts a picture](mechanical.md#do-the-eyepieces-slide) by *one arcminute* as a rule, less than a pixel.
 
 ## First: the lenses in the middle of their eyepiece
 

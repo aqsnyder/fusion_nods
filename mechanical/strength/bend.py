@@ -30,7 +30,8 @@ from strength import G, HERE, KNOCK, ROOT, calls, layout, seal
 
 METAL = {"7075-T6": (503, 572, 0.11), "6061-T6": (276, 310, 0.12)}      # MPa: where it yields and where it tears; how far it stretches until then
 PIN = 3.0, 200000, 1740                     # mm, MPa: an eye-spacing pin of 440C, hardened to 56 HRC: how thick, its modulus, where it bends for good
-LUGS = (13.2, 17.0), (47.0, 50.0)           # the carrier's two lugs on each side, mm from the middle; the pod's own lug is 18 mm wide
+LUGS = (13.2, 17.0), (47.0, 50.0)           # the carrier's two lugs on each side, mm from the middle
+POD = {"today": ((9, 0), (9, 0)), "next": ((9, 0.1375), (10, 0))}     # the pod's lugs on rear and front pin, mm: half their width, and how far their hole goes on to both sides along the line between the pins (D-137)
 SPACING = 58, 60, 62, 64, 66, 68, 70, 72    # mm between the eyes: how far apart the pods stand
 BED = 50000                                 # N/mm for each mm of a pin's length: aluminium round steel. Half or twice of it changes a pin's stress by a tenth
 WAYS = 0, 60, 90, 120, 150, 180, 300        # degrees from ahead over up: where a rear or a front screw has most to hold, and straight ahead
@@ -195,13 +196,17 @@ def pod(when, a):
         here = [(g, c) for n, g, c in parts if n != "Pod body" and (c[1] > box) == ahead]
         g = sum(q for q, _ in here)
         f = f + part.load(strength.handed(part, np.flatnonzero(faces), KNOCK * G * g * way, sum(q * c for q, c in here) / g))
-    bores = [np.flatnonzero((np.hypot(-part.middle[:, 1] - v[f"pin{k}_f"], part.middle[:, 2] - v[f"pin{k}_z"]) < 1.6) & (abs(part.middle[:, 0]) < 9.05) & (abs(part.normal[:, 0]) < 0.2)) for k in (1, 2)]
-    return rows(part, Yielding(part, *METAL["6061-T6"]), tight.Held(part, (np.concatenate(bores), np.zeros(len(part.area)))), f)
+    pins = [np.array([v[f"pin{k}_f"], v[f"pin{k}_z"]]) for k in (1, 2)]
+    line, bores, gaps = (pins[1] - pins[0]) / np.linalg.norm(pins[1] - pins[0]), [], np.zeros(len(part.area))
+    for at, (half, longer) in zip(pins, POD[when]):
+        bores.append(np.flatnonzero((np.hypot(-part.middle[:, 1] - at[0], part.middle[:, 2] - at[1]) < 1.7) & (abs(part.middle[:, 0]) < half + 0.05) & (abs(part.normal[:, 0]) < 0.2)))
+        gaps[bores[-1]] = longer * abs(part.normal[bores[-1]][:, 1:] * [-1, 1] @ line)      # so far a slot's ends stand from the pin
+    return rows(part, Yielding(part, *METAL["6061-T6"]), tight.Held(part, (np.concatenate(bores), gaps)), f)
 
 
 @functools.cache
-def pin(spacing):
-    """An eye-spacing pin as a beam in its two lugs and in the pod's, for 1 N: its highest stress, MPa, and how far the pod moves, mm."""
+def pin(spacing, half):
+    """An eye-spacing pin as a beam in its two lugs and in the pod's, of that half width, for 1 N: its highest stress, MPa, and how far the pod moves, mm."""
     d, E, _ = PIN
     step = 0.25
     x = np.arange(LUGS[0][0], LUGS[1][1] + step / 2, step)
@@ -215,7 +220,7 @@ def pin(spacing):
         share = BED * step * (0.5 if i in (0, n - 1) else 1)
         if any(low - 1e-9 <= at <= high + 1e-9 for low, high in LUGS):
             K[2 * i, 2 * i] += share
-        if abs(at - spacing / 2) < 9 + 1e-9:
+        if abs(at - spacing / 2) < half + 1e-9:
             v = np.zeros(2 * n + 2)
             v[[2 * i, -2, -1]] = 1, -1, spacing / 2 - at
             K += share * np.outer(v, v)
@@ -252,21 +257,22 @@ def housing(when, pull, a, g):
 
 
 # ---------------------------------------------------------------- the fall
-def chain(found, height):
+def chain(found, height, when):
     """{direction: what a fall from that height comes to}: the knock at which the work of carrier, pods and pins is that of the fall, and what each of them bears there."""
-    out, grams = {}, strength.weight("pod")[0]                                       # both pods
+    out = {}
     for a, name in strength.ways():
         if str(a) not in found["carrier"] or str(a) not in found["pod"]:
             continue
-        on = [float(np.linalg.norm(q)) for q in strength.pins_take(a)[1]]
+        on = [float(np.linalg.norm(q)) for q in strength.pins_take(a, POD[when][0][1] > 0)[1]]
         table = [[{"g": 0, "J": 0, "mm": 0, "stretched": 0}, *found[p][str(a)]] for p in ("carrier", "pod")]
-        slack = max(pin(s)[1] for s in SPACING) * sum(F ** 2 for F in on) / KNOCK ** 2 / 2000      # J for 1 g2, both pins of a pod
+        stress, gives = zip(*([max(pin(s, half)[k] for s in SPACING) for k in (0, 1)] for half, _ in POD[when]))        # of the rear and of the front pin
+        slack = sum(q * F ** 2 for q, F in zip(gives, on)) / KNOCK ** 2 / 2000                    # J for 1 g2, both pins of a pod
 
         def at(k, g, what):                                 # between two steps; work grows with the square of the knock at first
             power = 0.5 if what == "J" else 1
             return float(np.interp(g, [q["g"] for q in table[k]], [q[what] ** power for q in table[k]])) ** (1 / power)
         work = lambda g: at(0, g, "J") + 2 * at(1, g, "J") + 2 * slack * g ** 2
-        want, most = grams / 1000 * 9.81 * height, min(q[-1]["g"] for q in table)
+        want, most = found["pods_g"] / 1000 * 9.81 * height, min(q[-1]["g"] for q in table)
         if work(most) < want:
             out[name] = {"beyond": most}
             continue
@@ -275,9 +281,9 @@ def chain(found, height):
             low, high = ((low + high) / 2, high) if work((low + high) / 2) < want else (low, (low + high) / 2)
         screws = {j: [round(float(np.interp(high, [0, *(q["g"] for q in found["carrier"][str(a)])], [0, *(q["screws"][j][k] for q in found["carrier"][str(a)])]))) for k in (0, 1)]
                   for j in found["carrier"][str(a)][0]["screws"]}
-        bent = max(pin(s)[0] for s in SPACING) * max(on) * high / KNOCK
+        bent = max(q * F for q, F in zip(stress, on)) * high / KNOCK
         stays = sum(at(k, high, "mm") - table[k][1]["mm"] * high / table[k][1]["g"] for k in (0, 1))        # what is more than the first step, which is elastic, comes to by then
-        out[name] = {"g": round(high), "carrier_J": round(at(0, high, "J"), 2), "pods_J": round(2 * at(1, high, "J"), 2), "pins_J": round(2 * slack * high ** 2, 2), "screws": screws,
+        out[name] = {"g": round(high), "carrier_J": round(at(0, high, "J"), 2), "pods_J": round(2 * at(1, high, "J"), 2), "pins_J": round(float(2 * slack * high ** 2), 2), "screws": screws,
                      "carrier_stretched": round(at(0, high, "stretched"), 3), "pod_stretched": round(at(1, high, "stretched"), 3), "mm": round(at(0, high, "mm") + at(1, high, "mm"), 1), "stays_mm": round(max(stays, 0), 1), "pin_MPa": round(bent)}
     return out
 
@@ -287,7 +293,7 @@ def heights(found, when):
     as the steps go, "followed". The housing is what lands. If the pods do, all the rest hangs on them, 2.8 times as much, and everything comes from that much lower down."""
     out = {}
     for h in np.arange(1, 251) / 50:
-        for name, q in chain(found, h).items():
+        for name, q in chain(found, h, when).items():
             if "g" not in q:
                 continue
             mine = out.setdefault(name, {})
@@ -328,7 +334,7 @@ def draw(both):
             continue
         points = [(0, 0)]
         for h in np.arange(1, 41) * far / 40:
-            now = [max(tight.together(*s) for s in q["screws"].values()) for q in chain(both[when], h).values() if "g" in q]
+            now = [max(tight.together(*s) for s in q["screws"].values()) for q in chain(both[when], h, when).values() if "g" in q]
             if now:
                 points.append((h, max(now)))
         out.append(f'<path d="M{"L".join(f"{x(h):.1f} {y(n):.1f}" for h, n in points)}" fill="none" stroke="{colour}" stroke-width="2.5" stroke-linejoin="round"/>')
@@ -362,7 +368,8 @@ def main(*args):
     with ProcessPoolExecutor(2, max_tasks_per_child=1, mp_context=multiprocessing.get_context("spawn")) as pool:
         for (name, _, a), got in pool.map(one, [(name, when, a) for name in names if name != "housing" for a in ways]):
             found[name][str(a)] = got
-        found["fall"], found["heights, m"] = chain(found, FALL), heights(found, when)
+        found["pods_g"] = round(float(strength.weight("pod")[0]), 2)
+        found["fall"], found["heights, m"] = chain(found, FALL, when), heights(found, when)
         if "housing" in names:
             hardest = max((q for q in found["fall"].items() if "g" in q[1]), key=lambda q: max(s[0] for s in q[1]["screws"].values()))
             a = next(a for a, name in strength.ways() if name == hardest[0])

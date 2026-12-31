@@ -8,7 +8,7 @@ nav_order: 10
 The model lives in [Onshape](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805),
 which is the source of truth for geometry. Exports and the board interface files go in
 [`mechanical/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical). Requirements: MEC-1 to MEC-7, DSP-3 to
-DSP-5, ENV-1 to ENV-13. What it has to survive is on its own page, [Toughness](toughness.md). Sections 8.1 and 10 of the
+DSP-5, ENV-1 to ENV-14. What it has to survive is on its own page, [Toughness](toughness.md). Sections 8.1 and 10 of the
 [study](01-architecture-study.md) reason about the earlier two-tube layout.
 
 ## Architecture
@@ -153,7 +153,7 @@ The fits that decide whether the goggle works:
 
 | What | Fit | Why |
 |---|---|---|
-| Pod on its front pin | 3.010 +0.008/0 mm holes, reamed, on ground 3 mm pins; the two holes parallel within 0.02 mm | A pod must not tilt its picture by more than 3 arcminutes (MEC-2) |
+| Pod on its pins | 3.010 +0.008/0 mm holes for the front one, reamed, on ground 3 mm pins; those for the rear one parallel within 0.02 mm, in the next version as slots | A pod must not tilt its picture by more than 3 arcminutes (MEC-2), nor [jam](#do-the-eyepieces-slide) |
 | Camera modules in the housing | Seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart | What is left is taken out by calibration (REG-1) |
 | Lens thread to the sensor's seat | Square within 0.02 mm over 23.4 mm | A tilted sensor is sharp on one side only (MEC-6) |
 | Each camera, turned about its own axis | Within 1.5°, its sensor's place on board B included. A dowel pin 14 mm from the axis leaves *0.3°*, the sensor on its board *0.4°* | The FPGA's memory holds only the camera rows that a straight camera needs ([picture path](picture-path.md#what-it-means-for-the-design)) |
@@ -189,7 +189,7 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
 
 **The head unit.**
 
-1. Hang both pods on the carrier first: each from below, then its two pins from the side.
+1. Hang both pods on the carrier first: each from below, then its two pins from the side. Slide each along before any glue goes in: it may get tight nowhere. In the next version the glue sets with [each drag screw tightened](#do-the-eyepieces-slide).
 2. Windows, light boards and the spot light are bonded into the empty housing, a week before anything else goes in.
 3. Grease the core's O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first through its slot.
 4. Slide the camera modules in from behind, flexes plugged in. Their nuts come from the front.
@@ -413,6 +413,32 @@ That switch belongs to the new plate. Behind today's one a finger would need *10
 **What only a hand can say:** whether one finds them blind and hits one at a time. The caps are 6.2 mm wide and 12 mm apart, where [guidance for cockpits](https://hfcc.dot.gov/publications/docs/GeneralGuidance/zz_FAA_GeneralGuidanceDoc_Chapter_06_Section_04.html) asks for 9.5 mm, and for 16 to 19 from middle to middle.
 The [printed goggle](try-on.md) has them where the real one will (Q-95).
 
+## Do the eyepieces slide?
+
+Each eyepiece slides on two pins to the width of your eyes, 58 to 72 mm, and its picture may tilt by *3 arcminutes* at most on the way (MEC-2), about two pixels. A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-slide) puts 400 of them together, every size
+somewhere between the limits that the drawings allow, lets the pins' glue set and slides them. *Calculated on 2026-12-27:*
+
+| | As drawn today | In the model's next version (D-137) |
+|---|---|---|
+| Jam on their way | *2 of 100*, and *19* if every size is at one of its limits | none, not at the limits either |
+| The picture tilts up or down by | *0.9 arcminutes* in half of them, up to *2.3* in nine of ten, *4.5* at most | *0.5*, *1.1*, *2.8* |
+| Friction may hold it off by another | *0.9*, *2.8*, *7.3* | *0.8*, *0.9*, *1.2* |
+| Stay within the 3 arcminutes, friction counted | *73 of 100* | *99 of 100* |
+| What keeps it there | A screw on a disc of nylon. When new, a knock of *3.5 g* or a push of *1.3 N* from below at the eyecup lifts the eyepiece out of its place | The same with a slice of rubber behind the nylon: *3.1 g* or *1.1 N* |
+| The same after years, in the cold and dry air | Nothing. Look up by more than 29°, and the picture tips by *21 arcminutes* | *2.2 g* or *0.8 N* |
+
+![Both pins of an eyepiece, cut across, today and in the next version, and how many eyepieces keep their picture within how many arcminutes](assets/img/slide.svg)
+
+**Why it jams.** The distance between the pins is fixed twice, by the holes in the carrier and by those in the eyepiece. Each may be off by 0.02 mm in both directions, and only the play in the rear hole, 0.06 mm, makes up for it.
+
+**The cure** is as old as pins in holes: one round hole and one slot. The rear pin runs in a slot, 0.3 mm longer than wide, that points at the front pin. So the distance no longer matters, and the slot's width can be made close. The front lug grows from 18 to 20 mm. The holes that run on the pins are
+hard anodised like the rest of the metal, with sizes that allow for the coat. And the glue of the pins sets while the drag screw pulls on them, so that they lie at the same side in every lug.
+
+**Why the screw lets go.** Nylon is hard: the screw squeezes the disc by only *0.008 mm*. A night at -40 °C makes the disc *0.004 mm* thinner than the metal round it, dry air another *0.006*. The rubber, cut from the cord of an O-ring that is on the list anyway, is squeezed by *0.56 mm*, a turn and a quarter of the
+screw after it touches.
+
+**Push the eyepiece, not its eyecup.** To slide it takes *2 to 7 N*. Like a drawer that is pushed at one corner it can jam under a push far from its pins, whatever the force. At the eyecup's rim that begins at a friction of *0.26*, on the eyepiece's side at *0.46*. With grease it should be *0.15*.
+
 ## What is still a guess
 
 {: .guess }
@@ -444,7 +470,7 @@ If the night test speaks for it (D-81, Q-27), the housing keeps its outside, and
 | Eye | Eye relief 20 mm from the lens's flat face; pods from 58 to 72 mm; the lens moves 0.23 mm per dioptre |
 | Low-light lens | M16 x 0.5, 6H thread in the cell; its pupil level with the eye, so that a sight lines up (AIM-1) |
 | Thermal lens | Behind a window of germanium, the one common glass that passes long-wave infrared and takes the water's weight at 3 mm |
-| Registration | Cameras and core in one part (REG-1 calibrates what is left). A pod must not tilt its picture by more than 3 arcminutes as it slides (MEC-2), so its two pins are ground and run in reamed holes |
+| Registration | Cameras and core in one part (REG-1 calibrates what is left). A pod must not tilt its picture by more than 3 arcminutes as it slides (MEC-2), so its two pins are ground and run in reamed holes, in the next version one of them [in a slot](#do-the-eyepieces-slide) |
 | Balance | Centre of mass under 80 mm forward of the mount |
 | Mount | Dovetail shoe for the Wilcox G24 (D-27), its dovetail *86 to 125 mm ahead of the eyes and 50 to 59 mm above them*: what the mount reaches |
 | Helmet | *Nothing solid within 10 mm of the brim*, whose trim ends 48 mm ahead of the eyes and 39 mm above them |
@@ -474,6 +500,9 @@ Model v0.14: volume times density for made parts, catalogue masses for bought on
 | Mount shoe with its screws | 16 g |
 | Housing screws and dowels | 7 g |
 | **Total** | **445 g as modelled; 446 to 456 g with coating, adhesive, solder and grease** |
+
+What one turns to focus, lenses, glass, cell, rings and eyecup, weighs *30 g* for each eye (DSP-7 allows 40). The [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) of the model comes to *449 g* before coating,
+most of the 4 g more in the pods.
 
 The battery pack: four cells 284 g, tray 62 g, lid 39 g, socket and plug 20 g, the rest 14 g.
 

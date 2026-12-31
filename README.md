@@ -90,6 +90,7 @@ flowchart LR
 | [Overview](docs/index.md) | The project on one page |
 | [Architecture study](docs/01-architecture-study.md) | Revision H. Candidates, trade-offs and the reasoning behind every choice |
 | [Requirements](docs/requirements.md) | Numbered and testable |
+| [Where each requirement stands](docs/proof.md) | What speaks for each of them today, and what is still to be shown |
 | [Thermal channel](docs/thermal.md) | Boson+ 640, its interface, and the Boson 320 stand-in |
 | [Low-light channel](docs/low-light.md) | IMX585, lens, IR illuminator |
 | [Display and optics](docs/display-optics.md) | Screen, pancake lens and its ray trace, registration |

@@ -16,6 +16,7 @@ In a pull request the PDF hangs on the workflow run, and the check below has to 
 | Numbers in the text | Every number has to stand in one of the chapter's sources |
 | The README on GitHub | The check asks that it leads to every page of `docs/` and names the newest model |
 | New pages, pictures, studies, films | The check asks for them until a chapter shows them or [`left-out.toml`](left-out.toml) says why not |
+| [Where each requirement stands](../docs/proof.md) | Each requirement needs its row there. The numbers in it have to stand where its links lead, and the list at the top has to say what the rows say |
 
 ## Working on it
 
@@ -25,6 +26,7 @@ python3 master-doc/build.py                    # master-doc/out/fusion-nods.pdf,
 python3 master-doc/build.py --check            # what is missing, behind or without a source
 python3 master-doc/build.py --changed          # for each chapter that is behind: what changed in its sources
 python3 master-doc/build.py --read 05 07       # after reading and correcting: these chapters agree with their sources
+python3 master-doc/build.py --states           # after a change of a row of docs/proof.md: the list at its top
 ```
 
 After any change in the repository: `--check`. If it names a chapter, look at `--changed`, correct the text, then `--read` it. Never

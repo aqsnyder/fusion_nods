@@ -223,6 +223,12 @@ After a change to the model or a board: run `export.py` (`--values` or `--copper
   - FN-375, fibre paper of 1 mm, 13.4 x 69, in each of the three gaps. FN-374, mica paper of 0.1 round each cell and a disc over its vent, cut crosswise so that it can't lie on a window. FN-365 of mica in place of fish paper.
     The strips FN-317 above the cells have a neck of 0.5 x 0.2 on the way to each.
   - Then [`cell.py`](heat/cell.py) runs again. At its top stand the sizes that it can't read from the 3D file: valve, neck, the lid with its screws, and the pressure at which the metal stays bent.
+- **Eyepieces that slide without jamming** (D-137, [why](../docs/mechanical.md#do-the-eyepieces-slide)). All sizes in mm, after the hard coat, which makes a hole 0.025 narrower:
+  - Pod body FN-101: the rear pin holes become slots along the line to the front pin, 3.025 ±0.010 wide and 3.30 ±0.05 long, their flats from x ±4.5 to ±9 and parallel to the front holes' axis within 0.01 over 18. The front lug
+    gets 20 wide, its holes 3.012 +0.015/0, two of 5.5. None of them is masked any more. A gauge pin of 3.010 goes through them, one of 3.04 doesn't.
+  - Behind the nylon disc FN-337 lies FN-377, 1.5 of the cord of a second O-ring FN-315, squeezed to 0.94. The drag screw FN-326 stands that much further back and gets a dot of silicone over its end.
+  - The glue of the pins sets with each pod in the middle of its way and its drag screw a turn and a quarter in from where it touches.
+  - Then the sizes at the top of [`slide.py`](strength/slide.py) get the drawings' numbers in front. Along the line between the pins the front one bears a pod alone from then on: `SLOT` in `strength/strength.py` becomes `True`, `POD` in `strength/bend.py` has the new lugs under `next` already.
 - **What holds the inside in a fall** (D-117, [why](../docs/toughness.md#a-fall-and-what-is-inside)), looked up in the 3D file on 2026-12-25:
   - Board A's seventh screw, M2 like the others, at (-43.4, 5.0) of its interface file, x 43.4 and 85.8 mm ahead as worn. A post comes down to it from the housing's ceiling, from z -14.0 to -17.1. Nothing stands in its way.
   - Board E's third screw at (4.4, 6.0) of its interface file, x -3.6 and z -31.2 in the pack, on a post of the tray. M1.6, because M2 would leave only 0.5 mm of board beside its hole.
