@@ -134,9 +134,9 @@ static int update() {
     known += w.sent() > 0 && w.came(DONE) && w.holds(1, e);
   }
   w.adapter_volts = 4.7;
-  w.battery.energy = 0;
+  w.battery.left = 0.065;
   expect(known == 2 && port_volts(BATTERY) < 5.7f && w.on_battery() == 1, "the adapter is known at 3.9 and at 5.4 V, and a pack that is empty at 5.6 V isn't taken for it");
-  w.battery.energy = w.battery.full;
+  w.battery.left = 1;
 
   // Two orders without pulling the plug between them, and the goggle doesn't do the same one twice
   Set f(6), g(7);

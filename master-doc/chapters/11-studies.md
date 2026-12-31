@@ -62,7 +62,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Seals:** the squeeze on each, what damp and sand do there ([chapter 8](#c-08)).
 - **Screws, rings, buttons:** whether each of 74 screws clamps and holds what hangs on it, each threaded ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
 - **Heat:** screens 24.6 °C above still air, in full sun 43.
-- **A failing battery cell, a radio beside the goggle** ([chapter 8](#c-08)).
+- **The battery in the frost, a failing cell, a radio nearby** ([chapter 8](#c-08)).
 
 ## Both eyes and the heat in line
 
@@ -93,7 +93,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## Inside the microcontroller
 
-- **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for about a third of it.
+- **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for two fifths of it at most.
 - **160 storms** of random buttons, flips, light and broken parts: the picture came back after each, and no part was treated wrongly.
 - **New software:** the plug pulled at 235 moments, 16 kinds of wrong file, a new version that hangs or shows no picture. A version that works always came back.
 

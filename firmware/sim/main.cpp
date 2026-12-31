@@ -890,13 +890,13 @@ static int signs() {
   w.run(4);
   shows("A fault, here the left camera", "LEFT OUT");
   w.camera[0].broken = false;
-  w.battery.energy = w.battery.watts * 25 * 60;
+  w.battery.last(25 * 60, w.battery.watts);
   w.run(4);
   w.until([&] { return w.sign()[0] == '.'; }, 2);
   w.until([&] { return w.sign()[0] == '#'; }, 2);
   w.run(0.05);
   shows("Half an hour left or less: this blinks", "0:2");
-  w.battery.energy = w.battery.full;
+  w.battery.left = 1;
   w.run(4);
   holds(3, "Both upper buttons held", "LET GO: OFF");
   fclose(f);
@@ -1153,7 +1153,7 @@ static int faults() {
 static int battery_runs_out() {
   Goggle w;
   w.light[0] = w.light[1] = 8;
-  auto truth = [&] { return w.battery.energy / w.battery.watts / 60; };
+  auto truth = [&] { return w.battery.lasts() / 60; };
   auto watched = [&](const char *when, int seconds, int changes_at_most) {
     double off = 0;
     int changes = 0, was = battery.minutes;
@@ -1179,10 +1179,10 @@ static int battery_runs_out() {
   w.press(2, 1.2);
   w.run(5);
   watched("without it", 40, 2);
-  w.battery.energy = w.battery.full * 0.4;
+  w.battery.left = 0.45;
   w.run(2);
   watched("less than half full,", 10, 1);
-  w.battery.energy = w.battery.watts * 31 * 60;
+  w.battery.last(31 * 60, w.battery.watts);
   w.run(2);
   expect(!battery.low, "31 minutes left: no warning yet");
   double s = w.until([&] { return battery.low; }, 200);
@@ -1190,23 +1190,30 @@ static int battery_runs_out() {
   int on = 0, off = 0;
   for (int i = 0; i < 40; i++) { w.run(0.1); (w.sign()[0] == '#' ? on : off)++; }
   expect(on > 12 && off > 12, "its sign blinks");
-  w.battery.energy = w.battery.watts * 60;
-  s = w.until([&] { return !w.pin[PWR_EN]; }, 120);
-  expect(s > 0, "switched off in order after another %.0f s, at %.1f V", s, w.battery.volts());
-  number("empty_volts", w.battery.volts());
+  w.battery.last(8 * 60, w.battery.watts);
+  w.press(2, 1.2);                                      // the flood light now would leave no more than 5.7 V
+  w.run(10);
+  expect(w.both() && w.lamp_watts() < 1, "8 minutes before the end the flood light gets no more than %.1f W, and the goggle goes on with %.2f V", w.lamp_watts(), w.battery.volts());
+  w.press(2, 1.2);
+  w.run(1);
+  w.battery.last(60, w.battery.watts);
+  double least = 9;
+  s = w.until([&] { return least = std::min(least, w.battery.volts()), !w.pin[PWR_EN]; }, 400);
+  expect(s > 0 && least > 5.7, "switched off in order after another %.0f s, at %.2f V", s, least);
+  number("empty_volts", least);
   w.run(2);
   expect(!keep.on, "and it stays off");
-  w.battery.energy = w.battery.full;
+  w.battery.left = 1;
   w.press(3, 1.2);
   s = w.until([&] { return w.both(); }, 5);
   expect(s >= 0, "with a new battery both keys switch it on: %.2f s", s);
-  int least = battery.minutes, most = least;
+  int from = battery.minutes, to = from;
   for (int i = 0; i < 100; i++) {
     w.run(0.1);
-    least = std::min(least, battery.minutes);
-    most = std::max(most, battery.minutes);
+    from = std::min(from, battery.minutes);
+    to = std::max(to, battery.minutes);
   }
-  expect(least > 0 && most - least <= 20, "and the hours stay as they are while the thermal core still starts: %d to %d minutes", least, most);
+  expect(from > 0 && to - from <= 20, "and the hours stay as they are while the thermal core still starts: %d to %d minutes", from, to);
   return w.finish();
 }
 
@@ -1287,6 +1294,46 @@ static int cold() {
   expect(s >= 0 && s < 2, "at -40 degrees a picture after %.2f s, if the screens can do it", s);
   w.wait(300);
   expect(w.both() && w.screen[0].level == 4 && w.sign() == "###..", "five minutes later all is well [%s]", w.sign().c_str());
+  // In the frost the flood light pulls the battery's voltage down a long way. When little is left the light has to give way, not the goggle
+  double load = w.battery.watts, least = 9, shines = 9, amperes = 0;
+  w.battery.celsius = -36;                              // what it loses inside keeps it above the air: mechanical/heat/cold.json
+  keep.power = 3;
+  w.press(2, 1.2);
+  w.run(5);
+  expect(fabs(w.lamp_watts() - 2.8) < 0.01, "a full battery in the frost: the flood light gets its %.1f W", w.lamp_watts());
+  w.each_ms = [&] { amperes = std::max(amperes, w.battery.watts / w.battery.volts()); };
+  keep.lamp = 2;                                        // both, switched off and on. The voltage only sinks once they shine, and the pack's limiter waits for nobody
+  w.battery.greed = 1.145;
+  w.rail = 3.36;
+  for (double minutes : {240, 200, 160, 120}) {
+    w.press(2, 1.2);
+    w.battery.last(minutes * 60, load * 1.145);
+    w.run(1);
+    w.press(2, 1.2);
+    w.run(1);
+    core_flat();
+    w.run(2);
+  }
+  expect(amperes < Battery::LIMIT && w.both(), "both lights switched on in the frost, with less and less in the battery, and the shutter moves: no more than %.2f A", amperes);
+  keep.lamp = 0;
+  w.battery.greed = 1;
+  w.rail = 3.398;
+  w.run(1);
+  w.each_ms = [&] { least = std::min(least, w.battery.volts()); };
+  for (double minutes : {75, 45, 33, 4}) {
+    w.battery.last(minutes * 60, load);
+    w.run(4);
+    double jumps = 0;
+    least = 9;
+    for (int i = 0; i < 40; i++) {
+      double was = w.lamp_watts();
+      w.run(0.1);
+      jumps = std::max(jumps, fabs(w.lamp_watts() - was));
+    }
+    expect(w.both() && w.lamp_watts() < shines && least > Battery::EMPTY - 0.05, "%.0f minutes before the end it gets %.2f W, and the goggle goes on with %.2f V", minutes, w.lamp_watts(), w.battery.volts());
+    expect(jumps < 0.02, "and it doesn't flicker: at most %.3f W from one tenth of a second to the next", jumps);
+    shines = w.lamp_watts();
+  }
   return w.finish();
 }
 
@@ -1452,17 +1499,22 @@ static int lamps() {
   w.rail = 3.36;                                        // and its chip measures too much
   double amperes = 0, dimmest = 9;
   w.each_ms = [&] { amperes = std::max(amperes, w.battery.watts / w.battery.volts()); };
-  for (double left = 0.1; left > 0.005; left -= 0.005) {
-    w.battery.energy = w.battery.full * left;
+  for (double left = 0.5; left > 0.215; left -= 0.01) {
+    w.battery.left = left;
     w.run(1);
     if (w.both()) dimmest = std::min(dimmest, w.lamp_watts());
   }
-  expect(amperes < Battery::LIMIT && dimmest > 1.8 && dimmest < 3.5, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W at last", amperes, dimmest);
+  expect(amperes < Battery::LIMIT && dimmest > 1.8 && dimmest < 3.5, "battery nearly empty: no more than %.2f A, for which the lights are dimmed to %.1f W", amperes, dimmest);
+  for (double left = 0.215; left > 0.158; left -= 0.005) {
+    w.battery.left = left;
+    w.run(1);
+  }
+  expect(w.both() && w.lamp_watts() < 0.2 && amperes < Battery::LIMIT, "at last to %.1f W, with which the goggle goes on at %.2f V", w.lamp_watts(), w.battery.volts());
   number("most_amperes", amperes);
   w.battery.white = 1;                                  // now with all white screens too, that get brighter and darker while the thermal core's shutter moves
   w.air = 0;
   w.board = w.pods = 20;                                // and that aren't dimmed because they are hot
-  w.battery.energy = w.battery.full * 0.3;
+  w.battery.left = 0.4;
   w.press(3, 1.2);                                      // off and on again, as with another battery
   w.run(3);
   w.press(3, 1.2);
@@ -1471,9 +1523,9 @@ static int lamps() {
   amperes = 0;
   int flats = w.core.flats, asked = 0, brightest = 0, last = 0;
   static const int wish[] = {7, 3, 6, 7, 5, 7, 0, 7};
-  for (double left = 0.3; left > 0.005; left -= 0.005) {
+  for (double left = 0.4; left > 0.17; left -= 0.004) {
     keep.bright = (uint8_t)wish[asked % 8];
-    w.battery.energy = w.battery.full * left;
+    w.battery.left = left;
     w.run(asked % 3 ? 0.4 : 0.01);
     core_flat();
     asked++;
@@ -1488,7 +1540,7 @@ static int lamps() {
   w.battery.white = 0;
   w.rail = 3.398;
   keep.bright = 4;
-  w.battery.energy = w.battery.full;
+  w.battery.left = 1;
   w.each_ms = [] {};
   w.run(5);
   w.light[0] = w.light[1] = 3e4;                        // by day the exposure must be a whole number of pulses while they are dimmed
@@ -1509,11 +1561,11 @@ static int volts() {
   w.press(2, 1.2);
   for (double rail : {3.36, 3.44}) {
     w.rail = rail;
-    w.battery.energy = w.battery.full * 0.55;
+    w.battery.left = 0.6;
     w.run(8);
     w.led = 84;                                         // then the light may take little more than a quarter of its current
     w.run(0.3);
-    double v = w.battery.volts(), share = 0.5 + 0.25 * (v - 7.4) / 0.4, light = 1 - 0.8 * (w.led - 70) / 15;                    // app/battery.c when the gauge is silent, and app/lamps.c
+    double v = w.battery.volts(), share = 0.43 + 0.34 * (v - 7.1) / 0.6, light = 1 - 0.8 * (w.led - 70) / 15;                    // app/battery.c when the gauge is silent, and app/lamps.c
     expect(fabs(battery.share - share) < 0.08, "supply of %.2f V: battery of %.2f V taken for %.0f %% full, it should be %.0f", rail, v, 100 * battery.share, 100 * share);
     expect(fabs(w.level[0] - light) < 0.025, "and light of %.0f degrees dimmed to %.3f, it should be %.3f", w.led, w.level[0], light);
   }

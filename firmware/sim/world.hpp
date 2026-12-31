@@ -233,19 +233,27 @@ struct Core {
   void frame();
 };
 
+// Four P50B, two in series and two side by side, as mechanical/heat/cold.py has worked them out
 struct Battery {
-  double full = 65 * 3600, energy = full, celsius = 20;                 // joules that can be used
+  double left = 1, celsius = 20;                        // share of its charge. Some of that always stays in the cells, because the goggle switches itself off before, and in the cold more
   bool plugged = true, gauge = true, told = true;       // whether its gauge has been told which cells it has
   int asked = 0;                                        // the last of the longer questions to the gauge, and when it came
   double asked_at = 0, heard = -NEVER, holds = 0;       // when it was spoken to last; and so long it holds the clock after each byte, in us
   double watts = 0, mean = 0.01;                        // now, and as the gauge averages it
   double greed = 1;                                     // 1.145 for a goggle that takes the most that docs/power.md allows
   double white = 0;                                     // of the picture on the screens: 1 is all white
-  static constexpr double LIMIT = 2.05;                 // amperes: board E's limiter by its tolerance
-  double share() const { return std::max(0.0, energy / full); }
-  double rest(double share) const;                      // volts without a load
-  double volts() const { return rest(share()) - watts / rest(share()) * 0.06; }
-  double charge() const;                                // ampere-hours that are left
+  static constexpr double LIMIT = 2.05, CUTS = 5.3;     // board E's switch: amperes by its tolerance, and volts below which it lets nothing through
+  static constexpr double HOURS = 10, WAY = 0.23, EMPTY = 5.8;          // ampere-hours; ohm from the cells to the goggle; volts at which that switches itself off
+  double ohms() const { return WAY + 0.02 * exp2((23 - celsius) / 13); }
+  double toll() const { return 0.4 * exp2((-40 - celsius) / 7); }       // volts that any load costs in the frost, however small it is
+  double rest() const;                                  // volts without a load
+  double volts() const;                                 // at the goggle
+  double inside() const { return volts() + WAY * watts / volts(); }     // at board E
+  double stays() const;                                 // share of its charge that this load doesn't get out in this cold
+  double share() const { return std::max(0.0, (left - stays()) / (1 - stays())); }      // of what does come out
+  double charge() const { return std::max(0.0, left - stays()) * HOURS; }               // ampere-hours of that
+  double lasts() const;                                 // seconds, if nothing changes
+  void last(double seconds, double load);               // another one, that lasts so long with so many watts
 };
 
 // The FPGA, or its big design, either way
@@ -312,6 +320,7 @@ struct World {
   float level_was[2] = {};                              // that settles in 2.5 ms (hw/ui-board/README.md), and nobody knows how: until then it counts as the higher one
   double level_at[2] = {-NEVER, -NEVER};
   double glow(int l) { return t - level_at[l] < 2.5 * MS ? std::max(level_was[l], level[l]) : level[l]; }
+  double beats();                                       // watts that both take at this moment beyond their mean: dimmed far down, they are switched on and off 25 times a picture
   double lamp_watts() { return pin[ILLUM_ARM] && good() ? 2.8 * glow(0) * chip->lamp(0) + 1.4 * glow(1) * chip->lamp(1) : 0; }
 
   // The chip's own flash, 2 x 256 KB

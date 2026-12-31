@@ -63,9 +63,9 @@ What is set stays, also when the battery is taken out.
 | **The thermal core is slower or faster** than its maker says | The FPGA notes when its pictures come, and the program moves its sync until they come [when they are due](thermal.md#when-its-picture-comes) (D-103). What it has found it keeps until the battery is taken out | In step *1.8 s* after the first picture of a core that takes 2.4 ms longer, at once from the next start on |
 | **The infrared light goes on** | The hours left change in one step to what they are with it, and back when it goes off | After 5 s, within *3 %* of the truth |
 | **Half an hour of battery left** | The battery's sign blinks | At 30 minutes |
-| **A nearly empty battery** | The pack [lets no more than 2.05 A through for certain](power.md#board-e). So both infrared lights at full power are dimmed, and always *40 ms* before the thermal core's shutter moves or the screens get brighter. At last the screens' two brightest steps go too | The lights down to *half* in the worst case. Never more than *2.01 A*, also with an all white picture |
+| **A nearly empty battery** | The infrared lights give way before the goggle does (D-140): the pack [lets no more than 2.05 A through for certain](power.md#board-e), and [in the cold its voltage sinks](power.md#in-the-cold). Always *40 ms* before the core's shutter moves or the screens get brighter. At last the screens' two brightest steps go too | At -40 °C the flood light at *a third* 45 minutes before the end. Never more than *2.02 A* |
 | **A computer at board A's USB-C socket** | It reaches the thermal core, for [FLIR's own app](thermal.md#what-has-to-be-set-once), as long as the goggle runs and 4.4 to 5.1 V stand there. The core takes 5.25 V at most, a USB-C charger may give 5.5 | 4.5, 5.0 and 5.1 V are let through, 4.1, 5.3 and 5.5 V not |
-| **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.6 V |
+| **Battery empty** | Everything goes off in its right order, before the pack cuts the supply | At 5.8 V |
 | **A new battery's gauge** | Its maker sets it for other cells, by which ours pass for empty when they are half full. Until it has been told ours (Q-43), the goggle goes by the battery's voltage and shows no hours | A gauge that hasn't been told isn't believed. The hours of one that has stand there with the first picture |
 | **Too hot** | The infrared lights dim from 70 °C on, by a sensor in the housing's metal. It also tells how warm the screens are (D-107): they dim from 60 °C on. At 70 °C the line says TOO HOT, at 76 the goggle goes dark (D-134), by day each 5 °C earlier | In air of 30 °C the lights settle at *79 °C*. In [full sun at 47 °C](toughness.md#in-the-sun) it goes dark after *14 minutes* |
 | **The battery gets too hot** | The line blinks BATTERY HOT, before any other warning: from 60 °C on, or when it warms by 5 °C within a minute. In the sun of a hot day that means shade, else [helmet off](power.md#if-a-cell-fails). At 75 °C the pack switches itself off | After *3 s*. Neither the way from the frost into a warm room nor a slow rise to 59 °C sets it off |
@@ -140,7 +140,7 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 | How long until both eyes see? | *0.9 s* after the buttons are let go; heat *2.6 s* later. How fast the real FPGA loads and the real core starts is a guess in this |
 | Do the shifts for the noise reduction come in time? | **Yes, all of them,** on the simulated chip at least *0.08 ms* before they are wanted, also when the line in the picture changes just then |
 | Are they right? | Over 16 pictures they stay within *0.7 pixels* of the exact calculation on average (rms), *2.4* at most. They know the curve of each goggle's lenses: without it they would be *4 to 6 pixels* off with the [longer ones](low-light.md#the-lens), and *12 to 15* with two unequal shorter ones |
-| How busy is the processor? | *29 to 38 %* of its time |
+| How busy is the processor? | *31 to 42 %* of its time |
 | Does it fit? | 53 of the 116 KB in each of its two places, and 85 of 126 KB for this goggle's own tables. The loader: 10 of 16 KB. 41 of 128 KB of memory |
 | Is anything treated wrongly? | **No.** In all these tests no part complained |
 
@@ -154,6 +154,8 @@ The version for the [bench](bench.md#what-is-different-from-the-goggle), where t
 - The cameras lost their signals and supplies while they were awake. Sony wants them to fall asleep first and to finish their picture. That came out when its data sheet turned up (D-99).
 - With both infrared lights at full power and a nearly empty battery it asked the pack for *2.3 A*. The pack's limiter may hold back from 2.05 A on, and the wearer would have stood in the dark.
   Later FLIR's data sheet showed the same for the moment in which the thermal core's shutter moves, and with all white screens at their brightest.
+- With a battery that gives way in the frost as the real one will, the flood light switched on 45 minutes before the end made the whole goggle dark, and both lights together asked for *2.1 A* until the program saw how far they pulled the
+  voltage down. Now they brighten in steps and fade in time (D-140).
 - Whatever stood at the USB-C socket was led to the thermal core's own USB pin. That takes 5.25 V, and a USB-C charger may give 5.5.
 - The thermal core's pictures were wanted at the very moment that its maker names, and the data sheet says *about*. One that came a few µs later would have left gaps in the heat. Now the goggle measures it.
 - After a loose cable the heat could stay out of step until the next start: the core's answer to a question from before it stopped was taken for its answer to the new one.

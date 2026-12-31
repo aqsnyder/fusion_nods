@@ -44,8 +44,13 @@ extern "C" bool port_get(enum port_in pin) {
   }
 }
 
+double World::beats() {
+  double now = 0, along = fmod(t / (SECOND / 60 / 25), 1);
+  if (pin[ILLUM_ARM] && good()) now = 2.8 * glow(0) * (along < chip->lamp(0)) + 1.4 * glow(1) * (along < chip->lamp(1));
+  return (now - lamp_watts()) * 1.12;
+}
 double World::volts(enum port_volts what) {
-  if (what == BATTERY) return adapter ? adapter_volts : !battery.plugged ? 0 : t < steady_from ? 4.9 : battery.volts();
+  if (what == BATTERY) return adapter ? adapter_volts : !battery.plugged ? 0 : t < steady_from ? 4.9 : battery.volts() - Battery::WAY * beats() / battery.volts();
   if (what == SOCKET) return socket;
   if (led < -273) return rail;                          // the cable to the light's board is open
   double r = 1e4 * exp(3380 * (1 / (led + 273.15) - 1 / 298.15));
@@ -130,11 +135,13 @@ std::vector<uint8_t> World::bus_says(uint8_t device, const std::vector<uint8_t> 
   uint8_t map[256] = {};
   auto word = [&](int a, double v) { int i = (int)lround(v); map[a] = i & 255; map[a + 1] = i >> 8 & 255; };
   word(0x06, (battery.celsius + 273.15) * 10);
-  word(0x08, battery.volts() * 1000);
+  word(0x08, battery.inside() * 1000);
   word(0x0c, -battery.watts / battery.volts() * 1000);
-  double share = battery.share(), believes = battery.told ? share : std::max(0.0, 2 * share - 1);        // taken for other cells, half full is empty
-  word(0x10, battery.charge() * believes / std::max(share, 0.01) * 1000);
-  word(0x16, std::min(battery.charge() * battery.volts() / battery.mean * 60, 65534.0));      // TI: "average current value with a time constant of 15 s"
+  Battery says = battery;                               // TI's manual, "RemainingCapacity": it goes by how cold the cells are and by the load that it has seen before, not by that of this moment
+  says.watts = 7.5;
+  double share = says.share(), believes = battery.told ? share : std::max(0.0, 2 * share - 1);           // taken for other cells, half full is empty
+  word(0x10, says.charge() * believes / std::max(share, 0.01) * 1000);
+  word(0x16, std::min(says.lasts() / 60, 65534.0));     // TI: "average current value with a time constant of 15 s"
   word(0x2c, believes * 100);
   if (command == 0x3e && out.size() == 3) { battery.asked = out[1] | out[2] << 8; battery.asked_at = t; }
   if (t > battery.asked_at + 10000) { word(0x3e, battery.asked); word(0x40, battery.asked != 6 ? 0 : battery.told ? 0x4321 : 0x1210); }        // it needs a moment
@@ -312,9 +319,10 @@ void World::slow_things() {
   for (int e = 0; e < 2; e++) if (drawing(e)) shine += battery.white * 0.95 * exp2(screen[e].level - 7);
   battery.watts = 0.01 + (runs ? battery.greed * (3.0 + cameras + 0.8 * (drawing(0) + drawing(1)) + (core.power ? 1.3 : 0)) + shine + 2.0 * core.stirs() + 1.12 * lamps : 0);
   if (battery.plugged && battery.watts > Battery::LIMIT * battery.volts()) complaints.say(t, "the pack's limiter cuts the goggle off");
+  if (battery.plugged && runs && battery.inside() < Battery::CUTS) complaints.say(t, "the battery breaks down under the load, and its switch cuts the goggle off");
   if (pin[USB_SEL] && socket > 5.25) complaints.say(t, "more on the thermal core's USB pin than FLIR allows");
   battery.mean += (battery.watts - battery.mean) * dt / 15;
-  battery.energy -= battery.watts * dt;
+  battery.left -= battery.watts / battery.volts() * dt / 3600 / Battery::HOURS;
   each_ms();
 }
 
@@ -563,14 +571,36 @@ void Core::frame() {
   line_free = at;
 }
 
-double Battery::rest(double x) const {
-  static const double s[] = {0, 0.05, 0.1, 0.4, 0.75, 1}, v[] = {5.6, 6.4, 6.9, 7.3, 7.8, 8.3};
+static const int POINTS = 13;
+static const double CHARGED[POINTS] = {0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.95, 1};
+static const double RESTS[POINTS] = {4.43, 5.49, 5.86, 6.16, 6.41, 6.79, 7.07, 7.33, 7.55, 7.71, 7.93, 8.19, 8.39};
+static double between(double x, const double *from, const double *to) {
   int i = 1;
-  while (i < 5 && x > s[i]) i++;
-  return v[i - 1] + (v[i] - v[i - 1]) * (x - s[i - 1]) / (s[i] - s[i - 1]);
+  while (i < POINTS - 1 && x > from[i]) i++;
+  return to[i - 1] + (to[i] - to[i - 1]) * (x - from[i - 1]) / (from[i] - from[i - 1]);
 }
-double Battery::charge() const {
-  double coulombs = 0;
-  for (int i = 0; i < 40; i++) coulombs += energy / 40 / rest(share() * (i + 0.5) / 40);
-  return coulombs / 3600;
+double Battery::rest() const { return between(left, CHARGED, RESTS); }
+// The goggle takes its watts whatever the voltage. More than a certain load no battery can give, and there it still has half of its volts
+double Battery::volts() const {
+  double comes = rest() - (watts > 1 ? toll() : 0), root = comes * comes - 4 * ohms() * watts;
+  return root > 0 ? (comes + sqrt(root)) / 2 : comes / 2;
+}
+double Battery::stays() const { return between(EMPTY + ohms() * watts / EMPTY + (watts > 1 ? toll() : 0), RESTS, CHARGED); }
+double Battery::lasts() const {
+  double seconds = 0, comes = std::max(0.0, left - stays());
+  Battery b = *this;
+  for (int i = 0; i < 40; i++) {
+    b.left = stays() + comes * (i + 0.5) / 40;
+    seconds += comes / 40 * HOURS * 3600 * b.volts() / watts;
+  }
+  return seconds;
+}
+void Battery::last(double seconds, double load) {
+  std::swap(watts, load);
+  double low = stays(), high = 1;
+  for (int i = 0; i < 40; i++) {
+    left = (low + high) / 2;
+    (lasts() < seconds ? low : high) = left;
+  }
+  std::swap(watts, load);
 }

@@ -107,3 +107,47 @@ stretches and pulls with *1,730 N*, where it would tear at 1,850. So it stays on
 
 **What it leaves out:** a cell that tears at its side and blows straight at the next one, what the ends of the cells and their strips conduct, flames that burn on outside, and dust that chokes a way out. For the last reason no screen
 stands before the plates.
+
+## The battery in the cold
+
+[`cold.py`](cold.py) asks how many hours the pack gives when it is as cold as the air. What came out, and what it means for the wearer: [docs/power.md](../../docs/power.md#in-the-cold).
+
+```bash
+python3 -m venv ~/cold && ~/cold/bin/pip install numpy scipy numba
+~/cold/bin/python mechanical/heat/cold.py           # cold.json and docs/assets/img/cold.svg, a minute on four cores
+~/cold/bin/python mechanical/heat/cold.py --test    # against sums by hand, and curves foretold from the others; half a minute
+```
+
+**The law.** At rest a cell brings the voltage of its slowest curve, and what the current cost there. Under a load it loses something at each step of the ions' way, and each step has its own way to get worse in the cold:
+
+| Step | How it grows with the current | At -20 and -40 °C, against 23 °C |
+|---|---|---|
+| Metal: strips, foils, can | In step | The same |
+| The liquid between the plates | In step | *2.4 and 4.3 times*. It stiffens like a glass |
+| The film on the grains | In step | *30 and 220 times* |
+| The swap of the ions from the liquid into the grains | In step as long as it is small, then only with its logarithm. So a small current saves little here, and that is what stops an endurance cell at -40 °C | It comes to that at a current *50 and 500 times* smaller |
+| Their way into the grains | In step, but it builds up over hours | *9 and 30 times* |
+
+What gets lost there warms the cell, and the wind takes that away again. Towards the end of the charge film and swap get worse.
+
+**400 laws.** 32 numbers stand in it, and the readings alone don't settle them. So each number begins with a likely value and how far off that may be. Then all readings are shaken by what they may be wrong, *20 mV* and 7 % of what the cell has lost there, the likely values
+too, and the law is fitted anew, 400 times. How far these lie apart in the cold is how much the makers' curves leave open. Another 400 gave the same hours, within 0.01.
+
+| What goes in | | From |
+|---|---|---|
+| Voltage of three cells while they are discharged, -40 to 60 °C, 0.7 to 10 A | 18 curves, a few points of each, read off their lines | Molicel's sheets of the [P50B](https://cdn.shopify.com/s/files/1/0481/9678/0183/files/Product-Data-Sheet-of-INR-21700-P50B-80122.pdf?v=1792395711), [P42B](https://cdn.shopify.com/s/files/1/0908/0796/files/INR21700P42B-V1-80101.pdf) and [M35A](https://cdn.shopify.com/s/files/1/1820/0269/files/INR18650M35A-V3-80096.pdf). The currents of the cold curves of the first two are an *estimate:* one charge an hour |
+| What a P50B and a P42B give in three hours, against 25 °C | 95 % at -5 °C, 97 % at 5 °C | Trials with [a P50B](https://www.nanoge.org/proceedings/MATSUSSpring26/69246dd747b50a1644fbfe36) and with [a P42A](https://iris.polito.it/retrieve/handle/11583/3002812/930413), taken for the P42B |
+| Resistance of a cell between the two for a tenth of a second | 11.5 milliohm at 15 °C, 8.8 at 25, 6.7 at 55, and hardly less for more current | [Measured](https://reference-global.com/article/10.2478/msr-2026-0040?tab=article) |
+| How steps and heat go in the cold | Likely values of 32 numbers | [Ji, Zhang and Wang](https://www.mikrocontroller.net/attachment/385413/047304JES_2013.pdf) on a cell of 2.2 Ah, down to -20 °C |
+| The goggle | 6.2, 7.5 or 8.7 W, whatever the voltage. Dark at 5.8 V | [Budget](../../docs/power.md#budget), *estimate* |
+| From the cells to it | 0.23 ohm | Fuse, switches, cable and plugs: 0.3 V at 1.3 A, as in the [gauge's settings](../../hw/battery-board/gauge/settings.csv) |
+| The pack | 415 J/K. 0.27 W/K into the wind, 0.12 under 10 mm of foam | *Estimate:* 0.027 m² of its case in a wind of 5 m/s, and behind that the gaps round the cells |
+
+**How well it does.** `--test` holds hours, warmth and the light's effect against sums by hand: within 1 %. Then it leaves one of the cold curves out of the fit and lets the laws foretell it. They miss the P50B at -40 °C by *0.08 V* at most once the first two minutes are over, the
+P42B by *0.12*, the M35A at -30 °C by *0.15*. Without the P50B's own cold curve the goggle runs *5.8 h* at -40 °C in place of 5.7, and nine in ten laws lie between 4.7 and 6.4.
+
+What others have found, and what isn't in the fit: TIAX's cells at -20 °C and a fifth of their charge an hour gave [78 %](https://apps.dtic.mil/sti/pdfs/ADA608705.pdf) of what they give at 25 °C, and an M35A gives *77 %* by the law. At -40 °C ordinary 18650 cells give
+[next to nothing](https://www.jpl.nasa.gov/site/research/media/posters/2021/R20129p.pdf) at low currents, and so says the law for the M35A. A P50B's resistance in pulses was [twice as high](https://www.nanoge.org/proceedings/MATSUSSpring26/69246dd747b50a1644fbfe36) at -5 °C as at 25.
+The laws make it *three to five times*, so they err on the side of caution.
+
+**What it leaves out:** age, which takes from the charge and adds to the resistance, and that four cells are never quite alike. A pack that is some years old gives less, and in the cold it falls behind most.

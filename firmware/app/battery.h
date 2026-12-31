@@ -16,5 +16,8 @@ void battery_poll(void);
 /* Watts that the pack can surely give beyond what the goggle takes without infrared light: with the screens as bright as that, and while the thermal
  * core's shutter moves or not */
 float battery_spare(int bright, bool shutter);
+/* Watts that it may take beyond what it takes now, or below zero those that it has to do without, for the battery's voltage to stay above the one at which
+ * the goggle goes dark */
+float battery_slack(void);
 
 #endif
