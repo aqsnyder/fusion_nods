@@ -129,7 +129,8 @@ the eyes and pulls the other way. Its 419 g take the place of dead weight: Ops-C
 
 The plug sits in the hollow of the mount bridge, under the mount's arm (D-65). From there the cable runs up behind the mount, over the helmet under three clips to the pack: *390 mm*
 in all, *95 mm* of it loose beside the mount's hinge. When the goggle flips up the loose end bends along, never tighter than *20 mm*. The clips can be hook and loop, or the
-[tube of the same stuff](https://soldiersystems.net/2017/03/24/spiritus-systems-lid-snake-v2-battery-cable-routing-tubes/) that covers the whole cable.
+[tube of the same stuff](https://soldiersystems.net/2017/03/24/spiritus-systems-lid-snake-v2-battery-cable-routing-tubes/) that covers the whole cable. In the next version a strip of the magnetic foil that keeps [a radio's
+waves](toughness.md#in-a-radios-waves) out, 60 x 49 mm, goes three times round the cable between its first two clips. [Self-fusing silicone tape](https://www.zoro.com/i/G8512095/) over it keeps salt water off. The cable is *7 mm* thick there.
 
 ![The battery plug, its socket with ring nut, wires and cap, the mount bridge and the housing, pulled apart](assets/img/exploded/plug.png)
 
@@ -197,7 +198,7 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
    from below, past the [front edge of the bridge's plate](#can-a-cutter-get-everywhere).
 6. Measure how high the FPGA, the memory and the converters stand on board A, and cut their soft pads by it ([why](#how-the-soft-pads-are-squeezed)). Hold the board below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
 7. Fill both ends of each pod cable's boot with silicone and let it cure. Screw the boots to the housing from behind while the pods lie beside it, then lower the carrier with both pods onto the housing.
-8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a [bag of drying agent](#bags-of-drying-agent) beside them.
+8. The bottom cover comes last: plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a [bag of drying agent](#bags-of-drying-agent) beside them. In the next version two strips of [magnetic foil](toughness.md#in-a-radios-waves), 7 x 25 mm, go three times round each pod cable first, where it will lie flat on the cover.
 9. Leak test through the port in the bottom cover ([how](toughness.md#how-it-will-be-tested)).
 
 To get at the core later, both pods come off first with their carrier, by four screws; the dowels put it back in the same place. The battery plug has to be out for that.

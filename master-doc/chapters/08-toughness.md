@@ -1,7 +1,7 @@
 +++
 title = "Water, cold, heat and knocks"
 lead = "The goggle is drawn to work in any climate and to survive a dive and a fall. Nothing has been tested yet. This chapter shows what was calculated on the parts as drawn, and where they still fall short."
-reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/mechanical.md#The case it travels in", "docs/requirements.md#Toughness", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
+reads = ["docs/toughness.md", "docs/mechanical.md#Does every screw clamp?", "docs/mechanical.md#How tight is each screw turned?", "docs/mechanical.md#Do the rings reach their stops?", "docs/mechanical.md#The case it travels in", "docs/requirements.md#Toughness", "docs/power.md#If a cell fails", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/radio/README.md", "mechanical/strength/results.json", "mechanical/heat/results.json"]
 own_numbers = []
 +++
 ## What it has to survive
@@ -107,6 +107,24 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 **Sapphire is harder than sand, germanium is not.** Sapphire stands before the cameras, germanium before the thermal core. Under a helicopter a minute of blowing sand takes 1 to 3 % of its light. So while sand blows, a piece of a freezer bag goes over it, which lets four fifths of the heat's light through.
 
 **Afterwards: rinse first, wipe then.** A dry cloth drags the grains over the glass. And one grain under a ring is a leak, so nothing is opened before all is clean.
+
+</div>
+
+<div class="new"></div>
+
+## In a radio's waves
+
+{{ fig("docs/assets/img/radio.svg", "What a radio's waves drive along the shields of a screen's cable, over the frequency that the radio sends at. Grey: the model's next version without a cure, as the coats may turn out. Blue: the same with magnetic foil round the cables.", height=3.75) }}
+
+<div class="two">
+
+**The metal keeps a radio out.** A hand-held radio of 5 W makes about 50 V/m at a distance of 0.3 m, as much as the Army tests its equipment with. A program let such waves run against the CAD model on a wearer's head, in a million small cells. At the circuit boards at most 6 of the 50 are left. At the faces of the screens it is 14 to 63, because lenses are no obstacle, and no maker says what a screen bears there.
+
+**But each eyepiece is a tuned circuit.** It hangs on two steel pins, and hard coats lie between them and the housing. They insulate. To radio waves such a coat is a capacitor, and the shields of the screen's cable close the ring. Somewhere between 50 and 150 MHz it resonates, and near 100 MHz the battery cable helps as an antenna. On that channel the picture may flicker or tear while somebody close by talks.
+
+**Thin magnetic foil cures it on paper.** It is wound round each screen's cable inside the housing and round the battery cable on the helmet, and turns the swing into a little warmth, like the lump on a monitor's cable. What is left is at most 0.2 times what the screens' inputs bear, and 0.3 times when the goggle lies on a table, where no head damps it.
+
+**It works the other way round too.** Without the foil a radio on the wearer's chest would lose stations far away. With it hardly anything of the goggle gets out. All of this is calculated. A real radio beside the first goggle has to show it.
 
 </div>
 

@@ -487,9 +487,9 @@ def write(stl):
 
 
 # ---------------------------------------------------------------- does the goggle fit?
-def read_glb(path, pack=False):
+def read_glb(path, pack=False, boards=False):
     """What the file's scene says, and [(unit, name, manifold3d solid)] of its parts in the goggle's axes (x, f, z), without circuit boards.
-    Of a unit there are two of, the name starts with the side: "left camera"."""
+    With `boards` each piece of a board comes too, as "Board D: J1". Of a unit there are two of, the name starts with the side: "left camera"."""
     import manifold3d as m
     raw = path.read_bytes()
     size = struct.unpack("<I", raw[12:16])[0]
@@ -516,18 +516,21 @@ def read_glb(path, pack=False):
         unit = doc["nodes"][i]
         for c in unit.get("children", []):
             part = doc["nodes"][c]
-            if part.get("extras", {}).get("board") or unit["extras"]["unit"] == "pack" and not pack:
+            board = part.get("extras", {}).get("board") and part["extras"]["letter"]
+            if board and not boards or unit["extras"]["unit"] == "pack" and not pack:
                 continue
             where, which = np.array(unit.get("translation", zero)), f"{unit['extras'].get('side') or ''} {unit['extras']['unit']}".strip()
-            for p, t in meshes(c, where, one * ([-1, 1, -1] if "rotation" in unit else 1)):         # the pack looks backwards; nothing else is turned
-                q = p[:, [0, 2, 1]] * 1000                          # to (x, f, z), mm
-                mesh = m.Mesh(q.astype(np.float32), t[:, ::-1].astype(np.uint32))
-                mesh.merge()
-                try:
-                    body = m.Manifold(mesh)
-                except m.ManifoldError:                     # not closed: its hull takes at least as much room
-                    body = m.Manifold.hull_points(q)
-                out.append((which, part.get("extras", {}).get("name", part["name"]), body))
+            for piece in part["children"] if board else [c]:
+                name = f"Board {board}: {doc['nodes'][piece]['name']}" if board else part.get("extras", {}).get("name", part["name"])
+                for p, t in meshes(piece, where, one * ([-1, 1, -1] if "rotation" in unit else 1)):     # the pack looks backwards; nothing else is turned
+                    q = p[:, [0, 2, 1]] * 1000                      # to (x, f, z), mm
+                    mesh = m.Mesh(q.astype(np.float32), t[:, ::-1].astype(np.uint32))
+                    mesh.merge()
+                    try:
+                        body = m.Manifold(mesh)
+                    except m.ManifoldError:                 # not closed: its hull takes at least as much room
+                        body = m.Manifold.hull_points(q)
+                    out.append((which, name, body))
     return doc["scenes"][0].get("extras", {}), out
 
 

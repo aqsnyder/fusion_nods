@@ -1,7 +1,7 @@
 +++
 title = "Simulated before it is built"
 lead = "Nothing on this goggle has been measured yet, because nothing has been built. What can be known beforehand has been worked out: on the real copper, on the real circuit, with real lens shapes and in the CAD model."
-reads = ["docs/boards.md#Tool flow", "docs/boards.md#Do the lanes arrive together?", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
+reads = ["docs/boards.md#Tool flow", "docs/boards.md#Do the lanes arrive together?", "docs/mechanical.md", "docs/toughness.md", "docs/aiming.md", "docs/display-optics.md", "docs/picture-path.md", "docs/calibration.md", "docs/firmware.md", "mechanical/optics/README.md", "mechanical/strength/README.md", "mechanical/heat/README.md", "mechanical/radio/README.md", "mechanical/aiming/README.md", "docs/requirements.md#Power", "hw/main-board/README.md", "hw/battery-board/README.md", "hw/ui-board/README.md"]
 own_numbers = []
 +++
 <div class="split w57">
@@ -62,7 +62,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Seals:** the squeeze on each, what damp and sand do there ([chapter 8](#c-08)).
 - **Screws, rings, buttons:** whether each of 74 screws clamps and holds what hangs on it, each threaded ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
 - **Heat:** screens 24.6 °C above still air, in full sun 43.
-- **A battery cell that fails:** pressure and heat in its case ([chapter 8](#c-08)).
+- **A failing battery cell, a radio beside the goggle** ([chapter 8](#c-08)).
 
 ## Both eyes and the heat in line
 

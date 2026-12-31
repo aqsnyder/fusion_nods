@@ -22,6 +22,7 @@ mechanical/
   optics/         eyepiece designs, the ray-trace scripts, the illuminator's beam, and the results
   strength/       finite elements: water, an aircraft's hold, knocks, falls, vibration; how hard soft pads and seals are squeezed, and whether the screws clamp
   heat/           how warm everything gets, in cells of 0.5 mm; what a battery cell that fails does to the pack
+  radio/          a radio beside the goggle: its waves in small cells, what they drive along the screens' cables, and what the goggle sends
   aiming/         a rifle with a red dot sight in front of the goggle, and the check of posture and room
   views/          draws the exploded views, the pictures of the building steps and the films from docs/viewer/goggle.glb
   rig/            bench fixtures: latency rig, calibration target, prototype mount
