@@ -203,9 +203,9 @@ def interface_sheet(page):
     g.cap('C4', '100n')
     for i in (1, 2, 3):
         g.add('SW%d' % i, 'Switch:SW_Push', ('FRONT', 'REAR', 'LOWER')[i - 1], 'Button_Switch_SMD:SW_SPST_SKQG_WithStem',
-              'SKQGAFE010', 'Alps Alpine',
-              fields={'Description': 'Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 0.98 N, 500 000 cycles',
-                      'Datasheet': 'https://tech.alpsalpine.com/e/products/detail/SKQGAFE010/'})
+              'SKQGADE010', 'Alps Alpine',
+              fields={'Description': 'Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 2.55 N, 100 000 cycles',
+                      'Datasheet': 'https://tech.alpsalpine.com/e/products/detail/SKQGADE010/'})
         g.res('R%d' % (2 * i + 1), '10k')
         g.res('R%d' % (2 * i + 2), '1k')
         g.cap('C%d' % (i + 4), '100n')

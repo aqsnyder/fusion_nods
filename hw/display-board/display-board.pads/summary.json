@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "display-board.kicad_pcb": "a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f",
+  "display-board.kicad_pcb": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
   "display-board.physics.toml": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429",
   "display-board.pads.toml": "34039d81aaca721f1cde584d76d6d2c6a2acb77a86ab951834ac870737579b0b"
  },
@@ -172,9 +172,9 @@
      "max_C": 105.0
     },
     {
-     "ref": "C50",
-     "part": "GRM155C80J475MEAAD",
-     "C": 75.4,
+     "ref": "C14",
+     "part": "GRM188C81C106MA73D",
+     "C": 75.5,
      "max_C": 105.0
     }
    ],
@@ -250,7 +250,7 @@
     },
     {
      "ref": "U4",
-     "C": 89.8
+     "C": 90.0
     },
     {
      "ref": "R23",
@@ -327,13 +327,13 @@
      "max_C": 105.0
     },
     {
-     "ref": "C12",
+     "ref": "C14",
      "part": "GRM188C81C106MA73D",
-     "C": 85.3,
+     "C": 85.5,
      "max_C": 105.0
     },
     {
-     "ref": "C14",
+     "ref": "C12",
      "part": "GRM188C81C106MA73D",
      "C": 85.3,
      "max_C": 105.0

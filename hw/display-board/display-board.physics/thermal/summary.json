@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T10:37:29Z",
+ "generated": "2026-12-26T13:26:06Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f",
+  "sha256": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
@@ -30,7 +30,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 81075,
+   "nodes": 81074,
    "heat_W": 0.53932,
    "parts_W": 0.53,
    "hottest_C": 87.71,
@@ -94,7 +94,7 @@
      "name": "U3",
      "W": 0.16,
      "pads": 6,
-     "C": 84.72,
+     "C": 84.73,
      "hottest_C": 87.71
     },
     {
@@ -108,8 +108,8 @@
      "name": "U4",
      "W": 0.13,
      "pads": 7,
-     "C": 79.74,
-     "hottest_C": 81.1
+     "C": 79.78,
+     "hottest_C": 81.15
     },
     {
      "name": "U7",
@@ -130,7 +130,7 @@
      "W": 0.01,
      "pads": 2,
      "C": 79.59,
-     "hottest_C": 80.03
+     "hottest_C": 80.04
     },
     {
      "name": "U10",
@@ -200,7 +200,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 8.0,
    "mesh_mm": 0.3,
-   "nodes": 81075,
+   "nodes": 81074,
    "heat_W": 0.27,
    "parts_W": 0.27,
    "hottest_C": 68.69,
@@ -233,8 +233,8 @@
      "name": "U4",
      "W": 0.055,
      "pads": 7,
-     "C": 58.79,
-     "hottest_C": 59.37
+     "C": 58.81,
+     "hottest_C": 59.39
     },
     {
      "name": "U7",
@@ -325,7 +325,7 @@
    "h_top_W_m2K": 8.0,
    "h_bottom_W_m2K": 100.0,
    "mesh_mm": 0.3,
-   "nodes": 81075,
+   "nodes": 81074,
    "heat_W": 0.53932,
    "parts_W": 0.53,
    "hottest_C": 81.4,
@@ -337,8 +337,8 @@
     "near": "U3",
     "pad": "U3:4"
    },
-   "out_top_W": 0.04351,
-   "out_bottom_W": 0.49581,
+   "out_top_W": 0.04352,
+   "out_bottom_W": 0.4958,
    "copper_W": 0.00933,
    "rails": [
     {
@@ -403,8 +403,8 @@
      "name": "U4",
      "W": 0.13,
      "pads": 7,
-     "C": 76.02,
-     "hottest_C": 77.38
+     "C": 76.07,
+     "hottest_C": 77.44
     },
     {
      "name": "U7",
@@ -418,7 +418,7 @@
      "W": 0.04,
      "pads": 6,
      "C": 74.87,
-     "hottest_C": 80.16
+     "hottest_C": 80.17
     },
     {
      "name": "L1",
@@ -438,7 +438,7 @@
    "parts": [
     {
      "ref": "U3",
-     "C": 81.2
+     "C": 81.21
     },
     {
      "ref": "U2",
@@ -454,7 +454,7 @@
     },
     {
      "ref": "U4",
-     "C": 77.3
+     "C": 77.36
     },
     {
      "ref": "R23",
@@ -474,7 +474,7 @@
     },
     {
      "ref": "R24",
-     "C": 75.39
+     "C": 75.4
     }
    ],
    "mesh_check": {
@@ -489,21 +489,21 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-26T09:29:36Z",
+  "record": "2026-12-26T10:37:29Z",
   "board_changed": true,
   "heat": [
    {
     "name": "All-white picture at full brightness without end, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 87.9,
-    "was_rise_K": 47.9,
+    "was_hottest_C": 87.71,
+    "was_rise_K": 47.71,
     "was_status": "ok"
    },
    {
     "name": "Picture at 40 % average, full brightness, still air at 40 C, no pad",
     "change": "same",
-    "was_hottest_C": 68.78,
-    "was_rise_K": 28.78,
+    "was_hottest_C": 68.69,
+    "was_rise_K": 28.69,
     "was_status": "ok"
    },
    {

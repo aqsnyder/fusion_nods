@@ -5,7 +5,7 @@
     python3 mechanical/onshape/photo.py closed         # goggle-render.png: as it is worn
     python3 mechanical/onshape/photo.py open           # goggle-open.png: covers off, boards named
 
-"open" suppresses the covers and their screws, and for one picture the pods, while the pictures are taken, and then puts them back.
+"open" suppresses the covers, their screws and the drying bags, and for one picture the pods, while the pictures are taken, and then puts them back.
 If it is interrupted, run it again: it ends with every part in place. Needs Onshape access and Pillow.
 """
 import base64
@@ -22,8 +22,8 @@ import model
 
 IMG = pathlib.Path(__file__).resolve().parents[2] / "docs/assets/img"
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
-COVERS = {"Sensor head assembly": ("Rear cover", "Bottom cover", "Button lid", "Key", "O-ring 66", "O-ring 72", "O-ring 29", "Screw M1.6 x 4", "Screw M1.6 x 3, countersunk", "Sealing screw"),
-          "Display pod assembly": ("Pod cover", "O-ring 41", "Screw M1.6 x 4"), "Battery pack assembly": ("Battery lid", "O-ring 107", "Vent cover", "Umbrella valve", "Screw M2 x 8")}
+COVERS = {"Sensor head assembly": ("Rear cover", "Bottom cover", "Button lid", "Key", "O-ring 66", "O-ring 72", "O-ring 29", "Screw M1.6 x 3, countersunk", "Sealing screw", "Drying bag"),
+          "Display pod assembly": ("Pod cover", "O-ring 41", "Screw M1.6 x 3", "Drying bag"), "Battery pack assembly": ("Battery lid", "O-ring 108", "Vent cover", "Umbrella valve", "Screw M2 x 6", "Drying bag", "Wire cloth")}
 PODS = {"Goggle": ("Display pod",)}                             # they stand right behind the housing
 
 

@@ -395,8 +395,9 @@ def opExtrude(context, id, d):
 
 def opRevolve(context, id, d):
     axis = gp_Ax1(pnt(d["axis"]["origin"]), direction(d["axis"]["direction"]))
+    turn = d["angleForward"]
     for face in d["entities"].find(context):
-        context.add(id, BRepPrimAPI_MakeRevol(face, axis).Shape())
+        context.add(id, (BRepPrimAPI_MakeRevol(face, axis, turn) if turn < 2 * PI - 1e-9 else BRepPrimAPI_MakeRevol(face, axis)).Shape())
 
 
 def edges_of(context, q):

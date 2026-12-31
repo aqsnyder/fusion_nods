@@ -73,4 +73,4 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 56 | USB4105-GF-A | USB-C | USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal | Bottom | J2 | 1 | Four shell legs go through the board: solder them by hand if they are not filled after reflow. |
 | 57 | 20682-030E-02 | SCREEN L / SCREEN R | IPEX_CABLINE-CA-II_20682-030E-02 | Bottom | J4, J5 | 2 | Stencil 0.12 mm, as I-PEX asks. Mouth to the rear. |
 
-No part goes on: 20 test points, 6 mounting holes, 6 fiducials.
+No part goes on: 20 test points, 7 mounting holes, 6 fiducials.

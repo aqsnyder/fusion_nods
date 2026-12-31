@@ -29,7 +29,7 @@ It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
 |---|---|---|
 | 6061-T6, 7075-T6, stainless, brass | 167, 130, 16, 110 | Handbook |
 | Germanium, sapphire | 58, 35 | Handbook |
-| Thermal pads | 6.2 | Maker |
+| Thermal pads | 6.2, and 3.5 for the thick ones on FPGA, memory and light drivers | Maker |
 | Boards, along and through | 50 and 1 for board A, 30 and 1 for the small ones | *Estimate* from their copper |
 | Chips and connectors on their solder | 15 | *Estimate* |
 | Rubber and plastic | 0.2 | Handbook |
@@ -46,7 +46,7 @@ It takes the shapes from Onshape, with the same access as `mechanical/onshape/`.
 | Behind the eyecups | Nothing | The wearer's face is there, and it is warm |
 | The sun, in six more cases | 1,120 W/m², of which black takes up 0.9 | Method 505.7 of MIL-STD-810H, noon of the hot dry day, as [the US Army's TOP 01-2-826](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf) gives it; handbook |
 
-Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outside. Narrower gaps, such as the one between pods and housing, hold still air.
+Air reaches 390 cm²: every face that a ball of 2.5 mm radius touches from outside. Narrower gaps, such as the one between pods and housing, hold still air.
 
 ## What to know about it
 
@@ -55,7 +55,7 @@ Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outsi
   that stands less than 0.5 mm from another needs a line there, if heat goes that way.
 - **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.5 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
-- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.6 °C of warming make a screen of 74 °C.
+- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.8 °C of warming make a screen of 74 °C.
 - **The sun** stands above and behind the wearer, where it lights the largest face, *85 cm²*, and puts *8.6 W* into the goggle: that adds *11 to 14 °C* in a light wind and *14 to 23* in still air. Flipped up under a sun overhead it is as much. The
   sky's own light and what the ground throws back are in those 1,120 W/m². [What it means](../../docs/toughness.md#in-the-sun).
 - **It leaves out** the helmet mount, which takes a little heat away.
@@ -70,9 +70,9 @@ Air reaches 395 cm²: every face that a ball of 2.5 mm radius touches from outsi
 
 ```bash
 ~/strength/bin/pip install pypardiso                            # beside what ../strength/README.md asks for
-~/strength/bin/python mechanical/heat/cell.py                   # cell.json, a minute and a half on four cores
-~/strength/bin/python mechanical/heat/cell.py --next OTHER.glb  # the same for the model's next version, and docs/assets/img/cell-fails.svg
-~/strength/bin/python mechanical/heat/cell.py --test            # what it makes of cells and packs that others have measured
+~/strength/bin/python mechanical/heat/cell.py                     # cell.json and docs/assets/img/cell-fails.svg, a minute and a half on four cores
+~/strength/bin/python mechanical/heat/cell.py --before OLDER.glb  # the same for the 3D file of the version before
+~/strength/bin/python mechanical/heat/cell.py --test              # what it makes of cells and packs that others have measured
 ```
 
 **The gas** flows between two rooms, above and below the cells, whose sizes it takes from the 3D file. The failed cell blows into one of them. The gas passes the gaps beside the cells and leaves through the small valve, past the
@@ -84,7 +84,7 @@ blow-out plates, or under a lid whose screws have torn. Plates and lid have thei
 | The gas | 0.036 mol for each Wh; 30 g/mol, 900 K | The same tests; [its make-up](https://wrap.warwick.ac.uk/id/eprint/163033/1/WRAP-numerical-experimental-characterization-high-energy-density-21700-lithium-ion-battery-fires-Wen-2022.pdf), *estimate* |
 | Through an opening flows | 0.6 of what would without edges and friction | *Estimate* |
 | A blow-out plate lets go at | 2 bar, or 6 when it sticks | *Estimate:* friction of its O-ring after a long rest, two drops of silicone; and three times that |
-| Today's lid flies off at | 10 bar | Its eight ordinary M2 screws tear, [D-126](../strength/README.md#the-screws-under-load) |
+| v0.14's lid would have flown off at | 10 bar | Its eight ordinary M2 screws tore, [D-126](../strength/README.md#the-screws-under-load) |
 
 **The heat** flows through a cut across the four cells, in squares of 0.2 mm. What is left in the failed cell heats it at once, dust and gas that settle heat every face inside. Then it goes on by conduction, across narrow gaps by
 radiation from face to face, and from the case into still air.
@@ -102,7 +102,7 @@ radiation from face to face, and from the case into still air.
 *142* with the highest, so it errs on the side of caution. The gas: *93 g a second* here, and [two other cells](https://www.researchgate.net/publication/382800373_Quantification_of_venting_behavior_of_cylindrical_lithium-ion_and_sodium-ion_batteries_during_thermal_runaway)
 threw out 30 to 300 g of gas and dust.
 
-**The lid of the next version** bears the 3.5 bar on [seven titanium screws](../strength/README.md#the-screws-under-load). Tried once with the 8 bar of two plates that stick: it bends for good and opens by *1.5 mm*, and each of its screws
+**The lid** bears the 3.5 bar on [seven titanium screws](../strength/README.md#the-screws-under-load). Tried once with the 8 bar of two plates that stick: it bends for good and opens by *1.5 mm*, and each of its screws
 stretches and pulls with *1,730 N*, where it would tear at 1,850. So it stays on, with nothing to spare.
 
 **What it leaves out:** a cell that tears at its side and blows straight at the next one, what the ends of the cells and their strips conduct, flames that burn on outside, and dust that chokes a way out. For the last reason no screen

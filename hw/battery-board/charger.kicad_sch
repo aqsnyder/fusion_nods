@@ -4099,16 +4099,22 @@
 		(uuid "c9d86865-e603-5b86-a028-72349e47b6e0")
 	)
 	(junction
+		(at 228.6 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "583f89ad-f275-5055-aa15-1aaae85adea2")
+	)
+	(junction
 		(at 231.14 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "01d061d4-0c12-5397-81b7-a3315b261b2d")
 	)
 	(junction
-		(at 231.14 96.52)
+		(at 238.76 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "846e52bf-ff43-5437-88f3-fced748490ef")
+		(uuid "96aac347-82ce-566a-ae11-b8aeb64f9b2f")
 	)
 	(junction
 		(at 241.3 124.46)
@@ -4129,16 +4135,16 @@
 		(uuid "4d088da0-feaf-5ed8-9ea0-54d5bb0e0779")
 	)
 	(junction
-		(at 242.57 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4b8595d6-33e5-534d-87f1-6bcccf08cc0f")
-	)
-	(junction
 		(at 248.92 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3be5c8f9-d6f7-52fe-b90e-943759bddc71")
+	)
+	(junction
+		(at 248.92 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8a26c4a7-5475-5360-ada7-98882a771239")
 	)
 	(junction
 		(at 254 110.49)
@@ -4147,10 +4153,10 @@
 		(uuid "afb0610e-3194-5b90-bb81-af9776315f44")
 	)
 	(junction
-		(at 257.81 96.52)
+		(at 259.08 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2ece1d4b-ba3a-545f-beee-b176dc478f5b")
+		(uuid "b8b84e48-d189-5053-97af-1a368585e3a3")
 	)
 	(junction
 		(at 264.16 124.46)
@@ -4159,10 +4165,22 @@
 		(uuid "bfbb3ba6-443e-5d10-b0c3-4ce972627e6e")
 	)
 	(junction
-		(at 273.05 96.52)
+		(at 267.97 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "44f15826-32e9-5e30-833c-4c323f4e5071")
+		(uuid "06f11f2b-3170-5efa-8e1c-2e5c16840de7")
+	)
+	(junction
+		(at 269.24 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "29efeef0-31d2-5863-bb2c-de74e5e8270d")
+	)
+	(junction
+		(at 279.4 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "481ea8da-443d-5e6b-8449-902eba01f3ae")
 	)
 	(junction
 		(at 312.42 71.12)
@@ -4449,7 +4467,7 @@
 		)
 		(uuid "dff6f486-5059-5ce4-bde4-ed94f6246f63")
 	)
-	(text_box "LAYOUT: BOOST HOT LOOP\nThe loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the ground\nplane (battery-board.physics.toml)."
+	(text_box "LAYOUT: BOOST HOT LOOP\nThe loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the ground\nplane (battery-board.physics.toml). C24 and C25 have no room there and stand at U3."
 		(exclude_from_sim no)
 		(at 279.4 162.56 0)
 		(size 116.84 8.77)
@@ -5004,13 +5022,13 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 96.52) (xy 231.14 96.52)
+			(xy 208.28 96.52) (xy 228.6 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ce32937e-9e09-526b-b0bf-4905b47b6d5b")
+		(uuid "dc71b239-b521-5c75-9f95-9c260710b100")
 	)
 	(wire
 		(pts
@@ -5164,6 +5182,26 @@
 	)
 	(wire
 		(pts
+			(xy 228.6 96.52) (xy 228.6 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8578a07c-763f-5aee-8fc9-fb6779d136a7")
+	)
+	(wire
+		(pts
+			(xy 228.6 96.52) (xy 238.76 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "789f2391-c9a7-5eaf-9066-13844da0521f")
+	)
+	(wire
+		(pts
 			(xy 231.14 81.28) (xy 231.14 82.55)
 		)
 		(stroke
@@ -5184,23 +5222,23 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 96.52) (xy 231.14 97.79)
+			(xy 238.76 96.52) (xy 238.76 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "730d790d-5ead-5ea0-af96-a8677e1fde05")
+		(uuid "39c57cb0-3a53-5838-83fb-4d0201cb9398")
 	)
 	(wire
 		(pts
-			(xy 231.14 96.52) (xy 242.57 96.52)
+			(xy 238.76 96.52) (xy 248.92 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3271c322-b1c2-546d-afac-d49578cec5a3")
+		(uuid "8e999809-95ca-598c-928e-f3bca894d99d")
 	)
 	(wire
 		(pts
@@ -5254,26 +5292,6 @@
 	)
 	(wire
 		(pts
-			(xy 242.57 96.52) (xy 242.57 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "45db4a9b-15f8-54d1-96ec-6db0ad48794b")
-	)
-	(wire
-		(pts
-			(xy 242.57 96.52) (xy 257.81 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86efe40c-47fc-59f5-8db6-bdee532755e9")
-	)
-	(wire
-		(pts
 			(xy 248.92 81.28) (xy 248.92 82.55)
 		)
 		(stroke
@@ -5294,6 +5312,26 @@
 	)
 	(wire
 		(pts
+			(xy 248.92 96.52) (xy 248.92 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dbb6ff9-574e-5bae-b09a-bcd71b4e7463")
+	)
+	(wire
+		(pts
+			(xy 248.92 96.52) (xy 259.08 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dab1127-c774-5954-b3ec-d6dfd048fd10")
+	)
+	(wire
+		(pts
 			(xy 254 110.49) (xy 254 111.76)
 		)
 		(stroke
@@ -5304,13 +5342,13 @@
 	)
 	(wire
 		(pts
-			(xy 254 110.49) (xy 284.48 110.49)
+			(xy 254 110.49) (xy 267.97 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "940d9bec-c90b-579f-b760-602393457219")
+		(uuid "c463c9c2-94c8-5df3-92e7-872861cad4e6")
 	)
 	(wire
 		(pts
@@ -5324,23 +5362,23 @@
 	)
 	(wire
 		(pts
-			(xy 257.81 96.52) (xy 257.81 97.79)
+			(xy 259.08 96.52) (xy 259.08 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b28cbe61-92c3-5f29-9566-7a12869d1f28")
+		(uuid "4fd94bc8-5525-59b4-8383-75ce9a547c38")
 	)
 	(wire
 		(pts
-			(xy 257.81 96.52) (xy 273.05 96.52)
+			(xy 259.08 96.52) (xy 269.24 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7cc813fa-6f6b-546c-a20e-0952381f3fd7")
+		(uuid "5fe44a37-c9aa-51e6-b270-edaa23623bbd")
 	)
 	(wire
 		(pts
@@ -5374,23 +5412,43 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 96.52) (xy 273.05 97.79)
+			(xy 267.97 110.49) (xy 267.97 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "53f743f2-7076-5da1-ba6f-82a0302b8b8a")
+		(uuid "154a30b4-bd41-5427-8343-1cf481200bad")
 	)
 	(wire
 		(pts
-			(xy 273.05 96.52) (xy 284.48 96.52)
+			(xy 267.97 110.49) (xy 284.48 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "26d1b8dc-f85d-5890-8064-3b742d64bce7")
+		(uuid "6f5d84b4-e31c-573c-962a-849d7bd125d3")
+	)
+	(wire
+		(pts
+			(xy 269.24 96.52) (xy 269.24 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6a7c107-bf7d-5781-ac30-45abfee15bc0")
+	)
+	(wire
+		(pts
+			(xy 269.24 96.52) (xy 279.4 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4ea1656-2574-51fb-bffd-44908ad4f277")
 	)
 	(wire
 		(pts
@@ -5421,6 +5479,26 @@
 			(type default)
 		)
 		(uuid "f8044344-ebd2-552e-a8fc-cd3e3531343a")
+	)
+	(wire
+		(pts
+			(xy 279.4 96.52) (xy 279.4 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ef481f3-bc16-5fdf-a159-059429705e12")
+	)
+	(wire
+		(pts
+			(xy 279.4 96.52) (xy 284.48 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5451c9bf-b59a-548a-8feb-93397305f2a6")
 	)
 	(wire
 		(pts
@@ -9362,7 +9440,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 231.14 101.6 0)
+		(at 228.6 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9372,7 +9450,7 @@
 		(dnp no)
 		(uuid "72dc99fe-7c68-5a5f-8649-cbbe893ebdc1")
 		(property "Reference" "C6"
-			(at 234.442 100.33 0)
+			(at 231.902 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9383,7 +9461,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 234.442 102.87 0)
+			(at 231.902 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9394,7 +9472,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 231.14 101.6 0)
+			(at 228.6 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9405,7 +9483,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 101.6 0)
+			(at 228.6 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9416,7 +9494,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 231.14 101.6 0)
+			(at 228.6 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9427,7 +9505,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71C104KA88D"
-			(at 231.14 101.6 0)
+			(at 228.6 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9438,7 +9516,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 231.14 101.6 0)
+			(at 228.6 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9465,7 +9543,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 231.14 105.41 0)
+		(at 228.6 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9475,7 +9553,7 @@
 		(dnp no)
 		(uuid "b4c05eb9-2194-5ca7-b68f-bfb420320749")
 		(property "Reference" "#PWR3017"
-			(at 231.14 105.41 0)
+			(at 228.6 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9486,7 +9564,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.14 108.55 0)
+			(at 228.6 108.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9498,7 +9576,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 105.41 0)
+			(at 228.6 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9509,7 +9587,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 105.41 0)
+			(at 228.6 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9520,7 +9598,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 231.14 105.41 0)
+			(at 228.6 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9544,7 +9622,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 242.57 101.6 0)
+		(at 238.76 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9554,7 +9632,7 @@
 		(dnp no)
 		(uuid "7706945c-09f3-5778-8c18-8ae46d4de1a0")
 		(property "Reference" "C7"
-			(at 245.872 100.33 0)
+			(at 242.062 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9564,8 +9642,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 25V"
-			(at 245.872 102.87 0)
+		(property "Value" "22u"
+			(at 242.062 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9575,8 +9653,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 242.57 101.6 0)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 238.76 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9587,7 +9665,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 242.57 101.6 0)
+			(at 238.76 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9598,7 +9676,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 242.57 101.6 0)
+			(at 238.76 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9608,8 +9686,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CC81E226KE11L"
-			(at 242.57 101.6 0)
+		(property "MPN" "GRM21BC81C226ME44L"
+			(at 238.76 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9620,7 +9698,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 242.57 101.6 0)
+			(at 238.76 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9647,7 +9725,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 242.57 105.41 0)
+		(at 238.76 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9657,7 +9735,7 @@
 		(dnp no)
 		(uuid "2e5ee00f-181a-500a-834c-0b6a6621ce43")
 		(property "Reference" "#PWR3018"
-			(at 242.57 105.41 0)
+			(at 238.76 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9668,7 +9746,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 242.57 108.55 0)
+			(at 238.76 108.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9680,7 +9758,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 242.57 105.41 0)
+			(at 238.76 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9691,7 +9769,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 242.57 105.41 0)
+			(at 238.76 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9702,7 +9780,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 242.57 105.41 0)
+			(at 238.76 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9726,7 +9804,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 257.81 101.6 0)
+		(at 248.92 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9736,7 +9814,7 @@
 		(dnp no)
 		(uuid "e850b84e-d886-5a4d-9ce6-9f994f1da0f6")
 		(property "Reference" "C8"
-			(at 261.112 100.33 0)
+			(at 252.222 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9746,8 +9824,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 25V"
-			(at 261.112 102.87 0)
+		(property "Value" "22u"
+			(at 252.222 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9757,8 +9835,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 257.81 101.6 0)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9769,7 +9847,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 257.81 101.6 0)
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9780,7 +9858,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 257.81 101.6 0)
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9790,8 +9868,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CC81E226KE11L"
-			(at 257.81 101.6 0)
+		(property "MPN" "GRM21BC81C226ME44L"
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9802,7 +9880,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 257.81 101.6 0)
+			(at 248.92 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9829,7 +9907,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 257.81 105.41 0)
+		(at 248.92 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9839,7 +9917,7 @@
 		(dnp no)
 		(uuid "9725a432-6ab4-5f92-92da-6f2cefc79563")
 		(property "Reference" "#PWR3019"
-			(at 257.81 105.41 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9850,7 +9928,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 257.81 108.55 0)
+			(at 248.92 108.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9862,7 +9940,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 257.81 105.41 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9873,7 +9951,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 257.81 105.41 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9884,7 +9962,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 257.81 105.41 0)
+			(at 248.92 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9908,7 +9986,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 273.05 101.6 0)
+		(at 259.08 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9918,7 +9996,7 @@
 		(dnp no)
 		(uuid "b9937f38-1e7a-5b73-9fa7-d6153bd96698")
 		(property "Reference" "C9"
-			(at 276.352 100.33 0)
+			(at 262.382 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9928,8 +10006,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 25V"
-			(at 276.352 102.87 0)
+		(property "Value" "22u"
+			(at 262.382 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9939,8 +10017,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 273.05 101.6 0)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 259.08 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9951,7 +10029,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 101.6 0)
+			(at 259.08 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9962,7 +10040,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 273.05 101.6 0)
+			(at 259.08 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9972,8 +10050,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CC81E226KE11L"
-			(at 273.05 101.6 0)
+		(property "MPN" "GRM21BC81C226ME44L"
+			(at 259.08 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9984,7 +10062,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 273.05 101.6 0)
+			(at 259.08 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10011,7 +10089,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 273.05 105.41 0)
+		(at 259.08 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10021,7 +10099,7 @@
 		(dnp no)
 		(uuid "40c62604-c88e-5a03-b76e-ddeed2632171")
 		(property "Reference" "#PWR3020"
-			(at 273.05 105.41 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10032,7 +10110,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 273.05 108.55 0)
+			(at 259.08 108.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10044,7 +10122,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 273.05 105.41 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10055,7 +10133,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 273.05 105.41 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10066,7 +10144,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 273.05 105.41 0)
+			(at 259.08 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10083,6 +10161,370 @@
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
 					(reference "#PWR3020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 269.24 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b9a286f5-1a51-53aa-b019-ee60068fe904")
+		(property "Reference" "C24"
+			(at 272.542 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22u"
+			(at 272.542 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 269.24 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 269.24 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM21BC81C226ME44L"
+			(at 269.24 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 269.24 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30924139-b2fb-50a4-ab92-3063f41d88ff")
+		)
+		(pin "2"
+			(uuid "462b50d7-538b-519b-b837-d308d7709ab9")
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
+					(reference "C24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 269.24 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "978d0763-ebc3-5e52-af7e-67c6483c15ab")
+		(property "Reference" "#PWR3021"
+			(at 269.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 269.24 108.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 269.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0b22e24c-2789-56ff-8839-f14639570efb")
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
+					(reference "#PWR3021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 279.4 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3bec3f6e-b0ee-57d0-9abf-569e5c1ecf62")
+		(property "Reference" "C25"
+			(at 282.702 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22u"
+			(at 282.702 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 279.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 279.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM21BC81C226ME44L"
+			(at 279.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 279.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b06fb3b9-11c4-58ff-9e20-fcea52b759ce")
+		)
+		(pin "2"
+			(uuid "f0b48e83-06c5-5206-8553-9ce10e551059")
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
+					(reference "C25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 279.4 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "199a4592-b6d1-57d2-a0ee-abc0ea209d9d")
+		(property "Reference" "#PWR3022"
+			(at 279.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 279.4 108.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" ""
+			(at 279.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 279.4 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f9624251-4de4-5ec1-878e-1555f6d98fff")
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
+					(reference "#PWR3022")
 					(unit 1)
 				)
 			)
@@ -10110,7 +10552,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 25V"
+		(property "Value" "22u"
 			(at 257.302 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10121,7 +10563,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 254 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -10154,7 +10596,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CC81E226KE11L"
+		(property "MPN" "GRM21BC81C226ME44L"
 			(at 254 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -10201,8 +10643,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "978d0763-ebc3-5e52-af7e-67c6483c15ab")
-		(property "Reference" "#PWR3021"
+		(uuid "9dc3e588-71c0-5f67-b624-861c687451e8")
+		(property "Reference" "#PWR3023"
 			(at 254 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -10259,12 +10701,194 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b22e24c-2789-56ff-8839-f14639570efb")
+			(uuid "bc6b7eae-84d2-5bdc-9a05-30f6db767644")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3021")
+					(reference "#PWR3023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 267.97 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6829725b-6f3a-523b-9728-3e60c9e89f7f")
+		(property "Reference" "C26"
+			(at 271.272 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22u"
+			(at 271.272 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 267.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 267.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM21BC81C226ME44L"
+			(at 267.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 267.97 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e2f494d-68fb-5e38-b015-6e815338a3d9")
+		)
+		(pin "2"
+			(uuid "f8033dee-7f3a-528b-986d-cb7abfb41018")
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
+					(reference "C26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 267.97 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "40db6c5d-96e4-57a9-b80b-288ac6cfdc96")
+		(property "Reference" "#PWR3024"
+			(at 267.97 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 267.97 122.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" ""
+			(at 267.97 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 267.97 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a3a13483-13da-5cc4-864a-ca251a726fb9")
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
+					(reference "#PWR3024")
 					(unit 1)
 				)
 			)
@@ -10383,8 +11007,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "199a4592-b6d1-57d2-a0ee-abc0ea209d9d")
-		(property "Reference" "#PWR3022"
+		(uuid "0cb1925c-2fda-59da-aad6-15e90ff5ad86")
+		(property "Reference" "#PWR3025"
 			(at 264.16 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -10441,12 +11065,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9624251-4de4-5ec1-878e-1555f6d98fff")
+			(uuid "826cb987-8eae-5933-97bd-aa38505ee3ff")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3022")
+					(reference "#PWR3025")
 					(unit 1)
 				)
 			)
@@ -10668,8 +11292,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9dc3e588-71c0-5f67-b624-861c687451e8")
-		(property "Reference" "#PWR3023"
+		(uuid "0088a609-baf3-5f35-b05c-9b976292a32d")
+		(property "Reference" "#PWR3026"
 			(at 241.3 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10726,12 +11350,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc6b7eae-84d2-5bdc-9a05-30f6db767644")
+			(uuid "9adb9912-fd2c-560d-b7a8-6903895a1182")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3023")
+					(reference "#PWR3026")
 					(unit 1)
 				)
 			)
@@ -10850,8 +11474,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "40db6c5d-96e4-57a9-b80b-288ac6cfdc96")
-		(property "Reference" "#PWR3024"
+		(uuid "648c8d36-2c3b-542c-a9d2-820bc0fd4e1b")
+		(property "Reference" "#PWR3027"
 			(at 254 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10908,12 +11532,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a3a13483-13da-5cc4-864a-ca251a726fb9")
+			(uuid "772e823b-1374-5877-81aa-0767127f238d")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3024")
+					(reference "#PWR3027")
 					(unit 1)
 				)
 			)
@@ -11363,8 +11987,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0cb1925c-2fda-59da-aad6-15e90ff5ad86")
-		(property "Reference" "#PWR3025"
+		(uuid "9b10c492-f28a-53c1-9993-592349ec70f8")
+		(property "Reference" "#PWR3028"
 			(at 312.42 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -11421,12 +12045,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "826cb987-8eae-5933-97bd-aa38505ee3ff")
+			(uuid "797648a9-e970-59e9-8139-917a5dae5e5b")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3025")
+					(reference "#PWR3028")
 					(unit 1)
 				)
 			)
@@ -11648,8 +12272,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0088a609-baf3-5f35-b05c-9b976292a32d")
-		(property "Reference" "#PWR3026"
+		(uuid "8fd2d9b3-66e5-593a-b5c7-a640b2192430")
+		(property "Reference" "#PWR3029"
 			(at 331.47 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -11706,12 +12330,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9adb9912-fd2c-560d-b7a8-6903895a1182")
+			(uuid "a737079e-2947-521a-b937-5ad194ef75a7")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3026")
+					(reference "#PWR3029")
 					(unit 1)
 				)
 			)
@@ -11830,8 +12454,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "648c8d36-2c3b-542c-a9d2-820bc0fd4e1b")
-		(property "Reference" "#PWR3027"
+		(uuid "dcc13b70-7282-5621-80e9-b0e30790bd21")
+		(property "Reference" "#PWR3030"
 			(at 340.36 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -11888,12 +12512,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "772e823b-1374-5877-81aa-0767127f238d")
+			(uuid "03eb55bf-0a8b-5987-b985-c585101f9c75")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3027")
+					(reference "#PWR3030")
 					(unit 1)
 				)
 			)
@@ -11909,8 +12533,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9b10c492-f28a-53c1-9993-592349ec70f8")
-		(property "Reference" "#PWR3028"
+		(uuid "746d6cd9-43e2-5c97-b7de-a95d73859949")
+		(property "Reference" "#PWR3031"
 			(at 353.06 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11967,12 +12591,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "797648a9-e970-59e9-8139-917a5dae5e5b")
+			(uuid "72526d0f-cd0a-50ee-982f-5a53def62970")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3028")
+					(reference "#PWR3031")
 					(unit 1)
 				)
 			)
@@ -12091,8 +12715,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8fd2d9b3-66e5-593a-b5c7-a640b2192430")
-		(property "Reference" "#PWR3029"
+		(uuid "92b2c2ca-6f78-5451-9aa2-43fb2d9bb26a")
+		(property "Reference" "#PWR3032"
 			(at 365.76 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -12149,12 +12773,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a737079e-2947-521a-b937-5ad194ef75a7")
+			(uuid "b7cbf1fa-e3aa-5929-876f-ec9cc0a43096")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3029")
+					(reference "#PWR3032")
 					(unit 1)
 				)
 			)
@@ -12273,8 +12897,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dcc13b70-7282-5621-80e9-b0e30790bd21")
-		(property "Reference" "#PWR3030"
+		(uuid "359e0163-47b0-50d3-87a0-c9ee6870a76c")
+		(property "Reference" "#PWR3033"
 			(at 373.38 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -12331,12 +12955,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "03eb55bf-0a8b-5987-b985-c585101f9c75")
+			(uuid "82e7928f-4fed-5d1c-a223-66def452e528")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3030")
+					(reference "#PWR3033")
 					(unit 1)
 				)
 			)
@@ -12455,8 +13079,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "746d6cd9-43e2-5c97-b7de-a95d73859949")
-		(property "Reference" "#PWR3031"
+		(uuid "86975f88-01f2-5aee-8587-ce11e0ecd7b7")
+		(property "Reference" "#PWR3034"
 			(at 388.62 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -12513,12 +13137,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "72526d0f-cd0a-50ee-982f-5a53def62970")
+			(uuid "cf38e54a-2758-511a-af2e-771fac5afec7")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3031")
+					(reference "#PWR3034")
 					(unit 1)
 				)
 			)
@@ -12652,8 +13276,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "92b2c2ca-6f78-5451-9aa2-43fb2d9bb26a")
-		(property "Reference" "#PWR3032"
+		(uuid "08bceeee-44b5-5db9-9453-5ee2946747ce")
+		(property "Reference" "#PWR3035"
 			(at 368.3 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -12710,12 +13334,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b7cbf1fa-e3aa-5929-876f-ec9cc0a43096")
+			(uuid "849e3b11-2180-5e67-a694-7c7a0977407e")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3032")
+					(reference "#PWR3035")
 					(unit 1)
 				)
 			)
@@ -12731,8 +13355,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "359e0163-47b0-50d3-87a0-c9ee6870a76c")
-		(property "Reference" "#PWR3033"
+		(uuid "12940322-473b-5c8a-80bd-c6b613e74cef")
+		(property "Reference" "#PWR3036"
 			(at 388.62 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -12789,12 +13413,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "82e7928f-4fed-5d1c-a223-66def452e528")
+			(uuid "bbdf80f6-827d-522f-af3f-35ed24a18dd2")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3033")
+					(reference "#PWR3036")
 					(unit 1)
 				)
 			)
@@ -13334,8 +13958,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "86975f88-01f2-5aee-8587-ce11e0ecd7b7")
-		(property "Reference" "#PWR3034"
+		(uuid "fbadeb95-ffff-53bb-a590-8cd211487fbc")
+		(property "Reference" "#PWR3037"
 			(at 391.16 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13392,12 +14016,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cf38e54a-2758-511a-af2e-771fac5afec7")
+			(uuid "1b7cbe10-6429-5651-9cb3-917292941af8")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3034")
+					(reference "#PWR3037")
 					(unit 1)
 				)
 			)
@@ -13959,8 +14583,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "08bceeee-44b5-5db9-9453-5ee2946747ce")
-		(property "Reference" "#PWR3035"
+		(uuid "ff4a0cfe-6834-5443-9809-663e577ad82d")
+		(property "Reference" "#PWR3038"
 			(at 218.44 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -14017,12 +14641,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "849e3b11-2180-5e67-a694-7c7a0977407e")
+			(uuid "77de2f9d-543f-5f0e-838c-9c2fbc11a528")
 		)
 		(instances
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/609fa17f-c7e5-5f20-b5ef-7195269a6f87"
-					(reference "#PWR3035")
+					(reference "#PWR3038")
 					(unit 1)
 				)
 			)

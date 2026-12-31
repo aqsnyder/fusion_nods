@@ -49,19 +49,19 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 ## On the mechanical side
 
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
-- **Boards against metal:** 508 components, each checked against every part around it. The closest is 0.14 mm from the metal.
-- **Walls:** 0.40 mm in two small places, 0.55 mm or more everywhere else.
-- **Water:** no way in over 0.6 mm, but two rings lack a wall ([chapter 8](#c-08)).
+- **Boards against metal:** 514 components, each checked against every part around it. The closest is 0.28 mm from the metal.
+- **Walls:** 0.40 mm in one small place, 0.5 mm nearly everywhere.
+- **Water:** no way in over 0.6 mm, a wall behind every ring ([chapter 8](#c-08)).
 - **Assembly:** every part gets in, every screw can be reached.
-- **Cutters, slides:** whether tools of real length get to every face of the 23 metal parts, and the eyepieces slide without jamming ([chapter 13](#c-13)).
+- **Cutters, slides:** whether tools of real length get to every face of the 25 metal parts, and the eyepieces slide without jamming ([chapter 13](#c-13)).
 - **On the helmet:** 13 mm free to the brim, every camera sees past the mount.
 - **Behind a rifle:** a red dot lines up at four heights, with two kinds of sight.
-- **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
-- **Vibration:** the goggle first rings at 140 Hz, its boards from 1,080 Hz up. In a truck the thermal core gets less than a third of what it allows.
+- **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.6 times ([chapter 8](#c-08)).
+- **Vibration:** the goggle first rings at 139 Hz, its boards from 1,580 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **Falls:** how far the circuit boards bend on bare concrete, and how hard a goggle is stopped in its case ([chapter 8](#c-08)).
 - **Seals:** the squeeze on each, what damp and sand do there ([chapter 8](#c-08)).
-- **Screws, rings, buttons:** whether each of 74 screws clamps and holds what hangs on it, each threaded ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
-- **Heat:** screens 24.6 °C above still air, in full sun 43.
+- **Screws, rings, buttons:** whether each of 75 screws clamps and holds, each ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
+- **Heat:** screens 24.8 °C above still air, in full sun 43.
 - **The battery in the frost, a failing cell, a radio nearby** ([chapter 8](#c-08)).
 
 ## Both eyes and the heat in line
@@ -109,7 +109,7 @@ Eleven examples of what the studies and checks changed.
 <div class="split">
 <div>
 
-**The main board would have reached 117 °C** on the hottest day. The first housing touched only the FPGA, and the converters beside it stayed far too hot. Now it reaches down to five chips, and the warmest place is at 103 °C. A second look, at every part where it sits, found four small ones that are made for 85 °C and get up to 92. The next housing touches three more converters.
+**The main board would have reached 117 °C** on the hottest day. The first housing touched only the FPGA, and the converters beside it stayed far too hot. Then it reached down to five chips, and the warmest place was at 103 °C. A second look, at every part where it sits, found four small ones that are made for 85 °C and would have got up to 92. Now it touches three more converters: 87 °C.
 
 {{ plot("main-board", "Hottest day, a pad on the FPGA only", "Before: a pad on the FPGA only. The converters at the right stay hot.", inches=4.7, crop=[0, 0, 1, 0.27]) }}
 

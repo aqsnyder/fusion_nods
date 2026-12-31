@@ -9,9 +9,7 @@ Loop inductance at the copper: each part in a loop is replaced by a short betwee
 | Flood: U1 VIN-GND, input cap C24 (100n 0402) | 0.6 | 3 | 3 | 2.9 | ok |
 | Spot: U2 VIN-GND, input cap C34 (100n 0402) | 0.6 | 3 | 4 | 2.3 | ok |
 
-Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
-
-- Spot: U2 VIN-GND, input cap C34 (100n 0402): 0.6 nH, was 0.6 (-10 %)
+No loop has moved since the record of 2026-12-26 10:21 UTC (the board file has changed since).
 
 ## Flood: U1 VIN-GND, input cap C24 (100n 0402)
 
@@ -55,11 +53,11 @@ Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd` |
-| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe` |
+| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e) |
 | Command | `kicad-physics all ui-board.kicad_pcb` |
-| Run at | 2026-12-26 10:21:36 UTC |
+| Run at | 2026-12-26 13:26:06 UTC |

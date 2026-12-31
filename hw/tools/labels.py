@@ -24,7 +24,7 @@ import schdraw  # noqa: E402
 
 LEAST = {'jlcpcb': (1.0, 0.15), 'pcbway': (0.8, 0.15)}       # height and stroke, mm, by the first word of the board's fab profile
 FINER, ASKED = {'jlcpcb': (0.8, 0.10)}, 'high-precision'     # with the finer printing, and the word by which an order sheet asks for it
-LATER = {'battery-board': 'with its next layout'}            # known to be too small
+LATER = {}                                                      # {board: when it is cured}, known to be too small
 
 
 def read(board):

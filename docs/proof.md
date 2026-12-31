@@ -14,9 +14,8 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | State | What it means | Which |
 |---|---|---|
 | **Drawn** | The drawings have it, and there was nothing to work out | 10: SYS-1, LAT-3, THM-1, THM-3, LL-5, REG-4, PWR-2, MEC-4, MEC-6, ENV-11 |
-| **Calculated** | Worked out from the drawings and the makers' figures | 15: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-7, PWR-4, MEC-3, MEC-7, ENV-8, AIM-1, AIM-2, AIM-5 |
+| **Calculated** | Worked out from the drawings and the makers' figures | 25: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, AIM-1, AIM-2, AIM-5 |
 | **Simulated** | Our own code, or a circuit, has done it with simulated parts around it | 19: SYS-2, SYS-3, SYS-4, SYS-6, SYS-7, LAT-1, LAT-2, THM-2, THM-5, THM-6, LL-1, DSP-1, DSP-6, REG-1, REG-2, REG-3, PWR-3, ENV-14, AIM-3 |
-| **Next version** | Met by the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version), not by today's. No metal is cut before that | 10: DSP-5, PWR-5, MEC-2, MEC-5, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-12 |
 | **Falls short** | Not met in every case, as far as we can tell | 6: PWR-1, MEC-1, ENV-1, ENV-5, ENV-9, ENV-10 |
 | **Open** | Nothing says yet that it is met | 9: SYS-8, SYS-9, LAT-4, LAT-5, THM-4, LL-2, ENV-13, AIM-4, AIM-7 |
 | **Rule** | Nothing to try: we keep to it | 5: SYS-5, AIM-6, EXP-1, EXP-2, EXP-3 |
@@ -81,7 +80,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | DSP-2 | Calculated | Eight steps, each half as bright as the one before: at the eye *180* down to *1.4 cd/m2* ([the chain](display-optics.md#the-optical-chain-per-eye)) | The screen at its darkest beside white paper, [on the bench](bench.md#what-it-has-to-prove) |
 | DSP-3 | Calculated | *72°*, blurred over *0.8 pixels* at 20° ([ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22)) | No such lens has been ordered. A bought one shows first what this kind of lens looks like (Q-21) |
 | DSP-4 | Calculated | *20 mm* from the lens to the eye. It is sharp while the eye turns by *18°* to any side, and that takes light over *11 mm* ([ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22)) | The same bought lens, then the custom one |
-| DSP-5 | Next version | Today's thread ends at *-2* at best. The next version's goes from -4 to +2 and [stops there](mechanical.md#do-the-rings-reach-their-stops) | Turned by hand, a hundred times |
+| DSP-5 | Calculated | The thread goes from -4 to +2 dioptres and [stops there](mechanical.md#do-the-rings-reach-their-stops) | Turned by hand, a hundred times |
 | DSP-6 | Simulated | Between the eyes *0.02 to 0.05°* up and down and *0.02 to 0.06°* sideways are left ([calibration](calibration.md#what-comes-out)) | Two real eyepieces, their lenses [pushed to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) first (D-127) |
 | DSP-7 | Calculated | *30 g*, with cell, rings and eyecup ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
 
@@ -102,36 +101,36 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | PWR-2 | Drawn | [Board E](power.md#board-e) and the pack. The gauge's settings were tried on a simulated chip | A pack, charged and emptied in cold and heat. None is built before Q-104's trial |
 | PWR-3 | Simulated | A chip on [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md) switches the screen's supplies in their order, whatever the program does and also when the plug is pulled (D-50, D-71). A buffer on board A holds the core in reset until the FPGA is loaded. That the core gets its supply first is up to the program (D-104) | A scope on boards C and D, without a core or a screen |
 | PWR-4 | Calculated | Every board has its record of kicad-physics, and [toolcheck](boards.md#tool-flow) asks for a new one after each change | Ripple and ringing on the first boards |
-| PWR-5 | Next version | Today's case would burst. The next one opens upwards at *2 bar*, and the next cell stays at *123 °C* as a rule ([if a cell fails](power.md#if-a-cell-fails)) | A pack that is made to fail (Q-104) |
+| PWR-5 | Calculated | The case opens upwards at *2 bar*, and the next cell stays at *122 °C* as a rule ([if a cell fails](power.md#if-a-cell-fails)) | A pack that is made to fail (Q-104) |
 
 ## Mechanical
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
-| MEC-1 | Falls short | *445 g* as modelled, *449 g* in the next version. Coating, glue, solder and grease may bring either past 450 ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
-| MEC-2 | Next version | Today 2 of 100 eyepieces would jam on their pins, and 73 of 100 stay within the goal. In the next version all slide, and 99 of 100 stay within it ([do they slide?](mechanical.md#do-the-eyepieces-slide)) | Each pod slides dry before any glue, then a photograph at both ends of its way |
+| MEC-1 | Falls short | *450 g* as modelled. Coating, glue, solder and grease bring it to *450 to 460* ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
+| MEC-2 | Calculated | Every eyepiece slides, whatever the sizes of its parts, and 99 of 100 stay within the goal ([do they slide?](mechanical.md#do-the-eyepieces-slide)) | Each pod slides dry before any glue, then a photograph at both ends of its way |
 | MEC-3 | Calculated | *2 mm* ahead of the mount's hinge ([the model](mechanical.md#the-model)) | How it sits: [the printed goggle](try-on.md), weighted |
 | MEC-4 | Drawn | A bought Wilcox shoe on the mount bridge ([on the helmet](mechanical.md#on-the-helmet)) | The places of its holes have to be measured (Q-32) |
-| MEC-5 | Next version | Two of today's 18 rings have places without a wall. In the next version every ring touches [all the way round](toughness.md#do-the-rings-touch-all-the-way-round) | The leak test, at first with the empty metal |
+| MEC-5 | Calculated | Each of the 20 rings touches [all the way round](toughness.md#do-the-rings-touch-all-the-way-round) | The leak test, at first with the empty metal |
 | MEC-6 | Drawn | Camera board, cell and lens are [one module](mechanical.md#putting-it-together) with a seat that is [square within 0.02 mm](mechanical.md#making-the-parts) | A camera on the bench: is it equally sharp in all corners? |
-| MEC-7 | Calculated | The FPGA stands *25.9 °C* above still air ([how warm](toughness.md#cold-and-heat)). Its soft pad [touches at every size](mechanical.md#how-the-soft-pads-are-squeezed) from the next version on | The main board in its housing, with thermocouples |
+| MEC-7 | Calculated | The FPGA stands *27.6 °C* above still air ([how warm](toughness.md#cold-and-heat)). Its soft pad [touches at every size](mechanical.md#how-the-soft-pads-are-squeezed) | The main board in its housing, with thermocouples |
 
 ## Toughness
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
 | ENV-1 | Falls short | Every small part holds the climate. The screens are only made for -20 °C ([cold and heat](toughness.md#cold-and-heat)) | A cold test of the first screen (Q-77), then the goggle in a chamber |
-| ENV-2 | Next version | The metal bears *2.4 times* the load [or more](toughness.md#strength), and in the next version every ring [seals](toughness.md#how-hard-the-seals-are-squeezed). The battery socket's maker states only [2 m for 24 hours](toughness.md#what-falls-short) | The empty housing and the bare socket [in a pressure pot](toughness.md#how-it-will-be-tested) |
-| ENV-3 | Next version | What keeps water out keeps dust out. Outside the seals [sand](toughness.md#in-dust-and-sand) would stop the eyepieces of today's model: one grain of 0.3 mm does. In the next version none gets in there, and slide, flaps and keys don't jam | A trial with play sand (Q-108). Blowing sand frosts the thermal window, so a film goes over it (D-138) |
-| ENV-4 | Next version | The metal is *3.1 times* or more [below its yield stress](toughness.md#strength). In the next version a ring holds the front of each eyepiece, which today only silicone does | A chamber that is pumped out, empty housing first |
+| ENV-2 | Calculated | The metal bears *2.6 times* the load [or more](toughness.md#strength), and every ring [seals](toughness.md#how-hard-the-seals-are-squeezed). Only the battery socket is open: its maker states no more than [2 m for 24 hours](toughness.md#what-falls-short) | The empty housing and the bare socket [in a pressure pot](toughness.md#how-it-will-be-tested) |
+| ENV-3 | Calculated | What keeps water out keeps dust out. Outside the seals no grain of [sand](toughness.md#in-dust-and-sand) gets into the focus thread, and slide, flaps and keys don't jam | A trial with play sand (Q-108). Blowing sand frosts the thermal window, so a film goes over it (D-138) |
+| ENV-4 | Calculated | The metal is *3.4 times* or more [below its yield stress](toughness.md#strength), the ring that holds the front of each eyepiece *4.5 times* | A chamber that is pumped out, empty housing first |
 | ENV-5 | Falls short | Goggle and boards bear it. The battery's cells are made for 60 °C at most ([what falls short](toughness.md#what-falls-short)) | A goggle without its cells in the chamber. The pack doesn't stay in a hot car |
-| ENV-6 | Next version | Behind today's rings it would fog after one to two weeks. The next version's and bags of drying agent keep it clear for [two to four months](toughness.md#does-it-fog-inside) | Two weeks over wet salt (Q-106), then the chamber |
-| ENV-7 | Next version | From the next version on all stays dry inside, and only parts that bear salt lie outside ([where it gets to](toughness.md#where-salt-water-gets-to)). The bags of drying agent last [one to two weeks](toughness.md#does-it-fog-inside) there | The pressure pot, two days of salt fog, then every screw has to come out by hand |
-| ENV-8 | Calculated | Metal and screws hold on the mount. [In its case](toughness.md#in-its-case) the worst fall brings at most *170 g*, and today's weakest screws [stretch at 230 g](mechanical.md#how-tight-is-each-screw-turned) | 26 falls with the printed goggle (Q-107), then with the metal one |
-| ENV-9 | Falls short | In the next version the pod carrier bends and no screw tears ([what gives in a fall](toughness.md#what-gives-in-a-fall)). The thermal core gets [more than its maker tests](toughness.md#a-fall-and-what-is-inside) | Its four threads, once FLIR's drawing is there (Q-28), then falls with a dummy |
+| ENV-6 | Calculated | Rings that let little damp through and bags of drying agent keep it clear for [two to four months](toughness.md#does-it-fog-inside) | Two weeks over wet salt (Q-106), then the chamber |
+| ENV-7 | Calculated | All stays dry inside, and only parts that bear salt lie outside ([where it gets to](toughness.md#where-salt-water-gets-to)). The bags of drying agent last [one to two weeks](toughness.md#does-it-fog-inside) there | The pressure pot, two days of salt fog, then every screw has to come out by hand |
+| ENV-8 | Calculated | Metal and screws hold on the mount. [In its case](toughness.md#in-its-case) the worst fall brings at most *170 g*, and the pod carrier, which gives first, does so [at *800 g*](mechanical.md#how-tight-is-each-screw-turned) | 26 falls with the printed goggle (Q-107), then with the metal one |
+| ENV-9 | Falls short | The pod carrier bends and no screw tears ([what gives in a fall](toughness.md#what-gives-in-a-fall)). The thermal core gets [more than its maker tests](toughness.md#a-fall-and-what-is-inside) | Its four threads, once FLIR's drawing is there (Q-28), then falls with a dummy |
 | ENV-10 | Falls short | In a truck the core gets a third of what it allows. The standard's general test is [too much for it](toughness.md#vibration), whatever holds it | The shaker, with a dummy in its place |
 | ENV-11 | Drawn | Windows sit in caps that turn, eyecups are pushed on, the cable has a plug ([water](toughness.md#how-the-water-stays-out)) | With gloves, on the [printed goggle](try-on.md) |
-| ENV-12 | Next version | In today's model [a ring of pins and screen's cable](toughness.md#in-a-radios-waves) may bring up to *4.4 times* what the screens' inputs bear. Magnetic foil round the cables takes that down to *at most 0.2 times* on the head and *0.3 times* on a table in the next one, and the goggle stays *9 dB* below what the Army lets such things send (D-139) | The ring gone on a network analyser, then a real radio beside the goggle (Q-85) |
+| ENV-12 | Calculated | Pins and screen's cable are [a ring that resonates](toughness.md#in-a-radios-waves). Magnetic foil round the cables takes what it brings to the screens' inputs down to *at most 0.2 times* what these bear on the head and *0.3 times* on a table, and the goggle stays *9 dB* below what the Army lets such things send (D-139) | The ring gone on a network analyser, then a real radio beside the goggle (Q-85) |
 | ENV-13 | Open | Nothing has been worked out | A pressure washer, last of all, on the empty housing |
 | ENV-14 | Simulated | It says TOO HOT and [goes dark in time](toughness.md#in-the-sun) (D-134). Switched off its screens come to *70 °C* and may be stored at 80 | The two [caps](try-on.md#what-to-print) tried on. A clear summer noon |
 

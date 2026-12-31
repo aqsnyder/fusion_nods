@@ -2,7 +2,7 @@
 """Does every screw clamp its part before it stands on the bottom of its hole, and in how much thread does it hold?
 
     python3 mechanical/strength/reach.py                    # reach.json beside this file, and docs/assets/img/reach.svg; ten seconds
-    python3 mechanical/strength/reach.py --next OTHER.glb   # the same for the 3D file of the model's next version, which the picture shows beside today's
+    python3 mechanical/strength/reach.py --before OLDER.glb   # the same for the 3D file of the version before, which the picture shows beside today's; README.md says where to get it
 
 It finds every screw in the 3D file, looks ahead from its tip along its own axis until it meets metal, and counts how much of it stands in threads. The model
 draws screws as long as they are called, with their heads just below the face. Real ones vary, a countersunk head sits lower, and no tap cuts to the bottom of a
@@ -25,6 +25,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / "mechanical/helmet"), str(ROOT / "hw/tools")]
 import helmet  # noqa: E402
 import stackups  # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 PITCH = {1.6: 0.35, 2.0: 0.4, 2.5: 0.45, 3.0: 0.5}
 CORE = {1.6: 1.27, 2.0: 2.07, 2.5: 3.39, 3.0: 5.03}         # mm2: what tears when a screw breaks (ISO 898-1)
@@ -33,7 +34,7 @@ LONG = (3, 0.20), (6, 0.24), (10, 0.29)                     # up to this nominal
 DRILL, PLATE = 0.1, 0.05                                    # how much shallower a hole, and how much thinner the clamped part may be: our drawings
 BOARDS = {"Main board": "main-board", "Screens and their boards": "display-board", "Button board": "ui-board", "Battery board": "battery-board", "Camera boards": "sensor-board"}
 STEEL, TITANIUM, SHEAR = 500, 895, 207                      # MPa: stainless steel of class 50 and titanium of grade 5 tear, aluminium 6061-T6 shears off
-STRONG = "Pod carrier", "Pod carrier, rear screws", "Mount bridge", "Battery lid"       # of titanium in the model's next version (tight.py)
+STRONG = "Pod carrier", "Pod carrier, rear screws", "Mount bridge", "Battery lid"       # of titanium since v0.15 (tight.py)
 AHEAD = 6.0                                                 # mm: farther than this a tip is in the open
 FAR = 3.0                                                   # mm: with more room than this a row isn't worth its place in the picture
 
@@ -137,22 +138,22 @@ def off(place):
     return max(0.1, stackups.nominal(BOARDS[place]) / 10) if place in BOARDS else PLATE
 
 
-def judge(one, later):
+def judge(one, new):
     """Room left before the bottom when the part is clamped, as usual and at the worst; below nothing the screw stands there first. The thread that then holds it at the
-    least, and what thread and screw carry. later: the next version, whose sealing screws are cut to length and never longer, and some of whose screws are titanium."""
+    least, and what thread and screw carry. new: since v0.15 the sealing screws are cut to length and never longer, and some screws are titanium."""
     d, length, sunk = middle(one["screw"])
     lower = (0, 0, 0)                                       # how much farther in than drawn a countersunk head sits: a large one, a usual one, a small one
     if sunk:
         sink, least, most = HEAD[d]
         lower = (sink - most) / 2, (sink - (least + most) / 2) / 2, (sink - least) / 2
     shorter = next(more for n, more in LONG if length <= n)
-    longer = 0 if later and one["screw"].startswith("Sealing") else shorter
+    longer = 0 if new and one["screw"].startswith("Sealing") else shorter
     usual = worst = None
     if one["drawn"] is not None:                            # and the last thread of a blind hole isn't cut
         usual = round(one["drawn"] - lower[1] - PITCH[d], 2)
         worst = round(one["drawn"] - lower[2] - longer - DRILL - off(one["place"]) - PITCH[d], 2)
     least = one["grip"] + lower[0] - shorter - off(one["place"])
-    return one | {"usual": usual, "worst": worst, "least_grip": round(least, 1), "thread_N": round(0.7 * math.pi * d * least * SHEAR, -1), "screw_N": round(CORE[d] * (TITANIUM if later and one["place"] in STRONG else STEEL), -1)}
+    return one | {"usual": usual, "worst": worst, "least_grip": round(least, 1), "thread_N": round(0.7 * math.pi * d * least * SHEAR, -1), "screw_N": round(CORE[d] * (TITANIUM if new and one["place"] in STRONG else STEEL), -1)}
 
 
 def place(screws):
@@ -176,11 +177,11 @@ def count(rows):
 
 # ---------------------------------------------------------------- the picture
 def draw(found):
-    """One row for each place, today's over the next version's: from the worst on the left to what the model draws on the right, a dot as usual."""
-    INK, SOFTER, LINE, METAL, TODAY, LATER = "#191919", "#666666", "#dddddd", "#fdeee6", "#9a9a9a", "#257de0"
+    """One row for each place, the older version over today's: from the worst on the left to what the model draws on the right, a dot as usual."""
+    INK, SOFTER, LINE, METAL, GREY, BLUE = "#191919", "#666666", "#dddddd", "#fdeee6", "#9a9a9a", "#257de0"
     zero, px, top, high = 385, 150, 64, 44                  # px for one millimetre
-    here = lambda name: [found[k][name] for k in ("today", "next") if name in found[k]]
-    rows = [name for name in found["today"] | found["next"] if any(q["worst"] is not None and q["drawn"] < FAR for q in here(name))]
+    here = lambda name: [found[k][name] for k in (BEFORE, NOW) if name in found[k]]
+    rows = [name for name in found[BEFORE] | found[NOW] if any(q["worst"] is not None and q["drawn"] < FAR for q in here(name))]
     rows.sort(key=lambda name: here(name)[0]["worst"])
     bottom, right, out = top + high * len(rows), zero + FAR * px, []
 
@@ -200,7 +201,7 @@ def draw(found):
         text(at, bottom + 19, f"{e / 2:g} mm" if e else "0", SOFTER, "middle")
     text(zero - 0.55 * px, bottom + 19, "stands on the bottom", SOFTER, "middle")
     text(zero + 1.25 * px, bottom + 40, "room left before the screw's tip when it clamps its part", SOFTER, "middle")
-    for x, ink, words in ((zero, TODAY, "today"), (zero + 100, LATER, "the model's next version")):
+    for x, ink, words in ((zero, GREY, BEFORE), (zero + 100, BLUE, NOW)):
         bar(x, x + 26, 22, ink)
         dot(x + 13, 22, ink)
         text(x + 38, 27, words, SOFTER)
@@ -210,7 +211,7 @@ def draw(found):
         if i:
             out.append(f'<path d="M12 {y - high / 2:.0f}H{right + 130:.0f}" stroke="{LINE}"/>')
         text(12, y + 5, name)
-        both = [(found[k][name], ink) for k, ink in (("today", TODAY), ("next", LATER)) if name in found[k]]
+        both = [(found[k][name], ink) for k, ink in ((BEFORE, GREY), (NOW, BLUE)) if name in found[k]]
         for k, (q, ink) in enumerate(both):
             at = y + (k - (len(both) - 1) / 2) * 18
             bar(zero + max(-1.05, q["worst"]) * px, zero + q["drawn"] * px, at, ink)
@@ -224,15 +225,15 @@ def draw(found):
 def main(*args):
     record = HERE / "reach.json"
     found = json.loads(record.read_text()) if record.exists() else {}
-    when, path = ("next", pathlib.Path(args[1])) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
-    found[when] = place([judge(one, when == "next") for one in look(path)])
+    when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
+    found[when] = place([judge(one, when == NOW) for one in look(path)])
     found[when + "_in_all"] = count(found[when])
     for name, q in found[when].items():
         room = "open" if q["drawn"] is None else f"drawn {q['drawn']:5.2f}  usual {q['usual']:5.2f}  worst {q['worst']:5.2f}  behind " + (f"{q['behind']:.2f}" if q["behind"] else "-")
         print(f"{name:28} {q['count']} x {q['screw'][:46]:46} {room:58} thread {q['grip']:.1f}, least {q['least_grip']:.1f} mm: {q['thread_N']:.0f} of {q['screw_N']:.0f} N")
     print(found[when + "_in_all"])
     record.write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
-    if "today" in found and "next" in found:
+    if BEFORE in found and NOW in found:
         draw(found)
 
 

@@ -6,7 +6,7 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 
 <p align="center">
 <a href="https://aqsnyder.github.io/fusion_nods/inside.html"><img src="docs/assets/video/apart.webp" width="85%" alt="The goggle comes apart, turns once and goes back together"></a>
-<br><sub>Model v0.14, 23 December 2026, with the real circuit boards in it. A click leads to the films.</sub>
+<br><sub>Model v0.15.1, 31 December 2026, with the real circuit boards in it. A click leads to the films.</sub>
 </p>
 
 <p align="center">
@@ -16,10 +16,10 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
 </p>
 
-**Status (2026-12-25):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
+**Status (2026-12-31):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
 and all ten boards are drawn and routed in KiCad, those of the goggle fitted to the model. The programs of the
 [FPGA](https://aqsnyder.github.io/fusion_nods/picture-path.html) and the [microcontroller](https://aqsnyder.github.io/fusion_nods/firmware.html) are written and run in
-simulation, and the data sheet of every chip was read to its end and held against boards and programs. Water, cold, heat, falls and vibration are
+simulation, and the data sheet of every chip was read to its end and held against boards and programs. Water, cold, heat, sun, sand, falls, vibration and a radio's waves are
 [calculated](https://aqsnyder.github.io/fusion_nods/toughness.html), and so is
 [aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built or measured yet. First comes a camera with two kinds of lenses,
 for [an evening outside](https://aqsnyder.github.io/fusion_nods/evening.html).
@@ -48,7 +48,7 @@ for anyone, no account needed. It is rebuilt from this repository after every ch
 | Power | Rear 2S Li-ion pack, about 6.2-8.7 W, 6.9-10.0 h on four 21700 cells | Bench supply or the same pack, 3.9-5.8 W |
 | Field of view | 72 x 45 degrees at 1.00x, or 72 x 50 with the shorter lens; thermal in the middle 50 x 40 | Same low light; the Boson 320 covers 34 x 28 degrees with [the lens that it should have](https://aqsnyder.github.io/fusion_nods/thermal.html#which-lens-the-stand-in-should-have) |
 | Latency (design) | Under 5 ms low light, 8-10 ms thermal; the FPGA adds [less than 0.4 ms](https://aqsnyder.github.io/fusion_nods/picture-path.html) of it in simulation | Low light the same; thermal 27-31 ms (older core) |
-| Head-unit mass | 445 g as modelled, 446-456 g with coating and adhesive | Bench rig |
+| Head-unit mass | 450 g as modelled, 450-460 g with coating and adhesive | Bench rig |
 | Toughness (design) | 20 m of water for 2 hours, -40 to 49 °C, 75 g at the mount: [what holds and what falls short](https://aqsnyder.github.io/fusion_nods/toughness.html) | Bench rig |
 | Parts cost | About $17-21k for the whole programme with ready-made lenses; a custom pair adds an estimated $10-18k | About $3.8-5.3k of that |
 
@@ -80,7 +80,7 @@ flowchart LR
 | [`gateware/`](gateware/) | Efinix Ti180 FPGA design: every pixel from sensor to panel | Picture path for both eyes, with noise reduction and signs, written and simulated at full size; it fits the chip by our count. The Efinity project is missing |
 | [`firmware/`](firmware/) | The microcontroller's program: buttons, cameras, screens, thermal core, exposure, motion sensor, battery, and updates of both chips without opening the goggle | Written, and run in simulation down to the finished program on a simulated chip |
 | [`calibration/`](calibration/) | Measures a finished goggle by photographs through its eyepieces, so that both eyes and the heat line up | Written, and tried on goggles that exist only in the computer |
-| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.14, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
+| [`mechanical/`](mechanical/) | The scripts that build the Onshape model, the eyepiece ray trace, and the board interface files | Head unit and battery pack modelled as real parts, v0.15, on their helmet, with drawings for the metal ones; strength, heat and aiming calculated on them |
 | [`order/`](order/) | Parts and bare boards for one goggle, added up from every board's schematic | Nothing ordered |
 
 ## Documentation

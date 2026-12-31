@@ -1,5 +1,5 @@
 {
- "today": {
+ "v0.14": {
   "focus": {
    "grain_mm": {
     "-4": 0.07,
@@ -205,7 +205,7 @@
    ]
   }
  },
- "next": {
+ "v0.15": {
   "focus": {
    "grain_mm": {
     "-4": 0.0,
@@ -238,12 +238,12 @@
     0.01
    ],
    [
-    "Pod body",
+    "Pod cover",
     "Pod carrier",
     0.3
    ],
    [
-    "Pod cover",
+    "Pod body",
     "Pod carrier",
     0.3
    ]
@@ -252,12 +252,12 @@
    [
     "Lens flap for the near lens",
     "Shoulder screw 4 x 20",
-    0.04
+    0.03
    ],
    [
     "Lens flap with a 1.5 mm hole",
     "Shoulder screw 4 x 20",
-    0.04
+    0.03
    ],
    [
     "Lens flap for the near lens",
@@ -267,7 +267,7 @@
    [
     "Lens flap for the near lens",
     "Spot light barrel",
-    0.73
+    0.75
    ],
    [
     "Lens flap with a 1.5 mm hole",
@@ -277,27 +277,27 @@
   ],
   "keys": [
    {
-    "wide_mm": 1.1,
+    "wide_mm": 1.08,
     "deep_mm": 2.3,
     "mud_N": [
-     2.2,
-     4.5
+     2.3,
+     4.6
     ]
    },
    {
-    "wide_mm": 1.1,
+    "wide_mm": 1.08,
     "deep_mm": 2.3,
     "mud_N": [
-     2.2,
-     4.5
+     2.3,
+     4.6
     ]
    },
    {
-    "wide_mm": 1.1,
+    "wide_mm": 1.08,
     "deep_mm": 2.3,
     "mud_N": [
-     2.2,
-     4.5
+     2.3,
+     4.6
     ]
    }
   ],
@@ -308,14 +308,14 @@
     "wide_mm": 6.3,
     "looks": "ahead"
    },
-   "Spot lens": {
-    "of": "plastic",
-    "wide_mm": 9.9,
-    "looks": "ahead"
-   },
    "Thermal window": {
     "of": "germanium",
     "wide_mm": 25.0,
+    "looks": "ahead"
+   },
+   "Spot lens": {
+    "of": "plastic",
+    "wide_mm": 9.9,
     "looks": "ahead"
    },
    "Camera window": {

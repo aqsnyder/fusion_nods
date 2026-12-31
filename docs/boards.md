@@ -59,7 +59,7 @@ levels and the battery gauge are 3.3 V and go to the microcontroller; the two li
 
 ### A to D, one cable per eye
 
-Numbers are the pins on board A. On board D count from the other end: 31 minus the number. In the next version two strips of magnetic foil go round each cable, against [what a radio's waves](toughness.md#in-a-radios-waves) drive
+Numbers are the pins on board A. On board D count from the other end: 31 minus the number. Two strips of magnetic foil go round each cable, against [what a radio's waves](toughness.md#in-a-radios-waves) drive
 along its shields (D-139).
 
 | Pins on A | Signal | Notes |
@@ -189,7 +189,7 @@ Aaron's choice (Q-10). Another one means other numbers in that list, and the wid
 An assembly line takes no board as small as ours. [JLCPCB's begins at 70 x 70 mm](https://jlcpcb.com/capabilities/pcb-assembly-capabilities), so the fab puts a frame round a board, joins the two by a few tabs, and
 [chooses itself](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service) how and where. That won't do here, for two reasons:
 
-- **There is no room for what is left of a tab.** The housing leaves 0.20 mm beside board B and 0.30 mm at the ends of board A. A stub there would push the board out of its place, and on board B the image sensor with it.
+- **There is no room for what is left of a tab.** The housing leaves 0.30 mm at the ends of board A and 0.40 mm beside boards B and E. A stub there would push the board out of its place, and on board B the image sensor with it.
   A V-cut won't do either: its edge may be [0.4 mm off](https://jlcpcb.com/capabilities/pcb-capabilities), a routed one 0.2 mm.
 - **Ceramic capacitors crack when their board is bent.** Breaking it off along a row of holes strains them [more than any other way](https://ele.kyocera.com/en/product/capacitor/ceramic/mlcc-handling/mounting-02). Four of them stand
   0.5 mm from the left edge of board B.
@@ -213,8 +213,8 @@ joined to the metal that it is screwed to, bare on bare, at every screw (D-118):
 | Board | Joined to the housing |
 |---|---|
 | B, D and F: camera, screen, buttons | By the heads of the four screws, 3.2 mm wide, on ground pads of 2.7 mm, on board D 2.5. The solder mask is open to 3.4 mm round them. Until 2026-12-26 it ended with the pads, so the heads would have rested on the mask |
-| A, main board | Not yet: its holes have no bare copper, and the posts of housing and bottom cover would press on solder mask, at two holes with the 1.8 V supply right under it. In the model's next version a bare ring on both faces lies round each hole, with ground vias beside it, and only the ends of the posts, 3.8 mm wide, touch the board there |
-| E, battery board | On purpose nowhere: else part of the goggle's current would return through the case and the cable's braid. In the next version its copper keeps away from the screws' heads and the posts altogether |
+| A, main board | By a bare ring on both faces round each of its seven holes, with ground vias beside it. The posts of the housing and of the bottom cover end 3.6 mm wide, bare, and touch the board only there. The heads of its three screws are 3.8 mm wide at most: ISO 14580, low, with a Torx drive. Up to version 0.14 of the model they would have pressed on solder mask, at two holes with the 1.8 V supply right under it |
+| E, battery board | On purpose nowhere: else part of the goggle's current would return through the case and the cable's braid. Its copper keeps away from the screws' heads and the posts |
 | Thermal core | Not yet, FLIR wants it (Q-85) |
 
 [`screws.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/screws.py) looks under every head and every post in the board files, and `hw/toolcheck.py` with it: is there bare ground all round, no solder mask on copper, and no other line or supply?
@@ -236,7 +236,7 @@ gets where it sits. Nothing had to be exchanged. These come nearest to what thei
 | The pod cable's 5.3 V, three contacts | 0.2 A | [0.3 A](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) with its thin wire |
 | Battery connectors on boards A and E, two contacts | 1.12 A | [1.5 A](https://www.cable-tester.com/references/wire-to-board-connectors/molex-cable-connectors/molex-pico-ezmate/molex-pico-ezmate-1_2mm.pdf), with wires of AWG 28. With AWG 30 it would be 1.0 A |
 | The resistors that measure the lights' current, board F | *0.09 W* | [0.25 W](https://www.digikey.ch/en/products/detail/panasonic-industry/ERJ-3BSFR11V/5647481) |
-| The right camera's flex connector on board A, on the hottest day | *92 °C* | 85 °C. [Not solved yet](toughness.md#what-falls-short): three more soft pads in the model's next version |
+| The right camera's flex connector on board A, on the hottest day | *82 °C*, with soft pads on all the converters | 85 °C. Without three of those pads, as in v0.14, it would have *92 °C* |
 
 How warm the parts of every board get on the hottest day: [toughness](toughness.md#cold-and-heat). How far the boards bend when the goggle falls, and why boards A and E get another screw and board E shorter capacitors:
 [a fall, and what is inside](toughness.md#a-fall-and-what-is-inside).
@@ -269,9 +269,9 @@ Which fab builds which board is open (Q-10). kicad-fab-package makes the package
 - Outline, mounting holes and connector positions come from the Onshape model through `mechanical/ecad/`.
 - Parts that touch the Boson+ or a screen get their rails and sequence measured with the load absent first.
 - What is printed on a board is at least 1.0 mm high, with lines of 0.15 mm. JLCPCB calls smaller letters [unidentifiable](https://jlcpcb.com/capabilities/pcb-capabilities). On the main board eight of 26 labels
-  have no room for that, so its order asks for the [finer printing](https://jlcpcb.com/blog/character-design-specifications), which takes 0.8 mm. The battery board gets larger ones with its next layout.
+  have no room for that, so its order asks for the [finer printing](https://jlcpcb.com/blog/character-design-specifications), which takes 0.8 mm.
   [`labels.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/labels.py) reads them all, and `hw/toolcheck.py` with it.
 - The hole of a via stays 0.1 mm off every pad that gets solder paste. An open one draws the joint's solder in: one of 0.2 mm through a board of 0.8 mm takes *0.025 mm³*, and a pad of size 0402 only gets *0.017*. JLCPCB can fill
   and cap such holes, [for nothing from six layers up, for a charge on four](https://jlcpcb.com/blog/five-via-finishes), and does so on the main board. Until 2026-12-26 the screen board had 39 of them, the button board 14,
-  and camera board and screen adapter three. Now they have none, so any fab can make them without a special step. The battery board loses its four with its next layout. Under a chip's heat pad holes are wanted, and lacquer
+  the battery board four, camera board and screen adapter three. Now they have none, so any fab can make them without a special step. Under a chip's heat pad holes are wanted, and lacquer
   closes them on the far face. [`holes.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/holes.py) looks at all of them, and `hw/toolcheck.py` with it.

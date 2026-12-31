@@ -2,7 +2,7 @@
 """Do the three buttons click under one finger, and only then, whatever size their parts come in?
 
     python3 mechanical/strength/keys.py                    # keys.json beside this file; a good minute
-    python3 mechanical/strength/keys.py --next OTHER.glb   # the same for the 3D file of the model's next version, and docs/assets/img/keys.svg with both
+    python3 mechanical/strength/keys.py --before OLDER.glb   # the same for the 3D file of the version before. Each draws docs/assets/img/keys.svg with both
     python3 mechanical/strength/keys.py --test             # the calculation against two cases with a known answer
 
 A button is a silicone key in the lid: a cap on a thin web, and under it a plunger that pushes a switch on board F. The plate under the web stops the cap, so that
@@ -28,6 +28,8 @@ from scipy.sparse import linalg  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "mechanical/onshape"))
+from layout import BEFORE, NOW  # noqa: E402
 
 FINGER = 2.8, 11.0                      # N for a button under one finger: MIL-STD-1472G, 5.1.4.2.1
 STEM, WAY = 1.0, 0.25                   # mm: radius of the switch's stem, and how far it goes down (Alps Alpine SKQG)
@@ -47,20 +49,20 @@ GOGGLES = 200_000                       # made up by chance, every size evenly s
 # What lies between the plate's upper face, which the key's flange rests on, and the switch's stem: mm as drawn, where the gap is tightest, where it is widest
 FRAME = "The opening's frame above the posts of board F"
 PARTS = {
-    "today": {
+    BEFORE: {
         FRAME: (4.70, 4.55, 4.85),
         "Board F": (-1.00, -1.10, -0.90),
         "Solder under the switch": (0.00, -0.05, 0.00),
         "Switch": (-1.50, -1.70, -1.40)},
-    "next": {
+    NOW: {
         FRAME: (4.70, 4.65, 4.75),
         "Board F": (-1.00, -1.10, -0.90),
         "Solder under the switch": (0.00, -0.05, 0.00),
         "Switch": (-1.50, -1.70, -1.40)},
 }
-PLUNGER = {"today": 0.15, "next": 0.10} # mm that the key's plunger may be shorter or longer than in the 3D file
-SWITCH = {"today": ("SKQGAFE010", 0.98), "next": ("SKQGADE010", 2.55)}  # its force in N; the maker gives no tolerance
-SHORE = {"today": 40, "next": 50}       # A
+PLUNGER = {BEFORE: 0.15, NOW: 0.10}     # mm that the key's plunger may be shorter or longer than in the 3D file
+SWITCH = {BEFORE: ("SKQGAFE010", 0.98), NOW: ("SKQGADE010", 2.55)}      # its force in N; the maker gives no tolerance
+SHORE = {BEFORE: 40, NOW: 50}           # A
 OTHERS = {"softer rubber": (-5, 1), "harder rubber": (5, 1), "lighter switch": (0, 0.8), "heavier switch": (0, 1.2)}
 
 
@@ -404,8 +406,8 @@ def test():
 
 # ---------------------------------------------------------------- what comes out
 def draw(found):
-    """A finger's force, and what a winter's night alone does, over the room between key and switch, today and in the next version."""
-    INK, SOFTER, HAIR, BAD, COLOURS = "#191919", "#666666", "#dddddd", "#fdeee6", {"today": "#9a9a9a", "next": "#257de0"}
+    """A finger's force, and what a winter's night alone does, over the room between key and switch, in the version before and in this one."""
+    INK, SOFTER, HAIR, BAD, COLOURS = "#191919", "#666666", "#dddddd", "#fdeee6", {BEFORE: "#9a9a9a", NOW: "#257de0"}
     wide, high, top, low, up, out = 410, 230, 44, -0.7, 0.6, []
 
     def text(x, y, words, ink=INK, more=""):
@@ -442,11 +444,11 @@ def draw(found):
         return at
     left = 46
     at = panel(left, "What a finger needs, N", "finger", 12, (0, 2, 4, 6, 8, 10, 12), ((2.8, "2.8 N, the least that is asked for", -0.68), (11, "11 N, the most", -0.68)), ((0, 2.8), (11, 12)))
-    text(at(0.33, 8.2)[0], at(0, 8.2)[1], "today", more=' text-anchor="end"')
-    text(at(0.58, 3.2)[0], at(0, 3.2)[1], "next version", more=' text-anchor="end"')
+    text(at(0.33, 8.2)[0], at(0, 8.2)[1], BEFORE, more=' text-anchor="end"')
+    text(at(0.58, 3.2)[0], at(0, 3.2)[1], NOW, more=' text-anchor="end"')
     at = panel(left + wide + 76, "How far a night at -46 °C closes the switch by itself, %", "winter", 150, (0, 25, 50, 75, 100, 125, 150), ((100, "from here on the key presses itself", -0.24),), ((100, 150),), 100)
-    text(at(-0.04, 82)[0], at(0, 82)[1], "today")
-    text(at(-0.36, 15)[0], at(0, 15)[1], "next version")
+    text(at(-0.04, 82)[0], at(0, 82)[1], BEFORE)
+    text(at(-0.36, 15)[0], at(0, 15)[1], NOW)
     text(12, top + high + 122, "The dot is the key as drawn. Under each scale: the room that keys can have, thick where nine of ten have it.", SOFTER)
     (ROOT / "docs/assets/img/keys.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {2 * wide + 136} {top + high + 134}" font-family="sans-serif" font-size="14">\n'
@@ -458,7 +460,7 @@ def main(*args):
         sys.exit(int(test() > 0.02))
     record = HERE / "keys.json"
     found = json.loads(record.read_text()) if record.exists() else {}
-    which, path = ("next", args[1]) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
+    which, path = (BEFORE, args[1]) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     found[which] = json.loads(json.dumps(look(path, which)), parse_float=lambda v: round(float(v), 3))
     record.write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
     q = found[which]
@@ -473,7 +475,7 @@ def main(*args):
     for what, r in q["others"].items():
         print(f"  {what}: {newton(r['finger'])} N, at 4,572 m {newton(r['mountain'])} N, -46 °C {r['winter']:.0%}")
     print("  shares of the keys and of the goggles:", q["chance"], " in an aircraft's hold:", q["hold"])
-    if which == "next":
+    if BEFORE in found and NOW in found:
         draw(found)
 
 

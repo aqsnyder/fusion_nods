@@ -46,11 +46,11 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 <div class="two">
 
-**A rubber ring seals only while it is squeezed.** Ours are 1 mm thick, and ring, groove and wall may each come out a few hundredths of a millimetre off. As drawn today a ring is usually squeezed by a fifth. With every size at its worst it would miss its wall by up to 0.04 mm.
+**A rubber ring seals only while it is squeezed.** Ours are 1 mm thick, and ring, groove and wall may each come out a few hundredths of a millimetre off. In the model's last version a ring was usually squeezed by a fifth. With every size at its worst it would have missed its wall by up to 0.04 mm.
 
-**Three kinds of seal couldn't work at all.** Nothing presses on the rims of the three keys, the screws that should press the cable boots stand on the bottom of their holes first, and the ring in the battery's charging cap lies half on a thread.
+**Three kinds of seal couldn't have worked at all.** Nothing pressed on the rims of the three keys, the screws that should press the cable boots stood on the bottom of their holes first, and the ring in the battery's charging cap lay half on a thread.
 
-**The model's next version** has shallower grooves, closer covers, a round bead on keys and boots, and a new cap. Even at the worst every seal keeps 7 % or more, and some of that at -46 °C and after years.
+**This version** has shallower grooves, closer covers, a round bead on keys and boots, and a new cap. Even at the worst every seal keeps 7 % or more, and some of that at -46 °C and after years.
 
 **Every ring is measured** before it goes in, and every closed goggle is tested for leaks.
 
@@ -60,15 +60,15 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 ## Do the rings touch all the way round?
 
-{{ fig("docs/assets/img/rings-all-round.svg", "Two of the goggle's 18 rings, cut through along the ring: today on the left, the model's next version on the right. In orange, where a ring has no wall to press on. Calculated from the CAD model.", height=4.3) }}
+{{ fig("docs/assets/img/rings-all-round.svg", "Two of the goggle's rings, cut through along the ring: in the model's last version on the left, in this one on the right. In orange, where a ring had no wall to press on. Calculated from the CAD model.", height=4.3) }}
 
 <div class="two">
 
-**A ring seals only if it presses on metal all the way round.** A new program follows each of the 18 rings in the CAD model. Two of them have no wall in some places, because a room or a slot beside them cuts into it. Today's goggle would let water in there. In the next version all 18 touch on their whole length.
+**A ring seals only if it presses on metal all the way round.** A program follows each of the 20 rings in the CAD model. In the last version two of 18 had no wall in some places, because a room or a slot beside them cut into it. Water would have got in there. Now all 20 touch on their whole length.
 
-**The drawing looked right.** It asks for the proper corner, but a machine shop cuts by the 3D file. And the older search only looked for gaps wider than 0.6 mm.
+**The drawing looked right.** It asked for the proper corner, but a machine shop cuts by the 3D file. And the older search only looked for gaps wider than 0.6 mm.
 
-**Where there is no ring, salt water creeps in:** along each thread, under each screw's head. The next version stays dry inside even so. Outside, the water reaches 53 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
+**Where there is no ring, salt water creeps in:** along each thread, under each screw's head. Inside the goggle stays dry even so. Outside, the water reaches 53 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
 
 **So nothing stays empty out there.** Screws are set in glue up to their heads, threads that are opened again are filled with grease, and bare metal lies only behind a seal.
 
@@ -78,13 +78,13 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 ## Does it fog inside?
 
-{{ fig("docs/assets/img/damp.svg", "Below which temperature the sensor head fogs inside, over the days that it lies in a room. In grey what was planned so far, in blue the model's next version. Calculated from the CAD model, not measured.", height=4.6) }}
+{{ fig("docs/assets/img/damp.svg", "Below which temperature the sensor head fogs inside, over the days that it lies in a room. In grey what was planned at first, in blue what the goggle has now. Calculated from the CAD model, not measured.", height=4.6) }}
 
 <div class="two">
 
-**Rubber keeps water out, but not its vapour.** Behind the rings planned so far the air is as damp as the room after a few hours, whatever it was filled with. Carried from the warmth into the cold, such a goggle fogs on the inside of its glass, where nobody can wipe it.
+**Rubber keeps water out, but not its vapour.** Behind the rings planned at first the air is as damp as the room after a few hours, whatever it was filled with. Carried from the warmth into the cold, such a goggle fogs on the inside of its glass, where nobody can wipe it.
 
-**Another rubber helps most.** The next version's rings are of EPDM, which lets only a 36th as much vapour through. A bead of silicone shuts off the chamber behind the three soft buttons, because they let in more than everything else.
+**Another rubber helps most.** The rings are of EPDM now, which lets only a 36th as much vapour through. A bead of silicone shuts off the chamber behind the three soft buttons, because they let in more than everything else.
 
 **Small bags of drying agent take up the rest:** 1 g in the housing, 0.3 g behind each screen, 0.8 g in the battery pack. They are changed every two months, in the tropics every three weeks. Each is weighed when it comes out, and that shows whether the sum was right.
 
@@ -96,13 +96,13 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 ## In dust and sand
 
-{{ fig("docs/assets/img/sand.svg", "The slit behind an eyepiece's focus ring, cut through, with sand of the military test in its true size: today on the left, the model's next version on the right. Drawn from the CAD model.", height=4.4) }}
+{{ fig("docs/assets/img/sand.svg", "The slit behind an eyepiece's focus ring, cut through, with sand of the military test in its true size: in the model's last version on the left, in this one on the right. Drawn from the CAD model.", height=4.4) }}
 
 <div class="two">
 
 **What keeps water out keeps dust out too.** But sand also gets to what moves outside the seals. A gap that stays narrower than a grain never sees one, and a wide one lets it fall out again. What jams is a gap that opens, takes a grain in and closes.
 
-**Today's focus rings do just that.** A program moved each part of the CAD model along its way and looked for the thickest grain that gets in beside it. One grain of 0.3 mm behind the ring bears more than a hand usually presses. In the next version the soft eyecup is the ring that one turns, wide enough for gloves, and its lip closes the slit at every setting.
+**The first focus rings did just that.** A program moved each part of the CAD model along its way and looked for the thickest grain that gets in beside it. One grain of 0.3 mm behind the ring bears more than a hand usually presses. Now the soft eyecup is the ring that one turns, wide enough for gloves, and its lip closes the slit at every setting.
 
 **Sapphire is harder than sand, germanium is not.** Sapphire stands before the cameras, germanium before the thermal core. Under a helicopter a minute of blowing sand takes 1 to 3 % of its light. So while sand blows, a piece of a freezer bag goes over it, which lets four fifths of the heat's light through.
 
@@ -114,13 +114,13 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 ## In a radio's waves
 
-{{ fig("docs/assets/img/radio.svg", "What a radio's waves drive along the shields of a screen's cable, over the frequency that the radio sends at. Grey: the model's next version without a cure, as the coats may turn out. Blue: the same with magnetic foil round the cables.", height=3.75) }}
+{{ fig("docs/assets/img/radio.svg", "What a radio's waves drive along the shields of a screen's cable, over the frequency that the radio sends at. Grey: without a cure, as the coats may turn out. Blue: with magnetic foil round the cables, as the goggle has it.", height=3.75) }}
 
 <div class="two">
 
 **The metal keeps a radio out.** A hand-held radio of 5 W makes about 50 V/m at a distance of 0.3 m, as much as the Army tests its equipment with. A program let such waves run against the CAD model on a wearer's head, in a million small cells. At the circuit boards at most 6 of the 50 are left. At the faces of the screens it is 14 to 63, because lenses are no obstacle, and no maker says what a screen bears there.
 
-**But each eyepiece is a tuned circuit.** It hangs on two steel pins, and hard coats lie between them and the housing. They insulate. To radio waves such a coat is a capacitor, and the shields of the screen's cable close the ring. Somewhere between 50 and 150 MHz it resonates, and near 100 MHz the battery cable helps as an antenna. On that channel the picture may flicker or tear while somebody close by talks.
+**But each eyepiece is a tuned circuit.** It hangs on two steel pins, and hard coats lie between them and the housing. They insulate. To radio waves such a coat is a capacitor, and the shields of the screen's cable close the ring. Somewhere between 70 and 148 MHz it resonates, and near 100 MHz the battery cable helps as an antenna. On that channel the picture may flicker or tear while somebody close by talks.
 
 **Thin magnetic foil cures it on paper.** It is wound round each screen's cable inside the housing and round the battery cable on the helmet, and turns the swing into a little warmth, like the lump on a monitor's cable. What is left is at most 0.2 times what the screens' inputs bear, and 0.3 times when the goggle lies on a table, where no head damps it.
 
@@ -138,7 +138,7 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 **A screw that stands on the bottom of its hole** feels tight and clamps nothing. In the model every screw has room before its tip. A real one sits deeper, may be longer than it is called, and finds no thread right at the bottom.
 
-**At 6 of 16 places** today's screws would usually stand on the bottom before they clamp, or just as they do. In the next version of the model none does: most of them are shorter there, and some of the holes deeper.
+**At 6 of 16 places** the last version's screws would usually have stood on the bottom before they clamp, or just as they do. Now none does: most of them are shorter there, and some of the holes deeper.
 
 </div>
 
@@ -146,15 +146,15 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 ## Do the rings and caps reach their stops?
 
-{{ fig("docs/assets/img/eyepiece-stop.svg", "The upper edge of an eyepiece cut through, the eye on the left. Today the pod's thread runs out before the step, and the lens cell jams there. In the next version it ends in a free groove, and in that lies a nylon line.", height=2.9) }}
+{{ fig("docs/assets/img/eyepiece-stop.svg", "The upper edge of an eyepiece cut through, the eye on the left. In the model's last version, left, the pod's thread ran out before the step, and the lens cell jammed there. Now it ends in a free groove, and in that lies a nylon line.", height=2.9) }}
 
 {{ page_table("docs/mechanical.md", "Do the rings reach their stops?", cls="tight") }}
 
 <div class="two">
 
-**No tool cuts a full thread right up to a shoulder.** In its last shallow turns whatever is screwed on jams, before it touches its stop. As the goggle is drawn today that happens to all six kinds of rings and caps. Three of them are there to press a seal.
+**No tool cuts a full thread right up to a shoulder.** In its last shallow turns whatever is screwed on jams, before it touches its stop. In the last version that happened to all six kinds of rings and caps, and three of them are there to press a seal. Now each thread ends in a free groove.
 
-**An eyepiece needs a stop at both ends.** Today it could be turned out of its seal, and after three turns out of the pod. In the next version the nylon line stops it. Pulled out through a small window, the line lets the lenses go again.
+**An eyepiece needs a stop at both ends.** It could have been turned out of its seal, and after three turns out of the pod. Now the nylon line stops it. Pulled out through a small window, the line lets the lenses go again.
 
 </div>
 
@@ -174,7 +174,7 @@ The numbers say how many times the load could grow before the metal stays bent. 
 </div>
 <div>
 
-**Knocks.** 1 g is the pull of the goggle's own weight. The metal bears far more than is asked for. Its screws don't, as long as they are ordinary ones: the next page.
+**Knocks.** 1 g is the pull of the goggle's own weight. The metal bears far more than is asked for, and so do its screws: the next page.
 
 {{ page_table("docs/toughness.md", "Strength", nth=1, cls="tight") }}
 
@@ -190,9 +190,9 @@ On earth nothing bends in a fall. On concrete the carrier of the pods has to giv
 <div class="split w57">
 <div>
 
-**Both eyepieces hang on four screws,** and the whole goggle on four others. Ordinary ones of stainless steel are the weakest link. In a hard knock those under the eyepieces stretch long before the bracket that they hold gives way, and those in the shoe of the helmet mount have nothing to spare.
+**Both eyepieces hang on four screws,** and the whole goggle on four others. Ordinary ones of stainless steel would be the weakest link. In a hard knock those under the eyepieces would stretch long before the bracket that they hold gives way, and those in the shoe of the helmet mount would have nothing to spare.
 
-**In a fall on concrete** they tear. That is the wrong order: a bracket that bends still holds the eyepieces, a screw without its head doesn't. So the next version of the model has screws of titanium and of a harder steel there, two of them thicker. Then the bracket bends. It is a cheap part, and once it is changed the chip lines the pictures up again.
+**In a fall on concrete** they would tear. That is the wrong order: a bracket that bends still holds the eyepieces, a screw without its head doesn't. So the screws there are of titanium and of a harder steel, two of them thicker. Now the bracket bends. It is a cheap part, and once it is changed the chip lines the pictures up again.
 
 **Every screw gets its torque.** No drawing gave one, and the smallest breaks at 0.15 N·m, less than a hand easily turns. One small torque screwdriver does them all.
 
@@ -210,21 +210,21 @@ On earth nothing bends in a fall. On concrete the carrier of the pods has to giv
 
 ## When it falls
 
-{{ fig("docs/assets/img/fall.png", "How far the faces of three circuit boards stretch when the goggle falls from 1.5 m onto concrete, without its case. On the left as drawn today, on the right with one more screw, or two soft strips.", height=3.3) }}
+{{ fig("docs/assets/img/fall.png", "How far the faces of three circuit boards stretch when the goggle falls from 1.5 m onto concrete, without its case. On the left in the model's last version, on the right in this one, with one more screw, or two soft strips.", height=3.3) }}
 
 <div class="split w57">
 <div>
 
-The housing stops within a millisecond. What is inside swings on. Three things aren't held well enough for that yet, and the next version of the model holds them better.
+The housing stops within a millisecond. What is inside swings on. In the model's last version three things weren't held well enough for that. Two of them are now.
 
-**The battery's cells** have 2 mm of air at either end. In a hard fall they would strike the battery board. Ledges in the case will carry them, and foam press them onto the lower ones.
+**The battery's cells** had 2 mm of air at either end. In a hard fall they would have struck the battery board. Now ledges in the case bear them, and foam presses them onto the lower ones.
 
-**The thermal core** gets up to 3.4 times what its maker tests it with. A lanyard and the hard case of the next page are its protection. Four screws into its back will keep it in its place.
+**The thermal core** gets up to 3.4 times what its maker tests it with. A lanyard and the hard case of the next page are its protection. Four screws into its back will keep it in its place, once its maker's drawing shows where.
 
 </div>
 <div>
 
-**The circuit boards** bend between their screws, and the solder joints have to follow. Chips bear that a few dozen times: boards as large as a phone's have been dropped on purpose to find out. Long ceramic capacitors crack sooner. The battery board has four of them, and shorter ones take their place.
+**The circuit boards** bend between their screws, and the solder joints have to follow. Chips bear that a few dozen times: boards as large as a phone's have been dropped on purpose to find out. Long ceramic capacitors crack sooner. The battery board had four of them, and shorter ones took their place.
 
 {{ page_table("docs/toughness.md", "A fall, and what is inside", cols=[0, 2, 3, 4], cls="tight") }}
 
@@ -247,7 +247,7 @@ The housing stops within a millisecond. What is inside swings on. Three things a
 
 **So the foam decides.** Usually it is cut to fit all round. In the cold, when it is stiffest, that would stop the goggle with over 400 g. Here it touches only where a push does no harm, and stands 20 mm back everywhere else.
 
-**A small hard case is enough,** for $70 to 100, with foam cut from two sheets ([chapter 13](#c-13)). The hardest fall brings the goggle 130 to 170 g. The weakest screws of today's model stretch at 230.
+**A small hard case is enough,** for $70 to 100, with foam cut from two sheets ([chapter 13](#c-13)). The hardest fall brings the goggle 130 to 170 g. Its weakest screws stretch at 230.
 
 **The battery pack stands level with what stops it.** An inch higher, and in the heat it would have turned over in its place.
 
@@ -266,11 +266,11 @@ The housing stops within a millisecond. What is inside swings on. Three things a
 <div class="split">
 <div>
 
-Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 140 Hz, 140 times a second. Its circuit boards ring from 1,080 Hz up.
+Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 139 Hz, 139 times a second. Its circuit boards ring from 1,580 Hz up.
 
 **On the head** it moves as one solid piece. A body follows its seat most strongly at about 5 Hz, far below.
 
-**In a truck,** strapped down without its case, the thermal core gets 1.2 to 1.4 g on average. It allows 4.3 g.
+**In a truck,** strapped down without its case, the thermal core gets 1.3 to 1.4 g on average. It allows 4.3 g.
 
 </div>
 <div>
@@ -292,7 +292,7 @@ The whole outside of the goggle gets rid of the heat. So many degrees above the 
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=0, cls="tight metal") }}
 
-What limits the goggle are its large parts, not the metal. All 149 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor. Four of them, on the main board, would still get warmer than that on the hottest day. The next two pages say more.
+What limits the goggle are its large parts, not the metal. All 148 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor, and even on the hottest day each stays within its limit. The next two pages say more.
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
 
@@ -351,16 +351,16 @@ So many degrees above the air, once everything is warm:
 
 ## When a battery cell fails
 
-{{ fig("docs/assets/img/cell-fails.svg", "How high the pressure in the battery's case gets when a cell fails, and how hot the cell beside it. Today's case in grey, the next version's in blue. Calculated from what others have measured with such cells, not tested.", height=2.75) }}
+{{ fig("docs/assets/img/cell-fails.svg", "How high the pressure in the battery's case gets when a cell fails, and how hot the cell beside it. The model's last version in grey, this one in blue. Calculated from what others have measured with such cells, not tested.", height=2.75) }}
 
 <div class="split">
 <div>
 
 Any lithium-ion cell can fail by itself. With good ones that happens to fewer than one in ten million, but these four hang at the back of the head. A full one lets out 12 l of burning gas within a fifth of a second and throws out half its weight as glowing dust.
 
-**Today's case would burst.** Its small valve is made for air. The lid's screws would tear after a hundredth of a second, and the lid would fly off backwards. The cell beside the failed one would get hotter than good cells have borne in NASA's trials.
+**The first case would have burst.** Its small valve is made for air. The lid's screws would have torn after a hundredth of a second, and the lid flown off backwards. The cell beside the failed one would have got hotter than good cells have borne in NASA's trials.
 
-**The next version lets the gas out.** It pushes two light plates out of the case's upper end, away from the neck, and the case stays whole. Fibre paper between the cells holds back the heat. A narrow neck in the strip to each cell melts like a fuse.
+**This one lets the gas out.** It pushes two light plates out of the case's upper end, away from the neck, and the case stays whole. Fibre paper between the cells holds back the heat. A narrow neck in the strip to each cell melts like a fuse.
 
 NASA came to much the same with the battery of its spacesuits' helmet lights. In the first one all 45 cells went, one after the other.
 

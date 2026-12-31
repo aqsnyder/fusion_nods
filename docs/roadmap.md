@@ -28,7 +28,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 
 - [x] Helmet mount chosen: Wilcox G24 on an Ops-Core helmet (D-27), 2026-12-22.
 - [x] Eyepieces ray traced and the layout chosen: the wide goggle (D-29), 2026-12-22 ([Display and optics](display-optics.md)).
-- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.14, 2026-12-23 ([Mechanical](mechanical.md)).
+- [x] Head unit and battery pack modelled as real parts, in an assembly that moves, with walls, overlaps, seals and the order of assembly checked and a source for each part. Model v0.15, 2026-12-31 ([Mechanical](mechanical.md)).
 - [x] Head, FAST SF helmet and G24 mount in the model, and the goggle moved clear of the brim to where the mount reaches it, 2026-12-22 ([on the helmet](mechanical.md#on-the-helmet), D-56).
 - [x] Cameras moved from the brow to eye height, so that a red dot on a rifle works through the goggle, 2026-12-23 (D-59, [Aiming with a gun](aiming.md)).
 - [x] Everything sealed and stiffened for 20 m of water, an aircraft's hold, knocks at the mount and vibration, calculated part by part, 2026-12-23 ([Toughness](toughness.md)).
@@ -43,7 +43,7 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22, and run through every KiCad tool. Each board's README says what is open.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five; run it again after a change to a board.
-- [x] Drawings with threads, fits and tolerances for the 23 metal parts, and STEP files for all 28 parts to make, 2026-12-23 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
+- [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, 2026-12-23, for v0.15 on 2026-12-31 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). A shop has not seen them yet. The housing waits for FLIR's mechanical drawing of the core (Q-28).
 - [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113). Left: to measure how the screen board's store fills (Q-102).
 - [x] Lanes of cameras and screens added up from chip to chip, 2026-12-25 (D-114).
 - [x] The settings of the battery's gauge, and a program that writes them from a Raspberry Pi, 2026-12-25 (D-109). Left: its cells' chemistry (Q-43).
@@ -136,7 +136,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 ## Phase 4: optics and housing
 
 - [ ] Eyepieces: the custom pancake pair, or pods redrawn around the ready-made modules (Q-21).
-- [ ] The machined set, from the model's [next version](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) (D-117 to D-124, D-126, D-128, D-129, D-131, D-135, D-137 to D-139), after the [printed one](try-on.md) has been on the helmet (0B).
+- [ ] The machined set, from a model that has the [measured lens](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md#left-for-the-next-version) in it (Q-34), after the [printed one](try-on.md) has been on the helmet (0B).
 - [ ] Bare battery socket at 20 m of water, before the bridge is cut ([what falls short](toughness.md#what-falls-short)).
 - [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132). One good cell in a freezer (Q-109).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.

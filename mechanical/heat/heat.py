@@ -39,14 +39,14 @@ STUFF = [
     (HARD, "Pod carrier", "Mount bridge", "Pod cable frame"),
     (((16, 1.3, 1.3), 4.0), "Eye-spacing pin"),             # a sliding fit: 0.03 mm of air round it
     (STEEL, "Screw", "Pod cable frame screw", "Sealing screw", "Shoe screw", "Shoulder", "Set screw", "Dowel", "Spring", "Dovetail"),
-    (ALU, "Pod body", "Pod cover", "Lens cell", "Display carrier", "Field lens retaining", "Camera cell", "Camera nut", "Camera window cap", "Sensor housing", "Rear cover", "Bottom cover", "Button lid",
+    (ALU, "Pod body", "Pod cover", "Lens cell", "Display carrier", "Field lens retaining", "Eyepiece front ring", "Camera cell", "Camera nut", "Camera window cap", "Sensor housing", "Rear cover", "Bottom cover", "Button lid",
      "Spot light barrel", "Key plate", "Thermal window ring"),
     (((50, 50, 1), 2.2), "Board A, "), (((1, 30, 30), 2.0), "Board F, "), (((30, 1, 30), 2.0), "Board B", "Board D"),
-    ((6.2, 2.5), "Thermal pad"), ((50, 1.9), "Thermal core"), ((58, 1.7), "Thermal lens", "Thermal window"), ((35, 3.0), "Camera window", "Flood light window"),
-    ((100, 2.4), "Flood light board", "Spot light board", "Infrared LED"), ((20, 2.6), "Image sensor IMX585"), ((10, 2.2), "Low-light lens, 6"), ((0.6, 1.5), "Insulating thermal film"),
+    ((6.2, 2.5), "Thermal pad"), ((3.5, 2.5), "Thermal pad, board A, FPGA", "Thermal pad, board A, memory", "Thermal pad, board F"), ((50, 1.9), "Thermal core"), ((58, 1.7), "Thermal lens", "Thermal window"), ((35, 3.0), "Camera window", "Flood light window"),
+    ((100, 2.4), "Flood light board", "Spot light board", "Infrared LED"), ((20, 2.6), "Image sensor IMX585"), ((10, 2.2), "Low-light lens, 8"), ((0.6, 1.5), "Insulating thermal film"),
     (((60, 10, 60), 1.8), "Screen, 1.03"), (GLASS, "Screen, lit", "Image sensor, cover", "Low-light lens, front", "Cover glass"),
-    ((60, 3.2), "Battery socket, ", "Battery plug"), (BRASS, "Ring nut"),
-    (RUBBER, "O-ring", "Key", "Eyecup", "Pod cable boot", "Pod cable seal", "Battery plug, moulded"), (PLASTIC, "Lens", "Near lens", "Spot lens", "Drag pellet"),
+    ((60, 3.2), "Battery socket, ", "Battery plug"), (BRASS, "Ring nut"), ((0.1, 0.8), "Drying bag"), ((150, 1.7), "Copper braid"),
+    (RUBBER, "O-ring", "Drag spring", "Magnetic foil", "Key", "Eyecup", "Pod cable boot", "Pod cable seal", "Silicone strip", "Silicone bead", "Battery plug, moulded"), (PLASTIC, "Lens", "Near lens", "Spot lens", "Drag pellet", "Stop line"),
     (WIRES, "Pod cable, ", "Camera flex", "Board C", "Flat cable", "Battery wires", "Battery cable", "Light wires", "Screen tail"),
 ]
 MIXED = 15.0, 2.2           # a chip or connector on its solder

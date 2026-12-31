@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T10:37:29Z",
+ "generated": "2026-12-26T13:26:06Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f",
+  "sha256": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
@@ -169,7 +169,7 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-26T09:29:36Z",
+  "record": "2026-12-26T10:37:29Z",
   "board_changed": true,
   "loops": [
    {
@@ -181,13 +181,13 @@
    {
     "name": "Buck: U2 VIN-GND, input cap C10 (10u 0603)",
     "change": "same",
-    "was_L_nH": 0.4,
+    "was_L_nH": 0.36,
     "was_status": "ok"
    },
    {
     "name": "Inverter: U7 VIN-GND, input cap C22 (10u 0603)",
     "change": "same",
-    "was_L_nH": 0.92,
+    "was_L_nH": 0.96,
     "was_status": "ok"
    },
    {

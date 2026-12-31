@@ -48,7 +48,7 @@ No board can tell alone whether that is kept. So a program follows every line fr
 
 ### Where does their ground meet the housing?
 
-At every screw of the camera, screen and button boards: its head presses on bare ground. A spark, or a radio's waves, runs off into the metal there and not along the cameras' lines. The battery board is kept apart on purpose. The main board gets bare rings with the model's next version (D-118).
+At every screw of the main, camera, screen and button boards: its head presses on bare ground. A spark, or a radio's waves, runs off into the metal there and not along the cameras' lines. The battery board is kept apart on purpose (D-118).
 
 </div>
 </div>
@@ -97,7 +97,7 @@ The FPGA and the memory can be damaged if their supplies come in the wrong order
 
 Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V before the FPGA has any supply. Until that is loaded, 0.4 s at every start, it pulls all of its lines up a little, and nothing should push into a core that is off (D-104). While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
 
-{{ plot("main-board", "Hottest day, the five pads of the model", "Heat, layer by layer, on the hottest day: the housing at 74 °C, soft pads on five hot parts. The warmest place: {result}. A camera's connector comes to 92 °C, where 85 are allowed. Pads on three more parts will cure that (Q-60).", inches=4.7) }}
+{{ plot("main-board", "Hottest day, the eight pads of the model", "Heat, layer by layer, on the hottest day: the housing at 74 °C, soft pads on eight hot parts. The warmest place: {result}. With pads on five parts only, as in the last version, a camera's connector would have come to 92 °C, where 85 are allowed (Q-60).", inches=4.7) }}
 
 </div>
 </div>
@@ -575,11 +575,11 @@ They come one after the other in the same line. The lower button goes on to the 
 
 **Between a finger and the click** lie a rubber key, which keeps the water out as well, and five parts whose thicknesses add up. A program presses such a key at every size that drawings and makers allow.
 
-**Today's take 0.8 to 12 N,** depending on the parts. The US military's standard asks for 2.8 to 11, and five in six of the keys take less.
+**The last version's took 0.8 to 12 N,** depending on the parts. The US military's standard asks for 2.8 to 11, and five in six of the keys took less.
 
-**The cold presses them.** The housing is closed for good. At -46 °C the air in it is down to 79 kPa, and the winter's air outside pushes the keys in like 2.6 m of water. In one goggle in six a key would press itself.
+**The cold presses them.** The housing is closed for good. At -46 °C the air in it is down to 79 kPa, and the winter's air outside pushes the keys in like 2.6 m of water. In one goggle in six a key would have pressed itself.
 
-**The model's next version cures both** (D-124): a deeper recess in the plate, a stiffer switch of the same size, slightly harder silicone. A finger then needs 2.8 to 4.9 N, and no key presses itself.
+**Both are cured** (D-124): a deeper recess in the plate, a stiffer switch of the same size, slightly harder silicone. A finger now needs 2.8 to 4.9 N, and no key presses itself.
 
 **One that stays down,** by dirt, a strap or a broken switch, took the others with it. After ten seconds it is now left out, on and off still work, and the line says KEY STUCK (D-125).
 

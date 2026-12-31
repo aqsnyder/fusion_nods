@@ -1,7 +1,7 @@
 {
  "threads": {
-  "next": {
-   "tapped": 63,
+  "v0.15": {
+   "tapped": 64,
    "no_tap": {},
    "large": {
     "M23 x 0.5, Camera cell": 100.0,
@@ -19,8 +19,8 @@
     "M39 x 0.5, Eyepiece front ring": 100.0
    }
   },
-  "today": {
-   "tapped": 61,
+  "v0.14": {
+   "tapped": 63,
    "no_tap": {},
    "large": {
     "M21 x 0.5, Camera cell": 100.0,
@@ -37,17 +37,17 @@
    }
   }
  },
- "next": {
+ "v0.15": {
   "FN-101": {
    "name": "Pod body",
-   "cm2": 80.5,
+   "cm2": 80.4,
    "usual": 94.96,
    "drill": 1.45,
-   "tilted": 2.23,
-   "long": 0.85,
-   "very_long": 0.19,
-   "groove": 0.25,
-   "nothing": 0.07,
+   "tilted": 2.36,
+   "long": 0.8,
+   "very_long": 0.17,
+   "groove": 0.19,
+   "nothing": 0.05,
    "stays": []
   },
   "FN-102": {
@@ -59,19 +59,19 @@
    "long": 0.0,
    "very_long": 0.0,
    "groove": 0.06,
-   "nothing": 0.03,
+   "nothing": 0.02,
    "stays": []
   },
   "FN-103": {
    "name": "Lens cell",
    "cm2": 58.5,
-   "usual": 96.81,
+   "usual": 96.77,
    "drill": 0.0,
-   "tilted": 2.35,
-   "long": 0.13,
-   "very_long": 0.08,
-   "groove": 0.6,
-   "nothing": 0.02,
+   "tilted": 2.33,
+   "long": 0.14,
+   "very_long": 0.1,
+   "groove": 0.62,
+   "nothing": 0.05,
    "stays": []
   },
   "FN-106": {
@@ -100,14 +100,14 @@
   },
   "FN-111": {
    "name": "Sensor housing",
-   "cm2": 331.6,
+   "cm2": 331.5,
    "usual": 93.06,
    "drill": 0.12,
-   "tilted": 0.66,
-   "long": 5.31,
+   "tilted": 0.68,
+   "long": 5.3,
    "very_long": 0.39,
    "groove": 0.37,
-   "nothing": 0.08,
+   "nothing": 0.07,
    "stays": [
     {
      "at": [
@@ -143,13 +143,13 @@
   "FN-112": {
    "name": "Rear cover",
    "cm2": 67.7,
-   "usual": 99.4,
+   "usual": 99.35,
    "drill": 0.0,
-   "tilted": 0.29,
-   "long": 0.01,
+   "tilted": 0.31,
+   "long": 0.02,
    "very_long": 0.0,
    "groove": 0.1,
-   "nothing": 0.2,
+   "nothing": 0.21,
    "stays": [
     {
      "at": [
@@ -192,37 +192,37 @@
   "FN-113": {
    "name": "Bottom cover",
    "cm2": 82.0,
-   "usual": 99.69,
+   "usual": 99.68,
    "drill": 0.0,
-   "tilted": 0.14,
+   "tilted": 0.13,
    "long": 0.03,
    "very_long": 0.0,
-   "groove": 0.04,
-   "nothing": 0.1,
+   "groove": 0.07,
+   "nothing": 0.09,
    "stays": []
   },
   "FN-116": {
    "name": "Spot light barrel",
    "cm2": 7.7,
-   "usual": 99.99,
+   "usual": 99.98,
    "drill": 0.0,
    "tilted": 0.0,
    "long": 0.0,
    "very_long": 0.0,
    "groove": 0.0,
-   "nothing": 0.01,
+   "nothing": 0.02,
    "stays": []
   },
   "FN-118": {
    "name": "Button lid",
    "cm2": 24.4,
-   "usual": 99.77,
+   "usual": 99.75,
    "drill": 0.0,
-   "tilted": 0.1,
-   "long": 0.08,
+   "tilted": 0.08,
+   "long": 0.1,
    "very_long": 0.0,
-   "groove": 0.0,
-   "nothing": 0.04,
+   "groove": 0.02,
+   "nothing": 0.05,
    "stays": []
   },
   "FN-121": {
@@ -230,23 +230,23 @@
    "cm2": 52.8,
    "usual": 99.8,
    "drill": 0.0,
-   "tilted": 0.15,
+   "tilted": 0.13,
    "long": 0.02,
    "very_long": 0.0,
    "groove": 0.01,
-   "nothing": 0.03,
+   "nothing": 0.04,
    "stays": []
   },
   "FN-122": {
    "name": "Camera nut",
    "cm2": 4.3,
-   "usual": 100.0,
+   "usual": 99.98,
    "drill": 0.0,
    "tilted": 0.0,
    "long": 0.0,
    "very_long": 0.0,
    "groove": 0.0,
-   "nothing": 0.0,
+   "nothing": 0.02,
    "stays": []
   },
   "FN-125": {
@@ -263,22 +263,40 @@
   },
   "FN-126": {
    "name": "Mount bridge",
-   "cm2": 76.1,
-   "usual": 84.39,
+   "cm2": 76.3,
+   "usual": 84.75,
    "drill": 0.0,
-   "tilted": 6.44,
-   "long": 8.82,
+   "tilted": 6.24,
+   "long": 8.61,
    "very_long": 0.04,
-   "groove": 0.15,
-   "nothing": 0.16,
+   "groove": 0.19,
+   "nothing": 0.18,
    "stays": [
     {
      "at": [
-      -0.1,
-      93.3,
-      33.2
+      1.9,
+      93.1,
+      33.0
      ],
-     "mm3": 0.58,
+     "mm3": 0.32,
+     "touches": []
+    },
+    {
+     "at": [
+      -3.7,
+      93.8,
+      33.6
+     ],
+     "mm3": 0.18,
+     "touches": []
+    },
+    {
+     "at": [
+      -4.4,
+      97.8,
+      34.7
+     ],
+     "mm3": 0.06,
      "touches": []
     }
    ]
@@ -298,12 +316,12 @@
   "FN-129": {
    "name": "Camera window cap",
    "cm2": 12.1,
-   "usual": 92.1,
+   "usual": 91.93,
    "drill": 0.0,
-   "tilted": 5.19,
-   "long": 0.35,
+   "tilted": 5.4,
+   "long": 0.36,
    "very_long": 0.0,
-   "groove": 2.36,
+   "groove": 2.31,
    "nothing": 0.0,
    "stays": []
   },
@@ -325,10 +343,10 @@
    "usual": 94.7,
    "drill": 0.19,
    "tilted": 2.02,
-   "long": 2.78,
+   "long": 2.76,
    "very_long": 0.13,
-   "groove": 0.07,
-   "nothing": 0.1,
+   "groove": 0.08,
+   "nothing": 0.11,
    "stays": [
     {
      "at": [
@@ -361,7 +379,7 @@
      "at": [
       30.9,
       -212.1,
-      5.2
+      5.1
      ],
      "mm3": 0.15,
      "touches": []
@@ -369,10 +387,10 @@
     {
      "at": [
       -40.9,
-      -210.8,
+      -210.7,
       -5.1
      ],
-     "mm3": 0.12,
+     "mm3": 0.13,
      "touches": []
     }
    ]
@@ -380,13 +398,13 @@
   "FN-132": {
    "name": "Battery lid",
    "cm2": 257.3,
-   "usual": 99.29,
+   "usual": 99.26,
    "drill": 0.0,
-   "tilted": 0.34,
-   "long": 0.24,
-   "very_long": 0.05,
-   "groove": 0.01,
-   "nothing": 0.06,
+   "tilted": 0.3,
+   "long": 0.29,
+   "very_long": 0.06,
+   "groove": 0.02,
+   "nothing": 0.07,
    "stays": [
     {
      "at": [
@@ -411,25 +429,25 @@
   "FN-135": {
    "name": "Charging cap, battery pack",
    "cm2": 14.8,
-   "usual": 91.54,
+   "usual": 91.63,
    "drill": 0.0,
    "tilted": 0.0,
-   "long": 4.46,
-   "very_long": 0.05,
-   "groove": 3.96,
+   "long": 4.44,
+   "very_long": 0.02,
+   "groove": 3.9,
    "nothing": 0.0,
    "stays": []
   },
   "FN-136": {
    "name": "Socket chamber cap",
    "cm2": 9.0,
-   "usual": 99.97,
+   "usual": 99.89,
    "drill": 0.0,
    "tilted": 0.0,
    "long": 0.0,
    "very_long": 0.0,
    "groove": 0.0,
-   "nothing": 0.03,
+   "nothing": 0.11,
    "stays": []
   },
   "FN-137": {
@@ -481,7 +499,7 @@
    "stays": []
   }
  },
- "today": {
+ "v0.14": {
   "FN-101": {
    "name": "Pod body",
    "cm2": 79.4,

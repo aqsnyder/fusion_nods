@@ -1,6 +1,6 @@
 +++
 title = "Making and building it"
-lead = "Twenty-eight parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
+lead = "Thirty parts are made for it, the rest is bought. The order of assembly was found by taking the model apart."
 reads = ["docs/mechanical.md", "docs/try-on.md", "mechanical/parts/README.md", "docs/viewer/build-order.json", "order/README.md", "hw/README.md#Every board goes through every tool", "hw/main-board/README.md#Bring-up order", "docs/roadmap.md", "docs/thermal.md#Bring-up checklist (Boson 320 first)", "docs/boards.md#The frame that a board is held in"]
 own_numbers = []
 +++
@@ -8,7 +8,7 @@ own_numbers = []
 
 {{ page_table("mechanical/parts/README.md", "Metal", nth=0, cols=[0, 1, 4, 5], cls="tight metal") }}
 
-Three more are cut from 7075, a harder aluminium, because they carry the load:
+Four more are cut from 7075, a harder aluminium, because they carry the load:
 
 {{ page_table("mechanical/parts/README.md", "Metal", nth=1, cols=[0, 1, 4, 5], cls="tight metal") }}
 
@@ -26,13 +26,13 @@ Three more are cut from 7075, a harder aluminium, because they carry the load:
 
 ## Who can make them
 
-A mill and a lathe can cut all 23 metal parts, but for a few slits that do no harm: the next page. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon. An optician cuts the near lens for one of them.
+A mill and a lathe can cut all 25 metal parts, but for a few slits that do no harm: the next page. They are hard anodised black, 0.025 mm thick. The eyecups, the keys and the boots of the pod cables are cast in black silicone, the lens flaps are printed in nylon. An optician cuts the near lens for one of them.
 
 The drawings of all metal parts are in [appendix F](#c-F).
 
 ## Before any metal is cut
 
-The model's next version has to be finished, with other grooves, another rubber and whole walls for the seals, shorter screws, stronger ones where they carry the goggle, threads on which rings and caps reach their stops ([chapter 8](#c-08)), buttons that click at every size ([chapter 7](#c-07)), eyepieces that slide without jamming, two pages on, focus rings that sand can't stop, and foil against a radio's waves ([chapter 8](#c-08)). A goggle of plastic is tried on, as shown after that. And the bought parts that others are built around are measured: the thermal core, the shoe of the helmet mount, the low-light lens and the battery plug.
+The bought parts that others are built around are measured: first of all the low-light lens, then the thermal core, the shoe of the helmet mount and the battery plug. All of them are drawn by what their makers or sellers show, and one that comes out different changes up to four of our own parts. And a goggle of plastic is tried on, as shown three pages on.
 
 {{ page_table("mechanical/parts/README.md", nth=0, cls="tight") }}
 
@@ -53,9 +53,9 @@ The model's next version has to be finished, with other grooves, another rubber 
 
 **A model can have a shape that no tool can cut,** and nothing in it says so. So a program lets drills and mills of real length down on every metal part, from all sides, and looks what they leave standing. Usual tools get to *97 %* of the metal, long ones to *2 %* more, and a tap gets into every threaded hole.
 
-**What it found does no harm,** but a shop would ask about each of these places, or charge for a special cutter. In the next version most of them are gone.
+**What it found did no harm,** but a shop would have asked about each of the 39 places, or charged for a special cutter. Now 17 are left, none larger than *1 mm³*.
 
-**One cap doesn't go straight in today.** It closes the round chamber of the battery socket, and the front edge of the plate above stands in its way as it does in the cutter's. It has to come from below. The check of the assembly had overlooked that, because it left out all that happens between two parts which screw into each other. Now it leaves out their threads alone.
+**One cap didn't go straight in.** It closes the round chamber of the battery socket, and the front edge of the plate above stood in its way as it did in the cutter's. Now the plate is open there. The check of the assembly had overlooked that, because it left out all that happens between two parts which screw into each other. Now it leaves out their threads alone.
 
 </div>
 </div>
@@ -76,11 +76,11 @@ The model's next version has to be finished, with other grooves, another rubber 
 
 **Each eyepiece hangs on two pins** and slides on them to the width of the wearer's eyes. On the way its picture may tilt by 3 arcminutes at most, about two pixels. A program puts 400 of them together, every size somewhere between the limits that the drawings allow, and slides them.
 
-**As drawn today some jam.** The distance between the pins is fixed twice, by the holes in the carrier and by those in the eyepiece. Each may be a little off, and only the play of the rear pin makes up for it.
+**With two round holes some jammed.** The distance between the pins was fixed twice, by the holes in the carrier and by those in the eyepiece. Each may be a little off, and only the play of the rear pin made up for it.
 
-**The cure is a slot** for that pin, in the model's next version. It points at the front one. So the distance no longer matters, and the slot's width can be made close.
+**The cure is a slot** for that pin. It points at the front one. So the distance no longer matters, and the slot's width can be made close.
 
-**The screw that keeps an eyepiece in its place** presses on nylon today, which is so hard that one cold night takes away its force. With a slice of rubber behind the nylon it keeps it.
+**The screw that keeps an eyepiece in its place** presses on nylon, which is so hard that one cold night takes away its force. With a slice of rubber behind the nylon it keeps it.
 
 </div>
 </div>
@@ -99,7 +99,7 @@ Thirteen files for a 3D printer make a goggle with the real one's outside and no
 </div>
 <div>
 
-**It weighs what the real one will.** Slots take US nickels, 5.00 g each, until it is at 445 g. **And one can see through it.** A hole runs along each low-light camera's line. A dot that the wearer sees through it, behind an unloaded rifle, is one that the camera will see too.
+**It weighs what the real one will.** Slots take US nickels, 5.00 g each, until it is at 450 g. **And one can see through it.** A hole runs along each low-light camera's line. A dot that the wearer sees through it, behind an unloaded rifle, is one that the camera will see too.
 
 </div>
 </div>
@@ -124,7 +124,7 @@ A script makes the files from the 3D model and compares them with it after every
 
 {{ page_table("docs/try-on.md", "What to print", nth=0, cols=[0, 2, 3], cls="tight") }}
 
-It is about ten hours of printing and 310 g of plastic. Nobody has printed it yet.
+It is about ten and a half hours of printing and 310 g of plastic. Nobody has printed it yet.
 
 </div>
 </div>
@@ -139,7 +139,7 @@ Every screw but the drag screw of the eyepiece gets a drop of low-strength threa
 
 ## Step by step: the display pod, twice
 
-{{ steps("pod", across=5) }}
+{{ steps("pod", across=6) }}
 
 <div class="new"></div>
 
@@ -153,7 +153,7 @@ Every screw but the drag screw of the eyepiece gets a drop of low-strength threa
 
 ## Step by step: the battery pack
 
-As the case is drawn today, no cell goes into it. It first gets a way out for the gas of one that fails, in the model's next version ([chapter 8](#c-08)).
+Nobody wears such a pack before one like it has been made to fail in a trial ([chapter 8](#c-08)).
 
 {{ steps("pack", across=5) }}
 
@@ -222,17 +222,17 @@ Every board has an assembly drawing for each side and a pick list. A fab package
 
 A fab's assembly line takes no board as small as these. It puts a frame round each one, joins the two by a few tabs, and cuts them apart at the end, or leaves that to whoever ordered.
 
-**Nothing may be left standing where the housing is close.** Beside the camera board there are 0.20 mm of room. A stub there would push the board out of its place, and the image sensor with it. So the order sheets name the places where a frame may hold each board.
+**Nothing may be left standing where the housing is close.** Beside the camera board there are 0.40 mm of room, at the ends of the main board 0.30. A stub there would push the board out of its place, and the image sensor with it. So the order sheets name the places where a frame may hold each board.
 
 **The tabs are cut, not broken off.** Breaking bends the board, and ceramic capacitors crack from that. None stands nearer than 1.5 mm to a tab.
 
 A check looks at the places again whenever a part or an outline has moved.
 
-**Every label has to be legible.** The fab prints letters from 1.0 mm of height on. On the main board there is only room for 0.8 mm at some places, so its order asks for a finer printing. The battery board's labels are still that small, and grow with its next layout.
+**Every label has to be legible.** The fab prints letters from 1.0 mm of height on. On the main board there is only room for 0.8 mm at some places, so its order asks for a finer printing.
 
 **A screw may sit off centre.** In the widest hole that the fab may drill it stands up to 0.17 mm beside the middle. On two boards its head, or the post under it, could then have got to a supply line, with only lacquer between them. Those lines run further away now, and a check watches it.
 
-**No open hole in a pad.** Where a hole from one side of the board to the other opens in a pad, it draws the solder of the joint in. Four boards had 56 of them. They have none now, and the battery board follows. A check watches that, too.
+**No open hole in a pad.** Where a hole from one side of the board to the other opens in a pad, it draws the solder of the joint in. Four boards had 56 of them. None has any now, and a check watches that, too.
 
 </div>
 <div>

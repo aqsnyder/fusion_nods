@@ -2,8 +2,8 @@
   "board": "D",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.14",
-    "version_id": "f1cec1304f6e59c44e51e1c9",
+    "version": "v0.15",
+    "version_id": "53a1b0256661ee1b242df2c9",
     "tab": "Display pod"
   },
   "units": "mm",
@@ -59,6 +59,10 @@
       {
         "where": "3.2 mm circles at the holes: screw heads",
         "max_mm": 0
+      },
+      {
+        "where": "x = -9 to 8.2, y = -11 to -6, and x = -9 to 9, y = 1 to 4: strips of silicone on two ribs of the pod cover hold the board there in a fall",
+        "max_mm": 2.1
       },
       {
         "where": "elsewhere",

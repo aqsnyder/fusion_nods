@@ -5,7 +5,7 @@ C0603C105K3RACTU,15,"A main: C3, C4; E battery: C1, C11, C13..."
 GRM21BZ71E106KE15L,20,"A main: C5, C6, C20, C30, C40, C50, C60..."
 GRM1555C1H221JA01D,10,A main: C8; Bench adapter: C10
 GRM155Z71A105KE01D,75,"A main: C9, C11, C12, C14, C94, C95..."
-GRM21BC81C226ME44L,25,"A main: C10, C21, C22, C31, C32, C41, C42..."
+GRM21BC81C226ME44L,35,"A main: C10, C21, C22, C31, C32, C41, C42..."
 GRM188C81C106MA73D,45,"A main: C15, C16, C110-C113, C135, C136, C147..."
 GRM155R71H472KA01D,15,"A main: C23, C33, C43, C53, C63, C83"
 C0402C473K3RACTU,10,A main: C73; E battery: C4
@@ -100,7 +100,6 @@ SN74LVC1G17DCKR,3,D screen: U6
 LM27761DSGR,3,D screen: U7
 TPS3808EG01DBVR,5,"D screen: U8, U9"
 NID5100GWH,3,D screen: U10
-GRM31CC81E226KE11L,10,E battery: C7-C10
 GRM188Z71E225KE43D,10,E battery: C22
 SMF10A,3,"E battery: D1, D2"
 150060RS75000,2,E battery: D3
@@ -128,7 +127,7 @@ CC0402KRX7R9BB104,10,"F buttons and light drivers: C24, C25, C34, C35"
 DFE252012F-2R2M=P2,4,"F buttons and light drivers: L1, L2"
 ERJ-2RKF1001X,15,"F buttons and light drivers: R4, R6, R8..."
 ERJ-3BSFR11V,10,"F buttons and light drivers: R25, R35"
-SKQGAFE010,4,F buttons and light drivers: SW1...
+SKQGADE010,4,F buttons and light drivers: SW1...
 TPS92200D1DDCR,3,"F buttons and light drivers: U1, U2"
 SN74LV1T08DCKR,3,"F buttons and light drivers: U3, U4"
 SN74LVC1G3157DCKR,3,"F buttons and light drivers: U5, U6"

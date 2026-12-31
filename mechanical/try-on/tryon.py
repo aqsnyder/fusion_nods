@@ -38,10 +38,12 @@ WALL = 0.8                                  # nothing is left thinner between tw
 SCOPE = 8.0                                 # a USB endoscope for a telephone [V, usual size]
 BED = 180.0                                 # the smallest usual printer's bed [V]
 LAYER, REACH = 0.2, 3.0                     # without supports no layer goes further beyond the one below [E]: a bridge twice as wide is still easy
-HOLLOW = 61.0                               # g, the pack with 15% infill as a slicer has it [V, Bambu Studio: bambu.py]
+HOLLOW = 63.0                               # g, the pack with 15% infill as a slicer has it [V, Bambu Studio: bambu.py]
+EACH = 19, 19, 19, 18                       # nickels in its four tubes
 HEADS = {(2.5, False): (5.0, 2.1), (3, False): (5.6, 2.4), (2.5, True): (4.7, 1.5)}       # {(thread, countersunk): how wide and high a screw's head is} [V, ISO 7045 and 7046]
 RIM = 0.4                                   # the straight edge of a countersunk head
 BITE = {2.5: 1.1, 3: 1.3}                   # a screw cuts its own thread into a hole of that radius
+SLIP = 0.1                                  # the eyecup's bore is that much wider than what it goes on [E]
 HOOKS, GAP, VENT = 0.4, 0.15, 0.7           # the day cap's bead reaches that far behind the eyecup's widest ring; it leaves that much round it, and more in four grooves for the air [E]
 
 m = None                                    # manifold3d, once it is needed
@@ -258,9 +260,10 @@ def pieces(parts=None):
     under = [(s * x, f) for s in (1, -1) for x, f in ((22.6, 70.5), (42.0, 68.5))]          # screws from the chin into the head
     long, middle, floor = 21 * THICK + SPARE, 70.0, -24.2
     over = [(q, z) for name, z in (("Screw M2.5 x 6", 8.6), ("Screw M2.5 x 8", 7.7)) for q in places(name)]       # and from bridge and carrier: down to that height
+    big = [(x, f, top - 3) for x, f, top in places("Screw M3 x 8")]          # the carrier's two rear ones, by the seats of their heads: here with pan heads
     head = block.trim_by_plane((0, 0, 1), SPLIT) - fuse(
         look + [box(-long / 2, long / 2, middle - r, middle + r, SPLIT - 1, SPLIT + r), across(middle, SPLIT + r, r, -long / 2, long / 2)]
-        + [upright(x, f, bite, SPLIT - 1, SPLIT + 8.6) for x, f in under] + [upright(x, f, bite, z, 15) for (x, f, _), z in over])
+        + [upright(x, f, bite, SPLIT - 1, SPLIT + 8.6) for x, f in under] + [upright(x, f, bite, z, 15) for (x, f, _), z in over] + [upright(x, f, BITE[3], 7.6, 15) for x, f, _ in big])
     out["head"] = Piece(head, "as worn", coins=stack(21, (0, middle, SPLIT + COIN / 2), 0))
     pockets = [(s * x, 80.5) for x in (11.6, 35.2) for s in (1, -1)]
     chin = block.trim_by_plane((0, 0, -1), -SPLIT) ^ block.slice(SPLIT - 2).extrude(20).translate((0, 0, SPLIT - 18))       # without what the lens hangs down into it
@@ -270,8 +273,9 @@ def pieces(parts=None):
 
     # what holds it: carrier, bridge, a stand-in for the bought shoe
     rods = rear, front = sorted(((q[1] + q[4]) / 2, (q[2] + q[5]) / 2) for q in (b.bounding_box() for b in pick("head", "Eye-spacing pin")) if q[0] > 0)
-    out["carrier"] = Piece(whole(fuse(pick("head", "Pod carrier")) - fuse([across(f, z, ROD / 2 + 0.1, -60, 60) for f, z in rods] + [h for x, f, top in places("Screw M2.5 x 8") for h in (upright(x, f, 1.45, 10, 18), upright(x, f, 3.2, top + 0.3, 30))])), "as worn", supports=True,
-                           screws=[Screw(2.5, 8, q, down, "head", sunk=True) for q in places("Screw M2.5 x 8")])
+    out["carrier"] = Piece(whole(fuse(pick("head", "Pod carrier")) - fuse([across(f, z, ROD / 2 + 0.1, -60, 60) for f, z in rods] + [h for x, f, top in places("Screw M2.5 x 8") for h in (upright(x, f, 1.45, 10, 18), upright(x, f, 3.2, top + 0.3, 30))]
+                                                                            + [h for x, f, seat in big for h in (upright(x, f, 1.7, 10, 18), upright(x, f, 3.2, seat, 30))])), "as worn", supports=True,
+                           screws=[Screw(2.5, 8, q, down, "head", sunk=True) for q in places("Screw M2.5 x 8")] + [Screw(3, 8, (x, f, seat + HEADS[3, False][1]), down, "head") for x, f, seat in big])
     shoe, plug, hinge = pick("head", "Dovetail mount shoe")[0], fuse(pick("head", "Battery plug")), pick("head", "Shoulder screw")[0].bounding_box()
     seat, axle = shoe.bounding_box()[2], ((hinge[1] + hinge[4]) / 2, (hinge[2] + hinge[5]) / 2)
     nose = (plug.bounding_box()[2] + 12 / 2, 2.95)          # the plug's axis stands 6 mm above its lowest point; its nose is 5.9 mm thick
@@ -290,7 +294,7 @@ def pieces(parts=None):
     body, drag = pick("left pod", "Pod body")[0], pick("left pod", "Set screw")[0].bounding_box()
     ear = body ^ box(EYES - 9, EYES + 9, rear[0] - ROD, 60, front[1] - 1, 40)                # the lug that the pins go through, without the cuts in it
     boss = body ^ box(EYES - 3, EYES + 3, 0, rear[0], rear[1] - 2, 40)                       # and what holds the set screw
-    pod = filled(fuse(pick("left pod", "Pod body", "Pod cover", "Lens cell") + snug("left pod", "Cover glass", "Screw M1.6 x 4") + [ear.hull(), boss.hull()]))
+    pod = filled(fuse(pick("left pod", "Pod body", "Pod cover", "Lens cell") + snug("left pod", "Cover glass", "Eyepiece front ring", "Screw M1.6 x 3") + [ear.hull(), boss.hull()]))
     lug = 9.0
     rib = m.Manifold.hull_points([(EYES + s * lug, f, z) for s in (1, -1) for f, z in ((34, 15), (34, 25.9), (37, 25.9), (50.7, 15.6), (50.7, 15))])      # so that the lug prints without supports
     slots = [(z, (box(EYES - r, EYES + r, 39.4, 52, z, z + 3 * THICK + 0.35) + upright(EYES, 39.4, r, z, z + 3 * THICK + 0.35))) for z in (-15.0, 8.5)]
@@ -298,7 +302,13 @@ def pieces(parts=None):
     out["pod"] = Piece(pod + rib - fuse([hole, ahead(EYES, (drag[2] + drag[5]) / 2, bite, drag[1] - 1, rear[0])] + [s for _, s in slots] + [across(f, z, ROD / 2 + 0.15, 0, 60) for f, z in rods]), "front down", 2,
                        coins=[c for z, _ in slots for c in stack(3, (EYES, 39.4, z + 0.15 + 1.5 * THICK), 2)], rods=rods,
                        screws=[Screw(2.5, 6, (EYES, rear[0] - ROD / 2 - 6 - HEADS[2.5, False][1], (drag[2] + drag[5]) / 2), (0, 1, 0), "pod")])       # its tip presses on the rod
-    out["eyecup"] = Piece(pick("left pod", "Eyecup")[0], "front down", 2, SOFT)
+    # the real eyecup is squeezed on the lens cell, and its soft lip slides on the pod behind it. This one has a straight bore as wide as that lip, and slips on
+    cup, cell = pick("left pod", "Eyecup")[0], pick("left pod", "Lens cell")[0].bounding_box()[1]
+    points = np.asarray(cup.to_mesh().vert_properties)[:, :3].astype(float)
+    f, r = points[:, 1], np.hypot(points[:, 0] - EYES, points[:, 2])
+    end, lip, sleeve = f.max(), r[f > f.max() - 1].min(), r[f > cell + 1].max()
+    out["pod"].solid -= ahead(EYES, 0, sleeve + SLIP, cell - 1, end + SLIP) - ahead(EYES, 0, lip - SLIP, cell - 2, end + 1)
+    out["eyecup"] = Piece(cup + (ahead(EYES, 0, lip + 1, cell, end - 1) - ahead(EYES, 0, lip, cell - 1, end)), "front down", 2, SOFT)
     out["day-cap"] = Piece(day_cap(out["eyecup"].solid), "rear down", 2, SOFT)
 
     # both flaps are printed parts of the real goggle too. Here their barrel reaches to the bridge, where the spring would be, and its bore is for an
@@ -318,13 +328,13 @@ def pieces(parts=None):
 
     # the battery pack: tray and lid in one, with nickels where the cells are
     cells = sorted(((q[0] + q[3]) / 2, (q[1] + q[4]) / 2, q[2]) for q in (b.bounding_box() for b in pick("pack", "Cell")))
-    case = filled(fuse(pick("pack", "Battery tray", "Battery lid", "Ring nut") + snug("pack", "Charging cap", "Vent cover", "Umbrella", "Socket chamber cap", "Battery socket", "Screw M2")), step=0.8, under=1.2)
+    case = filled(fuse(pick("pack", "Battery tray", "Battery lid", "Blow-out plate", "Ring nut") + snug("pack", "Charging cap", "Vent cover", "Umbrella", "Socket chamber cap", "Battery socket", "Screw M2")), step=0.8, under=1.2)
     full = case.slice(cells[0][2] - 5).area()
     case = case.trim_by_plane((0, 0, 1), next(z for z in np.arange(case.bounding_box()[2], cells[0][2], 0.25) if case.slice(z).area() > 0.75 * full))        # flat, to stand on: only a cap and two screws reach lower
     cord = pick("pack", "Ring nut")[0].bounding_box()
     tubes = [upright(x, f, 11.0, z, 100) for x, f, z in cells] + [m.Manifold.batch_hull([upright(x, f, 3, z, 100) for x, f, z in two]) for two in zip(cells, cells[1:])]
     out["pack"] = Piece(case - fuse(tubes + [upright((cord[0] + cord[3]) / 2, (cord[1] + cord[4]) / 2, CORD / 2 + 0.15, 6, 20)]), "as worn", supports=True,
-                        coins=[c for x, f, z in cells for c in stack(18, (x, f, z + 35), 2)])      # in the middle of the tubes, where the cells' weight is
+                        coins=[c for n, (x, f, z) in zip(EACH, cells) for c in stack(n, (x, f, z + 35), 2)])      # in the middle of the tubes, where the cells' weight is
 
     # holds an endoscope in the right window, its lens where the camera's pupil will be
     pupil, x = 84.0, -EYES + (EYES - 31) * 79 / SEE[2][0]     # the hole leans a little: 31 mm from the middle at the window, 32 at the eye
@@ -333,7 +343,7 @@ def pieces(parts=None):
 
 
 # ---------------------------------------------------------------- weight, balance and what one sees
-REAL = {"g": 445, "ahead": 66, "up": 5, "pack": 419}        # the goggle with the plug in it: model.py mass, docs/mechanical.md
+REAL = {"g": 450, "ahead": 66, "up": 4, "pack": 437}        # the goggle with the plug in it: model.py mass, docs/mechanical.md
 SCREWS = 10.0, (0.0, 80.0, 12.0)                            # all of them, and about where [E]
 APART = "pack", "camera-ring", "day-cap"                    # they don't hang in front of the eyes
 
@@ -445,7 +455,7 @@ def facts(all_):
     coins = round((REAL["g"] - bare[0]) / GRAMS)
     g, ahead_, up = balance(all_, coins)
     return {"pieces": rows, "goggle": {"without": round(bare[0]), "nickels": coins, "g": round(g), "ahead": round(ahead_), "up": round(up)},
-            "pack": {"nickels": round((REAL["pack"] - HOLLOW) / GRAMS), "room": sum(int(75 // THICK) for _ in range(4))},
+            "pack": {"nickels": len(all_["pack"].coins), "g": round(HOLLOW + len(all_["pack"].coins) * GRAMS), "room": sum(int(75 // THICK) for _ in range(4))},
             "sees": view(all_), "sight": {str(k): v for k, v in behind_a_sight().items()}}
 
 
@@ -605,7 +615,8 @@ def check():
 
     g = found["goggle"]
     say(abs(g["g"] - REAL["g"]) <= GRAMS and abs(g["ahead"] - REAL["ahead"]) <= 3, f"with {g['nickels']} nickels {g['g']} g, balancing {g['ahead']} mm ahead of the eyes and {g['up']} above them; the goggle: {REAL['g']} g, {REAL['ahead']} and {REAL['up']} mm")
-    say(found["pack"]["nickels"] < found["pack"]["room"], f"the pack takes {found['pack']['nickels']} nickels if it is printed with 15% infill, and has room for {found['pack']['room']}")
+    pack = found["pack"]
+    say(pack["nickels"] < pack["room"] and abs(pack["g"] - REAL["pack"]) <= GRAMS, f"with {pack['nickels']} nickels the pack weighs {pack['g']} g if it is printed with 15% infill, the real one {REAL['pack']}, and it has room for {pack['room']}")
     say(min(found["sees"]) > 5, "through the hole one sees {} degrees to the right, {} to the left, {} down and {} up".format(*found["sees"]))
     print(f"{len(bad)} things are not right")
     return bad

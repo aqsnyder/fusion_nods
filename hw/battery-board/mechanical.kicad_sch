@@ -207,6 +207,19 @@
 		)
 		(uuid "f407a9e5-ed8e-5a84-8c9e-e5eda218734c")
 	)
+	(circle
+		(center 98.99 81.67)
+		(radius 1.275)
+		(stroke
+			(width 0.25)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-ef3d-5c19-9d12-cf6ab3b4535d")
+	)
 	(text "Total 1.1745 mm with the solder mask; copper finish ENIG. Read from battery-board.kicad_pcb (Board Setup, Physical Stackup)."
 		(exclude_from_sim no)
 		(at 154.94 97.79 0)
@@ -303,6 +316,17 @@
 		)
 		(uuid "f407a9e5-c622-5bbe-958c-f77fc85911e5")
 	)
+	(text "H3"
+		(exclude_from_sim no)
+		(at 100.865 84.145 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "f407a9e5-ce85-5125-8496-a21a01535a44")
+	)
 	(text "HOLES AND CONNECTORS"
 		(exclude_from_sim no)
 		(at 154.94 105.41 0)
@@ -374,7 +398,7 @@
 		)
 		(uuid "f407a9e5-5a06-50a7-a4be-cf3d463c914b")
 	)
-	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.2 mm, ENIG.\nLayers: JLCPCB's JLC041211-3313, 1 oz outside, 1 oz inside.\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nParts on both sides. U1 to U3, Q1 and Q2 have pads under the body: stencil and hot air or an oven.\nBy hand after assembly: cell wires W1 to W3, thermistors TH1 and TH2.\nDo not order without Aaron's go-ahead."
+	(text_box "Fab: ${FAB} (rules: ${PROJECTNAME}.kicad_dru and Board Setup). 4 layers, 1.2 mm, ENIG.\nLayers: JLCPCB's JLC041211-3313, 1 oz outside, 1 oz inside.\nSwitch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}\nParts on both sides. U1 to U3, Q1 and Q2 have pads under the body: stencil and hot air or an oven.\nBy hand after assembly, from the front: cell wires W1 to W3, thermistors TH1 and TH2.\nDo not order without Aaron's go-ahead."
 		(exclude_from_sim no)
 		(at 156.94 33.94 0)
 		(size 123 13.32)
@@ -396,7 +420,7 @@
 	)
 	(text_box "Outline, holes, USB-C and cable positions from mechanical/ecad/battery-board_interface.json."
 		(exclude_from_sim no)
-		(at 154.94 126.365 0)
+		(at 154.94 129.54 0)
 		(size 127 10.16)
 		(margins 0 0 0 0)
 		(stroke
@@ -505,6 +529,17 @@
 	)
 	(polyline
 		(pts
+			(xy 96.715 81.67) (xy 101.265 81.67)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 96 96 96 1)
+		)
+		(uuid "f407a9e5-79d2-507a-bd8e-f718ff7b689e")
+	)
+	(polyline
+		(pts
 			(xy 54.59 88.02) (xy 54.59 93.32)
 		)
 		(stroke
@@ -568,6 +603,17 @@
 			(color 96 96 96 1)
 		)
 		(uuid "f407a9e5-f3d5-5386-8f6f-4eae80fa9bd6")
+	)
+	(polyline
+		(pts
+			(xy 98.99 79.395) (xy 98.99 83.945)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 96 96 96 1)
+		)
+		(uuid "f407a9e5-fdfa-59f4-82d4-3dae75a3e334")
 	)
 	(table
 		(column_count 4)
@@ -1296,7 +1342,7 @@
 			)
 		)
 		(column_widths 11.43 26.67 12.7 12.7 12.7)
-		(row_heights 3.175 3.175 3.175 3.175 3.175)
+		(row_heights 3.175 3.175 3.175 3.175 3.175 3.175)
 		(uuid "f407a9e5-fefd-5593-9729-f26c2b164333")
 		(cells
 			(table_cell "Ref"
@@ -1559,7 +1605,7 @@
 				)
 				(uuid "f407a9e5-0425-5a6d-b095-2a1765fcdcc0")
 			)
-			(table_cell "J1"
+			(table_cell "H3"
 				(exclude_from_sim no)
 				(at 154.94 118.745 0)
 				(size 11.43 3.175)
@@ -1576,7 +1622,7 @@
 				)
 				(uuid "f407a9e5-0475-5228-8e6d-694e4ce4e58c")
 			)
-			(table_cell "USB-C: charging, 5 V"
+			(table_cell "M1.6, drill 1.70"
 				(exclude_from_sim no)
 				(at 166.37 118.745 0)
 				(size 26.67 3.175)
@@ -1593,7 +1639,7 @@
 				)
 				(uuid "f407a9e5-46c5-5097-b8b3-40f8b9134116")
 			)
-			(table_cell "top"
+			(table_cell "through"
 				(exclude_from_sim no)
 				(at 193.04 118.745 0)
 				(size 12.7 3.175)
@@ -1610,7 +1656,7 @@
 				)
 				(uuid "f407a9e5-dfb3-595f-ac9c-0680c1341e71")
 			)
-			(table_cell "28.00"
+			(table_cell "32.60"
 				(exclude_from_sim no)
 				(at 205.74 118.745 0)
 				(size 12.7 3.175)
@@ -1627,7 +1673,7 @@
 				)
 				(uuid "f407a9e5-5ec9-5315-9905-f4e0b17d048f")
 			)
-			(table_cell "2.27"
+			(table_cell "13.60"
 				(exclude_from_sim no)
 				(at 218.44 118.745 0)
 				(size 12.7 3.175)
@@ -1644,7 +1690,7 @@
 				)
 				(uuid "f407a9e5-62f3-5e75-9b85-0d612c682847")
 			)
-			(table_cell "J2"
+			(table_cell "J1"
 				(exclude_from_sim no)
 				(at 154.94 121.92 0)
 				(size 11.43 3.175)
@@ -1661,7 +1707,7 @@
 				)
 				(uuid "f407a9e5-68a1-5e53-a964-41981c0d7a9e")
 			)
-			(table_cell "To the battery socket"
+			(table_cell "USB-C: charging, 5 V"
 				(exclude_from_sim no)
 				(at 166.37 121.92 0)
 				(size 26.67 3.175)
@@ -1695,7 +1741,7 @@
 				)
 				(uuid "f407a9e5-96e1-5f67-9de3-1e7db98f6ef9")
 			)
-			(table_cell "46.00"
+			(table_cell "28.00"
 				(exclude_from_sim no)
 				(at 205.74 121.92 0)
 				(size 12.7 3.175)
@@ -1712,7 +1758,7 @@
 				)
 				(uuid "f407a9e5-141a-5e6c-99d7-69bf9e14eaa7")
 			)
-			(table_cell "5.10"
+			(table_cell "2.27"
 				(exclude_from_sim no)
 				(at 218.44 121.92 0)
 				(size 12.7 3.175)
@@ -1728,6 +1774,91 @@
 					(justify left top)
 				)
 				(uuid "f407a9e5-1d33-58c9-9562-9831bd6c271a")
+			)
+			(table_cell "J2"
+				(exclude_from_sim no)
+				(at 154.94 125.095 0)
+				(size 11.43 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-4953-59c3-a4b1-af944c15514b")
+			)
+			(table_cell "To the battery socket"
+				(exclude_from_sim no)
+				(at 166.37 125.095 0)
+				(size 26.67 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-4761-5731-bfa4-30a1bc1876a0")
+			)
+			(table_cell "top"
+				(exclude_from_sim no)
+				(at 193.04 125.095 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-64ea-571e-8503-accf611e5249")
+			)
+			(table_cell "46.00"
+				(exclude_from_sim no)
+				(at 205.74 125.095 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-94f3-5ec9-989d-a20a22586403")
+			)
+			(table_cell "5.10"
+				(exclude_from_sim no)
+				(at 218.44 125.095 0)
+				(size 12.7 3.175)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-7d9e-5797-b079-626316e024cd")
 			)
 		)
 	)

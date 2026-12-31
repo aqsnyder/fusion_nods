@@ -12,7 +12,7 @@ The working page for what the eye sees. Reasoning is in sections 2.1, 5 and 8 of
 
 | Item | Value |
 |---|---|
-| Camera | IMX585 behind an 8.45 mm f/1.0 lens, level with the eye and 84 mm ahead of it ([Low light](low-light.md)) |
+| Camera | IMX585 behind an 8.45 mm f/1.0 lens, level with the eye and 83 mm ahead of it ([Low light](low-light.md)) |
 | Screen | SeeYA 1.03" micro-OLED, 2560 x 2560, 7.2 um pixels, 18.4 mm square, 60 to 90 Hz, 1800 cd/m2, 2 g (D-31) |
 | Part of the screen used | About 2460 x 1600 pixels for the picture, out of the 2560 x 1616 that the FPGA draws. With the [shorter lens](low-light.md#the-lens) it is 2460 x 1750 out of 2560 x 1760. There is no time to draw the rest ([why](picture-path.md#what-it-means-for-the-design)), so battery and mode are shown at the edge of the picture itself |
 | Lens | Custom pancake lens `pancake-20`, 15.4 mm focal length, 20 mm eye relief, 15 g, three plastic elements |
@@ -127,7 +127,7 @@ How much infrared light, nearly half of what the sun sends, gets to the screen i
 
 ## Which layout
 
-Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind it, with the wide goggle as modelled since (v0.14).
+Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind it, with the wide goggle as modelled since (v0.15).
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
@@ -138,7 +138,7 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 | Noise against the signal, quarter moon and starlight | 1 | 1 | *1.1 and 1.0*, or *1.7 and 1.6* |
 | Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | *21 to 25* (42 to 51 unbinned, in better light), or *14 to 15* |
 | Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 125 mm |
-| Head unit, all modelled parts | 535 g | *about 550 g* | 445 g, sealed for 20 m of water |
+| Head unit, all modelled parts | 535 g | *about 550 g* | 450 g, sealed for 20 m of water |
 | Balance point ahead of the eyes | 71 mm | *71 mm* | 66 mm |
 | Pull on the neck (mass times distance) | 1 | *1* | 0.8 |
 | Camera above the eye | 0 | 0 | 0 (34 mm until v0.10) |
@@ -166,7 +166,7 @@ board changed for it.
 
 ## Layout and parallax
 
-The two low-light cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of the eyes. The thermal lens is between them,
+The two low-light cameras stand level with the eyes, 62 mm apart, their pupils 83 mm ahead of the eyes. The thermal lens is between them,
 1.5 mm lower. None of them moves when the pods slide. Distances below count from the cameras.
 
 | Object distance | Thermal against low light, set at 10 m | Low light against the bare eye |
@@ -180,7 +180,7 @@ The two low-light cameras stand level with the eyes, 62 mm apart, their pupils 8
 - **Thermal against low light** is a sideways shift, equal and opposite in the two eyes, which the brain reads as depth and not as
   smear. One thermal pixel is 0.08 degrees, so inside 3 m it shows. There is a "near" preset (REG-3), and outline mode tolerates
   it better than a blend (Q-16).
-- **Low light against the bare eye:** the picture shows the world from 84 mm ahead of your eyes, at their own height. Near things look a
+- **Low light against the bare eye:** the picture shows the world from 83 mm ahead of your eyes, at their own height. Near things look a
   little larger, as if you leaned forward, and nothing is shifted up, down or sideways. Tube goggles do the same.
 - **Depth** looks nearly natural, because 62 mm is a normal eye spacing.
 

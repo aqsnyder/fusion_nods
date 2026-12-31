@@ -9,8 +9,8 @@ A head or a post bears on the highest thing under it. Solder mask on a pour stan
 that is wider than its pad's opening in the mask rests on lacquer and grounds nothing; and where a supply runs under it, that lacquer
 is all that keeps the supply off the housing. No rule check asks for either: to KiCad a screw has no width. Nor does a screw sit in
 the middle of its hole: the thinnest one in the widest hole may stand 0.17 mm off (M1.6, plated), and no other net may lie where a head
-or a post gets to with that. Left out is that the fab may set the hole itself 0.075 mm beside its place. By that about one screw in 4,000
-would bring a post over the next line on board F, and one in 60,000 a head to the next pad on board D, by a few hundredths of a millimetre.
+or a post gets to with that. Left out is that the fab may set the hole itself 0.075 mm beside its place. By that about one head in 70,000
+would get over the next line at H1 on the back of board A, by 0.04 mm at most, and no other metal on any board of the goggle.
 
 BOARDS says what is meant (D-118, docs/boards.md, "Where the boards' ground meets the housing"):
   ground   joined to the housing: bare ground all round the hole, no mask on copper under the head, no other net under any metal
@@ -29,17 +29,17 @@ sys.path.insert(0, str(HW / 'tools'))
 import boardgeom  # noqa: E402
 import schdraw  # noqa: E402
 
-HEAD = {1.7: 1.6, 2.2: 2.0, 3.2: 2.8}      # radius of a pan head by the width of its hole: M1.6, M2, M3 (ISO 7045)
+HEAD = {1.7: 1.6, 2.2: 1.9, 3.2: 2.8}      # radius of the widest head by the width of its hole: M1.6 and M3 with pan heads (ISO 7045), M2 with low ones (ISO 14580)
 THIN = {1.7: 1.496, 2.2: 1.886, 3.2: 2.874}   # the thinnest of these screws (ISO 965, 6g)
 WIDER = {'thru_hole': 0.13, 'np_thru_hole': 0.2}   # mm, how much wider JLCPCB may make a plated and a plain hole (of plain ones its page names only slots)
 BESIDE = 0.09                              # mm, what JLCPCB asks for between an opening in the mask and other copper
 FACES = {'front': 'F', 'back': 'B'}
 # what is meant, and where a post is wider than the head: its radius by the width of the hole, from the model
 BOARDS = {
-    'main-board': ('later', {'front': {2.2: 2.2}, 'back': {2.2: 2.2}}),
+    'main-board': ('ground', {}),          # its posts are 3.6 mm wide, less than a head
     'sensor-board': ('ground', {}),        # its other face lies on an insulating film
     'display-board': ('ground', {}),
-    'battery-board': ('later', {'back': {2.2: 2.4}}),
+    'battery-board': ('free', {'back': {2.2: 2.4, 1.7: 1.8}}),
     'ui-board': ('ground', {'back': {1.7: 1.75}}),
     'thermal-adapter': ('clear', {}),
     'screen-adapter': ('clear', {}),

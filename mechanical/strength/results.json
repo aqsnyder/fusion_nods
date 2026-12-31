@@ -1,423 +1,467 @@
 {
- "about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good.",
+ "about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good, for silicone a tenth of what tears it.",
  "mass": {
-  "goggle": 445,
-  "pods": 117
+  "goggle": 450,
+  "pods": 119
  },
  "cases": [
   {
    "case": "Sensor housing",
    "load": "20 m under water",
-   "stress": 17.4,
+   "stress": 16.6,
    "yield": 276,
-   "times": 15.9,
-   "moves": 0.019,
+   "times": 16.6,
+   "moves": 0.017,
    "part": "FN-111",
    "stuff": "6061-T6"
   },
   {
    "case": "Sensor housing",
    "load": "aircraft hold",
-   "stress": 7.2,
+   "stress": 6.9,
    "yield": 276,
-   "times": 38.5,
-   "moves": 0.008,
+   "times": 40.3,
+   "moves": 0.007,
    "part": "FN-111",
    "stuff": "6061-T6"
   },
   {
    "case": "Battery lid",
    "load": "20 m under water",
-   "stress": 53.4,
+   "stress": 61.9,
    "yield": 276,
-   "times": 5.2,
-   "moves": 0.198,
+   "times": 4.5,
+   "moves": 0.202,
    "part": "FN-132",
    "stuff": "6061-T6"
   },
   {
    "case": "Battery lid",
    "load": "aircraft hold",
-   "stress": 66.3,
+   "stress": 61.1,
    "yield": 276,
-   "times": 4.2,
-   "moves": 0.105,
+   "times": 4.5,
+   "moves": 0.104,
    "part": "FN-132",
    "stuff": "6061-T6"
   },
   {
    "case": "Battery tray",
    "load": "20 m under water",
-   "stress": 114.6,
+   "stress": 104.2,
    "yield": 276,
-   "times": 2.4,
-   "moves": 0.472,
+   "times": 2.6,
+   "moves": 0.449,
    "part": "FN-131",
    "stuff": "6061-T6"
   },
   {
    "case": "Battery tray",
    "load": "aircraft hold",
-   "stress": 47.3,
+   "stress": 43.0,
    "yield": 276,
-   "times": 5.8,
-   "moves": 0.195,
+   "times": 6.4,
+   "moves": 0.185,
    "part": "FN-131",
    "stuff": "6061-T6"
   },
   {
    "case": "Pod carrier",
    "load": "500 g on the pods, ahead",
-   "stress": 201.4,
+   "stress": 184.6,
    "yield": 503,
-   "times": 2.5,
-   "moves": 0.735,
+   "times": 2.7,
+   "moves": 0.677,
    "part": "FN-125",
    "stuff": "7075-T6",
    "on the pins": [
-    520,
-    641
+    513,
+    693
    ],
-   "holds": 1249,
-   "takes up": 0.89
+   "holds": 1362,
+   "takes up": 0.95
   },
   {
    "case": "Pod carrier",
    "load": "500 g on the pods, 30 degrees from ahead over up",
-   "stress": 185.4,
+   "stress": 179.0,
    "yield": 503,
-   "times": 2.7,
-   "moves": 0.386,
+   "times": 2.8,
+   "moves": 0.361,
    "part": "FN-125",
    "stuff": "7075-T6",
    "on the pins": [
-    309,
-    542
+    308,
+    574
    ],
-   "holds": 1357,
-   "takes up": 0.46
+   "holds": 1405,
+   "takes up": 0.48
   },
   {
    "case": "Pod carrier",
    "load": "500 g on the pods, 60 degrees from ahead over up",
-   "stress": 221.2,
+   "stress": 217.1,
    "yield": 503,
    "times": 2.3,
-   "moves": 0.911,
+   "moves": 0.872,
    "part": "FN-125",
    "stuff": "7075-T6",
    "on the pins": [
-    17,
-    300
+    20,
+    313
    ],
-   "holds": 1137,
+   "holds": 1158,
    "takes up": 0.5
   },
   {
    "case": "Pod carrier",
    "load": "500 g on the pods, up",
-   "stress": 292.5,
+   "stress": 286.2,
    "yield": 503,
-   "times": 1.7,
-   "moves": 1.402,
+   "times": 1.8,
+   "moves": 1.373,
    "part": "FN-125",
    "stuff": "7075-T6",
    "on the pins": [
-    282,
-    65
+    273,
+    128
    ],
-   "holds": 860,
-   "takes up": 0.64
+   "holds": 879,
+   "takes up": 0.66
   },
   {
    "case": "Pod carrier",
    "load": "500 g on the pods, 120 degrees from ahead over up",
-   "stress": 313.4,
+   "stress": 311.4,
    "yield": 503,
    "times": 1.6,
-   "moves": 1.537,
+   "moves": 1.529,
    "part": "FN-125",
    "stuff": "7075-T6",
    "on the pins": [
-    504,
-    349
+    493,
+    408
    ],
-   "holds": 802,
-   "takes up": 0.77
-  },
-  {
-   "case": "Pod carrier",
-   "load": "500 g on the pods, 150 degrees from ahead over up",
-   "stress": 288.2,
-   "yield": 503,
-   "times": 1.7,
-   "moves": 1.307,
-   "part": "FN-125",
-   "stuff": "7075-T6",
-   "on the pins": [
-    591,
-    571
-   ],
-   "holds": 873,
-   "takes up": 0.82
-  },
-  {
-   "case": "Pod carrier",
-   "load": "500 g on the pods, back",
-   "stress": 202.1,
-   "yield": 503,
-   "times": 2.5,
-   "moves": 0.76,
-   "part": "FN-125",
-   "stuff": "7075-T6",
-   "on the pins": [
-    520,
-    641
-   ],
-   "holds": 1244,
-   "takes up": 0.8
-  },
-  {
-   "case": "Pod carrier",
-   "load": "500 g on the pods, 210 degrees from ahead over up",
-   "stress": 116.8,
-   "yield": 503,
-   "times": 4.3,
-   "moves": 0.131,
-   "part": "FN-125",
-   "stuff": "7075-T6",
-   "on the pins": [
-    309,
-    542
-   ],
-   "holds": 2153,
-   "takes up": 0.33
-  },
-  {
-   "case": "Pod carrier",
-   "load": "500 g on the pods, 240 degrees from ahead over up",
-   "stress": 110.6,
-   "yield": 503,
-   "times": 4.5,
-   "moves": 0.428,
-   "part": "FN-125",
-   "stuff": "7075-T6",
-   "on the pins": [
-    17,
-    300
-   ],
-   "holds": 2274,
-   "takes up": 0.73
-  },
-  {
-   "case": "Pod carrier",
-   "load": "500 g on the pods, down",
-   "stress": 213.0,
-   "yield": 503,
-   "times": 2.4,
-   "moves": 0.813,
-   "part": "FN-125",
-   "stuff": "7075-T6",
-   "on the pins": [
-    282,
-    65
-   ],
-   "holds": 1181,
-   "takes up": 0.73
-  },
-  {
-   "case": "Pod carrier",
-   "load": "500 g on the pods, 300 degrees from ahead over up",
-   "stress": 267.1,
-   "yield": 503,
-   "times": 1.9,
-   "moves": 1.015,
-   "part": "FN-125",
-   "stuff": "7075-T6",
-   "on the pins": [
-    504,
-    349
-   ],
-   "holds": 942,
+   "holds": 808,
    "takes up": 0.79
   },
   {
    "case": "Pod carrier",
-   "load": "500 g on the pods, 330 degrees from ahead over up",
-   "stress": 256.9,
+   "load": "500 g on the pods, 150 degrees from ahead over up",
+   "stress": 287.9,
    "yield": 503,
-   "times": 2.0,
-   "moves": 0.948,
+   "times": 1.7,
+   "moves": 1.28,
    "part": "FN-125",
    "stuff": "7075-T6",
    "on the pins": [
-    591,
-    571
+    581,
+    631
    ],
-   "holds": 979,
-   "takes up": 0.82
+   "holds": 874,
+   "takes up": 0.81
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, back",
+   "stress": 201.1,
+   "yield": 503,
+   "times": 2.5,
+   "moves": 0.739,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    513,
+    693
+   ],
+   "holds": 1251,
+   "takes up": 0.79
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, 210 degrees from ahead over up",
+   "stress": 115.4,
+   "yield": 503,
+   "times": 4.4,
+   "moves": 0.134,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    308,
+    574
+   ],
+   "holds": 2179,
+   "takes up": 0.36
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, 240 degrees from ahead over up",
+   "stress": 108.8,
+   "yield": 503,
+   "times": 4.6,
+   "moves": 0.416,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    20,
+    313
+   ],
+   "holds": 2312,
+   "takes up": 0.74
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, down",
+   "stress": 211.0,
+   "yield": 503,
+   "times": 2.4,
+   "moves": 0.796,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    273,
+    128
+   ],
+   "holds": 1192,
+   "takes up": 0.72
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, 300 degrees from ahead over up",
+   "stress": 266.2,
+   "yield": 503,
+   "times": 1.9,
+   "moves": 0.997,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    493,
+    408
+   ],
+   "holds": 945,
+   "takes up": 0.78
+  },
+  {
+   "case": "Pod carrier",
+   "load": "500 g on the pods, 330 degrees from ahead over up",
+   "stress": 257.2,
+   "yield": 503,
+   "times": 2.0,
+   "moves": 0.947,
+   "part": "FN-125",
+   "stuff": "7075-T6",
+   "on the pins": [
+    581,
+    631
+   ],
+   "holds": 978,
+   "takes up": 0.83
   },
   {
    "case": "Bottom cover",
    "load": "20 m under water",
-   "stress": 43.9,
+   "stress": 42.7,
    "yield": 276,
-   "times": 6.3,
-   "moves": 0.084,
+   "times": 6.5,
+   "moves": 0.086,
    "part": "FN-113",
    "stuff": "6061-T6"
   },
   {
    "case": "Bottom cover",
    "load": "aircraft hold",
-   "stress": 87.6,
+   "stress": 82.3,
    "yield": 276,
-   "times": 3.1,
-   "moves": 0.2,
+   "times": 3.4,
+   "moves": 0.184,
    "part": "FN-113",
    "stuff": "6061-T6"
   },
   {
    "case": "Rear cover",
    "load": "20 m under water",
-   "stress": 20.9,
+   "stress": 22.0,
    "yield": 276,
-   "times": 13.2,
-   "moves": 0.029,
+   "times": 12.6,
+   "moves": 0.031,
    "part": "FN-112",
    "stuff": "6061-T6"
   },
   {
    "case": "Rear cover",
    "load": "aircraft hold",
-   "stress": 46.7,
+   "stress": 45.7,
    "yield": 276,
-   "times": 5.9,
-   "moves": 0.112,
+   "times": 6.0,
+   "moves": 0.11,
    "part": "FN-112",
    "stuff": "6061-T6"
   },
   {
    "case": "Mount bridge",
    "load": "75 g on the goggle, down",
-   "stress": 104.8,
+   "stress": 107.5,
    "yield": 503,
-   "times": 4.8,
-   "moves": 0.315,
+   "times": 4.7,
+   "moves": 0.32,
    "part": "FN-126",
    "stuff": "7075-T6",
-   "holds": 360
+   "holds": 351
   },
   {
    "case": "Mount bridge",
    "load": "75 g on the goggle, ahead",
-   "stress": 89.0,
+   "stress": 92.2,
    "yield": 503,
-   "times": 5.7,
-   "moves": 0.248,
+   "times": 5.5,
+   "moves": 0.255,
    "part": "FN-126",
    "stuff": "7075-T6",
-   "holds": 424
+   "holds": 409
   },
   {
    "case": "Mount bridge",
    "load": "75 g on the goggle, back",
-   "stress": 89.0,
+   "stress": 92.2,
    "yield": 503,
-   "times": 5.7,
-   "moves": 0.248,
+   "times": 5.5,
+   "moves": 0.255,
    "part": "FN-126",
    "stuff": "7075-T6",
-   "holds": 424
+   "holds": 409
   },
   {
    "case": "Mount bridge",
    "load": "75 g on the goggle, sideways",
-   "stress": 69.8,
+   "stress": 71.9,
    "yield": 503,
-   "times": 7.2,
-   "moves": 0.173,
+   "times": 7.0,
+   "moves": 0.176,
    "part": "FN-126",
    "stuff": "7075-T6",
-   "holds": 540
+   "holds": 525
+  },
+  {
+   "case": "Battery tray",
+   "load": "500 g on the cells, lower end",
+   "stress": 28.1,
+   "yield": 276,
+   "times": 9.8,
+   "moves": 0.039,
+   "part": "FN-131",
+   "stuff": "6061-T6",
+   "holds": 4900
+  },
+  {
+   "case": "Battery tray",
+   "load": "500 g on the cells, upper end",
+   "stress": 14.0,
+   "yield": 276,
+   "times": 19.7,
+   "moves": 0.024,
+   "part": "FN-131",
+   "stuff": "6061-T6",
+   "holds": 9900
+  },
+  {
+   "case": "Battery lid",
+   "load": "500 g on the cells, lower end",
+   "stress": 25.1,
+   "yield": 276,
+   "times": 11.0,
+   "moves": 0.013,
+   "part": "FN-132",
+   "stuff": "6061-T6",
+   "holds": 5500
+  },
+  {
+   "case": "Battery lid",
+   "load": "500 g on the cells, upper end",
+   "stress": 34.6,
+   "yield": 276,
+   "times": 8.0,
+   "moves": 0.057,
+   "part": "FN-132",
+   "stuff": "6061-T6",
+   "holds": 4000
   },
   {
    "case": "Pod cover",
    "load": "20 m under water",
-   "stress": 36.5,
+   "stress": 38.3,
    "yield": 276,
-   "times": 7.6,
-   "moves": 0.084,
+   "times": 7.2,
+   "moves": 0.06,
    "part": "FN-102",
    "stuff": "6061-T6"
   },
   {
    "case": "Pod cover",
    "load": "aircraft hold",
-   "stress": 58.7,
+   "stress": 48.3,
    "yield": 276,
-   "times": 4.7,
-   "moves": 0.069,
+   "times": 5.7,
+   "moves": 0.047,
    "part": "FN-102",
    "stuff": "6061-T6"
   },
   {
    "case": "Button lid",
    "load": "20 m under water",
-   "stress": 13.8,
+   "stress": 14.7,
    "yield": 276,
-   "times": 19.9,
-   "moves": 0.007,
+   "times": 18.8,
+   "moves": 0.008,
    "part": "FN-118",
    "stuff": "6061-T6"
   },
   {
    "case": "Button lid",
    "load": "aircraft hold",
-   "stress": 14.2,
+   "stress": 14.0,
    "yield": 276,
-   "times": 19.4,
-   "moves": 0.009,
+   "times": 19.7,
+   "moves": 0.008,
    "part": "FN-118",
    "stuff": "6061-T6"
   },
   {
    "case": "Mount bridge",
    "load": "20 m under water",
-   "stress": 4.4,
+   "stress": 5.4,
    "yield": 503,
-   "times": 115.5,
-   "moves": 0.003,
+   "times": 94.0,
+   "moves": 0.006,
    "part": "FN-126",
    "stuff": "7075-T6"
   },
   {
    "case": "Mount bridge",
    "load": "aircraft hold",
-   "stress": 2.8,
+   "stress": 3.3,
    "yield": 503,
-   "times": 179.3,
-   "moves": 0.002,
+   "times": 153.2,
+   "moves": 0.004,
    "part": "FN-126",
    "stuff": "7075-T6"
   },
   {
    "case": "Pod body",
    "load": "20 m under water",
-   "stress": 17.2,
+   "stress": 24.7,
    "yield": 276,
-   "times": 16.0,
-   "moves": 0.022,
+   "times": 11.2,
+   "moves": 0.029,
    "part": "FN-101",
    "stuff": "6061-T6"
   },
   {
    "case": "Pod body",
    "load": "aircraft hold",
-   "stress": 7.1,
+   "stress": 10.2,
    "yield": 276,
-   "times": 38.8,
-   "moves": 0.009,
+   "times": 27.1,
+   "moves": 0.012,
    "part": "FN-101",
    "stuff": "6061-T6"
   },
@@ -434,10 +478,10 @@
   {
    "case": "Camera window",
    "load": "20 m under water",
-   "stress": 22.6,
+   "stress": 21.7,
    "yield": 100,
-   "times": 4.4,
-   "moves": 0.0037,
+   "times": 4.6,
+   "moves": 0.0034,
    "part": "FN-346",
    "stuff": "sapphire"
   },
@@ -450,6 +494,33 @@
    "moves": 0.0,
    "part": "FN-119",
    "stuff": "sapphire"
+  },
+  {
+   "case": "Eyepiece front ring",
+   "load": "aircraft hold",
+   "stress": 111.8,
+   "yield": 503,
+   "times": 4.5,
+   "part": "FN-142",
+   "stuff": "7075-T6"
+  },
+  {
+   "case": "Camera window",
+   "load": "aircraft hold",
+   "stress": 0.41,
+   "yield": 0.71,
+   "times": 1.7,
+   "part": "FN-346",
+   "stuff": "silicone"
+  },
+  {
+   "case": "Flood light window",
+   "load": "aircraft hold",
+   "stress": 0.13,
+   "yield": 0.71,
+   "times": 5.4,
+   "part": "FN-119",
+   "stuff": "silicone"
   }
  ]
 }

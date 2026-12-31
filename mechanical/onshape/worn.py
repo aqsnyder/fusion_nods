@@ -65,8 +65,7 @@ def main():
     namespace = next(s["namespace"] for s in call("GET", fs)["featureSpecs"] if s["featureType"] == "mountHinge")
     mm = lambda k, v: {"btType": "BTMParameterQuantity-147", "parameterId": k, "expression": f"{v} mm"}
     top = model.ensure(call, "assemblies", TOP, els)
-    for i in model.definition(call, top)["rootAssembly"]["instances"]:
-        call("DELETE", f"/assemblies{model.BASE}/e/{top}/instance/nodeid/" + urllib.parse.quote(i["id"], safe=""))
+    model.out(call, top, [i["id"] for i in model.definition(call, top)["rootAssembly"]["instances"]])
     connector, everything = {}, {}
     for tab, units in TABS.items():
         if tab in els:
@@ -104,18 +103,17 @@ def main():
                     for i in d["rootAssembly"]["instances"] if i["partId"] == p["partId"] and i["elementId"] == p["elementId"])
 
     still, moving = TABS
-    bad = model.add(call, top, model.origin("Eyes"))
-    own = next(f["featureId"] for f in call("GET", f"/assemblies{model.BASE}/e/{top}/features")["features"] if f["name"] == "Eyes")
-    bad += model.add(call, top, model.group("Helmet, head and mount", everything[still]))
-    bad += model.add(call, top, model.group("Mount arm", everything[moving]))
-    bad += model.add(call, top, model.mate("Helmet at the eyes", "FASTENED", connector[still, "eyes"], ([], own)))
-    bad += model.add(call, top, model.mate("Goggle on the mount", "FASTENED", at("Sensor head", "eyes"), connector[moving, "eyes"]))
-    bad += model.add(call, top, model.mate("Battery pack on the helmet", "FASTENED", at("Battery pack", "helmet"), connector[still, "pack"]))
+    have = model.features(call, top)
+    bad = model.add(call, top, model.origin("Eyes"), have)
     hinge = model.mate("Flip up", "REVOLUTE", connector[moving, "hinge"], connector[still, "hinge"])
     hinge["parameters"].append({"btType": "BTMParameterBoolean-144", "parameterId": "limitsEnabled", "value": True})
     hinge["parameters"] += [{"btType": "BTMParameterNullableQuantity-807", "parameterId": p, "expression": f"{v} deg", "isNull": False, "value": math.radians(v), "units": "radian"}
                             for p, v in (("limitAxialZMin", 0), ("limitAxialZMax", about["flip"]))]
-    bad += model.add(call, top, hinge)
+    for one in (model.group("Helmet, head and mount", everything[still]), model.group("Mount arm", everything[moving]),
+                model.mate("Helmet at the eyes", "FASTENED", connector[still, "eyes"], ([], have["Eyes"])),
+                model.mate("Goggle on the mount", "FASTENED", at("Sensor head", "eyes"), connector[moving, "eyes"]),
+                model.mate("Battery pack on the helmet", "FASTENED", at("Battery pack", "helmet"), connector[still, "pack"]), hinge):
+        bad += model.add(call, top, one, have)
     flip(call, top)
     sys.exit(1 if bad else 0)
 

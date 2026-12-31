@@ -1,5 +1,5 @@
 {
- "today": {
+ "v0.14": {
   "Pod carrier": {
    "screw": "Screw M2.5 x 8, countersunk",
    "holds_in": "Sensor housing",
@@ -209,14 +209,14 @@
    "count": 1
   }
  },
- "today_in_all": {
+ "v0.14_in_all": {
   "places": 16,
   "screws": 74,
   "on_the_bottom_as_usual": 6,
   "and_at_the_worst": 5,
   "worst_mm": -0.99
  },
- "next": {
+ "v0.15": {
   "Frames of the cable boots": {
    "screw": "Pod cable frame screw M1.6 x 3, countersunk, pod",
    "holds_in": "Pod cover",
@@ -439,7 +439,7 @@
    "count": 1
   }
  },
- "next_in_all": {
+ "v0.15_in_all": {
   "places": 17,
   "screws": 75,
   "on_the_bottom_as_usual": 0,

@@ -44,7 +44,7 @@ An edge was only rounded where that does something as well: takes away what catc
 <div class="split">
 <div>
 
-{{ page_table("docs/mechanical.md", "The shape", head=["", "First drawn", "Now"], cls="tight") }}
+{{ page_table("docs/mechanical.md", "The shape", head=["", "First drawn", "Redrawn (v0.14)"], cls="tight") }}
 
 The largest gain was the battery's plug. It stood out 36 mm on the wearer's right, where a branch or a sling could catch it. Now it sits under the helmet mount and nothing stands out.
 
@@ -109,9 +109,9 @@ A [goggle of plastic](#c-13) on a real helmet will settle it before any metal is
 
 What tires the neck is not only the weight but how far forward it hangs. For comparison: the AN/PVS-31A, a night vision goggle that US special operations forces use, weighs less than 450 g, with its middle about 84 mm ahead of the eyes.
 
-This goggle's 445 g at 66 mm pull about a fifth less.
+This goggle's 450 g at 66 mm pull about a fifth less.
 
-The battery pack hangs about 224 mm behind the eyes and pulls the other way. Its 419 g take the place of dead weight: a counterweight kit for this helmet holds up to 385 g.
+The battery pack hangs about 222 mm behind the eyes and pulls the other way. Its 437 g take the place of dead weight: a counterweight kit for this helmet holds up to 385 g.
 
 </div>
 <div>
@@ -120,7 +120,7 @@ The battery pack hangs about 224 mm behind the eyes and pulls the other way. Its
 
 {{ page_table("docs/mechanical.md", "The model", nth=1, head=["", ""], cls="facts") }}
 
-{{ draw("mass", "The head unit part by part, as modelled. Coating, adhesive, solder and grease bring it to 446-456 g.") }}
+{{ draw("mass", "The head unit part by part, as modelled. Coating, adhesive, solder and grease bring it to 450-460 g.") }}
 
 </div>
 </div>
@@ -135,4 +135,4 @@ The battery pack hangs about 224 mm behind the eyes and pulls the other way. Its
 
 {{ page_table("docs/mechanical.md", "The model", nth=2, head=["Check", "Result"]) }}
 
-**Two parts are larger than drawn:** the low-light lenses' heads are 20 mm, not 18, and the image sensor is 2.62 mm high, not 2.0. The next version makes room for both. It also cools three more chips, lets pads, seals, screws and rings do their work, and holds boards and battery cells better in a hard fall ([chapter 8](#c-08)).
+**This version holds what the calculations had asked for:** seals, pads, screws and rings that do their work at every size, and boards and battery cells that bear a hard fall ([chapter 8](#c-08)). The low-light lens is drawn by its maker's drawing. No metal is cut before a real one has been measured (Q-34).

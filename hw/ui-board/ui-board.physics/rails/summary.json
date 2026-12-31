@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T10:21:36Z",
+ "generated": "2026-12-26T13:26:06Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd",
+  "sha256": "374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
@@ -303,18 +303,18 @@
    "sources": [
     "L1:2"
    ],
-   "drop_mV": 11.928,
-   "loss_mW": 11.21,
-   "nodes": 283,
-   "R_mOhm": 12.6889,
+   "drop_mV": 11.883,
+   "loss_mW": 11.17,
+   "nodes": 295,
+   "R_mOhm": 12.6415,
    "loads": [
     {
      "pads": "J2:1",
      "A": 0.94,
-     "drop_mV": 11.928
+     "drop_mV": 11.883
     }
    ],
-   "peak_A_mm2": 51.9,
+   "peak_A_mm2": 51.5,
    "peak_at": {
     "layer": "B.Cu",
     "x": 148.25,
@@ -336,8 +336,8 @@
    },
    "mesh_check": {
     "mesh_mm": 0.5,
-    "drop_mV": 12.138,
-    "moved_pct": 1.8
+    "drop_mV": 12.119,
+    "moved_pct": 2.0
    },
    "notes": [],
    "over": [],
@@ -346,7 +346,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-26T09:29:36Z",
+  "record": "2026-12-26T10:21:36Z",
   "board_changed": true,
   "rails": [
    {
@@ -357,8 +357,8 @@
    },
    {
     "name": "+BATT: fuse to both drivers",
-    "change": "moved",
-    "was_drop_mV": 6.076,
+    "change": "same",
+    "was_drop_mV": 8.749,
     "was_status": "ok"
    },
    {

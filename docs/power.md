@@ -59,7 +59,7 @@ The hours are those of [Molicel's P50B](https://www.fsaeonline.com/content/Molic
 1 mm longer and 3 g heavier, and would give *8.3 to 12.2 h*. LG makes them for -20 °C at the lowest, so they can't be the goggle's only cells (ENV-1). The gauge needs their capacity,
 and they may be charged up to 50 °C only, where board E stops at 60 °C.
 
-**The case** is machined from aluminium (D-67): 107 x 108 x 37 mm, curved to the helmet, *419 g* with cells, board E, plug and caps. It is as tight as
+**The case** is machined from aluminium (D-67): 108 x 108 x 37 mm, curved to the helmet, *437 g* with cells, board E, plug and caps. It is as tight as
 the goggle, 20 m for 2 hours ([toughness](toughness.md)). A small one-way valve lets air out, high up or in the heat, and no water in. The USB-C socket
 sits under a screw cap, so charging needs a dry place.
 
@@ -99,17 +99,17 @@ throws out half of its weight as glowing dust, and stays hot for minutes. [`cell
 pack. It is worked out from what others have measured with such cells. Nobody has tried ours (Q-104). NASA [met the same](https://ntrs.nasa.gov/api/citations/20150003488/downloads/20150003488.pdf) with the battery
 of its spacesuits' helmet lights: as first built, all 45 cells went within half an hour, one after the other, until each got a way out for its gas, more room, and mica round it.
 
-| | Today's model | Its next version |
+| | In v0.14 | In v0.15 (D-131) |
 |---|---|---|
 | Way out for the gas | The small valve, *15 mm²* | Two light plates above the cells, *490 mm²* (D-131) |
-| Pressure in the case | At *10 bar*, after *a hundredth of a second*, the lid's screws tear. The lid flies off backwards at *45 m/s* | *3.0 to 3.5 bar*, and the case keeps its shape. *8* if both plates stick: then the lid bends for good, but stays on |
-| The cell beside it, at its hottest place | *155 °C*. Good cells have [borne 133](https://ntrs.nasa.gov/api/citations/20180004170/downloads/20180004170.pdf) | *123 °C* |
-| The same at the worst: on the hottest day, with a cell that keeps as much of its heat as any that was measured | *281 °C* | *227 °C*. From [172](https://www.wichita.edu/industry_and_defense/NIAR/Documents/KART-Battery-Thermal-Runaway-and-Safety-Dataset.pdf) on such cells go by themselves, so a second one follows after *ten seconds* |
+| Pressure in the case | At *10 bar*, after *a hundredth of a second*, the lid's screws would have torn, and the lid flown off backwards at *45 m/s* | *3.0 to 3.5 bar*, and the case keeps its shape. *8* if both plates stick: then the lid bends for good, but stays on |
+| The cell beside it, at its hottest place | *155 °C*. Good cells have [borne 133](https://ntrs.nasa.gov/api/citations/20180004170/downloads/20180004170.pdf) | *122 °C* |
+| The same at the worst: on the hottest day, with a cell that keeps as much of its heat as any that was measured | *281 °C* | *225 °C*. From [172](https://www.wichita.edu/industry_and_defense/NIAR/Documents/KART-Battery-Thermal-Runaway-and-Safety-Dataset.pdf) on such cells go by themselves, so a second one follows after *ten seconds* |
 
-![Two diagrams. Left the highest pressure in the pack's case against the size of its opening: 40 to 120 bar with today's small valve, 3 to 3.5 with the plates of the next version. Right how hot the cell beside the failed one gets in a quarter of an hour, today and in the next version, as a rule and at the worst](assets/img/cell-fails.svg)
+![Two diagrams. Left the highest pressure in the pack's case against the size of its opening: 40 to 120 bar with v0.14's small valve, 3 to 3.5 with the plates of v0.15. Right how hot the cell beside the failed one gets in a quarter of an hour in both, as a rule and at the worst](assets/img/cell-fails.svg)
 
 {: .important }
-**No cell goes into a case like today's.** What the next version of the model has instead: all four cells stand with their vents up, and right above them two plates of 1.4 g close the case's upper end. A push of *2 bar* lets them go, upwards
+**No cell goes into a case like v0.14's.** What v0.15 has instead: all four cells stand with their vents up, and right above them two plates of 1.4 g close the case's upper end. A push of *2 bar* lets them go, upwards
 and away from the neck. In each gap between the cells, 1.1 mm wide, lies a strip of fibre paper. Mica paper round each can keeps one that has torn from touching the case. And the nickel strip to each cell has a neck of 0.5 x 0.2 mm: the
 cell that shares a strip with the failed one would feed its short circuit with *160 A* and go as well after *26 s*, but the neck melts after *a hundredth of a second*.
 
@@ -180,7 +180,7 @@ Where it runs: [mechanical](mechanical.md#the-battery-cable).
 - **The pack's open socket carries the voltage,** up to 8.4 V, limited to 2.24 A. So its contacts are the hidden, female ones, and the pins stand in the cable's
   end, which is dead once it is pulled out. That keeps fingers and keys off them, but not salt water: it [eats the plus contact](toughness.md#what-falls-short). So a cap goes on before an open end gets wet (D-130).
 - **A braid round the cable** ends on the shells of both plugs. The cable is a good antenna, for a [radio nearby](toughness.md#in-a-radios-waves) and for the goggle's own converters. The
-  braid keeps those currents on its outside, and from the next version on magnetic foil round the cable, 60 mm long and between its first two clips on the helmet, damps them (ENV-12, D-139).
+  braid keeps those currents on its outside, and magnetic foil round the cable, 60 mm long and between its first two clips on the helmet, damps them (ENV-12, D-139).
 - **Pulling the plug with the goggle running** does the screens no harm. Without a circuit against it their 1.8 V would go first, in under a millisecond on
   a white picture, and the wrong order can damage them (PWR-3). So each screen board keeps 440 uF behind a switch that lets nothing back out, and takes its
   supplies down in the maker's order by itself, in 3 ms (D-71). It works for a pulled pod cable and a tripped pack too. Ten simulated cases:

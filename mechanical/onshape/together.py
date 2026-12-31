@@ -20,8 +20,7 @@ import calls
 import layout
 import model
 
-THREADS = {frozenset(("Lens cell", "Pod body")): (18.1, 18.45)}        # drawn overlapping: the smaller and the larger radius round the moving part's axis
-OTHER_WAYS = {("head", "Cap of the socket's chamber"): [[0, 8.1, 0], [0, 0, -16]]}      # the film shows it going straight on, but the front edge of the bridge's plate is in that way until the model's next version (D-123)
+THREADS = {frozenset(pair): place[-2:] for pair, place in model.THREADS.items()}         # drawn overlapping: the smaller and the larger radius round the moving part's axis
 WAYS = {"back": (0, -1, 0), "ahead": (0, 1, 0), "up": (0, 0, 1), "down": (0, 0, -1), "left": (1, 0, 0), "right": (-1, 0, 0)}      # x to the wearer's left, ahead of the eyes, up
 CARRIER = ("Pod carrier", "Dowel pin 2", "Eye-spacing pin")            # with the two pods on it, one unit on top of the housing
 STEPS = json.loads((pathlib.Path(__file__).resolve().parents[2] / "docs/viewer/build-order.json").read_text(encoding="utf-8"))["units"]
@@ -140,7 +139,7 @@ def main(*units):
         print(unit)
         for step in STEPS[unit]:
             title, names = step["do"], step["parts"]
-            moves = OTHER_WAYS.get((unit, title), step.get("out", []))
+            moves = step.get("out", [])
             moving = pick(parts[unit], names)
             if names and not moving:
                 sys.exit(f"{title}: no such part")

@@ -44,6 +44,7 @@ PLACE = {
     'J6': P.CAM_L + (90, 'B'), 'J7': P.CAM_R + (90, 'B'), 'J8': P.CORE + (90, 'B'),
     'H1': (-27.0, -7.8, 0, 'F'), 'H2': (-19.4, 9.6, 0, 'F'), 'H3': (-19.4, -9.6, 0, 'F'), 'H4': (19.4, 9.6, 0, 'F'),
     'H5': (19.4, -9.6, 0, 'F'), 'H6': (42.8, -1.4, 0, 'F'),
+    'H7': (-43.4, -5.0, 0, 'F'),                                # holds the free end, which would bend far in a fall (D-117)
     # the four that feed the FPGA and the memory: outputs towards them, both capacitors at the pins
     'C30': (15.9, 1.2, -90, 'F'), 'C31': (11.4, 2.5, -90, 'F'), 'C32': (13.7, 2.5, -90, 'F'), 'R30': (15.3, -2.5, 90, 'F'),
     'C33': (16.4, -2.5, 90, 'F'), 'R31': (10.7, -1.2, 90, 'F'), 'R32': (10.7, -3.25, 90, 'F'),

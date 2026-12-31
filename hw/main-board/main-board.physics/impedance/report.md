@@ -22,7 +22,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | Memory strobe 0 A (Efinix asks for 80 ohm, Q-58) (pair) | 90 | 92.2 | +2.5 | 6.7 | 0.4 | 0.7 | ok |
 | Memory data (Efinix asks for 40 ohm, Q-58) | 56 | 61.8 | +10.4 | 37.3 | 0.0 | 3.7 | ok |
 
-No line has moved since the record of 2026-12-25 21:18 UTC (same board file).
+No line has moved since the record of 2026-12-26 01:11 UTC (the board file has changed since).
 
 ## Camera L, clock
 
@@ -292,14 +292,14 @@ No line has moved since the record of 2026-12-25 21:18 UTC (same board file).
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
 | 1 | In7.Cu | In5.Cu (`+1V8`) 0.277 mm above, In8.Cu (`GND`) 0.15 mm below | 0.08 | 0.09 | – | 7.2 | 94.5 | -5.5 |
-| 2 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In6.Cu (`+1V1`) 0.277 mm below | 0.09 | 0.17 | – | 5.4 | 107.0 | +7.0 |
+| 2 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In6.Cu (`+1V1`) 0.277 mm below | 0.09 | 0.17 | – | 5.5 | 107.0 | +7.0 |
 | 3 | In7.Cu | In6.Cu (`+1V1`) 0.1118 mm above, In8.Cu (`GND`) 0.15 mm below | 0.09 | 0.17 | – | 3.4 | 96.2 | -3.8 |
 | 4 | In7.Cu | In3.Cu (`GND`) 0.5692 mm above, In8.Cu (`GND`) 0.15 mm below | 0.08 | 0.09 | – | 2.7 | 95.2 | -4.8 |
 | 5 | In7.Cu | In6.Cu (`+1V1`) 0.1118 mm above, In8.Cu (`GND`) 0.15 mm below | 0.09 | 0.16 | – | 2.5 | 95.3 | -4.7 |
 | 6 | In7.Cu | In6.Cu (`+1V1`) 0.1118 mm above, In8.Cu (`GND`) 0.15 mm below | 0.08 | 0.09 | – | 2.3 | 88.7 | -11.3 |
 | 7 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In5.Cu (`+1V8`) 0.1118 mm below | 0.09 | 0.16 | – | 2.1 | 95.3 | -4.7 |
 | 8 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In6.Cu (`+1V1`) 0.277 mm below | 0.09 | 0.16 | – | 2.0 | 105.6 | +5.6 |
-| 9 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In5.Cu (`+1V8`) 0.1118 mm below | 0.09 | 0.17 | – | 1.6 | 96.2 | -3.8 |
+| 9 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In5.Cu (`+1V8`) 0.1118 mm below | 0.09 | 0.17 | – | 1.4 | 96.2 | -3.8 |
 | 10 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In6.Cu (`+1V1`) 0.277 mm below | 0.09 | 0.15 | – | 1.3 | 104.1 | +4.1 |
 | 11 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In5.Cu (`+1V8`) 0.1118 mm below | 0.08 | 0.09 | – | 1.2 | 88.7 | -11.3 |
 | 12 | In4.Cu | In3.Cu (`GND`) 0.15 mm above, In5.Cu (`+1V8`) 0.1118 mm below | 0.09 | 0.15 | – | 0.8 | 94.3 | -5.6 |
@@ -438,11 +438,11 @@ No line has moved since the record of 2026-12-25 21:18 UTC (same board file).
 |  |  |
 |---|---|
 | Board file | `main-board.kicad_pcb` |
-| Board checksum (SHA-256) | `ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9` |
-| Board commit | `3b6f728d47ad90d2532965163f68b00707572866`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4` |
+| Board commit | `a67b08b26c3e2c4bb881518a96707a6b88e3a240`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `main-board.physics.toml` (SHA-256 `4a62d9acc4f73306…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics impedance main-board.kicad_pcb` |
-| Run at | 2026-12-25 21:21:03 UTC |
+| Run at | 2026-12-26 01:42:31 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

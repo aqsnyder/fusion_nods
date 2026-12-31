@@ -31,7 +31,7 @@ US dollars for the whole line; [V] was seen on a seller's page, [E] is an estima
 
 ## Can the parts still be bought?
 
-Nothing that its maker has ended goes into the goggle. All 149 part numbers on the boards were looked up from 23 to 25 December 2026, the scarce ones twice.
+Nothing that its maker has ended goes into the goggle. All 148 part numbers on the boards were looked up from 23 to 25 December 2026, the scarce ones twice.
 
 <div class="split w57">
 <div>

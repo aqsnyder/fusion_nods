@@ -24,15 +24,16 @@ from strength import HERE, ROOT
 sys.path.insert(0, str(ROOT / "hw/tools"))
 import stackups  # noqa: E402
 import tabs  # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 FALL, BACK = 1.5, 0.3       # m, ENV-9; guess: it bounces back with this part of its speed
 SPEED = math.sqrt(2 * 9.81 * FALL) * (1 + BACK)                 # m/s that the stop takes away
 STOPS = 0.3, 0.5, 0.8       # guess: ms that the stop lasts, half a sine wave. A face or an edge, in between, a corner, which gives way by 2 mm
 DAMP, SHAPES = 0.03, 20     # guess: part of the critical damping; ways to ring that are followed
 CORE = (250, 1.5), (500, 0.8), (1500, 0.5)                      # g and ms, half sines: what the thermal core's maker tests it with
-MORE = {                    # what the next version of the model holds the boards with (D-117): one more screw, or a strip on the connectors in the middle
+NEW = {                     # what holds the boards since v0.15 (D-117): one more screw, which is in the interface files too, or a strip on the connectors in the middle
     "main-board": {"screws": [(-43.4, 5.0)]},
-    "battery-board": {"screws": [(4.4, 6.0)]},
+    "battery-board": {"screws": [(4.6, 6.0)]},
     "display-board": {"strips": [(-9.0, -11.0, 9.0, -6.0), (-9.0, 1.0, 9.0, 4.0)]},
 }
 STRIP = 5.0                 # guess: N/mm3, a millimetre of silicone rubber that can't get out of the way in so short a time
@@ -112,8 +113,8 @@ def stretch(p, swing, where, along=None):
 
 
 # ---------------------------------------------------------------- our boards
-def board(name, more):
-    """A board of the goggle as a plate, and what sits on it: {reference: (box, size of a ceramic capacitor or None)}."""
+def board(name, now=True):
+    """A board of the goggle as a plate, held as it is now or as in the version before, and what sits on it: {reference: (box, size of a ceramic capacitor or None)}."""
     here = json.loads((ROOT / f"mechanical/ecad/{name}_interface.json").read_text(encoding="utf-8"))
     edges = vibration.outline(ROOT / "mechanical/ecad" / here["outline"]["file"])
     ends = np.array([q[:2] for e in edges for q in e[:2]])
@@ -121,9 +122,11 @@ def board(name, more):
     text = (ROOT / f"hw/{name}/{name}.kicad_pcb").read_text(encoding="utf-8")
     size = {ref: lib for lib, ref in re.findall(r'\n\t\(footprint "[^"]*:C_(\d{4})_[^"]*"[\s\S]*?\(property "Reference" "([^"]+)"', text)}
     parts = {ref: ((left + b[0], top - b[3], left + b[2], top - b[1]), size.get(ref) if ceramic else None) for ref, _, b, ceramic, _ in tabs.read(name)[2]}
+    more = NEW.get(name, {}) if now else {}
     screws = [(q["x"], q["y"]) for q in here["holes"]]
-    p = plate(edges, sum(layer[2] for layer in stackups.layers(name)), screws + more.get("screws", []), more.get("strips", ()))
-    return p | {"edges": edges, "screws": screws, "more": more}, parts
+    old = [q for q in screws if q not in NEW.get(name, {}).get("screws", [])]
+    p = plate(edges, sum(layer[2] for layer in stackups.layers(name)), screws if now else old, more.get("strips", ()))
+    return p | {"edges": edges, "screws": old, "more": more}, parts
 
 
 def each(p, swing, parts):
@@ -185,7 +188,7 @@ def core():
 
 # ---------------------------------------------------------------- the picture
 def chart(maps, out):
-    """Where the faces of three boards stretch in the middle stop: on the left as they are held today, on the right with what the next version adds."""
+    """Where the faces of three boards stretch in the middle stop: on the left as the version before held them, on the right as they are held now."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -198,7 +201,7 @@ def chart(maps, out):
     fig, ax = plt.subplots(figsize=(11, 5.2), dpi=170)
     place = {"main-board": (47, 0), "battery-board": (29, -31), "display-board": (77, -40)}
     names = {"main-board": "Main board", "battery-board": "Battery board", "display-board": "Screen board"}
-    for column, title in enumerate(("As drawn today", "With one more screw, or two soft strips (orange)")):
+    for column, title in enumerate((BEFORE, f"{NOW}: one more screw, or two soft strips (orange)")):
         ax.text(105 * column + 0.8, 18, title, fontsize=13, fontweight="bold", va="bottom")
         for name, (dx, dy) in place.items():
             p, value, found, parts = maps[name][column]
@@ -239,21 +242,19 @@ def chart(maps, out):
 
 
 def main():
-    out = {"about": "Written by fall.py. Stretch of the boards' faces in millionths, one number for each stop. All of it is calculated, none of it measured but what says so.",
+    out = {"about": f"Written by fall.py. Stretch of the boards' faces in millionths, one number for each stop. All of it is calculated, none of it measured but what says so. {BEFORE}: today's boards on the screws of that version.",
            "fall_m": FALL, "speed_m_s": round(SPEED, 2), "stops": [{"ms": ms, "g": int(round(math.pi * 1000 * SPEED / 2 / (ms / 1000) / 9810, -1))} for ms in STOPS],
-           "dropped": dropped(), "core": core(), "today": {}, "next": {}}
+           "dropped": dropped(), "core": core(), BEFORE: {}, NOW: {}}
     print("speed", out["speed_m_s"], "m/s, stops", out["stops"], "\nboards of others", out["dropped"], "\ncore", out["core"])
     maps = {}
     for name in ("main-board", "sensor-board", "display-board", "battery-board", "ui-board"):
-        for key, more in (("today", {}), ("next", MORE.get(name))):
-            if more is None:
-                continue
-            p, parts = board(name, more)
+        for key in (BEFORE, NOW) if name in NEW else (NOW,):
+            p, parts = board(name, key == NOW)
             p = rings(p)
             found, moved = fall(p, parts)
             out[key][name] = {"Hz": int(round(float(p["w"][0]) / 2 / math.pi, -1)), "moves_mm": moved} | worst(found, parts)
             print(name, key, out[key][name])
-            if name in MORE:
+            if name in NEW:
                 k = p["bends"] @ follow(p["w"], p["push"], STOPS[1], 1000 * SPEED)
                 maps.setdefault(name, []).append((p, 1e6 * (abs(k[0, 0] + k[1, 1]) / 2 + np.hypot((k[0, 0] - k[1, 1]) / 2, k[0, 1])).max(-1), found, parts))
     (HERE / "fall.json").write_text(json.dumps(out, indent=1) + "\n")

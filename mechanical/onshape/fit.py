@@ -41,7 +41,7 @@ MEANT = {
     "main-board": [("J*", "Camera flex", "the flex sits in its connector"), ("J*", "Board C, thermal flex", "the flex sits in its connector"), ("J*", "Flat cable*", "the flex sits in its connector"),
                    ("J*", "Pod cable*", "the cable's plug"), ("J*", "Light wires*", "the wires' plug"), ("J*", "Battery wires*", "the wires' plug"), ("J*", "USB plug*", "the plug fills the socket"),
                    ("*", "Thermal pad*", "a soft pad closes around the parts")],
-    "display-board": [("J*", "Pod cable*", "the cable's plug"), ("J*", "Screen*tail*", "the tail sits in its connector")],
+    "display-board": [("J*", "Pod cable*", "the cable's plug"), ("J*", "Screen*tail*", "the tail sits in its connector"), ("J*", "Silicone strip*", "the strip cures on the plug and takes its shape")],
     "battery-board": [("J1", "USB plug*", "the plug fills the socket")],
     "ui-board": [("SW*", "Key", "the key rests on its switch"), ("J1", "Flat cable*", "the flex sits in its connector"), ("J2", "Light wires*", "the wires sit in their plug"), ("*", "Thermal pad*", "a soft pad closes around the parts")],
 }
@@ -316,7 +316,7 @@ def place(*names):
     fs = f"/featurestudios{model.BASE}/e/{els[model.FS_TAB]}/featurespecs"
     namespace = next(s["namespace"] for s in call("GET", fs)["featureSpecs"] if s["featureType"] == "kicadBoard")
     text = lambda k, v: {"btType": "BTMParameterString-149", "parameterId": k, "value": v}
-    bad = 0
+    units = {}
     for name, pcb in files.items():
         letter, key, title, number = boards.BOARDS[name][:4]
         tab, unit = f"Board {letter}{model.KICAD}", model.STUDIOS[key][0]
@@ -338,8 +338,8 @@ def place(*names):
         tab_a = f"/assemblies{model.BASE}/e/{els[f'{unit} assembly']}"
         call("POST", tab_a + "/transformedinstances", {"transformGroups": [{"transform": [*np.c_[turn, shift].reshape(-1), 0, 0, 0, 1], "instances": [
             {"documentId": layout.DOC, "elementId": els[tab], "isAssembly": False, "isWholePartStudio": False, "partId": one[0]["partId"]}]}]})
-        bad += model.unit(call, els, unit)[2]                   # takes the simplified board out and groups the rest again
-    sys.exit(1 if bad else 0)
+        units[unit] = None
+    sys.exit(1 if sum(model.unit(call, els, unit)[2] for unit in units) else 0)            # takes the simplified boards out and groups the rest again
 
 
 if __name__ == "__main__":

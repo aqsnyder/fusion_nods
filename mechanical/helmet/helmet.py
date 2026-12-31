@@ -33,6 +33,7 @@ SHELL = 5.58                 # thickness of the FAST SF's shell [V]
 AREA = 955.0                 # cm2 that a size L shell covers [V]: decides how far down it reaches at the back
 FLARE = 2.5                  # the brim turns out by this much [E, from the maker's photo]
 CABLE, BEND = 2.4, 20.0      # radius of the battery cable, as in goggle.fs, and the tightest that it may be bent: four times its thickness [E]
+FOIL = 60.0, 3.5             # the strip of magnetic foil round it between its first two clips (D-139): how long, and its radius with the silicone tape over it
 RUN = (-28, -132), 38, 45     # its way on the shell, on the wearer's right: from and to, in degrees from ahead, and its height above the brim at both
 SHROUD = 24.0, 5.7           # the front plate: its lower edge above the brim, and its thickness where it is thinnest [E, from photos of a G24 on a FAST]
 
@@ -398,7 +399,11 @@ def battery_cable(shell, stand):
     unit = lambda q: q / np.linalg.norm(q)
     round_ = np.radians(np.linspace(*RUN[0], 87))
     height = shell.brim + RUN[1] + (RUN[2] - RUN[1]) * smooth((RUN[0][0] - np.degrees(round_)) / 40)
+    clips = 2, 43, 84
     way = stand.to_goggle(shell.by_height(round_, height, SHELL + CABLE + 0.2))
+    along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))]
+    beyond = FOIL[0] / 2 - np.abs(along - along[list(clips[:2])].mean())            # how far each point lies inside the strip's ends
+    way = stand.to_goggle(shell.by_height(round_, height, SHELL + CABLE + 0.2 + (FOIL[1] - CABLE) * smooth(1 + beyond / 13)))         # the strip lifts it off the shell
     (back,), _ = slack([(way[-1], unit(way[-1] - way[-2]))], end, -out)
     fixed = np.concatenate([way, back[1:]])
     turn = lambda q, d: mount.flipped((q - stand.hinge)[None], d)[0] + stand.hinge
@@ -407,9 +412,9 @@ def battery_cable(shell, stand):
     inside = [b.volume() / (np.pi * CABLE ** 2) for b in (first, last)]
     total = inside[0] + long + length(fixed) + inside[1]
     print(f"battery cable: {total:.0f} mm from the plug to the pack, {long:.0f} mm of it loose at the hinge; bent to {min(map(tightest, [fixed, *lines])):.0f} mm at the tightest")
-    return {"fixed": tube(stand.to_head(fixed), CABLE), "loose": tube(stand.to_head(lines[0]), CABLE),
+    return {"fixed": tube(stand.to_head(fixed), CABLE), "foil": tube(stand.to_head(way[beyond >= 0]), FOIL[1]), "loose": tube(stand.to_head(lines[0]), CABLE),
             "about": {"cable": {"pack": round(inside[1], 1), "over": round(length(fixed), 1), "loose": long, "goggle": round(inside[0], 1)}, "loose": {"length": long, "radius": CABLE, "angles": angles, "lines": [np.round(q, 2).ravel().tolist() for q in lines]}}}, \
-        [(np.degrees(round_[i]), height[i]) for i in (2, 43, 84)]
+        [(np.degrees(round_[i]), height[i]) for i in clips]
 
 
 def parts(stl):
@@ -452,6 +457,7 @@ def parts(stl):
         out.append(("arm", name, "mount", *outward(stand.to_head(stand.hinge + p), t)))
     cable, clips = battery_cable(shell, stand)
     helmet("Battery cable, over the helmet", "rubber", *cable["fixed"])
+    helmet("Magnetic foil on the battery cable", "rubber", *cable["foil"])
     for degrees, height in clips:
         helmet("Cable clip", "mount", *patch(shell, lambda v: 2.4 + 0 * v, height - 6, height + 6, SHELL + 0.1, SHELL + 2 * CABLE + 1.6, middle=degrees, columns=5, rows=5))
     out.append(("cable", "Battery cable, loose at the hinge", "rubber", *cable["loose"]))
@@ -466,7 +472,8 @@ UNITS = {"wearer": "Wearer", "helmet": "Helmet, Ops-Core FAST SF", "mount": "Mou
 # what the 3D viewer says about a part that is clicked: by its name, else by its unit
 FROM = {"wearer": "NIOSH medium headform by tprestero, NIH 3D 3DPX-015142, CC BY 4.0. Scaled, smoothed and simplified", "Eye": "A ball where the goggle expects the eye",
         "helmet": "Drawn after the maker's data sheet and photographs", "mount": "Drawn after the maker's data sheet and photographs", "arm": "Drawn after the maker's data sheet and photographs",
-        "Cable clip": "To choose: hook and loop, for example", "Battery cable, over the helmet": "To choose", "cable": "To choose"}
+        "Cable clip": "To choose: hook and loop, for example", "Battery cable, over the helmet": "To choose", "cable": "To choose",
+        "Magnetic foil on the battery cable": "TDK Flexield IFF08, three turns, under self-fusing silicone tape"}
 
 
 def write(stl):
@@ -479,7 +486,7 @@ def write(stl):
             nodes[unit] = glb.node(UNITS[unit], extras={"unit": unit, "name": UNITS[unit]})
         # from the head's axes to the goggle's: the origin between the pupils, x left, y back, z up
         q, n, k = normals(np.c_[p[:, 0], PUPIL[1] - p[:, 2], p[:, 1] - PUPIL[0]], t)
-        about = {"name": name, "from": FROM.get(name, FROM[unit]), **({"number": "FN-314"} if name.startswith("Battery cable") else {})}
+        about = {"name": name, "from": FROM.get(name, FROM[unit]), **({"number": "FN-314"} if name.startswith("Battery cable") else {"number": "FN-379"} if name.startswith("Magnetic foil") else {})}
         glb.node(name, nodes[unit], glb.mesh(name, [(q, n, k, glb.material(*LOOK[look]), None)]), about)
         print(f"  {name}: {len(k)} triangles")
     glb.save(OUT)

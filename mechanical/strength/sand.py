@@ -2,7 +2,7 @@
 """What do dust and sand do outside the seals? Which gaps does a grain get into, which of them close on it, and how much sand hits each window?
 
     python3 mechanical/strength/sand.py                    # sand.json beside this file; ten seconds
-    python3 mechanical/strength/sand.py --next OTHER.glb   # the same for the 3D file of the model's next version, and docs/assets/img/sand.svg with both
+    python3 mechanical/strength/sand.py --before OLDER.glb   # the same for the 3D file of the version before, and docs/assets/img/sand.svg with both
     python3 mechanical/strength/sand.py --test             # the search for a grain's way on gaps made up for it, and the sums beside sums by hand
 
 What keeps water out keeps dust out too (water.py). This looks at everything that moves on the wet side of the seals. A gap that stays narrower than a grain of sand never sees one.
@@ -24,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "mechanical/helmet"))
 import helmet  # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 # The test, MIL-STD-810H method 510.7: https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf
 SAND = 0.15, 0.6, 0.85                  # mm: the finest grain, the size that 90 of 100 g stay below, the coarsest
@@ -284,7 +285,7 @@ def fall(shapes, view, drops):
 
 
 def draw(both, stops):
-    """The slit behind an eyepiece's focus ring, cut above the axis: wide open, and where one grain stops it, today and in the next version. The test's sand falls on it, in its true size."""
+    """The slit behind an eyepiece's focus ring, cut above the axis: wide open, and where one grain stops it, in the version before and today. The test's sand falls on it, in its true size."""
     INK, SOFTER, BODY, CELL, SOFT, REST, SANDY = "#191919", "#666666", "#c7ccd3", "#a9cbf3", "#5c5c5c", "#eeeeee", "#f47230"
     px, wide, high, top, out = 44, 400, 236, 62, []
     f0, r1, shut = 25.6, 22.0, stops[str(SAND[1])]
@@ -332,7 +333,7 @@ def look(parts):
 def main(*args):
     record = HERE / "sand.json"
     found = json.loads(record.read_text()) if record.exists() else {}
-    when, path = ("next", pathlib.Path(args[1])) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
+    when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     parts = helmet.read_glb(path, pack=True)[1]
     found[when] = json.loads(json.dumps(look(parts)))
     found["test"] = {**doses(), "wear_um": wear(), "grains": json.loads(json.dumps(grains())), "film_torn_by": {str(d): [round(tears(d, s), 2) for s in reversed(FILM[2])] for d in SAND[1:]}}
@@ -351,9 +352,9 @@ def main(*args):
     print("  a grain in the focus ring's way:", found["test"]["grains"])
     print("  a grain on the film, share of the work that tears it:", found["test"]["film_torn_by"])
     record.write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
-    if when == "next":
-        draw((("Today", helmet.read_glb(ROOT / "docs/viewer/goggle.glb")[1], ("Behind the ring that one turns to focus is a slit. It opens and", f"closes. One grain of {SAND[1]} mm in it stops the eyepiece here.")),
-              ("The model's next version", parts, ("The eyecup is the ring that one turns, and its lip lies on the", "pod body at every setting. No grain gets in."))), found["today"]["focus"]["stopped_at"])
+    if when == BEFORE:
+        draw(((BEFORE, parts, ("Behind the ring that one turns to focus is a slit. It opens and", f"closes. One grain of {SAND[1]} mm in it stops the eyepiece here.")),
+              (NOW, helmet.read_glb(ROOT / "docs/viewer/goggle.glb")[1], ("The eyecup is the ring that one turns, and its lip lies on the", "pod body at every setting. No grain gets in."))), found[BEFORE]["focus"]["stopped_at"])
 
 
 def test():

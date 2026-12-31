@@ -2,7 +2,7 @@
 """Does every O-ring touch metal all the way round? And which joints and which bare metal does water creep to, past everything that is no seal?
 
     python3 mechanical/strength/water.py                    # water.json beside this file; a minute
-    python3 mechanical/strength/water.py --next OTHER.glb   # the same for the 3D file of the model's next version, and docs/assets/img/rings-all-round.svg with both
+    python3 mechanical/strength/water.py --before OLDER.glb   # the same for the 3D file of the version before, and docs/assets/img/rings-all-round.svg with both
     python3 mechanical/strength/water.py --rings [OTHER.glb]    # only the rings, printed; ten seconds
 
 Two parts that are only screwed together are no seal: salt water creeps along the thread, under the screw's head and between the faces. What holds it is rubber and glue, and
@@ -27,6 +27,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "mechanical/helmet"))
 import helmet  # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 CELL = 0.15                             # mm
 NEAR = 0.06                             # mm: an O-ring is drawn squeezed, a hair off what it is pressed on. Farther away it doesn't touch
@@ -36,8 +37,9 @@ RUBBER = ("O-ring", "Pod cable boot", "Pod cable seal", "Umbrella valve", "Key",
 NOT_RUBBER = ("Key plate",)
 # Pairs of parts with glue or sealant between them; "" stands for whatever is beside the first. A sealing screw brings its own ring under its head
 GLUED = (("Cover glass", "Lens cell"), ("Cover glass", "Eyepiece front ring"), ("Flood light window", "Sensor housing"), ("Spot lens", "Spot light barrel"), ("Spot lens", "Sensor housing"),
-         ("Spot light barrel", "Sensor housing"), ("Battery socket", "Mount bridge"), ("Battery socket", "Battery tray"), ("Sealing screw", ""))
-GLUED_NEXT = (("Camera window, ", "Camera window cap"), ("Thermal window, ", "Thermal window ring"))
+         ("Spot light barrel", "Sensor housing"), ("Battery socket", "Mount bridge"), ("Battery socket", "Battery tray"), ("Sealing screw", ""),
+         ("Camera window, ", "Camera window cap"), ("Thermal window, ", "Thermal window ring"))
+LOOSE = GLUED[-2:]                      # not glued in the version before
 # Left out: wires and flat cables, which the 3D file only shows coarsely, and a wire cloth, which it shows as a closed sheet
 COARSE = ("Screen, lit", "Battery cable", "Light wires", "Battery wire", "Camera flex", "Flat cable", "Board C", "Wire cloth")
 # What is filled at one time, and a box in it where the electronics are: does the water get there?
@@ -263,7 +265,7 @@ def creep(path, unit, glued):
 
 # ---------------------------------------------------------------- the picture
 def draw(both):
-    """The two rings that didn't touch all the way round, cut through along the ring: today, and the same places in the next version."""
+    """The two rings that didn't touch all the way round, cut through along the ring: in the version before, and the same places today."""
     INK, SOFTER, METAL, OTHER, REST, MISSED = "#191919", "#666666", "#c7ccd3", "#a9cbf3", "#eeeeee", "#f47230"
     wide, high, gap, out = 470, 236, 100, []
     # the ring, what it seals against, what carries it; the place; the middle of the view and px for one millimetre; the names in the picture and where they stand
@@ -312,11 +314,11 @@ def draw(both):
 
 def main(*args):
     path = pathlib.Path(args[-1]) if args and args[-1].endswith(".glb") else ROOT / "docs/viewer/goggle.glb"
-    when = "next" if args[:1] == ("--next",) else "today"
+    when = BEFORE if args[:1] == ("--before",) else NOW
     record = HERE / "water.json"
     found = json.loads(record.read_text()) if record.exists() else {}
     with concurrent.futures.ProcessPoolExecutor(3, multiprocessing.get_context("spawn")) as pool:           # manifold3d hangs in a forked process
-        units = {} if "--rings" in args else {unit: pool.submit(creep, path, unit, GLUED + (GLUED_NEXT if when == "next" else ())) for unit in UNITS}
+        units = {} if "--rings" in args else {unit: pool.submit(creep, path, unit, GLUED if when == NOW else GLUED[:-len(LOOSE)]) for unit in UNITS}
         found[when] = {"rings": rings(helmet.read_glb(path, pack=True)[1])}
         for row in found[when]["rings"]:
             print(f"{row['unit']:12} {row['ring']:34} between two {row['between']}, touches on {100 * row['touches']:5.1f} % of its length"
@@ -330,12 +332,12 @@ def main(*args):
             for a, b, size in q["creeps between"]:
                 print(f"    {size:5d} mm2 between {a} and {b}")
     if units:
-        record.write_text(json.dumps({version: found[version] for version in ("today", "next") if version in found}, indent=1) + "\n", encoding="utf-8")
-    if when == "next":
-        draw((("today", helmet.read_glb(ROOT / "docs/viewer/goggle.glb")[1],
+        record.write_text(json.dumps({version: found[version] for version in (BEFORE, NOW) if version in found}, indent=1) + "\n", encoding="utf-8")
+    if when == BEFORE:
+        draw(((BEFORE, helmet.read_glb(path)[1],
                (("Orange: the camera bays' sharper corners cut 0.4 mm into the wall,", "and the ring has nothing to press on. All four corners are like this."),
                 ("Orange: the slot for the battery's wires comes up under the ring.", "It has no wall there on a fifth of its length."))),
-              ("next version", helmet.read_glb(path)[1],
+              (NOW, helmet.read_glb(ROOT / "docs/viewer/goggle.glb")[1],
                (("One corner for the bay and for the seal.", "The ring touches all the way round."),
                 ("The slot ends before the ring.", "The ring touches all the way round.")))))
 

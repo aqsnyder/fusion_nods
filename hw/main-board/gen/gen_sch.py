@@ -329,9 +329,10 @@ def test_sheet(page):
         g.put(ref, x + 1.5, y, fields='right', value=False)
         g.net_at((x, y), net, 'left')
     g.block(8, 52, 160, 72, 'MOUNTING')
-    for i in range(1, 7):
+    for i in range(1, 8):
         g.new('H%d' % i)
-        g.put('H%d' % i, 15 + 11 * i, 62, fields='below')
+        g.gnd(g.pin(g.put('H%d' % i, 15 + 10 * i, 62, fields='above'), '1'))
+    for i in range(1, 7):
         g.new('FID%d' % i)
         g.put('FID%d' % i, 85 + 11 * i, 62, fields='below')
     return g

@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T21:21:03Z",
+ "generated": "2026-12-26T01:42:31Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9",
+  "sha256": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -7320,7 +7320,7 @@
      "n": 2,
      "layer": "In4.Cu",
      "width_mm": 0.09,
-     "length_mm": 5.42,
+     "length_mm": 5.52,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -7502,7 +7502,7 @@
      "n": 9,
      "layer": "In4.Cu",
      "width_mm": 0.09,
-     "length_mm": 1.55,
+     "length_mm": 1.44,
      "planes": [
       {
        "layer": "In3.Cu",
@@ -10064,8 +10064,8 @@
   }
  ],
  "impedance_since": {
-  "record": "2026-12-25T21:18:46Z",
-  "board_changed": false,
+  "record": "2026-12-26T01:11:27Z",
+  "board_changed": true,
   "impedance": [
    {
     "name": "Camera L, clock",

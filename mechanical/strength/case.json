@@ -1,5 +1,5 @@
 {
- "today": {
+ "v0.14": {
   "case": "Nanuk T20",
   "falls": 26,
   "from m": 1.22,
@@ -75,7 +75,7 @@
       126
      ]
     },
-    "pods' carrier, of what stretches it": 0.64,
+    "pods' carrier, of what stretches it": 0.63,
     "mount's screws, of what stretches them": 0.33,
     "thermal core, of its maker's tests": 0.73,
     "cells, of the UN's test": 1.54
@@ -305,7 +305,7 @@
       132
      ]
     },
-    "pods' carrier, of what stretches it": 0.78,
+    "pods' carrier, of what stretches it": 0.77,
     "mount's screws, of what stretches them": 0.46,
     "thermal core, of its maker's tests": 0.82,
     "cells, of the UN's test": 1.48
@@ -506,7 +506,7 @@
    ]
   }
  },
- "next": {
+ "v0.15": {
   "case": "Nanuk T20",
   "falls": 26,
   "from m": 1.22,
@@ -514,9 +514,9 @@
    "-40": {
     "goggle": {
      "most g": 128,
-     "half of the falls below": 105,
+     "half of the falls below": 104,
      "worst on": "back",
-     "room left mm": 21.2,
+     "room left mm": 21.1,
      "turns by, degrees": 16,
      "each": [
       111,
@@ -531,7 +531,7 @@
       106,
       99,
       106,
-      100,
+      99,
       108,
       111,
       95,
@@ -568,21 +568,21 @@
       143,
       128,
       125,
-      146,
+      145,
       143,
-      115,
+      114,
       130,
-      155,
-      135,
+      154,
+      134,
       126,
       117,
       158,
-      135,
+      134,
       152,
       125
      ]
     },
-    "pods' carrier, of what stretches it": 0.19,
+    "pods' carrier, of what stretches it": 0.18,
     "mount's screws, of what stretches them": 0.07,
     "thermal core, of its maker's tests": 0.73,
     "cells, of the UN's test": 1.56
@@ -592,7 +592,7 @@
      "most g": 106,
      "half of the falls below": 60,
      "worst on": "front",
-     "room left mm": 11.3,
+     "room left mm": 11.2,
      "turns by, degrees": 23,
      "each": [
       73,
@@ -615,12 +615,12 @@
       54,
       57,
       55,
+      55,
       56,
-      56,
-      51,
+      52,
       53,
       50,
-      51
+      50
      ]
     },
     "pack": {
@@ -646,7 +646,7 @@
       60,
       66,
       54,
-      59,
+      60,
       59,
       66,
       62,
@@ -661,21 +661,21 @@
     "pods' carrier, of what stretches it": 0.13,
     "mount's screws, of what stretches them": 0.05,
     "thermal core, of its maker's tests": 0.43,
-    "cells, of the UN's test": 0.81
+    "cells, of the UN's test": 0.8
    },
    "60": {
     "goggle": {
-     "most g": 103,
+     "most g": 102,
      "half of the falls below": 58,
      "worst on": "front",
      "room left mm": 7.3,
-     "turns by, degrees": 28,
+     "turns by, degrees": 29,
      "each": [
       73,
-      103,
+      102,
       72,
       94,
-      87,
+      88,
       88,
       56,
       51,
@@ -688,12 +688,12 @@
       64,
       58,
       60,
-      61,
+      60,
       49,
-      52,
+      51,
       48,
       52,
-      50,
+      51,
       52,
       48,
       51
@@ -722,7 +722,7 @@
       52,
       73,
       65,
-      55,
+      56,
       70,
       51,
       44,
@@ -747,19 +747,19 @@
      "half of the falls below": 120,
      "worst on": "back",
      "room left mm": 18.7,
-     "turns by, degrees": 17,
+     "turns by, degrees": 18,
      "each": [
       144,
       119,
-      131,
+      132,
       143,
       166,
       108,
       134,
-      124,
+      123,
       125,
       128,
-      117,
+      116,
       114,
       120,
       121,
@@ -767,13 +767,13 @@
       113,
       112,
       120,
-      111,
+      110,
       121,
       113,
       120,
       115,
       126,
-      117,
+      116,
       121
      ]
     },
@@ -787,14 +787,14 @@
       120,
       202,
       167,
-      123,
+      122,
       177,
       120,
       153,
       138,
       129,
       139,
-      177,
+      178,
       166,
       160,
       152,
@@ -806,20 +806,20 @@
       162,
       146,
       140,
-      174,
+      173,
       158,
       156,
       136
      ]
     },
-    "pods' carrier, of what stretches it": 0.23,
+    "pods' carrier, of what stretches it": 0.22,
     "mount's screws, of what stretches them": 0.1,
     "thermal core, of its maker's tests": 0.81,
     "cells, of the UN's test": 1.5
    },
    "23": {
     "goggle": {
-     "most g": 144,
+     "most g": 145,
      "half of the falls below": 76,
      "worst on": "back",
      "room left mm": 8.4,
@@ -829,26 +829,26 @@
       128,
       82,
       139,
-      144,
+      145,
       113,
       84,
       78,
-      84,
+      83,
       87,
       71,
       93,
       71,
       100,
       72,
-      72,
+      73,
       77,
       69,
-      70,
+      69,
       72,
       70,
       74,
       61,
-      63,
+      62,
       62,
       63
      ]
@@ -864,20 +864,20 @@
       176,
       156,
       82,
-      156,
+      155,
       156,
       72,
       74,
       62,
       68,
       109,
-      85,
+      84,
       102,
       76,
-      99,
+      100,
       91,
       79,
-      95,
+      96,
       77,
       70,
       71,
@@ -888,7 +888,7 @@
       71
      ]
     },
-    "pods' carrier, of what stretches it": 0.18,
+    "pods' carrier, of what stretches it": 0.17,
     "mount's screws, of what stretches them": 0.09,
     "thermal core, of its maker's tests": 0.63,
     "cells, of the UN's test": 1.22
@@ -896,15 +896,15 @@
    "60": {
     "goggle": {
      "most g": 155,
-     "half of the falls below": 79,
+     "half of the falls below": 78,
      "worst on": "back",
-     "room left mm": 4.8,
-     "turns by, degrees": 36,
+     "room left mm": 4.7,
+     "turns by, degrees": 37,
      "each": [
       127,
       120,
-      83,
-      131,
+      82,
+      130,
       155,
       132,
       85,
@@ -925,7 +925,7 @@
       70,
       59,
       61,
-      57,
+      58,
       63
      ]
     },
@@ -982,22 +982,22 @@
     6.0
    ],
    "foam 20 % softer": [
-    172,
+    173,
     226,
     2.7
    ],
    "2 mm of play all round": [
-    167,
+    168,
     204,
     2.6
    ],
    "without the cable's plugs": [
     161,
-    202,
+    201,
     4.0
    ],
    "every hole cut 2 mm wider": [
-    171,
+    172,
     243,
     2.7
    ],

@@ -274,13 +274,39 @@ def bga(lib, name, half, pad, copper):
 
 
 def post_hole():
-    """KiCad's M2 hole with a courtyard as wide as the housing's posts, 4.4 mm."""
-    name = 'MountingHole_2.2mm_M2'
-    t = open(os.path.join(M.SHARE, 'footprints', 'MountingHole.pretty', name + '.kicad_mod'), encoding='utf-8').read()
-    assert t.count('(end 2.45 0)') == 1
-    t = t.replace('(end 2.45 0)', '(end 2.2 0)').replace('"%s"' % name, '"%s_Post4.4mm"' % name, 1)
-    with open(os.path.join(M.LIB, 'lib_fp', 'fn_mechanicals_misc.pretty', name + '_Post4.4mm.kicad_mod'), 'w', encoding='utf-8', newline='\n') as f:
+    """KiCad's M2 hole with a bare ground ring on both faces, 2.7 to 4.0 mm wide, for the metal that clamps the board there. The hole itself stays without
+    copper: a plated one would have to be 0.3 mm from every line inside, and they pass at 0.25. The courtyard is as wide as the housing's posts, 4.4 mm."""
+    stock, name = 'MountingHole_2.2mm_M2', 'MountingHole_2.2mm_M2_Ring4.0mm_Post4.4mm'
+    t = open(os.path.join(M.SHARE, 'footprints', 'MountingHole.pretty', stock + '.kicad_mod'), encoding='utf-8').read()
+    ring = '''	(pad "1" connect custom
+		(at 1.675 0)
+		(size 0.5 0.5)
+		(layers "%s.Cu" "%s.Mask")
+		(solder_mask_margin 0.08)
+		(clearance 0.18)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_circle
+				(center -1.675 0)
+				(end 0 0)
+				(width 0.65)
+				(fill no)
+			)
+		)
+	)
+'''
+    for a, b, n in (('"%s"' % stock, '"%s"' % name, 2), ('(end 2.45 0)', '(end 2.2 0)', 1), ('M2, no annular, ', 'M2, a bare ring on both faces, ', 1),
+                    ('(attr exclude_from_pos_files exclude_from_bom)', '(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)', 1),     # ring and hole share an opening
+                    ('\t\t(layers "*.Cu" "*.Mask")\n\t)\n', '\t\t(layers "*.Cu" "*.Mask")\n\t\t(solder_mask_margin 0.3)\n\t)\n' + ring % ('F', 'F') + ring % ('B', 'B'), 1)):
+        assert t.count(a) == n, (a, t.count(a))
+        t = t.replace(a, b)
+    with open(os.path.join(M.LIB, 'lib_fp', 'fn_mechanicals_misc.pretty', name + '.kicad_mod'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(t)
+    print('footprint fn_mechanicals_misc:%s' % name)
 
 
 def main():

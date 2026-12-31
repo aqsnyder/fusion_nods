@@ -1,5 +1,5 @@
 {
- "today": {
+ "v0.14": {
   "Pod cover": {
    "ring": "FN-344",
    "count": 2,
@@ -37,13 +37,13 @@
     0.935
    ],
    "squeezed_percent": [
-    34.2,
-    18.6,
+    34.5,
+    18.8,
     -3.8
    ],
    "push_N_mm": [
-    1.92,
-    0.55,
+    1.96,
+    0.56,
     0.0
    ],
    "filled_percent": [
@@ -64,12 +64,12 @@
     0.935
    ],
    "squeezed_percent": [
-    33.8,
-    18.9,
+    34.1,
+    19.0,
     -3.2
    ],
    "push_N_mm": [
-    1.87,
+    1.91,
     0.57,
     0.0
    ],
@@ -118,12 +118,12 @@
     0.935
    ],
    "squeezed_percent": [
-    28.8,
-    16.3,
+    29.1,
+    16.4,
     -4.2
    ],
    "push_N_mm": [
-    1.29,
+    1.31,
     0.45,
     0.0
    ],
@@ -280,13 +280,13 @@
    "later_mm": -0.149
   }
  },
- "today_by_chance": {
+ "v0.14_by_chance": {
   "no_touch_percent": 1.15,
   "under_5_percent": 34.7,
   "under_10_percent": 90.9,
   "median_percent": 6.2
  },
- "next": {
+ "v0.15": {
   "Pod cover": {
    "ring": "FN-344",
    "count": 2,
@@ -324,13 +324,13 @@
     0.825
    ],
    "squeezed_percent": [
-    36.4,
-    24.8,
-    7.9
+    36.7,
+    25.0,
+    8.0
    ],
    "push_N_mm": [
-    2.26,
-    0.89,
+    2.32,
+    0.9,
     0.14
    ],
    "filled_percent": [
@@ -351,14 +351,14 @@
     0.825
    ],
    "squeezed_percent": [
-    35.9,
-    24.9,
+    36.2,
+    25.1,
     8.5
    ],
    "push_N_mm": [
-    2.2,
-    0.9,
-    0.15
+    2.25,
+    0.92,
+    0.16
    ],
    "filled_percent": [
     100,
@@ -405,13 +405,13 @@
     0.825
    ],
    "squeezed_percent": [
-    30.6,
-    21.5,
+    30.8,
+    21.6,
     7.2
    ],
    "push_N_mm": [
-    1.46,
-    0.69,
+    1.49,
+    0.7,
     0.12
    ],
    "filled_percent": [
@@ -636,7 +636,7 @@
    "later_mm": 0.033
   }
  },
- "next_by_chance": {
+ "v0.15_by_chance": {
   "no_touch_percent": 0.0,
   "under_5_percent": 0.0,
   "under_10_percent": 0.0,
@@ -644,9 +644,9 @@
  },
  "wall_mm_for_1_N_mm": {
   "Pod cover": 0.018,
-  "Rear cover": 0.016,
-  "Bottom cover": 0.021,
+  "Rear cover": 0.014,
+  "Bottom cover": 0.019,
   "Button lid": 0.008,
-  "Battery lid": 0.066
+  "Battery lid": 0.063
  }
 }

@@ -87,7 +87,7 @@ table.results { font-size: 7.5pt; line-height: 1.3; } table.results td { padding
 table.results .kind th { padding-top: 0.08in; font-size: 7.9pt; } table.results tr:first-child th { padding-top: 0; } table.results .kind { break-after: avoid; }
 table.results td:last-child { color: var(--low); font-weight: 600; text-align: right; }
 table.parts td:first-child, table.verdict td:last-child, table td .id { white-space: nowrap; }
-table.metal th, table.metal td:nth-child(-n+3) { white-space: nowrap; }
+table.metal th, table.metal td:nth-child(-n+3) { white-space: nowrap; } table.metal td, table.metal th { padding-top: 0.015in; padding-bottom: 0.015in; }
 table.states td:first-child, table.stand td:nth-child(5) { white-space: nowrap; } table.states th:nth-child(2) { width: 34%; }
 table.stand th:nth-child(4) { width: 31%; } table.stand th:nth-child(6) { width: 33%; } table.stand th:nth-child(7) { width: 20%; }
 table.glues th:nth-child(1) { width: 43%; } table.glues th:nth-child(2) { width: 18%; }

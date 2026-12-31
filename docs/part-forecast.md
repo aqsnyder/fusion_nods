@@ -8,7 +8,7 @@ nav_order: 15.5
 Can every part still be bought, and for how long? Nothing that its maker has ended goes into the goggle (D-62). Aaron, 2026-12-23:
 "I would rather not order something that is discontinued. we should be mindful of or component forecasting."
 
-All 149 part numbers on the boards were read on 2026-12-23, those that came later when they came, for the quantities of one goggle and the bench adapter: at DigiKey, and most
+All 148 part numbers on the boards were read on 2026-12-23, those that came later when they came, for the quantities of one goggle and the bench adapter: at DigiKey, and most
 capacitors at LCSC. Stock, price, lead time and state of each one are in
 [`order/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/order/parts.csv). Nothing was ordered. The screen adapter for the bench, drawn the day after, needs no other part numbers.
 
@@ -30,7 +30,7 @@ parts on the right. Except for the battery connector and the shunt they sit on t
 | Murata GRM155R61A105KE15D, 1 µF 0402 | **Discontinued** | [GRM155Z71A105KE01D](https://www.lcsc.com/product-detail/C528974.html), X7R | 25,580 at LCSC |
 | Murata GRM188R61A475KE15D, 4.7 µF 0603 | **Discontinued** | [GRM188Z71A475KE15D](https://www.lcsc.com/product-detail/C913474.html), X7R | 41,565 at LCSC |
 | Murata GRM188R71E105KA12D, 1 µF 25 V 0603 | **Discontinued** | [KEMET C0603C105K3RACTU](https://www.digikey.com/en/products/detail/kemet/C0603C105K3RACTU/3317410), X7R | 674,543 at DigiKey |
-| Murata GRM31CR61E226KE15L, 22 µF 25 V 1206 | **Discontinued** | [GRM31CC81E226KE11L](https://www.lcsc.com/product-detail/C521069.html), X6S | 7,169 at LCSC |
+| Murata GRM31CR61E226KE15L, 22 µF 25 V 1206 | **Discontinued** | [GRM21BC81C226ME44L](https://www.lcsc.com/product-detail/C258782.html), 16 V, X6S, 0805: shorter, for a fall (D-117), and more of them | 70,260 at LCSC |
 | ams OSRAM SFH 4715B, order code Q65113A9877 | **Last orders on 15 April 2027** | [The same light under code Q65115A4813](https://ams-osram.com/products/leds/ir-leds/osram-oslon-black-sfh-4715b), in full production | Not found at a shop yet; 3,438 of the old code |
 | Murata NCP15XH103F03RC, thermistor | Not for new designs | [NCU15XH103F60RC](https://www.digikey.com/en/products/detail/murata-electronics/NCU15XH103F60RC/9686714), its follow-up | 33,727 at DigiKey |
 | Stackpole CSS1206FT3L00, 3 mΩ | None before June 2027 | [Vishay WSLP12063L000FEA](https://www.digikey.com/en/products/detail/vishay-dale/WSLP12063L000FEA/9758363) | 11,985 at DigiKey |

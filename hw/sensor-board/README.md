@@ -139,6 +139,6 @@ its dark current doubles every 5 °C ([what that costs at night](https://aqsnyde
   cost and how many there are stands in [the order list](../../order/README.md).
 - [ ] U3 and U4 against TI's own CAD file. U2 was compared on 2026-12-22 and matches in pads and pins. TI's files may not be
   published, so the footprints here stay our own drawings; the results of all boards go into `hw/lib/CHECKED.md`.
-- [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights. U1's is 2.0 mm high and the real sensor 2.62 ±0.2 mm, so the camera cell needs a deeper room for it
-  ([next version of the model](../../mechanical/ONSHAPE.md#left-for-the-next-version)).
+- [ ] The 3D bodies of U1, U3 and U4 are plain stand-in blocks: check the fit with the real heights. The camera cell in the housing's model has 3.2 mm of room
+  for U1, which is 2.62 ±0.2 mm high.
 - [ ] Finish and colours in `fab-rules.toml` (ENIG, matte black mask) are proposals.

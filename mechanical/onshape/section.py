@@ -18,9 +18,9 @@ FROM = {"eye": -9.25, "core": 36}                               # where each hal
 STEEL, METAL, PLATE, GLASS, FLEX, RUBBER = "#7d828a", "#c3c9d2", "#dde1e7", "#a9cbe0", "#e0a030", "#4b4d52"
 COLOURS = [("O-ring", RUBBER), ("shoe", "#5b5e66"), ("Mount bridge", PLATE), ("window ring", PLATE), ("window cap", PLATE), ("window", GLASS), ("Near lens", GLASS), ("Lens flap", "#6a6d75"), ("cable boot", RUBBER), ("filling", "#d9cba6"),
            ("cable frame", PLATE), ("elbow", RUBBER), ("chamber cap", PLATE), ("Battery socket", "#8b8f98"), ("Battery plug", STEEL), ("nut of the battery", STEEL), ("Board C", FLEX), ("Board", "#3f9a5f"), ("flex connector", "#e6dcae"), ("connector", "#e6dcae"), ("DF40", "#e6dcae"),
-           ("flex", FLEX), ("tail", FLEX), ("Lens cell", PLATE), ("Field lens retaining", METAL), ("front element", GLASS), ("cover glass", GLASS), ("Low-light lens", "#8b8f98"),
+           ("flex", FLEX), ("tail", FLEX), ("Lens cell", PLATE), ("Field lens retaining", METAL), ("Eyepiece front", METAL), ("front element", GLASS), ("cover glass", GLASS), ("Low-light lens", "#8b8f98"),
            ("Lens", GLASS), ("Screen", "#4a78c0"), ("Image sensor", "#4a78c0"), ("FPGA", "#4a78c0"), ("Thermal core", "#e08a52"), ("Thermal pad", "#d58bd0"),
-           ("Eyecup", RUBBER), ("crew", STEEL), ("pin", STEEL), ("pellet", RUBBER),
+           ("Eyecup", RUBBER), ("crew", STEEL), ("pin", STEEL), ("pellet", RUBBER), ("Stop line", RUBBER), ("Copper braid", "#c98a5a"),
            ("housing", METAL), ("body", METAL), ("cell", PLATE), ("cover", PLATE), ("carrier", PLATE), ("ring", PLATE)]
 # text, the point it names, where the text goes: (ahead of the eye, up)
 NOTES = {

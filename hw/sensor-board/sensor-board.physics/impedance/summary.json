@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T10:22:11Z",
+ "generated": "2026-12-26T13:50:07Z",
  "board": {
   "file": "sensor-board.kicad_pcb",
-  "sha256": "d1f33faafc7b8a31c01e206688807b90f70e135c075c93babbf560757ce45392",
+  "sha256": "bbf44d21688294aabe1551b62be074581dce5f620d2cd8d89d550d23c396fdec",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
@@ -3294,7 +3294,7 @@
   }
  ],
  "impedance_since": {
-  "record": "2026-12-26T08:56:30Z",
+  "record": "2026-12-26T10:22:11Z",
   "board_changed": true,
   "impedance": [
    {

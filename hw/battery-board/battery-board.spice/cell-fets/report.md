@@ -4,7 +4,7 @@
 
 Placeholder models: F1 (0451005.MRL): fuse, cells and wires: 40 mohm and 400 nH; TP1 (+PACK): a 10 mohm short circuit from tshort on; U2 (BQ28Z610DRZR-R1): the gauge's gate drivers only, switched off at toff. Results that depend on these parts are estimates until the maker's models replace them.
 
-20 parts of `battery-board.kicad_sch` simulated in ngspice 44.2. Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
+21 parts of `battery-board.kicad_sch` simulated in ngspice 44.2. Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
 
 ![The schematic sheets the circuit was cut from, plotted by kicad-cli](schematic.png)
 
@@ -16,9 +16,9 @@ Placeholder models: F1 (0451005.MRL): fuse, cells and wires: 40 mohm and 400 nH;
 |---|---|---|---|---|---|
 | Short circuit | lowest at `+PACK` from 0.0003 s to 0.00034 s | 8.38 V | at least 8.2 | same | ✓ |
 | Short circuit | highest at `/Cells and protection/+FUSED` from 0.00035 s | 17.4 V | at most 24 | same | ✓ |
-| Short circuit | highest at `+PACK` from 0.00058 s | 12.8 pV | at most 0.1 | same | ✓ |
+| Short circuit | highest at `+PACK` from 0.00058 s | 10.5 pV | at most 0.1 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 08:22 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-26 01:40 UTC (the schematic changed since).
 
 ## Short circuit
 
@@ -32,13 +32,13 @@ A transient run from 0 to 600 µs.
 |---|---|---|---|
 | lowest at `+PACK` from 0.0003 s to 0.00034 s | 8.38 V | at least 8.2 | ✓ |
 | highest at `/Cells and protection/+FUSED` from 0.00035 s | 17.4 V | at most 24 | ✓ |
-| highest at `+PACK` from 0.00058 s | 12.8 pV | at most 0.1 | ✓ |
+| highest at `+PACK` from 0.00058 s | 10.5 pV | at most 0.1 | ✓ |
 
 ## The circuit
 
 |  |  |
 |---|---|
-| Parts simulated | 20 |
+| Parts simulated | 21 |
 | Left out | none |
 | Sheets | – |
 | Nets held by sources | `+CELL` = 8.4, `CELL_NEG` = 0, `CELL_MID` = 4.2 |
@@ -47,7 +47,7 @@ A transient run from 0 to 600 µs.
 
 | Part | Value | Part number | Model | In the run |
 |---|---|---|---|---|
-| C10 | 22u 25V | GRM31CC81E226KE11L | built in | simulated |
+| C10 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C14 | 100n | GRM155R71C104KA88D | built in | simulated |
 | C15 | 100n | GRM155R71C104KA88D | built in | simulated |
 | C16 | 100n | GRM155R71C104KA88D | built in | simulated |
@@ -55,6 +55,7 @@ A transient run from 0 to 600 µs.
 | C20 | 100n | GRM155R71C104KA88D | built in | simulated |
 | C22 | 2u2 25V | GRM188Z71E225KE43D | built in | simulated |
 | C23 | 1u 25V | C0603C105K3RACTU | built in | simulated |
+| C26 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | F1 | 5A | 0451005.MRL | `CELLPATH` from `inline`; PLACEHOLDER: fuse, cells and wires: 40 mohm and 400 nH | simulated |
 | Q1 | CSD17577Q3A | CSD17577Q3A | `CSD17577Q3A` from `ti/CSD17577Q3A.lib` (PSpice) | simulated |
 | Q2 | CSD17577Q3A | CSD17577Q3A | `CSD17577Q3A` from `ti/CSD17577Q3A.lib` (PSpice) | simulated |
@@ -73,14 +74,14 @@ A transient run from 0 to 600 µs.
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `93d529d42119b653…` |
-| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `af00d5f78c78fd90…` |
+| Schematic commit | `1fa86563bc9d`, plus uncommitted changes |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `508355bba8f1b426…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 20:57 UTC |
+| Run at | 2026-12-26 13:20 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

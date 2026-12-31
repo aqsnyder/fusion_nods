@@ -14,6 +14,7 @@ import fnmatch
 import json
 import multiprocessing
 import pathlib
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -28,8 +29,9 @@ import seal                                                 # noqa: E402
 
 WATER, HOLD = 0.2, -0.0825  # MPa on the outside: 20 m of sea water; and 18.8 kPa in an aircraft's hold at 12,192 m, with 101.3 kPa left inside
 G = 9.81e-3                 # N, the weight of a gram
-KNOCK, CRASH = 500, 75      # g on a pod's own mass in a fall; and on the whole goggle at the mount (MIL-STD-810H, 516.8, crash hazard)
-SLOT = False                # whether a pod's rear pin lies in a slot along the line to the front pin (D-137), as in the model's next version
+KNOCK, CRASH = 500, 75      # g on a pod's own mass, or a battery cell's, in a fall; and on the whole goggle at the mount (MIL-STD-810H, 516.8, crash hazard)
+SLOT = True                 # whether a pod's rear pin lies in a slot along the line to the front pin (D-137), and no longer in a round hole
+CELL21700 = 71 * 1.02       # g of a battery cell with its share of the strips and boards
 STUFF = {"6061-T6": (68900, 0.33, 276), "7075-T6": (71700, 0.33, 503)}      # modulus, Poisson's ratio, yield stress, MPa
 BOLTED = "Pod carrier", "Dovetail", "Shoe screw", "Lens flap", "Near lens", "Shoulder screw", "Spring, holds"      # outside the seals: water gets between them and the housing
 CELL, BALL = 0.3, 0.45      # mm: the cells the unit is drawn in, and the ball's radius
@@ -44,7 +46,7 @@ PARTS = {   # number, unit, name, material, size of the elements; neighbours tha
     "mount bridge": ("FN-126", "head", "Mount bridge", "7075-T6", 1.3, [["Battery socket*", "Ring nut*", "Battery plug*"], ["Socket chamber cap"]], ["Sensor housing"]),      # hollow: the battery wires run through it
     "pod body": ("FN-101", "pod", "Pod body", "6061-T6", 1.3, [["Pod cover", "Pod cable*"], ["Lens*", "Cover glass*", "Field lens*", "Eyecup"]], []),
     "pod cover": ("FN-102", "pod", "Pod cover", "6061-T6", 1.0, [], ["Pod body"]),
-    "battery tray": ("FN-131", "pack", "Battery tray", "6061-T6", 1.4, [["Battery lid", "Vent cover", "Umbrella*"], ["Battery socket*", "Ring nut*", "Battery plug*"], ["Socket chamber cap"], ["Charging cap*"]], []),
+    "battery tray": ("FN-131", "pack", "Battery tray", "6061-T6", 1.4, [["Battery lid", "Vent cover", "Umbrella*"], ["Battery socket*", "Ring nut*", "Battery plug*"], ["Socket chamber cap"], ["Charging cap*"], ["Blow-out plate"]], []),
     "battery lid": ("FN-132", "pack", "Battery lid", "6061-T6", 1.3, [["Umbrella*", "Vent cover"]], ["Battery tray", "Cell *"]),
 }
 
@@ -119,14 +121,17 @@ class Beside:
 
 # ---------------------------------------------------------------- finite elements
 class Part:
-    def __init__(self, number, stuff, size):
+    def __init__(self, number, stuff, size, only=None):
+        """only: from this height to that one, for a load that the rest of the part has no share in."""
         import gmsh
         import skfem
         from skfem.models.elasticity import lame_parameters, linear_elasticity
         gmsh.initialize(["-nopopup"], interruptible=False)
         for k, v in {"General.Verbosity": 1, "Mesh.MeshSizeMax": size, "Mesh.MeshSizeMin": size * 0.35, "Mesh.MeshSizeFromCurvature": 8, "Mesh.Algorithm": 6, "Mesh.Algorithm3D": 1, "Mesh.OptimizeNetgen": 1}.items():
             gmsh.option.setNumber(k, v)
-        gmsh.model.occ.importShapes(str(ROOT / f"mechanical/parts/{number}.step"))
+        whole = gmsh.model.occ.importShapes(str(ROOT / f"mechanical/parts/{number}.step"))
+        if only:
+            gmsh.model.occ.intersect(whole, [(3, gmsh.model.occ.addBox(-200, -200, only[0], 400, 400, only[1] - only[0]))])
         gmsh.model.occ.synchronize()
         gmsh.model.mesh.generate(3)
         tags, xyz, _ = gmsh.model.mesh.getNodes()
@@ -419,10 +424,36 @@ def bridge(stuff="7075-T6", save=None):
     return out
 
 
-# ---------------------------------------------------------------- windows: round plates on their O-rings, by formula
+def cells(stuff="6061-T6", save=None):
+    """Tray and lid when the pack is stopped on one of its ends and its four cells want to go on: the ledges of both bear them there, half of each cell's load each."""
+    axes = [(-33.6, 7.95), (-11.35, 12.15), (11.35, 12.15), (33.6, 7.95)]                                                     # of the cells: x, ahead
+    screws = [(48.2, -16), (-48.2, -16), (48.2, 38), (-48.2, 38), (22, -49.4), (-33, -49.4), (0, 49.4)]                       # of the lid: x, up
+    out = []
+    for name in ("battery tray", "battery lid"):
+        number, called = PARTS[name][0], PARTS[name][2]
+        for end, way, ledge, only in (("lower", -1, -27.67, (-60, -6)), ("upper", 1, 43.82, (24, 60))):
+            part = Part(number, stuff, 1.6, only)
+            at, n = part.middle * [1, -1, 1], part.normal * [1, -1, 1]                  # x, ahead, up
+            t = np.zeros((len(part.area), 3))
+            for x, f in axes:
+                on = (n[:, 2] * way < -0.95) & (abs(at[:, 2] - ledge) < 0.1) & (np.hypot(at[:, 0] - x, at[:, 1] - f) < 10.6)
+                t[on, 2] = way * KNOCK * G * CELL21700 / 2 / part.area[on].sum()
+            rest, hold = (n[:, 2] * way > 0.95) & (abs(at[:, 2] - (50 if way > 0 else -47)) < 0.03), None                     # the end that hits the ground, above the frame round the blow-out plates
+            if name == "battery lid":                       # it rests with its flange on the tray, with its rim against the tray's opening, and is held by its screws
+                rest |= (n[:, 1] < -0.95) & (abs(at[:, 1] - 16) < 0.03) | (n[:, 2] * way > 0.95) & (abs(at[:, 2] - way * 45.75) < 0.03)
+                hold = np.flatnonzero((n[:, 1] > 0.9) & (abs(at[:, 1] - 18.4) < 0.05) & (np.min([np.hypot(at[:, 0] - x, at[:, 2] - z) for x, z in screws], 0) < 2.05))
+            u = part.solve(part.load(t), support=np.flatnonzero(rest), hold=hold, lifts=False)
+            o = summary(part, u, called, f"{KNOCK} g on the cells, {end} end") | {"part": number, "stuff": stuff}
+            o["holds"] = int(round(KNOCK * part.limit / o["stress"], -2))
+            out.append(o)
+            print(f"    {end} end: {o['stress']:6.1f} MPa, yields at {o['holds']} g, moves {o['moves']} mm", flush=True)
+    return out
+
+
+# ---------------------------------------------------------------- windows: round plates on an O-ring or a ledge, by formula
 WINDOWS = [  # name, part, material, radius of the support, thickness, mm; modulus, Poisson's ratio, stress it may carry for good (a third to a fifth of its breaking stress), MPa
     ("Thermal window", "FN-352", "germanium", 11.4, 3.0, 102700, 0.28, 25),
-    ("Camera window", "FN-346", "sapphire", 9.6, 1.0, 335000, 0.27, 100),
+    ("Camera window", "FN-346", "sapphire", 9.4, 1.0, 335000, 0.27, 100),
     ("Flood light window", "FN-119", "sapphire", 2.8, 1.0, 335000, 0.27, 100),
 ]
 
@@ -434,6 +465,27 @@ def windows():
         w = 3 * (1 - nu) * (5 + nu) / 16 * WATER * r ** 4 / E_ / t ** 3
         out.append({"case": name, "load": f"{WATER * 100:.0f} m under water", "stress": round(s, 1), "yield": may, "times": round(may / s, 1), "moves": round(w, 4), "part": number, "stuff": stuff})
         print(f"{name}: {s:.1f} MPa, {may / s:.1f} times below what it may carry, bows {w * 1000:.1f} micrometres")
+    return out
+
+
+# ---------------------------------------------------------------- what the air inside pushes outwards in an aircraft's hold, and what keeps it in, by formula
+SOFT = 7.1 / 10     # MPa that the silicone round a window may carry for hours: a tenth of what tears it
+
+
+def held():
+    push = lambda d: -HOLD * np.pi * d * d / 4
+    # The front pair of each eyepiece leans on the ring before it. The push twists that ring all round, as if its thread were a hinge, and its two notches are the weakest places
+    step = (HERE.parent / "parts/FN-142.step").read_text(encoding="utf-8")
+    corners = set(re.findall(r"VERTEX_POINT\s*\('[^']*',\s*#(\d+)\)", step))
+    ahead = [float(at.split(",")[1]) for n, at in re.findall(r"#(\d+)\s*=\s*CARTESIAN_POINT\s*\('[^']*',\s*\(([^)]*)\)", step) if n in corners]
+    arm, width, thick = 19.3 - (18.1 + 18.75) / 2, 19.5 - 18.7, max(ahead) - min(ahead)
+    rows = [("Eyepiece front ring", "FN-142", "7075-T6", push(37.8) * arm / (2 * np.pi) * 6 / (width * thick ** 2), 503)]
+    # Windows bonded in from the front hang on the silicone round their rim; that on the ledge behind them isn't counted
+    rows += [(name, part, "silicone", push(d) / (np.pi * d * t), SOFT) for name, part, d, t in (("Camera window", "FN-346", 20.0, 1.0), ("Flood light window", "FN-119", 6.35, 1.0))]
+    out = []
+    for name, part, stuff, s, may in rows:
+        out.append({"case": name, "load": "aircraft hold", "stress": round(s, 2 if s < 10 else 1), "yield": may, "times": round(may / s, 1), "part": part, "stuff": stuff})
+        print(f"{name}, held against the air inside: {s:.2f} MPa in the {stuff}, {may / s:.1f} times below what it may carry")
     return out
 
 
@@ -491,7 +543,7 @@ def sheet(folder, results, out):
     from matplotlib.colors import ListedColormap, Normalize
     worst = {}
     for r in results:
-        if "hold" not in r["load"]:
+        if "hold" not in r["load"] and "cells" not in r["load"]:
             worst[r["part"]] = max(worst.get(r["part"], r), r, key=lambda q: q["stress"])
     fig, axes = plt.subplots(2, 4, figsize=(15.2, 7.0), dpi=130)
     number = {k: v[0] for k, v in PARTS.items()} | {"bracket": "FN-125", "bridge": "FN-126"}
@@ -520,7 +572,7 @@ def one(job):
     name, folder = job
     global HERE
     HERE = pathlib.Path(folder)
-    if name in ("bracket", "bridge"):
+    if name in ("bracket", "bridge", "cells"):
         return globals()[name](save=name)
     import manifold3d
     cells, lo, names, out, solids = pickle.loads((HERE / f"{PARTS[name][1]}.pkl").read_bytes())
@@ -538,14 +590,14 @@ def draw_unit(job):
 
 def main(*names):
     import tempfile
-    jobs = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "pod cover", "button lid", "mount bridge", "pod body"]
+    jobs = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "cells", "pod cover", "button lid", "mount bridge", "pod body"]
     fresh = multiprocessing.get_context("spawn")
-    with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(2, max_tasks_per_child=1, mp_context=fresh) as pool:      # four at a time need more than 16 GB
+    with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(1, max_tasks_per_child=1, mp_context=fresh) as pool:      # two at a time can need more than 16 GB
         list(pool.map(draw_unit, [(k, tmp) for k in sorted({PARTS[j][1] for j in jobs if j in PARTS})]))
         results = [r for rs in pool.map(one, [(j, tmp) for j in jobs]) for r in rs]
-        results += windows()
+        results += windows() + held()
         if not names:
-            (HERE / "results.json").write_text(json.dumps({"about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good.",
+            (HERE / "results.json").write_text(json.dumps({"about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good, for silicone a tenth of what tears it.",
                                                            "mass": dict(zip(("goggle", "pods"), (round(weight("pod", "camera", "head")[0]), round(weight("pod")[0])))), "cases": results}, indent=1) + "\n")
             sheet(pathlib.Path(tmp), results, ROOT / "docs/assets/img/strength.png")
 

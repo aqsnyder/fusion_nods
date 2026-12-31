@@ -6127,7 +6127,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKQGAFE010/"
+		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKQGADE010/"
 			(at 172.72 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6138,7 +6138,7 @@
 				)
 			)
 		)
-		(property "Description" "Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 0.98 N, 500 000 cycles"
+		(property "Description" "Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 2.55 N, 100 000 cycles"
 			(at 172.72 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6149,7 +6149,7 @@
 				)
 			)
 		)
-		(property "MPN" "SKQGAFE010"
+		(property "MPN" "SKQGADE010"
 			(at 172.72 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6775,7 +6775,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKQGAFE010/"
+		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKQGADE010/"
 			(at 256.54 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6786,7 +6786,7 @@
 				)
 			)
 		)
-		(property "Description" "Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 0.98 N, 500 000 cycles"
+		(property "Description" "Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 2.55 N, 100 000 cycles"
 			(at 256.54 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6797,7 +6797,7 @@
 				)
 			)
 		)
-		(property "MPN" "SKQGAFE010"
+		(property "MPN" "SKQGADE010"
 			(at 256.54 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -7423,7 +7423,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKQGAFE010/"
+		(property "Datasheet" "https://tech.alpsalpine.com/e/products/detail/SKQGADE010/"
 			(at 340.36 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -7434,7 +7434,7 @@
 				)
 			)
 		)
-		(property "Description" "Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 0.98 N, 500 000 cycles"
+		(property "Description" "Tactile switch 5.2 x 5.2 mm, 1.5 mm high, 2.55 N, 100 000 cycles"
 			(at 340.36 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -7445,7 +7445,7 @@
 				)
 			)
 		)
-		(property "MPN" "SKQGAFE010"
+		(property "MPN" "SKQGADE010"
 			(at 340.36 144.78 0)
 			(hide yes)
 			(show_name no)

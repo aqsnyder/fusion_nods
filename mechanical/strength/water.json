@@ -1,5 +1,5 @@
 {
- "today": {
+ "v0.14": {
   "rings": [
    {
     "unit": "head",
@@ -1208,19 +1208,13 @@
    "screws and pins": 8
   }
  },
- "next": {
+ "v0.15": {
   "rings": [
    {
     "unit": "head",
-    "ring": "O-ring 20 x 1.5",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     -4.1,
-     71.8,
-     -10.7
-    ]
+    "ring": "O-ring 21 x 1, thermal window",
+    "between": "faces",
+    "touches": 1.0
    },
    {
     "unit": "head",
@@ -1229,9 +1223,39 @@
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     -42.6,
+     40.7,
      54.9,
-     -10.1
+     11.6
+    ]
+   },
+   {
+    "unit": "head",
+    "ring": "O-ring 19 x 1, mount bridge",
+    "between": "faces",
+    "touches": 1.0
+   },
+   {
+    "unit": "head",
+    "ring": "O-ring 20 x 1.5",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.04,
+    "at": [
+     0.0,
+     71.8,
+     -11.5
+    ]
+   },
+   {
+    "unit": "head",
+    "ring": "O-ring 12 x 1, socket chamber",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     -3.7,
+     106.8,
+     36.1
     ]
    },
    {
@@ -1241,8 +1265,8 @@
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     -45.6,
-     69.6,
+     45.7,
+     90.9,
      -23.4
     ]
    },
@@ -1254,74 +1278,50 @@
     "gap": 0.02,
     "at": [
      50.6,
-     84.3,
+     84.6,
+     -9.9
+    ]
+   },
+   {
+    "unit": "left camera",
+    "ring": "O-ring 20 x 1, camera window",
+    "between": "faces",
+    "touches": 1.0
+   },
+   {
+    "unit": "left camera",
+    "ring": "O-ring 21 x 1, camera in the housing",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     41.7,
+     85.2,
+     2.9
+    ]
+   },
+   {
+    "unit": "left pod",
+    "ring": "O-ring 33 x 1, lens cell",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     45.2,
+     36.2,
      -10.7
     ]
    },
    {
-    "unit": "head",
-    "ring": "O-ring 21 x 1, thermal window",
-    "between": "faces",
-    "touches": 1.0
-   },
-   {
-    "unit": "head",
-    "ring": "O-ring 12 x 1, socket chamber",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     -3.4,
-     106.8,
-     35.9
-    ]
-   },
-   {
-    "unit": "head",
-    "ring": "O-ring 19 x 1, mount bridge",
-    "between": "faces",
-    "touches": 1.0
-   },
-   {
-    "unit": "left camera",
-    "ring": "O-ring 20 x 1, camera window",
-    "between": "faces",
-    "touches": 1.0
-   },
-   {
-    "unit": "left camera",
-    "ring": "O-ring 21 x 1, camera in the housing",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     21.6,
-     85.2,
-     -5.8
-    ]
-   },
-   {
     "unit": "left pod",
     "ring": "O-ring 41 x 1, pod cover",
     "between": "walls",
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     15.6,
+     47.8,
      48.4,
-     -19.7
-    ]
-   },
-   {
-    "unit": "left pod",
-    "ring": "O-ring 33 x 1, lens cell",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     26.9,
-     36.2,
-     -16.9
+     13.0
     ]
    },
    {
@@ -1337,21 +1337,9 @@
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     -21.6,
+     -20.4,
      85.2,
-     -5.8
-    ]
-   },
-   {
-    "unit": "right pod",
-    "ring": "O-ring 41 x 1, pod cover",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     -15.6,
-     48.4,
-     -19.7
+     2.9
     ]
    },
    {
@@ -1361,9 +1349,45 @@
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     -37.1,
+     -45.2,
      36.2,
-     -16.9
+     -10.7
+    ]
+   },
+   {
+    "unit": "right pod",
+    "ring": "O-ring 41 x 1, pod cover",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     -47.8,
+     48.4,
+     13.0
+    ]
+   },
+   {
+    "unit": "pack",
+    "ring": "O-ring 26 x 1, blow-out plate",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     -5.7,
+     -225.1,
+     89.5
+    ]
+   },
+   {
+    "unit": "pack",
+    "ring": "O-ring 26 x 1, blow-out plate",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     5.7,
+     -225.1,
+     89.5
     ]
    },
    {
@@ -1373,9 +1397,21 @@
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     41.5,
+     -43.8,
      -228.0,
-     86.0
+     -1.7
+    ]
+   },
+   {
+    "unit": "pack",
+    "ring": "O-ring 12 x 1, socket chamber",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.03,
+    "at": [
+     -43.6,
+     -205.9,
+     -0.0
     ]
    },
    {
@@ -1385,87 +1421,51 @@
     "touches": 1.0,
     "gap": 0.02,
     "at": [
-     9.8,
-     -228.8,
+     15.8,
+     -222.9,
      -7.6
-    ]
-   },
-   {
-    "unit": "pack",
-    "ring": "O-ring 26 x 1, blow-out plate",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     -6.6,
-     -217.9,
-     89.5
-    ]
-   },
-   {
-    "unit": "pack",
-    "ring": "O-ring 26 x 1, blow-out plate",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     6.6,
-     -217.9,
-     89.5
-    ]
-   },
-   {
-    "unit": "pack",
-    "ring": "O-ring 12 x 1, socket chamber",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     -54.1,
-     -205.3,
-     -0.0
     ]
    }
   ],
   "Sensor head": {
    "dry": true,
    "washes": {
-    "Sensor housing": 10867,
-    "Pod carrier": 5333,
+    "Sensor housing": 10872,
+    "Pod carrier": 5334,
     "Mount bridge": 5166,
     "Bottom cover": 3254,
     "Dovetail mount shoe": 2909,
-    "Rear cover": 2877,
+    "Rear cover": 2875,
     "Battery plug, moulded elbow": 1812,
-    "Lens flap with a 1.5 mm hole": 1681,
-    "Lens flap for the near lens": 1543,
+    "Lens flap with a 1.5 mm hole": 1680,
+    "Lens flap for the near lens": 1545,
     "Button lid": 1349,
-    "Battery plug": 935,
+    "Battery plug": 936,
     "Near lens, +2.25, 20 mm": 871,
-    "Camera window cap": 1462,
-    "Pod cable, micro-coax": 851,
+    "Camera window cap": 1464,
+    "Pod cable, micro-coax": 852,
     "Eye-spacing pin, 3 mm ground": 1520,
-    "Ring nut of the battery socket": 372,
+    "Ring nut of the battery socket": 374,
     "Spring, holds the flap where it is put": 732,
-    "Shoulder screw 4 x 20, M3": 686,
+    "Shoulder screw 4 x 20, M3": 682,
     "Spot light barrel": 327,
-    "Camera nut": 640,
+    "Camera nut": 638,
     "Thermal window ring": 305,
-    "Socket chamber cap": 293,
+    "Socket chamber cap": 292,
     "Camera window, sapphire 20 x 1": 578,
-    "Thermal window, germanium 25 x 3": 272,
-    "Pod cable frame": 881,
-    "Battery socket, 4 pins": 171,
-    "Camera cell": 342,
+    "Thermal window, germanium 25 x 3": 271,
+    "Pod cable frame": 882,
+    "Battery socket, 4 pins": 174,
+    "Camera cell": 341,
     "Screw M3 x 8, cylinder head": 310,
-    "Screw M2.5 x 6, low head": 369,
-    "Shoe screw": 328,
+    "Screw M2.5 x 6, low head": 370,
+    "Shoe screw": 330,
     "Screw M2.5 x 8, countersunk": 118,
     "Spot lens, 10 mm": 59,
     "Flood light window, sapphire 6.35 x 1": 42,
     "Pod cable frame screw M1.6 x 3, countersunk, pod": 84,
     "Screw M1.6 x 3, countersunk, button lid": 75,
-    "Pod cable frame screw M1.6 x 3, countersunk, housing": 72,
+    "Pod cable frame screw M1.6 x 3, countersunk, housing": 73,
     "Screw M1.6 x 3, countersunk, rear cover": 61,
     "Sealing screw M2 x 4, rear cover": 22,
     "Dowel pin 2 x 6": 20
@@ -1477,18 +1477,18 @@
      615
     ],
     [
-     "Mount bridge",
      "Dovetail mount shoe",
+     "Mount bridge",
      537
     ],
     [
-     "Sensor housing",
      "Bottom cover",
+     "Sensor housing",
      306
     ],
     [
-     "Sensor housing",
      "Mount bridge",
+     "Sensor housing",
      239
     ],
     [
@@ -1499,17 +1499,12 @@
     [
      "Sensor housing",
      "Rear cover",
-     229
+     230
     ],
     [
      "Sensor housing",
      "Thermal window ring",
-     209
-    ],
-    [
-     "Camera cell",
-     "Camera window cap",
-     163
+     208
     ],
     [
      "Camera cell",
@@ -1517,23 +1512,23 @@
      162
     ],
     [
-     "Sensor housing",
+     "Camera cell",
+     "Camera window cap",
+     161
+    ],
+    [
      "Button lid",
-     147
+     "Sensor housing",
+     149
     ],
     [
      "Battery socket, 4 pins",
      "Battery plug",
-     129
+     128
     ],
     [
      "Camera cell",
      "Camera nut",
-     107
-    ],
-    [
-     "Lens flap for the near lens",
-     "Shoulder screw 4 x 20, M3",
      107
     ],
     [
@@ -1542,9 +1537,14 @@
      107
     ],
     [
+     "Shoulder screw 4 x 20, M3",
+     "Lens flap for the near lens",
+     107
+    ],
+    [
      "Camera cell",
      "Camera nut",
-     105
+     106
     ],
     [
      "Mount bridge",
@@ -1552,29 +1552,29 @@
      89
     ],
     [
-     "Lens flap for the near lens",
+     "Eye-spacing pin, 3 mm ground",
+     "Pod carrier",
+     67
+    ],
+    [
+     "Eye-spacing pin, 3 mm ground",
+     "Pod carrier",
+     67
+    ],
+    [
+     "Pod carrier",
+     "Eye-spacing pin, 3 mm ground",
+     67
+    ],
+    [
+     "Pod carrier",
+     "Eye-spacing pin, 3 mm ground",
+     67
+    ],
+    [
      "Near lens, +2.25, 20 mm",
-     69
-    ],
-    [
-     "Pod carrier",
-     "Eye-spacing pin, 3 mm ground",
-     67
-    ],
-    [
-     "Pod carrier",
-     "Eye-spacing pin, 3 mm ground",
-     67
-    ],
-    [
-     "Pod carrier",
-     "Eye-spacing pin, 3 mm ground",
-     67
-    ],
-    [
-     "Pod carrier",
-     "Eye-spacing pin, 3 mm ground",
-     67
+     "Lens flap for the near lens",
+     66
     ],
     [
      "Sensor housing",
@@ -1582,6 +1582,11 @@
      47
     ],
     [
+     "Mount bridge",
+     "Shoulder screw 4 x 20, M3",
+     46
+    ],
+    [
      "Sensor housing",
      "Camera nut",
      46
@@ -1592,19 +1597,14 @@
      46
     ],
     [
-     "Sensor housing",
-     "Pod cable frame",
+     "Mount bridge",
+     "Shoulder screw 4 x 20, M3",
      45
     ],
     [
-     "Mount bridge",
-     "Shoulder screw 4 x 20, M3",
-     44
-    ],
-    [
-     "Mount bridge",
-     "Shoulder screw 4 x 20, M3",
-     43
+     "Sensor housing",
+     "Pod cable frame",
+     45
     ],
     [
      "Sensor housing",
@@ -1612,6 +1612,11 @@
      27
     ],
     [
+     "Screw M2.5 x 8, countersunk",
+     "Sensor housing",
+     24
+    ],
+    [
      "Sensor housing",
      "Dowel pin 2 x 6",
      24
@@ -1628,68 +1633,63 @@
     ],
     [
      "Sensor housing",
-     "Screw M2.5 x 6, low head",
-     24
-    ],
-    [
-     "Sensor housing",
      "Screw M2.5 x 8, countersunk",
      24
     ],
     [
-     "Sensor housing",
      "Screw M2.5 x 8, countersunk",
-     24
-    ],
-    [
      "Pod carrier",
-     "Screw M2.5 x 8, countersunk",
      23
     ],
     [
-     "Pod carrier",
      "Screw M2.5 x 8, countersunk",
+     "Pod carrier",
      23
     ],
     [
      "Sensor housing",
      "Camera cell",
      23
+    ],
+    [
+     "Screw M2.5 x 6, low head",
+     "Sensor housing",
+     22
+    ],
+    [
+     "Sensor housing",
+     "Camera cell",
+     22
+    ],
+    [
+     "Sensor housing",
+     "Screw M2.5 x 6, low head",
+     22
+    ],
+    [
+     "Dowel pin 2 x 6",
+     "Pod carrier",
+     21
+    ],
+    [
+     "Pod carrier",
+     "Dowel pin 2 x 6",
+     21
+    ],
+    [
+     "Screw M3 x 8, cylinder head",
+     "Sensor housing",
+     20
+    ],
+    [
+     "Screw M3 x 8, cylinder head",
+     "Sensor housing",
+     20
     ],
     [
      "Battery socket, 4 pins",
      "Ring nut of the battery socket",
-     22
-    ],
-    [
-     "Sensor housing",
-     "Camera cell",
-     22
-    ],
-    [
-     "Sensor housing",
-     "Screw M2.5 x 6, low head",
-     22
-    ],
-    [
-     "Pod carrier",
-     "Dowel pin 2 x 6",
-     21
-    ],
-    [
-     "Pod carrier",
-     "Dowel pin 2 x 6",
-     21
-    ],
-    [
-     "Sensor housing",
-     "Screw M3 x 8, cylinder head",
-     20
-    ],
-    [
-     "Sensor housing",
-     "Screw M3 x 8, cylinder head",
-     20
+     19
     ],
     [
      "Mount bridge",
@@ -1697,18 +1697,18 @@
      16
     ],
     [
+     "Screw M3 x 8, cylinder head",
+     "Pod carrier",
+     16
+    ],
+    [
+     "Screw M3 x 8, cylinder head",
+     "Pod carrier",
+     16
+    ],
+    [
+     "Shoe screw",
      "Mount bridge",
-     "Shoe screw",
-     16
-    ],
-    [
-     "Pod carrier",
-     "Screw M3 x 8, cylinder head",
-     16
-    ],
-    [
-     "Pod carrier",
-     "Screw M3 x 8, cylinder head",
      16
     ],
     [
@@ -1727,8 +1727,8 @@
      15
     ],
     [
-     "Dovetail mount shoe",
      "Shoe screw",
+     "Dovetail mount shoe",
      15
     ],
     [
@@ -1754,12 +1754,12 @@
     [
      "Mount bridge",
      "Shoe screw",
-     14
+     13
     ],
     [
      "Mount bridge",
      "Shoe screw",
-     14
+     13
     ],
     [
      "Button lid",
@@ -1773,57 +1773,57 @@
     ],
     [
      "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame",
      "Pod cable frame screw M1.6 x 3, countersunk, pod",
      10
     ],
     [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
      "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
      10
     ],
     [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
      "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
      10
     ],
     [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
      "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
      10
     ],
     [
-     "Rear cover",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     "Pod cable frame",
+     10
+    ],
+    [
      "Screw M1.6 x 3, countersunk, rear cover",
+     "Rear cover",
      10
     ],
     [
-     "Rear cover",
      "Screw M1.6 x 3, countersunk, rear cover",
+     "Rear cover",
      10
     ],
     [
-     "Rear cover",
      "Screw M1.6 x 3, countersunk, rear cover",
+     "Rear cover",
      10
     ],
     [
@@ -1837,13 +1837,13 @@
      9
     ],
     [
-     "Rear cover",
      "Screw M1.6 x 3, countersunk, rear cover",
+     "Rear cover",
      9
     ],
     [
-     "Sensor housing",
      "Screw M1.6 x 3, countersunk, rear cover",
+     "Sensor housing",
      9
     ],
     [
@@ -1852,31 +1852,41 @@
      8
     ],
     [
-     "Lens flap with a 1.5 mm hole",
-     "Spring, holds the flap where it is put",
-     8
-    ],
-    [
      "Mount bridge",
      "Spring, holds the flap where it is put",
      8
     ],
     [
+     "Spring, holds the flap where it is put",
+     "Lens flap with a 1.5 mm hole",
+     8
+    ],
+    [
+     "Screw M1.6 x 3, countersunk, rear cover",
+     "Sensor housing",
+     7
+    ],
+    [
      "Sensor housing",
      "Camera window cap",
      7
     ],
     [
-     "Sensor housing",
-     "Screw M1.6 x 3, countersunk, rear cover",
-     7
-    ],
-    [
-     "Sensor housing",
      "Screw M1.6 x 3, countersunk, button lid",
+     "Sensor housing",
      6
     ],
     [
+     "Screw M1.6 x 3, countersunk, rear cover",
+     "Sensor housing",
+     5
+    ],
+    [
+     "Screw M1.6 x 3, countersunk, rear cover",
+     "Sensor housing",
+     5
+    ],
+    [
      "Sensor housing",
      "Camera window cap",
      5
@@ -1887,38 +1897,28 @@
      5
     ],
     [
-     "Sensor housing",
-     "Screw M1.6 x 3, countersunk, rear cover",
-     5
-    ],
-    [
-     "Sensor housing",
-     "Screw M1.6 x 3, countersunk, rear cover",
-     5
-    ],
-    [
-     "Sensor housing",
      "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Sensor housing",
      4
     ],
     [
-     "Sensor housing",
      "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Sensor housing",
      4
     ],
     [
-     "Sensor housing",
      "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Sensor housing",
      4
     ],
     [
-     "Sensor housing",
      "Screw M1.6 x 3, countersunk, button lid",
+     "Sensor housing",
      4
     ],
     [
-     "Sensor housing",
      "Screw M1.6 x 3, countersunk, button lid",
+     "Sensor housing",
      4
     ],
     [
@@ -1932,15 +1932,15 @@
   "Eyepiece": {
    "dry": true,
    "washes": {
-    "Eyecup": 6498,
+    "Eyecup": 6488,
     "Pod carrier": 6209,
-    "Pod body": 4957,
+    "Pod body": 4953,
     "Pod cover": 1602,
-    "Lens cell": 1064,
-    "Cover glass 0.7 mm on optical gel": 952,
-    "Stop line of the eyepiece, nylon 1.28 mm": 598,
-    "Pod cable, micro-coax": 537,
-    "Eye-spacing pin, 3 mm ground": 602,
+    "Lens cell": 1058,
+    "Cover glass 0.7 mm on optical gel": 950,
+    "Stop line of the eyepiece, nylon 1.28 mm": 595,
+    "Pod cable, micro-coax": 536,
+    "Eye-spacing pin, 3 mm ground": 601,
     "Pod cable frame": 436,
     "Eyepiece front ring": 141,
     "Set screw M2.5 x 3, drag on the eye-spacing pin": 24,
@@ -1952,9 +1952,9 @@
    },
    "creeps between": [
     [
-     "Lens cell",
      "Eyecup",
-     1710
+     "Lens cell",
+     1841
     ],
     [
      "Pod body",
@@ -1962,19 +1962,19 @@
      492
     ],
     [
-     "Pod body",
      "Eyecup",
-     211
-    ],
-    [
-     "Lens cell",
-     "Eyepiece front ring",
-     197
-    ],
-    [
      "Pod body",
+     213
+    ],
+    [
      "Pod cover",
-     193
+     "Pod body",
+     194
+    ],
+    [
+     "Eyepiece front ring",
+     "Lens cell",
+     161
     ],
     [
      "Eye-spacing pin, 3 mm ground",
@@ -1982,8 +1982,8 @@
      118
     ],
     [
-     "Pod carrier",
      "Eye-spacing pin, 3 mm ground",
+     "Pod carrier",
      67
     ],
     [
@@ -1992,14 +1992,9 @@
      67
     ],
     [
-     "Eyepiece front ring",
-     "Eyecup",
-     66
-    ],
-    [
-     "Pod body",
      "Stop line of the eyepiece, nylon 1.28 mm",
-     59
+     "Pod body",
+     60
     ],
     [
      "Pod cable frame",
@@ -2012,23 +2007,28 @@
      38
     ],
     [
+     "Eyecup",
+     "Eyepiece front ring",
+     34
+    ],
+    [
      "Pod body",
      "Set screw M2.5 x 3, drag on the eye-spacing pin",
      10
     ],
     [
      "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     10
-    ],
-    [
-     "Pod cable frame",
      "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Pod cable frame",
      10
     ],
     [
@@ -2037,13 +2037,13 @@
      10
     ],
     [
-     "Pod cover",
      "Screw M1.6 x 3, countersunk, pod cover",
+     "Pod cover",
      10
     ],
     [
-     "Pod cable frame",
      "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     "Pod cable frame",
      9
     ],
     [
@@ -2062,8 +2062,8 @@
      7
     ],
     [
-     "Pod body",
      "Screw M1.6 x 3, countersunk, pod cover",
+     "Pod body",
      7
     ],
     [
@@ -2072,8 +2072,8 @@
      5
     ],
     [
-     "Pod body",
      "Screw M1.6 x 3, countersunk, pod cover",
+     "Pod body",
      5
     ],
     [
@@ -2082,13 +2082,13 @@
      4
     ],
     [
-     "Drag pellet, nylon 2 x 1",
      "Drag spring, rubber 1.5 x 1.5",
+     "Drag pellet, nylon 2 x 1",
      3
     ],
     [
-     "Lens cell",
-     "Stop line of the eyepiece, nylon 1.28 mm",
+     "Drag spring, rubber 1.5 x 1.5",
+     "Set screw M2.5 x 3, drag on the eye-spacing pin",
      3
     ],
     [
@@ -2097,8 +2097,8 @@
      3
     ],
     [
-     "Set screw M2.5 x 3, drag on the eye-spacing pin",
-     "Drag spring, rubber 1.5 x 1.5",
+     "Stop line of the eyepiece, nylon 1.28 mm",
+     "Lens cell",
      3
     ],
     [
@@ -2107,13 +2107,13 @@
      2
     ],
     [
-     "Eye-spacing pin, 3 mm ground",
-     "Drag pellet, nylon 2 x 1",
+     "Drag spring, rubber 1.5 x 1.5",
+     "Pod body",
      1
     ],
     [
-     "Pod body",
-     "Drag spring, rubber 1.5 x 1.5",
+     "Eye-spacing pin, 3 mm ground",
+     "Drag pellet, nylon 2 x 1",
      1
     ]
    ],
@@ -2122,17 +2122,17 @@
   "Battery pack": {
    "dry": true,
    "washes": {
-    "Battery tray": 19656,
-    "Battery lid": 11956,
+    "Battery tray": 19659,
+    "Battery lid": 11955,
     "Battery plug, moulded sleeve": 1249,
-    "Charging cap, battery pack": 1026,
-    "Battery plug": 856,
-    "Vent cover": 454,
+    "Charging cap, battery pack": 1025,
+    "Battery plug": 855,
+    "Vent cover": 452,
     "Blow-out plate": 784,
-    "Ring nut of the battery socket": 378,
+    "Ring nut of the battery socket": 380,
     "Socket chamber cap": 308,
-    "Battery socket of the pack, 4 female contacts": 203,
-    "Screw M2 x 6, cylinder head": 460
+    "Battery socket of the pack, 4 female contacts": 204,
+    "Screw M2 x 6, cylinder head": 462
    },
    "creeps between": [
     [
@@ -2146,34 +2146,34 @@
      210
     ],
     [
-     "Battery plug",
      "Battery plug, moulded sleeve",
+     "Battery plug",
      113
     ],
     [
      "Battery socket of the pack, 4 female contacts",
      "Battery plug",
-     91
+     93
     ],
     [
      "Battery tray",
      "Ring nut of the battery socket",
-     89
+     88
     ],
     [
-     "Battery lid",
      "Vent cover",
-     54
+     "Battery lid",
+     55
     ],
     [
      "Battery tray",
      "Blow-out plate",
-     34
+     35
     ],
     [
      "Battery tray",
      "Blow-out plate",
-     34
+     35
     ],
     [
      "Battery tray",
@@ -2188,7 +2188,7 @@
     [
      "Battery tray",
      "Screw M2 x 6, cylinder head",
-     21
+     18
     ],
     [
      "Battery tray",
@@ -2201,19 +2201,19 @@
      15
     ],
     [
-     "Battery tray",
      "Screw M2 x 6, cylinder head",
+     "Battery tray",
      15
     ],
     [
-     "Battery tray",
      "Screw M2 x 6, cylinder head",
+     "Battery tray",
      15
     ],
     [
      "Battery socket of the pack, 4 female contacts",
      "Ring nut of the battery socket",
-     14
+     11
     ],
     [
      "Battery lid",
@@ -2226,8 +2226,8 @@
      8
     ],
     [
-     "Battery lid",
      "Screw M2 x 6, cylinder head",
+     "Battery lid",
      8
     ],
     [
@@ -2236,18 +2236,18 @@
      7
     ],
     [
-     "Battery lid",
      "Screw M2 x 6, cylinder head",
+     "Battery lid",
      7
     ],
     [
-     "Battery lid",
      "Screw M2 x 6, cylinder head",
+     "Battery lid",
      7
     ],
     [
-     "Battery lid",
      "Screw M2 x 6, cylinder head",
+     "Battery lid",
      7
     ],
     [

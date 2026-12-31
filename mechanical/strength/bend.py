@@ -3,13 +3,13 @@
 
     python3 mechanical/strength/bend.py                 # bend.json beside this file, and docs/assets/img/bend.svg; half an hour
     python3 mechanical/strength/bend.py carrier 120     # one part of it (carrier, pod, housing), in some directions: its rows take the place of the old ones
-    python3 mechanical/strength/bend.py --next          # the same for the model's next version: run it through ../onshape/local.py, with that version's own STEP files in ../parts
     python3 mechanical/strength/bend.py --test          # a hollow ball under pressure, held against the formula
 
 strength.py stops where a part begins to yield. A fall doesn't: out of 1.5 m the two eyepieces bring 1.7 J with them, and when the goggle is stopped dead, what holds them has
 to take that up. So the pod carrier and the pods' own lugs are loaded here in steps past their yield stress, the carrier on its screws and its dowels and on a housing that it
 can lift off, the pods on the pins that carry them. All of them feel the same knock at the same time. So for every knock their work adds up, and where it comes to that of the
-fall, the fall is over. What a screw has to hold then, and how far the metal is stretched, is what we want to know. What this leaves out stands in README.md.
+fall, the fall is over. What a screw has to hold then, and how far the metal is stretched, is what we want to know. What this leaves out stands in README.md. bend.json also
+keeps the rows of the version before, for the picture: those are calculated again only in a checkout of that version, for they take its STEP files.
 
 Needs what strength.py needs.
 """
@@ -26,12 +26,14 @@ import numpy as np
 
 import strength
 import tight
+from layout import BEFORE, NOW
 from strength import G, HERE, KNOCK, ROOT, calls, layout, seal
 
 METAL = {"7075-T6": (503, 572, 0.11), "6061-T6": (276, 310, 0.12)}      # MPa: where it yields and where it tears; how far it stretches until then
 PIN = 3.0, 200000, 1740                     # mm, MPa: an eye-spacing pin of 440C, hardened to 56 HRC: how thick, its modulus, where it bends for good
 LUGS = (13.2, 17.0), (47.0, 50.0)           # the carrier's two lugs on each side, mm from the middle
-POD = {"today": ((9, 0), (9, 0)), "next": ((9, 0.1375), (10, 0))}     # the pod's lugs on rear and front pin, mm: half their width, and how far their hole goes on to both sides along the line between the pins (D-137)
+POD = {BEFORE: ((9, 0), (9, 0)), NOW: ((9, 0.1375), (10, 0))}     # the pod's lugs on rear and front pin, mm: half their width, and how far their hole goes on to both sides along the line between the pins (D-137)
+OLDER = "M2.5", "countersunk", tight.ORDINARY, 4      # what held the carrier in the version before
 SPACING = 58, 60, 62, 64, 66, 68, 70, 72    # mm between the eyes: how far apart the pods stand
 BED = 50000                                 # N/mm for each mm of a pin's length: aluminium round steel. Half or twice of it changes a pin's stress by a tenth
 WAYS = 0, 60, 90, 120, 150, 180, 300        # degrees from ahead over up: where a rear or a front screw has most to hold, and straight ahead
@@ -171,14 +173,14 @@ def rows(part, metal, held, f, more=lambda u: {}):
     return out if rests else out[:-1]
 
 
-def carrier(when, a):
+def carrier(a):
     """The pod carrier with both pods on it."""
-    part, held, joints = tight.standing(when)
+    part, held, joints = tight.standing()
     f = part.load(strength.on_the_pins(part, a)[0])
     return rows(part, Yielding(part, *METAL["7075-T6"]), held, f, lambda u: {"screws": tight.by_joint(joints, *held.shares(u))})
 
 
-def pod(when, a):
+def pod(a):
     """A pod on its two pins: its lugs, and the wall under them."""
     from skfem import LinearForm
     part, v, call = strength.Part("FN-101", "6061-T6", 1.8), layout.evaluate(), calls.session()
@@ -198,7 +200,7 @@ def pod(when, a):
         f = f + part.load(strength.handed(part, np.flatnonzero(faces), KNOCK * G * g * way, sum(q * c for q, c in here) / g))
     pins = [np.array([v[f"pin{k}_f"], v[f"pin{k}_z"]]) for k in (1, 2)]
     line, bores, gaps = (pins[1] - pins[0]) / np.linalg.norm(pins[1] - pins[0]), [], np.zeros(len(part.area))
-    for at, (half, longer) in zip(pins, POD[when]):
+    for at, (half, longer) in zip(pins, POD[NOW]):
         bores.append(np.flatnonzero((np.hypot(-part.middle[:, 1] - at[0], part.middle[:, 2] - at[1]) < 1.7) & (abs(part.middle[:, 0]) < half + 0.05) & (abs(part.normal[:, 0]) < 0.2)))
         gaps[bores[-1]] = longer * abs(part.normal[bores[-1]][:, 1:] * [-1, 1] @ line)      # so far a slot's ends stand from the pin
     return rows(part, Yielding(part, *METAL["6061-T6"]), tight.Held(part, (np.concatenate(bores), gaps)), f)
@@ -231,7 +233,7 @@ def pin(spacing, half):
     return most / (math.pi * d ** 3 / 32), u[-2]
 
 
-def housing(when, pull, a, g):
+def housing(pull, a, g):
     """The housing when the carrier's rear screws pull at their threads with this, N, the carrier leans on it with the toes of its feet, and its dowels push: g on both pods, in that direction."""
     part = strength.Part("FN-111", "6061-T6", 1.6)
     beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 8", "Screw M3 x 8", "Pod carrier", "Dowel pin")))
@@ -300,7 +302,7 @@ def heights(found, when):
             mine["followed"] = round(float(h), 2)
             now = {"the metal tears": q["carrier_stretched"] > METAL["7075-T6"][2] or q["pod_stretched"] > METAL["6061-T6"][2], "a pod strikes the housing": name == "ahead" and q["mm"] > GAP}
             for joint, share in q["screws"].items():
-                stretches, tears = tight.bears(tight.JOINTS[when][joint])
+                stretches, tears = tight.bears(tight.JOINTS[joint])
                 now |= {f"{joint}: stretches": tight.together(*share) > min(stretches, tears), f"{joint}: tears": tight.together(*share) > tears}
             for what in (w for w, so in now.items() if so):
                 mine.setdefault(what, round(float(h), 2))
@@ -309,7 +311,7 @@ def heights(found, when):
 
 def draw(both):
     """What a rear screw of the pod carrier has to hold, pull and push across taken together, by the height of the fall, in the worst direction; and what the screws bear."""
-    INK, SOFTER, HAIR, TODAY, LATER = "#191919", "#666666", "#dddddd", "#9a9a9a", "#257de0"
+    INK, SOFTER, HAIR, GREY, BLUE = "#191919", "#666666", "#dddddd", "#9a9a9a", "#257de0"
     wide, high, left, top, most, far, out = 560, 330, 62, 42, 5000, 2.0, []
     x, y = lambda h: left + h / far * wide, lambda n: top + high - n / most * high
 
@@ -323,13 +325,13 @@ def draw(both):
         text(x(h), top + high + 20, f"{h:g} m", SOFTER, ' text-anchor="middle"')
     out.append(f'<path d="M{x(FALL):.1f} {top}v{high}" stroke="{SOFTER}" stroke-width="1.5" stroke-dasharray="6 4"/>')
     text(x(FALL) + 6, top + high - 8, "ENV-9", SOFTER)
-    for (thread, head, metal, _), gives, words in ((tight.TODAY["Pod carrier"], 1, ("M2.5, countersunk, stainless:", "its head tears off")), (tight.NEXT["Pod carrier, front screws"], 1, ("the same of titanium",)),
-                                                   (tight.NEXT["Pod carrier, rear screws"], 0, ("M3, cylinder head, titanium:", "stretches for good"))):
+    for (thread, head, metal, _), gives, words in ((OLDER, 1, ("M2.5, countersunk, stainless:", "its head tears off")), (tight.JOINTS["Pod carrier, front screws"], 1, ("M2.5, countersunk, titanium:", "its head tears off")),
+                                                   (tight.JOINTS["Pod carrier, rear screws"], 0, ("M3, cylinder head, titanium:", "stretches for good"))):
         n = tight.bears((thread, head, metal, 0))[gives]
         out.append(f'<path d="M{left} {y(n):.1f}h{wide}" stroke="{SOFTER}" stroke-width="1.5" stroke-dasharray="6 4"/>')
         for k, line in enumerate(words):
             text(left + wide + 8, y(n) + 5 + 17 * (k - (len(words) - 1) / 2), line, SOFTER)
-    for when, colour in (("today", TODAY), ("next", LATER)):
+    for when, colour in ((BEFORE, GREY), (NOW, BLUE)):
         if when not in both:
             continue
         points = [(0, 0)]
@@ -340,7 +342,7 @@ def draw(both):
         out.append(f'<path d="M{"L".join(f"{x(h):.1f} {y(n):.1f}" for h, n in points)}" fill="none" stroke="{colour}" stroke-width="2.5" stroke-linejoin="round"/>')
         h, n = min(points, key=lambda q: abs(q[0] - FALL))
         out.append(f'<circle cx="{x(h):.1f}" cy="{y(n):.1f}" r="5" fill="{colour}" stroke="#ffffff" stroke-width="2"/>')
-        text(*{"today": (x(0.58), y(3110), "today's bracket"), "next": (x(FALL) - 10, y(2130), "the model's next version", INK, ' text-anchor="end"')}[when])
+        text(*{BEFORE: (x(0.58), y(3110), f"{BEFORE}'s bracket"), NOW: (x(FALL) - 10, y(2130), f"{NOW}'s bracket", INK, ' text-anchor="end"')}[when])
     text(left, top + high + 44, "How far the goggle falls onto a floor that doesn't give. The worst of seven directions.", SOFTER)
     (ROOT / "docs/assets/img/bend.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {left + wide + 210} {top + high + 58}" font-family="sans-serif" font-size="14">\n'
@@ -358,22 +360,21 @@ def one(job):
 def main(*args):
     if "--test" in args:
         sys.exit(int(test() > 0.02))
-    when = "next" if "--next" in args else "today"
     asked = [q for q in args if not q.startswith("--")]
     ways = [int(q) for q in asked if q.isdigit()] or WAYS
     names = [q for q in asked if not q.isdigit()] or ["carrier", "pod", "housing"]
     record = HERE / "bend.json"
     both = json.loads(record.read_text()) if record.exists() else {}
-    found = both.setdefault(when, {"carrier": {}, "pod": {}})
+    found = both.setdefault(NOW, {"carrier": {}, "pod": {}})
     with ProcessPoolExecutor(2, max_tasks_per_child=1, mp_context=multiprocessing.get_context("spawn")) as pool:
-        for (name, _, a), got in pool.map(one, [(name, when, a) for name in names if name != "housing" for a in ways]):
+        for (name, a), got in pool.map(one, [(name, a) for name in names if name != "housing" for a in ways]):
             found[name][str(a)] = got
         found["pods_g"] = round(float(strength.weight("pod")[0]), 2)
-        found["fall"], found["heights, m"] = chain(found, FALL, when), heights(found, when)
+        found["fall"], found["heights, m"] = chain(found, FALL, NOW), heights(found, NOW)
         if "housing" in names:
             hardest = max((q for q in found["fall"].items() if "g" in q[1]), key=lambda q: max(s[0] for s in q[1]["screws"].values()))
             a = next(a for a, name in strength.ways() if name == hardest[0])
-            found["housing"] = next(pool.map(one, [("housing", when, max(s[0] for s in hardest[1]["screws"].values()), a, hardest[1]["g"])]))[1] | {"way": hardest[0]}
+            found["housing"] = next(pool.map(one, [("housing", max(s[0] for s in hardest[1]["screws"].values()), a, hardest[1]["g"])]))[1] | {"way": hardest[0]}
     for name, q in found["fall"].items():
         print(f"{name:32} {q}; from what height on, m: {found['heights, m'].get(name)}")
     record.write_text(json.dumps(both, indent=1) + "\n", encoding="utf-8")

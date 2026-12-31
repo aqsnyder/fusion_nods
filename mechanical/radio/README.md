@@ -5,9 +5,9 @@ goggle on its helmet, with battery cable, pack and head, from 30 to 960 MHz. The
 here has been measured.
 
 ```bash
-python3 radio.py [--next OTHER.glb]             # today's 3D file, or the model's next version: four and a half minutes. Writes radio.json and docs/assets/img/radio.svg
-python3 radio.py --face [--next OTHER.glb]      # the same with the goggle further from the face, and with nobody wearing it: three minutes
-python3 radio.py --inside [--next OTHER.glb]    # how much of the field is left inside: five and a half minutes
+python3 radio.py [--before OLDER.glb]           # the goggle's 3D file, or that of the version before: four and a half minutes. Writes radio.json and docs/assets/img/radio.svg
+python3 radio.py --face [--before OLDER.glb]    # the same with the goggle further from the face, and with nobody wearing it: three minutes
+python3 radio.py --inside [--before OLDER.glb]  # how much of the field is left inside: five and a half minutes
 python3 radio.py --test                         # against textbooks and sums by hand: one minute
 ```
 
@@ -22,11 +22,11 @@ pods, to the screens' cables or to the way of the battery cable.
 
 ## The ring
 
-Each pod slides on two steel pins. In the next version their holes are hard coated (D-137), and in both versions the carrier that holds the pins stands on the housing with a coat on
+Each pod slides on two steel pins. Since v0.15 their holes are hard coated (D-137), and in both versions the carrier that holds the pins stands on the housing with a coat on
 both faces. To radio waves a coat is a capacitor. The only other metal from pod to housing is the cable of the screen, whose thirty shields end at the plugs on boards D and A. So pins
 and cable close a ring of an inductor and a capacitor. In waves of 50 V/m, the worst of 26 directions:
 
-| | Today | Next version | Foil on the screens' cables | Round the battery cable too |
+| | v0.14 | v0.15, without foil | Foil on the screens' cables | Round the battery cable too, as v0.15 has it (D-139) |
 |---|---|---|---|---|
 | Capacity of the coats | 106 pF and more, or metal on metal | 57 to 210 pF | | |
 | The ring resonates at | 50 to 113 MHz | 70 to 148 MHz | | |
@@ -35,9 +35,9 @@ and cable close a ring of an inductor and a capacitor. In waves of 50 V/m, the w
 | The same with the goggle 5 mm further from the face | 0.2 to 5.6 | 0.2 to 5.4 | 0.16 to 0.38 | 0.14 to 0.20 |
 | The same with nobody wearing it | 0.2 to 2.6 | 0.2 to 15.3 | 0.20 to 0.59 | 0.17 to 0.26 |
 | Current on the battery cable, at most | 479 mA | 254 mA | 171 mA | 99 mA |
-| The same with nobody wearing it | 1,238 mA | 1,254 mA | 1,251 mA | 320 mA |
+| The same with nobody wearing it | 1,238 mA | 1,254 mA | 1,252 mA | 320 mA |
 
-If the pins touched bare metal everywhere, 8 mA would be left on a screen's cable. Today's holes are bare, but the feet of the carrier are not.
+If the pins touched bare metal everywhere, 8 mA would be left on a screen's cable. v0.14's holes were bare, but the feet of its carrier were not.
 
 ![Current on the shields of a screen's cable in a radio's waves, with and without the foil](../../docs/assets/img/radio.svg)
 
