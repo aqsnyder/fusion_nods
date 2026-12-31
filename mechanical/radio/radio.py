@@ -1,13 +1,13 @@
 """A radio beside the goggle (ENV-12): what its waves do to the goggle, and where the goggle's clocks meet radio channels.
 
-    radio.py [--next OTHER.glb]             today's 3D file, or the model's next version: four and a half minutes, writes radio.json and docs/assets/img/radio.svg
-    radio.py --face [--next OTHER.glb]      the same with the goggle further from the face, and with nobody wearing it: three minutes, adds it to radio.json
-    radio.py --inside [--next OTHER.glb]    how much of a radio's field is left inside: five and a half minutes, adds it to radio.json
+    radio.py [--before OLDER.glb]           the goggle's 3D file, or that of the version before: four and a half minutes, writes radio.json and docs/assets/img/radio.svg
+    radio.py --face [--before OLDER.glb]    the same with the goggle further from the face, and with nobody wearing it: three minutes, adds it to radio.json
+    radio.py --inside [--before OLDER.glb]  how much of a radio's field is left inside: five and a half minutes, adds it to radio.json
     radio.py --test                         the waves against textbooks and sums by hand, one minute
 
 Needs numba, numpy, scipy and manifold3d.
 
-The weak spot is a ring. Each pod slides on two steel pins. From the next version on the pins' holes are hard coated, and the carrier that holds the pins
+The weak spot is a ring. Each pod slides on two steel pins. Since v0.15 the pins' holes are hard coated, and the carrier that holds the pins
 stands on the housing with a coat on both. To radio waves a coat is a capacitor. The only other metal from pod to housing is the cable of the screen: its
 thirty shields end at the boards' plugs. So pins and cable close a ring of an inductor and a capacitor, and that rings.
 
@@ -32,6 +32,7 @@ import waves
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "mechanical/helmet"))
 import helmet  # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 RECORD, PICTURE = ROOT / "mechanical/radio/radio.json", ROOT / "docs/assets/img/radio.svg"
 
@@ -69,7 +70,7 @@ COAT = 0.025, 7.0, 10.0         # mm of hard coat, and its permittivity, from an
 LOSS = 0.01, 0.05               # of the coat's current that warms it: a guess
 GREASE = 2.1                    # permittivity of PFPE
 PIN = 2.995                     # mm, FN-313
-HOLES = {"today": None, "next": ((11.0, 0.014, 0.035), (9.0, 0.017, 0.043))}       # mm that a pod lies on its front pin and between the flats on its rear one, and their play
+HOLES = {BEFORE: None, NOW: ((11.0, 0.014, 0.035), (9.0, 0.017, 0.043))}           # mm that a pod lies on its front pin and between the flats on its rear one, and their play
 FEET = 205.0, 0.010             # mm2 on which the carrier stands, and how much air the coats' roughness leaves
 SPARE = 0.076, (1.25, 1.6), 1.1 # m of the 0.1 m of cable that lie along walls, how far its middle is from them, its radius
 SHIELDS = 0.05                  # ohm of thirty shields and two pins at 100 MHz: a guess
@@ -493,7 +494,7 @@ def test():
 def main(*args):
     if "--test" in args:
         return test()
-    when, path = ("next", pathlib.Path(args[args.index("--next") + 1])) if "--next" in args else ("today", ROOT / "docs/viewer/goggle.glb")
+    when, path = (BEFORE, pathlib.Path(args[args.index("--before") + 1])) if "--before" in args else (NOW, ROOT / "docs/viewer/goggle.glb")
     found = json.loads(RECORD.read_text()) if RECORD.exists() else {}
     kept = found.get(when, {})
     if "--inside" in args:
@@ -505,8 +506,8 @@ def main(*args):
     short = lambda d: {k: short(v) if isinstance(v, dict) else v for k, v in d.items() if not (isinstance(v, list) and len(v) > 9)}
     print(when, json.dumps(short(found[when])), *(" ".join(map(str, r)) for r in found.get("meets", [])), sep="\n")
     RECORD.write_text(json.dumps(found) + "\n")
-    if "bare" in found.get("next", found[when]):
-        draw(found.get("next", found[when]))
+    if "bare" in found.get(NOW, {}):
+        draw(found[NOW])
 
 
 if __name__ == "__main__":

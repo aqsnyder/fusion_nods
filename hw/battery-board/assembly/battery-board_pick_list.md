@@ -2,7 +2,7 @@
 
 Written by `kicad-assembly` from the board, the schematic and `assembly.json`. Do not edit it: change those and run the tool again. The drawings are `battery-board_top.svg` and `battery-board_bottom.svg`. `battery-board_assembly.html` shows them beside this list.
 
-- The board takes 63 parts.
+- The board takes 66 parts.
 - Top side first (charger, USB-C and output), then the bottom side (fuse, FETs and gauge).
 - Solder the cell wires last and in this order: W3 (cell -), W2 (middle), W1 (cell +).
 - JP1 stays open for 8.4 V. Bridged, the charger stops at 8.2 V.
@@ -33,21 +33,21 @@ The rows are sorted for kitting and for finding a part. The top side comes first
 | 16 | 150060RS75000 | red | 0603 | Top | D3 | 1 | Cathode at the black pad. |
 | 17 | TPD2E2U06DRLR | TPD2E2U06 | SOT-553 | Top | U4, U5 | 2 |  |
 | 18 | GRM21BZ71E106KE15L | 10u 25V | 0805 | Top | C2, C3 | 2 |  |
-| 19 | TPS259571DSGR | TPS259571 | Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm | Top | U3 | 1 |  |
-| 20 | SMF10A | SMF10A | D_SMF | Top | D1, D2 | 2 | Cathode band at the black pad. |
-| 21 | GRM31CC81E226KE11L | 22u 25V | 1206 | Top | C7-C10 | 4 |  |
+| 19 | GRM21BC81C226ME44L | 22u | 0805 | Top | C7-C10, C24-C26 | 7 |  |
+| 20 | TPS259571DSGR | TPS259571 | Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm | Top | U3 | 1 |  |
+| 21 | SMF10A | SMF10A | D_SMF | Top | D1, D2 | 2 | Cathode band at the black pad. |
 | 22 | BQ25886RGER | BQ25886 | Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm | Top | U1 | 1 | Pin 1 dot at the black pad. The pad under the part carries its heat: check for solder under it. |
 | 23 | XAL4020-102MEC | 1u | L_Coilcraft_XAL4020-XXX | Top | L1 | 1 |  |
 | 24 | 78171-5006 | HEAD UNIT | Molex_Pico-EZmate_78171-0006 | Top | J2 | 1 |  |
 | 25 | USB4105-GF-A | USB-C | USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal | Top | J1 | 1 |  |
-| 26 | C0402C473K3RACTU | 47n | 0402 | Bottom | C4 | 1 |  |
-| 27 | ERJ-2GEJ106X | 10M | 0402 | Bottom | R15, R16 | 2 |  |
-| 28 | ERJ-2RKF10R0X | 10R | 0402 | Bottom | R19 | 1 |  |
-| 29 | GRM188Z71E225KE43D | 2u2 25V | 0603 | Bottom | C22 | 1 |  |
-| 30 | WSLP12063L000FEA | 3m | 1206 | Bottom | R24 | 1 | Current sensing: no solder blobs on its inner edges. |
-| 31 | BQ28Z610DRZR-R1 | BQ28Z610-R1 | Texas_DRZ0012A_VSON-12-1EP_4x2.5mm_P0.4mm | Bottom | U2 | 1 | Gives no output until it is configured (README, First power-up). |
-| 32 | CSD17577Q3A | CSD17577Q3A | VSON-8_3.3x3.3mm_P0.65mm_NexFET | Bottom | Q1, Q2 | 2 | The large pad is the drain. Both drains face each other. |
-| 33 | 0451005.MRL | 5A | Littelfuse_NANO2_451_453 | Bottom | F1 | 1 | Fitted before any cell is wired. |
-| 34 | 103AT-2 | 10k 103AT-2 | Thermistor_Leads_P2.0mm | Bottom | TH1, TH2 | 2 | On leads, by hand, after reflow. Tape each bead to a cell. |
+| 26 | 103AT-2 | 10k 103AT-2 | Thermistor_Leads_P2.0mm | Top | TH1, TH2 | 2 | On leads, by hand, after reflow. Tape each bead to a cell. |
+| 27 | C0402C473K3RACTU | 47n | 0402 | Bottom | C4 | 1 |  |
+| 28 | ERJ-2GEJ106X | 10M | 0402 | Bottom | R15, R16 | 2 |  |
+| 29 | ERJ-2RKF10R0X | 10R | 0402 | Bottom | R19 | 1 |  |
+| 30 | GRM188Z71E225KE43D | 2u2 25V | 0603 | Bottom | C22 | 1 |  |
+| 31 | WSLP12063L000FEA | 3m | 1206 | Bottom | R24 | 1 | Current sensing: no solder blobs on its inner edges. |
+| 32 | BQ28Z610DRZR-R1 | BQ28Z610-R1 | Texas_DRZ0012A_VSON-12-1EP_4x2.5mm_P0.4mm | Bottom | U2 | 1 | Gives no output until it is configured (README, First power-up). |
+| 33 | CSD17577Q3A | CSD17577Q3A | VSON-8_3.3x3.3mm_P0.65mm_NexFET | Bottom | Q1, Q2 | 2 | The large pad is the drain. Both drains face each other. |
+| 34 | 0451005.MRL | 5A | Littelfuse_NANO2_451_453 | Bottom | F1 | 1 | Fitted before any cell is wired. |
 
-No part goes on: 7 test points, 1 solder jumper, 2 mounting holes, 3 fiducials, 3 cell wire pads.
+No part goes on: 7 test points, 1 solder jumper, 3 mounting holes, 3 fiducials, 3 cell wire pads.

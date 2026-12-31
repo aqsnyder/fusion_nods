@@ -1,7 +1,7 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "ui-board.kicad_pcb": "99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd",
+  "ui-board.kicad_pcb": "374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe",
   "ui-board.physics.toml": "0131e94514bb77aef0b06bff960df41058e9c17fa54ce598cc4e32f654c38e24",
   "ui-board.pads.toml": "8fadc459da81d09b5c05023c281d3bf17e7c44a50b9a35f2c502a6f472792a1e"
  },
@@ -125,19 +125,19 @@
     },
     {
      "ref": "SW2",
-     "part": "SKQGAFE010",
+     "part": "SKQGADE010",
      "C": 84.1,
      "max_C": 90.0
     },
     {
      "ref": "SW1",
-     "part": "SKQGAFE010",
+     "part": "SKQGADE010",
      "C": 83.1,
      "max_C": 90.0
     },
     {
      "ref": "SW3",
-     "part": "SKQGAFE010",
+     "part": "SKQGADE010",
      "C": 81.2,
      "max_C": 90.0
     },
@@ -256,7 +256,7 @@
     },
     {
      "ref": "SW2",
-     "part": "SKQGAFE010",
+     "part": "SKQGADE010",
      "C": 94.3,
      "max_C": 90.0
     },
@@ -280,13 +280,13 @@
     },
     {
      "ref": "SW1",
-     "part": "SKQGAFE010",
+     "part": "SKQGADE010",
      "C": 92.2,
      "max_C": 90.0
     },
     {
      "ref": "SW3",
-     "part": "SKQGAFE010",
+     "part": "SKQGADE010",
      "C": 88.3,
      "max_C": 90.0
     },

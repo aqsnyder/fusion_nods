@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T10:37:29Z",
+ "generated": "2026-12-26T13:26:06Z",
  "board": {
   "file": "display-board.kicad_pcb",
-  "sha256": "a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f",
+  "sha256": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
@@ -708,14 +708,14 @@
      "A": 0.118
     },
     {
-     "x": 144.95,
-     "y": 92.05,
+     "x": 141.9,
+     "y": 94.35,
      "hole_mm": 0.2,
      "A": 0.118
     },
     {
-     "x": 141.9,
-     "y": 94.35,
+     "x": 144.95,
+     "y": 92.05,
      "hole_mm": 0.2,
      "A": 0.118
     }
@@ -758,7 +758,7 @@
   }
  ],
  "rails_since": {
-  "record": "2026-12-26T09:29:36Z",
+  "record": "2026-12-26T10:37:29Z",
   "board_changed": true,
   "rails": [
    {
@@ -769,38 +769,38 @@
    },
    {
     "name": "+5V: U10 to the three converters",
-    "change": "moved",
-    "was_drop_mV": 2.142,
+    "change": "same",
+    "was_drop_mV": 1.937,
     "was_status": "ok"
    },
    {
     "name": "+5V: the store to the three converters, after a plug is pulled",
-    "change": "moved",
-    "was_drop_mV": 2.074,
+    "change": "same",
+    "was_drop_mV": 1.856,
     "was_status": "ok"
    },
    {
     "name": "VPOS: U3 to the 5.9 V regulator",
     "change": "same",
-    "was_drop_mV": 12.069,
+    "was_drop_mV": 11.983,
     "was_status": "ok"
    },
    {
     "name": "AVDD: U4 to the screen connector",
-    "change": "moved",
-    "was_drop_mV": 12.291,
+    "change": "same",
+    "was_drop_mV": 11.479,
     "was_status": "ok"
    },
    {
     "name": "AVEE: U7 to the screen connector",
-    "change": "moved",
-    "was_drop_mV": 5.853,
+    "change": "same",
+    "was_drop_mV": 5.684,
     "was_status": "ok"
    },
    {
     "name": "+1V8: L1 to the screen connector",
-    "change": "moved",
-    "was_drop_mV": 18.151,
+    "change": "same",
+    "was_drop_mV": 13.439,
     "was_status": "ok"
    }
   ],

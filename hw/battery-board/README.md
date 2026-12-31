@@ -11,11 +11,12 @@ in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still 
 
 | | |
 |---|---|
-| Size | 56.0 × 15.2 mm, 4 layers, 1.2 mm; two holes at x = ±25 mm, from `mechanical/ecad/battery-board_*` |
-| Layers | L1 charger, output and connectors, L2 solid ground, L3 supply planes and the gauge bus, L4 cell wires, fuse, protection |
+| Size | 56.0 × 15.2 mm, 4 layers, 1.2 mm; two holes for M2 at x = ±25 mm and one for M1.6 at (4.6, 6.0), from `mechanical/ecad/battery-board_*` |
+| Layers | L1 charger, output, connectors, the cells' wires, L2 solid ground, L3 supply planes and the gauge bus, L4 fuse, protection, gauge |
 | Fab | [JLCPCB's JLC041211-3313](../tools/stackups.py), 1 oz of copper outside **and inside** (D-116). Rules `jlcpcb-multilayer`. Also passes `pcbway-standard` |
-| Parts | 63 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the two leaded thermistors, TH1 and TH2 |
-| Checks (2026-12-26) | ERC 0; DRC 0 errors with schematic parity. It warns that the 28 labels are only 0.8 and 0.9 mm high, those of the cells' wires too, and JLCPCB prints from 1.0 on: they grow with the board's next layout. With it four vias leave the pads of C10 and C11, where their open holes would draw the solder in ([`holes.py`](../tools/holes.py)). `fab.py verify` and `check` pass |
+| Ground to the case | None, on purpose: no copper of any net lies under the heads of the screws or on the posts of the tray. Else part of the goggle's current would return through the case and the cable's braid (D-118) |
+| Parts | 66 fitted, all with `MPN` and `Manufacturer`, all with a 3D model except the two leaded thermistors, TH1 and TH2 |
+| Checks (2026-12-26) | ERC 0; DRC 0 errors and 0 warnings with schematic parity. Its 27 labels are 1.0 mm high, as JLCPCB asks. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad since four have left those of C10 and C11 ([`holes.py`](../tools/holes.py)) |
 | Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
 | Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
 | Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |
@@ -26,14 +27,17 @@ anything by hand.
 
 ## What is on it
 
-- **Cells.** Three wires solder to the bottom: W1 cell +, W2 the joint between the two pairs, W3 cell −. F1 (5 A) is
-  next to W1, so the unfused copper on the board is a few millimetres long. The drawing assumes four Molicel
+- **Cells.** Three wires solder to the top, last of all, when cells and board are in the tray: W1 cell +, W2 the joint between the two
+  pairs, W3 cell −. F1 (5 A) is next to W1 on the bottom, so the unfused copper on the board is a few millimetres long. The drawing assumes four Molicel
   INR21700-P50B: 10 Ah, 72 Wh.
 - **Protection, balancing and gauge.** A BQ28Z610-R1 (U2) switches two CSD17577Q3A in the positive line and
   measures current in R24 (3 mΩ) in the negative line. TH1 is its thermistor, on leads, taped to a cell.
 - **Charger.** A BQ25886 (U1) boosts 5 V from USB-C to the cells. It has no firmware: resistors set it.
   TH2, also on leads and taped to a cell, lets it stop or slow down by cell temperature. In the pack a soft pad leads
   its heat into the metal tray.
+- **For a fall** (D-117). A third screw near the middle of the upper edge, H3, keeps the board from bending, and no ceramic capacitor on it is longer than
+  2 mm: C7 to C10 and C24 to C26, 22 µF each, are of size 0805. Five of them smooth the charger's output, three beside it and two at U3, and two stand on
+  the cells' rail. *At 8.4 V each has about 8 µF left.*
 - **Output.** A TPS259571 (U3) limits the cable current to 2.24 A, starts it slowly, and disconnects the head unit
   before the gauge has to cut the cells off.
 
@@ -121,14 +125,15 @@ charger, now and again after the cells are soldered.
 4. `+PACK` (TP1), then `+VOUT` (TP3) have come up. Let the supply give 3 A, and load the output with 1.5 A: the current in `gauge.py show` should be within
    3 % of a meter's between the supply and W1. Then load it past 2.24 A to see U3 limit.
 5. Lower the supply to check that U3 opens at 5.3 V and U2 at 5.2 V.
-6. Only then solder cells: W3, W2, W1 in that order. Wake U2 with 5 V once more: it has kept its settings, and `gauge.py show` should name no fault. Watch the first
+6. Only then solder cells, with the board on its three screws and the cells on their ledges: from the top, W3, W2, W1 in that order. Strip the wires 2 to 3 mm, for
+   the tray's floor is 3.8 mm behind the board. Wake U2 with 5 V once more: it has kept its settings, and `gauge.py show` should name no fault. Watch the first
    charge and measure U1's temperature (Q-40). Without the pad to the tray U1 throttles itself at 120 °C, which does no harm.
 
 Solder W1 to W3 with the cells' far ends insulated. The cells can deliver over 100 A into a slip on the unfused side.
 
 ## Checks on the real copper
 
-Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are estimates, in 35 °C air where nothing else is said.
+Simulated from the board file with kicad-physics on 2026-12-26. Temperatures are estimates, in 35 °C air where nothing else is said.
 
 | Check | Result |
 |---|---|
@@ -136,10 +141,10 @@ Simulated from the board file with kicad-physics on 2026-12-25. Temperatures are
 | Cell + to cable at 2.24 A, copper only | about 40 mV; the ground return adds 4 mV |
 | R24 current reading | exact: both taps leave from its own pads |
 | Charging at 1.5 A on the bench, or while the head unit runs, no pad | *U1 at 120 °C or more without its own protection. It lowers the current at 120 °C, so charging slows down* |
-| Charging at 1.5 A in the pack, soft pad to the tray | *62 °C at the hottest place, between U1 and the inductor L1. The pad takes 0.7 of the 0.9 W* |
+| Charging at 1.5 A in the pack, soft pad to the tray | *62 °C at the hottest place, under U1. The pad takes 0.7 of the 0.9 W* |
 | The same on the hottest day, 49 °C outside | *76 °C. U1 comes nearest to its maker's limit, 75 of 85 °C* |
 | Head unit at 8 W from the cells | *49 °C at U3* |
-| Head unit at 2.24 A, the most that the board gives, on the hottest day | *75 °C at U3, made for 125. D3 comes nearest to its maker's limit, 67 of 85 °C* |
+| Head unit at 2.24 A, the most that the board gives, on the hottest day | *77 °C at U3, made for 125. D3 comes nearest to its maker's limit, 67 of 85 °C* |
 
 kicad-physics can't describe a soft pad, so [`hw/tools/padheat.py`](../tools/padheat.py) runs its solver with one put in, from
 `battery-board.pads.toml`: a 1 mm sheet squeezed to 0.8 mm, 6.2 W/mK, against a tray 6 K warmer than the air. The pad needs the board's lower side bare under
@@ -150,7 +155,7 @@ After a layout change: `kicad-physics all battery-board.kicad_pcb`, then `python
 
 ## Circuit simulation
 
-Simulated from the schematic with kicad-spice on 2026-12-25, with TI's own models of U3 and the cell transistors.
+Simulated from the schematic with kicad-spice on 2026-12-26, with TI's own models of U3 and the cell transistors.
 The head unit, the cell path and the short are simple stand-ins, so the figures are estimates.
 
 | Case | Result |
@@ -176,8 +181,6 @@ again after a layout change.
 
 ## Before ordering
 
-- **Not with C7 to C10 as they are.** These four, 22 µF, are the only ceramic capacitors in the goggle that are 3.2 mm long. Boards bent as fast as in a fall [cracked a third to two thirds](../../docs/toughness.md#a-fall-and-what-is-inside)
-  of such capacitors, and behind these stands the battery. With the model's next version the board gets a third screw at (4.4, 6.0) and shorter capacitors (D-117).
 - R24 is a Vishay WSLP12063L000FEA: 11,985 at DigiKey on 2026-12-23. The first drawing's Stackpole part had none until June 2027.
 - The footprints of U2, U3 and F1 were compared with the makers' files on 2026-12-22, see
   [`hw/lib/CHECKED.md`](../lib/CHECKED.md). U2's copper and paste are TI's own examples (data sheet, drawing

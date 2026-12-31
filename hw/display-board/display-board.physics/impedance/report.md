@@ -17,7 +17,7 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | DSI port 2, D1 (pair) | 100 | 93.2 | -6.8 | 14.9 | 0.0 | 8.0 | ok |
 | DSI port 2, D2 (pair) | 100 | 103.2 | +3.2 | 14.9 | 0.0 | 8.0 | ok |
 
-No line has moved since the record of 2026-12-26 09:29 UTC (the board file has changed since).
+No line has moved since the record of 2026-12-26 10:37 UTC (the board file has changed since).
 
 ## DSI port 1, D3
 
@@ -268,11 +268,11 @@ No line has moved since the record of 2026-12-26 09:29 UTC (the board file has c
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f` |
-| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069` |
+| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-26 10:37:29 UTC |
+| Run at | 2026-12-26 13:26:06 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

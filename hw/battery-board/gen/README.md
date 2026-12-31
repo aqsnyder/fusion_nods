@@ -10,7 +10,7 @@ A change made in KiCad's editors is overwritten by the next run.
 | `mklib.py` | The parts that are not in KiCad's libraries, into `hw/lib` (symbols, footprints, stand-in 3D models) |
 | `gen_sch.py` | `cells.kicad_sch`, `charger.kicad_sch`, the sheet symbols on the root sheet, `frontpages.json` |
 | `layout.py` | `battery-board.kicad_pcb` |
-| `routes.ses` | Nothing. The router's last result: `finish` takes it when the work folder holds none, so `build` and `finish` alone make the committed board again |
+| `routes.ses` | Nothing. The router's last result: `finish` takes it when the work folder holds none, so `build` and `finish` alone make the committed board again. On 2026-12-26 its wires were kept while parts moved: seven are out of it and drawn in `TRACKS` instead, and three have new ends. A fresh run of the router joins everything too, but takes the USB pair through more vias |
 
 `board-template.kicad_pcb` is the empty board as kicad-project-template's `new-board` made it. `layout.py` starts
 from it each time.

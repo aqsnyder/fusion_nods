@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T21:20:05Z",
+ "generated": "2026-12-26T01:41:24Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9",
+  "sha256": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -30,7 +30,7 @@
    "h_top_W_m2K": 9.0,
    "h_bottom_W_m2K": 9.0,
    "mesh_mm": 0.5,
-   "nodes": 231955,
+   "nodes": 232356,
    "heat_W": 3.38,
    "parts_W": 3.38,
    "hottest_C": 147.55,
@@ -42,36 +42,36 @@
     "near": "U7",
     "pad": "U7:8"
    },
-   "out_top_W": 1.69354,
-   "out_bottom_W": 1.68646,
+   "out_top_W": 1.69355,
+   "out_bottom_W": 1.68645,
    "sources": [
     {
      "name": "U1",
      "W": 1.6,
      "pads": 484,
-     "C": 128.49,
+     "C": 128.5,
      "hottest_C": 138.18
     },
     {
      "name": "U2",
      "W": 0.35,
      "pads": 200,
-     "C": 114.54,
-     "hottest_C": 123.96
+     "C": 114.55,
+     "hottest_C": 123.97
     },
     {
      "name": "U4",
      "W": 0.15,
      "pads": 49,
-     "C": 104.17,
-     "hottest_C": 106.56
+     "C": 104.15,
+     "hottest_C": 106.55
     },
     {
      "name": "U6",
      "W": 0.2,
      "pads": 11,
-     "C": 126.86,
-     "hottest_C": 134.72
+     "C": 126.87,
+     "hottest_C": 134.73
     },
     {
      "name": "U7",
@@ -91,21 +91,21 @@
      "name": "U9",
      "W": 0.08,
      "pads": 11,
-     "C": 125.92,
+     "C": 125.93,
      "hottest_C": 128.98
     },
     {
      "name": "U10",
      "W": 0.12,
      "pads": 11,
-     "C": 125.8,
-     "hottest_C": 129.58
+     "C": 125.81,
+     "hottest_C": 129.59
     },
     {
      "name": "U11",
      "W": 0.2,
      "pads": 11,
-     "C": 126.1,
+     "C": 126.11,
      "hottest_C": 134.06
     },
     {
@@ -113,14 +113,14 @@
      "W": 0.1,
      "pads": 11,
      "C": 124.83,
-     "hottest_C": 128.75
+     "hottest_C": 128.76
     },
     {
      "name": "U13",
      "W": 0.1,
      "pads": 12,
      "C": 125.33,
-     "hottest_C": 127.45
+     "hottest_C": 127.46
     }
    ],
    "parts": [
@@ -134,11 +134,11 @@
     },
     {
      "ref": "U6",
-     "C": 134.72
+     "C": 134.73
     },
     {
      "ref": "U11",
-     "C": 134.04
+     "C": 134.05
     },
     {
      "ref": "R30",
@@ -150,7 +150,7 @@
     },
     {
      "ref": "C33",
-     "C": 131.16
+     "C": 131.17
     },
     {
      "ref": "R32",
@@ -162,7 +162,7 @@
     },
     {
      "ref": "U10",
-     "C": 129.58
+     "C": 129.59
     }
    ],
    "mesh_check": {
@@ -181,7 +181,7 @@
    "h_top_W_m2K": 25.0,
    "h_bottom_W_m2K": 25.0,
    "mesh_mm": 0.5,
-   "nodes": 231955,
+   "nodes": 232356,
    "heat_W": 3.38,
    "parts_W": 3.38,
    "hottest_C": 85.94,
@@ -193,8 +193,8 @@
     "near": "U7",
     "pad": "U7:8"
    },
-   "out_top_W": 1.69987,
-   "out_bottom_W": 1.68013,
+   "out_top_W": 1.69989,
+   "out_bottom_W": 1.68011,
    "sources": [
     {
      "name": "U1",
@@ -208,14 +208,14 @@
      "W": 0.35,
      "pads": 200,
      "C": 57.82,
-     "hottest_C": 66.11
+     "hottest_C": 66.12
     },
     {
      "name": "U4",
      "W": 0.15,
      "pads": 49,
-     "C": 49.86,
-     "hottest_C": 51.63
+     "C": 49.85,
+     "hottest_C": 51.62
     },
     {
      "name": "U6",
@@ -235,14 +235,14 @@
      "name": "U8",
      "W": 0.08,
      "pads": 11,
-     "C": 67.38,
-     "hottest_C": 70.21
+     "C": 67.37,
+     "hottest_C": 70.2
     },
     {
      "name": "U9",
      "W": 0.08,
      "pads": 11,
-     "C": 64.06,
+     "C": 64.07,
      "hottest_C": 67.12
     },
     {
@@ -264,13 +264,13 @@
      "W": 0.1,
      "pads": 11,
      "C": 62.84,
-     "hottest_C": 66.72
+     "hottest_C": 66.73
     },
     {
      "name": "U13",
      "W": 0.1,
      "pads": 12,
-     "C": 63.34,
+     "C": 63.35,
      "hottest_C": 65.5
     }
    ],
@@ -297,7 +297,7 @@
     },
     {
      "ref": "U8",
-     "C": 70.21
+     "C": 70.2
     },
     {
      "ref": "C33",
@@ -326,8 +326,8 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-25T21:17:49Z",
-  "board_changed": false,
+  "record": "2026-12-26T01:10:05Z",
+  "board_changed": true,
   "heat": [
    {
     "name": "On the bench at full load, still air at 25 C, no fan",

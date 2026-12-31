@@ -8,7 +8,7 @@ nav_order: 15
 Parts cost for the whole programme, by stage. The rows live in
 [`bom/parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/parts.csv) and the table below is the
 output of `python3 bom/bom_cost.py`. Paste it again after any change to the CSV. The rows follow the wide goggle
-(D-29) as of model v0.14, 2026-12-23; section 13 of the [study](01-architecture-study.md) priced the earlier two-tube layout. Prices of
+(D-29) as of model v0.15, 2026-12-31; section 13 of the [study](01-architecture-study.md) priced the earlier two-tube layout. Prices of
 the goggle's single parts are in [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv).
 
 **[V]** = price checked on a vendor or distributor page. **[E]** = estimate. **paid** = bought, with the price
@@ -50,7 +50,7 @@ professional-grade core is **$17-21k**, of which about **$3.8-5.3k** (with conti
 be ordered. It doesn't have to be spent at once: [the first step](bench.md#what-to-buy-first), the camera with two kinds of lenses on a Raspberry Pi, is *$340 to $540* and shows whether the night picture is good enough.
 
 **About $4,000 of that is what any climate and 20 m of water cost** ([toughness](toughness.md)). Until 2026-12-23 it was $13-16k. The windows come to $564 with zinc selenide before the thermal
-lens or $2,075 with germanium (Q-76), the battery case is metal, there are 23 metal parts instead of 15, and every joint has its O-ring.
+lens or $2,075 with germanium (Q-76), the battery case is metal, there are 25 metal parts instead of 15, and every joint has its O-ring.
 
 {: .important }
 **The custom lens pair is not in the total.** It would add *$10,000 to $18,000* for a first pair, by

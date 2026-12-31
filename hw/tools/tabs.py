@@ -9,7 +9,7 @@ usage, from the repository root:
 An assembly line takes no board as small as ours: JLCPCB's begins at 70 x 70 mm
 (https://jlcpcb.com/capabilities/pcb-assembly-capabilities). So the fab puts a frame round a board, joins the two by a few small
 tabs, cuts the board free at the end, and asks nobody where the tabs may be. Here it matters. Beside some edges the goggle leaves
-0.2 or 0.3 mm, and what is left of a tab there would push the board, on board B the image sensor with it, out of its place. And a
+0.3 or 0.4 mm, and what is left of a tab there would push the board, on board B the image sensor with it, out of its place. And a
 tab that is broken off bends the board, which cracks ceramic capacitors close by.
 
 TABS is the one list of good places. The room comes from the model, through mechanical/ecad/edges.json (fit.py edges), the parts from

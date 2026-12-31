@@ -30,7 +30,7 @@ A small computer would collect a whole picture, work on it, and then wait for th
 
 ## Cameras level with the eyes
 
-The two low-light cameras stand at the height of the eyes and 84 mm ahead of them. So everything appears where it is. Only near things look a little larger, as if the wearer leaned forward.
+The two low-light cameras stand at the height of the eyes and 83 mm ahead of them. So everything appears where it is. Only near things look a little larger, as if the wearer leaned forward.
 
 {{ draw("offset", "The camera stands on the eye's own line of sight, but closer to the object, so the object fills a wider angle.") }}
 

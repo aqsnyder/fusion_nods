@@ -1,0 +1,371 @@
+{
+ "schema": 1,
+ "tool": {
+  "name": "kicad-physics",
+  "version": "0.2.0"
+ },
+ "generated": "2026-12-26T13:20:43Z",
+ "board": {
+  "file": "battery-board.kicad_pcb",
+  "sha256": "5dc06d7f9e033810ca76c0cc5c6be0c16c18ddea68c55fca266e09544da46a9f",
+  "format": "20260206 (KiCad 10.0)",
+  "git": {
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
+   "dirty": true
+  }
+ },
+ "sidecar": {
+  "file": "battery-board.physics.toml",
+  "sha256": "5a8dc83c54030ab16e8a2ae85c3a4118aaa4056ea115ba2683821b1cb277400e"
+ },
+ "command": "kicad-physics returns battery-board.kicad_pcb",
+ "check": "returns",
+ "status": "ok",
+ "returns": {
+  "status": "ok",
+  "track_mm": 559.2,
+  "off_mm": 104.1,
+  "layers": [
+   {
+    "layer": "F.Cu",
+    "planes": [
+     "In1.Cu"
+    ],
+    "track_mm": 231.8,
+    "off_mm": 17.4
+   },
+   {
+    "layer": "In2.Cu",
+    "planes": [
+     "In1.Cu",
+     "B.Cu"
+    ],
+    "track_mm": 60.8,
+    "off_mm": 7.5
+   },
+   {
+    "layer": "B.Cu",
+    "planes": [
+     "In2.Cu"
+    ],
+    "track_mm": 266.6,
+    "off_mm": 79.2
+   }
+  ],
+  "planes": [
+   {
+    "layer": "F.Cu",
+    "net": "GND",
+    "pieces": 2,
+    "mm2": 318.5
+   },
+   {
+    "layer": "In1.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 745.2
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+SYS",
+    "pieces": 1,
+    "mm2": 96.7
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "CELL_NEG",
+    "pieces": 1,
+    "mm2": 88.2
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "GND",
+    "pieces": 1,
+    "mm2": 399.5
+   },
+   {
+    "layer": "B.Cu",
+    "net": "GND",
+    "pieces": 3,
+    "mm2": 257.9
+   }
+  ],
+  "findings": [
+   {
+    "kind": "split",
+    "net": "GAUGE_SCL",
+    "layer": "B.Cu",
+    "x": 143.986,
+    "y": 99.877,
+    "run_mm": 7.27,
+    "what": "from GND on In2.Cu to +SYS on In2.Cu",
+    "other_net": true,
+    "n": 1,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "Net-(U2-VC2)",
+    "layer": "B.Cu",
+    "x": 128.8,
+    "y": 101.958,
+    "run_mm": 2.28,
+    "what": "from CELL_NEG on In2.Cu to +SYS on In2.Cu",
+    "other_net": true,
+    "n": 2,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "/Cells and protection/GATE_CHG",
+    "layer": "B.Cu",
+    "x": 127.3,
+    "y": 102.072,
+    "run_mm": 2.06,
+    "what": "from CELL_NEG on In2.Cu to +SYS on In2.Cu",
+    "other_net": true,
+    "n": 3,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "Net-(U2-VC1)",
+    "layer": "B.Cu",
+    "x": 133.263,
+    "y": 102.415,
+    "run_mm": 1.53,
+    "what": "from +SYS on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 4,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "/Charger and output/REGN",
+    "layer": "B.Cu",
+    "x": 141.197,
+    "y": 96.947,
+    "run_mm": 0.29,
+    "what": "from GND on In2.Cu to +SYS on In2.Cu",
+    "other_net": true,
+    "n": 5,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "Net-(U2-VC1)",
+    "layer": "B.Cu",
+    "x": 132.094,
+    "y": 106.203,
+    "run_mm": 0.27,
+    "what": "from GND on In2.Cu to CELL_NEG on In2.Cu",
+    "other_net": true,
+    "n": 6,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "/Charger and output/REGN",
+    "layer": "B.Cu",
+    "x": 149.131,
+    "y": 99.803,
+    "run_mm": 0.21,
+    "what": "from +SYS on In2.Cu to GND on In2.Cu",
+    "other_net": true,
+    "n": 7,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "GAUGE_SCL",
+    "layer": "B.Cu",
+    "x": 148.303,
+    "y": 99.803,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +SYS on In2.Cu",
+    "other_net": true,
+    "n": 8,
+    "accepted": false
+   },
+   {
+    "kind": "split",
+    "net": "Net-(U2-VC1)",
+    "layer": "B.Cu",
+    "x": 136.19,
+    "y": 96.947,
+    "run_mm": 0.21,
+    "what": "from GND on In2.Cu to +SYS on In2.Cu",
+    "other_net": true,
+    "n": 9,
+    "accepted": false
+   },
+   {
+    "kind": "gap",
+    "net": "+PACK",
+    "layer": "F.Cu",
+    "x": 124.901,
+    "y": 96.38,
+    "run_mm": 2.7,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 3.2,
+    "n": 10,
+    "accepted": false
+   },
+   {
+    "kind": "gap",
+    "net": "VBUS",
+    "layer": "F.Cu",
+    "x": 143.05,
+    "y": 100.42,
+    "run_mm": 2.2,
+    "what": "over a gap in GND on In1.Cu",
+    "way_mm": 2.1,
+    "n": 11,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "Net-(U2-VC2)",
+    "layer": "B.Cu",
+    "x": 131.319,
+    "y": 93.213,
+    "run_mm": 13.15,
+    "what": "off the edge of +SYS on In2.Cu",
+    "n": 12,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "/Cells and protection/+FUSED",
+    "layer": "B.Cu",
+    "x": 123.506,
+    "y": 94.796,
+    "run_mm": 5.87,
+    "what": "off the edge of +SYS on In2.Cu",
+    "n": 13,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "+PACK",
+    "layer": "B.Cu",
+    "x": 133.0,
+    "y": 95.146,
+    "run_mm": 5.11,
+    "what": "off the edge of +SYS on In2.Cu",
+    "n": 14,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "/Cells and protection/FET_DRAIN",
+    "layer": "B.Cu",
+    "x": 128.195,
+    "y": 94.43,
+    "run_mm": 4.48,
+    "what": "with no plane near it",
+    "n": 15,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "+CELL",
+    "layer": "B.Cu",
+    "x": 115.572,
+    "y": 94.45,
+    "run_mm": 3.15,
+    "what": "with no plane near it",
+    "n": 16,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "/Cells and protection/GAUGE_PACK",
+    "layer": "B.Cu",
+    "x": 127.0,
+    "y": 102.205,
+    "run_mm": 2.61,
+    "what": "off the edge of +SYS on In2.Cu",
+    "n": 17,
+    "accepted": false
+   },
+   {
+    "kind": "off",
+    "net": "Net-(U1-BTST)",
+    "layer": "B.Cu",
+    "x": 127.703,
+    "y": 96.297,
+    "run_mm": 2.37,
+    "what": "with no plane near it",
+    "n": 18,
+    "accepted": false
+   },
+   {
+    "kind": "via",
+    "net": "Net-(J1-CC1)",
+    "layer": "F.Cu to B.Cu",
+    "x": 137.825,
+    "y": 99.51,
+    "what": "its planes are GND on one side and +SYS on the other, and the nearest part between them, C11, is 11.2 mm away",
+    "far_mm": 11.2,
+    "n": 19,
+    "accepted": false
+   },
+   {
+    "kind": "via",
+    "net": "/Cells and protection/GATE_DSG",
+    "layer": "In2.Cu to B.Cu",
+    "x": 134.0,
+    "y": 99.45,
+    "what": "its planes are GND on one side and +SYS on the other, and the nearest part between them, C6, is 8.6 mm away",
+    "far_mm": 8.6,
+    "n": 20,
+    "accepted": false
+   },
+   {
+    "kind": "via",
+    "net": "/Cells and protection/GAUGE_PACK",
+    "layer": "In2.Cu to B.Cu",
+    "x": 133.3,
+    "y": 99.45,
+    "what": "its planes are GND on one side and +SYS on the other, and the nearest part between them, C6, is 7.9 mm away",
+    "far_mm": 7.9,
+    "n": 21,
+    "accepted": false
+   }
+  ],
+  "listed": 21,
+  "accepted": 0,
+  "counts": {
+   "split": 9,
+   "gap": 2,
+   "off": 7,
+   "via": 3
+  },
+  "layer_changes": {
+   "judged": 22,
+   "median_mm": 2.8,
+   "worst_mm": 11.2
+  },
+  "max_listed": null,
+  "settings": {
+   "plane_mm2": 50.0,
+   "min_way_mm": 2.0,
+   "min_run_mm": 2.0,
+   "via_reach_mm": 5.0
+  },
+  "notes": [],
+  "plots": [
+   "returns_F_Cu.png",
+   "returns_In2_Cu.png",
+   "returns_B_Cu.png"
+  ]
+ },
+ "returns_since": {
+  "record": "2026-12-26T01:40:32Z",
+  "board_changed": true,
+  "new": [],
+  "gone": [],
+  "was_listed": 21
+ }
+}

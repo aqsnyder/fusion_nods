@@ -49,6 +49,7 @@
 			)
 			(layer "F.Mask"
 				(type "Top Solder Mask")
+				(color "Black")
 				(thickness 0.01524)
 				(material "Liquid Ink")
 				(epsilon_r 3.8)
@@ -115,6 +116,7 @@
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
+				(color "Black")
 				(thickness 0.01524)
 				(material "Liquid Ink")
 				(epsilon_r 3.8)

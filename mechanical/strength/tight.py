@@ -2,12 +2,12 @@
 """Does every screw hold what pulls on it, and how tight is it turned?
 
     python3 mechanical/strength/tight.py             # tight.json beside this file; five minutes
-    python3 mechanical/strength/tight.py --next      # the same for the model's next version: run it through ../onshape/local.py, with that version's own STEP files in ../parts
 
 strength.py asks what the metal bears, and counts the screws as a part of what they stand in. Here each screw is a spring as stiff as its shank, which pulls at its head and
 can't push. A dowel holds only across, and the part may lift off what it stands on. So every screw gets its own share: of the pods in a knock, of the whole goggle at its
 mount, of the air that stays inside in an aircraft's hold. Beside it stands what a screw of its metal bears, and how hard it clamps when it is turned as tight as we ask.
-How a fall goes on when the part under the screws has begun to bend is bend.py's. What this leaves out stands in README.md.
+How a fall goes on when the part under the screws has begun to bend is bend.py's. What this leaves out stands in README.md. tight.json also keeps what came out for the version
+before, with ordinary screws everywhere: that is calculated again only in a checkout of that version, for it takes its STEP files.
 
 Needs what strength.py needs.
 """
@@ -20,6 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 import strength
+from layout import NOW
 from strength import CRASH, HERE, HOLD, KNOCK, WRONG
 
 METAL = {   # MPa: where a screw stretches for good and where it tears, at the least; its modulus
@@ -43,27 +44,20 @@ SIZE = 2.0                  # mm: the elements. The pulls change by 2 % with fin
 TURN = {("M1.6", ORDINARY): 0.06, ("M2", ORDINARY): 0.12, ("M2.5", ORDINARY): 0.24, ("No. 4-40", ORDINARY): 0.3,
         ("M2", TITANIUM): 0.12, ("M2.5", TITANIUM): 0.45, ("M3", TITANIUM): 0.45, ("No. 4-40", A286): 0.45}
 
-# What is held: thread, head, metal, how many screws. Today's parts list asks for ordinary screws everywhere
-TODAY = {
-    "Pod carrier": ("M2.5", "countersunk", ORDINARY, 4),
-    "Mount bridge": ("M2.5", "pan", ORDINARY, 4),
-    "Mount shoe": ("No. 4-40", "socket", ORDINARY, 4),
-    "Rear cover": ("M1.6", "countersunk", ORDINARY, 4),
-    "Rear cover, sealing screws": ("M2", "pan", ORDINARY, 2),
-    "Bottom cover, sealing screws": ("M2", "pan", ORDINARY, 4),
-    "Button lid": ("M1.6", "countersunk", ORDINARY, 4),
-    "Pod covers": ("M1.6", "countersunk", ORDINARY, 8),
-    "Battery lid": ("M2", "pan", ORDINARY, 8),
-}
-NEXT = {
+# What is held: thread, head, metal, how many screws
+JOINTS = {
     "Pod carrier, rear screws": ("M3", "socket", TITANIUM, 2),
     "Pod carrier, front screws": ("M2.5", "countersunk", TITANIUM, 2),
     "Mount bridge": ("M2.5", "low", TITANIUM, 4),
     "Mount shoe": ("No. 4-40", "socket", A286, 4),
     "Battery lid": ("M2", "socket", TITANIUM, 7),
+    "Rear cover": ("M1.6", "countersunk", ORDINARY, 4),
+    "Rear cover, sealing screws": ("M2", "pan", ORDINARY, 2),
+    "Bottom cover, sealing screws": ("M2", "pan", ORDINARY, 4),
+    "Button lid": ("M1.6", "countersunk", ORDINARY, 4),
+    "Pod covers": ("M1.6", "countersunk", ORDINARY, 8),
 }
-GAS = {"next": 0.35}        # MPa in the battery's case while a cell fails, by ../heat/cell.py. Today's lid flies off whatever holds it
-JOINTS = {"today": TODAY, "next": NEXT | {name: q for name, q in TODAY.items() if name not in NEXT and name != "Pod carrier"}}
+GAS = 0.35                  # MPa in the battery's case while a cell fails, by ../heat/cell.py
 COVERS = {"rear cover": (0, -1, 0), "bottom cover": (0, 0, 1), "button lid": (-1, 0, 0), "pod cover": (0, 1, 0), "battery lid": (0, 1, 0)}       # how their screws pull them: x left, back, up
 
 
@@ -174,13 +168,13 @@ def each(beside, *names):
 
 
 # ---------------------------------------------------------------- the joints
-def standing(when):
+def standing():
     """The pod carrier, what holds it, and to which joint each of its screws belongs."""
     part = strength.Part("FN-125", "7075-T6", SIZE)
     beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 8", "Screw M3 x 8", "Pod carrier", "Dowel pin")))
     screws = each(beside, "Screw M*")
-    joints = [next(name for name, (thread, *_) in JOINTS[when].items() if name.startswith("Pod carrier") and beside.name[s[0]].startswith(f"Screw {thread} ")) for s in screws]
-    return part, Held(part, beside.rest("Sensor housing"), screws, (0, 0, -1), [shank(JOINTS[when][j]) for j in joints], np.flatnonzero(beside.near("Dowel*", within=0.36))), joints
+    joints = [next(name for name, (thread, *_) in JOINTS.items() if name.startswith("Pod carrier") and beside.name[s[0]].startswith(f"Screw {thread} ")) for s in screws]
+    return part, Held(part, beside.rest("Sensor housing"), screws, (0, 0, -1), [shank(JOINTS[j]) for j in joints], np.flatnonzero(beside.near("Dowel*", within=0.36))), joints
 
 
 def by_joint(joints, pull, across):
@@ -188,9 +182,9 @@ def by_joint(joints, pull, across):
     return {name: worst(*(q[[j == name for j in joints]] for q in (pull, across))) for name in sorted(set(joints))}
 
 
-def carrier(when, first):
+def carrier(first):
     """Both pods in a knock, in every fourth of twelve directions."""
-    part, held, joints = standing(when)
+    part, held, joints = standing()
     out = {}
     for a, way in strength.ways()[first::4]:
         for name, q in by_joint(joints, *carry(held, part.load(strength.on_the_pins(part, a)[0]))).items():
@@ -199,7 +193,7 @@ def carrier(when, first):
     return out
 
 
-def mount(when, *ways):
+def mount(*ways):
     """The whole goggle at its mount, stopped dead: the bridge on the housing, and the shoe on the bridge."""
     part = strength.Part("FN-126", "7075-T6", SIZE)
     beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 6", "Mount bridge", "Dovetail", "Shoe screw")))
@@ -209,13 +203,13 @@ def mount(when, *ways):
         d = {"down": (0, 0, -1), "up": (0, 0, 1), "ahead": (0, 1, 0), "back": (0, -1, 0), "sideways": (1, 0, 0)}[name]
         for joint, faces, sign, under, screws, way in (("Mount bridge", seat, -1, "Sensor housing", "Screw M2.5*", (0, 0, -1)), ("Mount shoe", foot, 1, "Dovetail*", "Shoe screw*", (0, 0, 1))):
             screws = each(beside, screws)
-            held = Held(part, beside.rest(under), screws, way, [shank(JOINTS[when][joint])] * len(screws))
+            held = Held(part, beside.rest(under), screws, way, [shank(JOINTS[joint])] * len(screws))
             out[joint][name] = worst(*carry(held, sign * part.load(strength.handed_on(part, faces, d))))
             print(f"    {joint}, {CRASH} g on the goggle, {name}: {out[joint][name]} N", flush=True)
     return out
 
 
-def covers(when, *names):
+def covers(*names):
     """What the air inside does to the covers' screws in an aircraft's hold, and the gas of a failing cell to those of the battery's lid."""
     out = {}
     for name in names:
@@ -223,11 +217,11 @@ def covers(when, *names):
         part, beside, one = strength.under_water(name, space, SIZE)
         rests, reach = strength.PARTS[name][-1], strength.reaching(beside, space, strength.PARTS[name][-1][0])
         screws = [reach[beside.number[reach] == n] for n in np.unique(beside.number[reach])]
-        joints = [next(k for k in JOINTS[when] if k.lower().startswith(name) and k.endswith("sealing screws") == beside.name[s[0]].startswith("Sealing")) for s in screws]
-        for case, inside in [("aircraft hold", -HOLD)] + [("failing cell", GAS[when])] * (name == "battery lid" and when in GAS):
-            pull, across = carry(Held(part, beside.rest(*rests), screws, COVERS[name], [shank(JOINTS[when][j]) for j in joints]), part.load(-inside * one))
+        joints = [next(k for k in JOINTS if k.lower().startswith(name) and k.endswith("sealing screws") == beside.name[s[0]].startswith("Sealing")) for s in screws]
+        for case, inside in [("aircraft hold", -HOLD)] + [("failing cell", GAS)] * (name == "battery lid"):
+            pull, across = carry(Held(part, beside.rest(*rests), screws, COVERS[name], [shank(JOINTS[j]) for j in joints]), part.load(-inside * one))
             for joint in sorted(set(joints)):
-                thread, head, metal, _ = JOINTS[when][joint]
+                thread, head, metal, _ = JOINTS[joint]
                 pick = [j == joint for j in joints]
                 if head != "countersunk":       # what goes across comes from the cover's bending alone, so a flat head slides instead of passing on more than it rubs
                     across = np.minimum(across, RUBS[1] * np.maximum(pull, clamps(thread, head, TURN[thread, metal] * (1 - DRIVER), RUBS[1])[0]))
@@ -256,23 +250,22 @@ def judge(name, joint, loads):
             "times": round(min(stretches, tears) / together(pull, across), 2), "torn_at": round(tears / together(pull, across), 2)}
 
 
-def main(*args):
+def main():
     record = HERE / "tight.json"
     found = json.loads(record.read_text()) if record.exists() else {}
-    when = "next" if "--next" in args else "today"
-    jobs = [("covers", when, "battery lid"), *(("carrier", when, k) for k in range(4)), ("mount", when, "down", "up"), ("mount", when, "ahead", "back", "sideways"),
-            ("covers", when, "rear cover", "button lid"), ("covers", when, "bottom cover", "pod cover")]
+    jobs = [("covers", "battery lid"), *(("carrier", k) for k in range(4)), ("mount", "down", "up"), ("mount", "ahead", "back", "sideways"),
+            ("covers", "rear cover", "button lid"), ("covers", "bottom cover", "pod cover")]
     loads = {}
     with ProcessPoolExecutor(4, max_tasks_per_child=1, mp_context=multiprocessing.get_context("spawn")) as pool:
         for part in pool.map(one, jobs):
             for name, q in part.items():
                 loads.setdefault(name, {}).update(q)
-    found[when] = {"joints": {name: judge(name, joint, loads[name]) for name, joint in JOINTS[when].items()}, "loads": loads}
-    for name, q in found[when]["joints"].items():
+    found[NOW] = {"joints": {name: judge(name, joint, loads[name]) for name, joint in JOINTS.items()}, "loads": loads}
+    for name, q in found[NOW]["joints"].items():
         print(f"{name:28} {q['screws']} x {q['thread']:8} {q['metal']:25} {q['Nm']} N m clamps with {q['clamps_N'][0]} to {q['clamps_N'][1]} N ({q['full']}); {q['when']}: {q['pull_N']} N, across"
               f" {q['across_N']}; stretches at {q['stretches_N']} N, tears at {q['tears_N']}: {q['times']} times that, torn at {q['torn_at']}")
     record.write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main()

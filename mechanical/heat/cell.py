@@ -2,7 +2,7 @@
 """One of the battery's four cells fails, in a closed case at the back of the head: does the case burst, and do the other three go as well?
 
     python3 mechanical/heat/cell.py                     # cell.json beside this file; two minutes
-    python3 mechanical/heat/cell.py --next OTHER.glb    # the same for the 3D file of the model's next version, and docs/assets/img/cell-fails.svg with both
+    python3 mechanical/heat/cell.py --before OLDER.glb    # the same for the 3D file of the version before. Each draws docs/assets/img/cell-fails.svg with both
     python3 mechanical/heat/cell.py --test              # what the program makes of cells and packs that others have measured
 
 A lithium-ion cell that fails lets its gas out within a fraction of a second, throws out half of what is in it, burns and stays hot. So there are two calculations. The first
@@ -23,6 +23,8 @@ from scipy.integrate import solve_ivp
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "mechanical/onshape"))
+from layout import BEFORE, NOW  # noqa: E402
 
 # ---------------------------------------------------------------- a cell that fails
 ENERGY = 18.0                           # Wh in one of ours, full
@@ -46,11 +48,12 @@ BOARD = 2.0                             # ml that board E and its parts take, wh
 PLATE, MICA, PAPER = "Blow-out plate", "Mica paper", "Fibre paper"         # names in the model
 STICKS = 2.0, 6.0                       # bar at which a plate lets go: its O-ring's friction after a long rest and two drops of silicone; and if years without grease have tripled that
 SLIDES = 2.3                            # mm that a plate moves before gas gets past it, and the lid
-# bar from within at which metal begins to stay bent (../strength/, "In an aircraft's hold"); and the lid: mm2, mm round it, g, bar at which its eight M2 of ordinary stainless steel tear
-BENDS, LID = {"today": 3.5, "next": 3.7}, (8024, 358, 45, 8 * 500 * 2.07 / 8024 * 10)
-SLEEVE = 0.1                            # mm of mica paper round each cell of the next version
+BENDS = {BEFORE: 3.5, NOW: 3.7}         # bar from within at which metal begins to stay bent (../strength/, "In an aircraft's hold")
+# The lid: mm2, mm round it, g, bar at which its M2 screws tear: eight of ordinary stainless steel, now seven of titanium
+LID = {BEFORE: (8024, 358, 45, 8 * 500 * 2.07 / 8024 * 10), NOW: (8171, 362, 42, 7 * 895 * 2.07 / 8171 * 10)}
+SLEEVE = 0.1                            # mm of mica paper round each cell, since v0.15
 AIR = 1.013                             # bar
-RESISTS, NECK = 0.0128, 0.5 * 0.2       # ohm of a cell, from its data sheet, and mm2 of the neck in the strip to each cell of the next version
+RESISTS, NECK = 0.0128, 0.5 * 0.2       # ohm of a cell, from its data sheet, and mm2 of the neck in the strip to each cell, since v0.15
 
 
 def strength(energy=ENERGY):
@@ -309,7 +312,7 @@ def likely(area):
 
 
 def draw(both):
-    INK, SOFTER, HAIR, TODAY, LATER = "#191919", "#666666", "#dddddd", "#9a9a9a", "#257de0"
+    INK, SOFTER, HAIR, GREY, BLUE = "#191919", "#666666", "#dddddd", "#9a9a9a", "#257de0"
     top, high, left, wide, right, out = 60, 300, 48, 330, 560, []
     x = lambda area: left + np.log10(area / 10) / 2 * wide
     y = lambda bar: top + high - np.log10(bar) / np.log10(200) * high
@@ -332,22 +335,22 @@ def draw(both):
 
     def dot(a, b, colour):
         out.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="5" fill="{colour}" stroke="#ffffff" stroke-width="2"/>')
-    later = both["next"]
+    later = both[NOW]
     text(12, 20, "The highest pressure in the case, bar", more=' font-weight="bold"')
     for bar in (1, 3, 10, 30, 100):
         grid(left, y(bar), f"{bar}")
     for area in (10, 30, 100, 300, 1000):
         text(x(area), top + high + 20, f"{area}", SOFTER, ' text-anchor="middle"')
     text(left, top + high + 42, "Opening above the cells, mm\u00b2", SOFTER)
-    limit(left, y(LID[3]), ("the lid's screws", "tear"))
-    limit(left, y(BENDS["next"]), ("the lid stays", "bent"))
+    limit(left, y(LID[BEFORE][3]), (f"{BEFORE}: the lid's", "screws tear"))
+    limit(left, y(BENDS[NOW]), ("the lid stays", "bent"))
     sweep = [(float(a), q) for a, q in later["by opening"].items()]
-    out.append(f'<path d="M{"L".join(f"{x(a):.1f} {y(q[0]):.1f}" for a, q in sweep)}L{"L".join(f"{x(a):.1f} {y(q[2]):.1f}" for a, q in reversed(sweep))}Z" fill="{LATER}" fill-opacity="0.16"/>')
-    line([(x(a), y(q[1])) for a, q in sweep], LATER)
-    dot(x(VALVE), y(both["today"]["gas"]["closed"][1]["upper"]), TODAY)
-    text(x(VALVE) - 6, y(both["today"]["gas"]["closed"][2]["upper"]) - 9, "today's small valve")
-    dot(x(later["room"]["opening"]), y(later["gas"]["both plates"][1]["upper"]), LATER)
-    text(left + wide, y(later["gas"]["both plates"][1]["upper"]) + 26, "the next version's plates", more=' text-anchor="end"')
+    out.append(f'<path d="M{"L".join(f"{x(a):.1f} {y(q[0]):.1f}" for a, q in sweep)}L{"L".join(f"{x(a):.1f} {y(q[2]):.1f}" for a, q in reversed(sweep))}Z" fill="{BLUE}" fill-opacity="0.16"/>')
+    line([(x(a), y(q[1])) for a, q in sweep], BLUE)
+    dot(x(VALVE), y(both[BEFORE]["gas"]["closed"][1]["upper"]), GREY)
+    text(x(VALVE) - 6, y(both[BEFORE]["gas"]["closed"][2]["upper"]) - 9, f"{BEFORE}'s small valve")
+    dot(x(later["room"]["opening"]), y(later["gas"]["both plates"][1]["upper"]), BLUE)
+    text(left + wide, y(later["gas"]["both plates"][1]["upper"]) + 26, f"{NOW}'s plates", more=' text-anchor="end"')
     text(right - 36, 20, "The hottest place of the cell beside it, \u00b0C", more=' font-weight="bold"')
     for c in (0, 100, 200, 300):
         grid(right, v(c), f"{c}")
@@ -357,11 +360,11 @@ def draw(both):
     limit(right, v(SETS_OFF), ("cells of this kind", "go by themselves"))
     limit(right, v(BORNE), ("good cells have", "borne this"))
     for case in ("worst", "likely"):
-        for when, colour in (("today", TODAY), ("next", LATER)):
+        for when, colour in ((BEFORE, GREY), (NOW, BLUE)):
             line([(u(s), v(c)) for s, c in both[when]["heat"][case]["course"]], colour)
-    text(u(250), v(np.interp(250, *zip(*both["today"]["heat"]["worst"]["course"]))) - 8, "on the hottest day, at the worst")
+    text(u(250), v(np.interp(250, *zip(*both[BEFORE]["heat"]["worst"]["course"]))) - 8, "on the hottest day, at the worst")
     text(u(330), v(np.interp(330, *zip(*later["heat"]["likely"]["course"]))) + 32, "as a rule")
-    for k, (colour, words) in enumerate(((TODAY, "today"), (LATER, "the next version"))):
+    for k, (colour, words) in enumerate(((GREY, BEFORE), (BLUE, NOW))):
         line([(right + 90 * k, 34), (right + 90 * k + 22, 34)], colour)
         text(right + 90 * k + 28, 39, words)
     (ROOT / "docs/assets/img/cell-fails.svg").write_text(
@@ -372,15 +375,15 @@ def draw(both):
 def main(*args):
     if "--test" in args:
         return test()
-    when = "next" if args[:1] == ("--next",) else "today"
+    when = BEFORE if args[:1] == ("--before",) else NOW
     record = HERE / "cell.json"
     both = json.loads(record.read_text()) if record.exists() else {}
-    cells, low, names, parts = pack(pathlib.Path(args[1]) if when == "next" else ROOT / "docs/viewer/goggle.glb")
+    cells, low, names, parts = pack(pathlib.Path(args[1]) if when == BEFORE else ROOT / "docs/viewer/goggle.glb")
     size = room(cells, low, names, parts)
     plates, stuck = ([(*q, bar) for q in size.get("plates", [])] for bar in STICKS)
     size["opening"] = sum(q[0] for q in plates) or round(VALVE)
     kind = cut(cells, low, names, next(box for name, box, _ in parts if name.startswith("Cell"))[[2, 5]].mean())
-    gas = {"closed": ([], False), "lid": ([LID], False)}
+    gas = {"closed": ([], False), "lid": ([LID[when]], False)}
     if plates:
         gas |= {"both plates": (plates, False), "both plates, from its bottom": (plates, True), f"both hold up to {STICKS[1]:.0f} bar": (stuck, False), "one plate stuck": (plates[:1], False), "one plate stuck, from its bottom": (plates[:1], True)}
     jobs = [((name, k), "burst", size, *how[:1], kw, *how[1:]) for name, how in gas.items() for k, kw in enumerate(strength())]
@@ -406,8 +409,8 @@ def main(*args):
         for name, w in q.items():
             print(f"{when} {what:10} {name}: {({k: r for k, r in w.items() if k != 'course'} if isinstance(w, dict) else w)}")
     print(both["a neighbour feeds it"])
-    record.write_text(json.dumps({k: both[k] for k in ("today", "next", "a neighbour feeds it") if k in both}, indent=1) + "\n", encoding="utf-8")
-    if "today" in both and "next" in both:
+    record.write_text(json.dumps({k: both[k] for k in (BEFORE, NOW, "a neighbour feeds it") if k in both}, indent=1) + "\n", encoding="utf-8")
+    if BEFORE in both and NOW in both:
         draw(both)
 
 

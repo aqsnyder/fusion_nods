@@ -3,8 +3,9 @@
     run(text, library) -> a dictionary with everything that the text defines
 
 `library` holds what the text calls and doesn't define: Onshape's standard functions, here from kernel.py. Lengths come out as plain numbers in mm,
-angles in radians and masses in grams, because the units are only numbers that everything is multiplied by. Types are read and not checked: Onshape
-does that. What goggle.fs doesn't use isn't here: while, switch, throw, predicates of its own.
+angles in radians and masses in grams, because the units are only numbers that everything is multiplied by. Types are read and not checked: strict.py
+does that, whose library says strict = True and then also gets every operator, condition, key and declared type to look at, and each line of the
+Python ends with the number of the line that it comes from. What goggle.fs doesn't use isn't here: while, switch, throw, predicates of its own.
 """
 import re
 
@@ -57,8 +58,8 @@ class Names:
 
 
 class Parser:
-    def __init__(self, text):
-        self.at, self.tokens, self.lines, self.known, self.wanted, self.count = 0, [], [], [{}], set(), 0
+    def __init__(self, text, strict=False):
+        self.at, self.tokens, self.lines, self.known, self.wanted, self.count, self.strict = 0, [], [], [{}], set(), 0, strict
         place, line = 0, 1
         while place < len(text):
             m = TOKEN.match(text, place)
@@ -113,7 +114,11 @@ class Parser:
         return f"_{word}"
 
     def put(self, depth, line):
-        self.lines.append("    " * depth + line)
+        self.lines.append("    " * depth + line + (f"  # {self.tokens[self.at - 1][2]}" if self.strict else ""))
+
+    def sure(self, x):
+        """What has to be true or false."""
+        return f"_sure({x})" if self.strict else x
 
     # ---- values
     def value(self, depth):
@@ -121,7 +126,7 @@ class Parser:
         if self.got("?"):
             a = self.value(depth)
             self.take(":")
-            return f"({a} if {x} else {self.value(depth)})"
+            return f"({a} if {self.sure(x)} else {self.value(depth)})"
         return x
 
     def binary(self, depth, level):
@@ -131,21 +136,29 @@ class Parser:
         while self.see(*BINARY[level]):
             sign = self.take()
             if sign == "is":
-                self.take()
-                x = "True"
+                kind = self.take()
+                x = f'_isa({x}, "{kind}")' if self.strict else "True"
                 continue
             y = self.binary(depth, level + 1)
+            if sign in ("&&", "||"):
+                x, y = self.sure(x), self.sure(y)
+            elif self.strict and sign != "~":
+                x = f'_do({x}, "{sign}", {y})'
+                continue
             x = f"_words({x}) + _words({y})" if sign == "~" else f"{x} {PYTHON.get(sign, sign)} {y}"
             x = f"({x})"
         return x
 
     def unary(self, depth):
         if self.got("-"):
-            return f"(-{self.unary(depth)})"
+            return f'_do(0, "-1", {self.unary(depth)})' if self.strict else f"(-{self.unary(depth)})"
         if self.got("!"):
-            return f"(not {self.unary(depth)})"
+            return f"(not {self.sure(self.unary(depth))})"
         x = self.primary(depth)
-        return f"({x} ** {self.unary(depth)})" if self.got("^") else x
+        if self.got("^"):
+            y = self.unary(depth)
+            return f'_do({x}, "^", {y})' if self.strict else f"({x} ** {y})"
+        return x
 
     def primary(self, depth):
         kind, word, line = self.tokens[self.at]
@@ -198,16 +211,17 @@ class Parser:
         """After the word function: writes it down before the line that it stands in, and gives its name."""
         self.take("(")
         self.known.append({})
-        names = []
+        names, kinds, back = [], [], None
         while not self.got(")"):
             names.append(self.name(self.take()))
-            if self.got("is"):
-                self.take()
+            kinds.append(self.take() if self.got("is") else None)
             self.got(",")
         if self.got("returns"):
-            self.take()
+            back = self.take()
         if self.got("precondition"):
             self.skip()
+        if self.strict:
+            self.put(depth, f'@_typed("{name}", {kinds}, "{back or ""}")')
         self.put(depth, f"def {name}({', '.join(names)}):")
         self.block(depth + 1)
         self.known.pop()
@@ -236,7 +250,7 @@ class Parser:
             self.take(";")
         elif self.got("if"):
             self.take("(")
-            self.put(depth, f"if {self.value(depth)}:")
+            self.put(depth, f"if {self.sure(self.value(depth))}:")
             self.take(")")
             self.block(depth + 1)
             if self.got("else"):
@@ -282,7 +296,7 @@ class Parser:
             old = name
             for key in path:
                 old = f"_member({old}, {key})"
-            x = x if sign == "=" else f"{old} {sign[0]} {x}"
+            x = x if sign == "=" else f'_do({old}, "{sign[0]}", {x})' if self.strict else f"{old} {sign[0]} {x}"
             return self.put(depth, f"{name} = _changed({name}, [{', '.join(path)}], {x})" if path else f"{name} = {x}")
         self.at = start
         self.put(depth, self.value(depth))
@@ -314,7 +328,7 @@ class Parser:
             self.put(depth + 1, f"if not {first}:")
             self.lines += step
             self.put(depth + 1, f"{first} = False")
-            self.put(depth + 1, f"if not {end}:")
+            self.put(depth + 1, f"if not {self.sure(end)}:")
             self.put(depth + 2, "break")
             self.block(depth + 1)
         self.known.pop()
@@ -363,9 +377,11 @@ class Parser:
 
 
 def run(text, library):
-    parser = Parser(text)
+    parser = Parser(text, getattr(library, "strict", False))
     code = parser.everything()
     space = {"_words": words, "_member": member, "_changed": changed, "_Names": Names, "_Failed": library.Failed}
+    if parser.strict:
+        space |= {f"_{w}": getattr(library, w) for w in ("words", "member", "changed", "sure", "isa", "do", "typed")}
     missing = [w for w in sorted(parser.wanted) if not hasattr(library, w)]
     if missing:
         raise NameError("not here: " + ", ".join(missing))

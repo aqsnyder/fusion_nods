@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """How much damp goes through the goggle's rubber, and how long does a bag of drying agent keep it from fogging inside?
 
-    python3 mechanical/strength/damp.py                    # damp.json beside this file; two minutes
-    python3 mechanical/strength/damp.py --next OTHER.glb   # the same for the 3D file of the model's next version, and docs/assets/img/damp.svg
+    python3 mechanical/strength/damp.py                    # damp.json beside this file, and docs/assets/img/damp.svg; two minutes
+    python3 mechanical/strength/damp.py --before OLDER.glb   # the numbers for the 3D file of the version before
     python3 mechanical/strength/damp.py --test             # against sums that can be done by hand
 
 A seal that holds water back still lets its vapour through: rubber takes it up on the damp side and gives it off on the dry one. How much depends on the rubber, on how wide the
@@ -23,6 +23,7 @@ from pypardiso import spsolve
 from scipy import ndimage, sparse
 
 import water
+from water import BEFORE, NOW
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -34,16 +35,16 @@ GRAMS = 18.015 / 22414                  # in one such cm3
 SQUEEZE = 0.28                          # of a ring's height
 # What the soft parts are made of: the first that fits a part's name. The ring behind the thermal window lies between two rooms of the goggle, not between inside and outside
 SAME = (("Key", "silicone"), ("Pod cable boot", "silicone"), ("Umbrella valve", "silicone"), ("Spot lens", "polycarbonate"), ("", "sealant"))
-MADE = {"today": (("O-ring", "fluorosilicone"), ("Sealing screw", "silicone"), ("Silicone bead", "still air")) + SAME,     # as if the bead weren't there
-        "next": (("O-ring 20 x 1.5", "fluorosilicone"), ("O-ring", "EPDM"), ("Sealing screw", "EPDM")) + SAME}
+MADE = {"fluorosilicone": (("O-ring", "fluorosilicone"), ("Sealing screw", "silicone"), ("Silicone bead", "still air")) + SAME,     # as if the bead weren't there
+        "EPDM": (("O-ring 20 x 1.5", "fluorosilicone"), ("O-ring", "EPDM"), ("Sealing screw", "EPDM")) + SAME}
 CELL = water.CELL                       # mm
 RUBBER = water.RUBBER + ("Light wires",)                                                 # silicone lies between these six, too, where the bead of the buttons' chamber closes round them
 # They are no seals, or cables that the 3D file only shows coarsely. The two in the bead of the buttons' chamber stay in, or it would have holes there
 LEFT_OUT = tuple(q for q in water.COARSE if q not in ("Light wires", "Flat cable")) + ("Eyecup", "Thermal pad", "Silicone foam", "Silicone strip", "Drying bag")
 SCREW = 0.91                            # cm: the ring under a sealing screw's head, round its middle. A guess, its maker gives no size
 # Glue as in water.py. Round an eyepiece's glass it fills the whole pocket, 0.85 mm wide
-GLUED = {"today": water.GLUED + (("Cover glass", "Lens cell", 0.9),),
-         "next": water.GLUED + water.GLUED_NEXT + (("Cover glass", "Lens cell", 0.9), ("Eyepiece front ring", "Lens cell"))}
+GLUED = {BEFORE: water.GLUED[:-len(water.LOOSE)] + (("Cover glass", "Lens cell", 0.9),),
+         NOW: water.GLUED + (("Cover glass", "Lens cell", 0.9), ("Eyepiece front ring", "Lens cell"))}
 
 # ---------------------------------------------------------------- the air outside and the drying agent
 # hours of a day, degrees C at their start and at their end, share of saturation
@@ -235,12 +236,12 @@ def test():
 
 # ---------------------------------------------------------------- the goggle
 def one(path, unit, when):
-    """A unit of this 3D file: what gets in by which way, how long the air in it stays dry by itself, and how long with its bag. The next version with either rubber."""
+    """A unit of this 3D file: what gets in by which way, how long the air in it stays dry by itself, and how long with its bag. Today's with either rubber."""
     w, found = ways(path, unit, GLUED[when]), {}
     if w is None:
         return "not tight"
     air, section = float(w["size"][w["dry"]]), squeezed()
-    for rubber in ("today", "next") if when == "next" else ("today",):
+    for rubber in MADE if when == NOW else ("fluorosilicone",):
         into, rooms = spread(w, MADE[rubber], section)
         by = {}
         for name, flow in zip(w["names"], into):
@@ -248,7 +249,7 @@ def one(path, unit, when):
                 name = "Sealant round windows and sockets" if name == "glue" else name.split(",")[0]
                 by[name] = made_of(name, MADE[rubber]), by.get(name, ("", 0.0))[1] + float(flow)
         mg = {climate: sum(a_day(by, climate).values()) for climate in CLIMATES}
-        found[{"today": "fluorosilicone", "next": "EPDM"}[rubber]] = {
+        found[rubber] = {
             "ways": {name: float(f"{flow:.3g}") for name, (_, flow) in sorted(by.items(), key=lambda q: -q[1][1]) if flow > 0.005 * into.sum()},
             "all": float(f"{into.sum():.3g}"),
             "rooms": [[round(size * 1000), round(share, 3)] for size, share in rooms if size > 0.01],
@@ -328,7 +329,7 @@ PLACES = ((300, 73, "start"), (446, 188, "end"), (478, 188, "start"))           
 def main(*args):
     if args == ("--test",):
         return test()
-    when, path = ("next", pathlib.Path(args[1])) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
+    when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     record = HERE / "damp.json"
     found = json.loads(record.read_text()) if record.exists() else {}
     with concurrent.futures.ProcessPoolExecutor(3, multiprocessing.get_context("spawn")) as pool:           # manifold3d hangs in a forked process
@@ -345,9 +346,9 @@ def main(*args):
                 print(f"    in {climate:9} {r['mg a day'][climate]:6.2f} mg a day, the bag lasts {r['days with a bag'][climate]} days")
             print("    " + ", ".join(f"{name} {100 * flow / r['all']:.0f} %" for name, flow in r["ways"].items()))
             print("    rooms beside it, mm3 and share of the damp outside: " + ", ".join(f"{size} {share}" for size, share in r["rooms"]))
-    record.write_text(json.dumps({version: found[version] for version in ("today", "next") if version in found}, indent=1) + "\n", encoding="utf-8")
-    if when == "next":
-        draw(found["next"]["Sensor head"])
+    record.write_text(json.dumps({version: found[version] for version in (BEFORE, NOW) if version in found}, indent=1) + "\n", encoding="utf-8")
+    if when == NOW:
+        draw(found[NOW]["Sensor head"])
 
 
 if __name__ == "__main__":

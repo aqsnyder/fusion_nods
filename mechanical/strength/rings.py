@@ -2,7 +2,7 @@
 """Does every threaded ring, nut and cap come to its stop before its thread runs out? And what stops an eyepiece that is turned too far?
 
     python3 mechanical/strength/rings.py                    # rings.json beside this file; a second
-    python3 mechanical/strength/rings.py --next OTHER.glb   # the same for the 3D file of the model's next version, and docs/assets/img/eyepiece-stop.svg with both
+    python3 mechanical/strength/rings.py --before OLDER.glb   # the same for the 3D file of the version before, and docs/assets/img/eyepiece-stop.svg with both
 
 No tool cuts a full thread right up to a shoulder: the last turns get shallower and shallower, and what is screwed on jams there. A free groove between the thread
 and the shoulder cures that. The program measures in the 3D file where each of these threads ends, whether metal stands in the tool's way there, and how near the
@@ -21,12 +21,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "mechanical/helmet"))
 import helmet  # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 RUNOUT = (1.25, 2.5)                    # pitches that a thread takes to run out beside a shoulder: kept short, and as usual (ISO 3508)
 CHAMFER = 0.6                           # pitches that the other part's first full turn stands back: its edge is broken as deep as the thread
 FAR = -0.70, 0.68                       # mm that the eyepiece moves from its middle for +2 and for -4 dioptres (docs/display-optics.md)
 BORE, WIRE = 17.65, 0.5                 # radii of the bore that the eyepiece's O-ring seals in, and of the O-ring's section
-# What the page calls it; the part that stays and the part that is turned; the axis; the thread today and in the next version; how far the wearer turns the second part
+# What the page calls it; the part that stays and the part that is turned; the axis; the thread in the version before and today; how far the wearer turns the second part
 PLACES = (
     ("Camera nuts", "Camera cell", "Camera nut", "f", ("M21 x 0.5", "M23 x 0.5"), (0,)),
     ("Caps over the camera windows", "Camera cell", "Camera window cap", "f", ("M21 x 0.5", "M23 x 0.5"), (0,)),
@@ -138,7 +139,7 @@ def too_far(parts):
 
 # ---------------------------------------------------------------- the picture
 def draw(both):
-    """The upper edge of an eyepiece cut through, today and in the next version, as the 3D files show it. The eye is on the left."""
+    """The upper edge of an eyepiece cut through, in the version before and today, as the 3D files show it. The eye is on the left."""
     INK, SOFTER, BODY, CELL, REST, LINE, NONE = "#191919", "#666666", "#c7ccd3", "#a9cbf3", "#eeeeee", "#f47230", "#ffffff"
     scale, wide, high, top = 40, 470, 236, 40                                           # px for one millimetre, then one panel's size
     f0, z1, tooth, out = 28.2, 20.1, 0.75, []
@@ -191,17 +192,17 @@ def draw(both):
 def main(*args):
     record = HERE / "rings.json"
     found = json.loads(record.read_text()) if record.exists() else {}
-    when, path = ("next", pathlib.Path(args[1])) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
+    when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     parts = read(path)
-    found[when], found[when + "_eyepiece"] = look(parts, when == "next"), too_far(parts)
+    found[when], found[when + "_eyepiece"] = look(parts, when == NOW), too_far(parts)
     for name, q in found[when].items():
         end = f"metal beside the thread, {q['room']:.2f} mm room: stops {q['short'][0]:.2f} to {q['short'][1]:.2f} mm too early" if q["short"] else f"runs out into a free groove, {q['groove']} mm wide"
         print(f"{name:30} {q['thread']:11} {end}, {q['turns']} turns hold")
     print("eyepiece past +2 dioptres:", found[when + "_eyepiece"])
     record.write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
-    if when == "next":
-        draw((("Today", read(ROOT / "docs/viewer/goggle.glb"), ("Turned in, to the screen's side, the cell jams before -4 dioptres.", "Turned out, nothing stops it: seal and thread come to their ends.")),
-              ("The model's next version", parts, ("A free groove lets the thread run out: it is full to its end.", "Turned out, the cell's edge meets the line behind +2 dioptres."))))
+    if when == BEFORE:
+        draw(((BEFORE, parts, ("Turned in, to the screen's side, the cell jams before -4 dioptres.", "Turned out, nothing stops it: seal and thread come to their ends.")),
+              (NOW, read(ROOT / "docs/viewer/goggle.glb"), ("A free groove lets the thread run out: it is full to its end.", "Turned out, the cell's edge meets the line behind +2 dioptres."))))
 
 
 if __name__ == "__main__":

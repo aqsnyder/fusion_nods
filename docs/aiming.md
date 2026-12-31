@@ -47,7 +47,7 @@ fixed stock, the cheek pressed 8 mm into it at most. It looks for the way to hol
 
 The picture reaches 23° up and 36° to the side, so the dot is well inside it at every height. **2.91 or 2.26 inches is the one to buy:** the head stays most upright
 and the rifle stays clear of the goggle's chin. Both are sold for use with goggles and helmets ([2.26](https://tnvc.com/shop/unity-fast-riser-optic-mount/), [2.91](https://gunmagwarehouse.com/blog/the-gbrs-hydra-high-rise-aimpoint-mount/)). With the
-goggle the head is held straighter than with the bare eye behind a normal mount, because the camera stands 84 mm ahead of the eye.
+goggle the head is held straighter than with the bare eye behind a normal mount, because the camera stands 83 mm ahead of the eye.
 
 ![The goggle on a helmet behind a rifle with a red dot sight](assets/img/exploded/aiming.png)
 
@@ -56,9 +56,9 @@ goggle the head is held straighter than with the bare eye behind a normal mount,
 | | Holographic, like an EOTech EXPS3 | Tube, like an Aimpoint Micro T-2 |
 |---|---|---|
 | Seen through it in full light | *7.2 x 4.4°* | *3.4°* |
-| Seen through it to half light | *9.6 x 6.8°, 17 m across at 100 m* | *5.9°, 10 m at 100 m* |
+| Seen through it to half light | *9.4 x 6.7°, 17 m across at 100 m* | *5.8°, 10 m at 100 m* |
 | Its rim in the picture | *At most 55% dark* | *At most 36% dark* |
-| From the sight to the goggle, for the recoil | *70 to 80 mm* | *47 to 57 mm* |
+| From the sight to the goggle, for the recoil | *69 to 80 mm* | *47 to 57 mm* |
 | Thermal lens | Looks past the body: nothing lost behind the dot | The same |
 | Night settings | [10](https://www.bhphotovideo.com/c/product/1179435-REG/eotech_transvers_exps3_0_red_dot.html/specs) | [4](https://www.optics-trade.eu/download/Aimpoint/Product_Sheet_Aimpoint_Micro_T-2_Optics_Trade.pdf) |
 
@@ -99,7 +99,7 @@ the picture: full light within *20°* of its middle, half of it at *24°*, nothi
 ## Scopes
 
 A scope wants the pupil at one place behind it, [25 to 100 mm away](https://en.wikipedia.org/wiki/Eye_relief), and that place is only as wide as the scope's front lens divided by its magnification: 8 mm for a 4 x 32.
-The goggle's pupil stands 84 mm ahead of yours, so a scope that is mounted for your eye stands that much too far back for the goggle, and a helmet is hard to hold that still. What works instead:
+The goggle's pupil stands 83 mm ahead of yours, so a scope that is mounted for your eye stands that much too far back for the goggle, and a helmet is hard to hold that still. What works instead:
 
 - **Flip the goggle up** and use the scope with a thermal or low-light sight bought for it.
 - **A small red dot beside or on top of the scope,** turned 45° or high, for shots with the goggle down.

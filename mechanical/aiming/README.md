@@ -15,7 +15,7 @@ It needs `docs/viewer/goggle.glb` and `helmet.glb`, so after a change to the mod
 
 ## How it works
 
-The camera takes the eye's place behind the sight: level with the eye, 84 mm ahead of it. For each height of the sight, and for each of two sights, the check turns the head in steps of 5° forward, towards the rifle and to the side, and
+The camera takes the eye's place behind the sight: level with the eye, 83 mm ahead of it. For each height of the sight, and for each of two sights, the check turns the head in steps of 5° forward, towards the rifle and to the side, and
 puts the camera on the sight's axis every time. It keeps the postures in which the cheek is on the stock and nothing touches, and takes the one nearest to upright. The same is done for a bare eye, to compare.
 
 | Printed | Means |

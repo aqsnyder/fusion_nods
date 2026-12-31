@@ -16,7 +16,7 @@ export const P = (x, f, z) => new THREE.Vector3(x, z, f);
 const OWN = /^(U|J|SW|F|L|Y|X|BT|D)\d+$/;
 // parts that carry something from one end to the other; a pulse can run along them
 // small parts throw no shadow: hanging in the air of an exploded view, it would look like a stain
-const SMALL = /^(Screw|Set screw|Shoe screw|Drag pellet)/;
+const SMALL = /^(Screw|Set screw|Shoe screw|Drag pellet|Drag spring)/;
 const CARRIES = /flex$|^Pod cable, |^Battery cable, |^Battery wire|^Light wires|^Flat cable|^Screen tail/;
 
 const CLIP_HEAD = `
@@ -271,7 +271,8 @@ export class Stage {
       for (const node of unit.children) {
         const part = this.addPart({ name: node.userData.name ?? node.name, unit: unit.userData.unit, side: unit.userData.side, unitName: unit.userData.name ?? unit.name, ...node.userData });
         if (!node.userData.board) {
-          for (const [g, m] of meshes(node)) this.addMesh(part, g, m);
+          // the thermal window's ring ends level with the housing's nose, and its thread overlaps the housing's: a little ahead, so that one of the two is seen there and not both by turns
+          for (const [g, m] of meshes(node)) this.addMesh(part, /^Thermal window ring/.test(part.name) ? g.translate(0, 0, 0.2) : g, m);
           if (CARRIES.test(part.name)) for (const mesh of part.meshes) part.carries = true;
           continue;
         }

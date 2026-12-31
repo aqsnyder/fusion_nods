@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-25T21:26:58Z",
+ "generated": "2026-12-26T01:45:44Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "1374c0c5967f3a9d65d38df63c934ae1b6976773be92de95af0ea3020a4b3fae",
+  "sha256": "55340c4323da915574279381d2c47b70a9b447389a273f850951e039093f50fc",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,7 +27,7 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
    "dirty": true
   }
  },
@@ -146,7 +146,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T21:08:24Z",
+  "record": "2026-12-25T21:26:58Z",
   "changed": [
    "the schematic"
   ],

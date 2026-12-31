@@ -61,7 +61,7 @@ Sensor board, lens and cell are one unit. It is focused and squared on the bench
 
 ## The display pod
 
-The screen sits on an aluminium carrier, in a paste that leads its heat into the metal. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye. A ring of rubber behind the thread keeps the water out while it turns.
+The screen sits on an aluminium carrier, in a paste that leads its heat into the metal. Board D sits right behind it, on soft pads that take the heat of its converters to the carrier. The screen's own flexible tail folds up and over the board's edge into its connector. In front, three lenses sit in a cell that turns in a fine thread: that is the focus for the wearer's eye, and the soft eyecup is what the fingers turn. A ring of rubber behind the thread keeps the water out while it turns.
 
 {{ fig("docs/assets/img/exploded/pod.png", "The display pod, the same part for the left and the right eye.") }}
 
@@ -69,7 +69,7 @@ The screen sits on an aluminium carrier, in a paste that leads its heat into the
 
 ## The battery pack
 
-Four 21700 cells and board E in a case milled from aluminium, 107 x 108 x 37 mm and bent like the helmet. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger, through a socket under a screw cap. A soft pad leads the charger's heat into the metal. The case is as watertight as the goggle, and a small valve lets air out where it is thin outside. For a cell that fails the case needs more than that ([chapter 8](#c-08)). One cable, 390 mm long, goes over the helmet to the goggle and unplugs at both ends. A metal braid in it keeps it from acting as an antenna.
+Four 21700 cells and board E in a case milled from aluminium, 108 x 108 x 37 mm and bent like the helmet. The board protects the cells, measures their charge and charges them from any 5 V USB-C charger, through a socket under a screw cap. A soft pad leads the charger's heat into the metal. The case is as watertight as the goggle, and a small valve lets air out where it is thin outside. Should a cell fail, its gas pushes two light plates out of the upper end ([chapter 8](#c-08)). One cable, 390 mm long, goes over the helmet to the goggle and unplugs at both ends. A metal braid in it keeps it from acting as an antenna.
 
 {{ fig("docs/assets/img/exploded/pack.png", "The battery pack that rides on the back of the helmet.", height=5.0) }}
 
@@ -97,7 +97,7 @@ The battery's cable unplugs at the goggle, as on the AN/PVS-31A, a goggle that U
 
 ## Cut open: the electronics bay
 
-{{ fig("docs/assets/img/exploded/cut-bay.png", "A cut across the main board. The housing reaches down to the hot chips, the FPGA, the memory and three converters, and touches them through soft pads. On the hottest day the board's warmest place is then at 103 °C in the simulation; with a pad on the FPGA alone it would be 117 °C.", height=5.9) }}
+{{ fig("docs/assets/img/exploded/cut-bay.png", "A cut across the main board. The housing reaches down to the hot chips, the FPGA, the memory and six converters, and touches them through soft pads. On the hottest day the board's warmest place is then at 87 °C in the simulation; with a pad on the FPGA alone it would be 117 °C.", height=5.9) }}
 
 <div class="new"></div>
 
@@ -111,7 +111,7 @@ A hot chip leans on the metal through a soft pad, because bare metal would touch
 </div>
 <div>
 
-A small program works that out for every pad. Today's two large ones are too thin: over a low chip a tenth of a millimetre of air would be left. If all chips came out low, the main board would reach 118 °C on the hottest day. The model's next version gets thicker, softer ones, 87 °C at the warmest place, and pads that hold the thermal core against its seat (D-119).
+A small program works that out for every pad. In the last version the two large ones were too thin: over a low chip a tenth of a millimetre of air would have been left, and with nothing but low chips the main board would have reached 118 °C on the hottest day. Now they are thicker and softer, and two more hold the thermal core against its seat (D-119).
 
 </div>
 </div>

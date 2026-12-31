@@ -27,7 +27,7 @@ import screws  # noqa: E402
 
 AWAY = 0.1                                          # mm from a hole's edge to a pad's: JLCPCB may set the hole 0.075 mm beside its place
 FACES = {'F': 'front', 'B': 'back'}
-LATER = {'battery-board': 'with its next layout'}   # known to have such holes
+LATER = {}                                          # {board: when it is cured}, known to have such holes
 
 
 def beyond(p, corners, r):

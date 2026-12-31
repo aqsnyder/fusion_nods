@@ -421,7 +421,7 @@ def led_paths(bd, flood, spot):
     n = lambda k: '/Illuminator drivers/' + k                                        # noqa: E731
     fa, fk, sk, sa = (bd.pad_at('J2.%d' % i) for i in (1, 2, 5, 6))
     (ax, ay), (kx, ky) = flood
-    bd.track(n('FLOOD_LED_A'), [(ax, ay), (8.55, ay), (8.95, ay + 0.4), (8.95, -7.2), (fa[0], -5.4), fa], 0.6, B)    # 1.95 mm from H2's middle
+    bd.track(n('FLOOD_LED_A'), [(ax, ay), (8.48, ay), (8.88, ay + 0.4), (8.88, -7.2), (fa[0], -5.4), fa], 0.6, B)    # 2.02 mm from H2's middle
     bd.track(n('FLOOD_LED_K'), [(kx, ky), (9.0, ky), (fk[0], ky + 0.7), fk], 0.6, B)
     (ax, ay), (kx, ky) = spot
     bd.track(n('SPOT_LED_A'), [(ax, ay), (-0.5, ay), (-0.05, ay + 0.4), (-0.05, -6.4)], 0.6, B)
@@ -823,7 +823,7 @@ def write_route_input(bd, work):
         rows.append('block - %d -1 %.4f %.4f %.4f %.4f' % ((sum(MASK[L] for L in layers),) + box))
     for ref in ('H1', 'H2', 'H3', 'H4'):                   # no logic under the posts, 4.4 mm wide on top and 3.5 mm below, nor where a screw off centre takes them
         x, y = PLACE[ref][:2]
-        rows += ['seg GND %d -1 %g %g %g %g %g' % (MASK[L], x, y, x, y, h) for L, h in ((F, 2.2), (B, 1.93))]
+        rows += ['seg GND %d -1 %g %g %g %g %g' % (MASK[L], x, y, x, y, h) for L, h in ((F, 2.2), (B, 2.02))]
     for i in range(board.GetAreaCount()):                  # the supply pours; the ground fills give way
         z = board.GetArea(i)
         if z.GetIsRuleArea() or z.GetLayer() not in MASK or z.GetAssignedPriority() == 0:

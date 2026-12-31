@@ -22,6 +22,8 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "mechanical/onshape"))
+from layout import BEFORE, NOW  # noqa: E402
 
 SECTION = 0.08              # mm: how much thicker or thinner an O-ring of 0.8 to 2.25 mm may be, ISO 3601 part 1
 MIDDLES = 0.02              # mm: how far apart the middles of a groove's floor and of the metal beside it may lie, both cut in one setup
@@ -35,42 +37,42 @@ GOGGLES = 200_000           # made up by chance, every size evenly spread betwee
 # A ring round a cover's rim or a round nose: its number, how many a goggle has, its inside diameter and thickness; the wall that it seals on, the floor of its groove
 # and the metal beside that, each with the drawing it stands on; the groove's width
 PLUGS = {
-    "Pod cover": ("FN-344", 2, 41, 1.0, "FN-101: 34.50 x 36.35, R3.30, +0.05 / 0", "FN-102: 32.98 x 34.83, R2.54, 0 / -0.06", "FN-102: 34.40 x 36.25, R3.25, 0 / -0.05", "1.30 +0.1 / 0"),
-    "Rear cover": ("FN-348", 1, 66, 1.0, "FN-111: 86.60 x 25.20, R3.50, +0.05 / 0", "FN-112: 85.08 x 23.68, R2.74, 0 / -0.06", "FN-112: 86.50 x 25.10, R3.45, 0 / -0.05", "1.30 +0.1 / 0"),
-    "Bottom cover": ("FN-349", 1, 72, 1.0, "FN-111: 93.00 x 28.30, R4.60, +0.05 / 0", "FN-113: 91.48 x 26.78, R3.84, 0 / -0.06", "FN-113: 92.90 x 28.20, R4.55, 0 / -0.05", "1.30 +0.1 / 0"),
-    "Button lid": ("FN-350", 1, 29, 1.0, "FN-111: 27.20 x 25.50, R3.60, +0.05 / 0", "FN-118: 25.68 x 23.98, R2.84, 0 / -0.06", "FN-118: 27.10 x 25.40, R3.55, 0 / -0.05", "1.30 +0.1 / 0"),
-    "Battery lid": ("FN-360", 1, 107, 1.0, "FN-131: 87.60 x 91.60, R3.80, +0.05 / 0", "FN-132: 86.08 x 90.08, R3.04, 0 / -0.06", "FN-132: 87.50 x 91.50, R3.75, 0 / -0.05", "1.30 +0.1 / 0"),
-    "Lens cell": ("FN-345", 2, 33, 1.0, "FN-101: \u230035.30 +0.04 / 0", "FN-103: \u230033.80 0 / -0.05", "FN-103: \u230035.14 0 / -0.04", "1.35 +0.1 / 0"),
-    "Camera cell": ("FN-347", 2, 19, 1.0, "FN-111: \u230021.44 +0.03 / 0", "FN-121: \u230019.90 0 / -0.05", "FN-121: \u230021.40 0 / -0.03", "1.20 +0.1 / 0"),
-    "Battery socket's cap": ("FN-366", 2, 12, 1.0, "FN-126: \u230013.60 +0.05 / 0", "FN-136: \u230012.08 0 / -0.05", "FN-136: \u230013.50 0 / -0.04", "1.30 +0.1 / 0"),
+    "Pod cover": ("FN-344", 2, 41, 1.0, "FN-101: 34.50 x 36.35, R3.30, +0.04 / 0", "FN-102: 33.10 x 34.95, R2.60, 0 / -0.04", "FN-102: 34.44 x 36.29, R3.27, 0 / -0.03", "1.40 +0.1 / 0"),
+    "Rear cover": ("FN-348", 1, 66, 1.0, "FN-111: 86.60 x 25.20, R3.20, +0.04 / 0", "FN-112: 85.20 x 23.80, R2.50, 0 / -0.04", "FN-112: 86.54 x 25.14, R3.17, 0 / -0.03", "1.40 +0.1 / 0"),
+    "Bottom cover": ("FN-349", 1, 72, 1.0, "FN-111: 93.00 x 28.30, R4.60, +0.04 / 0", "FN-113: 91.60 x 26.90, R3.90, 0 / -0.04", "FN-113: 92.94 x 28.24, R4.57, 0 / -0.03", "1.40 +0.1 / 0"),
+    "Button lid": ("FN-350", 1, 29, 1.0, "FN-111: 27.20 x 25.50, R3.60, +0.04 / 0", "FN-118: 25.80 x 24.10, R2.90, 0 / -0.04", "FN-118: 27.14 x 25.44, R3.57, 0 / -0.03", "1.40 +0.1 / 0"),
+    "Battery lid": ("FN-360", 1, 108, 1.0, "FN-131: 89.20 x 91.60, R3.80, +0.04 / 0", "FN-132: 87.80 x 90.20, R3.10, 0 / -0.04", "FN-132: 89.14 x 91.54, R3.77, 0 / -0.03", "1.40 +0.1 / 0"),
+    "Blow-out plate": ("FN-373", 2, 26, 1.0, "FN-131: 36.90 x 10.50, R4.20, +0.04 / 0", "FN-144: 35.50 x 9.10, R3.50, 0 / -0.04", "FN-144: 36.84 x 10.44, R4.17, 0 / -0.03", "1.40 +0.1 / 0"),
+    "Lens cell": ("FN-345", 2, 33, 1.0, "FN-101: \u230035.30 +0.03 / 0", "FN-103: \u230033.90 0 / -0.04", "FN-103: \u230035.24 0 / -0.03", "1.40 +0.1 / 0"),
+    "Camera cell": ("FN-351", 2, 21, 1.0, "FN-111: \u230023.44 +0.03 / 0", "FN-121: \u230022.04 0 / -0.04", "FN-121: \u230023.40 0 / -0.03", "1.35 +0.05 / 0"),
+    "Battery socket's cap": ("FN-366", 2, 12, 1.0, "FN-126: \u230013.60 +0.04 / 0", "FN-136: \u230012.20 0 / -0.04", "FN-136: \u230013.54 0 / -0.03", "1.40 +0.1 / 0"),
+    "Charging cap": ("FN-361", 1, 16, 1.0, "FN-135: \u230017.40 +0.04 / 0", "FN-131: \u230016.00 0 / -0.04", "FN-131: \u230017.34 0 / -0.03", "1.40 +0.1 / 0"),
 }
 # A ring between two faces, or a soft part's own rim: its number, how many, its thickness and how much that varies, mm; the words on a drawing that end with its room,
 # and what else takes part in that room, mm at the least, as usual and at the most
 FACES = {
-    "Camera window": ("FN-318", 2, 1.0, SECTION, "FN-129: 1.71 \u00b10.03", (-1.05, -1.00, -0.95)),                 # less the window's own thickness
-    "Thermal window": ("FN-351", 1, 1.0, SECTION, "FN-111: 0.75 \u00b10.03", (0, 0.02, 0.05)),                    # and what window and seat lack in flatness
-    "Mount bridge": ("FN-347", 1, 1.0, SECTION, "FN-126: 1.30 +0.1 / 0 x 0.76 \u00b10.03", (0, 0.01, 0.03)),
-    "Key": ("FN-114", 3, 0.58, 0.15, "FN-118: x 0.60 \u00b10.03", (0, 0, 0)),                                     # its flange, moulded to ISO 3302 part 1, class M2
+    "Camera window": ("FN-318", 2, 1.0, SECTION, "FN-129: 0.79 \u00b10.03", (0, 0.01, 0.03)),
+    "Thermal window": ("FN-351", 1, 1.0, SECTION, "FN-111: 0.72 \u00b10.03", (0, 0.02, 0.05)),
+    "Mount bridge": ("FN-347", 1, 1.0, SECTION, "FN-126: 0.72 \u00b10.03", (0, 0.01, 0.03)),
+    "Key": ("FN-114", 3, 0.80, 0.10, "FN-118: 0.60 \u00b10.03", (0, 0, 0)),                                                # a round bead on its flange, class M1
+    "Cable boot": ("FN-109", 4, 0.90, 0.10, "FN-128: 0.65 \u00b10.03", (0, 0.02, 0.05)),
 }
-# The model's next version (D-120), as its drawings will have it
-NEXT_PLUGS = {
-    "Pod cover": ("FN-344", 2, 41, 1.0, "34.50 x 36.35, R3.30, +0.04 / 0", "33.10 x 34.95, R2.60, 0 / -0.04", "34.44 x 36.29, R3.27, 0 / -0.03", "1.40 +0.1 / 0"),
-    "Rear cover": ("FN-348", 1, 66, 1.0, "86.60 x 25.20, R3.20, +0.04 / 0", "85.20 x 23.80, R2.50, 0 / -0.04", "86.54 x 25.14, R3.17, 0 / -0.03", "1.40 +0.1 / 0"),
-    "Bottom cover": ("FN-349", 1, 72, 1.0, "93.00 x 28.30, R4.60, +0.04 / 0", "91.60 x 26.90, R3.90, 0 / -0.04", "92.94 x 28.24, R4.57, 0 / -0.03", "1.40 +0.1 / 0"),
-    "Button lid": ("FN-350", 1, 29, 1.0, "27.20 x 25.50, R3.60, +0.04 / 0", "25.80 x 24.10, R2.90, 0 / -0.04", "27.14 x 25.44, R3.57, 0 / -0.03", "1.40 +0.1 / 0"),
-    "Battery lid": ("FN-360", 1, 108, 1.0, "89.20 x 91.60, R3.80, +0.04 / 0", "87.80 x 90.20, R3.10, 0 / -0.04", "89.14 x 91.54, R3.77, 0 / -0.03", "1.40 +0.1 / 0"),
-    "Blow-out plate": ("FN-373", 2, 26, 1.0, "36.90 x 10.50, R4.20, +0.04 / 0", "35.50 x 9.10, R3.50, 0 / -0.04", "36.84 x 10.44, R4.17, 0 / -0.03", "1.40 +0.1 / 0"),
-    "Lens cell": ("FN-345", 2, 33, 1.0, "\u230035.30 +0.03 / 0", "\u230033.90 0 / -0.04", "\u230035.24 0 / -0.03", "1.40 +0.1 / 0"),
-    "Camera cell": ("FN-351", 2, 21, 1.0, "\u230023.44 +0.03 / 0", "\u230022.04 0 / -0.04", "\u230023.40 0 / -0.03", "1.35 +0.05 / 0"),
-    "Battery socket's cap": ("FN-366", 2, 12, 1.0, "\u230013.60 +0.04 / 0", "\u230012.20 0 / -0.04", "\u230013.54 0 / -0.03", "1.40 +0.1 / 0"),
-    "Charging cap": ("FN-361", 1, 16, 1.0, "\u230017.40 +0.04 / 0", "\u230016.00 0 / -0.04", "\u230017.34 0 / -0.03", "1.40 +0.1 / 0"),
+# The version before, v0.14, whose drawings are no longer there to look it up on
+BEFORE_PLUGS = {
+    "Pod cover": ("FN-344", 2, 41, 1.0, "34.50 x 36.35, R3.30, +0.05 / 0", "32.98 x 34.83, R2.54, 0 / -0.06", "34.40 x 36.25, R3.25, 0 / -0.05", "1.30 +0.1 / 0"),
+    "Rear cover": ("FN-348", 1, 66, 1.0, "86.60 x 25.20, R3.50, +0.05 / 0", "85.08 x 23.68, R2.74, 0 / -0.06", "86.50 x 25.10, R3.45, 0 / -0.05", "1.30 +0.1 / 0"),
+    "Bottom cover": ("FN-349", 1, 72, 1.0, "93.00 x 28.30, R4.60, +0.05 / 0", "91.48 x 26.78, R3.84, 0 / -0.06", "92.90 x 28.20, R4.55, 0 / -0.05", "1.30 +0.1 / 0"),
+    "Button lid": ("FN-350", 1, 29, 1.0, "27.20 x 25.50, R3.60, +0.05 / 0", "25.68 x 23.98, R2.84, 0 / -0.06", "27.10 x 25.40, R3.55, 0 / -0.05", "1.30 +0.1 / 0"),
+    "Battery lid": ("FN-360", 1, 107, 1.0, "87.60 x 91.60, R3.80, +0.05 / 0", "86.08 x 90.08, R3.04, 0 / -0.06", "87.50 x 91.50, R3.75, 0 / -0.05", "1.30 +0.1 / 0"),
+    "Lens cell": ("FN-345", 2, 33, 1.0, "\u230035.30 +0.04 / 0", "\u230033.80 0 / -0.05", "\u230035.14 0 / -0.04", "1.35 +0.1 / 0"),
+    "Camera cell": ("FN-347", 2, 19, 1.0, "\u230021.44 +0.03 / 0", "\u230019.90 0 / -0.05", "\u230021.40 0 / -0.03", "1.20 +0.1 / 0"),
+    "Battery socket's cap": ("FN-366", 2, 12, 1.0, "\u230013.60 +0.05 / 0", "\u230012.08 0 / -0.05", "\u230013.50 0 / -0.04", "1.30 +0.1 / 0"),
 }
-NEXT_FACES = {
-    "Camera window": ("FN-318", 2, 1.0, SECTION, "0.79 \u00b10.03", (0, 0.01, 0.03)),
-    "Thermal window": ("FN-351", 1, 1.0, SECTION, "0.72 \u00b10.03", (0, 0.02, 0.05)),
-    "Mount bridge": ("FN-347", 1, 1.0, SECTION, "0.72 \u00b10.03", (0, 0.01, 0.03)),
-    "Key": ("FN-114", 3, 0.80, 0.10, "0.60 \u00b10.03", (0, 0, 0)),                                                # a round bead on its flange, class M1
-    "Cable boot": ("FN-109", 4, 0.90, 0.10, "0.65 \u00b10.03", (0, 0.02, 0.05)),
+BEFORE_FACES = {
+    "Camera window": ("FN-318", 2, 1.0, SECTION, "1.71 \u00b10.03", (-1.05, -1.00, -0.95)),                 # less the window's own thickness
+    "Thermal window": ("FN-351", 1, 1.0, SECTION, "0.75 \u00b10.03", (0, 0.02, 0.05)),                    # and what window and seat lack in flatness
+    "Mount bridge": ("FN-347", 1, 1.0, SECTION, "1.30 +0.1 / 0 x 0.76 \u00b10.03", (0, 0.01, 0.03)),
+    "Key": ("FN-114", 3, 0.58, 0.15, "x 0.60 \u00b10.03", (0, 0, 0)),                                     # its flange, moulded to ISO 3302 part 1, class M2
 }
 ASIDE = "Lens cell"         # counts as lying to one side: it turns in its thread with play, and the face pushes on it through the eyecup
 
@@ -78,10 +80,10 @@ ASIDE = "Lens cell"         # counts as lying to one side: it turns in its threa
 # the face it opens in and the way in; and the middles of the cover's screws, where the wall is weak enough to need them
 OPENINGS = {
     "Pod cover": ("FN-101", 1.6, "f", (-17.25, 17.25, -21.95, 14.4), 3.3, 49.5, -1, ()),
-    "Rear cover": ("FN-111", 1.8, "f", (-43.3, 43.3, -12.9, 12.3), 3.5, 53.9, 1, ()),
+    "Rear cover": ("FN-111", 1.8, "f", (-43.3, 43.3, -12.9, 12.3), 3.2, 53.9, 1, ()),
     "Bottom cover": ("FN-111", 1.8, "z", (-46.5, 46.5, 66.3, 94.6), 4.6, -24.4, 1, ()),
     "Button lid": ("FN-111", 1.8, "x", (58.2, 85.4, -12.8, 12.7), 3.6, 51.6, -1, ()),
-    "Battery lid": ("FN-131", 1.4, "f", (-43.8, 43.8, -45.8, 45.8), 3.8, 16.0, -1, ((47.4, -16), (-47.4, -16), (47.4, 38), (-47.4, 38), (22, -49.4), (-33, -49.4), (22, 49.4), (-22, 49.4))),
+    "Battery lid": ("FN-131", 1.4, "f", (-44.6, 44.6, -45.8, 45.8), 3.8, 16.0, -1, ((48.2, -16), (-48.2, -16), (48.2, 38), (-48.2, 38), (22, -49.4), (-33, -49.4), (0, 49.4))),
 }
 
 
@@ -206,10 +208,10 @@ def walls():
 
 # ---------------------------------------------------------------- the picture
 def draw(found):
-    """One row for each seal, today's over the next version's: from the widest on the left to the tightest on the right, a dot as usual."""
-    INK, SOFTER, LINE, AIR, GOOD, TODAY, LATER = "#191919", "#666666", "#dddddd", "#fdeee6", "#eef4fd", "#9a9a9a", "#257de0"
+    """One row for each seal, the older version over today's: from the widest on the left to the tightest on the right, a dot as usual."""
+    INK, SOFTER, LINE, AIR, GOOD, GREY, BLUE = "#191919", "#666666", "#dddddd", "#fdeee6", "#eef4fd", "#9a9a9a", "#257de0"
     zero, px, top, high = 330, 9.0, 64, 44                  # px for one percent
-    rows = list(dict.fromkeys([*found["today"], *found["next"]]))
+    rows = list(dict.fromkeys([*found[BEFORE], *found[NOW]]))
     bottom, out = top + high * len(rows), []
 
     def text(x, y, words, ink=INK, anchor="start"):
@@ -228,7 +230,7 @@ def draw(found):
         text(zero + e * px, bottom + 19, f"{e} %" if e else "0", SOFTER, "middle")
     text(zero - 7 * px, bottom + 19, "doesn't touch", SOFTER, "middle")
     text(zero + sum(ASKED) / 2 * px, bottom + 40, "squeezed by; tinted: what the rings' makers ask for", SOFTER, "middle")
-    for x, ink, words in ((zero, TODAY, "today"), (zero + 100, LATER, "the model's next version")):
+    for x, ink, words in ((zero, GREY, BEFORE), (zero + 100, BLUE, NOW)):
         bar(x, x + 26, 22, ink)
         dot(x + 13, 22, ink)
         text(x + 38, 27, words, SOFTER)
@@ -238,7 +240,7 @@ def draw(found):
         if i:
             out.append(f'<path d="M12 {y - high / 2:.0f}H{zero + 66 * px:.0f}" stroke="{LINE}"/>')
         text(12, y + 5, name)
-        both = [(found[k][name], ink) for k, ink in (("today", TODAY), ("next", LATER)) if name in found[k]]
+        both = [(found[k][name], ink) for k, ink in ((BEFORE, GREY), (NOW, BLUE)) if name in found[k]]
         for k, (q, ink) in enumerate(both):
             at = y + (k - (len(both) - 1) / 2) * 18
             tight, usual, wide = (zero + max(-13.3, e) * px for e in q["squeezed_percent"])
@@ -254,7 +256,7 @@ def main(*args):
     record = HERE / "squeeze.json"
     gives = walls() if "--walls" in args else json.loads(record.read_text())["wall_mm_for_1_N_mm"]
     found = {}
-    for when, plugs, faces in (("today", PLUGS, FACES), ("next", NEXT_PLUGS, NEXT_FACES)):
+    for when, plugs, faces in ((BEFORE, BEFORE_PLUGS, BEFORE_FACES), (NOW, PLUGS, FACES)):
         found[when] = {name: plug(name, row, gives.get(name, 0)) for name, row in plugs.items()} | {name: face(row) for name, row in faces.items()}
         found[when + "_by_chance"] = chance(plugs, gives)
         print(when)

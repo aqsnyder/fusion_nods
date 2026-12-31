@@ -44,7 +44,7 @@ HUB = "https://github.com/aqsnyder/fusion_nods/blob/main/"
 NEWEST = "https://github.com/aqsnyder/fusion_nods/releases/download/master-document/fusion-nods.pdf"
 READ = HERE / "read.json"
 PROOF = ROOT / "docs/proof.md"
-STATES = "Drawn", "Calculated", "Simulated", "Next version", "Falls short", "Open", "Rule"
+STATES = "Drawn", "Calculated", "Simulated", "Falls short", "Open", "Rule"
 TITLES = {}           # headings by their place in the document
 DPI = 230
 COVER = ("docs/assets/img/exploded/cover.png", "width: 8.3in; right: -0.3in; top: 0.5in")
@@ -291,6 +291,8 @@ class Tools:
             to = OUT / "img" / f"{pdf.stem}.svg"
             if self.printing and (not to.exists() or to.stat().st_mtime < pdf.stat().st_mtime):
                 subprocess.run(["pdftocairo", "-svg", str(repo.path(str(pdf.relative_to(ROOT)))), str(to)], check=True)
+                to.write_text(re.sub(r' (?:d|x|y)="[^"]*"', lambda a: re.sub(r"-?\d+\.\d{3,}", lambda n: f"{float(n[0]):.2f}", a[0]), to.read_text(encoding="utf-8")), encoding="utf-8")
+                # to a hundredth of a millimetre instead of a millionth: a tenth less to send
             repo.path(str(pdf.relative_to(ROOT)))
             self.figures += 1
             out.append(self.figure(f'<img src="img/{to.name}" alt="Drawing {pdf.stem}">', f"{pdf.stem}, {names[pdf.stem][0].lower()}{names[pdf.stem][1:]}", "page" if out else "page first"))

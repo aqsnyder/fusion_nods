@@ -257,7 +257,7 @@ def build(work):
                 sp.add('-', ALL, 0.25, x, y, x, y, 0.0)
     where = {}
     for ref, num, net, mask, box, rnd, hole in pads:
-        if net:
+        if net and not (ref[0] == 'H' and ref[1:].isdigit()):     # the rings round the screws get their vias at the end, joints()
             where.setdefault(net, []).append((ref, num, mask, box, rnd, hole))
 
     def via(net, x, y):
@@ -665,6 +665,14 @@ def needed(work, vias, tracks):
     return keep, [t for q, t in enumerate(tracks) if q not in drop]
 
 
+def inside(poly, x, y):
+    c = False
+    for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+            c = not c
+    return c
+
+
 def names(bd):
     """Puts each reference on the silkscreen where it is clear of pads, lines and other names; one without room goes.
     On F.Fab and B.Fab, from which the fab package draws for the assembler, the names stand alone: the values would cover them."""
@@ -701,13 +709,6 @@ def names(bd):
     poly = Y.outline_poly()
     gone = []
 
-    def inside(x, y):
-        c = False
-        for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
-            if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
-                c = not c
-        return c
-
     for fp, t in texts:
         best = None
         x0, y0, x1, y1 = frame(fp.GetCourtyard(fp.GetLayer()).BBox())
@@ -726,7 +727,7 @@ def names(bd):
                         continue
                     if any(q[0] < x + hw + 0.12 and q[2] > x - hw - 0.12 and q[1] < y + hh + 0.12 and q[3] > y - hh - 0.12 for q in taken[t.GetLayer()]):
                         continue
-                    if not all(inside(x + sx * (hw + 0.3), y + sy * (hh + 0.3)) for sx in (-1, 1) for sy in (-1, 1)):
+                    if not all(inside(poly, x + sx * (hw + 0.3), y + sy * (hh + 0.3)) for sx in (-1, 1) for sy in (-1, 1)):
                         continue
                     best = (cost, turn, x - ox, y - oy, (x - hw, y - hh, x + hw, y + hh))
         if best:
@@ -739,9 +740,53 @@ def names(bd):
     print('no room on the silkscreen for the names of: ' + (' '.join(gone) or 'none'))
 
 
+def joints(bd, work, vias, tracks):
+    """Ground vias for the bare rings on which the housing clamps the board (D-118): in each sixth round a screw the nearest place
+    with room in all layers and a straight way to the ring on one of the faces."""
+    sp = Space()
+
+    def lay(net, mask, a, b, r):
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.1))
+        for i in range(n + 1):
+            x, y = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
+            sp.add(net, mask, CLR + 0.005, x, y, x, y, r)            # the line between two of these points is a hair nearer
+
+    holes = {}
+    for ref, num, net, mask, box, rnd, hole in pad_list(bd):
+        if ref[0] == 'H' and ref[1:].isdigit():
+            holes[ref] = Y.PLACE[ref][:2]
+        else:
+            sp.add(net or '-', mask, 0.2 if hole else CLR, *box, 0.0, hole)
+    for n, x, y in vias:
+        sp.add(n, ALL, CLR, x, y, x, y, VR, 0.075)
+    for n, k, pts, w in tracks:
+        for a, b in zip(pts, pts[1:]):
+            lay(n, 1 << k, a, b, w / 2)
+    for ln in open(os.path.join(work, 'power.out')):
+        f = ln.split()
+        if f[0] == 'track':                                          # the supplies on the two middle layers
+            x0, y0, x1, y1 = map(float, f[3:])
+            lay(f[1], 0, (x0, y0), (x1, y1), 0.1)
+    poly = Y.outline_poly()
+    new = []
+    for ref, (hx, hy) in sorted(holes.items()):
+        for sixth in range(6):
+            for r, turn in ((q / 20, a) for q in [33] + list(range(45, 64)) for a in sorted(range(-30, 30, 2), key=abs)):
+                c, s = math.cos(math.radians(60 * sixth + turn)), math.sin(math.radians(60 * sixth + turn))
+                x, y = round(hx + r * c, 3), round(hy + r * s, 3)
+                if (inside(poly, x, y) and min(L._seg_dist(x, y, *p, *q) for p, q in zip(poly, poly[1:] + poly[:1])) > VR + 0.3 and sp.via_ok('GND', x, y)
+                        and all(math.hypot(x - u, y - v) > 0.8 for _, u, v in new)
+                        and any(sp.seg_ok('GND', side, (hx + 1.65 * c, hy + 1.65 * s), (x, y), 0.35) for side in (TOP, BOT))):
+                    new.append(('GND', x, y))
+                    break
+    print('%d ground vias round the %d screws' % (len(new), len(holes)))
+    return new
+
+
 def finish(work):
     bd = load()
     vias, tracks, left = json.load(open(os.path.join(work, 'final.json')))
+    vias = [tuple(v) for v in vias] + joints(bd, work, vias, tracks)
     for n, x, y in vias:
         v = bd.via(n, x, y, Y.VIA, Y.DRILL)
         v.SetFillingMode(pcbnew.FILLING_MODE_FILLED)                 # they stand in pads: the drill files must say so

@@ -4,19 +4,19 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-25T20:38:43Z",
+ "generated": "2026-12-26T13:20:34Z",
  "board": {
   "file": "battery-board.kicad_pcb",
-  "sha256": "363cb69fd3934f74c3cc0fc2de6e70c86beadcba2e6116a1b4775a3e635431b7",
+  "sha256": "5dc06d7f9e033810ca76c0cc5c6be0c16c18ddea68c55fca266e09544da46a9f",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "3b6f728d47ad90d2532965163f68b00707572866",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "battery-board.physics.toml",
-  "sha256": "a90c44ea29c391f00f00f086168397fbcf7dfa445d07ad0027ef273f393dcdc8"
+  "sha256": "5a8dc83c54030ab16e8a2ae85c3a4118aaa4056ea115ba2683821b1cb277400e"
  },
  "command": "kicad-physics loops battery-board.kicad_pcb",
  "check": "loops",
@@ -31,7 +31,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 886,
+   "filaments": 930,
    "nets": [
     "+SYS",
     "GND"
@@ -40,19 +40,19 @@
    "mesh_mm": 0.5,
    "notes": [
     "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
-    "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+    "2 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
    "margin_check": {
     "margin_mm": 5.5,
     "L_nH": 0.8,
-    "moved_pct": -2.5,
-    "area_mm2": 0.71,
-    "area_moved_pct": -35.6
+    "moved_pct": -2.3,
+    "area_mm2": 1.07,
+    "area_moved_pct": -10.6
    },
    "L_nH": 0.82,
    "R_mOhm": 6.1,
-   "area_mm2": 1.11,
-   "area_flat_mm2": 1.02,
+   "area_mm2": 1.2,
+   "area_flat_mm2": 1.12,
    "area_standing_mm2": 0.44,
    "over": [],
    "status": "ok",
@@ -60,14 +60,14 @@
    "model": "inputs/loop1_8_4_V_boost__U1_SYS_GND__output_cap_C6__100n_040.inp"
   },
   {
-   "name": "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 1206)",
+   "name": "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 0805)",
    "port": "U1:15-19",
    "path": [
     "C7:2-1"
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 5,
-   "filaments": 1156,
+   "filaments": 1163,
    "nets": [
     "+SYS",
     "GND"
@@ -76,20 +76,20 @@
    "mesh_mm": 0.5,
    "notes": [
     "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
-    "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+    "3 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
    "margin_check": {
     "margin_mm": 5.5,
-    "L_nH": 1.03,
-    "moved_pct": -3.6,
-    "area_mm2": 1.17,
-    "area_moved_pct": -32.5
+    "L_nH": 1.1,
+    "moved_pct": -3.2,
+    "area_mm2": 0.95,
+    "area_moved_pct": 1.1
    },
-   "L_nH": 1.07,
-   "R_mOhm": 7.9,
-   "area_mm2": 1.73,
-   "area_flat_mm2": 1.58,
-   "area_standing_mm2": 0.72,
+   "L_nH": 1.14,
+   "R_mOhm": 8.1,
+   "area_mm2": 0.94,
+   "area_flat_mm2": 0.42,
+   "area_standing_mm2": 0.85,
    "over": [],
    "status": "ok",
    "plot": "loop2_8_4_V_boost__U1_SYS_GND__bulk_output_cap_C7__22u.png",
@@ -97,19 +97,19 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-25T06:01:51Z",
+  "record": "2026-12-26T01:40:13Z",
   "board_changed": true,
   "loops": [
    {
     "name": "8.4 V boost: U1 SYS-GND, output cap C6 (100n 0402)",
-    "change": "moved",
-    "was_L_nH": 1.13,
+    "change": "same",
+    "was_L_nH": 0.82,
     "was_status": "ok"
    },
    {
-    "name": "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 1206)",
-    "change": "moved",
-    "was_L_nH": 1.32,
+    "name": "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 0805)",
+    "change": "same",
+    "was_L_nH": 1.14,
     "was_status": "ok"
    }
   ],

@@ -16,6 +16,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 DOC, WS = "6920d4ee4a4d1613863cb3b9", "4c32ca1ff58fd607b6e56618"
+NOW, BEFORE = "v0.15", "v0.14"                      # the model's newest version, and the one that the calculations in ../strength, ../heat and ../radio compare it with
+SAVED = "v0.15.1"                                   # the same as it is saved in Onshape, with its corrections: this name goes on the drawings
 VARS_TAB = "Layout variables"
 API = "https://cad.onshape.com/api/v10"
 
@@ -37,7 +39,7 @@ VARIABLES = [
     ("base_z", "#cam_z - 14", "Underside of the housing behind the main board's bay, and the ceiling over board A [C]"),
     ("top_z", "#cam_z + 13.4", "Top of the sensor housing, seat of the pod carrier and the mount bridge [C]"),
     ("b_rear", "#rear + 5.0", "Eye-side face of board B: 1.2 mm cover, its rim with an O-ring, parts and flex [C]"),
-    ("lens_front", "#b_rear + 1.2 + 1.5 + 30", "Front of the low-light lenses: board, image plane height [E], 30 mm from image to front rim [E, from the maker's 5.1 mm lens]"),
+    ("lens_front", "#b_rear + 1.2 + 0.92 + 29.95", "Front of the low-light lenses: board, the image sensor's picture above it [V, Sony], from there to the lens's front rim [V, its maker's drawing, Q-34]"),
     ("front", "#rear + 33.5", "Outside of the housing's front wall [C]"),
     ("boson_rear", "#rear + 5.2", "Rear face of the Boson+: 1.2 mm cover, its rim with an O-ring, flex, 1.5 mm DF40 stack [V]"),
     ("chin_front", "#rear + 43.4", "Front of the main board's bay: room for the O-ring of the bottom cover ahead of the board's screws [C]"),
@@ -103,7 +105,8 @@ def show():
 
 
 def version(name, why=""):
-    v = session()("POST", f"/documents/d/{DOC}/versions", {"documentId": DOC, "workspaceId": WS, "name": name, "description": why})
+    import calls
+    v = calls.session()("POST", f"/documents/d/{DOC}/versions", {"documentId": DOC, "workspaceId": WS, "name": name, "description": why})
     print("version", v["id"])
 
 

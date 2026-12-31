@@ -30,7 +30,7 @@ const cross = (a, b, c, d) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a)
 
 /**
  * items: [{parts, title, note, side}]. layout "columns" writes the names at the left and right edge, "rows" above and below. size is
- * the text height in pixels. Returns the items whose parts can't be seen.
+ * the text height in pixels. Returns the items whose parts can't be seen, and those whose names stick out of the picture.
  */
 export function annotate(stage, svg, items, { size = 24, margin = 28, top = 34, bottom = 34, layout = 'columns', colour = '#1c2128', faint = '#5b6470', halo = '#ffffff' } = {}) {
   svg.replaceChildren();
@@ -108,6 +108,8 @@ export function annotate(stage, svg, items, { size = 24, margin = 28, top = 34, 
       make('path', { d, stroke: halo, 'stroke-width': size * 0.2, opacity: 0.85 }, lead);
       make('path', { d, stroke: colour, 'stroke-width': Math.max(1, size * 0.06) }, lead);
       make('circle', { cx: s.at[0], cy: s.at[1], r: size * 0.18, fill: colour, stroke: halo, 'stroke-width': size * 0.09 }, lead);
+      const b = s.text.getBBox();
+      if (b.x < 0 || b.y < 0 || b.x + b.width > W || b.y + b.height > H) hidden.push({ ...s, title: `${s.title} (sticks out)` });
     }
   });
   return hidden;

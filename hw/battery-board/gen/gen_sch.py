@@ -17,13 +17,12 @@ import shared
 G = shared.gen_sch()                                # the page class of board C's generator, set to this board
 TI, MURATA, PANA, WE = G.TI, G.MURATA, G.PANA, G.WE
 TOP = G.TOP
-FP_C12 = 'Capacitor_SMD:C_1206_3216Metric'
 G.R_MPN.update({'10R': 'ERJ-2RKF10R0X', '5R1': 'ERJ-2GEJ5R1X', '442R': 'ERJ-2RKF4420X', '909R': 'ERJ-2RKF9090X',
                 '2k2': 'ERJ-2RKF2201X', '5k23': 'ERJ-2RKF5231X', '5k76': 'ERJ-2RKF5761X', '30k1': 'ERJ-2RKF3012X',
                 '383k': 'ERJ-2RKF3833X', '10M': 'ERJ-2GEJ106X'})
 G.C_PART.update({'10n': (G.FP_C, 'GRM155R71E103KA01D'), '47n': (G.FP_C, 'C0402C473K3RACTU', 'KEMET'),
                  '4u7': (G.FP_C6, 'GRM188Z71A475KE15D'), '2u2 25V': (G.FP_C6, 'GRM188Z71E225KE43D'),
-                 '10u 25V': (G.FP_C8, 'GRM21BZ71E106KE15L'), '22u 25V': (FP_C12, 'GRM31CC81E226KE11L')})
+                 '10u 25V': (G.FP_C8, 'GRM21BZ71E106KE15L')})
 FP_WIRE = 'Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm'
 
 
@@ -55,8 +54,9 @@ def charger_sheet(page):
     g.cap('C4', '47n')
     g.cap('C5', '4u7')
     g.cap('C6', '100n')
-    for r in ('C7', 'C8', 'C9', 'C10'):
-        g.cap(r, '22u 25V')
+    # no ceramic capacitor longer than 2 mm on a board that may fall (D-117), so seven of 0805 and not four of 1206
+    for r in ('C7', 'C8', 'C9', 'C10', 'C24', 'C25', 'C26'):
+        g.cap(r, '22u')
     g.res('R3', '5k76')
     g.res('R4', '442R')
     g.add('JP1', 'Jumper:SolderJumper_2_Open', 'bridge: 8.2 V', 'Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm',
@@ -171,13 +171,12 @@ def charger_sheet(page):
     g.w(e, (88, e[1]), (88, le[1]))
     g.w(sy, (112, sy[1]))
     g.gl('+SYS', (112, sy[1]), 'right', 'output')
-    g.shunt('C6', 91, sy[1])
-    g.shunt('C7', 95.5, sy[1])
-    g.shunt('C8', 101.5, sy[1])
-    g.shunt('C9', 107.5, sy[1])
+    for i, r in enumerate(('C6', 'C7', 'C8', 'C9', 'C24', 'C25')):
+        g.shunt(r, 90 + 4 * i, sy[1])
     g.w(ba, (86, ba[1]), (86, 43.5), (112, 43.5))
     g.gl('+PACK', (112, 43.5), 'right')
     g.shunt('C10', 100, 43.5)
+    g.shunt('C26', 105.5, 43.5)
     g.w(rg, (84, rg[1]), (84, 49), (108, 49))
     g.lab('REGN', (88, 49))
     g.shunt('C5', 104, 49)
@@ -280,7 +279,7 @@ def charger_sheet(page):
               61, 64, 46, 'info')
     g.callout('LAYOUT: BOOST HOT LOOP\n'
               'The loop is SYS pins, C6, ground, GND pins of U1. C6 and C7 sit at the SYS pins with vias straight into the '
-              'ground plane (battery-board.physics.toml).', 110, 64, 46, 'layout')
+              'ground plane (battery-board.physics.toml). C24 and C25 have no room there and stand at U3.', 110, 64, 46, 'layout')
     return g
 
 
@@ -310,6 +309,7 @@ def cells_sheet(page):
           fields={'Description': 'NTC bead, 10 k at 25 C, B 3435 K, taped to a cell'})
     for i in (1, 2):
         g.add('H%d' % i, 'Mechanical:MountingHole', 'M2', 'MountingHole:MountingHole_2.2mm_M2', in_bom=False)
+    g.add('H3', 'Mechanical:MountingHole', 'M1.6', 'fn_mechanicals_misc:MountingHole_1.7mm_M1.6', in_bom=False)
     for i in (1, 2, 3):
         g.add('FID%d' % i, 'Mechanical:Fiducial', 'Fiducial', 'Fiducial:Fiducial_1mm_Mask2mm', in_bom=False)
 
@@ -419,16 +419,16 @@ def cells_sheet(page):
     g.w(e, (108, NEG))
 
     # ---- mechanical parts
-    g.block(122, TOP, 160, 43, 'MOUNTING AND FIDUCIALS', 'M2 screws into the posts of the battery tray')
-    for i in (1, 2):
-        g.put('H%d' % i, 130 + 12 * (i - 1), 25, fields='below')
+    g.block(122, TOP, 160, 43, 'MOUNTING AND FIDUCIALS', 'Screws into the posts of the battery tray. H3 keeps the board from bending in a fall')
+    for i in (1, 2, 3):
+        g.put('H%d' % i, 130 + 10 * (i - 1), 25, fields='below')
     for i in (1, 2, 3):
         g.put('FID%d' % i, 130 + 10 * (i - 1), 34, fields='below')
 
     g.callout('CRITICAL: WIRE THE CELLS IN THIS ORDER\n'
-              'Four new cells of one batch, within 20 mV of each other before two are joined side by side. Solder W3 (CELL -) first, then W2 (MID), '
-              'then W1 (CELL +). Take them off in the reverse order. The cells can deliver over 200 A into a slip of the iron: '
-              'tape the open tabs.', 122, 46, 37, 'critical')
+              'Four new cells of one batch, within 20 mV of each other before two are joined side by side. Cells and board are in the tray by then: '
+              'solder from the front, W3 (CELL -) first, then W2 (MID), then W1 (CELL +). Take them off in the reverse order. The cells can deliver '
+              'over 200 A into a slip of the iron: tape the open tabs.', 122, 46, 37, 'critical')
     g.callout('BRING-UP: THE PACK IS OFF UNTIL U2 IS SET UP\n'
               'TI\'s own limits don\'t fit these cells. Begin with a supply in place of the cells. Put 5 V into J1 once to '
               'wake U2, connect a Raspberry Pi to TP5, TP6 and TP7, and run gauge/gauge.py write, then calibrate. The settings with their reasons are in '
@@ -450,7 +450,7 @@ ORDERING = [
     G.stackups.note('battery-board'),
     'Switch fabs: python3 hw/fab.py set <profile> ${PROJECTNAME}',
     'Parts on both sides. U1 to U3, Q1 and Q2 have pads under the body: stencil and hot air or an oven.',
-    'By hand after assembly: cell wires W1 to W3, thermistors TH1 and TH2.',
+    'By hand after assembly, from the front: cell wires W1 to W3, thermistors TH1 and TH2.',
     "Do not order without Aaron's go-ahead.",
 ]
 REVISIONS = [['0.1', 'First draft: schematic and layout generated by hw/battery-board/gen.', '2026-12-22',

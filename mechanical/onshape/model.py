@@ -28,7 +28,7 @@ COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
 PACK_AT = (0, 213, 41)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
 LENS = HERE.parent / "optics/designs/pancake-20.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
-SOFT = {"FN-104", "FN-105", "FN-109", "FN-114", "FN-115", "FN-119", "FN-123", "FN-139"}     # silicone, pads, film, optics: no wall check
+SOFT = {"FN-104", "FN-105", "FN-109", "FN-114", "FN-115", "FN-119", "FN-123", "FN-139", "FN-143"}     # silicone, pads, film, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
 
 
@@ -119,19 +119,30 @@ def group(name, ids):
          "queries": [{"btType": "BTMIndividualOccurrenceQuery-626", "path": [i]} for i in ids]}]}
 
 
-def add(call, tab, feature):
-    """Add an assembly feature, or replace the one with the same name."""
-    path = f"/assemblies{BASE}/e/{tab}/features"
-    have = next((f for f in call("GET", path)["features"] if f["name"] == feature["name"]), None)
-    if have:
-        feature = {**feature, "featureId": have["featureId"]}
-    r = call("POST", path + ("/featureid/" + urllib.parse.quote(have["featureId"], safe="") if have else ""), {"btType": "BTFeatureDefinitionCall-1406", "feature": feature})
+def features(call, tab):
+    """{name: number} of what is in an assembly besides its parts: mates, groups, origins."""
+    return {f["name"]: f["featureId"] for f in call("GET", f"/assemblies{BASE}/e/{tab}/features")["features"]}
+
+
+def add(call, tab, feature, have):
+    """Add an assembly feature, or replace the one with the same name. have is what features() said, and is kept up to date."""
+    old = have.get(feature["name"])
+    if old:
+        feature = {**feature, "featureId": old}
+    r = call("POST", f"/assemblies{BASE}/e/{tab}/features" + ("/featureid/" + urllib.parse.quote(old, safe="") if old else ""), {"btType": "BTFeatureDefinitionCall-1406", "feature": feature})
+    have[feature["name"]] = r["feature"]["featureId"]
     print(f"{r['featureState']['featureStatus']:8} {feature['name']}")
     return r["featureState"]["featureStatus"] == "ERROR"
 
 
 def definition(call, tab):
     return call("GET", f"/assemblies{BASE}/e/{tab}?includeMateConnectors=true&includeMateFeatures=true&includeNonSolids=true")
+
+
+def out(call, tab, ids):
+    """Take instances out of an assembly, all at once."""
+    if ids:
+        call("POST", f"/assemblies{BASE}/e/{tab}/modify", {"deleteInstances": ids, "editDescription": "Parts no longer in the model"})
 
 
 def unit(call, els, name):
@@ -142,23 +153,24 @@ def unit(call, els, name):
     # boards that fit.py has put in: the simplified ones stay out
     done = {p["partNumber"] for eid in real & {i.get("elementId") for i in now} for p in call("GET", f"/parts{BASE}/e/{eid}?includeCompositeParts=true") if p["bodyType"] == "composite"}
     want = {p["partId"] for p in call("GET", f"/parts{BASE}/e/{els[name]}") if p.get("partNumber") not in done}
-    have = set()
+    have, gone = set(), []
     for i in now:
         if i.get("elementId") in real:
             continue
         if i.get("elementId") == els[name] and i["partId"] in want - have:
             have.add(i["partId"])
         else:                                       # a part that no longer exists, or whose tab is gone
-            call("DELETE", f"/assemblies{BASE}/e/{tab}/instance/nodeid/" + urllib.parse.quote(i["id"], safe=""))
-    new = {"documentId": layout.DOC, "elementId": els[name], "isAssembly": False, "includePartTypes": ["PARTS"]}
-    if not have:
-        call("POST", f"/assemblies{BASE}/e/{tab}/instances", {**new, "isWholePartStudio": True})
-    else:
-        for pid in want - have:
-            call("POST", f"/assemblies{BASE}/e/{tab}/instances", {**new, "isWholePartStudio": False, "partId": pid})
+            gone.append(i["id"])
+    out(call, tab, gone)
+    new = [{"documentId": layout.DOC, "elementId": els[name], "isAssembly": False, "isWholePartStudio": False, "partId": p} for p in sorted(want - have)]
+    if new:
+        call("POST", f"/assemblies{BASE}/e/{tab}/transformedinstances", {"transformGroups": [{"transform": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], "instances": new}]})
+    print(f"{name}: {len(have)} parts stay, {len(gone)} out, {len(new)} in")
     d = definition(call, tab)
     ids = {i["partId"]: i["id"] for i in d["rootAssembly"]["instances"] if i["elementId"] not in real}
-    bad = add(call, tab, group(f"{name} parts", sorted(i["id"] for i in d["rootAssembly"]["instances"])))
+    if want - set(ids):
+        sys.exit(f"{name}: {len(want - set(ids))} parts are missing in the assembly")
+    bad = add(call, tab, group(f"{name} parts", sorted(i["id"] for i in d["rootAssembly"]["instances"])), features(call, tab))
     found = {m["featureId"].split(".")[-1]: ([ids[p["partId"]]], m["featureId"]) for p in d["parts"] if p["elementId"] not in real for m in p.get("mateConnectors") or []}
     return tab, found, bad
 
@@ -181,14 +193,12 @@ def assemble():
         return [ids[f"{STUDIOS[key][0]} assembly"][n]] + path, fid
 
     lo, hi = 29, 36                                 # half of the 58 to 72 mm in MEC-2
-    bad = sum(u[2] for u in units.values())
-    bad += add(call, top, origin("Eyes"))
-    eyes = next(f["featureId"] for f in call("GET", f"/assemblies{BASE}/e/{top}/features")["features"] if f["name"] == "Eyes")
-    bad += add(call, top, mate("Sensor head at the eyes", "FASTENED", at("head", "eyes"), ([], eyes)))
-    bad += add(call, top, mate("Left camera", "FASTENED", at("camera", "seat"), at("head", "camL")))
-    bad += add(call, top, mate("Right camera", "FASTENED", at("camera", "seat", 1), at("head", "camR")))
-    bad += add(call, top, mate("Left pod on pins", "SLIDER", at("pod", "slide"), at("head", "slide"), (lo, hi)))
-    bad += add(call, top, mate("Right pod on pins", "SLIDER", at("pod", "slide", 1), at("head", "slide"), (-hi, -lo)))
+    bad, have = sum(u[2] for u in units.values()), features(call, top)
+    bad += add(call, top, origin("Eyes"), have)
+    for one in (mate("Sensor head at the eyes", "FASTENED", at("head", "eyes"), ([], have["Eyes"])),
+                mate("Left camera", "FASTENED", at("camera", "seat"), at("head", "camL")), mate("Right camera", "FASTENED", at("camera", "seat", 1), at("head", "camR")),
+                mate("Left pod on pins", "SLIDER", at("pod", "slide"), at("head", "slide"), (lo, hi)), mate("Right pod on pins", "SLIDER", at("pod", "slide", 1), at("head", "slide"), (-hi, -lo))):
+        bad += add(call, top, one, have)
     pose(call=call)
     sys.exit(1 if bad else 0)
 
@@ -257,6 +267,16 @@ def solids(call, els, key):
     return out
 
 
+# Threads are drawn as the part is before they are cut, outside at the full diameter and inside at the tap drill, so two made parts that screw together overlap by the thread's
+# depth: the axis, where it stands across and up (across and ahead for z), from and to along it, the smaller and the larger radius
+THREADS = {("Pod body", "Lens cell"): ("f", 0, 0, 29.4, 33.1, 18.1, 18.45), ("Lens cell", "Eyepiece front ring"): ("f", 0, 0, 18.0, 19.3, 19.23, 19.5),
+           ("Camera cell", "Camera nut"): ("f", 0, 0, 86.9, 87.9, 11.23, 11.5), ("Camera cell", "Camera window cap"): ("f", 0, 0, 87.9, 89.1, 11.23, 11.5),
+           ("Sensor housing", "Thermal window ring"): ("f", 0, -1.5, 101.5, 103.6, 12.73, 13.0), ("Mount bridge", "Socket chamber cap"): ("f", 0, 41, 109.0, 112.7, 7.23, 7.5),
+           ("Battery tray", "Socket chamber cap"): ("z", 49.0, -4.3, -47.0, -43.3, 7.23, 7.5), ("Battery tray", "Charging cap, battery pack"): ("z", -8, 8, -53.0, -50.7, 7.46, 8.0),
+           # no threads: the eyecup's sleeve and its lip, drawn as they are made, lie stretched on the lens cell's grip and on the pod body's collar
+           ("Lens cell", "Eyecup"): ("f", 0, 0, 17.9, 28.9, 20.0, 20.2), ("Pod body", "Eyecup"): ("f", 0, 0, 29.5, 30.6, 19.2, 19.6)}
+
+
 def clash(limit=0.02):
     """Overlaps above limit mm3 inside each unit, between units at 58, 64 and 72 mm, and of the lens flaps on their way. Needs manifold3d and numpy."""
     import itertools
@@ -270,9 +290,12 @@ def clash(limit=0.02):
     print("checked " + ", ".join(f"{STUDIOS[k][0].lower()} {len(p)} parts" for k, p in unit_solids.items()))
     found = 0
 
-    # the focus thread is drawn at its full diameter outside and at the tap drill inside, so the two overlap by its depth
-    ring = manifold3d.Manifold.cylinder(200, 18.5, 18.5, 360, True) - manifold3d.Manifold.cylinder(201, 18.05, 18.05, 360, True)
-    thread = {frozenset(("Pod body", "Lens cell")): ring.rotate((90, 0, 0))}
+    def ring(axis, a, b, start, end, small, large):
+        r = manifold3d.Manifold.cylinder(end - start, large + 0.02, large + 0.02, 360) - manifold3d.Manifold.cylinder(end - start, small - 0.05, small - 0.05, 360)
+        return r.rotate((90, 0, 0)).translate((a, -start, b)) if axis == "f" else r.translate((a, -b, start))
+    thread = {frozenset(pair): ring(*where) for pair, where in THREADS.items()}
+    # silicone that seals by a bead is drawn as it is made, so the bead goes this many mm into what squeezes it
+    beads = {frozenset(("Key", "Button lid")): 0.2, frozenset(("Pod cable boot", "Pod cover")): 0.25, frozenset(("Pod cable boot", "Sensor housing")): 0.25}
 
     def report(where, pairs):
         nonlocal found
@@ -280,9 +303,10 @@ def clash(limit=0.02):
             overlap = a ^ b
             if overlap.volume() > limit and frozenset((na, nb)) in thread:
                 overlap = overlap - thread[frozenset((na, nb))]
-            if overlap.volume() > limit:
+            box = overlap.bounding_box()
+            if overlap.volume() > limit and min(box[i + 3] - box[i] for i in range(3)) > beads.get(frozenset((na, nb)), 0) + 0.02:
                 found += 1
-                print(f"  {where}: {na} / {nb} {overlap.volume():.2f} mm3 at {[round(c, 1) for c in overlap.bounding_box()]}")
+                print(f"  {where}: {na} / {nb} {overlap.volume():.2f} mm3 at {[round(c, 1) for c in box]}")
 
     for key, parts in unit_solids.items():
         report(STUDIOS[key][0], itertools.combinations(parts, 2))

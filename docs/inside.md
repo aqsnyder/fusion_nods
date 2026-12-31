@@ -5,7 +5,7 @@ nav_order: 10.5
 
 # Inside the goggle
 
-Exploded views, cut-open views and films of model v0.14 with the real circuit boards in it, and of the goggle on a helmet.
+Exploded views, cut-open views and films of model v0.15 with the real circuit boards in it, and of the goggle on a helmet.
 
 [Open the 3D viewer](viewer/index.html){: .btn .btn-primary }
 
@@ -20,7 +20,7 @@ headform by tprestero, [NIH 3D](https://3d.nih.gov/entries/3DPX-015142), [CC BY 
 
 ## Films
 
-**Building the goggle**, all 48 steps in order, with every screw:
+**Building the goggle**, all 50 steps in order, with every screw:
 
 <video controls preload="none" width="100%" poster="assets/video/build.jpg" src="assets/video/build.mp4"></video>
 

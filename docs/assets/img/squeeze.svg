@@ -16,10 +16,10 @@
 <text x="532" y="764" fill="#666666" text-anchor="middle">squeezed by; tinted: what the rings' makers ask for</text>
 <path d="M330.0 22.0H356.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
 <circle cx="343.0" cy="22.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
-<text x="368" y="27" fill="#666666" text-anchor="start">today</text>
+<text x="368" y="27" fill="#666666" text-anchor="start">v0.14</text>
 <path d="M430.0 22.0H456.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
 <circle cx="443.0" cy="22.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="468" y="27" fill="#666666" text-anchor="start">the model's next version</text>
+<text x="468" y="27" fill="#666666" text-anchor="start">v0.15</text>
 <text x="735" y="54" fill="#666666" text-anchor="start">left at -46 °C, after years</text>
 <text x="12" y="91" fill="#191919" text-anchor="start">Pod cover</text>
 <path d="M299.4 77.0H636.9" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
@@ -30,19 +30,19 @@
 <text x="735" y="100" fill="#191919" text-anchor="start">0.04 mm</text>
 <path d="M12 108H924" stroke="#dddddd"/>
 <text x="12" y="135" fill="#191919" text-anchor="start">Rear cover</text>
-<path d="M295.8 121.0H637.8" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
-<circle cx="497.4" cy="121.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<path d="M295.8 121.0H640.5" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="499.2" cy="121.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="126" fill="#666666" text-anchor="start">nothing</text>
-<path d="M401.1 139.0H657.6" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="553.2" cy="139.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M402.0 139.0H660.3" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="555.0" cy="139.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="144" fill="#191919" text-anchor="start">0.03 mm</text>
 <path d="M12 152H924" stroke="#dddddd"/>
 <text x="12" y="179" fill="#191919" text-anchor="start">Bottom cover</text>
-<path d="M301.2 165.0H634.2" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
-<circle cx="500.1" cy="165.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<path d="M301.2 165.0H636.9" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="501.0" cy="165.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="170" fill="#666666" text-anchor="start">nothing</text>
-<path d="M406.5 183.0H653.1" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="554.1" cy="183.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M406.5 183.0H655.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="555.9" cy="183.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="188" fill="#191919" text-anchor="start">0.04 mm</text>
 <path d="M12 196H924" stroke="#dddddd"/>
 <text x="12" y="223" fill="#191919" text-anchor="start">Button lid</text>
@@ -54,11 +54,11 @@
 <text x="735" y="232" fill="#191919" text-anchor="start">0.03 mm</text>
 <path d="M12 240H924" stroke="#dddddd"/>
 <text x="12" y="267" fill="#191919" text-anchor="start">Battery lid</text>
-<path d="M292.2 253.0H589.2" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
-<circle cx="476.7" cy="253.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
+<path d="M292.2 253.0H591.9" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="477.6" cy="253.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="258" fill="#666666" text-anchor="start">nothing</text>
-<path d="M394.8 271.0H605.4" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="523.5" cy="271.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M394.8 271.0H607.2" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="524.4" cy="271.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="276" fill="#191919" text-anchor="start">0.03 mm</text>
 <path d="M12 284H924" stroke="#dddddd"/>
 <text x="12" y="311" fill="#191919" text-anchor="start">Lens cell</text>

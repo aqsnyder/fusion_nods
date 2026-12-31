@@ -5,6 +5,7 @@ Third-angle projection. Points on a part are given as (x, y, z) in the frame of 
 """
 import html
 import math
+import sys
 
 from OCP.BRep import BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
@@ -17,7 +18,7 @@ from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
 from OCP.BRepTools import BRepTools
 from OCP.Bnd import Bnd_Box
 from OCP.GCPnts import GCPnts_TangentialDeflection
-from OCP.GeomAbs import GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.GeomAbs import GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane
 from OCP.gp import gp_Ax2, gp_Dir, gp_Pln, gp_Pnt, gp_Vec
 from OCP.HLRAlgo import HLRAlgo_Projector
 from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
@@ -114,11 +115,23 @@ def faces(shape):
     return flat, round_
 
 
+def cones(shape):
+    """Every cone, such as a sloped round edge: its smaller diameter, its larger one, and its length along the axis."""
+    found = []
+    for f in each(shape, TopAbs_FACE):
+        s = BRepAdaptor_Surface(TopoDS.Face_s(f))
+        if s.GetType() == GeomAbs_Cone:
+            c, ends = s.Cone(), (s.FirstVParameter(), s.LastVParameter())
+            wide = sorted(2 * abs(c.RefRadius() + v * math.sin(c.SemiAngle())) for v in ends)
+            found.append((*wide, abs((ends[1] - ends[0]) * math.cos(c.SemiAngle()))))
+    return found
+
+
 class View:
     """One projection of a shape on the sheet. at = where the centre of the part's box goes; cut = (point, title) for a section seen from this side."""
 
     def __init__(self, sheet, shape, name, at, scale, title=None, cut=None, hidden=False, thin=True, lift=4):
-        self.sheet, self.at, self.scale = sheet, at, scale
+        self.sheet, self.shape, self.at, self.scale = sheet, shape, at, scale
         n, r = VIEWS[name] if isinstance(name, str) else name
         self.n, self.r = unit(n), unit(r)
         self.u = CROSS(self.n, self.r)
@@ -228,9 +241,21 @@ class View:
             self.sheet.top(f'<path class="lead" d="M{x + c:.2f} {y - s:.2f}A{q:.2f} {q:.2f} 0 1 0 {x - q * 0.985:.2f} {y + q * 0.174:.2f}"/>')
         self.sheet.text(x + d * math.cos(math.radians(turn)), y - d * math.sin(math.radians(turn)) + 0.9, mark, 2.6, "middle", over=True, halo=True)
 
+    def onto(self, a, b):
+        """Two points, each moved onto the flat face or the end of the part that is nearest to it on the way to the other one."""
+        k = max(range(3), key=lambda i: abs(a[i] - b[i]))
+        there = [end[k] for end in box(self.shape)] + [-q if k == 1 else q for q in faces(self.shape)[0]["xfz"[k]]]
+        out = []
+        for p in (a, b):
+            best = min(there, key=lambda q: abs(q - p[k]))
+            if abs(best - p[k]) > 0.35:
+                sys.exit(f"no flat face at {'xyz'[k]} {p[k]}, where a dimension should end")
+            out.append(tuple(best if i == k else q for i, q in enumerate(p)))
+        return out
+
     def size(self, a, b, off, text=None, across=True):
-        """Dimension between two points on the part: across the sheet, or up it; off = distance of the line from the view's edge."""
-        (x1, y1), (x2, y2) = self(a), self(b)
+        """Dimension between two faces of the part, the nearest ones to these points: across the sheet, or up it; off = distance of the line from the view's edge."""
+        (x1, y1), (x2, y2) = map(self, self.onto(a, b))
         k = self.scale
         if across:
             y = self.box[3] + off if off > 0 else self.box[1] + off

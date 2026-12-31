@@ -21,7 +21,7 @@ The working page for the sensor, its lens and the illuminator. Reasoning and can
 
 ![What each layout shows, in degrees](assets/img/optics-coverage.png)
 
-The two cameras stand level with the eyes, 62 mm apart, their pupils 84 mm ahead of them (D-59). Each is focused once, on the bench, at 12 m, and is sharp
+The two cameras stand level with the eyes, 62 mm apart, their pupils 83 mm ahead of them (D-59). Each is focused once, on the bench, at 12 m, and is sharp
 *from 6 m on* without anything to turn. Nearer things get sharp through the flaps in front of the windows: [close work](#close-work).
 
 ## The lens
@@ -47,7 +47,7 @@ the last word is Aaron's, after [a night outside](evening.md) with both. No f/1.
 
 - **The FPGA takes either** (D-98). The goggle's data say which lenses it has, and from that follows how many rows the cameras read and the screens show ([picture path](picture-path.md#which-lens-fits)).
 - **Three of each,** to find [the two that draw most alike](evening.md#which-two-belong-together). The maker allows 5 % either way, the FPGA has room for 3 % between the two of a goggle with the longer lens and for 8 % with the shorter.
-- **The goggle grows round it.** Both are 30 mm long, as modelled, but their heads are 20 mm wide instead of 18. The cell and the window's cap get 2 mm wider in the next model, once a lens has been measured. There is room for that.
+- **The goggle is drawn round it.** Both are 30 mm long, with a head 20 mm wide. Since v0.15 the camera's cell and the window's cap fit that, by the maker's drawing. No metal is cut before one has been measured.
 - **It may look into the sun.** The sun's picture on the sensor is *0.08 mm* wide and *10,000 times* as bright as plain sunlight. But that is no more than *48 mW*, and silicon spreads them: *21 °C* warmer at the spot, *11* with the shorter
   lens ([calculated](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/optics/README.md#when-the-sun-looks-in)). A black and white sensor has no colour filters that could bleach.
 - **The picture gets darker towards its left and right edge,** and nothing evens that out yet (Q-100).
@@ -130,7 +130,7 @@ the **XRB-1350-S65**, and that one is as large and as heavy as our camera:
 | Pixels per degree, by day and at night | *42 to 51*, of which the screen shows 37, and *21 to 25* | 20 |
 | Opening of the lens | 8.45 mm | *7.5 mm*, f/1.28 |
 | Electrons in a pixel and picture in clear starlight, and its own noise | *1.0*, 1.4 | *1.6 to 2.4*, 1.2 |
-| From the back of the board to the front of the lens | 32.7 mm | *Under 32 mm*: with a housing round it, it is 32.0 |
+| From the back of the board to the front of the lens | 32.1 mm | *Under 32 mm*: with a housing round it, it is 32.0 |
 | Board | 23.4 mm square | 23.75 mm square |
 | Weight | *29 g* with its cell and window | Under 31 g with a housing round it |
 | Power | 0.7 to 0.9 W ([Sony](power.md#budget)) | 1.1 W |
@@ -141,8 +141,8 @@ night](pvs-31a.md#in-the-dark)). The price is sharpness by day and by moonlight,
 
 What it would change in the goggle:
 
-- **Housing.** The outside stays. The head of its lens is *19 to 21 mm* wide, read off the photograph on the sheet. That goes through the housing's openings of 21.4 mm, but not with our
-  camera cell round it, so the way it is fastened and the window's cap would be drawn again.
+- **Housing.** The outside stays. The head of its lens is *19 to 21 mm* wide, read off the photograph on the sheet. That goes through the housing's openings of 23.4 mm.
+  How it is fastened, and the window's cap, would be drawn again.
 - **Main board.** It wants 3.3, 1.8 and 1.2 V and has a flex with a 48-pin Hirose connector of its own. A small board between that and our camera flex would make them from the
   3.8 V that is there. It draws *0.33 A* of that, a little more than the 0.3 A that board A plans for.
 - **FPGA.** Its 1280 x 1024 pixels are fewer than the night picture that is taken already, so numbers and tables change and the path doesn't. Open is how fast its rows come: the

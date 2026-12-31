@@ -49,6 +49,7 @@ BOARDS = {'main-board': 'JLC12161H-2313', 'sensor-board': 'JLC061211-2116', 'the
           'display-board': 'JLC04081H-3313', 'battery-board': 'JLC041211-3313', 'ui-board': 'JLC04101H-3313',
           'screen-adapter': 'JLC04161H-3313', 'thermal-flex': 'FPC 2 layers, no. 4', 'camera-flex': 'FPC 2 layers, no. 4'}
 PLAIN = {'battery-board', 'ui-board'}                        # these two have no line whose impedance counts
+BLACK = {'sensor-board'}                                     # solder mask, against stray light behind the lens. The others: green, the flexes' cover yellow
 LOSS = {NP: 0.02, SY: 0.018, '': 0.02}
 FOIL, COVERLAY, MASK = 0.018, (0.0275, 3.5), (0.01524, 3.8)  # a flex's copper and cover; the solder mask over a rigid board's copper
 
@@ -56,6 +57,11 @@ FOIL, COVERLAY, MASK = 0.018, (0.0275, 3.5), (0.01524, 3.8)  # a flex's copper a
 def nominal(board):
     """The thickness that is ordered, mm."""
     return BUILDS[BOARDS[board]][1]
+
+
+def colour(board):
+    """Of the solder mask, or of a flex's cover."""
+    return 'Yellow' if BUILDS[BOARDS[board]][2] is None else 'Black' if board in BLACK else 'Green'
 
 
 def layers(board):
@@ -78,7 +84,7 @@ def section(board):
     def layer(name, kind, *more):
         out.extend(['\t(layer "%s"' % name, '\t\t(type "%s")' % kind] + ['\t\t(%s)' % m for m in more] + ['\t)'])
     # KiCad keeps a permittivity only beside a material
-    cover = ['color "Yellow"'] * flex + ['thickness %g' % t, 'material "%s"' % ('Polyimide coverlay' if flex else 'Liquid Ink'),
+    cover = ['color "%s"' % colour(board)] * (colour(board) != 'Green') + ['thickness %g' % t, 'material "%s"' % ('Polyimide coverlay' if flex else 'Liquid Ink'),
                                          'epsilon_r %g' % er, 'loss_tangent 0.02']
     layer('F.SilkS', 'Top Silk Screen')
     layer('F.Paste', 'Top Solder Paste')
@@ -163,6 +169,9 @@ def wrong(board):
         out.append('fab-rules.toml does not name %s' % name)
     if board not in PLAIN and 'ohm' not in spec.get('impedance', ''):
         out.append('fab-rules.toml asks for no impedance')
+    drawn = {c or 'Green' for c in re.findall(r'\(layer "[FB]\.Mask"\s*\(type "[^"]*"\)\s*(?:\(color "(\w+)"\))?', text)}
+    if drawn != {colour(board)} or not spec.get('solder_mask', '').startswith(colour(board)):
+        out.append('its file or its order has a solder mask that is not %s' % colour(board).lower())
     note = folder / 'frontpages.json'
     if note.exists() and name not in note.read_text(encoding='utf-8'):
         out.append('its front page does not name %s' % name)

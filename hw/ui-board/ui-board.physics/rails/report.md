@@ -9,11 +9,9 @@ DC drop in the copper: each rail's net is solved as it is drawn in the board fil
 | VBAT_IN: J1 to the fuse | `VBAT_IN` | 1.08 | 2.46 | 2.7 | 3 | 43 | 0.60 | ok |
 | +BATT: fuse to both drivers | `+BATT` | 1.08 | – | 8.7 | 9 | 58 | 0.33 | ok |
 | Spot LED anode: L2 to J2 | `/Illuminator drivers/SPOT_LED_A` | 0.94 | 15.11 | 14.2 | 13 | 55 | 0.49 | ok |
-| Flood LED anode: L1 to J2 | `/Illuminator drivers/FLOOD_LED_A` | 0.94 | 12.69 | 11.9 | 11 | 52 | – | ok |
+| Flood LED anode: L1 to J2 | `/Illuminator drivers/FLOOD_LED_A` | 0.94 | 12.64 | 11.9 | 11 | 52 | – | ok |
 
-Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
-
-- +BATT: fuse to both drivers: drop 8.7 mV, was 6.1 (+44 %)
+No rail has moved since the record of 2026-12-26 10:21 UTC (the board file has changed since).
 
 ## VBAT_IN: J1 to the fuse
 
@@ -114,23 +112,23 @@ Since the record of 2026-12-26 09:29 UTC (the board file has changed since):
 | Net | `/Illuminator drivers/FLOOD_LED_A` |
 | Current in at | `L1:2` |
 | Current out at | `J2:1`, 0.94 A |
-| Resistance | 12.689 mΩ |
-| Drop | 11.93 mV |
+| Resistance | 12.642 mΩ |
+| Drop | 11.88 mV |
 | Heat in the copper | 11.2 mW |
 | Peak current density | 52 A/mm² on B.Cu near (148.2, 89.8) mm, averaged over 0.5 mm |
 | Copper taken at | 25 °C; plated holes with a 20 µm wall |
-| Grid | 0.25 mm, 283 nodes; on a 0.5 mm grid the drop is 12.14 mV (+1.8 %) |
+| Grid | 0.25 mm, 295 nodes; on a 0.5 mm grid the drop is 12.12 mV (+2.0 %) |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `ui-board.kicad_pcb` |
-| Board checksum (SHA-256) | `99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd` |
-| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe` |
+| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `ui-board.physics.toml` (SHA-256 `0131e94514bb77ae…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the copper as a resistor network, solved directly (SciPy) |
 | Command | `kicad-physics all ui-board.kicad_pcb` |
-| Run at | 2026-12-26 10:21:36 UTC |
+| Run at | 2026-12-26 13:26:06 UTC |

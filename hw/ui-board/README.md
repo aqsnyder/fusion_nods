@@ -12,7 +12,7 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | Size | 25.6 x 23.1 mm, 4 layers, 1.0 mm, from `mechanical/ecad/ui-board_*` (Onshape v0.3) |
 | Layers | Outer side: buttons, their filters, fuse, bulk capacitors. L2 battery plane with a few signals, L3 solid ground. Inner side: drivers, logic, J1, J2 |
 | Fab | [JLCPCB's JLC04101H-3313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard` |
-| Ground to the housing | By the heads of the four screws, 3.2 mm wide, on pads of 2.7 mm. The solder mask is open to 3.4 mm round them, else the heads would rest on it (D-118). Off centre a head gets to 1.77 mm from a hole's middle and a post of the housing to 1.92. The next other line lies at 1.95 |
+| Ground to the housing | By the heads of the four screws, 3.2 mm wide, on pads of 2.7 mm. The solder mask is open to 3.4 mm round them, else the heads would rest on it (D-118). Off centre a head gets to 1.77 mm from a hole's middle and a post of the housing to 1.92. The next other line lies at 2.02 |
 | Checks (2026-12-26) | ERC 0 errors, 2 harmless warnings (the grounded input of U5 and U6). DRC 0 errors, 0 warnings since its three labels are 1.0 mm high, nothing unconnected, schematic parity clean. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad: until this day 14 did, and would have drained the solder, so its logic lines were routed anew ([`holes.py`](../tools/holes.py)) |
 | kicad-physics, [records](ui-board.physics) | Hot loops 0.6 nH each. At most 15 mV lost in any supply or LED track. Temperature: see Heat below |
 | `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84.4* of 85 °C: see Heat below |
@@ -38,8 +38,8 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 - **Level.** A 3.3 V PWM of 50 kHz or more per channel; duty 46 % to 84.5 % is 5 % to 100 % current. Board A's pulses are
   3.4 V high, and its program makes them shorter in return. Stay above 10 %: the
   LED's datasheet allows a dimming range of 10 at most. For less light, shorten the strobe.
-- **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower. With the model's next version they become SKQGADE010, of the same size but 2.55 N in place of 0.98
-  ([D-124](../../docs/decisions.md)). That one belongs to the deeper key plate, so it isn't fitted before.
+- **Buttons.** Three Alps SKQG switches, active low, filtered: `BTN1` front, `BTN2` rear, `BTN3` lower. SKQGADE010 takes 2.55 N. Its
+  lighter twin of the same size, SKQGAFE010 with 0.98 N, would be pressed by the cold alone ([D-124](../../docs/decisions.md)).
 - **Temperature.** A 10 k thermistor beside the flood LEDs. An open cable reads as much as the microcontroller's own supply: treat it as a fault.
 
 ## Cable to board A (J1, Hirose FH12-20S-0.5SH, 20 way, 0.5 mm)
@@ -109,7 +109,7 @@ Distributors that normally carry these makers. Stock and price were not checked,
 | L1, L2 | DFE252012F-2R2M=P2 | Murata | DigiKey, Mouser |
 | J1 | FH12-20S-0.5SH(55) | Hirose | DigiKey, Mouser, LCSC |
 | J2 | 78171-5006 | Molex | [DigiKey](https://www.digikey.ca/en/products/detail/molex/0781715006/2754171), Mouser |
-| SW1-SW3 | SKQGAFE010 | Alps Alpine | Mouser, RS, LCSC |
+| SW1-SW3 | SKQGADE010 | Alps Alpine | [DigiKey](https://www.digikey.com/en/products/result?keywords=SKQGADE010), [RS](https://uk.rs-online.com/web/p/tactile-switches/7582067) |
 | F1 | 0467003.NR | Littelfuse | DigiKey, Mouser |
 | R25, R35 | ERJ-3BSFR11V | Panasonic | DigiKey, Mouser |
 | Other resistors | ERJ-2RKF series | Panasonic | DigiKey, Mouser |

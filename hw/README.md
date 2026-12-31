@@ -141,9 +141,6 @@ has a table with the result of each tool. What a passing package needs, learnt o
   them all on all ten boards. CI installs it without `pdf`, which only gives a warning. KiCad's test points, jumpers and wire pads have no such text: `gen/layout.py` puts their own name there.
 - Values are hidden on `F.Fab`. KiCad writes them larger than most of our parts are, and they cover the names.
 
-**Left for the model's next version:** on `sensor-board` the stand-in for the image sensor is 2.0 mm high where the real one has 2.62 (`gen/mklib.py`, `tools/standins.py`). The camera's metal cell has to make room for it at the
-same time ([`mechanical/ONSHAPE.md`](../mechanical/ONSHAPE.md), "Left for the next version").
-
 Two more things that the tools do not say by themselves:
 
 - Some connectors want no other copper under their contacts. KiCad's footprints leave that out: read the maker's drawing

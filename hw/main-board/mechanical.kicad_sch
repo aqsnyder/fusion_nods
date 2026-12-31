@@ -165,6 +165,19 @@
 		)
 		(uuid "f407a9e5-3a21-5fae-bd00-b7c0a40502db")
 	)
+	(circle
+		(center 48.69 85.67)
+		(radius 1.1)
+		(stroke
+			(width 0.25)
+			(type solid)
+			(color 0 0 0 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-4124-5fee-b121-656305c7e5d1")
+	)
 	(polyline
 		(pts
 			(xy 37.89 78.67) (xy 38.64 80.57) (xy 37.14 80.57) (xy 37.89 78.67)
@@ -682,6 +695,17 @@
 		)
 		(uuid "f407a9e5-e55a-585d-8f75-3ee339cc6559")
 	)
+	(text "H7"
+		(exclude_from_sim no)
+		(at 50.39 83.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f407a9e5-e68f-5e64-a1b3-09267c02d8e4")
+	)
 	(text "H1"
 		(exclude_from_sim no)
 		(at 66.79 80.57 0)
@@ -1031,6 +1055,28 @@
 			(color 96 96 96 1)
 		)
 		(uuid "f407a9e5-a8bc-5a23-831c-03877ee83494")
+	)
+	(polyline
+		(pts
+			(xy 48.69 83.57) (xy 48.69 87.77)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 96 96 96 1)
+		)
+		(uuid "f407a9e5-abff-5bf6-816d-1dbb61a904c0")
+	)
+	(polyline
+		(pts
+			(xy 46.59 85.67) (xy 50.79 85.67)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 96 96 96 1)
+		)
+		(uuid "f407a9e5-b12e-5fdd-b2ef-2f2187b7f437")
 	)
 	(polyline
 		(pts
@@ -3553,7 +3599,7 @@
 				)
 				(uuid "f407a9e5-8ac6-529c-97c7-71eb91776f09")
 			)
-			(table_cell "J1"
+			(table_cell "H7"
 				(exclude_from_sim no)
 				(at 20.32 183.515 0)
 				(size 11.43 3.175)
@@ -3570,7 +3616,7 @@
 				)
 				(uuid "f407a9e5-813b-5ded-98fb-734cc28be4c3")
 			)
-			(table_cell "Battery socket, 6 wires"
+			(table_cell "M2, drill 2.20"
 				(exclude_from_sim no)
 				(at 31.75 183.515 0)
 				(size 26.67 3.175)
@@ -3587,7 +3633,7 @@
 				)
 				(uuid "f407a9e5-a6cf-51c2-8bfb-f2b5daf792e6")
 			)
-			(table_cell "top"
+			(table_cell "through"
 				(exclude_from_sim no)
 				(at 58.42 183.515 0)
 				(size 12.7 3.175)
@@ -3604,7 +3650,7 @@
 				)
 				(uuid "f407a9e5-0a47-5e3c-aa31-bd7332d70c64")
 			)
-			(table_cell "80.20"
+			(table_cell "2.80"
 				(exclude_from_sim no)
 				(at 71.12 183.515 0)
 				(size 12.7 3.175)
@@ -3621,7 +3667,7 @@
 				)
 				(uuid "f407a9e5-73cd-5e0c-8b8b-1b78e2eb8e7b")
 			)
-			(table_cell "11.40"
+			(table_cell "17.00"
 				(exclude_from_sim no)
 				(at 83.82 183.515 0)
 				(size 12.7 3.175)
@@ -3638,7 +3684,7 @@
 				)
 				(uuid "f407a9e5-3e20-5ccf-b70c-a00f2e60ff12")
 			)
-			(table_cell "J2"
+			(table_cell "J1"
 				(exclude_from_sim no)
 				(at 20.32 186.69 0)
 				(size 11.43 3.175)
@@ -3655,7 +3701,7 @@
 				)
 				(uuid "f407a9e5-4788-587f-8f60-448cbc3d2141")
 			)
-			(table_cell "USB-C, service port"
+			(table_cell "Battery socket, 6 wires"
 				(exclude_from_sim no)
 				(at 31.75 186.69 0)
 				(size 26.67 3.175)
@@ -3672,7 +3718,7 @@
 				)
 				(uuid "f407a9e5-306f-54e0-a663-63fd46654d16")
 			)
-			(table_cell "bottom"
+			(table_cell "top"
 				(exclude_from_sim no)
 				(at 58.42 186.69 0)
 				(size 12.7 3.175)
@@ -3689,7 +3735,7 @@
 				)
 				(uuid "f407a9e5-224a-5e55-9b58-6856199deb95")
 			)
-			(table_cell "73.60"
+			(table_cell "80.20"
 				(exclude_from_sim no)
 				(at 71.12 186.69 0)
 				(size 12.7 3.175)
@@ -3706,7 +3752,7 @@
 				)
 				(uuid "f407a9e5-01f7-5742-bdad-1b79bb3039d7")
 			)
-			(table_cell "21.33"
+			(table_cell "11.40"
 				(exclude_from_sim no)
 				(at 83.82 186.69 0)
 				(size 12.7 3.175)
@@ -3723,7 +3769,7 @@
 				)
 				(uuid "f407a9e5-c5a9-5cf8-89c2-dbf8daf8c5b6")
 			)
-			(table_cell "J3"
+			(table_cell "J2"
 				(exclude_from_sim no)
 				(at 20.32 189.865 0)
 				(size 11.43 3.175)
@@ -3740,7 +3786,7 @@
 				)
 				(uuid "f407a9e5-ac22-5fc6-81ba-cc1b7a9044b2")
 			)
-			(table_cell "Buttons and lights"
+			(table_cell "USB-C, service port"
 				(exclude_from_sim no)
 				(at 31.75 189.865 0)
 				(size 26.67 3.175)
@@ -3757,7 +3803,7 @@
 				)
 				(uuid "f407a9e5-f6e7-5b6c-96ff-1b5489255691")
 			)
-			(table_cell "top"
+			(table_cell "bottom"
 				(exclude_from_sim no)
 				(at 58.42 189.865 0)
 				(size 12.7 3.175)
@@ -3774,7 +3820,7 @@
 				)
 				(uuid "f407a9e5-b5bd-53d9-93ce-33e8c1dc6845")
 			)
-			(table_cell "10.60"
+			(table_cell "73.60"
 				(exclude_from_sim no)
 				(at 71.12 189.865 0)
 				(size 12.7 3.175)
@@ -3791,7 +3837,7 @@
 				)
 				(uuid "f407a9e5-f634-527b-89ce-2c705884ac6b")
 			)
-			(table_cell "8.20"
+			(table_cell "21.33"
 				(exclude_from_sim no)
 				(at 83.82 189.865 0)
 				(size 12.7 3.175)
@@ -3808,7 +3854,7 @@
 				)
 				(uuid "f407a9e5-9950-55ed-a96c-b7b439bc0056")
 			)
-			(table_cell "J4"
+			(table_cell "J3"
 				(exclude_from_sim no)
 				(at 20.32 193.04 0)
 				(size 11.43 3.175)
@@ -3825,7 +3871,7 @@
 				)
 				(uuid "f407a9e5-14b9-53bd-a9d1-824597328d48")
 			)
-			(table_cell "Left screen"
+			(table_cell "Buttons and lights"
 				(exclude_from_sim no)
 				(at 31.75 193.04 0)
 				(size 26.67 3.175)
@@ -3842,7 +3888,7 @@
 				)
 				(uuid "f407a9e5-d36a-50ee-89ed-04bf368c8087")
 			)
-			(table_cell "bottom"
+			(table_cell "top"
 				(exclude_from_sim no)
 				(at 58.42 193.04 0)
 				(size 12.7 3.175)
@@ -3859,7 +3905,7 @@
 				)
 				(uuid "f407a9e5-81d5-5deb-9647-16f67f7cfe8b")
 			)
-			(table_cell "17.20"
+			(table_cell "10.60"
 				(exclude_from_sim no)
 				(at 71.12 193.04 0)
 				(size 12.7 3.175)
@@ -3876,7 +3922,7 @@
 				)
 				(uuid "f407a9e5-b282-581c-942f-441393fec3d2")
 			)
-			(table_cell "12.60"
+			(table_cell "8.20"
 				(exclude_from_sim no)
 				(at 83.82 193.04 0)
 				(size 12.7 3.175)

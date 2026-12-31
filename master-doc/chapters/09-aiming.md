@@ -75,7 +75,7 @@ The flap before the other window holds a weak lens for hands and maps ([chapter 
 
 ## Scopes
 
-A scope that magnifies wants the eye at one exact place, and the camera stands 84 mm ahead of it. So flip the goggle up for the scope, or put a small red dot beside it for shots with the goggle down.
+A scope that magnifies wants the eye at one exact place, and the camera stands 83 mm ahead of it. So flip the goggle up for the scope, or put a small red dot beside it for shots with the goggle down.
 
 </div>
 <div>

@@ -2,8 +2,8 @@
   "board": "A",
   "onshape": {
     "document": "6920d4ee4a4d1613863cb3b9",
-    "version": "v0.14",
-    "version_id": "f1cec1304f6e59c44e51e1c9",
+    "version": "v0.15",
+    "version_id": "53a1b0256661ee1b242df2c9",
     "tab": "Sensor head"
   },
   "units": "mm",
@@ -21,6 +21,11 @@
     "file": "main-board_outline.dxf"
   },
   "holes": [
+    {
+      "x": -43.4,
+      "y": 5.0,
+      "drill": 2.2
+    },
     {
       "x": -27.0,
       "y": 7.8,
@@ -55,15 +60,15 @@
   "height_limits": {
     "top": [
       {
-        "where": "18 x 18 mm round x = 0.4, y = 2.2: the FPGA (1.4 at most), under a 0.7 mm pad and a boss of the housing",
+        "where": "18 x 18 mm round x = 0.4, y = 2.2: the FPGA (1.4 at most), under a soft pad of 1.7 mm that spreads beside it",
         "max_mm": 1.4
       },
       {
-        "where": "x = 9.3 to 22.6, y = -0.8 to 3.2, and 4.2 x 3.1 mm round x = 35.4, y = 4.4: converters under 0.75 mm pads",
+        "where": "x = 10.9 to 22.6, y = -0.8 to 3.2, and round (35.4, 4.9), (26.9, 8.8), (37.0, -7.7) and (31.8, -7.7): converters under bosses and pads of 0.6 mm",
         "max_mm": 1.6
       },
       {
-        "where": "x = -19.6 to -8.9, y = -3.2 to 7.9: the memory, under a 0.7 mm pad",
+        "where": "x = -19.6 to -8.9, y = -3.2 to 7.9: the memory, under a soft pad of 1.7 mm",
         "max_mm": 1.1
       },
       {
@@ -71,7 +76,7 @@
         "max_mm": 2.6
       },
       {
-        "where": "4.4 mm circles at the two holes on their own and the four inner ones: housing posts",
+        "where": "4.4 mm circles at the seven holes: housing posts",
         "max_mm": 0
       }
     ],
@@ -93,7 +98,7 @@
         "max_mm": 0
       },
       {
-        "where": "4 mm circles at the other two: screw heads",
+        "where": "4 mm circles at the other three: screw heads",
         "max_mm": 0
       }
     ]
@@ -361,7 +366,7 @@
     }
   ],
   "notes": [
-    "The four holes at x = +-19.4 take the bottom cover's M2 x 10 sealing screws, which clamp the board. The other two hold it while the cover is off.",
+    "The four holes at x = +-19.4 take the bottom cover's M2 x 9.5 sealing screws, which clamp the board. The other three hold it while the cover is off, and in a fall.",
     "The front corners are cut back for the flood lights' boards, the rear left for a housing post and the light wires, the rear right for the wires from the battery socket.",
     "The three flexes come in from the rear edge and turn into connectors on the bottom side, mouth to the rear.",
     "The two pod cables also leave to the rear, through the housing's rear wall at x = +-32.5."

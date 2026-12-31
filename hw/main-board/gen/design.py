@@ -374,8 +374,8 @@ def parts():
                 n += 1
 
     # ---- mechanical and test
-    for i in range(1, 7):
-        add('H%d' % i, 'Mechanical:MountingHole', 'M2', 'fn_mechanicals_misc:MountingHole_2.2mm_M2_Post4.4mm', '', '', {})
+    for i in range(1, 8):
+        add('H%d' % i, 'Mechanical:MountingHole_Pad', 'M2', 'fn_mechanicals_misc:MountingHole_2.2mm_M2_Ring4.0mm_Post4.4mm', '', '', {1: 'GND'})
     for i in range(1, 7):
         add('FID%d' % i, 'Mechanical:Fiducial', 'Fiducial', 'Fiducial:Fiducial_0.5mm_Mask1mm', '', '', {})
     for i, net in enumerate(TESTPADS, 1):

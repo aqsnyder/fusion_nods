@@ -7,7 +7,7 @@ soft heat pads press on their chips, how hard every seal is squeezed, where wate
 
 ```bash
 python3 -m venv ~/fem && ~/fem/bin/pip install gmsh scikit-fem pypardiso manifold3d numpy scipy matplotlib pillow requests
-~/fem/bin/python mechanical/strength/strength.py                     # everything, about fifteen minutes: results.json and docs/assets/img/strength.png
+~/fem/bin/python mechanical/strength/strength.py                     # everything, half an hour: results.json and docs/assets/img/strength.png
 ~/fem/bin/python mechanical/strength/strength.py housing "pod body"  # some of them, printed only
 ~/fem/bin/python mechanical/strength/tight.py                        # how tight every screw is turned, and whether it holds what hangs on it: "The screws under load" below
 ~/fem/bin/python mechanical/strength/bend.py                         # what gives when the goggle falls, the metal or a screw: "A fall, for the metal" below
@@ -28,7 +28,10 @@ python3 mechanical/strength/rings.py                                 # does ever
 
 `strength.py`, `tight.py`, `bend.py` and `vibration.py` read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
 [model built without it](../ONSHAPE.md#without-onshape). The others need only what is in the repository; `squeeze.py` reads the drawings with pdftotext (`poppler-utils`). gmsh needs `libGLU.so.1` (`libglu1-mesa`).
-`strength.py` works on two parts at a time; four need more than 16 GB of memory.
+`strength.py` takes one part after the other, half an hour for all of them: two at a time can need more than 16 GB of memory.
+
+**Two versions of the model.** Called plainly, every program calculates the version in this repository, v0.15. Beside it most records and pictures keep v0.14, because the difference says why something was changed. `--before OLDER.glb` calculates that one again from its own 3D file:
+`git show d7bce23:docs/viewer/goggle.glb > OLDER.glb` brings it back. `tight.py` and `bend.py` need its STEP files as well, so they do that only in a checkout of `d7bce23`. The names of the two versions stand in `mechanical/onshape/layout.py`.
 
 ## The loads
 
@@ -36,8 +39,9 @@ python3 mechanical/strength/rings.py                                 # does ever
 |---|---|---|
 | 20 m of water | 0.2 MPa from outside on everything it reaches | ENV-2 |
 | Aircraft's hold | 0.0825 MPa from inside: 18.8 kPa outside at 12,192 m, and the 101.3 kPa the goggle was closed with inside | ENV-4 |
-| A fall | 500 g on the mass of both pods, 117 g, in twelve directions. Here the metal is asked: the screws' heads hold it as stiffly as a neighbour would. What the screws bear is asked [below](#the-screws-under-load) | *Estimate* for a stop within a millimetre or two |
-| Mount stopped dead | 75 g on the whole goggle, 445 g, held at its mount shoe | ENV-8 |
+| A fall | 500 g on the mass of both pods, 119 g, in twelve directions. Here the metal is asked: the screws' heads hold it as stiffly as a neighbour would. What the screws bear is asked [below](#the-screws-under-load) | *Estimate* for a stop within a millimetre or two |
+| Mount stopped dead | 75 g on the whole goggle, 450 g, held at its mount shoe | ENV-8 |
+| The battery pack stopped on one of its ends | 500 g on its four cells, 290 g with their strips and boards: half of each cell's load on the tray's ledge there, half on the lid's, whose screws are held | *Estimate*. "Holds" is what counts: `fall.py` asks for up to 3,760 g |
 
 ## How it works
 
@@ -52,10 +56,10 @@ python3 mechanical/strength/rings.py                                 # does ever
 - **"Times"** is the yield stress divided by that stress: 276 MPa for 6061-T6, 503 MPa for 7075-T6. For the windows it is the stress glass may carry for good: 25 MPa for germanium, 100 MPa for sapphire, *a third to
   a fifth* of what breaks it.
 
-## Results, model v0.14
+## Results, model v0.15
 
-`results.json` holds all of them, with the place of the highest stress printed on the way. The weakest is the battery tray, 2.4 times, calculated without the help of its lid. Next are the bottom cover, 3.1 times, and
-the battery lid, 4.2 times, both in an aircraft's hold. The mount bridge starts to bend at 360 g downwards.
+`results.json` holds all of them, with the place of the highest stress printed on the way. The weakest is the battery tray, 2.6 times, calculated without the help of its lid. Next are the bottom cover, 3.4 times in an
+aircraft's hold, and the battery lid, 4.5 times there and under water. The mount bridge starts to bend at 350 g downwards.
 
 ## Vibration
 
@@ -63,7 +67,7 @@ the battery lid, 4.2 times, both in an aircraft's hold. The mount bridge starts 
 
 | | |
 |---|---|
-| Bodies | The sensor head with both cameras, 328 g, and two pods, 58.5 g each. Mass, centre and inertia from Onshape. Bridge and mount shoe count as if they moved along, which makes the frequencies a little too low |
+| Bodies | The sensor head with both cameras, 330 g, and two pods, 59.7 g each. Mass, centre and inertia from Onshape. Bridge and mount shoe count as if they moved along, which makes the frequencies a little too low |
 | Springs | The mount bridge, held at its shoe. The pod carrier, held at its screws and pressed on the housing. The housing where the bridge stands on it. Each loaded with 1 N and 1 N mm in every direction |
 | Boards | Plates of *22 GPa* with *2.5 mg/mm²* of components, held flat for 2 mm round each screw. Outline and screws from `mechanical/ecad`, thickness from `hw/tools/stackups.py`. Soft pads would only help and are left out |
 | Truck | 0.015 g²/Hz from 10 to 40 Hz, falling to 0.00015 at 500 Hz, 1.04 g rms: method 514.8, category 4, US highway truck, up and down. Used for all three directions. The bends of the curve are from memory; the total agrees with [a test report](https://www.EAC.gov/sites/default/files/voting_system/files/TR-PR075783-02_Environmental_Testing_Report.pdf) |
@@ -97,16 +101,16 @@ Our boards, with one number for each stop, from flat to corner:
 
 | Board | Rings at | Swings by, mm | Worst chip or connector, millionths | Worst ceramic capacitor, millionths |
 |---|---|---|---|---|
-| Main board | *1,490 Hz* | *1.08, 0.77, 0.45* | U5, motion sensor: *4,350, 3,030, 1,760* | C92, 0402: *4,010, 2,850, 1,690* |
-| with a seventh screw | *2,720 Hz* | *0.28, 0.15, 0.07* | U19, beside a screw: *3,750, 2,020, 980* | C9, 0402: *3,780, 2,040, 980* |
-| Battery board | *1,080 Hz* | *1.21, 1.00, 0.68* | U5, beside the cable's plug: *5,160, 4,330, 2,950* | C21, 0402: *7,060, 5,990, 4,130* |
-| with a third screw | *2,410 Hz* | *0.52, 0.28, 0.14* | L1, charger's coil: *2,350, 1,310, 630* | C21: *3,180, 1,850, 930* |
-| Screen board | *1,580 Hz* | *0.83, 0.57, 0.33* | Q2, beside a screw: *7,650, 5,390, 3,120* | C11, 0603: *6,180, 4,070, 2,340* |
-| with two soft strips | *2,920 Hz* | *0.30, 0.15, 0.07* | L1, beside a screw: *3,060, 1,580, 740* | C8, 0402: *2,220, 1,140, 530* |
+| Main board of v0.14, with six screws | *1,490 Hz* | *1.08, 0.77, 0.45* | U5, motion sensor: *4,380, 3,050, 1,770* | C92, 0402: *4,030, 2,870, 1,700* |
+| Main board, with a seventh screw | *2,720 Hz* | *0.28, 0.15, 0.07* | U19, beside a screw: *3,730, 2,010, 970* | C9, 0402: *3,770, 2,030, 980* |
+| Battery board of v0.14, with two screws | *1,080 Hz* | *1.21, 1.00, 0.68* | U5, beside the cable's plug: *5,160, 4,330, 2,950* | C21, 0402: *7,060, 5,990, 4,130* |
+| Battery board, with a third screw | *2,400 Hz* | *0.52, 0.29, 0.14* | L1, charger's coil: *2,370, 1,330, 640* | C21: *3,250, 1,890, 960* |
+| Screen board of v0.14, without strips | *1,580 Hz* | *0.83, 0.57, 0.33* | Q2, beside a screw: *7,650, 5,390, 3,120* | C11, 0603: *6,180, 4,070, 2,340* |
+| Screen board, with two soft strips | *2,920 Hz* | *0.30, 0.15, 0.07* | L1, beside a screw: *3,060, 1,580, 740* | C8, 0402: *2,220, 1,140, 530* |
 | Camera board | *6,090 Hz* | *0.05, 0.03, 0.02* | U1, image sensor: *1,420, 740, 440* | C66, 0402: *770, 400, 240* |
 | Button board | *3,980 Hz* | *0.16, 0.08, 0.04* | J1, flat cable: *2,660, 1,260, 710* | C4, 0402: *1,620, 740, 420* |
 
-The screen boards hang in the pods, and the pods' carrier gives way at 1,250 g ahead and back. So the last of the three numbers comes nearest to theirs.
+The screen boards hang in the pods, and the pods' carrier gives way at 1,360 g ahead and 1,250 back. So the last of the three numbers comes nearest to theirs.
 
 What others found when they bent and dropped boards:
 
@@ -123,7 +127,7 @@ What others found when they bent and dropped boards:
 
 | | |
 |---|---|
-| The chain | The housing is stopped dead and both eyepieces want to go on: 117 g, *1.72 J*. They hang on their pins, the pins in the lugs of the pod carrier, the carrier on its four screws, those in the housing. In the next version the rear pin lies in a slot (D-137), so the front one alone bears what goes along the line between the two. All of them feel the same knock, so for every knock the work that they take up is added. Where it comes to that of the fall, the fall is over |
+| The chain | The housing is stopped dead and both eyepieces want to go on: 119 g, *1.76 J*. They hang on their pins, the pins in the lugs of the pod carrier, the carrier on its four screws, those in the housing. The rear pin lies in a slot (D-137), so the front one alone bears what goes along the line between the two. All of them feel the same knock, so for every knock the work that they take up is added. Where it comes to that of the fall, the fall is over |
 | Carrier and pods | Loaded in steps of 300 g past their yield stress, by von Mises. From there on they harden evenly up to their tensile strength: 7075-T6 from 503 to 572 MPa, over [11 %](https://asm.matweb.com/search/specificmaterial.asp?bassnum=ma7075t6) of stretch, 6061-T6 from 276 to 310 over *12 %*, where [a shop](https://www.protolabs.com/media/h54d0gnp/2026-026-cnc-material-data-sheet_aluminum-6061-t651_t6.pdf) gives 17 |
 | Pins | Beams of 440C, 56 HRC, which [yield at 1,740 MPa](https://www.azom.com/article.aspx?ArticleID=1024), in lugs that give way a little. The eye spacing that is hardest on them counts |
 | Screws | As in `tight.py`. They stay elastic here, so their numbers say what they'd have to hold until the fall is over |
@@ -131,7 +135,7 @@ What others found when they bent and dropped boards:
 | Left out | What the pods rub on their pins, the give of the housing, and of the floor. All of it makes the knock softer |
 | Check | `--test`: a hollow ball that yields under pressure up to seven tenths of its radius. Its skin moves *0.5 %* less than by Hill's formula for a metal that doesn't harden |
 
-Today's bracket on ordinary screws, if these held, one row for each direction in which the goggle is stopped:
+v0.14's carrier on ordinary screws, if these held, one row for each direction in which the goggle is stopped:
 
 | The pods want to go | The fall is over at | Taken up by the carrier, the pods and their pins, J | Metal of the carrier, of the pods stretched by at most | Pull and push across on the worst screw, N | An eyepiece moves by, and stays bent by, mm | Pins, MPa |
 |---|---|---|---|---|---|---|
@@ -143,22 +147,22 @@ Today's bracket on ordinary screws, if these held, one row for each direction in
 | back | *1,261 g* | *0.96, 0.23, 0.53* | *1.5, 1.4 %* | *1,772, 397* | *3.0, 0.0* | *1,683* |
 | ahead, 60° down | *1,179 g* | *1.37, 0.10, 0.25* | *3.6, 0.2 %* | *1,251, 492* | *3.0, 0.0* | *1,237* |
 
-The model's next version, front and rear screws:
+v0.15's, front and rear screws:
 
 | The pods want to go | The fall is over at | Taken up by the carrier, the pods and their pins, J | Metal of the carrier, of the pods stretched by at most | Pull and push across on the worst screw, N | An eyepiece moves by, and stays bent by, mm | Pins, MPa |
 |---|---|---|---|---|---|---|
-| ahead | *1,283 g* | *0.96, 0.28, 0.52* | *0.8, 1.7 %* | *788, 369* and *777, 189* | *2.8, 0.0* | *1,712* |
-| ahead, 60° up | *1,781 g* | *1.56, 0.08, 0.12* | *4.9, 0.3 %* | *1, 264* and *3,055, 440* | *4.0, 0.3* | *1,066* |
-| up | *1,262 g* | *1.63, 0.06, 0.07* | *4.2, 0.0 %* | *0, 92* and *3,151, 508* | *4.1, 0.2* | *725* |
-| back, 60° up | *1,020 g* | *1.45, 0.12, 0.19* | *3.0, 0.3 %* | *0, 71* and *2,763, 450* | *4.0, 0.1* | *1,053* |
-| back, 30° up | *1,012 g* | *1.25, 0.18, 0.33* | *1.9, 0.7 %* | *0, 134* and *2,274, 370* | *3.6, 0.1* | *1,234* |
-| back | *1,245 g* | *1.00, 0.27, 0.49* | *1.0, 1.6 %* | *0, 205* and *1,616, 268* | *3.1, 0.0* | *1,662* |
-| ahead, 60° down | *1,170 g* | *1.35, 0.16, 0.25* | *2.1, 0.5 %* | *1,244, 334* and *1,171, 344* | *3.1, 0.0* | *1,208* |
+| ahead | *1,259 g* | *1.00, 0.27, 0.50* | *0.9, 1.4 %* | *784, 373* and *784, 187* | *2.8, 0.0* | *1,679* |
+| ahead, 60° up | *1,786 g* | *1.56, 0.08, 0.12* | *5.2, 0.2 %* | *0, 266* and *3,053, 448* | *4.0, 0.3* | *1,077* |
+| up | *1,258 g* | *1.63, 0.06, 0.07* | *4.2, 0.0 %* | *0, 92* and *3,147, 513* | *4.2, 0.2* | *714* |
+| back, 60° up | *1,027 g* | *1.45, 0.12, 0.19* | *3.0, 0.3 %* | *0, 70* and *2,754, 453* | *4.0, 0.1* | *1,053* |
+| back, 30° up | *1,032 g* | *1.23, 0.19, 0.34* | *2.0, 0.7 %* | *0, 132* and *2,258, 366* | *3.5, 0.0* | *1,254* |
+| back | *1,275 g* | *0.97, 0.28, 0.51* | *1.0, 1.5 %* | *0, 196* and *1,594, 260* | *3.1, 0.0* | *1,701* |
+| ahead, 60° down | *1,173 g* | *1.35, 0.16, 0.25* | *2.2, 0.4 %* | *1,240, 333* and *1,190, 341* | *3.1, 0.0* | *1,202* |
 
 ## The case
 
 `case.py`, half a minute, lets the closed case fall from 1.22 m onto each face, edge and corner, 26 times in all (ENV-8), and follows what lies in it (D-136). It writes `case.json`, `docs/assets/img/case.svg`, [`case-foam.pdf`](case-foam.pdf), the sheets of foam at their true size, and `docs/viewer/case-foam.glb` for the
-[pictures](../ONSHAPE.md#one-3d-file-of-everything) that `draw.mjs --case` makes. `--next OTHER.glb` does the same sum for the next version's own file, `--test` holds it against what others measured and what can be worked out by hand. What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#in-its-case).
+[pictures](../ONSHAPE.md#one-3d-file-of-everything) that `draw.mjs --case` makes. `--test` holds it against what others measured and what can be worked out by hand. What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#in-its-case).
 
 | | |
 |---|---|
@@ -177,27 +181,27 @@ The model's next version, front and rear screws:
 | The same hit 20 mm beside its middle, so that it turns: pushes like a cube of 270 g | 58 g | 56 |
 | Half a wave of 100 g for 8.1 ms, on a part that rings at 100 Hz | 171 g | 170 |
 
-Today's model. The first number holds if the case stops dead, the second if it springs back. The next version comes within 6 g, 1 mm and 1° of all this:
+The first number holds if the case stops dead, the second if it springs back. v0.14 came within 6 g, 1 mm and 1° of all this:
 
 | | -40 °C | 23 °C | 60 °C |
 |---|---|---|---|
-| Goggle, the hardest of the 26 falls, g | *129, 170* | *106, 149* | *102, 160* |
-| Half of its falls stay below, g | *106, 122* | *60, 76* | *58, 78* |
-| Pack, the hardest, g | *160, 196* | *112, 173* | *115, 193* |
-| Half of its falls stay below, g | *130, 149* | *62, 80* | *57, 82* |
-| Room that is left between them and the wall, mm | *12, 11* | *8, 8* | *6, 4* |
-| Goggle and pack lean by at most, degrees | *15, 27* and *17, 27* | *24, 35* and *27, 38* | *28, 39* and *36, 39* |
+| Goggle, the hardest of the 26 falls, g | *128, 166* | *106, 145* | *102, 155* |
+| Half of its falls stay below, g | *104, 120* | *60, 76* | *58, 78* |
+| Pack, the hardest, g | *160, 202* | *113, 176* | *117, 198* |
+| Half of its falls stay below, g | *129, 153* | *62, 78* | *56, 81* |
+| Room that is left between them and the wall, mm | *12, 11* | *8, 8* | *6, 5* |
+| Goggle and pack lean by at most, degrees | *16, 26* and *18, 26* | *23, 35* and *27, 37* | *29, 38* and *37, 38* |
 
-What the numbers turn on, at any temperature and with both ways to stop, today's model and the next version:
+What the numbers turn on, at any temperature and with both ways to stop, v0.14 and v0.15:
 
 | | Goggle, g | Pack, g | Room, mm |
 |---|---|---|---|
 | As it should be | *170, 166* | *196, 202* | *4.1, 4.6* |
-| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 161* | *197, 202* | *4.0, 4.0* |
+| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 161* | *197, 201* | *4.0, 4.0* |
 | Foam a fifth harder | *175, 172* | *210, 212* | *5.6, 6.0* |
-| A fifth softer | *178, 172* | *218, 226* | *2.5, 2.7* |
-| 2 mm of play all round | *171, 167* | *199, 204* | *2.1, 2.6* |
-| Every hole cut 2 mm wider | *176, 171* | *234, 243* | *2.1, 2.7* |
+| A fifth softer | *178, 173* | *218, 226* | *2.5, 2.7* |
+| 2 mm of play all round | *171, 168* | *199, 204* | *2.1, 2.6* |
+| Every hole cut 2 mm wider | *176, 172* | *234, 243* | *2.1, 2.7* |
 | Every hole cut 2 mm narrower | *180, 177* | *196, 198* | *5.1, 5.4* |
 | Foam all round, against both everywhere | *417, 415* | *427, 427* | *9.7, 8.8* |
 
@@ -222,21 +226,21 @@ At its tightest, as usual, and at its widest:
 
 | Pad | Squeezed by, % | Presses with, N | On one ball, g |
 |---|---|---|---|
-| FPGA | *38, 12, none* | *68, 10, 0* | *14, 2, 0* |
-| in the next version | *39, 25, 10* | *51, 14, 2* | *11, 3, 0.5* |
-| Memory | *39, 16, none* | *21, 4, 0* | *11, 2, 0* |
-| in the next version | *39, 26, 11* | *16, 5, 1* | *8, 2, 0.4* |
-| Each converter | *38, 17, none* | *1.8, 0.4, 0* | |
-| in the next version | *52, 32, 9* | *3.7, 1.2, 0.2* | |
-| Each of the core's two | *31, 0, none* | *3.6, 0, 0* | |
-| in the next version | *47, 30, 9* | *9.2, 3.4, 0.6* | |
+| FPGA, in v0.14 | *38, 12, none* | *68, 10, 0* | *14, 2, 0* |
+| in v0.15 | *39, 25, 10* | *51, 14, 2* | *11, 3, 0.5* |
+| Memory, in v0.14 | *39, 16, none* | *21, 4, 0* | *11, 2, 0* |
+| in v0.15 | *39, 26, 11* | *16, 5, 1* | *8, 2, 0.4* |
+| Each converter, in v0.14 | *38, 17, none* | *1.8, 0.4, 0* | |
+| in v0.15 | *52, 32, 9* | *3.7, 1.2, 0.2* | |
+| Each of the core's two, in v0.14 | *31, 0, none* | *3.6, 0, 0* | |
+| in v0.15 | *47, 30, 9* | *9.2, 3.4, 0.6* | |
 | Each light driver, 2.5 mm | *55, 44, 30* | *5.5, 2.0, 0.6* | |
 | Each of a screen's three | *32, 20, 6* | *4.3, 1.9, 0.4* | |
 | Battery charger | *32, 20, 6* | *2.3, 1.0, 0.2* | |
 
-Under them the main board bends by *0.07 mm* at the tightest, today as in the next version, and stretches by *1,000 to 1,100 millionths* at one resistor; as usual by *200 to 300*. The screen board bends by *0.02 mm*.
+Under them the main board bends by *0.07 mm* at the tightest and stretches by *1,000 to 1,100 millionths* at one resistor; as usual by *200 to 300*. The screen board bends by *0.02 mm*.
 
-Up to *19 g* the next version's pads hold the core against its seat, today's not at all. Then a knock of 40 g for 11 ms drives it *0.18 mm* into them, today *0.28*, and one of 75 g for 6 ms *0.37 mm* in both.
+Up to *19 g* the pads hold the core against its seat, v0.14's didn't at all. Then a knock of 40 g for 11 ms drives it *0.18 mm* into them, in v0.14 *0.28*, and one of 75 g for 6 ms *0.37 mm* in both.
 
 ## The seals
 
@@ -248,35 +252,35 @@ goggle: [docs/toughness.md](../../docs/toughness.md#how-hard-the-seals-are-squee
 | Sizes | Written in the program as they stand on the drawings in `mechanical/parts`, and looked up there at each run. It stops when a drawing says something else |
 | Three states | Tightest: the thickest ring in the shallowest groove, at the side to which the cover is pushed. Usual: every size in the middle, the cover too. Only the lens cells lie at one side then: they turn in their threads with play, and the face pushes on them through the eyecup. Widest: the thinnest ring in the deepest groove, at the far side |
 | Rings | 1 mm, *±0.08* by [ISO 3601-1](https://www.polymax.co.uk/o-ring-tolerance-guide). Stretched round their grooves by up to 5 % they get up to 3 % thinner ([Trelleborg](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf)) |
-| Walls | A ring of 70 Shore pushes with *0.3 to 1.2 N* on each millimetre as usual, and up to *3.4*, by *Lindley's formula*. How far a thin wall gives way to that comes from the finite elements of `strength.py` (`--walls`, two minutes): *0.07 mm* for 1 N/mm at the battery tray, held by its lid's eight screws, and *0.02 mm* or less elsewhere |
-| Cold | Fluorosilicone shrinks by [0.0002 a degree](https://parker.com/promotionsite/oring-ehandbook/us/en/ehome/Coefficient-of-Thermal-Expansion). The metal holds a ring lengthwise, so all of it goes into its thickness: *0.02 mm* from 20 to -46 °C |
+| Walls | A ring of 70 Shore pushes with *0.3 to 1.2 N* on each millimetre as usual, and up to *3.4*, by *Lindley's formula*. How far a thin wall gives way to that comes from the finite elements of `strength.py` (`--walls`, two minutes): *0.06 mm* for 1 N/mm at the battery tray, held by its lid's seven screws, and *0.02 mm* or less elsewhere |
+| Cold | Fluorosilicone, of which v0.14's rings were, shrinks by [0.0002 a degree](https://parker.com/promotionsite/oring-ehandbook/us/en/ehome/Coefficient-of-Thermal-Expansion). The metal holds a ring lengthwise, so all of it goes into its thickness: *0.02 mm* from 20 to -46 °C |
 | Years | A ring doesn't spring back from *30 %* of its squeeze any more. Fluorosilicone takes [decades](https://www.sandia.gov/research/publications/details/predicting-the-lifetime-of-fluorosilicone-o-rings-2008-11-01/) to get there at room temperature |
 | By chance | 200,000 goggles, every size anywhere between its limits with the same likelihood, the rings of one kind from one bag |
 
 At its tightest, as usual, and at its widest, in percent of the ring's thickness:
 
-| Seal | Today | In the next version |
+| Seal | In v0.14 | In v0.15 |
 |---|---|---|
 | Covers of pods, housing and buttons | *34, 19, none* | *36, 25, 8* |
 | Battery lid | *29, 16, none* | *31, 22, 7* |
 | Lens cells | *40, 11, none* | *40, 22, 10* |
 | Camera cells | *32, 18, 1* | *38, 26, 9* |
 | Caps of the battery sockets | *38, 21, none* | *40, 27, 9* |
-| Charging cap | on a thread | *41, 28, 10* |
+| Charging cap | lay on a thread | *41, 28, 10* |
 | Camera windows, between two faces | *42, 29, 14* | *30, 20, 8* |
 | Thermal window, mount bridge, between two faces | *33, 23, 10* | *36, 26, 13* |
 | Keys | *22, none, none* | *37, 25, 10* |
-| Cable boots | nothing presses on them | *38, 26, 9* |
+| Cable boots | nothing pressed on them | *38, 26, 9* |
 
-Of the goggles made up by chance *1.2 %* have a ring today that misses its wall at one side, *35 %* one squeezed there by less than 5 %, *91 %* one below 10 %. In the next version none is below 10 %. Its makers ask for
+Of v0.14's goggles made up by chance *1.2 %* had a ring that misses its wall at one side, *35 %* one squeezed there by less than 5 %, *91 %* one below 10 %. Of v0.15's none is below 10 %. The rings' makers ask for
 [10 to 35 %](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf) between walls that don't move, and by an old rule for [0.18 mm](https://o-ring.info/en/o-ring/Technical%20Handbook/07%20-%20ERIKS%20nv%20-%20O-ring%20Technical%20handbook%20-%20Designing%20with%20Rubber%20-%20New%20-%20.pdf)
-with any ring. As usual it is *0.20 to 0.28 mm* in the next version, at the widest *0.06 to 0.14*. That is why every ring is measured before it goes in, and every closed goggle tested for leaks.
+with any ring. As usual it is *0.20 to 0.28 mm*, at the widest *0.06 to 0.14*. That is why every ring is measured before it goes in, and every closed goggle tested for leaks.
 
-At the tightest the groove is full, today as in the next version. Then the ring itself keeps its cover from going all the way to that side.
+At the tightest the groove is full. Then the ring itself keeps its cover from going all the way to that side.
 
 ## The water
 
-`water.py`, a minute and 3 GB of memory, asks two things of the 3D file that no other check here does (D-129). `--next OTHER.glb` does the same for the next version's own file. It writes `water.json` and `docs/assets/img/rings-all-round.svg`. What it
+`water.py`, a minute and 3 GB of memory, asks two things of the 3D file that no other check here does (D-129). It writes `water.json` and `docs/assets/img/rings-all-round.svg`. What it
 means for the goggle: [docs/toughness.md](../../docs/toughness.md#do-the-rings-touch-all-the-way-round).
 
 **Does every O-ring touch metal all the way round?** `squeeze.py` takes the walls as straight and whole. Here each ring is followed at steps of 0.1 mm, and at each it has to touch one part on one side and *another* part on the other.
@@ -294,18 +298,18 @@ means for the goggle: [docs/toughness.md](../../docs/toughness.md#do-the-rings-t
 | What doesn't | Any two parts that only touch, so every thread too, though there is locker or grease in it |
 | Dry | A place between the electronics isn't joined to the outside. If it is, the way in is printed, joint by joint |
 
-| | Today | The next version |
+| | v0.14 | v0.15 |
 |---|---|---|
 | Rings that touch on their whole length | 16 of 18. The rear cover's on 85 %, up to 0.42 mm from its wall. The one behind the battery socket in the mount bridge on 80 %, 0.75 mm | 20 of 20 |
 | Sensor head | Wet, along the rear cover | Dry |
 | Eyepieces, battery pack | Dry | Dry |
 | What it reaches outside the seals | | 53 screws and pins, and for each eyepiece *490 mm²* of thread |
 
-Before the cures the next version failed too, in the same places. The areas in `water.json` are counted by cells: on slopes and round shapes *up to a third* too much.
+The areas in `water.json` are counted by cells: on slopes and round shapes *up to a third* too much.
 
 ## The damp
 
-`damp.py`, a minute and 4 GB of memory, asks what goes through a seal that is tight: rubber lets water's vapour through (D-135). It writes `damp.json`. `--next OTHER.glb` does the same for the next version's own file and draws `docs/assets/img/damp.svg`, `--test` holds it
+`damp.py`, a minute and 4 GB of memory, asks what goes through a seal that is tight: rubber lets water's vapour through (D-135). It writes `damp.json` and `docs/assets/img/damp.svg`, `--test` holds it
 against what can be worked out by hand. What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#does-it-fog-inside).
 
 | | |
@@ -324,7 +328,7 @@ against what can be worked out by hand. What it means for the goggle: [docs/toug
 | 1 cm of an O-ring squeezed by 20 %, by [Parker's rule of thumb](https://engineersedge.com/fluid_flow/oring_leak_rate_13605.htm), good to a half | 0.98 | 1.09 |
 | Molecular sieve at 30 °C under air with a frost point of -40 °C, measured | 14.6 % | 15.1 % |
 
-| What gets in, millionths of a cm³ a second for each cm of mercury | Today | The next version, were its rings of fluorosilicone and without the bead | The next version |
+| What gets in, millionths of a cm³ a second for each cm of mercury | v0.14 | v0.15, were its rings of fluorosilicone and without the bead | v0.15 |
 |---|---|---|---|
 | Sensor head | Two rings without a whole wall, nothing to calculate | 166 | 12.3: fillings of the pod cables 30 %, rings 24 %, bead 21 %, glued windows 20 % |
 | Eyepiece | 33 | 32 | 5.8: silicone round the glass 51 %, filling of the cable 36 %, two rings 13 % |
@@ -341,13 +345,13 @@ The leaks of a goggle that has passed its test for leaks don't count beside that
 |---|---|
 | Room | From the 3D file: along the axis of each screw from its tip to the next metal, and the metal behind that |
 | Countersunk heads | Really [2.7 to 3.0 mm](https://cdn.standards.iteh.ai/samples/57373/eec1f81ca47845038a18aa4c66b91e22/ISO-7046-1-2011.pdf) wide with M1.6 and 4.4 to 4.7 with M2.5, in countersinks of 3.5 and 5.4 mm. So the screw goes *0.25 to 0.5 mm* farther in than drawn |
-| Length | *±0.20 mm* at 3 mm, *±0.24* at 4 to 6, *±0.29* at 8 and 10, by the same standard. The next version's sealing screws are shortened by hand, +0/-0.3 |
+| Length | *±0.20 mm* at 3 mm, *±0.24* at 4 to 6, *±0.29* at 8 and 10, by the same standard. The sealing screws are shortened by hand, +0/-0.3 |
 | Hole | The last thread before the bottom isn't there: taps leave [1.5 to 2](https://fr.abrams-industries.com/tools/specifications/) uncut, and the pointed end of a screw takes up to one of them back. The hole may be 0.1 mm too shallow, the clamped part 0.05 too thin, a circuit board [a tenth of its thickness](https://jlcpcb.com/capabilities/pcb-capabilities), at least 0.1 |
 | Thread | Counted every tenth of a millimetre where metal lies round the screw. Aluminium 6061-T6 shears off at 207 MPa, over *0.7* of the cylinder round the thread. The screws count as class 50, which most of them exceed |
 
 Room left as usual and at the worst, mm; below nothing the screw stands on the bottom first:
 
-| Place | Today | In the next version |
+| Place | In v0.14 | In v0.15 |
 |---|---|---|
 | Pod carrier | *-0.47, -0.99* | *0.73, 0.21* |
 | Pod carrier, rear screws | the same | *0.49, 0.05* |
@@ -363,8 +367,6 @@ Room left as usual and at the worst, mm; below nothing the screw stands on the b
 | Battery board | *0.99, 0.53* | *0.65, 0.19* |
 
 The button board, the mount bridge, the camera boards and the purge port have *0.2 mm* or more at the worst in both.
-
-`--next OTHER.glb` takes the numbers of the next version from its own 3D file, which isn't in the repository yet, and keeps them in `reach.json`.
 
 ## The screws under load
 
@@ -382,22 +384,22 @@ The button board, the mount bridge, the camera boards and the purge port have *0
 
 | Joint | Screws | Its hardest load | Pull, push across, N | Stretches for good, tears at, N | So many times the load |
 |---|---|---|---|---|---|
-| Pod carrier | 4 x M2.5, stainless | 500 g, back, 60° up | *1,444, 302* | *712, 1,356* | *0.5, 0.9* |
-| Mount bridge | 4 x M2.5, stainless | 75 g, sideways | *189, 134* | *712, 1,695* | *2.4, 5.7* |
-| Mount shoe | 4 x No. 4-40, stainless | 75 g, sideways | *504, 369* | *819, 1,950* | *1.0, 2.4* |
+| Pod carrier of v0.14 | 4 x M2.5, stainless | 500 g, back, 60° up | *1,444, 302* | *712, 1,356* | *0.5, 0.9* |
+| Mount bridge of v0.14 | 4 x M2.5, stainless | 75 g, sideways | *189, 134* | *712, 1,695* | *2.4, 5.7* |
+| Mount shoe of v0.14 | 4 x No. 4-40, stainless | 75 g, sideways | *504, 369* | *819, 1,950* | *1.0, 2.4* |
 | Rear cover | 4 x M1.6, stainless | aircraft's hold | *43, 9* | *267, 508* | *5.8, 11.1* |
-| Rear cover, sealing screws | 2 x M2, stainless | aircraft's hold | *109, 17* | *435, 1,035* | *3.9, 9.2* |
-| Bottom cover, sealing screws | 4 x M2, stainless | aircraft's hold | *94, 9* | *435, 1,035* | *4.6, 10.9* |
-| Button lid | 4 x M1.6, stainless | aircraft's hold | *26, 3* | *267, 508* | *10.1, 19.2* |
-| Pod covers | 8 x M1.6, stainless | aircraft's hold | *49, 12* | *267, 508* | *5.0, 9.5* |
-| Battery lid | 8 x M2, stainless | aircraft's hold | *292, 87* | *435, 1,035* | *1.3, 3.1* |
-| Pod carrier, rear screws, next version | 2 x M3, titanium | 500 g, back, 60° up | *1,355, 208* | *4,165, 4,502* | *3.0, 3.2* |
-| Pod carrier, front screws, next version | 2 x M2.5, titanium | 500 g, ahead, 60° down | *538, 139* | *2,807, 2,427* | *4.1, 4.1* |
-| Mount bridge, next version | 4 x M2.5, titanium | 75 g, sideways | *181, 122* | *2,807, 2,427* | *8.7, 8.7* |
-| Mount shoe, next version | 4 x No. 4-40, A286 | 75 g, sideways | *510, 381* | *2,554, 4,302* | *3.1, 5.2* |
-| Battery lid, next version | 7 x M2, titanium | A cell fails, 3.5 bar | *1,090, 327* | *1,714, 1,853* | *1.4, 1.5* |
+| Rear cover, sealing screws | 2 x M2, stainless | aircraft's hold | *108, 17* | *435, 1,035* | *3.9, 9.2* |
+| Bottom cover, sealing screws | 4 x M2, stainless | aircraft's hold | *94, 10* | *435, 1,035* | *4.6, 10.8* |
+| Button lid | 4 x M1.6, stainless | aircraft's hold | *27, 3* | *267, 508* | *9.7, 18.5* |
+| Pod covers | 8 x M1.6, stainless | aircraft's hold | *45, 12* | *267, 508* | *5.4, 10.2* |
+| Battery lid of v0.14 | 8 x M2, stainless | aircraft's hold | *292, 87* | *435, 1,035* | *1.3, 3.1* |
+| Pod carrier, rear screws | 2 x M3, titanium | 500 g, back, 60° up | *1,341, 208* | *4,165, 4,502* | *3.0, 3.2* |
+| Pod carrier, front screws | 2 x M2.5, titanium | 500 g, ahead, 60° down | *534, 139* | *2,807, 2,427* | *4.1, 4.1* |
+| Mount bridge | 4 x M2.5, titanium | 75 g, sideways | *186, 124* | *2,807, 2,427* | *8.5, 8.5* |
+| Mount shoe | 4 x No. 4-40, A286 | 75 g, sideways | *518, 382* | *2,554, 4,302* | *3.0, 5.1* |
+| Battery lid | 7 x M2, titanium | A cell fails, 3.5 bar | *1,090, 327* | *1,714, 1,853* | *1.4, 1.5* |
 
-Pull and push across are taken together, a push across counting 1.7 times. The other covers' screws stay as they are in the next version.
+Pull and push across are taken together, a push across counting 1.7 times.
 
 | Screw | Torque | Clamps with | Uses at most, of what stretches it |
 |---|---|---|---|
@@ -414,18 +416,18 @@ Pull and push across are taken together, a push across counting 1.7 times. The o
 
 ## The rings
 
-`rings.py`, a second, asks of every ring, nut and cap that is screwed on, and of the eyepieces, whether it comes to its stop before its thread runs out (D-122). It writes `rings.json`, and with `--next OTHER.glb`, the 3D file of the next version,
-also `docs/assets/img/eyepiece-stop.svg`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-the-rings-reach-their-stops).
+`rings.py`, a second, asks of every ring, nut and cap that is screwed on, and of the eyepieces, whether it comes to its stop before its thread runs out (D-122). It writes `rings.json` and
+`docs/assets/img/eyepiece-stop.svg`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-the-rings-reach-their-stops).
 
 | | |
 |---|---|
 | Where a thread ends | From the 3D file, which draws threads plain. A thin sleeve pushed along the thread from its middle finds the first metal that stands in the way. Where there is none, a second one, as deep as the cutting tool goes, finds how wide the free groove is |
 | Run-out | *1.25 pitches* where a shop keeps it short, *2.5* as usual, by [ISO 3508](https://saolamfg.com/guides/thread-relief-groove) |
 | The other part | Its first full turn stands *0.6 of a pitch* back from its end, because its edge is broken as deep as the thread |
-| Free grooves | A groove needs at least the width of the tool's own profile, *0.87 of a pitch* inside and *0.83* outside. ISO 4755 asks for 1.6 to 3 pitches. In the next version those of the thermal window, the socket chambers and the pod's body have that, the others *0.93 to 1.4*, because there is no more room. So the threads are milled, or cut from the groove outwards, and the drawings say it |
+| Free grooves | A groove needs at least the width of the tool's own profile, *0.87 of a pitch* inside and *0.83* outside. ISO 4755 asks for 1.6 to 3 pitches. Those of the thermal window, the socket chambers and the pod's body have that, the others *0.93 to 1.4*, because there is no more room. So the threads are milled, or cut from the groove outwards, and the drawings say it |
 | Eyepiece | From where the model shows it, it moves 0.70 mm towards the eye for +2 dioptres and 0.68 away for -4. The O-ring counts as lying at the rear end of its groove. The stop line touches the edge of the pod's thread and the edge of the cell |
 
-| Thread | Room at the stop today | Turns that hold today | In the next version | Free groove there |
+| Thread | Room at the stop in v0.14 | Turns that held in v0.14 | In v0.15 | Free groove there |
 |---|---|---|---|---|
 | Camera nuts | 0.00 mm | 3.2 | 1.8 | 0.55 mm |
 | Caps over the camera windows | 0.05 mm | 3.9 | 2.0 | 0.55 mm |
@@ -439,7 +441,7 @@ Two turns are little, but even the ring before the eyepiece, on 1.9 turns of M39
 
 ## The cutters
 
-`cutters.py`, four minutes, asks of every metal part whether drills, mills and taps of real length get to all of it, and how much metal stays where they don't (D-123). It writes `cutters.json`, and with `--next OTHER.glb`, the 3D file of the next version, also
+`cutters.py`, four minutes, asks of every metal part whether drills, mills and taps of real length get to all of it, and how much metal stays where they don't (D-123). It writes `cutters.json` and
 `docs/assets/img/cutters.png`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#can-a-cutter-get-everywhere).
 
 | | |
@@ -453,23 +455,23 @@ Two turns are little, but even the ring before the eyepiece, on 1.9 turns of M39
 | Large threads | Those of `rings.py`, by a side cutter that stands along their axis |
 | What stays | Where all of them fail, cell by cell: how many mm³, and whether another part of the goggle would stand in it. Spots of less than 0.05 mm³ aren't listed |
 
-| Part | Surface | In reach of long mills only, today | In the next version | Metal that stays today | In the next version |
+| Part | Surface in v0.15 | In reach of long mills only, in v0.14 | In v0.15 | Metal that stayed in v0.14 | Stays in v0.15 |
 |---|---|---|---|---|---|
-| FN-111 Sensor housing | 338 cm² | 6.3 % | 5.7 % | 17.5 mm³ in 6 spots | 1.2 mm³ in 3 spots |
-| FN-126 Mount bridge | 78 cm² | 9.2 % | 8.9 % | 8.4 mm³ in 5 spots | 0.6 mm³ in 1 spot |
-| FN-132 Battery lid | 244 cm² | 0.4 % | 0.3 % | 2.5 mm³ in 7 spots | 0.3 mm³ in 2 spots |
-| FN-131 Battery tray | 342 cm² | 1.3 % | 2.9 % | 2.2 mm³ in 9 spots | 1.3 mm³ in 5 spots |
+| FN-111 Sensor housing | 332 cm² | 6.3 % | 5.7 % | 17.5 mm³ in 6 spots | 1.2 mm³ in 3 spots |
+| FN-126 Mount bridge | 76 cm² | 9.2 % | 8.7 % | 8.4 mm³ in 5 spots | 0.6 mm³ in 3 spots |
+| FN-132 Battery lid | 257 cm² | 0.4 % | 0.3 % | 2.5 mm³ in 7 spots | 0.3 mm³ in 2 spots |
+| FN-131 Battery tray | 362 cm² | 1.3 % | 2.9 % | 2.2 mm³ in 9 spots | 1.3 mm³ in 5 spots |
 | FN-113 Bottom cover | 82 cm² | 0.0 % | 0.0 % | 1.2 mm³ in 4 spots | none |
 | FN-112 Rear cover | 68 cm² | 0.0 % | 0.0 % | 1.1 mm³ in 4 spots | 1.1 mm³ in 4 spots |
-| FN-102 Pod cover | 39 cm² | 0.0 % | 0.0 % | 0.3 mm³ in 4 spots | none |
+| FN-102 Pod cover | 40 cm² | 0.0 % | 0.0 % | 0.3 mm³ in 4 spots | none |
 
-Every tap gets in, 61 in one of each part, and every large thread can be cut all round, today and in the next version. A mill at any other angle, as five axes allow, would reach half of the metal that stays under the housing's nose and next to nothing of the rest: tried once, in steps of 15°.
+Every tap gets in, 64 of them in one of each part (63 in v0.14), and every large thread can be cut all round, in both versions. A mill at any other angle, as five axes allow, would reach half of the metal that stays under the housing's nose and next to nothing of the rest: tried once, in steps of 15°.
 
 A worker process once hung for good inside manifold3d, which starts threads of its own. So the parts are laid into cells by numpy, and manifold3d is only asked outside the workers.
 
 ## The buttons
 
-`keys.py`, a good minute, presses a button at every size that drawings and makers allow (D-124): by a finger, after a cold night, on a mountain and under water. It writes `keys.json`, and with `--next OTHER.glb`, the 3D file of the next version, also
+`keys.py`, a good minute, presses a button at every size that drawings and makers allow (D-124): by a finger, after a cold night, on a mountain and under water. It writes `keys.json` and
 `docs/assets/img/keys.svg`. What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-the-buttons-click). `--test` holds the calculation against two cases with a known answer: it meets a cylinder that is squeezed without
 friction to 0.1 %, and a flat round stem in a thick block to 1 %.
 
@@ -481,16 +483,16 @@ friction to 0.1 %, and a flat round stem in a thick block to 1 %.
 | The switch | Its stem, 2 mm wide, goes down by 0.25 mm. The dome under it gives way after *0.15 mm* and then pushes back with *0.6* of its force |
 | Plate and stem | Don't give way, and the rubber slides on them |
 | The air | 101.3 kPa at 20 °C when the housing was closed. Outside 101.3 at -40 °C, 104 at -46, 57.2 at 4,572 m, 18.8 in an aircraft's hold |
-| Room between key and switch | The frame 4.70 ±0.15 mm above the posts of board F, in the next version ±0.05. Board F 1.00 ±0.10. Up to *0.05* of solder. The switch [1.5 +0.2/-0.1](https://www.lcsc.com/product-detail/C202424.html). The key's plunger ±0.15, class M2 of ISO 3302-1 for [moulded rubber](https://www.martins-rubber.co.uk/wp-content/uploads/2021/08/standard-tolerance-guide-sheet.pdf), in the next version ±0.10, M1 |
+| Room between key and switch | The frame 4.70 ±0.05 mm above the posts of board F, in v0.14 ±0.15. Board F 1.00 ±0.10. Up to *0.05* of solder. The switch [1.5 +0.2/-0.1](https://www.lcsc.com/product-detail/C202424.html). The key's plunger ±0.10, class M1 of ISO 3302-1 for [moulded rubber](https://www.martins-rubber.co.uk/wp-content/uploads/2021/08/standard-tolerance-guide-sheet.pdf), in v0.14 ±0.15, M2 |
 | How often | 200,000 goggles, every size evenly spread between its limits. *A good shop keeps closer to the middle* |
 
-| What a finger needs, N | Today | In the next version |
+| What a finger needs, N | In v0.14 | In v0.15 |
 |---|---|---|
 | From the tightest room to the widest | *0.8 to 12* | *2.8 to 4.9* |
 | With rubber 5 points softer or harder | *0.7 to more than 12* | *2.7 to 5.1* |
 | With a switch a fifth lighter or heavier | *0.5 to more than 12* | *2.2 to 6.1* |
 
-In an aircraft's hold the nitrogen pushes a cap out by *1.2 mm* today and *0.9* in the next version, and stretches its web to *2.0* and *1.7* times its length. Silicone tears at *four times* and more.
+In an aircraft's hold the air inside pushes a cap out by *0.9 mm*, and stretches its web to *1.7* times its length; in v0.14 it was *1.2 mm* and *2.0*. Silicone tears at *four times* and more.
 
 ## The slide
 
@@ -499,8 +501,8 @@ What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-t
 
 | | |
 |---|---|
-| Sizes | Written in the program as they stand on the drawings in `mechanical/parts`, and looked up there at each run. It stops when a drawing says something else. Those of the next version stand there without a drawing's number until it is released |
-| The pins | [2.992 to 2.998 mm](https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_003.pdf), bowed by up to *0.009*: their maker lets a [longer shaft](https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page430.html) of 3 mm be 0.05 off a straight line for each 100. They lie in the carrier's lugs as their glue has set. Today that is against the wall of each hole, on whichever side chance leaves them, if only the eyepiece goes on. In the next version the drag screw draws both pins together while it sets |
+| Sizes | Written in the program as they stand on the drawings in `mechanical/parts`, and looked up there at each run. It stops when a drawing says something else |
+| The pins | [2.992 to 2.998 mm](https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_003.pdf), bowed by up to *0.009*: their maker lets a [longer shaft](https://th.c.misumi-ec.com/book/THA_EconomySeries_e-catalog2025/files/basic-html/page430.html) of 3 mm be 0.05 off a straight line for each 100. They lie in the carrier's lugs as their glue has set. In v0.14 that was against the wall of each hole, on whichever side chance leaves them, if only the eyepiece goes on. In v0.15 the drag screw draws both pins together while it sets |
 | The eyepiece | Stiff. It touches each pin at four edges, the ends of two short bearings. Weight and screw push it as far as these let it: a linear programme with five unknowns, at five places of its way |
 | Friction | *0.15* between hard coat and greased chrome, *0.17* for nylon, which has [0.17 to 0.43](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf) on dry steel. After a push from any side it holds the eyepiece a little off its place |
 | The drag screw | Under load nylon has [six tenths](https://quickparts.com/wp-content/uploads/2023/04/zytel®-101l-nc010-gb.pdf) of its stiffness left after a thousand hours, and it gets [0.6 %](https://formerra.com/sites/default/files/2021-07/minlon-and-zytel-design-info.pdf) shorter from ordinary to dry air. The rubber is counted by *Gent's formula*, and after years as *30 %* set |
@@ -508,17 +510,17 @@ What it means for the goggle: [docs/mechanical.md](../../docs/mechanical.md#do-t
 
 Half of the eyepieces stay below the first number, nine of ten below the second, all below the third, in arcminutes:
 
-| | Today | Every size at a limit | In the next version | Every size at a limit |
+| | v0.14 | Every size at a limit | v0.15 | Every size at a limit |
 |---|---|---|---|---|
 | Don't go on their pins, or jam on the way | *2 %* | *19 %* | none | none |
 | The picture tilts up or down on the way | *0.9, 2.3, 4.5* | *1.3, 3.3, 9.1* | *0.5, 1.1, 2.8* | *0.8, 1.6, 3.1* |
 | It leans to one side | *0.4, 1.0, 2.7* | *0.8, 1.4, 2.6* | *0.3, 0.9, 1.7* | *0.7, 1.3, 1.8* |
 | It turns to one side | *0.3, 0.9, 1.9* | *0.8, 1.3, 2.7* | *0.3, 0.9, 1.8* | *0.8, 1.4, 1.8* |
-| Friction holds it off its height by another | *0.9, 2.8, 7.3* | *0.8, 2.9, 8.8* | *0.8, 0.9, 1.2* | *0.8, 1.1, 1.5* |
+| Friction holds it off its height by another | *0.9, 2.8, 7.3* | *0.8, 2.9, 8.8* | *0.7, 0.9, 1.2* | *0.8, 1.1, 1.5* |
 | Up or down by 3 arcminutes at most, without and with friction | *93, 73 %* | *71, 50 %* | *100, 99 %* | *99, 96 %* |
 | It tips when the screw doesn't press | *21, 28, 33* | *18, 30, 35* | *16, 20, 23* | *15, 22, 25* |
 
-| | Today | In the next version |
+| | v0.14 | v0.15 |
 |---|---|---|
 | The screw presses with, when new, after years, then at -40 °C, and in dry air too | *8.0, 4.7, 0.5, 0 N* | *7.1, 5.0, 4.8, 4.7 N* |
 | So the eyepiece keeps its place up to a knock of, at first and in the end | *3.5 and 0.5 g* | *3.1 and 2.2 g* |
@@ -532,7 +534,7 @@ the glue sets: *77 of 400* eyepieces would be stuck, because it draws the pins t
 ## The sand
 
 `sand.py`, ten seconds, asks what dust and sand do outside the seals (ENV-3, D-138). A gap that stays narrower than a grain never sees one, and a gap that is always wider lets it fall out again. What jams is a gap that opens, takes a grain in and closes. So the program moves each part along its way
-in the 3D file and looks for the thickest grain that gets in. Then it counts the sand that the test blows at each window. It writes `sand.json`, and with `--next OTHER.glb` `docs/assets/img/sand.svg`. `--test` holds it against ten sums by hand.
+in the 3D file and looks for the thickest grain that gets in. Then it counts the sand that the test blows at each window. It writes `sand.json` and `docs/assets/img/sand.svg`. `--test` holds it against ten sums by hand.
 What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#in-dust-and-sand).
 
 | | |
@@ -547,7 +549,7 @@ What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#in-dus
 | A film before the window | Polyethylene of 0.06 mm lets [79 %](https://www.mdpi.com/1996-1073/15/22/8340) of the light from 7 to 14 µm through, tears at 24 MPa and stretches to 8.6 times its length. Flying grains stretch it faster, so *by less than half as much*. The test's largest grain at 29 m/s then brings *a tenth to a fifth* of the work that tears the piece under it |
 | Sliding | Hard anodise on hard anodise loses *2.0 to 5.8* thousandths of a cubic millimetre for each newton and metre with [grains of 0.19 mm](https://etd.auburn.edu/handle/10415/4390) between, *0.03 to 0.4* without. That is worked out from the weights lost there, right only to within *a factor of three*, because two distances are named. 8 N on an eyepiece's rear pin, 3 mm out and back every day for ten years |
 
-| | Today | In the next version |
+| | v0.14 | v0.15 |
 |---|---|---|
 | Thickest grain that gets to the focus thread at -4, -3, -2, -1, 0, +1, +2 dioptres | *0.07, 0.29, 0.52, 0.75, 0.98, 1.22, 1.45 mm* | none |
 | One grain of 0.3, 0.6, 0.85 mm in there stops the eyepiece at | *-3.0, -1.7, -0.6 dioptres* | |
@@ -576,8 +578,8 @@ Tried and dropped: wipers on the slide's pins. They rub, and take away from the 
 - **Glue,** and the bow of a cover: at most 0.2 mm, along the wall that its ring presses on, not away from it.
 - **The rings that come with bought parts,** under the heads of the sealing screws, in the battery sockets and at the pack's valve, and the second ring round the thermal core's lens, whose size waits for FLIR's drawing (Q-28).
 - **Fatigue, corrosion and faults in the metal.** Each load comes once. `water.py` says where salt water gets to, not how fast, nor what it does there.
-- **How a fall goes on in time.** `bend.py` only adds up work, and what lands is the housing. If both pods land first, all the rest hangs on them, 328 g in place of 117, and everything in its tables comes from *2.8 times* less height. Straight onto one eyepiece it is 386 g on one
-  side of the carrier: *6.6 times* less. The soft eyecups aren't counted. From *0.12 m* on the pod then closes its gap of 2 mm and strikes the rear cover, both together from *0.25 m*. That blow is not calculated, nor one onto the shoe of the mount.
+- **How a fall goes on in time.** `bend.py` only adds up work, and what lands is the housing. If both pods land first, all the rest hangs on them, 330 g in place of 119, and everything in its tables comes from *2.8 times* less height. Straight onto one eyepiece it is 390 g on one
+  side of the carrier: *6.5 times* less. The soft eyecups aren't counted. From *0.12 m* on the pod then closes its gap of 2 mm and strikes the rear cover, both together from *0.25 m*. That blow is not calculated, nor one onto the shoe of the mount.
 - **In the case:** foam that rubs and shears along a body, sheets that slide on each other, what goggle and pack give way by themselves, what lies in the pocket, and foam that has been squeezed 25 times before. Angles count as small, so what comes after the hardest jolt is only good to a few
   millimetres: until then goggle and pack lean by less than *26°*, later by up to 39.
 - **The cells in the pack** only as a stop for the lid, 0.18 mm away from it.

@@ -1050,17 +1050,6 @@
    "stock": "255,649",
    "lifecycle": "Active, 27 weeks lead time"
   },
-  "GRM31CC81E226KE11L": {
-   "checked": true,
-   "distributor": "LCSC",
-   "distributor_pn": "C521069",
-   "price": {
-    "1": 0.4551,
-    "10": 0.3664
-   },
-   "stock": "7,169",
-   "lifecycle": "In production"
-  },
   "GRM188Z71E225KE43D": {
    "checked": true,
    "distributor": "LCSC",
@@ -1326,14 +1315,14 @@
    "stock": "0, more was due 2026-12-21",
    "lifecycle": "Active, 15 weeks lead time"
   },
-  "SKQGAFE010": {
+  "SKQGADE010": {
    "checked": true,
    "distributor": "DigiKey",
-   "distributor_pn": "4809-SKQGAFE010CT-ND",
+   "distributor_pn": "4809-SKQGADE010CT-ND",
    "price": {
     "1": 0.31
    },
-   "stock": "3,726",
+   "stock": "103,894",
    "lifecycle": "Active, 32 weeks lead time"
   },
   "TPS92200D1DDCR": {

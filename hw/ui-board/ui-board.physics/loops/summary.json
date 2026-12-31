@@ -4,13 +4,13 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T10:21:36Z",
+ "generated": "2026-12-26T13:26:06Z",
  "board": {
   "file": "ui-board.kicad_pcb",
-  "sha256": "99f49dbd9f78e63276f850b5ea3d60a77152b58740c8f657d19dfb1add3120dd",
+  "sha256": "374e1b21e6d39155c6f430f092310dd13dfd9481df7635dcd290ef6f953754fe",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "9dec3443f7b126baea604df6a7cef9fbcd072ec6",
+   "commit": "1fa86563bc9d2153770c1fbd80580ad2315a0c35",
    "dirty": true
   }
  },
@@ -96,19 +96,19 @@
   }
  ],
  "loops_since": {
-  "record": "2026-12-26T09:29:36Z",
+  "record": "2026-12-26T10:21:36Z",
   "board_changed": true,
   "loops": [
    {
     "name": "Flood: U1 VIN-GND, input cap C24 (100n 0402)",
     "change": "same",
-    "was_L_nH": 0.57,
+    "was_L_nH": 0.56,
     "was_status": "ok"
    },
    {
     "name": "Spot: U2 VIN-GND, input cap C34 (100n 0402)",
-    "change": "moved",
-    "was_L_nH": 0.61,
+    "change": "same",
+    "was_L_nH": 0.55,
     "was_status": "ok"
    }
   ],

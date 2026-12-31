@@ -65,7 +65,7 @@ export const SETS = [
     },
     labels: [
       ['shoe screws/*', 'Screw M2.5 x 8', 'countersunk'], ['shoe/*', 'Mount shoe'], ['bridge screws/*', 'Screw M2.5 x 6', 'pan head'], ['bridge/*', 'Mount bridge'], ['plug/*', 'Battery plug', 'a 4.8 mm cord goes into it'],
-      ['flap-near/*', 'Flap of the near lens', 'without its lens'], ['flap-hole/*', 'Flap with the 1.5 mm hole'], ['flap-* screws/*', 'Screw M3 x 25', 'the flap\'s hinge'], ['carrier screws/*', 'Screw M2.5 x 8', 'countersunk'], ['carrier/*', 'Pod carrier'], ['rods/*', 'Steel rod 3 x 100'],
+      ['flap-near/*', 'Flap of the near lens', 'without its lens'], ['flap-hole/*', 'Flap with the 1.5 mm hole'], ['flap-* screws/*', 'Screw M3 x 25', 'the flap\'s hinge'], ['carrier screws/Screw M2.5*', 'Screw M2.5 x 8', 'countersunk'], ['carrier screws/Screw M3*', 'Screw M3 x 8', 'pan head'], ['carrier/*', 'Pod carrier'], ['rods/*', 'Steel rod 3 x 100'],
       ['* pod screws/*', 'Screw M2.5 x 6', 'holds the eye spacing'], ['* pod/*', 'Pod'], ['* eyecup/*', 'Eyecup', 'of TPU'], ['* day-cap/*', 'Cap by day', 'of TPU'], ['head/*', 'Sensor head'], ['nickels, head/*', 'US nickels', 'in the head'], ['nickels, chin/*', 'US nickels', 'in the chin'], ['chin/*', 'Chin'], ['chin screws/*', 'Screw M2.5 x 16', 'countersunk'],
     ],
   },

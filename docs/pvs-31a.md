@@ -17,10 +17,10 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 
 ## Point by point
 
-| | AN/PVS-31A | Ours, model v0.14 | |
+| | AN/PVS-31A | Ours, model v0.15 | |
 |---|---|---|---|
-| Weight before the eyes | Under 450 g, with its AA cell | *445 g* as modelled, *446 to 456 g* with coating and solder | **Met,** just |
-| Weight on the helmet in all | The same, plus a battery pack if one is worn | *419 g* more: the battery pack at the back, which balances the goggle | Heavier |
+| Weight before the eyes | Under 450 g, with its AA cell | *450 g* as modelled, *450 to 460 g* with coating and solder | Missed, by *10 g* at most |
+| Weight on the helmet in all | The same, plus a battery pack if one is worn | *437 g* more: the battery pack at the back, which balances the goggle | Heavier |
 | Pull on the neck | *84 mm* ahead of the eyes, read off photographs | *66 mm*, with about the same weight | **Better,** a fifth less |
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
 | Time on a battery | At least 8 h, 16 h on average, from one AA cell | *6.9 to 10.0 h*, the least if every load is at its highest | **Met** up to *7.6 W*, not the average |
@@ -36,7 +36,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Finish | Matte black, corrosion resistant | Hard anodised black, black screws, sapphire windows | **Met** |
 | Off when stowed, on again | By itself | By itself, within *0.7 s* and *0.24 s* ([how](firmware.md#what-it-does-by-itself)) | **Met** |
 | Low battery warning | A light, at least 10 minutes before | Hours left, always in the picture below the middle, from the pack's gauge. For the last 30 minutes the battery's sign blinks | **Met** |
-| A battery cell that fails | AA cells, for which the US Navy asks [no test](https://railroads.dot.gov/sites/fra.dot.gov/files/2023-06/Safety%20Testing%20of%20Lithium-Ion%20Batteries%20for%20Military%20Applications.pdf) | Four large cells, the [next version's case](power.md#if-a-cell-fails) made for it | Not met until tested (Q-104) |
+| A battery cell that fails | AA cells, for which the US Navy asks [no test](https://railroads.dot.gov/sites/fra.dot.gov/files/2023-06/Safety%20Testing%20of%20Lithium-Ion%20Batteries%20for%20Military%20Applications.pdf) | Four large cells, in a [case made for it](power.md#if-a-cell-fails) | Not met until tested (Q-104) |
 | By day | Its tubes want their caps on. An older goggle of the US Army [switches itself off](https://ia601500.us.archive.org/28/items/MManuals/UsArmyTm11-5855-262-10-2NightVisionGoggles2000.pdf) after about 70 seconds of daylight | A picture by day as well. The sun harms neither its [cameras](low-light.md#the-lens) nor its thermal core, but its eyepieces want [two caps](display-optics.md#the-sun-in-an-eyepiece) when it is off | **Better** |
 | Used with one eye | One side turns out of the way | No: both pods stay down | Not met |
 | Helmet mount | Dovetail | The same dovetail, for the Wilcox G24 | **Met** |

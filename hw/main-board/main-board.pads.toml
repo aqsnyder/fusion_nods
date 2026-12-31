@@ -8,8 +8,8 @@
 #   U1            6.5 and 3.9     Efinix, packaging user guide 6.5, table 15, J484
 #   U2            10 and 4.1      a guess, and ISSI's data sheet, table 6.5
 #   U6 to U12     26.9 and 34.5   TI, data sheet of the TPSM82903, 6.4
-# On top comes the pad, t-Global TG-A6200 of 6.2 W/mK with its two faces: 0.7 mm on U1 and on 1 cm2 of U2, 0.75 mm on the 3 x 2.8 mm of a converter. The next version has
-# 1.9 mm of the softer TG-A3500, 3.5 W/mK, on U1 and U2 and 0.7 mm of the harder one on the converters (D-119).
+# On top comes the pad with its two faces: 1.9 mm of the soft t-Global TG-A3500, 3.5 W/mK, on U1 and on 1 cm2 of U2, 0.7 mm of the harder TG-A6200, 6.2 W/mK, on the 3 x 2.8 mm of a
+# converter (D-119). The model's v0.14 had the harder one everywhere: 0.7 mm on U1 and U2, 0.75 mm on three converters.
 #
 # The board's faces look at the housing's walls across 2 to 3 mm of air: 0.027 W/mK over 2.6 mm is 10 W/m2K, and radiation adds about 5.
 
@@ -21,9 +21,9 @@ watts = { U2 = 0.35, U4 = 0.15, U6 = 0.20, U7 = 0.40, U8 = 0.08, U9 = 0.08, U10 
 [case.through]
 U1 = { W = 1.6, board_K_W = 6.5, wall_K_W = 4.4 }
 
-# The model v0.14 has these five. Four parts then stand above the 85 C that their makers allow (Q-60).
+# The model's v0.14 had these five. Four parts then stood above the 85 C that their makers allow (Q-60).
 [[case]]
-name = "Hottest day, the five pads of the model"
+name = "Hottest day, the five pads of v0.14"
 ambient_C = 74
 h_W_m2K = 15
 watts = { U4 = 0.15, U6 = 0.20, U8 = 0.08, U10 = 0.12, U12 = 0.10, U13 = 0.10 }
@@ -34,9 +34,9 @@ U7 = { W = 0.40, board_K_W = 26.9, wall_K_W = 51 }
 U9 = { W = 0.08, board_K_W = 26.9, wall_K_W = 51 }
 U11 = { W = 0.20, board_K_W = 26.9, wall_K_W = 51 }
 
-# Three more for its next version (mechanical/ONSHAPE.md), and thicker ones on U1 and U2
+# What the model has since v0.15: three more, and thicker ones on U1 and U2
 [[case]]
-name = "Hottest day, pads on U6, U10 and U12 too"
+name = "Hottest day, the eight pads of the model"
 max_C = 105
 makers = true
 ambient_C = 74
@@ -52,10 +52,10 @@ U10 = { W = 0.12, board_K_W = 26.9, wall_K_W = 50 }
 U11 = { W = 0.20, board_K_W = 26.9, wall_K_W = 50 }
 U12 = { W = 0.10, board_K_W = 26.9, wall_K_W = 50 }
 
-# A chip may be up to 0.26 mm lower than the model draws it. Today's pads then don't touch: 0.13 mm of air are left over U1, 0.11 over U2, 0.07 over a converter
+# A chip may be up to 0.26 mm lower than the model draws it. v0.14's pads then don't touch: 0.13 mm of air are left over U1, 0.11 over U2, 0.07 over a converter
 # (mechanical/strength/pads.py), and still air carries 0.028 W/mK
 [[case]]
-name = "Hottest day, the five pads of the model, every chip as low as it may be"
+name = "Hottest day, the five pads of v0.14, every chip as low as it may be"
 ambient_C = 74
 h_W_m2K = 15
 watts = { U4 = 0.15, U6 = 0.20, U8 = 0.08, U10 = 0.12, U12 = 0.10, U13 = 0.10 }

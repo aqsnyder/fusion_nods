@@ -2224,7 +2224,7 @@
 		)
 		(uuid "6880a182-f2a2-5deb-80a2-e688f565045c")
 	)
-	(text "M2 screws into the posts of the battery tray"
+	(text "Screws into the posts of the battery tray. H3 keeps the board from bending in a fall"
 		(exclude_from_sim no)
 		(at 311.88 43.1 0)
 		(effects
@@ -2234,12 +2234,12 @@
 			)
 			(justify left top)
 		)
-		(uuid "824cb098-5dd0-5a21-8e40-7e92f1a1920b")
+		(uuid "827e8343-94c7-5ebf-b38b-bde1171f8c08")
 	)
-	(text_box "CRITICAL: WIRE THE CELLS IN THIS ORDER\nFour new cells of one batch, within 20 mV of each other before two are joined side by side.\nSolder W3 (CELL -) first, then W2 (MID), then W1 (CELL +). Take them off in the reverse\norder. The cells can deliver over 200 A into a slip of the iron: tape the open tabs."
+	(text_box "CRITICAL: WIRE THE CELLS IN THIS ORDER\nFour new cells of one batch, within 20 mV of each other before two are joined side by side.\nCells and board are in the tray by then: solder from the front, W3 (CELL -) first, then W2\n(MID), then W1 (CELL +). Take them off in the reverse order. The cells can deliver over 200\nA into a slip of the iron: tape the open tabs."
 		(exclude_from_sim no)
 		(at 309.88 116.84 0)
-		(size 93.98 10.83)
+		(size 93.98 12.89)
 		(margins 1 1 1 1)
 		(stroke
 			(width 0.9)
@@ -6804,7 +6804,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 360.68 63.5 0)
+		(at 355.6 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6814,7 +6814,7 @@
 		(dnp no)
 		(uuid "3a63d618-9fca-5124-87f4-9d4ae3357f33")
 		(property "Reference" "H2"
-			(at 360.68 65.67 0)
+			(at 355.6 65.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6825,7 +6825,7 @@
 			)
 		)
 		(property "Value" "M2"
-			(at 360.68 67.97 0)
+			(at 355.6 67.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6836,7 +6836,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
-			(at 360.68 63.5 0)
+			(at 355.6 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6847,7 +6847,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 360.68 63.5 0)
+			(at 355.6 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6858,7 +6858,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 360.68 63.5 0)
+			(at 355.6 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6872,6 +6872,81 @@
 			(project "battery-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/73c44a95-c97c-5fe5-85e4-31a41b197ca8"
 					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 381 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "64386b76-1ced-5852-982a-3a44465d70d0")
+		(property "Reference" "H3"
+			(at 381 65.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Value" "M1.6"
+			(at 381 67.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify top)
+			)
+		)
+		(property "Footprint" "fn_mechanicals_misc:MountingHole_1.7mm_M1.6"
+			(at 381 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 381 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "battery-board"
+				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/73c44a95-c97c-5fe5-85e4-31a41b197ca8"
+					(reference "H3")
 					(unit 1)
 				)
 			)

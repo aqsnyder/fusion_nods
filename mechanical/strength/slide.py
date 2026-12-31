@@ -29,8 +29,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "mechanical/onshape"))
 
-import layout
-import squeeze
+import squeeze  # noqa: E402
+from layout import BEFORE, NOW, evaluate  # noqa: E402
 
 GOAL = 3                                    # arcminutes, MEC-2
 WAY = -3.0, -1.25, 0.5, 2.25, 4.0           # mm from the middle between the carrier's lugs: where the pod stands at 58 to 72 mm between the eyes
@@ -39,18 +39,18 @@ BOW = 0.05 / 100 * 36 / 2                   # mm to either side: MISUMI lets a s
 LUGS = -16.9, 16.5                          # mm: the middles of the carrier's lugs beside a pod
 RUB = 0.10, 0.15, 0.20                      # guess: hard coat on greased hard chrome, at the least, as usual and at the most
 NYLON = 0.10, 0.17, 0.25                    # guess: nylon on it; dry on steel it is 0.17 to 0.43
-POD = {"today": (58.5, 33.9, -0.3), "next": (59.7, 34.0, -0.3)}         # g, and how far its middle lies ahead of the eye and above it, mm: model.py mass
+POD = {BEFORE: (58.5, 33.9, -0.3), NOW: (59.7, 34.2, -0.3)}         # g, and how far its middle lies ahead of the eye and above it, mm: model.py mass
 SIDE, EYECUP = (40, -3), (10, 0)            # mm ahead of the eye and above it: where a finger finds the pod's side, and the eyecup's rim
 MINUTES = 60 * math.degrees(1)
 
-# What the drawings say. "Rear": the pod's rear pin holes, round today, in the next version slots along the line to the front pin
+# What the drawings say. "Rear": the pod's rear pin holes, slots along the line to the front pin, but round in the version before, whose drawings are no longer there to look it up on
 SIZES = {
-    "today": {"front": "FN-101: \u23003.010 +0.008 / 0, 2 x 4.5", "rear": "FN-101: \u23003.06 \u00b10.02, 2 x 5.1", "apart": "FN-101: 9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
-              "parallel": "FN-101: 0.02 over 18", "lug": "FN-125: 8 x \u23003.010 +0.008 / 0", "lugs apart": "FN-125: 9.50 \u00b10.02 back, 4.60 \u00b10.02 up", "lugs parallel": "FN-125: 0.02 over 36"},
-    "next": {"front": "\u23003.012 +0.015 / 0, 2 x 5.5", "rear": "3.025 \u00b10.010 wide, 3.30 \u00b10.05 long, 2 x 4.5", "apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
-             "parallel": "0.01 over 18", "lug": "8 x \u23003.010 +0.008 / 0", "lugs apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up", "lugs parallel": "0.02 over 36"},
+    BEFORE: {"front": "\u23003.010 +0.008 / 0, 2 x 4.5", "rear": "\u23003.06 \u00b10.02, 2 x 5.1", "apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
+             "parallel": "0.02 over 18", "lug": "8 x \u23003.010 +0.008 / 0", "lugs apart": "9.50 \u00b10.02 back, 4.60 \u00b10.02 up", "lugs parallel": "0.02 over 36"},
+    NOW: {"front": "FN-101: \u23003.012 +0.015 / 0, 2 x 5.5", "rear": "FN-101: 3.025 \u00b10.010 wide, 3.30 \u00b10.05 long, 2 x 4.5", "apart": "FN-101: 9.50 \u00b10.02 back, 4.60 \u00b10.02 up",
+          "parallel": "FN-101: 0.01 over 18", "lug": "FN-125: 8 x \u23003.010 +0.008 / 0", "lugs apart": "FN-125: 9.50 \u00b10.02 back, 4.60 \u00b10.02 up", "lugs parallel": "FN-125: 0.02 over 36"},
 }
-WIDE = {"today": (18, 18), "next": (20, 18)}            # mm: the pod's front and rear lug; each bears on its pin near both ends
+WIDE = {BEFORE: (18, 18), NOW: (20, 18)}                # mm: the pod's front and rear lug; each bears on its pin near both ends
 
 # The pellet under the drag screw. Nylon: Zytel 101L, conditioned in ordinary air
 NYLON_MPA, NYLON_LATE = 1400, 820                       # its modulus, and what of it is left after 1000 hours under load
@@ -79,7 +79,7 @@ def limits(words):
 
 def places():
     """Rear and front pin, ahead of the eye and up, mm; the unit vectors along the line from the one to the other and across it; their distance."""
-    v = layout.evaluate()
+    v = evaluate()
     rear, front = np.array([v["pin1_f"], v["pin1_z"]]), np.array([v["pin2_f"], v["pin2_z"]])
     far = float(np.linalg.norm(front - rear))
     along = (front - rear) / far
@@ -179,14 +179,14 @@ def rubbed(when):
 
 
 def set_in_glue(rng, when, pod):
-    """The pins lie in the carrier's lugs as their glue sets, with the pod on them in the middle of its way. Next version: the drag screw draws them together. Today: each against the wall of its hole, on
-    whichever side chance leaves it, if only the pod goes on. False if it never does."""
+    """The pins lie in the carrier's lugs as their glue sets, with the pod on them in the middle of its way. The drag screw draws them together. In the version before: each against the wall of its hole,
+    on whichever side chance leaves it, if only the pod goes on. False if it never does."""
     for _ in range(60):
         a = rng.uniform(0, 2 * math.pi, (2, 2))
-        pod.lies = pod.glue[..., None] * (np.stack([np.cos(a), np.sin(a)], -1) if when == "today" else np.array([-ALONG, ALONG])[:, None])
+        pod.lies = pod.glue[..., None] * (np.stack([np.cos(a), np.sin(a)], -1) if when == BEFORE else np.array([-ALONG, ALONG])[:, None])
         if Place(pod, WAY[2]).rest(held(when, SCREW[when])) is not None:
             return True
-        if when != "today":
+        if when != BEFORE:
             break
     return False
 
@@ -227,7 +227,7 @@ def cord(squeezed):
     return squeeze.SOFT * (1 + 2 * stout ** 2) / 3 * (1 / left ** 2 - left) * math.pi / 4 * CORD ** 2
 
 
-SCREW = {"today": 8.0, "next": round(cord(TURN), 1)}    # N. Guess for today, where nothing says how tight
+SCREW = {BEFORE: 8.0, NOW: round(cord(TURN), 1)}        # N. A guess for the version before, where nothing said how tight
 
 
 def screw(when):
@@ -235,7 +235,7 @@ def screw(when):
     new = SCREW[when]
     cold = COLD * (NYLON_WARM * NYLON_THICK + SCREW_WARM * 1.5 - METAL_WARM * (NYLON_THICK + 1.5))      # mm: how much more the pellet shrinks than what holds it
     dry = NYLON_DAMP * NYLON_THICK
-    if when == "today":
+    if when == BEFORE:
         give, late = nylon(new), NYLON_LATE / NYLON_MPA
     else:
         give, late = TURN, 1 - CORD_LATE
@@ -264,8 +264,8 @@ def finger(when, at, rub, on_nylon, force):
 
 # ---------------------------------------------------------------- the picture
 def draw(found):
-    """Above: the pod cut through one bearing of each lug, today and in the next version. Below: how many eyepieces keep their picture within so many arcminutes."""
-    INK, SOFTER, LINE, METAL, BEHIND, STEEL, TODAY, LATER, WHITE, RUBBER = "#191919", "#666666", "#dddddd", "#c7ccd3", "#eeeeee", "#8b929c", "#9a9a9a", "#257de0", "#ffffff", "#f47230"
+    """Above: the pod cut through one bearing of each lug, in the version before and today. Below: how many eyepieces keep their picture within so many arcminutes."""
+    INK, SOFTER, LINE, METAL, BEHIND, STEEL, GREY, BLUE, WHITE, RUBBER = "#191919", "#666666", "#dddddd", "#c7ccd3", "#eeeeee", "#8b929c", "#9a9a9a", "#257de0", "#ffffff", "#f47230"
     px, out = 19.0, []
     # FN-101 there, ahead of the eye and above it, mm; a third number is the radius of the curve that leads to the point
     body = [(29.5, 16.65), (29.5, 18.3), (31.4, 18.3), (31.4, 24.4), (32.9, 25.9, 1.5), (36.1, 25.9), (37.6, 24.4, 1.5), (37.6, 17.4), (39.1, 17.4), (39.1, 15.6), (41.1, 15.6), (41.1, 19.1), (42.3, 20.3, 1.2),
@@ -289,10 +289,10 @@ def draw(found):
         w, e = r * ACROSS, longer * ALONG
         shape(at, [pin + w - e, pin + w + e, [*(pin - w + e), r], pin - w - e, [*(pin + w - e), r]], fill)
 
-    for k, when in enumerate(("today", "next")):
+    for k, when in enumerate((BEFORE, NOW)):
         left = 20 + k * 430
         at = lambda f, z: (left + (f - 27.4) * px, 70 + (26.4 - z) * px)
-        text(left, 24, ("Today: two round holes", "Next version: a round hole in front, a slot behind")[k], weight="bold")
+        text(left, 24, (f"{BEFORE}: two round holes", f"{NOW}: a round hole in front, a slot behind")[k], weight="bold")
         front, rear = (sum(limits(SIZES[when][q])) / 2 - sum(PIN) / 2 for q in ("front", "rear"))                     # the play, drawn twice as large
         end = float(re.search(r"([\d.]+) \u00b1[\d.]+ long", SIZES[when]["rear"])[1]) - sum(PIN) / 2 - rear if k else 0
         box(at, 28.9, 31.4, 2.5, BEHIND)
@@ -326,13 +326,13 @@ def draw(found):
     text(zero, foot - high - 16, "Of all eyepieces that the drawings allow, so many stay within", SOFTER)
     out.append(f'<path d="M{zero + GOAL * wide} {foot - high - 6}V{foot}" stroke="{SOFTER}" stroke-width="1.5" stroke-dasharray="6 4"/>')
     text(zero + GOAL * wide + 8, foot - 12, "the goal, MEC-2", SOFTER)
-    for when, ink in (("today", TODAY), ("next", LATER)):
+    for when, ink in ((BEFORE, GREY), (NOW, BLUE)):
         steps = found[when]["by chance"]["steps"]
         out.append(f'<path d="M{"L".join(f"{zero + x * wide:.1f} {foot - y / 100 * high:.1f}" for x, y in steps)}" fill="none" stroke="{ink}" stroke-width="2"/>')
-    bad = found["today"]["by chance"]
+    bad = found[BEFORE]["by chance"]
     end = foot - bad["steps"][-1][1] / 100 * high
-    text(zero + 8 * wide, end + 22, f"today: {bad['off_percent'] + bad['jams_percent']:.0f} of 100 jam or don't go on", INK, "end")
-    text(zero + 8 * wide, foot - high - 8, "next version: every one goes on", INK, "end")
+    text(zero + 8 * wide, end + 22, f"{BEFORE}: {bad['off_percent'] + bad['jams_percent']:.0f} of 100 jam or don't go on", INK, "end")
+    text(zero + 8 * wide, foot - high - 8, f"{NOW}: every one goes on", INK, "end")
     (ROOT / "docs/assets/img/slide.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {foot + 56}" font-family="sans-serif" font-size="14">\n'
         '<rect width="100%" height="100%" fill="#ffffff"/>\n' + "\n".join(out) + "\n</svg>\n", encoding="utf-8")
@@ -357,7 +357,7 @@ def sums(parts):
 
 def main():
     found = {when: {"screw": screw(when)} for when in SIZES}
-    jobs = [(when, worst, 100 * k + s, many) for k, (when, worst, many) in enumerate((("today", False, 50), ("next", False, 50), ("today", True, 50), ("next", True, 50))) for s in range(8)]
+    jobs = [(when, worst, 100 * k + s, many) for k, (when, worst, many) in enumerate(((BEFORE, False, 50), (NOW, False, 50), (BEFORE, True, 50), (NOW, True, 50))) for s in range(8)]
     got = {}
     with multiprocessing.get_context("spawn").Pool(4) as pool:
         for when, worst, many, out in pool.imap(some, jobs):
@@ -378,7 +378,7 @@ def main():
                 print(f"    {what:23} half {q[k][0]}, nine of ten {q[k][1]}, most {q[k][2]}")
         print(f"  screw {found[when]['screw']}, bears {found[when]['bears_g']} g and {found[when]['lifts_N']} N from below at the eyecup; a finger "
               f"needs {found[when]['finger_N']} N; jams by itself from a friction of {found[when]['jams_from']} on")
-    lever = np.array(POD["today"][1:]) - FRONT
+    lever = np.array(POD[NOW][1:]) - FRONT
     print(f"  without the screw a pod tips when the wearer looks up by {math.degrees(math.atan2(lever[0], lever[1])) % 180:.0f} degrees")
     (HERE / "slide.json").write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
     draw(found)
@@ -405,7 +405,7 @@ def test():
         least = min(2 * p / q[-1] for p, q in zip(pod.play, pod.lands))
         held_against(f"{when}: and to the side by twice the play over half a lug, mrad", 1000 * roll, 1000 * least)
         if pod.end:
-            held_against("next: the screw lays it against the slot's side, mrad", 1000 * abs(place.rest(push(REAR, (-7, 0)))[2]), 1000 * pod.play[1] / FAR)
+            held_against(f"{when}: the screw lays it against the slot's side, mrad", 1000 * abs(place.rest(push(REAR, (-7, 0)))[2]), 1000 * pod.play[1] / FAR)
         most = pod.play[0] + (pod.end or pod.play[1])
         for part, goes in ((0.98, True), (1.02, False)):
             pod.hole = (part * most * ALONG, np.zeros(2))
@@ -413,7 +413,7 @@ def test():
             ok &= fits == goes
             print(f"{'ok ' if fits == goes else 'NO '} {when}: holes too far apart by {part:.2f} of what the play allows: {'goes on' if fits else 'does not go on'}")
     # who sells slides says: an arm of more than twice the bearing's length jams, at a friction of 0.25
-    arm = next(q for q in np.arange(1, 4, 0.01) if finger("today", FRONT + (0, -q * WIDE["today"][0]), 0.25, 0, 1) is None)
+    arm = next(q for q in np.arange(1, 4, 0.01) if finger(BEFORE, FRONT + (0, -q * WIDE[BEFORE][0]), 0.25, 0, 1) is None)
     held_against("a push from the side jams from an arm of so many lengths of the lug on, at a friction of 0.25", arm, 2, 0.02)
     sys.exit(0 if ok else 1)
 

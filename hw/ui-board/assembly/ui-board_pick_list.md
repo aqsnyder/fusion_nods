@@ -22,7 +22,7 @@ The rows are sorted for kitting and for finding a part. The outer side comes fir
 | 5 | ERJ-2RKF1001X | 1k | 0402 | Outer | R4, R6, R8 | 3 |  |
 | 6 | 0467003.NR | 3A | 0603 | Outer | F1 | 1 | 3 A fuse in the battery line. |
 | 7 | GRM21BR61E226ME44L | 22u 25V | 0805 | Outer | C1, C2 | 2 |  |
-| 8 | SKQGAFE010 | FRONT / REAR / LOWER | SW_SPST_SKQG_WithStem | Outer | SW1-SW3 | 3 | Do not wash the board after these are fitted, unless Alps's data sheet allows it. |
+| 8 | SKQGADE010 | FRONT / REAR / LOWER | SW_SPST_SKQG_WithStem | Outer | SW1-SW3 | 3 | Do not wash the board after these are fitted, unless Alps's data sheet allows it. |
 | 9 | CC0402KRX7R9BB104 | 100n 50V | 0402 | Inner | C24, C25, C34, C35 | 4 |  |
 | 10 | ERJ-2RKF1202X | 12k | 0402 | Inner | R22, R32 | 2 |  |
 | 11 | GRM188R61E106MA73D | 10u 25V | 0603 | Inner | C23, C26, C33, C36 | 4 |  |

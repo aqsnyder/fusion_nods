@@ -17,10 +17,10 @@
 <text x="572" y="808" fill="#666666" text-anchor="middle">room left before the screw's tip when it clamps its part</text>
 <path d="M385.0 22.0H411.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
 <circle cx="398.0" cy="22.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
-<text x="423" y="27" fill="#666666" text-anchor="start">today</text>
+<text x="423" y="27" fill="#666666" text-anchor="start">v0.14</text>
 <path d="M485.0 22.0H511.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
 <circle cx="498.0" cy="22.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="523" y="27" fill="#666666" text-anchor="start">the model's next version</text>
+<text x="523" y="27" fill="#666666" text-anchor="start">v0.15</text>
 <text x="835" y="54" fill="#666666" text-anchor="start">in thread, at least</text>
 <text x="12" y="91" fill="#191919" text-anchor="start">Pod carrier</text>
 <path d="M236.5 77.0H445.0" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>

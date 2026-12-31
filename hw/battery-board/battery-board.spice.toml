@@ -45,7 +45,7 @@ params = { rbase = "7", rover = "1.5", ton = "20m", toff = "24m" }
 
 [[circuit]]
 name = "Cell FETs"
-refs = ["F1", "U2", "Q1", "Q2", "R15", "R16", "R17", "R18", "R19", "C10", "TP1", "C14", "C15", "C16", "C17", "R20", "R21", "C20", "C22", "C23"]
+refs = ["F1", "U2", "Q1", "Q2", "R15", "R16", "R17", "R18", "R19", "C10", "C26", "TP1", "C14", "C15", "C16", "C17", "R20", "R21", "C20", "C22", "C23"]
 sources = { "+CELL" = 8.4, "CELL_NEG" = 0, "CELL_MID" = 4.2 }
 params = { toff = "420u", tshort = "350u" }
 

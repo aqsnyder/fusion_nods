@@ -17,7 +17,7 @@ path = ["C6:2-1"]
 max_nH = 3
 
 [[loop]]
-name = "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 1206)"
+name = "8.4 V boost: U1 SYS-GND, bulk output cap C7 (22u 0805)"
 port = "U1:15-19"
 path = ["C7:2-1"]
 max_nH = 5

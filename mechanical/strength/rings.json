@@ -1,5 +1,5 @@
 {
- "today": {
+ "v0.14": {
   "Camera nuts": {
    "thread": "M21 x 0.5",
    "turns": 3.2,
@@ -61,7 +61,7 @@
    ]
   }
  },
- "next": {
+ "v0.15": {
   "Camera nuts": {
    "thread": "M23 x 0.5",
    "turns": 1.8,
@@ -112,12 +112,12 @@
    "short": null
   }
  },
- "today_eyepiece": {
+ "v0.14_eyepiece": {
   "seal_out": 1.2,
   "off": 2.9,
   "stop": null
  },
- "next_eyepiece": {
+ "v0.15_eyepiece": {
   "seal_out": 0.5,
   "off": 2.9,
   "stop": 0.84

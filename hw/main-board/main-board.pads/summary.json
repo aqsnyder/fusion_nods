@@ -1,9 +1,9 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "main-board.kicad_pcb": "ba51d1af5f418d6620101020d1e95ac68432cc981fa2a473c14cd5edfb7a97a9",
+  "main-board.kicad_pcb": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
   "main-board.physics.toml": "4a62d9acc4f73306a9f0e18acdc5f382905ad011118197c2baca843255553320",
-  "main-board.pads.toml": "11a2612e15df60afd6ccbe4ea131fb2ef8216ab418a2a2ad3f33ec6a0c283683"
+  "main-board.pads.toml": "54478ad0112dfb63d29d98ce0e3a24772c443dde8f0b01f4a8a87b27a51bc53f"
  },
  "heat": [
   {
@@ -115,7 +115,7 @@
     {
      "ref": "X1",
      "part": "SG-210STF 27.0000ML3",
-     "C": 88.3,
+     "C": 88.4,
      "max_C": 85.0
     },
     {
@@ -152,7 +152,7 @@
    "plot": "heat1_Hottest_day_a_pad_on_the_FPGA_only.png"
   },
   {
-   "name": "Hottest day, the five pads of the model",
+   "name": "Hottest day, the five pads of v0.14",
    "status": "ok",
    "ambient_C": 74.0,
    "wall_C": 74.0,
@@ -326,10 +326,10 @@
      "max_C": 105.0
     }
    ],
-   "plot": "heat2_Hottest_day_the_five_pads_of_the_model.png"
+   "plot": "heat2_Hottest_day_the_five_pads_of_v0_14.png"
   },
   {
-   "name": "Hottest day, pads on U6, U10 and U12 too",
+   "name": "Hottest day, the eight pads of the model",
    "status": "ok",
    "ambient_C": 74.0,
    "wall_C": 74.0,
@@ -528,10 +528,10 @@
      "max_C": 100.0
     }
    ],
-   "plot": "heat3_Hottest_day_pads_on_U6_U10_and_U12_too.png"
+   "plot": "heat3_Hottest_day_the_eight_pads_of_the_model.png"
   },
   {
-   "name": "Hottest day, the five pads of the model, every chip as low as it may be",
+   "name": "Hottest day, the five pads of v0.14, every chip as low as it may be",
    "status": "ok",
    "ambient_C": 74.0,
    "wall_C": 74.0,
@@ -705,7 +705,7 @@
      "max_C": 105.0
     }
    ],
-   "plot": "heat4_Hottest_day_the_five_pads_of_the_model_every_chi.png"
+   "plot": "heat4_Hottest_day_the_five_pads_of_v0_14_every_chip_as.png"
   }
  ]
 }

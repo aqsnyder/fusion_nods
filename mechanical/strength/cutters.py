@@ -3,7 +3,7 @@
 
     python3 mechanical/strength/cutters.py                      # writes cutters.json beside this file, four minutes
     python3 mechanical/strength/cutters.py "Mount bridge" ...   # these parts alone, the others stay in the record as they are; "threads" for the threads of all
-    python3 mechanical/strength/cutters.py --next OTHER.glb ... # the same for the 3D file of the model's next version, and docs/assets/img/cutters.png
+    python3 mechanical/strength/cutters.py --before OLDER.glb ... # the same for the 3D file of the version before, and docs/assets/img/cutters.png with both
 
 It takes the metal parts out of the 3D file, lays each into cells of 0.12 to 0.2 mm and lets the tools down on it from each of its six sides, layer by layer: an end mill
 may stand wherever its cutter, its shank and its holder clear all metal above. What no such tool reaches it tries from the sides between, then with side cutters, which
@@ -27,6 +27,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "mechanical/helmet"))
 import helmet  # noqa: E402
 import rings   # noqa: E402
+from layout import BEFORE, NOW  # noqa: E402
 
 # The tools, mm. Shops call a pocket deep from 6 diameters on, and take special tools for it (https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/)
 SIZES = 10, 6, 4, 3, 2, 1.5, 1, 0.8, 0.5                    # diameters of the end mills
@@ -301,7 +302,7 @@ def tapped(solid):
 def large_threads(path, when, h=0.15):
     """Of each thread of rings, nuts, caps and eyepieces the share, in %, that a side cutter gets to which stands along its axis."""
     parts, out = rings.read(path), {}
-    for (_, stays, turned, _, names, _), k, at, wide, pitch, *ends in rings.threads(parts, when == "next"):
+    for (_, stays, turned, _, names, _), k, at, wide, pitch, *ends in rings.threads(parts, when == NOW):
         for name, (low, high, _) in zip((stays, turned), ends):
             r = max((q for q in rings.rounds(parts[name], k, at) if abs(q[0] - wide / 2) < 0.65 * pitch and q[1] < (low + high) / 2 < q[2]), key=lambda q: q[2] - q[1])[0]
             taken, lo = cells(*mesh(parts[name]), h)
@@ -309,7 +310,7 @@ def large_threads(path, when, h=0.15):
             ring = [np.insert(np.c_[at[0] + (r + s * 1.1 * h) * np.cos(turn), at[1] + (r + s * 1.1 * h) * np.sin(turn)], k, along, 1) for s in (1, -1)]
             here = index(ring[int(taken[tuple(index(ring[0], lo, h).T)].mean() > 0.5)], lo, h)                # beside the metal, in the free
             ways = [side for side in SIDES.values() if side[k]]
-            out[f"{names[when == 'next']}, {name}"] = round(100 * float(np.any([sideways(taken, here, h, side) for side in ways], 0).mean()), 1)
+            out[f"{names[when == NOW]}, {name}"] = round(100 * float(np.any([sideways(taken, here, h, side) for side in ways], 0).mean()), 1)
     return out
 
 
@@ -503,8 +504,8 @@ def fine(solid):
 def main(*args):
     record = HERE / "cutters.json"
     found = json.loads(record.read_text()) if record.exists() else {}
-    when, path = ("next", pathlib.Path(args[1])) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
-    asked, all_ = args[2:] if when == "next" else args, metal_parts(path)
+    when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
+    asked, all_ = args[2:] if when == BEFORE else args, metal_parts(path)
     parts = [q for q in all_ if not asked or q[1] in asked or q[0] in asked]
     unknown = set(asked) - {w for q in parts for w in q[:2]} - {"threads"}
     if unknown:
@@ -523,9 +524,9 @@ def main(*args):
             kept[name] = q
     found[when] = dict(sorted(rows.items()))
     record.write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
-    if when == "next" and len(kept) == len(SHOWN):
-        today = {name: reach(solid, fine(solid), LEANS.get(name, ())) for _, name, solid, _ in metal_parts(ROOT / "docs/viewer/goggle.glb") if name in SHOWN}
-        draw([("today", today), ("in the model's next version", kept)])
+    if when == BEFORE and len(kept) == len(SHOWN):
+        newer = {name: reach(solid, fine(solid), LEANS.get(name, ())) for _, name, solid, _ in metal_parts(ROOT / "docs/viewer/goggle.glb") if name in SHOWN}
+        draw([(BEFORE, kept), (NOW, newer)])
 
 
 if __name__ == "__main__":

@@ -8,16 +8,18 @@ unit from the battery. It lies in the bay under the housing, 92.4 x 24.0 mm.
 | | |
 |---|---|
 | Size | 92.4 x 24.0 mm with chamfered ends, 1.6 mm, 12 layers, from `mechanical/ecad/main-board_*` (Onshape v0.4). Parts up to 2.4 mm on top, 2.0 mm below, 1.0 mm in the strip where the screen cables cross |
+| Held by | Seven M2 screws against posts of the housing, four of them through the bottom cover. H7, at (-43.4, 5.0), is for [a fall](../../docs/toughness.md#a-fall-and-what-is-inside): without it the left end stands free and bends far (D-117) |
+| Ground to the housing | At each screw, on both faces, a bare ring, 2.7 to 4.0 mm wide, meets the bare end of a post, 3.6 mm wide. The heads of the three screws that hold the board while the cover is off are 3.8 mm wide. 33 ground vias stand in and round the rings. The holes themselves have no copper: a plated one would have to be 0.3 mm from the lines inside, and they pass at 0.25 (D-118) |
 | Layers | S1 G2 S3 G4 S5 **P6 P7** S8 G9 S10 G11 S12: six for signals, each beside a ground plane, two for supplies |
 | Lines | 0.09 mm singles, *51 ohm* inside and *62* outside, up to *66 ohm* over gaps in the supply layer. Pairs of 0.09 mm lines, 0.17 mm apart inside and 0.13 mm outside, *100 ohm* by JLCPCB's calculator. In the fan-outs of U1 and U2 their lines are 0.08 mm wide and 0.09 mm apart, *94 ohm*. Vias 0.33/0.15 mm, filled and plated over, so they may sit in pads |
 | Fab | [JLCPCB's JLC12161H-2313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-bga-12layer`, made for this board from JLCPCB's published limits (Q-56) |
 | Checks (2026-12-26) | ERC 0 errors. DRC 0 errors, 2 warnings (J3's own silkscreen at the board's edge). Its 26 labels are 0.8 mm high and eight have no room for more, so the order asks for JLCPCB's finer printing. Every net is connected, schematic parity is clean. `fab.py verify` and `check` pass |
 | kicad-physics, [records](main-board.physics) | Input loops of the seven converters 0.4 to 2.0 nH. With copper at 60 °C the FPGA's core supply loses 14 mV at 2.5 A and the memory's 1.1 V 29 mV; all fourteen supplies are inside their limits, among them [the thermal core's](#the-thermal-cores-33-v). Camera and screen pairs *94 to 97 ohm*, *89* in the fan-outs; JLCPCB's calculator, which counts the etched shape of a line, gives 4 to 6 % more. Of 4.4 m of tracks 5% have no plane under them, all of it at vias and pads; no gap is crossed. Heat: see [Before it is ordered](#before-it-is-ordered) |
-| `padheat.py`, [record](main-board.pads) | The board in the goggle on the hottest day, with its soft pads, each part against what its maker allows. Four parts stand up to *7 °C* above that until the housing touches three more converters: [further down](#before-it-is-ordered) |
+| `padheat.py`, [record](main-board.pads) | The board in the goggle on the hottest day, with its soft pads, each part against what its maker allows. All stay below it since the housing touches six converters and not three: [further down](#before-it-is-ordered) |
 | `membus.py`, [record](main-board.membus) | The memory lines carry 2.5 Gbit/s even with the worst bits and chips: [further down](#the-memory-lines-at-full-speed) |
 | kicad-spice, [records](main-board.spice) | The supplies come up and go down in the order the FPGA and the memory ask for, with typical and with longest delays. The thermal core's 3.3 V is up in 0.55 ms and stays above 3.3 V at J8 while the core's shutter moves. Both screen boards' stores fill while +5V3 rises. Our own stand-in models, not TI's |
 | kicad-assembly, [drawings](assembly) | Both sides on A2 pages, and the pick list: 235 parts |
-| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,803 vias are listed as filled and capped. One warning stays: no part has an LCSC number, which counts only if JLCPCB fits the parts too. Not committed |
+| kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. All 1,836 vias are listed as filled and capped. One warning stays: no part has an LCSC number, which counts only if JLCPCB fits the parts too. Not committed |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -193,15 +195,12 @@ when writing and *166 ps* when reading. The strobes swing by *651 mV* and the cl
 - **The fab's engineers should look at** the 0.15 mm holes in a 1.6 mm board and at the 0.08 mm lines (Q-56). JLCPCB's [limits](https://jlcpcb.com/capabilities/pcb-capabilities) name such holes for boards of many layers, but say nothing of how deep they may be. It makes such lines
   [only in the fan-out of a BGA](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages), and that is where they are, but for eight places between the contacts of J6 and J7, 0.24 mm long each. The layers and copper weights are its own,
   read from its calculator on 2026-12-25.
-- **A seventh screw** at (-43.4, 5.0) will hold the left end, which stands free and [bends far in a fall](../../docs/toughness.md#a-fall-and-what-is-inside) (D-117). It comes with the model's next version; no track, via or part stands within
-  3.2 mm of the place.
 - **Order the precision impedance test.** The free one [only checks ±20 %](https://jlcpcb.com/help/article/multi-layer-pcb-standard-laminated-structures), and the lines to the cameras, the screens and the memory need ±10 %.
 - **The core's current is a guess** until the gateware has been through Efinity's power tool (Q-57).
-- **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2, U7, U9 and U11 lie against the housing with
-  soft pads (6.2 W/mK; 0.7 mm on U1 and U2, 0.75 mm on the others). On the hottest day the housing stands at 74 °C, and the board is warmer still: *103 °C* at U6, where we allow 105. Four parts that are made for
-  85 °C come out above that, J7 at *92 °C*, J2 at *89*, U20 at *88* and U3 by a hair. [`padheat.py`](../tools/padheat.py) works that out, with the heat flowing both ways through each padded chip. Pads on U6, U10
-  and U12 too bring the hottest place to *87 °C* and those four to *82 °C* or below, so the model's next version gets them (Q-60). It also gets thicker, softer ones on U1 and U2:
-  a chip that its maker delivers low might [not touch today's](../../docs/mechanical.md#how-the-soft-pads-are-squeezed), and with all of them low U6 would come to *118 °C* (D-119). Nothing under those
+- **Heat**: at full load on the bench the board needs a small fan. In the goggle U1, U2 and the six converters U6, U7, U9 to U12 lie against the housing with
+  soft pads ([which](../../docs/mechanical.md#how-the-soft-pads-are-squeezed), D-119). On the hottest day the housing stands at 74 °C, and the board is warmer still: *87 °C* at its hottest converter, where we allow 105. The parts that are made for
+  85 °C, J2, J7, U3 and U20 among them, stay at *82 °C* or below. [`padheat.py`](../tools/padheat.py) works that out, with the heat flowing both ways through each padded chip. Without the pads on U6, U10
+  and U12, as in the model's v0.14, U6 would have *103 °C* and J7 *92* (Q-60). Nothing under those
   faces may get taller: 2.1 mm over U1, 1.8 mm over U2, 2.35 mm over the converters.
 - **The memory bus is off Efinix's guide in its line widths.** It works [in our own calculation](#the-memory-lines-at-full-speed). Repeat
   that with the makers' models before an order (Q-58). Efinix keeps its own [in the support centre](https://www.efinixinc.com/docs/titanium-interfaces-ug-v8.0.pdf), which needs a free account, as Efinity does.

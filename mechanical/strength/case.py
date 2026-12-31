@@ -2,7 +2,7 @@
 """What do goggle and battery pack feel when their case falls 26 times from 1.22 m, and how is the foam in it cut?
 
     python3 mechanical/strength/case.py                    # case.json and case-foam.pdf beside this file, docs/assets/img/case.svg and docs/viewer/case-foam.glb; a minute
-    python3 mechanical/strength/case.py --next OTHER.glb   # the numbers alone, for the 3D file of the model's next version
+    python3 mechanical/strength/case.py --before OLDER.glb # the numbers alone, for the 3D file of the version before
     python3 mechanical/strength/case.py --test             # the foam and the fall against measured curves, and against sums that can be done by hand
 
 case-foam.pdf is the pattern: every sheet of foam at its true size, to print on letter paper and to cut after. case-foam.glb is the foam in 3D: `node mechanical/views/draw.mjs --case` draws goggle and
@@ -29,6 +29,7 @@ from scipy import ndimage, signal
 from scipy.spatial import ConvexHull
 
 import water
+from layout import BEFORE, NOW  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -41,9 +42,9 @@ BACK = 0.3                              # guess: a stiff case springs back from 
 CASE = {"name": "Nanuk T20", "inside": (274, 180, 229), "base": 184, "kg": 1.9}                  # mm across, front to back, up; the lid begins at "base". Its weight with the foam
 SHEETS = (0, 25, 51, 76, 102, 127, 152, 178, 229)                                                # seven sheets of one inch in the base; two more, glued together, in the lid
 # Grams, and the centre of mass: x to the wearer's left, ahead of the eye, up. From strength.weight()
-WEIGHS = {"today": {"goggle": (445.3, (1.6, 66.1, 4.6)), "pack": (419.0, (-2.9, -222.1, 44.3))},
-          "next": {"goggle": (449.1, (1.7, 65.9, 4.4)), "pack": (437.4, (-2.9, -222.1, 44.2))}}
-PODS = 118                              # g of these are the two pods. Their carrier holds them to the rest
+WEIGHS = {BEFORE: {"goggle": (445.3, (1.6, 66.1, 4.6)), "pack": (419.0, (-2.9, -222.1, 44.3))},
+          NOW: {"goggle": (449.5, (1.7, 66.0, 4.3)), "pack": (437.5, (-2.9, -222.1, 44.2))}}
+PODS = 119                              # g of these are the two pods. Their carrier holds them to the rest
 MOUNT = ("Mount bridge", "Dovetail", "Shoe screw", "Socket chamber", "Battery socket", "Battery plug", "Ring nut of the battery")                   # and these stand on the mount's foot
 SOFT = ("Lens flap", "Near lens", "Key")                                                         # the foam doesn't press on these
 PLUGS = ("Battery plug", "Battery cable")                                                        # and these are pulled out before the goggle goes in. The 3D file has them, which is a little worse
@@ -85,7 +86,7 @@ STEPS = 2000
 # ---------------------------------------------------------------- what the two bear
 CORE = (250, 1.5), (500, 0.8), (1500, 0.5)                                                       # g and ms: the thermal core's maker tests it with these
 CELLS = ((150, 6),)                                                                              # and battery cells have to bear this by the UN's rule 38.3
-METAL = {"today": 802, "next": 795}                                                              # g on the pods: the metal of their carrier stretches for good, from strength.py
+METAL = {BEFORE: 802, NOW: 808}                                                                  # g on the pods: the metal of their carrier stretches for good, from strength.py
 LOADS = {"Pod carrier": 500, "Mount bridge": 75}                                                 # g that the loads in tight.json stand for
 SWINGS = np.geomspace(100, 5000, 40)
 
@@ -468,7 +469,7 @@ def draw(found, at, foam_at):
 def main(*args):
     if args == ("--test",):
         return test()
-    when, path = ("next", pathlib.Path(args[1])) if args[:1] == ("--next",) else ("today", ROOT / "docs/viewer/goggle.glb")
+    when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     bodies, record, (carrier, mount) = [Body(path, name, when) for name in LIES], HERE / "case.json", bears(when)
     at, part, foam_at = pack_up(bodies)
     found, out = columns(bodies, at, part, foam_at), {"case": CASE["name"], "falls": len(ways()), "from m": FALL}
@@ -497,8 +498,8 @@ def main(*args):
     print("Hardest jolts of goggle and pack, g, and the least room, mm:", *(f"    {name}: {value}" for name, value in out["what it turns on"].items()), sep="\n")
     kept = json.loads(record.read_text()) if record.exists() else {}
     kept[when] = out
-    record.write_text(json.dumps({v: kept[v] for v in ("today", "next") if v in kept}, indent=1) + "\n", encoding="utf-8")
-    if when == "today":
+    record.write_text(json.dumps({v: kept[v] for v in (BEFORE, NOW) if v in kept}, indent=1) + "\n", encoding="utf-8")
+    if when == NOW:
         draw(out, at, foam_at)
         pattern()
         scene()

@@ -10,7 +10,7 @@ Steady state: the temperature of the board's copper once it has stopped changing
 | Picture at 40 % average, full brightness, still air at 40 C, no pad | 40 | 0.27 | 68.7 | 28.7 | U2 on F.Cu | ok |
 | All-white picture without end, soft pads on the back to a pod at 64 C | 64 | 0.539 | 81.4 | 17.4 | U3 on F.Cu | ok |
 
-No heat case has moved since the record of 2026-12-26 09:29 UTC (the board file has changed since).
+No heat case has moved since the record of 2026-12-26 10:37 UTC (the board file has changed since).
 
 ## All-white picture at full brightness without end, still air at 40 C, no pad
 
@@ -24,13 +24,13 @@ No heat case has moved since the record of 2026-12-26 09:29 UTC (the board file 
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 87.7 °C, 47.7 K over the air, on F.Cu at (154.5, 110.1) mm, by `U3:4` |
 | Heat leaves by | the top face 0.271 W, the bottom face 0.269 W |
-| Grid | 0.3 mm, 81075 nodes; on a 0.6 mm grid the hottest point is at 87.1 °C (-1.3 % of the rise) |
+| Grid | 0.3 mm, 81074 nodes; on a 0.6 mm grid the hottest point is at 87.1 °C (-1.3 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
 | `U3` | 0.16 | 84.7 | 87.7 |
 | `L2` | 0.03 | 81.5 | 82.9 |
-| `U4` | 0.13 | 79.7 | 81.1 |
+| `U4` | 0.13 | 79.8 | 81.2 |
 | `U7` | 0.13 | 83.4 | 85.5 |
 | `U2` | 0.04 | 80.9 | 86.1 |
 | `L1` | 0.01 | 79.6 | 80.0 |
@@ -73,7 +73,7 @@ No heat case has moved since the record of 2026-12-26 09:29 UTC (the board file 
 | Air | 40 °C; the top face loses 8 W/(m² K) to it and the bottom face 8 |
 | Hottest copper | 68.7 °C, 28.7 K over the air, on F.Cu at (147.0, 114.0) mm, by `U2:6` |
 | Heat leaves by | the top face 0.135 W, the bottom face 0.135 W |
-| Grid | 0.3 mm, 81075 nodes; on a 0.6 mm grid the hottest point is at 66.9 °C (-6.2 % of the rise) |
+| Grid | 0.3 mm, 81074 nodes; on a 0.6 mm grid the hottest point is at 66.9 °C (-6.2 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
@@ -112,13 +112,13 @@ No heat case has moved since the record of 2026-12-26 09:29 UTC (the board file 
 | Air | 64 °C; the top face loses 8 W/(m² K) to it and the bottom face 100 |
 | Hottest copper | 81.4 °C, 17.4 K over the air, on F.Cu at (154.5, 110.1) mm, by `U3:4` |
 | Heat leaves by | the top face 0.0435 W, the bottom face 0.496 W |
-| Grid | 0.3 mm, 81075 nodes; on a 0.6 mm grid the hottest point is at 80.9 °C (-2.9 % of the rise) |
+| Grid | 0.3 mm, 81074 nodes; on a 0.6 mm grid the hottest point is at 80.9 °C (-2.9 % of the rise) |
 
 | Heat from | W | Its pads (°C) | Hottest of them (°C) |
 |---|---|---|---|
 | `U3` | 0.16 | 78.4 | 81.4 |
 | `L2` | 0.03 | 75.2 | 76.8 |
-| `U4` | 0.13 | 76.0 | 77.4 |
+| `U4` | 0.13 | 76.1 | 77.4 |
 | `U7` | 0.13 | 76.3 | 78.4 |
 | `U2` | 0.04 | 74.9 | 80.2 |
 | `L1` | 0.01 | 73.3 | 73.8 |
@@ -140,7 +140,7 @@ No heat case has moved since the record of 2026-12-26 09:29 UTC (the board file 
 | `U2` | 80.2 |
 | `U7` | 78.3 |
 | `C23` | 77.4 |
-| `U4` | 77.3 |
+| `U4` | 77.4 |
 | `R23` | 76.8 |
 | `C21` | 76.5 |
 | `L2` | 76.2 |
@@ -166,11 +166,11 @@ No heat case has moved since the record of 2026-12-26 09:29 UTC (the board file 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `a6cd9faf6c06ca94d6563e1eadec3a38936bfe87ad5237723c3a098c02e8bb5f` |
-| Board commit | `9dec3443f7b126baea604df6a7cef9fbcd072ec6`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069` |
+| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
 | Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Solver | built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy) |
 | Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-26 10:37:29 UTC |
+| Run at | 2026-12-26 13:26:06 UTC |
