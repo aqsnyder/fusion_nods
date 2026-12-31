@@ -119,7 +119,8 @@ An eyepiece also works backwards. When the sun stands within *36 to 40°* of its
 - **What is left is the light itself.** Behind window glass and under a lamp like the sun, [OLEDs](https://pubs.rsc.org/en/content/articlehtml/2019/ra/c9ra09730a) showed almost no change after 150 hours and clear damage after 300. So a minute does no
   harm. But a goggle that lies on the same windowsill for some days gets a line across its screens, and it stays.
 - **On the helmet little gets in.** Flipped up, the eyepieces look ahead and 50° down. Only a low sun finds them, when the head is raised.
-- **By day two caps close them** (D-133), as [others](https://skdtac.com/rtk-nv-cover-ocular) are pressed onto an AN/PVS-31A.
+- **By day two caps close them** (D-133), as [others](https://skdtac.com/rtk-nv-cover-ocular) are pressed onto an AN/PVS-31A. They are [printed](try-on.md#what-to-print) of black TPU, drawn round the eyecups by the same program as the printed goggle. A bead of 0.4 mm snaps in behind
+  the eyecup's widest ring, *3 to 7 N* on the tab pull it off, and a cord keeps the pair together. Four grooves let the air out and in: without them pulling a cap off would suck at the eyepiece.
 
 {: .guess }
 How much infrared light, nearly half of what the sun sends, gets to the screen isn't known, because the films aren't made for it. If it is as large a share as of the visible light, the spot gets *17 °C* warmer instead of 13 (Q-105).

@@ -23,7 +23,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | What | Level | Source | What the design does | State |
 |---|---|---|---|---|
 | Water (ENV-2) | 20 m for 2 hours, fresh or salt, plug in or out | AN/PVS-31A; [method 512.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-512.6-Immersion.pdf) | An O-ring in every joint, a window before every camera | Metal simulated: holds 2.4 times that load or more. Seals calculated: [good in the next version](#how-hard-the-seals-are-squeezed). Battery socket, and its contacts in salt water: [open](#what-falls-short) |
-| Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. Sapphire and a diamond-like coat outside, flaps to close | Estimated |
+| Dust and sand (ENV-3) | 10.6 g/m³ at 8.9 m/s for 12 h; sand at 18 to 29 m/s | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf) | The same seals. In the next version a rubber lip before the focus thread and a wire cloth before the battery's valve. Sapphire before the cameras | Calculated: [below](#in-dust-and-sand). The focus of today's model, and the thermal window, [fall short](#what-falls-short) |
 | Aircraft's hold (ENV-4) | 12,192 m, reached within 15 s; works at 4,572 m | [Method 500.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-500.6-Low-Pressure-Altitude.pdf) | Goggle and pods keep their inside pressure, 82 kPa outwards. The pack lets it out through its valve | Simulated: metal 3.1 times or more. The front of each eyepiece [falls short](#what-falls-short) |
 | Heat (ENV-1, 5) | Works at 49 °C, stored at 71 °C | [Method 501.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-501.7-High-Temperature.pdf), climate A1 | The whole outside is the heat sink | Simulated: [below](#cold-and-heat) |
 | Sun (ENV-14) | 1,120 W/m² at 47 °C | Method 505.7, climate A1 ([how](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf)) | The metal spreads the heat, caps close the eyepieces, and what gets too hot goes dark by itself | Simulated: [below](#in-the-sun) |
@@ -151,6 +151,31 @@ Nitrogen is no longer needed. The air of a room that is shut in with the bags ho
 
 **When to change the bags:** every two months, in the tropics every three weeks, and whenever a cover has been off. Weigh the old one: if it has gained more than a twelfth of its weight, change the next one sooner. That is worth more than this sum,
 because others who [compared such sums with trials](https://core.ac.uk/download/357338036.pdf) found them right only to a factor of two or three. A trial with the empty, closed metal comes first (Q-106).
+
+## In dust and sand
+
+What keeps water out keeps dust out too. But sand also meets what moves outside the seals, and the windows. In the test (ENV-3) it is 0.15 to 0.85 mm thick and flies at 18 to 29 m/s, 90 minutes on each side. A [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-sand) moves
+each part of the 3D file along its way and looks for the thickest grain that gets in beside it. A gap that stays narrow never sees sand, and a wide one lets it fall out again. What jams is a gap that opens, takes a grain in and closes.
+
+![Grains of sand at the slit behind an eyepiece's focus ring, today and in the next version](assets/img/sand.svg)
+
+*Found on 2026-12-27: as drawn today, sand stops the eyepieces.* Behind the ring that one turns to focus is a slit. It is *1.5 mm* wide for a far-sighted eye and closes on the way to a near-sighted one. One grain of 0.3 mm in it bears *21 N*, and an ordinary turn presses on it with *15*.
+Turned harder, the ring crushes it, and the splinters go into the thread.
+
+In the next version (D-138) the soft eyecup is the ring that one turns. It reaches back over the metal one like a sleeve, 9 mm wide and with grooves for gloved fingers, and ends in a lip that lies on the pod at every setting. No grain gets in.
+
+| What else it meets | What happens |
+|---|---|
+| The slide of the eyepieces | The pins fill their holes to *0.01 mm*. Between a pod and the carrier above it are *0.3 mm*, so a grain can wedge there: slide back, rinse. Ten years of sliding take *1 to 3 µm* off the holes, with coarse sand always in them *13 to 38*. Their coat is 25 thick |
+| The lens flaps | *0.04 mm* of play on their screw, elsewhere *0.6 mm* and more to the next part. Nothing jams |
+| The three buttons | Sand falls out of the ring of air round each key, *1.1 mm* wide. Mud that dries in it can hold a key down: rinse it. After ten seconds the goggle says KEY STUCK and leaves that key out |
+| The battery's valve | Today grains of *0.8 mm* get to its rubber lip, and one under it would let water in. In the next version a wire cloth with openings of *0.1 mm* lies before it |
+| Sapphire: the windows of the cameras and the flood lights | Harder than sand. Fine sand at [six times the speed](https://telaztec.com/wp-content/uploads/2023/04/SPIE_7302-0J_Sapph-ARMs_WD2009a.pdf) left it clear to the eye |
+| Germanium: the thermal window | As brittle as glass and softer than sand, under a thin hard coat. If it fares like glass, it still lets *94 to 81 %* of the light through after 90 minutes of sand as nature blows it, *69 to 28 %* beside vehicles and *48 to 8 %* under a helicopter. There a minute takes *1 to 3 %* |
+| Plastic: the lens of the spot light | Goes dull first. A new one costs [$2.32](https://www.digikey.com/en/products/detail/carclo-technical-plastics/10412/2641658) |
+
+**While sand blows,** a piece of a freezer bag goes over the thermal nose, pulled flat and held by a rubber band. Polyethylene of 0.06 mm lets [79 %](https://www.mdpi.com/1996-1073/15/22/8340) of the heat's light through, and the test's largest grain brings *a tenth to a fifth* of the work that tears it.
+The lens flaps lie back, because the near lens in one of them is of plastic. The US Army does the same: in dust and sand its older goggles get a [window that may be scratched](https://ia601500.us.archive.org/28/items/MManuals/UsArmyTm11-5855-262-10-2NightVisionGoggles2000.pdf) before the lens, and nobody holds them into the wind.
 
 ## Strength
 
@@ -358,7 +383,7 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 | **A soft pad that doesn't touch.** A chip may come *0.26 mm* lower than the model draws it and the sheet *0.1 mm* thinner, but the main board's pads are squeezed by only 0.3 mm | At the worst the board's warmest place would reach *118 °C* on the hottest day | Softer, thicker pads with more room, in the next version ([how they are squeezed](mechanical.md#how-the-soft-pads-are-squeezed), D-119) |
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze and *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches it off at 75 °C (D-109); the cells' maker stops at [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The line warns from 60 °C on, BATTERY HOT. Then the goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
-| **The sun in an open eyepiece** ages the screen: after some days with the sun on them [a line stays in the picture](display-optics.md#the-sun-in-an-eyepiece) | It gets no worse at night, and nothing breaks | Two soft caps for the day, drawn with the model's next version (D-133). Until then the goggle lies with its eyepieces down |
+| **The sun in an open eyepiece** ages the screen: after some days with the sun on them [a line stays in the picture](display-optics.md#the-sun-in-an-eyepiece) | It gets no worse at night, and nothing breaks | Two soft caps for the day, [printed](try-on.md#what-to-print) of TPU (D-133), or the goggle lies with its eyepieces down |
 | **A fall on concrete** without the case tears off the screws under the pod carrier, in the worst direction from *0.2 m* on. In the next version [the carrier bends instead](#what-gives-in-a-fall) | The goggle loses its eyepieces, or needs a spare part | Stronger screws in the next version (D-126), and a spare carrier in the case (ENV-9) |
 | **The battery's cells can slide lengthwise** by *2 mm*, against the edge of the battery board | In a hard fall a crushed board or a shorted cell | Ledges, foam and silicone in the model's next version ([above](#a-fall-and-what-is-inside)). No pack is built before |
 | **A battery cell that fails.** Its gas would tear the lid off today's case, and the cell beside it would get too hot | The lid flies off behind the head, and the pack burns. Rare, but nothing else here is as dangerous | Plates that blow out, paper between the cells and necks in their strips in the next version, then a pack that is made to fail (D-131, Q-104). [What to do then](power.md#if-a-cell-fails). No pack is built before |
@@ -366,6 +391,8 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 | **Three boards bend far in a hard fall,** and the battery board carries four large ceramic capacitors | The chips bear it a few dozen times, those capacitors perhaps not once | More screws, soft strips and shorter capacitors (D-117), in the next version |
 | **Seals that may not seal.** Keys, cable boots, the caps over the windows and the charging socket, two O-rings [without a whole wall](#do-the-rings-touch-all-the-way-round), and any O-ring with all sizes at their worst | As drawn today the goggle would not pass its leak test | New grooves, walls, beads, caps and threads before any metal is cut ([how hard they are squeezed](#how-hard-the-seals-are-squeezed), D-120, D-122, D-129) |
 | **The battery pack's contacts in salt water.** With the plug out, 8.4 V stand open to the water: in the pack's socket, or at the loose end of the cable | *3 to 15 mA* flow through sea water from contact to contact. *Within minutes* that takes the gold off the plus contact, and within the two hours of ENV-2 a good part of its brass. In fresh water it is a hundredth | A [soft cap](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) on a cord for each open end, by the plug's own maker (D-130). They are tight at 2 m, not at 20, but behind them only a film of water is left. They have to be on before it gets wet |
+| **Sand stops the eyepieces.** As drawn today, grains fall into the slit behind each focus ring | A near-sighted eye gets no sharp picture until the slit has been rinsed. Forced, the thread wears | The eyecup as focus ring, with a lip over the slit, in the next version ([above](#in-dust-and-sand), D-138). Tried at home with the first pod (Q-108) |
+| **Blowing sand frosts the thermal window,** the dearest one ([£1,388](https://edmundoptics.co.uk/p/25mm-dia-x-3mm-thick-8-12mum-ar-coated-dlc-coated-ge-window/42393)). What its coat does against that, nobody has measured | Under a helicopter *1 to 3 %* of its light a minute | A piece of a freezer bag over it for as long as sand blows ([above](#in-dust-and-sand)). It comes out with its ring |
 | **Damp creeps in through the rubber.** With today's rings the goggle would fog inside in the cold, one to two weeks after it was closed | Nothing breaks, but it can't be used in the cold until it has been opened | Rings of EPDM, a bead at the buttons and bags of drying agent in the next version ([above](#does-it-fog-inside), D-135) |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
@@ -379,19 +406,21 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
    2 hours at 20 m.*
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out. Then 24 hours of salt fog and 24 of drying, twice (ENV-7). After that every screw, cap and ring
    has to come out with hand tools.
-3. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, with fresh bags of drying agent, looking for fog on the windows.
+3. **Sand,** at home, on the first pod's metal before its lenses go in, and on the three buttons (Q-108). Then the leak test again.
+4. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, with fresh bags of drying agent, looking for fog on the windows.
    And a clear summer noon in the open, heater off and on, against the [table for the sun](#in-the-sun).
-4. **Falls.** First the [printed goggle](try-on.md) in the case, 26 from 1.22 m, with a shock sensor in it (Q-107). Then the metal one, with a steel dummy in place of the thermal core and dead boards: the same 26, some from 1.5 m without the case, and the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
+5. **Falls.** First the [printed goggle](try-on.md) in the case, 26 from 1.22 m, with a shock sensor in it (Q-107). Then the metal one, with a steel dummy in place of the thermal core and dead boards: the same 26, some from 1.5 m without the case, and the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
    really is, and after each one the largest capacitors of every board are measured.
-5. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
-6. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
-7. **The finished goggle with the Boson 320** through steps 1 to 3.
-8. Only then the Boson+.
+6. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
+7. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
+8. **The finished goggle with the Boson 320** through steps 1, 2 and 4.
+9. Only then the Boson+.
 
 ## Care
 
 - After salt water: rinse the closed goggle in fresh water, plug in, then let it dry before opening anything. An open battery plug without its cap comes first, because [it is live](#what-falls-short). Once dry, wipe the eyepieces' threads and the pins on which they slide, and
-  grease them anew.
+  grease them anew. From the next version on pull the soft eyecups off before you rinse: their lip keeps sand out, but it also holds back salt water that has crept in behind it.
+- After dust and sand: rinse first, wipe after. A dry cloth drags the grains over the windows. Then wipe the pins on which the eyepieces slide and grease them anew. Open caps, battery and covers only when all of it is clean, because one grain under an O-ring is a leak.
 - Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with fresh bags of drying agent and test it through the port. Bags are changed [every two months](#does-it-fog-inside), in the tropics every three weeks.
 - Wipe gun oil and fuel off at once. From the next version on its rings are of a rubber that swells in them.

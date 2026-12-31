@@ -121,6 +121,21 @@
    "supports": false
   },
   {
+   "file": "day-cap.stl",
+   "name": "Cap for an eyepiece by day",
+   "copies": 2,
+   "of": "TPU",
+   "size": [
+    48,
+    61,
+    13
+   ],
+   "cm3": 4.9,
+   "g": 5.9,
+   "nickels": 0,
+   "supports": false
+  },
+  {
    "file": "flap-hole.stl",
    "name": "Flap with the 1.5 mm hole",
    "copies": 1,

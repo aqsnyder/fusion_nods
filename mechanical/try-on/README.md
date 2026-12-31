@@ -29,6 +29,7 @@ If a number in one of the page's two tables has changed, copy the table that the
 - **From the goggle's 3D file.** Each piece is a few of the goggle's own parts in one, with every hollow filled that the outside reaches only through openings under 5 mm. So the outside is the real one, and nothing has to be drawn twice.
 - **Filled in steps of half a millimetre.** In deep corners, round the camera barrels for example, small steps show. They stand inside the real outline.
 - **Carrier and eyecups** are the goggle's own parts as they are. The flaps have a longer barrel, which fills the place of their spring, and a bore for an M3 screw. The shoe's four holes are countersunk.
+- **The caps for the day** are no part of the goggle's model. They are drawn round the eyecup that the 3D file has, so a new eyecup gets new caps, and the real goggle takes the same ones (D-133). `HOOKS` in `tryon.py` is how far their bead reaches behind the eyecup's widest ring.
 - **The lens snout is cut flat below,** 1.75 mm, so that the head stands on its underside while it prints.
 - **A small rib under the spot light** is not in the goggle either. Without it the light's barrel would begin in mid-air.
 - **The nickels' slots** are 0.6 mm wider than a coin. Screw holes are 2.2 mm for M2.5 and 2.6 mm for M3, which cut their own thread, and end at least 0.5 mm beyond the screw's tip.

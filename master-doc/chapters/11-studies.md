@@ -59,7 +59,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.4 times ([chapter 8](#c-08)).
 - **Vibration:** the goggle first rings at 140 Hz, its boards from 1,080 Hz up. In a truck the thermal core gets less than a third of what it allows.
 - **Falls:** how far the circuit boards bend on bare concrete, and how hard a goggle is stopped in its case ([chapter 8](#c-08)).
-- **Seals:** the squeeze on each, and the damp it lets in ([chapter 8](#c-08)).
+- **Seals:** the squeeze on each, what damp and sand do there ([chapter 8](#c-08)).
 - **Screws, rings, buttons:** whether each of 74 screws clamps and holds what hangs on it, each threaded ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
 - **Heat:** screens 24.6 °C above still air, in full sun 43.
 - **A battery cell that fails:** pressure and heat in its case ([chapter 8](#c-08)).

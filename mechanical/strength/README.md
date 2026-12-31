@@ -23,6 +23,7 @@ python3 mechanical/strength/rings.py                                 # does ever
 ~/fem/bin/python mechanical/strength/cutters.py                      # do drills, mills and taps get to every face and thread of the metal parts: "The cutters" below
 ~/fem/bin/python mechanical/strength/keys.py                         # do the three buttons click at every size of their parts, in the cold and under water: "The buttons" below
 ~/fem/bin/python mechanical/strength/slide.py                        # do the eyepieces slide on their pins, and how far does the picture tilt on the way: "The slide" below
+~/fem/bin/python mechanical/strength/sand.py                         # what sand jams, and what it does to the windows: "The sand" below
 ```
 
 `strength.py`, `tight.py`, `bend.py` and `vibration.py` read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
@@ -192,13 +193,13 @@ What the numbers turn on, at any temperature and with both ways to stop, today's
 | | Goggle, g | Pack, g | Room, mm |
 |---|---|---|---|
 | As it should be | *170, 166* | *196, 202* | *4.1, 4.6* |
-| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 162* | *197, 202* | *4.0, 4.0* |
+| Without the cable's plugs. The 3D file has them, in the case they are pulled out | *165, 161* | *197, 202* | *4.0, 4.0* |
 | Foam a fifth harder | *175, 172* | *210, 212* | *5.6, 6.0* |
-| A fifth softer | *178, 173* | *218, 226* | *2.5, 2.7* |
-| 2 mm of play all round | *171, 168* | *199, 204* | *2.1, 2.6* |
-| Every hole cut 2 mm wider | *176, 172* | *234, 243* | *2.1, 2.7* |
+| A fifth softer | *178, 172* | *218, 226* | *2.5, 2.7* |
+| 2 mm of play all round | *171, 167* | *199, 204* | *2.1, 2.6* |
+| Every hole cut 2 mm wider | *176, 171* | *234, 243* | *2.1, 2.7* |
 | Every hole cut 2 mm narrower | *180, 177* | *196, 198* | *5.1, 5.4* |
-| Foam all round, against both everywhere | *417, 416* | *427, 426* | *9.7, 8.8* |
+| Foam all round, against both everywhere | *417, 415* | *427, 427* | *9.7, 8.8* |
 
 When goggle or pack change their shape, the holes are drawn again by three rules. Where foam is to hold, the cut lies up to 3 mm inside the outline, everywhere else 20 mm away. What stops a body stands at the height of its centre of mass, or it turns over: with the pack one sheet higher it leant by *72°* in the heat. And
 the foam that holds is 30 mm thick or more, because a thinner wall is squeezed flat.
@@ -528,6 +529,47 @@ Half of the eyepieces stay below the first number, nine of ten below the second,
 Tried and dropped: finer sizes alone. With every one of them within 0.01 mm *9 of 400* eyepieces still jam on two round holes. A slot for the front pin in place of the rear one: then neither the weight nor the screw keeps the picture level. And with round holes the screw must not be tightened while
 the glue sets: *77 of 400* eyepieces would be stuck, because it draws the pins together by more than the play in the rear hole.
 
+## The sand
+
+`sand.py`, ten seconds, asks what dust and sand do outside the seals (ENV-3, D-138). A gap that stays narrower than a grain never sees one, and a gap that is always wider lets it fall out again. What jams is a gap that opens, takes a grain in and closes. So the program moves each part along its way
+in the 3D file and looks for the thickest grain that gets in. Then it counts the sand that the test blows at each window. It writes `sand.json`, and with `--next OTHER.glb` `docs/assets/img/sand.svg`. `--test` holds it against ten sums by hand.
+What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#in-dust-and-sand).
+
+| | |
+|---|---|
+| The test | [Method 510.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-510.7-Sand-and-Dust.pdf). Sand of 0.15 to 0.85 mm, nine tenths of it below 0.6, at 18 m/s and in gusts at 29, 90 minutes on each side. A cubic metre of air holds 0.18 g of it in nature, 1.1 beside vehicles, 2.2 under a helicopter |
+| A grain's way | Flat cuts through the axis, one every 15° round an eyepiece. The grain is a ball, so its middle stays half its thickness away from everything. The thickest one whose way from outside to inside is still in one piece gets in |
+| What a grain bears | Silica sand of 2 mm breaks at [37.5 MPa](https://nottingham-repository.worktribe.com/OutputFile/982424), that is 167 N. A thinner grain is stronger, by *its thickness to the power -0.9*: 0.3 mm bears *21 N* |
+| What a hand presses with | A knob should ask for [3.3 N](https://hfcc.dot.gov/publications/docs/GeneralGuidance/zz_FAA_GeneralGuidanceDoc_Chapter_06_Section_04.html) at its edge at most. The greased thread, 0.75 mm a turn and a friction of *0.2*, makes *15 N* along the axis of it |
+| Glass in the wind | Mirrors in a wind channel at 20 m/s lost [0.6 %](https://elib.dlr.de/136735/1/2020%20Wiesinger%20Sandstorm%20erosion%20on%20solar%20reflectors.pdf) of their light to 0.073 g/cm² of this sand, and it passes their face twice. Taken as going on *in step with the sand*, and with *the speed to the power 1.6*: the chip that a grain knocks out of glass grows with [the power 2.37](https://elib.dlr.de/120298/1/Assessment%20of%20Sandstorms%20final.pdf), its face with two thirds of that |
+| Germanium | *Counted as glass.* It is [as brittle](https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20160012342.pdf) and softer than quartz. Its diamond-like coat bears [5,000 wipes with sand slurry](https://www.edmundoptics.com/p/25mm-dia-x-3mm-thick-8-12mum-ar-coated-dlc-coated-ge-window/42393/); what it does against flying grains nobody says. The thermal camera hardly notices the smallest chips, which do most to a mirror, so this is on the safe side |
+| Sapphire | Quartz of 0.15 mm at [168 m/s](https://telaztec.com/wp-content/uploads/2023/04/SPIE_7302-0J_Sapph-ARMs_WD2009a.pdf), 0.01 and 0.03 g/cm² of it, left it clear to the eye, with single marks under the microscope. How hard a round grain hits, beside [what starts a crack](https://scispace.com/pdf/indentation-of-ceramics-with-spheres-a-century-after-hertz-2szox8gto3.pdf) under it, goes with *its size times its speed to the power 1.2*. In mm and m/s that was 59 there. Here it is *48* at the most, *17* as a rule |
+| A film before the window | Polyethylene of 0.06 mm lets [79 %](https://www.mdpi.com/1996-1073/15/22/8340) of the light from 7 to 14 µm through, tears at 24 MPa and stretches to 8.6 times its length. Flying grains stretch it faster, so *by less than half as much*. The test's largest grain at 29 m/s then brings *a tenth to a fifth* of the work that tears the piece under it |
+| Sliding | Hard anodise on hard anodise loses *2.0 to 5.8* thousandths of a cubic millimetre for each newton and metre with [grains of 0.19 mm](https://etd.auburn.edu/handle/10415/4390) between, *0.03 to 0.4* without. That is worked out from the weights lost there, right only to within *a factor of three*, because two distances are named. 8 N on an eyepiece's rear pin, 3 mm out and back every day for ten years |
+
+| | Today | In the next version |
+|---|---|---|
+| Thickest grain that gets to the focus thread at -4, -3, -2, -1, 0, +1, +2 dioptres | *0.07, 0.29, 0.52, 0.75, 0.98, 1.22, 1.45 mm* | none |
+| One grain of 0.3, 0.6, 0.85 mm in there stops the eyepiece at | *-3.0, -1.7, -0.6 dioptres* | |
+| At the ring's edge it takes, to crush one of 0.15, 0.3, 0.6, 0.85 mm | *2.1, 4.6, 9.7, 14 N* | |
+| The rubber lip reaches over the pod's collar by, at -4 and at +2 dioptres | | *1.7 and 0.3 mm* |
+| It presses on it with, and the wind at 29 m/s gets under it with | | *2.1 and 0.5 kPa* |
+| On the slide: pod to its pins, pod to the carrier above it | *0.00, 0.30 mm* | *0.01, 0.30 mm* |
+| Lens flaps to their screw, to the housing, to the spot light's barrel | *0.03, 0.52, 0.79 mm* | *0.04, 0.61, 0.73 mm* |
+| The ring of air round each button's key is wide, deep | *1.08, 2.5 mm* | *1.10, 2.3 mm* |
+| Dried mud in it (*0.05 to 0.10 MPa*) holds a key with | *2.5 to 5.0 N* | *2.2 to 4.5 N* |
+| Thickest grain that gets to the rubber of the battery's valve | *0.80 mm* | *0.10 mm*, through a [wire cloth](https://www.twpinc.com/150-mesh-t316-stainless-0026-wire-dia) |
+
+| In 90 minutes of the test, at 18 and at 29 m/s | As nature blows | Beside vehicles | Under a helicopter |
+|---|---|---|---|
+| Sand on each square centimetre | 1.7, 2.8 g | 10.7, 17.2 g | 21.4, 34.5 g |
+| Light that glass still lets through, and germanium counted as glass | *94, 81 %* | *69, 28 %* | *48, 8 %* |
+| One minute takes | *0.1, 0.2 %* | *0.4, 1.4 %* | *0.8, 2.8 %* |
+
+Ten years of sliding take *1 to 3 µm* off the bores of a pod's rear pin, with coarse sand always between them *13 to 38*. Their coat is 25 thick.
+
+Tried and dropped: wipers on the slide's pins. They rub, and take away from the length of the bores that keeps a picture level. A porous membrane in place of the battery's valve, which would hold back dust as well: it lets damp in (D-135).
+
 ## What it leaves out
 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
@@ -542,4 +584,5 @@ the glue sets: *77 of 400* eyepieces would be stuck, because it draws the pins t
 - **What else a shop has to think of:** how a part is clamped, the raw metal that is still in the way at the start, thin walls that chatter, and how fine a face gets. `cutters.py` knows no lathe, and doesn't count circuit boards among the parts that could stand in the metal that stays.
 - **Ice and dirt round a button,** and what years do to its rubber. The switch's maker gives neither a tolerance for its force nor a load that it bears at rest.
 - **On the slide:** dirt, wear, the film of grease, and what eyepiece, pins and carrier give way by themselves.
+- **In sand:** grains aren't round and come in crowds, and dust finer than all of them, mixed with grease, grinds. Nobody has blown sand at a germanium window with our coat and said how much of the heat it still lets through.
 - **Any test.** Nothing has been built.
