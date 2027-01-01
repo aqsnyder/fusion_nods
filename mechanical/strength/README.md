@@ -1,7 +1,7 @@
 # Strength under water, in an aircraft's hold, in a fall and in a truck
 
 Finite elements on every machined part that keeps water out or carries a load, a formula for the windows, what a fall does to the circuit boards inside, what goggle and pack feel when they fall in their case, how hard the
-soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, how much damp goes through the rubber, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, whether the buttons click, and how the eyepieces slide. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4 and ENV-8 to ENV-10 in [the requirements](../../docs/requirements.md#toughness).
+soft heat pads press on their chips, how hard every seal is squeezed, where water creeps to, how much damp goes through the rubber, whether every screw clamps, how tight it is turned and what it bears, whether every threaded ring reaches its stop, whether a cutter gets to every face, whether the buttons click, how the eyepieces slide, whether cable boots and keys stay tight deep in water, and what a jet of hot water does. Results and what they mean for the goggle: [docs/toughness.md](../../docs/toughness.md#strength). The levels are ENV-2, ENV-4, ENV-8 to ENV-10 and ENV-13 in [the requirements](../../docs/requirements.md#toughness).
 
 ## Run it
 
@@ -24,6 +24,9 @@ python3 mechanical/strength/rings.py                                 # does ever
 ~/fem/bin/python mechanical/strength/keys.py                         # do the three buttons click at every size of their parts, in the cold and under water: "The buttons" below
 ~/fem/bin/python mechanical/strength/slide.py                        # do the eyepieces slide on their pins, and how far does the picture tilt on the way: "The slide" below
 ~/fem/bin/python mechanical/strength/sand.py                         # what sand jams, and what it does to the windows: "The sand" below
+~/fem/bin/python mechanical/strength/boots.py                        # do the cable boots and the keys stay tight deep in water and under a jet: "The boots and the keys" below
+python3 -m venv ~/jets && ~/jets/bin/pip install numpy numba manifold3d pillow
+~/jets/bin/python mechanical/strength/jets.py                        # what a jet of hot water hits, how hard, and what comes of it: "The jet" below
 ```
 
 `strength.py`, `tight.py`, `bend.py` and `vibration.py` read the shapes from `mechanical/parts/*.step` and the units around them from Onshape, with the same access as `mechanical/onshape/`, or from the
@@ -270,7 +273,7 @@ At its tightest, as usual, and at its widest, in percent of the ring's thickness
 | Camera windows, between two faces | *42, 29, 14* | *30, 20, 8* |
 | Thermal window, mount bridge, between two faces | *33, 23, 10* | *36, 26, 13* |
 | Keys | *22, none, none* | *37, 25, 10* |
-| Cable boots | nothing pressed on them | *38, 26, 9* |
+| Cable boots | nothing pressed on them | *38, 26, 14* |
 
 Of v0.14's goggles made up by chance *1.2 %* had a ring that misses its wall at one side, *35 %* one squeezed there by less than 5 %, *91 %* one below 10 %. Of v0.15's none is below 10 %. The rings' makers ask for
 [10 to 35 %](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf) between walls that don't move, and by an old rule for [0.18 mm](https://o-ring.info/en/o-ring/Technical%20Handbook/07%20-%20ERIKS%20nv%20-%20O-ring%20Technical%20handbook%20-%20Designing%20with%20Rubber%20-%20New%20-%20.pdf)
@@ -572,6 +575,70 @@ Ten years of sliding take *1 to 3 µm* off the bores of a pod's rear pin, with c
 
 Tried and dropped: wipers on the slide's pins. They rub, and take away from the length of the bores that keeps a picture level. A porous membrane in place of the battery's valve, which would hold back dust as well: it lets damp in (D-135).
 
+## The boots and the keys
+
+`boots.py`, an hour in the background, asks whether the silicone boots of the pods' cables stay tight deep in water and under a jet, wherever the eyepieces stand, and whether the three keys do (ENV-2, ENV-13). And whether the boots bear it when the pods are folded down about them, to open the goggle again. It writes `boots.json` and `docs/assets/img/boots.png`. `--test`,
+half a minute, holds the rubber against a pulled block, whose answer is exact (within *2 %*), and a squeezed cord, whose force *Lindley's formula* gives (within *9 %*). What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#how-hard-the-seals-are-squeezed).
+
+| | |
+|---|---|
+| The shapes | Boot, frames, key, plate and lid from the 3D file, how hard they are squeezed from `squeeze.json`. Radii that a mould has anyway are added: 0.12 mm at the foot of a boot's bead, 0.17 mm where its tube leaves the flange, 0.2 mm where a key's web meets its cap. The boot's flange is 0.35 mm wider, or there would be no room for a cell beside the bead |
+| The rubber | Moves far and hardly changes its volume: a neo-Hookean solid with a Poisson's ratio of *0.49*, in tetrahedra with ten nodes, 0.3 mm long at a boot's beads. Its stiffness follows from its hardness by *Gent's formula* |
+| The metal | Doesn't give way, and the rubber slides on it. The edge of a frame's hole, which would hold the tube as well, is left out, but for a pod that is folded down |
+| What holds a rim in its seat | Glue on one side, the wall's or the key plate's (D-145): there it can't slip. On the other side friction of *0.1*, and where more is pulled the rim slips. Dry silicone of 60A on bare aluminium was [measured](https://www.mdpi.com/2075-4442/5/4/45) at 0.45 under 0.07 N/mm², 0.23 under 0.7 and 0.16 under 1.4, and a bead presses with 0.5 to 1.5. Ours is softer, lies on hard anodise and gets wet on the outside, so half of that is taken. Beside a boot's flange stand the two feet of its frame, 0.1 mm away, beside a key's the round wall of its pocket in the lid, 0.05 mm away. In a boot's ends there is the silicone round the wires (FN-139), which reaches into the openings of both walls and pushes back with *2.5 N/mm³*. Five rows of the table show what friction alone would do, two what the glue does without that silicone. By hand it comes to the same: a boot's bead presses with *4 N* in all at the widest sizes, so friction on both sides of the rim holds *0.8* of the *2.6 N* with which 20 m of water pull at it. The rest falls to that silicone |
+| Deep water | Presses on all that lies outside the beads, as it lies then and not as it was made: its work is the volume that it gains. The two walls of a flat tube fold in until they lie on each other. The wires, which would stop them earlier, are left out |
+| The rim of a key | Calculated once more as a ring that is the same all round, glued and with less and less friction instead. The water pushes the web into the recess of the plate, 1 mm deep, and that pulls the rim inwards |
+| The jet | 0.6 N on each millimetre of a stripe 1.33 mm thick ([below](#the-jet)). On the boot from below, across and along it. From the side with the softest jet that the test allows, 0.45 N, because the hardest would push the narrow side of the tube onto the far one, which isn't a stop here. On a key across its cap, where it tips it most |
+| A pod folded down | By the way that [`together.py`](../onshape/together.py) tries, at most 5 degrees and 1 mm at a time. The tube bends over the edges of the holes in its two frames. The 30 wires lie in its middle as an oval bundle of *4.4 x 1.4 mm*, which its walls can't squeeze any flatter. Where the rubber is pulled most it gets *1.9 times* as long |
+| How hard the glue is pulled | On each millimetre of a rim, where it is most: a boot 20 m under water by *0.5 N*, under the jet by *0.4 N*, with its pod folded down by *0.3 N*, a key under the jet by *0.3 N* |
+| What counts | How hard the bead presses where it does so least, all round, beside the pressure of the water |
+
+| The least pressure round the seal, bar, and how far its rim slips, mm | Tightest sizes | Usual sizes | Widest sizes |
+|---|---|---|---|
+| Boot with 64 mm between the eyes, as it is made |  | *11.0*, *0.00* |  |
+| 20 m of water |  | *11.6*, *0.24* |  |
+| the jet from below, along the tube |  | *10.3*, *0.11* |  |
+| its pod folded down by 90 degrees |  | *9.2*, *0.06* | *4.3*, *0.07* |
+| by 105 degrees |  | *8.9*, *0.07* | *4.1*, *0.07* |
+| Boot with 72 mm, both ends 4 mm aside | *16.8*, *0.04* | *9.9*, *0.04* | *4.5*, *0.05* |
+| 20 m of water |  | *11.1*, *0.28* | *6.5*, *0.07* |
+| the jet from below, along the tube |  | *9.2*, *0.11* | *3.9*, *0.13* |
+| across its middle |  | *9.4*, *0.04* |  |
+| across, beside the pod's frame |  | *8.6*, *0.12* | *3.0*, *0.14* |
+| from the side, along the tube |  | *9.4*, *0.11* |  |
+| Key | *20.9*, *0.02* | *11.8*, *0.01* | *3.9*, *0.00* |
+| the jet across its cap | *20.0*, *0.10* | *10.6*, *0.11* | *3.7*, *0.30* |
+| the same, held by friction alone |  | *0.0*, *2.80* |  |
+| Boot with 72 mm, held by friction alone, 20 m of water |  |  | *7.9*, *1.32* |
+| Boot with 72 mm, glued, but no silicone in its ends, 20 m of water |  |  | *6.6*, *0.08* |
+| the jet across, beside the pod's frame |  |  | *2.9*, *0.15* |
+| Key's rim under 20 m of water, glued |  | *11.9*, *0.00* | *3.4*, *0.01* |
+| Key's rim under 20 m of water, not glued, a friction of 0.2 |  | *11.8*, *0.00* | *3.3*, *0.01* |
+| Key's rim under 20 m of water, not glued, a friction of 0.1 |  | *11.9*, *0.00* | *3.6*, *0.00* |
+| Key's rim under 20 m of water, not glued, a friction of 0.05 |  | *12.2*, *0.01* | comes out |
+
+## The jet
+
+`jets.py`, a minute on four cores, asks what a flat jet of hot water at 80 to 100 bar does to the closed goggle (ENV-13): what it can reach, how hard it pushes there, and what windows, rings and cells make of that. It writes `jets.json` and `docs/assets/img/jets.png`; `--test` holds the search
+against two blocks whose answer is known. What it means for the goggle: [docs/toughness.md](../../docs/toughness.md#under-a-hot-jet). It needs numba, which `boots.py` and the others do without.
+
+| | |
+|---|---|
+| The test | IPX9 by [IEC 60529, amendment 2](https://cdn.standards.iteh.ai/samples/15713/811423a7681f4b22bf176a4e6435e5d0/IEC-60529-1989-AMD2-2013.pdf): a hole of 2.34 x 1.33 mm, 14 to 16 litres a minute of 75 to 85 °C from 150 to 200 mm away, at 0, 30, 60 and 90° above the level, 30 s each, while the goggle turns five times a minute |
+| How hard it pushes | The test sets that by a scale: 0.9 to 1.2 N on a plate 2 mm wide, over at least 50 mm. So *0.45 to 0.6 N* on each millimetre of a stripe. [A nozzle maker's rule](https://www.spray.com/applications/descaling-impact) gives *0.57*, the water that is stopped *0.55* |
+| How thick the stripe is | No page says. *4 to 5 mm* where it hits, and the nozzle's own 1.33 mm at the worst |
+| What it reaches | The 3D file in parallel light from 400 sides, 0.22 mm a pixel. For each part the longest piece of a stripe 1.33 mm thick that lies on it, at 12 angles. The lens flaps stand open in the file. The flexes are left out, because their meshes aren't closed |
+| O-rings | By *Hertz's formula* for a cylinder on a flat, with the least and the usual push from `squeeze.json`, before any water presses them on |
+| Windows | The stripe across the middle, as on a beam that only its two ends hold. For the heat, as if the face were at 80 °C at once and the rest still at 20. Strength and expansion of [germanium](https://www.crystran.co.uk/optical-materials/germanium-ge) and [sapphire](https://www.crystran.co.uk/optical-materials/sapphire-al2o3) by their maker. The glass before each eye, 0.7 mm on its gel, isn't in the program: if nothing lay behind it, it would come to *66 MPa*, and strengthened glass of that thickness has [about 600](https://agc-electronics.com/cms/agc/Document/en/AS2_catalog.pdf) of pressure locked into its faces |
+| Warmth | Nothing gets warmer than the water. The cells of the pack warm up through *0.3 to 1 W/K* for two minutes |
+
+| What came out | |
+|---|---|
+| It reaches | 53 kinds of parts of the goggle and 15 of the pack. None belongs inside. Of two O-rings of the pack it sees *1.0 and 0.7 mm²*, through the slits round a blow-out plate and the charging cap |
+| Force on one part | *36 N* on housing, covers and pack, *34* on a pod, *28* on an eyecup, *21 and 18* on the flaps, *22* on a blow-out plate, *21* on the glass before an eye, *18* on the plug's elbow, *13* on a window, *9* on a cable's boot, *5* on a key |
+| O-rings | *7.4 to 9.8 bar* with their sizes at the worst, *18 to 23* as usual |
+| Windows | *2.3 MPa* of 25 in the germanium, *17* of 100 in the sapphire. By the sudden heat at most *52* and *150*, where their maker calls them elastic up to 90 and 300 |
+| Warmth | The water's *75 to 85 °C* everywhere but in the pack's cells, which get *5 to 15 °C* warmer. The air inside presses *0.2 bar* harder than before |
 ## What it leaves out
 
 - **What time does to a pad.** It relaxes, so it presses less as the years go by. The shape of a sheet is left out too: a wide thin one is harder than its maker's sample, and one that is cut smaller than its chip is softer.
@@ -587,4 +654,6 @@ Tried and dropped: wipers on the slide's pins. They rub, and take away from the 
 - **Ice and dirt round a button,** and what years do to its rubber. The switch's maker gives neither a tolerance for its force nor a load that it bears at rest.
 - **On the slide:** dirt, wear, the film of grease, and what eyepiece, pins and carrier give way by themselves.
 - **In sand:** grains aren't round and come in crowds, and dust finer than all of them, mixed with grease, grinds. Nobody has blown sand at a germanium window with our coat and said how much of the heat it still lets through.
+- **Of boots and keys:** whether the glue holds (Q-115), the wires in a boot, which would stop its walls earlier, and what years do to the rubber.
+- **Under the jet:** water that swirls under the lip of the pack's valve, the glue round the windows, and whether a jet on the battery plug's sleeve opens its lock.
 - **Any test.** Nothing has been built.

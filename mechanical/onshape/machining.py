@@ -28,7 +28,7 @@ import model
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "parts"
 MADE = OUT / "made-from.json"                       # which shape of each part in Onshape its STEP file and its drawing were made from
-REV, DATE = "0.1", "2026-12-31"
+REV, DATE = "0.1", "2027-01-01"
 MATERIAL = {"6061": ("Aluminium 6061-T6", 2.70), "7075": ("Aluminium 7075-T651", 2.81)}
 FINISH = "Fine bead blast, black hard anodise (MIL-A-8625 type III, class 2), 0.025 thick, sealed after dyeing"
 BLACK = ["Matt black inside: no bright tool marks where light can reach the lens or the sensor."]
@@ -380,6 +380,8 @@ def fn_112(p):
     p.size("Two pillars that cool the thermal core, above the inside face; ends in one plane, flat 0.03: bare", f"{p.apart('f', 53.9, 57.2)} \u00b10.05", (side, P(8.5, 57.2, -6), (-12, 3)), (inside, P(8.5, 57.2, -6), (9, 34)))
     p.size("Plate", f"{p.apart('f', 52.7, 53.9)} \u00b10.05", (side, P(8.5, 53.3, 5), (15, 4)))
     p.size("Plate over the two camera bays", f"{p.apart('f', 52.7, 53.6)} \u00b10.05", (inside, P(31, 53.6, 3), (9, -7)))
+    p.size("Two steps in the lower edge, past which the frames of the pods' cables go; corners R1.5: wide, high, deep; the inner end 21.50 from the middle",
+           f"2 x {p.apart('x', 42.5, 21.5)} x {p.apart('z', -14, -10.9)} x {p.apart('f', 52.7, 53.05)}, each \u00b10.05", (rear, P(36, 53.05, -12.4), (10, -9)))
     p.hole("a", 1.8, "y", "\u23001.8 through, countersunk 90\u00b0 to \u23003.5", "screws FN-357", rear)
     p.hole("b", 5.2, "y", "\u23002.36 through, counterbored \u23005.2 x {L} \u00b10.05, floor flat, Ra 1.6", "sealing screws FN-355: the O-ring under the head seals on that floor", rear, with_=[2.36])
     return p.done(232, 14)

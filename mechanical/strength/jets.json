@@ -1,0 +1,710 @@
+{
+ "force": {
+  "set by the test, N/mm": [
+   0.45,
+   0.6
+  ],
+  "by a maker's rule, N/mm": 0.569,
+  "by the water that is stopped, N/mm": 0.551,
+  "the water's speed, m/s": 136.083,
+  "N/mm2 if the stripe is no thicker than the nozzle": 0.451,
+  "N/mm2 as usual": [
+   0.12,
+   0.15
+  ],
+  "N/mm2 at 20 m": 0.196
+ },
+ "hit, mm of the stripe, mm2 seen, from where": {
+  "Mount bridge": [
+   60.0,
+   938.795,
+   [
+    0.43,
+    -0.82,
+    0.38
+   ]
+  ],
+  "Rear cover": [
+   60.0,
+   606.487,
+   [
+    0.03,
+    -0.07,
+    1.0
+   ]
+  ],
+  "Sensor housing": [
+   60.0,
+   2392.044,
+   [
+    -0.4,
+    0.88,
+    -0.25
+   ]
+  ],
+  "Bottom cover": [
+   60.0,
+   2865.765,
+   [
+    -0.18,
+    0.75,
+    -0.63
+   ]
+  ],
+  "Pod carrier": [
+   60.0,
+   1237.247,
+   [
+    0.04,
+    -0.86,
+    0.51
+   ]
+  ],
+  "pack: Battery tray": [
+   60.0,
+   9466.907,
+   [
+    0.35,
+    0.92,
+    -0.16
+   ]
+  ],
+  "pack: Battery lid": [
+   60.0,
+   8491.604,
+   [
+    0.08,
+    -0.99,
+    0.07
+   ]
+  ],
+  "Pod body": [
+   56.414,
+   923.611,
+   [
+    0.87,
+    -0.09,
+    -0.49
+   ]
+  ],
+  "Eyecup": [
+   46.956,
+   1088.119,
+   [
+    -0.6,
+    -0.43,
+    0.67
+   ]
+  ],
+  "Dovetail mount shoe": [
+   44.444,
+   1011.221,
+   [
+    0.21,
+    0.39,
+    0.9
+   ]
+  ],
+  "Pod cover": [
+   43.557,
+   231.972,
+   [
+    0.92,
+    0.03,
+    -0.39
+   ]
+  ],
+  "Button lid": [
+   39.937,
+   665.991,
+   [
+    0.16,
+    0.53,
+    0.83
+   ]
+  ],
+  "pack: Blow-out plate": [
+   37.018,
+   368.963,
+   [
+    -0.02,
+    -0.73,
+    0.68
+   ]
+  ],
+  "Cover glass 0.7 mm on optical gel": [
+   34.765,
+   838.311,
+   [
+    -0.05,
+    -1.0,
+    -0.04
+   ]
+  ],
+  "Lens flap with a 1.5 mm hole": [
+   34.691,
+   585.358,
+   [
+    0.21,
+    0.39,
+    0.9
+   ]
+  ],
+  "Battery plug, moulded elbow": [
+   29.962,
+   315.896,
+   [
+    0.69,
+    -0.35,
+    0.63
+   ]
+  ],
+  "Lens flap for the near lens": [
+   29.74,
+   295.996,
+   [
+    0.91,
+    0.41,
+    -0.07
+   ]
+  ],
+  "pack: Battery plug, moulded sleeve": [
+   25.307,
+   238.998,
+   [
+    -0.97,
+    -0.09,
+    0.25
+   ]
+  ],
+  "Camera window cap": [
+   25.048,
+   199.935,
+   [
+    0.98,
+    0.13,
+    0.16
+   ]
+  ],
+  "Thermal window ring": [
+   24.605,
+   203.374,
+   [
+    0.08,
+    0.14,
+    -0.99
+   ]
+  ],
+  "Camera nut": [
+   24.494,
+   43.289,
+   [
+    -0.91,
+    -0.01,
+    0.42
+   ]
+  ],
+  "pack: Charging cap, battery pack": [
+   22.056,
+   323.758,
+   [
+    0.32,
+    0.48,
+    -0.82
+   ]
+  ],
+  "Eye-spacing pin, 3 mm ground": [
+   21.28,
+   63.926,
+   [
+    0.05,
+    0.34,
+    0.94
+   ]
+  ],
+  "Near lens, +2.25, 20 mm": [
+   21.28,
+   313.538,
+   [
+    0.03,
+    -0.07,
+    1.0
+   ]
+  ],
+  "Camera window, sapphire 20 x 1": [
+   21.28,
+   313.734,
+   [
+    -0.04,
+    0.99,
+    0.15
+   ]
+  ],
+  "Thermal window, germanium 25 x 3": [
+   21.132,
+   308.526,
+   [
+    0.09,
+    0.99,
+    0.05
+   ]
+  ],
+  "Pod cable frame": [
+   18.62,
+   67.562,
+   [
+    -0.28,
+    0.07,
+    -0.96
+   ]
+  ],
+  "Battery plug": [
+   17.696,
+   149.226,
+   [
+    -0.94,
+    0.12,
+    0.31
+   ]
+  ],
+  "pack: Battery plug": [
+   17.696,
+   150.897,
+   [
+    0.64,
+    0.74,
+    -0.2
+   ]
+  ],
+  "Eyepiece front ring": [
+   16.773,
+   46.728,
+   [
+    -0.3,
+    -0.37,
+    0.88
+   ]
+  ],
+  "pack: Vent cover": [
+   16.773,
+   164.164,
+   [
+    0.4,
+    -0.51,
+    0.76
+   ]
+  ],
+  "Socket chamber cap": [
+   15.295,
+   162.051,
+   [
+    0.01,
+    0.99,
+    -0.12
+   ]
+  ],
+  "pack: Socket chamber cap": [
+   15.295,
+   163.181,
+   [
+    -0.06,
+    0.04,
+    -1.0
+   ]
+  ],
+  "Ring nut of the battery socket": [
+   14.704,
+   65.253,
+   [
+    -0.46,
+    -0.44,
+    0.77
+   ]
+  ],
+  "Pod cable boot": [
+   14.556,
+   106.625,
+   [
+    -0.4,
+    -0.04,
+    -0.92
+   ]
+  ],
+  "pack: Ring nut of the battery socket": [
+   14.187,
+   65.695,
+   [
+    -0.56,
+    0.72,
+    0.4
+   ]
+  ],
+  "Spot light barrel": [
+   12.783,
+   61.715,
+   [
+    0.85,
+    0.53,
+    0.03
+   ]
+  ],
+  "Spot lens, 10 mm": [
+   10.492,
+   73.508,
+   [
+    0.17,
+    0.96,
+    0.22
+   ]
+  ],
+  "Spring, holds the flap where it is put": [
+   10.308,
+   50.168,
+   [
+    0.16,
+    0.53,
+    0.83
+   ]
+  ],
+  "Key": [
+   8.793,
+   54.345,
+   [
+    0.98,
+    0.13,
+    0.16
+   ]
+  ],
+  "pack: Wire cloth over the vent": [
+   8.719,
+   42.306,
+   [
+    -0.05,
+    -1.0,
+    -0.04
+   ]
+  ],
+  "Battery socket, 4 pins": [
+   7.389,
+   11.793,
+   [
+    -0.91,
+    -0.01,
+    0.42
+   ]
+  ],
+  "pack: Battery socket of the pack, 4 female contacts": [
+   7.389,
+   10.712,
+   [
+    -0.46,
+    0.89,
+    0.02
+   ]
+  ],
+  "Shoulder screw 4 x 20, M3": [
+   7.093,
+   33.707,
+   [
+    -0.87,
+    0.31,
+    0.38
+   ]
+  ],
+  "Stop line of the eyepiece, nylon 1.28 mm": [
+   7.093,
+   9.434,
+   [
+    -0.06,
+    0.04,
+    -1.0
+   ]
+  ],
+  "Flood light window, sapphire 6.35 x 1": [
+   6.798,
+   31.938,
+   [
+    -0.12,
+    0.99,
+    -0.02
+   ]
+  ],
+  "Screw M3 x 8, cylinder head": [
+   6.465,
+   28.106,
+   [
+    -0.38,
+    0.26,
+    0.89
+   ]
+  ],
+  "Screw M2.5 x 6, low head": [
+   5.726,
+   22.406,
+   [
+    -0.36,
+    0.09,
+    0.93
+   ]
+  ],
+  "Shoe screw": [
+   5.616,
+   22.308,
+   [
+    0.15,
+    0.04,
+    0.99
+   ]
+  ],
+  "Battery cable, first part": [
+   5.505,
+   20.735,
+   [
+    -0.73,
+    0.22,
+    0.65
+   ]
+  ],
+  "pack: Battery cable, last part": [
+   5.468,
+   20.735,
+   [
+    0.39,
+    0.34,
+    0.86
+   ]
+  ],
+  "Sealing screw M2 x 4, purge port": [
+   5.357,
+   20.146,
+   [
+    -0.18,
+    -0.06,
+    -0.98
+   ]
+  ],
+  "Sealing screw M2 x 9.5": [
+   5.32,
+   20.146,
+   [
+    -0.06,
+    0.04,
+    -1.0
+   ]
+  ],
+  "Sealing screw M2 x 4, rear cover": [
+   5.024,
+   15.822,
+   [
+    0.51,
+    -0.71,
+    0.49
+   ]
+  ],
+  "Screw M2.5 x 8, countersunk": [
+   4.84,
+   16.706,
+   [
+    0.03,
+    -0.07,
+    1.0
+   ]
+  ],
+  "pack: Screw M2 x 6, cylinder head": [
+   4.507,
+   13.709,
+   [
+    -0.5,
+    -0.85,
+    -0.18
+   ]
+  ],
+  "Camera cell": [
+   3.805,
+   5.061,
+   [
+    -0.95,
+    0.01,
+    -0.3
+   ]
+  ],
+  "Screw M1.6 x 3, countersunk, button lid": [
+   3.103,
+   7.174,
+   [
+    0.99,
+    -0.14,
+    -0.05
+   ]
+  ],
+  "Screw M1.6 x 3, countersunk, pod cover": [
+   3.066,
+   7.174,
+   [
+    0.09,
+    0.99,
+    0.05
+   ]
+  ],
+  "Lens cell": [
+   3.066,
+   4.864,
+   [
+    -0.28,
+    0.07,
+    -0.96
+   ]
+  ],
+  "Pod cable frame screw M1.6 x 3, countersunk, housing": [
+   3.029,
+   6.584,
+   [
+    -0.37,
+    -0.68,
+    -0.63
+   ]
+  ],
+  "Pod cable frame screw M1.6 x 3, countersunk, pod": [
+   2.956,
+   6.044,
+   [
+    0.43,
+    0.72,
+    -0.54
+   ]
+  ],
+  "Set screw M2.5 x 3, drag on the eye-spacing pin": [
+   2.254,
+   3.783,
+   [
+    0.24,
+    -0.86,
+    0.45
+   ]
+  ],
+  "Screw M1.6 x 3, countersunk, rear cover": [
+   1.847,
+   2.457,
+   [
+    -0.13,
+    -0.38,
+    0.92
+   ]
+  ],
+  "Dowel pin 2 x 6": [
+   1.81,
+   2.997,
+   [
+    -0.11,
+    0.05,
+    0.99
+   ]
+  ],
+  "Drag pellet, nylon 2 x 1": [
+   0.887,
+   1.179,
+   [
+    0.05,
+    0.34,
+    0.94
+   ]
+  ],
+  "pack: O-ring 26 x 1, blow-out plate": [
+   0.48,
+   0.983,
+   [
+    -0.51,
+    0.01,
+    0.86
+   ]
+  ],
+  "pack: O-ring 16 x 1, charging cap": [
+   0.406,
+   0.688,
+   [
+    0.18,
+    0.2,
+    0.96
+   ]
+  ]
+ },
+ "windows": {
+  "Thermal window": {
+   "stuff": "germanium",
+   "MPa under the jet": 2.28,
+   "MPa at 20 m": 3.485,
+   "may carry, MPa": 25,
+   "MPa from the hot water, at most": 52.206,
+   "elastic up to, MPa": 89.6
+  },
+  "Camera window": {
+   "stuff": "sapphire",
+   "MPa under the jet": 16.92,
+   "MPa at 20 m": 21.129,
+   "may carry, MPa": 100,
+   "MPa from the hot water, at most": 150.08,
+   "elastic up to, MPa": 300
+  },
+  "Flood light window": {
+   "stuff": "sapphire",
+   "MPa under the jet": 5.04,
+   "MPa at 20 m": 1.875,
+   "may carry, MPa": 100,
+   "MPa from the hot water, at most": 150.08,
+   "elastic up to, MPa": 300
+  }
+ },
+ "rings, N/mm2 at the least and as usual": {
+  "Pod cover": [
+   0.831,
+   2.048
+  ],
+  "Rear cover": [
+   0.803,
+   2.036
+  ],
+  "Bottom cover": [
+   0.859,
+   2.059
+  ],
+  "Button lid": [
+   0.774,
+   2.048
+  ],
+  "Battery lid": [
+   0.744,
+   1.796
+  ],
+  "Blow-out plate": [
+   0.859,
+   2.189
+  ],
+  "Lens cell": [
+   0.911,
+   1.834
+  ],
+  "Camera cell": [
+   0.911,
+   2.092
+  ],
+  "Battery socket's cap": [
+   0.885,
+   2.2
+  ],
+  "Charging cap": [
+   0.984,
+   2.302
+  ]
+ },
+ "warmth": {
+  "inside at most, °C": [
+   75.0,
+   85.0
+  ],
+  "cells of the pack, °C warmer after the test": [
+   4.985,
+   15.066
+  ],
+  "air inside, bar above before": 0.205
+ }
+}

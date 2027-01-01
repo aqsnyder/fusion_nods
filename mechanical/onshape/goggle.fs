@@ -483,6 +483,9 @@ const FRAME = 1.45;                                 // the frame over it
 const SLOT = [5.65, 9.0];                           // half the slot's width and half the frame's length
 const BEAD = [0.35, 0.6, 0.4];                      // height and width of the bead on a key's flange; height of the one on a boot's
 const BOOT = [32.5, 13.9];                         // the boot's other end, on the housing: x and z, as the housing is drawn
+// The frames at the pods' ends reach 0.1 mm past the rear cover's face, just below its edge. When the pods are lifted off with their carrier, and when they are put back, they go
+// past that edge as long as its dowels are in their holes. So the cover steps back there, for eyes 61 to 67 mm apart: from, to, height, depth
+const PASS = [21.5, 42.5, 3.1, 0.35];
 // Ribs inside the pod cover, over board D's connectors for the pod cable and the screen: x0, x1, z0, z1. They end this far ahead of the board, and a strip of
 // silicone fills what is left. In a fall the board leans on it instead of bending (D-117, ../strength/fall.py)
 const BED = [[-9, 8.2, -11, -6], [-9, 9, 1, 4]];
@@ -1440,7 +1443,7 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
         p = id + "rear";
         rbox(context, p + "a" + "p", -X, X, f0, fb, zb, zt, 1.2, "f");
         for (var s in [1, -1])
-            rbox(context, p + "c" + ("thin" ~ s), s > 0 ? 20.4 : -41.6, s > 0 ? 41.6 : -20.4, fb - 0.3, fb + 1, backMouth[2] + 1.75, backMouth[3] - 1.75, 2.0, "f");
+            rbox(context, p + "c" + ("thin" ~ s), s > 0 ? 20.4 : -41.6, s > 0 ? 41.6 : -20.4, fb - 0.3, fb + 1, zb + PASS[2] + 0.1, backMouth[3] - 1.75, 2.0, "f");
         finish(context, p);
         rim(context, p + "r" + "rim", "f", backMouth, fb, 1);
         ears(p + "r", f0, fb);
@@ -1460,6 +1463,8 @@ export const sensorHead = defineFeature(function(context is Context, id is Id, d
             cylF(context, p + "d" + ("wh" ~ i), webScr[i][0], webScr[i][1], f0 - 1, fb + 3, 1.18);
             cylF(context, p + "d" + ("wk" ~ i), webScr[i][0], webScr[i][1], f0 - 1, f0 + 1.7, 2.6);
         }
+        for (var s in [1, -1])
+            rbox(context, p + "d" + ("pass" ~ s), s > 0 ? PASS[0] : -PASS[1], s > 0 ? PASS[1] : -PASS[0], f0 - 1, f0 + PASS[3], zb - 5, zb + PASS[2], 1.5, "f");
         cut(context, p + "dk", B(p + "a"), B(p + "d"));
         label(context, B(p), "FN-112", "Rear cover", C_AL2, "Aluminium 6061-T6", AL);
 

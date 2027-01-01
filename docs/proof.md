@@ -14,10 +14,10 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | State | What it means | Which |
 |---|---|---|
 | **Drawn** | The drawings have it, and there was nothing to work out | 10: SYS-1, LAT-3, THM-1, THM-3, LL-5, REG-4, PWR-2, MEC-4, MEC-6, ENV-11 |
-| **Calculated** | Worked out from the drawings and the makers' figures | 29: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, ENV-15, ENV-16, ENV-17, ENV-18, AIM-1, AIM-2, AIM-5 |
+| **Calculated** | Worked out from the drawings and the makers' figures | 30: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, ENV-13, ENV-15, ENV-16, ENV-17, ENV-18, AIM-1, AIM-2, AIM-5 |
 | **Simulated** | Our own code, or a circuit, has done it with simulated parts around it | 19: SYS-2, SYS-3, SYS-4, SYS-6, SYS-7, LAT-1, LAT-2, THM-2, THM-5, THM-6, LL-1, DSP-1, DSP-6, REG-1, REG-2, REG-3, PWR-3, ENV-14, AIM-3 |
 | **Falls short** | Not met in every case, as far as we can tell | 6: PWR-1, MEC-1, ENV-1, ENV-5, ENV-9, ENV-10 |
-| **Open** | Nothing says yet that it is met | 9: SYS-8, SYS-9, LAT-4, LAT-5, THM-4, LL-2, ENV-13, AIM-4, AIM-7 |
+| **Open** | Nothing says yet that it is met | 8: SYS-8, SYS-9, LAT-4, LAT-5, THM-4, LL-2, AIM-4, AIM-7 |
 | **Rule** | Nothing to try: we keep to it | 5: SYS-5, AIM-6, EXP-1, EXP-2, EXP-3 |
 
 `master-doc/build.py --check` holds this page against the others. Each requirement needs its row, and the numbers in it have to stand where its links lead. After a change of a row, `python3 master-doc/build.py --states` writes the list above anew.
@@ -120,7 +120,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
 | ENV-1 | Falls short | Every small part holds the climate. The screens are only made for -20 °C ([cold and heat](toughness.md#cold-and-heat)) | A cold test of the first screen (Q-77), then the goggle in a chamber |
-| ENV-2 | Calculated | The metal bears *2.6 times* the load [or more](toughness.md#strength), and every ring [seals](toughness.md#how-hard-the-seals-are-squeezed). Only the battery socket is open: its maker states no more than [2 m for 24 hours](toughness.md#what-falls-short) | The empty housing and the bare socket [in a pressure pot](toughness.md#how-it-will-be-tested) |
+| ENV-2 | Calculated | The metal bears *2.6 times* the load [or more](toughness.md#strength), every ring [seals](toughness.md#how-hard-the-seals-are-squeezed), and boots and keys [stay in their seats](toughness.md#do-the-soft-seals-stay-in-their-seats). Only the battery socket is open: its maker states [2 m for 24 hours](toughness.md#what-falls-short) and leaves 20 m to the application | The empty housing and the bare socket [in a pressure pot](toughness.md#how-it-will-be-tested) |
 | ENV-3 | Calculated | What keeps water out keeps dust out. Outside the seals no grain of [sand](toughness.md#in-dust-and-sand) gets into the focus thread, and slide, flaps and keys don't jam | A trial with play sand (Q-108). Blowing sand frosts the thermal window, so a film goes over it (D-138) |
 | ENV-4 | Calculated | The metal is *3.4 times* or more [below its yield stress](toughness.md#strength), the ring that holds the front of each eyepiece *4.5 times* | A chamber that is pumped out, empty housing first |
 | ENV-5 | Falls short | Goggle and boards bear it. The battery's cells are made for 60 °C at most ([what falls short](toughness.md#what-falls-short)) | A goggle without its cells in the chamber. The pack doesn't stay in a hot car |
@@ -131,7 +131,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ENV-10 | Falls short | In a truck the core gets a third of what it allows. The standard's general test is [too much for it](toughness.md#vibration), whatever holds it | The shaker, with a dummy in its place |
 | ENV-11 | Drawn | Windows sit in caps that turn, eyecups are pushed on, the cable has a plug ([water](toughness.md#how-the-water-stays-out)) | With gloves, on the [printed goggle](try-on.md) |
 | ENV-12 | Calculated | Pins and screen's cable are [a ring that resonates](toughness.md#in-a-radios-waves). Magnetic foil round the cables takes what it brings to the screens' inputs down to *at most 0.2 times* what these bear on the head and *0.3 times* on a table, and the goggle stays *9 dB* below what the Army lets such things send (D-139) | The ring gone on a network analyser, then a real radio beside the goggle (Q-85) |
-| ENV-13 | Open | Nothing has been worked out | A pressure washer, last of all, on the empty housing |
+| ENV-13 | Calculated | The jet [gets in nowhere and breaks nothing](toughness.md#under-a-hot-jet): every seal presses with *3.0 bar* or more. But the screens get as warm as they may be stored, so it is no way to wash the goggle | A pressure washer, last of all, on the empty housing |
 | ENV-14 | Simulated | By a thermometer beside each screen it says TOO HOT and [goes dark in time](toughness.md#in-the-sun) (D-134, D-144). Switched off its screens come to *70 °C* and may be stored at 80 | The two [caps](try-on.md#what-to-print) tried on. A clear summer noon |
 | ENV-15 | Calculated | The goggle's own heat holds that glass *14 °C* above the air standing and *9* walking, so that it stays clear [down to *-5 °C* and further](toughness.md#does-it-fog-outside), and nothing is added against fog (D-141) | A glass disc in the printed goggle, on a cold evening (Q-110) |
 | ENV-16 | Calculated | Ice locks keys, flaps, focus and slide, but finds no closed hollow that it could burst. Switched on it [thaws itself free](toughness.md#in-freezing-rain) in still air, and a knock frees the keys | The printed goggle's keys in a freezer (Q-111) |

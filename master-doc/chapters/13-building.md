@@ -190,6 +190,18 @@ Every board has an architecture drawing, an assembly drawing for each side ([app
 
 <div class="new"></div>
 
+## Opening it again
+
+{{ fig("docs/assets/img/opened.svg", "One pod cut through while the goggle is opened. Left: the pods are folded down about their glued cable boots. Right: the carrier with both pods is drawn off the covers, and the drying bags can be reached.", height=3.5) }}
+
+<div class="two">
+
+{{ page_text("docs/mechanical.md", "Opening it again") }}
+
+</div>
+
+<div class="new"></div>
+
 ## The case it travels in
 
 <div class="split">

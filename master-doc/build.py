@@ -192,7 +192,8 @@ class Tools:
         return self.table(head + more[1:], [r + says[r[0]] for r in rows], "tight stand", anchor=0)
 
     def page_text(self, name, heading):
-        text = re.sub(r"^\{: .*?\}\n", "", repo.section(name, heading), flags=re.M)
+        """A page's words. Its pictures stay behind: a chapter shows them by fig()."""
+        text = re.sub(r"^(\{: .*?\}|!\[.*?\]\(.*?\))\n", "", repo.section(name, heading), flags=re.M)
         return links(md.render(text), os.path.dirname(name) + "/")
 
     # -- boards and studies
