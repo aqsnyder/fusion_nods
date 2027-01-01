@@ -16,10 +16,10 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 tprestero, <a href="https://3d.nih.gov/entries/3DPX-015142">NIH 3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
 </p>
 
-**Status (2026-12-31):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
+**Status (2027-01-01):** the layout is chosen, modelled as real parts in Onshape and fitted to a helmet, the eyepieces are ray traced,
 and all ten boards are drawn and routed in KiCad, those of the goggle fitted to the model. The programs of the
 [FPGA](https://aqsnyder.github.io/fusion_nods/picture-path.html) and the [microcontroller](https://aqsnyder.github.io/fusion_nods/firmware.html) are written and run in
-simulation, and the data sheet of every chip was read to its end and held against boards and programs. Water, cold, heat, sun, sand, falls, vibration and a radio's waves are
+simulation, and the data sheet of every chip was read to its end and held against boards and programs. Water, cold, heat, sun, sand, fog, ice, falls, vibration, sparks and a radio's waves are
 [calculated](https://aqsnyder.github.io/fusion_nods/toughness.html), and so is
 [aiming through a rifle's red dot](https://aqsnyder.github.io/fusion_nods/aiming.html). Nothing is built or measured yet. First comes a camera with two kinds of lenses,
 for [an evening outside](https://aqsnyder.github.io/fusion_nods/evening.html).

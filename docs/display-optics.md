@@ -99,6 +99,10 @@ So the goggle should start with bought modules: the same 1.03" screen with a 90 
 instead of 20, which leaves no room for glasses, and they are sharp over a smaller middle. Look through one before paying for
 the custom pair (Q-21). The pods in the model are drawn for the custom lens; a pod for the bought module needs its drawing.
 
+### Fog on the eyepiece
+
+The glass in front of the custom lens, 0.7 mm thick, lies on a gel without a gap of air. So the goggle's own warmth gets through to it, and it stays clear where the eyepiece of an image tube fogs: [does it fog outside?](toughness.md#does-it-fog-outside)
+
 ### The sun in an eyepiece
 
 An eyepiece also works backwards. When the sun stands within *36 to 40°* of its axis, the lenses draw a small, bright picture of it on the screen. That is how cameras lose their

@@ -221,6 +221,9 @@ joined to the metal that it is screwed to, bare on bare, at every screw (D-118):
 It reckons with a screw that sits as far off centre as its hole lets it, 0.17 mm for M1.6. Until 2026-12-26 it put every screw in the middle, and so it had passed four lines on boards D and F that a head or a
 post could have got to, the 1.8 V supply and the flood light's supply among them. They run further away now.
 
+**Covers and caps aren't joined.** They lie on a hard coat, and so do the heads of their screws. A spark gets through that coat under one of them, outside the seals, before it jumps to a board, but on board D only just. So a piece of tape goes over its C60 and C61, which
+stand 0.20 and 0.34 mm from the cover of their pod ([when a spark jumps over](toughness.md#when-a-spark-jumps-over), D-143).
+
 With a board screwed in, an ohmmeter from its ground to the housing should show less than *0.1 ohm*. Between the pack's minus pole and its case there must be no connection.
 
 ## What the parts have to bear

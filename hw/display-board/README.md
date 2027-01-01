@@ -197,6 +197,8 @@ Aaron confirmed all of them on 2026-12-23.
 | D-53 | Pod supply of 5.3 V instead of 5.0 V | Keeps the negative supply regulated at full brightness |
 | D-71 | The board shuts its screen down by itself when its 5 V goes away: a store of 440 uF, U10, two supervisors, two transistor pairs. The third 5 V contact takes the frame signal's place | The battery plug can be pulled at any moment (D-57). Firmware on board A has no time for it and dies with the supply |
 
+**For the next layout:** C60 and C61 stand 0.20 and 0.34 mm behind the cover of their pod, too near for a spark that lands on it. Until they have moved, a piece of polyimide tape lies between (D-143, [when a spark jumps over](../../docs/toughness.md#when-a-spark-jumps-over)).
+
 ## Open questions
 
 | ID | Question | Closes it |

@@ -95,7 +95,7 @@ The FPGA and the microcontroller each have a twin that fits the same pads, in ca
 
 The FPGA and the memory can be damaged if their supplies come in the wrong order. So each step waits for the one before in hardware, and the firmware only gives the start.
 
-Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static. The thermal core gets its 3.3 V before the FPGA has any supply. Until that is loaded, 0.4 s at every start, it pulls all of its lines up a little, and nothing should push into a core that is off (D-104). While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
+Battery and USB-C can both feed the board; a small switch takes the one that is there. The battery's plug can be pulled and its contacts touched, so the two data lines beside the power are guarded against static: in simulation a spark leaves the chip behind them 0.25 A of the 1.3 that it bears. The thermal core gets its 3.3 V before the FPGA has any supply. Until that is loaded, 0.4 s at every start, it pulls all of its lines up a little, and nothing should push into a core that is off (D-104). While its shutter moves the core takes 1.03 A, and 3.14 V have to arrive even then. So this supply is set to 3.40 V (D-100).
 
 {{ plot("main-board", "Hottest day, the eight pads of the model", "Heat, layer by layer, on the hottest day: the housing at 74 °C, soft pads on eight hot parts. The warmest place: {result}. With pads on five parts only, as in the last version, a camera's connector would have come to 92 °C, where 85 are allowed (Q-60).", inches=4.7) }}
 

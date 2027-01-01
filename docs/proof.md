@@ -14,7 +14,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | State | What it means | Which |
 |---|---|---|
 | **Drawn** | The drawings have it, and there was nothing to work out | 10: SYS-1, LAT-3, THM-1, THM-3, LL-5, REG-4, PWR-2, MEC-4, MEC-6, ENV-11 |
-| **Calculated** | Worked out from the drawings and the makers' figures | 25: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, AIM-1, AIM-2, AIM-5 |
+| **Calculated** | Worked out from the drawings and the makers' figures | 29: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, ENV-15, ENV-16, ENV-17, ENV-18, AIM-1, AIM-2, AIM-5 |
 | **Simulated** | Our own code, or a circuit, has done it with simulated parts around it | 19: SYS-2, SYS-3, SYS-4, SYS-6, SYS-7, LAT-1, LAT-2, THM-2, THM-5, THM-6, LL-1, DSP-1, DSP-6, REG-1, REG-2, REG-3, PWR-3, ENV-14, AIM-3 |
 | **Falls short** | Not met in every case, as far as we can tell | 6: PWR-1, MEC-1, ENV-1, ENV-5, ENV-9, ENV-10 |
 | **Open** | Nothing says yet that it is met | 9: SYS-8, SYS-9, LAT-4, LAT-5, THM-4, LL-2, ENV-13, AIM-4, AIM-7 |
@@ -133,6 +133,10 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ENV-12 | Calculated | Pins and screen's cable are [a ring that resonates](toughness.md#in-a-radios-waves). Magnetic foil round the cables takes what it brings to the screens' inputs down to *at most 0.2 times* what these bear on the head and *0.3 times* on a table, and the goggle stays *9 dB* below what the Army lets such things send (D-139) | The ring gone on a network analyser, then a real radio beside the goggle (Q-85) |
 | ENV-13 | Open | Nothing has been worked out | A pressure washer, last of all, on the empty housing |
 | ENV-14 | Simulated | It says TOO HOT and [goes dark in time](toughness.md#in-the-sun) (D-134). Switched off its screens come to *70 °C* and may be stored at 80 | The two [caps](try-on.md#what-to-print) tried on. A clear summer noon |
+| ENV-15 | Calculated | The goggle's own heat holds that glass *14 °C* above the air standing and *9* walking, so that it stays clear [down to *-5 °C* and further](toughness.md#does-it-fog-outside), and nothing is added against fog (D-141) | A glass disc in the printed goggle, on a cold evening (Q-110) |
+| ENV-16 | Calculated | Ice locks keys, flaps, focus and slide, but finds no closed hollow that it could burst. Switched on it [thaws itself free](toughness.md#in-freezing-rain) in still air, and a knock frees the keys | The printed goggle's keys in a freezer (Q-111) |
+| ENV-17 | Calculated | What a spark leaves for the chips is [a fifth of what they bear](toughness.md#when-a-spark-jumps-over) or less. Tape keeps it off two capacitors (D-143) | A lighter's spark on the closed housing, then a spark gun (Q-112) |
+| ENV-18 | Calculated | In ten minutes petrol gets *half a millimetre* deep into the soft parts. The two that couldn't bear it or weren't chosen [are now](toughness.md#what-fuel-and-cleaners-do) of other stuff (D-142) | Offcuts in petrol, oil and repellent (Q-113) |
 
 ## Aiming
 

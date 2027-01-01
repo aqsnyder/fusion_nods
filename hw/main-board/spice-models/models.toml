@@ -87,3 +87,32 @@ R2 c b 26
 [models."BLM15PG100SN1D"]
 kind = "res"
 ohm = 0.025
+
+[models."TPD2E2U06DRLR"]
+kind = "subckt"
+name = "TPD2E2U06"
+pins = [1, 2, 3, 4, 5]                      # two without a use, IO1, GND, IO2
+placeholder = "clamp from its data sheet: 9.7 V at 1 A, 12.4 V at 5 A, 0.5 ohm above; the other way 1.9 V at 1 A, 4 V at 5 A, 0.25 ohm above"
+spice = '''
+.subckt TPD2E2U06 na nb io1 gnd io2
+Ra na gnd 1g
+Rb nb gnd 1g
+C1 io1 gnd 1.5p
+C2 io2 gnd 1.5p
+B1 io1 gnd I = V(io1,gnd) > 12.4 ? 5 + (V(io1,gnd)-12.4)/0.5 : (V(io1,gnd) > 9.7 ? 1 + (V(io1,gnd)-9.7)/0.675 : (V(io1,gnd) > 8 ? (V(io1,gnd)-8)/1.7 : (V(io1,gnd) > -0.9 ? 0 : (V(io1,gnd) > -1.9 ? V(io1,gnd)+0.9 : (V(io1,gnd) > -4 ? -1 + (V(io1,gnd)+1.9)/0.525 : -5 + (V(io1,gnd)+4)/0.25)))))
+B2 io2 gnd I = V(io2,gnd) > 12.4 ? 5 + (V(io2,gnd)-12.4)/0.5 : (V(io2,gnd) > 9.7 ? 1 + (V(io2,gnd)-9.7)/0.675 : (V(io2,gnd) > 8 ? (V(io2,gnd)-8)/1.7 : (V(io2,gnd) > -0.9 ? 0 : (V(io2,gnd) > -1.9 ? V(io2,gnd)+0.9 : (V(io2,gnd) > -4 ? -1 + (V(io2,gnd)+1.9)/0.525 : -5 + (V(io2,gnd)+4)/0.25)))))
+.ends
+'''
+
+[models."SMF9.0A"]
+kind = "subckt"
+name = "SMF9"
+pins = [1, 2]                               # cathode, anode
+placeholder = "clamp from its data sheet: 10.5 V at 1 mA, 15.4 V at 13 A"
+spice = '''
+.subckt SMF9 k a
+C1 k c 500p
+R1 c a 0.5
+B1 k a I = V(k,a) > 10.5 ? (V(k,a)-10.5)/0.377 : (V(k,a) < -0.7 ? (V(k,a)+0.7)/0.05 : 0)
+.ends
+'''

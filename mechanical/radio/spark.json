@@ -1,0 +1,155 @@
+{
+ "the spark": {
+  "peak, A": 29.8,
+  "rise, ns": 0.8,
+  "after 30 ns, A": 16.0,
+  "after 60 ns, A": 8.0,
+  "charge, uC": 1.17
+ },
+ "pF in the holes and under the feet": [
+  122,
+  210,
+  106
+ ],
+ "V that break the coat in a hole, and the two under a foot": [
+  750,
+  1000,
+  1500,
+  2000
+ ],
+ "with the foil of D-139": {
+  "V across the coat in the holes": [
+   190.0,
+   430.0
+  ],
+  "V across the coats under the feet": [
+   18.0,
+   310.0
+  ],
+  "A along the cable's shields": [
+   26.0,
+   31.0
+  ],
+  "V in common in its plugs": [
+   1.1,
+   3.0
+  ],
+  "ns with more than the screens understand": [
+   15,
+   30
+  ],
+  "mA into a line of the screen": [
+   22,
+   60
+  ]
+ },
+ "without it": {
+  "V across the coat in the holes": [
+   210.0,
+   460.0
+  ],
+  "V across the coats under the feet": [
+   17.0,
+   350.0
+  ],
+  "A along the cable's shields": [
+   45.0,
+   51.0
+  ],
+  "V in common in its plugs": [
+   2.5,
+   6.8
+  ],
+  "ns with more than the screens understand": [
+   1073,
+   1656
+  ],
+  "mA into a line of the screen": [
+   50,
+   136
+  ]
+ },
+ "with it, once the coat in a hole is pierced": {
+  "V across the coat in the holes": [
+   18.0,
+   18.0
+  ],
+  "V across the coats under the feet": [
+   18.0,
+   350.0
+  ],
+  "A along the cable's shields": [
+   0.84,
+   23.0
+  ],
+  "V in common in its plugs": [
+   0.24,
+   1.7
+  ],
+  "ns with more than the screens understand": [
+   1,
+   23
+  ],
+  "mA into a line of the screen": [
+   5,
+   34
+  ]
+ },
+ "behind the lids": {
+  "Rear cover": {
+   "mm": 0.64,
+   "to": "Board B: C64",
+   "V that jump there": 3080.0
+  },
+  "Button lid": {
+   "mm": 0.59,
+   "to": "Board F: C2",
+   "V that jump there": 2910.0
+  },
+  "Key plate": {
+   "mm": 0.8,
+   "to": "Board F: C1",
+   "V that jump there": 3660.0
+  },
+  "Pod cover": {
+   "mm": 0.2,
+   "to": "Board D: C60",
+   "V that jump there": 1340.0
+  },
+  "Thermal window ring": {
+   "mm": 3.82,
+   "to": "Thermal core Boson+ 640, 9.2 mm",
+   "V that jump there": 13010.0
+  },
+  "Thermal window, germanium 25 x 3": {
+   "mm": 0.82,
+   "to": "Thermal core Boson+ 640, 9.2 mm",
+   "V that jump there": 3730.0
+  },
+  "Camera nut": {
+   "mm": 3.2,
+   "to": "Board A: U10",
+   "V that jump there": 11180.0
+  },
+  "Camera window cap": {
+   "mm": 2.8,
+   "to": "Infrared LED, 858 nm",
+   "V that jump there": 10000.0
+  },
+  "Socket chamber cap": {
+   "mm": 0.37,
+   "to": "Battery wires, socket to board A",
+   "V that jump there": 2060.0
+  },
+  "Lens cell": {
+   "mm": 0.81,
+   "to": "Screen, 1.03 inch micro-OLED 2560 x 2560",
+   "V that jump there": 3680.0
+  },
+  "Field lens retaining ring": {
+   "mm": 1.3,
+   "to": "Screen, 1.03 inch micro-OLED 2560 x 2560",
+   "V that jump there": 5340.0
+  }
+ }
+}

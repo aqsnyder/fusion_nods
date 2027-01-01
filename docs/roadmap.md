@@ -38,11 +38,11 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] The lens cell stops before a lens can touch the screen, 2026-12-23 ([Mechanical](mechanical.md#what-is-still-a-guess)).
 - [x] A near lens in one of the two flaps for hands and maps, ray traced and drawn, 2026-12-23 (D-83, [close work](low-light.md#close-work)). Left: which strength (Q-92).
 - [ ] Mount shoe measured (Q-32). **Done when** the model has its real holes and height.
-- [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57) and in the model, 2026-12-22, under the mount since 2026-12-23 (D-65). Left: the maker's drawings and a quote (Q-72, Q-73).
+- [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57), 2026-12-22, under the mount since 2026-12-23 (D-65). Left: drawings and a quote (Q-72, Q-73).
 - [x] Board D: a circuit that takes the screen's supplies down in the right order when the battery plug or the screen's own cable is pulled, simulated, 2026-12-23 (Q-75, D-71). Left: a measurement on the first board.
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22, and run through every KiCad tool. Each board's README says what is open.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
-- [x] Each KiCad board put into the model in place of its blocks, 2026-12-22. The [fit check](mechanical.md#mcad-and-ecad-stay-in-step) passes with all five.
+- [x] Each KiCad board in the model in place of its blocks, 2026-12-22 ([fit check](mechanical.md#mcad-and-ecad-stay-in-step)).
 - [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, 2026-12-23, for v0.15 on 2026-12-31 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). No shop has seen them yet. The housing waits for FLIR's drawing of the core (Q-28).
 - [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113). Left: to measure how the screen board's store fills (Q-102).
 - [x] Every sheet and layout of all ten boards looked at with [kicad-review](https://github.com/aqsnyder/kicad-review), and every circuit gone through once more,
@@ -50,8 +50,9 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] Lanes of cameras and screens added up from chip to chip, 2026-12-25 (D-114).
 - [x] The settings of the battery's gauge, and a program that writes them from a Raspberry Pi, 2026-12-25 (D-109). Left: its cells' chemistry (Q-43).
 - [x] A [printed goggle to try on](try-on.md): thirteen files with the real outside, weight and balance, 2026-12-24 (D-92).
-- [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [eight questions](try-on.md#what-to-find-out) are answered.
-- [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead, because it sends the design to a vendor.
+- [ ] That goggle tried on the helmet and behind an unloaded rifle, before any metal is cut (Q-32). **Done when** its [nine questions](try-on.md#what-to-find-out) are answered.
+- [ ] Fog before its eyes and ice on its keys, tried in the cold (Q-110, Q-111).
+- [ ] A quote for the custom pancake lens (Q-21). Needs Aaron's go-ahead.
 
 ## Phase 1: monocular bench prototype
 
@@ -144,6 +145,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The two [caps for the day](try-on.md#what-to-print) tried on with the printed goggle (D-133), and the lens of the first bought module held into the sun (Q-105).
 - [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
+- [ ] Fuel and insect repellent on offcuts (ENV-18, Q-113), and a lighter's spark on every cover, with dead boards behind it (ENV-17, Q-112).
 - [ ] The empty metal, closed, two weeks in damp air with weighed bags of drying agent inside (ENV-6, Q-106).
 - [ ] The first pod's metal and the button lid in play sand, before the lenses go in (ENV-3, Q-108). Then the pod on a network analyser, and later a radio beside the goggle (ENV-12, Q-85).
 - [ ] The hard case with its foam (D-136), and the [printed goggle](try-on.md) let fall in it 26 times with a shock sensor (ENV-8, Q-107), before any metal goes into it.

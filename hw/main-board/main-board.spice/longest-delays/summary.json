@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T01:27:20Z",
+ "generated": "2027-01-01T03:55:50Z",
  "schematic": {
   "file": "main-board.kicad_sch",
   "sha256": "1427c11e442a9abef222d86df5e9c7241f98a3824de7ba00ad956f60249d84c1",
@@ -27,13 +27,13 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "be943231b4faf62913240e1826bc97f659f95318",
-   "dirty": true
+   "commit": "3fc1c263e6ddf1a60deda0e53540f616bbdcfddc",
+   "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "948b1e5afc1ebcbd604cde7bfe2fc9178cfcf04c4c4b2d1088516de7de54b009"
+  "sha256": "3517ce88f6d53d4d339c4d6fc6881a1da3e8859e6632416f970c8e5ee9335208"
  },
  "models_sha256": "ddbfcf15e0a8a0cce39476fc2cf2b9cffb5aa3988fe0725df1e35f0163464cb9",
  "simulator": "ngspice 42",
@@ -461,9 +461,9 @@
   }
  ],
  "since": {
-  "record": "2027-01-01T00:28:11Z",
+  "record": "2027-01-01T03:54:53Z",
   "changed": [
-   "the schematic"
+   "the sidecar"
   ],
   "moved": 0
  }

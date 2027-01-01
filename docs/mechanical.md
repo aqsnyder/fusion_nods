@@ -8,7 +8,7 @@ nav_order: 10
 The model lives in [Onshape](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805),
 which is the source of truth for geometry. Exports and the board interface files go in
 [`mechanical/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical). Requirements: MEC-1 to MEC-7, DSP-3 to
-DSP-5, ENV-1 to ENV-14. What it has to survive is on its own page, [Toughness](toughness.md). Sections 8.1 and 10 of the
+DSP-5, ENV-1 to ENV-18. What it has to survive is on its own page, [Toughness](toughness.md). Sections 8.1 and 10 of the
 [study](01-architecture-study.md) reason about the earlier two-tube layout.
 
 ## Architecture
@@ -30,7 +30,7 @@ DSP-5, ENV-1 to ENV-14. What it has to survive is on its own page, [Toughness](t
 Version v0.15 of 2026-12-31: 290 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
 their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. A second
 assembly, *Goggle on the helmet*, hangs the goggle on its mount and lets it flip up. How it is
-built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 108
+built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 109
 part numbers, or who can make it:
 [`bom/goggle-parts.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/bom/goggle-parts.csv), which is also in the
 *Vendor* and *Description* columns of the assembly's BOM table.
@@ -133,7 +133,7 @@ the eyes and pulls the other way. Its 437 g take the place of dead weight: Ops-C
 The plug sits in the hollow of the mount bridge, under the mount's arm (D-65). From there the cable runs up behind the mount, over the helmet under three clips to the pack: *390 mm*
 in all, *95 mm* of it loose beside the mount's hinge. When the goggle flips up the loose end bends along, never tighter than *20 mm*. The clips can be hook and loop, or the
 [tube of the same stuff](https://soldiersystems.net/2017/03/24/spiritus-systems-lid-snake-v2-battery-cable-routing-tubes/) that covers the whole cable. A strip of the magnetic foil that keeps [a radio's
-waves](toughness.md#in-a-radios-waves) out, 60 x 49 mm, goes three times round the cable between its first two clips. [Self-fusing silicone tape](https://www.zoro.com/i/G8512095/) over it keeps salt water off. The cable is *7 mm* thick there.
+waves](toughness.md#in-a-radios-waves) out, 60 x 49 mm, goes three times round the cable between its first two clips. [Self-fusing silicone tape](https://www.zoro.com/i/G8512095/) over it keeps salt water off. The cable is *7 mm* thick there. Its jacket is of polyurethane on a polyether base, which bears [fuel](toughness.md#what-fuel-and-cleaners-do) and the bending at -40 °C (D-142).
 
 ![The battery plug, its socket with ring nut, wires and cap, the mount bridge and the housing, pulled apart](assets/img/exploded/plug.png)
 
@@ -188,7 +188,7 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
 
 1. The screen stands on its head: its tail leaves at the top. The electronics turn the picture back.
 2. Lead the tail down behind the carrier, up again behind board D and over the board's upper edge, and plug it in from above; it has to lie with its contacts towards the board.
-3. Plug in the pod cable before the cover goes on. The cable leaves through the cover's opening.
+3. Plug in the pod cable before the cover goes on. The cable leaves through the cover's opening. Inside the cover a piece of polyimide tape, 10 x 12 mm, goes over the two large capacitors at the lower edge of board D, against [sparks](toughness.md#when-a-spark-jumps-over) (D-143).
 4. Turn the lens cell in from the eye's side with grease on its O-ring. The set screw on its nylon pellet comes last.
 
 **The head unit.**

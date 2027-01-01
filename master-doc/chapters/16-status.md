@@ -103,10 +103,9 @@ By day, from a window, the same program finds out which two of three lenses draw
 
 {{ page_table("docs/evening.md", "What it decides", cls="tight") }}
 
-<div class="split">
-<div>
-
 ## Then the goggle
+
+<div class="two small">
 
 ### Order the expensive parts
 
@@ -116,9 +115,6 @@ By day, from a window, the same program finds out which two of three lenses draw
 
 {{ todo("Phase 3: custom electronics", done=False) }}
 
-</div>
-<div>
-
 ### Optics and housing
 
 {{ todo("Phase 4: optics and housing", done=False) }}
@@ -127,7 +123,6 @@ By day, from a window, the same program finds out which two of three lenses draw
 
 {{ todo("Phase 5: refinement", done=False) }}
 
-</div>
 </div>
 
 <div class="keep">

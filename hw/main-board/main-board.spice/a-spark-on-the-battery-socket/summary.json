@@ -1,0 +1,148 @@
+{
+ "schema": 1,
+ "check": "spice",
+ "tool": {
+  "name": "kicad-spice",
+  "version": "0.1.0.dev0"
+ },
+ "generated": "2027-01-01T03:56:10Z",
+ "schematic": {
+  "file": "main-board.kicad_sch",
+  "sha256": "1427c11e442a9abef222d86df5e9c7241f98a3824de7ba00ad956f60249d84c1",
+  "files": [
+   "main-board.kicad_sch",
+   "banks.kicad_sch",
+   "memory.kicad_sch",
+   "mipi.kicad_sch",
+   "config.kicad_sch",
+   "converters.kicad_sch",
+   "control.kicad_sch",
+   "switches.kicad_sch",
+   "input.kicad_sch",
+   "testpads.kicad_sch",
+   "supplies.kicad_sch",
+   "mechanical.kicad_sch",
+   "architecture.kicad_sch",
+   "revision_history.kicad_sch",
+   "cables.kicad_sch"
+  ],
+  "git": {
+   "commit": "3fc1c263e6ddf1a60deda0e53540f616bbdcfddc",
+   "dirty": false
+  }
+ },
+ "sidecar": {
+  "file": "main-board.spice.toml",
+  "sha256": "3517ce88f6d53d4d339c4d6fc6881a1da3e8859e6632416f970c8e5ee9335208"
+ },
+ "models_sha256": "c872a77ce800801f13bb3fe53769b7e79995ed02ce2c0163897dbbdb541b23d3",
+ "simulator": "ngspice 42",
+ "netlist_tool": "10.0.9",
+ "command": "kicad-spice run main-board.kicad_sch",
+ "circuit": "A spark on the battery socket",
+ "status": "ok",
+ "passed": true,
+ "parts": [
+  "C3",
+  "D1",
+  "R127",
+  "R128",
+  "U23"
+ ],
+ "models": {
+  "D1": "SMF9.0A",
+  "U23": "TPD2E2U06DRLR"
+ },
+ "placeholders": {
+  "D1": "clamp from its data sheet: 10.5 V at 1 mA, 15.4 V at 13 A",
+  "U23": "clamp from its data sheet: 9.7 V at 1 A, 12.4 V at 5 A, 0.5 ohm above; the other way 1.9 V at 1 A, 4 V at 5 A, 0.25 ohm above"
+ },
+ "left_out": {},
+ "boundary": [
+  "BAT_SCL",
+  "BAT_SDA",
+  "GAUGE_SCL",
+  "GAUGE_SDA",
+  "VBAT"
+ ],
+ "nodes": {
+  "C3_1_layout": "n_C3_1_layout",
+  "C3_1_layout_r": "n_C3_1_layout_r",
+  "VBAT": "n_VBAT",
+  "D1_1_layout": "n_D1_1_layout",
+  "D1_1_layout_r": "n_D1_1_layout_r",
+  "D1_2_layout": "n_D1_2_layout",
+  "D1_2_layout_r": "n_D1_2_layout_r",
+  "BAT_SCL": "n_BAT_SCL",
+  "GAUGE_SCL": "n_GAUGE_SCL",
+  "BAT_SDA": "n_BAT_SDA",
+  "GAUGE_SDA": "n_GAUGE_SDA",
+  "U23_4_layout": "n_U23_4_layout",
+  "U23_4_layout_r": "n_U23_4_layout_r",
+  "unconnected-(U23-NC-Pad1)": "n_unconnected_U23_NC_Pad1",
+  "unconnected-(U23-NC-Pad2)": "n_unconnected_U23_NC_Pad2"
+ },
+ "analyses": [
+  {
+   "name": "8 kV",
+   "type": "tran",
+   "checks": [
+    {
+     "probe": "GAUGE_SCL",
+     "measure": "max",
+     "max": 0.67,
+     "value": 0.244660379,
+     "unit": "V",
+     "passed": true,
+     "since": "-0.1 %"
+    },
+    {
+     "probe": "GAUGE_SDA",
+     "measure": "min",
+     "min": -0.67,
+     "value": -0.100849037,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "GAUGE_SCL",
+     "measure": "max",
+     "from": 1.7e-07,
+     "max": 0.1,
+     "value": 0.0901338678,
+     "unit": "V",
+     "passed": true,
+     "since": "same"
+    },
+    {
+     "probe": "U23.1",
+     "measure": "max",
+     "max": 3,
+     "value": 0.419787251,
+     "unit": "V",
+     "passed": true,
+     "since": "+38.5 %"
+    },
+    {
+     "probe": "VBAT",
+     "measure": "max",
+     "from": 4e-08,
+     "max": 22,
+     "value": 14.2256795,
+     "unit": "V",
+     "passed": true,
+     "since": "+5.4 %"
+    }
+   ]
+  }
+ ],
+ "since": {
+  "record": "2027-01-01T03:55:14Z",
+  "changed": [
+   "the sidecar",
+   "the models"
+  ],
+  "moved": 3
+ }
+}

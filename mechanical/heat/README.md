@@ -63,6 +63,43 @@ Air reaches 390 cm²: every face that a ball of 2.5 mm radius touches from outsi
   at every part: the image sensor's warmest solder joints come to *84 °C* there, where this one has *79 °C* for the sensor as a whole. After a change here, change those files and run them again.
 - **A heater in the machined housing replaces it:** 9.3 W and a few thermocouples ([test plan](../../docs/toughness.md#how-it-will-be-tested)).
 
+## Fog before the eyes
+
+[`fog.py`](fog.py) asks when the glass before the eyes fogs from outside, when the windows do, and when freezing rain settles on the goggle (ENV-15, ENV-16). What came out, and what it means for the wearer:
+[docs/toughness.md](../../docs/toughness.md#does-it-fog-outside), decision D-141.
+
+```bash
+~/heat/bin/python mechanical/heat/fog.py          # fog.json and docs/assets/img/fog.svg, 13 minutes on four cores; takes the shapes as heat.py does
+~/heat/bin/python mechanical/heat/fog.py --air    # the same with the warmth of the glass as fog.json has it, half a minute
+~/heat/bin/python mechanical/heat/fog.py --test   # against formulas, and what others have measured behind spectacles
+```
+
+**How warm the glass is.** The cells of `heat.py`, once with the goggle's own 9.3 W, once with a degree more before the face, once with a degree more outside. Any other case is a sum of the three. For good in still air, at 1 m/s and at 3, and in still air for the first 40 minutes too.
+
+**The air before it** is one small room, with skin, eye, glass and rubber in it. Skin and eye warm it and give water to it. It leaves through the gap between the cup's rim and the face, which is measured on the two 3D files: 17.0 mm outwards, 1.1 above, 5.1 towards the nose, 5.6 below, 7.3 cm² in all. What is warmer than the air outside goes out
+above, and fresh air follows from below. At 0 °C and before a dripping face that is *0.8 l* a minute, and the air in the cup has *9 °C* and as many grams of water in a cubic metre.
+
+| What goes in | | From |
+|---|---|---|
+| A dry face lets through | 1/5000 m/s. In a room 5 to 27 g/m² an hour come out, by whom one asks | [One](https://mdpi.com/2076-3417/10/17/6139) study and [another](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502086/table/table-2) |
+| A dripping one | As much as open water of its warmth. A forehead at work sweats 700 to 1,700 g/m² an hour, more than the air takes up | [Measured](https://core.ac.uk/download/288385201.pdf) |
+| An open eye | 22 to 39 g/m² an hour in a room | [Measured](https://pmc.ncbi.nlm.nih.gov/articles/PMC1809907) |
+| Warmth of brow and lids | 18 °C in air of -40, 25.5 in air of -10, 33.5 in a room | The second [measured](https://core.ac.uk/download/16312384.pdf), the others an *estimate* |
+| Breath | 33 °C, 95 % full of water | *Estimate* |
+| Air outside | 80 % full of water, unless it says otherwise | *Estimate* |
+| From the goggle to the air | 10.6, 17.5 and 28.0 W/m²K in still air, at 1 m/s and at 3, radiation with it | As in `heat.py`, the third by the same law |
+| A haze can be seen | From 0.05 g/m² on | *Estimate* |
+| Freezing rain | 2.5 mm an hour. Ice grows from water of 0 °C | [84 %](https://repository.library.noaa.gov/view/noaa/15309/noaa_15309_DS1.pdf) of 1,255 hours brought less; [method 521.4](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-521.4-Icing-Freezing-Rain.pdf) |
+
+**How well it does.** `--test`: the air that changes through a ring agrees with the formula for an opening to 1 %, with that for a narrow slit to 1 % too. Behind spectacles others [measured](https://pmc.ncbi.nlm.nih.gov/articles/PMC5098099) 38 % of humidity, and 73 % when they were pressed on. With as much fresh
+air as explains that, the program finds *29.0 and 29.6 °C* there, where 28.6 and 31.0 were measured.
+
+**How sure is it?** With every guess moved to its worst end, or its best, the glass before a dripping face stays clear down to about *10 °C* more, or less. How much water there really is, and how well a cup lets it out, only a real face tells (Q-110).
+
+**By hand.** Six millimetres of ice over a key 7.6 mm wide, which shears at *0.7 MPa*, hold it with *100 N*. A heater on the glass would have to warm its 1.9 g and a first millimetre of plastic behind it by *20 °C* in a minute, against what they lose meanwhile: *2 W* for each eye, which D-141 turns down.
+
+**What it leaves out:** hair and brows in the gap, gusts that change their mind, rain on the glass itself, and that a wearer's breath comes in puffs.
+
 ## When a cell of the battery fails
 
 [`cell.py`](cell.py) asks two things about the battery pack. Does its case burst? And do the other three cells go as well? What came out, and what it means for the wearer:

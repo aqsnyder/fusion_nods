@@ -122,8 +122,9 @@ class Cells:
             for way in (1, -1):
                 self.skin += self.inside & np.roll(self.outside, way, axis)
         self.skin *= self.true * CELL ** 2
-        # behind the eyecups sits the wearer's face, not air
+        # behind the eyecups sits the wearer's face, not air: fog.py looks at what is before it
         back = -(self.lo[1] + (np.arange(cells.shape[1]) + 0.5) * CELL)
+        self.face = np.where((back < 24)[None, :, None], self.skin, 0)
         self.skin[:, back < 24] = 0
         self.pairs = self.between()
 
