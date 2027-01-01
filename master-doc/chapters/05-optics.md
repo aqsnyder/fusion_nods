@@ -90,7 +90,7 @@ The cameras are focused once and sit behind sealed windows, so there is no ring 
 
 Both flaps fit either side. Heat doesn't fit what is so near, a warm hand would glow 4 degrees beside itself, so for close work the goggle shows low light only.
 
-An optician can make the lens from an ordinary one. Ready-made reading glasses, held before the first camera, will show which strength suits (Q-92).
+An optician can make the lens from an ordinary one of Trivex, a plastic that bears blows and fuel (D-142). Ready-made reading glasses, held before the first camera, will show which strength suits (Q-92).
 
 </div>
 </div>

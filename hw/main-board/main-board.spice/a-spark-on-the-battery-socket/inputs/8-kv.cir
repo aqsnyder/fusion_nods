@@ -1,0 +1,61 @@
+* A spark on the battery socket: 5 parts from main-board.kicad_sch
+
+
+* parts
+* layout in series with C3.1: given in the sidecar
+Lpar_C3_1 n_C3_1_layout n_C3_1_layout_r 2.5e-09
+Rpar_C3_1 n_C3_1_layout_r n_VBAT 0.018
+CC3 n_C3_1_layout 0 5e-07
+* layout in series with D1.1: given in the sidecar
+Lpar_D1_1 n_D1_1_layout n_D1_1_layout_r 8e-10
+Rpar_D1_1 n_D1_1_layout_r n_VBAT 0.006
+* layout in series with D1.2: given in the sidecar
+Lpar_D1_2 n_D1_2_layout n_D1_2_layout_r 7e-10
+Rpar_D1_2 n_D1_2_layout_r 0 0.002
+XD1 n_D1_1_layout n_D1_2_layout SMF9
+RR127 n_BAT_SCL n_GAUGE_SCL 100
+RR128 n_BAT_SDA n_GAUGE_SDA 100
+* layout in series with U23.4: given in the sidecar
+Lpar_U23_4 n_U23_4_layout n_U23_4_layout_r 6e-10
+Rpar_U23_4 n_U23_4_layout_r 0 0.002
+XU23 n_unconnected_U23_NC_Pad1 n_unconnected_U23_NC_Pad2 n_BAT_SCL n_U23_4_layout n_BAT_SDA TPD2E2U06
+
+* sources
+
+* models
+.subckt SMF9 k a
+C1 k c 500p
+R1 c a 0.5
+B1 k a I = V(k,a) > 10.5 ? (V(k,a)-10.5)/0.377 : (V(k,a) < -0.7 ? (V(k,a)+0.7)/0.05 : 0)
+.ends
+.subckt TPD2E2U06 na nb io1 gnd io2
+Ra na gnd 1g
+Rb nb gnd 1g
+C1 io1 gnd 1.5p
+C2 io2 gnd 1.5p
+B1 io1 gnd I = V(io1,gnd) > 12.4 ? 5 + (V(io1,gnd)-12.4)/0.5 : (V(io1,gnd) > 9.7 ? 1 + (V(io1,gnd)-9.7)/0.675 : (V(io1,gnd) > 8 ? (V(io1,gnd)-8)/1.7 : (V(io1,gnd) > -0.9 ? 0 : (V(io1,gnd) > -1.9 ? V(io1,gnd)+0.9 : (V(io1,gnd) > -4 ? -1 + (V(io1,gnd)+1.9)/0.525 : -5 + (V(io1,gnd)+4)/0.25)))))
+B2 io2 gnd I = V(io2,gnd) > 12.4 ? 5 + (V(io2,gnd)-12.4)/0.5 : (V(io2,gnd) > 9.7 ? 1 + (V(io2,gnd)-9.7)/0.675 : (V(io2,gnd) > 8 ? (V(io2,gnd)-8)/1.7 : (V(io2,gnd) > -0.9 ? 0 : (V(io2,gnd) > -1.9 ? V(io2,gnd)+0.9 : (V(io2,gnd) > -4 ? -1 + (V(io2,gnd)+1.9)/0.525 : -5 + (V(io2,gnd)+4)/0.25)))))
+.ends
+Bi spark 0 V = 96.1*pow(max(time-20n,0)/1.1n,1.8)/(1+pow(max(time-20n,0)/1.1n,1.8))*exp(-max(time-20n,0)/2n) + 43.1*pow(max(time-20n,0)/12n,1.8)/(1+pow(max(time-20n,0)/12n,1.8))*exp(-max(time-20n,0)/37n)
+B1 0 n_BAT_SCL I = V(spark)
+B2 n_BAT_SDA 0 I = V(spark)
+B3 0 n_VBAT I = V(spark)
+R1 n_GAUGE_SCL 0 1
+R2 n_GAUGE_SDA 0 1
+V1 cells 0 8.4
+L1 cells cable 0.5u
+R3 cable n_VBAT 0.1
+L2 n_D1_1_layout u13 2.2n
+B4 u13 0 I = max(V(u13)-24, 0)
+B5 n_unconnected_U23_NC_Pad1 0 V = max(V(u13)-24, 0)
+
+.control
+set filetype=ascii
+set wr_singlescale
+set wr_vecnames
+set noaskquit
+tran 1e-10 4e-07 0 5e-11
+wrdata 8-kv.tran v(n_BAT_SCL) v(n_GAUGE_SCL) v(n_GAUGE_SDA) v(n_VBAT) v(n_unconnected_U23_NC_Pad1)
+quit
+.endc
+.end

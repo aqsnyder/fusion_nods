@@ -23,13 +23,13 @@ PUPIL, INTO = N.LENS_F / I.F_NUMBER / 2, 6.5         # mm: radius of the camera'
 HOLE = 0.75                             # mm, radius of the hole in the other flap
 PIXEL = np.degrees(I.PIXEL * 1e3 / N.LENS_F)        # degrees, 2 x 2 pixels in the middle of the picture
 
-# the near lens and its frame, mm. A spectacle lens: hollow towards the camera, polycarbonate
+# the near lens and its frame, mm. A spectacle lens: hollow towards the camera, of Trivex (D-142)
 POWER = 2.25                            # dioptres
 FRONT = 530 / 6.0                       # radius of its front: the usual base curve of 6 for so weak a lens
 THICK, ROUND = 3.0, 10.0                # in the middle [E, 2.0 to 3.2 is on sale], and its radius
 LIP = 5.2                               # its front edge stands here against the flap's lip, ahead of the camera lens's front rim, when the flap is closed
 STOPS = ((9.25, 1.3), (10.2, 2.0), (9.5, LIP), (10.3, 6.1))         # radius, and how far ahead of that rim: window cap and lip
-INDEX = {486: 1.599, 588: 1.586, 656: 1.580, 850: 1.571}            # polycarbonate by colour, nm
+INDEX = {486: 1.538, 588: 1.530, 656: 1.526, 850: 1.521}            # Trivex by colour, nm: 1.53 and Abbe's number 45, the rest by Cauchy's law
 
 TUBE = N.TUBE_F / N.TUBE_N / 2          # mm, radius of the opening of an image tube's usual lens
 THINGS = ((450, "map in\nthe hand"), (650, "a rifle's\nfront sight"), (1700, "ground at\nyour feet"))
@@ -39,7 +39,7 @@ def sag(r, radius):
     return radius - np.sqrt(radius ** 2 - r ** 2)
 
 
-def rear_radius(power, n=1.586, front=FRONT, thick=THICK):
+def rear_radius(power, n=INDEX[588], front=FRONT, thick=THICK):
     """Radius of the hollow rear face that gives a lens the wanted power."""
     f = (n - 1) * 1e3 / front
     return (n - 1) * 1e3 / -brentq(lambda b: f + b - thick / 1e3 / n * f * b - power, -30, 0)
@@ -60,7 +60,7 @@ def bend(d, out, n):
 
 
 @functools.lru_cache
-def bundle(angle, power=None, opening=PUPIL, n=1.586, focus=FOCUS):
+def bundle(angle, power=None, opening=PUPIL, n=INDEX[588], focus=FOCUS):
     """Rays for one pixel, angle in degrees off the axis: where they start, their way, and which of them get past the window cap and the frame."""
     g = np.linspace(-1, 1, 61)
     x, y = np.meshgrid(g, g)

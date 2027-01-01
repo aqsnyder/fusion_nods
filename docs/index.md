@@ -71,7 +71,7 @@ figure checked against a vendor page and **[E]** marks an engineering estimate.
   [Mechanical](mechanical.md) with [exploded views and films](inside.md)
 - [The bench](bench.md): the first prototype on a table, every plug and wire of it
 - [An evening outside](evening.md) with the first camera: is the night picture good enough, and through which lens?
-- [Toughness](toughness.md): water, cold, heat, falls, and what still falls short
+- [Toughness](toughness.md): water, cold, heat, fog, ice, sparks, falls, and what still falls short
 - [Aiming with a gun](aiming.md)
 - [Printed goggle to try on](try-on.md), before any metal is cut
 - [Against the AN/PVS-31A](pvs-31a.md), point by point

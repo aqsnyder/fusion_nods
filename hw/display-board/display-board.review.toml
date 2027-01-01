@@ -31,3 +31,11 @@ tag = "Simulation"
 summary = "The SPICE models of the converters are our own averages: they show the order of the supplies and their timing, not ripple or stability."
 action = "Measure 1.8 V, +5.9 V and -4.5 V at J2 on the first board, with a white picture running."
 refs = ["U2", "U3", "U4", "U7"]
+
+[[finding]]
+title = "C60 and C61 stand close behind the pod's cover"
+severity = "low"
+tag = "Layout"
+summary = "0.20 and 0.34 mm are left between them and the cover. From 1,340 V on a spark that lands on the cover would jump over, so a piece of polyimide tape goes between (D-143)."
+action = "Move both to where more room is left behind them when the board is laid out again."
+refs = ["C60", "C61"]

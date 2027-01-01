@@ -12,13 +12,14 @@ python3 radio.py --test                         # against textbooks and sums by 
 ```
 
 They need `numpy`, `scipy`, `numba` and `manifold3d`. Run all three again after a change to the pins that the eyepieces slide on, to their holes, to the pod carrier, to the
-pods, to the screens' cables or to the way of the battery cable.
+pods, to the screens' cables or to the way of the battery cable, and then [`spark.py`](#a-spark). That one also after a change to what stands behind a cover.
 
 | File | What it holds |
 |---|---|
 | `waves.py` | Maxwell's equations in a box of cells: metal, stuff that swallows waves, thin wires, places where something is joined, plain waves |
 | `radio.py` | The goggle in cells of 2 mm that grow to 8 mm further out, the ring of pins and cable, the foil, what the goggle sends, the clocks beside the channels |
 | `radio.json` | The numbers of both versions |
+| `spark.py`, `spark.json` | [A spark](#a-spark) into an eyepiece or onto a cover, and its numbers |
 
 ## The ring
 
@@ -80,6 +81,47 @@ A good hand-held radio still understands -119 dBm. RE102 is what the Army allows
 of 27 MHz, on which the thermal core sends its picture, is 243.0 MHz, the distress channel of military aircraft. Those lines run inside the closed housing. By hand, through the rear cover's joint
 taken as an open slot, *-114 dBm* get to a radio 0.3 m away.
 
+## A spark
+
+[`spark.py`](spark.py) asks where a spark from a charged person goes (ENV-17): 8 kV by touch, 15 kV through the air. In words: [docs/toughness.md](../../docs/toughness.md#when-a-spark-jumps-over), decision D-143.
+
+```bash
+python3 spark.py           # spark.json and docs/assets/img/spark.svg, five seconds
+python3 spark.py --test    # the spark against its standard, the ring against a sum by hand, the jump against TI's number
+```
+
+**Into an eyepiece.** The ground of every board is joined to the housing at its screws, but the pods stand on coats. To a spark a coat is a capacitor, as it is to a radio's waves. So the current of the standard's spark, 150 pF through 330 ohm, is taken apart into its frequencies and driven through the ring of pins and cable that `radio.py` has found:
+
+| 8 kV by touch | With the foil of D-139 | Without it |
+|---|---|---|
+| Across the coat in the pins' holes, which gives way at 750 to 1,000 V | 190 to 430 V | 210 to 460 V |
+| Across the two coats under the carrier's feet, 1,500 to 2,000 V | 18 to 310 V | 17 to 350 V |
+| Along the shields of the screen's cable | 26 to 31 A | 45 to 51 A |
+| In common in its plugs | 1.1 to 3.0 V | 2.5 to 6.8 V |
+| For so long it is more than the screens understand | 15 to 30 ns | 1,070 to 1,660 ns |
+| Into one of its lines | 22 to 60 mA | 50 to 136 mA |
+
+15 kV through the air bring about twice as much, and may pierce the coat in a hole. Then the pin itself takes the current, and 0.24 to 1.7 V are left in the plugs.
+
+**Onto a lid.** Every cover, cap and ring lies on a coat, and so do the heads of its screws. So a lid is charged until the coat under one of the heads breaks, at 750 to 1,000 V. The program looks in the 3D file for what stands nearest behind each, and at how many volts the spark would rather jump there:
+
+| | Nearest behind it | | A spark jumps at |
+|---|---|---|---|
+| **Pod cover** | C60 of board D | 0.20 mm | **1,340 V**: tape goes between (D-143) |
+| Cap behind the battery socket | The socket's wires | 0.37 mm | 2,060 V |
+| Button lid | C2 of board F | 0.59 mm | 2,910 V |
+| Rear cover | C64 of board B | 0.64 mm | 3,080 V |
+| Key plate | C1 of board F | 0.80 mm | 3,660 V |
+| Lens cell | The screen | 0.81 mm | 3,680 V |
+| Thermal window | The thermal core | 0.82 mm | 3,730 V |
+| The other rings, caps and nuts | | 1.3 mm and more | 5,340 V and more |
+
+**Into the battery socket.** That is a study of kicad-spice, [with the board's own copper](../../hw/main-board/main-board.spice/a-spark-on-the-battery-socket/report.md).
+
+**By hand.** The keys are 6 mm of silicone, which holds off over 100 kV. What the field of a spark brings in through the largest opening, an eyepiece's, makes at most *0.1 V* in a line over its ground.
+
+**Guesses that count:** the 0.1 nH that signals and shields share in each plug, as above, and the volts at which a coat gives way. A coat of 0.05 mm fails [at 1,500 to 2,000 V](https://www.finishing.com/69/05.shtml), and the one in the pins' holes, half as thick, is taken at half of that.
+
 ## How sure is it
 
 - **The waves:** `--test` compares with textbooks: a plain wave to 0.1 %, an antenna's resistance and field to 3 %, the inductance of a square of wire to 1 %. The ring's sums agree to
@@ -106,5 +148,7 @@ taken as an open slot, *-114 dBm* get to a radio 0.3 m away.
 | A radio understands 0.16 to 0.35 µV, -116 to -123 dBm | [Motorola R5](https://www.motorolasolutions.com/content/dam/msi/docs/mototrbo/r5/R5-datasheet-na.pdf), [AN/PRC-152A](https://www.l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_falcon-iii-an-prc-152a-wideband-networking-handheld-radio.pdf) |
 | Permittivity of a hard coat, 7 to 10 | [finishing.com](https://finishing.com/523/05.shtml) |
 | The foil: permeability 102 - 5j at 1 MHz, 80 - 30j at 13.56 MHz, -40 to 125 °C | [TDK](https://www.farnell.com/datasheets/3680536.pdf) |
+| The spark: 8 kV by touch, 15 kV through the air, 150 pF, 330 ohm (CS118 of MIL-STD-461G) | [ATEC](https://www.atecorp.com/compliance-standards/mil/cs118), its current over time [by formula](https://core.ac.uk/download/228551475.pdf) |
+| How many volts jump over a gap | [Paschen's law](https://pe2bz.philpem.me.uk/Power/-%20HV/Site-101-Information-HV/paschen.htm); TI reckons with [1,500 V over 0.25 mm](https://www.ti.com/lit/pdf/slua368) |
 | The inside of a head | [IEEE 1528's values](https://avestia.com/EECSS2016_Proceedings/files/paper/ICBES/109.pdf) |
 | The box's walls that swallow waves | Roden and Gedney, Microwave and Optical Technology Letters 27 (2000) |

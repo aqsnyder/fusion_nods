@@ -80,7 +80,7 @@ With one near lens closed, the left eye sees what is near and the right eye what
 [monovision](https://en.wikipedia.org/wiki/Monovision). Both flaps fit either side, on one screw each, so someone who aims with the left eye swaps them, and someone without iron sights
 puts a near lens before both eyes.
 
-The rims of the picture are softer. A flat map at 45 cm is blurred over *less than a pixel* of the night picture in the middle, *four* at 20° and *nine* at the left and right edge.
+The rims of the picture are softer. A flat map at 45 cm is blurred over *less than a pixel* of the night picture in the middle, *four to five* at 20° and *nine* at the left and right edge.
 Heat doesn't fit what is so near: the thermal camera sits 31 mm beside each low-light camera, so a warm hand glows *4°* beside itself. For close work the goggle is set to low light only (SYS-3).
 
 {: .guess }
@@ -88,8 +88,8 @@ Ray traced in [`near.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mech
 habits, and ready-made reading glasses held before the first camera will tell (Q-92). Steiner sold the same idea for the PVS-31's own lenses, sharp at 20 to 24 inches:
 the [Refocus Lens](https://www.steiner-optics.com/node/314), since ended.
 
-The lens is an ordinary one: polycarbonate, which doesn't shatter, with a hard coat, *from $9* at [Zenni](https://www.zennioptical.com/polycarbonate-lenses), cut round to 20 mm by an optician and glued
-into the flap. It stands in front of the sapphire window, outside every seal, so a scratched one costs a flap and no water gets in.
+The lens is an ordinary one of Trivex, *from $30* at [Zenni](https://www.zennioptical.com/trivex), with a hard coat, cut round to 20 mm by an optician and glued into the flap. Trivex is [as hard to break](https://www.hoyavision.com/en-us/phoenix-white-paper) as the polycarbonate that stood here until
+2027-01-01, and [fuel](toughness.md#what-fuel-and-cleaners-do) doesn't attack it (D-142). The lens stands in front of the sapphire window, outside every seal, so a scratched one costs a flap and no water gets in.
 
 ## SiOnyx XRB-1350S option
 

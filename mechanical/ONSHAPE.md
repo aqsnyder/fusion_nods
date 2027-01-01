@@ -59,7 +59,7 @@ python3 ../helmet/helmet.py --check            # does it fit on the helmet? helm
 python3 ../aiming/aim.py --check               # a rifle with a red dot in front of it: aiming/README.md
 python3 ../try-on/tryon.py                     # the printed goggle's files; then ../try-on/bambu.py: try-on/README.md
 python3 ../strength/strength.py                # does it hold? strength/README.md, half an hour
-python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour
+python3 ../heat/heat.py                        # how warm does it get? heat/README.md, a quarter of an hour; then ../heat/fog.py: does it fog outside?
 python3 layout.py version "v0.15" "what changed" # then put its name into NOW and SAVED in layout.py, and the older one into BEFORE; a correction ("v0.15.1") only into SAVED
 python3 boards.py v0.15                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
@@ -154,6 +154,8 @@ Everything that this list held until v0.14 is drawn in v0.15. What is left waits
   [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)). A ring of wire under one of its four rear screws would do, to a spot of bare metal on the rear cover (Q-85).
 - **Board A in Onshape** is the one of 2026-12-26. Since 2026-12-31 it has three capacitors more, C87 to C89, and 23 others on its bottom stand closer to the FPGA's balls. `fit.py check main-board` finds room for all of them, and
   `goggle.glb` shows them already. `boards.py` and `fit.py place` bring them into the document together with the next change, for the sake of the calls.
+- **The covers against sparks.** None of them is joined to the housing, because they and their screws' heads lie on a hard coat (D-129). A piece of tape inside each pod cover cures the one place where that matters (D-143). A groove for a copper braid, as between mount bridge and housing, would join them all, and could be drawn together with the next change.
+- **The near lens FN-368** is of Trivex since 2027-01-01 (D-142). Its hollow side may then have a radius of 139.7 mm instead of 132: 0.02 mm at its rim, nothing to draw. Its text in Onshape's table, that of the battery cable FN-314 and the tape FN-381 have to follow [`goggle-parts.csv`](../bom/goggle-parts.csv).
 - **The mouths of all threads** want a chamfer of 45°, as deep as the thread. No drawing asks for it yet, so it becomes a line of the general notes in `machining.py`. It matters most for the ring FN-130 before the thermal window, whose
   thread begins right at the face of the housing's nose.
 - **0.1 mm of heat paste behind each screen** (D-115) isn't drawn. Put it in together with the screen's measured thickness: `seat` in the display pod, the length 10.34 on the drawing of the pod body, and the carrier's faces in `machining.py`.

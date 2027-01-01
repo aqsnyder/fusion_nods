@@ -7,7 +7,7 @@ nav_order: 10.6
 {: .no_toc }
 
 What the goggle has to survive, where each level comes from, what the design does about it, and what still falls short. Aaron, 2026-12-22: "it
-needs to survive the most austere environments in any temperature and climate". Requirements: [ENV-1 to ENV-14](requirements.md#toughness).
+needs to survive the most austere environments in any temperature and climate". Requirements: [ENV-1 to ENV-18](requirements.md#toughness).
 
 {: .guess }
 **Nothing here has been tested.** The goggle exists on paper. *Simulated* means calculated on the drawn parts, *estimated* a hand calculation.
@@ -32,9 +32,13 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | Rain, damp, salt (ENV-7) | 1.7 mm/min in an 18 m/s wind; ten days at up to 60 °C and 95%; salt fog, two cycles | Methods [506.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-506.6-Rain.pdf), [507.6](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-507.6-Humidity.pdf), [509.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-509.7-Salt-Fog.pdf) | Hard anodise, screws of A4 steel and titanium in filled threads, brass plugs; the core's magnesium case is behind a window | Calculated: [where salt water gets to](#where-salt-water-gets-to). What it does there is only read up |
 | Knocks (ENV-8, 9) | Works through 40 g for 11 ms, stays in one piece at 75 g; 26 falls from 1.22 m in its case | [Method 516.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-516.8-Shock.pdf) | 7075 where the load goes, hardened pins, a hard case with foam cut for it | Simulated: [the metal](#strength) holds, and [in its case](#in-its-case) all of it bears the 26 falls. On bare concrete [the pod carrier bends](#what-gives-in-a-fall), and the [thermal core](#a-fall-and-what-is-inside) falls short |
 | Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
+| Fog before the eyes (ENV-15) | Clear before a sweating face down to -5 °C, before a dry one to -40 | No sheet states one, and [soldiers complain](https://apps.dtic.mil/sti/pdfs/ADA453392.pdf) | Its own heat warms the glass, and the eyecups let air through | Calculated: [below](#does-it-fog-outside). While it is still cold [it fogs](#what-falls-short) |
+| Freezing rain (ENV-16) | 6 mm of ice at -10 °C | [Method 521.4](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-521.4-Icing-Freezing-Rain.pdf) | Soft keys and eyecups, its own heat | Calculated: [below](#in-freezing-rain) |
+| Sparks (ENV-17) | 8,000 V by touch, 15,000 V through the air | [CS118 of MIL-STD-461G](https://www.atecorp.com/compliance-standards/mil/cs118) | Metal all round, a guard at each socket, tape before two capacitors | Calculated, the battery socket simulated: [below](#when-a-spark-jumps-over) |
+| Fuel, oil, cleaners (ENV-18) | Ten minutes each | [Method 504.3](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-504.3-Contamination-by-Fluids.pdf) | Glass, sapphire and Trivex before the lenses, grease before each ring | Only read up: [below](#what-fuel-and-cleaners-do) |
 
 An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
-[-51 to 49 °C](https://www.flir.com/products/pvs-14/).
+[-51 to 49 °C](https://www.flir.com/products/pvs-14/). MIL-STD-810H has 29 tests in all: [what the others ask](#all-29-tests-of-mil-std-810h).
 
 ## How the water stays out
 
@@ -152,6 +156,38 @@ Nitrogen is no longer needed. The air of a room that is shut in with the bags ho
 **When to change the bags:** every two months, in the tropics every three weeks, and whenever a cover has been off. Weigh the old one: if it has gained more than a twelfth of its weight, change the next one sooner. That is worth more than this sum,
 because others who [compared such sums with trials](https://core.ac.uk/download/357338036.pdf) found them right only to a factor of two or three. A trial with the empty, closed metal comes first (Q-106).
 
+## Does it fog outside?
+
+Glass fogs when it is colder than the dew point of the air before it. That meets the glass before each eye, with warm, damp skin right behind it, and every window when the goggle comes out of a cooled car into a hot, damp night. Goggles with image tubes are known
+for it. Soldiers who tried the Army's first fusion goggle beside an AN/PVS-14 [complained about both](https://apps.dtic.mil/sti/pdfs/ADA453392.pdf), [a tester](https://www.dhs.gov/sites/default/files/2024-01/24_0119_st_nightvisiondevicesassessmentreport_0.pdf) of the AN/PVS-31D saw it, and the Marines in the Gulf
+war found that [the eyecups make it worse](https://gulflink.health.mil/declassdocs/marines/19960917/082696_d50030_079.html), because they keep the air from moving.
+
+An image tube gives off next to no heat, so its eyepiece gets as cold as the air. Ours hangs on a goggle that turns *6.2 to 9.3 W* into heat. A [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md#fog-before-the-eyes) takes the warmth of the glass from the same
+cells as [further down](#cold-and-heat), and the air in each eyecup as a small room with skin, eye, glass and rubber in it, whose window is the gap between cup and face.
+
+*Found on 2027-01-01: its own heat keeps our glass clear where a tube's fogs.* With nothing but cold air before it, it stands *14 °C* above that air, *9* when its wearer walks and *6* when they run.
+
+![How much warmer than the dew point of the air before it the eyepiece's glass is, over the temperature outside](assets/img/fog.svg)
+
+| Before a face that drips with sweat it stays clear down to | Standing | Walking | Running |
+|---|---|---|---|
+| Switched on, at 9.3 W | *-29 °C* | *-13 °C* | *-12 °C* |
+| Switched on, at 6.2 W | *-18 °C* | *-5 °C* | *-7 °C* |
+| Switched off, as cold as a tube's | *23 °C* | *17 °C* | *6 °C* |
+
+Before a dry face nothing fogs as long as it runs, however cold it is. How much water skin gives off and how the air moves are guesses, and each of these numbers may be *10 °C* off, either way.
+
+- **Nothing is added against fog** (D-141): no heated glass, no second pane, no film.
+- **The eyecups stand open on purpose.** Outwards *17 mm* are left between cup and face, below *5.6*, and through those *7 cm²* the damp gets away. Pressed on all round, the glass would fog from *8 °C* down, at 6.2 W from *17*, before a dry face too. For the AN/PVS-31A Ops-Core sells [shields in place of the eyecups](https://tnvc.com/?p=173411), for the same reason.
+- **Breath is worse than sweat.** At -20 °C it is enough if *a tenth to a sixth* of the air in the cup is breath, at 0 °C *a third to a half*. So a scarf or a mask leads it down and away from the eyes. With a tube's cold glass it would be *a hundredth* and *a tenth*.
+- **The weak spot is a cold goggle before a wet face.** Switched on only then, its glass is clear after *18 minutes* at 10 °C and after *28* at 0 °C. At -10 °C the face has to dry first. So in the cold it is switched on *10 to 20 minutes* before hard work. For the
+  first minutes there are [wipes that keep glass from fogging](https://www.rei.com/product/825631), $10 for twelve.
+- **A halt does no harm if it isn't too long.** Flipped up, the goggle runs on for five minutes (D-85). Then it cools, and a dripping face would fog it after another *23 minutes* at 0 °C and *13* at -10 °C. Whoever walks on with it flipped up has only *8 minutes* and *one*.
+- **Out of a cooled car** of 20 °C into a night of 30 °C and 88 %, everything is wet at once. Switched on then, the windows before cameras, lights and thermal core are clear after *10 minutes* and the eyepieces after *19*. Left off, the windows take *almost two hours*. So it is
+  switched on before one gets out.
+
+What it does before a real face, and whether the wipes are needed, can be tried at home this winter with a glass disc in the [printed goggle](try-on.md) (Q-110).
+
 ## In dust and sand
 
 What keeps water out keeps dust out too. But sand also meets what moves outside the seals, and the windows. In the test (ENV-3) it is 0.15 to 0.85 mm thick and flies at 18 to 29 m/s, 90 minutes on each side. A [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-sand) moves
@@ -176,6 +212,29 @@ Now the soft eyecup is the ring that one turns (D-138). It reaches back over the
 
 **While sand blows,** a piece of a freezer bag goes over the thermal nose, pulled flat and held by a rubber band. Polyethylene of 0.06 mm lets [79 %](https://www.mdpi.com/1996-1073/15/22/8340) of the heat's light through, and the test's largest grain brings *a tenth to a fifth* of the work that tears it.
 The lens flaps lie back, because the near lens in one of them is of plastic. The US Army does the same: in dust and sand its older goggles get a [window that may be scratched](https://ia601500.us.archive.org/28/items/MManuals/UsArmyTm11-5855-262-10-2NightVisionGoggles2000.pdf) before the lens, and nobody holds them into the wind.
+
+## In freezing rain
+
+Method 521.4 lets water of 0 to 3 °C rain onto a goggle of -10 °C until 6 mm of ice stand on it. Four hours later it has to work again, once the ice is off by means that its wearer has at hand (ENV-16). The same [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md#fog-before-the-eyes)
+says when ice settles at all, and when it lets go again:
+
+| | Still air | Walking, 1 m/s | Running, 3 m/s |
+|---|---|---|---|
+| Switched on, no ice settles down to, at 9.3 W | *-14 °C* | *-8 °C* | *-5 °C* |
+| The same at 6.2 W | *-9 °C* | *-5 °C* | *-3 °C* |
+| Switched off, at -10 °C: ice in an hour | *1.7 mm* | *3.0 mm* | *5.0 mm* |
+| Switched on under 6 mm of ice at -10 °C, at 9.3 W: it comes loose after | *22 min* | *35 min* | Never |
+
+The first two rows stand for a rain of 2.5 mm an hour. Five of six hours of freezing rain [bring less](https://repository.library.noaa.gov/view/noaa/15309/noaa_15309_DS1.pdf).
+
+- **A goggle that is on keeps itself free** of most of it, or thaws itself free. The crust weighs *215 g* on the head unit alone.
+- **One that is off has its keys frozen in.** Six millimetres over a key bear *about 100 N*, more than a finger presses. Knock the ice off beside them with the handle of a knife. Keys and eyecups are of silicone, which bends under it, and ice grips silicone
+  [with about 150 kPa](https://pmc.ncbi.nlm.nih.gov/articles/PMC10342894), bare aluminium [with 490](https://www.nature.com/articles/srep42181). One that only dozes needs no key: it wakes when it is flipped down.
+- **Never scrape the thermal window.** Germanium is brittle, and the goggle's own heat does it.
+- **The battery pack, its cable and the helmet mount give off next to no heat** and ice over. The pack's valve and its two [blow-out plates](power.md#if-a-cell-fails) come first when it is knocked free, or the gas of a failing cell finds no way out.
+- **Water that has crept in behind an eyecup's lip** freezes there. Then focus and slide are stuck until the goggle has thawed them.
+
+A trial needs no metal either: the printed goggle with soft keys, a spray bottle and a freezer (Q-111).
 
 ## In a radio's waves
 
@@ -209,6 +268,46 @@ strip *0.6 times* what the inputs bear would be left on a table, too close for a
 
 How it is tried (Q-85): the ring shows on a small [network analyser for $100](https://www.nooelec.com/store/test-equipment/analyzers.html?mode=list) as soon as the first pod hangs on its pins, and with the foil it has to be gone. Then a radio is held beside the finished goggle, once on the head and once on a table. One of 2 W
 [without a licence](https://www.fcc.gov/wireless/bureau-divisions/mobility-division/multi-use-radio-service-murs), such as [this one for $65](https://baofengtech.com/product/murs-v2/), makes the same 50 V/m 0.19 m away.
+
+## When a spark jumps over
+
+Whoever slides off a car's seat in dry, cold air carries several thousand volts, and what they touch first gets them. ENV-17 asks for 8,000 V by touch and 15,000 V through the air, as [CS118 of MIL-STD-461G](https://www.atecorp.com/compliance-standards/mil/cs118) does: *30 A* for
+a few billionths of a second. What hits the housing runs off on its outside. But the metal wears a coat that insulates, and what only lies on that coat isn't joined to it. A [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/radio/README.md#a-spark) follows the spark from there:
+
+| It hits | Where it goes | What it does |
+|---|---|---|
+| An eyepiece | Its pod stands on coats (D-137), and to a spark these are a capacitor. *26 to 31 A* take the other way, along the thirty shields of the screen's cable | *1 to 3 V* are left in the cable's plugs for *15 to 30 billionths of a second*: a row or two of one picture may be wrong. A line gets *22 to 60 mA*, and even a chip that is only good for 500 V in the human body test bears 330. Without the foil of D-139 it would ring on for *1 to 2 millionths* |
+| A cover, a cap, a ring | They lie on a coat, and so do the heads of their screws. At *750 to 1,000 V* the spark breaks through the coat under one of them, outside the seals | Nothing, if nothing inside stands nearer than that |
+| A contact of the battery socket | Over its guard to the ground of the main board | *0.25 A* for the chip behind it, which bears 1.3 ([simulated](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/main-board.spice/a-spark-on-the-battery-socket/report.md) with the board's own copper) |
+| A key or an eyecup | 6 mm of silicone hold it off | Nothing |
+| A window | It insulates, and the metal round it takes the spark | Nothing |
+
+![At how many volts a spark jumps from each cover to what stands nearest behind it, beside the volts at which the coat under its screws gives way](assets/img/spark.svg)
+
+*Found on 2027-01-01: two capacitors stand too near.* C60 and C61 on each screen's board are only 0.20 and 0.34 mm behind the cover of their pod. From *1,340 V* on a spark would jump over to them, and that is too close to the 1,000 at which the coat gives way. So a piece of
+[polyimide tape](https://www.adafruit.com/products/3057) goes inside each pod's cover there (D-143). Everything else stands back far enough: the wires behind the battery socket would take *2,060 V*, the button board *2,910*, a camera's board *3,080*.
+
+A gas lighter's spark on each outside part shows it, dead boards first (Q-112).
+
+## What fuel and cleaners do
+
+Method 504.3 pours on a goggle what its wearer meets, and asks afterwards whether it still works. ENV-18 takes its first step, five to ten minutes, as when something is spilled. None of it has been tried. This is what makers and testers say of the same materials:
+
+| What gets on it | What that does | So |
+|---|---|---|
+| Petrol, diesel, jet fuel | Silicone drinks it: [a thin sheet grows by a quarter in five minutes](https://www.ledil.com/dow_corning_fluid_resistance_guide), and shrinks back when it has dried. In ten minutes it gets *half a millimetre* deep into keys and eyecups. The rings of EPDM swell too, behind a narrow gap full of grease. Polycarbonate [doesn't bear it at all](https://solutions.covestro.com/-/media/covestro/solution-center/whitepapers/makrolon---the-chemical-resistance.pdf) | Wipe, wash, air it for a day. The near lens is of Trivex now (D-142) |
+| Gun oil, bore cleaner, hydraulic oil | The same, in days | Off on the same day |
+| Alcohol, antifreeze of glycol, sea water | Nothing that matters | Rinse |
+| Acetone | Silicone grows by [15 %](https://www.ledil.com/dow_corning_fluid_resistance_guide), polycarbonate goes white. Trivex lay in it [for ten days](https://www.hoyavision.com/en-us/phoenix-white-paper) without a change | Not for cleaning |
+| Insect repellent with DEET | Attacks [some rubbers, plastics and paints](https://www.npic.orst.edu/factsheets/archive/DEETtech.html) | Wipe your hands first, or take one with [picaridin](https://ask.ifas.ufl.edu/en/publication/IN1486) |
+| Bleach, soda and other strong cleaners | Eats the coat of the metal, which bears [pH 4 to 8.5](https://mdpi.com/2624-5558/3/4/40) | Rinse at once. Never let it [dry on](https://amicoarchitectural.com/wp-content/uploads/2024/01/AAMA-609_10-09-Cleaning-and-Maintenance-Guide.pdf) |
+| Hydrogen peroxide, as in the Army's newer decontaminant | Dissolves germanium, [2.5 µm an hour](https://pmc.ncbi.nlm.nih.gov/articles/PMC10753562) at 30 %, wherever the window's coat has a scratch | Keep it off the thermal window |
+
+- **A key that has soaked through** would be *0.16 mm* longer, and to its switch there are *0.10 mm*. Then the goggle says KEY STUCK and leaves it out (D-125) until it has dried.
+- **The battery cable's jacket** is polyurethane on a polyether base (D-142). It [bears](https://www.sab-cable.com/cables-wires-harnessing-temperature-measurement/technical-data/cables-and-wires/polyurethane-pur.html) oil and petrol, damp heat and microbes, and -40 °C while it is bent.
+- **It can't be decontaminated** of chemical weapons. What the Army does that with is in the last two rows.
+
+Q-113 tries it on offcuts, for the price of some petrol.
 
 ## Strength
 
@@ -406,6 +505,29 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 - **The light alone** harms neither the [cameras](low-light.md#the-lens) nor the [thermal core](thermal.md#things-that-do-not-change-with-electronics). In an eyepiece it doesn't burn the screen either, but it
   [ages it](display-optics.md#the-sun-in-an-eyepiece). So by day two caps belong on the eyecups (D-133).
 
+## All 29 tests of MIL-STD-810H
+
+Aaron asked for the highest level there is, so here is the whole standard. Fourteen of its tests stand with their levels [at the top](#the-levels-and-whose-they-are). Of the other fifteen three concern something that is worn on the head:
+
+| Test | What it asks | The goggle |
+|---|---|---|
+| [508.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-508.8-Fungus.pdf), fungus | 28 days at 30 °C and over 90 % humidity, with spores | Metal, glass, silicone and polyimide feed none, and inside it is [too dry](#does-it-fog-inside). Sweat, skin grease and dust on its outside do: wash it with mild soap and let it dry |
+| [518.2](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-518.2-Acidic-Atmosphere.pdf), acid air | pH 4.17, three or four times two hours | The coat on the metal bears [pH 4 to 8.5](https://mdpi.com/2624-5558/3/4/40). Beside a plant for sulphuric acid such coats lost 0.4 µm a year |
+| [524.1](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-524.1-Freeze-Thaw.pdf), freezing and thawing | Twenty times from -10 to 4 °C. And from -10 °C into a warm room with 95 % humidity | Outside the seals water finds open gaps only, out of which ice can grow. The caps on battery and charging socket close a room, so they go on dry. In the warm room the windows stay fogged for *half an hour* |
+
+The other twelve are for aircraft, ships, tanks and trains, or are only other ways to shake:
+
+| Test | For whom | And here |
+|---|---|---|
+| [511.7](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-511.7-Explosive-Atmosphere.pdf), explosive air | What runs among fuel vapour | **Not claimed.** Nobody has worked it out. Don't plug or unplug the battery where it smells of fuel |
+| [513.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-513.8-Acceleration.pdf), steady acceleration | What is built into an aircraft: up to 20 g in a crash | The metal bears [*350 g*](#strength) on its mount |
+| [519.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-519.8-Gunfire-Shock.pdf), gunfire | What sits on a gun, or in its blast | At the shooter's head a rifle's blast is [157 dB, a Carl Gustaf's 190](https://www.nrc.gov/docs/ML0701/ML070120304.pdf). That is *1.4 and 63 kPa*. 20 m of water press with 200 |
+| [528.1](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-528.1-Mechanical-Vibrations-of-Shipboard-Materiel.pdf), ships | What is built into a ship: *1.3 g* at most | ENV-10 asks for more |
+| [515.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-515.8-Acoustic-Noise.pdf), noise | What has to live with over 130 dB, as beside a jet engine | No |
+| [517.3](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-517.3-Pyroshock.pdf), [522.2](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-522.2-Ballistic-Shock.pdf), [523.4](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-523.4-Vibro-Acoustic-Temperature.pdf), [526.2](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-526.2-Rail-Impact.pdf) | What stands beside explosive bolts, in an armoured vehicle that is hit, under an aircraft's wing, on a railway wagon | No |
+| [520.5](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-520.5-Combined-Environments.pdf), several at once | Electronics in aircraft | Each has been worked out by itself, never all together |
+| [525.2](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-525.2-Time-Waveform-Replication.pdf), [527.2](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-527.2-Multi-Exciter-Testing.pdf) | Ways to shake: a recorded shock played back, several axes at once | Nothing of their own |
+
 ## What falls short
 
 What v0.14 fell short in besides, and what cures it now, stands in the sections above and in the [decisions](decisions.md) D-117 to D-139.
@@ -425,6 +547,8 @@ What v0.14 fell short in besides, and what cures it now, stands in the sections 
 | **Blowing sand frosts the thermal window,** the dearest one ([£1,388](https://edmundoptics.co.uk/p/25mm-dia-x-3mm-thick-8-12mum-ar-coated-dlc-coated-ge-window/42393)). What its coat does against that, nobody has measured | Under a helicopter *1 to 3 %* of its light a minute | A piece of a freezer bag over it for as long as sand blows ([above](#in-dust-and-sand)). It comes out with its ring |
 | **Germanium is brittle.** A stone or a corner can crack the window | Thermal picture gone, housing still tight | The window comes out with its ring; a spare is [expensive](open-questions.md) (Q-76) |
 | **The thermal core on a test shaker.** The standard's general test shakes harder than the core allows (ENV-10) | Matters only on a test bench, or screwed to a vehicle | The test is run with a dummy core. The goggle travels in its case |
+| **A cold goggle before a sweating face** [fogs](#does-it-fog-outside): for *18 minutes* at 10 °C, for *28* at 0 °C, below that until the face has dried | Until then one looks through a haze. A tube's eyepiece stays fogged | It is switched on 10 to 20 minutes before hard work, and for the first minutes there are wipes. To be tried on a real face (Q-110) |
+| **Ice over the keys** of a goggle that is [off](#in-freezing-rain) | It can't be switched on before they are knocked free | In freezing rain it stays on, or under the coat (Q-111) |
 | **A radio's waves at the screens.** The foil (D-139) keeps them off the cables, but [up to *63 V/m*](#in-a-radios-waves) stand at the faces of the screens, and what those bear no maker says | The picture may flicker or tear while somebody close by talks | A try with a real radio (Q-85) |
 
 ## How it will be tested
@@ -435,14 +559,14 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
    2 hours at 20 m.*
 2. **Pressure pot.** Empty housing, pods and pack with dry paper inside, 2 bar above the air's pressure in salt water for 2 hours, with the battery plug in, then out. Then 24 hours of salt fog and 24 of drying, twice (ENV-7). After that every screw, cap and ring
    has to come out with hand tools.
-3. **Sand,** at home, on the first pod's metal before its lenses go in, and on the three buttons (Q-108). Then the leak test again.
+3. **At home.** Fog and ice on the printed goggle (Q-110, Q-111), fuel and repellent on offcuts (Q-113). Sand on the first pod's metal before its lenses go in, and on the three buttons (Q-108). Then the leak test again.
 4. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, with fresh bags of drying agent, looking for fog on the windows.
    And a clear summer noon in the open, heater off and on, against the [table for the sun](#in-the-sun).
 5. **Falls.** First the [printed goggle](try-on.md) in the case, 26 from 1.22 m, with a shock sensor in it (Q-107). Then the metal one, with a steel dummy in place of the thermal core and dead boards: the same 26, some from 1.5 m without the case, and the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
    really is, and after each one the largest capacitors of every board are measured.
 6. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again.
 7. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
-8. **The finished goggle with the Boson 320** through steps 1, 2 and 4, then a [radio beside it](#in-a-radios-waves) (Q-85).
+8. **The finished goggle with the Boson 320** through steps 1, 2 and 4, then a [radio beside it](#in-a-radios-waves) (Q-85) and [sparks](#when-a-spark-jumps-over) on every part that a hand can touch (Q-112).
 9. Only then the Boson+.
 
 ## Care
@@ -452,7 +576,8 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 - After dust and sand: rinse first, wipe after. A dry cloth drags the grains over the windows. Then wipe the pins on which the eyepieces slide and grease them anew. Open caps, battery and covers only when all of it is clean, because one grain under an O-ring is a leak.
 - Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with fresh bags of drying agent and test it through the port. Bags are changed [every two months](#does-it-fog-inside), in the tropics every three weeks.
-- Wipe gun oil and fuel off at once: the rubber of the rings swells in them.
+- Wipe gun oil, fuel and insect repellent off at once and wash with mild soap: rubber and plastic [swell in them](#what-fuel-and-cleaners-do). No bleach, no strong cleaner.
 - The cap on the pack's charging socket has to be screwed down before the pack gets wet.
 - On the way: in [its case](mechanical.md#the-case-it-travels-in), eyepieces down, flaps closed, the cable unplugged, the caps on battery and cable.
-- In the cold: warm hands and the goggle's own heat, never a stove. By day: caps on both eyecups, or the eyepieces turned down, never to the sky.
+- In the cold: switch it on 10 to 20 minutes before hard work, and lead your breath away from it ([fog](#does-it-fog-outside)). Warm hands and its own heat thaw it, never a stove. Knock ice off beside the keys, and never scrape the thermal window.
+- By day: caps on both eyecups, or the eyepieces turned down, never to the sky.

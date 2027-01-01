@@ -20,6 +20,8 @@ own_numbers = []
 
 **Dowel pin.** A ground steel pin that brings two parts together in the same place every time.
 
+**Dew point.** The temperature at which air can't hold its water any longer. Glass that is colder fogs.
+
 **Drying agent.** Beads of molecular sieve, a mineral full of holes as small as a molecule of water. They take up a tenth of their weight even in very dry air.
 
 **ECCN, EAR.** The US export control list and rules. EAR99 means that a part is on no special list.

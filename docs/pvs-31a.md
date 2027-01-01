@@ -33,6 +33,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Focus | 45 cm to infinity, turned by hand | *6 m* to infinity without a hand; *42 to 45 cm* through the left flap's lens | [**Met** at both ends](#near-and-far), not between |
 | Setting for the wearer's eyes | -0.5, or +2 to -2 with extra lenses | -4 to +2, turned by hand | **Better** |
 | Water | 20 m for 2 hours | The same, as designed | **Open** until it is [tested](toughness.md#how-it-will-be-tested) |
+| Fog before the eyes | Its eyepieces are as cold as the air. Before a sweating face such glass [fogs below *6 to 23 °C*](toughness.md#does-it-fog-outside) | Warmed by the goggle itself: clear down to *-5 °C* or further. A cold one fogs for up to *half an hour* | **Better** |
 | Finish | Matte black, corrosion resistant | Hard anodised black, black screws, sapphire windows | **Met** |
 | Off when stowed, on again | By itself | By itself, within *0.7 s* and *0.24 s* ([how](firmware.md#what-it-does-by-itself)) | **Met** |
 | Low battery warning | A light, at least 10 minutes before | Hours left, always in the picture below the middle, from the pack's gauge. For the last 30 minutes the battery's sign blinks | **Met** |

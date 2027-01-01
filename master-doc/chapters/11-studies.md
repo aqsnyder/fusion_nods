@@ -62,7 +62,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **Seals:** the squeeze on each, what damp and sand do there ([chapter 8](#c-08)).
 - **Screws, rings, buttons:** whether each of 75 screws clamps and holds, each ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
 - **Heat:** screens 24.8 °C above still air, in full sun 43.
-- **The battery in the frost, a failing cell, a radio nearby** ([chapter 8](#c-08)).
+- **The battery in the frost, a failing cell, a radio nearby, fog, ice and sparks** ([chapter 8](#c-08)).
 
 ## Both eyes and the heat in line
 

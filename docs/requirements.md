@@ -133,6 +133,10 @@ Where each comes from, what the design does about it and how it will be tested: 
 | ENV-12 | Should | | A 5 W hand-held radio 0.3 m away does not disturb the picture, and the goggle does not disturb the radio (RS103 and RE102 of MIL-STD-461G as a guide). |
 | ENV-13 | Could | | Jets of water at 80 °C and 100 bar (IPX9), with the lens flaps closed and the plug in. |
 | ENV-14 | Must | | Full sun, 1,120 W/m² at 47 °C (method 505.7, [as the US Army tests it](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf)), does no harm to a goggle that is switched off and has its eyepieces covered. One that runs there goes dark before a part gets warmer than it may be stored. |
+| ENV-15 | Should | | Once the goggle is warm, the glass before the eyes stays clear before a face wet with sweat, standing or walking, in air down to -5 °C, and before a dry one down to -40 °C. |
+| ENV-16 | Must | | Freezing rain (521.4): with 6 mm of ice on it nothing breaks, and it works again as soon as what its wearer carries has knocked the ice off. |
+| ENV-17 | Must | | A spark from a charged person onto any part that a hand can touch, battery plug in or out, 8 kV by touch and 15 kV through the air (CS118 of MIL-STD-461G): nothing breaks, and within a second the picture is whole. |
+| ENV-18 | Must | | Ten minutes under petrol, diesel, jet fuel, gun oil, hydraulic oil, alcohol, antifreeze or insect repellent (504.3, its first step): wiped off and washed, nothing leaks, jams or stays dull. |
 
 ## Aiming
 

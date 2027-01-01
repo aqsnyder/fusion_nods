@@ -6,9 +6,9 @@ own_numbers = []
 +++
 ## What it has to survive
 
-For water the yardstick is the AN/PVS-31A, the goggle of US special operations forces: 20 m deep for 2 hours. For the rest its maker states nothing, so the levels are those of MIL-STD-810H, the US military's handbook for testing equipment that a person carries.
+For water the yardstick is the AN/PVS-31A, the goggle of US special operations forces: 20 m deep for 2 hours. For the rest its maker states nothing, so the levels are those of MIL-STD-810H, the US military's handbook for testing equipment that a person carries. Seventeen of its 29 tests concern something worn on a head, and each of them was gone through.
 
-{{ page_table("docs/toughness.md", "The levels, and whose they are", cols=[0, 1, 3, 4], cls="tight") }}
+{{ page_table("docs/toughness.md", "The levels, and whose they are", cols=[0, 1, 3, 4], cls="tight snug") }}
 
 <div class="new"></div>
 
@@ -90,6 +90,66 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 **One small room had been forgotten.** The air between each camera's window and its lens was shut off from the rest, so no bag could dry it. Three nicks in the lens's rim open it.
 
+</div>
+
+<div class="new"></div>
+
+## Does it fog outside?
+
+{{ fig("docs/assets/img/fog.svg", "Above the line the glass before an eye stays clear, below it fogs. Blue: our goggle at 6.2 to 9.3 W. Grey: glass as cold as the air, like an image tube's. Calculated, not measured.", height=3.95) }}
+
+<div class="split">
+<div>
+
+**Glass fogs when it is colder than the dew point** of the air before it, and right behind an eyepiece is a warm, damp face. An image tube gives off next to no heat, so its glass gets as cold as the air. Soldiers complained about that with both goggles that the Army compared.
+
+**Ours keeps itself warm.** It turns 6 to 9 W into heat, and the glass before the eyes stands up to 14 °C above the air. Before a face that drips with sweat it stays clear down to:
+
+{{ page_table("docs/toughness.md", "Does it fog outside?", cls="tight") }}
+
+</div>
+<div>
+
+**So nothing is added against fog** (D-141), no heated glass and no film. And the eyecups stand open on purpose, by 17 mm on the outside. Pressed on all round they would keep the damp in.
+
+**The weak spot is a cold goggle before a wet face.** Switched on only then, it takes 18 minutes at 10 °C and 28 at 0 °C until the glass is clear. So in the cold it is switched on 10 to 20 minutes before hard work.
+
+**Out of a cooled car into a hot, damp night** everything is wet at once. The cameras see again after 10 minutes, the eyes after 19.
+
+Each of these numbers may be 10 °C off. A round piece of window glass in the printed goggle can show this winter how good they are (Q-110).
+
+</div>
+</div>
+
+<div class="new"></div>
+
+## Sparks, ice and fuel
+
+<div class="split">
+<div>
+
+{{ fig("docs/assets/img/spark.svg", "Beside each cover stands how far behind it the nearest electronic part is. Calculated from the CAD model.") }}
+
+**Whoever slides off a car's seat in the frost** carries thousands of volts. The test for it gives the goggle 8,000 by touch and 15,000 through the air. What hits the housing runs off on its outside. But covers lie on a coat that insulates, until a spark breaks through it under a screw.
+
+**Two capacitors stood too near.** They are 0.20 and 0.34 mm behind the cover of each eyepiece's pod, and a spark might have jumped to them first. Now a piece of tape goes between (D-143), from a roll for $5.
+
+**Into an eyepiece** a spark goes along the shields of the screen's cable. A row or two of one picture may be wrong. No chip is harmed, and none behind the battery's socket either.
+
+</div>
+<div>
+
+**Freezing rain.** The test lets 6 mm of ice grow on the goggle. Its own heat keeps most of it away:
+
+{{ page_table("docs/toughness.md", "In freezing rain", head=["", "Still air", "Walking", "Running"], cls="tight") }}
+
+One that was off has its keys frozen in: the ice over a key bears about 100 N, more than a finger presses. It is knocked off beside them with the handle of a knife. Nobody scrapes the thermal window.
+
+**Petrol and diesel** soak into the soft keys and eyecups, half a millimetre deep in ten minutes, and dry out again. Polycarbonate doesn't bear them at all, so the near lens is of another plastic now, Trivex, just as hard to break (D-142). Strong cleaners eat the coat of the metal.
+
+**Nobody has tried any of this yet.** Ice, sparks and fuel cost a freezer, a gas lighter and a few offcuts (Q-111 to Q-113).
+
+</div>
 </div>
 
 <div class="new"></div>
@@ -382,11 +442,11 @@ It charges where nothing round it burns, and not where somebody sleeps. No pack 
 
 ## What still falls short
 
-{{ page_table("docs/toughness.md", "What falls short", cls="tight") }}
+{{ page_table("docs/toughness.md", "What falls short", cls="tight snug") }}
 
 ### Board by board, on the hottest day: still air of 49 °C
 
-{{ page_table("docs/toughness.md", "Cold and heat", nth=2, cls="tight") }}
+{{ page_table("docs/toughness.md", "Cold and heat", nth=2, cls="tight snug") }}
 
 <div class="keep">
 

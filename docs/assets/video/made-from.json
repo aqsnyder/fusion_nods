@@ -3,27 +3,27 @@
   "apart": {
    "title": "Taking the goggle apart",
    "seconds": 39,
-   "from": "c8a812c30f48812f"
+   "from": "3f2aa3dcc8d472a9"
   },
   "cut": {
    "title": "The goggle cut open",
    "seconds": 41,
-   "from": "c8a812c30f48812f"
+   "from": "3f2aa3dcc8d472a9"
   },
   "build": {
    "title": "Building the goggle, step by step",
    "seconds": 436,
-   "from": "c8a812c30f48812f"
+   "from": "3f2aa3dcc8d472a9"
   },
   "signals": {
    "title": "The electronics at work",
    "seconds": 88,
-   "from": "c8a812c30f48812f"
+   "from": "3f2aa3dcc8d472a9"
   },
   "worn": {
    "title": "On the helmet",
    "seconds": 81,
-   "from": "c8a812c30f48812f"
+   "from": "3f2aa3dcc8d472a9"
   }
  },
  "about": "What these were drawn from (mechanical/views/draw.mjs)"

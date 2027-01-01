@@ -118,6 +118,8 @@ Numbers 1 to 8 are those of the first picture. Helmet and mount in the model are
 
 Try it with your glasses on too: there are *20 mm* between eye and lens.
 
+**On a cold evening** it can tell one thing more: whether the glass before the eyes stays clear when its wearer sweats. That takes a round piece of window glass, 37 mm, in an eyepiece, a resistor and a 9 V battery (Q-110 in the [open questions](open-questions.md)). Its keys can go into the freezer under a spray bottle, to see whether gloved hands free them from ice (Q-111).
+
 ## Behind a rifle
 
 **Unloaded, magazine out, chamber checked twice.** This is what the model knows least about: your cheek, your stock, your sight. It says how far the rifle stays from the goggle and how the head is held
