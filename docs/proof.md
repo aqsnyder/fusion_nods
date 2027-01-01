@@ -14,9 +14,9 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | State | What it means | Which |
 |---|---|---|
 | **Drawn** | The drawings have it, and there was nothing to work out | 10: SYS-1, LAT-3, THM-1, THM-3, LL-5, REG-4, PWR-2, MEC-4, MEC-6, ENV-11 |
-| **Calculated** | Worked out from the drawings and the makers' figures | 30: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, ENV-13, ENV-15, ENV-16, ENV-17, ENV-18, AIM-1, AIM-2, AIM-5 |
+| **Calculated** | Worked out from the drawings and the makers' figures | 31: LL-3, LL-4, LL-6, LL-7, DSP-2, DSP-3, DSP-4, DSP-5, DSP-7, PWR-4, PWR-5, MEC-1, MEC-2, MEC-3, MEC-5, MEC-7, ENV-2, ENV-3, ENV-4, ENV-6, ENV-7, ENV-8, ENV-12, ENV-13, ENV-15, ENV-16, ENV-17, ENV-18, AIM-1, AIM-2, AIM-5 |
 | **Simulated** | Our own code, or a circuit, has done it with simulated parts around it | 19: SYS-2, SYS-3, SYS-4, SYS-6, SYS-7, LAT-1, LAT-2, THM-2, THM-5, THM-6, LL-1, DSP-1, DSP-6, REG-1, REG-2, REG-3, PWR-3, ENV-14, AIM-3 |
-| **Falls short** | Not met in every case, as far as we can tell | 6: PWR-1, MEC-1, ENV-1, ENV-5, ENV-9, ENV-10 |
+| **Falls short** | Not met in every case, as far as we can tell | 5: PWR-1, ENV-1, ENV-5, ENV-9, ENV-10 |
 | **Open** | Nothing says yet that it is met | 8: SYS-8, SYS-9, LAT-4, LAT-5, THM-4, LL-2, AIM-4, AIM-7 |
 | **Rule** | Nothing to try: we keep to it | 5: SYS-5, AIM-6, EXP-1, EXP-2, EXP-3 |
 
@@ -107,13 +107,13 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
-| MEC-1 | Falls short | *450 g* as modelled. Coating, glue, solder and grease bring it to *450 to 460* ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
+| MEC-1 | Calculated | *440 g* as modelled. Glue, solder and grease bring it to *about 442* ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
 | MEC-2 | Calculated | Every eyepiece slides, whatever the sizes of its parts, and 99 of 100 stay within the goal ([do they slide?](mechanical.md#do-the-eyepieces-slide)) | Each pod slides dry before any glue, then a photograph at both ends of its way |
 | MEC-3 | Calculated | *2 mm* ahead of the mount's hinge ([the model](mechanical.md#the-model)) | How it sits: [the printed goggle](try-on.md), weighted |
 | MEC-4 | Drawn | A bought Wilcox shoe on the mount bridge ([on the helmet](mechanical.md#on-the-helmet)) | The places of its holes have to be measured (Q-32) |
 | MEC-5 | Calculated | Each of the 20 rings touches [all the way round](toughness.md#do-the-rings-touch-all-the-way-round) | The leak test, at first with the empty metal |
 | MEC-6 | Drawn | Camera board, cell and lens are [one module](mechanical.md#putting-it-together) with a seat that is [square within 0.02 mm](mechanical.md#making-the-parts) | A camera on the bench: is it equally sharp in all corners? |
-| MEC-7 | Calculated | The FPGA stands *27.6 °C* above still air ([how warm](toughness.md#cold-and-heat)). Its soft pad [touches at every size](mechanical.md#how-the-soft-pads-are-squeezed) | The main board in its housing, with thermocouples |
+| MEC-7 | Calculated | The FPGA stands *27.7 °C* above still air ([how warm](toughness.md#cold-and-heat)). Its soft pad [touches at every size](mechanical.md#how-the-soft-pads-are-squeezed) | The main board in its housing, with thermocouples |
 
 ## Toughness
 
@@ -126,8 +126,8 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ENV-5 | Falls short | Goggle and boards bear it. The battery's cells are made for 60 °C at most ([what falls short](toughness.md#what-falls-short)) | A goggle without its cells in the chamber. The pack doesn't stay in a hot car |
 | ENV-6 | Calculated | Rings that let little damp through and bags of drying agent keep it clear for [two to four months](toughness.md#does-it-fog-inside) | Two weeks over wet salt (Q-106), then the chamber |
 | ENV-7 | Calculated | All stays dry inside, and only parts that bear salt lie outside ([where it gets to](toughness.md#where-salt-water-gets-to)). The bags of drying agent last [one to two weeks](toughness.md#does-it-fog-inside) there | The pressure pot, two days of salt fog, then every screw has to come out by hand |
-| ENV-8 | Calculated | Metal and screws hold on the mount. [In its case](toughness.md#in-its-case) the worst fall brings at most *170 g*, and the pod carrier, which gives first, does so [at *800 g*](mechanical.md#how-tight-is-each-screw-turned) | 26 falls with the printed goggle (Q-107), then with the metal one |
-| ENV-9 | Falls short | The pod carrier bends and no screw tears ([what gives in a fall](toughness.md#what-gives-in-a-fall)). The thermal core gets [more than its maker tests](toughness.md#a-fall-and-what-is-inside) | Its four threads, once FLIR's drawing is there (Q-28), then falls with a dummy |
+| ENV-8 | Calculated | Metal and screws hold on the mount. [In its case](toughness.md#in-its-case) the worst fall brings at most *170 g*, and the pod carrier, which gives first, does so [at *820 g*](mechanical.md#how-tight-is-each-screw-turned) | 26 falls with the printed goggle (Q-107), then with the metal one |
+| ENV-9 | Falls short | The pod carrier bends and its screws hold. Those of the mount's shoe [may tear](toughness.md#what-gives-in-a-fall), outside of every seal. A corner gets [a dent](toughness.md#when-a-corner-lands-first), and the O-ring beside it still holds at its usual size. The thermal core gets [more than its maker tests](toughness.md#a-fall-and-what-is-inside) | Its four threads, once FLIR's drawing is there (Q-28), then falls with a dummy |
 | ENV-10 | Falls short | In a truck the core gets a third of what it allows. The standard's general test is [too much for it](toughness.md#vibration), whatever holds it | The shaker, with a dummy in its place |
 | ENV-11 | Drawn | Windows sit in caps that turn, eyecups are pushed on, the cable has a plug ([water](toughness.md#how-the-water-stays-out)) | With gloves, on the [printed goggle](try-on.md) |
 | ENV-12 | Calculated | Pins and screen's cable are [a ring that resonates](toughness.md#in-a-radios-waves). Magnetic foil round the cables takes what it brings to the screens' inputs down to *at most 0.2 times* what these bear on the head and *0.3 times* on a table, and the goggle stays *9 dB* below what the Army lets such things send (D-139) | The ring gone on a network analyser, then a real radio beside the goggle (Q-85) |

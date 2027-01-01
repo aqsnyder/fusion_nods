@@ -243,7 +243,7 @@ const WORN = scenes('worn', 'On the helmet', 0.72, (stage) => {
       show: (s, k, u) => { alone(s, all); flip(s, s.worn.flip * (ease((u - 1.4) / 2.6) - ease((u - 5.8) / 2.6))); } },
     { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light camera looks out straight ahead of it, 83 mm further on. The helmet\'s brim stays 13 mm clear of the goggle.', seconds: 11, over: 2.4,
       look: (s) => { alone(s, all); return s.frame([...own, ...helmet(s, ['arm']), ...s.pick('wearer/Eye:left')], 82, 4, [0.12, 0.08, 0.88, 0.7]); }, show: (s, k, u) => { alone(s, all); s.cut(X, mix(140, eye, ease((u - 1.6) / 3.6)), solid); } },
-    { title: 'Power from the back of the head', text: 'The battery pack weighs 437 g, the goggle 450 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
+    { title: 'Power from the back of the head', text: 'The battery pack weighs 437 g, the goggle 440 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
       show: (s, k, u) => { alone(s, all); const e = ease(u / 1.6); s.cut(X, mix(eye, 140, e), e < 1 ? solid : []); s.fade(head, 1); power(s, (u - 1.8) * 1.1, { colour: '#4dabf7', strength: clamp(u - 1.8) }); } },
     { title: 'So far this is a design', text: 'Next, a printed housing goes on a real helmet. Metal is cut only when that fits.', seconds: 7, over: 3, look: look(() => all, -28, 10), show: (s) => alone(s, all), turn: (u, long) => 10 * ease(u / long) },
   ];

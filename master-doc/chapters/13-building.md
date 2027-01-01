@@ -99,7 +99,7 @@ Thirteen files for a 3D printer make a goggle with the real one's outside and no
 </div>
 <div>
 
-**It weighs what the real one will.** Slots take US nickels, 5.00 g each, until it is at 450 g. **And one can see through it.** A hole runs along each low-light camera's line. A dot that the wearer sees through it, behind an unloaded rifle, is one that the camera will see too.
+**It weighs what the real one will.** Slots take US nickels, 5.00 g each, until it is at 438 g. **And one can see through it.** A hole runs along each low-light camera's line. A dot that the wearer sees through it, behind an unloaded rifle, is one that the camera will see too.
 
 </div>
 </div>
@@ -113,7 +113,7 @@ Thirteen files for a 3D printer make a goggle with the real one's outside and no
 <div class="split w75">
 <div>
 
-{{ fig("docs/assets/img/try-on/apart.png", "Taken apart: the printed pieces, their screws, two steel rods and 39 nickels.", 5.6, height=3.85) }}
+{{ fig("docs/assets/img/try-on/apart.png", "Taken apart: the printed pieces, their screws, two steel rods and 37 nickels.", 5.6, height=3.85) }}
 
 </div>
 <div>
@@ -211,7 +211,7 @@ Every board has an architecture drawing, an assembly drawing for each side ([app
 
 **A Nanuk T20,** 274 x 180 x 229 mm inside, holds goggle and pack through 26 falls ([chapter 8](#c-08)). It is watertight, and a valve lets its air out on a mountain.
 
-**To pack it,** close the flaps and stand the goggle on its eyepieces, the mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. A spare carrier for the pods, a canister of silica gel and on top of them the unplugged cable go into the pocket. All together weighs 2.9 kg.
+**To pack it,** close the flaps and stand the goggle on its eyepieces, the mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. A spare carrier for the pods, screws for it and for the mount's shoe, a canister of silica gel and on top of them the unplugged cable go into the pocket. All together weighs 2.9 kg.
 
 </div>
 <div>

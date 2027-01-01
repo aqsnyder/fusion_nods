@@ -52,7 +52,7 @@ The head is the NIOSH medium headform by tprestero, <a href="https://3d.nih.gov/
 | Field of view | 72 x 45 degrees low light, 50 x 40 degrees thermal | Ray trace and data sheets. A [shorter lens](low-light.md#the-lens) shows 72 x 50 but gathers less light |
 | Low light | IMX585 mono: clean at a quarter moon, grainy in clear starlight | [Worked out](low-light.md#what-to-expect-at-night), with [noise reduction in simulation](picture-path.md#by-starlight); to be measured in stage 1 |
 | Glass-to-glass latency under 20 ms | Under 5 ms low light, 8-10 ms thermal | The FPGA's part, less than 0.4 ms, is [simulated](picture-path.md); the rest is an estimate |
-| Head-unit mass under 450 g | 450 g as modelled, 450-460 g with coating and adhesive | Estimate, from [the modelled parts](mechanical.md) |
+| Head-unit mass under 450 g | 440 g as modelled, *about 442 g* with glue and solder | Estimate, from [the modelled parts](mechanical.md#mass-budget-head-unit) |
 | Battery life 8 h or more | 6.9-10.0 h on four 21700 cells in a warm room, 5.7 h at -40 °C, infrared light off | Estimate |
 | 20 m of water for 2 hours, -40 to 49 °C | Every part holds 2.6 times the water's load or more; the screens below -20 °C are open | [Simulated](toughness.md), nothing tested |
 | Aiming through a rifle's red dot sight | Lines up at every usual mount height | [Calculated](aiming.md) |

@@ -55,7 +55,7 @@ Air reaches 390 cm²: every face that a ball of 2.5 mm radius touches from outsi
   that stands less than 0.5 mm from another needs a line there, if heat goes that way.
 - **The cold start** runs in steps of 30 s from -40 °C. The screens gain only *0.5 °C* in three minutes from the electronics around them. Each watt of a heater on each screen's carrier would add *2.7 °C* in the
   same time, so a heater of a few watts doesn't bring them from -40 to -20 °C either (Q-77).
-- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.8 °C of warming make a screen of 74 °C.
+- **It adds up.** Every result is so many degrees above the air. Air of 49 °C and 24.9 °C of warming make a screen of 74 °C.
 - **The sun** stands above and behind the wearer, where it lights the largest face, *85 cm²*, and puts *8.6 W* into the goggle: that adds *11 to 14 °C* in a light wind and *14 to 23* in still air. Flipped up under a sun overhead it is as much. The
   sky's own light and what the ground throws back are in those 1,120 W/m². [What it means](../../docs/toughness.md#in-the-sun).
 - **It leaves out** the helmet mount, which takes a little heat away.

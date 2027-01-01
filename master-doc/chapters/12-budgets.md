@@ -33,18 +33,32 @@ One row takes 7.4 µs. The low-light picture is at most 0.5 ms behind the world,
 </div>
 
 <div class="split w75">
-<div class="keep">
+<div>
 
 ## Supplies
 
 {{ page_table("docs/power.md", "Rails", cls="tight") }}
 
 </div>
-<div class="keep">
+<div>
 
 ## Weight
 
-The head unit is 450 g as modelled, with the battery's plug in it, and 450-460 g with coating, adhesive, solder and grease. The aim is to stay under 450 g, like an AN/PVS-31A: it is missed by 10 g at most. It balances 66 mm ahead of the eyes, 2 mm ahead of the mount's hinge. That pulls about a fifth less on the neck. The battery pack, 437 g, hangs on the other side of the head and pulls the helmet back into balance.
+The head unit weighs 440 g as modelled, with the battery's plug in it. Glue, solder and grease bring it to about 442 g. The aim is to stay under 450 g, like an AN/PVS-31A.
+
+{{ page_table("docs/mechanical.md", "Mass budget (head unit)", cls="tight") }}
+
+It balances 66 mm ahead of the eyes, 2 mm ahead of the mount's hinge. That pulls nearly a quarter less on the neck than an AN/PVS-31A. The battery pack, 437 g, pulls from behind.
 
 </div>
 </div>
+
+<div class="new"></div>
+
+## Where the last 10 g came off
+
+Until 1 January 2027 the goggle weighed 449 g, so with glue and solder it would have missed its goal. Seven parts were drawn anew (D-146). Under 20 m of water the goggle's metal still bears 5 times the load at its weakest. The goggle gets 0.2 °C warmer at most, and a shop can still cut every part.
+
+{{ fig("docs/assets/img/lighter.svg", "Cuts through the model as it was and as it is now. Orange is what came off, blue the thicker corners.", height=3.6) }}
+
+{{ page_table("docs/mechanical.md", "Where the last 10 g came off", cls="tight metal") }}

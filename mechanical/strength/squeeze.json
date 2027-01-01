@@ -344,20 +344,20 @@
   "Bottom cover": {
    "ring": "FN-349",
    "count": 1,
-   "stretch_percent": 1.8,
+   "stretch_percent": 1.5,
    "room_mm": [
     0.635,
     0.72,
     0.825
    ],
    "squeezed_percent": [
-    36.2,
-    25.1,
-    8.5
+    36.3,
+    25.2,
+    8.7
    ],
    "push_N_mm": [
-    2.25,
-    0.92,
+    2.27,
+    0.93,
     0.16
    ],
    "filled_percent": [
@@ -365,8 +365,8 @@
     73,
     52
    ],
-   "later_mm": 0.036,
-   "measured_percent": 11.2
+   "later_mm": 0.037,
+   "measured_percent": 11.4
   },
   "Button lid": {
    "ring": "FN-350",
@@ -640,7 +640,7 @@
   "no_touch_percent": 0.0,
   "under_5_percent": 0.0,
   "under_10_percent": 0.0,
-  "median_percent": 15.9
+  "median_percent": 16.0
  },
  "wall_mm_for_1_N_mm": {
   "Pod cover": 0.018,

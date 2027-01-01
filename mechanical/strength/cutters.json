@@ -40,26 +40,26 @@
  "v0.15": {
   "FN-101": {
    "name": "Pod body",
-   "cm2": 80.4,
-   "usual": 94.96,
-   "drill": 1.45,
-   "tilted": 2.36,
-   "long": 0.8,
+   "cm2": 79.6,
+   "usual": 95.14,
+   "drill": 1.47,
+   "tilted": 2.29,
+   "long": 0.68,
    "very_long": 0.17,
-   "groove": 0.19,
+   "groove": 0.2,
    "nothing": 0.05,
    "stays": []
   },
   "FN-102": {
    "name": "Pod cover",
-   "cm2": 40.0,
-   "usual": 99.92,
+   "cm2": 40.7,
+   "usual": 99.87,
    "drill": 0.0,
    "tilted": 0.0,
    "long": 0.0,
    "very_long": 0.0,
-   "groove": 0.06,
-   "nothing": 0.02,
+   "groove": 0.07,
+   "nothing": 0.07,
    "stays": []
   },
   "FN-103": {
@@ -76,14 +76,14 @@
   },
   "FN-106": {
    "name": "Display carrier",
-   "cm2": 23.9,
-   "usual": 100.0,
+   "cm2": 25.4,
+   "usual": 99.99,
    "drill": 0.0,
    "tilted": 0.0,
    "long": 0.0,
    "very_long": 0.0,
    "groove": 0.0,
-   "nothing": 0.0,
+   "nothing": 0.01,
    "stays": []
   },
   "FN-107": {
@@ -100,22 +100,22 @@
   },
   "FN-111": {
    "name": "Sensor housing",
-   "cm2": 331.5,
-   "usual": 93.06,
+   "cm2": 338.0,
+   "usual": 92.31,
    "drill": 0.12,
-   "tilted": 0.68,
-   "long": 5.3,
-   "very_long": 0.39,
-   "groove": 0.37,
-   "nothing": 0.07,
+   "tilted": 0.56,
+   "long": 5.87,
+   "very_long": 0.69,
+   "groove": 0.36,
+   "nothing": 0.09,
    "stays": [
     {
      "at": [
-      45.7,
-      84.1,
+      45.8,
+      84.2,
       -13.4
      ],
-     "mm3": 0.81,
+     "mm3": 0.58,
      "touches": [
       "Silicone bead, buttons' cable"
      ]
@@ -123,82 +123,54 @@
     {
      "at": [
       -40.8,
-      66.6,
-      -18.8
+      66.3,
+      -18.7
      ],
-     "mm3": 0.17,
+     "mm3": 0.41,
      "touches": []
     },
     {
      "at": [
       40.8,
-      66.6,
-      -18.8
+      66.3,
+      -18.7
      ],
-     "mm3": 0.17,
+     "mm3": 0.41,
+     "touches": []
+    },
+    {
+     "at": [
+      45.8,
+      85.3,
+      -12.6
+     ],
+     "mm3": 0.1,
      "touches": []
     }
    ]
   },
   "FN-112": {
    "name": "Rear cover",
-   "cm2": 67.8,
-   "usual": 99.3,
+   "cm2": 67.6,
+   "usual": 99.43,
    "drill": 0.0,
    "tilted": 0.32,
    "long": 0.02,
    "very_long": 0.0,
    "groove": 0.13,
-   "nothing": 0.23,
-   "stays": [
-    {
-     "at": [
-      -10.2,
-      54.7,
-      -8.4
-     ],
-     "mm3": 0.28,
-     "touches": []
-    },
-    {
-     "at": [
-      10.2,
-      54.7,
-      -8.4
-     ],
-     "mm3": 0.28,
-     "touches": []
-    },
-    {
-     "at": [
-      -10.2,
-      54.6,
-      -5.9
-     ],
-     "mm3": 0.26,
-     "touches": []
-    },
-    {
-     "at": [
-      10.2,
-      54.6,
-      -5.9
-     ],
-     "mm3": 0.26,
-     "touches": []
-    }
-   ]
+   "nothing": 0.1,
+   "stays": []
   },
   "FN-113": {
    "name": "Bottom cover",
    "cm2": 82.0,
-   "usual": 99.68,
+   "usual": 99.54,
    "drill": 0.0,
-   "tilted": 0.13,
-   "long": 0.03,
+   "tilted": 0.23,
+   "long": 0.02,
    "very_long": 0.0,
-   "groove": 0.07,
-   "nothing": 0.09,
+   "groove": 0.11,
+   "nothing": 0.1,
    "stays": []
   },
   "FN-116": {
@@ -227,10 +199,10 @@
   },
   "FN-121": {
    "name": "Camera cell",
-   "cm2": 52.8,
-   "usual": 99.8,
+   "cm2": 51.3,
+   "usual": 99.77,
    "drill": 0.0,
-   "tilted": 0.13,
+   "tilted": 0.16,
    "long": 0.02,
    "very_long": 0.0,
    "groove": 0.01,

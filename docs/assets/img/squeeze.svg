@@ -41,8 +41,8 @@
 <path d="M301.2 165.0H636.9" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/>
 <circle cx="501.0" cy="165.0" r="6.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="170" fill="#666666" text-anchor="start">nothing</text>
-<path d="M406.5 183.0H655.8" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
-<circle cx="555.9" cy="183.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<path d="M408.3 183.0H656.7" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="556.8" cy="183.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="735" y="188" fill="#191919" text-anchor="start">0.04 mm</text>
 <path d="M12 196H924" stroke="#dddddd"/>
 <text x="12" y="223" fill="#191919" text-anchor="start">Button lid</text>

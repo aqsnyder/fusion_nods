@@ -142,7 +142,7 @@ Aaron chose the wide goggle on 2026-12-22 (D-29). This is the comparison behind 
 | Noise against the signal, quarter moon and starlight | 1 | 1 | *1.1 and 1.0*, or *1.7 and 1.6* |
 | Camera detail, sensor binned 2x2 | 36 pixels per degree | 36 | *21 to 25* (42 to 51 unbinned, in better light), or *14 to 15* |
 | Furthest point ahead of the eyes | 119 mm | 119 mm | 104 mm, the mount shoe 125 mm |
-| Head unit, all modelled parts | 535 g | *about 550 g* | 450 g, sealed for 20 m of water |
+| Head unit, all modelled parts | 535 g | *about 550 g* | 440 g, sealed for 20 m of water |
 | Balance point ahead of the eyes | 71 mm | *71 mm* | 66 mm |
 | Pull on the neck (mass times distance) | 1 | *1* | 0.8 |
 | Camera above the eye | 0 | 0 | 0 (34 mm until v0.10) |

@@ -321,6 +321,31 @@ The housing stops within a millisecond. What is inside swings on. In the model's
 
 <div class="new"></div>
 
+## When a corner lands first
+
+{{ fig("docs/assets/img/dent.png", "A front corner of the underside after a fall from 1.5 m onto concrete, in two cuts. The redder, the more the metal was stretched. Thin lines: where it stood before. Green: the room of the O-ring.", height=3.9) }}
+
+<div class="split">
+<div>
+
+**In one fall of five the cover of the underside meets the floor first,** mostly with a front corner. Nothing soft is there. The dent gets 1.3 mm deep, and nothing inside is touched.
+
+**The O-ring behind it holds.** Beside the corner its room gets up to a tenth of a millimetre wider, so the ring has less to spare, and a dented corner gets a new ring and a leak test. With thin walls in the corners too it would have opened two to four times as far: that is why these are 1.8 mm thick, and 1.2 between them.
+
+</div>
+<div>
+
+**In one fall of four it is the shoe of the helmet mount.** Then the floor pushes back the bridge that carries the goggle. Its four screws would have torn, right beside the seal under its foot. Now the foot leans on a low ridge of the housing, and they bear more than twice as much.
+
+**What gives first** are the four screws that hold the shoe, from half a metre on if all of the fall goes straight into them. Then the goggle is off its mount, but whole and tight.
+
+**Most other falls** land on a soft eyecup.
+
+</div>
+</div>
+
+<div class="new"></div>
+
 ## In its case
 
 <div class="split w75">
@@ -354,7 +379,7 @@ The housing stops within a millisecond. What is inside swings on. In the model's
 <div class="split">
 <div>
 
-Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 139 Hz, 139 times a second. Its circuit boards ring from 1,580 Hz up.
+Everything has frequencies at which it rings, as a glass does. Shaken there, it swings many times as far. The goggle first rings at 141 Hz, 141 times a second. Its circuit boards ring from 1,580 Hz up.
 
 **On the head** it moves as one solid piece. A body follows its seat most strongly at about 5 Hz, far below.
 

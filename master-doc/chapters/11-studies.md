@@ -57,11 +57,11 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 - **On the helmet:** 13 mm free to the brim, every camera sees past the mount.
 - **Behind a rifle:** a red dot lines up at four heights, with two kinds of sight.
 - **Strength:** nine metal parts and the windows under 20 m of water, the metal also in an aircraft's hold and under knocks. Under water the least to spare is 2.6 times ([chapter 8](#c-08)).
-- **Vibration:** the goggle first rings at 139 Hz, its boards from 1,580 Hz up. In a truck the thermal core gets less than a third of what it allows.
-- **Falls:** how far the circuit boards bend on bare concrete, and how hard a goggle is stopped in its case ([chapter 8](#c-08)).
+- **Vibration:** the goggle first rings at 141 Hz, its boards from 1,580 Hz up. In a truck the thermal core gets less than a third of what it allows.
+- **Falls:** how far boards and metal bend on bare concrete, and how hard a goggle is stopped in its case ([chapter 8](#c-08)).
 - **Seals:** their squeeze, deep water, damp, sand, a hot jet ([chapter 8](#c-08)).
 - **Screws, rings, buttons:** whether each of 75 screws clamps and holds, each ring reaches its stop ([chapter 8](#c-08)), each button clicks ([chapter 7](#c-07)).
-- **Heat:** screens 24.8 °C above still air, in full sun 43.
+- **Heat:** screens 24.9 °C above still air, in full sun 44.
 - **The battery in the frost, a failing cell, a radio nearby, fog, ice and sparks** ([chapter 8](#c-08)).
 
 ## Both eyes and the heat in line

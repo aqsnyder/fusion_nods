@@ -31,12 +31,12 @@ and cable close a ring of an inductor and a capacitor. In waves of 50 V/m, the w
 |---|---|---|---|---|
 | Capacity of the coats | 106 pF and more, or metal on metal | 57 to 210 pF | | |
 | The ring resonates at | 50 to 113 MHz | 70 to 148 MHz | | |
-| Current on a screen's cable's shields | 58 to 1,615 mA | 119 to 1,476 mA | 15 to 72 mA | 12 to 45 mA |
-| Volts in common at the screens' inputs, of what they bear | 0.2 to 4.4 | 0.2 to 4.3 | 0.11 to 0.18 | 0.11 to 0.16 |
+| Current on a screen's cable's shields | 58 to 1,615 mA | 118 to 1,478 mA | 15 to 72 mA | 12 to 45 mA |
+| Volts in common at the screens' inputs, of what they bear | 0.2 to 4.4 | 0.2 to 4.3 | 0.11 to 0.18 | 0.10 to 0.16 |
 | The same with the goggle 5 mm further from the face | 0.2 to 5.6 | 0.2 to 5.4 | 0.16 to 0.38 | 0.14 to 0.20 |
-| The same with nobody wearing it | 0.2 to 2.6 | 0.2 to 15.3 | 0.20 to 0.59 | 0.17 to 0.26 |
-| Current on the battery cable, at most | 479 mA | 254 mA | 171 mA | 99 mA |
-| The same with nobody wearing it | 1,238 mA | 1,254 mA | 1,252 mA | 320 mA |
+| The same with nobody wearing it | 0.2 to 2.6 | 0.2 to 15.2 | 0.19 to 0.59 | 0.17 to 0.25 |
+| Current on the battery cable, at most | 479 mA | 255 mA | 171 mA | 99 mA |
+| The same with nobody wearing it | 1,238 mA | 1,254 mA | 1,251 mA | 320 mA |
 
 If the pins touched bare metal everywhere, 8 mA would be left on a screen's cable. v0.14's holes were bare, but the feet of its carrier were not.
 
@@ -60,7 +60,7 @@ ring to 460 MHz, where hand-held radios send too).
 |---|---|---|---|---|---|
 | At the faces of the screens, behind the eyepieces' openings | 46 | 30 | 27 | 14 | 14 |
 | At the screens' boards | 0.5 | 1.1 | 4.4 | 2.1 | 2.9 |
-| At the main board | 0.3 | 0.4 | 1.4 | 1.5 | 3.1 |
+| At the main board | 0.4 | 0.5 | 1.6 | 1.6 | 3.4 |
 | Behind the cameras' boards | 2.8 | 1.2 | 1.4 | 1.4 | 1 |
 
 The cells know no joints: a cover is one piece with the housing. By hand, the longest stretch of the rear cover without a screw, 90 mm, taken as an open slot, lets in 5 V/m at 155 MHz and 15 at
@@ -97,11 +97,11 @@ python3 spark.py --test    # the spark against its standard, the ring against a 
 | Across the coat in the pins' holes, which gives way at 750 to 1,000 V | 190 to 430 V | 210 to 460 V |
 | Across the two coats under the carrier's feet, 1,500 to 2,000 V | 18 to 310 V | 17 to 350 V |
 | Along the shields of the screen's cable | 26 to 31 A | 45 to 51 A |
-| In common in its plugs | 1.1 to 3.0 V | 2.5 to 6.8 V |
-| For so long it is more than the screens understand | 15 to 30 ns | 1,070 to 1,660 ns |
-| Into one of its lines | 22 to 60 mA | 50 to 136 mA |
+| In common in its plugs | 1.1 to 3.0 V | 2.5 to 6.7 V |
+| For so long it is more than the screens understand | 15 to 30 ns | 1,090 to 1,670 ns |
+| Into one of its lines | 22 to 60 mA | 50 to 134 mA |
 
-15 kV through the air bring about twice as much, and may pierce the coat in a hole. Then the pin itself takes the current, and 0.24 to 1.7 V are left in the plugs.
+15 kV through the air bring about twice as much, and may pierce the coat in a hole. Then the pin itself takes the current, and 0.24 to 1.6 V are left in the plugs.
 
 **Onto a lid.** Every cover, cap and ring lies on a coat, and so do the heads of its screws. So a lid is charged until the coat under one of the heads breaks, at 750 to 1,000 V. The program looks in the 3D file for what stands nearest behind each, and at how many volts the spark would rather jump there:
 
@@ -127,7 +127,7 @@ python3 spark.py --test    # the spark against its standard, the ring against a 
 - **The waves:** `--test` compares with textbooks: a plain wave to 0.1 %, an antenna's resistance and field to 3 %, the inductance of a square of wire to 1 %. The ring's sums agree to
   0.1 % with a run in which the capacitor stands among the cells, and what a wave from any direction brings to it, taken from a run in which the ring sends, to 0.1 % with a run of the wave itself.
   With goggle, helmet, head and pack among the cells more than nine in ten of 660 such comparisons agree to 1 %, and the worst is 14 % off.
-- **The cells:** cells of 4 mm instead of 8 further out change the ring's currents by at most 10 %, and 80 mm more room round everything by 14 %. At the goggle it matters more, because larger cells
+- **The cells:** one of them always stays free between a pod and the housing. A pod's cover is thinner than a cell and would fall into it, so it moves one cell towards the eye. Cells of 4 mm instead of 8 further out change the ring's currents by at most 10 %, and 80 mm more room round everything by 14 %. At the goggle it matters more, because larger cells
   shrink the gap between lens cell and nose. With 3 mm instead of 2 the highest current without foil falls by *two fifths*, but with the foil by 7 % only. `--face` counts in cells of 3 mm.
   The strip round the battery cable stands at the first clip in these sums. In the middle between the two clips, where it goes, the currents are the same to 3 %.
 - **Guesses that count:** what the signals share with the shields in each plug, *0.1 nH*. I-PEX says that [all its shells have many contacts to the board](https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_CABLINE-CA_II_E.pdf), but no

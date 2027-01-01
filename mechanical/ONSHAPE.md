@@ -63,6 +63,7 @@ python3 ../heat/heat.py                        # how warm does it get? heat/READ
 python3 layout.py version "v0.15" "what changed" # then put its name into NOW and SAVED in layout.py, and the older one into BEFORE; a correction ("v0.15.1") only into SAVED
 python3 boards.py v0.15                        # outlines and part positions for KiCad, in mechanical/ecad/
 python3 section.py                             # docs/assets/img/section.svg
+python3 lighter.py OLDER.glb                   # docs/assets/img/lighter.svg: what came off since an older 3D file
 python3 fit.py check                           # the KiCad boards against the goggle, component by component
 python3 fit.py edges                           # the room beside each board's edges, in mechanical/ecad/edges.json; then hw/tools/tabs.py
 python3 machining.py                           # STEP files and drawings of the parts to make that have changed, in mechanical/parts/
@@ -73,7 +74,7 @@ python3 photo.py                               # docs/assets/img/goggle-render.p
 
 `push`, `assemble`, `pose`, `fit.py place`, `worn.py` and `photo.py` change the model, if only for a picture. All that run between two of these share what they have read, so run the others in a row.
 
-`clash`, `walls`, `seal.py`, `together.py`, `section.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
+`clash`, `walls`, `seal.py`, `together.py`, `section.py`, `lighter.py` and `fit.py` need `manifold3d` and `numpy`; `seal.py` also needs `scipy` and `Pillow`,
 `fit.py` KiCad 10, `machining.py` `cadquery-ocp-novtk==7.9.3.1` and Chromium, and `photo.py` `Pillow` and the Liberation fonts. All but
 `layout.py` on its own needs Onshape access: a cloud session with Onshape connected adds the credentials.
 
@@ -148,7 +149,8 @@ Everything that this list held until v0.14 is drawn in v0.15. What is left waits
 - **Low-light lens FN-303:** both kinds are drawn after their maker's drawing (D-97), 20 mm wide at the head and 29.95 mm from the picture to the front rim. Measure one (Q-34). Its sizes stand in `CAMLENS` in `goggle.fs`, radius first, then the distance from the picture.
   The camera cell FN-121, its nut FN-122, the window's cap FN-129 and the O-rings FN-318 and FN-351 go with them. A lens with a knurled rim needs no nicks (D-135).
 - **Four screws M1.6 x 0.35** from the rear cover FN-112 into the core's back, once FLIR's drawing shows where (Q-28).
-- **The shoe's screws FN-329,** of A286 steel: whether their heads fit, and where the holes really are, shows on the shoe (Q-32). Then the top of the mount bridge FN-126 follows.
+- **The shoe's screws FN-329,** of A286 steel: whether their heads fit, and where the holes really are, shows on the shoe (Q-32). Then the top of the mount bridge FN-126 follows. It should get a step behind the shoe,
+  1.5 mm high, for the shoe to lean on like the bridge's foot on its ridge: in a fall onto the shoe these four screws are [what gives first](../docs/toughness.md#what-gives-in-a-fall).
 - **The battery sockets** may be longer behind their panel than Fischer's catalogue tells (Q-72): look before FN-126 and FN-131 are cut.
 - **The thermal core's frame** isn't joined to the housing: it touches anodised faces, soft pads and an O-ring. FLIR wants its magnesium on the chassis, against radio (section 4.2 of its
   [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)). A ring of wire under one of its four rear screws would do, to a spot of bare metal on the rear cover (Q-85).
@@ -185,3 +187,5 @@ Everything that this list held until v0.14 is drawn in v0.15. What is left waits
 | v0.15.1 | `1886e50e7d477d919c8dc4d7` | 2026-12-31 | A notch in the rim of the bottom cover FN-113 under board A's USB-C socket, 0.35 mm deep: they stood 0.03 mm apart, and a socket that sits a little high on its solder would have touched the cover. No other part changed |
 | Boards of 2027-01-01 | `6a36172075f13f3236ea0c93` | 2027-01-01 | v0.15.1 with the newest boards: three capacitors more on board A, 23 others closer to the FPGA's balls, board D laid out again for a switch that limits its current and a thermometer (D-144). In the table the new texts of five bought or moulded parts (D-142, D-145). No other part changed, so the drawings keep the name v0.15.1 |
 | v0.15.2 | `cc4b3bc3207b9ce2854d7a9c` | 2027-01-01 | Two steps in the lower edge of the rear cover FN-112, 0.35 mm deep. The frames that hold the cable boots to the pods reach 0.1 mm past the cover's outer face, just below its edge, so they would have scraped along it each time the pods are put on or lifted off. `together.py` had counted these frames among the soft parts and left them out; now it moves them with the pods, and it opens the goggle again as well, as [the manual](../docs/mechanical.md#opening-it-again) says. No other part changed |
+| v0.15.3 | `a4af5877b96bc0dc9694144f` | 2027-01-01 | 10 g lighter (D-146). The webs beside the thermal core are hollow down to the floor, and the rear cover's two screws in them stand 0.9 mm further in. Walls of 1.2 mm round the main board's bay, so the bottom cover's rim grew with its opening. Thinner camera cells, pod covers and display carriers, the pods' rear corners cut off. Seven made parts changed: FN-101, 102, 106, 111, 112, 113 and 121. 439 g with the plug, 427 g without, pack 437 g |
+| v0.15.4 | `9ae25cd2ea86a1235c0f9a9e` | 2027-01-01 | Two changes of the housing FN-111 for a fall, 0.7 g. The main board's bay is 1.8 mm thick in the round of its four corners, 1.2 in between, and the bottom cover FN-113 follows: with 1.2 all round a fall on a corner would have opened the groove of its O-ring twice as far as in v0.14. A ridge 2 mm high stands behind the foot of the mount bridge, which leans on it when the goggle lands on its shoe (D-147). The bridge kept its shape, its drawing says how far its foot may be from its holes. The recess under it is drawn a little narrower at its sides, where Open CASCADE had passed over two cuts without a word; now the build stops when it does. 440 g with the plug, 428 g without |

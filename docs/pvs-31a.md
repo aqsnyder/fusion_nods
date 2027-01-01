@@ -19,9 +19,9 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 
 | | AN/PVS-31A | Ours, model v0.15 | |
 |---|---|---|---|
-| Weight before the eyes | Under 450 g, with its AA cell | *450 g* as modelled, *450 to 460 g* with coating and solder | Missed, by *10 g* at most |
+| Weight before the eyes | Under 450 g, with its AA cell | *440 g* as modelled, *about 442 g* with glue and solder | **Met,** by *8 g* |
 | Weight on the helmet in all | The same, plus a battery pack if one is worn | *437 g* more: the battery pack at the back, which balances the goggle | Heavier |
-| Pull on the neck | *84 mm* ahead of the eyes, read off photographs | *66 mm*, with about the same weight | **Better,** a fifth less |
+| Pull on the neck | *84 mm* ahead of the eyes, read off photographs | *66 mm*, with about the same weight | **Better,** nearly a quarter less |
 | Size, long, wide, high | 119 x 107 x 86 mm | *115 x 110 x 84 mm* | **Met,** within 3 mm |
 | Time on a battery | At least 8 h, 16 h on average, from one AA cell | *6.9 to 10.0 h*, the least if every load is at its highest | **Met** up to *7.6 W*, not the average |
 | Time with a battery pack | At least 24 h, 50 h on average, from four AA cells | The same *6.9 to 10.0 h* | Not met |
@@ -44,7 +44,7 @@ Theirs, unless another source is linked: L3Harris's sheets of [2020](https://www
 | Delay of the picture | None | *Under 5 ms*, heat *8 to 10 ms* | Not met; too short to notice |
 | Temperature, shock, eye spacing, eye relief | On none of the sheets | [-40 to 49 °C](toughness.md), 75 g, 58 to 72 mm, 20 mm | Can't be compared |
 
-So it beats the AN/PVS-31A in what you see at once, in heat, and in balance. It falls short in fine detail, in the darkest nights and in battery life. Fine detail is the
+So it beats the AN/PVS-31A in what you see at once, in heat, and in balance, and weighs about the same before the eyes. It falls short in fine detail, in the darkest nights and in battery life. Fine detail is the
 price of the wide picture, and so is a small part of what is missing in the darkest nights, because a lens that shows it gathers less light. Most of that is the camera sensor's own noise, which an image tube doesn't have.
 
 ## Sharpness
@@ -114,4 +114,4 @@ Between *half a metre and 4 m* ours has no answer in full light: there is only t
 ## The wide one
 
 L3Harris's panoramic goggle, the [GPNVG](https://l3harris.com/sites/default/files/2025-01/cs-ivs-white-phosphor-ground-panoramic-night-vision-gpnvg-spec-sheet.pdf), shows 97 x 40° with four tubes, weighs under 800 g and runs 14 hours. It is wider than ours by 25°, ours is taller by *5 to 10°*,
-and ours is 350 g lighter before the eyes. Turning our two cameras and pods *12.5° outwards* would make about 97° too, with both eyes seeing the middle 47°. It would need another housing, but the same lenses, screens and boards. An idea, not a plan.
+and ours is *about 360 g* lighter before the eyes. Turning our two cameras and pods *12.5° outwards* would make about 97° too, with both eyes seeing the middle 47°. It would need another housing, but the same lenses, screens and boards. An idea, not a plan.
