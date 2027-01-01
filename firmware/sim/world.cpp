@@ -233,6 +233,13 @@ World::World() {
     screen[e].bus.address = 0x4c;
     screen[e].bus.powered = [this, e] { return screen[e].up(); };                  // in reset it doesn't acknowledge
     screen[e].bus.told = [this, e](auto &m) { screen[e].told(m); };
+    Air &a = screen[e].air;
+    a.name = screen[e].name;
+    a.wrong = e ? -0.2 : 0.2;
+    a.bus.address = 0x44;
+    a.bus.powered = [this, e] { return screen[e].air.there && screen[e].fed() && t >= screen[e].air.done; };
+    a.bus.told = [this, e](auto &m) { screen[e].air.told(m); };
+    a.bus.asked = [this, e] { return screen[e].air.answers(pods + 0.5, vapour); };                // board D there is that much warmer than the screen: its README, "Heat"
   }
 }
 
@@ -426,7 +433,31 @@ void Camera::sync(int clocks, int pitch, int rows) {
   noted("sync", shown.rows);
 }
 
+void Air::told(const std::vector<uint8_t> &m) {
+  if (m.size() != 1 || m[0] != 0xfd) { world->complaints.say(world->t, "%s thermometer: told something else than to measure", name.c_str()); return; }
+  world->note("%s thermometer told\t%d", name.c_str(), m[0]);
+  done = world->t + 8.3 * MS;                           // at most
+  holds = true;
+  measured++;
+}
+
+std::vector<uint8_t> Air::answers(double celsius, double vapour) {
+  std::vector<uint8_t> out;
+  if (!holds) return out;
+  double damp = std::min(100.0, 100 * vapour / (6.112 * exp(17.62 * celsius / (243.12 + celsius))));
+  for (double v : {(celsius + wrong + 45) / 175, (damp + 6) / 125}) {
+    uint32_t word = (uint32_t)lrint(65535 * std::clamp(v, 0.0, 1.0)), rest = (word ^ 0xff00) << 8;
+    for (int b = 23; b >= 8; b--) if (rest >> b & 1) rest ^= 0x131u << (b - 8);                    // what is left of a division by x^8 + x^5 + x^4 + 1
+    for (uint32_t b : {word >> 8, word & 255, rest ^ garbled}) out.push_back((uint8_t)b);
+  }
+  world->note("%s thermometer asked\t%d", name.c_str(), out[0] << 8 | out[1]);
+  holds = false;
+  fetched++;
+  return out;
+}
+
 bool Screen::up() const { return vpod && en && run && !lost && world->t > freed(); }
+bool Screen::fed() const { return vpod && en && !lost && world->t > en_at + SUPPLIED; }
 
 void Screen::supply(bool on) {
   if (!on && vpod && (en || world->t - en_at < 480 * MS)) world->complaints.say(world->t, "%s screen: 5 V taken away too early", name.c_str());

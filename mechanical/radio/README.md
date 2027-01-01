@@ -83,7 +83,7 @@ taken as an open slot, *-114 dBm* get to a radio 0.3 m away.
 
 ## A spark
 
-[`spark.py`](spark.py) asks where a spark from a charged person goes (ENV-17): 8 kV by touch, 15 kV through the air. In words: [docs/toughness.md](../../docs/toughness.md#when-a-spark-jumps-over), decision D-143.
+[`spark.py`](spark.py) asks where a spark from a charged person goes (ENV-17): 8 kV by touch, 15 kV through the air. In words: [docs/toughness.md](../../docs/toughness.md#when-a-spark-jumps-over), decisions D-143 and D-144.
 
 ```bash
 python3 spark.py           # spark.json and docs/assets/img/spark.svg, five seconds
@@ -107,8 +107,8 @@ python3 spark.py --test    # the spark against its standard, the ring against a 
 
 | | Nearest behind it | | A spark jumps at |
 |---|---|---|---|
-| **Pod cover** | C60 of board D | 0.20 mm | **1,340 V**: tape goes between (D-143) |
 | Cap behind the battery socket | The socket's wires | 0.37 mm | 2,060 V |
+| Pod cover | C60 of board D | 0.47 mm | 2,470 V. Until board D was laid out again (D-144) 0.20 mm and 1,340 V |
 | Button lid | C2 of board F | 0.59 mm | 2,910 V |
 | Rear cover | C64 of board B | 0.64 mm | 3,080 V |
 | Key plate | C1 of board F | 0.80 mm | 3,660 V |

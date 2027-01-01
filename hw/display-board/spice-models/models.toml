@@ -21,7 +21,8 @@ Rd dn 0 1e9
 B1 f1 gnd I = V(f1,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-{td})/0.02) - (1-V(on))*s((3*{td}-V(dn))/0.02)))
 B2 f2 gnd I = V(f2,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-2*{td})/0.02) - (1-V(on))*s((2*{td}-V(dn))/0.02)))
 B3 f3 gnd I = V(f3,gnd)*(1e-9 + 1e-2*(1 - V(on)*s((V(up)-3*{td})/0.02) - (1-V(on))*s(({td}-V(dn))/0.02)))
-Ien vcc en 7u
+* its own pull-up at EN works only when it has a supply
+Bie vcc en I = 7u*s((V(vcc,en)-0.2)/0.03)
 Rv vcc gnd 200k
 .ends
 '''
@@ -95,26 +96,44 @@ Bi vin gnd I = max(0, i(Vs))
 .ends
 '''
 
-[models."NID5100GWH"]                        # 31 mV across itself at a light load, 0.1 ohm at a heavy one, more under 3.7 V, nothing backwards
+[models."TPS259472ARPWR"]                     # 17 mV across itself at a light load, 28 mohm at a heavy one, a slow start, a current limit, nothing backwards
 kind = "subckt"
-name = "IDEALDIODE"
-pins = [1, 2, 3, 5, 6]
-placeholder = "behavioural: ron ohm, and at a low voltage 0.31 V/A for each volt over 0.6 (from the maker's curves), closed 0.2 ms after 1.2 V come in, lets go 5 us after the voltage across it falls under 31 mV; body diode. Tells its current at pin 5, 1 V for 1 A"
+name = "EFUSE"
+pins = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+placeholder = "behavioural: on at 1.20 V at EN and off at 1.09, 45 us later. Lets the output rise no faster than 0.78 times the voltage of the capacitor at DVDT, which it fills with idvdt (2.21 uA, 0.81 to 3.82). Stops at twice the limit at once and comes down to the limit, ILM at 0.607 V, within 0.4 ms. Holds the output at vcl volts at most. Shuts within 1 us when the output is 29 mV over the input, in 20 us under that. Its thermal stop is left out. Tells its current at its PG pin, 1 V for 1 A"
 spice = '''
-.subckt IDEALDIODE in gnd en st out
+.subckt EFUSE en sel pg pgth in out dvdt gnd ilm timer
 .func s(x) {0.5*(1+tanh(x))}
-Bon on 0 V = s((V(in,out)-0.031)/0.002)*(1-s((V(en,gnd)-0.8)/0.05))*s((V(in,gnd)-1.2)/0.05)
-Ron on 0 1e6
-Bg 0 g I = 1u*(V(on)*(1.05-V(g))/70 - (1-V(on))*V(g)/1.7)
+Bok k0 0 V = s((V(en,gnd)-1.2+0.11*V(ok))/2m)*s((V(in,gnd)-2.53+0.11*V(ok))/10m)
+Rok k0 ok 1k
+Cok ok 0 65n
+* the capacitor at DVDT leads the output up
+Bd gnd dvdt I = {idvdt}*s((V(ok)-0.5)/0.05)*min(1, (9-V(dvdt,gnd))/0.5) - 1m*V(dvdt,gnd)*s((0.5-V(ok))/0.05)
+Rd dvdt gnd 1e9
+* the transistor that blocks backwards: g goes to 1 within 50 us and back in 1 us, or in 20 us when little flows back
+Bon on 0 V = s((V(in,out)-0.0169)/0.002)
+Bg 0 g I = 1u*(V(on)*(1.05-V(g))/17 - (1-V(on))*V(g)*(0.05+1.7*s((-0.029-V(in,out))/0.003)))
 Cg g 0 1p
 Rg g 0 1e12
+* the limit: twice the set value at first
+Bl 0 lim I = min(V(err), (2-V(lim))/0.02)
+Be err 0 V = 1-V(ilm,gnd)/0.607/(1-0.5*s((1.9-V(out,gnd))/0.1))
+Cl lim 0 130u
+Rl lim 0 1e6
 Vs in a 0
-Bd a out I = V(a,out)*V(g)/max({ron}, 0.31/max(V(in,gnd)-0.6, 0.1))
-Dbody a out DBODY
+* a bridge before the first microsecond: so the calculation finds the state in which everything has settled
+Bboot a out I = V(a,out)*(time > 1u ? 0 : 10)
+* switched off, it lets nothing through
+Bf a out I = V(a,out) > 0 ? s((V(ok)-0.5)/0.05)*min(V(a,out)*V(g)/{ron}, max(0, min(V(lim), 20*(min(0.775*V(dvdt,gnd), {vcl})-V(out,gnd))))) : V(a,out)*V(g)/{ron}
+Bi gnd ilm I = 182u*max(0, I(Vs))
+Bq in gnd I = 0.43m*s((V(in,gnd)-2.5)/0.05)
+Bqo out gnd I = 0.23m*s((V(out,in)-0.02)/0.005)*s((V(in,gnd)-2.5)/0.05)
 * the board leaves this pin open: here it shows the current
-Bst st gnd V = I(Vs)
-Ren en gnd 1e9
-.model DBODY D(is=1e-9 rs=0.3 n=1.2)
+Bpg pg gnd V = I(Vs)
+Ren en gnd 1e8
+Rsel sel gnd 1e7
+Rth pgth gnd 1e7
+Rt timer gnd 1e7
 .ends
 '''
 
@@ -166,7 +185,7 @@ D1 a k DS
 .ends
 '''
 
-[models."T520B227M006ATE045"]                # 220 uF, 45 mohm
+[models."T520A107M006ATE045"]                # 100 uF, 45 mohm
 kind = "subckt"
 name = "STORE"
 pins = [1, 2]
@@ -228,11 +247,11 @@ B3 avee 0 I = V(avee)*(1/{rnegr} + (1/{rneg}-1/{rnegr})*s((V(rst)-0.9)/0.05))
 kind = "subckt"
 name = "BOARDA"
 pins = [3, 6, 30]
-placeholder = "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm. The 5.3 V begin at v0 volts"
+placeholder = "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm. The 5.3 V begin at v0 volts. The pod cable is in (c0 = 1) or out (0), and changes that at t5"
 spice = '''
 .subckt BOARDA v5 rst en
 .func s(x) {0.5*(1+tanh(x))}
-* the battery plug is open from t1 to t2 and from t3 to t4; the pod cable is open from t5 on
+* the battery plug is open from t1 to t2 and from t3 to t4; the pod cable is pulled at t5, or plugged in then if c0 is 0
 Vb bat 0 {vb}
 Vp plug 0 PWL(0 1 {t1} 1 {t1+1u} 0 {t2} 0 {t2+1u} 1 {t3} 1 {t3+1u} 0 {t4} 0 {t4+1u} 1)
 Bp bat vin I = V(bat,vin)*(1e-9 + 10*s((V(plug)-0.5)/0.05))
@@ -241,14 +260,15 @@ Br vin 0 I = {prest}/max(V(vin),1)*s((V(vin)-2.8)/0.05)
 * the converter: 5.3 V, 3 A at most; under 5.5 V its upper switch stays on and lets current back. It takes 12.5 ms at least to come up.
 * The load switch was closed ahead of it. It works from 1.6 V on, waits another 0.6 ms and then follows by 2.5 V in a millisecond, 30 %
 * faster than it does as a rule
-Bc 0 vpod I = V(c)
+* before the first microsecond it is a plain source, for the calculation's start
+Bc 0 vpod I = time > 1u ? V(c) : 10*(V(ramp)-V(vpod))
 Vt ramp 0 PWL(0 {v0} 4.87m {v0} 5.77m {max(v0,2.23)} 13m 5.3 100 5.3)
 Bk c 0 V = s((V(vin)-3)/0.05)*max(0, min(3, 60*(min(V(ramp), V(vin)*0.97)-V(vpod))))
 Bi vin 0 I = V(c)*V(vpod)/0.92/max(V(vin),1)
 Bb vpod vin I = max(0, V(vpod)-V(vin)-0.02)/0.06*s((V(vin)-2.8)/0.05)
 Co vpod 0 24u
 Rz vpod 0 100k
-Vc cab 0 PWL(0 1 {t5} 1 {t5+1u} 0)
+Vc cab 0 PWL(0 {c0} {t5} {c0} {t5+1u} {1-c0})
 Bw vpod v5 I = V(vpod,v5)*(1e-9 + 5*V(cab))
 Ve en0 0 PULSE(0 1.8 1m 10u 10u 100 200)
 Vr rst0 0 1.8

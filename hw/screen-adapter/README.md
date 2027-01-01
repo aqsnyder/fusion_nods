@@ -119,7 +119,7 @@ No cable until step 4, no screen until step 6.
 2. Supply on, then the kit, its FPGA still empty. `1V8` reads 1.8 V, `VPOD` 0 V, `EN` and `RST` at J4 less than 0.4 V. JP2 to `ON`: `VPOD` 5.3 V, and the green
    LED lights. Turn the supply up to 6.5 V: `VPOD` stays under 5.55 V. Back to 5.3 V.
 3. Load the FPGA's design. When it raises `POD_EN`, `EN` reads 1.8 V and not more: that proves the wire and the bank's voltage before the screen board is on them.
-4. All off. The cable to a screen board without a screen. On again: `VPOD` rises slowly at this limit, because the screen board first fills its store of 440 uF.
+4. All off. The cable to a screen board without a screen. On again: `VPOD` stands at once, and the supply gives *0.1 A* for *30 ms*, while the screen board fills its store of 500 uF.
 5. `POD_EN` high, half a second after the 5.3 V. Go on with the screen board's own list ([First power-up](../display-board/README.md#first-power-up)).
 6. All off, fit the screen, supply at 5.3 V and 1 A. First a still test pattern, then the camera.
 
@@ -127,11 +127,11 @@ To switch off: `POD_EN` low, then JP2 or the supply. A pulled plug does no harm 
 
 ## Simulation
 
-`screen-adapter.spice.toml`. U1 and U2 run on TI's own models. The screen board is ours: its store of 440 uF and a constant current.
+`screen-adapter.spice.toml`. U1 and U2 run on TI's own models. The screen board is ours: its switch, its store of 500 uF and a constant current.
 
 | Case | Result |
 |---|---|
-| Switched on into an empty store, 5.3 V | Up after *6 ms*. The supply gives 0.9 A for *2.5 ms*, well under U1's limit |
+| Switched on, 5.3 V, the screen board's store empty | Up after *6 ms*. Then the supply gives *0.2 A* for *14 ms*, with that board's switch as quick as it may be |
 | White picture, 0.6 A | 5.2 V at the cable with 0.1 ohm of supply leads (limit 5.15 V) |
 | The supply jumps to 12 V | 5.36 V at most reach the cable (limit 5.8 V), then U1 opens |
 | Cable shorted to ground | U1 limits: the supply sees 1.7 A |

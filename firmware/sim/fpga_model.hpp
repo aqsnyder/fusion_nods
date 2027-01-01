@@ -48,6 +48,7 @@ struct FpgaModel : Chip {
   double word_done = NEVER;                             // the first word is on its way until then. NEVER: it waits
   bool mid = false;                                     // between a start and a stop
   uint8_t refused[4] = {};
+  uint32_t got = 0;                                     // the last four bytes that it has read there
 
   // For the tests
   double written[2][9] = {}, slack = NEVER;             // when each row of shifts came, and how long before it was wanted
@@ -84,6 +85,7 @@ struct FpgaModel : Chip {
     light[0] = light[1] = sum[0] = sum[1] = 0;
     queue.clear();
     memset(refused, 0, sizeof refused);
+    got = 0;
     events.clear();
     event = 0;
     w.core.lines = false;
@@ -125,7 +127,7 @@ struct FpgaModel : Chip {
       case 6: return pictures;
       case 7: return (uint32_t)(eye[1].good << 31 | eye[0].good << 30 | sends << 29 | over << 27);
       case 8: return (uint32_t)(cam_ready[1] << 17 | cam_ready[0] << 16 | queue.size());
-      case 9: return 0;
+      case 9: return got;
       case 10: return (uint32_t)refused[3] << 24 | refused[2] << 16 | refused[1] << 8 | refused[0];
       case 11: case 12: return eye[(a & 15) - 11].sent;
       case 13: case 14: return line((a & 15) - 13) ? w.camera[(a & 15) - 13].taken : 0;
@@ -211,7 +213,7 @@ struct FpgaModel : Chip {
     if (word_done <= t) sent();
     if (word_done == NEVER && word_begins() <= t) {
       uint16_t d = queue.front();
-      if (d >> 11 & 1) for (int b = 0; b < 4; b++) if (d >> (12 + b) & 1) bus(b).began = t;
+      if (d >> 11 & 1) for (int b = 0; b < 4; b++) if (d >> (12 + b) & 1) for (I2cDevice *i : bus(b)) i->began = t;
       word_done = t + bits(d);
     }
     for (int e = 0; e < 2; e++) {
@@ -349,19 +351,30 @@ struct FpgaModel : Chip {
   double shown(int e) { return shows(e) ? sum[e] / (3200.0 * rows()) : 0; }     // 0 to 255, of the picture that is on the screen
 
   // ---- the slow lines ----
-  I2cDevice &bus(int b) { return b < 2 ? w.camera[b].bus : w.screen[b - 2].bus; }
+  std::span<I2cDevice *const> bus(int b) {                // a thermometer hangs on a screen's two wires as well
+    if (!hangs[0][0]) for (int e = 0; e < 2; e++) hangs[e][0] = &w.camera[e].bus, hangs[2 + e][0] = &w.screen[e].bus, hangs[2 + e][1] = &w.screen[e].air.bus;
+    return {hangs[b], b < 2 ? 1u : 2u};
+  }
+  I2cDevice *hangs[4][2] = {};
   void sent() {
     uint16_t d = queue.front();
     queue.pop_front();
     word_done = NEVER;
     mid = !(d >> 10 & 1);
+    bool reads = d >> 9 & 1;
+    uint8_t all = 0xff;
     for (int b = 0; b < 4; b++) {
       if (!(d >> (12 + b) & 1)) continue;
       bool there = b < 2 ? cam_ready[b] : reg[0x26] >> b & 1;
-      bool takes = there && (d >> 11 & 1 ? bus(b).start(d & 255) : bus(b).byte(d & 255));
-      if (!takes && !(d >> 9 & 1)) refused[b]++;
-      if (d >> 10 & 1 && there) bus(b).stop();
+      bool takes = false;
+      if (there) for (I2cDevice *i : bus(b)) {
+        if (reads) all &= i->read();
+        else takes |= d >> 11 & 1 ? i->start(d & 255) : i->byte(d & 255);
+        if (d >> 10 & 1) i->stop();
+      }
+      if (!takes && !reads) refused[b]++;
     }
+    if (reads) got = got << 8 | all;
   }
 
   double lamp(int l) override { return running() ? std::min(1.0, (double)reg[0x2a + l] / reg[0x29]) : 0; }

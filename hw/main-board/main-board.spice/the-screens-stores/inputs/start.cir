@@ -208,10 +208,10 @@ Bout a out I = V(on,gnd) > 0.7 ? max(min(V(s,gnd), V(in,gnd)) - V(out,gnd), 0)/0
 Bshows shows gnd V = I(Vs)
 Bq qod gnd I = V(on,gnd) > 0.7 ? 0 : V(qod,gnd)/24
 .ends
-Bl n_VPOD_L sl I = max(0, V(n_VPOD_L,sl) - 0.03)/0.45
-Cl sl 0 440u
-Br n_VPOD_R sr I = max(0, V(n_VPOD_R,sr) - 0.03)/0.45
-Cr sr 0 440u
+Bl n_VPOD_L sl I = 0.095*(1 + tanh((V(n_VPOD_L) - 4.2)*10))*tanh(max(0, V(n_VPOD_L,sl))/0.06)
+Cl sl 0 600u
+Br n_VPOD_R sr I = 0.095*(1 + tanh((V(n_VPOD_R) - 4.2)*10))*tanh(max(0, V(n_VPOD_R,sr))/0.06)
+Cr sr 0 600u
 
 .control
 set filetype=ascii

@@ -47,15 +47,22 @@ J2Y, J1Y = -2.4, 7.65
 PLACE = {
     'J2': (0, J2Y, 90, 'F'), 'J1': (0, J1Y, 0, 'F'),
     'H1': (-15.2, -11.1, 0, 'F'), 'H2': (15.2, -11.1, 0, 'F'), 'H3': (-15.2, 13.4, 0, 'F'), 'H4': (15.2, 13.4, 0, 'F'),
-    'FID1': (8.3, -7.6, 0, 'F'), 'FID2': (-12.4, 2.6, 0, 'F'), 'FID3': (6.4, 20.1, 0, 'F'),
+    'FID1': (8.3, -7.6, 0, 'F'), 'FID2': (-12.4, 2.6, 0, 'F'), 'FID3': (-3.05, 13.4, 0, 'F'),
     # bottom right: boost, buck, bulk
     'U3': (12.88, 9.35, 0, 'F'), 'L2': (12.4, 6.2, 0, 'F'), 'C20': (15.76, 7.3, 90, 'F'), 'C21': (15.76, 10.28, 90, 'F'),
     'R22': (10.27, 8.68, 90, 'F'), 'R23': (10.27, 10.6, 90, 'F'),
     'U2': (7.92, 13.5, 180, 'F'), 'C10': (9.95, 13.5, 90, 'F'), 'L1': (12.05, 13.85, 0, 'F'), 'C11': (12.25, 11.88, 0, 'F'),
-    'R11': (5.55, 14.8, 0, 'F'), 'R10': (7.5, 15.08, 0, 'F'), 'C12': (0.8, 14.2, 0, 'F'),
-    # below J1: the switch behind the cable's contacts. Right leg: the store. The two big ones are 2.1 mm high and stand clear of the
-    # pod cable, of the cover's rim and of the boss at (6.8, 18.6)
-    'U10': (4.85, 13.15, 0, 'F'), 'C6': (2.83, 13.4, 90, 'F'), 'C1': (6.3, 16.65, 0, 'F'), 'C60': (10.45, 17.55, 90, 'F'), 'C61': (13.9, 17.55, 90, 'F'),
+    'R11': (6.12, 13.05, 90, 'F'), 'R10': (7.87, 15.1, 0, 'F'), 'C12': (-0.2, 13.95, 0, 'F'),
+    # right leg: the switch behind the cable's contacts, its capacitors and resistors, and three parts of the store. Those are 1.8 mm high and
+    # stand 0.6 mm or more from the pod's cover: from its rim right of x = 15.64 and below y = 20.4, and from its post at (6.8, 18.6). Nothing
+    # higher than 0.6 mm stands below J1, where the pod cable passes
+    'U10': (6.3, 17.6, 0, 'F'), 'C6': (5.9, 15.02, 0, 'F'), 'C1': (6.82, 19.57, 0, 'F'), 'R35': (8.3, 17.3, 90, 'F'), 'C65': (8.3, 19.22, 90, 'F'),
+    'R33': (3.95, 13.05, 90, 'F'), 'R34': (2.91, 13.05, 90, 'F'), 'C67': (1.87, 13.05, 90, 'F'),
+    'C60': (9.88, 17.4, 90, 'F'), 'C61': (12.06, 17.4, 90, 'F'), 'C62': (14.24, 17.4, 90, 'F'),
+    # upper left: the rest of the store
+    'C63': (-12.93, -2.5, 90, 'F'), 'C64': (-10.73, -2.5, 90, 'F'),
+    # left, far from what gets warm: the sensor for warmth and damp
+    'U11': (-14.95, 4.29, 0, 'F'), 'C66': (-13.1, 4.62, 90, 'F'),
     # top right: inverter
     'U7': (13.88, -6.6, 0, 'F'), 'C23': (15.9, -7.1, 90, 'F'), 'C22': (11.65, -9.2, 90, 'F'), 'C24': (11.65, -6.15, 90, 'F'),
     'C25': (12.0, -3.1, 270, 'F'), 'R24': (15.3, -4.75, 0, 'F'), 'R25': (15.3, -3.7, 0, 'F'), 'R26': (10.3, -3.5, 270, 'F'),
@@ -65,7 +72,7 @@ PLACE = {
     'R9': (-10.2, -8.35, 0, 'F'),
     # at the two sides, each beside its supply: the switches that empty AVEE and AVDD
     'Q3': (14.9, 1.1, 0, 'F'), 'R27': (14.95, -0.55, 0, 'F'), 'R17': (14.95, 3.05, 0, 'F'), 'R18': (14.95, 4.15, 0, 'F'),
-    'Q4': (-15.0, 1.2, 0, 'F'), 'R28': (-14.95, -0.45, 0, 'F'), 'R19': (-14.95, 2.85, 0, 'F'),
+    'Q4': (-15.0, 1.2, 0, 'F'), 'R28': (-14.95, -0.45, 0, 'F'), 'R19': (-14.95, 2.72, 0, 'F'),
     # bottom left: sequencer and reset gate
     'U1': (-14.0, 7.3, 0, 'F'), 'U6': (-14.6, 10.4, 0, 'F'), 'U5': (-12.05, 13.6, 0, 'F'), 'C4': (-12.35, 10.6, 90, 'F'),
     'C2': (-10.85, 5.8, 0, 'F'), 'R1': (-10.85, 6.8, 0, 'F'), 'R2': (-10.85, 7.8, 0, 'F'), 'R3': (-10.85, 8.8, 0, 'F'),
@@ -89,15 +96,16 @@ for _i, _r in enumerate(('C52', 'C53', 'C49')):
 PLACE['D3'] = (9.17, R2Y, 270, 'F')
 L.PLACE = PLACE
 FACE = {'C20': ('1', 'n'), 'C21': ('1', 'n'), 'R22': ('1', 'n'), 'R23': ('1', 'n'), 'C10': ('1', 'n'), 'L1': ('1', 'w'),
-        'L2': ('2', 'w'), 'C11': ('1', 'e'), 'C1': ('1', 'e'), 'R11': ('1', 'e'), 'R10': ('2', 'w'), 'C12': ('1', 'e'),
-        'C6': ('1', 'n'), 'C60': ('1', 'n'), 'C61': ('1', 'n'), 'R18': ('1', 'e'), 'R12': ('1', 'n'), 'R13': ('1', 'n'), 'R14': ('1', 'e'),
+        'L2': ('2', 'w'), 'C11': ('1', 'e'), 'C1': ('1', 'w'), 'R11': ('1', 's'), 'R10': ('2', 'w'), 'C12': ('1', 'e'),
+        'C6': ('1', 'e'), 'C60': ('1', 'n'), 'C61': ('1', 'n'), 'C62': ('1', 'n'), 'C63': ('1', 's'), 'C64': ('1', 's'), 'R35': ('1', 'n'), 'C65': ('1', 'n'),
+        'R33': ('1', 'n'), 'R34': ('1', 's'), 'C67': ('1', 's'), 'C66': ('1', 's'), 'R18': ('1', 'e'), 'R12': ('1', 'n'), 'R13': ('1', 'n'), 'R14': ('1', 'e'),
         'R15': ('1', 'n'), 'C9': ('1', 'n'), 'R16': ('1', 'n'), 'D1': ('1', 'w'), 'D2': ('1', 'e'), 'C7': ('1', 'w'), 'C8': ('1', 'w'),
         'C23': ('1', 'n'), 'C22': ('1', 's'), 'C24': ('1', 's'), 'C25': ('1', 'n'), 'R24': ('2', 'w'), 'R25': ('1', 'w'),
         'R26': ('1', 'n'), 'C14': ('1', 'n'), 'C13': ('1', 'n'), 'R20': ('2', 'e'), 'R21': ('1', 'e'), 'D3': ('2', 'n')}
 FACE.update({'C%d' % n: ('1', 'n') for n in range(40, 59)})
 L.FACE = FACE
-TESTPOINTS = {'5V IN': (-4.65, 14.0), 'GND': (-3.1, 14.05), '1V8': (-1.6, 14.05), '5V': (5.4, 18.4), 'GPIO': (11.5, 3.9), 'AVEE': (13.6, -3.4),
-              'AVDD': (-12.6, -3.6), 'OCP': (12.1, -11.8)}
+TESTPOINTS = {'5V IN': (-4.95, 14.0), '5V': (9.7, 20.55), 'GND': (11.3, 20.55), '1V8': (12.9, 20.55), 'GPIO': (11.5, 3.9), 'AVEE': (13.6, -3.4),
+              'AVDD': (-12.4, 0.7), 'OCP': (12.1, -11.8)}
 L.TESTPOINTS = TESTPOINTS
 
 
@@ -166,7 +174,7 @@ FAN = [-1.8 + PITCH * (i - 4.5) + (0.25 if i > 4 else -0.25) for i in range(10)]
 ROW_A, ROW_B = 1.95, 2.60                                # the vias in front of J2, by turns
 NORTH, SOUTH = J2Y - 1.275, J2Y + 1.35                   # J2's even and odd contacts, centre
 CONTACT = J1Y + 2.35                                      # J1's contacts, centre
-INWARD, OUTWARD, BACK = CONTACT - 1.7, CONTACT + 1.55, CONTACT + 2.2    # vias on their two sides, and of the shell behind
+INWARD, OUTWARD, BACK = CONTACT - 1.7, CONTACT + 1.55, CONTACT + 2.0    # vias on their two sides, and of the shell behind
 STEP = 0.45                                              # between neighbouring diagonals, along x
 
 
@@ -340,20 +348,43 @@ def converters(bd):
     at = bd.pad_at
     n = lambda k: bd.pad(k).GetNetname()                                                    # noqa: E731
     vias = lambda net, *pts: [bd.via(net, x, y, 0.5, 0.2) for x, y in pts]                  # noqa: E731
-    # 5 V from the cable: J1's three contacts into U10, and behind it to the plane, to U2 and to the store in the right leg
-    pour(bd, '+5V_IN', [(4.1, 9.9), (5.1, 9.9), (5.1, 10.3), (5.6, 10.6), (5.6, 11.3), (5.0, 11.9), (5.0, 12.35), (4.73, 12.62), (3.52, 12.62), (3.52, 12.27),
-                        (4.4, 12.27), (4.65, 12.05), (4.65, 11.35), (4.79, 11.2), (4.79, 10.5), (4.5, 10.3), (4.1, 10.3)], '5 V from the cable')
+    # 5 V from the cable: J1's three contacts, past C6 into the top of U10's long pad
+    pour(bd, '+5V_IN', [(4.1, 9.9), (5.1, 9.9), (5.1, 10.3), (5.6, 10.6), (5.6, 14.1), (6.2, 14.7), (6.63, 14.7), (6.63, 15.33), (6.2, 15.5), (6.2, 16.6),
+                        (5.9, 16.6), (5.9, 16.25), (5.81, 16.1), (5.81, 15.4), (5.86, 15.3), (5.86, 14.62), (5.72, 14.54), (5.2, 14.54), (4.65, 14.0), (4.65, 11.35),
+                        (4.79, 11.2), (4.79, 10.5), (4.5, 10.3), (4.1, 10.3)], '5 V from the cable')
     bd.track('+5V_IN', [at('J1.5'), at('J1.3')], 0.3)
-    bd.track('+5V_IN', [(3.75, 12.4), (3.45, 12.4), (2.95, 12.9), at('C6.1')], 0.3)
-    pour(bd, '+5V', [(5.2, 12.62), (5.2, 12.1), (5.75, 11.55), (10.5, 11.55), (10.5, 13.17), (8.3, 13.17), (8.3, 12.36), (6.2, 12.36), (6.2, 12.62)],
-         '5 V behind U10, buck supply')
-    vias('+5V', (6.6, 11.9), (7.3, 11.9), (8.0, 11.9), (8.7, 11.9), (9.4, 11.9))
-    pour(bd, '+5V', [(6.8, 15.95), (8.8, 15.95), (9.3, 15.35), (15.1, 15.35), (15.1, 17.35), (6.8, 17.35)], 'store')
-    vias('+5V', (8.4, 16.3), (8.4, 17.0), (9.75, 17.05), (10.45, 17.05), (11.15, 17.05), (13.2, 17.05), (13.9, 17.05), (14.6, 17.05))
-    vias('GND', (9.75, 20.2), (10.45, 20.2), (11.15, 20.2), (13.2, 20.2), (13.9, 20.2), (14.6, 20.2))
-    for ref in ('C60', 'C61'):
+    bd.track('+5V_IN', [(4.8, 12.54), at('R33.1')], 0.3)
+    bd.track('GND', [at('C6.2'), (5.4, 15.8)], 0.3)
+    vias('GND', (5.4, 15.8))
+    bd.track(n('U10.1'), [at('C67.1'), (at('C67.1')[0], 13.56), (3.95, 13.56), (3.95, 14.1), (4.85, 15.0), (4.85, 16.75), (5.0, 16.9), (5.3, 16.9)], 0.15)
+    bd.track('GND', [at('C67.2'), at('R34.2'), (2.8, BACK)], 0.25)                            # no hole of its own: that would cut the narrow way of +5V on L3
+    # out of the top of the other long pad over R35 into the store, and by its holes to the plane, which feeds all the rest
+    pour(bd, '+5V', [(6.38, 16.6), (6.38, 15.7), (6.5, 15.58), (8.88, 15.58), (9.12, 15.28), (15.0, 15.28), (15.0, 17.33), (9.1, 17.33), (9.1, 16.35), (8.9, 16.25),
+                     (6.72, 16.25), (6.72, 16.6)], 'store')
+    bd.track('+5V', [(6.55, 18.6), at('C1.1')], 0.3)
+    for ref in ('C60', 'C61', 'C62'):
         x, y = at(ref + '.2')
-        pour(bd, 'GND', rect(x - 1.2, y - 0.65, x + 1.2, 20.5), 'ground of ' + ref)
+        pour(bd, 'GND', [(x - 0.9, 17.48), (x + 0.9, 17.48), (x + 0.9, y + 0.35), (x + 0.5, y + 0.75), (x - 0.5, y + 0.75), (x - 0.9, y + 0.35)], 'ground of ' + ref)
+        vias('+5V', *[(x + d, 17.03) for d in (-0.62, 0, 0.62)])
+        vias('GND', *[(x + d, 17.76) for d in (-0.62, 0, 0.62)])
+    # the buck's divider, past the corner of that and below U2's open pin
+    bd.track(n('U2.5'), [at('U2.5'), (6.12, 13.5), (6.12, 13.77), (6.85, 14.5), (7.3, 14.95)], 0.15)
+    # what measures: the limit's resistor, the ramp's capacitor, and their ground at U10's own
+    bd.track(n('U10.9'), [at('U10.9'), (7.75, at('U10.9')[1]), at('R35.1')], 0.15)
+    bd.track('GND', [at('U10.8'), at('R35.2'), (9.26, 17.76)], 0.25)
+    bd.track('GND', [(5.58, 18.6), (5.2, 19.2)], 0.25)                                       # pin 4, not in use
+    vias('GND', (5.2, 19.2))
+    bd.track(n('U10.7'), [(7.03, 18.67), at('C65.1')], 0.15)
+    # the other two parts of the store hang on the plane
+    for ref in ('C63', 'C64'):
+        x, y = at(ref + '.1')
+        pour(bd, '+5V', rect(x - 0.72, y - 1.25, x + 0.72, y + 0.75), 'plus of ' + ref)
+        vias('+5V', (x - 0.35, y - 0.98), (x + 0.35, y - 0.98))
+        x, y = at(ref + '.2')
+        pour(bd, 'GND', rect(x - 0.72, y - 0.75, x + 0.72, y + 1.25), 'ground of ' + ref)
+        vias('GND', (x - 0.35, y + 0.98), (x + 0.35, y + 0.98))
+    pour(bd, '+5V', [(7.6, 11.55), (10.5, 11.55), (10.5, 13.17), (8.3, 13.17), (8.3, 12.36), (7.6, 12.36)], 'buck supply')
+    vias('+5V', (8.0, 11.9), (8.7, 11.9), (9.4, 11.9))
     # boost: L2 above U3, its switch end over pin 1 and its supply end over pin 6
     pour(bd, n('U3.1'), rect(10.95, 5.15, 12.0, 8.65), 'boost switch node')
     pour(bd, '+5V', [(12.85, 5.15), (14.1, 5.15), (16.2, 5.9), (16.2, 7.0), (14.65, 7.0), (14.65, 8.65), (13.4, 8.65), (12.85, 7.9)], 'boost supply')
@@ -361,8 +392,9 @@ def converters(bd):
     pour(bd, 'VPOS', [(13.4, 9.05), (16.2, 9.05), (16.2, 9.95), (15.2, 9.95), (14.9, 9.65), (13.4, 9.65)], 'boost output')
     # buck: U2 with C10 across pins 3 and 1, L1 beyond
     bd.track(n('U2.2'), [at('U2.2'), (10.6, 13.5), at('L1.1')], 0.3)
-    pour(bd, 'GND', [(8.3, 13.83), (10.42, 13.83), (10.42, 14.85), (8.6, 14.85), (8.3, 14.4)], 'buck ground')
-    vias('GND', (8.68, 14.5), (9.22, 14.56), (9.22, 14.06))                                 # beside the pads of U2 and C10, not in them
+    pour(bd, 'GND', [(8.3, 13.83), (10.42, 13.83), (10.42, 14.2), (10.9, 14.2), (10.9, 14.7), (10.42, 14.8), (8.9, 14.8), (8.6, 14.62), (8.3, 14.4)],
+         'buck ground')
+    vias('GND', (10.65, 14.45), (9.22, 14.56), (9.22, 14.06))                               # beside the pads of U2 and C10, not in them
     pour(bd, '+1V8', [(12.5, 14.7), (12.5, 11.4), (13.5, 11.4), (13.5, 12.6), (13.3, 13.0), (13.3, 13.7), (13.1, 14.7)], 'buck output')    # 1.88 mm from H4's middle
     # inverter: U7 with its three capacitors in a column, each beside its pin
     x3 = at('U7.3')[0]
@@ -381,8 +413,10 @@ def converters(bd):
     vias('GND', (13.9, -7.0), (13.9, -6.2))
     bd.track('GND', [at('R25.2'), (16.35, -4.25), (16.35, -5.3), (16.15, -5.5)], 0.15)      # round R24, along the edge
     vias('GND', (16.15, -5.5))
-    bd.track('GND', [at('C12.2'), (-0.7, 14.0)], 0.3)
-    vias('GND', (-0.7, 14.0), (-3.1, 13.96))                                                 # the second in its test point
+    vias('GND', (11.3, 20.55))                                                               # each in its test point
+    vias('+5V', (9.7, 20.55))
+    bd.track('GND', [at('Q4.1'), (-15.6, 0.3)], 0.25)                                         # lines go round it on every side
+    vias('GND', (-15.6, 0.3))
     # +5V where the parts stand too close for a via each
     bd.track('+5V', [at('R2.1'), at('R3.1'), at('R4.1')], 0.25)
     bd.track('+5V', [at('R14.1'), at('R29.1')], 0.25)
@@ -399,14 +433,14 @@ def converters(bd):
 
 
 # right of the DSI pairs, stepping back beside J1, where the last lane runs furthest right, with the right leg; then a narrow way below J1 to
-# the left leg and the sequencer's corner, which draw a few milliamperes
+# the left leg and the sequencer's corner, which draw a few milliamperes, and on to the store's two parts in the upper left
 PLANE_5V = [(3.8, -9.5), (17, -9.5), (17, 22), (4.15, 22), (4.15, 13.15), (-7.7, 13.15), (-7.7, 15.2), (-4, 15.2), (-4, 22), (-17, 22), (-17, 0.9),
-            (-13.3, 0.9), (-13.3, 4.3), (-7.7, 4.3), (-7.7, 12.55), (4.15, 12.55), (4.15, 3.0), (3.8, 3.0)]
+            (-14.2, 0.9), (-14.2, -2.6), (-9.6, -2.6), (-9.6, 4.3), (-7.7, 4.3), (-7.7, 12.55), (4.15, 12.55), (4.15, 3.0), (3.8, 3.0)]
 
 
 def planes(bd, poly):
     bd.zone('GND', IN1, poly, 0, 'GND plane', min_w=0.15, clearance=0.2)
-    bd.zone('GND', IN2, poly, 0, 'GND plane under the pairs', min_w=0.15, clearance=0.2)
+    bd.zone('GND', IN2, poly, 0, 'GND plane under the pairs', min_w=0.12, clearance=0.2)     # 0.14 mm of it pass between two holes of the pairs
     bd.zone('+5V', IN2, PLANE_5V, 2, '+5V plane', clearance=0.2)
     bd.zone('GND', F, poly, 0, 'GND fill, top', solid=False, clearance=0.2)
     bd.zone('GND', B, poly, 0, 'GND fill, bottom', solid=False, clearance=0.2)
@@ -426,8 +460,9 @@ def place_all(bd, comps):
 
 
 def keepouts(bd):
-    for ref in ('FID1', 'FID2', 'FID3'):
-        x, y = PLACE[ref][:2]
+    round_ = lambda x, y: [(x + 0.95 * math.cos(math.pi / 8 + k * math.pi / 4), y + 0.95 * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]   # noqa: E731
+    x, y = PLACE['U11'][:2]                                # its maker wants no copper between its two rows of pads
+    for ref, points in [(r, round_(*PLACE[r][:2])) for r in ('FID1', 'FID2', 'FID3')] + [('U11', rect(x - 0.42, y - 0.75, x + 0.42, y + 0.75))]:
         z = pcbnew.ZONE(bd.b)
         z.SetIsRuleArea(True)
         z.SetZoneName('keep clear, ' + ref)
@@ -439,15 +474,15 @@ def keepouts(bd):
         z.SetDoNotAllowFootprints(False)
         o = z.Outline()
         o.NewOutline()
-        for k in range(8):
-            a = math.pi / 8 + k * math.pi / 4
-            o.Append(MM(L.X(x + 0.95 * math.cos(a))), MM(L.Y(y + 0.95 * math.sin(a))))
+        for px, py in points:
+            o.Append(MM(L.X(px)), MM(L.Y(py)))
         bd.b.Add(z)
 
 
 # ---------------------------------------------------------------- build
 LIB3D = '${KIPRJMOD}/../lib/3d_models/'
 MODELS = {'J2': LIB3D + 'JAE_FF0881SA1_standin.step', 'Q1': LIB3D + 'SOT-523_standin.step', 'Q2': LIB3D + 'SOT-523_standin.step',
+          'U11': LIB3D + 'Sensirion_SHT4x_standin.step',
           'U7': '${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step'}
 SUPPLY = ('VPOS', '+5V')                                 # routed 0.3 mm wide
 RAILS = ('+1V8', 'AVDD', 'AVEE', '+5V_IN')               # 0.2 A at most: 0.2 mm, to get out between J2's contacts. +5V_IN: the watch's wire
@@ -491,8 +526,11 @@ def build(work):
     for g in [g for g in j2.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS and g.GetClass() == 'PCB_SHAPE'
               and abs(pcbnew.ToMM(g.GetCenter().y) - ORIGIN[1] - J2Y + 1.5) < 0.5]:
         j2.Remove(g)
-    for key in ('U4.3', 'C40.2', 'C51.2', 'D4.1', 'R11.2', 'U2.1', 'U5.2', 'J1.3', 'J1.4', 'J1.5'):          # too hemmed in for two thermal spokes
+    for key in ('U4.3', 'C40.2', 'C51.2', 'D4.1', 'R11.2', 'U11.4', 'U2.1', 'U5.2', 'J1.3', 'J1.4', 'J1.5'):          # too hemmed in for two thermal spokes
         bd.pad(key).SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    for p in bd.fps['U10'].Pads():                          # an L of two pads in the corner
+        if p.GetNumber() == '4':
+            p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     for ref, model in MODELS.items():                      # stand-ins for the models KiCad lacks
         m = bd.fps[ref].Models()
         m[0].m_Filename = model
@@ -614,7 +652,8 @@ def write_route_input(bd, work, poly):
     for x1, y0, y1 in ((3.7, -3.8, 3.0), (4.0, 3.0, 12.2)):                                 # nothing cuts the ground under the pairs
         rows.append('block - 2 0 -7.2 %g %g %g' % (y0, x1, y1))
     rows.append('block - 2 0 -11 12.5 4.3 13.2')                                            # nor the way of +5V to the left leg and into it,
-    rows.append('block - 2 0 4.0 11.7 6.0 13.2')                                            # nor what joins that to a via in the right one
+    rows.append('block - 2 0 4.15 12.5 6.6 16.8')                                           # nor what joins that to the right one
+    rows.append('block - 2 0 -14.2 -2.6 -12.9 5')                                           # nor the way up to the store's two parts there
     for ref in ('H1', 'H2', 'H3', 'H4'):                                                    # screw heads and posts
         x, y = PLACE[ref][:2]
         rows.append('seg GND 5 -1 %g %g %g %g 1.85' % (x, y, x, y))                         # as far as a screw off centre takes them

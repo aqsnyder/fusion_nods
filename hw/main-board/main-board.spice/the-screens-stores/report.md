@@ -1,6 +1,6 @@
 # The screens' stores: circuit simulation
 
-**✓ 1 analysis run; all 8 limits met**
+**✓ 1 analysis run; all 7 limits met**
 
 Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table; U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low; U15 (TPS22919DCKR): load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low; U16 (TPS22919DCKR): load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
 
@@ -14,16 +14,15 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| Start | highest at `U15.4` | 822 mV | at most 1.0 | same | ✓ |
-| Start | highest at `U16.4` | 822 mV | at most 1.0 | same | ✓ |
-| Start | highest at `U15.4` from 0.0215 s | 156 mV | at most 0.2 | same | ✓ |
+| Start | highest at `U15.4` | 190 mV | at most 0.3 | same | ✓ |
+| Start | highest at `U16.4` | 190 mV | at most 0.3 | same | ✓ |
 | Start | lowest at `+5V3` from 0.029 s | 5.32 V | at least 5.1 | same | ✓ |
-| Start | lowest at `VPOD_L` from 0.029 s | 5.32 V | at least 5.1 | same | ✓ |
-| Start | lowest at `VPOD_R` from 0.029 s | 5.32 V | at least 5.1 | same | ✓ |
+| Start | lowest at `VPOD_L` from 0.029 s | 5.3 V | at least 5.1 | same | ✓ |
+| Start | lowest at `VPOD_R` from 0.029 s | 5.3 V | at least 5.1 | same | ✓ |
 | Start | highest at `+5V3` | 5.32 V | at most 5.5 | same | ✓ |
 | Start | lowest at `+3V3` from 0.0055 s | 3.4 V | at least 3.36 | same | ✓ |
 
-Nothing has moved since the record of 2027-01-01 03:55 UTC (the sidecar changed since).
+Nothing has moved since the record of 2027-01-01 06:34 UTC (same schematic, sidecar and models).
 
 ## Start
 
@@ -35,12 +34,11 @@ A transient run from 0 to 45 ms.
 
 | Measure | Result | Limit |  |
 |---|---|---|---|
-| highest at `U15.4` | 822 mV | at most 1.0 | ✓ |
-| highest at `U16.4` | 822 mV | at most 1.0 | ✓ |
-| highest at `U15.4` from 0.0215 s | 156 mV | at most 0.2 | ✓ |
+| highest at `U15.4` | 190 mV | at most 0.3 | ✓ |
+| highest at `U16.4` | 190 mV | at most 0.3 | ✓ |
 | lowest at `+5V3` from 0.029 s | 5.32 V | at least 5.1 | ✓ |
-| lowest at `VPOD_L` from 0.029 s | 5.32 V | at least 5.1 | ✓ |
-| lowest at `VPOD_R` from 0.029 s | 5.32 V | at least 5.1 | ✓ |
+| lowest at `VPOD_L` from 0.029 s | 5.3 V | at least 5.1 | ✓ |
+| lowest at `VPOD_R` from 0.029 s | 5.3 V | at least 5.1 | ✓ |
 | highest at `+5V3` | 5.32 V | at most 5.5 | ✓ |
 | lowest at `+3V3` from 0.0055 s | 3.4 V | at least 3.36 | ✓ |
 
@@ -218,13 +216,13 @@ A transient run from 0 to 45 ms.
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `1427c11e442a9abe…` |
-| Schematic commit | `3fc1c263e6dd` |
+| Schematic commit | `958ab5dae676` |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `ddbfcf15e0a8a0cc…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2027-01-01 03:56 UTC |
+| Run at | 2027-01-01 06:36 UTC |
 | Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

@@ -745,17 +745,18 @@
    "stock": "18,550",
    "lifecycle": "In production"
   },
-  "T520B227M006ATE045": {
+  "T520A107M006ATE045": {
    "checked": true,
+   "checked_on": "2027-01-01",
    "distributor": "DigiKey",
-   "distributor_pn": "399-5755-1-ND",
+   "distributor_pn": "399-18160-1-ND",
    "price": {
-    "1": 1.43,
-    "10": 0.937,
-    "100": 0.6821
+    "1": 1.04,
+    "10": 0.664,
+    "100": 0.4713
    },
-   "stock": "101,067",
-   "lifecycle": "Active, 34 weeks lead time"
+   "stock": "153,336",
+   "lifecycle": "Active, 21 weeks lead time"
   },
   "RB521CS30L,315": {
    "checked": true,
@@ -1026,17 +1027,44 @@
    "stock": "12,536",
    "lifecycle": "Active, 26 weeks lead time"
   },
-  "NID5100GWH": {
+  "TPS259472ARPWR": {
    "checked": true,
+   "checked_on": "2027-01-01",
    "distributor": "DigiKey",
-   "distributor_pn": "1727-NID5100GWHCT-ND",
+   "distributor_pn": "296-TPS259472ARPWRCT-ND",
    "price": {
-    "1": 0.32,
-    "10": 0.219,
-    "100": 0.1669
+    "1": 1.95,
+    "10": 1.434,
+    "100": 1.1641
    },
-   "stock": "91,569",
-   "lifecycle": "Active, 12 weeks lead time"
+   "stock": "36,090",
+   "lifecycle": "Active, 26 weeks lead time",
+   "substitute": "TPS259472LRPWR: the same chip, but after a fault it stays off until the 5 V have been away. LM73100RPWR sits on the same pads if solder joins its pins 2, 3 and 4, but it has no limit"
+  },
+  "SHT40-AD1B-R2": {
+   "checked": true,
+   "checked_on": "2027-01-01",
+   "distributor": "DigiKey",
+   "distributor_pn": "1649-SHT40-AD1B-R2CT-ND",
+   "price": {
+    "1": 1.94,
+    "10": 1.642,
+    "100": 1.418
+   },
+   "stock": "97,386",
+   "lifecycle": "Active, 8 weeks lead time"
+  },
+  "ERJ-2RKF3321X": {
+   "checked": true,
+   "checked_on": "2027-01-01",
+   "distributor": "DigiKey",
+   "distributor_pn": "P3.32KLCT-ND",
+   "price": {
+    "1": 0.1,
+    "10": 0.031
+   },
+   "stock": "210,205",
+   "lifecycle": "Active, 19 weeks lead time"
   },
   "C0402C473K3RACTU": {
    "checked": true,

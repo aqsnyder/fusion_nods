@@ -229,6 +229,8 @@ One behind each screen. It makes the three supplies the screen needs: 1.8 V, 5.9
 
 The picture comes in through 30 coax wires, each about as thin as a hair, in a cable that bends when the pod slides. Three of them carry the supply (Q-59).
 
+**It feels how warm and how damp it is** beside the screen (D-144). So the firmware darkens the screens in time, and says DAMP when the bag that dries the pod is full.
+
 {{ results("display-board", ["rails", "thermal"]) }}
 
 </div>
@@ -249,12 +251,14 @@ The picture comes in through 30 coax wires, each about as thin as a hair, in a c
 The battery plug can be taken off while the goggle runs, and a pod's own cable can come loose. Nobody has switched off first. The screen board then ends the picture by itself:
 
 - **0.2 ms after the pull** the reset falls and the minus supply goes off.
-- **2.7 ms later** the 5.9 V goes off.
+- **2.8 ms later** the 5.9 V goes off.
 - **The 1.8 V stays about 5 ms longer** and goes last.
 
-Two capacitors on the board's two legs, 440 µF together, hold the charge for this. A switch keeps it from flowing back into the cable, and two small watch chips do the switching. No firmware takes part (D-71). At every start they fill gently, because the main board lets the 5.3 V rise slowly, in 15 ms (D-113).
+Five capacitors, 500 µF together, hold the charge for this. A switch keeps it from flowing back into the cable, and two small watch chips see to the order. No firmware takes part (D-71).
 
-All ten simulated cases keep the order. In the tightest, a pod's cable pulled at the lowest voltage, the 1.8 V still stays 2.5 ms longer than the 5.9 V. What the screen draws in these milliseconds is stated nowhere: the simulation assumes 0.2 A.
+**The same switch keeps every start gentle** (D-144): the capacitors fill in 30 ms with 0.1 A, however suddenly the 5.3 V come. It never lets more than 1.15 A through for long, so a short on one screen's board leaves the other eye its picture.
+
+All fourteen simulated cases pass. In the tightest, a pod's cable pulled at the lowest voltage, the 1.8 V still stays 2.1 ms longer than the 5.9 V. What the screen draws in these milliseconds is stated nowhere: the simulation assumes 0.2 A.
 
 {{ results("display-board", ["spice"]) }}
 
@@ -591,7 +595,7 @@ They come one after the other in the same line. The lower button goes on to the 
 
 ## What it does by itself
 
-{{ page_table("docs/firmware.md", "What it does by itself", cls="tight snug") }}
+{{ page_table("docs/firmware.md", "What it does by itself", cls="tight snug named") }}
 
 <div class="new"></div>
 
@@ -657,7 +661,7 @@ Its program is everything that is not a pixel. It is written, in plain C for the
 - The heat was wanted at a moment that FLIR gives only roughly.
 - The FPGA began to load too early, and pushed a little current into the thermal core before that was on.
 - In great cold its clock runs slow, and numbers for the picture came too late. In the heat it would have run faster than it may.
-- A thermometer that may be 15 °C off would have darkened the screens on a warm night.
+- A thermometer that may be 15 °C off would have darkened the screens on a warm night. By the one that took over they got too hot in the sun. Now each has its own.
 - Two faults of the chip itself, on its maker's list, could have spoiled a start after a quick change of the battery.
 - Four in the updates: one wrong bit could stop them for good, calling back twice brought the newer version back, the data lines ran too fast, and a bouncing battery plug passed for the adapter.
 

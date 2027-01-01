@@ -45,6 +45,7 @@
 <path d="M128.193 192.848 L323.807 192.848" fill="none" stroke="#000084" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M326 192.848 L323.42 193.908 L323.42 191.788 Z" fill="#000084"/>
 <path d="M126 192.848 L128.58 191.788 L128.58 193.908 Z" fill="#000084"/>
+<path d="M278 188 L278 192.848" fill="none" stroke="#000084" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M264 97.848 L269.501 97.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M272 97.848 L269.06 99.078 L269.06 96.618 Z" fill="#C20000"/>
 <path d="M219.427 65.048 L227.501 65.048" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -99,12 +100,12 @@
 <text x="327.2" y="128.784" font-size="2.6" fill="#16201C">AVEE, -4.5 V</text>
 <rect x="74" y="62" width="44" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
 <text x="75.6" y="65.796" font-size="3.2" fill="#16201C" font-weight="bold">Input switch</text>
-<text x="75.6" y="68.996" font-size="2.6" fill="#39453F">U10 NID5100: lets no</text>
-<text x="75.6" y="72.196" font-size="2.6" fill="#39453F">current back out</text>
+<text x="75.6" y="68.996" font-size="2.6" fill="#39453F">U10 TPS259472A: 1 A at</text>
+<text x="75.6" y="72.196" font-size="2.6" fill="#39453F">most, none back out</text>
 <rect x="134" y="62" width="44" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
 <text x="135.6" y="65.796" font-size="3.2" fill="#16201C" font-weight="bold">Energy store</text>
-<text x="135.6" y="68.996" font-size="2.6" fill="#39453F">C60, C61: 440 uF for the</text>
-<text x="135.6" y="72.196" font-size="2.6" fill="#39453F">last milliseconds</text>
+<text x="135.6" y="68.996" font-size="2.6" fill="#39453F">C60 to C64: 500 uF for</text>
+<text x="135.6" y="72.196" font-size="2.6" fill="#39453F">the last milliseconds</text>
 <circle cx="175.1" cy="64.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
 <text x="175.1" y="65.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
 <rect x="74" y="87" width="44" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
@@ -133,6 +134,9 @@
 <text x="83.6" y="190.796" font-size="3.2" fill="#16201C" font-weight="bold">I2C switch</text>
 <text x="83.6" y="193.996" font-size="2.6" fill="#39453F">Q1, Q2: open while the</text>
 <text x="83.6" y="197.196" font-size="2.6" fill="#39453F">screen has no 1.8 V</text>
+<rect x="256" y="177" width="44" height="11" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="257.6" y="180.796" font-size="3.2" fill="#16201C" font-weight="bold">Warmth and damp</text>
+<text x="257.6" y="183.996" font-size="2.6" fill="#39453F">U11 SHT40</text>
 <rect x="230" y="62" width="44" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
 <text x="231.6" y="65.796" font-size="3.2" fill="#16201C" font-weight="bold">1.8 V buck</text>
 <text x="231.6" y="68.996" font-size="2.6" fill="#39453F">U2 TPS62A01A,</text>
@@ -175,6 +179,7 @@
 <circle cx="78" cy="156.848" r="0.742" fill="#000084"/>
 <text x="254" y="174.588" font-size="2.6" fill="#16201C" text-anchor="middle">SCR_RESET</text>
 <text x="250" y="191.448" font-size="2.6" fill="#16201C" text-anchor="middle">SCR_SCL, SCR_SDA</text>
+<circle cx="278" cy="192.848" r="0.91" fill="#000084"/>
 <text x="214" y="73.384" font-size="2.6" fill="#16201C" text-anchor="middle">EN_VDDI</text>
 <text x="214" y="103.384" font-size="2.6" fill="#16201C" text-anchor="middle">EN_AVDD</text>
 <text x="214" y="133.384" font-size="2.6" fill="#16201C" text-anchor="middle">EN_AVEE</text>

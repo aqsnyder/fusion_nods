@@ -21,6 +21,7 @@ FINGER = {
     'B_D1_P': [44], 'B_D1_N': [45], 'B_D2_P': [47], 'B_D2_N': [48],
 }
 SCREEN = FINGER                                                 # by contact of J2
+STORE = ['C%d' % n for n in range(60, 65)]                      # what the board lives on while it shuts the screen down
 LANES = ['%s_%s_%s' % (p, l, s) for p in 'AB' for l in ('D3', 'D0', 'CLK', 'D1', 'D2') for s in 'PN']
 
 # The pod cable, wire by wire, from the left of J1 on this board. The shell's ground pads stand close to the contacts, so a

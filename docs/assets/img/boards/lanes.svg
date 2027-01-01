@@ -37,13 +37,13 @@
 <text x="12" y="120" fill="#191919" text-anchor="start">Right camera</text>
 <text x="690" y="120" fill="#191919" text-anchor="start">27 of 56 ps</text>
 <circle cx="360.2" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="328.8" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="328.6" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="296.2" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="518.0" cy="153" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="529" y="158" fill="#191919" text-anchor="start">D2</text>
 <text x="12" y="158" fill="#191919" text-anchor="start">Left screen, port 1</text>
 <text x="690" y="158" fill="#191919" text-anchor="start">59 of 111 ps</text>
-<circle cx="364.6" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="364.4" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="338.2" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="265.4" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="250.8" cy="191" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
@@ -53,12 +53,12 @@
 <circle cx="444.4" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="451.0" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="511.6" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="536.4" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="536.0" cy="229" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="547" y="234" fill="#191919" text-anchor="start">D3</text>
 <text x="12" y="234" fill="#191919" text-anchor="start">Right screen, port 1</text>
 <text x="690" y="234" fill="#191919" text-anchor="start">68 of 111 ps</text>
 <circle cx="401.8" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<circle cx="412.6" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="412.4" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="416.4" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <circle cx="357.2" cy="267" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="346" y="272" fill="#191919" text-anchor="end">D2</text>

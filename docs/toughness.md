@@ -34,7 +34,7 @@ state nothing, so the levels are those of MIL-STD-810H for equipment that a pers
 | Vibration (ENV-10) | Vehicles, boats, helicopters | [Method 514.8](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-514.8-Vibration.pdf) | Short stiff parts. The [thermal core](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf) allows 4.3 g rms | Simulated: [below](#vibration) |
 | Fog before the eyes (ENV-15) | Clear before a sweating face down to -5 °C, before a dry one to -40 | No sheet states one, and [soldiers complain](https://apps.dtic.mil/sti/pdfs/ADA453392.pdf) | Its own heat warms the glass, and the eyecups let air through | Calculated: [below](#does-it-fog-outside). While it is still cold [it fogs](#what-falls-short) |
 | Freezing rain (ENV-16) | 6 mm of ice at -10 °C | [Method 521.4](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-521.4-Icing-Freezing-Rain.pdf) | Soft keys and eyecups, its own heat | Calculated: [below](#in-freezing-rain) |
-| Sparks (ENV-17) | 8,000 V by touch, 15,000 V through the air | [CS118 of MIL-STD-461G](https://www.atecorp.com/compliance-standards/mil/cs118) | Metal all round, a guard at each socket, tape before two capacitors | Calculated, the battery socket simulated: [below](#when-a-spark-jumps-over) |
+| Sparks (ENV-17) | 8,000 V by touch, 15,000 V through the air | [CS118 of MIL-STD-461G](https://www.atecorp.com/compliance-standards/mil/cs118) | Metal all round, a guard at each socket, parts that stand back from the covers | Calculated, the battery socket simulated: [below](#when-a-spark-jumps-over) |
 | Fuel, oil, cleaners (ENV-18) | Ten minutes each | [Method 504.3](https://cvgstrategy.com/wp-content/uploads/2019/08/MIL-STD-810H-Method-504.3-Contamination-by-Fluids.pdf) | Glass, sapphire and Trivex before the lenses, grease before each ring | Only read up: [below](#what-fuel-and-cleaners-do) |
 
 An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cdn.shopify.com/s/files/1/1664/1057/files/l3harris_anpvs-14_12_20.pdf) and for
@@ -155,6 +155,9 @@ Nitrogen is no longer needed. The air of a room that is shut in with the bags ho
 
 **When to change the bags:** every two months, in the tropics every three weeks, and whenever a cover has been off. Weigh the old one: if it has gained more than a twelfth of its weight, change the next one sooner. That is worth more than this sum,
 because others who [compared such sums with trials](https://core.ac.uk/download/357338036.pdf) found them right only to a factor of two or three. A trial with the empty, closed metal comes first (Q-106).
+
+**The goggle says DAMP when a bag is full.** On the board behind each screen sits a sensor for damp (D-144). If it finds more than *10 %* of relative humidity in its pod, the word stands in the line with the signs for the first minute after switching on. Behind a fresh bag there is
+less than 1 %. So the word means a full bag, a leak or a bag that was forgotten. Housing and battery pack have no such sensor, but by the sum above their bags last *half as long again* and *twice as long* as a pod's. It doesn't replace the calendar: at how many percent a bag is really full has to be tried (Q-114), and the scales tell sooner, because a bag that has gained a twelfth of its weight still keeps its pod dry. Just after a cover was closed it may stand there until the bag has dried the air.
 
 ## Does it fog outside?
 
@@ -284,8 +287,8 @@ a few billionths of a second. What hits the housing runs off on its outside. But
 
 ![At how many volts a spark jumps from each cover to what stands nearest behind it, beside the volts at which the coat under its screws gives way](assets/img/spark.svg)
 
-*Found on 2027-01-01: two capacitors stand too near.* C60 and C61 on each screen's board are only 0.20 and 0.34 mm behind the cover of their pod. From *1,340 V* on a spark would jump over to them, and that is too close to the 1,000 at which the coat gives way. So a piece of
-[polyimide tape](https://www.adafruit.com/products/3057) goes inside each pod's cover there (D-143). Everything else stands back far enough: the wires behind the battery socket would take *2,060 V*, the button board *2,910*, a camera's board *3,080*.
+*Found on 2027-01-01: two capacitors stood too near.* C60 and C61 on each screen's board were only 0.20 and 0.34 mm behind the cover of their pod. From *1,340 V* on a spark would have jumped over to them, and that is too close to the 1,000 at which the coat gives way. So the board
+was laid out again with smaller ones (D-144). The nearest stands *0.47 mm* behind the cover now, which takes *2,470 V*. Everything else stood back far enough before: the wires behind the battery socket would take *2,060 V*, the button board *2,910*, a camera's board *3,080*.
 
 A gas lighter's spark on each outside part shows it, dead boards first (Q-112).
 
@@ -501,7 +504,7 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 | All white picture, 1 m/s of wind | *36 °C* | *28 °C* | *28 °C* | *33 °C* | *30 °C* |
 
 - **Switched off it bears that day.** The screens come to *70 °C* and may be stored at 80, everything else stays cooler. Its metal has *66 °C* then: take hold of it with gloves.
-- **Switched on it would get too hot,** the screens *90 °C* in still air. So the program [goes dark by itself](firmware.md#what-it-does-by-itself) before that (D-134), in the simulated sun when they have *80 °C*.
+- **Switched on it would get too hot,** the screens *90 °C* in still air. So the program [goes dark by itself](firmware.md#what-it-does-by-itself) before that (D-134), in the simulated sun when they have *75 °C*. A thermometer beside each tells it (D-144). Without them it would be *80 °C*.
 - **The light alone** harms neither the [cameras](low-light.md#the-lens) nor the [thermal core](thermal.md#things-that-do-not-change-with-electronics). In an eyepiece it doesn't burn the screen either, but it
   [ages it](display-optics.md#the-sun-in-an-eyepiece). So by day two caps belong on the eyecups (D-133).
 

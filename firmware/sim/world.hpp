@@ -121,15 +121,26 @@ struct Head {
   }
 };
 
-// Something on an I2C bus: gets messages and bytes, and says whether it acknowledges
+// Something on an I2C bus: gets messages and bytes, and says whether it acknowledges. Or it is asked for bytes
 struct I2cDevice {
   int address = 0;
   std::function<bool()> powered = [] { return true; };
   std::function<void(const std::vector<uint8_t> &)> told = [](auto &) {};       // a whole message
-  std::vector<uint8_t> message;
+  std::function<std::vector<uint8_t>()> asked = [] { return std::vector<uint8_t>(); };          // what it answers. Nothing: it declines
+  std::vector<uint8_t> message, answer;
+  size_t given = 0;
   bool mine = false, missed = false;                    // missed: it was deaf when somebody spoke to it, so nobody can blame the others
   double began = 0;                                     // the last message on its bus
-  bool start(uint8_t byte) { message.clear(); mine = powered() && byte >> 1 == address; missed |= !mine; return mine; }
+  bool start(uint8_t byte) {
+    message.clear();
+    answer.clear();
+    given = 0;
+    mine = byte >> 1 == address && powered();
+    missed |= !mine;
+    if (mine && byte & 1) { answer = asked(); mine = !answer.empty(); }
+    return mine;
+  }
+  uint8_t read() { return mine && given < answer.size() && powered() ? answer[given++] : 0xff; }          // whoever lets go of the line says ones
   bool byte(uint8_t b) { if (mine && powered()) message.push_back(b); else { mine = false; missed = true; } return mine; }
   void stop() { if (mine && !message.empty()) told(message); mine = false; }
 };
@@ -173,7 +184,21 @@ struct Camera {
   bool window() { return reg[0x3018] == WINDOW; }
 };
 
-// A screen with its board: a store of 440 uF, which has to fill while the 5 V rise, a sequencer behind POD_EN, and commands that start, stop and dim it. An
+// The thermometer beside a screen, which feels damp as well, by Sensirion's data sheet of the SHT40, which hw/display-board/README.md links to. It has power with
+// the screen's 1.8 V, and hears while that one is still in reset
+struct Air {
+  I2cDevice bus;
+  std::string name;
+  bool there = true, garbled = false;                   // board D's first layout has none
+  double wrong = 0;                                     // degrees: 0.2 by its maker
+  double done = -NEVER;                                 // with its measurement: until then it doesn't answer
+  bool holds = false;                                   // one that hasn't been fetched
+  int measured = 0, fetched = 0;
+  void told(const std::vector<uint8_t> &m);
+  std::vector<uint8_t> answers(double celsius, double vapour);
+};
+
+// A screen with its board: a store of 500 uF, which has to fill while the 5 V rise, a sequencer behind POD_EN, and commands that start, stop and dim it. An
 // FPGA that isn't loaded can't start it, because the board holds POD_EN down (its README, "What board A must do"). Whatever the FPGA's line
 // says, the board holds the screen in reset until a capacitor behind the last supply is full. This one has the slowest parts that their makers allow.
 // After its reset a screen loads its own settings and hears nothing until that is done
@@ -181,11 +206,13 @@ struct Screen {
   static constexpr double SUPPLIED = 104 * MS, LET_GO = 149 * MS;                // after POD_EN
   static constexpr double DEAF = 20 * MS;                                       // after its reset
   I2cDevice bus;
+  Air air;
   std::string name;
   bool vpod = false, en = false, run = false, started = false, lost = false;    // lost: its 5 V fell for a moment, so its board has shut it down
   double vpod_at = -NEVER, en_at = -NEVER, run_at = -NEVER;
   int level = -1, starts = 0, first = -1, last = -1, pause = -1;                 // the rows it was told to show, and the empty ones after them
   bool up() const;
+  bool fed() const;                                     // its supplies stand
   double freed() const { return std::max(run_at, en_at + LET_GO); }
   bool lit() const { return started && up(); }
   void supply(bool on);
@@ -293,6 +320,7 @@ struct World {
   Head head;
   double light[2] = {5, 5};                             // of the scene for each eye: electrons in four pixels in the longest exposure of one picture
   double air = 20, board = 20, pods = 20, led = 20;     // degrees
+  double vapour = 0.05;                                 // hPa of water in the pods' air. Behind a fresh bag of drying agent there is next to none; a living room has 13
   double sun = 0;                                       // 1: as strong as it gets, on the whole goggle, and no wind
   bool keys[3] = {};
   bool on_usb = false;

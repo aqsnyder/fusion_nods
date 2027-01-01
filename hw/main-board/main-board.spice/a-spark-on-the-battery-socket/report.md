@@ -14,13 +14,13 @@ Placeholder models: D1 (SMF9.0A): clamp from its data sheet: 10.5 V at 1 mA, 15.
 
 | Analysis | Measure | Result | Limit | Since the last record |  |
 |---|---|---|---|---|---|
-| 8 kV | highest at `GAUGE_SCL` | 245 mV | at most 0.67 | -0.1 % | ✓ |
+| 8 kV | highest at `GAUGE_SCL` | 245 mV | at most 0.67 | same | ✓ |
 | 8 kV | lowest at `GAUGE_SDA` | -101 mV | at least -0.67 | same | ✓ |
 | 8 kV | highest at `GAUGE_SCL` from 1.7e-07 s | 90.1 mV | at most 0.1 | same | ✓ |
-| 8 kV | highest at `U23.1` | 420 mV | at most 3 | +38.5 % | ✓ |
-| 8 kV | highest at `VBAT` from 4e-08 s | 14.2 V | at most 22 | +5.4 % | ✓ |
+| 8 kV | highest at `U23.1` | 420 mV | at most 3 | same | ✓ |
+| 8 kV | highest at `VBAT` from 4e-08 s | 14.2 V | at most 22 | same | ✓ |
 
-3 results moved since the record of 2027-01-01 03:55 UTC (the sidecar and the models changed since).
+Nothing has moved since the record of 2027-01-01 03:56 UTC (the sidecar changed since).
 
 ## 8 kV
 
@@ -64,13 +64,13 @@ A transient run from 0 to 400 ns.
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
 | Schematic checksum (SHA-256, all sheets) | `1427c11e442a9abe…` |
-| Schematic commit | `3fc1c263e6dd` |
+| Schematic commit | `958ab5dae676` |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `c872a77ce800801f…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2027-01-01 03:56 UTC |
+| Run at | 2027-01-01 06:36 UTC |
 | Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

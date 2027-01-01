@@ -29,8 +29,8 @@ def build():
 
     # ---- 5 V in, and what happens when a plug is pulled
     d.region(66, 52, 124, 79, 'SHUTDOWN')
-    u10 = d.block('U10', 74, 62, 44, 'Input switch', ['U10 NID5100: lets no', 'current back out'])
-    store = d.block('store', 134, 62, 44, 'Energy store', ['C60, C61: 440 uF for the', 'last milliseconds'], note=3)
+    u10 = d.block('U10', 74, 62, 44, 'Input switch', ['U10 TPS259472A: 1 A at', 'most, none back out'])
+    store = d.block('store', 134, 62, 44, 'Energy store', ['C60 to C64: 500 uF for', 'the last milliseconds'], note=3)
     u8 = d.block('U8', 74, 87, 44, 'Cable watch', ['U8 TPS3808: trips when', 'the 5 V fall under 4.36 V'])
     u9 = d.block('U9', 134, 87, 44, 'Timer', ['U9 TPS3808: the same,', '2.2 to 2.9 ms later'])
     q3 = d.block('Q3', 74, 115, 40, 'Empties AVEE', ['Q3, R27'])
@@ -55,6 +55,8 @@ def build():
     d.line('ctl', [gate.R(), j2.pin('l', gate.cy, 'RESET')], label={'s': 'SCR_RESET', 'at': 'above', 't': 0.5})
     d.line('bus', [j1.pin('r', i2c.cy, 'I2C, 1.8 V'), i2c.L()])
     d.line('bus', [i2c.R(), j2.pin('l', i2c.cy, 'I2C')], label={'s': 'SCR_SCL, SCR_SDA', 'at': 'above', 't': 0.62})
+    u11 = d.block('U11', 256, 177, 44, 'Warmth and damp', ['U11 SHT40'], h=11)
+    d.line('bus', [u11.B(), (u11.cx, i2c.cy)], arrow='none', dot='e')
 
     # ---- the supplies
     d.region(204, 52, 110, 104, 'SUPPLIES')

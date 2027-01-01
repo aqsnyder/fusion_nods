@@ -1375,8 +1375,9 @@ static int pack() {
   return w.finish();
 }
 
-static int hot() {
+static int hot() {                                      // without the thermometers beside the screens, by what it reckons from the housing
   Goggle w;
+  w.screen[0].air.there = w.screen[1].air.there = false;
   w.fast = Goggle::FASTEST;
   w.light[0] = w.light[1] = 8;
   auto is = [&](double housing, double chips) { w.air = housing - 24; w.board = w.pods = w.led = housing; w.chips = chips; };
@@ -1425,8 +1426,9 @@ static int hot() {
   return w.finish();
 }
 
-static int sun() {
+static int in_the_sun(bool beside) {                     // with the thermometers beside the screens, and without
   Goggle w;
+  w.screen[0].air.there = w.screen[1].air.there = beside;
   w.fast = Goggle::FASTEST;
   w.light[0] = w.light[1] = 1e6;
   w.imu.thermometer = -15;                              // that much too low, and it has never run, so it doesn't know that yet
@@ -1448,12 +1450,16 @@ static int sun() {
   while (warned < 0 && w.both() && w.t - from < 900 * SECOND) if (w.wait(5); w.both() && w.text(312) == "TOO HOT") warned = (w.t - from) / SECOND;
   int step = w.screen[0].level;
   double dark = runs(1800);
-  expect(warned >= 0 && dark > 60 && w.pods < 80.5, "TOO HOT after %.0f s, the screens at step %d. %.0f s later it goes dark by itself, at %.1f degrees", warned, step, dark, w.pods);
+  double most = beside ? 77 : 80.5;
+  expect(warned >= 0 && dark > 60 && w.pods < most && (!beside || w.pods > 75), "TOO HOT after %.0f s, the screens at step %d. %.0f s later it goes dark by itself, at %.1f degrees", warned, step, dark, w.pods);
+  number("warned_s", warned);
+  number("dark_s", dark);
+  number("dark_at", w.pods);
   w.run(1);
   lit = on();
   expect(lit && w.text(312) == "TOO HOT", "a press of the keys brings it back, to tell why");
   dark = runs(60);
-  expect(dark > 4 && dark < 20 && w.pods < 80.5, "and dark again after %.0f s, at %.1f degrees", dark, w.pods);
+  expect(dark > 4 && dark < 20 && w.pods < most + 0.5, "and dark again after %.0f s, at %.1f degrees", dark, w.pods);
   w.sun = 0;                                            // the night after it, as hot as it ever has to work in
   w.light[0] = w.light[1] = 8;
   w.air = 49;
@@ -1461,6 +1467,51 @@ static int sun() {
   lit = on();
   dark = runs(3600);
   expect(lit && dark < 0 && light_is_night() && w.text(312) == "TOO HOT", "by night it stays on in %.0f degrees, the screens at %.0f and step %d", w.air, w.pods, w.screen[0].level);
+  return w.finish();
+}
+static int sun() { return in_the_sun(true); }
+static int reckons() { return in_the_sun(false); }
+
+// The thermometers beside the screens: what they say counts, one is enough, and a goggle without them goes on as well
+static int beside() {
+  Goggle w;
+  w.light[0] = w.light[1] = 1e6;
+  w.sun = 0;
+  w.air = 24;
+  w.board = w.led = 48;
+  w.vapour = 0.05;                                      // the sun stands on the eyepieces alone, and the housing knows nothing of it
+  auto hot = [&](double degrees) { w.pods = degrees; w.each_ms = [&w, degrees] { w.pods = degrees; }; };
+  hot(65);
+  w.begin();
+  Air &left = w.screen[0].air, &right = w.screen[1].air;
+  double s = w.until([&] { return w.screen[0].level == 3 && w.screen[1].level == 3; }, 10);
+  expect(s >= 0 && left.fetched > 1 && right.fetched > 1 && !light_is_night(), "in the sun the screens have %.0f degrees, the housing %.0f: dimmed to step %d. Asked %d and %d times", w.pods, w.board, w.screen[0].level, left.fetched, right.fetched);
+  expect(w.text(312) == "", "no warning by day up to 70 degrees [%s]", w.line().c_str());
+  left.there = false;
+  hot(71);
+  s = w.until([&] { return w.text(312) == "TOO HOT"; }, 20);
+  w.run(2);
+  expect(s >= 0 && w.both() && w.screen[0].level == 0, "only the right one answers: TOO HOT at %.0f degrees after %.1f s", w.pods, s);
+  hot(66);
+  w.wait(15);
+  int step = w.screen[0].level;
+  right.garbled = true;
+  hot(20);
+  w.wait(75);
+  int kept = w.screen[0].level, starts = w.screen[0].starts + w.screen[1].starts;
+  expect(w.both() && step == 2 && kept == 3 && starts == 2, "neither does: its own reckoning goes on from there, slowly, from step %d to %d after a minute, and no screen is taken for broken", step, kept);
+  right.garbled = false;
+  s = w.until([&] { return w.screen[0].level == keep.bright; }, 20);
+  expect(s >= 0 && w.text(312) == "", "it is back: as bright as it is set after %.1f s, step %d", s, w.screen[0].level);
+  left.there = true;
+  auto again = [&](double vapour) { w.vapour = vapour; w.press(3, 1.2); w.run(5); w.press(3, 1.2); w.run(3); };
+  again(1);
+  w.run(5);
+  expect(w.both() && w.text(312) == "", "on again, with 4 %% of relative humidity beside the screens: nothing to say");
+  again(3.5);
+  s = w.until([&] { return w.text(312) == "DAMP"; }, 10);
+  double gone = w.until([&] { return w.text(312) == ""; }, 70);
+  expect(s >= 0 && gone > 40 && gone < 61, "and with 15 %%: DAMP, for the first minute, %.0f s", s + gone + 3);
   return w.finish();
 }
 
@@ -1752,7 +1803,7 @@ static int same() {
 
 int main(int n, char **a) {
   static const std::map<std::string, int (*)()> tests = {{"frames", frames}, {"start", start}, {"night", night}, {"still", still}, {"shot", shot}, {"dusk", dusk}, {"step", step}, {"keys", keys}, {"stuck", stuck}, {"signs", signs}, {"stow", stow},
-    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"sun", sun}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
+    {"alone", alone}, {"faults", faults}, {"battery", battery_runs_out}, {"pulled", pulled}, {"again", again}, {"cold", cold}, {"hot", hot}, {"sun", sun}, {"reckons", reckons}, {"beside", beside}, {"pack", pack}, {"lamps", lamps}, {"volts", volts}, {"gyro", gyro}, {"chance", chance}, {"same", same}, {"update", update},
 #ifdef CHIP
     {"doze", doze}, {"paints", paints}, {"crash", crash}, {"bench", bench}, {"kit", kit},
 #else

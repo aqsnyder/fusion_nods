@@ -8,7 +8,7 @@ A signal's return current runs in the plane next to its track, right under it. W
 
 40 layer changes need a return path (the nearest is 1.7 mm away at the median, 3.5 mm at worst). That is a via that takes a signal between two layers whose planes are not the same piece of copper, so its return has to change plane as well: through a via of the planes' net where both are on one net, and through a part between the two nets, a decoupling capacitor, where they are not.
 
-The same places are listed as in the record of 2026-12-26 10:37 UTC (the board file has changed since).
+The same places are listed as in the record of 2027-01-01 05:56 UTC (the board file has changed since).
 
 ## F.Cu
 
@@ -33,21 +33,20 @@ The same places are listed as in the record of 2026-12-26 10:37 UTC (the board f
 
 | Layer | Net | Pieces | Area (mm²) |
 |---|---|---|---|
-| F.Cu | `GND` | 1 | 50 |
-| In1.Cu | `GND` | 1 | 844 |
-| In2.Cu | `+5V` | 1 | 438 |
-| In2.Cu | `GND` | 1 | 323 |
-| B.Cu | `GND` | 3 | 341 |
+| In1.Cu | `GND` | 1 | 839 |
+| In2.Cu | `+5V` | 1 | 428 |
+| In2.Cu | `GND` | 1 | 304 |
+| B.Cu | `GND` | 4 | 319 |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069` |
-| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d33c1e6d303fd82162a85e74b04ba4a8af2ccdd6071844cd3a8dc5ec298b145d` |
+| Board commit | `ac9c3ed235c5708f61451e8851fb130d0d5363cd`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
+| Sidecar file | `display-board.physics.toml` (SHA-256 `e8d988a631b4cb56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-26 13:26:06 UTC |
+| Run at | 2027-01-01 06:02:36 UTC |

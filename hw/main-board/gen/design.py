@@ -170,8 +170,7 @@ RAILS = (
 # 1 MHz, 11 k, is only allowed for 0.4 to 2.0 V and 50 uF. At 2.5 MHz a module may have 100 uF behind it, so none has more by the names of its
 # capacitors (README.md, "Supplies"): U10's second one is smaller, and BIG goes by the net
 SECOND = {'U10': '10u 25V'}                                         # 22 uF elsewhere
-# Soft start: 1.5 ms elsewhere. +5V3 takes 15 ms. The firmware closes the screens' switches U15 and U16 ahead of it, so on its way it fills the
-# 440 uF of both screen boards (hw/display-board/README.md, "The switch before the store")
+# Soft start: 1.5 ms elsewhere. +5V3 takes 15 ms, for the sake of the screen boards' stores as they were until 2027-01-01 (D-113)
 SOFT = {'U11': '47n'}
 
 # decoupling under and round the chips: net -> (count of 1 uF 0201, count of big ones in 0603), by owner

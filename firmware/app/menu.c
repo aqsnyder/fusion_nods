@@ -21,7 +21,7 @@ static const struct { float share; const char *text; } powers[] = {{0.03f, "3 %"
 static const struct { bool on[2]; const char *text; } lights[] = {{{true, false}, "FLOOD"}, {{false, true}, "SPOT"}, {{true, true}, "BOTH"}};
 static const struct { unsigned fault; const char *text; } outs[] = {
     {FAULT_LEFT, "LEFT OUT"}, {FAULT_RIGHT, "RIGHT OUT"}, {FAULT_HEAT, "HEAT OUT"}, {FAULT_SYNC, "HEAT SYNC"}, {FAULT_ROWS, "HEAT ROWS"},
-    {FAULT_MOTION, "MOTION"}, {FAULT_HOT, "TOO HOT"}, {FAULT_KEY, "KEY STUCK"}};
+    {FAULT_MOTION, "MOTION"}, {FAULT_HOT, "TOO HOT"}, {FAULT_KEY, "KEY STUCK"}, {FAULT_DAMP, "DAMP"}};
 #define COUNT(a) ((int)(sizeof(a) / sizeof *(a)))
 
 static enum { CLOSED, LIGHT, POWER, ACROSS, UP_DOWN, FLAT, NEAR, ITEMS } item;  /* of the set-up line */

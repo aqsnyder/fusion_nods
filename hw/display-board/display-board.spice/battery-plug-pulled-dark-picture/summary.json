@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T00:16:03Z",
+ "generated": "2027-01-01T06:09:20Z",
  "schematic": {
   "file": "display-board.kicad_sch",
-  "sha256": "30e5d8331fd7e226100f6911c6f92c956d4b7d8399a7aa6811716b26ebc1a89f",
+  "sha256": "fec694764f38ced1f956d8ab4c684ecc3b391653dc6a5380d09c529f842231a5",
   "files": [
    "display-board.kicad_sch",
    "screen.kicad_sch",
@@ -20,15 +20,15 @@
    "control.kicad_sch"
   ],
   "git": {
-   "commit": "e101e679bb227d45bbcec89fc07beb7c5b33ebc3",
-   "dirty": false
+   "commit": "ac9c3ed235c5708f61451e8851fb130d0d5363cd",
+   "dirty": true
   }
  },
  "sidecar": {
   "file": "display-board.spice.toml",
-  "sha256": "8795f09b09dfc81f6c8573fd351227ff8658383485c11c9034dcfec707f9efcd"
+  "sha256": "dbe65f2f7eeddc773cc524c9f6463a7a2174bd4ad25f479afc719abd051cc428"
  },
- "models_sha256": "766ef1ac868c9617481a2d5ac7b6fff906b4092041834a554e06a45cb4d08ac5",
+ "models_sha256": "90494540e86abb8833b0bff7f68e17f2d283b9b880224384bb2f9519648bad2a",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
  "command": "kicad-spice run display-board.kicad_sch",
@@ -64,6 +64,12 @@
   "C45",
   "C60",
   "C61",
+  "C62",
+  "C63",
+  "C64",
+  "C65",
+  "C66",
+  "C67",
   "D1",
   "D2",
   "J1",
@@ -101,6 +107,9 @@
   "R27",
   "R28",
   "R29",
+  "R33",
+  "R34",
+  "R35",
   "U1",
   "U2",
   "U3",
@@ -113,8 +122,11 @@
   "U10"
  ],
  "models": {
-  "C60": "T520B227M006ATE045",
-  "C61": "T520B227M006ATE045",
+  "C60": "T520A107M006ATE045",
+  "C61": "T520A107M006ATE045",
+  "C62": "T520A107M006ATE045",
+  "C63": "T520A107M006ATE045",
+  "C64": "T520A107M006ATE045",
   "D1": "RB521CS30L,315",
   "D2": "RB521CS30L,315",
   "J1": "20682-030E-02",
@@ -130,14 +142,17 @@
   "U7": "LM27761DSGR",
   "U8": "TPS3808EG01DBVR",
   "U9": "TPS3808EG01DBVR",
-  "U10": "NID5100GWH"
+  "U10": "TPS259472ARPWR"
  },
  "placeholders": {
   "C60": "capacitor cstore with 45 mohm",
   "C61": "capacitor cstore with 45 mohm",
+  "C62": "capacitor cstore with 45 mohm",
+  "C63": "capacitor cstore with 45 mohm",
+  "C64": "capacitor cstore with 45 mohm",
   "D1": "a diode with the data sheet's forward voltage",
   "D2": "a diode with the data sheet's forward voltage",
-  "J1": "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm. The 5.3 V begin at v0 volts",
+  "J1": "battery vb behind its plug, 50 uF, other loads of prest watts down to 2.8 V, the 5.3 V converter, its load switch and the cable, 0.2 ohm. The 5.3 V begin at v0 volts. The pod cable is in (c0 = 1) or out (0), and changes that at t5",
   "J2": "three resistors. The real screen's current when it is dark or held in reset is not known",
   "Q3": "ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances",
   "Q4": "ngspice's own MOSFET model with the data sheet's threshold, resistance and capacitances",
@@ -150,9 +165,11 @@
   "U7": "behavioural: averaged pump of 1.7 ohm, pass element of 0.8 ohm; its own discharge, 0.1 mA, is left out",
   "U8": "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high",
   "U9": "behavioural: one comparator with 1 % hysteresis and one timer. MR is taken as high",
-  "U10": "behavioural: ron ohm, and at a low voltage 0.31 V/A for each volt over 0.6 (from the maker's curves), closed 0.2 ms after 1.2 V come in, lets go 5 us after the voltage across it falls under 31 mV; body diode. Tells its current at pin 5, 1 V for 1 A"
+  "U10": "behavioural: on at 1.20 V at EN and off at 1.09, 45 us later. Lets the output rise no faster than 0.78 times the voltage of the capacitor at DVDT, which it fills with idvdt (2.21 uA, 0.81 to 3.82). Stops at twice the limit at once and comes down to the limit, ILM at 0.607 V, within 0.4 ms. Holds the output at vcl volts at most. Shuts within 1 us when the output is 29 mV over the input, in 20 us under that. Its thermal stop is left out. Tells its current at its PG pin, 1 V for 1 A"
  },
- "left_out": {},
+ "left_out": {
+  "U11": "no model"
+ },
  "boundary": [
   "+1V8",
   "/Screen/ELVDD",
@@ -185,6 +202,8 @@
   "/Supplies/CFLY_N": "n_Supplies_CFLY_N",
   "/Supplies/CPOUT": "n_Supplies_CPOUT",
   "AVEE": "n_AVEE",
+  "Net-(U10-DVDT)": "n_Net_U10_DVDT",
+  "/Shutdown/U10_EN": "n_Shutdown_U10_EN",
   "/Shutdown/CABLE_OK": "n_Shutdown_CABLE_OK",
   "EN_AVEE": "n_EN_AVEE",
   "RUN": "n_RUN",
@@ -208,9 +227,12 @@
   "/Supplies/FB_POS": "n_Supplies_FB_POS",
   "/Supplies/FB_NEG": "n_Supplies_FB_NEG",
   "Net-(U8-CT)": "n_Net_U8_CT",
+  "Net-(U10-ILM)": "n_Net_U10_ILM",
   "/Cable and sequencing/RAILS_UP": "n_Cable_and_sequencing_RAILS_UP",
   "unconnected-(U9-CT-Pad4)": "n_unconnected_U9_CT_Pad4",
-  "unconnected-(U10-ST-Pad5)": "n_unconnected_U10_ST_Pad5"
+  "unconnected-(U10-OVCSEL-Pad2)": "n_unconnected_U10_OVCSEL_Pad2",
+  "unconnected-(U10-PG-Pad3)": "n_unconnected_U10_PG_Pad3",
+  "unconnected-(U10-ITIMER-Pad10)": "n_unconnected_U10_ITIMER_Pad10"
  },
  "analyses": [
   {
@@ -223,7 +245,7 @@
      "from": 0.15,
      "to": 0.1601,
      "min": 1.6,
-     "value": 1.79827872,
+     "value": 1.79827871,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -233,7 +255,7 @@
      "measure": "max",
      "from": 0.1603,
      "max": 0.2,
-     "value": 0.000179221196,
+     "value": 0.000179336402,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -244,7 +266,7 @@
      "from": 0.13,
      "to": 0.1602,
      "max": -4.4,
-     "value": -4.48613055,
+     "value": -4.48613015,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -254,7 +276,7 @@
      "measure": "min",
      "from": 0.1613,
      "min": -0.2,
-     "value": -0.00200160393,
+     "value": -0.00215690698,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -265,7 +287,7 @@
      "from": 0.1,
      "to": 0.1623,
      "min": 5.8,
-     "value": 5.8857168,
+     "value": 5.88571674,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -275,7 +297,7 @@
      "measure": "max",
      "from": 0.1645,
      "max": 0.2,
-     "value": 0.0138333737,
+     "value": 0.0144500189,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -286,7 +308,7 @@
      "from": 0.1,
      "to": 0.1642,
      "min": 1.74,
-     "value": 1.78391353,
+     "value": 1.78391673,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -297,7 +319,7 @@
      "from": 0.001,
      "to": 0.1642,
      "min": 2.7,
-     "value": 4.07194372,
+     "value": 4.14311893,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -306,7 +328,7 @@
      "probe": "AVDD",
      "measure": "max",
      "max": 6.0,
-     "value": 5.89098106,
+     "value": 5.89098531,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -315,19 +337,20 @@
      "probe": "AVEE",
      "measure": "min",
      "min": -5.5,
-     "value": -4.49041344,
+     "value": -4.49045937,
      "unit": "V",
      "passed": true,
-     "since": "same"
+     "since": "-0.1 %"
     }
    ]
   }
  ],
  "since": {
-  "record": "2026-12-26T13:27:26Z",
+  "record": "2027-01-01T06:03:54Z",
   "changed": [
-   "the schematic"
+   "the schematic",
+   "the models"
   ],
-  "moved": 0
+  "moved": 1
  }
 }

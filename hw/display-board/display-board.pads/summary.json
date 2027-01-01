@@ -1,9 +1,9 @@
 {
  "made_by": "hw/tools/padheat.py, on kicad-physics's solver",
  "files": {
-  "display-board.kicad_pcb": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
-  "display-board.physics.toml": "58ecba73a4868d56b21fcd5a8e8e531f18d4e9bc1c841452a295b0b6a268d429",
-  "display-board.pads.toml": "34039d81aaca721f1cde584d76d6d2c6a2acb77a86ab951834ac870737579b0b"
+  "display-board.kicad_pcb": "d33c1e6d303fd82162a85e74b04ba4a8af2ccdd6071844cd3a8dc5ec298b145d",
+  "display-board.physics.toml": "e8d988a631b4cb56360cb91ca07371948f23e9ea37355f1272a8c6f0605a6b95",
+  "display-board.pads.toml": "a2c4426e1d5ac25c5336cfb243bcdf949c82074df5dcaa8c61c868be9f8ecee0"
  },
  "heat": [
   {
@@ -13,7 +13,7 @@
    "wall_C": 74.0,
    "h_W_m2K": 8.0,
    "mesh_mm": 0.5,
-   "heat_W": 0.27,
+   "heat_W": 0.26,
    "pads": [
     {
      "side": "bottom",
@@ -37,7 +37,7 @@
      ],
      "mm": 0.8,
      "W_mK": 6.2,
-     "through_W": 0.062
+     "through_W": 0.058
     },
     {
      "side": "bottom",
@@ -49,12 +49,12 @@
      ],
      "mm": 0.8,
      "W_mK": 6.2,
-     "through_W": 0.124
+     "through_W": 0.118
     }
    ],
    "through": [],
-   "hottest_C": 84.9,
-   "rise_K": 10.9,
+   "hottest_C": 84.6,
+   "rise_K": 10.6,
    "hottest": {
     "layer": "F.Cu",
     "x": 147.0,
@@ -64,43 +64,49 @@
    "parts": [
     {
      "ref": "U2",
-     "C": 84.9
-    },
-    {
-     "ref": "U10",
-     "C": 81.0
+     "C": 84.6
     },
     {
      "ref": "U3",
      "C": 79.2
     },
     {
-     "ref": "R11",
-     "C": 78.4
+     "ref": "U10",
+     "C": 78.9
     },
     {
-     "ref": "R10",
-     "C": 78.3
+     "ref": "R11",
+     "C": 78.7
     },
     {
      "ref": "L1",
-     "C": 78.2
+     "C": 78.3
     },
     {
      "ref": "R23",
-     "C": 77.8
+     "C": 77.9
+    },
+    {
+     "ref": "R10",
+     "C": 77.9
+    },
+    {
+     "ref": "C65",
+     "C": 77.5
     },
     {
      "ref": "U4",
-     "C": 77.4
+     "C": 77.5
     },
     {
-     "ref": "C6",
-     "C": 77.2
-    },
+     "ref": "R35",
+     "C": 77.3
+    }
+   ],
+   "also": [
     {
-     "ref": "R22",
-     "C": 77.2
+     "ref": "U11",
+     "C": 75.0
     }
    ],
    "max_C": 105.0,
@@ -108,7 +114,7 @@
     {
      "ref": "U7",
      "part": "LM27761DSGR",
-     "C": 76.9,
+     "C": 76.8,
      "max_C": 85.0
     },
     {
@@ -124,45 +130,45 @@
      "max_C": 105.0
     },
     {
+     "ref": "C60",
+     "part": "T520A107M006ATE045",
+     "C": 76.7,
+     "max_C": 105.0
+    },
+    {
      "ref": "C21",
      "part": "GRM188C81C106MA73D",
      "C": 76.6,
      "max_C": 105.0
     },
     {
-     "ref": "C1",
-     "part": "GRM21BC81C226ME44L",
+     "ref": "C61",
+     "part": "T520A107M006ATE045",
      "C": 76.6,
      "max_C": 105.0
     },
     {
-     "ref": "J1",
-     "part": "20682-030E-02",
-     "C": 76.6,
-     "max_C": 105.0
-    },
-    {
-     "ref": "C12",
-     "part": "GRM188C81C106MA73D",
+     "ref": "C62",
+     "part": "T520A107M006ATE045",
      "C": 76.4,
      "max_C": 105.0
     },
     {
      "ref": "C11",
      "part": "GRM188C81C106MA73D",
-     "C": 76.4,
-     "max_C": 105.0
-    },
-    {
-     "ref": "C60",
-     "part": "T520B227M006ATE045",
      "C": 76.3,
      "max_C": 105.0
     },
     {
-     "ref": "C61",
-     "part": "T520B227M006ATE045",
-     "C": 76.1,
+     "ref": "J1",
+     "part": "20682-030E-02",
+     "C": 76.3,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C12",
+     "part": "GRM188C81C106MA73D",
+     "C": 75.8,
      "max_C": 105.0
     },
     {
@@ -187,7 +193,7 @@
    "wall_C": 82.0,
    "h_W_m2K": 8.0,
    "mesh_mm": 0.5,
-   "heat_W": 0.53,
+   "heat_W": 0.52,
    "pads": [
     {
      "side": "bottom",
@@ -199,7 +205,7 @@
      ],
      "mm": 0.8,
      "W_mK": 6.2,
-     "through_W": 0.14
+     "through_W": 0.142
     },
     {
      "side": "bottom",
@@ -211,7 +217,7 @@
      ],
      "mm": 0.8,
      "W_mK": 6.2,
-     "through_W": 0.135
+     "through_W": 0.129
     },
     {
      "side": "bottom",
@@ -223,12 +229,12 @@
      ],
      "mm": 0.8,
      "W_mK": 6.2,
-     "through_W": 0.218
+     "through_W": 0.211
     }
    ],
    "through": [],
-   "hottest_C": 93.9,
-   "rise_K": 11.9,
+   "hottest_C": 93.6,
+   "rise_K": 11.6,
    "hottest": {
     "layer": "F.Cu",
     "x": 147.0,
@@ -238,27 +244,23 @@
    "parts": [
     {
      "ref": "U2",
-     "C": 93.9
+     "C": 93.6
     },
     {
      "ref": "U3",
-     "C": 92.9
-    },
-    {
-     "ref": "U10",
-     "C": 90.0
+     "C": 93.0
     },
     {
      "ref": "U4",
-     "C": 90.0
+     "C": 90.1
     },
     {
      "ref": "R23",
-     "C": 89.6
+     "C": 89.7
     },
     {
      "ref": "L2",
-     "C": 88.8
+     "C": 88.9
     },
     {
      "ref": "U7",
@@ -266,15 +268,25 @@
     },
     {
      "ref": "R22",
-     "C": 88.2
+     "C": 88.3
+    },
+    {
+     "ref": "U10",
+     "C": 87.9
+    },
+    {
+     "ref": "R11",
+     "C": 87.7
     },
     {
      "ref": "C23",
      "C": 87.7
-    },
+    }
+   ],
+   "also": [
     {
-     "ref": "C21",
-     "C": 87.5
+     "ref": "U11",
+     "C": 83.9
     }
    ],
    "makers": [
@@ -299,7 +311,7 @@
     {
      "ref": "C10",
      "part": "GRM188C81C106MA73D",
-     "C": 85.9,
+     "C": 86.0,
      "max_C": 105.0
     },
     {
@@ -315,39 +327,39 @@
      "max_C": 105.0
     },
     {
+     "ref": "C60",
+     "part": "T520A107M006ATE045",
+     "C": 85.7,
+     "max_C": 105.0
+    },
+    {
      "ref": "J1",
      "part": "20682-030E-02",
      "C": 85.6,
      "max_C": 105.0
     },
     {
-     "ref": "C1",
-     "part": "GRM21BC81C226ME44L",
-     "C": 85.5,
+     "ref": "C61",
+     "part": "T520A107M006ATE045",
+     "C": 85.6,
+     "max_C": 105.0
+    },
+    {
+     "ref": "C62",
+     "part": "T520A107M006ATE045",
+     "C": 85.4,
      "max_C": 105.0
     },
     {
      "ref": "C14",
      "part": "GRM188C81C106MA73D",
-     "C": 85.5,
+     "C": 85.4,
      "max_C": 105.0
     },
     {
      "ref": "C12",
      "part": "GRM188C81C106MA73D",
-     "C": 85.3,
-     "max_C": 105.0
-    },
-    {
-     "ref": "C60",
-     "part": "T520B227M006ATE045",
-     "C": 85.3,
-     "max_C": 105.0
-    },
-    {
-     "ref": "C61",
-     "part": "T520B227M006ATE045",
-     "C": 85.0,
+     "C": 84.8,
      "max_C": 105.0
     }
    ],

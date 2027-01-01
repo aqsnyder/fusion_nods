@@ -14,8 +14,8 @@
 	)
 	(lib_symbols)
 	(rectangle
-		(start 57.15 80.01)
-		(end 238.76 102.87)
+		(start 57.15 85.09)
+		(end 238.76 110.49)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -28,7 +28,7 @@
 	)
 	(text "OVERVIEW"
 		(exclude_from_sim no)
-		(at 59.15 81.61 0)
+		(at 59.15 86.69 0)
 		(effects
 			(font
 				(size 2 2)
@@ -39,10 +39,10 @@
 		)
 		(uuid "f407a9e5-c8d2-5729-90f6-6308ed0c3354")
 	)
-	(text_box "Board D of the fusion goggle, one behind each screen. It joins the 81-way tail of the 1.03 inch micro-OLED to the 30-way pod cable from board A and makes the\nscreen's supplies.\n- Two MIPI DSI ports of four lanes, straight through, 100 ohm.\n- 1.8 V, +5.9 V and -4.5 V from the 5 V of the cable, switched on and off in the screen's order by a sequencer.\n- Reset is held low in hardware until all rails are up. I2C is cut off while the screen is off.\n- When the battery plug or the pod cable is pulled, the board's own energy store brings the screen down in the same order.\n- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md."
+	(text_box "Board D of the fusion goggle, one behind each screen. It joins the 81-way tail of the 1.03 inch micro-OLED to the 30-way pod cable from board A and makes the\nscreen's supplies.\n- Two MIPI DSI ports of four lanes, straight through, 100 ohm.\n- 1.8 V, +5.9 V and -4.5 V from the 5 V of the cable, switched on and off in the screen's order by a sequencer.\n- Reset is held low in hardware until all rails are up. I2C is cut off while the screen is off.\n- A sensor on that bus tells how warm and how damp it is behind the screen.\n- When the battery plug or the pod cable is pulled, the board's own energy store brings the screen down in the same order.\n- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md."
 		(exclude_from_sim no)
-		(at 59.15 86.01 0)
-		(size 177.61 15.86)
+		(at 59.15 91.09 0)
+		(size 177.61 18.4)
 		(margins 1 1 1 1)
 		(stroke
 			(width -0.0001)
@@ -84,7 +84,7 @@
 	)
 	(text_box "Oldest first. The rows are in hw/display-board/gen/gen_sch.py."
 		(exclude_from_sim no)
-		(at 57.15 61.7474 0)
+		(at 57.15 67.6148 0)
 		(size 181.61 12.7)
 		(margins 0 0 0 0)
 		(stroke
@@ -122,7 +122,7 @@
 			)
 		)
 		(column_widths 26.67 83.82 26.67 44.45)
-		(row_heights 3.81 3.81 5.8674)
+		(row_heights 3.81 3.81 5.8674 5.8674)
 		(uuid "f407a9e5-923a-560e-91c8-23f1ce194b67")
 		(cells
 			(table_cell "Rev"
@@ -332,6 +332,74 @@
 					(justify left top)
 				)
 				(uuid "f407a9e5-9871-5191-b77b-a063bc2ef6bc")
+			)
+			(table_cell "0.1"
+				(exclude_from_sim no)
+				(at 57.15 59.2074 0)
+				(size 26.67 5.8674)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-ca64-5e26-a1af-5e9116720fcd")
+			)
+			(table_cell "A switch with a current limit before the store, five smaller capacitors clear of\nthe cover, a sensor for warmth and damp."
+				(exclude_from_sim no)
+				(at 83.82 59.2074 0)
+				(size 83.82 5.8674)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-6602-53b1-b838-1cf827b0dc86")
+			)
+			(table_cell "2027-01-01"
+				(exclude_from_sim no)
+				(at 167.64 59.2074 0)
+				(size 26.67 5.8674)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-1063-5e61-8a4b-e033de24df1e")
+			)
+			(table_cell "${FAB}; draft, not ordered"
+				(exclude_from_sim no)
+				(at 194.31 59.2074 0)
+				(size 44.45 5.8674)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+				(uuid "f407a9e5-902b-5ac3-b42c-0e06fff7f72b")
 			)
 		)
 	)

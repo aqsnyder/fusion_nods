@@ -7,8 +7,8 @@
 # switched off. The LM3880's 30 ms has a tolerance; the slow and fast cases take 15 % either way, and in them the parts
 # that hold the reset back (R4, R5, C3, U6) are as slow and as fast as their makers allow, all at once. The firmware lets the
 # reset go 155 ms after POD_EN and relies on it that nothing here holds it any longer than 149.
-# In the next five a plug is pulled while the screen runs: see the note there. The last two look at the start: how the store fills, and that an
-# FPGA without its design can't switch the screen on.
+# In the next five a plug is pulled while the screen runs: see the note there. The last four look at the start, at a pod cable that goes in while
+# its 5 V are on, at a short behind the switch, and at an FPGA without its design, which can't switch the screen on.
 
 libraries = ["spice-models"]
 
@@ -18,7 +18,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.028", cstore = "100u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", idvdt = "2.21u", vcl = "5.68" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -47,7 +47,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 4.75, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.028", cstore = "100u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", idvdt = "2.21u", vcl = "5.68" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -76,7 +76,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a load, and its capacitors on these supplies
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.3, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
-params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0" }
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.028", cstore = "100u", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", idvdt = "2.21u", vcl = "5.68" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -106,7 +106,7 @@ refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.5, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
 values = { R4 = "99k", R5 = "46.5k", C3 = "360n" }
-params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "0.80", vtm = "0.35", leak = "-5u" }
+params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.028", cstore = "100u", tsup = "300", vtp = "0.80", vtm = "0.35", leak = "-5u", idvdt = "2.21u", vcl = "5.0" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -136,7 +136,7 @@ refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]        # the screen as a
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 4.75, "POD_EN" = "PULSE(0 1.8 10m 10u 10u 240m 2)", "POD_RESET" = 1.8 }
 values = { R4 = "101k", R5 = "47.5k", C3 = "595n" }
-params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "220u", tsup = "300", vtp = "1.25", vtm = "0.6", leak = "5u" }
+params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "33", rnegr = "25", vldo = "0.8", ron = "0.028", cstore = "100u", tsup = "300", vtp = "1.25", vtm = "0.6", leak = "5u", idvdt = "2.21u", vcl = "5.68" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -160,8 +160,9 @@ params = { td = "34.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr =
   ]
 
 # ---- a plug is pulled at 160 ms, while the screen runs. J1 stands for board A behind the cable here (model BOARDA): the
-# battery behind its plug, the other loads, the 5.3 V converter, its load switch. The store (C60, C61) is 20 % under its
-# nominal value. What the screen draws with reset low is not stated anywhere: it is taken to go on drawing all it may at
+# battery behind its plug, the other loads, the 5.3 V converter, its load switch. The store (C60 to C64) is 20 % under its
+# nominal value, which five parts together hardly ever are, not even in the cold, and the 10 uF parts on the 5 V have what is left of them at
+# 5 V. What the screen draws with reset low is not stated anywhere: it is taken to go on drawing all it may at
 # 1.8 V, and 30 mA from AVDD, which is on the safe side. The checks hold the order the maker of the screen asks for, and more
 # time between the steps than it asks for: reset and AVEE first, then AVDD, 1.8 V last.
 
@@ -170,7 +171,8 @@ name = "Battery plug pulled, white picture"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
+values = { C1 = "0.65u", C10 = "6.5u", C20 = "6.5u", C22 = "6.5u" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "7.2", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -196,7 +198,8 @@ name = "Battery plug pulled, dark picture"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "4", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
+values = { C1 = "0.65u", C10 = "6.5u", C20 = "6.5u", C22 = "6.5u" }
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "7.2", prest = "4", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -222,7 +225,8 @@ name = "Battery plug pulled, battery nearly empty"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "6.0", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
+values = { C1 = "0.65u", C10 = "6.5u", C20 = "6.5u", C22 = "6.5u" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "6.0", prest = "6", t1 = "160m", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -248,7 +252,8 @@ name = "Pod cable pulled, lowest cable voltage"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "5.0", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "160m", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3" }
+values = { C1 = "0.65u", C10 = "6.5u", C20 = "6.5u", C22 = "6.5u" }
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "5.0", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "160m", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Order"
@@ -274,15 +279,15 @@ name = "Battery plug bounces"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-values = { R4 = "101k", R5 = "47.5k", C3 = "595n" }
-params = { td = "25.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.1", cstore = "176u", vb = "7.2", prest = "6", t1 = "500m", t2 = "500.3m", t3 = "501m", t4 = "503.5m", t5 = "10", tsup = "180", vtp = "0.80", vtm = "0.35", leak = "-5u", v0 = "5.3" }
+values = { R4 = "101k", R5 = "47.5k", C3 = "595n", C1 = "0.65u", C10 = "6.5u", C20 = "6.5u", C22 = "6.5u" }
+params = { td = "25.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.045", cstore = "80u", vb = "7.2", prest = "6", t1 = "500m", t2 = "500.3m", t3 = "501m", t4 = "503.5m", t5 = "10", tsup = "180", vtp = "0.80", vtm = "0.35", leak = "-5u", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Order"
   type = "tran"
   step = 2e-5
   stop = 0.85
-  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN", "U10.5"]
+  probes = ["+1V8", "AVDD", "AVEE", "SCR_RESET", "+5V", "+5V_IN", "U10.3"]
   checks = [
     { probe = "SCR_RESET", measure = "min", from = 0.1700, to = 0.5000, min = 1.6 },   # the screen runs
     { probe = "AVEE", measure = "max", from = 0.1300, to = 0.5001, max = -4.4 },   # AVEE stands until then
@@ -297,30 +302,73 @@ params = { td = "25.5", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr =
     { probe = "+1V8", measure = "max", from = 0.6000, to = 0.6830, max = 0.1 },   # U1 has run through its own order before the new start
     { probe = "AVEE", measure = "max", from = 0.7640, max = -4.4 },   # then the screen starts again
     { probe = "SCR_RESET", measure = "min", from = 0.8100, min = 1.6 },
-    { probe = "U10.5", measure = "max", max = 2.5 },   # the current through U10 when the 5 V come back, 1 V for 1 A
+    { probe = "U10.3", measure = "max", max = 2.5 },   # the current through U10 when the 5 V come back, 1 V for 1 A
   ]
 
-# The start of the 5 V. Board A's converter takes 15 ms to bring them up, 12.5 at least, and its load switch was closed before. So most of the
-# store, here 20 % over its nominal value, fills with a quarter of an ampere. Only the first two volts come faster: the load switch works from
-# 1.6 V on and then has to catch up. Until U10 has closed, its body diode carries the current. U10's maker allows 2.5 A for up to 120 ms.
+# The start of the 5 V. Board A's converter brings them up within 15 ms. U10 waits until they are good and lets its output rise by 0.17 V in a
+# millisecond; here as fast as its maker allows, 0.3, into a store 20 % over its nominal value.
 [[circuit]]
 name = "The store fills"
 sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
-params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "264u", vb = "7.2", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "0" }
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.028", cstore = "120u", vb = "7.2", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "0", idvdt = "3.82u", vcl = "5.68", c0 = "1" }
 
   [[circuit.analysis]]
   name = "Start"
   type = "tran"
   step = 5e-6
-  stop = 0.016
-  probes = ["U10.5", "+5V", "+5V_IN", "+1V8"]
+  stop = 0.060
+  probes = ["U10.3", "+5V", "+5V_IN", "+1V8"]
   checks = [
-    { probe = "U10.5", measure = "max", max = 2.5 },   # the current through U10, 1 V for 1 A
-    { probe = "U10.5", measure = "max", from = 0.0080, max = 0.4 },
-    { probe = "+5V", measure = "min", from = 0.0140, min = 5.1 },
+    { probe = "U10.3", measure = "max", max = 0.3 },   # the current through U10, 1 V for 1 A
+    { probe = "+5V", measure = "min", from = 0.0500, min = 5.1 },
     { probe = "+1V8", measure = "max", max = 0.1 },   # nothing starts: U8 begins to count here
+  ]
+
+# The pod cable goes in while board A has its 5 V on. Only C6, 1 uF, meets the plug; the store fills as at every start.
+[[circuit]]
+name = "Pod cable plugged in with its 5 V on"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.028", cstore = "120u", vb = "7.2", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "5m", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "3.82u", vcl = "5.68", c0 = "0" }
+
+  [[circuit.analysis]]
+  name = "Start"
+  type = "tran"
+  step = 5e-6
+  stop = 0.060
+  probes = ["U10.3", "+5V", "+5V_IN", "+1V8"]
+  checks = [
+    { probe = "U10.3", measure = "max", max = 0.3 },
+    { probe = "+5V_IN", measure = "min", from = 0.0051, min = 5.0 },   # board A's 5.3 V hardly feel it, and with them the other eye
+    { probe = "+5V", measure = "min", from = 0.0550, min = 5.1 },
+    { probe = "+1V8", measure = "max", max = 0.1 },
+  ]
+
+# At 100 ms something on this board shorts the 5 V behind U10 to ground, through 50 mohm. Board A's converter feeds both eyes: it must not go under
+# 4.36 V at the other one. In truth U10 gets hot and lets go after some milliseconds, and tries again every 0.11 s.
+[[circuit]]
+name = "A short behind the switch"
+sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
+refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
+exclude = ["TP*", "FID*", "H*", "Q1", "Q2"]
+params = { td = "30", r18 = "9", rpos = "33", rneg = "25", r18r = "9", rposr = "196", rnegr = "25", vldo = "0.8", ron = "0.028", cstore = "100u", vb = "7.2", prest = "6", t1 = "20", t2 = "21", t3 = "22", t4 = "23", t5 = "10", tsup = "300", vtp = "1.0", vtm = "0.6", leak = "0", v0 = "5.3", idvdt = "2.21u", vcl = "5.68", c0 = "1" }
+spice = """
+Bshort n_5V 0 I = V(n_5V)*(time > 0.1 ? 20 : 1e-9)
+"""
+
+  [[circuit.analysis]]
+  name = "Short"
+  type = "tran"
+  step = 5e-6
+  stop = 0.11
+  probes = ["U10.3", "+5V", "+5V_IN"]
+  checks = [
+    { probe = "U10.3", measure = "max", max = 2.3 },
+    { probe = "U10.3", measure = "max", from = 0.1010, max = 1.2 },
+    { probe = "+5V_IN", measure = "min", from = 0.0010, min = 4.5 },
   ]
 
 # The 5 V stand from now on while the FPGA still loads its design, 0.4 s at every start. Until then it pulls all its lines up by itself, at worst
@@ -331,7 +379,7 @@ sheets = ["/Cable and sequencing/", "/Shutdown/", "/Supplies/"]
 refs = ["J2", "C40", "C41", "C42", "C43", "C44", "C45"]
 exclude = ["J1", "TP*", "FID*", "H*", "Q1", "Q2"]
 sources = { "+5V_IN" = 5.5, "POD_RESET" = 1.8 }
-params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.1", cstore = "176u", tsup = "180", vtp = "0.80", vtm = "0.35", leak = "-5u" }
+params = { td = "25.5", r18 = "180", rpos = "1180", rneg = "900", r18r = "180", rposr = "1180", rnegr = "900", vldo = "0.8", ron = "0.028", cstore = "80u", tsup = "180", vtp = "0.80", vtm = "0.35", leak = "-5u", idvdt = "2.21u", vcl = "5.68" }
 spice = """
 * 0.6 s without a design, then the design holds POD_EN low, and at 0.7 s it drives it high, at 1.71 V
 Vbank bank 0 PWL(0 1.89 600m 1.89 600.01m 0 700m 0 700.01m 1.71)

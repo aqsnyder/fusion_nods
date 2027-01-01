@@ -65,7 +65,7 @@ part looks as it does. The low-light lens still has its maker's sizes, not measu
 | Check on v0.15 | Result |
 |---|---|
 | Overlaps between solids, at 58, 64 and 72 mm, flaps open to closed | None |
-| All five KiCad boards against every part around them | 517 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
+| All five KiCad boards against every part around them | 527 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
 | Thinnest walls | 0.40 mm under the spot light's wire groove, 0.42 mm or more at some low lands and thin edges, 0.5 mm or more everywhere else |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together step by step, a straight driver at every screw | Every part gets in, and all three covers come off again with the pods in place |
@@ -188,7 +188,7 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
 
 1. The screen stands on its head: its tail leaves at the top. The electronics turn the picture back.
 2. Lead the tail down behind the carrier, up again behind board D and over the board's upper edge, and plug it in from above; it has to lie with its contacts towards the board.
-3. Plug in the pod cable before the cover goes on. The cable leaves through the cover's opening. Inside the cover a piece of polyimide tape, 10 x 12 mm, goes over the two large capacitors at the lower edge of board D, against [sparks](toughness.md#when-a-spark-jumps-over) (D-143).
+3. Plug in the pod cable before the cover goes on. The cable leaves through the cover's opening.
 4. Turn the lens cell in from the eye's side with grease on its O-ring. The set screw on its nylon pellet comes last.
 
 **The head unit.**

@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T03:56:02Z",
+ "generated": "2027-01-01T06:36:28Z",
  "schematic": {
   "file": "main-board.kicad_sch",
   "sha256": "1427c11e442a9abef222d86df5e9c7241f98a3824de7ba00ad956f60249d84c1",
@@ -27,13 +27,13 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "3fc1c263e6ddf1a60deda0e53540f616bbdcfddc",
+   "commit": "958ab5dae67625f84628173f3c28b13d40dbeed9",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "3517ce88f6d53d4d339c4d6fc6881a1da3e8859e6632416f970c8e5ee9335208"
+  "sha256": "e7a959b1305628d02e5db368e2fc67a10c1788f705af9937640780f4a13a9ec7"
  },
  "models_sha256": "ddbfcf15e0a8a0cce39476fc2cf2b9cffb5aa3988fe0725df1e35f0163464cb9",
  "simulator": "ngspice 42",
@@ -309,8 +309,8 @@
     {
      "probe": "U15.4",
      "measure": "max",
-     "max": 1.0,
-     "value": 0.822331173,
+     "max": 0.3,
+     "value": 0.190353856,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -318,18 +318,8 @@
     {
      "probe": "U16.4",
      "measure": "max",
-     "max": 1.0,
-     "value": 0.822331173,
-     "unit": "V",
-     "passed": true,
-     "since": "same"
-    },
-    {
-     "probe": "U15.4",
-     "measure": "max",
-     "from": 0.0215,
-     "max": 0.2,
-     "value": 0.156053826,
+     "max": 0.3,
+     "value": 0.190353856,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -339,7 +329,7 @@
      "measure": "min",
      "from": 0.029,
      "min": 5.1,
-     "value": 5.32196796,
+     "value": 5.31946818,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -349,7 +339,7 @@
      "measure": "min",
      "from": 0.029,
      "min": 5.1,
-     "value": 5.32176937,
+     "value": 5.30237003,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -359,7 +349,7 @@
      "measure": "min",
      "from": 0.029,
      "min": 5.1,
-     "value": 5.32176937,
+     "value": 5.30237003,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -368,7 +358,7 @@
      "probe": "+5V3",
      "measure": "max",
      "max": 5.5,
-     "value": 5.32199963,
+     "value": 5.32199958,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -387,10 +377,8 @@
   }
  ],
  "since": {
-  "record": "2027-01-01T03:55:05Z",
-  "changed": [
-   "the sidecar"
-  ],
+  "record": "2027-01-01T06:34:41Z",
+  "changed": [],
   "moved": 0
  }
 }

@@ -37,6 +37,7 @@ only. So this public repository keeps the comparison, not the files:
 | `Texas_DQN0004A_X2SON-4_1x1mm` | TPS7A2018 and TPS7A2033: sensor-board U3, U4 | the file for the TPS7A2018PDQNR | the same places and names, sizes within 0.10 mm, 2026-12-22 |
 | `Texas_DRZ0012A_VSON-12-1EP_4x2.5mm_P0.4mm` | BQ28Z610-R1: battery-board U2 | TI's drawing 4218895/B (in SLUSE07B); Ultra Librarian's file | the same places and names. Copper and paste are TI's own example: pads 0.60 mm long (file: 0.71 mm) and a heat pad with four bars that the file leaves out, 2026-12-22 |
 | `Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm` | TPS259571: battery-board U3 | the file for the TPS259571DSGR | the same places (0.04 mm) and names, sizes within 0.10 mm, 2026-12-22 |
+| `Texas_RPW0010A_VQFN-HR-10_2x2mm` | TPS259472A: display-board U10 | TI's drawing 4225183/A, in its [data sheet](https://www.ti.com/lit/ds/symlink/tps25947.pdf) | drawn from it: TI's own example of the pads, the two long ones for input and output and the corner pads, each of two that overlap. Laid beside the drawing and compared, 2027-01-01 |
 | `Texas_RUX0012A_VQFN-HR-12_2x2.5mm` | TPS2121: main-board | SnapMagic's file for the TPS2121RUXR | the same pads and names, 2026-12-22 |
 | `Texas_SIS0011A_uSiP-11_3x2.8mm` | TPSM82903: main-board | SnapMagic's file for the TPSM82903SISR | the same pads and names, 2026-12-22 |
 | `Thermistor_Leads_P2.0mm` | 103AT-2 on its own leads: battery-board TH1, TH2 | – | two plated 0.7 mm holes, soldered by hand; no part to compare |
