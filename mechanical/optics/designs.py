@@ -29,6 +29,8 @@ def save(case, v, name, note=""):
     p = search.Problem(search.CASES[case])
     _, d = p.residuals(v, full=True)
     s, c = {k: w[0] for k, w in d["s"].items()}, p.case
+    if p.focus:                                                 # what is kept is the place of the screen for 0 dioptres
+        s["t"][p.rest] += 5 * v[len(v) - len(p.ring) + [q[0] for q in p.ring].index(0)]
     surfaces = []
     for i in range(p.n):
         a = s["a"][i]
@@ -36,10 +38,10 @@ def save(case, v, name, note=""):
             radius=round(1 / s["c"][i], 4) if abs(s["c"][i]) > 1e-7 else None, conic=float(s["k"][i]),
             **{"a%d" % (4 + 2 * j): float("%.6g" % (a[j] / T.R0 ** (4 + 2 * j))) for j in range(4)},
             thickness=round(float(s["t"][i]), 4), material=None if p.media[i + 1] == "AIR" else p.media[i + 1],
-            semi=round(min(float(d["semi"][0][i]) + 0.4, c["rmax"]), 2)))
+            semi=c.get("ends", {}).get(i, round(min(float(d["semi"][0][i]) + 0.4, c["rmax"]), 2)), **({"part": "screen"} if i in c.get("screen", ()) else {})))
     out = dict(name=name, note=note, efl=c["efl"], eye_relief=c["relief"], pupil=c["pupil"],
-               display=[2 * c["half"][0], 2 * c["half"][1]], picture_radius=round(float(p.h[-1]), 3),
-               edge_deg=round(float(np.degrees(p.angle[-1])), 3), pixel=p.pixel, fold=c.get("fold"), surfaces=surfaces)
+               display=[2 * c["half"][0], 2 * c["half"][1]], picture_radius=round(float(p.h[p.ahead[-1]]), 3),
+               edge_deg=round(float(np.degrees(p.angle[p.ahead[-1]])), 3), pixel=p.pixel, fold=c.get("fold"), made_for_dioptres=p.focus, surfaces=surfaces)
     os.makedirs(os.path.join(HERE, "designs"), exist_ok=True)
     json.dump(out, open(path(name), "w"), indent=1)
     return out
@@ -90,7 +92,7 @@ def mass(d):
              for r in csv.DictReader(open(os.path.join(os.path.dirname(db.__file__), "glass_properties.csv")))}
     total, parts = 0.0, []
     for q, nxt in zip(d["surfaces"], d["surfaces"][1:]):
-        if not q["material"]:
+        if not q["material"] or "part" in q:                    # the screen's own glass is no part of the lens
             continue
         rr = np.linspace(0, max(q["semi"], nxt["semi"]), 300)
         cm3 = np.trapezoid(2 * math.pi * rr * (q["thickness"] + face(nxt, rr) - face(q, rr)), rr) / 1000

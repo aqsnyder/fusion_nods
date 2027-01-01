@@ -21,7 +21,7 @@ In a pull request the PDF hangs on the workflow run, and the check below has to 
 ## Working on it
 
 ```bash
-pip install -r master-doc/requirements.txt     # to print it also Chromium (or its path in CHROMIUM), poppler-utils and the font fonts-liberation-sans-narrow
+pip install -r master-doc/requirements.txt     # to print it also Chromium (or its path in CHROMIUM) and the font fonts-liberation-sans-narrow
 python3 master-doc/build.py                    # master-doc/out/fusion-nods.pdf, a minute. It should stay below 25 MB, to go by mail
 python3 master-doc/build.py --check            # what is missing, behind or without a source
 python3 master-doc/build.py --changed          # for each chapter that is behind: what changed in its sources

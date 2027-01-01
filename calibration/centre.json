@@ -1,54 +1,54 @@
 {
  "about": "Results of calibration/centre.py --trial",
- "design": "6c3f53d768518bef",
+ "design": "042aa7f16ade64cf",
  "eyepieces": [
   {
    "off, mm": 0.129,
-   "found, mm": 0.128,
-   "left when pushed, mm": 0.0062,
-   "misses one circle by, mm": 0.0025,
-   "says": "left: the lenses sit 0.128 mm off, and the picture moves by up to 0.78°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:20, as you look into the eyepiece",
-   "two grooves miscounted": "left: the photographs don't fit one circle, by 0.019 mm. Has the small camera moved, or was a groove miscounted?"
+   "found, mm": 0.125,
+   "left when pushed, mm": 0.0072,
+   "misses one circle by, mm": 0.0009,
+   "says": "left: the lenses sit 0.125 mm off, and the picture moves by up to 0.88°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:20, as you look into the eyepiece",
+   "two grooves miscounted": "left: the photographs don't fit one circle, by 0.016 mm. Has the small camera moved, or was a groove miscounted?"
   },
   {
    "off, mm": 0.143,
-   "found, mm": 0.146,
-   "left when pushed, mm": 0.0067,
-   "misses one circle by, mm": 0.0024,
-   "says": "right: the lenses sit 0.146 mm off, and the picture moves by up to 0.89°. With the ring as it stands in right-24, push them that far to where an hour hand stands at 7:10, as you look into the eyepiece",
-   "two grooves miscounted": "right: the photographs don't fit one circle, by 0.019 mm. Has the small camera moved, or was a groove miscounted?"
+   "found, mm": 0.143,
+   "left when pushed, mm": 0.006,
+   "misses one circle by, mm": 0.0008,
+   "says": "right: the lenses sit 0.143 mm off, and the picture moves by up to 1.01°. With the ring as it stands in right-24, push them that far to where an hour hand stands at 7:10, as you look into the eyepiece",
+   "two grooves miscounted": "right: the photographs don't fit one circle, by 0.018 mm. Has the small camera moved, or was a groove miscounted?"
   },
   {
    "off, mm": 0.041,
    "found, mm": 0.042,
-   "left when pushed, mm": 0.0033,
-   "misses one circle by, mm": 0.0031,
-   "says": "left: the lenses sit 0.042 mm off, and the picture moves by up to 0.26°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:30, as you look into the eyepiece",
-   "two grooves miscounted": "left: the lenses sit 0.042 mm off, and the picture moves by up to 0.26°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:30, as you look into the eyepiece"
+   "left when pushed, mm": 0.0014,
+   "misses one circle by, mm": 0.001,
+   "says": "left: the lenses sit 0.042 mm off, and the picture moves by up to 0.30°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 4:20, as you look into the eyepiece",
+   "two grooves miscounted": "left: the photographs don't fit one circle, by 0.006 mm. Has the small camera moved, or was a groove miscounted?"
   },
   {
    "off, mm": 0.061,
-   "found, mm": 0.064,
-   "left when pushed, mm": 0.0032,
-   "misses one circle by, mm": 0.0014,
-   "says": "right: the lenses sit 0.064 mm off, and the picture moves by up to 0.39°. With the ring as it stands in right-24, push them that far to where an hour hand stands at 8:40, as you look into the eyepiece",
+   "found, mm": 0.063,
+   "left when pushed, mm": 0.0024,
+   "misses one circle by, mm": 0.001,
+   "says": "right: the lenses sit 0.063 mm off, and the picture moves by up to 0.44°. With the ring as it stands in right-24, push them that far to where an hour hand stands at 8:40, as you look into the eyepiece",
    "two grooves miscounted": "right: the photographs don't fit one circle, by 0.008 mm. Has the small camera moved, or was a groove miscounted?"
   },
   {
    "off, mm": 0.129,
-   "found, mm": 0.132,
-   "left when pushed, mm": 0.0058,
-   "misses one circle by, mm": 0.0017,
-   "says": "left: the lenses sit 0.132 mm off, and the picture moves by up to 0.81°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 3:10, as you look into the eyepiece",
-   "two grooves miscounted": "left: the photographs don't fit one circle, by 0.019 mm. Has the small camera moved, or was a groove miscounted?"
+   "found, mm": 0.13,
+   "left when pushed, mm": 0.005,
+   "misses one circle by, mm": 0.0015,
+   "says": "left: the lenses sit 0.130 mm off, and the picture moves by up to 0.91°. With the ring as it stands in left-24, push them that far to where an hour hand stands at 3:10, as you look into the eyepiece",
+   "two grooves miscounted": "left: the photographs don't fit one circle, by 0.015 mm. Has the small camera moved, or was a groove miscounted?"
   },
   {
    "off, mm": 0.103,
-   "found, mm": 0.106,
-   "left when pushed, mm": 0.0034,
-   "misses one circle by, mm": 0.0024,
-   "says": "right: the lenses sit 0.106 mm off, and the picture moves by up to 0.65°. With the ring as it stands in right-24, push them that far to where an hour hand stands at 11:30, as you look into the eyepiece",
-   "two grooves miscounted": "right: the photographs don't fit one circle, by 0.016 mm. Has the small camera moved, or was a groove miscounted?"
+   "found, mm": 0.105,
+   "left when pushed, mm": 0.0091,
+   "misses one circle by, mm": 0.0009,
+   "says": "right: the lenses sit 0.105 mm off, and the picture moves by up to 0.74°. With the ring as it stands in right-24, push them that far to where an hour hand stands at 11:40, as you look into the eyepiece",
+   "two grooves miscounted": "right: the photographs don't fit one circle, by 0.014 mm. Has the small camera moved, or was a groove miscounted?"
   }
  ]
 }

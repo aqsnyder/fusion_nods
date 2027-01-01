@@ -175,11 +175,11 @@ module heat_layer
     // 1: place of the sample, 12.16
     logic        [27:0] u1;
     logic signed [28:0] v1;
-    logic        [16:0] now_du;
+    logic        [17:0] now_du;
     logic signed [16:0] now_dv;
     always_ff @(posedge clk) if (ce) begin
       if (n[5:0] == 0) begin
-        u1 <= {ahead[e].u, 5'd0};
+        u1 <= {ahead[e].u, 6'd0};
         v1 <= $signed({1'b0, ahead[e].v, 5'd0});
       end else begin
         u1 <= u1 + 28'(now_du);

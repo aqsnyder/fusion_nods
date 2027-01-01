@@ -109,23 +109,26 @@ class Unit:
     skip: how many rows the screens leave out above, and as many below, a multiple of 8. A lens that draws large shows less of the view than the
     screens can, and then these would run ahead of the cameras. pause: how many empty rows they have between two pictures.
 
+    blue: how many degrees from the middle the blue light ends. The eyepiece draws it furthest out, so its edge needs the most rows of the camera. Where the
+    FPGA's memory is short, it ends a little before the rest.
+
     core: the thermal core and its lens."""
 
     def __init__(self, cam_turn=(0.4, -0.3), cam_off=((0.15, -0.10), (-0.20, 0.12)), thm_turn=0.6, thm_off=(0.30, -0.25), distance=100.0,
-                 cam_bend=lens(*LENSES["long"]), thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE, skip=72, pause=66, core=CORE):
+                 cam_bend=lens(*LENSES["long"]), thm_bend=STRAIGHT, fringe=((0, 0), (0, 0)), bright=(1, 1), whole=CAM_WHOLE, skip=64, pause=35, blue=FIELD, core=CORE):
         self.distance, self.core = distance, core
-        self.read(whole, skip, pause)
+        self.read(whole, skip, pause, blue)
         self.cam_turn, self.thm_turn, self.bright = (np.broadcast_to(np.asarray(v, float), 2) for v in (cam_turn, thm_turn, bright))
         self.cam_off, self.thm_off = (np.broadcast_to(np.asarray(v, float), (2, 2)) for v in (cam_off, thm_off))
         self.cam_bend, self.thm_bend = (np.broadcast_to(np.asarray(v, float), (2, 2, 10)) for v in (cam_bend, thm_bend))
         self.fringe = np.broadcast_to(np.asarray(fringe, float), (2, 2, 2))
 
-    def read(self, whole, skip, pause=SCR_PAUSE):
+    def read(self, whole, skip, pause=SCR_PAUSE, blue=FIELD):
         assert whole % (2 * PULSES) == 0, "the lights' pulses must each last a whole number of rows, and the camera counts its exposure in pairs of them"
         self.whole, self.rows = whole, min((whole - CAM_PAUSE) // 16 * 16, CAM_ROWS)
         self.row = 2 * -(-FRAME // (2 * whole))                                 # clocks; the camera counts in pairs of them
         self.frame = whole * self.row                                           # never shorter than FRAME: the thermal core couldn't keep up
-        self.skip, self.pause = skip, pause
+        self.skip, self.pause, self.blue = skip, pause, blue
         self.shown = np.arange(skip, SCR_ROWS - skip)                           # the screens' rows
         assert skip % 8 == 0 and pause >= SCR_PAUSE and len(self.shown) + pause <= SCR_LINES
         self.scr_row = self.frame // (len(self.shown) + pause)                  # clocks

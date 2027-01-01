@@ -25,7 +25,7 @@ Four cells and not two, because an AN/PVS-31A runs at least 8 hours on its batte
 {{ page_table("docs/processing.md", "Latency budget", nth=0, cls="tight") }}
 {{ page_table("docs/processing.md", "Latency budget", nth=1, cls="tight") }}
 
-One row takes 7.4 µs. The low-light picture is at most 0.5 ms behind the world, 0.6 ms at night, plus whatever the screen adds of its own (Q-14). Heat is older, because the thermal core itself takes about 8 ms.
+One row takes 7.4 µs. The low-light picture is at most 0.6 ms behind the world, 0.7 ms at night, plus whatever the screen adds of its own (Q-14). Heat is older, because the thermal core itself takes about 8 ms.
 
 **How it will be measured:** a light that blinks before the camera, hot water behind a turning disc with a slot before the thermal core, a light sensor where the eye would be, and an oscilloscope on all of them. This rig is one of the first things to be built.
 
@@ -44,7 +44,7 @@ One row takes 7.4 µs. The low-light picture is at most 0.5 ms behind the world,
 
 ## Weight
 
-The head unit weighs 440 g as modelled, with the battery's plug in it. Glue, solder and grease bring it to about 442 g. The aim is to stay under 450 g, like an AN/PVS-31A.
+The head unit weighs 438 g as modelled, with the battery's plug in it. Glue, solder and grease bring it to about 441 g. The aim is to stay under 450 g, like an AN/PVS-31A.
 
 {{ page_table("docs/mechanical.md", "Mass budget (head unit)", cls="tight") }}
 

@@ -76,7 +76,7 @@ Air reaches 390 cm²: every face that a ball of 2.5 mm radius touches from outsi
 
 **How warm the glass is.** The cells of `heat.py`, once with the goggle's own 9.3 W, once with a degree more before the face, once with a degree more outside. Any other case is a sum of the three. For good in still air, at 1 m/s and at 3, and in still air for the first 40 minutes too.
 
-**The air before it** is one small room, with skin, eye, glass and rubber in it. Skin and eye warm it and give water to it. It leaves through the gap between the cup's rim and the face, which is measured on the two 3D files: 17.0 mm outwards, 1.1 above, 5.1 towards the nose, 5.6 below, 7.3 cm² in all. What is warmer than the air outside goes out
+**The air before it** is one small room, with skin, eye, glass and rubber in it. Skin and eye warm it and give water to it. It leaves through the gap between the cup's rim and the face, which is measured on the two 3D files: 17.0 mm outwards, 1.2 above, 5.1 towards the nose, 5.6 below, 7.3 cm² in all. What is warmer than the air outside goes out
 above, and fresh air follows from below. At 0 °C and before a dripping face that is *0.8 l* a minute, and the air in the cup has *9 °C* and as many grams of water in a cubic metre.
 
 | What goes in | | From |

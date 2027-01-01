@@ -39,7 +39,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.6 ms* in the FPGA and its links, behind the shorter lens up to *0.9*, plus what the screen adds). |
+| LAT-1 | Must | yes | Low-light path under 20 ms; design target under 5 ms (*0.1-0.7 ms* in the FPGA and its links, behind the shorter lens up to *1.0*, plus what the screen adds). |
 | LAT-2 | Must | | Thermal path under 20 ms; design target *8-10 ms* with the Boson+ slaved to display sync. |
 | LAT-3 | Must | yes | No frame buffer in the low-light path to the eye. Sensors, displays and thermal core all run from one frame counter in the FPGA. |
 | LAT-4 | Must | yes | Latency is measured on [the bench rig](processing.md#measuring-it) (a blink of light and of heat in, a photodiode at the eyepiece), not inferred. |
@@ -103,7 +103,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *440 g* as modelled, *about 442 g* with glue, solder and grease. |
+| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *438 g* as modelled, *about 441 g* with glue, solder and grease. |
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
 | MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |

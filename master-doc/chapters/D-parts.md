@@ -14,4 +14,4 @@ own_numbers = ["2026"]
 
 ## Programme parts and what they cost
 
-{{ table(["Stage", "Item", "Qty", "Low", "High", "Checked", "Notes"], programme_rows(), "tight") }}
+{{ table(["Stage", "Item", "Qty", "Low", "High", "Checked", "Notes"], programme_rows(), "tight dated") }}

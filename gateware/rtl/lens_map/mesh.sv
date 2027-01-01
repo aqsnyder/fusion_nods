@@ -82,40 +82,42 @@ module mesh
   // From one point to the next: start and steps, then the slope by long division, one bit in each clock
   logic               we7;
   logic         [8:0] wa7;
-  logic signed [21:0] eu, ev;
-  logic        [22:0] ru, rv;
+  logic signed [22:0] eu;
+  logic signed [21:0] ev;
+  logic        [21:0] ru;
+  logic        [22:0] rv;
   always_ff @(posedge clk) begin
     we7 <= t6.on && t6.below && t6.x != 0;
     wa7 <= {~half, t6.c, t6.x - 6'd1};
-    eu  <= 22'(pu - qu);
+    eu  <= 23'(pu - qu);
     ev  <= 22'(pv - qv);
-    ru  <= 23'((qu + 26'd4) >> 3);
+    ru  <= 22'((qu + 26'd8) >> 4);
     rv  <= 23'((qv + 26'd4) >> 3);
   end
   localparam int B = 12;
   logic         [B:0]        on;
   logic         [B:0]        neg;
   logic         [B:0]  [8:0] at;
-  logic         [B:0] [14:0] den;
-  logic         [B:0] [15:0] rem;
+  logic         [B:0] [15:0] den;
+  logic         [B:0] [16:0] rem;
   logic         [B:0] [12:0] quo;
   always_ff @(posedge clk) begin
     on[0]  <= we7;
     neg[0] <= ev[21];
     at[0]  <= wa7;
-    den[0] <= eu[20:6];
-    rem[0] <= 16'(ev[21] ? (-ev) >>> 6 : ev >>> 6);
+    den[0] <= eu[21:6];
+    rem[0] <= 17'(ev[21] ? (-ev) >>> 6 : ev >>> 6);
     quo[0] <= '0;
     for (int i = 0; i < B; i++) begin
       on[i+1]  <= on[i];
       neg[i+1] <= neg[i];
       at[i+1]  <= at[i];
       den[i+1] <= den[i];
-      if ({rem[i][14:0], 1'b0} >= {1'b0, den[i]}) begin
-        rem[i+1] <= {rem[i][14:0], 1'b0} - {1'b0, den[i]};
+      if ({rem[i][15:0], 1'b0} >= {1'b0, den[i]}) begin
+        rem[i+1] <= {rem[i][15:0], 1'b0} - {1'b0, den[i]};
         quo[i+1] <= {quo[i][11:0], 1'b1};
       end else begin
-        rem[i+1] <= {rem[i][14:0], 1'b0};
+        rem[i+1] <= {rem[i][15:0], 1'b0};
         quo[i+1] <= {quo[i][11:0], 1'b0};
       end
     end
@@ -126,7 +128,7 @@ module mesh
   logic [13:0] slope;
   assign hand = {half, c, x};
   ram #(.W(80), .D(512)) line_ram (.wclk(clk), .we(we7), .wa(wa7),
-    .wd({ru, rv, 17'((eu + 22'sd8) >>> 4), 17'((ev + 22'sd8) >>> 4)}), .rclk(clk), .re(1'b1), .ra(hand), .rd(line));
+    .wd({ru, rv, 18'((eu + 23'sd8) >>> 4), 17'((ev + 22'sd8) >>> 4)}), .rclk(clk), .re(1'b1), .ra(hand), .rd(line));
   ram #(.W(14), .D(512)) slope_ram (.wclk(clk), .we(on[B]), .wa(at[B]),
     .wd(neg[B] ? -{1'b0, quo[B]} : {1'b0, quo[B]}), .rclk(clk), .re(1'b1), .ra(hand), .rd(slope));
   assign s = {line, slope};

@@ -43,7 +43,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
-| LAT-1 | Simulated | *0.1 to 0.6 ms* in the FPGA and its links, behind the shorter lens up to *0.9* ([budget](processing.md#latency-budget)) | What the screen adds (Q-14), with the [rig](processing.md#measuring-it) |
+| LAT-1 | Simulated | *0.1 to 0.7 ms* in the FPGA and its links, behind the shorter lens up to *1.0* ([budget](processing.md#latency-budget)) | What the screen adds (Q-14), with the [rig](processing.md#measuring-it) |
 | LAT-2 | Simulated | *8 to 10 ms:* about 8 of the core's own by its maker's data sheet, the rest in the FPGA ([budget](processing.md#latency-budget)) | With the Boson+ in the goggle. The older Boson of the bench takes 24 by itself |
 | LAT-3 | Drawn | No picture is kept on its way to the eye, and one counter in the FPGA sets the pace for all ([picture path](picture-path.md#how-it-works)) | The delay is the same after an hour |
 | LAT-4 | Open | The rig is [described](processing.md#measuring-it) | It has to be built, together with the bench |
@@ -77,18 +77,18 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
 | DSP-1 | Simulated | The FPGA's code draws every pixel where the lens needs it, and as bright as the exact calculation to *half a step* of 255 ([picture path](picture-path.md#what-it-answers)) | A real screen takes it, at 60 Hz over both ports |
-| DSP-2 | Calculated | Eight steps, each half as bright as the one before: at the eye *180* down to *1.4 cd/m2* ([the chain](display-optics.md#the-optical-chain-per-eye)) | The screen at its darkest beside white paper, [on the bench](bench.md#what-it-has-to-prove) |
-| DSP-3 | Calculated | *72°*, blurred over *0.8 pixels* at 20° ([ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22)) | No such lens has been ordered. A bought one shows first what this kind of lens looks like (Q-21) |
-| DSP-4 | Calculated | *20 mm* from the lens to the eye. It is sharp while the eye turns by *18°* to any side, and that takes light over *11 mm* ([ray trace](display-optics.md#eyepiece-ray-trace-results-2026-12-22)) | The same bought lens, then the custom one |
+| DSP-2 | Calculated | Eight steps, each half as bright as the one before: at the eye *150* down to *1.2 cd/m2* ([the chain](display-optics.md#the-optical-chain-per-eye)) | The screen at its darkest beside white paper, [on the bench](bench.md#what-it-has-to-prove) |
+| DSP-3 | Calculated | *72°*, blurred over *0.9 pixels* at 20° as designed, *1.1* as an ordinary workshop makes it ([ray trace](display-optics.md#eyepiece-ray-trace-results)) | No such lens has been ordered. A bought one shows first what this kind of lens looks like (Q-21) |
+| DSP-4 | Calculated | *20 mm* from the lens to the eye, 19 from the glass before it. It is sharp while the eye turns by *20°* to any side, and that takes light over *12 mm* ([ray trace](display-optics.md#eyepiece-ray-trace-results)) | The same bought lens, then the custom one |
 | DSP-5 | Calculated | The thread goes from -4 to +2 dioptres and [stops there](mechanical.md#do-the-rings-reach-their-stops) | Turned by hand, a hundred times |
-| DSP-6 | Simulated | Between the eyes *0.02 to 0.05°* up and down and *0.02 to 0.06°* sideways are left ([calibration](calibration.md#what-comes-out)) | Two real eyepieces, their lenses [pushed to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) first (D-127) |
-| DSP-7 | Calculated | *30 g*, with cell, rings and eyecup ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
+| DSP-6 | Simulated | Between the eyes *0.02 to 0.05°* up and down and *0.03 to 0.07°* sideways are left ([calibration](calibration.md#what-comes-out)) | Two real eyepieces, their lenses [pushed to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) first (D-127) |
+| DSP-7 | Calculated | *29 g*, with cell, rings and eyecup ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
 
 ## Registration
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
-| REG-1 | Simulated | *0.03 to 0.06°* between heat and what is warm, *0.17* at the worst place ([calibration](calibration.md#what-comes-out)) | On the bench, then on a chimney 100 m away |
+| REG-1 | Simulated | *0.04 to 0.07°* between heat and what is warm, *0.20* at the worst place ([calibration](calibration.md#what-comes-out)) | On the bench, then on a chimney 100 m away |
 | REG-2 | Simulated | HEAT ACROSS and HEAT DOWN in the [settings](firmware.md#the-three-buttons), in halves of a thermal pixel, kept in the flash | Still there after switching off and on |
 | REG-3 | Simulated | The [lower button](firmware.md#the-three-buttons), for 2 m or what is set | A hand 2 m ahead |
 | REG-4 | Drawn | Nothing is left to do, because only the pods with the screens move (D-59) | |
@@ -107,7 +107,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 
 | ID | State | What speaks for it | What is still to be shown |
 |---|---|---|---|
-| MEC-1 | Calculated | *440 g* as modelled. Glue, solder and grease bring it to *about 442* ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
+| MEC-1 | Calculated | *438 g* as modelled. Glue, solder and grease bring it to *about 441* ([masses](mechanical.md#mass-budget-head-unit)) | A scale |
 | MEC-2 | Calculated | Every eyepiece slides, whatever the sizes of its parts, and 99 of 100 stay within the goal ([do they slide?](mechanical.md#do-the-eyepieces-slide)) | Each pod slides dry before any glue, then a photograph at both ends of its way |
 | MEC-3 | Calculated | *2 mm* ahead of the mount's hinge ([the model](mechanical.md#the-model)) | How it sits: [the printed goggle](try-on.md), weighted |
 | MEC-4 | Drawn | A bought Wilcox shoe on the mount bridge ([on the helmet](mechanical.md#on-the-helmet)) | The places of its holes have to be measured (Q-32) |
@@ -133,7 +133,7 @@ What speaks for each of the [requirements](requirements.md) today, and what is s
 | ENV-12 | Calculated | Pins and screen's cable are [a ring that resonates](toughness.md#in-a-radios-waves). Magnetic foil round the cables takes what it brings to the screens' inputs down to *at most 0.2 times* what these bear on the head and *0.3 times* on a table, and the goggle stays *9 dB* below what the Army lets such things send (D-139) | The ring gone on a network analyser, then a real radio beside the goggle (Q-85) |
 | ENV-13 | Calculated | The jet [gets in nowhere and breaks nothing](toughness.md#under-a-hot-jet): every seal presses with *3.0 bar* or more. But the screens get as warm as they may be stored, so it is no way to wash the goggle | A pressure washer, last of all, on the empty housing |
 | ENV-14 | Simulated | By a thermometer beside each screen it says TOO HOT and [goes dark in time](toughness.md#in-the-sun) (D-134, D-144). Switched off its screens come to *70 °C* and may be stored at 80 | The two [caps](try-on.md#what-to-print) tried on. A clear summer noon |
-| ENV-15 | Calculated | The goggle's own heat holds that glass *14 °C* above the air standing and *9* walking, so that it stays clear [down to *-5 °C* and further](toughness.md#does-it-fog-outside), and nothing is added against fog (D-141) | A glass disc in the printed goggle, on a cold evening (Q-110) |
+| ENV-15 | Calculated | The goggle's own heat holds that glass *14.5 °C* above the air standing and *9.5* walking, so that it stays clear [down to *-5 °C* and further](toughness.md#does-it-fog-outside), and nothing is added against fog (D-141) | A glass disc in the printed goggle, on a cold evening (Q-110) |
 | ENV-16 | Calculated | Ice locks keys, flaps, focus and slide, but finds no closed hollow that it could burst. Switched on it [thaws itself free](toughness.md#in-freezing-rain) in still air, and a knock frees the keys | The printed goggle's keys in a freezer (Q-111) |
 | ENV-17 | Calculated | What a spark leaves for the chips is [a fifth of what they bear](toughness.md#when-a-spark-jumps-over) or less. Nothing behind a cover stands so near that it jumps there first (D-144) | A lighter's spark on the closed housing, then a spark gun (Q-112) |
 | ENV-18 | Calculated | In ten minutes petrol gets *half a millimetre* deep into the soft parts. The two that couldn't bear it or weren't chosen [are now](toughness.md#what-fuel-and-cleaners-do) of other stuff (D-142) | Offcuts in petrol, oil and repellent (Q-113) |

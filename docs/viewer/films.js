@@ -212,7 +212,7 @@ const SIGNALS = scenes('signals', 'The electronics at work', 0.17, (stage) => {
     { title: 'Out to the two screens', text: 'One cable of 30 hair-thin coaxes for each eye. Board D makes the screen\'s supplies and starts them in the right order.', seconds: 8, look: look(() => inside, 36, -22),
       show: (s, k, u) => { glass(s, 0.05); light([u1], LIT, u); run('head/Pod cable, *', () => u1, u - 0.6); light(pick('pod/Board D*/J1'), LIT, u - 2.2); } },
     { title: 'One fused picture for each eye', text: 'The screens are an inch across. Three lenses spread them to 72 degrees.', seconds: 7, look: look(() => inside, 160, 6),
-      show: (s, k, u) => { glass(s, 0.05); s.fade(pick('pod/Lens cell'), 1); s.fade(pick('pod/Lens 1*', 'pod/Lens 2*', 'pod/Lens 3*'), 0.35); run('head/Pod cable, *', () => u1, u + 7.4); const e = ease((u - 1.4) / 1.2); s.glow(lit, new Color('#0b0d10').lerp(new Color(PICTURE), e), 1); } },
+      show: (s, k, u) => { glass(s, 0.05); s.fade(pick('pod/Lens cell'), 1); s.fade(pick('pod/Lens 1*', 'pod/Lens 2*', 'pod/Lens 3*', 'pod/Front films*', 'pod/Rear films*'), 0.35); run('head/Pod cable, *', () => u1, u + 7.4); const e = ease((u - 1.4) / 1.2); s.glow(lit, new Color('#0b0d10').lerp(new Color(PICTURE), e), 1); } },
     { title: 'Power: seven converters, started in order', text: 'The battery plugs in under the helmet mount. First the FPGA core and the memory interface, then 1.8 V, then the memory, last the screens and cameras.', seconds: 11, look: above,
       show: (s, k, u) => { glass(s); light(pick('head/Battery plug*', 'head/Battery socket, *'), COLD, u); run('head/Battery wires*', () => P(40, 100, 160), u - 0.5, COLD); light(A('J1', 'U13'), COLD, u - 1.2);
         [['U6'], ['U7', 'U8'], ['U9', 'U14'], ['U10'], ['U11', 'U12']].forEach((q, i) => light(A(...q), COLD, (u - 2.2 - i * 1.1) * 2)); } },
@@ -243,7 +243,7 @@ const WORN = scenes('worn', 'On the helmet', 0.72, (stage) => {
       show: (s, k, u) => { alone(s, all); flip(s, s.worn.flip * (ease((u - 1.4) / 2.6) - ease((u - 5.8) / 2.6))); } },
     { title: 'Cut through the left eye', text: 'The eye sits 20 mm behind the first lens. The low-light camera looks out straight ahead of it, 83 mm further on. The helmet\'s brim stays 13 mm clear of the goggle.', seconds: 11, over: 2.4,
       look: (s) => { alone(s, all); return s.frame([...own, ...helmet(s, ['arm']), ...s.pick('wearer/Eye:left')], 82, 4, [0.12, 0.08, 0.88, 0.7]); }, show: (s, k, u) => { alone(s, all); s.cut(X, mix(140, eye, ease((u - 1.6) / 3.6)), solid); } },
-    { title: 'Power from the back of the head', text: 'The battery pack weighs 437 g, the goggle 440 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
+    { title: 'Power from the back of the head', text: 'The battery pack weighs 437 g, the goggle 438 g with its plug. The cable between them runs over the helmet under three clips.', seconds: 10, over: 2.6, look: look(() => all, -118, 24),
       show: (s, k, u) => { alone(s, all); const e = ease(u / 1.6); s.cut(X, mix(eye, 140, e), e < 1 ? solid : []); s.fade(head, 1); power(s, (u - 1.8) * 1.1, { colour: '#4dabf7', strength: clamp(u - 1.8) }); } },
     { title: 'So far this is a design', text: 'Next, a printed housing goes on a real helmet. Metal is cut only when that fits.', seconds: 7, over: 3, look: look(() => all, -28, 10), show: (s) => alone(s, all), turn: (u, long) => 10 * ease(u / long) },
   ];

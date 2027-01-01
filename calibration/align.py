@@ -463,7 +463,7 @@ def aligned(unit, photos):
     parts = "cam_turn", "cam_off", "cam_bend", "thm_turn", "thm_off", "thm_bend", "fringe", "bright"
     for name in parts:
         setattr(new, name, getattr(new, name).copy())
-    straight = g.Unit(0, (0, 0), 0, (0, 0), cam_bend=g.STRAIGHT, whole=unit.whole, skip=unit.skip, pause=unit.pause, core=unit.core)
+    straight = g.Unit(0, (0, 0), 0, (0, 0), cam_bend=g.STRAIGHT, whole=unit.whole, skip=unit.skip, pause=unit.pause, blue=unit.blue, core=unit.core)
     for e in photos.eyes:
         middle = photos.screens[e]                                              # all directions in the goggle's data are counted from there
         true, seen = (np.array([d[i] for d in photos.light[e].values()]) - middle for i in (0, 1))

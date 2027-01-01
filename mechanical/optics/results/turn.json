@@ -1,57 +1,140 @@
 {
- "focal": 15.4,
+ "focal": 15.12,
  "moves": {
-  "pair": 0.84,
-  "field lens": 0.16
+  "pair": 0.93,
+  "field lens": 0.07
  },
- "degrees for 0.01 mm of the pair": 0.031,
+ "degrees for 0.01 mm of the pair": 0.035,
  "degrees when leaning by 0.1": {
-  "pair": -0.007,
-  "field lens": 0.02
+  "pair": -0.003,
+  "field lens": 0.023
  },
  "turn": {
   "as drawn": {
    "circle, degrees": [
-    0.172,
-    0.291,
-    0.67
+    0.189,
+    0.314,
+    0.68
    ],
    "1 dioptres, up and down between the eyes": [
-    0.223,
-    0.53,
-    2.2
+    0.243,
+    0.576,
+    2.234
    ],
    "2 dioptres, up and down between the eyes": [
-    0.253,
-    0.601,
-    2.512
+    0.276,
+    0.651,
+    2.55
    ],
    "3 dioptres, up and down between the eyes": [
-    0.067,
-    0.16,
-    0.666
+    0.073,
+    0.174,
+    0.677
    ]
   },
   "pushed to its place": {
    "circle, degrees": [
-    0.022,
-    0.03,
-    0.031
+    0.025,
+    0.033,
+    0.035
    ],
    "1 dioptres, up and down between the eyes": [
-    0.026,
-    0.06,
-    0.103
+    0.029,
+    0.068,
+    0.116
    ],
    "2 dioptres, up and down between the eyes": [
-    0.03,
-    0.069,
-    0.117
+    0.033,
+    0.078,
+    0.132
    ],
    "3 dioptres, up and down between the eyes": [
-    0.008,
+    0.009,
+    0.021,
+    0.035
+   ]
+  }
+ },
+ "a camera 1 mm beside the middle": {
+  "-4 dioptres": {
+   "all of it": -0.229,
+   "along": [
+    0.0,
+    -0.001,
+    -0.003,
+    -0.009,
+    -0.025,
+    -0.053,
+    -0.091,
+    -0.13,
+    -0.205,
+    -0.405
+   ],
+   "across": [
+    0.0,
+    -0.001,
+    -0.004,
+    -0.01,
+    -0.019,
+    -0.033,
+    -0.052,
+    -0.073,
+    -0.091,
+    -0.102
+   ]
+  },
+  "-1 dioptres": {
+   "all of it": -0.06,
+   "along": [
+    0.0,
+    0.002,
+    0.007,
+    0.01,
+    0.004,
+    -0.015,
+    -0.037,
+    -0.037,
+    -0.031,
+    -0.118
+   ],
+   "across": [
+    0.0,
+    -0.0,
+    -0.001,
+    -0.004,
+    -0.009,
+    -0.019,
+    -0.033,
+    -0.047,
+    -0.051,
+    -0.033
+   ]
+  },
+  "0 dioptres": {
+   "all of it": -0.003,
+   "along": [
+    0.0,
+    0.003,
+    0.011,
     0.018,
-    0.031
+    0.015,
+    -0.0,
+    -0.016,
+    0.001,
+    0.05,
+    0.064
+   ],
+   "across": [
+    0.0,
+    0.0,
+    -0.0,
+    -0.002,
+    -0.006,
+    -0.014,
+    -0.026,
+    -0.038,
+    -0.036,
+    -0.006
    ]
   }
  }

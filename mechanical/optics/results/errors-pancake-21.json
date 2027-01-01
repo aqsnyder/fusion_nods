@@ -1,0 +1,131 @@
+{
+ "design": "pancake-21",
+ "builds": 200,
+ "limits": {
+  "centre": 0.05,
+  "tilt": 0.1,
+  "wedge": 0.05,
+  "thick": 0.05,
+  "radius": 0.0025,
+  "index": 0.001
+ },
+ "results": {
+  "perfect": {
+   "centre": {
+    "median": 0.09,
+    "nine_in_ten": 0.09
+   },
+   "ten": {
+    "median": 0.79,
+    "nine_in_ten": 0.79
+   },
+   "twenty": {
+    "median": 0.94,
+    "nine_in_ten": 0.94
+   },
+   "refocus_mm": 0.0,
+   "picture_deg": 0.0
+  },
+  "centre": {
+   "centre": {
+    "median": 0.09,
+    "nine_in_ten": 0.09
+   },
+   "ten": {
+    "median": 0.86,
+    "nine_in_ten": 0.93
+   },
+   "twenty": {
+    "median": 0.98,
+    "nine_in_ten": 1.05
+   },
+   "refocus_mm": 0.0,
+   "picture_deg": 0.219
+  },
+  "tilt": {
+   "centre": {
+    "median": 0.09,
+    "nine_in_ten": 0.09
+   },
+   "ten": {
+    "median": 0.82,
+    "nine_in_ten": 0.85
+   },
+   "twenty": {
+    "median": 0.98,
+    "nine_in_ten": 1.02
+   },
+   "refocus_mm": 0.0,
+   "picture_deg": 0.027
+  },
+  "wedge": {
+   "centre": {
+    "median": 0.09,
+    "nine_in_ten": 0.09
+   },
+   "ten": {
+    "median": 0.81,
+    "nine_in_ten": 0.85
+   },
+   "twenty": {
+    "median": 0.96,
+    "nine_in_ten": 0.99
+   },
+   "refocus_mm": 0.0,
+   "picture_deg": 0.272
+  },
+  "thick": {
+   "centre": {
+    "median": 0.15,
+    "nine_in_ten": 0.3
+   },
+   "ten": {
+    "median": 0.74,
+    "nine_in_ten": 0.85
+   },
+   "twenty": {
+    "median": 0.99,
+    "nine_in_ten": 1.1
+   },
+   "refocus_mm": 0.1,
+   "picture_deg": 0.0
+  },
+  "radius": {
+   "centre": {
+    "median": 0.14,
+    "nine_in_ten": 0.25
+   },
+   "ten": {
+    "median": 0.75,
+    "nine_in_ten": 0.85
+   },
+   "twenty": {
+    "median": 0.97,
+    "nine_in_ten": 1.05
+   },
+   "refocus_mm": 0.025,
+   "picture_deg": 0.0
+  },
+  "index": {
+   "centre": {
+    "median": 0.09,
+    "nine_in_ten": 0.09
+   },
+   "ten": {
+    "median": 0.77,
+    "nine_in_ten": 0.77
+   },
+   "twenty": {
+    "median": 0.95,
+    "nine_in_ten": 0.95
+   },
+   "refocus_mm": 0.0,
+   "picture_deg": 0.0
+  }
+ },
+ "angles_deg": [
+  0,
+  10.0,
+  20.0
+ ]
+}

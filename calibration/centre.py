@@ -21,17 +21,18 @@ import align
 HERE = pathlib.Path(__file__).resolve().parent
 RESULT = HERE / "centre.json"
 GROOVES = 30                                    # round the grip of the lens cell FN-103
-OFF = 0.327                                     # mm that the front pair of lenses sits off for each degree that the picture is off, and the picture goes the other way: mechanical/optics/turn.py
+OFF = 0.284                                     # mm that the front pair of lenses sits off for each degree that the picture is off, and the picture goes the other way: mechanical/optics/turn.py
 GOOD = 0.015                                    # mm that they may sit off
-FITS = 0.008                                    # mm by which the photographs may miss one circle
+FITS = 0.004                                    # mm by which the photographs may miss one circle
 
 
 def circle(places):
-    """{grooves: where the cross stands, degrees to the right and up as a complex number}: the middle of its circle, how far from it the first one stands, and what doesn't fit, degrees."""
-    at = np.exp(2j * np.pi * np.array(list(places)) / GROOVES)
-    seen = np.array(list(places.values()))
-    fit = np.linalg.lstsq(np.stack([np.ones(len(at)), at], 1), seen, rcond=None)[0]
-    return *fit, float(np.sqrt(np.mean(abs(seen - fit[0] - fit[1] * at) ** 2)))
+    """{grooves: where the cross stands, degrees to the right and up as a complex number}: how far the first one stands from the middle of its circle, and what doesn't fit, degrees.
+    The ring also moves the picture nearer or further away. So for a small camera that doesn't stand quite behind the eyepiece's middle the circle's own middle drifts, by as much with each groove."""
+    turns = np.array(list(places)) / GROOVES
+    seen, ways = np.array(list(places.values())), np.stack([np.ones(len(turns)), turns, np.exp(2j * np.pi * turns)], 1)
+    fit = np.linalg.lstsq(ways, seen, rcond=None)[0]
+    return fit[2], float(np.sqrt(np.mean(abs(seen - ways @ fit) ** 2)))
 
 
 def places(folder, eye):
@@ -48,7 +49,7 @@ def push(found):
     """From the places of the cross: mm to push the lenses, and where to by the hour hand of a clock, with the ring as in the last photograph. And what of the photographs doesn't fit, mm."""
     if len(found) < 4 or max(found) - min(found) < GROOVES / 2:
         raise align.Unclear("Four photographs at least, over more than half a turn")
-    _, first, misfit = circle(found)
+    first, misfit = circle(found)
     way = first * np.exp(2j * np.pi * max(found) / GROOVES)
     return OFF * abs(way), round((3 - np.degrees(np.angle(way)) / 30) * 6) % 72 / 6, OFF * misfit
 
@@ -71,8 +72,9 @@ def stamp():
     return h.hexdigest()[:16]
 
 
-MOVES = 0.84                                    # so far, as a share of it, the picture moves on the screen when the front pair of lenses does: mechanical/optics/turn.py
+MOVES = 0.93                                    # so far, as a share of it, the picture moves on the screen when the front pair of lenses does: mechanical/optics/turn.py
 TURNS = 0, 6, 12, 18, 24
+STOP, TURN = -4.6, 3.2                          # dioptres: where the ring stops when it is screwed in, and what a whole turn adds: mechanical/optics/ring.py
 
 
 def photographs(n, folder):
@@ -87,8 +89,9 @@ def photographs(n, folder):
     for k in TURNS:
         now = -MOVES * sim.PER_MM * aside * np.exp(2j * np.pi * k / GROOVES)            # the picture goes the other way
         built.eyepieces[eye].shift = stands + np.array([now.real, -now.imag])
+        built.eyepieces[eye].focus = STOP + k / GROOVES * TURN                          # and the small camera stands beside the eyepiece's middle
         photo = built.photograph(eye, "cross", data, off).astype(np.float32)
-        out = abs(k - 12) / GROOVES * 0.75 / 0.23                                       # dioptres from where the small camera is sharp, whose pupil is 1.25 mm wide
+        out = abs(k - 12) / GROOVES * TURN                                              # dioptres from where the small camera is sharp, whose pupil is 1.25 mm wide
         blur = 1.25e-3 * out * align.per_radian(photo.shape[1]) / 4
         photo = ndimage.gaussian_filter(photo, (blur, blur, 0)) + rng.normal(0, 1.5, photo.shape)
         sim.save(np.clip(np.rint(photo), 0, 255).astype(np.uint8), folder, f"{align.EYES[eye]}-{k}")

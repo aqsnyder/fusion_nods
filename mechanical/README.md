@@ -2,7 +2,7 @@
 
 **Source of truth: the Onshape model**
 ([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805)).
-It holds the head unit and battery pack as real parts, and the helmet they are worn on (v0.15.4 of 2027-01-01); how it is organised and the version log are in
+It holds the head unit and battery pack as real parts, and the helmet they are worn on (v0.15.5 of 2027-01-01); how it is organised and the version log are in
 [ONSHAPE.md](ONSHAPE.md). This folder holds what is exported from it, with the Onshape version id each export
 came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
 
@@ -15,7 +15,7 @@ mechanical/
   ONSHAPE.md      how the model is organised: part studios, assemblies, variables, version log
   onshape/        the scripts and FeatureScript that build and check the parts, the assembly and the board files
   ecad/           board outlines (DXF) and interface files (JSON) for KiCad, one set per board
-  parts/          STEP files of the parts to make, with drawings for the metal ones
+  parts/          STEP files of the parts to make, with drawings for the metal ones and the eyepiece's lens
   helmet/         the head, the helmet and the mount in 3D, and the check of the room around the goggle
   try-on/         a goggle to print and try on before any metal is cut: STL files, a project for the printer
   camera-stand/   printed parts that hold the first camera, its lens and a Raspberry Pi for the trial at night

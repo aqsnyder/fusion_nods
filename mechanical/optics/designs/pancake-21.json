@@ -1,0 +1,111 @@
+{
+ "name": "pancake-21",
+ "note": "Three pieces of COP, one plastic throughout. Flat front with the reflecting polariser, cemented half mirror, flat rear face with the second polariser (from face 2 to 3: 0.35 mm of film and glue, taken as PMMA), field lens. Then the screen's own cover glass, taken to be 0.7 mm thick, and 0.05 mm of glue down to its lit layer",
+ "efl": 14.5,
+ "eye_relief": 19.86,
+ "pupil": 7.0,
+ "display": [
+  18.432,
+  18.432
+ ],
+ "picture_radius": 8.863,
+ "edge_deg": 36.0,
+ "pixel": 0.0072,
+ "fold": [
+  0,
+  1
+ ],
+ "made_for_dioptres": -1.0,
+ "surfaces": [
+  {
+   "radius": null,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 4.367,
+   "material": "COP",
+   "semi": 17.73
+  },
+  {
+   "radius": -49.4648,
+   "conic": -1.0,
+   "a4": 9.32355e-07,
+   "a6": -3.37479e-09,
+   "a8": 3.49464e-11,
+   "a10": -2.81142e-14,
+   "thickness": 2.5016,
+   "material": "COP",
+   "semi": 18.9
+  },
+  {
+   "radius": null,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.35,
+   "material": "PMMA",
+   "semi": 17.45
+  },
+  {
+   "radius": null,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.2288,
+   "material": null,
+   "semi": 17.45
+  },
+  {
+   "radius": 124.9332,
+   "conic": -1.0,
+   "a4": 5.98487e-05,
+   "a6": -5.09276e-07,
+   "a8": 3.61452e-09,
+   "a10": -6.82877e-12,
+   "thickness": 9.4829,
+   "material": "COP",
+   "semi": 15.65
+  },
+  {
+   "radius": -30.426,
+   "conic": -1.0,
+   "a4": 3.76265e-05,
+   "a6": 2.03061e-07,
+   "a8": -2.10209e-09,
+   "a10": 4.45175e-12,
+   "thickness": 1.236,
+   "material": null,
+   "semi": 14.43
+  },
+  {
+   "radius": null,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.7,
+   "material": "ohara:S-BSL7",
+   "semi": 13.1,
+   "part": "screen"
+  },
+  {
+   "radius": null,
+   "conic": 0.0,
+   "a4": 0.0,
+   "a6": 0.0,
+   "a8": 0.0,
+   "a10": 0.0,
+   "thickness": 0.05,
+   "material": null,
+   "semi": 13.1,
+   "part": "screen"
+  }
+ ]
+}

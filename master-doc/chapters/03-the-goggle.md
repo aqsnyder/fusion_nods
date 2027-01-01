@@ -109,7 +109,7 @@ A [goggle of plastic](#c-13) on a real helmet will settle it before any metal is
 
 What tires the neck is not only the weight but how far forward it hangs. For comparison: the AN/PVS-31A, a night vision goggle that US special operations forces use, weighs less than 450 g, with its middle about 84 mm ahead of the eyes.
 
-This goggle's 440 g at 66 mm pull nearly a quarter less.
+This goggle's 438 g at 66 mm pull nearly a quarter less.
 
 The battery pack hangs about 222 mm behind the eyes and pulls the other way. Its 437 g take the place of dead weight: a counterweight kit for this helmet holds up to 385 g.
 
@@ -120,7 +120,7 @@ The battery pack hangs about 222 mm behind the eyes and pulls the other way. Its
 
 {{ page_table("docs/mechanical.md", "The model", nth=1, head=["", ""], cls="facts") }}
 
-{{ draw("mass", "The head unit part by part, as modelled. Adhesive, solder and grease bring it to about 442 g.") }}
+{{ draw("mass", "The head unit part by part, as modelled. Adhesive, solder and grease bring it to about 441 g.") }}
 
 </div>
 </div>

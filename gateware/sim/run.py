@@ -233,14 +233,14 @@ def compare(name, what, frames, eye, filter_, shifts=None):
     lights, unit = list(seen(what, eye, filter_, shifts)), unit_of(name)
     where = path.places(unit, eye)
     heat = path.spread(warmth(unit), warmth(unit))
-    inside = [path.lit(c, unit.skip) for c in g.COLOURS]
+    inside = [path.lit(c, unit.skip, unit.blue) for c in g.COLOURS]
     out = {}
     for frame, mode, *more in frames:
         picture, title = more or (0, mode)
         layer = path.heat_layer(unit, eye, heat, mode == "outline") * (mode != "low-light")
         px, ok = screens(name, frame, eye)
         light = lights[0] * (eye in picture) if isinstance(picture, tuple) else lights[picture]
-        off = px - path.draw(where, light, layer, mode, eye, filter_.get("sign"), unit.bright[eye], unit.skip)
+        off = px - path.draw(where, light, layer, mode, eye, filter_.get("sign"), unit.bright[eye], unit.skip, unit.blue)
         warm = np.concatenate([(path.heat_at(layer > 0, *where[c]) > 0)[inside[c]] for c in range(3)])
         off = np.concatenate([off[..., c][inside[c]] for c in range(3)])
         out[title] = {"mean": round(float(off.mean()), 3), "rms": round(float(np.sqrt((off ** 2).mean())), 3),
@@ -346,7 +346,7 @@ def table_errors(unit):
     for c, colour in enumerate(g.COLOURS):
         nu, nv = tables.lens_nodes(unit, 0)
         u, v = unit.camera(0, *g.screen_sees(x, y, colour))
-        off = np.hypot(path.between(nu[c], x, y) - u, path.between(nv[c], x, y) - v)[path.lit(colour, unit.skip)[::3, ::3]]
+        off = np.hypot(path.between(nu[c], x, y) - u, path.between(nv[c], x, y) - v)[path.lit(colour, unit.skip, unit.blue)[::3, ::3]]
         lens = max(lens, off.max())
     out["lens"] = round(lens / g.CAM_K * MRAD, 3)
     k, n = np.mgrid[0:unit.rows // 2:3, 0:g.CAM_COLS // 2:3]
@@ -379,7 +379,7 @@ def pictures():
                                           ("clouds-one", CLOUDS, "standing_1", "shown", 5), ("clouds-four", CLOUDS, "standing_4", "shown", 5)):
         x = mend.mend(np.load(WORK / f"clean_{level}_{head}.npz")[what], tables.START["BLACK"], STARS["hot"])
         x = path.corrected(x, smooth=STARS["smooth"], gain=STARS["gain"] * more, half=True)
-        seen = path.view(path.draw(where, x, np.zeros((UNIT.rows // 2, g.CAM_COLS // 2), np.float32), "low-light", skip=UNIT.skip), 30, 12, 8)
+        seen = path.view(path.draw(where, x, np.zeros((UNIT.rows // 2, g.CAM_COLS // 2), np.float32), "low-light", skip=UNIT.skip, blue=UNIT.blue), 30, 12, 8)
         Image.fromarray(np.round(seen.mean(-1)).astype(np.uint8)).save(PICTURES / f"{file}.png")
 
 
@@ -442,9 +442,9 @@ def main():
                 result["delay_us_least_mean_most"][eyes[e]]["camera_to_screen_link_by_starlight"] = delay("stars", e, True)["camera_to_screen_link"]
             result["rows"] = {}
             for name, unit in (("this goggle", UNIT), ("another goggle", OTHER)):
-                set_to, wants = (unit.whole, unit.skip, unit.pause), tables.choose(unit)
+                set_to, wants = (unit.whole, unit.skip, unit.pause, unit.blue), tables.choose(unit)
                 result["rows"][name] = {"in_a_camera_frame": set_to[0], "left_out_above_and_below": set_to[1], "empty_between_two_pictures": set_to[2],
-                                        "best": (unit.whole, unit.skip, unit.pause) == set_to,
+                                        "best": (unit.whole, unit.skip, unit.pause, unit.blue) == set_to,
                                         "memory_needed": {f"{whole}, {skip} left out": round(float(v), 2) if np.isfinite(v) else None for (whole, skip), v in wants.items()}}
             result["another_goggle"] = {"made_with": about["other"], "by_starlight": {e: about["other-stars"][e] for e in eyes}, "tables_off_mrad": table_errors(OTHER),
                                         "delay_us_least_mean_most": {eyes[e]: delay("other", e) for e in (0, 1)},

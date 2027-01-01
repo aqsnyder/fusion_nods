@@ -131,7 +131,7 @@ A ball of 0.6 mm finds no way in through the CAD model. A finer one found two na
 
 **Glass fogs when it is colder than the dew point** of the air before it, and right behind an eyepiece is a warm, damp face. An image tube gives off next to no heat, so its glass gets as cold as the air. Soldiers complained about that with both goggles that the Army compared.
 
-**Ours keeps itself warm.** It turns 6 to 9 W into heat, and the glass before the eyes stands up to 14 °C above the air. Before a face that drips with sweat it stays clear down to:
+**Ours keeps itself warm.** It turns 6 to 9 W into heat, and the glass before the eyes stands up to 14.5 °C above the air. Before a face that drips with sweat it stays clear down to:
 
 {{ page_table("docs/toughness.md", "Does it fog outside?", cls="tight") }}
 

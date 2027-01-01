@@ -64,14 +64,14 @@
   },
   "FN-103": {
    "name": "Lens cell",
-   "cm2": 58.5,
-   "usual": 96.77,
+   "cm2": 58.3,
+   "usual": 96.06,
    "drill": 0.0,
-   "tilted": 2.33,
-   "long": 0.14,
-   "very_long": 0.1,
-   "groove": 0.62,
-   "nothing": 0.05,
+   "tilted": 3.0,
+   "long": 0.3,
+   "very_long": 0.47,
+   "groove": 0.11,
+   "nothing": 0.06,
    "stays": []
   },
   "FN-106": {
@@ -88,7 +88,7 @@
   },
   "FN-107": {
    "name": "Field lens retaining ring",
-   "cm2": 4.7,
+   "cm2": 5.1,
    "usual": 100.0,
    "drill": 0.0,
    "tilted": 0.0,

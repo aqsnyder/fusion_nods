@@ -33,8 +33,8 @@ CLOUDS = {"nature": 0.18, "beside vehicles": 1.1, "under a helicopter": 2.2}    
 MINUTES = 90                            # on each side that could suffer
 QUARTZ = 2650                           # kg/m3
 # How far the eyepiece moves for its settings, mm towards the screen (docs/display-optics.md)
-FOCUS = {-4: 0.68, -3: 0.46, -2: 0.23, -1: 0.0, 0: -0.23, 1: -0.47, 2: -0.70}
-TURNS = ("Lens cell", "Cover glass", "Eyepiece front ring", "Eyecup", "Lens 1", "Lens 2", "Lens 3", "Field lens")                  # what turns with it
+FOCUS = {-4: 0.71, -3: 0.47, -2: 0.23, -1: 0.0, 0: -0.23, 1: -0.45, 2: -0.66}
+TURNS = ("Lens cell", "Cover glass", "Eyepiece front ring", "Eyecup", "Lens 1", "Lens 2", "Lens 3", "Front films", "Rear films", "Field lens")        # what turns with it
 # Windows that the wind reaches, and what they are made of
 WINDOWS = {"Camera window, ": "sapphire", "Thermal window, ": "germanium", "Flood light window, ": "sapphire", "Spot lens": "plastic", "Cover glass": "glass"}
 # Measured. Glass mirrors in a wind channel, 20 m/s: 0.073 g/cm2 of this sand took 0.6 % of the light that goes through their face twice:

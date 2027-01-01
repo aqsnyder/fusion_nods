@@ -54,7 +54,7 @@ lens or $2,075 with germanium (Q-76), the battery case is metal, there are 25 me
 
 {: .important }
 **The custom lens pair is not in the total.** It would add *$10,000 to $18,000* for a first pair, by
-[one lens house's rule of thumb](https://www.eckop.com/how-much-does-a-custom-lens-cost/); no quote has been asked for. The table
+[one lens house's rule of thumb](https://www.eckop.com/how-much-does-a-custom-lens-cost/); two makers were asked on 2027-01-01 (Q-21). The table
 assumes ready-made screens with a pancake lens on them for both eyes. They need the eye at 12 mm, which leaves no room for
 glasses, and are sharp over a smaller middle ([Display and optics](display-optics.md#what-the-custom-lens-costs)).
 

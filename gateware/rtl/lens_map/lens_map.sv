@@ -26,7 +26,7 @@ module lens_map
   input  logic [3:0][15:0][7:0] r_heat
 );
   localparam int GROUPS = SCR_COLS / 8;
-  localparam int M = 16;                    // camera columns that eight pixels need, up to 1.7 columns to a pixel
+  localparam int M = 16;                    // camera columns that eight pixels need, up to 1.7 columns to a pixel. With more the last of the eight shows column 15
   localparam int H = 8;                     // samples of heat
 
   // 0: which group
@@ -56,7 +56,7 @@ module lens_map
   // 3: where the group begins; multiples of the steps
   logic        [27:0]       u3;
   logic signed [28:0]       v3, v4;
-  logic [7:0]  [19:0]       ku;                     // k * du
+  logic [7:0]  [20:0]       ku;                     // k * du
   logic signed [M-1:0][17:0] ms, ms4, ms5;          // m * slope
   logic signed [13:0]       slope3;
   function automatic logic signed [17:0] times(input logic signed [13:0] a, input int m);
@@ -81,31 +81,34 @@ module lens_map
       default: times = (w <<< 4) - w;
     endcase
   endfunction
-  logic        [19:0] step_u;
+  logic        [20:0] step_u;
   logic signed [19:0] step_v;
-  assign step_u = 20'(s.du) * 20'(j2);
+  assign step_u = 21'(s.du) * 21'(j2);
   assign step_v = 20'(s.dv) * $signed({17'd0, j2});
   always_ff @(posedge clk) begin
-    u3 <= {s.u, 5'd0} + 28'({step_u, 3'd0});
+    u3 <= {s.u, 6'd0} + 28'({step_u, 3'd0});
     v3 <= $signed({1'b0, s.v, 5'd0}) + 29'(signed'({step_v, 3'd0}));
     ku[0] <= '0;
-    ku[1] <= 20'(s.du);
+    ku[1] <= 21'(s.du);
     ku[2] <= {2'd0, s.du, 1'd0};
-    ku[3] <= {2'd0, s.du, 1'd0} + 20'(s.du);
+    ku[3] <= {2'd0, s.du, 1'd0} + 21'(s.du);
     ku[4] <= {1'd0, s.du, 2'd0};
-    ku[5] <= {1'd0, s.du, 2'd0} + 20'(s.du);
+    ku[5] <= {1'd0, s.du, 2'd0} + 21'(s.du);
     ku[6] <= {1'd0, s.du, 2'd0} + {2'd0, s.du, 1'd0};
-    ku[7] <= {s.du, 3'd0} - 20'(s.du);
+    ku[7] <= {s.du, 3'd0} - 21'(s.du);
     for (int m = 0; m < M; m++) ms[m] <= times(s.slope, m);
     slope3 <= s.slope;
   end
 
   // 4: place of each pixel along the columns, to 1/32. The column before the first pixel's own is column 0 of the 16
   logic [7:0][8:0]    pos4;
+  function automatic logic [8:0] clamped(input logic [20:0] p);      // 5.16 to 4.5; no further than the last of the 16
+    clamped = p[20] ? 9'h1ff : p[19:11];
+  endfunction
   logic signed [27:0] back4;
   logic        [11:0] col4;
   always_ff @(posedge clk) begin
-    for (int k = 0; k < 8; k++) pos4[k] <= 9'(({4'd0, u3[15:0]} + ku[k] + 20'd1024) >> 11);
+    for (int k = 0; k < 8; k++) pos4[k] <= clamped({5'd0, u3[15:0]} + ku[k] + 21'd1024);
     back4 <= $signed({1'b0, 13'({1'b1, u3[15:0]} >> 4)}) * slope3;
     col4 <= u3[27:16];
     v4  <= v3;
@@ -251,10 +254,10 @@ module lens_map
   logic [7:0][5:0]              xf23;
   logic [7:0][3:0][3:0]         ct22;       // which of the 16; past the last one the weight is 0
   weights_t [7:0]               wd22;
-  logic [7:0][8:0]              hq21;       // place along the heat samples, to 1/64
+  logic [7:0][9:0]              hq21;       // place along the heat samples, to 1/64
   logic [7:0][2:0]              ha22, hb22;
   logic [7:0][5:0]              xf22;
-  always_comb for (int k = 0; k < 8; k++) hq21[k] = pos21[k] + {3'd0, e21, 5'd0};
+  always_comb for (int k = 0; k < 8; k++) hq21[k] = {1'b0, pos21[k]} + {4'd0, e21, 5'd0};
   always_ff @(posedge clk) for (int k = 0; k < 8; k++) begin
     for (int t = 0; t < 4; t++) begin
       ct22[k][t]  <= 5'(pos21[k][8:5]) + 5'(t) > 5'(M - 1) ? 4'(M - 1) : pos21[k][8:5] + 4'(t);
@@ -262,8 +265,8 @@ module lens_map
     end
     wd22[k] <= CUBIC[pos21[k][4:0]];
     wd23[k] <= wd22[k];
-    ha22[k] <= hq21[k][8:6];
-    hb22[k] <= hq21[k][8:6] == 3'd7 ? 3'd7 : hq21[k][8:6] + 3'd1;
+    ha22[k] <= hq21[k][9] ? 3'd7 : hq21[k][8:6];
+    hb22[k] <= hq21[k][9:6] >= 4'd7 ? 3'd7 : hq21[k][8:6] + 3'd1;
     xf22[k] <= hq21[k][5:0];
     xa23[k] <= h22[ha22[k]];
     xb23[k] <= h22[hb22[k]];

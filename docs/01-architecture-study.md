@@ -39,7 +39,7 @@ disagree with this table, the table and the pages it links to hold.
 | 8.2 | Thermal 29-44 mm beside each eye's camera | 31 mm. The cameras stand 83 mm ahead of the eyes, so near things look a little larger ([Display and optics](display-optics.md)) |
 | 9.1 | The prototype's Boson 320 with its common 13.8 or 18 mm lens, 16 or 12 degrees of the field | With one of 6.3 or 4.3 mm, 34 or 50 degrees, because the FPGA has little or no room for the longer ones ([Thermal channel](thermal.md#which-lens-the-stand-in-should-have)) |
 | 10.1 | 5.4-6.2 W, about 6 h on two cells | *6.2-8.7 W, 6.9-10.0 h* on four, in a warm room ([Power](power.md)) |
-| 10.2 | 580-610 g head unit | *440 g* as modelled, balanced 66 mm ahead of the eyes |
+| 10.2 | 580-610 g head unit | *438 g* as modelled, balanced 66 mm ahead of the eyes |
 | 10.3 | Splash level, no window before the thermal lens, target under 80 mm forward | 20 m of water, a window before every camera ([Toughness](toughness.md)) |
 | 11 | Six boards | The same six, with sizes from the model. In the goggle, board C is a flex ([Electronics and boards](boards.md)) |
 | 13 | $10.5-13k | *$17-21k* with ready-made lenses, sealed for 20 m of water ([Cost](cost.md)) |

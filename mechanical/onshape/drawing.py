@@ -363,11 +363,11 @@ class Sheet:
         cell(132, 23, "Mass", d["mass"])
         cell(132, 31, "Units", "millimetres")
         cell(0, 39, "Drawn from", d["model"], 2.4)
-        cell(44, 39, "Threads", "ISO 965, as listed", 2.4)
+        cell(44, 39, "Threads", d.get("threads", "ISO 965, as listed"), 2.4)
         cell(88, 39, "Projection", "third angle", 2.4)
         cx, cy = x + 124, y + 43
         self.add(f'<g stroke="#000" stroke-width=".25" fill="none"><circle cx="{cx}" cy="{cy}" r="2.2"/><circle cx="{cx}" cy="{cy}" r="1.1"/><path d="M{cx - 11} {cy - 1.1}l6 -1.1v4.4l-6 -1.1z"/></g>')
-        cell(132, 39, "Sheet", f"1 of 1, {self.size}", 2.4)
+        cell(132, 39, "Sheet", f"{d.get('sheet', '1 of 1')}, {self.size}", 2.4)
 
     def svg(self):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}mm" height="{self.h}mm" viewBox="0 0 {self.w} {self.h}" font-family="Liberation Sans, Arial, sans-serif">'

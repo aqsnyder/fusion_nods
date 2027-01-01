@@ -9,7 +9,7 @@ own_numbers = ["100 %"]
 <p><b>72 x 45°</b>low-light view for both eyes, at life size</p>
 <p><b>640 x 512</b>pixels of heat picture, 60 times a second, laid over the middle 50 x 40°</p>
 <p><b>under 5 ms</b>delay for low light, 8-10 ms for heat</p>
-<p><b>442 g</b>on the front of the helmet</p>
+<p><b>441 g</b>on the front of the helmet</p>
 <p><b>6.9-10.0 h</b>on one charge, infrared light off</p>
 <p><b>$17-21k</b>for the whole programme, prototype included</p>
 
@@ -55,7 +55,7 @@ It is Aaron Snyder's own project, for personal use. All of it is designed from s
 - It was tried on a helmet, in 3D: 13 mm of room to the brim, and the mount reaches it. Behind a rifle, a red dot lines up at every usual height. A [plastic goggle](#c-13) to try that on a real head is ready to print.
 - Under 20 m of water every part is loaded to less than half of what it can take, by calculation.
 - When a cell of the battery fails, two plates let its gas out, by calculation ([chapter 8](#c-08)).
-- The 30 parts to make have files for a shop, the 25 of metal also have drawings.
+- The 30 parts to make have files for a shop, the 25 of metal and the eyepiece's lens also have drawings.
 - All 150 parts on the boards are still made, and each chip's data sheet was held against the design.
 - Nothing has been ordered. A bench prototype comes first, the $5,847 core when that works.
 

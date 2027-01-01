@@ -108,7 +108,7 @@
    "thread": "M39 x 0.5",
    "turns": 1.9,
    "room": null,
-   "groove": 0.7,
+   "groove": 1.06,
    "short": null
   }
  },
@@ -118,7 +118,7 @@
   "stop": null
  },
  "v0.15_eyepiece": {
-  "seal_out": 0.5,
+  "seal_out": 0.6,
   "off": 2.9,
   "stop": 0.84
  }

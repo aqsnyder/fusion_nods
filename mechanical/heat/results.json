@@ -8,7 +8,7 @@
    "screens": 24.9,
    "board D": 24.6,
    "pods": 24.2,
-   "housing": 25.0,
+   "housing": 24.9,
    "thermal core": 25.8,
    "image sensors": 29.7,
    "FPGA": 27.7,
@@ -31,15 +31,15 @@
   "all white, still air": {
    "heat, W": 11.1,
    "given off, W/m2K": 10.9,
-   "screens": 33.0,
-   "board D": 32.8,
+   "screens": 32.9,
+   "board D": 32.7,
    "pods": 31.8,
    "housing": 27.6,
    "thermal core": 28.5,
    "image sensors": 32.5,
    "FPGA": 30.3,
    "memory": 29.5,
-   "converters": 30.2
+   "converters": 30.1
   },
   "night picture and both lights, still air": {
    "heat, W": 12.5,
@@ -64,21 +64,21 @@
    "150 s": 0.36,
    "180 s": 0.5,
    "210 s": 0.65,
-   "240 s": 0.82,
+   "240 s": 0.81,
    "270 s": 0.99,
-   "300 s": 1.18
+   "300 s": 1.17
   },
   "screens, for each watt on each screen's carrier": {
-   "30 s": 0.75,
-   "60 s": 1.24,
-   "90 s": 1.66,
-   "120 s": 2.05,
-   "150 s": 2.4,
-   "180 s": 2.72,
-   "210 s": 3.02,
-   "240 s": 3.3,
-   "270 s": 3.57,
-   "300 s": 3.82
+   "30 s": 0.74,
+   "60 s": 1.23,
+   "90 s": 1.65,
+   "120 s": 2.03,
+   "150 s": 2.38,
+   "180 s": 2.7,
+   "210 s": 3.0,
+   "240 s": 3.28,
+   "270 s": 3.55,
+   "300 s": 3.8
   }
  },
  "in the sun, K above the air": {
@@ -136,7 +136,7 @@
    "image sensors": 44.4,
    "FPGA": 42.1,
    "memory": 41.3,
-   "converters": 41.9
+   "converters": 41.8
   },
   "all white in the sun, still air": {
    "heat, W": 11.1,
@@ -149,7 +149,7 @@
    "thermal core": 42.6,
    "image sensors": 46.8,
    "FPGA": 44.4,
-   "memory": 43.6,
+   "memory": 43.5,
    "converters": 44.1
   },
   "all white in the sun, 1 m/s": {
@@ -158,7 +158,7 @@
    "given off, W/m2K": 17.9,
    "screens": 35.8,
    "board D": 35.6,
-   "pods": 34.7,
+   "pods": 34.6,
    "housing": 27.8,
    "thermal core": 28.6,
    "image sensors": 32.7,

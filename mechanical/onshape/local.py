@@ -183,7 +183,7 @@ def theirs(file):
 def pairs():
     """Every STEP file that Onshape gave us, with the body here of the same number that stands where it does: the file, our name and file for it, volume, how much more it is here, how far apart they are."""
     import numpy as np
-    for file in sorted(PARTS.glob("FN-*.step")):
+    for file in sorted(PARTS.glob("FN-???.step")):
         them = mass_of([(theirs(file), 1)])
         here = []
         for name, f in made().get(file.stem, []):

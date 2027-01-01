@@ -66,18 +66,19 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 
 ## Both eyes and the heat in line
 
-- **Calibration:** six made-up goggles, measured by photographs through their eyepieces. Between the eyes they were 0.25 to 1.65° off, up and down, and 0.02 to 0.05° afterwards ([chapter 7](#c-07)).
+- **Calibration:** six made-up goggles, measured by photographs through their eyepieces. Between the eyes they were 0.25 to 1.66° off, up and down, and 0.02 to 0.05° afterwards ([chapter 7](#c-07)).
 
-The files of all studies are in the project's repository, next to the boards and lenses they belong to.
+The files of all studies are in the project's repository.
 
 </div>
 <div class="keep">
 
 ## On the optical side
 
-- **Eyepiece:** four designs, traced in two programs that agree to 0.0004 µm.
-- **Making it:** 400 builds of each lens on paper with random errors in place, tilt, thickness and glass.
-- **Turned to focus,** it moves its picture: between the eyes one goggle in ten is 0.53° off after a dioptre, 0.06° with its lenses in the middle ([chapter 7](#c-07)).
+- **Eyepiece:** five designs, traced in two programs that agree to 0.0004 µm.
+- **Stray light:** every wrong way through the folded lens ([chapter 5](#c-05)).
+- **Making it:** 400 builds of each lens, each with errors of its own.
+- **Turned to focus,** it moves its picture: between the eyes one goggle in ten is 0.58° off after a dioptre, 0.07° with its lenses in the middle ([chapter 7](#c-07)).
 - **The sun in an eyepiece:** how warm its screen gets ([chapter 8](#c-08)).
 - **Infrared light:** beam, range and eye safety, from the makers' figures.
 - **Near things:** what is sharp at which distance, by which lens ([chapter 5](#c-05)).
@@ -95,7 +96,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 - **The finished program,** instruction by instruction on a simulated chip in a simulated goggle: always in time, and at work for two fifths of it at most.
 - **160 storms** of random buttons, flips, light and broken parts: the picture came back after each, and no part was treated wrongly.
-- **New software:** the plug pulled at 235 moments, 16 kinds of wrong file, a new version that hangs or shows no picture. A version that works always came back.
+- **New software:** the plug pulled at 235 moments, 16 kinds of wrong file. A version that works always came back.
 
 </div>
 </div>

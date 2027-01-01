@@ -211,7 +211,7 @@ war found that [the eyecups make it worse](https://gulflink.health.mil/declassdo
 An image tube gives off next to no heat, so its eyepiece gets as cold as the air. Ours hangs on a goggle that turns *6.2 to 9.3 W* into heat. A [program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/heat/README.md#fog-before-the-eyes) takes the warmth of the glass from the same
 cells as [further down](#cold-and-heat), and the air in each eyecup as a small room with skin, eye, glass and rubber in it, whose window is the gap between cup and face.
 
-*Found on 2027-01-01: its own heat keeps our glass clear where a tube's fogs.* With nothing but cold air before it, it stands *14 °C* above that air, *9* when its wearer walks and *6* when they run.
+*Found on 2027-01-01: its own heat keeps our glass clear where a tube's fogs.* With nothing but cold air before it, it stands *14.5 °C* above that air, *9.5* when its wearer walks and *6* when they run.
 
 ![How much warmer than the dew point of the air before it the eyepiece's glass is, over the temperature outside](assets/img/fog.svg)
 
@@ -226,7 +226,7 @@ Before a dry face nothing fogs as long as it runs, however cold it is. How much 
 - **Nothing is added against fog** (D-141): no heated glass, no second pane, no film.
 - **The eyecups stand open on purpose.** Outwards *17 mm* are left between cup and face, below *5.6*, and through those *7 cm²* the damp gets away. Pressed on all round, the glass would fog from *8 °C* down, at 6.2 W from *17*, before a dry face too. For the AN/PVS-31A Ops-Core sells [shields in place of the eyecups](https://tnvc.com/?p=173411), for the same reason.
 - **Breath is worse than sweat.** At -20 °C it is enough if *a tenth to a sixth* of the air in the cup is breath, at 0 °C *a third to a half*. So a scarf or a mask leads it down and away from the eyes. With a tube's cold glass it would be *a hundredth* and *a tenth*.
-- **The weak spot is a cold goggle before a wet face.** Switched on only then, its glass is clear after *18 minutes* at 10 °C and after *28* at 0 °C. At -10 °C the face has to dry first. So in the cold it is switched on *10 to 20 minutes* before hard work. For the
+- **The weak spot is a cold goggle before a wet face.** Switched on only then, its glass is clear after *18 minutes* at 10 °C and after *27* at 0 °C. At -10 °C the face has to dry first. So in the cold it is switched on *10 to 20 minutes* before hard work. For the
   first minutes there are [wipes that keep glass from fogging](https://www.rei.com/product/825631), $10 for twelve.
 - **A halt does no harm if it isn't too long.** Flipped up, the goggle runs on for five minutes (D-85). Then it cools, and a dripping face would fog it after another *23 minutes* at 0 °C and *13* at -10 °C. Whoever walks on with it flipped up has only *8 minutes* and *one*.
 - **Out of a cooled car** of 20 °C into a night of 30 °C and 88 %, everything is wet at once. Switched on then, the windows before cameras, lights and thermal core are clear after *10 minutes* and the eyepieces after *19*. Left off, the windows take *almost two hours*. So it is
@@ -273,7 +273,7 @@ says when ice settles at all, and when it lets go again:
 
 The first two rows stand for a rain of 2.5 mm an hour. Five of six hours of freezing rain [bring less](https://repository.library.noaa.gov/view/noaa/15309/noaa_15309_DS1.pdf).
 
-- **A goggle that is on keeps itself free** of most of it, or thaws itself free. The crust weighs *215 g* on the head unit alone.
+- **A goggle that is on keeps itself free** of most of it, or thaws itself free. The crust weighs *214 g* on the head unit alone.
 - **One that is off has its keys frozen in.** Six millimetres over a key bear *about 100 N*, more than a finger presses. Knock the ice off beside them with the handle of a knife. Keys and eyecups are of silicone, which bends under it, and ice grips silicone
   [with about 150 kPa](https://pmc.ncbi.nlm.nih.gov/articles/PMC10342894), bare aluminium [with 490](https://www.nature.com/articles/srep42181). One that only dozes needs no key: it wakes when it is flipped down.
 - **Never scrape the thermal window.** Germanium is brittle, and the goggle's own heat does it.
@@ -483,7 +483,7 @@ A trial with the [printed goggle](try-on.md) and a $25 sensor will show how far 
 ## Vibration
 
 Everything has frequencies at which it rings, and shaken there it swings many times as far as what shakes it. Worked out from the stiffness of the mount bridge and the pod carrier
-([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *141 Hz*, tilts at *197 Hz* and turns at *218 Hz*. The circuit boards ring
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *141 Hz*, tilts at *197 Hz* and turns at *219 Hz*. The circuit boards ring
 from *1,580 Hz* up.
 
 ![How much harder the thermal core is shaken than the goggle's mount, by frequency](assets/img/vibration.png)
@@ -512,9 +512,9 @@ The whole head unit in 2.3 million cells ([how](https://github.com/aqsnyder/fusi
 
 | | Heat inside | Screens | Housing | Image sensors | FPGA | Converters |
 |---|---|---|---|---|---|---|
-| Night picture, still air | 9.3 W | *24.9 °C* | *25.0 °C* | *29.7 °C* | *27.7 °C* | *27.5 °C* |
+| Night picture, still air | 9.3 W | *24.9 °C* | *24.9 °C* | *29.7 °C* | *27.7 °C* | *27.5 °C* |
 | Night picture, 1 m/s of wind | 9.3 W | *15.6 °C* | *15.7 °C* | *20.5 °C* | *18.5 °C* | *18.3 °C* |
-| All white picture, still air | 11.1 W | *33.0 °C* | *27.6 °C* | *32.5 °C* | *30.3 °C* | *30.2 °C* |
+| All white picture, still air | 11.1 W | *32.9 °C* | *27.6 °C* | *32.5 °C* | *30.3 °C* | *30.1 °C* |
 | Night picture, both infrared lights on, still air | 12.5 W | *29.5 °C* | *33.0 °C* | *37.7 °C* | *35.8 °C* | *35.6 °C* |
 
 What limits it are the parts, not the metal:

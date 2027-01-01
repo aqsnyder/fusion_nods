@@ -27,7 +27,7 @@ DSP-5, ENV-1 to ENV-18. What it has to survive is on its own page, [Toughness](t
 
 ![The goggle from the front, from behind and from below, and the battery pack](assets/img/goggle-render.png)
 
-Version v0.15 of 2026-12-31: 290 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
+Version v0.15 of 2026-12-31: 294 parts in one Onshape assembly, *Goggle*, with materials, part numbers, screws, pins, cables and seals. The pods slide on
 their pins and stop at 58 and 72 mm. All five boards in it are the real ones: the KiCad layouts with every component on them. A second
 assembly, *Goggle on the helmet*, hangs the goggle on its mount and lets it flip up. How it is
 built and changed: [`mechanical/ONSHAPE.md`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/ONSHAPE.md). Where to buy each of the 109
@@ -55,10 +55,10 @@ part looks as it does. The low-light lens still has its maker's sizes, not measu
 
 | Result | |
 |---|---|
-| Head-unit mass, every modelled part | *440 g with the battery plug in it, 428 g without* |
-| With glue, solder and grease | *about 442 g* (MEC-1) |
+| Head-unit mass, every modelled part | *438 g with the battery plug in it, 426 g without* |
+| With glue, solder and grease | *about 441 g* (MEC-1) |
 | Balance point | *66 mm ahead of the eyes and 5 mm above them, 2 mm ahead of the mount's hinge* (MEC-3) |
-| Pull on the neck | *440 g at 66 mm: nearly a quarter less than an [AN/PVS-31A](pvs-31a.md)* |
+| Pull on the neck | *438 g at 66 mm: nearly a quarter less than an [AN/PVS-31A](pvs-31a.md)* |
 | Size at 64 mm eye spacing | 110 mm wide, 115 mm long, 84 mm high with the shoe. The camera windows stand 92 mm, the thermal window 104 mm and the front of the shoe 125 mm ahead of the eyes |
 | Battery pack with its plug | *437 g*, 108 mm wide, 108 mm high, 37 mm deep |
 
@@ -125,7 +125,7 @@ of medium size. Helmet and mount are known to 2 or 3 mm. A [goggle to print and 
 ![Flipped up, seen from the wearer's right](assets/img/exploded/worn-up.png)
 
 **The balance.** An AN/PVS-31A weighs [less than 450 g](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf),
-and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 440 g at 66 mm pull *nearly a quarter less*. The battery pack hangs about 222 mm behind
+and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 438 g at 66 mm pull *nearly a quarter less*. The battery pack hangs about 222 mm behind
 the eyes and pulls the other way. Its 437 g take the place of dead weight: Ops-Core's own [counterweight kit](https://tnvc.com/shop/ops-core-counterweight-kit/) holds up to 385 g.
 
 ### The battery cable
@@ -150,7 +150,7 @@ waves](toughness.md#in-a-radios-waves) out, 60 x 49 mm, goes three times round t
 ## Making the parts
 
 [`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts) holds what a shop needs: a STEP file
-for each of the 30 parts to make, and a drawing for each of the 25 metal ones with threads, fits, tolerances, finish and the
+for each of the 30 parts to make, and a drawing for the eyepiece's lens and each of the 25 metal ones with threads, fits, tolerances, finish and the
 faces to keep bare. Every hole in the STEP files is named on its drawing. The cast silicone and the printed flaps need no drawing.
 
 The fits that decide whether the goggle works:
@@ -160,9 +160,9 @@ The fits that decide whether the goggle works:
 | Pod on its pins | Holes of 3.012 +0.015/0 mm for the front one, reamed, on ground 3 mm pins. For the rear one slots of 3.025 ±0.010 that point at the front holes, parallel to them within 0.01 mm | A pod must not tilt its picture by more than 3 arcminutes (MEC-2), nor [jam](#do-the-eyepieces-slide) |
 | Camera modules in the housing | Seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart | What is left is taken out by calibration (REG-1) |
 | Lens thread to the sensor's seat | Square within 0.02 mm over 23.4 mm | A tilted sensor is sharp on one side only (MEC-6) |
-| Each camera, turned about its own axis | Within 1.5°, its sensor's place on board B included. A dowel pin 14 mm from the axis leaves *0.3°*, the sensor on its board *0.4°* | The FPGA's memory holds only the camera rows that a straight camera needs ([picture path](picture-path.md#what-it-means-for-the-design)) |
+| Each camera, turned about its own axis | Within 1°, its sensor's place on board B included. A dowel pin 14 mm from the axis leaves *0.3°*, the sensor on its board *0.4°* | The FPGA's memory holds only the camera rows that a straight camera needs ([picture path](picture-path.md#what-it-means-for-the-design)) |
 | Lens bores to the focus thread | Coaxial within 0.05 mm | So that the picture wanders little while focusing. The lenses are smaller than their bores by up to 0.18 mm, which counts for more: photographs [push them to the middle](calibration.md#first-the-lenses-in-the-middle-of-their-eyepiece) before their glass is sealed (D-127) |
-| Focus stop | Pod body: 10.34 ±0.03 mm from the display carrier's seat to its rear end. Lens cell: 5.20 ±0.03 mm from its grip to the seat of the field lens | The lens cell stops *0.19 mm* before its glass would reach the screen |
+| Focus stop | Pod body: 10.34 ±0.03 mm from the display carrier's seat to its rear end. Lens cell: 3.13 ±0.03 mm from its grip to the seat of the field lens | The lens cell stops *0.22 mm* before its last lens would reach the screen |
 | Pod carrier on the housing | Two 2 mm dowel pins, pressed into the carrier, loose by 0.04 to 0.07 mm in the housing; flat faces, screwed together | It comes off and goes back without force, and turns by no more than *7 arcminutes*. That moves both eyes' pictures alike, by 4 pixels at most |
 | O-rings of the covers | Groove 1.40 wide and 0.70 mm deep for a 1 mm ring, +0.04 or -0.04 for each of the sizes that make it, Ra 0.8 | Squeezed by a quarter, with room to swell, and still squeezed when every size is at its worst ([why](toughness.md#how-hard-the-seals-are-squeezed)) |
 
@@ -380,7 +380,7 @@ screwed on [jams there](https://www.ekinsun.com/custom-fasteners/thread-undercut
 
 **At its other end nothing stopped an eyepiece.** A little more than a turn past +2 dioptres its O-ring left its bore, and after three it came off in the wearer's hand. Now a nylon line, 1.28 mm thick, lies in the
 free groove, much like the [spline that locks a pipe joint](https://www.westlakepipe.com/en-ca/technical-faqs/what-westlake-pipe-fittings-certa-lokr). Once the cell is in, it is pushed in from below through a window in the pod body, and a drop of
-silicone closes that. The cell's edge meets it *0.14 ±0.13 mm* behind +2 dioptres. It weighs *0.2 g*, and pulled out it lets the cell go.
+silicone closes that. The cell's edge meets it *0.19 ±0.13 mm* behind +2 dioptres. It weighs *0.2 g*, and pulled out it lets the cell go.
 
 **The files a shop gets** show every thread as the part is before it is cut, inside at the drill for its tap, outside at its full diameter, and every drawing says so. In v0.14 five threads were drawn otherwise: a shop that went by the file would have bored the camera window's cap FN-129 too wide and turned the
 thermal window's ring FN-130 and the socket cap FN-136 too small.
@@ -471,13 +471,14 @@ Largest effect first.
 | Clearance to helmet, mount and face | *13 mm to the brim, 2.3 mm to the nose*, from a modelled helmet on one medium head | The [printed goggle](try-on.md) on the real helmet (Q-32) |
 | Thermal lens | A plain 20.0 mm cylinder, from the core's front to the lens's end. The O-ring sits 1.9 to 3.9 mm ahead of the core | FLIR's mechanical drawing, before the housing is cut (Q-28) |
 | Low-light lens | 20 mm head, 29.95 mm from the picture to its front rim, 13 g, from the maker's drawing of the [two that are bought](low-light.md#the-lens) | The lens in hand, before the camera cell, its nut, its window's cap and the housing are cut (Q-34) |
-| Pancake lens | Its traced prescription, 15 g per eye, without the maker's edge shapes | A lens maker's drawing (Q-21) |
+| Pancake lens | Its traced prescription with its films, 13 g per eye, and our own [drawing](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/parts/FN-104.pdf) | What a lens maker says he can hold (Q-21) |
 | Battery socket and plug | Lengths and masses by the maker's tables, whose letters no public page explains | The maker's drawings, before the bridge and the battery tray are cut (Q-72) |
 | Temperatures | Calculated | A heater and thermocouples in the machined housing |
 | Mass of the boards' small parts | A few percent of the total | A scale |
 
-**The focus.** Turned all the way towards the screen, the lens cell meets its stop while *0.19 mm* of air are left between the field lens and the
-screen's glass. The stop lies 0.07 mm behind the -4 dioptre setting. Up to v0.11 the glass came first, and the pod body's collar has grown by 0.4 mm.
+**The focus.** Turned all the way towards the screen, the lens cell meets its stop while *0.22 mm* of air are left between the last lens and the
+screen's glass. The stop lies 0.14 mm behind the -4 dioptre setting, and at the other end the line stops it 0.19 mm behind +2. Up to v0.15.4 the first of them came too early, at *-3.2 dioptres*, because the
+screen's own cover glass was missing in the ray trace (D-148).
 
 **Another low-light camera.** SiOnyx sells its night sensor with a small 65° lens, as long and as heavy as our camera module ([what is known](low-light.md#the-one-that-comes-with-a-lens)).
 If the night test speaks for it (D-81, Q-27), the housing keeps its outside, and the camera's fastening, its window cap and the opening in the front wall are drawn again from SiOnyx's drawing
@@ -511,7 +512,7 @@ Model v0.15: volume times density for made parts, catalogue masses for bought on
 | Thermal core with lens | 36 g ([Boson+ datasheet rev 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)) |
 | Thermal window, light windows, spot lens | 8 g |
 | Two camera modules: cell 9 g, lens 13 g, window with its cap 3 g, board, sensor and screws 4 g each | 57 g |
-| Two pods: body, cover, carrier and cell 30 g, lens with its glass 18 g, eyecup 3 g, screen, board, pads, rings and screws 7 g each | 117 g |
+| Two pods: body, cover, carrier and cell 31 g, lens with films and glass 17 g, eyecup 3 g, screen, board, pads, rings and screws 7 g each | 115 g |
 | Eye-spacing pins | 8 g |
 | Boards A, C, F, flexes, cables, boots, lights, pads, keys, seals, foil, drying bag | 22 g |
 | Lens flaps with their screws and the near lens | 7 g |
@@ -519,9 +520,9 @@ Model v0.15: volume times density for made parts, catalogue masses for bought on
 | Battery plug with its elbow | 12 g |
 | Mount shoe with its screws | 16 g |
 | Housing screws and dowels | 7 g |
-| **Total** | **440 g as modelled; *about 442 g* with glue, solder and grease** |
+| **Total** | **438 g as modelled; *about 441 g* with glue, solder and grease** |
 
-What one turns to focus, lenses, glass, cell, rings and eyecup, weighs *30 g* for each eye (DSP-7 allows 40).
+What one turns to focus, lenses, glass, cell, rings and eyecup, weighs *29 g* for each eye (DSP-7 allows 40).
 
 Glue, solder and grease aren't drawn and bring *2 to 3 g*. The hard coat brings nothing. The drawings' sizes hold with it, and it is hardly lighter or heavier than the metal in its place.
 

@@ -25,7 +25,8 @@ from layout import BEFORE, NOW  # noqa: E402
 
 RUNOUT = (1.25, 2.5)                    # pitches that a thread takes to run out beside a shoulder: kept short, and as usual (ISO 3508)
 CHAMFER = 0.6                           # pitches that the other part's first full turn stands back: its edge is broken as deep as the thread
-FAR = -0.70, 0.68                       # mm that the eyepiece moves from its middle for +2 and for -4 dioptres (docs/display-optics.md)
+FAR = -0.66, 0.71                       # mm that the eyepiece moves from its middle for +2 and for -4 dioptres (docs/display-optics.md)
+THEN = -0.70, 0.68                      # the same with the lens that stood in the version before
 BORE, WIRE = 17.65, 0.5                 # radii of the bore that the eyepiece's O-ring seals in, and of the O-ring's section
 # What the page calls it; the part that stays and the part that is turned; the axis; the thread in the version before and today; how far the wearer turns the second part
 PLACES = (
@@ -112,6 +113,7 @@ def threads(parts, which):
 def look(parts, which):
     rows = {}
     for (what, _, _, _, names, travel), _, _, _, pitch, (a0, a1, a), (b0, b1, b) in threads(parts, which):
+        travel = THEN if travel is FAR and not which else travel
         rooms = [room for move in travel for free, room in ((a[0], b0 + move - a0), (a[1], a1 - b1 - move), (b[0], a0 - b0 - move), (b[1], b1 + move - a1)) if free == 0]
         rows[what] = {"thread": names[which], "turns": round(min(min(a1, b1 + move) - max(a0, b0 + move) for move in travel) / pitch, 1),
                       "room": round(min(rooms), 2) if rooms else None, "groove": min((q for q in a + b if q), default=None),
@@ -119,7 +121,7 @@ def look(parts, which):
     return rows
 
 
-def too_far(parts):
+def too_far(parts, far):
     """The eyepiece turned out past +2 dioptres: turns until its O-ring has left its bore, turns until it comes off, and how far behind its middle a line stops it."""
     body, cell = parts["Pod body"], parts["Lens cell"]
     at = np.delete(np.array(cell.bounding_box()).reshape(2, 3).mean(0), 1).round(2)
@@ -134,7 +136,7 @@ def too_far(parts):
         thick = np.ptp(np.array(line[0].bounding_box()).reshape(2, 3)[:, k])
         r, _, edge = next(q for q in rounds(body, k, at) if -0.65 * pitch < q[0] - 18.5 < 0 and q[1] < 31)
         stop = round(float(lands[0][0] - edge - np.sqrt(thick ** 2 - (r - lands[0][2]) ** 2)), 2)
-    return {"seal_out": round((lands[0][1] + WIRE + FAR[0] - bore) / pitch, 1), "off": round((last + FAR[0] - held) / pitch, 1), "stop": stop}
+    return {"seal_out": round((lands[0][1] + WIRE + far[0] - bore) / pitch, 1), "off": round((last + far[0] - held) / pitch, 1), "stop": stop}
 
 
 # ---------------------------------------------------------------- the picture
@@ -194,7 +196,7 @@ def main(*args):
     found = json.loads(record.read_text()) if record.exists() else {}
     when, path = (BEFORE, pathlib.Path(args[1])) if args[:1] == ("--before",) else (NOW, ROOT / "docs/viewer/goggle.glb")
     parts = read(path)
-    found[when], found[when + "_eyepiece"] = look(parts, when == NOW), too_far(parts)
+    found[when], found[when + "_eyepiece"] = look(parts, when == NOW), too_far(parts, FAR if when == NOW else THEN)
     for name, q in found[when].items():
         end = f"metal beside the thread, {q['room']:.2f} mm room: stops {q['short'][0]:.2f} to {q['short'][1]:.2f} mm too early" if q["short"] else f"runs out into a free groove, {q['groove']} mm wide"
         print(f"{name:30} {q['thread']:11} {end}, {q['turns']} turns hold")

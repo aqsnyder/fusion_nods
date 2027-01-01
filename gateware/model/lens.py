@@ -18,7 +18,7 @@ sys.path.insert(0, str(OPTICS))
 import check  # noqa: E402
 import designs  # noqa: E402
 
-DESIGN = "pancake-20"
+DESIGN = "pancake-21"
 ANGLES = np.arange(0, 38.01, 1.0)
 
 

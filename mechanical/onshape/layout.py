@@ -17,15 +17,15 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 DOC, WS = "6920d4ee4a4d1613863cb3b9", "4c32ca1ff58fd607b6e56618"
 NOW, BEFORE = "v0.15", "v0.14"                      # the model's newest version, and the one that the calculations in ../strength, ../heat and ../radio compare it with
-SAVED = "v0.15.4"                                   # the same as it is saved in Onshape, with its corrections: this name goes on the drawings
+SAVED = "v0.15.5"                                   # the same as it is saved in Onshape, with its corrections: this name goes on the drawings
 VARS_TAB = "Layout variables"
 API = "https://cad.onshape.com/api/v10"
 
 # name, expression in mm, description. [V] vendor drawing or datasheet, [T] ray trace, [E] estimate, [C] our choice
 VARIABLES = [
     ("ipd", "64", "Distance between the eyes; the pods slide from 58 to 72 mm (MEC-2)"),
-    ("eye_relief", "20", "Eye to the flat face of the pancake lens [T]"),
-    ("disp_plane", "#eye_relief + 19.05", "Emitting plane of the screen: 18.82 mm of lens and air, and 0.23 mm for the screen's 0.7 mm cover glass [T]"),
+    ("eye_relief", "20.3", "Eye to the flat face of the pancake lens, which its films, a gel and the cover glass stand 1.31 mm in front of [T]"),
+    ("disp_plane", "#eye_relief + 18.75", "Emitting plane of the screen with the picture at -1 dioptre, the middle of the focus ring's way: 18 mm of lens, films and air, and the screen's own cover glass, 0.7 mm on 0.05 of glue [T]"),
     ("d_rear", "#disp_plane + 5.95", "Eye-side face of board D: panel, 1 mm carrier, 4.1 mm for the folded screen tail [C]"),
     ("pod_front", "#d_rear + 5.7", "Outside of the pod cover: 3.7 mm ahead of board D for its screws, the cover's rim and the pod cable's wires [C]"),
     ("pin1_f", "34.5", "Rear eye-spacing pin, ahead of the eye [C]"),

@@ -513,7 +513,7 @@
   "stops dead": {
    "-40": {
     "goggle": {
-     "most g": 129,
+     "most g": 130,
      "half of the falls below": 106,
      "worst on": "back",
      "room left mm": 21.3,
@@ -523,25 +523,25 @@
       106,
       115,
       121,
-      129,
+      130,
       94,
       106,
       91,
       97,
       107,
       100,
-      108,
+      109,
       101,
       110,
-      112,
+      113,
       96,
-      103,
+      104,
       111,
-      96,
+      97,
       102,
+      100,
       99,
-      99,
-      105,
+      106,
       113,
       109,
       107
@@ -551,16 +551,16 @@
      "most g": 160,
      "half of the falls below": 129,
      "worst on": "front",
-     "room left mm": 12.2,
+     "room left mm": 12.3,
      "turns by, degrees": 26,
      "each": [
-      93,
+      94,
       160,
       126,
       107,
       143,
       121,
-      140,
+      141,
       126,
       111,
       115,
@@ -665,16 +665,16 @@
    },
    "60": {
     "goggle": {
-     "most g": 103,
+     "most g": 102,
      "half of the falls below": 58,
      "worst on": "front",
      "room left mm": 7.4,
      "turns by, degrees": 28,
      "each": [
       73,
-      103,
+      102,
       72,
-      94,
+      95,
       88,
       88,
       57,
@@ -726,7 +726,7 @@
       70,
       51,
       45,
-      48,
+      49,
       45,
       57,
       50,
@@ -743,17 +743,17 @@
   "springs back": {
    "-40": {
     "goggle": {
-     "most g": 168,
+     "most g": 169,
      "half of the falls below": 122,
      "worst on": "back",
      "room left mm": 18.9,
      "turns by, degrees": 17,
      "each": [
-      144,
+      145,
       120,
       133,
       144,
-      168,
+      169,
       109,
       134,
       122,
@@ -766,15 +766,15 @@
       123,
       115,
       114,
-      121,
-      112,
       122,
+      112,
+      123,
       115,
-      121,
+      122,
       116,
       127,
-      117,
-      122
+      118,
+      123
      ]
     },
     "pack": {
@@ -787,7 +787,7 @@
       120,
       202,
       167,
-      122,
+      123,
       177,
       120,
       154,
@@ -812,35 +812,35 @@
       137
      ]
     },
-    "pods' carrier, of what stretches it": 0.22,
+    "pods' carrier, of what stretches it": 0.23,
     "mount's screws, of what stretches them": 0.1,
     "thermal core, of its maker's tests": 0.82,
     "cells, of the UN's test": 1.5
    },
    "23": {
     "goggle": {
-     "most g": 145,
+     "most g": 146,
      "half of the falls below": 76,
      "worst on": "back",
      "room left mm": 8.5,
-     "turns by, degrees": 26,
+     "turns by, degrees": 27,
      "each": [
-      111,
+      110,
       128,
       83,
-      140,
-      145,
+      141,
+      146,
       113,
-      85,
+      84,
       78,
       84,
       88,
-      71,
+      72,
       94,
       72,
       100,
       73,
-      73,
+      74,
       77,
       69,
       70,
@@ -866,7 +866,7 @@
       82,
       156,
       156,
-      72,
+      73,
       74,
       63,
       68,
@@ -888,7 +888,7 @@
       71
      ]
     },
-    "pods' carrier, of what stretches it": 0.17,
+    "pods' carrier, of what stretches it": 0.18,
     "mount's screws, of what stretches them": 0.09,
     "thermal core, of its maker's tests": 0.63,
     "cells, of the UN's test": 1.22
@@ -901,7 +901,7 @@
      "room left mm": 4.8,
      "turns by, degrees": 36,
      "each": [
-      127,
+      126,
       121,
       83,
       132,
@@ -921,7 +921,7 @@
       82,
       63,
       69,
-      64,
+      65,
       70,
       59,
       62,
@@ -942,7 +942,7 @@
       80,
       174,
       171,
-      66,
+      67,
       72,
       61,
       65,
@@ -972,17 +972,17 @@
   },
   "what it turns on": {
    "as it should be": [
-    168,
+    169,
     202,
     4.6
    ],
    "foam 20 % harder": [
-    174,
+    175,
     212,
     6.1
    ],
    "foam 20 % softer": [
-    173,
+    174,
     226,
     2.9
    ],
@@ -992,7 +992,7 @@
     2.6
    ],
    "without the cable's plugs": [
-    162,
+    163,
     201,
     4.0
    ],
@@ -1002,12 +1002,12 @@
     2.7
    ],
    "every hole cut 2 mm narrower": [
-    178,
+    179,
     198,
     5.4
    ],
    "foam all round": [
-    420,
+    421,
     427,
     8.8
    ]

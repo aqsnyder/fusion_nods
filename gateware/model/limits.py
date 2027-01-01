@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which goggles the FPGA has room for: how long the screens may pause between two pictures, how crooked a camera may sit, with which lenses it fits, and
 how different the two of a goggle may be. Prints the tables of docs/picture-path.md: how full the memory for camera rows or the one for thermal rows gets,
-whichever gets fuller, and how far up and down the picture then reaches. The first table is about the thermal core, for docs/thermal.md: how full the memory
+whichever gets fuller, how far up and down the picture then reaches, and where the blue light ends if that has to be before the edge. The first table is about the thermal core, for docs/thermal.md: how full the memory
 for its rows gets, and how long its heat waits there.
 
     python3 limits.py       # two to three minutes on four cores
@@ -26,11 +26,11 @@ CORES = [("Boson 320", *lens) for lens in ((4.3, 50.0), (6.3, 34.1), (9.1, 24.1)
 
 
 def fits(focal, *bent, apart=0, pause=g.SCR_PAUSE, **crooked):
-    """What a goggle needs at night with two such lenses, and how many degrees up and down it shows. It is as crooked as the one that all is worked out
-    for, if nothing else is said."""
+    """What a goggle needs at night with two such lenses, how many degrees up and down it shows, and how many from the middle the blue light ends. It is as crooked as
+    the one that all is worked out for, if nothing else is said."""
     unit = g.Unit(cam_bend=[g.lens(focal * (1 + s * apart / 200), *bent) for s in (-1, 1)], **crooked)
     tried = tables.choose(unit, pause)
-    return tried[unit.whole, unit.skip], tables.shows(unit)
+    return tried[unit.whole, unit.skip], tables.shows(unit), unit.blue
 
 
 def heat(core, *lens):
@@ -47,8 +47,10 @@ def heat(core, *lens):
 
 
 def cell(at):
-    share, *more = at.result()
-    return "no" if share > 1 else f"{100 * share:.0f} %, {more[0]:.1f}°" if len(more) == 1 else f"{100 * share:.0f} %, {more[0]:.1f} to {more[1]:.1f} ms"
+    share, one, two = at.result()
+    if share > 1:
+        return "no"
+    return f"{100 * share:.0f} %, " + (f"{one:.1f} to {two:.1f} ms" if two < 30 else f"{one:.1f}°" + (f", blue {two:g}°" if two < g.FIELD else ""))
 
 
 def table(title, heads, rows):

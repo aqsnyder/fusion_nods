@@ -26,7 +26,7 @@ TOP = "Goggle"
 STUDIOS = {"pod": ("Display pod", "displayPod"), "camera": ("Camera module", "cameraModule"), "head": ("Sensor head", "sensorHead"), "pack": ("Battery pack", "batteryPack")}
 COUNT = {"pod": 2, "camera": 2, "head": 1, "pack": 1}
 PACK_AT = (0, 213, 41)                              # the pack, turned round: x, behind the eyes, above them in mm. On hook and loop at the back of the helmet (../helmet)
-LENS = HERE.parent / "optics/designs/pancake-20.json"
+LENS = HERE.parent / "optics/designs/pancake-21.json"
 SHOP = HERE.parents[1] / "bom/goggle-parts.csv"
 SOFT = {"FN-104", "FN-105", "FN-109", "FN-114", "FN-115", "FN-119", "FN-123", "FN-139", "FN-143"}     # silicone, pads, film, optics: no wall check
 BASE = f"/d/{layout.DOC}/w/{layout.WS}"
@@ -46,7 +46,7 @@ def source():
     """goggle.fs with the lens prescription and the shopping list filled in."""
     d = json.loads(LENS.read_text())
     at, rows = layout.evaluate()["eye_relief"], []
-    for s in d["surfaces"]:
+    for s in (q for q in d["surfaces"] if "part" not in q):         # but for the screen's own glass
         rows.append([at, 1 / s["radius"] if s["radius"] else 0.0, s["a4"], s["a6"], s["a8"], s["a10"], s["semi"]])
         at += s["thickness"]
     q = lambda t: json.dumps(t.strip(), ensure_ascii=False)
@@ -269,12 +269,12 @@ def solids(call, els, key):
 
 # Threads are drawn as the part is before they are cut, outside at the full diameter and inside at the tap drill, so two made parts that screw together overlap by the thread's
 # depth: the axis, where it stands across and up (across and ahead for z), from and to along it, the smaller and the larger radius
-THREADS = {("Pod body", "Lens cell"): ("f", 0, 0, 29.4, 33.1, 18.1, 18.45), ("Lens cell", "Eyepiece front ring"): ("f", 0, 0, 18.0, 19.3, 19.23, 19.5),
+THREADS = {("Pod body", "Lens cell"): ("f", 0, 0, 29.3, 33.1, 18.1, 18.45), ("Lens cell", "Eyepiece front ring"): ("f", 0, 0, 17.9, 19.3, 19.23, 19.5),
            ("Camera cell", "Camera nut"): ("f", 0, 0, 86.9, 87.9, 11.23, 11.5), ("Camera cell", "Camera window cap"): ("f", 0, 0, 87.9, 89.1, 11.23, 11.5),
            ("Sensor housing", "Thermal window ring"): ("f", 0, -1.5, 101.5, 103.6, 12.73, 13.0), ("Mount bridge", "Socket chamber cap"): ("f", 0, 41, 109.0, 112.7, 7.23, 7.5),
            ("Battery tray", "Socket chamber cap"): ("z", 49.0, -4.3, -47.0, -43.3, 7.23, 7.5), ("Battery tray", "Charging cap, battery pack"): ("z", -8, 8, -53.0, -50.7, 7.46, 8.0),
            # no threads: the eyecup's sleeve and its lip, drawn as they are made, lie stretched on the lens cell's grip and on the pod body's collar
-           ("Lens cell", "Eyecup"): ("f", 0, 0, 17.9, 28.9, 20.0, 20.2), ("Pod body", "Eyecup"): ("f", 0, 0, 29.5, 30.6, 19.2, 19.6)}
+           ("Lens cell", "Eyecup"): ("f", 0, 0, 17.8, 28.9, 20.0, 20.2), ("Pod body", "Eyecup"): ("f", 0, 0, 29.5, 30.6, 19.2, 19.6)}
 
 
 def clash(limit=0.02):
