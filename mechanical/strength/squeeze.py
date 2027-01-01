@@ -48,14 +48,14 @@ PLUGS = {
     "Battery socket's cap": ("FN-366", 2, 12, 1.0, "FN-126: \u230013.60 +0.04 / 0", "FN-136: \u230012.20 0 / -0.04", "FN-136: \u230013.54 0 / -0.03", "1.40 +0.1 / 0"),
     "Charging cap": ("FN-361", 1, 16, 1.0, "FN-135: \u230017.40 +0.04 / 0", "FN-131: \u230016.00 0 / -0.04", "FN-131: \u230017.34 0 / -0.03", "1.40 +0.1 / 0"),
 }
-# A ring between two faces, or a soft part's own rim: its number, how many, its thickness and how much that varies, mm; the words on a drawing that end with its room,
+# A ring between two faces, or a soft part's own rim: its number, how many, its thickness and by how much it may be more or less, mm; the words on a drawing that end with its room,
 # and what else takes part in that room, mm at the least, as usual and at the most
 FACES = {
     "Camera window": ("FN-318", 2, 1.0, SECTION, "FN-129: 0.79 \u00b10.03", (0, 0.01, 0.03)),
     "Thermal window": ("FN-351", 1, 1.0, SECTION, "FN-111: 0.72 \u00b10.03", (0, 0.02, 0.05)),
     "Mount bridge": ("FN-347", 1, 1.0, SECTION, "FN-126: 0.72 \u00b10.03", (0, 0.01, 0.03)),
     "Key": ("FN-114", 3, 0.80, 0.10, "FN-118: 0.60 \u00b10.03", (0, 0, 0)),                                                # a round bead on its flange, class M1
-    "Cable boot": ("FN-109", 4, 0.90, 0.10, "FN-128: 0.65 \u00b10.03", (0, 0.02, 0.05)),
+    "Cable boot": ("FN-109", 4, 0.90, (0.10, 0.05), "FN-128: 0.65 \u00b10.03", (0, 0.02, 0.05)),                             # thinner ones give way where the pod pulls them aside (boots.py)
 }
 # The version before, v0.14, whose drawings are no longer there to look it up on
 BEFORE_PLUGS = {
@@ -155,10 +155,11 @@ def plug(name, row, give):
 
 
 def face(row):
-    number, count, thick, more, words, others = row
+    number, count, thick, varies, words, others = row
+    more, less = varies if isinstance(varies, tuple) else (varies, varies)
     room, _, (under, over) = read(words)
     rooms = [room[0] + under + others[0], room[0] + others[1], room[0] + over + others[2]]
-    rings = [thick + more, thick, thick - more]
+    rings = [thick + more, thick, thick - less]
     return {"ring": number, "count": count, "room_mm": [round(q, 3) for q in rooms], "squeezed_percent": [round(100 * (1 - room / d), 1) for d, room in zip(rings, rooms)],
             "later_mm": round((1 - YEARS) * (rings[2] - rooms[2]) - COLD * rings[2], 3)} | ({"measured_percent": round(100 * (1 - rooms[2] / MEASURED), 1)} if thick == 1 else {})
 

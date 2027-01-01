@@ -1,7 +1,7 @@
 {
  "about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good, for silicone a tenth of what tears it.",
  "mass": {
-  "goggle": 450,
+  "goggle": 449,
   "pods": 119
  },
  "cases": [
@@ -280,9 +280,9 @@
   {
    "case": "Rear cover",
    "load": "20 m under water",
-   "stress": 22.0,
+   "stress": 22.4,
    "yield": 276,
-   "times": 12.6,
+   "times": 12.3,
    "moves": 0.031,
    "part": "FN-112",
    "stuff": "6061-T6"
@@ -290,7 +290,7 @@
   {
    "case": "Rear cover",
    "load": "aircraft hold",
-   "stress": 45.7,
+   "stress": 46.0,
    "yield": 276,
    "times": 6.0,
    "moves": 0.11,

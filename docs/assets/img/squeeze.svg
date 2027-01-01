@@ -128,7 +128,7 @@
 <text x="735" y="663" fill="#191919" text-anchor="start">0.05 mm</text>
 <path d="M12 680H924" stroke="#dddddd"/>
 <text x="12" y="707" fill="#191919" text-anchor="start">Cable boot</text>
-<path d="M408.3 702.0H672.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
+<path d="M456.9 702.0H672.0" stroke="#257de0" stroke-width="6" stroke-linecap="round"/>
 <circle cx="560.4" cy="702.0" r="6.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="735" y="707" fill="#191919" text-anchor="start">0.03 mm</text>
+<text x="735" y="707" fill="#191919" text-anchor="start">0.07 mm</text>
 </svg>

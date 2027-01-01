@@ -145,7 +145,7 @@ waves](toughness.md#in-a-radios-waves) out, 60 x 49 mm, goes three times round t
   [AN/PVS-31A's](https://spartanat.com/en/review-l3-pvs-31-battery-pack). Its key is another one, so our 8.4 V can't reach that goggle, and that goggle's pack can't reach ours.
 - **The live contacts are the hidden ones.** Pins stand only where there is no voltage once the plug is out: in the goggle's socket and in the cable's end at the pack.
 - **It is watertight either way:** the [socket](https://rodantech.com/product/fischer-connectors-ur02w07-m004s-bk1-e2ab/) is sealed by itself, and the plug seals on it. Its maker states
-  2 m of water, not 20 ([what falls short](toughness.md#what-falls-short)).
+  2 m of water and leaves 20 to the application ([what falls short](toughness.md#what-falls-short)).
 
 ## Making the parts
 
@@ -175,12 +175,12 @@ first of these: the bridge's four threads follow its holes.
 
 Every part is pulled out the way it is put in. All 50 steps with a picture each, and as a film: [Inside the goggle](inside.md).
 [`together.py`](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/onshape/together.py) takes the model apart in the
-reverse of the same order and reports every part and every screwdriver that is in the way. It finds none. What the pictures don't show:
+reverse of the same order, [opens it again](#opening-it-again), and reports every part and every screwdriver that is in the way. It finds none. What the pictures don't show:
 
 **Every screw** gets a drop of low-strength threadlocker, [Loctite 222](https://www.henkel-adhesives.com/ca/en/product/threadlockers/loctite_222.html) or its like, so that [vibration](toughness.md#vibration) can't
 turn it out. A screwdriver still can. It needs an activator, and every screw has [its torque](#how-tight-is-each-screw-turned). Not the set screw on its nylon pellet, and none near the plastic lenses: it [can crack them](https://docs.rs-online.com/dd60/0900766b801e03b5.pdf).
 
-**Every O-ring** is measured before it goes in: one that is thinner than 0.95 mm is put aside ([why](toughness.md#how-hard-the-seals-are-squeezed)). It gets a little [grease](#glue-sealant-and-grease).
+**Every O-ring** is measured before it goes in: one that is thinner than 0.95 mm is put aside ([why](toughness.md#how-hard-the-seals-are-squeezed)). It gets a little [grease](#glue-sealant-and-grease). **The three keys are glued to their plate by their rims,** a week before the lid goes on, with a film as thin as a finger wipes it, for its thickness adds to the [room between key and switch](#do-the-buttons-click). What comes out beside a rim is wiped off at once: the lid fits round it with *0.05 mm* to spare. From then on plate and keys are one piece. **A cable boot** whose rim, flange and bead together, is thinner than 0.85 mm is put aside (D-145).
 
 **Each camera module.** Film FN-123 and board B on the rear of the cell, lens from the front. Focus it on the bench at 12 m and square it, then [three dots of glue](#glue-sealant-and-grease) beside the lens's head.
 
@@ -200,15 +200,29 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
 5. Solder the six wires to the battery socket on the bench. It goes into the bridge's head from the front, wires first; its ring nut comes from behind, then the cap. Both go
    straight in, because the bridge's plate is [open ahead of them](#can-a-cutter-get-everywhere).
 6. Measure how high the FPGA, the memory and the converters stand on board A, and cut their soft pads by it ([why](#how-the-soft-pads-are-squeezed)). Hold the board below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
-7. Fill both ends of each pod cable's boot with silicone and let it cure. Screw the boots to the housing from behind while the pods lie beside it, then lower the carrier with both pods onto the housing.
+7. Fill both ends of each pod cable's boot with silicone and let it cure. *40 mm* of wire stay between it and the plug for the screen board, or a pod couldn't be drawn off its cover again. Between the fillings the wires are left *2 mm* longer than the boot, or they would pull when an eyepiece slides or a pod is [folded down](#opening-it-again). Put a bead of silicone round the face of each flange, outside the seal ([why](toughness.md#do-the-soft-seals-stay-in-their-seats)), and screw the boots to the pod covers and, from behind, to the housing while the pods lie beside it. Then lower the carrier with both pods onto the housing. The eyepieces stand in the middle of their way until the silicone has cured.
 8. The bottom cover comes last. First two strips of [magnetic foil](toughness.md#in-a-radios-waves), 7 x 25 mm, go three times round each pod cable, where it will lie flat on the cover. Then plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a [bag of drying agent](#bags-of-drying-agent) beside them.
 9. Leak test through the port in the bottom cover ([how](toughness.md#how-it-will-be-tested)).
 
-To get at the core later, both pods come off first with their carrier, by four screws; the dowels put it back in the same place. The battery plug has to be out for that.
+**Opening it again** is described [below](#opening-it-again).
 
 **The flaps.** The near lens goes into its flap from behind, its hollow side to the camera, bedded in silicone. Each flap then takes its shoulder screw and spring. Decide first which eye aims: the flap with the hole belongs before that one.
 
 **The battery pack.** Slide board E down until its USB socket is in the wall, then its three screws. The cells go in welded together, each in its sleeve of mica paper, on beads of silicone, with foam at their upper ends. The two blow-out plates go in with grease and two drops of silicone. The lid's seven screws draw it onto its O-ring.
+
+### Opening it again
+
+The drying bags behind the screens are changed every two months, and the pods' covers look at the housing, 2 mm away. So the pods have to move. Their cables' boots are glued at both ends (D-145) and stay on, and both covers stay on the boots:
+
+1. Pull the battery plug, and push both eyepieces to the middle of their way. Take out the four screws of the pod carrier and lift it *3 mm*, until its dowels are out.
+2. Fold it back and down with both pods, like a book, a little further than a right angle (*105°*). The two boots are its spine and show the way: give in where they pull, down and towards the chin. Their ends get no more than *0.7 mm* further apart than they are, and their glue is pulled about *half as hard* as by 20 m of water ([calculated](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-boots-and-the-keys)). Nothing else holds the pods now, so keep a hand under them.
+3. **For the bags:** now the screws of both covers look up. Take them out, four in each, and draw the carrier with both pods off the covers at once, the ends at the boots first, because the other ones are under the carrier's arms. The *40 mm* of cable behind each cover are just enough for that.
+4. **For the thermal core or a camera** the pods stay closed. The rear cover comes off over them, and the core after it.
+5. Back the same way. The dowels put the pods where they were. A look at every O-ring, a new screw for each sealing screw that was out, then the [leak test](toughness.md#how-it-will-be-tested). The pods have no port for it (Q-81).
+
+![One pod and its boot cut through while the goggle is opened: folded down about the boot, and with the pod drawn off its cover](assets/img/opened.svg)
+
+The bag in the housing only asks for the bottom cover, the one in the battery pack for its lid. Only a new cable asks for the boots: their frames are unscrewed and the rims cut free with a plastic blade.
 
 ## Glue, sealant and grease
 
@@ -217,7 +231,7 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 
 | Joint | What goes in | Why this one |
 |---|---|---|
-| **All that has to be tight:** windows, the glass in front of each eyepiece, the spot light with its lens and its wires' hole, both ends of the pod cables' boots | [DOWSIL 3145](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf), a grey silicone from a tube | Sticks to clean metal, glass and silicone without a primer, gives off no acid, gives way to 670 % before it tears. Made for -45 to 200 °C |
+| **All that has to be tight:** windows, the glass in front of each eyepiece, the spot light with its lens and its wires' hole, both ends of the pod cables' boots, and the rims of boots and keys on what they lie on (D-145) | [DOWSIL 3145](https://assets.testequity.com/te1/Documents/pdf/dow-corning/Dow-Corning_DC-3145-MS-GY-10.3_Datasheet.pdf), a grey silicone from a tube | Sticks to clean metal, ceramics and glass without a primer, to silicone rubber too by [another maker's word](https://conro.com/downloads/Manuals/Momentive-RTV162-White-Electronics-Silicone-%28MIL-A-46146B%29-310ML-Cartridge-TDS.pdf) for the same kind (Q-115), gives off no acid, gives way to 670 % before it tears. Made for -45 to 200 °C |
 | **What only has to stay where it is:** near lens, the ring behind each field lens, the valve's cover, two edges of each screen and of each light board, every closed connector | The same, in dots or a bead | Can be cut free again |
 | Behind each screen and under the three light boards | [THERM-A-GAP GEL 30](https://datasheet.chipsfind.com/65-00-GEL30-0010-582823.pdf), a paste that conducts heat, 0.1 mm thick | It never hardens, so a screen can be changed. It holds nothing: the silicone at the edges does. Silicone alone would take weeks to cure behind a screen 21 mm wide, and make it *2 to 3 °C* warmer, a light board *9 °C* |
 | Each camera's lens, once it is sharp | Three dots of [Norland NOA 61](https://shop.amstechnologies.com/media/17/ee/71/1720711611/NOA-61-TDS-Datasheet.pdf) between the lens's head and its cell | An ultraviolet lamp sets it while the test picture is still watched. Aged for a week, it bears -150 to 125 °C. Three nicks are filed into the rim of that head first, 1 mm wide and 0.4 deep, with its glass covered, so that the room behind the window [dries](toughness.md#does-it-fog-inside) |
@@ -227,7 +241,7 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 | The battery's cells (D-117) | DOWSIL 3145 again, a bead along each cell in its saddle, and three short pieces of firm [silicone foam](https://rogerscorp.com/elastomeric-material-solutions/bisco-silicones/bisco-ht-820-firm-silicone-foam), 3.2 mm thick, squeezed to 2, between their upper ends and the case, beside the way out for a [failing cell's gas](power.md#if-a-cell-fails) | Nothing else holds them lengthwise. The foam bears -55 to 200 °C and doesn't feed a fire (UL 94 V-0) |
 | The FPGA and the memory, once the main board has proven itself | [Zymet UA-2605](https://www.ibselectronics.biz/datasheet/UA-2605.pdf) along their edges, cured at 130 °C | Makes a chip bear [about ten times as many falls](https://core.ac.uk/download/19159986.pdf). It stays hard up to 134 °C: a glue that softens at 30 °C [shortens the joints' life](https://nepp.nasa.gov/files/23820/12_139_JPL_Ghaffarian_BOK%20Underfill%20Optimization%20for%20FPGA%20Package%20Assembly%20jpl%20pub%2012_13%20rec%209_29_12.pdf) in heat and cold. A chip still comes off at 130 to 180 °C |
 
-- **Grease comes last.** What it has touched takes no glue any more.
+- **Clean first, grease last.** Every face that takes silicone is wiped with isopropyl alcohol and left to dry, moulded silicone too: its mould leaves a film on it. What grease has touched takes no glue any more.
 - **Two threads are turned by hand all the time:** those of the eyepieces and of the charging cap. Bare aluminium [seizes on itself](https://machining-custom.com/blog/hard-anodizing-helicoid-threads.html) there, grease or not, so both sides are
   hard anodised (D-128). Before any lens goes in, turn each lens cell in and out of its pod *a hundred times* with grease. No dark dust, no rough place: then it is good.
 - **Bonded parts lie for a week, the last day in a warm place, before they go in.** What silicone gives off while it cures would settle on the lenses.
@@ -254,6 +268,7 @@ A bag of molecular sieve lies in every closed room, or it would [fog inside](tou
 - **The bag:** two pieces cut from a Tyvek envelope, three sides sewn or sealed with a hot iron, filled, then the fourth. Vapour goes through it, dust doesn't.
 - **Bake the beads first,** spread flat, three hours at 250 °C, and let them cool in a closed jar. They take water out of the room's air at once, so a bag goes from the jar into the goggle *within ten minutes*. Its weight is written on it.
 - **Dry what goes in with them.** Boards and flexes take up [0.1 to 0.9 %](https://jlcpcb.com/blog/pcb-moisture-absorption-guide) of their weight in water: finished ones lie *a day at 60 °C*. The eyepieces' lenses, plastic too, lie *a week* in a closed jar with drying agent.
+- **How to get at them:** [opening it again](#opening-it-again).
 - **After two weeks** the first bags are changed, because what boards and lenses still held is in them. After that every two months. Old beads are baked again, without the bag.
 - **The bead round the buttons' cable** belongs to it. It goes into its slot from below, before board A comes in, and after the empty housing has passed its leak test with the button lid on. From then on the pump at the port no longer reaches the buttons' chamber, so the lid stays closed.
   Board F gets its two coats of silicone varnish by brush before it goes in.

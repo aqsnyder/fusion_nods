@@ -142,14 +142,14 @@
   },
   "FN-112": {
    "name": "Rear cover",
-   "cm2": 67.7,
-   "usual": 99.35,
+   "cm2": 67.8,
+   "usual": 99.3,
    "drill": 0.0,
-   "tilted": 0.31,
+   "tilted": 0.32,
    "long": 0.02,
    "very_long": 0.0,
-   "groove": 0.1,
-   "nothing": 0.21,
+   "groove": 0.13,
+   "nothing": 0.23,
    "stays": [
     {
      "at": [

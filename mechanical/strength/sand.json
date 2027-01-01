@@ -308,14 +308,14 @@
     "wide_mm": 6.3,
     "looks": "ahead"
    },
-   "Thermal window": {
-    "of": "germanium",
-    "wide_mm": 25.0,
-    "looks": "ahead"
-   },
    "Spot lens": {
     "of": "plastic",
     "wide_mm": 9.9,
+    "looks": "ahead"
+   },
+   "Thermal window": {
+    "of": "germanium",
+    "wide_mm": 25.0,
     "looks": "ahead"
    },
    "Camera window": {

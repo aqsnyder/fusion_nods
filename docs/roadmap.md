@@ -144,7 +144,7 @@ Aaron began with the first of them on 2026-12-24 (D-96).
 - [ ] The battery pack with one cell that is made to fail, outdoors or at a test house (PWR-5, Q-104), before anyone wears one. Until then a camera battery on a plate runs the goggle (D-132). One good cell in a freezer (Q-109).
 - [ ] A bought screen switched on at -40 °C (Q-77), before the pods are cut.
 - [ ] The two [caps for the day](try-on.md#what-to-print) tried on with the printed goggle (D-133), and the lens of the first bought module held into the sun (Q-105).
-- [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core. Only then the electronics (MEC-5, ENV-1 to ENV-10).
+- [ ] The [test plan](toughness.md#how-it-will-be-tested): leak test of the empty metal, 20 m in a pressure pot, cold and heat, falls and a shaker with a dummy core, the hot jet last. Only then the electronics (MEC-5, ENV-1 to ENV-10, ENV-13).
 - [ ] Fuel and insect repellent on offcuts (ENV-18, Q-113), and a lighter's spark on every cover, with dead boards behind it (ENV-17, Q-112).
 - [ ] The empty metal, closed, two weeks in damp air with weighed bags of drying agent inside (ENV-6, Q-106).
 - [ ] The first pod's metal and the button lid in play sand, before the lenses go in (ENV-3, Q-108). Then the pod on a network analyser, and later a radio beside the goggle (ENV-12, Q-85).

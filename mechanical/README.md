@@ -2,7 +2,7 @@
 
 **Source of truth: the Onshape model**
 ([document](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/46ec84ef49291b50b29a1805)).
-It holds the head unit and battery pack as real parts, and the helmet they are worn on (v0.15.1, 2026-12-31); how it is organised and the version log are in
+It holds the head unit and battery pack as real parts, and the helmet they are worn on (v0.15.2 of 2027-01-01); how it is organised and the version log are in
 [ONSHAPE.md](ONSHAPE.md). This folder holds what is exported from it, with the Onshape version id each export
 came from. Constraints and the mass budget: [docs/mechanical.md](../docs/mechanical.md).
 
@@ -20,7 +20,7 @@ mechanical/
   try-on/         a goggle to print and try on before any metal is cut: STL files, a project for the printer
   camera-stand/   printed parts that hold the first camera, its lens and a Raspberry Pi for the trial at night
   optics/         eyepiece designs, the ray-trace scripts, the illuminator's beam, and the results
-  strength/       finite elements: water, an aircraft's hold, knocks, falls, vibration; how hard soft pads and seals are squeezed, and whether the screws clamp
+  strength/       finite elements: water, an aircraft's hold, knocks, falls, vibration; how hard soft pads and seals are squeezed, whether the screws clamp, and a jet of hot water
   heat/           how warm everything gets, in cells of 0.5 mm; what a battery cell that fails does to the pack; the battery's hours in the cold; fog before the eyes, and freezing rain
   radio/          a radio beside the goggle: its waves in small cells, what they drive along the screens' cables, and what the goggle sends; and where a spark goes
   aiming/         a rifle with a red dot sight in front of the goggle, and the check of posture and room

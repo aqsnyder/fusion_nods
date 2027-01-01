@@ -2,9 +2,9 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.15.1 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.15.2 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
-**Revision 0.1, 2026-12-31. Nothing has been ordered and no shop has seen them.** **No metal is cut before a low-light lens has been measured.** Try the [printed goggle](../try-on/README.md) on the helmet first too, and
+**Revision 0.1, 2027-01-01. Nothing has been ordered and no shop has seen them.** **No metal is cut before a low-light lens has been measured.** Try the [printed goggle](../try-on/README.md) on the helmet first too, and
 measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../docs/open-questions.md) can still move holes and faces.
 
 | Measure or compare first | Before cutting |
@@ -30,7 +30,7 @@ Not masked are the two threads that are turned by hand, the focus thread and the
 | FN-106 Display carrier | 2 | [PDF](FN-106.pdf) | [STEP](FN-106.step) | 3.7 g | The bare face the screen lies on, flat within 0.02 mm |
 | FN-107 Field lens retaining ring | 2 | [PDF](FN-107.pdf) | [STEP](FN-107.step) | 0.4 g | Outside diameter |
 | FN-111 Sensor housing | 1 | [PDF](FN-111.pdf), A1 | [STEP](FN-111.step) | 82.0 g | Camera seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart, top face square to them within 0.03 mm (REG-1, MEC-2) |
-| FN-112 Rear cover | 1 | [PDF](FN-112.pdf) | [STEP](FN-112.step) | 9.2 g | O-ring groove round its rim, for an opening of 86.60 x 25.20 mm. Pillars that cool the thermal core, bare |
+| FN-112 Rear cover | 1 | [PDF](FN-112.pdf) | [STEP](FN-112.step) | 9.1 g | O-ring groove round its rim, for an opening of 86.60 x 25.20 mm. Pillars that cool the thermal core, bare. Two steps that clear the cables' frames |
 | FN-113 Bottom cover | 1 | [PDF](FN-113.pdf) | [STEP](FN-113.step) | 10.3 g | O-ring groove round its rim, for an opening of 93.00 x 28.30 mm. Bosses that clamp board A |
 | FN-116 Spot light barrel | 1 | [PDF](FN-116.pdf) | [STEP](FN-116.step) | 0.8 g | Bore for the lens, square to the shank |
 | FN-118 Button lid | 1 | [PDF](FN-118.pdf) | [STEP](FN-118.step) | 4.6 g | Recesses for the keys' flanges, 0.60 ±0.03 mm deep: they are the seal |

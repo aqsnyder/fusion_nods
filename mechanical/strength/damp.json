@@ -72,11 +72,11 @@
      "Sealing screw M2 x 9.5": 5.37e-06,
      "O-ring 12 x 1": 4.61e-06,
      "Sealing screw M2 x 4": 4.02e-06,
-     "O-ring 20 x 1.5": 2.6e-06,
-     "Pod cable seal": 2.45e-06,
+     "O-ring 20 x 1.5": 3.85e-06,
+     "Pod cable seal": 2.46e-06,
      "Sealant round windows and sockets": 1.72e-06
     },
-    "all": 0.000165,
+    "all": 0.000166,
     "rooms": [
      [
       233,
@@ -87,22 +87,18 @@
       0.802
      ],
      [
-      49,
-      0.674
-     ],
-     [
       3652,
       0.014
      ],
      [
       1004,
-      0.341
+      0.506
      ]
     ],
     "mg a day": {
-     "a room": 11.31,
-     "a jungle": 31.56,
-     "ENV-7": 87.35
+     "a room": 11.4,
+     "a jungle": 31.8,
+     "ENV-7": 88.02
     },
     "hours without a bag": 1.3,
     "days with a bag": {
@@ -113,7 +109,7 @@
    },
    "EPDM": {
     "ways": {
-     "Pod cable seal": 3.66e-06,
+     "Pod cable seal": 3.67e-06,
      "Silicone bead": 2.63e-06,
      "Sealant round windows and sockets": 2.43e-06,
      "O-ring 72 x 1": 7.23e-07,
@@ -122,7 +118,7 @@
      "O-ring 20 x 1": 4.16e-07,
      "Spot lens": 3.43e-07,
      "Light wires": 2.78e-07,
-     "O-ring 20 x 1.5": 2.07e-07,
+     "O-ring 20 x 1.5": 2.12e-07,
      "O-ring 19 x 1": 1.98e-07,
      "O-ring 12 x 1": 1.29e-07,
      "Sealing screw M2 x 9.5": 1.15e-07,
@@ -139,16 +135,12 @@
       0.967
      ],
      [
-      49,
-      0.977
-     ],
-     [
       3652,
       0.941
      ],
      [
       1004,
-      0.027
+      0.028
      ]
     ],
     "mg a day": {

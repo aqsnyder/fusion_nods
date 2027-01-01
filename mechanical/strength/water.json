@@ -1218,18 +1218,6 @@
    },
    {
     "unit": "head",
-    "ring": "O-ring 66 x 1, rear cover",
-    "between": "walls",
-    "touches": 1.0,
-    "gap": 0.02,
-    "at": [
-     40.7,
-     54.9,
-     11.6
-    ]
-   },
-   {
-    "unit": "head",
     "ring": "O-ring 19 x 1, mount bridge",
     "between": "faces",
     "touches": 1.0
@@ -1268,6 +1256,18 @@
      45.7,
      90.9,
      -23.4
+    ]
+   },
+   {
+    "unit": "head",
+    "ring": "O-ring 66 x 1, rear cover",
+    "between": "walls",
+    "touches": 1.0,
+    "gap": 0.02,
+    "at": [
+     40.7,
+     54.9,
+     11.6
     ]
    },
    {
@@ -1435,7 +1435,7 @@
     "Mount bridge": 5166,
     "Bottom cover": 3254,
     "Dovetail mount shoe": 2909,
-    "Rear cover": 2875,
+    "Rear cover": 2880,
     "Battery plug, moulded elbow": 1812,
     "Lens flap with a 1.5 mm hole": 1680,
     "Lens flap for the near lens": 1545,
@@ -1477,13 +1477,13 @@
      615
     ],
     [
-     "Dovetail mount shoe",
      "Mount bridge",
+     "Dovetail mount shoe",
      537
     ],
     [
-     "Bottom cover",
      "Sensor housing",
+     "Bottom cover",
      306
     ],
     [
@@ -1497,8 +1497,8 @@
      234
     ],
     [
-     "Sensor housing",
      "Rear cover",
+     "Sensor housing",
      230
     ],
     [
@@ -1517,13 +1517,13 @@
      161
     ],
     [
-     "Button lid",
      "Sensor housing",
+     "Button lid",
      149
     ],
     [
-     "Battery socket, 4 pins",
      "Battery plug",
+     "Battery socket, 4 pins",
      128
     ],
     [
@@ -1532,13 +1532,13 @@
      107
     ],
     [
-     "Lens flap with a 1.5 mm hole",
+     "Lens flap for the near lens",
      "Shoulder screw 4 x 20, M3",
      107
     ],
     [
+     "Lens flap with a 1.5 mm hole",
      "Shoulder screw 4 x 20, M3",
-     "Lens flap for the near lens",
      107
     ],
     [
@@ -1562,13 +1562,13 @@
      67
     ],
     [
-     "Pod carrier",
      "Eye-spacing pin, 3 mm ground",
+     "Pod carrier",
      67
     ],
     [
-     "Pod carrier",
      "Eye-spacing pin, 3 mm ground",
+     "Pod carrier",
      67
     ],
     [
@@ -1602,8 +1602,8 @@
      45
     ],
     [
-     "Sensor housing",
      "Pod cable frame",
+     "Sensor housing",
      45
     ],
     [
@@ -1612,13 +1612,8 @@
      27
     ],
     [
-     "Screw M2.5 x 8, countersunk",
-     "Sensor housing",
-     24
-    ],
-    [
-     "Sensor housing",
      "Dowel pin 2 x 6",
+     "Sensor housing",
      24
     ],
     [
@@ -1637,8 +1632,13 @@
      24
     ],
     [
+     "Sensor housing",
      "Screw M2.5 x 8, countersunk",
+     24
+    ],
+    [
      "Pod carrier",
+     "Screw M2.5 x 8, countersunk",
      23
     ],
     [
@@ -1677,13 +1677,13 @@
      21
     ],
     [
+     "Sensor housing",
      "Screw M3 x 8, cylinder head",
-     "Sensor housing",
      20
     ],
     [
-     "Screw M3 x 8, cylinder head",
      "Sensor housing",
+     "Screw M3 x 8, cylinder head",
      20
     ],
     [
@@ -1697,13 +1697,13 @@
      16
     ],
     [
-     "Screw M3 x 8, cylinder head",
      "Pod carrier",
-     16
-    ],
-    [
      "Screw M3 x 8, cylinder head",
+     16
+    ],
+    [
      "Pod carrier",
+     "Screw M3 x 8, cylinder head",
      16
     ],
     [
@@ -1712,18 +1712,18 @@
      16
     ],
     [
-     "Dovetail mount shoe",
      "Shoe screw",
+     "Dovetail mount shoe",
      15
     ],
     [
-     "Dovetail mount shoe",
      "Shoe screw",
+     "Dovetail mount shoe",
      15
     ],
     [
-     "Dovetail mount shoe",
      "Shoe screw",
+     "Dovetail mount shoe",
      15
     ],
     [
@@ -1747,8 +1747,8 @@
      14
     ],
     [
-     "Mount bridge",
      "Screw M2.5 x 6, low head",
+     "Mount bridge",
      14
     ],
     [
@@ -1767,48 +1767,48 @@
      10
     ],
     [
-     "Button lid",
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     10
+    ],
+    [
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     10
+    ],
+    [
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     10
+    ],
+    [
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     10
+    ],
+    [
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Pod cable frame",
+     10
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, pod",
+     "Pod cable frame",
+     10
+    ],
+    [
      "Screw M1.6 x 3, countersunk, button lid",
-     10
-    ],
-    [
-     "Pod cable frame",
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, pod",
-     "Pod cable frame",
+     "Button lid",
      10
     ],
     [
@@ -1832,8 +1832,8 @@
      9
     ],
     [
-     "Button lid",
      "Screw M1.6 x 3, countersunk, button lid",
+     "Button lid",
      9
     ],
     [
@@ -1847,7 +1847,7 @@
      9
     ],
     [
-     "Lens flap for the near lens",
+     "Lens flap with a 1.5 mm hole",
      "Spring, holds the flap where it is put",
      8
     ],
@@ -1858,7 +1858,7 @@
     ],
     [
      "Spring, holds the flap where it is put",
-     "Lens flap with a 1.5 mm hole",
+     "Lens flap for the near lens",
      8
     ],
     [
@@ -1897,26 +1897,6 @@
      5
     ],
     [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Sensor housing",
-     4
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Sensor housing",
-     4
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Sensor housing",
-     4
-    ],
-    [
-     "Screw M1.6 x 3, countersunk, button lid",
-     "Sensor housing",
-     4
-    ],
-    [
      "Screw M1.6 x 3, countersunk, button lid",
      "Sensor housing",
      4
@@ -1924,6 +1904,26 @@
     [
      "Sensor housing",
      "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     4
+    ],
+    [
+     "Sensor housing",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     4
+    ],
+    [
+     "Sensor housing",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     4
+    ],
+    [
+     "Sensor housing",
+     "Screw M1.6 x 3, countersunk, button lid",
+     4
+    ],
+    [
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     "Sensor housing",
      3
     ]
    ],
@@ -1987,8 +1987,8 @@
      67
     ],
     [
-     "Pod carrier",
      "Eye-spacing pin, 3 mm ground",
+     "Pod carrier",
      67
     ],
     [
@@ -2018,17 +2018,17 @@
     ],
     [
      "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     10
+    ],
+    [
+     "Pod cable frame",
+     "Pod cable frame screw M1.6 x 3, countersunk, housing",
+     10
+    ],
+    [
+     "Pod cable frame",
      "Pod cable frame screw M1.6 x 3, countersunk, pod",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
-     10
-    ],
-    [
-     "Pod cable frame screw M1.6 x 3, countersunk, housing",
-     "Pod cable frame",
      10
     ],
     [

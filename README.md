@@ -6,7 +6,7 @@ from parts an individual in the US can buy. The final unit is binocular: one the
 
 <p align="center">
 <a href="https://aqsnyder.github.io/fusion_nods/inside.html"><img src="docs/assets/video/apart.webp" width="85%" alt="The goggle comes apart, turns once and goes back together"></a>
-<br><sub>Model v0.15.1, 31 December 2026, with the real circuit boards in it. A click leads to the films.</sub>
+<br><sub>Model v0.15.2, 1 January 2027, with the real circuit boards in it. A click leads to the films.</sub>
 </p>
 
 <p align="center">

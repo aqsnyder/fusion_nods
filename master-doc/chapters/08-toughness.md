@@ -6,7 +6,7 @@ own_numbers = []
 +++
 ## What it has to survive
 
-For water the yardstick is the AN/PVS-31A, the goggle of US special operations forces: 20 m deep for 2 hours. For the rest its maker states nothing, so the levels are those of MIL-STD-810H, the US military's handbook for testing equipment that a person carries. Seventeen of its 29 tests concern something worn on a head, and each of them was gone through.
+For water the yardstick is the AN/PVS-31A, the goggle of US special operations forces: 20 m deep for 2 hours. For the rest its maker states nothing. So the levels are those of MIL-STD-810H, the US military's handbook of tests. Seventeen of its 29 concern something worn on a head, and each of those was gone through.
 
 {{ page_table("docs/toughness.md", "The levels, and whose they are", cols=[0, 1, 3, 4], cls="tight snug") }}
 
@@ -34,9 +34,19 @@ For water the yardstick is the AN/PVS-31A, the goggle of US special operations f
 
 ## Where a pod's cable goes through
 
-{{ fig("docs/assets/img/exploded/cut-cable.png", "Cut through the silicone boot between the housing, left, and a display pod, right. It bends when the pod slides to fit the wearer's eyes.", height=4.6) }}
+{{ fig("docs/assets/img/exploded/cut-cable.png", "Cut through the silicone boot between the housing, left, and a display pod, right. It bends when the pod slides to fit the wearer's eyes.", height=2.8) }}
 
-A search through the CAD model with a ball of 0.6 mm finds no way in, neither to the housing, nor to a pod, nor to the battery case. A finer one found two narrow ones: the page after next.
+{{ fig("docs/assets/img/boots.png", "Calculated: the boot at the end of the pod's way, 20 m under water, and under a hot jet, and one of the three keys under that jet. The darker, the more the rubber is stretched.", height=2.05) }}
+
+<div class="two small">
+
+**Thin rubber has to stay in its seat.** The boots of the cables and the three keys are shut by rims that get squeezed. Under 20 m of water the flat walls of a boot fold in until they lie on each other, and pull at those rims. A jet tips the keys. By friction alone it would pull a key's rim out.
+
+**So every rim is glued down** on one side, with the same silicone as the windows. Then the seals press with *1.7 times* the pressure of that water or more, wherever the eyepieces stand.
+
+A ball of 0.6 mm finds no way in through the CAD model. A finer one found two narrow ones: the page after next.
+
+</div>
 
 <div class="new"></div>
 
@@ -71,6 +81,24 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 **Where there is no ring, salt water creeps in:** along each thread, under each screw's head. Inside the goggle stays dry even so. Outside, the water reaches 53 screws and pins, and by the sea it eats bare aluminium that lies on steel, year by year.
 
 **So nothing stays empty out there.** Screws are set in glue up to their heads, threads that are opened again are filled with grease, and bare metal lies only behind a seal.
+
+</div>
+
+<div class="new"></div>
+
+## Under a hot jet
+
+{{ fig("docs/assets/img/jets.png", "The goggle as the nozzle sees it in the four parts of the test, with the jet's stripe drawn to scale. Blue is glass, green is rubber.", height=2.75) }}
+
+<div class="two">
+
+**The hardest test of water there is** (IPX9) asks for a flat jet of 80 °C and up to 100 bar from a hand's length away, for two minutes in all, from four heights. The jet pushes with *0.6 N* on each millimetre of its stripe, and that comes to *1.2 to 4.5 bar*. 20 m of water are 2.
+
+**It gets in nowhere.** Seen from 400 sides it reaches 53 kinds of parts of the goggle and 15 of the battery pack, and none that belongs inside. At their usual sizes all seals press on their walls with more than the jet at its hardest. Where all sizes come out as loose as the drawings allow, it is still twice what the stripe brings once it has widened as usual: *7.4 bar* at an O-ring, *3.0* at a cable boot, *3.7* at a key.
+
+**It breaks nothing.** The jet tips a key until it leans on its lid, lifts the lens flaps and pushes the eyepieces along. All of them come back. The sudden heat is harder on the windows than the push. Even so the one of the thermal camera gets no more than *six tenths* of what its maker allows, and the sapphire ones *half*.
+
+**But it is no way to wash the goggle.** In two minutes all of it gets as hot as the water, and the screens may be stored at 80 °C at most. So the test is for the empty housing. Mud comes off with cool water from a tap.
 
 </div>
 

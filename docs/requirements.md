@@ -131,7 +131,7 @@ Where each comes from, what the design does about it and how it will be tested: 
 | ENV-10 | Should | | Vibration of vehicles, boats and helicopters (514.8), kept below the 4.3 g rms its thermal core is rated for. |
 | ENV-11 | Must | | A window before a low-light lens, an eyecup and the battery cable can be changed outdoors by hand. |
 | ENV-12 | Should | | A 5 W hand-held radio 0.3 m away does not disturb the picture, and the goggle does not disturb the radio (RS103 and RE102 of MIL-STD-461G as a guide). |
-| ENV-13 | Could | | Jets of water at 80 °C and 100 bar (IPX9), with the lens flaps closed and the plug in. |
+| ENV-13 | Could | | Jets of water at 80 °C and 100 bar (IPX9), with the lens flaps closed and the plug in. *For the empty housing: a whole goggle would get [as warm as its screens may be stored](toughness.md#under-a-hot-jet).* |
 | ENV-14 | Must | | Full sun, 1,120 W/m² at 47 °C (method 505.7, [as the US Army tests it](https://apps.dtic.mil/sti/trecms/pdf/AD1178528.pdf)), does no harm to a goggle that is switched off and has its eyepieces covered. One that runs there goes dark before a part gets warmer than it may be stored. |
 | ENV-15 | Should | | Once the goggle is warm, the glass before the eyes stays clear before a face wet with sweat, standing or walking, in air down to -5 °C, and before a dry one down to -40 °C. |
 | ENV-16 | Must | | Freezing rain (521.4): with 6 mm of ice on it nothing breaks, and it works again as soon as what its wearer carries has knocked the ice off. |
