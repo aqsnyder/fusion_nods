@@ -357,12 +357,12 @@
 	)
 	(text "H2"
 		(exclude_from_sim no)
-		(at 136.2525 97.345 0)
+		(at 136.2525 112.745 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right top)
 		)
 		(uuid "f407a9e5-54d7-5abd-89fd-907ba690cd5f")
 	)

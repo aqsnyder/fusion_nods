@@ -20,6 +20,7 @@
     "- The clock, frame sync and line sync come from board A, so both cameras expose at the same instant.",
     "- Requirements and open questions: LL-1, LL-5, docs/low-light.md, docs/boards.md, hw/sensor-board/README.md."
   ],
+  "architecture": "architecture/sensor-board_architecture.py",
   "sheets": {
     "Image sensor and flex": "sensor signals, sync and address straps, the flex to board A",
     "Sensor supplies": "supply pins of the sensor and their decoupling",

@@ -1,0 +1,33 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before an order".
+
+[[finding]]
+title = "Lay a real sensor on a bare board before one is soldered"
+severity = "med"
+tag = "Assembly"
+summary = "U1's 118 lands agree with Sony's drawing (Q-50), but no sensor has lain on them yet, and it is the dearest part of this board."
+action = "Order one board without parts and compare lands, pin 1 and the way up of the picture."
+refs = ["U1"]
+
+[[finding]]
+title = "U1's room in the camera cell is 3.2 mm"
+severity = "med"
+tag = "Mechanical"
+summary = "The 3D bodies of U1, U3 and U4 are plain blocks. By its data sheet U1 is 2.62 +-0.2 mm high."
+action = "Measure the height on the first part and compare it with the cell in the model."
+refs = ["U1", "U3", "U4"]
+
+[[finding]]
+title = "U3 and U4 are drawn from TI's data sheets, not compared with TI's own files"
+severity = "low"
+tag = "Library"
+summary = "U2 was compared on 2026-12-22 and agrees. The results of all boards stand in hw/lib/CHECKED.md."
+action = "Compare pads and pin numbers of both with hw/vendorcheck.py."
+refs = ["U3", "U4"]
+
+[[finding]]
+title = "Finish and colour are proposals"
+severity = "low"
+tag = "Fab"
+summary = "fab-rules.toml asks for ENIG and a matte black mask, so that the board throws no light back at the sensor."
+action = "Confirm both when the order is made."
+refs = ["U1"]

@@ -23,7 +23,7 @@ Placeholder models: D1 (150060GS75000): a green LED, about 3.0 V at 2 mA; J2 (20
 | Short circuit in the cable | lowest at `VIN` from 0.025 s | 5.13 V | at least 5.05 | same | ✓ |
 | Short circuit in the cable | final value at `VPOD` | -112 fV | at most 0.5 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-26 08:56 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-26 10:20 UTC (the schematic changed since).
 
 ## On, a white picture, off
 
@@ -99,14 +99,14 @@ A transient run from 0 to 30 ms. Parameters: `tshort` = 20m.
 |  |  |
 |---|---|
 | Schematic | `screen-adapter.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `01a4c060e75e2b1d…` |
-| Schematic commit | `9dec3443f7b1`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `ba1eb8d65018e461…` |
+| Schematic commit | `e101e679bb22` |
 | Sidecar | `screen-adapter.spice.toml` |
 | Models checksum | `b94cfbb47e6bf939…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-26 10:20 UTC |
+| Run at | 2027-01-01 00:15 UTC |
 | Command | `kicad-spice run screen-adapter.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

@@ -212,6 +212,8 @@ class Tools:
                 out.append(f'<tr class="kind"><th colspan="2">{repo.KINDS[last]}</th><th>Limit</th><th></th></tr>')
             mark = "" if not repo.judged(s) else "✓" if s["passed"] else "<b>not met</b>"
             name = s["name"] + (f" ({s['also']})" if s.get("also") else "")
+            if s["kind"] == "loops":                         # on one line: without the capacitor's size, or what hangs on the chip's ball
+                name = re.sub(r"( at \w+ \w+),.*", r"\1", re.sub(r" \([^()]*\)$", "", name))
             limit = inline(s["limit"]) or ("" if repo.judged(s) else "none")
             out.append(f'<tr><td>{inline(name)}</td><td>{inline(s["result"])}</td><td>{limit}</td><td>{mark}</td></tr>')
         return "".join(out) + "</tbody></table>"
@@ -298,12 +300,14 @@ class Tools:
             out.append(self.figure(f'<img src="img/{to.name}" alt="Drawing {pdf.stem}">', f"{pdf.stem}, {names[pdf.stem][0].lower()}{names[pdf.stem][1:]}", "page" if out else "page first"))
         return "".join(out)
 
-    def assembly_drawings(self):
+    def board_drawings(self):
+        """For each board its architecture, then where every component goes."""
         out = []
         for folder, letter, name, _ in repo.BOARDS:
+            out.append(self.fig(f"hw/{folder}/architecture/{folder}_architecture.svg", f"{name}, architecture", cls="page" if out else "page first"))
             for svg in sorted((ROOT / f"hw/{folder}/assembly").glob("*.svg"), reverse=True):
                 side = svg.stem.rsplit("_", 1)[1]
-                out.append(self.fig(str(svg.relative_to(ROOT)), f"{name}, {side} side", cls="page" if out else "page first"))
+                out.append(self.fig(str(svg.relative_to(ROOT)), f"{name}, {side} side", cls="page"))
         return "".join(out)
 
     def gateware_blocks(self):
@@ -662,6 +666,8 @@ def main():
     (OUT / "first.pdf").unlink()
     size = PDF.stat().st_size / 1e6
     print(f"{PDF.relative_to(ROOT)}  {count} pages, {size:.1f} MB{', too large for many mailboxes (25 MB)' if size > 25 else ''}")
+    if shutil.which("fc-list") and not re.search("Arial Narrow|Liberation Sans Narrow", subprocess.run(["fc-list"], capture_output=True, text=True).stdout):
+        print("The boards' architecture drawings are set in Liberation Sans Narrow, which is not installed: some of their words now run into each other.")
 
 
 if __name__ == "__main__":

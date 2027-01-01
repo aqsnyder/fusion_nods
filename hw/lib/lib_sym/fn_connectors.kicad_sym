@@ -3309,7 +3309,7 @@
 		(symbol "Screen_1.03in_81pin_1_1"
 			(rectangle
 				(start -15.24 30.48)
-				(end 15.24 -30.48)
+				(end 15.24 -35.56)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -4342,7 +4342,7 @@
 				)
 			)
 			(pin passive line
-				(at -8.89 -33.02 90)
+				(at -8.89 -38.1 90)
 				(length 2.54)
 				(name "VSS"
 					(effects
@@ -4360,7 +4360,7 @@
 				)
 			)
 			(pin passive line
-				(at -8.89 -33.02 90)
+				(at -8.89 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "VSS"
@@ -4379,7 +4379,7 @@
 				)
 			)
 			(pin passive line
-				(at -8.89 -33.02 90)
+				(at -8.89 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "VSS"
@@ -4398,7 +4398,7 @@
 				)
 			)
 			(pin passive line
-				(at -8.89 -33.02 90)
+				(at -8.89 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "VSS"
@@ -4417,7 +4417,7 @@
 				)
 			)
 			(pin passive line
-				(at -6.35 -33.02 90)
+				(at -6.35 -38.1 90)
 				(length 2.54)
 				(name "AVSS"
 					(effects
@@ -4435,7 +4435,7 @@
 				)
 			)
 			(pin passive line
-				(at -6.35 -33.02 90)
+				(at -6.35 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "AVSS"
@@ -4454,7 +4454,7 @@
 				)
 			)
 			(pin passive line
-				(at -6.35 -33.02 90)
+				(at -6.35 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "AVSS"
@@ -4473,7 +4473,7 @@
 				)
 			)
 			(pin passive line
-				(at -6.35 -33.02 90)
+				(at -6.35 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "AVSS"
@@ -4492,7 +4492,7 @@
 				)
 			)
 			(pin passive line
-				(at -6.35 -33.02 90)
+				(at -6.35 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "AVSS"
@@ -4511,7 +4511,7 @@
 				)
 			)
 			(pin passive line
-				(at -3.81 -33.02 90)
+				(at -3.81 -38.1 90)
 				(length 2.54)
 				(name "OVSS"
 					(effects
@@ -4529,7 +4529,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(name "MVSS"
 					(effects
@@ -4547,7 +4547,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4566,7 +4566,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4585,7 +4585,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4604,7 +4604,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4623,7 +4623,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4642,7 +4642,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4661,7 +4661,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4680,7 +4680,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4699,7 +4699,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4718,7 +4718,7 @@
 				)
 			)
 			(pin passive line
-				(at -1.27 -33.02 90)
+				(at -1.27 -38.1 90)
 				(length 2.54)
 				(hide yes)
 				(name "MVSS"
@@ -4737,7 +4737,7 @@
 				)
 			)
 			(pin passive line
-				(at 1.27 -33.02 90)
+				(at 1.27 -38.1 90)
 				(length 2.54)
 				(name "OTP_PWR"
 					(effects
@@ -4755,7 +4755,7 @@
 				)
 			)
 			(pin passive line
-				(at 3.81 -33.02 90)
+				(at 3.81 -38.1 90)
 				(length 2.54)
 				(name "EN_EXT_VDD"
 					(effects
@@ -4773,7 +4773,7 @@
 				)
 			)
 			(pin passive line
-				(at 6.35 -33.02 90)
+				(at 6.35 -38.1 90)
 				(length 2.54)
 				(name "EN_AOI"
 					(effects
@@ -4791,7 +4791,7 @@
 				)
 			)
 			(pin passive line
-				(at 8.89 -33.02 90)
+				(at 8.89 -38.1 90)
 				(length 2.54)
 				(name "IF_SEL"
 					(effects

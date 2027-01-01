@@ -3797,23 +3797,23 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 172.72) (xy 289.56 172.72)
+			(xy 284.48 78.74) (xy 289.56 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b641b1a8-2398-5df7-8309-0de8ce5dfbdd")
+		(uuid "24aa17e5-badb-598d-87a2-ffcc1aab3346")
 	)
 	(wire
 		(pts
-			(xy 279.4 78.74) (xy 289.56 78.74)
+			(xy 284.48 172.72) (xy 289.56 172.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "298b99d3-6e5a-5906-86ca-299a503cbc42")
+		(uuid "5ceb2e2a-6a67-52f9-95fb-77ab01387913")
 	)
 	(wire
 		(pts
@@ -4738,16 +4738,16 @@
 	)
 	(global_label "HOST_RESET_N"
 		(shape input)
-		(at 279.4 78.74 180)
+		(at 284.48 78.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "1d226910-f6f5-58cc-b817-2b33cd46d822")
+		(uuid "3446ba3a-edb0-5c0b-8a00-703e2a361516")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 279.4 78.74 180)
+			(at 284.48 78.74 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4807,16 +4807,16 @@
 	)
 	(global_label "HOST_SYNC_DIR"
 		(shape input)
-		(at 274.32 172.72 180)
+		(at 284.48 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "de4c57ea-e440-5ed4-8a2d-a02cd520bccf")
+		(uuid "a677b6d1-6827-5657-b9b7-5e1cd2439f9c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 274.32 172.72 180)
+			(at 284.48 172.72 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

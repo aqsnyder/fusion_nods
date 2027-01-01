@@ -65,8 +65,8 @@ def connector_sheet(page):
         p = g.pin(j, str(n))
         dx = -1 if n % 2 else 1
         if n in X.KIT_GND:
-            g.w(p, (p[0] + dx, p[1]))
-            g.gnd((p[0] + dx, p[1]))
+            g.w(p, (p[0] + 4 * dx, p[1]))
+            g.gl('GND', (p[0] + 4 * dx, p[1]), 'left' if dx < 0 else 'right', 'passive')
             continue
         if n in X.KIT_NC:
             g.nc(p)
@@ -92,8 +92,8 @@ def connector_sheet(page):
         x, y = g.pin(j, str(n))
         net = X.POD[n]
         if net == 'GND':
-            g.w((x, y), (x - 3, y))
-            g.sh.power('GND', pt((x - 3, y)), 'left')
+            g.w((x, y), (x - 5, y))
+            g.gl('GND', (x - 5, y), 'left', 'passive')
         elif net == 'VPOD':
             g.w((x, y), (x - 6, y))
             vs.append((x - 6, y))
@@ -129,8 +129,8 @@ def connector_sheet(page):
         for k, net in X.WIRE[ref].items():
             x, y1 = g.pin(h, str(k))
             if net == 'GND':
-                g.w((x, y1), (x - 3, y1))
-                g.sh.power('GND', pt((x - 3, y1)), 'left')
+                g.w((x, y1), (52, y1))
+                g.gl('GND', (52, y1), 'left', 'passive')
             else:
                 g.w((x, y1), (52, y1))
                 g.gl(net, (52, y1), 'left', 'bidirectional' if ref == 'J5' else 'output')
@@ -177,7 +177,7 @@ def supply_sheet(page):
     h = g.put('J3', 16, 30, mirror='y', fields='above')
     a, b, c = (g.pin(h, k) for k in '123')
     g.w(a, (a[0] + 2, a[1]))
-    g.sh.power('GND', pt((a[0] + 2, a[1])), 'right')
+    g.gl('GND', (a[0] + 2, a[1]), 'right', 'passive')
     g.w(c, (c[0] + 2, c[1]), (c[0] + 2, c[1] + 1))
     g.gnd((c[0] + 2, c[1] + 1))
     jp = g.put('JP1', 34, 30, fields='above')
@@ -292,7 +292,7 @@ def front_pages():
         'written_by': 'hw/screen-adapter/gen/gen_sch.py',
         'comment': 'Rev 0.1 draft: drawn, placed and routed by script, not ordered.',
         'status': 'DRAFT', 'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/screen-adapter_architecture.py',
         'sheets': {'Kit and screen cable': 'Samtec QTE to the kit, I-PEX to the pod cable, the slow lines by wire',
                    'Screen supply': 'source select, electronic fuse, on and off, 1.8 V'},
         'ordering': ORDERING,

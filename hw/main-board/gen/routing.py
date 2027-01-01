@@ -131,6 +131,15 @@ def pad_list(bd):
             mask = ALL if p.HasHole() else side
             if not hole and not p.IsOnLayer(F) and not p.IsOnLayer(B):
                 continue                                          # paste only
+            if ref in Y.QUIET and round(p.GetOrientation().AsDegrees()) % 90:      # as six round pieces: its box would be far too large
+                a = math.radians(p.GetOrientation().AsDegrees())
+                w, h = mm(p.GetSize().x) / 2, mm(p.GetSize().y) / 2
+                k = 0.5 * h                                       # radius of its corners
+                for u, v, r in [(s * (w - k), t * (h - k), k) for s in (-1, 1) for t in (-1, 1)] + [(s * (w - h), 0, h) for s in (-1, 1)]:
+                    x, y = (box[0] + box[2]) / 2 + u * math.cos(a) + v * math.sin(a), (box[1] + box[3]) / 2 - u * math.sin(a) + v * math.cos(a)
+                    r += 0.007
+                    out.append((ref, p.GetNumber(), p.GetNetname(), mask, (x - r, y - r, x + r, y + r), True, 0))
+                continue
             out.append((ref, p.GetNumber(), p.GetNetname(), mask, box, p.GetShape() == pcbnew.PAD_SHAPE_CIRCLE, hole))
     return out
 
@@ -218,8 +227,14 @@ def connector_end(bd, sp, name, ref, pins):
 # copper kept for the FPGA's core supply on the lower supply layer, from its converter to its balls. The notch lets +1V8 reach
 # a ball in the middle.
 # And for +3V3 along the board's rear edge, from its converter to the thermal core's switch, which carries 1.03 A.
+# On the upper one for +1V1 along the front edge and down to the memory, 0.8 A without a hole in its way: when the router had the choice, all of it
+# went through three single vias and lost 40 mV. And for the battery's 2.2 A, from its connector to the multiplexer U13.
 BAND = (('+0V95', 1, 6.9, -1.9, 14.6, 2.2), ('+0V95', 1, -0.4, 0.25, 6.9, 2.2), ('+0V95', 1, -0.4, -1.9, 2.7, 0.25),
-        ('+3V3', 1, 10.6, 9.7, 40.5, 11.6), ('+3V3', 1, 10.6, 8.2, 13.6, 9.7), ('+3V3', 1, 37.2, 5.8, 40.5, 9.7))
+        ('+3V3', 1, 10.6, 9.7, 40.5, 11.6), ('+3V3', 1, 10.6, 8.2, 13.6, 9.7), ('+3V3', 1, 37.2, 5.8, 40.5, 9.7),
+        ('+1V1', 0, -9.0, -11.85, 17.9, -9.9), ('+1V1', 0, -9.0, -9.9, -5.0, -4.8), ('VBAT', 0, 27.4, -3.2, 34.6, -0.6))
+# room beside a pair that no other line may take, or its two lines can't part afterwards (widen.py): pair, number in SIG, where it will lie then.
+# A line of the left camera ran close beside each of these two, and 6 mm of both stayed at 85 ohm.
+ROOM = (('CSI_L_D0', 3, -20.9, 11.345, -15.1, 11.69), ('DSI_L2_2', 1, -17.3, 7.4, -9.9, 7.665))
 EXTRA = {'U7': 8, 'U10': 5}                                 # more vias at the output pins of the converters, 3 unless named here
 # drawn by hand, as short and wide as there is room: from the thermal core's switch to its bead. (net, layer, points, width, pads that it joins)
 WIRES = (('3V3_CORE_SW', 0, ((9.55, 8.1), (9.95, 7.98), (12.65, 7.98), (13.25, 8.6)), 0.4, ('FB1.1', 'U17.6')),)
@@ -300,6 +315,15 @@ def build(work):
     for net, k, pts, w, _ in WIRES:
         line(net, k, list(pts), w)
     escaped = {}
+    at_ball = {num: net for ref, num, net, *_ in pads if ref == 'U1'}
+    for ref, (ball, way) in Y.QUIET.items():
+        if not isinstance(way, str):                              # the ground vias that the FPGA's quiet supplies have of their own
+            x, y = (round(q, 3) for q in bd.pad_at(ref + '.2'))
+            assert sp.via_ok('GND', x, y), 'no room for the ground via of ' + ref
+            via('GND', x, y)
+        if at_ball[ball] not in PLANES:                           # and one in the ball where the supply is no plane, so that the part below is joined to it
+            escaped['U1', ball] = tuple(round(q, 3) for q in bd.pad_at('U1.' + ball))
+            via(at_ball[ball], *escaped['U1', ball])
     closed = tuple((at[0] - 3.7, at[1] - 4.2, at[0] + 5.7, at[1] - 1.9) for at in (P.POD_L, P.POD_R))     # the way out of J4 and J5
     for ref, num, net, mask, box, rnd, hole in pads:            # pins that the supply vias would wall in
         if '%s.%s' % (ref, num) in ESCAPE:
@@ -359,7 +383,7 @@ def build(work):
 
     # ---- a via for every pad of a supply
     bare = []
-    supply = [(net,) + q for net in PLANES for q in where.get(net, ()) if not q[5]]
+    supply = [(net,) + q for net in PLANES for q in where.get(net, ()) if not q[5] and q[0] not in Y.QUIET]      # those stand on vias
     size = lambda q: (q[4][2] - q[4][0]) * (q[4][3] - q[4][1])
     supply.sort(key=lambda q: (not q[5], -(size(q) > 0.8), q[1][0] == 'C', size(q)))          # balls first, then big pads and pins
     for net, ref, num, mask, box, rnd, hole in supply:
@@ -415,6 +439,7 @@ def build(work):
             continue
         lines.append('net %s %d 1' % (net, net in WIDES))
         by_hand = {pad: joined[0] for n, _, _, _, joined in WIRES if n == net for pad in joined}
+        by_hand.update({ref + '.1': 'U1.' + ball for ref, (ball, _) in Y.QUIET.items()})
         ends_of = [by_hand.get('%s.%s' % q[:2], '%s.%s' % q[:2]) for q in got]
         whole = list(dict.fromkeys(ends_of))                     # pads with one number are joined already
         for g, (ref, num, mask, box, rnd, hole) in ((whole.index(e), q) for e, q in zip(ends_of, got)):
@@ -453,6 +478,7 @@ def build(work):
             lines.append('circ %s %d %g %.4f %.4f %.4f' % (n, mask, clr, x0, y0, r))
         else:
             lines.append('rect %s %d %g %.4f %.4f %.4f %.4f' % (n, mask, clr, x0, y0, x1, y1))
+    lines += ['rect %s %d 0.2 %g %g %g %g' % ((net, 1 << k) + tuple(box)) for net, k, *box in ROOM]
     lines += ['hole %s %.4f %.4f' % v for v in vias]
     last = os.path.join(work, 'power.out')                       # after a small change: no line changes layer where a supply passed in the last run
     if os.path.exists(last):
@@ -673,8 +699,13 @@ def inside(poly, x, y):
     return c
 
 
+# printed beside the plugs that could be mixed up: the wearer's left and right
+PLUGS = {'J4': 'SCREEN L', 'J5': 'SCREEN R', 'J6': 'CAM L', 'J7': 'CAM R', 'J8': 'CORE'}
+
+
 def names(bd):
-    """Puts each reference on the silkscreen where it is clear of pads, lines and other names; one without room goes.
+    """Puts the board's name on its left end, a word beside each of PLUGS where it can be read with the parts on, and
+    each reference on the silkscreen where it is clear of pads, lines and other names; one without room goes.
     On F.Fab and B.Fab, from which the fab package draws for the assembler, the names stand alone: the values would cover them."""
     for fp in bd.b.GetFootprints():
         fp.Value().SetVisible(False)
@@ -685,9 +716,16 @@ def names(bd):
             t.SetTextSize(pcbnew.VECTOR2I_MM(0.4, 0.4))
             t.SetTextThickness(pcbnew.FromMM(0.06))
             t.SetVisible(True)
+    for g in [g for g in bd.b.GetDrawings() if g.GetClass() == 'PCB_TEXT']:
+        bd.b.Delete(g)
+
+    bd.text('BOARD A', -44.0, 0.5, pcbnew.F_SilkS, rot=90)
+    bd.text('REV ${REVISION}', -42.4, 0.5, pcbnew.F_SilkS, rot=90)
     taken = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}
+    bodies = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}
     texts = []
     for fp in bd.b.GetFootprints():
+        bodies[pcbnew.B_SilkS if fp.GetLayer() == B else pcbnew.F_SilkS].append(frame(fp.GetCourtyard(fp.GetLayer()).BBox()))
         for p in fp.Pads():
             for l, cu in ((pcbnew.F_SilkS, F), (pcbnew.B_SilkS, B)):
                 if p.IsOnLayer(cu) or p.HasHole():
@@ -701,6 +739,7 @@ def names(bd):
                     taken[g.GetLayer()].append(b)
         t = fp.Reference()
         if t.IsVisible() and t.GetLayer() in taken:
+            t.SetTextSize(pcbnew.VECTOR2I_MM(*L.LETTERS))
             texts.append((fp, t))
     for g in bd.b.GetDrawings():
         if g.GetLayer() in taken:
@@ -709,7 +748,8 @@ def names(bd):
     poly = Y.outline_poly()
     gone = []
 
-    for fp, t in texts:
+    def put(fp, t, not_on, reach=1.4):
+        """Moves the text to the nearest free place, reach mm round the part at most. False if there is none."""
         best = None
         x0, y0, x1, y1 = frame(fp.GetCourtyard(fp.GetLayer()).BBox())
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -719,13 +759,13 @@ def names(bd):
             px, py = mm(t.GetPosition().x) - L.ORIGIN[0], mm(t.GetPosition().y) - L.ORIGIN[1]
             hw, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
             ox, oy = (b[0] + b[2]) / 2 - px, (b[1] + b[3]) / 2 - py
-            for i in range(int((x1 - x0) / 0.2) + 15):
-                for j in range(int((y1 - y0) / 0.2) + 15):
-                    x, y = x0 - 1.4 + i * 0.2, y0 - 1.4 + j * 0.2
+            for i in range(int((x1 - x0) / 0.2) + 1 + round(reach / 0.1)):
+                for j in range(int((y1 - y0) / 0.2) + 1 + round(reach / 0.1)):
+                    x, y = x0 - reach + i * 0.2, y0 - reach + j * 0.2
                     cost = max(abs(x - cx) - (x1 - x0) / 2, 0) + max(abs(y - cy) - (y1 - y0) / 2, 0) + 0.1 * math.hypot(x - cx, y - cy) + turn / 400
                     if best and cost >= best[0]:
                         continue
-                    if any(q[0] < x + hw + 0.12 and q[2] > x - hw - 0.12 and q[1] < y + hh + 0.12 and q[3] > y - hh - 0.12 for q in taken[t.GetLayer()]):
+                    if any(q[0] < x + hw + 0.12 and q[2] > x - hw - 0.12 and q[1] < y + hh + 0.12 and q[3] > y - hh - 0.12 for q in not_on):
                         continue
                     if not all(inside(poly, x + sx * (hw + 0.3), y + sy * (hh + 0.3)) for sx in (-1, 1) for sy in (-1, 1)):
                         continue
@@ -734,7 +774,14 @@ def names(bd):
             t.SetTextAngle(pcbnew.EDA_ANGLE(best[1], pcbnew.DEGREES_T))
             t.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(best[2] + L.ORIGIN[0]), pcbnew.FromMM(best[3] + L.ORIGIN[1])))
             taken[t.GetLayer()].append(best[4])
-        else:
+        return bool(best)
+
+    for ref, name in PLUGS.items():
+        fp = bd.b.FindFootprintByReference(ref)
+        l = pcbnew.B_SilkS if fp.GetLayer() == B else pcbnew.F_SilkS
+        assert put(fp, bd.text(name, 0, 0, l), taken[l] + bodies[l], 6.0), name
+    for fp, t in texts:
+        if not put(fp, t, taken[t.GetLayer()]):
             t.SetVisible(False)
             gone.append(t.GetText())
     print('no room on the silkscreen for the names of: ' + (' '.join(gone) or 'none'))

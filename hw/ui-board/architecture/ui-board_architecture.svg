@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380mm" height="252mm" viewBox="0 0 380 252" font-family="'Arial Narrow', 'Liberation Sans Narrow', 'Nimbus Sans Narrow', 'DejaVu Sans Condensed', Arial, sans-serif">
+<title>Architecture</title>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="1.5" height="1.5" patternTransform="rotate(45)"><rect width="1.5" height="1.5" fill="#F3F4F3"/><path d="M0 0 v1.5" stroke="#CDD2CF" stroke-width="0.4"/></pattern></defs>
+<g id="regions">
+<rect x="4" y="4" width="56" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="6" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">FLAT CABLE</text>
+<rect x="320" y="4" width="56" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="322" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">LIGHT CABLE</text>
+<rect x="66" y="4" width="248" height="62" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">FLOOD LIGHT</text>
+<rect x="66" y="70" width="248" height="62" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="74.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">SPOT LIGHT</text>
+<rect x="66" y="136" width="248" height="64" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="140.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">BUTTONS AND SUPPLY</text>
+</g>
+<g id="lines">
+<path d="M54 68 L97 68" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 49.4 L102.235 49.4" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 49.4 L101.924 50.222 L101.924 48.578 Z" fill="#000084"/>
+<path d="M97 68 L97 54.6 L102.235 54.6" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 54.6 L101.924 55.422 L101.924 53.778 Z" fill="#000084"/>
+<path d="M54 28 L102.235 28" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 28 L101.924 28.822 L101.924 27.178 Z" fill="#000084"/>
+<path d="M150 52 L159 52 L159 42.8 L166.235 42.8" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M168 42.8 L165.924 43.622 L165.924 41.978 Z" fill="#000084"/>
+<path d="M150 28 L159 28 L159 37.2 L166.082 37.2" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M168 37.2 L165.744 38.107 L165.744 36.293 Z" fill="#CC6600"/>
+<path d="M210 40 L226.082 40" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M228 40 L225.744 40.907 L225.744 39.093 Z" fill="#CC6600"/>
+<path d="M259 25.1 L259 26.501" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M259 29 L257.77 26.06 L260.23 26.06 Z" fill="#C20000"/>
+<path d="M290 36 L323.501 36" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 36 L323.06 37.23 L323.06 34.77 Z" fill="#C20000"/>
+<path d="M326 45 L291.964 45" fill="none" stroke="#C20000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M290 45 L292.31 44.068 L292.31 45.932 Z" fill="#C20000"/>
+<path d="M302 45 L302 49.2" fill="none" stroke="#C20000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 86.6 L102.235 86.6" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 86.6 L101.924 87.422 L101.924 85.778 Z" fill="#000084"/>
+<path d="M97 68 L97 81.4 L102.235 81.4" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 81.4 L101.924 82.222 L101.924 80.578 Z" fill="#000084"/>
+<path d="M54 108 L102.235 108" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 108 L101.924 108.822 L101.924 107.178 Z" fill="#000084"/>
+<path d="M150 84 L159 84 L159 93.2 L166.235 93.2" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M168 93.2 L165.924 94.022 L165.924 92.378 Z" fill="#000084"/>
+<path d="M150 108 L159 108 L159 98.8 L166.082 98.8" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M168 98.8 L165.744 99.707 L165.744 97.893 Z" fill="#CC6600"/>
+<path d="M210 96 L226.082 96" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M228 96 L225.744 96.907 L225.744 95.093 Z" fill="#CC6600"/>
+<path d="M259 81.1 L259 82.501" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M259 85 L257.77 82.06 L260.23 82.06 Z" fill="#C20000"/>
+<path d="M290 92 L323.501 92" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 92 L323.06 93.23 L323.06 90.77 Z" fill="#C20000"/>
+<path d="M326 101 L291.964 101" fill="none" stroke="#C20000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M290 101 L292.31 100.067 L292.31 101.933 Z" fill="#C20000"/>
+<path d="M302 101 L302 105.2" fill="none" stroke="#C20000" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M104 150 L55.765 150" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 150 L56.076 149.178 L56.076 150.822 Z" fill="#000084"/>
+<path d="M104 158 L55.765 158" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 158 L56.076 157.178 L56.076 158.822 Z" fill="#000084"/>
+<path d="M104 166 L55.765 166" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 166 L56.076 165.178 L56.076 166.822 Z" fill="#000084"/>
+<path d="M54 176 L78.804 176" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M89.196 176 L111.036 176" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 183 L79.981 183" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 190 L55.918 190" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 190 L56.256 189.093 L56.256 190.907 Z" fill="#CC6600"/>
+<path d="M156 180.1 L156 190" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M302 53.8 v1.6 M300.4 55.4 h3.2 M301 56.3 h2 M301.6 57.2 h0.8" stroke="#008400" stroke-width="0.45" fill="none"/>
+<path d="M302 109.8 v1.6 M300.4 111.4 h3.2 M301 112.3 h2 M301.6 113.2 h0.8" stroke="#008400" stroke-width="0.45" fill="none"/>
+</g>
+<g id="blocks">
+<rect x="10" y="16" width="44" height="180" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="11.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">To board A</text>
+<text x="11.6" y="22.996" font-size="2.6" fill="#39453F">J1: Hirose FH12,</text>
+<text x="11.6" y="26.196" font-size="2.6" fill="#39453F">20 way, 0.5 mm</text>
+<circle cx="51.1" cy="18.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="51.1" y="19.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="52.8" y="68.936" font-size="2.6" fill="#16201C" text-anchor="end">ILLUM_ARM</text>
+<text x="52.8" y="50.336" font-size="2.6" fill="#16201C" text-anchor="end">FLOOD_STROBE</text>
+<text x="52.8" y="28.936" font-size="2.6" fill="#16201C" text-anchor="end">FLOOD_LEVEL</text>
+<text x="52.8" y="87.536" font-size="2.6" fill="#16201C" text-anchor="end">SPOT_STROBE</text>
+<text x="52.8" y="108.936" font-size="2.6" fill="#16201C" text-anchor="end">SPOT_LEVEL</text>
+<text x="52.8" y="150.936" font-size="2.6" fill="#16201C" text-anchor="end">BTN1</text>
+<text x="52.8" y="158.936" font-size="2.6" fill="#16201C" text-anchor="end">BTN2</text>
+<text x="52.8" y="166.936" font-size="2.6" fill="#16201C" text-anchor="end">BTN3</text>
+<text x="52.8" y="176.936" font-size="2.6" fill="#16201C" text-anchor="end">VBAT_IN</text>
+<text x="52.8" y="183.936" font-size="2.6" fill="#16201C" text-anchor="end">+3V3</text>
+<text x="52.8" y="190.936" font-size="2.6" fill="#16201C" text-anchor="end">LED_TEMP</text>
+<rect x="326" y="16" width="44" height="180" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="327.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">To the LEDs</text>
+<text x="327.6" y="22.996" font-size="2.6" fill="#39453F">J2: Molex Pico-EZmate,</text>
+<text x="327.6" y="26.196" font-size="2.6" fill="#39453F">6 way</text>
+<circle cx="367.1" cy="18.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="367.1" y="19.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<text x="327.2" y="36.936" font-size="2.6" fill="#16201C">Flood anode</text>
+<text x="327.2" y="45.936" font-size="2.6" fill="#16201C">Flood cathode</text>
+<text x="327.2" y="92.936" font-size="2.6" fill="#16201C">Spot anode</text>
+<text x="327.2" y="101.936" font-size="2.6" fill="#16201C">Spot cathode</text>
+<text x="327.2" y="190.936" font-size="2.6" fill="#16201C">Thermistor</text>
+<rect x="104" y="46" width="46" height="12" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="105.6" y="49.796" font-size="3.2" fill="#16201C" font-weight="bold">Arm and strobe</text>
+<text x="105.6" y="52.996" font-size="2.6" fill="#39453F">U3 74LV1T08: both high,</text>
+<text x="105.6" y="56.196" font-size="2.6" fill="#39453F">or no light</text>
+<rect x="104" y="22" width="46" height="12" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="105.6" y="25.796" font-size="3.2" fill="#16201C" font-weight="bold">Level</text>
+<text x="105.6" y="28.996" font-size="2.6" fill="#39453F">A filter makes a voltage</text>
+<text x="105.6" y="32.196" font-size="2.6" fill="#39453F">of the 50 kHz pulses</text>
+<circle cx="147.1" cy="24.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="147.1" y="25.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<rect x="168" y="34" width="42" height="12" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="169.6" y="37.796" font-size="3.2" fill="#16201C" font-weight="bold">Switch</text>
+<text x="169.6" y="40.996" font-size="2.6" fill="#39453F">U5 74LVC1G3157:</text>
+<text x="169.6" y="44.196" font-size="2.6" fill="#39453F">the level, or 0 V</text>
+<rect x="228" y="29" width="62" height="22" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="229.6" y="32.796" font-size="3.2" fill="#16201C" font-weight="bold">Flood driver</text>
+<text x="229.6" y="35.996" font-size="2.6" fill="#39453F">U1 TPS92200D1, L1 2.2 uH: two LEDs in series,</text>
+<text x="229.6" y="39.196" font-size="2.6" fill="#39453F">0.90 A, held by R25</text>
+<rect x="254.036" y="20.9" width="9.928" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="259" y="23.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+BATT</text>
+<rect x="298.345" y="49.2" width="7.31" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="302" y="52.436" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">R25</text>
+<rect x="104" y="78" width="46" height="12" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="105.6" y="81.796" font-size="3.2" fill="#16201C" font-weight="bold">Arm and strobe</text>
+<text x="105.6" y="84.996" font-size="2.6" fill="#39453F">U4 74LV1T08: both high,</text>
+<text x="105.6" y="88.196" font-size="2.6" fill="#39453F">or no light</text>
+<rect x="104" y="102" width="46" height="12" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="105.6" y="105.796" font-size="3.2" fill="#16201C" font-weight="bold">Level</text>
+<text x="105.6" y="108.996" font-size="2.6" fill="#39453F">A filter makes a voltage</text>
+<text x="105.6" y="112.196" font-size="2.6" fill="#39453F">of the 50 kHz pulses</text>
+<circle cx="147.1" cy="104.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="147.1" y="105.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<rect x="168" y="90" width="42" height="12" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="169.6" y="93.796" font-size="3.2" fill="#16201C" font-weight="bold">Switch</text>
+<text x="169.6" y="96.996" font-size="2.6" fill="#39453F">U6 74LVC1G3157:</text>
+<text x="169.6" y="100.196" font-size="2.6" fill="#39453F">the level, or 0 V</text>
+<rect x="228" y="85" width="62" height="22" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="229.6" y="88.796" font-size="3.2" fill="#16201C" font-weight="bold">Spot driver</text>
+<text x="229.6" y="91.996" font-size="2.6" fill="#39453F">U2 TPS92200D1, L2 2.2 uH: one LED,</text>
+<text x="229.6" y="95.196" font-size="2.6" fill="#39453F">0.90 A, held by R35</text>
+<rect x="254.036" y="76.9" width="9.928" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="259" y="79.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+BATT</text>
+<rect x="298.345" y="105.2" width="7.31" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="302" y="108.436" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">R35</text>
+<rect x="104" y="146" width="106" height="24" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="105.6" y="149.796" font-size="3.2" fill="#16201C" font-weight="bold">Three buttons</text>
+<text x="105.6" y="152.996" font-size="2.6" fill="#39453F">SW1 front, SW2 rear, SW3 lower: Alps SKQG, 2.55 N, low when pressed.</text>
+<text x="105.6" y="156.196" font-size="2.6" fill="#39453F">Each has 10 k to 3.3 V, then 1 k and a capacitor</text>
+<rect x="78.804" y="173.7" width="10.391" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="84" y="176.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">F1, 3 A</text>
+<rect x="111.036" y="173.9" width="9.928" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="116" y="176.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+BATT</text>
+<rect x="79.981" y="180.9" width="8.039" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="84" y="183.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+3V3</text>
+<rect x="151.981" y="175.9" width="8.039" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="156" y="178.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+3V3</text>
+</g>
+<g id="labels">
+<text x="219" y="38.69" font-size="2.6" fill="#16201C" text-anchor="middle">DIM</text>
+<circle cx="302" cy="45" r="0.82" fill="#C20000"/>
+<circle cx="97" cy="68" r="0.742" fill="#000084"/>
+<text x="219" y="94.69" font-size="2.6" fill="#16201C" text-anchor="middle">DIM</text>
+<circle cx="302" cy="101" r="0.82" fill="#C20000"/>
+<text x="240" y="188.69" font-size="2.6" fill="#16201C" text-anchor="middle">10 k beside the flood LEDs, against R2, 10 k</text>
+<text x="157.11" y="185.986" font-size="2.6" fill="#16201C">R2</text>
+<circle cx="156" cy="190" r="0.802" fill="#CC6600"/>
+</g>
+<g id="legend-notes-tables">
+<text x="122" y="210" font-size="3.2" fill="#4F3B00" font-weight="bold" letter-spacing="0.25">FOOTNOTES</text>
+<circle cx="123.9" cy="214.6" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="215.536" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="127.6" y="215.55" font-size="2.6" fill="#16201C">Supply and ground are symmetrical: a cable fitted the wrong way round</text>
+<text x="127.6" y="218.8" font-size="2.6" fill="#16201C">shorts nothing.</text>
+<circle cx="123.9" cy="222.25" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="223.186" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<text x="127.6" y="223.2" font-size="2.6" fill="#16201C">Never plug an LED in live: the output then stands at the battery's voltage.</text>
+<circle cx="123.9" cy="226.65" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="227.586" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<text x="127.6" y="227.6" font-size="2.6" fill="#16201C">Duty of 46 to 84.5 % is 5 to 100 % of the light. Shorten the strobe for less.</text>
+<rect x="4" y="207" width="112" height="43.1" rx="1" fill="none" stroke="#B5BDB8" stroke-width="0.25"/>
+<path d="M5.6 217.25 L12.101 217.25" stroke="#C20000" stroke-width="0.8" fill="none"/>
+<path d="M14.6 217.25 L11.66 216.02 L11.66 218.48 Z" fill="#C20000"/>
+<text x="16.4" y="216.686" font-size="2.6" fill="#16201C">Power: a supply rail, with its name and</text>
+<text x="16.4" y="219.686" font-size="2.6" fill="#16201C">voltage</text>
+<path d="M5.6 223.2 L12.636 223.2" stroke="#C20000" stroke-width="0.45" fill="none"/>
+<path d="M14.6 223.2 L12.29 222.268 L12.29 224.133 Z" fill="#C20000"/>
+<text x="16.4" y="224.136" font-size="2.6" fill="#16201C">Power: a local rail, switched or filtered</text>
+<path d="M5.6 229.15 L12.682 229.15" stroke="#CC6600" stroke-width="0.42" fill="none"/>
+<path d="M14.6 229.15 L12.344 228.243 L12.344 230.057 Z" fill="#CC6600"/>
+<text x="16.4" y="228.586" font-size="2.6" fill="#16201C">Analog: ADC inputs, references and sense</text>
+<text x="16.4" y="231.586" font-size="2.6" fill="#16201C">lines</text>
+<path d="M5.6 235.1 L12.835 235.1" stroke="#000084" stroke-width="0.32" fill="none"/>
+<path d="M14.6 235.1 L12.524 234.278 L12.524 235.922 Z" fill="#000084"/>
+<text x="16.4" y="236.036" font-size="2.6" fill="#16201C">Bus: a one-way enable, interrupt or GPIO</text>
+<path d="M5.6 239.7 h9 M10.1 239.7 v2.2" stroke="#444444" stroke-width="0.4" fill="none"/><circle cx="10.1" cy="239.7" r="0.8" fill="#444444"/>
+<text x="16.4" y="240.636" font-size="2.6" fill="#16201C">Dot: joined</text>
+<path d="M5.6 245.65 h6.6" stroke="#444444" stroke-width="0.4" fill="none"/><path d="M14.6 245.65 l-2.4 -1 v2 Z" fill="#444444"/>
+<text x="16.4" y="245.086" font-size="2.6" fill="#16201C">Head: the way power or a signal flows. No</text>
+<text x="16.4" y="248.086" font-size="2.6" fill="#16201C">head: a passive link</text>
+<rect x="63.5" y="214.1" width="8.2" height="3.6" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="73.9" y="216.836" font-size="2.6" fill="#16201C">Fitted block</text>
+<rect x="63.9" y="218.7" width="7.4" height="3.6" rx="1.8" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="73.9" y="221.436" font-size="2.6" fill="#16201C">Fuse or resistor in the line</text>
+<rect x="63.7" y="223.25" width="7.8" height="3.7" rx="1.85" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="67.6" y="226.036" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+BATT</text>
+<text x="73.9" y="226.036" font-size="2.6" fill="#16201C">Name in a pill: on that rail</text>
+<path d="M67.6 227.8 v1.6 M66 229.4 h3.2 M66.6 230.3 h2 M67.2 231.2 h0.8" stroke="#008400" stroke-width="0.45" fill="none"/>
+<text x="73.9" y="230.636" font-size="2.6" fill="#16201C">Ground</text>
+<circle cx="67.6" cy="234.3" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="67.6" y="235.236" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">n</text>
+<text x="73.9" y="235.236" font-size="2.6" fill="#16201C">Footnote</text>
+<rect x="63.5" y="237.1" width="8.2" height="3.6" rx="1" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="73.9" y="239.836" font-size="2.6" fill="#16201C">Region: one function</text>
+<text x="5.6" y="211.3" font-size="3.2" fill="#16201C" font-weight="bold" letter-spacing="0.25">LEGEND</text>
+</g>
+</svg>

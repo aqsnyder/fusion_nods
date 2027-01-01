@@ -33,8 +33,8 @@ GROUNDS = ['VSS', 'AVSS', 'OVSS', 'MVSS']
 
 
 def screen():
-    top = 11 * 2.54
-    u = [M.rect(-15.24, top + 2.54, 15.24, -top - 2.54)]
+    top, foot = 11 * 2.54, -13 * 2.54                       # two rows more at the bottom: the lower pins' names stand upright
+    u = [M.rect(-15.24, top + 2.54, 15.24, foot - 2.54)]
     for i, p in enumerate(LEFT):
         if p:
             u += M.stack(p[1], -17.78, top - i * 2.54, 0, p[0], X.SCREEN[p[0]])
@@ -42,7 +42,7 @@ def screen():
         if p:
             u += M.stack(p[1], 17.78, top - i * 2.54, 180, p[0], X.SCREEN[p[0]])
     for i, g in enumerate(GROUNDS + STRAPS):
-        u += M.stack('passive', -8.89 + 2.54 * i, -top - 5.08, 90, g, X.SCREEN[g])
+        u += M.stack('passive', -8.89 + 2.54 * i, foot - 5.08, 90, g, X.SCREEN[g])
     return M.symbol('Screen_1.03in_81pin', 'J', 'Connector_FFC-FPC:JAE_FF0881SA1_2Rows-81Pins_P0.40mm_Horizontal',
                     'https://www.displaymodule.com/products/1-03-inch-micro-oled-display-2560x2560-with-mipi',
                     '1.03 inch 2560 x 2560 micro-OLED, 81 way 0.2 mm tail, by its connector JAE FF0881SA1 (bottom contact, '

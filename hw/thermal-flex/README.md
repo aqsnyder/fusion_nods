@@ -20,8 +20,11 @@ adapter's buffers: board A has the supply, and the FPGA bank it reaches is fixed
 | kicad-physics, [records](thermal-flex.physics) | While the core's shutter moves (1.03 A) its supply loses 34 mV here and the return 10 mV, which [the sum on board A](../main-board/README.md#the-thermal-cores-33-v) allows for. 69 °C at most in air of 60 °C. USB pair 92 Ω, except 5 mm where it fans out and passes vias |
 | kicad-spice, [records](thermal-flex.spice) | The two pull-up dividers give 1.83 V, and 1.70 to 1.90 V over supply and resistor tolerance (1.98 V allowed) |
 | kicad-assembly, [drawings](assembly) | One drawing and the pick list: 8 parts, 5 part numbers |
+| kicad-review, [notes](thermal-flex.review.toml) | Nothing grave. 4 notes on what a reviewer should look at, each at its part |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. No part was imported: J1's land and the tail follow Hirose's drawings ([list](../lib/CHECKED.md)) |
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/thermal-flex_architecture.svg)
 
 ## The tail (J2, for Hirose FH26W-39S-0.3SHW(60) on board A)
 

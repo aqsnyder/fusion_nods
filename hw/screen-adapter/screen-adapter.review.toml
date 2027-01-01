@@ -1,0 +1,25 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before it is ordered".
+
+[[finding]]
+title = "Hold the outline beside the kit's connector P3"
+severity = "med"
+tag = "Mechanical"
+summary = "That P3's odd pins look inwards, that 6 mm inwards are free and that the screw holes stand 29.65 mm apart was read off photographs in Efinix's guide."
+action = "Print the outline at full size and lay it on the kit with J1's place on the connector before ordering."
+refs = ["J1"]
+
+[[finding]]
+title = "J2 against I-PEX's drawing once more"
+severity = "low"
+tag = "Library"
+summary = "It is the same connector as on boards A and D, drawn from I-PEX's drawing."
+action = "Compare it together with board D's before the first of them is ordered."
+refs = ["J2"]
+
+[[finding]]
+title = "No cable until step 4 of the first start, no screen until step 6"
+severity = "med"
+tag = "Bring-up"
+summary = "U1 lets 5.36 V through at most, by simulation, so a supply set wrongly can't harm the screen board. The level of the kit's enable line has to be measured first."
+action = "Follow First power-up in README.md, with the bench supply at 5.3 V and limited to 0.2 A."
+refs = ["J3", "U1", "J2"]

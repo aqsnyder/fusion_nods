@@ -97,8 +97,8 @@ def boson_sheet(page):
     g.w((114, R), (114, R + 0.5))
     e = g.vert('R17', 114, R + 0.5)
     g.w(e, (114, a[1]))
-    g.w((110, a[1]), a)
-    g.gl('HOST_RESET_N', (110, a[1]), 'left', 'input')
+    g.w((112, a[1]), a)
+    g.gl('HOST_RESET_N', (112, a[1]), 'left', 'input')
     g.shunt('C19', 136, R)
     g.gnd(g.pin(u, '3'))
     g.w(y, (146, y[1]))
@@ -122,8 +122,8 @@ def boson_sheet(page):
     g.gl('BOSON_EXT_SYNC', (118, a[1]), 'left')
     g.w((121, a[1]), (121, a[1] + 1.5))
     g.gnd(g.vert('R23', 121, a[1] + 1.5))
-    g.w(d, (126, d[1]), (126, 68), (108, 68))
-    g.gl('HOST_SYNC_DIR', (108, 68), 'left', 'input')
+    g.w(d, (126, d[1]), (126, 68), (112, 68))
+    g.gl('HOST_SYNC_DIR', (112, 68), 'left', 'input')
     e = g.vert('R19', 114, 64.5)
     g.w(e, (114, 68))
     g.pwr('+1V8', (114, 64.5))
@@ -188,15 +188,15 @@ def host_sheet(page):
         u = g.put(ref, 38, cy, fields='bl')
         va = g.pin(u, 'VCCA')
         vb1, vb2 = g.pin(u, '24'), g.pin(u, '23')
-        R = va[1] - 2
+        R = va[1] - 3
         d = g.pin(u, 'DIR')
         g.w(d, (d[0] - 2, d[1]), (d[0] - 2, R), (va[0], R), va)
-        g.w((va[0], R), (vb2[0] + 13, R))
+        g.w((va[0], R), (vb2[0] + 14.5, R))
         g.w(vb1, (vb1[0], R))
         g.w(vb2, (vb2[0], R))
         g.w((va[0] + 1.5, R), (va[0] + 1.5, R - 0.5))
         g.pwr('+1V8', (va[0] + 1.5, R - 0.5))
-        for x in (vb2[0] + 9, vb2[0] + 13):
+        for x in (vb2[0] + 10, vb2[0] + 14.5):
             g.shunt('C%d' % capn, x, R)
             capn += 1
         oe = g.pin(u, '22')
@@ -245,12 +245,11 @@ def host_sheet(page):
         p = g.pin(j, str(n))
         left = n % 2 == 1
         dx = -1 if left else 1
-        if n in X.HOST_GND:
-            g.w(p, (p[0] + dx, p[1]))
-            g.gnd((p[0] + dx, p[1]))
+        g.w(p, (p[0] + 4 * dx, p[1]))
+        if n in X.HOST_GND:                          # a ground symbol here would touch the wire of the next pin
+            g.gl('GND', (p[0] + 4 * dx, p[1]), 'left' if left else 'right', 'passive')
             continue
         net = X.HOST[n]
-        g.w(p, (p[0] + 4 * dx, p[1]))
         shape = {'+3V3_HOST': 'passive', '+5V_HOST': 'output', 'HOST_PWR_EN': 'output', 'HOST_RESET_N': 'output',
                  'HOST_UART_RX': 'output', 'HOST_SYNC_DIR': 'output', 'HOST_EXT_SYNC': 'bidirectional'}.get(net, 'input')
         g.gl(net, (p[0] + 4 * dx, p[1]), 'left' if left else 'right', shape)

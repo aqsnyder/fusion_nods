@@ -16,10 +16,11 @@
   "overview": [
     "Board A of the fusion goggle: it takes two cameras and the thermal core, fuses them in an Efinix Ti180 and drives two screens with two four-lane DSI ports each.",
     "- FPGA: U1, Ti180 in the 484-ball 0.8 mm package, with 8 Gbit of LPDDR4 (U2) and a 128 Mbit flash (U3).",
-    "- Control: U4 (STM32G474) starts the supplies in order, loads the FPGA over JTAG, reads the buttons, the motion sensor and the battery gauge, and sets the light levels.",
+    "- Control: U4 (STM32G474) starts the supplies, reads the buttons, the motion sensor and the battery gauge, sets the light levels and writes a new design into U3 through the FPGA.",
     "- Supplies: battery or USB-C through U13, seven 3 A modules with their inductors inside, load switches for the screens and the thermal core.",
     "- Requirements and decisions: docs/processing.md, docs/power.md, docs/boards.md, hw/main-board/README.md."
   ],
+  "architecture": "architecture/main-board_architecture.py",
   "sheets": {
     "Power input and USB": "battery, USB-C, power mux, USB switch",
     "Converters": "seven step-down modules and their order",

@@ -110,9 +110,9 @@ def symbol(name, ref, footprint, datasheet, descr, keywords, units, ref_at, val_
     return node
 
 
-def stack(kind, x, y, angle, name, numbers):
+def stack(kind, x, y, angle, name, numbers, length=2.54):
     """One visible pin and the others hidden on it, as KiCad's own symbols stack supply pins."""
-    return [pin(kind if i == 0 else 'passive', x, y, angle, name, n, hide=i > 0) for i, n in enumerate(numbers)]
+    return [pin(kind if i == 0 else 'passive', x, y, angle, name, n, i > 0, length) for i, n in enumerate(numbers)]
 
 
 def boson_symbol():

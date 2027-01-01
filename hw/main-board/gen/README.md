@@ -42,6 +42,30 @@ python3 hw/tools/frontpages.py hw/main-board          # the cover's board views
 
 ## After a small change
 
+What is printed on the board, its name, a word beside each plug and the parts' names, is done by `names()` in `routing.py`.
+`layout.py names` does that alone on the finished board and leaves its copper as it is.
+
 `layout.py place keep` leaves every part where `placed.json` has it and looks for a new place only for those that no longer fit. The
 router keeps every net whose ends did not move when it gets the old state file. Put the last run's `power.out` into the work folder before
 `build` as well: then no signal changes layer in the way of a supply line, and the supplies stay as they are too.
+
+## The capacitors at the FPGA's quiet balls
+
+The supplies of its lines, of its MIPI blocks and of its clock have no ground ball beside them, or only one at a corner. `QUIET` in `layout.py`
+names the part that stands at a ball of each group, on the bottom and mostly at 45 degrees: its supply pad lies on the ball's own via, its ground
+pad on the ground ball at the corner or on a ground via of its own in the middle of four balls. `place` sets these parts before all others, `build`
+draws their vias first.
+
+Such a via closes a crossing to the router on every layer. Put in all at once they were too much for it: two arrangements of 23 were stopped
+after five minutes, a leaner one of 19 found no way in nearly seven. One after the other, each time with the state file of the last good run,
+most took it seconds. So add one, run `place keep`, `build` and the router, and only then the next. `main-board.physics.toml` measures, for each
+of these supplies, the longest way from a ball through its capacitor to the ground.
+
+## What the two routers don't know
+
+**The currents.** The second one joins the vias of each supply by 0.2 mm tracks, and `planes.py` lets these grow until they meet a neighbour.
+Left to itself it took the memory's 1.1 V, 0.8 A, through three single vias and lost 40 mV there. `BAND` in `routing.py` keeps copper on the two
+supply layers for the supplies that carry most. After new supply copper read `kicad-physics rails` before anything else.
+
+**That a pair will open up.** The first one lays the two lines of a pair as close as between two rows of balls, and `widen.py` parts them afterwards
+where their neighbours leave room. `ROOM` keeps a neighbour away. After new signal copper read `kicad-physics impedance`.

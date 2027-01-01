@@ -1,0 +1,17 @@
+# What a reviewer of these boards should look at. kicad-review shows each note at its part. The same points stand in README.md.
+
+[[finding]]
+title = "The LED's middle pad is the anode"
+severity = "med"
+tag = "Library"
+summary = "Pads, mask and paste follow page 12 of ams OSRAM's data sheet, version 1.3. The maker offers no KiCad file to compare them with."
+action = "Hold the first LED against a bare board, and light it at a few milliamperes before the driver is connected."
+refs = ["D1", "D2", "D3"]
+
+[[finding]]
+title = "Order the LED by the code Q65115A4813"
+severity = "low"
+tag = "Purchase"
+summary = "The same LED under Q65113A9877 is ending: ams OSRAM takes the last orders on 15 April 2027."
+action = "Check the code on the order and on the reel."
+refs = ["D1", "D2", "D3"]

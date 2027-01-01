@@ -1,0 +1,33 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Open questions" and "The switch before the store".
+
+[[finding]]
+title = "Never plug the pod cable in while its 5 V are on"
+severity = "med"
+tag = "Bench"
+summary = "U10 has no current limit, and 440 uF stand behind it where its maker recommends 100. In the goggle the 5.3 V rise slowly and hold the current. On a bench supply nothing does (D-113)."
+action = "On the bench plug in first, then switch the supply on. Measure the current of the first start on the first board (Q-102)."
+refs = ["U10", "J1"]
+
+[[finding]]
+title = "Try a real screen's tail in a real J2 before boards are ordered"
+severity = "med"
+tag = "Connector"
+summary = "J2's opening and numbering follow JAE's drawing since 2026-12-22. Both were the wrong way round in the first layout."
+action = "Buy one connector and hold a screen's tail in it: which side its contacts look to, and where contact 1 lies."
+refs = ["J2"]
+
+[[finding]]
+title = "Is -4.5 V enough for full brightness?"
+severity = "low"
+tag = "Screen"
+summary = "The sellers allow -4 to -5.5 V. U7's divider sets -4.5 V."
+action = "Measure brightness against the negative supply on the first screen, and change the divider if it matters (Q-66)."
+refs = ["U7"]
+
+[[finding]]
+title = "Ripple of the screen's supplies has not been simulated"
+severity = "low"
+tag = "Simulation"
+summary = "The SPICE models of the converters are our own averages: they show the order of the supplies and their timing, not ripple or stability."
+action = "Measure 1.8 V, +5.9 V and -4.5 V at J2 on the first board, with a white picture running."
+refs = ["U2", "U3", "U4", "U7"]

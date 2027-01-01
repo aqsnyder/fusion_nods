@@ -3307,6 +3307,26 @@
 	)
 	(wire
 		(pts
+			(xy 347.98 170.18) (xy 375.92 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee75f581-2b16-5459-aafa-895b96cca0b3")
+	)
+	(wire
+		(pts
+			(xy 347.98 172.72) (xy 375.92 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cd22277-e748-542b-ae57-3ed1778b60a7")
+	)
+	(wire
+		(pts
 			(xy 347.98 175.26) (xy 375.92 175.26)
 		)
 		(stroke
@@ -3324,26 +3344,6 @@
 			(type default)
 		)
 		(uuid "6ea4d894-f88d-5555-ade2-7ced4c52edaa")
-	)
-	(wire
-		(pts
-			(xy 368.3 170.18) (xy 375.92 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c824b9e-31f7-5cd2-bf77-34e5580b2416")
-	)
-	(wire
-		(pts
-			(xy 368.3 172.72) (xy 375.92 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc3e1883-d4b7-54c4-8082-1b655e4d4b36")
 	)
 	(label "FLOOD_ON"
 		(at 83.82 68.58 0)
@@ -3663,18 +3663,41 @@
 			)
 		)
 	)
-	(global_label "LED_TEMP"
-		(shape input)
-		(at 368.3 172.72 180)
+	(global_label "GND"
+		(shape passive)
+		(at 347.98 170.18 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "cbeb3986-1e5a-54de-920e-a80e0052b803")
+		(uuid "745547a2-7c49-50b3-a0c9-4859c9262b55")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 368.3 172.72 180)
+			(at 347.98 170.18 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "LED_TEMP"
+		(shape input)
+		(at 347.98 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6f9cc53b-e96a-599c-b134-a820ce2d82ca")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 347.98 172.72 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9994,7 +10017,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 368.3 170.18 270)
+		(at 381 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10004,85 +10027,6 @@
 		(dnp no)
 		(uuid "5ad5aefe-31cb-5201-ab04-bec17f7c33f5")
 		(property "Reference" "#PWR4035"
-			(at 368.3 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 365.16 170.18 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 368.3 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 368.3 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 368.3 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1494d81e-2b4f-5068-a649-b55700f95fe7")
-		)
-		(instances
-			(project "ui-board"
-				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/ec90c03f-94d8-598b-95dd-7a10b8cb591f"
-					(reference "#PWR4035")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 381 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f9ca562c-1147-596c-a2e6-aba39c4261c9")
-		(property "Reference" "#PWR4036"
 			(at 381 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -10139,12 +10083,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3f6c2ec5-5631-58d7-8ac8-320711e8414e")
+			(uuid "1494d81e-2b4f-5068-a649-b55700f95fe7")
 		)
 		(instances
 			(project "ui-board"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/ec90c03f-94d8-598b-95dd-7a10b8cb591f"
-					(reference "#PWR4036")
+					(reference "#PWR4035")
 					(unit 1)
 				)
 			)

@@ -403,6 +403,7 @@ int main(int argc, char **argv) {
     };
     for (auto &n : nets) window(n, 5);
     vector<char> todo(N, 1);
+    bool most = false;                                             // most ways are the last run's
     if (argc > 3) {
         ifstream f(argv[3]);
         string nm; size_t h, np, nv; int kept = 0;
@@ -422,7 +423,7 @@ int main(int argc, char **argv) {
             n.paths = ps; n.via = vs; stampOn(n); todo[id] = 0; kept++;
         }
         fprintf(stderr, "%d nets kept from the last run\n", kept);
-        if (kept > N / 2) price = 60;                             // disturb them as little as possible
+        if (kept > N / 2) { price = 60; most = true; }            // disturb them as little as possible
     }
     mt19937 rng(argc > 4 ? atoi(argv[4]) : 1);
     int bad = 1, r = 0, opens = 0;
@@ -431,6 +432,7 @@ int main(int argc, char **argv) {
     auto keep = [&]() {
         if (argc < 4 || bad + opens > fewest) return;
         fewest = bad + opens;
+        fprintf(stderr, "best so far %d in round %d, kept in the state file\n", fewest, r + 1);
         ofstream f(argv[3]);
         for (auto &n : nets) if (!n.open) {
             f << n.name << ' ' << n.ends << ' ' << n.paths.size();
@@ -484,14 +486,14 @@ int main(int argc, char **argv) {
                 int m0 = (n.pair ? 2 : n.cls) * L;
                 for (auto &p : n.paths) for (int u : p) if (occ[m0 + u / C][u % C] > 1) at.push_back({u % C % W, u % C / W});
             }
-            int near = lround(0.8 / G), extra = 0;
+            int near = lround((most ? 0.6 : 0.8) / G), extra = 0;
             for (int id = 0; id < N; id++) if (!todo[id] && !nets[id].open) {
                 bool hit = false;
                 for (auto &p : nets[id].paths) for (int u : p) for (auto &a : at)
                     if (abs(u % C % W - a.first) < near && abs(u % C / W - a.second) < near) hit = true;
                 if (hit) { todo[id] = 1; extra++; }
             }
-            price = bad < 6 && L > 2 ? 40 : 6;                                  // gently when almost done
+            price = bad < 6 && L > 2 ? 40 : most ? 30 : 6;                      // gently when almost done, or when little has changed
             fprintf(stderr, "%d neighbours move\n", extra);
         }
         double t = chrono::duration<double>(chrono::steady_clock::now() - t0).count();

@@ -18,12 +18,15 @@ screen's supplies from 5 V. When a plug is pulled while the picture runs, it tak
 | `padheat.py`, [record](display-board.pads) | On the hottest day in the goggle, with a night picture, every part stays within what its maker allows. U7 comes nearest, *77* of 85 C: see [Heat](#heat) |
 | kicad-spice, [records](display-board.spice) | The supplies' order is right in all ten cases, a pulled plug and a pulled cable among them; the store fills within its switch's limits, and an FPGA without its design can't start a screen, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 94 parts, all on the front |
+| kicad-review, [notes](display-board.review.toml) | Nothing grave. 4 notes on what a reviewer should look at, each at its part |
 | kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: I-PEX offers a 3D model of J1 but no KiCad footprint, so its pads are drawn from the maker's drawing |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ## Circuit
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/display-board_architecture.svg)
 
 - **Order of the supplies.** The screen can be damaged if its supplies come in the wrong order. A sequencer (U1,
   LM3880) does it without firmware: when `POD_EN` rises it starts 1.8 V, +5.9 V and -4.5 V in steps of 30 ms, and

@@ -20,6 +20,7 @@
     "- 5.3 V for the screen board from a bench supply, or the kit's 5 V, behind an electronic fuse that stands a wrong supply.",
     "- It is never part of a goggle. Notes: hw/screen-adapter/README.md and docs/bench.md. Q-35, D-95."
   ],
+  "architecture": "architecture/screen-adapter_architecture.py",
   "sheets": {
     "Kit and screen cable": "Samtec QTE to the kit, I-PEX to the pod cable, the slow lines by wire",
     "Screen supply": "source select, electronic fuse, on and off, 1.8 V"

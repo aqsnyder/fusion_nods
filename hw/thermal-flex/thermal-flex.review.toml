@@ -1,0 +1,33 @@
+# What a reviewer of this flex should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before an order".
+
+[[finding]]
+title = "J1 follows FLIR's drawing, no core has been plugged in"
+severity = "med"
+tag = "Connector"
+summary = "The pads are numbered after the rear view in FLIR's data sheet (Q-28). The wrong way round would put 3.3 V on signals of a core that has no spare."
+action = "Before a core is plugged in, power the flex alone: 3.3 V at pads 2, 4, 6 and 8 of J1, 0 V at 1, 3, 5 and 7."
+refs = ["J1"]
+
+[[finding]]
+title = "Length and bends are from the model only"
+severity = "med"
+tag = "Mechanical"
+summary = "The flex is folded into the housing, and its connector has to be closed there (Q-71)."
+action = "Fold a copy of paper or bare polyimide into the printed housing before the order."
+refs = ["J1", "J2"]
+
+[[finding]]
+title = "Ground on the back ends 3.0 mm before the tip"
+severity = "low"
+tag = "Connector"
+summary = "Hirose advises against copper on both sides of a flex beside an FH26. The ground on the back therefore stops outside the connector."
+action = "Ask Hirose whether 3.0 mm are enough, or try it on the first flex."
+refs = ["J2"]
+
+[[finding]]
+title = "90 ohm on the USB pair need a fab that controls it"
+severity = "low"
+tag = "Fab"
+summary = "JLCPCB doesn't control impedance on flexes. The layers are drawn on a build that PCBWay lists."
+action = "Have PCBWay confirm the build and the 90 ohm in writing."
+refs = ["J2"]

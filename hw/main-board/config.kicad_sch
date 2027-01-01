@@ -929,7 +929,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -10.16 3.81 0)
+				(at -10.16 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -939,7 +939,7 @@
 				)
 			)
 			(property "Value" "LMK1C1102PW"
-				(at 2.54 3.81 0)
+				(at 2.54 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -994,7 +994,7 @@
 			)
 			(symbol "LMK1C1102PW_1_1"
 				(rectangle
-					(start -10.16 2.54)
+					(start -10.16 7.62)
 					(end 10.16 -5.08)
 					(stroke
 						(width 0.254)
@@ -1005,7 +1005,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 0 0)
+					(at -12.7 5.08 0)
 					(length 2.54)
 					(name "CLKIN"
 						(effects
@@ -1023,7 +1023,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 -2.54 0)
+					(at -12.7 2.54 0)
 					(length 2.54)
 					(name "1G"
 						(effects
@@ -1041,7 +1041,7 @@
 					)
 				)
 				(pin output line
-					(at 12.7 0 180)
+					(at 12.7 5.08 180)
 					(length 2.54)
 					(name "Y0"
 						(effects
@@ -1059,7 +1059,7 @@
 					)
 				)
 				(pin output line
-					(at 12.7 -2.54 180)
+					(at 12.7 2.54 180)
 					(length 2.54)
 					(name "Y1"
 						(effects
@@ -1077,7 +1077,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 5.08 270)
+					(at 0 10.16 270)
 					(length 2.54)
 					(name "VDD"
 						(effects
@@ -1223,8 +1223,8 @@
 			)
 			(symbol "Ti180J484_1_1"
 				(rectangle
-					(start -20.32 15.24)
-					(end 20.32 -15.24)
+					(start -17.78 15.24)
+					(end 17.78 -15.24)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1243,7 +1243,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDN0"
 						(effects
 							(font
@@ -1261,7 +1261,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDN1"
 						(effects
 							(font
@@ -1279,7 +1279,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDN2"
 						(effects
 							(font
@@ -1297,7 +1297,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDN3"
 						(effects
 							(font
@@ -1315,7 +1315,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDN4"
 						(effects
 							(font
@@ -1333,7 +1333,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDP0"
 						(effects
 							(font
@@ -1351,7 +1351,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDP1"
 						(effects
 							(font
@@ -1369,7 +1369,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDP2"
 						(effects
 							(font
@@ -1387,7 +1387,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDP3"
 						(effects
 							(font
@@ -1405,7 +1405,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_TXDP4"
 						(effects
 							(font
@@ -1423,7 +1423,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDN0"
 						(effects
 							(font
@@ -1441,7 +1441,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDN1"
 						(effects
 							(font
@@ -1459,7 +1459,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDN2"
 						(effects
 							(font
@@ -1477,7 +1477,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDN3"
 						(effects
 							(font
@@ -1495,7 +1495,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDN4"
 						(effects
 							(font
@@ -1513,7 +1513,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDP0"
 						(effects
 							(font
@@ -1531,7 +1531,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDP1"
 						(effects
 							(font
@@ -1549,7 +1549,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDP2"
 						(effects
 							(font
@@ -1567,7 +1567,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDP3"
 						(effects
 							(font
@@ -1585,7 +1585,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_TXDP4"
 						(effects
 							(font
@@ -1604,8 +1604,8 @@
 			)
 			(symbol "Ti180J484_2_1"
 				(rectangle
-					(start -20.32 15.24)
-					(end 20.32 -15.24)
+					(start -17.78 15.24)
+					(end 17.78 -15.24)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1624,7 +1624,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDN0"
 						(effects
 							(font
@@ -1642,7 +1642,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDN1"
 						(effects
 							(font
@@ -1660,7 +1660,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDN2"
 						(effects
 							(font
@@ -1678,7 +1678,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDN3"
 						(effects
 							(font
@@ -1696,7 +1696,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDN4"
 						(effects
 							(font
@@ -1714,7 +1714,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDP0"
 						(effects
 							(font
@@ -1732,7 +1732,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDP1"
 						(effects
 							(font
@@ -1750,7 +1750,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDP2"
 						(effects
 							(font
@@ -1768,7 +1768,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDP3"
 						(effects
 							(font
@@ -1786,7 +1786,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_TXDP4"
 						(effects
 							(font
@@ -1804,7 +1804,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDN0"
 						(effects
 							(font
@@ -1822,7 +1822,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDN1"
 						(effects
 							(font
@@ -1840,7 +1840,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDN2"
 						(effects
 							(font
@@ -1858,7 +1858,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDN3"
 						(effects
 							(font
@@ -1876,7 +1876,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDN4"
 						(effects
 							(font
@@ -1894,7 +1894,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDP0"
 						(effects
 							(font
@@ -1912,7 +1912,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDP1"
 						(effects
 							(font
@@ -1930,7 +1930,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDP2"
 						(effects
 							(font
@@ -1948,7 +1948,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDP3"
 						(effects
 							(font
@@ -1966,7 +1966,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_TXDP4"
 						(effects
 							(font
@@ -1985,8 +1985,8 @@
 			)
 			(symbol "Ti180J484_3_1"
 				(rectangle
-					(start -20.32 30.48)
-					(end 20.32 -25.4)
+					(start -17.78 30.48)
+					(end 17.78 -25.4)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2005,7 +2005,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDN0"
 						(effects
 							(font
@@ -2023,7 +2023,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDN1"
 						(effects
 							(font
@@ -2041,7 +2041,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDN2"
 						(effects
 							(font
@@ -2059,7 +2059,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDN3"
 						(effects
 							(font
@@ -2077,7 +2077,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDN4"
 						(effects
 							(font
@@ -2095,7 +2095,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDP0"
 						(effects
 							(font
@@ -2113,7 +2113,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDP1"
 						(effects
 							(font
@@ -2131,7 +2131,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDP2"
 						(effects
 							(font
@@ -2149,7 +2149,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDP3"
 						(effects
 							(font
@@ -2167,7 +2167,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI0_RXDP4"
 						(effects
 							(font
@@ -2185,7 +2185,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDN0"
 						(effects
 							(font
@@ -2203,7 +2203,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDN1"
 						(effects
 							(font
@@ -2221,7 +2221,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDN2"
 						(effects
 							(font
@@ -2239,7 +2239,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDN3"
 						(effects
 							(font
@@ -2257,7 +2257,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDN4"
 						(effects
 							(font
@@ -2275,7 +2275,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDP0"
 						(effects
 							(font
@@ -2293,7 +2293,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDP1"
 						(effects
 							(font
@@ -2311,7 +2311,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDP2"
 						(effects
 							(font
@@ -2329,7 +2329,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDP3"
 						(effects
 							(font
@@ -2347,7 +2347,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI1_RXDP4"
 						(effects
 							(font
@@ -2365,7 +2365,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDN0"
 						(effects
 							(font
@@ -2383,7 +2383,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDN1"
 						(effects
 							(font
@@ -2401,7 +2401,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDN2"
 						(effects
 							(font
@@ -2419,7 +2419,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDN3"
 						(effects
 							(font
@@ -2437,7 +2437,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDN4"
 						(effects
 							(font
@@ -2455,7 +2455,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDP0"
 						(effects
 							(font
@@ -2473,7 +2473,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDP1"
 						(effects
 							(font
@@ -2491,7 +2491,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDP2"
 						(effects
 							(font
@@ -2509,7 +2509,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDP3"
 						(effects
 							(font
@@ -2527,7 +2527,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI2_RXDP4"
 						(effects
 							(font
@@ -2545,7 +2545,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDN0"
 						(effects
 							(font
@@ -2563,7 +2563,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDN1"
 						(effects
 							(font
@@ -2581,7 +2581,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDN2"
 						(effects
 							(font
@@ -2599,7 +2599,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDN3"
 						(effects
 							(font
@@ -2617,7 +2617,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDN4"
 						(effects
 							(font
@@ -2635,7 +2635,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDP0"
 						(effects
 							(font
@@ -2653,7 +2653,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDP1"
 						(effects
 							(font
@@ -2671,7 +2671,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDP2"
 						(effects
 							(font
@@ -2689,7 +2689,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDP3"
 						(effects
 							(font
@@ -2707,7 +2707,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "MIPI3_RXDP4"
 						(effects
 							(font
@@ -2726,8 +2726,8 @@
 			)
 			(symbol "Ti180J484_4_1"
 				(rectangle
-					(start -20.32 40.64)
-					(end 20.32 -40.64)
+					(start -17.78 40.64)
+					(end 17.78 -40.64)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2746,7 +2746,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 35.56 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_A[0]"
 						(effects
 							(font
@@ -2764,7 +2764,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 33.02 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_A[1]"
 						(effects
 							(font
@@ -2782,7 +2782,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 30.48 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_A[2]"
 						(effects
 							(font
@@ -2800,7 +2800,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 27.94 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_A[3]"
 						(effects
 							(font
@@ -2818,7 +2818,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_A[4]"
 						(effects
 							(font
@@ -2836,7 +2836,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_A[5]"
 						(effects
 							(font
@@ -2854,7 +2854,7 @@
 				)
 				(pin passive line
 					(at -22.86 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CAL"
 						(effects
 							(font
@@ -2872,7 +2872,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CK"
 						(effects
 							(font
@@ -2890,7 +2890,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CKE[0]"
 						(effects
 							(font
@@ -2908,7 +2908,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CKE[1]"
 						(effects
 							(font
@@ -2926,7 +2926,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CK_N"
 						(effects
 							(font
@@ -2944,7 +2944,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CS_N[0]"
 						(effects
 							(font
@@ -2962,7 +2962,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CS_N[1]"
 						(effects
 							(font
@@ -2980,7 +2980,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CS_N[2]"
 						(effects
 							(font
@@ -2998,7 +2998,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_CS_N[3]"
 						(effects
 							(font
@@ -3016,7 +3016,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DM[0]"
 						(effects
 							(font
@@ -3034,7 +3034,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DM[1]"
 						(effects
 							(font
@@ -3052,7 +3052,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DM[2]"
 						(effects
 							(font
@@ -3070,7 +3070,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DM[3]"
 						(effects
 							(font
@@ -3088,7 +3088,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS[0]"
 						(effects
 							(font
@@ -3106,7 +3106,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS[1]"
 						(effects
 							(font
@@ -3124,7 +3124,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS[2]"
 						(effects
 							(font
@@ -3142,7 +3142,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS[3]"
 						(effects
 							(font
@@ -3160,7 +3160,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS_N[0]"
 						(effects
 							(font
@@ -3178,7 +3178,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS_N[1]"
 						(effects
 							(font
@@ -3196,7 +3196,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -27.94 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS_N[2]"
 						(effects
 							(font
@@ -3214,7 +3214,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -30.48 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQS_N[3]"
 						(effects
 							(font
@@ -3232,7 +3232,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -33.02 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[0]"
 						(effects
 							(font
@@ -3250,7 +3250,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -35.56 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[1]"
 						(effects
 							(font
@@ -3268,7 +3268,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -38.1 0)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[2]"
 						(effects
 							(font
@@ -3286,7 +3286,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 35.56 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[3]"
 						(effects
 							(font
@@ -3304,7 +3304,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 33.02 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[4]"
 						(effects
 							(font
@@ -3322,7 +3322,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[5]"
 						(effects
 							(font
@@ -3340,7 +3340,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 27.94 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[6]"
 						(effects
 							(font
@@ -3358,7 +3358,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[7]"
 						(effects
 							(font
@@ -3376,7 +3376,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[8]"
 						(effects
 							(font
@@ -3394,7 +3394,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[9]"
 						(effects
 							(font
@@ -3412,7 +3412,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[10]"
 						(effects
 							(font
@@ -3430,7 +3430,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[11]"
 						(effects
 							(font
@@ -3448,7 +3448,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[12]"
 						(effects
 							(font
@@ -3466,7 +3466,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[13]"
 						(effects
 							(font
@@ -3484,7 +3484,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[14]"
 						(effects
 							(font
@@ -3502,7 +3502,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[15]"
 						(effects
 							(font
@@ -3520,7 +3520,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[16]"
 						(effects
 							(font
@@ -3538,7 +3538,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[17]"
 						(effects
 							(font
@@ -3556,7 +3556,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[18]"
 						(effects
 							(font
@@ -3574,7 +3574,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[19]"
 						(effects
 							(font
@@ -3592,7 +3592,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[20]"
 						(effects
 							(font
@@ -3610,7 +3610,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[21]"
 						(effects
 							(font
@@ -3628,7 +3628,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[22]"
 						(effects
 							(font
@@ -3646,7 +3646,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[23]"
 						(effects
 							(font
@@ -3664,7 +3664,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[24]"
 						(effects
 							(font
@@ -3682,7 +3682,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[25]"
 						(effects
 							(font
@@ -3700,7 +3700,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[26]"
 						(effects
 							(font
@@ -3718,7 +3718,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[27]"
 						(effects
 							(font
@@ -3736,7 +3736,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -27.94 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[28]"
 						(effects
 							(font
@@ -3754,7 +3754,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[29]"
 						(effects
 							(font
@@ -3772,7 +3772,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -33.02 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[30]"
 						(effects
 							(font
@@ -3790,7 +3790,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -35.56 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_DQ[31]"
 						(effects
 							(font
@@ -3808,7 +3808,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -38.1 180)
-					(length 2.54)
+					(length 5.08)
 					(name "DDR_RST_N"
 						(effects
 							(font
@@ -3827,8 +3827,8 @@
 			)
 			(symbol "Ti180J484_5_1"
 				(rectangle
-					(start -30.48 20.32)
-					(end 30.48 -15.24)
+					(start -27.94 20.32)
+					(end 27.94 -15.24)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -3847,7 +3847,7 @@
 				)
 				(pin passive line
 					(at -33.02 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_2A"
 						(effects
 							(font
@@ -3865,7 +3865,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_11"
 						(effects
 							(font
@@ -3883,7 +3883,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_12"
 						(effects
 							(font
@@ -3901,7 +3901,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_13_CLK16_N"
 						(effects
 							(font
@@ -3919,7 +3919,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_14_CLK17_N"
 						(effects
 							(font
@@ -3937,7 +3937,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_15_CLK18_N"
 						(effects
 							(font
@@ -3955,7 +3955,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_16_CLK19_N"
 						(effects
 							(font
@@ -3973,7 +3973,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_17_CLK20_N"
 						(effects
 							(font
@@ -3991,7 +3991,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_18_CLK21_N"
 						(effects
 							(font
@@ -4009,7 +4009,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_19_CLK22_N"
 						(effects
 							(font
@@ -4027,7 +4027,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_N_20_CLK23_N"
 						(effects
 							(font
@@ -4045,7 +4045,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_11_PLLIN0"
 						(effects
 							(font
@@ -4063,7 +4063,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_12_EXTFB"
 						(effects
 							(font
@@ -4081,7 +4081,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_13_CLK16_P"
 						(effects
 							(font
@@ -4099,7 +4099,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_14_CLK17_P"
 						(effects
 							(font
@@ -4117,7 +4117,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_15_CLK18_P"
 						(effects
 							(font
@@ -4135,7 +4135,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_16_CLK19_P"
 						(effects
 							(font
@@ -4153,7 +4153,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_17_CLK20_P"
 						(effects
 							(font
@@ -4171,7 +4171,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_18_CLK21_P"
 						(effects
 							(font
@@ -4189,7 +4189,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_19_CLK22_P"
 						(effects
 							(font
@@ -4207,7 +4207,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOT_P_20_CLK23_P"
 						(effects
 							(font
@@ -4225,7 +4225,7 @@
 				)
 				(pin passive line
 					(at 33.02 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_2B"
 						(effects
 							(font
@@ -4243,7 +4243,7 @@
 				)
 				(pin passive line
 					(at 33.02 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_2C"
 						(effects
 							(font
@@ -4262,8 +4262,8 @@
 			)
 			(symbol "Ti180J484_6_1"
 				(rectangle
-					(start -30.48 30.48)
-					(end 30.48 -25.4)
+					(start -27.94 30.48)
+					(end 27.94 -25.4)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -4282,7 +4282,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_41"
 						(effects
 							(font
@@ -4300,7 +4300,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_42"
 						(effects
 							(font
@@ -4318,7 +4318,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_43"
 						(effects
 							(font
@@ -4336,7 +4336,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_44"
 						(effects
 							(font
@@ -4354,7 +4354,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_45"
 						(effects
 							(font
@@ -4372,7 +4372,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_41"
 						(effects
 							(font
@@ -4390,7 +4390,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_42"
 						(effects
 							(font
@@ -4408,7 +4408,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_43"
 						(effects
 							(font
@@ -4426,7 +4426,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_44_EXTFB"
 						(effects
 							(font
@@ -4444,7 +4444,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_45_PLLIN0"
 						(effects
 							(font
@@ -4462,7 +4462,7 @@
 				)
 				(pin passive line
 					(at -33.02 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_3A"
 						(effects
 							(font
@@ -4480,7 +4480,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_16"
 						(effects
 							(font
@@ -4498,7 +4498,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_17"
 						(effects
 							(font
@@ -4516,7 +4516,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_18"
 						(effects
 							(font
@@ -4534,7 +4534,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_19"
 						(effects
 							(font
@@ -4552,7 +4552,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_20_CLK15_N"
 						(effects
 							(font
@@ -4570,7 +4570,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_21_CLK14_N"
 						(effects
 							(font
@@ -4588,7 +4588,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_22_CLK13_N"
 						(effects
 							(font
@@ -4606,7 +4606,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_23_CLK12_N"
 						(effects
 							(font
@@ -4624,7 +4624,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_24_CLK11_N"
 						(effects
 							(font
@@ -4642,7 +4642,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_25_CLK10_N"
 						(effects
 							(font
@@ -4660,7 +4660,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_26_CLK9_N"
 						(effects
 							(font
@@ -4678,7 +4678,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_27_CLK8_N"
 						(effects
 							(font
@@ -4696,7 +4696,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_28"
 						(effects
 							(font
@@ -4714,7 +4714,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_N_31"
 						(effects
 							(font
@@ -4732,7 +4732,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_16_PLLIN1"
 						(effects
 							(font
@@ -4750,7 +4750,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_17"
 						(effects
 							(font
@@ -4768,7 +4768,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_18"
 						(effects
 							(font
@@ -4786,7 +4786,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_19"
 						(effects
 							(font
@@ -4804,7 +4804,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_20_CLK15_P"
 						(effects
 							(font
@@ -4822,7 +4822,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_21_CLK14_P"
 						(effects
 							(font
@@ -4840,7 +4840,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_22_CLK13_P"
 						(effects
 							(font
@@ -4858,7 +4858,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_23_CLK12_P"
 						(effects
 							(font
@@ -4876,7 +4876,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_24_CLK11_P"
 						(effects
 							(font
@@ -4894,7 +4894,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_25_CLK10_P"
 						(effects
 							(font
@@ -4912,7 +4912,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_26_CLK9_P"
 						(effects
 							(font
@@ -4930,7 +4930,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_27_CLK8_P"
 						(effects
 							(font
@@ -4948,7 +4948,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_28"
 						(effects
 							(font
@@ -4966,7 +4966,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_P_31_PLLIN1"
 						(effects
 							(font
@@ -4984,7 +4984,7 @@
 				)
 				(pin passive line
 					(at 33.02 -22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_3B"
 						(effects
 							(font
@@ -5003,8 +5003,8 @@
 			)
 			(symbol "Ti180J484_7_1"
 				(rectangle
-					(start -30.48 35.56)
-					(end 30.48 -33.02)
+					(start -27.94 35.56)
+					(end 27.94 -33.02)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -5023,7 +5023,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 30.48 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_23_CDI12"
 						(effects
 							(font
@@ -5041,7 +5041,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 27.94 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_24_CDI13"
 						(effects
 							(font
@@ -5059,7 +5059,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_25_CDI14"
 						(effects
 							(font
@@ -5077,7 +5077,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_26_CDI17"
 						(effects
 							(font
@@ -5095,7 +5095,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_27_CDI18"
 						(effects
 							(font
@@ -5113,7 +5113,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_28_CDI20"
 						(effects
 							(font
@@ -5131,7 +5131,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_29_CDI23"
 						(effects
 							(font
@@ -5149,7 +5149,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_30_CDI24"
 						(effects
 							(font
@@ -5167,7 +5167,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_31_CDI26"
 						(effects
 							(font
@@ -5185,7 +5185,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_32_CDI29"
 						(effects
 							(font
@@ -5203,7 +5203,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_33_CDI30"
 						(effects
 							(font
@@ -5221,7 +5221,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_34"
 						(effects
 							(font
@@ -5239,7 +5239,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_23_PLLIN0"
 						(effects
 							(font
@@ -5257,7 +5257,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_24_EXTFB"
 						(effects
 							(font
@@ -5275,7 +5275,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_25_CDI15"
 						(effects
 							(font
@@ -5293,7 +5293,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_26_CDI16"
 						(effects
 							(font
@@ -5311,7 +5311,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_27_CDI19"
 						(effects
 							(font
@@ -5329,7 +5329,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_28_CDI21"
 						(effects
 							(font
@@ -5347,7 +5347,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_29_CDI22"
 						(effects
 							(font
@@ -5365,7 +5365,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_30_CDI25"
 						(effects
 							(font
@@ -5383,7 +5383,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_31_CDI27"
 						(effects
 							(font
@@ -5401,7 +5401,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -22.86 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_32_CDI28"
 						(effects
 							(font
@@ -5419,7 +5419,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_33_CDI31"
 						(effects
 							(font
@@ -5437,7 +5437,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -27.94 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_34"
 						(effects
 							(font
@@ -5455,7 +5455,7 @@
 				)
 				(pin passive line
 					(at -33.02 -30.48 0)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_4A"
 						(effects
 							(font
@@ -5473,7 +5473,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_11"
 						(effects
 							(font
@@ -5491,7 +5491,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 27.94 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_12_SSU_N"
 						(effects
 							(font
@@ -5509,7 +5509,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_13_CBSEL1_CLK0_N"
 						(effects
 							(font
@@ -5527,7 +5527,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_14_TEST_N_CLK1_N"
 						(effects
 							(font
@@ -5545,7 +5545,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_15_CLK2_N"
 						(effects
 							(font
@@ -5563,7 +5563,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_16_CLK3_N"
 						(effects
 							(font
@@ -5581,7 +5581,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_17_CLK4_N"
 						(effects
 							(font
@@ -5599,7 +5599,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_18_CLK5_N"
 						(effects
 							(font
@@ -5617,7 +5617,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_19_CDI4_CLK6_N"
 						(effects
 							(font
@@ -5635,7 +5635,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_20_CDI7_CLK7_N"
 						(effects
 							(font
@@ -5653,7 +5653,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_21_CDI8"
 						(effects
 							(font
@@ -5671,7 +5671,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_22_CDI10"
 						(effects
 							(font
@@ -5689,7 +5689,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_11_PLLIN0"
 						(effects
 							(font
@@ -5707,7 +5707,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_12_EXTFB"
 						(effects
 							(font
@@ -5725,7 +5725,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_13_CBSEL0_CLK0_P"
 						(effects
 							(font
@@ -5743,7 +5743,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_14_NSTATUS_CLK1_P"
 						(effects
 							(font
@@ -5761,7 +5761,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_15_CLK2_P"
 						(effects
 							(font
@@ -5779,7 +5779,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_16_EXTSPICLK_CLK3_P"
 						(effects
 							(font
@@ -5797,7 +5797,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_17_CLK4_P"
 						(effects
 							(font
@@ -5815,7 +5815,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_18_CLK5_P"
 						(effects
 							(font
@@ -5833,7 +5833,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_19_CDI5_CLK6_P"
 						(effects
 							(font
@@ -5851,7 +5851,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -22.86 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_20_CDI6_CLK7_P"
 						(effects
 							(font
@@ -5869,7 +5869,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_21_CDI9"
 						(effects
 							(font
@@ -5887,7 +5887,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -27.94 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_22_CDI11"
 						(effects
 							(font
@@ -5905,7 +5905,7 @@
 				)
 				(pin passive line
 					(at 33.02 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_4B"
 						(effects
 							(font
@@ -5924,8 +5924,8 @@
 			)
 			(symbol "Ti180J484_8_1"
 				(rectangle
-					(start -30.48 12.7)
-					(end 30.48 -10.16)
+					(start -27.94 12.7)
+					(end 27.94 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -5944,7 +5944,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "CDONE"
 						(effects
 							(font
@@ -5962,7 +5962,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "CRESET_N"
 						(effects
 							(font
@@ -5980,7 +5980,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_01_CCK"
 						(effects
 							(font
@@ -5998,7 +5998,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_02_CSO"
 						(effects
 							(font
@@ -6016,7 +6016,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_09_CDI1"
 						(effects
 							(font
@@ -6034,7 +6034,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_N_10_CDI2"
 						(effects
 							(font
@@ -6052,7 +6052,7 @@
 				)
 				(pin bidirectional line
 					(at -33.02 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_00_PLLIN0"
 						(effects
 							(font
@@ -6070,7 +6070,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_01_EXTFB"
 						(effects
 							(font
@@ -6088,7 +6088,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_02_CSI"
 						(effects
 							(font
@@ -6106,7 +6106,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_08_SSL_N"
 						(effects
 							(font
@@ -6124,7 +6124,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_09_CDI0"
 						(effects
 							(font
@@ -6142,7 +6142,7 @@
 				)
 				(pin bidirectional line
 					(at 33.02 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOB_P_10_CDI3"
 						(effects
 							(font
@@ -6160,7 +6160,7 @@
 				)
 				(pin passive line
 					(at 33.02 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "REF_RES_4C"
 						(effects
 							(font
@@ -6179,8 +6179,8 @@
 			)
 			(symbol "Ti180J484_9_1"
 				(rectangle
-					(start -20.32 25.4)
-					(end 20.32 -20.32)
+					(start -17.78 25.4)
+					(end 17.78 -20.32)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -6199,7 +6199,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_00_PLLIN1"
 						(effects
 							(font
@@ -6217,7 +6217,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_03_CLK24"
 						(effects
 							(font
@@ -6235,7 +6235,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_04_CLK25"
 						(effects
 							(font
@@ -6253,7 +6253,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_05_CLK26"
 						(effects
 							(font
@@ -6271,7 +6271,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_06_CLK27"
 						(effects
 							(font
@@ -6289,7 +6289,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_07"
 						(effects
 							(font
@@ -6307,7 +6307,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "TCK"
 						(effects
 							(font
@@ -6325,7 +6325,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "TDI"
 						(effects
 							(font
@@ -6343,7 +6343,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "TDO"
 						(effects
 							(font
@@ -6361,7 +6361,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -2.54 0)
-					(length 2.54)
+					(length 5.08)
 					(name "TMS"
 						(effects
 							(font
@@ -6379,7 +6379,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_26_PLLIN1"
 						(effects
 							(font
@@ -6397,7 +6397,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -7.62 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_27_CLK28"
 						(effects
 							(font
@@ -6415,7 +6415,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_28_CLK29"
 						(effects
 							(font
@@ -6433,7 +6433,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -12.7 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_29_CLK30"
 						(effects
 							(font
@@ -6451,7 +6451,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_30_CLK31"
 						(effects
 							(font
@@ -6469,7 +6469,7 @@
 				)
 				(pin bidirectional line
 					(at -22.86 -17.78 0)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_32_PLLIN1"
 						(effects
 							(font
@@ -6487,7 +6487,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOL_36_PLLIN1"
 						(effects
 							(font
@@ -6505,7 +6505,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 17.78 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_65"
 						(effects
 							(font
@@ -6523,7 +6523,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_66"
 						(effects
 							(font
@@ -6541,7 +6541,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_67"
 						(effects
 							(font
@@ -6559,7 +6559,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_68"
 						(effects
 							(font
@@ -6577,7 +6577,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_69"
 						(effects
 							(font
@@ -6595,7 +6595,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_70"
 						(effects
 							(font
@@ -6613,7 +6613,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_71"
 						(effects
 							(font
@@ -6631,7 +6631,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_56"
 						(effects
 							(font
@@ -6649,7 +6649,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -2.54 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_58"
 						(effects
 							(font
@@ -6667,7 +6667,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_59"
 						(effects
 							(font
@@ -6685,7 +6685,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -7.62 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_60"
 						(effects
 							(font
@@ -6703,7 +6703,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_61"
 						(effects
 							(font
@@ -6721,7 +6721,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -12.7 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_62"
 						(effects
 							(font
@@ -6739,7 +6739,7 @@
 				)
 				(pin bidirectional line
 					(at 22.86 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "GPIOR_63"
 						(effects
 							(font
@@ -6758,8 +6758,8 @@
 			)
 			(symbol "Ti180J484_10_1"
 				(rectangle
-					(start -25.4 33.02)
-					(end 25.4 -33.02)
+					(start -22.86 33.02)
+					(end 22.86 -38.1)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -6778,7 +6778,7 @@
 				)
 				(pin power_in line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCC"
 						(effects
 							(font
@@ -6796,7 +6796,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6815,7 +6815,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6834,7 +6834,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6853,7 +6853,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6872,7 +6872,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6891,7 +6891,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6910,7 +6910,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6929,7 +6929,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6948,7 +6948,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6967,7 +6967,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -6986,7 +6986,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7005,7 +7005,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7024,7 +7024,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7043,7 +7043,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7062,7 +7062,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7081,7 +7081,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7100,7 +7100,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7119,7 +7119,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7138,7 +7138,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7157,7 +7157,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7176,7 +7176,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7195,7 +7195,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7214,7 +7214,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7233,7 +7233,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7252,7 +7252,7 @@
 				)
 				(pin passive line
 					(at -27.94 25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC"
 						(effects
@@ -7271,7 +7271,7 @@
 				)
 				(pin power_in line
 					(at -27.94 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCC18A_MIPI0_1_RX"
 						(effects
 							(font
@@ -7289,7 +7289,7 @@
 				)
 				(pin passive line
 					(at -27.94 20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC18A_MIPI0_1_RX"
 						(effects
@@ -7308,7 +7308,7 @@
 				)
 				(pin power_in line
 					(at -27.94 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCC18A_MIPI0_1_TX"
 						(effects
 							(font
@@ -7326,7 +7326,7 @@
 				)
 				(pin passive line
 					(at -27.94 15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC18A_MIPI0_1_TX"
 						(effects
@@ -7345,7 +7345,7 @@
 				)
 				(pin power_in line
 					(at -27.94 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCC18A_MIPI2_3_RX"
 						(effects
 							(font
@@ -7363,7 +7363,7 @@
 				)
 				(pin passive line
 					(at -27.94 10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC18A_MIPI2_3_RX"
 						(effects
@@ -7382,7 +7382,7 @@
 				)
 				(pin power_in line
 					(at -27.94 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCC18A_MIPI2_3_TX"
 						(effects
 							(font
@@ -7400,7 +7400,7 @@
 				)
 				(pin passive line
 					(at -27.94 5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCC18A_MIPI2_3_TX"
 						(effects
@@ -7419,7 +7419,7 @@
 				)
 				(pin power_in line
 					(at -27.94 0 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCAUX"
 						(effects
 							(font
@@ -7437,7 +7437,7 @@
 				)
 				(pin passive line
 					(at -27.94 0 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCAUX"
 						(effects
@@ -7456,7 +7456,7 @@
 				)
 				(pin passive line
 					(at -27.94 0 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCAUX"
 						(effects
@@ -7475,7 +7475,7 @@
 				)
 				(pin passive line
 					(at -27.94 0 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCAUX"
 						(effects
@@ -7494,7 +7494,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -5.08 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCA_BL"
 						(effects
 							(font
@@ -7512,7 +7512,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -10.16 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCA_BR"
 						(effects
 							(font
@@ -7530,7 +7530,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -15.24 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCA_TL"
 						(effects
 							(font
@@ -7548,7 +7548,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -20.32 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCA_TR"
 						(effects
 							(font
@@ -7566,7 +7566,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO2A_2B_2C"
 						(effects
 							(font
@@ -7584,7 +7584,7 @@
 				)
 				(pin passive line
 					(at -27.94 -25.4 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO2A_2B_2C"
 						(effects
@@ -7603,7 +7603,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -30.48 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO3A"
 						(effects
 							(font
@@ -7621,7 +7621,7 @@
 				)
 				(pin power_in line
 					(at -27.94 -35.56 0)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO3B_3C"
 						(effects
 							(font
@@ -7639,7 +7639,7 @@
 				)
 				(pin passive line
 					(at -27.94 -35.56 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO3B_3C"
 						(effects
@@ -7658,7 +7658,7 @@
 				)
 				(pin passive line
 					(at -27.94 -35.56 0)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO3B_3C"
 						(effects
@@ -7677,7 +7677,7 @@
 				)
 				(pin power_in line
 					(at 27.94 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO4A"
 						(effects
 							(font
@@ -7695,7 +7695,7 @@
 				)
 				(pin passive line
 					(at 27.94 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO4A"
 						(effects
@@ -7714,7 +7714,7 @@
 				)
 				(pin passive line
 					(at 27.94 25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO4A"
 						(effects
@@ -7733,7 +7733,7 @@
 				)
 				(pin power_in line
 					(at 27.94 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO4B"
 						(effects
 							(font
@@ -7751,7 +7751,7 @@
 				)
 				(pin passive line
 					(at 27.94 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO4B"
 						(effects
@@ -7770,7 +7770,7 @@
 				)
 				(pin passive line
 					(at 27.94 20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VCCIO4B"
 						(effects
@@ -7789,7 +7789,7 @@
 				)
 				(pin power_in line
 					(at 27.94 15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO4C"
 						(effects
 							(font
@@ -7807,7 +7807,7 @@
 				)
 				(pin power_in line
 					(at 27.94 10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO33_BL"
 						(effects
 							(font
@@ -7825,7 +7825,7 @@
 				)
 				(pin power_in line
 					(at 27.94 5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO33_BR"
 						(effects
 							(font
@@ -7843,7 +7843,7 @@
 				)
 				(pin power_in line
 					(at 27.94 0 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO33_TL"
 						(effects
 							(font
@@ -7861,7 +7861,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -5.08 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VCCIO33_TR"
 						(effects
 							(font
@@ -7879,7 +7879,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -10.16 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VDDPLL_MCB_TOP_PHY"
 						(effects
 							(font
@@ -7897,7 +7897,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VDDQX_PHY"
 						(effects
 							(font
@@ -7915,7 +7915,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -7934,7 +7934,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -7953,7 +7953,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -7972,7 +7972,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -7991,7 +7991,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -8010,7 +8010,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -8029,7 +8029,7 @@
 				)
 				(pin passive line
 					(at 27.94 -15.24 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQX_PHY"
 						(effects
@@ -8048,7 +8048,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -20.32 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VDDQ_CK_PHY"
 						(effects
 							(font
@@ -8066,7 +8066,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VDDQ_PHY"
 						(effects
 							(font
@@ -8084,7 +8084,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8103,7 +8103,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8122,7 +8122,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8141,7 +8141,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8160,7 +8160,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8179,7 +8179,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8198,7 +8198,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8217,7 +8217,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8236,7 +8236,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8255,7 +8255,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8274,7 +8274,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8293,7 +8293,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8312,7 +8312,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8331,7 +8331,7 @@
 				)
 				(pin passive line
 					(at 27.94 -25.4 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDDQ_PHY"
 						(effects
@@ -8350,7 +8350,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VDD_PHY"
 						(effects
 							(font
@@ -8368,7 +8368,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8387,7 +8387,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8406,7 +8406,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8425,7 +8425,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8444,7 +8444,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8463,7 +8463,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8482,7 +8482,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8501,7 +8501,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8520,7 +8520,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8539,7 +8539,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8558,7 +8558,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8577,7 +8577,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8596,7 +8596,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8615,7 +8615,7 @@
 				)
 				(pin passive line
 					(at 27.94 -30.48 180)
-					(length 2.54)
+					(length 5.08)
 					(hide yes)
 					(name "VDD_PHY"
 						(effects
@@ -8634,7 +8634,7 @@
 				)
 				(pin power_in line
 					(at 27.94 -35.56 180)
-					(length 2.54)
+					(length 5.08)
 					(name "VQPS"
 						(effects
 							(font
@@ -8651,7 +8651,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -8669,7 +8669,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8688,7 +8688,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8707,7 +8707,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8726,7 +8726,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8745,7 +8745,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8764,7 +8764,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8783,7 +8783,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8802,7 +8802,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8821,7 +8821,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8840,7 +8840,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8859,7 +8859,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8878,7 +8878,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8897,7 +8897,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8916,7 +8916,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8935,7 +8935,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8954,7 +8954,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8973,7 +8973,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -8992,7 +8992,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9011,7 +9011,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9030,7 +9030,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9049,7 +9049,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9068,7 +9068,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9087,7 +9087,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9106,7 +9106,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9125,7 +9125,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9144,7 +9144,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9163,7 +9163,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9182,7 +9182,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9201,7 +9201,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9220,7 +9220,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9239,7 +9239,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9258,7 +9258,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9277,7 +9277,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9296,7 +9296,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9315,7 +9315,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9334,7 +9334,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9353,7 +9353,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9372,7 +9372,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9391,7 +9391,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9410,7 +9410,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9429,7 +9429,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9448,7 +9448,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9467,7 +9467,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9486,7 +9486,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9505,7 +9505,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9524,7 +9524,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9543,7 +9543,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9562,7 +9562,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9581,7 +9581,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9600,7 +9600,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9619,7 +9619,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9638,7 +9638,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9657,7 +9657,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9676,7 +9676,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9695,7 +9695,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9714,7 +9714,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9733,7 +9733,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9752,7 +9752,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9771,7 +9771,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9790,7 +9790,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9809,7 +9809,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9828,7 +9828,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9847,7 +9847,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9866,7 +9866,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9885,7 +9885,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9904,7 +9904,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9923,7 +9923,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9942,7 +9942,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9961,7 +9961,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9980,7 +9980,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -9999,7 +9999,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10018,7 +10018,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10037,7 +10037,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10056,7 +10056,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10075,7 +10075,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10094,7 +10094,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10113,7 +10113,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10132,7 +10132,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10151,7 +10151,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10170,7 +10170,7 @@
 					)
 				)
 				(pin passive line
-					(at 0 -35.56 90)
+					(at 0 -40.64 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -10189,8 +10189,8 @@
 					)
 				)
 				(pin no_connect line
-					(at 7.62 35.56 270)
-					(length 2.54)
+					(at 7.62 38.1 270)
+					(length 5.08)
 					(name "NC"
 						(effects
 							(font
@@ -10207,8 +10207,8 @@
 					)
 				)
 				(pin no_connect line
-					(at 10.16 35.56 270)
-					(length 2.54)
+					(at 10.16 38.1 270)
+					(length 5.08)
 					(name "NC"
 						(effects
 							(font
@@ -10225,8 +10225,8 @@
 					)
 				)
 				(pin no_connect line
-					(at 12.7 35.56 270)
-					(length 2.54)
+					(at 12.7 38.1 270)
+					(length 5.08)
 					(name "NC"
 						(effects
 							(font
@@ -10243,8 +10243,8 @@
 					)
 				)
 				(pin no_connect line
-					(at 15.24 35.56 270)
-					(length 2.54)
+					(at 15.24 38.1 270)
+					(length 5.08)
 					(name "NC"
 						(effects
 							(font
@@ -10261,8 +10261,8 @@
 					)
 				)
 				(pin no_connect line
-					(at 17.78 35.56 270)
-					(length 2.54)
+					(at 17.78 38.1 270)
+					(length 5.08)
 					(name "NC"
 						(effects
 							(font
@@ -10279,8 +10279,8 @@
 					)
 				)
 				(pin no_connect line
-					(at 20.32 35.56 270)
-					(length 2.54)
+					(at 20.32 38.1 270)
+					(length 5.08)
 					(name "NC"
 						(effects
 							(font
@@ -11261,33 +11261,33 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 162.56) (xy 309.88 162.56)
+			(xy 307.34 157.48) (xy 309.88 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "95657751-d42d-5ac7-ad21-c13d1a5e34da")
+		(uuid "fbad0fbe-fd79-5b46-8822-09743174a7dd")
 	)
 	(wire
 		(pts
-			(xy 307.34 165.1) (xy 309.88 165.1)
+			(xy 307.34 160.02) (xy 309.88 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2ad4a6f7-f776-58c4-b07b-9ddc00b79660")
+		(uuid "bfa8bda1-83c2-5f0b-8cb4-953fa1a3f3dc")
 	)
 	(wire
 		(pts
-			(xy 322.58 154.94) (xy 322.58 157.48)
+			(xy 322.58 149.86) (xy 322.58 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d819278e-622c-5675-ad5b-3181d2ecab07")
+		(uuid "320b9d8f-8698-59dd-aa9e-ea9aacb54710")
 	)
 	(wire
 		(pts
@@ -11331,23 +11331,23 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 162.56) (xy 337.82 162.56)
+			(xy 335.28 157.48) (xy 337.82 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6472e801-fd33-5dfd-90cf-175adb80bf25")
+		(uuid "8e165123-198c-5d14-8178-073a7c15ac82")
 	)
 	(wire
 		(pts
-			(xy 335.28 165.1) (xy 337.82 165.1)
+			(xy 335.28 160.02) (xy 337.82 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "941f8030-1bd9-5060-b8c2-51150ea0ea7f")
+		(uuid "9f869a00-b888-588a-b5a5-dc2a49d96440")
 	)
 	(wire
 		(pts
@@ -12633,16 +12633,16 @@
 	)
 	(global_label "REFCLK_OSC"
 		(shape bidirectional)
-		(at 307.34 162.56 180)
+		(at 307.34 157.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "6059ff7d-007e-5b23-8488-959f9f8d34b9")
+		(uuid "6f4724ed-08a9-542a-9158-fbef7adfd3bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 307.34 162.56 180)
+			(at 307.34 157.48 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12656,16 +12656,16 @@
 	)
 	(global_label "+3V3_FPGA"
 		(shape bidirectional)
-		(at 307.34 165.1 180)
+		(at 307.34 160.02 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "80319a6b-2a93-56df-a7cf-b1b208ba469f")
+		(uuid "f362df9e-f58f-552c-a9ef-c9ee363e633f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 307.34 165.1 180)
+			(at 307.34 160.02 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12679,16 +12679,16 @@
 	)
 	(global_label "REFCLK_Y0"
 		(shape bidirectional)
-		(at 337.82 162.56 0)
+		(at 337.82 157.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "d03d2d57-3542-5f5f-9813-353e44fd7622")
+		(uuid "29aabd56-b504-5016-a12a-82c2a7e0a117")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 162.56 0)
+			(at 337.82 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12702,16 +12702,16 @@
 	)
 	(global_label "REFCLK_Y1"
 		(shape bidirectional)
-		(at 337.82 165.1 0)
+		(at 337.82 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "f2acd00c-9c19-5dd3-ad00-5cc627e89621")
+		(uuid "44e243c2-a066-5687-8052-691099e89e8d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 165.1 0)
+			(at 337.82 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12725,16 +12725,16 @@
 	)
 	(global_label "+3V3_FPGA"
 		(shape bidirectional)
-		(at 322.58 154.94 90)
+		(at 322.58 149.86 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "e515bf40-147f-5f88-b5db-69a18b237127")
+		(uuid "c4f1a519-5813-5fe9-acc3-0738766a90f8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322.58 154.94 90)
+			(at 322.58 149.86 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12873,7 +12873,7 @@
 		(dnp no)
 		(uuid "6a85722c-830c-5c78-a1ea-94eaacf59937")
 		(property "Reference" "U1"
-			(at 71.12 60.1 0)
+			(at 73.66 60.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12884,7 +12884,7 @@
 			)
 		)
 		(property "Value" "TI180J484I3"
-			(at 71.12 62.4 0)
+			(at 73.66 62.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13009,7 +13009,7 @@
 		(dnp no)
 		(uuid "2bb7c3cb-ea3a-5086-b02b-15fa3c31176e")
 		(property "Reference" "U1"
-			(at 281.94 52.48 0)
+			(at 284.48 52.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13020,7 +13020,7 @@
 			)
 		)
 		(property "Value" "TI180J484I3"
-			(at 281.94 54.78 0)
+			(at 284.48 54.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13199,25 +13199,25 @@
 		(dnp no)
 		(uuid "bb3c411b-22a2-5422-afc4-c5ad734acffe")
 		(property "Reference" "U3"
-			(at 91.44 173.82 0)
+			(at 85.852 173.736 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Value" "W25Q128JW"
-			(at 91.44 176.12 0)
+			(at 85.852 176.022 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
@@ -14748,25 +14748,25 @@
 		(dnp no)
 		(uuid "12ba3392-7971-5ae1-99f9-a1dde830a7eb")
 		(property "Reference" "X1"
-			(at 251.46 171.28 0)
+			(at 248.412 171.196 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Value" "27 MHz"
-			(at 251.46 173.58 0)
+			(at 248.412 173.482 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Oscillator:Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm"
@@ -14936,25 +14936,25 @@
 		(dnp no)
 		(uuid "8a8fdb94-c7ff-542a-a1d2-3daec87cb51c")
 		(property "Reference" "U22"
-			(at 312.42 171.28 0)
+			(at 320.548 171.196 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
+				(justify right)
 			)
 		)
 		(property "Value" "LMK1C1102"
-			(at 312.42 173.58 0)
+			(at 320.548 173.482 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Package_SO:TSSOP-8_4.4x3mm_P0.65mm"

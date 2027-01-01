@@ -183,7 +183,7 @@ Each board is powered alone first, with a limited current and without what it fe
 
 The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the two adapters for the bench, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Price, stock and state of every part were read on 23 December 2026. [Chapter 14](#c-14) says which parts are hard to get and which were swapped.
 
-Every board has an assembly drawing for each side and a pick list. A fab package was built from each as a trial, and every check of it passed.
+Every board has an architecture drawing, an assembly drawing for each side ([appendix G](#c-G)) and a pick list. On 31 December 2026 every sheet, every layout and every chip's pins were gone through once more, and no circuit was wrong. A fab package was built from each board as a trial, and every check of it passed.
 
 </div>
 </div>
@@ -228,7 +228,7 @@ A fab's assembly line takes no board as small as these. It puts a frame round ea
 
 A check looks at the places again whenever a part or an outline has moved.
 
-**Every label has to be legible.** The fab prints letters from 1.0 mm of height on. On the main board there is only room for 0.8 mm at some places, so its order asks for a finer printing.
+**Every label has to be legible.** The fab prints letters from 1.0 mm of height on. On the main board 13 parts have no room for that, so their names stand on the assembly drawing only.
 
 **A screw may sit off centre.** In the widest hole that the fab may drill it stands up to 0.17 mm beside the middle. On two boards its head, or the post under it, could then have got to a supply line, with only lacquer between them. Those lines run further away now, and a check watches it.
 

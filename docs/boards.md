@@ -148,10 +148,10 @@ every change of a board on the way.
 ![For each camera and each port of a screen, when its four lanes arrive before or after the clock, and how much the wiring may take. All stay inside](assets/img/boards/lanes.svg)
 
 Until 2026-12-25 nobody had added them up. The left camera's D2 came *79 ps* before its clock and the right one's D3 *86 ps* after it. Now each pair has the place on the flex where a long way on
-board B meets a short one on board A, as far as one order can do that for both cameras, and at most *40 ps* are left (D-114). The FPGA is told which lane lies where:
+board B meets a short one on board A, as far as one order can do that for both cameras, and at most *28 ps* are left (D-114). The FPGA is told which lane lies where:
 [`lanes.csv`](https://github.com/aqsnyder/fusion_nods/blob/main/gateware/boards/lanes.csv).
 
-P and N of one pair arrive within *12 ps* of each other at the cameras, and within *37 ps*, 3 % of a bit, at the screens. What lies inside the chips is not in all this. They have their own shares of the bit.
+P and N of one pair arrive within *12 ps* of each other at the cameras, and within *39 ps*, 4 % of a bit, at the screens. What lies inside the chips is not in all this. They have their own shares of the bit.
 
 ## The layers a fab really makes
 
@@ -256,6 +256,7 @@ onto its connector P4 (D-95). A bought board carries the microcontroller. What g
 | Supplies, switches and sequencing, simulated from the schematic | [kicad-spice](https://github.com/aqsnyder/kicad-spice) |
 | What these two can't describe: soft pads against metal, the main board's memory lines, and fast lines over several boards | Our own [`padheat.py`, `membus.py` and `lanes.py`](https://github.com/aqsnyder/fusion_nods/tree/main/hw/tools) |
 | Assembly drawings, pick list, order sheet for hand builds | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) |
+| A look through a whole board before it is ordered: sheets, copper, 3D, the records of the tools above and our notes for a reviewer on one page | [kicad-review](https://github.com/aqsnyder/kicad-review) |
 | Fab package at a git tag | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) |
 
 Every board goes through every tool; `hw/toolcheck.py` lists what is missing or older than the board.
@@ -268,8 +269,8 @@ Which fab builds which board is open (Q-10). kicad-fab-package makes the package
 - Every part has a 3D model, because each board's STEP goes back into Onshape for the fit check.
 - Outline, mounting holes and connector positions come from the Onshape model through `mechanical/ecad/`.
 - Parts that touch the Boson+ or a screen get their rails and sequence measured with the load absent first.
-- What is printed on a board is at least 1.0 mm high, with lines of 0.15 mm. JLCPCB calls smaller letters [unidentifiable](https://jlcpcb.com/capabilities/pcb-capabilities). On the main board eight of 26 labels
-  have no room for that, so its order asks for the [finer printing](https://jlcpcb.com/blog/character-design-specifications), which takes 0.8 mm.
+- What is printed on a board is at least 1.0 mm high, with lines of 0.15 mm. JLCPCB calls smaller letters [unidentifiable](https://jlcpcb.com/capabilities/pcb-capabilities). On the main board ten chips and three beads have no
+  room for that, and their names stand on the assembly drawing only. The two flexes have 0.8 mm, [which PCBWay prints](https://www.pcbway.com/capabilities.html).
   [`labels.py`](https://github.com/aqsnyder/fusion_nods/blob/main/hw/tools/labels.py) reads them all, and `hw/toolcheck.py` with it.
 - The hole of a via stays 0.1 mm off every pad that gets solder paste. An open one draws the joint's solder in: one of 0.2 mm through a board of 0.8 mm takes *0.025 mm³*, and a pad of size 0402 only gets *0.017*. JLCPCB can fill
   and cap such holes, [for nothing from six layers up, for a charge on four](https://jlcpcb.com/blog/five-via-finishes), and does so on the main board. Until 2026-12-26 the screen board had 39 of them, the button board 14,

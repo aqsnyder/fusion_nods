@@ -1,0 +1,58 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before it is ordered".
+
+[[finding]]
+title = "The converters can't be bought today"
+severity = "med"
+tag = "Purchase"
+summary = "DigiKey had no TPSM82903SISR on 2026-12-22 and expects 842 on 6 May 2027. Only U7, the FPGA's core supply, needs its 3 A."
+action = "Fit the TPSM82902 for 2 A at the other six places, it has the same pads. fab-rules.toml allows it there and not at U7."
+refs = ["U7", "U6", "U8", "U9", "U10", "U11", "U12"]
+
+[[finding]]
+title = "Three plugs of the same kind: J6, J7 and J8"
+severity = "med"
+tag = "Bench"
+summary = "Both cameras and the thermal core come in through the same 39-way connector. The core's flex in a camera's plug would put 3.8 V on two of the core's signal pins."
+action = "Go by the print, CAM L, CAM R and CORE, and plug the core in last, after the supplies have been measured at an empty J8."
+refs = ["J6", "J7", "J8"]
+
+[[finding]]
+title = "0.15 mm holes through 1.6 mm, 0.08 mm lines between the balls"
+severity = "med"
+tag = "Fab"
+summary = "JLCPCB names such holes for boards of many layers but doesn't say how deep they may be, and makes such lines only on the way out of a BGA (Q-56). Ten short ones lie at the contacts of J6 and J7."
+action = "Send the board to the fab's engineers with this question before the order."
+refs = ["U1", "U2", "J6", "J7"]
+
+[[finding]]
+title = "Order the precision impedance test"
+severity = "med"
+tag = "Fab"
+summary = "The free test only checks to 20 %. The lines to the cameras, the screens and the memory need 10 %."
+action = "Tick the precision test on the order, and ask for the report."
+refs = ["U1"]
+
+[[finding]]
+title = "The current of the FPGA's core is an estimate"
+severity = "med"
+tag = "Power"
+summary = "U7 gives 3 A. What the real design takes comes out of Efinity's power tool, which our gateware has not been through yet (Q-57)."
+action = "Run the estimate before the order, and measure U7's current and temperature on the first board."
+refs = ["U7", "U1"]
+nets = ["+0V95"]
+
+[[finding]]
+title = "The memory's lines are thinner than Efinix's guide asks"
+severity = "med"
+tag = "Signal integrity"
+summary = "The bus works in our own calculation, with little to spare. No picture depends on it, only the noise reduction (Q-58, D-75)."
+action = "Repeat the calculation with the makers' models before the order. Until then the bus can run slower."
+refs = ["U2", "U1"]
+
+[[finding]]
+title = "Nothing under the soft pads may get taller"
+severity = "low"
+tag = "Mechanical"
+summary = "The housing's lid presses on U1, U2 and six of the converters. It leaves 2.1 mm over U1, 1.8 mm over U2 and 2.35 mm over the converters."
+action = "Compare the height of every replacement part with these before it is bought."
+refs = ["U1", "U2", "U6", "U7", "U9", "U10", "U11", "U12"]

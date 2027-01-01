@@ -464,7 +464,7 @@ def front_pages():
         'comment': COMMENT,
         'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/battery-board_architecture.py',
         'sheets': {'Charger and output': 'USB-C, boost charger with power path, eFuse, head-unit connector',
                    'Cells and protection': 'cell wires, fuse, FETs, gauge, balancing, thermistor'},
         'ordering': ORDERING,

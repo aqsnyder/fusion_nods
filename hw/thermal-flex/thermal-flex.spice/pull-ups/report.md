@@ -19,7 +19,7 @@
 | Supply at 3.14 V, resistors 1 % off the other way | voltage at `R1.2` | 1.7 V | at least 1.62 | same | ✓ |
 | Supply at 3.14 V, resistors 1 % off the other way | voltage at `R3.2` | 1.7 V | at least 1.62 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 00:35 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-25 20:58 UTC (the schematic changed since).
 
 ## Nominal
 
@@ -85,14 +85,14 @@ The DC operating point: every capacitor open, every inductor shorted. Sources fo
 |  |  |
 |---|---|
 | Schematic | `thermal-flex.kicad_sch` and 4 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `4bc84416a0633994…` |
-| Schematic commit | `3b6f728d47ad`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `afdac071be1f33c2…` |
+| Schematic commit | `e101e679bb22` |
 | Sidecar | `thermal-flex.spice.toml` |
 | Models checksum | `e3b0c44298fc1c14…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-25 20:58 UTC |
+| Run at | 2027-01-01 00:14 UTC |
 | Command | `kicad-spice run thermal-flex.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

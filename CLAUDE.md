@@ -99,6 +99,7 @@ they do.
 | [kicad-physics](https://github.com/aqsnyder/kicad-physics) (was kicad-loop-inductance) | Hot loops, rail drops, heat, return paths and impedance, from `hw/<board>/<board>.physics.toml`. Run `all` on the finished board and commit `<board>.physics/` with it. The screen's two supplies and the FPGA core rail matter most. |
 | [kicad-spice](https://github.com/aqsnyder/kicad-spice) | Supplies, switches, sequencing and analogue circuits, from `hw/<board>/<board>.spice.toml`. Commit `<board>.spice/`, but not the makers' model files. |
 | [kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) | Assembly drawings and pick list of every board (`assembly.json`, `assembly/`, both committed), and one order sheet for the whole goggle in [`order/`](order/): run it again after a change to a schematic. |
+| [kicad-review](https://github.com/aqsnyder/kicad-review) | One page per board with sheets, copper, 3D, the other tools' records and our notes for a reviewer (`<board>.review.toml`, committed; the page isn't). After a change on a board correct its notes, then `kicad-review check`. |
 | [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package) | The fab package at a git tag (`hw-v*`). Before that, a trial run of `kicad-macrofab-bom` and `kicad-fab-export` on the commit must pass every check. |
 
 **Every board goes through all of them** (Aaron, 2026-12-22). `python3 hw/toolcheck.py` says what is missing, failing

@@ -238,7 +238,7 @@ def interface_sheet(page):
         y = ya if a in (1, 17) else yb
         g.w((x + 2, y), (x + 5, y))
         if net == 'GND':
-            g.sh.power('GND', pt((x + 5, y)), 'right')
+            g.gl('GND', (x + 5, y), 'right', 'passive')
         else:
             g.gl(net, (x + 5, y), 'right', 'output')
     g.gnd(g.pin(j, 'MP'))
@@ -437,14 +437,10 @@ def illuminator_sheet(page):
     j = g.put('J2', 150, TOP + 52, fields='above')
     for k, net in enumerate(J2):
         p = g.pin(j, str(k + 1))
-        if net == 'GND':
-            g.w((p[0] - 3, p[1]), p)
-            g.sh.power('GND', pt((p[0] - 3, p[1])), 'left')
-        elif net == 'LED_TEMP':
-            g.w((p[0] - 3, p[1]), p)
-            g.gl(net, (p[0] - 3, p[1]), 'left', 'input')
+        g.w((p[0] - 11, p[1]), p)
+        if net in ('GND', 'LED_TEMP'):
+            g.gl(net, (p[0] - 11, p[1]), 'left', 'passive' if net == 'GND' else 'input')
         else:
-            g.w((p[0] - 11, p[1]), p)
             g.lab(net, (p[0] - 11, p[1]))
     g.gnd(g.pin(j, 'MP'))
     return g
@@ -506,7 +502,7 @@ def front_pages():
         'comment': COMMENT,
         'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/ui-board_architecture.py',
         'sheets': {'Interface and buttons': 'flat cable to board A, fuse, buttons, LED temperature',
                    'Illuminator drivers': 'two constant-current LED channels with arm, strobe and level'},
         'ordering': ORDERING,

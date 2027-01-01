@@ -1,0 +1,25 @@
+# What a reviewer of this flex should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before an order".
+
+[[finding]]
+title = "Length and bends are from the model only"
+severity = "med"
+tag = "Mechanical"
+summary = "The flex is folded on its way from the camera into the housing, and both connectors have to be closed there (Q-71)."
+action = "Fold a copy of paper or bare polyimide into the printed housing before the order."
+refs = ["J1", "J2"]
+
+[[finding]]
+title = "100 ohm on the five pairs need a fab that controls it"
+severity = "med"
+tag = "Fab"
+summary = "The picture comes over four data pairs and a clock. JLCPCB doesn't control impedance on flexes. The layers are drawn on a build that PCBWay lists."
+action = "Have PCBWay confirm the build and the 100 ohm in writing."
+refs = ["J1"]
+
+[[finding]]
+title = "Ground on the back ends 3.0 mm before each tip"
+severity = "low"
+tag = "Connector"
+summary = "Hirose advises against copper on both sides of a flex beside an FH26. The ground on the back therefore stops outside both connectors."
+action = "Ask Hirose whether 3.0 mm are enough, or try it on the first flex."
+refs = ["J1", "J2"]

@@ -152,6 +152,8 @@ Everything that this list held until v0.14 is drawn in v0.15. What is left waits
 - **The battery sockets** may be longer behind their panel than Fischer's catalogue tells (Q-72): look before FN-126 and FN-131 are cut.
 - **The thermal core's frame** isn't joined to the housing: it touches anodised faces, soft pads and an O-ring. FLIR wants its magnesium on the chassis, against radio (section 4.2 of its
   [data sheet](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)). A ring of wire under one of its four rear screws would do, to a spot of bare metal on the rear cover (Q-85).
+- **Board A in Onshape** is the one of 2026-12-26. Since 2026-12-31 it has three capacitors more, C87 to C89, and 23 others on its bottom stand closer to the FPGA's balls. `fit.py check main-board` finds room for all of them, and
+  `goggle.glb` shows them already. `boards.py` and `fit.py place` bring them into the document together with the next change, for the sake of the calls.
 - **The mouths of all threads** want a chamfer of 45°, as deep as the thread. No drawing asks for it yet, so it becomes a line of the general notes in `machining.py`. It matters most for the ring FN-130 before the thermal window, whose
   thread begins right at the face of the housing's nose.
 - **0.1 mm of heat paste behind each screen** (D-115) isn't drawn. Put it in together with the screen's measured thickness: `seat` in the display pod, the length 10.34 on the drawing of the pod body, and the carrier's faces in `machining.py`.

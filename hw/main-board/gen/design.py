@@ -306,6 +306,9 @@ def parts():
     add('FB1', 'Device:FerriteBead', '26R 6A', 'Inductor_SMD:L_0603_1608Metric', 'BLM18KG260TN1D', MURATA,
         {1: '3V3_CORE_SW', 2: '+3V3_CORE'})
     c('C10', '22u', '+3V3_CORE')
+    c('C87', '1u', '+3V3')                                          # at the inputs of U14, U15 and U16, as TI asks
+    c('C88', '1u', '+5V3')
+    c('C89', '1u', '+5V3')
     c('C11', '1u', 'VPOD_L')
     c('C12', '1u', 'VPOD_R')
     c('C13', '100n', '+3V3')

@@ -44,7 +44,7 @@ Every logic signal between the main board and the cameras, the core and the scre
 
 A camera sends its picture over four lanes beside a clock. At 1,782 Mbit/s a bit lasts 561 ps, and the standard leaves the wiring a tenth: 56 ps, as long as a signal takes for 8 to 10 mm of track.
 
-No board can tell alone whether that is kept. So a program follows every line from chip to chip. It found the cameras' lanes up to 86 ps off. The five pairs then took other places on the flex, where a long way on one board meets a short one on the next, and at most 40 ps are left (D-114).
+No board can tell alone whether that is kept. So a program follows every line from chip to chip. It found the cameras' lanes up to 86 ps off. The five pairs then took other places on the flex, where a long way on one board meets a short one on the next, and at most 28 ps are left (D-114).
 
 ### Where does their ground meet the housing?
 
@@ -149,9 +149,9 @@ To take out noise, the FPGA keeps the last pictures in a memory chip next to it.
 </div>
 <div>
 
-**It works by this calculation.** A bit lasts 400 ps. After everything the memory takes, 92 ps are left when writing and 72 ps when reading, where at least 60 ps were asked. Lines as wide as the maker asks for would leave 108 ps.
+**It works by this calculation.** A bit lasts 400 ps. After everything the memory takes, 102 ps are left when writing and 84 ps when reading, where at least 60 ps were asked. Lines as wide as the maker asks for would leave 130 ps.
 
-**One setting decides.** The memory has to end its lines in a resistor inside the chip. The FPGA's design tool starts with that switched off, and then writing can fail.
+**One setting decides.** The memory has to end its lines in a resistor inside the chip. The FPGA's design tool starts with that switched off, and then only 36 ps are left when writing.
 
 </div>
 </div>

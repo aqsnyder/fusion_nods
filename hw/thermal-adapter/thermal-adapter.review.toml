@@ -1,0 +1,25 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Open before an order".
+
+[[finding]]
+title = "J1 follows FLIR's drawing, no core has been plugged in"
+severity = "med"
+tag = "Connector"
+summary = "The orientation is taken from FLIR's data sheet. The holes for the core's own screws are missing, because their places stand in a drawing that needs a login (Q-28)."
+action = "Get the drawing before the order. Power the board without a core first and measure 3.3 V at J1's supply contacts."
+refs = ["J1"]
+
+[[finding]]
+title = "Hold the FMC card beside H1, H2 and J2"
+severity = "med"
+tag = "Mechanical"
+summary = "That the card's holes stand 29.65 mm apart and its even pins lie at the outer edge was read off photographs in Efinix's guide (Q-29)."
+action = "Print the outline at full size and lay it on the card before ordering."
+refs = ["J2", "H1", "H2"]
+
+[[finding]]
+title = "43 places where a signal's return has to find its way"
+severity = "low"
+tag = "Layout"
+summary = "Tracks cross from ground to a supply plane there, or change layer away from a capacitor. They carry 1.8 V signals of 27 MHz or less with 33 ohm in series, or lines that are set once."
+action = "Accepted for this bench board. Look at them again if the core's data bus shows errors."
+refs = ["U6", "U7", "U8"]

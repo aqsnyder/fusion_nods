@@ -303,10 +303,10 @@ Not everything at once. In this order each step answers questions that decide on
 
 | | What | Costs | What it answers |
 |---|---|---|---|
-| **1** | The camera module with a [CS mount](#the-lens-on-the-camera), three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-2gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$340 to $540* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
+| **1** | The camera module with a [CS mount](#the-lens-on-the-camera), three of each of the [two lenses](low-light.md#the-lens), and a [Raspberry Pi 5 with card, supply and cables](https://www.pishop.us/product/raspberry-pi-5-starter-kit-4gb/), which the [calibration](calibration.md#what-it-takes) needs anyway | *$370 to $570* | Is the night picture good enough (Q-12)? Which lens (Q-34, Q-84), high or bright (Q-78)? Does a warm camera show a pattern (Q-87)? How strong a near lens (Q-92)? |
 | **2** | The screen with the pancake lens and the one with the HDMI board, on a computer | $911 to $1,070 | What such a lens looks like, and whether the custom pair is worth its price (Q-21) |
 | **3** | The used Boson 320 [with a short lens](thermal.md#which-lens-the-stand-in-should-have) and board C, on a computer by USB | $340 to $400, and the board | Is board C right (THM-4)? Is the core's software new enough to follow a sync? |
-| **4** | The kit and all the rest | The rest of *$3,265 to $4,644* | Everything above |
+| **4** | The kit and all the rest | The rest of *$3,275 to $4,664* | Everything above |
 
 **The one part that may be gone by then is the kit.** DigiKey had 6 of them on 2026-12-24, and the next ones take 75 weeks. Its [sister with the Tz170](part-forecast.md#a-second-fpga-for-the-same-pads) then does it
 too: 22 in stock, about $400, without the cards.

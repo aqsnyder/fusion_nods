@@ -206,7 +206,7 @@ def studies(folder):
     return out
 
 
-KINDS = {"loops": "Hot loops of the converters", "rails": "Voltage lost in the copper", "thermal": "Heat", "impedance": "Impedance of fast lines", "returns": "Return paths of fast signals", "membus": "Memory lines at full speed", "spice": "Circuit simulation"}
+KINDS = {"loops": "Supply loops", "rails": "Voltage lost in the copper", "thermal": "Heat", "impedance": "Impedance of fast lines", "returns": "Return paths of fast signals", "membus": "Memory lines at full speed", "spice": "Circuit simulation"}
 
 
 def judged(s):

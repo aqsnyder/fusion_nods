@@ -21,6 +21,7 @@
     "- The bench adapter (hw/thermal-adapter) does the same job on the development kit, with buffers on every signal.",
     "- Requirements, decisions and open questions: docs/thermal.md, docs/boards.md, hw/thermal-flex/README.md."
   ],
+  "architecture": "architecture/thermal-flex_architecture.py",
   "sheets": {
     "Flex": "core connector, supply capacitors, two pull-ups, 39 way tail to board A"
   },

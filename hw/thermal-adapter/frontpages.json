@@ -20,6 +20,7 @@
     "- Control: UART, reset (open drain), EXT_SYNC in either direction (HOST_SYNC_DIR), USB 2.0 on J3.",
     "- Requirements, decisions and open questions: docs/thermal.md, docs/boards.md, hw/thermal-adapter/README.md."
   ],
+  "architecture": "architecture/thermal-adapter_architecture.py",
   "sheets": {
     "Power": "USB-C, 5 V source select, eFuse, 3.3 V buck, core switch, 1.8 V rail",
     "Boson core": "core connector, decoupling, reset driver, EXT_SYNC transceiver",

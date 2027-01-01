@@ -1121,7 +1121,7 @@
 		(dnp no)
 		(uuid "a438a25e-81b2-5e2b-a7a1-8e3fcaf76d08")
 		(property "Reference" "D1"
-			(at 71.12 58.42 0)
+			(at 71.12 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1132,7 +1132,7 @@
 			)
 		)
 		(property "Value" "SFH 4715B"
-			(at 71.12 60.96 0)
+			(at 71.12 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1642,7 +1642,7 @@
 		(dnp no)
 		(uuid "f17e185a-c0cc-5c59-8e59-199b90dc755e")
 		(property "Reference" "D2"
-			(at 190.5 58.42 0)
+			(at 190.5 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1653,7 +1653,7 @@
 			)
 		)
 		(property "Value" "SFH 4715B"
-			(at 190.5 60.96 0)
+			(at 190.5 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2163,7 +2163,7 @@
 		(dnp no)
 		(uuid "43171ca1-7a76-55a0-87ed-8fa6fd15de43")
 		(property "Reference" "D3"
-			(at 309.88 58.42 0)
+			(at 309.88 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2174,7 +2174,7 @@
 			)
 		)
 		(property "Value" "SFH 4715B"
-			(at 309.88 60.96 0)
+			(at 309.88 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

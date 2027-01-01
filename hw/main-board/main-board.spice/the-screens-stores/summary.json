@@ -5,10 +5,10 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2026-12-26T01:45:38Z",
+ "generated": "2027-01-01T01:27:34Z",
  "schematic": {
   "file": "main-board.kicad_sch",
-  "sha256": "55340c4323da915574279381d2c47b70a9b447389a273f850951e039093f50fc",
+  "sha256": "1427c11e442a9abef222d86df5e9c7241f98a3824de7ba00ad956f60249d84c1",
   "files": [
    "main-board.kicad_sch",
    "banks.kicad_sch",
@@ -27,7 +27,7 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "be943231b4faf62913240e1826bc97f659f95318",
    "dirty": true
   }
  },
@@ -79,6 +79,9 @@
   "C81",
   "C82",
   "C83",
+  "C87",
+  "C88",
+  "C89",
   "C100",
   "C101",
   "C102",
@@ -307,7 +310,7 @@
      "probe": "U15.4",
      "measure": "max",
      "max": 1.0,
-     "value": 0.822332025,
+     "value": 0.822331173,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -316,7 +319,7 @@
      "probe": "U16.4",
      "measure": "max",
      "max": 1.0,
-     "value": 0.822332025,
+     "value": 0.822331173,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -326,7 +329,7 @@
      "measure": "max",
      "from": 0.0215,
      "max": 0.2,
-     "value": 0.156053847,
+     "value": 0.156053826,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -336,7 +339,7 @@
      "measure": "min",
      "from": 0.029,
      "min": 5.1,
-     "value": 5.32196482,
+     "value": 5.32196796,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -346,7 +349,7 @@
      "measure": "min",
      "from": 0.029,
      "min": 5.1,
-     "value": 5.32176401,
+     "value": 5.32176937,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -356,7 +359,7 @@
      "measure": "min",
      "from": 0.029,
      "min": 5.1,
-     "value": 5.32176401,
+     "value": 5.32176937,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -365,7 +368,7 @@
      "probe": "+5V3",
      "measure": "max",
      "max": 5.5,
-     "value": 5.32199973,
+     "value": 5.32199963,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -375,7 +378,7 @@
      "measure": "min",
      "from": 0.0055,
      "min": 3.36,
-     "value": 3.39773521,
+     "value": 3.39776235,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -384,7 +387,7 @@
   }
  ],
  "since": {
-  "record": "2026-12-25T21:26:53Z",
+  "record": "2027-01-01T00:28:23Z",
   "changed": [
    "the schematic"
   ],

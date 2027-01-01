@@ -26,8 +26,8 @@ paid. Low and High are for the whole line.
 | Microcontroller, motion sensor, small parts, infrared lamp | 1 | 120 | 200 | Prototype | [E] |
 | Battery pack, cells, charger | 1 | 60 | 120 | Prototype | [E] |
 | Printed housing, latency rig, things for the trials | 1 | 200 | 400 | Prototype | [E] |
-| Calibration kit: two small cameras, Raspberry Pi 5, board, stand | 1 | 230 | 310 | Prototype | [E] |
-| **Prototype subtotal** | | **3,265** | **4,644** | | |
+| Calibration kit: two small cameras, Raspberry Pi 5, board, stand | 1 | 240 | 330 | Prototype | [E] |
+| **Prototype subtotal** | | **3,275** | **4,664** | | |
 | Teledyne FLIR Boson+ 640, 50 degree lens | 1 | 5,847 | 6,961 | Final | [V] |
 | Second IMX585 module | 1 | 150 | 350 | Final | [E] |
 | Second low-light lens | 1 | 0 | 300 | Final | [E] |
@@ -42,12 +42,12 @@ paid. Low and High are for the whole line.
 | Wilcox G24 mount and dovetail shoe | 1 | 546 | 608 | Final | [V] |
 | Hard case, foam cut for it, a canister of silica gel | 1 | 115 | 145 | Final | [V] |
 | **Final subtotal** | | **12,226** | **20,585** | | |
-| Contingency, 15% of everything except the Boson+ | | 1,447 | 2,740 | | |
-| **Programme total** | | **16,938** | **27,969** | | |
+| Contingency, 15% of everything except the Boson+ | | 1,448 | 2,743 | | |
+| **Programme total** | | **16,949** | **27,992** | | |
 
 The high column stacks every worst case, including the industrial-grade core. A realistic outcome with the
 professional-grade core is **$17-21k**, of which about **$3.8-5.3k** (with contingency) is spent before the Boson+ has to
-be ordered. It doesn't have to be spent at once: [the first step](bench.md#what-to-buy-first), the camera with two kinds of lenses on a Raspberry Pi, is *$340 to $540* and shows whether the night picture is good enough.
+be ordered. It doesn't have to be spent at once: [the first step](bench.md#what-to-buy-first), the camera with two kinds of lenses on a Raspberry Pi, is *$370 to $570* and shows whether the night picture is good enough.
 
 **About $4,000 of that is what any climate and 20 m of water cost** ([toughness](toughness.md)). Until 2026-12-23 it was $13-16k. The windows come to $564 with zinc selenide before the thermal
 lens or $2,075 with germanium (Q-76), the battery case is metal, there are 25 metal parts instead of 15, and every joint has its O-ring.

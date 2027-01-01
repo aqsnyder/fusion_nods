@@ -836,7 +836,7 @@
 			(symbol "Screen_1.03in_81pin_1_1"
 				(rectangle
 					(start -15.24 30.48)
-					(end 15.24 -30.48)
+					(end 15.24 -35.56)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1869,7 +1869,7 @@
 					)
 				)
 				(pin passive line
-					(at -8.89 -33.02 90)
+					(at -8.89 -38.1 90)
 					(length 2.54)
 					(name "VSS"
 						(effects
@@ -1887,7 +1887,7 @@
 					)
 				)
 				(pin passive line
-					(at -8.89 -33.02 90)
+					(at -8.89 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "VSS"
@@ -1906,7 +1906,7 @@
 					)
 				)
 				(pin passive line
-					(at -8.89 -33.02 90)
+					(at -8.89 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "VSS"
@@ -1925,7 +1925,7 @@
 					)
 				)
 				(pin passive line
-					(at -8.89 -33.02 90)
+					(at -8.89 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "VSS"
@@ -1944,7 +1944,7 @@
 					)
 				)
 				(pin passive line
-					(at -6.35 -33.02 90)
+					(at -6.35 -38.1 90)
 					(length 2.54)
 					(name "AVSS"
 						(effects
@@ -1962,7 +1962,7 @@
 					)
 				)
 				(pin passive line
-					(at -6.35 -33.02 90)
+					(at -6.35 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "AVSS"
@@ -1981,7 +1981,7 @@
 					)
 				)
 				(pin passive line
-					(at -6.35 -33.02 90)
+					(at -6.35 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "AVSS"
@@ -2000,7 +2000,7 @@
 					)
 				)
 				(pin passive line
-					(at -6.35 -33.02 90)
+					(at -6.35 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "AVSS"
@@ -2019,7 +2019,7 @@
 					)
 				)
 				(pin passive line
-					(at -6.35 -33.02 90)
+					(at -6.35 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "AVSS"
@@ -2038,7 +2038,7 @@
 					)
 				)
 				(pin passive line
-					(at -3.81 -33.02 90)
+					(at -3.81 -38.1 90)
 					(length 2.54)
 					(name "OVSS"
 						(effects
@@ -2056,7 +2056,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(name "MVSS"
 						(effects
@@ -2074,7 +2074,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2093,7 +2093,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2112,7 +2112,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2131,7 +2131,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2150,7 +2150,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2169,7 +2169,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2188,7 +2188,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2207,7 +2207,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2226,7 +2226,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2245,7 +2245,7 @@
 					)
 				)
 				(pin passive line
-					(at -1.27 -33.02 90)
+					(at -1.27 -38.1 90)
 					(length 2.54)
 					(hide yes)
 					(name "MVSS"
@@ -2264,7 +2264,7 @@
 					)
 				)
 				(pin passive line
-					(at 1.27 -33.02 90)
+					(at 1.27 -38.1 90)
 					(length 2.54)
 					(name "OTP_PWR"
 						(effects
@@ -2282,7 +2282,7 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 -33.02 90)
+					(at 3.81 -38.1 90)
 					(length 2.54)
 					(name "EN_EXT_VDD"
 						(effects
@@ -2300,7 +2300,7 @@
 					)
 				)
 				(pin passive line
-					(at 6.35 -33.02 90)
+					(at 6.35 -38.1 90)
 					(length 2.54)
 					(name "EN_AOI"
 						(effects
@@ -2318,7 +2318,7 @@
 					)
 				)
 				(pin passive line
-					(at 8.89 -33.02 90)
+					(at 8.89 -38.1 90)
 					(length 2.54)
 					(name "IF_SEL"
 						(effects
@@ -2709,28 +2709,34 @@
 		)
 	)
 	(junction
-		(at 95.25 129.54)
+		(at 95.25 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e50b6390-f7fe-588a-a924-eeac5d950120")
+		(uuid "d4e12a01-3300-56f4-9b04-43d36321d079")
 	)
 	(junction
-		(at 97.79 129.54)
+		(at 97.79 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "416cd0fa-bf0b-5f5d-9c29-e09e20635109")
+		(uuid "4a1ab5f5-62e8-5f99-86e9-3f9c4f33320d")
 	)
 	(junction
-		(at 100.33 129.54)
+		(at 100.33 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a27935fb-0275-5311-84a3-ced1366293ce")
+		(uuid "3c8c2318-8cfc-5f45-a501-86995c247b42")
 	)
 	(junction
-		(at 102.87 129.54)
+		(at 101.6 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6148d0b3-11d6-546b-82c3-0c215c820da0")
+		(uuid "3760b018-6ae6-5e96-a29f-a12e4a04a560")
+	)
+	(junction
+		(at 102.87 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "83d3761d-0036-5771-a149-7e2b12f5219e")
 	)
 	(junction
 		(at 104.14 198.12)
@@ -2739,16 +2745,16 @@
 		(uuid "4ccc565d-9b12-5ad0-8e76-20200d3f2d22")
 	)
 	(junction
-		(at 105.41 129.54)
+		(at 105.41 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "95b988bf-8445-527c-a7ba-011cdd972845")
+		(uuid "c25dbe6a-b581-5007-9e43-f0fd08b39310")
 	)
 	(junction
-		(at 107.95 129.54)
+		(at 107.95 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f57da4f3-cbb4-5c5a-b062-6f91c1489303")
+		(uuid "e4149803-df40-503f-a015-4389287c92bd")
 	)
 	(no_connect
 		(at 83.82 121.92)
@@ -3155,103 +3161,123 @@
 	)
 	(wire
 		(pts
-			(xy 92.71 127) (xy 92.71 129.54)
+			(xy 92.71 132.08) (xy 92.71 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6c5c2da1-f964-5a14-821b-cc770e7dc088")
+		(uuid "0f0002a5-d725-5399-9de1-0e2dc59dfa9c")
 	)
 	(wire
 		(pts
-			(xy 92.71 129.54) (xy 95.25 129.54)
+			(xy 92.71 134.62) (xy 95.25 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "be3ccaf5-fee5-5d45-9471-cb864943ce49")
+		(uuid "ad35346d-0c86-5741-9a75-1796cc7c606d")
 	)
 	(wire
 		(pts
-			(xy 95.25 127) (xy 95.25 129.54)
+			(xy 95.25 132.08) (xy 95.25 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "06392d0f-41bb-56f5-a560-7ec4a9720e20")
+		(uuid "5ddd16fe-a479-55c7-87d6-82e21ee002b3")
 	)
 	(wire
 		(pts
-			(xy 95.25 129.54) (xy 97.79 129.54)
+			(xy 95.25 134.62) (xy 97.79 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d588b86c-25f1-59cd-9bc5-4c73282acd0b")
+		(uuid "636b3925-5aa5-5a67-a58f-c21c07fe02a2")
 	)
 	(wire
 		(pts
-			(xy 97.79 127) (xy 97.79 129.54)
+			(xy 97.79 132.08) (xy 97.79 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9d8421d8-1dc0-5162-b131-d3b93dd2c943")
+		(uuid "833317f8-fadf-502a-97cf-767154b0f28f")
 	)
 	(wire
 		(pts
-			(xy 97.79 129.54) (xy 100.33 129.54)
+			(xy 97.79 134.62) (xy 100.33 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "52c9609f-8c52-52c6-a1c1-365d341bd533")
+		(uuid "2e4c6923-87ee-56d1-bbda-5ed01c235bdd")
 	)
 	(wire
 		(pts
-			(xy 100.33 127) (xy 100.33 129.54)
+			(xy 100.33 132.08) (xy 100.33 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9aaec249-cf40-5fca-a5e4-a09ec873f5a3")
+		(uuid "cd96e76c-6764-56d3-9919-4b8559505255")
 	)
 	(wire
 		(pts
-			(xy 100.33 129.54) (xy 102.87 129.54)
+			(xy 100.33 134.62) (xy 101.6 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "54026877-c3f0-5718-8b3f-9ee26ff643a5")
+		(uuid "1ba720ba-388c-5dcf-82a4-c5ac7df11296")
 	)
 	(wire
 		(pts
-			(xy 102.87 127) (xy 102.87 129.54)
+			(xy 101.6 134.62) (xy 101.6 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "61a999f7-f6a8-53cb-b201-fa41dedf7fe0")
+		(uuid "28c786a7-8504-50e7-81d2-7a274a3baf84")
 	)
 	(wire
 		(pts
-			(xy 102.87 129.54) (xy 105.41 129.54)
+			(xy 101.6 134.62) (xy 102.87 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "de52ed5f-13e9-522d-9eec-d80e401e6849")
+		(uuid "4af930c6-1a6a-50d9-87c1-1fe97b1215b3")
+	)
+	(wire
+		(pts
+			(xy 102.87 132.08) (xy 102.87 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27c25f0e-420d-5bfb-8eea-ff728205baec")
+	)
+	(wire
+		(pts
+			(xy 102.87 134.62) (xy 105.41 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a55a527e-e086-5506-acad-c93f9b4098f1")
 	)
 	(wire
 		(pts
@@ -3275,53 +3301,53 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 127) (xy 105.41 129.54)
+			(xy 105.41 132.08) (xy 105.41 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e632b36f-09f7-500c-89c9-12c50793466d")
+		(uuid "8961717a-895e-579a-95af-e3184b950714")
 	)
 	(wire
 		(pts
-			(xy 105.41 129.54) (xy 107.95 129.54)
+			(xy 105.41 134.62) (xy 107.95 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0922001a-3465-57fa-becb-91f9d2025654")
+		(uuid "026a8347-ba20-571d-a841-0823f6f40c67")
 	)
 	(wire
 		(pts
-			(xy 107.95 127) (xy 107.95 129.54)
+			(xy 107.95 132.08) (xy 107.95 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "75b1bc36-bd65-56a0-be5d-965fa8013fe4")
+		(uuid "a2a6a8ad-7890-530f-b7d4-983cd0c951be")
 	)
 	(wire
 		(pts
-			(xy 107.95 129.54) (xy 110.49 129.54)
+			(xy 107.95 134.62) (xy 110.49 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "56f683d1-4273-5094-87e8-cc87b0befcd5")
+		(uuid "56975847-0872-509c-bc43-6396009af521")
 	)
 	(wire
 		(pts
-			(xy 110.49 127) (xy 110.49 129.54)
+			(xy 110.49 132.08) (xy 110.49 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b0c4fc59-f95b-505e-b298-8401b0eb97a0")
+		(uuid "2ef5d62e-6ccf-5f07-bb8f-c41abc89247a")
 	)
 	(wire
 		(pts
@@ -5310,7 +5336,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 102.87 129.54 0)
+		(at 101.6 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5320,7 +5346,7 @@
 		(dnp no)
 		(uuid "dfa3b5cc-df9d-5a24-926c-ee73c98a7f58")
 		(property "Reference" "#PWR6002"
-			(at 102.87 129.54 0)
+			(at 101.6 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5331,7 +5357,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 102.87 132.68 0)
+			(at 101.6 140.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5343,7 +5369,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 102.87 129.54 0)
+			(at 101.6 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5354,7 +5380,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 102.87 129.54 0)
+			(at 101.6 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5365,7 +5391,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 102.87 129.54 0)
+			(at 101.6 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

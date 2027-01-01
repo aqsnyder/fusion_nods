@@ -4,7 +4,7 @@
 
 Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, with 7 mohm in series, from Murata's table; U6 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U7 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U8 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U9 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U10 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U11 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U12 (TPSM82903SISR): averaged converter from SLVSG64B: EN 1.0/0.9 V, delay {tdly} ms, 2.5 uA soft start x 0.75, PG at 96 %, 7.5 ohm discharge, 4 A limit; reads its own setting resistors; U14 (TPS22919DCKR): load switch from its data sheet: tells its current at pin 4, which the board leaves open, 1 V for 1 A. ON 0.7 V, works from 1.6 V on, 0.65 ms delay, a rise of 1.8 V/ms at 1.8 V, 2.6 at 3.6 V and 3.2 at 5 V, 90 mohm, 24 ohm discharge, 530k at ON while low. Results that depend on these parts are estimates until the maker's models replace them.
 
-150 parts of `main-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
+153 parts of `main-board.kicad_sch` simulated in ngspice 42, cut out by sheet (`/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/`). Each analysis is one ngspice run, with its deck in `inputs/`. The table at the end says which model each part took and why any part was left out.
 
 ![The schematic sheets the circuit was cut from, plotted by kicad-cli](schematic.png)
 
@@ -30,7 +30,7 @@ Placeholder models: FB1 (BLM18KG260TN1D): the bead as 0.04 uH beside 26 ohm, wit
 | Order | highest at `+1V1` from 0.0405 s | 527 mV | at most 0.9 | same | ✓ |
 | Order | highest at `+1V8` from 0.055 s | 44.5 nV | at most 0.1 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-25 21:26 UTC (the schematic changed since).
+Nothing has moved since the record of 2027-01-01 00:28 UTC (the schematic changed since).
 
 ## Order
 
@@ -62,7 +62,7 @@ A transient run from 0 to 60 ms.
 
 |  |  |
 |---|---|
-| Parts simulated | 150 |
+| Parts simulated | 153 |
 | Left out | none |
 | Sheets | `/Converters/`, `/Switched rails/`, `/FPGA and memory supplies/` |
 | Nets held by sources | `VIN_SYS` = PULSE(0 7.2 0 200u 200u 1 2), `PWR_EN` = PULSE(0 3.3 6m 1u 1u 34m 1) |
@@ -106,6 +106,9 @@ A transient run from 0 to 60 ms.
 | C81 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C82 | 22u | GRM21BC81C226ME44L | built in | simulated |
 | C83 | 4n7 | GRM155R71H472KA01D | built in | simulated |
+| C87 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C88 | 1u | GRM155Z71A105KE01D | built in | simulated |
+| C89 | 1u | GRM155Z71A105KE01D | built in | simulated |
 | C100 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C101 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
 | C102 | 1u 0201 | GRM033C81A105ME05D | built in | simulated |
@@ -226,14 +229,14 @@ A transient run from 0 to 60 ms.
 |  |  |
 |---|---|
 | Schematic | `main-board.kicad_sch` and 14 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `55340c4323da9155…` |
-| Schematic commit | `a67b08b26c3e`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `1427c11e442a9abe…` |
+| Schematic commit | `be943231b4fa`, plus uncommitted changes |
 | Sidecar | `main-board.spice.toml` |
 | Models checksum | `ddbfcf15e0a8a0cc…` |
 | Simulator | ngspice 42 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-26 01:45 UTC |
+| Run at | 2027-01-01 01:27 UTC |
 | Command | `kicad-spice run main-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool.

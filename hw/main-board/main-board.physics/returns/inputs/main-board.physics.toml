@@ -53,10 +53,45 @@ port = "U12:1-11"
 path = ["C80:2-1"]
 max_nH = 3
 
+# The FPGA's quiet supplies: from a ball, through the capacitor that stands at it, to the nearest ground ball. QUIET in gen/layout.py has 23 such
+# parts. All were measured like this when the board was laid out on 2026-12-31, and had 1.1 to 1.8 nH; kept here is the longest of each supply.
+# Before that day most of them stood round the chip, and 17 of the 23 had 2.2 to 10.4 nH. The 2 nH are our own limit.
+[[loop]]
+name = "FPGA 0V95_A: C117 at U1 H10, VCCA, bottom right"
+port = "U1:H10-J9"
+path = ["C117:2-1"]
+max_nH = 2
+
+[[loop]]
+name = "FPGA 0V85_PLL: C126 at U1 T11, the memory's PLL"
+port = "U1:T11-R12"
+path = ["C126:2-1"]
+max_nH = 2
+
+[[loop]]
+name = "FPGA 1V8: C146 at U1 D21, lines of banks 2A to 2C"
+port = "U1:D21-F22"
+path = ["C146:2-1"]
+max_nH = 2
+
+[[loop]]
+name = "FPGA 1V8_MIPI: C151 at U1 P4, MIPI 0 and 1, sending"
+port = "U1:P4-P2"
+path = ["C151:2-1"]
+max_nH = 2
+
+[[loop]]
+name = "FPGA 3V3_FPGA: C155 at U1 G8, 3.3 V lines, bottom right"
+port = "U1:G8-F9"
+path = ["C155:2-1"]
+max_nH = 2
+
 # The pairs. This check takes a line as the rectangle that is drawn. Etched, its top is 0.018 mm narrower, and JLCPCB's calculator
 # counts that: between two planes it gives 4 to 6 % more. Lines of 0.0902 mm, 0.17 mm apart, are its 100 ohm and 96 here; the
 # 0.08 mm lines of the fan-outs, 0.09 mm apart, are 94 there and 89 here. So 12 % too low here is about 7 % there. Where the supply
 # layer beside a pair has a gap, 107 to 109 here are up to 114 there.
+# Two pairs of each link are kept here. All thirty were measured like this on 2027-01-01, and every one was inside. After new copper on the
+# signal layers do that again, with the other eighteen in the list.
 [impedance]
 tolerance_pct = 12
 
@@ -69,7 +104,6 @@ ohm = 100
 name = "Camera L, D0"
 pair = ["CSI_L_D0_P", "CSI_L_D0_N"]
 ohm = 100
-allow_mm = 6.5              # 4.4 mm of it run between this camera's clock line and the board's edge, where the two lines can't part
 
 [[line]]
 name = "Screen L port 1, pair 3"

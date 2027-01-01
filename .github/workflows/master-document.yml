@@ -70,7 +70,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r master-doc/requirements.txt
-      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils fonts-liberation-sans-narrow      # the font of the boards' architecture drawings
       # A chapter that is behind the repository says so on its first page.
       - run: python3 master-doc/build.py
       - uses: actions/upload-artifact@v7

@@ -60,6 +60,8 @@ hw/
     <board>.membus.toml, .membus/  the memory bus for membus.py, where a board has one, and its record
     <board>.spice.toml, .spice/    circuits and limits for kicad-spice, and its records
     assembly.json, assembly/       notes for kicad-assembly, and its drawings and pick list
+    <board>.review.toml            what a reviewer should look at: kicad-review shows each note at its part
+    architecture/                  the drawing on the board's Architecture page, and the Python file that describes it
     fab-rules.toml                 order settings, consigned parts and remarks for the fab package
     mfg/v<revision>/               released fab package for that revision
 ```
@@ -92,6 +94,8 @@ kicad-cli pcb drc --severity-error --severity-warning --schematic-parity $B.kica
 kicad-spice run   $B.kicad_sch                                                 # writes $B.spice/
 kicad-physics all $B.kicad_pcb                                                 # writes $B.physics/
 kicad-assembly    hw/<board>                                                   # writes hw/<board>/assembly/
+kicad-review check $B.kicad_pro                                                # after the others: it says too when their records are older than the board
+kicad-review build $B.kicad_pro -o ../<board>.html                             # sheets, copper, 3D, records and our notes on one page. Not committed
 kicad-order-sheet                                                              # writes order/: parts for the whole goggle
 git commit ...                                                                 # the next two read the commit
 kicad-macrofab-bom HEAD --project-dir hw/<board> --out ../fab/<board>/bom
@@ -105,12 +109,16 @@ Then the board goes into the 3D file of the whole goggle and into the master doc
 
 **When a tool has a new version,** move its pin in `requirements-tools.txt` or `requirements-spice.txt`, copy the template's scripts by its `update-repo`, and run every board through all of it again. `kicad-physics` and
 `kicad-spice` say themselves what has moved since the last record. If nothing has, the old records stay: `toolcheck.py` goes by the board and not by the tool. Last done on 2026-12-24, when the tools learnt KiCad 9 and 11: nothing
-moved on any of the ten boards.
+moved on any of the ten boards. Nor did it on 2026-12-31, when the sheets were drawn anew and every simulated circuit ran again.
 
 Records are committed together with the board that they were made from, without `report.html`. A maker's simulation
 model is not ours to pass on: keep it out of the repository, and the decks that contain it too. The board's README
 has a table with the result of each tool. What a passing package needs, learnt on the first boards:
 
+- `<board>.review.toml` holds what a reviewer should look at, the open points of the board's README, each with its parts. Correct it when one of them is settled or a part gets another name;
+  `toolcheck.py` compares its parts and nets with the board. `severity = "high"` is for what forbids an order: it makes `kicad-review check` fail.
+- The drawing on a board's Architecture page is described in `architecture/<board>_architecture.py`, as the template's README explains. `tools/frontpages.py` draws it and puts it on the page, for which it needs Chrome or
+  Chromium and the font Liberation Sans Narrow. KiCad's container has neither, so the script runs once more outside it after `gen/gen_sch.py`. A net's new name or a new block there wants a look at this file.
 - Layers, copper weights and thickness come from [`tools/stackups.py`](tools/stackups.py), the list of what JLCPCB and PCBWay really build (D-116); `gen/layout.py` writes them into the board. Never set them in KiCad's Board Setup.
 - The order sheet takes the layers from the board and the rest from `[spec]` in `fab-rules.toml`: the stack-up's name, the copper inside, which nets want which impedance, and which test. Without the row `impedance` it says "Impedance control: None".
 - An assembly line takes boards from 70 x 70 mm only, so ours get a frame. Where it may hold them stands in [`tools/tabs.py`](tools/tabs.py); its line for each board goes into `[notes] fab` of `fab-rules.toml`.
@@ -118,8 +126,8 @@ has a table with the result of each tool. What a passing package needs, learnt o
 - To KiCad a screw has no width: whether its head meets the pad under it, rests on the solder mask round it, or gets to another line when it sits off centre, by up to 0.17 mm in a hole for M1.6, is for [`tools/screws.py`](tools/screws.py) (D-118). A hole of another size, a wider head or a new post needs its list `BOARDS`.
 - Read the rule check's warnings too. CI and the fab package only stop at errors, and so labels of 0.8 mm had passed on seven boards, though JLCPCB prints from 1.0 mm on. `lib_footprint_issues` is harmless: it means that the machine has
   no list of KiCad's own libraries.
-- Labels are 0.8 mm wide and 1.0 high (`LETTERS` in the generators), with lines of 0.15: legible, and no wider than the 0.8 mm letters were. [`tools/labels.py`](tools/labels.py) finds what is smaller. Where there is no room, as on
-  `main-board`, the order asks for JLCPCB's finer printing by the row `silkscreen` in `fab-rules.toml`.
+- Labels are 0.8 mm wide and 1.0 high (`LETTERS` in the generators), with lines of 0.15: legible, and no wider than the 0.8 mm letters were. [`tools/labels.py`](tools/labels.py) finds what is smaller. Where a part's name has no room,
+  as on `main-board`, it is left out and only stands on the assembly drawing. JLCPCB's finer printing takes 0.8 mm, if the row `silkscreen` in `fab-rules.toml` asks for it; no board needs it.
 - To KiCad two pieces of copper are joined as soon as they overlap by a corner. On `ui-board` and `display-board` a line hung on the rim of a test point by 0.07 mm. The layout scripts now lead such
   a line on to the middle (`into_test_points`), and a rule in the `.kicad_dru` of these two and of `sensor-board`, `thermal-adapter`, `screen-adapter` and `battery-board` refuses every joint under
   0.09 mm, the thinnest line of their fab's profile. All other boards were looked at once by program (2026-12-26): the narrowest joint there, 0.067 mm in the memory clock's

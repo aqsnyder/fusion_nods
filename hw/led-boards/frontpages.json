@@ -16,10 +16,11 @@
   "overview": [
     "The three infrared lights of the goggle: two flood boards behind sapphire windows on the chin and one spot board behind a 10 mm lens. One LED each, on a small aluminium core board that carries its heat into the housing.",
     "- Flood: two SFH 4715B in series, no lens, 80 degree beam. Spot: one, 18.5 degrees with the Carclo 10412 lens.",
-    "- 0.90 A each from board F, strobed with the cameras' exposure.",
-    "- One 10 k thermistor on the left flood board tells board F when to turn the light down.",
+    "- 0.90 A each from board F, dimmed by pulses in step with the cameras' pictures.",
+    "- One 10 k thermistor on the left flood board tells the microcontroller when to turn the light down.",
     "- Requirements, decisions and open questions: docs/low-light.md, hw/led-boards/README.md."
   ],
+  "architecture": "architecture/led-boards_architecture.py",
   "sheets": {
     "Lights": "two flood boards, one spot board and their wires"
   },

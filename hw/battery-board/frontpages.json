@@ -20,6 +20,7 @@
     "- Output: U3 (TPS259571) limits the cable to 2.2 A and cuts off below 5.3 V without any firmware.",
     "- Requirements PWR-1, PWR-2 and PWR-4. Notes: docs/power.md, hw/battery-board/README.md."
   ],
+  "architecture": "architecture/battery-board_architecture.py",
   "sheets": {
     "Charger and output": "USB-C, boost charger with power path, eFuse, head-unit connector",
     "Cells and protection": "cell wires, fuse, FETs, gauge, balancing, thermistor"

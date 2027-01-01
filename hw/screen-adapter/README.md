@@ -17,6 +17,7 @@ One adapter carries one screen. The kit has room for two.
 | kicad-physics, [records](screen-adapter.physics) | All pass. Pairs 92 to 93 ohm (target 100). The two halves of a pair differ by 0.1 mm at most. Ground under every track, a ground via beside every change of layer. The screen's 5.3 V loses 7 mV in the copper from J3 to the cable, 18 mV from the kit's pin. Warmest place 38 C in air at 30 C |
 | kicad-spice, [records](screen-adapter.spice) | Every limit met: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 23 parts, one of them (J1) on the back |
+| kicad-review, [notes](screen-adapter.review.toml) | Nothing grave. 3 notes on what a reviewer should look at, each at its part |
 | kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: all of them were on other boards already |
 
@@ -52,6 +53,8 @@ screen's supply made safe.
 - Plug and unplug only with the kit and the bench supply switched off.
 
 ## Circuit
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/screen-adapter_architecture.svg)
 
 - **DSI.** Twenty tracks straight through. The kit's lanes 0, 1, 2, 3, 4 meet the screen's lanes 2, 1, clock, 0, 3, and every pair arrives with
   its halves exchanged. Both are [settings of the FPGA's MIPI block](https://www.efinixinc.com/docs-html/intfti/topics/titanium-mipidphy-id-tx.html). So no pair crosses another.

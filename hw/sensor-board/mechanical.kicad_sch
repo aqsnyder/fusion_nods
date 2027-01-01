@@ -235,12 +235,12 @@
 	)
 	(text "H2"
 		(exclude_from_sim no)
-		(at 124.94 57.22 0)
+		(at 124.94 64.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right top)
 		)
 		(uuid "f407a9e5-0b9c-5650-a530-54f05a9d772c")
 	)
@@ -282,12 +282,12 @@
 	)
 	(text "H1"
 		(exclude_from_sim no)
-		(at 65.54 57.22 0)
+		(at 65.54 64.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right top)
 		)
 		(uuid "f407a9e5-3418-5ceb-ab97-cf80f0d04b44")
 	)

@@ -9,7 +9,7 @@ own_numbers = []
 
 ## What was asked, and of what
 
-**Hot loops.** A converter switches current millions of times a second. The smaller the loop that current runs in, the less it disturbs the sensors. Every loop is computed from the copper as drawn.
+**Supply loops.** A converter switches current millions of times a second, and the FPGA draws its own in bursts. The smaller the loop that such a current runs in, the less it disturbs the sensors. Every loop is computed from the copper as drawn.
 
 **Voltage lost in the copper.** The FPGA's core takes 2.5 A at under one volt. A few hundredths of a volt lost on the way would stop it.
 
@@ -49,7 +49,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 ## On the mechanical side
 
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
-- **Boards against metal:** 514 components, each checked against every part around it. The closest is 0.28 mm from the metal.
+- **Boards against metal:** 517 components, each checked against every part around it. The closest is 0.28 mm from the metal.
 - **Walls:** 0.40 mm in one small place, 0.5 mm nearly everywhere.
 - **Water:** no way in over 0.6 mm, a wall behind every ring ([chapter 8](#c-08)).
 - **Assembly:** every part gets in, every screw can be reached.
@@ -104,7 +104,7 @@ The files of all studies are in the project's repository, next to the boards and
 
 ## How it could go wrong without them
 
-Eleven examples of what the studies and checks changed.
+Twelve examples of what the studies and checks changed.
 
 <div class="split">
 <div>
@@ -130,9 +130,11 @@ Eleven examples of what the studies and checks changed.
 
 **The FPGA would have switched the cameras on by itself.** Until it is loaded, 0.4 s at every start, it pulls all of its lines up a little. That stands in its data sheet and in no simulation of ours. Now resistors on the camera boards hold against it, and the thermal core gets its supply first.
 
-**The screens would have stayed dark.** Each screen's board holds it in reset until its supplies stand, as a rule for 130 ms. The program spoke to it after 125. That came out when the data sheet of every chip was read to its end. Now the board is quicker, and the program waits for longer.
+**The screens would have stayed dark.** Each screen's board holds it in reset until its supplies stand, as a rule for 130 ms. The program spoke to it after 125. Now the board is quicker, and the program waits longer.
 
-**The cameras' lanes did not arrive together.** Each board was right by itself. Added up from chip to chip, one lane came 86 ps after its clock, where the standard leaves 56. In other places on the flex it is 40 at most, and only the small camera board got new tracks.
+**The cameras' lanes did not arrive together.** Each board was right by itself. Added up from chip to chip, one lane came 86 ps after its clock, where the standard leaves 56. In other places on the flex it is 28 at most.
+
+**The FPGA's quiet supplies were far from their capacitors.** They feed its clocks and the lines to cameras and screens. The way from ball to capacitor had up to 10.4 nH, with 2 allowed. Now each group has its own below: 1.8 at most.
 
 **The button board would overheat without a pad.** With both lights on it gives off about 1.0 W, which in still air is far too hot. A 2.4 mm soft pad to the housing brings its copper to about 70 °C against a 45 °C housing.
 
