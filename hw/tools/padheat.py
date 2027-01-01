@@ -23,6 +23,7 @@ board, and the board's into the wall. Such chips stand in a table of their own i
                                       pad, up to the wall
 
     makers = true                     no part's pads may get warmer than its maker allows, by order/climate.csv
+    also = ["U11"]                    the record lists the ten warmest parts, and these
 """
 import csv
 import hashlib
@@ -126,6 +127,9 @@ def solve(b, copper, cfg, case, cache, makers=None):
               'hottest_C': round(amb + top, 1), 'rise_K': round(top, 1),
               'hottest': {'layer': layer, 'x': round(float(x), 2), 'y': round(float(y), 2), 'near': near.ref},
               'parts': [{'ref': ref, 'C': round(amb + r, 1)} for r, ref in parts[:10]]}
+    if 'also' in case:
+        rises = {ref: r for r, ref in parts}
+        result['also'] = [{'ref': ref, 'C': round(amb + rises[ref], 1)} for ref in case['also']]
     for ref, (nodes, w, down, up) in chips.items():
         under = sum(rise[node] * share for node, share in nodes)
         chip = (under / down + wall / up + w) / (1 / down + 1 / up)
@@ -160,7 +164,7 @@ def main(folder):
         plot.heat(b, solved, r, os.path.join(out, r['plot']))
         results.append(r)
         print('| %s | %.2f | %s | %s | %s |' % (r['name'], r['heat_W'], ', '.join('%.2f' % p['through_W'] for p in r['pads'] + r['through']) or '–',
-                                                ', '.join('%s %.1f' % (p['ref'], p['C']) for p in r['parts'][:4]),
+                                                ', '.join('%s %.1f' % (p['ref'], p['C']) for p in r['parts'][:4] + r.get('also', [])),
                                                 ', '.join('%s %.1f of %g' % (p['ref'], p['C'], p['max_C']) for p in r['makers'][:6])))
     with open(os.path.join(out, 'summary.json'), 'w', encoding='utf-8') as f:
         json.dump({'made_by': "hw/tools/padheat.py, on kicad-physics's solver", 'files': digests(paths), 'heat': results}, f, indent=1, ensure_ascii=False)

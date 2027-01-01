@@ -182,8 +182,8 @@ Where it runs: [mechanical](mechanical.md#the-battery-cable).
 - **A braid round the cable** ends on the shells of both plugs. The cable is a good antenna, for a [radio nearby](toughness.md#in-a-radios-waves) and for the goggle's own converters. The
   braid keeps those currents on its outside, and magnetic foil round the cable, 60 mm long and between its first two clips on the helmet, damps them (ENV-12, D-139).
 - **Pulling the plug with the goggle running** does the screens no harm. Without a circuit against it their 1.8 V would go first, in under a millisecond on
-  a white picture, and the wrong order can damage them (PWR-3). So each screen board keeps 440 uF behind a switch that lets nothing back out, and takes its
-  supplies down in the maker's order by itself, in 3 ms (D-71). It works for a pulled pod cable and a tripped pack too. Ten simulated cases:
+  a white picture, and the wrong order can damage them (PWR-3). So each screen board keeps 500 uF behind a switch that lets nothing back out, and takes its
+  supplies down in the maker's order by itself, in 3 ms (D-71). It works for a pulled pod cable and a tripped pack too. Fourteen simulated cases:
   [board D](https://github.com/aqsnyder/fusion_nods/blob/main/hw/display-board/README.md#simulation).
 
 In the [mechanical model](mechanical.md) the four cells stand side by side across the back of the helmet, with board E below them.
@@ -194,7 +194,7 @@ In the [mechanical model](mechanical.md) the four cells stand side by side acros
 |---|---|---|
 | Battery, 5.3-8.4 V | Everything | From board E by cable and plug, limited to 2.24 A. Board A passes it on to board F |
 | 0.95 V, 0.85 V, 1.8 V, 1.1 V, 3.3 V | Ti180, LPDDR4, flash, microcontroller | On board A, one TPSM82903 module each, 3 A at most, started in order by hardware (D-46, [board notes](https://github.com/aqsnyder/fusion_nods/blob/main/hw/main-board/README.md#supplies)). The core's current is not known yet (Q-57) |
-| 5.3 V, 0.6 A at most per eye | Board D | On board A (`VPOD`, D-53). Comes up in 15 ms, so that the store of each screen board fills gently (D-113), and stays on for 0.5 s after `POD_EN` goes low |
+| 5.3 V, 0.6 A at most per eye | Board D | On board A (`VPOD`, D-53). Comes up in 15 ms (D-113), and stays on for 0.5 s after `POD_EN` goes low. Each screen board holds its own current to 1.15 A (D-144) |
 | 3.8 V, *0.3 A* per eye | Board B's regulators | On board A (`VCAM`). Stays on for 0.2 s after the camera's enable goes low |
 | 3.4 V clean, *0.4 A*, 1.03 A while the shutter moves | Thermal core | On board A in the goggle (`3V3_CORE`), on board C on the bench. 3.14 V have to arrive (D-100) |
 | 1.8 V | Every link's logic; the bank that reaches the thermal core | On board A |

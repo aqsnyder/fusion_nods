@@ -29,14 +29,14 @@ G.ROOT_SCH = os.path.join(BOARD, 'display-board.kicad_sch')
 G.ROOT_UUID = re.search(r'\(uuid "([^"]+)"\)', open(G.ROOT_SCH, encoding='utf-8').read()).group(1)
 G.NS = uuid.UUID('6a1be1c4-52a7-4f64-9f0e-7f3d3c1f0d04')
 TOP, TI, MURATA, PANA, pt, m = G.TOP, G.TI, G.MURATA, G.PANA, G.pt, G.m
-FP_C, FP_C6, FP_C8 = G.FP_C, G.FP_C6, G.FP_C8
+FP_C, FP_C6 = G.FP_C, G.FP_C6
 G.R_MPN.update({'33R': 'ERJ-2RKF33R0X', '100R': 'ERJ-2RKF1000X', '2k2': 'ERJ-2RKF2201X', '4k7': 'ERJ-2RKF4701X',
                 '47k': 'ERJ-2RKF4702X', '121k': 'ERJ-2RKF1213X', '200k': 'ERJ-2RKF2003X', '73k2': 'ERJ-2RKF7322X',
                 '324k': 'ERJ-2RKF3243X', '68k1 0.1%': 'ERA-2AEB6812X', '10k7 0.1%': 'ERA-2AEB1072X', '22R': 'ERJ-2RKF22R0X',
-                '97k6': 'ERJ-2RKF9762X'})
+                '97k6': 'ERJ-2RKF9762X', '3k32': 'ERJ-2RKF3321X'})
 G.C_PART.update({
     '1u': (FP_C, 'GRM155Z71A105KE01D'), '470n': (FP_C, 'GRM155R71C474KE01D'), '2u2': (FP_C, 'GRM155C81C225KE11D'), '4u7': (FP_C, 'GRM155C80J475MEAAD'),
-    '10n C0G': (FP_C, 'GRM1555C1E103JE01D'), '10u': (FP_C6, 'GRM188C81C106MA73D'), '22u': (FP_C8, 'GRM21BC81C226ME44L')})
+    '10n C0G': (FP_C, 'GRM1555C1E103JE01D'), '10u': (FP_C6, 'GRM188C81C106MA73D')})
 
 
 def ds(name):
@@ -178,6 +178,24 @@ def control_sheet(page):
     for i in (1, 2, 3):
         g.add('FID%d' % i, 'Mechanical:Fiducial', 'Fiducial', 'Fiducial:Fiducial_0.75mm_Mask1.5mm', in_bom=False)
         g.put('FID%d' % i, 120 + 9 * i, 74, fields='above')
+
+    # ---- warmth and damp
+    g.block(88, 80, 159, 95, 'WARMTH AND DAMP BEHIND THE SCREEN', 'U11 hangs on the screen\'s own bus and its 1.8 V, so it needs no wire to board A')
+    g.add('U11', 'Sensor_Humidity:SHT4x', 'SHT40', 'Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad', 'SHT40-AD1B-R2', 'Sensirion',
+          fields={'Description': 'Thermometer and humidity sensor, 0.2 C and 1.8 % RH typical, I2C address 0x44, 1.08 to 3.6 V, -40 to 125 C',
+                  'Datasheet': 'https://sensirion.com/resource/datasheet/sht4x'})
+    g.cap('C66', '100n')
+    s = g.put('U11', 107, 89, fields='right')
+    for k, net, shape in (('SCL', 'SCR_SCL', 'input'), ('SDA', 'SCR_SDA', 'bidirectional')):
+        p = g.pin(s, k)
+        g.w((100, p[1]), p)
+        g.gl(net, (100, p[1]), 'left', shape)
+    g.pwr('+1V8', g.pin(s, 'VDD'))
+    g.gnd(g.pin(s, 'VSS'))
+    g.shunt('C66', 120, 87)
+    g.pwr('+1V8', (120, 87))
+    g.note('It answers at 0x44 as long as the screen has its 1.8 V.\n'
+           'No copper under it: it is to feel the air, not the board.', 127, 88)
     return g
 
 
@@ -185,30 +203,46 @@ def control_sheet(page):
 def shutdown_sheet(page):
     g = G.Page('Shutdown', 'shutdown.kicad_sch', page, ('Energy store, watch on the cable voltage, timer:', 'the screen goes down in order when a plug is pulled.'))
     # ---- input
-    g.block(8, TOP, 76, 47, 'INPUT SWITCH AND ENERGY STORE', 'U10 lets current in and none back out, so C60 and C61 can feed this board while it shuts the screen down')
-    g.add('U10', 'fn_power_management:NID5100GW', 'NID5100', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'NID5100GWH', 'Nexperia')
-    g.cap('C6', '1u')
-    g.cap('C1', '22u')
-    for c in ('C60', 'C61'):
-        g.add(c, 'Device:C_Polarized', '220u', 'Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B', 'T520B227M006ATE045', 'KEMET',
-              fields={'Description': '220 uF 6.3 V polymer tantalum, 45 mohm, 2.1 mm high, -55 to 105 C'})
+    g.block(8, TOP, 76, 47, 'INPUT SWITCH AND ENERGY STORE', 'U10 lets 1 A in and nothing back out, so C60 to C64 can feed this board while it shuts the screen down')
+    g.add('U10', 'fn_power_management:TPS259472ARPW', 'TPS259472A', 'fn_power_management:Texas_RPW0010A_VQFN-HR-10_2x2mm', 'TPS259472ARPWR', TI,
+          fields=ds('tps25947'))
+    for c, v in (('C6', '1u'), ('C1', '1u'), ('C65', '10n C0G'), ('C67', '100n')):
+        g.cap(c, v)
+    for r, v in (('R33', '121k'), ('R34', '47k'), ('R35', '3k32')):
+        g.res(r, v)
+    for c in X.STORE:
+        g.add(c, 'Device:C_Polarized', '100u', 'Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A', 'T520A107M006ATE045', 'KEMET',
+              fields={'Description': '100 uF 6.3 V polymer tantalum, 45 mohm, 1.8 mm high at most, -55 to 105 C'})
     R = 27
-    u = g.put('U10', 32, R + 1, fields='above')
-    vin, ce, st, out = (g.pin(u, k) for k in ('1', '3', '5', '6'))
-    g.gl('+5V_IN', (17, R), 'left', 'input')
-    g.w((17, R), vin)
-    g.shunt('C6', 21, R)
-    g.w(ce, (ce[0] - 1, ce[1]), (ce[0] - 1, 32))
-    g.gnd((ce[0] - 1, 32))
-    g.nc(st)
-    g.gnd(g.pin(u, '2'))
-    g.w(out, (66, R))
-    for c, x in (('C60', 42), ('C61', 48), ('C1', 54)):
-        g.shunt(c, x, R)
-    g.testpoint('5V', (61, R))
-    g.rail('+5V', (66, R))
-    g.note('U10 holds 31 mV across itself at a light load and lets go before the current can turn round.\n'
-           'A part that waits for 0.5 A backwards would let board A empty the store.', 10, 40)
+    u = g.put('U10', 31, R + 2, fields='above')
+    vin, en, sel, pgth, out, pg, timer, dvdt, ilm = (g.pin(u, k) for k in ('5', '1', '2', '4', '6', '3', '10', '7', '9'))
+    g.gl('+5V_IN', (12, R), 'left', 'input')
+    g.w((12, R), vin)
+    g.shunt('C6', 13.5, R)
+    b = g.shunt('R33', 17, R, gnd=False)
+    g.w(b, (17, b[1] + 0.5))
+    g.gnd(g.vert('R34', 17, b[1] + 0.5))
+    g.w(en, (25, en[1]), (25, b[1]), b)
+    g.shunt('C67', 20.5, b[1])
+    g.lab('U10_EN', (21.5, b[1]))
+    g.w(pgth, (25, pgth[1]), (25, pgth[1] + 0.5))
+    g.gnd((25, pgth[1] + 0.5))
+    for p in (sel, pg, timer):
+        g.nc(p)
+    g.gnd(g.pin(u, '8'))
+    for c, x, p in (('R35', 38, ilm), ('C65', 42, dvdt)):
+        g.w(p, (x, p[1]))
+        g.shunt(c, x, p[1])
+    g.w(out, (74, R))
+    for i, c in enumerate(['C1'] + X.STORE):
+        g.shunt(c, 46 + 4.5 * i, R)
+    g.testpoint('5V', (72, R))
+    g.rail('+5V', (74, R))
+    g.note('R33 and R34 switch U10 on at 4.3 V and off at 3.9. C67 holds it on through a short dip: U8 has to speak first, because U10 takes\n'
+           '30 ms to come back. R35 sets 0.85 to 1.15 A, C65 a rise of 0.17 V in a millisecond.\n'
+           'OVCSEL open: if the 5.3 V supply on board A should fail, 5.7 V get through, 6.2 at most, and not the 8.4 V of the battery.\n'
+           'U10 holds 17 mV across itself at a light load and shuts before the store can flow back. A part that waits for 0.5 A backwards\n'
+           'would let board A empty it.', 10, 39)
 
     # ---- watch
     g.block(80, TOP, 159, 47, 'WATCH ON THE CABLE VOLTAGE',
@@ -327,8 +361,8 @@ def shutdown_sheet(page):
               'POD_EN counts only 0.18 to 0.42 s after the 5 V has come up. After a dip under 4.36 V the screen has lost its '
               'settings: take POD_EN low, wait 0.5 s, start it anew.', 61, 79, 47, 'info')
     g.callout('THE FIRST MOMENT\n'
-              'C60 and C61 draw about 1.5 A for 2 ms when board A switches the 5 V on. Its two load switches can do that, one '
-              'after the other.', 111, 79, 48, 'info')
+              'U10 fills C60 to C64 with 0.1 A in 30 ms, at the worst with 0.2 A or in 90 ms. Plug the pod cable in with its 5 V off '
+              'all the same: the picture\'s lines would reach the screen before its supplies.', 111, 79, 48, 'info')
     return g
 
 
@@ -578,6 +612,7 @@ OVERVIEW = [
     '- Two MIPI DSI ports of four lanes, straight through, 100 ohm.',
     '- 1.8 V, +5.9 V and -4.5 V from the 5 V of the cable, switched on and off in the screen\'s order by a sequencer.',
     '- Reset is held low in hardware until all rails are up. I2C is cut off while the screen is off.',
+    '- A sensor on that bus tells how warm and how damp it is behind the screen.',
     '- When the battery plug or the pod cable is pulled, the board\'s own energy store brings the screen down in the same order.',
     '- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md.',
 ]
@@ -597,7 +632,7 @@ def front_pages():
         'comment': 'Rev 0.1 draft: drawn, placed and routed by script, not ordered.',
         'status': 'DRAFT', 'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
         'overview': OVERVIEW, 'architecture': 'architecture/display-board_architecture.py',
-        'sheets': {'Cable and sequencing': 'pod cable, power-up order, reset gate, I2C isolation',
+        'sheets': {'Cable and sequencing': 'pod cable, power-up order, reset gate, I2C isolation, warmth and damp',
                    'Shutdown': 'energy store and the order of the supplies when a plug is pulled',
                    'Supplies': '1.8 V buck, 6.6 V boost and 5.9 V regulator, -4.5 V inverter',
                    'Screen': 'the 81-way screen connector and its capacitors'},
@@ -606,7 +641,9 @@ def front_pages():
         'positions': 'Outline, holes and connector places are mechanical/ecad/display-board_* (Onshape v0.4).',
         'revisions': [['0.1', 'First draft: schematic and layout generated by hw/display-board/gen.', '2026-12-22', '${FAB}; draft, not ordered'],
                       ['0.1', 'Shutdown sheet, two legs at the lower edge for it, a third contact for the 5 V, capacitors for the cold.',
-                       '2026-12-23', '${FAB}; draft, not ordered']],
+                       '2026-12-23', '${FAB}; draft, not ordered'],
+                      ['0.1', 'A switch with a current limit before the store, five smaller capacitors clear of the cover, a sensor for warmth and damp.',
+                       '2027-01-01', '${FAB}; draft, not ordered']],
         'revisions_note': 'Oldest first. The rows are in hw/display-board/gen/gen_sch.py.',
     }
     with io.open(os.path.join(BOARD, 'frontpages.json'), 'w', encoding='utf-8', newline='\n') as f:

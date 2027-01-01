@@ -86,7 +86,7 @@ A search through the CAD model with a ball of 0.6 mm finds no way in, neither to
 
 **Another rubber helps most.** The rings are of EPDM now, which lets only a 36th as much vapour through. A bead of silicone shuts off the chamber behind the three soft buttons, because they let in more than everything else.
 
-**Small bags of drying agent take up the rest:** 1 g in the housing, 0.3 g behind each screen, 0.8 g in the battery pack. They are changed every two months, in the tropics every three weeks. Each is weighed when it comes out, and that shows whether the sum was right.
+**Small bags of drying agent take up the rest:** 1 g in the housing, 0.3 g behind each screen, 0.8 g in the battery pack. They are changed every two months, in the tropics every three weeks. Each is weighed when it comes out, and that shows whether the sum was right. A sensor behind each screen says DAMP when its bag is full (D-144).
 
 **One small room had been forgotten.** The air between each camera's window and its lens was shut off from the rest, so no bag could dry it. Three nicks in the lens's rim open it.
 
@@ -132,7 +132,7 @@ Each of these numbers may be 10 °C off. A round piece of window glass in the pr
 
 **Whoever slides off a car's seat in the frost** carries thousands of volts. The test for it gives the goggle 8,000 by touch and 15,000 through the air. What hits the housing runs off on its outside. But covers lie on a coat that insulates, until a spark breaks through it under a screw.
 
-**Two capacitors stood too near.** They are 0.20 and 0.34 mm behind the cover of each eyepiece's pod, and a spark might have jumped to them first. Now a piece of tape goes between (D-143), from a roll for $5.
+**Two capacitors stood too near.** They were 0.20 and 0.34 mm behind the cover of each eyepiece's pod, and a spark might have jumped to them first. So that board was laid out again with smaller ones (D-144).
 
 **Into an eyepiece** a spark goes along the shields of the screen's cable. A row or two of one picture may be wrong. No chip is harmed, and none behind the battery's socket either.
 
@@ -352,7 +352,7 @@ The whole outside of the goggle gets rid of the heat. So many degrees above the 
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=0, cls="tight metal") }}
 
-What limits the goggle are its large parts, not the metal. All 148 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor, and even on the hottest day each stays within its limit. The next two pages say more.
+What limits the goggle are its large parts, not the metal. All 150 part numbers on the boards are made for -40 to 85 °C or more, except the image sensor, and even on the hottest day each stays within its limit. The next two pages say more.
 
 {{ page_table("docs/toughness.md", "Cold and heat", nth=1, cls="tight metal") }}
 
@@ -365,7 +365,7 @@ What limits the goggle are its large parts, not the metal. All 148 part numbers 
 
 At noon of a desert's hottest day the sun puts 8.6 W into the black goggle, nearly as much as its own electronics do.
 
-**Switched off it bears that,** with screens of 70 °C. Switched on they would come to 90, and they may not even be stored above 80. So it says TOO HOT and goes dark by itself before that (D-134). By night it works on in air of 49 °C.
+**Switched off it bears that,** with screens of 70 °C. Switched on they would come to 90, and they may not even be stored above 80. So it says TOO HOT and goes dark by itself before that, at 76, by a thermometer beside each screen (D-134, D-144). By night it works on in air of 49 °C.
 
 **The cameras may look into the sun,** and so may the thermal core.
 

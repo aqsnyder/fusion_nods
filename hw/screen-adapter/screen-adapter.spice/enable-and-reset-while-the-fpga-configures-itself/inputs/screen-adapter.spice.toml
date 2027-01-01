@@ -1,6 +1,5 @@
 # Circuit checks of the screen adapter, for kicad-spice. U1 and U2 run on TI's own models (spice-models/models.toml says where to
-# get them). What the screen board asks for: 5.15 to 5.5 V, never above, and *about 1.5 A for 2 ms* while its store fills
-# (hw/display-board/README.md).
+# get them). What the screen board asks for: 5.15 to 5.5 V, never above, and 0.2 A while its store fills (hw/display-board/README.md).
 
 libraries = ["spice-models"]
 
@@ -10,12 +9,12 @@ libraries = ["spice-models"]
 [[circuit]]
 name = "Electronic fuse and screen board"
 refs = ["J3", "JP1", "C1", "U1", "R1", "R2", "C2", "R4", "R5", "D1", "JP3", "J2"]
-sources = { "/Screen supply/VEXT" = 5.3, "SCREEN_ON" = "PULSE(0 3 1m 1u 1u 24m 200m)" }
-params = { iload = "0.6", ton = "15m", tshort = "1" }
+sources = { "/Screen supply/VEXT" = 5.3, "SCREEN_ON" = "PULSE(0 3 1m 1u 1u 29m 200m)" }
+params = { iload = "0.6", ton = "20m", tshort = "1" }
 values = { C1 = "0.7u", C2 = "4u" }                       # ceramics at 5 V, *estimated*
 parasitic = [{ pin = "JP1.1", ohm = 0.1 }]
 
-  # On at 1 ms into an empty store, a white picture from 15 ms on, off at 25 ms
+  # On at 1 ms into an empty store, a white picture from 20 ms on, off at 30 ms
   [[circuit.analysis]]
   name = "On, a white picture, off"
   type = "tran"
@@ -24,8 +23,8 @@ parasitic = [{ pin = "JP1.1", ohm = 0.1 }]
   max_step = 2e-6
   probes = ["SCREEN_ON", "VIN", "VPOD"]
   checks = [
-    { probe = "VIN", measure = "min", from = 1e-3, to = 14e-3, min = 5.14 },               # 1.6 A at most while the store fills
-    { probe = "VPOD", measure = "min", from = 12e-3, to = 24.9e-3, min = 5.15 },
+    { probe = "VIN", measure = "min", from = 1e-3, to = 19e-3, min = 5.25 },               # 0.5 A at most while the store fills
+    { probe = "VPOD", measure = "min", from = 12e-3, to = 29.9e-3, min = 5.15 },
     { probe = "VPOD", measure = "max", max = 5.5 },
     { probe = "VPOD", measure = "final", max = 4.3 },                # under 4.36 V the screen board shuts its screen down
   ]
@@ -35,26 +34,27 @@ parasitic = [{ pin = "JP1.1", ohm = 0.1 }]
   name = "12 V by mistake"
   type = "tran"
   step = 2e-6
-  stop = 0.03
+  stop = 0.035
   max_step = 2e-6
-  sources = { "/Screen supply/VEXT" = "PWL(0 5.3 20m 5.3 20.2m 12)" }
+  sources = { "/Screen supply/VEXT" = "PWL(0 5.3 25m 5.3 25.2m 12)", "SCREEN_ON" = "PWL(0 0 1m 0 1.001m 3)" }
   probes = ["VIN", "VPOD"]
   checks = [
     { probe = "VPOD", measure = "max", max = 5.8 },                  # the board's converters stand 6 V
     { probe = "VPOD", measure = "final", max = 4.3 },                # open: the same
   ]
 
-  # The cable's 5 V shorted to ground through 0.1 ohm at 20 ms
+  # The cable's 5 V shorted to ground through 0.1 ohm at 25 ms
   [[circuit.analysis]]
   name = "Short circuit in the cable"
   type = "tran"
   step = 2e-6
-  stop = 0.03
+  stop = 0.035
   max_step = 2e-6
-  params = { tshort = "20m" }
+  params = { tshort = "25m" }
+  sources = { "SCREEN_ON" = "PWL(0 0 1m 0 1.001m 3)" }
   probes = ["VIN", "VPOD"]
   checks = [
-    { probe = "VIN", measure = "min", from = 25e-3, min = 5.05 },    # 2.5 A at most, a few milliseconds later
+    { probe = "VIN", measure = "min", from = 28e-3, min = 5.05 },    # 2.5 A at most, a few milliseconds later
     { probe = "VPOD", measure = "final", max = 0.5 },
   ]
 

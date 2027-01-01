@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T00:15:59Z",
+ "generated": "2027-01-01T06:36:06Z",
  "schematic": {
   "file": "screen-adapter.kicad_sch",
   "sha256": "ba1eb8d65018e4611c8c3bcbe8b605cafc32f5538563429da54ab9a6bbfab876",
@@ -18,13 +18,13 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "e101e679bb227d45bbcec89fc07beb7c5b33ebc3",
+   "commit": "958ab5dae67625f84628173f3c28b13d40dbeed9",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "screen-adapter.spice.toml",
-  "sha256": "63a7e7f4b4600ffbf43884c3e7e0d76e06bc259252b89ee0a17a7f5f22ec3967"
+  "sha256": "9b4a8bca29f7076e50271feaa65c89cc96f2e53ef32ccc0e572dc8cbcc87fb97"
  },
  "models_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
  "simulator": "ngspice 42",
@@ -79,9 +79,9 @@
   }
  ],
  "since": {
-  "record": "2026-12-26T10:21:00Z",
+  "record": "2027-01-01T00:15:59Z",
   "changed": [
-   "the schematic"
+   "the sidecar"
   ],
   "moved": 0
  }

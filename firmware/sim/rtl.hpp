@@ -57,36 +57,44 @@ struct RtlChip : Chip {
                .shr = (int)(c.taken & 0xfffff), .columns_round = bool(c.taken >> 20 & 1), .rows_round = bool(c.taken >> 21 & 1)};
   }
 
-  // A device on two wires. It hears what I2cDevice wants to know
+  // A device on two wires. It hears what I2cDevice wants to know, and says what that answers
   struct Slave {
-    I2cDevice *device;
+    I2cDevice *device = nullptr;
     std::function<bool()> there;
-    bool low = false, was_scl = true, was_sda = true, listens = false, first = false;
+    bool low = false, was_scl = true, was_sda = true, listens = false, first = false, says = false;
     int bit = 0;
     uint8_t byte = 0;
     void see(bool scl, bool sda) {
-      if (!there()) listens = low = false;
-      else if (scl && was_scl && was_sda && !sda) { listens = first = true; bit = 0; low = false; device->began = world->t; }
-      else if (scl && was_scl && !was_sda && sda) { if (listens) device->stop(); listens = low = false; }
-      else if (listens && scl && !was_scl) { if (bit < 8) byte = (uint8_t)(byte << 1 | sda); bit++; }
+      if (!there()) listens = low = says = false;
+      else if (scl && was_scl && was_sda && !sda) { listens = first = true; bit = 0; low = says = false; device->began = world->t; }
+      else if (scl && was_scl && !was_sda && sda) { if (listens) device->stop(); listens = low = says = false; }
+      else if (listens && scl && !was_scl) {
+        if (bit < 8) byte = (uint8_t)(byte << 1 | sda);
+        else if (says && sda) says = listens = false;   // it declines more
+        bit++;
+      } else if (says && !scl && was_scl) {
+        if (bit == 9) { bit = 0; byte = device->read(); }
+        low = bit < 8 && !(byte >> 7 & 1);              // and the line brings the same bits back into `byte`, from below
+      }
       else if (listens && !scl && was_scl && bit == 8) {
         low = first ? device->start(byte) : device->byte(byte);
+        says = first && low && byte & 1;
         first = false;
         if (!low) listens = false;
       } else if (listens && !scl && was_scl && bit == 9) { bit = 0; low = false; }
       was_scl = scl;
       was_sda = sda;
     }
-  } slave[4];
+  } slave[6];                                           // the last two are the thermometers beside the screens, on those ones' wires
   int up[4][2] = {};                                    // how long each line has been let go: they rise slowly
   int busy = 0;
 
   explicit RtlChip(World &w) : w(w) {
     w.design = this;
     context.randSeed(3);                                // for what its memory blocks hold when it has loaded (gateware/rtl/common/ram.sv)
-    for (int b = 0; b < 4; b++) {
-      slave[b].device = b < 2 ? &w.camera[b].bus : &w.screen[b - 2].bus;
-      slave[b].there = [this, b] { return b < 2 ? v->cam_xclr >> b & 1 : v->pod_en >> (b - 2) & 1; };
+    for (int b = 0; b < 6; b++) {
+      slave[b].device = b < 2 ? &w.camera[b].bus : b < 4 ? &w.screen[b - 2].bus : &w.screen[b - 4].air.bus;
+      slave[b].there = [this, b] { return b < 2 ? v->cam_xclr >> b & 1 : v->pod_en >> (b & 1) & 1; };
     }
   }
 
@@ -151,9 +159,11 @@ struct RtlChip : Chip {
       int scl = 0, sda = 0;
       for (int b = 0; b < 4; b++) {
         up[b][0] = v->scl_low >> b & 1 ? 0 : up[b][0] + 1;
-        up[b][1] = (v->sda_low >> b & 1) || slave[b].low ? 0 : up[b][1] + 1;
+        bool low = slave[b].low || (b > 1 && slave[b + 2].low);
+        up[b][1] = (v->sda_low >> b & 1) || low ? 0 : up[b][1] + 1;
         bool c = up[b][0] > 25, d = up[b][1] > 25;
         slave[b].see(c, d);
+        if (b > 1) slave[b + 2].see(c, d);
         scl |= c << b;
         sda |= d << b;
       }

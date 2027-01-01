@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T03:56:10Z",
+ "generated": "2027-01-01T06:36:38Z",
  "schematic": {
   "file": "main-board.kicad_sch",
   "sha256": "1427c11e442a9abef222d86df5e9c7241f98a3824de7ba00ad956f60249d84c1",
@@ -27,13 +27,13 @@
    "cables.kicad_sch"
   ],
   "git": {
-   "commit": "3fc1c263e6ddf1a60deda0e53540f616bbdcfddc",
+   "commit": "958ab5dae67625f84628173f3c28b13d40dbeed9",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "main-board.spice.toml",
-  "sha256": "3517ce88f6d53d4d339c4d6fc6881a1da3e8859e6632416f970c8e5ee9335208"
+  "sha256": "e7a959b1305628d02e5db368e2fc67a10c1788f705af9937640780f4a13a9ec7"
  },
  "models_sha256": "c872a77ce800801f13bb3fe53769b7e79995ed02ce2c0163897dbbdb541b23d3",
  "simulator": "ngspice 42",
@@ -94,7 +94,7 @@
      "value": 0.244660379,
      "unit": "V",
      "passed": true,
-     "since": "-0.1 %"
+     "since": "same"
     },
     {
      "probe": "GAUGE_SDA",
@@ -122,7 +122,7 @@
      "value": 0.419787251,
      "unit": "V",
      "passed": true,
-     "since": "+38.5 %"
+     "since": "same"
     },
     {
      "probe": "VBAT",
@@ -132,17 +132,16 @@
      "value": 14.2256795,
      "unit": "V",
      "passed": true,
-     "since": "+5.4 %"
+     "since": "same"
     }
    ]
   }
  ],
  "since": {
-  "record": "2027-01-01T03:55:14Z",
+  "record": "2027-01-01T03:56:10Z",
   "changed": [
-   "the sidecar",
-   "the models"
+   "the sidecar"
   ],
-  "moved": 3
+  "moved": 0
  }
 }

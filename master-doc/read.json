@@ -14,7 +14,7 @@
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "0a5162ee9c07374d"
+   "version": "fd1dcf54fe42d126"
   },
   "docs/index.md": {
    "on": "2027-01-01",
@@ -30,11 +30,11 @@
   },
   "docs/mechanical.md#The model": {
    "on": "2027-01-01",
-   "version": "c360e8149a818bba"
+   "version": "dd9a2829c3e019a6"
   },
   "docs/part-forecast.md": {
    "on": "2027-01-01",
-   "version": "c627f62512495b25"
+   "version": "324b04114e4b3340"
   },
   "docs/picture-path.md": {
    "on": "2027-01-01",
@@ -42,7 +42,7 @@
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "50a4fca1c60c6c3c"
+   "version": "d3cf42eba5786476"
   },
   "docs/processing.md": {
    "on": "2027-01-01",
@@ -50,17 +50,17 @@
   },
   "docs/roadmap.md#0B: layout before buying (D-26)": {
    "on": "2027-01-01",
-   "version": "2989a4e31119a852"
+   "version": "517fd84fd368174b"
   },
   "docs/toughness.md": {
    "on": "2027-01-01",
-   "version": "3340f21700ad33e1"
+   "version": "d6319cf59359c18a"
   }
  },
  "02": {
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "be72e4d9eaa4daf5"
+   "version": "58de10fb35cb5417"
   },
   "docs/calibration.md": {
    "on": "2027-01-01",
@@ -68,11 +68,11 @@
   },
   "docs/display-optics.md": {
    "on": "2027-01-01",
-   "version": "22e97d5a08118988"
+   "version": "94326963890817da"
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "0a5162ee9c07374d"
+   "version": "fd1dcf54fe42d126"
   },
   "docs/index.md": {
    "on": "2027-01-01",
@@ -110,7 +110,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "a291b2abd8490499"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/requirements.md#Mechanical": {
    "on": "2027-01-01",
@@ -120,11 +120,11 @@
  "04": {
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "be72e4d9eaa4daf5"
+   "version": "58de10fb35cb5417"
   },
   "docs/display-optics.md": {
    "on": "2027-01-01",
-   "version": "22e97d5a08118988"
+   "version": "94326963890817da"
   },
   "docs/inside.md": {
    "on": "2027-01-01",
@@ -136,11 +136,11 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "a291b2abd8490499"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "50a4fca1c60c6c3c"
+   "version": "d3cf42eba5786476"
   },
   "docs/viewer/build-order.json": {
    "on": "2027-01-01",
@@ -148,7 +148,7 @@
   },
   "hw/main-board/README.md": {
    "on": "2027-01-01",
-   "version": "9f4bc2e829941dd6"
+   "version": "28d53c5cad4c2472"
   }
  },
  "05": {
@@ -158,7 +158,7 @@
   },
   "docs/display-optics.md": {
    "on": "2027-01-01",
-   "version": "22e97d5a08118988"
+   "version": "94326963890817da"
   },
   "docs/low-light.md": {
    "on": "2027-01-01",
@@ -214,7 +214,7 @@
   },
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "be72e4d9eaa4daf5"
+   "version": "58de10fb35cb5417"
   },
   "docs/calibration.md": {
    "on": "2027-01-01",
@@ -222,11 +222,11 @@
   },
   "docs/decisions.md": {
    "on": "2027-01-01",
-   "version": "297d234eb2f386cf"
+   "version": "70d0f767be35c41c"
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "0a5162ee9c07374d"
+   "version": "fd1dcf54fe42d126"
   },
   "docs/low-light.md#Board B": {
    "on": "2027-01-01",
@@ -242,11 +242,11 @@
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "50a4fca1c60c6c3c"
+   "version": "d3cf42eba5786476"
   },
   "firmware/README.md": {
    "on": "2027-01-01",
-   "version": "ace6b9d091f829dc"
+   "version": "b08a1a11c8167451"
   },
   "gateware/README.md": {
    "on": "2027-01-01",
@@ -262,7 +262,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2027-01-01",
-   "version": "448c03e5ea3fd2dd"
+   "version": "d05f0bda20f5d77b"
   },
   "hw/led-boards/README.md": {
    "on": "2027-01-01",
@@ -270,15 +270,15 @@
   },
   "hw/lib/CHECKED.md": {
    "on": "2027-01-01",
-   "version": "0331ba1b79f01495"
+   "version": "c4b25a9ffaac9670"
   },
   "hw/main-board/README.md": {
    "on": "2027-01-01",
-   "version": "9f4bc2e829941dd6"
+   "version": "28d53c5cad4c2472"
   },
   "hw/screen-adapter/README.md": {
    "on": "2027-01-01",
-   "version": "a7e976168c5b890e"
+   "version": "3535ed9523750724"
   },
   "hw/sensor-board/README.md": {
    "on": "2027-01-01",
@@ -328,7 +328,7 @@
   },
   "docs/toughness.md": {
    "on": "2027-01-01",
-   "version": "3340f21700ad33e1"
+   "version": "d6319cf59359c18a"
   },
   "mechanical/heat/README.md": {
    "on": "2027-01-01",
@@ -340,7 +340,7 @@
   },
   "mechanical/radio/README.md": {
    "on": "2027-01-01",
-   "version": "7e149c16fd31c91c"
+   "version": "4d940e9a1fb7638e"
   },
   "mechanical/strength/README.md": {
    "on": "2027-01-01",
@@ -372,7 +372,7 @@
  "10": {
   "docs/decisions.md": {
    "on": "2027-01-01",
-   "version": "297d234eb2f386cf"
+   "version": "70d0f767be35c41c"
   },
   "docs/low-light.md#What to expect at night": {
    "on": "2027-01-01",
@@ -402,15 +402,15 @@
   },
   "docs/display-optics.md": {
    "on": "2027-01-01",
-   "version": "22e97d5a08118988"
+   "version": "94326963890817da"
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "0a5162ee9c07374d"
+   "version": "fd1dcf54fe42d126"
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "a291b2abd8490499"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/picture-path.md": {
    "on": "2027-01-01",
@@ -422,7 +422,7 @@
   },
   "docs/toughness.md": {
    "on": "2027-01-01",
-   "version": "3340f21700ad33e1"
+   "version": "d6319cf59359c18a"
   },
   "hw/battery-board/README.md": {
    "on": "2027-01-01",
@@ -430,7 +430,7 @@
   },
   "hw/main-board/README.md": {
    "on": "2027-01-01",
-   "version": "9f4bc2e829941dd6"
+   "version": "28d53c5cad4c2472"
   },
   "hw/ui-board/README.md": {
    "on": "2027-01-01",
@@ -450,7 +450,7 @@
   },
   "mechanical/radio/README.md": {
    "on": "2027-01-01",
-   "version": "7e149c16fd31c91c"
+   "version": "4d940e9a1fb7638e"
   },
   "mechanical/strength/README.md": {
    "on": "2027-01-01",
@@ -460,11 +460,11 @@
  "12": {
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "a291b2abd8490499"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "50a4fca1c60c6c3c"
+   "version": "d3cf42eba5786476"
   },
   "docs/processing.md": {
    "on": "2027-01-01",
@@ -486,11 +486,11 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "a291b2abd8490499"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/roadmap.md": {
    "on": "2027-01-01",
-   "version": "b4b68a2b975a5aa8"
+   "version": "b55d2a26da495940"
   },
   "docs/thermal.md#Bring-up checklist (Boson 320 first)": {
    "on": "2027-01-01",
@@ -536,15 +536,15 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2027-01-01",
-   "version": "7c32d42101cbeec8"
+   "version": "f4be59d731c6b65d"
   },
   "docs/part-forecast.md": {
    "on": "2027-01-01",
-   "version": "c627f62512495b25"
+   "version": "324b04114e4b3340"
   },
   "docs/roadmap.md": {
    "on": "2027-01-01",
-   "version": "b4b68a2b975a5aa8"
+   "version": "b55d2a26da495940"
   },
   "hw/main-board/README.md#Before it is ordered": {
    "on": "2027-01-01",
@@ -570,7 +570,7 @@
   },
   "docs/firmware.md#What it does by itself": {
    "on": "2027-01-01",
-   "version": "38228adf50a1f6a1"
+   "version": "8817fa8f6db2b514"
   },
   "docs/low-light.md#Eye safety": {
    "on": "2027-01-01",
@@ -578,7 +578,7 @@
   },
   "docs/power.md": {
    "on": "2027-01-01",
-   "version": "50a4fca1c60c6c3c"
+   "version": "d3cf42eba5786476"
   },
   "docs/requirements.md#Compliance": {
    "on": "2027-01-01",
@@ -586,7 +586,7 @@
   },
   "docs/toughness.md": {
    "on": "2027-01-01",
-   "version": "3340f21700ad33e1"
+   "version": "d6319cf59359c18a"
   },
   "hw/battery-board/README.md": {
    "on": "2027-01-01",
@@ -600,7 +600,7 @@
   },
   "docs/decisions.md": {
    "on": "2027-01-01",
-   "version": "297d234eb2f386cf"
+   "version": "70d0f767be35c41c"
   },
   "docs/evening.md": {
    "on": "2027-01-01",
@@ -608,11 +608,11 @@
   },
   "docs/open-questions.md": {
    "on": "2027-01-01",
-   "version": "f19c0d810788d93f"
+   "version": "4584a33565d28da9"
   },
   "docs/roadmap.md": {
    "on": "2027-01-01",
-   "version": "b4b68a2b975a5aa8"
+   "version": "b55d2a26da495940"
   }
  },
  "A": {},
@@ -625,7 +625,7 @@
  "H": {
   "docs/boards.md": {
    "on": "2027-01-01",
-   "version": "be72e4d9eaa4daf5"
+   "version": "58de10fb35cb5417"
   },
   "docs/calibration.md": {
    "on": "2027-01-01",
@@ -633,7 +633,7 @@
   },
   "docs/display-optics.md": {
    "on": "2027-01-01",
-   "version": "22e97d5a08118988"
+   "version": "94326963890817da"
   },
   "docs/export-control.md": {
    "on": "2027-01-01",
@@ -641,7 +641,7 @@
   },
   "docs/firmware.md": {
    "on": "2027-01-01",
-   "version": "0a5162ee9c07374d"
+   "version": "fd1dcf54fe42d126"
   },
   "docs/low-light.md": {
    "on": "2027-01-01",
@@ -649,7 +649,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "a291b2abd8490499"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/processing.md": {
    "on": "2027-01-01",

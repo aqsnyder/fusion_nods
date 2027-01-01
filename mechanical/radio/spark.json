@@ -112,9 +112,9 @@
    "V that jump there": 3660.0
   },
   "Pod cover": {
-   "mm": 0.2,
+   "mm": 0.47,
    "to": "Board D: C60",
-   "V that jump there": 1340.0
+   "V that jump there": 2470.0
   },
   "Thermal window ring": {
    "mm": 3.82,

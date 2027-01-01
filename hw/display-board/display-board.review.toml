@@ -1,11 +1,11 @@
 # What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Open questions" and "The switch before the store".
 
 [[finding]]
-title = "Never plug the pod cable in while its 5 V are on"
-severity = "med"
+title = "Plug the pod cable in with its 5 V off"
+severity = "low"
 tag = "Bench"
-summary = "U10 has no current limit, and 440 uF stand behind it where its maker recommends 100. In the goggle the 5.3 V rise slowly and hold the current. On a bench supply nothing does (D-113)."
-action = "On the bench plug in first, then switch the supply on. Measure the current of the first start on the first board (Q-102)."
+summary = "Since the second layout U10 holds the current at 1.15 A or less and fills the store in 30 to 90 ms, so neither of them suffers (D-144). But the lines of the picture reach the screen before its supplies do."
+action = "On the bench plug in first, then switch the supply on. Measure the current of the first start and where the limit lies on the first board (Q-102)."
 refs = ["U10", "J1"]
 
 [[finding]]
@@ -33,9 +33,9 @@ action = "Measure 1.8 V, +5.9 V and -4.5 V at J2 on the first board, with a whit
 refs = ["U2", "U3", "U4", "U7"]
 
 [[finding]]
-title = "C60 and C61 stand close behind the pod's cover"
+title = "Look at U10's joints on the first board"
 severity = "low"
-tag = "Layout"
-summary = "0.20 and 0.34 mm are left between them and the cover. From 1,340 V on a spark that lands on the cover would jump over, so a piece of polyimide tape goes between (D-143)."
-action = "Move both to where more room is left behind them when the board is laid out again."
-refs = ["C60", "C61"]
+tag = "Assembly"
+summary = "Its ten contacts lie under a body of 2 x 2 mm, 0.2 mm apart, and two of them are bars that carry all the current. Nothing of them shows from the side."
+action = "Have the assembler take an X-ray picture of the first boards, and measure from J1 to C60 at 0.5 A: 60 mV at most."
+refs = ["U10"]

@@ -27,14 +27,15 @@
 
 /* us */
 enum { MS = 1000, SECOND = 1000 * MS, SUPPLY_AT_MOST = 500 * MS, SETTLE = 6 * MS, CONFIGURE_AT_MOST = 1500 * MS, STOP_AT_MOST = 2000 * MS, FALL = 200 * MS,
-       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250, IMU_BOOTS = 12 * MS };
+       BACK_AFTER = 125 * MS, GOOD_AFTER = 10 * SECOND, STOWED = 300 * SECOND, REST = 250, IMU_BOOTS = 12 * MS, TELLS_DAMP = 60 * SECOND };
 enum { CALM = 180 };                            /* seconds: then the main board is as warm as it gets, and a light's warmth is gone from its thermistor */
 enum { EYES = BOARD == BENCH ? 1 : 3 };         /* that a new version has to give a picture: the bench begins with the left one */
 #define LEFT_ALONE 600.0f                       /* seconds */
 #define SLOW 1200.0f                            /* seconds in which the pods follow the housing's temperature */
 #define WARMS (BOARD == BENCH ? 0.0f : 10.0f)   /* about: degrees by which the main board gets warmer than the housing in its first minutes */
-#define SUN 5.0f                                /* about: degrees by which the pods may be warmer by day than this program thinks, from the sun on them and from bright pictures */
+#define SUN 5.0f                                /* about: degrees by which the pods may be warmer by day than this program thinks without the thermometers in them, from the sun and bright pictures */
 #define COOKS 6.0f                              /* degrees between the words TOO HOT and the end */
+#define DAMP 10.0f                              /* percent of relative humidity in a pod. Behind a fresh bag of drying agent it has less than 1, and its sensor is right within 2 as a rule */
 #define SHOWS 10.0f                             /* seconds of picture after switching on by the keys, even if the goggle hangs up */
 
 static enum phase { IS_OFF, SUPPLY, SETTLES, CONFIGURES, LOADS, RUNS, STOPS, FALLS } phase;
@@ -52,7 +53,8 @@ static enum { STEADY, SLEEPS, FILLS, FILLED } change;   /* between day and night
 static bool night;
 static int failures;
 static bool booted;                             /* the motion sensor takes orders */
-static float pods;                              /* degrees C, about, at the screens */
+static float pods;                              /* degrees C at the screens, by the thermometers beside them, or else about */
+static bool measured;                           /* by those thermometers */
 static float above;                             /* by how much the motion sensor shows more than the housing has, once the main board is warm */
 static bool guessed;                            /* that is only what a new goggle begins with */
 static int calm;                                /* seconds since the start or since the last light, CALM at most */
@@ -205,6 +207,7 @@ static void loads(void) {
     change = STEADY;
     calm = 0;
     pods = housing(WARMS);
+    measured = false;
     gives = SCREEN_LEVELS - 1;
     second = port_now();
     for (int i = 0; i < 3; i++) on_since[i] = second;
@@ -214,10 +217,11 @@ static void loads(void) {
 
 /* From here on it is too hot for the screens */
 static float pods_most(void) {
-    return unit->screen_most - (night ? 0 : SUN);
+    return unit->screen_most - (night || measured ? 0 : SUN);
 }
 
-/* The pods warm up and cool down slowly with the housing. When it gets too hot for the screens they are dimmed
+/* A thermometer sits beside each screen, on board D, and there that is within a degree of the screen (hw/display-board/README.md, "Heat"). If none answers, this reckons:
+ * the pods warm up and cool down slowly with the housing. When it gets too hot for the screens they are dimmed
  * step by step. In the cold they start at once: three minutes of waiting would make them less than a degree warmer */
 static void every_second(void) {
     float thought = housing(0);
@@ -227,6 +231,9 @@ static void every_second(void) {
         guessed = false;
     }
     pods += (housing(0) + unit->warmer - pods) / SLOW;     /* a cold main board makes too little of it at first. In so short a time that is nothing */
+    float there = screens_celsius();
+    measured = !isnan(there);
+    if (measured) pods = there;
     float over = pods - (unit->screen_most - 10);
     int stands = over <= 0 ? SCREEN_LEVELS - 1 : (int)fmaxf(0, SCREEN_LEVELS - 1 - ceilf(over / 1.5f));
     while (gives > 0 && battery_spare(gives, true) < 0) gives--;
@@ -244,7 +251,8 @@ static unsigned faults(void) {
     return (now - on_since[0] > CAMERA ? FAULT_LEFT : 0) | (now - on_since[1] > CAMERA ? FAULT_RIGHT : 0) |
            (now - on_since[2] > CORE ? FAULT_HEAT : 0) | (core_in_step() ? 0 : FAULT_SYNC) | (core_whole() ? 0 : FAULT_ROWS) |
            (motion_lives() ? 0 : FAULT_MOTION) | (pods > pods_most() ? FAULT_HOT : 0) |
-           (keys_stuck() && keys_stuck() != (FRONT | REAR | LOWER) ? FAULT_KEY : 0);
+           (keys_stuck() && keys_stuck() != (FRONT | REAR | LOWER) ? FAULT_KEY : 0) |
+           (now - since < TELLS_DAMP && screens_damp() > DAMP ? FAULT_DAMP : 0);              /* the bag can't be changed outside, so it is said once. And cool air tells best */
 }
 
 static void mind(void) {

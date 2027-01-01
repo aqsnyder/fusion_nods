@@ -39,12 +39,12 @@ Aaron, 2026-12-22: take the boards and the mechanics further before any parts ar
 - [x] A near lens in one of the two flaps for hands and maps, ray traced and drawn, 2026-12-23 (D-83, [close work](low-light.md#close-work)). Left: which strength (Q-92).
 - [ ] Mount shoe measured (Q-32). **Done when** the model has its real holes and height.
 - [x] The battery cable unplugs at the goggle, as on an AN/PVS-31A: chosen by Aaron (D-57), 2026-12-22, under the mount since 2026-12-23 (D-65). Left: drawings and a quote (Q-72, Q-73).
-- [x] Board D: a circuit that takes the screen's supplies down in the right order when the battery plug or the screen's own cable is pulled, simulated, 2026-12-23 (Q-75, D-71). Left: a measurement on the first board.
+- [x] Board D takes its screen's supplies down in the right order when a plug is pulled, 2026-12-23 (D-71). Laid out again 2027-01-01 with a switch that limits its current and a sensor for warmth and damp (D-144). Left: to measure the first one (Q-102).
 - [x] Boards A, B, D, E and F drawn and laid out in their outlines from the model, 2026-12-22, and run through every KiCad tool. Each board's README says what is open.
 - [x] Thermal flex, camera flex and light boards drawn ([boards](boards.md)). Left before an order: Q-71.
 - [x] Each KiCad board in the model in place of its blocks, 2026-12-22 ([fit check](mechanical.md#mcad-and-ecad-stay-in-step)).
 - [x] Drawings with threads, fits and tolerances for the 25 metal parts, and STEP files for all 30 parts to make, 2026-12-23, for v0.15 on 2026-12-31 ([`mechanical/parts/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/parts)). No shop has seen them yet. The housing waits for FLIR's drawing of the core (Q-28).
-- [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113). Left: to measure how the screen board's store fills (Q-102).
+- [x] The data sheet of every chip read to its end and held against the design, 2026-12-25 (D-99 to D-113).
 - [x] Every sheet and layout of all ten boards looked at with [kicad-review](https://github.com/aqsnyder/kicad-review), and every circuit gone through once more,
   2026-12-31: none was wrong. Board A got capacitors at the FPGA's quiet balls, and each board an architecture drawing and [notes for a reviewer](boards.md#tool-flow).
 - [x] Lanes of cameras and screens added up from chip to chip, 2026-12-25 (D-114).

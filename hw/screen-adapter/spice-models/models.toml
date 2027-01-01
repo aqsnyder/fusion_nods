@@ -17,14 +17,14 @@ file = "ti/TLV75518P_TRANS.lib"
 name = "TLV75518P_TRANS"
 pins = [3, 2, 1, 5, 4]                     # EN GND VIN VOUT NC
 
-# The screen board behind its cable, seen from the 5 V: 60 mohm of cable and contacts, its switch, a store of 440 uF, and what
-# its converters draw once POD_EN is up: `iload` from `ton` on, as long as there are more than 4 V. From `tshort` on the cable is
-# shorted through 0.1 ohm.
+# The screen board behind its cable, seen from the 5 V: 60 mohm of cable and contacts, its switch U10, a store of 500 uF, and what
+# its converters draw once POD_EN is up: `iload` from `ton` on, as long as there are more than 4 V. U10 fills the store with 0.19 A at
+# most, then lets up to 1.15 A through, and nothing back. From `tshort` on the cable is shorted through 0.1 ohm.
 [models."20682-030E-02"]
 kind = "subckt"
 name = "SCREENBOARD"
 pins = [26, 27, 28, 4, 9, 22]              # VPOD VPOD VPOD GND GND GND
-placeholder = "the screen board: its store of 440 uF behind 0.1 ohm, and a constant current while it runs"
+placeholder = "the screen board: its store of 500 uF behind a switch that lets 0.19 A in until it is full, and a constant current while it runs"
 spice = '''
 .subckt SCREENBOARD a b c g h i
 Ra a v 0.18
@@ -32,8 +32,9 @@ Rb b v 0.18
 Rc c v 0.18
 Rg g i 1m
 Rh h i 1m
-Rs v s 0.05
-Cs s i 440u IC=0
+Cv v i 1u
+Bs v s I = 0.5*(1 + tanh((V(v,i) - 4.2)*10)) * (0.19*tanh(max(0, V(v,s))/0.02) + 0.96*tanh(V(t)*10)*tanh(max(0, V(v,s))/0.05))
+Cs s i 500u IC=0
 Vt t 0 PWL(0 0 {ton} 0 {ton+1m} {iload})
 Bl s i I = V(t) * (0.5 + 0.5*tanh((V(s,i)-4)*10))
 Vx x 0 PWL(0 0 {tshort} 0 {tshort+10u} 1)

@@ -3,12 +3,12 @@
 <text x="16" y="24" fill="#191919" font-weight="bold">At how many volts a spark jumps from a cover to what stands nearest behind it</text>
 <rect x="325.2" y="72" width="8.4" height="329" fill="#dddddd"/>
 <text x="323" y="62" fill="#666666">at 750 to 1,000 V it gets out through the coat under one of the cover's screws</text>
-<text x="288" y="97" fill="#191919" text-anchor="end">Pod cover <tspan fill="#666666">0.20 mm</tspan></text>
-<path d="M300 84H341.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H300Z" fill="#f47230"/>
-<text x="353" y="97" fill="#191919">1,340: tape goes between</text>
-<text x="288" y="126" fill="#191919" text-anchor="end">Cap behind the battery socket <tspan fill="#666666">0.37 mm</tspan></text>
-<path d="M300 113H365.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H300Z" fill="#257de0"/>
-<text x="377" y="126" fill="#191919">2,060</text>
+<text x="288" y="97" fill="#191919" text-anchor="end">Cap behind the battery socket <tspan fill="#666666">0.37 mm</tspan></text>
+<path d="M300 84H365.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H300Z" fill="#257de0"/>
+<text x="377" y="97" fill="#191919">2,060</text>
+<text x="288" y="126" fill="#191919" text-anchor="end">Pod cover <tspan fill="#666666">0.47 mm</tspan></text>
+<path d="M300 113H378.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H300Z" fill="#257de0"/>
+<text x="391" y="126" fill="#191919">2,470</text>
 <text x="288" y="155" fill="#191919" text-anchor="end">Button lid <tspan fill="#666666">0.59 mm</tspan></text>
 <path d="M300 142H393.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H300Z" fill="#257de0"/>
 <text x="406" y="155" fill="#191919">2,910</text>

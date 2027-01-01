@@ -5,7 +5,7 @@
   "name": "kicad-spice",
   "version": "0.1.0.dev0"
  },
- "generated": "2027-01-01T00:15:57Z",
+ "generated": "2027-01-01T06:36:02Z",
  "schematic": {
   "file": "screen-adapter.kicad_sch",
   "sha256": "ba1eb8d65018e4611c8c3bcbe8b605cafc32f5538563429da54ab9a6bbfab876",
@@ -18,15 +18,15 @@
    "revision_history.kicad_sch"
   ],
   "git": {
-   "commit": "e101e679bb227d45bbcec89fc07beb7c5b33ebc3",
+   "commit": "958ab5dae67625f84628173f3c28b13d40dbeed9",
    "dirty": false
   }
  },
  "sidecar": {
   "file": "screen-adapter.spice.toml",
-  "sha256": "63a7e7f4b4600ffbf43884c3e7e0d76e06bc259252b89ee0a17a7f5f22ec3967"
+  "sha256": "9b4a8bca29f7076e50271feaa65c89cc96f2e53ef32ccc0e572dc8cbcc87fb97"
  },
- "models_sha256": "b94cfbb47e6bf9396b9edacf74197a959c2a7f9c9eac6b3f34597047fd34a004",
+ "models_sha256": "0290087b2f497ad51458c3cf45893ed6c9b1ddece1734c2057e7f887c0d35f90",
  "simulator": "ngspice 42",
  "netlist_tool": "10.0.9",
  "command": "kicad-spice run screen-adapter.kicad_sch",
@@ -57,7 +57,7 @@
  },
  "placeholders": {
   "D1": "a green LED, about 3.0 V at 2 mA",
-  "J2": "the screen board: its store of 440 uF behind 0.1 ohm, and a constant current while it runs"
+  "J2": "the screen board: its store of 500 uF behind a switch that lets 0.19 A in until it is full, and a constant current while it runs"
  },
  "left_out": {},
  "boundary": [
@@ -108,9 +108,9 @@
      "probe": "VIN",
      "measure": "min",
      "from": 0.001,
-     "to": 0.014,
-     "min": 5.14,
-     "value": 5.21159102,
+     "to": 0.019,
+     "min": 5.25,
+     "value": 5.27976918,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -119,7 +119,7 @@
      "probe": "VPOD",
      "measure": "min",
      "from": 0.012,
-     "to": 0.0249,
+     "to": 0.0299,
      "min": 5.15,
      "value": 5.20199465,
      "unit": "V",
@@ -130,7 +130,7 @@
      "probe": "VPOD",
      "measure": "max",
      "max": 5.5,
-     "value": 5.29960156,
+     "value": 5.29206295,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -139,7 +139,7 @@
      "probe": "VPOD",
      "measure": "final",
      "max": 4.3,
-     "value": 3.52931233,
+     "value": 0.0896669463,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -154,7 +154,7 @@
      "probe": "VPOD",
      "measure": "max",
      "max": 5.8,
-     "value": 5.3644042,
+     "value": 5.36355457,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -163,7 +163,7 @@
      "probe": "VPOD",
      "measure": "final",
      "max": 4.3,
-     "value": 3.62135764,
+     "value": 0.0901196515,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -177,9 +177,9 @@
     {
      "probe": "VIN",
      "measure": "min",
-     "from": 0.025,
+     "from": 0.028,
      "min": 5.05,
-     "value": 5.12524788,
+     "value": 5.12524801,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -188,7 +188,7 @@
      "probe": "VPOD",
      "measure": "final",
      "max": 0.5,
-     "value": -1.12124112e-13,
+     "value": 0.279303006,
      "unit": "V",
      "passed": true,
      "since": "same"
@@ -197,10 +197,8 @@
   }
  ],
  "since": {
-  "record": "2026-12-26T10:20:55Z",
-  "changed": [
-   "the schematic"
-  ],
+  "record": "2027-01-01T06:35:22Z",
+  "changed": [],
   "moved": 0
  }
 }

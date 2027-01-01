@@ -6,8 +6,9 @@
   fn_connectors  Screen_1.03in_81pin: the screen's symbol, by contact of J2. Its footprint is KiCad's own JAE FF0881SA1.
   fn_connectors  IPEX_CABLINE-CA-II_20682-030E-02: the pod cable connector, from I-PEX's drawing 20682,
                  revision 20. Boards A and D use the same one.
-  fn_power_management  NID5100GW, an ideal diode KiCad lacks, and TPS3808DBV_OD: KiCad's TPS3808DBV with its RESET pin as
-                 the open drain it is, so that the rule check lets it share a net with another open drain output.
+  fn_power_management  TPS259472ARPW, the switch before the store, and its footprint Texas_RPW0010A, from TI's drawing 4225183/A;
+                 and TPS3808DBV_OD: KiCad's TPS3808DBV with its RESET pin as the open drain it is, so that the rule check lets it
+                 share a net with another open drain output.
 """
 import os
 import sys
@@ -86,15 +87,53 @@ def pod_connector():
     M.box_step(name + '_standin.step', 19.0, 6.2, 0.95)
 
 
-def ideal_diode():
-    u = [M.rect(-5.08, 5.08, 5.08, -5.08),
-         M.pin('power_in', -7.62, 2.54, 0, 'IN', 1), M.pin('power_in', 0, -7.62, 90, 'GND', 2),
-         M.pin('input', -7.62, -2.54, 0, '~{EN}', 3), M.pin('no_connect', 0, 5.08, 270, 'NC', 4, hide=True),
-         M.pin('open_collector', 7.62, -2.54, 180, 'ST', 5), M.pin('power_out', 7.62, 2.54, 180, 'OUT', 6)]
-    return M.symbol('NID5100GW', 'U', 'Package_TO_SOT_SMD:SOT-363_SC-70-6',
-                    'https://assets.nexperia.com/documents/data-sheet/NID5100.pdf',
-                    'Ideal diode, 1.2 V to 5.5 V, 1.5 A, 31 mV regulated drop at a light load, reverse current blocking, enable low '
-                    'for on, SOT-363', 'ideal diode reverse current blocking OR-ing', {1: u}, (-5.08, 6.35), (0, 6.35))
+EFUSE_DS = 'https://www.ti.com/lit/ds/symlink/tps25947.pdf'
+
+
+def efuse():
+    u = [M.rect(-10.16, 7.62, 10.16, -10.16),
+         M.pin('power_in', -12.7, 5.08, 0, 'IN', 5), M.pin('input', -12.7, 0, 0, 'EN/UVLO', 1),
+         M.pin('input', -12.7, -2.54, 0, 'OVCSEL', 2), M.pin('input', -12.7, -7.62, 0, 'PGTH', 4),
+         M.pin('power_out', 12.7, 5.08, 180, 'OUT', 6), M.pin('open_collector', 12.7, 2.54, 180, 'PG', 3),
+         M.pin('passive', 12.7, 0, 180, 'ITIMER', 10), M.pin('passive', 12.7, -5.08, 180, 'DVDT', 7),
+         M.pin('passive', 12.7, -7.62, 180, 'ILM', 9), M.pin('power_in', 0, -12.7, 90, 'GND', 8)]
+    return M.symbol('TPS259472ARPW', 'U', 'fn_power_management:Texas_RPW0010A_VQFN-HR-10_2x2mm', EFUSE_DS,
+                    'eFuse, 2.7 V to 23 V, 28 mohm, current limit set by a resistor, reverse current blocking, slew rate set by a '
+                    'capacitor, output clamp at 3.8, 5.7 or 13.8 V, tries again after a fault, VQFN-HR 10 pin 2 x 2 mm',
+                    'eFuse current limit reverse current blocking inrush ideal diode', {1: u}, (-10.16, 8.89), (-1.27, 8.89))
+
+
+def efuse_footprint():
+    """TI's land pattern and stencil examples for RPW0010A (drawing 4225183/A): pins 1 to 4 down the left, 10 to 7 down the right, the
+    bars 5 (IN) and 6 (OUT) between them. The four pads in the corners are L-shaped: each is two oblongs here."""
+    name = 'Texas_RPW0010A_VQFN-HR-10_2x2mm'
+    f = M.Fp('fn_power_management', name,
+             "Texas Instruments RPW0010A, VQFN-HR 10 pin, 2 x 2 x 1.0 mm (TPS25947 family). TI's land pattern example "
+             '4225183/A: side pads 0.6 x 0.25 mm, the four in the corners L-shaped, two bars 0.3 x 2.4 mm. Stencil as in its example, '
+             '0.1 mm: 93 % of the corner pads, 82 % of the bars. 3D model: a stand-in', 'TI RPW VQFN-HR 10 TPS25947 eFuse')
+    f.header(-2.2, 2.2, EFUSE_DS)
+    paste = []
+    for sx, top, upper, lower, foot in ((-1, 1, 2, 3, 4), (1, 10, 9, 8, 7)):
+        for sy, n in ((-1, top), (1, foot)):
+            f.pad(n, sx * 0.9, sy * 0.7, 0.6, 0.3, rr=0.17, paste=False)
+            f.pad(n, sx * 0.725, sy * 0.875, 0.25, 0.65, rr=0.2, paste=False)
+            paste += [(sx * 0.9, sy * 0.6875, 0.6, 0.275), (sx * 0.7125, sy * 0.875, 0.225, 0.65)]
+        for y, n in ((-0.225, upper), (0.225, lower)):
+            f.pad(n, sx * 0.9, y, 0.6, 0.25, rr=0.2)
+    for n, x in ((5, -0.25), (6, 0.25)):
+        f.pad(n, x, 0, 0.3, 2.4, rr=0.17, paste=False)
+        paste += [(x, -0.63, 0.28, 1.06), (x, 0.63, 0.28, 1.06)]
+    for x, y, w, h in paste:
+        f.out.append('\t(pad "" smd roundrect\n\t\t(at %s %s)\n\t\t(size %s %s)\n\t\t(layers "F.Paste")\n'
+                     '\t\t(roundrect_rratio 0.2)\n\t\t(uuid "%s")\n\t)' % (*map(M.fnum, (x, y, w, h)), f._u()))
+    f.rect(-1, -1, 1, 1, 'F.Fab')
+    f.line(-1, -0.5, -0.5, -1, 'F.Fab')
+    f.rect(-1.45, -1.45, 1.45, 1.45, 'F.CrtYd')
+    f.circle(-1.25, -1.25, 0.1, 'F.SilkS', w=0.2)                # pin 1
+    f.text('${REFERENCE}', 0, 0, 'F.Fab', size=0.6, thickness=0.1)
+    f.model('Texas_RPW0010A_standin.step')
+    f.save()
+    M.box_step('Texas_RPW0010A_standin.step', 2.0, 2.0, 1.0)
 
 
 def supervisor():
@@ -109,7 +148,9 @@ def supervisor():
 
 if __name__ == '__main__':
     pod_connector()
-    M.box_step('JAE_FF0881SA1_standin.step', 3.3, 18.3, 1.0)      # KiCad has the footprints of these two without a model
+    efuse_footprint()
+    M.box_step('JAE_FF0881SA1_standin.step', 3.3, 18.3, 1.0)      # KiCad has the footprints of these three without a model
     M.box_step('SOT-523_standin.step', 0.8, 1.6, 0.85)
+    M.box_step('Sensirion_SHT4x_standin.step', 1.5, 1.5, 0.54)
     M.write_symbols('fn_connectors', [screen()])
-    M.write_symbols('fn_power_management', [ideal_diode(), supervisor()])
+    M.write_symbols('fn_power_management', [efuse(), supervisor()])

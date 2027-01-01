@@ -1,5 +1,5 @@
 {
- "about": "Written by fall.py. Stretch of the boards' faces in millionths, one number for each stop. All of it is calculated, none of it measured but what says so.",
+ "about": "Written by fall.py. Stretch of the boards' faces in millionths, one number for each stop. All of it is calculated, none of it measured but what says so. v0.14: today's boards on the screws of that version.",
  "fall_m": 1.5,
  "speed_m_s": 7.05,
  "stops": [
@@ -164,13 +164,6 @@
       6180,
       4070,
       2340
-     ]
-    },
-    "0805": {
-     "C1": [
-      440,
-      220,
-      140
      ]
     }
    }
@@ -378,13 +371,6 @@
       2190,
       1070,
       540
-     ]
-    },
-    "0805": {
-     "C1": [
-      520,
-      270,
-      130
      ]
     }
    }

@@ -15,15 +15,16 @@ impedance = "100 ohm +-10 % differential, ten pairs (DSI_*: 0.15 mm tracks, 0.2 
 impedance_test = "The precision test, for +-10 %. It costs extra; the free one only checks +-20 %"
 
 [bom]
-no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01ADRLR", "TLV61046ADBVR", "TLV76701DRVR", "LM27761DSGR", "ERA-2AEB6812X", "ERA-2AEB1072X", "NID5100GWH", "TPS3808EG01DBVR", "SSM6L36FE,LM", "T520B227M006ATE045", "GRM1555C1E103JE01D"]
+no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01ADRLR", "TLV61046ADBVR", "TLV76701DRVR", "LM27761DSGR", "ERA-2AEB6812X", "ERA-2AEB1072X", "TPS259472ARPWR", "TPS3808EG01DBVR", "SSM6L36FE,LM", "T520A107M006ATE045", "GRM1555C1E103JE01D", "SHT40-AD1B-R2"]
 
 [bom.notes]
 "ERA-2AEB6812X" = "0.1 %. Sets +5.9 V, which has 0.1 V of room either way."
 "ERA-2AEB1072X" = "0.1 %. Sets +5.9 V, which has 0.1 V of room either way."
 "LM3880MF-1AB/NOPB" = "The -1AB version sets the order and the 30 ms steps."
-"NID5100GWH" = "Lets go by itself when the 5 V cable is pulled. A load switch such as LM66100 lets go too late and is no substitute."
-"T520B227M006ATE045" = "Two of them feed the board while it switches the screen off after a pulled cable. 220 uF and 45 mOhm at -40 C too: no ceramic instead."
-"GRM1555C1E103JE01D" = "C0G. It sets the time between two of the screen's supplies."
+"TPS259472ARPWR" = "The 2A of its family: lets no current back within a microsecond, holds the output at 5.7 V, and starts again by itself. The others differ in that."
+"T520A107M006ATE045" = "Five of them feed the board while it switches the screen off after a pulled cable. 100 uF and 45 mOhm at -40 C too, 1.8 mm high at most: no ceramic and none taller instead."
+"GRM1555C1E103JE01D" = "C0G. It sets the time between two of the screen's supplies, and how fast the store fills."
+"SHT40-AD1B-R2" = "The version that answers at I2C address 0x44. The hole on its top has to stay open and clean: see the assembly notes."
 
 [bom.dnp_why]
 TP = "Test point: bare pad"
@@ -34,4 +35,5 @@ fab = [
 ]
 assembly = [
   "Solder paste stencil: 0.10 mm, not thicker, because the pads of J2 are 0.18 mm wide.",
+  "U11 (sensor for damp) has a hole on its top. No-clean paste, and no washing, coating or solvent once it is fitted. No hard blast of air into the hole. Three reflows at most, no hand soldering.",
 ]

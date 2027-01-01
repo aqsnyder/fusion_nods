@@ -3,7 +3,7 @@
  "files": {
   "lanes.toml": "7f9e9198d7abe453f71a50bb7df9395ce4ca7fda58fe2f6d11a1aa0b80eca76e",
   "camera-flex.kicad_pcb": "99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7",
-  "display-board.kicad_pcb": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
+  "display-board.kicad_pcb": "d33c1e6d303fd82162a85e74b04ba4a8af2ccdd6071844cd3a8dc5ec298b145d",
   "main-board.kicad_pcb": "b43b932c499e6ad36c70a2535b677a7434f112b863601b85a3309d4d6809ee1e",
   "sensor-board.kicad_pcb": "bbf44d21688294aabe1551b62be074581dce5f620d2cd8d89d550d23c396fdec"
  },
@@ -125,8 +125,8 @@
     },
     {
      "lane": "D3",
-     "to_clock_ps": -35.6,
-     "p_to_n_ps": -4.8,
+     "to_clock_ps": -35.7,
+     "p_to_n_ps": -4.9,
      "mm_on_boards": 53.6
     }
    ]
@@ -154,7 +154,7 @@
     },
     {
      "lane": "D1",
-     "to_clock_ps": -17.7,
+     "to_clock_ps": -17.8,
      "p_to_n_ps": -5.2,
      "mm_on_boards": 63.2
     },
@@ -178,7 +178,7 @@
    "Mbps": 900,
    "bit_ps": 1111.1,
    "limit_ps": 111.1,
-   "worst_ps": 68.2,
+   "worst_ps": 68.0,
    "worst_p_to_n_ps": 39.3,
    "lanes": [
     {
@@ -207,7 +207,7 @@
     },
     {
      "lane": "D3",
-     "to_clock_ps": 68.2,
+     "to_clock_ps": 68.0,
      "p_to_n_ps": -11.7,
      "mm_on_boards": 53.7
     }
@@ -236,7 +236,7 @@
     },
     {
      "lane": "D1",
-     "to_clock_ps": 6.3,
+     "to_clock_ps": 6.2,
      "p_to_n_ps": 2.2,
      "mm_on_boards": 44.6
     },

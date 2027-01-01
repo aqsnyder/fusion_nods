@@ -141,7 +141,7 @@ def draw(found, breaks):
         y, near = top + row * n, volts < 2 * breaks[1]
         text(left - 12, y + 15, f'{plain.get(lid, lid)} <tspan fill="{SOFTER}">{mm:.2f} mm</tspan>', more=' text-anchor="end"')
         out.append(f'<path d="M{left} {y + 2}H{x(volts) - 4:.1f}a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4H{left}Z" fill="{ORANGE if near else BLUE}"/>')
-        text(x(volts) + 8, y + 15, f"{volts:,.0f}" + (": tape goes between" if near else ""))
+        text(x(volts) + 8, y + 15, f"{volts:,.0f}" + (": too near" if near else ""))
     out.append(f'<path d="M{left} {top - 10}V{bottom}" stroke="{SOFTER}"/>')
     PICTURE.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {left + across + 60} {bottom + 14}" font-family="sans-serif" font-size="14">\n'
                        '<rect width="100%" height="100%" fill="#ffffff"/>\n' + "\n".join(out) + "\n</svg>\n", encoding="utf-8")

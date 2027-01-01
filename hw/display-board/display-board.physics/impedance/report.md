@@ -15,9 +15,9 @@ Each line's tracks were walked as routed, a quarter of a millimetre at a time, a
 | DSI port 2, D0 (pair) | 100 | 93.2 | -6.8 | 14.4 | 0.0 | 8.0 | ok |
 | DSI port 2, CLK (pair) | 100 | 103.2 | +3.2 | 14.7 | 0.0 | 8.0 | ok |
 | DSI port 2, D1 (pair) | 100 | 93.2 | -6.8 | 14.9 | 0.0 | 8.0 | ok |
-| DSI port 2, D2 (pair) | 100 | 103.2 | +3.2 | 14.9 | 0.0 | 8.0 | ok |
+| DSI port 2, D2 (pair) | 100 | 93.2 | -6.8 | 14.9 | 0.0 | 8.0 | ok |
 
-No line has moved since the record of 2026-12-26 10:37 UTC (the board file has changed since).
+No line has moved since the record of 2027-01-01 05:56 UTC (the board file has changed since).
 
 ## DSI port 1, D3
 
@@ -36,13 +36,16 @@ No line has moved since the record of 2026-12-26 10:37 UTC (the board file has c
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | – | 3.3 | 103.2 | +3.2 |
-| 2 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.2 | – | 2.9 | 93.2 | -6.8 |
-| 3 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | apart | – | 2.2 | 103.2 | +3.2 |
-| 4 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.17 | – | 1.4 | 90.9 | -9.1 |
-| 5 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.32 | – | 1.1 | 98.1 | -1.9 |
-| 6 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.33 | – | 0.9 | 98.3 | -1.7 |
-|  | 16 shorter |  |  |  |  | 2.5 | 95 to 102 |  |
+| 1 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | apart | – | 2.2 | 103.2 | +3.2 |
+| 2 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | 0.2 on one side | 1.7 | 101.8 | +1.8 |
+| 3 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | – | 1.6 | 103.2 | +3.2 |
+| 4 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.2 | 0.2 | 1.4 | 92.4 | -7.6 |
+| 5 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.2 | – | 1.4 | 93.2 | -6.8 |
+| 6 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.17 | 0.2 | 0.7 | 90.2 | -9.8 |
+| 7 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.17 | – | 0.7 | 90.9 | -9.1 |
+| 8 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.32 | 0.2 | 0.6 | 97.1 | -2.9 |
+| 9 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.33 | – | 0.6 | 98.3 | -1.7 |
+|  | 22 shorter |  |  |  |  | 3.3 | 94 to 102 |  |
 
 ## DSI port 1, D0
 
@@ -233,11 +236,12 @@ No line has moved since the record of 2026-12-26 10:37 UTC (the board file has c
 |---|---|---|---|---|---|---|---|---|
 | 1 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.2 | – | 2.9 | 93.2 | -6.8 |
 | 2 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | apart | – | 2.5 | 103.2 | +3.2 |
-| 3 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | – | 2.4 | 103.2 | +3.2 |
+| 3 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | – | 1.4 | 103.2 | +3.2 |
 | 4 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.33 | – | 1.3 | 98.3 | -1.7 |
 | 5 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.32 | – | 1.1 | 98.1 | -1.9 |
 | 6 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.17 | – | 1.0 | 90.9 | -9.1 |
-|  | 21 shorter |  |  |  |  | 2.9 | 95 to 102 |  |
+| 7 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | 0.2 on one side | 0.8 | 101.8 | +1.8 |
+|  | 23 shorter |  |  |  |  | 3.0 | 95 to 102 |  |
 
 ## DSI port 2, D2
 
@@ -251,28 +255,29 @@ No line has moved since the record of 2026-12-26 10:37 UTC (the board file has c
 | Target | 100 Ω differential, within 10 % |
 | Off target | 0.0 mm of 14.9 mm; 8.0 mm are allowed |
 | Delay | 82 ps along the tracks |
-| Length of each track | `DSI_B_D2_P` 12.00 mm, `DSI_B_D2_N` 17.90 mm: 5.90 mm apart, 35.0 ps |
+| Length of each track | `DSI_B_D2_P` 12.00 mm, `DSI_B_D2_N` 17.90 mm: 5.90 mm apart, 33.7 ps |
 | Vias | 4, not in the numbers; nor are 1.0 mm of track that end in the clearance the planes leave round the line's own vias and drilled pads |
 
 | # | Layer | Its plane | Width (mm) | Gap (mm) | Pour beside it (mm) | Length (mm) | Ω differential | Off target (%) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | – | 3.3 | 103.2 | +3.2 |
-| 2 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.2 | – | 2.9 | 93.2 | -6.8 |
-| 3 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | apart | – | 2.5 | 103.2 | +3.2 |
+| 1 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.2 | – | 2.9 | 93.2 | -6.8 |
+| 2 | F.Cu | In1.Cu (`GND`) 0.0994 mm below | 0.15 | apart | – | 2.5 | 103.2 | +3.2 |
+| 3 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | – | 2.4 | 103.2 | +3.2 |
 | 4 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.33 | – | 1.4 | 98.3 | -1.7 |
 | 5 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | 0.17 | – | 1.0 | 90.9 | -9.1 |
-|  | 18 shorter |  |  |  |  | 3.0 | 95 to 102 |  |
+| 6 | B.Cu | In2.Cu (`GND`) 0.0994 mm above | 0.15 | apart | 0.2 on one side | 0.8 | 101.8 | +1.8 |
+|  | 19 shorter |  |  |  |  | 3.1 | 95 to 102 |  |
 
 ## Where this came from
 
 |  |  |
 |---|---|
 | Board file | `display-board.kicad_pcb` |
-| Board checksum (SHA-256) | `3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069` |
-| Board commit | `1fa86563bc9d2153770c1fbd80580ad2315a0c35`, plus uncommitted changes to the board file |
+| Board checksum (SHA-256) | `d33c1e6d303fd82162a85e74b04ba4a8af2ccdd6071844cd3a8dc5ec298b145d` |
+| Board commit | `ac9c3ed235c5708f61451e8851fb130d0d5363cd`, plus uncommitted changes to the board file |
 | Board format | 20260206 (KiCad 10.0) |
-| Sidecar file | `display-board.physics.toml` (SHA-256 `58ecba73a4868d56…`) |
+| Sidecar file | `display-board.physics.toml` (SHA-256 `e8d988a631b4cb56…`) |
 | Tool | kicad-physics 0.2.0 |
 | Command | `kicad-physics all display-board.kicad_pcb` |
-| Run at | 2026-12-26 13:26:06 UTC |
+| Run at | 2027-01-01 06:02:36 UTC |
 | Solver | kicad-physics 2D field solver (finite differences on three grids, carried to the limit) |

@@ -74,7 +74,7 @@ along its shields (D-139).
 | 22 | Ground | |
 | 23, 24 | DSI port 2, D2 | |
 | 25 | Screen reset | 1.8 V, from A |
-| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V. They come up in 15 ms, to fill its store gently (D-113) |
+| 26-28 | `VPOD`, 5.3 V (D-53) | 5.15 to 5.5 V, 0.6 A at most, so 0.2 A per contact: the stock cable's wires are thin, AWG 40 (Q-59). The screen board works from 4.75 V. They come up in 15 ms (D-113) |
 | 29, 30 | `SDA`, `SCL` | 1.8 V, pulled up on A. One bus per eye |
 
 The third supply contact had the screen's own frame signal (tearing effect) until 2026-12-23. The FPGA times every picture itself, so
@@ -221,8 +221,8 @@ joined to the metal that it is screwed to, bare on bare, at every screw (D-118):
 It reckons with a screw that sits as far off centre as its hole lets it, 0.17 mm for M1.6. Until 2026-12-26 it put every screw in the middle, and so it had passed four lines on boards D and F that a head or a
 post could have got to, the 1.8 V supply and the flood light's supply among them. They run further away now.
 
-**Covers and caps aren't joined.** They lie on a hard coat, and so do the heads of their screws. A spark gets through that coat under one of them, outside the seals, before it jumps to a board, but on board D only just. So a piece of tape goes over its C60 and C61, which
-stand 0.20 and 0.34 mm from the cover of their pod ([when a spark jumps over](toughness.md#when-a-spark-jumps-over), D-143).
+**Covers and caps aren't joined.** They lie on a hard coat, and so do the heads of their screws. A spark gets through that coat under one of them, outside the seals, before it jumps to a board ([when a spark
+jumps over](toughness.md#when-a-spark-jumps-over)). On board D that was so only just, until it was laid out again with lower capacitors (D-144).
 
 With a board screwed in, an ohmmeter from its ground to the housing should show less than *0.1 ohm*. Between the pack's minus pole and its case there must be no connection.
 
@@ -233,7 +233,7 @@ gets where it sits. Nothing had to be exchanged. These come nearest to what thei
 
 | Part | Gets at most | Allowed |
 |---|---|---|
-| Two 220 µF polymer capacitors on each screen board | 5.5 V | 5.7 V, which is [90%](https://mfgdatasheets.nlight.net/Kemet%20T520%20Series%20Polymer%20Tantalum.pdf) of the 6.3 V printed on them. Ceramic ones get *63%* at most |
+| Five 100 µF polymer capacitors on each screen board | 5.5 V | 5.7 V, which is [90%](https://mfgdatasheets.nlight.net/Kemet%20T520%20Series%20Polymer%20Tantalum.pdf) of the 6.3 V printed on them. Ceramic ones get *63%* at most |
 | The thermal core's supply on board A, five contacts of a flex connector | 0.21 A each while the core's shutter moves, else *0.08 A* | [0.2 A](https://www.mouser.com/datasheet/3/731/1/FH26_Catalog_D49355_en.pdf) |
 | The same at the core, on the four contacts that FLIR gives it | 0.26 A, as briefly | [0.3 A](https://cdn-shop.adafruit.com/product-files/2227/ed_DF40_20140305-337786.pdf) |
 | The pod cable's 5.3 V, three contacts | 0.2 A | [0.3 A](https://www.i-pex.com/sites/default/files/downloads/pdf/PRODSPEC_CABLINE-CA_II_PRS-2163-13EN.pdf) with its thin wire |

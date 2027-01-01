@@ -13,14 +13,14 @@ screen's supplies from 5 V. When a plug is pulled while the picture runs, it tak
 | Layers | Front: all parts. L2 ground. L3 ground under the DSI pairs, +5 V beside and below them. Back: DSI pairs and signals, no parts |
 | Fab | [JLCPCB's JLC04081H-3313](../tools/stackups.py), 1 oz of copper outside, 0.5 oz inside (D-116). Rules `jlcpcb-multilayer`: 0.15 mm track and gap, 0.5/0.2 mm vias. Also passes `pcbway-standard`. 100 ohm pairs on the back over L3 and on the front over L2 |
 | Ground to the housing | By the heads of the four screws, 3.2 mm wide, on pads of 2.5 mm. The solder mask is open to 3.4 mm round them, else the heads would rest on it (D-118). Off centre a head gets to 1.77 mm from a hole's middle. The next other copper, the line `RUN` beside H3, lies at 1.83 |
-| Checks (2026-12-26) | ERC and DRC: no errors, every net connected, layout matches schematic. No warnings from the DRC since its three labels are 1.0 mm high. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad: until this day 39 did, and would have drained the solder, so the board was routed anew ([`holes.py`](../tools/holes.py)). The screws' pads are 2.5 mm wide and end 0.25 mm from the edge. At 2.7 mm it was 0.15, where JLCPCB wants [0.2](https://jlcpcb.com/capabilities/pcb-capabilities), and KiCad's check passes over such pads: a rule of our own looks at them now |
-| kicad-physics, [records](display-board.physics) | All pass. Pairs 91 to 98 ohm where their halves run side by side, 103 ohm where they part to reach a connector (target 100). Ground under them all the way. Converter loops 0.4 to 1.0 nH, supply drops 1 to 13 mV. Heat: see below |
+| Checks (2027-01-01) | Laid out anew for a switch with a limit, five smaller capacitors and a thermometer (D-144). ERC and DRC: no errors and no warnings, every net connected, layout matches schematic. `fab.py verify` and `check` pass. No via's hole opens in a soldered pad ([`holes.py`](../tools/holes.py)). The screws' pads are 2.5 mm wide and end 0.25 mm from the edge. At 2.7 mm it was 0.15, where JLCPCB wants [0.2](https://jlcpcb.com/capabilities/pcb-capabilities), and KiCad's check passes over such pads: a rule of our own looks at them now |
+| kicad-physics, [records](display-board.physics) | All pass. Pairs 93 ohm where their halves run side by side, 103 where they part to reach a connector (target 100). Ground under them all the way. Converter loops 0.3 to 1.0 nH, supply drops 2 to 19 mV. Heat: see below |
 | `padheat.py`, [record](display-board.pads) | On the hottest day in the goggle, with a night picture, every part stays within what its maker allows. U7 comes nearest, *77* of 85 C: see [Heat](#heat) |
-| kicad-spice, [records](display-board.spice) | The supplies' order is right in all ten cases, a pulled plug and a pulled cable among them; the store fills within its switch's limits, and an FPGA without its design can't start a screen, with stand-in models: see Simulation below |
-| kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 94 parts, all on the front |
+| kicad-spice, [records](display-board.spice) | All fourteen cases pass, with stand-in models: the supplies' order is right, also when a plug or the cable is pulled. The store fills gently, a short behind its switch leaves the other eye alone, and an FPGA without its design can't start a screen. See Simulation below |
+| kicad-assembly, [drawings](assembly) | Assembly drawing and pick list: 104 parts, all on the front |
 | kicad-review, [notes](display-board.review.toml) | Nothing grave. 5 notes on what a reviewer should look at, each at its part |
 | kicad-fab-package | `kicad-macrofab-bom` and `--fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
-| kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: I-PEX offers a 3D model of J1 but no KiCad footprint, so its pads are drawn from the maker's drawing |
+| kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported. The pads of J1 and of U10 are drawn from their makers' drawings: I-PEX has no KiCad footprint, and KiCad's library none for U10 |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
@@ -37,11 +37,14 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
   TLV767) takes it to 5.89 V, 5.82 to 5.96 V with all tolerances.
 - **-4.5 V.** A charge pump with its own regulator (U7, LM27761). It has no inductor, so it is low and quiet, but it
   can give only what comes in, less *about 0.45 V* at full load.
-- **A pulled plug.** The cable's 5 V comes in through U10 (NID5100), a switch that lets no current back out, into the store C60 and C61,
-  440 uF. U8 (TPS3808) watches the cable's side. When it falls under 4.36 V, U8 pulls reset low, switches the -4.5 V supply off and lets Q3
+- **A pulled plug.** The cable's 5 V comes in through U10 (TPS259472A), a [switch](#the-switch-before-the-store) that lets no current back out, into the store C60 to C64,
+  500 uF. U8 (TPS3808) watches the cable's side. When it falls under 4.36 V, U8 pulls reset low, switches the -4.5 V supply off and lets Q3
   empty it. U9 does the same with +5.9 V 2.2 to 2.9 ms later, through Q4. The store holds the 1.8 V up beyond that. It works alone,
   without firmware, for the battery plug, for the pod cable and for a 5 V that board A switches off too early.
 - **I2C** passes through Q1 and Q2 only while the screen has its 1.8 V, so board A may keep its pull-ups on.
+- **Warmth and damp.** U11 (Sensirion SHT40, [data sheet](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf)) hangs on the screen's two I2C wires and has power while the screen has its 1.8 V. It stands at the
+  edge, 25 mm from the switching converters, and tells the firmware [how warm the screen is](#heat) (D-134) and how damp the pod (D-135). On its top is a hole, and its
+  maker wants [no washing, no coating and no solvent](https://sensirion.com/media/documents/6D95AA80/6840311F/HT_Handling_Instructions_SHTxx.pdf) near it. So polyimide tape covers it until the [silicone in the pod](../../docs/mechanical.md#glue-sealant-and-grease) has set.
 - **DSI.** Two ports of four lanes and a clock, straight through, no crossings.
 
 ## The screen's tail (J2, JAE FF0881SA1, 81 way, 0.2 mm)
@@ -81,8 +84,7 @@ The two tracks of a pair differ by up to *6 mm*, 34 ps, because of the two rows 
 - Give 5.3 V (5.15 to 5.5 V) at up to 0.6 A. The board works from 4.75 V, but then the negative supply sags to
   *-4.2 V* on an all-white picture at full brightness. That is still inside the -4 to -5.5 V the sellers publish.
 - Never exceed 5.5 V.
-- Close the pods' switches before the 5.3 V come up, and let them take 10 ms or more for it. [Why](#the-switch-before-the-store).
-- Raise `POD_EN` 0.5 s after the 5 V have begun to rise. It counts only once U8 has seen them stand for 0.18 to 0.42 s. While the FPGA has no design yet it pulls `POD_EN` up
+- Raise `POD_EN` 0.5 s after the 5 V have begun to rise. It counts only *0.2 to 0.47 s* after they stand: U10 lets them in, then U8 waits for 0.18 to 0.42 s. While the FPGA has no design yet it pulls `POD_EN` up
   by itself, by 18 to 47 k. R1 and R16 keep that at *0.76 V* at most, where U1 begins at 1.0 to 1.4 V.
 - Let `POD_RESET` go 155 ms after `POD_EN` or later, and say nothing to the screen for 25 ms after that: it loads its own settings first.
 - Keep the DSI lanes at 0 V until the screen's supplies are there, 104 ms after `POD_EN` at the latest.
@@ -91,7 +93,7 @@ The two tracks of a pair differ by up to *6 mm*, 34 ps, because of the two rows 
 
 ## First power-up
 
-1. No screen fitted. Current limit 0.2 A, so the store fills slowly. Raise `POD_EN` 0.5 s later. Check TP `1V8` 1.80 V, `AVDD` 5.82 to 5.96 V, `AVEE`
+1. No screen fitted. Current limit 0.3 A: the store takes *0.1 A* for *30 ms*. Raise `POD_EN` 0.5 s later. Check TP `1V8` 1.80 V, `AVDD` 5.82 to 5.96 V, `AVEE`
    -4.4 to -4.6 V, in that order, 30 ms apart. `SCR_RESET` follows *about 15 ms* after AVEE, and never less than 5.
 2. Lower `POD_EN`. Check the reverse order, and that each rail is below 0.3 V before the next one falls.
 3. Repeat with 0.18 A drawn from AVDD and AVEE. AVEE must stay below -4.0 V at the lowest cable voltage.
@@ -122,20 +124,27 @@ switched back at all (D-111).
 
 ## The switch before the store
 
-U10 has no current limit of its own, and its maker [recommends](https://assets.nexperia.com/documents/data-sheet/NID5100.pdf) at most 100 uF behind it. The
-store has 440, because the screen's supplies go down from it in their order when a plug is pulled. U10 bears 1.5 A for good and 2.5 A for up to 120 ms. So
-something else has to hold the current: the 5.3 V themselves, which take 15 ms to come up, and board A's load switch, which is closed before they do.
+U10 is TI's [TPS259472A](https://www.ti.com/lit/ds/symlink/tps25947.pdf). It lets the 5 V of the cable up slowly, holds their current, and lets nothing back out (D-144).
 
-| Simulated: what flows through U10 | As a rule | With every part at its limit |
+| | As a rule | At its limits |
 |---|---|---|
-| The 5.3 V rise with the load switch closed. It works from 1.6 V on, and has to catch up then | *1.5 A* for 0.5 ms, then 0.2 A | *2.2 A*, then 0.25 A |
-| As it was until 2026-12-25: the load switch closes when the 5.3 V stand | *2.2 A* | *2.9 A* |
-| The battery's plug bounces while the screen runs | *1.6 A* for 20 us, from the capacitor before it | |
+| It fills the store in | *30 ms*, with *0.1 A* | *18 to 84 ms*, with *0.19 A* at most |
+| The most that it lets through (R35) | 1.0 A | 0.85 to 1.15 A |
+| Something behind it is shorted | 2 A for an instant, then *0.5 A* until it is too hot. It lets go and tries again every 0.1 s | |
+| It switches on, and off (R33, R34) | 4.3 V, 3.9 V | 4.2 to 4.4 V, 3.8 to 4.0 V |
+| It stops a current that flows back within | 1 us | |
+| Board A's supply fails and the battery's 8.4 V come: behind U10 stand | 5.7 V | 6.2 V |
 
-At its limit means the store 20 % over its name, the load switch 30 % quicker than as a rule and U10's resistance 30 % lower. For the first *0.5 ms* U10 hasn't closed yet, and its body
-diode carries the current: up to *1.1 A* and *0.2 mJ*, a little less than in the pulse that its maker allows, 2.5 A for 0.1 ms.
+So the 5 V may come as suddenly as they like. In the simulation the pod cable is plugged in while they are on: *0.19 A* flow, and the 5.3 V of board A, which feed the
+other eye as well, stay over *5.2 V*. **On the bench plug it in with its 5 V off all the same,** else the lines of the picture reach the screen before its supplies.
 
-**On the bench never plug the pod cable in while its 5 V are on:** then nothing holds the current back. Measure it on the first board (Q-102, D-113).
+**C67 keeps U10 on** for *1 ms* or more after the cable has gone. U10 sees that the 5 V fall about as quickly as U8 does, 25 to 64 us against 30. If it alone saw a short dip, it would
+let go and take 30 ms to come back, and the screen's supplies would run out in no order. Now U8 always speaks first.
+
+One thing it can't help: a short on this board itself. U8 looks at the side of the cable and doesn't see it.
+
+Until 2027-01-01 a switch without a limit of its own stood here, with 440 uF behind it where its maker recommends 100 at most. So the 5.3 V had to come up slowly, with the pods'
+switches closed before them (D-113). Board A and the firmware still do that. What the first board really draws: Q-102.
 
 ## Simulation
 
@@ -150,12 +159,14 @@ or stability, and the screen is three resistors.
 | Dark screen, 5.3 V | The same. AVEE still has *0.1 V* left when AVDD is switched off |
 | Dark screen, 5.5 V, sequencer 15 % fast, and all that holds the reset too | The same. The reset goes *5 ms* after AVEE is switched on. *0.2 V* left on AVEE |
 | All white, sequencer 15 % slow, and all that holds the reset too | The same. The reset goes 148 ms after `POD_EN` |
-| Battery plug pulled, all white | Reset falls and AVEE goes off 0.2 ms after the pull, AVDD 2.7 ms later. 1.8 V stands *5 ms* longer than AVDD |
+| Battery plug pulled, all white | Reset falls and AVEE goes off 0.2 ms after the pull, AVDD 2.8 ms later. 1.8 V stands *5 ms* longer than AVDD |
 | Battery plug pulled, dark screen | The same order. 1.8 V stands longer still |
 | Battery plug pulled, battery nearly empty (6.0 V), all white | The same as with a full one |
-| Pod cable pulled at 4.75 V, all white | The tightest case: 1.8 V stands *2.5 ms* longer than AVDD, and the store still holds 2.9 V, where U2 needs 2.7 V |
-| Battery plug bounces, with U8 as quick and C3 as slow as they may be | Down in order at the first bounce. It stays down for at least 0.18 s, then starts anew in order, if board A still holds `POD_EN` high |
-| The store fills, 20 % over its name | *2.1 A* at most through U10, and nothing else starts. [More](#the-switch-before-the-store) |
+| Pod cable pulled at 4.75 V, all white | The tightest case: 1.8 V stands *2.1 ms* longer than AVDD. When AVDD has gone the store still holds *3.2 V*, and U2 needs 2.7 |
+| Battery plug bounces, with U8 as quick and C3 as slow as they may be | Down in order at the first bounce. It stays down for at least 0.18 s, then starts anew in order, if board A still holds `POD_EN` high. U10 lets *0.9 A* through at most |
+| The store fills, 20 % over its name and as quickly as U10 may let it | *0.19 A* at most, and nothing else starts |
+| The pod cable is plugged in with its 5 V on, the same store | *0.19 A* too. Board A's 5.3 V stay over *5.2 V* |
+| A short behind U10 | *2 A* for an instant, *0.5 A* from 1 ms on. Board A's 5.3 V stay over *4.8 V*, so the other eye's U8 stays calm |
 | The FPGA has no design yet and pulls `POD_EN` up as hard as it can | *0.76 V* at U1's input: nothing starts. With its design the screen starts as ever |
 
 The pulled cases put board A behind the cable, with its battery, its other loads and its 5.3 V converter, and take the store 20 % under
@@ -165,20 +176,23 @@ The dark cases take 5 mA from AVDD and from AVEE for the screen, which is a gues
 
 ## Heat
 
-The converters lose about *0.5 W* on an all-white picture at full brightness, 0.24 W on an ordinary one. Estimates by
+The converters lose about *0.5 W* on an all-white picture at full brightness, 0.26 W on an ordinary one. Estimates by
 `kicad-physics`, without the screen's own 1.6 W:
 
 | Case | Hottest |
 |---|---|
-| 40 % average picture, still air at 40 C | 69 C |
+| 40 % average picture, still air at 40 C | 68 C |
 | All white without end, still air at 40 C | 88 C |
-| All white without end, soft pads on the back to a pod at 64 C (24 C above still air, *estimate*) | 81 C |
+| All white without end, soft pads on the back to a pod at 64 C (24 C above still air, *estimate*) | 82 C |
 
 The [calculation of the whole goggle](../../mechanical/heat/README.md) came later. It puts the pods *24 C* above still air with a night picture and *32 C* with an all-white one, so the
 last case would be *8 C* warmer. Before that the firmware dims the screens.
 
 On the hottest day, 49 C in still air, the pods stand at *74 C* with a night picture. Then U2 comes to *85 C*, and U7, the part nearest to its maker's limit, to *77* of 85 C. All white and not dimmed
 U7 would pass that limit, so the dimming keeps more than the screens from harm. [`padheat.py`](../tools/padheat.py) works that out, with the pads as they are, from `display-board.pads.toml`.
+
+**The thermometer U11 tells the screen's warmth.** By the same calculation the board is *1 C* warmer there than the pod with a night picture and *2 C* with an all-white one. The screen itself is
+*1 C* warmer than its pod ([record](../../mechanical/heat/results.json) of the whole goggle). So the firmware takes what U11 says as it is. The chip itself is right within [0.2 C](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf) as a rule.
 
 The screen's aluminium carrier has three ribs that press soft pads (t-Global TG-A6200, 0.8 mm squeezed) on the bare back,
 behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.7 W/K*. The case takes a seventh of that,
@@ -187,7 +201,7 @@ behind U3 and L2, behind U7 and behind U4 (CAD model v0.7). They carry about *0.
 
 ## Choices
 
-Aaron confirmed all of them on 2026-12-23.
+Aaron confirmed D-50 to D-71 on 2026-12-23. On 2027-01-01 Aaron chose to have the board improved. D-144 says how, and is a proposal.
 
 | ID | Choice | Why |
 |---|---|---|
@@ -195,9 +209,8 @@ Aaron confirmed all of them on 2026-12-23.
 | D-51 | +5.9 V by a boost and a linear regulator, -4.5 V by a regulated charge pump, instead of one split converter | One inductor instead of three, the only layout that fitted. Quieter supplies. Loses 0.13 W in the regulator |
 | D-52 | Both DSI ports are wired, with lanes in the screen's own order | No crossings. The FPGA reorders lanes |
 | D-53 | Pod supply of 5.3 V instead of 5.0 V | Keeps the negative supply regulated at full brightness |
-| D-71 | The board shuts its screen down by itself when its 5 V goes away: a store of 440 uF, U10, two supervisors, two transistor pairs. The third 5 V contact takes the frame signal's place | The battery plug can be pulled at any moment (D-57). Firmware on board A has no time for it and dies with the supply |
-
-**For the next layout:** C60 and C61 stand 0.20 and 0.34 mm behind the cover of their pod, too near for a spark that lands on it. Until they have moved, a piece of polyimide tape lies between (D-143, [when a spark jumps over](../../docs/toughness.md#when-a-spark-jumps-over)).
+| D-71 | The board shuts its screen down by itself when its 5 V goes away: a store of 500 uF, U10, two supervisors, two transistor pairs. The third 5 V contact takes the frame signal's place | The battery plug can be pulled at any moment (D-57). Firmware on board A has no time for it and dies with the supply |
+| D-144 | U10 limits the current. The store is five tantalum capacitors of 100 uF, 1.6 mm high, instead of two of 220. A thermometer that feels damp too sits on each board | However a plug bounces or a cable goes in, nothing bears more than it may. The smaller capacitors stand 0.47 mm or more from the pod's cover, where the two large ones had 0.20 and a [spark](../../docs/toughness.md#when-a-spark-jumps-over) could have jumped over. And the firmware no longer has to guess how warm the screens are |
 
 ## Open questions
 

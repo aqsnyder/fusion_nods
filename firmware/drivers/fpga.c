@@ -4,7 +4,7 @@
 
 #include "port.h"
 
-enum { QUEUE = 512, START = 1 << 11, STOP = 1 << 10 };
+enum { QUEUE = 512, START = 1 << 11, STOP = 1 << 10, TAKES = 1 << 9, LAST = 1 << 8 };
 static uint32_t held[FPGA_REGISTERS];
 static bool known[FPGA_REGISTERS];
 static size_t room = QUEUE;             /* in the I2C queue, at least */
@@ -68,6 +68,17 @@ bool fpga_say(unsigned buses, uint8_t device, const uint8_t *bytes, size_t n) {
     w[0] = buses << 12 | START | device << 1;
     for (size_t i = 0; i < n; i++) w[i + 1] = buses << 12 | bytes[i];
     w[n] |= STOP;
+    fpga_write(FPGA_I2C, w, n + 1);
+    room -= n + 1;
+    return true;
+}
+
+bool fpga_ask(unsigned bus, uint8_t device, size_t n) {
+    uint32_t w[8];
+    if (n + 1 > sizeof w / 4 || n + 1 > room) return false;
+    w[0] = bus << 12 | START | device << 1 | 1;
+    for (size_t i = 1; i <= n; i++) w[i] = bus << 12 | TAKES;
+    w[n] |= LAST | STOP;
     fpga_write(FPGA_I2C, w, n + 1);
     room -= n + 1;
     return true;

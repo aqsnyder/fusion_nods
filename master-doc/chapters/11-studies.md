@@ -49,7 +49,7 @@ These are estimates. They catch mistakes; they don't replace the measurements in
 ## On the mechanical side
 
 - **Overlaps:** none between solids, at 58, 64 and 72 mm eye spacing.
-- **Boards against metal:** 517 components, each checked against every part around it. The closest is 0.28 mm from the metal.
+- **Boards against metal:** 527 components, each checked against every part around it. The closest is 0.28 mm from the metal.
 - **Walls:** 0.40 mm in one small place, 0.5 mm nearly everywhere.
 - **Water:** no way in over 0.6 mm, a wall behind every ring ([chapter 8](#c-08)).
 - **Assembly:** every part gets in, every screw can be reached.
