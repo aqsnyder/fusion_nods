@@ -59,8 +59,8 @@ def control_sheet(page):
         x, y = g.pin(j, str(n))
         net = X.CABLE[n]
         if net == 'GND':
-            g.w((x, y), (x + 3, y))
-            g.sh.power('GND', pt((x + 3, y)), 'right')
+            g.w((x, y), (x + 5, y))
+            g.gl('GND', (x + 5, y), 'right', 'passive')
         elif net == '+5V_IN':
             g.w((x, y), (x + 14, y))
             vs.append((x + 14, y))
@@ -89,7 +89,7 @@ def control_sheet(page):
     v, en = g.pin(u, 'VCC'), g.pin(u, 'EN')
     f1, f2, f3 = g.pin(u, '6'), g.pin(u, '5'), g.pin(u, '4')
     R5 = 24
-    g.w((64, R5), (92, R5))
+    g.w((64, R5), (99, R5))
     g.rail('+5V', (64, R5))
     g.w(v, (v[0], R5))
     g.shunt('C2', 68, R5)
@@ -100,11 +100,11 @@ def control_sheet(page):
     g.shunt('R1', 67, en[1])
     g.w((70, en[1]), (70, en[1] + 6))
     g.gl('RUN', (70, en[1] + 6), 'down', 'output')
-    for r, x, f, net in (('R2', 84, f1, 'EN_VDDI'), ('R3', 88, f2, 'EN_AVDD'), ('R4', 92, f3, 'EN_AVEE')):
-        e = g.vert(r, x, R5)
+    for r, x, f, net in (('R2', 81, f1, 'EN_VDDI'), ('R3', 90, f2, 'EN_AVDD'), ('R4', 99, f3, 'EN_AVEE')):
+        e = g.vert(r, x, R5)                               # each label ends before the next resistor's wire: no crossing
         g.w(e, (x, f[1]))
-        g.w(f, (97, f[1]))
-        g.gl(net, (97, f[1]), 'right', 'output')
+        g.w(f, (x + 1, f[1]))
+        g.gl(net, (x + 1, f[1]), 'right', 'output')
     g.note('R1 holds EN low while the cable is open, against 7 uA from inside U1, and while the FPGA is not loaded yet and\n'
            'pulls POD_EN up by 18 k or more: 0.76 V at most, threshold 1.0 to 1.4 V. POD_EN driven high makes 1.5 V there.\n'
            'Order: 1.8 V, then +5.9 V, then -4.5 V, then reset is released. Off: reset first, then the reverse order.\n'
@@ -145,7 +145,7 @@ def control_sheet(page):
     g.w(o, (152, o[1]))
     g.gl('SCR_RESET', (152, o[1]), 'right', 'output')
     g.shunt('R7', 148, o[1])
-    for c, x in (('C4', 150), ('C5', 154)):
+    for c, x in (('C4', 149), ('C5', 154)):
         g.shunt(c, x, 23)
         g.pwr('+1V8', (x, 23))
     g.note('R4, R5 and C3 wait 15 ms after EN_AVEE, 5 to 45 ms by all limits, and are empty again 50 to 100 ms after it.\n'
@@ -231,9 +231,9 @@ def shutdown_sheet(page):
     sense, mr, ct, vdd, rst = (g.pin(u, k) for k in ('5', '3', '4', '6', '1'))
     g.w(e, (88, sense[1]), sense)
     g.gnd(g.vert('R13', 88, sense[1]))
-    g.pwr('+5V', (95, mr[1]), 'left')
-    g.w((95, mr[1]), mr)
-    g.w((96, mr[1]), (96, ct[1] + 1), (97, ct[1] + 1))
+    g.w(mr, (96, mr[1]), (96, ct[1] + 1))
+    g.w((93, ct[1] + 1), (97, ct[1] + 1))
+    g.pwr('+5V', (93, ct[1] + 1))
     e = g.horiz('R29', 97, ct[1] + 1, fields='below')
     g.w(e, (e[0], ct[1]), ct)
     g.gnd(g.pin(u, '2'))
@@ -265,8 +265,8 @@ def shutdown_sheet(page):
     g.w(e, sense)
     g.lab('AVDD_TIMER', (29, sense[1]))
     g.shunt('C9', 24, sense[1])
-    g.pwr('+5V', (34, mr[1]), 'left')
-    g.w((34, mr[1]), mr)
+    g.w(mr, (36, mr[1]), (36, mr[1] + 2), (33, mr[1] + 2))
+    g.pwr('+5V', (33, mr[1] + 2))
     g.nc(ct)
     g.gnd(g.pin(u, '2'))
     g.rail('+5V', (42, 57))
@@ -508,7 +508,9 @@ def screen_sheet(page):
     for p in ps:
         g.w(p, (p[0], yb))
     g.w((ps[0][0], yb), (ps[-1][0], yb))
-    g.gnd((ps[4][0], yb))
+    xg = ps[4][0] - 0.5                                     # between two pins: no four-way junction
+    g.w((xg, yb), (xg, yb + 1))
+    g.gnd((xg, yb + 1))
     g.note('OTP_PWR, EN_EXT_VDD, EN_AOI and IF_SEL are strapped to ground: internal VDD, D-PHY.', 20, 57.5)
 
     # ---- capacitors
@@ -594,7 +596,7 @@ def front_pages():
         'written_by': 'hw/display-board/gen/gen_sch.py',
         'comment': 'Rev 0.1 draft: drawn, placed and routed by script, not ordered.',
         'status': 'DRAFT', 'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/display-board_architecture.py',
         'sheets': {'Cable and sequencing': 'pod cable, power-up order, reset gate, I2C isolation',
                    'Shutdown': 'energy store and the order of the supplies when a plug is pulled',
                    'Supplies': '1.8 V buck, 6.6 V boost and 5.9 V regulator, -4.5 V inverter',

@@ -1,0 +1,33 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before it is used".
+
+[[finding]]
+title = "Do the LED drivers pulse cleanly at 1.5 kHz?"
+severity = "med"
+tag = "Simulation"
+summary = "TI recommends 100 Hz to 2 kHz and shows it with pulses above 1.4 V. Ours reach the dimming level of 0.65 to 1.2 V."
+action = "Measure the LED current's shape and the shortest clean pulse on the first board (Q-46). Without pulses the level alone can dim the light."
+refs = ["U1", "U2"]
+
+[[finding]]
+title = "Fit the soft pad before both lights run at full power"
+severity = "med"
+tag = "Heat"
+summary = "Both channels on without a pause give off about 1 W, most of it in U1. In still air that is far too much, with the pad over drivers and inductors the hottest copper is about 70 C."
+action = "On the bench keep the light well below full time until the pad presses on the housing."
+refs = ["U1", "U2", "L1", "L2"]
+
+[[finding]]
+title = "Never plug a light into a live driver"
+severity = "med"
+tag = "Bench"
+summary = "Without a LED the output stands at the battery voltage. A LED plugged in then takes the charge of the output capacitors at once."
+action = "Switch the supply off before J2 is plugged or pulled."
+refs = ["J2"]
+
+[[finding]]
+title = "Eye safety is not settled by the current limit"
+severity = "med"
+tag = "Safety"
+summary = "The light is invisible, so nobody looks away from it. The IEC 62471 check needs the final LED and lens."
+action = "Work out the exposure at the shortest distance before anyone stands in the beam."
+refs = ["J2"]

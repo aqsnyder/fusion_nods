@@ -4,7 +4,7 @@
   "lanes.toml": "7f9e9198d7abe453f71a50bb7df9395ce4ca7fda58fe2f6d11a1aa0b80eca76e",
   "camera-flex.kicad_pcb": "99f4d49c1281ee661aa3caa96adb415bab62b99fe5edf8fa89fb0fb4d62b4bf7",
   "display-board.kicad_pcb": "3cfa9b8858b6ef9847b25009e968133cc399b3d5ea5bca19bc5bf94c75769069",
-  "main-board.kicad_pcb": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
+  "main-board.kicad_pcb": "b43b932c499e6ad36c70a2535b677a7434f112b863601b85a3309d4d6809ee1e",
   "sensor-board.kicad_pcb": "bbf44d21688294aabe1551b62be074581dce5f620d2cd8d89d550d23c396fdec"
  },
  "links": [
@@ -14,38 +14,38 @@
    "Mbps": 1782,
    "bit_ps": 561.2,
    "limit_ps": 56.1,
-   "worst_ps": 27.8,
-   "worst_p_to_n_ps": 2.8,
+   "worst_ps": 28.4,
+   "worst_p_to_n_ps": 7.4,
    "lanes": [
     {
      "lane": "CLK",
      "to_clock_ps": 0.0,
-     "p_to_n_ps": -2.7,
-     "mm_on_boards": 77.8
+     "p_to_n_ps": -7.4,
+     "mm_on_boards": 75.3
     },
     {
      "lane": "D0",
-     "to_clock_ps": -27.8,
-     "p_to_n_ps": 0.4,
-     "mm_on_boards": 73.9
+     "to_clock_ps": -13.1,
+     "p_to_n_ps": -0.2,
+     "mm_on_boards": 73.6
     },
     {
      "lane": "D1",
-     "to_clock_ps": -6.4,
-     "p_to_n_ps": -0.1,
+     "to_clock_ps": 10.5,
+     "p_to_n_ps": 0.1,
      "mm_on_boards": 77.9
     },
     {
      "lane": "D2",
-     "to_clock_ps": -13.3,
-     "p_to_n_ps": -1.3,
+     "to_clock_ps": 3.8,
+     "p_to_n_ps": -1.1,
      "mm_on_boards": 78.2
     },
     {
      "lane": "D3",
-     "to_clock_ps": 13.8,
-     "p_to_n_ps": -2.8,
-     "mm_on_boards": 87.7
+     "to_clock_ps": 28.4,
+     "p_to_n_ps": -2.9,
+     "mm_on_boards": 87.3
     }
    ]
   },
@@ -55,36 +55,36 @@
    "Mbps": 1782,
    "bit_ps": 561.2,
    "limit_ps": 56.1,
-   "worst_ps": 39.5,
-   "worst_p_to_n_ps": 12.0,
+   "worst_ps": 27.3,
+   "worst_p_to_n_ps": 12.1,
    "lanes": [
     {
      "lane": "CLK",
      "to_clock_ps": 0.0,
-     "p_to_n_ps": -12.0,
-     "mm_on_boards": 73.3
+     "p_to_n_ps": -12.1,
+     "mm_on_boards": 77.9
     },
     {
      "lane": "D0",
-     "to_clock_ps": -0.5,
-     "p_to_n_ps": -2.9,
-     "mm_on_boards": 73.3
+     "to_clock_ps": -8.4,
+     "p_to_n_ps": 1.6,
+     "mm_on_boards": 74.6
     },
     {
      "lane": "D1",
-     "to_clock_ps": -10.6,
-     "p_to_n_ps": -7.0,
+     "to_clock_ps": -27.3,
+     "p_to_n_ps": -6.9,
      "mm_on_boards": 71.9
     },
     {
      "lane": "D2",
-     "to_clock_ps": 39.5,
+     "to_clock_ps": 25.7,
      "p_to_n_ps": -6.2,
-     "mm_on_boards": 78.9
+     "mm_on_boards": 79.3
     },
     {
      "lane": "D3",
-     "to_clock_ps": 15.1,
+     "to_clock_ps": -1.6,
      "p_to_n_ps": 4.3,
      "mm_on_boards": 75.7
     }
@@ -96,38 +96,38 @@
    "Mbps": 900,
    "bit_ps": 1111.1,
    "limit_ps": 111.1,
-   "worst_ps": 69.1,
-   "worst_p_to_n_ps": 35.4,
+   "worst_ps": 59.0,
+   "worst_p_to_n_ps": 34.6,
    "lanes": [
     {
      "lane": "CLK",
      "to_clock_ps": 0.0,
-     "p_to_n_ps": 31.6,
-     "mm_on_boards": 60.1
+     "p_to_n_ps": 30.7,
+     "mm_on_boards": 58.8
     },
     {
      "lane": "D0",
-     "to_clock_ps": -25.8,
-     "p_to_n_ps": -35.4,
-     "mm_on_boards": 56.4
+     "to_clock_ps": -19.9,
+     "p_to_n_ps": -34.6,
+     "mm_on_boards": 55.8
     },
     {
      "lane": "D1",
-     "to_clock_ps": -49.7,
+     "to_clock_ps": -51.9,
      "p_to_n_ps": -1.5,
-     "mm_on_boards": 60.6
+     "mm_on_boards": 58.5
     },
     {
      "lane": "D2",
-     "to_clock_ps": 69.1,
-     "p_to_n_ps": 25.4,
-     "mm_on_boards": 72.8
+     "to_clock_ps": 59.0,
+     "p_to_n_ps": 25.0,
+     "mm_on_boards": 69.9
     },
     {
      "lane": "D3",
-     "to_clock_ps": -38.1,
-     "p_to_n_ps": -6.3,
-     "mm_on_boards": 54.7
+     "to_clock_ps": -35.6,
+     "p_to_n_ps": -4.8,
+     "mm_on_boards": 53.6
     }
    ]
   },
@@ -137,38 +137,38 @@
    "Mbps": 900,
    "bit_ps": 1111.1,
    "limit_ps": 111.1,
-   "worst_ps": 79.8,
-   "worst_p_to_n_ps": 37.3,
+   "worst_ps": 74.6,
+   "worst_p_to_n_ps": 37.6,
    "lanes": [
     {
      "lane": "CLK",
      "to_clock_ps": 0.0,
-     "p_to_n_ps": -24.5,
-     "mm_on_boards": 65.8
-    },
-    {
-     "lane": "D0",
-     "to_clock_ps": -67.7,
-     "p_to_n_ps": 29.5,
-     "mm_on_boards": 56.1
-    },
-    {
-     "lane": "D1",
-     "to_clock_ps": -2.1,
-     "p_to_n_ps": -5.5,
+     "p_to_n_ps": -25.0,
      "mm_on_boards": 65.6
     },
     {
+     "lane": "D0",
+     "to_clock_ps": -67.3,
+     "p_to_n_ps": 29.4,
+     "mm_on_boards": 56.0
+    },
+    {
+     "lane": "D1",
+     "to_clock_ps": -17.7,
+     "p_to_n_ps": -5.2,
+     "mm_on_boards": 63.2
+    },
+    {
      "lane": "D2",
-     "to_clock_ps": -13.4,
-     "p_to_n_ps": -37.3,
-     "mm_on_boards": 72.0
+     "to_clock_ps": -30.9,
+     "p_to_n_ps": -37.6,
+     "mm_on_boards": 68.8
     },
     {
      "lane": "D3",
-     "to_clock_ps": -79.8,
-     "p_to_n_ps": -31.6,
-     "mm_on_boards": 54.2
+     "to_clock_ps": -74.6,
+     "p_to_n_ps": -35.6,
+     "mm_on_boards": 55.9
     }
    ]
   },
@@ -178,38 +178,38 @@
    "Mbps": 900,
    "bit_ps": 1111.1,
    "limit_ps": 111.1,
-   "worst_ps": 71.8,
-   "worst_p_to_n_ps": 32.7,
+   "worst_ps": 68.2,
+   "worst_p_to_n_ps": 39.3,
    "lanes": [
     {
      "lane": "CLK",
      "to_clock_ps": 0.0,
-     "p_to_n_ps": 32.7,
-     "mm_on_boards": 54.8
+     "p_to_n_ps": 39.3,
+     "mm_on_boards": 49.5
     },
     {
      "lane": "D0",
-     "to_clock_ps": 16.3,
-     "p_to_n_ps": -25.8,
-     "mm_on_boards": 50.6
+     "to_clock_ps": 55.8,
+     "p_to_n_ps": -25.3,
+     "mm_on_boards": 52.0
     },
     {
      "lane": "D1",
-     "to_clock_ps": -1.0,
-     "p_to_n_ps": 4.8,
-     "mm_on_boards": 48.1
+     "to_clock_ps": 25.5,
+     "p_to_n_ps": 4.3,
+     "mm_on_boards": 47.6
     },
     {
      "lane": "D2",
-     "to_clock_ps": -2.8,
-     "p_to_n_ps": 32.4,
-     "mm_on_boards": 47.9
+     "to_clock_ps": 22.2,
+     "p_to_n_ps": 32.8,
+     "mm_on_boards": 47.1
     },
     {
      "lane": "D3",
-     "to_clock_ps": 71.8,
-     "p_to_n_ps": -0.8,
-     "mm_on_boards": 58.5
+     "to_clock_ps": 68.2,
+     "p_to_n_ps": -11.7,
+     "mm_on_boards": 53.7
     }
    ]
   },
@@ -219,38 +219,38 @@
    "Mbps": 900,
    "bit_ps": 1111.1,
    "limit_ps": 111.1,
-   "worst_ps": 44.8,
-   "worst_p_to_n_ps": 34.0,
+   "worst_ps": 21.4,
+   "worst_p_to_n_ps": 35.4,
    "lanes": [
     {
      "lane": "CLK",
      "to_clock_ps": 0.0,
-     "p_to_n_ps": -33.4,
-     "mm_on_boards": 43.8
+     "p_to_n_ps": -33.3,
+     "mm_on_boards": 43.6
     },
     {
      "lane": "D0",
-     "to_clock_ps": 31.7,
-     "p_to_n_ps": 34.0,
-     "mm_on_boards": 48.3
+     "to_clock_ps": 0.9,
+     "p_to_n_ps": 35.4,
+     "mm_on_boards": 43.7
     },
     {
      "lane": "D1",
-     "to_clock_ps": 5.0,
+     "to_clock_ps": 6.3,
      "p_to_n_ps": 2.2,
-     "mm_on_boards": 44.7
+     "mm_on_boards": 44.6
     },
     {
      "lane": "D2",
-     "to_clock_ps": -14.6,
-     "p_to_n_ps": -31.9,
-     "mm_on_boards": 41.6
+     "to_clock_ps": -21.4,
+     "p_to_n_ps": -31.6,
+     "mm_on_boards": 40.5
     },
     {
      "lane": "D3",
-     "to_clock_ps": 44.8,
-     "p_to_n_ps": -34.0,
-     "mm_on_boards": 50.1
+     "to_clock_ps": 8.2,
+     "p_to_n_ps": -33.9,
+     "mm_on_boards": 44.7
     }
    ]
   }

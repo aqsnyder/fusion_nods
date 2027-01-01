@@ -2526,7 +2526,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -10.16 11.43 0)
+				(at -12.7 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2591,8 +2591,8 @@
 			)
 			(symbol "LSM6DSV16X_1_1"
 				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -10.16)
+					(start -12.7 10.16)
+					(end 12.7 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2602,7 +2602,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 7.62 0)
+					(at -15.24 7.62 0)
 					(length 2.54)
 					(name "CS"
 						(effects
@@ -2620,7 +2620,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 5.08 0)
+					(at -15.24 5.08 0)
 					(length 2.54)
 					(name "SCL/SPC"
 						(effects
@@ -2638,7 +2638,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -12.7 2.54 0)
+					(at -15.24 2.54 0)
 					(length 2.54)
 					(name "SDA/SDI"
 						(effects
@@ -2656,7 +2656,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -12.7 0 0)
+					(at -15.24 0 0)
 					(length 2.54)
 					(name "SDO/SA0"
 						(effects
@@ -2674,7 +2674,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 -5.08 0)
+					(at -15.24 -5.08 0)
 					(length 2.54)
 					(name "SDx"
 						(effects
@@ -2692,7 +2692,7 @@
 					)
 				)
 				(pin input line
-					(at -12.7 -7.62 0)
+					(at -15.24 -7.62 0)
 					(length 2.54)
 					(name "SCx"
 						(effects
@@ -2710,7 +2710,7 @@
 					)
 				)
 				(pin output line
-					(at 12.7 7.62 180)
+					(at 15.24 7.62 180)
 					(length 2.54)
 					(name "INT1"
 						(effects
@@ -2728,7 +2728,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 12.7 5.08 180)
+					(at 15.24 5.08 180)
 					(length 2.54)
 					(name "INT2"
 						(effects
@@ -2746,7 +2746,7 @@
 					)
 				)
 				(pin no_connect line
-					(at 12.7 0 180)
+					(at 15.24 0 180)
 					(length 2.54)
 					(name "OCS_Aux"
 						(effects
@@ -2764,7 +2764,7 @@
 					)
 				)
 				(pin no_connect line
-					(at 12.7 -2.54 180)
+					(at 15.24 -2.54 180)
 					(length 2.54)
 					(name "SDO_Aux"
 						(effects
@@ -3010,8 +3010,8 @@
 		(uuid "7d7c1d88-a284-5035-ab5a-ba2ad4b813e3")
 	)
 	(no_connect
-		(at 259.08 66.04)
-		(uuid "52d93cdf-aadd-5eb5-94af-36f92994c2a9")
+		(at 261.62 66.04)
+		(uuid "8ee8272f-a0d9-5727-a80d-a7bb48d6afe6")
 	)
 	(no_connect
 		(at 345.44 93.98)
@@ -3872,63 +3872,63 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 63.5) (xy 233.68 63.5)
+			(xy 228.6 63.5) (xy 231.14 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dbebf635-07d2-5de2-96c1-e57ed06a4d85")
+		(uuid "219f3e20-3d69-5b13-a310-b62ade47d1ce")
 	)
 	(wire
 		(pts
-			(xy 231.14 66.04) (xy 233.68 66.04)
+			(xy 228.6 66.04) (xy 231.14 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3248a83c-e864-5bce-8d3b-9f48f8f87290")
+		(uuid "838f2df0-30f3-5067-8d05-f4cddb273e45")
 	)
 	(wire
 		(pts
-			(xy 231.14 68.58) (xy 233.68 68.58)
+			(xy 228.6 68.58) (xy 231.14 68.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "86878079-298f-5070-8157-7b71a8b01d1e")
+		(uuid "17c3f4f8-daf3-5e69-8790-e53e849e6711")
 	)
 	(wire
 		(pts
-			(xy 231.14 71.12) (xy 233.68 71.12)
+			(xy 228.6 71.12) (xy 231.14 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6aacbf18-baf9-5af0-95a1-1532a1055b29")
+		(uuid "0e57a973-d91d-5194-8f21-6eda4c3b6c61")
 	)
 	(wire
 		(pts
-			(xy 231.14 76.2) (xy 233.68 76.2)
+			(xy 228.6 76.2) (xy 231.14 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5d6878eb-3ac8-5493-94b0-22f57395f2f2")
+		(uuid "31c1231f-3dfe-5a1c-beac-2942a1f7ef07")
 	)
 	(wire
 		(pts
-			(xy 231.14 78.74) (xy 233.68 78.74)
+			(xy 228.6 78.74) (xy 231.14 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0b69882f-f119-5a2c-935d-a6c4c2378b93")
+		(uuid "a6e565e9-4ed3-5159-b831-5e7e645c4a1c")
 	)
 	(wire
 		(pts
@@ -4062,13 +4062,13 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 63.5) (xy 261.62 63.5)
+			(xy 261.62 63.5) (xy 264.16 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c5992cbd-5ecd-537a-a8b9-f7f0916c7806")
+		(uuid "31cfce74-0c57-547b-8573-fe2a115de54d")
 	)
 	(wire
 		(pts
@@ -5366,16 +5366,16 @@
 	)
 	(global_label "IMU_SPI_CS_N"
 		(shape bidirectional)
-		(at 231.14 63.5 180)
+		(at 228.6 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "ac50f5c8-7b69-5d1f-a67c-10c948ff1be8")
+		(uuid "aee74bfd-b97d-5635-b791-c18ccc411094")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 63.5 180)
+			(at 228.6 63.5 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5389,16 +5389,16 @@
 	)
 	(global_label "IMU_SPI_SCK"
 		(shape bidirectional)
-		(at 231.14 66.04 180)
+		(at 228.6 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "b3b19290-f891-54c6-baed-82aba7cefff5")
+		(uuid "6e4cbf4b-e9b4-5570-8ba5-5ecb93aaf70e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 66.04 180)
+			(at 228.6 66.04 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5412,16 +5412,16 @@
 	)
 	(global_label "IMU_SPI_MOSI"
 		(shape bidirectional)
-		(at 231.14 68.58 180)
+		(at 228.6 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "4746b909-53d5-5a28-9373-d9fbd00fe4dc")
+		(uuid "3419071f-4196-520c-84c0-b9ccc2ce0df3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 68.58 180)
+			(at 228.6 68.58 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5435,16 +5435,16 @@
 	)
 	(global_label "IMU_SPI_MISO"
 		(shape bidirectional)
-		(at 231.14 71.12 180)
+		(at 228.6 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "8b318df1-77d6-5234-af20-847311d31b4b")
+		(uuid "3792a486-293a-5fa6-b204-3bea21bd693c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 71.12 180)
+			(at 228.6 71.12 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5458,16 +5458,16 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 231.14 76.2 180)
+		(at 228.6 76.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "f51514b0-006b-5b0d-b284-c2e4bea476d9")
+		(uuid "e2f8c9e2-2145-5373-8084-a978f819fb70")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 76.2 180)
+			(at 228.6 76.2 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5481,16 +5481,16 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 231.14 78.74 180)
+		(at 228.6 78.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "46127345-9b42-553d-9929-517ab8e3d165")
+		(uuid "4aa188c1-515f-5e1b-96dd-ad0046eb7910")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 78.74 180)
+			(at 228.6 78.74 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5504,16 +5504,16 @@
 	)
 	(global_label "IMU_INT1"
 		(shape bidirectional)
-		(at 261.62 63.5 0)
+		(at 264.16 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "5913ff8f-8b1a-53ce-897a-d0e171fe7ddc")
+		(uuid "885dffa2-ed0e-5415-ac62-732ae7f68208")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.62 63.5 0)
+			(at 264.16 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6181,25 +6181,25 @@
 		(dnp no)
 		(uuid "2437b151-42ea-538d-be22-6303b8046771")
 		(property "Reference" "U4"
-			(at 116.84 153.5 0)
+			(at 103.632 153.416 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Value" "STM32G474CEU6"
-			(at 116.84 155.8 0)
+			(at 103.632 155.702 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm"
@@ -6504,25 +6504,25 @@
 		(dnp no)
 		(uuid "6381d9a0-9269-5288-a9c3-f324985d64cd")
 		(property "Reference" "U5"
-			(at 256.54 84.92 0)
+			(at 248.412 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Value" "LSM6DSV16X"
-			(at 256.54 87.22 0)
+			(at 248.412 87.122 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"

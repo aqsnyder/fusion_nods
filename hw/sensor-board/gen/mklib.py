@@ -34,6 +34,9 @@ def kind(sym):
     return 'input'
 
 
+PAD = 5.08                                   # length of a pin that carries a pad number: "K10" is 3.9 mm wide
+
+
 def symbol():
     at = {}
     for p, s in X.PIN.items():
@@ -46,13 +49,14 @@ def symbol():
         right += [lane + 'P', lane + 'N', None]
     right += ['TENABLE']
     top = 8 * 2.54
-    u1 = [M.rect(-15.24, top + 2.54, 15.24, -top - 2.54)]
+    half = 17.78 - PAD
+    u1 = [M.rect(-half, top + 2.54, half, -top - 2.54)]
     for i, s in enumerate(left):
         if s:
-            u1.append(M.pin(kind(s), -17.78, top - i * 2.54, 0, s, one(s)))
+            u1.append(M.pin(kind(s), -17.78, top - i * 2.54, 0, s, one(s), length=PAD))
     for i, s in enumerate(right):
         if s:
-            u1.append(M.pin('no_connect' if s == 'TENABLE' else kind(s), 17.78, top - i * 2.54, 180, s, one(s)))
+            u1.append(M.pin('no_connect' if s == 'TENABLE' else kind(s), 17.78, top - i * 2.54, 180, s, one(s), length=PAD))
     # unit 2: supplies, one visible pin per supply group, its other pads stacked on it; open pins on the right
     vdd = []
     for s in ('VDDHPX', 'VDDHCM', 'VDDHDA', 'VDDHCP', 'VDDSUB', None, 'VDDMIO', 'VDDMIF', None,
@@ -61,21 +65,21 @@ def symbol():
     opens = ['DMO5', 'DMO6', 'DMO7', 'DMO8', 'DCK2']
     opens = [o + e for o in opens for e in 'PN'] + ['TOUT%d' % i for i in range(6)] + ['TVMON1', 'TVMON2']
     top2 = 9 * 2.54
-    u2 = [M.rect(-15.24, top2 + 2.54, 15.24, -top2 - 2.54), M.text('LEAVE OPEN', 7.62, top2 + 1.27)]
+    u2 = [M.rect(-half, top2 + 5.08, half, -top2 - 2.54), M.text('LEAVE OPEN', half - 6.35, top2 + 2.9)]
     for i, s in enumerate(vdd):
         if s:
-            u2 += M.stack('power_in', -17.78, top2 - i * 2.54, 0, s, at[s])
+            u2 += M.stack('power_in', -17.78, top2 - i * 2.54, 0, s, at[s], PAD)
     for i, s in enumerate(opens):
-        u2.append(M.pin('no_connect', 17.78, top2 - i * 2.54, 180, s, one(s)))
+        u2.append(M.pin('no_connect', 17.78, top2 - i * 2.54, 180, s, one(s), length=PAD))
     gnd = [p for p, s in X.PIN.items() if s.startswith('VSS')]
     u2 += M.stack('power_in', -5.08, -top2 - 5.08, 90, 'VSS', gnd)
-    u2 += M.stack('passive', 5.08, -top2 - 5.08, 90, 'NC(GND)', at['NC'])
+    u2 += M.stack('passive', 0, -top2 - 5.08, 90, 'NC(GND)', at['NC'])
     M.write_symbols('fn_sensors', [M.symbol(
         'IMX585-AAMJ1', 'U', 'fn_sensors:' + FP, DS,
         'Sony IMX585-AAMJ1, STARVIS 2 monochrome image sensor, 1/1.2 inch, 3840 x 2160, 2.9 um, MIPI CSI-2. '
         '3.3 V, 1.8 V and 1.1 V supplies. Pin list as in StarlightEye (MIT licence, Will Whang) and in the data sheet. '
         'N.C. pins may be connected to ground', 'image sensor CMOS monochrome STARVIS MIPI CSI-2',
-        {1: u1, 2: u2}, (-15.24, top2 + 3.81), (0, top2 + 3.81))])
+        {1: u1, 2: u2}, (-half, top2 + 6.35), (0, top2 + 6.35))])
 
 
 def footprint():

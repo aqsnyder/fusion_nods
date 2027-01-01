@@ -51,11 +51,11 @@ def signal_sheet(page):
         while net in ('GND', '+3V8') and last < 39 and X.FLEX[last + 1] == net:
             last += 1
         for k in range(n, last + 1):                      # one straight wire each: schdraw merges no chains
-            g.w((x, y + k - n), (x + (2 if k > n or net == 'GND' else 28 if net == '+3V8' else 4), y + k - n))
+            g.w((x, y + k - n), (x + (2 if k > n else 28 if net == '+3V8' else 4), y + k - n))
         if last > n:
             g.w((x + 2, y), (x + 2, y + last - n))
         if net == 'GND':
-            g.sh.power('GND', pt((x + 2, y)), 'right')
+            g.gl('GND', (x + 4, y), 'right', 'passive')
         elif net == '+3V8':
             g.rail('+3V8', (x + 28, y))
             g.flag((34, y))
@@ -84,8 +84,9 @@ def signal_sheet(page):
         g.w((x - far, y), (x, y))
         g.lab('SEN_' + s if s != 'XMASTER' else s, (x - far, y), 'left')
     a, b = g.pin(u, 'SLAMODE0'), g.pin(u, 'SLAMODE1')
-    g.w(a, (a[0] - 2, a[1]), (a[0] - 2, b[1]), b)
-    g.sh.power('GND', pt((a[0] - 2, b[1])), 'left')
+    g.w(a, (a[0] - 2, a[1]), (a[0] - 2, b[1]))
+    g.w((a[0] - 4, b[1]), b)
+    g.gl('GND', (a[0] - 4, b[1]), 'left', 'passive')
     for i, (s, ref, val) in enumerate((('VLOADLM', 'C1', '1u'), ('VRHT', 'C2', '1u'), ('VRLFR', 'C3', '1u'), ('VRLST', 'C4', '4u7'))):
         x, y = g.pin(u, s)
         g.w((x - 4 * (4 - i) - 1, y), (x, y))
@@ -172,8 +173,9 @@ def supply_sheet(page):
             g.w((x0, y), (x, y))
             ys.append(y)
         g.w((x0, ys[0]), (x0, ys[-1]))
-        g.w((x0 - 4, ys[0]), (x0, ys[0]))
-        g.rail(rail, (x0 - 4, ys[0]))
+        y = ys[-1] if rail == '+1V1' else ys[0]      # beside its first pin the arrow would touch the wire of +1V8
+        g.w((x0 - 4, y), (x0, y))
+        g.rail(rail, (x0 - 4, y))
     a, b = g.pin(u, 'VSS'), g.pin(u, 'NC(GND)')
     g.w(a, (a[0], a[1] + 1), (b[0], a[1] + 1), b)
     g.gnd((a[0], a[1] + 1))
@@ -371,7 +373,7 @@ def front_pages():
         '//': 'Written by hw/sensor-board/gen/gen_sch.py: edit that script, not this file.',
         'written_by': 'hw/sensor-board/gen/gen_sch.py',
         'comment': COMMENT, 'status': 'DRAFT', 'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/sensor-board_architecture.py',
         'sheets': {'Image sensor and flex': 'sensor signals, sync and address straps, the flex to board A',
                    'Sensor supplies': 'supply pins of the sensor and their decoupling',
                    'Regulators': '1.1 V buck, 1.8 V and 3.3 V LDOs and the supply order'},

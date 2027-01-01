@@ -48,7 +48,7 @@ Both screens come out equally bright as well. In the made-up goggles one was up 
 | | Price | |
 |---|---|---|
 | Two small cameras, Raspberry Pi Camera Module 3 **Wide** | [$45.05 each](https://www.sparkfun.com/raspberry-pi-camera-module-3-wide-angle.html) | They show 102 degrees across, and their focus and exposure stay as set. [Made until 2030 at least](https://raspberrypi.com/products/camera-module-3) |
-| Raspberry Pi 5 with 2 GB, card, supply, two 22-to-15-pin cables | [$77.50](https://www.omgubuntu.co.uk/2026/10/raspberry-pi-2gb-costs-how-much-now/amp) and *$30* | It has two camera sockets |
+| Raspberry Pi 5 with 2 GB, card, supply, two 22-to-15-pin cables | [$77.50](https://www.omgubuntu.co.uk/2026/10/raspberry-pi-2gb-costs-how-much-now/amp) and *$30* | It has two camera sockets. [PiShop's kit](https://www.pishop.us/product/raspberry-pi-5-starter-kit-4gb/) with 4 GB holds all of it for $171.45, the one with 2 GB was sold out on 2026-12-31 |
 | Insulation board with [aluminium foil on one side](https://www.lowes.com/pd/Johns-Manville-R-6-1-in-x-4-ft-x-8-ft-AP-Foil-Faced-Polyisocyanurate-Foam-Board-Insulation/5013061199), 1 in x 4 x 8 ft | *$25 to 40* | Or [sheet aluminium](https://www.zoro.com/zoro-select-aluminum-sheet-8-ft-l-4-ft-w-ash3003032-48x96/i/G414561583/): $226, flatter, stays warm longer |
 | 132 round removable labels of 1.5 in and three of 2.5 in, a can of matt black paint | *$20 to 25* | |
 | Polyester film, seven sheets of 0.013 to 0.127 mm | [$36.65](https://www.zoro.com/precision-brand-shim-stock-assortment-5-x-20-pk14-44905/i/G0396654/) | Strips of it [push an eyepiece's lenses to the middle](#first-the-lenses-in-the-middle-of-their-eyepiece) |

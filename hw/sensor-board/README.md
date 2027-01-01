@@ -19,6 +19,7 @@ MEC-6).
 | `padheat.py`, [record](sensor-board.pads) | On the hottest day in the goggle, at Sony's highest currents, every part stays within what its maker allows. The sensor comes nearest, *83* of 85 °C: see [Heat](#heat) |
 | Supply order (`sensor-board.spice.toml`) | All 8 corner cases pass |
 | Fab package (`kicad-fab-package` 0.3.0, trial run) | Every check passes for JLCPCB. One warning stays: no part has an LCSC number. Order settings are in `fab-rules.toml`. The package itself is built from a tag |
+| Review (`kicad-review`, [notes](sensor-board.review.toml)) | Nothing grave. 4 notes on what a reviewer should look at, each at its part |
 | Library (`kicad-part-importer --verify-3d`) | Every footprint's 3D model loads in KiCad |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
@@ -29,6 +30,8 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
 | `sensor-board.physics/`, `sensor-board.pads/`, `sensor-board.spice/` | The study records behind the figures below |
 
 ## Circuit
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/sensor-board_architecture.svg)
 
 - **Sensor.** IMX585-AAMJ1 (Sony's order number is IMX585AAMJ1-C), four CSI-2 lanes, I2C address 0x1A. The pin list comes from
   [StarlightEye](https://github.com/will127534/StarlightEye), an open-hardware IMX585 camera by Will Whang (MIT licence). It agrees pin for
@@ -91,7 +94,7 @@ On the front, under the metal of the camera cell, only those at the plug are lef
 | D0, D2 | 8.6 and 8.4 mm |
 | Clock, D1, D3 | 10.7, 12.1 and 17.5 mm |
 
-They differ on purpose. Each lane has the place on the flex where its way here and its way on board A come out most like the clock's, for the left camera and for the right one: at most *40 ps* of the 56 that
+They differ on purpose. Each lane has the place on the flex where its way here and its way on board A come out most like the clock's, for the left camera and for the right one: at most *28 ps* of the 56 that
 [the standard leaves the wiring](../../docs/boards.md#do-the-lanes-arrive-together) (D-114). So a new track for one of them concerns the whole way: run [`lanes.py`](../tools/lanes.py) after it.
 
 ## Heat

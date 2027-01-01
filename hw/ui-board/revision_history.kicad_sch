@@ -13,6 +13,52 @@
 		(comment 2 "from frontpages.json")
 	)
 	(lib_symbols)
+	(rectangle
+		(start 57.15 73.66)
+		(end 238.76 93.98)
+		(stroke
+			(width 0.2)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f407a9e5-9108-50d3-b4ec-1df7e60203b8")
+	)
+	(text "OVERVIEW"
+		(exclude_from_sim no)
+		(at 59.15 75.26 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+				(color 0 0 132 1)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-79f7-534b-a784-7c2c11897097")
+	)
+	(text_box "Board F of the fusion goggle. It stands on the left side of the housing and carries the three buttons and the drivers of the infrared illuminator.\n- Buttons: three tactile switches under silicone caps, active low, filtered.\n- Illuminator: two independent 850 nm channels (flood and spot), 0.90 A constant current each, limited in hardware, strobed by the FPGA and armed by the\n  microcontroller. Brightness by a filtered PWM per channel.\n- One 20 way flat cable to board A: 2S battery, 3.3 V, strobes, levels, arm, buttons, LED temperature.\n- Requirements and open questions: LL-6 and MEC, docs/low-light.md, docs/boards.md, hw/ui-board/README.md."
+		(exclude_from_sim no)
+		(at 59.15 79.66 0)
+		(size 177.61 13.32)
+		(margins 1 1 1 1)
+		(stroke
+			(width -0.0001)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f407a9e5-4f7f-5820-bcb7-e91034298187")
+	)
 	(text_box "Oldest first. The rows are REVISIONS in hw/ui-board/gen/gen_sch.py."
 		(exclude_from_sim no)
 		(at 57.15 55.88 0)

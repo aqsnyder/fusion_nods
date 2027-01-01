@@ -1,4 +1,4 @@
-* Longest delays: 150 parts from main-board.kicad_sch
+* Longest delays: 153 parts from main-board.kicad_sch
 
 .param tdly=1.85
 
@@ -39,6 +39,9 @@ CC80 n_VIN_SYS 0 1e-05
 CC81 n_3V8 0 2.2e-05
 CC82 n_3V8 0 2.2e-05
 CC83 n_SS_3V8 0 4.7e-09
+CC87 n_3V3 0 1e-06
+CC88 n_5V3 0 1e-06
+CC89 n_5V3 0 1e-06
 CC100 n_0V95 0 1.0201e-06
 CC101 n_0V95 0 1.0201e-06
 CC102 n_0V95 0 1.0201e-06

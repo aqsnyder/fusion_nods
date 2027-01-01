@@ -132,7 +132,8 @@ Boards are drawn in KiCad 10 with Aaron's own tools:
 [kicad-part-importer](https://github.com/aqsnyder/kicad-part-importer),
 [kicad-physics](https://github.com/aqsnyder/kicad-physics),
 [kicad-spice](https://github.com/aqsnyder/kicad-spice),
-[kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit) and
+[kicad-assembly-kit](https://github.com/aqsnyder/kicad-assembly-kit),
+[kicad-review](https://github.com/aqsnyder/kicad-review) and
 [kicad-fab-package](https://github.com/aqsnyder/kicad-fab-package). Mechanics are in
 [Onshape](https://cad.onshape.com/documents/6920d4ee4a4d1613863cb3b9/w/4c32ca1ff58fd607b6e56618/e/1422b3c69d62edbcfb09f954).
 Gateware uses Efinix Efinity.

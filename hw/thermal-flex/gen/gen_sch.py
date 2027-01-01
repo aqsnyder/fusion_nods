@@ -149,7 +149,7 @@ def front_pages():
         'comment': COMMENT,
         'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/thermal-flex_architecture.py',
         'sheets': {'Flex': 'core connector, supply capacitors, two pull-ups, 39 way tail to board A'},
         'ordering': ORDERING,
         'labels': {'J1': [None, 'Thermal core'],

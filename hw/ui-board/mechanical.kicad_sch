@@ -248,12 +248,12 @@
 	)
 	(text "H4"
 		(exclude_from_sim no)
-		(at 128.84 114.37 0)
+		(at 128.84 121.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right top)
 		)
 		(uuid "f407a9e5-2af7-5114-850e-be1103660864")
 	)

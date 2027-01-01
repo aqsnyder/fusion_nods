@@ -6,6 +6,7 @@ usage (from the repository root, KiCad 10):
     python3 hw/main-board/gen/layout.py build WORK      place from placed.json, fan out, write WORK/route.in
     hw/main-board/gen/route < WORK/route.in > WORK/route.out          (g++ -O3 -o route route.cpp)
     python3 hw/main-board/gen/layout.py finish WORK     tracks and vias in, zones filled, board saved
+    python3 hw/main-board/gen/layout.py names           only the print of the finished board, its copper untouched
 
 Coordinates: millimetres from the board's centre, x to the wearer's right, y to the rear, seen from the top.
 """
@@ -14,6 +15,8 @@ import math
 import os
 import re
 import sys
+import tempfile
+import uuid
 
 import pcbnew
 
@@ -52,6 +55,8 @@ PLACE = {
     'C52': (19.2, 2.45, -90, 'F'), 'R51': (18.3, -1.2, 90, 'F'), 'C60': (29.7, -10.0, 90, 'F'), 'C61': (23.45, -8.45, 180, 'F'),
     'R61': (26.8, -11.25, 180, 'F'), 'R62': (24.6, -10.6, 90, 'F'), 'TP5': (22.6, 3.9, 0, 'B'), 'U16': (18.8, 4.3, 180, 'B'), 'C93': (-32.7, 3.6, 0, 'B'), 'C110': (8.7, 8.2, 90, 'B'), 'C112': (15.65, -6.4, 0, 'B'), 'C147': (18.85, -6.4, 0, 'B'),
     'U13': (27.4, -1.2, 90, 'F'), 'U17': (12.6, 9.6, 0, 'F'), 'U22': (-11.6, 9.7, 0, 'F'),
+    # at the inputs of the load switches U14, U15 and U16, and at the flash
+    'C87': (2.05, 9.38, 270, 'F'), 'C88': (-36.78, -7.3, 0, 'B'), 'C89': (20.9, 4.0, 270, 'B'), 'C17': (9.5, 4.5, 270, 'B'),
 }
 # the converters: centre, turned half round or not
 CELLS = {'U7': (13.0, -1.2, 180), 'U8': (12.4, -8.3, 180), 'U9': (20.6, -1.2, 180), 'U10': (26.9, -8.8, 180),
@@ -117,6 +122,17 @@ def order(left):
             here = (9.0, 9.5)
         out.append(('TP%d' % i, {'1': here}, 'B'))
     return out
+
+
+# The FPGA's quiet supplies have no ground ball beside them, or only one at a corner. Their 1 uF parts stand on the bottom, each at a ball: towards
+# the ground ball that is named, or with a ground via of their own in the middle of four balls, half a millimetre from the supply's. The number
+# is that direction, 0 to the wearer's right and 90 to the rear. At which ball of a group and which way, is where least signals had to be
+# laid anew when it was tried on the finished board (gen/README.md).
+QUIET = {'C114': ('G14', 'F14'), 'C115': ('P7', 'P8'), 'C116': ('P15', 'R14'), 'C117': ('H10', 'J11'), 'C126': ('T11', 135),
+         'C137': ('H9', 'J9'), 'C138': ('N8', 'M8'), 'C139': ('N15', 'M14'), 'C140': ('H14', 'J13'), 'C141': ('D11', 135),
+         'C142': ('B4', 225), 'C143': ('F4', 315), 'C144': ('D15', 225), 'C145': ('D19', 315), 'C146': ('D21', 45),
+         'C149': ('N16', 225), 'C150': ('R17', 135), 'C151': ('P4', 225), 'C152': ('N5', 135), 'C154': ('J5', 'J4'),
+         'C155': ('G8', 225), 'C156': ('G16', 45), 'C157': ('J17', 45)}
 
 
 PLANE_NETS = ('GND', '+1V8', '+3V3', '+1V1', '+0V95', '+0V85', '+3V3_FPGA', 'VIN_SYS', '+5V3', '+3V8', 'VBAT', 'VBUS')
@@ -275,10 +291,44 @@ def hits(a, b, gap=0.0):
     return a[0] < b[2] + gap and b[0] < a[2] + gap and a[1] < b[3] + gap and b[1] < a[3] + gap
 
 
+def quiet(bd):
+    """The parts of QUIET in their places. Returns the room that each takes: middle, half its length and width, direction."""
+    out = []
+    for ref, (ball, way) in QUIET.items():
+        x, y = bd.pad_at('U1.' + ball)
+        start = -0.1                                              # from the ball to the middle of the supply pad
+        if isinstance(way, str):
+            gx, gy = bd.pad_at('U1.' + way)
+            way, start = math.degrees(math.atan2(gy - y, gx - x)), math.hypot(gx - x, gy - y) / 2 - 0.32
+        c, s = math.cos(math.radians(way)), math.sin(math.radians(way))
+        mx, my, near = x + (start + 0.32) * c, y + (start + 0.32) * s, []
+        for a in range(round(way) % 90, 360, 90):
+            L.place(bd.fps[ref], mx, my, a, 'B')
+            near.append((math.dist(bd.pad_at(ref + '.1'), (x + start * c, y + start * s)), a))
+        L.place(bd.fps[ref], mx, my, min(near)[1], 'B')
+        new = mx, my, 0.7, 0.35, way
+        assert not any(over(new, t) for t in out), ref + ' stands on another part of QUIET'
+        out.append(new)
+    return out
+
+
+def over(p, q):
+    """Two rectangles, each as middle, half its length and width, and direction: do they lie over each other?"""
+    axes = [(math.cos(math.radians(r[4] + t)), math.sin(math.radians(r[4] + t))) for r in (p, q) for t in (0, 90)]
+    for ax, ay in axes:
+        reach = sum(abs(h * (math.cos(math.radians(r[4] + t)) * ax + math.sin(math.radians(r[4] + t)) * ay))
+                    for r in (p, q) for t, h in ((0, r[2]), (90, r[3])))
+        if abs((p[0] - q[0]) * ax + (p[1] - q[1]) * ay) > reach - 1e-6:
+            return False
+    return True
+
+
 def decouple(bd, comps):
-    """Put the 1 uF 0201 parts on the bottom between a supply ball and its ground neighbour. Returns the ones that found
-    no such pair, for the free places round the chip."""
+    """Put the 1 uF 0201 parts on the bottom: those of QUIET first, the others between a supply ball and its ground neighbour. Returns
+    the ones that found no such pair, for the free places round the chip."""
     n, left = 100, []
+    turned = quiet(bd)
+    own = [bd.pad_at(ref + '.2') for ref, (_, way) in QUIET.items() if not isinstance(way, str)]      # their ground vias
     taken = []
     for ref, fp in bd.fps.items():
         if fp.GetLayer() == B and ref in PLACE:
@@ -305,13 +355,15 @@ def decouple(bd, comps):
                     pairs.append((x, y, gx, gy))
         chosen = []
         for ref in small:
+            if ref in QUIET:
+                continue
             best = None
             for x, y, gx, gy in pairs:
                 cx, cy = (x + gx) / 2, (y + gy) / 2
                 horiz = abs(gy - y) < 0.01
                 hx, hy = (0.7, 0.35) if horiz else (0.35, 0.7)
                 box = (cx - hx, cy - hy, cx + hx, cy + hy)
-                if any(hits(box, t) for t in taken):
+                if any(hits(box, t) for t in taken) or any(over((cx, cy, hx, hy, 0), t) for t in turned):
                     continue
                 # its pads must clear every other ball's via
                 ok = True
@@ -322,6 +374,8 @@ def decouple(bd, comps):
                     for bx, by, bn in balls[owner]:
                         if bn != pn and math.hypot(max(abs(bx - px) - wx, 0), max(abs(by - py) - wy, 0)) < 0.175 + 0.1:
                             ok = False
+                    if pn != 'GND' and any(math.hypot(max(abs(bx - px) - wx, 0), max(abs(by - py) - wy, 0)) < 0.175 + 0.1 for bx, by in own):
+                        ok = False
                 if not ok:
                     continue
                 spread = min([math.hypot(cx - a, cy - b) for a, b in chosen] or [9])
@@ -486,12 +540,44 @@ DECOUPLED = set()
 PLACED = os.path.join(HERE, 'placed.json')
 
 
+def print_again():
+    """Does the finished board's print again. Only the lines of its words and of names that move change in the file: saved by KiCad
+    as a whole, all its tracks would stand in another order."""
+    import routing
+    bd = L.Board(pcbnew.LoadBoard(L.PCB))
+    routing.names(bd)
+    for t in bd.b.GetDrawings():
+        if t.GetClass() == 'PCB_TEXT':                          # the same names that L.name_uuids gives
+            p = t.GetPosition()
+            t.SetUuid(pcbnew.KIID(str(uuid.uuid5(L.UUID_NS, 'text|%s|%d,%d|%s#1' % (t.GetLayerName(), p.x, p.y, t.GetText())))))
+    word, name = r'\n\t\(gr_text .*?\n\t\)', r'\n\t\t\(property "Reference" "%s".*?\n\t\t\)'
+    with tempfile.TemporaryDirectory() as d:
+        pcbnew.SaveBoard(os.path.join(d, 'new.kicad_pcb'), bd.b, True)
+        new = open(os.path.join(d, 'new.kicad_pcb'), encoding='utf-8').read()
+    text = re.sub(word, '', open(L.PCB, encoding='utf-8').read(), flags=re.S)
+    i = min(text.index('\n\t(' + k) for k in ('segment', 'via', 'zone', 'arc') if '\n\t(' + k in text)
+    text = text[:i] + ''.join(sorted(re.findall(word, new, re.S))) + text[i:]
+    number = re.compile(r'-?\d+\.?\d*')
+    moved = []
+    for fp in bd.b.GetFootprints():
+        a, b = (re.search(name % re.escape(fp.GetReference()), t, re.S) for t in (text, new))
+        same = number.sub('#', a.group()) == number.sub('#', b.group())
+        if not same or any(abs(float(p) - float(q)) > 0.002 for p, q in zip(number.findall(a.group()), number.findall(b.group()))):
+            text = text[:a.start()] + b.group() + text[a.end():]
+            moved.append(fp.GetReference())
+    with open(L.PCB, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    print('names that moved: ' + (' '.join(moved) or 'none'))
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ('place', 'build', 'power', 'finish'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('place', 'build', 'power', 'finish', 'names'):
         raise SystemExit(__doc__)
     if sys.argv[1] == 'place':
         bd, comps = place_all(json.load(open(PLACED)) if sys.argv[2:] == ['keep'] else None)
         pcbnew.SaveBoard(L.PCB, bd.b)
+    elif sys.argv[1] == 'names':
+        print_again()
     else:
         import routing
         getattr(routing, sys.argv[1])(sys.argv[2])

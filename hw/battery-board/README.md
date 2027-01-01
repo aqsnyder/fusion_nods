@@ -20,12 +20,15 @@ in [`docs/decisions.md`](../../docs/decisions.md), on 2026-12-23. What is still 
 | Copper and heat (`battery-board.physics.toml`) | Every limit met: see [below](#checks-on-the-real-copper) |
 | Circuit (`battery-board.spice.toml`) | Every limit met: see [below](#circuit-simulation) |
 | Assembly | [Pick list](assembly/battery-board_pick_list.md) and drawings of both sides in `assembly/`, notes in `assembly.json` |
+| Review (`kicad-review`, [notes](battery-board.review.toml)) | Nothing grave. 4 notes on what a reviewer should look at, each at its part |
 | Trial fab package (JLCPCB, `fab-rules.toml`) | Every check passes, BOM included, since `kicad-fab-package` 0.3.0, which takes the USB-C socket's slotted pads. Two warnings stay: no part has an LCSC number, and the cells' two thermistors have no 3D model. Not committed |
 
 The sheets, the board and the library parts are generated: see [`gen/README.md`](gen/README.md) before changing
 anything by hand.
 
 ## What is on it
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/battery-board_architecture.svg)
 
 - **Cells.** Three wires solder to the top, last of all, when cells and board are in the tray: W1 cell +, W2 the joint between the two
   pairs, W3 cell −. F1 (5 A) is next to W1 on the bottom, so the unfused copper on the board is a few millimetres long. The drawing assumes four Molicel

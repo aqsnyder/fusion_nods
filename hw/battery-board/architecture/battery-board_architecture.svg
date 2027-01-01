@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380mm" height="252mm" viewBox="0 0 380 252" font-family="'Arial Narrow', 'Liberation Sans Narrow', 'Nimbus Sans Narrow', 'DejaVu Sans Condensed', Arial, sans-serif">
+<title>Architecture</title>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="1.5" height="1.5" patternTransform="rotate(45)"><rect width="1.5" height="1.5" fill="#F3F4F3"/><path d="M0 0 v1.5" stroke="#CDD2CF" stroke-width="0.4"/></pattern></defs>
+<g id="regions">
+<rect x="4" y="4" width="56" height="84" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="6" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">CHARGING</text>
+<rect x="4" y="92" width="56" height="108" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="6" y="96.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">CELLS</text>
+<rect x="320" y="4" width="56" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="322" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">HEAD UNIT</text>
+<rect x="66" y="4" width="248" height="84" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">CHARGER AND OUTPUT</text>
+<rect x="66" y="92" width="248" height="108" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="96.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">PROTECTION AND GAUGE</text>
+</g>
+<g id="lines">
+<path d="M54 42 L123.501 42" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M126 42 L123.06 43.23 L123.06 40.77 Z" fill="#C20000"/>
+<path d="M54 54 L88.938 54" fill="none" stroke="#00C2C2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M95.062 54 L123.807 54" fill="none" stroke="#00C2C2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M126 54 L123.42 55.06 L123.42 52.94 Z" fill="#00C2C2"/>
+<path d="M95.713 66 L124.082 66" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M126 66 L123.744 66.907 L123.744 65.093 Z" fill="#CC6600"/>
+<path d="M192 42 L229.501 42" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M232 42 L229.06 43.23 L229.06 40.77 Z" fill="#C20000"/>
+<path d="M290 42 L323.501 42" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 42 L323.06 43.23 L323.06 40.77 Z" fill="#C20000"/>
+<path d="M192 66 L217.173 66" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M218.938 66 L216.862 66.822 L216.862 65.178 Z" fill="#000084"/>
+<path d="M56.499 116 L80.804 116" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 116 L56.94 114.77 L56.94 117.23 Z" fill="#C20000"/>
+<path d="M91.196 116 L109.501 116" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M112 116 L109.06 117.23 L109.06 114.77 Z" fill="#C20000"/>
+<path d="M164.499 116 L176 116 L176 76.499" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M176 74 L177.23 76.94 L174.77 76.94 Z" fill="#C20000"/>
+<path d="M162 116 L164.94 114.77 L164.94 117.23 Z" fill="#C20000"/>
+<path d="M206 140 L137 140 L137 127.765" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M137 126 L137.822 128.076 L136.178 128.076 Z" fill="#000084"/>
+<path d="M70 116 L70 150 L204.082 150" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M206 150 L203.744 150.907 L203.744 149.093 Z" fill="#CC6600"/>
+<path d="M54 160 L204.082 160" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M206 160 L203.744 160.907 L203.744 159.093 Z" fill="#CC6600"/>
+<path d="M54 184 L233.345 184" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M240.655 184 L326 184" fill="none" stroke="#008400" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M222 184 L222 169.918" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M222 168 L222.907 170.256 L221.093 170.256 Z" fill="#CC6600"/>
+<path d="M252 184 L252 169.918" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M252 168 L252.907 170.256 L251.093 170.256 Z" fill="#CC6600"/>
+<path d="M270.193 140 L292.938 140" fill="none" stroke="#000084" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M268 140 L270.58 138.94 L270.58 141.06 Z" fill="#000084"/>
+<path d="M299.062 140 L323.807 140" fill="none" stroke="#000084" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 140 L323.42 141.06 L323.42 138.94 Z" fill="#000084"/>
+<path d="M292.287 160 L269.918 160" fill="none" stroke="#CC6600" stroke-width="0.42" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M268 160 L270.256 159.093 L270.256 160.907 Z" fill="#CC6600"/>
+</g>
+<g id="blocks">
+<rect x="10" y="16" width="44" height="64" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="11.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">USB-C</text>
+<text x="11.6" y="22.996" font-size="2.6" fill="#39453F">J1: 5 V, 2.5 A at most</text>
+<text x="52.8" y="42.936" font-size="2.6" fill="#16201C" text-anchor="end">VBUS</text>
+<text x="52.8" y="54.936" font-size="2.6" fill="#16201C" text-anchor="end">D+, D-</text>
+<rect x="10" y="104" width="44" height="88" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="11.6" y="107.796" font-size="3.2" fill="#16201C" font-weight="bold">Four cells, 2S2P</text>
+<text x="11.6" y="110.996" font-size="2.6" fill="#39453F">Molicel INR21700-P50B,</text>
+<text x="11.6" y="114.196" font-size="2.6" fill="#39453F">10 Ah, 72 Wh</text>
+<circle cx="51.1" cy="106.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="51.1" y="107.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="52.8" y="116.936" font-size="2.6" fill="#16201C" text-anchor="end">W1, cell +</text>
+<text x="52.8" y="160.936" font-size="2.6" fill="#16201C" text-anchor="end">W2, middle</text>
+<text x="52.8" y="184.936" font-size="2.6" fill="#16201C" text-anchor="end">W3, cell -</text>
+<rect x="326" y="16" width="44" height="176" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="327.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">Cable to the goggle</text>
+<text x="327.6" y="22.996" font-size="2.6" fill="#39453F">J2: Molex Pico-EZmate,</text>
+<text x="327.6" y="26.196" font-size="2.6" fill="#39453F">6 way</text>
+<text x="327.2" y="42.936" font-size="2.6" fill="#16201C">+VOUT</text>
+<text x="327.2" y="184.936" font-size="2.6" fill="#16201C">GND</text>
+<text x="327.2" y="140.936" font-size="2.6" fill="#16201C">SCL, SDA</text>
+<rect x="126" y="22" width="66" height="52" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="127.6" y="25.796" font-size="3.2" fill="#16201C" font-weight="bold">Boost charger</text>
+<text x="127.6" y="28.996" font-size="2.6" fill="#39453F">U1 BQ25886: 8.4 V, 1.5 A for the cells.</text>
+<text x="127.6" y="32.196" font-size="2.6" fill="#39453F">No firmware: resistors set it.</text>
+<text x="127.6" y="35.396" font-size="2.6" fill="#39453F">JP1 bridged: 8.2 V, longer life</text>
+<rect x="232" y="22" width="58" height="28" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="233.6" y="25.796" font-size="3.2" fill="#16201C" font-weight="bold">Output switch</text>
+<text x="233.6" y="28.996" font-size="2.6" fill="#39453F">U3 TPS259571: 2.24 A at most,</text>
+<text x="233.6" y="32.196" font-size="2.6" fill="#39453F">starts slowly, off under 5.3 V</text>
+<rect x="88.938" y="51.7" width="6.124" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="92" y="54.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">U4</text>
+<rect x="88.287" y="63.7" width="7.427" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="92" y="66.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">TH2</text>
+<rect x="218.938" y="63.7" width="6.124" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="222" y="66.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">D3</text>
+<rect x="80.804" y="113.7" width="10.391" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="86" y="116.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">F1, 5 A</text>
+<rect x="112" y="106" width="50" height="20" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="113.6" y="109.796" font-size="3.2" fill="#16201C" font-weight="bold">Two cell switches</text>
+<text x="113.6" y="112.996" font-size="2.6" fill="#39453F">Q1, Q2 CSD17577Q3A:</text>
+<text x="113.6" y="116.196" font-size="2.6" fill="#39453F">charge and discharge</text>
+<rect x="206" y="126" width="62" height="42" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="207.6" y="129.796" font-size="3.2" fill="#16201C" font-weight="bold">Gauge and protection</text>
+<text x="207.6" y="132.996" font-size="2.6" fill="#39453F">U2 BQ28Z610-R1: counts the charge,</text>
+<text x="207.6" y="136.196" font-size="2.6" fill="#39453F">balances the cells, opens Q1 and Q2</text>
+<circle cx="265.1" cy="128.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="265.1" y="129.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<rect x="233.345" y="181.7" width="7.31" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="237" y="184.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">R24</text>
+<rect x="292.938" y="137.7" width="6.124" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="296" y="140.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">U5</text>
+<rect x="292.287" y="157.7" width="7.427" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="296" y="160.936" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">TH1</text>
+</g>
+<g id="labels">
+<text x="110.531" y="52.6" font-size="2.6" fill="#16201C" text-anchor="middle">what it may take</text>
+<text x="110.857" y="64.69" font-size="2.6" fill="#16201C" text-anchor="middle">cell temperature</text>
+<text x="212" y="40.5" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+SYS</text>
+<text x="205.469" y="64.74" font-size="2.6" fill="#16201C" text-anchor="middle">charging</text>
+<text x="177.3" y="103.936" font-size="2.6" fill="#C20000" font-weight="bold">+PACK</text>
+<text x="180" y="138.74" font-size="2.6" fill="#16201C" text-anchor="middle">CHG, DSG</text>
+<text x="180" y="148.69" font-size="2.6" fill="#16201C" text-anchor="middle">VC2</text>
+<circle cx="70" cy="116" r="0.802" fill="#CC6600"/>
+<text x="180" y="158.69" font-size="2.6" fill="#16201C" text-anchor="middle">VC1</text>
+<text x="180" y="182.5" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">CELL_NEG</text>
+<circle cx="222" cy="184" r="0.802" fill="#CC6600"/>
+<circle cx="252" cy="184" r="0.802" fill="#CC6600"/>
+<circle cx="81" cy="66" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="81" y="66.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="237" cy="191" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="237" y="191.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="296" cy="133" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="296" y="133.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">5</text>
+</g>
+<g id="legend-notes-tables">
+<text x="122" y="210" font-size="3.2" fill="#4F3B00" font-weight="bold" letter-spacing="0.25">FOOTNOTES</text>
+<circle cx="123.9" cy="214.6" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="215.536" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="127.6" y="215.55" font-size="2.6" fill="#16201C">Soldered last of all, with board and cells in the tray.</text>
+<circle cx="123.9" cy="219" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="219.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<text x="127.6" y="219.95" font-size="2.6" fill="#16201C">Gives no output until its settings are written: gauge/.</text>
+<circle cx="123.9" cy="223.4" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="224.336" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<text x="127.6" y="224.35" font-size="2.6" fill="#16201C">TH1 and TH2 are on leads, taped to a cell. No charge under 0 or over 60</text>
+<text x="127.6" y="227.6" font-size="2.6" fill="#16201C">degrees C.</text>
+<circle cx="123.9" cy="231.05" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="231.986" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">4</text>
+<text x="127.6" y="232" font-size="2.6" fill="#16201C">3 milliohm. CELL_NEG is not ground: all the current passes R24.</text>
+<circle cx="123.9" cy="235.45" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="236.386" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">5</text>
+<text x="127.6" y="236.4" font-size="2.6" fill="#16201C">The pull-ups are on board A, so nothing feeds a head unit that is off.</text>
+<rect x="4" y="207" width="112" height="40.4" rx="1" fill="none" stroke="#B5BDB8" stroke-width="0.25"/>
+<path d="M5.6 217.25 L12.101 217.25" stroke="#C20000" stroke-width="0.8" fill="none"/>
+<path d="M14.6 217.25 L11.66 216.02 L11.66 218.48 Z" fill="#C20000"/>
+<text x="16.4" y="216.686" font-size="2.6" fill="#16201C">Power: a supply rail, with its name and</text>
+<text x="16.4" y="219.686" font-size="2.6" fill="#16201C">voltage</text>
+<path d="M5.6 223.2 L14.6 223.2" stroke="#008400" stroke-width="0.5" fill="none"/>
+<text x="16.4" y="224.136" font-size="2.6" fill="#16201C">GND</text>
+<path d="M5.6 229.15 L12.682 229.15" stroke="#CC6600" stroke-width="0.42" fill="none"/>
+<path d="M14.6 229.15 L12.344 228.243 L12.344 230.057 Z" fill="#CC6600"/>
+<text x="16.4" y="228.586" font-size="2.6" fill="#16201C">Analog: ADC inputs, references and sense</text>
+<text x="16.4" y="231.586" font-size="2.6" fill="#16201C">lines</text>
+<path d="M7.793 235.1 L12.407 235.1" stroke="#000084" stroke-width="0.6" fill="none"/>
+<path d="M14.6 235.1 L12.02 234.04 L12.02 236.16 Z" fill="#000084"/>
+<path d="M5.6 235.1 L8.18 234.04 L8.18 236.16 Z" fill="#000084"/>
+<text x="16.4" y="236.036" font-size="2.6" fill="#16201C">Bus: I2C or SPI data, both ways</text>
+<path d="M5.6 239.7 L12.835 239.7" stroke="#000084" stroke-width="0.32" fill="none"/>
+<path d="M14.6 239.7 L12.524 238.878 L12.524 240.522 Z" fill="#000084"/>
+<text x="16.4" y="240.636" font-size="2.6" fill="#16201C">Bus: a one-way enable, interrupt or GPIO</text>
+<path d="M7.793 244.3 L12.407 244.3" stroke="#00C2C2" stroke-width="0.6" fill="none"/>
+<path d="M14.6 244.3 L12.02 243.24 L12.02 245.36 Z" fill="#00C2C2"/>
+<path d="M5.6 244.3 L8.18 243.24 L8.18 245.36 Z" fill="#00C2C2"/>
+<text x="16.4" y="245.236" font-size="2.6" fill="#16201C">USB</text>
+<path d="M63.1 215.9 h9 M67.6 215.9 v2.2" stroke="#444444" stroke-width="0.4" fill="none"/><circle cx="67.6" cy="215.9" r="0.8" fill="#444444"/>
+<text x="73.9" y="216.836" font-size="2.6" fill="#16201C">Dot: joined</text>
+<path d="M63.1 221.85 h6.6" stroke="#444444" stroke-width="0.4" fill="none"/><path d="M72.1 221.85 l-2.4 -1 v2 Z" fill="#444444"/>
+<text x="73.9" y="221.286" font-size="2.6" fill="#16201C">Head: the way power or a signal flows. No</text>
+<text x="73.9" y="224.286" font-size="2.6" fill="#16201C">head: a passive link</text>
+<rect x="63.5" y="226" width="8.2" height="3.6" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="73.9" y="228.736" font-size="2.6" fill="#16201C">Fitted block</text>
+<rect x="63.9" y="230.6" width="7.4" height="3.6" rx="1.8" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="73.9" y="233.336" font-size="2.6" fill="#16201C">Small part in the line or at its end</text>
+<circle cx="67.6" cy="237" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="67.6" y="237.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">n</text>
+<text x="73.9" y="237.936" font-size="2.6" fill="#16201C">Footnote</text>
+<rect x="63.5" y="239.8" width="8.2" height="3.6" rx="1" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="73.9" y="242.536" font-size="2.6" fill="#16201C">Region: one function</text>
+<text x="5.6" y="211.3" font-size="3.2" fill="#16201C" font-weight="bold" letter-spacing="0.25">LEGEND</text>
+</g>
+</svg>

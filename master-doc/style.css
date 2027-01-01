@@ -73,7 +73,7 @@ figure img[style] { width: auto; max-width: 100%; margin: 0 auto; }
 figcaption { font: 8.3pt/1.4 PlexNarrow; color: var(--soft); margin-top: 0.05in; } figcaption b { color: var(--ink); margin-right: 0.04in; }
 .two figure, .three figure { break-inside: avoid; }
 svg.drawing { font-family: PlexNarrow; }
-figure.page { break-before: page; } figure.page.first { break-before: auto; } figure.page.first img { max-height: 5.4in !important; } figure.page img { max-height: 6.55in; width: auto; max-width: 100%; margin: 0 auto; }
+figure.page { break-before: page; } figure.page.first { break-before: auto; } figure.page.first img { max-height: 5.1in !important; } figure.page img { max-height: 6.55in; width: auto; max-width: 100%; margin: 0 auto; }
 
 table { border-collapse: collapse; width: 100%; font: 8.3pt/1.36 PlexNarrow; margin: 0 0 0.16in; }
 thead { display: table-header-group; } tr { break-inside: avoid; }

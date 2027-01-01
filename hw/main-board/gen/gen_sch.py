@@ -115,6 +115,12 @@ class Page(G.Page):
                 self.gl(net, (xx, y), 'left')
 
 
+def beside(x, y, side='right'):
+    """The two texts of a chip to the right or left of the ground symbol under it, which stands at (x, y)."""
+    d, how = (0.8, 'left') if side == 'right' else (-0.8, 'right')
+    return dict(ref_at=(G.m(x + d), G.m(y - 0.6), how), val_at=(G.m(x + d), G.m(y + 0.3), how))
+
+
 def refs_of(prefix, net, lo=0, hi=999):
     out = [r for r, q in P.items() if r.startswith(prefix) and r[len(prefix):].isdigit() and lo <= int(r[len(prefix):]) <= hi
            and q.nets.get('1') == net]
@@ -133,7 +139,7 @@ def input_sheet(page):
     g.chip('J2', 80, 34)
     g.column(['R1', 'R2'], 100, 24)
     g.chip('U21', 104, 40, ref_at=(G.m(106), G.m(35.5)), val_at=(G.m(106), G.m(36.5)))
-    g.chip('U20', 138, 30, fields='br')
+    g.chip('U20', 138, 30, **beside(138, 35))
     g.row('R3', 135, 44)
     g.chip('U18', 135, 50, fields='tl')
     g.bank(['C1'], 118, 48)
@@ -179,11 +185,12 @@ def converters_sheet(page):
 def switches_sheet(page):
     g = Page('Switched rails', 'switches.kicad_sch', page, ('Load switches for the FPGA banks, the screens and', 'the thermal core; pulls of the power sequence.'))
     g.block(8, TOP, 160, 44, 'LOAD SWITCHES', 'One per load that must stay off until something is ready')
-    for i, (ref, cap) in enumerate((('U14', None), ('U15', 'C11'), ('U16', 'C12'))):
+    for i, (ref, at, cap) in enumerate((('U14', 'C87', None), ('U15', 'C88', 'C11'), ('U16', 'C89', 'C12'))):
         x = 24 + 45 * i
         g.chip(ref, x, 25, fields='tl')
+        g.bank([at], x - 9, 34)                                   # at its input
         if cap:
-            g.bank([cap], x + 2, 34)
+            g.bank([cap], x + 9, 34)
     g.block(8, 46, 160, 76, 'THERMAL CORE SUPPLY', 'Up to 1.03 A, up in 0.5 ms (FLIR wants 1 ms), before the FPGA has its own. U19 holds the core in reset until the FPGA is loaded, then lets go')
     g.chip('U19', 25, 58, ref_at=(G.m(25), G.m(61)), val_at=(G.m(25), G.m(62)))
     g.chip('U17', 65, 58, fields='tl')
@@ -202,9 +209,9 @@ def switches_sheet(page):
 def control_sheet(page):
     g = Page('Microcontroller', 'control.kicad_sch', page, ('STM32G474: power, buttons, light levels, gauge, USB,', 'FPGA loading. Motion sensor. Cable to board F.'))
     g.block(8, TOP, 72, 70, 'MICROCONTROLLER', 'U4 runs from +3V3, which is on whenever a supply is present')
-    g.chip('U4', 40, 42, fields='br')
+    g.chip('U4', 40, 42, **beside(40, 61))
     g.block(74, TOP, 118, 40, 'MOTION SENSOR', 'U5, on its own SPI port')
-    g.chip('U5', 97, 28, fields='br')
+    g.chip('U5', 97, 28, **beside(97, 34))
     g.block(120, TOP, 160, 70, 'BOARD F', 'J3: buttons and light drivers. Pin n is pin 21 - n on board F')
     g.chip('J3', 138, 42)
     g.block(74, 42, 118, 70, 'PULLS')
@@ -224,13 +231,13 @@ def config_sheet(page):
     g.block(82, TOP, 160, 48, 'BANKS BL, BR, TL, TR: 3.3 V', 'The MCU holds JTAG and pulls it up, a SPI port and a UART')
     g.chip('U1', 119, 32, unit=9)
     g.block(8, 50, 80, 104, 'FLASH AND CONFIGURATION PULLS')
-    g.chip('U3', 32, 63, fields='br')
+    g.chip('U3', 32, 63, **beside(33, 69))
     g.column(['R109', 'R110', 'R111', 'R112', 'R113'], 28, 78, 5)
     g.column(['R114', 'R115', 'R116', 'D2'], 60, 78, 5)
     g.bank(['C17'], 62, 62)
     g.block(82, 50, 160, 82, '27 MHZ', 'One oscillator for all the PLLs, two branches: front MIPI blocks, rear MIPI blocks and memory')
-    g.chip('X1', 97, 64, fields='br')
-    g.chip('U22', 127, 64, fields='bl')
+    g.chip('X1', 97, 64, **beside(97, 68))
+    g.chip('U22', 127, 64, **beside(127, 68, 'left'))
     g.column(['R118', 'R119'], 140, 74, 4)
     g.bank(['C18', 'C19'], 95, 74, 6)
     return g
@@ -314,7 +321,7 @@ def supply_sheet(page):
         refs = ['C%d' % i for i in range(n, n + small + big)]
         n += small + big
         g.bank(refs, 72, y, 5.5)
-        y += 7
+        y += 6.5
     return g
 
 
@@ -343,8 +350,8 @@ OVERVIEW = [
     'Board A of the fusion goggle: it takes two cameras and the thermal core, fuses them in an Efinix Ti180 and drives '
     'two screens with two four-lane DSI ports each.',
     '- FPGA: U1, Ti180 in the 484-ball 0.8 mm package, with 8 Gbit of LPDDR4 (U2) and a 128 Mbit flash (U3).',
-    '- Control: U4 (STM32G474) starts the supplies in order, loads the FPGA over JTAG, reads the buttons, the motion sensor '
-    'and the battery gauge, and sets the light levels.',
+    '- Control: U4 (STM32G474) starts the supplies, reads the buttons, the motion sensor and the battery gauge, sets the light '
+    'levels and writes a new design into U3 through the FPGA.',
     '- Supplies: battery or USB-C through U13, seven 3 A modules with their inductors inside, load switches for the screens '
     'and the thermal core.',
     '- Requirements and decisions: docs/processing.md, docs/power.md, docs/boards.md, hw/main-board/README.md.',
@@ -378,6 +385,7 @@ def front_pages(pages):
         '//': 'Written by hw/main-board/gen/gen_sch.py: edit that script, not this file.',
         'written_by': 'hw/main-board/gen/gen_sch.py', 'comment': COMMENT, 'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']], 'overview': OVERVIEW,
+        'architecture': 'architecture/main-board_architecture.py',
         'sheets': {p.name: what for p, (_, what) in zip(pages, SHEETS)}, 'ordering': ORDERING, 'diagram': DIAGRAM,
         'labels': {'J1': [None, 'Battery socket, 6 wires'], 'J2': [None, 'USB-C, service port'],
                    'J3': [None, 'Buttons and lights'], 'J4': [None, 'Left screen'], 'J5': [None, 'Right screen'],

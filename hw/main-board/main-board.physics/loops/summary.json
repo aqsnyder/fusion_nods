@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:41:24Z",
+ "generated": "2027-01-01T01:18:44Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
+  "sha256": "b43b932c499e6ad36c70a2535b677a7434f112b863601b85a3309d4d6809ee1e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "be943231b4faf62913240e1826bc97f659f95318",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "4a62d9acc4f73306a9f0e18acdc5f382905ad011118197c2baca843255553320"
+  "sha256": "57468cdb215c95efdc2310ac9800dc833ff38662a8b66add71da89d6567c1d20"
  },
- "command": "kicad-physics loops main-board.kicad_pcb",
+ "command": "kicad-physics all main-board.kicad_pcb",
  "check": "loops",
  "solver": "FastHenry (binary SHA-256 `e5fea5b028da12e0…`; `kicad-physics fasthenry` builds it from https://github.com/ediloren/FastHenry2.git at commit 363e43e)",
  "status": "ok",
@@ -31,7 +31,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2207,
+   "filaments": 2218,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -44,8 +44,8 @@
    ],
    "L_nH": 0.53,
    "R_mOhm": 4.0,
-   "area_mm2": 1.5,
-   "area_flat_mm2": 1.45,
+   "area_mm2": 1.51,
+   "area_flat_mm2": 1.46,
    "area_standing_mm2": 0.39,
    "over": [],
    "status": "ok",
@@ -60,7 +60,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2429,
+   "filaments": 2534,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -68,14 +68,14 @@
    "margin_mm": 1.5,
    "mesh_mm": 0.5,
    "notes": [
-    "7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "1 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
     "4 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
-   "L_nH": 0.86,
-   "R_mOhm": 5.2,
-   "area_mm2": 2.99,
-   "area_flat_mm2": 2.46,
-   "area_standing_mm2": 1.7,
+   "L_nH": 0.51,
+   "R_mOhm": 4.4,
+   "area_mm2": 1.74,
+   "area_flat_mm2": 1.39,
+   "area_standing_mm2": 1.05,
    "over": [],
    "status": "ok",
    "plot": "loop2_0V95__U7_VIN_GND__input_cap_C30__10u_0805.png",
@@ -89,7 +89,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2215,
+   "filaments": 2282,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -97,14 +97,14 @@
    "margin_mm": 1.5,
    "mesh_mm": 0.5,
    "notes": [
-    "4 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
     "15 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
-   "L_nH": 1.14,
-   "R_mOhm": 7.5,
-   "area_mm2": 2.05,
-   "area_flat_mm2": 2.0,
-   "area_standing_mm2": 0.49,
+   "L_nH": 1.26,
+   "R_mOhm": 8.7,
+   "area_mm2": 2.52,
+   "area_flat_mm2": 2.49,
+   "area_standing_mm2": 0.4,
    "over": [],
    "status": "ok",
    "plot": "loop3_0V85__U8_VIN_GND__input_cap_C40__10u_0805.png",
@@ -118,7 +118,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2510,
+   "filaments": 2517,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -126,14 +126,14 @@
    "margin_mm": 1.5,
    "mesh_mm": 0.5,
    "notes": [
-    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
     "10 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
-   "L_nH": 0.46,
-   "R_mOhm": 4.2,
-   "area_mm2": 1.1,
-   "area_flat_mm2": 0.22,
-   "area_standing_mm2": 1.08,
+   "L_nH": 0.41,
+   "R_mOhm": 4.1,
+   "area_mm2": 1.0,
+   "area_flat_mm2": 0.34,
+   "area_standing_mm2": 0.94,
    "over": [],
    "status": "ok",
    "plot": "loop4_1V8__U9_VIN_GND__input_cap_C50__10u_0805.png",
@@ -147,7 +147,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2302,
+   "filaments": 2395,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -157,11 +157,11 @@
    "notes": [
     "2 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
-   "L_nH": 0.42,
+   "L_nH": 0.41,
    "R_mOhm": 3.8,
-   "area_mm2": 1.83,
-   "area_flat_mm2": 1.74,
-   "area_standing_mm2": 0.57,
+   "area_mm2": 1.74,
+   "area_flat_mm2": 1.65,
+   "area_standing_mm2": 0.56,
    "over": [],
    "status": "ok",
    "plot": "loop5_1V1__U10_VIN_GND__input_cap_C60__10u_0805.png",
@@ -175,7 +175,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2295,
+   "filaments": 2302,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -183,14 +183,14 @@
    "margin_mm": 1.5,
    "mesh_mm": 0.5,
    "notes": [
-    "4 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
     "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
-   "L_nH": 1.99,
-   "R_mOhm": 17.5,
-   "area_mm2": 2.0,
-   "area_flat_mm2": 1.17,
-   "area_standing_mm2": 1.62,
+   "L_nH": 1.72,
+   "R_mOhm": 16.8,
+   "area_mm2": 1.75,
+   "area_flat_mm2": 1.26,
+   "area_standing_mm2": 1.21,
    "over": [],
    "status": "ok",
    "plot": "loop6_5V3__U11_VIN_GND__input_cap_C70__10u_0805.png",
@@ -204,7 +204,7 @@
    ],
    "freq_Hz": 10000000.0,
    "max_nH": 3,
-   "filaments": 2330,
+   "filaments": 2374,
    "nets": [
     "GND",
     "VIN_SYS"
@@ -216,18 +216,162 @@
     "6 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
    ],
    "L_nH": 0.49,
-   "R_mOhm": 4.1,
+   "R_mOhm": 4.0,
    "area_mm2": 1.34,
-   "area_flat_mm2": 1.23,
-   "area_standing_mm2": 0.55,
+   "area_flat_mm2": 1.22,
+   "area_standing_mm2": 0.54,
    "over": [],
    "status": "ok",
    "plot": "loop7_3V8__U12_VIN_GND__input_cap_C80__10u_0805.png",
    "model": "inputs/loop7_3V8__U12_VIN_GND__input_cap_C80__10u_0805.inp"
+  },
+  {
+   "name": "FPGA 0V95_A: C117 at U1 H10, VCCA, bottom right",
+   "port": "U1:H10-J9",
+   "path": [
+    "C117:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 2,
+   "filaments": 708,
+   "nets": [
+    "+0V95_A",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "3 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "10 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 1.32,
+   "R_mOhm": 4.4,
+   "area_mm2": 0.93,
+   "area_flat_mm2": 0.24,
+   "area_standing_mm2": 0.89,
+   "over": [],
+   "status": "ok",
+   "plot": "loop8_FPGA_0V95_A__C117_at_U1_H10__VCCA__bottom_right.png",
+   "model": "inputs/loop8_FPGA_0V95_A__C117_at_U1_H10__VCCA__bottom_right.inp"
+  },
+  {
+   "name": "FPGA 0V85_PLL: C126 at U1 T11, the memory's PLL",
+   "port": "U1:T11-R12",
+   "path": [
+    "C126:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 2,
+   "filaments": 457,
+   "nets": [
+    "+0V85_PLL",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "13 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "1 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 1.16,
+   "R_mOhm": 3.7,
+   "area_mm2": 0.87,
+   "area_flat_mm2": 0.23,
+   "area_standing_mm2": 0.84,
+   "over": [],
+   "status": "ok",
+   "plot": "loop9_FPGA_0V85_PLL__C126_at_U1_T11__the_memory_s_PLL.png",
+   "model": "inputs/loop9_FPGA_0V85_PLL__C126_at_U1_T11__the_memory_s_PLL.inp"
+  },
+  {
+   "name": "FPGA 1V8: C146 at U1 D21, lines of banks 2A to 2C",
+   "port": "U1:D21-F22",
+   "path": [
+    "C146:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 2,
+   "filaments": 2345,
+   "nets": [
+    "+1V8",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "7 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 1.84,
+   "R_mOhm": 7.1,
+   "area_mm2": 2.48,
+   "area_flat_mm2": 2.31,
+   "area_standing_mm2": 0.91,
+   "over": [],
+   "status": "ok",
+   "plot": "loop10_FPGA_1V8__C146_at_U1_D21__lines_of_banks_2A_to_2.png",
+   "model": "inputs/loop10_FPGA_1V8__C146_at_U1_D21__lines_of_banks_2A_to_2.inp"
+  },
+  {
+   "name": "FPGA 1V8_MIPI: C151 at U1 P4, MIPI 0 and 1, sending",
+   "port": "U1:P4-P2",
+   "path": [
+    "C151:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 2,
+   "filaments": 676,
+   "nets": [
+    "+1V8_MIPI",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "7 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better"
+   ],
+   "L_nH": 1.41,
+   "R_mOhm": 4.6,
+   "area_mm2": 0.83,
+   "area_flat_mm2": 0.38,
+   "area_standing_mm2": 0.73,
+   "over": [],
+   "status": "ok",
+   "plot": "loop11_FPGA_1V8_MIPI__C151_at_U1_P4__MIPI_0_and_1__send.png",
+   "model": "inputs/loop11_FPGA_1V8_MIPI__C151_at_U1_P4__MIPI_0_and_1__send.inp"
+  },
+  {
+   "name": "FPGA 3V3_FPGA: C155 at U1 G8, 3.3 V lines, bottom right",
+   "port": "U1:G8-F9",
+   "path": [
+    "C155:2-1"
+   ],
+   "freq_Hz": 10000000.0,
+   "max_nH": 2,
+   "filaments": 863,
+   "nets": [
+    "+3V3_FPGA",
+    "GND"
+   ],
+   "margin_mm": 1.5,
+   "mesh_mm": 0.5,
+   "notes": [
+    "2 neck(s) in the pours are narrower than the 0.5 mm grid and were bridged with a single bar; a finer mesh models them better",
+    "9 pad or via connection(s) to a pour are narrower than the grid and are modelled as a single bar each"
+   ],
+   "L_nH": 1.33,
+   "R_mOhm": 4.3,
+   "area_mm2": 0.37,
+   "area_flat_mm2": 0.27,
+   "area_standing_mm2": 0.25,
+   "over": [],
+   "status": "ok",
+   "plot": "loop12_FPGA_3V3_FPGA__C155_at_U1_G8__3_3_V_lines__botto.png",
+   "model": "inputs/loop12_FPGA_3V3_FPGA__C155_at_U1_G8__3_3_V_lines__botto.inp"
   }
  ],
  "loops_since": {
-  "record": "2026-12-26T01:10:04Z",
+  "record": "2027-01-01T00:57:08Z",
   "board_changed": true,
   "loops": [
    {
@@ -239,37 +383,67 @@
    {
     "name": "0V95: U7 VIN-GND, input cap C30 (10u 0805)",
     "change": "same",
-    "was_L_nH": 0.86,
+    "was_L_nH": 0.51,
     "was_status": "ok"
    },
    {
     "name": "0V85: U8 VIN-GND, input cap C40 (10u 0805)",
     "change": "same",
-    "was_L_nH": 1.14,
+    "was_L_nH": 1.26,
     "was_status": "ok"
    },
    {
     "name": "1V8: U9 VIN-GND, input cap C50 (10u 0805)",
     "change": "same",
-    "was_L_nH": 0.46,
+    "was_L_nH": 0.41,
     "was_status": "ok"
    },
    {
     "name": "1V1: U10 VIN-GND, input cap C60 (10u 0805)",
     "change": "same",
-    "was_L_nH": 0.42,
+    "was_L_nH": 0.41,
     "was_status": "ok"
    },
    {
     "name": "5V3: U11 VIN-GND, input cap C70 (10u 0805)",
     "change": "same",
-    "was_L_nH": 1.99,
+    "was_L_nH": 1.73,
     "was_status": "ok"
    },
    {
     "name": "3V8: U12 VIN-GND, input cap C80 (10u 0805)",
     "change": "same",
     "was_L_nH": 0.49,
+    "was_status": "ok"
+   },
+   {
+    "name": "FPGA 0V95_A: C117 at U1 H10, VCCA, bottom right",
+    "change": "same",
+    "was_L_nH": 1.32,
+    "was_status": "ok"
+   },
+   {
+    "name": "FPGA 0V85_PLL: C126 at U1 T11, the memory's PLL",
+    "change": "same",
+    "was_L_nH": 1.16,
+    "was_status": "ok"
+   },
+   {
+    "name": "FPGA 1V8: C146 at U1 D21, lines of banks 2A to 2C",
+    "change": "same",
+    "was_L_nH": 1.84,
+    "was_status": "ok"
+   },
+   {
+    "name": "FPGA 1V8_MIPI: C151 at U1 P4, MIPI 0 and 1, sending",
+    "change": "same",
+    "was_L_nH": 1.41,
+    "was_status": "ok"
+   },
+   {
+    "name": "FPGA 3V3_FPGA: C155 at U1 G8, 3.3 V lines, bottom right",
+    "change": "same",
+    "was_L_nH": 1.33,
     "was_status": "ok"
    }
   ],

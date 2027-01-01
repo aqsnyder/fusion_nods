@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380mm" height="252mm" viewBox="0 0 380 252" font-family="'Arial Narrow', 'Liberation Sans Narrow', 'Nimbus Sans Narrow', 'DejaVu Sans Condensed', Arial, sans-serif">
+<title>Architecture</title>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="1.5" height="1.5" patternTransform="rotate(45)"><rect width="1.5" height="1.5" fill="#F3F4F3"/><path d="M0 0 v1.5" stroke="#CDD2CF" stroke-width="0.4"/></pattern></defs>
+<g id="regions">
+<rect x="4" y="4" width="56" height="126" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="6" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">THERMAL CORE</text>
+<rect x="4" y="134" width="56" height="66" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="6" y="138.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">BENCH USB</text>
+<rect x="320" y="4" width="56" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="322" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">TI180 KIT</text>
+<rect x="66" y="4" width="248" height="62" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">VIDEO OUT</text>
+<rect x="66" y="70" width="248" height="60" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="74.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">UART, RESET AND SYNC</text>
+<rect x="66" y="134" width="248" height="66" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="138.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">SUPPLIES</text>
+</g>
+<g id="lines">
+<path d="M32 126.193 L32 139.007" fill="none" stroke="#00C2C2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M32 141.2 L30.94 138.62 L33.06 138.62 Z" fill="#00C2C2"/>
+<path d="M32 124 L33.06 126.58 L30.94 126.58 Z" fill="#00C2C2"/>
+<path d="M32 147.993 L32 149.807" fill="none" stroke="#00C2C2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M32 152 L30.94 149.42 L33.06 149.42 Z" fill="#00C2C2"/>
+<path d="M32 145.8 L33.06 148.38 L30.94 148.38 Z" fill="#00C2C2"/>
+<path d="M54 34 L125.807 34" fill="none" stroke="#008484" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M128 34 L125.42 35.06 L125.42 32.94 Z" fill="#008484"/>
+<path d="M184 34 L223.807 34" fill="none" stroke="#008484" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M226 34 L223.42 35.06 L223.42 32.94 Z" fill="#008484"/>
+<path d="M272 34 L323.807 34" fill="none" stroke="#008484" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 34 L323.42 35.06 L323.42 32.94 Z" fill="#008484"/>
+<path d="M54 42 L125.807 42" fill="none" stroke="#008484" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M128 42 L125.42 43.06 L125.42 40.94 Z" fill="#008484"/>
+<path d="M184 42 L223.807 42" fill="none" stroke="#008484" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M226 42 L223.42 43.06 L223.42 40.94 Z" fill="#008484"/>
+<path d="M272 42 L323.807 42" fill="none" stroke="#008484" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 42 L323.42 43.06 L323.42 40.94 Z" fill="#008484"/>
+<path d="M54 52 L125.96 52" fill="none" stroke="#840084" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M128 52 L125.6 52.975 L125.6 51.025 Z" fill="#840084"/>
+<path d="M184 52 L223.96 52" fill="none" stroke="#840084" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M226 52 L223.6 52.975 L223.6 51.025 Z" fill="#840084"/>
+<path d="M272 52 L323.96 52" fill="none" stroke="#840084" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 52 L323.6 52.975 L323.6 51.025 Z" fill="#840084"/>
+<path d="M326 85.248 L220.04 85.248" fill="none" stroke="#840084" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M218 85.248 L220.4 84.273 L220.4 86.223 Z" fill="#840084"/>
+<path d="M158 85.248 L56.04 85.248" fill="none" stroke="#840084" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 85.248 L56.4 84.273 L56.4 86.223 Z" fill="#840084"/>
+<path d="M326 99.248 L219.765 99.248" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M218 99.248 L220.076 98.426 L220.076 100.07 Z" fill="#000084"/>
+<path d="M158 99.248 L55.765 99.248" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 99.248 L56.076 98.426 L56.076 100.07 Z" fill="#000084"/>
+<path d="M323.96 112.248 L220.04 112.248" fill="none" stroke="#848484" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M218 112.248 L220.4 111.273 L220.4 113.223 Z" fill="#848484"/>
+<path d="M326 112.248 L323.6 113.223 L323.6 111.273 Z" fill="#848484"/>
+<path d="M155.96 114.848 L56.04 114.848" fill="none" stroke="#848484" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 114.848 L56.4 113.873 L56.4 115.823 Z" fill="#848484"/>
+<path d="M158 114.848 L155.6 115.823 L155.6 113.873 Z" fill="#848484"/>
+<path d="M326 117.448 L219.765 117.448" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M218 117.448 L220.076 116.626 L220.076 118.27 Z" fill="#000084"/>
+<path d="M54 157.848 L71.501 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M74 157.848 L71.06 159.078 L71.06 156.618 Z" fill="#C20000"/>
+<path d="M90 147.7 L90 149.501" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M90 152 L88.77 149.06 L91.23 149.06 Z" fill="#C20000"/>
+<path d="M106 157.848 L115.501 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M118 157.848 L115.06 159.078 L115.06 156.618 Z" fill="#C20000"/>
+<path d="M152 157.848 L161.501 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M164 157.848 L161.06 159.078 L161.06 156.618 Z" fill="#C20000"/>
+<path d="M198 157.848 L207.501 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M210 157.848 L207.06 159.078 L207.06 156.618 Z" fill="#C20000"/>
+<path d="M244 157.848 L258.403 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M265.597 157.848 L271.287 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M278.713 157.848 L289.479 157.848" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M251 157.848 L251 178.248 L259.501 178.248" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M262 178.248 L259.06 179.478 L259.06 177.018 Z" fill="#C20000"/>
+<path d="M296 178.248 L301.981 178.248" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M152 182.248 L227 182.248 L227 165.461" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M227 163.696 L227.822 165.772 L226.178 165.772 Z" fill="#000084"/>
+<path d="M181 163.696 L181 182.248" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 193 L135 193 L135 188.261" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M135 186.496 L135.822 188.572 L134.178 188.572 Z" fill="#000084"/>
+<path d="M77.479 122 L56.499 122" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 122 L56.94 120.77 L56.94 123.23 Z" fill="#C20000"/>
+<path d="M326 143 L306.981 143" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M195.981 11 L156 11 L156 13.501" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M156 16 L154.77 13.06 L157.23 13.06 Z" fill="#C20000"/>
+</g>
+<g id="blocks">
+<rect x="10" y="16" width="44" height="108" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="11.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">Boson or Boson+</text>
+<text x="11.6" y="22.996" font-size="2.6" fill="#39453F">J1: Hirose DF40,</text>
+<text x="11.6" y="26.196" font-size="2.6" fill="#39453F">80 way, 0.4 mm</text>
+<circle cx="51.1" cy="18.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="51.1" y="19.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="52.8" y="34.936" font-size="2.6" fill="#16201C" text-anchor="end">D0 to D15</text>
+<text x="52.8" y="42.936" font-size="2.6" fill="#16201C" text-anchor="end">PCLK, syncs, VALID</text>
+<text x="52.8" y="52.936" font-size="2.6" fill="#16201C" text-anchor="end">UART_SOUT</text>
+<text x="52.8" y="86.184" font-size="2.6" fill="#16201C" text-anchor="end">UART_SIN</text>
+<text x="52.8" y="100.184" font-size="2.6" fill="#16201C" text-anchor="end">RESET</text>
+<text x="52.8" y="115.784" font-size="2.6" fill="#16201C" text-anchor="end">EXT_SYNC</text>
+<text x="52.8" y="122.936" font-size="2.6" fill="#16201C" text-anchor="end">3.3 V</text>
+<rect x="10" y="152" width="44" height="42" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="11.6" y="155.796" font-size="3.2" fill="#16201C" font-weight="bold">USB-C</text>
+<text x="11.6" y="158.996" font-size="2.6" fill="#39453F">J3: 5 V, and the core's</text>
+<text x="11.6" y="162.196" font-size="2.6" fill="#39453F">own USB 2.0</text>
+<text x="52.8" y="158.784" font-size="2.6" fill="#16201C" text-anchor="end">VBUS</text>
+<rect x="326" y="16" width="44" height="180" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="327.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">To the adapter card</text>
+<text x="327.6" y="22.996" font-size="2.6" fill="#39453F">J2: Samtec QTE,</text>
+<text x="327.6" y="26.196" font-size="2.6" fill="#39453F">40 way, onto QSE1</text>
+<text x="327.2" y="34.936" font-size="2.6" fill="#16201C">HOST_D0 to D15</text>
+<text x="327.2" y="42.936" font-size="2.6" fill="#16201C">PCLK, syncs, VALID</text>
+<text x="327.2" y="52.936" font-size="2.6" fill="#16201C">HOST_UART_TX</text>
+<text x="327.2" y="86.184" font-size="2.6" fill="#16201C">HOST_UART_RX</text>
+<text x="327.2" y="100.184" font-size="2.6" fill="#16201C">HOST_RESET_N</text>
+<text x="327.2" y="113.184" font-size="2.6" fill="#16201C">HOST_EXT_SYNC</text>
+<text x="327.2" y="118.384" font-size="2.6" fill="#16201C">HOST_SYNC_DIR</text>
+<text x="327.2" y="193.936" font-size="2.6" fill="#16201C">HOST_PWR_EN</text>
+<text x="327.2" y="143.936" font-size="2.6" fill="#16201C">+5V_HOST</text>
+<rect x="28.938" y="141.2" width="6.124" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="32" y="144.436" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">U5</text>
+<rect x="128" y="16" width="56" height="44" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="129.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">Buffers, core to host</text>
+<text x="129.6" y="22.996" font-size="2.6" fill="#39453F">U6 to U8 SN74AVC8T245: nothing</text>
+<text x="129.6" y="26.196" font-size="2.6" fill="#39453F">the host does reaches the core</text>
+<circle cx="181.1" cy="18.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="181.1" y="19.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<rect x="226" y="16" width="46" height="44" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="227.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">Series resistors</text>
+<text x="227.6" y="22.996" font-size="2.6" fill="#39453F">RN1 to RN6, 33 ohm</text>
+<rect x="158" y="81" width="60" height="8.496" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="159.6" y="84.796" font-size="3.2" fill="#16201C" font-weight="bold">UART in</text>
+<text x="159.6" y="87.996" font-size="2.6" fill="#39453F">U10 SN74LVC1T45</text>
+<rect x="158" y="95" width="60" height="8.496" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="159.6" y="98.796" font-size="3.2" fill="#16201C" font-weight="bold">Reset</text>
+<text x="159.6" y="101.996" font-size="2.6" fill="#39453F">U11 74LVC1G07, open drain, no pull-up</text>
+<rect x="158" y="109" width="60" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="159.6" y="112.796" font-size="3.2" fill="#16201C" font-weight="bold">Sync, either way</text>
+<text x="159.6" y="115.996" font-size="2.6" fill="#39453F">U9 SN74LVC1T45. HOST_SYNC_DIR:</text>
+<text x="159.6" y="119.196" font-size="2.6" fill="#39453F">high (default) core to host, low back</text>
+<rect x="74" y="152" width="32" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="75.6" y="155.796" font-size="3.2" fill="#16201C" font-weight="bold">5 V from</text>
+<text x="75.6" y="158.996" font-size="2.6" fill="#39453F">JP1: USB or</text>
+<text x="75.6" y="162.196" font-size="2.6" fill="#39453F">HOST</text>
+<rect x="118" y="152" width="34" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="119.6" y="155.796" font-size="3.2" fill="#16201C" font-weight="bold">eFuse</text>
+<text x="119.6" y="158.996" font-size="2.6" fill="#39453F">U4 TPS25200:</text>
+<text x="119.6" y="162.196" font-size="2.6" fill="#39453F">1.7 A, clamps</text>
+<rect x="164" y="152" width="34" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="165.6" y="155.796" font-size="3.2" fill="#16201C" font-weight="bold">3.4 V buck</text>
+<text x="165.6" y="158.996" font-size="2.6" fill="#39453F">U1 TPS62826A,</text>
+<text x="165.6" y="162.196" font-size="2.6" fill="#39453F">2.2 MHz</text>
+<rect x="210" y="152" width="34" height="11.696" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="211.6" y="155.796" font-size="3.2" fill="#16201C" font-weight="bold">Core switch</text>
+<text x="211.6" y="158.996" font-size="2.6" fill="#39453F">U2 TPS22918,</text>
+<text x="211.6" y="162.196" font-size="2.6" fill="#39453F">0.5 ms rise</text>
+<rect x="83.019" y="143.5" width="13.961" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="90" y="146.536" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+5V_HOST</text>
+<rect x="258.403" y="155.548" width="7.193" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="262" y="158.784" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">JP4</text>
+<rect x="271.287" y="155.548" width="7.427" height="4.6" rx="2.3" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="275" y="158.784" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">FB1</text>
+<rect x="289.479" y="155.748" width="17.042" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="298" y="158.784" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+3V3_BOSON</text>
+<rect x="262" y="174" width="34" height="8.496" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="263.6" y="177.796" font-size="3.2" fill="#16201C" font-weight="bold">1.8 V regulator</text>
+<text x="263.6" y="180.996" font-size="2.6" fill="#39453F">U3 TLV75518</text>
+<rect x="301.981" y="176.148" width="8.039" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="306" y="179.184" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+1V8</text>
+<rect x="118" y="178" width="34" height="8.496" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="119.6" y="181.796" font-size="3.2" fill="#16201C" font-weight="bold">Core on</text>
+<text x="119.6" y="184.996" font-size="2.6" fill="#39453F">JP2: ON or HOST</text>
+<rect x="77.479" y="119.9" width="17.042" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="86" y="122.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+3V3_BOSON</text>
+<rect x="293.019" y="140.9" width="13.961" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="300" y="143.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+5V_HOST</text>
+<rect x="195.981" y="8.9" width="8.039" height="4.2" rx="2.1" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="200" y="11.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+1V8</text>
+</g>
+<g id="labels">
+<path d="M79 35.3 L80.8 32.7" stroke="#16201C" stroke-width="0.35" fill="none"/>
+<text x="80.1" y="32.3" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">16</text>
+<path d="M79 43.3 L80.8 40.7" stroke="#16201C" stroke-width="0.35" fill="none"/>
+<text x="80.1" y="40.3" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">4</text>
+<circle cx="251" cy="157.848" r="1.03" fill="#C20000"/>
+<text x="206" y="180.988" font-size="2.6" fill="#16201C" text-anchor="middle">CORE_EN</text>
+<text x="182.06" y="173.908" font-size="2.6" fill="#16201C">good</text>
+<circle cx="181" cy="182.248" r="0.742" fill="#000084"/>
+<circle cx="46" cy="143.5" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="46" y="144.436" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="262" cy="151.448" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="262" y="152.384" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">4</text>
+</g>
+<g id="legend-notes-tables">
+<text x="122" y="210" font-size="3.2" fill="#4F3B00" font-weight="bold" letter-spacing="0.25">FOOTNOTES</text>
+<circle cx="123.9" cy="214.6" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="215.536" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="127.6" y="215.55" font-size="2.6" fill="#16201C">Compare J1's numbering with the core in hand before anything is fitted.</text>
+<circle cx="123.9" cy="219" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="219.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<text x="127.6" y="219.95" font-size="2.6" fill="#16201C">A computer's port, not a charger: the core's sense pin takes 5.25 V at</text>
+<text x="127.6" y="223.2" font-size="2.6" fill="#16201C">most.</text>
+<circle cx="123.9" cy="226.65" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="227.586" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">3</text>
+<text x="127.6" y="227.6" font-size="2.6" fill="#16201C">Both sides at 1.8 V, from the switched rail: no signal reaches a core that is</text>
+<text x="127.6" y="230.85" font-size="2.6" fill="#16201C">off.</text>
+<circle cx="123.9" cy="234.3" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="235.236" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">4</text>
+<text x="127.6" y="235.25" font-size="2.6" fill="#16201C">JP4 is a copper bridge: cut it and put a meter across JP3 to read the</text>
+<text x="127.6" y="238.5" font-size="2.6" fill="#16201C">core's current.</text>
+<rect x="4" y="207" width="112" height="42.3" rx="1" fill="none" stroke="#B5BDB8" stroke-width="0.25"/>
+<path d="M5.6 217.25 L12.101 217.25" stroke="#C20000" stroke-width="0.8" fill="none"/>
+<path d="M14.6 217.25 L11.66 216.02 L11.66 218.48 Z" fill="#C20000"/>
+<text x="16.4" y="216.686" font-size="2.6" fill="#16201C">Power: a supply rail, with its name and</text>
+<text x="16.4" y="219.686" font-size="2.6" fill="#16201C">voltage</text>
+<path d="M5.6 223.2 L12.835 223.2" stroke="#000084" stroke-width="0.32" fill="none"/>
+<path d="M14.6 223.2 L12.524 222.378 L12.524 224.022 Z" fill="#000084"/>
+<text x="16.4" y="224.136" font-size="2.6" fill="#16201C">Bus: a one-way enable, interrupt or GPIO</text>
+<path d="M7.64 227.8 L12.56 227.8" stroke="#840084" stroke-width="0.5" fill="none"/>
+<path d="M14.6 227.8 L12.2 226.825 L12.2 228.775 Z" fill="#840084"/>
+<path d="M5.6 227.8 L8 226.825 L8 228.775 Z" fill="#840084"/>
+<text x="16.4" y="228.736" font-size="2.6" fill="#16201C">UART</text>
+<path d="M5.6 232.4 L12.56 232.4" stroke="#848484" stroke-width="0.5" fill="none"/>
+<path d="M14.6 232.4 L12.2 231.425 L12.2 233.375 Z" fill="#848484"/>
+<text x="16.4" y="233.336" font-size="2.6" fill="#16201C">Clock: clocks, crystals and oscillators</text>
+<path d="M7.793 237 L12.407 237" stroke="#00C2C2" stroke-width="0.6" fill="none"/>
+<path d="M14.6 237 L12.02 235.94 L12.02 238.06 Z" fill="#00C2C2"/>
+<path d="M5.6 237 L8.18 235.94 L8.18 238.06 Z" fill="#00C2C2"/>
+<text x="16.4" y="237.936" font-size="2.6" fill="#16201C">USB</text>
+<path d="M5.6 241.6 L12.407 241.6" stroke="#008484" stroke-width="0.6" fill="none"/>
+<path d="M14.6 241.6 L12.02 240.54 L12.02 242.66 Z" fill="#008484"/>
+<text x="16.4" y="242.536" font-size="2.6" fill="#16201C">Parallel video: 1.8 V CMOS, 27 MHz</text>
+<path d="M5.6 246.2 h9 M9 247.5 l1.8 -2.6" stroke="#444444" stroke-width="0.4" fill="none"/>
+<text x="12" y="245.4" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">n</text>
+<text x="16.4" y="247.136" font-size="2.6" fill="#16201C">n wires drawn as one</text>
+<path d="M63.1 215.9 h9 M67.6 215.9 v2.2" stroke="#444444" stroke-width="0.4" fill="none"/><circle cx="67.6" cy="215.9" r="0.8" fill="#444444"/>
+<text x="73.9" y="216.836" font-size="2.6" fill="#16201C">Dot: joined</text>
+<path d="M63.1 221.85 h6.6" stroke="#444444" stroke-width="0.4" fill="none"/><path d="M72.1 221.85 l-2.4 -1 v2 Z" fill="#444444"/>
+<text x="73.9" y="221.286" font-size="2.6" fill="#16201C">Head: the way power or a signal flows. No</text>
+<text x="73.9" y="224.286" font-size="2.6" fill="#16201C">head: a passive link</text>
+<rect x="63.5" y="226" width="8.2" height="3.6" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="73.9" y="228.736" font-size="2.6" fill="#16201C">Fitted block</text>
+<rect x="63.9" y="230.6" width="7.4" height="3.6" rx="1.8" fill="#FFFFFF" stroke="#16201C" stroke-width="0.45"/>
+<text x="73.9" y="233.336" font-size="2.6" fill="#16201C">Bead or protection in the line</text>
+<rect x="63.7" y="235.15" width="7.8" height="3.7" rx="1.85" fill="#FBE4E1" stroke="#C20000" stroke-width="0.3"/>
+<text x="67.6" y="237.936" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">+1V8</text>
+<text x="73.9" y="237.936" font-size="2.6" fill="#16201C">Name in a pill: on that rail</text>
+<circle cx="67.6" cy="241.6" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="67.6" y="242.536" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">n</text>
+<text x="73.9" y="242.536" font-size="2.6" fill="#16201C">Footnote</text>
+<rect x="63.5" y="244.4" width="8.2" height="3.6" rx="1" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="73.9" y="247.136" font-size="2.6" fill="#16201C">Region: one function</text>
+<text x="5.6" y="211.3" font-size="3.2" fill="#16201C" font-weight="bold" letter-spacing="0.25">LEGEND</text>
+</g>
+</svg>

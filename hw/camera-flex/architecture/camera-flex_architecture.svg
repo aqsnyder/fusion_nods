@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="380mm" height="252mm" viewBox="0 0 380 252" font-family="'Arial Narrow', 'Liberation Sans Narrow', 'Nimbus Sans Narrow', 'DejaVu Sans Condensed', Arial, sans-serif">
+<title>Architecture</title>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="1.5" height="1.5" patternTransform="rotate(45)"><rect width="1.5" height="1.5" fill="#F3F4F3"/><path d="M0 0 v1.5" stroke="#CDD2CF" stroke-width="0.4"/></pattern></defs>
+<g id="regions">
+<rect x="4" y="4" width="56" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="6" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">CAMERA</text>
+<rect x="320" y="4" width="56" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="322" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">MAIN BOARD</text>
+<rect x="66" y="4" width="248" height="196" rx="2" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="68" y="8.4" font-size="4" fill="#2C5A4A" font-weight="bold" letter-spacing="0.3">ON THE FLEX: COPPER ONLY</text>
+</g>
+<g id="lines">
+<path d="M54 40 L323.807 40" fill="none" stroke="#00C2C2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 40 L323.42 41.06 L323.42 38.94 Z" fill="#00C2C2"/>
+<path d="M54 54 L323.807 54" fill="none" stroke="#00C2C2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 54 L323.42 55.06 L323.42 52.94 Z" fill="#00C2C2"/>
+<path d="M56.04 74 L326 74" fill="none" stroke="#848484" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 74 L56.4 73.025 L56.4 74.975 Z" fill="#848484"/>
+<path d="M55.765 88 L326 88" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 88 L56.076 87.178 L56.076 88.822 Z" fill="#000084"/>
+<path d="M55.765 102 L326 102" fill="none" stroke="#000084" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 102 L56.076 101.178 L56.076 102.822 Z" fill="#000084"/>
+<path d="M56.193 116 L323.807 116" fill="none" stroke="#000084" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M326 116 L323.42 117.06 L323.42 114.94 Z" fill="#000084"/>
+<path d="M54 116 L56.58 114.94 L56.58 117.06 Z" fill="#000084"/>
+<path d="M56.499 136 L326 136" fill="none" stroke="#C20000" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M54 136 L56.94 134.77 L56.94 137.23 Z" fill="#C20000"/>
+<path d="M54 156 L326 156" fill="none" stroke="#008400" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<g id="blocks">
+<rect x="10" y="16" width="44" height="180" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="11.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">To board B, J1</text>
+<text x="11.6" y="22.996" font-size="2.6" fill="#39453F">For a Hirose FH26W,</text>
+<text x="11.6" y="26.196" font-size="2.6" fill="#39453F">39 way, 0.3 mm</text>
+<circle cx="51.1" cy="18.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="51.1" y="19.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="52.8" y="40.936" font-size="2.6" fill="#16201C" text-anchor="end">D0 to D3</text>
+<text x="52.8" y="54.936" font-size="2.6" fill="#16201C" text-anchor="end">CLK</text>
+<text x="52.8" y="74.936" font-size="2.6" fill="#16201C" text-anchor="end">INCK</text>
+<text x="52.8" y="88.936" font-size="2.6" fill="#16201C" text-anchor="end">XVS, XHS, XCLR</text>
+<text x="52.8" y="102.936" font-size="2.6" fill="#16201C" text-anchor="end">EN</text>
+<text x="52.8" y="116.936" font-size="2.6" fill="#16201C" text-anchor="end">SCL, SDA</text>
+<text x="52.8" y="136.936" font-size="2.6" fill="#16201C" text-anchor="end">3.8 V</text>
+<text x="52.8" y="156.936" font-size="2.6" fill="#16201C" text-anchor="end">GND</text>
+<rect x="326" y="16" width="44" height="180" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="327.6" y="19.796" font-size="3.2" fill="#16201C" font-weight="bold">To board A, J6 or J7</text>
+<text x="327.6" y="22.996" font-size="2.6" fill="#39453F">For a Hirose FH26W,</text>
+<text x="327.6" y="26.196" font-size="2.6" fill="#39453F">39 way, 0.3 mm</text>
+<circle cx="367.1" cy="18.9" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="367.1" y="19.836" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="327.2" y="40.936" font-size="2.6" fill="#16201C">D0 to D3</text>
+<text x="327.2" y="54.936" font-size="2.6" fill="#16201C">CLK</text>
+<text x="327.2" y="74.936" font-size="2.6" fill="#16201C">INCK</text>
+<text x="327.2" y="88.936" font-size="2.6" fill="#16201C">XVS, XHS, XCLR</text>
+<text x="327.2" y="102.936" font-size="2.6" fill="#16201C">EN</text>
+<text x="327.2" y="116.936" font-size="2.6" fill="#16201C">SCL, SDA</text>
+<text x="327.2" y="136.936" font-size="2.6" fill="#16201C">VCAM, 3.8 V</text>
+<text x="327.2" y="156.936" font-size="2.6" fill="#16201C">GND</text>
+</g>
+<g id="labels">
+<path d="M107.5 41.3 L109.3 38.7" stroke="#16201C" stroke-width="0.35" fill="none"/>
+<text x="108.6" y="38.3" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">4</text>
+<path d="M107.5 89.3 L109.3 86.7" stroke="#16201C" stroke-width="0.35" fill="none"/>
+<text x="108.6" y="86.3" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">3</text>
+<text x="190" y="134.5" font-size="2.6" fill="#C20000" font-weight="bold" text-anchor="middle">0.3 A at most</text>
+<text x="190" y="154.65" font-size="2.6" fill="#16201C" text-anchor="middle">a whole plane on the back, but not in the last 3 mm at either end</text>
+<circle cx="190" cy="150" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="190" y="150.936" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+</g>
+<g id="legend-notes-tables">
+<text x="122" y="210" font-size="3.2" fill="#4F3B00" font-weight="bold" letter-spacing="0.25">FOOTNOTES</text>
+<circle cx="123.9" cy="214.6" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="215.536" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">1</text>
+<text x="127.6" y="215.55" font-size="2.6" fill="#16201C">Contact n at one end is contact 40 - n at the other. The same flex serves</text>
+<text x="127.6" y="218.8" font-size="2.6" fill="#16201C">both eyes.</text>
+<circle cx="123.9" cy="222.25" r="1.75" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="123.9" y="223.186" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">2</text>
+<text x="127.6" y="223.2" font-size="2.6" fill="#16201C">Hirose advises against copper on both sides of a flex beside this</text>
+<text x="127.6" y="226.45" font-size="2.6" fill="#16201C">connector.</text>
+<rect x="4" y="207" width="112" height="37.7" rx="1" fill="none" stroke="#B5BDB8" stroke-width="0.25"/>
+<path d="M5.6 217.25 L12.101 217.25" stroke="#C20000" stroke-width="0.8" fill="none"/>
+<path d="M14.6 217.25 L11.66 216.02 L11.66 218.48 Z" fill="#C20000"/>
+<text x="16.4" y="216.686" font-size="2.6" fill="#16201C">Power: a supply rail, with its name and</text>
+<text x="16.4" y="219.686" font-size="2.6" fill="#16201C">voltage</text>
+<path d="M5.6 223.2 L14.6 223.2" stroke="#008400" stroke-width="0.5" fill="none"/>
+<text x="16.4" y="224.136" font-size="2.6" fill="#16201C">GND</text>
+<path d="M7.793 227.8 L12.407 227.8" stroke="#000084" stroke-width="0.6" fill="none"/>
+<path d="M14.6 227.8 L12.02 226.74 L12.02 228.86 Z" fill="#000084"/>
+<path d="M5.6 227.8 L8.18 226.74 L8.18 228.86 Z" fill="#000084"/>
+<text x="16.4" y="228.736" font-size="2.6" fill="#16201C">Bus: I2C or SPI data, both ways</text>
+<path d="M5.6 232.4 L12.835 232.4" stroke="#000084" stroke-width="0.32" fill="none"/>
+<path d="M14.6 232.4 L12.524 231.578 L12.524 233.222 Z" fill="#000084"/>
+<text x="16.4" y="233.336" font-size="2.6" fill="#16201C">Bus: a one-way enable, interrupt or GPIO</text>
+<path d="M5.6 237 L12.56 237" stroke="#848484" stroke-width="0.5" fill="none"/>
+<path d="M14.6 237 L12.2 236.025 L12.2 237.975 Z" fill="#848484"/>
+<text x="16.4" y="237.936" font-size="2.6" fill="#16201C">Clock: clocks, crystals and oscillators</text>
+<path d="M5.6 241.6 L12.407 241.6" stroke="#00C2C2" stroke-width="0.6" fill="none"/>
+<path d="M14.6 241.6 L12.02 240.54 L12.02 242.66 Z" fill="#00C2C2"/>
+<text x="16.4" y="242.536" font-size="2.6" fill="#16201C">MIPI CSI-2: pairs of 100 ohm</text>
+<path d="M63.1 215.9 h9 M66.5 217.2 l1.8 -2.6" stroke="#444444" stroke-width="0.4" fill="none"/>
+<text x="69.5" y="215.1" font-size="2.6" fill="#16201C" font-weight="bold" text-anchor="middle">n</text>
+<text x="73.9" y="216.836" font-size="2.6" fill="#16201C">n lines or pairs drawn as one</text>
+<path d="M63.1 221.85 h6.6" stroke="#444444" stroke-width="0.4" fill="none"/><path d="M72.1 221.85 l-2.4 -1 v2 Z" fill="#444444"/>
+<text x="73.9" y="221.286" font-size="2.6" fill="#16201C">Head: the way power or a signal flows. No</text>
+<text x="73.9" y="224.286" font-size="2.6" fill="#16201C">head: a passive link</text>
+<rect x="63.5" y="226" width="8.2" height="3.6" rx="1.2" fill="#FFFFFF" stroke="#16201C" stroke-width="0.4"/>
+<text x="73.9" y="228.736" font-size="2.6" fill="#16201C">Fitted block</text>
+<circle cx="67.6" cy="232.4" r="1.9" fill="#FFF3C4" stroke="#7A5B00" stroke-width="0.3"/>
+<text x="67.6" y="233.336" font-size="2.6" fill="#4F3B00" font-weight="bold" text-anchor="middle">n</text>
+<text x="73.9" y="233.336" font-size="2.6" fill="#16201C">Footnote</text>
+<rect x="63.5" y="235.2" width="8.2" height="3.6" rx="1" fill="#EDF1EC" stroke="#A7B2AA" stroke-width="0.4"/>
+<text x="73.9" y="237.936" font-size="2.6" fill="#16201C">Region: one function</text>
+<text x="5.6" y="211.3" font-size="3.2" fill="#16201C" font-weight="bold" letter-spacing="0.25">LEGEND</text>
+</g>
+</svg>

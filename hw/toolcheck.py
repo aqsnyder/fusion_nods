@@ -12,6 +12,7 @@ What is asked of a board, in the order of the columns:
   assembly    kicad-assembly, its drawings committed and equal to what a run would write
   fab rules   fab-rules.toml and the FAB text variable, which kicad-fab-export --fab auto needs
   parts       every footprint from hw/lib on the board is in hw/lib/CHECKED.md with what it was checked against, none open
+  review      kicad-review check finds nothing grave, and the notes for a reviewer (<board>.review.toml) name parts and nets of this board
 
 A board that a tool has nothing to say about is listed with the reason in hw/toolcheck.toml. Under the table seven things that no
 board can tell alone: is every part made for the goggle's climate (order/climate.py), do the lanes of cameras and screens arrive
@@ -44,7 +45,7 @@ import padheat                                        # noqa: E402
 import screws                                         # noqa: E402
 import stackups                                       # noqa: E402
 import tabs                                           # noqa: E402
-COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts"]
+COLUMNS = ["physics", "spice", "assembly", "fab rules", "parts", "review"]
 MODEL_MISSING = re.compile(r"models\.toml: file \S+ not found")
 
 
@@ -142,6 +143,23 @@ def parts(board, name):
     return f"ok ({len(used)})", ""
 
 
+def review(board, name):
+    notes = board / f"{name}.review.toml"
+    if not notes.exists():
+        return "missing", f"no {notes.name}"
+    code, text = run("kicad-review", "check", board / f"{name}.kicad_pro")
+    if code is None:
+        return "?", text
+    if code:
+        return "failing", text
+    copper = (board / f"{name}.kicad_pcb").read_text(encoding="utf-8")
+    there = {"refs": set(re.findall(r'\(property "Reference" "([^"]+)"', copper)), "nets": set(re.findall(r'\(net (?:\d+ )?"([^"]+)"', copper))}
+    found = tomllib.loads(notes.read_text(encoding="utf-8")).get("finding", [])
+    unknown = [f"{entry['title']}: {thing} is not on the board" for entry in found for kind, all_ in there.items()
+               for thing in entry.get(kind, []) if thing not in all_]
+    return ("stale", "\n".join(unknown)) if unknown else (f"ok ({len(found)})", "")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("boards", nargs="*", type=Path)
@@ -150,7 +168,7 @@ def main():
 
     reasons = tomllib.loads((HW / "toolcheck.toml").read_text(encoding="utf-8"))
     folders = [path.resolve() for path in args.boards] or sorted({p.parent for p in HW.glob("*/*.kicad_pro")})
-    checks = dict(zip(COLUMNS, (physics, spice, assembly, fab_rules, parts)))
+    checks = dict(zip(COLUMNS, (physics, spice, assembly, fab_rules, parts, review)))
     table, details, bad = [], [], False
     for board in folders:
         name = board.name

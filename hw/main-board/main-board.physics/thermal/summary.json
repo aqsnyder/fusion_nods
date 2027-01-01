@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:41:24Z",
+ "generated": "2027-01-01T01:18:44Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
+  "sha256": "b43b932c499e6ad36c70a2535b677a7434f112b863601b85a3309d4d6809ee1e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "be943231b4faf62913240e1826bc97f659f95318",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "4a62d9acc4f73306a9f0e18acdc5f382905ad011118197c2baca843255553320"
+  "sha256": "57468cdb215c95efdc2310ac9800dc833ff38662a8b66add71da89d6567c1d20"
  },
- "command": "kicad-physics thermal main-board.kicad_pcb",
+ "command": "kicad-physics all main-board.kicad_pcb",
  "check": "thermal",
  "solver": "built in: the board as a network of thermal conductances, solved by conjugate gradients (SciPy)",
  "status": "ok",
@@ -30,11 +30,11 @@
    "h_top_W_m2K": 9.0,
    "h_bottom_W_m2K": 9.0,
    "mesh_mm": 0.5,
-   "nodes": 232356,
+   "nodes": 229951,
    "heat_W": 3.38,
    "parts_W": 3.38,
-   "hottest_C": 147.55,
-   "rise_K": 122.55,
+   "hottest_C": 146.99,
+   "rise_K": 121.99,
    "hottest": {
     "layer": "F.Cu",
     "x": 162.0,
@@ -42,133 +42,133 @@
     "near": "U7",
     "pad": "U7:8"
    },
-   "out_top_W": 1.69355,
-   "out_bottom_W": 1.68645,
+   "out_top_W": 1.69361,
+   "out_bottom_W": 1.68639,
    "sources": [
     {
      "name": "U1",
      "W": 1.6,
      "pads": 484,
-     "C": 128.5,
-     "hottest_C": 138.18
+     "C": 128.26,
+     "hottest_C": 137.46
     },
     {
      "name": "U2",
      "W": 0.35,
      "pads": 200,
-     "C": 114.55,
-     "hottest_C": 123.97
+     "C": 114.75,
+     "hottest_C": 124.4
     },
     {
      "name": "U4",
      "W": 0.15,
      "pads": 49,
-     "C": 104.15,
-     "hottest_C": 106.55
+     "C": 104.35,
+     "hottest_C": 106.52
     },
     {
      "name": "U6",
      "W": 0.2,
      "pads": 11,
-     "C": 126.87,
-     "hottest_C": 134.73
+     "C": 126.78,
+     "hottest_C": 134.64
     },
     {
      "name": "U7",
      "W": 0.4,
      "pads": 11,
-     "C": 134.34,
-     "hottest_C": 147.55
+     "C": 133.84,
+     "hottest_C": 146.99
     },
     {
      "name": "U8",
      "W": 0.08,
      "pads": 11,
-     "C": 129.01,
-     "hottest_C": 131.82
+     "C": 128.72,
+     "hottest_C": 131.53
     },
     {
      "name": "U9",
      "W": 0.08,
      "pads": 11,
-     "C": 125.93,
-     "hottest_C": 128.98
+     "C": 125.81,
+     "hottest_C": 128.84
     },
     {
      "name": "U10",
      "W": 0.12,
      "pads": 11,
-     "C": 125.81,
-     "hottest_C": 129.59
+     "C": 125.7,
+     "hottest_C": 129.49
     },
     {
      "name": "U11",
      "W": 0.2,
      "pads": 11,
-     "C": 126.11,
-     "hottest_C": 134.06
+     "C": 125.98,
+     "hottest_C": 133.96
     },
     {
      "name": "U12",
      "W": 0.1,
      "pads": 11,
-     "C": 124.83,
-     "hottest_C": 128.76
+     "C": 124.77,
+     "hottest_C": 128.69
     },
     {
      "name": "U13",
      "W": 0.1,
      "pads": 12,
-     "C": 125.33,
-     "hottest_C": 127.46
+     "C": 125.25,
+     "hottest_C": 127.39
     }
    ],
    "parts": [
     {
      "ref": "U7",
-     "C": 147.55
+     "C": 146.99
     },
     {
      "ref": "U1",
-     "C": 138.18
+     "C": 137.46
     },
     {
      "ref": "U6",
-     "C": 134.73
+     "C": 134.64
     },
     {
      "ref": "U11",
-     "C": 134.05
+     "C": 133.95
     },
     {
      "ref": "R30",
-     "C": 132.57
+     "C": 132.28
     },
     {
      "ref": "U8",
-     "C": 131.82
+     "C": 131.53
     },
     {
      "ref": "C33",
-     "C": 131.17
-    },
-    {
-     "ref": "R32",
-     "C": 129.94
-    },
-    {
-     "ref": "R31",
-     "C": 129.72
+     "C": 130.92
     },
     {
      "ref": "U10",
-     "C": 129.59
+     "C": 129.49
+    },
+    {
+     "ref": "R32",
+     "C": 129.47
+    },
+    {
+     "ref": "C155",
+     "C": 129.23
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 145.27,
-    "moved_pct": -1.9
+    "hottest_C": 144.8,
+    "moved_pct": -1.8
    },
    "notes": [],
    "plot": "heat1_On_the_bench_at_full_load__still_air_at_25_C__no.png"
@@ -181,11 +181,11 @@
    "h_top_W_m2K": 25.0,
    "h_bottom_W_m2K": 25.0,
    "mesh_mm": 0.5,
-   "nodes": 232356,
+   "nodes": 229951,
    "heat_W": 3.38,
    "parts_W": 3.38,
-   "hottest_C": 85.94,
-   "rise_K": 60.94,
+   "hottest_C": 85.51,
+   "rise_K": 60.51,
    "hottest": {
     "layer": "F.Cu",
     "x": 162.0,
@@ -193,99 +193,99 @@
     "near": "U7",
     "pad": "U7:8"
    },
-   "out_top_W": 1.69989,
-   "out_bottom_W": 1.68011,
+   "out_top_W": 1.7001,
+   "out_bottom_W": 1.6799,
    "sources": [
     {
      "name": "U1",
      "W": 1.6,
      "pads": 484,
-     "C": 68.56,
-     "hottest_C": 76.98
+     "C": 68.35,
+     "hottest_C": 76.52
     },
     {
      "name": "U2",
      "W": 0.35,
      "pads": 200,
-     "C": 57.82,
-     "hottest_C": 66.12
+     "C": 57.91,
+     "hottest_C": 66.39
     },
     {
      "name": "U4",
      "W": 0.15,
      "pads": 49,
-     "C": 49.85,
-     "hottest_C": 51.62
+     "C": 49.92,
+     "hottest_C": 51.51
     },
     {
      "name": "U6",
      "W": 0.2,
      "pads": 11,
-     "C": 64.81,
-     "hottest_C": 72.62
+     "C": 64.82,
+     "hottest_C": 72.63
     },
     {
      "name": "U7",
      "W": 0.4,
      "pads": 11,
-     "C": 72.72,
-     "hottest_C": 85.94
+     "C": 72.36,
+     "hottest_C": 85.51
     },
     {
      "name": "U8",
      "W": 0.08,
      "pads": 11,
-     "C": 67.37,
-     "hottest_C": 70.2
+     "C": 67.27,
+     "hottest_C": 70.11
     },
     {
      "name": "U9",
      "W": 0.08,
      "pads": 11,
      "C": 64.07,
-     "hottest_C": 67.12
+     "hottest_C": 67.1
     },
     {
      "name": "U10",
      "W": 0.12,
      "pads": 11,
-     "C": 63.78,
-     "hottest_C": 67.55
+     "C": 63.79,
+     "hottest_C": 67.58
     },
     {
      "name": "U11",
      "W": 0.2,
      "pads": 11,
-     "C": 64.05,
+     "C": 64.04,
      "hottest_C": 71.97
     },
     {
      "name": "U12",
      "W": 0.1,
      "pads": 11,
-     "C": 62.84,
-     "hottest_C": 66.73
+     "C": 62.88,
+     "hottest_C": 66.76
     },
     {
      "name": "U13",
      "W": 0.1,
      "pads": 12,
-     "C": 63.35,
-     "hottest_C": 65.5
+     "C": 63.38,
+     "hottest_C": 65.54
     }
    ],
    "parts": [
     {
      "ref": "U7",
-     "C": 85.94
+     "C": 85.51
     },
     {
      "ref": "U1",
-     "C": 76.98
+     "C": 76.52
     },
     {
      "ref": "U6",
-     "C": 72.62
+     "C": 72.63
     },
     {
      "ref": "U11",
@@ -293,32 +293,32 @@
     },
     {
      "ref": "R30",
-     "C": 70.79
+     "C": 70.65
     },
     {
      "ref": "U8",
-     "C": 70.2
+     "C": 70.11
     },
     {
      "ref": "C33",
-     "C": 69.37
+     "C": 69.27
     },
     {
-     "ref": "C137",
-     "C": 68.65
+     "ref": "C155",
+     "C": 68.55
     },
     {
-     "ref": "C109",
-     "C": 68.63
+     "ref": "C117",
+     "C": 68.4
     },
     {
-     "ref": "R32",
-     "C": 68.48
+     "ref": "C100",
+     "C": 68.19
     }
    ],
    "mesh_check": {
     "mesh_mm": 1.0,
-    "hottest_C": 84.03,
+    "hottest_C": 83.66,
     "moved_pct": -3.1
    },
    "notes": [],
@@ -326,21 +326,21 @@
   }
  ],
  "heat_since": {
-  "record": "2026-12-26T01:10:05Z",
+  "record": "2027-01-01T00:57:08Z",
   "board_changed": true,
   "heat": [
    {
     "name": "On the bench at full load, still air at 25 C, no fan",
     "change": "same",
-    "was_hottest_C": 147.55,
-    "was_rise_K": 122.55,
+    "was_hottest_C": 146.99,
+    "was_rise_K": 121.99,
     "was_status": "ok"
    },
    {
     "name": "On the bench at full load, small fan, air at 25 C",
     "change": "same",
-    "was_hottest_C": 85.94,
-    "was_rise_K": 60.94,
+    "was_hottest_C": 85.51,
+    "was_rise_K": 60.51,
     "was_status": "ok"
    }
   ],

@@ -4,21 +4,21 @@
   "name": "kicad-physics",
   "version": "0.2.0"
  },
- "generated": "2026-12-26T01:44:14Z",
+ "generated": "2027-01-01T01:18:44Z",
  "board": {
   "file": "main-board.kicad_pcb",
-  "sha256": "689a39af781d344b9aa7d782700cb8f6f6d5fa51aed79119760f4286bf5955c4",
+  "sha256": "b43b932c499e6ad36c70a2535b677a7434f112b863601b85a3309d4d6809ee1e",
   "format": "20260206 (KiCad 10.0)",
   "git": {
-   "commit": "a67b08b26c3e2c4bb881518a96707a6b88e3a240",
+   "commit": "be943231b4faf62913240e1826bc97f659f95318",
    "dirty": true
   }
  },
  "sidecar": {
   "file": "main-board.physics.toml",
-  "sha256": "4a62d9acc4f73306a9f0e18acdc5f382905ad011118197c2baca843255553320"
+  "sha256": "57468cdb215c95efdc2310ac9800dc833ff38662a8b66add71da89d6567c1d20"
  },
- "command": "kicad-physics selftest main-board.kicad_pcb",
+ "command": "kicad-physics all main-board.kicad_pcb",
  "check": "selftest",
  "status": "ok",
  "selftest": {
@@ -29,7 +29,7 @@
   "notes": [],
   "status": "ok",
   "since": {
-   "record": "2026-12-25T21:22:16Z",
+   "record": "2027-01-01T00:57:08Z",
    "board_changed": true,
    "newly_split": [],
    "no_longer_split": []

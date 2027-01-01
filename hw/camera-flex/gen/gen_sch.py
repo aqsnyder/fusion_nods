@@ -65,7 +65,7 @@ OVERVIEW = [
     'straight conductors, 0.3 mm pitch, 12.0 mm wide.',
     '- Video: MIPI CSI-2, four lanes and clock, with a ground conductor on both sides of every pair.',
     '- Control: sensor clock, frame and line sync, I2C, reset and supply enable, all 1.8 V.',
-    '- Supply: four contacts for the camera\'s supply, 0.8 A.',
+    '- Supply: four contacts for the camera\'s 3.8 V. They bear 0.8 A, the camera takes 0.3 A at most.',
     '- Requirements, decisions and open questions: docs/low-light.md, docs/boards.md, hw/camera-flex/README.md.',
 ]
 ORDERING = [
@@ -87,7 +87,7 @@ def front_pages():
         'comment': COMMENT,
         'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/camera-flex_architecture.py',
         'sheets': {'Flex': 'the two tails and the conductors between them'},
         'ordering': ORDERING,
         'labels': {'J1': [None, 'Board B'],

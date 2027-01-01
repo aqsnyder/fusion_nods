@@ -18,12 +18,15 @@ the wearer's left side of the housing and connects to board A by one flat cable.
 | `padheat.py`, [record](ui-board.pads) | On the hottest day in the goggle, both lights on and held back by the program, every part stays within what its maker allows. The drivers' capacitors come nearest, *84.4* of 85 °C: see Heat below |
 | kicad-spice, [records](ui-board.spice) | Every limit met, with stand-in models: see Simulation below |
 | kicad-assembly, [drawings](assembly) | Assembly drawings, both sides, and the pick list: 51 parts, 18 part numbers |
+| kicad-review, [notes](ui-board.review.toml) | Nothing grave. 4 notes on what a reviewer should look at, each at its part |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export --fab auto` build the JLCPCB package from the commit with no failed check. One warning stays: no part has an LCSC number |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass for the whole library. No part was imported: only J2 is not in KiCad's own library, and no vendor file for its 6-way version was found |
 
 Everything here is generated: see [`gen/README.md`](gen/README.md).
 
 ## Circuit
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/ui-board_architecture.svg)
 
 - **Supply.** 2S battery (6.0-8.4 V) through a 3 A fuse. 3.4 V from board A for the logic.
 - **Drivers.** One TPS92200D1 buck per channel. It holds 99 mV across a 0.11 ohm resistor, so 0.90 A, and 0.94 A

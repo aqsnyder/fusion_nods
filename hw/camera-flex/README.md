@@ -18,6 +18,7 @@ ground plane, no parts.
 | kicad-physics, [records](camera-flex.physics) | 8 mV lost in the camera's supply at 0.3 A and 1 mV in its return. 61 °C at most in air of 60 °C. The five pairs are 101 Ω over 19 of 20 mm |
 | kicad-spice | Not needed: it carries no parts, only copper from one connector to the other |
 | kicad-assembly, [drawing](assembly) | One drawing with the contacts and where they go. No part is fitted |
+| kicad-review, [notes](camera-flex.review.toml) | Nothing grave. 3 notes on what a reviewer should look at, each at its part |
 | kicad-fab-package | `kicad-macrofab-bom` and `kicad-fab-export` build the PCBWay package from the commit with no failed check |
 | kicad-part-importer | `--check-3d` and `--verify-3d` pass. The contacts follow Hirose's drawing ([list](../lib/CHECKED.md)) |
 
@@ -25,6 +26,8 @@ Contacts are on the same face at both ends, for Hirose FH26W-39S-0.3SHW(60) on b
 board A.** The signals are listed in [`docs/boards.md`](../../docs/boards.md#b-to-a-one-flex-per-camera). Every pair has a ground
 conductor on both sides, and no pair crosses another. The nets are called `D0` to `D3` after the places on board A's plugs: which of the sensor's lanes lies on them is
 board B's choice.
+
+![Architecture: what is on it, what runs between, and where each supply comes from](architecture/camera-flex_architecture.svg)
 
 ## Bends
 

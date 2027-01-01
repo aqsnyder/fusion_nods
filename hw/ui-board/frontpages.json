@@ -20,6 +20,7 @@
     "- One 20 way flat cable to board A: 2S battery, 3.3 V, strobes, levels, arm, buttons, LED temperature.",
     "- Requirements and open questions: LL-6 and MEC, docs/low-light.md, docs/boards.md, hw/ui-board/README.md."
   ],
+  "architecture": "architecture/ui-board_architecture.py",
   "sheets": {
     "Interface and buttons": "flat cable to board A, fuse, buttons, LED temperature",
     "Illuminator drivers": "two constant-current LED channels with arm, strobe and level"

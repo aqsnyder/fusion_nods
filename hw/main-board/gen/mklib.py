@@ -37,21 +37,26 @@ def ball_key(b):
 
 
 # ---------------------------------------------------------------- symbols
-def unit(left, right, half, title=None, stacks=()):
+BALL = 5.08                              # length of a pin that carries a ball number: "AB12" is 4.9 mm wide
+
+
+def unit(left, right, half, title=None, stacks=(), length=2.54):
     """A box with pins at the left and right, one per 2.54 mm; None leaves a gap. stacks: supply pins at the
-    top and bottom: (kind, 'top'|'bottom', x, name, numbers)."""
+    top and bottom: (kind, 'top'|'bottom', x, name, numbers); the title then stands under the names of the upper
+    ones. length: of the pins at the sides. Their ends stand 2.54 mm outside `half`, whatever their length."""
     n = max(len(left), len(right))
     top = round((n - 1) / 2) * 2.54
-    y1, y0 = top + 2.54 * (2 if title else 1), top - n * 2.54
-    out = [M.rect(-half, y1, half, y0)]
+    names = 5.08 if title and any(s[1] == 'top' for s in stacks) else 0
+    y1, y0 = top + 2.54 * (2 if title else 1) + names, top - n * 2.54
+    out = [M.rect(-half - 2.54 + length, y1, half + 2.54 - length, y0)]
     if title:
-        out.append(M.text(title, 0, y1 - 1.8))
+        out.append(M.text(title, 0, y1 - names - 1.8))
     for i, p in enumerate(left):
         if p:
-            out.append(M.pin(p[2], -half - 2.54, top - i * 2.54, 0, p[0], p[1]))
+            out.append(M.pin(p[2], -half - 2.54, top - i * 2.54, 0, p[0], p[1], length=length))
     for i, p in enumerate(right):
         if p:
-            out.append(M.pin(p[2], half + 2.54, top - i * 2.54, 180, p[0], p[1]))
+            out.append(M.pin(p[2], half + 2.54, top - i * 2.54, 180, p[0], p[1], length=length))
     for kind, where, x, name, nums in stacks:
         out += M.stack(kind, x, y1 + 2.54 if where == 'top' else y0 - 2.54, 270 if where == 'top' else 90, name, nums)
     return out, y1, y0
@@ -86,7 +91,7 @@ def fpga_symbol():
         lst = [(p['name'], p['ball'], 'passive' if p['name'].startswith('REF_RES') or p['name'] == 'DDR_CAL'
                 else 'bidirectional') for p in mine]
         a, b = halves(lst)
-        units[u], y1, _ = unit(a, b, 30.48 if u in (5, 6, 7, 8) else 20.32, title)
+        units[u], y1, _ = unit(a, b, 30.48 if u in (5, 6, 7, 8) else 20.32, title, length=BALL)
     sup = {}
     for p in pins:
         if p['ball'] not in used:
@@ -95,13 +100,14 @@ def fpga_symbol():
     gnd = sup.pop('GND')
     left, right = halves(sorted(sup, key=natural))
     u = len(FPGA_UNITS) + 1
-    body = [M.rect(-25.4, 2.54 * 13, 25.4, -2.54 * 13), M.text('SUPPLIES', 0, 2.54 * 12)]
+    foot = 2.54 * (10 - 2 * (len(left) - 1) - 1)          # one row under the last pair of names
+    body = [M.rect(-27.94 + BALL, 2.54 * 13, 27.94 - BALL, foot), M.text('SUPPLIES', 0, 2.54 * 12)]
     for names, x, ang in ((left, -27.94, 0), (right, 27.94, 180)):
         for i, nm in enumerate(names):
-            body += M.stack('power_in', x, 2.54 * (10 - 2 * i), ang, nm, sorted(sup[nm], key=ball_key))
-    body += M.stack('power_in', 0, -2.54 * 14, 90, 'GND', sorted(gnd, key=ball_key))
+            body += M.stack('power_in', x, 2.54 * (10 - 2 * i), ang, nm, sorted(sup[nm], key=ball_key), BALL)
+    body += M.stack('power_in', 0, foot - 2.54, 90, 'GND', sorted(gnd, key=ball_key))
     for i, b in enumerate(nc):
-        body.append(M.pin('no_connect', 7.62 + 2.54 * i, 2.54 * 14, 270, 'NC', b))
+        body.append(M.pin('no_connect', 7.62 + 2.54 * i, 2.54 * 13 + BALL, 270, 'NC', b, length=BALL))
     units[u] = body
     return M.symbol('Ti180J484', 'U', 'fn_mcus_soc:LFBGA-484_18x18mm_Layout22x22_P0.8mm_ViaInPad',
                     'https://www.efinixinc.com/docs/titanium180-ds-v3.5.pdf',
@@ -126,12 +132,13 @@ def dram_symbol():
             right.append(('ZQ0', by['ZQ0'][0], 'passive'))
         else:
             right.append(('RESET_N', by['RESET_N'][0], 'input'))
-        units[u], y1, _ = unit(left, right, 15.24, 'CHANNEL ' + ch)
+        units[u], y1, _ = unit(left, right, 15.24, 'CHANNEL ' + ch, length=BALL)
     nc = [('DNU', b, 'no_connect') for b in by['DNU']] + [('NC', b, 'no_connect') for b in by['NC']]
     a, b = halves(nc)
-    units[3], _, _ = unit(a, b, 15.24, 'SUPPLIES, UNUSED BALLS',
+    units[3], _, _ = unit(a, b, 15.24, 'SUPPLIES, UNUSED',
                           [('power_in', 'top', -7.62, 'VDD1', by['VDD1']), ('power_in', 'top', 0, 'VDD2', by['VDD2']),
-                           ('power_in', 'top', 7.62, 'VDDQ', by['VDDQ']), ('power_in', 'bottom', 0, 'VSS', by['VSS'])])
+                           ('power_in', 'top', 7.62, 'VDDQ', by['VDDQ']), ('power_in', 'bottom', 0, 'VSS', by['VSS'])],
+                          length=BALL)
     return M.symbol('LPDDR4_x32_200ball', 'U', 'fn_memory_storage:BGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_ViaInPad',
                     'https://www.issi.com/WW/pdf/43-46LQ32256B-128M32B.pdf',
                     'LPDDR4 SDRAM, two channels of 16 bits, one rank, JEDEC 200-ball FBGA 10 x 14.5 mm. The ball map is '
@@ -182,11 +189,11 @@ def symbols():
         '6-axis motion sensor (accelerometer and gyroscope) with sensor fusion, SPI or I2C, LGA-14', 'IMU gyroscope accelerometer',
         [('CS', 12, i), ('SCL/SPC', 13, i), ('SDA/SDI', 14, 'bidirectional'), ('SDO/SA0', 1, 'bidirectional'), None,
          ('SDx', 2, i), ('SCx', 3, i)],
-        [('INT1', 4, o), ('INT2', 9, 'bidirectional'), None, ('OCS_Aux', 10, 'no_connect'), ('SDO_Aux', 11, 'no_connect')],
+        [('INT1', 4, o), ('INT2', 9, 'bidirectional'), None, ('OCS_Aux', 10, 'no_connect'), ('SDO_Aux', 11, 'no_connect')], 12.7,
         stacks=[(pi, 'top', -2.54, 'VDDIO', [5]), (pi, 'top', 2.54, 'VDD', [8]), (pi, 'bottom', 0, 'GND', [6, 7])])])
     M.write_symbols('fn_ics_general', [small(
         'LMK1C1102PW', 'Package_SO:TSSOP-8_4.4x3mm_P0.65mm', TI % 'lmk1c1102', 'Clock buffer, 1 in, 2 out, LVCMOS, 1.8 V to 3.3 V',
-        'clock buffer fanout', [('CLKIN', 1, i), ('1G', 2, i)], [('Y0', 3, o), ('Y1', 8, o)],
+        'clock buffer fanout', [('CLKIN', 1, i), ('1G', 2, i), None, None], [('Y0', 3, o), ('Y1', 8, o)],
         stacks=[(pi, 'top', 0, 'VDD', [6]), (pi, 'bottom', 0, 'GND', [4]), ('no_connect', 'bottom', 5.08, 'NC', [5]),
                 ('no_connect', 'bottom', 7.62, 'NC', [7])])])
 

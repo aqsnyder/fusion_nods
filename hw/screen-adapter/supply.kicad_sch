@@ -3022,6 +3022,29 @@
 		)
 		(uuid "4bd2e04a-cb7c-5908-a399-2e0b467a23be")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 50.8 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b0c4ce70-e987-5b06-8971-8b6e750b4c4b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 50.8 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "+5V_KIT"
 		(shape input)
 		(at 96.52 76.2 0)
@@ -3292,7 +3315,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 73.66 90)
+		(at 50.8 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3302,85 +3325,6 @@
 		(dnp no)
 		(uuid "bcf832f1-1a18-5425-97e9-2c2a038fbeeb")
 		(property "Reference" "#PWR4001"
-			(at 50.8 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 53.94 73.66 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 50.8 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6123a866-7525-55fd-a9a4-a92812f36df3")
-		)
-		(instances
-			(project "screen-adapter"
-				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4001")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 50.8 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aff57325-4d83-5355-b3e7-8b84e031319d")
-		(property "Reference" "#PWR4002"
 			(at 50.8 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -3437,12 +3381,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eccd9745-0bee-50a1-b06f-5eeea927ff61")
+			(uuid "6123a866-7525-55fd-a9a4-a92812f36df3")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4002")
+					(reference "#PWR4001")
 					(unit 1)
 				)
 			)
@@ -3943,8 +3887,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "81dc9118-2b13-5b30-86f8-77f2cafee359")
-		(property "Reference" "#PWR4003"
+		(uuid "aff57325-4d83-5355-b3e7-8b84e031319d")
+		(property "Reference" "#PWR4002"
 			(at 165.1 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4001,12 +3945,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "01e79c66-33e3-5ffc-a2f3-90d2f46aca49")
+			(uuid "eccd9745-0bee-50a1-b06f-5eeea927ff61")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4003")
+					(reference "#PWR4002")
 					(unit 1)
 				)
 			)
@@ -4125,8 +4069,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "62cf5578-9990-5b6a-acfb-cdb8fcf76e1d")
-		(property "Reference" "#PWR4004"
+		(uuid "81dc9118-2b13-5b30-86f8-77f2cafee359")
+		(property "Reference" "#PWR4003"
 			(at 200.66 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4183,12 +4127,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90700606-7e75-52dd-91b2-cdab34afd4db")
+			(uuid "01e79c66-33e3-5ffc-a2f3-90d2f46aca49")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4004")
+					(reference "#PWR4003")
 					(unit 1)
 				)
 			)
@@ -4204,8 +4148,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f7731a18-757c-5a28-bce3-40249108c8fe")
-		(property "Reference" "#PWR4005"
+		(uuid "62cf5578-9990-5b6a-acfb-cdb8fcf76e1d")
+		(property "Reference" "#PWR4004"
 			(at 213.36 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4262,12 +4206,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ade332fd-12a8-5ebd-b0ba-96f71ed91b5d")
+			(uuid "90700606-7e75-52dd-91b2-cdab34afd4db")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4005")
+					(reference "#PWR4004")
 					(unit 1)
 				)
 			)
@@ -4567,8 +4511,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "61622016-af94-5f0b-b8a7-72f27070e3d4")
-		(property "Reference" "#PWR4006"
+		(uuid "f7731a18-757c-5a28-bce3-40249108c8fe")
+		(property "Reference" "#PWR4005"
 			(at 251.46 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -4625,12 +4569,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d95929f-2c8c-5bde-a2ec-a80426241be3")
+			(uuid "ade332fd-12a8-5ebd-b0ba-96f71ed91b5d")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4006")
+					(reference "#PWR4005")
 					(unit 1)
 				)
 			)
@@ -4933,8 +4877,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a7cb9580-44e8-5a2c-9cb0-27970cd06a87")
-		(property "Reference" "#PWR4007"
+		(uuid "61622016-af94-5f0b-b8a7-72f27070e3d4")
+		(property "Reference" "#PWR4006"
 			(at 317.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -4990,12 +4934,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb56b3b5-9fcd-5ed5-b4b3-647c633e6912")
+			(uuid "2d95929f-2c8c-5bde-a2ec-a80426241be3")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4007")
+					(reference "#PWR4006")
 					(unit 1)
 				)
 			)
@@ -5011,8 +4955,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1926e369-c96e-5c9e-b2df-3a1c71361ba8")
-		(property "Reference" "#PWR4008"
+		(uuid "a7cb9580-44e8-5a2c-9cb0-27970cd06a87")
+		(property "Reference" "#PWR4007"
 			(at 350.52 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -5069,12 +5013,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bcef688e-e01a-5ca1-8310-6ac3c8210ad0")
+			(uuid "eb56b3b5-9fcd-5ed5-b4b3-647c633e6912")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4008")
+					(reference "#PWR4007")
 					(unit 1)
 				)
 			)
@@ -5193,8 +5137,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "231abe3d-4234-52da-9858-5fa0e27d3d81")
-		(property "Reference" "#PWR4009"
+		(uuid "1926e369-c96e-5c9e-b2df-3a1c71361ba8")
+		(property "Reference" "#PWR4008"
 			(at 358.14 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -5251,12 +5195,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6b141d8-dc30-5cd7-a309-fa29c077e9d2")
+			(uuid "bcef688e-e01a-5ca1-8310-6ac3c8210ad0")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4009")
+					(reference "#PWR4008")
 					(unit 1)
 				)
 			)
@@ -5384,8 +5328,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "98bd02e1-9d56-5fd5-8d6e-6ff5ff848de8")
-		(property "Reference" "#PWR4010"
+		(uuid "231abe3d-4234-52da-9858-5fa0e27d3d81")
+		(property "Reference" "#PWR4009"
 			(at 45.72 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5441,12 +5385,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a4c6332b-8139-5c56-8dca-decbdc1b693b")
+			(uuid "d6b141d8-dc30-5cd7-a309-fa29c077e9d2")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4010")
+					(reference "#PWR4009")
 					(unit 1)
 				)
 			)
@@ -5565,8 +5509,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3591b9d7-67de-589f-8cdb-40ae6ee75622")
-		(property "Reference" "#PWR4011"
+		(uuid "98bd02e1-9d56-5fd5-8d6e-6ff5ff848de8")
+		(property "Reference" "#PWR4010"
 			(at 60.96 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -5623,12 +5567,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d702b38-0d68-5146-bdec-24b55ea02343")
+			(uuid "a4c6332b-8139-5c56-8dca-decbdc1b693b")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4011")
+					(reference "#PWR4010")
 					(unit 1)
 				)
 			)
@@ -5644,8 +5588,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "21072ab8-843e-5834-98c5-0228ce0710c3")
-		(property "Reference" "#PWR4012"
+		(uuid "3591b9d7-67de-589f-8cdb-40ae6ee75622")
+		(property "Reference" "#PWR4011"
 			(at 86.36 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -5702,12 +5646,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1531baf3-d912-510f-8db8-53a0827e1e6b")
+			(uuid "2d702b38-0d68-5146-bdec-24b55ea02343")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4012")
+					(reference "#PWR4011")
 					(unit 1)
 				)
 			)
@@ -5723,8 +5667,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "edcf9d24-85fc-5dee-989e-b98eb054f4a6")
-		(property "Reference" "#PWR4013"
+		(uuid "21072ab8-843e-5834-98c5-0228ce0710c3")
+		(property "Reference" "#PWR4012"
 			(at 142.24 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5780,12 +5724,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "11bdaade-8acc-575b-b98f-af26df48df8c")
+			(uuid "1531baf3-d912-510f-8db8-53a0827e1e6b")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4013")
+					(reference "#PWR4012")
 					(unit 1)
 				)
 			)
@@ -5904,8 +5848,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8510193d-09d8-5cec-8389-e6f6adffe66b")
-		(property "Reference" "#PWR4014"
+		(uuid "edcf9d24-85fc-5dee-989e-b98eb054f4a6")
+		(property "Reference" "#PWR4013"
 			(at 111.76 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -5962,12 +5906,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9073802f-25db-5ce5-9fc5-0a0b55d8bbc4")
+			(uuid "11bdaade-8acc-575b-b98f-af26df48df8c")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4014")
+					(reference "#PWR4013")
 					(unit 1)
 				)
 			)
@@ -6348,8 +6292,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a40fbc14-1cc8-557c-9b69-0fb4d9dfafb7")
-		(property "Reference" "#PWR4015"
+		(uuid "8510193d-09d8-5cec-8389-e6f6adffe66b")
+		(property "Reference" "#PWR4014"
 			(at 218.44 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -6406,12 +6350,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e98ad81b-3a37-5774-a1f9-fa3293238223")
+			(uuid "9073802f-25db-5ce5-9fc5-0a0b55d8bbc4")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4015")
+					(reference "#PWR4014")
 					(unit 1)
 				)
 			)
@@ -6583,8 +6527,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7ff846fd-8a2e-5bab-90f1-4de97c687682")
-		(property "Reference" "#PWR4016"
+		(uuid "a40fbc14-1cc8-557c-9b69-0fb4d9dfafb7")
+		(property "Reference" "#PWR4015"
 			(at 266.7 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -6641,12 +6585,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c0cdadc-6321-56ca-a489-03d29a3e2aa2")
+			(uuid "e98ad81b-3a37-5774-a1f9-fa3293238223")
 		)
 		(instances
 			(project "screen-adapter"
 				(path "/1ce4ebce-71d2-487d-9faf-452668e687eb/92edc1d9-b500-5eed-9e65-86b285a1907c"
-					(reference "#PWR4016")
+					(reference "#PWR4015")
 					(unit 1)
 				)
 			)

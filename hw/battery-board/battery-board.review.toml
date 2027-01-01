@@ -1,0 +1,33 @@
+# What a reviewer of this board should look at. kicad-review shows each note at its part. The same points stand in README.md, "Before ordering" and "Checks on the real copper".
+
+[[finding]]
+title = "U1 needs its soft pad"
+severity = "med"
+tag = "Heat"
+summary = "Charging at 1.5 A without the pad brings U1 to 120 C by our simulation, where it lowers the current itself. With the pad to the tray it is 62 C, on the hottest day 76 C."
+action = "Keep the lower side bare under U1, and fit the pad before the pack is charged at full current."
+refs = ["U1"]
+
+[[finding]]
+title = "Four open vias under U2's paste"
+severity = "low"
+tag = "Fab"
+summary = "They are 0.2 mm wide and tented on both sides. TI recommends filled, plugged or tented vias there."
+action = "Look at the first boards under X-ray, and have them plugged if solder has run away."
+refs = ["U2"]
+
+[[finding]]
+title = "TH1 and TH2 are fitted by hand"
+severity = "low"
+tag = "Assembly"
+summary = "Both thermistors stand on leads that reach to the cells. The assembly house leaves them out."
+action = "Solder them after the boards are back, before the cells are welded in."
+refs = ["TH1", "TH2"]
+
+[[finding]]
+title = "Write the gauge's settings before the cells are soldered"
+severity = "med"
+tag = "Bring-up"
+summary = "As TI delivers U2 it doesn't fit this pack, and a new board gives no output until it has its settings. They stand in gauge/ and go by R24."
+action = "Follow First power-up in README.md: a supply of 8.0 V, limited to 0.2 A, stands in for the cells until gauge.py show names no fault."
+refs = ["U2", "R24"]

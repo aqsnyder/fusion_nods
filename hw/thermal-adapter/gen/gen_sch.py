@@ -334,7 +334,7 @@ def power_sheet(page):
     le = g.horiz('L1', 126, sw[1], fields='above')
     g.w(le, (154, sw[1]))
     g.rail('+3V3', (154, sw[1]))
-    fbn = g.shunt('R7', 133, sw[1], gnd=False)
+    fbn = g.shunt('R7', 133, sw[1], gnd=False, fields='left')
     g.w(fbn, (133, fbn[1] + 0.5))
     g.gnd(g.vert('R8', 133, fbn[1] + 0.5))
     ce = g.shunt('C6', 137, sw[1], gnd=False)
@@ -363,7 +363,7 @@ def power_sheet(page):
     le = g.horiz('R10', b[0] + 1, b[1], fields='above')
     g.w(le, (le[0] + 2, le[1]))
     g.gl('HOST_PWR_EN', (le[0] + 2, le[1]), 'right', 'input')
-    EN = 68
+    EN = 69                                              # clear of C10's ground symbol
     u2 = g.put('U2', 58, 64)
     vin, ct, on, vout, qod = (g.pin(u2, k) for k in ('VIN', 'CT', 'ON', 'VOUT', 'QOD'))
     g.w(c, (c[0], EN))
@@ -386,8 +386,8 @@ def power_sheet(page):
     g.w(g.pin(j3, '2'), (76, vout[1] - 4), (76, vout[1]))
     g.w(g.pin(j4, '2'), (78, vout[1]))
     le = g.horiz('FB1', 78, vout[1], fields='above')
-    g.w(le, (98, vout[1]))
-    g.gl('+3V3_BOSON', (98, vout[1]), 'right', 'output')
+    g.w(le, (96.5, vout[1]))
+    g.gl('+3V3_BOSON', (96.5, vout[1]), 'right', 'output')
     g.shunt('C11', 84, vout[1])
     g.shunt('C12', 88, vout[1])
     g.flag((91, vout[1]))
@@ -415,8 +415,8 @@ def power_sheet(page):
             'core off means buffers off')
     u3 = g.put('U3', 126, 65)
     vin, en, out = g.pin(u3, 'IN'), g.pin(u3, 'EN'), g.pin(u3, 'OUT')
-    g.w((110, vin[1]), vin)
-    g.gl('+3V3_CORE', (110, vin[1]), 'left', 'input')
+    g.w((112, vin[1]), vin)
+    g.gl('+3V3_CORE', (112, vin[1]), 'left', 'input')
     g.shunt('C13', 117, vin[1])
     g.w(en, (121, en[1]), (121, vin[1]))
     g.gnd(g.pin(u3, 'GND'))
@@ -504,7 +504,7 @@ def front_pages(pages):
         'comment': COMMENT,
         'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/thermal-adapter_architecture.py',
         'sheets': {'Power': 'USB-C, 5 V source select, eFuse, 3.3 V buck, core switch, 1.8 V rail',
                    'Boson core': 'core connector, decoupling, reset driver, EXT_SYNC transceiver',
                    'Buffers and host': '1.8 V buffers, series termination, Samtec QTE to the Ti180 kit'},

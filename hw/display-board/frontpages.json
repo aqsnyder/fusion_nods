@@ -21,6 +21,7 @@
     "- When the battery plug or the pod cable is pulled, the board's own energy store brings the screen down in the same order.",
     "- Requirements: DSP, PWR-3, MEC. Notes: hw/display-board/README.md."
   ],
+  "architecture": "architecture/display-board_architecture.py",
   "sheets": {
     "Cable and sequencing": "pod cable, power-up order, reset gate, I2C isolation",
     "Shutdown": "energy store and the order of the supplies when a plug is pulled",

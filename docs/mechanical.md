@@ -65,7 +65,7 @@ part looks as it does. The low-light lens still has its maker's sizes, not measu
 | Check on v0.15 | Result |
 |---|---|
 | Overlaps between solids, at 58, 64 and 72 mm, flaps open to closed | None |
-| All five KiCad boards against every part around them | 514 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
+| All five KiCad boards against every part around them | 517 components, none touches a part it shouldn't ([the closest](#mcad-and-ecad-stay-in-step)) |
 | Thinnest walls | 0.40 mm under the spot light's wire groove, 0.42 mm or more at some low lands and thin edges, 0.5 mm or more everywhere else |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together step by step, a straight driver at every screw | Every part gets in, and all three covers come off again with the pods in place |
@@ -519,7 +519,7 @@ Onshape assembly. On v0.15:
 
 | Board | Components checked | Closest to a part it must not touch |
 |---|---|---|
-| A, main | 235 | 0.18 mm, two capacitors to the battery's wires; 0.30 mm, USB-C socket to the bottom cover |
+| A, main | 238 | 0.18 mm, two capacitors to the battery's wires; 0.30 mm, USB-C socket to the bottom cover |
 | B, camera sensor | 70 | More than 0.5 mm |
 | D, screen | 94 | Capacitors to the pod cable, which bends |
 | E, battery | 64 | 0.13 mm, the socket's plug to the battery's wires; 0.32 mm, USB-C socket to the tray |

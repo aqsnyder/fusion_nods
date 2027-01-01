@@ -18,7 +18,7 @@ Placeholder models: F1 (0451005.MRL): fuse, cells and wires: 40 mohm and 400 nH;
 | Short circuit | highest at `/Cells and protection/+FUSED` from 0.00035 s | 17.4 V | at most 24 | same | ✓ |
 | Short circuit | highest at `+PACK` from 0.00058 s | 10.5 pV | at most 0.1 | same | ✓ |
 
-Nothing has moved since the record of 2026-12-26 01:40 UTC (the schematic changed since).
+Nothing has moved since the record of 2026-12-26 13:20 UTC (the schematic changed since).
 
 ## Short circuit
 
@@ -74,14 +74,14 @@ A transient run from 0 to 600 µs.
 |  |  |
 |---|---|
 | Schematic | `battery-board.kicad_sch` and 5 sheet files |
-| Schematic checksum (SHA-256, all sheets) | `af00d5f78c78fd90…` |
-| Schematic commit | `1fa86563bc9d`, plus uncommitted changes |
+| Schematic checksum (SHA-256, all sheets) | `f5c164ba470b423b…` |
+| Schematic commit | `e101e679bb22` |
 | Sidecar | `battery-board.spice.toml` |
 | Models checksum | `508355bba8f1b426…` |
 | Simulator | ngspice 44.2 |
 | Netlist from | kicad-cli 10.0.9 |
 | Tool | kicad-spice 0.1.0.dev0 |
-| Run at | 2026-12-26 13:20 UTC |
+| Run at | 2027-01-01 00:16 UTC |
 | Command | `kicad-spice run battery-board.kicad_sch` |
 
 Each run's deck is in `inputs/`: run `ngspice -b <deck>.cir` inside `inputs/` to repeat it without this tool (the `.spiceinit` there sets the PSpice mode).

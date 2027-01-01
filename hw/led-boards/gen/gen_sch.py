@@ -41,7 +41,7 @@ def light_sheet(page):
         for ref, mark, net, far in wires:
             g.add(ref, 'Connector_Generic:Conn_01x01', far, WIRE, in_bom=False)
         y = 27
-        d = g.put(led, x0 + 21.5, y, 180, ref_at=(m(x0 + 20), m(y - 4)), val_at=(m(x0 + 20), m(y - 3)))
+        d = g.put(led, x0 + 21.5, y, 180, ref_at=(m(x0 + 20), m(y + 2.5)), val_at=(m(x0 + 20), m(y + 3.5)))
         pad = g.pin(d, '3')                                     # the middle pad is the anode as well
         side = 1 if pad[1] > y else -1
         g.w(pad, (pad[0], pad[1] + side))
@@ -87,8 +87,8 @@ OVERVIEW = [
     'The three infrared lights of the goggle: two flood boards behind sapphire windows on the chin and one spot board behind '
     'a 10 mm lens. One LED each, on a small aluminium core board that carries its heat into the housing.',
     '- Flood: two SFH 4715B in series, no lens, 80 degree beam. Spot: one, 18.5 degrees with the Carclo 10412 lens.',
-    '- 0.90 A each from board F, strobed with the cameras\' exposure.',
-    '- One 10 k thermistor on the left flood board tells board F when to turn the light down.',
+    '- 0.90 A each from board F, dimmed by pulses in step with the cameras\' pictures.',
+    '- One 10 k thermistor on the left flood board tells the microcontroller when to turn the light down.',
     '- Requirements, decisions and open questions: docs/low-light.md, hw/led-boards/README.md.',
 ]
 ORDERING = [
@@ -109,7 +109,7 @@ def front_pages():
         'comment': COMMENT,
         'status': 'DRAFT',
         'views': [['TOP VIEW', 'top'], ['BOTTOM VIEW', 'bottom']],
-        'overview': OVERVIEW,
+        'overview': OVERVIEW, 'architecture': 'architecture/led-boards_architecture.py',
         'sheets': {'Lights': 'two flood boards, one spot board and their wires'},
         'ordering': ORDERING,
         'labels': labels,

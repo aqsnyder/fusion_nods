@@ -8528,25 +8528,25 @@
 		(dnp no)
 		(uuid "7d9bc5f8-500e-553f-bb82-ee097f395b50")
 		(property "Reference" "U20"
-			(at 358.14 87.46 0)
+			(at 352.552 87.376 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Value" "TS3USB30E"
-			(at 358.14 89.76 0)
+			(at 352.552 89.662 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right top)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm"
