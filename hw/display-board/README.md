@@ -43,7 +43,8 @@ Everything here is generated: see [`gen/README.md`](gen/README.md).
   without firmware, for the battery plug, for the pod cable and for a 5 V that board A switches off too early.
 - **I2C** passes through Q1 and Q2 only while the screen has its 1.8 V, so board A may keep its pull-ups on.
 - **Warmth and damp.** U11 (Sensirion SHT40, [data sheet](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf)) hangs on the screen's two I2C wires and has power while the screen has its 1.8 V. It stands at the
-  edge, 25 mm from the switching converters, and tells the firmware [how warm the screen is](#heat) (D-134) and how damp the pod (D-135).
+  edge, 25 mm from the switching converters, and tells the firmware [how warm the screen is](#heat) (D-134) and how damp the pod (D-135). On its top is a hole, and its
+  maker wants [no washing, no coating and no solvent](https://sensirion.com/media/documents/6D95AA80/6840311F/HT_Handling_Instructions_SHTxx.pdf) near it. So polyimide tape covers it until the [silicone in the pod](../../docs/mechanical.md#glue-sealant-and-grease) has set.
 - **DSI.** Two ports of four lanes and a clock, straight through, no crossings.
 
 ## The screen's tail (J2, JAE FF0881SA1, 81 way, 0.2 mm)

@@ -101,7 +101,7 @@ Texas Instruments,SN74LVC1G17DCKR,74LVC1G17,SOT-353_SC-70-5,D screen: U6,2,3,Dig
 Texas Instruments,LM27761DSGR,LM27761,Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,D screen: U7,2,3,DigiKey,296-44379-1-ND,2.0400,6.12,"91,931","Active, 26 weeks lead time",2026-12-23,,
 Texas Instruments,TPS3808EG01DBVR,TPS3808EG01,SOT-23-6,"D screen: U8, U9",4,5,DigiKey,296-TPS3808EG01DBVRCT-ND,1.9600,9.80,"12,536","Active, 26 weeks lead time",2026-12-23,,
 Texas Instruments,TPS259472ARPWR,TPS259472A,Texas_RPW0010A_VQFN-HR-10_2x2mm,D screen: U10,2,3,DigiKey,296-TPS259472ARPWRCT-ND,1.9500,5.85,"36,090","Active, 26 weeks lead time",2027-01-01,"Substitute: TPS259472LRPWR: the same chip, but after a fault it stays off until the 5 V have been away. LM73100RPWR sits on the same pads if solder joins its pins 2, 3 and 4, but it has no limit",
-Sensirion,SHT40-AD1B-R2,SHT40,DFN-4,D screen: U11,2,3,DigiKey,1649-SHT40-AD1B-R2CT-ND,1.9400,5.82,"97,386","Active, 8 weeks lead time",2027-01-01,,
+Sensirion,SHT40-AD1B-R2,SHT40,DFN-4,D screen: U11,2,3,DigiKey,1649-SHT40-AD1B-R2CT-ND,1.9400,5.82,"97,386","Active, 8 weeks lead time",2027-01-01,"Substitute: SHT40-AD1P-R2: the same with a cover over its hole, which is pulled off when the pod is closed for good. 5,441 at DigiKey, $2.74 on 2027-01-01",
 Murata,GRM188Z71E225KE43D,2u2 25V,0603,E battery: C22,1,10,LCSC,C415535,0.0601,0.60,"12,670",In production,2026-12-23,,
 Littelfuse,SMF10A,SMF10A,D_SMF,"E battery: D1, D2",2,3,DigiKey,,0.5200,1.56,31,Active,2026-12-23,,
 Wurth Elektronik,150060RS75000,red,0603,E battery: D3,1,2,DigiKey,732-4978-1-ND,0.1500,0.30,"223,518","Active, 16 weeks lead time",2026-12-23,,

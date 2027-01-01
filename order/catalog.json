@@ -1052,7 +1052,8 @@
     "100": 1.418
    },
    "stock": "97,386",
-   "lifecycle": "Active, 8 weeks lead time"
+   "lifecycle": "Active, 8 weeks lead time",
+   "substitute": "SHT40-AD1P-R2: the same with a cover over its hole, which is pulled off when the pod is closed for good. 5,441 at DigiKey, $2.74 on 2027-01-01"
   },
   "ERJ-2RKF3321X": {
    "checked": true,

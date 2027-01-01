@@ -24,7 +24,7 @@ no_substitution = ["20682-030E-02", "FF0881SA1", "LM3880MF-1AB/NOPB", "TPS62A01A
 "TPS259472ARPWR" = "The 2A of its family: lets no current back within a microsecond, holds the output at 5.7 V, and starts again by itself. The others differ in that."
 "T520A107M006ATE045" = "Five of them feed the board while it switches the screen off after a pulled cable. 100 uF and 45 mOhm at -40 C too, 1.8 mm high at most: no ceramic and none taller instead."
 "GRM1555C1E103JE01D" = "C0G. It sets the time between two of the screen's supplies, and how fast the store fills."
-"SHT40-AD1B-R2" = "The version that answers at I2C address 0x44, without a lid over its opening."
+"SHT40-AD1B-R2" = "The version that answers at I2C address 0x44. The hole on its top has to stay open and clean: see the assembly notes."
 
 [bom.dnp_why]
 TP = "Test point: bare pad"
@@ -35,4 +35,5 @@ fab = [
 ]
 assembly = [
   "Solder paste stencil: 0.10 mm, not thicker, because the pads of J2 are 0.18 mm wide.",
+  "U11 (sensor for damp) has a hole on its top. No-clean paste, and no washing, coating or solvent once it is fitted. No hard blast of air into the hole. Three reflows at most, no hand soldering.",
 ]

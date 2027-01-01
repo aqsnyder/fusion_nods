@@ -110,7 +110,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "ed6bedd8aeb03b27"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/requirements.md#Mechanical": {
    "on": "2027-01-01",
@@ -136,7 +136,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "ed6bedd8aeb03b27"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/power.md": {
    "on": "2027-01-01",
@@ -262,7 +262,7 @@
   },
   "hw/display-board/README.md": {
    "on": "2027-01-01",
-   "version": "05619d13d4ef1f42"
+   "version": "d05f0bda20f5d77b"
   },
   "hw/led-boards/README.md": {
    "on": "2027-01-01",
@@ -410,7 +410,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "ed6bedd8aeb03b27"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/picture-path.md": {
    "on": "2027-01-01",
@@ -460,7 +460,7 @@
  "12": {
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "ed6bedd8aeb03b27"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/power.md": {
    "on": "2027-01-01",
@@ -486,7 +486,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "ed6bedd8aeb03b27"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/roadmap.md": {
    "on": "2027-01-01",
@@ -536,7 +536,7 @@
   },
   "docs/open-questions.md#Mechanical and optical": {
    "on": "2027-01-01",
-   "version": "2dabb5e93eb6b719"
+   "version": "f4be59d731c6b65d"
   },
   "docs/part-forecast.md": {
    "on": "2027-01-01",
@@ -608,7 +608,7 @@
   },
   "docs/open-questions.md": {
    "on": "2027-01-01",
-   "version": "f051c72cac8979f7"
+   "version": "4584a33565d28da9"
   },
   "docs/roadmap.md": {
    "on": "2027-01-01",
@@ -649,7 +649,7 @@
   },
   "docs/mechanical.md": {
    "on": "2027-01-01",
-   "version": "ed6bedd8aeb03b27"
+   "version": "70ce9cb3d6ba33a2"
   },
   "docs/processing.md": {
    "on": "2027-01-01",

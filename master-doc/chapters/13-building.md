@@ -161,7 +161,7 @@ Nobody wears such a pack before one like it has been made to fail in a trial ([c
 
 ## What glues, seals and greases it
 
-Chosen from the makers' data sheets, not tried yet. Bonded parts lie for a week before they go in: what silicone gives off while it hardens would settle on the lenses. A bag of drying agent is closed in with every room, because damp goes through the rubber ([chapter 8](#c-08)).
+Chosen from the makers' data sheets, not tried yet. Bonded parts lie for a week before they go in: what silicone gives off while it hardens would settle on the lenses. It would spoil the sensor for damp behind each screen too, which stays under tape until then. A bag of drying agent is closed in with every room, because damp goes through the rubber ([chapter 8](#c-08)).
 
 {{ page_table("docs/mechanical.md", "Glue, sealant and grease", cls="tight snug glues") }}
 
@@ -181,7 +181,7 @@ Each board is powered alone first, with a limited current and without what it fe
 
 ## Ordering the electronics
 
-The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the two adapters for the bench, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Price, stock and state of every part were read on 23 December 2026. [Chapter 14](#c-14) says which parts are hard to get and which were swapped.
+The parts of all boards are added up in one order sheet: {{ repo.rows("order/parts.csv") | length }} different parts for one goggle and the two adapters for the bench, with spares, and one list of the bare boards. It is computed from the schematics, so it changes with them. Price, stock and state of each part were read between 23 December 2026 and 1 January 2027. [Chapter 14](#c-14) says which parts are hard to get and which were swapped.
 
 Every board has an architecture drawing, an assembly drawing for each side ([appendix G](#c-G)) and a pick list. On 31 December 2026 every sheet, every layout and every chip's pins were gone through once more, and no circuit was wrong. A fab package was built from each board as a trial, and every check of it passed.
 

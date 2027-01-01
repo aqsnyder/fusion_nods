@@ -188,7 +188,7 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
 
 1. The screen stands on its head: its tail leaves at the top. The electronics turn the picture back.
 2. Lead the tail down behind the carrier, up again behind board D and over the board's upper edge, and plug it in from above; it has to lie with its contacts towards the board.
-3. Plug in the pod cable before the cover goes on. The cable leaves through the cover's opening.
+3. Plug in the pod cable before the cover goes on. The cable leaves through the cover's opening. Last of all the tape comes off the sensor for damp on board D ([why](#glue-sealant-and-grease)).
 4. Turn the lens cell in from the eye's side with grease on its O-ring. The set screw on its nylon pellet comes last.
 
 **The head unit.**
@@ -231,6 +231,8 @@ Chosen from the makers' data sheets on 2026-12-25 (D-115). None of it has been t
 - **Two threads are turned by hand all the time:** those of the eyepieces and of the charging cap. Bare aluminium [seizes on itself](https://machining-custom.com/blog/hard-anodizing-helicoid-threads.html) there, grease or not, so both sides are
   hard anodised (D-128). Before any lens goes in, turn each lens cell in and out of its pod *a hundred times* with grease. No dark dust, no rough place: then it is good.
 - **Bonded parts lie for a week, the last day in a warm place, before they go in.** What silicone gives off while it cures would settle on the lenses.
+- **The sensor for damp on board D has a hole on its top** (U11, D-144). Solvents can [shift what it reads, or ruin it](https://sensirion.com/media/documents/6D95AA80/6840311F/HT_Handling_Instructions_SHTxx.pdf), and DOWSIL 3145 gives off [methanol](https://www.farnell.com/datasheets/2673986.pdf) while it cures.
+  So a piece of polyimide tape, 4 x 4 mm, covers it from the day on which the board arrives until the pod is closed for good. No alcohol, no varnish, no washing beside it, and its solderer has to know that too.
 - **No glue on the plastic lenses of an eyepiece.** Heat makes them grow more than the metal round them, and pressure on them shows in polarised light. Only the glass in front of them is sealed, at its rim.
 - **The wires of the pod cables are the weak place.** Wires this thin mostly have [a jacket of PFA](https://www.digikey.com/en/products/detail/alpha-wire/9440-WH033/6003381), and nothing sticks to PFA unless it is [etched](https://wiringharnessnews.com/?p=2486). I-PEX doesn't say what theirs is made of. If it is PFA, the filling only
   lies against the wires, and slows water down more than it stops it.
