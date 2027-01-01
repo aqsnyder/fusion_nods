@@ -44,21 +44,21 @@ part looks as it does. The low-light lens still has its maker's sizes, not measu
 |---|---|
 | Sensor housing | One piece of 6061. Two camera bays, the thermal core's square bay and lens bore and the main board's bay, so everything that must stay aligned is cut in one part |
 | Pod carrier | 7075. A hollow bar on the housing's top with lugs behind it for the eye-spacing pins. Two dowel pins set it square to the cameras. Four titanium screws from above hold it: two M3 behind, where [a fall](toughness.md#what-gives-in-a-fall) pulls hardest, and two M2.5 in front |
-| Mount bridge | 7075. It carries the mount shoe forward and up, its middle 99 mm ahead of the eyes and 50 mm above them. Its neck and head are hollow: the battery socket sits in the head, its wires run down the neck |
+| Mount bridge | 7075. It carries the mount shoe forward and up, its middle 99 mm ahead of the eyes and 50 mm above them. Its neck and head are hollow: the battery socket sits in the head, its wires run down the neck. Its foot leans on a low ridge of the housing, for a [fall onto the shoe](toughness.md#what-gives-in-a-fall) (D-147) |
 | Camera module, two alike | Board B screwed to the rear of a machined cell, the M16 lens threaded into its front. Focused at 12 m and squared on the bench as one unit (MEC-6), then slid into the housing from behind and held by one nut from the front. Its sapphire window sits in a cap of its own |
 | Thermal core | Slides in from behind. An O-ring closes round its lens, behind the germanium window. Two pillars on the rear cover press on the lower half of its rear face through soft pads, 1 mm thick in 0.7 mm of room, and carry its heat out; the flex to board A plugs into the upper half |
 | Display pod, two alike | Machined body and cover. The screen sits on a carrier, in heat paste. The three lenses sit in a cell that turns in an M37 x 0.75 thread to focus, with an O-ring behind it. The soft eyecup is the ring for the fingers, and its lip [keeps sand out](toughness.md#in-dust-and-sand) of the thread (D-138). A set screw on rubber and a nylon pellet gives the slide its drag |
-| Covers | Rear, bottom and pods 1.2 mm, buttons 1.8 mm. Each plugs into its opening with a rim that carries an O-ring; the screws stand outside the ring |
+| Covers | Rear, bottom and pods 1.2 mm, thinner between their ribs, buttons 1.8 mm. Each plugs into its opening with a rim that carries an O-ring; the screws stand outside the ring |
 | Lens flaps | Nylon, one before each camera: the right one with a 1.5 mm hole for [iron sights](aiming.md#iron-sights-and-the-flaps), the left one with a [near lens](low-light.md#close-work) for hands and maps (D-83). Either fits either side. They turn on shoulder screws, a spring holds them where they are put, and open they lie flat over the housing's front |
 | Battery pack | Tray and lid milled from 6061, bent along the helmet. Four 21700 cells, each in a sleeve of mica paper, board E, a USB-C socket under a screw cap, a valve that lets air out, and two plates that fly off when [a cell fails](power.md#if-a-cell-fails). Hook and loop holds it on the helmet |
 | Helmet mount | Wilcox G24 on an Ops-Core FAST SF, size L (D-27), through a bought dovetail shoe on the bridge |
 
 | Result | |
 |---|---|
-| Head-unit mass, every modelled part | *450 g with the battery plug in it, 438 g without* |
-| With coating, adhesive, solder and grease | *450 to 460 g* (MEC-1) |
-| Balance point | *66 mm ahead of the eyes and 4 mm above them, 2 mm ahead of the mount's hinge* (MEC-3) |
-| Pull on the neck | *450 g at 66 mm: about a fifth less than an [AN/PVS-31A](pvs-31a.md)* |
+| Head-unit mass, every modelled part | *440 g with the battery plug in it, 428 g without* |
+| With glue, solder and grease | *about 442 g* (MEC-1) |
+| Balance point | *66 mm ahead of the eyes and 5 mm above them, 2 mm ahead of the mount's hinge* (MEC-3) |
+| Pull on the neck | *440 g at 66 mm: nearly a quarter less than an [AN/PVS-31A](pvs-31a.md)* |
 | Size at 64 mm eye spacing | 110 mm wide, 115 mm long, 84 mm high with the shoe. The camera windows stand 92 mm, the thermal window 104 mm and the front of the shoe 125 mm ahead of the eyes |
 | Battery pack with its plug | *437 g*, 108 mm wide, 108 mm high, 37 mm deep |
 
@@ -69,7 +69,7 @@ part looks as it does. The low-light lens still has its maker's sizes, not measu
 | Thinnest walls | 0.40 mm under the spot light's wire groove, 0.42 mm or more at some low lands and thin edges, 0.5 mm or more everywhere else |
 | Ways in for water wider than 0.6 mm (MEC-5) | None into the housing, a pod or the battery pack |
 | Putting it together step by step, a straight driver at every screw | Every part gets in, and all three covers come off again with the pods in place |
-| Cutters of real length at every face of the 25 metal parts | They get everywhere but to 17 small spots, and none of these is in another part's way ([more](#can-a-cutter-get-everywhere)) |
+| Cutters of real length at every face of the 25 metal parts | They get everywhere but to 14 small spots, and none of these is in another part's way ([more](#can-a-cutter-get-everywhere)) |
 | 20 m of water, an aircraft's hold, knocks at the mount | [Every part holds](toughness.md#strength), the battery case with the least to spare, 2.6 times, and so does [every screw](#how-tight-is-each-screw-turned) |
 
 ## The shape
@@ -92,7 +92,7 @@ sacrifice function for form" (D-63). So an edge was only rounded where that also
 - **The parts inside are boxes.** The main board, 92 x 24 mm, goes in through the bottom, the thermal core is 21 mm square and the camera boards 23 mm. A round housing would be larger.
 - **Seals and windows need flat faces.** The cover screws stand outside the O-rings, in the corners, so the corners have to be there.
 - **A vise needs two flat sides.** Round ones need a fixture of their own for every set-up.
-- **There is little left to take away.** The walls are already about 1.2 mm. Rounding every outer edge saved 4 g.
+- **There is little left to take away.** Most walls are 0.9 to 1.2 mm thick. Rounding every outer edge saved 4 g, and [10 g](#where-the-last-10-g-came-off) came off inside.
 
 ## On the helmet
 
@@ -125,7 +125,7 @@ of medium size. Helmet and mount are known to 2 or 3 mm. A [goggle to print and 
 ![Flipped up, seen from the wearer's right](assets/img/exploded/worn-up.png)
 
 **The balance.** An AN/PVS-31A weighs [less than 450 g](https://www.l3harris.com/sites/default/files/2020-09/cs-ivs-an-pvs-31a-bnvd-datasheet_0.pdf),
-and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 450 g at 66 mm pull *about a fifth less*. The battery pack hangs about 222 mm behind
+and *its middle stands about 84 mm ahead of the eyes*, read off side photographs. This goggle's 440 g at 66 mm pull *nearly a quarter less*. The battery pack hangs about 222 mm behind
 the eyes and pulls the other way. Its 437 g take the place of dead weight: Ops-Core's own [counterweight kit](https://tnvc.com/shop/ops-core-counterweight-kit/) holds up to 385 g.
 
 ### The battery cable
@@ -198,7 +198,8 @@ turn it out. A screwdriver still can. It needs an activator, and every screw has
 3. Grease the core's O-ring and lay it in its groove. Plug the thermal flex into the core and push both in from behind, the flex first through its slot.
 4. Slide the camera modules in from behind, flexes plugged in. Their nuts come from the front.
 5. Solder the six wires to the battery socket on the bench. It goes into the bridge's head from the front, wires first; its ring nut comes from behind, then the cap. Both go
-   straight in, because the bridge's plate is [open ahead of them](#can-a-cutter-get-everywhere).
+   straight in, because the bridge's plate is [open ahead of them](#can-a-cutter-get-everywhere). Then the bridge goes on the housing: push it back until its foot stands against the
+   ridge behind it, and only then tighten its four screws ([why](toughness.md#what-gives-in-a-fall)).
 6. Measure how high the FPGA, the memory and the converters stand on board A, and cut their soft pads by it ([why](#how-the-soft-pads-are-squeezed)). Hold the board below its bay and plug the battery wires and the flat cable into its upper side. Both have spare length, so that the board can hang outside while it is plugged, and fold up beside it.
 7. Fill both ends of each pod cable's boot with silicone and let it cure. *40 mm* of wire stay between it and the plug for the screen board, or a pod couldn't be drawn off its cover again. Between the fillings the wires are left *2 mm* longer than the boot, or they would pull when an eyepiece slides or a pod is [folded down](#opening-it-again). Put a bead of silicone round the face of each flange, outside the seal ([why](toughness.md#do-the-soft-seals-stay-in-their-seats)), and screw the boots to the pod covers and, from behind, to the housing while the pods lie beside it. Then lower the carrier with both pods onto the housing. The eyepieces stand in the middle of their way until the silicone has cured.
 8. The bottom cover comes last. First two strips of [magnetic foil](toughness.md#in-a-radios-waves), 7 x 25 mm, go three times round each pod cable, where it will lie flat on the cover. Then plug the three flexes and the two pod cables into board A, a drop of silicone over each connector, a [bag of drying agent](#bags-of-drying-agent) beside them.
@@ -286,8 +287,8 @@ Goggle and pack have to bear 26 falls in their closed case (ENV-8), and what the
 ![The nine sheets of foam side by side, each with its holes, the lid turned over](assets/img/case/sheets.png)
 
 - **Cutting:** along a ruler, with a long sharp blade. The first piece is fitted into the case before the others are cut, because a real case is rounded in its corners. Stacked, all nine have to fill its 229 mm. Contact glue or spray glue holds them, [hot glue](https://www.gluegun.com/blogs/tips-tutorials/polyethylene-foam-adhesives) only if it isn't too hot for the foam.
-- **Packing:** the goggle stands on its eyepieces, flaps closed, its mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. The cable is unplugged, the caps are on battery and cable. Those for the day come off, or the eyepieces don't go into their holes. The pocket at the front takes a spare carrier for the pods, beside it a
-  [canister of silica gel](https://www.luckygunner.com/silica-gel-aluminum-canister-40-gram-1), $12.50, that turns green when it wants to be baked again, and on top of both the cable, rolled up. In a dry case the goggle's own bags last longer.
+- **Packing:** the goggle stands on its eyepieces, flaps closed, its mount away from the latches. The pack stands beside it on its charging spout, its bulging side towards the goggle. The cable is unplugged, the caps are on battery and cable. Those for the day come off, or the eyepieces don't go into their holes. The pocket at the front takes a spare carrier for the pods, a small bag with its four screws and four for the mount's shoe, beside them a
+  [canister of silica gel](https://www.luckygunner.com/silica-gel-aluminum-canister-40-gram-1), $12.50, that turns green when it wants to be baked again, and on top of all that the cable, rolled up. In a dry case the goggle's own bags last longer.
 - **All together** it weighs *2.9 kg*.
 
 ## How warm it gets
@@ -340,19 +341,19 @@ A screw that stands on the bottom of its hole feels tight and clamps nothing: it
 ## How tight is each screw turned?
 
 No drawing and no page said so. And these screws are small: an ordinary M1.6 one [breaks at 0.15 N·m](https://www.trfastenings.com/knowledge-base/metric-screws/stainless-steel-mechanical-properties), *which a hand reaches without noticing*. Some of them carry both eyepieces, or the whole goggle.
-A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-screws-under-load) asks of ten joints what their screws have to bear, what they can bear, and how hard they clamp at a given torque. *Calculated on 2026-12-31:*
+A [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-screws-under-load) asks of ten joints what their screws have to bear, what they can bear, and how hard they clamp at a given torque. *Calculated on 2027-01-01:*
 
 | Joint | Its screws (D-126) | The most that one has to bear | It stretches for good at | In v0.14, with ordinary steel |
 |---|---|---|---|---|
-| Pod carrier, both eyepieces hang on it | Behind two M3 of titanium | *1,390 N*, in a knock of 500 g back and up | *4,160 N* | Four M2.5, countersunk: *1,540 N* on one that stretches at *710* and whose head tears off at *1,360* |
-| | In front two M2.5 of titanium, countersunk | *590 N*, a knock from below | Its head tears off at *2,430 N* | |
-| Mount shoe, the whole goggle hangs on it | Four No. 4-40 of A286 steel | *840 N*, the mount stopped dead, 75 g sideways | *2,550 N* | Those that come with it: *820 N* |
-| Mount bridge | Four M2.5 of titanium | *280 N*, the same | Their heads tear off at *2,430 N* | *710 N* |
+| Pod carrier, both eyepieces hang on it | Behind two M3 of titanium | *1,360 N*, in a knock of 500 g back and up | *4,160 N* | Four M2.5, countersunk: *1,540 N* on one that stretches at *710* and whose head tears off at *1,360* |
+| | In front two M2.5 of titanium, countersunk | *580 N*, a knock from below | Its head tears off at *2,430 N* | |
+| Mount shoe, the whole goggle hangs on it | Four No. 4-40 of A286 steel | *820 N*, the mount stopped dead, 75 g sideways | *2,550 N* | Those that come with it: *820 N* |
+| Mount bridge | Four M2.5 of titanium | *270 N*, the same | Their heads tear off at *2,430 N* | *710 N* |
 | Battery lid | Seven M2 of titanium | *1,230 N*, while [a cell fails](power.md#if-a-cell-fails) (D-131) | *1,710 N* | Eight, *440 N* each |
-| Rear cover | Four M1.6, and two M2 that seal by themselves | *110 N* on an M2, in an aircraft's hold | *440 N* | The same |
-| Bottom cover, button lid, pod covers | M1.6 and M2 | *95 N* at most, the same | *270 N* or more | The same |
+| Rear cover | Four M1.6, and two M2 that seal by themselves | *105 N* on an M2, in an aircraft's hold | *440 N* | The same |
+| Bottom cover, button lid, pod covers | M1.6 and M2 | *98 N* at most, the same | *270 N* or more | The same |
 
-- **The metal gives before its screws,** as it should in a fall ([what gives](toughness.md#what-gives-in-a-fall)): the pod carrier begins to stretch at *800 g* on the eyepieces, its screws at *1,500*. In v0.14 an ordinary screw under it stretched at *230 g* and tore at *440*. Those of the shoe had nothing to spare.
+- **The metal gives before its screws,** as it should in a fall ([what gives](toughness.md#what-gives-in-a-fall)): the pod carrier begins to stretch at *820 g* on the eyepieces, its screws at *1,530*. In v0.14 an ordinary screw under it stretched at *230 g* and tore at *440*. Those of the shoe had nothing to spare.
 - **Three torques do for all of them:** M1.6 *0.06 N·m*, M2 *0.12*, the twelve screws of carrier, bridge and shoe *0.45*. One small [torque screwdriver](https://uk.rs-online.com/web/p/torque-screwdrivers/2805868), 0.04 to 0.46 N·m, does that.
   Go crosswise in two rounds, then once more all round, because a cover's O-ring gives way while the last ones are turned.
 - **Their clamp is not counted on.** Tight, screws as short as these are only *1 to 12 µm* longer than before, and the [faces settle](https://www.boltscience.com/pages/embedding.htm) by as much. The thread locker is what keeps them.
@@ -389,14 +390,14 @@ thermal window's ring FN-130 and the socket cap FN-136 too small.
 A model can have a shape that no tool can cut, and nothing in it says so. So a [small program](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-cutters) lets drills, mills and side cutters of real length down on each of the 25 metal
 parts, from six sides and from those between, and looks what they leave standing. *Calculated on 2026-12-31:*
 
-*97 %* of the metal's surface is in reach of usual tools. Another *2 %*, most of it deep in the housing and in the mount bridge, needs mills that stand out 8 to 12 times their diameter: from 6 on a shop takes [special ones](https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/).
-A tap gets into every threaded hole, and every large thread can be cut all round. In 17 spots a little metal stays. None of them is in another part's way: only a bead of silicone, which is laid in soft, meets one of them. In v0.14 there were 39, and a shop would have asked about them:
+*97 %* of the metal's surface is in reach of usual tools. Another *3 %*, most of it deep in the housing and in the mount bridge, needs mills that stand out 8 to 12 times their diameter: from 6 on a shop takes [special ones](https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/).
+A tap gets into every threaded hole, and every large thread can be cut all round. In 14 spots a little metal stays. None of them is in another part's way: only a bead of silicone, which is laid in soft, meets one of them. In v0.14 there were 39, and a shop would have asked about them:
 
 | Where | In v0.14 | In v0.15 (D-123) |
 |---|---|---|
 | Housing FN-111, between the thermal camera's nose and the chin under it | *17 mm³* stayed, in a wedge that dirt and salt water got into too | the nose stands on the chin |
 | Mount bridge FN-126, end of the slot for the wires | *8 mm³* | square to the way it leans, as a mill leaves it |
-| Beside bosses, posts and ears of the housing, its covers, the battery's tray and its lid | *30 slits, 0.05 to 0.6 mm³ each* | most of them grow out of the wall beside them, *14 slits* are left, *0.1 to 0.8 mm³ each* |
+| Beside bosses, posts and ears of the housing, its covers, the battery's tray and its lid | *30 slits, 0.05 to 0.6 mm³ each* | most of them grow out of the wall beside them, *11 slits* are left, *0.1 to 0.6 mm³ each* |
 | Mount bridge, upper half of the battery socket's round chamber | nothing stayed, but no usual mill got there. A side cutter of 10 mm on a neck of 5 just passed under the front edge of the plate that carries the mount shoe: *0.7 mm* to spare, and none at the cap's thread | the plate is open ahead of the chamber |
 
 ![Mount bridge and housing, each spot in the colour of the tool that gets to it, in v0.14 and v0.15](assets/img/cutters.png)
@@ -442,10 +443,10 @@ somewhere between the limits that the drawings allow, lets the pins' glue set an
 |---|---|---|
 | Jam on their way | *2 of 100*, and *19* if every size was at one of its limits | none, not at the limits either |
 | The picture tilts up or down by | *0.9 arcminutes* in half of them, up to *2.3* in nine of ten, *4.5* at most | *0.5*, *1.1*, *2.8* |
-| Friction may hold it off by another | *0.9*, *2.8*, *7.3* | *0.7*, *0.9*, *1.2* |
+| Friction may hold it off by another | *0.9*, *2.8*, *7.3* | *0.8*, *0.9*, *1.2* |
 | Stay within the 3 arcminutes, friction counted | *73 of 100* | *99 of 100* |
-| What keeps it there | A screw on a disc of nylon. When new, a knock of *3.5 g* or a push of *1.3 N* from below at the eyecup lifted the eyepiece out of its place | The same with a slice of rubber behind the nylon: *3.1 g* or *1.1 N* |
-| The same after years, in the cold and dry air | Nothing. Look up by more than 29°, and the picture tipped by *21 arcminutes* | *2.2 g* or *0.8 N* |
+| What keeps it there | A screw on a disc of nylon. When new, a knock of *3.5 g* or a push of *1.3 N* from below at the eyecup lifted the eyepiece out of its place | The same with a slice of rubber behind the nylon: *3.2 g* or *1.1 N* |
+| The same after years, in the cold and dry air | Nothing. Look up by more than 29°, and the picture tipped by *21 arcminutes* | *2.3 g* or *0.8 N* |
 
 ![Both pins of an eyepiece, cut across, in v0.14 and v0.15, and how many eyepieces keep their picture within how many arcminutes](assets/img/slide.svg)
 
@@ -503,14 +504,14 @@ Model v0.15: volume times density for made parts, catalogue masses for bought on
 
 | Item | Mass |
 |---|---|
-| Sensor housing | 82 g |
+| Sensor housing | 77 g |
 | Pod carrier | 15 g |
 | Mount bridge | 19 g |
 | Rear, bottom and button covers, key plate, spot light barrel, thermal window ring, socket cap, cable frames | 31 g |
 | Thermal core with lens | 36 g ([Boson+ datasheet rev 114](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf)) |
 | Thermal window, light windows, spot lens | 8 g |
-| Two camera modules: cell 10 g, lens 13 g, window with its cap 3 g, board, sensor and screws 4 g each | 59 g |
-| Two pods: body, cover, carrier and cell 32 g, lens with its glass 18 g, eyecup 3 g, screen, board, pads, rings and screws 7 g each | 119 g |
+| Two camera modules: cell 9 g, lens 13 g, window with its cap 3 g, board, sensor and screws 4 g each | 57 g |
+| Two pods: body, cover, carrier and cell 30 g, lens with its glass 18 g, eyecup 3 g, screen, board, pads, rings and screws 7 g each | 117 g |
 | Eye-spacing pins | 8 g |
 | Boards A, C, F, flexes, cables, boots, lights, pads, keys, seals, foil, drying bag | 22 g |
 | Lens flaps with their screws and the near lens | 7 g |
@@ -518,11 +519,38 @@ Model v0.15: volume times density for made parts, catalogue masses for bought on
 | Battery plug with its elbow | 12 g |
 | Mount shoe with its screws | 16 g |
 | Housing screws and dowels | 7 g |
-| **Total** | **450 g as modelled; 450 to 460 g with coating, adhesive, solder and grease** |
+| **Total** | **440 g as modelled; *about 442 g* with glue, solder and grease** |
 
-What one turns to focus, lenses, glass, cell, rings and eyecup, weighs *30 g* for each eye (DSP-7 allows 40). v0.14 was *4 g* lighter: rings, eyecups and drying bags of the pods make most of the difference.
+What one turns to focus, lenses, glass, cell, rings and eyecup, weighs *30 g* for each eye (DSP-7 allows 40).
+
+Glue, solder and grease aren't drawn and bring *2 to 3 g*. The hard coat brings nothing. The drawings' sizes hold with it, and it is hardly lighter or heavier than the metal in its place.
 
 The battery pack: four cells 284 g, tray 69 g, lid with its two blow-out plates 45 g, socket and plug 20 g, the rest 19 g, together 437 g.
+
+### Where the last 10 g came off
+
+![Cuts through the housing, a camera cell and an eyepiece, with what came off in orange, the thicker corners in blue, and the parts' weights before and now](assets/img/lighter.svg)
+
+Until v0.15.2 the goggle weighed 449 g, so with glue and solder it would have missed its goal by a little. Seven parts are drawn anew (D-146):
+
+| Part | Before | Now | What came off |
+|---|---|---|---|
+| Sensor housing | 82.0 g | 77.1 g | The two webs beside the thermal core are hollow down to the floor. The walls of the main board's bay are 1.2 mm thick in place of 1.5, and only in its four corners 1.8, because the goggle [may land on one](toughness.md#when-a-corner-lands-first) |
+| Two camera cells | 18.5 g | 16.6 g | The tube round the lens has a wall of 1.2 mm in place of 1.5, and widens with the lens. The front is round, where it had corners |
+| Two pod covers | 12.3 g | 11.2 g | 0.9 mm in place of 1.2, between ribs and threads |
+| Two display carriers | 7.3 g | 6.5 g | The ribs that carry the soft pads are hollow, with walls of 1.1 mm |
+| Two pod bodies | 28.2 g | 27.5 g | The rear corners |
+
+Rear and bottom cover follow the housing, and weigh what they did. What it costs: under 20 m of water the goggle's metal now bears *5.2 times* the load at its weakest, a pod's cover, where it was *6.5*, the bottom cover ([strength](toughness.md#strength)). The goggle gets *0.2 °C* warmer at most, and cutters still [get everywhere](#can-a-cutter-get-everywhere).
+
+**What stays, and why:**
+
+- **The middle of the pod carrier's bar,** *0.75 g*. Without it the two rear screws, which decide how a [fall](toughness.md#what-gives-in-a-fall) ends, would be pushed *18 %* harder to the side.
+- **The camera cell's rear face,** *1 g*. It takes the image sensor's heat away, whose solder joints get as warm as *84 °C* of the 85 they may.
+- **The ceiling under the cameras,** *0.5 g*. It is 1.4 mm thick, because under each camera's nose only *0.50* are left.
+- **The battery plug,** *9 g* in aluminium. Its maker doesn't recommend that one at sea (D-58).
+
+**On a kitchen scale** each part tells whether its walls are right. Where they come out 0.05 mm too thick, the housing weighs *2 g* more and the whole goggle *9 g*, and then it would just miss its goal.
 
 ## MCAD and ECAD stay in step
 

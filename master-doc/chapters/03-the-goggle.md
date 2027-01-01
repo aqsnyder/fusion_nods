@@ -25,7 +25,7 @@ reads = ["docs/mechanical.md", "docs/display-optics.md#Which layout", "docs/requ
 
 **A bridge on top** carries the shoe that slides into the helmet mount, forward to where the mount can reach it. The battery's cable plugs into its hollow end, under the mount's arm.
 
-This layout replaced a first one with two long tubes. It shows more than twice the picture area, is lighter, and pulls about a fifth less on the neck.
+This layout replaced a first one with two long tubes. It shows more than twice the picture area, is lighter, and pulls about a quarter less on the neck.
 
 </div>
 <div>
@@ -56,7 +56,7 @@ What is still a box is one for a reason.
 - **The parts inside are boxes**: the main board, 92 x 24 mm, the thermal core, 21 mm square, the camera boards, 23 mm square. A round housing would be larger.
 - **Seals and windows need flat faces**, and the screws of the covers stand outside the seals, in the corners.
 - **A vise needs two flat sides.** A round part needs a fixture of its own for every set-up.
-- **There is little left to take away.** The walls are about 1.2 mm thick. Rounding every outer edge saved 4 g.
+- **There is little left to take away.** Most walls are 0.9 to 1.2 mm thick. Rounding every outer edge saved 4 g, and 10 g came off inside ([chapter 12](#c-12)).
 
 </div>
 </div>
@@ -109,7 +109,7 @@ A [goggle of plastic](#c-13) on a real helmet will settle it before any metal is
 
 What tires the neck is not only the weight but how far forward it hangs. For comparison: the AN/PVS-31A, a night vision goggle that US special operations forces use, weighs less than 450 g, with its middle about 84 mm ahead of the eyes.
 
-This goggle's 450 g at 66 mm pull about a fifth less.
+This goggle's 440 g at 66 mm pull nearly a quarter less.
 
 The battery pack hangs about 222 mm behind the eyes and pulls the other way. Its 437 g take the place of dead weight: a counterweight kit for this helmet holds up to 385 g.
 
@@ -120,7 +120,7 @@ The battery pack hangs about 222 mm behind the eyes and pulls the other way. Its
 
 {{ page_table("docs/mechanical.md", "The model", nth=1, head=["", ""], cls="facts") }}
 
-{{ draw("mass", "The head unit part by part, as modelled. Coating, adhesive, solder and grease bring it to 450-460 g.") }}
+{{ draw("mass", "The head unit part by part, as modelled. Adhesive, solder and grease bring it to about 442 g.") }}
 
 </div>
 </div>

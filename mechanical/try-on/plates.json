@@ -14,8 +14,8 @@
     "chin.stl",
     "pod.stl"
    ],
-   "minutes": 302,
-   "g": 186.3,
+   "minutes": 301,
+   "g": 186.0,
    "of": "PLA"
   },
   {
@@ -55,19 +55,19 @@
  ],
  "warnings": [],
  "from": {
-  "bridge.stl": "45bd3415ed17eb0bb46e08c0042b53b059fca721c2384b4cbdcc58245fed4515",
+  "bridge.stl": "474a4eba38294f907affceb9b46ec017baa7a4946be5f3d35bf334e15c248839",
   "camera-ring.stl": "71187dd9fd742741e38dc2990afea07f3ec3cf00f37641955c329f0468084d44",
-  "carrier.stl": "c70a9f1f026805bb2cff38401e4e439546f7a8693da60ef7cb53560bc1dc6865",
-  "chin.stl": "56b2fcfb060c25e0ebed87ae50df4640a51d5e3ffc72fca2918f0cc51d2aa84c",
+  "carrier.stl": "8f5d95a41ef424ebd6d47dbedaf59d51fb5471bf6447fe861caff07686d3ca7c",
+  "chin.stl": "951fb88617579c755ab55db7217caa9cd7c13e9eb818204d058f6aac9fab70ce",
   "day-cap.stl": "5dafbcebb568b95cdb811731e9a23537f79f97f04400624f25814e770ee84488",
   "eyecup.stl": "3955e9d35db153e1c8ff0ec06c500c7a0725a6b06727d093af5ea9a557642b8c",
-  "flap-hole.stl": "a01f0ed7ea0fa8c53aa109218de6b06e9e9e3dc33d31af2fc99062fd24825fb6",
+  "flap-hole.stl": "0b7cae575f8fc614b702d20e85d78a8de5b1e1986475244bd6fa55aad22709b8",
   "flap-near.stl": "4368dba44fc5e029950536ec57636bc58058622a6a1605e8f3692a90d0293feb",
-  "head.stl": "4ca926ec63ef6c3100f614047cd862415e2416499c701ed6b0dadd36d59550ac",
+  "head.stl": "38212df7ea8d4faf3726a90662ce89cf2abcd489e24a2ba3f912a2d5232f795b",
   "pack.stl": "0ece1b84d9aa479c425c2e45b04465d734c9a509ca6e9c68edfbbd82ae96209f",
   "plug.stl": "f0291ea284e67ea85a6870487e0171ed7ab5dbdb098f35cdd9ce00b71880a08e",
-  "pod.stl": "83b9ef7e803cbdd27d7ba3a413430badf10e88fe9235fd1cd1b613053adec480",
+  "pod.stl": "4c125078eaab24f555ceb0f1e738a76697cc93d8e0efadd3a819b0c34126a514",
   "shoe.stl": "124ba3c670bf347b52415f2f2fc0d3560ab47f0752e9b584996cb45e7067dfb0"
  },
- "project": "1921e1f866f738c597c94e7ca17252fbef1b1e641d4ba32f0984505e737691ef"
+ "project": "e43289e7cb0f41958aef0158b397df3b27a57881bde363ac0c87fc29761e100d"
 }

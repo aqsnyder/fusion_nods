@@ -9,7 +9,7 @@ own_numbers = ["100 %"]
 <p><b>72 x 45°</b>low-light view for both eyes, at life size</p>
 <p><b>640 x 512</b>pixels of heat picture, 60 times a second, laid over the middle 50 x 40°</p>
 <p><b>under 5 ms</b>delay for low light, 8-10 ms for heat</p>
-<p><b>450-460 g</b>on the front of the helmet</p>
+<p><b>442 g</b>on the front of the helmet</p>
 <p><b>6.9-10.0 h</b>on one charge, infrared light off</p>
 <p><b>$17-21k</b>for the whole programme, prototype included</p>
 

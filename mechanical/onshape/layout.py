@@ -17,7 +17,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 DOC, WS = "6920d4ee4a4d1613863cb3b9", "4c32ca1ff58fd607b6e56618"
 NOW, BEFORE = "v0.15", "v0.14"                      # the model's newest version, and the one that the calculations in ../strength, ../heat and ../radio compare it with
-SAVED = "v0.15.2"                                   # the same as it is saved in Onshape, with its corrections: this name goes on the drawings
+SAVED = "v0.15.4"                                   # the same as it is saved in Onshape, with its corrections: this name goes on the drawings
 VARS_TAB = "Layout variables"
 API = "https://cad.onshape.com/api/v10"
 

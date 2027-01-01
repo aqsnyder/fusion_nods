@@ -2,7 +2,7 @@
 """What gives when the goggle falls, and does a screw tear before? The chain that holds the eyepieces, followed until the fall is used up.
 
     python3 mechanical/strength/bend.py                 # bend.json beside this file, and docs/assets/img/bend.svg; half an hour
-    python3 mechanical/strength/bend.py carrier 120     # one part of it (carrier, pod, housing), in some directions: its rows take the place of the old ones
+    python3 mechanical/strength/bend.py carrier 120     # one part of it (carrier, pod, housing, shoe), in some directions: its rows take the place of the old ones
     python3 mechanical/strength/bend.py --test          # a hollow ball under pressure, held against the formula
 
 strength.py stops where a part begins to yield. A fall doesn't: out of 1.5 m the two eyepieces bring 1.7 J with them, and when the goggle is stopped dead, what holds them has
@@ -10,6 +10,8 @@ to take that up. So the pod carrier and the pods' own lugs are loaded here in st
 can lift off, the pods on the pins that carry them. All of them feel the same knock at the same time. So for every knock their work adds up, and where it comes to that of the
 fall, the fall is over. What a screw has to hold then, and how far the metal is stretched, is what we want to know. What this leaves out stands in README.md. bend.json also
 keeps the rows of the version before, for the picture: those are calculated again only in a checkout of that version, for they take its STEP files.
+
+One fall in four lands on the mount's shoe instead (dent.py). Then all of the goggle hangs on the mount bridge, and "shoe" asks from what knock on a screw under its two ends tears.
 
 Needs what strength.py needs.
 """
@@ -40,6 +42,9 @@ WAYS = 0, 60, 90, 120, 150, 180, 300        # degrees from ahead over up: where 
 STEPS = range(300, 3001, 300)               # g
 FALL = 1.5                                  # m (ENV-9)
 GAP = 2                                     # mm between a pod and the rear cover of the housing
+CORNER = np.array([12.7, 125.1, 53])        # x, ahead, up, mm: the corner of the mount's shoe that meets the floor in most of the falls that land on the shoe
+ENDS = {"Mount bridge": ("Sensor housing", "Screw M2.5*"), "Mount shoe": ("Dovetail*", "Shoe screw*")}       # the bridge's two joints: what it stands on, and its four screws
+NONE = ", no ridge"                          # and the first of them as it was until v0.15.3
 
 
 # ---------------------------------------------------------------- metal past its yield stress
@@ -158,7 +163,7 @@ def test():
 
 
 # ---------------------------------------------------------------- the chain, part by part
-def rows(part, metal, held, f, more=lambda u: {}):
+def rows(part, metal, held, f, more=lambda u: {}, most=2.4):
     """One row for each step until it has taken up more than a fall brings, or stretches farther than its metal can."""
     out = []
     for share, u, work, rests in metal.under(held, f, [g / KNOCK for g in STEPS]):
@@ -168,7 +173,7 @@ def rows(part, metal, held, f, more=lambda u: {}):
         out.append({"g": round(share * KNOCK), "J": round(float(work), 3), "mm": round(float(far), 2), "stretched": round(float(metal.worked.max()), 4), "at": [round(float(q), 1) for q in at * [1, -1, 1]],
                     "yielded": round(float(((metal.worked > 1e-4) * metal.weigh[::6]).sum() / metal.weigh[::6].sum()), 3)} | more(u))
         print("   ", out[-1], flush=True)
-        if not rests or work > 2.4 or metal.worked.max() > 0.12 or far > 6:
+        if not rests or work > most or metal.worked.max() > 0.12 or far > 6:
             break
     return out if rests else out[:-1]
 
@@ -258,6 +263,25 @@ def housing(pull, a, g):
     return row
 
 
+def shoe(end, ridge=True):
+    """The goggle lands on a front corner of its mount's shoe: what one joint of the bridge has to bear, "Mount bridge" on the housing or "Mount shoe", and the metal beside it, while the
+    bridge's other end stays stiff. On the housing its foot leans on the ridge behind it, against which it is pushed when it is screwed on. Or is there none?"""
+    part = strength.Part("FN-126", "7075-T6", 1.6)
+    beside = strength.Beside(part, strength.cells_of(("Sensor housing", "Screw M2.5 x 6", "Mount bridge", "Dovetail", "Shoe screw")))
+    below, other = end == "Mount bridge", np.flatnonzero(beside.near(*ENDS[next(e for e in ENDS if e != end)]))
+    rest, gap = beside.rest(ENDS[end][0])
+    leans = below & (part.normal[rest][:, 1] > 0.95) & (gap[rest] < 0.1)
+    gap[rest[leans]] = 0 if ridge else 9
+    g, middle = strength.weight("pod", "camera", "head")
+    way = (middle - CORNER) / np.linalg.norm(middle - CORNER)                               # so the floor pushes
+    f = part.load(strength.handed(part, other, KNOCK * G * g * way, CORNER) if below else strength.handed(part, other, -KNOCK * G * g * way, middle))
+    held = tight.Held(part, (rest, gap), tight.each(beside, ENDS[end][1]), (0, 0, -1 if below else 1), [tight.shank(tight.JOINTS[end])] * 4)
+    metal, up = Yielding(part, *METAL["7075-T6"]), np.asarray(part.basis.global_coordinates())[2].ravel()
+    metal.first = np.where(up > 36 if below else up < 18, 1e4, metal.first)                 # there the load is spread evenly, as no neighbour does it, and the metal would yield for no reason
+    pushed = lambda u: (tight.STIFF * part.area[rest] / 3 * np.maximum(part.deep(u, rest, gap), 0))[:, leans].sum()
+    return rows(part, metal, held, f, lambda u: {"screws": {end: tight.worst(*held.shares(u))}} | ({"ridge_N": round(float(pushed(u)))} if below and ridge else {}), most=9)
+
+
 # ---------------------------------------------------------------- the fall
 def chain(found, height, when):
     """{direction: what a fall from that height comes to}: the knock at which the work of carrier, pods and pins is that of the fall, and what each of them bears there."""
@@ -287,6 +311,20 @@ def chain(found, height, when):
         stays = sum(at(k, high, "mm") - table[k][1]["mm"] * high / table[k][1]["g"] for k in (0, 1))        # what is more than the first step, which is elastic, comes to by then
         out[name] = {"g": round(high), "carrier_J": round(at(0, high, "J"), 2), "pods_J": round(2 * at(1, high, "J"), 2), "pins_J": round(float(2 * slack * high ** 2), 2), "screws": screws,
                      "carrier_stretched": round(at(0, high, "stretched"), 3), "pod_stretched": round(at(1, high, "stretched"), 3), "mm": round(at(0, high, "mm") + at(1, high, "mm"), 1), "stays_mm": round(max(stays, 0), 1), "pin_MPa": round(bent)}
+    return out
+
+
+def straight(found):
+    """{joint of the mount bridge: the knock, g, at which the worst of its screws tears, and from what height a fall comes to that, m, that goes straight into the shoe}. Bridge, carrier and
+    pods take it up, those two in the harder of the directions beside it. What the parts of a joint rub on each other isn't counted, nor the shoe's own corner, which is crushed."""
+    out, mass = {}, strength.weight("pod", "camera", "head")[0] / 1000
+    work = lambda table, g: float(np.interp(g, [0, *(q["g"] for q in table)], [0, *(q["J"] ** 0.5 for q in table)])) ** 2
+    for what, table in found["shoe"].items():
+        joint = what.removesuffix(NONE)
+        loads, bears = [float(tight.together(*q["screws"][joint])) for q in table], tight.bears(tight.JOINTS[joint])[1]
+        g = float(np.interp(bears, [0, *loads], [0, *(q["g"] for q in table)]))
+        taken = work(table, g) + min(work(found["carrier"][a], g) + 2 * work(found["pod"][a], g) for a in ("0", "60"))
+        out[what] = {"g": round(g), "m": round(taken / mass / 9.81, 2), "more": loads[-1] < bears}       # more: it isn't torn yet where the steps end
     return out
 
 
@@ -362,15 +400,21 @@ def main(*args):
         sys.exit(int(test() > 0.02))
     asked = [q for q in args if not q.startswith("--")]
     ways = [int(q) for q in asked if q.isdigit()] or WAYS
-    names = [q for q in asked if not q.isdigit()] or ["carrier", "pod", "housing"]
+    names = [q for q in asked if not q.isdigit()] or ["carrier", "pod", "housing", "shoe"]
     record = HERE / "bend.json"
     both = json.loads(record.read_text()) if record.exists() else {}
     found = both.setdefault(NOW, {"carrier": {}, "pod": {}})
     with ProcessPoolExecutor(2, max_tasks_per_child=1, mp_context=multiprocessing.get_context("spawn")) as pool:
-        for (name, a), got in pool.map(one, [(name, a) for name in names if name != "housing" for a in ways]):
+        for (name, a), got in pool.map(one, [(name, a) for name in names if name not in ("housing", "shoe") for a in ways]):
             found[name][str(a)] = got
         found["pods_g"] = round(float(strength.weight("pod")[0]), 2)
         found["fall"], found["heights, m"] = chain(found, FALL, NOW), heights(found, NOW)
+        if "shoe" in names:
+            found["shoe"] = {}
+            for (_, end, ridge), got in pool.map(one, [("shoe", "Mount bridge", True), ("shoe", "Mount shoe", True), ("shoe", "Mount bridge", False)]):
+                found["shoe"][end if ridge else end + NONE] = got
+            found["onto the shoe"] = straight(found)
+            print(f"onto the shoe: a screw tears at {found['onto the shoe']}")
         if "housing" in names:
             hardest = max((q for q in found["fall"].items() if "g" in q[1]), key=lambda q: max(s[0] for s in q[1]["screws"].values()))
             a = next(a for a, name in strength.ways() if name == hardest[0])

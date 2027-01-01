@@ -595,11 +595,21 @@ def inside(shape, near):
     raise Failed("a solid without an inside")
 
 
+def without(shape, tools):
+    """A shape with all of these cut off. Where faces of two tools lie in one another and their round corners don't, Open CASCADE may leave one out and say nothing."""
+    left = combined(BRepAlgoAPI_Cut, [shape], tools)
+    for t in tools:
+        p = inside(t, 1e-3)
+        if BRepClass3d_SolidClassifier(left, p, 1e-7).State() == TopAbs_IN:
+            raise Failed("a cut that was left out, round x %.1f, %.1f ahead, z %.1f as goggle.fs draws it: move its faces a little" % (p.X(), -p.Y(), p.Z()))
+    return left
+
+
 def opBoolean(context, id, d):
     tools, kind = d["tools"].find(context), d["operationType"]
     if kind == BooleanOperationType.get("SUBTRACTION"):
         for body in d["targets"].find(context):
-            context.change(body, combined(BRepAlgoAPI_Cut, [body.shape], [t.shape for t in tools]))
+            context.change(body, without(body.shape, [t.shape for t in tools]))
         if not d.get("keepTools"):
             context.bodies = [b for b in context.bodies if b not in tools]
         return

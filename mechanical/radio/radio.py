@@ -53,6 +53,7 @@ METAL = ("Sensor housing", "Rear cover", "Bottom cover", "Button lid", "Key plat
          "Thermal core", "Battery socket", "Board A: board", "Board A: J4", "Board A: J5", "Board B: board", "Board D: board", "Board D: J1", "Board F: board")
 PINS, CABLE = "Eye-spacing pin", "Pod cable, micro-coax"
 FREE = (47.0, 70.0, -12.0)      # the cable is kept one cell away from the metal from here to here ahead of the eye, below this height
+COVER = 45.0                    # the pods' covers stand further from the eye than this
 CUT = 56.5                      # between pod and housing
 PLACES = {"at the screen's face": ((22, 37, -10), (42, 39, 10)), "round board D": ((18, 40, -10), (46, 49, 12)), "round board A": ((-40, 70, -23), (40, 92, -15)),
           "behind the camera's board": ((21, 72, -10), (41, 78, 10))}
@@ -182,7 +183,9 @@ def scene(path, back=0, cell=CELL):
     beside = lambda a: ndimage.binary_dilation(a, np.ones((3, 3, 3)))
     pins = in_fine(6) >= 0.25
     house = np.where(here, (in_fine(1) >= 0.25) | pins, (in_rough(1) >= 0.3) | (in_rough(4) >= 0.1))                 # the mount's arm is a thin yoke
-    pods, cables = [(in_fine(k) >= 0.25) & ~beside(house) for k in (2, 3)], [in_fine(k) >= 0.12 for k in (4, 5)]
+    pods, cables = [in_fine(k) >= 0.25 for k in (2, 3)], [in_fine(k) >= 0.12 for k in (4, 5)]
+    covers = beside(house) & (middles[1] > COVER)[None, :, None]         # one cell stays free between pod and housing: a thin cover that stands there moves a cell towards the eye, or the pod were open
+    pods = [(pod | np.roll(pod & covers, -1, 1)) & ~beside(house) for pod in pods]
     free = here & ((middles[1] > FREE[0]) & (middles[1] < FREE[1]))[None, :, None] & (middles[2] < FREE[2])[None, None, :]
     cut = int(np.argmin(np.abs(middles[1] - CUT)))
     for k in (0, 1):

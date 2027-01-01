@@ -82,6 +82,10 @@ class Part:
         for v, point, to in marks:
             v.balloon(len(self.sizes), point, to)
 
+    def no(self, what):
+        """The number of the size that begins with these words, for a note that names it: it moves when a row comes in above it."""
+        return next((k for k, says, _ in self.sizes if says.startswith(what)), None) or sys.exit(f"{self.number}: no size begins with “{what}”")
+
     # what a size says is read from the STEP file: the numbers in the calls below only find the faces, and the run stops when a face isn't there
     def flat(self, axis, near):
         """The place of the flat face nearest to that one, along x, f or z."""
@@ -226,7 +230,7 @@ def fn_102(p):
     inside.cutting(side, P(0, 48, -25.5), P(0, 48, 18), "A")
     front.overall(14)
     p.rim("FN-344 (41 x 1)", "xz", [-17.25, 17.25, -21.95, 14.4], 3.3, 49.5, 47.2, side, (P(0, 48.5, 13.7), (18, -7)), (P(0, 47.2, -20.8), (15, -6)))
-    p.size("Plate", f"{p.apart('f', 50.7, 49.5)} \u00b10.05", (side, P(0, 50.1, 3), (-14, 5)))
+    p.size("Plate; between its ribs, the threads and the cable's way", f"{p.apart('f', 50.7, 49.5)} \u00b10.05; {p.apart('f', 50.7, 49.8)} \u00b10.05", (side, P(0, 50.2, -3), (-14, 5)))
     p.size("Two ribs for the silicone FN-143, corners R1", f"{p.apart('f', 49.5, 47.9)} \u00b10.05 high", (side, P(0, 47.9, 2.5), (-15, 9)))
     p.size("Way out of the pod cable, edges rounded R0.2", f"7.20 x {p.apart('z', -16.9, -20.3)} \u00b10.05", (front, P(3.0, 50.7, -19.9), (9, 15)))
     p.size("Face round it: the bead of the cable's boot FN-109 seals on it, and the frame FN-128 stands on it. Flat, Ra 0.8", "0.03", (front, P(-5.0, 50.7, -20.6), (-11, 14)))
@@ -282,7 +286,7 @@ def fn_106(p):
     p.size("Plate", f"{p.apart('f', 39.88, 40.88)} \u00b10.05", (side, P(16.7, 40.4, -9), (15, 9)))
     p.size("Ends of the four posts above A", f"{p.apart('f', 39.88, 45)} \u00b10.03", (side, P(15.2, 45, 10.6), (-13, 6)))
     p.size("Posts' ends in one plane, parallel to A", "0.03")
-    p.size("Three ribs for thermal pads FN-115, below the posts' ends", f"{p.apart('f', 45, 44.2)} \u00b10.05", (front, P(12.6, 44.2, -8), (24, 6)))
+    p.size("Three ribs for thermal pads FN-115, below the posts' ends; hollow from the screen's side, walls 1.1, floor above A", f"{p.apart('f', 45, 44.2)} \u00b10.05; {p.apart('f', 39.88, 43.2)} \u00b10.05", (front, P(12.6, 44.2, -8), (24, 6)))
     p.size("Recess for the screen's tail, floor above A; edges broken 0.2", f"{p.apart('f', 39.88, 40.43)} \u00b10.05", (front, P(3, 40.43, 10.6), (-16, 17)))
     p.hole("a", 1.7, "y", "\u23001.7 through", "screws FN-359", front)
     return p.done(232, 14, notes=["Mask the whole screen side when anodising, and clean it: the screen's heat goes through the bond."])
@@ -328,6 +332,7 @@ def fn_111(p):
     p.size("Top face, which the pod carrier and the mount bridge are screwed to, datum B: flat; square to A 0.03. Ra 0.8 where the bridge's O-ring FN-347 seals, 21 x 17 round the middle", "0.02", (top, P(27, 80, 13.4), (9, -7)))
     p.size("Dowel holes for the pod carrier, loose on its two pins: it has to come off and go back", f"2 x {p.dia(2.0)} +0.07 / +0.05 x 3.3", (top, P(17.4, 64.8, 13.4), (18, -32)), (top, P(-17.4, 64.8, 13.4), (-18, -32)))
     p.size("The two dowel holes apart; the line through them parallel to A", "34.80 \u00b10.02, 0.02")
+    p.size("Ridge that the mount bridge's foot leans on in a fall: its front face, square to B, behind the line of the rear holes h; its height and thickness", f"{70 - p.flat('f', 67.35):.2f} \u00b10.03; {p.apart('z', 13.4, 15.4)}, {p.apart('f', 64.4, 67.35)}", (top, P(1, 65.9, 15.4), (0, -14)))
     p.size("Camera bores below B; A ahead of the dowel holes", f"{abs(p.flat('z', 13.4)):.2f} \u00b10.05, {p.flat('f', a) - 64.8:.2f} \u00b10.05")
     p.size("Pocket for the thermal core, square", "21.20 +0.05 / 0", (rear, P(4, 60, 9.1), (-5, 16)))
     p.size("Its depth from the rear face; floor parallel to A 0.05", f"{p.apart('f', 53.9, 68.9)} \u00b10.05")
@@ -344,7 +349,7 @@ def fn_111(p):
     p.size("Posts for board F, above the side face; the frame round it, above the posts: the keys' room over their switches", f"{p.apart('x', 44.5, 46.9)} \u00b10.05; {p.apart('x', 46.9, 51.6)} \u00b10.05", (left, P(46.9, 82.2, -1.8), (9, 8)))
     p.size("Seats for the two flood light windows FN-119, bonded; \u23005.6 through behind", f"2 x {p.dia(6.45)} +0.05 / 0 x {p.apart('f', 96.1, 95.1)} \u00b10.05", (front, P(33.76, 96.1, -16.7), (-12, 0)), (front, P(-33.76, 96.1, -16.7), (12, 0)))
     p.opening("Rear opening", "xz", [-43.3, 43.3, -12.9, 12.3], 3.2, (rear, P(-43.3, 53.9, 0), (22, 3)))
-    p.opening("Bottom opening", "xf", [-46.5, 46.5, 66.3, 94.6], 4.6, (below, P(46.5, 80, -24.4), (18, 6)))
+    p.opening("Bottom opening", "xf", [-46.8, 46.8, 66.0, 94.9], 6.35, (below, P(46.8, 80, -24.4), (18, 6)))
     p.opening("Opening at the buttons", "fz", [58.2, 85.4, -12.8, 12.7], 3.6, (left, P(51.6, 71.8, -12.8), (0, 12)))
     p.size("Way for the battery's wires, drilled at 45\u00b0 from the pocket in the top into the right-hand web; its edges rounded R0.3", p.dia(3.8), (top, P(-7.2, 75.35, 10.9), (12, 8)))
     p.size("Groove for the copper braid FN-372, inside the O-ring of the mount bridge, which it grounds: bare", f"{p.apart('x', -6.5, 6.5)} x {p.apart('f', 69.95, 71.55)} +0.1 / 0 x {p.apart('z', 13.0, 13.4)} \u00b10.05", (top, P(3.5, 70.75, 13.0), (10, 15)))
@@ -354,17 +359,17 @@ def fn_111(p):
     p.hole("b", 1.25, "y", M16 + ", drill 1.25 x {L} deep, bottoming tap. Blind: water would come in here", "frames of the cable boots, screws FN-357", rear, deep=1.95)
     p.hole("c", 1.25, "x", M16 + ", drill 1.25 x {L} deep, bottoming tap", "button lid, screws FN-357", left, deep=2.8)
     p.hole("d", 1.25, "x", M16 + ", drill 1.25 x {L} deep, bottoming tap", "board F, screws FN-356", left, deep=3.0)
-    p.hole("e", 1.6, "y", M20 + ", drill 1.6 x {L} deep, bottoming tap; \u23006.80 x 1.8 before it", "rear cover, sealing screws FN-355", rear, with_=[6.8], rim=3.4)
+    p.hole("e", 1.6, "y", M20 + ", drill 1.6 x {L} deep, bottoming tap; \u23006.80 x 1.8 before it, open to the pockets beside it", "rear cover, sealing screws FN-355", rear, rim=3.4)
     p.hole("f", 1.6, "z", M20 + ", drill 1.6 x {L} deep, bottoming tap", "bottom cover, through board A, sealing screws FN-354", below, deep=3.6)
     p.hole("g", 1.6, "z", M20 + ", drill 1.6 x {L} deep, bottoming tap", "board A alone, screws FN-324", below, deep=3.9)
     p.hole("h", 2.05, "z", M25 + ", drill 2.05 x {L} deep, thread 4.2", "mount bridge, screws FN-341", top, deep=5.0)
     p.hole("i", 6.5, "y", "\u23006.50 +0.05 / 0 x {L} deep, flat round it; \u23002.0 on to the inside", "spot light barrel FN-116, bonded", front, with_=[2.0])
     p.hole("j", 2.05, "z", M25 + ", drill 2.05 x {L} deep, bottoming tap", "pod carrier, front screws FN-339", top, deep=5.4)
     p.hole("k", 2.5, "z", M30 + ", drill 2.50 x {L} deep, bottoming tap", "pod carrier, rear screws FN-371", top, deep=5.4)
-    p.take(3.8, (1, 0, 1))                                      # no. 27
-    for bore in ((2.0, "z"), (1.52, "y"), (6.45, "y"), (5.6, "y"), (23.44, "y"), (20.4, "y"), (22.4, "y"), (21.1, "y"), (24.3, "y"), (25.1, "y"), (25.46, "y"), (26.2, "y")):      # nos. 6, 4, 23, 2 and 11 to 16
+    p.take(3.8, (1, 0, 1))                                      # the way of the battery's wires
+    for bore in ((2.0, "z"), (1.52, "y"), (6.45, "y"), (5.6, "y"), (23.44, "y"), (20.4, "y"), (22.4, "y"), (21.1, "y"), (24.3, "y"), (25.1, "y"), (25.46, "y"), (26.2, "y")):      # the dowel holes, the cameras' bores with their pins, the lights' seats, and all that lies on the thermal core's axis
         p.take(*bore)
-    return p.done(600, 14, 230, notes=["Before cutting: check nos. 9 to 13 against Teledyne FLIR's drawing of the core.",
+    return p.done(600, 14, 230, notes=[f"Before cutting: check nos. {p.no('Pocket for the thermal core')} to {p.no('Bore for the thermal lens')} against Teledyne FLIR's drawing of the core.",
                                        "Five setups, none from the wearer's right: the little that stays there, under the nose's two flares, may stay. Cut A, the camera bores and the pin holes in one setup, from the rear.",
                                        "The housing must be gas-tight: it is tested with a vacuum. No porosity, no hole that breaks through.", *BLACK])
 
@@ -394,11 +399,11 @@ def fn_113(p):
     p.view("iso", (118, 258), 1.1)
     inside.cutting(side, P(-52, 71.2, -20), P(52, 71.2, -20), "A")
     below.overall()
-    p.rim("FN-349 (72 x 1)", "xf", [-46.5, 46.5, 66.3, 94.6], 4.6, -24.4, -22.1, side, (P(-45.8, 71.2, -23.4), (-8, -15)), (P(46.45, 71.2, -22.3), (8, -15)))
+    p.rim("FN-349 (72 x 1)", "xf", [-46.8, 46.8, 66.0, 94.9], 6.35, -24.4, -22.1, side, (P(-46.1, 71.2, -23.4), (-8, -15)), (P(46.75, 71.2, -22.3), (8, -15)))
     p.size("Four bosses that clamp board A, above the inside face; ends in one plane 0.05: bare. The last 0.3 mm \u23003.60 \u00b10.05", f"{p.apart('z', -24.4, -18.7)} \u00b10.05", (side, P(20.8, 71.2, -18.7), (10, -9)), (side, P(-20.8, 71.2, -18.7), (-10, -9)))
     p.size("Plate at the rim", f"{p.apart('z', -25.6, -24.4)} \u00b10.05", (side, P(47.2, 71.2, -25), (10, 9)))
     p.size("Plate between the bosses", f"{p.apart('z', -25.6, -24.7)} \u00b10.05", (inside, P(31, 80, -24.7), (9, -7)))
-    p.size("Hollow in the rim's edge for board A's USB socket, corners R1: wide, from the rim's inner face forward, and deep; 27.40 from the middle", f"10.20 x {p.apart('f', 93.05, 94.1)} x {p.apart('z', -22.45, -22.1)} \u00b10.05", (inside, P(-27.4, 93.6, -22.45), (0, 12)))
+    p.size("Hollow in the rim's edge for board A's USB socket, corners R1: wide, from the rim's inner face forward, and deep; 27.40 from the middle", f"10.20 x {p.apart('f', 93.35, 94.1)} x {p.apart('z', -22.45, -22.1)} \u00b10.05", (inside, P(-27.4, 93.6, -22.45), (0, 12)))
     p.hole("a", 2.36, "z", "\u23002.36 through, counterbored \u23005.2 x 1.7 \u00b10.05, floor flat, Ra 1.6", "sealing screws FN-354, through board A: their O-rings seal on that floor", below, rim=2.6)
     p.hole("b", 1.6, "z", M20 + ", through; counterbored \u23005.2 x 1.7 \u00b10.05, floor flat, Ra 1.6", "port for the leak test, closed by sealing screw FN-355", below, rim=2.6)
     p.take(5.2, "z")
@@ -532,6 +537,7 @@ def fn_126(p):
     mid.datum("A", P(0, 88, 13.4), (0, 9))
     p.size("Face on the housing, datum A; bare inside the groove, for the copper braid FN-372", "flat 0.02", (below, P(14.6, 75, 13.4), (18, 0)))
     p.size("Groove in it for O-ring FN-347 (19 x 1), Ra 0.8: its middle line; width and depth", f"19.80 x 15.00, R4.00; 1.50 +0.1 / 0 x {p.apart('z', 13.4, 14.12)} \u00b10.03", (below, P(9.9, 72.5, 14.12), (24, 24)))
+    p.size("Rear face of the foot, square to A: it leans on the housing's ridge in a fall. Behind the line of its rear holes", f"{70 - p.flat('f', 67.4):.2f} \u00b10.03", (below, P(-6, 67.4, 13.4), (-9, 10)))
     p.size("Seat of the shoe, parallel to A 0.05", f"{p.apart('z', 13.4, zs)} \u00b10.05 above A", (mid, P(0, 118, zs), (14, -8)))
     p.size("The shoe's four holes, across and front to back. Measure the bought shoe first and correct them (Q-32)", f"{2 * x:.2f} x {s['shoe_depth']:.2f} \u00b10.05", (top, P(-x, f - s["shoe_depth"] / 2, zs), (17, 12)))
     p.size("Hole for the battery socket FN-343, Fischer UltiMate UR02 size 07. The flat keeps it from turning", "\u23009.10 +0.10 / 0, 8.00 +0.10 / 0 over the flat", (rear, P(-3.2, 92, 44.2), (20, -14)))
@@ -544,10 +550,10 @@ def fn_126(p):
     p.hole("b", 2.3, "z", "No. 4-40 UNC-2B, drill 2.3 through", "shoe FN-312, its screws FN-329", top)
     p.hole("c", 2.5, "x", M30 + ", drill 2.5 through, both in line 0.1", "pivots of the lens flaps, shoulder screws FN-363", left, qty=2)
     p.hole("d", 3.6, "z", "\u23003.6 through, edges rounded R0.5", "lanyard to the helmet", top)
-    for bore in ((9.1, "y"), (13.6, "y"), (14.46, "y"), (15.2, "y")):       # nos. 5, 8 and 9
+    for bore in ((9.1, "y"), (13.6, "y"), (14.46, "y"), (15.2, "y")):       # the socket's hole and chamber, the cap's thread and its free groove
         p.take(*bore)
     return p.done(402, 14, notes=["Bare, for the ground of the battery cable's braid: face A inside its groove, and the floor of the chamber round the socket. The rest of both is anodised.", FLAT,
-                                  "Check no. 5 against the maker's drawing of the socket that is bought (Q-72).",
+                                  f"Check no. {p.no('Hole for the battery socket')} against the maker's drawing of the socket that is bought (Q-72).",
                                   "The goggle hangs on this part: no tool marks across the root of its neck, R1.5 there and R2.5 along its edges."])
 
 
@@ -643,7 +649,7 @@ def fn_131(p):
     for bore in ((9.1, "z"), (13.6, "z"), (14.46, "z"), (15.2, "z")):       # nos. 5, 7 and 8
         p.take(*bore)
     return p.done(600, 14, 230, notes=["Bare, for the ground of the cable's braid: the floor of the chamber round the socket. Its walls are anodised.", TURNED.format("The spout's thread M16 x 1 is turned by hand and gets the hard anodise too, no mask", "smaller"),
-                                       "Check no. 5 against the maker's drawing of the socket that is bought (Q-72).",
+                                       f"Check no. {p.no('Hole for the battery socket')} against the maker's drawing of the socket that is bought (Q-72).",
                                        "The case must be tight: no porosity, no hole that breaks through. No sharp edge inside where a cell or a wire lies."])
 
 

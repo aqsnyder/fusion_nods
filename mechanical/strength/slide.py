@@ -39,7 +39,7 @@ BOW = 0.05 / 100 * 36 / 2                   # mm to either side: MISUMI lets a s
 LUGS = -16.9, 16.5                          # mm: the middles of the carrier's lugs beside a pod
 RUB = 0.10, 0.15, 0.20                      # guess: hard coat on greased hard chrome, at the least, as usual and at the most
 NYLON = 0.10, 0.17, 0.25                    # guess: nylon on it; dry on steel it is 0.17 to 0.43
-POD = {BEFORE: (58.5, 33.9, -0.3), NOW: (59.7, 34.2, -0.3)}         # g, and how far its middle lies ahead of the eye and above it, mm: model.py mass
+POD = {BEFORE: (58.5, 33.9, -0.3), NOW: (58.3, 33.9, -0.3)}         # g, and how far its middle lies ahead of the eye and above it, mm: model.py mass
 SIDE, EYECUP = (40, -3), (10, 0)            # mm ahead of the eye and above it: where a finger finds the pod's side, and the eyecup's rim
 MINUTES = 60 * math.degrees(1)
 

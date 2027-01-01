@@ -15,7 +15,7 @@ sight with it?
 A script makes the files from the 3D model and checks them. Nobody has printed them yet.
 
 Two things differ from the real goggle. **A hole runs along each low-light camera's line,** so you see through it straight ahead. And
-**slots take US nickels,** [5.00 g each](https://www.usmint.gov/learn/coin-and-medal-programs/coin-specifications), until it weighs 450 g and hangs on the helmet as the real one will.
+**slots take US nickels,** [5.00 g each](https://www.usmint.gov/learn/coin-and-medal-programs/coin-specifications), until it weighs 438 g and hangs on the helmet as the real one will.
 
 ## What to print
 
@@ -24,7 +24,7 @@ Every piece has its settings in it. Choose your build plate and your filaments, 
 
 | Plate | What is on it | Time | Plastic |
 |---|---|---|---|
-| 1. Head, chin and pods | `head.stl`, `chin.stl`, `pod.stl` twice | 5 h 02 min | 186 g of PLA |
+| 1. Head, chin and pods | `head.stl`, `chin.stl`, `pod.stl` twice | 5 h 01 min | 186 g of PLA |
 | 2. Small pieces | `carrier.stl`, `bridge.stl`, `shoe.stl`, `plug.stl`, `flap-hole.stl`, `flap-near.stl`, `camera-ring.stl` | 1 h 50 min | 42 g of PLA |
 | 3. Battery pack | `pack.stl` | 2 h 47 min | 63 g of PLA |
 | 4. Eyecups and their caps, soft | `eyecup.stl` twice, `day-cap.stl` twice | 1 h 00 min | 21 g of TPU |
@@ -33,13 +33,13 @@ Every piece has its settings in it. Choose your build plate and your filaments, 
 - **PLA does for all but the eyecups and their caps.** It goes soft in a hot car.
 - **Plate 4 needs TPU of hardness 95A or 85A,** from the [spool holder behind the printer](https://wiki.bambulab.com/en/x1/manual/switch-from-ams-to-spool-holder): the AMS [takes only harder kinds](https://wiki.bambulab.com/en/knowledge-sharing/tpu-printing-guide). Without soft eyecups
   the pods' hard rims stand 18 mm before your eyes.
-- **The goggle's pieces are solid,** at 100% infill. Then 39 nickels are enough. With less infill it takes more of them: there is room for 53. The battery pack may be as hollow as you like, it has room for 150.
+- **The goggle's pieces are solid,** at 100% infill. Then 37 nickels are enough. With less infill it takes more of them: there is room for 53. The battery pack may be as hollow as you like, it has room for 150.
 
 For any other printer with a 0.4 mm nozzle and 180 mm of bed, the same pieces are in [`stl/`](https://github.com/aqsnyder/fusion_nods/tree/main/mechanical/try-on/stl), in millimetres, and lie the right way up. Print them in 0.2 mm layers.
 
 | File | What it is | Copies | On the bed, mm | Solid, g | Supports |
 |---|---|---|---|---|---|
-| `head.stl` | Sensor head | 1 | 104 x 51 x 28 | 87 | no |
+| `head.stl` | Sensor head | 1 | 104 x 51 x 29 | 87 | no |
 | `chin.stl` | Chin, below the head | 1 | 96 x 32 x 12 | 23 | no |
 | `carrier.stl` | Pod carrier | 1 | 100 x 36 x 12 | 7 | yes |
 | `bridge.stl` | Mount bridge | 1 | 37 x 56 x 38 | 16 | yes |
@@ -65,7 +65,7 @@ What else it takes:
 | Screw M2.5 x 16, countersunk | 4 | Chin under the head |
 | Screw M3 x 25, pan head | 2 | Hinges of the flaps |
 | Steel rod, 3 mm thick, 100 mm long | 2 | The pods slide on them |
-| US nickels | 114 | 39 in the goggle, 75 in the pack: three rolls |
+| US nickels | 112 | 37 in the goggle, 75 in the pack: three rolls |
 | Cord, 4.8 mm thick, 400 mm long | 1 | Stands in for the battery cable |
 | Hook and loop, a lanyard, tape | | Pack on the helmet, goggle on the helmet, nickels in their slots |
 
@@ -86,7 +86,7 @@ The screws cut their own thread into the plastic. Turn them in slowly, and stop 
 
 ![The printed goggle taken apart, with its screws, rods and nickels](assets/img/try-on/apart.png)
 
-1. **Nickels:** 21 on edge into the trough under the head, 18 flat into the four pockets of the chin. A strip of tape keeps them from rattling.
+1. **Nickels:** 21 on edge into the trough under the head, 16 flat into the four pockets of the chin. A strip of tape keeps them from rattling.
 2. **Chin** under the head: four M2.5 x 16 from below.
 3. **Carrier** on the head: two M2.5 x 8 in front, two M3 x 8 behind. If a rod doesn't pass its holes, clear them with a 3.2 mm drill.
 4. **Pods** between the carrier's lugs, the side with the slots ahead, both rods through everything. A drop of glue holds the rods in the outer lugs, not in the pods. An M2.5 x 6 in the small boss behind each pod presses on the upper rod
@@ -95,7 +95,7 @@ The screws cut their own thread into the plastic. Turn them in slowly, and stop 
 6. **Flaps** on the bridge's two ears, one M3 x 25 each: the one with the small hole on the right, the ring for the near lens on the left. Tighten the screw until the flap stays where you put it.
 7. **Shoe** on the bridge: four M2.5 x 8. If you have the real shoe already, use that one: whether its four holes fit is the first answer.
 8. **Plug** into the socket under the shoe, from behind. The cord goes into its elbow and, at its other end, into the pack. If the plug is loose, a strip of tape holds it.
-9. **Weigh it.** 450 g with the plug. A nickel more or less is 5 g; the pods have slots for twelve more. Laid across a ruler's edge it should balance 14 mm ahead of the head's flat rear side, which is 67 mm ahead of your eyes. The real one: 66.
+9. **Weigh it.** 438 g with the plug. A nickel more or less is 5 g; the pods have slots for twelve more. Laid across a ruler's edge it should balance 14 mm ahead of the head's flat rear side, which is 67 mm ahead of your eyes. The real one: 66.
 10. **Pack:** 19 nickels into each of its four tubes, 18 into the last, with crumpled paper below and above, so that they sit in the middle, and tape over the top. It should weigh 438 g, the real one 437. Hook and loop go on its hollow side.
 11. **Lanyard** through the eye beside the shoe and to the helmet. The printed dovetail carries the weight; it is not made for a fall.
 12. **Caps** on the eyecups, tied to each other by a cord through their tabs. The real goggle needs the same ones by day, because its eyepieces would draw [the sun on the screens](display-optics.md#the-sun-in-an-eyepiece). If an eyecup sits loose, a drop of superglue holds it.
@@ -112,7 +112,7 @@ Numbers 1 to 8 are those of the first picture. Helmet and mount in the model are
 | 4 | The shoe | Do its four holes meet the bridge's, does it lock in the mount, how much does it rock | Holes *25.4 x 19.5 mm* apart |
 | 5 | The plug | Pull it with two fingers from the side, bare and with gloves | *3 mm* between bridge and mount, 6.5 mm to pull |
 | 6 | Flipping it up | Slowly, all the way: does anything touch, does the cord follow | *5 mm* at the start, *16 mm* at the top |
-| 7 | Weight | Half an hour with the pack, half an hour without it | A fifth less pull than an AN/PVS-31A |
+| 7 | Weight | Half an hour with the pack, half an hour without it | Nearly a quarter less pull than an AN/PVS-31A |
 | 8 | Buttons | Find all three blind and with gloves, press each for a second. Does the goggle move? Do you ever touch two at once? | 12 mm apart, their caps 6.2 mm wide (Q-95) |
 | 9 | Caps by day | Press both on and pull them off by their tabs, with gloves and without looking. Do they stay on when you run? | *6 to 16 N* pull one off here, *3 to 7 N* from the real eyecups, which are softer |
 

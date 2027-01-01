@@ -103,7 +103,7 @@ Glass to glass means the time from the end of a pixel's exposure to that pixel's
 
 | ID | Pri | P | Requirement |
 |---|---|---|---|
-| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *450 g* as modelled. |
+| MEC-1 | Should | | Head-unit mass under 450 g, as the [AN/PVS-31A](pvs-31a.md), with the plug of its battery cable: *440 g* as modelled, *about 442 g* with glue, solder and grease. |
 | MEC-2 | Must | | Interpupillary adjustment 58-72 mm. Only the pods with the screens move; sliding one must not tilt its picture by more than *3 arcminutes*. |
 | MEC-3 | Must | | Centre of mass under *80 mm* forward of the helmet mount. |
 | MEC-4 | Must | | Mounts to a standard helmet interface: the Wilcox G24 dovetail ([D-27](decisions.md)). |
@@ -127,7 +127,7 @@ Where each comes from, what the design does about it and how it will be tested: 
 | ENV-6 | Must | | From -40 to +49 °C and back within a minute, three times: no leak, and no fog on any inner surface (503.7). |
 | ENV-7 | Must | | Rain driven by wind, ten days at up to 60 °C and 95% humidity, salt fog (506.6, 507.6, 509.7): stays tight, and every screw, seal and contact still works. |
 | ENV-8 | Must | | Knocks (516.8): works through 40 g for 11 ms in any direction, stays in one piece at 75 g for 6 ms on its mount, and works after 26 falls from 1.22 m [in its case](toughness.md#in-its-case). |
-| ENV-9 | Should | | After a fall from 1.5 m onto a hard floor without its case, in any position, it is still tight and still shows a picture. A bent pod carrier may be exchanged. *The inside [isn't held well enough](toughness.md#a-fall-and-what-is-inside) for it yet, and [the screws under the pods](toughness.md#what-gives-in-a-fall) aren't strong enough.* |
+| ENV-9 | Should | | After a fall from 1.5 m onto a hard floor without its case, in any position, it is still tight and still shows a picture. A bent pod carrier may be exchanged. *The thermal core [isn't held well enough](toughness.md#a-fall-and-what-is-inside) for it yet, and a fall straight onto the mount's shoe may [tear the shoe's screws](toughness.md#what-gives-in-a-fall).* |
 | ENV-10 | Should | | Vibration of vehicles, boats and helicopters (514.8), kept below the 4.3 g rms its thermal core is rated for. |
 | ENV-11 | Must | | A window before a low-light lens, an eyecup and the battery cable can be changed outdoors by hand. |
 | ENV-12 | Should | | A 5 W hand-held radio 0.3 m away does not disturb the picture, and the goggle does not disturb the radio (RS103 and RE102 of MIL-STD-461G as a guide). |

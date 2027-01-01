@@ -37,10 +37,10 @@ code { font: 0.88em PlexMono; }
 .cover .about b { display: block; color: var(--ink); } .cover .about a { color: var(--low); overflow-wrap: anywhere; }
 .contents { page: contents; break-after: page; }
 .contents h1 { font-size: 25pt; letter-spacing: -0.015em; margin: 0 0 0.16in; }
-.contents .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3in; margin: 0 0 0.16in; padding-bottom: 0.11in; border-bottom: 1px solid var(--line); }
+.contents .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3in; margin: 0 0 0.14in; padding-bottom: 0.09in; border-bottom: 1px solid var(--line); }
 .contents .how p { margin: 0; }
-.contents ol { columns: 4; column-gap: 0.28in; list-style: none; margin: 0; padding: 0; font: 7.3pt/1.16 PlexNarrow; }
-.contents li { margin: 0 0 0.05in; } .contents li > a { break-after: avoid; }
+.contents ol { columns: 4; column-gap: 0.28in; list-style: none; margin: 0; padding: 0; font: 7.3pt/1.13 PlexNarrow; }
+.contents li { margin: 0 0 0.045in; } .contents li > a { break-after: avoid; }
 .contents li a { display: grid; grid-template-columns: 1fr auto; gap: 0.1in; }
 .contents li > a { font: 600 8.2pt/1.28 Plex; } .contents li div a { color: var(--soft); }
 .contents .n { font-variant-numeric: tabular-nums; }

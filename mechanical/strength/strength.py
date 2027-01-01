@@ -2,7 +2,7 @@
 """Does the goggle hold 20 m under water, an aircraft's hold and a hard knock? Finite elements on every part that keeps water out or carries a load.
 
     python3 mechanical/strength/strength.py                    # all cases: results.json beside this file, and docs/assets/img/strength.png
-    python3 mechanical/strength/strength.py housing "pod body"  # some of them, printed only
+    python3 mechanical/strength/strength.py housing "pod body"  # some of them: their rows take the place of the old ones
 
 Each part is meshed from its STEP file in mechanical/parts with quadratic tetrahedra. Where water touches is not marked by hand: the whole
 unit is drawn into small cells, a ball rolls round it from outside, and every face it reaches gets the pressure. What a neighbour catches it
@@ -11,6 +11,7 @@ hands on where the two touch, and a face that would lift off its neighbour is le
 Needs Onshape access as mechanical/onshape/seal.py does, and gmsh, scikit-fem, pypardiso, manifold3d, numpy, scipy, matplotlib and Pillow.
 """
 import fnmatch
+import itertools
 import json
 import multiprocessing
 import pathlib
@@ -589,17 +590,29 @@ def draw_unit(job):
 
 
 def main(*names):
-    import tempfile
-    jobs = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "cells", "pod cover", "button lid", "mount bridge", "pod body"]
-    fresh = multiprocessing.get_context("spawn")
-    with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(1, max_tasks_per_child=1, mp_context=fresh) as pool:      # two at a time can need more than 16 GB
-        list(pool.map(draw_unit, [(k, tmp) for k in sorted({PARTS[j][1] for j in jobs if j in PARTS})]))
-        results = [r for rs in pool.map(one, [(j, tmp) for j in jobs]) for r in rs]
-        results += windows() + held()
-        if not names:
-            (HERE / "results.json").write_text(json.dumps({"about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good, for silicone a tenth of what tears it.",
-                                                           "mass": dict(zip(("goggle", "pods"), (round(weight("pod", "camera", "head")[0]), round(weight("pod")[0])))), "cases": results}, indent=1) + "\n")
-            sheet(pathlib.Path(tmp), results, ROOT / "docs/assets/img/strength.png")
+    jobs, record, work = list(names) or ["housing", "battery lid", "battery tray", "bracket", "bottom cover", "rear cover", "bridge", "cells", "pod cover", "button lid", "mount bridge", "pod body"], HERE / "results.json", HERE / "work"
+    work.mkdir(exist_ok=True)                               # git leaves it out: the stress in every part, for the picture
+    mass = dict(zip(("goggle", "pods"), (round(weight("pod", "camera", "head")[0]), round(weight("pod")[0]))))
+    cases, seen, key = json.loads(record.read_text())["cases"], set(), lambda r: (r["case"], r["load"])
+
+    def write(cases):
+        record.write_text(json.dumps({"about": "Written by strength.py. stress and yield in MPa, moves in mm, holds in g, takes up in J. For the windows, yield is the stress they may carry for good, for silicone a tenth of what tears it.",
+                                      "mass": mass, "cases": cases}, indent=1) + "\n")
+    with ProcessPoolExecutor(1, max_tasks_per_child=1, mp_context=multiprocessing.get_context("spawn")) as pool:             # two at a time can need more than 16 GB
+        list(pool.map(draw_unit, [(k, str(work)) for k in sorted({PARTS[j][1] for j in jobs if j in PARTS})]))
+        for rows in itertools.chain(pool.map(one, [(j, str(work)) for j in jobs]), [windows() + held()]):
+            new = {key(r): r for r in rows}
+            seen |= new.keys()
+            cases = [new.pop(key(r), r) for r in cases] + list(new.values())
+            write(cases)                                    # at once: a whole run takes half an hour
+    if not names:
+        write([r for r in cases if key(r) in seen])
+    for old in work.glob("*.pkl"):
+        old.unlink()
+    if all((work / f"{name}.npz").exists() for name in VIEWS):
+        sheet(work, cases, ROOT / "docs/assets/img/strength.png")
+    else:
+        print("the picture needs all parts, so a whole run first")
 
 
 if __name__ == "__main__":

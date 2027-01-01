@@ -56,7 +56,7 @@ An AN/PVS-14, the older single tube, is sold for [1 m for 30 minutes](https://cd
 - **Pods and housing are separate rooms.** The 30 wires of each pod's cable run through a silicone boot, and the gaps between the wires are filled with silicone at both ends. A leak in one
   shouldn't reach the other, as far as the silicone [seals on the wires](mechanical.md#glue-sealant-and-grease) (Q-103).
 - **The port.** A small sealing screw in the bottom cover opens into the housing. Through it the closed housing, with the mount bridge and the back of the battery socket, is pumped out and watched for
-  leaks. It holds *57 cm³* of air. The pods have no port: each, with *12 cm³*, is tested through the seat of its cable boot before the boot goes on (Q-81).
+  leaks. It holds *60 cm³* of air. The pods have no port: each, with *13 cm³*, is tested through the seat of its cable boot before the boot goes on (Q-81).
 - **The battery pack has a valve,** a silicone umbrella that opens outwards at a few millibars. High up and in the heat it lets air out, and water presses it shut. For the gas of a failing cell it is [far too small](power.md#if-a-cell-fails).
 - **The buttons** are three silicone keys on a plate. At 20 m the water presses each with *11 N*: plate and switch carry that between them, and the firmware ignores all three pressed at once. One that stays down, from dirt or a broken switch, is left out after ten
   seconds (D-125). In the cold the closed housing pulls the keys in: *one in six* of v0.14's goggles would have pressed a button itself after a night at -46 °C, of v0.15's [none does](mechanical.md#do-the-buttons-click) (D-124).
@@ -175,7 +175,7 @@ dry nitrogen is as damp as the room after some hours, and a bag of drying agent 
 
 | In a room of 22 °C and 50 % unless it says otherwise | Sensor head | Each eyepiece | Battery pack |
 |---|---|---|---|
-| Air inside | 57 cm³ | 12 cm³ | 62 cm³ |
+| Air inside | 60 cm³ | 13 cm³ | 62 cm³ |
 | Damp that gets in, were its rings of fluorosilicone | *11 mg a day* | *2.2* | *5.1* |
 | Damp that gets in with what is done below | *0.8 mg a day* | *0.4* | *0.5* |
 | Drying agent | 1 g | 0.3 g | 0.8 g |
@@ -298,7 +298,7 @@ with the pack at its other end the goggle is an antenna that is tuned to about *
 | The ring resonates at | *50 to 113 MHz* | *70 to 148 MHz* | no more |
 | Current along the cable's shields | *up to 1.6 A* | *up to 1.5 A* | *up to 45 mA* |
 | What it brings to the screens' inputs, of [what they bear](https://www.ti.com/lit/pdf/sllseo9) | *0.2 to 4.4 times* | *0.2 to 4.3 times* | *at most 0.2 times* |
-| The same on a table | *0.2 to 2.6 times* | *0.2 to 15.3 times* | *at most 0.3 times* |
+| The same on a table | *0.2 to 2.6 times* | *0.2 to 15.2 times* | *at most 0.3 times* |
 
 v0.14 may have been spared by chance, where a screw of the carrier bites through its coat. Otherwise the picture may flicker or tear while somebody close by talks on the wrong channel. The cure is part of v0.15 (D-139): **magnetic foil round three cables,** 0.1 mm thick and wound three times. It turns the swing into a little warmth, like the
 lump on a monitor's cable. Two strips, 7 mm wide, go round each screen's cable where it lies on the bottom cover, and one of 60 mm round the battery cable between its first two clips on the helmet, under [self-fusing silicone tape](https://www.zoro.com/i/G8512095/). All come from [one sheet for $24](https://www.digikey.com/en/products/detail/tdk/IFF08-100ND300X200/9490983). Those in the goggle weigh 0.3 g. Without the third
@@ -364,13 +364,13 @@ Finite elements on every machined part that keeps water out or carries a load, f
 
 | Part | 20 m of water | Moves | Aircraft's hold | Moves |
 |---|---|---|---|---|
-| Sensor housing | *17 times* | 0.02 mm | *40 times* | 0.01 mm |
+| Sensor housing | *14 times* | 0.03 mm | *33 times* | 0.01 mm |
 | Rear cover | *12 times* | 0.03 mm | *6.0 times* | 0.11 mm |
-| Bottom cover | *6.5 times* | 0.09 mm | *3.4 times* | 0.18 mm |
+| Bottom cover | *6.3 times* | 0.09 mm | *3.4 times* | 0.19 mm |
 | Button cover | *19 times* | 0.01 mm | *20 times* | 0.01 mm |
-| Mount bridge, hollow | *94 times* | 0.01 mm | *153 times* | 0.00 mm |
+| Mount bridge, hollow | *94 times* | 0.01 mm | *154 times* | 0.00 mm |
 | Pod body | *11 times* | 0.03 mm | *27 times* | 0.01 mm |
-| Pod cover | *7.2 times* | 0.06 mm | *5.7 times* | 0.05 mm |
+| Pod cover | *5.2 times* | 0.09 mm | *4.9 times* | 0.06 mm |
 | Battery case | *2.6 times* | 0.45 mm | *6.4 times* | 0.19 mm |
 | Battery lid | *4.5 times* | 0.20 mm | *4.5 times* | 0.10 mm |
 | Thermal window, germanium | *7.0 times* | 0.001 mm | | |
@@ -385,30 +385,46 @@ Now a ring is screwed in front of the glass, 0.93 mm thick. It bears *4.5 times*
 
 | Load | The metal yields at | Its screws stretch at | v0.14's did at | Wanted |
 |---|---|---|---|---|
-| Whole goggle, 450 g, on its mount: down | *350 g* | *260 g* | *84 g* | 75 g (ENV-8) |
-| Ahead or back | *410 g* | *270 g* | *88 g* | 75 g |
-| Sideways | *525 g* | *230 g* | *75 g* | 75 g |
-| Both pods on their carrier: down, up, ahead, back | *1,190, 880, 1,360, 1,250 g* | *2,670, 1,610, 3,010, 3,220 g* | *680, 250, 800, 470 g* | 500 g for a fall |
-| The same in its weakest direction | *800 g* | *1,500 g* | *230 g* | 500 g |
+| Whole goggle, 440 g, on its mount: down | *360 g* | *260 g* | *84 g* | 75 g (ENV-8) |
+| Ahead or back | *420 g* | *270 g* | *88 g* | 75 g |
+| Sideways | *540 g* | *230 g* | *75 g* | 75 g |
+| Both pods on their carrier: down, up, ahead, back | *1,210, 890, 1,400, 1,280 g* | *2,700, 1,630, 3,070, 3,290 g* | *680, 250, 800, 470 g* | 500 g for a fall |
+| The same in its weakest direction | *820 g* | *1,530 g* | *230 g* | 500 g |
 
 ### What gives in a fall
 
-On earth that gives way by a centimetre a fall of 1 m brings some *200 g*, and nothing gives. On concrete the housing is stopped dead and both eyepieces want to go on. From 1.5 m (ENV-9) they bring *1.8 J* with them, and what holds them has to take that up.
+On earth that gives way by a centimetre a fall of 1 m brings some *200 g*, and nothing gives. On concrete the housing is stopped dead and both eyepieces want to go on. From 1.5 m (ENV-9) they bring *1.7 J* with them, and what holds them has to take that up.
 [Calculated](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#a-fall-for-the-metal), in seven directions:
 
 ![What each rear screw of the bracket has to hold, by the height of the fall](assets/img/bend.svg)
 
 - **In v0.14 the screws went first.** Each of the two rear ones would have had to hold up to *3,600 N* until the fall is over, and the head of an ordinary one tears off at *1,360*. In the worst direction that was so from *0.2 m* on.
   Where the carrier is pulled up, its metal would have cracked at a sharp corner before 1.5 m as well.
-- **Now the carrier gives, as it should** (D-126). Its two M3 of titanium have to hold *3,300 N* at most and stretch at *4,160*. Its own metal stretches by *5 %* in its worst corner, and bears 11.
+- **Now the carrier gives, as it should** (D-126). Its two M3 of titanium have to hold *3,200 N* at most and stretch at *4,160*. Its own metal stretches by *5 %* in its worst corner, and bears 11.
   Up to *0.3 mm* of that stay. Then it is changed, with its four screws, and the FPGA lines the pictures up again. Pins, lugs and housing hold, although an eyepiece's front pin alone then bears what goes ahead, because the rear one
   [runs in a slot](mechanical.md#do-the-eyepieces-slide) (D-137).
 - **If the pods land first, all the rest hangs on them,** 2.8 times as much, and on one alone 6.5 times. The carrier bears that from at least *0.8 m* onto both and *0.3 m* onto one. The soft eyecups, which make it gentler, aren't counted.
 - **A pod pushed ahead strikes the housing** behind it: when the housing lands from *0.8 m* on, when both pods do from *0.2*, one alone from *0.1*. That blow isn't calculated. A lanyard and a [hard case](#in-its-case) are part of the outfit.
+- **The mount's shoe meets the floor first in one fall of four,** and the floor then pushes the mount bridge back. Its four screws had all of that to hold, right beside the O-ring under its foot, and would have torn at *1,250 g*.
+  Now the foot leans on a ridge of the housing, and they bear more than *3,000* (D-147). What gives first are the shoe's own four screws, at *1,400 g*. That is what comes of *half a metre*, if all of the fall goes straight into the shoe and only
+  the bridge and the pod carrier give. Most falls turn the goggle as well, and crush the shoe's corner. So it may come off its mount, but it stays whole and tight.
+
+### When a corner lands first
+
+In another fifth of all falls the cover of the underside meets the floor first, mostly with one of its two front corners. Nothing soft is there, the main board's bay has thin walls, and the cover's O-ring runs 2.4 mm behind the edge.
+So [this landing](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#the-dent) is followed step by step, from 1.5 m onto concrete with all of the goggle's weight right behind the corner, the worst case:
+
+![The corner after the landing, cut at the height of the O-ring and along its diagonal, coloured by how far the metal was stretched](assets/img/dent.png)
+
+- **The dent is *1.3 mm* deep,** and *1.2* of them stay. Inside, the nearest thing stands 6.8 mm behind it. The metal is pressed together. At the cover's lower edge it is stretched to its limit and may crack, outside of the O-ring.
+- **The O-ring holds, but with less to spare.** For a few millimetres beside the corner its groove is *0.05 to 0.12 mm* wider afterwards. There the ring is still squeezed by *12 to 20 %*, where it was 25. At the loosest sizes that the drawings allow it may not touch any more.
+  So after a fall onto something hard a dented corner gets a new ring and a [leak test](#how-it-will-be-tested).
+- **That is why the corners are thicker.** The bay's walls are 1.2 mm thick, since the goggle [got lighter](mechanical.md#where-the-last-10-g-came-off). In its corners, too, that would have made the groove *0.12 to 0.20 mm* wider, two to four times as much in the same calculation, and left the ring squeezed by only *4 to 12 %*.
+  With 1.8 mm there and nowhere else it comes close to walls of 1.5 mm all round, *0.02 to 0.09*, for 0.4 g.
 
 ## A fall, and what is inside
 
-The housing stops within a millisecond, and what is in it swings on. From 1.5 m onto concrete, without the case (ENV-9), that is *1,400 g* on a corner, which gives way, and up to *3,800 g* flat on a face
+The housing stops within a millisecond, and what is in it swings on. From 1.5 m onto concrete, without the case (ENV-9), that is *1,400 to 2,100 g* on a corner, which gives way, and up to *3,800 g* flat on a face
 ([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#a-fall-for-what-is-inside)). In v0.14 three things inside weren't held well enough for that. Two now are, the thermal core isn't.
 
 ![Three circuit boards, coloured by how far their faces stretch in a fall: on the left in v0.14, on the right in v0.15 with one more screw or two soft strips](assets/img/fall.png)
@@ -422,7 +438,7 @@ The housing stops within a millisecond, and what is in it swings on. From 1.5 m 
 | Screen boards | Four screws at their corners, soft strips between their plugs and the pod's cover | *0.2 mm* | *1,600* | No strips: *0.6 mm*, *5,400* |
 | Camera boards, button board | Four screws each | *0.1 mm* at most | *1,300* at most | The same |
 
-Flat on a face it is up to twice as much, but not for the screen boards: the carrier of their pods gives way at 1,250 g.
+Flat on a face it is up to twice as much, but not for the screen boards: the carrier of their pods gives way at 1,280 g.
 
 - **Chips bear that a few dozen times.** A board as large as a phone's stretched by 4,000 millionths when it was [dropped on purpose](https://core.ac.uk/download/48632523.pdf). After 20 falls none to two of ten chips had
   lost a joint, in the worst batch four. Glue along the edges of the two largest chips makes [about ten times as many falls](https://core.ac.uk/download/19159986.pdf) of it. It goes on once the main board has proven itself.
@@ -451,7 +467,7 @@ ENV-8 lets the closed case fall 26 times from 1.22 m, once onto each of its face
 | Goggle | *130 to 170 g* | *105 to 145 g* | *100 to 155 g* |
 | Battery pack | *160 to 200 g* | *115 to 175 g* | *115 to 200 g* |
 | Pods on their carrier, of what bends it for good | *18 to 22 %* | *13 to 17 %* | *12 to 16 %* |
-| Thermal core, of the shocks that its maker tests it with | *73 to 81 %* | *43 to 63 %* | *43 to 66 %* |
+| Thermal core, of the shocks that its maker tests it with | *74 to 82 %* | *43 to 63 %* | *43 to 66 %* |
 | Battery cells, of the [United Nations' shock test](https://www.tuvsud.com/-/jssmedia/regions/us/pdf-files/infographics/tuvsud-un-dot-38-3-tests-infographic.pdf) for lithium batteries | *150 %* | *80 to 120 %* | *80 to 140 %* |
 
 The lower number holds if the case stops dead, the higher one if it springs back from the floor with *three tenths* of its speed while what lies in it still goes down. How a real case springs back is not known.
@@ -467,7 +483,7 @@ A trial with the [printed goggle](try-on.md) and a $25 sensor will show how far 
 ## Vibration
 
 Everything has frequencies at which it rings, and shaken there it swings many times as far as what shakes it. Worked out from the stiffness of the mount bridge and the pod carrier
-([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *139 Hz*, tilts at *194 Hz* and turns at *219 Hz*. The circuit boards ring
+([how](https://github.com/aqsnyder/fusion_nods/blob/main/mechanical/strength/README.md#vibration)), the goggle nods on its mount at *141 Hz*, tilts at *197 Hz* and turns at *218 Hz*. The circuit boards ring
 from *1,580 Hz* up.
 
 ![How much harder the thermal core is shaken than the goggle's mount, by frequency](assets/img/vibration.png)
@@ -475,8 +491,8 @@ from *1,580 Hz* up.
 | Shaken | Mount | Thermal core | Screens | Mount bridge |
 |---|---|---|---|---|
 | As [night sights are tested](https://NightVisionEquipmentEmittedReflec.emilspec.com/MIL-PRF-49064/page5.html): 5 to 55 Hz, 0.38 mm to each side | Up to 4.6 g | *Up to 4.8 g* | | |
-| In a truck, strapped down without its case | 1.04 g rms | *1.3 to 1.4 g rms* | *2.2 to 2.4 g rms* | *12 MPa* |
-| The standard's [general test](https://www.desolutions.com/?p=2651), an hour in each direction | 7.7 g rms | *24 to 28 g rms* | *27 to 32 g rms* | *62 MPa* |
+| In a truck, strapped down without its case | 1.04 g rms | *1.3 to 1.4 g rms* | *2.1 to 2.4 g rms* | *12 MPa* |
+| The standard's [general test](https://www.desolutions.com/?p=2651), an hour in each direction | 7.7 g rms | *24 to 28 g rms* | *27 to 32 g rms* | *61 MPa* |
 
 The core allows [4.3 g rms](https://www.acalbfi.com/nl/file/16133/Boson-Plus-Product-Datasheet-Rev-114.pdf), and the bridge's metal [159 MPa](https://quickparts.com/wp-content/uploads/2024/05/Aluminum-7075.pdf), however often. The bridge's stress is three times its rms value.
 
@@ -496,10 +512,10 @@ The whole head unit in 2.3 million cells ([how](https://github.com/aqsnyder/fusi
 
 | | Heat inside | Screens | Housing | Image sensors | FPGA | Converters |
 |---|---|---|---|---|---|---|
-| Night picture, still air | 9.3 W | *24.8 °C* | *24.9 °C* | *29.6 °C* | *27.6 °C* | *27.4 °C* |
-| Night picture, 1 m/s of wind | 9.3 W | *15.5 °C* | *15.7 °C* | *20.4 °C* | *18.4 °C* | *18.2 °C* |
-| All white picture, still air | 11.1 W | *32.8 °C* | *27.6 °C* | *32.4 °C* | *30.3 °C* | *30.1 °C* |
-| Night picture, both infrared lights on, still air | 12.5 W | *29.5 °C* | *33.0 °C* | *37.6 °C* | *35.7 °C* | *35.5 °C* |
+| Night picture, still air | 9.3 W | *24.9 °C* | *25.0 °C* | *29.7 °C* | *27.7 °C* | *27.5 °C* |
+| Night picture, 1 m/s of wind | 9.3 W | *15.6 °C* | *15.7 °C* | *20.5 °C* | *18.5 °C* | *18.3 °C* |
+| All white picture, still air | 11.1 W | *33.0 °C* | *27.6 °C* | *32.5 °C* | *30.3 °C* | *30.2 °C* |
+| Night picture, both infrared lights on, still air | 12.5 W | *29.5 °C* | *33.0 °C* | *37.7 °C* | *35.8 °C* | *35.6 °C* |
 
 What limits it are the parts, not the metal:
 
@@ -513,7 +529,7 @@ What limits it are the parts, not the metal:
 | [Battery cells](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | -40 to 60 °C; charged only from 0 °C up | Not on the sheet | In the air's temperature |
 | [Battery plug and cable](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) | -40 to 125 °C | | |
 
-The small parts hold the climate. All 148 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
+The small parts hold the climate. All 150 part numbers on the boards were looked up one by one: every one is made for -40 to 85 °C or more, except the image sensor
 ([list and check](https://github.com/aqsnyder/fusion_nods/blob/main/order/climate.csv)). But the boards are warmer than the air, so each part was also looked at where it sits,
 in still air of 49 °C. All are within what their makers allow:
 
@@ -542,12 +558,12 @@ nearly as much as its own electronics give off. Degrees above the air, once ever
 |---|---|---|---|---|---|
 | Switched off, still air | *23 °C* | *19 °C* | *19 °C* | *19 °C* | *19 °C* |
 | Switched off, 1 m/s of wind | *14 °C* | *11 °C* | *11 °C* | *11 °C* | *11 °C* |
-| Night picture, still air | *43 °C* | *39 °C* | *40 °C* | *44 °C* | *42 °C* |
-| All white picture, still air | *51 °C* | *42 °C* | *42 °C* | *47 °C* | *44 °C* |
+| Night picture, still air | *44 °C* | *40 °C* | *40 °C* | *44 °C* | *42 °C* |
+| All white picture, still air | *51 °C* | *42 °C* | *43 °C* | *47 °C* | *44 °C* |
 | All white picture, 1 m/s of wind | *36 °C* | *28 °C* | *28 °C* | *33 °C* | *30 °C* |
 
 - **Switched off it bears that day.** The screens come to *70 °C* and may be stored at 80, everything else stays cooler. Its metal has *66 °C* then: take hold of it with gloves.
-- **Switched on it would get too hot,** the screens *90 °C* in still air. So the program [goes dark by itself](firmware.md#what-it-does-by-itself) before that (D-134), in the simulated sun when they have *75 °C*. A thermometer beside each tells it (D-144). Without them it would be *80 °C*.
+- **Switched on it would get too hot,** the screens *91 °C* in still air. So the program [goes dark by itself](firmware.md#what-it-does-by-itself) before that (D-134), in the simulated sun when they have *75 °C*. A thermometer beside each tells it (D-144). Without them it would be *80 °C*.
 - **The light alone** harms neither the [cameras](low-light.md#the-lens) nor the [thermal core](thermal.md#things-that-do-not-change-with-electronics). In an eyepiece it doesn't burn the screen either, but it
   [ages it](display-optics.md#the-sun-in-an-eyepiece). So by day two caps belong on the eyecups (D-133).
 
@@ -586,7 +602,7 @@ What v0.14 fell short in besides, and what cures it now, stands in the sections 
 | **The battery pack in a hot car.** Its cells are made for 60 °C at most, ENV-5 asks for 71 °C | Shortens their life, or worse | Take the pack out of a car in the sun, as with any lithium-ion battery |
 | **The battery pack in the sun of the hottest day.** Black, it gets *about 20 °C* warmer than the air in a breeze, *nearly 40* in still air, so *70 to 87 °C* at 49. Its gauge switches off at 75 °C (D-109); the cells are allowed [80](https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf) | The line warns from 60 °C on, BATTERY HOT. Then the goggle goes dark until the pack is below 70 °C again. ENV-1 speaks of the air and not of the sun | Shade. A light coat would keep *a third to a half* of the warming away |
 | **The sun in an open eyepiece** ages the screen: after some days with the sun on them [a line stays in the picture](display-optics.md#the-sun-in-an-eyepiece) | It gets no worse at night, and nothing breaks | Two soft caps for the day, [printed](try-on.md#what-to-print) of TPU (D-133), or the goggle lies with its eyepieces down |
-| **A fall on concrete** without the case [bends the pod carrier](#what-gives-in-a-fall) | It holds, but has to be changed with its four screws, and the pictures lined up again | A spare carrier in the case (ENV-9) |
+| **A fall on concrete** without the case [bends the pod carrier](#what-gives-in-a-fall), or tears the screws of the mount's shoe | It holds, but has to be changed with its four screws, and the pictures lined up again | In the case a spare carrier, and screws for both (ENV-9) |
 | **A battery cell that fails.** Plates that blow out, paper between the cells and necks in their strips (D-131) are to keep the case whole and the other cells out of it, but nobody has tried that | At the worst the pack burns behind the head. Rare, but nothing else here is as dangerous | A pack that is made to fail (Q-104). [What to do then](power.md#if-a-cell-fails). Nobody wears a pack before |
 | **The thermal core in a hard fall** gets *up to 3.4 times* what its maker tests it with, and only two soft pads stand behind it | It is the dearest part and has no spare | A lanyard and [the case](#in-its-case), in which it stays within its maker's tests. Screws into the four threads in its back, as its maker prefers, once their places are known (Q-28). Rubber round the housing only helps if it is *6 mm* thick |
 | **The battery pack's contacts in salt water.** With the plug out, 8.4 V stand open to the water: in the pack's socket, or at the loose end of the cable | *3 to 15 mA* flow through sea water between them. *Within minutes* that takes the gold off the plus contact, and within the two hours of ENV-2 a good part of its brass. In fresh water it is a hundredth | A [soft cap](https://www.fischerconnectors.com/sites/default/files/specifications/tech_specs_vol2_ultimate_v.2.9.pdf) on a cord for each open end, by the plug's own maker (D-130). They are tight at 2 m, not at 20, but behind them only a film of water is left. They have to be on before it gets wet |
@@ -609,7 +625,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
 3. **At home.** Fog and ice on the printed goggle (Q-110, Q-111), fuel and repellent on offcuts (Q-113). Sand on the first pod's metal before its lenses go in, and on the three buttons (Q-108). Then the leak test again.
 4. **Cold and hot chamber** with a 9.3 W heater in place of the electronics and thermocouples where the table above gives numbers. Then three times from -40 to 49 °C within a minute, with fresh bags of drying agent, looking for fog on the windows.
    And a clear summer noon in the open, heater off and on, against the [table for the sun](#in-the-sun).
-5. **Falls.** First the [printed goggle](try-on.md) in the case, 26 from 1.22 m, with a shock sensor in it (Q-107). Then the metal one, with a steel dummy in place of the thermal core and dead boards: the same 26, some from 1.5 m without the case, and the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
+5. **Falls.** First the [printed goggle](try-on.md) in the case, 26 from 1.22 m, with a shock sensor in it (Q-107). Then the metal one, with a steel dummy in place of the thermal core and dead boards: the same 26, some from 1.5 m without the case, one of them onto a front corner of the underside and one onto the mount's shoe, and the leak test again. A shock sensor for 5,000 g on the dummy shows how hard a fall
    really is, and after each one the largest capacitors of every board are measured.
 6. **Shaker,** 7.7 g rms for an hour in each direction, with the same dummy and dead boards. Then every screw and connector is looked at, and the leak test comes again. Last of all a pressure washer with hot water, or a test house's [jet](#under-a-hot-jet), on all sides of the empty housing (ENV-13).
 7. **A screen, a camera and board A in the cold and hot chamber** on their own, the camera with a far chart to look at.
@@ -622,6 +638,7 @@ In this order, so that nothing expensive gets wet, frozen or dropped before the 
   grease them anew. Pull the soft eyecups off before you rinse: their lip keeps sand out, but it also holds back salt water that has crept in behind it.
 - Mud comes off under a tap or a garden hose, with cool water. Never with a pressure washer: [it wouldn't leak](#under-a-hot-jet), but the screens would get as warm as they may be stored. Never hot water on a goggle that has lain in the frost: the germanium window could crack.
 - After dust and sand: rinse first, wipe after. A dry cloth drags the grains over the windows. Then wipe the pins on which the eyepieces slide and grease them anew. Open caps, battery and covers only when all of it is clean, because one grain under an O-ring is a leak.
+- After a fall onto something hard: look at the corners of the underside, at the mount's shoe and at its four screws. A dented corner gets [a new O-ring](#when-a-corner-lands-first) behind it.
 - Every opening costs the sealing screws: new ones, and a look at the O-ring. A little PFPE grease ([Krytox GPL 203](mechanical.md#glue-sealant-and-grease)) on the ring, none on the windows.
 - Close it with fresh bags of drying agent and test it through the port. Bags are changed [every two months](#does-it-fog-inside), in the tropics every three weeks ([how to get at them](mechanical.md#opening-it-again)).
 - Wipe gun oil, fuel and insect repellent off at once and wash with mild soap: rubber and plastic [swell in them](#what-fuel-and-cleaners-do). No bleach, no strong cleaner.

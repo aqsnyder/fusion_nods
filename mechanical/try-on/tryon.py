@@ -261,8 +261,9 @@ def pieces(parts=None):
     long, middle, floor = 21 * THICK + SPARE, 70.0, -24.2
     over = [(q, z) for name, z in (("Screw M2.5 x 6", 8.6), ("Screw M2.5 x 8", 7.7)) for q in places(name)]       # and from bridge and carrier: down to that height
     big = [(x, f, top - 3) for x, f, top in places("Screw M3 x 8")]          # the carrier's two rear ones, by the seats of their heads: here with pan heads
+    back = pick("head", "Mount bridge")[0].bounding_box()[1]       # of its foot. The ridge behind it stays 0.25 mm away, in metal 0.05, and gets no round where it grows out of the top
     head = block.trim_by_plane((0, 0, 1), SPLIT) - fuse(
-        look + [box(-long / 2, long / 2, middle - r, middle + r, SPLIT - 1, SPLIT + r), across(middle, SPLIT + r, r, -long / 2, long / 2)]
+        look + [box(-20, 20, back - 0.25, f1 + 0.5, seam, seam + 4), box(-long / 2, long / 2, middle - r, middle + r, SPLIT - 1, SPLIT + r), across(middle, SPLIT + r, r, -long / 2, long / 2)]
         + [upright(x, f, bite, SPLIT - 1, SPLIT + 8.6) for x, f in under] + [upright(x, f, bite, z, 15) for (x, f, _), z in over] + [upright(x, f, BITE[3], 7.6, 15) for x, f, _ in big])
     out["head"] = Piece(head, "as worn", coins=stack(21, (0, middle, SPLIT + COIN / 2), 0))
     pockets = [(s * x, 80.5) for x in (11.6, 35.2) for s in (1, -1)]
@@ -343,7 +344,7 @@ def pieces(parts=None):
 
 
 # ---------------------------------------------------------------- weight, balance and what one sees
-REAL = {"g": 450, "ahead": 66, "up": 4, "pack": 437}        # the goggle with the plug in it: model.py mass, docs/mechanical.md
+REAL = {"g": 439, "ahead": 66, "up": 5, "pack": 437}        # the goggle with the plug in it: model.py mass, docs/mechanical.md
 SCREWS = 10.0, (0.0, 80.0, 12.0)                            # all of them, and about where [E]
 APART = "pack", "camera-ring", "day-cap"                    # they don't hang in front of the eyes
 

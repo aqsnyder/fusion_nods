@@ -2,7 +2,7 @@
 
 A STEP file for every part that has to be made, and a drawing for each metal one. The STEP file is the geometry; the drawing adds
 what a STEP file can't carry: threads, fits, the sizes that matter with their tolerances, the finish and what to keep bare. Both
-come from the Onshape model v0.15.2 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
+come from the Onshape model v0.15.4 through [`onshape/machining.py`](../onshape/machining.py), so don't edit them here.
 
 **Revision 0.1, 2027-01-01. Nothing has been ordered and no shop has seen them.** **No metal is cut before a low-light lens has been measured.** Try the [printed goggle](../try-on/README.md) on the helmet first too, and
 measure the bought parts: Q-28, Q-32, Q-34 and Q-72 in [open questions](../../docs/open-questions.md) can still move holes and faces.
@@ -24,17 +24,17 @@ Not masked are the two threads that are turned by hand, the focus thread and the
 
 | Part | Per goggle | Drawing | Model | Mass | The size that matters most |
 |---|---|---|---|---|---|
-| FN-101 Pod body | 2 | [PDF](FN-101.pdf) | [STEP](FN-101.step) | 14.1 g | Front pin holes 3.012 +0.015/0 mm and the rear slots' flats, parallel to them within 0.01 mm (MEC-2, D-137). Focus thread M37 x 0.75 |
-| FN-102 Pod cover | 2 | [PDF](FN-102.pdf) | [STEP](FN-102.step) | 6.2 g | O-ring groove round its rim, which plugs into an opening of 34.50 x 36.35 mm |
+| FN-101 Pod body | 2 | [PDF](FN-101.pdf) | [STEP](FN-101.step) | 13.8 g | Front pin holes 3.012 +0.015/0 mm and the rear slots' flats, parallel to them within 0.01 mm (MEC-2, D-137). Focus thread M37 x 0.75 |
+| FN-102 Pod cover | 2 | [PDF](FN-102.pdf) | [STEP](FN-102.step) | 5.6 g | O-ring groove round its rim, which plugs into an opening of 34.50 x 36.35 mm |
 | FN-103 Lens cell | 2 | [PDF](FN-103.pdf) | [STEP](FN-103.step) | 7.7 g | The two lens bores, 0.05 mm coaxial with the focus thread. Grip to the field lens's seat 5.20 ±0.03 mm, which keeps the glass off the screen |
-| FN-106 Display carrier | 2 | [PDF](FN-106.pdf) | [STEP](FN-106.step) | 3.7 g | The bare face the screen lies on, flat within 0.02 mm |
+| FN-106 Display carrier | 2 | [PDF](FN-106.pdf) | [STEP](FN-106.step) | 3.2 g | The bare face the screen lies on, flat within 0.02 mm |
 | FN-107 Field lens retaining ring | 2 | [PDF](FN-107.pdf) | [STEP](FN-107.step) | 0.4 g | Outside diameter |
-| FN-111 Sensor housing | 1 | [PDF](FN-111.pdf), A1 | [STEP](FN-111.step) | 82.0 g | Camera seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart, top face square to them within 0.03 mm (REG-1, MEC-2) |
+| FN-111 Sensor housing | 1 | [PDF](FN-111.pdf), A1 | [STEP](FN-111.step) | 77.1 g | Camera seats in one plane within 0.03 mm, bores 62.00 ±0.03 mm apart, top face square to them within 0.03 mm (REG-1, MEC-2) |
 | FN-112 Rear cover | 1 | [PDF](FN-112.pdf) | [STEP](FN-112.step) | 9.1 g | O-ring groove round its rim, for an opening of 86.60 x 25.20 mm. Pillars that cool the thermal core, bare. Two steps that clear the cables' frames |
-| FN-113 Bottom cover | 1 | [PDF](FN-113.pdf) | [STEP](FN-113.step) | 10.3 g | O-ring groove round its rim, for an opening of 93.00 x 28.30 mm. Bosses that clamp board A |
+| FN-113 Bottom cover | 1 | [PDF](FN-113.pdf) | [STEP](FN-113.step) | 10.3 g | O-ring groove round its rim, for an opening of 93.60 x 28.90 mm. Bosses that clamp board A |
 | FN-116 Spot light barrel | 1 | [PDF](FN-116.pdf) | [STEP](FN-116.step) | 0.8 g | Bore for the lens, square to the shank |
 | FN-118 Button lid | 1 | [PDF](FN-118.pdf) | [STEP](FN-118.step) | 4.6 g | Recesses for the keys' flanges, 0.60 ±0.03 mm deep: they are the seal |
-| FN-121 Camera cell | 2 | [PDF](FN-121.pdf) | [STEP](FN-121.step) | 9.3 g | Lens thread square to the sensor's seat, 0.02 mm (MEC-6). Front end that the window cap's O-ring lies on |
+| FN-121 Camera cell | 2 | [PDF](FN-121.pdf) | [STEP](FN-121.step) | 8.3 g | Lens thread square to the sensor's seat, 0.02 mm (MEC-6). Front end that the window cap's O-ring lies on |
 | FN-122 Camera nut | 2 | [PDF](FN-122.pdf) | [STEP](FN-122.step) | 0.3 g | Face on the housing |
 | FN-129 Camera window cap | 2 | [PDF](FN-129.pdf) | [STEP](FN-129.step) | 1.6 g | Seat of the window, coaxial with the thread, and the ledge that water presses the window on |
 | FN-130 Thermal window ring | 1 | [PDF](FN-130.pdf) | [STEP](FN-130.step) | 1.0 g | Its face on the germanium: flat within 0.01 mm, no burr |
